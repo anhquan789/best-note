@@ -37,7 +37,7 @@
 ## 3. Client (Flutter)
 - **Cấu trúc**: feature-first (`lib/features/{auth,workspace,notes,calendar,editor,sharing,settings}`), `lib/core` (theme, i18n, router, sync), `lib/data` (Drift, Firestore, repositories).
 - **State**: Riverpod. **Điều hướng**: go_router (deep link cho liên kết mời/chia sẻ).
-- **Design tokens**: chuyển từ `design/prototype/assets/css` sang `ThemeData` + `ThemeExtension`. Sáng/tối, cỡ chữ 85–200%, vùng chạm ≥ 44 dp (theo UX-FINDINGS).
+- **Design tokens**: chuyển từ `design/prototype/assets/css` sang `ThemeData` + `ThemeExtension`. Sáng/tối, cỡ chữ 85–200%, vùng chạm ≥ 44 dp (theo UX-FINDINGS). **Một bộ theme dùng chung, cấm hardcode màu/bóng/kích thước ở màn hình** (xem `.claude/skills/theme-consistency/SKILL.md`).
 - **i18n**: `intl`/ARB cho vi, en, ja. Prototype có sẵn chuỗi trong `assets/js` để trích.
 - **Offline-first**: UI đọc từ Drift; ghi vào Drift + `outbox`; worker đẩy lên Firestore khi có mạng. Trạng thái đồng bộ (chờ, xung đột, bị từ chối) khớp nhóm màn `08-notifications-sync`.
 - **Editor**: `flutter_quill` hoặc AppFlowy Editor làm giao diện; nội dung là tài liệu **Yjs** (xem mục 5). ⚠ Cần spike 1–2 tuần: Yjs trên Dart (`y_crdt`, binding FFI) và độ tương thích với IME tiếng Việt/Nhật (có màn `edit-ime`).
