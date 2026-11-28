@@ -12,9 +12,13 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     void signIn() => context.go('/intro'); // TODO(M1): Firebase Auth (Google/Apple), rồi CONSENT.
-    Widget link(String s) => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Text(s, style: ts(t.primary, 14, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
+    Widget link(String s, String tab) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => context.push('/legal?tab=$tab'),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Text(s, style: ts(t.primary, 14, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
+          ),
         );
     return Scaffold(
       backgroundColor: t.bg,
@@ -40,9 +44,9 @@ class LoginPage extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text('Khi tiếp tục, bạn đồng ý với ', style: ts(t.ink3, 14)),
-                  link('Điều khoản'),
+                  link('Điều khoản', 'terms'),
                   Text(' và ', style: ts(t.ink3, 14)),
-                  link('Chính sách quyền riêng tư'),
+                  link('Chính sách quyền riêng tư', 'privacy'),
                 ],
               ),
             ],

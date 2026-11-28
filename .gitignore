@@ -10,3 +10,39 @@ firebase-debug.log
 app/android/app/google-services.json
 app/ios/Runner/GoogleService-Info.plist
 service-account*.json
+
+# Flutter / Dart (bổ sung ở gốc; app/.gitignore đã có phần chuẩn)
+.dart_tool/
+.flutter-plugins-dependencies
+**/build/
+.idea/
+*.iml
+.vscode/
+
+# iOS / Android sinh tự động
+**/Pods/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+**/ios/**/xcuserdata/
+**/DerivedData/
+**/.gradle/
+**/local.properties
+**/key.properties
+*.jks
+*.keystore
+
+# Firebase emulator / cache
+firebase/.emulator-data/
+firebase/.firebase/
+*-debug.log
+.runtimeconfig.json
+
+# Node / Functions
+functions/lib/
+npm-debug.log*
+
+# Khác
+coverage/
+*.pyc
+__pycache__/

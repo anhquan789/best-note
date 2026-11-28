@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yêu cầu xóa tài khoản — Team Calendar Notes</title>
+<!-- SCR-AUTH-WEB-DELETE. Giao diện theo design/prototype/screens/01-onboarding-auth/auth-web-delete.html.
+     TODO(M1): bước 2 dùng Firebase Auth (Google/Apple popup) và bước 3 gọi Cloud Function requestAccountDeletion. Hiện mô phỏng. -->
+<style>
+:root{--font:system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP","Noto Sans",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--bg:#FAF8F4;--surface:#fff;--surface-2:#F3F0EA;--surface-3:#E9E5DD;--ink:#1B2024;--ink-2:#4A545C;--ink-3:#7A858D;--line:#E3DED5;
+--primary:#0F766E;--primary-ink:#fff;--primary-soft:#D9F0EC;--danger:#C62828;--danger-soft:#FBE3E1;--success:#2E7D32;--success-soft:#E1F2E2;--warn:#B26A00;--warn-soft:#FFF0D6;--info:#1D5FBF;--info-soft:#E1ECFB;
+--shadow-1:0 1px 2px rgba(20,24,28,.08);--shadow-2:0 6px 20px rgba(20,24,28,.12),0 2px 6px rgba(20,24,28,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121518;--surface:#1B1F23;--surface-2:#242A2F;--surface-3:#2E353B;--ink:#ECEFF1;--ink-2:#B4BDC4;--ink-3:#8C979F;--line:#2E353B;--primary:#3FC1B3;--primary-ink:#06201D;--primary-soft:#173A36;--danger:#FF8A80;--danger-soft:#3E1F1D;--success:#81C784;--success-soft:#1D3320;--warn:#FFB74D;--warn-soft:#3A2C12;--info:#8AB4F8;--info-soft:#1B2B45;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--font);background:var(--surface-2);color:var(--ink);line-height:1.45;font-size:16px}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+.top{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--surface);box-shadow:0 1px 0 var(--line);flex-wrap:wrap}
+.brand{display:flex;gap:8px;align-items:center;font-weight:780;letter-spacing:-.01em}.grow{flex:1}
+.lang{display:flex;gap:2px;background:var(--surface-2);border-radius:999px;padding:3px}
+.lang button{min-width:44px;min-height:44px;padding:0 10px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink-2)}.lang button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.wrap{display:grid;gap:20px;max-width:1040px;margin:0 auto;padding:20px 16px}
+@media(min-width:840px){.wrap{grid-template-columns:1fr 1fr;gap:40px;padding:40px 24px;align-items:start}.aside{position:sticky;top:24px}}
+h1{font-size:28px;font-weight:780;letter-spacing:-.025em;line-height:1.12;margin:0}
+.sub{color:var(--ink-2);margin:16px 0 0;line-height:1.5}
+.card{background:var(--surface);border-radius:24px;box-shadow:var(--shadow-2);padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:20px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--surface-3);transition:background .34s}.steps i.on{background:var(--primary)}
+h2{font-size:22px;font-weight:760;margin:0}
+.t-sm{font-size:14px;color:var(--ink-2);margin:8px 0 0}.mt4{margin-top:16px}.mt6{margin-top:24px}
+label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}
+.input{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);outline:none}.input:focus{border-color:var(--primary)}
+.hint{display:block;font-size:12px;min-height:16px;margin-top:4px;color:var(--danger)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:999px;font-weight:700;background:var(--primary);color:var(--primary-ink)}
+.btn.tonal{background:var(--primary-soft);color:var(--primary)}.btn.danger{background:var(--danger);color:#fff}.btn.text{background:none;color:var(--primary);margin-top:8px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;border-radius:16px;font-weight:650;margin-top:12px}
+.prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}.prov.apple{background:#000;color:#fff}
+@media(prefers-color-scheme:dark){.prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}.prov.apple{background:#fff;color:#000}}
+.note{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;background:var(--surface-2);color:var(--ink-2);font-size:14px}
+.note.info{background:var(--info-soft);color:var(--info)}.note.ok{background:var(--success-soft);color:var(--success)}.note.warn{background:var(--warn-soft);color:var(--warn)}.note.danger{background:var(--danger-soft);color:var(--danger)}
+.link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+ol.tl{list-style:none;margin:20px 0 0;padding:0}
+.tl li{display:flex;gap:12px;padding-bottom:16px;position:relative;color:var(--ink-3)}
+.tl li::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--surface-3)}.tl li:last-child::before{display:none}
+.tl li.on{color:var(--ink)}.tl li.done{color:var(--ink-2)}
+.tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);font-size:12px;font-weight:700}
+.tl li.on .tick{background:var(--primary);color:var(--primary-ink)}.tl li.done .tick{background:var(--success);color:#fff}
+.tl li span.tx{padding-top:2px}
+ul.l{margin:16px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+.pane{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}.hide{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chk{display:flex;align-items:center;gap:8px;margin-top:16px;cursor:pointer;font-size:14px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--primary)}
+.big{width:76px;height:76px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.tc{text-align:center}
+.ref{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;background:var(--surface-2);border-radius:12px;padding:8px 12px;margin-top:16px}.ref b{font-family:var(--mono)}.ref small{color:var(--ink-3)}
+.bar{height:8px;background:var(--surface-3);border-radius:999px;overflow:hidden;margin-top:16px}.bar i{display:block;height:100%;width:8%;background:var(--primary)}
+.barl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:6px}
+.foot{display:flex;gap:16px;align-items:center;justify-content:center;padding:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+dialog{border:0;border-radius:24px;padding:24px;max-width:340px;background:var(--surface);color:var(--ink);box-shadow:0 16px 48px rgba(20,24,28,.3)}dialog::backdrop{background:rgba(20,24,28,.45)}
+dialog h3{margin:0 0 8px;font-size:20px}dialog p{margin:0 0 20px;color:var(--ink-2)}.acts{display:flex;gap:8px;justify-content:flex-end}.acts .btn{width:auto;padding:0 20px;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 96 96" width="32" height="32" aria-hidden="true"><rect x="6" y="6" width="84" height="84" rx="26" fill="var(--primary)"/><rect x="24" y="26" width="48" height="46" rx="9" fill="var(--primary-ink)"/><path d="M24 36a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v3H24z" fill="#F59E0B"/><path d="M35 57l8 8 17-18" fill="none" stroke="var(--primary)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="22" r="3.4" fill="var(--primary-ink)"/><circle cx="60" cy="22" r="3.4" fill="var(--primary-ink)"/></svg>
+    Team Calendar Notes
+  </div>
+  <span class="grow"></span>
+  <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="vi">VI</button><button data-l="en">EN</button><button data-l="ja">日本語</button></div>
+</header>
+
+<main class="wrap">
+  <aside class="aside">
+    <h1 data-i="h1"></h1>
+    <p class="sub" data-i="sub"></p>
+    <ol class="tl" id="tl"></ol>
+    <div class="note info mt4" data-i="proc"></div>
+  </aside>
+
+  <section class="card" aria-live="polite">
+    <div class="steps" id="steps"><i></i><i></i><i></i></div>
+
+    <div class="pane" id="p1">
+      <h2 data-i="s1t"></h2>
+      <div class="mt4"><label for="mail" data-i="mailL"></label><input class="input" id="mail" type="email" inputmode="email" autocomplete="off" placeholder="name@example.com"><span class="hint" id="mailH"></span></div>
+      <button class="btn mt4" id="to2" disabled data-i="cont"></button>
+    </div>
+
+    <div class="pane hide" id="p2">
+      <h2 data-i="s2t"></h2>
+      <p class="t-sm" data-i="s2d"></p>
+      <div class="note danger hide mt4" id="bad" role="alert"><div><b data-i="badT"></b><br><span id="badD"></span></div></div>
+      <button class="prov google" data-p="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i="vG"></span></button>
+      <button class="prov apple" data-p="apple"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.1 8.8.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.3-.88-2.28-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span data-i="vA"></span></button>
+      <button class="btn text" id="back1" data-i="chg"></button>
+    </div>
+
+    <div class="pane hide" id="p3">
+      <h2 data-i="s3t"></h2>
+      <div class="note ok mt4"><span><b id="okMail"></b> <span data-i="verified"></span></span></div>
+      <ul class="l"><li data-i="c1"></li><li data-i="c2"></li><li data-i="c3"></li></ul>
+      <div class="note warn mt4" data-i="owner"></div>
+      <label class="chk"><input type="checkbox" id="ack"><span data-i="ack"></span></label>
+      <button class="btn danger mt4" id="send" disabled data-i="send"></button>
+    </div>
+
+    <div class="pane hide tc" id="p4">
+      <div class="big"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 class="mt4" data-i="doneT"></h2>
+      <p class="t-sm" data-i="doneD"></p>
+      <div class="ref"><small data-i="code"></small><b id="ref"></b><button class="link" id="copy" data-i="copy"></button></div>
+      <div class="bar"><i></i></div>
+      <div class="barl"><span data-i="today"></span><span data-i="upto"></span></div>
+      <button class="btn tonal mt6" id="restart" data-i="again"></button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span>© Team Calendar Notes</span><a class="link" href="#" data-i="priv"></a><a class="link" href="#" data-i="supp"></a></footer>
+
+<dialog id="dlg"><h3 data-i="dT"></h3><p data-i="dD"></p><div class="acts"><button class="btn text" id="dNo" data-i="cancel"></button><button class="btn danger" id="dYes" data-i="sendS"></button></div></dialog>
+
+<script>
+var D={
+vi:{h1:'Yêu cầu xóa tài khoản và dữ liệu',sub:'Dành cho bạn đã gỡ app hoặc không còn thiết bị. Chỉ chủ tài khoản mới gửi được yêu cầu.',proc:'Thời gian xử lý: hoàn tất trong vòng 30 ngày kể từ khi nhận yêu cầu (giả định — thời hạn chính thức do bộ phận pháp lý chốt, NFR-018).',
+ tl:['Nhập email','Xác minh chủ tài khoản','Gửi yêu cầu','Chúng tôi xóa dữ liệu (≤ 30 ngày)'],
+ s1t:'1. Nhập email tài khoản',mailL:'Email dùng để đăng ký',bad:'Email chưa đúng định dạng',cont:'Tiếp tục',
+ s2t:'2. Xác minh bạn là chủ tài khoản',s2d:'Đăng nhập bằng đúng cách bạn đã dùng khi đăng ký. Chúng tôi không xóa gì nếu email không khớp.',badT:'Không khớp — yêu cầu chưa được nhận',badD:function(m){return 'Tài khoản bạn vừa đăng nhập là khac@example.com, không phải '+m+'. Chúng tôi không xóa gì cả.'},
+ vG:'Xác minh bằng Google',vA:'Xác minh bằng Apple',opening:'Đang mở cửa sổ đăng nhập…',chg:'Đổi email',
+ s3t:'3. Xác nhận yêu cầu',verified:'đã được xác minh.',c1:'Hồ sơ, ảnh, email của bạn bị xóa',c2:'Liên kết đăng nhập Google/Apple bị thu hồi',c3:'Nội dung bạn viết trong không gian chung ở lại cho team',
+ owner:'Nếu bạn là chủ sở hữu một không gian còn thành viên khác, yêu cầu sẽ chờ cho đến khi bạn chuyển quyền hoặc xóa không gian trong app, hoặc liên hệ hỗ trợ.',ack:'Tôi hiểu việc này không thể hoàn tác',send:'Gửi yêu cầu xóa',
+ doneT:'Đã nhận yêu cầu',doneD:'Chúng tôi sẽ xử lý trong vòng 30 ngày và gửi email xác nhận khi xong.',code:'Mã yêu cầu',copy:'Sao chép',copied:'Đã sao chép mã',today:'Hôm nay',upto:'Tối đa 30 ngày',again:'Gửi yêu cầu khác',
+ priv:'Quyền riêng tư',supp:'Hỗ trợ',dT:'Gửi yêu cầu xóa?',dD:'Sau khi gửi, bạn không thể rút lại.',cancel:'Hủy',sendS:'Gửi'},
+en:{h1:'Request to delete your account and data',sub:'For when you’ve removed the app or lost your device. Only the account owner can send this request.',proc:'Processing time: completed within 30 days of receiving the request (assumption — the official period is set by legal, NFR-018).',
+ tl:['Enter email','Verify ownership','Send request','We erase your data (≤ 30 days)'],
+ s1t:'1. Enter your account email',mailL:'Email you signed up with',bad:'That email looks incomplete',cont:'Continue',
+ s2t:'2. Verify you own the account',s2d:'Sign in the same way you signed up. Nothing is deleted if the email doesn’t match.',badT:'Doesn’t match — request not accepted',badD:function(m){return 'The account you signed into is khac@example.com, not '+m+'. Nothing was deleted.'},
+ vG:'Verify with Google',vA:'Verify with Apple',opening:'Opening sign-in window…',chg:'Change email',
+ s3t:'3. Confirm your request',verified:'is verified.',c1:'Your profile, photo and email are erased',c2:'Google/Apple sign-in links are revoked',c3:'What you wrote in shared workspaces stays with your team',
+ owner:'If you own a workspace with other members, the request waits until you transfer or delete it in the app, or contact support.',ack:'I understand this can’t be undone',send:'Send deletion request',
+ doneT:'Request received',doneD:'We’ll process it within 30 days and email you when it’s done.',code:'Request code',copy:'Copy',copied:'Code copied',today:'Today',upto:'Up to 30 days',again:'Send another request',
+ priv:'Privacy',supp:'Support',dT:'Send deletion request?',dD:'Once sent, it can’t be withdrawn.',cancel:'Cancel',sendS:'Send'},
+ja:{h1:'アカウントとデータの削除リクエスト',sub:'アプリを削除した、または端末がない場合向けです。アカウントの持ち主だけがリクエストできます。',proc:'処理期間：リクエスト受領から30日以内に完了（仮定。正式な期間は法務が決定、NFR-018）。',
+ tl:['メールを入力','持ち主を確認','リクエスト送信','データを削除（30日以内）'],
+ s1t:'1. アカウントのメールを入力',mailL:'登録に使ったメール',bad:'メールの形式が正しくありません',cont:'続ける',
+ s2t:'2. アカウントの持ち主であることを確認',s2d:'登録時と同じ方法でログインしてください。メールが一致しない場合は何も削除されません。',badT:'一致しません — リクエストは受け付けられていません',badD:function(m){return 'ログインしたアカウントは khac@example.com で、'+m+' ではありません。何も削除されていません。'},
+ vG:'Googleで確認',vA:'Appleで確認',opening:'ログインウィンドウを開いています…',chg:'メールを変更',
+ s3t:'3. リクエストの確認',verified:'を確認しました。',c1:'プロフィール・写真・メールを削除',c2:'Google/Appleのログイン連携を解除',c3:'共有ワークスペースで書いた内容はチームに残る',
+ owner:'他のメンバーがいるワークスペースのオーナーの場合、アプリで譲渡・削除するか、サポートに連絡するまでリクエストは保留されます。',ack:'この操作は元に戻せないことを理解しました',send:'削除リクエストを送信',
+ doneT:'リクエストを受け付けました',doneD:'30日以内に処理し、完了したらメールでお知らせします。',code:'リクエスト番号',copy:'コピー',copied:'番号をコピーしました',today:'今日',upto:'最大30日',again:'別のリクエストを送信',
+ priv:'プライバシー',supp:'サポート',dT:'削除リクエストを送信しますか？',dD:'送信後は取り消せません。',cancel:'キャンセル',sendS:'送信'}
+};
+var q=new URLSearchParams(location.search),lang=D[q.get('lang')]?q.get('lang'):(navigator.language||'vi').slice(0,2),step=1,mail='';
+if(!D[lang])lang='vi';
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var MAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function T(){return D[lang]}
+function render(){
+  document.documentElement.lang=lang;
+  $$('[data-i]').forEach(function(e){var v=T()[e.getAttribute('data-i')];if(typeof v==='string')e.textContent=v});
+  $$('#lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===lang)});
+  $('#tl').innerHTML=T().tl.map(function(x,i){var c=step>i+1?'done':step===i+1?'on':'';return '<li class="'+c+'"><span class="tick">'+(step>i+1?'✓':i+1)+'</span><span class="tx">'+x+'</span></li>'}).join('');
+  $$('#steps i').forEach(function(i,k){i.classList.toggle('on',k<Math.min(step,3))});
+  mailCheck();
+}
+function show(n){step=n;[1,2,3,4].forEach(function(k){$('#p'+k).classList.toggle('hide',k!==n)});render();window.scrollTo(0,0)}
+function mailCheck(){var v=$('#mail').value.trim(),ok=MAIL_RE.test(v);$('#mailH').textContent=v&&!ok?T().bad:'';$('#to2').disabled=!ok}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2000)}
+$('#mail').addEventListener('input',mailCheck);
+$('#to2').onclick=function(){mail=$('#mail').value.trim();$('#bad').classList.add('hide');show(2)};
+$('#back1').onclick=function(){show(1)};
+$$('#p2 .prov').forEach(function(b){b.onclick=function(){
+  var h=b.innerHTML;b.innerHTML='<i class="spin"></i><span>'+T().opening+'</span>';$$('#p2 .prov').forEach(function(x){x.disabled=true});
+  setTimeout(function(){$$('#p2 .prov').forEach(function(x){x.disabled=false});b.innerHTML=h;render();
+    if(q.get('state')==='mismatch'){$('#bad').classList.remove('hide');$('#badD').textContent=T().badD(mail)}
+    else{$('#okMail').textContent=mail;show(3)}},1400)}});
+$('#ack').onchange=function(){$('#send').disabled=!$('#ack').checked};
+$('#send').onclick=function(){$('#dlg').showModal()};
+$('#dNo').onclick=function(){$('#dlg').close()};
+$('#dYes').onclick=function(){$('#dlg').close();$('#ref').textContent='DEL-'+new Date().getFullYear()+'-'+('0'+(new Date().getMonth()+1)).slice(-2)+('0'+new Date().getDate()).slice(-2)+'-7K3Q';show(4)};
+$('#copy').onclick=function(){try{navigator.clipboard.writeText($('#ref').textContent)}catch(e){}toast(T().copied)};
+$('#restart').onclick=function(){$('#mail').value='';$('#ack').checked=false;$('#send').disabled=true;show(1)};
+$('#lang').onclick=function(e){var b=e.target.closest('button');if(b){lang=b.getAttribute('data-l');render()}};
+if(q.get('state')==='done'){$('#ref').textContent='DEL-2026-1025-7K3Q';show(4)}else if(q.get('state')==='mismatch'){$('#mail').value=mail='quan@example.com';show(2)}else show(1);
+</script>
+</body>
+</html>

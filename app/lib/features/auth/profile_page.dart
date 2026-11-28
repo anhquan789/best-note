@@ -106,14 +106,14 @@ class _ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 22),
                   label('Tên hiển thị'),
                   Container(
-                    height: 58,
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    height: 48,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: field(t.surface),
                     alignment: Alignment.centerLeft,
                     child: TextField(
                       controller: _name,
                       inputFormatters: [LengthLimitingTextInputFormatter(40)],
-                      style: ts(t.ink, 17),
+                      style: ts(t.ink, 16),
                       decoration: const InputDecoration.collapsed(hintText: ''),
                     ),
                   ),
@@ -121,13 +121,13 @@ class _ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 14),
                   label('Email'),
                   Container(
-                    height: 58,
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    height: 48,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: field(t.surface2),
                     child: Row(children: [
                       AppIcon.sm('mail', color: t.ink2),
                       const SizedBox(width: 12),
-                      Expanded(child: Text('quan@example.com', style: ts(t.ink2, 17))),
+                      Expanded(child: Text('quan@example.com', style: ts(t.ink2, 16))),
                       AppIcon.sm('lock', color: t.ink3),
                     ]),
                   ),
@@ -135,7 +135,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 14),
                   label('Ngôn ngữ'),
                   Container(
-                    height: 56,
+                    height: 50,
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
                     child: Row(children: [
@@ -163,11 +163,11 @@ class _ProfilePageState extends State<ProfilePage> {
                   GestureDetector(
                     onTap: () => setState(() => _tz = (_tz + 1) % _tzs.length),
                     child: Container(
-                      height: 58,
-                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      height: 48,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: field(t.surface),
                       child: Row(children: [
-                        Expanded(child: Text(_tzs[_tz], style: ts(t.ink, 17), overflow: TextOverflow.ellipsis)),
+                        Expanded(child: Text(_tzs[_tz], style: ts(t.ink, 16), overflow: TextOverflow.ellipsis)),
                         AppIcon.sm('chevron_d', color: t.ink2),
                       ]),
                     ),
@@ -177,7 +177,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 10),
                   PillButton(label: 'Đăng xuất', kind: BtnKind.outline, onTap: () => context.go('/welcome')),
                   const SizedBox(height: 12),
-                  PillButton(label: 'Xóa tài khoản', kind: BtnKind.dangerSoft, onTap: () {}),
+                  PillButton(label: 'Xóa tài khoản', kind: BtnKind.dangerSoft, onTap: () => context.push('/delete/info')),
                 ],
               ),
             ),
@@ -187,10 +187,10 @@ class _ProfilePageState extends State<ProfilePage> {
               child: Row(children: [
                 Expanded(
                   flex: 2,
-                  child: PillButton(label: 'Hoàn tác', kind: BtnKind.text, height: 56, onTap: _dirty ? () => setState(() { _name.text = 'Quân Phạm'; _lang = 0; _tz = 0; }) : null),
+                  child: PillButton(label: 'Hoàn tác', kind: BtnKind.text, height: 48, onTap: _dirty ? () => setState(() { _name.text = 'Quân Phạm'; _lang = 0; _tz = 0; }) : null),
                 ),
                 const SizedBox(width: 12),
-                Expanded(flex: 3, child: PillButton(label: 'Lưu', height: 56, onTap: _dirty ? () {} : null)),
+                Expanded(flex: 3, child: PillButton(label: 'Lưu', height: 48, onTap: _dirty ? () {} : null)),
               ]),
             ),
           ],
