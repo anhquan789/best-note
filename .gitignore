@@ -11,44 +11,54 @@ app/android/app/google-services.json
 app/ios/Runner/GoogleService-Info.plist
 service-account*.json
 
-# Thư viện / phụ thuộc (không commit)
-node_modules/
+# Flutter / Dart (bổ sung ở gốc; app/.gitignore đã có phần chuẩn)
+.dart_tool/
+.flutter-plugins-dependencies
+**/build/
+.idea/
+*.iml
+.vscode/
+
+# iOS / Android sinh tự động
+**/Pods/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+**/ios/**/xcuserdata/
+**/DerivedData/
+**/.gradle/
+**/local.properties
+**/key.properties
+*.jks
+*.keystore
+
+# Firebase emulator / cache
+firebase/.emulator-data/
+firebase/.firebase/
+*-debug.log
+.runtimeconfig.json
+
+# Node / Functions
+functions/lib/
+npm-debug.log*
+
+# Khác
+coverage/
+*.pyc
+__pycache__/
+
+# Bổ sung thêm (thư viện / build / IDE)
 .pnp.*
 .yarn/
 .pub-cache/
 .pub/
-**/Pods/
 **/.symlinks/
 **/vendor/bundle/
-
-# Build / sinh tự động
-**/.dart_tool/
-**/build/
-**/.gradle/
-**/DerivedData/
 **/dist/
-**/coverage/
 **/*.tsbuildinfo
 .flutter-plugins
-.flutter-plugins-dependencies
-**/ios/Flutter/Generated.xcconfig
-**/ios/Flutter/flutter_export_environment.sh
-**/ios/Flutter/ephemeral/
 **/ios/Flutter/.last_build_id
-**/android/local.properties
 **/android/.kotlin/
 **/GeneratedPluginRegistrant.*
-
-# Khóa ký, môi trường cục bộ
-*.jks
-*.keystore
-key.properties
-
-# IDE / OS / cache
-.idea/
-*.iml
-.vscode/
 Thumbs.db
-__pycache__/
-*.pyc
 *.swp

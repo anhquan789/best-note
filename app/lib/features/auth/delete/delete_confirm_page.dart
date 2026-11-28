@@ -1,0 +1,221 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/app_icon.dart';
+import '../widgets/auth_widgets.dart';
+import 'delete_widgets.dart';
+
+/// SCR-AUTH-DELETE-CONFIRM — 1) đăng nhập lại để xác minh, 2) giữ nút 2 giây (hoặc gõ "XÓA").
+/// TODO(M1): xác minh bằng Firebase reauthenticate; xóa thật bằng Cloud Function.
+class DeleteConfirmPage extends StatefulWidget {
+  const DeleteConfirmPage({super.key});
+
+  @override
+  State<DeleteConfirmPage> createState() => _DeleteConfirmPageState();
+}
+
+class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTickerProviderStateMixin {
+  late final AnimationController _hold = AnimationController(vsync: this, duration: const Duration(seconds: 2))
+    ..addStatusListener((s) {
+      if (s == AnimationStatus.completed) _finish();
+    });
+  final _typed = TextEditingController();
+  bool _verified = false;
+  bool _typing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _typed.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _hold.dispose();
+    _typed.dispose();
+    super.dispose();
+  }
+
+  void _finish() {
+    if (mounted) context.go('/delete/done');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return DeleteScaffold(
+      title: 'Xác nhận xóa',
+      bottom: PillButton(label: 'Hủy, giữ tài khoản', kind: BtnKind.tonal, onTap: () => context.go('/settings/profile')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+        children: [
+          _Stepper(verified: _verified),
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: t.line)),
+            child: Column(children: [
+              Row(children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: _verified ? t.success : t.surface3, shape: BoxShape.circle),
+                  child: _verified ? const AppIcon('check', color: Colors.white) : AppIcon.sm('shield', color: t.ink2),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(_verified ? 'Đã xác minh là bạn' : 'Xác minh đây là bạn', style: ts(t.ink, 17, w: FontWeight.w800)),
+                    Text('quan@example.com', style: ts(t.ink3, 14)),
+                  ]),
+                ),
+              ]),
+              if (!_verified) ...[
+                const SizedBox(height: 12),
+                ReauthGoogleButton(onTap: () => setState(() => _verified = true)),
+              ],
+            ]),
+          ),
+          const SizedBox(height: 30),
+          Opacity(
+            opacity: _verified ? 1 : .4,
+            child: Column(children: [
+              _HoldButton(controller: _hold, enabled: _verified),
+              const SizedBox(height: 18),
+              Text('Giữ nút để xóa tài khoản', style: ts(_verified ? t.ink : t.ink2, 17, w: FontWeight.w800)),
+              const SizedBox(height: 4),
+              Text('Giữ khoảng 2 giây; thả sớm sẽ hủy', style: ts(t.ink3, 12)),
+              const SizedBox(height: 14),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _verified ? () => setState(() => _typing = !_typing) : null,
+                child: SizedBox(
+                  height: 44,
+                  child: Center(child: Text('Không giữ được? Gõ xác nhận thay thế', style: ts(t.primary, 15, w: FontWeight.w700))),
+                ),
+              ),
+            ]),
+          ),
+          if (_verified && _typing) ...[
+            const SizedBox(height: 12),
+            Text('Gõ “XÓA” để xác nhận', style: ts(t.ink, 15, w: FontWeight.w800)),
+            const SizedBox(height: 8),
+            Container(
+              height: 48,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: t.line, width: 1.5)),
+              alignment: Alignment.centerLeft,
+              child: TextField(controller: _typed, textCapitalization: TextCapitalization.characters, style: ts(t.ink, 16), decoration: const InputDecoration.collapsed(hintText: '')),
+            ),
+            const SizedBox(height: 12),
+            PillButton(label: 'Xóa tài khoản vĩnh viễn', kind: BtnKind.danger, onTap: _typed.text.trim().toUpperCase() == 'XÓA' ? _finish : null),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class ReauthGoogleButton extends StatelessWidget {
+  const ReauthGoogleButton({super.key, required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      label: 'Đăng nhập lại bằng Google',
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          height: 48,
+          decoration: BoxDecoration(
+            color: t.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: t.line, width: 1.5),
+            boxShadow: const [BoxShadow(color: Color(0x1414181C), offset: Offset(0, 1), blurRadius: 2)],
+          ),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            ProviderButton.mark(),
+            const SizedBox(width: 12),
+            Text('Đăng nhập lại bằng Google', style: ts(t.ink, 16, w: FontWeight.w700)),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+class _Stepper extends StatelessWidget {
+  const _Stepper({required this.verified});
+  final bool verified;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget dot(String n, bool done, bool active) => Container(
+          width: 28,
+          height: 28,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: done ? t.success : t.surface3, shape: BoxShape.circle),
+          child: done ? AppIcon('check', size: 16, color: Colors.white) : Text(n, style: ts(active ? t.ink : t.ink3, 13, w: FontWeight.w800)),
+        );
+    return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+      dot('1', verified, !verified),
+      const SizedBox(width: 8),
+      Text('Xác minh', style: ts(t.ink, 14, w: FontWeight.w800)),
+      const SizedBox(width: 12),
+      SizedBox(width: 56, child: Divider(color: t.line, thickness: 1.5, height: 1)),
+      const SizedBox(width: 12),
+      dot('2', false, verified),
+      const SizedBox(width: 8),
+      Text('Giữ để xóa', style: ts(verified ? t.ink : t.ink3, 14, w: FontWeight.w800)),
+    ]);
+  }
+}
+
+/// Nút giữ 2 giây: vòng tiến độ bao quanh hình tròn đỏ nhạt có biểu tượng thùng rác.
+class _HoldButton extends StatelessWidget {
+  const _HoldButton({required this.controller, required this.enabled});
+  final AnimationController controller;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      label: 'Giữ để xóa tài khoản',
+      child: GestureDetector(
+        onTapDown: enabled ? (_) => controller.forward() : null,
+        onTapUp: enabled ? (_) => controller.reverse() : null,
+        onTapCancel: enabled ? () => controller.reverse() : null,
+        child: AnimatedBuilder(
+          animation: controller,
+          builder: (_, _) => SizedBox(
+            width: 124,
+            height: 124,
+            child: Stack(alignment: Alignment.center, children: [
+              Container(width: 124, height: 124, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: t.surface3, width: 8))),
+              SizedBox(
+                width: 116,
+                height: 116,
+                child: CircularProgressIndicator(value: controller.value, strokeWidth: 8, color: t.danger, backgroundColor: Colors.transparent),
+              ),
+              Container(
+                width: 100,
+                height: 100,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: t.dangerSoft, shape: BoxShape.circle),
+                child: AppIcon('trash', size: 30, color: t.danger),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}

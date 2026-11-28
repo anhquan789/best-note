@@ -73,17 +73,17 @@ class AppLogo extends StatelessWidget {
   }
 }
 
-enum BtnKind { primary, text, tonal, outline, dangerSoft }
+enum BtnKind { primary, text, tonal, outline, dangerSoft, danger }
 
 /// `.btn` — viên thuốc cao 48, chữ w650.
 class PillButton extends StatelessWidget {
-  const PillButton({super.key, required this.label, this.onTap, this.kind = BtnKind.primary, this.trailing, this.height = 48, this.expand = true});
+  const PillButton({super.key, required this.label, this.onTap, this.kind = BtnKind.primary, this.trailing, this.leading, this.height = 48, this.expand = true, this.small = false});
   final String label;
   final VoidCallback? onTap;
   final BtnKind kind;
-  final String? trailing;
+  final String? trailing, leading;
   final double height;
-  final bool expand;
+  final bool expand, small;
 
   @override
   Widget build(BuildContext context) {
@@ -102,16 +102,19 @@ class PillButton extends StatelessWidget {
         bg = Colors.transparent; fg = t.ink; border = Border.all(color: t.line, width: 1.5);
       case BtnKind.dangerSoft:
         bg = t.dangerSoft; fg = t.danger; border = null;
+      case BtnKind.danger:
+        bg = t.danger; fg = Colors.white; border = null;
     }
     final child = Container(
       height: height,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: small ? 12 : 20),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999), border: border),
       child: Row(
         mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(label, style: ts(fg, 16, w: FontWeight.w700)),
+          if (leading != null) ...[AppIcon.sm(leading!, color: fg), const SizedBox(width: 8)],
+          Flexible(child: Text(label, style: ts(fg, small ? 14 : 16, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis)),
           if (trailing != null) ...[const SizedBox(width: 8), AppIcon(trailing!, size: 20, color: fg)],
         ],
       ),
@@ -137,6 +140,8 @@ class ProviderButton extends StatelessWidget {
 
   static const _googleSvg =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+
+  static Widget mark() => SvgPicture.string(_googleSvg, width: 20, height: 20);
 
   static String _apple(String hex) =>
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="$hex"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.1 8.8.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.3-.88-2.28-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>';

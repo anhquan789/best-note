@@ -3,7 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/choose_page.dart';
+import '../../features/auth/delete/delete_confirm_page.dart';
+import '../../features/auth/delete/delete_done_page.dart';
+import '../../features/auth/delete/delete_info_page.dart';
+import '../../features/auth/delete/delete_owner_page.dart';
 import '../../features/auth/intro_page.dart';
+import '../../features/auth/legal_page.dart';
 import '../../features/auth/login_page.dart';
 import '../../features/auth/profile_page.dart';
 import '../../features/auth/welcome_page.dart';
@@ -22,6 +27,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
       GoRoute(path: '/intro', builder: (_, _) => const IntroPage()),
       GoRoute(path: '/choose', builder: (_, _) => const ChoosePage()),
+      GoRoute(path: '/legal', builder: (_, state) => LegalPage(initialTab: state.uri.queryParameters['tab'] ?? 'privacy')),
+      GoRoute(path: '/delete/info', builder: (_, _) => const DeleteInfoPage()),
+      GoRoute(path: '/delete/owner', builder: (_, _) => const DeleteOwnerPage()),
+      GoRoute(path: '/delete/confirm', builder: (_, _) => const DeleteConfirmPage()),
+      GoRoute(path: '/delete/done', builder: (_, _) => const DeleteDonePage()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [

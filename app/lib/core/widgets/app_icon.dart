@@ -39,6 +39,16 @@ class AppIcon extends StatelessWidget {
     'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     'arrow_right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'arrow_left': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    'info': '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+    'alert': '<path d="M12 4l9.5 16.5h-19z"/><path d="M12 10v5M12 18h.01"/>',
+    'user': '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',
+    'users': '<circle cx="9" cy="9" r="3.5"/><path d="M2.5 19.5c.8-3.3 3.2-5 6.5-5s5.7 1.7 6.5 5"/><circle cx="17" cy="8" r="2.8"/><path d="M17 13.5c2.5 0 4 1.3 4.7 4"/>',
+    'note': '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+    'bell_off': '<path d="M6 16V11a6 6 0 011.3-3.7M18 11v5l1.5 2H8M10 20.5a2 2 0 004 0M3 3l18 18"/>',
+    'download': '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+    'trash': '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',
+    'crown': '<path d="M3.5 8l4.5 4 4-6 4 6 4.5-4-1.5 11h-14z"/>',
+    'shield': '<path d="M12 3l8 3v5.5c0 4.8-3.3 8.3-8 9.5-4.7-1.2-8-4.7-8-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
   };
 
   @override
