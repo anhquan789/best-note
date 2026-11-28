@@ -8,10 +8,10 @@
 
 | Nhóm | Số màn | Ghi chú |
 |---|---|---|
-| Trong app 1.0 | 149 | Auth, workspace, notes, editor, calendar, notifications, sync, plans, settings, sharing |
+| Trong app 1.0 | 149 (đã gồm 6 màn OS ở dưới; trừ 7 màn cài đặt mở rộng `CS-xx` đang xếp ngoài 1.0, xem mục 7) | Auth, workspace, notes, editor, calendar, notifications, sync, plans, settings, sharing |
 | Họp trực tiếp (`live`) | 12 | **Ngoài 1.0** (D-73) — để sau, giữ chỗ trong cấu trúc |
 | Web ngoài Flutter | 1 | `auth-web-delete` → `web/public/delete-account.html` |
-| Do hệ điều hành vẽ | 6 | SPLASH, NOTIF-OSPROMPT, NOTIF-PUSH, PLAN-STORE, NOTE-WIDGET, CAL-WIDGET (widget cần code native/`home_widget`, không có màn Flutter) |
+| Do hệ điều hành vẽ (tính trong 149) | 6 | SPLASH, NOTIF-OSPROMPT, NOTIF-PUSH, PLAN-STORE, NOTE-WIDGET, CAL-WIDGET (widget cần code native/`home_widget`, không có màn Flutter) |
 
 ## 2. Điều hướng tổng
 
