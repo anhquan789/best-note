@@ -1,0 +1,192 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import 'widgets/auth_widgets.dart';
+
+/// SCR-AUTH-WELCOME-CHOICE — tạo không gian hay tham gia bằng lời mời.
+class ChoosePage extends StatefulWidget {
+  const ChoosePage({super.key});
+
+  @override
+  State<ChoosePage> createState() => _ChoosePageState();
+}
+
+class _ChoosePageState extends State<ChoosePage> {
+  final _link = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _link.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _link.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Scaffold(
+      backgroundColor: t.bg,
+      body: AuthStage(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
+                  child: Text('Q', style: ts(t.primaryInk, 24, w: FontWeight.w800)),
+                ),
+                const SizedBox(width: 14),
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('Đăng nhập thành công', style: ts(t.ink3, 14)),
+                  Text('Quân Phạm', style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.3)),
+                ]),
+              ]),
+              const SizedBox(height: 20),
+              Text('Bắt đầu thế nào?', style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
+              const SizedBox(height: 8),
+              Text('Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.', style: ts(t.ink2, 16, h: 1.5)),
+              const SizedBox(height: 20),
+              _CreateCard(onTap: () {}),
+              const SizedBox(height: 14),
+              _JoinCard(controller: _link),
+              const SizedBox(height: 24),
+              Center(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => context.go('/notes'),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                    child: Text('Để sau — vào app trước', style: ts(t.primary, 16, w: FontWeight.w700)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Center(
+                child: Text(
+                  'Chưa tham gia không gian nào thì bạn sẽ thấy màn hình trống có hướng dẫn, không xem được dữ liệu của người khác.',
+                  textAlign: TextAlign.center,
+                  style: ts(t.ink3, 12),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CreateCard extends StatelessWidget {
+  const _CreateCard({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: cardDecoration(t),
+        child: Row(children: [
+          Container(
+            width: 48,
+            height: 48,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(14)),
+            child: AppIcon('plus', color: t.primaryInk),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Tạo không gian làm việc', style: ts(t.ink, 17, w: FontWeight.w700)),
+              const SizedBox(height: 4),
+              Text('Dành cho team mới: đặt tên, chọn màu, mời mọi người.', style: ts(t.ink3, 14, h: 1.7)),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          AppIcon('chevron_r', color: t.ink),
+        ]),
+      ),
+    );
+  }
+}
+
+class _JoinCard extends StatelessWidget {
+  const _JoinCard({required this.controller});
+  final TextEditingController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final empty = controller.text.trim().isEmpty;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: cardDecoration(t),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(
+              width: 48,
+              height: 48,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(14)),
+              child: AppIcon('link', color: t.warn),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Tôi có lời mời', style: ts(t.ink, 17, w: FontWeight.w700)),
+                const SizedBox(height: 4),
+                Text('Dán liên kết mời mà đồng đội gửi cho bạn.', style: ts(t.ink3, 14, h: 1.7)),
+              ]),
+            ),
+          ]),
+          const SizedBox(height: 14),
+          Row(children: [
+            Expanded(
+              child: Container(
+                height: 48,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                decoration: BoxDecoration(
+                  color: t.surface,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: t.line, width: 1.5),
+                ),
+                alignment: Alignment.centerLeft,
+                child: TextField(
+                  controller: controller,
+                  style: ts(t.ink, 16),
+                  decoration: InputDecoration.collapsed(hintText: 'Dán liên kết mời…', hintStyle: ts(t.ink3, 16)),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Container(
+              width: 48,
+              height: 48,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: t.primarySoft, shape: BoxShape.circle),
+              child: AppIcon.sm('copy', color: t.primary),
+            ),
+          ]),
+          const SizedBox(height: 14),
+          PillButton(label: 'Xem lời mời', height: 48, onTap: empty ? null : () {}),
+        ],
+      ),
+    );
+  }
+}

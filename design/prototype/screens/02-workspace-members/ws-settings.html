@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cài đặt không gian làm việc</title>
+<meta name="scr-id" content="SCR-WS-SETTINGS">
+<meta name="scr-title" content="Cài đặt không gian làm việc">
+<meta name="scr-area" content="02-workspace-members">
+<meta name="scr-us" content="US-0202,US-0203,US-0212,US-0214">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,loading,error,noowner">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* WS: lớp dùng chung của khu 02 */
+.ws-page{width:100%;max-width:600px;margin:0 auto}
+.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
+.ws-tile svg.ic{width:52%;height:52%}
+.ws-pop{animation:wsPop var(--dur-3) var(--ease-spring)}
+@keyframes wsPop{0%{transform:scale(.72)}100%{transform:none}}
+.ws-shake{animation:wsShake var(--dur-3) linear}
+@keyframes wsShake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.ws-hero{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+.ws-sec{margin:var(--s5) 0 var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.ws-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm)}
+.ws-note>svg{margin-top:1px}
+.ws-note.warn{background:var(--warn-soft);color:var(--warn)}.ws-note.danger{background:var(--danger-soft);color:var(--danger)}.ws-note.info{background:var(--info-soft);color:var(--info)}.ws-note.ok{background:var(--success-soft);color:var(--success)}
+.ws-foot{flex:none;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.ws-foot .in{max-width:600px;margin:0 auto;display:flex;gap:var(--s3);flex-wrap:wrap}
+.ws-foot .btn{flex:1 1 140px}
+.ws-conf{position:fixed;left:50%;top:34%;pointer-events:none;z-index:120}
+.ws-conf i{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:wsConf calc(var(--dur-3)*3) var(--ease) forwards}
+@keyframes wsConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rt))}}
+.ws-rchip{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:700;background:var(--surface-2);color:var(--ink-2);flex:none;transition:transform var(--dur-1)}
+.ws-rchip:active{transform:scale(.96)}
+.ws-rchip.owner{background:var(--accent-soft);color:var(--warn)}.ws-rchip.admin{background:var(--info-soft);color:var(--info)}.ws-rchip.editor{background:var(--primary-soft);color:var(--primary)}
+.ws-rchip.static{pointer-events:none}
+.ws-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:wsSpin .8s linear infinite;flex:none}
+@keyframes wsSpin{to{transform:rotate(360deg)}}
+.ws-optrow{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);min-height:var(--touch);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);width:100%;text-align:left;transition:box-shadow var(--dur-1),background var(--dur-1)}
+.ws-optrow.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.ws-optrow.lock{opacity:.55}
+.ws-optrow .radio{margin-top:2px}
+body[data-offline="1"] .ws-net{opacity:.5}
+.ws-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ws-avs{display:flex;align-items:center;gap:var(--s3)}
+@media (min-width:840px){.ws-page{max-width:640px}}
+</style>
+<style>
+.st-sw{display:flex;gap:var(--s2);flex-wrap:wrap}
+.st-sw button{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform var(--dur-2) var(--ease-spring),box-shadow var(--dur-2)}
+.st-sw button svg{opacity:0;transform:scale(.4);transition:all var(--dur-2) var(--ease-spring)}
+.st-sw button.on{transform:scale(1.08);box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink-2)}
+.st-sw button.on svg{opacity:1;transform:none}
+.st-dirty{display:flex;gap:var(--s2);margin-top:var(--s3);max-height:0;opacity:0;overflow:hidden;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-2)}
+.st-dirty.show{max-height:70px;opacity:1}
+.st-dirty .btn{flex:1}
+.st-sync{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s3);max-height:0;opacity:0;overflow:hidden;transition:all var(--dur-3) var(--ease)}
+.st-sync.show{max-height:90px;opacity:1}
+.st-sync .avatar{opacity:.35;transition:opacity var(--dur-2),transform var(--dur-3) var(--ease-spring)}
+.st-sync .avatar.ok{opacity:1;transform:scale(1.08)}
+.st-sync .avatar.ok::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--success);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--surface)}
+.st-lk{display:flex;align-items:center;gap:var(--s2);color:var(--ink-3);font-size:var(--t-xs);font-weight:650}
+.st-ro{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);background:var(--surface-2);border-radius:var(--r-md)}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SET-HOME" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Cài đặt không gian làm việc" data-en="Workspace settings" data-ja="ワークスペースの設定">Cài đặt không gian làm việc</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — chưa thể đổi tên hay màu" data-en="Offline — can’t change name or colour yet" data-ja="オフライン — 名前と色はまだ変更できません">Ngoại tuyến — chưa thể đổi tên hay màu</span></div>
+  <div class="banner danger" data-state-show="error"><i data-icon="alert" data-c="sm"></i><span data-vi="Lưu chưa được, tên cũ vẫn được giữ. Thử lại nhé." data-en="Couldn’t save — the old name is kept. Try again." data-ja="保存できませんでした。元の名前は保持されています。">Lưu chưa được, tên cũ vẫn được giữ. Thử lại nhé.</span></div>
+
+  <div class="content pad"><div class="ws-page">
+    <div data-state-show="loading">
+      <div class="card"><div class="row"><div class="skel" style="width:64px;height:64px;border-radius:20px"></div><div class="col grow"><div class="skel" style="width:60%;height:20px"></div><div class="skel" style="width:35%"></div></div></div></div>
+      <div class="list mt4" style="margin:var(--s4) 0 0"><div class="list-item"><div class="skel" style="width:70%;height:18px"></div></div><div class="list-item"><div class="skel" style="width:55%;height:18px"></div></div><div class="list-item"><div class="skel" style="width:62%;height:18px"></div></div></div>
+    </div>
+
+    <div data-state-show="noowner" class="hide">
+      <div class="empty" style="padding-top:var(--s6)"><div class="art" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="alert" data-c="lg"></i></div>
+        <h3 data-vi="Không gian này đang gặp lỗi quyền sở hữu" data-en="This workspace has an ownership problem" data-ja="このワークスペースで所有権の問題が発生しています">Không gian này đang gặp lỗi quyền sở hữu</h3>
+        <p data-vi="Không tìm thấy chủ sở hữu của không gian này. Đây là lỗi bất thường, không phải trạng thái bình thường của app. Bạn vẫn xem được nội dung theo quyền hiện có. Hãy liên hệ hỗ trợ để được khôi phục; app không cho phép tự nhận quyền chủ sở hữu." data-en="We couldn’t find an owner for this workspace. This is an unexpected error, not a normal state of the app. You can still view content as your role allows. Please contact support to have it restored; the app doesn’t let anyone claim ownership themselves." data-ja="このワークスペースのオーナーが見つかりません。これは通常の状態ではなく異常なエラーです。権限の範囲でコンテンツは引き続き閲覧できます。復旧にはサポートへお問い合わせください。アプリ上で自分をオーナーにすることはできません。">Không tìm thấy chủ sở hữu của không gian này. Đây là lỗi bất thường, không phải trạng thái bình thường của app. Bạn vẫn xem được nội dung theo quyền hiện có. Hãy liên hệ hỗ trợ để được khôi phục; app không cho phép tự nhận quyền chủ sở hữu.</p>
+        <div class="col" style="gap:var(--s2);width:100%;max-width:360px;margin-top:var(--s4)">
+          <button class="btn primary block" data-go="SCR-SET-HELP"><i data-icon="help" data-c="sm"></i><span data-vi="Liên hệ hỗ trợ" data-en="Contact support" data-ja="サポートに連絡">Liên hệ hỗ trợ</span></button>
+          <button class="btn tonal block" data-go="SCR-WS-MEMBERS"><i data-icon="users" data-c="sm"></i><span data-vi="Xem thành viên (chỉ đọc)" data-en="View members (read-only)" data-ja="メンバーを見る（閲覧のみ）">Xem thành viên (chỉ đọc)</span></button>
+          <button class="btn text block" data-go="SCR-WS-LEAVE"><span data-vi="Rời khỏi không gian" data-en="Leave workspace" data-ja="ワークスペースを退出">Rời khỏi không gian</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div data-state-hide="loading noowner">
+      <div class="card elev">
+        <div class="row"><span id="stTile"></span>
+          <div class="grow"><div class="t-title ellipsis" id="stTitle"></div><div class="row gap2 wrap mt2"><span id="stRole"></span><span class="t-xs muted" id="stCount"></span></div></div></div>
+
+        <div class="field mt4" data-role-min="admin">
+          <label for="stName" data-vi="Tên không gian làm việc" data-en="Workspace name" data-ja="ワークスペース名">Tên không gian làm việc</label>
+          <input class="input" id="stName" autocomplete="off">
+          <span class="hint error hide" id="stErr"></span>
+        </div>
+        <div class="st-ro mt4" data-role-max="editor"><i data-icon="lock" data-c="sm"></i><span class="t-sm soft" data-vi="Chỉ Chủ sở hữu và Quản trị viên đổi được tên và màu." data-en="Only the Owner and Admins can change the name and colour." data-ja="名前と色を変更できるのはオーナーと管理者のみです。">Chỉ Chủ sở hữu và Quản trị viên đổi được tên và màu.</span></div>
+        <div class="mt4" data-role-min="admin">
+          <div class="label" style="font-size:var(--t-sm);font-weight:650;color:var(--ink-2);margin-bottom:var(--s2)" data-vi="Màu" data-en="Colour" data-ja="カラー">Màu</div>
+          <div class="st-sw" id="stSw" role="radiogroup"></div>
+        </div>
+        <div class="st-dirty" id="stDirty"><button class="btn outline" id="stCancel" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary ws-net" id="stSave"><i data-icon="check" data-c="sm"></i><span data-vi="Lưu thay đổi" data-en="Save changes" data-ja="変更を保存">Lưu thay đổi</span></button></div>
+        <div class="st-sync" id="stSync"><div class="avatar-stack" id="stSyncAv"></div><span class="t-sm soft grow" id="stSyncT"></span></div>
+      </div>
+
+      <div class="ws-sec" data-vi="Mọi người" data-en="People" data-ja="メンバー">Mọi người</div>
+      <div class="list" style="margin:0">
+        <button class="list-item" data-go="SCR-WS-MEMBERS"><span class="lead"><i data-icon="users"></i></span><span class="txt"><span class="t1" data-vi="Thành viên" data-en="Members" data-ja="メンバー">Thành viên</span></span><span class="trail"><span class="t-sm" id="stMc"></span><i data-icon="chevron_r" data-c="sm"></i></span></button>
+        <button class="list-item" data-go="SCR-WS-INVITE-LINKS" data-role-min="admin"><span class="lead"><i data-icon="link"></i></span><span class="txt"><span class="t1" data-vi="Liên kết mời" data-en="Invite links" data-ja="招待リンク">Liên kết mời</span><span class="t2" data-vi="Hạn dùng, thu hồi" data-en="Expiry, revoke" data-ja="有効期限・無効化">Hạn dùng, thu hồi</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+        <button class="list-item" data-go="SCR-WS-ROLES"><span class="lead"><i data-icon="shield"></i></span><span class="txt"><span class="t1" data-vi="Vai trò và quyền" data-en="Roles and permissions" data-ja="ロールと権限">Vai trò và quyền</span><span class="t2" data-vi="Ai làm được gì" data-en="Who can do what" data-ja="誰が何をできるか">Ai làm được gì</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      </div>
+
+      <div class="ws-sec" data-role-only="owner" data-vi="Dữ liệu" data-en="Data" data-ja="データ">Dữ liệu</div>
+      <div class="list" style="margin:0" data-role-only="owner">
+        <button class="list-item" data-go="SCR-SET-EXPORT"><span class="lead"><i data-icon="download"></i></span><span class="txt"><span class="t1" data-vi="Xuất dữ liệu" data-en="Export data" data-ja="データをエクスポート">Xuất dữ liệu</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      </div>
+
+      <div class="ws-sec" data-vi="Quyền sở hữu" data-en="Ownership" data-ja="所有権">Quyền sở hữu</div>
+      <div class="list" style="margin:0">
+        <button class="list-item" data-go="SCR-WS-TRANSFER" data-role-only="owner"><span class="lead"><i data-icon="crown"></i></span><span class="txt"><span class="t1" data-vi="Chuyển quyền chủ sở hữu" data-en="Transfer ownership" data-ja="オーナー権限を譲渡">Chuyển quyền chủ sở hữu</span><span class="t2" data-vi="Bạn trở thành Quản trị viên" data-en="You become an Admin" data-ja="あなたは管理者になります">Bạn trở thành Quản trị viên</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+        <button class="list-item" data-go="SCR-WS-LEAVE"><span class="lead" style="color:var(--danger)"><i data-icon="logout"></i></span><span class="txt"><span class="t1 danger" data-vi="Rời khỏi" data-en="Leave" data-ja="退出する">Rời khỏi</span><span class="t2" data-role-only="owner" data-vi="Cần chuyển quyền trước" data-en="Transfer ownership first" data-ja="先にオーナー権限の譲渡が必要です">Cần chuyển quyền trước</span></span><span class="trail"><span class="st-lk" data-role-only="owner"><i data-icon="lock" data-c="sm"></i></span><i data-icon="chevron_r" data-c="sm"></i></span></button>
+        <button class="list-item" data-go="SCR-WS-DELETE" data-role-only="owner"><span class="lead" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="trash"></i></span><span class="txt"><span class="t1 danger" data-vi="Xóa không gian làm việc" data-en="Delete workspace" data-ja="ワークスペースを削除">Xóa không gian làm việc</span><span class="t2" data-vi="Cần gõ tên để xác nhận" data-en="Type the name to confirm" data-ja="名前の入力で確認します">Cần gõ tên để xác nhận</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      </div>
+      <p class="t-xs muted mt4 tc" data-role-max="admin" data-vi="Bạn không có mục chuyển quyền hay xóa vì chỉ Chủ sở hữu mới có." data-en="Transfer and delete are only available to the Owner." data-ja="譲渡と削除はオーナーのみ利用できます。">Bạn không có mục chuyển quyền hay xóa vì chỉ Chủ sở hữu mới có.</p>
+    </div>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>/* WS: thư viện dùng chung của khu 02 */
+(function(){
+var P=TCN.params,D=TCN.data;
+function t(o){return TCN.t(o)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var R=['owner','admin','editor','commenter','viewer'];
+var RN={owner:{vi:'Chủ sở hữu',en:'Owner',ja:'オーナー'},admin:{vi:'Quản trị viên',en:'Admin',ja:'管理者'},editor:{vi:'Người chỉnh sửa',en:'Editor',ja:'編集者'},commenter:{vi:'Người bình luận',en:'Commenter',ja:'コメント可'},viewer:{vi:'Người xem',en:'Viewer',ja:'閲覧者'}};
+var RD={
+ owner:{vi:'Quản lý mọi thứ: thành viên, gói, xóa không gian làm việc, chuyển quyền.',en:'Manages everything: members, plan, deleting the workspace, transferring ownership.',ja:'メンバー、プラン、削除、オーナー譲渡まですべて管理できます。'},
+ admin:{vi:'Quản lý thành viên và cài đặt chung; không xóa được không gian làm việc.',en:'Manages members and general settings; can’t delete the workspace.',ja:'メンバーと共通設定を管理。ワークスペースの削除はできません。'},
+ editor:{vi:'Tạo, sửa, xóa ghi chú, sự kiện và công việc.',en:'Creates, edits and deletes notes, events and tasks.',ja:'ノート・予定・タスクの作成、編集、削除ができます。'},
+ commenter:{vi:'Đọc mọi thứ và bình luận; không sửa nội dung.',en:'Reads everything and comments; can’t edit content.',ja:'すべて閲覧しコメントできます。内容の編集はできません。'},
+ viewer:{vi:'Chỉ đọc.',en:'Read-only.',ja:'閲覧のみ。'}};
+var WSL=[
+ {id:'w1',name:'Studio Hoa Mai',short:'H',color:'var(--c1)',members:6,role:'owner',unread:3,cached:true,notes:24,events:58},
+ {id:'w2',name:'Kuma 開発チーム',short:'K',color:'var(--c3)',members:4,role:'editor',unread:12,cached:true,notes:41,events:19},
+ {id:'w3',name:'Gia đình',short:'G',color:'var(--c5)',members:3,role:'admin',unread:0,cached:false,notes:9,events:23}];
+var PENDING=[{id:'p1',email:'hung.vo@example.com',role:'editor',when:{vi:'Gửi 2 giờ trước',en:'Sent 2 hours ago',ja:'2時間前に送信'}},{id:'p2',email:'yamada@example.com',role:'viewer',when:{vi:'Gửi hôm qua',en:'Sent yesterday',ja:'昨日送信'}}];
+function store(k,v){try{if(v===undefined){var s=localStorage.getItem('tcnp-ws-'+k);if(!s)return null;var o=JSON.parse(s);if(Date.now()-o.ts>20*60000){localStorage.removeItem('tcnp-ws-'+k);return null}return o.v}localStorage.setItem('tcnp-ws-'+k,JSON.stringify({v:v,ts:Date.now()}))}catch(e){return null}}
+function roleMap(){var m=store('roles')||{},o={};D.users.forEach(function(u){o[u.id]=m[u.id]||u.role});return o}
+function meId(){var m=roleMap(),pref={owner:'u1',admin:'u2',editor:'u3',commenter:'u4',viewer:'u5'}[P.role]||'u1';if(m[pref]===P.role)return pref;var f=D.users.filter(function(u){return m[u.id]===P.role})[0];return f?f.id:pref}
+function setRole(id,r){var m=store('roles')||{};m[id]=r;store('roles',m)}
+function members(){var m=roleMap();return D.users.map(function(u){return Object.assign({},u,{role:m[u.id]})})}
+function cur(){var id=store('cur');return WSL.filter(function(w){return w.id===id})[0]||WSL[0]}
+function tile(w,sz){var inner=w.icon?TCN.icon(w.icon):esc(w.short);return '<span class="ws-tile" style="--sz:'+(sz||48)+'px;background:'+w.color+'">'+inner+'</span>'}
+function rname(r){return t(RN[r])}
+function rbadge(r){return '<span class="role-badge '+r+'">'+(r==='owner'?TCN.icon('crown','sm')+' ':'')+rname(r)+'</span>'}
+function offline(){return P.offline==='1'}
+function needNet(){TCN.toast({vi:'Cần có mạng để thực hiện thao tác này',en:'You need to be online for this',ja:'この操作にはネットワーク接続が必要です'})}
+function noPerm(){TCN.toast({vi:'Bạn không có quyền thực hiện thao tác này',en:'You don’t have permission to do this',ja:'この操作の権限がありません'})}
+function cd(ms){if(ms<=0)return t({vi:'Đã hết hạn',en:'Expired',ja:'期限切れ'});var s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);s%=60;function p(n){return (n<10?'0':'')+n}var b=p(h)+':'+p(m)+':'+p(s);return d>0?d+t({vi:' ngày ',en:'d ',ja:'日 '})+b:b}
+function confetti(){var host=document.createElement('div');host.className='ws-conf';var cs=['--c1','--c2','--c3','--c4','--c5','--c6','--c7'],h='';for(var i=0;i<26;i++){var a=Math.random()*Math.PI*2,d=90+Math.random()*130;h+='<i style="--c:var('+cs[i%cs.length]+');--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d-40+Math.random()*120)+'px;--rt:'+Math.round(Math.random()*540-270)+'deg;animation-delay:'+Math.round(Math.random()*120)+'ms"></i>'}host.innerHTML=h;document.body.appendChild(host);setTimeout(function(){host.remove()},1800)}
+function empty(icon,title,text,tone){var st=tone==='danger'?' style="background:var(--danger-soft);color:var(--danger)"':tone==='warn'?' style="background:var(--warn-soft);color:var(--warn)"':'';return '<div class="empty"><div class="art"'+st+'>'+TCN.icon(icon,'lg')+'</div><h3>'+t(title)+'</h3><p>'+t(text)+'</p></div>'}
+function note(icon,text,tone){return '<div class="ws-note '+(tone||'')+'">'+TCN.icon(icon,'sm')+'<span>'+t(text)+'</span></div>'}
+window.WS={R:R,RN:RN,RD:RD,WSL:WSL,PENDING:PENDING,store:store,roleMap:roleMap,meId:meId,setRole:setRole,members:members,cur:cur,tile:tile,rname:rname,rbadge:rbadge,offline:offline,needNet:needNet,noPerm:noPerm,cd:cd,confetti:confetti,empty:empty,note:note,esc:esc,t:t};
+})();
+</script>
+<script>
+(function(){
+var COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)'];
+var $=function(i){return document.getElementById(i)};
+var base=WS.cur(),S={name:base.name,color:base.color},saved={name:base.name,color:base.color},input=$('stName');
+function w(o){return {short:Array.from((o.name||'?').trim())[0]||'?',color:o.color,name:o.name}}
+function head(){
+  $('stTile').innerHTML=WS.tile(w(S),64);$('stTitle').textContent=S.name||'…';
+  $('stRole').innerHTML=WS.rbadge(P.role);$('stCount').textContent=WS.t({vi:'6 thành viên',en:'6 members',ja:'メンバー6人'});
+  $('stMc').textContent=WS.t({vi:'6 người',en:'6 people',ja:'6人'});
+  TCN.render('#stRole',WS.rbadge(P.role));
+}
+var P=TCN.params;
+function sw(){TCN.render('#stSw',COL.map(function(c,i){return '<button type="button" role="radio" aria-checked="'+(c===S.color)+'" aria-label="'+(i+1)+'" class="'+(c===S.color?'on':'')+'" data-c="'+c+'" style="background:'+c+'">'+TCN.icon('check')+'</button>'}).join(''))}
+function dirty(){var d=S.name!==saved.name||S.color!==saved.color;$('stDirty').classList.toggle('show',d&&TCN.can('admin'))}
+function err(show){var n=Array.from(S.name.trim()).length,m='';if(!n)m=WS.t({vi:'Tên không được để trống',en:'Name can’t be empty',ja:'名前を入力してください'});else if(n>40)m=WS.t({vi:'Tên tối đa 40 ký tự',en:'Up to 40 characters',ja:'40文字までです'});$('stErr').textContent=m;$('stErr').classList.toggle('hide',!m);input.classList.toggle('error',!!m);return !m}
+input.value=S.name;
+input.addEventListener('input',function(){S.name=input.value;err();head();dirty()});
+document.addEventListener('click',function(e){var b=e.target.closest('#stSw button');if(b){if(!TCN.can('admin'))return;S.color=b.getAttribute('data-c');sw();head();dirty();var t=$('stTile').firstChild;t.classList.remove('ws-pop');void t.offsetWidth;t.classList.add('ws-pop')}});
+$('stCancel').addEventListener('click',function(){S.name=saved.name;S.color=saved.color;input.value=S.name;err();sw();head();dirty()});
+function syncAnim(){
+  var us=TCN.data.users;$('stSyncAv').innerHTML=us.map(function(u){return TCN.avatar(u,'sm')}).join('');
+  $('stSyncT').textContent=WS.t({vi:'Đang gửi tên mới tới mọi người…',en:'Sending the new name to everyone…',ja:'新しい名前を全員に送信中…'});
+  $('stSync').classList.add('show');var av=$('stSyncAv').children;
+  Array.prototype.forEach.call(av,function(a,i){setTimeout(function(){a.classList.add('ok');if(i===av.length-1)$('stSyncT').textContent=WS.t({vi:'Cả team đã thấy tên mới',en:'Everyone now sees the new name',ja:'全員に新しい名前が表示されました'})},350+i*260)});
+  setTimeout(function(){$('stSync').classList.remove('show')},350+av.length*260+2200);
+}
+$('stSave').addEventListener('click',function(){
+  if(!TCN.can('admin')){WS.noPerm();return}
+  if(WS.offline()){WS.needNet();return}
+  if(!err()){input.classList.add('ws-shake');setTimeout(function(){input.classList.remove('ws-shake')},400);return}
+  var b=this,old=b.innerHTML,prev={name:saved.name,color:saved.color};
+  b.innerHTML='<span class="ws-spin"></span>';
+  setTimeout(function(){
+    b.innerHTML=old;TCN.icons(b);saved={name:S.name.trim(),color:S.color};S.name=saved.name;input.value=S.name;dirty();head();syncAnim();
+    TCN.toast({vi:'Đã lưu. Mọi người thấy thay đổi ngay khi đồng bộ',en:'Saved. Everyone sees it on next sync',ja:'保存しました。同期後に全員へ反映されます'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){saved=prev;S.name=prev.name;S.color=prev.color;input.value=S.name;sw();head();dirty();$('stSync').classList.remove('show')},ms:4500});
+  },700);
+});
+window.addEventListener('tcn:params',function(){head();sw();dirty()});
+head();sw();dirty();
+})();
+</script>
+</body>
+</html>

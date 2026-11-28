@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Công việc có hạn trên lịch</title>
+<meta name="scr-id" content="SCR-DAY-DUE">
+<meta name="scr-title" content="Công việc có hạn trên lịch">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0812,US-0813,US-0810">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty,loading,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.du-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 var(--s2) var(--s2)}
+.du-dow{text-align:center;font-size:var(--t-xs);font-weight:700;color:var(--ink-3);padding:4px 0}
+.du-c{min-height:48px;border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background var(--dur-2)}
+.du-c .n{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:650;transition:all var(--dur-2) var(--ease-spring)}
+.du-c .dots{display:flex;gap:2px;height:6px}.du-c .dots i{width:6px;height:6px;border-radius:50%;background:var(--accent)}.du-c .dots i.o{background:var(--danger)}
+.du-c.today .n{background:var(--accent);color:#1B2024;font-weight:800}
+.du-c.sel{background:var(--primary-soft)}.du-c.sel .n{background:var(--primary);color:var(--primary-ink);transform:scale(1.08)}
+.du-c.pulse .n{animation:cn-pop .5s var(--ease-spring)}
+.du-mon{grid-column:1/-1;font-size:var(--t-xs);font-weight:750;color:var(--ink-3);padding:6px 6px 0;letter-spacing:.05em;text-transform:uppercase}
+.du-filter{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:0 var(--s4) var(--s2)}
+.du-filter::-webkit-scrollbar{display:none}
+.du-body{max-width:900px;margin:0 auto;padding-bottom:calc(var(--s10) + var(--safe-bottom))}
+.du-g{padding:var(--s4) var(--s4) var(--s2);display:flex;align-items:center;gap:8px;font-size:var(--t-xs);font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.du-g.over{color:var(--danger)}.du-g .cn-count{margin-left:auto}
+.du-row{margin:0 var(--s4) var(--s2)}
+.du-row .cn-sw-front{padding-right:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.du-bg{display:flex;justify-content:space-between}
+.du-link{display:flex;align-items:center;gap:6px;min-height:44px;color:var(--primary);font-weight:650;font-size:var(--t-xs);padding-left:52px;margin-top:-6px}
+.du-hint{font-size:var(--t-xs);color:var(--ink-3);padding:0 var(--s4);display:flex;gap:6px;align-items:center}
+@media(min-width:840px){.du-split{display:grid;grid-template-columns:340px minmax(0,1fr);gap:var(--s4);align-items:start;max-width:1000px;margin:0 auto}.du-split>.du-left{position:sticky;top:0}}
+</style>
+</head>
+<body data-shell="calendar">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-DAY-CANVAS" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Công việc có hạn" data-en="Tasks with due dates" data-ja="期限付きタスク">Công việc có hạn</h1>
+    <button class="icon-btn" data-go="SCR-DAY-CANVAS" data-al-vi="Xem một ngày" data-al-en="Day view" data-al-ja="1日表示" aria-label="Xem một ngày"><i data-icon="calendar"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — hiện công việc đã tải" data-en="Offline — showing downloaded tasks" data-ja="オフライン — ダウンロード済みのタスクを表示">Ngoại tuyến — hiện công việc đã tải</span></div>
+  <div class="content">
+    <div class="du-body" data-state-show="loading"><div class="skel" style="height:220px;margin:8px 16px;border-radius:16px"></div><div class="skel" style="height:72px;margin:8px 16px;border-radius:12px"></div><div class="skel" style="height:72px;margin:8px 16px;border-radius:12px"></div></div>
+    <div data-state-show="error"><div class="empty"><div class="art" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="alert" data-c="lg"></i></div><h3 data-vi="Chưa tải được công việc" data-en="Couldn’t load tasks" data-ja="タスクを読み込めません">Chưa tải được công việc</h3><p data-vi="Công việc đã tải trên máy vẫn dùng được." data-en="Tasks already on this device still work." data-ja="端末にあるタスクは引き続き使えます。">Công việc đã tải trên máy vẫn dùng được.</p><button class="btn tonal" data-toast-vi="Đang thử lại…" data-toast-en="Retrying…" data-toast-ja="再試行中…"><i data-icon="refresh" data-c="sm"></i><span data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></button></div></div>
+    <div data-state-show="empty"><div class="empty"><div class="art"><i data-icon="calendar_check" data-c="lg"></i></div><h3 data-vi="Chưa có công việc nào có hạn" data-en="No tasks with due dates" data-ja="期限付きタスクはありません">Chưa có công việc nào có hạn</h3><p data-vi="Giao việc và đặt hạn trong ghi chú — công việc sẽ tự hiện ở đây và trên lịch." data-en="Assign a task and set a due date in a note — it appears here and on the calendar." data-ja="ノートでタスクを割り当てて期限を設定すると、こことカレンダーに表示されます。">Giao việc và đặt hạn trong ghi chú — công việc sẽ tự hiện ở đây và trên lịch.</p><button class="btn primary" data-role-min="editor" data-go="SCR-DAY-ASSIGN" data-t="up"><i data-icon="user_plus" data-c="sm"></i><span data-vi="Giao việc" data-en="Assign a task" data-ja="タスクを割り当て">Giao việc</span></button></div></div>
+    <div class="du-body" data-state-hide="loading error empty"><div class="du-split">
+      <div class="du-left"><div class="du-grid" id="grid"></div></div>
+      <div class="du-right">
+        <div class="du-filter" id="flt"></div>
+        <div id="list"></div>
+        <p class="du-hint" data-role-min="editor"><i data-icon="drag" data-c="sm"></i><span data-vi="Vuốt phải: dời sang ngày mai · vuốt trái: bỏ hạn" data-en="Swipe right: move to tomorrow · swipe left: clear due date" data-ja="右スワイプ: 明日へ · 左スワイプ: 期限を外す">Vuốt phải: dời sang ngày mai · vuốt trái: bỏ hạn</span></p>
+      </div>
+    </div></div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var T=CN.T,esc=CN.esc,$=TCN.$;
+var sel=null,flt='all',pulse=null;
+function tasks(){return TCN.params.state==='empty'?[]:CN.tasks().filter(function(t){return t.due!=null})}
+function rGrid(){
+  var all=tasks(),h='';['T2','T3','T4','T5','T6','T7','CN'].forEach(function(x,i){h+='<div class="du-dow">'+CN.wd(i,true)+'</div>'});
+  for(var o=-7;o<28;o++){
+    var ts=all.filter(function(t){return t.due===o}),dots='';
+    ts.slice(0,3).forEach(function(t){dots+='<i class="'+(o<0&&!t.done?'o':'')+'"></i>'});
+    var d=CN.date(o);
+    if(o===-7||d.getDate()===1)h+='<div class="du-mon">'+(TCN.params.lang==='ja'?(d.getMonth()+1)+'月':TCN.params.lang==='en'?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]:'Tháng '+(d.getMonth()+1))+'</div>';
+    h+='<button class="du-c'+(o===0?' today':'')+(sel===o?' sel':'')+(pulse===o?' pulse':'')+'" data-d="'+o+'" aria-label="'+esc(CN.day(o)+' · '+ts.length)+'"><span class="n">'+d.getDate()+'</span><span class="dots">'+dots+'</span></button>';
+  }
+  TCN.render('#grid',h);
+}
+function rFlt(){
+  var F=[['all',T('Tất cả','All','すべて')],['mine',T('Của tôi','Mine','自分')],['open',T('Chưa xong','Open','未完了')]];
+  var h=F.map(function(f){return '<button class="chip tap'+(flt===f[0]?' sel':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join('');
+  if(sel!=null)h+='<button class="chip tap sel" data-d="clear">'+TCN.icon('calendar','sm')+CN.day(sel)+TCN.icon('x','sm')+'</button>';
+  TCN.render('#flt',h);
+}
+function rList(){
+  var ts=tasks().filter(function(t){return (flt!=='mine'||t.who==='u1')&&(flt!=='open'||!t.done)&&(sel==null||t.due===sel)});
+  var gs=[['over',T('Quá hạn','Overdue','期限切れ'),function(t){return t.due<0&&!t.done}],['0',T('Hôm nay','Today','今日'),function(t){return t.due===0||(t.due<0&&t.done)}],['1',T('Ngày mai','Tomorrow','明日'),function(t){return t.due===1}],['later',T('Sau đó','Later','それ以降'),function(t){return t.due>1}]];
+  var h='';
+  gs.forEach(function(g){
+    var it=ts.filter(g[2]);if(!it.length)return;
+    h+='<div class="du-g'+(g[0]==='over'?' over':'')+'">'+g[1]+'<span class="cn-count">'+it.length+'</span></div>';
+    it.sort(function(a,b){return a.due-b.due});
+    h+=it.map(function(t){
+      return '<div class="du-row cn-sw"><div class="cn-sw-bg du-bg"><span>'+TCN.icon('arrow_r','sm')+T('Ngày mai','Tomorrow','明日')+'</span><span>'+T('Bỏ hạn','Clear date','期限を外す')+TCN.icon('x','sm')+'</span></div><div class="cn-sw-front" data-id="'+t.id+'">'+CN.taskLine(t)+'<button class="du-link" data-open-note="'+t.id+'">'+TCN.icon('note','sm')+esc(CN.noteName(t.note))+TCN.icon('chevron_r','sm')+'</button></div></div>';
+    }).join('');
+  });
+  TCN.render('#list',h||'<div class="empty"><div class="art"><i data-icon="calendar_check" data-c="lg"></i></div><h3>'+T('Không có việc nào','Nothing here','該当なし')+'</h3><p>'+T('Không có công việc khớp bộ lọc hoặc ngày này.','No tasks match this filter or day.','フィルターまたは日付に一致するタスクはありません。')+'</p></div>');
+}
+function paint(){rGrid();rFlt();rList()}
+document.addEventListener('click',function(e){
+  var d=e.target.closest('[data-d]');if(d){var v=d.getAttribute('data-d');sel=v==='clear'||sel===parseInt(v,10)?null:parseInt(v,10);paint();return}
+  var f=e.target.closest('[data-f]');if(f){flt=f.getAttribute('data-f');rFlt();rList();return}
+  var n=e.target.closest('[data-open-note]');if(n){var t=CN.task(n.getAttribute('data-open-note'));TCN.go(CN.noteGo(t.note),'push')}
+});
+CN.onTick($('#list'),paint);
+CN.swipe($('#list'),function(id,dir){
+  var t=CN.task(id),prev=t.due;if(!TCN.can('editor')){TCN.toast({vi:'Bạn không có quyền thực hiện thao tác này',en:'You don’t have permission to do this',ja:'この操作の権限がありません'});return}
+  var nd=dir==='r'?1:null;CN.patch(id,{due:nd});CN.bumpPending(1);pulse=nd;paint();setTimeout(function(){pulse=null},700);
+  TCN.toast(dir==='r'?{vi:'Đã dời sang ngày mai — lịch cập nhật',en:'Moved to tomorrow — calendar updated',ja:'明日に移動 — カレンダーを更新'}:{vi:'Đã bỏ hạn — công việc rời khỏi lịch',en:'Due date cleared — task leaves the calendar',ja:'期限を外しました — カレンダーから消えます'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){CN.patch(id,{due:prev});paint()},ms:4000});
+});
+window.addEventListener('tcn:params',paint);window.addEventListener('cn:change',paint);
+paint();
+})();
+</script>
+</body>
+</html>

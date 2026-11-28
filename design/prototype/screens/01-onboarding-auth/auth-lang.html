@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chào mừng</title>
+<meta name="scr-id" content="SCR-AUTH-LANG">
+<meta name="scr-title" content="Chào mừng (có nút đổi ngôn ngữ)">
+<meta name="scr-area" content="01-onboarding-auth">
+<meta name="scr-us" content="US-1202,US-1201">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,unsupported">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* ===== khu AUTH: kiểu dùng chung (tiền tố au-) ===== */
+.au-stage{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.au-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.au-bg i:nth-child(1){width:62vmin;height:62vmin;left:-16vmin;top:-14vmin;background:var(--primary-soft);animation:au-drift 14s ease-in-out infinite alternate}
+.au-bg i:nth-child(2){width:50vmin;height:50vmin;right:-14vmin;bottom:6vmin;background:var(--accent-soft);animation:au-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes au-drift{to{transform:translate(6vmin,4vmin) scale(1.12)}}
+.au-col{width:100%;max-width:460px;margin:0 auto;padding:var(--s4) var(--s5)}
+.au-col.wide{max-width:960px}
+.au-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4)}
+.au-brand{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.au-h1{font-size:var(--t-display);font-weight:780;letter-spacing:-.025em;line-height:1.12}
+.au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
+@keyframes au-draw{to{stroke-dashoffset:0}}
+.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-rise{animation:au-rise .6s var(--ease) both}
+@keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
+@keyframes au-rot{to{transform:rotate(360deg)}}
+.au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
+.au-prov:active,.au-prov.press{transform:scale(.97)}
+.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
+.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
+:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov[disabled]{opacity:.55;pointer-events:none}
+.au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.au-note>svg{margin-top:1px;color:var(--ink-3)}
+.au-note.warn{background:var(--warn-soft);color:var(--warn)}.au-note.warn>svg{color:var(--warn)}
+.au-note.danger{background:var(--danger-soft);color:var(--danger)}.au-note.danger>svg{color:var(--danger)}
+.au-note.ok{background:var(--success-soft);color:var(--success)}.au-note.ok>svg{color:var(--success)}
+.au-note.info{background:var(--info-soft);color:var(--info)}.au-note.info>svg{color:var(--info)}
+.au-sim{margin-top:var(--s6);border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);color:var(--ink-3)}
+.au-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.au-sim summary::-webkit-details-marker{display:none}
+.au-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.au-bar .btn{flex:1 1 150px}
+.au-pop{animation:au-pop .5s var(--ease-spring) both}
+@keyframes au-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.au-shake{animation:au-shake .42s ease}
+@keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.run{background:transparent;color:var(--primary)}
+.au-tick.fail{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+:root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+
+.lg-grid{display:grid;gap:var(--s5);padding-top:var(--s6)}
+@media (min-width:760px){.lg-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:var(--s10);padding-top:var(--s10)}}
+.au-logo-sm{width:44px;height:44px}
+.lg-preview{margin-top:var(--s5);display:flex;flex-direction:column;align-items:center;gap:var(--s3)}
+.lg-phone{width:100%;max-width:300px;border-radius:26px;background:var(--surface);box-shadow:var(--shadow-2),inset 0 0 0 1px var(--line);padding:12px 0 56px;position:relative;overflow:hidden}
+.lg-phone.flip{animation:lg-flip .5s var(--ease)}
+@keyframes lg-flip{0%{opacity:.2;transform:translateY(8px) scale(.98)}100%{opacity:1;transform:none}}
+.lg-ab{display:flex;align-items:center;gap:8px;padding:2px 12px 8px}
+.lg-wsb{width:26px;height:26px;border-radius:8px;background:#0F766E;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.lg-h{padding:0 12px 6px;font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.lg-row{display:flex;gap:10px;padding:8px 12px;box-shadow:inset 0 1px 0 var(--line);align-items:center}
+.lg-fab{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;background:var(--primary);color:var(--primary-ink);border-radius:16px;padding:10px 14px;font-weight:650;font-size:var(--t-sm);box-shadow:var(--shadow-2)}
+.lg-date{display:flex;gap:6px;align-items:center;color:var(--ink-2)}
+.lg-opt{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;transition:box-shadow var(--dur-2),background var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.lg-opt:active{transform:scale(.98)}
+.lg-opt.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.lg-flag{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:.04em;color:var(--ink-2);flex:none}
+.lg-opt.on .lg-flag{background:var(--primary);color:var(--primary-ink)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main"><div class="content" style="padding:0">
+<div class="au-stage"><div class="au-bg"><i></i><i></i></div>
+<div class="au-col wide lg-grid">
+ <div class="lg-left">
+  <div class="au-rise"><div class="au-logo-sm"><svg class="au-logo " viewBox="0 0 96 96" width="44" height="44" aria-hidden="true">
+<rect x="6" y="6" width="84" height="84" rx="26" style="fill:var(--primary)"/>
+<rect x="24" y="26" width="48" height="46" rx="9" style="fill:var(--primary-ink)"/>
+<path d="M24 36a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v3H24z" style="fill:var(--accent)"/>
+<path class="au-draw" pathLength="1" d="M35 57l8 8 17-18" fill="none" style="stroke:var(--primary)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="22" r="3.4" style="fill:var(--primary-ink)"/><circle cx="60" cy="22" r="3.4" style="fill:var(--primary-ink)"/>
+</svg></div>
+  <h1 class="au-h1" style="margin-top:var(--s4)"><span data-vi="Chào mừng đến Team Calendar Notes" data-en="Welcome to Team Calendar Notes" data-ja="Team Calendar Notes へようこそ">Chào mừng đến Team Calendar Notes</span></h1>
+  <p class="au-sub" style="margin-top:var(--s2)"><span data-vi="Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc." data-en="Calendar and notes for your whole team — write together, plan together, keep working offline." data-ja="チームのためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。">Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc.</span></p></div>
+  <div class="lg-preview au-rise" style="animation-delay:.08s" aria-hidden="true">
+   <div class="lg-phone" id="lgPhone">
+    <div class="lg-ab"><span class="lg-wsb">H</span><b class="ellipsis">Studio Hoa Mai</b><span class="grow"></span><span class="badge primary" data-vi="Hôm nay" data-en="Today" data-ja="今日">Hôm nay</span></div>
+    <div class="lg-h"><span data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</span></div>
+    <div class="row gap2" style="padding:0 12px 8px"><span class="sync-pill"><i class="d"></i><span data-vi="Đã đồng bộ" data-en="Synced" data-ja="同期済み">Đã đồng bộ</span></span><span class="t-xs muted"><span data-vi="3 ghi chú" data-en="3 notes" data-ja="3件">3 ghi chú</span></span></div>
+    <div class="lg-row"><span class="ev-bar" style="background:var(--c1);min-height:34px"></span><div><div class="bold t-sm">Họp kế hoạch quý 4</div><div class="t-xs muted"><span data-vi="Công việc: Gửi báo giá" data-en="Task: Send the quote" data-ja="タスク：見積書を送る">Công việc: Gửi báo giá</span></div></div></div>
+    <div class="lg-row"><span class="ev-bar" style="background:var(--c3);min-height:34px"></span><div><div class="bold t-sm">顧客インタビューまとめ</div><div class="t-xs muted"><span data-vi="Người chỉnh sửa" data-en="Editor" data-ja="編集者">Người chỉnh sửa</span></div></div></div>
+    <div class="lg-fab"><i data-icon="plus" data-c="sm"></i><span data-vi="Tạo ghi chú" data-en="Create note" data-ja="ノートを作成">Tạo ghi chú</span></div>
+   </div>
+   <div class="lg-date t-sm"><i data-icon="clock" data-c="sm"></i><span id="lgDate"></span></div>
+  </div>
+ </div>
+ <div class="lg-right au-rise" style="animation-delay:.14s">
+  <button class="btn tonal block" id="lgLangBtn" data-open="mLang" style="min-height:56px;justify-content:space-between" aria-haspopup="dialog"><span class="row gap2"><i data-icon="globe" data-c="sm"></i><span><span data-vi="Ngôn ngữ" data-en="Language" data-ja="言語">Ngôn ngữ</span>: <b id="lgCur"></b></span></span><span data-vi="Đổi ngôn ngữ" data-en="Change language" data-ja="言語を変更">Đổi ngôn ngữ</span></button>
+  <div class="au-note info" style="margin-top:var(--s3)"><i data-icon="globe" data-c="sm"></i><span id="lgHint"></span></div>
+  <p class="t-xs muted" style="margin-top:var(--s3)"><span data-vi="Ghi chú bạn viết giữ nguyên, không bị dịch. Đổi lại được trong Cài đặt." data-en="Notes you write stay as written, never translated. Change it any time in Settings." data-ja="書いたノートは翻訳されません。設定からいつでも変更できます。">Ghi chú bạn viết giữ nguyên, không bị dịch. Đổi lại được trong Cài đặt.</span></p>
+ </div>
+</div></div>
+<div class="au-bar"><button class="btn primary" id="lgNext" data-go="SCR-AUTH-LOGIN"><span data-vi="Bắt đầu" data-en="Get started" data-ja="はじめる">Bắt đầu</span><i data-icon="arrow_r" data-c="sm"></i></button></div>
+</div></div>
+
+<div class="sheet" id="mLang" role="dialog" aria-labelledby="lgSh">
+ <div class="sheet-grab"></div>
+ <div class="sheet-h" id="lgSh" data-vi="Đổi ngôn ngữ" data-en="Change language" data-ja="言語を変更">Đổi ngôn ngữ</div>
+ <div class="sheet-body">
+<div class="col" style="gap:var(--s3)" id="lgOpts" role="radiogroup" aria-label="Ngôn ngữ giao diện" data-al-vi="Ngôn ngữ giao diện" data-al-en="Interface language" data-al-ja="表示言語">
+   <div class="opt lg-opt" role="radio" tabindex="0" data-group="lang" data-lang="vi" aria-checked="false"><span class="lg-flag">VI</span><div class="grow"><div class="bold" lang="vi">Tiếng Việt</div><div class="t-xs muted">Vietnamese · ベトナム語</div></div><span class="radio"></span></div>
+   <div class="opt lg-opt" role="radio" tabindex="0" data-group="lang" data-lang="en" aria-checked="false"><span class="lg-flag">EN</span><div class="grow"><div class="bold" lang="en">English</div><div class="t-xs muted">Tiếng Anh · 英語</div></div><span class="radio"></span></div>
+   <div class="opt lg-opt" role="radio" tabindex="0" data-group="lang" data-lang="ja" aria-checked="false"><span class="lg-flag">JA</span><div class="grow"><div class="bold" lang="ja">日本語</div><div class="t-xs muted">Tiếng Nhật · Japanese</div></div><span class="radio"></span></div>
+  </div>
+  <button class="btn primary block" data-close style="margin-top:var(--s4)"><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button>
+ </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+function AUREADY(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+function $1(s,r){return (r||document).querySelector(s)}
+function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+var DATES={vi:'Thứ Tư, 21/10/2026 · 14:30',en:'Wed, Oct 21, 2026 · 2:30 PM',ja:'2026年10月21日(水) · 14:30'};
+function sync(){
+  var lg=TCN.params.lang;
+  $a('.lg-opt').forEach(function(o){var on=o.getAttribute('data-lang')===lg;o.classList.toggle('on',on);o.setAttribute('aria-checked',on);var r=$1('.radio',o);if(r)r.classList.toggle('on',on)});
+  $1('#lgDate').textContent=DATES[lg]||DATES.en;
+  $1('#lgCur').textContent=({vi:'Tiếng Việt',en:'English',ja:'日本語'})[lg]||'English';
+  $1('#lgHint').textContent=TCN.params.state==='unsupported'?
+   L('Ngôn ngữ của máy (Français) chưa được hỗ trợ — app dùng English. Bạn có thể chọn tiếng khác.','Your device language (Français) isn’t supported yet, so the app uses English. You can pick another.','端末の言語（Français）は未対応のため、English を使用します。他の言語も選べます。'):
+   L('Đã chọn sẵn theo ngôn ngữ của máy. Chạm ngôn ngữ khác để xem thử ngay.','Preselected from your device language. Tap another to preview it instantly.','端末の言語に合わせて選択済みです。ほかの言語をタップするとすぐに試せます。');
+}
+function flip(){var p=$1('#lgPhone');p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip')}
+document.addEventListener('click',function(e){
+  var o=e.target.closest('.lg-opt');if(!o)return;
+  var lg=o.getAttribute('data-lang');if(lg===TCN.params.lang)return;
+  TCN.request({lang:lg});TCN.goal('language-chosen');
+});
+document.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&e.target.classList&&e.target.classList.contains('lg-opt')){e.preventDefault();e.target.click()}});
+window.addEventListener('tcn:params',function(){sync();flip()});
+AUREADY(function(){if(TCN.params.state==='unsupported'&&TCN.params.lang!=='en')TCN.request({lang:'en'});sync()});
+
+</script>
+</body>
+</html>

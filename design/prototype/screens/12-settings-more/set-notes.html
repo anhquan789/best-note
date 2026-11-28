@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghi chú</title>
+<meta name="scr-id" content="SCR-SET-NOTES">
+<meta name="scr-title" content="Cài đặt ghi chú">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-07,CS-01,US-0301,US-0304,US-0305,US-0307">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_dp.css">
+<style>
+.nt-paper{background:var(--surface);border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4);max-height:46vh;overflow:auto;overscroll-behavior:contain}
+@media (min-width:840px){.nt-paper{max-height:none}}
+.nt-doc{font-size:calc(var(--t-body) * var(--nt-fs,1));line-height:var(--nt-lh,1.65);overflow-wrap:anywhere;transition:font-size var(--dur-2) var(--ease),line-height var(--dur-2) var(--ease)}
+.nt-doc h3{font-size:calc(var(--t-title) * var(--nt-fs,1));font-weight:760;line-height:1.2;margin:0 0 .4em}
+.nt-doc p{margin:0 0 .6em}
+.nt-doc ul{margin:0 0 .6em;padding-left:1.3em}
+.nt-doc .cl{display:flex;gap:.5em;align-items:flex-start;margin:0 0 .15em}
+.nt-doc .bx{flex:none;width:1.05em;height:1.05em;margin-top:calc((var(--nt-lh,1.65) * 1em - 1.05em) / 2);border-radius:.28em;box-shadow:inset 0 0 0 2px var(--ink-3);display:flex;align-items:center;justify-content:center;color:var(--primary-ink)}
+.nt-doc .cl.d .bx{background:var(--primary);box-shadow:none}
+.nt-doc .cl.d .bx .ic{width:.8em;height:.8em}
+.nt-doc .cl.d .x{text-decoration:line-through;color:var(--ink-3)}
+.nt-px{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2);font-size:var(--t-xs);color:var(--ink-3)}
+.nt-px b{color:var(--ink);font-variant-numeric:tabular-nums}
+.nt-sl{display:flex;flex-direction:column;gap:2px}
+.nt-sl .top{display:flex;justify-content:space-between;font-size:var(--t-sm);font-weight:650}
+.nt-sl .top b{color:var(--primary);font-variant-numeric:tabular-nums}
+.nt-sl .ends{display:flex;justify-content:space-between;font-size:var(--t-xs);color:var(--ink-3)}
+.nt-try{display:flex;flex-direction:column;gap:var(--s2)}
+.nt-ta{width:100%;min-height:76px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);padding:var(--s3);font:inherit;color:var(--ink);resize:none;line-height:1.45}
+.nt-ta:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.nt-res{border-radius:var(--r-md);background:var(--surface-2);padding:var(--s3);min-height:56px;display:flex;flex-direction:column;gap:2px}
+.nt-res .ln{display:flex;align-items:center;gap:var(--s2);min-height:44px;animation:dppop var(--dur-3) var(--ease-spring) both;overflow-wrap:anywhere}
+.nt-res .ln.p{min-height:32px;color:var(--ink-2)}
+.nt-res .ck{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;margin:-8px 0 -8px -10px}
+.nt-res .ck i{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--ink-3);display:flex;align-items:center;justify-content:center;color:var(--primary-ink);transition:background var(--dur-2)}
+.nt-res .ln.d .ck i{background:var(--primary);box-shadow:none}
+.nt-res .ck i .ic{width:16px;height:16px;transform:scale(0);transition:transform var(--dur-2) var(--ease-spring)}
+.nt-res .ln.d .ck i .ic{transform:scale(1)}
+.nt-res .ln.d .tx{text-decoration:line-through;color:var(--ink-3)}
+.nt-sp{line-height:1.7;font-size:var(--t-body)}
+.nt-sp u{text-decoration:underline wavy var(--danger);text-underline-offset:4px}
+.nt-sp .fix{display:inline-flex;align-items:center;min-height:32px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--primary-soft);color:var(--primary);font-size:var(--t-xs);font-weight:700;margin-left:6px;animation:dppop var(--dur-3) var(--ease-spring) both}
+.nt-lau{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:var(--s2)}
+.nt-ph{border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 2px var(--ink-3);padding:8px;min-height:104px;display:flex;flex-direction:column;gap:5px;font-size:10px;position:relative;overflow:hidden;opacity:.55;transition:opacity var(--dur-3),box-shadow var(--dur-3),transform var(--dur-3) var(--ease-spring)}
+.nt-ph.on{opacity:1;box-shadow:inset 0 0 0 2px var(--primary);transform:scale(1.03)}
+.nt-ph b{display:block;height:7px;border-radius:4px;background:var(--surface-3)}.nt-ph b.h{background:var(--ink-2);width:60%}
+.nt-ph .cap{font-weight:700;color:var(--ink-2);line-height:1.2}
+.nt-ph .pill{align-self:flex-start;background:var(--accent-soft);color:var(--warn);border-radius:8px;padding:1px 5px;font-weight:700}
+.nt-ar{color:var(--ink-3);display:flex;justify-content:center}
+.nt-fd{display:flex;align-items:center;gap:var(--s2)}
+.nt-fd i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</h1>
+    <button class="icon-btn" data-menu="mDpMore" aria-label="Thêm" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他"><i data-icon="more_v"></i></button></header>
+  <div class="content"><div class="dp-wrap cols">
+    <div class="dp-cols" id="dpCols"></div>
+  </div></div>
+</div></div>
+<div class="menu" id="mDpMore">
+  <button class="mi" data-dp-resetgroup="notes"><i data-icon="refresh"></i><span data-vi="Đặt lại nhóm này" data-en="Reset this group" data-ja="このグループをリセット">Đặt lại nhóm này</span></button>
+  <button class="mi" data-go="SCR-SET-TEXT"><i data-icon="type"></i><span data-vi="Cỡ chữ cả app" data-en="App-wide text size" data-ja="アプリ全体の文字サイズ">Cỡ chữ cả app</span></button>
+  <button class="mi" data-go="SCR-SET-LOG"><i data-icon="history"></i><span data-vi="Nhật ký cài đặt" data-en="Settings log" data-ja="設定ログ">Nhật ký cài đặt</span></button>
+</div>
+<div class="dialog" id="dDpReset"></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_dp.js"></script>
+<script>
+(function(){
+if(!window.DP)return;
+var PF=TCNPrefs,t=DP.t,Q=DP.$,QA=DP.$$,o=function(vi,en,ja){return {vi:vi,en:en,ja:ja}};
+var dec=function(n){return String(n).replace('.',DP.lang()==='vi'?',':'.')};
+var tryText=DP.ls('nt-try');if(typeof tryText!=='string')tryText='[] Gửi báo giá cho 田中さん\n[x] Đặt phòng họp\nGhi chú thường';
+
+function doc(){
+  var ck='<span class="bx">'+DP.ic('check')+'</span>',bx='<span class="bx"></span>';
+  return '<div class="nt-doc" id="ntDoc"><h3>'+t('Họp kế hoạch quý 4','Q4 planning meeting','第4四半期の計画会議')+'</h3>'+
+   '<p>'+t('Mục tiêu: ra bản beta trước 15/12. Khách hàng Kuma muốn dùng được cả khi mất mạng.','Goal: ship the beta before Dec 15. Kuma wants it to work even offline.','目標：12月15日までにベータ版を出す。Kumaはオフラインでも使えることを希望。')+' 田中さんは日本語入力の確認をお願いします。</p>'+
+   '<ul><li>'+t('Chốt phạm vi tính năng','Lock the feature scope','機能の範囲を確定')+'</li><li>'+t('Phân công theo tuần','Assign work by week','週ごとに担当を決める')+'</li></ul>'+
+   '<div class="cl d">'+ck+'<span class="x">'+t('Đặt phòng họp Sen · 3F','Book Sen room · 3F','会議室「Sen」3階を予約')+'</span></div><div class="cl">'+bx+'<span class="x">'+t('Gửi báo giá cho khách','Send the quote to the client','見積書を顧客に送る')+'</span></div></div>'}
+function pvHtml(){return '<div class="dp-pv"><div class="dp-pv-h"><span class="live"></span>'+t('Xem trước: một ghi chú thật','Preview: a real note','プレビュー：実際のノート')+'</div><div class="nt-paper">'+doc()+'</div><div class="nt-px" id="ntPx"></div></div>'}
+function spHtml(on){var l=DP.lang(),u=function(x){return on?'<u>'+x+'</u>':x};
+  var fx=function(x){return on?'<span class="fix">'+DP.ic('check','sm')+x+'</span>':''};
+  if(l==='ja')return '<p class="nt-sp">見積書を金曜までに送る。<span class="dp-mini">（日本語は下線なし）</span></p>';
+  if(l==='en')return '<p class="nt-sp">We must '+u('recieve')+' the quote by Friday.'+fx('receive')+'</p>';
+  return '<p class="nt-sp">Kế '+u('hoạh')+' quý 4 cần chốt '+u('trươc')+' thứ Sáu.'+fx('hoạch')+'</p>'}
+
+function lines(){
+  var on=PF.get('notes.autoChecklist'),ta=Q('#ntTa'),v=ta?ta.value:tryText,out='',n=0;
+  v.split('\n').forEach(function(ln,i){if(ln===''&&i>0&&i===v.split('\n').length-1)return;
+    var m=on&&/^\[( |x|X)?\]\s?(.*)$/.exec(ln);
+    if(m){var d=/x/i.test(m[1]||'');out+='<div class="ln'+(d?' d':'')+'" data-i="'+i+'"><button class="ck" aria-label="'+DP.esc(t('Đánh dấu xong','Toggle done','完了を切り替え'))+'"><i>'+DP.ic('check')+'</i></button><span class="tx">'+DP.esc(m[2])+'</span></div>';n++}
+    else if(ln.trim())out+='<div class="ln p">'+DP.esc(ln)+'</div>'});
+  var r=Q('#ntRes');if(r)r.innerHTML=out||'<div class="ln p" style="opacity:.6">'+t('(chưa có gì)','(nothing yet)','（まだ何もありません）')+'</div>'}
+
+function sync(){
+  DP.syncChips();DP.syncSwitches();DP.refreshMeta();
+  var fs=PF.get('notes.fontScale'),lh=PF.get('notes.lineHeight'),d=Q('#ntDoc');
+  if(d){d.style.setProperty('--nt-fs',fs/100);d.style.setProperty('--nt-lh',lh)}
+  var s1=Q('#ntFsV'),s2=Q('#ntLhV'),r1=Q('#ntFs'),r2=Q('#ntLh');
+  if(s1)s1.textContent=fs+'%';if(s2)s2.textContent=dec(lh.toFixed(2).replace(/0$/,''));
+  if(r1&&+r1.value!==fs)r1.value=fs;if(r2&&+r2.value!==lh)r2.value=lh;
+  var px=Q('#ntPx');if(px){var sys=(parseInt(TCN.params.scale,10)||100);px.innerHTML='<span>'+t('Cỡ chữ thật:','Actual size:','実際のサイズ：')+' <b>'+Math.round(16*fs/100*sys/100*10)/10+' px</b></span><span>·</span><span>'+t('Cỡ hệ thống','System size','システム')+' <b>'+sys+'%</b> × '+t('ghi chú','notes','ノート')+' <b>'+fs+'%</b></span>'}
+  var sp=Q('#ntSp');if(sp)sp.innerHTML=spHtml(PF.get('notes.spell'));
+  var on=!!PF.get('notes.openLast');QA('.nt-ph').forEach(function(p){p.classList.toggle('on',(p.getAttribute('data-ph')==='last')===on)});
+  var fl=PF.get('notes.folder'),f=TCN_DATA.folders.filter(function(x){return x.id===fl})[0];
+  var fd=Q('#ntFd');if(fd)fd.innerHTML=f?'<span class="nt-fd"><i style="background:'+f.color+'"></i>'+DP.esc(f.name)+'</span>':t('Tất cả ghi chú (không thư mục)','All notes (no folder)','すべてのノート（フォルダーなし）');
+  lines();
+}
+function slider(k,min,max,step,idv,idr,end1,end2,aria){
+  return '<div class="nt-sl"><div class="top"><span>'+DP.label(k)+'</span><b id="'+idv+'"></b></div><input class="slider" id="'+idr+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" aria-label="'+DP.esc(aria)+'"><div class="ends"><span>'+end1+'</span><span>'+end2+'</span></div></div>'}
+function build(){
+  var m='';
+  m+='<div class="dp-h">'+t('Ghi chú mới','New notes','新しいノート')+'</div><div class="dp-card dp-rise">';
+  var fo=[{v:'',l:o('Không thư mục','No folder','フォルダーなし'),ic:'notes'}].concat(TCN_DATA.folders.map(function(f){return {v:f.id,l:f.name,ic:'folder'}}));
+  m+=DP.row({k:'notes.folder',ic:'folder',t:o('Thư mục mặc định','Default folder','既定のフォルダー'),d:o('Ghi chú tạo mới tự vào đây. Chọn lại thư mục khi lưu thì vẫn được.','New notes land here. You can still pick another folder when saving.','新しいノートは自動でここに入ります。保存時に別のフォルダーも選べます。'),body:DP.chips('notes.folder',fo)+'<div class="dp-sample"><span>'+t('Ghi chú mới vào:','New notes go to:','新規ノートの保存先：')+'</span><b id="ntFd"></b></div><button class="btn text sm" data-go="SCR-NOTE-FOLDERS" style="align-self:flex-start;padding:0">'+DP.ic('chevron_r','sm')+'<span>'+t('Quản lý thư mục','Manage folders','フォルダーを管理')+'</span></button>'});
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Cách chữ hiện ra','How text looks','文字の見え方')+'</div><div class="dp-card dp-rise" style="animation-delay:40ms">';
+  m+=DP.row({k:'notes.fontScale',ic:'type',t:o('Cỡ chữ trong trình soạn thảo','Editor text size','エディターの文字サイズ'),d:o('Chỉ đổi vùng soạn thảo; cỡ chữ cả app chỉnh ở Cỡ chữ và trợ năng.','Only changes the editor; app-wide size lives in Text size & accessibility.','エディターのみ変更します。アプリ全体は「文字サイズとアクセシビリティ」で調整します。'),body:slider('notes.fontScale',80,160,5,'ntFsV','ntFs','80%','160%',DP.label('notes.fontScale'))});
+  m+=DP.row({k:'notes.lineHeight',ic:'list',t:o('Giãn dòng','Line spacing','行間'),d:o('Thoáng hơn dễ đọc ghi chú dài; chặt hơn xem được nhiều dòng.','Looser reads easier; tighter fits more on screen.','ゆったりすると読みやすく、詰めるとたくさん表示できます。'),body:slider('notes.lineHeight',1.3,2,0.05,'ntLhV','ntLh','1,3','2,0',DP.label('notes.lineHeight'))});
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Khi gõ','While typing','入力中')+'</div><div class="dp-card dp-rise" style="animation-delay:80ms">';
+  m+=DP.row({k:'notes.autoChecklist',ic:'checklist',t:o('Gõ “[]” tự thành checklist','Type “[]” to start a checklist','「[]」でチェックリスト'),d:o('Gõ [] rồi cách ở đầu dòng; [x] là đã xong. Thử ngay bên dưới.','Type [] and a space at the start of a line; [x] means done. Try it below.','行頭で[]とスペースを入力。[x]は完了です。下で試せます。'),ctl:DP.sw('notes.autoChecklist'),sw:true,
+    body:'<div class="nt-try"><textarea class="nt-ta" id="ntTa" rows="3" aria-label="'+DP.esc(t('Ô thử gõ checklist','Checklist practice box','チェックリスト練習欄'))+'" placeholder="'+DP.esc(t('Gõ: [] mua sữa','Type: [] buy milk','入力：[] 牛乳を買う'))+'"></textarea><div class="nt-res" id="ntRes" aria-live="polite"></div></div>'});
+  m+=DP.row({k:'notes.spell',ic:'check',t:o('Kiểm tra chính tả','Spell check','スペルチェック'),d:o('Gạch chân lượn sóng từ nghi sai (tiếng Việt, English). Tiếng Nhật không gạch.','Wavy underline for suspected typos (Vietnamese, English). Japanese isn’t underlined.','誤字の疑いがある語に波線を引きます（ベトナム語・英語）。日本語は対象外です。'),ctl:DP.sw('notes.spell'),sw:true,body:'<div class="dp-sample" id="ntSp" style="display:block"></div>'});
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Khi mở app','When the app opens','アプリを開いたとき')+'</div><div class="dp-card dp-rise" style="animation-delay:120ms">';
+  m+=DP.row({k:'notes.openLast',ic:'edit',t:o('Mở lại ghi chú đang sửa dở','Reopen the last note','最後のノートを開く'),d:o('Vào app là tiếp tục đúng chỗ đang viết, không phải tìm lại.','Pick up right where you stopped writing, no searching.','アプリを開くと書きかけの場所から続けられます。'),ctl:DP.sw('notes.openLast'),sw:true,
+    body:'<div class="nt-lau"><div class="nt-ph" data-ph="list"><span class="cap">'+t('Danh sách ghi chú','Notes list','ノート一覧')+'</span><b class="h"></b><b></b><b></b><b></b></div><span class="nt-ar">'+DP.ic('arrow_r','sm')+'</span><div class="nt-ph" data-ph="last"><span class="cap">'+t('Họp kế hoạch quý 4','Q4 planning meeting','第4四半期の計画会議')+'</span><span class="pill">'+t('đang sửa dở','in progress','編集中')+'</span><b></b><b></b></div></div>'});
+  m+='</div>'+DP.footLinks();
+  Q('#dpCols').innerHTML='<div class="dp-aside" id="ntAside"></div><div class="dp-main"><div id="ntTop" class="dp-sticky"></div>'+m+'</div>';
+  var pv=document.createElement('div');pv.innerHTML=pvHtml();pv=pv.firstChild;
+  DP.dock(pv,Q('#ntTop'),Q('#ntAside'));
+  var ta=Q('#ntTa');ta.value=tryText;ta.addEventListener('input',function(){tryText=ta.value;DP.ls('nt-try',tryText);lines()});
+  Q('#ntRes').addEventListener('click',function(e){var b=e.target.closest('.ck');if(!b)return;var ln=b.parentNode,i=+ln.getAttribute('data-i'),a=ta.value.split('\n');a[i]=a[i].replace(/^\[( |x|X)?\]/,/x/i.test((/^\[( |x|X)?\]/.exec(a[i])||[])[1]||'')?'[]':'[x]');ta.value=a.join('\n');tryText=ta.value;DP.ls('nt-try',tryText);lines()});
+  [['ntFs','notes.fontScale',function(v){return +v},function(v){return v+'%'}],['ntLh','notes.lineHeight',function(v){return Math.round(+v*100)/100},function(v){return dec(v)}]].forEach(function(a){
+    var r=Q('#'+a[0]);r.addEventListener('input',function(){DP.live(a[1],a[2](r.value))});r.addEventListener('change',function(){DP.flush(a[1],a[3](a[2](r.value)))})});
+  sync();
+}
+DP.init();
+PF.on(function(){sync()});
+window.addEventListener('tcn:params',function(){build();TCN.audit()});
+build();
+})();
+</script>
+</body>
+</html>

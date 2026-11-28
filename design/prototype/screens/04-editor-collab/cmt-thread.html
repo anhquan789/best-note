@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luồng bình luận</title>
+<meta name="scr-id" content="SCR-CMT-THREAD">
+<meta name="scr-title" content="Luồng bình luận">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0603,US-0604,US-0605,US-0606">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,resolved,deleted">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style></style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại ghi chú" data-al-en="Back to note" data-al-ja="ノートに戻る" aria-label="Quay lại ghi chú"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Họp kế hoạch quý 4" data-en="Q4 planning meeting" data-ja="第4四半期の計画会議">Họp kế hoạch quý 4</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng" data-en="Offline — comments stay on this device and send when you’re back" data-ja="オフライン — コメントは端末に保存され、接続後に送信されます">Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng</span></div>
+  <div class="content ec-bd" id="bd"></div>
+</div></div>
+
+<div class="sheet" id="sh"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Bình luận" data-en="Comment" data-ja="コメント">Bình luận</span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="shB"></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$;
+function backdrop(hl){
+  $('#bd').innerHTML=EC.noteStatic(EC.CUR,EC.threads());
+  if(hl){var m=$('#bd mark.cm[data-th="'+hl+'"]');if(m){m.classList.add('flash');setTimeout(function(){m.scrollIntoView({block:'center'})},50)}}
+}
+
+var st=TCN.params.state,id=EC.q('t')||(st==='resolved'?'th2':st==='deleted'?'th6':'th1');
+function build(){
+  backdrop(id);
+  EC.threadView($('#shB'),id,{onJump:function(th){TCN.go('SCR-EDIT-NOTE','pop',{focus:th.id})},onChange:function(){backdrop(id)}});
+}
+EC.reRender(build);build();EC.sheetScreen('sh','SCR-EDIT-NOTE');
+
+})();
+</script>
+</body>
+</html>

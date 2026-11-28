@@ -1,0 +1,62 @@
+/* Design tokens — bản nháp prototype (T205p). Màu "mực & giấy": teal mực làm màu chính, hổ phách cho "hôm nay". */
+:root{
+  --font: system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP","Noto Sans",sans-serif;
+  --font-mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --fs: calc(1rem * var(--font-scale,1));          /* cỡ chữ động: lab đặt --font-scale 1…2 */
+  --t-display: calc(28px * var(--font-scale,1));
+  --t-title: calc(22px * var(--font-scale,1));
+  --t-h: calc(17px * var(--font-scale,1));
+  --t-body: calc(16px * var(--font-scale,1));
+  --t-sm: calc(14px * var(--font-scale,1));
+  --t-xs: calc(12px * var(--font-scale,1));
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:999px;
+  --touch: 48px;                                   /* NFR-020: ≥ 44pt iOS / 48dp Android */
+  --safe-top: 0px; --safe-bottom: 0px;             /* lab đặt theo thiết bị */
+
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --dur-1:120ms; --dur-2:220ms; --dur-3:340ms;
+
+  /* Light */
+  --bg:#FAF8F4;            /* giấy */
+  --surface:#FFFFFF;
+  --surface-2:#F3F0EA;
+  --surface-3:#E9E5DD;
+  --ink:#1B2024;
+  --ink-2:#4A545C;
+  --ink-3:#7A858D;         /* chữ phụ (tỷ lệ tương phản ≥ 4.5 trên --bg) */
+  --line:#E3DED5;
+  --primary:#0F766E;       /* teal mực */
+  --primary-ink:#FFFFFF;
+  --primary-soft:#D9F0EC;
+  --accent:#F59E0B;        /* hổ phách: hôm nay, nhắc việc */
+  --accent-soft:#FDEFD0;
+  --danger:#C62828; --danger-soft:#FBE3E1;
+  --success:#2E7D32; --success-soft:#E1F2E2;
+  --warn:#B26A00; --warn-soft:#FFF0D6;
+  --info:#1D5FBF; --info-soft:#E1ECFB;
+  --scrim:rgba(20,24,28,.45);
+  --shadow-1:0 1px 2px rgba(20,24,28,.08),0 1px 1px rgba(20,24,28,.04);
+  --shadow-2:0 6px 20px rgba(20,24,28,.12),0 2px 6px rgba(20,24,28,.06);
+  --shadow-3:0 16px 48px rgba(20,24,28,.22);
+  /* 8 màu sự kiện / thẻ */
+  --c1:#0F766E; --c2:#2563EB; --c3:#7C3AED; --c4:#DB2777; --c5:#EA580C; --c6:#CA8A04; --c7:#16A34A; --c8:#475569;
+  /* màu con trỏ cộng tác */
+  --u1:#E4572E; --u2:#2E86AB; --u3:#8E44AD; --u4:#2A9D8F; --u5:#C9A227;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --bg:#121518; --surface:#1B1F23; --surface-2:#242A2F; --surface-3:#2E353B;
+  --ink:#ECEFF1; --ink-2:#B4BDC4; --ink-3:#8C979F; --line:#2E353B;
+  --primary:#3FC1B3; --primary-ink:#06201D; --primary-soft:#173A36;
+  --accent:#FBBF24; --accent-soft:#3A2E10;
+  --danger:#FF8A80; --danger-soft:#3E1F1D; --success:#81C784; --success-soft:#1D3320;
+  --warn:#FFB74D; --warn-soft:#3A2C12; --info:#8AB4F8; --info-soft:#1B2B45;
+  --scrim:rgba(0,0,0,.6);
+  --shadow-1:0 1px 2px rgba(0,0,0,.5); --shadow-2:0 8px 24px rgba(0,0,0,.5); --shadow-3:0 18px 50px rgba(0,0,0,.65);
+  --c1:#3FC1B3; --c2:#7AA7FF; --c3:#B79BFF; --c4:#FF8CC1; --c5:#FF9B66; --c6:#E6C14D; --c7:#6FD98C; --c8:#A5B4C4;
+  color-scheme: dark;
+}
+:root[data-motion="reduce"]{ --dur-1:0ms; --dur-2:0ms; --dur-3:0ms; }

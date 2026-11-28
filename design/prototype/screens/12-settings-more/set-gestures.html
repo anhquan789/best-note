@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cử chỉ</title>
+<meta name="scr-id" content="SCR-SET-GESTURES">
+<meta name="scr-title" content="Cử chỉ và phản hồi">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-05,CS-01,US-0309,US-0311,NFR-020">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,duplicate">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_pz.css">
+<style>
+.pg-grid{display:flex;flex-direction:column;gap:var(--s3);padding:0 var(--s4);max-width:1040px;margin:0 auto;width:100%}
+body.wide .pg-grid{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:var(--s4);align-items:start}
+body.wide .pg-demo{grid-column:1;grid-row:1 / span 6;position:sticky;top:var(--s2)}
+body.wide .pg-side{grid-column:2}
+.pg-side{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.pg-roleban{border-radius:var(--r-lg)}
+/* ===== Hàng ghi chú mẫu có vuốt ===== */
+.pg-hint{font-size:var(--t-xs);color:var(--ink-3);margin:0 0 var(--s3);line-height:1.5}
+.pg-hint b{color:var(--ink-2)}
+.pg-list{border-radius:var(--r-lg);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface-3);position:relative;min-height:68px}
+.pg-row{position:relative;overflow:hidden;height:74px;transition:height var(--dur-3) var(--ease),opacity var(--dur-2);background:var(--surface-3)}
+.pg-row+.pg-row{box-shadow:inset 0 1px 0 var(--line)}
+.pg-row.gone{height:0;opacity:0}
+.pg-row.born{animation:pgborn .5s var(--ease) both}
+@keyframes pgborn{from{height:0;opacity:0}to{height:74px;opacity:1}}
+.pg-under{position:absolute;inset:0;display:flex}
+.pg-u{flex:1;display:none;align-items:center;gap:var(--s2);padding:0 var(--s5);font-weight:750;font-size:var(--t-sm)}
+.pg-u .gl{transition:transform var(--dur-2) var(--ease-spring);display:flex}
+.pg-row.dir-r .pg-u.l{display:flex}
+.pg-row.dir-l .pg-u.r{display:flex;justify-content:flex-end;text-align:right}
+.pg-row.armed .pg-u .gl{transform:scale(1.35)}
+.a-trash{background:var(--danger);color:var(--bg)}
+.a-pin{background:var(--accent);color:#1B2024}
+.a-pinp{background:var(--primary);color:var(--primary-ink)}
+.a-move{background:var(--info);color:var(--bg)}
+.a-none{background:var(--surface-3);color:var(--ink-2)}
+.a-lock{background:var(--surface-3);color:var(--ink-2)}
+.pg-front{position:relative;background:var(--surface);display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);height:100%;touch-action:pan-y;will-change:transform;transition:transform var(--dur-3) var(--ease-spring);outline-offset:-3px;cursor:grab}
+.pg-row.dragging .pg-front{transition:none;cursor:grabbing}
+.pg-row.sel .pg-front{background:var(--primary-soft)}
+.pg-bar{width:4px;align-self:stretch;margin:6px 0;border-radius:2px;flex:none}
+.pg-tx{flex:1;min-width:0}
+.pg-tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-tx .pg-pv{display:flex;align-items:center;gap:6px;font-size:var(--t-sm);color:var(--ink-3);min-width:0}
+.pg-pv .pv{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-tr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;font-size:var(--t-xs);color:var(--ink-3)}
+.pg-pinned{color:var(--accent)}
+.pg-pinned.personal{color:var(--primary)}
+.pg-chk{width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:none;align-items:center;justify-content:center;flex:none}
+.pg-row.sel .pg-chk{display:flex;animation:pzpop var(--dur-3) var(--ease-spring) both}
+.pg-fold{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--t-xs);padding:0 6px;border-radius:var(--r-pill);background:var(--surface-2);color:var(--ink-2)}
+.pg-empty{padding:var(--s6) var(--s4);text-align:center;color:var(--ink-3);font-size:var(--t-sm);background:var(--surface)}
+.pg-demofoot{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);min-height:56px;position:relative}
+.pg-selbar{display:none;align-items:center;gap:var(--s2);padding:var(--s1) var(--s2) var(--s1) var(--s3);margin-bottom:var(--s3);border-radius:var(--r-pill);background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:var(--t-sm)}
+.pg-selbar.show{display:flex}
+.pg-fab{min-width:56px;height:56px;border-radius:18px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s4);font-weight:700;box-shadow:var(--shadow-2);transition:transform var(--dur-2) var(--ease-spring);margin-left:auto;flex:none}
+.pg-fab:active{transform:scale(.92)}
+body[data-hand="L"] .pg-fab{margin-left:0;margin-right:auto;order:-1}
+.pg-peek{position:absolute;left:var(--s4);right:var(--s4);top:50%;z-index:8;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-3);padding:var(--s4);transform:translateY(-50%) scale(.92);opacity:0;pointer-events:none;transition:all var(--dur-2) var(--ease-spring)}
+.pg-peek.show{opacity:1;transform:translateY(-50%) scale(1)}
+.pg-peek b{display:block;font-size:var(--t-h)}
+.pg-peek p{color:var(--ink-2);font-size:var(--t-sm);margin-top:var(--s1)}
+.pg-demowrap{position:relative}
+/* ===== Bộ chọn ===== */
+.pg-ctl .pz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));overflow:visible}
+@media (max-width:340px){.pg-ctl .pz-opts{display:flex;overflow-x:auto}}
+.pg-ctl .pz-opt{flex:1 0 108px}
+.pg-ctl .pz-opt .pz-lk{position:absolute;top:6px;left:6px;color:var(--ink-3)}
+.pg-ctl .pz-opt[aria-disabled="true"]{background:var(--surface-2);box-shadow:none}
+.pg-ctl .pz-opt.warnring.on{box-shadow:inset 0 0 0 2px var(--warn)}
+.pg-eff{margin-top:var(--s3);font-size:var(--t-sm);color:var(--ink-2);display:flex;gap:var(--s2);align-items:flex-start}
+.pg-il .il-r{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.il-t{fill:var(--danger)}.il-p{fill:var(--accent)}.il-m{fill:var(--info)}.il-n{fill:var(--surface-3)}.il-s{fill:var(--primary)}
+.pg-il .il-ln{fill:var(--ink-3);opacity:.5}
+.pg-opt-anim svg.pz-il{animation:pgnudge .9s var(--ease) 1}
+@keyframes pgnudge{0%{transform:translateX(0)}30%{transform:translateX(5px)}60%{transform:translateX(-4px)}100%{transform:none}}
+.pg-dup{display:none;align-items:flex-start;flex-wrap:wrap;gap:var(--s2);border-radius:var(--r-lg);padding:var(--s3) var(--s4)}
+.pg-dup.show{display:flex;animation:pzrise var(--dur-3) var(--ease) both}
+.pg-dup .tx{flex:1 1 200px;min-width:0}
+.pg-dup .acts{display:flex;flex-wrap:wrap;gap:var(--s2);width:100%}
+.pg-dup .acts .btn{flex:1 1 140px}
+.pg-danger{display:none;border-radius:var(--r-lg);padding:var(--s3) var(--s4);gap:var(--s3);align-items:flex-start;background:var(--danger-soft);color:var(--danger)}
+.pg-danger.show{display:flex}
+.pg-danger .tx{flex:1;min-width:0;font-size:var(--t-sm);color:var(--ink)}
+.pg-danger b{color:var(--danger)}
+/* ===== Rung / âm thanh ===== */
+.pg-fb{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.pg-fb .txt{flex:1 1 160px;min-width:0}
+.pg-fb .t1{font-weight:650;display:block}.pg-fb .t2{font-size:var(--t-sm);color:var(--ink-3);display:block}
+.pg-try{min-width:84px}
+.pg-phone{width:44px;height:64px;border-radius:12px;border:3px solid var(--ink-2);position:relative;flex:none;background:var(--surface-2)}
+.pg-phone::before{content:"";position:absolute;left:10px;right:10px;top:12px;height:5px;border-radius:3px;background:var(--ink-3);opacity:.6;box-shadow:0 10px 0 var(--ink-3),0 20px 0 var(--ink-3)}
+.pg-phone.buzzing{animation:pzshake .42s linear 3}
+.pg-phone.buzzing::after{content:"";position:absolute;inset:-10px;border-radius:18px;border:2px dashed var(--primary);animation:pzpop .4s var(--ease-spring) both}
+.pg-caps{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.pg-snd{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.pg-snd .btn{flex:1 1 90px}
+.pg-sep{height:1px;background:var(--line);margin:var(--s4) 0}
+.pg-ctl .pz-swrow{padding:0}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Cử chỉ và phản hồi" data-en="Gestures & feedback" data-ja="ジェスチャーとフィードバック">Cử chỉ và phản hồi</h1>
+    <button class="icon-btn" id="btnResetTop" aria-label="Đặt lại cử chỉ" data-al-vi="Đặt lại cử chỉ" data-al-en="Reset gestures" data-al-ja="ジェスチャーをリセット"><i data-icon="refresh"></i></button>
+  </header>
+  <div class="pz-g1"><i data-icon="flag" data-c="sm"></i><span class="pz-mini" data-vi="Đề xuất CS-05 — chờ Quan duyệt ở G1 (GQ-33)" data-en="Proposal CS-05 — awaiting Quan’s approval at G1 (GQ-33)" data-ja="提案 CS-05 — G1（GQ-33）での承認待ち">Đề xuất CS-05 — chờ Quan duyệt ở G1 (GQ-33)</span></div>
+  <div class="content" id="scroller"><div class="pg-grid">
+
+    <section class="pz-card pg-demo" id="demo">
+      <div class="pz-ch"><h2 class="pz-t" data-vi="Thử ngay trên ghi chú mẫu" data-en="Try it on sample notes" data-ja="サンプルのノートで試す">Thử ngay trên ghi chú mẫu</h2><span class="role-badge" data-role-text></span></div>
+      <p class="pg-hint" id="hint"></p>
+      <div class="pg-selbar" id="selbar" aria-live="polite"><i data-icon="check" data-c="sm"></i><span id="selTx" class="grow"></span><button class="btn text sm" id="btnUnsel"><span data-vi="Bỏ chọn" data-en="Clear" data-ja="解除">Bỏ chọn</span></button></div>
+      <div class="pg-demowrap">
+        <div class="pg-list" id="list" role="list"></div>
+        <div class="pg-peek" id="peek" aria-hidden="true"></div>
+      </div>
+      <div class="pg-demofoot">
+        <button class="btn text sm" id="btnRestore"><i data-icon="refresh" data-c="sm"></i><span data-vi="Khôi phục ghi chú mẫu" data-en="Restore sample notes" data-ja="サンプルを元に戻す">Khôi phục ghi chú mẫu</span></button>
+        <button class="pg-fab" id="fab" data-role-min="editor" aria-label="Nút +" data-al-vi="Nút + (tạo mới)" data-al-en="+ button (create)" data-al-ja="＋ボタン（新規作成）"><i data-icon="plus"></i></button>
+      </div>
+      <p class="pz-mini" id="fabLock" style="display:none"></p>
+    </section>
+
+    <div class="pg-side">
+      <div class="banner warn pg-roleban hide" id="roleBan"><i data-icon="lock" data-c="sm"></i><span data-vi="Bạn đang là Người xem: cử chỉ Xóa và Chuyển thư mục bị khóa vì đây là ghi chú chung. Ghim vẫn dùng được và chỉ lưu riêng cho bạn." data-en="You are a Viewer: Delete and Move gestures are locked because these are shared notes. Pinning still works and is saved just for you." data-ja="あなたは閲覧者です。共有ノートのため、削除・移動のジェスチャーはロックされています。ピン留めは自分だけに保存されます。">Bạn đang là Người xem: cử chỉ Xóa và Chuyển thư mục bị khóa vì đây là ghi chú chung. Ghim vẫn dùng được và chỉ lưu riêng cho bạn.</span></div>
+
+      <div class="banner warn pg-dup" id="dup" role="alert"><i data-icon="alert" data-c="sm"></i><span class="tx" id="dupTx"></span><span class="acts"><button class="btn tonal sm" id="btnDupFix"></button><button class="btn text sm" id="btnDupKeep"><span data-vi="Giữ nguyên" data-en="Keep both" data-ja="そのままにする">Giữ nguyên</span></button></span></div>
+
+      <section class="pz-card pg-ctl" id="cSwipeL"></section>
+      <section class="pz-card pg-ctl" id="cSwipeR"></section>
+      <div class="pg-danger" id="danger"><i data-icon="trash"></i><div class="tx"><b data-vi="Xóa luôn có Hoàn tác — không tắt được." data-en="Delete always comes with Undo — it can’t be turned off." data-ja="削除には必ず「元に戻す」が付きます（オフにはできません）。">Xóa luôn có Hoàn tác — không tắt được.</b> <span id="dangerTx"></span></div></div>
+      <section class="pz-card pg-ctl" id="cLong"></section>
+      <section class="pz-card pg-ctl" id="cFab"></section>
+
+      <section class="pz-card pg-ctl" id="cFb">
+        <div class="pz-ch"><h2 class="pz-t" data-vi="Rung và âm thanh" data-en="Haptics & sounds" data-ja="振動とサウンド">Rung và âm thanh</h2><i class="pz-dot" data-dot="fb.haptics"></i><i class="pz-dot" data-dot="fb.sounds"></i><span data-scope="fb.haptics"></span></div>
+        <div class="pg-fb">
+          <span class="pg-phone" id="phone" aria-hidden="true"></span>
+          <span class="txt"><span class="t1" data-vi="Rung phản hồi" data-en="Haptic feedback" data-ja="触覚フィードバック">Rung phản hồi</span><span class="t2" data-vi="Rung nhẹ khi vuốt chạm ngưỡng, khi xong việc và khi xóa." data-en="A light buzz when a swipe reaches its threshold, when done, and on delete." data-ja="スワイプがしきい値に達したとき、完了時、削除時に軽く振動します。">Rung nhẹ khi vuốt chạm ngưỡng, khi xong việc và khi xóa.</span></span>
+          <button class="btn tonal sm pg-try" id="btnBuzz"><i data-icon="play" data-c="sm"></i><span data-vi="Thử rung" data-en="Try buzz" data-ja="振動を試す">Thử rung</span></button>
+          <span class="switch-hit"><span class="switch" id="swHap" role="switch" tabindex="0" aria-checked="false" aria-label="Rung phản hồi" data-al-vi="Rung phản hồi" data-al-en="Haptic feedback" data-al-ja="触覚フィードバック"></span></span>
+        </div>
+        <div class="pg-caps" id="caps"></div>
+        <div class="pg-sep"></div>
+        <div class="pz-swrow"><span class="txt"><span class="t1" data-vi="Âm thanh thao tác" data-en="Interface sounds" data-ja="操作音">Âm thanh thao tác</span><span class="t2" data-vi="Tiếng “tích” rất nhỏ khi vuốt, xong và xóa. Tôn trọng chế độ im lặng của máy." data-en="A very soft tick on swipe, done and delete. Respects your device’s silent mode." data-ja="スワイプ・完了・削除でごく小さな音が鳴ります。端末のサイレントモードに従います。">Tiếng “tích” rất nhỏ khi vuốt, xong và xóa. Tôn trọng chế độ im lặng của máy.</span></span><span class="switch-hit"><span class="switch" id="swSnd" role="switch" tabindex="0" aria-checked="false" aria-label="Âm thanh thao tác" data-al-vi="Âm thanh thao tác" data-al-en="Interface sounds" data-al-ja="操作音"></span></span></div>
+        <div class="pg-snd">
+          <button class="btn outline sm" data-snd="tap"><i data-icon="play" data-c="sm"></i><span data-vi="Chạm" data-en="Tap" data-ja="タップ">Chạm</span></button>
+          <button class="btn outline sm" data-snd="done"><i data-icon="play" data-c="sm"></i><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button>
+          <button class="btn outline sm" data-snd="del"><i data-icon="play" data-c="sm"></i><span data-vi="Xóa" data-en="Delete" data-ja="削除">Xóa</span></button>
+        </div>
+      </section>
+
+      <section class="pz-card">
+        <div class="pz-btnrow"><button class="btn outline" id="btnReset"><i data-icon="refresh" data-c="sm"></i><span data-vi="Đặt lại cử chỉ về mặc định" data-en="Reset gestures to default" data-ja="ジェスチャーを標準に戻す">Đặt lại cử chỉ về mặc định</span></button></div>
+        <p class="pz-note mt4"><i data-icon="info" data-c="sm"></i><span data-vi="Cử chỉ là tùy chọn trợ giúp, không phải cách duy nhất: mọi việc vẫn làm được bằng menu. Chỉ lưu trên máy này." data-en="Gestures are an optional shortcut, never the only way: everything is still available from the menu. Stored on this device only." data-ja="ジェスチャーは補助的なショートカットで、メニューからも同じ操作ができます。この端末にのみ保存されます。">Cử chỉ là tùy chọn trợ giúp, không phải cách duy nhất: mọi việc vẫn làm được bằng menu. Chỉ lưu trên máy này.</span></p>
+      </section>
+      <div class="pz-gap"></div>
+    </div>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="shMove"><div class="grab"></div><div class="sheet-h" data-vi="Chuyển tới thư mục" data-en="Move to folder" data-ja="フォルダへ移動">Chuyển tới thư mục</div><div class="sheet-body"><div class="list" id="folders" style="margin:0"></div></div><div class="sheet-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button></div></div>
+<div class="menu" id="mRow">
+  <button class="mi" data-m="pin"><i data-icon="pin" data-c="sm"></i><span data-vi="Ghim / bỏ ghim" data-en="Pin / unpin" data-ja="ピン留め／解除">Ghim / bỏ ghim</span></button>
+  <button class="mi" data-m="move"><i data-icon="folder" data-c="sm"></i><span data-vi="Chuyển thư mục" data-en="Move to folder" data-ja="フォルダへ移動">Chuyển thư mục</span></button>
+  <button class="mi" data-m="share"><i data-icon="share" data-c="sm"></i><span data-vi="Chia sẻ" data-en="Share" data-ja="共有">Chia sẻ</span></button>
+  <button class="mi danger" data-m="trash"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa" data-en="Delete" data-ja="削除">Xóa</span></button>
+</div>
+<div class="sheet" id="shQ"><div class="grab"></div><div class="sheet-h" data-vi="Ghi nhanh" data-en="Quick note" data-ja="クイックノート">Ghi nhanh</div><div class="sheet-body"><div class="field"><label for="qIn" data-vi="Một ý, một dòng" data-en="One idea, one line" data-ja="1行でメモ">Một ý, một dòng</label><input class="input" id="qIn" autocomplete="off" placeholder="Gọi lại cho 田中さん trước 17:00" data-ph-vi="Gọi lại cho 田中さん trước 17:00" data-ph-en="Call 田中さん back before 5 pm" data-ph-ja="17時までに田中さんへ折り返す"></div></div><div class="sheet-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn primary" id="qSave"><span data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</span></button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_pz.js"></script>
+<script>
+(function(){
+var t=PZ.t,$=PZ.$,$$=PZ.$$;
+var L3=function(a){return TCN.t({vi:a[0],en:a[1],ja:a[2]})};
+var ACT={
+ trash:{ic:'trash',cl:'a-trash',il:'il-t',n:['Xóa','Delete','削除'],d:['Có Hoàn tác','With Undo','元に戻せる']},
+ pin:{ic:'pin',cl:'a-pin',il:'il-p',n:['Ghim','Pin','ピン留め'],d:['Lên đầu danh sách','To the top','リストの先頭へ']},
+ move:{ic:'folder',cl:'a-move',il:'il-m',n:['Chuyển thư mục','Move to folder','フォルダへ移動'],d:['Chọn thư mục','Pick a folder','フォルダを選ぶ']},
+ none:{ic:'x',cl:'a-none',il:'il-n',n:['Không làm gì','Do nothing','何もしない'],d:['Tắt cử chỉ này','Turn this off','無効にする']},
+ select:{ic:'check',cl:'a-pin',il:'il-s',n:['Chọn nhiều','Select','選択'],d:['Chọn rồi thao tác hàng loạt','Select, then act in bulk','選んでまとめて操作']},
+ menu:{ic:'more',cl:'a-pin',il:'il-s',n:['Mở menu','Open menu','メニューを開く'],d:['Mọi thao tác','All actions','すべての操作']},
+ preview:{ic:'eye',cl:'a-pin',il:'il-s',n:['Xem nhanh','Quick look','プレビュー'],d:['Thả tay là đóng','Release to close','指を離すと閉じる']},
+ note:{ic:'note',il:'il-s',n:['Ghi chú trống','Blank note','空のノート'],d:['Mở trình soạn thảo','Open the editor','エディターを開く']},
+ checklist:{ic:'checklist',il:'il-s',n:['Checklist','Checklist','チェックリスト'],d:['Danh sách việc','A to-do list','やることリスト']},
+ event:{ic:'calendar',il:'il-s',n:['Sự kiện','Event','予定'],d:['Hôm nay, 1 giờ','Today, 1 hour','今日・1時間']},
+ quick:{ic:'sparkle',il:'il-s',n:['Ghi nhanh','Quick note','クイックノート'],d:['Gõ một dòng','Type one line','1行だけ入力']}
+};
+var PK=[{k:'gest.swipeL',id:'cSwipeL',kind:'swipeL',opts:['trash','pin','move','none']},{k:'gest.swipeR',id:'cSwipeR',kind:'swipeR',opts:['pin','trash','move','none']},{k:'gest.long',id:'cLong',kind:'long',opts:['select','menu','preview']},{k:'gest.fab',id:'cFab',kind:'fab',opts:['note','checklist','event','quick']}];
+var FOLD=TCN.data.folders;
+var NOTES=['n1','n3','n5'].map(function(id){return TCN.data.notes.filter(function(n){return n.id===id})[0]});
+var rows=[],nid=0,dupKeep=false;
+function canEdit(){return TCN.can('editor')}
+function blocked(a){return !canEdit()&&(a==='trash'||a==='move')}
+function eff(k){var a=TCNPrefs.get(k);return a}
+function actName(a){return L3(ACT[a].n)}
+function seed(){rows=NOTES.map(function(n){return {id:n.id,title:n.title,preview:n.preview,time:n.time,color:n.color,pinned:!!n.pinned,personal:false,folder:n.folder,sel:false,gone:false}})}
+
+/* ---------- minh họa SVG nhỏ ---------- */
+function gl(name,cx,cy,s,col){var d=(window.TCN_ICONS||{})[name]||'';return '<g transform="translate('+(cx-s/2)+','+(cy-s/2)+') scale('+(s/24)+')" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</g>'}
+function illus(kind,a){
+  var A=ACT[a],h='<svg class="pz-il pg-il" viewBox="0 0 56 40" aria-hidden="true">';
+  if(kind==='swipeL'||kind==='swipeR'){var L=kind==='swipeL';
+    h+='<rect x="2" y="7" width="52" height="26" rx="6" class="'+(A.il||'il-n')+'"/>'+gl(A.ic,L?45:11,20,13,a==='pin'?'#1B2024':'var(--bg)');
+    h+='<rect x="'+(L?2:20)+'" y="7" width="34" height="26" rx="6" class="il-r"/><rect x="'+(L?8:26)+'" y="14" width="18" height="3.5" rx="1.7" class="il-ln"/><rect x="'+(L?8:26)+'" y="21" width="12" height="3.5" rx="1.7" class="il-ln"/>';
+    h+='<path d="M'+(L?'27 36 l-5 0 m5 0 l-3 -3 m3 3 l-3 3':'29 36 l5 0 m-5 0 l3 -3 m-3 3 l3 3')+'" stroke="var(--ink-3)" stroke-width="1.6" fill="none" stroke-linecap="round"/>'}
+  else if(kind==='long'){
+    h+='<rect x="2" y="6" width="52" height="28" rx="6" class="il-r"/><rect x="8" y="13" width="22" height="3.5" rx="1.7" class="il-ln"/><rect x="8" y="21" width="14" height="3.5" rx="1.7" class="il-ln"/>';
+    h+='<circle cx="22" cy="20" r="12" fill="none" stroke="var(--primary)" stroke-width="1.5" opacity=".5"/><circle cx="22" cy="20" r="6" fill="var(--primary)" opacity=".85"/>'+'<circle cx="43" cy="20" r="9" class="'+A.il+'"/>'+gl(A.ic,43,20,11,'var(--primary-ink)')}
+  else{
+    h+='<rect x="6" y="8" width="26" height="26" rx="9" class="il-s"/>'+gl('plus',19,21,14,'var(--primary-ink)')+'<path d="M34 21 h6" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round"/><rect x="38" y="9" width="16" height="24" rx="5" class="il-r"/>'+gl(A.ic,46,21,11,'var(--primary)')}
+  return h+'</svg>';
+}
+
+/* ---------- dựng bộ chọn ---------- */
+function build(){
+  PK.forEach(function(p){
+    var d=TCNPrefs.defs[p.k],cur=TCNPrefs.get(p.k);
+    var h='<div class="pz-ch"><h2 class="pz-t">'+PZ.esc(TCNPrefs.text(d.label))+'</h2><i class="pz-dot" data-dot="'+p.k+'"></i><span data-scope="'+p.k+'"></span><button class="pz-reset hide" data-reset="'+p.k+'"><span>'+t('Đặt lại','Reset','リセット')+'</span></button></div>';
+    h+='<div class="pz-opts" role="radiogroup" aria-label="'+PZ.esc(TCNPrefs.text(d.label))+'" data-k="'+p.k+'">';
+    p.opts.forEach(function(a){var A=ACT[a],lock=blocked(a),sub=lock?t('Cần quyền Người chỉnh sửa','Editor role needed','編集者権限が必要'):(a==='pin'&&!canEdit()?t('Ghim riêng cho bạn','Pinned just for you','自分だけにピン留め'):L3(A.d));
+      h+='<button class="pz-opt'+(cur===a?' on':'')+'" role="radio" aria-checked="'+(cur===a)+'" data-a="'+a+'"'+(lock?' aria-disabled="true"':'')+'>'+(lock?'<span class="pz-lk">'+TCN.icon('lock','sm')+'</span>':'')+illus(p.kind,a)+'<span>'+L3(A.n)+'</span><span class="pz-sub">'+sub+'</span><span class="pz-ck">'+TCN.icon('check','sm')+'</span></button>'});
+    h+='</div><p class="pg-eff" data-eff="'+p.k+'"></p>';
+    $('#'+p.id).innerHTML=h;
+  });
+  PZ.fillScopes(document);
+}
+function effText(k){
+  var a=eff(k),A=ACT[a],kind=k.split('.')[1];
+  if(a==='none')return t('Cử chỉ này đang tắt — vuốt sẽ không làm gì.','This gesture is off — nothing happens.','このジェスチャーは無効です。何も起きません。');
+  if(blocked(a))return t('Bạn là Người xem nên cử chỉ “'+L3(A.n)+'” không có tác dụng với ghi chú chung.','You’re a Viewer, so “'+L3(A.n)+'” does nothing on shared notes.','閲覧者のため、共有ノートでは「'+L3(A.n)+'」は何も起きません。');
+  return t('Bây giờ: '+L3(A.n)+' — '+L3(A.d).toLowerCase()+'.','Now: '+L3(A.n)+' — '+L3(A.d)+'.','現在：'+L3(A.n)+'（'+L3(A.d)+'）');
+}
+function updatePickers(){
+  PK.forEach(function(p){var cur=TCNPrefs.get(p.k);
+    $$('#'+p.id+' .pz-opt').forEach(function(b){var on=b.getAttribute('data-a')===cur;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+    var e=$('[data-eff="'+p.k+'"]');if(e)e.innerHTML=TCN.icon('info','sm')+'<span>'+effText(p.k)+'</span>'});
+  var l=TCNPrefs.get('gest.swipeL'),r=TCNPrefs.get('gest.swipeR'),dup=l===r&&l!=='none';
+  ['cSwipeL','cSwipeR'].forEach(function(id){$$('#'+id+' .pz-opt.on').forEach(function(b){b.classList.toggle('warnring',dup&&!dupKeep)})});
+  var box=$('#dup');box.classList.toggle('show',dup&&!dupKeep);
+  if(dup){$('#dupTx').innerHTML='<b>'+t('Hai cử chỉ cùng làm một việc','Two gestures do the same thing','2つのジェスチャーが同じ操作です')+'</b> — '+t('vuốt trái và vuốt phải đều là “'+actName(l)+'”. Bạn có chủ ý không?','swipe left and swipe right are both “'+actName(l)+'”. Is that on purpose?','左スワイプと右スワイプがどちらも「'+actName(l)+'」です。意図したものですか？');
+    var alt=['pin','trash','move'].filter(function(a){return a!==l&&!blocked(a)})[0]||'none';$('#btnDupFix').setAttribute('data-alt',alt);
+    $('#btnDupFix').innerHTML='<span>'+t('Đổi vuốt phải sang “'+actName(alt)+'”','Set swipe right to “'+actName(alt)+'”','右スワイプを「'+actName(alt)+'」に')+'</span>'}
+  var dg=l==='trash'||r==='trash';$('#danger').classList.toggle('show',dg);
+  $('#dangerTx').textContent=t('Ghi chú bị xóa nằm trong Thùng rác '+TCNPrefs.get('ws.trashDays')+' ngày và khôi phục được.','Deleted notes stay in the Trash for '+TCNPrefs.get('ws.trashDays')+' days and can be restored.','削除したノートはゴミ箱に'+TCNPrefs.get('ws.trashDays')+'日間残り、復元できます。');
+  PZ.fillDots(document);PZ.fillScopes(document);
+  var hs=$('#swHap'),ss=$('#swSnd');[[hs,'fb.haptics'],[ss,'fb.sounds']].forEach(function(x){var on=!!TCNPrefs.get(x[1]);x[0].classList.toggle('on',on);x[0].setAttribute('aria-checked',on)});
+  hint();
+}
+function hint(){
+  var lk=t(' (khóa)',' (locked)','（ロック）');var ch=function(k){var a=eff(k);return actName(a)+(blocked(a)?lk:'')};
+  $('#hint').innerHTML=t('Vuốt trái = <b>'+ch('gest.swipeL')+'</b> · Vuốt phải = <b>'+ch('gest.swipeR')+'</b> · Nhấn giữ = <b>'+ch('gest.long')+'</b> · Nút + = <b>'+ch('gest.fab')+'</b>. Kéo hàng đủ xa để kích hoạt.','Swipe left = <b>'+ch('gest.swipeL')+'</b> · Swipe right = <b>'+ch('gest.swipeR')+'</b> · Long-press = <b>'+ch('gest.long')+'</b> · + button = <b>'+ch('gest.fab')+'</b>. Drag a row far enough to trigger it.','左スワイプ＝<b>'+ch('gest.swipeL')+'</b>・右スワイプ＝<b>'+ch('gest.swipeR')+'</b>・長押し＝<b>'+ch('gest.long')+'</b>・＋ボタン＝<b>'+ch('gest.fab')+'</b>。十分に引くと実行されます。');
+}
+function iconFor(a){return ACT[a]?ACT[a].ic:'x'}
+
+/* ---------- dựng danh sách mẫu ---------- */
+function underHTML(side){ /* side: 'l' = lộ khi vuốt phải (swipeR) ; 'r' = lộ khi vuốt trái (swipeL) */
+  var a=eff(side==='l'?'gest.swipeR':'gest.swipeL'),lock=blocked(a),A=ACT[a],cl=lock?'a-lock':(a==='pin'&&!canEdit()?'a-pinp':A.cl),ic=lock?'lock':A.ic;
+  var lb=lock?t('Bị khóa','Locked','ロック中'):(a==='pin'&&!canEdit()?t('Ghim riêng','Pin for me','自分用にピン'):L3(A.n));
+  return '<div class="pg-u '+side+' '+cl+'"><span class="gl">'+TCN.icon(ic)+'</span><span>'+lb+'</span></div>';
+}
+function renderList(){
+  var live=rows.filter(function(r){return !r.gone});
+  var h=rows.map(function(r){
+    if(r.gone)return '';
+    var f=r.folder?'<span class="pg-fold">'+PZ.esc(r.folder)+'</span>':'';
+    return '<div class="pg-row'+(r.sel?' sel':'')+(r.born?' born':'')+'" data-id="'+r.id+'" role="listitem">'+'<div class="pg-under">'+underHTML('l')+underHTML('r')+'</div>'+
+     '<div class="pg-front" tabindex="0" aria-label="'+PZ.esc(r.title)+'. '+PZ.esc(t('Dùng phím mũi tên trái/phải để vuốt, phím Menu để nhấn giữ.','Use the left/right arrow keys to swipe and the Menu key to long-press.','左右の矢印キーでスワイプ、メニューキーで長押し。'))+'"><i class="pg-bar" style="background:'+r.color+'"></i><span class="pg-tx"><b>'+PZ.esc(r.title)+'</b><span class="pg-pv"><span class="pv">'+PZ.esc(r.preview)+'</span>'+f+'</span></span><span class="pg-tr"><span>'+r.time+'</span>'+(r.pinned?'<span class="pg-pinned'+(r.personal?' personal':'')+'">'+TCN.icon(r.personal?'star':'pin','sm')+'</span>':'')+'</span><span class="pg-chk">'+TCN.icon('check','sm')+'</span></div></div>'}).join('');
+  if(!live.length)h='<div class="pg-empty">'+t('Không còn ghi chú mẫu — bấm “Khôi phục ghi chú mẫu”.','No sample notes left — press “Restore sample notes”.','サンプルのノートがありません。「サンプルを元に戻す」を押してください。')+'</div>';
+  $('#list').innerHTML=h;rows.forEach(function(r){delete r.born});
+  $$('.pg-row').forEach(bind);
+  var n=rows.filter(function(r){return r.sel&&!r.gone}).length;$('#selbar').classList.toggle('show',n>0);
+  $('#selTx').textContent=t('Đã chọn '+n+' ghi chú','Selected '+n+' note'+(n>1?'s':''),n+'件のノートを選択');
+}
+function byId(id){return rows.filter(function(r){return r.id===id})[0]}
+function rowEl(id){return $('.pg-row[data-id="'+id+'"]')}
+
+/* ---------- thực thi hành động ---------- */
+function denyToast(a){TCN.toast({vi:'Người xem không '+(a==='trash'?'xóa':'chuyển thư mục')+' được ghi chú chung',en:'Viewers can’t '+(a==='trash'?'delete':'move')+' shared notes',ja:'閲覧者は共有ノートを'+(a==='trash'?'削除':'移動')+'できません'},{ms:2200})}
+function doAction(a,id,from){
+  var r=byId(id);if(!r)return false;
+  if(a==='none'){var e=rowEl(id);if(e){e.classList.add('pz-shake');setTimeout(function(){e.classList.remove('pz-shake')},450)}
+    TCN.toast({vi:'Cử chỉ này chưa gán việc — chọn việc ở bên dưới',en:'This gesture has no action yet — pick one below',ja:'このジェスチャーには操作が未設定です。下で選んでください'},{ms:2200});return false}
+  if(blocked(a)){PZ.buzz([8,30,8]);denyToast(a);return false}
+  if(a==='trash'){
+    var el=rowEl(id);function after(){r.gone=true;renderList()}
+    if(el&&from!=='menu'&&!PZ.reduced()){el.querySelector('.pg-front').style.transform='translateX('+(from==='L'?-110:110)+'%)';setTimeout(function(){el.classList.add('gone');setTimeout(after,260)},180)}else{r.gone=true;if(el)el.classList.add('gone');setTimeout(renderList,PZ.reduced()?0:260)}
+    PZ.buzz([14,30,14]);PZ.tone('del');
+    TCN.toast({vi:'Đã xóa “'+r.title+'” — còn trong Thùng rác '+TCNPrefs.get('ws.trashDays')+' ngày',en:'Deleted “'+r.title+'” — kept in the Trash for '+TCNPrefs.get('ws.trashDays')+' days',ja:'「'+r.title+'」を削除しました（ゴミ箱に'+TCNPrefs.get('ws.trashDays')+'日間保存）'},{act:PZ.UNDO,fn:function(){r.gone=false;r.born=true;renderList();PZ.buzz(10)},ms:6000});
+    TCN.goal('gesture-delete-undo');return true}
+  if(a==='pin'){var was=r.pinned,wasP=r.personal;r.pinned=!r.pinned;r.personal=!canEdit()&&r.pinned;PZ.buzz(12);PZ.tone('done');
+    if(r.pinned){rows.splice(rows.indexOf(r),1);var firstUnp=rows.filter(function(x){return x.pinned}).length;rows.splice(0,0,r)}
+    renderList();
+    TCN.toast(r.pinned?(canEdit()?{vi:'Đã ghim “'+r.title+'”',en:'Pinned “'+r.title+'”',ja:'「'+r.title+'」をピン留めしました'}:{vi:'Đã ghim riêng cho bạn — người khác không thấy',en:'Pinned just for you — others can’t see it',ja:'自分だけにピン留めしました（他の人には見えません）'}):{vi:'Đã bỏ ghim',en:'Unpinned',ja:'ピン留めを解除しました'},{act:PZ.UNDO,fn:function(){r.pinned=was;r.personal=wasP;renderList()},ms:4200});return true}
+  if(a==='move'){moveId=id;PZ.buzz(8);TCN.open('shMove');return true}
+  if(a==='select'){r.sel=!r.sel;PZ.buzz(14);PZ.tone('tap');renderList();return true}
+  if(a==='menu'){var e2=rowEl(id);menuId=id;PZ.buzz(10);TCN.open('mRow',e2||document.body);return true}
+  if(a==='preview'){showPeek(r);return true}
+  return false;
+}
+var moveId=null,menuId=null;
+function folderList(){var cur=byId(moveId)?byId(moveId).folder:'';$('#folders').innerHTML=FOLD.map(function(f){return '<button class="list-item" data-f="'+PZ.esc(f.name)+'"><span class="lead" style="color:'+f.color+'">'+TCN.icon('folder')+'</span><span class="txt"><span class="t1">'+PZ.esc(f.name)+'</span></span>'+(cur===f.name?'<span class="trail">'+TCN.icon('check','sm')+'</span>':'')+'</button>'}).join('')}
+document.addEventListener('click',function(e){
+  var f=e.target.closest('#folders [data-f]');
+  if(f){var r=byId(moveId),old=r.folder;r.folder=f.getAttribute('data-f');TCN.close();renderList();PZ.tone('done');PZ.buzz(12);TCN.toast({vi:'Đã chuyển tới “'+r.folder+'”',en:'Moved to “'+r.folder+'”',ja:'「'+r.folder+'」へ移動しました'},{act:PZ.UNDO,fn:function(){r.folder=old;renderList()},ms:4200});return}
+  var m=e.target.closest('#mRow [data-m]');
+  if(m&&menuId){var id=menuId,k=m.getAttribute('data-m');TCN.close();
+    if(k==='share'){TCN.toast({vi:'Mở bảng chia sẻ (mô phỏng)',en:'Opening the share sheet (simulated)',ja:'共有シートを開きます（シミュレーション）'})}
+    else if(k==='trash'){doAction('trash',id,'menu')}
+    else if(k==='pin'){doAction('pin',id,'menu')}
+    else if(k==='move'){doAction('move',id,'menu')}
+    return}
+});
+$('#mRow').addEventListener('transitionend',function(){});
+/* nút Xóa trong menu bị khóa khi là Người xem */
+function menuLocks(){var tr=$('#mRow [data-m=trash]'),mv=$('#mRow [data-m=move]');[tr,mv].forEach(function(b){b.disabled=!canEdit();b.style.opacity=canEdit()?'':'.45'})}
+
+/* ---------- xem nhanh (giữ để mở, thả để đóng) ---------- */
+function showPeek(r){var p=$('#peek');p.innerHTML='<b>'+PZ.esc(r.title)+'</b><p>'+PZ.esc(r.preview)+'</p><p class="pz-mini" style="margin-top:8px">'+t('Thả tay để đóng','Release to close','指を離すと閉じます')+'</p>';p.classList.add('show');PZ.buzz(10);PZ.tone('tap')}
+function hidePeek(){$('#peek').classList.remove('show')}
+
+/* ---------- vuốt bằng Pointer Events ---------- */
+var THR=76;
+function bind(row){
+  var f=$('.pg-front',row),id=row.getAttribute('data-id'),x0=0,y0=0,dx=0,on=false,lock=null,lp=null,held=false,armed=false;
+  function setX(x){f.style.transform='translateX('+x+'px)'}
+  f.addEventListener('pointerdown',function(e){if(e.button>0)return;on=true;x0=e.clientX;y0=e.clientY;dx=0;lock=null;held=false;armed=false;
+    clearTimeout(lp);lp=setTimeout(function(){if(!on||lock==='x')return;held=true;lock='held';var a=eff('gest.long');if(a==='preview'){doAction('preview',id)}else doAction(a,id)},470)});
+  f.addEventListener('pointermove',function(e){if(!on)return;var mx=e.clientX-x0,my=e.clientY-y0;
+    if(lock===null&&(Math.abs(mx)>8||Math.abs(my)>8)){lock=Math.abs(mx)>Math.abs(my)?'x':'y';clearTimeout(lp);if(lock==='x'){row.classList.add('dragging');try{f.setPointerCapture(e.pointerId)}catch(_){}}}
+    if(lock!=='x')return;
+    var lim=150,raw=mx,ab=Math.abs(raw);dx=ab>lim?Math.sign(raw)*(lim+(ab-lim)*.25):raw;setX(dx);
+    row.classList.toggle('dir-r',dx>0);row.classList.toggle('dir-l',dx<0);
+    var now=Math.abs(dx)>=THR;if(now!==armed){armed=now;row.classList.toggle('armed',armed);if(armed){PZ.buzz(9);PZ.tone('swipe')}}});
+  function end(e){if(!on)return;on=false;clearTimeout(lp);row.classList.remove('dragging','armed');
+    if(held){held=false;hidePeek();setX(0);return}
+    if(lock==='x'){var d=dx,did=Math.abs(d)>=THR;dx=0;
+      if(did){var a=eff(d<0?'gest.swipeL':'gest.swipeR'),side=d<0?'L':'R';
+        if(a==='trash'&&canEdit()){doAction(a,id,side)}else{setX(0);setTimeout(function(){row.classList.remove('dir-r','dir-l')},300);doAction(a,id,side)}}
+      else{setX(0);setTimeout(function(){row.classList.remove('dir-r','dir-l')},300)}
+      lock=null;return}
+    if(lock===null&&e&&e.type==='pointerup'){TCN.toast({vi:'Chạm = mở ghi chú. Thử vuốt hoặc nhấn giữ nhé.',en:'Tap = open the note. Try swiping or long-pressing.',ja:'タップ＝ノートを開く。スワイプや長押しも試してみてください。'},{ms:1700})}
+    lock=null}
+  f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
+  f.addEventListener('contextmenu',function(e){e.preventDefault()});
+  f.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();nudge(row,-1);doAction(eff('gest.swipeL'),id,'L')}
+    else if(e.key==='ArrowRight'){e.preventDefault();nudge(row,1);doAction(eff('gest.swipeR'),id,'R')}
+    else if(e.key==='ContextMenu'||e.key===' '){e.preventDefault();var a=eff('gest.long');if(a==='preview'){showPeek(byId(id));setTimeout(hidePeek,1800)}else doAction(a,id)}});
+}
+/* gợi ý chuyển động: hàng ghi chú đầu "ló" đúng việc vừa chọn */
+function nudge(row,dir,hold){
+  if(!row||PZ.reduced())return;var f=$('.pg-front',row);
+  row.classList.add('dir-'+(dir>0?'r':'l'));f.style.transition='transform .28s var(--ease-spring)';f.style.transform='translateX('+(dir*72)+'px)';
+  setTimeout(function(){f.style.transform='translateX(0)';setTimeout(function(){f.style.transition='';row.classList.remove('dir-r','dir-l')},320)},hold||620);
+}
+function nudgeFirst(dir){var r=$('.pg-row');nudge(r,dir)}
+document.addEventListener('pointerup',hidePeek);
+
+/* ---------- nút + ---------- */
+var fabN=0;
+function addRow(title,preview,color){fabN++;var r={id:'x'+(++nid),title:title,preview:preview,time:t('Vừa xong','Just now','たった今'),color:color||'var(--c1)',pinned:false,personal:false,folder:'',sel:false,gone:false,born:true};rows.unshift(r);renderList();TCN.goal('gesture-fab')}
+function fabAct(){
+  var a=eff('gest.fab');PZ.buzz(12);PZ.tone('tap');
+  if(a==='note')addRow(t('Ghi chú chưa đặt tên','Untitled note','無題のノート'),t('Mở trình soạn thảo, con trỏ đang nhấp nháy…','The editor is open, the cursor is blinking…','エディターが開き、カーソルが点滅しています…'),'var(--c1)');
+  else if(a==='checklist')addRow(t('Danh sách việc mới','New to-do list','新しいやることリスト'),'☐ …  ☐ …  ☐ …','var(--c6)');
+  else if(a==='event')addRow(t('Sự kiện mới · hôm nay 15:00','New event · today 3 pm','新しい予定・今日15:00'),t('1 giờ · chưa có người tham dự','1 hour · no guests yet','1時間・ゲストなし'),'var(--c2)');
+  else TCN.open('shQ'),setTimeout(function(){var i=$('#qIn');if(i)i.focus()},380);
+}
+$('#fab').addEventListener('click',fabAct);
+$('#qSave').addEventListener('click',function(){var v=($('#qIn').value||'').trim()||t('Gọi lại cho 田中さん trước 17:00','Call 田中さん back before 5 pm','17時までに田中さんへ折り返す');TCN.close();$('#qIn').value='';addRow(v,t('Ghi nhanh · vừa tạo','Quick note · just created','クイックノート・作成直後'),'var(--c4)');PZ.tone('done')});
+
+/* ---------- chọn cử chỉ ---------- */
+document.addEventListener('click',function(e){
+  var o=e.target.closest('.pg-ctl .pz-opt[data-a]');
+  if(o){var k=o.parentNode.getAttribute('data-k'),a=o.getAttribute('data-a');
+    if(o.getAttribute('aria-disabled')==='true'){PZ.buzz([8,30,8]);o.classList.add('pz-shake');setTimeout(function(){o.classList.remove('pz-shake')},450);TCN.toast({vi:'Cần quyền Người chỉnh sửa để dùng “'+actName(a)+'” trên ghi chú chung',en:'You need the Editor role to use “'+actName(a)+'” on shared notes',ja:'共有ノートで「'+actName(a)+'」を使うには編集者権限が必要です'},{ms:2400});return}
+    dupKeep=false;
+    var done=PZ.apply((function(){var c={};c[k]=a;return c})(),{vi:TCNPrefs.text(TCNPrefs.defs[k].label)+' → '+actName(a)+'. Thử ngay ở trên.',en:TCNPrefs.text(TCNPrefs.defs[k].label)+' → '+actName(a)+'. Try it above.',ja:TCNPrefs.text(TCNPrefs.defs[k].label)+' → '+actName(a)+'。上で試せます。'},{onUndo:function(){build();updatePickers();renderList();applyHand()}});
+    build();updatePickers();renderList();PZ.buzz(10);
+    if(done){var kind=k.split('.')[1];if(kind==='swipeL')nudgeFirst(-1);else if(kind==='swipeR')nudgeFirst(1);else if(kind==='long'){var rr=$('.pg-row .pg-front');if(rr&&!PZ.reduced()){rr.style.transition='transform .2s';rr.style.transform='scale(.97)';setTimeout(function(){rr.style.transform='';},520)}}
+      else{var fb=$('#fab');if(fb&&!PZ.reduced()){fb.style.animation='pzpulse .8s ease-out 1';setTimeout(function(){fb.style.animation=''},850)}}}
+    return}
+  var r2=e.target.closest('[data-reset]');
+  if(r2&&r2.closest('.pg-ctl')){var kk=r2.getAttribute('data-reset'),c={};c[kk]=TCNPrefs.defs[kk].def;PZ.apply(c,{vi:'Đã đặt lại về mặc định',en:'Reset to default',ja:'標準に戻しました'},{onUndo:redraw});redraw();return}
+  if(e.target.closest('#btnDupFix')){var alt=$('#btnDupFix').getAttribute('data-alt');PZ.apply({'gest.swipeR':alt},{vi:'Vuốt phải đổi sang “'+actName(alt)+'”',en:'Swipe right is now “'+actName(alt)+'”',ja:'右スワイプを「'+actName(alt)+'」に変更しました'},{onUndo:redraw});redraw();nudgeFirst(1);return}
+  if(e.target.closest('#btnDupKeep')){dupKeep=true;updatePickers();return}
+  if(e.target.closest('#btnReset,#btnResetTop')){var ch={};['gest.swipeL','gest.swipeR','gest.long','gest.fab','fb.haptics','fb.sounds'].forEach(function(k2){ch[k2]=TCNPrefs.defs[k2].def});dupKeep=false;
+    if(PZ.apply(ch,{vi:'Đã đặt lại cử chỉ và phản hồi về mặc định',en:'Gestures and feedback reset to defaults',ja:'ジェスチャーとフィードバックを標準に戻しました'},{onUndo:redraw}))redraw();else TCN.toast({vi:'Cử chỉ đang ở mặc định rồi',en:'Gestures are already at their defaults',ja:'ジェスチャーはすでに標準です'});return}
+  if(e.target.closest('#btnRestore')){seed();rows.forEach(function(r){r.born=true});renderList();TCN.toast({vi:'Đã khôi phục ghi chú mẫu',en:'Sample notes restored',ja:'サンプルのノートを元に戻しました'},{ms:1600});return}
+  if(e.target.closest('#btnUnsel')){rows.forEach(function(r){r.sel=false});renderList();return}
+  /* rung / âm */
+  if(e.target.closest('#btnBuzz')){tryBuzz();return}
+  var sn=e.target.closest('[data-snd]');
+  if(sn){if(!TCNPrefs.get('fb.sounds')){TCN.toast({vi:'Âm thanh đang tắt — bật công tắc rồi thử',en:'Sounds are off — turn the switch on, then try',ja:'操作音はオフです。スイッチをオンにして試してください'});var sw=$('#swSnd');sw.classList.add('pz-shake');setTimeout(function(){sw.classList.remove('pz-shake')},450);return}
+    var ok=PZ.tone(sn.getAttribute('data-snd'));if(!ok)TCN.toast({vi:'Trình duyệt này không phát được âm thanh thử',en:'This browser can’t play the test sound',ja:'このブラウザではテスト音を再生できません'});return}
+});
+function redraw(){build();updatePickers();renderList();applyHand()}
+document.addEventListener('tcn:change',function(e){var id=e.target.id;
+  if(id==='swHap'){var on=e.target.classList.contains('on');PZ.apply({'fb.haptics':on},{vi:on?'Rung phản hồi đã bật':'Rung phản hồi đã tắt',en:on?'Haptics on':'Haptics off',ja:on?'触覚フィードバックをオン':'触覚フィードバックをオフ'});if(on)PZ.buzz(30);updatePickers()}
+  if(id==='swSnd'){var on2=e.target.classList.contains('on');PZ.apply({'fb.sounds':on2},{vi:on2?'Âm thanh thao tác đã bật':'Âm thanh thao tác đã tắt',en:on2?'Interface sounds on':'Interface sounds off',ja:on2?'操作音をオン':'操作音をオフ'});if(on2)PZ.tone('tap');updatePickers()}});
+function tryBuzz(){
+  var sw=$('#swHap');
+  if(!TCNPrefs.get('fb.haptics')){TCN.toast({vi:'Rung đang tắt — bật công tắc rồi thử',en:'Haptics are off — turn the switch on, then try',ja:'振動はオフです。スイッチをオンにして試してください'});sw.classList.add('pz-shake');setTimeout(function(){sw.classList.remove('pz-shake')},450);return}
+  var has=typeof navigator.vibrate==='function',ok=has&&PZ.buzz([18,50,18,50,40]);
+  var ph=$('#phone');ph.classList.remove('buzzing');void ph.offsetWidth;ph.classList.add('buzzing');
+  TCN.toast(ok?{vi:'Máy đang rung theo mẫu: ngắn · ngắn · dài',en:'Your device is buzzing: short · short · long',ja:'端末が振動しています：短・短・長'}:{vi:'Máy/trình duyệt này không có động cơ rung — đây là hoạt cảnh thay thế',en:'This device/browser has no vibration motor — here’s the on-screen animation instead',ja:'この端末／ブラウザには振動機能がないため、画面のアニメーションで表示します'},{ms:2600});
+}
+function caps(){var has=typeof navigator.vibrate==='function';
+  $('#caps').innerHTML='<span class="badge '+(has?'success':'warn')+'">'+TCN.icon(has?'check':'alert','sm')+t(has?'Máy này có thể rung':'Máy này không rung được',has?'This device can vibrate':'This device can’t vibrate',has?'この端末は振動できます':'この端末は振動できません')+'</span>'+
+   '<span class="badge">'+TCN.icon('lock','sm')+t('Chỉ máy này','This device only','この端末のみ')+'</span>'}
+function applyHand(){var h=TCNPrefs.get('look.hand');document.body.setAttribute('data-hand',h)}
+function roleUI(){var ed=canEdit();$('#roleBan').classList.toggle('hide',ed);
+  var fl=$('#fabLock');if(!ed){fl.style.display='block';fl.textContent=t('Người xem không tạo được ghi chú nên nút + ẩn.','Viewers can’t create notes, so the + button is hidden.','閲覧者はノートを作成できないため、＋ボタンは非表示です。')}else fl.style.display='none'}
+
+/* ---------- khởi động ---------- */
+function all(){roleUI();menuLocks();build();updatePickers();renderList();caps();applyHand()}
+window.addEventListener('tcn:params',all);
+TCNPrefs.on(function(){updatePickers();renderList();applyHand()});
+PZ.syncLook();
+if(TCN.params.state==='duplicate'){var l0=TCNPrefs.get('gest.swipeL');if(l0==='none'){l0='trash';TCNPrefs.set('gest.swipeL',l0)}TCNPrefs.set('gest.swipeR',l0)}
+seed();all();
+setTimeout(function(){if(!PZ.reduced())nudgeFirst(-1)},900);
+})();
+</script>
+</body>
+</html>

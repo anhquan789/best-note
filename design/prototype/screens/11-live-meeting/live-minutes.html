@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Biên bản trực tiếp</title>
+<meta name="scr-id" content="SCR-LIVE-MINUTES">
+<meta name="scr-title" content="Biên bản trực tiếp">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-04,LS-07,LS-08,US-0803,US-0811,US-0813,US-0812,US-0407,US-0408">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty,readonly,offline,bytime">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ph.css">
+<style>
+/* ===== SCR-LIVE-MINUTES — tiền tố pm- ===== */
+.pm-grid{padding:0 var(--s4) 96px}
+.pm-ag{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin-top:var(--s2)}
+.pm-agh{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);width:100%;min-height:56px;padding:var(--s2) var(--s3) var(--s2) var(--s4);text-align:left}
+.pm-agh .t{flex:1 1 120px;min-width:0}
+.pm-agh b{display:block;overflow-wrap:anywhere;font-size:var(--t-sm)}
+.pm-agh small{color:var(--ink-3);font-size:var(--t-xs);font-weight:650}
+.pm-agh .chev{transition:transform var(--dur-2) var(--ease);color:var(--ink-3);display:flex}
+.pm-ag:not(.coll) .pm-agh .chev{transform:rotate(180deg)}
+.pm-agb{padding:0 var(--s4) var(--s3);max-height:900px;overflow:hidden;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-2)}
+.pm-ag.coll .pm-agb{max-height:0;padding-bottom:0;opacity:0;visibility:hidden}
+.pm-ai{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) 0;border-top:1px solid var(--line)}
+.pm-ai .n{width:30px;height:30px;border-radius:50%;background:var(--surface-2);color:var(--ink-2);display:flex;align-items:center;justify-content:center;font-weight:750;font-size:var(--t-xs);flex:none}
+.pm-ai.done .n{background:var(--success-soft);color:var(--success)}
+.pm-ai.done .n svg{width:16px;height:16px}
+.pm-ai.cur .n{background:var(--primary);color:var(--primary-ink);animation:pm-glow 2.2s infinite}
+@keyframes pm-glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--primary) 50%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.pm-ai .b{flex:1;min-width:0}
+.pm-ai .tt{font-weight:650;overflow-wrap:anywhere}
+.pm-ai.done .tt{color:var(--ink-3)}
+.pm-ai .sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);font-weight:650}
+.pm-clk{font-variant-numeric:tabular-nums;font-weight:750;color:var(--primary);font-size:var(--t-sm)}
+.pm-clk.over{color:var(--warn)}
+.pm-bar{margin-top:8px}
+.pm-bar i{background:var(--primary);transition:width 1s linear}
+.pm-bar.over i{background:var(--warn)}
+.pm-agact{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.pm-agact .btn{flex:1 1 130px}
+.pm-hint{font-size:var(--t-xs);color:var(--ink-3);margin-top:var(--s2)}
+.pm-tb{position:sticky;top:0;z-index:4;background:var(--bg);padding:var(--s2) var(--s4) var(--s2);margin:0 calc(-1*var(--s4))}
+.pm-chips{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin-top:var(--s2)}
+.pm-chips .chip{min-height:44px}
+.pm-chips .chip b{font-variant-numeric:tabular-nums;color:var(--ink-3);font-weight:700}
+.pm-chips .chip.sel b{color:inherit}
+.pm-chips .chip svg.ic{width:16px;height:16px;color:var(--lc)}
+.pm-grp{margin-top:var(--s3)}
+.pm-gh{display:flex;align-items:center;gap:var(--s2);min-height:36px;font-size:var(--t-sm);font-weight:750;color:var(--ink-2)}
+.pm-gh svg.ic{width:18px;height:18px;color:var(--lc,var(--ink-3))}
+.pm-gh .rg{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.pm-gh .tx{min-width:0;overflow-wrap:anywhere}
+.pm-list{display:flex;flex-direction:column;gap:var(--s2)}
+.pm-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface-2);margin-top:var(--s2);font-size:var(--t-sm);color:var(--ink-2)}
+.pm-note svg{flex:none;margin-top:1px}
+.pm-note .grow b{display:block;color:var(--ink)}
+.pm-note .btn{margin-top:var(--s2)}
+.pm-edit{display:flex;flex-direction:column;gap:var(--s2)}
+.pm-edit .lanes{display:flex;gap:8px;flex-wrap:wrap}
+.pm-edit .lanes .chip{min-height:44px;box-shadow:inset 0 0 0 1.5px transparent}
+.pm-edit .lanes .chip[aria-checked=true]{background:color-mix(in srgb,var(--lc) 16%,var(--surface));box-shadow:inset 0 0 0 2px var(--lc);color:var(--ink)}
+.pm-edit .lanes .chip svg.ic{color:var(--lc);width:16px;height:16px}
+.pm-edit .textarea{min-height:76px;font-size:max(16px,var(--t-body))}
+.pm-edit .row{flex-wrap:wrap;gap:var(--s2)}
+.pm-edit .row .chip{min-height:44px}
+.pm-edit .acts{display:flex;gap:var(--s2);justify-content:flex-end}
+.pm-who{margin:0 0 var(--s2);font-size:var(--t-xs);color:var(--ink-3);padding:0 var(--s1)}
+.pm-xrow{display:flex;align-items:center;gap:var(--s2);min-height:56px;width:100%;text-align:left;padding:0 var(--s1)}
+.pm-xrow+.pm-xrow{box-shadow:inset 0 1px 0 var(--line)}
+.pm-xrow .grow{min-width:0;overflow-wrap:anywhere}
+.pm-xrow small{display:block;color:var(--ink-3);font-size:var(--t-xs)}
+.pm-xdone{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s3);padding:var(--s4) 0}
+.pm-xdone .art{width:72px;height:72px;border-radius:24px;background:var(--success-soft);color:var(--success);display:flex;align-items:center;justify-content:center;animation:ph-pop var(--dur-3) var(--ease) both}
+.pm-addl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.pm-addl .chip{min-height:48px;justify-content:center;box-shadow:inset 0 0 0 1.5px transparent}
+.pm-addl .chip[aria-checked=true]{background:color-mix(in srgb,var(--lc) 16%,var(--surface));box-shadow:inset 0 0 0 2px var(--lc);color:var(--ink)}
+.pm-addl .chip svg.ic{color:var(--lc);width:18px;height:18px}
+.pm-fab{position:absolute;right:var(--s4);bottom:calc(var(--s4) + var(--safe-bottom));z-index:12}
+@media(min-width:840px){
+ .pm-grid{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:var(--s6);align-items:start;max-width:1180px;margin:0 auto;width:100%}
+ .pm-ag{position:sticky;top:var(--s2);margin-top:var(--s3)}
+ .pm-agh{pointer-events:none}.pm-agh .chev{display:none}
+ .pm-ag.coll .pm-agb{max-height:900px;padding-bottom:var(--s3);opacity:1;visibility:visible}
+ .pm-tb{margin:0;padding-left:0;padding-right:0}
+}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-LIVE-TYPE" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Biên bản trực tiếp" data-en="Live minutes" data-ja="ライブ議事録">Biên bản trực tiếp</h1>
+    <button class="icon-btn" id="btnExport" data-al-vi="Xuất sang ghi chú sự kiện" data-al-en="Export to the event note" data-al-ja="予定のノートに書き出す" aria-label="Xuất sang ghi chú sự kiện"><i data-icon="upload"></i></button>
+    <button class="icon-btn" data-menu="mMore" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="banner warn hide" id="offBanner" role="status"><i data-icon="cloud_off" data-c="sm"></i><span id="offTx"></span><button class="act" data-go="SCR-LIVE-OFFLINE" data-vi="Xem" data-en="View" data-ja="詳細">Xem</button></div>
+  <div class="ph-strip" id="strip"></div>
+  <div class="content" id="scroller">
+    <div class="pm-grid">
+      <aside class="pm-ag coll" id="ag"></aside>
+      <main class="pm-main">
+        <div class="pm-tb">
+          <div class="segmented" id="viewSeg" role="group" data-al-vi="Cách nhóm biên bản" data-al-en="How to group the minutes" data-al-ja="議事録のまとめ方" aria-label="Cách nhóm biên bản">
+            <button type="button" data-view="lane" class="on"><span data-vi="Theo làn" data-en="By lane" data-ja="種類別">Theo làn</span></button>
+            <button type="button" data-view="time"><span data-vi="Theo thời gian" data-en="By time" data-ja="時間順">Theo thời gian</span></button>
+          </div>
+          <div class="pm-chips" id="chips" role="group" data-al-vi="Lọc theo làn" data-al-en="Filter by lane" data-al-ja="種類で絞り込む" aria-label="Lọc theo làn"></div>
+        </div>
+        <div id="notes"></div>
+        <div id="body"></div>
+      </main>
+    </div>
+  </div>
+  <button class="fab ext pm-fab hide" id="fab" type="button" data-al-vi="Thêm mục vào biên bản" data-al-en="Add an item to the minutes" data-al-ja="議事録に項目を追加" aria-label="Thêm mục vào biên bản"><i data-icon="plus"></i><span data-vi="Thêm" data-en="Add" data-ja="追加">Thêm</span></button>
+</div></div>
+
+<div class="sheet" id="mAdd"><div class="grab"></div><div class="sheet-h" data-vi="Thêm vào biên bản" data-en="Add to the minutes" data-ja="議事録に追加">Thêm vào biên bản</div>
+  <div class="sheet-body">
+    <div class="pm-addl" id="addLanes" role="radiogroup" data-al-vi="Chọn làn" data-al-en="Choose a lane" data-al-ja="種類を選ぶ" aria-label="Chọn làn"></div>
+    <div class="row wrap gap2 mt2 hide" id="addExtra"></div>
+    <textarea class="textarea mt2" id="addTx" rows="3" style="font-size:max(16px,var(--t-body))" data-ph-vi="Nội dung mục mới…" data-ph-en="Text of the new item…" data-ph-ja="新しい項目の内容…" placeholder="Nội dung mục mới…" data-al-vi="Nội dung mục mới" data-al-en="Text of the new item" data-al-ja="新しい項目の内容" aria-label="Nội dung mục mới"></textarea>
+  </div>
+  <div class="sheet-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="addGo" type="button"><i data-icon="arrow_up" data-c="sm"></i><span data-vi="Thêm" data-en="Add" data-ja="追加">Thêm</span></button></div>
+</div>
+<div class="sheet" id="mAssign"><div class="grab"></div><div class="sheet-h" data-vi="Giao cho ai?" data-en="Assign to" data-ja="担当者を選ぶ">Giao cho ai?</div><div class="sheet-body" id="asList"></div></div>
+<div class="sheet" id="mDue"><div class="grab"></div><div class="sheet-h" data-vi="Hạn" data-en="Due" data-ja="期限">Hạn</div><div class="sheet-body" id="dueList"></div></div>
+<div class="sheet" id="mAct"><div class="grab"></div><div class="sheet-h" id="actH"></div><div class="sheet-body"><p class="pm-who" id="actWho"></p><button class="ph-opt" id="actEdit" type="button"><i data-icon="edit"></i><span class="grow" data-vi="Sửa nội dung" data-en="Edit text" data-ja="内容を編集">Sửa nội dung</span></button><button class="ph-opt" id="actDel" type="button" style="color:var(--danger)"><i data-icon="trash"></i><span class="grow" data-vi="Xóa mục này" data-en="Delete this item" data-ja="この項目を削除">Xóa mục này</span></button></div></div>
+<div class="sheet" id="mExport"><div class="grab"></div><div class="sheet-h" data-vi="Xuất sang ghi chú sự kiện" data-en="Export to the event note" data-ja="予定のノートに書き出す">Xuất sang ghi chú sự kiện</div>
+  <div class="sheet-body" id="exBody"></div>
+  <div class="sheet-actions" id="exActs"></div>
+</div>
+<div class="menu" id="mMore">
+  <button class="mi" data-go="SCR-EVN-NOTE"><i data-icon="note"></i><span data-vi="Mở ghi chú sự kiện" data-en="Open the event note" data-ja="予定のノートを開く">Mở ghi chú sự kiện</span></button>
+  <button class="mi" data-go="SCR-LIVE-TYPE"><i data-icon="keyboard"></i><span data-vi="Gõ nhanh" data-en="Quick type" data-ja="クイック入力">Gõ nhanh</span></button>
+  <button class="mi" data-go="SCR-LIVE-WATCH"><i data-icon="eye"></i><span data-vi="Chỉ xem và theo dõi" data-en="View only and follow" data-ja="閲覧と追従">Chỉ xem và theo dõi</span></button>
+  <button class="mi" data-ph="sim"><i data-icon="sparkle"></i><span class="ph-off" data-vi="Mô phỏng đồng đội" data-en="Simulate teammates" data-ja="チームメイトを再現">Mô phỏng đồng đội</span><span class="ph-on" data-vi="Đang mô phỏng… bấm để dừng" data-en="Simulating… tap to stop" data-ja="再現中…タップで停止">Đang mô phỏng… bấm để dừng</span></button>
+  <button class="mi" data-ph="net"><i data-icon="wifi_off"></i><span class="ph-off" data-vi="Giả lập mất mạng" data-en="Simulate network loss" data-ja="オフラインを再現">Giả lập mất mạng</span><span class="ph-on" data-vi="Giả lập có mạng lại" data-en="Simulate back online" data-ja="オンライン復帰を再現">Giả lập có mạng lại</span></button>
+  <button class="mi danger" data-open="dReset"><i data-icon="refresh"></i><span data-vi="Đặt lại cuộc họp mẫu" data-en="Reset the sample meeting" data-ja="サンプル会議をリセット">Đặt lại cuộc họp mẫu</span></button>
+</div>
+<div class="dialog" id="dReset"><h3 data-vi="Đặt lại cuộc họp mẫu?" data-en="Reset the sample meeting?" data-ja="サンプル会議をリセットしますか？">Đặt lại cuộc họp mẫu?</h3><p data-vi="Xóa nét vẽ, biên bản và người tham gia mẫu, rồi nạp lại dữ liệu mẫu ban đầu. Chỉ dùng khi thử." data-en="Clears the sample strokes, minutes and participants, then loads the original sample data. For testing only." data-ja="サンプルの描画・議事録・参加者を消して、最初のサンプルデータを読み込み直します。テスト用です。">Xóa nét vẽ, biên bản và người tham gia mẫu, rồi nạp lại dữ liệu mẫu ban đầu. Chỉ dùng khi thử.</p><div class="d-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn danger" data-ph="reset-do" data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_ph.js"></script>
+<script>
+(function(){
+'use strict';
+var P=TCN.params,T=PH.T,esc=PH.esc,$=TCN.$,$$=TCN.$$,S=P.state||'default';
+var L=TCNLive.fromParams(P),src=PH.mkSrc(L);
+var since=S==='empty'?Date.now():0;
+PH.seed(L);
+if(!L.part()||!L.part().online)L.join(L.suggestMode());
+if(S==='readonly'&&L.mode()!=='watch')L.setMode('watch');
+PH.bindTest(L);
+
+var VK='tcnp-pm-view',QK='tcnp-lv-queue',OK='tcnp-lm-ops';
+var view=S==='bytime'?'time':PH.store.get(VK,'lane'),filter='all',editing=null,actId=null,ctx='add',seen=null,undoFn=null;
+var add={lane:'note',assignee:'',due:''};
+var queue=PH.store.get(QK,[]),ops=PH.store.get(OK,[]);
+function off(){return PH.isOff()}
+function ended(){return PH.ended(L)}
+function canEdit(){return L.canType()&&!ended()}
+function canModify(m){return canEdit()&&(m.u===L.me||L.isCoHost())}
+function saveOps(){PH.store.set(OK,ops)}
+
+/* ----- dữ liệu hiển thị = trạng thái họp + thay đổi chưa gửi khi ngoại tuyến ----- */
+function base(){return (src.get().minutes||[]).filter(function(m){return !since||m.t>=since}).map(function(m){return Object.assign({},m)})}
+function items(){var l=base();ops.forEach(function(o){if(o.k==='patch'){var m=l.filter(function(x){return x.id===o.id})[0];if(m){Object.assign(m,o.patch);m._unsent=true}}else if(o.k==='del'){l=l.filter(function(x){return x.id!==o.id})}});
+  queue.forEach(function(q){l.push({id:q.id,u:L.me,lane:q.lane,text:q.text,assignee:q.assignee,due:q.due,t:q.t,_pending:true})});
+  return l.sort(function(a,b){return a.t-b.t})}
+function find(id){return items().filter(function(m){return m.id===id})[0]}
+function patchMin(id,patch,undoLabel){var m=find(id);if(!m)return null;var prev={};Object.keys(patch).forEach(function(k){prev[k]=m[k]});
+  if(off()){ops.push({k:'patch',id:id,patch:patch});saveOps();render();return function(){var i=ops.map(function(o){return o.patch}).lastIndexOf(patch);if(i>=0)ops.splice(i,1);saveOps();render()}}
+  L.minute(Object.assign({id:id,u:m.u,t:m.t},patch));return function(){L.minute(Object.assign({id:id,u:m.u,t:m.t},prev))}}
+function delMin(id){var m=find(id);if(!m)return null;
+  if(m._pending){queue=queue.filter(function(q){return q.id!==id});PH.store.set(QK,queue);render();return function(){queue.push({id:m.id,lane:m.lane,text:m.text,assignee:m.assignee||'',due:m.due||'',t:m.t});PH.store.set(QK,queue);render()}}
+  if(off()){var op={k:'del',id:id};ops.push(op);saveOps();render();return function(){ops=ops.filter(function(o){return o!==op});saveOps();render()}}
+  var copy=Object.assign({},m);delete copy._unsent;L.delMinute(id);return function(){L.minute(copy)}}
+function flush(){var n=0;if(queue.length){queue.forEach(function(q){var m={id:q.id,lane:q.lane,text:q.text,t:q.t};if(q.assignee)m.assignee=q.assignee;if(q.due)m.due=q.due;L.minute(m);n++});queue=[];PH.store.set(QK,queue)}
+  if(ops.length){var cur=L.state().minutes;ops.forEach(function(o){var m=cur.filter(function(x){return x.id===o.id})[0];if(o.k==='patch'&&m){L.minute(Object.assign({id:o.id,u:m.u,t:m.t},o.patch));n++}else if(o.k==='del'&&m){L.delMinute(o.id);n++}});ops=[];saveOps()}
+  if(n)TCN.toast({vi:'Đã gửi '+n+' thay đổi đang chờ',en:n+' waiting change'+(n>1?'s':'')+' sent',ja:'待機中の変更'+n+'件を送信しました'})}
+function toastUndo(msg){TCN.toast(msg,{ms:5200,act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){if(undoFn){undoFn();undoFn=null}}})}
+
+/* ----- chương trình có đồng hồ ----- */
+function bounds(){var ss=L.session(),ag=ss.agenda||[],log=ss.agendaLog||[],st=[],t=ss.started;
+  ag.forEach(function(a,i){var lg=log.filter(function(x){return x.i===i}).pop();if(lg)t=lg.t;else if(i>0&&i===(ss.agendaIdx||0)&&ss.agendaT)t=ss.agendaT;else if(i>0)t=st[i-1]+ag[i-1].min*60000;if(i===0&&!lg)t=ss.started;st.push(t)});return st}
+function agendaOf(m,st){var k=0;st.forEach(function(s,i){if(m.t>=s)k=i});return k}
+function renderAgenda(){var ss=L.session(),ag=PH.agendaInfo(L),list=ss.agenda||[],st=bounds(),el=$('#ag'),en=ended(),h;
+  h='<button class="pm-agh" type="button" id="agTog" aria-expanded="'+(el.classList.contains('coll')?'false':'true')+'">'+TCN.icon('list')+'<span class="t"><small>'+esc(T('Chương trình · mục '+(ag.i+1)+'/'+ag.n,'Agenda · item '+(ag.i+1)+'/'+ag.n,'アジェンダ · '+(ag.i+1)+'/'+ag.n+'項目'))+'</small><b>'+esc(PH.agTitle(ag.cur))+'</b></span>'+(en?'':'<span class="pm-clk'+(ag.left<0?' over':'')+'" data-agclk>'+esc(PH.leftLbl(ag.left))+'</span>')+'<span class="chev">'+TCN.icon('chevron_d')+'</span></button><div class="pm-agb">';
+  list.forEach(function(a,i){var done=i<ag.i||(en&&i<=ag.i),cur=i===ag.i&&!en,len=(i<list.length-1?st[i+1]:Date.now())-st[i];
+    h+='<div class="pm-ai'+(done?' done':'')+(cur?' cur':'')+'"><span class="n">'+(done?TCN.icon('check'):(i+1))+'</span><div class="b"><div class="tt">'+esc(PH.agTitle(a))+'</div><div class="sub"><span>'+esc(PH.hm(st[i]))+'</span><span>·</span><span>'+esc(T(a.min+' phút dự kiến',a.min+' min planned','予定'+a.min+'分'))+'</span>'+(done&&ss.agendaLog&&ss.agendaLog.length?'<span>·</span><span>'+esc(T('thực tế '+Math.max(1,Math.round(len/60000))+' phút','actual '+Math.max(1,Math.round(len/60000))+' min','実際'+Math.max(1,Math.round(len/60000))+'分'))+'</span>':'')+'</div>'
+      +(cur?'<div class="progress pm-bar'+(ag.left<0?' over':'')+'" data-agbar><i style="width:'+Math.min(100,Math.max(0,100*(1-ag.left/(a.min*60))))+'%"></i></div>':'')+'</div></div>'});
+  if(!en){var host=L.isCoHost()&&!off();
+    h+=host?'<div class="pm-agact">'+(ag.i>0?'<button class="btn outline sm" type="button" id="agPrev">'+TCN.icon('arrow_l','sm')+'<span>'+esc(T('Mục trước','Previous','前の項目'))+'</span></button>':'')+(ag.i<ag.n-1?'<button class="btn tonal sm" type="button" id="agNext"><span>'+esc(T('Chuyển sang mục tiếp','Next item','次の項目へ'))+'</span>'+TCN.icon('arrow_r','sm')+'</button>':'')+'</div>'
+      :'<p class="pm-hint">'+esc(off()?T('Cần có mạng để chuyển mục.','You need a connection to switch items.','項目の切り替えにはオンライン接続が必要です。'):T('Người điều phối chuyển mục chương trình; đồng hồ chạy cho cả phòng.','The host switches agenda items; the clock runs for everyone.','項目の切り替えはホストが行い、時計は全員で共通です。'))+'</p>'}
+  el.innerHTML=h+'</div>'}
+$('#ag').addEventListener('click',function(e){
+  if(e.target.closest('#agTog')){if(innerWidth<840){var el=$('#ag');el.classList.toggle('coll');$('#agTog').setAttribute('aria-expanded',el.classList.contains('coll')?'false':'true')}return}
+  var nx=e.target.closest('#agNext'),pv=e.target.closest('#agPrev');if(!nx&&!pv)return;var ss=L.session(),i=(ss.agendaIdx||0)+(nx?1:-1);
+  L.patchSession({agendaIdx:i,agendaT:Date.now(),agendaLog:(ss.agendaLog||[]).concat([{i:i,t:Date.now()}])});renderAgenda();renderBody()});
+PH.onTick(function(){var ag=PH.agendaInfo(L),c=$('[data-agclk]'),b=$('[data-agbar]');if(c){c.textContent=PH.leftLbl(ag.left);c.classList.toggle('over',ag.left<0)}if(b){b.classList.toggle('over',ag.left<0);b.firstChild.style.width=Math.min(100,Math.max(0,100*(1-ag.left/(ag.cur.min*60))))+'%'}PH.tickStrip($('#strip'),L)});
+
+/* ----- lọc, nhóm ----- */
+function counts(l){var c={all:l.length};PH.LANES.forEach(function(x){c[x.id]=0});l.forEach(function(m){c[m.lane]=(c[m.lane]||0)+1});return c}
+function renderChips(l){var c=counts(l);$('#chips').innerHTML='<button class="chip tap'+(filter==='all'?' sel':'')+'" data-f="all" aria-pressed="'+(filter==='all')+'">'+esc(T('Tất cả','All','すべて'))+' <b>'+c.all+'</b></button>'+PH.LANES.map(function(x){return '<button class="chip tap l-'+x.id+(filter===x.id?' sel':'')+'" data-f="'+x.id+'" aria-pressed="'+(filter===x.id)+'">'+TCN.icon(x.icon)+esc(T(x.vi,x.en,x.ja))+' <b>'+c[x.id]+'</b></button>'}).join('')}
+$('#chips').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;filter=b.getAttribute('data-f');render()});
+$('#viewSeg').addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(!b)return;view=b.getAttribute('data-view');PH.store.set(VK,view);render()});
+
+/* ----- thẻ ----- */
+function cardHtml(m,fresh){
+  if(editing&&editing.id===m.id)return editHtml(m);
+  var mod=canModify(m)&&!m._pending;
+  return PH.card(m,{me:L.me,tick:canEdit()&&!m._pending,more:mod,fresh:fresh,pending:m._pending,unsent:m._unsent})}
+function editHtml(m){var e=editing,l=PH.lane(e.lane);
+  return '<article class="ph-m editing l-'+l.id+'" data-id="'+esc(m.id)+'"><div class="ph-m-body pm-edit"><div class="lanes" role="radiogroup" aria-label="'+esc(T('Làn','Lane','種類'))+'">'+PH.LANES.map(function(x){return '<button type="button" class="chip tap l-'+x.id+'" role="radio" data-el="'+x.id+'" aria-checked="'+(e.lane===x.id)+'">'+TCN.icon(x.icon)+esc(T(x.vi,x.en,x.ja))+'</button>'}).join('')+'</div>'
+   +'<textarea class="textarea" id="edTx" aria-label="'+esc(T('Nội dung','Text','内容'))+'">'+esc(e.text)+'</textarea>'
+   +(e.lane==='action'?'<div class="row"><button type="button" class="chip tap" data-open="mAssign" data-ctx="edit">'+(e.assignee?TCN.avatar(TCN.user(e.assignee),'xs'):TCN.icon('at','sm'))+'<span>'+esc(e.assignee?PH.first(e.assignee):T('Giao cho…','Assign to…','担当者…'))+'</span></button><button type="button" class="chip tap" data-open="mDue" data-ctx="edit">'+TCN.icon('clock','sm')+'<span>'+esc(T('Hạn: ','Due: ','期限: ')+(e.due?PH.dueLbl(e.due):T('không','none','なし')))+'</span></button></div>':'')
+   +'<div class="acts"><button type="button" class="btn text" data-act="ecancel">'+esc(T('Hủy','Cancel','キャンセル'))+'</button><button type="button" class="btn primary" data-act="esave">'+esc(T('Lưu','Save','保存'))+'</button></div></div></article>'}
+
+function groups(l){
+  var list=filter==='all'?l:l.filter(function(m){return m.lane===filter}),out=[];
+  if(view==='lane'){PH.LANES.forEach(function(x){var g=list.filter(function(m){return m.lane===x.id});if(!g.length)return;
+      if(x.id==='action')g=g.filter(function(m){return !m.done}).concat(g.filter(function(m){return m.done}));
+      out.push({head:'<span class="pm-gh l-'+x.id+'">'+TCN.icon(x.icon)+'<span class="tx">'+esc(T(x.vi,x.en,x.ja))+'</span><span class="rg">'+g.length+(x.id==='action'?' · '+esc(T(g.filter(function(m){return m.done}).length+' xong',g.filter(function(m){return m.done}).length+' done',g.filter(function(m){return m.done}).length+'件完了')):'')+'</span></span>',items:g})})}
+  else{var st=bounds(),ag=L.session().agenda||[];ag.forEach(function(a,i){var g=list.filter(function(m){return agendaOf(m,st)===i});if(!g.length)return;
+      var end=i<ag.length-1?st[i+1]:Date.now();
+      out.push({head:'<span class="pm-gh">'+TCN.icon('clock')+'<span class="tx">'+esc((i+1)+' · '+PH.agTitle(a))+'</span><span class="rg">'+esc(PH.hm(st[i])+'–'+PH.hm(end))+'</span></span>',items:g})})}
+  return out}
+function renderBody(){
+  var l=items(),el=$('#body'),first=!seen,fresh={};seen=seen||{};l.forEach(function(m){if(!seen[m.id]){seen[m.id]=1;if(!first)fresh[m.id]=1}});
+  renderChips(l);$$('#viewSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===view)});
+  var g=groups(l),h='';
+  if(!l.length)h='<div class="ph-empty" style="padding-top:var(--s10)"><div class="art">'+TCN.icon('note','lg')+'</div><h3>'+esc(T('Chưa có mục nào','No items yet','項目はまだありません'))+'</h3><p>'+esc(T('Quyết định, công việc, ghi chú và câu hỏi của cuộc họp sẽ hiện ở đây, mỗi mục ghi rõ ai gõ.','Decisions, tasks, notes and questions from the meeting appear here, each showing who typed it.','会議の決定事項・タスク・ノート・質問がここに並びます。入力した人も表示されます。'))+'</p>'+(canEdit()?'<button class="btn primary" type="button" data-act="addfirst">'+TCN.icon('plus','sm')+'<span>'+esc(T('Thêm mục đầu tiên','Add the first item','最初の項目を追加'))+'</span></button>':'')+'<button class="btn tonal" type="button" data-ph="sim">'+TCN.icon('sparkle','sm')+'<span>'+esc(T('Mô phỏng đồng đội','Simulate teammates','チームメイトを再現'))+'</span></button></div>';
+  else if(!g.length)h='<div class="ph-empty"><div class="art">'+TCN.icon('filter','lg')+'</div><h3>'+esc(T('Không có mục nào ở làn này','Nothing in this lane','この種類の項目はありません'))+'</h3><button class="btn tonal" type="button" data-f="all">'+esc(T('Xem tất cả','Show all','すべて表示'))+'</button></div>';
+  else g.forEach(function(x){h+='<section class="pm-grp">'+x.head+'<div class="pm-list">'+x.items.map(function(m){return cardHtml(m,!!fresh[m.id])}).join('')+'</div></section>'});
+  el.innerHTML=h}
+$('#body').addEventListener('click',function(e){var f=e.target.closest('[data-f]');if(f){filter=f.getAttribute('data-f');render();return}
+  if(e.target.closest('[data-act=addfirst]')){openAdd();return}
+  var a=e.target.closest('[data-act]'),art=e.target.closest('.ph-m');if(!a||!art)return;var id=art.getAttribute('data-id'),m=find(id),act=a.getAttribute('data-act');if(!m)return;
+  if(act==='tick'&&canEdit()){var done=!m.done;patchMin(id,{done:done,doneBy:done?L.me:null,doneT:done?Date.now():null});TCN.goal('live-minute-done')}
+  else if(act==='more'){actId=id;$('#actH').textContent=T('Mục của '+PH.first(m.u),PH.first(m.u)+'’s item',PH.first(m.u)+'さんの項目');
+    $('#actWho').textContent=m.u===L.me?T('Bạn là người gõ mục này.','You typed this item.','この項目はあなたが入力しました。'):T('Bạn sửa được mục của người khác vì có vai trò '+PH.role(P.role)+'. Mọi thay đổi đều Hoàn tác được.','You can change other people’s items because your role is '+PH.role(P.role)+'. Every change can be undone.','役割が'+PH.role(P.role)+'のため、他の人の項目を変更できます。変更はすべて元に戻せます。');TCN.open('mAct')}
+  else if(act==='ecancel'){editing=null;renderBody()}
+  else if(act==='esave'){var tx=$('#edTx');var txt=tx.value.trim();if(!txt){tx.classList.add('error');tx.focus();return}var e0=editing;editing=null;
+    var patch={lane:e0.lane,text:txt,assignee:e0.lane==='action'?(e0.assignee||null):null,due:e0.lane==='action'?(e0.due||null):null,edited:true,editedBy:L.me};
+    var prevE=m.edited||false,u=patchMin(id,patch);undoFn=u;toastUndo({vi:'Đã lưu thay đổi',en:'Changes saved',ja:'変更を保存しました'});render()}});
+$('#body').addEventListener('input',function(e){if(e.target.id==='edTx'&&editing)editing.text=e.target.value});
+$('#body').addEventListener('click',function(e){var b=e.target.closest('[data-el]');if(!b||!editing)return;editing.text=($('#edTx')||{}).value||editing.text;editing.lane=b.getAttribute('data-el');renderBody()});
+$('#body').addEventListener('click',function(e){var c=e.target.closest('[data-ctx]');if(c)ctx=c.getAttribute('data-ctx')},true);
+$('#actEdit').addEventListener('click',function(){var m=find(actId);if(!m)return;editing={id:m.id,lane:m.lane,text:m.text,assignee:m.assignee||'',due:m.due||''};TCN.close();renderBody();setTimeout(function(){var t=$('#edTx');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},60)});
+$('#actDel').addEventListener('click',function(){var id=actId;TCN.close();var u=delMin(id);if(u){undoFn=u;toastUndo({vi:'Đã xóa mục',en:'Item deleted',ja:'項目を削除しました'})}});
+
+/* ----- chọn người nhận / hạn dùng chung ----- */
+function fillPick(){var cur=ctx==='edit'&&editing?editing:add;$('#asList').innerHTML=PH.assigneeOpts(cur.assignee);$('#dueList').innerHTML=PH.dueOpts(cur.due)}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-ctx]');if(c){ctx=c.getAttribute('data-ctx');fillPick()}},true);
+$('#asList').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;(ctx==='edit'&&editing?editing:add).assignee=b.getAttribute('data-v');TCN.close();afterPick()});
+$('#dueList').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;(ctx==='edit'&&editing?editing:add).due=b.getAttribute('data-v');TCN.close();afterPick()});
+function afterPick(){if(ctx==='edit'&&editing){editing.text=($('#edTx')||{value:editing.text}).value;renderBody()}else{renderAdd();setTimeout(function(){TCN.open('mAdd')},60)}}
+
+/* ----- thêm mục ----- */
+function openAdd(){if(!canEdit())return;ctx='add';renderAdd();TCN.open('mAdd');setTimeout(function(){$('#addTx').focus()},350)}
+function renderAdd(){$('#addLanes').innerHTML=PH.LANES.map(function(x){return '<button type="button" class="chip tap l-'+x.id+'" role="radio" data-al="'+x.id+'" aria-checked="'+(add.lane===x.id)+'">'+TCN.icon(x.icon)+esc(T(x.vi,x.en,x.ja))+'</button>'}).join('');
+  var ex=$('#addExtra');ex.classList.toggle('hide',add.lane!=='action');
+  if(add.lane==='action')ex.innerHTML='<button type="button" class="chip tap" data-open="mAssign" data-ctx="add">'+(add.assignee?TCN.avatar(TCN.user(add.assignee),'xs'):TCN.icon('at','sm'))+'<span>'+esc(add.assignee?PH.first(add.assignee):T('Giao cho…','Assign to…','担当者…'))+'</span></button><button type="button" class="chip tap" data-open="mDue" data-ctx="add">'+TCN.icon('clock','sm')+'<span>'+esc(T('Hạn: ','Due: ','期限: ')+(add.due?PH.dueLbl(add.due):T('không','none','なし')))+'</span></button>';
+  $('#addTx').setAttribute('placeholder',T(PH.lane(add.lane).ph[0],PH.lane(add.lane).ph[1],PH.lane(add.lane).ph[2]));fillPick()}
+$('#addLanes').addEventListener('click',function(e){var b=e.target.closest('[data-al]');if(!b)return;add.lane=b.getAttribute('data-al');renderAdd()});
+$('#fab').addEventListener('click',openAdd);
+$('#addGo').addEventListener('click',function(){var tx=$('#addTx'),txt=tx.value.trim();if(!txt){tx.classList.add('error');tx.focus();return}tx.classList.remove('error');
+  var m={id:'m'+Math.random().toString(36).slice(2,8),lane:add.lane,text:txt};if(add.lane==='action'){if(add.assignee)m.assignee=add.assignee;if(add.due)m.due=add.due}
+  if(off()){queue.push({id:m.id,lane:m.lane,text:m.text,assignee:m.assignee||'',due:m.due||'',t:Date.now()});PH.store.set(QK,queue);render()}else L.minute(m);
+  tx.value='';add.assignee='';add.due='';TCN.close();TCN.goal('live-minute-sent');
+  TCN.toast(off()?{vi:'Đã giữ trên máy, sẽ gửi khi có mạng',en:'Kept on this device; it will send when you are online',ja:'端末に保存しました。接続後に送信します'}:{vi:'Đã thêm vào '+PH.laneName(m.lane),en:'Added to '+PH.laneName(m.lane),ja:PH.laneName(m.lane)+'に追加しました'})});
+
+/* ----- xuất sang ghi chú sự kiện ----- */
+var exSel={decision:true,action:true,note:true,question:false},exDone=null;
+function openExport(){exDone=null;renderExport();TCN.open('mExport')}
+function renderExport(){var l=items(),c=counts(l),can=L.allowedModes().indexOf('type')>=0,body=$('#exBody'),acts=$('#exActs');
+  if(exDone!==null){body.innerHTML='<div class="pm-xdone"><div class="art">'+TCN.icon('check','lg')+'</div><b style="font-size:var(--t-h)">'+esc(T('Đã xuất '+exDone+' mục','Exported '+exDone+' item'+(exDone===1?'':'s'),exDone+'件を書き出しました'))+'</b><p class="muted t-sm">'+esc(T('Công việc có người nhận và hạn đã được đưa lên lịch.','Tasks with an owner and a due date now appear on the calendar.','担当者と期限のあるタスクはカレンダーに表示されます。'))+'</p></div>';
+    acts.innerHTML='<button class="btn text" data-close>'+esc(T('Xong','Done','完了'))+'</button><button class="btn primary" data-go="SCR-EVN-NOTE">'+esc(T('Mở ghi chú sự kiện','Open the event note','予定のノートを開く'))+'</button>';return}
+  body.innerHTML='<p class="soft t-sm" style="margin-bottom:var(--s2)">'+esc(T('Chọn phần đưa vào ghi chú sự kiện. Công việc có người nhận và hạn sẽ hiện trên lịch. Biên bản trực tiếp vẫn được giữ nguyên.','Choose what goes into the event note. Tasks with an owner and a due date will appear on the calendar. The live minutes stay as they are.','予定のノートに入れる内容を選びます。担当者と期限のあるタスクはカレンダーに表示されます。ライブ議事録はそのまま残ります。'))+'</p>'
+    +PH.LANES.map(function(x){return '<div class="pm-xrow l-'+x.id+'"><span class="check-hit" data-xl="'+x.id+'" role="checkbox" aria-checked="'+(exSel[x.id]&&c[x.id]>0)+'" tabindex="0" aria-label="'+esc(T(x.vi,x.en,x.ja))+'"><span class="check'+(exSel[x.id]&&c[x.id]>0?' on':'')+'" data-lock="1">'+TCN.icon('check','sm')+'</span></span>'+PH.laneChip(x.id)+'<div class="grow"><small>'+esc(T(c[x.id]+' mục',c[x.id]+' item'+(c[x.id]===1?'':'s'),c[x.id]+'件'))+'</small></div></div>'}).join('')
+    +(can?'':'<div class="pm-note" style="margin-top:var(--s3)">'+TCN.icon('lock','sm')+'<div class="grow">'+esc(T('Vai trò '+PH.role(P.role)+' chưa xuất được vì việc này ghi vào ghi chú sự kiện. Nhờ Người chỉnh sửa trở lên xuất giúp.','The '+PH.role(P.role)+' role can’t export because this writes into the event note. Ask an Editor or above to export.',PH.role(P.role)+'の権限では書き出せません。予定のノートに書き込むためです。編集者以上に依頼してください。'))+'</div></div>');
+  var n=PH.LANES.reduce(function(a,x){return a+(exSel[x.id]?c[x.id]:0)},0);
+  acts.innerHTML='<button class="btn text" data-close>'+esc(T('Hủy','Cancel','キャンセル'))+'</button><button class="btn primary" id="exGo" type="button"'+((!can||!n||off())?' disabled':'')+'>'+TCN.icon('upload','sm')+'<span>'+esc(off()?T('Cần có mạng','Needs a connection','接続が必要'):T('Xuất '+n+' mục','Export '+n,n+'件を書き出す'))+'</span></button>'}
+$('#exBody').addEventListener('click',function(e){var b=e.target.closest('[data-xl]');if(!b)return;var k=b.getAttribute('data-xl');exSel[k]=!exSel[k];renderExport()});
+$('#exBody').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){var b=e.target.closest('[data-xl]');if(b){e.preventDefault();b.click()}}});
+$('#exActs').addEventListener('click',function(e){var g=e.target.closest('#exGo');if(!g||g.disabled)return;var c=counts(items()),n=PH.LANES.reduce(function(a,x){return a+(exSel[x.id]?c[x.id]:0)},0);
+  g.disabled=true;g.innerHTML='<span>'+esc(T('Đang xuất…','Exporting…','書き出し中…'))+'</span>';$('#exBody').insertAdjacentHTML('beforeend','<div class="progress mt4"><i style="width:8%"></i></div>');
+  setTimeout(function(){var p=$('#exBody .progress i');if(p)p.style.width='100%'},40);
+  setTimeout(function(){exDone=n;renderExport();TCN.goal('live-export')},PH.reduce()?100:1100)});
+$('#btnExport').addEventListener('click',openExport);
+
+/* ----- thông báo, biểu ngữ ----- */
+function renderNotes(){var h='',pend=queue.length+ops.length;
+  if(off())$('#offTx').textContent=pend?T('Ngoại tuyến — '+pend+' thay đổi chưa gửi, đang giữ trên máy','Offline — '+pend+' change'+(pend>1?'s':'')+' not sent, kept on this device','オフライン — 未送信の変更'+pend+'件を端末に保存中'):T('Ngoại tuyến — bạn vẫn xem và sửa được, thay đổi gửi sau','Offline — you can still read and edit; changes send later','オフライン — 閲覧・編集はできます。変更は後で送信されます');
+  $('#offBanner').classList.toggle('hide',!off());
+  if(ended())h='<div class="pm-note">'+TCN.icon('flag','sm')+'<div class="grow"><b>'+esc(T('Họp đã kết thúc','The meeting has ended','会議は終了しました'))+'</b>'+esc(T('Biên bản đang ở chế độ chỉ đọc. Xem tóm tắt để lưu vào ghi chú sự kiện.','The minutes are read-only now. Open the summary to save them to the event note.','議事録は閲覧のみです。サマリーを開いて予定のノートに保存します。'))+'<br><button class="btn tonal sm" data-go="SCR-LIVE-END">'+esc(T('Xem tóm tắt','See summary','サマリーを見る'))+'</button></div></div>';
+  else if(!L.canType()){var r=P.role,canSw=L.allowedModes().indexOf('type')>=0;
+    h='<div class="pm-note">'+TCN.icon('eye','sm')+'<div class="grow"><b>'+esc(T('Bạn đang xem biên bản','You are reading the minutes','議事録を閲覧中です'))+'</b>'+esc(canSw?T('Đang ở chế độ Chỉ xem để khỏi sửa nhầm. Chuyển sang Gõ nhanh khi cần tick, sửa hoặc thêm mục.','You’re in View only so nothing changes by accident. Switch to Quick type to tick, edit or add items.','誤操作を防ぐため閲覧中です。チェック・編集・追加が必要なときはクイック入力に切り替えます。'):r==='commenter'?T('Vai trò Người bình luận xem và bình luận được, chưa sửa biên bản.','The Commenter role can read and comment, but not change the minutes.','コメント可の権限では、読んでコメントできますが、議事録は変更できません。'):T('Vai trò Người xem chỉ đọc biên bản.','The Viewer role can only read the minutes.','閲覧者は議事録を読むだけです。'))
+      +(canSw?'<br><button class="btn primary sm" type="button" id="btnSwType">'+TCN.icon('keyboard','sm')+'<span>'+esc(T('Chuyển sang Gõ nhanh','Switch to Quick type','クイック入力に切り替え'))+'</span></button>':(L.canComment()?'<br><button class="btn tonal sm" data-go="SCR-CMT-NEW">'+TCN.icon('comment','sm')+'<span>'+esc(T('Bình luận','Comment','コメント'))+'</span></button>':'<br><button class="btn tonal sm" data-go="SCR-WS-ROLES">'+esc(T('Xem quyền theo vai trò','See permissions by role','役割ごとの権限を見る'))+'</button>'))+'</div></div>'}
+  $('#notes').innerHTML=h;$('#fab').classList.toggle('hide',!canEdit());
+  var sw=$('#btnSwType');if(sw)sw.addEventListener('click',function(){L.setMode('type');render();TCN.toast({vi:'Đã chuyển sang Gõ nhanh',en:'Switched to Quick type',ja:'クイック入力に切り替えました'})});
+  var ex=$('#btnExport');ex.classList.toggle('hide',false)}
+
+/* ----- tổng hợp ----- */
+function render(){renderNotes();PH.strip($('#strip'),L,{pending:queue.length+ops.length});renderAgenda();renderBody()}
+var rt=0;function soon(){if(rt)return;rt=setTimeout(function(){rt=0;if(off()&&!src.frozen())src.freeze();if(editing){PH.strip($('#strip'),L,{pending:queue.length+ops.length});renderNotes();renderAgenda();return}render()},40)}
+['minute','minuteDel','session','join','leave','mode','change'].forEach(function(ev){L.on(ev,function(){if(src.frozen()&&ev!=='mode')return;soon()})});
+window.addEventListener('ph:net',onNet);
+function onNet(){if(off()){if(!src.frozen())src.freeze()}else if(src.frozen()){src.thaw();flush()}render()}
+window.addEventListener('tcn:params',function(){if(off()&&!src.frozen())src.freeze();else if(!off()&&src.frozen()){src.thaw();flush()}render()});
+if(off())src.freeze();else flush();
+$('#ag').classList.toggle('coll',innerWidth<840);
+render();
+})();
+</script>
+</body>
+</html>

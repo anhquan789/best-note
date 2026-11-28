@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@nhắc đến thành viên</title>
+<meta name="scr-id" content="SCR-CMT-MENTION">
+<meta name="scr-title" content="@nhắc đến thành viên">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0607">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,nomatch">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>.cm-push{margin-top:var(--s3);animation:ec-popin var(--dur-3) var(--ease-spring) both}.cm-push .os-card{display:flex;gap:var(--s3);align-items:flex-start;background:var(--surface-2);color:var(--ink);backdrop-filter:none}</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại ghi chú" data-al-en="Back to note" data-al-ja="ノートに戻る" aria-label="Quay lại ghi chú"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Họp kế hoạch quý 4" data-en="Q4 planning meeting" data-ja="第4四半期の計画会議">Họp kế hoạch quý 4</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng" data-en="Offline — comments stay on this device and send when you’re back" data-ja="オフライン — コメントは端末に保存され、接続後に送信されます">Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng</span></div>
+  <div class="content ec-bd" id="bd"></div>
+</div></div>
+
+<div class="sheet" id="sh"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="@nhắc đến" data-en="Mention" data-ja="メンション">@nhắc đến</span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="shB"></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$;
+function backdrop(hl){
+  $('#bd').innerHTML=EC.noteStatic(EC.CUR,EC.threads());
+  if(hl){var m=$('#bd mark.cm[data-th="'+hl+'"]');if(m){m.classList.add('flash');setTimeout(function(){m.scrollIntoView({block:'center'})},50)}}
+}
+
+var comp,mentioned=null;
+function push(){
+  var b=$('#pushHost');if(!mentioned){b.innerHTML='';return}
+  var u=mentioned;
+  b.innerHTML='<div class="cm-push"><div class="ec-sec">'+T('Người được nhắc sẽ nhận thông báo','The mentioned person gets a notification','メンションされた人に通知が届きます')+'</div><div class="os-card">'+TCN.avatar(TCN.user('u1'),'sm')+'<div class="grow"><div class="t-xs muted">Team Calendar Notes · '+T('bây giờ','now','今')+'</div><div class="bold t-sm">'+EC.esc(TCN.user('u1').name)+' '+T('đã nhắc đến bạn','mentioned you','があなたをメンションしました')+'</div><div class="t-sm soft">'+T('trong “Họp kế hoạch quý 4”','in “Q4 planning meeting”','「第4四半期の計画会議」で')+' · <b>@'+EC.esc(u.name)+'</b></div></div></div><p class="t-xs muted mt2">'+(EC.offline()?T('Đang ngoại tuyến: thông báo chỉ được gửi sau khi bình luận đồng bộ.','Offline: the notification is sent only after the comment syncs.','オフライン：通知はコメントが同期された後に送信されます。'):T('Chỉ thành viên xem được ghi chú mới hiện trong danh sách, nên không lộ nội dung cho ai.','Only members who can view this note appear in the list, so nothing leaks.','このノートを閲覧できるメンバーだけが候補に出るため、内容が漏れることはありません。'))+'</p></div>';
+}
+function build(){
+  backdrop();
+  var b=$('#shB');
+  if(!EC.canComment()){b.innerHTML='<div class="ec-ro">'+EC.ic('lock')+'<span>'+T('Bạn chỉ có quyền xem nên không viết được bình luận, cũng không @nhắc được ai.','You have view-only access, so you can’t write comments or @mention anyone.','閲覧のみの権限のため、コメントもメンションもできません。')+'</span></div>';return}
+  b.innerHTML='<div class="ec-quote"><span class="qb"></span><span class="grow"><span class="t-xs muted bold">'+T('Đoạn được chọn','Selected text','選択したテキスト')+'</span><q>Mục tiêu: ra bản beta trước 15/12</q></span></div><div style="height:var(--s3)"></div><div id="cm"></div><p class="t-xs muted mt2">'+EC.ic('info','sm')+' '+T('Thử gõ: “ha”, “tanaka”, “佐” hoặc “Tuấn”. Tìm được cả khi gõ không dấu.','Try typing “ha”, “tanaka”, “佐” or “Tuấn”. Works without diacritics too.','「ha」「tanaka」「佐」「Tuấn」を入力してみてください。声調記号なしでも検索できます。')+'</p><div id="pushHost"></div>';
+  comp=EC.composer($('#cm'),{ph:{vi:'Nhờ @ kiểm tra…',en:'Ask @ to check…',ja:'@に確認を依頼…'},onMention:function(u){mentioned=u;push();TCN.goal('mention-add')},onSend:function(v){
+    var th=EC.thread('th1');th.msgs.push({id:'m'+Date.now(),by:EC.me,tm:{vi:'vừa xong',en:'just now',ja:'たった今'},x:v.text,pending:EC.offline()});EC.saveThreads(EC.threads().map(function(t){return t.id===th.id?th:t}));
+    TCN.toast({vi:'Đã gửi bình luận có nhắc đến',en:'Comment with mention sent',ja:'メンション付きコメントを送信しました'});setTimeout(function(){TCN.go('SCR-CMT-THREAD','up',{t:'th1'})},800)}});
+  setTimeout(function(){comp.focus();comp.typeText(TCN.params.state==='nomatch'?'Nhờ @Tuấn':'Nhờ @',110)},900);
+}
+EC.reRender(function(){if(!comp){build();return}});
+build();EC.sheetScreen('sh','SCR-EDIT-NOTE');
+
+})();
+</script>
+</body>
+</html>

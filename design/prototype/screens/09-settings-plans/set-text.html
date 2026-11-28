@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cỡ chữ và trợ năng</title>
+<meta name="scr-id" content="SCR-SET-TEXT">
+<meta name="scr-title" content="Cỡ chữ và trợ năng">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1206">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-tp{--pv:1;--t-title:calc(22px*var(--pv));--t-h:calc(17px*var(--pv));--t-body:calc(16px*var(--pv));--t-sm:calc(14px*var(--pv));--t-xs:calc(12px*var(--pv));background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4);transition:none}
+.sx-tp .ntt{font-size:var(--t-title);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.sx-tp .nbd{font-size:var(--t-body);margin-top:var(--s2);color:var(--ink-2);overflow-wrap:anywhere}
+.sx-tp .ncl{display:flex;align-items:flex-start;gap:var(--s2);font-size:var(--t-body);margin-top:var(--s2)}
+.sx-tp .nct{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s3)}
+.sx-tp .nbt{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.sx-tp .nbt .btn{flex:1 1 auto;text-align:center}
+.sx-sl{padding:var(--s1) var(--s4) 0}
+.sx-sl .top{display:flex;align-items:baseline;justify-content:space-between}
+.sx-big{font-size:var(--t-display);font-weight:760;letter-spacing:-.02em}
+.sx-ticks{display:flex;justify-content:space-between;font-size:var(--t-xs);color:var(--ink-3);padding:0 2px}
+.sx-meter{margin-top:var(--s3)}
+.sx-tier{display:flex;gap:var(--s2);align-items:flex-start;margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--surface-2);font-size:var(--t-sm);transition:background var(--dur-2)}
+.sx-tier.warn{background:var(--warn-soft);color:var(--warn)}
+.sx-tier.info{background:var(--info-soft);color:var(--info)}
+.sx-tier.ok{background:var(--success-soft);color:var(--success)}
+.sx-srstage{position:relative;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s3);border-radius:var(--r-lg);background:var(--surface-2)}
+.sx-sri{position:relative;display:flex;align-items:center;gap:var(--s3);min-height:48px}
+.sx-focus{position:absolute;border:3px solid var(--primary);border-radius:14px;pointer-events:none;opacity:0;transition:all var(--dur-3) var(--ease);box-shadow:0 0 0 4px var(--primary-soft)}
+.sx-focus.on{opacity:1}
+.sx-cap{margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--ink);color:var(--bg);font-size:var(--t-sm);min-height:48px;display:flex;align-items:center;gap:var(--s2)}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Cỡ chữ và trợ năng" data-en="Text size & accessibility" data-ja="文字サイズとアクセシビリティ">Cỡ chữ và trợ năng</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — mọi cài đặt ở đây là cục bộ, vẫn dùng được" data-en="Offline — everything here is on-device and keeps working" data-ja="オフライン — ここの設定はすべて端末内で動作します">Ngoại tuyến — mọi cài đặt ở đây là cục bộ, vẫn dùng được</span></div>
+  <div class="content"><div class="sx-wrap">
+    <p class="sx-lead" data-vi="Prototype dùng thanh trượt để mô phỏng cỡ chữ hệ thống (Dynamic Type / cỡ chữ Android). Kéo để xem trước, nhả tay để áp dụng cho cả app." data-en="This prototype uses the slider to simulate the system text size (Dynamic Type / Android font size). Drag to preview, release to apply to the whole app." data-ja="プロトタイプでは、スライダーでシステムの文字サイズ（Dynamic Type／Androidのフォントサイズ）を再現します。ドラッグでプレビュー、離すとアプリ全体に反映されます。">Prototype dùng thanh trượt để mô phỏng cỡ chữ hệ thống (Dynamic Type / cỡ chữ Android). Kéo để xem trước, nhả tay để áp dụng cho cả app.</p>
+    <div class="sx-sec"><div class="sx-card">
+      <div class="sx-sl"><div class="top"><span class="label" data-vi="Cỡ chữ" data-en="Text size" data-ja="文字サイズ">Cỡ chữ</span><span class="sx-big" id="scVal">100%</span></div>
+      <input class="slider" id="sc" type="range" min="85" max="200" step="5" value="100" aria-label="Cỡ chữ, phần trăm" data-al-vi="Cỡ chữ, phần trăm" data-al-en="Text size, percent" data-al-ja="文字サイズ（パーセント）">
+      <div class="sx-ticks"><span>85%</span><span data-vi="Chuẩn" data-en="Default" data-ja="標準">Chuẩn</span><span>150%</span><span data-vi="Tối đa 200%" data-en="Max 200%" data-ja="最大200%">Tối đa 200%</span></div></div>
+      <div class="scroll-x mt4" id="presets" style="padding:0">
+        <button class="chip tap" data-p="85">85%</button><button class="chip tap" data-p="100">100%</button><button class="chip tap" data-p="115">115%</button><button class="chip tap" data-p="130">130%</button><button class="chip tap" data-p="150">150%</button><button class="chip tap" data-p="175">175%</button><button class="chip tap" data-p="200">200%</button>
+      </div>
+      <div class="progress sx-meter" aria-hidden="true"><i id="meter" style="width:13%"></i></div>
+      <div class="sx-tier" id="tier"><span id="tierIc"></span><span id="tierTx"></span></div>
+    </div></div>
+    <div class="sx-h" data-vi="Xem trước một ghi chú" data-en="Preview of a note" data-ja="ノートのプレビュー">Xem trước một ghi chú</div>
+    <div class="sx-sec"><div class="sx-tp" id="pv">
+      <div class="ntt">Họp kế hoạch quý 4</div>
+      <div class="nbd">Mục tiêu: ra bản beta trước 15/12. 田中さん：オフラインでも使えることが最重要。</div>
+      <div class="ncl"><span class="check on round" style="width:24px;height:24px;flex:none"><i data-icon="check" data-c="sm"></i></span><span data-vi="Chốt phạm vi bản beta cùng Linh" data-en="Lock beta scope with Linh" data-ja="Linhとベータの範囲を確定">Chốt phạm vi bản beta cùng Linh</span></div>
+      <div class="nct"><span class="chip tag">kế-hoạch</span><span class="chip tag">設計</span></div>
+      <div class="nbt"><button class="btn tonal" data-toast-vi="Chỉ là xem trước" data-toast-en="Preview only" data-toast-ja="プレビューのみ"><span data-vi="Lưu nháp" data-en="Save draft" data-ja="下書き保存">Lưu nháp</span></button><button class="btn primary" data-toast-vi="Chỉ là xem trước" data-toast-en="Preview only" data-toast-ja="プレビューのみ"><span data-vi="Chia sẻ với Hà Lê" data-en="Share with Ha Le" data-ja="Hà Lêと共有">Chia sẻ với Hà Lê</span></button></div>
+    </div></div>
+    <div class="sx-h" data-vi="Trợ năng cơ bản" data-en="Basic accessibility" data-ja="基本のアクセシビリティ">Trợ năng cơ bản</div>
+    <div class="sx-sec"><div class="list">
+      <div class="list-item sx-swrow" ><span class="lead"><i data-icon="play"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Giảm chuyển động" data-en="Reduce motion" data-ja="視差効果を減らす">Giảm chuyển động</span><span class="t2" data-vi="Bỏ hoạt cảnh chuyển trang, nảy, đổ đầy." data-en="Turns off page transitions, bounces and fills." data-ja="画面遷移やバウンスなどのアニメーションを止めます。">Bỏ hoạt cảnh chuyển trang, nảy, đổ đầy.</span></span><span class="switch-hit"><span class="switch" id="swMotion" role="switch" aria-checked="false" tabindex="0" aria-label="Giảm chuyển động" data-al-vi="Giảm chuyển động" data-al-en="Reduce motion" data-al-ja="視差効果を減らす"></span></span></div>
+      <div class="list-item sx-swrow" ><span class="lead"><i data-icon="eye"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Tăng độ tương phản" data-en="Increase contrast" data-ja="コントラストを上げる">Tăng độ tương phản</span><span class="t2" data-vi="Chữ phụ và đường viền đậm hơn." data-en="Darker secondary text and borders." data-ja="補助テキストと枠線が濃くなります。">Chữ phụ và đường viền đậm hơn.</span></span><span class="switch-hit"><span class="switch" id="swHc" role="switch" aria-checked="false" tabindex="0" aria-label="Tăng độ tương phản" data-al-vi="Tăng độ tương phản" data-al-en="Increase contrast" data-al-ja="コントラストを上げる"></span></span></div>
+      <div class="list-item sx-swrow" ><span class="lead"><i data-icon="bold"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Chữ đậm" data-en="Bold text" data-ja="太字">Chữ đậm</span><span class="t2" data-vi="Dễ đọc hơn với chữ nhỏ." data-en="Easier to read at small sizes." data-ja="小さい文字が読みやすくなります。">Dễ đọc hơn với chữ nhỏ.</span></span><span class="switch-hit"><span class="switch" id="swBold" role="switch" aria-checked="false" tabindex="0" aria-label="Chữ đậm" data-al-vi="Chữ đậm" data-al-en="Bold text" data-al-ja="太字"></span></span></div>
+    </div></div>
+    <div class="sx-h" data-vi="Trình đọc màn hình (mô phỏng)" data-en="Screen reader (simulation)" data-ja="スクリーンリーダー（シミュレーション）">Trình đọc màn hình (mô phỏng)</div>
+    <div class="sx-sec"><div class="sx-card">
+      <div class="segmented" id="srOs"><button class="on" data-os="ios">VoiceOver · iOS</button><button data-os="android">TalkBack · Android</button></div>
+      <div class="sx-srstage mt4" id="stage">
+        <div class="sx-focus" id="focus"></div>
+        <div class="sx-sri" data-i="0"><button class="btn primary sm" data-toast-vi="Tạo ghi chú" data-toast-en="Create note" data-toast-ja="ノートを作成"><i data-icon="plus" data-c="sm"></i><span data-vi="Tạo ghi chú" data-en="Create note" data-ja="ノートを作成">Tạo ghi chú</span></button></div>
+        <div class="sx-sri" data-i="1"><span class="grow" data-vi="Đồng bộ nền" data-en="Background sync" data-ja="バックグラウンド同期">Đồng bộ nền</span><span class="switch-hit sx-swrow"><span class="switch on" role="switch" aria-checked="true" tabindex="0"></span></span></div>
+        <div class="sx-sri" data-i="2" style="opacity:.55" data-toast-vi="Chỉ Chủ sở hữu mới xóa được không gian" data-toast-en="Only the owner can delete the workspace" data-toast-ja="ワークスペースを削除できるのはオーナーだけです"><button class="btn danger-soft sm" tabindex="-1"><i data-icon="lock" data-c="sm"></i><span data-vi="Xóa không gian" data-en="Delete workspace" data-ja="ワークスペースを削除">Xóa không gian</span></button></div>
+      </div>
+      <div class="sx-cap" id="cap" aria-live="polite"><i data-icon="info" data-c="sm"></i><span id="capTx" data-vi="Bấm “Đọc thử” để nghe app mô tả từng điều khiển, kể cả nút bị khóa." data-en="Press “Try reading” to hear how each control is described, including locked ones." data-ja="「読み上げを試す」で各操作の読み上げ方を確認できます（ロック中の操作も含む）。">Bấm “Đọc thử” để nghe app mô tả từng điều khiển, kể cả nút bị khóa.</span></div>
+      <button class="btn tonal block mt4" id="btnRead"><i data-icon="play" data-c="sm"></i><span data-vi="Đọc thử" data-en="Try reading" data-ja="読み上げを試す">Đọc thử</span></button>
+    </div></div>
+    <div class="sx-gap"></div>
+  </div></div>
+</div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+var cur=parseInt(TCN.params.scale,10)||100;
+var sc=$('#sc'),pv=$('#pv');
+function tier(v){
+  if(v<100)return {c:'',i:'type',t:t('Nhỏ hơn chuẩn: gọn hơn nhưng khó đọc hơn. Không khuyên dùng nếu bạn dễ mỏi mắt.','Smaller than default: more compact but harder to read. Not advised if your eyes tire easily.','標準より小さめ：コンパクトですが読みにくくなります。目が疲れやすい方にはおすすめしません。')};
+  if(v<130)return {c:'ok',i:'check',t:t('Thoải mái: bố cục như thiết kế gốc.','Comfortable: layout as designed.','快適：設計どおりのレイアウトです。')};
+  if(v<175)return {c:'info',i:'info',t:t('Chữ lớn: nút và nhãn tự xuống dòng, danh sách cao hơn, phải cuộn nhiều hơn. Mọi chức năng vẫn còn.','Large text: buttons and labels wrap, lists get taller, more scrolling. Every feature remains.','大きめ：ボタンやラベルが折り返し、リストが高くなりスクロールが増えます。機能はすべて使えます。')};
+  if(v<200)return {c:'warn',i:'alert',t:t('Rất lớn: lưới hai cột đổi thành một cột, nhãn thanh dưới có thể xuống 2 dòng. Không chữ nào bị cắt chặn thao tác.','Very large: two-column grids become one, bottom-bar labels may take two lines. No text is cut in a way that blocks actions.','非常に大きい：2列は1列になり、下部バーのラベルは2行になることがあります。操作を妨げる切り捨てはありません。')};
+  return {c:'warn',i:'alert',t:t('Tối đa 200% (mục tiêu kiểm tra NFR-020): không mất chức năng, không chữ bị cắt chặn thao tác, luôn cuộn được.','Maximum 200% (NFR-020 test target): no lost functions, no clipped text blocking actions, always scrollable.','最大200%（NFR-020の確認目標）：機能の欠落や操作を妨げる切り捨てはなく、常にスクロールできます。')};
+}
+function show(v){
+  $('#scVal').textContent=v+'%';pv.style.setProperty('--pv',v/100);
+  $('#meter').style.width=((v-85)/115*100)+'%';
+  var ti=tier(v),el=$('#tier');el.className='sx-tier '+ti.c;$('#tierIc').innerHTML=TCN.icon(ti.i,'sm');$('#tierTx').textContent=ti.t;
+  $$('#presets .chip').forEach(function(c){c.classList.toggle('sel',parseInt(c.getAttribute('data-p'),10)===v)});
+}
+function commit(v){if(v===cur)return;cur=v;TCN.request({scale:String(v)});TCN.toast({vi:'Đã áp dụng cỡ chữ '+v+'% cho cả app',en:'Text size '+v+'% applied to the whole app',ja:'アプリ全体に文字サイズ'+v+'%を適用しました'});TCN.goal('text-size-change')}
+sc.value=cur;show(cur);
+sc.addEventListener('input',function(){show(parseInt(sc.value,10))});
+sc.addEventListener('change',function(){commit(parseInt(sc.value,10))});
+$$('#presets .chip').forEach(function(c){c.addEventListener('click',function(){var v=parseInt(c.getAttribute('data-p'),10);sc.value=v;show(v);commit(v)})});
+/* công tắc */
+var swM=$('#swMotion'),swH=$('#swHc'),swB=$('#swBold');
+function setSw(el,on){el.classList.toggle('on',on);el.setAttribute('aria-checked',on)}
+setSw(swM,TCN.params.motion==='1');setSw(swH,lsGet('hc')==='1');setSw(swB,lsGet('bold')==='1');
+document.addEventListener('tcn:change',function(e){var el=e.target;
+  if(el===swM)TCN.request({motion:el.classList.contains('on')?'1':'0'});
+  if(el===swH){var on=el.classList.contains('on');lsSet('hc',on?'1':'0');document.documentElement.classList.toggle('sx-hc',on)}
+  if(el===swB){var on2=el.classList.contains('on');lsSet('bold',on2?'1':'0');document.documentElement.classList.toggle('sx-bold',on2)}
+});
+/* đọc thử */
+var os='ios',timers=[];
+$$('#srOs button').forEach(function(b){b.addEventListener('click',function(){os=b.getAttribute('data-os')})});
+function lines(){
+  var ios=os==='ios',p=ios?'VoiceOver: ':'TalkBack: ';
+  return [
+   p+t('“Tạo ghi chú, nút”','“Create note, button”','「ノートを作成、ボタン」')+(ios?'':t(' — nhấn đúp để kích hoạt',' — double-tap to activate',' — ダブルタップで実行')),
+   p+t('“Đồng bộ nền, công tắc, bật”','“Background sync, switch, on”','「バックグラウンド同期、スイッチ、オン」'),
+   p+t('“Xóa không gian, nút, mờ đi: chỉ Chủ sở hữu dùng được”','“Delete workspace, button, dimmed: owner only”','「ワークスペースを削除、ボタン、無効：オーナーのみ」')
+  ]
+}
+function focusOn(i){var it=$('.sx-sri[data-i="'+i+'"]'),f=$('#focus'),b=it.firstElementChild||it;
+  var st=$('#stage').getBoundingClientRect(),r=it.getBoundingClientRect();
+  f.style.left=(r.left-st.left-4)+'px';f.style.top=(r.top-st.top-4)+'px';f.style.width=(r.width+8)+'px';f.style.height=(r.height+8)+'px';f.classList.add('on')}
+$('#btnRead').addEventListener('click',function(){
+  timers.forEach(clearTimeout);timers=[];var L=lines();
+  L.forEach(function(s,i){timers.push(setTimeout(function(){focusOn(i);$('#capTx').textContent=s},i*1700))});
+  timers.push(setTimeout(function(){$('#focus').classList.remove('on')},L.length*1700));
+});
+window.addEventListener('tcn:params',function(){var v=parseInt(TCN.params.scale,10)||100;cur=v;sc.value=v;show(v);setSw(swM,TCN.params.motion==='1')});
+
+})();
+</script>
+</body>
+</html>

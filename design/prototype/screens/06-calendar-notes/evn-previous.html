@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghi chú lần họp trước</title>
+<meta name="scr-id" content="SCR-EVN-PREVIOUS">
+<meta name="scr-title" content="Ghi chú lần họp trước cạnh lần này">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0808,US-0807,US-0811">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,noprev,notloaded,denied,loading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.ep-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.ep-grid{flex:1;min-height:0;display:flex;flex-direction:column}
+.ep-pane{flex:1;min-height:0;overflow-y:auto;padding:var(--s4);padding-bottom:calc(120px + var(--safe-bottom));-webkit-overflow-scrolling:touch}
+.ep-h{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.ep-h .d{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em}
+.ep-lab{font-size:var(--t-xs);font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:var(--s4) 0 var(--s2)}
+.ep-dec{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ep-dec:last-child{border-bottom:0}.ep-dec svg{color:var(--accent);margin-top:2px}
+.ep-task{display:flex;align-items:flex-start;gap:var(--s1);border-radius:var(--r-md);transition:background var(--dur-2),opacity var(--dur-3),transform var(--dur-3) var(--ease)}
+.ep-task.sel{background:var(--primary-soft)}
+.ep-task.moved{opacity:.45}
+.ep-task.open .cn-box{border-color:var(--primary)}
+.ep-task.disabled-row .cn-chk{pointer-events:none}
+.ep-moved-tag{display:inline-flex;align-items:center;gap:4px;color:var(--success);font-weight:700;font-size:var(--t-xs)}
+.ep-carry{display:inline-flex;align-items:center;gap:4px;background:var(--accent-soft);color:var(--warn);border-radius:var(--r-pill);padding:2px 8px;font-weight:700;font-size:var(--t-xs)}
+.ep-bar{position:absolute;left:0;right:0;bottom:0;z-index:25;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:linear-gradient(transparent,var(--bg) 30%);pointer-events:none}
+.ep-bar>*{pointer-events:auto}
+.ep-fly{position:fixed;z-index:200;pointer-events:none;background:var(--primary);color:var(--primary-ink);border-radius:12px;padding:8px 12px;font-weight:700;font-size:var(--t-sm);box-shadow:var(--shadow-2);max-width:70vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:all .75s cubic-bezier(.5,0,.2,1)}
+.ep-note{padding:var(--s6) var(--s4);text-align:center}
+.ep-note .art{width:88px;height:88px;border-radius:28px;display:flex;align-items:center;justify-content:center;margin:0 auto var(--s3)}
+.ep-hl{animation:cn-flash 1.6s var(--ease) 1}
+@media(min-width:700px){
+  .ep-grid{flex-direction:row}
+  .ep-pane{flex:1;min-width:0;padding-bottom:calc(120px + var(--safe-bottom))}
+  #pPrev{border-right:1px solid var(--line);background:var(--surface-2)}
+  #tabs{display:none}
+  .ep-grid .pane.hide{display:block!important}
+}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EVN-NOTE" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="So với lần họp trước" data-en="Compare with last meeting" data-ja="前回の会議と比較">So với lần họp trước</h1>
+    <button class="icon-btn" data-go="SCR-EVN-SERIES" data-al-vi="Các lần họp" data-al-en="All meetings" data-al-ja="会議一覧" aria-label="Các lần họp"><i data-icon="repeat"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — ghi chú lần trước chỉ xem được nếu đã tải" data-en="Offline — the previous note is only viewable if already downloaded" data-ja="オフライン — 前回のノートはダウンロード済みの場合のみ表示できます">Ngoại tuyến — ghi chú lần trước chỉ xem được nếu đã tải</span></div>
+
+  <div class="ep-body">
+    <div data-state-show="loading" class="ep-pane"><div class="skel" style="height:40px;width:50%"></div><div class="skel" style="height:120px;margin-top:16px;border-radius:16px"></div><div class="skel" style="height:160px;margin-top:12px;border-radius:16px"></div></div>
+    <div data-state-hide="loading" class="ep-body" style="position:relative" id="wrap">
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="on" data-pane="pThis" role="tab"><span id="tThis"></span></button>
+        <button data-pane="pPrev" role="tab"><span id="tPrev"></span></button>
+      </div>
+      <div class="ep-grid">
+        <div class="pane ep-pane" data-in="tabs" id="pThis"></div>
+        <div class="pane ep-pane hide" data-in="tabs" id="pPrev"></div>
+      </div>
+      <div class="ep-bar" id="bar" data-role-min="editor"><button class="btn primary block" id="btnMove" data-goal="carry-over"></button></div>
+    </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var T=CN.T,esc=CN.esc,$=TCN.$,$$=TCN.$$;
+var picked=null,flying=false,hl=null;
+function st(){return TCN.params.state}
+function prevOpen(){return CN.prevTasks().filter(function(t){return !t.done&&t.note==='e1prev'})}
+function prevMoved(){return CN.prevTasks().filter(function(t){return !t.done&&t.note==='e1'})}
+function selSet(){if(!picked)picked=prevOpen().map(function(t){return t.id});return picked}
+function twoCol(){return getComputedStyle($('#tabs')).display==='none'}
+
+function rTabs(){
+  $('#tThis').textContent=T('Lần này · '+CN.dm(0),'This time · '+CN.dm(0),'今回 · '+CN.dm(0));
+  $('#tPrev').textContent=T('Lần trước · '+CN.dm(-7),'Last time · '+CN.dm(-7),'前回 · '+CN.dm(-7));
+  $('#tabs').classList.toggle('hide',st()==='noprev');
+}
+function rThis(){
+  var ts=CN.tasks().filter(function(t){return t.note==='e1'});ts.sort(function(a,b){return (a.due==null?99:a.due)-(b.due==null?99:b.due)});
+  var h='<div class="ep-h"><div class="grow"><div class="t-xs muted bold" style="text-transform:uppercase;letter-spacing:.06em">'+T('Lần này','This meeting','今回')+'</div><div class="d">'+esc(TCN.data.events[0].title)+'</div><div class="t-sm muted">'+CN.dayLong(0)+' · 09:00</div></div><button class="btn sm text" data-go="SCR-EVN-NOTE">'+T('Mở','Open','開く')+'</button></div>';
+  if(st()==='noprev')h+='<div class="banner" style="border-radius:var(--r-md);margin-bottom:var(--s3)">'+TCN.icon('info','sm')+'<span>'+T('Đây là lần họp đầu tiên của chuỗi — chưa có ghi chú lần trước.','This is the first meeting in the series — there’s no previous note yet.','これはシリーズ最初の会議です — 前回のノートはまだありません。')+'</span></div>';
+  h+='<div class="ep-lab">'+T('Quyết định','Decisions','決定事項')+'</div><div class="cn-paper" style="padding-top:var(--s2);padding-bottom:var(--s2)">'+CN.decisions().map(function(d){return '<div class="ep-dec">'+TCN.icon('flag','sm')+'<div class="bold">'+esc(TCN.t(d.t))+'</div></div>'}).join('')+'</div>';
+  h+='<div class="ep-lab">'+T('Việc cần làm','Action items','やること')+'</div><div class="cn-paper" id="thisTasks" style="padding-top:var(--s2);padding-bottom:var(--s2)">'+ts.map(function(t){
+    var carried=t.note==='e1'&&(t.id==='p1'||t.id==='p2');
+    return CN.taskLine(t,{cls:(carried&&hl&&hl.indexOf(t.id)>=0?'ep-hl':'')}).replace('<div class="cn-tmeta">','<div class="cn-tmeta">'+(carried?'<span class="ep-carry">'+TCN.icon('history','sm')+T('từ '+CN.dm(-7),'from '+CN.dm(-7),CN.dm(-7)+'から')+'</span>':''));
+  }).join('')+'</div>';
+  TCN.render('#pThis',h);
+}
+function rPrev(){
+  var s=st(),h='';
+  if(s==='noprev'){TCN.render('#pPrev','');$('#pPrev').style.setProperty('display','none','important');return}
+  $('#pPrev').style.removeProperty('display');
+  if(s==='notloaded'){
+    h='<div class="ep-note"><div class="art" style="background:var(--warn-soft);color:var(--warn)">'+TCN.icon('cloud_off','lg')+'</div><div class="bold t-h">'+T('Cần mạng để tải ghi chú lần trước','You need a connection to load the previous note','前回のノートの読み込みには接続が必要です')+'</div><p class="t-sm muted mt2">'+T('Ghi chú ngày '+CN.dm(-7)+' chưa được tải về máy này. App không bị treo — bạn vẫn dùng ghi chú lần này bình thường.','The note from '+CN.dm(-7)+' isn’t on this device yet. Nothing is stuck — you can keep using this meeting’s note.',CN.dm(-7)+'のノートはこの端末にまだありません。フリーズしているわけではなく、今回のノートは通常どおり使えます。')+'</p><button class="btn tonal mt4 online-only" data-toast-vi="Đang tải ghi chú lần trước…" data-toast-en="Loading the previous note…" data-toast-ja="前回のノートを読み込み中…">'+TCN.icon('download','sm')+'<span>'+T('Tải khi có mạng','Download when online','接続時にダウンロード')+'</span></button></div>';
+  }else if(s==='denied'){
+    h='<div class="ep-note"><div class="art" style="background:var(--danger-soft);color:var(--danger)">'+TCN.icon('lock','lg')+'</div><div class="bold t-h">'+T('Bạn không có quyền xem ghi chú lần trước','You don’t have access to the previous note','前回のノートを閲覧する権限がありません')+'</div><p class="t-sm muted mt2">'+T('Nội dung không được tải về nên không lộ. Hỏi chủ sở hữu nếu bạn cần xem.','Nothing was downloaded, so nothing leaked. Ask the owner if you need access.','内容はダウンロードされておらず漏れていません。閲覧が必要な場合はオーナーに相談してください。')+'</p><button class="btn tonal mt4" data-go="SCR-EVN-ACCESS">'+TCN.icon('users','sm')+'<span>'+T('Xem ai có quyền','See who has access','権限のある人を見る')+'</span></button></div>';
+  }else{
+    var sel=selSet(),tasks=CN.prevTasks();
+    h='<div class="ep-h"><div class="grow"><div class="t-xs muted bold" style="text-transform:uppercase;letter-spacing:.06em">'+T('Lần trước','Previous meeting','前回')+'</div><div class="d">'+esc(TCN.data.events[0].title)+'</div><div class="t-sm muted">'+CN.dayLong(-7)+' · 09:00</div></div><button class="btn sm text" data-go="SCR-EVN-NOTE">'+T('Mở','Open','開く')+'</button></div>'+
+     '<div class="ep-lab">'+T('Quyết định','Decisions','決定事項')+'</div><div class="cn-paper" style="padding-top:var(--s2);padding-bottom:var(--s2)">'+CN.PREV_DEC.map(function(d){return '<div class="ep-dec">'+TCN.icon('flag','sm')+'<div>'+TCN.t(d)+'</div></div>'}).join('')+'</div>'+
+     '<div class="ep-lab">'+T('Việc cần làm · ô vuông = chọn để chuyển','Action items · squares = pick to move','やること · 四角=移動対象を選択')+'</div><div class="cn-paper" id="prevTasks" style="padding-top:var(--s2);padding-bottom:var(--s2)">'+tasks.map(function(t){
+        var done=t.done,mv=t.note==='e1',on=sel.indexOf(t.id)>=0&&!mv&&!done;
+        var chk=done?'<span class="cn-chk on" aria-hidden="true"><span class="cn-box">'+TCN.icon('check','sm')+'</span></span>':mv?'<span class="cn-chk" aria-hidden="true" style="color:var(--success)">'+TCN.icon('arrow_r')+'</span>':'<button class="cn-chk sq'+(on?' on':'')+'" data-pick="'+t.id+'" role="checkbox" aria-checked="'+on+'" '+CN.al('Chọn chuyển: '+t.text,'Select to move: '+t.text,'移動対象に選択: '+t.text)+'><span class="cn-box">'+TCN.icon('check','sm')+'</span></button>';
+        var who=t.who?CN.who(t.who):'';
+        return '<div class="ep-task'+(on?' sel open':(mv||done?'':' open'))+(mv?' moved':'')+(done?' ':'')+'" data-tid="'+t.id+'">'+chk+'<div class="cn-tmain"><span class="cn-tx" style="'+(done?'background-size:100% 2px;color:var(--ink-3)':'')+'">'+esc(t.text)+'</span><div class="cn-tmeta">'+who+(done?'<span class="cn-stamp">'+TCN.icon('check','sm')+CN.stamp(t)+'</span>':mv?'<span class="ep-moved-tag">'+TCN.icon('check','sm')+T('Đã chuyển sang lần này','Moved to this meeting','今回に移動済み')+'</span>':'<span class="cn-due over">'+TCN.icon('alert','sm')+T('Chưa xong','Still open','未完了')+'</span>')+'</div></div></div>';
+     }).join('')+'</div>';
+  }
+  TCN.render('#pPrev',h);
+}
+function rBar(){
+  var b=$('#bar'),btn=$('#btnMove'),s=st(),n=selSet().filter(function(id){return prevOpen().some(function(t){return t.id===id})}).length;
+  var show=!(s==='noprev'||s==='notloaded'||s==='denied');
+  b.style.display=show?'':'none';
+  if(!show)return;
+  var open=prevOpen().length;
+  if(open===0){btn.disabled=true;btn.classList.add('disabled');btn.innerHTML=TCN.icon('check','sm')+'<span>'+T('Không còn việc chưa xong','No open tasks left','未完了タスクはありません')+'</span>'}
+  else{btn.disabled=n===0;btn.classList.toggle('disabled',n===0);btn.innerHTML=TCN.icon('arrow_r','sm')+'<span>'+T('Chuyển '+n+' việc chưa xong sang lần này','Move '+n+' open task'+(n===1?'':'s')+' to this meeting','未完了'+n+'件を今回に移動')+'</span>'}
+}
+function paint(){rTabs();rThis();rPrev();rBar()}
+
+document.addEventListener('click',function(e){
+  var p=e.target.closest('[data-pick]');
+  if(p){var id=p.getAttribute('data-pick'),i=selSet().indexOf(id);if(i>=0)picked.splice(i,1);else picked.push(id);rPrev();rBar();return}
+});
+$('#btnMove').addEventListener('click',function(){
+  if(flying)return;
+  var ids=selSet().filter(function(id){return prevOpen().some(function(t){return t.id===id})});if(!ids.length)return;
+  flying=true;
+  var two=twoCol(),target=two?$('#thisTasks'):$('.tabs button'),tr=target.getBoundingClientRect();
+  ids.forEach(function(id,i){
+    var row=$('#prevTasks [data-tid="'+id+'"]');if(!row)return;var r=row.getBoundingClientRect(),t=CN.task(id);
+    var f=document.createElement('div');f.className='ep-fly';f.textContent=t.text;f.style.left=(r.left+8)+'px';f.style.top=r.top+'px';f.style.width=Math.min(r.width-16,280)+'px';document.body.appendChild(f);
+    void f.offsetWidth;setTimeout(function(){f.style.left=(two?tr.left+24:tr.left+tr.width/2-40)+'px';f.style.top=(two?tr.bottom-70+i*6:tr.top+4)+'px';f.style.width='80px';f.style.opacity='.0';f.style.transform='scale(.6)'},60+i*140);
+    setTimeout(function(){f.remove()},1000+i*140);
+  });
+  setTimeout(function(){
+    ids.forEach(function(id){CN.patch(id,{note:'e1'})});CN.bumpPending(ids.length);hl=ids;picked=[];flying=false;paint();
+    if(!two){var tb=$('.tabs button');tb&&tb.click()}
+    TCN.goal('carry-over');
+    TCN.toast({vi:'Đã chuyển '+ids.length+' việc sang lần này',en:'Moved '+ids.length+' task'+(ids.length>1?'s':'')+' to this meeting',ja:ids.length+'件のタスクを今回に移動しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){ids.forEach(function(id){CN.patch(id,{note:'e1prev'})});hl=null;picked=ids.slice();paint()},ms:4500});
+    setTimeout(function(){hl=null},1800);
+  },1000+ids.length*140);
+});
+window.addEventListener('tcn:params',function(){picked=null;paint()});
+window.addEventListener('cn:change',paint);
+paint();
+})();
+</script>
+</body>
+</html>

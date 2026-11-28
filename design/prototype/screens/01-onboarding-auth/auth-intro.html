@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giới thiệu</title>
+<meta name="scr-id" content="SCR-AUTH-INTRO">
+<meta name="scr-title" content="Giới thiệu">
+<meta name="scr-area" content="01-onboarding-auth">
+<meta name="scr-us" content="US-1201">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* ===== khu AUTH: kiểu dùng chung (tiền tố au-) ===== */
+.au-stage{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.au-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.au-bg i:nth-child(1){width:62vmin;height:62vmin;left:-16vmin;top:-14vmin;background:var(--primary-soft);animation:au-drift 14s ease-in-out infinite alternate}
+.au-bg i:nth-child(2){width:50vmin;height:50vmin;right:-14vmin;bottom:6vmin;background:var(--accent-soft);animation:au-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes au-drift{to{transform:translate(6vmin,4vmin) scale(1.12)}}
+.au-col{width:100%;max-width:460px;margin:0 auto;padding:var(--s4) var(--s5)}
+.au-col.wide{max-width:960px}
+.au-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4)}
+.au-brand{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.au-h1{font-size:var(--t-display);font-weight:780;letter-spacing:-.025em;line-height:1.12}
+.au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
+@keyframes au-draw{to{stroke-dashoffset:0}}
+.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-rise{animation:au-rise .6s var(--ease) both}
+@keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
+@keyframes au-rot{to{transform:rotate(360deg)}}
+.au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
+.au-prov:active,.au-prov.press{transform:scale(.97)}
+.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
+.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
+:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov[disabled]{opacity:.55;pointer-events:none}
+.au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.au-note>svg{margin-top:1px;color:var(--ink-3)}
+.au-note.warn{background:var(--warn-soft);color:var(--warn)}.au-note.warn>svg{color:var(--warn)}
+.au-note.danger{background:var(--danger-soft);color:var(--danger)}.au-note.danger>svg{color:var(--danger)}
+.au-note.ok{background:var(--success-soft);color:var(--success)}.au-note.ok>svg{color:var(--success)}
+.au-note.info{background:var(--info-soft);color:var(--info)}.au-note.info>svg{color:var(--info)}
+.au-sim{margin-top:var(--s6);border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);color:var(--ink-3)}
+.au-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.au-sim summary::-webkit-details-marker{display:none}
+.au-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.au-bar .btn{flex:1 1 150px}
+.au-pop{animation:au-pop .5s var(--ease-spring) both}
+@keyframes au-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.au-shake{animation:au-shake .42s ease}
+@keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.run{background:transparent;color:var(--primary)}
+.au-tick.fail{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+:root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+
+.in-track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;outline:0}
+.in-track::-webkit-scrollbar{display:none}
+.in-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s5);padding:var(--s2) var(--s5) var(--s4);overflow:hidden;overflow-y:auto;min-width:0}
+@media (min-width:760px) and (min-height:420px){.in-slide{flex-direction:row;gap:var(--s10);padding:var(--s4) var(--s10)}.in-slide>*{flex:1}.in-txt{text-align:left!important}}
+.in-ill{position:relative;width:100%;max-width:340px;height:min(280px,38vh);min-height:200px;display:flex;align-items:center;justify-content:center;flex:none}
+.in-ill::before{content:"";position:absolute;inset:6% 4%;border-radius:36px;background:var(--primary-soft);transform:translateX(calc(var(--p,0)*26px))}
+.in-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:translateX(calc(var(--p,0)*var(--dx,0px)))}
+.in-card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow-2),inset 0 0 0 1px var(--line);padding:16px;width:min(300px,92%);position:relative}
+.in-h{font-weight:760;font-size:var(--t-h);margin-bottom:6px}
+.in-line{margin:0 0 4px;min-height:1.5em;font-size:var(--t-sm);color:var(--ink-2)}
+.collab-d{width:8px;height:8px;border-radius:50%;background:var(--success);animation:blink 1.4s infinite}
+.in-title{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em;line-height:1.2;margin-bottom:var(--s2)}
+.in-desc{color:var(--ink-2);line-height:1.5;max-width:34ch;margin:0 auto}
+.in-txt{text-align:center;max-width:420px;flex:none}
+@media (min-width:760px){.in-desc{margin:0}}
+.in-cal{perspective:800px;min-height:128px;padding:0;cursor:pointer;background:transparent;box-shadow:none}
+.in-cal-f{position:absolute;inset:0;border-radius:20px;background:var(--surface);box-shadow:var(--shadow-2),inset 0 0 0 1px var(--line);padding:16px;backface-visibility:hidden;transition:transform .6s var(--ease)}
+.in-cal .in-front{border-left:6px solid var(--c1)}
+.in-cal .in-back{transform:rotateY(180deg);display:flex;flex-direction:column;gap:6px;font-size:var(--t-sm)}
+.in-cal.flip .in-front{transform:rotateY(-180deg)}.in-cal.flip .in-back{transform:rotateY(0)}
+.in-tap{position:absolute;left:16px;bottom:12px;color:var(--primary);font-weight:650;display:flex;gap:6px;align-items:center;animation:blink 2s infinite}
+.cl2{display:flex;gap:8px;align-items:center}
+.in-ck{width:18px;height:18px;border-radius:5px;border:2px solid var(--ink-3);flex:none}.in-ck.on{background:var(--primary);border-color:var(--primary)}
+.in-net{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.in-cloud{width:64px;height:64px;border-radius:20px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;margin-bottom:4px;transition:all var(--dur-3) var(--ease)}
+.in-net.off .in-cloud{background:var(--warn-soft);color:var(--warn)}
+.in-net.sync .in-cloud{animation:au-rot 1.2s linear infinite;background:var(--info-soft);color:var(--info)}
+.in-foot{flex:none;padding:var(--s2) var(--s5) calc(var(--s4) + var(--safe-bottom));display:flex;flex-direction:column;align-items:center;gap:var(--s3);max-width:460px;width:100%;margin:0 auto}
+.in-dots{display:flex;gap:0}
+.in-dots button{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.in-dots i{display:block;height:8px;width:8px;border-radius:4px;background:var(--surface-3);transition:background var(--dur-2)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+<div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — vẫn xem được phần giới thiệu" data-en="Offline — you can still view the intro" data-ja="オフライン — 紹介は引き続き表示できます">Ngoại tuyến — vẫn xem được phần giới thiệu</span></div>
+<header class="appbar"><span class="grow"></span><button class="btn text" id="inSkip" data-go="SCR-AUTH-WELCOME-CHOICE" data-t="push"><span data-vi="Bỏ qua" data-en="Skip" data-ja="スキップ">Bỏ qua</span></button></header>
+<div class="in-track" id="inTrack" tabindex="0" aria-label="Giới thiệu, vuốt ngang" data-al-vi="Giới thiệu, vuốt ngang" data-al-en="Introduction, swipe sideways" data-al-ja="紹介。横にスワイプ">
+<section class="in-slide" data-i="0"><div class="in-ill"><div class="in-layer" data-d="-10"><div class="in-card in-note"><div class="row gap2" style="margin-bottom:8px"><span class="avatar-stack"><span class="avatar xs" style="background:#DB2777">L</span><span class="avatar xs" style="background:#2563EB">田</span></span><span class="badge success"><i class="collab-d"></i><span data-vi="2 người đang xem" data-en="2 viewing now" data-ja="2人が閲覧中">2 người đang xem</span></span></div>
+ <div class="in-h">Họp kế hoạch quý 4</div>
+ <p class="in-line" id="inT1"></p><p class="in-line" id="inT2"></p></div></div></div><div class="in-txt"><h2 class="in-title" data-vi="Cả team cùng viết một ghi chú" data-en="Write one note, together" data-ja="チームで一つのノートを書く">Cả team cùng viết một ghi chú</h2><p class="in-desc" data-vi="Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại." data-en="See everyone’s cursor and name as they type — no more passing files around." data-ja="編集中の人のカーソルと名前が見え、ファイルのやり取りは不要です。">Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại.</p></div></section>
+<section class="in-slide" data-i="1"><div class="in-ill"><div class="in-layer" data-d="-8"><div class="in-card in-cal" id="inCal" role="button" tabindex="0" aria-label="Chạm để xem ghi chú của sự kiện" data-al-vi="Chạm để xem ghi chú của sự kiện" data-al-en="Tap to see the event note" data-al-ja="タップして予定のノートを表示">
+ <div class="in-cal-f in-front"><div class="row gap2"><span class="badge warn">09:00</span><b>Họp kế hoạch quý 4</b></div><div class="t-xs muted mt2"><i data-icon="map_pin" data-c="sm"></i> Phòng Sen · 3F</div><div class="in-tap t-xs"><i data-icon="note" data-c="sm"></i><span data-vi="Chạm để mở ghi chú" data-en="Tap to open the note" data-ja="タップしてノートを開く">Chạm để mở ghi chú</span></div></div>
+ <div class="in-cal-f in-back"><div class="bold t-sm"><span data-vi="Ghi chú của sự kiện" data-en="Event note" data-ja="予定のノート">Ghi chú của sự kiện</span></div><div class="cl2"><span class="in-ck on"></span><span data-vi="Chốt phạm vi" data-en="Lock the scope" data-ja="スコープ確定">Chốt phạm vi</span></div><div class="cl2"><span class="in-ck"></span><span data-vi="Gửi báo giá cho Kuma" data-en="Send the quote to Kuma" data-ja="Kuma に見積書を送る">Gửi báo giá cho Kuma</span></div><div class="cl2"><span class="in-ck"></span>議事録を共有する</div></div>
+</div></div></div><div class="in-txt"><h2 class="in-title" data-vi="Lịch và ghi chú đi liền nhau" data-en="Calendar and notes, side by side" data-ja="カレンダーとノートが一体に">Lịch và ghi chú đi liền nhau</h2><p class="in-desc" data-vi="Mỗi sự kiện có sẵn một trang ghi chú: chương trình, quyết định, công việc." data-en="Every event comes with its own note: agenda, decisions, tasks." data-ja="予定ごとにノートが付き、議題・決定事項・タスクをまとめられます。">Mỗi sự kiện có sẵn một trang ghi chú: chương trình, quyết định, công việc.</p></div></section>
+<section class="in-slide" data-i="2"><div class="in-ill"><div class="in-layer" data-d="-8"><div class="in-card in-net">
+ <div class="in-cloud" id="inCloud"><i data-icon="cloud" data-c="lg"></i></div>
+ <div class="bold" id="inNetT"></div><div class="t-sm muted" id="inNetS"></div>
+ <button class="btn tonal sm" id="inNetBtn" style="margin-top:var(--s3)"><i data-icon="wifi_off" data-c="sm"></i><span id="inNetBtnT"></span></button></div></div></div><div class="in-txt"><h2 class="in-title" data-vi="Mất mạng vẫn làm việc" data-en="Keep working offline" data-ja="オフラインでも作業できる">Mất mạng vẫn làm việc</h2><p class="in-desc" data-vi="Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại." data-en="Just write and edit; every change syncs when you’re back online." data-ja="書いて編集するだけ。接続が戻ると自動で同期されます。">Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại.</p></div></section>
+</div>
+<div class="in-foot"><div class="in-dots" id="inDots"><button data-k="0" aria-label="Trang 1" data-al-vi="Trang 1" data-al-en="Page 1" data-al-ja="1ページ目"><i></i></button><button data-k="1" aria-label="Trang 2" data-al-vi="Trang 2" data-al-en="Page 2" data-al-ja="2ページ目"><i></i></button><button data-k="2" aria-label="Trang 3" data-al-vi="Trang 3" data-al-en="Page 3" data-al-ja="3ページ目"><i></i></button></div>
+<button class="btn primary block" id="inNext"><span id="inNextT"><span data-vi="Tiếp" data-en="Next" data-ja="次へ">Tiếp</span></span><i data-icon="arrow_r" data-c="sm"></i></button></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+function AUREADY(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+function $1(s,r){return (r||document).querySelector(s)}
+function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+var tr=$1('#inTrack'),n=3,cur=0,netS='on';
+var T1='Mục tiêu: ra bản beta trước 15/12';var T2='日本語UIの確認お願いします';
+function typeDemo(){
+  var a=$1('#inT1'),b=$1('#inT2');a.textContent='';b.textContent='';
+  a.insertAdjacentHTML('beforeend','<span class="cursor-flag" style="--cur:var(--u1)"><b>Linh</b></span>');
+  TCN.typeInto(a,T1,38,function(){b.insertAdjacentHTML('beforeend','<span class="cursor-flag" style="--cur:var(--u2)"><b>田中</b></span>');TCN.typeInto(b,T2,48)});
+}
+function netState(s){
+  var box=$1('.in-net');box.classList.remove('off','sync');
+  var T=$1('#inNetT'),S=$1('#inNetS'),B=$1('#inNetBtnT');
+  if(s==='on'){T.textContent=L('Đã đồng bộ','Synced','同期済み');S.textContent=L('Đang có mạng','You’re online','オンラインです');B.textContent=L('Thử tắt mạng','Try going offline','オフラインを試す')}
+  if(s==='off'){box.classList.add('off');T.textContent=L('Ngoại tuyến — vẫn viết được','Offline — still writing','オフライン — 書き込めます');S.textContent=L('3 thay đổi đang chờ trên máy','3 changes waiting on this device','3件の変更が端末で待機中');B.textContent=L('Bật mạng lại','Go back online','オンラインに戻す')}
+  if(s==='sync'){box.classList.add('sync');T.textContent=L('Đang đồng bộ…','Syncing…','同期中…');S.textContent=L('Gửi 3 thay đổi','Sending 3 changes','3件の変更を送信中');B.textContent=L('Vui lòng đợi','Please wait','しばらくお待ちください')}
+}
+$1('#inNetBtn').addEventListener('click',function(){
+  if(netS==='on'){netS='off';netState('off')}
+  else if(netS==='off'){netS='sync';netState('sync');setTimeout(function(){netS='on';netState('on');TCN.toast({vi:'Đã đồng bộ 3 thay đổi',en:'3 changes synced',ja:'3件の変更を同期しました'})},1500)}
+});
+function update(){
+  var w=tr.clientWidth||1,pos=tr.scrollLeft/w;
+  $a('.in-slide').forEach(function(s,i){var p=Math.max(-1,Math.min(1,i-pos));s.style.setProperty('--p',p.toFixed(3));$a('.in-layer',s).forEach(function(l){l.style.setProperty('--dx',(l.getAttribute('data-d')||0)+'px')})});
+  $a('#inDots button').forEach(function(b,i){var k=Math.max(0,1-Math.abs(i-pos));var ii=$1('i',b);ii.style.width=(8+28*k)+'px';ii.style.background=k>.5?'var(--primary)':''});
+  var c=Math.round(pos);if(c!==cur){cur=c;if(c===0)typeDemo()}
+  var last=c===n-1;$1('#inNextT').textContent=last?L('Bắt đầu','Get started','はじめる'):L('Tiếp','Next','次へ');
+  $1('#inSkip').classList.toggle('hide',last);
+}
+tr.addEventListener('scroll',update,{passive:true});
+function go(k){tr.scrollTo({left:k*tr.clientWidth,behavior:'smooth'})}
+$a('#inDots button').forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-k'))})});
+$1('#inNext').addEventListener('click',function(){if(cur>=n-1){TCN.goal('intro-done');TCN.go('SCR-AUTH-WELCOME-CHOICE','push')}else go(cur+1)});
+tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(Math.min(n-1,cur+1));if(e.key==='ArrowLeft')go(Math.max(0,cur-1))});
+function flipCal(){$1('#inCal').classList.toggle('flip')}
+$1('#inCal').addEventListener('click',flipCal);
+$1('#inCal').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flipCal()}});
+window.addEventListener('resize',function(){tr.scrollLeft=cur*tr.clientWidth;update()});
+window.addEventListener('tcn:params',function(){netState(netS);update()});
+AUREADY(function(){netState('on');update();typeDemo()});
+
+</script>
+</body>
+</html>

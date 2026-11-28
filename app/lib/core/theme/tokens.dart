@@ -1,0 +1,111 @@
+import 'package:flutter/material.dart';
+
+/// Design tokens chuyển từ design/prototype/assets/css/tokens.css.
+/// Khi prototype đổi, cập nhật file này cho khớp.
+@immutable
+class AppTokens extends ThemeExtension<AppTokens> {
+  const AppTokens({
+    required this.bg,
+    required this.surface,
+    required this.surface2,
+    required this.surface3,
+    required this.ink,
+    required this.ink2,
+    required this.ink3,
+    required this.line,
+    required this.primary,
+    required this.primaryInk,
+    required this.primarySoft,
+    required this.accent,
+    required this.accentSoft,
+    required this.danger,
+    required this.dangerSoft,
+    required this.success,
+    required this.successSoft,
+    required this.warnSoft,
+    required this.infoSoft,
+    required this.warn,
+    required this.info,
+    required this.eventColors,
+  });
+
+  final Color bg, surface, surface2, surface3;
+  final Color ink, ink2, ink3, line;
+  final Color primary, primaryInk, primarySoft;
+  final Color accent, accentSoft;
+  final Color danger, dangerSoft, success, successSoft, warn, warnSoft, info, infoSoft;
+
+  /// 8 màu sự kiện / thẻ (--c1…--c8).
+  final List<Color> eventColors;
+
+  static const light = AppTokens(
+    bg: Color(0xFFFAF8F4),
+    surface: Color(0xFFFFFFFF),
+    surface2: Color(0xFFF3F0EA),
+    surface3: Color(0xFFE9E5DD),
+    ink: Color(0xFF1B2024),
+    ink2: Color(0xFF4A545C),
+    ink3: Color(0xFF7A858D),
+    line: Color(0xFFE3DED5),
+    primary: Color(0xFF0F766E),
+    primaryInk: Color(0xFFFFFFFF),
+    primarySoft: Color(0xFFD9F0EC),
+    accent: Color(0xFFF59E0B),
+    accentSoft: Color(0xFFFDEFD0),
+    danger: Color(0xFFC62828),
+    dangerSoft: Color(0xFFFBE3E1),
+    success: Color(0xFF2E7D32),
+    successSoft: Color(0xFFE1F2E2),
+    warn: Color(0xFFB26A00),
+    warnSoft: Color(0xFFFFF0D6),
+    info: Color(0xFF1D5FBF),
+    infoSoft: Color(0xFFE1ECFB),
+    eventColors: [
+      Color(0xFF0F766E), Color(0xFF2563EB), Color(0xFF7C3AED), Color(0xFFDB2777),
+      Color(0xFFEA580C), Color(0xFFCA8A04), Color(0xFF16A34A), Color(0xFF475569),
+    ],
+  );
+
+  static const dark = AppTokens(
+    bg: Color(0xFF121518),
+    surface: Color(0xFF1B1F23),
+    surface2: Color(0xFF242A2F),
+    surface3: Color(0xFF2E353B),
+    ink: Color(0xFFECEFF1),
+    ink2: Color(0xFFB4BDC4),
+    ink3: Color(0xFF8C979F),
+    line: Color(0xFF2E353B),
+    primary: Color(0xFF3FC1B3),
+    primaryInk: Color(0xFF06201D),
+    primarySoft: Color(0xFF173A36),
+    accent: Color(0xFFFBBF24),
+    accentSoft: Color(0xFF3A2E10),
+    danger: Color(0xFFFF8A80),
+    dangerSoft: Color(0xFF3E1F1D),
+    success: Color(0xFF81C784),
+    successSoft: Color(0xFF1D3320),
+    warn: Color(0xFFFFB74D),
+    warnSoft: Color(0xFF3A2C12),
+    info: Color(0xFF8AB4F8),
+    infoSoft: Color(0xFF1B2B45),
+    eventColors: [
+      Color(0xFF3FC1B3), Color(0xFF7AA7FF), Color(0xFFB79BFF), Color(0xFFFF8CC1),
+      Color(0xFFFF9B66), Color(0xFFE6C14D), Color(0xFF6FD98C), Color(0xFFA5B4C4),
+    ],
+  );
+
+  // Khoảng cách (--s*), bo góc (--r-*), vùng chạm tối thiểu (--touch, NFR-020).
+  static const double s1 = 4, s2 = 8, s3 = 12, s4 = 16, s5 = 20, s6 = 24, s8 = 32, s10 = 40;
+  static const double rSm = 8, rMd = 12, rLg = 16, rXl = 24;
+  static const double touch = 48;
+
+  @override
+  AppTokens copyWith() => this;
+
+  @override
+  AppTokens lerp(ThemeExtension<AppTokens>? other, double t) => t < 0.5 ? this : (other as AppTokens? ?? this);
+}
+
+extension AppTokensX on BuildContext {
+  AppTokens get tokens => Theme.of(this).extension<AppTokens>()!;
+}

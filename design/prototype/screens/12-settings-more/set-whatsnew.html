@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Có gì mới</title>
+<meta name="scr-id" content="SCR-SET-WHATSNEW">
+<meta name="scr-title" content="Có gì mới">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-15,US-1207,US-1201,US-1202">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,allread">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_mt.css">
+<style>
+.mtwn-top{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.mtwn-top .grow{min-width:160px}
+.mtwn-lang{padding:0 var(--s4) var(--s2)}
+.mtwn-lang .lb{font-size:var(--t-xs);font-weight:700;color:var(--ink-3);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+.mtwn-lang .segmented button{min-width:0;padding:0 var(--s2);overflow-wrap:anywhere}
+.mtwn-tl{position:relative;padding:var(--s2) var(--s4) 0 calc(var(--s4) + 34px)}
+.mtwn-tl::before{content:"";position:absolute;left:calc(var(--s4) + 9px);top:18px;bottom:10px;width:2px;background:var(--surface-3);border-radius:1px}
+.mtwn-rel{position:relative;margin-bottom:var(--s4)}
+.mtwn-rel .pt{position:absolute;left:-32px;top:15px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 3px var(--surface-3),0 0 0 4px var(--bg);transition:box-shadow var(--dur-3),background var(--dur-3)}
+.mtwn-rel.unread .pt{background:var(--primary);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--primary-soft)}
+.mtwn-rel.unread .pt::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--primary);opacity:0;animation:mtwnping 2.2s ease-out infinite}
+@keyframes mtwnping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+:root[data-motion="reduce"] .mtwn-rel.unread .pt::after{animation:none}
+.mtwn-hd{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;min-height:56px;padding:var(--s2) 0}
+.mtwn-hd .v{font-size:var(--t-title);font-weight:780;letter-spacing:-.01em;line-height:1.1}
+.mtwn-hd .v small{font-size:var(--t-sm);font-weight:600;color:var(--ink-3)}
+.mtwn-hd .dt{font-size:var(--t-sm);color:var(--ink-3)}
+.mtwn-hd .cv{color:var(--ink-3);transition:transform var(--dur-2) var(--ease);flex:none}
+.mtwn-rel.open .mtwn-hd .cv{transform:rotate(180deg)}
+.mtwn-new{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:800;padding:3px 10px;border-radius:var(--r-pill);background:var(--primary);color:var(--primary-ink);transition:opacity var(--dur-2),transform var(--dur-2)}
+.mtwn-new i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.mtwn-rel:not(.unread) .mtwn-new{display:none}
+.mtwn-bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-3) var(--ease)}
+.mtwn-rel.open .mtwn-bd{grid-template-rows:1fr}
+.mtwn-bd>div{overflow:hidden;min-height:0}
+.mtwn-items{display:flex;flex-direction:column;gap:var(--s2);padding-bottom:var(--s2)}
+.mtwn-it{display:flex;gap:var(--s3);padding:var(--s3);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);align-items:flex-start}
+.mtwn-it.hide{display:none}
+.mtwn-ill{width:80px;height:80px;flex:none;border-radius:20px;background:linear-gradient(150deg,var(--primary-soft),var(--surface-2));display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.mtwn-ill svg{width:84%;height:84%;overflow:visible}
+.mtwn-it .tx{flex:1;min-width:0}
+.mtwn-it .tt{font-weight:700;overflow-wrap:anywhere;margin:4px 0 2px}
+.mtwn-it .bd{font-size:var(--t-sm);color:var(--ink-2);overflow-wrap:anywhere}
+.mtwn-it .btn.text{padding-left:0;justify-content:flex-start;min-height:44px}
+.mtwn-ty{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:800;padding:2px 8px;border-radius:var(--r-pill);letter-spacing:.02em}
+.mtwn-ty.new{background:var(--primary-soft);color:var(--primary)}
+.mtwn-ty.imp{background:var(--info-soft);color:var(--info)}
+.mtwn-ty.fix{background:var(--warn-soft);color:var(--warn)}
+.mtwn-foot{display:flex;justify-content:flex-end;padding:0 0 var(--s2)}
+.mtwn-done{display:none;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--success-soft);color:var(--success);font-weight:650;margin:0 var(--s4) var(--s3)}
+.mtwn-done.show{display:flex;animation:sxrise var(--dur-3) var(--ease) both}
+.mtwn-empty{display:none;text-align:center;padding:var(--s6) var(--s5);color:var(--ink-2)}
+.mtwn-empty.show{display:block}
+/* minh họa động */
+.mtwn-svg .dr{stroke-dasharray:100;stroke-dashoffset:100;animation:mtwndr 3.2s var(--ease) infinite}
+.mtwn-svg .dr.b{animation-delay:.6s}
+@keyframes mtwndr{0%{stroke-dashoffset:100}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+.mtwn-svg .ping{transform-box:fill-box;transform-origin:center;animation:mtwnpg 1.8s ease-in-out infinite}
+.mtwn-svg .ping.b{animation-delay:.5s}.mtwn-svg .ping.c{animation-delay:1s}
+@keyframes mtwnpg{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+.mtwn-svg .col{animation:mtwncol 6s linear infinite}
+@keyframes mtwncol{0%,100%{fill:var(--c1)}20%{fill:var(--c4)}40%{fill:var(--c3)}60%{fill:var(--c5)}80%{fill:var(--c2)}}
+.mtwn-svg .out{animation:mtwnout 3s var(--ease) infinite}
+@keyframes mtwnout{0%,30%{transform:translateX(0);opacity:1}60%{transform:translateX(34px);opacity:0}100%{transform:translateX(0);opacity:0}}
+.mtwn-svg .grow{transform-box:fill-box;transform-origin:left center;animation:mtwngr 3s var(--ease) infinite}
+.mtwn-svg .grow.b{animation-delay:.4s}.mtwn-svg .grow.c{animation-delay:.8s}
+@keyframes mtwngr{0%{transform:scaleX(0)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.mtwn-svg .blink{animation:mtwnbl 1s steps(1) infinite}
+@keyframes mtwnbl{50%{opacity:0}}
+.mtwn-svg .up{animation:mtwnup 2.2s ease-in-out infinite}
+.mtwn-svg .dn{animation:mtwndn 2.2s ease-in-out infinite}
+@keyframes mtwnup{0%,100%{transform:translateY(3px);opacity:.4}50%{transform:translateY(-3px);opacity:1}}
+@keyframes mtwndn{0%,100%{transform:translateY(-3px);opacity:.4}50%{transform:translateY(3px);opacity:1}}
+.mtwn-svg .hand{transform-origin:44px 44px;animation:mtwnrot 6s linear infinite}
+.mtwn-svg .hand.s{animation-duration:36s}
+@keyframes mtwnrot{to{transform:rotate(360deg)}}
+.mtwn-svg .slide{animation:mtwnsl 3s var(--ease) infinite}
+@keyframes mtwnsl{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,8px)}}
+.mtwn-svg .aa{transform-box:fill-box;transform-origin:center bottom;animation:mtwnaa 2.6s var(--ease) infinite}
+@keyframes mtwnaa{0%,100%{transform:scale(.7)}50%{transform:scale(1.25)}}
+.mtwn-svg .comp{stroke-dasharray:6 5;animation:mtwncm 1.4s linear infinite}
+@keyframes mtwncm{to{stroke-dashoffset:-22}}
+.mtwn-svg .sweep{animation:mtwnsw 2.8s ease-in-out infinite}
+@keyframes mtwnsw{0%,100%{opacity:.25}50%{opacity:1}}
+.mtwn-svg .fly{animation:mtwnfl 2.4s var(--ease) infinite}
+@keyframes mtwnfl{0%{transform:translate(-6px,6px);opacity:0}40%{opacity:1}100%{transform:translate(10px,-10px);opacity:0}}
+:root[data-motion="reduce"] .mtwn-svg *{animation:none!important}
+:root[data-motion="reduce"] .mtwn-svg .dr{stroke-dashoffset:0!important}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Có gì mới" data-en="What’s new" data-ja="新機能">Có gì mới</h1>
+    <button class="icon-btn" id="markAllTop" aria-label="Đánh dấu tất cả đã đọc" data-al-vi="Đánh dấu tất cả đã đọc" data-al-en="Mark all as read" data-al-ja="すべて既読にする"><i data-icon="check"></i></button></header>
+  <div class="content" id="scroller"><div class="sx-wrap">
+    <div class="sx-sec" style="padding-top:var(--s2)"><div class="sx-card mtwn-top">
+      <span class="avatar" style="background:linear-gradient(145deg,var(--primary),var(--c2));width:48px;height:48px;border-radius:14px"><i data-icon="sparkle"></i></span>
+      <div class="grow"><div class="bold" data-vi="Bạn đang dùng bản 1.0.0 (42)" data-en="You’re on version 1.0.0 (42)" data-ja="現在のバージョンは1.0.0（42）です">Bạn đang dùng bản 1.0.0 (42)</div><div class="t-sm soft" id="unreadTxt"></div></div>
+      <button class="btn tonal sm" id="markAll"><i data-icon="check" data-c="sm"></i><span data-vi="Đánh dấu tất cả đã đọc" data-en="Mark all as read" data-ja="すべて既読にする">Đánh dấu tất cả đã đọc</span></button>
+    </div></div>
+    <div class="mtwn-done" id="allDone" role="status"><i data-icon="check"></i><span data-vi="Bạn đã đọc hết ghi chú phát hành." data-en="You’re all caught up on release notes." data-ja="リリースノートはすべて確認済みです。">Bạn đã đọc hết ghi chú phát hành.</span></div>
+    <div class="mt-chips" id="filter" role="group" aria-label="Lọc theo loại" data-al-vi="Lọc theo loại" data-al-en="Filter by type" data-al-ja="種類で絞り込み"></div>
+    <div class="mtwn-lang"><div class="lb" data-vi="Đọc ghi chú bằng" data-en="Read the notes in" data-ja="リリースノートの言語">Đọc ghi chú bằng</div>
+      <div class="segmented" id="nl" role="group" aria-label="Ngôn ngữ ghi chú" data-al-vi="Ngôn ngữ ghi chú" data-al-en="Notes language" data-al-ja="リリースノートの言語"><button class="on" data-nl="auto"><span data-vi="Như giao diện" data-en="As the app" data-ja="アプリと同じ">Như giao diện</span></button><button data-nl="vi">Tiếng Việt</button><button data-nl="en">English</button><button data-nl="ja">日本語</button></div></div>
+    <div class="mtwn-tl" id="tl"></div>
+    <div class="mtwn-empty" id="none"><p class="bold" data-vi="Không có mục nào thuộc loại này." data-en="Nothing of this type." data-ja="この種類の項目はありません。">Không có mục nào thuộc loại này.</p></div>
+    <p class="tc t-xs muted mt4" style="padding:0 var(--s5) var(--s6)" data-vi="Ghi chú phát hành và ngày tháng ở đây là dữ liệu minh họa của prototype." data-en="Release notes and dates here are illustrative prototype data." data-ja="ここのリリースノートと日付はプロトタイプ用のイメージです。">Ghi chú phát hành và ngày tháng ở đây là dữ liệu minh họa của prototype.</p>
+  </div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_mt.js"></script>
+<script>
+(function(){
+var t=MT.t,$=MT.$,$$=MT.$$,esc=MT.esc;
+function T3(a,b,c){return {vi:a,en:b,ja:c}}
+/* ---------- minh họa nhỏ bằng SVG/CSS động ---------- */
+var S='<svg class="mtwn-svg" viewBox="0 0 88 88" fill="none" aria-hidden="true">';
+var ILL={
+ live:S+'<rect x="8" y="12" width="72" height="48" rx="9" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><path class="dr" pathLength="100" d="M18 48C26 22 38 22 44 38S60 52 70 24" stroke="var(--c4)" stroke-width="4" stroke-linecap="round"/><path class="dr b" pathLength="100" d="M18 28H42" stroke="var(--c2)" stroke-width="4" stroke-linecap="round"/><circle class="ping" cx="22" cy="74" r="6" fill="var(--c4)"/><circle class="ping b" cx="44" cy="74" r="6" fill="var(--c2)"/><circle class="ping c" cx="66" cy="74" r="6" fill="var(--c6)"/></svg>',
+ studio:S+'<rect class="col" x="14" y="10" width="60" height="44" fill="var(--c1)"><animate attributeName="rx" values="3;22;3" dur="4s" repeatCount="indefinite"/></rect><circle cx="22" cy="72" r="7" fill="var(--c1)"/><circle cx="40" cy="72" r="7" fill="var(--c4)"/><circle cx="58" cy="72" r="7" fill="var(--c3)"/><circle cx="76" cy="72" r="7" fill="var(--c5)"/><path d="M26 28h32M26 38h20" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/></svg>',
+ scopes:S+'<circle cx="44" cy="16" r="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3"/><path d="M44 26L18 58M44 26V58M44 26L70 58" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="58" width="20" height="20" rx="6" fill="var(--surface)" stroke="var(--info)" stroke-width="3"/><rect x="34" y="58" width="20" height="20" rx="6" fill="var(--surface)" stroke="var(--primary)" stroke-width="3"/><rect x="60" y="58" width="20" height="20" rx="6" fill="var(--surface)" stroke="var(--warn)" stroke-width="3"/><circle r="4" fill="var(--primary)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M44 26L18 58"/></circle><circle r="4" fill="var(--primary)"><animateMotion dur="2.4s" begin=".4s" repeatCount="indefinite" path="M44 26V58"/></circle><circle r="4" fill="var(--primary)"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite" path="M44 26L70 58"/></circle></svg>',
+ log:S+'<rect x="12" y="10" width="64" height="68" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><g class="out"><circle cx="26" cy="28" r="5" fill="var(--c5)"/><rect x="36" y="25" width="28" height="6" rx="3" fill="var(--c5)" opacity=".5"/></g><circle cx="26" cy="46" r="5" fill="var(--info)"/><rect x="36" y="43" width="22" height="6" rx="3" fill="var(--info)" opacity=".5"/><circle cx="26" cy="64" r="5" fill="var(--primary)"/><rect x="36" y="61" width="30" height="6" rx="3" fill="var(--primary)" opacity=".5"/></svg>',
+ text:S+'<rect x="8" y="10" width="72" height="68" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text class="aa" x="26" y="58" font-size="30" font-weight="800" fill="var(--primary)" font-family="system-ui,sans-serif">A</text><text x="50" y="58" font-size="40" font-weight="800" fill="var(--ink-3)" font-family="system-ui,sans-serif" opacity=".7">a</text></svg>',
+ evn:S+'<rect x="14" y="8" width="60" height="72" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><rect x="24" y="20" width="22" height="7" rx="3.5" fill="var(--c6)"/><rect class="grow" x="24" y="36" width="40" height="5" rx="2.5" fill="var(--primary)"/><rect class="grow b" x="24" y="48" width="32" height="5" rx="2.5" fill="var(--primary)" opacity=".7"/><rect class="grow c" x="24" y="60" width="38" height="5" rx="2.5" fill="var(--primary)" opacity=".5"/><rect class="blink" x="66" y="58" width="3" height="10" fill="var(--c4)"/></svg>',
+ sync:S+'<path d="M26 58a14 14 0 0 1 2-27 18 18 0 0 1 34 4 12 12 0 0 1-2 23z" fill="var(--info-soft)" stroke="var(--info)" stroke-width="3" stroke-linejoin="round"/><path class="up" d="M36 52V38m-6 6l6-6 6 6" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path class="dn" d="M52 38v14m-6-6l6 6 6-6" stroke="var(--c5)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ clock:S+'<circle cx="44" cy="44" r="32" fill="var(--surface)" stroke="var(--line)" stroke-width="3"/><path d="M44 18v6M44 64v6M18 44h6M64 44h6" stroke="var(--ink-3)" stroke-width="3" stroke-linecap="round"/><line class="hand s" x1="44" y1="44" x2="44" y2="26" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><line class="hand" x1="44" y1="44" x2="44" y2="20" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="44" r="3.5" fill="var(--ink)"/></svg>',
+ gcal:S+'<rect x="10" y="14" width="46" height="46" rx="9" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3"/><path d="M10 28h46" stroke="var(--primary)" stroke-width="3"/><g class="slide"><rect x="28" y="30" width="46" height="46" rx="9" fill="var(--surface)" stroke="var(--c2)" stroke-width="3" opacity=".96"/><path d="M28 44h46" stroke="var(--c2)" stroke-width="3"/><circle cx="42" cy="58" r="4" fill="var(--c2)"/><circle cx="58" cy="58" r="4" fill="var(--c4)"/></g></svg>',
+ ime:S+'<rect x="8" y="22" width="72" height="44" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text x="18" y="52" font-size="22" font-weight="700" fill="var(--ink)" font-family="system-ui,sans-serif">Việt</text><path class="comp" d="M18 58h52" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/><rect class="blink" x="68" y="34" width="3" height="20" fill="var(--c4)"/></svg>',
+ share:S+'<path d="M12 18h50a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H36l-12 12V56h-12a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" transform="translate(4 0) scale(.96)" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/><path class="fly" d="M30 50l22-22m-12 0h12v12" stroke="var(--c4)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle class="ping" cx="22" cy="76" r="5" fill="var(--c1)"/><circle class="ping b" cx="40" cy="76" r="5" fill="var(--c2)"/></svg>',
+ ver:S+'<rect x="8" y="14" width="30" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><rect x="50" y="14" width="30" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><rect x="15" y="26" width="16" height="5" rx="2.5" fill="var(--danger)" opacity=".7"/><rect class="sweep" x="15" y="38" width="16" height="5" rx="2.5" fill="var(--danger)"/><rect x="15" y="50" width="12" height="5" rx="2.5" fill="var(--ink-3)" opacity=".5"/><rect x="57" y="26" width="16" height="5" rx="2.5" fill="var(--success)" opacity=".7"/><rect class="sweep" x="57" y="38" width="18" height="5" rx="2.5" fill="var(--success)"/><rect x="57" y="50" width="12" height="5" rx="2.5" fill="var(--ink-3)" opacity=".5"/><path d="M40 43h8m-3-3l3 3-3 3" stroke="var(--ink-3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+/* ---------- ghi chú phát hành (song ngữ vi/en/ja thật) ---------- */
+var REL=[
+ {v:'1.0.0',b:42,d:T3('26/10/2026','Oct 26, 2026','2026年10月26日'),items:[
+  {ty:'new',ill:'live',t:T3('Họp trực tiếp trên nhiều thiết bị','Live meetings across devices','複数端末でのライブ会議'),b:T3('iPad vẽ, điện thoại gõ biên bản, người xem theo dõi — cùng một cuộc họp, đồng bộ từng nét.','iPad draws, phones type the minutes, viewers follow along — one meeting, synced stroke by stroke.','iPadで描き、スマホで議事録を入力、閲覧者は見守る。ひとつの会議が1ストロークずつ同期されます。'),go:'SCR-LIVE-JOIN',gl:T3('Thử họp trực tiếp','Try a live meeting','ライブ会議を試す')},
+  {ty:'new',ill:'studio',t:T3('Studio giao diện','Appearance Studio','外観スタジオ'),b:T3('Chọn màu nhấn, mật độ, độ bo góc và cỡ vùng chạm, xem trước ngay trên một ghi chú thật.','Pick an accent color, density, corner radius and touch size, with a live preview on a real note.','アクセントカラー・密度・角の丸み・タップ領域を選び、実際のノートですぐにプレビューできます。'),go:'SCR-SET-PERSONALIZE',gl:T3('Mở Studio giao diện','Open the Studio','スタジオを開く')},
+  {ty:'imp',ill:'scopes',t:T3('Nhãn phạm vi trên mọi cài đặt','A scope label on every setting','すべての設定に範囲ラベル'),b:T3('Biết ngay cài đặt chỉ đổi trên máy này, đi theo tài khoản hay áp dụng cho cả không gian.','See at a glance whether a setting changes only this device, follows your account or applies to the whole workspace.','その設定がこの端末だけか、アカウントに同期されるか、ワークスペース全体かがひと目で分かります。'),go:'SCR-SET-SCOPES',gl:T3('Xem phạm vi cài đặt','See settings scope','設定の範囲を見る')},
+  {ty:'imp',ill:'log',t:T3('Nhật ký cài đặt và hoàn tác','Settings log and undo','設定ログと取り消し'),b:T3('Xem đã đổi gì và lúc nào, quay về một mốc cũ hoặc đặt lại về mặc định (có xác nhận hai bước).','See what changed and when, roll back to an earlier point or reset to defaults (with two-step confirmation).','何がいつ変わったかを確認し、以前の時点に戻したり、初期設定に戻したりできます（2段階の確認付き）。'),go:'SCR-SET-LOG',gl:T3('Mở nhật ký','Open the log','ログを開く')},
+  {ty:'fix',ill:'text',t:T3('Chữ lớn không còn làm vỡ nút trong Cài đặt','Large text no longer breaks buttons in Settings','大きな文字でも設定のボタンが崩れません'),b:T3('Khi chọn cỡ chữ 200%, các nút và dòng cài đặt tự xuống dòng và cuộn được thay vì bị cắt.','At 200% text size, buttons and setting rows now wrap and scroll instead of being cut off.','文字サイズ200%でも、ボタンや設定の行が切れずに折り返し、スクロールできるようになりました。'),go:'SCR-SET-TEXT',gl:T3('Thử cỡ chữ','Try text size','文字サイズを試す')}]},
+ {v:'0.9.3',b:38,d:T3('12/10/2026','Oct 12, 2026','2026年10月12日'),items:[
+  {ty:'new',ill:'evn',t:T3('Tờ họp cho từng sự kiện','A meeting sheet for every event','予定ごとの会議シート'),b:T3('Mỗi sự kiện có ghi chú riêng: chương trình, quyết định và việc cần làm, tự cập nhật giờ và người tham dự.','Every event gets its own note: agenda, decisions and action items, with time and attendees kept up to date.','予定ごとに専用ノートができ、議題・決定事項・ToDoを記録できます。日時や参加者も自動で更新されます。'),go:'SCR-EVN-NOTE',gl:T3('Xem ghi chú sự kiện','See an event note','予定のノートを見る')},
+  {ty:'imp',ill:'sync',t:T3('Đồng bộ ngoại tuyến nhanh hơn','Faster offline sync','オフライン同期が高速に'),b:T3('Thay đổi lúc mất mạng được gộp gọn và gửi lên nhanh hơn ngay khi có mạng lại.','Changes made offline are merged more compactly and sent faster as soon as you’re back online.','オフライン中の変更はまとめて整理され、接続が戻るとすぐに送信されます。'),go:'SCR-SYNC-STATUS',gl:T3('Xem trạng thái đồng bộ','See sync status','同期の状態を見る')},
+  {ty:'fix',ill:'clock',t:T3('Giờ nhắc không còn lệch khi đổi múi giờ','Reminders no longer drift when you change time zone','タイムゾーンを変えても通知がずれません'),b:T3('Sự kiện giữ múi giờ của chính nó, nên giờ nhắc đúng cả khi bạn bay sang Tokyo.','Events keep their own time zone, so reminders stay right even when you fly to Tokyo.','予定は自分のタイムゾーンを保つため、東京へ移動しても通知は正しい時刻に届きます。'),go:'SCR-SET-REGION',gl:T3('Mở Ngôn ngữ và khu vực','Open Language & region','言語と地域を開く')}]},
+ {v:'0.9.1',b:31,d:T3('28/09/2026','Sep 28, 2026','2026年9月28日'),items:[
+  {ty:'new',ill:'gcal',t:T3('Lịch Google phủ lên lịch không gian','Google Calendar over your workspace calendar','Googleカレンダーをワークスペースの予定に重ねて表示'),b:T3('Thấy lịch cá nhân Google cạnh lịch của team trong một màn hình; chỉ mình bạn nhìn thấy.','See your personal Google Calendar next to the team’s on one screen; only you can see it.','個人のGoogleカレンダーをチームの予定と並べて表示。見えるのはあなただけです。'),go:'SCR-GCAL-OVERLAY',gl:T3('Xem lịch phủ','See the overlay','重ね表示を見る')},
+  {ty:'fix',ill:'ime',t:T3('Gõ tiếng Việt kiểu Telex không còn lặp chữ','Vietnamese Telex typing no longer repeats letters','ベトナム語（Telex）入力で文字が重複しません'),b:T3('Sửa lỗi chữ đang soạn bị lặp trong ghi chú dài khi xoay màn hình hoặc đổi bàn phím.','Fixed composing text being duplicated in long notes after rotating the screen or switching keyboards.','長いノートで、画面を回転したりキーボードを切り替えたりすると変換中の文字が重複する不具合を修正しました。'),go:'SCR-EDIT-IME',gl:T3('Thử gõ tiếng Việt','Try typing Vietnamese','ベトナム語入力を試す')}]},
+ {v:'0.9.0',b:27,d:T3('14/09/2026','Sep 14, 2026','2026年9月14日'),items:[
+  {ty:'new',ill:'share',t:T3('Mời qua Zalo và LINE','Invite through Zalo and LINE','ZaloとLINEで招待'),b:T3('Gửi lời mời vào không gian bằng một chạm; thẻ xem trước trong chat không lộ nội dung ghi chú.','Send a workspace invite in one tap; the preview card in the chat never reveals note content.','ワークスペースへの招待をワンタップで送信。チャットのプレビューにはノートの内容が出ません。'),go:'SCR-SHARE-INVITE',gl:T3('Thử chia sẻ lời mời','Try sharing an invite','招待の共有を試す')},
+  {ty:'new',ill:'ver',t:T3('So sánh hai phiên bản ghi chú','Compare two note versions','ノートの2つのバージョンを比較'),b:T3('Đặt hai bản cạnh nhau, thấy phần thêm và phần xóa được tô màu, rồi khôi phục bản bạn muốn.','Put two versions side by side, see additions and deletions highlighted, then restore the one you want.','2つのバージョンを並べて、追加と削除を色で確認し、戻したい方を復元できます。'),go:'SCR-VER-COMPARE',gl:T3('Thử so sánh','Try comparing','比較を試す')}]}
+];
+var st={filter:'all',nl:'auto',open:{'1.0.0':true},read:null};
+function loadRead(){var r=MT.lsGet('wn-read');if(r){try{return JSON.parse(r)}catch(e){}}return ['0.9.3','0.9.1','0.9.0']}
+function saveRead(){MT.lsSet('wn-read',JSON.stringify(st.read))}
+st.read=loadRead();
+if(TCN.params.state==='allread')st.read=REL.map(function(r){return r.v});
+function L(){return st.nl==='auto'?TCN.params.lang:st.nl}
+function pk(o){var l=L();return o[l]||o.en||o.vi}
+var TY={new:['Mới','New','新機能','new'],imp:['Cải thiện','Improved','改善','imp'],fix:['Sửa lỗi','Fixed','修正','fix']};
+function tyName(k){return t(TY[k][0],TY[k][1],TY[k][2])}
+function unread(){return REL.filter(function(r){return st.read.indexOf(r.v)<0})}
+function drawTop(){
+  var n=unread().length;
+  $('#unreadTxt').textContent=n?t(n+' bản phát hành chưa đọc',n+' unread release'+(n>1?'s':''),n+'件の未読リリース'):t('Bạn đã đọc hết ghi chú phát hành','You’ve read every release note','すべてのリリースノートを確認済み');
+  $('#markAll').classList.toggle('hide',!n);$('#markAllTop').classList.toggle('hide',!n);
+  $('#allDone').classList.toggle('show',!n);
+}
+function counts(){var c={all:0,new:0,imp:0,fix:0};REL.forEach(function(r){r.items.forEach(function(i){c.all++;c[i.ty]++})});return c}
+function drawFilter(){var c=counts(),F=[['all',t('Tất cả','All','すべて')],['new',tyName('new')],['imp',tyName('imp')],['fix',tyName('fix')]];
+  TCN.render('#filter',F.map(function(f){return '<button class="chip tap'+(st.filter===f[0]?' sel':'')+'" data-f="'+f[0]+'" aria-pressed="'+(st.filter===f[0])+'">'+esc(f[1])+' <span class="n">'+c[f[0]]+'</span></button>'}).join(''))}
+function drawTl(){
+  var h='',shown=0;
+  REL.forEach(function(r){
+    var items=r.items.filter(function(i){return st.filter==='all'||i.ty===st.filter});if(!items.length)return;shown+=items.length;
+    var un=st.read.indexOf(r.v)<0,open=!!st.open[r.v];
+    h+='<section class="mtwn-rel'+(un?' unread':'')+(open?' open':'')+'" data-v="'+r.v+'"><span class="pt"></span><button class="mtwn-hd" data-tg="'+r.v+'" aria-expanded="'+open+'"><span class="grow"><span class="v">'+r.v+' <small>('+r.b+')</small></span><br><span class="dt">'+esc(pk(r.d))+'</span></span><span class="mtwn-new"><i></i>'+esc(t('mới','new','新着'))+'</span><span class="cv">'+TCN.icon('chevron_d','sm')+'</span></button>'
+     +'<div class="mtwn-bd"><div><div class="mtwn-items">'
+     +items.map(function(i){return '<div class="mtwn-it"><div class="mtwn-ill">'+ILL[i.ill]+'</div><div class="tx"><span class="mtwn-ty '+i.ty+'">'+esc(tyName(i.ty))+'</span><div class="tt">'+esc(pk(i.t))+'</div><div class="bd">'+esc(pk(i.b))+'</div><button class="btn text sm" data-try="'+r.v+'" data-go="'+i.go+'" aria-label="'+esc(t('Thử ngay: ','Try it now: ','今すぐ試す：')+pk(i.gl))+'"><span>'+esc(t('Thử ngay','Try it now','今すぐ試す'))+'</span>'+TCN.icon('arrow_r','sm')+'</button></div></div>'}).join('')
+     +'</div>'+(un?'<div class="mtwn-foot"><button class="btn tonal sm" data-read="'+r.v+'">'+TCN.icon('check','sm')+'<span>'+esc(t('Đánh dấu đã đọc','Mark as read','既読にする'))+'</span></button></div>':'')+'</div></div></section>';
+  });
+  TCN.render('#tl',h);$('#none').classList.toggle('show',!shown);
+  if(TCN.params.motion==='1')$$('#tl animate,#tl animateMotion').forEach(function(a){a.remove()});
+}
+function redraw(){drawTop();drawFilter();drawTl()}
+$('#filter').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){st.filter=b.getAttribute('data-f');redraw()}});
+$('#nl').addEventListener('click',function(e){var b=e.target.closest('[data-nl]');if(b){st.nl=b.getAttribute('data-nl');drawTl()}});
+$('#tl').addEventListener('click',function(e){
+  var g=e.target.closest('[data-tg]');if(g){var v=g.getAttribute('data-tg');st.open[v]=!st.open[v];var el=g.closest('.mtwn-rel');el.classList.toggle('open',st.open[v]);g.setAttribute('aria-expanded',st.open[v]);return}
+  var r=e.target.closest('[data-read]');if(r){markRead([r.getAttribute('data-read')]);return}
+  var tr=e.target.closest('[data-try]');if(tr){var v2=tr.getAttribute('data-try');if(st.read.indexOf(v2)<0){st.read.push(v2);saveRead()}TCN.goal('whatsnew-try')}
+});
+function markRead(vs){
+  var added=vs.filter(function(v){return st.read.indexOf(v)<0});if(!added.length)return;
+  added.forEach(function(v){st.read.push(v)});saveRead();redraw();
+  TCN.toast({vi:'Đã đánh dấu đã đọc',en:'Marked as read',ja:'既読にしました'},{ms:4200,act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){st.read=st.read.filter(function(v){return added.indexOf(v)<0});saveRead();redraw()}});
+}
+$('#markAll').addEventListener('click',function(){markRead(REL.map(function(r){return r.v}))});
+$('#markAllTop').addEventListener('click',function(){markRead(REL.map(function(r){return r.v}))});
+window.addEventListener('tcn:params',redraw);
+redraw();
+})();
+</script>
+</body>
+</html>

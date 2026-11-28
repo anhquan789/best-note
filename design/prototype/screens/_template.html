@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tên màn hình</title>
+<!-- Metadata bắt buộc: build_manifest.py đọc các dòng này -->
+<meta name="scr-id" content="SCR-KHU-TEN">
+<meta name="scr-title" content="Tên màn hình (tiếng Việt)">
+<meta name="scr-area" content="03-notes">            <!-- đúng tên thư mục chứa file -->
+<meta name="scr-us" content="US-0301,US-0309">       <!-- các story màn hình này phục vụ -->
+<meta name="scr-priority" content="Must">             <!-- Must / Should / Could -->
+<meta name="scr-states" content="default,empty">      <!-- các trạng thái ?state= mà màn hình xử lý -->
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer"> <!-- vai trò có thấy màn hình này -->
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+</head>
+<body data-shell="notes"> <!-- notes | calendar | notifications | settings | none (không có thanh điều hướng) -->
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Tên màn hình" data-en="Screen name" data-ja="画面名">Tên màn hình</h1>
+  </header>
+  <div class="content pad">
+    <p data-vi="Nội dung tiếng Việt" data-en="English content" data-ja="日本語の内容">Nội dung tiếng Việt</p>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>/* Logic riêng của màn hình (nếu có). Dùng window.TCN và window.TCN_DATA. */</script>
+</body>
+</html>

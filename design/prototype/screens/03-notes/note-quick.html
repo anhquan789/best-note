@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghi chú nhanh</title>
+<meta name="scr-id" content="SCR-NOTE-QUICK">
+<meta name="scr-title" content="Ghi chú nhanh">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0303,US-0315,US-0302">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,no-permission">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.qk-wrap{max-width:640px;margin:0 auto;width:100%;height:100%;display:flex;flex-direction:column;position:relative}
+.qk-meta{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding-bottom:var(--s3)}
+.qk-paper{flex:1;min-height:180px;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);padding:var(--s4);transition:transform .5s var(--ease),opacity .5s var(--ease)}
+.qk-paper.fly{transform:translate(40%,60%) scale(.15) rotate(8deg);opacity:0}
+.qk-ta{flex:1;width:100%;min-height:120px;border:0;outline:0;background:transparent;font:inherit;font-size:var(--t-h);line-height:1.5;color:var(--ink);resize:none}
+.qk-ta::placeholder{color:var(--ink-3)}
+.qk-foot{display:flex;align-items:center;gap:var(--s3);padding-top:var(--s2);font-size:var(--t-xs);color:var(--ink-3);flex-wrap:wrap}
+.qk-save{display:inline-flex;align-items:center;gap:6px;font-weight:650}
+.qk-save .d{width:8px;height:8px;border-radius:50%;background:var(--success)}
+.qk-save.busy .d{background:var(--info);animation:blink .8s infinite}
+.qk-tools{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:var(--s3) 0}
+.qk-tools::-webkit-scrollbar{display:none}
+.qk-bar{display:flex;gap:var(--s3);padding:var(--s2) 0 var(--s2)}
+.qk-bar .btn{flex:1}
+.qk-bar .btn.primary{flex:2;min-height:56px;font-size:var(--t-h)}
+.qk-ok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);text-align:center;background:var(--bg);animation:in-fade .3s both;padding:var(--s4)}
+.qk-ring{width:96px;height:96px;border-radius:50%;background:var(--success-soft);color:var(--success);display:flex;align-items:center;justify-content:center;animation:qkPop .5s var(--ease-spring) both}
+.qk-ring svg{width:48px;height:48px;stroke-dasharray:30;stroke-dashoffset:30;animation:qkDraw .5s .2s var(--ease) forwards}
+@keyframes qkPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes qkDraw{to{stroke-dashoffset:0}}
+.qk-ws{display:flex;flex-direction:column;gap:var(--s2);width:100%;max-width:360px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" id="qkClose" data-al-vi="Đóng (nội dung được giữ)" data-al-en="Close (draft is kept)" data-al-ja="閉じる（下書きは保持）" aria-label="Đóng"><i data-icon="x"></i></button>
+    <h1 class="title" data-vi="Ghi chú nhanh" data-en="Quick note" data-ja="クイックノート">Ghi chú nhanh</h1>
+    <button class="btn text" id="qkExpand" data-vi="Mở rộng" data-en="Expand" data-ja="拡大">Mở rộng</button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — lưu trên máy, đồng bộ khi có mạng" data-en="Offline — saved on device, syncs later" data-ja="オフライン — 端末に保存し、後で同期します">Ngoại tuyến — lưu trên máy, đồng bộ khi có mạng</span></div>
+  <div class="content pad" style="overflow:hidden;display:flex;flex-direction:column"><div class="qk-wrap" id="root"></div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var D=TCN.data,P=TCN.params,t0=performance.now(),ws=D.workspaces[0],text='',timer,saved=true,done=false,fresh=true;
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function store(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-'+k);if(v===null)localStorage.removeItem('tcnp-'+k);else localStorage.setItem('tcnp-'+k,v)}catch(e){return null}}
+try{text=store('quickdraft')||''}catch(e){}
+function canWrite(){return ws.id==='w1'?(TCN.can('editor')&&P.state!=='no-permission'):true}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function counts(){var t=text.trim();var words=t?t.split(/\s+/).length:0;return {c:text.length,w:words}}
+function stats(){
+  var c=counts(),el=document.getElementById('qkCount');if(!el)return;
+  el.textContent=S(c.c+' ký tự · '+c.w+' từ',c.c+' chars · '+c.w+' words',c.c+'文字');
+  var sv=document.getElementById('qkSave');
+  if(sv){sv.className='qk-save'+(saved?'':' busy');sv.querySelector('span').textContent=saved?S('Đã lưu tự động','Saved automatically','自動保存済み'):S('Đang lưu…','Saving…','保存中…')}
+  var b=document.getElementById('qkGo');if(b)b.classList.toggle('disabled',!text.trim());
+}
+function blockedView(){
+  var others=D.workspaces.filter(function(w){return w.id!=='w1'});
+  return '<div class="empty" style="padding-top:var(--s6)"><div class="art" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="lock" data-c="lg"></i></div><h3>'+S('Studio Hoa Mai chỉ cho xem','Studio Hoa Mai is view-only for you','Studio Hoa Mai は閲覧のみです')+'</h3><p>'+S('Chọn không gian làm việc khác mà bạn có quyền sửa để ghi nhanh.','Pick another workspace where you can edit to jot a note.','編集できる別のワークスペースを選んでください。')+'</p><div class="qk-ws">'+
+   others.map(function(w){return '<button class="list-item" style="border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line)" data-ws="'+w.id+'"><span class="ws-badge" style="background:'+w.color+'">'+w.short+'</span><div class="txt"><div class="t1">'+w.name+'</div><div class="t2">'+S(w.role==='admin'?'Quản trị viên':'Người chỉnh sửa',w.role==='admin'?'Admin':'Editor',w.role==='admin'?'管理者':'編集者')+'</div></div><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>'}).join('')+'</div></div>';
+}
+function render(){
+  var r=document.getElementById('root');
+  if(done){return}
+  if(!canWrite()){TCN.render('#root',blockedView());return}
+  var keep=r.querySelector('#qkTa')?text:text;
+  var h='<div class="qk-meta"><button class="chip tap sel" data-open="mWs"><span class="ws-badge" style="background:'+ws.color+';width:22px;height:22px;border-radius:7px;font-size:11px">'+ws.short+'</span>'+ws.name+'<i data-icon="chevron_d" data-c="sm"></i></button><span class="chip" style="min-height:36px"><i data-icon="folder" data-c="sm"></i>'+S('Ghi chú nhanh','Quick notes','クイックノート')+'</span></div>'+
+  '<div class="qk-paper" id="qkPaper"><textarea class="qk-ta" id="qkTa" data-ph-vi="Gõ ý tưởng, địa chỉ, lời nhắc…" data-ph-en="Type an idea, address, reminder…" data-ph-ja="アイデアや住所、メモを入力…" aria-label="'+S('Nội dung ghi chú nhanh','Quick note text','クイックノートの内容')+'"></textarea>'+
+  '<div class="qk-foot"><span id="qkCount"></span><span class="grow"></span><span class="qk-save" id="qkSave"><i class="d"></i><span></span></span></div></div>'+
+  '<div class="qk-tools"><button class="chip tap" data-ins="chk">☐ '+S('Công việc','Task','タスク')+'</button><button class="chip tap" data-ins="time"><i data-icon="clock" data-c="sm"></i>'+S('Giờ','Time','時刻')+'</button><button class="chip tap" data-ins="date"><i data-icon="calendar" data-c="sm"></i>'+S('Ngày','Date','日付')+'</button><button class="chip tap" data-ins="bul">• '+S('Gạch đầu dòng','Bullet','箇条書き')+'</button></div>'+
+  '<div class="qk-bar"><button class="btn outline" data-act="clear" aria-label="'+S('Xóa nội dung','Clear','クリア')+'"><i data-icon="trash" data-c="sm"></i></button><button class="btn primary" id="qkGo" data-act="save"><i data-icon="check" data-c="sm"></i><span>'+S('Lưu','Save','保存')+'</span></button></div>'+
+  '<div class="t-xs muted tc" id="qkReady"></div>';
+  TCN.render('#root',h);
+  var ta=document.getElementById('qkTa');ta.value=text;
+  ta.addEventListener('input',function(){text=ta.value;saved=false;stats();clearTimeout(timer);timer=setTimeout(function(){store('quickdraft',text);saved=true;stats()},600)});
+  setTimeout(function(){ta.focus()},30);
+  var ms=Math.max(1,Math.round(performance.now()-t0));
+  document.getElementById('qkReady').textContent=S('Sẵn sàng gõ sau '+ms+' ms (mục tiêu NFR-002)','Ready to type after '+ms+' ms (NFR-002 target)','入力可能まで '+ms+' ms（NFR-002の目標）');
+  stats();
+}
+function ins(k){
+  var ta=document.getElementById('qkTa');if(!ta)return;
+  var d=new Date(),pad=function(n){return (n<10?'0':'')+n};
+  var s=k==='chk'?'☐ ':k==='bul'?'• ':k==='time'?pad(d.getHours())+':'+pad(d.getMinutes())+' ':d.getDate()+'/'+(d.getMonth()+1)+' ';
+  var pre=(ta.value&&!/\n$/.test(ta.value)&&(k==='chk'||k==='bul'))?'\n':'';
+  ta.value+=pre+s;ta.dispatchEvent(new Event('input'));ta.focus();
+}
+function save(){
+  if(!text.trim())return;
+  var pa=document.getElementById('qkPaper');if(pa&&P.motion!=='1')pa.classList.add('fly');
+  var first=text.trim().split('\n')[0].slice(0,40);
+  try{var l=JSON.parse(store('quicknotes')||'[]');l.unshift({t:first,at:Date.now(),ws:ws.id});store('quicknotes',JSON.stringify(l.slice(0,20)))}catch(e){}
+  store('quickdraft',null);TCN.goal('quick-note-saved');
+  setTimeout(function(){
+    done=true;
+    var r=document.getElementById('root');
+    r.innerHTML='<div class="qk-ok"><div class="qk-ring">'+TCN.icon('check')+'</div><h2 class="t-title">'+S('Đã lưu','Saved','保存しました')+'</h2><p class="soft" style="max-width:320px">“'+esc(first)+'” — '+S('trong ','in ','保存先：')+ws.name+(P.offline==='1'?'. '+S('Sẽ đồng bộ khi có mạng.','Will sync when online.','接続後に同期します。'):'')+'</p>'+
+     '<div class="col" style="width:100%;max-width:320px"><button class="btn primary block" data-act="again"><i data-icon="plus" data-c="sm"></i><span>'+S('Ghi thêm','Write another','続けて書く')+'</span></button><button class="btn tonal block" data-go="SCR-EDIT-NOTE" data-t="push"><i data-icon="edit" data-c="sm"></i><span>'+S('Mở ghi chú để sửa tiếp','Open note to keep editing','ノートを開いて編集')+'</span></button><button class="btn text block" data-go="SCR-NOTE-LIST" data-t="pop"><span>'+S('Xong','Done','完了')+'</span></button></div></div>';
+    TCN.icons(r);
+    TCN.toast({vi:'Đã lưu ghi chú nhanh',en:'Quick note saved',ja:'クイックノートを保存しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){done=false;text=first;saved=true;render()}});
+  },P.motion==='1'?0:420);
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var i=t.closest('[data-ins]');if(i){ins(i.getAttribute('data-ins'));return}
+  var w=t.closest('[data-ws]');if(w){ws=D.workspaces.filter(function(x){return x.id===w.getAttribute('data-ws')})[0];render();TCN.toast({vi:'Đã chọn '+ws.name,en:'Selected '+ws.name,ja:ws.name+'を選択'});return}
+  var a=t.closest('[data-act]');if(!a)return;var k=a.getAttribute('data-act');
+  if(k==='save')save();
+  if(k==='clear'){var old=text;text='';store('quickdraft',null);render();TCN.toast({vi:'Đã xóa nội dung',en:'Cleared',ja:'クリアしました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){text=old;render()}})}
+  if(k==='again'){done=false;text='';render()}
+  if(k==='pickws'){ws=D.workspaces.filter(function(x){return x.id===a.getAttribute('data-id')})[0];TCN.close();render()}
+});
+document.getElementById('qkClose').addEventListener('click',function(){if(text.trim())store('quickdraft',text);TCN.toast({vi:'Đã giữ nội dung cho lần sau',en:'Draft kept for next time',ja:'下書きを保持しました'});setTimeout(function(){TCN.back('SCR-NOTE-LIST')},400)});
+document.getElementById('qkExpand').addEventListener('click',function(){if(text.trim())store('quickdraft',text);TCN.go('SCR-EDIT-NOTE','up',{state:'new'})});
+window.addEventListener('tcn:params',function(){if(!done)render()});
+render();
+})();
+</script>
+<div class="menu" id="mWs">
+  <button class="mi" data-act="pickws" data-id="w1"><span class="ws-badge" style="background:#0F766E;width:28px;height:28px;border-radius:9px;font-size:12px">H</span><span>Studio Hoa Mai</span></button>
+  <button class="mi" data-act="pickws" data-id="w2"><span class="ws-badge" style="background:#7C3AED;width:28px;height:28px;border-radius:9px;font-size:12px">K</span><span>Kuma 開発チーム</span></button>
+  <button class="mi" data-act="pickws" data-id="w3"><span class="ws-badge" style="background:#EA580C;width:28px;height:28px;border-radius:9px;font-size:12px">G</span><span>Gia đình</span></button>
+</div>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thanh toán qua cửa hàng</title>
+<meta name="scr-id" content="SCR-PLAN-STORE">
+<meta name="scr-title" content="Thanh toán qua cửa hàng">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1302">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,success,cancel,failed,pending">
+<meta name="scr-roles" content="owner">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-needs{transition:opacity var(--dur-2)}
+body[data-offline="1"] .sx-needs{opacity:.5}
+.sx-hero2{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary),var(--c2));color:var(--primary-ink);position:relative;overflow:hidden}
+.sx-hero2::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
+.sx-hero2 .pn{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em;line-height:1.1}
+.sx-hero2 .sm{font-size:var(--t-sm);opacity:.9}
+.sx-hero2 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.2);font-size:var(--t-xs);font-weight:700}
+.sx-meter2{padding:var(--s3) 0}
+.sx-meter2+.sx-meter2{border-top:1px solid var(--line)}
+.sx-meter2 .top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.sx-meter2 .nm{font-weight:650}
+.sx-meter2 .val{font-weight:750;font-variant-numeric:tabular-nums}
+.sx-meter2 .progress{height:12px;border-radius:6px;margin-top:var(--s2)}
+.sx-meter2 .progress i{border-radius:6px;width:0;transition:width 1.1s var(--ease),background var(--dur-2)}
+.sx-meter2 .st{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:var(--t-xs);font-weight:650;color:var(--ink-3);min-height:20px}
+.sx-meter2.warn .progress i{background:var(--accent)}.sx-meter2.warn .st{color:var(--warn)}
+.sx-meter2.full .progress i{background:var(--danger)}.sx-meter2.full .st{color:var(--danger)}
+.sx-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.sx-price .n{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em}
+.sx-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s3)}
+.sx-pc{position:relative;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.sx-pc.rec{box-shadow:inset 0 0 0 2px var(--primary)}
+.sx-pc .rb{position:absolute;top:-12px;left:var(--s4)}
+.sx-pc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--t-sm)}
+.sx-pc li{display:flex;gap:var(--s2);align-items:flex-start}.sx-pc li svg{color:var(--success);margin-top:2px}
+.sx-tw{overflow-x:auto;border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);background:var(--surface);-webkit-overflow-scrolling:touch}
+.sx-tw table{border-collapse:separate;border-spacing:0;min-width:520px;width:100%;font-size:var(--t-sm)}
+.sx-tw th,.sx-tw td{padding:var(--s3);text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.sx-tw th:first-child,.sx-tw td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;box-shadow:1px 0 0 var(--line);min-width:140px}
+.sx-tw tr:last-child td{border-bottom:0}
+.sx-tw th{font-weight:700;background:var(--surface-2)}
+.sx-tw th:first-child{background:var(--surface-2)}
+.sx-tw .hl{background:var(--primary-soft)}
+.sx-sw{display:flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s4);font-size:var(--t-xs);color:var(--ink-3)}
+.sx-cta{position:sticky;bottom:0;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);background:var(--surface);border-top:1px solid var(--line);flex-wrap:wrap}
+.sx-cta .grow{min-width:140px}
+.sx-ti{display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--t-sm);padding:var(--s2) 0}
+.sx-ti svg{flex:none;color:var(--primary)}
+
+.sx-bgm{padding:var(--s4)}
+.sx-ctl{display:flex;flex-direction:column;gap:var(--s2)}
+.sx-st-ov{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:var(--scrim)}
+.sx-st-ov.show{display:flex;animation:sxfade .25s ease both}
+@keyframes sxfade{from{opacity:0}to{opacity:1}}
+.sx-st{width:100%;max-width:440px;background:#F2F2F7;color:#111;border-radius:22px 22px 0 0;padding:var(--s4) var(--s5) calc(var(--s5) + var(--safe-bottom));animation:sxup .4s var(--ease) both;position:relative;max-height:92%;overflow:auto}
+@keyframes sxup{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.sx-st.ios{background:rgba(242,242,247,.98)}
+.sx-st.and{background:#FFFFFF;border-radius:28px 28px 0 0}
+.sx-st .sh{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.sx-st .sh button{min-height:44px;padding:0 var(--s2);font-weight:600;color:#0A60D8}
+.sx-st .ai{width:64px;height:64px;border-radius:16px;background:linear-gradient(145deg,#0F766E,#2563EB);margin:var(--s2) auto;display:flex;align-items:center;justify-content:center;color:#fff}
+.sx-st .rw{display:flex;justify-content:space-between;gap:var(--s3);padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1);font-size:15px}
+.sx-st .rw:last-of-type{border-bottom:0}
+.sx-st .rw span:first-child{color:#6b6b70}
+.sx-st .pr{font-size:28px;font-weight:700;text-align:center;margin:var(--s2) 0}
+.sx-st .fine{font-size:12px;color:#6b6b70;margin-top:var(--s3);text-align:center}
+.sx-st .cf{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:52px;border-radius:14px;background:#0A60D8;color:#fff;font-weight:700;font-size:17px;margin-top:var(--s4)}
+.sx-st.and .cf{background:#01875F;border-radius:26px}
+.sx-st .cf:active{transform:scale(.98)}
+.sx-sim{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#FFF0D6;color:#8A5200;margin:0 auto}
+.sx-bio{display:none;flex-direction:column;align-items:center;gap:var(--s3);padding:var(--s4) 0}
+.sx-bio.show{display:flex}
+.sx-face{width:96px;height:96px;position:relative;color:#0A60D8}
+.sx-face .c{position:absolute;width:26px;height:26px;border:4px solid currentColor}
+.sx-face .c.a{left:0;top:0;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.sx-face .c.b{right:0;top:0;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.sx-face .c.c2{left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 12px}.sx-face .c.d{right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.sx-face .fc{position:absolute;inset:22px;display:flex;align-items:center;justify-content:center}
+.sx-face .fc svg{width:48px;height:48px;stroke-width:1.6}
+.sx-face .scan{position:absolute;left:8px;right:8px;height:3px;border-radius:2px;background:currentColor;opacity:.7;animation:sxscan 1s ease-in-out infinite alternate}
+@keyframes sxscan{from{top:12px}to{top:78px}}
+.sx-fp{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#01875F;position:relative;background:rgba(1,135,95,.1);touch-action:none;user-select:none}
+.sx-fp svg{width:52px;height:52px}
+.sx-fp .rg{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#01875F var(--p,0%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+.sx-okd{display:none;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s4) 0;text-align:center}
+.sx-okd.show{display:flex}
+.sx-okd .okc{width:80px;height:80px;border-radius:50%;background:#E1F2E2;color:#2E7D32;display:flex;align-items:center;justify-content:center;animation:sxpop var(--dur-3) var(--ease-spring) both}
+.sx-okd .okc svg{width:44px;height:44px;stroke-dasharray:30;stroke-dashoffset:30;animation:sxdraw .5s .15s ease forwards}
+@keyframes sxdraw{to{stroke-dashoffset:0}}
+.sx-okd.bad .okc{background:#FBE3E1;color:#C62828}
+.sx-okd.wait .okc{background:#FFF0D6;color:#8A5200}
+.sx-okd.bad .okc svg,.sx-okd.wait .okc svg{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+.sx-side{position:fixed;right:0;top:32%;width:6px;height:72px;border-radius:3px 0 0 3px;background:#0A60D8;display:none;animation:sxblink 1s infinite}
+@keyframes sxblink{50%{opacity:.3}}
+.sx-res{margin:0 var(--s4)}
+.sx-resc{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s6) var(--s4)}
+.sx-resc .okc{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body data-shell="none">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-PLAN-UPGRADE" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Xác nhận mua" data-en="Confirm purchase" data-ja="購入の確認">Xác nhận mua</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — cần có mạng để thanh toán, chưa bắt đầu giao dịch nào" data-en="Offline — payment needs a connection; no transaction has started" data-ja="オフライン — 支払いには接続が必要です。取引は開始されていません">Ngoại tuyến — cần có mạng để thanh toán, chưa bắt đầu giao dịch nào</span></div>
+  <div class="sx-g1"><span class="badge warn"><i data-icon="flag" data-c="sm"></i><span data-vi="Chờ G1" data-en="Pending G1" data-ja="G1待ち">Chờ G1</span></span><span class="sx-mini" data-vi="Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí" data-en="Illustrative figures, price not final · only applies if G1 ships 1.0 with a paid plan" data-ja="数値はイメージで価格は未確定 · G1で有料プランありの1.0を選んだ場合のみ有効">Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí</span></div>
+  <div class="content" id="scroller"><div class="sx-wrap">
+   <div class="sx-noperm" data-role-max="admin"><div class="art"><i data-icon="lock" data-c="lg"></i></div><h3 data-vi="Chỉ Chủ sở hữu mới mua được gói" data-en="Only the owner can buy a plan" data-ja="プランを購入できるのはオーナーのみです">Chỉ Chủ sở hữu mới mua được gói</h3><p data-vi="Hãy nhờ Chủ sở hữu Studio Hoa Mai nâng cấp." data-en="Ask the owner of Studio Hoa Mai to upgrade." data-ja="Studio Hoa Maiのオーナーにアップグレードを依頼してください。">Hãy nhờ Chủ sở hữu Studio Hoa Mai nâng cấp.</p><button class="btn tonal" data-go="SCR-PLAN-CURRENT"><span data-vi="Quay lại Cài đặt" data-en="Back to Settings" data-ja="設定に戻る">Quay lại Cài đặt</span></button></div>
+   <div data-role-only="owner">
+    <div class="sx-sec" style="padding-top:var(--s4)"><div class="sx-card">
+      <div class="row"><span class="ws-badge" style="background:#0F766E">H</span><div class="grow"><div class="bold">Studio Hoa Mai</div><div class="t-sm soft" id="sumTx"></div></div></div>
+      <div class="sx-mini mt2" data-vi="Mô phỏng: không nhập thẻ thật, không có giao dịch thật. Thanh toán thật luôn do cửa hàng xử lý." data-en="Simulation: no real card, no real transaction. Real payments are always handled by the store." data-ja="シミュレーション：実際のカード入力も取引もありません。本番の支払いは必ずストアが処理します。">Mô phỏng: không nhập thẻ thật, không có giao dịch thật. Thanh toán thật luôn do cửa hàng xử lý.</div>
+    </div></div>
+    <div class="sx-h" data-vi="Điều khiển prototype" data-en="Prototype controls" data-ja="プロトタイプ操作">Điều khiển prototype</div>
+    <div class="sx-sec"><div class="sx-card sx-ctl">
+      <div class="label" data-vi="Cửa hàng" data-en="Store" data-ja="ストア">Cửa hàng</div>
+      <div class="segmented" id="storeSeg"><button data-s="ios"><i data-icon="apple" data-c="sm"></i> App Store</button><button data-s="android"><i data-icon="google" data-c="sm"></i> Google Play</button></div>
+      <div class="label mt2" data-vi="Kết quả mô phỏng" data-en="Simulated outcome" data-ja="シミュレーション結果">Kết quả mô phỏng</div>
+      <div class="segmented" id="outSeg"><button data-o="ok"><span data-vi="Thành công" data-en="Success" data-ja="成功">Thành công</span></button><button data-o="cancel"><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button data-o="fail"><span data-vi="Thất bại" data-en="Failed" data-ja="失敗">Thất bại</span></button><button data-o="wait"><span data-vi="Chờ duyệt" data-en="Pending" data-ja="承認待ち">Chờ duyệt</span></button></div>
+      <button class="btn primary block mt2 sx-needs" id="reopen"><i data-icon="credit_card" data-c="sm"></i><span data-vi="Mở thanh toán của cửa hàng" data-en="Open the store payment sheet" data-ja="ストアの支払いシートを開く">Mở thanh toán của cửa hàng</span></button>
+    </div></div>
+    <div id="resV" class="hide"><div class="sx-sec"><div class="sx-card sx-resc" id="resC"></div></div></div>
+    <div class="sx-gap"></div>
+   </div>
+  </div></div>
+</div></div>
+<div class="sx-st-ov" id="ov"><div class="sx-st" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="sx-side" id="side"></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+function curPlan(){var s=TCN.params.state;if(s==='paid')return 'team';if(s==='free'||s==='over')return 'free';return lsGet('plan')==='team'?'team':'free'}
+function storeOf(){var d=TCN.params.dev||'';if(/iphone|ipad|ios/i.test(d))return 'ios';if(/android|pixel|fold|tablet/i.test(d))return 'android';return lsGet('store')||'ios'}
+function storeName(){return storeOf()==='ios'?'App Store':'Google Play'}
+function billing(){return lsGet('billing')==='y'?'y':'m'}
+function moneyVal(kind){var L=TCN.params.lang;return ({vi:{m:99000,y:990000},en:{m:3.99,y:39.99},ja:{m:580,y:5800}})[L][kind]}
+function fmtMoney(v){var L=TCN.params.lang;if(L==='vi')return Math.round(v).toLocaleString('de-DE')+' ₫';if(L==='ja')return '¥'+Math.round(v).toLocaleString('en-US');return '$'+v.toFixed(2)}
+function perTxt(kind){return kind==='y'?t('/năm','/year','/年'):t('/tháng','/month','/月')}
+function periodTxt(kind){return kind==='y'?t('hằng năm','yearly','年払い'):t('hằng tháng','monthly','月払い')}
+function tween(el,from,to,f,ms){if(TCN.params.motion==='1'){el.textContent=f(to);return}var t0=performance.now();(function s(n){var p=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=f(from+(to-from)*e);if(p<1)requestAnimationFrame(s)})(t0)}
+function netGo(id,tr,ex){if(isOff()){needNet();return}TCN.go(id,tr||'push',ex)}
+
+var out='ok',st=TCN.params.state,store=storeOf(),hold=null,holdT=0,busy=false;
+var OKSVG='<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+if(st==='cancel')out='cancel';if(st==='failed')out='fail';if(st==='pending')out='wait';
+function sum(){var b=billing();$('#sumTx').textContent='Team · '+periodTxt(b)+' · '+fmtMoney(moneyVal(b))+perTxt(b)}
+function segs(){$$('#storeSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===store)});$$('#outSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-o')===out)})}
+function rows(){var b=billing(),acct=store==='ios'?'j***@icloud.com':'j***@gmail.com';
+  return '<div class="rw"><span>'+t('Gói','Plan','プラン')+'</span><span>Team · '+periodTxt(b)+'</span></div><div class="rw"><span>'+t('Tài khoản','Account','アカウント')+'</span><span>'+acct+'</span></div><div class="rw"><span>'+t('Tự gia hạn','Auto-renews','自動更新')+'</span><span>'+t('Có, hủy bất kỳ lúc nào','Yes, cancel any time','あり（いつでも解約可）')+'</span></div>'}
+function sheetHtml(){
+  var b=billing(),ios=store==='ios',pr=fmtMoney(moneyVal(b))+perTxt(b);
+  var logo='<div class="ai">'+TCN.icon('calendar_check','lg')+'</div>';
+  var head=ios?'<div class="sh"><button data-a="xCancel">'+t('Hủy','Cancel','キャンセル')+'</button><span style="font-weight:700">App Store</span><span style="width:60px"></span></div>':'<div class="sh"><span style="font-weight:700;display:flex;gap:6px;align-items:center">'+TCN.icon('google','sm')+' Google Play</span><button data-a="xCancel" aria-label="'+t('Đóng','Close','閉じる')+'">'+TCN.icon('x','sm')+'</button></div>';
+  var bio=ios?'<div class="sx-bio" data-a="bio"><div class="sx-face"><span class="c a"></span><span class="c b"></span><span class="c c2"></span><span class="c d"></span><div class="fc">'+TCN.icon('user')+'</div><div class="scan"></div></div><div style="font-weight:600">Face ID…</div></div>'
+   :'<div class="sx-bio" data-a="bio"><div class="sx-fp" id="fp"><span class="rg" id="rg"></span>'+TCN.icon('key')+'</div><div style="font-weight:600;text-align:center">'+t('Chạm và giữ cảm biến vân tay','Touch and hold the fingerprint sensor','指紋センサーに触れたままにします')+'</div></div>';
+  return head+'<div id="sBody">'+logo+'<div class="tc" style="font-weight:700;font-size:18px">Team Calendar Notes</div><div class="tc" style="color:#6b6b70;font-size:14px">Team · '+periodTxt(b)+'</div><div class="pr">'+pr+'</div>'+rows()+
+   '<div class="tc mt2"><span class="sx-sim">'+t('Mô phỏng — không phải giao dịch thật','Simulation — not a real transaction','シミュレーション — 実際の取引ではありません')+'</span></div>'+
+   '<button class="cf" id="cf">'+(ios?TCN.icon('user','sm')+' '+t('Xác nhận bằng Face ID','Confirm with Face ID','Face IDで確認'):t('Đăng ký','Subscribe','定期購入する'))+'</button>'+
+   '<div class="fine">'+t('Tự gia hạn trừ khi hủy ít nhất 24 giờ trước khi kỳ hiện tại kết thúc (nội dung minh họa).','Renews automatically unless canceled at least 24 hours before the period ends (illustrative text).','現在の期間が終わる24時間前までに解約しない限り自動更新されます（イメージの文言）。')+'</div></div>'+bio+
+   '<div class="sx-okd" id="okd"></div>';
+}
+function openSheet(){
+  if(isOff()){needNet();return}
+  var sh=$('#sheet');sh.className='sx-st '+(store==='ios'?'ios':'and');sh.innerHTML=sheetHtml();$('#ov').classList.add('show');busy=false;
+  $('[data-a=xCancel]').addEventListener('click',function(){close();result('cancel')});
+  $('#cf').addEventListener('click',confirm);
+}
+function close(){$('#ov').classList.remove('show');$('#side').style.display='none'}
+function confirm(){
+  if(busy)return;busy=true;$('#sBody').style.display='none';var bio=$('[data-a=bio]');bio.classList.add('show');
+  if(store==='ios'){$('#side').style.display='block';setTimeout(function(){$('#side').style.display='none'},900);setTimeout(function(){finish()},1500)}
+  else{var fp=$('#fp'),rg=$('#rg'),p=0,iv=null;
+    function stop(){clearInterval(iv);if(!busy)return;if(p<100){p=0;rg.style.setProperty('--p','0%')}}
+    fp.addEventListener('pointerdown',function(e){fp.setPointerCapture(e.pointerId);clearInterval(iv);iv=setInterval(function(){p+=5;rg.style.setProperty('--p',p+'%');if(p>=100){clearInterval(iv);finish()}},40)});
+    ['pointerup','pointercancel'].forEach(function(ev){fp.addEventListener(ev,stop)});
+    var tip=document.createElement('div');tip.className='sx-mini';tip.style.color='#6b6b70';tip.textContent=t('(Trong prototype: giữ khoảng 1 giây)','(In this prototype: hold for about 1 second)','（プロトタイプでは約1秒長押し）');bio.appendChild(tip)}
+}
+function finish(){
+  var bio=$('[data-a=bio]');if(bio)bio.classList.remove('show');var o=$('#okd');o.className='sx-okd show'+(out==='fail'?' bad':out==='wait'?' wait':'');
+  var ic=out==='ok'?OKSVG:out==='fail'?'<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':out==='wait'?TCN.icon('clock'):TCN.icon('x');
+  var ttl=out==='ok'?t('Đăng ký thành công','Subscription complete','登録が完了しました'):out==='fail'?t('Thanh toán không thành công','Payment didn’t go through','支払いに失敗しました'):out==='wait'?t('Đang chờ phê duyệt','Waiting for approval','承認待ちです'):t('Đã hủy','Canceled','キャンセルしました');
+  var sub=out==='ok'?t('Gói Team có hiệu lực ngay cho Studio Hoa Mai.','Team is active right away for Studio Hoa Mai.','Studio Hoa Maiでチームプランがすぐに有効になります。'):out==='fail'?t('Bạn chưa bị tính tiền. Gói không đổi.','You haven’t been charged. Your plan is unchanged.','請求はされていません。プランは変わりません。'):t('Cần người giám hộ duyệt. Gói chưa đổi cho tới khi cửa hàng xác nhận.','A guardian needs to approve. The plan stays the same until the store confirms.','保護者の承認が必要です。ストアが確認するまでプランは変わりません。');
+  o.innerHTML='<div class="okc">'+ic+'</div><div style="font-weight:700;font-size:18px">'+ttl+'</div><div style="color:#6b6b70;font-size:14px">'+sub+'</div><button class="cf" id="okBtn">'+t('Xong','Done','完了')+'</button>';
+  $('#okBtn').addEventListener('click',function(){close();result(out)});
+  if(out==='ok'){lsSet('plan','team');TCN.goal('plan-bought')}
+}
+function result(r){
+  var el=$('#resC'),h='',ic;
+  if(r==='ok'){ic='<span class="okc" style="background:var(--success-soft);color:var(--success)">'+TCN.icon('check','lg')+'</span>';h=ic+'<h2 class="t-title">'+t('Gói Team đã có hiệu lực','Team is now active','チームプランが有効になりました')+'</h2><p class="soft">'+t('Giới hạn mới áp dụng ngay cho cả team.','The new limits apply to the whole team right away.','新しい上限がチーム全体にすぐ適用されます。')+'</p><button class="btn primary" data-a="toCur"><span>'+t('Xem gói của team','See the team’s plan','チームのプランを見る')+'</span></button>'}
+  else if(r==='cancel'){ic='<span class="okc" style="background:var(--surface-2);color:var(--ink-2)">'+TCN.icon('x','lg')+'</span>';h=ic+'<h2 class="t-title">'+t('Bạn đã hủy thanh toán','You canceled the payment','支払いをキャンセルしました')+'</h2><p class="soft">'+t('Gói không đổi và bạn không bị tính tiền.','Your plan is unchanged and you weren’t charged.','プランは変わらず、請求もされていません。')+'</p><button class="btn tonal" data-a="retry"><span>'+t('Thử lại','Try again','もう一度')+'</span></button>'}
+  else if(r==='fail'){ic='<span class="okc" style="background:var(--danger-soft);color:var(--danger)">'+TCN.icon('alert','lg')+'</span>';h=ic+'<h2 class="t-title">'+t('Thanh toán không thành công','Payment didn’t go through','支払いに失敗しました')+'</h2><p class="soft">'+t('Gói không đổi, bạn chưa bị tính tiền. Kiểm tra phương thức thanh toán trong '+storeName()+' rồi thử lại.','Your plan is unchanged and you haven’t been charged. Check your payment method in '+storeName()+' and try again.','プランは変わらず、請求もされていません。'+storeName()+'の支払い方法を確認して、もう一度お試しください。')+'</p><button class="btn primary" data-a="retry"><span>'+t('Thử lại','Try again','もう一度')+'</span></button>'}
+  else {ic='<span class="okc" style="background:var(--warn-soft);color:var(--warn)">'+TCN.icon('clock','lg')+'</span>';h=ic+'<h2 class="t-title">'+t('Giao dịch đang chờ xử lý','Transaction pending','取引は保留中です')+'</h2><p class="soft">'+t('Cửa hàng đang chờ phê duyệt. Gói của team chưa mở khóa; app sẽ cập nhật khi cửa hàng xác nhận.','The store is waiting for approval. The team’s plan isn’t unlocked yet; the app will update once the store confirms.','ストアが承認待ちです。チームのプランはまだ有効になっていません。ストアが確認するとアプリが更新されます。')+'</p><span class="badge warn">'+t('Đang chờ','Pending','保留中')+'</span><button class="btn tonal" data-a="toCur"><span>'+t('Về trang Gói','Back to Plan','プランに戻る')+'</span></button>'}
+  el.innerHTML=h;$('#resV').classList.remove('hide');
+  var a=$('[data-a=toCur]');a&&a.addEventListener('click',function(){TCN.go('SCR-PLAN-CURRENT','push',r==='ok'?{state:'paid'}:{state:'free'})});
+  var b=$('[data-a=retry]');b&&b.addEventListener('click',function(){$('#resV').classList.add('hide');openSheet()});
+}
+$$('#storeSeg button').forEach(function(b){b.addEventListener('click',function(){store=b.getAttribute('data-s');lsSet('store',store);segs()})});
+$$('#outSeg button').forEach(function(b){b.addEventListener('click',function(){out=b.getAttribute('data-o');segs()})});
+$('#reopen').addEventListener('click',function(){$('#resV').classList.add('hide');openSheet()});
+window.addEventListener('tcn:params',function(){sum();segs()});
+sum();segs();
+if(TCN.can('owner')){
+  if(st==='success'){out='ok';lsSet('plan','team');result('ok')}else if(st==='cancel'||st==='failed'||st==='pending'){result(out)}
+  else setTimeout(openSheet,400);
+}
+
+})();
+</script>
+</body>
+</html>

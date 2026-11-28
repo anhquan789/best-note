@@ -1,0 +1,32 @@
+/* Bài thử "thao tác có khó không?": lab đếm số chạm + thời gian, chấm Dễ (≤ ngân sách) / Hơi khó (≤ 1,5×) / Khó.
+   Ngân sách chạm là GIẢ ĐỊNH thiết kế (ĐÍCH: thao tác thường gặp ≤ 3 chạm) — chỉnh theo kết quả thử thật ở T207. */
+window.TCN_TASKS=[
+ {id:'TK-01',title:'Mở một ghi chú',desc:'Từ danh sách, mở ghi chú “Họp kế hoạch quý 4”.',start:'SCR-NOTE-LIST',goalScreen:'SCR-EDIT-NOTE',budgetTaps:1},
+ {id:'TK-02',title:'Tìm ghi chú',desc:'Mở màn hình tìm kiếm ghi chú.',start:'SCR-NOTE-LIST',goalScreen:'SCR-SRCH-HOME',budgetTaps:1},
+ {id:'TK-03',title:'Tạo ghi chú từ mẫu',desc:'Mở danh sách mẫu để tạo biên bản họp (giữ nút + hoặc chọn từ màn tạo mới).',start:'SCR-NOTE-LIST',goalScreen:'SCR-NOTE-TEMPLATES',budgetTaps:2},
+ {id:'TK-04',title:'Chuyển không gian làm việc',desc:'Mở bảng chuyển nhanh sang không gian khác.',start:'SCR-NOTE-LIST',goalScreen:'SCR-WS-SWITCHER',budgetTaps:1},
+ {id:'TK-05',title:'Mời thành viên bằng liên kết',desc:'Từ danh sách ghi chú, tới màn mời thành viên.',start:'SCR-NOTE-LIST',goalScreen:'SCR-WS-INVITE',budgetTaps:3},
+ {id:'TK-06',title:'Thêm bình luận vào đoạn văn',desc:'Trong trình soạn thảo, bắt đầu thêm bình luận cho một đoạn.',start:'SCR-EDIT-NOTE',goalScreen:'SCR-CMT-NEW',budgetTaps:2},
+ {id:'TK-07',title:'Xem phiên bản cũ',desc:'Từ ghi chú đang mở, vào lịch sử phiên bản.',start:'SCR-EDIT-NOTE',goalScreen:'SCR-VER-LIST',budgetTaps:2},
+ {id:'TK-08',title:'Mở thùng rác',desc:'Từ danh sách ghi chú, mở thùng rác để khôi phục.',start:'SCR-NOTE-LIST',goalScreen:'SCR-NOTE-TRASH',budgetTaps:2},
+ {id:'TK-09',title:'Xem lịch tuần',desc:'Từ lịch tháng, chuyển sang xem tuần.',start:'SCR-CAL-MONTH',goalScreen:'SCR-CAL-WEEK',budgetTaps:1},
+ {id:'TK-10',title:'Tạo sự kiện nhanh',desc:'Từ lịch tháng, mở màn tạo sự kiện nhanh.',start:'SCR-CAL-MONTH',goalScreen:'SCR-CAL-QUICK',budgetTaps:2},
+ {id:'TK-11',title:'Mở ghi chú của sự kiện',desc:'Từ lịch tháng, mở ghi chú của một sự kiện hôm nay.',start:'SCR-CAL-MONTH',goalScreen:'SCR-EVN-NOTE',budgetTaps:3},
+ {id:'TK-12',title:'Bật/tắt thông báo @nhắc',desc:'Từ Cài đặt, vào cài đặt thông báo theo loại.',start:'SCR-SET-HOME',goalScreen:'SCR-NOTIF-SETTINGS',budgetTaps:2},
+ {id:'TK-13',title:'Đổi ngôn ngữ',desc:'Từ Cài đặt, vào chọn ngôn ngữ giao diện.',start:'SCR-SET-HOME',goalScreen:'SCR-SET-LANG',budgetTaps:1},
+ {id:'TK-14',title:'Đăng xuất an toàn',desc:'Từ Cài đặt, tới màn xác nhận đăng xuất.',start:'SCR-SET-HOME',goalScreen:'SCR-AUTH-LOGOUT',budgetTaps:2},
+ {id:'TK-15',title:'Kết nối Google Calendar',desc:'Từ Cài đặt, bắt đầu kết nối lịch Google.',start:'SCR-SET-HOME',goalScreen:'SCR-GCAL-CONNECT',budgetTaps:2},
+ {id:'TK-16',title:'Chia sẻ một ghi chú (một tay)',desc:'Mở ghi chú rồi mở bảng chia sẻ. Thử bật “Tay phải” ở mục vùng với tới.',start:'SCR-EDIT-NOTE',goalScreen:'SCR-SHARE-NOTE',budgetTaps:2},
+ {id:'TK-17',title:'Họp: vào phòng đúng chế độ',desc:'Bạn vừa bấm “Tham gia” cuộc họp. Vào phòng với chế độ app gợi ý (thử trên điện thoại rồi trên iPad).',start:'SCR-LIVE-JOIN',goalScreen:'SCR-LIVE-TYPE',budgetTaps:1,role:'editor'},
+ {id:'TK-18',title:'Họp: ghi một quyết định bằng một tay',desc:'Trong chế độ Gõ nhanh, ghi quyết định “Beta trước 15/12” (chọn làn Quyết định, gõ, gửi).',start:'SCR-LIVE-TYPE',goalEvent:'live-minute-sent',budgetTaps:3,role:'editor'},
+ {id:'TK-19',title:'Họp: giơ tay khi chỉ xem',desc:'Bạn là Người xem: giơ tay để xin phát biểu.',start:'SCR-LIVE-WATCH',goalEvent:'live-hand',budgetTaps:1,role:'viewer'},
+ {id:'TK-20',title:'Họp: phác nét và dán ghi chú trên bảng',desc:'Trên iPad, vẽ một nét rồi dán một ghi chú (thử bút/ngón tay, bật “chỉ nhận bút”).',start:'SCR-LIVE-BOARD',goalEvent:'live-sticky',budgetTaps:3,role:'editor'},
+ {id:'TK-21',title:'Họp: kết thúc và lưu vào ghi chú sự kiện',desc:'Điều phối: kết thúc cuộc họp và lưu tóm tắt vào ghi chú sự kiện.',start:'SCR-LIVE-HOST',goalEvent:'live-saved',budgetTaps:4,role:'owner'},
+ {id:'TK-22',title:'Cài đặt: đổi màu nhấn và tăng vùng chạm',desc:'Từ Cài đặt, mở Studio giao diện (nơi đổi màu nhấn, mật độ, vùng chạm).',start:'SCR-SET-HOME',goalScreen:'SCR-SET-PERSONALIZE',budgetTaps:2},
+ {id:'TK-23',title:'Cài đặt: đặt ngày đầu tuần là Chủ Nhật',desc:'Từ Cài đặt, vào Ngôn ngữ và khu vực để đổi ngày đầu tuần.',start:'SCR-SET-HOME',goalScreen:'SCR-SET-REGION',budgetTaps:2},
+ {id:'TK-24',title:'Cài đặt: bật khóa ứng dụng',desc:'Từ Cài đặt, bắt đầu thiết lập khóa ứng dụng.',start:'SCR-SET-HOME',goalScreen:'SCR-SET-APPLOCK',budgetTaps:3},
+ {id:'TK-25',title:'Cài đặt: đăng xuất một máy lạ',desc:'Từ Cài đặt, mở danh sách thiết bị đã đăng nhập.',start:'SCR-SET-HOME',goalScreen:'SCR-SET-DEVICES',budgetTaps:2},
+ {id:'TK-26',title:'Cài đặt: hiệu chỉnh vùng với tới của ngón cái',desc:'Từ Cài đặt, mở hiệu chỉnh vùng với tới và làm theo hướng dẫn.',start:'SCR-SET-HOME',goalScreen:'SCR-SET-REACH',budgetTaps:3},
+ {id:'TK-27',title:'Quản trị: tắt liên kết công khai của không gian',desc:'Quản trị viên: vào cài đặt không gian để tắt liên kết công khai.',start:'SCR-SET-HOME',goalScreen:'SCR-SET-WSADMIN',budgetTaps:3,role:'admin'},
+ {id:'TK-28',title:'Cài đặt: xóa bộ nhớ đệm của một không gian',desc:'Từ Cài đặt, vào Dung lượng trên máy để xóa bộ nhớ đệm.',start:'SCR-SET-HOME',goalScreen:'SCR-SET-STORAGE',budgetTaps:3}
+];

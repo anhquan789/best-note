@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trung tâm đồng bộ</title>
+<meta name="scr-id" content="SCR-SYNC-STATUS">
+<meta name="scr-title" content="Trung tâm đồng bộ">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1106,US-1105,US-1104,US-1107">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,syncing,synced,offline,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.ss-hero{display:flex;flex-direction:column;align-items:center;padding:var(--s4) var(--s4) var(--s2)}
+.ss-ring{position:relative;width:176px;height:176px}
+.ss-ring svg.r{width:100%;height:100%;transform:rotate(-90deg)}
+.ss-ring .bg{fill:none;stroke:var(--surface-3);stroke-width:12}
+.ss-ring .fg{fill:none;stroke:var(--ss,var(--success));stroke-width:12;stroke-linecap:round;stroke-dasharray:402.12;stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--ease),stroke var(--dur-2)}
+.ss-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ss,var(--success))}
+.ss-mid .ic{width:44px;height:44px}
+.ss-mid b{font-size:var(--t-title);font-weight:780;color:var(--ink);font-variant-numeric:tabular-nums}
+.ss-spin .ic{animation:ssSp 1.2s linear infinite}
+@keyframes ssSp{to{transform:rotate(360deg)}}
+.ss-h{font-size:var(--t-title);font-weight:760;text-align:center;margin-top:var(--s4);line-height:1.25;padding:0 var(--s4)}
+.ss-s{color:var(--ink-2);text-align:center;padding:var(--s1) var(--s5) 0;line-height:1.45}
+.ss-item .n8-st{flex:none}
+.ss-item.send{background:var(--info-soft)}
+.ss-item{transition:background var(--dur-2)}
+.ss-cnt{min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:var(--t-xs);font-weight:800;background:var(--surface-2);color:var(--ink-2)}
+.ss-cnt.w{background:var(--warn-soft);color:var(--warn)}.ss-cnt.d{background:var(--danger-soft);color:var(--danger)}
+.ss-try .segmented{margin:0 var(--s4)}
+.ss-try .segmented button{font-size:var(--t-xs);padding:0 4px;min-height:44px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title"><span data-vi="Trung tâm đồng bộ" data-en="Sync center" data-ja="同期センター">Trung tâm đồng bộ</span></h1>
+  </header>
+  <div class="content">
+   <div class="n8-page">
+    <div class="ss-hero" role="status" aria-live="polite">
+      <div class="ss-ring" id="ssRing"><svg class="r" viewBox="0 0 144 144" aria-hidden="true"><circle class="bg" cx="72" cy="72" r="64"/><circle class="fg" id="ssFg" cx="72" cy="72" r="64"/></svg><div class="ss-mid" id="ssMid"></div></div>
+      <div class="ss-h" id="ssH"></div><div class="ss-s" id="ssS"></div>
+    </div>
+    <div style="display:flex;gap:var(--s3);padding:var(--s4);flex-wrap:wrap" id="ssAct"></div>
+
+    <div class="n8-h"><span data-vi="Thay đổi đang chờ" data-en="Waiting changes" data-ja="待機中の変更">Thay đổi đang chờ</span></div>
+    <div class="n8-group" id="ssList"></div>
+
+    <div class="n8-h"><span data-vi="Cần xem" data-en="Needs attention" data-ja="確認が必要">Cần xem</span></div>
+    <div class="n8-group">
+      <button class="n8-row" data-go="SCR-SYNC-PENDING"><span class="n8-ico amber"><i data-icon="upload"></i></span><span class="txt"><span class="t1" style="display:block"><span data-vi="Hàng đợi chưa đồng bộ" data-en="Unsynced queue" data-ja="未同期のキュー">Hàng đợi chưa đồng bộ</span></span><span class="t2" style="display:block"><span data-vi="Giữ an toàn trên máy" data-en="Safe on this device" data-ja="端末内に安全に保管">Giữ an toàn trên máy</span></span></span><span class="ss-cnt w" id="ssQ">5</span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+      <button class="n8-row" data-go="SCR-SYNC-CONFLICT"><span class="n8-ico blue"><i data-icon="compare"></i></span><span class="txt"><span class="t1" style="display:block"><span data-vi="Xung đột cần gộp" data-en="Conflicts to merge" data-ja="統合が必要な競合">Xung đột cần gộp</span></span><span class="t2" style="display:block"><span data-vi="Họp kế hoạch quý 4 · không mất chữ nào" data-en="Q4 planning meeting · nothing lost" data-ja="Q4計画会議・失われる文字はありません">Họp kế hoạch quý 4 · không mất chữ nào</span></span></span><span class="ss-cnt w">1</span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+      <button class="n8-row" data-go="SCR-SYNC-REJECTED"><span class="n8-ico rose"><i data-icon="lock"></i></span><span class="txt"><span class="t1" style="display:block"><span data-vi="Thay đổi bị từ chối" data-en="Rejected changes" data-ja="拒否された変更">Thay đổi bị từ chối</span></span><span class="t2" style="display:block"><span data-vi="Menu tiệc cuối năm · hết quyền sửa" data-en="Year-end party menu · no edit access" data-ja="忘年会メニュー・編集権限なし">Menu tiệc cuối năm · hết quyền sửa</span></span></span><span class="ss-cnt d">1</span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+    </div>
+    <div class="n8-h"><span data-vi="Dữ liệu trên máy" data-en="On this device" data-ja="この端末のデータ">Dữ liệu trên máy</span></div>
+    <div class="n8-group">
+      <button class="n8-row" data-go="SCR-SYNC-OFFLINE"><span class="n8-ico green"><i data-icon="cloud"></i></span><span class="txt"><span class="t1" style="display:block"><span data-vi="Xem được khi ngoại tuyến" data-en="Available offline" data-ja="オフラインで閲覧可能">Xem được khi ngoại tuyến</span></span><span class="t2" style="display:block"><span data-vi="38 ghi chú · lịch 4 tuần" data-en="38 notes · 4 weeks of calendar" data-ja="ノート38件・カレンダー4週間">38 ghi chú · lịch 4 tuần</span></span></span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+      <button class="n8-row" data-go="SCR-SYNC-NEEDNET"><span class="n8-ico grey"><i data-icon="wifi_off"></i></span><span class="txt"><span class="t1" style="display:block"><span data-vi="Thao tác cần mạng" data-en="Actions that need a connection" data-ja="接続が必要な操作">Thao tác cần mạng</span></span><span class="t2" style="display:block"><span data-vi="Biết trước việc nào làm được ngay" data-en="Know what works right now" data-ja="今すぐできる操作がわかります">Biết trước việc nào làm được ngay</span></span></span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+    </div>
+    <p class="n8-foot" id="ssLast"></p>
+
+    <div class="n8-h"><span data-vi="Thử các trạng thái" data-en="Try the states" data-ja="状態を試す">Thử các trạng thái</span></div>
+    <div class="ss-try"><div class="segmented" id="ssTry"><button data-m="pending"><span data-vi="Chờ gửi" data-en="Waiting" data-ja="待機">Chờ gửi</span></button><button data-m="syncing"><span data-vi="Đang gửi" data-en="Sending" data-ja="送信中">Đang gửi</span></button><button data-m="offline"><span data-vi="Ngoại tuyến" data-en="Offline" data-ja="オフライン">Ngoại tuyến</span></button><button data-m="error"><span data-vi="Lỗi" data-en="Error" data-ja="エラー">Lỗi</span></button></div></div>
+    <div style="height:var(--s8)"></div>
+   </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,C=402.12,mode,pct=0,run=false,tick=null;
+var Q,M,st=[];function mk(){Q=[
+ {ic:'note',tn:'blue',a:'Họp kế hoạch quý 4',b:t('Sửa ghi chú · 3 thay đổi','Note edited · 3 changes','ノート編集・3件')},
+ {ic:'calendar',tn:'amber',a:'Retro sprint 13',b:t('Đổi giờ sự kiện','Event time changed','予定の時間変更')},
+ {ic:'comment',tn:'rose',a:t('Trả lời Minh Nguyễn','Reply to Minh Nguyễn','Minh Nguyễn さんへの返信'),b:t('Bình luận mới','New comment','新しいコメント')},
+ {ic:'note',tn:'green',a:'顧客インタビューまとめ',b:t('Thêm 2 dòng','2 lines added','2行追加')},
+ {ic:'trash',tn:'grey',a:'Menu tiệc cuối năm',b:t('Chuyển vào thùng rác','Moved to trash','ゴミ箱へ移動')}
+];
+M={
+ pending:{c:'var(--warn)',ic:'cloud',h:t('5 thay đổi chờ gửi','5 changes waiting to send','5件の変更が送信待ち'),s:t('Sẽ tự gửi khi mạng ổn. Bạn cũng có thể gửi ngay.','They’ll send automatically on a good connection. You can also send now.','接続が安定すると自動で送信されます。今すぐ送ることもできます。')},
+ syncing:{c:'var(--info)',ic:'cloud_sync',h:t('Đang đồng bộ…','Syncing…','同期中…'),s:t('Đang gửi và nhận thay đổi. Bạn cứ dùng app bình thường.','Sending and receiving changes. Keep using the app.','変更を送受信しています。そのままご利用ください。')},
+ synced:{c:'var(--success)',ic:'check',h:t('Đã đồng bộ','All synced','同期済み'),s:t('Mọi thay đổi đã lên máy chủ. Có thể tắt app yên tâm.','Everything is on the server. It’s safe to close the app.','すべてサーバーに反映されました。安心してアプリを閉じられます。')},
+ offline:{c:'var(--warn)',ic:'cloud_off',h:t('Bạn đang ngoại tuyến','You’re offline','オフラインです'),s:t('Bạn đang ngoại tuyến. Thay đổi sẽ được đồng bộ khi có mạng. Đang chờ 5 thay đổi.','You’re offline. Changes will sync when you’re back online. 5 changes waiting.','オフラインです。接続すると変更が同期されます。待機中：5件。')},
+ error:{c:'var(--danger)',ic:'alert',h:t('Chưa đồng bộ được','Couldn’t sync','同期できません'),s:t('Máy chủ đang bận, đã thử 3 lần. Thay đổi của bạn vẫn an toàn trên máy.','The server is busy; tried 3 times. Your changes are safe on this device.','サーバーが混み合っています（3回試行）。変更は端末内に安全に保管されています。')}
+};
+}
+
+function init(){var p=TCN.params.state;
+ if(N8.off())mode='offline';else if(p==='syncing')mode='syncing';else if(p==='synced')mode='synced';else if(p==='error')mode='error';else mode='pending';
+ st=Q.map(function(){return mode==='synced'?'done':'wait'});if(mode==='synced'){pct=100}}
+function ring(p){document.getElementById('ssFg').style.strokeDashoffset=String(C*(1-p/100))}
+function draw(){
+ mk();var m=M[mode],r=document.getElementById('ssRing');r.style.setProperty('--ss',m.c);
+ var mid=document.getElementById('ssMid');mid.className='ss-mid'+(mode==='syncing'?' ss-spin':'');
+ mid.innerHTML=TCN.icon(m.ic)+(mode==='syncing'?'<b>'+Math.round(pct)+'%</b>':'');
+ ring(mode==='syncing'?pct:mode==='synced'?100:mode==='pending'?25:mode==='error'?100:8);
+ document.getElementById('ssH').textContent=m.h;document.getElementById('ssS').textContent=m.s;
+ var left=st.filter(function(x){return x!=='done'}).length;
+ document.getElementById('ssQ').textContent=mode==='synced'?'0':String(left||5);
+ var a='';
+ if(mode==='pending')a='<button class="btn primary grow" id="ssNow"><i data-icon="refresh" data-c="sm"></i><span>'+t('Đồng bộ ngay','Sync now','今すぐ同期')+'</span></button>';
+ else if(mode==='syncing')a='<button class="btn outline grow" disabled><span>'+t('Đang đồng bộ…','Syncing…','同期中…')+'</span></button>';
+ else if(mode==='synced')a='<button class="btn tonal grow" id="ssChk"><i data-icon="refresh" data-c="sm"></i><span>'+t('Kiểm tra lại','Check again','もう一度確認')+'</span></button>';
+ else if(mode==='offline')a='<button class="btn primary grow" id="ssOn"><i data-icon="wifi" data-c="sm"></i><span>'+t('Có mạng lại (mô phỏng)','Back online (simulate)','オンラインに戻す（模擬）')+'</span></button>';
+ else a='<button class="btn primary grow" id="ssRetry"><i data-icon="refresh" data-c="sm"></i><span>'+t('Thử lại','Try again','再試行')+'</span></button>';
+ TCN.render('#ssAct',a);
+ var h='';Q.forEach(function(q,i){var s=st[i];var lbl=s==='done'?t('Đã gửi','Sent','送信済み'):s==='send'?t('Đang gửi','Sending','送信中'):mode==='error'?t('Lỗi · sẽ thử lại','Error · will retry','エラー・再試行'):t('Chờ gửi','Waiting','待機中'),cl=s==='done'?'done':s==='send'?'send':mode==='error'?'bad':'wait',ic=s==='done'?'check':s==='send'?'refresh':mode==='error'?'alert':'clock';
+  h+='<div class="n8-row ss-item '+(s==='send'?'send':'')+'"><span class="n8-ico '+q.tn+'">'+TCN.icon(q.ic)+'</span><span class="txt"><span class="t1 ellipsis" style="display:block">'+q.a+'</span><span class="t2" style="display:block">'+q.b+'</span></span><span class="n8-st '+cl+'">'+TCN.icon(ic,'sm')+lbl+'</span></div>'});
+ TCN.render('#ssList',h);
+ document.getElementById('ssLast').textContent=(mode==='synced'?t('Đồng bộ lần cuối: vừa xong','Last synced: just now','最終同期：たった今'):t('Đồng bộ lần cuối: 14:05 hôm nay','Last synced: today 2:05 PM','最終同期：今日 14:05'));
+ document.querySelectorAll('#ssTry button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===mode)});
+}
+function start(){if(run)return;run=true;mode='syncing';pct=0;st=Q.map(function(){return 'wait'});draw();var i=0;
+ (function step(){if(!run)return;if(N8.off()){run=false;mode='offline';st=Q.map(function(){return 'wait'});draw();return}
+  if(i>=Q.length){run=false;mode='synced';pct=100;draw();TCN.goal('sync-finished');return}
+  st[i]='send';pct=(i+.5)/Q.length*100;draw();
+  setTimeout(function(){st[i]='done';i++;pct=i/Q.length*100;draw();setTimeout(step,N8.ms(120))},N8.ms(620))})()}
+document.addEventListener('click',function(e){
+ if(e.target.closest('#ssNow,#ssChk,#ssRetry')){start();return}
+ if(e.target.closest('#ssOn')){TCN.request({offline:'0'});return}
+ var b=e.target.closest('#ssTry button');if(!b)return;var m=b.getAttribute('data-m');run=false;
+ if(m==='offline'){if(!N8.off())TCN.request({offline:'1'});mode='offline';st=Q.map(function(){return 'wait'});draw();return}
+ if(N8.off())TCN.request({offline:'0'});
+ if(m==='syncing'){start();return}mode=m;st=Q.map(function(){return 'wait'});pct=0;draw()});
+var lastOff=N8.off();
+window.addEventListener('tcn:params',function(){var o=N8.off();if(o!==lastOff){lastOff=o;run=false;if(o){mode='offline';st=Q.map(function(){return 'wait'});draw()}else{start()}}else draw()});
+mk();init();draw();if(mode==='syncing'){var m0=mode;mode='pending';start()}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trang web yêu cầu xóa tài khoản</title>
+<meta name="scr-id" content="SCR-AUTH-WEB-DELETE">
+<meta name="scr-title" content="Trang web yêu cầu xóa tài khoản">
+<meta name="scr-area" content="01-onboarding-auth">
+<meta name="scr-us" content="US-0108,US-0109">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,mismatch,done">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* ===== khu AUTH: kiểu dùng chung (tiền tố au-) ===== */
+.au-stage{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.au-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.au-bg i:nth-child(1){width:62vmin;height:62vmin;left:-16vmin;top:-14vmin;background:var(--primary-soft);animation:au-drift 14s ease-in-out infinite alternate}
+.au-bg i:nth-child(2){width:50vmin;height:50vmin;right:-14vmin;bottom:6vmin;background:var(--accent-soft);animation:au-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes au-drift{to{transform:translate(6vmin,4vmin) scale(1.12)}}
+.au-col{width:100%;max-width:460px;margin:0 auto;padding:var(--s4) var(--s5)}
+.au-col.wide{max-width:960px}
+.au-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4)}
+.au-brand{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.au-h1{font-size:var(--t-display);font-weight:780;letter-spacing:-.025em;line-height:1.12}
+.au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
+@keyframes au-draw{to{stroke-dashoffset:0}}
+.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-rise{animation:au-rise .6s var(--ease) both}
+@keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
+@keyframes au-rot{to{transform:rotate(360deg)}}
+.au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
+.au-prov:active,.au-prov.press{transform:scale(.97)}
+.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
+.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
+:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov[disabled]{opacity:.55;pointer-events:none}
+.au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.au-note>svg{margin-top:1px;color:var(--ink-3)}
+.au-note.warn{background:var(--warn-soft);color:var(--warn)}.au-note.warn>svg{color:var(--warn)}
+.au-note.danger{background:var(--danger-soft);color:var(--danger)}.au-note.danger>svg{color:var(--danger)}
+.au-note.ok{background:var(--success-soft);color:var(--success)}.au-note.ok>svg{color:var(--success)}
+.au-note.info{background:var(--info-soft);color:var(--info)}.au-note.info>svg{color:var(--info)}
+.au-sim{margin-top:var(--s6);border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);color:var(--ink-3)}
+.au-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.au-sim summary::-webkit-details-marker{display:none}
+.au-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.au-bar .btn{flex:1 1 150px}
+.au-pop{animation:au-pop .5s var(--ease-spring) both}
+@keyframes au-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.au-shake{animation:au-shake .42s ease}
+@keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.run{background:transparent;color:var(--primary)}
+.au-tick.fail{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+:root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+
+.app{background:var(--surface-2)}
+.wd-url{display:flex;align-items:center;gap:var(--s3);padding:8px var(--s3);background:var(--surface-3);flex:none}
+.wd-dots{display:flex;gap:5px}.wd-dots i{width:10px;height:10px;border-radius:50%;background:var(--ink-3);opacity:.5}
+.wd-addr{display:flex;gap:6px;align-items:center;flex:1;min-width:0;background:var(--surface);border-radius:var(--r-pill);padding:4px 12px;font-size:var(--t-xs);color:var(--ink-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wd-top{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);background:var(--surface);box-shadow:0 1px 0 var(--line);flex:none;flex-wrap:wrap}
+.wd-brand{display:flex;gap:var(--s2);align-items:center}
+.wd-lang{display:flex;gap:2px;background:var(--surface-2);border-radius:var(--r-pill);padding:3px}
+.wd-lang button{min-width:44px;min-height:44px;padding:0 10px;border-radius:var(--r-pill);font-weight:700;font-size:var(--t-sm);color:var(--ink-2)}.wd-lang button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.wd-wrap{display:grid;gap:var(--s5);max-width:1040px;margin:0 auto;padding:var(--s5) var(--s4)}
+@media (min-width:840px){.wd-wrap{grid-template-columns:1fr 1fr;gap:var(--s10);padding:var(--s10) var(--s6);align-items:start}.wd-aside{position:sticky;top:var(--s6)}}
+.wd-card{background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow-2);padding:var(--s5)}
+.wd-steps{display:flex;gap:6px;margin-bottom:var(--s5)}.wd-steps i{flex:1;height:5px;border-radius:3px;background:var(--surface-3);transition:background var(--dur-3)}.wd-steps i.on{background:var(--primary)}
+.wd-tl{list-style:none;margin:var(--s5) 0 0;padding:0;display:flex;flex-direction:column;gap:0}
+.wd-tl li{display:flex;gap:var(--s3);padding-bottom:var(--s4);position:relative;color:var(--ink-3);transition:color var(--dur-2)}
+.wd-tl li::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--surface-3)}.wd-tl li:last-child::before{display:none}
+.wd-tl li.on{color:var(--ink)}.wd-tl li.done{color:var(--ink-2)}
+.wd-pane{animation:au-rise .4s var(--ease) both}
+.wd-ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+.wd-big{width:76px;height:76px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.wd-ref{display:flex;align-items:center;gap:var(--s2);justify-content:center;flex-wrap:wrap;background:var(--surface-2);border-radius:var(--r-md);padding:var(--s2) var(--s3)}.wd-ref b{font-family:var(--font-mono)}
+.wd-foot{display:flex;gap:var(--s4);align-items:center;justify-content:center;padding:var(--s4);flex-wrap:wrap}
+.lo-l{text-align:center;white-space:normal}
+.au-prov .au-spin{width:20px;height:20px;border-width:2.5px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+<div class="wd-url" aria-hidden="true"><span class="wd-dots"><i></i><i></i><i></i></span><span class="wd-addr"><i data-icon="lock" data-c="sm"></i>teamnotes.example/delete-account</span></div>
+<div class="wd-top"><div class="wd-brand"><svg class="au-logo " viewBox="0 0 96 96" width="32" height="32" aria-hidden="true">
+<rect x="6" y="6" width="84" height="84" rx="26" style="fill:var(--primary)"/>
+<rect x="24" y="26" width="48" height="46" rx="9" style="fill:var(--primary-ink)"/>
+<path d="M24 36a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v3H24z" style="fill:var(--accent)"/>
+<path class="au-draw" pathLength="1" d="M35 57l8 8 17-18" fill="none" style="stroke:var(--primary)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="22" r="3.4" style="fill:var(--primary-ink)"/><circle cx="60" cy="22" r="3.4" style="fill:var(--primary-ink)"/>
+</svg><b>Team Calendar Notes</b></div><span class="grow"></span>
+ <div class="wd-lang" id="wdLang" role="group" aria-label="Ngôn ngữ trang" data-al-vi="Ngôn ngữ trang" data-al-en="Page language" data-al-ja="ページの言語"><button data-l="vi">VI</button><button data-l="en">EN</button><button data-l="ja">日本語</button></div></div>
+<div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Không có kết nối — hãy kết nối Internet để gửi yêu cầu" data-en="No connection — connect to the internet to send your request" data-ja="接続がありません。リクエストを送るにはインターネットに接続してください">Không có kết nối — hãy kết nối Internet để gửi yêu cầu</span></div>
+<div class="content" style="padding:0"><div class="wd-wrap">
+ <aside class="wd-aside">
+  <h1 class="au-h1"><span data-vi="Yêu cầu xóa tài khoản và dữ liệu" data-en="Request to delete your account and data" data-ja="アカウントとデータの削除リクエスト">Yêu cầu xóa tài khoản và dữ liệu</span></h1>
+  <p class="au-sub mt4" data-vi="Dành cho bạn đã gỡ app hoặc không còn thiết bị. Chỉ chủ tài khoản mới gửi được yêu cầu." data-en="For when you’ve removed the app or lost your device. Only the account owner can send this request." data-ja="アプリを削除した、または端末がない場合向けです。アカウントの持ち主だけがリクエストできます。">Dành cho bạn đã gỡ app hoặc không còn thiết bị. Chỉ chủ tài khoản mới gửi được yêu cầu.</p>
+  <ol class="wd-tl" id="wdTl"></ol>
+  <div class="au-note info mt4"><i data-icon="clock" data-c="sm"></i><span><span data-vi="Thời gian xử lý: hoàn tất trong vòng 30 ngày kể từ khi nhận yêu cầu (giả định — thời hạn chính thức do bộ phận pháp lý chốt, NFR-018)." data-en="Processing time: completed within 30 days of receiving the request (assumption — the official period is set by legal, NFR-018)." data-ja="処理期間：リクエスト受領から30日以内に完了（仮定。正式な期間は法務が決定、NFR-018）。">Thời gian xử lý: hoàn tất trong vòng 30 ngày kể từ khi nhận yêu cầu (giả định — thời hạn chính thức do bộ phận pháp lý chốt, NFR-018).</span></span></div>
+ </aside>
+ <section class="wd-card" aria-live="polite">
+  <div class="wd-steps" id="wdSteps"><i></i><i></i><i></i></div>
+  <div class="wd-pane" id="p1">
+   <h2 class="t-title"><span data-vi="1. Nhập email tài khoản" data-en="1. Enter your account email" data-ja="1. アカウントのメールを入力">1. Nhập email tài khoản</span></h2>
+   <div class="field mt4"><label for="wdMail"><span data-vi="Email dùng để đăng ký" data-en="Email you signed up with" data-ja="登録に使ったメール">Email dùng để đăng ký</span></label><input class="input" id="wdMail" type="email" inputmode="email" autocomplete="off" placeholder="ten@example.com" data-ph-vi="ten@example.com" data-ph-en="name@example.com" data-ph-ja="name@example.com"><span class="hint" id="wdMailH"></span></div>
+   <button class="btn primary block mt4" id="wdTo2" disabled><span data-vi="Tiếp tục" data-en="Continue" data-ja="続ける">Tiếp tục</span></button>
+  </div>
+  <div class="wd-pane hide" id="p2">
+   <h2 class="t-title"><span data-vi="2. Xác minh bạn là chủ tài khoản" data-en="2. Verify you own the account" data-ja="2. アカウントの持ち主であることを確認">2. Xác minh bạn là chủ tài khoản</span></h2>
+   <p class="t-sm soft mt2"><span data-vi="Đăng nhập bằng đúng cách bạn đã dùng khi đăng ký. Chúng tôi không xóa gì nếu email không khớp." data-en="Sign in the same way you signed up. Nothing is deleted if the email doesn’t match." data-ja="登録時と同じ方法でログインしてください。メールが一致しない場合は何も削除されません。">Đăng nhập bằng đúng cách bạn đã dùng khi đăng ký. Chúng tôi không xóa gì nếu email không khớp.</span></p>
+   <div class="au-note danger hide mt4" id="wdBad" role="alert"><i data-icon="alert" data-c="sm"></i><div><b><span data-vi="Không khớp — yêu cầu chưa được nhận" data-en="Doesn’t match — request not accepted" data-ja="一致しません — リクエストは受け付けられていません">Không khớp — yêu cầu chưa được nhận</span></b><br><span id="wdBadD"></span><div class="mt2"><button class="au-link" data-toast-vi="Mở email tới support@teamnotes.example (giả lập)" data-toast-en="Opening email to support@teamnotes.example (simulated)" data-toast-ja="support@teamnotes.example 宛のメールを開く（シミュレーション）"><span data-vi="Liên hệ hỗ trợ" data-en="Contact support" data-ja="サポートに連絡">Liên hệ hỗ trợ</span></button></div></div></div>
+   <div class="col mt4" style="gap:var(--s3)"><button class="au-prov google" data-p="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="lo-l"><span data-vi="Xác minh bằng Google" data-en="Verify with Google" data-ja="Googleで確認">Xác minh bằng Google</span></span></button><button class="au-prov apple" data-p="apple"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.1 8.8.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.3-.88-2.28-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span class="lo-l"><span data-vi="Xác minh bằng Apple" data-en="Verify with Apple" data-ja="Appleで確認">Xác minh bằng Apple</span></span></button></div>
+   <button class="btn text mt2" id="wdBack1"><span data-vi="Đổi email" data-en="Change email" data-ja="メールを変更">Đổi email</span></button>
+  </div>
+  <div class="wd-pane hide" id="p3">
+   <h2 class="t-title"><span data-vi="3. Xác nhận yêu cầu" data-en="3. Confirm your request" data-ja="3. リクエストの確認">3. Xác nhận yêu cầu</span></h2>
+   <div class="au-note ok mt4"><i data-icon="check" data-c="sm"></i><span><b id="wdOkMail"></b> <span data-vi="đã được xác minh." data-en="is verified." data-ja="を確認しました。">đã được xác minh.</span></span></div>
+   <ul class="wd-ul mt4"><li><span data-vi="Hồ sơ, ảnh, email của bạn bị xóa" data-en="Your profile, photo and email are erased" data-ja="プロフィール・写真・メールを削除">Hồ sơ, ảnh, email của bạn bị xóa</span></li><li><span data-vi="Liên kết đăng nhập Google/Apple bị thu hồi" data-en="Google/Apple sign-in links are revoked" data-ja="Google/Appleのログイン連携を解除">Liên kết đăng nhập Google/Apple bị thu hồi</span></li><li><span data-vi="Nội dung bạn viết trong không gian chung ở lại cho team" data-en="What you wrote in shared workspaces stays with your team" data-ja="共有ワークスペースで書いた内容はチームに残る">Nội dung bạn viết trong không gian chung ở lại cho team</span></li></ul>
+   <div class="au-note warn mt4"><i data-icon="crown" data-c="sm"></i><span><span data-vi="Nếu bạn là chủ sở hữu một không gian còn thành viên khác, yêu cầu sẽ chờ cho đến khi bạn chuyển quyền hoặc xóa không gian trong app, hoặc liên hệ hỗ trợ." data-en="If you own a workspace with other members, the request waits until you transfer or delete it in the app, or contact support." data-ja="他のメンバーがいるワークスペースのオーナーの場合、アプリで譲渡・削除するか、サポートに連絡するまでリクエストは保留されます。">Nếu bạn là chủ sở hữu một không gian còn thành viên khác, yêu cầu sẽ chờ cho đến khi bạn chuyển quyền hoặc xóa không gian trong app, hoặc liên hệ hỗ trợ.</span></span></div>
+   <label class="row mt4" style="gap:var(--s2);cursor:pointer"><span class="check-hit"><span class="check" id="wdAck" role="checkbox" aria-checked="false" tabindex="0"><i data-icon="check" data-c="sm"></i></span></span><span class="t-sm"><span data-vi="Tôi hiểu việc này không thể hoàn tác" data-en="I understand this can’t be undone" data-ja="この操作は元に戻せないことを理解しました">Tôi hiểu việc này không thể hoàn tác</span></span></label>
+   <button class="btn danger block mt4" id="wdSend" disabled><span data-vi="Gửi yêu cầu xóa" data-en="Send deletion request" data-ja="削除リクエストを送信">Gửi yêu cầu xóa</span></button>
+  </div>
+  <div class="wd-pane hide tc" id="p4">
+   <div class="wd-big au-pop"><i data-icon="check" data-c="lg"></i></div>
+   <h2 class="t-title mt4"><span data-vi="Đã nhận yêu cầu" data-en="Request received" data-ja="リクエストを受け付けました">Đã nhận yêu cầu</span></h2>
+   <p class="t-sm soft mt2"><span data-vi="Chúng tôi sẽ xử lý trong vòng 30 ngày và gửi email xác nhận khi xong." data-en="We’ll process it within 30 days and email you when it’s done." data-ja="30日以内に処理し、完了したらメールでお知らせします。">Chúng tôi sẽ xử lý trong vòng 30 ngày và gửi email xác nhận khi xong.</span></p>
+   <div class="wd-ref mt4"><span class="t-xs muted"><span data-vi="Mã yêu cầu" data-en="Request code" data-ja="リクエスト番号">Mã yêu cầu</span></span><b id="wdRef">DEL-2026-1025-7K3Q</b><button class="icon-btn" id="wdCopy" aria-label="Sao chép mã" data-al-vi="Sao chép mã" data-al-en="Copy code" data-al-ja="番号をコピー"><i data-icon="copy" data-c="sm"></i></button></div>
+   <div class="wd-bar mt4"><div class="progress"><i style="width:8%"></i></div><div class="row t-xs muted" style="justify-content:space-between;margin-top:6px"><span><span data-vi="Hôm nay" data-en="Today" data-ja="今日">Hôm nay</span></span><span><span data-vi="Tối đa 30 ngày" data-en="Up to 30 days" data-ja="最大30日">Tối đa 30 ngày</span></span></div></div>
+   <button class="btn tonal block mt6" id="wdRestart"><span data-vi="Gửi yêu cầu khác" data-en="Send another request" data-ja="別のリクエストを送信">Gửi yêu cầu khác</span></button>
+  </div>
+ </section>
+</div>
+<footer class="wd-foot t-xs muted"><span>© Team Calendar Notes</span><button class="au-link" data-go="SCR-AUTH-LEGAL"><span data-vi="Quyền riêng tư" data-en="Privacy" data-ja="プライバシー">Quyền riêng tư</span></button><button class="au-link" data-go="SCR-AUTH-LEGAL"><span data-vi="Hỗ trợ" data-en="Support" data-ja="サポート">Hỗ trợ</span></button></footer>
+</div></div></div>
+<div class="dialog" id="dWd"><h3><span data-vi="Gửi yêu cầu xóa?" data-en="Send deletion request?" data-ja="削除リクエストを送信しますか？">Gửi yêu cầu xóa?</span></h3><p><span data-vi="Sau khi gửi, bạn không thể rút lại." data-en="Once sent, it can’t be withdrawn." data-ja="送信後は取り消せません。">Sau khi gửi, bạn không thể rút lại.</span></p><div class="d-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn danger" id="wdYes"><span data-vi="Gửi" data-en="Send" data-ja="送信">Gửi</span></button></div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+function AUREADY(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+function $1(s,r){return (r||document).querySelector(s)}
+function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+var step=1,mail='',MAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function stepsUi(){
+  $a('#wdSteps i').forEach(function(i,k){i.classList.toggle('on',k<Math.min(step,3))});
+  var T=[L('Nhập email','Enter email','メールを入力'),L('Xác minh chủ tài khoản','Verify ownership','持ち主を確認'),L('Gửi yêu cầu','Send request','リクエスト送信'),L('Chúng tôi xóa dữ liệu (≤ 30 ngày)','We erase your data (≤ 30 days)','データを削除（30日以内）')];
+  TCN.render('#wdTl',T.map(function(x,i){var c=step>i+1?'done':step===i+1?'on':'';return '<li class="'+c+'"><span class="au-tick '+(step>i+1?'on':step===i+1?'run':'')+'" style="'+(step===i+1?'background:var(--primary);color:var(--primary-ink)':'')+'">'+(step>i+1?TCN.icon('check','sm'):'<b class="t-xs">'+(i+1)+'</b>')+'</span><span style="padding-top:2px">'+x+'</span></li>'}).join(''));
+}
+function show(n){step=n;[1,2,3,4].forEach(function(k){$1('#p'+k).classList.toggle('hide',k!==n)});stepsUi();$1('.content').scrollTop=0}
+function mailCheck(){var v=$1('#wdMail').value.trim(),ok=MAIL_RE.test(v),h=$1('#wdMailH');
+  h.textContent=!v?'':ok?'':L('Email chưa đúng định dạng','That email looks incomplete','メールの形式が正しくありません');h.className='hint '+(v&&!ok?'error':'');
+  var b=$1('#wdTo2');if(ok&&TCN.params.offline!=='1')b.removeAttribute('disabled');else b.setAttribute('disabled','')}
+$1('#wdMail').addEventListener('input',mailCheck);
+$1('#wdTo2').addEventListener('click',function(){mail=$1('#wdMail').value.trim();$1('#wdBad').classList.add('hide');show(2)});
+$1('#wdBack1').addEventListener('click',function(){show(1)});
+$a('#p2 .au-prov').forEach(function(b){b.addEventListener('click',function(){
+  var h=b.innerHTML;b.innerHTML='<i class="au-spin"></i><span class="lo-l">'+L('Đang mở cửa sổ đăng nhập…','Opening sign-in window…','ログインウィンドウを開いています…')+'</span>';$a('#p2 .au-prov').forEach(function(x){x.setAttribute('disabled','')});
+  setTimeout(function(){$a('#p2 .au-prov').forEach(function(x){x.removeAttribute('disabled')});b.innerHTML=h;
+    if(TCN.params.state==='mismatch'){var o=$1('#wdBad');o.classList.remove('hide');o.classList.add('au-shake');setTimeout(function(){o.classList.remove('au-shake')},500);$1('#wdBadD').textContent=L('Tài khoản bạn vừa đăng nhập là khac@example.com, không phải '+mail+'. Chúng tôi không xóa gì cả.','The account you signed into is khac@example.com, not '+mail+'. Nothing was deleted.','ログインしたアカウントは khac@example.com で、'+mail+' ではありません。何も削除されていません。')}
+    else{$1('#wdOkMail').textContent=mail;show(3)}},1400)})});
+function ackUi(){var on=$1('#wdAck').classList.contains('on');if(on&&TCN.params.offline!=='1')$1('#wdSend').removeAttribute('disabled');else $1('#wdSend').setAttribute('disabled','')}
+document.addEventListener('click',function(e){if(e.target.closest('#p3 label'))setTimeout(ackUi,0)});
+document.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&e.target.id==='wdAck'){e.preventDefault();e.target.click()}});
+$1('#wdSend').addEventListener('click',function(){TCN.open('dWd')});
+$1('#wdYes').addEventListener('click',function(){TCN.close();TCN.goal('web-delete-sent');show(4)});
+$1('#wdCopy').addEventListener('click',function(){try{navigator.clipboard.writeText($1('#wdRef').textContent)}catch(e){}TCN.toast({vi:'Đã sao chép mã',en:'Code copied',ja:'番号をコピーしました'})});
+$1('#wdRestart').addEventListener('click',function(){$1('#wdMail').value='';$1('#wdAck').classList.remove('on');ackUi();mailCheck();show(1)});
+$1('#wdLang').addEventListener('click',function(e){var b=e.target.closest('button');if(b){TCN.request({lang:b.getAttribute('data-l')})}});
+function langUi(){$a('#wdLang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===TCN.params.lang)})}
+window.addEventListener('tcn:params',function(){langUi();stepsUi();mailCheck();ackUi();if(TCN.params.state==='done'&&step<4)show(4)});
+AUREADY(function(){langUi();mailCheck();
+  if(TCN.params.state==='done')show(4);else if(TCN.params.state==='mismatch'){$1('#wdMail').value='quan@example.com';mailCheck();mail='quan@example.com';show(2)}else show(1)});
+
+</script>
+</body>
+</html>

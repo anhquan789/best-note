@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cài đặt không gian</title>
+<meta name="scr-id" content="SCR-SET-WSADMIN">
+<meta name="scr-title" content="Cài đặt không gian (quản trị)">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-12,CS-01,US-0213,US-0202,US-0205,US-0312,US-0809,US-1608">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,readonly,loading,offline">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ac.css">
+<style>
+/* ===== SET-WSADMIN (tiền tố wa-) ===== */
+.wa-top{margin:var(--s4) var(--s4) 0;border-radius:var(--r-xl);padding:var(--s4) var(--s5);display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;background:linear-gradient(150deg,var(--accent-soft),var(--primary-soft))}
+.wa-top .ws-badge{width:48px;height:48px;border-radius:16px;font-size:20px}
+.wa-top .txt{flex:1 1 180px;min-width:0}
+.wa-top h2{font-size:var(--t-h);font-weight:750;overflow-wrap:anywhere}
+.wa-top .row2{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:6px;align-items:center}
+.wa-ro-banner{margin:var(--s3) var(--s4) 0;border-radius:var(--r-lg);background:var(--warn-soft);color:var(--warn);padding:var(--s4);display:none;flex-direction:column;gap:var(--s3)}
+.wa-ro-banner.show{display:flex;animation:ac-rise var(--dur-3) var(--ease) both}
+.wa-ro-banner .r{display:flex;gap:var(--s3);align-items:flex-start;line-height:1.45;font-size:var(--t-sm)}
+.wa-ro-banner b{display:block;font-size:var(--t-body)}
+.wa-legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);padding:0 var(--s5);font-size:var(--t-xs);color:var(--ink-3);align-items:center}
+.wa-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);margin:0 var(--s4) var(--s3);overflow:hidden}
+.wa-card.fresh{animation:ac-rise var(--dur-3) var(--ease) both}
+.wa-head{display:flex;gap:var(--s3);padding:var(--s4) var(--s4) var(--s2);align-items:flex-start}
+.wa-head .lead{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary);flex:none}
+.wa-head .tx{flex:1;min-width:0}
+.wa-head .t1{font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.wa-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.wa-body{padding:var(--s2) var(--s4) var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.wa-cons{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.5}
+.wa-cons svg{margin-top:2px;flex:none;color:var(--ink-3)}
+.wa-cons.warn{background:var(--warn-soft);color:var(--warn)}.wa-cons.warn svg{color:var(--warn)}
+.wa-cons.info{background:var(--info-soft);color:var(--info)}.wa-cons.info svg{color:var(--info)}
+.wa-meta{display:flex;align-items:center;gap:6px;font-size:var(--t-xs);color:var(--ink-3);flex-wrap:wrap}
+.wa-meta svg.ic{width:14px;height:14px}
+.wa-lock{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3);border-radius:var(--r-md);background:var(--warn-soft);color:var(--warn);font-size:var(--t-sm);line-height:1.45}
+.wa-lock .l{display:flex;gap:var(--s2);align-items:flex-start}
+.wa-lock .btn{align-self:flex-start;background:var(--surface);color:var(--warn)}
+.wa-asked{display:flex;gap:var(--s2);align-items:center;color:var(--success);font-weight:650;font-size:var(--t-sm)}
+.wa-fake{position:relative;width:52px;height:32px;border-radius:16px;background:var(--surface-3);flex:none;opacity:.7}
+.wa-fake::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-1)}
+.wa-fake.on{background:var(--ink-3)}.wa-fake.on::after{transform:translateX(20px)}
+.wa-fakehit{display:flex;align-items:center;justify-content:center;min-width:var(--touch);min-height:var(--touch);position:relative}
+.wa-fakehit .ic{position:absolute;right:-2px;bottom:4px;width:16px;height:16px;color:var(--warn);background:var(--surface);border-radius:50%;padding:2px}
+.wa-acts{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
+.wa-link{min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:650;font-size:var(--t-sm);padding:0 var(--s2);border-radius:var(--r-pill)}
+.wa-link:active{background:var(--primary-soft)}
+.wa-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--r-md);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.wa-links li{display:flex;gap:var(--s3);align-items:center;padding:var(--s3);min-height:52px;transition:opacity .5s,background .4s}
+.wa-links li+li{box-shadow:inset 0 1px 0 var(--line)}
+.wa-links .li-t{flex:1;min-width:0}
+.wa-links .li-t b{display:block;overflow-wrap:anywhere;transition:color .4s}
+.wa-links .li-t span{font-size:var(--t-xs);color:var(--ink-3)}
+.wa-links li.off{opacity:.55}
+.wa-links li.off .li-t b{text-decoration:line-through}
+.wa-links li.kill{background:var(--danger-soft);opacity:.55}
+.wa-links li.kill .li-t b{text-decoration:line-through;color:var(--danger)}
+.wa-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.wa-chips .segmented{flex:1 1 100%}
+.wa-chips .segmented button{padding:0 var(--s2);line-height:1.15}
+.wa-body .segmented.ac-scroll{overflow:visible}
+.wa-body .segmented.ac-scroll button{flex:1 1 0;min-width:0;white-space:normal;padding:0 6px;font-size:var(--t-sm);line-height:1.15}
+.wa-reset{min-height:44px;color:var(--primary);font-weight:650;font-size:var(--t-xs);display:inline-flex;align-items:center;gap:4px;padding:0 var(--s2);border-radius:var(--r-pill)}
+/* hộp xem trước tác động */
+.wa-imp{list-style:none;margin:var(--s3) 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.wa-imp li{display:flex;gap:var(--s3);align-items:center;padding:var(--s2) 0;min-height:44px;animation:ac-rise var(--dur-3) var(--ease) both}
+.wa-imp li .ii{width:36px;height:36px;border-radius:12px;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;flex:none}
+.wa-imp li.info .ii{background:var(--info-soft);color:var(--info)}.wa-imp li.warn .ii{background:var(--warn-soft);color:var(--warn)}
+.wa-imp li .it{flex:1;min-width:0}.wa-imp li .it b{display:block;overflow-wrap:anywhere}.wa-imp li .it span{font-size:var(--t-xs);color:var(--ink-3)}
+.wa-people{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s3)}
+.wa-people .opt{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:0 var(--s3);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer}
+.wa-people .opt.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.wa-people .opt .grow b{display:block}
+.wa-foot{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);padding:var(--s2) var(--s4) 0}
+.wa-foot button{min-height:44px;color:var(--primary);font-weight:650;font-size:var(--t-sm);display:inline-flex;align-items:center;gap:6px}
+.wa-skel{margin:var(--s4)}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SET-HOME" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Cài đặt không gian" data-en="Workspace settings" data-ja="ワークスペースの設定">Cài đặt không gian</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — xem được giá trị đã lưu; đổi cài đặt không gian cần mạng" data-en="Offline — saved values are visible; changing workspace settings needs a connection" data-ja="オフライン — 保存済みの値は表示できます。ワークスペース設定の変更にはネット接続が必要です">Ngoại tuyến — xem được giá trị đã lưu; đổi cài đặt không gian cần mạng</span></div>
+  <div class="content" id="scroller"><div class="ac-wrap">
+
+    <div data-state-show="loading">
+      <div class="wa-skel"><div class="skel" style="height:96px;border-radius:var(--r-xl)"></div></div>
+      <div class="wa-skel"><div class="skel" style="height:190px;border-radius:var(--r-lg)"></div></div>
+      <div class="wa-skel"><div class="skel" style="height:170px;border-radius:var(--r-lg)"></div></div>
+      <div class="wa-skel"><div class="skel" style="height:170px;border-radius:var(--r-lg)"></div></div>
+      <p class="tc t-xs muted" data-vi="Đang tải cài đặt của không gian từ máy chủ…" data-en="Loading workspace settings from the server…" data-ja="サーバーからワークスペース設定を読み込み中…">Đang tải cài đặt của không gian từ máy chủ…</p>
+    </div>
+
+    <div data-state-hide="loading">
+      <div class="wa-top" id="top"></div>
+      <div class="wa-ro-banner" id="roBanner" role="status"></div>
+      <div class="ac-h" data-vi="Quy tắc chung của cả không gian" data-en="Rules for the whole workspace" data-ja="ワークスペース全体のルール">Quy tắc chung của cả không gian</div>
+      <div class="wa-legend" id="legend"></div>
+      <div style="height:var(--s3)"></div>
+      <div id="cards"></div>
+      <div class="wa-foot">
+        <button data-go="SCR-WS-SETTINGS"><i data-icon="settings" data-c="sm"></i><span data-vi="Tên, màu, chuyển quyền" data-en="Name, color, transfer ownership" data-ja="名前・色・オーナー移譲">Tên, màu, chuyển quyền</span></button>
+        <button data-go="SCR-WS-ROLES"><i data-icon="shield" data-c="sm"></i><span data-vi="Bảng quyền theo vai trò" data-en="Permissions by role" data-ja="役割ごとの権限表">Bảng quyền theo vai trò</span></button>
+        <button data-go="SCR-WS-MEMBERS"><i data-icon="users" data-c="sm"></i><span data-vi="Thành viên" data-en="Members" data-ja="メンバー">Thành viên</span></button>
+        <button data-go="SCR-SET-LOG"><i data-icon="history" data-c="sm"></i><span data-vi="Nhật ký thay đổi" data-en="Change log" data-ja="変更ログ">Nhật ký thay đổi</span></button>
+        <button data-go="SCR-SET-SCOPES"><i data-icon="info" data-c="sm"></i><span data-vi="“Cả không gian” nghĩa là gì?" data-en="What does “Whole workspace” mean?" data-ja="「ワークスペース全体」とは？">“Cả không gian” nghĩa là gì?</span></button>
+      </div>
+      <details class="ac-sim"><summary><i data-icon="settings" data-c="sm"></i><span data-vi="Mô phỏng (dành cho người thử)" data-en="Simulation (for testers)" data-ja="シミュレーション（テスト用）">Mô phỏng (dành cho người thử)</span></summary>
+        <div class="ac-simrow"><button class="btn outline sm" id="simLinks"><span data-vi="Khôi phục 3 liên kết công khai" data-en="Restore the 3 public links" data-ja="公開リンク3件を元に戻す">Khôi phục 3 liên kết công khai</span></button><button class="btn outline sm" id="simAsk"><span data-vi="Xóa các lời nhờ đã gửi" data-en="Clear sent requests" data-ja="送信済みのお願いを消す">Xóa các lời nhờ đã gửi</span></button></div></details>
+    </div>
+  </div></div>
+</div></div>
+
+<!-- xem trước tác động -->
+<div class="sheet" id="mImp"><div class="grab"></div><div class="sheet-h" id="impT"></div>
+  <div class="sheet-body"><div class="ac-note danger" id="impLead"></div><ul class="wa-imp" id="impList"></ul><p class="ac-mini" style="margin-top:var(--s3);line-height:1.5" id="impNote"></p></div>
+  <div class="sheet-actions"><button class="btn text" id="impCancel"></button><button class="btn danger" id="impOk"></button></div></div>
+<!-- nhờ quản trị viên -->
+<div class="sheet" id="mAsk"><div class="grab"></div><div class="sheet-h" id="askT"></div>
+  <div class="sheet-body"><p class="soft" id="askP"></p><div class="wa-people" id="askPeople"></div>
+    <div class="field" style="margin-top:var(--s4)"><label for="askMsg" data-vi="Lời nhắn (không bắt buộc)" data-en="Message (optional)" data-ja="メッセージ（任意）">Lời nhắn (không bắt buộc)</label><textarea class="textarea" id="askMsg" rows="2" placeholder="Vì sao bạn cần đổi?" data-ph-vi="Vì sao bạn cần đổi?" data-ph-en="Why do you need this changed?" data-ph-ja="変更したい理由は？"></textarea></div></div>
+  <div class="sheet-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn primary" id="askGo"><i data-icon="mail" data-c="sm"></i><span data-vi="Gửi lời nhờ" data-en="Send request" data-ja="お願いを送る">Gửi lời nhờ</span></button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_ac.js"></script>
+<script>
+(function(){
+var t=AC.t,$=AC.$,$$=AC.$$,T=AC.T;
+var state=TCN.params.state;
+var fast=TCN.params.motion==='1';
+var ROLE={owner:T('Chủ sở hữu','Owner','オーナー'),admin:T('Quản trị viên','Admin','管理者'),editor:T('Người chỉnh sửa','Editor','編集者'),commenter:T('Người bình luận','Commenter','コメント可'),viewer:T('Người xem','Viewer','閲覧者')};
+function rn(r){return TCN.t(ROLE[r])}
+/* vai trò hiệu lực: ?state=readonly mô phỏng một người chỉ sửa nội dung */
+function effRole(){var r=TCN.params.role;if(state==='readonly'&&(r==='owner'||r==='admin'))return 'editor';return r}
+function rank(r){return ['viewer','commenter','editor','admin','owner'].indexOf(r)}
+function canAdmin(){return rank(effRole())>=3}
+function canOwner(){return effRole()==='owner'}
+
+/* dữ liệu mẫu */
+var LINKS=[{id:'l1',ti:'Báo cáo quý 3',by:'Linh Trần',d:'12/10'},{id:'l2',ti:'Menu tiệc cuối năm',by:'Hà Lê',d:'20/10'},{id:'l3',ti:'Họp kế hoạch quý 4 (bản chỉ xem)',by:'Quân Phạm',d:'22/10'}];
+var TRASH=[{ti:'Nháp email báo giá',age:2},{ti:'Menu thử nghiệm',age:5},{ti:'Biên bản họp tuần 3',age:9},{ti:'Danh sách khách cũ',age:16},{ti:'Ý tưởng: ghi chú bằng giọng nói (bản 1)',age:24},{ti:'Bản nháp báo giá 2025',age:38},{ti:'Ghi chú thử nghiệm Kuma',age:52}];
+var PEOPLE=[{id:'u1',name:'Quân Phạm',role:'owner',color:'#0F766E',short:'Q'},{id:'u2',name:'Linh Trần',role:'admin',color:'#DB2777',short:'L'}];
+var META0={'ws.publicLinks':{who:'Linh',when:T('10:24 hôm qua','10:24 yesterday','昨日 10:24')},'ws.inviteRole':{who:'Quân',when:T('ngày 09/10','on 09/10','10/09')},'ws.trashDays':{who:'Quân',when:T('ngày 01/10','on 01/10','10/01')}};
+function META(){return AC.ls('wsMeta',{})}
+function metaOf(k){var m=META()[k];if(m)return m;return META0[k]||null}
+function setMeta(k,m){var o=META();if(m)o[k]=m;else delete o[k];AC.lsSet('wsMeta',o)}
+function linksOff(){return AC.ls('wsLinksOff',[])}
+function activeLinks(){var off=linksOff();return LINKS.filter(function(l){return off.indexOf(l.id)<0})}
+function asks(){return AC.ls('wsAsk',{})}
+
+/* mô tả từng cài đặt */
+var DEFS=[
+ {k:'ws.inviteRole',ic:'user_plus',access:'admin',type:'enum',
+  ti:T('Vai trò mặc định của người được mời','Default role for invitees','招待メンバーの既定の役割'),
+  cons:function(v){return {viewer:[t('Người mới chỉ đọc. An toàn nhất — bạn nâng quyền từng người sau.','New people can only read. Safest — raise individuals later.','新しいメンバーは閲覧のみ。最も安全で、後から個別に権限を上げられます。'),''],
+    commenter:[t('Người mới đọc và bình luận, không sửa nội dung.','New people can read and comment, not edit.','新しいメンバーは閲覧とコメントが可能で、編集はできません。'),''],
+    editor:[t('Người mới sửa được nội dung ngay khi vào. Tiện, nhưng ai nhận được liên kết mời cũng sửa được ghi chú.','New people can edit right away. Convenient, but anyone who receives an invite link can edit notes.','新しいメンバーは参加直後から編集できます。便利ですが、招待リンクを受け取った人は誰でもノートを編集できます。'),'warn']}[v]},
+  extra:function(){return t('Lời mời đang mở giữ nguyên vai trò đã chọn lúc tạo. Quản trị viên chỉ cấp tối đa Người chỉnh sửa; vai trò Quản trị viên cấp qua email hoặc ở Thành viên.','Open invites keep the role chosen when they were made. Admins grant up to Editor; the Admin role is given by email or in Members.','開いている招待は作成時の役割のままです。管理者が付与できるのは編集者までで、管理者の役割はメールまたはメンバー画面で付与します。')}},
+ {k:'ws.membersInvite',ic:'users',access:'owner',type:'bool',
+  ti:T('Người chỉnh sửa được mời thêm người','Editors can invite people','編集者がメンバーを招待可能'),
+  tag:T('Đề xuất · chờ G1','Proposal · pending G1','提案 · G1待ち'),
+  cons:function(v){return v?[t('Cả Người chỉnh sửa tạo được liên kết mời và gửi email mời. Hiện có 2 Người chỉnh sửa.','Editors can create invite links and send invite emails too. There are 2 Editors right now.','編集者も招待リンクの作成と招待メールの送信ができます。現在、編集者は2人です。'),'warn']:[t('Chỉ Chủ sở hữu và Quản trị viên mời được người mới — đúng bảng quyền hiện tại.','Only the Owner and Admins can invite — matching the current permission table.','オーナーと管理者だけが新しいメンバーを招待できます（現在の権限表どおり）。'),'']},
+  extra:function(){return t('Mục này mở rộng bảng quyền (PERMISSIONS: Người chỉnh sửa hiện không được mời), nên chỉ Chủ sở hữu đổi được.','This widens the permission table (PERMISSIONS: Editors can’t invite today), so only the Owner can change it.','この設定は権限表を広げるもの（現在、編集者は招待できません）なので、オーナーのみ変更できます。')}},
+ {k:'ws.publicLinks',ic:'link',access:'admin',type:'bool',links:true,
+  ti:T('Cho phép liên kết công khai','Allow public links','公開リンクを許可'),
+  tag:T('Could · ngoài 1.0','Could · beyond 1.0','Could · 1.0対象外'),
+  cons:function(v){return v?[t('Thành viên có quyền chia sẻ tạo được liên kết công khai chỉ xem. Ai có liên kết đều đọc được, không cần tài khoản.','Members who can share can create read-only public links. Anyone with the link can read, no account needed.','共有できるメンバーは閲覧専用の公開リンクを作成できます。リンクを知っていれば、アカウントなしで誰でも読めます。'),'info']:[t('Không ai tạo được liên kết công khai. Các liên kết cũ đã ngừng và không tự bật lại khi bạn bật lại mục này.','Nobody can create public links. Old links are stopped and don’t come back when you turn this on again.','公開リンクは誰も作成できません。以前のリンクは停止しており、この設定をオンに戻しても自動では復活しません。'),'']},
+  extra:function(){return t('Quản trị viên và Chủ sở hữu đều đổi được (PERMISSIONS: link.public). Tính năng này nằm ngoài 1.0 (US-1608).','Admins and the Owner can both change it (PERMISSIONS: link.public). The feature is beyond 1.0 (US-1608).','管理者もオーナーも変更できます（PERMISSIONS: link.public）。この機能は1.0の対象外です（US-1608）。')}},
+ {k:'ws.trashDays',ic:'trash',access:'admin',type:'enum',
+  ti:T('Giữ Thùng rác','Keep Trash','ゴミ箱の保存期間'),
+  cons:function(v){return [t('Ghi chú đã xóa nằm trong Thùng rác '+TCN.t(AC.enumLabels['ws.trashDays'][v])+' rồi bị xóa hẳn, không khôi phục được.','Deleted notes stay in Trash for '+TCN.t(AC.enumLabels['ws.trashDays'][v])+', then are erased for good.','削除したノートは'+TCN.t(AC.enumLabels['ws.trashDays'][v])+'ゴミ箱に残り、その後完全に削除されて元に戻せません。'),'']},
+  extra:function(){return t('Rút ngắn thời hạn sẽ xóa hẳn ngay những ghi chú đã quá hạn mới — xem trước ở bước xác nhận.','Shortening it erases notes older than the new limit right away — you’ll preview them before confirming.','期間を短くすると、新しい期間を過ぎたノートはすぐに完全削除されます。確認の前にプレビューできます。')}},
+ {k:'ws.dailyShared',ic:'calendar_check',access:'admin',type:'bool',
+  ti:T('Ghi chú hằng ngày dùng chung','Shared daily notes','デイリーノートを共有'),
+  tag:T('Chờ G1 (D-62)','Pending G1 (D-62)','G1待ち (D-62)'),
+  cons:function(v){return v?[t('Mỗi ngày có một ghi chú chung cả không gian; ai có quyền sửa đều viết vào được.','Each day has one note for the whole workspace; anyone who can edit can write in it.','毎日、ワークスペース全員で使うノートが1つ作られ、編集権限のある人は誰でも書き込めます。'),'']:[t('Mỗi người có ghi chú hằng ngày riêng, người khác không thấy.','Everyone has their own daily note that others can’t see.','各自が自分専用のデイリーノートを持ち、他の人には見えません。'),'']},
+  extra:function(){return t('Quy tắc của không gian thắng cài đặt cá nhân: nếu bạn muốn ghi chú ngày riêng nhưng không gian đang dùng chung, bạn sẽ thấy ghi chú chung.','The workspace rule beats personal settings: if you prefer private daily notes but the workspace shares them, you’ll see the shared note.','ワークスペースのルールが個人設定より優先されます。個人用を希望しても、共有設定の場合は共有ノートが表示されます。')}}
+];
+function def(k){return DEFS.filter(function(d){return d.k===k})[0]}
+
+/* ----- hiển thị ----- */
+function metaText(k){
+  var m=metaOf(k);
+  if(!m)return t('Mặc định — chưa ai đổi','Default — nobody has changed it','既定値 — まだ誰も変更していません');
+  if(m.who==='me')return t('Bạn vừa đổi','You just changed this','あなたがたった今変更しました');
+  var w=m.when?TCN.t(m.when):'';
+  var vi=m.when&&/^ngày/.test(m.when.vi)?m.who+' đổi '+w:m.who+' đổi lúc '+w;
+  var en=m.who+' changed this '+w;
+  return t(vi,en,m.who+'が'+w+'に変更');
+}
+function permChip(a){return a==='owner'?'<span class="role-badge owner">'+AC.esc(t('Chỉ Chủ sở hữu','Owner only','オーナーのみ'))+'</span>':'<span class="role-badge admin">'+AC.esc(t('Quản trị viên trở lên','Admin and above','管理者以上'))+'</span>'}
+function ctrlHtml(d,v,ok,reason){
+  if(d.type==='bool'){
+    if(ok)return '<span class="switch-hit"><span class="switch'+(v?' on':'')+'" role="switch" tabindex="0" aria-checked="'+(v?'true':'false')+'" data-ws="'+d.k+'" aria-label="'+AC.esc(TCN.t(d.ti))+'"></span></span>';
+    return '<span class="wa-fakehit" data-lock="'+d.k+'" role="switch" aria-checked="'+(v?'true':'false')+'" aria-disabled="true" tabindex="0" aria-label="'+AC.esc(TCN.t(d.ti)+', '+(v?t('bật','on','オン'):t('tắt','off','オフ'))+', '+t('chỉ đọc','read only','読み取り専用'))+'"><span class="wa-fake'+(v?' on':'')+'"></span>'+TCN.icon('lock','sm')+'</span>';
+  }
+  return '';
+}
+function enumHtml(d,v,ok){
+  var opts=TCNPrefs.defs[d.k].options;
+  var h='<div class="segmented ac-scroll'+(ok?'':' wa-seg-ro')+'" role="group" aria-label="'+AC.esc(TCN.t(d.ti))+'" '+(ok?'data-ws-enum="'+d.k+'"':'data-lock="'+d.k+'"')+'>';
+  opts.forEach(function(o){h+='<button class="'+(o===v?'on':'')+'" data-v="'+o+'" aria-pressed="'+(o===v?'true':'false')+'">'+AC.esc(TCN.t(AC.enumLabels[d.k][o]))+'</button>'});
+  return h+'</div>';
+}
+function reasonFor(d){
+  if(!canAdmin())return t('Chỉ Quản trị viên và Chủ sở hữu đổi được mục này. Vai trò của bạn: '+rn(effRole())+'.','Only Admins and the Owner can change this. Your role: '+rn(effRole())+'.','この設定を変更できるのは管理者とオーナーのみです。あなたの役割：'+rn(effRole())+'。');
+  return t('Chỉ Chủ sở hữu đổi được mục này, vì nó mở rộng quyền của Người chỉnh sửa. Bạn là '+rn(effRole())+': bạn xem được và nhờ Chủ sở hữu.','Only the Owner can change this, because it widens what Editors can do. You’re an '+rn(effRole())+': you can view it and ask the Owner.','この設定を変更できるのはオーナーのみです（編集者の権限を広げるため）。あなたは'+rn(effRole())+'なので、閲覧とオーナーへのお願いができます。');
+}
+var firstRender=true;
+function renderCards(){
+  var h='';
+  DEFS.forEach(function(d){
+    var v=TCNPrefs.get(d.k);
+    var ok=d.access==='owner'?canOwner():canAdmin();
+    var cons=d.cons(v);
+    var chg=!TCNPrefs.isDefault(d.k);
+    h+='<div class="wa-card'+(firstRender?' fresh':'')+'" data-card="'+d.k+'"><div class="wa-head'+(ok&&d.type==='bool'?' ac-swrow':'')+(ok?'':' wa-lockrow')+'" '+(ok?'':'data-lock="'+d.k+'"')+'><span class="lead">'+TCN.icon(d.ic)+'</span><div class="tx"><div class="t1">'+AC.esc(TCN.t(d.ti))+(chg?' <i class="ac-dot" style="display:inline-block;vertical-align:middle" title="'+AC.esc(t('Đã khác mặc định','Differs from default','既定値と異なります'))+'"></i>':'')+'</div><div class="wa-tags"><span data-badge="'+d.k+'" data-badge-label="Cả không gian" data-badge-label-en="Whole workspace" data-badge-label-ja="ワークスペース全体"></span>'+permChip(d.access)+(d.tag?'<span class="badge warn">'+AC.esc(TCN.t(d.tag))+'</span>':'')+'</div></div>'+(d.type==='bool'?'<span class="trail" style="align-self:center">'+ctrlHtml(d,v,ok)+'</span>':'')+'</div>';
+    h+='<div class="wa-body">'+(d.type==='enum'?enumHtml(d,v,ok):'')+'<div class="wa-cons '+cons[1]+'">'+TCN.icon(cons[1]==='warn'?'alert':'info','sm')+'<span>'+AC.esc(cons[0])+'</span></div>';
+    if(d.links){
+      var off=linksOff(),act=activeLinks();
+      h+='<ul class="wa-links" aria-label="'+AC.esc(t('Liên kết công khai','Public links','公開リンク'))+'">'+LINKS.map(function(l){var o=off.indexOf(l.id)>=0;return '<li class="'+(o?'off':'')+'" data-link="'+l.id+'"><span class="lead" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-2);flex:none">'+TCN.icon('link','sm')+'</span><span class="li-t"><b>'+AC.esc(l.ti)+'</b><span>'+AC.esc(t(l.by+' · '+l.d,l.by+' · '+l.d,l.by+' · '+l.d))+'</span></span>'+(o?'<span class="badge danger">'+AC.esc(t('Đã vô hiệu hóa','Disabled','無効化済み'))+'</span>':'<span class="badge success">'+AC.esc(t('Đang dùng','Active','有効'))+'</span>')+'</li>'}).join('')+'</ul>';
+      h+='<div class="wa-meta">'+TCN.icon('info','sm')+'<span>'+AC.esc(act.length?t(act.length+' liên kết đang dùng','' +act.length+' active link'+(act.length>1?'s':''),act.length+'件が有効'):t('Không có liên kết nào đang dùng','No active links','有効なリンクはありません'))+'</span></div>';
+    }
+    h+='<div class="wa-meta">'+TCN.icon('history','sm')+'<span>'+AC.esc(metaText(d.k))+'</span></div>';
+    h+='<div class="wa-acts">';
+    h+='<button class="wa-link" data-preview="'+d.k+'">'+TCN.icon('eye','sm')+AC.esc(t('Xem tác động','See the impact','影響を見る'))+'</button>';
+    if(d.k==='ws.publicLinks')h+='<button class="wa-link" data-go="SCR-LINK-PUBLIC">'+TCN.icon('globe','sm')+AC.esc(t('Xem trang công khai','See a public page','公開ページを見る'))+'</button>';
+    if(d.k==='ws.trashDays')h+='<button class="wa-link" data-go="SCR-NOTE-TRASH">'+TCN.icon('trash','sm')+AC.esc(t('Mở Thùng rác','Open Trash','ゴミ箱を開く'))+'</button>';
+    if(ok&&chg)h+='<button class="wa-reset" data-wreset="'+d.k+'">'+TCN.icon('undo','sm')+AC.esc(t('Đặt lại','Reset','リセット'))+'</button>';
+    h+='</div>';
+    h+='<div class="wa-meta" style="line-height:1.45">'+TCN.icon('shield','sm')+'<span>'+AC.esc(d.extra())+'</span></div>';
+    if(!ok){
+      var a=asks()[d.k];
+      h+='<div class="wa-lock"><div class="l">'+TCN.icon('lock','sm')+'<span>'+AC.esc(reasonFor(d))+'</span></div>'+(a?'<div class="wa-asked">'+TCN.icon('check','sm')+'<span>'+AC.esc(t('Đã nhờ '+a.who+' lúc '+a.t,'Asked '+a.who+' at '+a.t,a.who+'さんに'+a.t+'にお願い済み'))+'</span></div>':'<button class="btn sm" data-ask="'+d.k+'">'+TCN.icon('mail','sm')+AC.esc(d.access==='owner'?t('Nhờ Chủ sở hữu','Ask the Owner','オーナーにお願い'):t('Nhờ Quản trị viên','Ask an Admin','管理者にお願い'))+'</button>')+'</div>';
+    }
+    h+='</div></div>';
+  });
+  TCN.render('#cards',h);
+  AC.syncPrefs($('#cards'));
+  firstRender=false;
+}
+function renderTop(){
+  var ws=TCN.data.workspaces[0];
+  var r=effRole();
+  TCN.render('#top','<span class="ws-badge" style="background:'+ws.color+'">'+ws.short+'</span><div class="txt"><h2>'+AC.esc(ws.name)+'</h2><div class="row2">'+AC.scope('workspace',T('Cả không gian','Whole workspace','ワークスペース全体'))+'<span class="badge"><i></i>'+AC.esc(t(ws.members+' thành viên',ws.members+' members',ws.members+'人のメンバー'))+'</span><span class="role-badge '+(r==='owner'?'owner':r==='admin'?'admin':r==='editor'?'editor':'')+'">'+AC.esc(rn(r))+'</span></div></div>');
+  var rb=$('#roBanner');
+  var ro=!canAdmin();
+  rb.classList.toggle('show',ro);
+  if(ro){
+    var a=asks()['*'];
+    rb.innerHTML='<div class="r">'+TCN.icon('lock')+'<div><b>'+AC.esc(t('Bạn đang xem ở chế độ chỉ đọc','You’re viewing in read-only mode','読み取り専用で表示中'))+'</b><span>'+AC.esc(t('Quy tắc của cả không gian do Quản trị viên và Chủ sở hữu đặt. Vai trò của bạn là '+rn(r)+', nên bạn chỉ xem được giá trị và ai đã đổi.','The workspace-wide rules are set by Admins and the Owner. You’re an '+rn(r)+', so you can see the values and who changed them.','ワークスペース全体のルールは管理者とオーナーが設定します。あなたの役割は'+rn(r)+'のため、値と変更者のみ確認できます。'))+'</span></div></div>'+(a?'<div class="wa-asked">'+TCN.icon('check','sm')+'<span>'+AC.esc(t('Đã nhờ '+a.who+' lúc '+a.t,'Asked '+a.who+' at '+a.t,a.who+'さんに'+a.t+'にお願い済み'))+'</span></div>':'<button class="btn" style="background:var(--surface);color:var(--warn);align-self:flex-start" data-ask="*">'+TCN.icon('mail','sm')+AC.esc(t('Nhờ Quản trị viên','Ask an Admin','管理者にお願い'))+'</button>');
+  }
+  $('#legend').innerHTML=permChip('admin')+'<span>'+AC.esc(t('đổi được','can change','変更可'))+'</span>'+permChip('owner')+'<span>'+AC.esc(t('đổi được','can change','変更可'))+'</span>';
+  TCN.icons($('#roBanner'));
+}
+function renderAll(){renderTop();renderCards()}
+
+/* ----- xem trước tác động ----- */
+function ageFilter(){return TRASH.filter(function(x){return x.age<=TCNPrefs.get('ws.trashDays')})}
+function impact(k,v){
+  var cur=TCNPrefs.get(k);
+  if(k==='ws.publicLinks'&&v===false){
+    var act=activeLinks();if(!act.length)return null;
+    return {title:t('Tắt liên kết công khai?','Turn off public links?','公開リンクをオフにしますか？'),lead:t('Sẽ vô hiệu hóa '+act.length+' liên kết đang dùng','Will disable '+act.length+' active link'+(act.length>1?'s':''),'有効な'+act.length+'件のリンクを無効化します'),cls:'danger',
+      items:act.map(function(l){return {ic:'link',b:l.ti,s:t('Tạo bởi '+l.by+' · '+l.d,'Created by '+l.by+' · '+l.d,l.by+'が作成 · '+l.d),cls:'danger'}}),
+      note:t('Hiệu lực ngay cho cả không gian. Ai đang mở trang công khai sẽ thấy “Liên kết không còn dùng”. Bật lại mục này không khôi phục các liên kết cũ — phải tạo lại từ Chia sẻ.','Takes effect for everyone at once. Anyone viewing a public page will see “This link is no longer active”. Turning it back on doesn’t restore old links — recreate them from Share.','ワークスペース全体にすぐ反映されます。公開ページを開いている人には「このリンクは無効です」と表示されます。再度オンにしても以前のリンクは復活しないため、共有から作り直してください。'),
+      ok:t('Tắt và vô hiệu hóa '+act.length+' liên kết','Turn off and disable '+act.length+' link'+(act.length>1?'s':''),'オフにして'+act.length+'件を無効化')};
+  }
+  if(k==='ws.publicLinks'&&v===true){
+    return {title:t('Bật liên kết công khai?','Turn on public links?','公開リンクをオンにしますか？'),lead:t('Từ giờ thành viên có thể tạo liên kết ai cũng đọc được','From now on members can create links anyone can read','今後、メンバーは誰でも読めるリンクを作成できます'),cls:'info',
+      items:[{ic:'globe',b:t('Chỉ xem, không cần tài khoản','Read-only, no account needed','閲覧のみ・アカウント不要'),s:t('Người có liên kết không sửa được, không thấy tên không gian khác','People with the link can’t edit','リンクを持つ人は編集できません'),cls:'info'},{ic:'link',b:t('Không có liên kết nào bật sẵn','No links are switched on','オンになっているリンクはありません'),s:t('Mỗi liên kết do người chia sẻ tạo thủ công','Each link is created by hand by the sharer','各リンクは共有する人が手動で作成します'),cls:'info'}],
+      note:t('Bạn có thể tắt lại bất cứ lúc nào; khi đó mọi liên kết đang dùng sẽ ngừng.','You can turn it off any time; every active link then stops.','いつでもオフにできます。その時点で有効なリンクはすべて停止します。'),ok:t('Bật liên kết công khai','Turn on public links','公開リンクをオンにする')};
+  }
+  if(k==='ws.trashDays'&&v<cur){
+    var gone=ageFilter().filter(function(x){return x.age>v});if(!gone.length)return null;
+    return {title:t('Rút ngắn Thùng rác còn '+TCN.t(AC.enumLabels['ws.trashDays'][v])+'?','Shorten Trash to '+TCN.t(AC.enumLabels['ws.trashDays'][v])+'?','ゴミ箱の保存期間を'+TCN.t(AC.enumLabels['ws.trashDays'][v])+'に短縮しますか？'),lead:t(gone.length+' ghi chú trong Thùng rác sẽ bị xóa hẳn ngay',gone.length+' note'+(gone.length>1?'s':'')+' in Trash will be erased for good right now',gone.length+'件のノートがすぐに完全削除されます'),cls:'danger',
+      items:gone.map(function(x){return {ic:'note',b:x.ti,s:t('Đã xóa cách đây '+x.age+' ngày','Deleted '+x.age+' days ago',x.age+'日前に削除'),cls:'danger'}}),
+      note:t('Không thể khôi phục sau bước này. Quản trị viên và Chủ sở hữu có thể khôi phục ghi chú còn trong Thùng rác trước khi xác nhận.','This can’t be undone. Admins and the Owner can restore notes still in Trash before you confirm.','この操作は元に戻せません。確認前なら、管理者とオーナーはゴミ箱内のノートを復元できます。'),
+      ok:t('Rút ngắn và xóa '+gone.length+' ghi chú','Shorten and erase '+gone.length+' note'+(gone.length>1?'s':''),'短縮して'+gone.length+'件を削除')};
+  }
+  if(k==='ws.membersInvite'&&v===true){
+    var eds=TCN.data.users.filter(function(u){return u.role==='editor'});
+    return {title:t('Cho Người chỉnh sửa mời thêm người?','Let Editors invite people?','編集者によるメンバー招待を許可しますか？'),lead:t(eds.length+' Người chỉnh sửa sẽ mời được người mới',eds.length+' Editors will be able to invite new people',eds.length+'人の編集者が新しいメンバーを招待できるようになります'),cls:'warn',
+      items:eds.map(function(u){return {ic:'user_plus',b:u.name,s:t('Người chỉnh sửa · sẽ tạo được liên kết và email mời','Editor · will be able to create invite links and emails','編集者 · 招待リンクとメールを作成可能'),cls:'warn'}}),
+      note:t('Đề xuất mới, chờ duyệt ở G1: thay đổi bảng quyền invite.* trong PERMISSIONS. Dự kiến họ chỉ mời được vai trò từ Người chỉnh sửa trở xuống.','A new proposal pending G1: it changes the invite.* rows in PERMISSIONS. They’d be able to invite only up to the Editor role.','G1承認待ちの新しい提案です。PERMISSIONSのinvite.*の権限を変更します。招待できるのは編集者以下の役割までを想定しています。'),
+      ok:t('Cho phép','Allow it','許可する')};
+  }
+  if(k==='ws.dailyShared'&&v===false){
+    return {title:t('Tắt ghi chú hằng ngày dùng chung?','Turn off shared daily notes?','共有デイリーノートをオフにしますか？'),lead:t('Ghi chú hằng ngày sẽ thành của riêng từng người','Daily notes become private to each person','デイリーノートは各自のものになります'),cls:'warn',
+      items:[{ic:'user',b:'Linh Trần',s:t('9 ghi chú hằng ngày → chỉ Linh thấy','9 daily notes → only Linh sees them','9件のデイリーノート → Linhのみ閲覧'),cls:'warn'},{ic:'user',b:'Quân Phạm',s:t('8 ghi chú hằng ngày → chỉ Quân thấy','8 daily notes → only Quân sees them','8件のデイリーノート → Quânのみ閲覧'),cls:'warn'},{ic:'user',b:'Hà Lê',s:t('6 ghi chú hằng ngày → chỉ Hà thấy','6 daily notes → only Hà sees them','6件のデイリーノート → Hàのみ閲覧'),cls:'warn'}],
+      note:t('Giả định thiết kế (chờ G1, D-62): ghi chú đã viết không bị xóa, nhưng người khác không còn thấy chúng. Bật lại sẽ đưa chúng về chung.','Design assumption (pending G1, D-62): notes already written aren’t deleted, but others can no longer see them. Turning it back on shares them again.','設計上の仮定（G1待ち・D-62）：既に書かれたノートは削除されませんが、他の人には見えなくなります。再度オンにすると共有に戻ります。'),ok:t('Tắt dùng chung','Stop sharing','共有をやめる')};
+  }
+  if(k==='ws.inviteRole'&&v==='editor'){
+    return {title:t('Mời mới sẽ có quyền sửa?','New invitees will be able to edit?','新規招待メンバーに編集権限を与えますか？'),lead:t('Người vào bằng lời mời mới sửa được nội dung ngay','New invitees can edit content right away','新しい招待で参加した人はすぐに編集できます'),cls:'warn',
+      items:[{ic:'edit',b:t('Người chỉnh sửa','Editor','編集者'),s:t('Sửa và xóa nội dung của mọi người; không quản lý thành viên','Edit and delete anyone’s content; can’t manage members','全員のコンテンツを編集・削除可能。メンバー管理は不可'),cls:'warn'},{ic:'link',b:t('2 liên kết mời đang mở','2 open invite links','開いている招待リンク2件'),s:t('Giữ vai trò đã chọn lúc tạo, không đổi','Keep the role chosen when created','作成時の役割のまま変わりません'),cls:'info'}],
+      note:t('Chỉ áp dụng cho lời mời tạo từ bây giờ. Bạn vẫn đổi vai trò từng người ở Thành viên.','Only applies to invites created from now on. You can still change anyone’s role in Members.','今後作成する招待のみに適用されます。各メンバーの役割はメンバー画面でいつでも変更できます。'),ok:t('Đặt là Người chỉnh sửa','Set to Editor','編集者にする')};
+  }
+  return null;
+}
+var pend=null;
+function openImpact(k,v,imp,previewOnly){
+  pend={k:k,v:v,done:false};
+  $('#impT').textContent=imp.title;
+  var lead=$('#impLead');lead.className='ac-note '+imp.cls;lead.innerHTML=TCN.icon(imp.cls==='info'?'info':'alert','sm')+'<span><b>'+AC.esc(imp.lead)+'</b></span>';
+  $('#impList').innerHTML=imp.items.map(function(i,n){return '<li class="'+(i.cls||'')+'" style="animation-delay:'+(n*60)+'ms"><span class="ii">'+TCN.icon(i.ic,'sm')+'</span><span class="it"><b>'+AC.esc(i.b)+'</b><span>'+AC.esc(i.s)+'</span></span></li>'}).join('');
+  $('#impNote').textContent=imp.note;
+  $('#impCancel').textContent=previewOnly?t('Đóng','Close','閉じる'):t('Hủy','Cancel','キャンセル');
+  var ok=$('#impOk');ok.textContent=imp.ok;ok.className='btn '+(imp.cls==='danger'?'danger':'primary');ok.classList.toggle('hide',!!previewOnly);
+  if(previewOnly)pend.done=true;
+  TCN.open('mImp');
+}
+new MutationObserver(function(){if(!$('#mImp').classList.contains('show')&&pend&&!pend.done){pend=null;renderCards()}}).observe($('#mImp'),{attributes:true,attributeFilter:['class']});
+$('#impCancel').addEventListener('click',function(){if(pend&&!pend.done){pend=null;renderCards()}TCN.close()});
+$('#impOk').addEventListener('click',function(){var p=pend;if(!p)return;p.done=true;TCN.close();if(AC.offline()){AC.needNet();pend=null;renderCards();return}apply(p.k,p.v)});
+
+/* ----- áp dụng + hoàn tác ----- */
+var hold=false;
+function apply(k,v){
+  var prev=TCNPrefs.get(k),pm=META()[k],prevOff=linksOff().slice();
+  hold=true;
+  if(!TCNPrefs.set(k,v)){hold=false;renderCards();return}
+  setMeta(k,{who:'me'});
+  var killing=false;
+  if(k==='ws.publicLinks'&&v===false){
+    killing=true;
+    activeLinks().forEach(function(l){var li=$('[data-link="'+l.id+'"]');if(li)li.classList.add('kill')});
+    AC.lsSet('wsLinksOff',LINKS.map(function(l){return l.id}));
+  }
+  var delay=killing&&!fast?750:0;
+  setTimeout(function(){hold=false;renderCards()},delay);
+  var d=def(k);
+  TCN.toast({vi:'Đã đổi: '+TCN.t(d.ti)+' → '+AC.valText(k,v),en:'Changed: '+TCN.t(d.ti)+' → '+AC.valText(k,v),ja:'変更：'+TCN.t(d.ti)+' → '+AC.valText(k,v)},{ms:5200,act:T('Hoàn tác','Undo','元に戻す'),fn:function(){
+    hold=true;TCNPrefs.set(k,prev);hold=false;
+    if(pm)setMeta(k,pm);else setMeta(k,null);
+    AC.lsSet('wsLinksOff',prevOff);renderCards();
+  }});
+}
+function request(k,v){
+  var d=def(k);
+  if(AC.offline()){AC.needNet();renderCards();return}
+  var imp=impact(k,v);
+  if(imp)openImpact(k,v,imp,false);else apply(k,v);
+}
+
+/* ----- sự kiện ----- */
+document.addEventListener('tcn:change',function(e){
+  var sw=e.target.closest&&e.target.closest('[data-ws]');
+  if(sw){request(sw.getAttribute('data-ws'),sw.classList.contains('on'));return}
+  var g=e.target.closest&&e.target.closest('[data-ws-enum]');
+  if(g){var k=g.getAttribute('data-ws-enum');var b=e.target.closest('button');var raw=b.getAttribute('data-v');var opts=TCNPrefs.defs[k].options;var val=raw;opts.forEach(function(o){if(String(o)===raw)val=o});request(k,val)}
+});
+document.addEventListener('click',function(e){
+  var lk=e.target.closest('[data-lock]');
+  if(lk){var d=def(lk.getAttribute('data-lock'));TCN.toast({vi:reasonFor(d),en:reasonFor(d),ja:reasonFor(d)},{ms:4200});return}
+  var pv=e.target.closest('[data-preview]');
+  if(pv){var k=pv.getAttribute('data-preview');var cur=TCNPrefs.get(k);var tryV={'ws.publicLinks':!cur,'ws.membersInvite':!cur,'ws.dailyShared':!cur,'ws.trashDays':cur>7?7:30,'ws.inviteRole':'editor'}[k];
+    var imp=impact(k,tryV);
+    if(!imp){TCN.toast({vi:'Không có tác động đáng kể với giá trị này',en:'No significant impact with this value',ja:'この値では大きな影響はありません'});return}
+    openImpact(k,tryV,imp,true);return}
+  var rs=e.target.closest('[data-wreset]');
+  if(rs){var kk=rs.getAttribute('data-wreset');request(kk,TCNPrefs.defs[kk].def);return}
+  var ak=e.target.closest('[data-ask]');
+  if(ak){openAsk(ak.getAttribute('data-ask'));return}
+});
+
+/* ----- nhờ quản trị viên ----- */
+var askKey=null,askWho='u2';
+function openAsk(k){
+  askKey=k;var d=k==='*'?null:def(k);
+  var ownerOnly=d&&d.access==='owner';
+  var list=ownerOnly?PEOPLE.filter(function(p){return p.role==='owner'}):PEOPLE;
+  askWho=list[list.length-1].id;if(!ownerOnly)askWho='u2';
+  $('#askT').textContent=ownerOnly?t('Nhờ Chủ sở hữu','Ask the Owner','オーナーにお願い'):t('Nhờ Quản trị viên','Ask an Admin','管理者にお願い');
+  $('#askP').textContent=d?t('Chọn người sẽ nhận lời nhờ đổi “'+TCN.t(d.ti)+'”. Họ nhận thông báo và quyết định.','Pick who gets your request to change “'+TCN.t(d.ti)+'”. They’re notified and decide.','「'+TCN.t(d.ti)+'」の変更をお願いする相手を選んでください。相手に通知され、判断します。'):t('Chọn người nhận lời nhờ. Họ nhận thông báo; bạn nói rõ cài đặt nào cần đổi trong lời nhắn.','Pick who receives your request. They’re notified; say in the message which setting to change.','お願いする相手を選んでください。相手に通知されます。変更したい設定はメッセージに書いてください。');
+  $('#askPeople').innerHTML=list.map(function(p){return '<div class="opt'+(p.id===askWho?' on':'')+'" role="radio" tabindex="0" aria-checked="'+(p.id===askWho?'true':'false')+'" data-group="askp" data-who="'+p.id+'"><span class="avatar sm" style="background:'+p.color+'">'+p.short+'</span><span class="grow"><b>'+AC.esc(p.name)+'</b><span class="t-xs muted">'+AC.esc(rn(p.role))+'</span></span><span class="radio'+(p.id===askWho?' on':'')+'"></span></div>'}).join('');
+  $('#askMsg').value='';
+  TCN.open('mAsk');
+}
+document.addEventListener('click',function(e){var o=e.target.closest('#askPeople .opt');if(o)askWho=o.getAttribute('data-who')});
+$('#askGo').addEventListener('click',function(){
+  TCN.close();if(AC.offline()){AC.needNet();return}
+  var p=PEOPLE.filter(function(x){return x.id===askWho})[0];
+  var a=asks();var now=t('14:33','2:33 PM','14:33');a[askKey]={who:p.name,t:now};AC.lsSet('wsAsk',a);
+  renderAll();
+  TCN.toast({vi:'Đã gửi lời nhờ tới '+p.name,en:'Request sent to '+p.name,ja:p.name+'さんにお願いを送りました'},{ms:3600});
+});
+$('#simLinks').addEventListener('click',function(){AC.lsSet('wsLinksOff',[]);renderCards();TCN.toast({vi:'Đã khôi phục 3 liên kết',en:'Restored the 3 links',ja:'3件のリンクを元に戻しました'})});
+$('#simAsk').addEventListener('click',function(){AC.lsSet('wsAsk',{});renderAll()});
+
+TCNPrefs.on(function(k){if(/^ws\./.test(k)&&!hold&&!pend)renderCards()});
+window.addEventListener('tcn:params',function(){renderAll()});
+renderAll();
+})();
+</script>
+</body>
+</html>

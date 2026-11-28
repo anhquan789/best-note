@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sân khấu họp — TCN prototype</title>
+<style>
+:root{--bg:#0f1316;--p:#171c20;--p2:#1f262b;--line:#2b343b;--ink:#e8edf0;--ink2:#9aa7b0;--pri:#3fc1b3;--warn:#fbbf24;--bad:#ff6b6b}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:13.5px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:var(--pri);text-decoration:none}
+.top{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--p);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:850}.brand span{color:var(--pri)}
+.btn{padding:7px 12px;border-radius:9px;background:var(--p2);border:1px solid var(--line);font-weight:650;font-size:12.5px}.btn:hover{border-color:var(--pri)}.btn.on{background:#173a36;border-color:var(--pri);color:var(--pri)}.btn.pri{background:var(--pri);color:#06201d;border-color:var(--pri)}
+.seg{display:flex;background:var(--p2);border-radius:9px;padding:2px;gap:2px}.seg button{padding:5px 9px;border-radius:7px;font-weight:650;font-size:12px;color:var(--ink2)}.seg button.on{background:var(--bg);color:var(--pri);box-shadow:0 0 0 1px var(--pri) inset}
+.sp{flex:1}
+.hint{padding:7px 14px;background:#1b2530;color:var(--ink2);border-bottom:1px solid var(--line);font-size:12.5px}.hint b{color:var(--ink)}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:26px;padding:14px 18px;overflow:auto;background:radial-gradient(circle at 50% 0,#1b2228 0,var(--bg) 65%)}
+.fr{display:flex;flex-direction:column;align-items:stretch;flex:none}
+.fh{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;justify-content:center}
+.fh .av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;flex:none}
+.fh select{background:var(--p2);border:1px solid var(--line);border-radius:7px;padding:3px 5px;font-size:11.5px;max-width:132px}
+.fh .bot{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--ink2)}
+.fh .nm{font-weight:700}.fh .ro{font-size:11px;padding:1px 6px;border-radius:99px;background:var(--p2);color:var(--ink2)}
+.box{transform-origin:top left;position:relative}
+.bezel{background:#0a0c0e;box-shadow:0 0 0 2px #2c3338,0 24px 60px rgba(0,0,0,.55);position:relative}
+.scr{position:relative;overflow:hidden;background:#fff}.scr iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.sbar{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 4px;pointer-events:none;font:600 14px -apple-system,system-ui,sans-serif;z-index:5}.sbar.light{color:#fff}.sbar.dark{color:#111}
+.island{position:absolute;left:50%;top:11px;width:112px;height:32px;border-radius:20px;background:#000;transform:translateX(-50%);z-index:6;pointer-events:none}
+.hind{position:absolute;left:50%;bottom:7px;width:134px;height:5px;border-radius:3px;background:#111;transform:translateX(-50%);z-index:6;pointer-events:none;opacity:.85}.hind.light{background:#fff}
+.log{height:112px;border-top:1px solid var(--line);background:var(--p);overflow:auto;padding:6px 14px;font:11.5px ui-monospace,Menlo,monospace;color:var(--ink2);display:flex;flex-direction:column-reverse}
+.log div{padding:1px 0}.log b{color:var(--ink)}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:#173a36;color:var(--pri);font-weight:700}
+@media (max-width:900px){.stage{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">TCN <span>Sân khấu họp</span></div>
+  <a class="btn" href="index.html">← Kho màn hình</a><a class="btn" href="lab.html?screen=SCR-LIVE-BOARD">Phòng thử</a>
+  <span class="badge" id="onl">0 trong phòng</span>
+  <span class="sp"></span>
+  <button class="btn pri" id="bSim">▶ Đồng đội ảo: tắt</button>
+  <button class="btn" id="bReset">⟲ Đặt lại cuộc họp</button>
+  <button class="btn" id="bAdd">＋ Thêm người</button>
+  <div class="seg" id="sPre"><button data-p="a" class="on">3 người</button><button data-p="b">+ Điều phối</button><button data-p="c">Máy nhỏ nhất</button><button data-p="d">Người xem mạng yếu</button></div>
+  <div class="seg" id="sLang"><button data-v="vi" class="on">vi</button><button data-v="en">en</button><button data-v="ja">日本語</button></div>
+  <div class="seg" id="sTheme"><button data-v="light" class="on">Sáng</button><button data-v="dark">Tối</button></div>
+  <div class="seg" id="sScale"><button data-v="100" class="on">100%</button><button data-v="150">150%</button><button data-v="200">200%</button></div>
+</div>
+<div class="hint"><b>Cách xem:</b> mỗi khung là một người, một thiết bị, cùng <b>một cuộc họp thật</b> (đồng bộ qua trình duyệt). Bật <b>Đồng đội ảo</b> để Linh vẽ, Hà và 田中 gõ, 佐藤 giơ tay theo kịch bản 25 giây. Bỏ chọn “Bot” ở một khung để <b>tự mình làm người đó</b> (vẽ bằng chuột/bút/ngón tay, gõ, theo dõi). Mở trang này ở 2 tab cũng đồng bộ.</div>
+<div class="stage" id="stage"></div>
+<div class="log" id="log"></div>
+<script src="assets/js/manifest.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/live.js"></script>
+<script>
+(function(){
+var M=window.TCN_MANIFEST||{},D=window.TCN_DATA;
+var DEV={
+ 'ipad-l':{n:'iPad Pro 11″ ngang',id:'ipad-pro-11',w:1194,h:834,st:24,sb:20,bz:14,br:30,o:'l'},
+ 'ipad-p':{n:'iPad Pro 11″ dọc',id:'ipad-pro-11',w:834,h:1194,st:24,sb:20,bz:14,br:30},
+ 'ipad-m':{n:'iPad mini dọc',id:'ipad-mini',w:744,h:1133,st:24,sb:20,bz:14,br:30},
+ 'ip15':{n:'iPhone 15',id:'iphone-15',w:393,h:852,st:54,sb:34,bz:11,br:46,island:1},
+ 'se':{n:'iPhone SE',id:'iphone-se',w:375,h:667,st:20,sb:0,bz:11,br:34},
+ 'fold':{n:'Fold gập 280dp',id:'fold-closed',w:280,h:653,st:24,sb:16,bz:11,br:36},
+ 'web':{n:'Trình duyệt web',id:'web',w:1280,h:800,st:0,sb:0,bz:0,br:12}
+};
+var G={lang:'vi',theme:'light',scale:'100',offline:'0'};
+var frames=[],simOn=false,obs=null,uidN=0;
+var PRE={
+ a:[{u:'u2',dev:'ipad-l',scr:'SCR-LIVE-BOARD'},{u:'u6',dev:'ip15',scr:'SCR-LIVE-TYPE'},{u:'u5',dev:'se',scr:'SCR-LIVE-WATCH'}],
+ b:[{u:'u2',dev:'ipad-l',scr:'SCR-LIVE-BOARD'},{u:'u6',dev:'ip15',scr:'SCR-LIVE-TYPE'},{u:'u5',dev:'se',scr:'SCR-LIVE-WATCH'},{u:'u1',dev:'ip15',scr:'SCR-LIVE-HOST'}],
+ c:[{u:'u2',dev:'ipad-m',scr:'SCR-LIVE-BOARD'},{u:'u6',dev:'fold',scr:'SCR-LIVE-TYPE'},{u:'u5',dev:'fold',scr:'SCR-LIVE-WATCH'}],
+ d:[{u:'u2',dev:'ipad-p',scr:'SCR-LIVE-BOARD'},{u:'u6',dev:'ip15',scr:'SCR-LIVE-TYPE'},{u:'u5',dev:'se',scr:'SCR-LIVE-WATCH',state:'lowdata',offline:'1'}]
+};
+function $(s,r){return (r||document).querySelector(s)}function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function user(id){return D.users.filter(function(u){return u.id===id})[0]}
+var LSCR=Object.keys(M).filter(function(i){return M[i].area==='11-live-meeting'});
+function role(u){return user(u).role}
+function src(f){var d=DEV[f.dev];var p=new URLSearchParams({raw:'1',me:f.u,role:role(f.u),dev:d.id,lang:G.lang,theme:G.theme,scale:G.scale,offline:f.offline||G.offline,state:f.state||'default',st:d.st,sb:d.sb});var m=M[f.scr];return m?m.path+'?'+p:'about:blank'}
+function mk(cfg){frames.push({k:uidN++,u:cfg.u,dev:cfg.dev,scr:cfg.scr,state:cfg.state,offline:cfg.offline,bot:cfg.bot!==false})}
+function preset(k){frames=[];PRE[k].forEach(mk);build();syncSim()}
+function build(){
+  var host=$('#stage');host.innerHTML='';
+  var avW=host.clientWidth-36,avH=host.clientHeight-28;
+  var tot=frames.reduce(function(a,f){var d=DEV[f.dev];return a+d.w+d.bz*2},0)+26*(frames.length-1);
+  var maxH=frames.reduce(function(a,f){var d=DEV[f.dev];return Math.max(a,d.h+d.bz*2+(d.id==='web'?40:0))},0);
+  var k=Math.max(.18,Math.min(1,avW/tot,(avH-60)/maxH));
+  frames.forEach(function(f){
+    var d=DEV[f.dev],u=user(f.u),isW=d.id==='web',chrome=isW?40:0;
+    var W=d.w+d.bz*2,H=d.h+d.bz*2+chrome;
+    var fr=document.createElement('div');fr.className='fr';fr.style.width=W*k+'px';
+    var opts=Object.keys(DEV).map(function(x){return '<option value="'+x+'"'+(x===f.dev?' selected':'')+'>'+DEV[x].n+'</option>'}).join('');
+    var sc=LSCR.map(function(x){return '<option value="'+x+'"'+(x===f.scr?' selected':'')+'>'+x.replace('SCR-LIVE-','')+'</option>'}).join('')||'<option>chưa có màn hình</option>';
+    var us=D.users.map(function(x){return '<option value="'+x.id+'"'+(x.id===f.u?' selected':'')+'>'+x.name.split(' ').slice(-1)[0]+' ('+x.role+')</option>'}).join('');
+    var h=document.createElement('div');h.className='fh';
+    h.innerHTML='<span class="av" style="background:'+u.color+'">'+u.short+'</span><select data-f="u">'+us+'</select><select data-f="dev">'+opts+'</select><select data-f="scr">'+sc+'</select><label class="bot"><input type="checkbox" data-f="bot"'+(f.bot?' checked':'')+'> Bot</label>';
+    fr.appendChild(h);
+    var box=document.createElement('div');box.className='box';box.style.cssText='width:'+W+'px;height:'+H+'px;transform:scale('+k+');margin-bottom:'+(H*k-H)+'px;margin-right:'+(W*k-W)+'px';
+    var dark=G.theme==='dark';
+    box.innerHTML=(isW?'<div style="background:#e7eaee;height:40px;border-radius:12px 12px 0 0"></div>':'')+'<div class="bezel" style="padding:'+d.bz+'px;border-radius:'+(isW?'0 0 12px 12px':d.br+'px')+'"><div class="scr" style="width:'+d.w+'px;height:'+d.h+'px;border-radius:'+(isW?'0':Math.max(8,d.br-d.bz)+'px')+'"><iframe></iframe>'+(isW?'':'<div class="sbar '+(dark?'light':'dark')+'" style="height:'+d.st+'px"><span>9:41</span><span></span></div>'+(d.island?'<div class="island"></div>':'')+(d.sb>0?'<div class="hind '+(dark?'light':'')+'"></div>':''))+'</div></div>';
+    fr.appendChild(box);host.appendChild(fr);
+    var ifr=$('iframe',box);ifr.src=src(f);f.iframe=ifr;
+    $$('.fh select,.fh input').forEach(function(){});
+    Array.prototype.forEach.call(h.querySelectorAll('[data-f]'),function(el){el.onchange=function(){var key=el.getAttribute('data-f');if(key==='bot'){f.bot=el.checked;syncSim();return}f[key]=el.value;if(key==='dev'){build()}else{f.iframe.src=src(f);if(key==='u')build()}}});
+  });
+}
+function postAll(){frames.forEach(function(f){try{f.iframe.contentWindow.postMessage({tcn:'set',p:{lang:G.lang,theme:G.theme,scale:G.scale,offline:G.offline}},'*')}catch(e){}})}
+/* mô phỏng */
+function syncSim(){
+  if(window.TCNLive)TCNLive.sim.stop();
+  if(!simOn)return;
+  var users=['u3'];frames.forEach(function(f){if(f.bot&&users.indexOf(f.u)<0)users.push(f.u)});
+  /* người thật không có trong danh sách bot; kịch bản chỉ chạy các user khác */
+  ['u2','u6','u5'].forEach(function(x){});
+  TCNLive.sim.start({users:users,loop:true});
+}
+$('#bSim').onclick=function(){simOn=!simOn;this.textContent='▶ Đồng đội ảo: '+(simOn?'bật':'tắt');this.classList.toggle('on',simOn);syncSim()};
+$('#bReset').onclick=function(){try{TCNLive.sim.stop()}catch(e){}obs.reset();setTimeout(function(){build();syncSim()},150)};
+$('#bAdd').onclick=function(){var used=frames.map(function(f){return f.u});var cand=D.users.map(function(u){return u.id}).filter(function(x){return used.indexOf(x)<0})[0]||'u3';mk({u:cand,dev:'ip15',scr:'SCR-LIVE-WATCH'});build()};
+function seg(id,cb){$$('#'+id+' button').forEach(function(b){b.onclick=function(){$$('#'+id+' button').forEach(function(x){x.classList.toggle('on',x===b)});cb(b)}})}
+seg('sPre',function(b){preset(b.getAttribute('data-p'))});
+seg('sLang',function(b){G.lang=b.getAttribute('data-v');postAll()});
+seg('sTheme',function(b){G.theme=b.getAttribute('data-v');build()});
+seg('sScale',function(b){G.scale=b.getAttribute('data-v');postAll()});
+/* quan sát: nhật ký + số người */
+obs=TCNLive.connect('stage',{role:'viewer',device:'web'});
+var NAMES={};D.users.forEach(function(u){NAMES[u.id]=u.name});
+function lg(t){var l=$('#log'),e=document.createElement('div'),d=new Date();e.innerHTML='<b>'+d.toTimeString().slice(0,8)+'</b> '+t;l.insertBefore(e,l.firstChild);while(l.children.length>60)l.lastChild.remove()}
+function nm(u){return NAMES[u]||u}
+obs.on('join',function(o){lg(nm(o.u)+' vào phòng — chế độ <b>'+o.mode+'</b> ('+o.device+')');cnt()});
+obs.on('leave',function(o){lg(nm(o.u)+' rời phòng');cnt()});
+obs.on('mode',function(o){lg(nm(o.u)+' đổi chế độ → <b>'+o.mode+'</b>')});
+obs.on('stroke',function(o){lg(nm(o.s.u)+' vẽ một nét ('+o.s.pts.length+' điểm)')});
+obs.on('sticky',function(o){if(o.s.text)lg(nm(o.s.u||o.from)+' ghi chú dán: “'+o.s.text+'”')});
+obs.on('minute',function(o){if(o.m.text)lg(nm(o.m.u||o.from)+' ghi vào biên bản ['+o.m.lane+']: '+o.m.text)});
+obs.on('react',function(o){lg(nm(o.r.u)+' thả '+o.r.e)});
+obs.on('hand',function(o){lg(nm(o.u)+(o.on?' giơ tay ✋':' hạ tay'))});
+obs.on('session',function(o){lg('Điều phối đổi: '+JSON.stringify(o.patch))});
+function cnt(){$('#onl').textContent=obs.online().length+' trong phòng'}
+window.addEventListener('resize',function(){clearTimeout(window._rz);window._rz=setTimeout(build,150)});
+cnt();preset('a');
+})();
+</script>
+</body>
+</html>

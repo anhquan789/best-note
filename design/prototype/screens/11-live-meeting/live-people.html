@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Người trong phòng</title>
+<meta name="scr-id" content="SCR-LIVE-PEOPLE">
+<meta name="scr-title" content="Người trong phòng họp">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-02,LS-05,LS-06,LS-09,US-0402,US-0403,US-0407">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty,offline">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ct.css">
+<style>
+/* LP = màn hình PEOPLE */
+.lp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) var(--s6)}
+@media (min-width:840px){.lp-grid{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}}
+.lp-spot{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);transition:background var(--dur-3),box-shadow var(--dur-3)}
+.lp-spot.on{background:var(--primary-soft);box-shadow:inset 0 0 0 2px var(--primary)}
+.lp-spot .ic{position:relative;width:48px;height:48px;border-radius:16px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--ink-2);flex:none;transition:background var(--dur-2),color var(--dur-2)}
+.lp-spot.on .ic{background:var(--primary);color:var(--primary-ink)}
+.lp-spot .ic i{position:absolute;inset:0;border-radius:16px;border:2px solid var(--primary);opacity:0}
+.lp-spot.on .ic i{animation:lpPulse 2s var(--ease) infinite}
+.lp-spot.on .ic i:nth-child(2){animation-delay:1s}
+@keyframes lpPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+:root[data-motion="reduce"] .lp-spot.on .ic i{animation:none}
+.lp-spot .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.lp-spot .tx b{font-size:var(--t-h)}.lp-spot .tx span{font-size:var(--t-sm);color:var(--ink-2)}
+.lp-hands{display:flex;flex-direction:column;gap:var(--s2)}
+.lp-hand{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);border-radius:var(--r-md);background:var(--accent-soft);min-height:56px;flex-wrap:wrap}
+.lp-hand .no{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:var(--t-sm);flex:none}
+.lp-hand .nm{flex:1 1 100px;min-width:0;font-weight:700;display:flex;align-items:center;gap:6px}
+.lp-hand .nm svg{color:var(--warn)}
+.lp-hand .btn{flex:none}
+.lp-rows{display:flex;flex-direction:column;gap:var(--s2)}
+.lp-row{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);min-width:0;transition:box-shadow var(--dur-2),background var(--dur-2)}
+.lp-row.me{background:color-mix(in srgb,var(--primary) 6%,var(--surface))}
+.lp-row.spot{box-shadow:inset 0 0 0 2px var(--primary)}
+.lp-row .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.lp-row .nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lp-row .nm b{overflow-wrap:anywhere}
+.lp-row .meta{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.lp-row .sub{font-size:var(--t-xs);color:var(--ink-3);display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
+.lp-row .tail{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s1);flex:none}
+.lp-row .btn.sm{padding:0 var(--s3)}
+.lp-forced{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:700;color:var(--warn)}
+.lp-hand-i{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;background:var(--accent);color:var(--ink);font-size:var(--t-xs);font-weight:800;padding:0 6px;gap:3px}
+.lp-empty{padding:var(--s6) var(--s4);text-align:center;color:var(--ink-3);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.lp-empty .art{width:84px;height:84px;border-radius:26px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto var(--s3);animation:float 4s ease-in-out infinite}
+.lp-menu-h{padding:var(--s2) var(--s4);font-size:var(--t-xs);font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-LIVE-BOARD" data-al-vi="Quay lại phòng họp" data-al-en="Back to the meeting" data-al-ja="会議に戻る" aria-label="Quay lại phòng họp"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Người trong phòng" data-en="People in the room" data-ja="ルームの参加者">Người trong phòng</h1>
+    <button class="icon-btn" id="lpInv" data-open="sInv" data-al-vi="Mời thêm người" data-al-en="Invite more people" data-al-ja="さらに招待" aria-label="Mời thêm người"><i data-icon="user_plus"></i></button>
+  </header>
+  <div class="content pad"><div class="ct-page wide" id="lpRoot"></div><div class="ct-page wide"><div id="lpTray"></div></div></div>
+</div></div>
+
+<div class="menu" id="mPerson"></div>
+<div class="sheet" id="sInv">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Mời thêm vào cuộc họp" data-en="Invite to the meeting" data-ja="会議に招待">Mời thêm vào cuộc họp</div>
+  <div class="sheet-body"><div id="sInvBody" data-invbox="1"></div></div>
+  <div class="sheet-actions"><button class="btn primary" data-close data-vi="Xong" data-en="Done" data-ja="完了">Xong</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_ct.js"></script>
+<script>
+(function(){
+var T=CT.T,L=CT.L,P=TCN.params,D=TCN.data,esc=CT.esc;
+var $=function(i){return document.getElementById(i)};
+var filter='all',known=null,frozen=null,frozenAt=0,menuU=null,first=true;
+function isOff(){return CT.net()||P.state==='offline'}
+function view(){
+  var live=L.state(),s=live.session;
+  if(isOff()){if(!frozen){frozen=JSON.parse(JSON.stringify({participants:live.participants,hands:live.hands,spotlight:s.spotlight,forced:s.forcedWatch||{}}));frozenAt=Date.now()}return frozen}
+  frozen=null;
+  var v={participants:live.participants,hands:live.hands,spotlight:s.spotlight,forced:s.forcedWatch||{}};
+  if(P.state==='empty'){v={participants:{},hands:[],spotlight:null,forced:{}}}
+  return v;
+}
+function roleOf(uid){return uid===L.me?P.role:TCN.user(uid).role}
+function list(v){
+  var ids=Object.keys(v.participants).filter(function(k){return v.participants[k].online});
+  ids.sort(function(a,b){if(a===L.me)return -1;if(b===L.me)return 1;return (v.participants[a].since||0)-(v.participants[b].since||0)});
+  return ids;
+}
+function modeOf(v,u){var p=v.participants[u];return v.forced[u]?'watch':p.mode}
+function pass(v,u){var p=v.participants[u],m=modeOf(v,u);
+  return filter==='all'||(filter==='draw'&&p.drawing)||(filter==='type'&&p.typing)||(filter==='watch'&&m==='watch')}
+function followed(){return CT.store('follow')}
+
+/* ---------- đầu: chiếu / theo tôi ---------- */
+function spotHtml(v){
+  var sp=v.spotlight,co=CT.isCo()&&!isOff()&&true;
+  var mine=sp&&sp.u===L.me,others=sp&&!mine;
+  var n=Object.keys(v.participants).filter(function(k){return v.participants[k].online&&k!==(sp&&sp.u)}).length;
+  if(!CT.isCo()){
+    if(!sp)return '';
+    return '<div class="lp-spot on ct-rise"><span class="ic">'+TCN.icon('users')+'<i></i><i></i></span><div class="tx"><b>'+T(CT.nm(sp.u)+' đang trình bày',''+CT.nm(sp.u)+' is presenting',CT.nm(sp.u)+'が発表中')+'</b><span>'+T('Người xem đang tự theo '+CT.nm(sp.u)+'.','Viewers are following '+CT.nm(sp.u)+' automatically.','閲覧者は自動で'+CT.nm(sp.u)+'を追いかけています。')+'</span></div></div>';
+  }
+  var title=others?T('Cả phòng đang theo '+CT.nm(sp.u),'Everyone is following '+CT.nm(sp.u),'全員が'+CT.nm(sp.u)+'を追従中'):T('Mọi người theo tôi','Everyone follows me','全員が私を追従');
+  var sub=sp?T(n+' người đang theo · chạm để '+(mine?'dừng':'chuyển sang bạn'),n+' following · tap to '+(mine?'stop':'switch to you'),n+'人が追従中・タップで'+(mine?'停止':'自分に切り替え')):T('Bảng và biên bản của mọi người tự cuộn theo bạn.','Everyone’s board and minutes scroll along with you.','全員のボードと議事録があなたに合わせてスクロールします。');
+  return '<div class="lp-spot'+(mine?' on':'')+' ct-rise"><span class="ic">'+TCN.icon('users')+'<i></i><i></i></span><div class="tx"><b>'+title+'</b><span>'+sub+'</span></div><span class="switch-hit"><span class="switch'+(mine?' on':'')+'" id="lpSw" role="switch" aria-checked="'+(!!mine)+'" tabindex="0" '+CT.al('Mọi người theo tôi','Everyone follows me','全員が私を追従')+'></span></span></div>';
+}
+function handsHtml(v){
+  var hs=v.hands.filter(function(u){return v.participants[u]&&v.participants[u].online});
+  var mine=hs.indexOf(L.me)>=0,joined=!!L.part()&&L.part().online;
+  var h='<h2 class="ct-sec">'+TCN.icon('flag','sm')+T('Giơ tay','Raised hands','挙手')+'<span class="n">'+hs.length+'</span></h2>';
+  h+='<div class="lp-hands" aria-live="polite">';
+  if(!hs.length)h+='<p class="t-sm muted">'+T('Chưa ai giơ tay. Người giơ tay trước được xếp trước.','No raised hands yet. First hand up goes first.','挙手はまだありません。先に挙げた人が先頭です。')+'</p>';
+  hs.forEach(function(u,i){
+    var btn=CT.isCo()?'<button class="btn sm outline" data-lower="'+u+'">'+CT.ic('chevron_d')+'<span>'+T('Hạ tay','Lower','下げる')+'</span></button>':u===L.me?'<button class="btn sm outline" data-lower="'+u+'">'+CT.ic('chevron_d')+'<span>'+T('Hạ tay','Lower','下げる')+'</span></button>':'';
+    h+='<div class="lp-hand ct-pop"><span class="no">'+(i+1)+'</span>'+CT.av(u,'sm')+'<span class="nm">'+esc(TCN.user(u).name.split(' ')[0])+(u===L.me?' <span class="t-xs muted">('+T('bạn','you','あなた')+')</span>':'')+'</span>'+btn+'</div>';
+  });
+  h+='</div>';
+  if(joined&&!mine&&CT.RANK[P.role]>=0&&!isOff())h+='<button class="btn tonal block mt2" data-raise="1">'+CT.ic('flag')+'<span>'+T('Giơ tay','Raise my hand','挙手する')+'</span></button>';
+  return h;
+}
+function filtHtml(v){
+  var ids=list(v),c={all:ids.length,draw:0,type:0,watch:0};
+  ids.forEach(function(u){var p=v.participants[u];if(p.drawing)c.draw++;if(p.typing)c.type++;if(modeOf(v,u)==='watch')c.watch++});
+  var f=[['all',T('Tất cả','All','すべて')],['draw',T('Đang vẽ','Drawing','描画中')],['type',T('Đang gõ','Typing','入力中')],['watch',T('Chỉ xem','View only','閲覧のみ')]];
+  return '<div class="ct-scroll" role="tablist">'+f.map(function(x){return '<button class="ct-pillbtn'+(filter===x[0]?' on':'')+'" role="tab" aria-selected="'+(filter===x[0])+'" data-f="'+x[0]+'">'+x[1]+'<span class="n">'+c[x[0]]+'</span></button>'}).join('')+'</div>';
+}
+function rowHtml(v,u,i){
+  var p=v.participants[u],usr=TCN.user(u),me=u===L.me,role=roleOf(u),m=modeOf(v,u),forced=!!v.forced[u];
+  var raised=v.hands.indexOf(u)>=0,sp=v.spotlight&&v.spotlight.u===u,fol=followed()===u;
+  var cls=(first?'ct-rise':known&&known.indexOf(u)<0?'ct-pop':'');
+  var act=forced?'<span class="lp-forced">'+CT.ic('lock')+T('bị chuyển sang Chỉ xem','moved to View only','閲覧のみに変更')+'</span>':CT.act(Object.assign({},p,{mode:m}));
+  var tail='';
+  if(CT.isCo()&&!isOff())tail='<button class="icon-btn filled lp-more" data-more="'+u+'" '+CT.al('Thao tác với '+usr.name,'Actions for '+usr.name,usr.name+'の操作')+'>'+TCN.icon('more_v')+'</button>';
+  else if(!me)tail='<button class="btn sm '+(fol?'primary':'tonal')+'" data-follow="'+u+'" aria-pressed="'+fol+'">'+CT.ic(fol?'check':'eye')+'<span>'+(fol?T('Đang theo dõi','Following','追従中'):T('Theo dõi','Follow','追従'))+'</span></button>';
+  return '<div class="lp-row '+(me?'me ':'')+(sp?'spot ':'')+cls+'" data-u="'+u+'" style="--i:'+Math.min(i,8)+'">'+CT.av(u,'',{dev:p.device,cls:(p.drawing||p.typing?'on ':'')+(sp?'follow':'')})+
+   '<div class="body"><div class="nm"><b>'+esc(usr.name)+'</b>'+(me?'<span class="t-xs muted">('+T('Bạn','You','あなた')+')</span>':'')+CT.rbadge(role)+(raised?'<span class="lp-hand-i">'+CT.ic('flag')+(v.hands.indexOf(u)+1)+'</span>':'')+'</div>'+
+   '<div class="meta">'+CT.mchip(m)+act+'</div>'+
+   '<div class="sub"><span>'+T('ở đây '+CT.dur(Date.now()-p.since),'here for '+CT.dur(Date.now()-p.since),CT.dur(Date.now()-p.since)+'前から')+'</span>'+(sp?'<span class="lp-forced" style="color:var(--primary)">'+CT.ic('users')+T('cả phòng đang theo','everyone follows','全員が追従中')+'</span>':'')+(fol?'<span class="lp-forced" style="color:var(--primary)">'+CT.ic('eye')+T('bạn đang theo dõi','you’re following','追従中')+'</span>':'')+'</div></div>'+
+   (tail?'<div class="tail">'+tail+'</div>':'')+'</div>';
+}
+function listHtml(v){
+  var ids=list(v),sh=ids.filter(function(u){return pass(v,u)});
+  if(!ids.length)return '<div class="lp-empty ct-rise"><div class="art">'+TCN.icon('users','lg')+'</div><b>'+T('Chưa có ai trong phòng','No one is in the room yet','まだ誰もいません')+'</b><p class="t-sm mt2">'+T('Mời đồng đội hoặc bật “Mô phỏng đồng đội” ở cuối trang để thấy danh sách sống.','Invite teammates, or turn on “Simulate teammates” at the bottom to see the live list.','チームメイトを招待するか、下の「メンバーをシミュレート」で動きを確認できます。')+'</p><button class="btn tonal mt4" data-open="sInv">'+CT.ic('user_plus')+'<span>'+T('Mời thêm người','Invite more people','さらに招待')+'</span></button></div>';
+  if(ids.length===1&&ids[0]===L.me&&P.state==='empty')return rowHtml(v,ids[0],0)+'<p class="t-sm muted tc mt4">'+T('Chưa có ai khác trong phòng.','No one else is here yet.','ほかの参加者はまだいません。')+'</p>';
+  if(!sh.length)return '<p class="t-sm muted tc" style="padding:var(--s5)">'+T('Không có ai ở bộ lọc này.','No one matches this filter.','このフィルターに該当する人はいません。')+'</p>';
+  return '<div class="lp-rows">'+sh.map(function(u,i){return rowHtml(v,u,i)}).join('')+'</div>';
+}
+function render(){
+  var v=view(),h='';
+  if(isOff())h+='<div class="ct-why warn mb4">'+CT.ic('cloud_off')+'<div class="grow">'+T('Ngoại tuyến — đang hiển thị danh sách lúc '+CT.hhmm(frozenAt)+'. Điều phối cần có mạng.','Offline — showing the list as of '+CT.hhmm(frozenAt)+'. Host actions need a connection.','オフライン：'+CT.hhmm(frozenAt)+'時点の一覧を表示中です。ホスト操作にはネットワークが必要です。')+'</div></div>';
+  if(!(L.part()&&L.part().online)&&P.state!=='empty')h+='<div class="ct-why info mb4">'+CT.ic('info')+'<div class="grow">'+T('Bạn chưa vào phòng.','You haven’t joined the room yet.','まだルームに入っていません。')+' <button class="lnk" data-go="SCR-LIVE-JOIN">'+T('Vào phòng','Join the room','ルームに入る')+'</button></div></div>';
+  var left=spotHtml(v)+handsHtml(v);
+  h+='<div class="lp-grid"><div>'+left+'</div><div><h2 class="ct-sec">'+TCN.icon('users','sm')+T('Trong phòng','In the room','ルーム内')+'<span class="n">'+list(v).length+'</span></h2>'+filtHtml(v)+'<div id="lpList">'+listHtml(v)+'</div></div></div>';
+  if(!CT.isCo())h+='<div class="ct-why mt4">'+CT.ic('lock')+'<div class="grow">'+T('Chỉ điều phối và đồng điều phối mới chiếu, hạ tay hay đổi chế độ của người khác. Bạn có thể theo dõi bất kỳ ai.','Only the host and co-hosts can spotlight, lower hands or change someone’s mode. You can follow anyone.','全員を追従させる・挙手を下げる・他の人のモードを変えるのはホストと共同ホストだけです。誰でも追いかけられます。')+'</div></div>';
+  TCN.render('#lpRoot',h);
+  $('lpInv').classList.toggle('hide',!CT.isCo());
+  known=list(v);first=false;
+  CT.fillInvite('#sInvBody',{mode:'live'});
+  CT.tray('#lpTray');
+}
+function renderList(){var v=view();var l=$('lpList');if(!l){render();return}
+  TCN.render('#lpList',listHtml(v));
+  var f=document.querySelector('.ct-scroll[role="tablist"]');if(f)f.outerHTML=filtHtml(v);TCN.icons(document.getElementById('lpRoot'));
+  known=list(v)}
+
+/* ---------- thao tác ---------- */
+function needNet(){CT.toast('Cần có mạng để thực hiện thao tác này.','You need a connection for this.','この操作にはネットワークが必要です。')}
+function lower(u){if(isOff()){needNet();return}if(u===L.me)L.hand(false);else CT.asUser(u).hand(false);TCN.goal('live-lower-hand')}
+function force(u){
+  var s=CT.sess(),p=L.state().participants[u],fw=Object.assign({},s.forcedWatch||{}),prev=p.mode;
+  fw[u]={from:prev,by:L.me,t:Date.now()};L.patchSession({forcedWatch:fw});CT.asUser(u).setMode('watch');
+  CT.toast(CT.nm(u)+' đã được chuyển sang Chỉ xem.',CT.nm(u)+' was moved to View only.',CT.nm(u)+'を閲覧のみに変更しました。',CT.UNDO,function(){unforce(u,prev)});
+}
+function unforce(u,prev){
+  var s=CT.sess(),fw=Object.assign({},s.forcedWatch||{}),was=fw[u]&&fw[u].from||prev||'type';delete fw[u];
+  L.patchSession({forcedWatch:fw});CT.asUser(u).setMode(was);
+}
+function spot(u){
+  if(isOff()){needNet();return}
+  if(u===L.me)L.spotlight(true,'f1');else L.patchSession({spotlight:{u:u,f:'f1',t:Date.now()}});
+  CT.toast('Cả phòng đang theo '+CT.nm(u)+'.','Everyone is following '+CT.nm(u)+'.','全員が'+CT.nm(u)+'を追従しています。',CT.UNDO,function(){L.patchSession({spotlight:null})});
+}
+function openMenu(btn,u){
+  var v=view(),p=v.participants[u],me=u===L.me,raised=v.hands.indexOf(u)>=0,forced=!!v.forced[u],nm=CT.nm(u);
+  var h='<div class="lp-menu-h">'+esc(TCN.user(u).name)+'</div>';
+  h+='<button class="mi" data-m="spot" data-u="'+u+'">'+TCN.icon('users')+'<span>'+(me?T('Mọi người theo tôi','Everyone follows me','全員が私を追従'):T('Mọi người theo '+nm,'Everyone follows '+nm,'全員が'+nm+'を追従'))+'</span></button>';
+  if(raised)h+='<button class="mi" data-m="lower" data-u="'+u+'">'+TCN.icon('chevron_d')+'<span>'+T('Hạ tay','Lower hand','挙手を下げる')+'</span></button>';
+  if(!me&&!forced&&p.mode!=='watch')h+='<button class="mi" data-m="force" data-u="'+u+'">'+TCN.icon('eye')+'<span>'+T('Chuyển sang Chỉ xem','Move to View only','閲覧のみに変更')+'</span></button>';
+  if(!me&&forced)h+='<button class="mi" data-m="unforce" data-u="'+u+'">'+TCN.icon('edit')+'<span>'+T('Cho phép chọn lại chế độ','Let them pick a mode again','モードの再選択を許可')+'</span></button>';
+  if(!me)h+='<button class="mi" data-m="follow" data-u="'+u+'">'+TCN.icon('eye')+'<span>'+T('Theo dõi '+nm,'Follow '+nm,nm+'を追従')+'</span></button>';
+  $('mPerson').innerHTML=h;TCN.icons($('mPerson'));TCN.open('mPerson',btn);
+}
+document.addEventListener('click',function(e){
+  var f=e.target.closest('[data-f]');if(f){filter=f.getAttribute('data-f');first=false;renderList();return}
+  var mo=e.target.closest('[data-more]');if(mo){openMenu(mo,mo.getAttribute('data-more'));return}
+  var mi=e.target.closest('#mPerson .mi');
+  if(mi){var u=mi.getAttribute('data-u'),a=mi.getAttribute('data-m');TCN.close();
+    if(a==='spot')spot(u);else if(a==='lower')lower(u);else if(a==='force'){if(isOff())needNet();else force(u)}else if(a==='unforce'){if(isOff())needNet();else unforce(u)}else if(a==='follow')follow(u);return}
+  var lo=e.target.closest('[data-lower]');if(lo){lower(lo.getAttribute('data-lower'));return}
+  if(e.target.closest('[data-raise]')){L.hand(true);return}
+  var fo=e.target.closest('[data-follow]');if(fo){follow(fo.getAttribute('data-follow'));return}
+},false);
+function follow(u){
+  var on=followed()===u;CT.store('follow',on?null:u);renderList();if(!on)TCN.goal('live-follow');
+  CT.toast(on?'Đã bỏ theo dõi '+CT.nm(u)+'.':'Bảng và biên bản sẽ theo '+CT.nm(u)+'.',on?'Stopped following '+CT.nm(u)+'.':'Your board and minutes will follow '+CT.nm(u)+'.',on?CT.nm(u)+'の追従を解除しました。':'ボードと議事録が'+CT.nm(u)+'に追従します。',on?null:{vi:'Mở',en:'Open',ja:'開く'},function(){var m=L.mode()||'watch';TCN.go(CT.target(m),'push')});
+}
+document.addEventListener('tcn:change',function(e){
+  if(e.target.id!=='lpSw')return;
+  if(isOff()){needNet();render();return}
+  var on=e.target.classList.contains('on');
+  if(on)L.spotlight(true,'f1');else L.patchSession({spotlight:null});
+});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.id==='lpSw'){e.preventDefault();e.target.click()}});
+L.on('hand',function(){render()});
+L.on('join',function(op){if(op.u===L.me)render()});L.on('leave',function(op){if(op.u===L.me)render()});
+CT.watch(function(){renderList()},['join','leave','mode','busy','change','frame']);
+L.on('session',function(){render()});
+CT.onParams(function(){frozen=null;render()});
+setInterval(function(){if(!isOff())renderList()},30000);
+render();
+})();
+</script>
+</body>
+</html>

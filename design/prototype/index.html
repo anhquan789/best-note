@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kho màn hình — TCN prototype</title>
+<style>
+:root{--bg:#0f1316;--p:#171c20;--p2:#1f262b;--line:#2b343b;--ink:#e8edf0;--ink2:#9aa7b0;--pri:#3fc1b3;--warn:#fbbf24;--bad:#ff6b6b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:rgba(15,19,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1500px;margin:0 auto;padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:850;letter-spacing:-.02em}.brand span{color:var(--pri)}
+.stat{display:flex;gap:8px;flex-wrap:wrap}.stat b{font-size:15px}.stat span{background:var(--p2);border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--ink2);font-size:12.5px}
+.search{flex:1;min-width:200px;max-width:420px;background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--ink);font:inherit}
+.search:focus{outline:2px solid var(--pri)}
+.tabs{display:flex;gap:4px;max-width:1500px;margin:0 auto;padding:0 20px}
+.tabs button{padding:10px 14px;color:var(--ink2);font-weight:650;border-bottom:3px solid transparent}.tabs button.on{color:var(--pri);border-color:var(--pri)}
+main{max-width:1500px;margin:0 auto;padding:18px 20px 60px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chip{padding:6px 12px;border-radius:99px;background:var(--p2);border:1px solid var(--line);font-size:12.5px;font-weight:650;color:var(--ink2)}
+.chip.on{background:#173a36;border-color:var(--pri);color:var(--pri)}
+.area{margin:26px 0 12px;display:flex;align-items:baseline;gap:10px}.area h2{margin:0;font-size:16px}.area small{color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.card{background:var(--p);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--pri)}
+.thumb{height:300px;background:#e9e5dd;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb.web{height:200px}
+.thumb iframe{position:absolute;left:0;top:0;width:393px;height:852px;border:0;transform:scale(.373);transform-origin:top left;pointer-events:none;background:#fff}
+.thumb.web iframe{width:1280px;height:800px;transform:scale(.133)}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7a858d;font-size:12px}
+.meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px}
+.meta .id{font:700 11px ui-monospace,Menlo,monospace;color:var(--pri)}.meta .t{font-weight:700;line-height:1.25}
+.tags{display:flex;gap:4px;flex-wrap:wrap}.tag{font-size:10.5px;padding:1px 6px;border-radius:99px;background:var(--p2);color:var(--ink2);font-weight:650}
+.tag.must{background:#3a2c12;color:var(--warn)}.tag.us{background:#173a36;color:var(--pri)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl td,.tbl th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--ink2);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;position:sticky;top:96px;background:var(--bg)}
+.miss{color:var(--bad);font-weight:700}.ok{color:var(--pri)}
+.bar{height:10px;background:var(--p2);border-radius:5px;overflow:hidden;margin:8px 0 18px;max-width:520px}.bar i{display:block;height:100%;background:var(--pri)}
+.flowcard{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.flowcard h3{margin:0 0 8px;font-size:15px}.steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.steps a{background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font:600 11.5px ui-monospace,Menlo,monospace}.steps a:hover{border-color:var(--pri)}.steps i{color:var(--ink2);font-style:normal}
+.how li{margin:6px 0}code{background:var(--p2);padding:1px 6px;border-radius:5px;font-size:12.5px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div style="background:#3a2c12;color:#fbbf24;text-align:center;padding:5px 12px;font-size:12px;font-weight:650">NHÁP THAM CHIẾU — không phải đặc tả; tài liệu <code>docs/ux/</code> thắng khi mâu thuẫn · mã màn hình ở đây là mã cũ, xem <b>MAPPING.md</b> · Logic phân quyền trong prototype chỉ minh họa; nguồn quy tắc là PERMISSIONS.md, thực thi ở Security Rules.</div>
+ <div class="hd"><div class="brand">TCN <span>Prototype</span></div>
+  <div class="stat" id="stat"></div>
+  <input class="search" id="q" placeholder="Tìm màn hình, ID, story (vd: US-0701, calendar, ghi chú)…">
+  <a class="chip" href="meeting-stage.html" style="margin-left:auto">🎤 Sân khấu họp nhiều thiết bị</a><a class="chip on" href="lab.html">▶ Mở phòng thử</a></div>
+ <div class="tabs" id="tabs"><button data-t="screens" class="on">Màn hình</button><button data-t="cover">Độ phủ story</button><button data-t="flows">Luồng</button><button data-t="tasks">Bài thử thao tác</button><button data-t="how">Cách dùng</button></div>
+</header>
+<main>
+ <section id="p-screens">
+  <div class="filters" id="fArea"></div>
+  <div class="filters" id="fPri"></div>
+  <div id="list"></div>
+ </section>
+ <section id="p-cover" class="hide"></section>
+ <section id="p-flows" class="hide"></section>
+ <section id="p-tasks" class="hide"></section>
+ <section id="p-how" class="hide how">
+  <h2>Cách dùng bộ prototype</h2>
+  <ol>
+   <li><b>Mở một màn hình</b> → vào phòng thử (<code>lab.html</code>): chọn thiết bị (iPhone SE, Fold 280dp, iPad, web…), xoay ngang/dọc, hoặc bật <b>▦ So sánh</b> để xem nhiều máy cùng lúc.</li>
+   <li><b>Đổi điều kiện</b>: ngôn ngữ vi/en/ja, sáng/tối, <b>cỡ chữ đến 200%</b>, giảm chuyển động, 3 hay 4 tab, <b>vai trò</b> (Chủ → Người xem; giao diện ẩn/khóa theo PERMISSIONS), <b>ngoại tuyến</b>, và <b>trạng thái</b> của chính màn hình (trống, đang tải, lỗi…).</li>
+   <li><b>Kiểm tra “có khó không?”</b>: bật <i>Vùng chạm &lt; 44px</i> (viền đỏ nét đứt kèm kích thước), <i>Vùng với tới của ngón cái</i> (xanh dễ, vàng khó, đỏ rất xa) cho tay phải/trái, hoặc chạy một <b>bài thử thao tác</b>: lab đếm số chạm và thời gian, chấm Dễ/Hơi khó/Khó và lưu kết quả theo từng máy và cỡ chữ.</li>
+   <li><b>Duyệt luồng</b>: chọn FLOW-xx trong lab, bấm Tiếp để đi từng bước kể chuyện.</li>
+   <li>Phím <code>←</code>/<code>→</code> chuyển màn hình trước/sau trong lab. Nút <b>🔗 Chia sẻ</b> sao chép liên kết đúng cấu hình đang xem để gửi team lead.</li>
+  </ol>
+  <p style="color:var(--ink2)">Đây là thiết kế tham chiếu, đóng băng từ Gate G2 (D-145). Nguồn: <code>docs/product/stories</code>, <code>PERMISSIONS.md</code>, <code>NFR.md</code>, <code>docs/ux/GLOSSARY.md</code>. Quy ước viết màn hình: <code>GUIDE.md</code>. Độ phủ: <code>COVERAGE.md</code> (sinh bởi <code>tools/build_manifest.py</code>).</p>
+ </section>
+</main>
+<script src="assets/js/manifest.js"></script>
+<script src="assets/js/stories.js"></script>
+<script src="assets/js/flows.js"></script>
+<script src="assets/js/tasks.js"></script>
+<script>
+(function(){
+var M=window.TCN_MANIFEST||{},ST=window.TCN_STORIES||[],FL=window.TCN_FLOWS||[],TK=window.TCN_TASKS||[];
+var ids=Object.keys(M),areas={};ids.forEach(function(i){(areas[M[i].area]=areas[M[i].area]||[]).push(i)});
+var areaF='',priF='',qv='';
+function $(s){return document.querySelector(s)}
+var cov=ST.filter(function(s){return s.screens&&s.screens.length}).length;
+$('#stat').innerHTML='<span><b>'+ids.length+'</b> màn hình</span><span><b>'+Object.keys(areas).length+'</b> khu</span><span><b>'+cov+'/'+ST.length+'</b> story có màn hình</span><span><b>'+FL.length+'</b> luồng · <b>'+TK.length+'</b> bài thử</span>';
+function chips(el,list,cur,set){el.innerHTML='';list.forEach(function(x){var b=document.createElement('button');b.className='chip'+(cur()===x[0]?' on':'');b.textContent=x[1];b.onclick=function(){set(x[0]);render()};el.appendChild(b)})}
+function match(i){var m=M[i];if(areaF&&m.area!==areaF)return false;if(priF&&m.priority!==priF)return false;if(qv){var h=(i+' '+m.title+' '+m.us.join(' ')+' '+m.area).toLowerCase();if(h.indexOf(qv)<0)return false}return true}
+var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;seen.unobserve(t);var f=document.createElement('iframe');var web=t.classList.contains('web'),bw=web?1280:393,bh=web?800:852,k=t.clientWidth/bw;f.style.cssText='width:'+bw+'px;height:'+bh+'px;transform:scale('+k+')';t.style.height=Math.round(bh*k)+'px';f.src=t.getAttribute('data-src');t.querySelector('.ph').remove();t.appendChild(f)}})},{rootMargin:'300px'});
+function render(){
+  chips($('#fArea'),[['','Tất cả khu']].concat(Object.keys(areas).sort().map(function(a){return [a,a+' ('+areas[a].length+')']})),function(){return areaF},function(v){areaF=v});
+  chips($('#fPri'),[['','Mọi mức'],['Must','Must'],['Should','Should'],['Could','Could']],function(){return priF},function(v){priF=v});
+  var h='';Object.keys(areas).sort().forEach(function(a){var l=areas[a].filter(match);if(!l.length)return;
+    h+='<div class="area"><h2>'+a+'</h2><small>'+l.length+' màn hình</small></div><div class="grid">';
+    l.forEach(function(i){var m=M[i],web=/^SCR-(AUTH-WEB-DELETE|LINK-WEB|LINK-PUBLIC)$/.test(i);
+      var src=m.path+'?raw=1&embed=0&st=44&sb=26&taps=0';
+      h+='<a class="card" href="lab.html?screen='+i+(web?'&dev=web':'')+'"><div class="thumb'+(web?' web':'')+'" data-src="'+src+'"><div class="ph">đang tải…</div></div><div class="meta"><span class="id">'+i+'</span><span class="t">'+m.title+'</span><div class="tags">'+(m.priority?'<span class="tag must">'+m.priority+'</span>':'')+m.us.slice(0,4).map(function(u){return '<span class="tag us">'+u+'</span>'}).join('')+(m.us.length>4?'<span class="tag">+'+(m.us.length-4)+'</span>':'')+(m.states&&m.states.length>1?'<span class="tag">'+m.states.length+' trạng thái</span>':'')+'</div></div></a>'});
+    h+='</div>'});
+  $('#list').innerHTML=h||'<p style="color:var(--ink2)">'+(ids.length?'Không có màn hình khớp.':'Chưa có màn hình. Chạy <code>python3 tools/build_manifest.py</code>.')+'</p>';
+  Array.prototype.forEach.call(document.querySelectorAll('.thumb[data-src]'),function(t){seen.observe(t)});
+}
+$('#q').oninput=function(){qv=this.value.trim().toLowerCase();render()};
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});['screens','cover','flows','tasks','how'].forEach(function(t){$('#p-'+t).classList.toggle('hide',t!==b.getAttribute('data-t'))})}});
+/* độ phủ */
+(function(){var p=Math.round(cov/Math.max(1,ST.length)*100);var miss=ST.filter(function(s){return !s.screens.length});
+ var h='<h2>Độ phủ user story: '+cov+'/'+ST.length+' ('+p+'%)</h2><div class="bar"><i style="width:'+p+'%"></i></div>';
+ if(miss.length)h+='<p class="miss">'+miss.length+' story chưa có màn hình: '+miss.map(function(s){return s.id}).join(', ')+'</p>';
+ h+='<table class="tbl"><tr><th>Story</th><th>Tên</th><th>Epic</th><th>Mức</th><th>Màn hình</th></tr>';
+ ST.forEach(function(s){h+='<tr><td><b>'+s.id+'</b></td><td>'+s.title+'</td><td>'+s.epic+'</td><td>'+s.pri+'</td><td>'+(s.screens.length?s.screens.map(function(i){return '<a class="ok" href="lab.html?screen='+i+'">'+i+'</a>'}).join(', '):'<span class="miss">— chưa có —</span>')+'</td></tr>'});
+ $('#p-cover').innerHTML=h+'</table>'})();
+/* luồng */
+$('#p-flows').innerHTML=FL.map(function(f){return '<div class="flowcard"><h3>'+f.id+' — '+f.title+'</h3><div class="steps">'+f.steps.map(function(s,i){return (i?'<i>→</i>':'')+'<a href="lab.html?screen='+s.screen+(s.state?'&state='+s.state:'')+(s.offline==='1'?'&offline=1':'')+'" title="'+s.say.replace(/"/g,'')+'">'+s.screen.replace('SCR-','')+'</a>'}).join('')+'</div></div>'}).join('')||'<p>Chưa có luồng.</p>';
+$('#p-tasks').innerHTML='<p style="color:var(--ink2);max-width:760px">Mỗi bài thử có “ngân sách chạm” (giả định thiết kế). Mở bài thử trong phòng thử → chọn thiết bị → <b>▶ Bắt đầu</b> → thao tác như người dùng thật; lab chấm Dễ/Hơi khó/Khó và lưu kết quả. Thử ở iPhone SE, Fold 280dp và chữ 200% để lộ chỗ khó.</p><table class="tbl"><tr><th>Bài</th><th>Việc cần làm</th><th>Bắt đầu</th><th>Đích</th><th>Ngân sách</th></tr>'+TK.map(function(t){return '<tr><td><b>'+t.id+'</b> '+t.title+'</td><td>'+t.desc+'</td><td><a class="ok" href="lab.html?screen='+t.start+'&task='+t.id+'">'+t.start+'</a></td><td>'+(t.goalScreen||t.goalEvent)+'</td><td>≤ '+t.budgetTaps+' chạm</td></tr>'}).join('')+'</table>';
+render();
+})();
+</script>
+</body>
+</html>

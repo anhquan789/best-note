@@ -1,0 +1,66 @@
+/* _ac.css — kiểu dùng chung của khu "Tài khoản · Bảo mật · Riêng tư · Quản trị không gian" (T205r, khu 12). Tiền tố ac-.
+   Chỉ dùng biến CSS của tokens.css; thời lượng dùng --dur-* để "Giảm chuyển động" tắt được hoạt cảnh. */
+.ac-wrap{max-width:720px;margin:0 auto;width:100%;padding-bottom:var(--s6)}
+.ac-sec{padding:0 var(--s4)}
+.ac-sec .list{margin:0}
+.ac-sec .list-item .txt>span,.ac-card .list-item .txt>span{display:block}
+.ac-gap{height:var(--s4)}
+.ac-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.ac-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3);line-height:1.5}
+.ac-mini{font-size:var(--t-xs);color:var(--ink-3)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+body[data-offline="1"] .ac-onl{display:none!important}
+body:not([data-offline="1"]) .ac-ofl{display:none!important}
+
+/* hàng cài đặt: biểu tượng · tên + mô tả + nhãn phạm vi · điều khiển */
+.ac-row{align-items:flex-start}
+.ac-row .lead{margin-top:2px}
+.ac-row .txt>span{display:block}
+.ac-row .t1{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.ac-row .t2{margin-top:2px;line-height:1.4}
+.ac-row .trail{align-self:center}
+.ac-meta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);margin-top:6px}
+.ac-meta .ac-reset{margin-left:0}
+.ac-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.ac-reset{min-height:44px;padding:0 var(--s2);color:var(--primary);font-weight:650;font-size:var(--t-xs);display:inline-flex;align-items:center;gap:4px;border-radius:var(--r-pill)}
+.ac-reset:active{background:var(--primary-soft)}
+.ac-swrow{cursor:pointer}
+.ac-row.ac-dim .txt,.ac-row.ac-dim .lead{opacity:.5}
+.ac-seg{margin-top:var(--s2)}
+.segmented.ac-scroll{overflow-x:auto;scrollbar-width:none}
+.segmented.ac-scroll::-webkit-scrollbar{display:none}
+.segmented.ac-scroll button{flex:1 0 auto;padding:0 var(--s3);white-space:nowrap}
+
+/* ô chú thích (callout) */
+.ac-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.5}
+.ac-note>svg{margin-top:1px;color:var(--ink-3)}
+.ac-note.warn{background:var(--warn-soft);color:var(--warn)}.ac-note.warn>svg{color:var(--warn)}
+.ac-note.danger{background:var(--danger-soft);color:var(--danger)}.ac-note.danger>svg{color:var(--danger)}
+.ac-note.ok{background:var(--success-soft);color:var(--success)}.ac-note.ok>svg{color:var(--success)}
+.ac-note.info{background:var(--info-soft);color:var(--info)}.ac-note.info>svg{color:var(--info)}
+.ac-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.ac-card+.ac-card{margin-top:var(--s3)}
+
+/* hoạt cảnh nhỏ */
+@keyframes ac-rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ac-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes ac-shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes ac-spin{to{transform:rotate(360deg)}}
+@keyframes ac-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--warn) 45%,transparent)}70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.ac-rise{animation:ac-rise var(--dur-3) var(--ease) both}
+.ac-pop{animation:ac-pop var(--dur-3) var(--ease-spring) both}
+.ac-shake{animation:ac-shake .42s ease}
+.ac-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:ac-spin .8s linear infinite;flex:none}
+:root[data-motion="reduce"] [class*="ac-"]{animation-duration:.001ms!important;animation-iteration-count:1!important}
+@media (prefers-reduced-motion:reduce){[class*="ac-"]{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+/* khối "Mô phỏng" cho người thử (không phải phần của app) */
+.ac-sim{margin:var(--s6) var(--s4) 0;border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s2) var(--s4);color:var(--ink-3)}
+.ac-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.ac-sim summary::-webkit-details-marker{display:none}
+.ac-sim .ac-simrow{display:flex;flex-wrap:wrap;gap:var(--s2);padding-bottom:var(--s3)}
+.ac-sim .btn{flex:1 1 150px}
+.ac-skel-row{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4)}
+
+.ac-row .scope-badge,.wa-tags .scope-badge,.wa-top .scope-badge{white-space:normal;max-width:100%}

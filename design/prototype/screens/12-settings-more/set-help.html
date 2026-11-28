@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trợ giúp</title>
+<meta name="scr-id" content="SCR-SET-HELP">
+<meta name="scr-title" content="Hỗ trợ (liên hệ, phiên bản app, điều khoản)">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-15,US-1207,US-1201,US-1208,US-0111">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,search,offline,sent">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_mt.css">
+<style>
+.mthp-search{padding:var(--s1) var(--s4) var(--s2);position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 82%,transparent)}
+.mthp-count{padding:0 var(--s5) var(--s1);font-size:var(--t-xs);color:var(--ink-3);min-height:18px}
+.mthp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--s2);padding:0 var(--s4)}
+.mthp-tile{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s3) var(--s3);min-height:104px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-align:left;transition:transform var(--dur-1) var(--ease),background var(--dur-2)}
+.mthp-tile:active{transform:scale(.97);background:var(--surface-2)}
+.mthp-tile .ti{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--c)}
+.mthp-tile b{font-size:var(--t-sm);line-height:1.25}
+.mthp-tile span.s{font-size:var(--t-xs);color:var(--ink-3)}
+.mthp-faq{padding:0 var(--s4)}
+.mthp-q{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:var(--s2);overflow:hidden;transition:box-shadow var(--dur-2)}
+.mthp-q.open{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.mthp-q>button{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;min-height:56px;padding:var(--s3) var(--s4);font-weight:650}
+.mthp-q>button .qi{width:32px;height:32px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.mthp-q>button .qt{flex:1;min-width:0;overflow-wrap:anywhere}
+.mthp-q>button .cv{color:var(--ink-3);transition:transform var(--dur-2) var(--ease)}
+.mthp-q.open>button .cv{transform:rotate(180deg)}
+.mthp-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-3) var(--ease)}
+.mthp-q.open .mthp-a{grid-template-rows:1fr}
+.mthp-a>div{overflow:hidden;min-height:0}
+.mthp-a .in{padding:0 var(--s4) var(--s4) calc(var(--s4) + 44px);color:var(--ink-2);font-size:var(--t-sm)}
+.mthp-a .in p{margin-bottom:var(--s3)}
+.mthp-a .fb{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2);font-size:var(--t-xs);color:var(--ink-3)}
+.mthp-a .fb .btn{min-height:44px}
+.mthp-none{display:none;flex-direction:column;align-items:center;gap:var(--s2);text-align:center;padding:var(--s6) var(--s5);color:var(--ink-2)}
+.mthp-none.show{display:flex}
+.mthp-ct{display:none}.mthp-ct.show{display:block}
+.mthp-diag{overflow:hidden;max-height:0;opacity:0;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-3)}
+.mthp-diag.show{max-height:520px;opacity:1;margin-top:var(--s3)}
+.mthp-pre{font:500 var(--t-sm) var(--font-mono);color:var(--ink);line-height:1.7;overflow-wrap:anywhere;background:var(--surface-2);border-radius:var(--r-md);padding:var(--s3) var(--s4);border-left:4px solid var(--primary)}
+.mthp-pre .k{color:var(--ink-3)}
+.mthp-no{display:flex;gap:var(--s2);align-items:flex-start;margin-top:var(--s2);font-size:var(--t-sm);color:var(--success);font-weight:600}
+.mthp-no svg{margin-top:2px}
+.mthp-cnt{text-align:right;font-size:var(--t-xs);color:var(--ink-3);margin-top:4px}
+.mthp-state{display:none;flex-direction:column;align-items:center;gap:var(--s3);padding:var(--s6) var(--s4);text-align:center}
+.mthp-state.show{display:flex}
+.mthp-ring{width:56px;height:56px;border-radius:50%;border:5px solid var(--surface-3);border-top-color:var(--primary)}
+.mthp-okc{width:92px;height:92px;border-radius:50%;background:var(--success-soft);color:var(--success);display:flex;align-items:center;justify-content:center;animation:sxpop var(--dur-3) var(--ease-spring) both}
+.mthp-okc svg{width:46px;height:46px;stroke-dasharray:30;stroke-dashoffset:30;animation:mthpdr .5s .2s ease forwards}
+@keyframes mthpdr{to{stroke-dashoffset:0}}
+.mthp-qc{width:92px;height:92px;border-radius:50%;background:var(--warn-soft);color:var(--warn);display:flex;align-items:center;justify-content:center;position:relative;animation:sxpop var(--dur-3) var(--ease-spring) both}
+.mthp-qc::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed var(--warn);opacity:.5;animation:sxspin 8s linear infinite}
+:root[data-motion="reduce"] .mthp-qc::after{animation:none}
+.mthp-tkt{font:700 var(--t-h) var(--font-mono);letter-spacing:.04em;padding:var(--s2) var(--s4);background:var(--surface-2);border-radius:var(--r-md);overflow-wrap:anywhere}
+.mthp-sum{width:100%;text-align:left}
+.mthp-sum .it{display:flex;gap:var(--s2);font-size:var(--t-sm);color:var(--ink-2);padding:2px 0}
+.mthp-sum .it svg{color:var(--success);margin-top:2px}
+.mthp-topic .segmented button{min-width:0;padding:0 var(--s2);overflow-wrap:anywhere}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Trợ giúp" data-en="Help" data-ja="ヘルプ">Trợ giúp</h1>
+    <button class="icon-btn" data-go="SCR-SET-ABOUT" aria-label="Phiên bản và pháp lý" data-al-vi="Phiên bản và pháp lý" data-al-en="Version and legal" data-al-ja="バージョンと法的情報"><i data-icon="info"></i></button></header>
+  <div class="banner warn offline-banner" id="offBan"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — đọc câu hỏi thường gặp vẫn được; yêu cầu hỗ trợ sẽ xếp hàng đợi và gửi khi có mạng" data-en="Offline — FAQs still work; support requests are queued and sent when you’re back online" data-ja="オフライン — よくある質問は読めます。サポートへの依頼は順番待ちになり、接続後に送信されます">Ngoại tuyến — đọc câu hỏi thường gặp vẫn được; yêu cầu hỗ trợ sẽ xếp hàng đợi và gửi khi có mạng</span></div>
+  <div class="content" id="scroller"><div class="sx-wrap">
+    <div class="mthp-search"><label class="search"><i data-icon="search" data-c="sm"></i><input id="q" type="search" autocomplete="off" placeholder="Hỏi gì cũng được…" data-ph-vi="Hỏi gì cũng được…" data-ph-en="Ask anything…" data-ph-ja="何でも検索…" aria-label="Tìm trong trợ giúp" data-al-vi="Tìm trong trợ giúp" data-al-en="Search help" data-al-ja="ヘルプを検索"><button class="icon-btn hide" id="qx" aria-label="Xóa tìm kiếm" data-al-vi="Xóa tìm kiếm" data-al-en="Clear search" data-al-ja="検索をクリア"><i data-icon="x" data-c="sm"></i></button></label></div>
+    <div class="mthp-count" id="count" aria-live="polite"></div>
+
+    <div id="tilesBlock">
+      <div class="sx-h" style="padding-top:var(--s2)" data-vi="Bắt đầu nhanh" data-en="Quick start" data-ja="クイックスタート">Bắt đầu nhanh</div>
+      <div class="mthp-tiles">
+        <button class="mthp-tile" data-go="SCR-AUTH-INTRO" style="--c:var(--c1)"><span class="ti"><i data-icon="play" data-c="sm"></i></span><b data-vi="Phát lại giới thiệu" data-en="Replay the intro" data-ja="紹介をもう一度見る">Phát lại giới thiệu</b><span class="s" data-vi="3 trang, 30 giây" data-en="3 pages, 30 seconds" data-ja="3ページ・約30秒">3 trang, 30 giây</span></button>
+        <button class="mthp-tile" data-go="SCR-SET-SETUP" style="--c:var(--c4)"><span class="ti"><i data-icon="sparkle" data-c="sm"></i></span><b data-vi="Tùy chỉnh lần đầu (sau 1.0)" data-en="First-time setup (after 1.0)" data-ja="はじめの設定（1.0以降）">Tùy chỉnh lần đầu (sau 1.0)</b><span class="s" data-vi="4 bước, bỏ qua được" data-en="4 steps, skippable" data-ja="4ステップ・スキップ可">4 bước, bỏ qua được</span></button>
+        <button class="mthp-tile" data-go="SCR-SET-WHATSNEW" style="--c:var(--c5)"><span class="ti"><i data-icon="star" data-c="sm"></i></span><b data-vi="Có gì mới" data-en="What’s new" data-ja="新機能">Có gì mới</b><span class="s" data-vi="Ghi chú phát hành" data-en="Release notes" data-ja="リリースノート">Ghi chú phát hành</span></button>
+        <button class="mthp-tile" data-go="SCR-SET-SHORTCUTS" style="--c:var(--c3)"><span class="ti"><i data-icon="keyboard" data-c="sm"></i></span><b data-vi="Phím tắt iPad (sau 1.0)" data-en="iPad shortcuts (after 1.0)" data-ja="iPadのショートカット（1.0以降）">Phím tắt iPad (sau 1.0)</b><span class="s" data-vi="Giữ phím ⌘ để xem" data-en="Hold ⌘ to see them" data-ja="⌘を長押しで表示">Giữ phím ⌘ để xem</span></button>
+      </div>
+    </div>
+
+    <div class="sx-h" id="faqH" data-vi="Câu hỏi thường gặp" data-en="Frequently asked questions" data-ja="よくある質問">Câu hỏi thường gặp</div>
+    <div class="mthp-faq" id="faq"></div>
+    <div class="mthp-none" id="none"><div class="art" style="width:72px;height:72px;border-radius:24px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center"><i data-icon="search" data-c="lg"></i></div><h3 class="t-title" data-vi="Chưa thấy câu trả lời" data-en="No answer found yet" data-ja="答えが見つかりません">Chưa thấy câu trả lời</h3><p class="t-sm" data-vi="Thử từ khác, hoặc hỏi thẳng đội hỗ trợ — chúng tôi chuyển sẵn câu bạn vừa gõ." data-en="Try another word, or ask the support team directly — we’ll carry over what you typed." data-ja="別の言葉を試すか、サポートに直接質問してください。入力した内容は引き継がれます。">Thử từ khác, hoặc hỏi thẳng đội hỗ trợ — chúng tôi chuyển sẵn câu bạn vừa gõ.</p><button class="btn primary" id="askSup"><i data-icon="mail" data-c="sm"></i><span data-vi="Hỏi hỗ trợ" data-en="Ask support" data-ja="サポートに質問">Hỏi hỗ trợ</span></button></div>
+
+    <div class="sx-h" id="ctH" data-vi="Liên hệ hỗ trợ" data-en="Contact support" data-ja="サポートに連絡">Liên hệ hỗ trợ</div>
+    <div class="sx-sec" id="ctSec">
+     <div class="sx-card">
+      <!-- biểu mẫu -->
+      <div class="mthp-ct show" id="ctForm">
+        <div class="field mthp-topic"><label data-vi="Bạn cần gì?" data-en="What do you need?" data-ja="ご用件は？">Bạn cần gì?</label>
+          <div class="segmented" id="topic"><button class="on" data-tp="bug"><span data-vi="Gặp sự cố" data-en="A problem" data-ja="不具合">Gặp sự cố</span></button><button data-tp="ask"><span data-vi="Câu hỏi" data-en="A question" data-ja="質問">Câu hỏi</span></button><button data-tp="idea"><span data-vi="Góp ý" data-en="An idea" data-ja="ご提案">Góp ý</span></button></div></div>
+        <div class="field mt4"><label for="msg" data-vi="Mô tả ngắn" data-en="Describe it briefly" data-ja="内容を簡単に">Mô tả ngắn</label><textarea class="textarea" id="msg" maxlength="600" placeholder="Bạn đang làm gì và điều gì xảy ra?" data-ph-vi="Bạn đang làm gì và điều gì xảy ra?" data-ph-en="What were you doing, and what happened?" data-ph-ja="何をしていて、何が起きましたか？"></textarea><div class="mthp-cnt" id="cnt">0/600</div></div>
+        <div class="list-item sx-swrow" style="padding-left:0;padding-right:0;background:transparent;box-shadow:none"><span class="lead primary"><i data-icon="shield"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Đính kèm thông tin chẩn đoán" data-en="Attach diagnostic info" data-ja="診断情報を添付">Đính kèm thông tin chẩn đoán</span><span class="t2" style="display:block" data-vi="Giúp hỗ trợ tìm lỗi nhanh hơn. Tùy chọn." data-en="Helps support find the cause faster. Optional." data-ja="原因の特定が早くなります。任意です。">Giúp hỗ trợ tìm lỗi nhanh hơn. Tùy chọn.</span></span><span class="switch-hit"><span class="switch" id="swDiag" role="switch" aria-checked="false" tabindex="0" aria-label="Đính kèm thông tin chẩn đoán" data-al-vi="Đính kèm thông tin chẩn đoán" data-al-en="Attach diagnostic info" data-al-ja="診断情報を添付"></span></span></div>
+        <div class="mthp-diag" id="diag" aria-live="polite">
+          <div class="sx-mini bold" style="margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em" data-vi="Chính xác những gì sẽ được gửi" data-en="Exactly what will be sent" data-ja="送信される内容そのまま">Chính xác những gì sẽ được gửi</div>
+          <div class="mthp-pre" id="diagPre"></div>
+          <div class="mthp-no"><i data-icon="check" data-c="sm"></i><span data-vi="Không gửi nội dung ghi chú, tiêu đề, sự kiện, tên thành viên hay vị trí của bạn." data-en="Your note content, titles, events, member names and location are never sent." data-ja="ノートの内容・タイトル・予定・メンバー名・位置情報は送信されません。">Không gửi nội dung ghi chú, tiêu đề, sự kiện, tên thành viên hay vị trí của bạn.</span></div>
+        </div>
+        <div class="mt-box mt4 t-sm soft"><i data-icon="mail" data-c="sm" style="display:inline-block;vertical-align:-3px"></i> <span data-vi="Hỗ trợ trả lời qua email tài khoản của bạn:" data-en="Support replies to your account email:" data-ja="サポートはアカウントのメールアドレスに返信します：">Hỗ trợ trả lời qua email tài khoản của bạn:</span> <b>quan@example.com</b></div>
+        <button class="btn primary block mt4 disabled" id="btnSend" disabled><i data-icon="mail" data-c="sm"></i><span id="sendT"></span></button>
+        <p class="sx-mini tc mt2" id="sendHint"></p>
+      </div>
+      <!-- đang gửi -->
+      <div class="mthp-state" id="stSend" role="status"><div class="mthp-ring sx-spin"></div><div class="t-h bold" data-vi="Đang gửi tới hỗ trợ…" data-en="Sending to support…" data-ja="サポートに送信中…">Đang gửi tới hỗ trợ…</div><p class="t-sm soft" id="sendingNote"></p></div>
+      <!-- xếp hàng đợi -->
+      <div class="mthp-state" id="stQueue"><div class="mthp-qc"><i data-icon="cloud_off" data-c="lg"></i></div><h2 class="t-title" data-vi="Đã xếp vào hàng đợi" data-en="Queued for sending" data-ja="送信待ちに入れました">Đã xếp vào hàng đợi</h2><p class="soft" data-vi="Máy đang ngoại tuyến nên yêu cầu của bạn được giữ trên máy và tự gửi khi có mạng. Bạn có thể đóng app." data-en="You’re offline, so your request is kept on this device and sent automatically when you’re back online. You can close the app." data-ja="オフラインのため、依頼は端末に保存され、接続されると自動で送信されます。アプリを閉じても大丈夫です。">Máy đang ngoại tuyến nên yêu cầu của bạn được giữ trên máy và tự gửi khi có mạng. Bạn có thể đóng app.</p>
+        <div class="sx-mini" data-vi="Mã yêu cầu sẽ có sau khi gửi" data-en="You’ll get a request ID once it’s sent" data-ja="依頼番号は送信後に表示されます">Mã yêu cầu sẽ có sau khi gửi</div>
+        <div class="sx-btnrow mt2" style="width:100%"><button class="btn tonal" id="qBack"><span data-vi="Sửa lại nội dung" data-en="Edit my message" data-ja="内容を編集">Sửa lại nội dung</span></button><button class="btn outline" id="qOnline"><i data-icon="wifi" data-c="sm"></i><span data-vi="Mô phỏng có mạng lại" data-en="Simulate back online" data-ja="接続回復を再現">Mô phỏng có mạng lại</span></button></div></div>
+      <!-- đã gửi -->
+      <div class="mthp-state" id="stSent"><div class="mthp-okc"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="t-title" data-vi="Đã gửi tới hỗ trợ" data-en="Sent to support" data-ja="サポートに送信しました">Đã gửi tới hỗ trợ</h2>
+        <div class="mthp-tkt" id="tkt">HT-261026-0001</div><div class="sx-mini" data-vi="Mã yêu cầu — hãy giữ lại khi liên hệ lần sau (số liệu minh họa)" data-en="Request ID — keep it for follow-ups (illustrative)" data-ja="依頼番号 — 次回のお問い合わせ時にお伝えください（イメージ）">Mã yêu cầu — hãy giữ lại khi liên hệ lần sau (số liệu minh họa)</div>
+        <div class="mthp-sum mt-box" id="sentSum"></div>
+        <p class="t-sm soft" data-vi="Hỗ trợ sẽ trả lời qua email tài khoản. Bạn không cần làm gì thêm." data-en="Support will reply to your account email. There’s nothing more you need to do." data-ja="サポートからアカウントのメールアドレスに返信します。これ以上の操作は不要です。">Hỗ trợ sẽ trả lời qua email tài khoản. Bạn không cần làm gì thêm.</p>
+        <div class="sx-btnrow" style="width:100%"><button class="btn primary" data-go="SCR-SET-HOME"><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button><button class="btn tonal" id="again"><span data-vi="Gửi yêu cầu khác" data-en="Send another" data-ja="別の依頼を送る">Gửi yêu cầu khác</span></button></div></div>
+     </div>
+    </div>
+
+    <div class="sx-h" data-vi="Cách khác" data-en="Other ways" data-ja="そのほかの方法">Cách khác</div>
+    <div class="sx-sec"><div class="list">
+      <button class="list-item" data-go="SCR-SET-REPORT"><span class="lead"><i data-icon="flag"></i></span><span class="txt"><span class="t1" data-vi="Báo nội dung hoặc người dùng" data-en="Report content or a user" data-ja="内容やユーザーを報告">Báo nội dung hoặc người dùng</span><span class="t2" data-vi="Spam, quấy rối, lộ thông tin cá nhân" data-en="Spam, harassment, exposed personal info" data-ja="スパム・嫌がらせ・個人情報の漏えい">Spam, quấy rối, lộ thông tin cá nhân</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      <button class="list-item" id="mailRow"><span class="lead"><i data-icon="mail"></i></span><span class="txt"><span class="t1" data-vi="Gửi email trực tiếp" data-en="Email us directly" data-ja="メールで直接連絡">Gửi email trực tiếp</span><span class="t2 sx-code">support@teamnotes.example</span></span><span class="trail"><span class="badge warn" data-vi="Chờ O-04" data-en="Pending O-04" data-ja="O-04待ち">Chờ O-04</span></span></button>
+      <button class="list-item" id="webRow"><span class="lead"><i data-icon="link"></i></span><span class="txt"><span class="t1" data-vi="Trung tâm trợ giúp trên web" data-en="Help center on the web" data-ja="Webのヘルプセンター">Trung tâm trợ giúp trên web</span></span><span class="trail"><i data-icon="link" data-c="sm"></i></span></button>
+      <button class="list-item" data-go="SCR-SET-ABOUT"><span class="lead"><i data-icon="info"></i></span><span class="txt"><span class="t1" data-vi="Phiên bản app" data-en="App version" data-ja="アプリのバージョン">Phiên bản app</span><span class="t2" data-vi="1.0.0 (42) · giấy phép mã nguồn mở" data-en="1.0.0 (42) · open-source licences" data-ja="1.0.0 (42)・オープンソースライセンス">1.0.0 (42) · giấy phép mã nguồn mở</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      <button class="list-item" data-go="SCR-AUTH-LEGAL"><span class="lead"><i data-icon="shield"></i></span><span class="txt"><span class="t1" data-vi="Chính sách và điều khoản" data-en="Privacy & terms" data-ja="プライバシーと利用規約">Chính sách và điều khoản</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+    </div></div>
+    <p class="tc t-xs muted mt6" style="padding:0 var(--s5) var(--s4)" data-vi="Hỗ trợ bằng Tiếng Việt · 日本語 · English (chờ G1 xác nhận)" data-en="Support in Tiếng Việt · 日本語 · English (pending G1)" data-ja="対応言語：Tiếng Việt · 日本語 · English（G1で確認待ち）">Hỗ trợ bằng Tiếng Việt · 日本語 · English (chờ G1 xác nhận)</p>
+  </div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_mt.js"></script>
+<script>
+(function(){
+var t=MT.t,$=MT.$,$$=MT.$$,esc=MT.esc;
+function T3(a,b,c){return {vi:a,en:b,ja:c}}
+/* 10 câu hỏi thường gặp. a = đoạn trả lời; go = màn hình liên quan; kw = từ đồng nghĩa (đủ ba ngôn ngữ) */
+var FAQ=[
+ {i:'user_plus',q:T3('Mời thành viên mới vào không gian thế nào?','How do I invite someone to my workspace?','ワークスペースにメンバーを招待するには？'),
+  a:T3('Mở Không gian làm việc → Mời thành viên, rồi gửi liên kết hoặc nhập email và chọn vai trò. Liên kết có hạn dùng và thu hồi được bất cứ lúc nào; người nhận chạm vào là vào đúng không gian của bạn.','Open the workspace → Invite people, then share a link or type an email and pick a role. Links expire and can be revoked at any time; whoever taps the link lands in your workspace.','ワークスペース →「メンバーを招待」で、リンクを共有するかメールを入力して役割を選びます。リンクには有効期限があり、いつでも無効にできます。'),
+  go:'SCR-WS-INVITE',gl:T3('Mời thành viên','Invite people','メンバーを招待'),kw:'moi them thanh vien invite add member link email 招待 追加 参加'},
+ {i:'cloud_off',q:T3('Không có mạng thì có dùng được không?','Does it work without a connection?','ネットがなくても使えますか？'),
+  a:T3('Được. Ghi chú và lịch đã tải về máy vẫn xem và sửa như bình thường. Thay đổi của bạn xếp hàng đợi và đồng bộ khi có mạng. Việc cần mạng (mời người, đổi vai trò, xuất dữ liệu) sẽ báo rõ thay vì im lặng thất bại.','Yes. Notes and calendar already on your device can be viewed and edited as usual. Your changes queue up and sync when you’re back online. Things that need a connection (inviting, changing roles, exporting) say so clearly instead of failing silently.','はい。端末に保存済みのノートとカレンダーは、いつも通り閲覧・編集できます。変更は順番待ちになり、接続後に同期されます。接続が必要な操作（招待・役割変更・エクスポート）は、黙って失敗せずはっきり知らせます。'),
+  go:'SCR-SYNC-OFFLINE',gl:T3('Xem dữ liệu ngoại tuyến','See offline data','オフラインのデータを見る'),kw:'ngoai tuyen offline mat mang khong co mang wifi dong bo sync オフライン 同期 圏外'},
+ {i:'shield',q:T3('Ai được xem, ai được sửa? Đổi quyền thế nào?','Who can view or edit? How do I change roles?','誰が閲覧・編集できる？役割の変更方法は？'),
+  a:T3('Có 5 vai trò: Chủ sở hữu, Quản trị viên, Người chỉnh sửa, Người bình luận, Người xem. Chủ sở hữu và Quản trị viên đổi vai trò trong Thành viên. Bảng quyền theo vai trò xem ở bên dưới — nút nào bạn không có quyền sẽ ẩn hoặc khóa kèm lý do.','There are 5 roles: Owner, Admin, Editor, Commenter and Viewer. Owners and Admins change roles under Members. See the permission table below — any control you can’t use is hidden or locked with a reason.','役割は5種類：オーナー、管理者、編集者、コメント可、閲覧者。役割の変更はメンバー画面でオーナーと管理者が行います。権限の一覧は下のリンクから。使えない操作は非表示、または理由付きでロックされます。'),
+  go:'SCR-WS-ROLES',gl:T3('Xem quyền theo vai trò','See what each role can do','役割ごとの権限を見る'),kw:'quyen vai tro role permission admin viewer editor chu so huu doi quyen 権限 役割 管理者'},
+ {i:'trash',q:T3('Xóa tài khoản thì chuyện gì xảy ra?','What happens if I delete my account?','アカウントを削除するとどうなりますか？'),
+  a:T3('Hồ sơ và cài đặt cá nhân của bạn bị xóa. Ghi chú bạn viết trong không gian của người khác vẫn ở lại cho họ. Nếu bạn là Chủ sở hữu, hãy chuyển quyền hoặc xóa không gian trước. Bạn sẽ đăng nhập lại để xác nhận; trước đó có thể xuất dữ liệu.','Your profile and personal settings are deleted. Notes you wrote in other people’s workspaces stay with them. If you’re an Owner, transfer ownership or delete the workspace first. You’ll sign in again to confirm; you can export your data beforehand.','プロフィールと個人設定は削除されます。ほかの人のワークスペースに書いたノートは、その人たちのもとに残ります。オーナーの場合は、先にオーナー権限を移すかワークスペースを削除してください。確認のため再ログインが必要です。事前にデータをエクスポートできます。'),
+  go:'SCR-AUTH-DELETE-INFO',gl:T3('Xem hậu quả xóa tài khoản','See what deletion means','削除の影響を見る'),kw:'xoa tai khoan delete account xoa du lieu quyen rieng tu アカウント削除 退会'},
+ {i:'share',q:T3('Gửi lời mời qua Zalo hoặc LINE được không?','Can I send invites through Zalo or LINE?','ZaloやLINEで招待を送れますか？'),
+  a:T3('Được. Ở màn Mời thành viên chọn Chia sẻ → Zalo hoặc LINE. Thẻ xem trước trong chat chỉ hiện tên không gian, không lộ nội dung ghi chú. Người nhận chạm vào để mở app, hoặc tải app nếu chưa cài.','Yes. On the Invite screen choose Share → Zalo or LINE. The preview card in the chat only shows the workspace name, never note content. The recipient taps it to open the app, or to download it if they haven’t yet.','はい。招待画面で「共有」→ ZaloまたはLINEを選びます。チャットのプレビューにはワークスペース名だけが表示され、ノートの内容は出ません。受け取った人はタップしてアプリを開く（未インストールならダウンロード）ことができます。'),
+  go:'SCR-SHARE-INVITE',gl:T3('Chia sẻ lời mời','Share an invite','招待を共有'),kw:'zalo line chia se share moi invite tin nhan chat ライン 共有 招待'},
+ {i:'video',q:T3('Họp trực tiếp trên nhiều thiết bị hoạt động thế nào?','How does a live meeting across devices work?','複数端末でのライブ会議はどう動きますか？'),
+  a:T3('Mở sự kiện và bắt đầu họp: người dùng iPad vẽ và ghi bằng bút, người dùng điện thoại gõ nhanh biên bản, người chỉ xem theo dõi và giơ tay. Quyền vẫn theo vai trò — Người xem và Người bình luận không vẽ hay gõ vào bảng.','Open an event and start the meeting: iPad users draw and write with a pen, phone users type minutes quickly, viewers follow along and raise a hand. Permissions still follow roles — Viewers and Commenters can’t draw or type on the board.','予定を開いて会議を始めます。iPadではペンで描いて書き込み、スマホではすばやく議事録を入力、閲覧者は見守って挙手できます。権限は役割どおりで、閲覧者とコメント可のメンバーはボードに描いたり入力したりできません。'),
+  go:'SCR-LIVE-JOIN',gl:T3('Thử họp trực tiếp (sau 1.0, lát cắt LIVE)','Try a live meeting (after 1.0, LIVE slice)','ライブ会議を試す（1.0以降・LIVEスライス）'),kw:'hop truc tiep live meeting ipad ve but bang bien ban 会議 ライブ ペン 議事録'},
+ {i:'trash',q:T3('Lỡ xóa nhầm ghi chú, lấy lại thế nào?','I deleted a note by mistake — how do I get it back?','ノートを間違って削除しました。復元できますか？'),
+  a:T3('Vào Thùng rác và chạm Khôi phục. Mặc định ghi chú ở lại trong thùng rác 30 ngày; Quản trị viên đổi được thời gian này trong cài đặt không gian. Hết hạn thì xóa hẳn và không lấy lại được.','Open Trash and tap Restore. By default notes stay in the trash for 30 days; Admins can change this in workspace settings. After that they’re gone for good.','「ゴミ箱」を開いて「復元」をタップします。ノートは初期設定で30日間ゴミ箱に残り、管理者はワークスペース設定でこの期間を変更できます。期限を過ぎると完全に削除され、復元できません。'),
+  go:'SCR-NOTE-TRASH',gl:T3('Mở Thùng rác','Open Trash','ゴミ箱を開く'),kw:'thung rac xoa nham khoi phuc lay lai restore trash delete recover ゴミ箱 復元 削除'},
+ {i:'globe',q:T3('Giờ nhắc bị lệch vì múi giờ, sửa sao?','My reminders are off because of time zones — what do I do?','タイムゾーンのせいで通知の時刻がずれます。どうすれば？'),
+  a:T3('Sự kiện nhớ múi giờ của chính nó, nên khi bạn đi Tokyo giờ họp vẫn đúng. Nếu hay làm việc với đồng đội ở nước khác, hãy đặt Múi giờ thứ hai trong Ngôn ngữ và khu vực để xem hai giờ cạnh nhau.','Events remember their own time zone, so a meeting stays correct when you fly to Tokyo. If you often work with teammates abroad, set a Second time zone under Language & region to see both times side by side.','予定は自分のタイムゾーンを記憶しているので、東京へ移動しても会議の時刻は正しいままです。海外のチームと働く方は、「言語と地域」で2つ目のタイムゾーンを設定すると、2つの時刻を並べて確認できます。'),
+  go:'SCR-SET-REGION',gl:T3('Đặt múi giờ thứ hai','Set a second time zone','2つ目のタイムゾーンを設定'),kw:'mui gio gio nhac lech timezone time zone reminder tokyo ngay dau tuan タイムゾーン 時差 通知 時刻'},
+ {i:'download',q:T3('Xuất dữ liệu của không gian ra tệp được không?','Can I export my workspace data to a file?','ワークスペースのデータをファイルに出力できますか？'),
+  a:T3('Được, dành cho Chủ sở hữu. Chọn Xuất dữ liệu trong Cài đặt, app gom ghi chú, lịch và tệp thành một gói để tải về. Cần có mạng; gói sẵn sàng thì bạn nhận thông báo.','Yes, for Owners. Choose Export data in Settings and the app bundles notes, calendar and files into one package to download. It needs a connection; you’re notified when it’s ready.','はい、オーナーが利用できます。設定の「データをエクスポート」を選ぶと、ノート・カレンダー・ファイルが1つのパッケージにまとめられ、ダウンロードできます。接続が必要で、準備ができたら通知されます。'),
+  go:'SCR-SET-EXPORT',gl:T3('Xuất dữ liệu','Export data','データをエクスポート'),kw:'xuat du lieu export backup sao luu tai ve download zip エクスポート バックアップ'},
+ {i:'crown',q:T3('Gói miễn phí giới hạn những gì? Nâng cấp thế nào?','What does the free plan limit? How do I upgrade?','無料プランの制限は？アップグレードの方法は？'),
+  a:T3('Gói miễn phí có giới hạn về số thành viên và dung lượng; khi chạm giới hạn, dữ liệu của bạn vẫn an toàn — bạn chỉ chưa thêm được mục mới. Chi tiết gói và giá đang chờ quyết định ở Gate G1, nên màn hình Gói hiện là bản nháp.','The free plan limits members and storage; when you hit a limit your data stays safe — you just can’t add more. Plan details and prices are pending the G1 gate, so the Plan screen is still a draft.','無料プランにはメンバー数と容量の上限があります。上限に達してもデータは安全で、新しい項目を追加できなくなるだけです。プランの詳細と価格はG1ゲートの決定待ちのため、プラン画面はまだ草案です。'),
+  go:'SCR-PLAN-CURRENT',gl:T3('Xem gói hiện tại','See your plan','現在のプランを見る'),kw:'goi plan nang cap upgrade gia mien phi free gioi han limit dung luong プラン アップグレード 無料 制限'}
+];
+var st={q:'',open:-2,topic:'bug',diag:false,view:'form',back:false,sentCode:null,sentAtt:false};
+function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase()}
+FAQ.forEach(function(f){f.hay=norm([f.q.vi,f.q.en,f.q.ja,f.a.vi,f.a.en,f.a.ja,f.gl.vi,f.gl.en,f.gl.ja,f.kw].join(' '))});
+function offNow(){return TCN.params.offline==='1'||(TCN.params.state==='offline'&&!st.back)}
+function match(f){var toks=norm(st.q).split(/\s+/).filter(Boolean);return toks.every(function(w){return f.hay.indexOf(w)>=0})}
+
+/* ---------- FAQ ---------- */
+function drawFaq(){
+  var q=st.q.trim(),list=FAQ.map(function(f,i){return {f:f,i:i}}).filter(function(x){return !q||match(x.f)});
+  $('#tilesBlock').classList.toggle('hide',!!q);
+  $('#faqH').textContent=q?t('Kết quả','Results','検索結果'):t('Câu hỏi thường gặp','Frequently asked questions','よくある質問');
+  $('#count').textContent=q?(list.length?t(list.length+' câu trả lời',list.length+(list.length>1?' answers':' answer'),list.length+'件の回答'):''):'';
+  $('#qx').classList.toggle('hide',!q);
+  $('#none').classList.toggle('show',!!q&&!list.length);
+  var open=st.open;if(open===-2)open=(q&&list.length)?list[0].i:-1;else if(open>=0&&!list.some(function(x){return x.i===open}))open=(q&&list.length)?list[0].i:-1;
+  var h=list.map(function(x){var f=x.f,o=x.i===open;
+    return '<div class="mthp-q'+(o?' open':'')+'" data-i="'+x.i+'"><button aria-expanded="'+o+'" data-qb="'+x.i+'"><span class="qi">'+TCN.icon(f.i,'sm')+'</span><span class="qt">'+esc(MT.T(f.q))+'</span><span class="cv">'+TCN.icon('chevron_d','sm')+'</span></button><div class="mthp-a"><div><div class="in"><p>'+esc(MT.T(f.a))+'</p><button class="btn tonal sm" data-go="'+f.go+'">'+TCN.icon('arrow_r','sm')+'<span>'+esc(MT.T(f.gl))+'</span></button>'
+     +'<div class="fb"><span>'+esc(t('Có giúp ích không?','Was this helpful?','お役に立ちましたか？'))+'</span><button class="btn text sm" data-fb="y" data-q="'+x.i+'">'+esc(t('Có','Yes','はい'))+'</button><button class="btn text sm" data-fb="n" data-q="'+x.i+'">'+esc(t('Chưa','Not yet','いいえ'))+'</button></div></div></div></div></div>'}).join('');
+  TCN.render('#faq',h);
+}
+$('#faq').addEventListener('click',function(e){
+  var b=e.target.closest('[data-qb]');if(b){var i=parseInt(b.getAttribute('data-qb'),10),el=b.closest('.mthp-q'),was=el.classList.contains('open');
+    $$('#faq .mthp-q').forEach(function(x){x.classList.remove('open');x.querySelector('[data-qb]').setAttribute('aria-expanded','false')});
+    if(!was){el.classList.add('open');b.setAttribute('aria-expanded','true');st.open=i}else st.open=-1;return}
+  var f=e.target.closest('[data-fb]');if(f){var qi=parseInt(f.getAttribute('data-q'),10);
+    if(f.getAttribute('data-fb')==='y')TCN.toast({vi:'Cảm ơn bạn! Phản hồi giúp bọn mình viết rõ hơn.',en:'Thanks! Your feedback helps us write clearer answers.',ja:'ありがとうございます。回答の改善に役立てます。'});
+    else{$('#msg').value=t('Câu hỏi: ','Question: ','質問：')+MT.T(FAQ[qi].q)+'\n'+t('Câu trả lời chưa đủ vì: ','The answer wasn’t enough because: ','回答が足りない点：');$('#msg').dispatchEvent(new Event('input'));st.topic='ask';drawTopic();$('#ctH').scrollIntoView({behavior:MT.motion()?'smooth':'auto',block:'start'});TCN.toast({vi:'Mình đã chuyển câu hỏi xuống phần liên hệ',en:'I’ve carried your question down to the contact form',ja:'質問を連絡フォームに引き継ぎました'})}}
+});
+$('#q').addEventListener('input',function(){st.q=this.value;drawFaq()});
+$('#qx').addEventListener('click',function(){$('#q').value='';st.q='';drawFaq();$('#q').focus()});
+$('#askSup').addEventListener('click',function(){$('#msg').value=st.q?t('Mình đang tìm: ','I was looking for: ','探していたこと：')+st.q+'\n':$('#msg').value;$('#msg').dispatchEvent(new Event('input'));st.topic='ask';drawTopic();$('#ctH').scrollIntoView({behavior:MT.motion()?'smooth':'auto',block:'start'});$('#msg').focus()});
+
+/* ---------- liên hệ hỗ trợ ---------- */
+function osName(){return /android|pixel|fold|tablet/i.test(TCN.params.dev)?'Android 15':'iOS 19.1'}
+function syncTxt(){return offNow()?t('Ngoại tuyến · 3 thay đổi chờ đồng bộ','Offline · 3 changes waiting to sync','オフライン · 3件の変更が同期待ち'):t('Đã đồng bộ 14:32 · 0 thay đổi chờ','Synced 2:32 PM · 0 changes waiting','同期済み 14:32 · 待機中の変更0件')}
+function diagLines(){return [[t('Ứng dụng','App','アプリ'),'Team Calendar Notes 1.0.0 (42)'],[t('Hệ điều hành','Operating system','OS'),osName()],[t('Tình trạng đồng bộ','Sync status','同期の状態'),syncTxt()]]}
+function drawDiag(){
+  $('#diagPre').innerHTML=diagLines().map(function(l){return '<div><span class="k">'+esc(l[0])+':</span> '+esc(l[1])+'</div>'}).join('');
+  $('#diag').classList.toggle('show',st.diag);
+}
+function drawTopic(){$$('#topic button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tp')===st.topic)})}
+$('#topic').addEventListener('click',function(e){var b=e.target.closest('[data-tp]');if(b)st.topic=b.getAttribute('data-tp')});
+function canSend(){return $('#msg').value.trim().length>=10}
+function updSend(){
+  var ok=canSend(),b=$('#btnSend'),off=offNow();b.disabled=!ok;b.classList.toggle('disabled',!ok);
+  $('#sendT').textContent=off?t('Xếp hàng gửi khi có mạng','Queue to send when online','接続時に送信するよう予約'):t('Gửi tới hỗ trợ','Send to support','サポートに送信');
+  $('#sendHint').textContent=ok?'':t('Viết ít nhất 10 ký tự để gửi.','Write at least 10 characters to send.','10文字以上入力すると送信できます。');
+  $('#cnt').textContent=$('#msg').value.length+'/600';
+  var bn=$('#offBan');bn.classList.toggle('offline-banner',false);bn.style.display=offNow()?'flex':'none';
+}
+$('#msg').addEventListener('input',function(){MT.lsSet('help-draft',this.value);updSend()});
+document.addEventListener('tcn:change',function(e){if(e.target.id==='swDiag'){st.diag=e.target.classList.contains('on');drawDiag()}});
+function view(v){st.view=v;$('#ctForm').classList.toggle('show',v==='form');$('#stSend').classList.toggle('show',v==='send');$('#stQueue').classList.toggle('show',v==='queue');$('#stSent').classList.toggle('show',v==='sent')}
+function ticket(){if(st.sentCode)return st.sentCode;var d=new Date(),p=function(n){return ('0'+n).slice(-2)};st.sentCode='HT-'+p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+'-'+('000'+(Math.floor(Math.random()*900)+17)).slice(-4);return st.sentCode}
+function drawSent(){
+  $('#tkt').textContent=ticket();
+  var lines=[t('Nội dung bạn viết','The message you wrote','入力した内容'),t('Email trả lời: quan@example.com','Reply-to email: quan@example.com','返信先メール：quan@example.com')];
+  if(st.sentAtt)diagLines().forEach(function(l){lines.push(l[0]+': '+l[1])});else lines.push(t('Không đính kèm thông tin chẩn đoán','No diagnostic info attached','診断情報は添付されていません'));
+  $('#sentSum').innerHTML='<div class="sx-mini bold" style="text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">'+esc(t('Đã gửi kèm','What was sent','送信した内容'))+'</div>'+lines.map(function(l){return '<div class="it">'+TCN.icon('check','sm')+'<span>'+esc(l)+'</span></div>'}).join('')+'<div class="it">'+TCN.icon('shield','sm')+'<span>'+esc(t('Không có nội dung ghi chú của bạn','No note content of yours','ノートの内容は含まれません'))+'</span></div>';
+}
+function doSend(){
+  if(!canSend())return;st.sentAtt=st.diag;
+  if(offNow()){view('queue');TCN.toast({vi:'Đã xếp hàng đợi — sẽ gửi khi có mạng',en:'Queued — it will send when you’re online',ja:'送信待ちにしました。接続後に送信されます'});TCN.goal('help-queued');return}
+  $('#sendingNote').textContent=st.diag?t('Đang đính kèm 3 dòng thông tin chẩn đoán','Attaching 3 lines of diagnostic info','診断情報3行を添付中'):t('Không đính kèm thông tin chẩn đoán','No diagnostic info attached','診断情報は添付しません');
+  view('send');
+  setTimeout(function(){view('sent');drawSent();MT.lsSet('help-draft','');TCN.goal('help-sent')},MT.motion()?1500:200);
+}
+$('#btnSend').addEventListener('click',doSend);
+$('#qBack').addEventListener('click',function(){view('form')});
+$('#qOnline').addEventListener('click',function(){st.back=true;if(TCN.params.offline==='1')TCN.request({offline:'0'});updSend();drawDiag();flush()});
+function flush(){if(st.view!=='queue'||offNow())return;view('send');$('#sendingNote').textContent=t('Có mạng lại — đang gửi yêu cầu đã xếp hàng','Back online — sending your queued request','接続が回復しました。予約した依頼を送信中');setTimeout(function(){view('sent');drawSent();MT.lsSet('help-draft','');TCN.toast({vi:'Đã gửi yêu cầu đang chờ',en:'Queued request sent',ja:'待機中の依頼を送信しました'});TCN.goal('help-sent')},MT.motion()?1300:200)}
+$('#again').addEventListener('click',function(){$('#msg').value='';MT.lsSet('help-draft','');st.sentCode=null;$('#swDiag').classList.remove('on');$('#swDiag').setAttribute('aria-checked','false');st.diag=false;drawDiag();updSend();view('form')});
+$('#mailRow').addEventListener('click',function(){MT.clip('support@teamnotes.example',function(){TCN.toast({vi:'Đã chép địa chỉ hỗ trợ (chờ O-04 chốt email thật)',en:'Support address copied (real email pending O-04)',ja:'サポートのアドレスをコピーしました（本番メールはO-04待ち）'})})});
+$('#webRow').addEventListener('click',function(){if(offNow())TCN.toast({vi:'Đang ngoại tuyến, chưa mở được liên kết web',en:'You’re offline, so the web link can’t open',ja:'オフラインのためWebリンクを開けません'});else TCN.toast({vi:'Mở trình duyệt…',en:'Opening browser…',ja:'ブラウザーを開いています…'})});
+window.addEventListener('tcn:params',function(){drawFaq();drawDiag();updSend();flush()});
+
+/* ---------- khởi động theo ?state= ---------- */
+var d=MT.lsGet('help-draft');if(d)$('#msg').value=d;
+if(TCN.params.state==='search'){st.q={vi:'ngoại tuyến',en:'offline',ja:'オフライン'}[TCN.params.lang]||'offline';$('#q').value=st.q}
+if(TCN.params.state==='sent'){view('sent');st.sentAtt=true;st.diag=true;drawSent()}
+drawFaq();drawDiag();updSend();
+if(TCN.params.state==='sent'){$('#swDiag').classList.add('on');$('#swDiag').setAttribute('aria-checked','true');setTimeout(function(){$('#ctH').scrollIntoView({block:'start'})},60)}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thùng rác</title>
+<meta name="scr-id" content="SCR-NOTE-TRASH">
+<meta name="scr-title" content="Thùng rác">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0311,US-0312,US-0309">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.tr-wrap{max-width:680px;margin:0 auto;width:100%}
+.tr-info{margin:var(--s2) var(--s4) var(--s2);border-radius:var(--r-md)}
+.tr-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);margin:0 var(--s4) var(--s3);padding:var(--s3) var(--s4) var(--s3);transition:transform .5s var(--ease),opacity .45s,max-height .5s var(--ease),margin .5s;max-height:320px;position:relative}
+.tr-card.fly-up{transform:translate(-18%,-60px) scale(.7);opacity:0;max-height:0;margin-bottom:0;padding-top:0;padding-bottom:0;overflow:hidden}
+.tr-card.fly-away{transform:translateX(120%) rotate(14deg);opacity:0;max-height:0;margin-bottom:0;padding-top:0;padding-bottom:0;overflow:hidden}
+.tr-card.fade{opacity:0;max-height:0;margin-bottom:0;padding-top:0;padding-bottom:0;overflow:hidden}
+.tr-top{display:flex;gap:var(--s3);align-items:center;width:100%;text-align:left;min-height:56px}
+.tr-ring{--p:50;--c:var(--primary);width:52px;height:52px;border-radius:50%;flex:none;background:conic-gradient(var(--c) calc(var(--p) * 1%),var(--surface-3) 0);display:flex;align-items:center;justify-content:center;position:relative;transition:--p .6s}
+.tr-ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--surface)}
+.tr-ring b{position:relative;font-size:var(--t-sm);line-height:1;text-align:center}
+.tr-ring b small{display:block;font-size:var(--t-xs);font-weight:600;color:var(--ink-3);margin-top:1px}
+.tr-ring.warn{--c:var(--warn)}.tr-ring.danger{--c:var(--danger);animation:trPulse 1.6s infinite}
+@keyframes trPulse{50%{transform:scale(1.06)}}
+.tr-acts{display:flex;gap:var(--s2);margin-top:var(--s2);flex-wrap:wrap}
+.tr-acts .btn{flex:1;min-width:130px}
+.tr-meta{font-size:var(--t-xs);color:var(--ink-3)}
+.tr-demo{margin:var(--s5) var(--s4) 0;padding:var(--s4);border-radius:var(--r-lg);background:var(--surface-2)}
+.tr-pv{white-space:pre-line;color:var(--ink-2);font-size:var(--t-sm);background:var(--bg);border-radius:var(--r-md);padding:var(--s3);box-shadow:inset 0 0 0 1px var(--line);max-height:200px;overflow:auto}
+</style>
+</head>
+<body data-shell="notes">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Thùng rác" data-en="Trash" data-ja="ゴミ箱">Thùng rác</h1>
+    <button class="btn text" id="restAll" data-role-min="editor" data-vi="Khôi phục tất cả" data-en="Restore all" data-ja="すべて復元">Khôi phục tất cả</button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — khôi phục được; xóa vĩnh viễn cần mạng" data-en="Offline — you can restore; deleting permanently needs a connection" data-ja="オフライン — 復元は可能。完全に削除するには接続が必要です">Ngoại tuyến — khôi phục được; xóa vĩnh viễn cần mạng</span></div>
+  <div class="content" id="scroller"><div class="tr-wrap">
+    <div class="banner tr-info"><i data-icon="trash" data-c="sm"></i><span data-vi="Ghi chú ở đây được giữ 30 ngày rồi tự xóa hẳn." data-en="Notes stay here for 30 days, then are deleted for good." data-ja="ここのノートは30日間保持され、その後完全に削除されます。">Ghi chú ở đây được giữ 30 ngày rồi tự xóa hẳn.</span></div>
+    <div class="banner tr-info" data-role-max="commenter" style="background:var(--surface-2);color:var(--ink-2)"><i data-icon="eye" data-c="sm"></i><span data-vi="Bạn chỉ có quyền xem: đọc được nhưng không khôi phục hay xóa." data-en="View access: you can read but not restore or delete." data-ja="閲覧のみ：読むことはできますが、復元・削除はできません。">Bạn chỉ có quyền xem: đọc được nhưng không khôi phục hay xóa.</span></div>
+    <div id="lst" style="padding-top:var(--s3)"></div>
+    <div class="tc" id="purgeAll" style="padding:0 var(--s4)"></div>
+    <div class="tr-demo" id="demo">
+      <div class="row"><i data-icon="clock" data-c="sm"></i><b data-vi="Mô phỏng: tua nhanh thời gian" data-en="Simulation: fast-forward time" data-ja="シミュレーション：時間を進める">Mô phỏng: tua nhanh thời gian</b></div>
+      <input class="slider mt2" id="shift" type="range" min="0" max="30" value="0" data-al-vi="Số ngày tua nhanh" data-al-en="Days to fast-forward" data-al-ja="進める日数" aria-label="Số ngày">
+      <div class="t-xs muted" id="shiftTxt"></div>
+    </div>
+    <div style="height:32px"></div>
+  </div></div>
+</div></div>
+
+<div class="dialog" id="dPurge">
+  <h3 id="dPurgeH"></h3>
+  <p id="dPurgeP"></p>
+  <div class="d-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn danger" id="dPurgeGo" data-vi="Xóa vĩnh viễn" data-en="Delete permanently" data-ja="完全に削除">Xóa vĩnh viễn</button></div>
+</div>
+<div class="sheet" id="sPv">
+  <div class="grab"></div>
+  <div class="sheet-h" id="pvH"></div>
+  <div class="sheet-body" id="pvB"></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,N_DAYS=30,shift=0,pending=null;
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var ITEMS=P.state==='empty'?[]:[
+ {id:'t1',title:'Retro sprint 11',by:'u2',ago:2,folder:'Họp hằng tuần',color:'var(--c2)',body:'Tốt: demo trơn tru.\nCần cải thiện: họp quá dài.\nHành động: giới hạn 45 phút.'},
+ {id:'t2',title:'Menu thử nghiệm quán mới',by:'u6',ago:7,folder:'',color:'var(--c7)',body:'Bún chả, nem rán, chè đậu xanh.\nGiá dự kiến 65.000đ/suất.'},
+ {id:'t3',title:'旧仕様メモ（ログイン画面）',by:'u3',ago:12,folder:'Ý tưởng sản phẩm',color:'var(--c3)',body:'旧仕様：メールとパスワードでログイン。\n新仕様：GoogleとAppleのみ。'},
+ {id:'t4',title:'Danh sách khách hàng Hà Nội',by:'u4',ago:24,folder:'Khách hàng cũ',folderGone:true,color:'var(--c5)',body:'Công ty A — anh Hùng\nCông ty B — chị Lan\n(Thư mục “Khách hàng cũ” đã bị xóa.)'},
+ {id:'t5',title:'Ý tưởng logo bản nháp',by:'u1',ago:29,folder:'Ý tưởng sản phẩm',color:'var(--c4)',body:'Ba hướng: hoa mai, bút mực, lịch tờ.\nChốt hoa mai + bút mực.'}
+];
+function left(i){return N_DAYS-i.ago-shift}
+function who(i){return TCN.user(i.by).name}
+function ago(d){return d===0?S('hôm nay','today','今日'):S(d+' ngày trước',d+(d===1?' day ago':' days ago'),d+'日前')}
+function canRestore(){return TCN.can('editor')}
+function canPurge(){return TCN.can('admin')}
+function card(i){
+  var l=left(i),pct=Math.max(0,l/N_DAYS*100),cls=l<=1?'danger':l<=7?'warn':'';
+  var txt=l<=1?S('Hết hạn ngày mai','Expires tomorrow','明日で完全削除'):S('Còn '+l+' ngày',''+l+' days left','残り'+l+'日');
+  return '<div class="tr-card" data-id="'+i.id+'"><button class="tr-top" data-pv="'+i.id+'"><span class="tr-ring '+cls+'" style="--p:'+pct.toFixed(0)+'"><b>'+l+'<small>'+S('ngày','days','日')+'</small></b></span><span class="grow" style="min-width:0"><span class="t-h bold ellipsis" style="display:block">'+esc(i.title)+'</span><span class="tr-meta" style="display:block">'+S(esc(who(i))+' đã xóa · '+ago(i.ago),esc(who(i))+' deleted · '+ago(i.ago),esc(who(i))+' が削除 · '+ago(i.ago))+'</span><span class="tr-meta" style="display:block;'+(l<=7?'color:'+(l<=1?'var(--danger)':'var(--warn)')+';font-weight:650':'')+'">'+txt+(i.folder?' · '+esc(i.folder):'')+'</span></span><span style="color:var(--ink-3);display:flex"><i data-icon="chevron_r" data-c="sm"></i></span></button>'+
+   ((canRestore()||canPurge())?'<div class="tr-acts"><button class="btn tonal sm" data-role-min="editor" data-rest="'+i.id+'"><i data-icon="undo" data-c="sm"></i><span>'+S('Khôi phục','Restore','復元')+'</span></button><button class="btn danger-soft sm online-only" data-role-min="admin" data-purge="'+i.id+'"><i data-icon="trash" data-c="sm"></i><span>'+S('Xóa vĩnh viễn','Delete permanently','完全に削除')+'</span></button></div>':'')+'</div>';
+}
+function render(){
+  var vis=ITEMS.filter(function(i){return left(i)>0&&!i.gone});
+  document.getElementById('restAll').classList.toggle('hide',!vis.length||!canRestore());
+  document.getElementById('demo').style.display=ITEMS.length?'':'none';
+  if(!vis.length){
+    TCN.render('#lst','<div class="empty"><div class="art"><i data-icon="trash" data-c="lg"></i></div><h3>'+S('Thùng rác trống','Trash is empty','ゴミ箱は空です')+'</h3><p>'+S('Ghi chú bạn xóa sẽ nằm ở đây 30 ngày trước khi mất hẳn.','Notes you delete stay here for 30 days before they’re gone for good.','削除したノートは30日間ここに残り、その後完全に削除されます。')+'</p><button class="btn tonal" data-go="SCR-NOTE-LIST" data-t="pop"><span>'+S('Về danh sách ghi chú','Back to notes','ノート一覧へ')+'</span></button></div>');
+    TCN.render('#purgeAll','');return;
+  }
+  TCN.render('#lst',vis.map(card).join(''));
+  TCN.render('#purgeAll',canPurge()?'<button class="btn text online-only" data-purge-all="1" style="color:var(--danger)"><i data-icon="trash" data-c="sm"></i><span>'+S('Dọn thùng rác ('+vis.length+')','Empty trash ('+vis.length+')','ゴミ箱を空にする（'+vis.length+'）')+'</span></button>':'');
+}
+function get(id){return ITEMS.filter(function(i){return i.id===id})[0]}
+function animOut(id,cls,cb){var el=document.querySelector('.tr-card[data-id="'+id+'"]');if(!el||P.motion==='1'){cb();return}el.classList.add(cls);setTimeout(cb,520)}
+function restore(i){
+  var where=i.folder&&!i.folderGone?S('“'+i.folder+'”','“'+i.folder+'”','「'+i.folder+'」'):S('danh sách chính','the main list','メイン一覧');
+  TCN.close();
+  animOut(i.id,'fly-up',function(){i.gone=true;render();TCN.goal('note-restore');
+    TCN.toast({vi:'Đã khôi phục về '+(i.folder&&!i.folderGone?'“'+i.folder+'”':'danh sách chính')+(i.folderGone?' (thư mục cũ đã mất)':'')+' cùng lịch sử phiên bản',en:'Restored to '+(i.folder&&!i.folderGone?'“'+i.folder+'”':'the main list')+(i.folderGone?' (old folder is gone)':'')+' with version history',ja:(i.folder&&!i.folderGone?'「'+i.folder+'」':'メイン一覧')+'に履歴ごと復元しました'+(i.folderGone?'（元のフォルダーは削除済み）':'')},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){i.gone=false;render()},ms:4500})});
+}
+function askPurge(list){
+  pending=list;
+  var one=list.length===1;
+  document.getElementById('dPurgeH').textContent=one?S('Xóa vĩnh viễn “'+list[0].title+'”?','Delete “'+list[0].title+'” permanently?','「'+list[0].title+'」を完全に削除しますか？'):S('Xóa vĩnh viễn '+list.length+' ghi chú?','Delete '+list.length+' notes permanently?',list.length+'件のノートを完全に削除しますか？');
+  document.getElementById('dPurgeP').textContent=S('Không thể khôi phục, kể cả lịch sử phiên bản. Thao tác này cần kết nối mạng.','This can’t be undone, including version history. Requires a connection.','元に戻せません（バージョン履歴も含む）。この操作には接続が必要です。');
+  TCN.open('dPurge');
+}
+document.addEventListener('click',function(e){
+  var t=e.target,x;
+  if(x=t.closest('[data-rest]')){restore(get(x.getAttribute('data-rest')));return}
+  if(x=t.closest('[data-purge]')){askPurge([get(x.getAttribute('data-purge'))]);return}
+  if(t.closest('[data-purge-all]')){askPurge(ITEMS.filter(function(i){return left(i)>0&&!i.gone}));return}
+  if(t.closest('#restAll')){var all=ITEMS.filter(function(i){return left(i)>0&&!i.gone});all.forEach(function(i){i.gone=true});render();TCN.toast({vi:'Đã khôi phục '+all.length+' ghi chú',en:'Restored '+all.length+' notes',ja:all.length+'件のノートを復元しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){all.forEach(function(i){i.gone=false});render()}});return}
+  if(t.closest('#dPurgeGo')){var l=pending||[];TCN.close();
+    l.forEach(function(i,k){setTimeout(function(){animOut(i.id,'fly-away',function(){i.gone=true;if(k===l.length-1){render();TCN.toast({vi:'Đã xóa vĩnh viễn '+l.length+' ghi chú',en:l.length+' note(s) permanently deleted',ja:l.length+'件を完全に削除しました'})}})},k*90)});return}
+  if(x=t.closest('[data-pv]')){var i=get(x.getAttribute('data-pv'));
+    document.getElementById('pvH').textContent=i.title;
+    TCN.render('#pvB','<div class="tr-meta mb2">'+S(esc(who(i))+' đã xóa · '+ago(i.ago)+' · còn '+left(i)+' ngày',esc(who(i))+' deleted · '+ago(i.ago)+' · '+left(i)+' days left',esc(who(i))+' が削除 · '+ago(i.ago)+' · 残り'+left(i)+'日')+'</div><div class="tr-pv">'+esc(i.body)+'</div><p class="t-xs muted mt2"><i data-icon="lock" data-c="sm"></i> '+S('Chỉ đọc — khôi phục để sửa.','Read-only — restore to edit.','読み取り専用 — 編集するには復元してください。')+'</p>'+
+      '<div class="row mt4" style="gap:var(--s2);flex-wrap:wrap"><button class="btn primary grow" data-role-min="editor" data-rest="'+i.id+'" style="min-width:140px"><i data-icon="undo" data-c="sm"></i><span>'+S('Khôi phục','Restore','復元')+'</span></button><button class="btn text" data-close>'+S('Đóng','Close','閉じる')+'</button></div>');
+    TCN.open('sPv')}
+});
+var sl=document.getElementById('shift');
+function shiftTxt(){document.getElementById('shiftTxt').textContent=shift===0?S('Kéo thanh để xem ghi chú tự xóa hẳn khi hết 30 ngày.','Drag the slider to see notes auto-delete after 30 days.','スライダーを動かすと、30日経過で自動的に完全削除される様子を確認できます。'):S('Sau +'+shift+' ngày','After +'+shift+' days','+'+shift+'日後')}
+sl.addEventListener('input',function(){
+  var before=ITEMS.filter(function(i){return left(i)>0&&!i.gone}).length;shift=+sl.value;
+  var after=ITEMS.filter(function(i){return left(i)>0&&!i.gone}).length;shiftTxt();render();
+  if(after<before)TCN.toast({vi:(before-after)+' ghi chú đã tự xóa hẳn',en:(before-after)+' note(s) auto-deleted',ja:(before-after)+'件が自動的に完全削除されました'});
+});
+window.addEventListener('tcn:params',function(){render();shiftTxt()});
+render();shiftTxt();
+})();
+</script>
+</body>
+</html>

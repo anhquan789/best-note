@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thử gõ tiếng Việt và tiếng Nhật</title>
+<meta name="scr-id" content="SCR-EDIT-IME">
+<meta name="scr-title" content="Gõ tiếng Việt / Nhật (bộ gõ)">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0404,US-0405,US-0304">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.im-wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s4)}
+.im-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.im-card h2{font-size:var(--t-h);font-weight:700;display:flex;align-items:center;gap:var(--s2)}
+.im-step{display:flex;gap:var(--s3);align-items:flex-start}
+.im-step .n{width:28px;height:28px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:var(--t-sm)}
+.im-kbd{display:flex;gap:6px;align-items:stretch;padding:10px;border-radius:var(--r-md);background:var(--surface-3)}
+.im-kbd span{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:8px;background:var(--surface);box-shadow:var(--shadow-1);font-size:var(--t-xs);font-weight:700;color:var(--ink-2);padding:0 10px}
+.im-kbd .sp{flex:1}
+.im-kbd .gl{background:var(--primary);color:var(--primary-ink);animation:im-pulse 1.4s infinite}
+@keyframes im-pulse{0%{box-shadow:0 0 0 0 var(--primary-soft),var(--shadow-1)}70%{box-shadow:0 0 0 10px transparent,var(--shadow-1)}100%{box-shadow:0 0 0 0 transparent,var(--shadow-1)}}
+.im-tape{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;align-items:center}
+.im-tape .k{font:700 13px var(--font-mono);min-width:28px;height:30px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;animation:ec-popin var(--dur-2) var(--ease-spring) both}
+.im-out{min-height:96px;padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2);font-size:calc(var(--t-body)*1.15);line-height:1.8;outline:0;overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow var(--dur-1);cursor:text}
+.im-out:focus{box-shadow:inset 0 0 0 2px var(--primary);background:var(--surface)}
+.im-out:empty::before{content:attr(data-ph);color:var(--ink-3)}
+.im-comp{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.im-comp.ja{text-decoration-style:dotted}
+.im-comp.conv{background:var(--accent-soft);text-decoration-style:solid;text-decoration-color:var(--accent);border-radius:4px}
+.im-rest{opacity:.55}
+.im-rem{border-radius:4px;box-shadow:inset 0 -2px 0 var(--cur);animation:ec-in .8s}
+.im-cands{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.im-cands span{padding:6px 12px;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.im-cands span.on{background:var(--primary);color:var(--primary-ink);box-shadow:none}
+.im-tgt{font-size:calc(var(--t-body)*1.1);line-height:1.7;overflow-wrap:anywhere}
+.im-tgt .ok{color:var(--success);font-weight:650}.im-tgt .bad{color:var(--danger);text-decoration:underline wavy}.im-tgt .todo{color:var(--ink-3)}
+.im-log{font:12px/1.5 var(--font-mono);color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-md);padding:var(--s3);min-height:72px;white-space:pre-wrap;overflow-wrap:anywhere}
+.im-real{min-height:84px;padding:var(--s3) var(--s4);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);outline:0;line-height:1.7;overflow-wrap:anywhere}
+.im-real:focus{box-shadow:inset 0 0 0 2px var(--primary)}
+.im-real[contenteditable="false"]{background:var(--surface-2);color:var(--ink-2)}
+.im-done{animation:ec-popin var(--dur-3) var(--ease-spring) both}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại ghi chú" data-al-en="Back to note" data-al-ja="ノートに戻る" aria-label="Quay lại ghi chú"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Thử gõ tiếng Việt và tiếng Nhật" data-en="Try Vietnamese and Japanese typing" data-ja="ベトナム語・日本語入力を試す">Thử gõ tiếng Việt và tiếng Nhật</h1>
+    <button class="icon-btn" data-go="SCR-EDIT-NOTE" data-al-vi="Mở trình soạn thảo" data-al-en="Open editor" data-al-ja="エディターを開く" aria-label="Mở trình soạn thảo"><i data-icon="edit"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — gõ vẫn đúng như khi có mạng" data-en="Offline — typing is just as accurate" data-ja="オフライン — 入力はオンラインと同じく正確です">Ngoại tuyến — gõ vẫn đúng như khi có mạng</span></div>
+
+  <div class="content pad">
+   <div class="im-wrap">
+    <div class="segmented" id="modeSeg"><button data-m="telex" class="on" data-vi="Việt · Telex" data-en="Vietnamese · Telex" data-ja="ベトナム語・Telex">Việt · Telex</button><button data-m="vni" data-vi="Việt · VNI" data-en="Vietnamese · VNI" data-ja="ベトナム語・VNI">Việt · VNI</button><button data-m="ja" data-vi="日本語 · ローマ字" data-en="日本語 · Romaji" data-ja="日本語・ローマ字">日本語 · ローマ字</button></div>
+
+    <section class="im-card" id="guide">
+      <h2><i data-icon="keyboard"></i><span data-vi="Chuyển bàn phím trên máy" data-en="Switch keyboards on your device" data-ja="端末のキーボードを切り替える">Chuyển bàn phím trên máy</span></h2>
+      <div class="segmented" id="osSeg"><button class="on" data-os="ios" data-vi="iPhone / iPad" data-en="iPhone / iPad" data-ja="iPhone / iPad">iPhone / iPad</button><button data-os="and" data-vi="Android" data-en="Android" data-ja="Android">Android</button></div>
+      <div id="guideBody"></div>
+    </section>
+
+    <section class="im-card">
+      <h2><i data-icon="sparkle"></i><span data-vi="Bộ gõ mô phỏng" data-en="Simulated keyboard" data-ja="入力シミュレーター">Bộ gõ mô phỏng</span></h2>
+      <p class="t-sm soft" id="simHint"></p>
+      <div class="scroll-x" style="padding:0" id="phr"></div>
+      <div class="im-tgt" id="tgt" aria-live="polite"></div>
+      <div class="im-tape" id="tape" aria-hidden="true"></div>
+      <div class="im-out" id="out" tabindex="0" role="textbox" aria-multiline="true" data-ph="" data-al-vi="Ô gõ mô phỏng" data-al-en="Simulated typing box" data-al-ja="入力シミュレーション欄" aria-label="Ô gõ mô phỏng"></div>
+      <div id="cands"></div>
+      <div class="row wrap gap2">
+        <button class="btn primary" id="play"><i data-icon="play" data-c="sm"></i><span data-vi="Xem mẫu gõ" data-en="Watch a demo" data-ja="デモを見る">Xem mẫu gõ</span></button>
+        <button class="btn tonal" id="rem"><i data-icon="users" data-c="sm"></i><span data-vi="Linh gõ chen vào trước" data-en="Linh types just before" data-ja="Linhさんが直前に入力">Linh gõ chen vào trước</span></button>
+        <button class="btn text" id="clr"><i data-icon="refresh" data-c="sm"></i><span data-vi="Xóa" data-en="Clear" data-ja="クリア">Xóa</span></button>
+      </div>
+      <div id="result"></div>
+    </section>
+
+    <section class="im-card">
+      <h2><i data-icon="phone"></i><span data-vi="Bàn phím thật của máy bạn" data-en="Your device’s real keyboard" data-ja="お使いの端末の実際のキーボード">Bàn phím thật của máy bạn</span></h2>
+      <p class="t-sm soft" data-vi="Bật Telex/VNI hoặc 日本語 ở trên, chạm vào ô và gõ như bình thường. Chữ đang soạn có gạch chân; nhật ký bên dưới ghi lại từng sự kiện của bộ gõ." data-en="Switch on Telex/VNI or 日本語 above, tap the box and type as usual. Text being composed is underlined; the log records each keyboard event." data-ja="上でTelex/VNIまたは日本語に切り替え、欄をタップして普段どおり入力します。変換中の文字には下線が付き、ログに入力イベントが記録されます。">Bật Telex/VNI hoặc 日本語 ở trên, chạm vào ô và gõ như bình thường. Chữ đang soạn có gạch chân; nhật ký bên dưới ghi lại từng sự kiện của bộ gõ.</p>
+      <div class="im-real" id="real" contenteditable="true" spellcheck="false" data-ph="" role="textbox" data-al-vi="Ô thử bàn phím thật" data-al-en="Real keyboard test box" data-al-ja="実際のキーボードのテスト欄" aria-label="Ô thử bàn phím thật"></div>
+      <div class="ec-note-card hide" id="roNote"><i data-icon="lock" data-c="sm"></i><span data-vi="Bạn chỉ có quyền xem nên ô này không mở bàn phím, giống như trong ghi chú." data-en="You have view-only access, so this box doesn’t open the keyboard — just like in a note." data-ja="閲覧のみの権限のため、ノートと同様にこの欄ではキーボードが開きません。">Bạn chỉ có quyền xem nên ô này không mở bàn phím, giống như trong ghi chú.</span></div>
+      <div class="row wrap gap2"><span class="badge" id="compBadge"></span><span class="badge" id="lenBadge"></span></div>
+      <div class="im-log" id="log" aria-live="off"></div>
+      <div id="realRes"></div>
+    </section>
+
+    <div class="ec-note-card"><i data-icon="info" data-c="sm"></i><span data-vi="Khi đồng đội sửa ngay trước hoặc sau đoạn bạn đang soạn, đoạn gạch chân vẫn nguyên vị trí và không bị cắt hay chèn lẫn — thử nút “Linh gõ chen vào trước” khi đang soạn dở." data-en="When a teammate edits right before or after the text you’re composing, the underlined part stays where it is — never cut or mixed in. Try “Linh types just before” while composing." data-ja="チームメイトが変換中の文字の直前や直後を編集しても、下線部分はその位置に残り、途切れたり混ざったりしません。変換の途中で「Linhさんが直前に入力」を試してください。">Khi đồng đội sửa ngay trước hoặc sau đoạn bạn đang soạn, đoạn gạch chân vẫn nguyên vị trí và không bị cắt hay chèn lẫn — thử nút “Linh gõ chen vào trước” khi đang soạn dở.</span></div>
+   </div>
+  </div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,esc=EC.esc;
+var DEMOS={
+ telex:[{t:'Hôm nay họp ở phòng Sen',k:'Hoom nay hojp owr phongf Sen'},{t:'Người Việt thích dùng điện thoại',k:'Nguwowif Vieetj thichs dungf ddieenj thoaji'},{t:'Mời anh Quân xem lại thiết kế',k:'Mowif anh Quaan xem laij thieets kees'}],
+ vni:[{t:'Hôm nay họp ở phòng Sen',k:'Ho6m nay ho5p o73 pho2ng Sen'},{t:'Người Việt thích dùng điện thoại',k:'Ngu7o7i2 Vie6t5 thi1ch du2ng d9ie6n5 thoa5i'},{t:'Mời anh Quân xem lại thiết kế',k:'Mo7i2 anh Qua6n xem la5i thie6t1 ke6 1'.replace('ke6 1','ke61')}],
+ ja:[{t:'田中さん、議事録をお願いします',s:[['tanaka','田中'],['san'],['lit','、'],['gijiroku','議事録'],['wo'],['onegaishimasu','お願いします']]},{t:'明日の計画を報告します',s:[['ashita','明日'],['no'],['keikaku','計画'],['wo'],['houkoku','報告'],['shimasu']]}]
+};
+var mode='telex',os='ios',sel=0,segs=[],raw='',conv=null,playing=false,timers=[],typedAny=false;
+function demo(){return DEMOS[mode][sel]}
+function ja(){return mode==='ja'}
+
+/* ---------- hướng dẫn chuyển bàn phím ---------- */
+function guide(){
+  var steps=os==='ios'?[
+    [T('Mở ghi chú rồi chạm vào chỗ cần gõ để bàn phím hiện lên.','Open a note and tap where you want to type so the keyboard appears.','ノートを開き、入力したい場所をタップしてキーボードを表示します。')],
+    [T('Chạm (hoặc giữ) biểu tượng quả địa cầu ở góc dưới bên trái bàn phím.','Tap (or hold) the globe icon at the bottom-left of the keyboard.','キーボード左下の地球儀アイコンをタップ（または長押し）します。')],
+    [ja()?T('Chọn “日本語 – ローマ字”. Gõ romaji, bấm phím cách để đổi sang kanji.','Pick “日本語 – ローマ字”. Type romaji, press space to convert to kanji.','「日本語 – ローマ字」を選びます。ローマ字を入力してスペースで漢字に変換します。'):T('Chọn “Tiếng Việt – '+(mode==='vni'?'VNI':'Telex')+'”. Chưa có? Cài đặt › Cài đặt chung › Bàn phím › Thêm bàn phím.','Pick “Vietnamese – '+(mode==='vni'?'VNI':'Telex')+'”. Not there? Settings › General › Keyboard › Add keyboard.','「ベトナム語 – '+(mode==='vni'?'VNI':'Telex')+'」を選びます。ない場合は 設定 › 一般 › キーボード › 新しいキーボードを追加。')]
+  ]:[
+    [T('Chạm vào chỗ cần gõ trong ghi chú.','Tap where you want to type in the note.','ノートの入力したい場所をタップします。')],
+    [T('Chạm biểu tượng quả địa cầu, hoặc giữ phím cách để đổi ngôn ngữ (Gboard, Laban Key…).','Tap the globe icon, or long-press the space bar to switch language (Gboard, Laban Key…).','地球儀アイコンをタップするか、スペースキーを長押しして言語を切り替えます（Gboard、Laban Keyなど）。')],
+    [ja()?T('Chọn “日本語”. Gõ romaji rồi chọn từ gợi ý trên thanh đề xuất.','Pick “日本語”. Type romaji, then choose a word from the suggestion strip.','「日本語」を選びます。ローマ字を入力し、候補バーから単語を選びます。'):T('Chọn “Tiếng Việt” rồi bật kiểu gõ '+(mode==='vni'?'VNI':'Telex')+' trong cài đặt bàn phím.','Pick “Vietnamese” and turn on the '+(mode==='vni'?'VNI':'Telex')+' input style in keyboard settings.','「ベトナム語」を選び、キーボード設定で'+(mode==='vni'?'VNI':'Telex')+'入力を有効にします。')]
+  ];
+  $('#guideBody').innerHTML=steps.map(function(s,i){return '<div class="im-step"><span class="n">'+(i+1)+'</span><span class="t-sm" style="padding-top:3px">'+s[0]+'</span></div>'}).join('')+
+   '<div class="im-kbd" aria-hidden="true"><span>123</span><span class="gl">'+EC.ic('globe')+'</span><span class="sp">'+(ja()?'空白':'space')+'</span><span>'+(ja()?'改行':'return')+'</span></div>';
+}
+
+/* ---------- mô phỏng bộ gõ ---------- */
+function compText(){return ja()?EC.kana(raw):{kana:EC.viWord(raw,mode),rest:''}}
+function draw(){
+  var h='',c=compText(),i;
+  segs.forEach(function(s){h+=s.u?'<span class="im-rem" style="--cur:'+TCN.user(s.u).color+'">'+esc(s.t)+'</span>':esc(s.t)});
+  if(raw||conv){
+    if(conv)h+='<span class="im-comp ja conv">'+esc(conv.list[conv.i])+'</span>';
+    else h+='<span class="im-comp'+(ja()?' ja':'')+'">'+esc(c.kana)+'</span>'+(c.rest?'<span class="im-rest im-comp">'+esc(c.rest)+'</span>':'');
+  }
+  $('#out').innerHTML=h;
+  $('#out').setAttribute('data-ph',T('Bấm vào đây rồi gõ bằng bàn phím máy tính, hoặc chạm “Xem mẫu gõ”','Click here and type on your keyboard, or tap “Watch a demo”','ここをクリックしてキーボードで入力するか、「デモを見る」をタップ'));
+  var cd='';
+  if(conv){cd='<div class="im-cands" aria-label="'+T('Gợi ý','Suggestions','候補')+'">'+conv.list.map(function(x,k){return '<span class="'+(k===conv.i?'on':'')+'">'+(k+1)+' '+esc(x)+'</span>'}).join('')+'</div><p class="t-xs muted mt2">'+T('Phím cách: đổi gợi ý · Enter: xác nhận · Esc: hủy','Space: next suggestion · Enter: confirm · Esc: cancel','スペース：次の候補 · Enter：確定 · Esc：取消')+'</p>'}
+  $('#cands').innerHTML=cd;
+  var tp='';raw.split('').slice(-12).forEach(function(k){tp+='<span class="k">'+esc(k===' '?'␣':k)+'</span>'});
+  $('#tape').innerHTML=tp||'<span class="t-xs muted">'+T('Phím bạn bấm sẽ hiện ở đây','Keys you press show up here','押したキーがここに表示されます')+'</span>';
+  compare();
+}
+function committed(){return segs.map(function(s){return s.t}).join('')}
+function pushText(t,u){var l=segs[segs.length-1];if(l&&!l.u&&!u)l.t+=t;else segs.push({t:t,u:u||null})}
+function commitComp(){
+  if(conv){pushText(conv.list[conv.i]);conv=null;raw='';return}
+  var c=compText();var t=c.kana+(ja()&&c.rest==='n'?'ん':ja()?c.rest:'');if(t)pushText(t);raw='';
+}
+function press(k){
+  if(!typedAny){typedAny=true;TCN.goal('ime-try')}
+  if(k==='Backspace'){
+    if(conv){conv=null}else if(raw)raw=raw.slice(0,-1);else{var l=segs[segs.length-1];if(l){var a=Array.from(l.t);a.pop();l.t=a.join('');if(!l.t)segs.pop()}}
+  }else if(k==='Escape'){if(conv)conv=null;else raw=''}
+  else if(k==='Enter'){if(raw||conv)commitComp();else pushText('\n')}
+  else if(k===' '){
+    if(ja()){
+      if(conv){conv.i=(conv.i+1)%conv.list.length}
+      else if(raw){var c=EC.kana(raw),kn=c.kana+(c.rest==='n'?'ん':'');if(kn){conv={list:EC.candidates(kn),i:0};if(conv.list.length>1)conv.i=0}else{commitComp();pushText(' ')}}
+      else pushText('　')
+    }else{commitComp();pushText(' ')}
+  }else{
+    var isL=/^[a-zA-Z'\-]$/.test(k),isD=/^[0-9]$/.test(k);
+    if(ja()){if(isL||k==='-'){if(conv)commitComp();raw+=k}else{commitComp();pushText(k==='.'?'。':k===','?'、':k)}}
+    else if(isL||(mode==='vni'&&isD&&raw)){raw+=k}
+    else{commitComp();pushText(k)}
+  }
+  draw();
+}
+$('#out').addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key;
+  if(k.length===1||k==='Backspace'||k==='Enter'||k==='Escape'){e.preventDefault();press(k)}
+});
+$('#out').addEventListener('click',function(){this.focus();if(!('ontouchstart' in window)&&!segs.length&&!raw)return;if('ontouchstart' in window&&!playing)TCN.toast({vi:'Điện thoại không có bàn phím máy tính — hãy chạm “Xem mẫu gõ” hoặc dùng ô bàn phím thật bên dưới',en:'No physical keyboard here — tap “Watch a demo” or use the real keyboard box below',ja:'物理キーボードがない場合は「デモを見る」か、下の実際のキーボード欄を使ってください'})});
+
+/* ---------- mẫu gõ tự động ---------- */
+function stop(){playing=false;timers.forEach(clearTimeout);timers=[];setPlayBtn()}
+function at(f,ms){timers.push(setTimeout(f,ms))}
+function setPlayBtn(){$('#play').innerHTML=EC.ic(playing?'pause':'play','sm')+'<span>'+(playing?T('Dừng','Stop','停止'):T('Xem mẫu gõ','Watch a demo','デモを見る'))+'</span>'}
+function reset(){stop();segs=[];raw='';conv=null;draw()}
+function play(){
+  if(playing){stop();return}
+  reset();playing=true;setPlayBtn();var d=demo(),t=0,sp=ja()?150:130;
+  if(!ja()){
+    d.k.split('').forEach(function(ch){t+=sp;(function(c){at(function(){press(c)},t)})(ch)});
+  }else{
+    d.s.forEach(function(st){
+      if(st[0]==='lit'){t+=sp;(function(x){at(function(){pushText(x);draw()},t)})(st[1]);return}
+      st[0].split('').forEach(function(ch){t+=sp;(function(c){at(function(){press(c)},t)})(ch)});
+      if(st[1]){
+        t+=420;at(function(){press(' ')},t);var cl=EC.candidates(EC.kana(st[0]).kana),idx=cl.indexOf(st[1]);
+        for(var j=0;j<idx;j++){t+=520;at(function(){press(' ')},t)}
+        t+=650;at(function(){press('Enter')},t);
+      }else{t+=380;at(function(){press('Enter')},t)}
+    });
+  }
+  t+=500;at(function(){playing=false;setPlayBtn();draw()},t);
+}
+$('#play').addEventListener('click',play);
+$('#clr').addEventListener('click',reset);
+$('#rem').addEventListener('click',function(){
+  if(!EC.can&&0)return;
+  pushText((segs.length?' ':'')+'Linh: đã duyệt ✔ ','u2');draw();
+  TCN.toast({vi:'Linh vừa chèn chữ ngay trước đoạn bạn đang soạn — đoạn gạch chân vẫn nguyên',en:'Linh just typed right before your composing text — the underline stays intact',ja:'Linhさんが変換中の文字の直前に入力しました。下線部分はそのままです'});
+});
+function compare(){
+  var tg=demo().t,cm=committed().replace(/\n/g,''),own=segs.filter(function(s){return !s.u}).map(function(s){return s.t}).join('').replace(/\n/g,'').replace(/^ +/,'');
+  var h='',ok=true,i,A=Array.from(tg),B=Array.from(own);
+  for(i=0;i<A.length;i++){if(i<B.length){if(A[i]===B[i])h+='<span class="ok">'+esc(A[i])+'</span>';else{h+='<span class="bad">'+esc(A[i])+'</span>';ok=false}}else h+='<span class="todo">'+esc(A[i])+'</span>'}
+  var extra=B.length>A.length;if(extra)ok=false;
+  $('#tgt').innerHTML='<span class="t-xs muted bold" style="display:block">'+T('Gõ câu này','Type this sentence','この文を入力')+'</span>'+h;
+  var done=own===tg&&!raw&&!conv;
+  $('#result').innerHTML=done?'<div class="ec-note-card ok im-done">'+EC.ic('check')+'<span><b>'+T('Khớp hoàn toàn','Exact match','完全一致')+'</b> — '+T('đủ dấu thanh và chữ đặc biệt, không mất, lặp hay nhảy ký tự.','all tone marks and special letters, with nothing lost, doubled or jumping.','声調記号や特殊文字もすべて正しく、欠落・重複・飛びがありません。')+'</span></div>':(!ok&&B.length?'<div class="ec-note-card amber">'+EC.ic('alert')+'<span>'+T('Có chỗ khác với câu mẫu (gạch đỏ). Kiểm tra lại phím vừa gõ.','Something differs from the sample (red). Check the keys you just typed.','見本と異なる箇所があります（赤）。入力したキーを確認してください。')+'</span></div>':'');
+  if(done&&!compare.did){compare.did=1;TCN.goal('ime-match')}if(!done)compare.did=0;
+}
+function phrases(){
+  $('#phr').innerHTML=DEMOS[mode].map(function(d,i){return '<button class="chip tap'+(i===sel?' sel':'')+'" data-i="'+i+'">'+esc(d.t)+'</button>'}).join('');
+}
+$('#phr').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b){sel=+b.getAttribute('data-i');reset();phrases()}});
+
+/* ---------- bàn phím thật: ghi sự kiện bộ gõ ---------- */
+var real=$('#real'),logL=[];
+function log(s){logL.push(s);if(logL.length>6)logL.shift();$('#log').textContent=logL.join('\n')}
+function lens(){$('#lenBadge').textContent=T('Đã có '+Array.from(real.textContent).length+' ký tự','Characters: '+Array.from(real.textContent).length,'文字数：'+Array.from(real.textContent).length)}
+real.addEventListener('compositionstart',function(){$('#compBadge').className='badge warn';$('#compBadge').textContent=T('Đang soạn…','Composing…','変換中…');log('compositionstart')});
+real.addEventListener('compositionupdate',function(e){log('compositionupdate  “'+e.data+'”')});
+real.addEventListener('compositionend',function(e){$('#compBadge').className='badge success';$('#compBadge').textContent=T('Đã xác nhận','Confirmed','確定');log('compositionend     “'+e.data+'”');lens();TCN.goal('ime-real');realCmp()});
+real.addEventListener('input',function(e){if(!e.isComposing){lens();realCmp()}});
+function realCmp(){
+  var tg=demo().t,v=real.textContent.trim();
+  $('#realRes').innerHTML=v&&v===tg?'<div class="ec-note-card ok im-done">'+EC.ic('check')+'<span>'+T('Khớp với câu mẫu — bộ gõ của máy hoạt động đúng.','Matches the sample sentence — your device’s keyboard works correctly.','見本の文と一致 — 端末のキーボードは正しく動作しています。')+'</span></div>':'';
+}
+function role(){
+  var ed=TCN.can('editor');real.contentEditable=ed?'true':'false';real.setAttribute('inputmode',ed?'text':'none');$('#roNote').classList.toggle('hide',ed);
+  real.setAttribute('data-ph',T('Gõ thử ở đây — ví dụ: '+demo().t,'Try typing here — e.g. '+demo().t,'ここで入力してみましょう — 例：'+demo().t));
+}
+/* ---------- chung ---------- */
+$('#modeSeg').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;mode=b.getAttribute('data-m');sel=0;reset();phrases();guide();role();$('#simHint').textContent=hint()});
+$('#osSeg').addEventListener('click',function(e){var b=e.target.closest('[data-os]');if(!b)return;os=b.getAttribute('data-os');guide()});
+function hint(){return ja()?T('Gõ romaji (vd “gijiroku”) → bấm phím cách để chuyển sang kanji → Enter để xác nhận. Phần đang soạn có gạch chân.','Type romaji (e.g. “gijiroku”) → press space to convert to kanji → Enter to confirm. The part being composed is underlined.','ローマ字（例：「gijiroku」）を入力 → スペースで漢字に変換 → Enterで確定。変換中の部分には下線が付きます。'):T('Gõ phím '+(mode==='vni'?'số (6 = â ê ô, 7 = ơ ư, 8 = ă, 9 = đ, 1–5 = dấu thanh)':'chữ (aa = â, ow = ơ, dd = đ, s f r x j = dấu thanh)')+'. Từ đang soạn có gạch chân, hết từ thì chốt.','Type '+(mode==='vni'?'number keys (6 = â ê ô, 7 = ơ ư, 8 = ă, 9 = đ, 1–5 = tone marks)':'letters (aa = â, ow = ơ, dd = đ, s f r x j = tone marks)')+'. The word being composed is underlined and commits when it ends.',(mode==='vni'?'数字キー（6 = â ê ô、7 = ơ ư、8 = ă、9 = đ、1〜5 = 声調）':'文字キー（aa = â、ow = ơ、dd = đ、s f r x j = 声調）')+'を入力します。入力中の語には下線が付き、語の区切りで確定します。')}
+EC.reRender(function(){phrases();guide();role();$('#simHint').textContent=hint();setPlayBtn();draw();lens();$('#compBadge').className='badge';$('#compBadge').textContent=T('Chưa soạn','Idle','待機中')});
+phrases();guide();role();$('#simHint').textContent=hint();setPlayBtn();draw();lens();$('#compBadge').textContent=T('Chưa soạn','Idle','待機中');log(T('(nhật ký sự kiện bộ gõ sẽ hiện ở đây)','(keyboard events will be logged here)','（入力イベントがここに記録されます）'));
+})();
+</script>
+</body>
+</html>

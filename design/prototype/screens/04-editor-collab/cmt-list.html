@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Danh sách bình luận</title>
+<meta name="scr-id" content="SCR-CMT-LIST">
+<meta name="scr-title" content="Danh sách bình luận của ghi chú">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0602,US-0604,US-0603,US-0605">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty,loading,no-permission">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.cl-split{flex:1;min-height:0;display:flex}
+.cl-left{flex:1;min-width:0;overflow-y:auto;padding:var(--s2) var(--s4) calc(var(--s6) + var(--safe-bottom))}
+.cl-in{max-width:640px;margin:0 auto}
+.cl-prev{display:none;flex:1.2;min-width:0;border-left:1px solid var(--line);background:var(--surface);overflow-y:auto;padding:var(--s5)}
+@media (min-width:840px){.cl-left{flex:none;width:420px}.cl-prev{display:block}}
+.cl-prev .editor{padding:0}
+.cl-stale{display:flex;gap:var(--s2);align-items:center;font-size:var(--t-xs);color:var(--warn);font-weight:700;margin-bottom:var(--s2)}
+.cl-hint{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);margin-top:var(--s4);font-size:var(--t-sm);color:var(--ink-2)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại ghi chú" data-al-en="Back to note" data-al-ja="ノートに戻る" aria-label="Quay lại ghi chú"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Bình luận" data-en="Comments" data-ja="コメント">Bình luận</h1>
+    <button class="icon-btn" data-menu="mCl" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — hiện bình luận đã tải, có thể chưa mới nhất" data-en="Offline — showing downloaded comments, which may be out of date" data-ja="オフライン — 取得済みのコメントを表示中（最新でない場合があります）">Ngoại tuyến — hiện bình luận đã tải, có thể chưa mới nhất</span></div>
+
+  <div data-state-show="loading" class="content pad"><div class="skel" style="height:44px;margin-bottom:14px"></div><div class="skel" style="height:96px;margin-bottom:12px"></div><div class="skel" style="height:96px;margin-bottom:12px"></div><div class="skel" style="height:96px"></div></div>
+  <div data-state-show="no-permission"><div class="empty"><div class="art" style="background:var(--warn-soft);color:var(--warn)"><i data-icon="lock" data-c="lg"></i></div><h3 data-vi="Không có quyền truy cập" data-en="No access" data-ja="アクセス権がありません">Không có quyền truy cập</h3><p data-vi="Bạn không có quyền xem ghi chú này nên bình luận không được hiển thị." data-en="You don’t have access to this note, so its comments aren’t shown." data-ja="このノートを閲覧する権限がないため、コメントは表示されません。">Bạn không có quyền xem ghi chú này nên bình luận không được hiển thị.</p><button class="btn outline" data-back="SCR-NOTE-LIST"><span data-vi="Về danh sách ghi chú" data-en="Back to notes" data-ja="ノート一覧へ">Về danh sách ghi chú</span></button></div></div>
+  <div data-state-show="empty"><div class="empty"><div class="art"><i data-icon="comment" data-c="lg"></i></div><h3 data-vi="Chưa có bình luận" data-en="No comments yet" data-ja="コメントはまだありません">Chưa có bình luận</h3><p data-vi="Chọn một đoạn chữ trong ghi chú rồi chạm Bình luận để góp ý đúng chỗ." data-en="Select some text in the note and tap Comment to give feedback right where it belongs." data-ja="ノートのテキストを選んで「コメント」をタップすると、その場所にコメントできます。">Chọn một đoạn chữ trong ghi chú rồi chạm Bình luận để góp ý đúng chỗ.</p><button class="btn tonal" data-role-min="commenter" data-go="SCR-EDIT-NOTE"><i data-icon="edit" data-c="sm"></i><span data-vi="Mở ghi chú" data-en="Open note" data-ja="ノートを開く">Mở ghi chú</span></button></div></div>
+
+  <div class="cl-split" data-state-hide="loading no-permission empty">
+    <div class="cl-left"><div class="cl-in">
+      <div class="cl-stale hide" id="stale"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Dữ liệu có thể chưa mới nhất" data-en="Data may be out of date" data-ja="データが最新でない可能性があります">Dữ liệu có thể chưa mới nhất</span></div>
+      <div id="panel"></div>
+      <div class="cl-hint"><i data-icon="comment_plus"></i><span data-vi="Muốn bình luận? Mở ghi chú, chọn đoạn chữ rồi chạm Bình luận." data-en="Want to comment? Open the note, select text and tap Comment." data-ja="コメントするには、ノートを開いてテキストを選び「コメント」をタップします。">Muốn bình luận? Mở ghi chú, chọn đoạn chữ rồi chạm Bình luận.</span></div>
+    </div></div>
+    <div class="cl-prev" id="prev" aria-label="Ghi chú"></div>
+  </div>
+</div></div>
+
+<div class="menu" id="mCl">
+  <button class="mi" data-go="SCR-CMT-ORPHAN"><i data-icon="alert"></i><span data-vi="Bình luận mất đoạn gốc" data-en="Comments with deleted paragraph" data-ja="元の段落がないコメント">Bình luận mất đoạn gốc</span></button>
+  <button class="mi" data-go="SCR-EDIT-NOTE"><i data-icon="edit"></i><span data-vi="Mở ghi chú" data-en="Open note" data-ja="ノートを開く">Mở ghi chú</span></button>
+  <button class="mi" id="rst"><i data-icon="refresh"></i><span data-vi="Đặt lại dữ liệu mẫu" data-en="Reset sample data" data-ja="サンプルデータをリセット">Đặt lại dữ liệu mẫu</span></button>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,panel;
+function wide(){return window.matchMedia('(min-width:840px)').matches}
+function preview(focus){
+  $('#prev').innerHTML=EC.noteStatic(EC.CUR,EC.threads());
+  if(focus)flash(focus);
+  $$('#prev mark.cm').forEach(function(m){m.addEventListener('click',function(){panel.open(m.getAttribute('data-th'))})});
+}
+function flash(id){var m=$('#prev mark.cm[data-th="'+id+'"]');if(!m)return;m.scrollIntoView({block:'center',behavior:'smooth'});m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
+function jump(th){
+  if(wide()){panel.open(th.id);flash(th.id);return}
+  if(EC.isOrphan(th)){TCN.go('SCR-CMT-ORPHAN','push');return}
+  TCN.go('SCR-EDIT-NOTE','pop',{focus:th.id});
+}
+panel=EC.commentPanel($('#panel'),{onJump:jump,onOpen:function(th){if(wide())flash(th.id)},onChange:function(){preview()}});
+$('#rst').addEventListener('click',function(){EC.resetThreads();TCN.close();panel.render();preview();TCN.toast({vi:'Đã đặt lại bình luận mẫu',en:'Sample comments reset',ja:'サンプルコメントをリセットしました'})});
+EC.reRender(function(){$('#stale').classList.toggle('hide',!EC.offline());panel.render();preview()});
+$('#stale').classList.toggle('hide',!EC.offline());
+preview();
+var f=EC.q('open');if(f)panel.open(f);
+})();
+</script>
+</body>
+</html>

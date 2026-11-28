@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bảng cài đặt nhanh</title>
+<meta name="scr-id" content="SCR-SET-QUICK">
+<meta name="scr-title" content="Bảng cài đặt nhanh">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-14,CS-11,US-1205,US-1206,US-1005,US-1102">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,calendar,muted">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_pz.css">
+<style>
+/* nền: ghi chú hoặc lịch, mờ phía sau bảng */
+.pq-bg{position:absolute;inset:0;display:flex;flex-direction:column;filter:blur(1.4px);pointer-events:none;background:var(--bg)}
+body[data-onehand="1"] .pq-bg{flex-direction:column-reverse}
+body[data-onehand="1"] .pq-bg .appbar{border-top:1px solid var(--line)}
+.pq-bg .scroll{flex:1;min-height:0;overflow:hidden}
+.pq-bg .fakenav{display:flex;flex:none;background:var(--surface);border-top:1px solid var(--line);padding:6px 0 calc(var(--safe-bottom) + 6px)}
+body[data-onehand="1"] .pq-bg .fakenav{order:2}
+.pq-bg .fakenav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;color:var(--ink-3);font-size:var(--t-xs);font-weight:600}
+.pq-bg .fakenav div.on{color:var(--ink)}
+.pq-bg .fakenav .pill{display:flex;align-items:center;justify-content:center;width:64px;height:32px;border-radius:16px}
+.pq-bg .fakenav .on .pill{background:var(--primary-soft);color:var(--primary)}
+.pq-bg .list{margin-top:var(--s2)}
+.pq-bg .appbar{overflow:hidden}
+.pq-bg .appbar .ws-pill{min-width:0;flex:1 1 auto}
+.pq-fab{position:absolute;right:var(--s4);bottom:calc(var(--s4) + 72px);width:56px;height:56px;border-radius:18px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-2)}
+body[data-hand="L"] .pq-fab{right:auto;left:var(--s4)}
+.pq-pull{position:fixed;left:50%;bottom:calc(var(--safe-bottom) + var(--s4));transform:translateX(-50%) translateY(160%);z-index:60;min-height:48px;padding:0 var(--s5) 0 var(--s4);border-radius:var(--r-pill);background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:var(--s2);font-weight:700;box-shadow:var(--shadow-2);transition:transform var(--dur-3) var(--ease-spring)}
+.pq-pull.show{transform:translateX(-50%)}
+.pq-pull svg.ic{animation:pqbob 1.6s ease-in-out infinite}
+@keyframes pqbob{50%{transform:translateY(-3px)}}
+/* bảng */
+.pq-sheet .sheet-h{display:flex;align-items:center;gap:var(--s2);flex-wrap:nowrap;padding-right:var(--s2)}
+.pq-sheet .sheet-h .tt{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.pq-chg{flex:none}
+.pq-chg{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:700;padding:3px 10px;border-radius:var(--r-pill);background:var(--surface-2);color:var(--ink-2)}
+.pq-chg.on{background:var(--accent-soft);color:var(--warn)}
+.pq-chg i{width:8px;height:8px;border-radius:50%;background:var(--ink-3)}.pq-chg.on i{background:var(--accent)}
+.pq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--s2)}
+.pq-tile{min-height:96px;border-radius:var(--r-lg);background:var(--surface-2);padding:var(--s3);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--s2);text-align:left;position:relative;overflow:hidden;color:var(--ink);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-1) var(--ease);box-shadow:inset 0 0 0 1px transparent;-webkit-touch-callout:none}
+.pq-tile:active{transform:scale(.96)}
+.pq-tile.on{background:var(--primary);color:var(--primary-ink)}
+.pq-tile .ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink-2);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-3) var(--ease-spring)}
+.pq-tile.on .ico{background:rgba(255,255,255,.22);color:inherit;transform:rotate(-8deg) scale(1.06)}
+:root[data-theme="dark"] .pq-tile.on .ico{background:rgba(0,0,0,.16)}
+.pq-tile .lb{font-weight:700;font-size:var(--t-sm);line-height:1.25;overflow-wrap:anywhere}
+.pq-tile .st{font-size:var(--t-xs);font-weight:600;opacity:.8;overflow-wrap:anywhere}
+.pq-tile .chg{position:absolute;top:10px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface-2);display:none}
+.pq-tile.on .chg{box-shadow:0 0 0 2px var(--primary)}
+.pq-tile.changed .chg{display:block;animation:pzpop var(--dur-3) var(--ease-spring) both}
+.pq-tile .hb{position:absolute;left:0;bottom:0;height:3px;width:0;background:currentColor;opacity:.55}
+.pq-tile.holding .hb{width:100%;transition:width 520ms linear}
+.pq-tile.wide2{grid-column:span 2;min-height:96px;cursor:default}
+.pq-tile svg.ring{position:absolute;right:10px;top:10px;width:40px;height:40px;transform:rotate(-90deg);opacity:0;transition:opacity var(--dur-2)}
+.pq-tile.on svg.ring{opacity:1}
+.pq-tile svg.ring circle{fill:none;stroke-width:3.5}
+.pq-tile svg.ring .bg{stroke:currentColor;opacity:.25}
+.pq-tile svg.ring .fg{stroke:currentColor;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.pq-scale{grid-column:1 / -1;border-radius:var(--r-lg);background:var(--surface-2);padding:var(--s3) var(--s4);position:relative}
+.pq-scale .hd{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:44px;text-align:left;position:relative;overflow:hidden;border-radius:var(--r-md)}
+.pq-scale .hd .lb{font-weight:700;font-size:var(--t-sm);flex:1}
+.pq-scale .hd .val{font-weight:760;font-size:var(--t-h);color:var(--primary);min-width:3.2em;text-align:right}
+.pq-scale .hb{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--primary);opacity:.5}
+.pq-scale .holding .hb{width:100%;transition:width 520ms linear}
+.pq-scale .chg{width:9px;height:9px;border-radius:50%;background:var(--accent);display:none;flex:none}
+.pq-scale.changed .chg{display:block}
+.pq-sc-row{display:flex;align-items:center;gap:var(--s3)}
+.pq-sc-row span{font-weight:760;flex:none}
+.pq-sc-row .slider{flex:1;min-width:0}
+.pq-ff{display:inline-flex;margin-top:var(--s2)}
+.pq-foot{margin-top:var(--s3);font-size:var(--t-xs);color:var(--ink-3);display:flex;gap:var(--s2);align-items:flex-start}
+.pq-act{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.pq-act .btn{flex:1 1 130px}
+/* khóa ứng dụng mô phỏng */
+.pq-lock{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);text-align:center;padding:var(--s6);color:#fff}
+.pq-lock.show{display:flex;animation:pzrise var(--dur-3) var(--ease) both}
+.pq-lock .big{width:84px;height:84px;border-radius:28px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;position:relative}
+.pq-lock .big svg.ic{width:40px;height:40px}
+.pq-lock.scan .big::after{content:"";position:absolute;inset:-8px;border-radius:34px;border:3px solid #fff;animation:pzpulse 0.9s ease-out}
+.pq-lock .clock{font-size:56px;font-weight:300;letter-spacing:-.02em;line-height:1}
+.pq-lock .btn{background:rgba(255,255,255,.2);color:#fff}
+.pq-lock .t-sm{opacity:.85}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <div class="pq-bg" id="bg" aria-hidden="true"></div>
+  <button class="pq-pull" id="pull"><i data-icon="filter"></i><i data-icon="chevron_u" data-c="sm"></i><span data-vi="Cài đặt nhanh" data-en="Quick settings" data-ja="クイック設定">Cài đặt nhanh</span></button>
+</div></div>
+
+<div class="sheet pq-sheet" id="shQuick" aria-label="Bảng cài đặt nhanh" data-al-vi="Bảng cài đặt nhanh" data-al-en="Quick settings panel" data-al-ja="クイック設定パネル">
+  <div class="grab"></div>
+  <div class="sheet-h"><span class="tt" data-vi="Cài đặt nhanh" data-en="Quick settings" data-ja="クイック設定">Cài đặt nhanh</span>
+    <span class="pq-chg" id="chg" aria-live="polite"><i></i><span id="chgTx"></span></span>
+    <button class="icon-btn" data-go="SCR-SET-HOME" aria-label="Mở toàn bộ cài đặt" data-al-vi="Mở toàn bộ cài đặt" data-al-en="Open all settings" data-al-ja="すべての設定を開く"><i data-icon="settings"></i></button></div>
+  <div class="sheet-body">
+    <div class="pq-grid" id="grid"></div>
+    <div class="pq-act"><button class="btn tonal hide" id="btnFF"><i data-icon="play" data-c="sm"></i><span data-vi="Tua nhanh 10 phút (thử)" data-en="Skip 10 min (demo)" data-ja="10分進める（デモ）">Tua nhanh 10 phút (thử)</span></button>
+      <button class="btn outline hide" id="btnReset"><i data-icon="refresh" data-c="sm"></i><span data-vi="Đặt lại về mặc định" data-en="Reset to defaults" data-ja="標準に戻す">Đặt lại về mặc định</span></button></div>
+    <p class="pq-foot"><i data-icon="info" data-c="sm"></i><span data-vi="Chạm để bật/tắt · nhấn giữ một ô để mở trang chi tiết. Chấm cam = khác mặc định. Cài đặt nhanh chỉ áp dụng cho máy này." data-en="Tap to switch · press and hold a tile for its detail page. Orange dot = differs from default. Quick settings apply to this device only." data-ja="タップで切替・長押しで詳細ページへ。オレンジの点は標準と異なる設定です。クイック設定はこの端末にのみ適用されます。">Chạm để bật/tắt · nhấn giữ một ô để mở trang chi tiết. Chấm cam = khác mặc định. Cài đặt nhanh chỉ áp dụng cho máy này.</span></p>
+    <p class="pq-foot"><i data-icon="flag" data-c="sm"></i><span data-vi="Đề xuất CS-14 — chờ Quan duyệt ở G1 (GQ-33)" data-en="Proposal CS-14 — awaiting Quan’s approval at G1 (GQ-33)" data-ja="提案 CS-14 — G1（GQ-33）での承認待ち">Đề xuất CS-14 — chờ Quan duyệt ở G1 (GQ-33)</span></p>
+  </div>
+</div>
+
+<div class="pq-lock lock-bg" id="lock" role="dialog" aria-modal="true" aria-label="Ứng dụng đã khóa" data-al-vi="Ứng dụng đã khóa" data-al-en="App locked" data-al-ja="アプリはロックされています">
+  <div class="big"><i data-icon="lock"></i></div>
+  <div class="clock" id="lockClock">9:41</div>
+  <div><div class="bold t-h" data-vi="Team Calendar Notes đã khóa" data-en="Team Calendar Notes is locked" data-ja="Team Calendar Notes はロックされています">Team Calendar Notes đã khóa</div><div class="t-sm mt2" data-vi="Nội dung được ẩn. Mở khóa để quay lại." data-en="Content is hidden. Unlock to go back." data-ja="内容は非表示です。ロックを解除して戻ります。">Nội dung được ẩn. Mở khóa để quay lại.</div></div>
+  <button class="btn block" id="btnUnlock" style="max-width:320px"><i data-icon="key" data-c="sm"></i><span data-vi="Mở khóa bằng Face ID (mô phỏng)" data-en="Unlock with Face ID (simulated)" data-ja="Face IDで解除（シミュレーション）">Mở khóa bằng Face ID (mô phỏng)</span></button>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_pz.js"></script>
+<script>
+(function(){
+var t=PZ.t,$=PZ.$,$$=PZ.$$;
+var L3=function(a){return TCN.t({vi:a[0],en:a[1],ja:a[2]})};
+var MUTE=3600,tick=null;
+function dark(){return document.documentElement.getAttribute('data-theme')==='dark'}
+function muteEnd(){var v=parseInt(PZ.ls('quick-mute'),10);return v&&v>Date.now()?v:0}
+function muteLeft(){var e=muteEnd();return e?Math.max(0,Math.round((e-Date.now())/1000)):0}
+function mmss(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function scale(){return parseInt(TCN.params.scale,10)||100}
+function isOff(){return TCN.params.offline==='1'}
+
+/* ---------- các ô nhanh ---------- */
+var TILES=[
+ {id:'theme',go:'SCR-SET-APPEARANCE',lb:['Giao diện','Appearance','外観'],on:function(){return dark()},ico:function(){return dark()?'moon':'sun'},st:function(){return dark()?t('Tối','Dark','ダーク'):t('Sáng','Light','ライト')},chg:function(){return dark()!==false&&TCN.params.theme!=='light'},tog:function(){return PZ.apply({'look.theme':dark()?'light':'dark'},{vi:dark()?'Giao diện sáng':'Giao diện tối',en:dark()?'Light appearance':'Dark appearance',ja:dark()?'ライト表示':'ダーク表示'})}},
+ {id:'onehand',go:'SCR-SET-REACH',lb:['Một tay','One hand','片手'],on:function(){return TCN.params.onehand==='1'},ico:function(){return 'phone'},st:function(){return TCN.params.onehand==='1'?t('Bật · thanh công cụ xuống dưới','On · toolbar at the bottom','オン・ツールバーが下に'):t('Tắt','Off','オフ')},chg:function(){return TCN.params.onehand==='1'},tog:function(){var on=TCN.params.onehand!=='1';return PZ.apply({'look.onehand':on},{vi:on?'Chế độ một tay bật':'Chế độ một tay tắt',en:on?'One-handed mode on':'One-handed mode off',ja:on?'片手モードをオン':'片手モードをオフ'})}},
+ {id:'low',go:'SCR-SET-SYNC',lb:['Tiết kiệm dữ liệu','Low-data mode','データ節約'],on:function(){return !!TCNPrefs.get('data.lowData')},ico:function(){return 'cloud_sync'},st:function(){return TCNPrefs.get('data.lowData')?t('Bật · ảnh tạm dừng tải','On · images paused','オン・画像の読込を停止'):t('Tắt','Off','オフ')},chg:function(){return !!TCNPrefs.get('data.lowData')},tog:function(){var on=!TCNPrefs.get('data.lowData');return PZ.apply({'data.lowData':on},{vi:on?'Tiết kiệm dữ liệu bật':'Tiết kiệm dữ liệu tắt',en:on?'Low-data mode on':'Low-data mode off',ja:on?'データ節約をオン':'データ節約をオフ'})}},
+ {id:'offline',go:'SCR-SYNC-OFFLINE',lb:['Ngoại tuyến thử','Try offline','オフライン体験'],on:function(){return isOff()},ico:function(){return isOff()?'cloud_off':'wifi'},st:function(){return isOff()?t('Đang giả lập ngoại tuyến','Simulating offline','オフラインを再現中'):t('Đang trực tuyến','Online','オンライン')},chg:function(){return isOff()},tog:function(){var on=!isOff();TCN.request({offline:on?'1':'0'});TCN.toast({vi:on?'Đang thử ngoại tuyến — dữ liệu đã tải vẫn xem được':'Đã trở lại trực tuyến',en:on?'Trying offline — loaded data is still viewable':'Back online',ja:on?'オフライン体験中。読み込み済みのデータは表示できます':'オンラインに戻りました'},{act:PZ.UNDO,fn:function(){TCN.request({offline:on?'0':'1'});render()}});return true}},
+ {id:'motion',go:'SCR-SET-TEXT',lb:['Giảm chuyển động','Reduce motion','視覚効果を減らす'],on:function(){return TCN.params.motion==='1'},ico:function(){return 'play'},st:function(){return TCN.params.motion==='1'?t('Bật · bỏ hoạt cảnh','On · animations off','オン・アニメ停止'):t('Tắt','Off','オフ')},chg:function(){return TCN.params.motion==='1'},tog:function(){var on=TCN.params.motion!=='1';return PZ.apply({'look.motion':on},{vi:on?'Đã giảm chuyển động':'Đã bật lại chuyển động',en:on?'Motion reduced':'Motion back on',ja:on?'視覚効果を減らしました':'視覚効果を戻しました'})}},
+ {id:'mute',go:'SCR-NOTIF-SETTINGS',lb:['Tắt thông báo 1 giờ','Mute for 1 hour','1時間通知オフ'],on:function(){return muteLeft()>0},ico:function(){return muteLeft()>0?'bell_off':'bell'},st:function(){var s=muteLeft();return s?t('Còn '+mmss(s),mmss(s)+' left','残り '+mmss(s)):t('Đang nhận thông báo','Notifications on','通知オン')},chg:function(){return muteLeft()>0},ring:true,tog:function(){
+   if(muteLeft()>0){var e=muteEnd();PZ.lsDel('quick-mute');TCN.toast({vi:'Đã bật lại thông báo',en:'Notifications are back on',ja:'通知をオンに戻しました'},{act:PZ.UNDO,fn:function(){PZ.lsSet('quick-mute',String(e));render()}});return true}
+   var end=Date.now()+MUTE*1000;PZ.lsSet('quick-mute',String(end));var d=new Date(end),hh=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+   TCN.toast({vi:'Đã tắt thông báo 1 giờ — đến '+hh,en:'Notifications muted for 1 hour — until '+hh,ja:'1時間通知をオフにしました（'+hh+'まで）'},{act:PZ.UNDO,fn:function(){PZ.lsDel('quick-mute');render()}});return true}},
+ {id:'lock',go:'SCR-SET-APPLOCK',lb:['Khóa app ngay','Lock app now','今すぐロック'],on:function(){return false},ico:function(){return 'lock'},st:function(){return TCNPrefs.get('priv.applock')?t('Chạm để khóa','Tap to lock','タップでロック'):t('Chưa bật khóa app','App lock is off','アプリロックはオフ')},chg:function(){return false},tog:function(){
+   if(!TCNPrefs.get('priv.applock')){TCN.toast({vi:'Bạn chưa bật Khóa ứng dụng',en:'App lock isn’t turned on yet',ja:'アプリロックはまだオンではありません'},{act:{vi:'Bật và khóa',en:'Turn on & lock',ja:'オンにしてロック'},fn:function(){TCNPrefs.set('priv.applock',true);render();showLock()},ms:4200});return false}
+   showLock();return false}}
+];
+function tileHTML(x){
+  var on=x.on(),ico=x.ico();
+  var ring=x.ring?'<svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" stroke-dasharray="100.5" stroke-dashoffset="'+(100.5*(1-muteLeft()/MUTE)).toFixed(1)+'"/></svg>':'';
+  return '<button class="pq-tile'+(on?' on':'')+(x.chg()?' changed':'')+'" data-t="'+x.id+'" aria-pressed="'+on+'" aria-label="'+PZ.esc(L3(x.lb)+', '+x.st())+'"><span class="ico">'+TCN.icon(ico)+'</span><span><span class="lb" style="display:block">'+L3(x.lb)+'</span><span class="st">'+x.st()+'</span></span><i class="chg"></i><i class="hb"></i>'+ring+'</button>';
+}
+function scaleHTML(){var v=scale();
+  return '<div class="pq-scale'+(v!==100?' changed':'')+'" id="scaleBox"><button class="hd" id="scaleHd" aria-label="'+PZ.esc(t('Cỡ chữ — nhấn giữ để mở trang chi tiết','Text size — press and hold for details','文字サイズ（長押しで詳細）'))+'"><span class="ico" style="width:36px;height:36px;border-radius:12px;background:var(--surface);color:var(--ink-2);display:flex;align-items:center;justify-content:center;flex:none">'+TCN.icon('type')+'</span><span class="lb">'+t('Cỡ chữ','Text size','文字サイズ')+'</span><i class="chg"></i><span class="val" id="scaleVal">'+v+'%</span><i class="hb"></i></button>'+
+   '<div class="pq-sc-row"><span style="font-size:13px" aria-hidden="true">A</span><input class="slider" id="scale" type="range" min="85" max="200" step="5" value="'+v+'" aria-label="'+PZ.esc(t('Cỡ chữ, phần trăm','Text size, percent','文字サイズ（％）'))+'"><span style="font-size:24px" aria-hidden="true">A</span></div></div>';
+}
+function render(){
+  var g=$('#grid');
+  var keep=document.activeElement&&document.activeElement.id==='scale';
+  if(keep){/* đang kéo thanh trượt: chỉ cập nhật ô khác */$$('.pq-tile',g).forEach(function(b){var x=TILES.filter(function(q){return q.id===b.getAttribute('data-t')})[0];if(x)b.outerHTML=tileHTML(x)});}
+  else g.innerHTML=TILES.map(tileHTML).join('')+scaleHTML();
+  TCN.icons(g);bindAll();
+  var n=changedCount();$('#chg').classList.toggle('on',n>0);
+  $('#chgTx').textContent=n?t('Đã đổi '+n,'Changed '+n,'変更 '+n+'件'):t('Mặc định','Default','標準');$('#chg').setAttribute('title',n?t('Đã đổi '+n+' so với mặc định','Changed '+n+' from default','標準から'+n+'件変更'):t('Đang ở mặc định','At defaults','標準のまま'));
+  $('#btnReset').classList.toggle('hide',!n);$('#btnFF').classList.toggle('hide',muteLeft()<=0);
+  var ml=muteLeft();clearInterval(tick);if(ml>0)tick=setInterval(tickMute,1000);
+}
+function changedCount(){return TILES.filter(function(x){return x.chg()}).length+(scale()!==100?1:0)}
+function tickMute(){
+  var s=muteLeft(),b=$('[data-t=mute]');if(!b)return;
+  if(s<=0){clearInterval(tick);PZ.lsDel('quick-mute');render();TCN.toast({vi:'Hết 1 giờ — thông báo đã bật lại',en:'The hour is up — notifications are back on',ja:'1時間が経過し、通知がオンに戻りました'});return}
+  var st=b.querySelector('.st');if(st)st.textContent=t('Còn '+mmss(s),mmss(s)+' left','残り '+mmss(s));
+  var fg=b.querySelector('.fg');if(fg)fg.setAttribute('stroke-dashoffset',(100.5*(1-s/MUTE)).toFixed(1));
+}
+function bindAll(){
+  $$('.pq-tile').forEach(function(b){if(b._b)return;b._b=1;var x=TILES.filter(function(q){return q.id===b.getAttribute('data-t')})[0];
+    PZ.hold(b,520,function(){PZ.buzz(18);TCN.toast({vi:'Mở trang chi tiết: '+L3(x.lb),en:'Opening details: '+L3(x.lb),ja:'詳細を開きます：'+L3(x.lb)},{ms:900});setTimeout(function(){TCN.go(x.go,'push')},260)},
+      function(){PZ.buzz(12);PZ.tone('tap');var r=x.tog();render();if(r)TCN.goal('quick-toggle-'+x.id)})});
+  var hd=$('#scaleHd');if(hd&&!hd._b){hd._b=1;PZ.hold(hd,520,function(){PZ.buzz(18);setTimeout(function(){TCN.go('SCR-SET-TEXT','push')},200)},function(){var s=$('#scale');if(s)s.focus()})}
+  var sc=$('#scale');if(sc&&!sc._b){sc._b=1;var before=scale();
+    sc.addEventListener('pointerdown',function(){before=scale()});
+    sc.addEventListener('input',function(){var v=parseInt(sc.value,10);$('#scaleVal').textContent=v+'%';TCN.request({scale:String(v)})});
+    sc.addEventListener('change',function(){var v=sc.value,old=before;before=parseInt(v,10);PZ.apply({'look.scale':v},{vi:'Cỡ chữ '+v+'%',en:'Text size '+v+'%',ja:'文字サイズ '+v+'%'},{onUndo:function(){render()}});render()})}
+}
+/* ---------- nền ---------- */
+function bgHTML(){
+  var cal=TCN.params.state==='calendar',h='';
+  h+='<header class="appbar">';
+  if(cal)h+='<span class="title" style="padding-left:var(--s3);font-size:var(--t-title)">'+t('Tháng 10, 2026','October 2026','2026年10月')+'</span><span class="icon-btn">'+TCN.icon('search')+'</span><span class="icon-btn">'+TCN.icon('more_v')+'</span>';
+  else h+='<span class="ws-pill" style="margin-left:var(--s2)"><span class="ws-badge" style="background:#0F766E">H</span><span class="ellipsis bold">Studio Hoa Mai</span></span><span class="grow"></span><span class="icon-btn">'+TCN.icon('search')+'</span><span class="icon-btn">'+TCN.icon('bell')+'</span>';
+  h+='</header><div class="banner warn offline-banner">'+TCN.icon('cloud_off','sm')+'<span>'+t('Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng','Offline — changes sync when you’re back online','オフライン — 接続すると同期されます')+'</span></div><div class="scroll">';
+  if(cal){var dn=[t('T2','Mon','月'),t('T3','Tue','火'),t('T4','Wed','水'),t('T5','Thu','木'),t('T6','Fri','金'),t('T7','Sat','土'),t('CN','Sun','日')];
+    h+='<div class="month-grid">'+dn.map(function(d){return '<div class="dow">'+d+'</div>'}).join('');
+    for(var i=0;i<35;i++){var d=i-3,td=d===25;h+='<div class="day'+(d<1||d>31?' out':'')+(td?' today':'')+'"><span class="n">'+((d<1?30+d:d>31?d-31:d))+'</span><span class="dots">'+(i%4===1?'<i></i>':'')+(i%6===2?'<i style="background:var(--c3)"></i>':'')+'</span></div>'}
+    h+='</div>'}
+  else{h+='<div class="pad" style="padding:var(--s2) var(--s4) 0"><div class="large-title" style="padding:var(--s2) 0 var(--s3)">'+t('Ghi chú','Notes','ノート')+'</div></div><div class="list">'+TCN.data.notes.slice(0,5).map(function(n){return '<div class="list-item"><i class="ev-bar" style="background:'+n.color+'"></i><span class="txt"><span class="t1">'+PZ.esc(n.title)+'</span><span class="t2 ellipsis" style="display:block">'+PZ.esc(n.preview)+'</span></span><span class="trail t-xs">'+n.time+'</span></div>'}).join('')+'</div>'}
+  h+='</div><span class="pq-fab">'+TCN.icon('plus')+'</span><div class="fakenav"><div class="on"><span class="pill">'+TCN.icon(cal?'calendar':'notes')+'</span><span>'+(cal?t('Lịch','Calendar','カレンダー'):t('Ghi chú','Notes','ノート'))+'</span></div><div><span class="pill">'+TCN.icon(cal?'notes':'calendar')+'</span><span>'+(cal?t('Ghi chú','Notes','ノート'):t('Lịch','Calendar','カレンダー'))+'</span></div><div><span class="pill">'+TCN.icon('settings')+'</span><span>'+t('Cài đặt','Settings','設定')+'</span></div></div>';
+  $('#bg').innerHTML=h;
+}
+/* ---------- khóa app mô phỏng ---------- */
+function showLock(){TCN.close();var l=$('#lock'),d=new Date();$('#lockClock').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2);l.classList.remove('scan');l.classList.add('show');PZ.buzz([20,40,20]);TCN.goal('quick-lock')}
+$('#btnUnlock').addEventListener('click',function(){var l=$('#lock');l.classList.add('scan');PZ.buzz(14);setTimeout(function(){l.classList.remove('show','scan');PZ.tone('done');TCN.toast({vi:'Đã mở khóa',en:'Unlocked',ja:'ロックを解除しました'},{ms:1400});setTimeout(function(){TCN.open('shQuick')},380)},PZ.reduced()?10:900)});
+/* ---------- đặt lại ---------- */
+$('#btnReset').addEventListener('click',function(){
+  var snap=PZ.snap(['look.theme','look.onehand','data.lowData','look.motion','look.scale']),off=isOff(),mu=muteEnd();
+  var ch={'look.theme':'light','look.onehand':false,'data.lowData':false,'look.motion':false,'look.scale':'100'};
+  Object.keys(ch).forEach(function(k){TCNPrefs.set(k,ch[k])});TCN.request({offline:'0',theme:'light',scale:'100',motion:'0',onehand:'0'});PZ.lsDel('quick-mute');render();
+  TCN.toast({vi:'Đã đặt lại cài đặt nhanh',en:'Quick settings reset',ja:'クイック設定をリセットしました'},{act:PZ.UNDO,fn:function(){PZ.restore(snap);if(off)TCN.request({offline:'1'});if(mu)PZ.lsSet('quick-mute',String(mu));TCN.request({theme:snap['look.theme'],scale:String(snap['look.scale']),motion:snap['look.motion']?'1':'0',onehand:snap['look.onehand']?'1':'0'});render()},ms:4800})});
+$('#btnFF').addEventListener('click',function(){var e=muteEnd();if(!e)return;var cut=Math.min(muteLeft(),600);PZ.lsSet('quick-mute',String(e-cut*1000));render()});
+/* ---------- sheet: nút kéo lên ---------- */
+var sh=$('#shQuick'),pull=$('#pull');
+function syncPull(){pull.classList.toggle('show',!sh.classList.contains('show')&&!$('#lock').classList.contains('show'))}
+new MutationObserver(syncPull).observe(sh,{attributes:true,attributeFilter:['class']});new MutationObserver(syncPull).observe($('#lock'),{attributes:true,attributeFilter:['class']});
+(function(){var y0=null,moved=false;pull.addEventListener('pointerdown',function(e){y0=e.clientY;moved=false});pull.addEventListener('pointermove',function(e){if(y0!==null&&y0-e.clientY>24){moved=true;y0=null;TCN.open('shQuick')}});pull.addEventListener('pointerup',function(){y0=null});pull.addEventListener('click',function(){TCN.open('shQuick')})})();
+window.addEventListener('tcn:params',function(){bgHTML();render();syncPull()});
+TCNPrefs.on(function(){render()});
+
+/* ---------- khởi động ---------- */
+PZ.syncLook();
+if(TCN.params.state==='muted'&&!muteEnd())PZ.lsSet('quick-mute',String(Date.now()+(MUTE-12)*1000));
+bgHTML();render();
+window.addEventListener('load',function(){setTimeout(function(){TCN.open('shQuick');syncPull()},PZ.reduced()?30:380)});
+})();
+</script>
+</body>
+</html>

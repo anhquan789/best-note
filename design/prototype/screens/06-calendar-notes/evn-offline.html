@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghi chú sự kiện khi ngoại tuyến</title>
+<meta name="scr-id" content="SCR-EVN-OFFLINE">
+<meta name="scr-title" content="Ghi chú sự kiện khi ngoại tuyến">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0806,US-0803,US-0801">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,notloaded,loading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.eo-net{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line);transition:background var(--dur-3),box-shadow var(--dur-3)}
+.eo-net.off{background:var(--warn-soft);box-shadow:inset 0 0 0 1.5px var(--warn)}
+.eo-net .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--success-soft);color:var(--success);flex:none;transition:all var(--dur-3)}
+.eo-net.off .ic{background:var(--surface);color:var(--warn)}
+.eo-steps{display:flex;gap:6px;margin:var(--s4) 0 var(--s2)}
+.eo-st{flex:1;min-width:0;border-radius:var(--r-md);background:var(--surface-2);padding:8px 10px;font-size:var(--t-xs);font-weight:650;color:var(--ink-3);display:flex;flex-direction:column;gap:2px;transition:all var(--dur-3) var(--ease);overflow-wrap:anywhere}
+.eo-st b{font-size:var(--t-sm)}
+.eo-st.on{background:var(--primary-soft);color:var(--primary)}
+.eo-st.cur{box-shadow:inset 0 0 0 2px var(--primary)}
+.eo-line{display:flex;gap:var(--s3);align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);position:relative}
+.eo-line:last-child{border-bottom:0}
+.eo-line .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.eo-line .by{font-size:var(--t-xs);color:var(--ink-3);display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+.eo-st-ic{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:var(--t-xs)}
+.eo-line.pend{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);margin:0 calc(var(--s4) * -1);padding-left:var(--s4);padding-right:var(--s4)}
+.eo-line.pend .st{color:var(--warn)}
+.eo-line.ok .st{color:var(--success)}
+.eo-line.syncing .st{color:var(--info)}
+.eo-line.syncing svg{animation:eo-spin 1s linear infinite}
+@keyframes eo-spin{to{transform:rotate(360deg)}}
+.eo-line.new{animation:cn-flash 1.4s var(--ease) 1}
+.eo-line .mark{width:4px;align-self:stretch;border-radius:2px;flex:none}
+.eo-q{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;min-height:56px;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--warn-soft);color:var(--warn);font-weight:700;animation:cn-in var(--dur-3) var(--ease) both}
+.eo-merge{border-radius:var(--r-lg);background:var(--success-soft);color:var(--success);padding:var(--s3) var(--s4);display:flex;gap:var(--s3);align-items:flex-start;animation:cn-in var(--dur-3) var(--ease) both}
+.eo-merge .s{color:var(--ink-2);font-size:var(--t-sm);font-weight:500}
+.eo-add{display:flex;gap:var(--s2);align-items:center;margin-top:var(--s3)}
+.eo-add .input{flex:1;min-width:0}
+.eo-nl{max-width:420px;margin:0 auto}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EVN-NOTE" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Ghi chú khi ngoại tuyến" data-en="Event note offline" data-ja="オフライン時の予定ノート">Ghi chú khi ngoại tuyến</h1>
+    <button class="icon-btn" data-go="SCR-SYNC-STATUS" data-al-vi="Trung tâm đồng bộ" data-al-en="Sync center" data-al-ja="同期センター" aria-label="Trung tâm đồng bộ"><i data-icon="cloud_sync"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — mọi thay đổi lưu trên máy và đồng bộ khi có mạng" data-en="Offline — changes are saved on this device and sync when you’re back" data-ja="オフライン — 変更は端末に保存され、接続すると同期されます">Ngoại tuyến — mọi thay đổi lưu trên máy và đồng bộ khi có mạng</span></div>
+
+  <div class="content">
+    <div class="cn-wrap" data-state-show="loading">
+      <div class="skel" style="height:72px;border-radius:16px"></div><div class="skel" style="height:60px;margin-top:12px;border-radius:16px"></div><div class="skel" style="height:220px;margin-top:12px;border-radius:16px"></div>
+    </div>
+    <div data-state-show="notloaded"><div class="empty eo-nl">
+      <div class="art" style="background:var(--warn-soft);color:var(--warn)"><i data-icon="cloud_off" data-c="lg"></i></div>
+      <h3 data-vi="Chưa có dữ liệu của ghi chú này" data-en="No data for this note yet" data-ja="このノートのデータはまだありません">Chưa có dữ liệu của ghi chú này</h3>
+      <p data-vi="Sự kiện “Workshop 日本語 UI” chưa được tải về máy này. App không hiện ghi chú trống để tránh hiểu nhầm là chưa ai viết gì." data-en="The event “Workshop 日本語 UI” hasn’t been downloaded to this device. We don’t show an empty note, so you won’t think nobody wrote anything." data-ja="予定「Workshop 日本語 UI」はこの端末にまだ読み込まれていません。誰も書いていないと誤解しないよう、空のノートは表示しません。">Sự kiện “Workshop 日本語 UI” chưa được tải về máy này. App không hiện ghi chú trống để tránh hiểu nhầm là chưa ai viết gì.</p>
+      <button class="btn primary online-only" data-toast-vi="Sẽ tải khi có mạng" data-toast-en="Will download when online" data-toast-ja="接続時にダウンロードします"><i data-icon="download" data-c="sm"></i><span data-vi="Tải khi có mạng" data-en="Download when online" data-ja="接続時にダウンロード">Tải khi có mạng</span></button>
+      <button class="btn text" data-go="SCR-EVN-NOTE" data-vi="Xem ghi chú đã tải" data-en="See downloaded notes" data-ja="ダウンロード済みのノートを見る">Xem ghi chú đã tải</button>
+    </div></div>
+
+    <div class="cn-wrap" data-state-hide="loading notloaded" id="main">
+      <div class="eo-net" id="net"></div>
+      <div class="eo-steps" id="steps"></div>
+      <div id="queue"></div>
+      <div id="merged"></div>
+
+      <div class="cn-sec"><h2 data-vi="Họp kế hoạch quý 4" data-en="Q4 planning meeting" data-ja="第4四半期の計画会議">Họp kế hoạch quý 4</h2><span id="pill"></span></div>
+      <div class="cn-paper" style="padding-top:var(--s2);padding-bottom:var(--s3)">
+        <div id="lines"></div>
+        <div class="eo-add" data-role-min="editor"><input class="input" id="inp" enterkeyhint="done" data-ph-vi="Gõ thêm một dòng vào biên bản…" data-ph-en="Add a line to the minutes…" data-ph-ja="議事録に一行追加…" placeholder="Gõ thêm một dòng vào biên bản…"><button class="btn sm primary" id="add" data-vi="Thêm" data-en="Add" data-ja="追加">Thêm</button></div>
+      </div>
+
+      <div class="cn-sim">
+        <div class="cn-simtag"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Phòng thử" data-en="Test lab" data-ja="テスト用">Phòng thử</span></div>
+        <button class="btn sm block" id="btnRemote"><i data-icon="users" data-c="sm"></i><span data-vi="Linh gõ một dòng ở máy khác" data-en="Linh types a line on another device" data-ja="Linhが別の端末で一行入力">Linh gõ một dòng ở máy khác</span></button>
+        <p class="hint mt2" data-vi="Thử: tắt mạng, gõ vài dòng, để Linh gõ, rồi bật mạng — cả hai phía được gộp, không mất chữ." data-en="Try: go offline, type a few lines, let Linh type, then reconnect — both sides merge with nothing lost." data-ja="試す: オフラインにして数行入力し、Linhにも入力させてから再接続 — 両方がマージされ、失われる文字はありません。">Thử: tắt mạng, gõ vài dòng, để Linh gõ, rồi bật mạng — cả hai phía được gộp, không mất chữ.</p>
+        <button class="btn sm text" id="btnReset" data-vi="Đặt lại bài thử" data-en="Reset the demo" data-ja="デモをリセット">Đặt lại bài thử</button>
+      </div>
+    </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var T=CN.T,esc=CN.esc,$=TCN.$;
+var seq=10,lines,remoteQ,phase,syncing=false,newId=null,mergedInfo=null,tm=[];
+function init(){
+  lines=[{id:'l1',by:'u2',s:1,t:'Mục tiêu quý 4: ra bản beta trước 15/12.',st:'ok'},{id:'l2',by:'u3',s:2,t:'顧客：オフラインでも使えることが最優先。',st:'ok'},{id:'l3',by:'u1',s:3,t:'Cần chốt phạm vi tiếng Nhật trước thứ Sáu.',st:'ok'}];
+  remoteQ=[];phase=1;syncing=false;newId=null;mergedInfo=null;
+}
+init();
+function off(){return TCN.params.offline==='1'}
+function pendCount(){return lines.filter(function(l){return l.st==='pend'}).length}
+function rNet(){
+  var o=off(),n=$('#net');n.className='eo-net'+(o?' off':'');
+  TCN.render('#net','<span class="ic">'+TCN.icon(o?'wifi_off':'wifi')+'</span><div class="grow"><div class="bold">'+(o?T('Đang ngoại tuyến','You’re offline','オフラインです'):T('Đang trực tuyến','You’re online','オンラインです'))+'</div><div class="t-sm muted">'+(o?T('Đọc và gõ bình thường. Mọi thứ lưu trên máy.','Read and type as usual. Everything is saved on this device.','普通に読み書きできます。すべて端末に保存されます。'):T('Tắt mạng để thử viết ghi chú ngoài vùng sóng.','Turn the network off to try writing without signal.','電波のない場所での入力を試すには、ネットワークをオフに。'))+'</div></div><button class="switch-hit" id="netSw" role="switch" aria-checked="'+(!o)+'" '+CN.al('Mạng','Network','ネットワーク')+'><span class="switch'+(o?'':' on')+'" style="pointer-events:none"></span></button>');
+}
+function rSteps(){
+  var p=pendCount(),cur=syncing?3:(phase>=3?3:(off()?2:1));
+  var S=[['1',T('Mở khi có mạng','Open online','オンラインで開く'),T('Đã tải về máy','Saved to device','端末に保存')],['2',T('Tắt mạng, vẫn gõ','Offline, still typing','オフラインで入力'),T('Chấm cam = chờ','Orange dot = waiting','オレンジ点=待機中')],['3',T('Có mạng, gộp','Back online, merge','再接続して統合'),T('Không mất chữ','Nothing lost','失われない')]];
+  TCN.render('#steps',S.map(function(s,i){var n=i+1,on=n<=cur&&(n<3||phase>=3||syncing);return '<div class="eo-st'+(n<=cur?' on':'')+(n===cur?' cur':'')+'"><b>'+s[0]+'</b><span>'+s[1]+'</span><span style="font-weight:500">'+s[2]+'</span></div>'}).join(''));
+}
+function rLines(){
+  var sorted=lines.slice().sort(function(a,b){return a.s-b.s});
+  TCN.render('#lines',sorted.map(function(l){
+    var u=TCN.user(l.by),st=l.st;
+    var ic=st==='pend'?TCN.icon('cloud_off','sm')+T('chưa đồng bộ','not synced','未同期'):st==='syncing'?TCN.icon('refresh','sm')+T('đang đồng bộ','syncing','同期中'):TCN.icon('cloud','sm')+T('đã đồng bộ','synced','同期済み');
+    return '<div class="eo-line '+st+(l.id===newId?' new':'')+'" data-id="'+l.id+'"><span class="mark" style="background:'+u.color+'"></span><div class="tx">'+esc(l.t)+'<div class="by">'+TCN.avatar(u,'xs')+'<span>'+esc(u.name.split(' ')[0])+'</span><span class="eo-st-ic st">'+(st==='pend'?'<i class="cn-pd"></i>':'')+ic+'</span></div></div></div>';
+  }).join(''));
+  var p=pendCount(),q=$('#queue');
+  if(p>0&&!syncing)TCN.render('#queue','<button class="eo-q mt4" data-go="SCR-SYNC-PENDING">'+TCN.icon('cloud_off')+'<span class="grow">'+T(p+' thay đổi chờ đồng bộ',p+' changes waiting to sync',p+'件の変更が同期待ち')+'</span>'+TCN.icon('chevron_r','sm')+'</button>');
+  else if(syncing&&$('#pg')){}
+  else if(syncing)TCN.render('#queue','<div class="eo-q mt4" style="background:var(--info-soft);color:var(--info)">'+TCN.icon('refresh')+'<span class="grow">'+T('Đang đồng bộ…','Syncing…','同期中…')+'</span></div><div class="progress mt2"><i id="pg" style="width:0"></i></div>');
+  else q.innerHTML='';
+  $('#pill').innerHTML=off()?'<span class="sync-pill offline"><i class="d"></i>'+T('Ngoại tuyến','Offline','オフライン')+'</span>':'<span class="sync-pill"><i class="d"></i>'+T('Đã đồng bộ','Synced','同期済み')+'</span>';
+}
+function rMerged(){
+  if(!mergedInfo){$('#merged').innerHTML='';return}
+  TCN.render('#merged','<div class="eo-merge mt4">'+TCN.icon('check')+'<div><div class="bold">'+T('Đã gộp — không mất chữ nào','Merged — nothing was lost','統合しました — 失われた文字はありません')+'</div><div class="s">'+T(mergedInfo.a+' dòng của bạn + '+mergedInfo.b+' dòng của Linh nằm đúng thứ tự thời gian.',mergedInfo.a+' of your lines + '+mergedInfo.b+' of Linh’s lines, in time order.','あなたの'+mergedInfo.a+'行とLinhの'+mergedInfo.b+'行を時間順に統合しました。')+'</div></div></div>');
+}
+function paint(){rNet();rSteps();rLines();rMerged()}
+function addLine(by,text,remote){
+  var n={id:'x'+(seq),by:by,s:seq++,t:text,st:'ok'};
+  if(!remote&&off())n.st='pend';
+  lines.push(n);newId=n.id;paint();setTimeout(function(){newId=null},1500);return n;
+}
+function addMine(){
+  var i=$('#inp'),v=i.value.trim();if(!v){i.focus();return}
+  addLine('u1',v,false);i.value='';mergedInfo=null;phase=Math.max(phase,2);paint();TCN.goal('evnote-offline-edit');
+}
+$('#add').addEventListener('click',addMine);
+$('#inp').addEventListener('keydown',function(e){if(e.key==='Enter')addMine()});
+var REM=['Linh: mình đã gửi lịch demo cho Kuma rồi nhé.','Linh: 日本語の文言は金曜までにレビューします。','Linh: nhớ mang laptop cho buổi demo.'],ri=0;
+$('#btnRemote').addEventListener('click',function(){
+  var t=REM[ri++%REM.length];
+  if(off()){remoteQ.push({s:seq++,t:t});TCN.toast({vi:'Linh vừa gõ ở máy khác — bạn sẽ thấy khi có mạng',en:'Linh just typed on another device — you’ll see it when online',ja:'Linhが別の端末で入力 — 接続すると表示されます'})}
+  else{addLine('u2',t,true);TCN.toast({vi:'Linh vừa gõ một dòng',en:'Linh just typed a line',ja:'Linhが一行入力しました'})}
+});
+$('#btnReset').addEventListener('click',function(){tm.forEach(clearTimeout);init();paint()});
+document.addEventListener('click',function(e){
+  var sw=e.target.closest('#netSw');
+  if(sw){e.stopPropagation();TCN.request({offline:off()?'0':'1'})}
+},true);
+
+var wasOff=off();
+function runSync(){
+  var pend=lines.filter(function(l){return l.st==='pend'}),rem=remoteQ.slice();
+  if(!pend.length&&!rem.length){TCN.toast({vi:'Đã trực tuyến — không có gì chờ đồng bộ',en:'Back online — nothing waiting to sync',ja:'オンラインに復帰 — 同期待ちはありません'});return}
+  syncing=true;pend.forEach(function(l){l.st='syncing'});paint();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){var g=$('#pg');if(g)g.style.width='100%';g&&(g.style.transitionDuration=(0.5+pend.length*0.45)+'s')})});
+  pend.forEach(function(l,i){tm.push(setTimeout(function(){l.st='ok';paintLinesOnly()},600+i*450))});
+  tm.push(setTimeout(function(){
+    rem.forEach(function(r){lines.push({id:'x'+r.s,by:'u2',s:r.s,t:r.t,st:'ok'});newId='x'+r.s});
+    remoteQ=[];syncing=false;phase=3;mergedInfo={a:pend.length,b:rem.length};paint();setTimeout(function(){newId=null},1500);
+    TCN.toast({vi:'Đã gộp — không mất chữ nào',en:'Merged — nothing was lost',ja:'統合しました — 失われた文字はありません'});TCN.goal('evnote-offline-sync');
+  },900+pend.length*450));
+}
+function paintLinesOnly(){rLines()}
+window.addEventListener('tcn:params',function(){
+  var o=off();
+  if(wasOff&&!o){runSync()}
+  if(!wasOff&&o){mergedInfo=null;phase=2}
+  wasOff=o;paint();
+});
+paint();
+})();
+</script>
+</body>
+</html>

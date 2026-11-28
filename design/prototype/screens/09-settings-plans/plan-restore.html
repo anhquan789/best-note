@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khôi phục giao dịch mua</title>
+<meta name="scr-id" content="SCR-PLAN-RESTORE">
+<meta name="scr-title" content="Khôi phục giao dịch mua">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1303">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,scanning,found,none,expired,error">
+<meta name="scr-roles" content="owner">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-needs{transition:opacity var(--dur-2)}
+body[data-offline="1"] .sx-needs{opacity:.5}
+.sx-hero2{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary),var(--c2));color:var(--primary-ink);position:relative;overflow:hidden}
+.sx-hero2::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
+.sx-hero2 .pn{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em;line-height:1.1}
+.sx-hero2 .sm{font-size:var(--t-sm);opacity:.9}
+.sx-hero2 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.2);font-size:var(--t-xs);font-weight:700}
+.sx-meter2{padding:var(--s3) 0}
+.sx-meter2+.sx-meter2{border-top:1px solid var(--line)}
+.sx-meter2 .top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.sx-meter2 .nm{font-weight:650}
+.sx-meter2 .val{font-weight:750;font-variant-numeric:tabular-nums}
+.sx-meter2 .progress{height:12px;border-radius:6px;margin-top:var(--s2)}
+.sx-meter2 .progress i{border-radius:6px;width:0;transition:width 1.1s var(--ease),background var(--dur-2)}
+.sx-meter2 .st{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:var(--t-xs);font-weight:650;color:var(--ink-3);min-height:20px}
+.sx-meter2.warn .progress i{background:var(--accent)}.sx-meter2.warn .st{color:var(--warn)}
+.sx-meter2.full .progress i{background:var(--danger)}.sx-meter2.full .st{color:var(--danger)}
+.sx-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.sx-price .n{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em}
+.sx-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s3)}
+.sx-pc{position:relative;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.sx-pc.rec{box-shadow:inset 0 0 0 2px var(--primary)}
+.sx-pc .rb{position:absolute;top:-12px;left:var(--s4)}
+.sx-pc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--t-sm)}
+.sx-pc li{display:flex;gap:var(--s2);align-items:flex-start}.sx-pc li svg{color:var(--success);margin-top:2px}
+.sx-tw{overflow-x:auto;border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);background:var(--surface);-webkit-overflow-scrolling:touch}
+.sx-tw table{border-collapse:separate;border-spacing:0;min-width:520px;width:100%;font-size:var(--t-sm)}
+.sx-tw th,.sx-tw td{padding:var(--s3);text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.sx-tw th:first-child,.sx-tw td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;box-shadow:1px 0 0 var(--line);min-width:140px}
+.sx-tw tr:last-child td{border-bottom:0}
+.sx-tw th{font-weight:700;background:var(--surface-2)}
+.sx-tw th:first-child{background:var(--surface-2)}
+.sx-tw .hl{background:var(--primary-soft)}
+.sx-sw{display:flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s4);font-size:var(--t-xs);color:var(--ink-3)}
+.sx-cta{position:sticky;bottom:0;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);background:var(--surface);border-top:1px solid var(--line);flex-wrap:wrap}
+.sx-cta .grow{min-width:140px}
+.sx-ti{display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--t-sm);padding:var(--s2) 0}
+.sx-ti svg{flex:none;color:var(--primary)}
+
+.sx-radar{position:relative;width:180px;height:180px;margin:var(--s4) auto;display:flex;align-items:center;justify-content:center}
+.sx-radar .rg{position:absolute;inset:0;border-radius:50%;border:2px solid var(--primary);opacity:0;transform:scale(.35)}
+.sx-radar.on .rg{animation:sxrad 2.1s ease-out infinite}
+.sx-radar.on .rg:nth-child(2){animation-delay:.7s}.sx-radar.on .rg:nth-child(3){animation-delay:1.4s}
+@keyframes sxrad{0%{opacity:.7;transform:scale(.35)}100%{opacity:0;transform:scale(1)}}
+.sx-radar .ct{width:76px;height:76px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.sx-radar .ct svg{width:36px;height:36px}
+.sx-radar.on .ct svg{animation:sxspin 1.6s linear infinite}
+.sx-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s3)}
+.sx-steps li{display:flex;gap:var(--s3);align-items:center;color:var(--ink-3);font-size:var(--t-sm)}
+.sx-steps li .si{width:28px;height:28px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;transition:all var(--dur-2) var(--ease-spring)}
+.sx-steps li.now{color:var(--ink);font-weight:650}.sx-steps li.now .si{background:var(--primary-soft);color:var(--primary)}
+.sx-steps li.done{color:var(--ink-2)}.sx-steps li.done .si{background:var(--success);color:#fff}
+.sx-rcpt{border-radius:var(--r-lg);border:2px dashed var(--line);padding:var(--s4);background:var(--surface)}
+.sx-rcpt .rw{display:flex;justify-content:space-between;gap:var(--s3);padding:6px 0;font-size:var(--t-sm)}
+.sx-rcpt .rw span:first-child{color:var(--ink-3)}
+.sx-resc{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s4)}
+.sx-resc .okc{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:sxpop var(--dur-3) var(--ease-spring) both}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-PLAN-CURRENT" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Khôi phục giao dịch mua" data-en="Restore purchases" data-ja="購入を復元">Khôi phục giao dịch mua</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — cần có mạng để khôi phục giao dịch mua" data-en="Offline — restoring purchases needs a connection" data-ja="オフライン — 購入の復元には接続が必要です">Ngoại tuyến — cần có mạng để khôi phục giao dịch mua</span></div>
+  <div class="sx-g1"><span class="badge warn"><i data-icon="flag" data-c="sm"></i><span data-vi="Chờ G1" data-en="Pending G1" data-ja="G1待ち">Chờ G1</span></span><span class="sx-mini" data-vi="Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí" data-en="Illustrative figures, price not final · only applies if G1 ships 1.0 with a paid plan" data-ja="数値はイメージで価格は未確定 · G1で有料プランありの1.0を選んだ場合のみ有効">Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí</span></div>
+  <div class="content" id="scroller"><div class="sx-wrap">
+   <div class="sx-noperm" data-role-max="admin"><div class="art"><i data-icon="lock" data-c="lg"></i></div><h3 data-vi="Chỉ Chủ sở hữu mới khôi phục được" data-en="Only the owner can restore" data-ja="復元できるのはオーナーのみです">Chỉ Chủ sở hữu mới khôi phục được</h3><p data-vi="Lệnh Khôi phục giao dịch mua nằm cạnh Nâng cấp và chỉ dành cho Chủ sở hữu." data-en="Restore purchases sits next to Upgrade and is for the owner only." data-ja="購入の復元はアップグレードの隣にあり、オーナーのみ利用できます。">Lệnh Khôi phục giao dịch mua nằm cạnh Nâng cấp và chỉ dành cho Chủ sở hữu.</p><button class="btn tonal" data-go="SCR-PLAN-CURRENT"><span data-vi="Quay lại Cài đặt" data-en="Back to Settings" data-ja="設定に戻る">Quay lại Cài đặt</span></button></div>
+   <div data-role-only="owner">
+    <div id="idleV"><p class="sx-lead" data-vi="Đổi máy hoặc cài lại app? Kiểm tra với cửa hàng xem tài khoản của bạn đã mua gói nào, để không phải trả tiền lần nữa." data-en="New device or reinstalled the app? Ask the store which plan your account already bought, so you never pay twice." data-ja="機種変更やアプリの再インストール後は、ストアでこのアカウントの購入済みプランを確認します。二重払いにはなりません。">Đổi máy hoặc cài lại app? Kiểm tra với cửa hàng xem tài khoản của bạn đã mua gói nào, để không phải trả tiền lần nữa.</p>
+      <div class="sx-sec"><div class="sx-card"><div class="sx-radar" id="rad0"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="ct"><i data-icon="cloud_sync"></i></span></div>
+        <button class="btn primary block sx-needs" id="scan"><i data-icon="refresh" data-c="sm"></i><span data-vi="Quét giao dịch mua" data-en="Scan purchases" data-ja="購入をスキャン">Quét giao dịch mua</span></button></div></div>
+      <div class="sx-h" data-vi="Điều khiển prototype" data-en="Prototype controls" data-ja="プロトタイプ操作">Điều khiển prototype</div>
+      <div class="sx-sec"><div class="sx-card"><div class="label mb2" data-vi="Kết quả mô phỏng" data-en="Simulated outcome" data-ja="シミュレーション結果">Kết quả mô phỏng</div><div class="segmented" id="outSeg"><button data-o="found"><span data-vi="Tìm thấy" data-en="Found" data-ja="見つかった">Tìm thấy</span></button><button data-o="none"><span data-vi="Không có" data-en="None" data-ja="なし">Không có</span></button><button data-o="expired"><span data-vi="Hết hạn" data-en="Expired" data-ja="期限切れ">Hết hạn</span></button></div>
+        <p class="sx-mini mt2" data-vi="Một giao dịch gắn với tài khoản cửa hàng, không phải tài khoản app; cách gắn vào team chờ T108." data-en="A purchase belongs to the store account, not the app account; how it attaches to a team awaits T108." data-ja="購入はアプリではなくストアのアカウントに紐づきます。チームへの紐づけ方法はT108待ちです。">Một giao dịch gắn với tài khoản cửa hàng, không phải tài khoản app; cách gắn vào team chờ T108.</p></div></div>
+    </div>
+    <div class="hide" id="scanV"><div class="sx-sec" style="padding-top:var(--s4)"><div class="sx-card">
+      <div class="sx-radar on"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="ct"><i data-icon="cloud_sync"></i></span></div>
+      <ul class="sx-steps" id="steps"></ul></div></div></div>
+    <div class="hide" id="resV"><div class="sx-sec" style="padding-top:var(--s4)"><div class="sx-card sx-resc" id="resC"></div></div></div>
+    <div class="sx-gap"></div>
+   </div>
+  </div></div>
+</div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+function curPlan(){var s=TCN.params.state;if(s==='paid')return 'team';if(s==='free'||s==='over')return 'free';return lsGet('plan')==='team'?'team':'free'}
+function storeOf(){var d=TCN.params.dev||'';if(/iphone|ipad|ios/i.test(d))return 'ios';if(/android|pixel|fold|tablet/i.test(d))return 'android';return lsGet('store')||'ios'}
+function storeName(){return storeOf()==='ios'?'App Store':'Google Play'}
+function billing(){return lsGet('billing')==='y'?'y':'m'}
+function moneyVal(kind){var L=TCN.params.lang;return ({vi:{m:99000,y:990000},en:{m:3.99,y:39.99},ja:{m:580,y:5800}})[L][kind]}
+function fmtMoney(v){var L=TCN.params.lang;if(L==='vi')return Math.round(v).toLocaleString('de-DE')+' ₫';if(L==='ja')return '¥'+Math.round(v).toLocaleString('en-US');return '$'+v.toFixed(2)}
+function perTxt(kind){return kind==='y'?t('/năm','/year','/年'):t('/tháng','/month','/月')}
+function periodTxt(kind){return kind==='y'?t('hằng năm','yearly','年払い'):t('hằng tháng','monthly','月払い')}
+function tween(el,from,to,f,ms){if(TCN.params.motion==='1'){el.textContent=f(to);return}var t0=performance.now();(function s(n){var p=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=f(from+(to-from)*e);if(p<1)requestAnimationFrame(s)})(t0)}
+function netGo(id,tr,ex){if(isOff()){needNet();return}TCN.go(id,tr||'push',ex)}
+
+var st=TCN.params.state,out='found',tm=[];
+if(st==='none')out='none';if(st==='expired')out='expired';
+var STEPS=function(){return [t('Kết nối với '+storeName(),'Connecting to '+storeName(),storeName()+'に接続中'),t('Tìm giao dịch của tài khoản cửa hàng','Looking for purchases on your store account','ストアアカウントの購入を検索中'),t('Xác minh với máy chủ','Verifying with the server','サーバーで確認中')]};
+function steps(n){$('#steps').innerHTML=STEPS().map(function(s,i){var c=i<n?'done':i===n?'now':'';return '<li class="'+c+'"><span class="si">'+(i<n?TCN.icon('check','sm'):i===n?'<span class="sx-spin" style="display:block">'+TCN.icon('refresh','sm')+'</span>':'')+'</span><span>'+s+'</span></li>'}).join('')}
+function view(v){$('#idleV').style.display=v==='idle'?'':'none';$('#scanV').classList.toggle('hide',v!=='scan');$('#resV').classList.toggle('hide',v!=='res')}
+function lab(){$('#scan span').textContent=t('Quét giao dịch của '+storeName(),'Scan purchases from '+storeName(),storeName()+'の購入をスキャン')}
+function res(r){
+  var el=$('#resC'),h='';
+  if(r==='found'){h='<span class="okc" style="background:var(--success-soft);color:var(--success)">'+TCN.icon('check','lg')+'</span><h2 class="t-title">'+t('Tìm thấy giao dịch','Purchase found','購入が見つかりました')+'</h2><div class="sx-rcpt" style="width:100%;text-align:left"><div class="rw"><span>'+t('Gói','Plan','プラン')+'</span><b>Team · '+periodTxt('y')+'</b></div><div class="rw"><span>'+t('Gia hạn tiếp','Renews','次回更新')+'</span><b>14/03/2027</b></div><div class="rw"><span>'+t('Tài khoản cửa hàng','Store account','ストアアカウント')+'</span><b>'+(storeOf()==='ios'?'j***@icloud.com':'j***@gmail.com')+'</b></div></div><button class="btn primary block" id="apply"><i data-icon="check" data-c="sm"></i><span>'+t('Áp dụng cho Studio Hoa Mai','Apply to Studio Hoa Mai','Studio Hoa Maiに適用')+'</span></button>'}
+  else if(r==='none'){h='<span class="okc" style="background:var(--surface-2);color:var(--ink-2)">'+TCN.icon('search','lg')+'</span><h2 class="t-title">'+t('Không có giao dịch để khôi phục','No purchases to restore','復元できる購入はありません')+'</h2><p class="soft">'+t('Gói của team không đổi. Kiểm tra bạn đang đăng nhập đúng tài khoản '+storeName()+' đã dùng để mua.','Your team’s plan is unchanged. Make sure you’re signed in to the '+storeName()+' account you bought with.','チームのプランは変わりません。購入に使った'+storeName()+'のアカウントでログインしているか確認してください。')+'</p><div class="sx-btnrow" style="width:100%"><button class="btn tonal" data-a="again"><span>'+t('Quét lại','Scan again','もう一度スキャン')+'</span></button><button class="btn primary" data-a="toUp"><span>'+t('Xem các gói','See plans','プランを見る')+'</span></button></div>'}
+  else if(r==='expired'){h='<span class="okc" style="background:var(--warn-soft);color:var(--warn)">'+TCN.icon('clock','lg')+'</span><h2 class="t-title">'+t('Giao dịch đã hết hạn hoặc đã hủy','The purchase expired or was canceled','購入は期限切れか解約済みです')+'</h2><p class="soft">'+t('Gói không được áp dụng. Dữ liệu của team vẫn nguyên; bạn có thể đăng ký lại bất cứ lúc nào.','The plan wasn’t applied. Your team’s data is intact; you can subscribe again any time.','プランは適用されません。チームのデータはそのままで、いつでも再登録できます。')+'</p><div class="sx-btnrow" style="width:100%"><button class="btn tonal" data-a="again"><span>'+t('Quét lại','Scan again','もう一度スキャン')+'</span></button><button class="btn primary" data-a="toUp"><span>'+t('Đăng ký lại','Subscribe again','再登録')+'</span></button></div>'}
+  else {h='<span class="okc" style="background:var(--danger-soft);color:var(--danger)">'+TCN.icon('wifi_off','lg')+'</span><h2 class="t-title">'+t('Chưa kết nối được cửa hàng','Couldn’t reach the store','ストアに接続できません')+'</h2><p class="soft">'+t('Gói không đổi. Thử lại sau ít phút.','Your plan is unchanged. Try again in a few minutes.','プランは変わりません。数分後にもう一度お試しください。')+'</p><button class="btn primary" data-a="again"><span>'+t('Thử lại','Retry','再試行')+'</span></button>'}
+  el.innerHTML=h;TCN.icons(el);view('res');
+  var a=$('#apply');a&&a.addEventListener('click',function(){lsSet('plan','team');TCN.goal('plan-restored');TCN.toast({vi:'Đã áp dụng gói Team cho Studio Hoa Mai',en:'Team applied to Studio Hoa Mai',ja:'Studio Hoa Maiにチームプランを適用しました'});setTimeout(function(){TCN.go('SCR-PLAN-CURRENT','push',{state:'paid'})},700)});
+  var g=$('[data-a=again]');g&&g.addEventListener('click',function(){view('idle')});
+  var u=$('[data-a=toUp]');u&&u.addEventListener('click',function(){TCN.go('SCR-PLAN-UPGRADE','push')});
+}
+function scan(){
+  if(isOff()){needNet();return}
+  tm.forEach(clearTimeout);tm=[];view('scan');steps(0);var d=TCN.params.motion==='1'?200:850;
+  if(st==='scanning')return;
+  tm.push(setTimeout(function(){steps(1)},d));tm.push(setTimeout(function(){steps(2)},d*2));tm.push(setTimeout(function(){steps(3);res(st==='error'?'error':out)},d*3));
+}
+function segs(){$$('#outSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-o')===out)})}
+$$('#outSeg button').forEach(function(b){b.addEventListener('click',function(){out=b.getAttribute('data-o');segs()})});
+$('#scan').addEventListener('click',scan);
+window.addEventListener('tcn:params',function(){lab();segs()});
+lab();segs();view('idle');
+if(TCN.can('owner')){
+  if(st==='scanning'){scan()}
+  else if(st==='found'||st==='none'||st==='expired'){res(st)}
+  else if(st==='error'){res('error')}
+}
+
+})();
+</script>
+</body>
+</html>

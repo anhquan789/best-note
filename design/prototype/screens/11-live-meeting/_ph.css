@@ -1,0 +1,97 @@
+/* Phần ĐIỆN THOẠI của khu 11-live-meeting (TYPE, WATCH, MINUTES): kiểu dùng chung. Không phải màn hình (tên bắt đầu bằng _).
+   Chỉ dùng biến CSS trong tokens.css. Tiền tố ph- . */
+
+/* ----- Làn nội dung: màu + biểu tượng, KHÔNG chỉ dựa vào màu (luôn kèm chữ + icon) ----- */
+.l-decision{--lc:var(--c1)}.l-action{--lc:var(--c2)}.l-note{--lc:var(--c6)}.l-question{--lc:var(--c3)}
+.ph-lane{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:2px 10px 2px 7px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:760;color:var(--ink);background:color-mix(in srgb,var(--lc) 15%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc) 34%,transparent);white-space:nowrap}
+.ph-lane svg.ic{width:14px;height:14px;color:var(--lc)}
+
+/* ----- Thẻ mục biên bản ----- */
+.ph-m{position:relative;display:flex;align-items:flex-start;gap:var(--s2);padding:var(--s3) var(--s2) var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:background var(--dur-2),opacity var(--dur-2)}
+.ph-m::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--lc)}
+.ph-m-body{flex:1;min-width:0}
+.ph-m-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:var(--t-xs);color:var(--ink-3)}
+.ph-m-who{display:inline-flex;align-items:center;gap:5px;font-weight:650;color:var(--ink-2);min-width:0}
+.ph-m-tx{margin-top:6px;line-height:1.45;overflow-wrap:anywhere;font-size:var(--t-body)}
+.ph-m.done .ph-m-tx{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1.5px}
+.ph-m-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ph-pill{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 9px 0 6px;border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-xs);font-weight:700;color:var(--ink-2);max-width:100%}
+.ph-pill.warn{background:var(--warn-soft);color:var(--warn);padding-left:8px}
+.ph-pill.pend{background:var(--warn-soft);color:var(--warn);padding-left:8px}
+.ph-pill svg.ic{width:14px;height:14px}
+.ph-stamp{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:var(--t-xs);font-weight:650;color:var(--success);animation:ph-pop var(--dur-3) var(--ease) both}
+.ph-stamp svg.ic{width:15px;height:15px}
+.ph-m-tick{margin:-6px 0 -6px -8px;flex:none}
+.ph-m-tick .check{pointer-events:none}
+.ph-m-tick.ro{opacity:.9}
+.ph-m-more{flex:none;margin:-6px -4px -6px 0;width:44px;height:44px}
+.ph-m.pending{border-style:dashed;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--warn)}
+.ph-m.hold{visibility:hidden}
+.ph-m.fresh{animation:ph-in var(--dur-3) var(--ease-spring) both,ph-glow 1.8s var(--ease) 1}
+.ph-m.editing{box-shadow:inset 0 0 0 2px var(--primary)}
+@keyframes ph-in{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ph-glow{0%{background:var(--accent-soft)}100%{background:var(--surface)}}
+@keyframes ph-pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+@keyframes ph-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* ----- Thanh trạng thái họp ----- */
+.ph-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px var(--s2);padding:2px var(--s4);background:var(--bg);flex:none}
+.ph-live{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--danger)}
+.ph-live.end{color:var(--ink-3)}
+.ph-dot{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none;animation:ph-pulse 1.8s infinite}
+.ph-live.end .ph-dot{animation:none}
+.ph-clock{font-variant-numeric:tabular-nums;font-weight:750;font-size:var(--t-sm);color:var(--ink)}
+.ph-sb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s2);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:650;color:var(--ink-2);min-width:0;max-width:100%}
+.ph-sb:active{background:var(--surface-2)}
+.ph-sb .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-sb small{font-size:var(--t-xs);color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ph-sb small.over{color:var(--warn)}
+.ph-sp{margin-left:auto;display:inline-flex;align-items:center}
+.ph-sb.ag{flex:1 1 90px}
+@media(max-width:439px){.ph-sb.ag small{display:none}}
+
+/* ----- Bảng (khung canvas) ----- */
+.ph-board{position:relative;width:100%;aspect-ratio:16/10;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y}
+.ph-board.cam{touch-action:none;cursor:grab}
+.ph-board.cam:active{cursor:grabbing}
+.ph-board canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ph-ov{position:absolute;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:var(--shadow-1);font-size:var(--t-xs);font-weight:700;color:var(--ink);max-width:calc(100% - 16px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+.ph-ov .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-ov.tl{left:8px;top:8px}.ph-ov.bl{left:8px;bottom:8px}.ph-ov.tr{right:8px;top:8px}.ph-ov.br{right:8px;bottom:8px}
+.ph-ov svg.ic{width:15px;height:15px}
+.ph-ov.pen i{width:8px;height:8px;border-radius:50%;background:var(--pc,var(--primary));animation:blink 1s infinite}
+.ph-dots{display:inline-flex;gap:3px;align-items:center}
+.ph-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:ph-bounce 1.2s infinite both}
+.ph-dots i:nth-child(2){animation-delay:.15s}.ph-dots i:nth-child(3){animation-delay:.3s}
+@keyframes ph-bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+
+.ph-empty{display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s6) var(--s4);text-align:center;color:var(--ink-2)}
+.ph-empty .art{width:72px;height:72px;border-radius:24px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.ph-empty h3{font-size:var(--t-h);font-weight:700;color:var(--ink)}
+.ph-empty p{font-size:var(--t-sm);max-width:30ch}
+
+/* hộp chọn dùng cho sheet */
+.ph-opt{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:52px;padding:0 var(--s3);border-radius:var(--r-md);text-align:left;font-weight:650}
+.ph-opt+.ph-opt{margin-top:8px}
+.ph-opt:active{background:var(--surface-2)}
+.ph-opt.on{background:var(--primary-soft);color:var(--primary)}
+.ph-opt .grow{min-width:0;overflow-wrap:anywhere}
+.ph-shake{animation:ph-shake .32s var(--ease)}
+@keyframes ph-shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.ph-test{margin:var(--s3) 0;padding:var(--s3);border-radius:var(--r-md);border:1.5px dashed var(--line);display:flex;flex-direction:column;gap:var(--s2)}
+.ph-test .tag{display:inline-flex;align-items:center;gap:5px;font-size:var(--t-xs);font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+
+/* nút thử trong menu: hai nhãn bật/tắt */
+.ph-on{display:none}
+body.ph-sim-on [data-ph=sim] .ph-on,body.ph-pres-on [data-ph=presenter] .ph-on,body.ph-net-off [data-ph=net] .ph-on{display:inline}
+body.ph-sim-on [data-ph=sim] .ph-off,body.ph-pres-on [data-ph=presenter] .ph-off,body.ph-net-off [data-ph=net] .ph-off{display:none}
+
+@media(max-width:439px){.ph-sp .sync-pill .sp-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ph-sp .sync-pill{min-width:32px;justify-content:center;padding:0 12px}}
+
+/* dòng người trong phòng */
+.ph-pr{display:flex;align-items:center;gap:var(--s3);min-height:52px;padding:4px 0}
+.ph-pr.off{opacity:.5}
+.ph-pr .nm{font-weight:650;font-size:var(--t-sm)}
+.ph-pr .sub{display:flex;align-items:center;gap:5px;font-size:var(--t-xs);color:var(--ink-3);flex-wrap:wrap}
+.ph-pr .sub svg.ic{width:14px;height:14px}
+.ph-pr .sts{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:46%}

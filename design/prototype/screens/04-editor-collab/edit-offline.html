@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sửa ngoại tuyến rồi gộp</title>
+<meta name="scr-id" content="SCR-EDIT-OFFLINE">
+<meta name="scr-title" content="Sửa ngoại tuyến rồi gộp">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0408,US-0401,US-0501">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,conflict,merged">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.of-net{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);flex-wrap:wrap}
+.of-net .ic-wrap{width:44px;height:44px;border-radius:14px;background:var(--success-soft);color:var(--success);display:flex;align-items:center;justify-content:center;flex:none;transition:all var(--dur-3) var(--ease)}
+body[data-offline="1"] .of-net .ic-wrap{background:var(--warn-soft);color:var(--warn)}
+.of-net .segmented{min-width:220px;flex:1}
+.of-steps{display:flex;align-items:center;gap:var(--s3);margin:var(--s3) 0}
+.of-steps .stepper{flex:none}
+.of-lanes{display:grid;grid-template-columns:1fr;gap:var(--s3);position:relative;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-3);max-height:1400px}
+.of-lanes.done{max-height:0;opacity:0;overflow:hidden;margin:0}
+@media (min-width:600px){.of-lanes{grid-template-columns:1fr 64px 1fr}}
+.of-dev{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform var(--dur-3) var(--ease),opacity var(--dur-3);display:flex;flex-direction:column}
+.of-dev .hd{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s3);box-shadow:inset 0 -1px 0 var(--line);flex-wrap:wrap}
+.of-dev .bd{padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.of-dev .bd p{margin:0;padding:6px 8px;border-radius:var(--r-sm);outline:0;min-height:44px;overflow-wrap:anywhere;line-height:1.5}
+.of-dev.me .bd p[contenteditable="true"]:focus{box-shadow:0 0 0 2px var(--primary);background:var(--surface)}
+.of-dev .ft{padding:var(--s3);box-shadow:inset 0 1px 0 var(--line);display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
+.of-dev .ft .btn{min-height:44px}
+.of-dev.off{box-shadow:inset 0 0 0 1.5px var(--warn)}
+.of-lanes.merging .of-dev.me{transform:translateX(16px) scale(.97);opacity:.65}
+.of-lanes.merging .of-dev.them{transform:translateX(-16px) scale(.97);opacity:.65}
+@media (max-width:599px){.of-lanes.merging .of-dev.me{transform:translateY(10px) scale(.97)}.of-lanes.merging .of-dev.them{transform:translateY(-10px) scale(.97)}}
+.of-cloud{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:var(--s2);color:var(--ink-3);min-height:44px}
+@media (min-width:600px){.of-cloud{flex-direction:column}}
+.of-cloud .cl-ic{width:44px;height:44px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center}
+.of-cloud.sync .cl-ic{animation:ec-spin 1s linear infinite;background:var(--info-soft);color:var(--info)}
+.of-cloud.cut .cl-ic{background:var(--warn-soft);color:var(--warn)}
+.of-cloud .ln{flex:1;width:2px;min-height:12px;border-left:2px dashed var(--line)}
+.of-cloud.cut .ln{border-left-color:var(--warn)}
+@media (max-width:599px){.of-cloud .ln{height:2px;width:auto;border-left:0;border-top:2px dashed var(--line);min-height:0}}
+.ins{border-radius:4px;padding:0 2px;font-weight:600}
+.of-merged{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 2px var(--success);padding:var(--s4);animation:ec-popin var(--dur-3) var(--ease-spring) both}
+.of-merged p{margin:0 0 var(--s3);line-height:1.6;overflow-wrap:anywhere}
+.of-merged .ins{animation:ec-in .8s var(--ease) both}
+.of-bar{height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden;margin-top:var(--s3)}
+.of-bar i{display:block;height:100%;width:0;background:var(--primary);transition:width 1.6s linear}
+.of-legend{display:flex;gap:var(--s2);flex-wrap:wrap;margin:var(--s3) 0}
+.of-boot{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);opacity:0;pointer-events:none;transition:opacity var(--dur-3)}
+.of-boot.show{opacity:1;pointer-events:auto}
+.of-boot .logo{width:72px;height:72px;border-radius:22px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center}
+.of-boot.show .logo{animation:ec-pop-b 1s ease-in-out infinite}
+@keyframes ec-pop-b{50%{transform:scale(1.1)}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại ghi chú" data-al-en="Back to note" data-al-ja="ノートに戻る" aria-label="Quay lại ghi chú"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Sửa ngoại tuyến rồi gộp" data-en="Edit offline, then merge" data-ja="オフライン編集と統合">Sửa ngoại tuyến rồi gộp</h1>
+    <button class="icon-btn" data-menu="mOf" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — thay đổi lưu trên máy, gộp khi có mạng" data-en="Offline — changes are saved on this device and merge when you’re back" data-ja="オフライン — 変更は端末に保存され、接続後に統合されます">Ngoại tuyến — thay đổi lưu trên máy, gộp khi có mạng</span><button class="act" data-go="SCR-SYNC-PENDING" data-vi="Hàng đợi" data-en="Queue" data-ja="待機中">Hàng đợi</button></div>
+
+  <div class="content pad">
+    <div class="card of-net">
+      <span class="ic-wrap" id="netIc"></span>
+      <div class="grow" style="min-width:140px"><div class="bold" id="netT"></div><div class="t-xs muted" id="netS"></div></div>
+      <div class="segmented" id="netSeg"><button data-n="0"><i data-icon="wifi" data-c="sm"></i><span data-vi="Có mạng" data-en="Online" data-ja="オンライン">Có mạng</span></button><button data-n="1"><i data-icon="wifi_off" data-c="sm"></i><span data-vi="Ngoại tuyến" data-en="Offline" data-ja="オフライン">Ngoại tuyến</span></button></div>
+    </div>
+
+    <div class="of-steps"><div class="stepper" id="steps"><i></i><i></i><i></i></div><div class="t-sm soft grow" id="stepT"></div></div>
+
+    <div class="of-lanes" id="lanes">
+      <section class="of-dev me" id="devMe" aria-label="Máy của bạn">
+        <div class="hd"><span id="meAv"></span><span class="bold grow" data-vi="Máy của bạn" data-en="Your device" data-ja="あなたの端末">Máy của bạn</span><span class="sync-pill" id="mePill"></span></div>
+        <div class="bd" id="meBody"></div>
+        <div class="ft" id="meFt"></div>
+      </section>
+      <div class="of-cloud" id="cloud" aria-hidden="true"><span class="ln"></span><span class="cl-ic" id="clIc"></span><span class="ln"></span></div>
+      <section class="of-dev them" id="devThem" aria-label="Máy của Linh">
+        <div class="hd"><span id="thAv"></span><span class="bold grow" data-vi="Máy của Linh" data-en="Linh’s device" data-ja="Linhさんの端末">Máy của Linh</span><span class="sync-pill"><i class="d"></i><span data-vi="Trực tuyến" data-en="Online" data-ja="オンライン">Trực tuyến</span></span></div>
+        <div class="bd" id="thBody"></div>
+        <div class="ft"><button class="btn tonal sm" id="thGo"><i data-icon="play" data-c="sm"></i><span data-vi="Cho Linh sửa" data-en="Let Linh edit" data-ja="Linhさんに編集させる">Cho Linh sửa</span></button></div>
+      </section>
+    </div>
+    <div id="prog" class="hide"><div class="of-bar"><i id="barI"></i></div><p class="t-sm soft mt2" id="progT"></p></div>
+
+    <section class="of-merged hide" id="merged" aria-live="polite">
+      <div class="row gap2"><span class="avatar sm" style="background:var(--success);color:#fff"><i data-icon="check" data-c="sm"></i></span><h2 class="t-h grow" data-vi="Bản đã gộp — không mất chữ nào" data-en="Merged version — nothing lost" data-ja="統合済み — 失われた文字はありません">Bản đã gộp — không mất chữ nào</h2></div>
+      <div class="of-legend" id="legend"></div>
+      <div id="mBody"></div>
+      <div id="conflictNote"></div>
+      <div class="row wrap gap2 mt4"><button class="btn tonal" data-go="SCR-VER-LIST"><i data-icon="history" data-c="sm"></i><span data-vi="Xem trong lịch sử phiên bản" data-en="See in version history" data-ja="バージョン履歴で見る">Xem trong lịch sử phiên bản</span></button><button class="btn text" id="again"><i data-icon="refresh" data-c="sm"></i><span data-vi="Thử lại từ đầu" data-en="Try again" data-ja="最初からやり直す">Thử lại từ đầu</span></button></div>
+    </section>
+
+    <div class="card mt4" style="display:flex;flex-direction:column;gap:var(--s3)">
+      <div class="caps" data-vi="Thử thêm" data-en="More to try" data-ja="さらに試す">Thử thêm</div>
+      <div class="row"><div class="grow"><div class="bold" data-vi="Cả hai sửa cùng một từ" data-en="Both edit the same word" data-ja="同じ単語を両方が編集">Cả hai sửa cùng một từ</div><div class="t-xs muted" data-vi="Ngày beta: bạn đổi 10/12, Linh đổi 20/12 — không thể gộp tự nhiên." data-en="Beta date: you change to 10/12, Linh to 20/12 — can’t merge naturally." data-ja="ベータ日：あなたは10/12、Linhさんは20/12に変更。自然には統合できません。">Ngày beta: bạn đổi 10/12, Linh đổi 20/12 — không thể gộp tự nhiên.</div></div><span class="switch-hit"><span class="switch" id="swC" role="switch" aria-checked="false" data-al-vi="Cả hai sửa cùng một từ" data-al-en="Both edit the same word" data-al-ja="同じ単語を両方が編集" aria-label="Cả hai sửa cùng một từ"></span></span></div>
+      <div class="row wrap gap2"><button class="btn outline sm" id="restart"><i data-icon="refresh" data-c="sm"></i><span data-vi="Tắt rồi mở lại app" data-en="Close and reopen the app" data-ja="アプリを閉じて開き直す">Tắt rồi mở lại app</span></button><button class="btn text" id="goDemoted"><i data-icon="lock" data-c="sm"></i><span data-vi="Nếu quyền bị đổi lúc offline?" data-en="What if my role changes offline?" data-ja="オフライン中に権限が変わったら？">Nếu quyền bị đổi lúc offline?</span></button></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="of-boot" id="boot"><span class="logo"><i data-icon="notes" data-c="lg"></i></span><div class="bold" data-vi="Đang mở lại ứng dụng…" data-en="Reopening the app…" data-ja="アプリを再起動しています…">Đang mở lại ứng dụng…</div><div class="t-sm muted" data-vi="Thay đổi chưa đồng bộ được giữ trên máy" data-en="Unsynced changes are kept on this device" data-ja="未同期の変更は端末に保存されています">Thay đổi chưa đồng bộ được giữ trên máy</div></div>
+
+<div class="menu" id="mOf">
+  <button class="mi" data-go="SCR-SYNC-PENDING"><i data-icon="cloud_sync"></i><span data-vi="Hàng đợi đồng bộ" data-en="Sync queue" data-ja="同期待ち">Hàng đợi đồng bộ</span></button>
+  <button class="mi" data-go="SCR-SYNC-CONFLICT"><i data-icon="compare"></i><span data-vi="Màn hình hợp nhất" data-en="Conflict screen" data-ja="統合画面">Màn hình hợp nhất</span></button>
+  <button class="mi" data-go="SCR-EDIT-NOTE"><i data-icon="edit"></i><span data-vi="Trình soạn thảo" data-en="Editor" data-ja="エディター">Trình soạn thảo</span></button>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,P=TCN.params;
+var BASE=['Mục tiêu: ra bản beta trước 15/12.','Khách hàng: Kuma cần thấy bản demo tiếng Nhật.','Việc cần làm: gửi báo giá.'];
+var linhEndAt=0,conflict=P.state==='conflict',mine=(EC.offline()&&EC.ls.get('ec-off-mine',null))||BASE.slice(),thText=BASE.slice(),linhDone=false,merging=false,mergedOnce=false;
+var uMe=TCN.user('u1'),uLi=TCN.user('u2');
+function ops(){
+  var o=[{p:1,after:'bản demo tiếng Nhật',ins:' trước ngày 3/11'},{p:2,after:'gửi báo giá',ins:' và chốt phạm vi 1.0'}];
+  if(conflict)o.push({p:0,rep:['15/12','20/12']});return o;
+}
+function can(){return TCN.can('editor')}
+function save(){EC.ls.set('ec-off-mine',mine)}
+function changes(){var n=0;mine.forEach(function(t,i){if(t!==BASE[i])n++});return n}
+
+/* ---- mạng ---- */
+function net(){
+  var off=EC.offline();
+  $$('#netSeg button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-n')==='1')===off)});
+  $('#netIc').innerHTML=EC.ic(off?'wifi_off':'wifi','lg');
+  $('#netT').textContent=off?T('Chế độ máy bay: ngoại tuyến','Airplane mode: offline','機内モード：オフライン'):T('Đang có mạng','You’re online','オンライン');
+  $('#netS').textContent=off?T('Sửa thoải mái — thay đổi nằm trên máy bạn','Edit freely — changes stay on your device','自由に編集 — 変更は端末に保存されます'):T('Tắt mạng để thử sửa ngoại tuyến','Turn the network off to try offline editing','ネットワークを切ってオフライン編集を試しましょう');
+  $('#devMe').classList.toggle('off',off);
+  var c=$('#cloud');c.classList.toggle('cut',off);$('#clIc').innerHTML=EC.ic(off?'cloud_off':'cloud','sm');
+  var p=$('#mePill'),n=changes();
+  if(off){p.className='sync-pill offline';p.innerHTML=EC.ic('cloud_off')+'<span>'+T('Ngoại tuyến'+(n?' · '+n+' chờ gửi':''),'Offline'+(n?' · '+n+' waiting':''),'オフライン'+(n?'・'+n+'件待機':''))+'</span>'}
+  else{p.className='sync-pill';p.innerHTML=EC.ic('check')+'<span>'+(n&&!mergedOnce?T(n+' chờ gửi',n+' waiting',n+'件待機'):T('Đã đồng bộ','Synced','同期済み'))+'</span>'}
+  step();
+}
+function step(){
+  var off=EC.offline(),n=changes(),i=mergedOnce?2:off?(n||linhDone?1:0):(n||linhDone)?2:0;
+  $$('#steps i').forEach(function(d,k){d.classList.toggle('on',k===i)});
+  $('#stepT').textContent=mergedOnce?T('Xong: hai bản đã hội tụ về cùng một nội dung.','Done: both copies converged to the same content.','完了：両方のコピーが同じ内容に収束しました。'):off?(n?T('2. Linh cũng đang sửa. Bật lại mạng để gộp.','2. Linh is editing too. Turn the network back on to merge.','2. Linhさんも編集中です。ネットワークをオンにして統合します。'):T('2. Sửa một đoạn bên dưới (hoặc chạm gợi ý nhanh).','2. Edit a paragraph below (or tap a quick suggestion).','2. 下の段落を編集します（またはクイック提案をタップ）。')):(n||linhDone)?T('3. Bật lại mạng: app gộp thay đổi của cả hai.','3. Back online: the app merges both sets of changes.','3. オンラインに戻ると、両方の変更が統合されます。'):T('1. Tắt mạng (chế độ máy bay).','1. Turn the network off (airplane mode).','1. ネットワークを切る（機内モード）。');
+}
+
+/* ---- máy của tôi ---- */
+function renderMe(){
+  var ed=can(),h='';
+  mine.forEach(function(t,i){h+='<p data-p="'+i+'"'+(ed?' contenteditable="true"':'')+'>'+EC.esc(t)+'</p>'});
+  if(!ed)h+='<div class="ec-ro">'+EC.ic('lock')+'<span>'+T('Bạn chỉ có quyền xem nên không sửa được. Bạn vẫn xem được kết quả gộp.','You have view-only access so you can’t edit. You can still watch the merge.','閲覧のみの権限のため編集できません。統合の様子は見られます。')+'</span></div>';
+  $('#meBody').innerHTML=h;
+  var f='';
+  if(ed){f+='<button class="btn tonal sm" data-q="1">+ '+T('“ Ưu tiên chạy offline.”','“ Prioritize offline.”','「オフライン優先。」')+'</button><button class="btn tonal sm" data-q="2">+ '+T('“, đặt phòng họp”','“, book the meeting room”','「、会議室を予約」')+'</button>';if(conflict)f+='<button class="btn tonal sm" data-q="3">15/12 → 10/12</button>'}
+  $('#meFt').innerHTML=f;
+  $('#meAv').innerHTML=TCN.avatar(uMe,'sm');
+}
+function quick(k){
+  if(!EC.offline()&&!mergedOnce)TCN.toast({vi:'Bạn đang có mạng — hãy tắt mạng trước để thấy thay đổi chờ gửi',en:'You’re online — turn the network off first to see changes waiting to send',ja:'オンラインです。まずネットワークを切ると送信待ちの変更が見られます'});
+  if(k==='1'&&mine[0].indexOf('Ưu tiên chạy offline.')<0)mine[0]=mine[0]+' Ưu tiên chạy offline.';
+  if(k==='2'&&mine[2].indexOf('đặt phòng họp')<0)mine[2]=mine[2].replace('gửi báo giá','gửi báo giá, đặt phòng họp');
+  if(k==='3')mine[0]=mine[0].replace('15/12','10/12');
+  save();renderMe();net();var p=$('#meBody p[data-p="'+(k==='2'?2:0)+'"]');if(p){p.style.transition='background .2s';p.style.background='var(--primary-soft)';setTimeout(function(){p.style.background=''},900)}
+  TCN.goal('offline-edit');
+}
+$('#meBody').addEventListener('input',function(e){var p=e.target.closest('p');if(!p)return;mine[+p.getAttribute('data-p')]=p.textContent;save();net()});
+$('#meFt').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b)quick(b.getAttribute('data-q'))});
+
+/* ---- máy của Linh ---- */
+function applyOps(base,list,pi){
+  var t=base;list.filter(function(o){return o.p===pi}).forEach(function(o){
+    if(o.ins){var i=t.indexOf(o.after);if(i>=0){var e=i+o.after.length;t=t.slice(0,e)+o.ins+t.slice(e)}}
+    else if(o.rep){t=t.replace(o.rep[0],o.rep[1])}
+  });return t;
+}
+function renderThem(){
+  var h='';BASE.forEach(function(t,i){h+='<p data-p="'+i+'">'+EC.esc(thText[i])+'</p>'});
+  $('#thBody').innerHTML=h;$('#thAv').innerHTML=TCN.avatar(uLi,'sm');
+}
+function linhEdit(){
+  if(linhDone||merging)return;linhDone=true;
+  var list=ops(),delay=0;
+  list.forEach(function(o){
+    var p=$('#thBody p[data-p="'+o.p+'"]');if(!p)return;
+    setTimeout(function(){
+      var base=thText[o.p];
+      if(o.ins){
+        var i=base.indexOf(o.after)+o.after.length;
+        p.innerHTML=EC.esc(base.slice(0,i))+'<span class="ins" style="background:color-mix(in srgb,'+uLi.color+' 20%,transparent);box-shadow:inset 0 -2px 0 '+uLi.color+'"></span><span class="cursor-flag" style="--cur:'+uLi.color+'"><b>Linh</b></span>'+EC.esc(base.slice(i));
+        TCN.typeInto($('.ins',p),o.ins,70,function(){thText[o.p]=applyOps(BASE[o.p],list,o.p);setTimeout(function(){var f=$('.cursor-flag',p);if(f)f.remove()},900)});
+      }else{
+        p.innerHTML=EC.esc(base);var a=base.replace(o.rep[0],'<span class="ins" style="background:color-mix(in srgb,'+uLi.color+' 20%,transparent);box-shadow:inset 0 -2px 0 '+uLi.color+'">'+o.rep[1]+'</span>');
+        setTimeout(function(){p.innerHTML=EC.esc(base).replace(EC.esc(o.rep[0]),'<span class="ins" style="background:color-mix(in srgb,'+uLi.color+' 20%,transparent);box-shadow:inset 0 -2px 0 '+uLi.color+'">'+o.rep[1]+'</span>');thText[o.p]=applyOps(BASE[o.p],list,o.p)},700);
+      }
+    },delay);
+    delay+=o.ins?o.ins.length*70+1100:1100;
+  });
+  linhEndAt=Date.now()+delay+300;
+  setTimeout(function(){$('#thGo').classList.add('hide');step()},delay);
+  step();
+}
+$('#thGo').addEventListener('click',linhEdit);
+
+/* ---- gộp ---- */
+function tint(c){return 'background:color-mix(in srgb,'+c+' 20%,transparent);box-shadow:inset 0 -2px 0 '+c}
+function mergeText(i){
+  var list=ops(),m=mine[i],ps=list.filter(function(o){return o.p===i}),out=m,lost=null,okAll=true;
+  ps.forEach(function(o){
+    if(o.ins){var k=out.indexOf(o.after);if(k>=0){var e=k+o.after.length;out=out.slice(0,e)+o.ins+out.slice(e)}else{out+=o.ins}}
+    else if(o.rep){
+      if(out.indexOf(o.rep[0])>=0)out=out.replace(o.rep[0],o.rep[1]);
+      else if(m!==BASE[i]){lost=m;out=applyOps(BASE[i],list,i);okAll=false}
+    }
+  });
+  return {text:out,lost:lost};
+}
+function mergedHTML(i,r){
+  var a=EC.addedTokens(BASE[i],r.text),b=EC.addedTokens(mine[i],r.text),h='';
+  a.tokens.forEach(function(t,k){
+    var fMine=a.flags[k]&&!b.flags[k],fLinh=b.flags[k];
+    if(fLinh)h+='<span class="ins" style="'+tint(uLi.color)+'">'+EC.esc(t)+'</span>';else if(fMine)h+='<span class="ins" style="'+tint(uMe.color)+'">'+EC.esc(t)+'</span>';else h+=EC.esc(t);
+  });
+  return h;
+}
+function doMerge(){
+  if(merging||mergedOnce)return;
+  if(!changes()&&!linhDone){TCN.toast({vi:'Đã đồng bộ — không có thay đổi nào cần gộp',en:'Synced — nothing to merge',ja:'同期済み — 統合する変更はありません'});return}
+  if(!linhDone)linhEdit();
+  merging=true;var lanes=$('#lanes');lanes.classList.add('merging');$('#cloud').classList.remove('cut');$('#cloud').classList.add('sync');
+  $('#prog').classList.remove('hide');$('#progT').textContent=T('Đang gộp '+changes()+' thay đổi của bạn với thay đổi của Linh…','Merging your '+changes()+' change(s) with Linh’s…','あなたの'+changes()+'件の変更とLinhさんの変更を統合中…');
+  var wait=Math.max(0,linhEndAt-Date.now());
+  setTimeout(function(){
+    $('#barI').style.width='100%';
+    setTimeout(function(){
+      var rs=[0,1,2].map(mergeText),lostAny=rs.filter(function(r){return r.lost});
+      var n1=0,n2=0;rs.forEach(function(r,i){var a=EC.addedTokens(BASE[i],r.text),b=EC.addedTokens(mine[i],r.text);b.flags.forEach(function(f){if(f)n2++});a.flags.forEach(function(f,k){if(f&&!b.flags[k])n1++})});
+      $('#mBody').innerHTML=rs.map(function(r,i){return '<p>'+mergedHTML(i,r)+'</p>'}).join('');
+      $('#legend').innerHTML='<span class="badge" style="'+tint(uMe.color)+'">'+TCN.avatar(uMe,'xs')+T('Bạn','You','あなた')+' · '+n1+'</span><span class="badge" style="'+tint(uLi.color)+'">'+TCN.avatar(uLi,'xs')+'Linh · '+n2+'</span>';
+      $('#conflictNote').innerHTML=lostAny.length?'<div class="ec-note-card amber" style="margin-top:var(--s2)">'+EC.ic('compare')+'<span><b>'+T('Cả hai sửa cùng một từ','Both edited the same word','同じ単語を両方が編集')+'</b><br>'+T('Kết quả giống nhau trên cả hai máy (lấy bản sửa sau). Bản của bạn vẫn còn trong lịch sử phiên bản:','Both devices show the same result (the later edit wins). Your version is still in version history:','両方の端末で同じ結果になります（後の編集を採用）。あなたのバージョンはバージョン履歴に残っています：')+'<br><i>“'+EC.esc(lostAny[0].lost)+'”</i></span></div>':'<div class="ec-note-card ok" style="margin-top:var(--s2)">'+EC.ic('check')+'<span>'+T('Gộp tự động — bạn không phải chọn bản nào. Hai máy hội tụ về cùng nội dung.','Merged automatically — no need to pick a version. Both devices converged.','自動で統合されました。どちらかを選ぶ必要はありません。両端末は同じ内容になりました。')+'</span></div>';
+      $('#merged').classList.remove('hide');lanes.classList.add('done');$('#prog').classList.add('hide');$('#cloud').classList.remove('sync');
+      merging=false;mergedOnce=true;mine=rs.map(function(r){return r.text});save();EC.ls.del('ec-off-mine');
+      TCN.toast({vi:'Đã gộp '+(n1+n2)+' chỗ sửa — không mất chữ nào',en:'Merged '+(n1+n2)+' edits — nothing lost',ja:(n1+n2)+'件の編集を統合 — 失われた文字はありません'});TCN.goal('offline-merge');
+      net();$('#merged').scrollIntoView({behavior:'smooth',block:'start'});
+    },1700);
+  },wait);
+}
+function reset(){
+  mine=BASE.slice();thText=BASE.slice();linhDone=false;merging=false;mergedOnce=false;EC.ls.del('ec-off-mine');
+  $('#merged').classList.add('hide');$('#lanes').classList.remove('done','merging');$('#prog').classList.add('hide');$('#barI').style.transition='none';$('#barI').style.width='0';setTimeout(function(){$('#barI').style.transition=''},50);
+  $('#thGo').classList.remove('hide');renderMe();renderThem();net();
+}
+$('#again').addEventListener('click',function(){TCN.request({offline:'0'});reset()});
+
+/* ---- điều khiển ---- */
+$('#netSeg').addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(!b)return;if(b.getAttribute('data-n')==='1'&&mergedOnce)reset();TCN.request({offline:b.getAttribute('data-n')})});
+$('#swC').addEventListener('click',function(){setTimeout(function(){conflict=$('#swC').classList.contains('on');reset()},0)});
+$('#restart').addEventListener('click',function(){
+  var b=$('#boot');b.classList.add('show');save();
+  setTimeout(function(){mine=EC.ls.get('ec-off-mine',mine);renderMe();net();b.classList.remove('show');TCN.toast({vi:'Thay đổi chưa đồng bộ vẫn còn sau khi mở lại app',en:'Unsynced changes survived the app restart',ja:'アプリを再起動しても未同期の変更は残っています'})},1700);
+});
+$('#goDemoted').addEventListener('click',function(){TCN.go('SCR-EDIT-READONLY','push',{state:'demoted'})});
+
+var lastOff=EC.offline();
+EC.reRender(function(){
+  var off=EC.offline();renderMe();renderThem();
+  if(off!==lastOff){lastOff=off;
+    if(off&&!mergedOnce)setTimeout(linhEdit,1500);
+    if(!off&&!mergedOnce)setTimeout(doMerge,500);
+  }
+  net();
+});
+/* khởi động */
+if(P.state==='conflict')$('#swC').classList.add('on');$('#swC').setAttribute('aria-checked',String(conflict));
+renderMe();renderThem();net();
+if(P.state==='merged'){mine=['Mục tiêu: ra bản beta trước 15/12. Ưu tiên chạy offline.','Khách hàng: Kuma cần thấy bản demo tiếng Nhật.','Việc cần làm: gửi báo giá, đặt phòng họp.'];linhDone=true;$('#thGo').classList.add('hide');setTimeout(doMerge,300)}
+else if(EC.offline())setTimeout(linhEdit,1500);
+})();
+</script>
+</body>
+</html>

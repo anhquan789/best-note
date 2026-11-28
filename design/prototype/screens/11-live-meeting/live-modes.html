@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vai trò, chế độ và làn</title>
+<meta name="scr-id" content="SCR-LIVE-MODES">
+<meta name="scr-title" content="Vai trò × Chế độ × Làn (giải thích tương tác)">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-02,LS-03,LS-04,LS-05,US-0213,US-0407,US-0402">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ct.css">
+<style>
+/* LM = màn hình MODES */
+.lm-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) var(--s6)}
+@media (min-width:840px){.lm-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.lm-roles{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:3px 3px var(--s2);margin:0 -3px;scroll-snap-type:x proximity}
+.lm-roles::-webkit-scrollbar{display:none}
+@media (min-width:600px){.lm-roles{overflow:visible;flex-wrap:nowrap}.lm-role{flex:1 1 0!important}}
+.lm-role{scroll-snap-align:start;flex:0 0 auto;min-width:138px;display:flex;align-items:center;gap:var(--s2);min-height:56px;padding:var(--s2) var(--s3) var(--s2) var(--s2);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;transition:box-shadow var(--dur-2),background var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.lm-role:active{transform:scale(.97)}
+.lm-role.on{background:var(--primary-soft);box-shadow:inset 0 0 0 2.5px var(--primary)}
+.lm-role .tx{min-width:0;display:flex;flex-direction:column}
+.lm-role .tx b{font-size:var(--t-sm);line-height:1.2}
+.lm-role .tx small{font-size:var(--t-xs);color:var(--ink-3)}
+.lm-you{font-size:var(--t-xs);font-weight:800;color:var(--primary)}
+.lm-rd{display:flex;gap:var(--s2);align-items:flex-start;margin:var(--s2) 0 0;padding:0 var(--s1);font-size:var(--t-sm);color:var(--ink-2);min-height:44px}
+.lm-modes{display:grid;gap:var(--s2)}
+.lm-mode{--m:var(--ct-draw);display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);min-height:68px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;width:100%;position:relative;transition:box-shadow var(--dur-2),background var(--dur-2),opacity var(--dur-3),filter var(--dur-3),transform var(--dur-2) var(--ease-spring)}
+.lm-mode.draw{--m:var(--ct-draw)}.lm-mode.type{--m:var(--ct-type)}.lm-mode.watch{--m:var(--ct-watch)}
+.lm-mode:active{transform:scale(.99)}
+.lm-mode.sel{background:color-mix(in srgb,var(--m) 11%,var(--surface));box-shadow:inset 0 0 0 2.5px var(--m)}
+.lm-mode .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lm-mode .tx b{font-size:var(--t-h);line-height:1.2}
+.lm-mode .tx small{font-size:var(--t-xs);color:var(--ink-3);line-height:1.35}
+.lm-mode .tx .st{font-size:var(--t-xs);font-weight:700;display:inline-flex;gap:5px;align-items:flex-start;color:var(--success)}
+.lm-mode .tx .st svg{margin-top:1px;flex:none}
+.lm-mode.lock{filter:saturate(.2)}
+.lm-mode.lock .tx .st{color:var(--ink-2)}
+.lm-mode.lock.shake{animation:ctShake var(--dur-3) linear}
+.lm-mtl{position:relative;width:44px;height:44px;flex:none}
+.lm-mtl>*{position:absolute;inset:0;transition:opacity var(--dur-3),transform var(--dur-3) var(--ease-spring)}
+.lm-mtl .lk{opacity:0;transform:scale(.5) rotate(-30deg)}
+.lm-mode.lock .lm-mtl .ok{opacity:0;transform:scale(.5) rotate(30deg)}
+.lm-mode.lock .lm-mtl .lk{opacity:1;transform:none}
+.lm-caps{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.lm-cap{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--s3) 0 var(--s2);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:650;background:var(--surface-2);color:var(--ink-3);border:2px solid transparent;transition:background var(--dur-3),color var(--dur-3),border-color var(--dur-3)}
+.lm-cap svg.ic{width:18px;height:18px}
+.lm-cap.on{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+.lm-cap.on span{color:var(--ink)}
+.lm-cap.cut{background:transparent;border-style:dashed;border-color:var(--ink-3);color:var(--ink-3)}
+.lm-cap.cut span{text-decoration:line-through;text-decoration-thickness:1.5px}
+.lm-cap.no{background:var(--surface-2);color:var(--ink-3);opacity:.7}
+.lm-leg{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin-top:var(--s3);font-size:var(--t-xs);color:var(--ink-2)}
+.lm-leg span{display:inline-flex;align-items:center;gap:5px}
+.lm-leg i{width:14px;height:14px;border-radius:50%;flex:none}
+.lm-leg i.on{background:var(--primary)}
+.lm-leg i.cut{border:2px dashed var(--ink-3)}
+.lm-leg i.no{background:var(--surface-3)}
+.lm-lanes{display:flex;flex-direction:column;gap:var(--s2)}
+.lm-lane{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.lm-lane .ic2{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink-2)}
+.lm-lane .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s1)}
+.lm-lane .tx .h{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.lm-lane .tx .h b{font-size:var(--t-h)}
+.lm-lane .tx p{font-size:var(--t-sm);color:var(--ink-2)}
+.lm-devs{display:grid;gap:var(--s4) var(--s3);grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+@media (min-width:600px){.lm-devs{grid-template-columns:2.3fr 1.5fr 1fr .7fr}}
+.lm-dev{display:flex;flex-direction:column;gap:var(--s2);align-items:center;text-align:center;min-width:0}
+.lm-dev .wire-box{width:100%;display:flex;justify-content:center}
+.lm-dev .wire-box svg{width:100%;max-height:300px}
+.lm-dev.d-phone .wire-box svg{max-width:90px}.lm-dev.d-fold .wire-box svg{max-width:58px}
+.lm-dev.d-ipadP .wire-box svg{max-width:150px}
+.lm-dev b{font-size:var(--t-sm);line-height:1.2}.lm-dev small{font-size:var(--t-xs);color:var(--ink-3)}
+.lm-rule{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--primary-soft);color:var(--ink)}
+.lm-rule .nest{position:relative;width:64px;height:48px;flex:none}
+.lm-rule .nest i{position:absolute;border-radius:10px}
+.lm-rule .nest i:first-child{inset:0;background:var(--surface);box-shadow:inset 0 0 0 2px var(--primary)}
+.lm-rule .nest i:last-child{left:10px;top:10px;right:22px;bottom:10px;background:color-mix(in srgb,var(--primary) 30%,var(--surface));box-shadow:inset 0 0 0 2px var(--primary)}
+.lm-rule b{display:block}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-LIVE-JOIN" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Vai trò × Chế độ × Làn" data-en="Role × Mode × Lane" data-ja="ロール×モード×レーン">Vai trò × Chế độ × Làn</h1>
+  </header>
+  <div class="content pad"><div class="ct-page wide" id="lmRoot"></div></div>
+  <div class="ct-foot" id="lmFoot"></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_ct.js"></script>
+<script>
+(function(){
+var T=CT.T,P=TCN.params,esc=CT.esc;
+var $=function(i){return document.getElementById(i)};
+var ORDER=['viewer','commenter','editor','admin','owner'];
+var selRole=P.role,selMode=null,lastParamRole=P.role;
+var RD={
+ viewer:{vi:'Chỉ xem và thả phản ứng.',en:'Watch and send reactions.',ja:'閲覧とリアクションのみ。'},
+ commenter:{vi:'Xem, bình luận và phản ứng; không vẽ, không gõ vào biên bản.',en:'Watch, comment and react; no drawing, no typing into the minutes.',ja:'閲覧・コメント・リアクションができます。描画や議事録への入力はできません。'},
+ editor:{vi:'Vẽ, gõ biên bản, giao công việc.',en:'Draw, type minutes, assign tasks.',ja:'描画、議事録の入力、タスクの割り当てができます。'},
+ admin:{vi:'Như Người chỉnh sửa, thêm điều khiển phòng (đồng điều phối).',en:'Like an Editor, plus room controls (co-host).',ja:'編集者の権限に加え、ルームの操作（共同ホスト）ができます。'},
+ owner:{vi:'Như Quản trị viên; là điều phối khi bắt đầu họp.',en:'Like an Admin; hosts when starting the meeting.',ja:'管理者と同じ権限。会議を開始するとホストになります。'}
+};
+var CAPS=[
+ {id:'see',icon:'eye',role:0,modes:['draw','type','watch'],t:['Xem bảng và biên bản','View board and minutes','ボードと議事録を見る']},
+ {id:'draw',icon:'edit',role:2,modes:['draw'],t:['Vẽ bằng bút','Draw with a pen','ペンで描く']},
+ {id:'sticky',icon:'note',role:2,modes:['draw','type'],t:['Ghi chú dán','Sticky notes','付箋']},
+ {id:'type',icon:'keyboard',role:2,modes:['draw','type'],t:['Gõ vào biên bản','Type into the minutes','議事録に入力']},
+ {id:'assign',icon:'checklist',role:2,modes:['draw','type'],t:['Giao công việc','Assign tasks','タスクを割り当て']},
+ {id:'comment',icon:'comment',role:1,modes:['draw','type','watch'],t:['Bình luận','Comment','コメント']},
+ {id:'react',icon:'sparkle',role:0,modes:['draw','type','watch'],t:['Phản ứng và giơ tay','React and raise a hand','リアクションと挙手']},
+ {id:'host',icon:'settings',role:3,modes:['draw','type','watch'],t:['Điều khiển phòng','Run the room','ルームの操作']}
+];
+function allowed(r,m){return CT.RANK[r]>=2||m==='watch'}
+function laneText(role,mode,lane){
+  var lv=CT.level(role,mode,lane);
+  if(lane==='board')return lv==='edit'?T('Vẽ bằng bút, highlight, tẩy và dán ghi chú dán; nét mang màu của bạn, hoàn tác chỉ nét của bạn.','Draw with pen, highlighter and eraser, add sticky notes; strokes carry your color and undo only touches yours.','ペン・蛍光ペン・消しゴムと付箋が使えます。線はあなたの色で、元に戻すのは自分の線だけです。'):T('Xem bảng (thu nhỏ hoặc chỉ đọc). Khi bảng bị khóa, chỉ điều phối vẽ được.','View the board (shrunk or read-only). When it’s locked, only the host can draw.','ボードを閲覧できます（縮小または読み取り専用）。ロック中はホストだけが描けます。');
+  if(lane==='minutes'){
+    if(lv==='edit')return mode==='draw'?T('Gõ biên bản ở ngăn bên cạnh bảng.','Type the minutes in the pane beside the board.','ボードの横のパネルで議事録を入力します。'):T('Thêm mục mới: Quyết định, Công việc, Ghi chú, Câu hỏi — không chèn giữa đoạn người khác đang sửa.','Add new items: Decision, Task, Note, Question — never inserted into a paragraph someone else is editing.','決定事項・タスク・ノート・質問を新しい項目として追加します。他の人が編集中の段落には割り込みません。');
+    return T('Đọc biên bản trực tiếp, không sửa.','Read the minutes live, no editing.','議事録をリアルタイムで読めます。編集はできません。');
+  }
+  return lv==='edit'?T('Thả phản ứng, giơ tay và bình luận theo đoạn.','React, raise a hand and comment on a paragraph.','リアクション・挙手・段落へのコメントができます。'):T('Thả phản ứng và giơ tay; không bình luận.','React and raise a hand; no comments.','リアクションと挙手ができます。コメントはできません。');
+}
+function build(){
+  var h='<div class="ct-why info ct-rise">'+CT.ic('lock')+'<div class="grow"><b>'+T('Vai trò quyết định tối đa. Chế độ chỉ giới hạn thêm, không mở rộng quyền.','The role sets the ceiling. A mode only restricts further, it never adds rights.','ロールが上限を決めます。モードはさらに制限するだけで、権限は広がりません。')+'</b></div></div>';
+  h+='<h2 class="ct-sec ct-rise" style="--i:1">'+TCN.icon('user','sm')+T('1 · Chọn một vai trò','1 · Pick a role','1・ロールを選ぶ')+'</h2>';
+  h+='<div class="lm-roles ct-rise" style="--i:2" role="radiogroup" '+CT.al('Vai trò','Role','ロール')+'>'+ORDER.map(function(r){var u=CT.PERSONA[r];return '<button class="lm-role" role="radio" data-r="'+r+'" aria-checked="false">'+TCN.avatar(TCN.user(u),'')+'<span class="tx"><b>'+CT.rname(r)+'</b><small>'+esc(CT.nm(u))+'</small><span class="lm-you" data-you="'+r+'"></span></span></button>'}).join('')+'</div>';
+  h+='<p class="lm-rd" id="lmRd"></p>';
+  h+='<div class="lm-grid"><div>';
+  h+='<h2 class="ct-sec ct-rise" style="--i:3">'+TCN.icon('sparkle','sm')+T('2 · Chế độ nào dùng được','2 · Which modes are open','2・使えるモード')+'</h2><div class="lm-modes ct-rise" style="--i:4" role="radiogroup" '+CT.al('Chế độ tham gia','Join mode','参加モード')+'>'+CT.MODES.map(function(m){return '<button class="lm-mode '+m+'" role="radio" data-m="'+m+'" aria-checked="false"><span class="lm-mtl"><span class="ok">'+CT.mtile(m)+'</span><span class="lk">'+CT.mtile(m,true)+'</span></span><span class="tx"><b>'+CT.mname(m)+'</b><small>'+TCN.t(CT.MODE[m].dev)+'</small><span class="st" data-st="'+m+'"></span></span></button>'}).join('')+'</div>';
+  h+='<h2 class="ct-sec ct-rise" style="--i:5">'+TCN.icon('checklist','sm')+T('Làm được gì','What you can do','できること')+'</h2><div class="lm-caps ct-rise" style="--i:6" id="lmCaps" aria-live="polite">'+CAPS.map(function(c){return '<span class="lm-cap" data-c="'+c.id+'">'+TCN.icon(c.icon)+'<span>'+T(c.t[0],c.t[1],c.t[2])+'</span></span>'}).join('')+'</div>'+
+    '<div class="lm-leg"><span><i class="on"></i>'+T('làm được','allowed','できる')+'</span><span><i class="cut"></i>'+T('vai trò cho phép nhưng chế độ này tắt','role allows it but this mode turns it off','ロールは許可だがこのモードではオフ')+'</span><span><i class="no"></i>'+T('vai trò không cho phép','the role doesn’t allow it','ロールが許可していない')+'</span></div>';
+  h+='</div><div>';
+  h+='<h2 class="ct-sec ct-rise" style="--i:3">'+TCN.icon('grid','sm')+T('3 · Ba làn nội dung','3 · Three content lanes','3・3つのレーン')+'</h2><div class="lm-lanes ct-rise" style="--i:4">'+CT.LANES.map(function(l){return '<div class="lm-lane" data-l="'+l.id+'"><span class="ic2">'+TCN.icon(l.icon)+'</span><div class="tx"><div class="h"><b>'+TCN.t(l)+'</b><span data-lv="'+l.id+'"></span></div><p data-lp="'+l.id+'"></p></div></div>'}).join('')+'</div>';
+  h+='<div class="lm-rule mt4 ct-rise" style="--i:5"><span class="nest" aria-hidden="true"><i></i><i></i></span><div><b>'+T('Người chỉnh sửa vẫn tự chuyển “Chỉ xem” được','An Editor can still switch to “View only”','編集者も自分で「閲覧のみ」に切り替えられます')+'</b><span class="t-sm soft">'+T('để khỏi bấm nhầm khi chỉ cần theo dõi. Ngược lại, Người xem không bao giờ mở được Vẽ hay Gõ.','so nothing gets tapped by accident while following. A Viewer can never unlock Draw or Type.','ただ追いかけるときの誤タップを防げます。逆に閲覧者はモードを広げられません。')+'</span></div></div>';
+  h+='<button class="btn tonal block mt4" data-go="SCR-LIVE-JOIN">'+CT.ic('login')+'<span>'+T('Thử ở sảnh vào phòng','Try it in the lobby','ロビーで試す')+'</span></button>';
+  h+='</div></div>';
+  h+='<h2 class="ct-sec ct-rise" style="--i:6">'+TCN.icon('tablet','sm')+T('4 · Bố cục theo thiết bị','4 · Layout per device','4・端末ごとのレイアウト')+'<span class="n" id="lmDevMode"></span></h2><div class="lm-devs" id="lmDevs"></div>';
+  TCN.render('#lmRoot',h);
+  TCN.render('#lmFoot','<div class="in"><button class="btn primary ls-go" id="lmApply"></button><p class="note">'+T('Đổi vai trò thật cho cả prototype, rồi mở sảnh để thấy khác biệt.','Switches the role for the whole prototype; then open the lobby to see the difference.','プロトタイプ全体のロールを切り替えます。ロビーを開くと違いが分かります。')+'</p></div>');
+  update(true);
+  var on=document.querySelector('.lm-role.on'),bx=document.querySelector('.lm-roles');if(on&&bx)bx.scrollLeft=Math.max(0,on.offsetLeft-bx.clientWidth/2+on.offsetWidth/2);
+}
+function update(first){
+  if(!allowed(selRole,selMode))selMode='watch';
+  document.querySelectorAll('.lm-role').forEach(function(b){var r=b.getAttribute('data-r'),on=r===selRole;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);b.querySelector('[data-you]').textContent=r===P.role?T('● hiện tại','● current','● 現在'):''});
+  $('lmRd').innerHTML=CT.ic('info')+'<span>'+TCN.t(RD[selRole])+'</span>';
+  CT.MODES.forEach(function(m){
+    var b=document.querySelector('.lm-mode[data-m="'+m+'"]'),ok=allowed(selRole,m),on=m===selMode;
+    b.classList.toggle('lock',!ok);b.classList.toggle('sel',on&&ok);b.setAttribute('aria-checked',on&&ok);b.setAttribute('aria-disabled',!ok);
+    b.querySelector('[data-st]').innerHTML=ok?CT.ic('check')+'<span>'+T('Dùng được','Available','使えます')+'</span>':CT.ic('lock')+'<span>'+CT.lockReason(selRole,m)+'</span>';
+  });
+  CAPS.forEach(function(c){
+    var e=document.querySelector('.lm-cap[data-c="'+c.id+'"]'),rok=CT.RANK[selRole]>=c.role,mok=c.modes.indexOf(selMode)>=0,st=rok?(mok?'on':'cut'):'no';
+    e.className='lm-cap '+st;var ic=e.querySelector('svg');if(ic)ic.outerHTML=TCN.icon(st==='on'?c.icon:st==='cut'?'eye_off':'lock');
+    e.setAttribute('title',st==='cut'?T('Vai trò cho phép, nhưng chế độ '+CT.mname(selMode)+' tắt mục này','The role allows it, but '+CT.mname(selMode)+' turns it off','ロールは許可していますが、'+CT.mname(selMode)+'ではオフです'):'');
+  });
+  CT.LANES.forEach(function(l){var lv=CT.level(selRole,selMode,l.id);document.querySelector('[data-lv="'+l.id+'"]').innerHTML=CT.lv(lv);document.querySelector('[data-lp="'+l.id+'"]').textContent=laneText(selRole,selMode,l.id)});
+  var d='';CT.WIREDEV.forEach(function(k,i){var nm=CT.WIRENAME[k];d+='<figure class="lm-dev d-'+k+'" style="margin:0"><div class="wire-box">'+CT.wire(k,selMode,TCN.t(nm)+' · '+CT.mname(selMode))+'</div><b>'+TCN.t(nm)+'</b><small>'+nm.dp+'</small></figure>'});
+  $('lmDevs').innerHTML=d;$('lmDevMode').innerHTML=CT.mchip(selMode);TCN.icons($('lmDevs'));
+  var ap=$('lmApply'),same=selRole===P.role;
+  ap.innerHTML=CT.ic(same?'check':'eye')+'<span>'+(same?T('Đang xem vai trò này','Viewing as this role','このロールで表示中'):T('Xem như '+CT.rname(selRole),'View as '+CT.rname(selRole),CT.rname(selRole)+'として表示'))+'</span>';
+  ap.classList.toggle('disabled',same);ap.setAttribute('aria-disabled',same);
+}
+document.addEventListener('click',function(e){
+  var r=e.target.closest('.lm-role');
+  if(r){selRole=r.getAttribute('data-r');update();return}
+  var m=e.target.closest('.lm-mode');
+  if(m){var k=m.getAttribute('data-m');if(!allowed(selRole,k)){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');TCN.toast({vi:CT.lockReason(selRole,k),en:CT.lockReason(selRole,k),ja:CT.lockReason(selRole,k)});return}selMode=k;update();return}
+  if(e.target.closest('#lmApply')){
+    if(selRole===P.role)return;var nr=selRole;TCN.request({role:nr});TCN.goal('live-role-preview');
+    TCN.toast({vi:'Đang xem như '+CT.rname(nr)+'. Mở sảnh để thấy khác biệt.',en:'Viewing as '+CT.rname(nr)+'. Open the lobby to see the difference.',ja:CT.rname(nr)+'として表示中。ロビーで違いを確認できます。'},{act:{vi:'Mở sảnh',en:'Open lobby',ja:'ロビーを開く'},fn:function(){TCN.go('SCR-LIVE-JOIN','push')}});
+  }
+},false);
+window.addEventListener('tcn:params',function(){
+  if(P.role!==lastParamRole){selRole=P.role;lastParamRole=P.role}
+  var keep=selMode;build();selMode=keep;update();
+});
+selMode=CT.RANK[P.role]>=2?(window.innerWidth>=600?'draw':'type'):'watch';
+build();
+})();
+</script>
+</body>
+</html>

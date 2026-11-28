@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio giao diện</title>
+<meta name="scr-id" content="SCR-SET-PERSONALIZE">
+<meta name="scr-title" content="Studio giao diện">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-02,CS-03,CS-01,US-1205,US-1206">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,changed">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_pz.css">
+<style>
+/* ===== Studio: bố cục — điện thoại: khung xem trước ghim trên cùng; ≥ 840dp: xem trước cố định bên phải ===== */
+.ps-grid{display:flex;flex-direction:column;gap:var(--s3);padding:0 var(--s4);max-width:1040px;margin:0 auto;width:100%}
+.ps-controls{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.ps-controls .pz-card+.pz-card{margin-top:0}
+.ps-pv{background:var(--bg);z-index:6;padding:var(--s2) 0;margin:0 calc(var(--s4) * -1);padding-left:var(--s4);padding-right:var(--s4)}
+body:not(.wide) .ps-pv.pinned{position:sticky;top:0;box-shadow:0 1px 0 var(--line)}
+body.wide .ps-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s4);align-items:start}
+body.wide .ps-pv{grid-column:2;grid-row:1;position:sticky;top:0;padding:var(--s3) 0;margin:0}
+body.wide .ps-controls{grid-column:1;grid-row:1}
+.ps-pvh{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}
+.ps-pvh .live{width:8px;height:8px;border-radius:50%;background:var(--success);animation:blink 1.6s infinite;flex:none}
+.ps-pvh .tt{font-weight:700;font-size:var(--t-sm);flex:1;min-width:0}
+body.wide .ps-pinbtn{display:none}
+.ps-pinbtn[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary)}
+.ps-stage{position:relative;width:100%;overflow:hidden;background:var(--surface-2);border-radius:var(--r-lg)}
+.ps-sum{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);margin-top:var(--s2);font-size:var(--t-xs);color:var(--ink-3)}
+.ps-sum b{color:var(--ink-2)}
+
+/* ===== Mini-app xem trước (px cố định, màu/bo/khoảng cách theo biến thật nên đổi ngay) ===== */
+.pm{position:absolute;top:10px;left:0;width:300px;transform-origin:top left;display:flex;flex-direction:column;background:var(--bg);border-radius:var(--r-xl);box-shadow:0 0 0 5px var(--ink-2),var(--shadow-2);overflow:hidden;font-size:12px;line-height:1.35;color:var(--ink);pointer-events:none;user-select:none}
+.pm-bar{order:-1;display:flex;align-items:center;gap:2px;padding:2px 6px 2px 12px;min-height:calc(var(--touch) + 4px);background:var(--bg);transition:min-height var(--dur-2) var(--ease)}
+.pm-bar b{flex:1;font-size:15px;font-weight:700}
+.pm-ib{width:var(--touch);height:var(--touch);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);position:relative;transition:width var(--dur-2) var(--ease),height var(--dur-2) var(--ease)}
+.pm-ib svg.ic{width:20px;height:20px}
+.pm[data-oh="1"] .pm-bar{order:1;border-top:1px solid var(--line)}
+.pm-body{flex:1;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s2) var(--s3) 74px;position:relative;background:var(--bg)}
+.pm-h1{font-size:24px;font-weight:760;letter-spacing:-.02em;line-height:1.1;padding:2px 2px 4px}
+.pm[data-oh="1"] .pm-h1{display:none}
+.pm-chips{display:flex;gap:var(--s2)}
+.pm-chip{min-height:26px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--surface-2);font-size:11px;font-weight:650;display:inline-flex;align-items:center}
+.pm-chip.sel{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.pm-note{background:var(--surface);border-radius:var(--r-lg);padding:var(--s3);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.pm-note b{display:block;font-size:13px;padding-right:20px}
+.pm-note p{color:var(--ink-2);font-size:11.5px;margin-top:2px}
+.pm-note .pin{position:absolute;right:var(--s3);top:var(--s3);color:var(--accent)}
+.pm-note .pin svg.ic{width:15px;height:15px}
+.pm-tag{display:inline-block;margin-top:6px;padding:1px 8px;border-radius:var(--r-pill);background:var(--primary-soft);color:var(--primary);font-size:10.5px;font-weight:700}
+.pm-ev{display:flex;gap:var(--s2);align-items:center;background:var(--surface);border-radius:var(--r-md);padding:var(--s2) var(--s3);box-shadow:inset 0 0 0 1px var(--line)}
+.pm-evbar{width:4px;align-self:stretch;border-radius:2px;background:var(--primary);flex:none}
+.pm-ev .tx{flex:1;min-width:0}.pm-ev b{display:block;font-size:12px}.pm-ev small{color:var(--ink-3);font-size:10.5px}
+.pm-av{width:22px;height:22px;border-radius:50%;background:var(--u2);color:#fff;font-size:9px;font-weight:750;display:flex;align-items:center;justify-content:center;flex:none}
+.pm-sw{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:var(--touch);background:var(--surface);border-radius:var(--r-md);padding:0 var(--s3);box-shadow:inset 0 0 0 1px var(--line);transition:min-height var(--dur-2) var(--ease)}
+.pm-sw span:first-child{font-size:12px;font-weight:620}
+.pm-tg{width:42px;height:26px;border-radius:13px;background:var(--primary);position:relative;flex:none}
+.pm-tg::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:var(--shadow-1)}
+.pm-fab{position:absolute;right:var(--s3);bottom:var(--s3);min-width:max(56px,var(--touch));height:max(56px,var(--touch));border-radius:calc(var(--r-lg) + 2px);background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-2);transition:right var(--dur-3) var(--ease-spring),left var(--dur-3) var(--ease-spring),height var(--dur-2),min-width var(--dur-2)}
+.pm[data-hand="L"] .pm-fab{right:auto;left:var(--s3)}
+.pm-nav{order:2;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:4px 0}
+.pm-nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:650;color:var(--ink-3);min-height:40px;justify-content:center}
+.pm-nav div svg.ic{width:18px;height:18px}
+.pm-nav div.on{color:var(--ink)}.pm-nav div.on span.pl{background:var(--primary-soft);color:var(--primary)}
+.pm-nav span.pl{width:44px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.pm-dim{position:absolute;display:none;z-index:4;font:700 10px/1 var(--font-mono);background:var(--primary);color:var(--primary-ink);padding:3px 5px;border-radius:5px;white-space:nowrap}
+.pm.measure .pm-ib,.pm.measure .pm-fab{outline:1.5px dashed var(--primary);outline-offset:1px}
+.pm.measure .pm-dim{display:block;animation:pzpop var(--dur-3) var(--ease-spring) both}
+.pm-sweep{position:absolute;inset:0;background:var(--primary);opacity:0;pointer-events:none;z-index:5}
+.pm.sweep .pm-sweep{animation:pssweep .75s var(--ease) both}
+@keyframes pssweep{0%{opacity:.30;clip-path:circle(0 at 88% 82%)}70%{opacity:.14}100%{opacity:0;clip-path:circle(150% at 88% 82%)}}
+
+/* ===== Bộ chủ đề đặt sẵn ===== */
+.ps-themes{display:flex;gap:var(--s3);overflow-x:auto;scrollbar-width:none;padding:3px 3px var(--s1);scroll-snap-type:x proximity}
+.ps-themes::-webkit-scrollbar{display:none}
+.ps-th{flex:0 0 138px;scroll-snap-align:start;border-radius:var(--r-lg);padding:var(--s2);background:var(--surface-2);box-shadow:inset 0 0 0 2px transparent;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:var(--touch);position:relative;transition:box-shadow var(--dur-2),transform var(--dur-1) var(--ease),background var(--dur-2)}
+.ps-th:active{transform:scale(.97)}
+.ps-th.on{background:var(--primary-soft);box-shadow:inset 0 0 0 2px var(--primary)}
+.ps-thv{height:72px;border-radius:calc(var(--tr) + 2px);background:var(--tb);padding:8px;display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}
+.ps-thv .c{background:var(--ts);border-radius:var(--tr);padding:5px 6px;display:flex;flex-direction:column;gap:3px;box-shadow:0 0 0 1px rgba(128,128,128,.18)}
+.ps-thv .c i{display:block;height:4px;border-radius:2px;background:var(--ti);opacity:.8;width:70%}.ps-thv .c i+i{opacity:.35;width:46%}
+.ps-thv .a{display:flex;gap:4px}.ps-thv .a i{height:7px;border-radius:var(--tr);background:var(--ta);width:30%}.ps-thv .a i+i{background:var(--ti);opacity:.18;width:24%}
+.ps-thv .f{position:absolute;right:7px;bottom:7px;width:16px;height:16px;border-radius:calc(var(--tr) + 1px);background:var(--ta)}
+.ps-th .nm{font-weight:700;font-size:var(--t-sm);line-height:1.2}
+.ps-th .ds{font-size:var(--t-xs);color:var(--ink-3);line-height:1.3}
+.ps-th .ck{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:none;align-items:center;justify-content:center}
+.ps-th.on .ck{display:flex;animation:pzpop var(--dur-3) var(--ease-spring) both}
+
+/* ===== Màu nhấn ===== */
+.ps-sws{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:var(--s1)}
+.ps-sw{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.ps-sw .dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform var(--dur-2) var(--ease-spring),box-shadow var(--dur-2);box-shadow:inset 0 0 0 1px rgba(128,128,128,.3)}
+.ps-sw:active .dot{transform:scale(.88)}
+.ps-sw .dot svg{opacity:0;transform:scale(.4);transition:all var(--dur-2) var(--ease-spring)}
+.ps-sw.on .dot{transform:scale(1.12);box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink)}
+.ps-sw.on .dot svg{opacity:1;transform:none}
+.ps-sw .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ps-hexrow{display:flex;gap:var(--s3);align-items:flex-start;margin-top:var(--s3)}
+.ps-hexrow .field{flex:1;min-width:0}
+.ps-hexin{display:flex;align-items:center;gap:var(--s2)}
+.ps-hexin .sq{width:var(--touch);height:var(--touch);border-radius:var(--r-md);flex:none;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35);background:var(--primary);transition:background var(--dur-2)}
+.ps-hexin input{font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.ps-ctr{margin-top:var(--s3);display:flex;flex-direction:column;gap:var(--s3);background:var(--surface-2);border-radius:var(--r-md);padding:var(--s3)}
+.ps-ctr-row{display:flex;align-items:center;gap:var(--s3)}
+.ps-demobtn{min-width:72px;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);display:inline-flex;align-items:center;justify-content:center;font-weight:700;transition:background var(--dur-2),color var(--dur-2);flex:none}
+.ps-chk{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.ps-chk .badge{font-size:var(--t-xs)}
+.ps-ctr .banner{border-radius:var(--r-md);flex-wrap:wrap}
+
+/* ===== Mật độ / Bo góc / Vùng chạm / Một tay ===== */
+.pz-opt svg.pz-il{color:currentColor}
+.ps-boxdim{border:2px dashed currentColor;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 11px var(--font-mono);flex:none}
+.ps-rl{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s3);flex-wrap:wrap}
+.ps-rl-bar{width:72px;height:30px;position:relative;flex:none}
+.ps-rl-ticks{position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,var(--ink-3) 0 1px,transparent 1px 8px);opacity:.7}
+.ps-rl-fill{position:absolute;left:0;top:0;bottom:12px;background:var(--primary-soft);border:2px solid var(--primary);border-radius:6px;transition:width var(--dur-3) var(--ease-spring);box-sizing:border-box}
+.ps-rl-txt{flex:1;min-width:120px}
+.ps-tapbox{width:var(--touch);height:var(--touch);border-radius:var(--r-md);border:2px dashed var(--primary);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none;position:relative;overflow:hidden;transition:transform var(--dur-1)}
+.ps-tapbox:active{transform:scale(.92);background:var(--primary-soft)}
+.ps-link{display:flex;align-items:center;gap:var(--s3);min-height:var(--touch);padding:var(--s2) var(--s3);border-radius:var(--r-md);background:var(--surface-2);width:100%;text-align:left;margin-top:var(--s3)}
+.ps-link .txt{flex:1;min-width:0}.ps-link .t1{font-weight:650;display:block}.ps-link .t2{font-size:var(--t-sm);color:var(--ink-3);display:block}
+.ps-foot{display:flex;flex-direction:column;gap:var(--s2)}
+.ps-demo-flag{display:inline-flex;align-items:center;gap:6px}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Studio giao diện" data-en="Appearance Studio" data-ja="外観スタジオ">Studio giao diện</h1>
+    <button class="icon-btn" id="btnResetTop" aria-label="Đặt lại Studio" data-al-vi="Đặt lại Studio" data-al-en="Reset Studio" data-al-ja="スタジオをリセット"><i data-icon="refresh"></i></button>
+  </header>
+  <div class="pz-g1"><i data-icon="flag" data-c="sm"></i><span class="pz-mini" data-vi="Đề xuất CS-02 · CS-03 — chờ Quan duyệt ở G1 (GQ-33)" data-en="Proposal CS-02 · CS-03 — awaiting Quan’s approval at G1 (GQ-33)" data-ja="提案 CS-02・CS-03 — G1（GQ-33）での承認待ち">Đề xuất CS-02 · CS-03 — chờ Quan duyệt ở G1 (GQ-33)</span></div>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — màu nhấn sẽ đồng bộ sang máy khác khi có mạng; phần còn lại chỉ ở máy này nên vẫn đổi được" data-en="Offline — your accent color will sync to other devices when you’re back online; the rest is device-only and still works" data-ja="オフライン — アクセントカラーは接続後に他の端末へ同期されます。それ以外はこの端末のみなので変更できます">Ngoại tuyến — màu nhấn sẽ đồng bộ sang máy khác khi có mạng; phần còn lại chỉ ở máy này nên vẫn đổi được</span></div>
+
+  <div class="content" id="scroller"><div class="ps-grid">
+
+    <!-- ========== XEM TRƯỚC SỐNG ========== -->
+    <aside class="ps-pv pinned" id="pv" aria-label="Xem trước sống" data-al-vi="Xem trước sống" data-al-en="Live preview" data-al-ja="ライブプレビュー">
+      <div class="ps-pvh">
+        <span class="live"></span>
+        <span class="tt" data-vi="Xem trước sống" data-en="Live preview" data-ja="ライブプレビュー">Xem trước sống</span>
+        <button class="icon-btn" id="btnTheme" aria-label="Đổi sáng/tối" data-al-vi="Đổi sáng/tối" data-al-en="Switch light/dark" data-al-ja="ライト/ダーク切替"><i data-icon="moon"></i></button>
+        <button class="icon-btn ps-pinbtn" id="btnPin" aria-pressed="true" aria-label="Ghim khung xem trước" data-al-vi="Ghim khung xem trước" data-al-en="Pin the preview" data-al-ja="プレビューを固定"><i data-icon="pin"></i></button>
+      </div>
+      <div class="ps-stage" id="stage">
+        <div class="pm" id="pm" data-oh="0" data-hand="R" aria-hidden="true">
+          <div class="pm-sweep"></div>
+          <div class="pm-bar"><b data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</b><span class="pm-ib"><i data-icon="search"></i></span><span class="pm-ib"><i data-icon="more_v"></i></span><span class="pm-dim" id="pmDim">48dp</span></div>
+          <div class="pm-body">
+            <div class="pm-h1" data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</div>
+            <div class="pm-chips"><span class="pm-chip sel" data-vi="Tất cả" data-en="All" data-ja="すべて">Tất cả</span><span class="pm-chip" data-vi="Họp" data-en="Meetings" data-ja="会議">Họp</span><span class="pm-chip">#kế-hoạch</span></div>
+            <div class="pm-note"><span class="pin"><i data-icon="pin"></i></span><b>Họp kế hoạch quý 4</b><p data-vi="Mục tiêu: ra bản beta trước 15/12. Việc cần làm: chốt phạm vi…" data-en="Goal: ship the beta before Dec 15. To do: lock the scope…" data-ja="目標：12/15までにベータ版。やること：範囲の確定…">Mục tiêu: ra bản beta trước 15/12. Việc cần làm: chốt phạm vi…</p><span class="pm-tag">#kế-hoạch</span></div>
+            <div class="pm-ev"><i class="pm-evbar"></i><span class="tx"><b>09:00 · Họp kế hoạch quý 4</b><small data-vi="Phòng Sen · 3F" data-en="Sen room · 3F" data-ja="蓮の間・3F">Phòng Sen · 3F</small></span><span class="pm-av">Q</span></div>
+            <div class="pm-sw"><span data-vi="Nhắc trước 10 phút" data-en="Remind 10 min before" data-ja="10分前に通知">Nhắc trước 10 phút</span><span class="pm-tg"></span></div>
+            <span class="pm-fab"><i data-icon="plus"></i></span>
+          </div>
+          <div class="pm-nav"><div class="on"><span class="pl"><i data-icon="notes"></i></span><span data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</span></div><div><span class="pl"><i data-icon="calendar"></i></span><span data-vi="Lịch" data-en="Calendar" data-ja="予定">Lịch</span></div><div><span class="pl"><i data-icon="settings"></i></span><span data-vi="Cài đặt" data-en="Settings" data-ja="設定">Cài đặt</span></div></div>
+        </div>
+      </div>
+      <div class="ps-sum" id="sum" aria-live="polite"></div>
+    </aside>
+
+    <!-- ========== ĐIỀU KHIỂN ========== -->
+    <div class="ps-controls">
+
+      <section class="pz-card" id="secPresets">
+        <div class="pz-ch"><h2 class="pz-t" data-vi="Bộ chủ đề đặt sẵn" data-en="Ready-made themes" data-ja="おすすめテーマ">Bộ chủ đề đặt sẵn</h2><span data-scope="look.accent"></span></div>
+        <p class="pz-desc mb2" data-vi="Một chạm đổi cả bộ: màu nhấn, mật độ, bo góc. Chưa ưng thì Hoàn tác." data-en="One tap changes the whole set: accent, density, corners. Don’t like it? Undo." data-ja="1タップでアクセント・密度・角の丸みをまとめて変更。気に入らなければ元に戻せます。">Một chạm đổi cả bộ: màu nhấn, mật độ, bo góc. Chưa ưng thì Hoàn tác.</p>
+        <div class="ps-themes" id="themes" role="radiogroup" aria-label="Bộ chủ đề đặt sẵn" data-al-vi="Bộ chủ đề đặt sẵn" data-al-en="Ready-made themes" data-al-ja="おすすめテーマ"></div>
+      </section>
+
+      <section class="pz-card" id="secAccent">
+        <div class="pz-ch"><h2 class="pz-t" data-vi="Màu nhấn" data-en="Accent color" data-ja="アクセントカラー">Màu nhấn</h2><i class="pz-dot" data-dot="look.accent"></i><span data-scope="look.accent"></span><button class="pz-reset hide" data-reset="look.accent"><span data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</span></button></div>
+        <div class="ps-sws" id="sws" role="radiogroup" aria-label="Màu nhấn" data-al-vi="Màu nhấn" data-al-en="Accent color" data-al-ja="アクセントカラー"></div>
+        <div class="ps-hexrow"><div class="field"><label for="hex" data-vi="Hoặc nhập mã màu" data-en="Or enter a color code" data-ja="またはカラーコードを入力">Hoặc nhập mã màu</label>
+          <div class="ps-hexin"><span class="sq" id="hexSq"></span><input class="input" id="hex" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="#0F766E" aria-describedby="hexHint"></div>
+          <p class="hint" id="hexHint" aria-live="polite"></p></div></div>
+        <div class="ps-ctr" id="ctr">
+          <div class="ps-ctr-row"><span class="ps-demobtn" id="demoBtn" data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</span><div class="grow"><div class="bold t-sm" id="ctrBtnT"></div><div class="pz-mini" id="ctrBtnS"></div></div></div>
+          <div class="ps-chk" id="ctrChk"></div>
+          <div class="banner warn hide" id="ctrWarn"><i data-icon="alert" data-c="sm"></i><span id="ctrWarnT" class="grow"></span><button class="act" id="btnFix"><span data-vi="Chỉnh giúp tôi" data-en="Fix it for me" data-ja="自動で調整">Chỉnh giúp tôi</span></button></div>
+        </div>
+      </section>
+
+      <section class="pz-card" id="secDensity">
+        <div class="pz-ch"><h2 class="pz-t" data-vi="Mật độ" data-en="Density" data-ja="密度">Mật độ</h2><i class="pz-dot" data-dot="look.density"></i><span data-scope="look.density"></span><button class="pz-reset hide" data-reset="look.density"><span data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</span></button></div>
+        <div class="pz-opts" id="optDensity" role="radiogroup" aria-label="Mật độ" data-al-vi="Mật độ" data-al-en="Density" data-al-ja="密度"></div>
+        <p class="pz-desc mt2" id="denDesc"></p>
+      </section>
+
+      <section class="pz-card" id="secRadius">
+        <div class="pz-ch"><h2 class="pz-t" data-vi="Độ bo góc" data-en="Corner radius" data-ja="角の丸み">Độ bo góc</h2><i class="pz-dot" data-dot="look.radius"></i><span data-scope="look.radius"></span><button class="pz-reset hide" data-reset="look.radius"><span data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</span></button></div>
+        <div class="pz-opts" id="optRadius" role="radiogroup" aria-label="Độ bo góc" data-al-vi="Độ bo góc" data-al-en="Corner radius" data-al-ja="角の丸み"></div>
+      </section>
+
+      <section class="pz-card" id="secTouch">
+        <div class="pz-ch"><h2 class="pz-t" data-vi="Vùng chạm tối thiểu" data-en="Minimum touch target" data-ja="最小タップ領域">Vùng chạm tối thiểu</h2><i class="pz-dot" data-dot="look.touch"></i><span data-scope="look.touch"></span><button class="pz-reset hide" data-reset="look.touch"><span data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</span></button></div>
+        <div class="pz-opts" id="optTouch" role="radiogroup" aria-label="Vùng chạm tối thiểu" data-al-vi="Vùng chạm tối thiểu" data-al-en="Minimum touch target" data-al-ja="最小タップ領域"></div>
+        <div class="ps-rl" aria-hidden="false">
+          <div class="ps-rl-bar" aria-hidden="true"><i class="ps-rl-fill" id="rlFill"></i><i class="ps-rl-ticks"></i></div>
+          <div class="ps-rl-txt"><b id="rlT"></b><div class="pz-mini" id="rlS"></div></div>
+          <button class="ps-tapbox" id="tapbox" aria-label="Thử chạm vào vùng chạm thật" data-al-vi="Thử chạm vào vùng chạm thật" data-al-en="Try tapping a real-size target" data-al-ja="実寸のタップ領域を試す"><i data-icon="plus"></i></button>
+        </div>
+        <p class="pz-mini mt2" data-vi="Thước vẽ đúng kích thước (1dp ≈ 0,16 mm). Ô nét đứt là vùng chạm thật — thử chạm xem có vừa ngón tay bạn không." data-en="Ruler drawn at true size (1dp ≈ 0.16 mm). The dashed box is the real target — try tapping it to see if it suits your thumb." data-ja="定規は実寸（1dp ≈ 0.16mm）。点線の枠が実際のタップ領域です。指に合うか試してみてください。">Thước vẽ đúng kích thước (1dp ≈ 0,16 mm). Ô nét đứt là vùng chạm thật — thử chạm xem có vừa ngón tay bạn không.</p>
+      </section>
+
+      <section class="pz-card" id="secHand">
+        <div class="pz-ch"><h2 class="pz-t" data-vi="Cầm một tay" data-en="One-handed use" data-ja="片手で使う">Cầm một tay</h2><i class="pz-dot" data-dot="look.onehand"></i><span data-scope="look.onehand"></span><button class="pz-reset hide" data-reset="look.onehand,look.hand"><span data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</span></button></div>
+        <div class="pz-swrow"><span class="txt"><span class="t1" data-vi="Chế độ một tay" data-en="One-handed mode" data-ja="片手モード">Chế độ một tay</span><span class="t2" data-vi="Thanh công cụ xuống dưới, gần ngón cái." data-en="The toolbar moves to the bottom, near your thumb." data-ja="ツールバーが下に移動し、親指の近くに来ます。">Thanh công cụ xuống dưới, gần ngón cái.</span></span><span class="switch-hit"><span class="switch" id="swOne" role="switch" tabindex="0" aria-checked="false" aria-label="Chế độ một tay" data-al-vi="Chế độ một tay" data-al-en="One-handed mode" data-al-ja="片手モード"></span></span></div>
+        <div class="pz-ch mt4" style="margin-bottom:var(--s2)"><h3 class="pz-t t-sm" style="font-size:var(--t-sm)" data-vi="Tay thuận — nút + nằm cùng bên" data-en="Dominant hand — the + button sits on that side" data-ja="利き手 — ＋ボタンは同じ側に">Tay thuận — nút + nằm cùng bên</h3><i class="pz-dot" data-dot="look.hand"></i></div>
+        <div class="pz-opts" id="optHand" role="radiogroup" aria-label="Tay thuận" data-al-vi="Tay thuận" data-al-en="Dominant hand" data-al-ja="利き手"></div>
+        <button class="ps-link" data-go="SCR-SET-REACH"><span class="lead primary" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary);flex:none"><i data-icon="phone" data-c="sm"></i></span><span class="txt"><span class="t1" data-vi="Hiệu chỉnh vùng với tới (30 giây)" data-en="Calibrate your thumb reach (30 sec)" data-ja="親指の届く範囲を調整（30秒）">Hiệu chỉnh vùng với tới (30 giây)</span><span class="t2" data-vi="Chạm vài điểm, app gợi ý đúng cho bàn tay bạn." data-en="Tap a few points and the app suggests what fits your hand." data-ja="数か所タップすると、あなたの手に合う提案が出ます。">Chạm vài điểm, app gợi ý đúng cho bàn tay bạn.</span></span><i data-icon="chevron_r" data-c="sm"></i></button>
+      </section>
+
+      <section class="pz-card ps-foot">
+        <div class="pz-btnrow">
+          <button class="btn outline" id="btnReset"><i data-icon="refresh" data-c="sm"></i><span data-vi="Đặt lại Studio" data-en="Reset Studio" data-ja="スタジオをリセット">Đặt lại Studio</span></button>
+          <button class="btn tonal hide" id="btnUndo"><i data-icon="undo" data-c="sm"></i><span data-vi="Hoàn tác" data-en="Undo" data-ja="元に戻す">Hoàn tác</span></button>
+        </div>
+        <p class="pz-note"><i data-icon="info" data-c="sm"></i><span data-vi="Mọi thay đổi áp dụng ngay cho cả prototype và có trong Nhật ký cài đặt. Màu nhấn theo tài khoản; các mục còn lại chỉ ở máy này." data-en="Every change applies instantly across the prototype and shows up in the Settings log. Accent follows your account; everything else is this device only." data-ja="変更はすぐにプロトタイプ全体へ反映され、設定ログに残ります。アクセントはアカウント単位、それ以外はこの端末のみです。">Mọi thay đổi áp dụng ngay cho cả prototype và có trong Nhật ký cài đặt. Màu nhấn theo tài khoản; các mục còn lại chỉ ở máy này.</span></p>
+      </section>
+      <div class="pz-gap"></div>
+    </div>
+  </div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_pz.js"></script>
+<script>
+(function(){
+var t=PZ.t,$=PZ.$,$$=PZ.$$;
+var KEYS=['look.accent','look.density','look.radius','look.touch','look.onehand','look.hand'];
+var L=function(a){return TCN.t({vi:a[0],en:a[1],ja:a[2]})};
+var SWS=[['','0F766E',['Mực teal','Ink teal','インクのティール']],['2563EB','2563EB',['Xanh dương','Blue','ブルー']],['6D28D9','6D28D9',['Tím','Violet','バイオレット']],['BE185D','BE185D',['Hồng sen','Rose','ローズ']],['C2410C','C2410C',['Cam đất','Terracotta','テラコッタ']],['B45309','B45309',['Hổ phách','Amber','アンバー']],['15803D','15803D',['Lá cây','Leaf','リーフ']],['334155','334155',['Than đá','Slate','スレート']]];
+var PRE=[
+ {id:'ink',n:['Mực & giấy','Ink & paper','墨と紙'],d:['Mặc định của app','The app default','アプリの標準'],acc:'',den:'comfortable',rad:'soft',c:['#FAF8F4','#FFFFFF','#1B2024','#0F766E',8]},
+ {id:'dusk',n:['Hoàng hôn','Dusk','夕焼け'],d:['Cam đất, thoáng, bo tròn','Terracotta, airy, round','テラコッタ・ゆったり・丸'],acc:'C2410C',den:'spacious',rad:'round',c:['#FFF3E8','#FFFFFF','#3A1F12','#C2410C',16]},
+ {id:'forest',n:['Rừng','Forest','森'],d:['Xanh lá, gọn, bo vừa','Green, compact, soft','グリーン・コンパクト・やわらか'],acc:'2F6B3F',den:'compact',rad:'soft',c:['#EFF4EC','#FFFFFF','#1D2A1F','#2F6B3F',8]},
+ {id:'tokyo',n:['Đêm Tokyo','Tokyo night','東京の夜'],d:['Hồng neon, gọn, vuông, nền tối','Neon pink, compact, sharp, dark','ネオンピンク・コンパクト・シャープ・ダーク'],acc:'E0457B',den:'compact',rad:'sharp',theme:'dark',c:['#14121C','#1F1B2B','#F1ECFF','#FF5C97',3]}
+];
+var DEN=[['compact',['Gọn','Compact','コンパクト'],[8,16,24,32],['Nhiều nội dung hơn trên một màn hình.','More content on each screen.','1画面に多くの内容を表示。']],['comfortable',['Vừa','Comfortable','標準'],[8,19,30],['Cân bằng — mặc định.','Balanced — the default.','バランス型（標準）。']],['spacious',['Thoáng','Spacious','ゆったり'],[6,20,34],['Rộng rãi, dễ chạm, ít rối mắt.','Roomy, easy to tap, less visual clutter.','余白が広く、押しやすく見やすい。']]];
+var RAD=[['sharp',['Vuông','Sharp','シャープ'],2],['soft',['Mềm','Soft','やわらか'],8],['round',['Tròn','Round','まる'],16]];
+var TCH=[['48',48],['56',56],['64',64]];
+var HAND=[['R',['Tay phải','Right hand','右手'],['Nút + ở bên phải','The + button on the right','＋は右側に']],['L',['Tay trái','Left hand','左手'],['Nút + ở bên trái','The + button on the left','＋は左側に']]];
+var stage=$('#stage'),pm=$('#pm'),pv=$('#pv');
+var lastLang=null,hexTimer=null,pinned=true;
+
+function dark(){return document.documentElement.getAttribute('data-theme')==='dark'}
+function chk(){return '<span class="pz-ck">'+TCN.icon('check','sm')+'</span>'}
+
+/* ---------- dựng các khối lựa chọn (chạy lại khi đổi ngôn ngữ) ---------- */
+function build(){
+  $('#themes').innerHTML=PRE.map(function(p){var c=p.c;
+    return '<button class="ps-th" role="radio" aria-checked="false" data-pre="'+p.id+'" style="--tb:'+c[0]+';--ts:'+c[1]+';--ti:'+c[2]+';--ta:'+c[3]+';--tr:'+c[4]+'px"><span class="ps-thv"><span class="a"><i></i><i></i></span><span class="c"><i></i><i></i></span><span class="f"></span></span><span class="nm">'+L(p.n)+'</span><span class="ds">'+L(p.d)+'</span><span class="ck">'+TCN.icon('check','sm')+'</span></button>'}).join('');
+  $('#sws').innerHTML=SWS.map(function(s){var rr=PZ.render(s[1],false);var ink='rgb('+rr.ink.join(',')+')';
+    return '<button class="ps-sw" role="radio" aria-checked="false" data-h="'+s[0]+'" aria-label="'+L(s[2])+'"><span class="dot" style="background:#'+s[1]+';color:'+ink+'">'+TCN.icon('check','sm')+'</span></button>'}).join('');
+  $('#optDensity').innerHTML=DEN.map(function(d){var ys=d[2].map(function(y,i){return '<rect x="8" y="'+y+'" width="'+(i%2?30:40)+'" height="'+(d[0]==='compact'?4:5)+'" rx="2.5" fill="currentColor" opacity="'+(i===0?1:.55)+'"/>'}).join('');
+    return '<button class="pz-opt" role="radio" aria-checked="false" data-v="'+d[0]+'"><svg class="pz-il" viewBox="0 0 56 40" aria-hidden="true">'+ys+'</svg><span>'+L(d[1])+'</span>'+chk()+'</button>'}).join('');
+  $('#optRadius').innerHTML=RAD.map(function(r){
+    return '<button class="pz-opt" role="radio" aria-checked="false" data-v="'+r[0]+'"><svg class="pz-il" viewBox="0 0 56 40" aria-hidden="true"><rect x="8" y="6" width="40" height="28" rx="'+r[2]+'" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span>'+L(r[1])+'</span>'+chk()+'</button>'}).join('');
+  $('#optTouch').innerHTML=TCH.map(function(x){
+    return '<button class="pz-opt" role="radio" aria-checked="false" data-v="'+x[0]+'"><span class="ps-boxdim" style="width:'+x[1]+'px;height:'+x[1]+'px">'+x[1]+'</span><span class="pz-sub">≈ '+(PZ.cm(x[1])*10).toFixed(1).replace('.',lang()==='en'?'.':',')+' mm</span>'+chk()+'</button>'}).join('');
+  $('#optHand').innerHTML=HAND.map(function(h){var side=h[0]==='R';
+    var il='<svg class="pz-il" viewBox="0 0 56 40" aria-hidden="true"><rect x="16" y="3" width="24" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="'+(side?29:19)+'" y="26" width="8" height="8" rx="3" fill="currentColor"/><path d="M'+(side?'50 36 C44 36 42 30 40 26':'6 36 C12 36 14 30 16 26')+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".6"/></svg>';
+    return '<button class="pz-opt" role="radio" aria-checked="false" data-v="'+h[0]+'">'+il+'<span>'+L(h[1])+'</span><span class="pz-sub">'+L(h[2])+'</span>'+chk()+'</button>'}).join('');
+  PZ.fillScopes(document);
+}
+function lang(){return TCN.params.lang}
+
+/* ---------- cập nhật trạng thái từ kho cài đặt ---------- */
+function curPresetId(){
+  var a=TCNPrefs.get('look.accent'),d=TCNPrefs.get('look.density'),r=TCNPrefs.get('look.radius'),th=TCNPrefs.get('look.theme');
+  for(var i=0;i<PRE.length;i++){var p=PRE[i];if(p.acc===a&&p.den===d&&p.rad===r&&(!p.theme||p.theme===th))return p.id}return '';
+}
+function mark(sel,attr,val){$$(sel).forEach(function(b){var on=b.getAttribute(attr)===String(val);b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
+function update(){
+  var acc=TCNPrefs.get('look.accent'),den=TCNPrefs.get('look.density'),rad=TCNPrefs.get('look.radius'),tc=String(TCNPrefs.get('look.touch')),oh=!!TCNPrefs.get('look.onehand'),hand=TCNPrefs.get('look.hand');
+  mark('#themes .ps-th','data-pre',curPresetId());mark('#sws .ps-sw','data-h',acc);
+  mark('#optDensity .pz-opt','data-v',den);mark('#optRadius .pz-opt','data-v',rad);mark('#optTouch .pz-opt','data-v',tc);mark('#optHand .pz-opt','data-v',hand);
+  var sw=$('#swOne');sw.classList.toggle('on',oh);sw.setAttribute('aria-checked',oh);
+  pm.setAttribute('data-oh',oh?'1':'0');pm.setAttribute('data-hand',hand);
+  var dd=DEN.filter(function(x){return x[0]===den})[0];$('#denDesc').textContent=dd?L(dd[3]):'';
+  var n=parseInt(tc,10);$('#rlFill').style.width=n+'px';$('#rlT').textContent=n+' dp · ≈ '+(PZ.cm(n)*10).toFixed(1).replace('.',lang()==='en'?'.':',')+' mm';
+  $('#rlS').textContent=t('Mọi nút, hàng danh sách, công tắc cao ít nhất '+n+'dp.','Every button, list row and switch is at least '+n+'dp tall.','すべてのボタン・リスト行・スイッチが最低'+n+'dpの高さになります。');
+  $('#pmDim').textContent=n+'dp';
+  var hx=$('#hex');if(document.activeElement!==hx)hx.value='#'+(acc||'0F766E');
+  $('#hexSq').style.background='#'+(PZ.hex(acc)||'0F766E');
+  contrast(PZ.hex(acc)||'0F766E',!acc);
+  PZ.fillDots(document);PZ.fillScopes(document);
+  var ch=KEYS.filter(function(k){return !TCNPrefs.isDefault(k)}).length;
+  $('#sum').innerHTML='<span>'+PZ.t('Đã chỉnh','Changed','変更済み')+' <b>'+ch+'/6</b></span><span>·</span><span>'+PZ.t('Màu nhấn','Accent','アクセント')+': <b>'+(acc?'#'+acc:PZ.t('mặc định','default','標準'))+'</b></span><span>·</span><span>'+PZ.t('Chạm','Touch','タップ')+' <b>'+n+'dp</b></span>';
+  $('#btnUndo').classList.toggle('hide',!PZ.lastSnap);
+  var th=TCNPrefs.get('look.theme'),isd=dark();$('#btnTheme').innerHTML=TCN.icon(isd?'sun':'moon');
+  fit();
+}
+
+/* ---------- tương phản màu nhấn ---------- */
+function f1(n){var x=n.toFixed(1);return lang()==='vi'?x.replace('.',','):x}
+function contrast(hex,isDefault){
+  var R=isDefault?PZ.renderDefault:function(h,d){return PZ.render(h,d)};var cur=R(hex,dark()),lt=R(hex,false),dk=R(hex,true);
+  var bg='rgb('+cur.bg.map(Math.round).join(',')+')',ink='rgb('+cur.ink.join(',')+')';
+  var d=$('#demoBtn');d.style.background=bg;d.style.color=ink;
+  var inkTxt=cur.inkName==='dark'?t('đen','dark','濃い色'):t('trắng','white','白');
+  $('#ctrBtnT').textContent=t('Chữ trên nút: '+inkTxt+' · '+f1(cur.btn)+' : 1','Button label: '+inkTxt+' · '+f1(cur.btn)+' : 1','ボタンの文字：'+inkTxt+' · '+f1(cur.btn)+' : 1');
+  $('#ctrBtnS').textContent=cur.btn>=4.5?t('Đạt chuẩn dễ đọc (≥ 4,5 : 1). Màu chữ do app tự chọn.','Passes readability (≥ 4.5 : 1). The app picks the label color for you.','読みやすさの基準を満たしています（4.5:1以上）。文字色はアプリが自動で選びます。'):t('Chưa đạt 4,5 : 1 — chữ nhỏ trên nút khó đọc.','Below 4.5 : 1 — small button text is hard to read.','4.5:1に届かず、小さな文字は読みにくくなります。');
+  function badge(r,lb){var ok=r.surf>=3&&r.btn>=4.5;return '<span class="badge '+(ok?'success':'warn')+'">'+(ok?'✓ ':'! ')+lb+' · '+t('nền','bg','背景')+' '+f1(r.surf)+' · '+t('nút','btn','ボタン')+' '+f1(r.btn)+'</span>'}
+  $('#ctrChk').innerHTML=badge(lt,t('Sáng','Light','ライト'))+badge(dk,t('Tối','Dark','ダーク'));
+  var bad=!(cur.btn>=4.5&&cur.surf>=3);var w=$('#ctrWarn');w.classList.toggle('hide',!bad);
+  if(bad){var fixed=PZ.fixAccent(hex,dark());$('#btnFix').setAttribute('data-fix',fixed===hex?'':fixed);
+    $('#ctrWarnT').textContent=cur.surf<3?t('Màu này nhạt: viền, biểu tượng và liên kết khó thấy trên nền '+(dark()?'tối':'sáng')+' ('+f1(cur.surf)+' : 1, cần ≥ 3 : 1).','This color is pale: borders, icons and links are hard to see on a '+(dark()?'dark':'light')+' background ('+f1(cur.surf)+' : 1, needs ≥ 3 : 1).','この色は淡く、'+(dark()?'ダーク':'ライト')+'背景では枠線・アイコン・リンクが見えにくいです（'+f1(cur.surf)+':1、3:1以上が必要）。'):t('Chữ trên nút chỉ đạt '+f1(cur.btn)+' : 1 (cần ≥ 4,5 : 1).','Button text reaches only '+f1(cur.btn)+' : 1 (needs ≥ 4.5 : 1).','ボタンの文字は'+f1(cur.btn)+':1しかありません（4.5:1以上が必要）。');
+    $('#btnFix').classList.toggle('hide',fixed===hex)}
+}
+
+/* ---------- khung xem trước co theo bề rộng ---------- */
+function fit(){
+  var W=stage.clientWidth;if(!W)return;var avail=W-20,s=Math.min(1,avail/300);
+  if(!PZ.wide()&&pinned)s=Math.min(s,.6);
+  pm.style.transform='scale('+s+')';pm.style.left=Math.max(10,(W-300*s)/2)+'px';
+  stage.style.height=(pm.offsetHeight*s+20)+'px';
+}
+function setPin(v,save){pinned=v;pv.classList.toggle('pinned',v);$('#btnPin').setAttribute('aria-pressed',v);if(save)PZ.lsSet('studio-pin',v?'1':'0');fit()}
+function flash(kind){
+  if(PZ.reduced())return;
+  pm.classList.remove('sweep','measure');void pm.offsetWidth;
+  if(kind==='accent')pm.classList.add('sweep');
+  if(kind==='touch'){pm.classList.add('measure');clearTimeout(flash._t);flash._t=setTimeout(function(){pm.classList.remove('measure')},2400)}
+}
+
+/* ---------- thao tác ---------- */
+function msg(vi,en,ja){return {vi:vi,en:en,ja:ja}}
+function change(ch,m,kind){var ok=PZ.apply(ch,m);if(ok){flash(kind);PZ.buzz(12)}update();return ok}
+document.addEventListener('click',function(e){
+  var x;
+  if((x=e.target.closest('#themes .ps-th'))){var p=PRE.filter(function(q){return q.id===x.getAttribute('data-pre')})[0];
+    var ch={'look.accent':p.acc,'look.density':p.den,'look.radius':p.rad};if(p.theme)ch['look.theme']=p.theme;
+    if(!change(ch,msg('Đã áp dụng chủ đề “'+p.n[0]+'”','Applied the “'+p.n[1]+'” theme','テーマ「'+p.n[2]+'」を適用しました'),'accent'))TCN.toast(msg('Đang dùng chủ đề này rồi','You’re already using this theme','すでにこのテーマです'));return}
+  if((x=e.target.closest('#sws .ps-sw'))){var h=x.getAttribute('data-h');change({'look.accent':h},msg('Màu nhấn đã đổi — đồng bộ theo tài khoản','Accent changed — syncs with your account','アクセントを変更しました（アカウントに同期）'),'accent');return}
+  if((x=e.target.closest('#optDensity .pz-opt'))){change({'look.density':x.getAttribute('data-v')},msg('Mật độ đã đổi — chỉ máy này','Density changed — this device only','密度を変更しました（この端末のみ）'),'den');return}
+  if((x=e.target.closest('#optRadius .pz-opt'))){change({'look.radius':x.getAttribute('data-v')},msg('Độ bo góc đã đổi — chỉ máy này','Corners changed — this device only','角の丸みを変更しました（この端末のみ）'),'rad');return}
+  if((x=e.target.closest('#optTouch .pz-opt'))){change({'look.touch':x.getAttribute('data-v')},msg('Vùng chạm tối thiểu '+x.getAttribute('data-v')+'dp — chỉ máy này','Minimum touch target '+x.getAttribute('data-v')+'dp — this device only','最小タップ領域 '+x.getAttribute('data-v')+'dp（この端末のみ）'),'touch');return}
+  if((x=e.target.closest('#optHand .pz-opt'))){var hv=x.getAttribute('data-v');change({'look.hand':hv},msg('Nút + chuyển sang '+(hv==='R'?'bên phải':'bên trái'),'The + button moved to the '+(hv==='R'?'right':'left'),'＋ボタンを'+(hv==='R'?'右':'左')+'側に移動しました'),'hand');return}
+  if((x=e.target.closest('[data-reset]'))){var ks=x.getAttribute('data-reset').split(',');var ch2={};ks.forEach(function(k){ch2[k]=TCNPrefs.defs[k].def});change(ch2,msg('Đã đặt lại về mặc định','Reset to default','標準に戻しました'),'accent');return}
+  if(e.target.closest('#btnReset,#btnResetTop')){var all={};KEYS.forEach(function(k){all[k]=TCNPrefs.defs[k].def});
+    if(!change(all,msg('Đã đặt lại Studio về mặc định','Studio reset to defaults','スタジオを標準に戻しました'),'accent'))TCN.toast(msg('Studio đang ở mặc định rồi','Studio is already at its defaults','スタジオはすでに標準です'));return}
+  if(e.target.closest('#btnUndo')){if(PZ.lastSnap){PZ.restore(PZ.lastSnap);PZ.lastSnap=null;flash('accent');update();TCN.toast(msg('Đã hoàn tác','Undone','元に戻しました'))}return}
+  if(e.target.closest('#btnFix')){var f=$('#btnFix').getAttribute('data-fix');if(f)change({'look.accent':f},msg('Đã chỉnh màu cho dễ đọc: #'+f,'Adjusted for readability: #'+f,'読みやすく調整しました：#'+f),'accent');return}
+  if(e.target.closest('#btnTheme')){var to=dark()?'light':'dark';change({'look.theme':to},msg(to==='dark'?'Giao diện tối — chỉ máy này':'Giao diện sáng — chỉ máy này',to==='dark'?'Dark appearance — this device only':'Light appearance — this device only',to==='dark'?'ダーク表示（この端末のみ）':'ライト表示（この端末のみ）'),'accent');return}
+  if(e.target.closest('#btnPin')){setPin(!pinned,true);return}
+  if(e.target.closest('#tapbox')){PZ.buzz(14);TCN.toast(msg('Chạm trúng! Ô này rộng '+TCNPrefs.get('look.touch')+'dp.','Hit! This target is '+TCNPrefs.get('look.touch')+'dp wide.','タップできました。この領域は'+TCNPrefs.get('look.touch')+'dpです。'),{ms:1600});return}
+});
+document.addEventListener('tcn:change',function(e){if(e.target.id==='swOne'){var on=e.target.classList.contains('on');
+  if(!change({'look.onehand':on},msg(on?'Chế độ một tay bật — thanh công cụ xuống dưới':'Chế độ một tay tắt',on?'One-handed mode on — toolbar moved down':'One-handed mode off',on?'片手モードをオン — ツールバーが下に移動':'片手モードをオフ'),'hand'))update()}});
+/* ô nhập mã màu */
+var hexIn=$('#hex');
+function hexTry(commit){
+  var raw=hexIn.value.trim(),h=PZ.hex(raw),hint=$('#hexHint');
+  var core=raw.replace('#','');
+  if(!core){hint.textContent='';hint.classList.remove('error');hexIn.classList.remove('error');return}
+  if(!h){var partial=/^[0-9a-f]{0,5}$/i.test(core)||/^[0-9a-f]{4}$/i.test(core);
+    if(commit||!partial||core.length>6){hint.textContent=t('Mã màu gồm 3 hoặc 6 ký tự 0–9, A–F, ví dụ #C2410C.','A color code has 3 or 6 characters, 0–9 and A–F, e.g. #C2410C.','カラーコードは0–9・A–Fの3桁または6桁です（例：#C2410C）。');hint.classList.add('error');hexIn.classList.add('error')}return}
+  hint.textContent=t('Mã hợp lệ — áp dụng ngay.','Valid code — applied instantly.','有効なコードです。すぐに適用されます。');hint.classList.remove('error');hexIn.classList.remove('error');
+  $('#hexSq').style.background='#'+h;
+  if(h!==(TCNPrefs.get('look.accent')||'')){change({'look.accent':h},msg('Màu nhấn #'+h+' — đồng bộ theo tài khoản','Accent #'+h+' — syncs with your account','アクセント #'+h+'（アカウントに同期）'),'accent')}
+}
+hexIn.addEventListener('input',function(){clearTimeout(hexTimer);hexTimer=setTimeout(function(){hexTry(false)},260)});
+hexIn.addEventListener('keydown',function(e){if(e.key==='Enter'){clearTimeout(hexTimer);hexTry(true);hexIn.blur()}});
+hexIn.addEventListener('blur',function(){clearTimeout(hexTimer);hexTry(true);update()});
+
+function refresh(){if(lastLang!==lang()){lastLang=lang();build()}update()}
+window.addEventListener('tcn:params',refresh);
+TCNPrefs.on(function(){update()});
+window.addEventListener('resize',function(){fit()});
+if(window.ResizeObserver)new ResizeObserver(function(){fit()}).observe(pm);
+
+/* ---------- khởi động ---------- */
+PZ.syncLook();
+var saved=PZ.ls('studio-pin');pinned=saved==null?(window.innerHeight>=700&&(parseInt(TCN.params.scale,10)||100)<150):saved==='1';
+setPin(pinned,false);
+if(TCN.params.state==='changed'&&KEYS.every(function(k){return TCNPrefs.isDefault(k)})){
+  TCNPrefs.set('look.accent','BE185D');TCNPrefs.set('look.density','spacious');TCNPrefs.set('look.radius','round');TCNPrefs.set('look.touch','56');
+}
+lastLang=lang();build();update();
+setTimeout(fit,80);setTimeout(fit,400);
+})();
+</script>
+</body>
+</html>

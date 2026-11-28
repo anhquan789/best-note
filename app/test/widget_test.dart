@@ -1,0 +1,40 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:best_note/main.dart';
+
+void main() {
+  testWidgets('luồng onboarding: Chào → Đăng nhập → Giới thiệu → Chọn → Ghi chú', (tester) async {
+    // Font mặc định của flutter_test (Ahem) rộng hơn font thật nên bỏ qua lỗi tràn chữ trong test;
+    // bố cục thật được kiểm trên simulator.
+    final prev = FlutterError.onError;
+    FlutterError.onError = (d) {
+      if (!d.exceptionAsString().contains('overflowed')) prev?.call(d);
+    };
+    addTearDown(() => FlutterError.onError = prev);
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(const ProviderScope(child: BestNoteApp()));
+    await tester.pumpAndSettle();
+    expect(find.text('Chào mừng đến Team Calendar Notes'), findsOneWidget);
+
+    await tester.tap(find.text('Bắt đầu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Đăng nhập bằng Google'), findsOneWidget);
+
+    await tester.tap(find.text('Đăng nhập bằng Google'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cả team cùng viết một ghi chú'), findsOneWidget);
+
+    await tester.tap(find.text('Bỏ qua'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bắt đầu thế nào?'), findsOneWidget);
+
+    await tester.tap(find.text('Để sau — vào app trước'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lịch'), findsOneWidget);
+    expect(find.text('Cài đặt'), findsOneWidget);
+  });
+}

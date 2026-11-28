@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phát lại bảng họp</title>
+<meta name="scr-id" content="SCR-LIVE-REPLAY">
+<meta name="scr-title" content="Phát lại bảng họp">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-03,LS-07,US-0507,US-0402,US-0803">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_bd.css">
+</head>
+<body data-shell="none" class="bd">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-LIVE-BOARD" data-al-vi="Quay lại bảng" data-al-en="Back to the board" data-al-ja="ボードに戻る" aria-label="Quay lại bảng"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Phát lại bảng" data-en="Board replay" data-ja="ボードの再生">Phát lại bảng</h1>
+    <button class="icon-btn" data-menu="mRp" data-al-vi="Thêm tùy chọn" data-al-en="More options" data-al-ja="その他のオプション" aria-label="Thêm tùy chọn"><i data-icon="more_v"></i></button>
+  </header>
+
+  <div class="rp-empty hide" id="rpEmpty">
+    <div class="empty">
+      <div class="art"><i data-icon="history" data-c="lg"></i></div>
+      <h3 id="rpEmptyT" data-vi="Chưa có gì để phát lại" data-en="Nothing to replay yet" data-ja="再生できるものがまだありません">Chưa có gì để phát lại</h3>
+      <p id="rpEmptyP" data-vi="Phát lại cần nét vẽ hoặc ghi chú dán đã có trên bảng. Hãy vẽ trên bảng, hoặc nạp bản mẫu để thử." data-en="Replay needs ink or sticky notes already on the board. Draw something, or load a sample to try it." data-ja="再生にはボード上の線や付箋が必要です。ボードに描くか、サンプルを読み込んで試してください。">Phát lại cần nét vẽ hoặc ghi chú dán đã có trên bảng. Hãy vẽ trên bảng, hoặc nạp bản mẫu để thử.</p>
+      <div class="btns">
+        <button class="btn primary" id="rpLoad" data-vi="Nạp bản mẫu" data-en="Load sample" data-ja="サンプルを読み込む">Nạp bản mẫu</button>
+        <button class="btn tonal" data-go="SCR-LIVE-BOARD" data-t="pop" data-vi="Mở bảng" data-en="Open the board" data-ja="ボードを開く">Mở bảng</button>
+      </div>
+      <p class="hint" data-vi="Bản mẫu chỉ để thử: 3 người vẽ, 2 khung, 2 quyết định." data-en="The sample is for testing only: 3 people drawing, 2 frames, 2 decisions." data-ja="サンプルはテスト専用です：3人の描画、2フレーム、決定事項2件。">Bản mẫu chỉ để thử: 3 người vẽ, 2 khung, 2 quyết định.</p>
+    </div>
+  </div>
+
+  <div class="rp-body" id="rpBody">
+    <div class="rp-main">
+      <div class="rp-board hide" id="rpBoard">
+        <canvas id="rpCv" data-al-vi="Bảng đang được phát lại" data-al-en="Board being replayed" data-al-ja="再生中のボード" aria-label="Bảng đang được phát lại" role="img"></canvas>
+        <div class="rp-who idle" id="rpWho" aria-live="polite"></div>
+        <div class="rp-frame" id="rpFrame"></div>
+        <div class="rp-bubble hide" id="rpBub" role="status"></div>
+      </div>
+      <div class="rp-status" id="rpStatus"></div>
+      <div id="rpMainCtl" class="hide">
+        <div class="rp-time">
+          <button class="rp-play" id="rpPlay" data-al-vi="Phát" data-al-en="Play" data-al-ja="再生" aria-label="Phát"><i data-icon="play"></i></button>
+          <div class="rp-clock" id="rpClock"></div>
+          <div class="segmented rp-speed" id="rpSpeed" role="group" data-al-vi="Tốc độ phát" data-al-en="Playback speed" data-al-ja="再生速度" aria-label="Tốc độ phát">
+            <button data-sp="1">×1</button><button class="on" data-sp="4">×4</button><button data-sp="16">×16</button>
+          </div>
+        </div>
+        <div class="rp-track" id="rpTrack" role="slider" tabindex="0" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0" data-al-vi="Dòng thời gian phát lại" data-al-en="Replay timeline" data-al-ja="再生タイムライン" aria-label="Dòng thời gian phát lại">
+          <div class="rp-act" id="rpAct"></div>
+          <div class="rp-line"></div><div class="rp-fill" id="rpFill"></div>
+          <div id="rpMarks"></div>
+          <div class="rp-thumb" id="rpThumb"></div>
+          <span class="rp-lab l" id="rpLabL">00:00</span><span class="rp-lab r" id="rpLabR">00:00</span>
+        </div>
+        <p class="hint tc" data-vi="Kéo thanh để xem bảng tại từng thời điểm. Hình thoi là nơi có quyết định trong biên bản." data-en="Drag the bar to see the board at any moment. Diamonds mark decisions in the minutes." data-ja="バーをドラッグすると各時点のボードが見られます。ひし形は議事録の決定事項です。">Kéo thanh để xem bảng tại từng thời điểm. Hình thoi là nơi có quyết định trong biên bản.</p>
+      </div>
+    </div>
+    <div class="rp-side">
+      <div class="rp-sec"><h3 data-vi="Người vẽ" data-en="Who drew" data-ja="描いた人">Người vẽ</h3><div class="rp-chips" id="rpUsers"></div></div>
+      <div class="rp-sec"><h3 data-vi="Khung" data-en="Frame" data-ja="フレーム">Khung</h3><div class="rp-chips" id="rpFrames"></div></div>
+      <div class="rp-sec"><div class="rp-tg"><div class="txt"><span data-vi="Bỏ qua lúc im lặng" data-en="Skip quiet moments" data-ja="無音の時間をスキップ">Bỏ qua lúc im lặng</span><small data-vi="Rút gọn khoảng nghỉ dài giữa các nét" data-en="Shortens long pauses between strokes" data-ja="線と線の間の長い空白を短縮します">Rút gọn khoảng nghỉ dài giữa các nét</small></div><span class="switch-hit"><span class="switch on" id="swSkip" role="switch" aria-checked="true" data-al-vi="Bỏ qua lúc im lặng" data-al-en="Skip quiet moments" data-al-ja="無音の時間をスキップ" aria-label="Bỏ qua lúc im lặng"></span></span></div></div>
+      <div class="rp-sec"><h3 data-vi="Quyết định trong biên bản" data-en="Decisions in the minutes" data-ja="議事録の決定事項">Quyết định trong biên bản</h3><div id="rpDecs"></div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="menu" id="mRp" role="menu">
+  <button class="mi" data-go="SCR-LIVE-BOARD" data-t="pop"><i data-icon="edit"></i><span data-vi="Về bảng" data-en="Back to the board" data-ja="ボードへ戻る">Về bảng</span></button>
+  <button class="mi" data-go="SCR-LIVE-END"><i data-icon="flag"></i><span data-vi="Kết thúc và tóm tắt" data-en="End and summary" data-ja="終了と要約">Kết thúc và tóm tắt</span></button>
+  <div class="sep"></div>
+  <div class="hd" data-vi="Chỉ để thử" data-en="For testing only" data-ja="テスト専用">Chỉ để thử</div>
+  <button class="mi lab" id="miLoad"><i data-icon="sparkle"></i><span class="tx"><span data-vi="Nạp bản mẫu" data-en="Load sample" data-ja="サンプルを読み込む">Nạp bản mẫu</span><span class="sm" data-vi="Chỉ để thử: thêm các nét và quyết định mẫu" data-en="For testing only: adds sample ink and decisions" data-ja="テスト専用：サンプルの線と決定事項を追加">Chỉ để thử: thêm các nét và quyết định mẫu</span></span></button>
+  <button class="mi lab" id="miReset"><i data-icon="refresh"></i><span class="tx"><span data-vi="Đặt lại bảng mẫu" data-en="Reset sample board" data-ja="サンプルボードをリセット">Đặt lại bảng mẫu</span><span class="sm" data-vi="Chỉ để thử: xóa dữ liệu họp mẫu" data-en="For testing only: clears the sample meeting" data-ja="テスト専用：サンプル会議を消去">Chỉ để thử: xóa dữ liệu họp mẫu</span></span></button>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_bd.js"></script>
+<script src="_bd.replay.js"></script>
+</body>
+</html>

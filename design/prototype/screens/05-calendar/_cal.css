@@ -1,0 +1,138 @@
+/* _cal.css — CSS dùng chung của khu 05-calendar (tiền tố cal-). Chỉ dùng biến trong tokens.css. */
+.cal-left{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+.cal-stage{flex:1;min-height:0;display:flex;position:relative}
+.cal-narrow{max-width:760px;margin:0 auto;width:100%}
+.cal-tag{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:700;color:var(--ink-3);padding:0 var(--s2);min-height:32px}
+
+/* ---- đầu trang: tiêu đề + điều hướng ---- */
+.cal-head{display:flex;align-items:center;gap:var(--s1);padding:0 var(--s2) var(--s2) var(--s4);flex-wrap:wrap;flex:none}
+.cal-title{flex:1 1 150px;min-width:0;font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.15;overflow:hidden;min-height:44px;display:flex;align-items:center}
+.cal-title span{display:block;animation:cal-tt var(--dur-3) var(--ease) both}
+.cal-title span.from-l{animation-name:cal-tt-l}
+@keyframes cal-tt{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes cal-tt-l{from{transform:translateX(-30%);opacity:0}to{transform:none;opacity:1}}
+.cal-nav{display:flex;align-items:center;gap:var(--s1)}
+.cal-today{min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--accent);color:#1B2024;font-weight:750;font-size:var(--t-sm);transition:transform var(--dur-1),opacity var(--dur-2),box-shadow var(--dur-2)}
+.cal-today:active{transform:scale(.94)}
+.cal-today.calm{background:var(--surface-2);color:var(--ink-3)}
+
+/* ---- thanh chuyển Ngày/Tuần/Tháng/Danh sách ---- */
+.cal-seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--s4) var(--s2);padding:3px;background:var(--surface-2);border-radius:var(--r-pill);isolation:isolate;flex:none}
+.cal-seg button{position:relative;z-index:1;min-height:44px;padding:0 2px;font-weight:650;font-size:var(--t-sm);color:var(--ink-2);border-radius:var(--r-pill);line-height:1.15;overflow-wrap:anywhere;transition:color var(--dur-2)}
+.cal-seg button.on{color:var(--ink)}
+.cal-seg .ind{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow-1);transition:transform var(--dur-3) var(--ease-spring)}
+
+/* ---- lưới tháng (mở rộng lớp .month-grid của lõi) ---- */
+.cal-pager{touch-action:pan-y;overflow-x:hidden}
+.cal-track{display:flex;width:300%;transform:translateX(-33.3333%);will-change:transform}
+.cal-track.anim{transition:transform 300ms var(--ease)}
+.cal-pg{width:33.3333%;flex:none;min-width:0}
+.cal-pg .month-grid{grid-auto-rows:minmax(52px,auto);row-gap:2px}
+.cal-pg .month-grid .day{min-height:52px;padding:4px 0 6px;background:color-mix(in srgb,var(--primary) calc(var(--heat,0)*1%),transparent);transition:background var(--dur-2)}
+.cal-pg .month-grid .day:active{background:var(--surface-2)}
+.cal-pg .month-grid .day .dots{height:auto;min-height:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%}
+.cal-pg .month-grid .day .dots em{font-style:normal;font-size:var(--t-xs);font-weight:700;color:var(--ink-3);line-height:1}
+.cal-pg .month-grid .day .minis{display:none;width:100%;padding:0 3px;flex-direction:column;gap:2px}
+.cal-mini{display:block;font-size:var(--t-xs);line-height:1.25;padding:1px 5px;border-radius:5px;background:color-mix(in srgb,var(--ec) 22%,var(--surface));box-shadow:inset 3px 0 0 var(--ec);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-weight:600}
+.cal-mini.more{background:transparent;box-shadow:none;color:var(--ink-3);font-weight:700}
+body.has-rail .cal-pg .month-grid{grid-auto-rows:minmax(92px,auto)}
+body.has-rail .cal-pg .month-grid .day{min-height:92px}
+body.has-rail .cal-pg .month-grid .day .minis{display:flex}
+body.has-rail .cal-pg .month-grid .day .dots{display:none}
+.cal-pg .month-grid .day.nd .dots,.cal-pg .month-grid .day.nd .minis{display:none}
+.cal-pg .month-grid .day .ad-dot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:2px;background:var(--ec)}
+.cal-pg .month-grid .day .n small{display:none}
+.cal-note{margin:var(--s2) var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);display:flex;gap:var(--s2);align-items:center}
+
+/* ---- ngăn dưới "xem trước ngày" ---- */
+.cal-drawer{position:absolute;left:0;right:0;bottom:0;height:var(--dh,176px);background:var(--surface);border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -6px 24px rgba(20,24,28,.14);display:flex;flex-direction:column;z-index:30;transition:height 280ms var(--ease)}
+.cal-drawer.dragging{transition:none}
+.cal-grab{flex:none;min-height:44px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;width:100%}
+.cal-grab i{width:40px;height:5px;border-radius:3px;background:var(--surface-3);transition:width var(--dur-2)}
+.cal-drawer.full .cal-grab i{width:64px}
+.cal-dr-h{display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4) var(--s2);flex:none;flex-wrap:wrap}
+.cal-dr-h h3{flex:1 1 140px;font-size:var(--t-h);font-weight:700;min-width:0}
+.cal-dr-body{flex:1;min-height:0;overflow-y:auto;padding-bottom:calc(var(--safe-bottom) + var(--s4))}
+.cal-dr-body .cal-row{animation:cal-in var(--dur-3) var(--ease) both}
+@keyframes cal-in{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+body.two-col .cal-drawer{position:static;height:auto;width:min(420px,38%);flex:none;border-radius:0;box-shadow:none;border-left:1px solid var(--line);transition:none}
+body.two-col .cal-grab{display:none}
+body.two-col .cal-dr-h{padding-top:var(--s4)}
+
+/* ---- dòng sự kiện ---- */
+.cal-row{display:flex;align-items:stretch;gap:var(--s3);min-height:60px;padding:var(--s2) var(--s4);position:relative;width:100%;text-align:left;cursor:pointer;background:transparent}
+.cal-row:active{background:var(--surface-2)}
+.cal-row+.cal-row{box-shadow:inset 0 1px 0 var(--line)}
+.cal-rt{display:flex;flex-direction:column;justify-content:center;width:56px;flex:none;font-size:var(--t-sm);line-height:1.3;font-variant-numeric:tabular-nums}
+.cal-rt b{font-weight:700}.cal-rt small{color:var(--ink-3);font-size:var(--t-xs)}
+.cal-ad-tag{display:flex;align-items:center;width:56px;flex:none;font-size:var(--t-xs);font-weight:700;color:var(--ink-3);line-height:1.2}
+.cal-bar{width:4px;border-radius:2px;background:var(--ec);flex:none;margin:2px 0}
+.cal-row .txt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.cal-row .t1{font-weight:650}.cal-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.cal-row .trail{display:flex;align-items:center;gap:2px;flex:none;color:var(--ink-3)}
+.cal-noteb{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--primary)}
+.cal-noteb:active{background:var(--primary-soft)}
+.cal-pend{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:700;color:var(--warn);background:var(--warn-soft);padding:1px 8px;border-radius:var(--r-pill);flex:none}
+.cal-pend i{width:7px;height:7px;border-radius:50%;background:var(--warn);animation:blink 1.4s infinite}
+.cal-row.pend .cal-bar{background:repeating-linear-gradient(180deg,var(--ec) 0 5px,transparent 5px 8px)}
+.cal-row.fresh{animation:cal-fresh 1.6s var(--ease) 1}
+@keyframes cal-fresh{0%,60%{background:var(--accent-soft)}100%{background:transparent}}
+
+/* ---- lưới giờ (tuần / ngày) ---- */
+.cal-tl{--hh:56px;--gw:44px;position:relative}
+.cal-sticky{position:sticky;top:0;z-index:8;background:var(--bg)}
+.cal-tl-head,.cal-ad-row{display:grid;grid-template-columns:var(--gw) repeat(var(--nc),minmax(0,1fr))}
+.cal-tl-head{border-bottom:1px solid var(--line)}
+.cal-dh{display:flex;flex-direction:column;align-items:center;min-height:56px;padding:4px 0;gap:2px;font-size:var(--t-xs);color:var(--ink-3);font-weight:650;border-radius:var(--r-md);min-width:0}
+.cal-dh b{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--t-sm);color:var(--ink);transition:all var(--dur-2) var(--ease-spring)}
+.cal-dh.today b{background:var(--accent);color:#1B2024}
+.cal-dh.sel:not(.today) b{background:var(--primary);color:var(--primary-ink)}
+.cal-ad-row{border-bottom:1px solid var(--line);padding:2px 0}
+.cal-gl{font-size:var(--t-xs);color:var(--ink-3);text-align:right;padding:6px 6px 0 0;line-height:1.2;overflow-wrap:anywhere}
+.cal-adc{min-width:0;padding:0 1px}
+.cal-ad{display:block;margin:2px 0;padding:3px 6px;min-height:26px;border-radius:6px;font-size:var(--t-xs);font-weight:650;line-height:1.25;color:var(--ink);background:color-mix(in srgb,var(--ec) 24%,var(--surface));box-shadow:inset 3px 0 0 var(--ec);overflow:hidden;cursor:pointer;word-break:break-word}
+.cal-tl-body{position:relative;display:grid;grid-template-columns:var(--gw) repeat(var(--nc),minmax(0,1fr))}
+.cal-gut{position:relative}
+.cal-gut span{position:absolute;right:6px;transform:translateY(-50%);font-size:var(--t-xs);color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal-col{position:relative;border-left:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% var(--hh);touch-action:pan-y}
+.cal-col.today{background-color:color-mix(in srgb,var(--accent) 8%,transparent)}
+.cal-ev{position:absolute;overflow:hidden;border-radius:8px;padding:3px 6px;font-size:var(--t-xs);line-height:1.25;color:var(--ink);background:color-mix(in srgb,var(--ec) 22%,var(--surface));box-shadow:inset 3px 0 0 var(--ec),0 0 0 1px color-mix(in srgb,var(--ec) 28%,transparent);cursor:pointer;touch-action:pan-y;text-align:left;min-width:0;transition:opacity var(--dur-2),transform var(--dur-2),box-shadow var(--dur-2)}
+.cal-ev b{display:block;font-weight:700;word-break:break-word}
+.cal-ev .m{display:block;opacity:.8}
+.cal-ev .lc{display:flex;align-items:center;gap:3px;opacity:.8}
+.cal-ev .nt{position:absolute;right:4px;top:4px;color:var(--primary);display:flex}
+.cal-ev.sm b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cal-ev.lift{opacity:.35}
+.cal-ev.pend{border:1.5px dashed var(--ec);background-image:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--ec) 16%,transparent) 6px 12px)}
+.cal-ev.fresh{animation:cal-pop 900ms var(--ease-spring) 2}
+@keyframes cal-pop{50%{transform:scale(1.04);box-shadow:0 0 0 3px var(--accent)}}
+.cal-pdot{position:absolute;right:3px;bottom:3px;width:8px;height:8px;border-radius:50%;background:var(--warn);animation:blink 1.4s infinite}
+.cal-ghost{position:absolute;left:2px;right:2px;border-radius:8px;background:color-mix(in srgb,var(--primary) 24%,transparent);border:2px solid var(--primary);z-index:7;pointer-events:none;animation:cal-gh var(--dur-2) var(--ease-spring)}
+@keyframes cal-gh{from{transform:scale(.96);opacity:.4}}
+.cal-ghost span{position:absolute;left:0;top:-30px;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:9px;font-size:var(--t-xs);font-weight:750;white-space:nowrap;box-shadow:var(--shadow-2)}
+.cal-ghost.low span{top:auto;bottom:-30px}
+.cal-ghost.right span{left:auto;right:0}
+.cal-now{position:absolute;left:calc(var(--gw) - 5px);right:0;height:2px;background:var(--danger);z-index:5;pointer-events:none}
+.cal-now::before{content:"";position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--danger)}
+.cal-tip{position:absolute;left:var(--s4);right:calc(var(--s4) + 68px);bottom:calc(var(--s4));z-index:31;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px;font-size:var(--t-xs);font-weight:650;box-shadow:var(--shadow-2);display:flex;gap:var(--s2);align-items:center;transition:opacity var(--dur-3),transform var(--dur-3) var(--ease)}
+.cal-tip.gone{opacity:0;transform:translateY(10px);pointer-events:none}
+.slide-l{animation:cal-sl var(--dur-3) var(--ease) both}.slide-r{animation:cal-sr var(--dur-3) var(--ease) both}
+@keyframes cal-sl{from{transform:translateX(24%);opacity:0}to{transform:none;opacity:1}}
+@keyframes cal-sr{from{transform:translateX(-24%);opacity:0}to{transform:none;opacity:1}}
+
+/* ---- khung dùng cho màn hình dạng sheet ---- */
+.cal-bg{pointer-events:none;filter:saturate(.7)}
+.cal-opt{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s2);border-radius:var(--r-md);width:100%;text-align:left;cursor:pointer;transition:background var(--dur-1)}
+.cal-opt:active{background:var(--surface-2)}
+.cal-opt.on{background:var(--primary-soft)}
+.cal-opt .txt{flex:1;min-width:0}.cal-opt .t1{font-weight:650}.cal-opt .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.cal-sentence{background:var(--accent-soft);border-radius:var(--r-lg);padding:var(--s3) var(--s4);font-weight:700;display:flex;align-items:center;gap:var(--s3);min-height:56px}
+.cal-sentence span.s{animation:cal-in var(--dur-3) var(--ease) both}
+.cal-lock{display:flex;gap:var(--s3);align-items:center;background:var(--surface-2);border-radius:var(--r-md);padding:var(--s3) var(--s4);color:var(--ink-2);font-size:var(--t-sm)}
+
+.cal-ev .nt.big{right:0;top:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.cal-ev .nt.big:active{background:var(--primary-soft)}
+.cal-ev.hasnote{padding-right:44px}
+.cal-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 var(--s2) var(--s2);flex:none}
+.cal-side{display:none}
+body.two-col .cal-side{display:flex;flex-direction:column;gap:var(--s4);width:min(340px,34%);flex:none;border-left:1px solid var(--line);overflow-y:auto;padding:var(--s4)}

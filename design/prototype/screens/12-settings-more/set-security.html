@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bảo mật</title>
+<meta name="scr-id" content="SCR-SET-SECURITY">
+<meta name="scr-title" content="Bảo mật">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-09,CS-01">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,offline">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ac.css">
+<style>
+/* ===== SET-SECURITY (tiền tố sc-) ===== */
+.sc-hero{margin:var(--s4) var(--s4) 0;border-radius:var(--r-xl);padding:var(--s5);display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap;background:var(--warn-soft);color:var(--ink);transition:background var(--dur-3)}
+.sc-hero.on{background:var(--success-soft)}
+.sc-lock{width:72px;height:72px;border-radius:24px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--warn);box-shadow:var(--shadow-1);transition:color var(--dur-3)}
+.sc-hero.on .sc-lock{color:var(--success)}
+.sc-lock svg{width:40px;height:40px}
+.sc-lock.pop{animation:ac-pop var(--dur-3) var(--ease-spring)}
+.sc-hero .txt{flex:1 1 200px;min-width:0}
+.sc-hero h2{font-size:var(--t-title);font-weight:780;line-height:1.2}
+.sc-hero p{color:var(--ink-2);font-size:var(--t-sm);margin-top:4px;line-height:1.45}
+.sc-hero .chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+.sc-hero .btn{margin-top:var(--s3)}
+
+/* mô phỏng app switcher */
+.sc-sim{padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.sc-pair{display:flex;gap:var(--s3);justify-content:center;flex-wrap:wrap;margin-top:var(--s3)}
+.sc-col{flex:1 1 120px;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center}
+.sc-cap{font-size:var(--t-xs);font-weight:700;color:var(--ink-3);display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
+.sc-cap2{font-size:var(--t-xs);color:var(--ink-3);line-height:1.35}
+.sc-ph{position:relative;width:100%;aspect-ratio:9/16;max-height:250px;border-radius:22px;background:linear-gradient(170deg,var(--surface-3),var(--surface-2));box-shadow:inset 0 0 0 3px var(--ink-3),var(--shadow-1);overflow:hidden;padding:14px 8px 8px;transition:box-shadow var(--dur-3),transform var(--dur-3) var(--ease)}
+.sc-ph.cur{box-shadow:inset 0 0 0 3px var(--primary),0 0 0 4px var(--primary-soft);transform:translateY(-2px)}
+.sc-ph::before{content:"";position:absolute;left:50%;top:5px;width:30%;height:5px;border-radius:3px;background:var(--ink-3);transform:translateX(-50%);opacity:.6}
+.sc-cards{position:absolute;inset:22px 0 6px;display:flex;align-items:center;gap:6px;padding:0 8%;perspective:600px}
+.sc-ocard{flex:none;width:34%;height:78%;border-radius:8px;background:var(--surface);opacity:.55;box-shadow:var(--shadow-1);transform:scale(.92)}
+.sc-ocard i{display:block;height:5px;margin:8px 6px 0;border-radius:3px;background:var(--surface-3)}
+.sc-mcard{position:relative;flex:none;width:62%;height:96%;border-radius:10px;background:var(--surface);box-shadow:var(--shadow-2);overflow:hidden;margin-left:-4%}
+.sc-mh{display:flex;align-items:center;gap:4px;padding:5px 6px;font-size:7.5px;font-weight:700;background:var(--primary-soft);color:var(--primary);white-space:nowrap}
+.sc-mh b{width:10px;height:10px;border-radius:3px;background:var(--primary);flex:none}
+.sc-mb{padding:6px;font-size:7.5px;line-height:1.4;color:var(--ink);overflow:hidden}
+.sc-mb strong{display:block;font-size:8.5px;margin-bottom:3px}
+.sc-mb s{text-decoration:none;display:block;margin-top:3px}
+.sc-mb .amt{margin-top:5px;padding:3px 4px;border-radius:4px;background:var(--accent-soft);font-weight:700}
+.sc-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);color:var(--primary);opacity:0;transition:opacity var(--dur-3)}
+.sc-cover svg{width:22px;height:22px}
+.sc-cover span{font-size:7.5px;font-weight:800;letter-spacing:.02em}
+.sc-ph[data-mode="on"] .sc-mb{filter:blur(3.5px)}
+.sc-ph[data-mode="on"] .sc-cover{opacity:1}
+.sc-ph.run .sc-mcard{animation:sc-in .9s var(--ease) both}
+.sc-ph.run .sc-ocard{animation:sc-side .9s var(--ease) both}
+@keyframes sc-in{0%{transform:scale(1.9) translateX(-30%);border-radius:0;opacity:.2}60%{opacity:1}100%{transform:none}}
+@keyframes sc-side{0%{opacity:0;transform:translateX(-20px) scale(.8)}100%{opacity:.55;transform:scale(.92)}}
+.sc-run{display:flex;justify-content:center;margin-top:var(--s3)}
+.sc-always{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4)}
+.sc-foot{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) var(--s4) 0}
+.sc-links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);padding:0 var(--s2)}
+.sc-links button{min-height:44px;color:var(--primary);font-weight:650;font-size:var(--t-sm);display:inline-flex;align-items:center;gap:6px}
+.sc-plat{display:none}
+body[data-plat="android"] .sc-plat.and{display:flex}
+body[data-plat="ios"] .sc-plat.ios{display:flex}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SET-ACCOUNT" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Bảo mật" data-en="Security" data-ja="セキュリティ">Bảo mật</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — các mục này nằm trên máy nên vẫn đổi được" data-en="Offline — these settings live on this device, so you can still change them" data-ja="オフライン — これらの設定は端末内にあるため、変更できます">Ngoại tuyến — các mục này nằm trên máy nên vẫn đổi được</span></div>
+  <div class="content" id="scroller"><div class="ac-wrap">
+
+    <!-- trạng thái bảo vệ -->
+    <div class="sc-hero" id="hero"><span class="sc-lock" id="heroIc"></span>
+      <div class="txt"><h2 id="heroT"></h2><p id="heroP"></p><div class="chips" id="heroChips"></div><button class="btn primary" id="heroBtn"></button></div></div>
+
+    <div class="ac-h" data-vi="Khóa ứng dụng" data-en="App lock" data-ja="アプリロック">Khóa ứng dụng</div>
+    <div class="ac-sec"><div class="list">
+      <div class="list-item ac-row ac-swrow" id="rowLock"><span class="lead primary"><i data-icon="lock"></i></span>
+        <span class="txt"><span class="t1"><span data-vi="Khóa ứng dụng" data-en="App lock" data-ja="アプリロック">Khóa ứng dụng</span><i class="ac-dot hide" data-dot="priv.applock"></i></span>
+          <span class="t2" id="lockDesc"></span>
+          <span class="ac-meta"><span data-badge="priv.applock"></span><button class="ac-reset hide" data-reset="priv.applock"><i data-icon="undo" data-c="sm"></i><span data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</span></button></span></span>
+        <span class="trail"><span class="switch-hit"><span class="switch" role="switch" tabindex="0" data-pref="priv.applock" aria-checked="false" data-al-vi="Khóa ứng dụng, chỉ trên máy này" data-al-en="App lock, this device only" data-al-ja="アプリロック、この端末のみ" aria-label="Khóa ứng dụng"></span></span></span></div>
+      <button class="list-item ac-row" data-go="SCR-SET-APPLOCK"><span class="lead"><i data-icon="key"></i></span>
+        <span class="txt"><span class="t1" data-vi="Thiết lập hoặc đổi mã" data-en="Set up or change the code" data-ja="コードの設定・変更">Thiết lập hoặc đổi mã</span><span class="t2" data-vi="Mã 6 số, mở nhanh bằng Face ID hoặc vân tay" data-en="6-digit code, quick unlock with Face ID or fingerprint" data-ja="6桁のコード。Face IDまたは指紋ですばやく解除">Mã 6 số, mở nhanh bằng Face ID hoặc vân tay</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      <div class="list-item ac-row" id="rowDelay"><span class="lead primary"><i data-icon="clock"></i></span>
+        <span class="txt"><span class="t1"><span data-vi="Khóa sau bao lâu" data-en="Lock after" data-ja="ロックまでの時間">Khóa sau bao lâu</span><i class="ac-dot hide" data-dot="priv.lockDelay"></i></span>
+          <span class="t2" data-vi="Tính từ lúc bạn rời app. “Ngay lập tức” an toàn nhất, nhưng phải nhập mã nhiều hơn." data-en="Counted from when you leave the app. “Immediately” is safest but means more code entries." data-ja="アプリを離れた時点から計測。「すぐ」が最も安全ですが、コード入力が増えます。">Tính từ lúc bạn rời app. “Ngay lập tức” an toàn nhất, nhưng phải nhập mã nhiều hơn.</span>
+          <div class="segmented ac-scroll ac-seg" data-pref-enum="priv.lockDelay" role="group" data-al-vi="Khóa sau bao lâu" data-al-en="Lock after" data-al-ja="ロックまでの時間" aria-label="Khóa sau bao lâu">
+            <button data-v="0" data-vi="Ngay" data-en="Now" data-ja="すぐ">Ngay</button><button data-v="30" data-vi="30 giây" data-en="30 sec" data-ja="30秒">30 giây</button><button data-v="60" data-vi="1 phút" data-en="1 min" data-ja="1分">1 phút</button><button data-v="300" data-vi="5 phút" data-en="5 min" data-ja="5分">5 phút</button></div>
+          <span class="ac-meta"><span data-badge="priv.lockDelay"></span><button class="ac-reset hide" data-reset="priv.lockDelay"><i data-icon="undo" data-c="sm"></i><span data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</span></button></span></span></div>
+    </div>
+    <div class="ac-note warn" style="margin-top:var(--s3)"><i data-icon="info" data-c="sm"></i><span data-vi="Khóa chỉ che app trên máy này. Nó không mã hóa dữ liệu và không thay khóa màn hình của điện thoại." data-en="The lock only covers the app on this device. It doesn’t encrypt your data or replace your phone’s screen lock." data-ja="ロックはこの端末のアプリを隠すだけです。データの暗号化や端末の画面ロックの代わりにはなりません。">Khóa chỉ che app trên máy này. Nó không mã hóa dữ liệu và không thay khóa màn hình của điện thoại.</span></div></div>
+
+    <div class="ac-h" data-vi="Khi bạn chuyển sang app khác" data-en="When you switch to another app" data-ja="他のアプリに切り替えたとき">Khi bạn chuyển sang app khác</div>
+    <div class="ac-sec"><div class="list">
+      <div class="list-item ac-row ac-swrow"><span class="lead primary"><i data-icon="eye_off"></i></span>
+        <span class="txt"><span class="t1"><span data-vi="Ẩn nội dung khi chuyển app" data-en="Hide content in app switcher" data-ja="アプリ切替で内容を隠す">Ẩn nội dung khi chuyển app</span><i class="ac-dot hide" data-dot="priv.hideSwitcher"></i></span>
+          <span class="t2" data-vi="Ảnh thu nhỏ của app trong màn hình chuyển app sẽ bị làm mờ, người liếc qua không đọc được ghi chú." data-en="The app’s thumbnail in the app switcher is blurred, so a glance over your shoulder reveals nothing." data-ja="アプリ切替画面でのサムネイルをぼかし、のぞき見されても内容が読めないようにします。">Ảnh thu nhỏ của app trong màn hình chuyển app sẽ bị làm mờ, người liếc qua không đọc được ghi chú.</span>
+          <span class="ac-meta"><span data-badge="priv.hideSwitcher"></span><button class="ac-reset hide" data-reset="priv.hideSwitcher"><i data-icon="undo" data-c="sm"></i><span data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</span></button></span></span>
+        <span class="trail"><span class="switch-hit"><span class="switch" role="switch" tabindex="0" data-pref="priv.hideSwitcher" aria-checked="false" data-al-vi="Ẩn nội dung khi chuyển app, chỉ trên máy này" data-al-en="Hide content in app switcher, this device only" data-al-ja="アプリ切替で内容を隠す、この端末のみ" aria-label="Ẩn nội dung khi chuyển app"></span></span></span></div>
+    </div>
+    <div class="sc-sim" style="margin-top:var(--s3)">
+      <div class="row"><b class="grow" data-vi="Xem thử màn hình chuyển app" data-en="Preview the app switcher" data-ja="アプリ切替画面を試す">Xem thử màn hình chuyển app</b><button class="btn sm tonal" id="simRun"><i data-icon="refresh" data-c="sm"></i><span data-vi="Chạy thử" data-en="Replay" data-ja="再生">Chạy thử</span></button></div>
+      <div class="sc-pair">
+        <div class="sc-col"><div aria-hidden="true" class="sc-ph" data-mode="off" id="phOff"><div class="sc-cards"><div class="sc-ocard"><i></i><i></i><i></i></div><div class="sc-mcard"><div class="sc-mh"><b></b>Team Calendar Notes</div><div class="sc-mb"><strong>Ngân sách 2027</strong><s>Lương thưởng: chốt cuối tháng</s><s>Gửi báo giá cho Kuma</s><div class="amt">480.000.000 ₫</div></div><div class="sc-cover"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Team Calendar Notes</span></div></div></div></div>
+          <div class="sc-cap"><span data-vi="Tắt" data-en="Off" data-ja="オフ">Tắt</span><span class="badge primary hide" id="curOff"><span data-vi="Đang dùng" data-en="Current" data-ja="現在">Đang dùng</span></span></div><div class="sc-cap2" data-vi="Ai liếc qua đều đọc được" data-en="Anyone glancing can read it" data-ja="のぞき見で読めてしまう">Ai liếc qua đều đọc được</div></div>
+        <div class="sc-col"><div aria-hidden="true" class="sc-ph" data-mode="on" id="phOn"><div class="sc-cards"><div class="sc-ocard"><i></i><i></i><i></i></div><div class="sc-mcard"><div class="sc-mh"><b></b>Team Calendar Notes</div><div class="sc-mb"><strong>Ngân sách 2027</strong><s>Lương thưởng: chốt cuối tháng</s><s>Gửi báo giá cho Kuma</s><div class="amt">480.000.000 ₫</div></div><div class="sc-cover"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Team Calendar Notes</span></div></div></div></div>
+          <div class="sc-cap"><span data-vi="Bật" data-en="On" data-ja="オン">Bật</span><span class="badge primary hide" id="curOn"><span data-vi="Đang dùng" data-en="Current" data-ja="現在">Đang dùng</span></span></div><div class="sc-cap2" data-vi="Chỉ thấy logo, đã làm mờ" data-en="Only the logo, blurred" data-ja="ロゴだけが見える（ぼかし）">Chỉ thấy logo, đã làm mờ</div></div>
+      </div>
+      <div class="ac-note info sc-plat and" style="margin-top:var(--s3)"><i data-icon="info" data-c="sm"></i><span data-vi="Trên Android, mục này còn chặn chụp màn hình trong app (dự kiến, kỹ thuật xác nhận sau)." data-en="On Android this also blocks screenshots inside the app (planned, engineering to confirm)." data-ja="Androidではアプリ内のスクリーンショットも防止します（予定、技術側で確認）。">Trên Android, mục này còn chặn chụp màn hình trong app (dự kiến, kỹ thuật xác nhận sau).</span></div>
+      <div class="ac-note info sc-plat ios" style="margin-top:var(--s3)"><i data-icon="info" data-c="sm"></i><span data-vi="Trên iPhone và iPad, mục này làm mờ ảnh thu nhỏ trong màn hình chuyển app. Ảnh chụp màn hình thông thường vẫn chụp được." data-en="On iPhone and iPad this blurs the thumbnail in the app switcher. Normal screenshots still work." data-ja="iPhoneとiPadでは、アプリ切替画面のサムネイルをぼかします。通常のスクリーンショットは撮影できます。">Trên iPhone và iPad, mục này làm mờ ảnh thu nhỏ trong màn hình chuyển app. Ảnh chụp màn hình thông thường vẫn chụp được.</span></div>
+    </div></div>
+
+    <div class="ac-h" data-vi="Đăng nhập trên máy mới" data-en="Signing in on a new device" data-ja="新しい端末でのログイン">Đăng nhập trên máy mới</div>
+    <div class="ac-sec"><div class="list">
+      <button class="list-item ac-row" data-go="SCR-SET-DEVICES"><span class="lead primary"><i data-icon="shield"></i></span>
+        <span class="txt"><span class="t1"><span data-vi="Đăng nhập lại khi đổi thiết bị" data-en="Sign in again on a new device" data-ja="端末を変えたら再ログイン">Đăng nhập lại khi đổi thiết bị</span><span class="badge success"><span data-vi="Luôn bật" data-en="Always on" data-ja="常にオン">Luôn bật</span></span></span>
+          <span class="t2" data-vi="Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple. Bạn sẽ thấy nó trong danh sách thiết bị, và có thể đăng xuất từ xa." data-en="A device that has never signed in must verify through Google or Apple. You’ll see it in your device list and can sign it out remotely." data-ja="初めての端末はGoogleまたはAppleでの確認が必要です。端末一覧に表示され、リモートでログアウトできます。">Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple. Bạn sẽ thấy nó trong danh sách thiết bị, và có thể đăng xuất từ xa.</span>
+          <span class="ac-meta"><span id="bAcc"></span><span class="t-xs muted" data-vi="Không tắt được — đây là nền tảng của bảo mật tài khoản" data-en="Can’t be turned off — it’s the base of account security" data-ja="オフにできません。アカウント保護の土台です">Không tắt được — đây là nền tảng của bảo mật tài khoản</span></span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+    </div></div>
+
+    <div class="sc-foot">
+      <button class="btn outline block" id="btnResetGrp"><i data-icon="undo" data-c="sm"></i><span data-vi="Đặt lại nhóm Bảo mật" data-en="Reset Security settings" data-ja="セキュリティ設定をリセット">Đặt lại nhóm Bảo mật</span></button>
+      <div class="sc-links"><button data-go="SCR-SET-LOG"><i data-icon="history" data-c="sm"></i><span data-vi="Xem nhật ký thay đổi" data-en="See change log" data-ja="変更ログを見る">Xem nhật ký thay đổi</span></button><button data-go="SCR-SET-SCOPES"><i data-icon="info" data-c="sm"></i><span data-vi="“Máy này” nghĩa là gì?" data-en="What does “This device” mean?" data-ja="「この端末」とは？">“Máy này” nghĩa là gì?</span></button></div>
+    </div>
+
+    <details class="ac-sim"><summary><i data-icon="settings" data-c="sm"></i><span data-vi="Mô phỏng (dành cho người thử)" data-en="Simulation (for testers)" data-ja="シミュレーション（テスト用）">Mô phỏng (dành cho người thử)</span></summary>
+      <div class="ac-simrow"><button class="btn outline sm" id="simPlat"></button><button class="btn outline sm" id="simCode"><span data-vi="Xóa mã đã đặt" data-en="Clear the saved code" data-ja="設定済みコードを消す">Xóa mã đã đặt</span></button></div></details>
+  </div></div>
+</div></div>
+
+<div class="dialog" id="dOff"><h3 data-vi="Tắt khóa ứng dụng?" data-en="Turn off app lock?" data-ja="アプリロックをオフにしますか？">Tắt khóa ứng dụng?</h3><p data-vi="Từ giờ, ai cầm máy đang mở khóa của bạn đều mở được app và đọc ghi chú. Mã đã đặt vẫn được giữ để bạn bật lại nhanh." data-en="From now on, anyone holding your unlocked device can open the app and read your notes. Your code is kept so you can turn it back on quickly." data-ja="今後は、ロック解除済みの端末を持つ人なら誰でもアプリを開いてノートを読めます。コードは保存されるので、すぐに再度オンにできます。">Từ giờ, ai cầm máy đang mở khóa của bạn đều mở được app và đọc ghi chú. Mã đã đặt vẫn được giữ để bạn bật lại nhanh.</p><div class="d-actions"><button class="btn text" data-close><span data-vi="Giữ khóa" data-en="Keep it on" data-ja="オンのまま">Giữ khóa</span></button><button class="btn danger" id="dOffOk"><span data-vi="Tắt khóa" data-en="Turn off" data-ja="オフにする">Tắt khóa</span></button></div></div>
+<div class="dialog" id="dReset"><h3 data-vi="Đặt lại nhóm Bảo mật?" data-en="Reset Security settings?" data-ja="セキュリティ設定をリセットしますか？">Đặt lại nhóm Bảo mật?</h3><p data-vi="Khóa ứng dụng sẽ tắt, thời gian khóa về 1 phút, ẩn nội dung khi chuyển app bật lại. Bạn có thể Hoàn tác." data-en="App lock turns off, the lock delay goes back to 1 minute, and hiding content in the app switcher turns on. You can undo this." data-ja="アプリロックはオフ、ロックまでの時間は1分、アプリ切替での非表示はオンに戻ります。元に戻すこともできます。">Khóa ứng dụng sẽ tắt, thời gian khóa về 1 phút, ẩn nội dung khi chuyển app bật lại. Bạn có thể Hoàn tác.</p><div class="d-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn primary" id="dResetOk"><span data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</span></button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_ac.js"></script>
+<script>
+(function(){
+var t=AC.t,$=AC.$,$$=AC.$$;
+function hasCode(){return !!AC.ls('code','')}
+/* bật khóa khi chưa có mã -> sang luồng thiết lập; tắt khóa -> hỏi lại */
+AC.hooks['priv.applock']=function(v){
+  if(v&&!hasCode()){TCN.toast({vi:'Hãy đặt mã 6 số trước',en:'Set a 6-digit code first',ja:'先に6桁のコードを設定してください'});setTimeout(function(){TCN.go('SCR-SET-APPLOCK','push',{state:'set'})},350);return false}
+  if(!v){TCN.open('dOff');return false}
+  return true;
+};
+AC.hooks['priv.lockDelay']=function(v){
+  if(!TCNPrefs.get('priv.applock')){TCN.toast({vi:'Bật khóa ứng dụng trước, rồi chọn thời gian',en:'Turn on app lock first, then pick a delay',ja:'先にアプリロックをオンにしてから時間を選んでください'});return false}
+  return true;
+};
+$('#dOffOk').addEventListener('click',function(){TCN.close();if(TCNPrefs.set('priv.applock',false)){AC.toastUndo({vi:'Đã tắt khóa ứng dụng',en:'App lock turned off',ja:'アプリロックをオフにしました'})}AC.syncPrefs()});
+$('#btnResetGrp').addEventListener('click',function(){TCN.open('dReset')});
+$('#dResetOk').addEventListener('click',function(){TCN.close();AC.resetKeys(['priv.applock','priv.lockDelay','priv.hideSwitcher'])});
+
+function chip(txt,cls){return '<span class="badge '+(cls||'')+'">'+AC.esc(txt)+'</span>'}
+function renderHero(){
+  var on=!!TCNPrefs.get('priv.applock'),hide=!!TCNPrefs.get('priv.hideSwitcher');
+  var h=$('#hero'),wasOn=h.classList.contains('on');
+  h.classList.toggle('on',on);
+  $('#heroIc').innerHTML=TCN.icon(on?'lock':'unlock');
+  if(on!==wasOn){var ic=$('#heroIc');ic.classList.remove('pop');void ic.offsetWidth;ic.classList.add('pop')}
+  $('#heroT').textContent=on?t('Ứng dụng đang được khóa','The app is locked','アプリはロックされています'):t('Ứng dụng chưa khóa','The app isn’t locked','アプリはロックされていません');
+  $('#heroP').textContent=on?t('Ai mở máy của bạn cũng phải nhập mã (hoặc '+AC.bioName()+') mới vào được ghi chú.','Anyone opening your device needs your code (or '+AC.bioName()+') to reach your notes.','端末を開いてもノートを見るにはコード（または'+AC.bioName()+'）が必要です。'):t('Ai cầm máy đang mở khóa của bạn đều đọc được ghi chú. Đặt mã chỉ mất khoảng 30 giây.','Anyone holding your unlocked device can read your notes. Setting a code takes about 30 seconds.','ロック解除済みの端末を持つ人なら誰でもノートを読めます。コードの設定は約30秒です。');
+  var d=TCNPrefs.get('priv.lockDelay');
+  $('#heroChips').innerHTML=on?chip(t('Khóa sau: ','Locks after: ','ロックまで：')+TCN.t(AC.enumLabels['priv.lockDelay'][d]),'success')+chip(hide?t('Ẩn khi chuyển app','Hidden in switcher','切替時に非表示'):t('Không ẩn khi chuyển app','Visible in switcher','切替時は表示'),hide?'success':'warn'):'';
+  var b=$('#heroBtn');b.textContent=on?t('Đổi mã hoặc thử khóa','Change code or test the lock','コード変更・ロックを試す'):t('Bật khóa ứng dụng','Turn on app lock','アプリロックをオンにする');
+  b.className='btn '+(on?'tonal':'primary');
+  $('#lockDesc').textContent=t('Hỏi mã 6 số'+(AC.plat()==='android'?' hoặc vân tay':' hoặc Face ID')+' mỗi khi mở app. Mã chỉ nằm trên máy này.','Asks for a 6-digit code'+(AC.plat()==='android'?' or fingerprint':' or Face ID')+' each time you open the app. The code stays on this device.','アプリを開くたびに6桁のコード'+(AC.plat()==='android'?'または指紋':'またはFace ID')+'を求めます。コードはこの端末内にのみ保存されます。');
+  $('#rowDelay').classList.toggle('ac-dim',!on);
+  $('#curOff').classList.toggle('hide',hide);$('#curOn').classList.toggle('hide',!hide);
+  $('#phOff').classList.toggle('cur',!hide);$('#phOn').classList.toggle('cur',hide);
+  $('#simPlat').textContent=t('Nền tảng: '+(AC.plat()==='android'?'Android':'iOS')+' (đổi)','Platform: '+(AC.plat()==='android'?'Android':'iOS')+' (switch)','プラットフォーム：'+(AC.plat()==='android'?'Android':'iOS')+'（切替）');
+  document.body.setAttribute('data-plat',AC.plat());
+}
+$('#heroBtn').addEventListener('click',function(){
+  if(TCNPrefs.get('priv.applock'))TCN.go('SCR-SET-APPLOCK','push');else{var s=$('[data-pref="priv.applock"]');s.click()}
+});
+function fillCovers(){$$('.sc-cover svg').forEach(function(s){s.innerHTML=window.TCN_ICONS.lock})}
+function run(){[$('#phOff'),$('#phOn')].forEach(function(p){p.classList.remove('run');void p.offsetWidth;p.classList.add('run')})}
+$('#simRun').addEventListener('click',run);
+$('#simPlat').addEventListener('click',function(){AC.lsSet('plat',AC.plat()==='android'?'ios':'android');renderHero();TCN.toast({vi:'Đã đổi nền tảng mô phỏng',en:'Simulated platform changed',ja:'シミュレーションのプラットフォームを変更'})});
+$('#simCode').addEventListener('click',function(){AC.lsDel('code');TCN.toast({vi:'Đã xóa mã mô phỏng. Bật khóa sẽ mở luồng đặt mã.',en:'Simulated code cleared. Turning the lock on will start the setup flow.',ja:'模擬コードを消しました。ロックをオンにすると設定フローが始まります。'})});
+function sync(){renderHero();$('#bAcc').innerHTML=AC.scope('account')}
+fillCovers();sync();AC.syncPrefs();
+AC.onChange(renderHero);
+window.addEventListener('tcn:params',sync);
+window.addEventListener('pageshow',sync);
+setTimeout(run,500);
+})();
+</script>
+</body>
+</html>

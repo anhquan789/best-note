@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trang đích web khi chưa cài app</title>
+<meta name="scr-id" content="SCR-LINK-WEB">
+<meta name="scr-title" content="Trang đích web khi chưa cài app">
+<meta name="scr-area" content="10-share-links">
+<meta name="scr-us" content="US-1606,US-1604">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,android,desktop,inapp">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+body.wide .sheet:not(.show){opacity:0;pointer-events:none}
+
+.wb-top{display:flex;align-items:center;gap:var(--s3);padding:10px var(--s4);background:var(--bg);border-bottom:1px solid var(--line);flex:none;min-height:60px}
+.wb-logo{display:flex;align-items:center;gap:var(--s2);font-weight:780;letter-spacing:-.01em}
+.wb-logo .m{width:36px;height:36px;border-radius:11px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.wb-lang{margin-left:auto;display:flex;gap:2px;background:var(--surface-2);border-radius:var(--r-pill);padding:3px}
+.wb-lang button{min-width:44px;min-height:44px;border-radius:var(--r-pill);font-weight:700;font-size:var(--t-xs);color:var(--ink-2)}
+.wb-lang button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+@media (max-width:359px){.wb-logo .nm{display:none}}
+.wb-in{max-width:1040px;margin:0 auto;padding:var(--s6) var(--s4) var(--s8)}
+.wb-in{overflow-x:hidden}.wb-hero>*{min-width:0}.wb-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s8);align-items:center}
+body.wide .wb-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.wb-safe{max-width:100%;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--r-pill);background:var(--success-soft);color:var(--success);font-size:var(--t-xs);font-weight:750;min-height:32px}
+.wb-hero h1{font-size:clamp(calc(22px * var(--font-scale,1)),6vw,calc(44px * var(--font-scale,1)));font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:var(--s3) 0;overflow-wrap:anywhere}
+.wb-hero .lead{font-size:var(--t-h);color:var(--ink-2);line-height:1.5}
+.wb-dev{margin-top:var(--s5)}
+.wb-dev .segmented{max-width:420px}
+.wb-dev .segmented button{padding:0 var(--s2);min-height:44px}
+.wb-cta{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);align-items:stretch}
+.wb-store{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:0 var(--s5) 0 var(--s4);border-radius:14px;background:#111;color:#fff;text-align:left;transition:transform var(--dur-1);flex:none}
+:root[data-theme="dark"] .wb-store{background:#fff;color:#111}
+.wb-store:active{transform:scale(.97)}
+.wb-store svg{width:28px;height:28px}
+.wb-store small{display:block;font-size:11px;opacity:.8;line-height:1.1}
+.wb-store b{display:block;font-size:17px;line-height:1.2}
+.wb-store.pulse{animation:wb-pulse 1s ease-in-out 3}
+@keyframes wb-pulse{50%{box-shadow:0 0 0 8px var(--primary-soft);transform:scale(1.04)}}
+.wb-fake{font-size:var(--t-xs);color:var(--ink-3);margin-top:var(--s2)}
+.wb-open{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4);flex-wrap:wrap}
+.wb-open .sw{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-sm);color:var(--ink-2)}
+.wb-msg{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--warn-soft);color:var(--warn);font-size:var(--t-sm);font-weight:600;display:none}
+.wb-msg.on{display:block;animation:wb-in var(--dur-3) var(--ease) both}
+@keyframes wb-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wb-inapp{display:none;gap:var(--s3);align-items:center;margin:0 0 var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:600}
+.wb-inapp.on{display:flex}
+.wb-inapp .ar{animation:wb-bounce 1.2s ease-in-out infinite;flex:none}
+@keyframes wb-bounce{50%{transform:translate(4px,-6px)}}
+.wb-phone{position:relative;width:min(260px,70%);aspect-ratio:9/18;margin:0 auto;border-radius:36px;border:8px solid var(--ink);background:var(--surface);padding:22px 16px;overflow:hidden;box-shadow:var(--shadow-3)}
+.wb-phone .bl{height:14px;border-radius:7px;margin-bottom:12px;background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 37%,var(--surface-2) 63%);background-size:400% 100%;animation:shimmer 1.8s infinite}
+.wb-phone .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(5px);text-align:center;padding:var(--s4);font-weight:700;font-size:var(--t-sm)}
+.wb-phone .lk .c{width:60px;height:60px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;animation:float 3.5s ease-in-out infinite}
+.wb-steps{display:grid;grid-template-columns:1fr;gap:var(--s3);margin-top:var(--s8)}
+body.wide .wb-steps{grid-template-columns:repeat(3,1fr)}
+.wb-step>div{min-width:0}.wb-step{padding:var(--s4);border-radius:var(--r-xl);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;gap:var(--s3);align-items:flex-start}
+.wb-step .no{width:36px;height:36px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.wb-why{margin-top:var(--s6);border-radius:var(--r-xl);background:var(--surface-2);overflow:hidden}
+.wb-why button.h{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:0 var(--s4);font-weight:700;text-align:left}
+.wb-why .b{display:none;padding:0 var(--s4) var(--s4);color:var(--ink-2);font-size:var(--t-sm)}
+.wb-why.open .b{display:block}.wb-why.open .chev{transform:rotate(180deg)}
+.wb-why .chev{transition:transform var(--dur-2)}
+.wb-why ul{margin:var(--s2) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s2)}
+.wb-why li{display:flex;gap:var(--s2);align-items:flex-start}
+.wb-qr{width:132px;background:#fff;border-radius:14px;padding:8px;box-shadow:var(--shadow-1);flex:none}
+.wb-qr svg{display:block;width:100%}
+.wb-foot{margin-top:var(--s8);padding-top:var(--s4);border-top:1px solid var(--line);display:flex;gap:var(--s2) var(--s5);flex-wrap:wrap;font-size:var(--t-sm);color:var(--ink-3)}
+.wb-foot a{min-height:44px;display:inline-flex;align-items:center}
+.wb-spin{width:18px;height:18px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:wb-sp .7s linear infinite;display:inline-block}
+@keyframes wb-sp{to{transform:rotate(360deg)}}
+
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <div class="wb-top"><div class="wb-logo"><span class="m"><i data-icon="calendar_check" data-c="sm"></i></span><span class="nm">Team Calendar Notes</span></div>
+    <div class="wb-lang" id="wl" role="group" aria-label="Ngôn ngữ trang" data-al-vi="Ngôn ngữ trang" data-al-en="Page language" data-al-ja="ページの言語"><button data-l="vi">VI</button><button data-l="en">EN</button><button data-l="ja">JA</button></div></div>
+  <div class="content" style="padding:0"><div class="wb-in">
+    <div class="wb-inapp" id="inapp"><span class="ar"><i data-icon="arrow_up"></i></span><span id="inappT"></span></div>
+    <div class="wb-hero">
+      <div>
+        <span class="wb-safe"><i data-icon="shield" data-c="sm"></i><span data-vi="Trang an toàn — không hiện nội dung riêng tư" data-en="Safe page — no private content shown" data-ja="安全なページ — 非公開の内容は表示されません">Trang an toàn — không hiện nội dung riêng tư</span></span>
+        <h1><span data-vi="Có người chia sẻ một liên kết với bạn" data-en="Someone shared a link with you" data-ja="リンクが共有されました">Có người chia sẻ một liên kết với bạn</span></h1>
+        <p class="lead"><span data-vi="Mở liên kết này trong Team Calendar Notes — app lịch và ghi chú chung cho team. Nội dung chỉ hiện trong app, cho người được mời." data-en="Open this link in Team Calendar Notes, the shared calendar and notes app for teams. Content only appears inside the app, for invited people." data-ja="このリンクはTeam Calendar Notes（チームの共有カレンダー＆ノートアプリ）で開きます。内容はアプリ内で、招待された人だけに表示されます。">Mở liên kết này trong Team Calendar Notes — app lịch và ghi chú chung cho team. Nội dung chỉ hiện trong app, cho người được mời.</span></p>
+        <div class="wb-dev"><div class="caps mb2"><span data-vi="Thiết bị của bạn" data-en="Your device" data-ja="お使いの端末">Thiết bị của bạn</span></div>
+          <div class="segmented" id="dev"><button data-d="ios" data-vi="iPhone / iPad" data-en="iPhone / iPad" data-ja="iPhone / iPad">iPhone / iPad</button><button data-d="android" data-vi="Android" data-en="Android" data-ja="Android">Android</button><button data-d="desktop" data-vi="Máy tính" data-en="Computer" data-ja="パソコン">Máy tính</button></div></div>
+        <div class="wb-cta" id="cta"></div>
+        <p class="wb-fake"><span data-vi="Nút cửa hàng ở đây chỉ là hình minh họa trung tính." data-en="Store buttons here are neutral stand-ins." data-ja="ここのストアボタンは中立的な仮のものです。">Nút cửa hàng ở đây chỉ là hình minh họa trung tính.</span></p>
+        <div class="wb-open" id="openRow"><button class="btn tonal" id="openBtn" data-goal="web-open-app"><i data-icon="arrow_r" data-c="sm"></i><span class="cl">Mở bằng app</span></button>
+          <label class="sw"><span class="switch-hit"><span class="switch" id="inst" role="switch" aria-checked="false" tabindex="0"></span></span><span data-vi="Giả lập: máy này đã cài app" data-en="Simulate: this device has the app" data-ja="模擬：この端末にはアプリあり">Giả lập: máy này đã cài app</span></label></div>
+        <div class="wb-msg" id="wmsg"></div>
+      </div>
+      <div><div class="wb-phone" aria-hidden="true"><div class="bl" style="width:60%;height:22px"></div><div class="bl"></div><div class="bl" style="width:85%"></div><div class="bl" style="width:92%"></div><div class="bl" style="width:50%"></div><div class="bl" style="width:75%"></div><div class="bl"></div>
+        <div class="lk"><span class="c"><i data-icon="lock"></i></span><span><span data-vi="Nội dung chỉ hiện trong app" data-en="Content shows only inside the app" data-ja="内容はアプリ内でのみ表示">Nội dung chỉ hiện trong app</span></span></div></div></div>
+    </div>
+    <div class="wb-steps">
+      <div class="wb-step"><span class="no">1</span><div><div class="bold"><span data-vi="Tải app" data-en="Get the app" data-ja="アプリを入手">Tải app</span></div><div class="t-sm soft"><span data-vi="Miễn phí trên App Store hoặc Google Play." data-en="Free on the App Store or Google Play." data-ja="App StoreまたはGoogle Playで無料。">Miễn phí trên App Store hoặc Google Play.</span></div></div></div>
+      <div class="wb-step"><span class="no">2</span><div><div class="bold"><span data-vi="Đăng nhập" data-en="Sign in" data-ja="ログイン">Đăng nhập</span></div><div class="t-sm soft"><span data-vi="Bằng Google hoặc Apple, đúng tài khoản được mời." data-en="With Google or Apple — the account that was invited." data-ja="GoogleまたはAppleで、招待されたアカウントを使います。">Bằng Google hoặc Apple, đúng tài khoản được mời.</span></div></div></div>
+      <div class="wb-step"><span class="no">3</span><div><div class="bold"><span data-vi="Chạm lại liên kết" data-en="Tap the link again" data-ja="もう一度リンクをタップ">Chạm lại liên kết</span></div><div class="t-sm soft"><span data-vi="Sau khi cài, quay lại Zalo/LINE và chạm lại liên kết để vào đúng chỗ." data-en="After installing, go back to Zalo/LINE and tap the link again." data-ja="インストール後、Zalo/LINEに戻ってもう一度リンクをタップしてください。">Sau khi cài, quay lại Zalo/LINE và chạm lại liên kết để vào đúng chỗ.</span></div></div></div>
+    </div>
+    <div class="wb-why" id="why"><button class="h" id="whyB"><i data-icon="help"></i><span class="grow"><span data-vi="Vì sao trang này không hiện nội dung?" data-en="Why doesn’t this page show the content?" data-ja="このページに内容が表示されないのはなぜ？">Vì sao trang này không hiện nội dung?</span></span><span class="chev"><i data-icon="chevron_d"></i></span></button>
+      <div class="b"><ul><li><i data-icon="check" data-c="sm"></i><span><span data-vi="Liên kết chỉ chứa mã ngẫu nhiên, không chứa nội dung." data-en="The link holds only a random code, never content." data-ja="リンクにはランダムなコードしか含まれず、内容は含まれません。">Liên kết chỉ chứa mã ngẫu nhiên, không chứa nội dung.</span></span></li><li><i data-icon="check" data-c="sm"></i><span><span data-vi="Chúng tôi không cho biết liên kết trỏ tới ghi chú, sự kiện hay lời mời, kể cả khi nó có tồn tại." data-en="We don’t say whether the link points to a note, event or invitation, nor whether it exists." data-ja="リンクがノート・予定・招待のどれを指すのか、存在するかどうかも表示しません。">Chúng tôi không cho biết liên kết trỏ tới ghi chú, sự kiện hay lời mời, kể cả khi nó có tồn tại.</span></span></li><li><i data-icon="check" data-c="sm"></i><span><span data-vi="Bản 1.0 chưa có bản web; cần app và tài khoản được mời." data-en="Version 1.0 has no web app; you need the app and an invited account." data-ja="1.0にはWeb版がありません。アプリと招待されたアカウントが必要です。">Bản 1.0 chưa có bản web; cần app và tài khoản được mời.</span></span></li></ul></div></div>
+    <div class="wb-foot"><a data-go="SCR-AUTH-LEGAL"><span data-vi="Chính sách riêng tư" data-en="Privacy policy" data-ja="プライバシーポリシー">Chính sách riêng tư</span></a><a data-go="SCR-AUTH-LEGAL"><span data-vi="Điều khoản" data-en="Terms" data-ja="利用規約">Điều khoản</span></a><a data-go="SCR-AUTH-LEGAL"><span data-vi="Hỗ trợ" data-en="Support" data-ja="サポート">Hỗ trợ</span></a></div>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,$=TCN.$,$$=TCN.$$,D=TCN.data;
+function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+
+var dev=(window.innerWidth>=840?'desktop':(/android/i.test(navigator.userAgent)?'android':'ios')),inst=false,busy=false;
+if(P.state==='android')dev='android';if(P.state==='desktop')dev='desktop';
+function seed(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296}}
+function qr(c){var n=25,r=seed(c),m=[],i,j;for(i=0;i<n;i++){m[i]=[];for(j=0;j<n;j++)m[i][j]=r()>.5?1:0}
+ function fin(x,y){for(i=-1;i<8;i++)for(j=-1;j<8;j++){var xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=n||yy>=n)continue;var on=(i>=0&&i<7&&j>=0&&j<7)&&(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4));m[xx][yy]=on?1:0}}
+ fin(0,0);fin(n-7,0);fin(0,n-7);var d='';for(i=0;i<n;i++)for(j=0;j<n;j++)if(m[i][j])d+='M'+(j+1)+' '+(i+1)+'h1v1h-1z';
+ return '<svg viewBox="0 0 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges"><path d="'+d+'" fill="#111"/></svg>'}
+function store(k){return '<button class="wb-store" data-store="'+k+'">'+TCN.icon(k==='ios'?'apple':'google')+'<span><small>'+(k==='ios'?T('Tải trên','Download on the','ダウンロード'):T('Tải trên','Get it on','ダウンロード'))+'</small><b>'+(k==='ios'?'App Store':'Google Play')+'</b></span></button>'}
+function render(){
+  $$('#wl button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===P.lang)});
+  $$('#dev button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-d')===dev)});
+  var h='';
+  if(dev==='ios')h=store('ios');else if(dev==='android')h=store('android');
+  else h=store('ios')+store('android')+'<div style="display:flex;gap:var(--s3);align-items:center"><div class="wb-qr">'+qr('tcnotes-get-app')+'</div><div class="t-sm soft" style="max-width:160px">'+T('Quét bằng điện thoại để tải app.','Scan with your phone to get the app.','スマートフォンでスキャンしてアプリを入手。')+'</div></div>';
+  TCN.render('#cta',h);
+  if(dev==='desktop'){TCN.render('#wmsg',T('Bản 1.0 chưa có bản web. Hãy tải app trên điện thoại hoặc máy tính bảng, rồi mở lại liên kết ở đó.','Version 1.0 has no web app. Get the app on your phone or tablet, then open the link there.','1.0にはWeb版がありません。スマートフォンまたはタブレットでアプリを入手し、そこでリンクを開いてください。'));$('#wmsg').classList.add('on')}
+  else if(!busy){$('#wmsg').classList.remove('on')}
+  $('#openRow').style.display=dev==='desktop'?'none':'';
+  var ia=P.state==='inapp';$('#inapp').classList.toggle('on',ia);
+  if(ia)TCN.render('#inappT',T('Bạn đang xem trong trình duyệt của Zalo. Nếu “Mở bằng app” không chạy, chạm ⋯ ở góc trên rồi chọn “Mở bằng trình duyệt”.','You’re in Zalo’s built-in browser. If “Open in app” doesn’t work, tap ⋯ at the top and choose “Open in browser”.','Zaloの内蔵ブラウザで表示中です。「アプリで開く」が動かない場合は、上の⋯をタップして「ブラウザで開く」を選んでください。'));
+  var ob=$('#openBtn .cl');if(ob&&!busy)ob.textContent=T('Mở bằng app','Open in app','アプリで開く');
+}
+document.addEventListener('click',function(e){
+  var l=e.target.closest('#wl button');if(l){TCN.request({lang:l.getAttribute('data-l')});return}
+  var d=e.target.closest('#dev button');if(d){dev=d.getAttribute('data-d');render();return}
+  var s=e.target.closest('[data-store]');if(s){TCN.toast({vi:'Đang mở '+(s.getAttribute('data-store')==='ios'?'App Store':'Google Play')+' (mô phỏng)',en:'Opening '+(s.getAttribute('data-store')==='ios'?'App Store':'Google Play')+' (simulated)',ja:(s.getAttribute('data-store')==='ios'?'App Store':'Google Play')+'を開きます（模擬）'});TCN.goal('web-download');return}
+  if(e.target.closest('#whyB')){$('#why').classList.toggle('open');return}
+  if(e.target.closest('#openBtn')){
+    if(busy)return;busy=true;var b=$('#openBtn .cl');b.innerHTML='<span class="wb-spin"></span> '+T('Đang mở app…','Opening the app…','アプリを開いています…');
+    setTimeout(function(){busy=false;
+      if(inst){TCN.go('SCR-LINK-OPEN','up')}
+      else{b.textContent=T('Mở bằng app','Open in app','アプリで開く');TCN.render('#wmsg',T('Không mở được app — có thể bạn chưa cài. Hãy tải app rồi chạm lại liên kết.','Couldn’t open the app — you may not have it yet. Get the app, then tap the link again.','アプリを開けませんでした。未インストールの可能性があります。アプリを入手してからもう一度リンクをタップしてください。'));$('#wmsg').classList.add('on');$$('.wb-store').forEach(function(x){x.classList.remove('pulse');void x.offsetWidth;x.classList.add('pulse')})}
+    },P.motion==='1'?50:1200);return}
+});
+document.addEventListener('tcn:change',function(e){if(e.target.id==='inst'){inst=e.target.classList.contains('on');if(inst)$('#wmsg').classList.remove('on')}});
+window.addEventListener('tcn:params',render);
+render();
+
+})();
+</script>
+</body>
+</html>

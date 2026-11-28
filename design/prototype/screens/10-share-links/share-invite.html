@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gửi liên kết mời qua Zalo, LINE</title>
+<meta name="scr-id" content="SCR-SHARE-INVITE">
+<meta name="scr-title" content="Gửi liên kết mời qua Zalo, LINE">
+<meta name="scr-area" content="10-share-links">
+<meta name="scr-us" content="US-1603">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,offline,nolink,expired">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+body.wide .sheet:not(.show){opacity:0;pointer-events:none}
+
+.sh-bg-note{max-width:640px;margin:0 auto;width:100%}
+.sh-bg-note h2{font-size:var(--t-display);font-weight:760;line-height:1.15;margin-bottom:var(--s4)}
+.sh-line{height:12px;border-radius:6px;background:var(--surface-2);margin-bottom:12px}
+.sh-who{display:flex;gap:var(--s3);align-items:center;margin:0 0 var(--s3)}
+.sh-obj{display:flex;gap:var(--s3);align-items:center;padding:var(--s3);border-radius:var(--r-lg);background:var(--surface-2);margin-bottom:var(--s4)}
+.sh-obj .ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.sh-obj .t1{font-weight:700}.sh-obj .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.sh-sec{font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:var(--s5) 0 var(--s2)}
+.sh-opt{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s3);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:var(--s2);text-align:left;width:100%;transition:box-shadow var(--dur-2),background var(--dur-2)}
+.sh-opt.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.sh-opt .ico{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink-2)}
+.sh-opt.on .ico{background:var(--primary);color:var(--primary-ink)}
+.sh-opt .t1{font-weight:650}.sh-opt .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.sh-lock{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:700;color:var(--ink-3)}
+.sh-warn{display:none;padding:var(--s4);border-radius:var(--r-lg);background:var(--warn-soft);color:var(--ink);margin:var(--s2) 0}
+.sh-warn.on{display:block;animation:sh-in var(--dur-3) var(--ease) both}
+.sh-warn b{color:var(--warn)}
+.sh-warn .row{margin-top:var(--s3);justify-content:flex-end;flex-wrap:wrap}
+@keyframes sh-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sh-perm{padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface-2);font-size:var(--t-sm)}
+.sh-prev{margin-top:var(--s3);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s3);min-height:112px;overflow:hidden}
+.sh-prev .bar{display:flex;gap:var(--s2);margin-bottom:var(--s2);min-height:32px;align-items:center;flex-wrap:wrap}
+.sh-prev .cap{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-3);transition:all var(--dur-3) var(--ease-spring)}
+.sh-prev .cap.ok{background:var(--success-soft);color:var(--success);transform:scale(1.04)}
+.sh-prev .cap.no{opacity:.55;text-decoration:line-through}
+.sh-link{display:flex;align-items:center;gap:var(--s2);min-height:56px;padding:0 var(--s3);border-radius:var(--r-lg);background:var(--surface-2);font:600 var(--t-sm) var(--font-mono);overflow:hidden;transition:background var(--dur-2),box-shadow var(--dur-2)}
+.sh-link .dom{color:var(--ink-3)}.sh-link .code{color:var(--primary);font-weight:800;background:var(--primary-soft);padding:2px 6px;border-radius:6px}
+.sh-link.flash{background:var(--success-soft);box-shadow:inset 0 0 0 2px var(--success)}
+.sh-link .skel{width:80px;height:18px}
+.sh-anat{display:flex;gap:var(--s2);margin-top:var(--s2);font-size:var(--t-xs);color:var(--ink-3);align-items:flex-start}
+.sh-btns{display:flex;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
+.sh-btns .btn{flex:1;min-width:140px}
+.btn.sh-copy.done{background:var(--success);color:#fff}
+.sh-os-h{display:flex;gap:var(--s3);align-items:center;padding:var(--s2) 0 var(--s4);border-bottom:1px solid var(--line)}
+.sh-os-h .ico{width:52px;height:52px;border-radius:14px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.sh-apps{display:flex;gap:var(--s3);overflow-x:auto;padding:var(--s4) 0;scrollbar-width:none}
+.sh-app{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:68px;min-height:88px;font-size:var(--t-xs);font-weight:600;flex:none;justify-content:flex-start}
+.sh-app .ap{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;transition:transform var(--dur-2) var(--ease-spring)}
+.sh-app:active .ap{transform:scale(.88)}
+.sh-acts{background:var(--surface-2);border-radius:var(--r-lg);overflow:hidden}
+.sh-acts .list-item{background:transparent}
+.sh-fly{position:fixed;z-index:200;pointer-events:none;background:var(--primary);color:var(--primary-ink);font:700 12px var(--font);padding:6px 10px;border-radius:var(--r-pill);display:flex;gap:6px;align-items:center;box-shadow:var(--shadow-2);transition:transform .7s cubic-bezier(.5,-.2,.6,1),opacity .7s}
+.sh-empty{text-align:center;padding:var(--s6) var(--s4)}
+.sh-empty .art{width:96px;height:96px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center;margin:0 auto var(--s4)}
+
+.iv-wrap{max-width:560px;margin:0 auto;width:100%}
+.iv-ws{display:flex;gap:var(--s3);align-items:center;margin-bottom:var(--s4)}
+.iv-qr{position:relative;width:min(220px,64vw);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow-2);overflow:hidden;transition:opacity var(--dur-3),filter var(--dur-3)}
+.iv-qr svg{width:100%;height:100%;display:block}
+.iv-qr::after{content:"";position:absolute;left:0;right:0;height:36px;top:-36px;background:linear-gradient(180deg,transparent,rgba(15,118,110,.35),transparent);animation:iv-scan 2.6s ease-in-out infinite}
+@keyframes iv-scan{0%{top:-36px}100%{top:100%}}
+.iv-qr.regen{opacity:.2;filter:blur(4px)}
+.iv-qr.dead{filter:grayscale(1);opacity:.35}.iv-qr.dead::after{display:none}
+.iv-qrcap{text-align:center;font-size:var(--t-sm);color:var(--ink-3);margin-top:var(--s3)}
+.iv-set{margin-top:var(--s5);display:flex;flex-direction:column;gap:var(--s4)}
+.iv-set .lb{font-size:var(--t-sm);font-weight:650;color:var(--ink-2);margin-bottom:6px;display:flex;justify-content:space-between;gap:var(--s2)}
+.iv-set .segmented button{padding:0 var(--s2);min-height:44px}
+.iv-cd{font:700 var(--t-sm) var(--font-mono);color:var(--primary);display:inline-flex;align-items:center;gap:6px}
+.iv-cd.dead{color:var(--danger)}
+.iv-msg{background:var(--surface-2);border-radius:4px 18px 18px 18px;padding:var(--s3) var(--s4);font-size:var(--t-sm);line-height:1.5;min-height:92px;position:relative}
+.iv-msg .lk{color:var(--primary);font-weight:700;word-break:break-all}
+.iv-short{display:flex;align-items:center;gap:var(--s2);min-height:56px;padding:0 var(--s3);border-radius:var(--r-lg);background:var(--surface-2);font:700 var(--t-sm) var(--font-mono);margin-top:var(--s3);justify-content:center;transition:background var(--dur-2),box-shadow var(--dur-2)}
+.iv-short .code{color:var(--primary);background:var(--primary-soft);padding:2px 6px;border-radius:6px}
+.iv-short.flash{background:var(--success-soft);box-shadow:inset 0 0 0 2px var(--success)}
+.iv-lang{font-size:var(--t-xs)}
+.btn.sh-copy.done{background:var(--success);color:#fff}
+
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-WS-INVITE" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title"><span data-vi="Gửi liên kết mời" data-en="Send invite link" data-ja="招待リンクを送る">Gửi liên kết mời</span></h1>
+  </header>
+  <div class="banner warn" id="stat" style="display:none"></div>
+  <div class="content pad"><div class="iv-wrap">
+    <div data-role-max="editor" class="sh-empty">
+      <div class="art"><i data-icon="lock" data-c="lg"></i></div>
+      <h3 class="t-title"><span data-vi="Chỉ Chủ sở hữu và Quản trị viên mới gửi được liên kết mời" data-en="Only Owners and Admins can send invite links" data-ja="招待リンクを送れるのはオーナーと管理者のみ">Chỉ Chủ sở hữu và Quản trị viên mới gửi được liên kết mời</span></h3>
+      <p class="soft mt2"><span data-vi="Bạn có thể nhờ họ mời đồng đội, hoặc xem ai đang ở trong không gian." data-en="Ask one of them to invite your teammate, or see who’s already in." data-ja="招待をお願いするか、参加中のメンバーを確認できます。">Bạn có thể nhờ họ mời đồng đội, hoặc xem ai đang ở trong không gian.</span></p>
+      <button class="btn tonal mt4" data-go="SCR-WS-MEMBERS"><i data-icon="users" data-c="sm"></i><span data-vi="Xem thành viên" data-en="See members" data-ja="メンバーを見る">Xem thành viên</span></button>
+    </div>
+    <div data-role-min="admin" id="inv">
+      <div class="iv-ws"><span class="ws-badge" style="background:#0F766E;width:44px;height:44px;border-radius:14px;font-size:20px">H</span><div class="grow"><div class="t-h">Studio Hoa Mai</div><div class="t-sm muted"><span data-vi="Mời đồng đội vào bằng một liên kết" data-en="Invite teammates with one link" data-ja="1つのリンクでチームメイトを招待">Mời đồng đội vào bằng một liên kết</span></div></div></div>
+      <div class="iv-qr" id="qr" aria-hidden="true"></div>
+      <p class="iv-qrcap"><span data-vi="Người ngồi cạnh bạn? Đưa màn hình này cho họ quét — khỏi gõ gì." data-en="Someone next to you? Let them scan this — no typing." data-ja="隣の人には、この画面をスキャンしてもらえば入力不要です。">Người ngồi cạnh bạn? Đưa màn hình này cho họ quét — khỏi gõ gì.</span></p>
+      <div class="iv-short" id="short"></div>
+      <div class="iv-set">
+        <div><div class="lb"><span><span data-vi="Vai trò khi vào" data-en="Role when joining" data-ja="参加時のロール">Vai trò khi vào</span></span></div>
+          <div class="segmented" id="sRole"><button data-v="viewer" data-vi="Người xem" data-en="Viewer" data-ja="閲覧者">Người xem</button><button data-v="commenter" class="on" data-vi="Bình luận" data-en="Comment" data-ja="コメント可">Bình luận</button><button data-v="editor" data-vi="Chỉnh sửa" data-en="Edit" data-ja="編集者">Chỉnh sửa</button></div>
+          <p class="hint mt2"><span data-vi="Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp." data-en="Admin is only granted via email invite or a role change — never via link, since links can be forwarded." data-ja="管理者ロールはメール招待かロール変更でのみ付与します。リンクは転送される可能性があるため対象外です。">Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp.</span></p></div>
+        <div><div class="lb"><span><span data-vi="Hạn dùng" data-en="Expires" data-ja="有効期限">Hạn dùng</span></span><span class="iv-cd" id="cd"></span></div>
+          <div class="segmented" id="sExp"><button data-v="1" data-vi="24 giờ" data-en="24 hours" data-ja="24時間">24 giờ</button><button data-v="7" class="on" data-vi="7 ngày" data-en="7 days" data-ja="7日間">7 ngày</button><button data-v="30" data-vi="30 ngày" data-en="30 days" data-ja="30日間">30 ngày</button></div></div>
+        <div><div class="lb"><span><span data-vi="Lời nhắn gửi kèm" data-en="Message sent with it" data-ja="添えるメッセージ">Lời nhắn gửi kèm</span></span></div>
+          <div class="segmented iv-lang" id="sLang"><button data-v="vi" data-vi="Tiếng Việt" data-en="Tiếng Việt" data-ja="Tiếng Việt">Tiếng Việt</button><button data-v="en" data-vi="English" data-en="English" data-ja="English">English</button><button data-v="ja" data-vi="日本語" data-en="日本語" data-ja="日本語">日本語</button></div>
+          <div class="iv-msg mt2" id="msg"></div>
+          <p class="hint mt2"><span data-vi="Lời nhắn không nêu tên không gian — thẻ xem trước trong chat cũng không lộ." data-en="The message doesn’t name your workspace — and the chat preview card doesn’t reveal it either." data-ja="メッセージにはワークスペース名を含めません。チャットのプレビューカードにも表示されません。">Lời nhắn không nêu tên không gian — thẻ xem trước trong chat cũng không lộ.</span></p></div>
+      </div>
+      <div class="sh-btns" style="margin-top:var(--s5)"><button class="btn tonal sh-copy" id="cp"><i data-icon="copy" data-c="sm"></i><span class="cl">Sao chép</span></button><button class="btn primary" id="snd" data-goal="invite-share-open"><i data-icon="share_ios" data-c="sm"></i><span data-vi="Gửi liên kết…" data-en="Send link…" data-ja="リンクを送る…">Gửi liên kết…</span></button></div>
+      <div class="banner mt4" style="border-radius:var(--r-md)"><i data-icon="info" data-c="sm"></i><span><span data-vi="Nếu liên kết bị chuyển tiếp, hạn dùng và thu hồi giúp bạn kiểm soát." data-en="If the link is forwarded, expiry and revoking keep you in control." data-ja="リンクが転送されても、有効期限と無効化で管理できます。">Nếu liên kết bị chuyển tiếp, hạn dùng và thu hồi giúp bạn kiểm soát.</span></span></div>
+      <div class="list mt4" style="margin:var(--s4) 0 0">
+        <button class="list-item" data-go="SCR-WS-INVITE-LINKS"><span class="lead"><i data-icon="link"></i></span><span class="txt"><span class="t1"><span data-vi="Quản lý và thu hồi liên kết" data-en="Manage and revoke links" data-ja="リンクの管理と無効化">Quản lý và thu hồi liên kết</span></span></span><span class="trail"><i data-icon="chevron_r"></i></span></button>
+        <button class="list-item" data-go="SCR-LINK-WEB"><span class="lead"><i data-icon="globe"></i></span><span class="txt"><span class="t1"><span data-vi="Người chưa cài app sẽ thấy gì?" data-en="What do people without the app see?" data-ja="アプリ未インストールの人には何が見える？">Người chưa cài app sẽ thấy gì?</span></span></span><span class="trail"><i data-icon="chevron_r"></i></span></button>
+      </div>
+    </div>
+  </div></div>
+</div></div>
+<div class="sheet" id="mOS"><div class="grab"></div>
+  <div class="sheet-body">
+    <div class="sh-os-h"><span class="ico"><i data-icon="calendar_check"></i></span><div class="grow"><div class="bold">Team Calendar Notes</div><div class="t-sm muted">teamnotes.example</div></div>
+      <button class="icon-btn filled" data-open="mShare" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="x"></i></button></div>
+    <div class="sh-apps" id="apps"></div>
+    <div class="sh-acts">
+      <button class="list-item" id="osCopy"><span class="txt"><span class="t1"><span data-vi="Sao chép" data-en="Copy" data-ja="コピー">Sao chép</span></span></span><span class="trail"><i data-icon="copy"></i></span></button>
+      <button class="list-item" data-toast-vi="Đã lưu vào Ghi chú nhanh của hệ điều hành (mô phỏng)" data-toast-en="Saved to the OS notes (simulated)" data-toast-ja="OSのメモに保存しました（模擬）"><span class="txt"><span class="t1"><span data-vi="Thêm vào ghi chú của máy" data-en="Add to device notes" data-ja="端末のメモに追加">Thêm vào ghi chú của máy</span></span></span><span class="trail"><i data-icon="note"></i></span></button>
+    </div>
+    <p class="t-xs muted tc mt4"><span data-vi="Bảng chia sẻ giả lập của hệ điều hành — máy thật hiện các app bạn đã cài." data-en="Simulated OS share sheet — a real device shows the apps you installed." data-ja="OSの共有シートの模擬です。実機ではインストール済みのアプリが表示されます。">Bảng chia sẻ giả lập của hệ điều hành — máy thật hiện các app bạn đã cài.</span></p>
+  </div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,$=TCN.$,$$=TCN.$$,D=TCN.data;
+function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+
+var APPS=[
+ {id:'zalo',n:'Zalo',c:'#0068FF',t:'Zalo'},
+ {id:'line',n:'LINE',c:'#06C755',t:'LINE'},
+ {id:'msg',n:T('Tin nhắn','Messages','メッセージ'),c:'#34C759',ic:'comment'},
+ {id:'mail',n:'Mail',c:'#1A82FB',ic:'mail'},
+ {id:'more',n:T('Thêm','More','その他'),c:'#8E8E93',ic:'more'}];
+var CODE='hM7pQ';
+function buildApps(){
+  var h='';APPS.forEach(function(a){h+='<button class="sh-app" data-app="'+a.id+'"><span class="ap" style="background:'+a.c+'">'+(a.t||TCN.icon(a.ic))+'</span><span>'+a.n+'</span></button>'});
+  TCN.render('#apps',h);
+}
+function fly(fromEl,toEl,label){
+  if(P.motion==='1'||!fromEl||!toEl)return;
+  var a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
+  var f=document.createElement('div');f.className='sh-fly';f.innerHTML=TCN.icon('link','sm')+label;
+  f.style.left=(a.left+a.width/2-40)+'px';f.style.top=(a.top+a.height/2-14)+'px';document.body.appendChild(f);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.transform='translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.3)';f.style.opacity='0'})});
+  setTimeout(function(){f.remove()},800);
+}
+function copyDone(btn,box){
+  var lab=btn.querySelector('.cl');
+  btn.classList.add('done');if(lab)lab.textContent=T('Đã sao chép','Copied','コピーしました');
+  if(box){box.classList.add('flash')}
+  TCN.toast({vi:'Đã sao chép liên kết',en:'Link copied',ja:'リンクをコピーしました'});
+  setTimeout(function(){btn.classList.remove('done');if(lab)lab.textContent=T('Sao chép liên kết','Copy link','リンクをコピー');if(box)box.classList.remove('flash')},2000);
+}
+
+var role='commenter',exp=7,lang='vi',end=0,regenT=null,code='hM7pQ',expired=false;
+function noNet(){return P.offline==='1'||P.state==='nolink'}
+function seed(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296}}
+function qr(c){
+  var n=25,r=seed(c),m=[],i,j;for(i=0;i<n;i++){m[i]=[];for(j=0;j<n;j++)m[i][j]=r()>.5?1:0}
+  function fin(x,y){for(i=-1;i<8;i++)for(j=-1;j<8;j++){var xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=n||yy>=n)continue;var on=(i>=0&&i<7&&j>=0&&j<7)&&(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4));m[xx][yy]=on?1:0}}
+  fin(0,0);fin(n-7,0);fin(0,n-7);
+  var d='';for(i=0;i<n;i++)for(j=0;j<n;j++)if(m[i][j])d+='M'+(j+1)+' '+(i+1)+'h1v1h-1z';
+  return '<svg viewBox="0 0 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges"><path d="'+d+'" fill="#111"/></svg>';
+}
+function link(){return 'teamnotes.example/i/'+code}
+function drawShort(){$('#short').innerHTML='<span>teamnotes.example/i/</span><span class="code">'+code+'</span>'}
+function msg(){
+  var M={vi:'Mình mời bạn vào team của mình trên Team Calendar Notes (lịch + ghi chú chung). Chạm liên kết để tham gia:',en:'I’m inviting you to my team on Team Calendar Notes (shared calendar + notes). Tap the link to join:',ja:'Team Calendar Notesで私のチームに招待します（共有カレンダー＋ノート）。リンクをタップして参加してください：'};
+  var el=$('#msg');el.innerHTML='<span id="mt"></span><br><span class="lk">'+link()+'</span>';
+  var t=$('#mt');if(P.motion==='1')t.textContent=M[lang];else TCN.typeInto(t,M[lang],14);
+}
+function tickCd(){
+  var c=$('#cd');if(!c)return;
+  if(expired){c.className='iv-cd dead';c.innerHTML=TCN.icon('alert','sm')+T('Đã hết hạn','Expired','期限切れ');return}
+  var s=Math.max(0,Math.floor((end-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+  function p(v){return (v<10?'0':'')+v}
+  var tt=p(h)+':'+p(m)+':'+p(x);c.className='iv-cd';c.innerHTML=TCN.icon('clock','sm')+T('Còn ','Left: ','残り ')+(d?T(d+' ngày ',d+'d ',d+'日 '):'')+tt;
+}
+function regen(){
+  if(noNet()){TCN.toast({vi:'Cần mạng để tạo liên kết mới',en:'You need a connection to create a new link',ja:'新しいリンクの作成にはネット接続が必要です'});return}
+  var q=$('#qr');q.classList.add('regen');
+  clearTimeout(regenT);regenT=setTimeout(function(){code=Math.random().toString(36).slice(2,7);expired=false;end=Date.now()+exp*86400000;q.classList.remove('regen','dead');q.innerHTML=qr(code);drawShort();msg();tickCd();TCN.toast({vi:'Đã tạo liên kết mới',en:'New link created',ja:'新しいリンクを作成しました'})},P.motion==='1'?0:500);
+}
+function stat(){
+  var s=$('#stat');
+  if(noNet()){s.style.display='flex';s.innerHTML=TCN.icon('cloud_off','sm')+'<span>'+(P.state==='nolink'?T('Ngoại tuyến — chưa có liên kết để gửi.','Offline — there’s no link to send yet.','オフライン — 送れるリンクがまだありません。'):T('Ngoại tuyến — gửi lại được liên kết đã có, nhưng chưa kiểm tra được liên kết còn hiệu lực.','Offline — you can resend the existing link, but we can’t check it’s still valid.','オフライン — 既存のリンクは送れますが、まだ有効かは確認できません。'))+'</span>'}
+  else{s.style.display='none'}
+  $('#sRole').style.opacity=$('#sExp').style.opacity=noNet()?.5:'';
+  $('#cp').classList.toggle('disabled',P.state==='nolink');$('#snd').classList.toggle('disabled',P.state==='nolink');
+  if(P.state==='nolink'){$('#short').innerHTML='<span class="muted">'+T('Chưa có liên kết','No link yet','リンクはまだありません')+'</span>'}
+}
+function render(){
+  buildApps();
+  var q=$('#qr');if(q&&!q.innerHTML)q.innerHTML=qr(code);
+  if(P.state==='expired'&&!expired&&!window._exp){expired=true;window._exp=1}
+  q.classList.toggle('dead',expired);
+  if(P.state!=='nolink')drawShort();stat();msg();tickCd();
+  $$('#sLang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===lang)});
+  $('#cp .cl').textContent=expired?T('Tạo liên kết mới','Create new link','新しいリンクを作成'):T('Sao chép','Copy','コピー');
+}
+end=Date.now()+7*86400000-1500;
+setInterval(tickCd,1000);
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var r=t.closest('#sRole button');if(r){role=r.getAttribute('data-v');regen();return}
+  var x=t.closest('#sExp button');if(x){exp=+x.getAttribute('data-v');regen();return}
+  var l=t.closest('#sLang button');if(l){lang=l.getAttribute('data-v');$$('#sLang button').forEach(function(b){b.classList.toggle('on',b===l)});msg();return}
+  if(t.closest('#cp')){if(expired){regen();return}copyDone($('#cp'),$('#short'));return}
+  if(t.closest('#snd')){if(expired){TCN.toast({vi:'Liên kết đã hết hạn — tạo liên kết mới trước',en:'This link expired — create a new one first',ja:'リンクの期限が切れています。先に新しいリンクを作成してください'});return}TCN.open('mOS');return}
+  if(t.closest('#osCopy')){TCN.toast({vi:'Đã sao chép liên kết',en:'Link copied',ja:'リンクをコピーしました'});return}
+  var a=t.closest('[data-app]');
+  if(a){var nm=a.querySelector('span:last-child').textContent;fly(a,$('.appbar'),nm);setTimeout(function(){TCN.close()},120);
+    TCN.toast({vi:'Đã mở '+nm+' với lời nhắn và liên kết (mô phỏng)',en:'Opened '+nm+' with the message and link (simulated)',ja:nm+'でメッセージとリンクを開きました（模擬）'},{act:{vi:'Xem thẻ xem trước',en:'See preview card',ja:'プレビューカードを見る'},fn:function(){TCN.go('SCR-LINK-PREVIEW')},ms:4500});TCN.goal('invite-sent')}
+});
+window.addEventListener('tcn:params',render);
+render();
+
+})();
+</script>
+</body>
+</html>

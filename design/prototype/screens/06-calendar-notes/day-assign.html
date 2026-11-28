@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giao việc và đặt hạn</title>
+<meta name="scr-id" content="SCR-DAY-ASSIGN">
+<meta name="scr-title" content="Giao việc và đặt hạn trong ghi chú">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0811,US-0812">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,edit,loading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.da-bg{filter:saturate(.9)}
+.da-title{font-size:var(--t-title);font-weight:760;line-height:1.2;margin-bottom:var(--s3)}
+.da-open{margin-top:var(--s4)}
+.da-lab{font-size:var(--t-xs);font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin:var(--s4) 0 var(--s2);display:flex;align-items:center;gap:6px}
+.da-who{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:2px 2px var(--s1);margin:0 -2px}
+.da-who::-webkit-scrollbar{display:none}
+.da-who .chip{min-height:48px;padding:0 var(--s3) 0 6px}
+.da-who .chip.dis{opacity:.5;border:1.5px dashed var(--line);background:transparent}
+.da-days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px}
+.da-days::-webkit-scrollbar{display:none}
+.da-day{flex:0 0 52px;min-height:64px;border-radius:var(--r-md);background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:all var(--dur-2) var(--ease-spring)}
+.da-day .w{font-size:var(--t-xs);font-weight:700;color:var(--ink-3)}
+.da-day .n{font-size:var(--t-h);font-weight:760}
+.da-day.sel{background:var(--primary);color:var(--primary-ink);transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.da-day.sel .w{color:inherit;opacity:.85}
+.da-day.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.da-quick{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s2)}
+.da-prev{margin-top:var(--s4);border-radius:var(--r-lg);background:var(--surface-2);padding:var(--s3) var(--s4);overflow:hidden}
+.da-prev .h{display:flex;align-items:center;gap:8px;font-size:var(--t-xs);font-weight:750;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.da-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface);margin-top:6px;font-size:var(--t-sm);font-weight:600;overflow-wrap:anywhere}
+.da-row.new{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent);animation:da-drop .6s var(--ease-spring) both}
+.da-row .dot{width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex:none}
+.da-row.new .dot{background:var(--accent)}
+@keyframes da-drop{from{transform:translateY(-22px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.da-info{display:flex;gap:8px;align-items:flex-start;font-size:var(--t-xs);color:var(--ink-3);margin-top:var(--s3)}
+.da-info svg{margin-top:1px;flex:none}
+.da-ro{display:none;margin-bottom:var(--s3);border-radius:var(--r-md)}
+body[data-role="viewer"] .da-ro,body[data-role="commenter"] .da-ro{display:flex}
+.da-sk{display:flex;gap:8px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main da-bg">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EVN-NOTE" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Ghi chú sự kiện" data-en="Event note" data-ja="予定のノート">Ghi chú sự kiện</h1>
+  </header>
+  <div class="content">
+    <div class="cn-wrap">
+      <div class="cn-evc" style="--cx:var(--c1)"><div class="t-xs bold muted" style="text-transform:uppercase;letter-spacing:.05em"><i data-icon="link" data-c="sm"></i> <span data-vi="Từ sự kiện" data-en="From the event" data-ja="予定から">Từ sự kiện</span></div><div class="t-h bold mt2">Họp kế hoạch quý 4</div><div class="t-sm soft">09:00 – 10:00 · Phòng Sen · 3F</div></div>
+      <div class="cn-sec"><h2 data-vi="Việc cần làm" data-en="Action items" data-ja="やること">Việc cần làm</h2></div>
+      <div class="cn-paper" style="padding-top:var(--s2);padding-bottom:var(--s2)" id="bgTasks"></div>
+      <div class="da-open row" style="justify-content:center;gap:var(--s2);flex-wrap:wrap"><button class="btn primary" data-open="mAssign" data-role-min="editor"><i data-icon="user_plus" data-c="sm"></i><span data-vi="Giao việc" data-en="Assign a task" data-ja="タスクを割り当て">Giao việc</span></button><button class="btn tonal" id="toCal"><i data-icon="calendar" data-c="sm"></i><span data-vi="Xem trên lịch" data-en="See on calendar" data-ja="カレンダーで見る">Xem trên lịch</span></button></div>
+      <p class="tc t-sm muted mt4" data-role-max="commenter" data-vi="Bạn chỉ có quyền xem nên không giao việc hay đổi hạn được." data-en="You have view-only access, so you can’t assign tasks or change due dates." data-ja="閲覧のみの権限のため、タスクの割り当てや期限の変更はできません。">Bạn chỉ có quyền xem nên không giao việc hay đổi hạn được.</p>
+    </div>
+  </div>
+</div></div>
+
+<div class="sheet" id="mAssign">
+  <div class="grab"></div>
+  <div class="sheet-h" id="shT"></div>
+  <div class="sheet-body">
+    <div class="banner warn da-ro"><i data-icon="lock" data-c="sm"></i><span data-vi="Bạn chỉ có quyền xem hoặc bình luận nên không đổi được người được giao, hạn hay trạng thái." data-en="With view or comment access you can’t change the assignee, due date or status." data-ja="閲覧またはコメント権限では、担当者・期限・状態は変更できません。">Bạn chỉ có quyền xem hoặc bình luận nên không đổi được người được giao, hạn hay trạng thái.</span></div>
+    <div data-state-show="loading"><div class="skel" style="height:48px;border-radius:12px"></div><div class="da-sk mt4"><div class="skel" style="width:96px;height:48px;border-radius:24px"></div><div class="skel" style="width:96px;height:48px;border-radius:24px"></div><div class="skel" style="width:96px;height:48px;border-radius:24px"></div></div><div class="skel mt4" style="height:64px;border-radius:12px"></div></div>
+    <div data-state-hide="loading" id="shBody">
+      <div class="field"><label for="aTx" data-vi="Công việc" data-en="Task" data-ja="タスク">Công việc</label><input class="input" id="aTx" data-role-min="editor" data-role-mode="lock" enterkeyhint="done" data-ph-vi="Ví dụ: Gửi hợp đồng cho Kuma" data-ph-en="e.g. Send Kuma the contract" data-ph-ja="例: Kuma社に契約書を送る" placeholder="Ví dụ: Gửi hợp đồng cho Kuma"></div>
+      <div class="da-lab"><i data-icon="at" data-c="sm"></i><span data-vi="Giao cho" data-en="Assign to" data-ja="担当者">Giao cho</span></div>
+      <div class="da-who" id="aWho" data-role-min="editor" data-role-mode="lock"></div>
+      <div class="da-lab"><i data-icon="calendar" data-c="sm"></i><span data-vi="Hạn (hiện trên lịch)" data-en="Due (shows on the calendar)" data-ja="期限（カレンダーに表示）">Hạn (hiện trên lịch)</span></div>
+      <div data-role-min="editor" data-role-mode="lock" id="aDue"><div class="da-quick" id="aQuick"></div><div class="da-days" id="aDays"></div></div>
+      <div class="da-prev" id="aPrev"></div>
+      <div class="da-info" id="aInfo"></div>
+    </div>
+  </div>
+  <div class="sheet-actions"><button class="btn outline" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="aSave" data-role-min="editor" data-role-mode="lock" data-goal="task-assign"></button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var D=TCN.data,T=CN.T,esc=CN.esc,$=TCN.$;
+var editing=TCN.params.state==='edit'?'t2':null,saved=null,lastDue=null;
+var st={text:'',who:null,due:1};
+function init(){
+  if(editing){var t=CN.task(editing);st={text:t.text,who:t.who,due:t.due}}
+  else st={text:'',who:null,due:1};
+}
+init();
+function rBg(){
+  var ts=CN.tasks().filter(function(t){return t.note==='e1'});ts.sort(function(a,b){return (a.due==null?99:a.due)-(b.due==null?99:b.due)});
+  TCN.render('#bgTasks',ts.map(function(t){return CN.taskLine(t,{cls:t.id===saved?'cn-flash':''})}).join(''));
+}
+function rTitle(){$('#shT').textContent=editing?T('Sửa công việc','Edit task','タスクを編集'):T('Giao việc và đặt hạn','Assign and set a due date','担当と期限を設定')}
+function rWho(){
+  var h='<button class="chip tap'+(st.who==null?' sel':'')+'" data-who="">'+TCN.icon('user','sm')+T('Chưa giao','Unassigned','未割り当て')+'</button>';
+  D.users.forEach(function(u){h+='<button class="chip tap'+(st.who===u.id?' sel':'')+'" data-who="'+u.id+'">'+TCN.avatar(u,'sm')+esc(u.name.split(' ')[0])+'</button>'});
+  h+='<button class="chip tap dis" data-guest="1">'+TCN.icon('lock','sm')+T('Khách (không xem được ghi chú)','Guest (can’t view this note)','ゲスト（このノートを閲覧不可）')+'</button>';
+  TCN.render('#aWho',h);
+}
+var Q=[{v:0,l:{vi:'Hôm nay',en:'Today',ja:'今日'}},{v:1,l:{vi:'Ngày mai',en:'Tomorrow',ja:'明日'}},{v:7,l:{vi:'Thứ Hai tuần sau',en:'Next Monday',ja:'来週月曜'}},{v:null,l:{vi:'Không hạn',en:'No date',ja:'期限なし'}}];
+function rDue(){
+  TCN.render('#aQuick',Q.map(function(q){return '<button class="chip tap'+(st.due===q.v?' sel':'')+'" data-due="'+q.v+'">'+TCN.t(q.l)+'</button>'}).join(''));
+  var h='';for(var o=0;o<14;o++){h+='<button class="da-day'+(st.due===o?' sel':'')+(o===0?' today':'')+'" data-due="'+o+'" aria-label="'+esc(CN.day(o))+'"><span class="w">'+CN.wd(o,true)+'</span><span class="n">'+CN.date(o).getDate()+'</span></button>'}
+  TCN.render('#aDays',h);
+}
+function rPrev(){
+  var h;
+  if(st.due==null)h='<div class="h">'+TCN.icon('calendar','sm')+T('Chưa có hạn — không lên lịch','No due date — not on the calendar','期限なし — カレンダーには表示されません')+'</div>';
+  else{
+    var others=CN.tasksOn(st.due).filter(function(t){return t.id!==editing}).slice(0,2);
+    h='<div class="h">'+TCN.icon('calendar_check','sm')+T('Sẽ hiện trên lịch · '+CN.day(st.due),'Will appear on the calendar · '+CN.day(st.due),'カレンダーに表示 · '+CN.day(st.due))+'</div>'+
+      others.map(function(t){return '<div class="da-row"><span class="dot"></span><span class="grow">'+esc(t.text)+'</span></div>'}).join('')+
+      '<div class="da-row new" id="newRow"><span class="dot"></span><span class="grow">'+(esc(st.text)||'<span class="muted">'+T('Công việc mới','New task','新しいタスク')+'</span>')+'</span>'+(st.who?TCN.avatar(TCN.user(st.who),'xs'):'')+'</div>';
+  }
+  TCN.render('#aPrev',h);
+}
+function rInfo(){
+  var who=st.who?CN.nm(st.who):null;
+  var msg=who?(CN.offline()?T(who+' sẽ nhận thông báo sau khi bạn đồng bộ.',who+' gets notified after you sync.',who+'は同期後に通知を受け取ります。'):T(who+' sẽ nhận thông báo khi bạn lưu.',who+' gets a notification when you save.',who+'に保存時に通知されます。')):T('Chọn người để họ nhận thông báo. Chỉ thành viên xem được ghi chú này mới được giao.','Pick someone so they get notified. Only members who can view this note can be assigned.','担当者を選ぶと通知されます。このノートを閲覧できるメンバーのみ割り当て可能です。');
+  TCN.render('#aInfo',TCN.icon('info','sm')+'<span>'+msg+'</span>');
+}
+function rSave(){$('#aSave').innerHTML=TCN.icon('check','sm')+'<span>'+(editing?T('Lưu thay đổi','Save changes','変更を保存'):T('Giao việc','Assign','割り当て'))+'</span>'}
+function paintSheet(){rTitle();rWho();rDue();rPrev();rInfo();rSave();var i=$('#aTx');if(i&&document.activeElement!==i)i.value=st.text}
+function paint(){rBg();paintSheet()}
+document.addEventListener('click',function(e){
+  var w=e.target.closest('[data-who]');if(w){st.who=w.getAttribute('data-who')||null;rWho();rPrev();rInfo();return}
+  if(e.target.closest('[data-guest]')){TCN.toast({vi:'Chỉ thành viên xem được ghi chú này mới được giao việc',en:'Only members who can view this note can be assigned',ja:'このノートを閲覧できるメンバーのみ割り当て可能です'});return}
+  var d=e.target.closest('[data-due]');if(d){var v=d.getAttribute('data-due');st.due=v==='null'?null:parseInt(v,10);rDue();rPrev();return}
+});
+$('#aTx').addEventListener('input',function(){st.text=this.value;rPrev()});
+$('#aTx').addEventListener('keydown',function(e){if(e.key==='Enter')save()});
+function save(){
+  if(!TCN.can('editor'))return;
+  if(!st.text.trim()){$('#aTx').focus();TCN.toast({vi:'Gõ tên công việc trước',en:'Type the task name first',ja:'先にタスク名を入力してください'});return}
+  var t;
+  if(editing){CN.patch(editing,{text:st.text.trim(),who:st.who,due:st.due});t=CN.task(editing);CN.bumpPending(1)}
+  else{t=CN.addTask({text:st.text.trim(),who:st.who,due:st.due,note:'e1'})}
+  saved=t.id;lastDue=t.due;TCN.close();rBg();setTimeout(function(){saved=null},1800);
+  var who=t.who?CN.nm(t.who):'';
+  TCN.toast({vi:(editing?'Đã lưu':'Đã giao')+(t.who?' cho '+who:'')+(t.due!=null?' · hạn '+CN.dueLbl(t.due):''),en:(editing?'Saved':'Assigned')+(t.who?' to '+who:'')+(t.due!=null?' · due '+CN.dueLbl(t.due):''),ja:(editing?'保存しました':'割り当てました')+(t.who?' · '+who:'')+(t.due!=null?' · 期限 '+CN.dueLbl(t.due):'')},t.due!=null?{act:{vi:'Xem ở lịch',en:'See on calendar',ja:'カレンダーで見る'},fn:function(){CN.goDay(t.due)},ms:4500}:{});
+  if(!editing){st={text:'',who:null,due:1};paintSheet()}
+}
+$('#aSave').addEventListener('click',save);
+$('#toCal').addEventListener('click',function(){CN.goDay(lastDue!=null?lastDue:0)});
+window.addEventListener('tcn:params',function(){editing=TCN.params.state==='edit'?'t2':editing;paint()});
+window.addEventListener('cn:change',rBg);
+paint();
+/* mở sẵn bảng giao việc cho thấy ngữ cảnh phía sau; gõ mẫu "@" cho thấy cách giao */
+setTimeout(function(){
+  TCN.open('mAssign');
+  if(!editing&&TCN.can('editor')&&TCN.params.state!=='loading'){
+    var tx='Gửi hợp đồng khung cho Kuma',i=0,inp=$('#aTx');
+    (function step(){if(i<=tx.length&&!st.text.length||i<=tx.length&&st.text===tx.slice(0,Math.max(0,i-1))){st.text=tx.slice(0,i);inp.value=st.text;rPrev();i++;setTimeout(step,45)}else if(i>tx.length&&st.who==null){st.who='u2';st.due=2;rWho();rDue();rPrev();rInfo()}})();
+  }
+},350);
+})();
+</script>
+</body>
+</html>

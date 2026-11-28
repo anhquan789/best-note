@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chỉ xem và theo dõi (họp trực tiếp)</title>
+<meta name="scr-id" content="SCR-LIVE-WATCH">
+<meta name="scr-title" content="Chỉ xem và theo dõi (họp trực tiếp)">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-05,LS-09,LS-10,LS-08,LS-02,US-0407,US-0402,US-0403,US-0408,US-0601">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,following,free,lowdata,offline,ended,reactionsoff">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ph.css">
+<style>
+/* ===== SCR-LIVE-WATCH — tiền tố pw- ===== */
+.pw-tabs{flex:none}
+.pw-tabs button{padding:0 6px;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.pw-tabs button>span{min-width:0;overflow-wrap:anywhere}
+.pw-tabs .pw-dot{width:8px;height:8px;border-radius:50%;background:var(--danger);flex:none;animation:ph-pop var(--dur-3) var(--ease) both}
+.pw-fbar{flex:none;padding:var(--s1) var(--s4) var(--s1);min-height:52px;display:flex;align-items:center}
+.pw-fbar:empty{display:none}
+.pw-fl{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;max-width:100%;padding:0 var(--s4) 0 var(--s3);border-radius:var(--r-pill);font-weight:700;font-size:var(--t-sm);text-align:left}
+.pw-fl .tx{min-width:0;overflow-wrap:anywhere}
+.pw-fl small{font-weight:600;font-size:var(--t-xs);opacity:.75}
+.pw-fl.on{background:var(--primary-soft);color:var(--primary)}
+.pw-fl.on .pw-eye{position:relative;display:flex}
+.pw-fl.on .pw-eye::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--primary);opacity:0;animation:pw-ring 2.4s var(--ease) infinite}
+.pw-fl.back .avatar{box-shadow:0 0 0 2px var(--primary-ink)}
+.pw-fl.back{background:var(--primary);color:var(--primary-ink);box-shadow:var(--shadow-2);animation:pw-attn var(--dur-3) var(--ease) both}
+@keyframes pw-ring{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+@keyframes pw-attn{0%{transform:translateY(-8px);opacity:0}100%{transform:none;opacity:1}}
+.pw-panes{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.pw-pane{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 var(--s4) var(--s4);animation:pw-in var(--dur-3) var(--ease) both}
+@keyframes pw-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.pw-bh{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s2)}
+.pw-frames{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--s4));padding:0 var(--s4);flex:1 1 220px;min-width:0}
+.pw-frames .chip{min-height:44px}
+.pw-ld{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s2);padding:var(--s2) var(--s2) var(--s2) var(--s4);border-radius:var(--r-lg);background:var(--surface-2);min-height:56px}
+.pw-ld .ico{color:var(--ink-2);display:flex}
+.pw-ld.on{background:var(--success-soft)}
+.pw-ld.on .ico{color:var(--success)}
+.pw-ld b{display:block;font-size:var(--t-sm)}
+.pw-ld small{display:block;color:var(--ink-3);font-size:var(--t-xs);line-height:1.3}
+.pw-lowbadge{position:absolute;right:8px;top:8px;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:var(--r-pill);background:var(--success-soft);color:var(--success);font-size:var(--t-xs);font-weight:750;overflow:hidden;pointer-events:none;max-width:calc(100% - 16px)}
+.pw-lowbadge::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;transform-origin:left;animation:pw-sweep 2s linear infinite}
+@keyframes pw-sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pw-fit{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow-2);display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:var(--t-sm);animation:pw-fade-in var(--dur-2) var(--ease) both}
+@keyframes pw-fade-in{from{opacity:0}to{opacity:1}}
+.pw-sec{display:flex;align-items:center;gap:var(--s2);margin:var(--s4) 0 var(--s2);min-height:36px}
+.pw-sec h2{flex:1;min-width:0;font-size:var(--t-sm);font-weight:750;color:var(--ink-2)}
+.pw-list{display:flex;flex-direction:column;gap:var(--s2)}
+.pw-ag{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--primary-soft);color:var(--ink);margin-top:var(--s2)}
+.pw-ag svg{color:var(--primary)}
+.pw-ag .t{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
+.pw-ag small{display:block;font-weight:600;color:var(--ink-3);font-size:var(--t-xs)}
+.pw-newpill{position:sticky;bottom:8px;margin:0 auto;display:flex;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--primary);color:var(--primary-ink);font-weight:750;font-size:var(--t-sm);align-items:center;gap:6px;box-shadow:var(--shadow-2);width:max-content;max-width:100%;animation:ph-pop var(--dur-3) var(--ease) both}
+.pw-pplh{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2);min-height:44px}
+.pw-pplh h2{flex:1;font-size:var(--t-sm);font-weight:750;color:var(--ink-2)}
+.pw-hands{display:flex;flex-direction:column;gap:2px}
+.pw-rb{flex:none;position:relative;background:var(--surface);box-shadow:0 -1px 0 var(--line),0 -8px 24px color-mix(in srgb,var(--ink) 8%,transparent);padding:var(--s2) var(--s3) calc(var(--s2) + var(--safe-bottom))}
+.pw-rbw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.pw-emo{width:48px;height:48px;border-radius:50%;background:var(--surface-2);font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;flex:none;transition:transform var(--dur-2) var(--ease-spring),background var(--dur-1)}
+.pw-emo:active{transform:scale(1.25);background:var(--primary-soft)}
+.pw-rb.cool .pw-emo{opacity:.55}
+.pw-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--surface-2);font-weight:700;font-size:var(--t-sm);flex:none}
+.pw-act.on{background:var(--warn-soft);color:var(--warn);box-shadow:inset 0 0 0 1.5px var(--warn)}
+.pw-act.lockd{opacity:.6}
+.pw-act .em{font-size:18px;line-height:1}
+.pw-rb.blocked .pw-emo,.pw-rb.blocked .pw-hand{opacity:.4}
+.pw-cd{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--primary);transform-origin:left;transform:scaleX(0)}
+.pw-rb.cool .pw-cd{animation:pw-cool 1.5s linear forwards}
+@keyframes pw-cool{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.pw-rnote{display:flex;align-items:center;gap:var(--s2);justify-content:center;text-align:center;font-size:var(--t-xs);font-weight:650;color:var(--ink-2);padding:0 var(--s2) var(--s2)}
+.pw-rnote svg{flex:none;width:16px;height:16px}
+.pw-bublay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.pw-bub{position:absolute;bottom:92px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:32px;line-height:1;animation:pw-float 2.4s cubic-bezier(.2,.6,.3,1) forwards;will-change:transform,opacity}
+.pw-bub .avatar{box-shadow:0 0 0 2px var(--surface)}
+.pw-bub.me{font-size:40px}
+@keyframes pw-fade{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@keyframes pw-float{0%{transform:translate(0,0) scale(.5);opacity:0}12%{transform:translate(0,-20px) scale(1.15);opacity:1}60%{opacity:1}100%{transform:translate(var(--dx,0),-300px) scale(.9);opacity:0}}
+.pw-end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s3);padding:var(--s8) var(--s6);margin:auto;max-width:440px;animation:ph-pop var(--dur-3) var(--ease) both}
+.pw-end .art{width:96px;height:96px;border-radius:30px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.pw-end h2{font-size:var(--t-title);font-weight:750}
+.pw-end p{color:var(--ink-2)}
+.pw-stats{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center}
+.pw-end .btn{width:100%}
+.pw-shake{animation:ph-shake .32s var(--ease)}
+.pw-spin{animation:pw-spin 1s linear infinite}
+@keyframes pw-spin{to{transform:rotate(360deg)}}
+@media(min-width:840px){
+ .pw-tabs .t-board{display:none}
+ .pw-panes{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);grid-template-rows:minmax(0,1fr);column-gap:var(--s4);padding:0 var(--s4)}
+ .pw-pane{padding:0 0 var(--s4)}
+ #pBoard{grid-column:1}#pMin,#pPpl{grid-column:2;grid-row:1}
+ .pw-recent{display:none}
+}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EVN-NOTE" data-al-vi="Rời họp, về ghi chú sự kiện" data-al-en="Leave the meeting, back to the event note" data-al-ja="会議を出て予定のノートに戻る" aria-label="Rời họp, về ghi chú sự kiện"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" id="ttl">Họp kế hoạch quý 4</h1>
+    <button class="icon-btn" data-menu="mMore" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="banner warn hide" id="offBanner" role="status"><i data-icon="cloud_off" data-c="sm"></i><span id="offTx"></span><button class="act" id="btnRetry" type="button"><span id="retryTx" data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></button></div>
+  <div class="ph-strip" id="strip"></div>
+  <div class="tabs pw-tabs" id="tabs" role="tablist">
+    <button class="t-board on" data-tab="board" role="tab" aria-selected="true"><i data-icon="grid" data-c="sm"></i><span data-vi="Bảng" data-en="Board" data-ja="ボード">Bảng</span></button>
+    <button class="t-min" data-tab="min" role="tab" aria-selected="false"><i data-icon="list" data-c="sm"></i><span data-vi="Biên bản" data-en="Minutes" data-ja="議事録">Biên bản</span><i class="pw-dot hide" id="dotMin"></i></button>
+    <button class="t-ppl" data-tab="ppl" role="tab" aria-selected="false"><i data-icon="users" data-c="sm"></i><span data-vi="Người" data-en="People" data-ja="参加者">Người</span></button>
+  </div>
+  <div class="pw-fbar" id="fbar"></div>
+
+  <div class="pw-panes" id="panes">
+    <div class="pw-pane" id="pBoard" role="tabpanel">
+      <div class="ph-board" id="bbox"><canvas id="cv" data-al-vi="Bảng họp, chỉ xem" data-al-en="Meeting board, view only" data-al-ja="会議ボード（閲覧のみ）" aria-label="Bảng họp, chỉ xem"></canvas>
+        <span class="ph-ov tl pen hide" id="penOv"><i></i><span class="tx" id="penTx"></span></span>
+        <span class="ph-ov tl hide" id="staleOv"><i data-icon="clock" data-c="sm"></i><span class="tx" id="staleTx"></span></span>
+        <span class="pw-lowbadge hide" id="lowBadge"><i data-icon="cloud_sync" data-c="sm"></i><span id="lowTx"></span></span>
+        <span class="ph-ov bl" id="frameOv"><i data-icon="grid" data-c="sm"></i><span class="tx" id="frameTx"></span></span>
+        <span class="ph-ov br hide" id="lowLaser"><span class="tx" id="lowLaserTx"></span></span>
+        <button class="pw-fit hide" id="btnFit" type="button"><i data-icon="move" data-c="sm"></i><span data-vi="Toàn cảnh" data-en="Whole board" data-ja="全体表示">Toàn cảnh</span></button>
+      </div>
+      <div class="pw-bh"><div class="pw-frames" id="frames" role="group" data-al-vi="Chọn khung bảng" data-al-en="Choose a board frame" data-al-ja="ボードのフレームを選ぶ" aria-label="Chọn khung bảng"></div></div>
+      <div class="pw-ld" id="ld"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-5 6-8 10-10"/></svg></span><div class="grow"><b data-vi="Dữ liệu thấp" data-en="Low data" data-ja="低データモード">Dữ liệu thấp</b><small id="ldSub"></small></div><div class="switch-hit"><div class="switch" id="swLow" role="switch" aria-checked="false" tabindex="0" data-al-vi="Bật chế độ dữ liệu thấp" data-al-en="Turn on low data mode" data-al-ja="低データモードを使う" aria-label="Bật chế độ dữ liệu thấp"></div></div></div>
+      <div class="pw-recent">
+        <div class="pw-sec"><h2 data-vi="Vừa ghi vào biên bản" data-en="Just added to the minutes" data-ja="議事録に追加されたばかり">Vừa ghi vào biên bản</h2><button class="btn text sm" id="btnAllMin" type="button" data-vi="Xem hết" data-en="See all" data-ja="すべて見る">Xem hết</button></div>
+        <div class="pw-list" id="recent"></div>
+      </div>
+    </div>
+
+    <div class="pw-pane hide" id="pMin" role="tabpanel">
+      <div class="pw-ag" id="agCard"></div>
+      <div class="pw-sec"><h2 data-vi="Biên bản trực tiếp" data-en="Live minutes" data-ja="ライブ議事録">Biên bản trực tiếp</h2><button class="btn text sm" data-go="SCR-LIVE-MINUTES" data-vi="Mở đầy đủ" data-en="Open full" data-ja="全体を開く">Mở đầy đủ</button></div>
+      <div class="pw-list" id="minList"></div>
+      <button class="pw-newpill hide" id="newPill" type="button"><i data-icon="chevron_d" data-c="sm"></i><span id="newTx"></span></button>
+    </div>
+
+    <div class="pw-pane hide" id="pPpl" role="tabpanel">
+      <div class="pw-pplh"><h2 id="pplTitle"></h2><button class="btn text sm" data-go="SCR-LIVE-PEOPLE" data-vi="Xem chi tiết" data-en="Details" data-ja="詳細">Xem chi tiết</button></div>
+      <div id="pplList"></div>
+      <div class="pw-sec"><h2 data-vi="Hàng đợi giơ tay" data-en="Raised hands" data-ja="挙手の順番">Hàng đợi giơ tay</h2></div>
+      <div class="pw-hands" id="handList"></div>
+    </div>
+
+    <div class="pw-pane hide" id="pEnd" role="status">
+      <div class="pw-end" id="endCard"></div>
+    </div>
+  </div>
+
+  <div class="pw-rb" id="rb">
+    <i class="pw-cd"></i>
+    <div class="pw-rnote hide" id="rNote"></div>
+    <div class="pw-rbw" id="rbw"></div>
+  </div>
+  <div class="pw-bublay" id="bubLay" aria-hidden="true"></div>
+</div></div>
+
+<div class="sheet" id="mHands"><div class="grab"></div><div class="sheet-h" data-vi="Hàng đợi giơ tay" data-en="Raised hands" data-ja="挙手の順番">Hàng đợi giơ tay</div><div class="sheet-body" id="handSheet"></div></div>
+<div class="menu" id="mMore">
+  <button class="mi" data-go="SCR-LIVE-MINUTES"><i data-icon="list"></i><span data-vi="Biên bản đầy đủ" data-en="Full minutes" data-ja="議事録の全体">Biên bản đầy đủ</span></button>
+  <button class="mi" data-go="SCR-LIVE-PEOPLE"><i data-icon="users"></i><span data-vi="Người trong phòng" data-en="People in the room" data-ja="参加者">Người trong phòng</span></button>
+  <button class="mi" data-ph="presenter"><i data-icon="play"></i><span class="ph-off" data-vi="Mô phỏng người trình bày" data-en="Simulate a presenter" data-ja="発表者を再現">Mô phỏng người trình bày</span><span class="ph-on" data-vi="Dừng người trình bày" data-en="Stop the presenter" data-ja="発表者を停止">Dừng người trình bày</span></button>
+  <button class="mi" data-ph="sim"><i data-icon="sparkle"></i><span class="ph-off" data-vi="Mô phỏng đồng đội" data-en="Simulate teammates" data-ja="チームメイトを再現">Mô phỏng đồng đội</span><span class="ph-on" data-vi="Đang mô phỏng… bấm để dừng" data-en="Simulating… tap to stop" data-ja="再現中…タップで停止">Đang mô phỏng… bấm để dừng</span></button>
+  <button class="mi" data-ph="net"><i data-icon="wifi_off"></i><span class="ph-off" data-vi="Giả lập mất mạng" data-en="Simulate network loss" data-ja="オフラインを再現">Giả lập mất mạng</span><span class="ph-on" data-vi="Giả lập có mạng lại" data-en="Simulate back online" data-ja="オンライン復帰を再現">Giả lập có mạng lại</span></button>
+  <button class="mi danger" data-open="dReset"><i data-icon="refresh"></i><span data-vi="Đặt lại cuộc họp mẫu" data-en="Reset the sample meeting" data-ja="サンプル会議をリセット">Đặt lại cuộc họp mẫu</span></button>
+</div>
+<div class="dialog" id="dReset"><h3 data-vi="Đặt lại cuộc họp mẫu?" data-en="Reset the sample meeting?" data-ja="サンプル会議をリセットしますか？">Đặt lại cuộc họp mẫu?</h3><p data-vi="Xóa nét vẽ, biên bản và người tham gia mẫu, rồi nạp lại dữ liệu mẫu ban đầu. Chỉ dùng khi thử." data-en="Clears the sample strokes, minutes and participants, then loads the original sample data. For testing only." data-ja="サンプルの描画・議事録・参加者を消して、最初のサンプルデータを読み込み直します。テスト用です。">Xóa nét vẽ, biên bản và người tham gia mẫu, rồi nạp lại dữ liệu mẫu ban đầu. Chỉ dùng khi thử.</p><div class="d-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn danger" data-ph="reset-do" data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</button></div></div>
+<div class="dialog" id="dCmt"><h3 data-vi="Chưa bình luận được" data-en="You can’t comment yet" data-ja="まだコメントできません">Chưa bình luận được</h3><p data-vi="Vai trò Người xem chỉ xem và thả phản ứng. Nhờ Quản trị viên đổi vai trò nếu bạn cần bình luận." data-en="The Viewer role can only watch and react. Ask an Admin to change your role if you need to comment." data-ja="閲覧者は見ることとリアクションだけができます。コメントが必要なときは、管理者に役割の変更を依頼してください。">Vai trò Người xem chỉ xem và thả phản ứng. Nhờ Quản trị viên đổi vai trò nếu bạn cần bình luận.</p><div class="d-actions"><button class="btn text" data-close data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</button><button class="btn tonal" data-go="SCR-WS-ROLES" data-vi="Xem quyền theo vai trò" data-en="See permissions by role" data-ja="役割ごとの権限を見る">Xem quyền theo vai trò</button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_ph.js"></script>
+<script>
+(function(){
+'use strict';
+var P=TCN.params,T=PH.T,esc=PH.esc,$=TCN.$,$$=TCN.$$,S=P.state||'default';
+var L=TCNLive.fromParams(P),src=PH.mkSrc(L);
+PH.seed(L);
+PH.join(L,'watch');
+PH.bindTest(L);
+
+var following=S!=='free',low=S==='lowdata',pane='board',focus=null,lowSnap=null,lastCam=0,lastRx=0,staleAt=0,retrying=false,seen=null,newMin=0,unseen=false,wasBlocked=null,lastSeenEnded=false;
+var DEMO={x:560,y:300};
+function wide(){return innerWidth>=840}
+function off(){return PH.isOff()}
+function ended(){return PH.ended(L)}
+function spot(){var s=L.session().spotlight;if(s)return{u:s.u,f:s.f||'f1',pane:s.pane||'board',real:true};if(ended())return null;return{u:PH.presenter.id(L),f:'f1',pane:'board',demo:true}}
+function frameName(f){var fr=(L.state().frames||[]).filter(function(x){return x.id===f})[0];return fr?fr.title:''}
+function mins(){return (src.get().minutes||[]).slice().sort(function(a,b){return a.t-b.t})}
+
+/* ----- bảng: camera theo người trình bày ----- */
+var B=new PH.Board($('#cv'),{src:function(){return lowSnap||src.get()},frame:'f1',me:L.me,interactive:true,onUser:function(){if(following)setFollowing(false);renderBoardUI()}});
+PH.wireBoard(L,B,{frozen:function(){return src.frozen()},low:function(){return low},onLive:updatePen});
+function pfocus(){var sp=spot();if(!sp)return null;if(focus&&focus.f===B.frame&&Date.now()-focus.t<7000)return focus;
+  var st=src.get().strokes||[];for(var i=st.length-1;i>=0;i--){var s=st[i];if(s.u===sp.u&&s.f===B.frame&&s.pts&&s.pts.length){var c=s.pts[Math.floor(s.pts.length/2)];return{x:c[0],y:c[1],f:s.f,t:0}}}
+  return sp.demo&&B.frame==='f1'?{x:DEMO.x,y:DEMO.y,f:'f1',t:0}:null}
+function applyFollow(anim){var sp=spot();if(!sp)return;B.frame=sp.f;B.live={};var f=pfocus(),ms=(anim&&!low)?800:0;
+  B.camTo(f?{x:f.x,y:f.y,z:1.6}:{x:800,y:500,z:1},ms);if(sp.pane!==pane)setPane(sp.pane,true);renderBoardUI()}
+function updatePbox(){var sp=spot();if(!sp||following||sp.f!==B.frame){B.pbox=null;B.kick();return}var f=pfocus();B.pbox=f?{x:Math.max(500,Math.min(1100,f.x)),y:Math.max(312,Math.min(688,f.y)),w:1000,h:625,color:TCN.user(sp.u).color,name:PH.first(sp.u)}:null;B.kick()}
+function setFollowing(v){if(v===following)return;following=v;if(v){B.pbox=null;applyFollow(true);TCN.goal('live-follow-return')}else{updatePbox()}renderFollow();renderBoardUI()}
+L.on('laser',function(op){var sp=spot();if(!sp||op.from!==sp.u||src.frozen())return;
+  if(op.off){$('#lowLaser').classList.add('hide');return}
+  focus={x:op.x,y:op.y,f:op.f||B.frame,t:Date.now()};
+  if(low){var lo=$('#lowLaser');lo.classList.remove('hide');$('#lowLaserTx').textContent=T(PH.first(sp.u)+' đang chỉ trên bảng',PH.first(sp.u)+' is pointing on the board',PH.first(sp.u)+'がボードを指しています');return}
+  if(following&&(op.f||B.frame)===B.frame&&Date.now()-lastCam>260){lastCam=Date.now();B.camTo({x:op.x,y:op.y,z:Math.max(B.cam.z,1.6)},460)}else if(!following)updatePbox()});
+function updatePen(){var ps=src.get().participants||{},name='',col='';Object.keys(ps).forEach(function(u){if(u!==L.me&&ps[u].online&&ps[u].drawing){name=PH.first(u);col=TCN.user(u).color}});
+  var ov=$('#penOv');ov.classList.toggle('hide',!name||low||src.frozen());if(name){ov.style.setProperty('--pc',col);$('#penTx').textContent=T(name+' đang vẽ…',name+' is drawing…',name+'が描いています…')}}
+
+/* ----- dữ liệu thấp: ảnh chụp 2 giây một lần ----- */
+var lowT=0;
+function snap(){var s=src.get();lowSnap={strokes:(s.strokes||[]).slice(),stickies:JSON.parse(JSON.stringify(s.stickies||[]))};lowSnap.at=Date.now();
+  var sp=spot();if(following&&sp){var f=pfocus();B.frame=sp.f;B.camTo(f?{x:f.x,y:f.y,z:1.6}:{x:800,y:500,z:1},0)}else B.kick();renderBoardUI()}
+function setLow(v){low=v;B.nolive=v;B.live={};clearInterval(lowT);if(v){snap();lowT=setInterval(function(){if(!src.frozen())snap()},2000)}else{lowSnap=null;$('#lowLaser').classList.add('hide');B.kick();renderBoardUI()}
+  var sw=$('#swLow');sw.classList.toggle('on',v);sw.setAttribute('aria-checked',v?'true':'false');renderBoardUI()}
+document.addEventListener('tcn:change',function(e){if(e.target&&e.target.id==='swLow')setLow($('#swLow').classList.contains('on'))});
+$('#swLow').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#swLow').click()}});
+
+/* ----- ngăn: Bảng · Biên bản · Người ----- */
+function setPane(n,auto){pane=n;
+  $$('#tabs button').forEach(function(b){var on=b.getAttribute('data-tab')===n||(wide()&&n==='board'&&b.getAttribute('data-tab')==='min');b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+  var w=wide(),en=ended();
+  ['board','min','ppl'].forEach(function(k){var el=$('#p'+(k==='board'?'Board':k==='min'?'Min':'Ppl')),vis=w?(k==='board'||k===(n==='board'?'min':n)):k===n;if(en)vis=false;
+    var was=!el.classList.contains('hide');el.classList.toggle('hide',!vis);if(vis&&!was&&!w){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});
+  $('#pEnd').classList.toggle('hide',!en);
+  if(n==='min'||(w&&n!=='ppl')){unseen=false;$('#dotMin').classList.add('hide');newMin=0;$('#newPill').classList.add('hide');setTimeout(function(){var p=$('#pMin');p.scrollTop=p.scrollHeight},30)}
+  if(n==='board'||w)setTimeout(function(){B.kick()},30)}
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;var n=b.getAttribute('data-tab'),sp=spot();
+  if(following&&sp&&n!==sp.pane&&!(wide()&&n==='board'))setFollowing(false);setPane(n,false);renderFollow()});
+['pMin','pBoard'].forEach(function(id){var el=$('#'+id);['wheel','touchmove'].forEach(function(ev){el.addEventListener(ev,function(e){if(id==='pMin'&&following&&spot()&&spot().pane==='min'&&!e.target.closest('.pw-newpill')){setFollowing(false)}},{passive:true})})});
+
+/* ----- thanh theo dõi ----- */
+function renderFollow(){var sp=spot(),el=$('#fbar');if(!sp||ended()){el.innerHTML='';return}
+  var nm=PH.first(sp.u),u=TCN.user(sp.u);
+  if(following)el.innerHTML='<button class="pw-fl on" type="button" data-act="free" aria-label="'+esc(T('Đang theo dõi '+nm+'. Chạm để tự xem','Following '+nm+'. Tap to look around yourself',nm+'を追従中。タップで自由に見る'))+'"><span class="pw-eye">'+TCN.icon('eye','sm')+'</span>'+TCN.avatar(u,'xs')+'<span class="tx">'+esc(T('Đang theo dõi '+nm,'Following '+nm,nm+'を追従中'))+'</span><small>'+esc(T('Chạm để tự xem','Tap to explore','タップで自由に見る'))+'</small></button>';
+  else el.innerHTML='<button class="pw-fl back" type="button" data-act="back">'+TCN.icon('arrow_l','sm')+TCN.avatar(u,'xs')+'<span class="tx">'+esc(T('Về chỗ '+nm,'Back to '+nm,nm+'のところへ戻る'))+'</span></button>'}
+$('#fbar').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;setFollowing(b.getAttribute('data-act')==='back')});
+
+/* ----- bảng: chú thích, khung, ảnh nhỏ ----- */
+function renderBoardUI(){
+  $('#frameTx').textContent=frameName(B.frame);
+  $('#frames').innerHTML=(L.state().frames||[]).map(function(f){return '<button class="chip tap'+(f.id===B.frame?' sel':'')+'" data-f="'+f.id+'" aria-pressed="'+(f.id===B.frame?'true':'false')+'">'+esc(f.title)+'</button>'}).join('');
+  var ld=$('#ld');ld.classList.toggle('on',low);$('#ldSub').textContent=low?T('Đang bật: bảng cập nhật ảnh chụp mỗi 2 giây, ít tốn dữ liệu','On: the board refreshes as a snapshot every 2 seconds','オン: ボードは2秒ごとのスナップショットで更新されます'):T('Tắt: bảng cập nhật từng nét vẽ','Off: the board updates stroke by stroke','オフ: ボードは一筆ごとに更新されます');
+  var lb=$('#lowBadge');lb.classList.toggle('hide',!low);if(low)$('#lowTx').textContent=T('Ảnh chụp lúc '+PH.hm(lowSnap?lowSnap.at:Date.now())+':'+('0'+new Date(lowSnap?lowSnap.at:Date.now()).getSeconds()).slice(-2),'Snapshot at '+PH.hm(lowSnap?lowSnap.at:Date.now())+':'+('0'+new Date(lowSnap?lowSnap.at:Date.now()).getSeconds()).slice(-2),PH.hm(lowSnap?lowSnap.at:Date.now())+':'+('0'+new Date(lowSnap?lowSnap.at:Date.now()).getSeconds()).slice(-2)+'のスナップショット');
+  var st=$('#staleOv');st.classList.toggle('hide',!src.frozen());if(src.frozen())$('#staleTx').textContent=T('Bản cũ lúc '+PH.hm(staleAt),'Older copy from '+PH.hm(staleAt),PH.hm(staleAt)+'の古いコピー');
+  $('#btnFit').classList.toggle('hide',B.cam.z<1.08);
+  updatePen()}
+$('#frames').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;B.frame=b.getAttribute('data-f');B.cam={x:800,y:500,z:1};B.live={};B.anim=null;if(following)setFollowing(false);else updatePbox();renderBoardUI();renderFollow();B.kick()});
+$('#btnFit').addEventListener('click',function(){B.camTo({x:800,y:500,z:1},350);if(following)setFollowing(false);setTimeout(renderBoardUI,380)});
+setInterval(function(){if($('#btnFit').classList.contains('hide')!==(B.cam.z<1.08))renderBoardUI()},500);
+$('#btnAllMin').addEventListener('click',function(){if(following)setFollowing(false);setPane('min',false);renderFollow()});
+
+/* ----- biên bản (chỉ đọc) ----- */
+function renderAgenda(){var ag=PH.agendaInfo(L);$('#agCard').innerHTML=TCN.icon('list')+'<div class="t"><small>'+esc(T('Mục chương trình '+(ag.i+1)+'/'+ag.n,'Agenda item '+(ag.i+1)+'/'+ag.n,'アジェンダ '+(ag.i+1)+'/'+ag.n))+'</small>'+esc(PH.agTitle(ag.cur))+'</div><span class="ph-pill'+(ag.left<0?' warn':'')+'" data-agleft>'+esc(PH.leftLbl(ag.left))+'</span>'}
+function renderMin(){var list=mins(),el=$('#pMin'),atB=el.scrollHeight-el.scrollTop-el.clientHeight<80,fresh={},k=0,first=!seen;seen=seen||{};
+  list.forEach(function(m){if(!seen[m.id]){seen[m.id]=1;if(!first){fresh[m.id]=1;k++}}});
+  $('#minList').innerHTML=list.length?list.map(function(m){return PH.card(m,{me:L.me,fresh:!!fresh[m.id]})}).join(''):'<div class="ph-empty"><div class="art">'+TCN.icon('note','lg')+'</div><h3>'+esc(T('Chưa có gì trong biên bản','Nothing in the minutes yet','議事録はまだ空です'))+'</h3><p>'+esc(T('Mục mới sẽ hiện ở đây ngay khi có người gõ.','New items will appear here as soon as someone types.','誰かが入力するとすぐここに表示されます。'))+'</p></div>';
+  renderAgenda();
+  var visible=!el.classList.contains('hide');
+  if(k){if(visible&&(atB||following)){el.scrollTo({top:el.scrollHeight,behavior:PH.reduce()?'instant':'smooth'})}else if(visible){newMin+=k}else{unseen=true}}
+  $('#dotMin').classList.toggle('hide',!unseen);
+  var np=$('#newPill');np.classList.toggle('hide',!newMin);if(newMin)$('#newTx').textContent=T(newMin+' mục mới',newMin+' new','新着'+newMin+'件');
+  $('#recent').innerHTML=list.slice(-3).map(function(m){return PH.card(m,{me:L.me})}).join('')}
+$('#newPill').addEventListener('click',function(){var el=$('#pMin');el.scrollTo({top:el.scrollHeight,behavior:'smooth'});newMin=0;$('#newPill').classList.add('hide')});
+$('#pMin').addEventListener('scroll',function(){var el=$('#pMin');if(el.scrollHeight-el.scrollTop-el.clientHeight<80){newMin=0;$('#newPill').classList.add('hide')}});
+
+/* ----- người trong phòng + hàng đợi giơ tay ----- */
+function renderPpl(){var s=src.get(),ps=s.participants||{},ids=Object.keys(ps).filter(function(u){return ps[u].online}),sp=spot();
+  ids.sort(function(a,b){return (sp&&b===sp.u)-(sp&&a===sp.u)});
+  $('#pplTitle').textContent=T('Trong phòng · '+ids.length,'In the room · '+ids.length,'参加中 · '+ids.length);
+  $('#pplList').innerHTML=ids.map(function(u){return PH.personRow(L,u,{src:s})}).join('');
+  var hs=s.hands||[];
+  $('#handList').innerHTML=hs.length?hs.map(function(u,i){return '<div class="ph-pr">'+TCN.avatar(TCN.user(u),'sm')+'<div class="grow"><div class="nm">'+esc(TCN.user(u).name)+(u===L.me?' ('+esc(T('bạn','you','自分'))+')':'')+'</div></div><span class="ph-pill warn">#'+(i+1)+'</span></div>'}).join(''):'<p class="t-sm muted" style="padding:var(--s2) 0">'+esc(T('Chưa ai giơ tay.','No one has raised a hand.','まだ誰も手を挙げていません。'))+'</p>';
+  $('#handSheet').innerHTML=(hs.length?hs.map(function(u,i){return '<div class="ph-pr">'+TCN.avatar(TCN.user(u),'sm')+'<div class="grow"><div class="nm">'+esc(TCN.user(u).name)+(u===L.me?' ('+esc(T('bạn','you','自分'))+')':'')+'</div></div><span class="ph-pill warn">#'+(i+1)+'</span></div>'}).join(''):'<p class="muted" style="padding:var(--s3) 0">'+esc(T('Chưa ai giơ tay.','No one has raised a hand.','まだ誰も手を挙げていません。'))+'</p>')+(hs.indexOf(L.me)>=0?'<button class="btn outline block mt4" id="sheetLower" type="button">'+esc(T('Hạ tay','Lower hand','手を下ろす'))+'</button>':'')}
+$('#handSheet').addEventListener('click',function(e){if(e.target.closest('#sheetLower')){L.hand(false);TCN.close()}});
+
+/* ----- phản ứng, giơ tay, bình luận ----- */
+function blocked(){var f=L.session().reactionsOff||S==='reactionsoff';return f&&!(L.isCoHost()&&S!=='reactionsoff')}
+function renderReact(){var rb=$('#rb'),en=ended(),o=off(),bl=blocked(),hs=(src.get().hands||[]),hi=hs.indexOf(L.me),canReact=!bl&&!o&&!en;
+  rb.classList.toggle('hide',en);rb.classList.toggle('blocked',bl||o);
+  var note=$('#rNote'),host=PH.first(L.session().host);
+  if(bl){note.classList.remove('hide');note.innerHTML=TCN.icon('bell_off')+'<span>'+esc(T(host+' đã tắt phản ứng khi thuyết trình','Reactions are off while '+host+' is presenting',host+'が発表中のためリアクションはオフです'))+'</span>'}
+  else if(o){note.classList.remove('hide');note.innerHTML=TCN.icon('cloud_off')+'<span>'+esc(T('Cần có mạng để thả phản ứng và giơ tay','You need a connection to react or raise a hand','リアクションと挙手にはオンライン接続が必要です'))+'</span>'}
+  else note.classList.add('hide');
+  var h='';['👍','❤️','🎉','❓'].forEach(function(e,i){var nm=[T('Thích','Like','いいね'),T('Yêu thích','Love','大好き'),T('Chúc mừng','Celebrate','お祝い'),T('Có câu hỏi','I have a question','質問あり')][i];
+    h+='<button class="pw-emo" type="button" data-emo="'+e+'" aria-label="'+esc(nm)+'"'+(canReact?'':' aria-disabled="true"')+'>'+e+'</button>'});
+  h+='<button class="pw-act pw-hand'+(hi>=0?' on':'')+'" type="button" id="btnHand"'+(canReact?'':' aria-disabled="true"')+' aria-pressed="'+(hi>=0?'true':'false')+'"><span class="em">✋</span><span>'+esc(hi>=0?T('Hạ tay · thứ '+(hi+1),'Lower hand · #'+(hi+1),'手を下ろす · '+(hi+1)+'番目'):T('Giơ tay','Raise hand','挙手'))+'</span></button>';
+  if(hs.length)h+='<button class="pw-act" type="button" id="btnQueue" data-open="mHands" aria-label="'+esc(T('Xem hàng đợi giơ tay','See raised hands','挙手の順番を見る'))+'"><span class="em">✋</span><b>'+hs.length+'</b></button>';
+  if(L.canComment())h+='<button class="pw-act" type="button" data-go="SCR-CMT-NEW">'+TCN.icon('comment','sm')+'<span>'+esc(T('Bình luận','Comment','コメント'))+'</span></button>';
+  else h+='<button class="pw-act lockd" type="button" data-open="dCmt" aria-label="'+esc(T('Bình luận bị khóa với vai trò Người xem','Comments are locked for the Viewer role','閲覧者はコメントできません'))+'">'+TCN.icon('lock','sm')+'<span>'+esc(T('Bình luận','Comment','コメント'))+'</span></button>';
+  $('#rbw').innerHTML=h}
+$('#rbw').addEventListener('click',function(e){var em=e.target.closest('[data-emo]'),hd=e.target.closest('#btnHand');
+  if(em){var rb=$('#rb');
+    if(blocked()||off()||ended()){shake(em);return}
+    if(Date.now()-lastRx<1500){shake(em);return}
+    lastRx=Date.now();L.react(em.getAttribute('data-emo'));rb.classList.remove('cool');void rb.offsetWidth;rb.classList.add('cool');setTimeout(function(){rb.classList.remove('cool')},1500);
+    me=em}
+  if(hd){if(blocked()||off()||ended()){shake(hd);return}var on=(src.get().hands||[]).indexOf(L.me)<0;L.hand(on);if(on)TCN.goal('live-hand');renderReact();renderPpl()}});
+var me=null;
+function shake(el){el.classList.remove('pw-shake');void el.offsetWidth;el.classList.add('pw-shake');if(blocked())TCN.toast({vi:'Điều phối đã tắt phản ứng',en:'The host turned reactions off',ja:'ホストがリアクションをオフにしています'});else if(off())TCN.toast({vi:'Đang ngoại tuyến, chưa thả được',en:'You’re offline, so this isn’t available',ja:'オフラインのため使えません'})}
+function bubble(r){if(src.frozen())return;var lay=$('#bubLay'),mine=r.u===L.me;if(lay.children.length>(low?5:22))return;
+  var d=document.createElement('div'),rect=lay.getBoundingClientRect(),w=rect.width,x;
+  if(mine&&me){var b=me.getBoundingClientRect();x=b.left+b.width/2-rect.left-16}else x=w*(.1+Math.random()*.78);
+  var rb=$('#rb').getBoundingClientRect();d.className='pw-bub'+(mine?' me':'');d.style.left=Math.max(4,Math.min(w-44,x))+'px';d.style.bottom=Math.round(rect.bottom-rb.top+6)+'px';d.style.setProperty('--dx',Math.round((Math.random()-.5)*60)+'px');
+  if(PH.reduce()){d.style.animation='pw-fade 1.2s linear forwards'}
+  d.innerHTML='<span>'+esc(r.e)+'</span>'+(mine?'':TCN.avatar(TCN.user(r.u),'xs'));lay.appendChild(d);setTimeout(function(){d.remove()},2500)}
+L.on('react',function(op){bubble(op.r)});
+
+/* ----- thanh trạng thái, ngoại tuyến, kết thúc ----- */
+var strip=$('#strip');
+function renderStrip(){PH.strip(strip,L,{})}
+PH.onTick(function(){PH.tickStrip(strip,L);var a=$('#agCard [data-agleft]');if(a){var ag=PH.agendaInfo(L);a.textContent=PH.leftLbl(ag.left);a.classList.toggle('warn',ag.left<0)}});
+function renderOff(){var o=off();$('#offBanner').classList.toggle('hide',!o);if(o)$('#offTx').textContent=T('Đang xem bản cũ lúc '+PH.hm(staleAt),'Viewing an older copy from '+PH.hm(staleAt),PH.hm(staleAt)+'の古いコピーを表示中');
+  $('#retryTx').textContent=retrying?T('Đang thử…','Trying…','接続中…'):T('Thử lại','Retry','再試行')}
+$('#btnRetry').addEventListener('click',function(){if(retrying)return;retrying=true;renderOff();
+  setTimeout(function(){retrying=false;if(off()){renderOff();TCN.toast({vi:'Vẫn chưa có mạng. Bản cũ vẫn xem được.',en:'Still offline. You can keep reading the older copy.',ja:'まだオフラインです。古いコピーは引き続き見られます。'})}else{onNet()}},1300)});
+function renderEnded(){var en=ended();var card=$('#endCard');$('#tabs').classList.toggle('hide',en);
+  if(!en){$('#pEnd').classList.add('hide');return}
+  var ms=src.get().minutes||[],c={decision:0,action:0,note:0,question:0};ms.forEach(function(m){c[m.lane]=(c[m.lane]||0)+1});var dur=PH.clock(PH.elapsed(L));
+  card.innerHTML='<div class="art">'+TCN.icon('flag','lg')+'</div><h2>'+esc(T('Họp đã kết thúc','The meeting has ended','会議は終了しました'))+'</h2><p>'+esc(T('Cuộc họp kéo dài '+dur+'. Biên bản và bảng được giữ lại để xem.','The meeting lasted '+dur+'. The minutes and board are kept for viewing.','会議時間は'+dur+'でした。議事録とボードは閲覧用に保存されています。'))+'</p><div class="pw-stats">'+PH.LANES.map(function(l){return '<span class="ph-lane l-'+l.id+'">'+TCN.icon(l.icon)+'<span>'+esc(T(l.vi,l.en,l.ja))+' '+(c[l.id]||0)+'</span></span>'}).join('')+'</div><button class="btn primary" data-go="SCR-LIVE-END">'+esc(T('Xem tóm tắt','See summary','サマリーを見る'))+'</button><button class="btn outline" data-go="SCR-EVN-NOTE">'+esc(T('Mở ghi chú sự kiện','Open the event note','予定のノートを開く'))+'</button>';
+  ['pBoard','pMin','pPpl'].forEach(function(id){$('#'+id).classList.add('hide')});$('#pEnd').classList.remove('hide')}
+
+/* ----- vẽ lại tổng hợp ----- */
+function renderAll(){$('#ttl').textContent=L.session().title;renderStrip();renderOff();renderFollow();renderBoardUI();renderMin();renderPpl();renderReact();renderEnded();if(!ended())setPane(pane,true)}
+var rt=0;function soon(){if(rt)return;rt=setTimeout(function(){rt=0;if(off()&&!src.frozen()){staleAt=Date.now();src.freeze()}renderStrip();renderMin();renderPpl();renderReact();renderBoardUI()},40)}
+['minute','minuteDel','join','leave','mode','busy','change','hand','stroke','sticky'].forEach(function(ev){L.on(ev,function(){if(src.frozen())return;if(ev==='busy'){updatePen();renderPpl();return}soon()})});
+L.on('session',function(){if(src.frozen())return;if(ended()){renderStrip();renderEnded();renderReact();return}
+  var sp=spot();if(following&&sp)applyFollow(true);else updatePbox();renderFollow();renderBoardUI();renderStrip();renderReact();renderMin()});
+window.addEventListener('ph:net',onNet);
+function onNet(){if(off()){if(!src.frozen()){staleAt=Date.now();src.freeze()}}else if(src.frozen()){src.thaw();B.live={};if(low)snap();var sp=spot();if(following&&sp)applyFollow(true);B.kick();TCN.toast({vi:'Đã cập nhật bản mới nhất',en:'Caught up with the latest',ja:'最新の状態に更新しました'})}
+  renderAll()}
+window.addEventListener('tcn:params',function(){if(off()&&!src.frozen()){staleAt=Date.now();src.freeze()}else if(!off()&&src.frozen()){src.thaw()}renderAll();B.kick()});
+window.addEventListener('resize',function(){setPane(pane,true)});
+
+if(S==='offline'){staleAt=Date.now()-3*60000;src.freeze()}
+if(S==='lowdata')setLow(true);
+if(PH.ended(L)){}
+renderAll();
+var sp0=spot();if(sp0){B.frame=sp0.f;B.camTo({x:800,y:500,z:1},0);if(following){setTimeout(function(){applyFollow(true)},500)}else{B.camTo({x:800,y:500,z:1},0);updatePbox()}}
+})();
+</script>
+</body>
+</html>

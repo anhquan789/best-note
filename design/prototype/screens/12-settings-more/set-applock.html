@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khóa ứng dụng</title>
+<meta name="scr-id" content="SCR-SET-APPLOCK">
+<meta name="scr-title" content="Thiết lập khóa ứng dụng">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-09,CS-01,US-0105">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,set,confirm,success,wrong,locked,forgot">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ac.css">
+<style>
+/* ===== SET-APPLOCK (tiền tố al-) ===== */
+.al-col{max-width:460px;margin:0 auto;width:100%;padding:var(--s4) var(--s5) var(--s8);display:flex;flex-direction:column;gap:var(--s4)}
+.al-view{display:none;flex-direction:column;gap:var(--s4);animation:ac-rise var(--dur-3) var(--ease) both}
+.al-view.show{display:flex}
+.al-center{align-items:center;text-align:center}
+.al-h1{font-size:var(--t-title);font-weight:780;letter-spacing:-.01em;line-height:1.2}
+.al-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.al-art{position:relative;width:132px;height:132px;margin:var(--s2) auto 0;display:flex;align-items:center;justify-content:center}
+.al-art::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--primary),var(--accent),var(--primary-soft),var(--primary));animation:ac-spin 9s linear infinite;-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.al-art b{width:92px;height:92px;border-radius:30px;background:var(--surface);box-shadow:var(--shadow-2);display:flex;align-items:center;justify-content:center;color:var(--primary);position:relative}
+.al-art b svg{width:44px;height:44px}
+.al-art.done::before{animation:none;background:var(--success);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.al-art.done b{color:var(--success);animation:ac-pop var(--dur-3) var(--ease-spring)}
+.al-pts{display:flex;flex-direction:column;gap:var(--s3);text-align:left;width:100%}
+.al-pt{display:flex;gap:var(--s3);align-items:flex-start;line-height:1.45}
+.al-pt .pi{width:32px;height:32px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.al-limits{width:100%;text-align:left}
+.al-limits ul{margin:var(--s2) 0 0;padding-left:var(--s5);display:flex;flex-direction:column;gap:6px}
+.al-limits b{display:block}
+.al-btns{display:flex;flex-direction:column;gap:var(--s2);width:100%}
+.al-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--primary);font-weight:650;padding:0 var(--s3)}
+
+/* chấm mã + bàn phím */
+.al-dots{display:flex;gap:var(--s3);justify-content:center;padding:var(--s3) 0;min-height:44px;align-items:center}
+.al-dots i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink-3);transition:background var(--dur-2),box-shadow var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.al-dots i.on{background:var(--primary);box-shadow:inset 0 0 0 2px var(--primary);transform:scale(1.18)}
+.al-dots.bad i.on{background:var(--danger);box-shadow:inset 0 0 0 2px var(--danger)}
+.al-dots.good i.on{background:var(--success);box-shadow:inset 0 0 0 2px var(--success)}
+.al-msg{min-height:calc(var(--t-sm)*2.9);font-size:var(--t-sm);text-align:center;color:var(--ink-3);line-height:1.4}
+.al-msg.bad{color:var(--danger);font-weight:650}.al-msg.ok{color:var(--success);font-weight:650}
+.al-pad{display:grid;grid-template-columns:repeat(3,clamp(60px,20vw,76px));gap:var(--s3) clamp(14px,5vw,28px);justify-content:center;margin:0 auto}
+.al-key{width:100%;aspect-ratio:1;min-height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--t-title);font-weight:650;background:var(--surface-2);color:var(--ink);transition:transform var(--dur-1) var(--ease),background var(--dur-1);font-variant-numeric:tabular-nums}
+.al-key:active,.al-key.press{transform:scale(.9);background:var(--primary-soft)}
+.al-key.al-ghost{background:transparent;pointer-events:none}
+.al-key.al-del,.al-key.al-bk{background:transparent;color:var(--ink-2)}
+.al-key[disabled]{opacity:.35;pointer-events:none}
+.al-steps{margin:0 auto}
+.al-bio{display:flex;gap:var(--s3);align-items:center;padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);width:100%;text-align:left}
+.al-bio .bi{width:48px;height:48px;border-radius:16px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.al-bio.on{box-shadow:inset 0 0 0 1.5px var(--success)}
+.al-bio.on .bi{background:var(--success-soft);color:var(--success)}
+
+/* màn hình khóa giả */
+.al-lock{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;padding:calc(var(--safe-top) + var(--s6)) var(--s5) calc(var(--safe-bottom) + var(--s5));overflow-y:auto;transform:translateY(100%);transition:transform var(--dur-3) var(--ease);gap:var(--s3)}
+.al-lock.show{transform:none}
+.al-lock .al-x{position:absolute;right:var(--s2);top:calc(var(--safe-top) + var(--s2));color:inherit;opacity:.85}
+.al-lock .al-clock{font-size:clamp(40px,12vw,60px);font-weight:300;letter-spacing:-.02em;line-height:1;margin-top:var(--s5);font-variant-numeric:tabular-nums}
+.al-lock .al-date{opacity:.85;font-size:var(--t-sm)}
+.al-lock .al-appic{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,currentColor 18%,transparent);display:flex;align-items:center;justify-content:center;margin-top:var(--s4)}
+.al-lock .al-lt{font-weight:700;font-size:var(--t-h);text-align:center}
+.al-lock .al-dots i{box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 70%,transparent)}
+.al-lock .al-dots i.on{background:currentColor;box-shadow:inset 0 0 0 2px currentColor}
+.al-lock .al-dots.bad i.on{background:var(--danger);box-shadow:inset 0 0 0 2px var(--danger)}
+.al-lock .al-msg{color:inherit;opacity:.9}
+.al-lock .al-msg.bad{color:var(--danger-soft);opacity:1}
+.al-lock .al-key{background:color-mix(in srgb,currentColor 16%,transparent);color:inherit}
+.al-lock .al-key.al-del,.al-lock .al-key.al-bk{background:transparent}
+.al-lock .al-key:active{background:color-mix(in srgb,currentColor 32%,transparent)}
+.al-lock .al-link{color:inherit;opacity:.9}
+.al-lock .grow{flex:1 1 var(--s2)}
+
+/* quét sinh trắc giả */
+.al-scan{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:var(--scrim);padding:var(--s5)}
+.al-scan.show{display:flex;animation:ac-pop var(--dur-2) var(--ease-spring) both}
+.al-scan .os-card{width:min(280px,100%);display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s6) var(--s5)}
+.al-scan .sg{position:relative;width:104px;height:104px;display:flex;align-items:center;justify-content:center;color:var(--primary);border-radius:28px}
+.al-scan .sg svg{width:64px;height:64px;position:relative;z-index:1}
+.al-scan .sg::before{content:"";position:absolute;inset:0;border-radius:28px;box-shadow:inset 0 0 0 3px var(--primary);opacity:.35}
+.al-scan .line{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:var(--primary);box-shadow:0 0 14px var(--primary);animation:al-scan 1s ease-in-out infinite alternate;top:12px}
+@keyframes al-scan{to{top:calc(100% - 15px)}}
+.al-scan.and .sg{border-radius:50%}.al-scan.and .sg::before,.al-scan.and .sg::after{border-radius:50%}
+.al-scan.and .line{display:none}
+.al-scan.and .sg::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--primary);animation:al-ring 1.1s ease-out infinite}
+@keyframes al-ring{from{transform:scale(.8);opacity:.8}to{transform:scale(1.4);opacity:0}}
+.al-scan.ok .sg{color:var(--success)}.al-scan.ok .line,.al-scan.ok .sg::after{display:none}
+.al-scan.ok .sg::before{box-shadow:inset 0 0 0 3px var(--success);opacity:1}
+.al-scan.fail .sg{color:var(--danger);animation:ac-shake .42s ease}.al-scan.fail .line,.al-scan.fail .sg::after{display:none}
+.al-scan .sn{font-weight:700;font-size:var(--t-h)}
+.al-scan .ss{font-size:var(--t-sm);opacity:.8}
+.al-tests{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.al-tests .btn{flex:1 1 150px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" id="btnBack" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Khóa ứng dụng" data-en="App lock" data-ja="アプリロック">Khóa ứng dụng</h1>
+  </header>
+  <div class="content" id="scroller"><div class="al-col">
+
+    <!-- ===== giới thiệu (chưa có mã) ===== -->
+    <section class="al-view al-center" id="vIntro">
+      <div class="al-art"><b><i data-icon="lock"></i></b></div>
+      <h2 class="al-h1" data-vi="Khóa app bằng mã 6 số" data-en="Lock the app with a 6-digit code" data-ja="6桁のコードでアプリをロック">Khóa app bằng mã 6 số</h2>
+      <p class="al-sub" data-vi="Ba bước, khoảng 30 giây. Bạn đổi hoặc tắt được bất cứ lúc nào." data-en="Three steps, about 30 seconds. Change or turn it off any time." data-ja="3ステップ、約30秒。いつでも変更・オフにできます。">Ba bước, khoảng 30 giây. Bạn đổi hoặc tắt được bất cứ lúc nào.</p>
+      <div class="al-pts">
+        <div class="al-pt"><span class="pi"><i data-icon="lock" data-c="sm"></i></span><span data-vi="Hỏi mã mỗi khi bạn mở app, sau khoảng thời gian bạn chọn." data-en="Asks for your code when you open the app, after the delay you choose." data-ja="アプリを開くたびに、選んだ時間の後でコードを求めます。">Hỏi mã mỗi khi bạn mở app, sau khoảng thời gian bạn chọn.</span></div>
+        <div class="al-pt"><span class="pi" id="ptBio"></span><span id="ptBioT"></span></div>
+        <div class="al-pt"><span class="pi"><i data-icon="phone" data-c="sm"></i></span><span data-vi="Mã chỉ nằm trên máy này, không gửi lên máy chủ." data-en="The code stays on this device and is never sent to our servers." data-ja="コードはこの端末内にのみ保存され、サーバーには送信されません。">Mã chỉ nằm trên máy này, không gửi lên máy chủ.</span></div>
+      </div>
+      <div class="ac-note warn al-limits"><i data-icon="alert" data-c="sm"></i><div><b data-vi="Hãy biết giới hạn" data-en="Know the limits" data-ja="制限を知っておきましょう">Hãy biết giới hạn</b>
+        <ul><li data-vi="Mã chỉ che app trên máy này, không mã hóa dữ liệu." data-en="The code only covers the app on this device; it doesn’t encrypt data." data-ja="コードはこの端末のアプリを隠すだけで、データは暗号化しません。">Mã chỉ che app trên máy này, không mã hóa dữ liệu.</li><li data-vi="Không thay cho khóa màn hình của điện thoại — hãy giữ cả hai." data-en="It doesn’t replace your phone’s screen lock — keep both." data-ja="端末の画面ロックの代わりにはなりません。両方お使いください。">Không thay cho khóa màn hình của điện thoại — hãy giữ cả hai.</li><li data-vi="Quên mã thì phải đăng xuất rồi đăng nhập lại; thay đổi chưa đồng bộ trên máy này có thể mất." data-en="If you forget it you must sign out and back in; unsynced changes on this device may be lost." data-ja="忘れた場合はログアウトして再ログインが必要で、この端末の未同期の変更は失われることがあります。">Quên mã thì phải đăng xuất rồi đăng nhập lại; thay đổi chưa đồng bộ trên máy này có thể mất.</li><li data-vi="Mỗi máy có mã riêng; máy khác của bạn không bị ảnh hưởng." data-en="Each device has its own code; your other devices aren’t affected." data-ja="コードは端末ごとに別です。他の端末には影響しません。">Mỗi máy có mã riêng; máy khác của bạn không bị ảnh hưởng.</li></ul></div></div>
+      <div class="al-btns"><button class="btn primary block" id="btnStart"><i data-icon="key" data-c="sm"></i><span data-vi="Tạo mã 6 số" data-en="Create a 6-digit code" data-ja="6桁のコードを作成">Tạo mã 6 số</span></button><button class="al-link" data-go="SCR-SET-SECURITY" data-t="pop"><span data-vi="Để sau" data-en="Not now" data-ja="あとで">Để sau</span></button></div>
+    </section>
+
+    <!-- ===== bước 1–2: tạo và xác nhận mã ===== -->
+    <section class="al-view al-center" id="vSet">
+      <div class="stepper al-steps" id="steps" role="img" aria-label=""><i></i><i></i><i></i></div>
+      <h2 class="al-h1" id="setT"></h2>
+      <p class="al-sub" id="setS"></p>
+      <div class="al-dots" id="dotsSet" role="img" aria-label=""><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="al-msg" id="setM" aria-live="polite"></div>
+      <div class="al-pad" id="padSet"></div>
+      <button class="al-link hide" id="btnRedo"><span data-vi="Chọn mã khác" data-en="Choose a different code" data-ja="別のコードにする">Chọn mã khác</span></button>
+    </section>
+
+    <!-- ===== bước 3: xong + sinh trắc ===== -->
+    <section class="al-view al-center" id="vDone">
+      <div class="stepper al-steps" id="steps3" role="img" aria-label=""><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <div class="al-art done"><b><i data-icon="check"></i></b></div>
+      <h2 class="al-h1" data-vi="Đã bật khóa ứng dụng" data-en="App lock is on" data-ja="アプリロックをオンにしました">Đã bật khóa ứng dụng</h2>
+      <p class="al-sub" id="doneS"></p>
+      <div class="al-bio" id="bioCard"><span class="bi" id="bioIc"></span><div class="grow"><div class="bold" id="bioT"></div><div class="t-sm muted" id="bioS"></div></div><button class="btn sm tonal" id="bioBtn"></button></div>
+      <div class="al-btns"><button class="btn tonal block" id="btnTest1"><i data-icon="lock" data-c="sm"></i><span data-vi="Thử khóa ngay" data-en="Try the lock now" data-ja="今すぐロックを試す">Thử khóa ngay</span></button><button class="btn primary block" data-go="SCR-SET-SECURITY" data-t="pop"><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button></div>
+    </section>
+
+    <!-- ===== quản lý (đã có mã) ===== -->
+    <section class="al-view" id="vManage">
+      <div class="al-center" style="display:flex;flex-direction:column;gap:var(--s2)"><div class="al-art" style="width:104px;height:104px"><b style="width:72px;height:72px;border-radius:24px" id="mgIc"></b></div><h2 class="al-h1" id="mgT"></h2><p class="al-sub" id="mgS"></p></div>
+      <div class="list" style="margin:0">
+        <div class="list-item ac-row ac-swrow"><span class="lead primary" id="mgBioIc"></span><span class="txt"><span class="t1" id="mgBioT"></span><span class="t2" data-vi="Mở nhanh khi bạn nhìn hoặc chạm; luôn có mã dự phòng" data-en="Unlock quickly with a look or touch; your code is always the fallback" data-ja="見るか触れるだけですばやく解除。コードは常にバックアップです">Mở nhanh khi bạn nhìn hoặc chạm; luôn có mã dự phòng</span></span><span class="trail"><span class="switch-hit"><span class="switch" id="bioSw" role="switch" tabindex="0" aria-checked="false" aria-label="Face ID"></span></span></span></div>
+        <button class="list-item ac-row" id="mgChange"><span class="lead"><i data-icon="key"></i></span><span class="txt"><span class="t1" data-vi="Đổi mã" data-en="Change code" data-ja="コードを変更">Đổi mã</span><span class="t2" data-vi="Đặt mã 6 số mới" data-en="Set a new 6-digit code" data-ja="新しい6桁のコードを設定">Đặt mã 6 số mới</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+        <button class="list-item ac-row" id="mgForgot"><span class="lead"><i data-icon="help"></i></span><span class="txt"><span class="t1" data-vi="Quên mã?" data-en="Forgot the code?" data-ja="コードを忘れた場合">Quên mã?</span><span class="t2" data-vi="Cách vào lại mà không mất dữ liệu trên máy chủ" data-en="How to get back in without losing server data" data-ja="サーバー上のデータを失わずに戻る方法">Cách vào lại mà không mất dữ liệu trên máy chủ</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+        <button class="list-item ac-row" data-go="SCR-SET-SECURITY" data-t="pop"><span class="lead"><i data-icon="clock"></i></span><span class="txt"><span class="t1" data-vi="Khóa sau bao lâu, ẩn khi chuyển app" data-en="Lock delay, hide in app switcher" data-ja="ロックまでの時間・切替時の非表示">Khóa sau bao lâu, ẩn khi chuyển app</span><span class="t2" data-vi="Ở màn Bảo mật" data-en="On the Security screen" data-ja="セキュリティ画面で設定">Ở màn Bảo mật</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      </div>
+      <button class="btn primary block" id="btnTest2"><i data-icon="lock" data-c="sm"></i><span data-vi="Thử khóa ngay" data-en="Try the lock now" data-ja="今すぐロックを試す">Thử khóa ngay</span></button>
+      <button class="btn danger-soft block" id="btnOff"><i data-icon="unlock" data-c="sm"></i><span data-vi="Tắt khóa ứng dụng" data-en="Turn off app lock" data-ja="アプリロックをオフにする">Tắt khóa ứng dụng</span></button>
+    </section>
+
+    <!-- ===== quên mã ===== -->
+    <section class="al-view" id="vForgot">
+      <div class="al-center" style="display:flex;flex-direction:column;gap:var(--s3)"><div class="al-art" style="width:104px;height:104px"><b style="width:72px;height:72px;border-radius:24px"><i data-icon="key"></i></b></div><h2 class="al-h1" data-vi="Quên mã? Vẫn vào lại được" data-en="Forgot your code? You can still get back in" data-ja="コードを忘れても、戻れます">Quên mã? Vẫn vào lại được</h2></div>
+      <div class="ac-card"><div class="al-pts">
+        <div class="al-pt"><span class="pi"><i data-icon="logout" data-c="sm"></i></span><span data-vi="Đăng xuất khỏi app trên máy này. Mã khóa sẽ bị xóa cùng lúc." data-en="Sign out of the app on this device. The lock code is erased with it." data-ja="この端末のアプリからログアウトします。ロックのコードも同時に消えます。">Đăng xuất khỏi app trên máy này. Mã khóa sẽ bị xóa cùng lúc.</span></div>
+        <div class="al-pt"><span class="pi"><i data-icon="login" data-c="sm"></i></span><span data-vi="Đăng nhập lại bằng Google hoặc Apple, rồi đặt mã mới nếu muốn." data-en="Sign in again with Google or Apple, then set a new code if you like." data-ja="GoogleまたはAppleで再ログインし、必要なら新しいコードを設定します。">Đăng nhập lại bằng Google hoặc Apple, rồi đặt mã mới nếu muốn.</span></div>
+        <div class="al-pt"><span class="pi"><i data-icon="cloud" data-c="sm"></i></span><span data-vi="Dữ liệu trên máy chủ không mất — ghi chú và lịch về lại ngay sau khi đăng nhập." data-en="Nothing on the server is lost — your notes and calendar come back right after you sign in." data-ja="サーバー上のデータは失われません。ログイン後すぐにノートとカレンダーが戻ります。">Dữ liệu trên máy chủ không mất — ghi chú và lịch về lại ngay sau khi đăng nhập.</span></div></div></div>
+      <div class="ac-note warn"><i data-icon="alert" data-c="sm"></i><span data-vi="Thay đổi chưa đồng bộ trên máy này (nếu có) sẽ không gửi được. Màn đăng xuất sẽ cho bạn biết có bao nhiêu thay đổi như vậy." data-en="Changes on this device that haven’t synced (if any) can’t be sent. The sign-out screen tells you how many there are." data-ja="この端末の未同期の変更（ある場合）は送信できません。ログアウト画面で件数をお知らせします。">Thay đổi chưa đồng bộ trên máy này (nếu có) sẽ không gửi được. Màn đăng xuất sẽ cho bạn biết có bao nhiêu thay đổi như vậy.</span></div>
+      <div class="al-btns"><button class="btn danger block" id="btnForgotGo" data-go="SCR-AUTH-LOGOUT"><i data-icon="logout" data-c="sm"></i><span data-vi="Đăng xuất và đăng nhập lại" data-en="Sign out and sign in again" data-ja="ログアウトして再ログイン">Đăng xuất và đăng nhập lại</span></button><button class="al-link" id="btnForgotBack"><span data-vi="Thử nhập mã lại" data-en="Try the code again" data-ja="もう一度コードを入力">Thử nhập mã lại</span></button></div>
+    </section>
+
+    <details class="ac-sim" style="margin:0"><summary><i data-icon="settings" data-c="sm"></i><span data-vi="Mô phỏng (dành cho người thử)" data-en="Simulation (for testers)" data-ja="シミュレーション（テスト用）">Mô phỏng (dành cho người thử)</span></summary>
+      <p class="t-xs muted" style="padding-bottom:var(--s2)" id="simHint"></p>
+      <div class="ac-simrow al-tests"><button class="btn outline sm" id="simPlat"></button><button class="btn outline sm" id="simBioFail"></button><button class="btn outline sm" id="simSkip"><span data-vi="Bỏ qua thời gian chờ" data-en="Skip the wait" data-ja="待ち時間をスキップ">Bỏ qua thời gian chờ</span></button><button class="btn outline sm" id="simClear"><span data-vi="Xóa mã và Face ID đã đặt" data-en="Clear saved code and biometrics" data-ja="設定済みのコードと生体認証を消す">Xóa mã và Face ID đã đặt</span></button></div></details>
+  </div></div>
+</div></div>
+
+<!-- màn hình khóa giả -->
+<div class="al-lock lock-bg" id="lockScr" role="dialog" aria-modal="true" data-al-vi="Màn hình khóa thử" data-al-en="Test lock screen" data-al-ja="ロック画面のテスト" aria-label="Màn hình khóa thử">
+  <button class="icon-btn al-x" id="lockX" data-al-vi="Đóng thử nghiệm" data-al-en="Close the test" data-al-ja="テストを閉じる" aria-label="Đóng thử nghiệm"><i data-icon="x"></i></button>
+  <div class="al-clock">9:41</div><div class="al-date" id="lockDate"></div>
+  <div class="al-appic"><i data-icon="lock"></i></div>
+  <div class="al-lt" id="lockT"></div>
+  <div class="al-dots" id="dotsLock" role="img" aria-label=""><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="al-msg" id="lockM" aria-live="polite"></div>
+  <div class="al-pad" id="padLock"></div>
+  <div class="grow"></div>
+  <button class="al-link" id="lockForgot"><span data-vi="Quên mã?" data-en="Forgot code?" data-ja="コードを忘れた場合">Quên mã?</span></button>
+</div>
+<!-- quét sinh trắc giả -->
+<div class="al-scan" id="scan" role="dialog" aria-modal="true"><div class="os-card"><div class="sg" id="scanG"></div><div class="sn" id="scanN"></div><div class="ss" id="scanS" aria-live="polite"></div><button class="btn sm outline hide" id="scanX"><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button></div></div>
+
+<div class="dialog" id="dOff"><h3 data-vi="Tắt khóa ứng dụng?" data-en="Turn off app lock?" data-ja="アプリロックをオフにしますか？">Tắt khóa ứng dụng?</h3><p data-vi="Từ giờ, ai cầm máy đang mở khóa của bạn đều mở được app và đọc ghi chú. Bạn Hoàn tác được ngay sau đó." data-en="From now on, anyone holding your unlocked device can open the app and read your notes. You can undo this right after." data-ja="今後は、ロック解除済みの端末を持つ人なら誰でもアプリを開いてノートを読めます。直後なら元に戻せます。">Từ giờ, ai cầm máy đang mở khóa của bạn đều mở được app và đọc ghi chú. Bạn Hoàn tác được ngay sau đó.</p><div class="d-actions"><button class="btn text" data-close><span data-vi="Giữ khóa" data-en="Keep it on" data-ja="オンのまま">Giữ khóa</span></button><button class="btn danger" id="dOffOk"><span data-vi="Tắt khóa" data-en="Turn off" data-ja="オフにする">Tắt khóa</span></button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_ac.js"></script>
+<script>
+(function(){
+var t=AC.t,$=AC.$,$$=AC.$$;
+var state=TCN.params.state;
+var fast=TCN.params.motion==='1';
+var DEMO='246810';
+function code(){return AC.ls('code','')}
+function testCode(){return code()||DEMO}
+function weak(c){return /^(\d)\1{5}$/.test(c)||'0123456789012345'.indexOf(c)>=0||'9876543210987654'.indexOf(c)>=0}
+
+/* ----- bàn phím tự vẽ + chấm ----- */
+function buildPad(el,withBio,onKey){
+  var h='';
+  for(var n=1;n<=9;n++)h+='<button class="al-key" data-k="'+n+'" aria-label="'+n+'">'+n+'</button>';
+  h+=withBio?'<button class="al-key al-bk" data-k="bio" aria-label="'+AC.esc(AC.bioName())+'">'+AC.bioIcon()+'</button>':'<span class="al-key al-ghost" aria-hidden="true"></span>';
+  h+='<button class="al-key" data-k="0" aria-label="0">0</button><button class="al-key al-del" data-k="del" aria-label="'+AC.esc(t('Xóa số cuối','Delete last digit','最後の数字を削除'))+'">'+TCN.icon('chevron_l')+'</button>';
+  el.innerHTML=h;
+  el.onclick=function(e){var b=e.target.closest('[data-k]');if(b&&!b.disabled)onKey(b.getAttribute('data-k'))};
+}
+function paint(dotsEl,n,cls){
+  $$('i',dotsEl).forEach(function(d,i){d.classList.toggle('on',i<n)});
+  dotsEl.classList.remove('bad','good');if(cls)dotsEl.classList.add(cls);
+  dotsEl.setAttribute('aria-label',t(n+' trên 6 số đã nhập',n+' of 6 digits entered',n+'/6桁入力済み'));
+}
+function shake(el){el.classList.remove('ac-shake');void el.offsetWidth;el.classList.add('ac-shake')}
+function msg(el,txt,cls){el.textContent=txt||'';el.className=el.className.replace(/\b(bad|ok)\b/g,'').trim();if(cls)el.classList.add(cls)}
+
+/* ----- các màn ----- */
+var views=['vIntro','vSet','vDone','vManage','vForgot'];
+var S={view:'',step:1,buf:'',first:''};
+function show(v){
+  S.view=v;views.forEach(function(id){$('#'+id).classList.toggle('show',id===v)});
+  var c=$('#scroller');if(c)c.scrollTo({top:0,behavior:'auto'});
+  if(v==='vSet')renderSet();if(v==='vDone')renderDone();if(v==='vManage')renderManage();if(v==='vIntro')renderIntro();
+  var a=$('#'+v);a.style.animation='none';void a.offsetWidth;a.style.animation='';
+  TCN.audit&&TCN.audit();
+}
+function renderIntro(){
+  $('#ptBio').innerHTML=TCN.icon('shield','sm');
+  $('#ptBioT').textContent=t('Mở nhanh bằng '+AC.bioName()+' nếu máy hỗ trợ — tùy chọn, luôn có mã dự phòng.','Quick unlock with '+AC.bioName()+' if your device supports it — optional, your code is always the fallback.','対応端末では'+AC.bioName()+'ですばやく解除できます（任意）。コードは常にバックアップです。');
+}
+function renderSet(){
+  $('#steps').setAttribute('aria-label',t('Bước '+S.step+' trên 3','Step '+S.step+' of 3','ステップ'+S.step+'／3'));
+  $$('#steps i').forEach(function(d,i){d.classList.toggle('on',i===S.step-1)});
+  $('#setT').textContent=S.step===1?t('Chọn mã 6 số','Choose a 6-digit code','6桁のコードを決める'):t('Nhập lại để xác nhận','Enter it again to confirm','もう一度入力して確認');
+  $('#setS').textContent=S.step===1?t('Tránh ngày sinh hoặc dãy như 123456 — những mã dễ đoán sẽ bị từ chối.','Avoid birthdays and runs like 123456 — easy-to-guess codes are rejected.','誕生日や123456のような連番は避けてください。推測されやすいコードは受け付けません。'):t('Nhập đúng mã vừa chọn. Chưa lưu gì cho tới khi hai lần khớp nhau.','Type the code you just chose. Nothing is saved until both entries match.','先ほど決めたコードを入力してください。2回が一致するまで保存されません。');
+  $('#btnRedo').classList.toggle('hide',S.step!==2);
+  paint($('#dotsSet'),S.buf.length);
+}
+function startSet(step){S.step=step;S.buf='';if(step===1)S.first='';msg($('#setM'),'');show('vSet')}
+function setKey(k){
+  if(S.view!=='vSet')return;
+  if(k==='del'){S.buf=S.buf.slice(0,-1);paint($('#dotsSet'),S.buf.length);return}
+  if(k==='bio'||S.buf.length>=6)return;
+  S.buf+=k;AC.vibrate(8);paint($('#dotsSet'),S.buf.length);
+  if(S.buf.length===6)setTimeout(setSubmit,fast?0:200);
+}
+function setSubmit(){
+  var d=$('#dotsSet'),m=$('#setM');
+  if(S.step===1){
+    if(weak(S.buf)){paint(d,6,'bad');shake(d);AC.vibrate([40,40,40]);msg(m,t('Mã này dễ đoán. Hãy chọn mã khác.','That code is easy to guess. Pick another one.','このコードは推測されやすいです。別のコードを選んでください。'),'bad');setTimeout(function(){S.buf='';paint(d,0)},fast?0:520);return}
+    S.first=S.buf;S.buf='';msg(m,'');S.step=2;
+    paint(d,6,'good');setTimeout(function(){renderSet();var v=$('#vSet');v.style.animation='none';void v.offsetWidth;v.style.animation=''},fast?0:260);
+  }else{
+    if(S.buf===S.first){
+      paint(d,6,'good');
+      AC.lsSet('code',S.first);TCNPrefs.set('priv.applock',true);
+      setTimeout(function(){show('vDone')},fast?0:380);
+    }else{
+      paint(d,6,'bad');shake(d);AC.vibrate([40,40,40]);msg(m,t('Hai mã chưa khớp. Thử lại nhé, hoặc chọn mã khác.','The two codes don’t match. Try again, or choose a different code.','2つのコードが一致しません。もう一度入力するか、別のコードにしてください。'),'bad');
+      setTimeout(function(){S.buf='';paint(d,0)},fast?0:520);
+    }
+  }
+}
+$('#btnRedo').addEventListener('click',function(){startSet(1)});
+$('#btnStart').addEventListener('click',function(){startSet(1)});
+
+/* sinh trắc (mô phỏng) */
+function scanSim(done){
+  var and=AC.plat()==='android',el=$('#scan');
+  el.className='al-scan show'+(and?' and':'');
+  $('#scanG').innerHTML=(and?AC.fingerSvg:AC.faceSvg)+'<span class="line"></span>';
+  $('#scanN').textContent=and?t('Vân tay','Fingerprint','指紋'):'Face ID';
+  $('#scanS').textContent=and?t('Chạm vào cảm biến vân tay','Touch the fingerprint sensor','指紋センサーに触れてください'):t('Nhìn thẳng vào màn hình','Look at the screen','画面を見てください');
+  $('#scanX').classList.remove('hide');
+  var cancelled=false;$('#scanX').onclick=function(){cancelled=true;el.className='al-scan';done(false,'cancel')};
+  setTimeout(function(){
+    if(cancelled)return;
+    if(AC.ls('bioFail',false)){
+      el.classList.add('fail');$('#scanS').textContent=t('Không nhận ra. Hãy thử lại hoặc dùng mã.','Not recognised. Try again or use your code.','認識できません。もう一度試すか、コードを使ってください。');AC.vibrate([40,40,40]);
+      setTimeout(function(){el.className='al-scan';done(false,'fail')},fast?0:1100);
+    }else{
+      el.classList.add('ok');$('#scanG').innerHTML=TCN.icon('check','lg');$('#scanS').textContent=t('Đã nhận ra','Recognised','認識しました');AC.vibrate(20);
+      setTimeout(function(){el.className='al-scan';done(true)},fast?0:650);
+    }
+  },fast?0:1400);
+}
+function bioOn(){return !!AC.ls('bio',false)}
+function renderBioCard(){
+  var on=bioOn(),name=AC.bioName();
+  $('#bioCard').classList.toggle('on',on);
+  $('#bioIc').innerHTML=AC.bioIcon();
+  $('#bioT').textContent=on?t(name+' đã bật','Unlock with '+name+' is on',name+'をオンにしました'):t('Mở nhanh bằng '+name,'Unlock quickly with '+name,name+'ですばやく解除');
+  $('#bioS').textContent=on?t('Luôn có mã dự phòng.','Your code is always the fallback.','コードは常にバックアップです。'):t('Tùy chọn. Bạn bật sau cũng được.','Optional. You can turn it on later.','任意です。あとからでもオンにできます。');
+  var b=$('#bioBtn');b.textContent=on?t('Tắt','Turn off','オフ'):t('Bật','Turn on','オン');b.className='btn sm '+(on?'outline':'tonal');
+}
+function renderDone(){
+  $('#doneS').textContent=t('Từ lần mở app tới, bạn sẽ được hỏi mã. Chỉ còn một bước nhỏ: mở nhanh bằng '+AC.bioName()+'.','From the next time you open the app, you’ll be asked for your code. One small step left: quick unlock with '+AC.bioName()+'.','次回アプリを開くときからコードを求められます。あと1つ、'+AC.bioName()+'での解除を設定できます。');
+  $('#steps3').setAttribute('aria-label',t('Hoàn tất 3 bước','All 3 steps done','3ステップ完了'));
+  renderBioCard();
+}
+$('#bioBtn').addEventListener('click',function(){
+  if(bioOn()){AC.lsSet('bio',false);renderBioCard();TCN.toast({vi:'Đã tắt '+AC.bioName(),en:'Turned off '+AC.bioName(),ja:AC.bioName()+'をオフにしました'});return}
+  scanSim(function(ok,why){if(ok){AC.lsSet('bio',true);renderBioCard();TCN.toast({vi:AC.bioName()+' đã bật',en:AC.bioName()+' is on',ja:AC.bioName()+'をオンにしました'})}else if(why==='fail'){TCN.toast({vi:'Chưa bật được. Bạn thử lại sau ở màn quản lý.',en:'Couldn’t turn it on. Try again later from the lock settings.',ja:'オンにできませんでした。あとでロック設定からお試しください。'})}});
+});
+
+/* quản lý */
+function renderManage(){
+  var on=!!TCNPrefs.get('priv.applock');
+  $('#mgIc').innerHTML=TCN.icon(on?'lock':'unlock','lg');
+  $('#mgIc').style.color=on?'var(--success)':'var(--warn)';
+  $('#mgT').textContent=on?t('Khóa ứng dụng đang bật','App lock is on','アプリロックはオンです'):t('Khóa ứng dụng đang tắt','App lock is off','アプリロックはオフです');
+  $('#mgS').textContent=on?t('Mã đã được đặt trên máy này.','A code is set on this device.','この端末にコードが設定されています。'):t('Mã vẫn được giữ — bật lại ở màn Bảo mật.','Your code is kept — turn it back on from Security.','コードは保存されています。セキュリティ画面で再度オンにできます。');
+  $('#mgBioIc').innerHTML=AC.bioIcon();$('#mgBioT').textContent=t('Mở nhanh bằng '+AC.bioName(),'Unlock with '+AC.bioName(),AC.bioName()+'で解除');
+  $('#bioSw').classList.toggle('on',bioOn());$('#bioSw').setAttribute('aria-checked',bioOn()?'true':'false');
+  $('#btnOff').classList.toggle('hide',!on);
+}
+$('#bioSw').addEventListener('click',function(){
+  var sw=$('#bioSw');var want=sw.classList.contains('on');
+  if(!want){AC.lsSet('bio',false);TCN.toast({vi:'Đã tắt '+AC.bioName(),en:'Turned off '+AC.bioName(),ja:AC.bioName()+'をオフにしました'});return}
+  sw.classList.remove('on');
+  scanSim(function(ok){if(ok){AC.lsSet('bio',true);TCN.toast({vi:AC.bioName()+' đã bật',en:AC.bioName()+' is on',ja:AC.bioName()+'をオンにしました'})}renderManage()});
+});
+$('#mgChange').addEventListener('click',function(){startSet(1)});
+$('#mgForgot').addEventListener('click',function(){show('vForgot')});
+$('#btnForgotBack').addEventListener('click',function(){show(code()?'vManage':'vIntro')});
+$('#btnOff').addEventListener('click',function(){TCN.open('dOff')});
+$('#dOffOk').addEventListener('click',function(){TCN.close();if(TCNPrefs.set('priv.applock',false))AC.toastUndo({vi:'Đã tắt khóa ứng dụng',en:'App lock turned off',ja:'アプリロックをオフにしました'});renderManage()});
+TCNPrefs.on(function(){if(S.view==='vManage')renderManage()});
+
+/* ----- màn hình khóa giả ----- */
+var L={buf:'',attempts:0,until:0,timer:null,bio:true};
+var MAXTRY=5,WAIT=30;
+function lockDate(){$('#lockDate').textContent=t('Thứ Hai, 26 tháng 10','Monday, October 26','10月26日 月曜日')}
+function lockText(){
+  $('#lockT').textContent=t('Team Calendar Notes đã khóa','Team Calendar Notes is locked','Team Calendar Notes はロック中です');
+}
+function lockBuild(){buildPad($('#padLock'),true,lockKey)}
+function openLock(attempts,message){
+  L.buf='';L.attempts=attempts||0;lockText();lockDate();lockBuild();paint($('#dotsLock'),0);
+  var m=$('#lockM');
+  if(L.attempts>=MAXTRY)startWait();
+  else if(L.attempts>0){msg(m,wrongText(),'bad');shake($('#dotsLock'));AC.vibrate([40,40,40])}
+  else msg(m,message||t('Nhập mã 6 số'+(bioOn()?' hoặc dùng '+AC.bioName():''),'Enter your 6-digit code'+(bioOn()?' or use '+AC.bioName():''),'6桁のコードを入力'+(bioOn()?'、または'+AC.bioName()+'を使用':'')));
+  $('#lockScr').classList.add('show');
+  TCN.audit&&TCN.audit();
+}
+function closeLock(){$('#lockScr').classList.remove('show');clearInterval(L.timer);L.buf='';paint($('#dotsLock'),0)}
+function wrongText(){var left=MAXTRY-L.attempts;return t('Mã chưa đúng — còn '+left+' lần thử','Wrong code — '+left+' '+(left===1?'try':'tries')+' left','コードが違います。あと'+left+'回');}
+function lockKey(k){
+  if(L.attempts>=MAXTRY&&Date.now()<L.until)return;
+  if(k==='del'){L.buf=L.buf.slice(0,-1);paint($('#dotsLock'),L.buf.length);return}
+  if(k==='bio'){lockBio();return}
+  if(L.buf.length>=6)return;
+  L.buf+=k;AC.vibrate(8);paint($('#dotsLock'),L.buf.length);
+  if(L.buf.length===6)setTimeout(lockSubmit,fast?0:180);
+}
+function lockSubmit(){
+  var d=$('#dotsLock'),m=$('#lockM');
+  if(L.buf===testCode()){paint(d,6,'good');unlocked()}
+  else{
+    L.attempts++;paint(d,6,'bad');shake(d);AC.vibrate([40,40,40]);
+    if(L.attempts>=MAXTRY){setTimeout(function(){L.buf='';paint(d,0);startWait()},fast?0:520)}
+    else{msg(m,wrongText(),'bad');setTimeout(function(){L.buf='';paint(d,0)},fast?0:520)}
+  }
+}
+function lockBio(){
+  if(!bioOn()){TCN.toast({vi:AC.bioName()+' chưa được bật. Hãy nhập mã.',en:AC.bioName()+' isn’t on yet. Enter your code.',ja:AC.bioName()+'はまだオンになっていません。コードを入力してください。'});return}
+  scanSim(function(ok,why){if(ok)unlocked();else if(why==='fail'){msg($('#lockM'),t('Không nhận ra — nhập mã để mở.','Not recognised — enter your code.','認識できません。コードを入力してください。'),'bad')}});
+}
+function unlocked(){
+  var m=$('#lockM');msg(m,t('Đã mở khóa','Unlocked','ロックを解除しました'),'ok');
+  setTimeout(function(){closeLock();TCN.toast({vi:'Đã mở khóa (mô phỏng). Thế là app của bạn được bảo vệ.',en:'Unlocked (simulated). That’s your app protected.',ja:'ロック解除（シミュレーション）。これでアプリが守られます。'})},fast?0:600);
+}
+function startWait(){
+  L.until=Date.now()+WAIT*1000;$$('#padLock .al-key').forEach(function(b){if(b.tagName==='BUTTON')b.disabled=true});
+  var m=$('#lockM');clearInterval(L.timer);
+  function tick(){
+    var s=Math.max(0,Math.ceil((L.until-Date.now())/1000));
+    if(s<=0){clearInterval(L.timer);L.attempts=0;$$('#padLock .al-key').forEach(function(b){b.disabled=false});msg(m,t('Bạn có thể thử lại.','You can try again now.','もう一度お試しいただけます。'));return}
+    var mm='00:'+(s<10?'0':'')+s;
+    msg(m,t('Đã sai '+MAXTRY+' lần. Thử lại sau '+mm+'.','Wrong '+MAXTRY+' times. Try again in '+mm+'.',MAXTRY+'回間違えました。'+mm+'後にもう一度お試しください。'),'bad');
+  }
+  tick();L.timer=setInterval(tick,250);
+}
+$('#lockX').addEventListener('click',closeLock);
+$('#lockForgot').addEventListener('click',function(){closeLock();show('vForgot')});
+$('#btnTest1').addEventListener('click',function(){openLock(0)});
+$('#btnTest2').addEventListener('click',function(){openLock(0)});
+$('#simSkip').addEventListener('click',function(){L.until=0});
+
+/* chạm bàn phím vật lý */
+document.addEventListener('keydown',function(e){
+  if(e.target.closest&&e.target.closest('input,textarea,.switch'))return;
+  var k=/^[0-9]$/.test(e.key)?e.key:(e.key==='Backspace'?'del':null);if(!k)return;
+  if($('#lockScr').classList.contains('show'))lockKey(k);else setKey(k);
+});
+
+/* nút quay lại: lùi theo bước, hết thì về Bảo mật */
+$('#btnBack').addEventListener('click',function(){
+  if(S.view==='vSet'&&S.step===2){startSet(1);return}
+  if(S.view==='vSet'||S.view==='vForgot'){show(code()?'vManage':'vIntro');return}
+  TCN.back('SCR-SET-SECURITY');
+});
+
+/* mô phỏng */
+function simLabels(){
+  $('#simPlat').textContent=t('Nền tảng: '+(AC.plat()==='android'?'Android':'iOS')+' (đổi)','Platform: '+(AC.plat()==='android'?'Android':'iOS')+' (switch)','プラットフォーム：'+(AC.plat()==='android'?'Android':'iOS')+'（切替）');
+  $('#simBioFail').textContent=AC.ls('bioFail',false)?t('Quét sinh trắc: sẽ THẤT BẠI (đổi)','Biometric scan: will FAIL (switch)','生体認証：失敗する（切替）'):t('Quét sinh trắc: sẽ thành công (đổi)','Biometric scan: will succeed (switch)','生体認証：成功する（切替）');
+  $('#simClear').textContent=t('Xóa mã và '+AC.bioName()+' đã đặt','Clear saved code and '+AC.bioName(),'設定済みのコードと'+AC.bioName()+'を消す');
+  $('#simHint').textContent=t('Mã dùng để thử khóa: '+testCode()+(code()?' (mã bạn đã đặt)':' (mã mẫu, vì bạn chưa đặt mã)')+'. Sai 5 lần sẽ bị chờ 30 giây.','Code used to test the lock: '+testCode()+(code()?' (the one you set)':' (sample code, as you haven’t set one)')+'. 5 wrong tries mean a 30-second wait.','ロックのテストに使うコード：'+testCode()+(code()?'（設定したコード）':'（コード未設定のためサンプル）')+'。5回間違えると30秒待ちます。');
+}
+$('#simPlat').addEventListener('click',function(){AC.lsSet('plat',AC.plat()==='android'?'ios':'android');simLabels();renderIntro();if(S.view==='vDone')renderDone();if(S.view==='vManage')renderManage();lockBuild()});
+$('#simBioFail').addEventListener('click',function(){AC.lsSet('bioFail',!AC.ls('bioFail',false));simLabels()});
+$('#simClear').addEventListener('click',function(){AC.lsDel('code');AC.lsDel('bio');TCNPrefs.set('priv.applock',false,{silent:true});simLabels();show('vIntro');TCN.toast({vi:'Đã xóa mã mô phỏng',en:'Simulated code cleared',ja:'模擬コードを消しました'})});
+
+/* khởi động theo ?state= */
+function init(){
+  buildPad($('#padSet'),false,setKey);simLabels();
+  if(state==='set'){startSet(1)}
+  else if(state==='confirm'){S.first=DEMO;S.buf='';S.step=2;show('vSet')}
+  else if(state==='success'){if(!code()){AC.lsSet('code',DEMO);TCNPrefs.set('priv.applock',true,{silent:true})}show('vDone')}
+  else if(state==='wrong'){show(code()?'vManage':'vIntro');setTimeout(function(){openLock(3)},fast?0:350)}
+  else if(state==='locked'){show(code()?'vManage':'vIntro');setTimeout(function(){openLock(MAXTRY)},fast?0:350)}
+  else if(state==='forgot'){show('vForgot')}
+  else show(code()?'vManage':'vIntro');
+}
+window.addEventListener('tcn:params',function(){simLabels();var v=S.view;if(v==='vSet')renderSet();if(v==='vDone')renderDone();if(v==='vManage')renderManage();if(v==='vIntro')renderIntro();lockText();lockDate();buildPad($('#padSet'),false,setKey);lockBuild();if(L.attempts>0&&L.attempts<MAXTRY)msg($('#lockM'),wrongText(),'bad')});
+init();
+})();
+</script>
+</body>
+</html>

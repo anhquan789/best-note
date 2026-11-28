@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khôi phục phiên bản</title>
+<meta name="scr-id" content="SCR-VER-RESTORE">
+<meta name="scr-title" content="Khôi phục phiên bản (xác nhận)">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0504,US-0606">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,done">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.rs-stack{position:relative;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s2) 0 var(--s3)}
+.rs-card{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:transform .6s var(--ease),opacity .5s,max-height .6s var(--ease);position:relative}
+.rs-card .tag{font-size:var(--t-xs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.rs-card.src{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
+.rs-card.newc{box-shadow:inset 0 0 0 2px var(--success);background:var(--success-soft);max-height:0;opacity:0;padding-top:0;padding-bottom:0;overflow:hidden;transform:translateY(-14px)}
+.rs-stack.go .rs-card.newc{max-height:96px;opacity:1;padding:var(--s3) var(--s4);transform:none}
+.rs-arrow{position:absolute;right:20px;top:50%;width:2px;background:var(--accent);opacity:0}
+.rs-cur .tag::after{content:" ↓";color:var(--success)}
+.rs-prog{height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden;margin:var(--s3) 0}
+.rs-prog i{display:block;height:100%;width:0;background:var(--primary);transition:width 1.1s var(--ease)}
+.rs-ok{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s3) 0;animation:ec-popin var(--dur-3) var(--ease-spring) both}
+.rs-ok .big{width:72px;height:72px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-VER-VIEW" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Phiên bản 11:05" data-en="Version 11:05" data-ja="11:05のバージョン" id="ttl">Phiên bản</h1>
+  </header>
+  <div class="content ec-bd" id="bd"></div>
+</div></div>
+
+<div class="sheet" id="sRes"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" id="shT"></span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="shB"></div>
+  <div class="sheet-actions" id="shA"></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,v=EC.ver(EC.q('v')||'v6'),N=EC.VER.length,cur=EC.VER[N-1],busy=false,done=TCN.params.state==='done';
+function orphans(){return EC.threads().filter(function(t){return EC.isOrphan(t,v.lines)&&!EC.isOrphan(t,cur.lines)})}
+function render(){
+  $('#bd').innerHTML=EC.noteStatic(cur.lines);$('#ttl').textContent=EC.verName(v)||EC.verTime(v);
+  var ed=TCN.can('editor'),off=EC.offline(),h='',a='';
+  $('#shT').textContent=done?T('Đã khôi phục','Restored','復元しました'):T('Khôi phục bản này?','Restore this version?','このバージョンを復元しますか？');
+  if(v.idx===N-1){h='<div class="ec-note-card">'+EC.ic('info')+'<span>'+T('Đây đã là bản hiện tại nên không cần khôi phục.','This is already the current version, so there’s nothing to restore.','すでに現在のバージョンのため、復元は不要です。')+'</span></div>';a='<button class="btn outline" data-close>'+T('Đóng','Close','閉じる')+'</button>'}
+  else if(!ed){h='<div class="ec-note-card">'+EC.ic('lock')+'<span>'+T('Chỉ Người chỉnh sửa trở lên mới khôi phục được. Bạn vẫn xem và so sánh được các bản.','Only Editors and above can restore. You can still view and compare versions.','復元できるのは編集者以上です。バージョンの表示と比較はできます。')+'</span></div>';a='<button class="btn outline" data-close>'+T('Đóng','Close','閉じる')+'</button>'}
+  else if(done){
+    h='<div class="rs-ok"><span class="big">'+EC.ic('check','lg')+'</span><div class="t-h">'+T('Đã tạo bản mới từ '+EC.verTime(v),'Created a new version from '+EC.verTime(v),EC.verTime(v)+'から新しいバージョンを作成')+'</div><p class="t-sm soft">'+T('Bản trước khi khôi phục ('+EC.verTime(cur)+') vẫn nằm trong lịch sử. Khôi phục nhầm? Mở lịch sử và khôi phục lại bản đó.','The version before restoring ('+EC.verTime(cur)+') is still in history. Restored by mistake? Open history and restore that one.','復元前のバージョン（'+EC.verTime(cur)+'）は履歴に残っています。間違えた場合は履歴からそれを復元してください。')+'</p></div>'+stack(true);
+    a='<button class="btn outline" data-go="SCR-EDIT-NOTE">'+T('Về ghi chú','Back to note','ノートへ')+'</button><button class="btn primary" data-go="SCR-VER-LIST">'+T('Xem lịch sử','See history','履歴を見る')+'</button>';
+  }else{
+    h='<div class="ec-note-card ok">'+EC.ic('shield')+'<span><b>'+T('Khôi phục = tạo một bản mới.','Restoring creates a new version.','復元すると新しいバージョンが作られます。')+'</b> '+T('Bản hiện tại không bị xóa và lịch sử vẫn nguyên vẹn.','The current version isn’t deleted and history stays intact.','現在のバージョンは削除されず、履歴もそのまま残ります。')+'</span></div>'+stack(false);
+    var o=orphans();
+    h+='<div class="col" style="gap:var(--s2);margin-top:var(--s2)"><div class="ec-kv"><span class="avatar-stack">'+EC.av('u2','sm')+EC.av('u3','sm')+'</span><span class="t-sm soft grow">'+T('Linh và 田中さん đang mở ghi chú — họ thấy nội dung đổi, chữ họ vừa gõ được gộp, không mất.','Linh and 田中さん have the note open — they’ll see the change and their latest typing is merged, not lost.','Linhさんと田中さんがノートを開いています。変更は反映され、入力中の文字は統合されて失われません。')+'</span></div>'+
+     (o.length?'<div class="ec-note-card amber">'+EC.ic('comment')+'<span>'+T(o.length+' bình luận sẽ mất đoạn gốc và chuyển sang “đoạn đã xóa” (vẫn đọc và xử lý được).',o.length+' comment(s) will lose their paragraph and move to “deleted paragraph” (still readable and resolvable).',o.length+'件のコメントは元の段落を失い「削除された段落」に移ります（読み取り・解決は可能）。')+' <button class="btn text" style="min-height:44px;padding:0 4px" data-go="SCR-CMT-ORPHAN">'+T('Xem','See','見る')+'</button></span></div>':'')+'</div>';
+    if(off)h+='<div class="ec-note-card amber" style="margin-top:var(--s2)">'+EC.ic('cloud_off')+'<span>'+T('Cần mạng để khôi phục. Bạn đang ngoại tuyến nên nút bị khóa tạm thời.','Restoring needs a connection. You’re offline, so the button is temporarily locked.','復元にはネットワークが必要です。オフラインのためボタンは一時的にロックされています。')+'</span></div>';
+    a='<button class="btn outline" data-close>'+T('Hủy','Cancel','キャンセル')+'</button><button class="btn primary'+(off?' disabled':'')+'" id="go">'+EC.ic('refresh','sm')+T('Khôi phục','Restore','復元')+'</button>';
+  }
+  $('#shB').innerHTML=h;$('#shA').innerHTML=a;
+  if(done)setTimeout(function(){var s=$('.rs-stack');if(s)s.classList.add('go')},60);
+}
+function stack(after){
+  return '<div class="rs-stack'+(after?'':'')+'" id="stk"><div class="rs-card newc"><span class="avatar sm" style="background:var(--success);color:#fff">'+EC.ic('refresh','sm')+'</span><span class="grow"><span class="tag">'+T('Bản mới · bạn khôi phục','New · restored by you','新規・あなたが復元')+'</span><br><span class="bold">'+T('Khôi phục từ '+EC.verTime(v),'Restored from '+EC.verTime(v),EC.verTime(v)+'から復元')+'</span></span></div>'+
+   '<div class="rs-card rs-cur"><span class="avatar-stack">'+cur.by.map(function(i){return EC.av(i,'sm')}).join('')+'</span><span class="grow"><span class="tag">'+T('Bản hiện tại','Current','現在')+'</span><br><span class="bold">'+EC.verTime(cur)+'</span></span><span class="badge success">'+T('Vẫn còn','Kept','保持')+'</span></div>'+
+   '<div class="rs-card src"><span class="avatar-stack">'+v.by.map(function(i){return EC.av(i,'sm')}).join('')+'</span><span class="grow"><span class="tag">'+T('Bản sẽ khôi phục','Version to restore','復元するバージョン')+'</span><br><span class="bold">'+EC.verTime(v)+(v.name?' · '+EC.esc(EC.verName(v)):'')+'</span></span></div></div>';
+}
+$('#shA').addEventListener('click',function(e){
+  if(!e.target.closest('#go')||busy||EC.offline())return;busy=true;
+  var b=$('#go');b.innerHTML=EC.ic('refresh','sm')+T('Đang khôi phục…','Restoring…','復元中…');
+  $('#shB').insertAdjacentHTML('beforeend','<div class="rs-prog"><i id="pb"></i></div>');
+  var s=$('#stk');setTimeout(function(){$('#pb').style.width='100%';s.classList.add('go')},40);
+  setTimeout(function(){done=true;busy=false;render();TCN.goal('version-restore');TCN.toast({vi:'Đã tạo bản mới từ phiên bản cũ',en:'New version created from the old one',ja:'旧バージョンから新しいバージョンを作成しました'})},1500);
+});
+EC.reRender(render);render();EC.sheetScreen('sRes','SCR-VER-VIEW');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giải thích thông báo</title>
+<meta name="scr-id" content="SCR-NOTIF-PRIMER">
+<meta name="scr-title" content="Giải thích thông báo">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1001">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.pr-lock{margin:var(--s2) auto 0;width:calc(100% - 2*var(--s4));max-width:420px;border-radius:28px;padding:var(--s5) var(--s4) var(--s4);color:#fff;position:relative;overflow:hidden;min-height:196px;box-shadow:var(--shadow-2)}
+.pr-time{text-align:center;font-size:calc(46px*var(--font-scale,1));font-weight:300;letter-spacing:-.02em;line-height:1}
+.pr-date{text-align:center;font-size:var(--t-sm);opacity:.85;margin:4px 0 var(--s4)}
+.pr-n{display:flex;gap:var(--s3);align-items:flex-start;text-align:left}
+.pr-n .n8-ico{width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--primary-ink)}
+.pr-n .a{font-size:var(--t-xs);font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;gap:8px}
+.pr-n .b{font-weight:700;font-size:var(--t-sm);margin-top:2px}.pr-n .c{font-size:var(--t-sm);line-height:1.35;opacity:.92}
+.pr-card{animation:prIn var(--dur-3) var(--ease-spring) both}
+@keyframes prIn{from{opacity:0;transform:translateY(-22px) scale(.96)}to{opacity:1;transform:none}}
+.pr-opt{min-height:64px}
+.pr-opt.sel{background:var(--primary-soft)}
+.pr-opt .check-ico{opacity:0;color:var(--primary);transition:opacity var(--dur-2)}.pr-opt.sel .check-ico{opacity:1}
+.pr-prom{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center;padding:var(--s4) var(--s4) 0}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" aria-label="Đóng" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる"><i data-icon="x"></i></button>
+    <span class="grow"></span>
+    <span class="badge" style="margin-right:var(--s3)"><span data-vi="Bước 1/2" data-en="Step 1/2" data-ja="ステップ 1/2">Bước 1/2</span></span>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span><span data-vi="Ngoại tuyến vẫn bật được: hộp thoại quyền do máy xử lý." data-en="You can still allow it offline — the permission prompt is handled by your device." data-ja="オフラインでも設定できます。許可の確認は端末が行います。">Ngoại tuyến vẫn bật được: hộp thoại quyền do máy xử lý.</span></span></div>
+  <div class="content">
+    <div class="n8-page">
+      <h1 class="n8-title" style="padding-top:var(--s2)"><span data-vi="Để bạn không lỡ cuộc họp" data-en="Never miss a meeting" data-ja="会議を見逃さないために">Để bạn không lỡ cuộc họp</span></h1>
+      <p class="n8-lead"><span data-vi="Team Notes chỉ nhắn khi có việc thật sự cần bạn. Bạn chọn loại nào được báo, và tắt được bất cứ lúc nào." data-en="Team Notes only pings you when something truly needs you. You pick what to get, and can turn it off anytime." data-ja="本当に必要なときだけお知らせします。受け取る種類は選べて、いつでもオフにできます。">Team Notes chỉ nhắn khi có việc thật sự cần bạn. Bạn chọn loại nào được báo, và tắt được bất cứ lúc nào.</span></p>
+
+      <div class="pr-lock lock-bg mt4" id="prLock" aria-live="polite">
+        <div class="pr-time">14:32</div>
+        <div class="pr-date" id="prDate"></div>
+        <div class="os-card pr-card" id="prCard"></div>
+      </div>
+      <p class="tc t-xs muted" style="padding:var(--s2) var(--s5) 0"><span data-vi="Chạm một dòng bên dưới để xem thử thông báo trông thế nào" data-en="Tap a row below to preview how it looks" data-ja="下の項目をタップするとプレビューできます">Chạm một dòng bên dưới để xem thử thông báo trông thế nào</span></p>
+
+      <div class="n8-group mt4" id="prOpts" role="radiogroup"></div>
+
+      <div class="pr-prom">
+        <span class="badge primary"><i data-icon="check" data-c="sm"></i><span data-vi="Chỉ 3 loại" data-en="Just 3 kinds" data-ja="3種類だけ">Chỉ 3 loại</span></span>
+        <span class="badge primary"><i data-icon="check" data-c="sm"></i><span data-vi="Không quảng cáo" data-en="No ads" data-ja="広告なし">Không quảng cáo</span></span>
+        <span class="badge primary"><i data-icon="check" data-c="sm"></i><span data-vi="Tắt từng loại" data-en="Mute each kind" data-ja="種類ごとにオフ">Tắt từng loại</span></span>
+      </div>
+      <p class="n8-foot tc"><span data-vi="Từ chối cũng không sao — mọi tính năng vẫn dùng được, bạn bật lại ở Cài đặt." data-en="It’s fine to decline — everything still works, and you can turn it on later in Settings." data-ja="許可しなくても全機能を使えます。あとから設定でオンにできます。">Từ chối cũng không sao — mọi tính năng vẫn dùng được, bạn bật lại ở Cài đặt.</span></p>
+      <div style="height:var(--s4)"></div>
+    </div>
+  </div>
+  <div class="n8-bar col">
+    <button class="btn primary block" id="prYes" data-go="SCR-NOTIF-OSPROMPT" data-goal="notif-primer-accept"><i data-icon="bell" data-c="sm"></i><span><span data-vi="Bật thông báo" data-en="Turn on notifications" data-ja="通知をオンにする">Bật thông báo</span></span></button>
+    <button class="btn text block" data-go="SCR-NOTE-LIST" data-t="pop" data-toast-vi="Đã để sau. Bật lại trong Cài đặt › Thông báo." data-toast-en="Maybe later. Turn on in Settings › Notifications." data-toast-ja="あとで設定できます（設定 › 通知）。"><span><span data-vi="Để sau" data-en="Not now" data-ja="あとで">Để sau</span></span></button>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,sel=0,timer=null;
+var X;function mkX(){X=[
+ {ic:'calendar',tone:'blue',h:t('Lịch: mời, đổi giờ, hủy','Calendar: invites, changes, cancellations','予定：招待・変更・キャンセル'),s:t('Khi ai đó mời bạn hoặc đổi giờ họp','When someone invites you or moves a meeting','招待されたとき、会議の時間が変わったとき'),
+  b:t('Linh Trần mời bạn','Linh Trần invited you','Linh Trần さんが招待'),c:t('Review thiết kế màn hình · 15:00 hôm nay','Design screen review · 3:00 PM today','画面デザインレビュー・今日 15:00')},
+ {ic:'alarm',tone:'amber',h:t('Lời nhắc trước sự kiện','Reminders before events','予定のリマインダー'),s:t('Nhắc đúng lúc, kể cả khi mất mạng','On time, even without a connection','オフラインでも時間どおりに'),
+  b:t('Sắp bắt đầu sau 10 phút','Starts in 10 minutes','あと10分で開始'),c:t('Họp kế hoạch quý 4 · Phòng Sen 3F','Q4 planning meeting · Sen Room 3F','Q4計画会議・Sen会議室 3F')},
+ {ic:'at',tone:'green',h:t('Nhắc đến và công việc','Mentions and tasks','メンションとタスク'),s:t('Khi đồng đội cần bạn trả lời hoặc giao việc','When a teammate needs a reply or assigns you a task','返信が必要なとき、タスクを任されたとき'),
+  b:t('田中 優子 đã @nhắc đến bạn','田中 優子 mentioned you','田中 優子 さんがメンション'),c:t('「日本語UIの確認をお願いします」','“Please check the Japanese UI copy”','「日本語UIの確認をお願いします」')}
+];}
+function card(){var x=X[sel];var c=document.getElementById('prCard');
+ c.classList.remove('pr-card');void c.offsetWidth;c.classList.add('pr-card');
+ c.innerHTML='<div class="pr-n"><span class="n8-ico">'+TCN.icon('notes')+'</span><div class="grow"><div class="a"><span>Team Notes</span><span>'+t('bây giờ','now','今')+'</span></div><div class="b">'+x.b+'</div><div class="c">'+x.c+'</div></div></div>'}
+function opts(){var h='';X.forEach(function(x,i){h+='<button class="n8-row pr-opt'+(i===sel?' sel':'')+'" data-i="'+i+'" role="radio" aria-checked="'+(i===sel)+'"><span class="n8-ico '+x.tone+'">'+TCN.icon(x.ic)+'</span><span class="txt"><span class="t1" style="display:block">'+x.h+'</span><span class="t2" style="display:block">'+x.s+'</span></span><span class="check-ico">'+TCN.icon('check')+'</span></button>'});
+ TCN.render('#prOpts',h)}
+function draw(){mkX();document.getElementById('prDate').textContent=N8.date();opts();card()}
+document.addEventListener('click',function(e){var b=e.target.closest('.pr-opt');if(!b)return;clearInterval(timer);sel=+b.getAttribute('data-i');opts();card()});
+mkX();timer=setInterval(function(){sel=(sel+1)%X.length;opts();card()},3800);
+window.addEventListener('tcn:params',draw);draw();
+})();
+</script>
+</body>
+</html>

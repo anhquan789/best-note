@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chế độ họp</title>
+<meta name="scr-id" content="SCR-EVN-MEETING">
+<meta name="scr-title" content="Chế độ họp: bấm giờ chương trình, ghi nhanh quyết định và việc">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0803,US-0801,US-0811">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,summary">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.mt-top{display:flex;align-items:center;gap:var(--s1);padding:0 var(--s2);min-height:56px;flex:none}
+.mt-top .tt{flex:1;min-width:0;text-align:center}
+.mt-top .tt b{display:block;font-size:var(--t-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-top .tt span{font-size:var(--t-xs);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mt-steps{display:flex;gap:6px;padding:0 var(--s4);flex:none}
+.mt-steps i{flex:1;height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden;position:relative}
+.mt-steps i b{position:absolute;inset:0;background:var(--primary);transform-origin:left;transform:scaleX(0);transition:transform .9s linear}
+.mt-steps i.done b{transform:scaleX(1)}
+.mt-stage{flex:1;min-height:0;overflow-y:auto;padding:var(--s4);display:flex;flex-direction:column;align-items:center;gap:var(--s4)}
+.mt-card{width:100%;max-width:460px;border-radius:28px;background:var(--surface);box-shadow:var(--shadow-2);padding:var(--s5);display:flex;flex-direction:column;align-items:center;gap:var(--s3);touch-action:pan-y;transition:transform var(--dur-3) var(--ease),opacity var(--dur-2)}
+.mt-card.out{transform:translateX(-60px);opacity:0}
+.mt-no{font-size:var(--t-xs);font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.mt-it{font-size:var(--t-title);font-weight:780;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+.mt-ring{position:relative;width:min(220px,60vw);aspect-ratio:1}
+.mt-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mt-ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mt-ring .tm{font-size:calc(40px * var(--font-scale,1));font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+.mt-ring .sub{font-size:var(--t-xs);color:var(--ink-3);font-weight:650;margin-top:4px}
+.mt-ring.warn .tm{color:var(--warn)}.mt-ring.over .tm{color:var(--danger)}
+.mt-ctl{display:flex;gap:var(--s2);flex-wrap:wrap;justify-content:center}
+.mt-feed{display:flex;gap:var(--s2);flex-wrap:wrap;justify-content:center}
+.mt-feed .badge{font-size:var(--t-sm);padding:6px 12px}
+.mt-last{font-size:var(--t-sm);color:var(--ink-2);text-align:center;min-height:22px;animation:cn-in var(--dur-3) var(--ease) both;max-width:420px}
+.mt-thumb{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.05)}
+.mt-big{min-height:64px;border-radius:20px;font-weight:750;font-size:var(--t-body);display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s3);transition:transform var(--dur-1)}
+.mt-big:active{transform:scale(.96)}
+.mt-big.p{background:var(--primary);color:var(--primary-ink)}
+.mt-big.a{background:var(--accent-soft);color:var(--warn)}
+.mt-big.n{grid-column:1/-1;background:var(--surface-2);min-height:56px}
+.mt-speed{display:flex;gap:4px;align-items:center;font-size:var(--t-xs);color:var(--ink-3);font-weight:650;justify-content:center;flex-wrap:wrap}
+.mt-speed .chip{min-height:44px}
+.mt-sum h4{font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:var(--s4) 0 var(--s2)}
+.mt-bar{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2);font-size:var(--t-sm)}
+.mt-bar .nm{flex:1.2;min-width:0;overflow-wrap:anywhere}
+.mt-bar .pg{flex:1;height:10px;background:var(--surface-3);border-radius:5px;position:relative;overflow:hidden}
+.mt-bar .pg i{position:absolute;left:0;top:0;bottom:0;background:var(--primary);border-radius:5px}
+.mt-bar .pg i.o{background:var(--danger)}
+.mt-bar .v{width:calc(var(--t-xs) * 7);text-align:right;font-size:var(--t-xs);font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mt-li{display:flex;gap:8px;padding:6px 0;font-size:var(--t-sm);overflow-wrap:anywhere}
+.mt-li svg{color:var(--accent);margin-top:2px;flex:none}
+.mt-pp{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:2px}
+.mt-pp .chip{min-height:48px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <div class="mt-top">
+    <button class="icon-btn" data-open="dExit" data-al-vi="Thoát chế độ họp" data-al-en="Leave meeting mode" data-al-ja="会議モードを終了" aria-label="Thoát chế độ họp"><i data-icon="x"></i></button>
+    <div class="tt"><b>Họp kế hoạch quý 4</b><span id="clock"></span></div>
+    <button class="btn sm tonal" id="btnEnd" data-role-min="editor" data-role-mode="lock" data-vi="Kết thúc" data-en="End" data-ja="終了">Kết thúc</button>
+  </div>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — ghi nhanh vẫn lưu trên máy" data-en="Offline — quick notes are still saved on this device" data-ja="オフライン — メモは端末に保存されます">Ngoại tuyến — ghi nhanh vẫn lưu trên máy</span></div>
+  <div class="banner" data-role-max="commenter"><i data-icon="eye" data-c="sm"></i><span data-vi="Bạn xem được đồng hồ họp; ghi quyết định và việc cần quyền chỉnh sửa." data-en="You can follow the meeting timer; recording decisions and tasks needs edit access." data-ja="タイマーは見られますが、決定事項やタスクの記録には編集権限が必要です。">Bạn xem được đồng hồ họp; ghi quyết định và việc cần quyền chỉnh sửa.</span></div>
+  <div class="mt-steps" id="steps"></div>
+  <div class="mt-stage" id="stage"></div>
+  <div class="mt-thumb">
+    <button class="mt-big p" data-open="sDec" data-role-min="editor" data-role-mode="lock" data-goal="meeting-decision"><i data-icon="flag"></i><span data-vi="Ghi quyết định" data-en="Record decision" data-ja="決定を記録">Ghi quyết định</span></button>
+    <button class="mt-big a" data-open="sTask" data-role-min="editor" data-role-mode="lock" data-goal="meeting-task"><i data-icon="user_plus"></i><span data-vi="Thêm việc" data-en="Add task" data-ja="タスク追加">Thêm việc</span></button>
+    <button class="mt-big n" id="btnNext"><i data-icon="arrow_r"></i><span data-vi="Mục tiếp theo" data-en="Next item" data-ja="次の項目へ">Mục tiếp theo</span></button>
+  </div>
+</div></div>
+
+<div class="sheet" id="sDec"><div class="grab"></div><div class="sheet-h" data-vi="Ghi quyết định" data-en="Record a decision" data-ja="決定事項を記録">Ghi quyết định</div>
+  <div class="sheet-body"><input class="input" id="dIn" enterkeyhint="done" data-ph-vi="Chúng ta quyết định…" data-ph-en="We decided…" data-ph-ja="決定事項…" placeholder="Chúng ta quyết định…">
+  <div class="mt-pp mt4" id="dSug"></div></div>
+  <div class="sheet-actions"><button class="btn outline" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="dOk" data-vi="Ghi lại" data-en="Save" data-ja="記録">Ghi lại</button></div></div>
+<div class="sheet" id="sTask"><div class="grab"></div><div class="sheet-h" data-vi="Thêm việc" data-en="Add a task" data-ja="タスクを追加">Thêm việc</div>
+  <div class="sheet-body"><input class="input" id="tIn" enterkeyhint="done" data-ph-vi="Việc cần làm…" data-ph-en="What needs doing…" data-ph-ja="やること…" placeholder="Việc cần làm…">
+  <div class="caps mt4" data-vi="Giao cho" data-en="Assign to" data-ja="担当者">Giao cho</div><div class="mt-pp mt2" id="tWho"></div>
+  <div class="caps mt4" data-vi="Hạn" data-en="Due" data-ja="期限">Hạn</div><div class="mt-pp mt2" id="tDue"></div></div>
+  <div class="sheet-actions"><button class="btn outline" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="tOk" data-vi="Thêm việc" data-en="Add task" data-ja="タスク追加">Thêm việc</button></div></div>
+<div class="sheet" id="sSum"><div class="grab"></div><div class="sheet-h" data-vi="Tóm tắt buổi họp" data-en="Meeting summary" data-ja="会議のまとめ">Tóm tắt buổi họp</div>
+  <div class="sheet-body mt-sum" id="sumBody"></div>
+  <div class="sheet-actions"><button class="btn tonal" data-go="SCR-SHARE-EVENT" data-vi="Chia sẻ" data-en="Share" data-ja="共有">Chia sẻ</button><button class="btn primary" data-go="SCR-EVN-NOTE" data-goal="meeting-summary" data-vi="Lưu vào ghi chú" data-en="Save to note" data-ja="ノートに保存">Lưu vào ghi chú</button></div></div>
+<div class="dialog" id="dExit"><h3 data-vi="Thoát chế độ họp?" data-en="Leave meeting mode?" data-ja="会議モードを終了しますか？">Thoát chế độ họp?</h3><p data-vi="Quyết định và việc đã ghi vẫn nằm trong ghi chú." data-en="Decisions and tasks you recorded stay in the note." data-ja="記録した決定事項とタスクはノートに残ります。">Quyết định và việc đã ghi vẫn nằm trong ghi chú.</p>
+  <div class="d-actions"><button class="btn text" data-close data-vi="Ở lại" data-en="Stay" data-ja="続ける">Ở lại</button><button class="btn primary" data-go="SCR-EVN-NOTE" data-t="pop" data-vi="Thoát" data-en="Leave" data-ja="終了">Thoát</button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var D=TCN.data,T=CN.T,esc=CN.esc,$=TCN.$;
+var A=CN.AGENDA,cur=0,act=A.map(function(){return 0}),total=0,speed=30,paused=false,adj=A.map(function(){return 0}),nDec=0,nTask=0,last=null,tid=null;
+var who=null,due=0;
+function pl(i){return (A[i].m+adj[i])*60}
+function fmt(s){var n=s<0,a=Math.abs(Math.round(s)),m=Math.floor(a/60),r=a%60;return (n?'+':'')+(m<10?'0':'')+m+':'+(r<10?'0':'')+r}
+function rSteps(){TCN.render('#steps',A.map(function(a,i){return '<i class="'+(i<cur?'done':'')+'"><b style="'+(i===cur?'transform:scaleX('+Math.min(1,act[i]/pl(i))+')':'')+'"></b></i>'}).join(''))}
+function rStage(){
+  var a=A[cur],left=pl(cur)-act[cur],r=16*0+92,C=2*Math.PI*r,p=Math.max(0,Math.min(1,act[cur]/pl(cur)));
+  var cls=left<0?'over':left<60?'warn':'';
+  var col=left<0?'var(--danger)':left<60?'var(--warn)':'var(--primary)';
+  var h='<div class="mt-card" id="card"><div class="mt-no">'+T('Mục '+(cur+1)+'/'+A.length,'Item '+(cur+1)+'/'+A.length,'項目 '+(cur+1)+'/'+A.length)+' · '+CN.mins(a.m+adj[cur])+'</div><div class="mt-it">'+T(a.vi,a.en,a.ja)+'</div>'+
+   '<div class="mt-ring '+cls+'"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="'+r+'" fill="none" stroke="var(--surface-3)" stroke-width="12"/><circle cx="100" cy="100" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*p).toFixed(1)+'" id="arc"/></svg><div class="c"><span class="tm" id="tm">'+fmt(left)+'</span><span class="sub" id="tsub">'+(left<0?T('quá giờ','over time','超過'):T('còn lại','left','残り'))+'</span></div></div>'+
+   '<div class="mt-ctl"><button class="btn sm tonal" id="bPause">'+TCN.icon(paused?'play':'pause','sm')+'<span>'+(paused?T('Tiếp tục','Resume','再開'):T('Tạm dừng','Pause','一時停止'))+'</span></button><button class="btn sm tonal" id="bPlus" data-role-min="editor" data-role-mode="lock">'+TCN.icon('plus','sm')+'<span>'+T('Thêm 1 phút','+1 minute','+1分')+'</span></button></div></div>'+
+   '<div class="mt-feed"><span class="badge primary">'+TCN.icon('flag','sm')+T(nDec+' quyết định',nDec+' decisions',nDec+'件の決定')+'</span><span class="badge warn">'+TCN.icon('checklist','sm')+T(nTask+' việc',nTask+' tasks',nTask+'件のタスク')+'</span></div>'+
+   '<div class="mt-last" id="last">'+(last||'<span class="muted">'+T('Vuốt thẻ sang trái để sang mục tiếp theo.','Swipe the card left for the next item.','カードを左にスワイプで次の項目へ。')+'</span>')+'</div>'+
+   '<div class="mt-speed"><span>'+T('Tốc độ thử:','Demo speed:','デモ速度:')+'</span>'+[1,30,120].map(function(s){return '<button class="chip'+(speed===s?' sel':'')+'" data-sp="'+s+'">×'+s+'</button>'}).join('')+'</div>';
+  TCN.render('#stage',h);bindSwipe();
+}
+function tick(){
+  $('#clock').textContent=T('Đã họp ','Elapsed ','経過 ')+fmt(total);
+  var left=pl(cur)-act[cur],tm=$('#tm');
+  if(tm){tm.textContent=fmt(left);var arc=$('#arc'),C=2*Math.PI*92;if(arc)arc.setAttribute('stroke-dashoffset',(C*Math.max(0,Math.min(1,act[cur]/pl(cur)))).toFixed(1));
+    var ring=tm.closest('.mt-ring'),c=left<0?'over':left<60?'warn':'';if(ring&&ring.className!=='mt-ring '+c){ring.className='mt-ring '+c;if(arc)arc.setAttribute('stroke',left<0?'var(--danger)':left<60?'var(--warn)':'var(--primary)');$('#tsub').textContent=left<0?T('quá giờ','over time','超過'):T('còn lại','left','残り')}}
+  var b=document.querySelectorAll('#steps i b')[cur];if(b)b.style.transform='scaleX('+Math.min(1,act[cur]/pl(cur))+')';
+}
+function loop(){if(paused)return;act[cur]+=speed;total+=speed;tick()}
+tid=setInterval(loop,1000);
+function next(){
+  if(cur>=A.length-1){TCN.toast({vi:'Đây là mục cuối — chạm Kết thúc để xem tóm tắt',en:'This is the last item — tap End for the summary',ja:'最後の項目です。「終了」でまとめを表示'});return}
+  var c=$('#card');if(c)c.classList.add('out');setTimeout(function(){cur++;last=null;rSteps();rStage();tick();try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}},200);
+}
+$('#btnNext').addEventListener('click',next);
+function bindSwipe(){
+  var c=$('#card'),x0=0,y0=0,on=false;if(!c)return;
+  c.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;on=true;x0=e.clientX;y0=e.clientY});
+  c.addEventListener('pointerup',function(e){if(!on)return;on=false;var dx=e.clientX-x0,dy=e.clientY-y0;if(dx<-70&&Math.abs(dy)<50)next()});
+  c.addEventListener('pointercancel',function(){on=false});
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#bPause')){paused=!paused;rStage();return}
+  if(e.target.closest('#bPlus')){adj[cur]+=1;rStage();tick();return}
+  var s=e.target.closest('[data-sp]');if(s){speed=parseInt(s.getAttribute('data-sp'),10);rStage();return}
+});
+/* ghi quyết định */
+var SUG=[{vi:'Chốt phạm vi bản 1.0 như đã bàn',en:'Lock the 1.0 scope as discussed',ja:'議論どおり1.0の範囲を確定'},{vi:'Dời bản demo sang thứ Sáu',en:'Move the demo to Friday',ja:'デモを金曜に延期'},{vi:'Giữ ngân sách hiện tại',en:'Keep the current budget',ja:'現在の予算を維持'}];
+function rSug(){TCN.render('#dSug',SUG.map(function(s,i){return '<button class="chip tap" data-sg="'+i+'">'+T(s.vi,s.en,s.ja)+'</button>'}).join(''))}
+document.addEventListener('click',function(e){var g=e.target.closest('[data-sg]');if(g){$('#dIn').value=TCN.t(SUG[+g.getAttribute('data-sg')]);$('#dIn').focus()}});
+function saveDec(){
+  var v=$('#dIn').value.trim();if(!v){$('#dIn').focus();return}
+  CN.s().decisions.push({t:v,src:1,at:CN.hhmm()});CN.bumpPending(1);CN.save();nDec++;$('#dIn').value='';TCN.close();
+  last='<b>'+T('Đã ghi quyết định: ','Decision recorded: ','決定を記録: ')+'</b>'+esc(v);rStage();TCN.toast({vi:'Đã ghi quyết định vào ghi chú',en:'Decision saved to the note',ja:'決定事項をノートに記録しました'});TCN.goal('meeting-decision');
+}
+$('#dOk').addEventListener('click',saveDec);$('#dIn').addEventListener('keydown',function(e){if(e.key==='Enter')saveDec()});
+/* thêm việc */
+var DUES=[[0,{vi:'Hôm nay',en:'Today',ja:'今日'}],[1,{vi:'Ngày mai',en:'Tomorrow',ja:'明日'}],[7,{vi:'Tuần sau',en:'Next week',ja:'来週'}],[null,{vi:'Không hạn',en:'No date',ja:'期限なし'}]];
+function rTask(){
+  TCN.render('#tWho',D.users.map(function(u){return '<button class="chip tap'+(who===u.id?' sel':'')+'" data-w="'+u.id+'">'+TCN.avatar(u,'sm')+esc(u.name.split(' ')[0])+'</button>'}).join(''));
+  TCN.render('#tDue',DUES.map(function(d){return '<button class="chip tap'+(due===d[0]?' sel':'')+'" data-du="'+d[0]+'">'+TCN.t(d[1])+'</button>'}).join(''));
+}
+document.addEventListener('click',function(e){
+  var w=e.target.closest('[data-w]');if(w){who=who===w.getAttribute('data-w')?null:w.getAttribute('data-w');rTask();return}
+  var d=e.target.closest('[data-du]');if(d){var v=d.getAttribute('data-du');due=v==='null'?null:parseInt(v,10);rTask()}
+});
+$('#tOk').addEventListener('click',function(){
+  var v=$('#tIn').value.trim();if(!v){$('#tIn').focus();return}
+  var t=CN.addTask({text:v,who:who,due:due,note:'e1'});nTask++;$('#tIn').value='';who=null;due=0;rTask();TCN.close();
+  last='<b>'+T('Đã thêm việc: ','Task added: ','タスク追加: ')+'</b>'+esc(v)+(t.who?' · '+esc(CN.nm(t.who)):'')+(t.due!=null?' · '+CN.dueLbl(t.due):'');rStage();
+  TCN.toast({vi:'Đã giao việc — hiện ở lịch',en:'Task assigned — shown on calendar',ja:'タスクを割り当てました — カレンダーに表示'});TCN.goal('meeting-task');
+});
+/* tóm tắt tự sinh */
+function summary(demo){
+  if(demo){act=[8*60,24*60,13*60,9*60].slice(0,A.length);total=act.reduce(function(a,b){return a+b},0);cur=A.length-1}
+  var decs=CN.decisions().filter(function(d){return !d.base||demo}),tk=CN.tasks().filter(function(t){return t.note==='e1'&&t.made});
+  var h='<div class="row wrap" style="gap:var(--s2)"><span class="badge primary">'+TCN.icon('clock','sm')+T('Tổng '+fmt(total),'Total '+fmt(total),'合計 '+fmt(total))+'</span><span class="badge warn">'+TCN.icon('flag','sm')+T(decs.length+' quyết định',decs.length+' decisions',decs.length+'件の決定')+'</span><span class="badge">'+TCN.icon('checklist','sm')+T(tk.length+' việc mới',tk.length+' new tasks',tk.length+'件の新タスク')+'</span></div>'+
+   '<h4>'+T('Thời gian từng mục (kế hoạch / thực tế)','Time per item (planned / actual)','項目ごとの時間（予定/実績）')+'</h4>'+
+   A.map(function(a,i){var pln=(a.m+adj[i])*60,ac=act[i],o=ac>pln;return '<div class="mt-bar"><span class="nm">'+T(a.vi,a.en,a.ja)+'</span><span class="pg"><i class="'+(o?'o':'')+'" style="width:'+Math.min(100,ac/Math.max(pln,ac)*100).toFixed(0)+'%"></i></span><span class="v">'+fmt(ac)+' / '+fmt(pln)+'</span></div>'}).join('')+
+   '<h4>'+T('Quyết định','Decisions','決定事項')+'</h4>'+(decs.map(function(d){return '<div class="mt-li">'+TCN.icon('flag','sm')+'<span>'+esc(TCN.t(d.t))+'</span></div>'}).join('')||'<div class="t-sm muted">'+T('Chưa ghi quyết định nào.','No decisions recorded.','決定事項はまだありません。')+'</div>')+
+   '<h4>'+T('Việc cần làm','Action items','やること')+'</h4>'+(tk.map(function(t){return '<div class="mt-li">'+TCN.icon('checklist','sm')+'<span>'+esc(t.text)+(t.who?' · '+esc(CN.nm(t.who)):'')+' · '+CN.dueLbl(t.due)+'</span></div>'}).join('')||'<div class="t-sm muted">'+T('Chưa thêm việc nào trong buổi họp.','No tasks added during the meeting.','会議中に追加したタスクはありません。')+'</div>');
+  TCN.render('#sumBody',h);TCN.open('sSum');
+}
+$('#btnEnd').addEventListener('click',function(){paused=true;summary(false)});
+window.addEventListener('tcn:params',function(){rSteps();rStage();rSug();rTask();tick()});
+rSteps();rStage();rSug();rTask();tick();
+if(TCN.params.state==='summary')setTimeout(function(){paused=true;summary(true)},300);
+})();
+</script>
+</body>
+</html>

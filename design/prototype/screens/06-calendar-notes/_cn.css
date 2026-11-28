@@ -1,0 +1,70 @@
+/* CSS dùng chung của khu 06-calendar-notes (tiền tố cn-). Chỉ dùng biến từ tokens.css. */
+.cn-sec{display:flex;align-items:center;gap:var(--s2);margin:var(--s5) 0 var(--s2);min-height:36px}
+.cn-sec h2{font-size:var(--t-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);flex:1;min-width:0}
+.cn-sec .cn-count{font-size:var(--t-xs);font-weight:700;color:var(--ink-3);background:var(--surface-2);border-radius:var(--r-pill);padding:2px 10px}
+.cn-wrap{max-width:760px;margin:0 auto;padding:var(--s4);padding-bottom:calc(var(--s10) + var(--safe-bottom))}
+
+/* giấy ghi chú */
+.cn-paper{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line);padding:var(--s4);position:relative}
+
+/* ô tick tròn có hoạt cảnh (không dùng .check của core để tự xử lý) */
+.cn-chk{width:44px;min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;position:relative;border-radius:50%}
+.cn-chk .cn-box{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink-3);display:flex;align-items:center;justify-content:center;color:transparent;transition:background var(--dur-2),border-color var(--dur-2),transform var(--dur-2) var(--ease-spring);position:relative}
+.cn-chk .cn-box svg{width:16px;height:16px;stroke-width:3;transform:scale(.4);transition:transform var(--dur-2) var(--ease-spring)}
+.cn-chk.on .cn-box{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.cn-chk.on .cn-box svg{transform:scale(1)}
+.cn-chk.pop .cn-box{animation:cn-pop .45s var(--ease-spring)}
+.cn-chk.pop .cn-box::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--primary);animation:cn-ring .5s ease-out forwards}
+@keyframes cn-pop{0%{transform:scale(.7)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes cn-ring{from{transform:scale(.8);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.cn-chk[data-role-locked="1"] .cn-box{border-style:dashed}
+
+.cn-task{display:flex;align-items:flex-start;gap:var(--s1);padding:2px 0}
+.cn-tmain{flex:1;min-width:0;padding:10px 0 8px}
+.cn-tx{background:linear-gradient(var(--ink-3),var(--ink-3)) 0 62%/0% 2px no-repeat;transition:background-size var(--dur-3) var(--ease),color var(--dur-3);font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.cn-task.done .cn-tx{background-size:100% 2px;color:var(--ink-3)}
+.cn-tmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3)}
+.cn-who{display:inline-flex;align-items:center;gap:5px;font-weight:650;color:var(--ink-2);font-size:var(--t-xs)}
+.cn-who.un{color:var(--ink-3);font-weight:600}.cn-who svg{width:16px;height:16px}
+.cn-due{display:inline-flex;align-items:center;gap:4px;font-weight:650;color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-pill);padding:2px 8px}
+.cn-due svg{width:14px;height:14px}
+.cn-due.today{background:var(--accent-soft);color:var(--warn)}.cn-due.over{background:var(--danger-soft);color:var(--danger)}.cn-due.none{background:transparent;padding-left:0;color:var(--ink-3);font-weight:600}
+.cn-stamp{display:inline-flex;align-items:center;gap:4px;color:var(--success);font-weight:650;animation:cn-in var(--dur-3) var(--ease) both}
+.cn-stamp svg{width:14px;height:14px;stroke-width:3}
+.cn-src{display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-weight:650}
+.cn-src svg{width:14px;height:14px}
+@keyframes cn-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* chấm chưa đồng bộ */
+.cn-pd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);vertical-align:middle;flex:none}
+.cn-pdtxt{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:650;color:var(--warn)}
+
+/* hộp phòng thử (mô phỏng người khác / mạng) */
+.cn-sim{border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);background:var(--surface-2);position:relative;margin-top:var(--s4)}
+.cn-sim .cn-simtag{font-size:var(--t-xs);font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:6px;margin-bottom:var(--s2)}
+.cn-sim .btn{background:var(--surface)}
+
+/* hiệu ứng nháy hổ phách khi dữ liệu tự cập nhật */
+.cn-flash{animation:cn-flash 1.6s var(--ease) 1}
+@keyframes cn-flash{0%{box-shadow:0 0 0 0 var(--accent),var(--shadow-1);background:var(--accent-soft)}35%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent),var(--shadow-1);background:var(--accent-soft)}100%{box-shadow:0 0 0 0 transparent,var(--shadow-1)}}
+
+/* thẻ sự kiện nhiều màu */
+.cn-evc{--cx:var(--c1);background:color-mix(in srgb,var(--cx) 13%,var(--surface));border-radius:var(--r-md);padding:10px 12px 10px 16px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cx) 22%,transparent)}
+.cn-evc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cx)}
+
+/* vuốt ngang trên hàng */
+.cn-sw{position:relative;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3)}
+.cn-sw .cn-sw-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--s4);color:#fff;font-size:var(--t-xs);font-weight:750;opacity:0;transition:opacity var(--dur-1)}
+.cn-sw.drag .cn-sw-bg{opacity:1}
+.cn-sw[data-dir="r"] .cn-sw-bg{background:var(--c2)}.cn-sw[data-dir="l"] .cn-sw-bg{background:var(--danger)}
+.cn-sw .cn-sw-bg span{display:flex;align-items:center;gap:6px}
+.cn-sw-front{position:relative;background:var(--surface);touch-action:pan-y;transition:transform var(--dur-2) var(--ease);will-change:transform;border-radius:var(--r-md)}
+.cn-sw.drag .cn-sw-front{transition:none}
+
+.cn-avs{display:inline-flex;align-items:center}
+.cn-avs .avatar{box-shadow:0 0 0 2px var(--bg);margin-left:-7px}.cn-avs .avatar:first-child{margin-left:0}
+.cn-pill-row{display:flex;gap:var(--s2);flex-wrap:wrap}
+.cn-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--primary);font-weight:650}
+/* core có lớp .editor (trình soạn thảo) trùng tên với huy hiệu vai trò Người chỉnh sửa */
+.role-badge.editor{min-height:0;padding:2px 8px;line-height:1.45;font-size:var(--t-xs);outline:0;margin:0;font-weight:700}
+.cn-chk.sq .cn-box{border-radius:8px}

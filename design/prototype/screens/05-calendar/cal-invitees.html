@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Người tham gia</title>
+<meta name="scr-id" content="SCR-CAL-INVITEES">
+<meta name="scr-title" content="Người tham gia sự kiện">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0707,US-0712,US-0714">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.iv-sel{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:var(--s2) 0 var(--s3);min-height:62px}
+.iv-pill{flex:none;display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s2) 0 var(--s1);border-radius:var(--r-pill);background:var(--primary-soft);color:var(--primary);font-weight:650;font-size:var(--t-sm);animation:q-in var(--dur-3) var(--ease-spring) both}
+.iv-pill .x{width:44px;height:44px;margin:0 -8px 0 -6px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+@keyframes q-in{from{transform:scale(.7);opacity:0}}
+.iv-row{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s2) var(--s1);width:100%;text-align:left;border-radius:var(--r-md);cursor:pointer}
+.iv-row:active{background:var(--surface-2)}
+.iv-row .txt{flex:1;min-width:0}.iv-row .t1{font-weight:650}.iv-row .t2{font-size:var(--t-xs);color:var(--ink-3)}
+.iv-row+.iv-row{box-shadow:inset 0 1px 0 var(--line)}
+.iv-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap}
+.iv-note{margin-top:var(--s3);font-size:var(--t-xs);color:var(--ink-3);display:flex;gap:var(--s2);align-items:flex-start}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main cal-bg" id="bg"></div></div>
+
+<div class="sheet" id="sInv" aria-label="Người tham gia" data-al-vi="Người tham gia" data-al-en="Attendees" data-al-ja="参加者" style="max-height:92%">
+  <div class="grab"></div>
+  <div class="sheet-h row" style="justify-content:space-between"><span data-vi="Người tham gia" data-en="Attendees" data-ja="参加者">Người tham gia</span><span class="badge primary" id="cnt"></span></div>
+  <div class="sheet-body">
+    <div class="cal-lock mb4" data-role-max="commenter"><i data-icon="lock" data-c="sm"></i><span data-vi="Bạn chỉ xem được danh sách, không thêm hoặc bớt người." data-en="You can view the list but not add or remove people." data-ja="一覧の閲覧のみ可能です。追加・削除はできません。">Bạn chỉ xem được danh sách, không thêm hoặc bớt người.</span></div>
+    <div class="iv-sel" id="sel" aria-live="polite"></div>
+    <div class="search"><i data-icon="search" data-c="sm"></i><input id="q" type="search" autocomplete="off" data-ph-vi="Tìm thành viên (có thể gõ không dấu)" data-ph-en="Search members" data-ph-ja="メンバーを検索" placeholder="Tìm thành viên" aria-label="Tìm thành viên" data-al-vi="Tìm thành viên" data-al-en="Search members" data-al-ja="メンバーを検索"></div>
+    <div class="iv-top mt4"><span class="t-sm muted" id="slot"></span><button class="btn text sm" id="all" data-role-min="editor"></button></div>
+    <div data-role-min="editor" data-role-mode="lock" id="lockWrap"><div id="list" role="listbox" aria-multiselectable="true"></div></div>
+    <div id="none" class="empty" style="display:none;padding:var(--s6)"><p data-vi="Không có thành viên nào khớp." data-en="No members match." data-ja="一致するメンバーがいません。">Không có thành viên nào khớp.</p></div>
+    <div class="iv-note"><i data-icon="info" data-c="sm"></i><span data-vi="Chỉ thành viên của không gian làm việc mới được thêm. Người được thêm sẽ nhận thông báo mời; sự kiện vẫn hiện với mọi thành viên." data-en="Only workspace members can be added. Added people get an invite notification; the event stays visible to every member." data-ja="追加できるのはワークスペースのメンバーのみです。追加した人に招待が通知され、予定は全メンバーに表示されます。">Chỉ thành viên của không gian làm việc mới được thêm. Người được thêm sẽ nhận thông báo mời; sự kiện vẫn hiện với mọi thành viên.</span></div>
+    <div class="iv-note offline-banner" style="background:none;padding:0"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Đang ngoại tuyến: thông báo mời chỉ được gửi sau khi đồng bộ." data-en="You’re offline: invites are sent after syncing." data-ja="オフライン中：招待は同期後に送信されます。">Đang ngoại tuyến: thông báo mời chỉ được gửi sau khi đồng bộ.</span></div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn text" data-back="SCR-CAL-EDIT" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button>
+    <button class="btn primary" id="ok" data-role-min="editor"><i data-icon="check" data-c="sm"></i><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button>
+    <button class="btn tonal" data-back="SCR-CAL-EDIT" data-role-max="commenter" data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</button>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params;
+var d=CAL.draft(),att=P.state==='empty'?['u1']:d.att.slice(),users=TCN.data.users,q='';
+var RN={owner:{vi:'Chủ sở hữu',en:'Owner',ja:'オーナー'},admin:{vi:'Quản trị viên',en:'Admin',ja:'管理者'},editor:{vi:'Người chỉnh sửa',en:'Editor',ja:'編集者'},commenter:{vi:'Người bình luận',en:'Commenter',ja:'コメント可'},viewer:{vi:'Người xem',en:'Viewer',ja:'閲覧のみ'}};
+/* giờ của sự kiện (quy về giờ máy) để kiểm tra ai đang bận */
+var slot=d.allDay?null:CAL.toDev(d.date,d.s,d.tz),dur=d.e-d.s;
+function busy(id){
+  if(!slot)return null;
+  var evs=CAL.eventsOn(CAL.parse(slot.date)),b=null;
+  evs.forEach(function(e){if(!b&&!e.allDay&&e.oid!==d.oid&&(e.att||[]).indexOf(id)>=0&&e.s<slot.s+dur&&e.e>slot.s)b=e});
+  return b;
+}
+function pills(){
+  var h='';att.forEach(function(id){var u=TCN.user(id);h+='<span class="iv-pill">'+TCN.avatar(u,'sm')+'<span class="ellipsis" style="max-width:120px">'+esc(u.name)+'</span>'+(id==='u1'?'':'<button class="x" data-rm="'+id+'" aria-label="'+esc(L({vi:'Bỏ ',en:'Remove ',ja:'削除：'})+u.name)+'">'+TCN.icon('x','sm')+'</button>')+'</span>'});
+  TCN.render('#sel',h);
+  $('#cnt').textContent=L({vi:att.length+' người',en:att.length+(att.length===1?' person':' people'),ja:att.length+'人'});
+  $('#all').textContent=att.length>=users.length?L({vi:'Bỏ chọn tất cả',en:'Clear all',ja:'すべて解除'}):L({vi:'Chọn tất cả',en:'Select all',ja:'すべて選択'});
+}
+function list(){
+  var nq=CAL.norm(q),h='',n=0;
+  users.forEach(function(u){
+    if(nq&&CAL.norm(u.name+' '+u.email).indexOf(nq)<0)return;n++;
+    var on=att.indexOf(u.id)>=0,b=busy(u.id),me=u.id==='u1';
+    h+='<div class="iv-row" role="option" aria-selected="'+on+'" tabindex="0" data-u="'+u.id+'">'+TCN.avatar(u,'')+'<span class="txt"><span class="t1 ellipsis" style="display:block">'+esc(u.name)+(me?' <span class="badge primary">'+esc(L({vi:'Người tạo',en:'Organizer',ja:'作成者'}))+'</span>':'')+'</span><span class="t2" style="display:block">'+esc(L(RN[u.role]))+' · '+esc(u.email)+'</span>'+(b?'<span class="cal-pend" style="margin-top:3px"><i></i>'+esc(L({vi:'Đang bận · '+b.title,en:'Busy · '+b.title,ja:'予定あり・'+b.title}))+'</span>':'')+'</span><span class="check-hit"><span class="check round'+(on?' on':'')+'" data-lock="1">'+TCN.icon('check','sm')+'</span></span></div>';
+  });
+  TCN.render('#list',h);$('#none').style.display=n?'none':'';
+}
+function toggle(id){
+  if(id==='u1')return;var i=att.indexOf(id);if(i>=0)att.splice(i,1);else att.push(id);
+  pills();list();
+}
+$('#list').addEventListener('click',function(e){var r=e.target.closest('.iv-row');if(r&&TCN.can('editor'))toggle(r.getAttribute('data-u'))});
+$('#list').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var r=e.target.closest('.iv-row');if(r&&TCN.can('editor')){e.preventDefault();toggle(r.getAttribute('data-u'))}});
+$('#sel').addEventListener('click',function(e){var x=e.target.closest('[data-rm]');if(x&&TCN.can('editor'))toggle(x.getAttribute('data-rm'))});
+$('#q').addEventListener('input',function(){q=this.value;list()});
+$('#all').addEventListener('click',function(){att=att.length>=users.length?['u1']:users.map(function(u){return u.id});pills();list()});
+$('#ok').addEventListener('click',function(){d.att=att;CAL.saveDraft(d,{_inflow:true});TCN.goal('event-invite');TCN.back('SCR-CAL-EDIT')});
+function slotTxt(){$('#slot').textContent=slot?L({vi:'Kiểm tra lịch bận cho ',en:'Availability for ',ja:'空き状況：'})+CAL.range(slot.s,slot.s+dur):L({vi:'Sự kiện cả ngày',en:'All-day event',ja:'終日の予定'})}
+window.addEventListener('tcn:params',function(){slotTxt();pills();list()});
+CAL.sheetScreen('sInv','SCR-CAL-EDIT');
+TCN.render('#bg',CAL.bgHTML(L({vi:'Sự kiện',en:'Event',ja:'予定'})));
+slotTxt();pills();list();
+})();
+</script>
+</body>
+</html>

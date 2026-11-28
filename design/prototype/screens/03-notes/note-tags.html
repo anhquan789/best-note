@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thẻ</title>
+<meta name="scr-id" content="SCR-NOTE-TAGS">
+<meta name="scr-title" content="Thẻ">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0308">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.tg-wrap{max-width:640px;margin:0 auto;width:100%}
+.tg-top{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4) var(--s3)}
+.tg-top .search{flex:1;min-width:0}
+.tg-top .segmented{width:96px;flex:none}
+.tg-cloud{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;justify-content:center;padding:var(--s4);margin:0 var(--s4);background:var(--surface);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--line);min-height:160px}
+.tg-bub{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);font-weight:700;color:#fff;transition:transform var(--dur-2) var(--ease-spring);animation:tgPop .45s var(--ease-spring) both;animation-delay:calc(var(--i) * 50ms)}
+.tg-bub:active{transform:scale(.92)}
+.tg-bub small{font-weight:650;opacity:.85;font-size:.75em}
+@keyframes tgPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.tg-row{display:flex;flex-direction:column;background:var(--surface)}
+.tg-row+.tg-row{box-shadow:inset 0 1px 0 var(--line)}
+.tg-head{display:flex;align-items:center;min-height:60px;width:100%}
+.tg-main{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s4);min-height:60px;text-align:left}
+.tg-sw{width:14px;height:14px;border-radius:5px;flex:none;transform:rotate(45deg)}
+.tg-cnt{min-width:28px;text-align:center}
+.tg-open{overflow:hidden;max-height:0;transition:max-height var(--dur-3) var(--ease)}
+.tg-open.on{max-height:420px}
+.tg-nl{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4) var(--s2) calc(var(--s4) + 26px);min-height:48px;width:100%;text-align:left;background:var(--surface-2)}
+.tg-sw2{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.tg-sw2 button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.tg-sw2 button i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform var(--dur-2) var(--ease-spring)}
+.tg-sw2 button.on i{transform:scale(1.18);box-shadow:0 0 0 3px var(--surface),0 0 0 5px currentColor}
+.tg-sw2 button svg{width:16px;height:16px;opacity:0}.tg-sw2 button.on svg{opacity:1}
+.tg-prev{margin-top:var(--s3);display:flex;align-items:center;gap:var(--s2);color:var(--ink-3);font-size:var(--t-sm)}
+</style>
+</head>
+<body data-shell="notes">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Thẻ" data-en="Tags" data-ja="タグ">Thẻ</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — thay đổi thẻ sẽ đồng bộ khi có mạng" data-en="Offline — tag changes sync when you’re back online" data-ja="オフライン — タグの変更は接続後に同期されます">Ngoại tuyến — thay đổi thẻ sẽ đồng bộ khi có mạng</span></div>
+  <div class="content" id="scroller"><div class="tg-wrap">
+    <div class="tg-top">
+      <label class="search" for="tq"><i data-icon="tag" data-c="sm"></i><input id="tq" autocomplete="off" autocapitalize="off" data-ph-vi="Tìm hoặc tạo thẻ…" data-ph-en="Find or create a tag…" data-ph-ja="タグを検索・作成…" placeholder="Tìm hoặc tạo thẻ…"></label>
+      <div class="segmented" id="seg"><button class="on" data-v="list" data-al-vi="Dạng danh sách" data-al-en="List" data-al-ja="リスト" aria-label="Danh sách"><i data-icon="list" data-c="sm"></i></button><button data-v="cloud" data-al-vi="Dạng đám mây" data-al-en="Cloud" data-al-ja="クラウド" aria-label="Đám mây"><i data-icon="sparkle" data-c="sm"></i></button></div>
+    </div>
+    <div id="create"></div>
+    <div id="body"></div>
+    <div class="banner" data-role-max="commenter" style="margin:var(--s4);border-radius:var(--r-md)"><i data-icon="eye" data-c="sm"></i><span data-vi="Bạn xem và lọc theo thẻ được, nhưng không thêm hay bỏ thẻ." data-en="You can view and filter by tag, but not add or remove tags." data-ja="タグの閲覧と絞り込みはできますが、追加・削除はできません。">Bạn xem và lọc theo thẻ được, nhưng không thêm hay bỏ thẻ.</span></div>
+    <div style="height:32px"></div>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="sT">
+  <div class="grab"></div>
+  <div class="sheet-h" id="sTh"></div>
+  <div class="sheet-body">
+    <div class="field"><label for="tName" data-vi="Tên thẻ" data-en="Tag name" data-ja="タグ名">Tên thẻ</label><input class="input" id="tName" maxlength="24" autocapitalize="off"><div class="hint error hide" id="tErr"></div></div>
+    <div class="label mt4" data-vi="Màu" data-en="Color" data-ja="色">Màu</div>
+    <div class="tg-sw2" id="tSw"></div>
+    <div class="tg-prev"><span data-vi="Xem trước" data-en="Preview" data-ja="プレビュー">Xem trước</span><span class="chip tag sel" id="tPrev" style="min-height:36px"></span></div>
+  </div>
+  <div class="sheet-actions"><button class="btn danger-soft" id="tDel" data-vi="Xóa thẻ" data-en="Delete tag" data-ja="タグを削除">Xóa thẻ</button><button class="btn primary" id="tSave" data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,D=TCN.data;
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fold(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase()}
+var COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)'];
+var T=P.state==='empty'?[]:[{n:'kế-hoạch',c:COL[0],k:6},{n:'khách-hàng',c:COL[4],k:4},{n:'ưu-tiên',c:COL[3],k:3},{n:'設計',c:COL[2],k:2},{n:'retro',c:COL[1],k:5}];
+var mode='list',open='',cur=null,pick=COL[0],tmode='edit';
+function can(){return TCN.can('editor')}
+function slug(s){return s.trim().replace(/^#/,'').replace(/[\s_]+/g,'-').toLowerCase()}
+function notesOf(tag){
+  var m=D.notes.filter(function(n){return n.tags.indexOf(tag)>=0});
+  return m;
+}
+function matches(){var v=fold(document.getElementById('tq').value.trim().replace(/^#/,''));return T.filter(function(t){return !v||fold(t.n).indexOf(v)>=0})}
+function createBar(){
+  var v=slug(document.getElementById('tq').value),exists=T.some(function(t){return t.n===v});
+  if(!can()||!v||exists){TCN.render('#create','');return}
+  TCN.render('#create','<div style="padding:0 var(--s4) var(--s3)"><button class="btn tonal block" data-mk="'+esc(v)+'"><i data-icon="plus" data-c="sm"></i><span>'+S('Tạo thẻ ','Create tag ','タグを作成 ')+'#'+esc(v)+'</span></button></div>');
+}
+function listView(arr){
+  return '<div class="list">'+arr.map(function(t){
+    var ns=notesOf(t.n),isO=open===t.n;
+    return '<div class="tg-row"><div class="tg-head"><button class="tg-main" data-tag="'+esc(t.n)+'" aria-expanded="'+isO+'"><span class="tg-sw" style="background:'+t.c+'"></span><span class="grow ellipsis t-h bold">#'+esc(t.n)+'</span><span class="badge tg-cnt">'+t.k+'</span><span style="transform:rotate('+(isO?90:0)+'deg);transition:transform .2s;color:var(--ink-3);display:flex"><i data-icon="chevron_r" data-c="sm"></i></span></button>'+(can()?'<button class="icon-btn" data-edit="'+esc(t.n)+'" aria-label="'+S('Sửa thẻ','Edit tag','タグを編集')+'"><i data-icon="edit" data-c="sm"></i></button>':'')+'</div>'+
+     '<div class="tg-open'+(isO?' on':'')+'">'+ns.map(function(n){return '<button class="tg-nl" data-go="SCR-EDIT-NOTE"><span class="ev-bar" style="background:'+n.color+';min-height:20px"></span><span class="grow ellipsis">'+esc(n.title)+'</span><span class="t-xs muted">'+esc(n.time)+'</span></button>'}).join('')+
+     (t.k>ns.length?'<div class="tg-nl t-xs muted" style="min-height:44px">'+S('… và '+(t.k-ns.length)+' ghi chú khác','… and '+(t.k-ns.length)+' more','…ほか'+(t.k-ns.length)+'件')+'</div>':'')+
+     '<button class="tg-nl" data-go="SCR-NOTE-LIST" style="color:var(--primary);font-weight:650"><i data-icon="filter" data-c="sm"></i><span>'+S('Lọc danh sách theo #'+esc(t.n),'Filter list by #'+esc(t.n),'#'+esc(t.n)+' で一覧を絞り込む')+'</span></button></div></div>'}).join('')+'</div>';
+}
+function cloudView(arr){
+  var mx=Math.max.apply(null,arr.map(function(t){return t.k}).concat([1]));
+  return '<div class="tg-cloud">'+arr.map(function(t,i){var sc=.9+.55*t.k/mx;return '<button class="tg-bub" data-go="SCR-NOTE-LIST" style="--i:'+i+';background:'+t.c+';font-size:calc(var(--t-sm) * '+sc.toFixed(2)+')">#'+esc(t.n)+' <small>'+t.k+'</small></button>'}).join('')+'</div><p class="tc t-xs muted mt4">'+S('Thẻ càng dùng nhiều càng lớn. Chạm để lọc danh sách.','The more a tag is used, the bigger it gets. Tap to filter the list.','よく使うタグほど大きく表示されます。タップで一覧を絞り込みます。')+'</p>';
+}
+function render(){
+  var arr=matches();
+  if(!T.length){TCN.render('#body','<div class="empty"><div class="art"><i data-icon="tag" data-c="lg"></i></div><h3>'+S('Chưa có thẻ nào','No tags yet','タグはまだありません')+'</h3><p>'+S('Gõ tên vào ô phía trên để tạo thẻ đầu tiên, rồi gắn vào ghi chú.','Type a name above to create your first tag, then attach it to notes.','上の入力欄に名前を入れて最初のタグを作成し、ノートに付けましょう。')+'</p></div>');createBar();return}
+  if(!arr.length){TCN.render('#body','<div class="empty" style="padding:var(--s6)"><h3>'+S('Không có thẻ khớp','No matching tags','一致するタグはありません')+'</h3><p>'+(can()?S('Chạm nút phía trên để tạo thẻ mới.','Tap the button above to create it.','上のボタンで新しく作成できます。'):S('Thử từ khóa khác.','Try another keyword.','別のキーワードをお試しください。'))+'</p></div>');createBar();return}
+  TCN.render('#body',mode==='cloud'?cloudView(arr):listView(arr));createBar();
+}
+function swatches(){TCN.render('#tSw',COL.map(function(c,i){return '<button class="'+(c===pick?'on':'')+'" data-c="'+i+'" style="color:'+c+'" aria-label="'+S('Màu','Color','色')+' '+(i+1)+'"><i style="background:'+c+'">'+TCN.icon('check')+'</i></button>'}).join(''));prev()}
+function prev(){var p=document.getElementById('tPrev');p.textContent=slug(document.getElementById('tName').value)||'…';p.style.background=pick;p.style.color='#fff';p.style.boxShadow='none'}
+function openSheet(t,isNew){
+  cur=t;tmode=isNew?'new':'edit';pick=t.c;
+  document.getElementById('sTh').textContent=isNew?S('Thẻ mới','New tag','新しいタグ'):S('Sửa thẻ','Edit tag','タグを編集');
+  document.getElementById('tName').value=t.n;document.getElementById('tErr').classList.add('hide');
+  document.getElementById('tDel').style.display=isNew?'none':'';
+  swatches();TCN.open('sT');
+}
+document.getElementById('tq').addEventListener('input',function(){render()});
+document.getElementById('tq').addEventListener('keydown',function(e){if(e.key==='Enter'){var b=document.querySelector('[data-mk]');if(b)b.click()}});
+document.getElementById('tName').addEventListener('input',prev);
+document.addEventListener('click',function(e){
+  var t=e.target,x;
+  if(x=t.closest('#seg [data-v]')){mode=x.getAttribute('data-v');render();return}
+  if(x=t.closest('[data-mk]')){var nm=x.getAttribute('data-mk');T.push({n:nm,c:COL[T.length%8],k:0});document.getElementById('tq').value='';render();TCN.goal('tag-create');TCN.toast({vi:'Đã tạo thẻ #'+nm,en:'Tag #'+nm+' created',ja:'タグ #'+nm+' を作成しました'},{act:{vi:'Chọn màu',en:'Pick color',ja:'色を選ぶ'},fn:function(){openSheet(T[T.length-1],false)}});return}
+  if(x=t.closest('[data-edit]')){var f=T.filter(function(a){return a.n===x.getAttribute('data-edit')})[0];openSheet(f,false);return}
+  if(x=t.closest('.tg-main[data-tag]')){var n=x.getAttribute('data-tag');open=open===n?'':n;document.querySelectorAll('.tg-main[data-tag]').forEach(function(b){var on=b.getAttribute('data-tag')===open;b.setAttribute('aria-expanded',on);b.closest('.tg-row').querySelector('.tg-open').classList.toggle('on',on);b.querySelector('span:last-child').style.transform='rotate('+(on?90:0)+'deg)'});return}
+  if(x=t.closest('#tSw [data-c]')){pick=COL[+x.getAttribute('data-c')];swatches();return}
+  if(t.closest('#tSave')){
+    var inp=document.getElementById('tName'),v=slug(inp.value),er=document.getElementById('tErr');
+    var other=T.filter(function(a){return a!==cur&&a.n===v})[0];
+    if(!v){er.textContent=S('Hãy nhập tên thẻ.','Please enter a tag name.','タグ名を入力してください。');er.classList.remove('hide');return}
+    if(other){other.k+=cur.k;T.splice(T.indexOf(cur),1);TCN.close();render();TCN.toast({vi:'Đã gộp vào #'+v,en:'Merged into #'+v,ja:'#'+v+' に統合しました'});return}
+    cur.n=v;cur.c=pick;TCN.close();render();TCN.toast({vi:'Đã cập nhật thẻ',en:'Tag updated',ja:'タグを更新しました'});return}
+  if(t.closest('#tDel')){
+    var g=cur,i=T.indexOf(g);TCN.close();T.splice(i,1);render();
+    TCN.toast({vi:'Đã xóa thẻ #'+g.n+' khỏi '+g.k+' ghi chú',en:'Tag #'+g.n+' removed from '+g.k+' notes',ja:'タグ #'+g.n+' を'+g.k+'件のノートから削除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){T.splice(i,0,g);render()}});
+  }
+});
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>

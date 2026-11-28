@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thay đổi bị từ chối</title>
+<meta name="scr-id" content="SCR-SYNC-REJECTED">
+<meta name="scr-title" content="Thay đổi bị từ chối">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1107,US-1105,US-1106,US-1104">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,deleted,removed">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.rj-hero{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s2) var(--s4) 0;padding:var(--s4);border-radius:var(--r-lg);background:var(--danger-soft);color:var(--danger)}
+.rj-hero .t{font-weight:760;font-size:var(--t-h);line-height:1.3}.rj-hero .s{color:var(--ink-2);font-size:var(--t-sm);margin-top:4px;line-height:1.45}
+.rj-doc{padding:var(--s4);line-height:1.65;position:relative;min-height:150px}
+.rj-doc h3{font-size:var(--t-h);margin:0 0 var(--s2);font-weight:760}
+.rj-doc p{margin:0 0 var(--s1)}
+.rj-line{display:block;transition:transform .7s var(--ease),opacity .6s}
+.rj-fly .rj-line{transform:translateY(120px) scale(.6);opacity:0}
+.rj-fly .rj-line:nth-child(2){transition-delay:.05s}.rj-fly .rj-line:nth-child(3){transition-delay:.12s}.rj-fly .rj-line:nth-child(4){transition-delay:.2s}
+.rj-tabs{padding:var(--s3) var(--s4) 0}
+.rj-new{margin:var(--s4);padding:var(--s4);border-radius:var(--r-lg);background:var(--success-soft);display:flex;gap:var(--s3);align-items:center;animation:rjPop .5s var(--ease-spring)}
+@keyframes rjPop{from{transform:scale(.8) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.rj-new .n8-ico{background:var(--success);color:#fff}
+.rj-ws.dis{opacity:.5}
+.rj-ws .radio{margin-left:auto}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SYNC-STATUS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title"><span data-vi="Thay đổi bị từ chối" data-en="Rejected change" data-ja="拒否された変更">Thay đổi bị từ chối</span></h1>
+  </header>
+  <div class="content">
+   <div class="n8-page">
+    <div class="rj-hero" role="alert"><i data-icon="lock"></i><div class="grow"><div class="t" id="rjT"></div><div class="s" id="rjS"></div></div></div>
+    <div class="n8-note ok"><i data-icon="check" data-c="sm"></i><span><span data-vi="4 thay đổi khác của bạn đã đồng bộ bình thường." data-en="Your other 4 changes synced normally." data-ja="ほかの4件の変更は正常に同期されました。">4 thay đổi khác của bạn đã đồng bộ bình thường.</span></span></div>
+    <div id="rjBody">
+      <div class="n8-h"><span data-vi="Nội dung bạn đã nhập" data-en="What you wrote" data-ja="入力した内容">Nội dung bạn đã nhập</span></div>
+      <div class="n8-card" style="padding:0;overflow:hidden">
+        <div class="rj-tabs"><div class="segmented" id="rjSeg"><button class="on" data-p="mine"><span data-vi="Bản của tôi" data-en="Mine" data-ja="自分の版">Bản của tôi</span></button><button data-p="srv"><span data-vi="Trên máy chủ" data-en="On the server" data-ja="サーバー上">Trên máy chủ</span></button></div></div>
+        <div class="rj-doc" id="rjDoc"></div>
+      </div>
+      <p class="n8-foot"><span data-vi="Chúng tôi không xóa chữ nào bạn đã gõ. Hãy chọn nơi giữ nội dung này." data-en="We haven’t deleted anything you typed. Choose where to keep it." data-ja="入力した内容は削除していません。保存先を選んでください。">Chúng tôi không xóa chữ nào bạn đã gõ. Hãy chọn nơi giữ nội dung này.</span></p>
+    </div>
+    <div id="rjOk" class="hide"></div>
+    <div style="height:var(--s6)"></div>
+   </div>
+  </div>
+  <div class="n8-bar col" id="rjBar">
+    <button class="btn primary block" data-open="mKeep"><i data-icon="note" data-c="sm"></i><span><span data-vi="Giữ bản của tôi" data-en="Keep my version" data-ja="自分の版を残す">Giữ bản của tôi</span></span></button>
+    <div style="display:flex;gap:var(--s3)"><button class="btn outline" style="flex:1" id="rjCopy"><i data-icon="copy" data-c="sm"></i><span><span data-vi="Sao chép" data-en="Copy" data-ja="コピー">Sao chép</span></span></button><button class="btn danger-soft" style="flex:1" data-open="dDrop"><i data-icon="trash" data-c="sm"></i><span><span data-vi="Bỏ" data-en="Discard" data-ja="破棄">Bỏ</span></span></button></div>
+  </div>
+  <div class="n8-bar hide" id="rjBar2"><button class="btn outline" data-go="SCR-SYNC-STATUS" data-t="pop"><span data-vi="Về trung tâm đồng bộ" data-en="Back to sync center" data-ja="同期センターへ">Về trung tâm đồng bộ</span></button><button class="btn primary" data-go="SCR-EDIT-NOTE" data-t="push"><span data-vi="Mở ghi chú mới" data-en="Open the new note" data-ja="新しいノートを開く">Mở ghi chú mới</span></button></div>
+</div></div>
+
+<div class="sheet" id="mKeep">
+  <div class="grab"></div><div class="sheet-h"><span data-vi="Lưu thành ghi chú mới ở đâu?" data-en="Where should the new note go?" data-ja="新しいノートの保存先">Lưu thành ghi chú mới ở đâu?</span></div>
+  <div class="sheet-body"><div class="n8-group" style="margin:0" id="rjWs"></div><p class="n8-foot" style="padding-left:0"><span data-vi="Chỉ chọn được không gian làm việc nơi bạn có quyền tạo ghi chú." data-en="You can only pick a workspace where you can create notes." data-ja="ノートを作成できるワークスペースのみ選択できます。">Chỉ chọn được không gian làm việc nơi bạn có quyền tạo ghi chú.</span></p></div>
+  <div class="sheet-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn primary" id="rjMake"><span><span data-vi="Tạo ghi chú" data-en="Create note" data-ja="ノートを作成">Tạo ghi chú</span></span></button></div>
+</div>
+<div class="dialog" id="dDrop" role="alertdialog"><h3><span data-vi="Bỏ nội dung này?" data-en="Discard this content?" data-ja="この内容を破棄しますか？">Bỏ nội dung này?</span></h3><p><span data-vi="Nội dung bạn đã nhập sẽ bị xóa khỏi máy này và không khôi phục được." data-en="What you wrote will be removed from this device and can’t be recovered." data-ja="入力した内容はこの端末から削除され、復元できません。">Nội dung bạn đã nhập sẽ bị xóa khỏi máy này và không khôi phục được.</span></p><div class="d-actions"><button class="btn text" data-close><span data-vi="Giữ lại" data-en="Keep it" data-ja="残す">Giữ lại</span></button><button class="btn danger" id="rjDrop" data-close data-toast-vi="Đã bỏ nội dung" data-toast-en="Content discarded" data-toast-ja="内容を破棄しました"><span data-vi="Bỏ" data-en="Discard" data-ja="破棄">Bỏ</span></button></div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,why=TCN.params.state==='deleted'?'deleted':TCN.params.state==='removed'?'removed':'role',sel=null,done=false,tab='mine';
+var W;function mkW(){W={role:{t:t('Bạn không còn quyền sửa “Menu tiệc cuối năm”','You can no longer edit “Year-end party menu”','「忘年会メニュー」を編集する権限がありません'),s:t('Hà Lê hạ vai trò của bạn xuống Người xem lúc bạn ngoại tuyến. Thay đổi sau thời điểm đó không được áp dụng.','Hà Lê changed your role to Viewer while you were offline. Changes after that weren’t applied.','オフライン中にHà Lêさんがあなたの役割を閲覧者に変更しました。それ以降の変更は適用されませんでした。')},
+ deleted:{t:t('“Menu tiệc cuối năm” đã bị xóa','“Year-end party menu” was deleted','「忘年会メニュー」は削除されました'),s:t('Hà Lê đã chuyển ghi chú này vào thùng rác. Thay đổi của bạn không áp dụng được.','Hà Lê moved this note to Trash. Your change couldn’t be applied.','Hà Lêさんがこのノートをゴミ箱へ移動しました。あなたの変更は適用できません。')},
+ removed:{t:t('Bạn không còn trong “Studio Hoa Mai”','You’re no longer in “Studio Hoa Mai”','「Studio Hoa Mai」のメンバーではありません'),s:t('Bạn đã bị xóa khỏi không gian làm việc này lúc ngoại tuyến. Thay đổi của bạn không được gửi.','You were removed from this workspace while offline. Your change wasn’t sent.','オフライン中にこのワークスペースから削除されました。変更は送信されませんでした。')}};}
+var MINE=['Khoảng 24 người. Hỏi dị ứng: hải sản, đậu phộng.','Thêm món chay cho 3 người','Đặt bàn 19:00 Thứ Sáu — quán Hoa Sen','田中さんは辛い物が苦手'];
+function doc(){var h='<h3>Menu tiệc cuối năm</h3>';
+ if(tab==='mine'){h+='<p class="rj-line">'+MINE[0]+'</p>';for(var i=1;i<MINE.length;i++)h+='<p class="rj-line"><span class="diff-add">+ '+MINE[i]+'</span></p>'}
+ else if(why==='deleted'){h+='<p class="muted">'+t('Ghi chú đã bị xóa — không còn nội dung trên máy chủ.','Note deleted — no content on the server anymore.','ノートは削除されました。サーバー上に内容はありません。')+'</p>'}
+ else if(why==='removed'){h+='<p class="muted">'+TCN.icon('lock','sm')+' '+t('Không còn quyền xem nội dung này.','You can no longer view this content.','この内容を表示する権限がありません。')+'</p>'}
+ else{h+='<p>'+MINE[0]+'</p>'+'<p><span class="diff-del">'+MINE[1]+'</span></p><p class="muted t-sm">'+t('Bản trên máy chủ không có 3 dòng bạn thêm.','The server copy doesn’t have the 3 lines you added.','サーバー上のコピーには、追加した3行がありません。')+'</p>'}
+ document.getElementById('rjDoc').innerHTML=h}
+function ws(){var h='';TCN_DATA.workspaces.forEach(function(w,i){var can=w.role!=='viewer'&&!(why!=='deleted'&&w.name==='Studio Hoa Mai');var rl={owner:t('Chủ sở hữu','Owner','オーナー'),admin:t('Quản trị viên','Admin','管理者'),editor:t('Người chỉnh sửa','Editor','編集者'),viewer:t('Người xem','Viewer','閲覧者')}[w.role];
+ var isThis=w.name==='Studio Hoa Mai';var lab=isThis&&why==='role'?t('Chỉ xem','View only','閲覧のみ'):isThis&&why==='removed'?t('Đã rời','Removed','削除済み'):rl;
+ var dis=isThis&&why!=='deleted';
+ h+='<div class="n8-row opt rj-ws'+(dis?' dis':'')+'" '+(dis?'':'data-group="rjw" ')+'data-w="'+w.name+'" role="radio" aria-checked="false" '+(dis?'aria-disabled="true"':'')+'><span class="ws-badge" style="background:'+w.color+'">'+w.short+'</span><span class="txt"><span class="t1" style="display:block">'+w.name+'</span><span class="t2" style="display:block">'+lab+'</span></span>'+(dis?TCN.icon('lock','sm'):'<span class="radio"></span>')+'</div>'});
+ TCN.render('#rjWs',h)}
+function head(){mkW();document.getElementById('rjT').textContent=W[why].t;document.getElementById('rjS').textContent=W[why].s}
+function draw(){head();if(!done){doc();ws()}document.querySelectorAll('#rjSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p')===tab)})}
+document.addEventListener('click',function(e){
+ var s=e.target.closest('#rjSeg button');if(s){tab=s.getAttribute('data-p');doc();return}
+ var o=e.target.closest('.rj-ws');if(o){if(o.classList.contains('dis')){TCN.toast({vi:'Bạn không có quyền tạo ghi chú ở đây',en:'You can’t create notes here',ja:'ここではノートを作成できません'})}else sel=o.getAttribute('data-w');return}
+ if(e.target.closest('#rjCopy')){var txt='Menu tiệc cuối năm\n'+MINE.join('\n');try{navigator.clipboard.writeText(txt)}catch(_){}TCN.toast({vi:'Đã sao chép nội dung của bạn',en:'Your text was copied',ja:'内容をコピーしました'});return}
+ if(e.target.closest('#rjMake')){
+  if(!sel){TCN.toast({vi:'Chọn một không gian làm việc trước',en:'Pick a workspace first',ja:'ワークスペースを選んでください'});return}
+  TCN.close();tab='mine';doc();var d=document.getElementById('rjDoc');d.classList.add('rj-fly');done=true;N8.ls('rescued','Menu tiệc cuối năm (bản của tôi)');TCN.goal('rejected-kept');
+  setTimeout(function(){document.getElementById('rjBody').classList.add('hide');var o2=document.getElementById('rjOk');o2.classList.remove('hide');
+   o2.innerHTML='<div class="rj-new"><span class="n8-ico">'+TCN.icon('check')+'</span><div class="grow"><div class="bold">Menu tiệc cuối năm ('+t('bản của tôi','my version','自分の版')+')</div><div class="t-sm soft">'+t('Ghi chú mới trong','New note in','新しいノート：')+' '+sel+' · '+t('đủ 4 dòng bạn đã nhập','all 4 lines you wrote','入力した4行すべて')+'</div></div></div><p class="n8-foot">'+t('Bản gốc “Menu tiệc cuối năm” không bị thay đổi.','The original “Year-end party menu” is unchanged.','元の「忘年会メニュー」は変更されていません。')+'</p>';
+   TCN.icons(o2);document.getElementById('rjBar').classList.add('hide');document.getElementById('rjBar2').classList.remove('hide')},N8.ms(900))}
+});
+window.addEventListener('tcn:params',draw);draw();
+})();
+</script>
+</body>
+</html>

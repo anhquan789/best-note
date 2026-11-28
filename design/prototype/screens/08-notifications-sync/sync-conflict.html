@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gộp thay đổi (xung đột)</title>
+<meta name="scr-id" content="SCR-SYNC-CONFLICT">
+<meta name="scr-title" content="Gộp thay đổi (xung đột)">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1107,US-0408,US-1106">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.cf-who{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) var(--s2)}
+.cf-panels{display:block;padding:0 var(--s4)}
+.cf-panel{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:0 0 var(--s3);overflow:hidden}
+.cf-panel.final{box-shadow:inset 0 0 0 2px var(--primary)}
+.cf-doc{padding:0 var(--s4);line-height:1.65}
+.cf-doc h2{font-size:var(--t-title);margin:var(--s2) 0 var(--s2);font-weight:760;line-height:1.2}
+.cf-doc p{margin:0 0 var(--s2)}
+.cf-m{background:var(--primary-soft);box-shadow:inset 0 -2px 0 var(--primary);border-radius:3px;padding:0 2px}
+.cf-t{background:var(--danger-soft);background:color-mix(in srgb,var(--c4) 18%,transparent);box-shadow:inset 0 -2px 0 var(--c4);border-radius:3px;padding:0 2px}
+.cf-line{position:relative;padding:2px 0}
+.cf-line.conf{padding:var(--s2);margin:0 calc(-1*var(--s2)) var(--s2);border-radius:var(--r-md);background:var(--surface-2)}
+.cf-line .tag{font-size:var(--t-xs);font-weight:800;color:var(--ink-3);display:flex;gap:4px;align-items:center;margin-bottom:2px}
+.cf-line.auto{box-shadow:inset 3px 0 0 var(--success);padding-left:var(--s3);margin-left:calc(-1*var(--s2))}
+.cf-pick{display:flex;gap:2px;margin-top:var(--s2);background:var(--surface);border-radius:var(--r-pill);padding:3px}
+.cf-pick button{flex:1;min-height:44px;border-radius:var(--r-pill);font-weight:650;font-size:var(--t-xs);padding:0 6px;color:var(--ink-2)}
+.cf-pick button.on{background:var(--primary);color:var(--primary-ink)}
+.cf-pick button.on.m{background:var(--primary)}
+.cf-count{margin:var(--s3) var(--s4) 0;border-radius:var(--r-lg);background:var(--success-soft);color:var(--success);padding:var(--s3) var(--s4);display:flex;gap:var(--s3);align-items:center;font-weight:650}
+.cf-count.part{background:var(--info-soft);color:var(--info)}
+.cf-count .n{font-size:var(--t-title);font-weight:800;font-variant-numeric:tabular-nums}
+.cf-seg{padding:var(--s2) var(--s4) var(--s3)}
+.cf-leg{display:flex;gap:var(--s2);flex-wrap:wrap;padding:0 var(--s4) var(--s2)}
+body.wide .cf-seg{display:none}
+body.wide .cf-panels{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:var(--s3);align-items:start}
+body.wide .cf-panel.hide{display:block!important}
+body.wide .n8-page{max-width:1100px}
+.cf-done{text-align:center;padding:var(--s6) var(--s5)}
+.cf-done .ok{width:96px;height:96px;margin:0 auto var(--s4);border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;animation:cfOk .6s var(--ease-spring)}
+@keyframes cfOk{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.cf-done .ok .ic{width:52px;height:52px}
+.cf-devs{display:flex;gap:var(--s3);justify-content:center;align-items:center;margin:var(--s4) 0}
+.cf-dev{padding:var(--s2) var(--s3);border-radius:var(--r-md);background:var(--surface-2);font-size:var(--t-sm);font-weight:650;display:flex;gap:6px;align-items:center}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SYNC-STATUS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title"><span data-vi="Gộp thay đổi" data-en="Merge changes" data-ja="変更を統合">Gộp thay đổi</span></h1>
+    <span class="badge warn" style="margin-right:var(--s3)"><i data-icon="compare" data-c="sm"></i><span data-vi="Xung đột" data-en="Conflict" data-ja="競合">Xung đột</span></span>
+  </header>
+  <div class="content" id="cfScroll">
+   <div class="n8-page" id="cfMain">
+    <div class="n8-note" style="margin-top:0"><i data-icon="info" data-c="sm"></i><span><span data-vi="Bạn và Linh cùng sửa “Họp kế hoạch quý 4” khi một người ngoại tuyến. Không chữ nào bị mất — chỉ cần chọn cách gộp ở 2 chỗ trùng." data-en="You and Linh both edited “Q4 planning meeting” while one of you was offline. Nothing is lost — just choose how to merge the 2 overlapping spots." data-ja="あなたとLinhさんが、片方がオフラインの間に「Q4計画会議」を編集しました。失われる文字はありません。重なった2か所の統合方法を選ぶだけです。">Bạn và Linh cùng sửa “Họp kế hoạch quý 4” khi một người ngoại tuyến. Không chữ nào bị mất — chỉ cần chọn cách gộp ở 2 chỗ trùng.</span></span></div>
+    <div class="banner warn" data-role-max="commenter" style="margin:var(--s3) var(--s4) 0;border-radius:var(--r-md)"><i data-icon="eye" data-c="sm"></i><span><span data-vi="Với quyền xem hoặc bình luận bạn không tạo ra xung đột. Đây là ví dụ như người chỉnh sửa thấy." data-en="With view or comment access you don’t create conflicts. This is an example of what editors see." data-ja="閲覧・コメント権限では競合は発生しません。編集者に表示される例です。">Với quyền xem hoặc bình luận bạn không tạo ra xung đột. Đây là ví dụ như người chỉnh sửa thấy.</span></span></div>
+    <div class="cf-leg"><span class="n8-st" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="user" data-c="sm"></i><span data-vi="Của bạn" data-en="Yours" data-ja="あなた">Của bạn</span></span><span class="n8-st" style="background:var(--danger-soft);background:color-mix(in srgb,var(--c4) 18%,transparent);color:var(--ink)"><i data-icon="user" data-c="sm"></i><span data-vi="Của Linh" data-en="Linh’s" data-ja="Linhさん">Của Linh</span></span><span class="n8-st done"><i data-icon="check" data-c="sm"></i><span data-vi="Tự gộp" data-en="Auto-merged" data-ja="自動統合">Tự gộp</span></span></div>
+    <div class="cf-seg"><div class="segmented" id="cfSeg"><button data-p="mine"><span data-vi="Của bạn" data-en="Yours" data-ja="あなた">Của bạn</span></button><button class="on" data-p="merge"><span data-vi="Bản gộp" data-en="Merged" data-ja="統合版">Bản gộp</span></button><button data-p="theirs"><span data-vi="Của Linh" data-en="Linh’s" data-ja="Linhさん">Của Linh</span></button></div></div>
+    <div class="cf-panels">
+      <div class="cf-panel hide" id="pMine"><div class="cf-who"><span class="avatar sm" style="background:#0F766E">Q</span><div class="grow"><div class="bold t-sm"><span data-vi="Bản của bạn" data-en="Your version" data-ja="あなたの版">Bản của bạn</span></div><div class="t-xs muted"><span data-vi="iPhone · ngoại tuyến từ 13:50" data-en="iPhone · offline since 1:50 PM" data-ja="iPhone・13:50からオフライン">iPhone · ngoại tuyến từ 13:50</span></div></div></div><div class="cf-doc" id="dMine"></div></div>
+      <div class="cf-panel final" id="pMerge"><div class="cf-who"><span class="n8-ico green" style="width:28px;height:28px;border-radius:50%"><i data-icon="compare" data-c="sm"></i></span><div class="grow"><div class="bold t-sm"><span data-vi="Bản gộp (sẽ lưu)" data-en="Merged (will be saved)" data-ja="統合版（保存されます）">Bản gộp (sẽ lưu)</span></div><div class="t-xs muted"><span data-vi="Chọn cách gộp ở các chỗ trùng" data-en="Choose how to merge overlaps" data-ja="重なった箇所の統合方法を選択">Chọn cách gộp ở các chỗ trùng</span></div></div></div><div class="cf-doc" id="dMerge"></div></div>
+      <div class="cf-panel hide" id="pTheirs"><div class="cf-who"><span class="avatar sm" style="background:#DB2777">L</span><div class="grow"><div class="bold t-sm"><span data-vi="Bản của Linh" data-en="Linh’s version" data-ja="Linhさんの版">Bản của Linh</span></div><div class="t-xs muted"><span data-vi="Máy tính · lưu 14:12" data-en="Laptop · saved 2:12 PM" data-ja="PC・14:12に保存">Máy tính · lưu 14:12</span></div></div></div><div class="cf-doc" id="dTheirs"></div></div>
+    </div>
+    <div class="cf-count" id="cfCnt" role="status" aria-live="polite"></div>
+    <p class="n8-foot"><span data-vi="Phần bạn không chọn vẫn nằm trong Lịch sử phiên bản để khôi phục sau." data-en="Anything you don’t pick stays in Version history so you can restore it later." data-ja="選ばなかった部分はバージョン履歴に残り、あとで復元できます。">Phần bạn không chọn vẫn nằm trong Lịch sử phiên bản để khôi phục sau.</span></p>
+    <div style="height:var(--s6)"></div>
+   </div>
+   <div class="n8-page hide" id="cfDone"><div class="cf-done"><div class="ok"><i data-icon="check"></i></div><h2 class="t-title"><span data-vi="Hai máy đã cùng một nội dung" data-en="Both devices now match" data-ja="両方の端末が同じ内容になりました">Hai máy đã cùng một nội dung</span></h2><p class="soft mt2"><span data-vi="Bản gộp đã lưu, đồng đội đã thấy." data-en="The merged note is saved and your team can see it." data-ja="統合した内容を保存し、チームにも反映されました。">Bản gộp đã lưu, đồng đội đã thấy.</span></p><div class="cf-devs"><span class="cf-dev"><i data-icon="phone" data-c="sm"></i>iPhone ✓</span><span class="cf-dev"><i data-icon="check" data-c="sm"></i>Linh ✓</span></div><div class="card amber tc" id="cfFinal" style="text-align:left"></div></div></div>
+  </div>
+  <div class="n8-bar" id="cfBar">
+    <button class="btn outline" data-go="SCR-SYNC-STATUS" data-t="pop" data-toast-vi="Để sau: cả hai bản đều được giữ an toàn" data-toast-en="Later: both versions are kept safe" data-toast-ja="あとで：両方の版は安全に保管されます"><span data-vi="Để sau" data-en="Later" data-ja="あとで">Để sau</span></button>
+    <button class="btn primary" id="cfSave" data-role-min="editor" data-role-mode="lock" data-goal="conflict-resolved"><i data-icon="check" data-c="sm"></i><span><span data-vi="Lưu bản gộp" data-en="Save merged version" data-ja="統合版を保存">Lưu bản gộp</span></span></button>
+  </div>
+  <div class="n8-bar hide" id="cfBar2"><button class="btn outline" data-go="SCR-VER-LIST"><span data-vi="Xem Lịch sử phiên bản" data-en="View Version history" data-ja="バージョン履歴を見る">Xem Lịch sử phiên bản</span></button><button class="btn primary" data-go="SCR-SYNC-STATUS" data-t="pop"><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,pick={A:'both',B:'both'};
+function M(s){return '<span class="cf-m">'+s+'</span>'}function T(s){return '<span class="cf-t">'+s+'</span>'}
+var A={m:'Mục tiêu: ra bản beta trước '+M('10/12')+'.',t:'Mục tiêu: ra bản beta '+T('cho 5 khách đầu tiên')+' trước 15/12.',b:'Mục tiêu: ra bản beta '+T('cho 5 khách đầu tiên')+' trước '+M('10/12')+'.'};
+var B={m:'田中さんに日本語UIの確認を'+M('今週中に')+'依頼。',t:'田中さんに日本語UIの確認を依頼'+T('（優先度：高）')+'。',b:'田中さんに日本語UIの確認を'+M('今週中に')+'依頼'+T('（優先度：高）')+'。'};
+var C={m:M('☐ Quân: gửi báo giá cho Kuma'),t:T('☐ Linh: chốt phạm vi 1.0')};
+function doc(kind){var h='<h2>Họp kế hoạch quý 4</h2>';
+ function ln(x,cls,tag){return '<p class="cf-line '+(cls||'')+'">'+(tag||'')+x+'</p>'}
+ if(kind==='mine'){h+=ln(A.m)+ln('Phạm vi: lịch, ghi chú, đồng bộ ngoại tuyến.')+ln(C.m)+ln(B.m)}
+ else if(kind==='theirs'){h+=ln(A.t)+ln('Phạm vi: lịch, ghi chú, đồng bộ ngoại tuyến.')+ln(C.t)+ln(B.t)}
+ else{
+  var tagC='<span class="tag">'+TCN.icon('compare','sm')+t('Trùng chỗ','Overlap','重なり')+'</span>',tagA='<span class="tag" style="color:var(--success)">'+TCN.icon('check','sm')+t('Tự gộp','Auto-merged','自動統合')+'</span>';
+  function pk(k){var v=pick[k];return '<div class="cf-pick" data-k="'+k+'" role="group"><button class="'+(v==='both'?'on':'')+'" data-v="both">'+t('Giữ cả hai','Keep both','両方残す')+'</button><button class="'+(v==='mine'?'on':'')+'" data-v="mine">'+t('Của bạn','Yours','あなた')+'</button><button class="'+(v==='theirs'?'on':'')+'" data-v="theirs">'+t('Của Linh','Linh’s','Linhさん')+'</button></div>'}
+  function val(o,k){var v=pick[k];return v==='both'?o.b:v==='mine'?o.m:o.t}
+  h+='<div class="cf-line conf">'+tagC+'<p style="margin:0">'+val(A,'A')+'</p>'+pk('A')+'</div>'+ln('Phạm vi: lịch, ghi chú, đồng bộ ngoại tuyến.')+
+   '<div class="cf-line auto">'+tagA+'<p style="margin:0">'+C.m+'</p><p style="margin:0">'+C.t+'</p></div>'+
+   '<div class="cf-line conf">'+tagC+'<p style="margin:0">'+val(B,'B')+'</p>'+pk('B')+'</div>'}
+ return h}
+function count(){var kept=2,tot=6;['A','B'].forEach(function(k){kept+=pick[k]==='both'?2:1});kept+=2-2;kept=2+(pick.A==='both'?2:1)+(pick.B==='both'?2:1);
+ var all=kept===6,el=document.getElementById('cfCnt');el.className='cf-count'+(all?'':' part');
+ el.innerHTML='<span class="n">'+kept+'/'+tot+'</span><span>'+(all?t('chỉnh sửa đều có trong bản gộp — không mất chữ nào','edits are in the merged note — nothing lost','件の編集がすべて統合版に含まれています。失われる文字はありません'):t('chỉnh sửa trong bản gộp. Phần còn lại lưu ở Lịch sử phiên bản','edits in the merged note. The rest is kept in Version history','件の編集が統合版に含まれます。残りはバージョン履歴に保存'))+'</span>'}
+function draw(){document.getElementById('dMine').innerHTML=doc('mine');document.getElementById('dTheirs').innerHTML=doc('theirs');document.getElementById('dMerge').innerHTML=doc('merge');TCN.icons(document.getElementById('cfMain'));count()}
+document.addEventListener('click',function(e){
+ var s=e.target.closest('#cfSeg button');if(s){var p=s.getAttribute('data-p');document.getElementById('pMine').classList.toggle('hide',p!=='mine');document.getElementById('pMerge').classList.toggle('hide',p!=='merge');document.getElementById('pTheirs').classList.toggle('hide',p!=='theirs');return}
+ var b=e.target.closest('.cf-pick button');if(b){pick[b.parentNode.getAttribute('data-k')]=b.getAttribute('data-v');draw();return}
+ if(e.target.closest('#cfSave')&&!e.target.closest('[data-role-locked="1"]')){
+  document.getElementById('cfFinal').innerHTML=document.getElementById('dMerge').innerHTML.replace(/<div class="cf-pick"[\s\S]*?<\/div>/g,'');
+  document.getElementById('cfMain').classList.add('hide');document.getElementById('cfDone').classList.remove('hide');document.getElementById('cfBar').classList.add('hide');document.getElementById('cfBar2').classList.remove('hide');document.getElementById('cfScroll').scrollTop=0;TCN.icons(document.getElementById('cfDone'))}
+});
+window.addEventListener('tcn:params',draw);draw();
+})();
+</script>
+</body>
+</html>

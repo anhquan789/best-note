@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lịch dạng danh sách</title>
+<meta name="scr-id" content="SCR-CAL-AGENDA">
+<meta name="scr-title" content="Lịch dạng danh sách">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0701,US-0714,US-0712">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty,loading,error,noaccess">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+#fab.fab{bottom:var(--s4)}
+.ag-g{margin:0 var(--s4) var(--s3);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.ag-h{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);min-height:52px;background:var(--surface-2);border-radius:var(--r-lg) var(--r-lg) 0 0;font-size:var(--t-sm);font-weight:700;color:var(--ink-2)}
+.ag-h b{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--t-body);color:var(--ink);background:var(--surface)}
+.ag-h .rel{margin-left:auto;font-size:var(--t-xs);padding:2px 10px;border-radius:var(--r-pill);background:var(--surface);color:var(--ink-3)}
+.ag-g.today .ag-h{background:var(--accent-soft);color:var(--ink)}
+.ag-g.today .ag-h b{background:var(--accent);color:#1B2024}
+.ag-empty{padding:var(--s4);color:var(--ink-3);font-size:var(--t-sm)}
+.ag-more{display:flex;justify-content:center;padding:var(--s2) var(--s4)}
+.ag-jump{position:absolute;left:50%;transform:translateX(-50%) translateY(10px);bottom:calc(var(--s4) + 4px);z-index:31;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--accent);color:#1B2024;font-weight:750;font-size:var(--t-sm);box-shadow:var(--shadow-2);opacity:0;pointer-events:none;transition:all var(--dur-3) var(--ease);display:flex;align-items:center;gap:var(--s2)}
+.ag-jump.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.ag-skel{padding:var(--s3) var(--s4)}
+</style>
+</head>
+<body data-shell="calendar">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="ws-pill" data-go="SCR-WS-SWITCHER" data-t="up" data-al-vi="Chuyển không gian làm việc" data-al-en="Switch workspace" data-al-ja="ワークスペースを切り替え" aria-label="Chuyển không gian làm việc">
+      <span class="ws-badge" style="background:#0F766E">H</span><span class="ellipsis bold">Studio Hoa Mai</span><i data-icon="chevron_d" data-c="sm"></i>
+    </button>
+    <span class="grow"></span>
+    <span class="cal-tag" data-role-max="commenter"><i data-icon="eye" data-c="sm"></i><span data-vi="Chỉ xem" data-en="View only" data-ja="閲覧のみ">Chỉ xem</span></span>
+    <button class="icon-btn" data-go="SCR-SRCH-HOME" data-go-x="tab=events" data-t="fade" data-al-vi="Tìm sự kiện" data-al-en="Search events" data-al-ja="予定を検索" aria-label="Tìm sự kiện"><i data-icon="search"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — chỉ hiện sự kiện đã tải" data-en="Offline — showing loaded events only" data-ja="オフライン — 読み込み済みの予定のみ表示">Ngoại tuyến — chỉ hiện sự kiện đã tải</span><button class="act" data-go="SCR-CAL-OFFLINE" data-vi="Chi tiết" data-en="Details" data-ja="詳細">Chi tiết</button></div>
+
+  <div class="cal-stage">
+    <div class="cal-left">
+      <div id="calSwitch" data-state-hide="loading error noaccess"></div>
+      <div data-state-show="loading error noaccess" class="content" id="stateBox"></div>
+      <div class="cal-head" data-state-hide="loading error noaccess"><h2 class="cal-title" id="calTitle" aria-live="polite"></h2><div class="cal-nav"><button class="cal-today" id="calToday" data-vi="Hôm nay" data-en="Today" data-ja="今日">Hôm nay</button></div></div>
+      <div class="content nopad-bottom" id="scroller" data-state-hide="loading error noaccess">
+        <div class="cal-narrow">
+          <div class="ag-more"><button class="btn tonal sm" id="prevBtn"><i data-icon="chevron_u" data-c="sm"></i><span data-vi="Tải các ngày trước" data-en="Load earlier days" data-ja="以前の日を読み込む">Tải các ngày trước</span></button></div>
+          <div id="list"></div>
+          <div id="tail"></div>
+        </div>
+        <div style="height:96px"></div>
+      </div>
+      <button class="ag-jump" id="jump" data-state-hide="loading error noaccess"><i data-icon="arrow_up" data-c="sm" id="jIc"></i><span data-vi="Hôm nay" data-en="Today" data-ja="今日">Hôm nay</span></button>
+      <button class="fab" id="fab" data-role-min="editor" data-go="SCR-CAL-QUICK" data-t="up" aria-label="Tạo sự kiện" data-al-vi="Tạo sự kiện" data-al-en="Create event" data-al-ja="予定を作成"><i data-icon="plus"></i></button>
+    </div>
+  </div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params;
+var sc=$('#scroller'),list=$('#list');
+var s0=CAL.sel(),from=CAL.idx(s0)<CAL.idx(CAL.today)?s0:CAL.today,to=CAL.add(CAL.idx(s0)>CAL.idx(CAL.today)?s0:CAL.today,21),loading=false,topKey='';
+var LIMIT=CAL.add(CAL.today,150);
+function rel(d){var df=CAL.idx(d)-CAL.idx(CAL.today);return df===0?L(CAL.S.today):df===1?L({vi:'Ngày mai',en:'Tomorrow',ja:'明日'}):df===-1?L({vi:'Hôm qua',en:'Yesterday',ja:'昨日'}):''}
+function group(d,force){
+  var ev=CAL.eventsOn(d);if(!ev.length&&!force)return '';
+  var k=CAL.key(d),h='<section class="ag-g'+(CAL.isToday(d)?' today':'')+'" data-d="'+k+'"><div class="ag-h" role="heading" aria-level="3"><b>'+d.getDate()+'</b><span>'+esc(CAL.dowL(d.getDay())+' · '+CAL.fmt(d,'dm'))+'</span><span class="rel">'+esc(rel(d))+'</span></div>';
+  h+=ev.length?ev.map(function(e){return CAL.rowHTML(e,{av:true,fresh:true})}).join(''):'<div class="ag-empty">'+esc(L(CAL.S.none))+'</div>';
+  return h+'</section>';
+}
+function build(a,b){var h='',d=a;while(CAL.idx(d)<CAL.idx(b)){h+=group(d,CAL.isToday(d));d=CAL.add(d,1)}return h}
+function render(keep){
+  if(P.state==='empty'){
+    TCN.render('#list','<div class="empty"><div class="art"><i data-icon="calendar" data-c="lg"></i></div><h3>'+esc(L({vi:'Chưa có sự kiện nào',en:'No events yet',ja:'予定はまだありません'}))+'</h3><p>'+esc(L({vi:'Tạo cuộc họp đầu tiên — cả team sẽ thấy trên lịch.',en:'Create the first meeting — your team will see it here.',ja:'最初のミーティングを作成すると、チーム全員のカレンダーに表示されます。'}))+'</p><button class="btn primary" data-role-min="editor" data-go="SCR-CAL-QUICK" data-t="up"><i data-icon="plus" data-c="sm"></i><span data-vi="Tạo sự kiện" data-en="Create event" data-ja="予定を作成">Tạo sự kiện</span></button></div>');
+    TCN.render('#tail','');return;
+  }
+  TCN.render('#list',build(from,to));
+  tail();
+  if(!keep){var k=CAL.key(CAL.sel()),gs=list.querySelectorAll('.ag-g'),t=null;Array.prototype.forEach.call(gs,function(g){if(!t&&g.getAttribute('data-d')>=k)t=g});if(!t)t=gs[gs.length-1];
+    sc.style.scrollBehavior='auto';sc.scrollTop=t?t.offsetTop-6:0;setTimeout(function(){sc.style.scrollBehavior=''},50)}
+  onScroll(true);
+}
+function tail(){
+  TCN.render('#tail',loading?'<div class="ag-skel"><div class="skel" style="height:44px;margin-bottom:8px"></div><div class="skel" style="height:44px;width:80%"></div></div>':
+    '<p class="tc t-xs muted" style="padding:var(--s4)">'+esc((P.offline==='1'?L({vi:'Chỉ hiện sự kiện đã tải trên máy · ',en:'Showing events saved on this device · ',ja:'端末に保存済みの予定のみ · '}):'')+L({vi:'Đã hiện đến ',en:'Showing up to ',ja:'表示範囲：'})+CAL.fmt(CAL.add(to,-1),'dmy'))+'</p>');
+}
+function more(){
+  if(loading||CAL.idx(to)>=CAL.idx(LIMIT)||P.state==='empty')return;
+  loading=true;tail();
+  setTimeout(function(){var a=to;to=CAL.add(to,14);list.insertAdjacentHTML('beforeend',build(a,to));TCN.icons(list);loading=false;tail()},650);
+}
+$('#prevBtn').addEventListener('click',function(){
+  var h0=sc.scrollHeight,a=CAL.add(from,-7);list.insertAdjacentHTML('afterbegin',build(a,from));from=a;TCN.icons(list);
+  sc.style.scrollBehavior='auto';sc.scrollTop+=sc.scrollHeight-h0;setTimeout(function(){sc.style.scrollBehavior=''},50);
+});
+function onScroll(){
+  var gs=list.querySelectorAll('.ag-g'),cur=null,tg=null,top=sc.getBoundingClientRect().top;
+  Array.prototype.forEach.call(gs,function(g){var r=g.getBoundingClientRect();if(r.top-top<=64)cur=g;if(g.classList.contains('today'))tg=g});
+  if(cur){var d=CAL.parse(cur.getAttribute('data-d')),mk=d.getFullYear()+'-'+d.getMonth();if(mk!==topKey){var dir=topKey&&mk>topKey?1:-1;topKey=mk;CAL.setTitle(CAL.fmt(d,'month'),dir)}}
+  var j=$('#jump');
+  if(tg){var r=tg.getBoundingClientRect(),vis=r.bottom>top+20&&r.top<top+sc.clientHeight-20;j.classList.toggle('show',!vis);j.setAttribute('data-up',r.top<top?'1':'0');
+    var ic=j.querySelector('svg');if(ic)ic.style.transform=r.top<top?'':'rotate(180deg)'}
+  if(sc.scrollTop+sc.clientHeight>sc.scrollHeight-260)more();
+}
+sc.addEventListener('scroll',function(){onScroll()});
+$('#jump').addEventListener('click',function(){var g=list.querySelector('.ag-g.today');if(g)sc.scrollTo({top:g.offsetTop-6,behavior:'smooth'})});
+$('#calToday').addEventListener('click',function(){CAL.sel(CAL.today);var g=list.querySelector('.ag-g.today');if(g)sc.scrollTo({top:g.offsetTop-6,behavior:'smooth'})});
+$('#fab').addEventListener('click',function(){CAL.newDraft({date:CAL.key(CAL.sel())})});
+window.addEventListener('tcn:params',function(){topKey='';CAL.segMount('#calSwitch',3);CAL.mountState('#stateBox');render(true)});
+CAL.segMount('#calSwitch',3);CAL.mountState('#stateBox');render(false);
+})();
+</script>
+</body>
+</html>

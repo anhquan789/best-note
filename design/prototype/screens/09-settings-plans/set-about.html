@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trợ giúp và phiên bản</title>
+<meta name="scr-id" content="SCR-SET-ABOUT">
+<meta name="scr-title" content="Trợ giúp và phiên bản">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1207,US-0111">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-hero{display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s6) var(--s4) var(--s4);text-align:center;position:relative}
+.sx-logo{width:88px;height:88px;border-radius:24px;background:linear-gradient(145deg,var(--primary),var(--c2));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-2);transition:transform var(--dur-2) var(--ease-spring)}
+.sx-logo svg.ic{width:44px;height:44px}
+.sx-ver{min-height:48px;padding:0 var(--s4);border-radius:var(--r-pill);font-weight:650;color:var(--ink-2);background:var(--surface-2);display:inline-flex;align-items:center;gap:var(--s2);position:relative}
+.sx-ver:active{transform:scale(.96)}
+.sx-dots{display:flex;gap:6px;justify-content:center;min-height:10px}
+.sx-dots i{width:8px;height:8px;border-radius:50%;background:var(--surface-3);transition:all var(--dur-2) var(--ease-spring)}
+.sx-dots i.on{background:var(--primary);transform:scale(1.25)}
+.sx-logo.fun{animation:sxspin .9s var(--ease) 1}
+.sx-conf{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:99960}
+.sx-lab{display:none}.sx-lab.show{display:block;animation:sxrise var(--dur-3) var(--ease) both}
+.sx-grid{position:fixed;inset:0;pointer-events:none;z-index:99950;display:none;background-image:repeating-linear-gradient(0deg,var(--primary) 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,var(--primary) 0 1px,transparent 1px 8px);opacity:.18}
+.sx-grid.show{display:block}
+.sx-info{font:500 var(--t-sm) var(--font-mono);color:var(--ink-2);line-height:1.7;overflow-wrap:anywhere}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Trợ giúp và phiên bản" data-en="Help & version" data-ja="ヘルプとバージョン">Trợ giúp và phiên bản</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — liên kết web (trang hỗ trợ, chính sách) chưa mở được" data-en="Offline — web links (support site, policies) can’t open yet" data-ja="オフライン — Webリンク（サポートページ・規約）はまだ開けません">Ngoại tuyến — liên kết web (trang hỗ trợ, chính sách) chưa mở được</span></div>
+  <div class="content"><div class="sx-wrap">
+    <div class="sx-hero">
+      <div class="sx-logo" id="logo"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h4M8 17.5h7"/></svg></div>
+      <div class="t-title">Team Calendar Notes</div>
+      <button class="sx-ver" id="ver" aria-label="Phiên bản 1.0.0, bản dựng 42" data-al-vi="Phiên bản 1.0.0, bản dựng 42" data-al-en="Version 1.0.0, build 42" data-al-ja="バージョン1.0.0、ビルド42"><i data-icon="info" data-c="sm"></i><span data-vi="Phiên bản" data-en="Version" data-ja="バージョン">Phiên bản</span> <b>1.0.0 (42)</b></button>
+      <div class="sx-dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="sx-lab" id="lab">
+      <div class="sx-h" data-vi="Chế độ thử nghiệm (ẩn)" data-en="Test mode (hidden)" data-ja="テストモード（非表示）">Chế độ thử nghiệm (ẩn)</div>
+      <div class="sx-sec"><div class="list">
+        <div class="list-item sx-swrow" ><span class="lead"><i data-icon="grid"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Hiện lưới 8dp" data-en="Show 8dp grid" data-ja="8dpグリッドを表示">Hiện lưới 8dp</span><span class="t2" data-vi="Kiểm tra nhịp khoảng cách." data-en="Check spacing rhythm." data-ja="余白のリズムを確認します。">Kiểm tra nhịp khoảng cách.</span></span><span class="switch-hit"><span class="switch" id="swGrid" role="switch" aria-checked="false" tabindex="0" aria-label="Hiện lưới 8dp" data-al-vi="Hiện lưới 8dp" data-al-en="Show 8dp grid" data-al-ja="8dpグリッドを表示"></span></span></div>
+        <div class="list-item sx-swrow" ><span class="lead"><i data-icon="clock"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Quay chậm hoạt cảnh ×4" data-en="Slow animations ×4" data-ja="アニメーションを4倍遅く">Quay chậm hoạt cảnh ×4</span><span class="t2" data-vi="Xem kỹ từng chuyển động." data-en="Watch each motion closely." data-ja="動きをじっくり確認します。">Xem kỹ từng chuyển động.</span></span><span class="switch-hit"><span class="switch" id="swSlow" role="switch" aria-checked="false" tabindex="0" aria-label="Quay chậm hoạt cảnh ×4" data-al-vi="Quay chậm hoạt cảnh ×4" data-al-en="Slow animations ×4" data-al-ja="アニメーションを4倍遅く"></span></span></div>
+        <div class="list-item sx-swrow" ><span class="lead"><i data-icon="wifi_off"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Giả lập mất mạng" data-en="Simulate offline" data-ja="オフラインを再現">Giả lập mất mạng</span><span class="t2" data-vi="Đổi cả prototype sang ngoại tuyến." data-en="Switches the whole prototype offline." data-ja="プロトタイプ全体をオフラインにします。">Đổi cả prototype sang ngoại tuyến.</span></span><span class="switch-hit"><span class="switch" id="swOff" role="switch" aria-checked="false" tabindex="0" aria-label="Giả lập mất mạng" data-al-vi="Giả lập mất mạng" data-al-en="Simulate offline" data-al-ja="オフラインを再現"></span></span></div>
+        <div class="list-item sx-swrow" ><span class="lead"><i data-icon="phone"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Hiện điểm chạm" data-en="Show touch points" data-ja="タッチ位置を表示">Hiện điểm chạm</span><span class="t2" data-vi="Vòng đỏ ở nơi bạn chạm." data-en="A red ring where you tap." data-ja="タップした場所に赤い輪を表示。">Vòng đỏ ở nơi bạn chạm.</span></span><span class="switch-hit"><span class="switch" id="swTap" role="switch" aria-checked="false" tabindex="0" aria-label="Hiện điểm chạm" data-al-vi="Hiện điểm chạm" data-al-en="Show touch points" data-al-ja="タッチ位置を表示"></span></span></div>
+      </div><button class="btn text block mt2" id="labOff"><span data-vi="Tắt chế độ thử nghiệm" data-en="Turn off test mode" data-ja="テストモードを終了">Tắt chế độ thử nghiệm</span></button></div>
+    </div>
+    <div class="sx-h" data-vi="Hỗ trợ" data-en="Support" data-ja="サポート">Hỗ trợ</div>
+    <div class="sx-sec"><div class="list">
+      <button class="list-item" id="mail"><span class="lead primary"><i data-icon="mail"></i></span><span class="txt"><span class="t1" data-vi="Gửi email cho hỗ trợ" data-en="Email support" data-ja="サポートにメール">Gửi email cho hỗ trợ</span><span class="t2 sx-code">support@teamnotes.example</span></span><span class="trail"><span class="badge warn" data-vi="Chờ O-04" data-en="Pending O-04" data-ja="O-04待ち">Chờ O-04</span></span></button>
+      <button class="list-item" data-web="1"><span class="lead"><i data-icon="help"></i></span><span class="txt"><span class="t1" data-vi="Trung tâm trợ giúp" data-en="Help center" data-ja="ヘルプセンター">Trung tâm trợ giúp</span><span class="t2" data-vi="Hướng dẫn và câu hỏi thường gặp (trang web)" data-en="Guides and FAQ (web page)" data-ja="ガイドとよくある質問（Webページ）">Hướng dẫn và câu hỏi thường gặp (trang web)</span></span><span class="trail"><i data-icon="link" data-c="sm"></i></span></button>
+      <div class="list-item"><span class="lead"><i data-icon="globe"></i></span><span class="txt"><span class="t1" data-vi="Hỗ trợ bằng" data-en="Support languages" data-ja="対応言語">Hỗ trợ bằng</span><span class="t2">Tiếng Việt · 日本語 · English <span class="badge warn" data-vi="chờ G1" data-en="pending G1" data-ja="G1待ち">chờ G1</span></span></span></div>
+      <button class="list-item" data-go="SCR-SET-REPORT"><span class="lead"><i data-icon="flag"></i></span><span class="txt"><span class="t1" data-vi="Báo cáo nội dung lạm dụng" data-en="Report abuse" data-ja="不適切な内容を報告">Báo cáo nội dung lạm dụng</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+    </div></div>
+    <div class="sx-h" data-vi="Thông tin để kèm khi báo lỗi" data-en="Info to attach to a bug report" data-ja="不具合報告に添付する情報">Thông tin để kèm khi báo lỗi</div>
+    <div class="sx-sec"><div class="sx-card">
+      <div class="sx-info" id="info"></div>
+      <button class="btn tonal block mt4" id="copy"><i data-icon="copy" data-c="sm"></i><span id="copyT" data-vi="Sao chép thông tin" data-en="Copy info" data-ja="情報をコピー">Sao chép thông tin</span></button>
+    </div></div>
+    <div class="sx-h" data-vi="Pháp lý" data-en="Legal" data-ja="法的情報">Pháp lý</div>
+    <div class="sx-sec"><div class="list">
+      <button class="list-item" data-go="SCR-AUTH-LEGAL"><span class="lead"><i data-icon="shield"></i></span><span class="txt"><span class="t1" data-vi="Chính sách quyền riêng tư" data-en="Privacy policy" data-ja="プライバシーポリシー">Chính sách quyền riêng tư</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      <button class="list-item" data-go="SCR-AUTH-LEGAL"><span class="lead"><i data-icon="file"></i></span><span class="txt"><span class="t1" data-vi="Điều khoản sử dụng" data-en="Terms of use" data-ja="利用規約">Điều khoản sử dụng</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      <button class="list-item" data-open="mLic"><span class="lead"><i data-icon="receipt"></i></span><span class="txt"><span class="t1" data-vi="Giấy phép mã nguồn mở" data-en="Open-source licenses" data-ja="オープンソースライセンス">Giấy phép mã nguồn mở</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+    </div></div>
+    <p class="tc t-xs muted mt6" style="padding-bottom:var(--s4)">© 2026 Team Calendar Notes</p>
+  </div></div>
+</div></div>
+<div class="sx-grid" id="grid"></div>
+<div class="sheet" id="mLic"><div class="grab"></div><div class="sheet-h" data-vi="Giấy phép mã nguồn mở" data-en="Open-source licenses" data-ja="オープンソースライセンス">Giấy phép mã nguồn mở</div><div class="sheet-body">
+  <p class="t-sm muted" style="margin-bottom:var(--s3)" data-vi="Danh sách minh họa; bản thật sinh tự động khi build." data-en="Illustrative list; the real one is generated at build time." data-ja="イメージの一覧です。実際はビルド時に自動生成されます。">Danh sách minh họa; bản thật sinh tự động khi build.</p>
+  <div class="list" style="margin:0"><div class="list-item"><span class="txt"><span class="t1">Flutter</span><span class="t2">BSD-3-Clause</span></span></div><div class="list-item"><span class="txt"><span class="t1">Firebase SDK</span><span class="t2">Apache-2.0</span></span></div><div class="list-item"><span class="txt"><span class="t1">Noto Sans JP</span><span class="t2">SIL OFL 1.1</span></span></div><div class="list-item"><span class="txt"><span class="t1">Noto Sans</span><span class="t2">SIL OFL 1.1</span></span></div></div>
+</div><div class="sheet-actions"><button class="btn tonal" data-close><span data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</span></button></div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+var taps=0,tmr=null,LAB=lsGet('lab')==='1';
+function dots(){var h='';for(var i=0;i<7;i++)h+='<i class="'+(i<taps?'on':'')+'"></i>';$('#dots').innerHTML=taps>0&&!LAB?h:''}
+function burst(){
+  var r=$('#logo').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(var i=0;i<28;i++){(function(i){var s=document.createElement('span');s.className='sx-conf';s.style.background='var(--c'+(1+i%8)+')';s.style.left=cx+'px';s.style.top=cy+'px';document.body.appendChild(s);
+    var a=Math.random()*Math.PI*2,d=70+Math.random()*130,x=Math.cos(a)*d,y=Math.sin(a)*d-40;
+    var an=s.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+x+'px,'+(y+120)+'px) rotate('+(Math.random()*540)+'deg)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'});
+    an.onfinish=function(){s.remove()}})(i)}
+}
+function labShow(){$('#lab').classList.add('show')}
+$('#ver').addEventListener('click',function(){
+  if(LAB){TCN.toast({vi:'Chế độ thử nghiệm đã bật',en:'Test mode is already on',ja:'テストモードはすでにオンです'});return}
+  taps++;clearTimeout(tmr);tmr=setTimeout(function(){taps=0;dots()},2200);dots();
+  if(taps>=7){taps=0;LAB=true;lsSet('lab','1');dots();var lg=$('#logo');lg.classList.remove('fun');void lg.offsetWidth;if(TCN.params.motion!=='1'){lg.classList.add('fun');burst()}labShow();TCN.toast({vi:'Chế độ thử nghiệm đã bật',en:'Test mode is on',ja:'テストモードをオンにしました'});$('#lab').scrollIntoView({block:'center',behavior:'smooth'})}
+  else if(taps>=3){var n=7-taps;TCN.toast({vi:'Còn '+n+' lần nữa để bật chế độ thử nghiệm',en:n+' more tap'+(n>1?'s':'')+' to turn on test mode',ja:'あと'+n+'回タップでテストモードになります'},{ms:900})}
+});
+if(LAB)labShow();
+document.addEventListener('tcn:change',function(e){var id=e.target.id,on=e.target.classList&&e.target.classList.contains('on'),d=document.documentElement;
+  if(id==='swGrid')$('#grid').classList.toggle('show',on);
+  if(id==='swSlow'){['1','2','3'].forEach(function(n,i){if(on)d.style.setProperty('--dur-'+n,[480,880,1360][i]+'ms');else d.style.removeProperty('--dur-'+n)})}
+  if(id==='swOff')TCN.request({offline:on?'1':'0'});
+  if(id==='swTap')TCN.request({taps:on?'1':'0'});
+});
+$('#labOff').addEventListener('click',function(){LAB=false;lsSet('lab','0');$('#lab').classList.remove('show');$('#grid').classList.remove('show');var d=document.documentElement;['1','2','3'].forEach(function(n){d.style.removeProperty('--dur-'+n)});$$('#lab .switch.on').forEach(function(s){s.classList.remove('on')});TCN.request({taps:'0'});TCN.toast({vi:'Đã tắt chế độ thử nghiệm',en:'Test mode off',ja:'テストモードを終了しました'})});
+function clip(txt,ok){try{navigator.clipboard.writeText(txt).then(ok,ok)}catch(e){ok()}}
+$('#mail').addEventListener('click',function(){clip('support@teamnotes.example',function(){TCN.toast({vi:'Đã chép địa chỉ hỗ trợ (chờ O-04 chốt email thật)',en:'Support address copied (real email pending O-04)',ja:'サポートのアドレスをコピーしました（本番メールはO-04待ち）'})})});
+$$('[data-web]').forEach(function(w){w.addEventListener('click',function(){if(isOff())TCN.toast({vi:'Đang ngoại tuyến, chưa mở được liên kết web',en:'You’re offline, so the web link can’t open',ja:'オフラインのためWebリンクを開けません'});else TCN.toast({vi:'Mở trình duyệt…',en:'Opening browser…',ja:'ブラウザーを開いています…'})})});
+function infoTxt(){var L={owner:'Owner',admin:'Admin',editor:'Editor',commenter:'Commenter',viewer:'Viewer'}[TCN.params.role];
+  return ['App: Team Calendar Notes 1.0.0 (42)','OS: '+(/android|pixel|fold|tablet/i.test(TCN.params.dev)?'Android 15':'iOS 19.1'),'Locale: '+TCN.params.lang,'Workspace: WS-17C9 ('+L+')','Screen: '+innerWidth+'dp'].join('\n')}
+function drawInfo(){$('#info').innerHTML=infoTxt().split('\n').join('<br>')}
+$('#copy').addEventListener('click',function(){clip(infoTxt(),function(){var b=$('#copyT'),old=b.innerHTML;b.textContent=t('Đã sao chép','Copied','コピーしました');setTimeout(function(){b.innerHTML=old},1600);TCN.toast({vi:'Đã sao chép thông tin phiên bản',en:'Version info copied',ja:'バージョン情報をコピーしました'})})});
+window.addEventListener('tcn:params',drawInfo);window.addEventListener('resize',drawInfo);drawInfo();dots();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kết nối Lịch Google gặp sự cố</title>
+<meta name="scr-id" content="SCR-GCAL-ERROR">
+<meta name="scr-title" content="Kết nối Lịch Google hết hạn hoặc lỗi">
+<meta name="scr-area" content="07-google-calendar">
+<meta name="scr-us" content="US-0904">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,revoked,rate,offline,fixed">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+body.wide .sheet:not(.show){opacity:0;pointer-events:none}
+.er-wrap{max-width:560px;margin:0 auto;width:100%}
+.er-sim{padding:var(--s3);border-radius:var(--r-lg);border:1.5px dashed var(--line);margin-bottom:var(--s4)}
+.er-sim .segmented button{min-height:44px;padding:0 var(--s2);font-size:var(--t-xs)}
+.er-sim .caps{display:block;margin-bottom:var(--s2)}
+.er-card{border-radius:var(--r-xl);padding:var(--s5);display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s3);animation:er-in var(--dur-3) var(--ease) both}
+@keyframes er-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.er-card.danger{background:var(--danger-soft)}.er-card.warn{background:var(--warn-soft)}.er-card.ok{background:var(--success-soft)}.er-card.info{background:var(--info-soft)}
+.er-ic{width:76px;height:76px;border-radius:26px;display:flex;align-items:center;justify-content:center;position:relative;background:var(--surface);box-shadow:var(--shadow-1)}
+.er-ic .g{font:800 34px/1 var(--font);color:#3c4043}
+:root[data-theme="dark"] .er-ic .g{color:var(--ink)}
+.er-ic .bd{position:absolute;right:-8px;bottom:-8px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.er-ic .bd svg{width:18px;height:18px}
+.er-card h2{font-size:var(--t-title);font-weight:760;line-height:1.2}
+.er-card.danger h2,.er-card.danger .ic-t{color:var(--danger)}.er-card.warn h2{color:var(--warn)}.er-card.ok h2{color:var(--success)}.er-card.info h2{color:var(--info)}
+.er-card p{color:var(--ink-2);font-size:var(--t-sm)}
+.er-btns{display:flex;flex-direction:column;gap:var(--s2);width:100%;margin-top:var(--s2)}
+.er-ring{position:relative;width:76px;height:76px}
+.er-ring svg{width:76px;height:76px;transform:rotate(-90deg)}
+.er-ring circle{fill:none;stroke-width:6}
+.er-ring .bg{stroke:var(--surface)}.er-ring .fg{stroke:var(--warn);stroke-linecap:round;stroke-dasharray:201;transition:stroke-dashoffset 1s linear}
+.er-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--t-h);font-weight:800;color:var(--warn)}
+.er-sec{font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:var(--s6) 0 var(--s2)}
+.er-rows{display:flex;flex-direction:column;gap:var(--s2)}
+.er-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s3);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);max-height:110px;overflow:hidden;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-3),margin var(--dur-3),padding var(--dur-3),filter var(--dur-3)}
+.er-row .txt{flex:1;min-width:0}.er-row .t1{font-weight:650;display:block}.er-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.er-row.goo{background:transparent;box-shadow:none;border:2px dashed var(--info)}
+.er-row.goo .t1{color:var(--info)}
+.er-row.stale{opacity:.45;border-style:dotted;filter:grayscale(.6)}
+.er-row.stale .t1{text-decoration:none;color:var(--ink-3)}
+.er-row.fresh{animation:er-fresh .7s var(--ease) both}
+@keyframes er-fresh{0%{opacity:.45;filter:grayscale(.6)}40%{box-shadow:0 0 0 4px var(--success-soft)}100%{opacity:1;filter:none}}
+body.er-hide .er-row.stale{max-height:0;opacity:0;margin:0;padding-top:0;padding-bottom:0;min-height:0;border-width:0}
+.od-g-badge{width:20px;height:20px;border-radius:50%;background:var(--surface);color:#3c4043;font:800 12px/1 var(--font);display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px var(--info);flex:none}
+:root[data-theme="dark"] .od-g-badge{color:var(--ink)}
+.er-tag{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:700;padding:2px 8px;border-radius:var(--r-pill);background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+.er-tag.ok{background:var(--success-soft);color:var(--success)}
+.er-keep{display:flex;gap:var(--s3);align-items:flex-start;margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--success-soft);color:var(--success);font-size:var(--t-sm);font-weight:600}
+.er-opt{display:flex;align-items:center;gap:var(--s3);min-height:56px;margin-top:var(--s2)}
+.er-gc{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1.5px var(--line);margin-top:var(--s3);min-height:56px}
+.er-prog{margin-top:var(--s4);display:none}
+.er-prog.on{display:block}
+@keyframes er-spin{to{transform:rotate(360deg)}}
+.er-spin svg{animation:er-spin .8s linear infinite}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-GCAL-OVERLAY" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Lịch Google" data-en="Google Calendar" data-ja="Googleカレンダー">Lịch Google</h1>
+  </header>
+  <div class="content pad">
+   <div class="er-wrap">
+    <div class="er-sim"><span class="caps" data-vi="Thử tình huống (chỉ có trong prototype)" data-en="Try a scenario (prototype only)" data-ja="シナリオを試す（プロトタイプ専用）">Thử tình huống (chỉ có trong prototype)</span>
+      <div class="segmented" id="scn"><button class="on" data-sc="expired" data-vi="Hết hạn" data-en="Expired" data-ja="失効">Hết hạn</button><button data-sc="revoked" data-vi="Đã thu hồi" data-en="Revoked" data-ja="取消済み">Đã thu hồi</button><button data-sc="rate" data-vi="Google lỗi" data-en="Google issue" data-ja="Google側の問題">Google lỗi</button><button data-sc="offline" data-vi="Ngoại tuyến" data-en="Offline" data-ja="オフライン">Ngoại tuyến</button></div>
+    </div>
+    <div id="card"></div>
+    <div class="er-sec" data-vi="Lịch của bạn lúc này" data-en="Your calendar right now" data-ja="今のカレンダー">Lịch của bạn lúc này</div>
+    <div class="er-rows" id="rows"></div>
+    <div class="er-opt" id="hideOpt"><div class="grow"><div class="bold" data-vi="Ẩn sự kiện Google có thể đã cũ" data-en="Hide Google events that may be old" data-ja="古い可能性のあるGoogleの予定を隠す">Ẩn sự kiện Google có thể đã cũ</div><div class="t-sm muted" data-vi="Hoặc để mờ như hiện tại, kèm dấu cảnh báo." data-en="Or keep them dimmed with a warning, as now." data-ja="または今のように薄く表示して警告を付けます。">Hoặc để mờ như hiện tại, kèm dấu cảnh báo.</div></div><span class="switch-hit"><span class="switch" id="hideSw" role="switch" aria-checked="false" tabindex="0"></span></span></div>
+    <div class="er-keep"><i data-icon="check"></i><span data-vi="Lịch và ghi chú của không gian làm việc vẫn dùng bình thường. Sự cố này chỉ ảnh hưởng lớp Lịch Google." data-en="Your workspace calendar and notes work as usual. This only affects the Google layer." data-ja="ワークスペースのカレンダーとノートは通常どおり使えます。影響はGoogleのレイヤーのみです。">Lịch và ghi chú của không gian làm việc vẫn dùng bình thường. Sự cố này chỉ ảnh hưởng lớp Lịch Google.</span></div>
+    <div class="col mt6"><button class="btn outline block" data-go="SCR-GCAL-OVERLAY"><i data-icon="calendar" data-c="sm"></i><span data-vi="Về Lịch" data-en="Back to Calendar" data-ja="カレンダーに戻る">Về Lịch</span></button>
+    <button class="btn text block" id="stopBtn" data-go="SCR-GCAL-DISCONNECT"><span data-vi="Không dùng nữa — ngắt kết nối" data-en="Stop using it — disconnect" data-ja="使わない — 連携を解除">Không dùng nữa — ngắt kết nối</span></button></div>
+   </div>
+  </div>
+</div></div>
+
+<!-- Kết nối lại (Google giả) -->
+<div class="sheet" id="mRe"><div class="grab"></div>
+  <div class="sheet-h" data-vi="Kết nối lại Lịch Google" data-en="Reconnect Google Calendar" data-ja="Googleカレンダーを再連携">Kết nối lại Lịch Google</div>
+  <div class="sheet-body">
+    <p class="soft" data-vi="Bạn sẽ chuyển sang Google để đồng ý lại quyền chỉ đọc lịch. Các lịch đã chọn được giữ nguyên." data-en="You’ll go to Google to allow read-only calendar access again. Your selected calendars stay the same." data-ja="Googleに移動して、カレンダーの読み取り専用アクセスをもう一度許可します。選択済みのカレンダーはそのままです。">Bạn sẽ chuyển sang Google để đồng ý lại quyền chỉ đọc lịch. Các lịch đã chọn được giữ nguyên.</p>
+    <div class="er-gc"><span class="avatar sm" style="background:#0F766E">Q</span><div class="grow"><div class="bold">Quân Phạm</div><div class="t-sm muted">quan@example.com</div></div><span class="od-g-badge">G</span></div>
+    <p class="t-xs muted mt2" data-vi="Màn hình giả lập — không phải trang thật của Google." data-en="Simulated screen — not the real Google page." data-ja="模擬画面 — 本物のGoogleのページではありません。">Màn hình giả lập — không phải trang thật của Google.</p>
+  </div>
+  <div class="sheet-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="reGo" data-vi="Cho phép" data-en="Allow" data-ja="許可">Cho phép</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,$=TCN.$,$$=TCN.$$;
+function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+var scn=({revoked:'revoked',rate:'rate',offline:'offline',fixed:'fixed'})[P.state]||'expired';
+if(P.offline==='1')scn='offline';
+var cd=30,tries=0,timer=null,busy=false,fresh=false;
+var ROWS=[
+ {k:'t',t:T('Họp kế hoạch quý 4','Q4 planning meeting','第4四半期の計画会議'),s:'09:00–10:00 · Phòng Sen',c:1},
+ {k:'g',t:T('Khám răng — Nha khoa Sakura','Dentist — Sakura Dental','歯医者 — さくら歯科'),s:'15:00–16:15',ago:{vi:'3 ngày trước',en:'3 days ago',ja:'3日前'}},
+ {k:'t',t:T('Review thiết kế màn hình','Screen design review','画面デザインレビュー'),s:'15:00–16:15',c:2},
+ {k:'g',t:T('Đón con ở trường','School pickup','子どものお迎え'),s:'17:00–17:45',ago:{vi:'3 ngày trước',en:'3 days ago',ja:'3日前'}}];
+function bad(){return scn==='expired'||scn==='revoked'||scn==='rate'}
+function card(){
+  var h='';
+  if(scn==='expired'||scn==='revoked'){
+    h='<div class="er-card danger"><div class="er-ic"><span class="g">G</span><span class="bd" style="background:var(--danger)"><i data-icon="alert"></i></span></div><h2>'+T('Kết nối Lịch Google đã hết hiệu lực','Your Google Calendar connection expired','Googleカレンダーの連携が失効しました')+'</h2><p>'+(scn==='expired'?T('Quyền truy cập Google của bạn đã hết hạn. Kết nối lại để sự kiện Google được cập nhật.','Your Google access has expired. Reconnect to bring Google events up to date.','Googleへのアクセス権が期限切れです。再連携するとGoogleの予定が更新されます。'):T('Bạn đã thu hồi quyền của app trong cài đặt Google. Muốn dùng lại thì kết nối lại; không thì ngắt kết nối hẳn.','You revoked the app’s access in your Google settings. Reconnect to use it again, or disconnect for good.','Googleの設定でアプリの権限を取り消しました。再び使うには再連携、使わない場合は連携を解除してください。'))+'</p><div class="er-btns"><button class="btn primary block" data-open="mRe" data-goal="gcal-reconnect"><i data-icon="refresh" data-c="sm"></i>'+T('Kết nối lại','Reconnect','再連携')+'</button></div></div>'
+  }else if(scn==='rate'){
+    var off=201*(1-cd/30);
+    h='<div class="er-card warn"><div class="er-ring"><svg viewBox="0 0 76 76"><circle class="bg" cx="38" cy="38" r="32"/><circle class="fg" id="fg" cx="38" cy="38" r="32" style="stroke-dashoffset:'+Math.round(off)+'"/></svg><b id="cdn">'+cd+'</b></div><h2>'+T('Google đang bận, app sẽ tự thử lại','Google is busy — the app will retry','Googleが混み合っています。自動で再試行します')+'</h2><p>'+(busy?T('Đang thử lại…','Retrying…','再試行中…'):tries>0?T('Vẫn chưa được. Lần sau chờ lâu hơn một chút để không làm Google quá tải.','Still no luck. We’ll wait a bit longer next time so we don’t overload Google.','まだ取得できません。次はGoogleに負荷をかけないよう、少し長く待ちます。'):T('Google tạm lỗi hoặc giới hạn số lần lấy lịch. Đây không phải lỗi của bạn.','Google had a hiccup or is limiting requests. This isn’t your fault.','Google側の一時的なエラー、または取得回数の制限です。あなたのせいではありません。'))+'</p><div class="er-btns"><button class="btn tonal block" id="nowBtn"><i data-icon="refresh" data-c="sm"></i>'+T('Thử ngay','Try now','今すぐ試す')+'</button></div></div>'
+  }else if(scn==='offline'){
+    h='<div class="er-card info"><div class="er-ic"><i data-icon="cloud_off" data-c="lg" style="color:var(--info)"></i></div><h2>'+T('Bạn đang ngoại tuyến','You’re offline','オフラインです')+'</h2><p>'+T('Đây không phải lỗi kết nối Google. Lịch Google đã lưu trên máy vẫn hiển thị, cập nhật lần cuối 10:42. App tự cập nhật khi có mạng.','This isn’t a Google connection problem. Saved Google events are still shown, last updated 10:42. The app refreshes when you’re back online.','Googleとの連携の問題ではありません。保存済みのGoogleの予定を表示中です（最終更新 10:42）。接続が戻ると自動で更新されます。')+'</p></div>'
+  }else{
+    h='<div class="er-card ok"><div class="er-ic"><i data-icon="check" data-c="lg" style="color:var(--success)"></i></div><h2>'+T('Đã kết nối lại','Reconnected','再連携しました')+'</h2><p>'+T('Sự kiện Google đã được cập nhật vừa xong.','Google events were just refreshed.','Googleの予定を更新しました。')+'</p><div class="er-btns"><button class="btn primary block" data-go="SCR-GCAL-OVERLAY"><i data-icon="calendar" data-c="sm"></i>'+T('Xem trên Lịch','View in Calendar','カレンダーで見る')+'</button></div></div>'
+  }
+  TCN.render('#card',h);
+  var nb=$('#nowBtn');if(nb)nb.onclick=function(){retry()};
+}
+function rows(){
+  var h='';ROWS.forEach(function(r){
+    if(r.k==='t'){h+='<div class="er-row"><span class="ev-bar" style="background:var(--c'+r.c+');min-height:36px"></span><span class="txt"><span class="t1">'+r.t+'</span><span class="t2">'+r.s+'</span></span></div>'}
+    else{var st=bad();h+='<div class="er-row goo '+(st?'stale':(fresh?'fresh':''))+'"><span class="od-g-badge">G</span><span class="txt"><span class="t1">'+r.t+'</span><span class="t2">'+r.s+'</span></span>'+(st?'<span class="er-tag">'+TCN.icon('alert','sm')+T('Có thể đã cũ · '+r.ago.vi,'May be old · '+r.ago.en,'古い可能性・'+r.ago.ja)+'</span>':'<span class="er-tag ok">'+TCN.icon('eye_off','sm')+T('Chỉ mình bạn','Only you','自分のみ')+'</span>')+'</div>'}
+  });
+  TCN.render('#rows',h);
+  $('#hideOpt').style.display=bad()?'':'none';
+  document.body.classList.toggle('er-hide',bad()&&$('#hideSw').classList.contains('on'));
+  $('#stopBtn').style.display=(scn==='expired'||scn==='revoked'||scn==='rate')?'':'none';
+}
+function tick(){
+  clearInterval(timer);if(scn!=='rate'||busy)return;
+  timer=setInterval(function(){cd--;var n=$('#cdn'),fg=$('#fg');if(n)n.textContent=cd;if(fg)fg.style.strokeDashoffset=Math.round(201*(1-cd/30));if(cd<=0){clearInterval(timer);retry()}},1000);
+}
+function retry(){
+  if(busy)return;busy=true;clearInterval(timer);card();
+  setTimeout(function(){
+    busy=false;tries++;
+    if(tries>=2){scn='fixed';fresh=true;render();TCN.toast({vi:'Đã lấy lại lịch Google',en:'Google Calendar is back',ja:'Googleカレンダーを取得できました'})}
+    else{cd=60;card();tick()}
+  },1300);
+}
+function render(){
+  $$('#scn button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-sc')===scn)});
+  card();rows();tick();
+}
+document.addEventListener('click',function(e){
+  var s=e.target.closest('#scn button');
+  if(s){scn=s.getAttribute('data-sc');cd=30;tries=0;busy=false;fresh=false;render()}
+  if(e.target.closest('#hideSw'))setTimeout(rows,0);
+});
+document.addEventListener('tcn:change',function(e){if(e.target.id==='hideSw')rows()});
+$('#reGo').addEventListener('click',function(){
+  var b=this;b.textContent=T('Đang kết nối…','Connecting…','接続中…');b.style.opacity='.6';b.style.pointerEvents='none';
+  setTimeout(function(){TCN.close();b.textContent=T('Cho phép','Allow','許可');b.style.opacity='';b.style.pointerEvents='';scn='fixed';fresh=true;render();TCN.toast({vi:'Đã kết nối lại Lịch Google',en:'Google Calendar reconnected',ja:'Googleカレンダーを再連携しました'});TCN.goal('gcal-reconnected')},1100);
+});
+window.addEventListener('tcn:params',function(){if(P.offline==='1'&&scn!=='offline')scn='offline';render()});
+render();
+})();
+</script>
+</body>
+</html>

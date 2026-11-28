@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thông báo</title>
+<meta name="scr-id" content="SCR-NOTIF-LIST">
+<meta name="scr-title" content="Thông báo">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1009,US-1010,US-1001,US-1008">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty,loading,error,denied">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.nl-wrap{position:relative;overflow:hidden;background:var(--success)}
+.nl-wrap .hint{position:absolute;left:0;top:0;bottom:0;width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:var(--t-xs);font-weight:700;gap:2px;opacity:0}
+.nl-wrap.drag .hint{opacity:1}
+.nl-front{display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s3) 0 var(--s3) var(--s4);background:var(--surface);position:relative;touch-action:pan-y;transition:transform var(--dur-2) var(--ease),opacity var(--dur-2);cursor:pointer;min-height:76px}
+.nl-wrap.drag .nl-front{transition:none}
+.nl-wrap+.nl-wrap .nl-front{box-shadow:inset 0 1px 0 var(--line)}
+.nl-front.unread{background:linear-gradient(90deg,var(--primary-soft),var(--surface) 70%)}
+.nl-av{position:relative;flex:none;margin-top:2px}
+.nl-av .tb{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 0 0 2px var(--surface)}
+.nl-av .tb .ic{width:13px;height:13px}
+.nl-txt{flex:1;min-width:0;padding-top:2px}
+.nl-txt .t1{line-height:1.35}.nl-txt .t1 b{font-weight:700}.nl-front:not(.unread) .t1{color:var(--ink-2)}
+.nl-txt .t2{font-size:var(--t-xs);color:var(--ink-3);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nl-dotbtn{width:48px;min-height:48px;align-self:stretch;display:flex;align-items:center;justify-content:center;flex:none}
+.nl-dotbtn i{width:12px;height:12px;border-radius:50%;background:var(--primary);transition:transform var(--dur-2) var(--ease-spring),opacity var(--dur-2)}
+.nl-front:not(.unread) .nl-dotbtn i{transform:scale(0);opacity:0}
+.nl-lost .t1{color:var(--ink-3)}
+.nl-hintswipe{animation:nlH 1.2s var(--ease) .8s 1}
+@keyframes nlH{0%,100%{transform:none}35%{transform:translateX(56px)}}
+.nl-chips{padding:0 var(--s4) var(--s3)}
+</style>
+</head>
+<body data-shell="notifications">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <h1 class="title" style="padding-left:var(--s4);font-size:var(--t-title)"><span data-vi="Thông báo" data-en="Notifications" data-ja="通知">Thông báo</span></h1>
+    <button class="icon-btn" id="nlAll" aria-label="Đánh dấu đã đọc tất cả" data-al-vi="Đánh dấu đã đọc tất cả" data-al-en="Mark all as read" data-al-ja="すべて既読にする"><i data-icon="check"></i></button>
+    <button class="icon-btn" data-go="SCR-NOTIF-SETTINGS" aria-label="Cài đặt thông báo" data-al-vi="Cài đặt thông báo" data-al-en="Notification settings" data-al-ja="通知設定"><i data-icon="settings"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span><span data-vi="Đang xem thông báo đã tải. Thông báo mới sẽ đến khi có mạng." data-en="Showing downloaded notifications. New ones arrive when you’re online." data-ja="ダウンロード済みの通知を表示中。接続すると新しい通知が届きます。">Đang xem thông báo đã tải. Thông báo mới sẽ đến khi có mạng.</span></span></div>
+  <div class="banner warn" id="nlPerm" style="display:none"><i data-icon="bell_off" data-c="sm"></i><span><span data-vi="Thông báo đẩy đang tắt trên máy — bạn vẫn thấy chúng ở đây." data-en="Push is off on this device — you can still see them here." data-ja="この端末ではプッシュ通知がオフです。ここでは確認できます。">Thông báo đẩy đang tắt trên máy — bạn vẫn thấy chúng ở đây.</span></span><button class="act" data-go="SCR-NOTIF-DENIED"><span data-vi="Cách bật" data-en="How to enable" data-ja="オンにする方法">Cách bật</span></button></div>
+  <div class="content nopad-bottom" id="nlScroll">
+    <div class="n8-page">
+      <div data-state-show="loading">
+        <div class="n8-group" style="margin-top:var(--s2)">
+          <div class="n8-row" style="min-height:76px"><span class="skel" style="width:40px;height:40px;border-radius:50%"></span><div class="col grow"><div class="skel" style="width:90%;height:16px"></div><div class="skel" style="width:40%"></div></div></div>
+          <div class="n8-row" style="min-height:76px"><span class="skel" style="width:40px;height:40px;border-radius:50%"></span><div class="col grow"><div class="skel" style="width:80%;height:16px"></div><div class="skel" style="width:30%"></div></div></div>
+          <div class="n8-row" style="min-height:76px"><span class="skel" style="width:40px;height:40px;border-radius:50%"></span><div class="col grow"><div class="skel" style="width:70%;height:16px"></div><div class="skel" style="width:35%"></div></div></div>
+        </div>
+      </div>
+      <div data-state-show="error"><div class="empty"><div class="art" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="alert" data-c="lg"></i></div><h3><span data-vi="Chưa tải được thông báo" data-en="Couldn’t load notifications" data-ja="通知を読み込めません">Chưa tải được thông báo</span></h3><p><span data-vi="Các thông báo đã tải vẫn xem được. Thử lại khi có mạng." data-en="Downloaded ones still work. Try again when online." data-ja="ダウンロード済みの通知は表示できます。接続後に再試行してください。">Các thông báo đã tải vẫn xem được. Thử lại khi có mạng.</span></p><button class="btn tonal" data-toast-vi="Đang thử lại…" data-toast-en="Retrying…" data-toast-ja="再試行中…"><i data-icon="refresh" data-c="sm"></i><span><span data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></span></button></div></div>
+      <div data-state-show="empty"><div class="empty"><div class="art"><i data-icon="bell" data-c="lg"></i></div><h3><span data-vi="Chưa có thông báo nào" data-en="No notifications yet" data-ja="通知はまだありません">Chưa có thông báo nào</span></h3><p><span data-vi="Lời mời họp, đổi giờ, @nhắc đến và công việc được giao sẽ hiện ở đây." data-en="Meeting invites, time changes, mentions and assigned tasks will show up here." data-ja="会議の招待、時間の変更、メンション、割り当てられたタスクがここに表示されます。">Lời mời họp, đổi giờ, @nhắc đến và công việc được giao sẽ hiện ở đây.</span></p></div></div>
+      <div data-state-hide="empty loading error">
+        <div class="scroll-x nl-chips" id="nlChips"></div>
+        <div id="nlList"></div>
+        <p class="tc t-xs muted" style="padding:var(--s4) var(--s5) var(--s6)"><span data-vi="Vuốt sang phải để đánh dấu đã đọc, hoặc chạm chấm xanh." data-en="Swipe right to mark as read, or tap the blue dot." data-ja="右にスワイプ、または青い点をタップで既読にできます。">Vuốt sang phải để đánh dấu đã đọc, hoặc chạm chấm xanh.</span></p>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="dialog" id="dLost" role="alertdialog">
+  <h3><span data-vi="Bạn không còn quyền xem mục này" data-en="You no longer have access to this" data-ja="この項目を表示する権限がありません">Bạn không còn quyền xem mục này</span></h3>
+  <p><span data-vi="Nội dung đã được ẩn để bảo vệ không gian làm việc. Liên hệ quản trị viên nếu bạn cần xem lại." data-en="The content is hidden to protect the workspace. Ask an admin if you need access again." data-ja="ワークスペース保護のため内容は非表示です。必要なら管理者に連絡してください。">Nội dung đã được ẩn để bảo vệ không gian làm việc. Liên hệ quản trị viên nếu bạn cần xem lại.</span></p>
+  <div class="d-actions"><button class="btn text" data-close><span data-vi="Đã hiểu" data-en="Got it" data-ja="OK">Đã hiểu</span></button><button class="btn tonal" data-go="SCR-NOTE-LIST" data-t="fade"><span data-vi="Về ghi chú" data-en="Go to notes" data-ja="ノートへ">Về ghi chú</span></button></div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,filter='all',first=true;
+var TY={mention:{ic:'at',c:'var(--c3)',go:'SCR-EDIT-NOTE'},invite:{ic:'calendar',c:'var(--c2)',go:'SCR-CAL-EVENT'},task:{ic:'checklist',c:'var(--c5)',go:'SCR-DAY-DUE'},event:{ic:'clock',c:'var(--c6)',go:'SCR-CAL-EVENT'},reply:{ic:'comment',c:'var(--c4)',go:'SCR-CMT-THREAD'},lost:{ic:'lock',c:'var(--c8)',go:''}};
+var L;function mkL(){return [
+ {id:'a',ty:'mention',who:'u3',g:0,un:1,tm:t('5 phút trước','5 min ago','5分前'),
+  h:t('đã @nhắc đến bạn trong “Họp kế hoạch quý 4”','mentioned you in “Q4 planning meeting”','が「Q4計画会議」であなたにメンションしました')},
+ {id:'b',ty:'invite',who:'u2',g:0,un:1,tm:t('1 giờ trước','1 hr ago','1時間前'),
+  h:t('mời bạn dự “Review thiết kế màn hình” · 15:00 hôm nay','invited you to “Design screen review” · 3:00 PM today','があなたを「画面デザインレビュー」に招待 · 今日 15:00')},
+ {id:'c',ty:'task',who:'u2',g:0,un:0,tm:t('3 giờ trước','3 hr ago','3時間前'),
+  h:t('giao cho bạn công việc “Gửi báo giá cho Kuma” · hạn hôm nay','assigned you the task “Send Kuma a quote” · due today','があなたにタスク「Kumaへ見積書を送る」を割り当て · 期限 今日')},
+ {id:'d',ty:'event',who:'u6',g:1,un:0,tm:t('Hôm qua 17:05','Yesterday 5:05 PM','昨日 17:05'),
+  h:t('đã đổi giờ “Retro sprint 13”: 17:00 → 16:30','moved “Retro sprint 13”: 5:00 PM → 4:30 PM','が「Retro sprint 13」の時間を変更：17:00 → 16:30')},
+ {id:'e',ty:'reply',who:'u4',g:1,un:0,tm:t('Hôm qua 10:12','Yesterday 10:12 AM','昨日 10:12'),
+  h:t('đã trả lời bình luận của bạn trong “Retro sprint 12”','replied to your comment in “Retro sprint 12”','があなたのコメントに返信（「Retro sprint 12」）')},
+ {id:'f',ty:'lost',who:'u5',g:1,un:0,tm:t('Thứ Hai','Monday','月曜日'),
+  h:t('đã nhắc đến bạn trong một ghi chú bạn không còn quyền xem','mentioned you in a note you can no longer access','があなたをメンション（閲覧権限のないノート）')}
+];}
+L=mkL();
+function perm(){var d=(TCN.params.state==='denied')||N8.ls('perm')==='denied';document.getElementById('nlPerm').style.display=d?'flex':'none'}
+function chips(){var n=L.filter(function(x){return x.un}).length;
+ TCN.render('#nlChips','<button class="chip tap'+(filter==='all'?' sel':'')+'" data-f="all">'+t('Tất cả','All','すべて')+'</button><button class="chip tap'+(filter==='un'?' sel':'')+'" data-f="un">'+t('Chưa đọc','Unread','未読')+' · '+n+'</button>')}
+function row(x,i){var u=TCN.user(x.who),ty=TY[x.ty];
+ var name=u.name.split(' ').pop()===u.name?u.name:u.name;
+ return '<div class="nl-wrap" data-id="'+x.id+'"><div class="hint">'+TCN.icon('check')+'<span>'+t('Đã đọc','Read','既読')+'</span></div><div class="nl-front'+(x.un?' unread':'')+(x.ty==='lost'?' nl-lost':'')+((first&&i===0)?' nl-hintswipe':'')+'" role="button" tabindex="0"><div class="nl-av">'+TCN.avatar(u,'')+'<span class="tb" style="background:'+ty.c+'">'+TCN.icon(ty.ic)+'</span></div><div class="nl-txt"><div class="t1"><b>'+name+'</b> '+x.h+'</div><div class="t2"><span>'+x.tm+'</span>'+(x.un?'<span class="n8-st wait">'+t('Mới','New','新着')+'</span>':'')+(x.ty==='lost'?'<span class="n8-st bad">'+TCN.icon('lock','sm')+t('Không có quyền','No access','権限なし')+'</span>':'')+'</div></div><button class="nl-dotbtn" data-dot aria-label="'+t('Đổi trạng thái đã đọc','Toggle read','既読を切り替え')+'"><i></i></button></div></div>'}
+function render(){
+ var items=L.filter(function(x){return filter==='all'||x.un}),h='';
+ [0,1].forEach(function(g){var a=items.filter(function(x){return x.g===g});if(!a.length)return;
+  h+='<div class="section-h">'+(g?t('Trước đó','Earlier','それ以前'):t('Hôm nay','Today','今日'))+'</div><div class="list" style="overflow:hidden">'+a.map(function(x){return row(x,L.indexOf(x))}).join('')+'</div>'});
+ if(!items.length)h='<div class="empty"><div class="art"><i data-icon="check" data-c="lg"></i></div><h3>'+t('Bạn đã đọc hết','You’re all caught up','すべて既読です')+'</h3><p>'+t('Thông báo mới sẽ hiện ở đây.','New notifications will appear here.','新しい通知はここに表示されます。')+'</p></div>';
+ TCN.render('#nlList',h);chips();perm();bindSwipe();first=false;var n=L.filter(function(x){return x.un}).length;var b=document.querySelector('.nav-badge');if(b){b.textContent=n;b.style.display=n?'':'none'}}
+function setRead(id,v,quiet){var x=L.filter(function(y){return y.id===id})[0];if(!x)return;x.un=v?0:1;if(!quiet)render()}
+function open(id){var x=L.filter(function(y){return y.id===id})[0],ty=TY[x.ty];setRead(id,true,true);
+ if(x.ty==='lost'){render();TCN.open('dLost');return}
+ if(N8.off()&&x.ty==='reply'){render();TCN.toast({vi:'Chưa có trên máy — cần mạng để mở',en:'Not on this device yet — needs a connection',ja:'端末に未保存です。開くには接続が必要です'});return}
+ TCN.goal('notif-open-target');TCN.go(ty.go,'push')}
+function bindSwipe(){document.querySelectorAll('.nl-wrap').forEach(function(w){if(w._s)return;w._s=1;var f=w.querySelector('.nl-front'),x0=0,y0=0,dx=0,on=false,lock=null,moved=false;
+ f.addEventListener('pointerdown',function(e){if(e.target.closest('[data-dot]'))return;x0=e.clientX;y0=e.clientY;dx=0;on=true;lock=null;moved=false});
+ f.addEventListener('pointermove',function(e){if(!on)return;var mx=e.clientX-x0,my=e.clientY-y0;if(lock===null&&(Math.abs(mx)>8||Math.abs(my)>8))lock=Math.abs(mx)>Math.abs(my)?'x':'y';if(lock!=='x')return;moved=true;dx=Math.max(0,Math.min(150,mx));w.classList.add('drag');f.style.transform='translateX('+dx+'px)';try{f.setPointerCapture(e.pointerId)}catch(_){}});
+ function end(){if(!on)return;on=false;w.classList.remove('drag');var did=dx>80;f.style.transform='';if(did){var id=w.getAttribute('data-id');setRead(id,true);TCN.toast({vi:'Đã đánh dấu đã đọc',en:'Marked as read',ja:'既読にしました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){setRead(id,false)}})}setTimeout(function(){moved=false},50)}
+ f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
+ f.addEventListener('click',function(e){if(moved)return;var d=e.target.closest('[data-dot]');var id=w.getAttribute('data-id');if(d){var x=L.filter(function(y){return y.id===id})[0];setRead(id,x.un===1);return}open(id)});
+ f.addEventListener('keydown',function(e){if(e.key==='Enter')open(w.getAttribute('data-id'))})})}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-f]');if(c){filter=c.getAttribute('data-f');render();return}
+ if(e.target.closest('#nlAll')){L.forEach(function(x){x.un=0});render();TCN.toast({vi:'Đã đọc tất cả',en:'All marked as read',ja:'すべて既読にしました'})}});
+window.addEventListener('tcn:params',function(){var o=L;L=mkL();L.forEach(function(x,i){x.un=o[i].un});render()});render();
+})();
+</script>
+</body>
+</html>

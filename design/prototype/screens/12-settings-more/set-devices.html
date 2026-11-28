@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiết bị đã đăng nhập</title>
+<meta name="scr-id" content="SCR-SET-DEVICES">
+<meta name="scr-title" content="Thiết bị đã đăng nhập">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-10,US-1011,US-0105">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty,offline,alert">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ac.css">
+<style>
+/* ===== SET-DEVICES (tiền tố dv-) ===== */
+.dv-stack{display:flex;flex-direction:column;gap:var(--s3);padding:0 var(--s4)}
+.dv-card{position:relative;background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;max-height:420px;transition:max-height .45s var(--ease),opacity .35s,transform .45s var(--ease),margin .45s var(--ease)}
+.dv-card.me{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.dv-card.gone{max-height:0;opacity:0;transform:translateX(30px) scale(.96);margin-top:calc(var(--s3)*-1)}
+.dv-main{display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s4)}
+.dv-ic{width:52px;height:52px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--dc,var(--c1)) 16%,var(--surface));color:var(--dc,var(--c1));transition:transform .5s var(--ease),opacity .5s}
+.dv-ic.tablet{--dc:var(--c3)}.dv-ic.phone{--dc:var(--c1)}.dv-ic.web{--dc:var(--c2)}
+.dv-ic svg{width:28px;height:28px}
+.dv-card.going .dv-ic{transform:translateX(18px) scale(.8);opacity:.4}
+.dv-txt{flex:1;min-width:0}
+.dv-name{font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);overflow-wrap:anywhere}
+.dv-os{font-size:var(--t-sm);color:var(--ink-2);margin-top:2px}
+.dv-meta{display:flex;flex-wrap:wrap;gap:2px var(--s3);margin-top:6px;font-size:var(--t-xs);color:var(--ink-3)}
+.dv-meta span{display:inline-flex;align-items:center;gap:4px}
+.dv-meta svg.ic{width:14px;height:14px}
+.dv-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px var(--success-soft)}
+.dv-act{display:flex;gap:var(--s2);flex-wrap:wrap;padding:0 var(--s4) var(--s3)}
+.dv-out{min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);font-weight:650;font-size:var(--t-sm);background:var(--surface-2);color:var(--ink);display:inline-flex;align-items:center;gap:var(--s2);transition:transform var(--dur-1) var(--ease)}
+.dv-out:active{transform:scale(.96)}
+.dv-out.me{color:var(--primary);background:var(--primary-soft)}
+.dv-proof{list-style:none;margin:0;padding:0 var(--s4) var(--s4) calc(var(--s4) + 52px + var(--s3));display:none;flex-direction:column;gap:6px}
+.dv-card.going .dv-proof{display:flex}
+.dv-card.going .dv-act{display:none}
+.dv-proof li{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-sm);color:var(--ink-3);opacity:.5;transition:opacity .3s,color .3s}
+.dv-proof li.on{opacity:1;color:var(--ink)}
+.dv-tick{width:22px;height:22px;border-radius:50%;background:var(--surface-3);display:flex;align-items:center;justify-content:center;flex:none;color:transparent;transition:background .25s,color .25s,transform .35s var(--ease-spring)}
+.dv-proof li.on .dv-tick{background:var(--success);color:#fff;transform:scale(1.1)}
+.dv-tick svg{width:13px;height:13px}
+
+/* thẻ cảnh báo "Bạn có nhận ra không?" */
+.dv-alert{margin:0 var(--s4);border-radius:var(--r-xl);background:var(--accent-soft);padding:var(--s4);position:relative;overflow:hidden;max-height:720px;transition:max-height .5s var(--ease),opacity .4s,margin .5s var(--ease),padding .5s var(--ease)}
+.dv-alert.gone{max-height:0;opacity:0;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0}
+.dv-alert-h{display:flex;align-items:center;gap:var(--s3)}
+.dv-alert-ic{width:44px;height:44px;border-radius:50%;background:var(--warn);color:var(--surface);display:flex;align-items:center;justify-content:center;flex:none;animation:ac-pulse 2s infinite}
+.dv-alert h2{font-size:var(--t-title);font-weight:780;line-height:1.2;color:var(--ink)}
+.dv-alert .sub{color:var(--ink-2);font-size:var(--t-sm);margin-top:2px}
+.dv-map{position:relative;height:124px;border-radius:var(--r-lg);margin-top:var(--s3);overflow:hidden;background:radial-gradient(circle,color-mix(in srgb,var(--ink-3) 35%,transparent) 1.2px,transparent 1.6px) 0 0/14px 14px,color-mix(in srgb,var(--surface) 70%,transparent)}
+.dv-map svg.arc{position:absolute;inset:0;width:100%;height:100%}
+.dv-map path{fill:none;stroke:var(--warn);stroke-width:2;stroke-dasharray:5 6;vector-effect:non-scaling-stroke;animation:dv-flow 1.2s linear infinite}
+@keyframes dv-flow{to{stroke-dashoffset:-22}}
+.dv-pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:var(--t-xs);font-weight:700;color:var(--ink);text-align:center;max-width:42%}
+.dv-pin i{width:14px;height:14px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 25%,transparent)}
+.dv-pin.bad i{background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 30%,transparent)}
+.dv-pin span{background:var(--surface);padding:1px 6px;border-radius:var(--r-pill);box-shadow:var(--shadow-1)}
+.dv-detail{margin-top:var(--s3);background:var(--surface);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+.dv-qa{display:flex;gap:var(--s3);margin-top:var(--s3);flex-wrap:wrap}
+.dv-qa .btn{flex:1 1 140px}
+
+.dv-why{display:flex;flex-direction:column;gap:var(--s3)}
+.dv-why .w{display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--t-sm);color:var(--ink-2);line-height:1.45}
+.dv-why .w .wi{width:32px;height:32px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.dv-empty{text-align:center;padding:var(--s6) var(--s5);color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
+.dv-empty .art{width:88px;height:88px;border-radius:28px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;animation:float 4s ease-in-out infinite}
+.dv-empty h3{font-size:var(--t-h);font-weight:700;color:var(--ink)}
+.dv-foot{padding:var(--s2) var(--s4) 0;display:flex;flex-direction:column;gap:var(--s3)}
+.dv-checked{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.dv-checked.on{background:var(--success-soft);box-shadow:none;color:var(--success)}
+.dv-asof{padding:0 var(--s5) var(--s2);font-size:var(--t-xs);color:var(--ink-3)}
+.dv-pwbtn{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:0 var(--s4);border-radius:var(--r-lg);background:var(--surface-2);font-weight:650;text-align:left;transition:transform var(--dur-1) var(--ease)}
+.dv-pwbtn:active{transform:scale(.98)}
+.dv-pwbtn+.dv-pwbtn{margin-top:var(--s2)}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SET-ACCOUNT" data-al-vi="Quay lại Tài khoản" data-al-en="Back to Account" data-al-ja="アカウントに戻る" aria-label="Quay lại Tài khoản"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Thiết bị đã đăng nhập" data-en="Signed-in devices" data-ja="ログイン中の端末">Thiết bị đã đăng nhập</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — đang xem danh sách đã lưu. Đăng xuất máy khác cần mạng." data-en="Offline — showing the saved list. Signing out another device needs a connection." data-ja="オフライン — 保存済みの一覧を表示中。他の端末のログアウトにはネット接続が必要です。">Ngoại tuyến — đang xem danh sách đã lưu. Đăng xuất máy khác cần mạng.</span></div>
+  <div class="content" id="scroller"><div class="ac-wrap">
+    <p class="ac-lead" data-vi="Những máy đang đăng nhập tài khoản của bạn. Không nhận ra máy nào? Đăng xuất nó ngay — thông báo của tài khoản sẽ ngừng gửi tới máy đó." data-en="Devices currently signed in to your account. Don’t recognise one? Sign it out right away — account notifications stop reaching that device." data-ja="アカウントにログイン中の端末です。見覚えのない端末は今すぐログアウトしてください。その端末への通知も止まります。">Những máy đang đăng nhập tài khoản của bạn. Không nhận ra máy nào? Đăng xuất nó ngay — thông báo của tài khoản sẽ ngừng gửi tới máy đó.</p>
+    <div class="dv-asof ac-ofl" data-vi="Cập nhật lần cuối 14:32 — chưa làm mới được vì ngoại tuyến" data-en="Last updated 2:32 PM — can’t refresh while offline" data-ja="最終更新 14:32 — オフラインのため更新できません">Cập nhật lần cuối 14:32 — chưa làm mới được vì ngoại tuyến</div>
+
+    <div id="alertBox"></div>
+
+    <div class="ac-h" data-vi="Máy này" data-en="This device" data-ja="この端末">Máy này</div>
+    <div class="dv-stack" id="meBox"></div>
+
+    <div class="ac-h" id="othH"></div>
+    <div class="dv-stack" id="othBox"></div>
+    <div id="emptyBox"></div>
+
+    <div class="dv-foot" id="foot">
+      <button class="btn danger-soft block" id="btnAll"><i data-icon="logout" data-c="sm"></i><span data-vi="Đăng xuất tất cả máy khác" data-en="Sign out all other devices" data-ja="他のすべての端末をログアウト">Đăng xuất tất cả máy khác</span></button>
+      <div class="dv-checked" id="chk"><span class="acc-tick" id="chkTick" style="width:28px;height:28px;border-radius:50%;background:var(--surface-3);display:flex;align-items:center;justify-content:center;flex:none"></span><div class="grow"><div class="bold" id="chkT"></div><div class="t-sm muted" id="chkS"></div></div><button class="btn sm tonal" id="chkBtn"></button></div>
+    </div>
+
+    <div class="ac-h" data-vi="Điều gì xảy ra khi đăng xuất từ xa" data-en="What remote sign-out does" data-ja="リモートログアウトで起きること">Điều gì xảy ra khi đăng xuất từ xa</div>
+    <div class="ac-sec"><div class="ac-card dv-why">
+      <div class="w"><span class="wi"><i data-icon="bell_off" data-c="sm"></i></span><span data-vi="Máy đó ngừng nhận thông báo của tài khoản bạn." data-en="That device stops receiving your account’s notifications." data-ja="その端末にはアカウントの通知が届かなくなります。">Máy đó ngừng nhận thông báo của tài khoản bạn.</span></div>
+      <div class="w"><span class="wi"><i data-icon="lock" data-c="sm"></i></span><span data-vi="Ghi chú và lịch của bạn không còn mở được trên máy đó. Dữ liệu vẫn an toàn trên máy chủ." data-en="Your notes and calendar can no longer be opened on it. Your data stays safe on the server." data-ja="その端末ではノートやカレンダーを開けなくなります。データはサーバーに安全に残ります。">Ghi chú và lịch của bạn không còn mở được trên máy đó. Dữ liệu vẫn an toàn trên máy chủ.</span></div>
+      <div class="w"><span class="wi"><i data-icon="alert" data-c="sm"></i></span><span data-vi="Thay đổi chưa đồng bộ trên máy đó có thể không gửi được. Có thể xóa sạch khi máy kết nối lại." data-en="Unsynced changes on it may not get through, and it may be wiped when it reconnects." data-ja="その端末で未同期の変更は送信できない場合があり、再接続時に消去されることがあります。">Thay đổi chưa đồng bộ trên máy đó có thể không gửi được. Có thể xóa sạch khi máy kết nối lại.</span></div>
+      <div class="w"><span class="wi"><i data-icon="login" data-c="sm"></i></span><span data-vi="Đăng xuất nhầm cũng không sao: đăng nhập lại trên máy đó là được." data-en="Signed out by mistake? No problem — just sign in again on that device." data-ja="間違えてログアウトしても大丈夫。その端末で再ログインするだけです。">Đăng xuất nhầm cũng không sao: đăng nhập lại trên máy đó là được.</span></div>
+    </div>
+    <p class="ac-mini" style="margin-top:var(--s3)" data-vi="Địa điểm chỉ là ước tính từ địa chỉ mạng, không phải vị trí chính xác. Thời hạn lưu nhật ký đăng nhập: chờ pháp lý quyết (NFR-018)." data-en="Locations are only estimated from the network address, not your exact position. How long sign-in logs are kept: pending legal review (NFR-018)." data-ja="場所はネットワークアドレスからの推定で、正確な位置ではありません。ログイン履歴の保存期間は法務の判断待ちです（NFR-018）。">Địa điểm chỉ là ước tính từ địa chỉ mạng, không phải vị trí chính xác. Thời hạn lưu nhật ký đăng nhập: chờ pháp lý quyết (NFR-018).</p></div>
+
+    <details class="ac-sim"><summary><i data-icon="settings" data-c="sm"></i><span data-vi="Mô phỏng (dành cho người thử)" data-en="Simulation (for testers)" data-ja="シミュレーション（テスト用）">Mô phỏng (dành cho người thử)</span></summary>
+      <div class="ac-simrow"><button class="btn outline sm" id="simReset"><span data-vi="Khôi phục danh sách máy" data-en="Restore device list" data-ja="端末一覧を元に戻す">Khôi phục danh sách máy</span></button></div>
+    </details>
+  </div></div>
+</div></div>
+
+<div class="dialog" id="dOut"><h3 id="dOutT"></h3><p id="dOutP"></p><div class="d-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn danger" id="dOutOk"><span data-vi="Đăng xuất máy này" data-en="Sign it out" data-ja="ログアウトする">Đăng xuất máy này</span></button></div></div>
+<div class="dialog" id="dNo"><h3 data-vi="Đăng xuất máy lạ ngay?" data-en="Sign out the unknown device now?" data-ja="不明な端末を今すぐログアウトしますか？">Đăng xuất máy lạ ngay?</h3><p id="dNoP"></p><div class="d-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn danger" id="dNoOk"><span data-vi="Đăng xuất ngay" data-en="Sign out now" data-ja="今すぐログアウト">Đăng xuất ngay</span></button></div></div>
+<div class="dialog" id="dAll"><h3 data-vi="Đăng xuất tất cả máy khác?" data-en="Sign out all other devices?" data-ja="他のすべての端末をログアウトしますか？">Đăng xuất tất cả máy khác?</h3><p id="dAllP"></p><div class="d-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn danger" id="dAllOk"><span data-vi="Đăng xuất tất cả" data-en="Sign out all" data-ja="すべてログアウト">Đăng xuất tất cả</span></button></div></div>
+<div class="sheet" id="mPw"><div class="grab"></div><div class="sheet-h" data-vi="Bảo vệ tài khoản của bạn" data-en="Protect your account" data-ja="アカウントを守りましょう">Bảo vệ tài khoản của bạn</div>
+  <div class="sheet-body"><div class="ac-note ok"><i data-icon="check" data-c="sm"></i><span data-vi="Máy lạ đã bị đăng xuất. Thông báo tới máy đó đã ngừng." data-en="The unknown device is signed out. Notifications to it have stopped." data-ja="不明な端末はログアウトされ、その端末への通知も止まりました。">Máy lạ đã bị đăng xuất. Thông báo tới máy đó đã ngừng.</span></div>
+    <p class="soft" style="margin:var(--s4) 0 var(--s3)" data-vi="Nếu ai đó vào được tài khoản Google hoặc Apple của bạn, hãy đổi mật khẩu ở đó. App không thấy và không đổi được mật khẩu này." data-en="If someone got into your Google or Apple account, change the password there. This app can’t see or change that password." data-ja="Google・Appleのアカウントに第三者が入った可能性がある場合は、そちらでパスワードを変更してください。このアプリはパスワードを見ることも変更することもできません。">Nếu ai đó vào được tài khoản Google hoặc Apple của bạn, hãy đổi mật khẩu ở đó. App không thấy và không đổi được mật khẩu này.</p>
+    <button class="dv-pwbtn" data-toast-vi="Mở trang tài khoản Google trong trình duyệt (mô phỏng)" data-toast-en="Opens your Google account page in the browser (simulated)" data-toast-ja="ブラウザでGoogleアカウントのページを開きます（シミュレーション）"><span class="lead primary" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--surface)"><i data-icon="google"></i></span><span class="grow" data-vi="Đổi mật khẩu Google" data-en="Change Google password" data-ja="Googleのパスワードを変更">Đổi mật khẩu Google</span><i data-icon="chevron_r" data-c="sm"></i></button>
+    <button class="dv-pwbtn" data-toast-vi="Mở trang Apple Account trong trình duyệt (mô phỏng)" data-toast-en="Opens your Apple Account page in the browser (simulated)" data-toast-ja="ブラウザでApple Accountのページを開きます（シミュレーション）"><span class="lead primary" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--surface)"><i data-icon="apple"></i></span><span class="grow" data-vi="Đổi mật khẩu Apple" data-en="Change Apple password" data-ja="Appleのパスワードを変更">Đổi mật khẩu Apple</span><i data-icon="chevron_r" data-c="sm"></i></button>
+  </div><div class="sheet-actions"><button class="btn primary" data-close><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_ac.js"></script>
+<script>
+(function(){
+var t=AC.t,$=AC.$,$$=AC.$$;
+var state=TCN.params.state;
+AC.devInit(state);
+var me=AC.thisDev();
+var KIND={tablet:'tablet',phone:'phone',web:'globe'};
+var fast=TCN.params.motion==='1';
+function tx(o){return TCN.t(o)}
+function hasStranger(){return AC.devs(state).some(function(d){return d.stranger&&!AC.devIsOk(d.id)})}
+
+function devCard(d,isMe){
+  var strangerOk=d.stranger&&AC.devIsOk(d.id);
+  var h='<div class="dv-card'+(isMe?' me':'')+'" data-dev="'+d.id+'"><div class="dv-main"><span class="dv-ic '+d.kind+'">'+TCN.icon(KIND[d.kind])+'</span><div class="dv-txt"><div class="dv-name">'+AC.esc(tx(d.name))+(isMe?'<span class="badge primary">'+t('Máy này','This device','この端末')+'</span>':'')+(d.stranger&&!strangerOk?'<span class="badge warn">'+t('Chưa nhận ra','Unrecognised','未確認')+'</span>':'')+(strangerOk?'<span class="badge success">'+t('Bạn đã xác nhận','You confirmed','確認済み')+'</span>':'')+'</div><div class="dv-os">'+AC.esc(tx(d.os))+'</div><div class="dv-meta"><span>'+TCN.icon('map_pin','sm')+AC.esc(tx(d.loc))+'</span><span>'+(isMe?'<i class="dv-live"></i>':TCN.icon('clock','sm'))+AC.esc(tx(isMe?AC.T('Đang dùng','Active now','いま利用中'):d.last))+'</span></div></div></div>';
+  h+='<ul class="dv-proof"><li><span class="dv-tick">'+TCN.icon('check','sm')+'</span>'+t('Đã thu hồi phiên đăng nhập','Sign-in revoked','ログインを取り消しました')+'</li><li><span class="dv-tick">'+TCN.icon('check','sm')+'</span>'+t('Thông báo tới máy này đã ngừng','Notifications to this device stopped','この端末への通知を停止しました')+'</li><li><span class="dv-tick">'+TCN.icon('check','sm')+'</span>'+t('Dữ liệu trên máy sẽ gỡ khi nó kết nối lại','Data on it is removed when it reconnects','端末のデータは再接続時に削除されます')+'</li></ul>';
+  h+='<div class="dv-act">'+(isMe?'<button class="dv-out me" data-go="SCR-AUTH-LOGOUT">'+TCN.icon('logout','sm')+t('Đăng xuất máy này','Sign out of this device','この端末をログアウト')+'</button>':'<button class="dv-out" data-out="'+d.id+'" aria-label="'+AC.esc(t('Đăng xuất '+tx(d.name),'Sign out '+tx(d.name),tx(d.name)+'をログアウト'))+'">'+TCN.icon('logout','sm')+t('Đăng xuất','Sign out','ログアウト')+'</button>')+'</div></div>';
+  return h;
+}
+function alertCard(d){
+  var mine=AC.DEV.filter(function(x){return x.id===me})[0];
+  return '<div class="dv-alert ac-rise" id="alertCard" role="alert"><div class="dv-alert-h"><span class="dv-alert-ic">'+TCN.icon('alert')+'</span><div><h2>'+t('Bạn có nhận ra không?','Do you recognise this?','この端末に心当たりはありますか？')+'</h2><div class="sub">'+t('Có một lần đăng nhập mới từ máy chưa từng thấy.','A new sign-in came from a device we haven’t seen before.','初めて見る端末から新しいログインがありました。')+'</div></div></div>'+
+   '<div class="dv-map" aria-hidden="true"><svg class="arc" viewBox="0 0 320 124" preserveAspectRatio="none"><path d="M '+(d.pos.x/100*320)+' '+(d.pos.y/100*124)+' Q 170 6 '+(mine.pos.x/100*320+110)+' '+(mine.pos.y/100*124+6)+'"/></svg>'+
+   '<span class="dv-pin bad" style="left:'+d.pos.x+'%;top:'+(d.pos.y+20)+'%"><span>'+AC.esc(tx(d.loc).split(',')[0])+'</span><i></i></span><span class="dv-pin" style="left:78%;top:'+(mine.pos.y+30)+'%"><span>'+AC.esc(tx(mine.loc).split(',')[0])+'</span><i></i></span></div>'+
+   '<div class="dv-detail"><div class="bold">'+AC.esc(tx(d.name))+'</div><div class="t-sm soft">'+AC.esc(tx(d.os))+'</div><div class="dv-meta"><span>'+TCN.icon('map_pin','sm')+AC.esc(tx(d.loc))+'</span><span>'+TCN.icon('clock','sm')+AC.esc(tx(d.last))+'</span></div></div>'+
+   '<div class="dv-qa"><button class="btn tonal" id="btnYes">'+TCN.icon('check','sm')+t('Đúng là tôi','It’s me','自分です')+'</button><button class="btn danger" id="btnNo">'+TCN.icon('x','sm')+t('Không phải tôi','Not me','自分ではない')+'</button></div></div>';
+}
+function render(){
+  var all=AC.devs(state);var mine=all.filter(function(d){return d.id===me})[0];
+  var others=all.filter(function(d){return d.id!==me});
+  var st=others.filter(function(d){return d.stranger&&!AC.devIsOk(d.id)})[0];
+  TCN.render('#alertBox',st?alertCard(st):'');
+  TCN.render('#meBox',devCard(mine,true));
+  TCN.render('#othBox',others.map(function(d){return devCard(d,false)}).join(''));
+  $('#othH').textContent=t('Máy khác ('+others.length+')','Other devices ('+others.length+')','他の端末（'+others.length+'）');
+  $('#othH').classList.toggle('hide',!others.length);
+  $('#btnAll').classList.toggle('hide',!others.length);
+  TCN.render('#emptyBox',others.length?'':'<div class="dv-empty"><div class="art">'+TCN.icon('check','lg')+'</div><h3>'+t('Chỉ máy này đang đăng nhập','Only this device is signed in','この端末だけがログイン中です')+'</h3><p class="t-sm">'+t('Khi bạn đăng nhập trên iPad, điện thoại khác hoặc trình duyệt, chúng sẽ hiện ở đây.','Other phones, tablets or browsers you sign in on will show up here.','他のスマホ・タブレット・ブラウザでログインすると、ここに表示されます。')+'</p></div>');
+  renderChecked(!!st);
+  AC.lsSet('strange',!!st);
+}
+function renderChecked(strange){
+  var on=!!AC.ls('devChecked',false);
+  var c=$('#chk');c.classList.toggle('on',on);
+  $('#chkTick').innerHTML=TCN.icon(on?'check':'shield','sm');
+  $('#chkTick').style.background=on?'var(--success)':'var(--surface-3)';$('#chkTick').style.color=on?'#fff':'var(--ink-3)';
+  $('#chkT').textContent=on?t('Đã kiểm tra thiết bị','Devices reviewed','端末を確認済み'):t('Bạn nhận ra mọi máy ở trên?','Do you recognise every device above?','上の端末はすべて心当たりがありますか？');
+  $('#chkS').textContent=on?t('Hiện trong “Sức khỏe tài khoản”','Counted in “Account health”','「アカウントの健康度」に反映されます'):(strange?t('Hãy trả lời “Bạn có nhận ra không?” trước','Answer “Do you recognise this?” first','先に「心当たりはありますか？」に答えてください'):t('Một chạm để ghi nhận','One tap to record it','1タップで記録'));
+  var b=$('#chkBtn');b.textContent=on?t('Bỏ dấu','Undo','取り消す'):t('Đúng, ổn cả','Yes, all good','はい、問題なし');
+  b.classList.toggle('disabled',!on&&strange);
+}
+$('#chkBtn').addEventListener('click',function(){var on=!AC.ls('devChecked',false);AC.lsSet('devChecked',on);renderChecked(hasStranger());if(on)TCN.toast({vi:'Đã ghi nhận: bạn đã kiểm tra thiết bị',en:'Recorded: you’ve reviewed your devices',ja:'記録しました：端末を確認済み'})});
+
+/* ----- đăng xuất một máy từ xa, có hoạt cảnh ----- */
+function signOut(id,after,delay){
+  var card=$('[data-dev="'+id+'"]');
+  if(!card){if(after)after();return}
+  var step=fast?0:520;
+  setTimeout(function(){
+    card.classList.add('going');
+    var lis=$$('.dv-proof li',card);
+    lis.forEach(function(li,i){setTimeout(function(){li.classList.add('on')},step*(i+1))});
+    setTimeout(function(){
+      card.classList.add('gone');
+      setTimeout(function(){AC.devGone(id);card.remove();render();if(after)after()},fast?0:480);
+    },step*(lis.length+1)+(fast?0:250));
+  },delay||0);
+}
+function devName(id){var d=AC.DEV.filter(function(x){return x.id===id})[0];return tx(d.name)}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-out]');
+  if(b){var id=b.getAttribute('data-out');
+    $('#dOutT').textContent=t('Đăng xuất '+devName(id)+'?','Sign out '+devName(id)+'?',devName(id)+'をログアウトしますか？');
+    $('#dOutP').textContent=t('Máy này sẽ bị đăng xuất khi có mạng; thông báo của tài khoản bạn tới máy đó sẽ ngừng. Dữ liệu của bạn vẫn an toàn trên máy chủ. Thay đổi chưa đồng bộ trên máy đó có thể không gửi được.','It will be signed out as soon as it’s online, and your account’s notifications to it will stop. Your data stays safe on the server. Unsynced changes on it may not get through.','この端末は接続時にログアウトされ、アカウントの通知も停止します。データはサーバーに安全に残ります。その端末の未同期の変更は送信できない場合があります。');
+    $('#dOutOk').onclick=function(){TCN.close();if(AC.offline()){AC.needNet();return}signOut(id,function(){TCN.toast({vi:'Đã đăng xuất '+devName(id)+'. Thông báo tới máy đó đã ngừng.',en:'Signed out '+devName(id)+'. Notifications to it have stopped.',ja:devName(id)+'をログアウトしました。通知も停止しました。'},{ms:4200})})};
+    TCN.open('dOut');return}
+  if(e.target.closest('#btnYes')){
+    var st=AC.devs(state).filter(function(d){return d.stranger})[0];if(!st)return;
+    AC.devOk(st.id);
+    var card=$('#alertCard');if(card)card.classList.add('gone');
+    setTimeout(render,fast?0:420);
+    TCN.toast({vi:'Đã ghi nhận: máy này là của bạn',en:'Noted: this device is yours',ja:'記録しました：この端末は自分のものです'},{act:AC.T('Hoàn tác','Undo','元に戻す'),fn:function(){AC.lsSet('devok',AC.ls('devok',[]).filter(function(x){return x!==st.id}));render()}});
+    return}
+  if(e.target.closest('#btnNo')){
+    var st2=AC.devs(state).filter(function(d){return d.stranger})[0];if(!st2)return;
+    $('#dNoP').textContent=t('Chúng tôi sẽ đăng xuất '+tx(st2.name)+' ('+tx(st2.loc)+') ngay và ngừng gửi thông báo tới đó. Sau đó bạn nên đổi mật khẩu Google hoặc Apple.','We’ll sign out '+tx(st2.name)+' ('+tx(st2.loc)+') right away and stop notifications to it. Afterwards, change your Google or Apple password.',tx(st2.name)+'（'+tx(st2.loc)+'）を今すぐログアウトし、通知も停止します。その後、GoogleまたはAppleのパスワードを変更することをおすすめします。');
+    $('#dNoOk').onclick=function(){TCN.close();if(AC.offline()){AC.needNet();return}
+      var ac=$('#alertCard');if(ac)ac.classList.add('gone');
+      
+      signOut(st2.id,function(){setTimeout(function(){TCN.open('mPw')},300)});};
+    TCN.open('dNo');return}
+});
+$('#btnAll').addEventListener('click',function(){
+  var others=AC.devs(state).filter(function(d){return d.id!==me});if(!others.length)return;
+  $('#dAllP').textContent=t('Sẽ đăng xuất '+others.length+' máy: '+others.map(function(d){return tx(d.name)}).join(', ')+'. Máy này vẫn đăng nhập. Thông báo tới các máy đó sẽ ngừng.',others.length+' devices will be signed out: '+others.map(function(d){return tx(d.name)}).join(', ')+'. This device stays signed in. Notifications to them will stop.',others.length+'台をログアウトします：'+others.map(function(d){return tx(d.name)}).join('、')+'。この端末はログインしたままです。他の端末への通知は停止します。');
+  $('#dAllOk').onclick=function(){TCN.close();if(AC.offline()){AC.needNet();return}
+    var ac=$('#alertCard');if(ac)ac.classList.add('gone');
+    var n=others.length;others.forEach(function(d,i){signOut(d.id,function(){n--;if(n===0)TCN.toast({vi:'Đã đăng xuất mọi máy khác',en:'Signed out all other devices',ja:'他のすべての端末をログアウトしました'},{ms:3600})},i*(fast?0:380))})};
+  TCN.open('dAll');
+});
+$('#simReset').addEventListener('click',function(){AC.devReset();AC.lsSet('devChecked',false);render();TCN.toast({vi:'Đã khôi phục danh sách máy',en:'Device list restored',ja:'端末一覧を元に戻しました'})});
+render();
+window.addEventListener('tcn:params',render);
+})();
+</script>
+</body>
+</html>

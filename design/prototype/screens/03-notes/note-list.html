@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Danh sách ghi chú</title>
+<meta name="scr-id" content="SCR-NOTE-LIST">
+<meta name="scr-title" content="Danh sách ghi chú">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0301,US-0307,US-0308,US-0309,US-0302,US-1203,US-1101,US-1106">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty,loading,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.chips-row{padding:0 var(--s4) var(--s3)}
+.view-toggle{margin-left:auto}
+.pin-dot{color:var(--accent)}
+.fab-hint{position:absolute;right:var(--s4);bottom:calc(76px + var(--s4));background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:12px;font-size:var(--t-xs);font-weight:650;box-shadow:var(--shadow-2);opacity:0;transform:translateY(6px);transition:all var(--dur-3) var(--ease);pointer-events:none;z-index:31}
+.fab-hint.show{opacity:1;transform:none}
+.fab.pressing{transform:scale(.88)}
+.sync-row{display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4) var(--s3)}
+.note-meta{display:flex;align-items:center;gap:6px;color:var(--ink-3);font-size:var(--t-xs)}
+.collab-dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:blink 1.4s infinite}
+.note-card .bar{height:4px;border-radius:2px;width:36px}
+</style>
+</head>
+<body data-shell="notes">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="ws-pill" data-go="SCR-WS-SWITCHER" data-t="up" aria-label="Chuyển không gian làm việc" data-al-vi="Chuyển không gian làm việc" data-al-en="Switch workspace" data-al-ja="ワークスペースを切り替え">
+      <span class="ws-badge" style="background:#0F766E">H</span><span class="ellipsis bold">Studio Hoa Mai</span><i data-icon="chevron_d" data-c="sm"></i>
+    </button>
+    <span class="grow"></span>
+    <button class="icon-btn" data-go="SCR-SRCH-HOME" data-t="fade" data-al-vi="Tìm kiếm" data-al-en="Search" data-al-ja="検索" aria-label="Tìm kiếm"><i data-icon="search"></i></button>
+    <button class="icon-btn" data-go="SCR-NOTIF-LIST" data-al-vi="Thông báo" data-al-en="Notifications" data-al-ja="通知" aria-label="Thông báo"><i data-icon="bell"></i></button>
+    <button class="icon-btn" data-menu="mMore" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng" data-en="Offline — changes sync when you’re back online" data-ja="オフライン — 接続すると同期されます">Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng</span><button class="act" data-go="SCR-SYNC-STATUS" data-vi="Chi tiết" data-en="Details" data-ja="詳細">Chi tiết</button></div>
+
+  <div class="split">
+   <div class="pane-list">
+    <div class="content nopad-bottom" id="scroller">
+      <div class="large-title" data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</div>
+      <div class="sync-row"><span class="sync-pill auto"><i class="d"></i><span class="online-txt" data-vi="Đã đồng bộ" data-en="Synced" data-ja="同期済み">Đã đồng bộ</span></span>
+        <span class="t-xs muted" data-vi="7 ghi chú" data-en="7 notes" data-ja="7件">7 ghi chú</span>
+        <div class="segmented view-toggle" id="viewSeg" style="width:96px"><button class="on" data-v="list" aria-label="Danh sách" data-al-vi="Dạng danh sách" data-al-en="List view" data-al-ja="リスト表示"><i data-icon="list" data-c="sm"></i></button><button data-v="grid" aria-label="Lưới" data-al-vi="Dạng lưới" data-al-en="Grid view" data-al-ja="グリッド表示"><i data-icon="grid" data-c="sm"></i></button></div>
+      </div>
+      <div class="scroll-x chips-row" id="chips"></div>
+
+      <div data-state-show="loading">
+        <div class="list" style="margin-top:var(--s2)">
+          <div class="list-item"><div class="col grow"><div class="skel" style="width:60%;height:16px"></div><div class="skel" style="width:90%"></div></div></div>
+          <div class="list-item"><div class="col grow"><div class="skel" style="width:45%;height:16px"></div><div class="skel" style="width:80%"></div></div></div>
+          <div class="list-item"><div class="col grow"><div class="skel" style="width:70%;height:16px"></div><div class="skel" style="width:60%"></div></div></div>
+        </div>
+        <p class="tc t-xs muted mt4" data-vi="Đang hiện dữ liệu đã lưu trên máy…" data-en="Showing data saved on this device…" data-ja="端末に保存したデータを表示中…">Đang hiện dữ liệu đã lưu trên máy…</p>
+      </div>
+
+      <div data-state-show="error">
+        <div class="empty"><div class="art" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="alert" data-c="lg"></i></div><h3 data-vi="Chưa tải được ghi chú" data-en="Couldn’t load notes" data-ja="ノートを読み込めません">Chưa tải được ghi chú</h3><p data-vi="Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng." data-en="Saved data still works. Try again when online." data-ja="保存済みのデータは使えます。接続後に再試行してください。">Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.</p><button class="btn tonal" data-toast-vi="Đang thử lại…" data-toast-en="Retrying…" data-toast-ja="再試行中…"><i data-icon="refresh" data-c="sm"></i><span data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></button></div>
+      </div>
+
+      <div data-state-show="empty">
+        <div class="empty"><div class="art"><i data-icon="notes" data-c="lg"></i></div><h3 data-vi="Chưa có ghi chú nào" data-en="No notes yet" data-ja="ノートはまだありません">Chưa có ghi chú nào</h3><p data-vi="Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa." data-en="Capture ideas, meeting notes and to-dos — your team can view and edit together." data-ja="アイデアや議事録、ToDoを書き留めて、チームで共有・編集できます。">Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa.</p>
+          <button class="btn primary" data-role-min="editor" data-go="SCR-EDIT-NOTE" data-t="up"><i data-icon="plus" data-c="sm"></i><span data-vi="Tạo ghi chú" data-en="Create note" data-ja="ノートを作成">Tạo ghi chú</span></button>
+          <p class="t-sm muted" data-role-max="commenter" data-vi="Bạn chỉ có quyền xem nên chưa thể tạo ghi chú." data-en="You have view-only access, so you can’t create notes." data-ja="閲覧のみの権限のため、ノートは作成できません。">Bạn chỉ có quyền xem nên chưa thể tạo ghi chú.</p></div>
+      </div>
+
+      <div data-state-hide="empty loading error">
+        <div id="pinned"></div>
+        <div id="others"></div>
+      </div>
+      <div style="height:96px"></div>
+    </div>
+  <div class="fab-hint" id="fabHint" data-vi="Giữ để chọn mẫu" data-en="Hold to pick a template" data-ja="長押しでテンプレート">Giữ để chọn mẫu</div>
+  <button class="fab" id="fab" data-role-min="editor" data-goal="note-create-start" aria-label="Tạo ghi chú" data-al-vi="Tạo ghi chú" data-al-en="Create note" data-al-ja="ノートを作成"><i data-icon="plus"></i></button>
+   </div>
+   <div class="pane-detail">
+      <div class="pane-empty"><div class="empty" style="padding:0"><div class="art"><i data-icon="note" data-c="lg"></i></div><h3 data-vi="Chọn một ghi chú" data-en="Select a note" data-ja="ノートを選択">Chọn một ghi chú</h3><p class="t-sm" data-vi="Nội dung hiện ở đây trên màn hình lớn." data-en="Content appears here on large screens." data-ja="大きな画面ではここに内容が表示されます。">Nội dung hiện ở đây trên màn hình lớn.</p></div></div>
+      <iframe title="note"></iframe>
+   </div>
+  </div>
+
+</div></div>
+
+<div class="menu" id="mMore">
+  <button class="mi" data-go="SCR-NOTE-FOLDERS"><i data-icon="folder"></i><span data-vi="Thư mục" data-en="Folders" data-ja="フォルダー">Thư mục</span></button>
+  <button class="mi" data-go="SCR-NOTE-TAGS"><i data-icon="tag"></i><span data-vi="Thẻ" data-en="Tags" data-ja="タグ">Thẻ</span></button>
+  <button class="mi" data-go="SCR-NOTE-TRASH"><i data-icon="trash"></i><span data-vi="Thùng rác" data-en="Trash" data-ja="ゴミ箱">Thùng rác</span></button>
+  <button class="mi" data-go="SCR-WS-MEMBERS"><i data-icon="users"></i><span data-vi="Thành viên" data-en="Members" data-ja="メンバー">Thành viên</span></button>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var D=TCN.data,filter='all',mode='list';
+var L={pin:{vi:'Đã ghim',en:'Pinned',ja:'ピン留め'},all:{vi:'Tất cả',en:'All',ja:'すべて'},oth:{vi:'Ghi chú',en:'Notes',ja:'ノート'},
+ pinA:{vi:'Ghim',en:'Pin',ja:'ピン留め'},unpin:{vi:'Bỏ ghim',en:'Unpin',ja:'ピン解除'},del:{vi:'Xóa',en:'Delete',ja:'削除'},
+ pinned:{vi:'Đã ghim ghi chú',en:'Note pinned',ja:'ピン留めしました'},trashed:{vi:'Đã chuyển vào thùng rác',en:'Moved to trash',ja:'ゴミ箱に移動しました'}};
+function t(o){return TCN.t(o)}
+function chips(){
+  var h='<button class="chip tap '+(filter==='all'?'sel':'')+'" data-f="all">'+t(L.all)+'</button><button class="chip tap '+(filter==='pin'?'sel':'')+'" data-f="pin"><i class="pin-dot" data-icon="pin" data-c="sm"></i>'+t(L.pin)+'</button>';
+  D.folders.forEach(function(f){h+='<button class="chip tap '+(filter==='f:'+f.name?'sel':'')+'" data-f="f:'+f.name+'"><i data-icon="folder" data-c="sm" style="color:'+f.color+'"></i>'+f.name+'</button>'});
+  D.tags.slice(0,3).forEach(function(g){h+='<button class="chip tap tag '+(filter==='t:'+g?'sel':'')+'" data-f="t:'+g+'">'+g+'</button>'});
+  TCN.render('#chips',h);
+}
+function match(n){if(filter==='all')return true;if(filter==='pin')return n.pinned;if(filter.indexOf('f:')===0)return n.folder===filter.slice(2);if(filter.indexOf('t:')===0)return n.tags.indexOf(filter.slice(2))>=0;return true}
+function row(n){
+  var u=TCN.user(n.by),can=TCN.can('editor');
+  var acts=can?'<div class="swipe-actions"><div class="sa l"><i data-icon="pin" data-c="sm"></i>'+t(n.pinned?L.unpin:L.pinA)+'</div><div class="sa r"><i data-icon="trash" data-c="sm"></i>'+t(L.del)+'</div></div>':'<div class="swipe-actions"><div class="sa l"><i data-icon="pin" data-c="sm"></i>'+t(n.pinned?L.unpin:L.pinA)+'</div><div class="sa r" style="visibility:hidden"></div></div>';
+  return '<div class="swipe-wrap" data-swipe-r=\''+JSON.stringify(L.pinned)+'\' data-swipe-l=\''+JSON.stringify(L.trashed)+'\'>'+acts+
+   '<div class="swipe-front list-item" role="button" tabindex="0" data-go="SCR-EDIT-NOTE" data-split style="min-height:72px;align-items:flex-start"><span class="ev-bar" style="background:'+n.color+';min-height:44px;align-self:stretch"></span>'+
+   '<div class="txt"><div class="row" style="gap:6px"><span class="t1 ellipsis grow">'+n.title+'</span>'+(n.pinned?'<i class="pin-dot" data-icon="pin" data-c="sm"></i>':'')+'<span class="t-xs muted">'+n.time+'</span></div>'+
+   '<div class="t2 clamp2">'+n.preview+'</div><div class="note-meta mt2">'+TCN.avatar(u,'xs')+'<span>'+u.name.split(' ').slice(-1)[0]+'</span>'+(n.folder?'<span>· '+n.folder+'</span>':'')+(n.collab?'<span class="collab-dot"></span><span style="color:var(--success)">'+n.collab+'</span>':'')+'</div></div></div></div>';
+}
+function card(n){
+  return '<div class="card note-card" role="button" tabindex="0" data-go="SCR-EDIT-NOTE" data-split><div class="bar" style="background:'+n.color+'"></div><div class="nt clamp2">'+n.title+(n.pinned?' <i class="pin-dot" data-icon="pin" data-c="sm"></i>':'')+'</div><div class="np clamp2">'+n.preview+'</div><div class="note-meta"><span>'+n.time+'</span>'+(n.collab?'<span class="collab-dot"></span>':'')+'</div></div>';
+}
+function render(){
+  var items=D.notes.filter(match),pins=items.filter(function(n){return n.pinned}),rest=items.filter(function(n){return !n.pinned});
+  function block(arr,title){if(!arr.length)return '';var inner=mode==='grid'?'<div class="masonry">'+arr.map(card).join('')+'</div>':'<div class="list">'+arr.map(row).join('')+'</div>';return '<div class="section-h">'+title+'</div>'+inner}
+  TCN.render('#pinned',filter==='pin'?'':block(pins,t(L.pin)));
+  TCN.render('#others',block(filter==='pin'?pins:rest,(pins.length&&filter!=='pin')?t(L.oth):t(filter==='pin'?L.pin:L.oth)));
+}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-f]');if(c){filter=c.getAttribute('data-f');chips();render()}
+  var v=e.target.closest('#viewSeg button');if(v){mode=v.getAttribute('data-v');render()}
+});
+/* Nhấn giữ nút + = chọn mẫu; chạm = tạo ghi chú trống */
+var fab=document.getElementById('fab'),hint=document.getElementById('fabHint'),timer,long=false;
+fab.addEventListener('pointerdown',function(){long=false;fab.classList.add('pressing');timer=setTimeout(function(){long=true;TCN.go('SCR-NOTE-NEW','up')},520)});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){fab.addEventListener(ev,function(){clearTimeout(timer);fab.classList.remove('pressing')})});
+fab.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();if(!long)TCN.go('SCR-EDIT-NOTE','up',{state:'new'})},true);
+setTimeout(function(){if(TCN.can('editor')){hint.classList.add('show');setTimeout(function(){hint.classList.remove('show')},3200)}},900);
+window.addEventListener('tcn:params',function(){chips();render()});
+chips();render();
+})();
+</script>
+</body>
+</html>

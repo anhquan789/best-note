@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghi chú rất dài</title>
+<meta name="scr-id" content="SCR-EDIT-LONG">
+<meta name="scr-title" content="Ghi chú dài mượt + mục lục nhảy">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0406">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,loading,huge">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+:root{--rowh:calc(var(--t-body)*2.9 + 14px)}
+.lg-stats{display:flex;gap:var(--s2);padding:0 var(--s4) var(--s2);overflow-x:auto;scrollbar-width:none;flex:none}
+.lg-stats::-webkit-scrollbar{display:none}
+.lg-stat{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-xs);font-weight:700;color:var(--ink-2);white-space:nowrap}
+.lg-stat b{font-family:var(--font-mono);color:var(--ink)}
+.lg-stat.ok{background:var(--success-soft);color:var(--success)}.lg-stat.ok b{color:inherit}
+.lg-wrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.lg-vs{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;contain:strict}
+.lg-vs::-webkit-scrollbar{display:none}
+.lg-win{position:absolute;left:0;right:0;top:0;will-change:transform}
+.lg-row{height:var(--rowh);display:flex;gap:var(--s3);align-items:center;padding:0 52px 0 var(--s4);position:relative;box-shadow:inset 0 -1px 0 var(--line)}
+.lg-n{flex:none;width:44px;text-align:right;font:600 11px var(--font-mono);color:var(--ink-3)}
+.lg-t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;outline:0;overflow-wrap:anywhere;padding:4px 0}
+.lg-t:focus{-webkit-line-clamp:unset;overflow:visible;background:var(--surface);position:relative;z-index:2;box-shadow:0 0 0 6px var(--surface),0 0 0 8px var(--primary);border-radius:4px}
+.lg-row.h{background:var(--primary-soft);color:var(--primary);font-weight:750;box-shadow:inset 4px 0 0 var(--primary)}
+.lg-row.h .lg-n{color:var(--primary)}
+.lg-row.edited .lg-n::after{content:"●";color:var(--accent);margin-left:2px}
+.lg-row.flash{animation:lg-flash 1.6s var(--ease)}
+@keyframes lg-flash{0%,50%{background:var(--accent-soft)}100%{background:transparent}}
+.lg-sec{position:absolute;left:var(--s3);top:var(--s2);z-index:6;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--t-sm);font-weight:700;box-shadow:var(--shadow-2);max-width:calc(100% - 80px)}
+.lg-sec span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-sb{position:absolute;right:0;top:64px;bottom:12px;width:44px;z-index:7;touch-action:none}
+.lg-th{position:absolute;right:6px;width:32px;height:56px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow-2),inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);opacity:.0;transition:opacity var(--dur-2);cursor:grab}
+.lg-sb.on .lg-th,.lg-sb:hover .lg-th,.lg-sb.drag .lg-th{opacity:1}
+.lg-sb.drag .lg-th{background:var(--primary);color:var(--primary-ink)}
+.lg-bub{position:absolute;right:46px;transform:translateY(-50%);background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:12px;font-size:var(--t-sm);font-weight:700;white-space:nowrap;opacity:0;transition:opacity var(--dur-1);pointer-events:none;box-shadow:var(--shadow-2)}
+.lg-sb.drag .lg-bub{opacity:1}
+.lg-ctl{position:absolute;left:var(--s4);bottom:calc(var(--s4) + var(--safe-bottom));display:flex;gap:var(--s2);z-index:8}
+.lg-ctl .btn{box-shadow:var(--shadow-2);background:var(--surface)}
+.lg-probe{position:absolute;visibility:hidden;left:0;top:0;width:100%}
+.lg-toc .list-item{min-height:56px}
+.lg-toc .num{font:700 12px var(--font-mono);color:var(--ink-3)}
+body[data-huge="1"] *{animation-duration:0s!important}
+.lg-skel{padding:var(--s4)}.lg-skel .skel{margin-bottom:14px;height:18px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Nhật ký dự án Hoa Mai" data-en="Hoa Mai project log" data-ja="ホア・マイ プロジェクト日誌">Nhật ký dự án Hoa Mai</h1>
+    <button class="icon-btn" data-open="sToc" data-al-vi="Mục lục" data-al-en="Table of contents" data-al-ja="目次" aria-label="Mục lục"><i data-icon="list"></i></button>
+    <button class="icon-btn" data-menu="mLg" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — ghi chú dài vẫn mượt như khi có mạng" data-en="Offline — long notes stay just as smooth" data-ja="オフライン — 長いノートも同じように滑らかです">Ngoại tuyến — ghi chú dài vẫn mượt như khi có mạng</span></div>
+  <div class="banner warn hide" id="hugeBn"><i data-icon="info" data-c="sm"></i><span data-vi="Ghi chú rất dài, vượt độ dài mục tiêu: app vẫn mở được, đã giảm hiệu ứng và không mất chữ nào." data-en="Very long note, beyond the target length: the app still opens it, effects are reduced, and no text is lost." data-ja="目標の長さを超える非常に長いノートです。アプリは開け、演出を減らしており、文字は失われません。">Ghi chú rất dài, vượt độ dài mục tiêu: app vẫn mở được, đã giảm hiệu ứng và không mất chữ nào.</span></div>
+  <div class="lg-stats" id="stats"></div>
+
+  <div data-state-show="loading"><div class="lg-skel"><div class="skel" style="width:30%"></div><div class="skel" style="width:92%"></div><div class="skel" style="width:84%"></div><div class="skel" style="width:90%"></div><div class="skel" style="width:60%"></div><div class="skel" style="width:88%"></div><div class="skel" style="width:78%"></div><p class="tc t-xs muted mt4" data-vi="Đang dựng chỉ mục 5.000 dòng từ dữ liệu đã lưu trên máy…" data-en="Indexing 5,000 lines from data saved on this device…" data-ja="端末に保存されたデータから5,000行の索引を作成中…">Đang dựng chỉ mục 5.000 dòng từ dữ liệu đã lưu trên máy…</p></div></div>
+
+  <div class="lg-wrap" data-state-hide="loading">
+    <div class="lg-sec" id="sec" role="button" tabindex="0" data-open="sToc"><i data-icon="list" data-c="sm"></i><span id="secT"></span><i data-icon="chevron_d" data-c="sm"></i></div>
+    <div class="lg-vs" id="vs" tabindex="0" role="document" data-al-vi="Nội dung ghi chú dài" data-al-en="Long note content" data-al-ja="長いノートの内容" aria-label="Nội dung ghi chú dài"><div id="spacer"><div class="lg-win" id="win"></div></div></div>
+    <div class="lg-sb" id="sb"><div class="lg-bub" id="bub"></div><div class="lg-th" id="th"><i data-icon="drag"></i></div></div>
+    <div class="lg-ctl"><button class="btn sm" id="auto"><i data-icon="play" data-c="sm"></i><span data-vi="Tự cuộn" data-en="Auto-scroll" data-ja="自動スクロール">Tự cuộn</span></button></div>
+    <div class="lg-probe"><div class="lg-row" id="probe"><span class="lg-n">0</span><div class="lg-t">x<br>x</div></div></div>
+  </div>
+</div></div>
+
+<div class="sheet" id="sToc"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Mục lục" data-en="Table of contents" data-ja="目次">Mục lục</span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body lg-toc" style="padding:0 0 var(--s4)">
+    <div class="row" style="padding:0 var(--s5) var(--s3)"><input class="input" id="goN" type="number" inputmode="numeric" min="1" data-ph-vi="Nhảy tới dòng số…" data-ph-en="Jump to line number…" data-ph-ja="行番号へ移動…" placeholder="Nhảy tới dòng số…"><button class="btn primary" id="goB" data-vi="Đi" data-en="Go" data-ja="移動">Đi</button></div>
+    <div class="list" id="tocList"></div>
+  </div>
+</div>
+<div class="menu" id="mLg">
+  <button class="mi" id="mTop"><i data-icon="arrow_up"></i><span data-vi="Lên đầu ghi chú" data-en="Jump to top" data-ja="先頭へ">Lên đầu ghi chú</span></button>
+  <button class="mi" id="mBot"><i data-icon="chevron_d"></i><span data-vi="Xuống cuối ghi chú" data-en="Jump to bottom" data-ja="末尾へ">Xuống cuối ghi chú</span></button>
+  <button class="mi" data-go="SCR-EDIT-NOTE"><i data-icon="note"></i><span data-vi="Ghi chú thường" data-en="Regular note" data-ja="通常のノート">Ghi chú thường</span></button>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,huge=TCN.params.state==='huge',N=huge?60000:5000,PER=100,rowH=60,cur={a:-1,b:-1},edits={},flashI=-1,vs=$('#vs'),win=$('#win'),firstEdit=true;
+document.body.setAttribute('data-huge',huge?'1':'0');
+var VI=['Rà soát ticket #{n} — ưu tiên cao','Hà báo cáo: build iOS 1.0.{m} đã qua QA','Linh chốt thiết kế màn hình đăng nhập','Khách Kuma hỏi về báo giá bản beta ({n})','Họp ngắn 15 phút về lỗi đồng bộ #{n}','Minh ghi nhận 3 góp ý về chữ quá nhỏ','Cập nhật tài liệu hướng dẫn mục {m}','Đặt phòng Sen · 3F cho buổi review {m}/11'];
+var JA=['田中さん：日本語入力のテスト完了 ({n})','顧客Kuma：見積もりを送付 ({m}/10)','佐藤さんからのフィードバックを整理 #{n}','オフライン編集の挙動を確認しました','議事録を共有フォルダに保存 ({m})','リリースノート案を作成中 #{n}'];
+function gen(i){
+  if(i%PER===0){var k=i/PER+1;return T('Tuần '+k+' · '+(1+((k*7)%28))+'/'+(1+(k%12))+' — mục '+k,'Week '+k+' · '+(1+((k*7)%28))+'/'+(1+(k%12))+' — section '+k,'第'+k+'週 · '+(1+((k*7)%28))+'/'+(1+(k%12))+' — セクション'+k)}
+  var arr=(i%5===3)?JA:VI,s=arr[(i*7+Math.floor(i/13))%arr.length];return s.replace('{n}',String(1000+(i*37)%9000)).replace('{m}',String(1+(i*11)%28));
+}
+function text(i){return edits[i]!=null?edits[i]:gen(i)}
+function secOf(i){return Math.floor(i/PER)}
+function secName(k){var t=gen(k*PER);return t}
+function fmt(n){return n.toLocaleString(TCN.lang()==='ja'?'ja-JP':TCN.lang()==='en'?'en-US':'vi-VN')}
+function measure(){var h=$('#probe').getBoundingClientRect().height;if(h>20)rowH=h}
+function rowsHTML(a,b){
+  var ed=TCN.can('editor'),h='';
+  for(var i=a;i<b;i++){var hd=i%PER===0;h+='<div class="lg-row'+(hd?' h':'')+(edits[i]!=null?' edited':'')+(i===flashI&&!huge?' flash':'')+'" data-i="'+i+'"><span class="lg-n">'+(i+1)+'</span><div class="lg-t"'+(ed&&!hd?' contenteditable="plaintext-only" inputmode="text"':'')+'>'+EC.esc(text(i))+'</div></div>'}
+  return h;
+}
+var frames=0,domN=0;
+function render(force){
+  var st=vs.scrollTop,vh=vs.clientHeight||600,buf=huge?4:8;
+  var a=Math.max(0,Math.floor(st/rowH)-buf),b=Math.min(N,Math.ceil((st+vh)/rowH)+buf);
+  if(!force&&a===cur.a&&b===cur.b)return;
+  var act=document.activeElement,keep=act&&act.classList&&act.classList.contains('lg-t')&&win.contains(act)?+act.parentNode.getAttribute('data-i'):-1;
+  if(keep>=a&&keep<b&&!force)return; /* đang gõ: không dựng lại dòng đang sửa */
+  cur.a=a;cur.b=b;win.style.transform='translateY('+(a*rowH)+'px)';win.innerHTML=rowsHTML(a,b);domN=b-a;
+  var f=$('.lg-row.flash',win);if(f)setTimeout(function(){flashI=-1},1700);
+  info();
+}
+function top(){return Math.min(N-1,Math.max(0,Math.floor(vs.scrollTop/rowH)))}
+function info(){
+  var i=top();$('#secT').textContent=secName(secOf(i))+' · '+T('dòng ','line ','')+fmt(i+1)+T('',' ','行目');
+  var s=$('#stats');if(!s._init){s._init=1}
+  $('#nDom')&&($('#nDom').textContent=domN);
+}
+function stats(){
+  $('#stats').innerHTML='<span class="lg-stat">'+EC.ic('list')+'<b>'+fmt(N)+'</b> '+T('dòng','lines','行')+'</span><span class="lg-stat ok">'+EC.ic('check')+T('Dựng ảo: chỉ ','Virtual list: only ','仮想リスト：')+'<b id="nDom">'+domN+'</b> '+T('dòng trong DOM','lines in DOM','行をDOMに保持')+'</span><span class="lg-stat">'+EC.ic('play')+'<b id="fps">--</b> fps</span><span class="lg-stat">'+EC.ic('edit')+'<b id="nEd">'+Object.keys(edits).length+'</b> '+T('dòng đã sửa','lines edited','行を編集')+'</span>';
+}
+/* --- cuộn + thanh kéo nhanh --- */
+var sb=$('#sb'),th=$('#th'),bub=$('#bub'),sbT,dragging=false;
+function syncThumb(){
+  var max=vs.scrollHeight-vs.clientHeight,hh=sb.clientHeight-56,r=max>0?vs.scrollTop/max:0;
+  th.style.top=(r*hh)+'px';bub.style.top=(r*hh+28)+'px';
+  if(dragging){var i=top();bub.textContent=secName(secOf(i))+' · '+fmt(i+1)}
+}
+vs.addEventListener('scroll',function(){
+  if(!vs._raf)vs._raf=requestAnimationFrame(function(){vs._raf=0;render();syncThumb()});
+  sb.classList.add('on');clearTimeout(sbT);sbT=setTimeout(function(){sb.classList.remove('on')},1300);
+},{passive:true});
+function dragTo(e){var r=sb.getBoundingClientRect(),hh=r.height-56,y=Math.max(0,Math.min(hh,e.clientY-r.top-28)),max=vs.scrollHeight-vs.clientHeight;vs.scrollTop=(y/hh)*max}
+th.addEventListener('pointerdown',function(e){dragging=true;sb.classList.add('drag');th.setPointerCapture(e.pointerId);dragTo(e);syncThumb()});
+th.addEventListener('pointermove',function(e){if(dragging){dragTo(e);syncThumb()}});
+['pointerup','pointercancel'].forEach(function(n){th.addEventListener(n,function(){dragging=false;sb.classList.remove('drag')})});
+sb.addEventListener('pointerdown',function(e){if(e.target===sb){dragging=true;sb.classList.add('drag');dragTo(e);syncThumb();setTimeout(function(){dragging=false;sb.classList.remove('drag')},700)}});
+/* --- nhảy --- */
+function jump(i,smooth){
+  i=Math.max(0,Math.min(N-1,i));flashI=i;cur.a=-1;
+  var far=Math.abs(vs.scrollTop-i*rowH)>rowH*80;
+  vs.scrollTo({top:i*rowH-vs.clientHeight*0.25+rowH,behavior:(far||huge||TCN.params.motion==='1')?'auto':'smooth'});
+  setTimeout(function(){render(true);syncThumb()},far?30:420);
+}
+function toc(){
+  var h='',k,n=N/PER,step=huge?50:1;
+  for(k=0;k<n;k+=step){h+='<button class="list-item" data-j="'+(k*PER)+'"><span class="num" style="width:44px;text-align:right">'+(k*PER+1)+'</span><span class="txt"><span class="t1">'+EC.esc(secName(k))+'</span><span class="t2">'+T(PER+' dòng',PER+' lines',PER+'行')+'</span></span><span class="trail">'+EC.ic('chevron_r')+'</span></button>'}
+  $('#tocList').innerHTML=h;
+}
+$('#tocList').addEventListener('click',function(e){var b=e.target.closest('[data-j]');if(!b)return;TCN.close();jump(+b.getAttribute('data-j'))});
+$('#goB').addEventListener('click',function(){var v=parseInt($('#goN').value,10);if(!v||v<1){EC.shake($('#goN'));return}TCN.close();jump(v-1)});
+$('#sec').addEventListener('keydown',function(e){if(e.key==='Enter')TCN.open('sToc')});
+$('#mTop').addEventListener('click',function(){TCN.close();jump(0)});$('#mBot').addEventListener('click',function(){TCN.close();jump(N-1)});
+/* --- sửa tại chỗ: dòng đã sửa được giữ khi cuộn đi và quay lại --- */
+win.addEventListener('input',function(e){
+  var r=e.target.closest('.lg-row');if(!r)return;var i=+r.getAttribute('data-i');edits[i]=e.target.textContent;r.classList.add('edited');
+  var n=$('#nEd');if(n)n.textContent=Object.keys(edits).length;
+  if(firstEdit){firstEdit=false;TCN.toast({vi:'Dòng này được giữ nguyên dù bạn cuộn đi xa rồi quay lại',en:'This line stays put even if you scroll far away and back',ja:'遠くへスクロールして戻っても、この行は保持されます'});TCN.goal('long-note-edit')}
+});
+/* --- tự cuộn --- */
+var autoOn=false,last=0;
+function autoStep(t){if(!autoOn)return;var dt=last?t-last:16;last=t;var sp=huge?4200:2600;vs.scrollTop+=sp*dt/1000*dir;if(vs.scrollTop+vs.clientHeight>=vs.scrollHeight-2)dir=-1;if(vs.scrollTop<=1)dir=1;requestAnimationFrame(autoStep)}
+var dir=1;
+$('#auto').addEventListener('click',function(){
+  autoOn=!autoOn;last=0;var b=$('#auto');b.innerHTML=EC.ic(autoOn?'pause':'play')+'<span>'+(autoOn?T('Dừng','Stop','停止'):T('Tự cuộn','Auto-scroll','自動スクロール'))+'</span>';
+  if(autoOn)requestAnimationFrame(autoStep);
+});
+/* --- fps --- */
+(function loop(){var t0=performance.now(),n=0;function f(t){n++;if(t-t0>=700){var e=$('#fps');if(e)e.textContent=Math.round(n*1000/(t-t0));n=0;t0=t}requestAnimationFrame(f)}requestAnimationFrame(f)})();
+/* --- khởi động --- */
+function init(){
+  measure();stats();toc();var keepTop=cur.a<0?0:top();
+  $('#spacer').style.height=(N*rowH)+'px';
+  $('#hugeBn').classList.toggle('hide',!huge);
+  render(true);vs.scrollTop=keepTop*rowH;render(true);syncThumb();
+  $('#sec').classList.toggle('hide',false);
+}
+EC.reRender(function(){init()});
+window.addEventListener('resize',function(){var k=top();measure();$('#spacer').style.height=(N*rowH)+'px';vs.scrollTop=k*rowH;render(true);syncThumb()});
+init();
+})();
+</script>
+</body>
+</html>

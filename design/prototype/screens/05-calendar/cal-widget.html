@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Widget lịch</title>
+<meta name="scr-id" content="SCR-CAL-WIDGET">
+<meta name="scr-title" content="Widget lịch trên màn hình chính">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0715">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,loggedout,offline">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.wd-wrap{max-width:420px;margin:0 auto}
+.wd-ctl{display:flex;flex-direction:column;gap:var(--s3);margin-bottom:var(--s4)}
+.wd-sw{display:flex;align-items:center;gap:var(--s3);min-height:48px}
+.wd-sw .txt{flex:1;min-width:0}
+.wd-screen{border-radius:36px;padding:var(--s4) var(--s4) var(--s5);min-height:520px;position:relative;overflow:hidden;box-shadow:var(--shadow-3)}
+.wd-screen.and{border-radius:28px;background-image:linear-gradient(200deg,var(--primary),var(--info) 60%,var(--c3))}
+.wd-sb{display:flex;justify-content:space-between;align-items:center;font-size:var(--t-sm);font-weight:700;padding:0 var(--s2) var(--s3)}
+.wd-sb span{display:inline-flex;gap:6px;align-items:center}
+.wd-widget{display:block;text-align:left;width:100%;color:#111;transition:transform var(--dur-2) var(--ease-spring);animation:cal-in var(--dur-3) var(--ease) both}
+.wd-widget:active{transform:scale(.97)}
+.wd-widget.s{width:min(158px,100%)}
+.wd-widget.m{height:158px}.wd-widget.l{min-height:340px}
+.wd-widget .os-card{height:100%;padding:12px 14px;display:flex;flex-direction:column;gap:6px;border-radius:22px;overflow:hidden}
+.wd-screen.and .os-card{border-radius:28px}
+.wd-d{display:flex;align-items:baseline;gap:6px}
+.wd-d small{font-size:var(--t-xs);font-weight:800;color:var(--danger);letter-spacing:.04em;text-transform:uppercase}
+.wd-d b{font-size:var(--t-title);line-height:1}
+.wd-ev{display:flex;gap:8px;align-items:stretch;font-size:var(--t-xs);line-height:1.25;min-height:32px}
+.wd-ev i{width:4px;border-radius:2px;background:var(--ec);flex:none}
+.wd-ev b{display:block;font-size:var(--t-sm)}
+.wd-ev span{opacity:.7}
+.wd-cols{display:flex;gap:var(--s3)}
+.wd-cols>div{min-width:0}
+.wd-stamp{margin-top:auto;font-size:var(--t-xs);opacity:.65;display:flex;gap:4px;align-items:center}
+.wd-lo{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;height:100%;min-height:92px;font-size:var(--t-sm);font-weight:650}
+.wd-row{display:flex;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s5);align-items:flex-start}
+.wd-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4) var(--s2);margin-top:var(--s5);text-align:center;font-size:var(--t-xs);font-weight:600}
+.wd-apps i{display:block;width:56px;height:56px;border-radius:16px;margin:0 auto 4px;background:color-mix(in srgb,currentColor 22%,transparent)}
+.wd-screen.and .wd-apps i{border-radius:50%}
+.wd-dock{position:absolute;left:var(--s4);right:var(--s4);bottom:var(--s4);height:72px;border-radius:28px;background:color-mix(in srgb,currentColor 18%,transparent);display:flex;justify-content:space-around;align-items:center}
+.wd-dock i{width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,currentColor 28%,transparent)}
+.wd-gal{display:flex;gap:var(--s3);overflow-x:auto;scrollbar-width:none;padding:var(--s2) 0}
+.wd-gal button{flex:none;min-width:96px;min-height:96px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:var(--t-xs);font-weight:700}
+.wd-gal button.sel{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft);color:var(--primary)}
+.wd-gal .th{background:var(--surface-3);border-radius:8px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-CAL-MONTH" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Widget lịch" data-en="Calendar widget" data-ja="カレンダーウィジェット">Widget lịch</h1>
+  </header>
+  <div class="content pad"><div class="wd-wrap">
+    <div class="wd-ctl">
+      <div class="segmented" id="os"><button class="on" data-os="ios">iPhone / iPad</button><button data-os="and">Android</button></div>
+      <div class="wd-gal" id="gal" role="radiogroup" aria-label="Kích cỡ widget" data-al-vi="Kích cỡ widget" data-al-en="Widget size" data-al-ja="ウィジェットのサイズ"></div>
+      <div class="wd-sw"><span class="txt" data-vi="Đã đăng xuất (widget không hiện dữ liệu)" data-en="Signed out (widget shows no data)" data-ja="ログアウト中（データは表示されません）">Đã đăng xuất (widget không hiện dữ liệu)</span><span class="switch-hit"><span class="switch" id="swOut" role="switch" aria-checked="false" tabindex="0" data-al-vi="Đã đăng xuất" data-al-en="Signed out" data-al-ja="ログアウト中" aria-label="Đã đăng xuất"></span></span></div>
+      <div class="wd-sw"><span class="txt" data-vi="Ngoại tuyến (hiện dữ liệu tải gần nhất)" data-en="Offline (shows last loaded data)" data-ja="オフライン（最後に取得したデータを表示）">Ngoại tuyến (hiện dữ liệu tải gần nhất)</span><span class="switch-hit"><span class="switch" id="swOff" role="switch" aria-checked="false" tabindex="0" data-al-vi="Ngoại tuyến" data-al-en="Offline" data-al-ja="オフライン" aria-label="Ngoại tuyến"></span></span></div>
+    </div>
+    <div class="wd-screen lock-bg" id="scr">
+      <div class="wd-sb"><span>10:40</span><span id="sbR"></span></div>
+      <div id="wd"></div>
+      <div class="wd-apps" id="apps"></div>
+      <div class="wd-dock" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p class="t-xs muted tc mt4" data-vi="Chạm vào widget để mở đúng ngày trong app." data-en="Tap the widget to open that day in the app." data-ja="ウィジェットをタップすると、アプリで該当日が開きます。">Chạm vào widget để mở đúng ngày trong app.</p>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params;
+var os='ios',size='m',out=P.state==='loggedout',off=P.state==='offline';
+var SZ=[['s',{vi:'Nhỏ',en:'Small',ja:'小'}],['m',{vi:'Vừa',en:'Medium',ja:'中'}],['l',{vi:'Lớn',en:'Large',ja:'大'}]];
+function evs(){return CAL.eventsOn(CAL.today).filter(function(e){return !e.allDay&&e.e>CAL.now()})}
+function widget(){
+  if(out)return '<div class="wd-lo">'+TCN.icon('lock','lg')+'<span>'+esc(L({vi:'Đăng nhập để xem lịch',en:'Sign in to see your calendar',ja:'ログインしてカレンダーを表示'}))+'</span></div>';
+  var e=evs(),d=CAL.today,n=e[0],mins=n?n.s-CAL.now():0;
+  var head='<div class="wd-d"><small>'+esc(CAL.dowS(d.getDay()))+'</small><b>'+d.getDate()+'</b></div>';
+  function row(x){return '<div class="wd-ev" style="--ec:var(--c'+x.color+')"><i></i><div style="min-width:0"><b class="ellipsis">'+esc(x.title)+'</b><span>'+esc(CAL.range(x.s,x.e))+'</span></div></div>'}
+  var stamp=off?'<div class="wd-stamp">'+TCN.icon('cloud_off','sm')+esc(L({vi:'Cập nhật lúc 10:38 · ngoại tuyến',en:'Updated 10:38 AM · offline',ja:'10:38更新・オフライン'}))+'</div>':'';
+  if(!n)return head+'<div class="wd-ev"><b>'+esc(L(CAL.S.none))+'</b></div>'+stamp;
+  if(size==='s')return head+'<div class="wd-ev" style="--ec:var(--c'+n.color+')"><i></i><div style="min-width:0"><b class="clamp2">'+esc(n.title)+'</b><span>'+esc(CAL.t(n.s)+' · '+L({vi:'sau '+CAL.dur(mins),en:'in '+CAL.dur(mins),ja:CAL.dur(mins)+'後'}))+'</span></div></div>'+stamp;
+  if(size==='m')return '<div class="wd-cols"><div style="width:44px;flex:none">'+head+'</div><div class="grow" style="display:flex;flex-direction:column;gap:6px">'+e.slice(0,3).map(row).join('')+'</div></div>'+stamp;
+  return head+'<div style="font-size:var(--t-xs);opacity:.7">'+esc(CAL.fmt(d,'month'))+'</div>'+e.slice(0,6).map(row).join('')+stamp;
+}
+function draw(){
+  $('#scr').className='wd-screen lock-bg'+(os==='and'?' and':'');
+  TCN.render('#wd','<button class="wd-widget '+size+'" data-go="SCR-CAL-DAY" aria-label="'+esc(L({vi:'Widget lịch — mở ngày hôm nay',en:'Calendar widget — open today',ja:'カレンダーウィジェット — 今日を開く'}))+'"><div class="os-card">'+widget()+'</div></button>');
+  $('#sbR').innerHTML=(off?TCN.icon('wifi_off','sm'):TCN.icon('wifi','sm'))+'<span>'+(os==='ios'?'5G':'LTE')+'</span>';
+  TCN.render('#apps',['Mail','Zalo','LINE','Ghi chú','Maps','Camera','Music','Notes'].map(function(a){return '<div><i></i>'+(a==='Ghi chú'?esc(L({vi:'Ghi chú',en:'Notes',ja:'ノート'})):a==='Notes'?'':esc(a))+'</div>'}).join(''));
+  TCN.render('#gal',SZ.map(function(z){return '<button class="'+(size===z[0]?'sel':'')+'" data-z="'+z[0]+'" role="radio" aria-checked="'+(size===z[0])+'"><span class="th" style="width:'+(z[0]==='s'?40:z[0]==='m'?72:72)+'px;height:'+(z[0]==='l'?64:36)+'px"></span>'+esc(L(z[1]))+'</button>'}).join(''));
+}
+$('#os').addEventListener('click',function(e){var b=e.target.closest('[data-os]');if(!b)return;os=b.getAttribute('data-os');draw()});
+$('#gal').addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(!b)return;size=b.getAttribute('data-z');TCN.goal('widget-add');TCN.toast({vi:'Đã thêm widget lên màn hình chính',en:'Widget added to the home screen',ja:'ホーム画面にウィジェットを追加しました'});draw()});
+document.addEventListener('tcn:change',function(e){var t=e.target;if(t.id==='swOut'){out=t.classList.contains('on');draw()}if(t.id==='swOff'){off=t.classList.contains('on');draw()}});
+setInterval(function(){if(!out)draw()},30000);
+if(out)$('#swOut').classList.add('on');if(off)$('#swOff').classList.add('on');
+window.addEventListener('tcn:params',draw);
+draw();
+})();
+</script>
+</body>
+</html>

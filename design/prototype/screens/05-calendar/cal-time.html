@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chọn giờ</title>
+<meta name="scr-id" content="SCR-CAL-TIME">
+<meta name="scr-title" content="Chọn giờ (bước 15 phút)">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0709,US-0703,US-0704,US-0714">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,end,invalid">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.tm-wheels{position:relative;display:flex;justify-content:center;align-items:stretch;gap:var(--s2);height:220px;margin:var(--s4) 0 var(--s3)}
+.tm-band{position:absolute;left:0;right:0;top:88px;height:44px;border-radius:var(--r-md);background:var(--primary-soft);pointer-events:none}
+.tm-wheel{position:relative;z-index:1;width:84px;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);outline:0;overscroll-behavior:contain;touch-action:pan-y}
+.tm-wheel::-webkit-scrollbar{display:none}
+.tm-wheel:focus-visible{box-shadow:0 0 0 3px var(--primary);border-radius:var(--r-md)}
+.tm-wheel .pad{height:88px;flex:none}
+.tm-wheel .it{height:44px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:var(--t-h);color:var(--ink-3);font-variant-numeric:tabular-nums;font-weight:600;cursor:pointer;transition:color var(--dur-1),font-size var(--dur-1),transform var(--dur-2) var(--ease-spring)}
+.tm-wheel .it.cur{color:var(--primary);font-size:calc(var(--t-title) + 4px);font-weight:760;transform:scale(1.04)}
+.tm-sep{display:flex;align-items:center;font-size:var(--t-title);font-weight:760;color:var(--primary);z-index:1}
+.tm-which{margin-top:var(--s2)}
+.tm-which button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.2}
+.tm-which small{font-size:var(--t-xs);font-weight:600;opacity:.75}
+.tm-which b{font-variant-numeric:tabular-nums}
+.tm-bar{position:relative;height:12px;border-radius:6px;background:var(--surface-3);margin:var(--s4) var(--s1) 0}
+.tm-bar i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--primary);transition:left var(--dur-3) var(--ease),width var(--dur-3) var(--ease)}
+.tm-bar.bad i{background:var(--danger)}
+.tm-ticks{display:flex;justify-content:space-between;font-size:var(--t-xs);color:var(--ink-3);margin:4px var(--s1) 0}
+.tm-info{margin-top:var(--s3);min-height:24px;font-weight:650;display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.tm-info.bad{color:var(--danger)}
+.tm-dur{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2)}
+.tm-step{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:700;color:var(--primary);background:var(--primary-soft);padding:2px 10px;border-radius:var(--r-pill)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main cal-bg" id="bg"></div></div>
+
+<div class="sheet" id="sTime" aria-label="Chọn giờ" data-al-vi="Chọn giờ" data-al-en="Choose time" data-al-ja="時刻を選択">
+  <div class="grab"></div>
+  <div class="sheet-h row" style="justify-content:space-between"><span data-vi="Chọn giờ" data-en="Choose time" data-ja="時刻を選択">Chọn giờ</span><span class="tm-step"><i data-icon="clock" data-c="sm"></i><span data-vi="Bước 15 phút" data-en="15-min steps" data-ja="15分刻み">Bước 15 phút</span></span></div>
+  <div class="sheet-body">
+    <div class="segmented tm-which" id="which" data-role-min="editor" data-role-mode="lock">
+      <button class="on" data-w="s"><small data-vi="Bắt đầu" data-en="Starts" data-ja="開始">Bắt đầu</small><b id="bS"></b></button>
+      <button data-w="e"><small data-vi="Kết thúc" data-en="Ends" data-ja="終了">Kết thúc</small><b id="bE"></b></button>
+    </div>
+    <div class="tm-wheels" id="wheels" role="group" aria-label="Giờ và phút" data-al-vi="Giờ và phút" data-al-en="Hour and minute" data-al-ja="時と分">
+      <div class="tm-band"></div>
+      <div class="tm-wheel" id="wH" role="listbox" tabindex="0" aria-label="Giờ" data-al-vi="Giờ" data-al-en="Hour" data-al-ja="時"></div>
+      <div class="tm-sep">:</div>
+      <div class="tm-wheel" id="wM" role="listbox" tabindex="0" aria-label="Phút" data-al-vi="Phút" data-al-en="Minute" data-al-ja="分"></div>
+      <div class="tm-wheel" id="wA" role="listbox" tabindex="0" aria-label="AM/PM" style="display:none"></div>
+    </div>
+    <div class="tm-dur" id="durRow" style="display:none" aria-label="Kết thúc sau" data-al-vi="Kết thúc sau" data-al-en="Ends after" data-al-ja="終了まで"></div>
+    <div class="tm-bar" id="bar" aria-hidden="true"><i id="barI"></i></div>
+    <div class="tm-ticks" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+    <div class="tm-info" id="info" aria-live="polite"></div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn text" data-back="SCR-CAL-EDIT" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button>
+    <button class="btn primary" id="ok"><i data-icon="check" data-c="sm"></i><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params,IH=44;
+var d=CAL.draft(),w=(d._edit==='e'||P.state==='end')?'e':'s';
+function r15(v){return Math.max(0,Math.min(1425,Math.round(v/15)*15))}
+var v={s:r15(d.s),e:r15(d.e)};
+if(P.state==='invalid'){v.s=600;v.e=540}
+var dur=Math.max(15,v.e-v.s)||60;
+var ampm=false;
+function is12(){return P.lang==='en'}
+function build(){
+  var hs=[],i;
+  if(is12()){for(i=0;i<12;i++)hs.push(i===0?12:i)}else{for(i=0;i<24;i++)hs.push(CAL.Z(i))}
+  mk('wH',hs);mk('wM',['00','15','30','45']);
+  $('#wA').style.display=is12()?'':'none';if(is12())mk('wA',['AM','PM']);
+}
+function mk(id,items){
+  var el=$('#'+id);el.innerHTML='<div class="pad"></div>'+items.map(function(t,i){return '<div class="it" role="option" data-i="'+i+'">'+t+'</div>'}).join('')+'<div class="pad"></div>';
+  el._n=items.length;
+}
+function mark(el,i){var its=el.querySelectorAll('.it');Array.prototype.forEach.call(its,function(x,k){x.classList.toggle('cur',k===i);x.setAttribute('aria-selected',k===i)})}
+function idxOf(el){return Math.max(0,Math.min(el._n-1,Math.round(el.scrollTop/IH)))}
+function setIdx(el,i,smooth){el._skip=true;el.scrollTo({top:i*IH,behavior:smooth?'smooth':'auto'});mark(el,i);clearTimeout(el._sk);el._sk=setTimeout(function(){el._skip=false},smooth?420:80)}
+function cur(){return v[w]}
+function toWheels(smooth){
+  var m=cur(),h=Math.floor(m/60);
+  setIdx($('#wH'),is12()?h%12:h,smooth);setIdx($('#wM'),(m%60)/15,smooth);if(is12())setIdx($('#wA'),h>=12?1:0,smooth);
+}
+function fromWheels(){
+  var hi=idxOf($('#wH')),mi=idxOf($('#wM')),h=hi;
+  if(is12())h=hi+(idxOf($('#wA'))===1?12:0);
+  var val=h*60+mi*15;
+  if(w==='s'){v.s=val;v.e=Math.min(1425+15,v.s+dur);if(v.e>1440)v.e=1440}
+  else{v.e=Math.max(15,val);if(v.e>v.s)dur=v.e-v.s}
+  show(false);
+}
+function show(){
+  $('#bS').textContent=CAL.t(v.s);$('#bE').textContent=CAL.t(v.e);
+  var bad=v.e<=v.s,inf=$('#info'),bar=$('#bar');
+  inf.className='tm-info'+(bad?' bad':'');
+  inf.innerHTML=bad?TCN.icon('alert','sm')+'<span>'+esc(L({vi:'Giờ kết thúc phải sau giờ bắt đầu.',en:'End time must be after the start time.',ja:'終了時刻は開始時刻より後にしてください。'}))+'</span>':TCN.icon('clock','sm')+'<span>'+esc(CAL.range(v.s,v.e)+' · '+CAL.dur(v.e-v.s))+'</span>';
+  bar.classList.toggle('bad',bad);
+  var l=Math.min(v.s,v.e)/14.4,wd=Math.max(.8,Math.abs(v.e-v.s)/14.4);$('#barI').style.left=l+'%';$('#barI').style.width=wd+'%';
+  $('#ok').classList.toggle('disabled',bad);
+}
+function durs(){
+  var row=$('#durRow');row.style.display=w==='e'?'flex':'none';
+  if(w!=='e')return;
+  var h='';[[15,'+15'],[30,'+30'],[60,'+1h'],[120,'+2h']].forEach(function(o){h+='<button class="chip tap'+(v.e-v.s===o[0]?' sel':'')+'" data-m="'+o[0]+'" aria-label="'+esc(CAL.dur(o[0]))+'">'+o[1]+'</button>'});
+  TCN.render('#durRow',h);
+}
+$('#durRow').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;v.e=Math.min(1440,v.s+(+b.getAttribute('data-m')));dur=v.e-v.s;toWheels(true);show();durs()});
+/* cuộn bánh xe: bám bước 15 phút, rung nhẹ khi qua từng mốc */
+['wH','wM','wA'].forEach(function(id){
+  var el=$('#'+id),last=-1,drag=false,y0=0,s0=0;
+  el.addEventListener('scroll',function(){
+    if(el._skip)return;var i=idxOf(el);mark(el,i);
+    if(i!==last){last=i;if(navigator.vibrate)try{navigator.vibrate(4)}catch(_){}}
+    clearTimeout(el._t);el._t=setTimeout(function(){fromWheels();durs()},90);
+  });
+  el.addEventListener('click',function(e){var it=e.target.closest('.it');if(it&&!el._moved){setIdx(el,+it.getAttribute('data-i'),true);setTimeout(function(){fromWheels();durs()},300)}});
+  el.addEventListener('keydown',function(e){
+    var k=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!k)return;e.preventDefault();
+    var i=Math.max(0,Math.min(el._n-1,idxOf(el)+k));setIdx(el,i,true);clearTimeout(el._t);el._t=setTimeout(function(){fromWheels();durs()},300);
+  });
+  /* chuột: kéo để cuộn */
+  el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;drag=true;el._moved=false;y0=e.clientY;s0=el.scrollTop;el.style.scrollSnapType='none';try{el.setPointerCapture(e.pointerId)}catch(_){}});
+  el.addEventListener('pointermove',function(e){if(!drag)return;var dy=e.clientY-y0;if(Math.abs(dy)>3)el._moved=true;el.scrollTop=s0-dy});
+  function up(){if(!drag)return;drag=false;el.style.scrollSnapType='';var i=idxOf(el);setIdx(el,i,true);clearTimeout(el._t);el._t=setTimeout(function(){fromWheels();durs();el._moved=false},320)}
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+});
+document.addEventListener('tcn:change',function(e){
+  var b=e.target.closest&&e.target.closest('#which button');if(!b)return;
+  w=b.getAttribute('data-w');toWheels(true);durs();show();
+});
+$('#ok').addEventListener('click',function(){
+  if(v.e<=v.s)return;
+  d.s=v.s;d.e=v.e;CAL.saveDraft(d,{_inflow:true,_edit:null});TCN.back('SCR-CAL-EDIT');
+});
+function init(){
+  build();
+  $$tabs();toWheels(false);durs();show();
+}
+function $$tabs(){Array.prototype.forEach.call(document.querySelectorAll('#which button'),function(b){b.classList.toggle('on',b.getAttribute('data-w')===w)})}
+window.addEventListener('tcn:params',function(){init()});
+CAL.sheetScreen('sTime','SCR-CAL-EDIT');
+TCN.render('#bg',CAL.bgHTML(L({vi:'Sự kiện',en:'Event',ja:'予定'})));
+init();
+setTimeout(function(){toWheels(false)},300);
+})();
+</script>
+</body>
+</html>

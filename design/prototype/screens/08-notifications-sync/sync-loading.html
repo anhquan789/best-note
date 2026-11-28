@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mở app thấy ngay dữ liệu đã lưu</title>
+<meta name="scr-id" content="SCR-SYNC-LOADING">
+<meta name="scr-title" content="Mở app thấy ngay dữ liệu đã lưu">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1101,US-1106">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,loading,revoked">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.sl-ctl{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;padding:0 var(--s4) var(--s3)}
+.sl-ctl .segmented{flex:1 1 220px}
+.sl-clock{font-family:var(--font-mono);font-weight:800;font-size:var(--t-title);min-width:112px;text-align:right;font-variant-numeric:tabular-nums}
+.sl-stage{margin:0 var(--s4);border-radius:var(--r-xl);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line),var(--shadow-1);overflow:hidden;position:relative;min-height:352px}
+.sl-top{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4)}
+.sl-top b{font-size:var(--t-title);font-weight:760;flex:1}
+.sl-row{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4);min-height:64px;background:var(--surface);overflow:hidden;max-height:90px;transition:max-height .5s var(--ease),opacity .4s,padding .5s}
+.sl-row+.sl-row{box-shadow:inset 0 1px 0 var(--line)}
+.sl-row.gone{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+.sl-row.hl{animation:slHl 1.6s ease}
+@keyframes slHl{0%,40%{background:var(--accent-soft)}}
+.sl-row .bar{width:4px;align-self:stretch;border-radius:2px}
+.sl-new{position:absolute;left:50%;top:56px;transform:translate(-50%,-70px);z-index:4;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--primary);color:var(--primary-ink);font-weight:700;font-size:var(--t-sm);box-shadow:var(--shadow-2);display:flex;align-items:center;gap:6px;transition:transform .5s var(--ease-spring);white-space:nowrap}
+.sl-new.show{transform:translate(-50%,0)}
+.sl-skelrow{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);min-height:64px;background:var(--surface)}
+.sl-skelrow+.sl-skelrow{box-shadow:inset 0 1px 0 var(--line)}
+.sl-blank{background:var(--bg);min-height:230px}
+.sl-bars{margin:var(--s4) var(--s4) 0;display:flex;flex-direction:column;gap:var(--s3)}
+.sl-lab{display:flex;justify-content:space-between;font-size:var(--t-sm);font-weight:650;margin-bottom:4px}
+.sl-bar{position:relative;height:22px;border-radius:6px;overflow:hidden;display:flex;background:var(--surface-2)}
+.sl-bar span{display:block;height:100%}
+.sl-bar .b{background:var(--surface-3)}.sl-bar .s{background:var(--accent)}.sl-bar .c{background:var(--success)}.sl-bar .f{background:var(--info)}
+.sl-mask{position:absolute;top:0;right:0;bottom:0;width:100%;background:var(--bg);opacity:.86}
+.sl-scale{position:relative;height:18px;margin:6px var(--s4) 0;font-size:10px;color:var(--ink-3)}
+.sl-scale i{position:absolute;top:0;height:100%;border-left:2px dashed var(--danger)}
+.sl-scale b{position:absolute;top:2px;transform:translateX(-100%);padding-right:4px;color:var(--danger);white-space:nowrap}
+.sl-leg{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s2) var(--s4) 0;font-size:var(--t-xs);color:var(--ink-3)}
+.sl-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.sl-first{display:flex;flex-direction:column;align-items:center;gap:var(--s3);padding:var(--s4)}
+</style>
+</head>
+<body data-shell="notes">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="ws-pill" data-go="SCR-WS-SWITCHER" data-t="up" aria-label="Chuyển không gian làm việc" data-al-vi="Chuyển không gian làm việc" data-al-en="Switch workspace" data-al-ja="ワークスペースを切り替え"><span class="ws-badge" style="background:#0F766E">H</span><span class="ellipsis bold">Studio Hoa Mai</span><i data-icon="chevron_d" data-c="sm"></i></button>
+    <span class="grow"></span>
+    <button class="icon-btn" data-go="SCR-SYNC-STATUS" aria-label="Trung tâm đồng bộ" data-al-vi="Trung tâm đồng bộ" data-al-en="Sync center" data-al-ja="同期センター"><i data-icon="cloud_sync"></i></button>
+  </header>
+  <div class="content">
+   <div class="n8-page">
+    <div class="large-title"><span data-vi="Mở app nhanh" data-en="Fast launch" data-ja="すばやく起動">Mở app nhanh</span></div>
+    <p class="soft" style="padding:0 var(--s4) var(--s3);line-height:1.5"><span data-vi="Dữ liệu đã lưu hiện ra trước, mạng cập nhật sau — danh sách không nhảy lung tung." data-en="Saved data shows first, the network updates later — the list doesn’t jump around." data-ja="保存済みデータを先に表示し、更新はあとから。一覧が突然ずれることはありません。">Dữ liệu đã lưu hiện ra trước, mạng cập nhật sau — danh sách không nhảy lung tung.</span></p>
+    <div class="sl-ctl"><div class="segmented" id="slSeg"><button class="on" data-m="cold"><span data-vi="Nguội (tắt hẳn)" data-en="Cold (fully quit)" data-ja="コールド（完全終了）">Nguội (tắt hẳn)</span></button><button data-m="warm"><span data-vi="Ấm (từ nền)" data-en="Warm (from background)" data-ja="ウォーム（バックグラウンド）">Ấm (từ nền)</span></button></div><button class="btn primary" id="slGo"><i data-icon="play" data-c="sm"></i><span><span data-vi="Mở lại app" data-en="Reopen the app" data-ja="アプリを開き直す">Mở lại app</span></span></button><div class="sl-clock" id="slClock" role="timer" aria-live="off">0,00 s</div></div>
+    <div class="sl-stage" id="slStage" aria-live="polite">
+      <div class="sl-top"><b><span data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</span></b><span class="sync-pill auto" id="slPill"></span></div>
+      <button class="sl-new" id="slNew"><i data-icon="arrow_up" data-c="sm"></i><span><span data-vi="1 ghi chú mới" data-en="1 new note" data-ja="新しいノート1件">1 ghi chú mới</span></span></button>
+      <div id="slList" class="sl-blank"></div>
+    </div>
+    <div class="n8-h"><span data-vi="Đồng hồ khởi động" data-en="Launch timeline" data-ja="起動タイムライン">Đồng hồ khởi động</span></div>
+    <div class="sl-bars" id="slBars"></div>
+    <div class="sl-scale"><i style="left:calc(100%*2.5/3)"></i><b style="left:calc(100%*2.5/3)">≤ 2,5 s</b></div>
+    <div class="sl-leg"><span><i style="background:var(--surface-3)"></i><span data-vi="Khởi động" data-en="Start" data-ja="起動">Khởi động</span></span><span><i style="background:var(--accent)"></i><span data-vi="Khung xương" data-en="Skeleton" data-ja="スケルトン">Khung xương</span></span><span><i style="background:var(--success)"></i><span data-vi="Dữ liệu đã lưu" data-en="Saved data" data-ja="保存データ">Dữ liệu đã lưu</span></span><span><i style="background:var(--info)"></i><span data-vi="Cập nhật mạng" data-en="Network update" data-ja="ネットワーク更新">Cập nhật mạng</span></span></div>
+    <p class="n8-foot"><span data-vi="Mô phỏng minh họa; số đo thật sẽ lấy trên máy tham chiếu." data-en="Illustrative simulation; real numbers come from reference devices." data-ja="イメージ用のシミュレーションです。実測値は基準端末で計測します。">Mô phỏng minh họa; số đo thật sẽ lấy trên máy tham chiếu.</span></p>
+    <div style="height:var(--s6)"></div>
+   </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,mode='cold',runId=0,D=TCN.data;
+var TL={cold:{boot:620,skel:230,cache:850,fresh:1900},warm:{boot:120,skel:0,cache:140,fresh:1000}};
+var ST=TCN.params.state;
+function f(ms){return (ms/1000).toFixed(2).replace('.',',')+' s'}
+function pill(k){var el=document.getElementById('slPill');el.className='sync-pill '+(k==='sync'?'syncing':k==='off'?'offline':k==='ok'?'':'auto');
+ el.innerHTML='<i class="d"></i>'+(k==='sync'?t('Đang cập nhật…','Updating…','更新中…'):k==='off'?t('Ngoại tuyến · dữ liệu đã lưu','Offline · saved data','オフライン・保存データ'):k==='ok'?t('Đã đồng bộ','Synced','同期済み'):t('Đang mở…','Opening…','起動中…'))}
+function skel(){var h='';for(var i=0;i<4;i++)h+='<div class="sl-skelrow"><span class="skel" style="width:4px;height:44px"></span><div class="col grow" style="gap:8px"><div class="skel" style="width:'+(55+i*8)+'%;height:16px"></div><div class="skel" style="width:'+(85-i*7)+'%"></div></div></div>';return h}
+function rows(extra){var n=D.notes.slice(0,4).slice(),h='';var all=n.map(function(x){return {t:x.title,p:x.preview,tm:x.time,c:x.color,id:x.id}});
+ if(ST==='revoked')all.splice(2,0,{t:'Hợp đồng Kuma',p:'Điều khoản thanh toán, mốc bàn giao…',tm:'T2',c:'var(--c5)',id:'rv'});
+ all.forEach(function(x){h+='<div class="sl-row" data-id="'+x.id+'"><span class="bar" style="background:'+x.c+'"></span><div class="grow" style="min-width:0"><div class="bold ellipsis">'+x.t+'</div><div class="t-sm muted ellipsis">'+x.p+'</div></div><span class="t-xs muted">'+x.tm+'</span></div>'});return h}
+function bars(){var h='';['cold','warm'].forEach(function(k){var v=TL[k],S=3000;function w(a){return (a/S*100)+'%'}
+ var b=v.cache-v.skel>0?0:0;
+ h+='<div style="opacity:'+(k===mode?1:.55)+'"><div class="sl-lab"><span>'+(k==='cold'?t('Nguội','Cold','コールド'):t('Ấm','Warm','ウォーム'))+'</span><span id="slT'+k+'">'+f(v.cache)+' → '+f(v.fresh)+'</span></div><div class="sl-bar"><span class="b" style="width:'+w(v.cache-v.skel)+'"></span>'+(v.skel?'<span class="s" style="width:'+w(v.skel)+'"></span>':'')+'<span class="c" style="width:'+w(v.fresh-v.cache)+'"></span><span class="f" style="width:'+w(3000-v.fresh>400?400:3000-v.fresh)+'"></span><div class="sl-mask" id="slM'+k+'"></div></div></div>'});
+ document.getElementById('slBars').innerHTML=h;
+ ['cold','warm'].forEach(function(k){document.getElementById('slM'+k).style.width=(k===mode?'100%':'0')})}
+function run(){var id=++runId,v=TL[mode],L=document.getElementById('slList'),nb=document.getElementById('slNew'),clk=document.getElementById('slClock'),t0=performance.now();
+ nb.classList.remove('show');L.className='sl-blank';L.innerHTML='';pill('open');
+ var m=document.getElementById('slM'+mode);m.style.transition='none';m.style.width='100%';void m.offsetWidth;m.style.transition='width '+N8.ms(3000)+'ms linear';m.style.width='0%';
+ var tk=setInterval(function(){if(id!==runId){clearInterval(tk);return}var e=performance.now()-t0;clk.textContent=f(Math.min(e*(TCN.params.motion==='1'?1:1),3000))},50);
+ function at(ms,fn){setTimeout(function(){if(id===runId)fn()},N8.ms(ms))}
+ if(ST==='loading'){at(v.boot,function(){L.className='';L.innerHTML=skel();document.getElementById('slPill').className='sync-pill syncing';pill('sync');
+   L.innerHTML+='<div class="sl-first"><div class="progress" style="width:60%"><i id="slPr" style="width:10%"></i></div><p class="t-sm tc muted">'+t('Lần đầu mở: chưa có dữ liệu trên máy nên cần tải. Lần sau sẽ hiện ngay.','First launch: nothing on this device yet, so it has to download. Next time it appears instantly.','初回起動：端末にデータがないためダウンロードが必要です。次回からはすぐ表示されます。')+'</p><button class="btn tonal sm" id="slSim">'+t('Mô phỏng tải xong','Simulate download done','ダウンロード完了を模擬')+'</button></div>';
+   var p=10,iv=setInterval(function(){var e=document.getElementById('slPr');if(!e||id!==runId){clearInterval(iv);return}p=Math.min(92,p+6);e.style.width=p+'%'},500)});clearInterval(tk);return}
+ if(v.skel)at(v.boot,function(){L.className='';L.innerHTML=skel()});
+ at(v.cache,function(){L.className='';L.innerHTML=rows();TCN.icons(L);clk.textContent=f(v.cache);TCN.goal('loading-cached-shown');pill(N8.off()?'off':'sync')});
+ if(!N8.off())at(v.fresh,function(){nb.classList.add('show');pill('ok');clk.textContent=f(v.fresh);
+  if(ST==='revoked'){var r=L.querySelector('[data-id="rv"]');if(r){r.classList.add('gone');TCN.toast({vi:'Bạn không còn quyền xem “Hợp đồng Kuma”',en:'You no longer have access to “Kuma contract”',ja:'「Kuma契約」を表示する権限がなくなりました'})}}
+  clearInterval(tk)});
+ else{at(v.cache+50,function(){clearInterval(tk)})}}
+document.addEventListener('click',function(e){
+ var s=e.target.closest('#slSeg button');if(s){mode=s.getAttribute('data-m');bars();run();return}
+ if(e.target.closest('#slGo')){run();return}
+ if(e.target.closest('#slNew')){var L=document.getElementById('slList'),r=document.createElement('div');r.className='sl-row hl';r.innerHTML='<span class="bar" style="background:var(--c2)"></span><div class="grow" style="min-width:0"><div class="bold ellipsis">Báo giá Kuma — bản 2</div><div class="t-sm muted ellipsis">Linh vừa cập nhật đơn giá…</div></div><span class="t-xs muted">'+t('vừa xong','now','たった今')+'</span>';L.insertBefore(r,L.firstChild);document.getElementById('slNew').classList.remove('show');return}
+ if(e.target.closest('#slSim')){ST='default';run()}
+});
+window.addEventListener('tcn:params',function(){bars();run()});
+bars();run();
+})();
+</script>
+</body>
+</html>

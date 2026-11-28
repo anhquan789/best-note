@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thao tác ghi chú</title>
+<meta name="scr-id" content="SCR-NOTE-ACTIONS">
+<meta name="scr-title" content="Thao tác ghi chú">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0309,US-0307,US-0308,US-0311">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.ac-wrap{max-width:640px;margin:0 auto;width:100%}
+.ac-row{display:flex;align-items:center;min-height:76px;background:var(--surface);transition:max-height .35s var(--ease),opacity .3s,background .6s;max-height:140px;overflow:hidden;position:relative}
+.ac-row+.ac-row{box-shadow:inset 0 1px 0 var(--line)}
+.ac-row.gone{max-height:0;opacity:0}
+.ac-row.flash{background:var(--primary-soft)}
+.ac-main{flex:1;min-width:0;display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s3) 0 var(--s3) var(--s4);text-align:left;min-height:76px}
+.ac-main .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.ac-tip{margin:var(--s3) var(--s4);display:flex;gap:var(--s2);color:var(--ink-3);font-size:var(--t-xs);align-items:center}
+.ac-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,64px),1fr));gap:var(--s2);margin-bottom:var(--s3)}
+.ac-q{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;padding:var(--s2);border-radius:var(--r-lg);background:var(--surface-2);font-size:var(--t-xs);font-weight:650;text-align:center;transition:transform var(--dur-2) var(--ease-spring),background var(--dur-2)}
+.ac-q:active{transform:scale(.93)}
+.ac-q.on{background:var(--primary-soft);color:var(--primary)}
+.ac-q.on svg{animation:acPin .5s var(--ease-spring)}
+@keyframes acPin{0%{transform:rotate(-40deg) scale(.6)}60%{transform:rotate(15deg) scale(1.25)}100%{transform:none}}
+.ac-h{display:flex;align-items:center;gap:var(--s3)}
+.ac-h .ev-bar{align-self:stretch;min-height:36px}
+.ac-li{display:flex;align-items:center;gap:var(--s3);min-height:56px;width:100%;text-align:left;padding:var(--s2) 0}
+.ac-li+.ac-li{box-shadow:inset 0 1px 0 var(--line)}
+.ac-li .lead{width:36px;height:36px;border-radius:11px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink-2)}
+.ac-li .sub{font-size:var(--t-xs);color:var(--ink-3)}
+.ac-li.danger{color:var(--danger)}.ac-li.danger .lead{background:var(--danger-soft);color:var(--danger)}
+.ac-back{display:flex;align-items:center;gap:var(--s2);min-height:44px;color:var(--primary);font-weight:650;margin-bottom:var(--s2)}
+.ac-fo{display:flex;align-items:center;gap:var(--s3);min-height:52px;width:100%;text-align:left}
+.ac-fo+.ac-fo{box-shadow:inset 0 1px 0 var(--line)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</h1>
+    <span class="badge info" data-vi="Giữ một ghi chú để mở thao tác" data-en="Press and hold a note for actions" data-ja="ノートを長押しで操作">Giữ một ghi chú để mở thao tác</span>
+  </header>
+  <div class="content" id="scroller"><div class="ac-wrap">
+    <div id="pinS"></div>
+    <div id="othS"></div>
+    <div class="ac-tip"><i data-icon="info" data-c="sm"></i><span data-vi="Chạm ⋯ hoặc giữ một dòng để mở bảng thao tác. Ghim chỉ có tác dụng với riêng bạn." data-en="Tap ⋯ or press and hold a row to open actions. Pins only affect your own list." data-ja="⋯ をタップするか行を長押しして操作を開きます。ピン留めは自分の一覧だけに反映されます。">Chạm ⋯ hoặc giữ một dòng để mở bảng thao tác. Ghim chỉ có tác dụng với riêng bạn.</span></div>
+    <div style="height:32px"></div>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="sA">
+  <div class="grab"></div>
+  <div class="sheet-h" id="actH"></div>
+  <div class="sheet-body" id="actBody"></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,D=TCN.data;
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var ids=['n1','n2','n5','n3'];
+var N=ids.map(function(id){var n=D.notes.filter(function(x){return x.id===id})[0];return {id:n.id,title:n.title,preview:n.preview,folder:n.folder,tags:n.tags.slice(),pinned:n.pinned,time:n.time,color:n.color,by:n.by,gone:false}});
+var cur=N[0],view='main',lp=null,lpFired=false;
+function get(id){return N.filter(function(n){return n.id===id})[0]}
+function rowH(n){
+  return '<div class="ac-row" data-id="'+n.id+'"><button class="ac-main" data-open-note="'+n.id+'"><span class="ev-bar" style="background:'+n.color+';min-height:44px;align-self:stretch"></span><span class="grow" style="min-width:0"><span class="row" style="gap:6px"><span class="t-h bold ellipsis grow">'+esc(n.title)+'</span>'+(n.pinned?'<span style="color:var(--accent)"><i data-icon="pin" data-c="sm"></i></span>':'')+'</span><span class="t2 clamp2" style="display:block">'+esc(n.preview)+'</span><span class="t-xs muted" style="display:block;margin-top:2px">'+(n.folder?esc(n.folder)+' · ':'')+n.tags.map(function(g){return '#'+esc(g)}).join(' ')+'</span></span></button><button class="icon-btn" data-more="'+n.id+'" aria-label="'+S('Thao tác','Actions','操作')+'" style="margin-right:var(--s1)"><i data-icon="more_v"></i></button></div>';
+}
+function render(flip){
+  var tops={};if(flip)document.querySelectorAll('.ac-row').forEach(function(r){tops[r.getAttribute('data-id')]=r.getBoundingClientRect().top});
+  var vis=N.filter(function(n){return !n.gone}),pins=vis.filter(function(n){return n.pinned}),rest=vis.filter(function(n){return !n.pinned});
+  TCN.render('#pinS',pins.length?'<div class="section-h">'+S('Đã ghim (chỉ bạn thấy)','Pinned (only you see this)','ピン留め（自分のみ）')+'</div><div class="list">'+pins.map(rowH).join('')+'</div>':'');
+  TCN.render('#othS',rest.length?'<div class="section-h">'+S('Ghi chú','Notes','ノート')+'</div><div class="list">'+rest.map(rowH).join('')+'</div>':'<div class="empty"><h3>'+S('Danh sách trống','List is empty','一覧は空です')+'</h3></div>');
+  if(flip){document.querySelectorAll('.ac-row').forEach(function(r){var id=r.getAttribute('data-id'),d=tops[id]!=null?tops[id]-r.getBoundingClientRect().top:0;if(d){r.style.transition='none';r.style.transform='translateY('+d+'px)';void r.offsetWidth;r.style.transition='transform .4s var(--ease)';r.style.transform=''}if(id===flip)r.classList.add('flash');});setTimeout(function(){document.querySelectorAll('.ac-row.flash').forEach(function(r){r.classList.remove('flash')})},900)}
+}
+function head(){
+  TCN.render('#actH','<div class="ac-h"><span class="ev-bar" style="background:'+cur.color+'"></span><div class="grow" style="min-width:0"><div class="ellipsis">'+esc(cur.title)+'</div><div class="t-xs muted" style="font-weight:500">'+S('Sửa '+cur.time+' · bởi ','Edited '+cur.time+' · by ','更新 '+cur.time+' · ')+esc(TCN.user(cur.by).name)+'</div></div></div>');
+}
+function body(){
+  var n=cur,h='';
+  if(view==='main'){
+    h='<div class="ac-quick">'+
+     '<button class="ac-q'+(n.pinned?' on':'')+'" data-act="pin"><i data-icon="pin"></i><span>'+(n.pinned?S('Bỏ ghim','Unpin','ピン留めを解除'):S('Ghim','Pin','ピン留め'))+'</span></button>'+
+     '<button class="ac-q" data-go="SCR-SHARE-NOTE" data-t="up"><i data-icon="share"></i><span>'+S('Chia sẻ','Share','共有')+'</span></button>'+
+     '<button class="ac-q" data-toast-vi="Đã sao chép liên kết" data-toast-en="Link copied" data-toast-ja="リンクをコピーしました"><i data-icon="link"></i><span>'+S('Sao chép liên kết','Copy link','リンクをコピー')+'</span></button>'+
+     '</div><div class="t-xs muted" style="margin:-4px 0 var(--s3);display:flex;gap:6px;align-items:center"><i data-icon="eye_off" data-c="sm"></i>'+S('Ghim là của riêng bạn — đồng đội không thấy và không biết.','Pins are personal — teammates don’t see or know about them.','ピン留めは自分専用です。チームメンバーには見えず、通知もされません。')+'</div>'+
+     '<button class="ac-li" data-act="folder" data-role-min="editor" data-role-mode="lock"><span class="lead"><i data-icon="folder"></i></span><span class="grow"><span class="bold" style="display:block">'+S('Di chuyển vào thư mục','Move to folder','フォルダーへ移動')+'</span><span class="sub">'+(n.folder?esc(n.folder):S('Không thư mục','No folder','フォルダーなし'))+'</span></span><i data-icon="chevron_r" data-c="sm" style="color:var(--ink-3)"></i></button>'+
+     '<button class="ac-li" data-act="tag" data-role-min="editor" data-role-mode="lock"><span class="lead"><i data-icon="tag"></i></span><span class="grow"><span class="bold" style="display:block">'+S('Gắn thẻ','Add tags','タグを付ける')+'</span><span class="sub">'+(n.tags.length?n.tags.map(function(g){return '#'+esc(g)}).join(' '):S('Chưa có thẻ','No tags','タグなし'))+'</span></span><i data-icon="chevron_r" data-c="sm" style="color:var(--ink-3)"></i></button>'+
+     '<button class="ac-li" data-go="SCR-NOTE-TEMPLATES" data-role-min="editor" data-role-mode="lock"><span class="lead"><i data-icon="template"></i></span><span class="grow"><span class="bold" style="display:block">'+S('Lưu thành mẫu','Save as template','テンプレートとして保存')+'</span></span><i data-icon="chevron_r" data-c="sm" style="color:var(--ink-3)"></i></button>'+
+     '<button class="ac-li danger" data-act="del" data-role-min="editor"><span class="lead"><i data-icon="trash"></i></span><span class="grow"><span class="bold" style="display:block">'+S('Xóa','Delete','削除')+'</span><span class="sub">'+S('Vào thùng rác, hoàn tác được','Goes to trash; you can undo','ゴミ箱へ移動。元に戻せます')+'</span></span></button>'+
+     '<p class="t-xs muted mt4" data-role-max="commenter">'+S('Bạn chỉ có quyền xem nên Di chuyển, Gắn thẻ và Xóa bị khóa hoặc ẩn. Ghim và Chia sẻ vẫn dùng được.','You have view access, so Move, Tag and Delete are locked or hidden. Pin and Share still work.','閲覧のみの権限のため、移動・タグ・削除はロックまたは非表示です。ピン留めと共有は使えます。')+'</p>';
+  }else if(view==='folder'){
+    h='<button class="ac-back" data-act="back"><i data-icon="chevron_l" data-c="sm"></i>'+S('Quay lại','Back','戻る')+'</button><div class="t-h bold mb2">'+S('Di chuyển vào thư mục','Move to folder','フォルダーへ移動')+'</div>'+
+     [{name:'',c:'var(--ink-3)'}].concat(D.folders).map(function(f){var on=(n.folder||'')===f.name;return '<button class="ac-fo" data-mv="'+esc(f.name)+'"><span class="lead" style="width:36px;height:36px;border-radius:11px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:'+f.c+'"><i data-icon="'+(f.name?'folder':'notes')+'" data-c="sm"></i></span><span class="grow bold">'+(f.name?esc(f.name):S('Không thư mục','No folder','フォルダーなし'))+'</span><span class="radio'+(on?' on':'')+'"></span></button>'}).join('');
+  }else{
+    h='<button class="ac-back" data-act="back"><i data-icon="chevron_l" data-c="sm"></i>'+S('Xong','Done','完了')+'</button><div class="t-h bold mb2">'+S('Gắn thẻ','Add tags','タグを付ける')+'</div><div class="row wrap" style="gap:var(--s2)">'+D.tags.map(function(g){var on=n.tags.indexOf(g)>=0;return '<button class="chip tap tag'+(on?' sel':'')+'" data-tg="'+esc(g)+'">'+(on?'<i data-icon="check" data-c="sm"></i>':'')+esc(g)+'</button>'}).join('')+'</div><p class="t-xs muted mt4">'+S('Chạm để gắn hoặc bỏ thẻ. Thay đổi lưu ngay.','Tap to add or remove. Changes save instantly.','タップで追加・削除。変更はすぐに保存されます。')+'</p>';
+  }
+  TCN.render('#actBody',h);
+}
+function openFor(id){cur=get(id);view='main';head();body();TCN.open('sA')}
+function undoable(m,fn){TCN.toast(m,{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:fn})}
+document.addEventListener('click',function(e){
+  var t=e.target,x;
+  if(lpFired){lpFired=false;if(t.closest('[data-open-note]')){e.preventDefault();e.stopPropagation();return}}
+  if(x=t.closest('[data-more]')){openFor(x.getAttribute('data-more'));return}
+  if(x=t.closest('[data-open-note]')){TCN.go('SCR-EDIT-NOTE','push');return}
+  if(!t.closest('#sA'))return;
+  if(x=t.closest('[data-act]')){
+    var a=x.getAttribute('data-act');
+    if(a==='pin'){var was=cur.pinned;cur.pinned=!was;body();render(cur.id);TCN.goal('note-pin');
+      undoable(was?{vi:'Đã bỏ ghim',en:'Unpinned',ja:'ピン留めを解除しました'}:{vi:'Đã ghim — chỉ bạn thấy',en:'Pinned — only you see it',ja:'ピン留めしました（自分のみ）'},function(){cur.pinned=was;render(cur.id)})}
+    if(a==='folder'){view='folder';body()}if(a==='tag'){view='tag';body()}if(a==='back'){view='main';head();body();render()}
+    if(a==='del'){var n=cur;TCN.close();var r=document.querySelector('.ac-row[data-id="'+n.id+'"]');if(r)r.classList.add('gone');setTimeout(function(){n.gone=true;render()},P.motion==='1'?0:360);TCN.goal('note-trash');
+      undoable({vi:'Đã chuyển “'+n.title+'” vào thùng rác',en:'“'+n.title+'” moved to trash',ja:'「'+n.title+'」をゴミ箱へ移動しました'},function(){n.gone=false;render(n.id)})}
+    return}
+  if(x=t.closest('[data-mv]')){var f=x.getAttribute('data-mv'),old=cur.folder,c=cur;c.folder=f;view='main';head();body();render(c.id);
+    undoable(f?{vi:'Đã chuyển vào “'+f+'”',en:'Moved to “'+f+'”',ja:'「'+f+'」へ移動しました'}:{vi:'Đã chuyển ra ngoài thư mục',en:'Moved out of folder',ja:'フォルダーから出しました'},function(){c.folder=old;render(c.id)});return}
+  if(x=t.closest('[data-tg]')){var g=x.getAttribute('data-tg'),i=cur.tags.indexOf(g);if(i>=0)cur.tags.splice(i,1);else cur.tags.push(g);body();render(cur.id);return}
+});
+/* giữ một dòng = mở thao tác */
+document.addEventListener('pointerdown',function(e){var r=e.target.closest('[data-open-note]');if(!r)return;var sx=e.clientX,sy=e.clientY;lpFired=false;
+  lp=setTimeout(function(){lpFired=true;setTimeout(function(){lpFired=false},700);if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}openFor(r.getAttribute('data-open-note'))},520);
+  r._m=function(ev){if(Math.abs(ev.clientX-sx)>8||Math.abs(ev.clientY-sy)>8)clearTimeout(lp)};document.addEventListener('pointermove',r._m)});
+['pointerup','pointercancel'].forEach(function(ev){document.addEventListener(ev,function(){clearTimeout(lp)})});
+window.addEventListener('tcn:params',function(){render();head();body()});
+render();head();body();
+setTimeout(function(){TCN.open('sA')},350);
+})();
+</script>
+</body>
+</html>

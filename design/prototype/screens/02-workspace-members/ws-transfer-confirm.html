@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xác nhận chuyển quyền</title>
+<meta name="scr-id" content="SCR-WS-TRANSFER-CONFIRM">
+<meta name="scr-title" content="Xác nhận chuyển quyền chủ sở hữu (giữ để xác nhận)">
+<meta name="scr-area" content="02-workspace-members">
+<meta name="scr-us" content="US-0214,US-0109">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,done,noperm">
+<meta name="scr-roles" content="owner">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* WS: lớp dùng chung của khu 02 */
+.ws-page{width:100%;max-width:600px;margin:0 auto}
+.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
+.ws-tile svg.ic{width:52%;height:52%}
+.ws-pop{animation:wsPop var(--dur-3) var(--ease-spring)}
+@keyframes wsPop{0%{transform:scale(.72)}100%{transform:none}}
+.ws-shake{animation:wsShake var(--dur-3) linear}
+@keyframes wsShake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.ws-hero{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+.ws-sec{margin:var(--s5) 0 var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.ws-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm)}
+.ws-note>svg{margin-top:1px}
+.ws-note.warn{background:var(--warn-soft);color:var(--warn)}.ws-note.danger{background:var(--danger-soft);color:var(--danger)}.ws-note.info{background:var(--info-soft);color:var(--info)}.ws-note.ok{background:var(--success-soft);color:var(--success)}
+.ws-foot{flex:none;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.ws-foot .in{max-width:600px;margin:0 auto;display:flex;gap:var(--s3);flex-wrap:wrap}
+.ws-foot .btn{flex:1 1 140px}
+.ws-conf{position:fixed;left:50%;top:34%;pointer-events:none;z-index:120}
+.ws-conf i{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:wsConf calc(var(--dur-3)*3) var(--ease) forwards}
+@keyframes wsConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rt))}}
+.ws-rchip{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:700;background:var(--surface-2);color:var(--ink-2);flex:none;transition:transform var(--dur-1)}
+.ws-rchip:active{transform:scale(.96)}
+.ws-rchip.owner{background:var(--accent-soft);color:var(--warn)}.ws-rchip.admin{background:var(--info-soft);color:var(--info)}.ws-rchip.editor{background:var(--primary-soft);color:var(--primary)}
+.ws-rchip.static{pointer-events:none}
+.ws-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:wsSpin .8s linear infinite;flex:none}
+@keyframes wsSpin{to{transform:rotate(360deg)}}
+.ws-optrow{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);min-height:var(--touch);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);width:100%;text-align:left;transition:box-shadow var(--dur-1),background var(--dur-1)}
+.ws-optrow.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.ws-optrow.lock{opacity:.55}
+.ws-optrow .radio{margin-top:2px}
+body[data-offline="1"] .ws-net{opacity:.5}
+.ws-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ws-avs{display:flex;align-items:center;gap:var(--s3)}
+@media (min-width:840px){.ws-page{max-width:640px}}
+</style>
+<style>
+.tc-path{display:flex;align-items:flex-start;justify-content:center;gap:var(--s2);padding:var(--s6) var(--s2) var(--s5);border-radius:var(--r-xl);background:linear-gradient(135deg,var(--accent-soft),var(--primary-soft));position:relative}
+.tc-who{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0;text-align:center;position:relative}
+.tc-who .nm{font-size:var(--t-sm);font-weight:700;word-break:break-word}
+.tc-cr{position:absolute;top:-22px;left:50%;margin-left:-14px;color:var(--warn);transition:transform calc(var(--dur-3)*2) var(--ease-spring),opacity var(--dur-3)}
+.tc-cr.hidden{opacity:0;transform:translateY(-14px) scale(.4)}
+.tc-mid{align-self:center;color:var(--ink-3);display:flex}
+.tc-badge{transition:transform var(--dur-3) var(--ease-spring)}
+.tc-badge.flip{animation:wsPop var(--dur-3) var(--ease-spring)}
+.tc-hold{position:relative;display:flex;align-items:center;gap:var(--s4);width:100%;min-height:72px;padding:0 var(--s5) 0 var(--s3);border-radius:36px;background:var(--surface-2);overflow:hidden;touch-action:none;user-select:none;cursor:pointer;color:var(--ink);font-weight:750;text-align:left}
+.tc-hold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--warn-soft)}
+.tc-hold .rg{position:relative;width:56px;height:56px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--warn)}
+.tc-hold .rg svg.r{position:absolute;inset:0;width:56px;height:56px;transform:rotate(-90deg)}
+.tc-hold .rg circle{fill:none;stroke-width:5;stroke-linecap:round}
+.tc-hold .rg .bg{stroke:var(--surface-3)}.tc-hold .rg .fg{stroke:var(--warn);stroke-dasharray:150.8;stroke-dashoffset:150.8}
+.tc-hold .tx{position:relative;flex:1}
+.tc-hold.press{transform:scale(.985)}
+.tc-hold.ok{background:var(--success);color:#fff}.tc-hold.ok .fill{display:none}.tc-hold.ok .rg{color:#fff}
+.tc-hold.ok .rg .fg{stroke:#fff}
+.tc-ch{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) 0}
+.tc-ch+.tc-ch{border-top:1px solid var(--line)}
+.tc-ch .ic-w{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-2);color:var(--ink-2)}
+#tcDone{display:none}body.tc-end #tcDone{display:block}body.tc-end #tcAsk{display:none}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-WS-TRANSFER" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Xác nhận chuyển quyền" data-en="Confirm transfer" data-ja="譲渡の確認">Xác nhận chuyển quyền</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Cần có mạng — chưa chuyển quyền, mọi thứ giữ nguyên" data-en="Needs a connection — nothing is transferred, everything stays as is" data-ja="ネットワークが必要です — 譲渡は行われず、現状のままです">Cần có mạng — chưa chuyển quyền, mọi thứ giữ nguyên</span></div>
+  <div class="content pad"><div class="ws-page" id="tcPage">
+    <div class="stepper" aria-hidden="true"><i></i><i class="on"></i></div>
+    <p class="tc t-xs muted mt2" id="tcStep"></p>
+    <div class="tc-path mt4" id="tcPath"></div>
+
+    <div id="tcAsk">
+      <div class="ws-sec" data-vi="Điều gì sẽ thay đổi" data-en="What will change" data-ja="何が変わるか">Điều gì sẽ thay đổi</div>
+      <div class="card" style="padding:var(--s2) var(--s4)" id="tcCh"></div>
+      <div class="ws-note warn mt4"><i data-icon="alert" data-c="sm"></i><span data-vi="Sau khi chuyển, bạn không tự lấy lại được. Chỉ Chủ sở hữu mới có thể chuyển quyền lại." data-en="Once transferred, you can’t take it back yourself. Only the new Owner can transfer it again." data-ja="譲渡後、自分で取り戻すことはできません。再譲渡できるのは新しいオーナーだけです。">Sau khi chuyển, bạn không tự lấy lại được. Chỉ Chủ sở hữu mới có thể chuyển quyền lại.</span></div>
+      <div class="mt6">
+        <div class="tc-hold" id="tcHold" role="button" tabindex="0" aria-label="Giữ để xác nhận chuyển quyền" data-al-vi="Giữ để xác nhận chuyển quyền" data-al-en="Hold to confirm the transfer" data-al-ja="長押しで譲渡を確認">
+          <span class="fill" id="tcFill"></span>
+          <span class="rg"><svg class="r" viewBox="0 0 56 56"><circle class="bg" cx="28" cy="28" r="24"/><circle class="fg" id="tcFg" cx="28" cy="28" r="24"/></svg><i data-icon="crown" id="tcIc"></i></span>
+          <span class="tx" id="tcTx"></span>
+        </div>
+        <p class="tc t-xs muted mt2" data-vi="Giữ khoảng 1,5 giây (hoặc giữ phím Enter). Thả sớm sẽ hủy." data-en="Hold for about 1.5 seconds (or hold Enter). Letting go early cancels." data-ja="約1.5秒間押し続けます（Enterキー長押しも可）。途中で離すとキャンセル。">Giữ khoảng 1,5 giây (hoặc giữ phím Enter). Thả sớm sẽ hủy.</p>
+        <button class="btn text block mt2" data-back="SCR-WS-TRANSFER" data-vi="Chọn người khác" data-en="Choose someone else" data-ja="別の人を選ぶ">Chọn người khác</button>
+      </div>
+    </div>
+
+    <div id="tcDone">
+      <div class="empty" style="padding-top:var(--s5)"><h3 id="tcDoneT"></h3><p id="tcDoneP"></p></div>
+      <div class="col">
+        <button class="btn primary block" data-go="SCR-WS-SETTINGS" data-t="fade"><i data-icon="settings" data-c="sm"></i><span data-vi="Về cài đặt" data-en="Back to settings" data-ja="設定に戻る">Về cài đặt</span></button>
+        <button class="btn outline block" data-go="SCR-WS-LEAVE"><i data-icon="logout" data-c="sm"></i><span data-vi="Rời khỏi ngay" data-en="Leave now" data-ja="今すぐ退出">Rời khỏi ngay</span></button>
+        <button class="btn text block" data-go="SCR-AUTH-DELETE-OWNER" data-vi="Quay lại việc xóa tài khoản" data-en="Return to account deletion" data-ja="アカウント削除に戻る">Quay lại việc xóa tài khoản</button>
+      </div>
+    </div>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>/* WS: thư viện dùng chung của khu 02 */
+(function(){
+var P=TCN.params,D=TCN.data;
+function t(o){return TCN.t(o)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var R=['owner','admin','editor','commenter','viewer'];
+var RN={owner:{vi:'Chủ sở hữu',en:'Owner',ja:'オーナー'},admin:{vi:'Quản trị viên',en:'Admin',ja:'管理者'},editor:{vi:'Người chỉnh sửa',en:'Editor',ja:'編集者'},commenter:{vi:'Người bình luận',en:'Commenter',ja:'コメント可'},viewer:{vi:'Người xem',en:'Viewer',ja:'閲覧者'}};
+var RD={
+ owner:{vi:'Quản lý mọi thứ: thành viên, gói, xóa không gian làm việc, chuyển quyền.',en:'Manages everything: members, plan, deleting the workspace, transferring ownership.',ja:'メンバー、プラン、削除、オーナー譲渡まですべて管理できます。'},
+ admin:{vi:'Quản lý thành viên và cài đặt chung; không xóa được không gian làm việc.',en:'Manages members and general settings; can’t delete the workspace.',ja:'メンバーと共通設定を管理。ワークスペースの削除はできません。'},
+ editor:{vi:'Tạo, sửa, xóa ghi chú, sự kiện và công việc.',en:'Creates, edits and deletes notes, events and tasks.',ja:'ノート・予定・タスクの作成、編集、削除ができます。'},
+ commenter:{vi:'Đọc mọi thứ và bình luận; không sửa nội dung.',en:'Reads everything and comments; can’t edit content.',ja:'すべて閲覧しコメントできます。内容の編集はできません。'},
+ viewer:{vi:'Chỉ đọc.',en:'Read-only.',ja:'閲覧のみ。'}};
+var WSL=[
+ {id:'w1',name:'Studio Hoa Mai',short:'H',color:'var(--c1)',members:6,role:'owner',unread:3,cached:true,notes:24,events:58},
+ {id:'w2',name:'Kuma 開発チーム',short:'K',color:'var(--c3)',members:4,role:'editor',unread:12,cached:true,notes:41,events:19},
+ {id:'w3',name:'Gia đình',short:'G',color:'var(--c5)',members:3,role:'admin',unread:0,cached:false,notes:9,events:23}];
+var PENDING=[{id:'p1',email:'hung.vo@example.com',role:'editor',when:{vi:'Gửi 2 giờ trước',en:'Sent 2 hours ago',ja:'2時間前に送信'}},{id:'p2',email:'yamada@example.com',role:'viewer',when:{vi:'Gửi hôm qua',en:'Sent yesterday',ja:'昨日送信'}}];
+function store(k,v){try{if(v===undefined){var s=localStorage.getItem('tcnp-ws-'+k);if(!s)return null;var o=JSON.parse(s);if(Date.now()-o.ts>20*60000){localStorage.removeItem('tcnp-ws-'+k);return null}return o.v}localStorage.setItem('tcnp-ws-'+k,JSON.stringify({v:v,ts:Date.now()}))}catch(e){return null}}
+function roleMap(){var m=store('roles')||{},o={};D.users.forEach(function(u){o[u.id]=m[u.id]||u.role});return o}
+function meId(){var m=roleMap(),pref={owner:'u1',admin:'u2',editor:'u3',commenter:'u4',viewer:'u5'}[P.role]||'u1';if(m[pref]===P.role)return pref;var f=D.users.filter(function(u){return m[u.id]===P.role})[0];return f?f.id:pref}
+function setRole(id,r){var m=store('roles')||{};m[id]=r;store('roles',m)}
+function members(){var m=roleMap();return D.users.map(function(u){return Object.assign({},u,{role:m[u.id]})})}
+function cur(){var id=store('cur');return WSL.filter(function(w){return w.id===id})[0]||WSL[0]}
+function tile(w,sz){var inner=w.icon?TCN.icon(w.icon):esc(w.short);return '<span class="ws-tile" style="--sz:'+(sz||48)+'px;background:'+w.color+'">'+inner+'</span>'}
+function rname(r){return t(RN[r])}
+function rbadge(r){return '<span class="role-badge '+r+'">'+(r==='owner'?TCN.icon('crown','sm')+' ':'')+rname(r)+'</span>'}
+function offline(){return P.offline==='1'}
+function needNet(){TCN.toast({vi:'Cần có mạng để thực hiện thao tác này',en:'You need to be online for this',ja:'この操作にはネットワーク接続が必要です'})}
+function noPerm(){TCN.toast({vi:'Bạn không có quyền thực hiện thao tác này',en:'You don’t have permission to do this',ja:'この操作の権限がありません'})}
+function cd(ms){if(ms<=0)return t({vi:'Đã hết hạn',en:'Expired',ja:'期限切れ'});var s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);s%=60;function p(n){return (n<10?'0':'')+n}var b=p(h)+':'+p(m)+':'+p(s);return d>0?d+t({vi:' ngày ',en:'d ',ja:'日 '})+b:b}
+function confetti(){var host=document.createElement('div');host.className='ws-conf';var cs=['--c1','--c2','--c3','--c4','--c5','--c6','--c7'],h='';for(var i=0;i<26;i++){var a=Math.random()*Math.PI*2,d=90+Math.random()*130;h+='<i style="--c:var('+cs[i%cs.length]+');--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d-40+Math.random()*120)+'px;--rt:'+Math.round(Math.random()*540-270)+'deg;animation-delay:'+Math.round(Math.random()*120)+'ms"></i>'}host.innerHTML=h;document.body.appendChild(host);setTimeout(function(){host.remove()},1800)}
+function empty(icon,title,text,tone){var st=tone==='danger'?' style="background:var(--danger-soft);color:var(--danger)"':tone==='warn'?' style="background:var(--warn-soft);color:var(--warn)"':'';return '<div class="empty"><div class="art"'+st+'>'+TCN.icon(icon,'lg')+'</div><h3>'+t(title)+'</h3><p>'+t(text)+'</p></div>'}
+function note(icon,text,tone){return '<div class="ws-note '+(tone||'')+'">'+TCN.icon(icon,'sm')+'<span>'+t(text)+'</span></div>'}
+window.WS={R:R,RN:RN,RD:RD,WSL:WSL,PENDING:PENDING,store:store,roleMap:roleMap,meId:meId,setRole:setRole,members:members,cur:cur,tile:tile,rname:rname,rbadge:rbadge,offline:offline,needNet:needNet,noPerm:noPerm,cd:cd,confetti:confetti,empty:empty,note:note,esc:esc,t:t};
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},P=TCN.params,ws=WS.cur(),done=false,HOLD=1500,raf=null,t0=0,prog=0,holding=false;
+var C=150.8;
+function target(){var id=WS.store('xfer')||'u2',u=WS.members().filter(function(x){return x.id===id})[0];return u||WS.members()[1]}
+function me(){var id=WS.store('xferMe');var m=WS.members();return (id&&m.filter(function(x){return x.id===id})[0])||m.filter(function(x){return x.id===WS.meId()})[0]||m[0]}
+var fixedMe=null,fixedTo=null;
+function path(flip){
+  var a=fixedMe,b=fixedTo;
+  $('tcPath').innerHTML='<div class="tc-who"><span class="tc-cr'+(flip?' hidden':'')+'">'+TCN.icon('crown','lg')+'</span>'+TCN.avatar(a,'lg')+'<span class="nm">'+WS.esc(a.name)+'</span><span class="tc-badge'+(flip?' flip':'')+'">'+WS.rbadge(flip?'admin':'owner')+'</span></div><span class="tc-mid">'+TCN.icon('arrow_r')+'</span><div class="tc-who"><span class="tc-cr'+(flip?'':' hidden')+'">'+TCN.icon('crown','lg')+'</span>'+TCN.avatar(b,'lg')+'<span class="nm">'+WS.esc(b.name)+'</span><span class="tc-badge'+(flip?' flip':'')+'">'+WS.rbadge(flip?'owner':b.role)+'</span></div>';
+}
+function chg(){
+  var b=fixedTo,rows=[['arrow_down',null]];
+  var items=[
+   ['crown',{vi:b.name+' trở thành Chủ sở hữu của '+ws.name,en:b.name+' becomes the Owner of '+ws.name,ja:b.name+'さんが'+ws.name+'のオーナーになります'},(b.role==='commenter'||b.role==='viewer')?{vi:'Hiện là '+WS.rname(b.role)+' — được nâng lên đủ quyền Chủ sở hữu.',en:'Currently '+WS.rname(b.role)+' — promoted to full Owner rights.',ja:'現在は'+WS.rname(b.role)+' — オーナー権限に昇格します。'}:{vi:'Có mọi quyền: thành viên, gói, xóa không gian làm việc.',en:'Gets every right: members, plan, deleting the workspace.',ja:'メンバー・プラン・削除など、すべての権限を持ちます。'}],
+   ['shield',{vi:'Bạn trở thành Quản trị viên',en:'You become an Admin',ja:'あなたは管理者になります'},{vi:'Vẫn quản lý thành viên và cài đặt; không xóa hay chuyển quyền được nữa.',en:'You still manage members and settings; you can no longer delete or transfer.',ja:'メンバーと設定は引き続き管理できますが、削除や譲渡はできなくなります。'}],
+   ['bell',{vi:'Cả hai nhận thông báo',en:'Both of you are notified',ja:'お二人に通知されます'},{vi:'Thay đổi áp dụng ngay, không cần '+b.name+' chấp nhận.',en:'It applies instantly; '+b.name+' doesn’t have to accept.',ja:'すぐに反映され、'+b.name+'さんの承認は不要です。'}]];
+  $('tcCh').innerHTML=items.map(function(i){return '<div class="tc-ch"><span class="ic-w">'+TCN.icon(i[0])+'</span><div><div class="bold">'+WS.t(i[1])+'</div><div class="t-sm soft">'+WS.t(i[2])+'</div></div></div>'}).join('');
+}
+function txt(){$('tcStep').textContent=WS.t({vi:'Bước 2/2 · Xác nhận',en:'Step 2 of 2 · Confirm',ja:'ステップ2/2 · 確認'});$('tcTx').textContent=done?WS.t({vi:'Đã chuyển quyền',en:'Ownership transferred',ja:'譲渡しました'}):WS.t({vi:'Giữ để chuyển quyền cho '+fixedTo.name,en:'Hold to transfer to '+fixedTo.name,ja:'長押しで'+fixedTo.name+'さんに譲渡'})}
+function setP(p){prog=p;$('tcFg').style.strokeDashoffset=String(C*(1-p));$('tcFill').style.width=(p*100)+'%'}
+function tick(ts){if(!holding)return;if(!t0)t0=ts-prog*HOLD;var p=Math.min(1,(ts-t0)/HOLD);setP(p);if(p>=1){holding=false;finish();return}raf=requestAnimationFrame(tick)}
+function start(){if(done||holding)return;holding=true;t0=0;$('tcHold').classList.add('press');raf=requestAnimationFrame(tick)}
+function stop(){if(!holding)return;holding=false;cancelAnimationFrame(raf);$('tcHold').classList.remove('press');var p=prog;(function back(){p-=.08;if(p<=0||holding||done){if(!holding&&!done)setP(0);return}setP(p);requestAnimationFrame(back)})()}
+function finish(){
+  $('tcHold').classList.remove('press');
+  if(WS.offline()){WS.needNet();setP(0);return}
+  done=true;$('tcHold').classList.add('ok');$('tcIc').outerHTML=TCN.icon('check');txt();
+  try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}
+  WS.store('xferMe',fixedMe.id);
+  WS.setRole(fixedTo.id,'owner');WS.setRole(fixedMe.id,'admin');
+  TCN.goal('ws-transferred');
+  setTimeout(function(){path(true);WS.confetti()},350);
+  setTimeout(function(){
+    document.body.classList.add('tc-end');
+    $('tcDoneT').textContent=WS.t({vi:fixedTo.name+' là Chủ sở hữu mới',en:fixedTo.name+' is the new Owner',ja:fixedTo.name+'さんが新しいオーナーです'});
+    $('tcDoneP').textContent=WS.t({vi:'Bạn là Quản trị viên của '+ws.name+'. Cả hai đã nhận thông báo.',en:'You’re now an Admin of '+ws.name+'. You both got a notification.',ja:'あなたは'+ws.name+'の管理者です。お二人に通知しました。'});
+    TCN.request({role:'admin'});
+  },1500);
+}
+var h=$('tcHold');
+h.addEventListener('pointerdown',function(e){e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(_){}start()});
+['pointerup','pointercancel'].forEach(function(n){h.addEventListener(n,stop)});
+h.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();start()}});
+h.addEventListener('keyup',function(e){if(e.key==='Enter'||e.key===' ')stop()});
+h.addEventListener('contextmenu',function(e){e.preventDefault()});
+function guard(){
+  var np=!TCN.can('owner')&&!done||P.state==='noperm';
+  if(np&&!done){$('tcPage').innerHTML=WS.empty('lock',{vi:'Chỉ Chủ sở hữu mới chuyển quyền được',en:'Only the Owner can transfer ownership',ja:'譲渡できるのはオーナーのみです'},{vi:'Bạn là '+WS.rname(P.role)+'.',en:'You are '+WS.rname(P.role)+'.',ja:'あなたは'+WS.rname(P.role)+'です。'})+'<div class="tc"><button class="btn tonal" data-back="SCR-WS-SETTINGS">'+WS.t({vi:'Về cài đặt',en:'Back to settings',ja:'設定に戻る'})+'</button></div>';TCN.icons($('tcPage'));return true}
+  return false;
+}
+function render(){
+  if(!fixedMe){fixedMe=me();fixedTo=target();if(fixedTo.id===fixedMe.id)fixedTo=WS.members().filter(function(u){return u.id!==fixedMe.id})[0]}
+  if(guard())return;
+  path(done);chg();txt();
+}
+window.addEventListener('tcn:params',render);
+render();
+if(P.state==='done'&&!done){setTimeout(function(){setP(1);finish()},200)}
+})();
+</script>
+</body>
+</html>

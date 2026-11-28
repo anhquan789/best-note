@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nhật ký cài đặt</title>
+<meta name="scr-id" content="SCR-SET-LOG">
+<meta name="scr-title" content="Nhật ký cài đặt">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-13,CS-01,US-1207">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_mt.css">
+<style>
+.mtlg-sum{display:flex;flex-direction:column;gap:var(--s3)}
+.mtlg-num{display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.mtlg-num b{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.mtlg-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--surface-3);gap:2px}
+.mtlg-bar i{display:block;height:100%;transition:flex-grow var(--dur-3) var(--ease)}
+.mtlg-bar i.account{background:var(--info)}.mtlg-bar i.device{background:var(--primary)}.mtlg-bar i.workspace{background:var(--warn)}
+.mtlg-leg{display:flex;gap:var(--s3);flex-wrap:wrap;font-size:var(--t-xs);color:var(--ink-2)}
+.mtlg-leg span{display:inline-flex;align-items:center;gap:6px}
+.mtlg-leg span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.mtlg-leg .account{--c:var(--info)}.mtlg-leg .device{--c:var(--primary)}.mtlg-leg .workspace{--c:var(--warn)}
+.mtlg-day{padding:var(--s5) var(--s1) var(--s2);font-size:var(--t-xs);font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.mtlg-tl{list-style:none;margin:0;padding:0 0 0 var(--s5);position:relative}
+.mtlg-tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--surface-3);border-radius:1px}
+.mtlg-it{position:relative;margin-bottom:var(--s2)}
+.mtlg-it .dot{position:absolute;left:calc(-1 * var(--s5) + 1px);top:20px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+.mtlg-it.account{--c:var(--info)}.mtlg-it.device{--c:var(--primary)}.mtlg-it.workspace{--c:var(--warn)}
+.mtlg-it .card{padding:0;overflow:hidden}
+.mtlg-it .body{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;padding:var(--s3) var(--s4);min-height:64px}
+.mtlg-it .body:active{background:var(--surface-2)}
+.mtlg-it .hd{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;flex-wrap:wrap}
+.mtlg-it .hd b{overflow-wrap:anywhere}
+.mtlg-it .tm{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+.mtlg-it .vals{font-size:var(--t-sm);display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.mtlg-it .acts{display:flex;justify-content:flex-end;padding:0 var(--s2) var(--s2)}
+.mtlg-it.new{animation:mtlgin var(--dur-3) var(--ease) both}
+@keyframes mtlgin{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+.mtlg-it.gone{animation:mtlgout var(--dur-3) var(--ease) forwards}
+@keyframes mtlgout{to{transform:translateX(24px);opacity:0}}
+.mtlg-rs{display:flex;align-items:center;gap:var(--s3);min-height:64px}
+.mtlg-rs .lead{flex:none}
+.mtlg-rs[disabled]{opacity:.5}
+.mtlg-dev{border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s4)}
+.mtlg-art{width:120px;height:120px;position:relative}
+.mtlg-art svg{width:100%;height:100%;overflow:visible}
+.mtlg-art .ln{stroke-dasharray:60;stroke-dashoffset:60;animation:mtlgdr 2.4s var(--ease) infinite}
+.mtlg-art .ln:nth-of-type(2){animation-delay:.35s}.mtlg-art .ln:nth-of-type(3){animation-delay:.7s}
+@keyframes mtlgdr{0%{stroke-dashoffset:60}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
+:root[data-motion="reduce"] .mtlg-art .ln{animation:none;stroke-dashoffset:0}
+.mtlg-view{display:none}.mtlg-view.show{display:block}
+.mtlg-opt{min-height:64px;align-items:flex-start;padding-top:var(--s3);padding-bottom:var(--s3)}
+.mtlg-opt .lead{margin-top:2px}
+.mtlg-chipsl{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s2) 0}
+.mtlg-chipsl .c{font-size:var(--t-xs);font-weight:650;padding:3px 10px;border-radius:var(--r-pill);background:var(--surface-2);color:var(--ink-2);overflow-wrap:anywhere}
+.mtlg-stp{display:none}.mtlg-stp.show{display:block}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Nhật ký cài đặt" data-en="Settings log" data-ja="設定ログ">Nhật ký cài đặt</h1>
+    <button class="icon-btn" data-go="SCR-SET-SCOPES" aria-label="Phạm vi cài đặt" data-al-vi="Phạm vi cài đặt" data-al-en="Settings scope" data-al-ja="設定の範囲"><i data-icon="grid"></i></button></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — hoàn tác cài đặt Máy này dùng được; thay đổi Tài khoản và Không gian sẽ đồng bộ khi có mạng" data-en="Offline — undoing This-device settings works; Account and Workspace changes sync when you’re back online" data-ja="オフライン — 端末設定の取り消しは使えます。アカウントとワークスペースの変更は接続後に同期されます">Ngoại tuyến — hoàn tác cài đặt Máy này dùng được; thay đổi Tài khoản và Không gian sẽ đồng bộ khi có mạng</span></div>
+  <div class="content" id="scroller"><div class="sx-wrap">
+
+    <!-- Trạng thái trống -->
+    <div class="mtlg-view" id="vEmpty">
+      <div class="empty" style="padding-top:var(--s8)">
+        <div class="mtlg-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"><rect x="22" y="14" width="76" height="92" rx="14" fill="var(--primary-soft)" stroke="var(--primary)"/><path class="ln" d="M40 42h40"/><path class="ln" d="M40 62h28"/><path class="ln" d="M40 82h36"/></svg></div>
+        <h3 data-vi="Chưa có thay đổi nào" data-en="No changes yet" data-ja="まだ変更はありません">Chưa có thay đổi nào</h3>
+        <p class="t-sm" data-vi="Khi bạn đổi một cài đặt, nó hiện ở đây: đã đổi gì, lúc nào, từ giá trị nào — và bạn hoàn tác được." data-en="When you change a setting it shows up here: what changed, when, from which value — and you can undo it." data-ja="設定を変えると、何がいつどの値から変わったかがここに表示され、元に戻せます。">Khi bạn đổi một cài đặt, nó hiện ở đây: đã đổi gì, lúc nào, từ giá trị nào — và bạn hoàn tác được.</p>
+        <div class="sx-btnrow" style="width:100%;max-width:360px;margin-top:var(--s3);flex-direction:column">
+          <button class="btn primary" id="seedE"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Nạp nhật ký mẫu" data-en="Load sample log" data-ja="サンプルログを読み込む">Nạp nhật ký mẫu</span></button>
+          <button class="btn tonal" data-go="SCR-SET-APPEARANCE"><span data-vi="Thử đổi một cài đặt" data-en="Try changing a setting" data-ja="設定を変えてみる">Thử đổi một cài đặt</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Có nhật ký -->
+    <div class="mtlg-view" id="vFull">
+      <p class="sx-lead" data-vi="Mọi thay đổi cài đặt của bạn, mới nhất ở trên. Chạm một dòng để quay về mốc đó." data-en="Every change you’ve made to settings, newest first. Tap a row to roll back to that point." data-ja="設定の変更履歴を新しい順に表示します。行をタップすると、その時点に戻せます。">Mọi thay đổi cài đặt của bạn, mới nhất ở trên. Chạm một dòng để quay về mốc đó.</p>
+      <div class="sx-sec"><div class="sx-card mtlg-sum" id="sum"></div></div>
+      <div class="sx-sec" id="tlHost"></div>
+    </div>
+
+    <div class="sx-h" data-vi="Đặt lại về mặc định" data-en="Reset to defaults" data-ja="初期設定に戻す">Đặt lại về mặc định</div>
+    <p class="sx-lead" style="padding-top:0" data-vi="Xác nhận hai bước, hoàn tác được ngay sau đó. Dữ liệu của bạn không bị đụng tới." data-en="Two-step confirmation, and you can undo right afterwards. Your data is never touched." data-ja="2段階の確認があり、直後なら元に戻せます。あなたのデータには一切触れません。">Xác nhận hai bước, hoàn tác được ngay sau đó. Dữ liệu của bạn không bị đụng tới.</p>
+    <div class="sx-sec"><div class="list" id="resetList"></div></div>
+
+    <div class="sx-h" data-vi="Dành cho người thử prototype" data-en="For prototype testers" data-ja="プロトタイプ確認用">Dành cho người thử prototype</div>
+    <div class="sx-sec"><div class="mtlg-dev">
+      <p class="t-sm soft" data-vi="Muốn xem nhật ký khi đã đầy? Nạp một bộ thay đổi mẫu (thật, ghi vào kho cài đặt) rồi thử hoàn tác. Dọn nhật ký đưa mọi thứ về mặc định." data-en="Want to see the log when it’s full? Load a set of sample changes (real, written to the settings store) and try undoing them. Clearing the log restores every default." data-ja="ログがいっぱいの状態を見たいときは、サンプルの変更（実際に設定へ保存されます）を読み込んで元に戻してみてください。ログを消去すると、すべて初期設定に戻ります。">Muốn xem nhật ký khi đã đầy? Nạp một bộ thay đổi mẫu (thật, ghi vào kho cài đặt) rồi thử hoàn tác. Dọn nhật ký đưa mọi thứ về mặc định.</p>
+      <div class="sx-btnrow mt4"><button class="btn tonal" id="seed"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Nạp nhật ký mẫu" data-en="Load sample log" data-ja="サンプルログを読み込む">Nạp nhật ký mẫu</span></button><button class="btn outline" data-open="dClear"><i data-icon="trash" data-c="sm"></i><span data-vi="Dọn nhật ký" data-en="Clear log" data-ja="ログを消去">Dọn nhật ký</span></button></div>
+    </div></div>
+    <p class="tc t-xs muted mt6" style="padding:0 var(--s5) var(--s4)" data-vi="Nhật ký chỉ lưu tên cài đặt, giá trị cũ và mới, thời điểm — không có nội dung ghi chú." data-en="The log only keeps the setting name, old and new value, and time — never note content." data-ja="ログに残るのは設定名・変更前後の値・日時だけです。ノートの内容は含まれません。">Nhật ký chỉ lưu tên cài đặt, giá trị cũ và mới, thời điểm — không có nội dung ghi chú.</p>
+  </div></div>
+</div></div>
+
+<!-- Chi tiết một dòng: hai cách hoàn tác -->
+<div class="sheet" id="mEntry"><div class="grab"></div><div class="sheet-h" data-vi="Quay về mốc này" data-en="Roll back to this point" data-ja="この時点に戻す">Quay về mốc này</div><div class="sheet-body">
+  <div class="mt-box" id="enBox"></div>
+  <div class="list mt4" style="margin:var(--s3) 0 0" id="enOpts"></div>
+</div><div class="sheet-actions"><button class="btn tonal" data-close><span data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</span></button></div></div>
+
+<!-- Đặt lại: 2 bước -->
+<div class="sheet" id="mReset"><div class="grab"></div><div class="sheet-h" id="rsTitle"></div><div class="sheet-body">
+  <div class="mtlg-stp show" id="rs1">
+    <p class="t-sm soft" id="rsLead"></p>
+    <div class="sx-h" style="padding-left:0;padding-bottom:var(--s1)" id="rsListH"></div>
+    <div class="mtlg-chipsl" id="rsChips"></div>
+    <div class="sx-h" style="padding-left:0;padding-bottom:var(--s1)" data-vi="KHÔNG bị đặt lại" data-en="NOT reset" data-ja="リセットされないもの">KHÔNG bị đặt lại</div>
+    <div class="mt-sheet-list">
+      <div class="it no"><i data-icon="check" data-c="sm"></i><span data-vi="Ghi chú, sự kiện, bình luận và tệp đính kèm của bạn" data-en="Your notes, events, comments and attachments" data-ja="ノート・予定・コメント・添付ファイル">Ghi chú, sự kiện, bình luận và tệp đính kèm của bạn</span></div>
+      <div class="it no"><i data-icon="check" data-c="sm"></i><span data-vi="Tài khoản đăng nhập, hồ sơ và các máy đã đăng nhập" data-en="Your sign-in, profile and signed-in devices" data-ja="ログイン情報・プロフィール・ログイン中の端末">Tài khoản đăng nhập, hồ sơ và các máy đã đăng nhập</span></div>
+      <div class="it no"><i data-icon="check" data-c="sm"></i><span data-vi="Thành viên, vai trò và gói đăng ký" data-en="Members, roles and your plan" data-ja="メンバー・役割・プラン">Thành viên, vai trò và gói đăng ký</span></div>
+      <div class="it no"><i data-icon="check" data-c="sm"></i><span data-vi="Quyền thông báo và cài đặt của hệ điều hành" data-en="Notification permission and your phone’s own settings" data-ja="通知の許可とOS側の設定">Quyền thông báo và cài đặt của hệ điều hành</span></div>
+    </div>
+    <div class="mt-box t-sm soft hide" id="rsNote"></div>
+  </div>
+  <div class="mtlg-stp" id="rs2">
+    <div class="row" style="align-items:flex-start"><span class="lead" style="width:44px;height:44px;border-radius:14px;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;flex:none"><i data-icon="alert"></i></span><div><div class="bold" id="rs2T"></div><div class="t-sm soft" data-vi="Bước cuối. Sau khi đặt lại, bạn vẫn hoàn tác được trong vài giây bằng thông báo ở dưới màn hình." data-en="Last step. After resetting you can still undo for a few seconds from the message at the bottom." data-ja="最後のステップです。リセット後も、画面下のメッセージから数秒間は元に戻せます。">Bước cuối. Sau khi đặt lại, bạn vẫn hoàn tác được trong vài giây bằng thông báo ở dưới màn hình.</div></div></div>
+    <div class="mt4"><button class="mt-hold" id="hold" aria-label="Giữ để đặt lại" data-al-vi="Giữ để đặt lại" data-al-en="Press and hold to reset" data-al-ja="長押ししてリセット"><span class="fill"></span><span class="lb"><i data-icon="refresh" data-c="sm"></i><span data-vi="Giữ để đặt lại" data-en="Hold to reset" data-ja="長押しでリセット">Giữ để đặt lại</span></span></button></div>
+    <p class="tc t-xs muted mt2" data-vi="Không giữ được? Gõ chữ xác nhận bên dưới." data-en="Can’t hold? Type the confirmation word below." data-ja="長押しが難しい場合は、下に確認の言葉を入力してください。">Không giữ được? Gõ chữ xác nhận bên dưới.</p>
+    <div class="field mt2"><label for="rsWord" id="rsWordL"></label><input class="input" id="rsWord" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+    <button class="btn danger block mt4 disabled" id="rsType" disabled><i data-icon="refresh" data-c="sm"></i><span data-vi="Đặt lại ngay" data-en="Reset now" data-ja="今すぐリセット">Đặt lại ngay</span></button>
+  </div>
+</div><div class="sheet-actions" id="rsAct"><button class="btn tonal" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn primary" id="rsNext"><span data-vi="Tiếp tục" data-en="Continue" data-ja="続ける">Tiếp tục</span></button></div></div>
+
+<div class="dialog" id="dClear"><h3 data-vi="Dọn nhật ký?" data-en="Clear the log?" data-ja="ログを消去しますか？">Dọn nhật ký?</h3><p data-vi="Xóa toàn bộ nhật ký và đưa mọi cài đặt về mặc định. Dùng cho người thử prototype; dữ liệu ghi chú không bị đụng tới." data-en="Deletes the whole log and returns every setting to its default. For prototype testers; note data is untouched." data-ja="ログをすべて消去し、全設定を初期値に戻します。プロトタイプ確認用で、ノートのデータには影響しません。">Xóa toàn bộ nhật ký và đưa mọi cài đặt về mặc định. Dùng cho người thử prototype; dữ liệu ghi chú không bị đụng tới.</p><div class="d-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn danger" id="clearGo"><span data-vi="Dọn nhật ký" data-en="Clear log" data-ja="ログを消去">Dọn nhật ký</span></button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_mt.js"></script>
+<script>
+(function(){
+var t=MT.t,$=MT.$,$$=MT.$$,esc=MT.esc;
+var touched=false,first=true,entryIdx=-1,rsScope='all',rsKeys=[],prevLen=-1;
+var WORD={vi:'ĐẶT LẠI',en:'RESET',ja:'リセット'};
+
+function hist(){return TCNPrefs.history().filter(function(h){return TCNPrefs.defs[h.k]})}
+/* ---------- hoàn tác nhiều bước, có Làm lại ---------- */
+function rollBack(n,label){
+  var all=TCNPrefs.history(),take=all.slice(-n);var c=MT.undoN(n);
+  if(!c)return;
+  TCN.toast({vi:'Đã hoàn tác '+c+' thay đổi'+(label?' — '+label:''),en:'Undid '+c+' change'+(c>1?'s':'')+(label?' — '+label:''),ja:c+'件の変更を元に戻しました'+(label?'（'+label+'）':'')},{ms:5200,act:{vi:'Làm lại',en:'Redo',ja:'やり直す'},fn:function(){take.forEach(function(h){TCNPrefs.set(h.k,h.to)})}});
+}
+
+/* ---------- vẽ nhật ký ---------- */
+function drawSum(h){
+  var c={account:0,device:0,workspace:0};h.forEach(function(e){c[TCNPrefs.defs[e.k].scope]++});
+  var last=h[h.length-1],ch=TCNPrefs.changed().length;
+  var html='<div class="mtlg-num"><b>'+h.length+'</b><span class="soft">'+esc(t(h.length===1?'thay đổi trong nhật ký':'thay đổi trong nhật ký',h.length===1?'change in the log':'changes in the log','件の変更がログにあります'))+'</span></div>'
+   +'<div class="mtlg-bar" role="img" aria-label="'+esc(t('Tài khoản '+c.account+', Máy này '+c.device+', Không gian '+c.workspace,'Account '+c.account+', This device '+c.device+', Workspace '+c.workspace,'アカウント'+c.account+'、この端末'+c.device+'、ワークスペース'+c.workspace))+'">'+['account','device','workspace'].map(function(s){return c[s]?'<i class="'+s+'" style="flex-grow:'+c[s]+'"></i>':''}).join('')+'</div>'
+   +'<div class="mtlg-leg"><span class="account">'+esc(MT.scopeShort('account'))+' '+c.account+'</span><span class="device">'+esc(MT.scopeShort('device'))+' '+c.device+'</span><span class="workspace">'+esc(MT.scopeShort('workspace'))+' '+c.workspace+'</span></div>'
+   +'<div class="t-sm soft">'+esc(t('Hiện có '+ch+' cài đặt khác mặc định.','Right now '+ch+' setting'+(ch===1?' differs':'s differ')+' from the defaults.','現在、初期設定と異なる設定は'+ch+'件です。'))+'</div>'
+   +'<button class="btn primary block" id="undoLast"><i data-icon="undo" data-c="sm"></i><span>'+esc(t('Hoàn tác: ','Undo: ','元に戻す：')+MT.keyLabel(last.k))+'</span></button>';
+  TCN.render('#sum',html);
+}
+function drawTimeline(h){
+  var out='',lastDay='',n=h.length,opened=false;
+  for(var i=n-1;i>=0;i--){
+    var e=h[i],d=TCNPrefs.defs[e.k],sc=d.scope,day=MT.dayLabel(e.t);
+    if(day!==lastDay){if(opened)out+='</ol>';out+='<div class="mtlg-day">'+esc(day)+'</div><ol class="mtlg-tl">';lastDay=day;opened=true}
+    var isNew=!first&&prevLen>=0&&i>=prevLen;
+    var top=i===n-1;
+    out+='<li class="mtlg-it '+sc+(first&&(n-1-i)<10?' sx-rise':'')+(isNew?' new':'')+'" style="'+(first?'animation-delay:'+Math.min(n-1-i,10)*35+'ms':'')+'"><span class="dot"></span><div class="card"><button class="body" data-i="'+i+'" aria-label="'+esc(MT.keyLabel(e.k)+', '+MT.clock(e.t)+'. '+t('Chạm để quay về mốc này','Tap to roll back to this point','タップでこの時点に戻す'))+'">'
+     +'<span class="hd"><b>'+esc(MT.keyLabel(e.k))+'</b><span class="tm">'+esc(MT.clock(e.t))+' · '+esc(MT.ago(e.t))+'</span></span>'
+     +'<span class="vals"><span class="mt-old">'+esc(MT.fmtVal(e.k,e.from))+'</span><span class="mt-arrow">'+TCN.icon('arrow_r','sm')+'</span><b class="mt-val">'+esc(MT.fmtVal(e.k,e.to))+'</b></span>'
+     +'<span>'+MT.scopeBadge(sc)+'</span></button>'
+     +(top?'<div class="acts"><button class="btn tonal sm" data-undo1="1"><i data-icon="undo" data-c="sm"></i><span>'+esc(t('Hoàn tác','Undo','元に戻す'))+'</span></button></div>':'')
+     +'</div></li>';
+  }
+  if(opened)out+='</ol>';
+  TCN.render('#tlHost',out);
+}
+function drawReset(){
+  var rows=[['account','cloud'],['device','phone'],['workspace','users'],['all','refresh']],h='';
+  rows.forEach(function(r){var sc=r[0],plan=planFor(sc),dis=!plan.keys.length,ws=sc==='workspace'&&!MT.canAdmin();
+    var name=sc==='all'?t('Tất cả cài đặt','Everything','すべての設定'):MT.scopeShort(sc);
+    var sub=ws?t('Cần quyền Quản trị viên — bạn đang chỉ xem','Admin required — you’re view-only','管理者権限が必要です（閲覧のみ）'):dis?t('Chưa có gì đổi khác mặc định','Nothing differs from the defaults','初期設定と異なるものはありません'):t(plan.keys.length+' cài đặt đã đổi',plan.keys.length+' changed setting'+(plan.keys.length>1?'s':''),'変更済み'+plan.keys.length+'件');
+    h+='<button class="list-item mtlg-rs" data-rs="'+sc+'"'+((dis||ws)?' disabled':'')+'><span class="lead '+(dis||ws?'':'primary')+'">'+TCN.icon(ws?'lock':r[1])+'</span><span class="txt"><span class="t1" style="display:block">'+esc(sc==='all'?name:t('Đặt lại: '+name,'Reset: '+name,'初期化：'+name))+'</span><span class="t2" style="display:block">'+esc(sub)+'</span></span><span class="trail">'+(dis||ws?'':'<span class="mt-pill warn">'+plan.keys.length+'</span>')+TCN.icon('chevron_r','sm')+'</span></button>'});
+  TCN.render('#resetList',h);
+}
+function planFor(sc){
+  var admin=MT.canAdmin(),off=MT.isOff(),keys=[],skip=null;
+  TCNPrefs.changed().forEach(function(k){var s=TCNPrefs.defs[k].scope;
+    if(sc!=='all'&&sc!==s)return;
+    if(s==='workspace'&&(!TCNPrefs.canEdit(k)||off)){skip=!TCNPrefs.canEdit(k)?'perm':'net';return}
+    keys.push(k)});
+  return {keys:keys,skip:skip};
+}
+function render(){
+  var h=hist(),empty=!h.length||(TCN.params.state==='empty'&&!touched);
+  $('#vEmpty').classList.toggle('show',empty);$('#vFull').classList.toggle('show',!empty);
+  if(!empty){drawSum(h);drawTimeline(h)}
+  drawReset();prevLen=h.length;first=false;
+}
+MT.watch(render);
+TCNPrefs.on(function(k){if(k&&k!=='*')touched=true});
+
+/* ---------- thao tác trên nhật ký ---------- */
+$('#vFull').addEventListener('click',function(e){
+  if(e.target.closest('#undoLast')||e.target.closest('[data-undo1]')){var h=hist(),l=h[h.length-1];if(l){var el=e.target.closest('.mtlg-it');if(el&&MT.motion()){el.classList.add('gone');setTimeout(function(){rollBack(1,MT.keyLabel(l.k))},260)}else rollBack(1,MT.keyLabel(l.k))}return}
+  var b=e.target.closest('[data-i]');if(b){openEntry(parseInt(b.getAttribute('data-i'),10))}
+});
+function openEntry(i){
+  var h=hist(),e=h[i];if(!e)return;entryIdx=i;var n=h.length,after=n-1-i,from=n-i;
+  $('#enBox').innerHTML='<div class="bold">'+esc(MT.keyLabel(e.k))+'</div><div class="t-sm"><span class="mt-old">'+esc(MT.fmtVal(e.k,e.from))+'</span><span class="mt-arrow">'+TCN.icon('arrow_r','sm')+'</span><b class="mt-val">'+esc(MT.fmtVal(e.k,e.to))+'</b></div><div class="mt-who mt2">'+MT.scopeBadge(TCNPrefs.defs[e.k].scope)+'<span>'+esc(MT.dayLabel(e.t)+' · '+MT.clock(e.t))+'</span></div>';
+  var o='<button class="list-item mtlg-opt" data-op="before"><span class="lead primary">'+TCN.icon('undo')+'</span><span class="txt"><span class="t1" style="display:block">'+esc(t('Quay về trước thay đổi này','Go back to before this change','この変更の前に戻す'))+'</span><span class="t2" style="display:block">'+esc(t('Hoàn tác '+from+' thay đổi (từ đây đến mới nhất)','Undo '+from+' change'+(from>1?'s':'')+' (this one and everything after)','この変更以降の'+from+'件を元に戻す'))+'</span></span></button>'
+   +'<button class="list-item mtlg-opt" data-op="after"'+(after?'':' disabled')+'><span class="lead primary">'+TCN.icon('history')+'</span><span class="txt"><span class="t1" style="display:block">'+esc(t('Giữ thay đổi này, hoàn tác các thay đổi sau nó','Keep this change, undo what came after','この変更は残し、以降を元に戻す'))+'</span><span class="t2" style="display:block">'+esc(after?t('Hoàn tác '+after+' thay đổi mới hơn','Undo '+after+' newer change'+(after>1?'s':''),'新しい'+after+'件を元に戻す'):t('Đây đã là thay đổi mới nhất','This is already the newest change','これがすでに最新の変更です'))+'</span></span></button>';
+  TCN.render('#enOpts',o);TCN.open('mEntry');
+}
+$('#enOpts').addEventListener('click',function(e){var b=e.target.closest('[data-op]');if(!b||b.disabled)return;var h=hist(),n=h.length,i=entryIdx;TCN.close();var cnt=b.getAttribute('data-op')==='before'?n-i:n-1-i;setTimeout(function(){rollBack(cnt)},200)});
+
+/* ---------- đặt lại 2 bước ---------- */
+$('#resetList').addEventListener('click',function(e){var b=e.target.closest('[data-rs]');if(b&&!b.disabled)openReset(b.getAttribute('data-rs'))});
+function stepShow(n){$('#rs1').classList.toggle('show',n===1);$('#rs2').classList.toggle('show',n===2);$('#rsAct').style.display=n===1?'':'none'}
+function openReset(sc){
+  rsScope=sc;var p=planFor(sc);rsKeys=p.keys;
+  var nm=sc==='all'?t('mọi cài đặt','everything','すべての設定'):MT.scopeShort(sc);
+  $('#rsTitle').textContent=sc==='all'?t('Đặt lại tất cả cài đặt?','Reset all settings?','すべての設定を初期化しますか？'):t('Đặt lại cài đặt: '+nm+'?','Reset settings: '+nm+'?','設定を初期化：'+nm+'？');
+  $('#rsLead').textContent=sc==='all'?t('Mọi cài đặt về giá trị mặc định, như lúc mới cài app.','Every setting goes back to its default value, as when the app was new.','すべての設定が、インストール直後の初期値に戻ります。'):sc==='device'?t('Chỉ máy này; iPad và Pixel của bạn không đổi.','This device only; your iPad and Pixel stay as they are.','この端末だけです。iPadやPixelは変わりません。'):sc==='account'?t('Cài đặt tài khoản đồng bộ, nên iPad và Pixel cũng trở về mặc định.','Account settings sync, so your iPad and Pixel return to defaults too.','アカウント設定は同期されるため、iPadやPixelも初期値に戻ります。'):t('Quy tắc chung của không gian; mọi thành viên sẽ dùng giá trị mặc định.','Shared workspace rules; every member will use the default value.','ワークスペースの共通ルール。全メンバーが初期値を使うようになります。');
+  $('#rsListH').textContent=t('Sẽ đặt lại ('+rsKeys.length+')','Will be reset ('+rsKeys.length+')','リセットされる項目（'+rsKeys.length+'）');
+  var show=rsKeys.slice(0,8).map(function(k){return '<span class="c">'+esc(MT.keyLabel(k))+'</span>'}).join('');if(rsKeys.length>8)show+='<span class="c">+'+(rsKeys.length-8)+'</span>';
+  $('#rsChips').innerHTML=show;
+  var nt=$('#rsNote');if(p.skip){nt.classList.remove('hide');nt.textContent=p.skip==='perm'?t('Cài đặt của Không gian không nằm trong lượt này vì bạn không phải Quản trị viên.','Workspace settings are skipped because you’re not an Admin.','ワークスペースの設定は、管理者ではないため対象外です。'):t('Cài đặt của Không gian bị bỏ qua vì đang ngoại tuyến (cần mạng).','Workspace settings are skipped because you’re offline (they need a connection).','ワークスペースの設定は、オフラインのため対象外です（接続が必要）。')}else nt.classList.add('hide');
+  $('#rs2T').textContent=t('Đặt lại '+rsKeys.length+' cài đặt?','Reset '+rsKeys.length+' setting'+(rsKeys.length>1?'s':'')+'?',rsKeys.length+'件の設定を初期化しますか？');
+  $('#rsWordL').textContent=t('Gõ “'+WORD.vi+'” để xác nhận','Type “'+WORD.en+'” to confirm','確認のため「'+WORD.ja+'」と入力');
+  $('#rsWord').value='';$('#rsType').disabled=true;$('#rsType').classList.add('disabled');
+  stepShow(1);TCN.open('mReset');
+}
+$('#rsNext').addEventListener('click',function(){stepShow(2);setTimeout(function(){var c=$('#mReset .sheet-body');c.scrollTo({top:0})},0)});
+function doReset(){
+  var n0=TCNPrefs.history().length;rsKeys.forEach(function(k){TCNPrefs.reset(k)});
+  var n=TCNPrefs.history().length-n0;TCN.close();TCN.goal('settings-reset');
+  MT.toastUndo({vi:'Đã đặt lại '+n+' cài đặt về mặc định',en:'Reset '+n+' setting'+(n>1?'s':'')+' to defaults',ja:n+'件の設定を初期値に戻しました'},n);
+}
+MT.hold($('#hold'),1400,doReset);
+$('#rsWord').addEventListener('input',function(){var ok=this.value.trim().toUpperCase()===WORD[TCN.params.lang].toUpperCase()||[WORD.vi,WORD.en,WORD.ja].indexOf(this.value.trim().toUpperCase())>=0;$('#rsType').disabled=!ok;$('#rsType').classList.toggle('disabled',!ok)});
+$('#rsType').addEventListener('click',function(){if(!this.disabled)doReset()});
+
+/* ---------- nhật ký mẫu ---------- */
+var SEED=[['region.firstDay','mon',70],['region.time24','24',69],['cal.duration',45,52],['cal.duration',30,51.5],['cal.view','week',50],['notes.fontScale',110,30],['data.wifiOnly',true,26],['gest.swipeR','move',22],['look.density','spacious',20],['priv.applock',true,5],['priv.lockDelay',30,4.9],['look.accent','7C3AED',1.2],['ws.trashDays',90,.3]];
+function loadSample(){
+  var n0=TCNPrefs.history().length,done=[];
+  SEED.forEach(function(s){if(s[0].indexOf('ws.')===0&&!TCNPrefs.canEdit(s[0]))return;if(TCNPrefs.set(s[0],s[1]))done.push(s)});
+  touched=true;
+  /* lùi mốc thời gian cho dòng mới để thấy dòng thời gian nhiều ngày (ghi lại vào kho, rồi báo các khung nạp lại) */
+  try{var K='tcnp-prefs-v1',st=JSON.parse(localStorage.getItem(K));if(st&&st.hist){var base=st.hist.length-done.length;done.forEach(function(s,i){if(st.hist[base+i])st.hist[base+i].t=Date.now()-s[2]*36e5});localStorage.setItem(K,JSON.stringify(st));var bc=window.BroadcastChannel&&new BroadcastChannel('tcn-prefs-v1');if(bc){bc.postMessage({k:'*',v:null});setTimeout(function(){bc.close()},400)}}}catch(err){}
+  TCN.toast({vi:'Đã nạp '+done.length+' thay đổi mẫu',en:'Loaded '+done.length+' sample changes',ja:'サンプルの変更を'+done.length+'件読み込みました'});
+  TCN.goal('log-seed');
+}
+$('#seed').addEventListener('click',loadSample);$('#seedE').addEventListener('click',loadSample);
+$('#clearGo').addEventListener('click',function(){
+  TCNPrefs.changed().forEach(function(k){TCNPrefs.reset(k)});TCNPrefs.clearAll();touched=true;TCN.close();
+  var kept=TCNPrefs.changed().length;
+  TCN.toast(kept?{vi:'Đã dọn nhật ký; '+kept+' cài đặt của không gian được giữ vì bạn không có quyền đặt lại',en:'Log cleared; '+kept+' workspace setting(s) kept because you can’t reset them',ja:'ログを消去しました。権限がないため、ワークスペースの設定'+kept+'件は保持されます'}:{vi:'Đã dọn nhật ký, mọi cài đặt về mặc định',en:'Log cleared, every setting back to default',ja:'ログを消去し、すべて初期設定に戻しました'});
+});
+render();
+})();
+</script>
+</body>
+</html>

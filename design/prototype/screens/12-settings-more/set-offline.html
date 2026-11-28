@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dùng khi không có mạng</title>
+<meta name="scr-id" content="SCR-SET-OFFLINE">
+<meta name="scr-title" content="Dùng khi không có mạng">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-11,CS-01,US-1102,US-1105,US-1106,US-0712">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,offline,downloading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_dp.css">
+<style>
+.of-ws{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3) var(--s4)}
+.of-ws+.of-ws{box-shadow:inset 0 1px 0 var(--line)}
+.of-wh{display:flex;align-items:center;gap:var(--s3);min-height:var(--touch);cursor:pointer}
+.of-wh .check-hit{margin:0 -8px 0 -12px}
+.of-nm{min-width:0;flex:1}
+.of-nm b{display:block;overflow-wrap:anywhere}
+.of-nm span{font-size:var(--t-xs);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.of-pill{display:inline-flex;align-items:center;gap:5px;font-size:var(--t-xs);font-weight:750;border-radius:var(--r-pill);padding:3px 10px;white-space:normal;background:var(--surface-2);color:var(--ink-3);flex:0 1 auto;max-width:48%}
+.of-pill .ic{width:14px;height:14px}
+.of-pill.done{background:var(--success-soft);color:var(--success)}
+.of-pill.load{background:var(--info-soft);color:var(--info)}
+.of-pill.wait{background:var(--warn-soft);color:var(--warn)}
+.of-pr{height:6px}.of-pr i{transition:width 120ms linear}
+.of-rul{position:relative;margin-top:30px;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px}
+.of-rul span{height:34px;border-radius:6px;background:var(--surface-2);font-size:10px;font-weight:700;color:var(--ink-3);display:flex;align-items:center;justify-content:center;transition:background var(--dur-3) var(--ease),color var(--dur-3),transform var(--dur-3) var(--ease-spring);position:relative;font-variant-numeric:tabular-nums}
+.of-rul span.on{background:var(--primary-soft);color:var(--primary);transform:scaleY(1.12)}
+.of-rul span.now{background:var(--accent);color:#1B2024}
+.of-rul span.yr::before{content:attr(data-y);position:absolute;top:100%;margin-top:3px;font-size:10px;color:var(--ink-3);left:0;font-weight:700}
+.of-pin{position:absolute;top:-28px;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);font-size:10px;font-weight:800;color:var(--warn);white-space:nowrap;pointer-events:none}
+.of-pin:after{content:"";width:2px;height:8px;background:var(--accent);margin-top:2px}
+.of-yrs{height:18px}
+.of-sum{display:grid;grid-template-columns:1fr auto;gap:2px var(--s3);align-items:baseline}
+.of-sum b{font-size:var(--t-title);font-variant-numeric:tabular-nums}
+.of-pn{display:flex;align-items:center;gap:var(--s3);min-height:44px}
+.of-pn .ic{color:var(--accent);flex:none}
+.of-pn span.tt{flex:1;min-width:0;overflow-wrap:anywhere}
+.of-always{display:inline-flex;align-items:center;gap:5px;font-size:var(--t-xs);font-weight:750;color:var(--ink-2);background:var(--surface-2);padding:6px 10px;border-radius:var(--r-pill);flex:none}
+.of-always .ic{width:14px;height:14px}
+.of-tot{display:flex;flex-direction:column;gap:var(--s2)}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Dùng khi không có mạng" data-en="Use without a connection" data-ja="オフラインで使う">Dùng khi không có mạng</h1>
+    <button class="icon-btn" data-menu="mDpMore" aria-label="Thêm" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他"><i data-icon="more_v"></i></button></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng" data-en="Offline — downloads will wait until you’re connected" data-ja="オフライン — ダウンロードは接続が戻るまで待機します">Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng</span></div>
+  <div class="content"><div class="dp-wrap cols">
+    <p class="dp-lead" data-vi="Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp." data-en="Choose what the app keeps on this device so you can still read and edit on a train, in a lift or when the signal drops. When you’re back online, changes merge on their own." data-ja="電車の中やエレベーター、電波が切れたときでも読み書きできるよう、端末に保持する内容を選びます。接続が戻ると変更は自動で統合されます。">Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp.</p>
+    <div class="dp-cols" id="dpCols"></div>
+  </div></div>
+</div></div>
+<div class="menu" id="mDpMore">
+  <button class="mi" data-dp-resetgroup="data"><i data-icon="refresh"></i><span data-vi="Đặt lại nhóm Dữ liệu" data-en="Reset the Data group" data-ja="データ設定をリセット">Đặt lại nhóm Dữ liệu</span></button>
+  <button class="mi" data-go="SCR-SYNC-OFFLINE"><i data-icon="cloud_off"></i><span data-vi="Xem dữ liệu đã tải" data-en="See downloaded data" data-ja="ダウンロード済みデータを見る">Xem dữ liệu đã tải</span></button>
+  <button class="mi" data-go="SCR-SET-LOG"><i data-icon="history"></i><span data-vi="Nhật ký cài đặt" data-en="Settings log" data-ja="設定ログ">Nhật ký cài đặt</span></button>
+</div>
+<div class="dialog" id="dDpReset"></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_dp.js"></script>
+<script>
+(function(){
+if(!window.DP)return;
+var PF=TCNPrefs,t=DP.t,Q=DP.$,QA=DP.$$,o=function(vi,en,ja){return {vi:vi,en:en,ja:ja}};
+var WS=TCN_DATA.workspaces;
+var NOTES={w1:42,w2:18,w3:6},MON={w1:2.1,w2:1.2,w3:.6},PIN=3.5;
+var ST=DP.ls('of-st');if(!ST||!ST.w1)ST={w1:{s:'done',p:100,ago:10},w2:{s:'none',p:0},w3:{s:'none',p:0}};
+if(TCN.params.state==='downloading'&&PF.get('data.offlineWs').indexOf('w2')<0){}
+var tm=null;
+function save(){var c={};Object.keys(ST).forEach(function(k){c[k]=ST[k].s==='done'?ST[k]:{s:'none',p:0}});DP.ls('of-st',c)}
+function est(w){var n=PF.get('data.offlineMonths'),v=NOTES[w]+2*n*MON[w]+PIN;return PF.get('data.lowData')?v*.6:v}
+function list(){return PF.get('data.offlineWs')||[]}
+function tick(){
+  var any=false;
+  WS.forEach(function(w){var s=ST[w.id];if(s.s==='load'){any=true;s.p=Math.min(100,s.p+(100/ (est(w.id)>60?60:30))*(PF.get('data.lowData')?0.8:1));if(s.p>=100){s.s='done';s.p=100;s.ago=0;save();TCN.toast({vi:'Đã tải xong «'+w.name+'»',en:'“'+w.name+'” is ready offline',ja:'「'+w.name+'」のダウンロードが完了しました'})}}});
+  render(true);
+  if(!any){clearInterval(tm);tm=null}}
+function run(){if(!tm)tm=setInterval(tick,100)}
+function reconcile(){
+  var l=list();
+  WS.forEach(function(w){var s=ST[w.id],on=l.indexOf(w.id)>=0;
+    if(!on){if(s.s!=='none'){s.s='none';s.p=0;save()}}
+    else if(s.s==='none'||s.s==='wait'){if(DP.offline()){s.s='wait';s.p=0}else{s.s='load';s.p=0}}});
+  if(WS.some(function(w){return ST[w.id].s==='load'}))run();
+}
+function pill(w){var s=ST[w],a=s.s;
+  if(a==='done')return '<span class="of-pill done">'+DP.ic('check')+t('Đã tải','Ready','ダウンロード済み')+'</span>';
+  if(a==='load')return '<span class="of-pill load"><span class="dp-spin" style="display:inline-flex">'+DP.ic('refresh')+'</span>'+t('Đang tải '+Math.floor(s.p)+'%','Loading '+Math.floor(s.p)+'%',Math.floor(s.p)+'% 取得中')+'</span>';
+  if(a==='wait')return '<span class="of-pill wait">'+DP.ic('cloud_off')+t('Chờ có mạng','Waiting for network','接続待ち')+'</span>';
+  return '<span class="of-pill">'+t('Chưa tải','Not downloaded','未ダウンロード')+'</span>'}
+function sub(w){var s=ST[w.id],ago=s.ago;var e=DP.mbText(est(w.id));
+  if(s.s==='done')return t('Cập nhật '+(ago?ago+' phút trước':'vừa xong')+' · ~'+e,'Updated '+(ago?ago+' min ago':'just now')+' · ~'+e,(ago?ago+'分前に更新':'たった今更新')+'・約'+e);
+  return t('Ước tính ~'+e,'About '+e,'約'+e)}
+function render(light){
+  var l=list();
+  WS.forEach(function(w){var el=Q('[data-w="'+w.id+'"]');if(!el)return;var s=ST[w.id],on=l.indexOf(w.id)>=0;
+    var ck=Q('.check',el);ck.classList.toggle('on',on);ck.setAttribute('aria-checked',on);
+    Q('[data-pill]',el).innerHTML=pill(w.id);Q('[data-sub]',el).textContent=sub(w);
+    var pr=Q('[data-pr]',el);pr.style.display=s.s==='load'?'flex':'none';Q('i',pr).style.width=s.p+'%'});
+  var sel=WS.filter(function(w){return l.indexOf(w.id)>=0}),tot=sel.reduce(function(a,w){return a+est(w.id)},0);
+  var ld=sel.filter(function(w){return ST[w.id].s==='load'}),done=sel.reduce(function(a,w){return a+est(w.id)*ST[w.id].p/100},0);
+  var sm=Q('#ofSum');
+  if(sm){sm.innerHTML=l.length?'<div class="of-sum"><span class="dp-mini">'+t('Chiếm trên máy ước tính','Estimated space on this device','端末での推定容量')+'</span><b>~'+DP.mbText(tot)+'</b></div>'+(ld.length?'<div class="dp-bar of-pr" style="margin-top:var(--s2)"><i style="width:'+(tot?done/tot*100:0)+'%;background:var(--primary);transition:width 120ms linear"></i></div><div class="dp-mini">'+t('Đã tải '+DP.mbText(done)+' / '+DP.mbText(tot)+' · còn khoảng '+Math.max(1,Math.round((tot-done)/(tot/ (ld.length*3))))+' giây','Downloaded '+DP.mbText(done)+' / '+DP.mbText(tot)+' · about '+Math.max(1,Math.round((tot-done)/(tot/(ld.length*3))))+' s left',DP.mbText(done)+' / '+DP.mbText(tot)+' 取得済み・残り約'+Math.max(1,Math.round((tot-done)/(tot/(ld.length*3))))+'秒')+'</div>':''):'<div class="dp-note warn">'+DP.ic('alert','sm')+'<span>'+t('Chưa chọn không gian nào: khi mất mạng, bạn chỉ còn các ghi chú ghim.','No workspace selected: without a connection you’ll only have pinned notes.','ワークスペースが未選択です。オフライン時はピン留めしたノートだけが使えます。')+'</span></div>'}
+  var btn=Q('#ofGo');if(btn){btn.disabled=!l.length||ld.length>0}
+  if(light)return;
+  ruler();
+}
+function ruler(){
+  var n=PF.get('data.offlineMonths'),r=Q('#ofRul');if(!r)return;
+  var l=DP.lang(),h='',M=9;
+  for(var i=-7;i<=7;i++){var d=new Date(2026,M+i,1),mo=d.getMonth()+1,on=n>0&&Math.abs(i)<=n,delay=Math.abs(i)*30;
+    h+='<span class="'+(i===0?'now ':'')+(on?'on':'')+(mo===1||i===-7?' yr':'')+'" data-y="'+d.getFullYear()+'" style="transition-delay:'+delay+'ms">'+mo+'</span>'}
+  r.innerHTML=h+'<div class="of-pin" style="left:'+((7.5/15)*100)+'%">'+t('Hôm nay','Today','今日')+'</div>';
+  var a=new Date(2026,M-n,26),b=new Date(2026,M+n,26),f=PF.get('region.dateFmt');
+  Q('#ofCap').innerHTML=n?(l==='ja'?'':t('Từ ','From ',''))+'<b>'+DP.fmtDate(a,l,f).replace(/^[^,（]*[,]\s?/,'')+'</b>'+t(' đến ',' to ',' から ')+'<b>'+DP.fmtDate(b,l,f).replace(/^[^,（]*[,]\s?/,'')+'</b> · '+t(n+' tháng mỗi phía hôm nay',n+' month(s) either side of today','今日の前後'+n+'か月'):t('Không tải trước lịch: chỉ xem được phần lịch đã mở gần đây khi không có mạng.','No calendar pre-download: offline you’ll only see what you opened recently.','カレンダーの先読みなし：オフラインでは最近開いた範囲だけ表示されます。');
+}
+function build(){
+  var m='';
+  m+='<div class="dp-h">'+t('Không gian làm việc giữ trên máy','Workspaces kept on this device','端末に保持するワークスペース')+'</div><div class="dp-card dp-rise">';
+  WS.forEach(function(w){m+='<div class="of-ws" data-w="'+w.id+'"><div class="of-wh" data-tog="'+w.id+'"><span class="check-hit"><span class="check" role="checkbox" tabindex="0" aria-checked="false" aria-label="'+DP.esc(w.name)+'">'+DP.ic('check','sm')+'</span></span><span class="avatar sm" style="background:'+w.color+'">'+w.short+'</span><span class="of-nm"><b>'+DP.esc(w.name)+'</b><span data-sub></span></span><span data-pill></span></div><div class="dp-bar of-pr" data-pr style="display:none"><i style="width:0;background:var(--info)"></i></div></div>'});
+  m+='<div class="of-ws"><div class="of-tot" id="ofSum"></div><div class="dp-foot" style="margin-top:var(--s2)"><button class="btn tonal sm" id="ofGo">'+DP.ic('download','sm')+'<span>'+t('Tải / cập nhật ngay','Download / refresh now','今すぐダウンロード・更新')+'</span></button></div></div>';
+  m+=DP.meta('data.offlineWs').replace('class="dp-meta"','class="dp-meta" style="padding:0 var(--s4) var(--s3)"')+'</div>';
+  m+='<div class="dp-h">'+t('Lịch tải trước','Calendar pre-download','カレンダーの先読み')+'</div><div class="dp-card dp-rise" style="animation-delay:40ms">';
+  m+=DP.row({k:'data.offlineMonths',ic:'calendar',t:o('Tải trước lịch quanh hôm nay','Pre-download around today','今日の前後を先読み'),d:o('Lịch và sự kiện trong khoảng này luôn có sẵn khi mất mạng.','Events in this window are always there when you lose the signal.','この範囲の予定は、電波がなくても常に見られます。'),
+    body:DP.chips('data.offlineMonths',[{v:0,l:o('Không','None','なし')},{v:1,l:o('1 tháng','1 month','1か月')},{v:2,l:o('2 tháng','2 months','2か月')},{v:6,l:o('6 tháng','6 months','6か月')}])+'<div class="of-rul" id="ofRul" role="img" aria-label="'+DP.esc(t('Thước thời gian quanh hôm nay','Timeline around today','今日の前後のタイムライン'))+'"></div><div class="of-yrs"></div><div class="dp-sample" id="ofCap" style="display:block"></div>'});
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Luôn có sẵn','Always available','常に利用可能')+'</div><div class="dp-card dp-rise" style="animation-delay:80ms"><div class="dp-row"><div class="dp-rh" id="ofAlways" style="cursor:pointer"><span class="lead warn">'+DP.ic('pin')+'</span><div class="dp-rt"><div class="dp-t1">'+t('Ghi chú ghim luôn có offline','Pinned notes are always offline','ピン留めノートは常にオフライン')+'</div><div class="dp-t2">'+t('Ghim là cách nhanh nhất để chắc chắn một ghi chú mở được ở mọi nơi.','Pinning is the surest way to have a note anywhere.','ピン留めすれば、どこでも確実に開けます。')+'</div></div><span class="of-always">'+DP.ic('lock')+t('Luôn bật','Always on','常にオン')+'</span></div>';
+  m+=TCN_DATA.notes.filter(function(n){return n.pinned}).map(function(n){return '<div class="of-pn">'+DP.ic('pin','sm')+'<span class="tt">'+DP.esc(n.title)+'</span><span class="of-pill done">'+DP.ic('check')+t('Có offline','Offline','オフライン可')+'</span></div>'}).join('')+'</div></div>';
+  m+='<div class="dp-h">'+t('Liên quan','Related','関連')+'</div><div class="dp-card dp-rise" style="animation-delay:120ms">'+
+   '<button class="dp-link" data-go="SCR-SYNC-OFFLINE"><span class="lead primary">'+DP.ic('cloud_off')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Xem những gì đã có khi ngoại tuyến','See what you have offline','オフラインで使える内容を見る')+'</span></span><span class="trail">'+DP.ic('chevron_r','sm')+'</span></button>'+
+   '<button class="dp-link" data-go="SCR-SET-STORAGE"><span class="lead">'+DP.ic('cloud')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Dung lượng trên máy','Storage on this device','この端末の容量')+'</span></span><span class="trail">'+DP.ic('chevron_r','sm')+'</span></button>'+
+   '<button class="dp-link" data-go="SCR-SET-SYNC"><span class="lead">'+DP.ic('cloud_sync')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Đồng bộ','Sync','同期')+'</span></span><span class="trail">'+DP.ic('chevron_r','sm')+'</span></button></div>';
+  m+=DP.footLinks();
+  Q('#dpCols').innerHTML='<div class="dp-main">'+m+'</div>';
+  DP.syncChips();DP.refreshMeta();render();
+}
+function toggle(id){
+  var l=list().slice(),i=l.indexOf(id),w=WS.filter(function(x){return x.id===id})[0];
+  if(i>=0)l.splice(i,1);else l.push(id);
+  var wasDone=ST[id].s==='done';
+  DP.set('data.offlineWs',l,{txt:{vi:l.length+' không gian',en:l.length+' workspace(s)',ja:l.length+'件'}});
+  if(i<0&&DP.offline())TCN.toast({vi:'Sẽ tải «'+w.name+'» khi có mạng',en:'“'+w.name+'” will download when you’re online',ja:'接続が戻ったら「'+w.name+'」をダウンロードします'});
+  if(i>=0&&wasDone)TCN.toast({vi:'Đã gỡ bản tải sẵn của «'+w.name+'» khỏi máy',en:'Removed the offline copy of “'+w.name+'” from this device',ja:'「'+w.name+'」のオフラインコピーを端末から削除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){PF.undo()}})}
+function wire(){
+  var dc=Q('#dpCols');
+  dc.addEventListener('click',function(e){
+    var tg=e.target.closest('[data-tog]');if(tg){toggle(tg.getAttribute('data-tog'));return}
+    if(e.target.closest('#ofAlways')){TCN.toast({vi:'Không thể tắt: ghi chú ghim luôn được giữ để dùng khi không có mạng',en:'Can’t be turned off: pinned notes are always kept for offline use',ja:'オフにできません：ピン留めノートは常にオフライン用に保持されます'});return}
+    var go=e.target.closest('#ofGo');if(go&&!go.disabled){
+      if(DP.offline()){DP.needNet();return}
+      list().forEach(function(id){ST[id].s='load';ST[id].p=0});run();render();TCN.goal('offline-download')}
+  });
+  dc.addEventListener('keydown',function(e){var c=e.target.closest('.check');if(c&&(e.key===' '||e.key==='Enter')){e.preventDefault();var tg=c.closest('[data-tog]');if(tg)toggle(tg.getAttribute('data-tog'))}});
+}
+DP.init();wire();
+PF.on(function(){reconcile();render();DP.syncChips();DP.refreshMeta()});
+window.addEventListener('tcn:params',function(){reconcile();build();TCN.audit()});
+reconcile();build();
+if(TCN.params.state==='downloading'&&!DP.offline()){ST.w2.s='load';ST.w2.p=20;run();var l=list().slice();if(l.indexOf('w2')<0){l.push('w2');PF.set('data.offlineWs',l,{silent:true})}render()}
+})();
+</script>
+</body>
+</html>

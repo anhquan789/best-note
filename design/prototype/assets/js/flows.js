@@ -1,0 +1,35 @@
+/* Luồng người dùng để duyệt từng bước trong lab (menu "Luồng"). Mỗi bước: màn hình + ghi chú; state/role/offline tùy chọn. */
+window.TCN_FLOWS=[
+ {id:'FLOW-01',title:'Lần đầu mở app → tạo không gian',steps:[
+  {screen:'SCR-AUTH-SPLASH',say:'Màn khởi động của hệ điều hành, khôi phục phiên (US-0106).'},{screen:'SCR-AUTH-LANG',say:'Chào (WELCOME) có nút đổi ngôn ngữ; giao diện đổi ngay.'},{screen:'SCR-AUTH-LOGIN',say:'Đăng nhập Google/Apple.'},{screen:'SCR-PRIV-CONSENT',say:'Đồng ý (hoặc không) thu dữ liệu sử dụng ẩn danh (US-1401).'},{screen:'SCR-AUTH-INTRO',say:'3 trang giới thiệu, vuốt.'},{screen:'SCR-AUTH-WELCOME-CHOICE',say:'Tạo không gian hay dùng lời mời?'},{screen:'SCR-WS-CREATE',say:'Tạo không gian đầu tiên.'},{screen:'SCR-NOTE-LIST',state:'empty',say:'Trạng thái trống: mời tạo ghi chú đầu tiên.'}]},
+ {id:'FLOW-02',title:'Nhận lời mời từ Zalo/LINE',steps:[
+  {screen:'SCR-LINK-PREVIEW',say:'Thẻ xem trước trong chat, không lộ nội dung (US-1607).'},{screen:'SCR-LINK-WEB',say:'Chưa cài app: trang đích có nút tải (US-1606).'},{screen:'SCR-LINK-OPEN',state:'need-login',say:'Đã cài app: cần đăng nhập (US-1605).'},{screen:'SCR-AUTH-LOGIN',say:'Đăng nhập.'},{screen:'SCR-WS-JOIN',say:'Xem không gian, vai trò sẽ có, rồi tham gia (US-0208).'},{screen:'SCR-NOTE-LIST',say:'Vào không gian.'}]},
+ {id:'FLOW-03',title:'Mời thành viên mới',steps:[
+  {screen:'SCR-WS-MEMBERS',say:'Danh sách thành viên.'},{screen:'SCR-WS-INVITE',say:'Tạo liên kết mời, chọn vai trò, hạn dùng.'},{screen:'SCR-SHARE-INVITE',say:'Gửi qua Zalo/LINE.'},{screen:'SCR-WS-INVITE-LINKS',say:'Quản lý/thu hồi liên kết.'},{screen:'SCR-WS-MEMBER-DETAIL',say:'Đổi vai trò khi đã vào.'},{screen:'SCR-WS-ROLES',say:'Giải thích quyền theo vai trò.'}]},
+ {id:'FLOW-04',title:'Cùng sửa ghi chú, bình luận, phiên bản',steps:[
+  {screen:'SCR-NOTE-LIST',say:'Mở ghi chú đang có người cùng sửa.'},{screen:'SCR-EDIT-NOTE',say:'Con trỏ màu của đồng đội, chồng avatar.'},{screen:'SCR-CMT-NEW',say:'Bình luận vào một đoạn.'},{screen:'SCR-CMT-THREAD',say:'Trả lời, đánh dấu đã xử lý.'},{screen:'SCR-VER-LIST',say:'Lịch sử phiên bản.'},{screen:'SCR-VER-SCRUB',say:'Kéo thanh trượt xem ghi chú biến đổi.'},{screen:'SCR-VER-RESTORE',say:'Khôi phục = tạo bản mới.'}]},
+ {id:'FLOW-05',title:'Họp từ lịch: sự kiện → ghi chú → việc',steps:[
+  {screen:'SCR-CAL-MONTH',say:'Lịch tháng.'},{screen:'SCR-CAL-WEEK',say:'Kéo trên lưới để tạo (bước 15 phút).'},{screen:'SCR-CAL-QUICK',say:'Tạo nhanh bằng ngôn ngữ tự nhiên.'},{screen:'SCR-EVN-NOTE',say:'Tờ họp gắn sự kiện.'},{screen:'SCR-EVN-MEETING',say:'Chế độ họp, bấm giờ.'},{screen:'SCR-DAY-CANVAS',say:'Một ngày gồm sự kiện, ghi chú, việc.'},{screen:'SCR-DAY-DONE',say:'Tick việc ở lịch, cập nhật ở ghi chú.'}]},
+ {id:'FLOW-06',title:'Mất mạng giữa chừng',steps:[
+  {screen:'SCR-NOTE-LIST',offline:'1',say:'Ngoại tuyến: banner nhẹ, dữ liệu đã tải vẫn dùng.'},{screen:'SCR-EDIT-OFFLINE',offline:'1',say:'Sửa khi offline.'},{screen:'SCR-SYNC-NEEDNET',offline:'1',say:'Thao tác cần mạng được nói rõ.'},{screen:'SCR-SYNC-PENDING',offline:'1',say:'Hàng đợi thay đổi chưa đồng bộ.'},{screen:'SCR-SYNC-STATUS',offline:'0',say:'Có mạng lại: tự đồng bộ.'},{screen:'SCR-SYNC-CONFLICT',offline:'0',say:'Gộp khi cùng sửa.'}]},
+ {id:'FLOW-07',title:'Thông báo → mở đúng nơi',steps:[
+  {screen:'SCR-NOTIF-PRIMER',say:'Giải thích lợi ích trước khi xin quyền.'},{screen:'SCR-NOTIF-OSPROMPT',say:'Hộp thoại hệ điều hành.'},{screen:'SCR-NOTIF-PUSH',say:'Màn hình khóa: chạm thông báo.'},{screen:'SCR-CAL-EVENT',say:'Mở thẳng sự kiện (US-1010).'},{screen:'SCR-NOTIF-LIST',say:'Danh sách trong app.'},{screen:'SCR-NOTIF-SETTINGS',say:'Bật/tắt theo loại.'}]},
+ {id:'FLOW-08',title:'Xóa tài khoản của chủ sở hữu',steps:[
+  {screen:'SCR-SET-HOME',say:'Từ Cài đặt.'},{screen:'SCR-AUTH-DELETE-INFO',say:'Hậu quả được nói rõ.'},{screen:'SCR-AUTH-DELETE-OWNER',say:'Chủ sở hữu phải chuyển quyền/xóa không gian.'},{screen:'SCR-WS-TRANSFER',say:'Chọn người nhận.'},{screen:'SCR-WS-TRANSFER-CONFIRM',say:'Giữ để xác nhận.'},{screen:'SCR-AUTH-DELETE-CONFIRM',say:'Xác nhận + đăng nhập lại.'},{screen:'SCR-AUTH-DELETE-DONE',say:'Hoàn tất.'}]},
+ {id:'FLOW-09',title:'Chạm giới hạn gói → nâng cấp',steps:[
+  {screen:'SCR-PLAN-LIMIT',say:'Không mất dữ liệu, chỉ chặn thêm.'},{screen:'SCR-PLAN-UPGRADE',say:'So sánh gói.'},{screen:'SCR-PLAN-STORE',say:'Thanh toán qua cửa hàng.'},{screen:'SCR-PLAN-CURRENT',say:'Gói mới có hiệu lực.'},{screen:'SCR-PLAN-MANAGE',say:'Quản lý đăng ký.'}]},
+ {id:'FLOW-10',title:'Kết nối Google Calendar',steps:[
+  {screen:'SCR-GCAL-CONNECT',say:'Quyền chỉ đọc, giải thích 3 bước.'},{screen:'SCR-GCAL-OVERLAY',say:'Lịch Google phủ cạnh lịch không gian, riêng tư.'},{screen:'SCR-GCAL-ERROR',say:'Hết hạn: kết nối lại.'},{screen:'SCR-GCAL-DISCONNECT',say:'Thu hồi quyền.'}]},
+ {id:'FLOW-11',title:'Chia sẻ ghi chú qua liên kết',steps:[
+  {screen:'SCR-SHARE-NOTE',say:'Chọn quyền, ai mở được.'},{screen:'SCR-LINK-PREVIEW',say:'Người nhận thấy gì trong chat.'},{screen:'SCR-LINK-WEB',say:'Người chưa cài app.'},{screen:'SCR-LINK-PUBLIC',say:'Trang công khai chỉ đọc.'},{screen:'SCR-LINK-OPEN',state:'no-permission',say:'Không đủ quyền: có đường thoát.'}]},
+ {id:'FLOW-12',title:'Ngôn ngữ, giao diện, cỡ chữ',steps:[
+  {screen:'SCR-SET-HOME',say:'Cài đặt.'},{screen:'SCR-SET-LANG',say:'Đổi ngôn ngữ thật.'},{screen:'SCR-SET-APPEARANCE',say:'Sáng/tối.'},{screen:'SCR-SET-TEXT',say:'Cỡ chữ đến 200%.'},{screen:'SCR-SET-LAYOUT',say:'Bố cục điện thoại/tablet.'}]},
+ {id:'FLOW-13',title:'Tùy chỉnh theo cách của tôi',steps:[
+  {screen:'SCR-SET-SETUP',say:'Tùy chỉnh lần đầu 4 bước.'},{screen:'SCR-SET-REACH',say:'Hiệu chỉnh vùng với tới bằng ngón cái.'},{screen:'SCR-SET-PERSONALIZE',say:'Studio giao diện: màu nhấn, mật độ, vùng chạm, một tay — xem trước sống.'},{screen:'SCR-SET-GESTURES',say:'Cử chỉ tùy biến, thử ngay.'},{screen:'SCR-SET-QUICK',say:'Bảng cài đặt nhanh.'}]},
+ {id:'FLOW-14',title:'Bảo mật tài khoản',steps:[
+  {screen:'SCR-SET-ACCOUNT',say:'Trung tâm tài khoản và sức khỏe tài khoản.'},{screen:'SCR-SET-DEVICES',say:'Thiết bị đã đăng nhập, máy lạ.',state:'alert'},{screen:'SCR-SET-SECURITY',say:'Khóa app, ẩn nội dung khi chuyển app.'},{screen:'SCR-SET-APPLOCK',say:'Tạo mã, Face ID/vân tay.'},{screen:'SCR-SET-PRIVACY',say:'Dữ liệu của tôi.'}]},
+ {id:'FLOW-15',title:'Lịch và ghi chú theo thói quen của tôi',steps:[
+  {screen:'SCR-SET-REGION',say:'Ngày đầu tuần, 12/24 giờ, múi giờ thứ hai.'},{screen:'SCR-SET-CALENDAR',say:'Thời lượng, lời nhắc, giờ làm việc.'},{screen:'SCR-CAL-MONTH',say:'Lịch đổi theo cài đặt.'},{screen:'SCR-SET-NOTES',say:'Cỡ chữ, giãn dòng.'},{screen:'SCR-EDIT-NOTE',say:'Trình soạn thảo đổi theo cài đặt.'}]},
+ {id:'FLOW-16',title:'Dữ liệu, ngoại tuyến, quản trị không gian',steps:[
+  {screen:'SCR-SET-STORAGE',say:'Dung lượng trên máy.'},{screen:'SCR-SET-OFFLINE',say:'Tải sẵn để dùng offline.'},{screen:'SCR-SET-SYNC',say:'Chỉ Wi-Fi, tiết kiệm dữ liệu.'},{screen:'SCR-SET-WSADMIN',say:'Quản trị không gian: giải thích hậu quả.',role:'admin'},{screen:'SCR-SET-SCOPES',say:'Phạm vi cài đặt.'},{screen:'SCR-SET-LOG',say:'Nhật ký và hoàn tác.'}]}
+];

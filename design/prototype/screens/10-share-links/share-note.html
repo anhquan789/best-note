@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chia sẻ ghi chú</title>
+<meta name="scr-id" content="SCR-SHARE-NOTE">
+<meta name="scr-title" content="Chia sẻ ghi chú">
+<meta name="scr-area" content="10-share-links">
+<meta name="scr-us" content="US-1601,US-1608">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,offline,nolink,trash,noaccess">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+body.wide .sheet:not(.show){opacity:0;pointer-events:none}
+
+.sh-bg-note{max-width:640px;margin:0 auto;width:100%}
+.sh-bg-note h2{font-size:var(--t-display);font-weight:760;line-height:1.15;margin-bottom:var(--s4)}
+.sh-line{height:12px;border-radius:6px;background:var(--surface-2);margin-bottom:12px}
+.sh-who{display:flex;gap:var(--s3);align-items:center;margin:0 0 var(--s3)}
+.sh-obj{display:flex;gap:var(--s3);align-items:center;padding:var(--s3);border-radius:var(--r-lg);background:var(--surface-2);margin-bottom:var(--s4)}
+.sh-obj .ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.sh-obj .t1{font-weight:700}.sh-obj .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.sh-sec{font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:var(--s5) 0 var(--s2)}
+.sh-opt{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s3);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:var(--s2);text-align:left;width:100%;transition:box-shadow var(--dur-2),background var(--dur-2)}
+.sh-opt.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.sh-opt .ico{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink-2)}
+.sh-opt.on .ico{background:var(--primary);color:var(--primary-ink)}
+.sh-opt .t1{font-weight:650}.sh-opt .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.sh-lock{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:700;color:var(--ink-3)}
+.sh-warn{display:none;padding:var(--s4);border-radius:var(--r-lg);background:var(--warn-soft);color:var(--ink);margin:var(--s2) 0}
+.sh-warn.on{display:block;animation:sh-in var(--dur-3) var(--ease) both}
+.sh-warn b{color:var(--warn)}
+.sh-warn .row{margin-top:var(--s3);justify-content:flex-end;flex-wrap:wrap}
+@keyframes sh-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sh-perm{padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface-2);font-size:var(--t-sm)}
+.sh-prev{margin-top:var(--s3);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s3);min-height:112px;overflow:hidden}
+.sh-prev .bar{display:flex;gap:var(--s2);margin-bottom:var(--s2);min-height:32px;align-items:center;flex-wrap:wrap}
+.sh-prev .cap{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-3);transition:all var(--dur-3) var(--ease-spring)}
+.sh-prev .cap.ok{background:var(--success-soft);color:var(--success);transform:scale(1.04)}
+.sh-prev .cap.no{opacity:.55;text-decoration:line-through}
+.sh-link{display:flex;align-items:center;gap:var(--s2);min-height:56px;padding:0 var(--s3);border-radius:var(--r-lg);background:var(--surface-2);font:600 var(--t-sm) var(--font-mono);overflow:hidden;transition:background var(--dur-2),box-shadow var(--dur-2)}
+.sh-link .dom{color:var(--ink-3)}.sh-link .code{color:var(--primary);font-weight:800;background:var(--primary-soft);padding:2px 6px;border-radius:6px}
+.sh-link.flash{background:var(--success-soft);box-shadow:inset 0 0 0 2px var(--success)}
+.sh-link .skel{width:80px;height:18px}
+.sh-anat{display:flex;gap:var(--s2);margin-top:var(--s2);font-size:var(--t-xs);color:var(--ink-3);align-items:flex-start}
+.sh-btns{display:flex;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
+.sh-btns .btn{flex:1;min-width:140px}
+.btn.sh-copy.done{background:var(--success);color:#fff}
+.sh-os-h{display:flex;gap:var(--s3);align-items:center;padding:var(--s2) 0 var(--s4);border-bottom:1px solid var(--line)}
+.sh-os-h .ico{width:52px;height:52px;border-radius:14px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.sh-apps{display:flex;gap:var(--s3);overflow-x:auto;padding:var(--s4) 0;scrollbar-width:none}
+.sh-app{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:68px;min-height:88px;font-size:var(--t-xs);font-weight:600;flex:none;justify-content:flex-start}
+.sh-app .ap{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;transition:transform var(--dur-2) var(--ease-spring)}
+.sh-app:active .ap{transform:scale(.88)}
+.sh-acts{background:var(--surface-2);border-radius:var(--r-lg);overflow:hidden}
+.sh-acts .list-item{background:transparent}
+.sh-fly{position:fixed;z-index:200;pointer-events:none;background:var(--primary);color:var(--primary-ink);font:700 12px var(--font);padding:6px 10px;border-radius:var(--r-pill);display:flex;gap:6px;align-items:center;box-shadow:var(--shadow-2);transition:transform .7s cubic-bezier(.5,-.2,.6,1),opacity .7s}
+.sh-empty{text-align:center;padding:var(--s6) var(--s4)}
+.sh-empty .art{width:96px;height:96px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center;margin:0 auto var(--s4)}
+
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title">Họp kế hoạch quý 4</h1>
+    <button class="icon-btn" data-open="mShare" data-goal="share-note-open" aria-label="Chia sẻ" data-al-vi="Chia sẻ" data-al-en="Share" data-al-ja="共有"><i data-icon="share"></i></button>
+  </header>
+  <div class="content pad"><div class="sh-bg-note">
+    <h2>Họp kế hoạch quý 4</h2>
+    <p class="soft" style="margin-bottom:var(--s4)">Mục tiêu: ra bản beta trước 15/12. Việc cần làm: chốt phạm vi, phân công…</p>
+    <div class="sh-line" style="width:92%"></div><div class="sh-line" style="width:78%"></div><div class="sh-line" style="width:86%"></div><div class="sh-line" style="width:55%"></div>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="mShare"><div class="grab"></div>
+  <div class="sheet-h"><span data-vi="Chia sẻ ghi chú" data-en="Share note" data-ja="ノートを共有">Chia sẻ ghi chú</span></div>
+  <div class="sheet-body">
+    <div id="blocked" class="sh-empty hide"></div>
+    <div id="main">
+      <div class="sh-obj"><span class="ico" style="background:var(--c1)"><i data-icon="note"></i></span><div class="grow"><div class="t1 ellipsis">Họp kế hoạch quý 4</div><div class="t2 ellipsis"><span data-vi="Họp hằng tuần · Linh Trần sửa 14:20" data-en="Weekly meetings · edited by Linh Trần 14:20" data-ja="週次ミーティング · Linh Trầnが14:20に編集">Họp hằng tuần · Linh Trần sửa 14:20</span></div></div></div>
+      <div id="stat"></div>
+
+      <div class="sh-sec"><span data-vi="Ai có thể mở" data-en="Who can open it" data-ja="開ける人">Ai có thể mở</span></div>
+      <button class="sh-opt on" id="oMem"><span class="ico"><i data-icon="users"></i></span><span class="grow"><span class="t1"><span data-vi="Thành viên của Studio Hoa Mai" data-en="Members of Studio Hoa Mai" data-ja="Studio Hoa Maiのメンバー">Thành viên của Studio Hoa Mai</span></span><br><span class="t2"><span data-vi="Cần đăng nhập · quyền theo vai trò của mỗi người" data-en="Sign-in required · access follows each person’s role" data-ja="ログインが必要・権限は各自のロール">Cần đăng nhập · quyền theo vai trò của mỗi người</span></span></span><span class="radio on"></span></button>
+      <button class="sh-opt" id="oPub" data-role-min="admin" data-role-mode="lock"><span class="ico"><i data-icon="globe"></i></span><span class="grow"><span class="t1"><span data-vi="Bất kỳ ai có liên kết" data-en="Anyone with the link" data-ja="リンクを知っている全員">Bất kỳ ai có liên kết</span></span><br><span class="t2"><span data-vi="Không cần tài khoản · chỉ xem" data-en="No account needed · view only" data-ja="アカウント不要・閲覧のみ">Không cần tài khoản · chỉ xem</span></span><br><span class="sh-lock" data-role-max="editor"><i data-icon="lock" data-c="sm"></i><span data-vi="Chỉ Chủ sở hữu và Quản trị viên" data-en="Owners and Admins only" data-ja="オーナーと管理者のみ">Chỉ Chủ sở hữu và Quản trị viên</span></span></span><span class="radio"></span></button>
+      <div class="sh-warn" id="warn" role="alertdialog">
+        <b><span data-vi="Ai có liên kết đều xem được" data-en="Anyone with the link can view" data-ja="リンクを知っている人は誰でも閲覧できます">Ai có liên kết đều xem được</span></b>
+        <p class="t-sm mt2"><span data-vi="Kể cả người ngoài team và người không có tài khoản. Bạn tắt được bất cứ lúc nào, liên kết ngừng dùng ngay." data-en="Including people outside your team and without an account. You can turn it off any time and the link stops working immediately." data-ja="チーム外やアカウントのない人も含みます。いつでもオフにでき、リンクはすぐに使えなくなります。">Kể cả người ngoài team và người không có tài khoản. Bạn tắt được bất cứ lúc nào, liên kết ngừng dùng ngay.</span></p>
+        <div class="row"><button class="btn text" id="wNo"><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn primary sm" id="wYes"><span data-vi="Bật liên kết công khai" data-en="Turn on public link" data-ja="公開リンクをオン">Bật liên kết công khai</span></button></div>
+      </div>
+      <div id="perm" style="margin-top:var(--s3)"></div>
+
+      <div class="sh-sec"><span data-vi="Liên kết" data-en="Link" data-ja="リンク">Liên kết</span></div>
+      <div class="sh-link" id="lnk"></div>
+      <div class="sh-anat" id="anat"></div>
+      <div class="sh-btns"><button class="btn tonal sh-copy" id="cp" data-goal="share-note-copy"><i data-icon="copy" data-c="sm"></i><span class="cl">Sao chép liên kết</span></button><button class="btn primary" id="snd"><i data-icon="share_ios" data-c="sm"></i><span data-vi="Gửi…" data-en="Send…" data-ja="送信…">Gửi…</span></button></div>
+    </div>
+  </div>
+</div>
+<div class="sheet" id="mOS"><div class="grab"></div>
+  <div class="sheet-body">
+    <div class="sh-os-h"><span class="ico"><i data-icon="calendar_check"></i></span><div class="grow"><div class="bold">Team Calendar Notes</div><div class="t-sm muted">teamnotes.example</div></div>
+      <button class="icon-btn filled" data-open="mShare" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="x"></i></button></div>
+    <div class="sh-apps" id="apps"></div>
+    <div class="sh-acts">
+      <button class="list-item" id="osCopy"><span class="txt"><span class="t1"><span data-vi="Sao chép" data-en="Copy" data-ja="コピー">Sao chép</span></span></span><span class="trail"><i data-icon="copy"></i></span></button>
+      <button class="list-item" data-toast-vi="Đã lưu vào Ghi chú nhanh của hệ điều hành (mô phỏng)" data-toast-en="Saved to the OS notes (simulated)" data-toast-ja="OSのメモに保存しました（模擬）"><span class="txt"><span class="t1"><span data-vi="Thêm vào ghi chú của máy" data-en="Add to device notes" data-ja="端末のメモに追加">Thêm vào ghi chú của máy</span></span></span><span class="trail"><i data-icon="note"></i></span></button>
+    </div>
+    <p class="t-xs muted tc mt4"><span data-vi="Bảng chia sẻ giả lập của hệ điều hành — máy thật hiện các app bạn đã cài." data-en="Simulated OS share sheet — a real device shows the apps you installed." data-ja="OSの共有シートの模擬です。実機ではインストール済みのアプリが表示されます。">Bảng chia sẻ giả lập của hệ điều hành — máy thật hiện các app bạn đã cài.</span></p>
+  </div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,$=TCN.$,$$=TCN.$$,D=TCN.data;
+function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+
+var APPS=[
+ {id:'zalo',n:'Zalo',c:'#0068FF',t:'Zalo'},
+ {id:'line',n:'LINE',c:'#06C755',t:'LINE'},
+ {id:'msg',n:T('Tin nhắn','Messages','メッセージ'),c:'#34C759',ic:'comment'},
+ {id:'mail',n:'Mail',c:'#1A82FB',ic:'mail'},
+ {id:'more',n:T('Thêm','More','その他'),c:'#8E8E93',ic:'more'}];
+var CODE=window.SH_CODE||'k7Qx9a';
+function buildApps(){
+  var h='';APPS.forEach(function(a){h+='<button class="sh-app" data-app="'+a.id+'"><span class="ap" style="background:'+a.c+'">'+(a.t||TCN.icon(a.ic))+'</span><span>'+a.n+'</span></button>'});
+  TCN.render('#apps',h);
+}
+function fly(fromEl,toEl,label){
+  if(P.motion==='1'||!fromEl||!toEl)return;
+  var a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
+  var f=document.createElement('div');f.className='sh-fly';f.innerHTML=TCN.icon('link','sm')+label;
+  f.style.left=(a.left+a.width/2-40)+'px';f.style.top=(a.top+a.height/2-14)+'px';document.body.appendChild(f);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.transform='translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.3)';f.style.opacity='0'})});
+  setTimeout(function(){f.remove()},800);
+}
+function copyDone(btn,box){
+  var lab=btn.querySelector('.cl');
+  btn.classList.add('done');if(lab)lab.textContent=T('Đã sao chép','Copied','コピーしました');
+  if(box){box.classList.add('flash')}
+  TCN.toast({vi:'Đã sao chép liên kết',en:'Link copied',ja:'リンクをコピーしました'});
+  setTimeout(function(){btn.classList.remove('done');if(lab)lab.textContent=T('Sao chép liên kết','Copy link','リンクをコピー');if(box)box.classList.remove('flash')},2000);
+}
+
+var pub=false,rp='commenter',created=false;
+function noLink(){return P.state==='nolink'}
+function isOff(){return P.offline==='1'||noLink()}
+function code(){return pub?'Zr83mW':CODE}
+function dom(){return pub?'teamnotes.example/p/':'teamnotes.example/n/'}
+function renderLink(){
+  var l=$('#lnk');
+  if(noLink()){l.innerHTML='<span class="muted">'+T('Chưa có liên kết — cần mạng để tạo','No link yet — you need a connection to create one','リンクはまだありません — 作成にはネット接続が必要')+'</span>';$('#anat').innerHTML='';return}
+  if(!created&&!isOff()){l.innerHTML='<span class="dom">'+dom()+'</span><span class="skel"></span>';setTimeout(function(){created=true;renderLink()},650);return}
+  l.innerHTML='<span class="dom">'+dom()+'</span><span class="code">'+code()+'</span>';
+  $('#anat').innerHTML=TCN.icon('lock','sm')+'<span>'+T('Tên miền của app + mã ngẫu nhiên. Liên kết không chứa tiêu đề hay nội dung ghi chú.','The app’s domain + a random code. The link never contains the note’s title or content.','アプリのドメイン＋ランダムなコード。リンクにはタイトルや内容は含まれません。')+'</span>';
+}
+function renderStat(){
+  var h='';
+  if(noLink())h='<div class="banner warn" style="border-radius:var(--r-md);margin-bottom:var(--s3)"><i data-icon="cloud_off" data-c="sm"></i><span>'+T('Ngoại tuyến — cần mạng để tạo liên kết cho ghi chú này.','Offline — a connection is needed to create a link for this note.','オフライン — このノートのリンク作成にはネット接続が必要です。')+'</span></div>';
+  else if(P.offline==='1')h='<div class="banner warn" style="border-radius:var(--r-md);margin-bottom:var(--s3)"><i data-icon="cloud_off" data-c="sm"></i><span>'+T('Ngoại tuyến — liên kết đã tạo sẵn vẫn chia sẻ được.','Offline — a link that was already created can still be shared.','オフライン — 作成済みのリンクは共有できます。')+'</span></div>';
+  TCN.render('#stat',h);
+  $('#oPub').classList.toggle('disabled',isOff());
+  $('#cp').classList.toggle('disabled',noLink());$('#snd').classList.toggle('disabled',noLink());
+}
+function renderPerm(){
+  var h='';
+  if(!pub){
+    var caps=[['view',T('Xem','View','閲覧')],['comment',T('Bình luận','Comment','コメント')],['edit',T('Sửa','Edit','編集')]];
+    var ok={viewer:{view:1},commenter:{view:1,comment:1},editor:{view:1,comment:1,edit:1}}[rp];
+    var seg='<div class="segmented" id="rseg" style="margin-top:var(--s3)">';
+    [['viewer',T('Người xem','Viewer','閲覧者')],['commenter',T('Bình luận','Commenter','コメント可')],['editor',T('Chỉnh sửa','Editor','編集者')]].forEach(function(r){seg+='<button class="'+(rp===r[0]?'on':'')+'" data-r="'+r[0]+'">'+r[1]+'</button>'});seg+='</div>';
+    var bar='';caps.forEach(function(c){bar+='<span class="cap '+(ok[c[0]]?'ok':'no')+'">'+TCN.icon(ok[c[0]]?'check':'x','sm')+c[1]+'</span>'});
+    h='<div class="sh-perm"><div class="bold">'+T('Liên kết không cấp thêm quyền','The link grants no extra access','リンクは追加の権限を与えません')+'</div><div class="muted">'+T('Mỗi người mở với đúng vai trò của mình trong Studio Hoa Mai. Thử xem từng vai trò thấy gì:','Everyone opens it with their own role in Studio Hoa Mai. See what each role gets:','開いた人は、Studio Hoa Maiでの自分のロールのまま扱われます。ロールごとの違いを確認：')+'</div>'+seg+
+     '<div class="sh-prev"><div class="bar">'+bar+'</div><div class="sh-line" style="width:90%;margin-bottom:8px"></div><div class="sh-line" style="width:70%;margin-bottom:0"></div></div>'+
+     '<button class="btn text sm" data-go="SCR-WS-MEMBERS" style="margin-top:var(--s2)">'+T('Đổi vai trò ở Thành viên','Change roles in Members','メンバーでロールを変更')+' <i data-icon="chevron_r" data-c="sm"></i></button></div>';
+  }else{
+    h='<div class="sh-perm"><div class="row"><div class="grow"><div class="bold">'+T('Liên kết công khai đang bật','Public link is on','公開リンクはオンです')+'</div><div class="muted">'+T('Chỉ xem, không bình luận, không cần tài khoản. Tắt là ngừng dùng ngay.','View only, no comments, no account needed. Turning it off stops it immediately.','閲覧のみ・コメント不可・アカウント不要。オフにするとすぐ無効になります。')+'</div></div><span class="switch-hit"><span class="switch on" id="pubSw" role="switch" aria-checked="true" tabindex="0"></span></span></div>'+
+     '<button class="btn text sm" data-go="SCR-LINK-PUBLIC" style="margin-top:var(--s2)">'+T('Xem trang công khai trông thế nào','See how the public page looks','公開ページの見た目を確認')+' <i data-icon="chevron_r" data-c="sm"></i></button></div>';
+  }
+  TCN.render('#perm',h);
+}
+function renderBlocked(){
+  var st=P.state,b=$('#blocked'),m=$('#main');
+  if(st==='trash'||st==='noaccess'){
+    b.classList.remove('hide');m.classList.add('hide');
+    TCN.render('#blocked','<div class="art"><i data-icon="'+(st==='trash'?'trash':'lock')+'" data-c="lg"></i></div><h3 class="t-title">'+(st==='trash'?T('Ghi chú đang trong thùng rác','This note is in the trash','このノートはゴミ箱にあります'):T('Bạn không có quyền xem ghi chú này','You don’t have access to this note','このノートを見る権限がありません'))+'</h3><p class="soft mt2">'+(st==='trash'?T('Khôi phục ghi chú trước khi chia sẻ.','Restore the note before sharing.','共有する前にノートを復元してください。'):T('Chỉ người xem được ghi chú mới chia sẻ được liên kết.','Only people who can view a note can share its link.','ノートを見られる人だけがリンクを共有できます。'))+'</p><button class="btn tonal mt4" data-close>'+T('Đóng','Close','閉じる')+'</button>');
+  }else{b.classList.add('hide');m.classList.remove('hide')}
+}
+function setPub(v){
+  pub=v;$('#oMem').classList.toggle('on',!v);$('#oPub').classList.toggle('on',v);
+  $('#oMem .radio').classList.toggle('on',!v);$('#oPub .radio').classList.toggle('on',v);
+  $('#warn').classList.remove('on');renderPerm();renderLink();
+}
+function render(){buildApps();renderBlocked();renderStat();renderPerm();renderLink();$('#cp .cl').textContent=T('Sao chép liên kết','Copy link','リンクをコピー');
+  $$('.sheet-h').forEach(function(x){})}
+window.addEventListener('click',function(e){
+  var pb=e.target.closest('#oPub');
+  if(pb){if(pb.getAttribute('data-role-locked')==='1')return;e.stopPropagation();e.preventDefault();
+    if(isOff()){TCN.toast({vi:'Cần mạng để bật liên kết công khai',en:'You need a connection to turn on a public link',ja:'公開リンクをオンにするにはネット接続が必要です'});return}
+    if(!pub){$('#warn').classList.add('on');$('#warn').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+},true);
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('#oMem')){setPub(false);return}
+  if(t.closest('#wNo')){$('#warn').classList.remove('on');return}
+  if(t.closest('#wYes')){setPub(true);created=false;renderLink();TCN.toast({vi:'Đã bật liên kết công khai (chỉ xem)',en:'Public link on (view only)',ja:'公開リンクをオンにしました（閲覧のみ）'});TCN.goal('share-public-on');return}
+  var r=t.closest('#rseg button');if(r){rp=r.getAttribute('data-r');renderPerm();return}
+  if(t.closest('#cp')){copyDone($('#cp'),$('#lnk'));return}
+  if(t.closest('#snd')){TCN.open('mOS');return}
+  if(t.closest('#osCopy')){TCN.toast({vi:'Đã sao chép liên kết',en:'Link copied',ja:'リンクをコピーしました'});return}
+  var a=t.closest('[data-app]');
+  if(a){var nm=a.querySelector('span:last-child').textContent;fly(a,$('.appbar'),nm);setTimeout(function(){TCN.close()},120);
+    TCN.toast({vi:'Đã mở '+nm+' với liên kết (mô phỏng)',en:'Opened '+nm+' with the link (simulated)',ja:nm+'でリンクを開きました（模擬）'},{act:{vi:'Xem thẻ xem trước',en:'See preview card',ja:'プレビューカードを見る'},fn:function(){TCN.go('SCR-LINK-PREVIEW')},ms:4500});TCN.goal('share-note-send')}
+});
+document.addEventListener('tcn:change',function(e){if(e.target.id==='pubSw'&&!e.target.classList.contains('on')){setPub(false);TCN.toast({vi:'Liên kết công khai đã ngừng dùng ngay',en:'The public link stopped working immediately',ja:'公開リンクはすぐに無効になりました'})}});
+window.addEventListener('tcn:params',render);
+render();
+setTimeout(function(){TCN.open('mShare')},120);
+
+})();
+</script>
+</body>
+</html>

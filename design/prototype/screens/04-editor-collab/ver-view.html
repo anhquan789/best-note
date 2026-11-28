@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xem phiên bản cũ</title>
+<meta name="scr-id" content="SCR-VER-VIEW">
+<meta name="scr-title" content="Xem nội dung một phiên bản cũ">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0503,US-0504,US-0502">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,loading,neednet">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.vv-body{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.vv-paper{background:var(--surface-2);border:2px dashed var(--line);border-radius:var(--r-lg);padding:var(--s4) var(--s5);position:relative;transition:transform var(--dur-3) var(--ease),opacity var(--dur-2);touch-action:pan-y}
+.vv-paper.l{transform:translateX(-40px);opacity:0}.vv-paper.r{transform:translateX(40px);opacity:0}
+.vv-paper::after{content:attr(data-wm);position:absolute;right:12px;top:8px;font-size:var(--t-xs);font-weight:800;letter-spacing:.1em;color:var(--ink-3);opacity:.7}
+.vv-meta{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0}
+.vv-bar{display:flex;gap:var(--s2);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--surface);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.vv-bar .btn{flex:1;min-width:120px}
+.vv-nav{display:flex;align-items:center;gap:4px;justify-content:center}
+.vv-wrap{max-width:720px;margin:0 auto}
+.vv-hint{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink-3);font-size:var(--t-xs);margin-top:var(--s3)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-VER-LIST" data-al-vi="Quay lại lịch sử" data-al-en="Back to history" data-al-ja="履歴に戻る" aria-label="Quay lại lịch sử"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" id="ttl"></h1>
+    <button class="icon-btn" id="prv" data-al-vi="Bản cũ hơn" data-al-en="Older version" data-al-ja="より古いバージョン" aria-label="Bản cũ hơn"><i data-icon="chevron_l"></i></button>
+    <button class="icon-btn" id="nxt" data-al-vi="Bản mới hơn" data-al-en="Newer version" data-al-ja="より新しいバージョン" aria-label="Bản mới hơn"><i data-icon="chevron_r"></i></button>
+  </header>
+  <div class="banner warn" id="bn"></div>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — bản chưa tải về máy cần có mạng" data-en="Offline — versions not on this device need a connection" data-ja="オフライン — 端末にないバージョンにはネットワークが必要です">Ngoại tuyến — bản chưa tải về máy cần có mạng</span></div>
+  <div data-state-show="loading" class="content pad"><div class="skel" style="height:34px;width:60%;margin-bottom:14px"></div><div class="skel" style="margin-bottom:10px"></div><div class="skel" style="width:90%;margin-bottom:10px"></div><div class="skel" style="width:70%"></div></div>
+  <div class="vv-body" data-state-hide="loading">
+    <div class="content pad" id="sc"><div class="vv-wrap">
+      <div class="vv-meta" id="meta"></div>
+      <div class="row wrap gap2" style="margin-bottom:var(--s3)"><span class="t-sm bold grow" data-vi="Hiện thay đổi so với bản trước" data-en="Show changes from previous version" data-ja="前のバージョンからの変更を表示">Hiện thay đổi so với bản trước</span><span class="switch-hit"><span class="switch" id="swD" role="switch" aria-checked="false" data-al-vi="Hiện thay đổi" data-al-en="Show changes" data-al-ja="変更を表示" aria-label="Hiện thay đổi"></span></span></div>
+      <div class="vv-paper" id="paper"></div>
+      <div class="vv-hint"><i data-icon="drag" data-c="sm"></i><span data-vi="Vuốt ngang để chuyển giữa các phiên bản" data-en="Swipe sideways to move between versions" data-ja="横にスワイプしてバージョンを切り替え">Vuốt ngang để chuyển giữa các phiên bản</span></div>
+    </div></div>
+    <div class="vv-bar" id="bar"></div>
+  </div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,v=EC.ver(EC.q('v')||'v6'),diff=false,N=EC.VER.length;
+function paper(){
+  var p=$('#paper'),cur=v.idx===N-1;p.setAttribute('data-wm',cur?T('BẢN HIỆN TẠI','CURRENT','現在'):T('BẢN CŨ · CHỈ ĐỌC','OLD · READ-ONLY','旧版・閲覧専用'));
+  if(TCN.params.state==='neednet'||!EC.cached(v)){
+    p.innerHTML='<div class="empty" style="padding:var(--s6) 0"><div class="art" style="background:var(--warn-soft);color:var(--warn)">'+EC.ic('cloud_off','lg')+'</div><h3>'+T('Cần mạng để xem bản này','You need a connection','ネットワークが必要です')+'</h3><p class="t-sm">'+T('Phiên bản này chưa được tải về máy. Bật mạng rồi thử lại.','This version isn’t on your device yet. Turn the network on and try again.','このバージョンはまだ端末にありません。ネットワークをオンにして再試行してください。')+'</p><button class="btn tonal" id="retry">'+EC.ic('wifi')+T('Bật mạng','Turn network on','ネットワークをオン')+'</button></div>';return}
+  if(diff&&v.idx>0){
+    var ops=EC.diff(EC.VER[v.idx-1].lines,v.lines),h='';
+    ops.forEach(function(o){
+      if(o.k==='same')h+=EC.lineHTML('',' ',EC.plain(o.a),EC.lineType(o.a));
+      else if(o.k==='add')h+=EC.lineHTML('add','+',EC.plain(o.b),EC.lineType(o.b));
+      else if(o.k==='del')h+=EC.lineHTML('del','−',EC.plain(o.a),EC.lineType(o.a));
+      else{var w=EC.wordDiff(EC.plain(o.a).replace(/^[•☐☑] /,''),EC.plain(o.b).replace(/^[•☐☑] /,''));h+=EC.lineHTML('mod','~',EC.linePrefix(o.b)+w.right,EC.lineType(o.b))}
+    });
+    p.innerHTML=h;
+  }else p.innerHTML='<div class="editor ec-doc ro" style="padding:0">'+EC.blocksHTML(v.lines,{})+'</div>';
+}
+function draw(dirn){
+  var cur=v.idx===N-1,ed=TCN.can('editor');
+  $('#ttl').textContent=EC.verName(v)||EC.verTime(v);
+  var bn=$('#bn');bn.className='banner'+(cur?'':' warn');bn.innerHTML=EC.ic(cur?'check':'history','sm')+'<span>'+(cur?T('Đây là bản hiện tại của ghi chú.','This is the note’s current version.','これがノートの現在のバージョンです。'):T('Bạn đang xem bản cũ — chỉ đọc, ghi chú hiện tại không bị đổi.','You’re viewing an old version — read-only, the current note is unchanged.','旧バージョンを表示中です。閲覧専用で、現在のノートは変わりません。'))+'</span>';
+  $('#meta').innerHTML='<span class="avatar-stack">'+v.by.map(function(i){return EC.av(i,'')}).join('')+'</span><span class="grow"><span class="bold">'+EC.esc(EC.authors(v))+'</span><br><span class="t-sm muted">'+EC.verTime(v)+'</span>'+(v.name?'<br><span class="ec-vname">'+EC.ic('star')+EC.esc(EC.verName(v))+'</span>':'')+'</span>'+EC.deltaHTML(v.delta);
+  var p=$('#paper');
+  if(dirn){p.classList.add(dirn==='next'?'l':'r');setTimeout(function(){paper();p.classList.remove('l','r');p.classList.add(dirn==='next'?'r':'l');void p.offsetWidth;p.classList.remove('r','l')},180)}else paper();
+  $('#prv').style.opacity=v.idx===0?.3:1;$('#nxt').style.opacity=cur?.3:1;
+  var b='';
+  if(ed&&!cur)b+='<button class="btn primary" id="rest">'+EC.ic('refresh','sm')+T('Khôi phục bản này','Restore this version','このバージョンを復元')+'</button>';
+  else if(!cur)b+='<div class="ec-ro grow">'+EC.ic('lock')+'<span>'+T('Bạn chỉ xem được bản này, không có nút khôi phục.','You can view this version but can’t restore it.','このバージョンは表示のみで、復元はできません。')+'</span></div>';
+  if(!cur)b+='<button class="btn outline" id="cmp">'+EC.ic('compare','sm')+T('So sánh với hiện tại','Compare with current','現在と比較')+'</button>';
+  else b+='<button class="btn tonal" data-go="SCR-VER-LIST">'+EC.ic('history','sm')+T('Về lịch sử','Back to history','履歴へ')+'</button>';
+  $('#bar').innerHTML=b;
+}
+function go(d){var i=v.idx+(d==='next'?1:-1);if(i<0||i>=N)return;v=EC.VER[i];draw(d)}
+$('#prv').addEventListener('click',function(){go('prev')});$('#nxt').addEventListener('click',function(){go('next')});
+$('#swD').addEventListener('click',function(){setTimeout(function(){diff=$('#swD').classList.contains('on');paper()},0)});
+$('#bar').addEventListener('click',function(e){
+  if(e.target.closest('#rest'))TCN.go('SCR-VER-RESTORE','up',{v:v.id});
+  if(e.target.closest('#cmp')){TCN.go('SCR-VER-COMPARE','push',{a:v.id,b:EC.VER[N-1].id})}
+});
+$('#paper').addEventListener('click',function(e){if(e.target.closest('#retry'))TCN.request({offline:'0'})});
+var x0=null,y0=0,pp=$('.vv-body');
+pp.addEventListener('pointerdown',function(e){if(e.target.closest('button,.switch'))return;x0=e.clientX;y0=e.clientY});
+pp.addEventListener('pointerup',function(e){if(x0==null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)go(dx<0?'next':'prev')});
+EC.reRender(function(){draw()});draw();
+})();
+</script>
+</body>
+</html>

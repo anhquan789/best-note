@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đã xóa tài khoản</title>
+<meta name="scr-id" content="SCR-AUTH-DELETE-DONE">
+<meta name="scr-title" content="Đã xóa tài khoản">
+<meta name="scr-area" content="01-onboarding-auth">
+<meta name="scr-us" content="US-0107,US-1501,US-0110">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,apple,pending">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* ===== khu AUTH: kiểu dùng chung (tiền tố au-) ===== */
+.au-stage{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.au-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.au-bg i:nth-child(1){width:62vmin;height:62vmin;left:-16vmin;top:-14vmin;background:var(--primary-soft);animation:au-drift 14s ease-in-out infinite alternate}
+.au-bg i:nth-child(2){width:50vmin;height:50vmin;right:-14vmin;bottom:6vmin;background:var(--accent-soft);animation:au-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes au-drift{to{transform:translate(6vmin,4vmin) scale(1.12)}}
+.au-col{width:100%;max-width:460px;margin:0 auto;padding:var(--s4) var(--s5)}
+.au-col.wide{max-width:960px}
+.au-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4)}
+.au-brand{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.au-h1{font-size:var(--t-display);font-weight:780;letter-spacing:-.025em;line-height:1.12}
+.au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
+@keyframes au-draw{to{stroke-dashoffset:0}}
+.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-rise{animation:au-rise .6s var(--ease) both}
+@keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
+@keyframes au-rot{to{transform:rotate(360deg)}}
+.au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
+.au-prov:active,.au-prov.press{transform:scale(.97)}
+.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
+.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
+:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov[disabled]{opacity:.55;pointer-events:none}
+.au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.au-note>svg{margin-top:1px;color:var(--ink-3)}
+.au-note.warn{background:var(--warn-soft);color:var(--warn)}.au-note.warn>svg{color:var(--warn)}
+.au-note.danger{background:var(--danger-soft);color:var(--danger)}.au-note.danger>svg{color:var(--danger)}
+.au-note.ok{background:var(--success-soft);color:var(--success)}.au-note.ok>svg{color:var(--success)}
+.au-note.info{background:var(--info-soft);color:var(--info)}.au-note.info>svg{color:var(--info)}
+.au-sim{margin-top:var(--s6);border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);color:var(--ink-3)}
+.au-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.au-sim summary::-webkit-details-marker{display:none}
+.au-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.au-bar .btn{flex:1 1 150px}
+.au-pop{animation:au-pop .5s var(--ease-spring) both}
+@keyframes au-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.au-shake{animation:au-shake .42s ease}
+@keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.run{background:transparent;color:var(--primary)}
+.au-tick.fail{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+:root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+
+.dd-vanish{position:relative;width:140px;height:140px;display:flex;align-items:center;justify-content:center}
+.dd-chip{position:absolute;width:48px;height:48px;border-radius:16px;background:var(--surface);color:var(--ink-2);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-2);animation:dd-gone 1s calc(var(--i)*.14s + .2s) var(--ease) forwards;left:calc(50% - 24px + (var(--i) - 1.5) * 36px);top:calc(50% - 42px)}
+.dd-chip:nth-child(even){top:calc(50% - 6px)}
+@keyframes dd-gone{0%{transform:scale(1);opacity:1}60%{transform:translateY(-8px) scale(1.05);opacity:1}100%{transform:translateY(-24px) scale(.2);opacity:0;filter:blur(6px)}}
+.dd-ok{width:84px;height:84px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.3);animation:dd-in .6s .85s var(--ease-spring) forwards;box-shadow:0 10px 28px rgba(46,125,50,.35)}
+@keyframes dd-in{to{opacity:1;transform:none}}
+.dd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);width:100%;text-align:left}
+.dd-list li{display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--t-sm);padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.dd-list li .au-tick{width:24px;height:24px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main"><div class="content" style="padding:0">
+<div class="au-stage"><div class="au-bg"><i></i><i></i></div>
+<div class="au-col au-center" style="flex:1;gap:var(--s5)">
+ <div class="dd-vanish" id="ddV" aria-hidden="true"><span class="dd-chip" style="--i:0"><i data-icon="user" data-c="sm"></i></span><span class="dd-chip" style="--i:1"><i data-icon="note" data-c="sm"></i></span><span class="dd-chip" style="--i:2"><i data-icon="calendar" data-c="sm"></i></span><span class="dd-chip" style="--i:3"><i data-icon="link" data-c="sm"></i></span><span class="dd-ok"><i data-icon="check" data-c="lg"></i></span></div>
+ <div class="au-rise" style="animation-delay:.9s"><h1 class="au-h1"><span data-vi="Tài khoản đã được xóa" data-en="Your account is deleted" data-ja="アカウントを削除しました">Tài khoản đã được xóa</span></h1>
+ <p class="au-sub mt2" data-vi="Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng Team Calendar Notes." data-en="You’re signed out of this device. Thank you for using Team Calendar Notes." data-ja="この端末からログアウトしました。Team Calendar Notes をご利用いただきありがとうございました。">Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng Team Calendar Notes.</p></div>
+ <ul class="dd-list au-rise" style="animation-delay:1.1s" id="ddList"></ul>
+ <div class="au-note info" style="text-align:left"><i data-icon="info" data-c="sm"></i><span><span data-vi="Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được." data-en="If you change your mind you can sign up again — but it’s a brand-new account; old data can’t be restored." data-ja="気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。">Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được.</span></span></div>
+ <button class="btn primary block" data-go="SCR-AUTH-LOGIN" data-t="fade"><span data-vi="Về màn hình đăng nhập" data-en="Back to sign in" data-ja="ログイン画面へ">Về màn hình đăng nhập</span></button>
+</div></div></div></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+function AUREADY(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+function $1(s,r){return (r||document).querySelector(s)}
+function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+function render(){
+  var st=TCN.params.state,ap=st==='apple',pend=st==='pending';
+  var rows=[
+   {ok:true,t:L('Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này','Profile and personal data erased from this device','プロフィールと個人データをこの端末から削除しました')},
+   {ok:!pend,t:pend?L('Thu hồi Sign in with Apple chưa xong — app sẽ thử lại khi có mạng và báo kết quả cho bạn','Revoking Sign in with Apple isn’t finished — we’ll retry when you’re online and tell you the result','Appleでサインインの解除が未完了です。接続後に再試行し、結果をお知らせします'):(ap?L('Đã thu hồi Sign in with Apple. Mục app này sẽ biến mất khỏi danh sách trong cài đặt Apple ID','Sign in with Apple revoked. This app will vanish from your Apple ID settings list','Appleでサインインを解除しました。Apple IDの設定の一覧からこのアプリが消えます'):L('Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn','Google sign-in access removed — the app keeps no token of yours','Googleのログイン許可を解除しました。トークンは保持されません'))},
+   {ok:true,t:L('Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team','You were removed from workspaces; what you wrote stays with the team','ワークスペースから退出しました。書いた内容はチームに残ります')},
+   {ok:true,t:L('Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư','Full server-side deletion finishes within the period in the Privacy Policy','サーバー側の完全削除は、プライバシーポリシーの期間内に完了します')}];
+  TCN.render('#ddList',rows.map(function(r,i){return '<li style="animation:au-rise .4s '+(1.2+i*.15)+'s var(--ease) both"><span class="au-tick '+(r.ok?'on':'run')+'" style="'+(r.ok?'':'background:var(--warn-soft);color:var(--warn)')+'">'+TCN.icon(r.ok?'check':'clock','sm')+'</span><span>'+r.t+'</span></li>'}).join(''));
+}
+$1('#ddV').addEventListener('click',function(){var v=this;v.innerHTML=v.innerHTML;});
+window.addEventListener('tcn:params',render);AUREADY(render);
+
+</script>
+</body>
+</html>

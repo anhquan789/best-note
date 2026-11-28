@@ -1,0 +1,143 @@
+/* _ct.css — kit riêng của khu 11-live-meeting, phần VÒNG ĐỜI / ĐIỀU PHỐI / PHÂN LUỒNG (START, JOIN, MODES, PEOPLE, HOST, END, OFFLINE).
+   Tiền tố ct-. Chỉ dùng biến CSS của tokens.css (không mã màu cứng). Nạp SAU components.css. */
+:root{--ct-stag:55ms;--ct-draw:var(--c2);--ct-type:var(--c5);--ct-watch:var(--c3)}
+:root[data-motion="reduce"]{--ct-stag:0ms}
+@media (prefers-reduced-motion:reduce){:root{--ct-stag:0ms}}
+
+/* ---------- Khung trang ---------- */
+.ct-page{width:100%;max-width:640px;margin:0 auto}
+.ct-page.wide{max-width:1040px}
+.ct-sec{margin:var(--s6) 0 var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:var(--s2)}
+.ct-sec:first-child{margin-top:var(--s2)}
+.ct-sec .n{margin-left:auto;text-transform:none;letter-spacing:0}
+.ct-sub{font-size:var(--t-sm);color:var(--ink-2);margin:0 0 var(--s3)}
+.ct-foot{flex:none;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);position:relative;z-index:10}
+.ct-foot .in{max-width:640px;margin:0 auto;display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center}
+.ct-foot .in.wide{max-width:1040px}
+.ct-foot .btn{flex:1 1 150px}
+.ct-foot .note{flex:1 1 100%;font-size:var(--t-xs);color:var(--ink-3);text-align:center}
+.ct-rise{animation:ctRise calc(var(--dur-3)*1.3) var(--ease) both;animation-delay:calc(var(--i,0)*var(--ct-stag))}
+@keyframes ctRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ct-pop{animation:ctPop var(--dur-3) var(--ease-spring) both}
+@keyframes ctPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.ct-out{animation:ctOut var(--dur-3) var(--ease) forwards;pointer-events:none}
+@keyframes ctOut{to{opacity:0;transform:scale(.8);}}
+.ct-shake{animation:ctShake var(--dur-3) linear}
+@keyframes ctShake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes ctBlink{50%{opacity:.25}}
+@keyframes ctSpin{to{transform:rotate(360deg)}}
+
+/* ---------- Thẻ, ghi chú giải thích (vì sao khóa) ---------- */
+.ct-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4);position:relative}
+.ct-card.tint{background:var(--primary-soft);box-shadow:none}
+.ct-why{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.ct-why>svg{margin-top:1px;color:var(--ink-3)}
+.ct-why.warn{background:var(--warn-soft);color:var(--warn)}.ct-why.warn>svg{color:var(--warn)}
+.ct-why.info{background:var(--info-soft);color:var(--info)}.ct-why.info>svg{color:var(--info)}
+.ct-why.ok{background:var(--success-soft);color:var(--success)}.ct-why.ok>svg{color:var(--success)}
+.ct-why.danger{background:var(--danger-soft);color:var(--danger)}.ct-why.danger>svg{color:var(--danger)}
+.ct-why a,.ct-why .lnk{font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.ct-why .grow{min-width:0}
+
+/* ---------- Huy hiệu TRỰC TIẾP ---------- */
+.ct-live-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:var(--r-pill);background:var(--danger);color:var(--bg);font-size:var(--t-xs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;flex:none}
+.ct-live-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:ctBlink 1.2s infinite}
+.ct-live-badge.idle{background:var(--surface-3);color:var(--ink-2)}.ct-live-badge.idle::before{animation:none}
+.ct-live-badge.off{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- Chế độ tham gia (draw / type / watch) ---------- */
+.ct-mode{--m:var(--ct-draw);display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px 0 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:750;color:var(--ink);background:color-mix(in srgb,var(--m) 15%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--m) 70%,transparent);white-space:nowrap;flex:none}
+.ct-mode svg.ic{width:15px;height:15px;color:var(--m)}
+.ct-mode.draw{--m:var(--ct-draw)}.ct-mode.type{--m:var(--ct-type)}.ct-mode.watch{--m:var(--ct-watch)}
+.ct-mode.lg{min-height:36px;font-size:var(--t-sm);padding:0 14px 0 10px}.ct-mode.lg svg.ic{width:18px;height:18px}
+.ct-mtile{--m:var(--ct-draw);width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--m) 18%,var(--surface));color:var(--m);flex:none;transition:background var(--dur-2),transform var(--dur-3) var(--ease-spring)}
+.ct-mtile.draw{--m:var(--ct-draw)}.ct-mtile.type{--m:var(--ct-type)}.ct-mtile.watch{--m:var(--ct-watch)}
+.ct-mtile.lockd{background:var(--surface-2);color:var(--ink-3)}
+
+/* ---------- Avatar có biểu tượng thiết bị ---------- */
+.ct-av{position:relative;display:inline-flex;flex:none}
+.ct-av .ct-dv{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--surface);color:var(--ink-2);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--surface),inset 0 0 0 1px var(--line)}
+.ct-av .ct-dv svg.ic{width:12px;height:12px;stroke-width:2.2}
+.ct-av .avatar{transition:box-shadow var(--dur-2)}
+.ct-av.on .avatar{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--success)}
+.ct-av.follow .avatar{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--primary)}
+.ct-av .pen{position:absolute;left:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:var(--ct-draw);color:var(--bg);display:flex;align-items:center;justify-content:center}
+.ct-av .pen svg.ic{width:11px;height:11px;stroke-width:2.4}
+
+/* ---------- Chỉ báo "đang vẽ / đang gõ" ---------- */
+.ct-act{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:650;color:var(--ink-2)}
+.ct-act .sq{width:26px;height:12px;overflow:visible}
+.ct-act .sq path{stroke:var(--ct-draw);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:ctSq 1.4s ease-in-out infinite}
+@keyframes ctSq{0%{stroke-dashoffset:60}60%,100%{stroke-dashoffset:0}}
+.ct-act .dt{display:inline-flex;gap:3px}
+.ct-act .dt i{width:5px;height:5px;border-radius:50%;background:var(--ct-type);animation:ctDt 1s infinite}
+.ct-act .dt i:nth-child(2){animation-delay:.15s}.ct-act .dt i:nth-child(3){animation-delay:.3s}
+@keyframes ctDt{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+:root[data-motion="reduce"] .ct-act .sq path{animation:none;stroke-dashoffset:0}
+:root[data-motion="reduce"] .ct-act .dt i,:root[data-motion="reduce"] .ct-live-badge::before{animation:none}
+
+/* ---------- Làn nội dung & mức quyền ---------- */
+.ct-lv{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 9px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:750;background:var(--surface-2);color:var(--ink-2);white-space:nowrap;transition:background var(--dur-2),color var(--dur-2)}
+.ct-lv svg.ic{width:14px;height:14px}
+.ct-lv.edit{background:var(--primary-soft);color:var(--primary)}
+.ct-lv.view{background:var(--info-soft);color:var(--info)}
+.ct-lv.part{background:var(--accent-soft);color:var(--warn)}
+.ct-lv.none{background:var(--surface-2);color:var(--ink-3)}
+.ct-pips{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2)}
+.ct-pip{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:650;color:var(--ink-2)}
+.ct-pip svg.ic{width:15px;height:15px}
+.ct-pip.edit svg.ic{color:var(--primary)}.ct-pip.view svg.ic{color:var(--info)}.ct-pip.none{color:var(--ink-3)}.ct-pip.part svg.ic{color:var(--warn)}
+
+/* ---------- Khung dây thiết bị ---------- */
+.ct-wire{display:block;width:100%;height:auto;overflow:visible}
+.ct-wire .dv{fill:var(--surface);stroke:var(--ink-3);stroke-width:1.5}
+.ct-wire .hd{fill:var(--surface-3)}
+.ct-wire .bd{fill:var(--surface-2)}
+.ct-wire .pn{fill:var(--surface-2)}
+.ct-wire .tb{fill:var(--surface-3)}
+.ct-wire .in{fill:var(--surface-2);stroke:var(--line);stroke-width:.8}
+.ct-wire .ch{fill:var(--surface-3)}
+.ct-wire .rx{fill:var(--surface-2)}
+.ct-wire .fl{fill:var(--ink-3);opacity:.7}
+.ct-wire .ln{fill:var(--ink-3);opacity:.45}
+.ct-wire .hdl{fill:var(--ink-3);opacity:.5}
+.ct-wire .tab{fill:var(--surface-3)}
+.ct-wire .tab.on{fill:var(--ink-3);opacity:.7}
+.ct-wire .dot{fill:var(--ink-3);opacity:.6}
+.ct-wire .pen{fill:none;stroke:var(--ink-3);stroke-width:1.5;stroke-linecap:round;opacity:.7}
+.ct-wire .act{fill:color-mix(in srgb,var(--m) 22%,var(--surface));stroke:var(--m);stroke-width:1.1}
+.ct-wire .act.fl{fill:var(--m);stroke:none;opacity:1}
+.ct-wire .actpen{fill:none;stroke:var(--m);stroke-width:1.7;stroke-linecap:round}
+.ct-wire .lk{fill:var(--ink-3);opacity:.75}
+.ct-wire .w{animation:ctWire calc(var(--dur-3)*1.4) var(--ease-spring) both;animation-delay:calc(var(--i,0)*30ms);transform-box:fill-box;transform-origin:center}
+:root[data-motion="reduce"] .ct-wire .w{animation:none}
+@keyframes ctWire{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+
+/* ---------- Bảng trạng thái nhỏ / khay thử ---------- */
+.ct-demo{margin-top:var(--s6);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);background:transparent}
+.ct-demo summary{display:flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s4);font-size:var(--t-sm);font-weight:700;color:var(--ink-3);cursor:pointer;list-style:none}
+.ct-demo summary::-webkit-details-marker{display:none}
+.ct-demo summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform var(--dur-2)}
+.ct-demo[open] summary::after{transform:rotate(225deg)}
+.ct-demo .b{display:flex;flex-wrap:wrap;gap:var(--s2);padding:0 var(--s4) var(--s4)}
+.ct-demo .b .btn{flex:1 1 150px}
+.ct-demo .t{flex:1 1 100%;font-size:var(--t-xs);color:var(--ink-3)}
+.ct-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:ctSpin .8s linear infinite;flex:none}
+
+/* ---------- Chip bấm được (nhóm lựa chọn) ---------- */
+.ct-pillbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-sm);font-weight:650;color:var(--ink-2);white-space:nowrap;flex:none;box-shadow:inset 0 0 0 1.5px transparent;transition:background var(--dur-1),box-shadow var(--dur-1),transform var(--dur-1)}
+.ct-pillbtn:active{transform:scale(.97)}
+.ct-pillbtn.on{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.ct-pillbtn .n{font-size:var(--t-xs);font-weight:800;min-width:20px;height:20px;border-radius:10px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink-2)}
+.ct-pillbtn.on .n{background:var(--primary);color:var(--primary-ink)}
+.ct-scroll{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:2px 2px var(--s2);margin:0 -2px}
+.ct-scroll::-webkit-scrollbar{display:none}
+.ct-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.ct-wire .lkp{fill:none;stroke:var(--ink-3);stroke-width:1;opacity:.75}
+/* danh sách mời */
+.ct-invlist{display:flex;flex-direction:column;gap:var(--s2)}
+.ct-inv{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s3);border-radius:var(--r-md);background:var(--surface-2);flex-wrap:wrap}
+.ct-inv .grow{flex:1 1 140px}
+.ct-inv .btn{flex:none}
+.ls-go{min-height:60px;font-size:var(--t-h);gap:var(--s3)}

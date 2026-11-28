@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tạo / sửa sự kiện</title>
+<meta name="scr-id" content="SCR-CAL-EDIT">
+<meta name="scr-title" content="Tạo / sửa sự kiện">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0704,US-0705,US-0710,US-0711,US-0703,US-0706,US-0707,US-0708,US-0712,US-0714">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,edit,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.ed-title{min-height:60px;font-size:var(--t-title);font-weight:700;letter-spacing:-.01em;border-radius:var(--r-lg)}
+.ed-sec{margin-top:var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.ed-r{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s4);width:100%;text-align:left}
+.ed-r+.ed-r,.ed-r+.ed-times,.ed-times+.ed-r,.ed-sec>div+.ed-r{box-shadow:inset 0 1px 0 var(--line)}
+.ed-r:active{background:var(--surface-2)}
+.ed-r>svg{color:var(--ink-3)}
+.ed-r .txt{flex:1;min-width:0}.ed-r .t2{font-size:var(--t-xs);color:var(--ink-3)}.ed-r .v{font-weight:650;word-break:break-word}
+.ed-r .v.ph{color:var(--ink-3);font-weight:500}
+.ed-r .chev{color:var(--ink-3)}
+.ed-times{overflow:hidden;max-height:320px;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-2)}
+.ed-times.off{max-height:0;opacity:0;visibility:hidden;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-2),visibility 0s var(--dur-3)}
+.ed-tr{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s4);flex-wrap:wrap;min-height:60px}
+.ed-tr .lb{width:72px;font-size:var(--t-sm);color:var(--ink-3);font-weight:650}
+.ed-tr .chip{min-height:44px;font-size:var(--t-body);font-weight:700;background:var(--surface-2)}
+.ed-tr .chip.err{background:var(--danger-soft);color:var(--danger)}
+.ed-tr .grow{flex:1}
+.ed-mini{max-height:0;overflow:hidden;transition:max-height var(--dur-3) var(--ease);padding:0 var(--s2)}
+.ed-mini.open{max-height:420px;padding-bottom:var(--s2)}
+.ed-mini .month-grid .day{min-height:44px}
+.ed-tz{display:block;font-size:var(--t-xs);color:var(--info);font-weight:600}
+.ed-bar{display:flex;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--surface);border-top:1px solid var(--line);flex:none;justify-content:center}
+.ed-bar .btn{flex:1;max-width:360px}
+.ed-sw{margin-left:auto}
+.cal-sw-row{display:flex;align-items:center;gap:var(--s3);padding:0 var(--s2) 0 var(--s4);min-height:56px}
+.cal-sw-row .txt{flex:1;min-width:0}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-CAL-MONTH" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button>
+    <h1 class="title" id="ttl"></h1>
+    <button class="btn text" id="saveTop" data-role-min="editor" data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — lưu trên máy, đồng bộ khi có mạng" data-en="Offline — saves on this device, syncs when online" data-ja="オフライン — 端末に保存し、接続後に同期します">Ngoại tuyến — lưu trên máy, đồng bộ khi có mạng</span></div>
+  <div class="content pad">
+    <div class="cal-narrow">
+      <div class="cal-lock mb4" data-role-max="commenter"><i data-icon="lock" data-c="sm"></i><span data-vi="Bạn chỉ có quyền xem lịch nên các ô bên dưới bị khóa." data-en="You have view-only access, so the fields below are locked." data-ja="閲覧のみの権限のため、以下の項目はロックされています。">Bạn chỉ có quyền xem lịch nên các ô bên dưới bị khóa.</span></div>
+      <div id="form" data-role-min="editor" data-role-mode="lock">
+        <div class="field">
+          <input class="input ed-title" id="title" autocomplete="off" data-ph-vi="Tên sự kiện" data-ph-en="Event name" data-ph-ja="予定のタイトル" placeholder="Tên sự kiện" aria-label="Tên sự kiện" data-al-vi="Tên sự kiện" data-al-en="Event name" data-al-ja="予定のタイトル">
+          <span class="hint error" id="tErr" style="display:none"></span>
+        </div>
+
+        <div class="ed-sec">
+          <div class="cal-sw-row"><i data-icon="sun"></i><span class="txt bold" data-vi="Cả ngày" data-en="All-day" data-ja="終日">Cả ngày</span><span class="switch-hit"><span class="switch" id="swAll" role="switch" aria-checked="false" tabindex="0" data-al-vi="Cả ngày" data-al-en="All-day" data-al-ja="終日" aria-label="Cả ngày"></span></span></div>
+          <div class="ed-tr" id="rowDate" style="box-shadow:inset 0 1px 0 var(--line)">
+            <span class="lb" data-vi="Ngày" data-en="Date" data-ja="日付">Ngày</span>
+            <button class="chip" id="dateChip" aria-expanded="false"></button>
+          </div>
+          <div class="ed-mini" id="mini"></div>
+          <div class="ed-times" id="times">
+            <div class="ed-tr" style="box-shadow:inset 0 1px 0 var(--line)"><span class="lb" data-vi="Bắt đầu" data-en="Starts" data-ja="開始">Bắt đầu</span><button class="chip" id="sChip"></button></div>
+            <div class="ed-tr" style="box-shadow:inset 0 1px 0 var(--line)"><span class="lb" data-vi="Kết thúc" data-en="Ends" data-ja="終了">Kết thúc</span><button class="chip" id="eChip"></button><span class="hint" id="durTxt"></span></div>
+            <div style="padding:0 var(--s4) var(--s3)"><span class="hint error" id="eErr" style="display:none"></span></div>
+          </div>
+        </div>
+
+        <div class="ed-sec" id="rows"></div>
+
+        <div class="ed-sec"><div class="cal-sw-row"><i data-icon="note"></i><span class="txt"><span class="bold" style="display:block" data-vi="Tạo ghi chú sự kiện (tờ họp)" data-en="Create event note (meeting sheet)" data-ja="予定のノートを作成（議事）">Tạo ghi chú sự kiện (tờ họp)</span><span class="t-xs muted" style="display:block" data-vi="Giờ, địa điểm, người tham gia tự cập nhật trong ghi chú" data-en="Time, place and attendees stay up to date in the note" data-ja="日時・場所・参加者がノートに自動反映されます">Giờ, địa điểm, người tham gia tự cập nhật trong ghi chú</span></span><span class="switch-hit"><span class="switch on" id="swNote" role="switch" aria-checked="true" tabindex="0" data-al-vi="Tạo ghi chú sự kiện" data-al-en="Create event note" data-al-ja="予定のノートを作成" aria-label="Tạo ghi chú sự kiện"></span></span></div></div>
+
+        <button class="btn danger-soft block mt4" id="delBtn" data-role-min="editor" data-go="SCR-CAL-DELETE" data-t="up" style="display:none"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa sự kiện" data-en="Delete event" data-ja="予定を削除">Xóa sự kiện</span></button>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+  </div>
+  <div class="ed-bar" data-role-min="editor">
+    <button class="btn primary" id="saveBtn" data-goal="event-save-click"><i data-icon="check" data-c="sm"></i><span data-vi="Lưu sự kiện" data-en="Save event" data-ja="予定を保存">Lưu sự kiện</span></button>
+  </div>
+</div></div>
+
+<div class="dialog" id="dScope">
+  <h3 data-vi="Áp dụng thay đổi cho…" data-en="Apply changes to…" data-ja="変更の適用範囲">Áp dụng thay đổi cho…</h3>
+  <div class="col" style="gap:0;margin-top:var(--s3)">
+    <button class="cal-opt opt on" data-group="sc" data-v="this" role="radio" aria-checked="true"><span class="radio on"></span><span class="txt"><span class="t1" data-vi="Chỉ sự kiện này" data-en="This event only" data-ja="この予定のみ">Chỉ sự kiện này</span></span></button>
+    <button class="cal-opt opt" data-group="sc" data-v="future" role="radio" aria-checked="false"><span class="radio"></span><span class="txt"><span class="t1" data-vi="Sự kiện này và các lần sau" data-en="This and following events" data-ja="この予定以降すべて">Sự kiện này và các lần sau</span></span></button>
+    <button class="cal-opt opt" data-group="sc" data-v="all" role="radio" aria-checked="false"><span class="radio"></span><span class="txt"><span class="t1" data-vi="Tất cả các lần" data-en="All events in the series" data-ja="シリーズのすべて">Tất cả các lần</span></span></button>
+  </div>
+  <div class="d-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="scOk" data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params;
+var d=load(),isEdit=!!d.oid,miniView=null,scope='this';
+function load(){
+  var s=CAL.store('draft');
+  if(P.state==='edit'){var ev=CAL.byOid('e1@'+CAL.key(CAL.today));var x=CAL.draftFromEvent(ev);CAL.saveDraft(x,{_fresh:false,_inflow:false});return x}
+  if(s&&(s._fresh||s._inflow)){s._fresh=false;s._inflow=false;CAL.store('draft',s);return s}
+  var x2=CAL.defDraft();CAL.store('draft',null);return x2;
+}
+function save(){CAL.saveDraft(d)}
+function val(){d.title=$('#title').value}
+function rows(){
+  var z=CAL.zone(d.tz),dv=CAL.delta(d.tz),h='';
+  function row(k,icon,label,v,ph,extra){return '<button class="ed-r" data-k="'+k+'">'+TCN.icon(icon)+'<span class="txt"><span class="t2" style="display:block">'+esc(label)+'</span><span class="v'+(ph?' ph':'')+'" style="display:block">'+v+'</span>'+(extra||'')+'</span>'+TCN.icon('chevron_r','sm').replace('class="ic ','class="ic chev ')+'</button>'}
+  var w=d.allDay?null:CAL.toDev(d.date,d.s,d.tz);
+  h+=row('tz','globe',L({vi:'Múi giờ',en:'Time zone',ja:'タイムゾーン'}),esc(CAL.zname(z)+' · '+CAL.utc(z.off)),false,(!d.allDay&&d.tz!=='hn'?'<span class="ed-tz">'+esc(L({vi:'Giờ của bạn: ',en:'Your time: ',ja:'あなたの時刻：'})+CAL.range(w.s,w.s+d.e-d.s))+'</span>':''));
+  h+=row('rep','repeat',L({vi:'Lặp lại',en:'Repeat',ja:'繰り返し'}),esc(CAL.repText(d.rep,CAL.parse(d.date))),d.rep.k==='none');
+  h+=row('att','users',L({vi:'Người tham gia',en:'Attendees',ja:'参加者'}),CAL.avStack(d.att,4)+' '+esc(L({vi:d.att.length+' người',en:d.att.length+(d.att.length===1?' person':' people'),ja:d.att.length+'人'})),false);
+  h+=row('loc','map_pin',L({vi:'Địa điểm',en:'Location',ja:'場所'}),d.loc?esc(d.loc):esc(L({vi:'Thêm địa điểm hoặc liên kết họp',en:'Add a place or meeting link',ja:'場所または会議リンクを追加'})),!d.loc);
+  h+=row('color','palette',L({vi:'Màu',en:'Color',ja:'色'}),'<span style="color:var(--c'+d.color+')" aria-hidden="true">'+CAL.colors[d.color-1].g+'</span> '+esc(CAL.cname(d.color)),false);
+  h+=row('remind','alarm',L({vi:'Lời nhắc',en:'Reminder',ja:'リマインダー'}),esc(CAL.remindText(d.remind)),false);
+  TCN.render('#rows',h);
+}
+function times(){
+  var tm=$('#times');tm.classList.toggle('off',!!d.allDay);
+  $('#sChip').textContent=CAL.t(d.s);$('#eChip').textContent=CAL.t(d.e);
+  $('#durTxt').textContent=d.e>d.s?CAL.dur(d.e-d.s):'';
+  $('#dateChip').textContent=CAL.fmt(CAL.parse(d.date),'full');
+  var bad=!d.allDay&&d.e<=d.s;$('#eChip').classList.toggle('err',bad);
+  var ee=$('#eErr');ee.style.display=bad?'block':'none';ee.textContent=L({vi:'Giờ kết thúc phải sau giờ bắt đầu.',en:'End time must be after the start time.',ja:'終了時刻は開始時刻より後にしてください。'});
+  $('#swAll').classList.toggle('on',!!d.allDay);$('#swAll').setAttribute('aria-checked',!!d.allDay);
+  $('#swNote').classList.toggle('on',!!d.noteDoc);
+}
+function mini(){
+  var f=miniView,sel=d.date,h='<div class="row" style="justify-content:space-between;padding:var(--s2) var(--s2) 0"><button class="icon-btn" id="mP" aria-label="'+esc(L({vi:'Tháng trước',en:'Previous month',ja:'前の月'}))+'">'+TCN.icon('chevron_l')+'</button><b>'+esc(CAL.fmt(f,'month'))+'</b><button class="icon-btn" id="mN" aria-label="'+esc(L({vi:'Tháng sau',en:'Next month',ja:'次の月'}))+'">'+TCN.icon('chevron_r')+'</button></div><div class="month-grid">',i,start=CAL.weekStart(f);
+  for(i=0;i<7;i++)h+='<div class="dow">'+CAL.dowS((i+CAL.wso())%7)+'</div>';
+  for(i=0;i<42;i++){var x=CAL.add(start,i),k=CAL.key(x);h+='<button class="day'+(x.getMonth()!==f.getMonth()?' out':'')+(CAL.isToday(x)?' today':'')+(k===sel?' sel':'')+'" data-d="'+k+'" aria-label="'+esc(CAL.fmt(x,'mid'))+'"><span class="n">'+x.getDate()+'</span></button>'}
+  TCN.render('#mini',h+'</div>');
+}
+function title(){$('#ttl').textContent=isEdit?L({vi:'Sửa sự kiện',en:'Edit event',ja:'予定を編集'}):L({vi:'Sự kiện mới',en:'New event',ja:'新しい予定'})}
+function draw(){
+  $('#title').value=d.title||'';title();times();rows();
+  $('#delBtn').style.display=isEdit?'':'none';
+}
+function go(id,fl){val();CAL.saveDraft(d,fl);CAL.sub(id)}
+$('#rows').addEventListener('click',function(e){
+  var r=e.target.closest('.ed-r');if(!r)return;
+  var m={tz:'SCR-CAL-TZ',rep:'SCR-CAL-REPEAT',att:'SCR-CAL-INVITEES',loc:'SCR-CAL-LOCATION',color:'SCR-CAL-COLOR',remind:'SCR-NOTIF-REMINDER'};
+  go(m[r.getAttribute('data-k')]);
+});
+$('#sChip').addEventListener('click',function(){go('SCR-CAL-TIME',{_edit:'s'})});
+$('#eChip').addEventListener('click',function(){go('SCR-CAL-TIME',{_edit:'e'})});
+$('#dateChip').addEventListener('click',function(){
+  var o=$('#mini').classList.toggle('open');this.setAttribute('aria-expanded',o);
+  if(o){miniView=new Date(CAL.parse(d.date).getFullYear(),CAL.parse(d.date).getMonth(),1);mini()}
+});
+$('#mini').addEventListener('click',function(e){
+  if(e.target.closest('#mP')){miniView=CAL.addM(miniView,-1);mini();return}
+  if(e.target.closest('#mN')){miniView=CAL.addM(miniView,1);mini();return}
+  var b=e.target.closest('.day');if(!b)return;d.date=b.getAttribute('data-d');save();$('#mini').classList.remove('open');$('#dateChip').setAttribute('aria-expanded','false');times();rows();
+});
+document.addEventListener('tcn:change',function(e){
+  if(e.target.id==='swAll'){d.allDay=e.target.classList.contains('on');save();times();rows()}
+  if(e.target.id==='swNote'){d.noteDoc=e.target.classList.contains('on');save()}
+  if(e.target.closest&&e.target.closest('#dScope'))scope=e.target.getAttribute('data-v')||scope;
+});
+$('#title').addEventListener('input',function(){this.classList.remove('error');$('#tErr').style.display='none'});
+function bad(msg){
+  var t=$('#title');t.classList.add('error');var e=$('#tErr');e.textContent=msg;e.style.display='block';t.scrollIntoView({block:'center'});t.focus();
+}
+function commit(sc){
+  val();
+  if(isEdit){
+    CAL.delEvent(d.oid,sc==='all'?'all':sc==='future'?'future':'this');
+    CAL.saveEvent(Object.assign({},d,sc==='all'?{}:{}));
+    TCN.toast({vi:'Đã cập nhật sự kiện. Người tham gia sẽ nhận thông báo.',en:'Event updated. Attendees will be notified.',ja:'予定を更新しました。参加者に通知されます。'});
+  }else{
+    var ev=CAL.saveEvent(d);CAL.sel(CAL.parse(ev.date));
+    TCN.toast(P.offline==='1'?{vi:'Đã lưu trên máy — sẽ đồng bộ khi có mạng',en:'Saved on this device — will sync when online',ja:'端末に保存しました。接続後に同期されます'}:{vi:'Đã tạo “'+ev.title+'”',en:'Created “'+ev.title+'”',ja:'「'+ev.title+'」を作成しました'});
+  }
+  TCN.goal(isEdit?'event-edit':'event-create');
+  setTimeout(function(){TCN.go('SCR-CAL-DAY','fade')},350);
+}
+function trySave(){
+  if(!TCN.can('editor'))return;val();
+  if(!d.title.trim()){bad(L({vi:'Nhập tên sự kiện trước khi lưu.',en:'Enter an event name before saving.',ja:'保存する前に予定名を入力してください。'}));return}
+  if(!d.allDay&&d.e<=d.s){times();$('#eChip').scrollIntoView({block:'center'});return}
+  if(isEdit&&d.rep&&d.rep.k!=='none'){TCN.open('dScope');return}
+  commit('this');
+}
+$('#saveBtn').addEventListener('click',trySave);$('#saveTop').addEventListener('click',trySave);
+$('#scOk').addEventListener('click',function(){TCN.close();commit(scope)});
+$('#dScope').addEventListener('click',function(e){var o=e.target.closest('.opt');if(o)scope=o.getAttribute('data-v')});
+$('#delBtn').addEventListener('click',function(){if(d.oid)CAL.store('cur',d.oid)});
+window.addEventListener('pageshow',function(e){if(e.persisted){d=CAL.draft();isEdit=!!d.oid;draw()}});
+window.addEventListener('tcn:params',function(){val();draw()});
+draw();
+if(P.state==='error'){setTimeout(function(){d.title='';$('#title').value='';bad(L({vi:'Nhập tên sự kiện trước khi lưu.',en:'Enter an event name before saving.',ja:'保存する前に予定名を入力してください。'}));d.e=d.s;times()},400)}
+})();
+</script>
+</body>
+</html>

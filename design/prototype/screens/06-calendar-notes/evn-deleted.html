@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sự kiện đã xóa — ghi chú vẫn còn</title>
+<meta name="scr-id" content="SCR-EVN-DELETED">
+<meta name="scr-title" content="Sự kiện đã xóa, ghi chú vẫn còn">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0805,US-0804">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,blank,loading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.ed-ban{display:flex;gap:var(--s3);align-items:flex-start;border-radius:var(--r-lg);padding:var(--s4);background:var(--warn-soft);color:var(--warn);transition:background var(--dur-3),color var(--dur-3)}
+.ed-ban.ok{background:var(--success-soft);color:var(--success)}
+.ed-ban .t{font-weight:750;color:inherit}
+.ed-ban .s{font-size:var(--t-sm);color:var(--ink-2);margin-top:2px}
+.ed-ban .badge{margin-top:6px}
+.ed-ghost{position:relative;border:1.5px dashed var(--ink-3);border-radius:var(--r-md);padding:var(--s3) var(--s4);display:flex;gap:var(--s3);align-items:center;color:var(--ink-3);background:var(--surface-2);transition:all var(--dur-3) var(--ease)}
+.ed-ghost .tt{font-weight:700;text-decoration:line-through;text-decoration-thickness:2px;color:var(--ink-2);overflow-wrap:anywhere}
+.ed-ghost .ic{width:40px;height:40px;border-radius:12px;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;flex:none}
+.ed-ghost.shake{animation:ed-shake .5s}
+@keyframes ed-shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.ed-evc{animation:cn-in var(--dur-3) var(--ease) both}
+.ed-sec{font-size:var(--t-xs);font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:var(--s4) 0 var(--s2)}
+.ed-li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ed-li:last-child{border-bottom:0}.ed-li svg{color:var(--accent);margin-top:2px}
+.ed-acts{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s4)}
+.ed-replay{margin-top:var(--s5)}
+.ed-stage{position:relative;height:190px;border-radius:var(--r-lg);background:var(--surface-2);overflow:hidden;margin-top:var(--s2)}
+.ed-cal,.ed-note,.ed-list{position:absolute;border-radius:12px;background:var(--surface);box-shadow:var(--shadow-1);padding:8px 10px;font-size:var(--t-xs);font-weight:700;transition:all .9s var(--ease)}
+.ed-cal{left:12px;top:12px;width:52%;border-left:5px solid var(--c1)}
+.ed-cal.gone{opacity:.25;filter:grayscale(1);text-decoration:line-through}
+.ed-cal.gone::after{content:"";position:absolute;right:8px;top:6px;width:16px;height:16px}
+.ed-note{left:calc(52% - 40px);top:46px;width:56%;border-left:5px solid var(--accent);z-index:3}
+.ed-note.fall{left:12px;top:112px;width:calc(100% - 24px);transform:none}
+.ed-list{left:12px;right:12px;bottom:12px;top:100px;opacity:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.ed-list.show{opacity:1}
+.ed-tag{display:inline-block;margin-left:6px;background:var(--warn-soft);color:var(--warn);border-radius:var(--r-pill);padding:1px 8px;opacity:0;transition:opacity .5s .6s}
+.ed-note.fall .ed-tag{opacity:1}
+.ed-cap{position:absolute;left:12px;right:12px;top:8px;text-align:center;font-size:var(--t-xs);color:var(--ink-3);font-weight:650;opacity:0;transition:opacity .4s}
+.ed-pick{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:60px;padding:8px 4px;text-align:left}
+.ed-pick+.ed-pick{border-top:1px solid var(--line)}
+.ed-pick:active{background:var(--surface-2)}
+.ed-pick .bar{width:5px;align-self:stretch;border-radius:3px;flex:none;margin:6px 0}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Ghi chú" data-en="Note" data-ja="ノート">Ghi chú</h1>
+    <button class="icon-btn" data-menu="mMore" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — ghi chú không mất dù sự kiện bị xóa ở máy khác" data-en="Offline — the note is safe even if the event was deleted on another device" data-ja="オフライン — 他の端末で予定が削除されてもノートは失われません">Ngoại tuyến — ghi chú không mất dù sự kiện bị xóa ở máy khác</span></div>
+
+  <div class="content">
+    <div class="cn-wrap" data-state-show="loading">
+      <div class="skel" style="height:96px;border-radius:16px"></div><div class="skel" style="height:56px;margin-top:12px;border-radius:12px"></div><div class="skel" style="height:200px;margin-top:12px;border-radius:16px"></div>
+    </div>
+    <div class="cn-wrap" data-state-hide="loading" id="main">
+      <div class="ed-ban" id="ban"></div>
+      <div class="mt4" id="head"></div>
+
+      <div class="cn-paper mt4" id="paper"></div>
+
+      <div class="ed-acts" id="acts">
+        <div class="cn-edit-only" data-role-min="editor" id="actsBtns" style="display:flex;flex-direction:column;gap:var(--s2)">
+          <button class="btn primary block" data-open="mPick" data-goal="orphan-relink"><i data-icon="link" data-c="sm"></i><span data-vi="Gắn vào sự kiện khác" data-en="Attach to another event" data-ja="別の予定に紐づける">Gắn vào sự kiện khác</span></button>
+          <button class="btn tonal block" id="btnKeep"><i data-icon="note" data-c="sm"></i><span data-vi="Giữ làm ghi chú độc lập" data-en="Keep as a standalone note" data-ja="独立したノートとして保持">Giữ làm ghi chú độc lập</span></button>
+        </div>
+        <p class="t-sm muted tc" data-role-max="commenter" data-vi="Bạn chỉ có quyền xem nên chưa thể gắn lại hay đổi ghi chú." data-en="You have view-only access, so you can’t re-attach or change the note." data-ja="閲覧のみの権限のため、紐づけ直しや変更はできません。">Bạn chỉ có quyền xem nên chưa thể gắn lại hay đổi ghi chú.</p>
+      </div>
+
+      <div class="ed-replay">
+        <button class="cn-link" id="btnReplay"><i data-icon="play" data-c="sm"></i><span data-vi="Xem lại điều gì đã xảy ra" data-en="Replay what happened" data-ja="何が起きたか見る">Xem lại điều gì đã xảy ra</span></button>
+        <div class="ed-stage hide" id="stage">
+          <div class="ed-cap" id="cap"></div>
+          <div class="ed-cal" id="stCal"></div>
+          <div class="ed-list" id="stList"></div>
+          <div class="ed-note" id="stNote"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="menu" id="mMore">
+  <button class="mi" data-open="mRestore" data-role-min="editor"><i data-icon="refresh"></i><span data-vi="Khôi phục sự kiện từ thùng rác" data-en="Restore the event from Trash" data-ja="ゴミ箱から予定を復元">Khôi phục sự kiện từ thùng rác</span></button>
+  <button class="mi" data-go="SCR-NOTE-TRASH"><i data-icon="trash"></i><span data-vi="Mở thùng rác" data-en="Open Trash" data-ja="ゴミ箱を開く">Mở thùng rác</span></button>
+  <button class="mi" data-go="SCR-EDIT-NOTE"><i data-icon="edit"></i><span data-vi="Mở trong trình soạn thảo" data-en="Open in the editor" data-ja="エディタで開く">Mở trong trình soạn thảo</span></button>
+</div>
+
+<div class="sheet" id="mPick">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Gắn vào sự kiện nào?" data-en="Attach to which event?" data-ja="どの予定に紐づけますか？">Gắn vào sự kiện nào?</div>
+  <div class="sheet-body"><div class="search" style="margin-bottom:var(--s2)"><i data-icon="search" data-c="sm"></i><input id="pq" data-ph-vi="Tìm sự kiện" data-ph-en="Search events" data-ph-ja="予定を検索" placeholder="Tìm sự kiện"></div><div id="pickList"></div>
+  <p class="hint" data-vi="Mỗi sự kiện chỉ có một ghi chú. Sự kiện đã có ghi chú không hiện ở đây." data-en="Each event has only one note. Events that already have a note aren’t listed." data-ja="予定ごとにノートは1つです。すでにノートのある予定は表示されません。">Mỗi sự kiện chỉ có một ghi chú. Sự kiện đã có ghi chú không hiện ở đây.</p></div>
+</div>
+<div class="dialog" id="mRestore">
+  <h3 data-vi="Khôi phục sự kiện?" data-en="Restore the event?" data-ja="予定を復元しますか？">Khôi phục sự kiện?</h3>
+  <p data-vi="Sự kiện quay lại lịch đúng giờ cũ và ghi chú này tự gắn lại với nó." data-en="The event returns to the calendar at its old time and this note reattaches to it." data-ja="予定は元の時間でカレンダーに戻り、このノートも自動で紐づきます。">Sự kiện quay lại lịch đúng giờ cũ và ghi chú này tự gắn lại với nó.</p>
+  <div class="d-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="doRestore" data-close data-vi="Khôi phục" data-en="Restore" data-ja="復元">Khôi phục</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var T=CN.T,esc=CN.esc,$=TCN.$;
+var mode='deleted',attached=null,blank=TCN.params.state==='blank';
+var EVS=[{id:'e5',t:'Retro sprint 13',w:{vi:'Hôm nay · 16:30',en:'Today · 16:30',ja:'今日 · 16:30'},c:4},{id:'e4',t:'Review thiết kế màn hình',w:{vi:'Hôm nay · 15:00',en:'Today · 15:00',ja:'今日 · 15:00'},c:2},{id:'e2',t:'Gặp khách hàng Kuma',w:{vi:'Hôm nay · 11:30',en:'Today · 11:30',ja:'今日 · 11:30'},c:3},{id:'e8',t:'Workshop 日本語 UI',w:{vi:'Thứ Tư · 14:00',en:'Wed · 14:00',ja:'水 · 14:00'},c:3}];
+var GONE='Workshop thiết kế sprint 13';
+function rBan(){
+  var b=$('#ban');b.className='ed-ban'+(mode==='deleted'?'':' ok');
+  var h;
+  if(mode==='deleted')h=TCN.icon('trash')+'<div><div class="t">'+T('Sự kiện đã bị xóa — ghi chú vẫn còn','The event was deleted — the note is still here','予定は削除されました — ノートは残っています')+'</div><div class="s">'+T('Linh Trần đã xóa sự kiện lúc 14:20, 24/10. Nội dung team đã viết không bị mất.','Linh Trần deleted the event at 14:20 on Oct 24. Nothing your team wrote was lost.','Linh Trầnが10/24 14:20に予定を削除。チームが書いた内容は失われていません。')+'</div><span class="badge warn">'+T('Giả định thiết kế — xác nhận ở G1','Design assumption — to confirm at G1','設計上の仮定 — G1で確認')+'</span></div>';
+  else if(mode==='attached')h=TCN.icon('check')+'<div><div class="t">'+T('Đã gắn vào “'+attached.t+'”','Attached to “'+attached.t+'”','「'+attached.t+'」に紐づけました')+'</div><div class="s">'+T('Ghi chú lại hiện trong sự kiện đó. Mọi người mở sự kiện sẽ vào cùng ghi chú này.','The note now lives inside that event. Everyone opening the event sees this note.','ノートはその予定の中に表示されます。予定を開く全員が同じノートを見ます。')+'</div></div>';
+  else if(mode==='restored')h=TCN.icon('check')+'<div><div class="t">'+T('Đã khôi phục sự kiện','Event restored','予定を復元しました')+'</div><div class="s">'+T('Ghi chú đã tự gắn lại với sự kiện cũ.','The note reattached to the original event.','ノートは元の予定に自動で紐づきました。')+'</div></div>';
+  else h=TCN.icon('check')+'<div><div class="t">'+T('Đã chuyển thành ghi chú độc lập','Now a standalone note','独立したノートになりました')+'</div><div class="s">'+T('Ghi chú nằm trong danh sách Ghi chú, không còn gắn với sự kiện nào.','The note lives in your Notes list and is no longer tied to an event.','ノートは一覧に残り、予定とは紐づきません。')+'</div></div>';
+  TCN.render('#ban',h);
+}
+function rHead(){
+  var h;
+  if(mode==='deleted')h='<div class="ed-ghost" id="ghost"><span class="ic">'+TCN.icon('calendar')+'</span><div class="grow"><div class="tt">'+GONE+'</div><div class="t-xs">'+T('Sự kiện gắn trước đây · 23/10 · 14:00 – 15:30','Previously attached event · Oct 23 · 14:00 – 15:30','以前紐づいていた予定 · 10/23 · 14:00 – 15:30')+'</div></div></div>';
+  else if(mode==='attached'||mode==='restored'){var e=mode==='restored'?{t:GONE,c:1}:attached;h='<div class="cn-evc ed-evc cn-flash" style="--cx:var(--c'+(e.c||1)+')"><div class="t-xs bold muted" style="text-transform:uppercase;letter-spacing:.05em">'+TCN.icon('link','sm')+' '+T('Từ sự kiện · tự cập nhật','From the event · updates itself','予定から自動更新')+'</div><div class="t-h bold mt2">'+esc(e.t)+'</div><div class="t-sm soft">'+(e.w?TCN.t(e.w):T('23/10 · 14:00 – 15:30','Oct 23 · 14:00 – 15:30','10/23 · 14:00 – 15:30'))+'</div></div>'}
+  else h='<div class="row"><span class="badge info">'+TCN.icon('note','sm')+T('Ghi chú độc lập','Standalone note','独立したノート')+'</span><span class="t-xs muted">'+T('Trước đây gắn với “'+GONE+'”','Formerly attached to “'+GONE+'”','以前は「'+GONE+'」に紐づき')+'</span></div>';
+  TCN.render('#head',h);
+}
+function rPaper(){
+  var h;
+  if(blank)h='<div class="tc" style="padding:var(--s4) 0"><div class="muted">'+TCN.icon('note','lg')+'</div><div class="bold mt2">'+T('Ghi chú này còn trống','This note is empty','このノートは空です')+'</div><p class="t-sm muted mt2">'+T('Vì chưa có nội dung, ghi chú có thể tự bị dọn theo quy tắc thùng rác. Chạm bên dưới để giữ lại.','With no content, it may be cleaned up under the Trash rules. Tap below to keep it.','内容がないため、ゴミ箱のルールに従って自動削除される場合があります。残す場合は下をタップ。')+'</p></div>';
+  else h='<div class="t-title bold">'+T('Biên bản workshop thiết kế','Design workshop minutes','デザインワークショップ議事録')+'</div><div class="ed-sec">'+T('Quyết định','Decisions','決定事項')+'</div>'+
+   '<div class="ed-li">'+TCN.icon('flag','sm')+'<div>'+T('Giữ bảng màu “mực & giấy” cho bản 1.0.','Keep the “ink & paper” palette for 1.0.','1.0では「インクと紙」の配色を維持。')+'</div></div>'+
+   '<div class="ed-li">'+TCN.icon('flag','sm')+'<div>'+T('Ghi chú sự kiện làm đủ trên điện thoại trước.','Event notes ship fully on phones first.','予定のノートはまずスマホで完全対応。')+'</div></div>'+
+   '<div class="ed-sec">'+T('Việc cần làm','Action items','やること')+'</div>'+
+   '<div class="ed-li">'+TCN.icon('checklist','sm')+'<div>'+T('Hà vẽ lại màn hình “Một ngày”','Hà redraws the “One day” screen','Hàが「1日」画面を描き直す')+'</div></div>'+
+   '<div class="ed-li">'+TCN.icon('checklist','sm')+'<div>'+T('田中さん kiểm tra bản dịch tiếng Nhật','Tanaka checks the Japanese copy','田中さんが日本語の文言を確認')+'</div></div>';
+  TCN.render('#paper',h);
+  if(blank)$('#btnKeep').querySelector('span').textContent=T('Giữ lại ghi chú trống','Keep the empty note','空のノートを残す');
+}
+function rActs(){$('#acts').classList.toggle('hide',mode!=='deleted')}
+function rPick(){
+  var q=($('#pq').value||'').toLowerCase();
+  TCN.render('#pickList',EVS.filter(function(e){return !q||e.t.toLowerCase().indexOf(q)>=0}).map(function(e){return '<button class="ed-pick" data-ev="'+e.id+'"><span class="bar" style="background:var(--c'+e.c+')"></span><span class="grow"><span class="bold" style="display:block">'+esc(e.t)+'</span><span class="t-sm muted">'+TCN.t(e.w)+'</span></span>'+TCN.icon('chevron_r','sm')+'</button>'}).join('')||'<p class="muted tc t-sm" style="padding:16px">'+T('Không tìm thấy sự kiện','No events found','予定が見つかりません')+'</p>');
+}
+function paint(){rBan();rHead();rPaper();rActs();rPick()}
+function undo(){mode='deleted';attached=null;paint()}
+document.addEventListener('click',function(e){
+  var p=e.target.closest('[data-ev]');
+  if(p){var ev=EVS.filter(function(x){return x.id===p.getAttribute('data-ev')})[0];TCN.close();attached=ev;mode='attached';paint();TCN.goal('orphan-relink');
+    TCN.toast({vi:'Đã gắn vào “'+ev.t+'”',en:'Attached to “'+ev.t+'”',ja:'「'+ev.t+'」に紐づけました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:undo,ms:4000})}
+});
+$('#pq').addEventListener('input',rPick);
+$('#btnKeep').addEventListener('click',function(){mode='standalone';paint();TCN.toast({vi:'Đã giữ làm ghi chú độc lập',en:'Kept as a standalone note',ja:'独立したノートとして保持しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:undo,ms:4000})});
+$('#doRestore').addEventListener('click',function(){mode='restored';paint();TCN.toast({vi:'Đã khôi phục sự kiện và gắn lại ghi chú',en:'Event restored and note reattached',ja:'予定を復元し、ノートを紐づけ直しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:undo,ms:4000})});
+
+/* phát lại: sự kiện bị xóa → ghi chú rơi xuống danh sách Ghi chú */
+var tm=[];
+$('#btnReplay').addEventListener('click',function(){
+  tm.forEach(clearTimeout);tm=[];
+  var st=$('#stage');st.classList.remove('hide');
+  var cal=$('#stCal'),nt=$('#stNote'),ls=$('#stList'),cap=$('#cap');
+  cal.className='ed-cal';nt.className='ed-note';ls.className='ed-list';
+  cal.textContent=GONE;nt.innerHTML=T('Ghi chú','Note','ノート')+'<span class="ed-tag">'+T('sự kiện đã xóa','event deleted','予定は削除済み')+'</span>';
+  ls.innerHTML='<span class="t-xs muted">'+T('Danh sách Ghi chú','Notes list','ノート一覧')+'</span>';
+  function say(s){cap.style.opacity=0;setTimeout(function(){cap.textContent=s;cap.style.opacity=1},150)}
+  say(T('1 · Sự kiện nằm trên lịch, có ghi chú','1 · The event sits on the calendar with a note','1 · 予定はカレンダー上にあり、ノート付き'));
+  tm.push(setTimeout(function(){say(T('2 · Ai đó xóa sự kiện','2 · Someone deletes the event','2 · 誰かが予定を削除'));cal.classList.add('gone')},1400));
+  tm.push(setTimeout(function(){say(T('3 · Ghi chú tách ra, rơi xuống danh sách và có nhãn','3 · The note detaches, drops to the list and gets a label','3 · ノートが切り離され、一覧に移動してラベル付け'));ls.classList.add('show');nt.classList.add('fall')},2900));
+});
+window.addEventListener('tcn:params',function(){blank=TCN.params.state==='blank';paint()});
+paint();
+})();
+</script>
+</body>
+</html>

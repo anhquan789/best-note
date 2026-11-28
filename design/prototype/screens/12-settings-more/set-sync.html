@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đồng bộ</title>
+<meta name="scr-id" content="SCR-SET-SYNC">
+<meta name="scr-title" content="Cài đặt đồng bộ">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-11,CS-01,US-1105,US-1106,US-1104,US-1103">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,paused,wifiwait,offline">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_dp.css">
+<style>
+.sy-st{display:flex;align-items:center;gap:var(--s3)}
+.sy-ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--success-soft);color:var(--success);transition:background var(--dur-3),color var(--dur-3)}
+.sy-ic.syncing{background:var(--info-soft);color:var(--info)}.sy-ic.wait{background:var(--warn-soft);color:var(--warn)}.sy-ic.paused{background:var(--surface-2);color:var(--ink-2)}
+.sy-ic.syncing .ic{animation:dpspin 1s linear infinite}
+.sy-ic .ic{width:26px;height:26px}
+.sy-tt{font-weight:750;font-size:var(--t-h);overflow-wrap:anywhere}
+.sy-sb{font-size:var(--t-sm);color:var(--ink-2);overflow-wrap:anywhere}
+.sy-sim{margin-top:var(--s4)}
+.sy-sim .lb{font-size:var(--t-xs);font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:var(--s2);display:flex;align-items:center;gap:6px}
+.sy-sim .segmented button{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 var(--s2)}
+.sy-sim .segmented .ic{width:18px;height:18px;flex:none}
+.sy-q{margin-top:var(--s4)}
+.sy-qh{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);font-size:var(--t-sm);font-weight:700;margin-bottom:var(--s2);flex-wrap:wrap}
+.sy-it{display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s2) 0;animation:dprise var(--dur-3) var(--ease) both;transition:opacity .4s,transform .4s}
+.sy-it+.sy-it{box-shadow:inset 0 1px 0 var(--line)}
+.sy-it.gone{opacity:0;transform:translateX(20px)}
+.sy-it .k{width:32px;height:32px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink-2)}
+.sy-it .tx{flex:1;min-width:0}.sy-it .tx b{display:block;font-size:var(--t-sm);overflow-wrap:anywhere}.sy-it .tx span{font-size:var(--t-xs);color:var(--ink-3);overflow-wrap:anywhere}
+.sy-it .s{font-size:var(--t-xs);font-weight:750;white-space:nowrap;color:var(--warn);display:inline-flex;align-items:center;gap:4px;flex:none}
+.sy-it .s .ic{width:14px;height:14px}
+.sy-it.sending .s{color:var(--info)}.sy-it.sent .s{color:var(--success)}
+.sy-it.sending .k{background:var(--info-soft);color:var(--info)}.sy-it.sent .k{background:var(--success-soft);color:var(--success)}
+.sy-emp{padding:var(--s3);text-align:center;color:var(--ink-3);font-size:var(--t-sm);background:var(--surface-2);border-radius:var(--r-md)}
+.sy-rules{display:grid;gap:var(--s2)}
+.sy-rl{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s2) var(--s3);border-radius:var(--r-md);background:var(--surface-2);font-size:var(--t-sm);transition:background var(--dur-2),box-shadow var(--dur-2)}
+.sy-rl.cur{background:var(--primary-soft);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.sy-rl .ic{flex:none;margin-top:2px}.sy-rl b{display:block}
+.sy-ps{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.sy-ring{position:relative;width:84px;height:84px;flex:none}
+.sy-ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.sy-ring circle{fill:none;stroke-width:7}
+.sy-ring .bg{stroke:var(--surface-3)}.sy-ring .fg{stroke:var(--primary);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.sy-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--t-sm);font-variant-numeric:tabular-nums}
+.sy-pb{display:flex;flex-direction:column;gap:var(--s2);flex:1 1 160px;min-width:0}
+.sy-sv{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-sm);color:var(--success);font-weight:650}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Đồng bộ" data-en="Sync" data-ja="同期">Đồng bộ</h1>
+    <button class="icon-btn" data-menu="mDpMore" aria-label="Thêm" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他"><i data-icon="more_v"></i></button></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — thay đổi được giữ trên máy và gửi khi có mạng" data-en="Offline — changes stay on this device and are sent when you’re connected" data-ja="オフライン — 変更は端末に保持され、接続が戻ると送信されます">Ngoại tuyến — thay đổi được giữ trên máy và gửi khi có mạng</span><button class="act" data-go="SCR-SYNC-STATUS"><span data-vi="Chi tiết" data-en="Details" data-ja="詳細">Chi tiết</span></button></div>
+  <div class="content"><div class="dp-wrap cols">
+    <p class="dp-lead" data-vi="Quyết định khi nào app gửi và nhận thay đổi. Dù chọn gì, thay đổi của bạn luôn được giữ trên máy cho tới khi gửi được: không bao giờ mất." data-en="Decide when the app sends and receives changes. Whatever you pick, your changes stay on this device until they’re sent: they are never lost." data-ja="アプリが変更を送受信するタイミングを決めます。どの設定でも、変更は送信できるまで端末に保持され、失われることはありません。">Quyết định khi nào app gửi và nhận thay đổi. Dù chọn gì, thay đổi của bạn luôn được giữ trên máy cho tới khi gửi được: không bao giờ mất.</p>
+    <div class="dp-cols" id="dpCols"></div>
+  </div></div>
+</div></div>
+<div class="menu" id="mDpMore">
+  <button class="mi" data-dp-resetgroup="data"><i data-icon="refresh"></i><span data-vi="Đặt lại nhóm Dữ liệu" data-en="Reset the Data group" data-ja="データ設定をリセット">Đặt lại nhóm Dữ liệu</span></button>
+  <button class="mi" data-go="SCR-SYNC-STATUS"><i data-icon="cloud_sync"></i><span data-vi="Trung tâm đồng bộ" data-en="Sync center" data-ja="同期センター">Trung tâm đồng bộ</span></button>
+  <button class="mi" data-go="SCR-SET-LOG"><i data-icon="history"></i><span data-vi="Nhật ký cài đặt" data-en="Settings log" data-ja="設定ログ">Nhật ký cài đặt</span></button>
+</div>
+<div class="dialog" id="dDpReset"></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_dp.js"></script>
+<script>
+(function(){
+if(!window.DP)return;
+var PF=TCNPrefs,t=DP.t,Q=DP.$,QA=DP.$$,o=function(vi,en,ja){return {vi:vi,en:en,ja:ja}};
+var net=DP.offline()?'none':'wifi',st=TCN.params.state;
+if(st==='offline')net='none';if(st==='wifiwait'){net='cell'}
+var items=[],seq=0,sending=null,t0=Date.now(),lastMin=14*60+32;
+var SAMP=[{k:'edit',kind:'text',n:o('Sửa ghi chú «Họp kế hoạch quý 4»','Edited “Q4 planning meeting”','ノート「第4四半期の計画会議」を編集'),sz:.004},
+ {k:'calendar',kind:'text',n:o('Tạo sự kiện «Gặp khách hàng Kuma»','Created event “Meet client Kuma”','予定「Kuma顧客との面談」を作成'),sz:.003},
+ {k:'image',kind:'image',n:o('Thêm ảnh vào «Menu tiệc cuối năm»','Added a photo to “Year-end party menu”','「忘年会メニュー」に写真を追加'),sz:2.4},
+ {k:'checklist',kind:'text',n:o('Đánh dấu xong «Đặt phòng họp»','Checked off “Book meeting room”','「会議室を予約」を完了にした'),sz:.001}];
+function add(i){var s=SAMP[i%SAMP.length];items.push({id:++seq,k:s.k,kind:s.kind,n:s.n,sz:s.sz,st:'wait'})}
+if(st==='wifiwait'||st==='offline'||st==='paused'){add(0);add(1);add(2)}
+var pauseEnd=DP.ls('sy-pause');if(st==='paused'&&!pauseEnd)pauseEnd=Date.now()+42*60000;
+if(pauseEnd&&pauseEnd<=Date.now())pauseEnd=null;
+function paused(){return !!pauseEnd&&pauseEnd>Date.now()}
+function why(it){var w=PF.get('data.wifiOnly'),l=PF.get('data.lowData');
+  if(net==='none')return {k:'off',x:t('Chờ có mạng','Waiting for network','接続待ち')};
+  if(paused())return {k:'pause',x:t('Đang tạm dừng','Paused','一時停止中')};
+  if(net==='cell'&&w)return {k:'wifi',x:t('Chờ Wi-Fi','Waiting for Wi-Fi','Wi-Fi待ち')};
+  if(it&&it.kind==='image'&&net==='cell'&&l)return {k:'img',x:t('Ảnh chờ Wi-Fi','Photo waits for Wi-Fi','画像はWi-Fi待ち')};
+  return null}
+function clock(){var m=lastMin+Math.floor((Date.now()-t0)/60000);return DP.fmtTime(m,DP.lang())}
+function pump(){
+  if(sending)return;
+  var it=items.filter(function(x){return x.st==='wait'&&!why(x)})[0];
+  if(!it){render();return}
+  it.st='sending';sending=it;render();
+  setTimeout(function(){it.st='sent';sending=null;lastMin=14*60+32+Math.floor((Date.now()-t0)/60000);render();
+    setTimeout(function(){var el=Q('[data-it="'+it.id+'"]');if(el)el.classList.add('gone');setTimeout(function(){items=items.filter(function(x){return x!==it});render();pump()},400)},1200);
+    pump()},900)}
+function fmtSz(x){return x<.01?'< 10 KB':DP.mbText(x)}
+function render(){
+  var s=Q('#syStat');if(!s)return;
+  var pend=items.filter(function(x){return x.st!=='sent'}),snd=items.some(function(x){return x.st==='sending'});
+  var cls='',ic='cloud_sync',tt,sb;
+  if(snd){cls='syncing';ic='refresh';tt=t('Đang gửi thay đổi…','Sending changes…','変更を送信中…');sb=t('Còn '+pend.length+' thay đổi','','')||''; sb=t(pend.length+' thay đổi đang gửi',pend.length+' change(s) in progress',pend.length+'件を送信中')}
+  else if(pend.length){var w=why(pend[0]);cls=w&&w.k==='pause'?'paused':'wait';ic=w&&w.k==='off'?'cloud_off':w&&w.k==='pause'?'pause':'wifi';
+    tt=w?(w.k==='off'?t('Ngoại tuyến','Offline','オフライン'):w.k==='pause'?t('Đã tạm dừng','Paused','一時停止中'):t('Chờ Wi-Fi','Waiting for Wi-Fi','Wi-Fi待ち')):t('Sắp gửi…','About to send…','まもなく送信…');
+    sb=t(pend.length+' thay đổi được giữ an toàn trên máy',pend.length+' change(s) kept safely on this device',pend.length+'件を端末に安全に保持中')}
+  else{ic='check';tt=paused()?t('Đã tạm dừng','Paused','一時停止中'):t('Đã đồng bộ','All synced','同期済み');cls=paused()?'paused':'';sb=paused()?t('Không có gì đang chờ gửi','Nothing waiting to send','送信待ちはありません'):t('Lần cuối lúc '+clock(),'Last synced at '+clock(),'最終同期 '+clock())}
+  if(paused()&&!snd&&pend.length===0){ic='pause'}
+  s.innerHTML='<span class="sy-ic '+cls+'">'+DP.ic(ic)+'</span><div class="dp-rt"><div class="sy-tt">'+tt+'</div><div class="sy-sb">'+sb+'</div></div>';
+  /* mạng */
+  QA('#syNet button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-net')===net)});
+  /* hàng đợi */
+  var q=Q('#syQ');
+  q.innerHTML=items.length?items.map(function(it){var w=it.st==='wait'?why(it):null,stt=it.st==='sending'?'<span class="s"><span class="dp-spin" style="display:inline-flex">'+DP.ic('refresh')+'</span>'+t('Đang gửi','Sending','送信中')+'</span>':it.st==='sent'?'<span class="s">'+DP.ic('check')+t('Đã gửi','Sent','送信済み')+'</span>':'<span class="s">'+DP.ic(w&&w.k==='off'?'cloud_off':w&&w.k==='pause'?'pause':'wifi')+(w?w.x:t('Sắp gửi','Next','次に送信'))+'</span>';
+    return '<div class="sy-it '+it.st+'" data-it="'+it.id+'"><span class="k">'+DP.ic(it.k,'sm')+'</span><div class="tx"><b>'+DP.L(it.n)+'</b><span>'+fmtSz(it.sz)+'</span></div>'+stt+'</div>'}).join(''):'<div class="sy-emp">'+DP.ic('check','sm')+' '+t('Không có gì đang chờ gửi','Nothing is waiting to send','送信待ちはありません')+'</div>';
+  Q('#syQc').textContent=pend.length;
+  /* quy tắc */
+  var w1=PF.get('data.wifiOnly'),l1=PF.get('data.lowData');
+  var R=[{n:'wifi',ic:'wifi',h:t('Wi-Fi','Wi-Fi','Wi-Fi'),x:t('Gửi và nhận mọi thứ ngay.','Everything is sent and received right away.','すべてをすぐに送受信します。')},
+    {n:'cell',ic:'phone',h:t('Mạng di động','Mobile data','モバイルデータ'),x:w1?t('Chỉ Wi-Fi đang bật: giữ lại mọi thay đổi, chờ Wi-Fi.','Wi-Fi only is on: keep every change and wait for Wi-Fi.','「Wi-Fiのみ」がオン：すべての変更を保持し、Wi-Fiを待ちます。'):l1?t('Tiết kiệm dữ liệu: gửi chữ ngay; ảnh và tệp lớn chờ Wi-Fi.','Low-data mode: text goes now; photos and large files wait for Wi-Fi.','データ節約：テキストはすぐ送信。画像や大きなファイルはWi-Fiを待ちます。'):t('Gửi và nhận bình thường (tốn dữ liệu di động).','Sends and receives as usual (uses mobile data).','通常どおり送受信します（モバイルデータを使用）。')},
+    {n:'none',ic:'wifi_off',h:t('Không có mạng','No connection','接続なし'),x:t('Giữ lại trên máy, tự gửi khi có mạng.','Kept on this device and sent automatically when you’re online.','端末に保持し、接続が戻ると自動送信します。')}];
+  Q('#syRules').innerHTML=R.map(function(r){return '<div class="sy-rl'+(r.n===net?' cur':'')+'">'+DP.ic(r.ic,'sm')+'<div><b>'+r.h+'</b>'+r.x+'</div></div>'}).join('');
+  /* tạm dừng */
+  var pb=Q('#syPause');
+  if(paused()){var left=Math.max(0,Math.round((pauseEnd-Date.now())/1000)),mm=Math.floor(left/60),ss=left%60,C=2*Math.PI*37;
+    pb.innerHTML='<div class="sy-ps"><div class="sy-ring"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="37"/><circle class="fg" cx="42" cy="42" r="37" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-left/3600)).toFixed(1)+'"/></svg><b>'+DP.z(mm)+':'+DP.z(ss)+'</b></div><div class="sy-pb"><div class="dp-t1">'+t('Đang tạm dừng đồng bộ','Sync is paused','同期を一時停止中')+'</div><div class="dp-t2">'+t('Tự tiếp tục sau '+mm+' phút. Bạn vẫn đọc và sửa bình thường.','Resumes by itself in '+mm+' min. You can keep reading and editing.',mm+'分後に自動で再開します。読み書きはそのまま続けられます。')+'</div><div class="st-acts" style="display:flex;gap:var(--s2);flex-wrap:wrap"><button class="btn primary sm" id="syResume">'+DP.ic('play','sm')+'<span>'+t('Tiếp tục ngay','Resume now','今すぐ再開')+'</span></button><button class="btn text sm" id="syFF">'+DP.ic('arrow_r','sm')+'<span>'+t('Tua nhanh 10 phút (mô phỏng)','Skip 10 min (simulated)','10分進める（シミュレーション）')+'</span></button></div></div></div>'}
+  else pb.innerHTML='<div class="sy-ps"><div class="sy-pb"><div class="dp-t2">'+t('Cần yên tĩnh một lúc, ví dụ đang họp qua điện thoại? Tạm dừng 1 giờ, thay đổi vẫn được giữ.','Need some quiet, say on a call over mobile? Pause for 1 hour; your changes are still kept.','しばらく静かにしたいときに。1時間止めても、変更は保持されます。')+'</div><button class="btn tonal sm" id="syPauseBtn" style="align-self:flex-start">'+DP.ic('pause','sm')+'<span>'+t('Tạm dừng 1 giờ','Pause for 1 hour','1時間一時停止')+'</span></button></div></div>';
+  var sv=Q('#sySv');if(sv)sv.innerHTML=PF.get('data.lowData')?DP.ic('check','sm')+t('Ước tính tiết kiệm khoảng 35 MB mỗi tuần.','Estimated saving: about 35 MB a week.','週あたり約35MBの節約になる見込みです。'):'';
+  DP.refreshMeta();DP.syncSwitches();
+}
+var tk=null;
+function ticker(){if(tk)return;tk=setInterval(function(){if(pauseEnd&&pauseEnd<=Date.now()){pauseEnd=null;DP.ls('sy-pause',null);TCN.toast({vi:'Đã tiếp tục đồng bộ',en:'Sync resumed',ja:'同期を再開しました'});pump()}render()},1000)}
+function build(){
+  var m='',live='';
+  live+='<div class="dp-pv"><div class="dp-pv-h"><span class="live"></span>'+t('Trạng thái hiện tại','Current status','現在の状態')+'</div><div class="sy-st" id="syStat"></div>'+
+   '<div class="sy-sim"><div class="lb">'+DP.ic('refresh','sm')+t('Mô phỏng: bạn đang dùng mạng nào?','Simulate: which network are you on?','シミュレーション：どのネットワーク？')+'</div><div class="segmented" id="syNet" role="radiogroup"><button data-net="wifi" role="radio">'+DP.ic('wifi')+'<span>Wi-Fi</span></button><button data-net="cell" role="radio">'+DP.ic('phone')+'<span>'+t('Di động','Mobile','モバイル')+'</span></button><button data-net="none" role="radio">'+DP.ic('wifi_off')+'<span>'+t('Không mạng','Offline','オフライン')+'</span></button></div></div>'+
+   '<div class="sy-q"><div class="sy-qh"><span>'+t('Hàng đợi chờ gửi','Waiting to send','送信待ち')+' · <span id="syQc">0</span></span><button class="btn text sm" id="syAdd" style="padding:0 var(--s2)">'+DP.ic('plus','sm')+'<span>'+t('Thêm một thay đổi','Add a change','変更を追加')+'</span></button></div><div id="syQ"></div></div></div>';
+  m+='<div class="dp-h">'+t('Khi nào đồng bộ','When to sync','同期のタイミング')+'</div><div class="dp-card dp-rise">';
+  m+=DP.row({k:'data.wifiOnly',ic:'wifi',t:o('Chỉ đồng bộ bằng Wi-Fi','Sync on Wi-Fi only','Wi-Fiのみで同期'),d:o('Không dùng dữ liệu di động. Khi chỉ có mạng di động, thay đổi được giữ lại và gửi khi có Wi-Fi.','Never uses mobile data. On mobile data only, changes are kept and sent when Wi-Fi returns.','モバイルデータは使いません。モバイルのみの間は変更を保持し、Wi-Fiで送信します。'),ctl:DP.sw('data.wifiOnly'),sw:true});
+  m+=DP.row({k:'data.lowData',ic:'download',t:o('Tiết kiệm dữ liệu','Low-data mode','データ節約'),d:o('Chỉ gửi và nhận chữ trên mạng di động; ảnh và tệp lớn tải khi bạn chạm hoặc có Wi-Fi.','Only text moves over mobile data; photos and large files load when you tap or on Wi-Fi.','モバイルではテキストのみ送受信。画像や大きなファイルはタップ時かWi-Fi時に読み込みます。'),ctl:DP.sw('data.lowData'),sw:true,body:'<div class="sy-sv" id="sySv"></div>'});
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Tạm dừng','Pause','一時停止')+'</div><div class="dp-card pad dp-rise" style="animation-delay:40ms" id="syPause"></div>';
+  m+='<div class="dp-h">'+t('Quy tắc đang áp dụng','Rules in effect','適用中のルール')+'</div><div class="dp-card pad dp-rise" style="animation-delay:80ms"><div class="sy-rules" id="syRules"></div></div>';
+  m+='<div class="dp-h">'+t('Liên quan','Related','関連')+'</div><div class="dp-card dp-rise" style="animation-delay:120ms"><button class="dp-link" data-go="SCR-SYNC-STATUS"><span class="lead primary">'+DP.ic('cloud_sync')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Trung tâm đồng bộ','Sync center','同期センター')+'</span><span class="dp-t2" style="display:block">'+t('Xem chi tiết từng không gian','Details for each workspace','ワークスペースごとの詳細')+'</span></span><span class="trail">'+DP.ic('chevron_r','sm')+'</span></button><button class="dp-link" data-go="SCR-SYNC-PENDING"><span class="lead">'+DP.ic('alert')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Thay đổi chưa đồng bộ','Unsynced changes','未同期の変更')+'</span><span class="dp-t2" style="display:block">'+t('Danh sách chờ gửi, gửi lại thủ công','The waiting list, resend by hand','送信待ちの一覧と手動での再送')+'</span></span><span class="trail">'+DP.ic('chevron_r','sm')+'</span></button><button class="dp-link" data-go="SCR-SET-OFFLINE"><span class="lead">'+DP.ic('cloud_off')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Dùng khi không có mạng','Use without a connection','オフラインで使う')+'</span></span><span class="trail">'+DP.ic('chevron_r','sm')+'</span></button></div>';
+  m+=DP.footLinks();
+  Q('#dpCols').innerHTML='<div class="dp-aside" id="syAs"></div><div class="dp-main"><div id="syTop"></div>'+m+'</div>';
+  var pv=document.createElement('div');pv.innerHTML=live;pv=pv.firstChild;DP.dock(pv,Q('#syTop'),Q('#syAs'));
+  if(Q('#syTop'))Q('#syTop').style.marginBottom='var(--s3)';
+  render();
+}
+function wire(){
+  var dc=Q('#dpCols');
+  dc.addEventListener('click',function(e){
+    var n=e.target.closest('[data-net]');if(n){net=n.getAttribute('data-net');render();pump();return}
+    if(e.target.closest('#syAdd')){add(seq);render();pump();return}
+    if(e.target.closest('#syPauseBtn')){pauseEnd=Date.now()+3600000;DP.ls('sy-pause',pauseEnd);render();TCN.toast({vi:'Đã tạm dừng đồng bộ 1 giờ',en:'Sync paused for 1 hour',ja:'同期を1時間停止しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){pauseEnd=null;DP.ls('sy-pause',null);render();pump()}});return}
+    if(e.target.closest('#syResume')){pauseEnd=null;DP.ls('sy-pause',null);render();pump();return}
+    if(e.target.closest('#syFF')){pauseEnd-=600000;DP.ls('sy-pause',pauseEnd);render();return}
+  });
+}
+DP.init();wire();ticker();
+PF.on(function(){render();pump()});
+window.addEventListener('tcn:params',function(){if(DP.offline())net='none';build();pump();TCN.audit()});
+build();pump();
+})();
+</script>
+</body>
+</html>

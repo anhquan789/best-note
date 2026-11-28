@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "bestnote-dev",
+    "dev": "bestnote-dev",
+    "staging": "bestnote-staging",
+    "prod": "bestnote-prod"
+  }
+}

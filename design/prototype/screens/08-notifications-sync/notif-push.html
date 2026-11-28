@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Màn hình khóa: thông báo đẩy</title>
+<meta name="scr-id" content="SCR-NOTIF-PUSH">
+<meta name="scr-title" content="Màn hình khóa: thông báo đẩy">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1002,US-1003,US-1006,US-1007,US-1008,US-1010,US-1011">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,lost">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.lk{position:relative;overflow:hidden}
+.lk-top{display:flex;justify-content:center;padding:var(--s2) var(--s4) 0;flex:none;z-index:3}
+.lk-top .segmented{width:min(240px,100%);background:rgba(255,255,255,.2)}
+.lk-top .segmented button{color:rgba(255,255,255,.85)}
+.lk-top .segmented button.on{background:rgba(255,255,255,.92);color:#111}
+.lk-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--s4) var(--s4) var(--s3);scrollbar-width:none}
+.lk-scroll::-webkit-scrollbar{display:none}
+.lk-in{max-width:440px;margin:0 auto}
+.lk-clock{text-align:center;margin:var(--s2) 0 var(--s5)}
+.lk-clock .d{font-size:var(--t-body);font-weight:600;opacity:.9}
+.lk-clock .t{font-size:calc(76px*var(--font-scale,1));font-weight:300;line-height:1;letter-spacing:-.03em}
+.android .lk-clock{text-align:left;margin-top:var(--s5)}
+.android .lk-clock .t{font-size:calc(68px*var(--font-scale,1));font-weight:400}
+.lk-status{display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--t-xs);font-weight:700;margin-bottom:var(--s3);min-height:28px}
+.lk-wrap{margin-bottom:var(--s2);position:relative;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-3),margin var(--dur-3);max-height:200px}
+.lk-wrap.gone{max-height:0;opacity:0;margin:0;overflow:hidden}
+.lk-n{display:flex;gap:var(--s3);align-items:flex-start;cursor:pointer;touch-action:pan-y;animation:lkIn var(--dur-3) var(--ease-spring) both;min-height:64px;width:100%;text-align:left;position:relative}
+.lk-n.drag{transition:none;animation:none}
+@keyframes lkIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.lk-n .ic0{width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.lk-n .a{font-size:var(--t-xs);font-weight:700;opacity:.62;text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;gap:8px}
+.lk-n .b{font-weight:700;font-size:var(--t-sm);margin-top:1px;line-height:1.3}.lk-n .c{font-size:var(--t-sm);line-height:1.35;opacity:.9}
+.lk-n .go{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:var(--t-xs);font-weight:700;color:var(--primary);opacity:0;transition:opacity var(--dur-2)}
+.lk-n:hover .go,.lk-n:focus-visible .go,.lk-n.show-go .go{opacity:1}
+:root[data-theme="dark"] .lk-n .go{color:var(--primary)}
+.android .lk-n{border-radius:22px;background:rgba(246,244,250,.95);color:#1b1b1f;box-shadow:none;backdrop-filter:none}
+:root[data-theme="dark"] .android .lk-n{background:rgba(49,47,56,.96);color:#e6e0e9}
+.android .lk-n .ic0{border-radius:50%;width:32px;height:32px}
+.android .lk-n .a{text-transform:none;letter-spacing:0;font-weight:600}
+.lk-grp{display:none;font-size:var(--t-sm);font-weight:700;padding:0 var(--s2) var(--s2);opacity:.9}
+.android .lk-grp{display:flex;justify-content:space-between;align-items:center}
+.lk-clear{display:flex;justify-content:center;margin-top:var(--s2)}
+.lk-clear button{min-height:44px;padding:0 var(--s5);border-radius:var(--r-pill);background:rgba(255,255,255,.2);color:#fff;font-weight:650;font-size:var(--t-sm)}
+.lk-empty{text-align:center;padding:var(--s6) var(--s4);opacity:.85;font-weight:600}
+.lk-red .b,.lk-red .c{filter:none}
+.lk-ctl{flex:none;display:flex;flex-wrap:wrap;gap:var(--s2);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:rgba(0,0,0,.28);backdrop-filter:blur(10px);z-index:3;justify-content:center}
+.lk-ctl .btn{flex:1 1 150px;max-width:260px;background:rgba(255,255,255,.92);color:#111}
+.lk-ctl .btn.on{background:var(--danger);color:#fff}
+.lk-launch{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);padding:var(--s6);text-align:center;clip-path:inset(50% 50% 50% 50% round 22px);pointer-events:none;transition:clip-path .46s var(--ease)}
+.lk-launch.show{pointer-events:auto}
+.lk-launch .ic0{width:88px;height:88px;border-radius:24px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;animation:lkP 1s ease-in-out infinite}
+@keyframes lkP{50%{transform:scale(1.07)}}
+.lk-launch .ic0 .ic{width:44px;height:44px}
+.lk-launch .dest{display:inline-flex;gap:var(--s2);align-items:center;background:var(--primary-soft);color:var(--primary);font-weight:700;padding:8px 14px;border-radius:var(--r-pill)}
+.lk-launch .bar{width:160px;height:4px;border-radius:2px;background:var(--surface-3);overflow:hidden}
+.lk-launch .bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .7s linear}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main lock-bg lk ios" id="lk">
+  <div class="lk-top"><div class="segmented" id="lkSeg"><button class="on" data-p="ios">iOS</button><button data-p="and">Android</button></div></div>
+  <div class="lk-scroll"><div class="lk-in">
+    <div class="lk-clock"><div class="d" id="lkDate"></div><div class="t">14:32</div></div>
+    <div class="lk-status" id="lkStatus"></div>
+    <div class="lk-grp"><span>Team Notes</span><span id="lkCnt"></span></div>
+    <div id="lkTray"></div>
+    <div class="lk-clear" id="lkClr"><button id="lkClear"><span data-vi="Xóa tất cả" data-en="Clear all" data-ja="すべて消去">Xóa tất cả</span></button></div>
+  </div></div>
+  <div class="lk-ctl">
+    <button class="btn" id="lkNew"><i data-icon="bell" data-c="sm"></i><span><span data-vi="Gửi thông báo mới" data-en="Send a new push" data-ja="新しい通知を送る">Gửi thông báo mới</span></span></button>
+    <button class="btn" id="lkOut"><i data-icon="logout" data-c="sm"></i><span id="lkOutT"></span></button>
+  </div>
+</div>
+</div>
+<div class="lk-launch" id="lkL" role="status" aria-live="polite"><div class="ic0"><i data-icon="notes" data-c="lg"></i></div><div class="t-title" id="lkLT"></div><span class="dest" id="lkLD"></span><div class="bar"><i id="lkLB"></i></div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,plat='ios',out=false,seq=0,dismissed={};
+var LOST=TCN.params.state==='lost';
+var BASE,EXTRA;function mk(){BASE=[
+ {k:'inv',ic:'calendar',who:'u2',go:'SCR-CAL-EVENT',tm:t('2 phút','2m','2分前'),
+  b:t('Lời mời: Review thiết kế màn hình','Invitation: Design screen review','招待：画面デザインレビュー'),c:t('15:00–16:15 hôm nay · Linh Trần mời bạn','Today 3:00–4:15 PM · invited by Linh Trần','今日 15:00–16:15・Linh Trần さんからの招待'),
+  d:t('Sự kiện','Event','予定')},
+ {k:'chg',ic:'clock',who:'u6',go:'SCR-CAL-EVENT',tm:t('9 phút','9m','9分前'),
+  b:t('“Retro sprint 13” đã đổi giờ','“Retro sprint 13” was moved','「Retro sprint 13」の時間が変更'),c:t('17:00 → 16:30 hôm nay · Hà Lê','5:00 PM → 4:30 PM today · Hà Lê','17:00 → 16:30（今日）・Hà Lê'),
+  d:t('Sự kiện','Event','予定')},
+ {k:'men',ic:'at',who:'u3',go:'SCR-EDIT-NOTE',tm:t('15 phút','15m','15分前'),
+  b:t('田中 優子 đã @nhắc đến bạn','田中 優子 mentioned you','田中 優子 さんがメンション'),c:'「日本語のUI文言を確認してください」',
+  d:t('Ghi chú › bình luận','Note › comment','ノート › コメント')},
+ {k:'tsk',ic:'checklist',who:'u2',go:'SCR-DAY-DUE',tm:t('32 phút','32m','32分前'),
+  b:t('Công việc mới: Gửi báo giá cho Kuma','New task: Send Kuma a quote','新しいタスク：Kumaへ見積書を送る'),c:t('Hạn hôm nay · Linh Trần giao','Due today · assigned by Linh Trần','期限 今日・Linh Trần さんが割り当て'),
+  d:t('Công việc có hạn','Task due','期限付きタスク')},
+ {k:'rpl',ic:'comment',who:'u4',go:'SCR-CMT-THREAD',tm:t('1 giờ','1h','1時間前'),
+  b:t('Minh Nguyễn đã trả lời bình luận của bạn','Minh Nguyễn replied to your comment','Minh Nguyễn さんがコメントに返信'),c:t('“Để Linh kiểm tra với dev rồi trả lời nhé.”','“Linh will check with dev and reply.”','「Linhが開発に確認して返信します」'),
+  d:t('Luồng bình luận','Comment thread','コメントスレッド')}
+];
+if(LOST)BASE.push({k:'del',ic:'trash',who:'u5',go:'SCR-NOTE-LIST',lost:1,tm:t('2 giờ','2h','2時間前'),b:t('佐藤 健 đã @nhắc đến bạn','佐藤 健 mentioned you','佐藤 健 さんがメンション'),c:t('Ghi chú “Hợp đồng Kuma”','Note “Kuma contract”','ノート「Kuma契約」'),d:t('Ghi chú đã bị xóa','Deleted note','削除されたノート')});
+EXTRA=[
+ {k:'inv',ic:'calendar',who:'u6',go:'SCR-CAL-EVENT',b:t('Lời mời: Tiệc cuối năm','Invitation: Year-end party','招待：忘年会'),c:t('Thứ Sáu 19:00 · Hà Lê mời bạn','Fri 7:00 PM · invited by Hà Lê','金曜 19:00・Hà Lê さんからの招待'),d:t('Sự kiện','Event','予定')},
+ {k:'men',ic:'at',who:'u2',go:'SCR-EDIT-NOTE',b:t('Linh Trần đã @nhắc đến bạn','Linh Trần mentioned you','Linh Trần さんがメンション'),c:t('“Quân xem lại mục tiêu quý giúp mình nhé”','“Quân, can you review the quarter goals?”','「Quân、四半期の目標を見てください」'),d:t('Ghi chú › bình luận','Note › comment','ノート › コメント')}
+];}
+mk();
+var tray=BASE.map(function(x,i){return {id:'i'+i,s:'B',i:i}});
+function res(e){var o=(e.s==='B'?BASE:EXTRA)[e.i];var r=Object.assign({},o);r.id=e.id;if(e.now)r.tm=t('bây giờ','now','今');return r}
+function visible(){return tray.filter(function(x){return !dismissed[x.id]}).map(res)}
+function status(){var s=document.getElementById('lkStatus');
+ s.innerHTML=out?'<span class="n8-st bad">'+TCN.icon('lock','sm')+t('Đã đăng xuất · không nhận thông báo mới','Signed out · no new notifications','ログアウト中・新しい通知なし')+'</span>':'<span class="n8-st done">'+TCN.icon('check','sm')+t('Đã đăng nhập · Quân Phạm','Signed in · Quân Phạm','ログイン中・Quân Phạm')+'</span>';
+ document.getElementById('lkOutT').textContent=out?t('Đăng nhập lại','Sign back in','再ログイン'):t('Mô phỏng: đã đăng xuất','Simulate: signed out','シミュレーション：ログアウト');
+ document.getElementById('lkOut') .classList.toggle('on',false)}
+function draw(){
+ mk();var v=visible(),h='';
+ document.getElementById('lkDate').textContent=N8.date();
+ v.forEach(function(x,i){var u=TCN.user(x.who);
+  var red=out;var bt=red?t('Thông báo','Notification','通知'):x.b,ct=red?t('Nội dung ẩn — đăng nhập để xem','Content hidden — sign in to view','内容は非表示です。ログインして確認してください'):x.c;
+  h+='<div class="lk-wrap" data-id="'+x.id+'"><div class="lk-n os-card'+(red?' lk-red':'')+'" role="button" tabindex="0" style="animation-delay:'+(i*90)+'ms" aria-label="'+bt+'"><span class="ic0">'+TCN.icon(red?'lock':x.ic)+'</span><div class="grow"><div class="a"><span>Team Notes</span><span>'+x.tm+'</span></div><div class="b">'+bt+'</div><div class="c">'+ct+'</div>'+(red?'':'<div class="go">'+TCN.icon('arrow_r','sm')+x.d+'</div>')+'</div></div></div>'});
+ if(!v.length)h='<div class="lk-empty">'+TCN.icon('bell_off','lg')+'<div style="margin-top:var(--s2)">'+t('Không có thông báo','No notifications','通知はありません')+'</div></div>';
+ document.getElementById('lkTray').innerHTML=h;TCN.icons(document.getElementById('lkTray'));
+ document.getElementById('lkClr').style.display=v.length?'flex':'none';
+ document.getElementById('lkCnt').textContent=v.length||'';
+ document.getElementById('lk').className='main lock-bg lk '+plat;
+ document.querySelectorAll('#lkSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p')===plat)});
+ status();bind()}
+function find(id){return res(tray.filter(function(x){return x.id===id})[0])}
+function launch(el,x){
+ if(out){TCN.toast({vi:'Cần đăng nhập — chưa hiện nội dung nào',en:'Sign-in required — nothing is shown yet',ja:'ログインが必要です。内容はまだ表示されません'});setTimeout(function(){TCN.go('SCR-AUTH-LOGIN','up')},N8.ms(700));return}
+ if(N8.off()&&x.k==='rpl'){TCN.toast({vi:'Chưa có trên máy — cần mạng để mở bình luận này',en:'Not on this device yet — a connection is needed to open this thread',ja:'端末に未保存です。このスレッドを開くには接続が必要です'});return}
+ var L=document.getElementById('lkL'),r=el.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight;
+ document.getElementById('lkLT').textContent=x.lost?t('Mục này không còn','This is no longer available','この項目は存在しません'):t('Đang mở Team Notes…','Opening Team Notes…','Team Notes を開いています…');
+ document.getElementById('lkLD').innerHTML=x.lost?TCN.icon('lock','sm')+t('Không còn hoặc không có quyền → về màn hình chính','Gone or no access → back to home','削除済みまたは権限なし → ホームへ'):TCN.icon('arrow_r','sm')+x.d;
+ L.style.transition='none';L.style.clipPath='inset('+r.top+'px '+(W-r.right)+'px '+(H-r.bottom)+'px '+r.left+'px round 22px)';void L.offsetWidth;L.classList.add('show');
+ L.style.transition='';L.style.clipPath='inset(0 0 0 0 round 0px)';
+ var bar=document.getElementById('lkLB');setTimeout(function(){bar.style.width='100%'},N8.ms(300));
+ TCN.goal('notif-tap-open');
+ setTimeout(function(){TCN.go(x.go,'fade')},N8.ms(1050))}
+function bind(){document.querySelectorAll('.lk-wrap').forEach(function(w){var n=w.querySelector('.lk-n'),x0=0,dx=0,on=false,lock=null,y0=0,moved=false,id=w.getAttribute('data-id');
+ n.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;dx=0;on=true;lock=null;moved=false});
+ n.addEventListener('pointermove',function(e){if(!on)return;var mx=e.clientX-x0,my=e.clientY-y0;if(lock===null&&(Math.abs(mx)>8||Math.abs(my)>8))lock=Math.abs(mx)>Math.abs(my)?'x':'y';if(lock!=='x')return;moved=true;dx=mx;n.classList.add('drag');n.style.transform='translateX('+dx+'px)';n.style.opacity=String(1-Math.min(.7,Math.abs(dx)/260));try{n.setPointerCapture(e.pointerId)}catch(_){}});
+ function end(){if(!on)return;on=false;n.classList.remove('drag');if(Math.abs(dx)>96){dismissed[id]=1;n.style.transform='translateX('+(dx>0?'120%':'-120%')+')';w.classList.add('gone');setTimeout(draw,N8.ms(360))}else{n.style.transform='';n.style.opacity=''}setTimeout(function(){moved=false},60)}
+ n.addEventListener('pointerup',end);n.addEventListener('pointercancel',end);
+ n.addEventListener('click',function(){if(moved)return;launch(n,find(id))});
+ n.addEventListener('keydown',function(e){if(e.key==='Enter')launch(n,find(id))})})}
+document.addEventListener('click',function(e){
+ var s=e.target.closest('#lkSeg button');if(s){plat=s.getAttribute('data-p');draw();return}
+ if(e.target.closest('#lkClear')){tray.forEach(function(x){dismissed[x.id]=1});draw();return}
+ if(e.target.closest('#lkNew')){
+  if(out){TCN.toast({vi:'Máy chủ không gửi thông báo cho thiết bị đã đăng xuất',en:'The server sends nothing to a signed-out device',ja:'ログアウトした端末には通知は送られません'});return}
+  var x={s:'E',i:seq%EXTRA.length,now:1};seq++;x.id='n'+seq+'x';tray.unshift(x);draw();return}
+ if(e.target.closest('#lkOut')){out=!out;if(out)TCN.goal('notif-signed-out-sim');draw();
+  TCN.toast(out?{vi:'Đã đăng xuất: thông báo cũ ẩn nội dung, không nhận thông báo mới',en:'Signed out: old alerts hide their content, no new ones arrive',ja:'ログアウト：既存の通知は内容を隠し、新着は届きません'}:{vi:'Đã đăng nhập lại',en:'Signed back in',ja:'再ログインしました'})}
+});
+window.addEventListener('tcn:params',draw);window.addEventListener('pageshow',function(){var L=document.getElementById('lkL');L.classList.remove('show');L.style.clipPath='';document.getElementById('lkLB').style.width='0'});
+draw();
+})();
+</script>
+</body>
+</html>

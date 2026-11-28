@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vùng với tới của ngón cái</title>
+<meta name="scr-id" content="SCR-SET-REACH">
+<meta name="scr-title" content="Hiệu chỉnh vùng với tới của ngón cái">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-04,CS-03,CS-01,US-1206,US-1203,NFR-020">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,measured">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_pz.css">
+<style>
+.pr-grid{display:flex;flex-direction:column;gap:var(--s3);padding:0 var(--s4);max-width:1040px;margin:0 auto;width:100%}
+body.wide .pr-grid{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:var(--s4);align-items:start}
+body.wide .pr-stagecard{grid-column:1;grid-row:1 / span 4;position:sticky;top:var(--s2)}
+body.wide .pr-side{grid-column:2}
+.pr-pad{display:contents}
+.pr-seg{display:flex;gap:var(--s2)}
+.pr-seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:var(--s2);min-height:56px;border-radius:var(--r-md);background:var(--surface-2);font-weight:700;box-shadow:inset 0 0 0 2px transparent;transition:background var(--dur-2),box-shadow var(--dur-2),transform var(--dur-1) var(--ease)}
+.pr-seg button:active{transform:scale(.97)}
+.pr-seg button.on{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 2px var(--primary)}
+.pr-seg svg.hd{width:34px;height:34px;flex:none}
+.pr-coach{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);margin:calc(var(--s4) * -1) calc(var(--s4) * -1) var(--s3);background:var(--surface);border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 1px 0 var(--line);flex-wrap:wrap}
+.pr-coach .tx{flex:1 1 160px;min-width:0;font-size:var(--t-sm);font-weight:620;line-height:1.35}
+.pr-dots{display:flex;gap:6px;align-items:center;flex:none}
+.pr-dots i{width:10px;height:10px;border-radius:50%;background:var(--surface-3);transition:background var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.pr-dots i.on{background:var(--primary);transform:scale(1.25)}
+.pr-dots i.min{box-shadow:0 0 0 2px var(--primary-soft)}
+.pr-stagewrap{display:flex;justify-content:center;padding:var(--s2) 0}
+#ph{width:min(100%,300px);height:auto;touch-action:pan-y;cursor:crosshair;display:block;overflow:visible}
+body.wide #ph{width:min(100%,340px,calc((100vh - 345px) * .478))}
+.pr-bezel{fill:var(--ink)}
+.pr-scr{fill:var(--bg)}
+.pr-sb{fill:var(--surface-2)}
+.pr-notch{fill:var(--ink)}
+.pr-bar{fill:var(--bg)}
+.pr-bar2{fill:var(--surface)}
+.pr-ln{stroke:var(--line);stroke-width:1}
+.pr-sk{fill:var(--surface-3)}
+.pr-sk2{fill:var(--surface-2)}
+.pr-ic{fill:var(--surface-2)}
+.pr-fab{fill:var(--primary)}
+.pr-pill{fill:var(--primary-soft)}
+.pr-txt{fill:var(--ink);font:700 18px var(--font)}
+.pr-txt2{fill:var(--ink-3);font:600 11px var(--font)}
+.pr-home{fill:var(--ink-3);opacity:.55}
+.z-r{fill:var(--danger);opacity:.17}
+.z-y{fill:var(--warn);opacity:.22}
+.z-g{fill:var(--success);opacity:.26}
+.z-edge{fill:none;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:5 5;opacity:.55}
+.pr-arc{fill:none;stroke:var(--primary);stroke-width:1.6;stroke-dasharray:3 6;opacity:.55}
+.pr-arcnew{fill:var(--primary);opacity:.08}
+.pr-thumb{fill:var(--ink);opacity:.10;stroke:var(--ink);stroke-opacity:.35;stroke-width:1.4}
+.pr-nail{fill:var(--ink);opacity:.14}
+.pr-tap{fill:var(--primary);stroke:var(--surface);stroke-width:3}
+.pr-tapn{fill:var(--primary-ink);font:800 12px var(--font);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pr-burst{fill:none;stroke:var(--primary);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:prburst .7s var(--ease) both}
+@keyframes prburst{from{transform:scale(.3);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.pr-ring{fill:none;stroke-width:4;transform-box:fill-box;transform-origin:center}
+.pr-ring.g{stroke:var(--success)}.pr-ring.y{stroke:var(--warn)}.pr-ring.r{stroke:var(--danger)}
+.pr-ring.pulse{animation:prring .8s var(--ease) both}
+@keyframes prring{0%{transform:scale(1.5);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}
+.pr-stageact{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2)}
+.pr-stageact .btn{flex:1 1 130px}
+.pr-hint{margin-top:var(--s3);font-size:var(--t-xs);color:var(--ink-3);text-align:center}
+.pr-side{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.pr-res .big{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.2}
+.pr-stack{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:var(--s3) 0 var(--s2);background:var(--surface-3)}
+.pr-stack i{display:block;height:100%;transition:width var(--dur-3) var(--ease)}
+.pr-stack .g{background:var(--success)}.pr-stack .y{background:var(--warn)}.pr-stack .r{background:var(--danger)}
+.pr-legend{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--t-xs);color:var(--ink-2)}
+.pr-legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pr-legend .g b{background:var(--success)}.pr-legend .y b{background:var(--warn)}.pr-legend .r b{background:var(--danger)}
+.pr-ctl{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3);font-size:var(--t-sm)}
+.pr-sug{display:flex;flex-direction:column;gap:var(--s3)}
+.pr-s{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3);border-radius:var(--r-lg);background:var(--surface-2);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow var(--dur-2),background var(--dur-2)}
+.pr-s.rec{background:var(--primary-soft);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.pr-s .ic{width:40px;height:40px;border-radius:12px;background:var(--surface);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.pr-s .tx{flex:1;min-width:0}
+.pr-s .t1{font-weight:700;display:block}
+.pr-s .t2{font-size:var(--t-sm);color:var(--ink-2);display:block;margin-top:2px}
+.pr-s .st{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+.pr-s .lk{font-size:var(--t-xs);color:var(--ink-3);display:inline-flex;align-items:center;gap:4px}
+.pr-s .sw{flex:none}
+.pr-wait{text-align:center;padding:var(--s6) var(--s4);color:var(--ink-2)}
+.pr-wait .art{width:72px;height:72px;margin:0 auto var(--s3);border-radius:24px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;animation:float 4s ease-in-out infinite}
+.pr-ok{display:flex;align-items:center;gap:var(--s2);color:var(--success);font-weight:700}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Vùng với tới của ngón cái" data-en="Thumb reach zone" data-ja="親指の届く範囲">Vùng với tới của ngón cái</h1>
+  </header>
+  <div class="pz-g1"><i data-icon="flag" data-c="sm"></i><span class="pz-mini" data-vi="Đề xuất CS-04 · CS-03 — chờ Quan duyệt ở G1 (GQ-33)" data-en="Proposal CS-04 · CS-03 — awaiting Quan’s approval at G1 (GQ-33)" data-ja="提案 CS-04・CS-03 — G1（GQ-33）での承認待ち">Đề xuất CS-04 · CS-03 — chờ Quan duyệt ở G1 (GQ-33)</span></div>
+  <div class="content" id="scroller"><div class="pr-grid">
+
+    <section class="pz-card pr-side" id="secHand">
+      <div class="pz-ch"><h2 class="pz-t" data-vi="1 · Bạn cầm máy bằng tay nào?" data-en="1 · Which hand holds your phone?" data-ja="1・どちらの手で持ちますか？">1 · Bạn cầm máy bằng tay nào?</h2></div>
+      <div class="pr-seg" id="hands" role="radiogroup" aria-label="Tay cầm máy" data-al-vi="Tay cầm máy" data-al-en="Holding hand" data-al-ja="持つ手"></div>
+      <p class="pz-desc mt2" data-vi="Cầm máy như lúc bạn dùng bình thường, chỉ dùng ngón cái. Đổi tay sẽ đo lại từ đầu." data-en="Hold your phone the way you normally do and use only your thumb. Switching hands starts over." data-ja="いつも通りに持ち、親指だけを使います。手を変えると最初からやり直しです。">Cầm máy như lúc bạn dùng bình thường, chỉ dùng ngón cái. Đổi tay sẽ đo lại từ đầu.</p>
+    </section>
+
+    <section class="pz-card pr-stagecard" id="secStage">
+      <div class="pr-coach" id="coach" aria-live="polite"><span class="tx" id="coachTx"></span><span class="pr-dots" id="dots" aria-hidden="true"><i></i><i></i><i class="min"></i><i></i><i></i></span></div>
+      <h2 class="pz-t" style="font-size:var(--t-h);font-weight:700;margin-bottom:var(--s1)" data-vi="2 · Chạm các điểm xa nhất" data-en="2 · Tap your farthest points" data-ja="2・いちばん遠い点をタップ">2 · Chạm các điểm xa nhất</h2>
+      <div class="pr-stagewrap">
+        <svg id="ph" viewBox="-14 -14 421 880" role="img" aria-label="Khung điện thoại vẽ theo tỉ lệ thật, chạm để đánh dấu điểm ngón cái với tới" data-al-vi="Khung điện thoại vẽ theo tỉ lệ thật, chạm để đánh dấu điểm ngón cái với tới" data-al-en="Phone drawn to real proportion; tap to mark where your thumb comfortably reaches" data-al-ja="実寸比の端末図。親指が楽に届く点をタップして示します">
+          <defs><clipPath id="scrClip"><rect x="0" y="0" width="393" height="852" rx="40"/></clipPath></defs>
+          <rect class="pr-bezel" x="-12" y="-12" width="417" height="876" rx="54"/>
+          <rect class="pr-scr" x="0" y="0" width="393" height="852" rx="40"/>
+          <g clip-path="url(#scrClip)">
+            <g id="gApp"></g>
+            <g id="gZone"><path class="z-r" id="zR" fill-rule="evenodd" d=""/><path class="z-y" id="zY" fill-rule="evenodd" d=""/><circle class="z-g" id="zG" r="0" cx="0" cy="0"/><circle class="z-edge" id="eY" r="0"/><circle class="z-edge" id="eG" r="0"/></g>
+            <g id="gArc"></g>
+            <g id="gRing"></g>
+            <g id="gThumb"></g>
+            <g id="gTap"></g>
+          </g>
+        </svg>
+      </div>
+      <div class="pr-stageact">
+        <button class="btn outline sm" id="btnUndoTap" disabled><i data-icon="undo" data-c="sm"></i><span data-vi="Bỏ chạm cuối" data-en="Undo last tap" data-ja="直前のタップを取消">Bỏ chạm cuối</span></button>
+        <button class="btn outline sm" id="btnRedo"><i data-icon="refresh" data-c="sm"></i><span data-vi="Làm lại" data-en="Start over" data-ja="やり直す">Làm lại</span></button>
+        <button class="btn primary sm" id="btnDone" disabled><i data-icon="check" data-c="sm"></i><span data-vi="Xong, lưu kết quả" data-en="Done, save" data-ja="完了して保存">Xong, lưu kết quả</span></button>
+      </div>
+      <p class="pr-hint" data-vi="Vẽ đúng tỉ lệ: 393 × 852 dp. Không có số đo nào rời khỏi máy." data-en="Drawn to proportion: 393 × 852 dp. No measurement ever leaves your device." data-ja="縦横比は 393 × 852 dp。測定データは端末の外に出ません。">Vẽ đúng tỉ lệ: 393 × 852 dp. Không có số đo nào rời khỏi máy.</p>
+    </section>
+
+    <section class="pz-card pr-side pr-res" id="secRes" aria-live="polite">
+      <div id="resWait" class="pr-wait"><div class="art"><i data-icon="phone" data-c="lg"></i></div><div class="bold" data-vi="Chạm ít nhất 3 điểm để xem gợi ý" data-en="Tap at least 3 points to see suggestions" data-ja="3点以上タップすると提案が表示されます">Chạm ít nhất 3 điểm để xem gợi ý</div><p class="t-sm muted mt2" data-vi="Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên." data-en="Tap in different directions: near the edge, the middle and far up." data-ja="端・中央・上の方など、いろいろな方向をタップしてください。">Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên.</p>
+        <button class="btn text mt2" id="btnAvg"><i data-icon="user" data-c="sm"></i><span data-vi="Không muốn đo? Dùng cỡ tay trung bình" data-en="Rather not measure? Use an average hand" data-ja="測らずに平均的な手の大きさを使う">Không muốn đo? Dùng cỡ tay trung bình</span></button></div>
+      <div id="resBody" class="hide">
+        <div class="pz-ch"><h2 class="pz-t" data-vi="3 · Kết quả và gợi ý" data-en="3 · Result and suggestions" data-ja="3・結果と提案">3 · Kết quả và gợi ý</h2></div>
+        <div class="big" id="resBig"></div>
+        <div class="pr-stack" id="stack" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></div>
+        <div class="pr-legend" id="legend"></div>
+        <div class="pr-ctl" id="ctl"></div>
+        <div class="pz-h" style="padding-left:0;padding-right:0" data-vi="Gợi ý cho bàn tay bạn" data-en="Suggestions for your hand" data-ja="あなたの手への提案">Gợi ý cho bàn tay bạn</div>
+        <div class="pr-sug" id="sug"></div>
+        <div class="pz-btnrow mt4"><button class="btn primary" id="btnAll"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Áp dụng tất cả gợi ý" data-en="Apply all suggestions" data-ja="すべての提案を適用">Áp dụng tất cả gợi ý</span></button>
+          <button class="btn tonal" data-go="SCR-SET-PERSONALIZE"><i data-icon="palette" data-c="sm"></i><span data-vi="Tinh chỉnh trong Studio" data-en="Fine-tune in Studio" data-ja="スタジオで微調整">Tinh chỉnh trong Studio</span></button></div>
+        <p class="pz-note mt4"><i data-icon="lock" data-c="sm"></i><span data-vi="Kết quả đo và các gợi ý chỉ lưu trên máy này, không gửi đi và không đồng bộ sang máy khác." data-en="Your measurement and these suggestions are stored on this device only — never sent anywhere and not synced to other devices." data-ja="測定結果と提案はこの端末にのみ保存され、送信や他端末への同期はされません。">Kết quả đo và các gợi ý chỉ lưu trên máy này, không gửi đi và không đồng bộ sang máy khác.</span></p>
+      </div>
+    </section>
+    <div class="pz-gap pr-side"></div>
+  </div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_pz.js"></script>
+<script>
+(function(){
+var t=PZ.t,$=PZ.$,$$=PZ.$$,W=393,H=852,NS='http://www.w3.org/2000/svg',MAXT=5,MINT=3;
+var svg=$('#ph');
+var S={hand:'R',taps:[],done:false,sample:false,L:0,ts:0};
+var zr={g:0,y:0},thumb={a:0,len:0,vis:false};
+function lang(){return TCN.params.lang}
+function fmt(n,d){var s=n.toFixed(d==null?1:d);return lang()==='vi'?s.replace('.',','):s}
+function cm(dp){return PZ.cm(dp)}
+function anchor(h){return {x:h==='R'?W*.92:W*.08,y:H+24}}
+function dist(p,a){return Math.hypot(p.x-a.x,p.y-a.y)}
+function cls(d,L){var r=d/L;return r<=.8?'g':r<=1.12?'y':'r'}
+function ZN(c){return {g:t('xanh (dễ)','green (easy)','緑（楽）'),y:t('vàng (hơi vươn)','yellow (a stretch)','黄（やや遠い）'),r:t('đỏ (khó)','red (hard)','赤（遠い）')}[c]}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function ease(x){return 1-Math.pow(1-x,3)}
+function tween(from,to,ms,fn,done){
+  if(PZ.reduced()||!ms){fn(to);if(done)done();return}
+  var t0=performance.now();(function f(n){var p=Math.max(0,Math.min(1,(n-t0)/ms)),e=ease(p);fn(from+(to-from)*e);if(p<1)requestAnimationFrame(f);else if(done)done()})(t0)}
+
+/* ---------- hình vẽ khung ứng dụng (dp thật) theo cài đặt hiện tại ---------- */
+function ico(name,cx,cy,s,cl){var d=(window.TCN_ICONS||{})[name]||'';return '<g transform="translate('+(cx-s/2)+','+(cy-s/2)+') scale('+(s/24)+')" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:'+(cl||'var(--ink)')+'">'+d+'</g>'}
+function layout(){
+  var oh=!!TCNPrefs.get('look.onehand'),hand=TCNPrefs.get('look.hand'),touch=parseInt(TCNPrefs.get('look.touch'),10)||48;
+  var tbY=oh?722:75,fab=Math.max(56,touch),fabCx=hand==='R'?W-16-fab/2:16+fab/2,fabCy=(oh?694:750)-16-fab/2;
+  return {oh:oh,hand:hand,touch:touch,tbY:tbY,fab:fab,fabCx:fabCx,fabCy:fabCy,tb:[{x:313,y:tbY},{x:361,y:tbY}],nav:[{x:W/6,y:784},{x:W/2,y:784},{x:W*5/6,y:784}]}
+}
+function targets(lo){return {tool:lo.tb,fab:[{x:lo.fabCx,y:lo.fabCy}],nav:lo.nav}}
+function avgD(pts,a){var s=0;pts.forEach(function(p){s+=dist(p,a)});return s/pts.length}
+function drawApp(){
+  var lo=layout(),h='',rows='';
+  var top=lo.oh?47:103,bot=lo.oh?694:750;
+  h+='<rect class="pr-sb" x="0" y="0" width="393" height="47"/><rect class="pr-notch" x="148" y="11" width="98" height="30" rx="15"/><text class="pr-txt2" x="34" y="30">9:41</text>';
+  if(!lo.oh){h+='<rect class="pr-bar" x="0" y="47" width="393" height="56"/><text class="pr-txt" x="20" y="82">'+t('Ghi chú','Notes','ノート')+'</text>'}
+  var nRows=Math.floor((bot-top-(lo.oh?8:0))/92);
+  for(var i=0;i<nRows+1;i++){var y=top+8+i*92;rows+='<rect class="pr-sk" x="20" y="'+(y+8)+'" width="'+(i%2?170:230)+'" height="12" rx="6"/><rect class="pr-sk2" x="20" y="'+(y+30)+'" width="'+(i%2?240:300)+'" height="9" rx="4.5"/><rect class="pr-sk2" x="20" y="'+(y+48)+'" width="'+(i%2?150:190)+'" height="9" rx="4.5"/><line class="pr-ln" x1="20" y1="'+(y+78)+'" x2="373" y2="'+(y+78)+'"/>'}
+  h+=rows;
+  h+='<rect class="pr-bar2" x="0" y="'+(bot)+'" width="393" height="'+(852-bot)+'"/>';
+  /* khối dưới: nút nav (và thanh công cụ nếu một tay) */
+  if(lo.oh){h+='<rect class="pr-bar" x="0" y="694" width="393" height="56"/><line class="pr-ln" x1="0" y1="694" x2="393" y2="694"/><text class="pr-txt" x="20" y="729">'+t('Ghi chú','Notes','ノート')+'</text>'}
+  h+='<rect class="pr-bar2" x="0" y="750" width="393" height="102"/><line class="pr-ln" x1="0" y1="750" x2="393" y2="750"/>';
+  [['notes',t('Ghi chú','Notes','ノート')],['calendar',t('Lịch','Calendar','予定')],['settings',t('Cài đặt','Settings','設定')]].forEach(function(n,i){var cx=W*(1+2*i)/6;
+    h+=(i===0?'<rect class="pr-pill" x="'+(cx-32)+'" y="768" width="64" height="32" rx="16"/>':'')+ico(n[0],cx,784,22,i===0?'var(--primary)':'var(--ink-3)')+'<text class="pr-txt2" x="'+cx+'" y="820" text-anchor="middle">'+n[1]+'</text>'});
+  h+='<rect class="pr-home" x="147" y="836" width="98" height="5" rx="2.5"/>';
+  lo.tb.forEach(function(p,i){h+='<circle class="pr-ic" cx="'+p.x+'" cy="'+p.y+'" r="'+(lo.touch/2)+'"/>'+ico(i?'more_v':'search',p.x,p.y,22)});
+  h+='<rect class="pr-fab" x="'+(lo.fabCx-lo.fab/2)+'" y="'+(lo.fabCy-lo.fab/2)+'" width="'+lo.fab+'" height="'+lo.fab+'" rx="18"/>'+ico('plus',lo.fabCx,lo.fabCy,26,'var(--primary-ink)');
+  $('#gApp').innerHTML=h;
+}
+/* vòng màu quanh điều khiển chính theo vùng */
+var lastRing='';
+function drawRings(){
+  var g=$('#gRing');if(S.taps.length<MINT||!S.L){g.innerHTML='';lastRing='';return}
+  var lo=layout(),a=anchor(S.hand),T=targets(lo),sig='',h='';
+  function ring(pts,r){var d=avgD(pts,a),c=cls(d,S.L);sig+=c;pts.forEach(function(p){h+='<circle class="pr-ring '+c+'" cx="'+p.x+'" cy="'+p.y+'" r="'+r+'"/>'})}
+  ring(T.tool,lo.touch/2+5);ring(T.fab,lo.fab/2+6);ring(T.nav,30);
+  g.innerHTML=h;
+  if(sig!==lastRing){$$('.pr-ring',g).forEach(function(r){r.classList.add('pulse')});lastRing=sig}
+}
+
+/* ---------- vùng xanh/vàng/đỏ ---------- */
+function circlePath(cx,cy,r){return 'M'+(cx-r)+','+cy+'a'+r+','+r+' 0 1,0 '+(2*r)+',0a'+r+','+r+' 0 1,0 '+(-2*r)+',0'}
+function paintZones(){
+  var a=anchor(S.hand),rg=zr.g,ry=zr.y,full='M-20,-20H413V872H-20Z';
+  $('#zR').setAttribute('d',ry>0?full+circlePath(a.x,a.y,ry):'');
+  $('#zY').setAttribute('d',ry>0?circlePath(a.x,a.y,ry)+circlePath(a.x,a.y,rg):'');
+  var g=$('#zG');g.setAttribute('cx',a.x);g.setAttribute('cy',a.y);g.setAttribute('r',rg);
+  [['#eY',ry],['#eG',rg]].forEach(function(x){var e=$(x[0]);e.setAttribute('cx',a.x);e.setAttribute('cy',a.y);e.setAttribute('r',x[1])});
+}
+function setZones(ms){
+  var tg=S.taps.length>=MINT&&S.L?{g:S.L*.8,y:S.L*1.12}:{g:0,y:0},f={g:zr.g,y:zr.y};
+  tween(0,1,ms,function(p){zr.g=f.g+(tg.g-f.g)*p;zr.y=f.y+(tg.y-f.y)*p;paintZones()});
+}
+function stats(){
+  var a=anchor(S.hand),n={g:0,y:0,r:0},tot=0;
+  for(var x=4;x<W;x+=8)for(var y=4;y<H;y+=8){n[cls(dist({x:x,y:y},a),S.L)]++;tot++}
+  return {g:Math.round(n.g/tot*100),y:Math.round(n.y/tot*100),r:100-Math.round(n.g/tot*100)-Math.round(n.y/tot*100)};
+}
+
+/* ---------- ngón cái giả và các điểm chạm ---------- */
+function paintThumb(){
+  var a=anchor(S.hand),g=$('#gThumb');if(!thumb.vis){g.innerHTML='';return}
+  g.innerHTML='<g transform="translate('+a.x+','+a.y+') rotate('+thumb.a+')"><rect class="pr-thumb" x="-19" y="'+(-thumb.len)+'" width="38" height="'+(thumb.len+60)+'" rx="19"/><ellipse class="pr-nail" cx="0" cy="'+(-thumb.len+22)+'" rx="10" ry="14"/></g>';
+}
+function aimThumb(p,animate){
+  var a=anchor(S.hand),d=dist(p,a),ang=Math.atan2(p.x-a.x,-(p.y-a.y))*180/Math.PI,len=d+14;
+  var f={a:thumb.vis?thumb.a:ang,len:thumb.vis?thumb.len:len*.5};thumb.vis=true;
+  tween(0,1,animate?420:0,function(q){thumb.a=f.a+(ang-f.a)*q;thumb.len=f.len+(len-f.len)*q;paintThumb()});
+}
+function drawTaps(animLast){
+  var a=anchor(S.hand),ga=$('#gArc'),gt=$('#gTap');ga.innerHTML='';gt.innerHTML='';
+  S.taps.forEach(function(p,i){
+    var d=dist(p,a),isNew=animLast&&i===S.taps.length-1;
+    var c=el('circle',{class:'pr-arc',cx:a.x,cy:a.y,r:isNew?0:d},ga);
+    if(isNew){tween(0,d,520,function(r){c.setAttribute('r',r)})}
+    var gg=el('g',{},gt);el('circle',{class:'pr-tap',cx:p.x,cy:p.y,r:12},gg);var tx=el('text',{class:'pr-tapn',x:p.x,y:p.y},gg);tx.textContent=i+1;
+    if(isNew){el('circle',{class:'pr-burst',cx:p.x,cy:p.y,r:12},gt);gg.style.animation='pzpop .35s var(--ease-spring) both'}
+  });
+  if(S.taps.length)aimThumb(S.taps[S.taps.length-1],animLast);else{thumb.vis=false;paintThumb()}
+}
+
+/* ---------- logic đo ---------- */
+function compute(){
+  if(S.taps.length<MINT){S.L=0;return}
+  var a=anchor(S.hand),s=0;S.taps.forEach(function(p){s+=dist(p,a)});S.L=s/S.taps.length;
+}
+function addTap(x,y,animate){
+  if(S.taps.length>=MAXT)return;S.taps.push({x:x,y:y});PZ.buzz(10);compute();drawTaps(animate);setZones(animate?500:0);refresh();
+  if(S.taps.length>=MAXT)finish();
+}
+function save(){PZ.lsSet('reach',JSON.stringify({v:1,hand:S.hand,taps:S.taps.map(function(p){return [Math.round(p.x),Math.round(p.y)]}),L:Math.round(S.L),t:Date.now()}))}
+function finish(){
+  if(S.taps.length<MINT)return;S.done=true;S.ts=Date.now();if(!S.sample)save();PZ.buzz([12,40,12]);TCN.goal('reach-calibrated');
+  TCN.toast({vi:'Đã lưu hiệu chỉnh — chỉ trên máy này',en:'Calibration saved — on this device only',ja:'調整を保存しました（この端末のみ）'});refresh();
+}
+function reset(keepToast){
+  S.taps=[];S.done=false;S.sample=false;S.L=0;PZ.lsDel('reach');drawTaps(false);setZones(300);refresh();
+  if(!keepToast)TCN.toast({vi:'Đã xóa kết quả đo — bạn có thể đo lại',en:'Measurement cleared — you can measure again',ja:'測定結果を消去しました。もう一度測れます'});
+}
+function loadAvg(){
+  var a=anchor(S.hand),ang=[-4,-14,-26,-38,-46],rr=[510,505,495,470,440];/* tầm với trung bình ≈ 7,7 cm */
+  S.taps=ang.map(function(d,i){var th=d*Math.PI/180*(S.hand==='R'?1:-1);return {x:a.x+rr[i]*Math.sin(th),y:a.y-rr[i]*Math.cos(th)}});
+  S.sample=true;compute();S.done=true;drawTaps(false);setZones(700);refresh();
+}
+
+/* ---------- gợi ý ---------- */
+function advice(){
+  var lo=layout(),a=anchor(S.hand),L=S.L,T=targets(lo);
+  var dTopNow=avgD([{x:313,y:75},{x:361,y:75}],a),dBot=avgD([{x:313,y:722},{x:361,y:722}],a);
+  var dTool=lo.oh?dBot:dTopNow;
+  var fabNow=dist({x:lo.fabCx,y:lo.fabCy},a),side=S.hand==='R'?W-16-lo.fab/2:16+lo.fab/2,fabSame=dist({x:side,y:lo.fabCy},a),other=S.hand==='R'?16+lo.fab/2:W-16-lo.fab/2,fabOther=dist({x:other,y:lo.fabCy},a);
+  var cT=cls(dTool,L),cF=cls(fabNow,L),cN=cls(avgD(T.nav,a),L);
+  var recOne=!lo.oh&&cls(dTopNow,L)!=='g';
+  var sameSide=lo.hand===S.hand;
+  var recHand=!sameSide&&fabSame<fabOther;
+  var worse=[cT,cF,cN].filter(function(c){return c!=='g'}).length;
+  var recTouch=lo.touch<56&&worse>0;
+  return {lo:lo,dTopNow:dTopNow,dBot:dBot,dTool:dTool,cT:cT,cF:cF,cN:cN,fabNow:fabNow,fabSame:fabSame,fabOther:fabOther,recOne:recOne,recHand:recHand,recTouch:recTouch,sameSide:sameSide,inZone:[cT,cF,cN].filter(function(c){return c==='g'}).length};
+}
+function chip(kind){return kind==='rec'?'<span class="badge primary">'+t('Nên bật','Recommended','おすすめ')+'</span>':kind==='on'?'<span class="badge success">'+t('Đã bật','On','オン')+'</span>':'<span class="badge">'+t('Không cần','Not needed','不要')+'</span>'}
+function sug(id,icon,title,desc,kind,on){
+  return '<div class="pr-s '+(kind==='rec'?'rec':'')+'" data-s="'+id+'"><span class="ic">'+TCN.icon(icon)+'</span><div class="tx"><span class="t1">'+title+'</span><span class="t2">'+desc+'</span><span class="st">'+chip(kind)+'<span class="lk">'+TCN.icon('lock','sm')+t('chỉ lưu trên máy, không gửi đi','stored on this device only, never sent','この端末にのみ保存・送信なし')+'</span></span></div>'+
+   '<span class="switch-hit sw"><span class="switch'+(on?' on':'')+'" role="switch" tabindex="0" aria-checked="'+on+'" data-sug="'+id+'" aria-label="'+PZ.esc(title)+'"></span></span></div>';
+}
+function renderRes(){
+  var show=S.taps.length>=MINT&&S.L>0;$('#resWait').classList.toggle('hide',show);$('#resBody').classList.toggle('hide',!show);
+  if(!show)return;
+  var A=advice(),st=stats(),L=S.L;
+  $('#resBig').textContent=t('Tầm với thoải mái ≈ '+fmt(cm(L))+' cm','Comfortable reach ≈ '+fmt(cm(L))+' cm','楽に届く範囲 ≈ '+fmt(cm(L))+' cm');
+  var s=$('#stack');s.children[0].style.width=st.g+'%';s.children[1].style.width=st.y+'%';s.children[2].style.width=st.r+'%';
+  $('#legend').innerHTML='<span class="g"><b></b>'+t('Dễ','Easy','楽')+' '+st.g+'%</span><span class="y"><b></b>'+t('Hơi vươn','A stretch','やや遠い')+' '+st.y+'%</span><span class="r"><b></b>'+t('Khó','Hard','遠い')+' '+st.r+'%</span>';
+  $('#ctl').innerHTML=A.inZone===3?'<span class="pr-ok">'+TCN.icon('check','sm')+t('Cả 3 điều khiển chính đều trong vùng dễ.','All 3 main controls are in your easy zone.','主要な操作3つすべてが楽な範囲です。')+'</span>':'<span>'+t('Điều khiển chính trong vùng dễ: ','Main controls in your easy zone: ','楽な範囲にある主要操作：')+'<b>'+A.inZone+'/3</b> <span class="muted">('+t('thanh công cụ','toolbar','ツールバー')+' · '+t('nút +','+ button','＋ボタン')+' · '+t('thanh dưới','bottom bar','下部バー')+')</span></span>';
+  var h='';
+  var d1=A.lo.oh?t('Đã chuyển: thanh công cụ nằm cách ngón cái ≈ '+fmt(cm(A.dBot))+' cm (vùng '+ZN(cls(A.dBot,L))+').','Done: the toolbar is ≈ '+fmt(cm(A.dBot))+' cm from your thumb ('+ZN(cls(A.dBot,L))+' zone).','適用済み：ツールバーは親指から約'+fmt(cm(A.dBot))+'cm（'+ZN(cls(A.dBot,L))+'）。'):
+   A.recOne?t('Thanh công cụ đang ở vùng '+ZN(cls(A.dTopNow,L))+', cách ngón cái ≈ '+fmt(cm(A.dTopNow))+' cm. Xuống dưới chỉ còn ≈ '+fmt(cm(A.dBot))+' cm.','The toolbar is in the '+ZN(cls(A.dTopNow,L))+' zone, ≈ '+fmt(cm(A.dTopNow))+' cm from your thumb. At the bottom it would be only ≈ '+fmt(cm(A.dBot))+' cm.','ツールバーは'+ZN(cls(A.dTopNow,L))+'の範囲、親指から約'+fmt(cm(A.dTopNow))+'cm。下に移すと約'+fmt(cm(A.dBot))+'cmです。'):
+   t('Thanh công cụ ở trên vẫn trong vùng dễ với bạn, không cần đổi.','The toolbar at the top is still in your easy zone — no need to change.','上部のツールバーは楽な範囲内なので、変更不要です。');
+  h+=sug('one','move',t('Đưa thanh công cụ xuống dưới','Move the toolbar to the bottom','ツールバーを下へ移動'),d1,A.lo.oh?'on':A.recOne?'rec':'no',A.lo.oh);
+  var d2=A.sameSide?t('Nút + đang nằm cùng bên tay '+(S.hand==='R'?'phải':'trái')+', cách ngón cái ≈ '+fmt(cm(A.fabNow))+' cm.','The + button is already on your '+(S.hand==='R'?'right':'left')+' side, ≈ '+fmt(cm(A.fabNow))+' cm from your thumb.','＋ボタンはすでに'+(S.hand==='R'?'右':'左')+'側、親指から約'+fmt(cm(A.fabNow))+'cmです。'):
+   t('Nút + đang ở bên đối diện: ≈ '+fmt(cm(A.fabNow))+' cm. Sang bên tay '+(S.hand==='R'?'phải':'trái')+' còn ≈ '+fmt(cm(A.fabSame))+' cm.','The + button is on the opposite side: ≈ '+fmt(cm(A.fabNow))+' cm. On your '+(S.hand==='R'?'right':'left')+' side it would be ≈ '+fmt(cm(A.fabSame))+' cm.','＋ボタンは反対側で約'+fmt(cm(A.fabNow))+'cm。'+(S.hand==='R'?'右':'左')+'側なら約'+fmt(cm(A.fabSame))+'cmです。');
+  h+=sug('hand','plus',t('Đặt nút + cùng bên tay cầm','Put the + button on your holding side','＋ボタンを持つ手の側へ'),d2,A.sameSide?'on':A.recHand?'rec':'no',A.sameSide);
+  var d3=A.lo.touch>=56?t('Đã bật: mọi nút cao ít nhất '+A.lo.touch+'dp, dễ trúng khi phải vươn ngón cái.','On: every control is at least '+A.lo.touch+'dp tall, easier to hit when your thumb stretches.','適用済み：すべての操作が'+A.lo.touch+'dp以上で、指を伸ばしても押しやすくなります。'):
+   A.recTouch?t('Có điều khiển ở vùng vàng/đỏ. Khi phải vươn ngón cái thì độ chính xác giảm — nút cao 56dp dễ trúng hơn.','Some controls sit in the yellow/red zone. A stretched thumb is less precise — 56dp controls are easier to hit.','黄・赤の範囲に操作があります。指を伸ばすと精度が落ちるため、56dpのほうが押しやすくなります。'):
+   t('Mọi điều khiển chính đều trong vùng xanh, giữ 48dp là đủ.','All main controls are in the green zone; 48dp is enough.','主要な操作はすべて緑の範囲なので、48dpで十分です。');
+  h+=sug('touch','tablet',t('Vùng chạm lớn hơn (56dp)','Larger touch targets (56dp)','大きなタップ領域（56dp）'),d3,A.lo.touch>=56?'on':A.recTouch?'rec':'no',A.lo.touch>=56);
+  $('#sug').innerHTML=h;
+  var any=A.recOne||A.recHand||A.recTouch;$('#btnAll').classList.toggle('hide',!any);
+}
+function renderCoach(){
+  var n=S.taps.length,tx;
+  if(S.done)tx=S.sample?t('Đang dùng cỡ tay trung bình (mẫu) — chưa lưu.','Using an average hand (sample) — not saved.','平均的な手の大きさ（サンプル）を使用中・未保存。'):t('Đã hiệu chỉnh — chỉ lưu trên máy này. Bấm Làm lại để đo lại.','Calibrated — stored on this device only. Tap Start over to redo.','調整済み・この端末にのみ保存。やり直すには「やり直す」を押してください。');
+  else if(n===0)tx=t('Chạm điểm XA NHẤT mà ngón cái bạn với tới thoải mái (1/5).','Tap the FARTHEST point your thumb reaches comfortably (1/5).','親指が楽に届くいちばん遠い点をタップ（1/5）。');
+  else if(n<MINT)tx=t('Tốt! Thêm một điểm ở hướng khác ('+(n+1)+'/5, cần tối thiểu 3).','Nice! Add one in another direction ('+(n+1)+'/5, at least 3 needed).','いいですね！別の方向にもう1点（'+(n+1)+'/5、最低3点）。');
+  else tx=t('Đủ để tính. Chạm thêm cho chính xác hơn, hoặc bấm Xong.','Enough to calculate. Tap more for accuracy, or press Done.','計算できます。さらにタップして精度を上げるか、「完了」を押してください。');
+  $('#coachTx').textContent=tx;
+  $$('#dots i').forEach(function(d,i){d.classList.toggle('on',i<n)});
+  $('#btnUndoTap').disabled=!n||S.done;$('#btnDone').disabled=n<MINT||S.done;
+  $('#btnDone').classList.toggle('hide',S.done);
+}
+function refresh(){renderCoach();renderRes();drawRings()}
+function renderHands(){
+  var hd=function(r){return '<svg class="hd" viewBox="0 0 34 34" aria-hidden="true"><rect x="9" y="3" width="16" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="'+(r?17:11)+'" y="22" width="6" height="6" rx="3" fill="currentColor"/><path d="M'+(r?'31 30 C26 30 25 26 24 23':'3 30 C8 30 9 26 10 23')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>'};
+  $('#hands').innerHTML=['R','L'].map(function(h){return '<button role="radio" aria-checked="'+(S.hand===h)+'" data-h="'+h+'" class="'+(S.hand===h?'on':'')+'">'+hd(h==='R')+'<span>'+(h==='R'?t('Tay phải','Right hand','右手'):t('Tay trái','Left hand','左手'))+'</span></button>'}).join('');
+}
+
+/* ---------- sự kiện ---------- */
+var down=null;
+svg.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY}});
+svg.addEventListener('pointercancel',function(){down=null});
+svg.addEventListener('pointerup',function(e){
+  if(!down)return;var mv=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(mv>10)return;
+  if(S.done){TCN.toast({vi:'Đã hiệu chỉnh xong. Bấm Làm lại để đo lại.',en:'Calibration is done. Press Start over to redo it.',ja:'調整は完了しました。やり直すには「やり直す」を押してください。'},{ms:1800});return}
+  var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+  if(p.x<2||p.x>W-2||p.y<2||p.y>H-2){TCN.toast({vi:'Hãy chạm vào bên trong màn hình điện thoại',en:'Tap inside the phone screen',ja:'端末の画面の内側をタップしてください'},{ms:1600});return}
+  addTap(p.x,p.y,true)});
+document.addEventListener('click',function(e){var x;
+  if((x=e.target.closest('#hands button'))){var h=x.getAttribute('data-h');if(h===S.hand)return;S.hand=h;S.taps=[];S.done=false;S.sample=false;S.L=0;PZ.lsDel('reach');zr.g=zr.y=0;paintZones();drawTaps(false);renderHands();refresh();
+    TCN.toast({vi:'Đã chọn tay '+(h==='R'?'phải':'trái')+' — hãy chạm lại các điểm xa nhất',en:(h==='R'?'Right':'Left')+' hand selected — tap your farthest points again',ja:(h==='R'?'右':'左')+'手を選択しました。いちばん遠い点をもう一度タップしてください'});return}
+  if(e.target.closest('#btnUndoTap')){if(S.taps.length&&!S.done){S.taps.pop();compute();drawTaps(false);setZones(300);refresh()}return}
+  if(e.target.closest('#btnRedo')){reset();return}
+  if(e.target.closest('#btnDone')){finish();return}
+  if(e.target.closest('#btnAvg')){loadAvg();return}
+  if(e.target.closest('#btnAll')){var A=advice(),ch={};if(A.recOne)ch['look.onehand']=true;if(A.recHand)ch['look.hand']=S.hand;if(A.recTouch)ch['look.touch']='56';
+    PZ.apply(ch,{vi:'Đã áp dụng gợi ý — chỉ lưu trên máy này',en:'Suggestions applied — stored on this device only',ja:'提案を適用しました（この端末のみ）'});drawApp();refresh();return}
+});
+document.addEventListener('tcn:change',function(e){var s=e.target.getAttribute&&e.target.getAttribute('data-sug');if(!s)return;var on=e.target.classList.contains('on'),ch={},msg;
+  if(s==='one'){ch['look.onehand']=on;msg={vi:on?'Chế độ một tay bật — thanh công cụ xuống dưới':'Đã tắt chế độ một tay',en:on?'One-handed mode on — toolbar moved down':'One-handed mode off',ja:on?'片手モードをオン — ツールバーが下へ':'片手モードをオフ'}}
+  if(s==='hand'){ch['look.hand']=on?S.hand:(S.hand==='R'?'L':'R');msg={vi:on?'Nút + đã sang bên tay cầm':'Nút + sang bên đối diện',en:on?'The + button moved to your holding side':'The + button moved to the opposite side',ja:on?'＋ボタンを持つ手の側へ移動しました':'＋ボタンを反対側へ移動しました'}}
+  if(s==='touch'){ch['look.touch']=on?'56':'48';msg={vi:'Vùng chạm tối thiểu '+ch['look.touch']+'dp',en:'Minimum touch target '+ch['look.touch']+'dp',ja:'最小タップ領域 '+ch['look.touch']+'dp'}}
+  PZ.apply(ch,msg);drawApp();refresh()});
+window.addEventListener('tcn:params',function(){renderHands();drawApp();refresh();renderCoach()});
+TCNPrefs.on(function(){drawApp();refresh()});
+
+/* ---------- khởi động ---------- */
+PZ.syncLook();
+var sv=PZ.json('reach');
+if(sv&&sv.v===1&&sv.taps&&sv.taps.length>=MINT){S.hand=sv.hand==='L'?'L':'R';S.taps=sv.taps.map(function(p){return {x:p[0],y:p[1]}});S.done=true;compute()}
+else{S.hand=TCNPrefs.get('look.hand')==='L'?'L':'R';
+  if(TCN.params.state==='measured'){var m=S.hand==='R'?[[150,520],[330,420],[60,700],[225,470],[110,610]]:[[243,520],[63,420],[333,700],[168,470],[283,610]];S.taps=m.map(function(p){return {x:p[0],y:p[1]}});S.sample=true;S.done=true;compute()}}
+renderHands();drawApp();drawTaps(false);setZones(S.taps.length?650:0);refresh();
+})();
+</script>
+</body>
+</html>

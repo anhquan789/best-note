@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ngôn ngữ</title>
+<meta name="scr-id" content="SCR-SET-LANG">
+<meta name="scr-title" content="Ngôn ngữ">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1202">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-opt{min-height:64px}
+.sx-opt .t1{font-size:var(--t-body)}
+.sx-opt .t2{font-style:normal}
+.sx-opt.on{background:var(--primary-soft)}
+.sx-opt.on .t1{color:var(--primary)}
+.sx-prev{position:relative;overflow:hidden}
+.sx-prev .gr{font-size:var(--t-display);font-weight:760;letter-spacing:-.02em;line-height:1.15;min-height:1.2em}
+.sx-prev .ln{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-sm);color:var(--ink-2);margin-top:var(--s2)}
+.sx-prev .ln b{color:var(--ink)}
+.sx-scr{font-variant-ligatures:none}
+.sx-user{margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--surface-2);display:flex;align-items:center;gap:var(--s3)}
+.sx-user .nt{font-weight:650}
+body.sx-swapping .sx-wrap{animation:sxdip .38s ease}
+@keyframes sxdip{40%{opacity:.35;transform:translateY(3px)}100%{opacity:1;transform:none}}
+.sx-flagwrap{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Ngôn ngữ" data-en="Language" data-ja="言語">Ngôn ngữ</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — đổi ngôn ngữ vẫn áp dụng ngay (chuỗi nằm sẵn trong app)" data-en="Offline — language changes still apply instantly (strings ship with the app)" data-ja="オフライン — 言語の変更はすぐ反映されます（文言はアプリ内にあります）">Ngoại tuyến — đổi ngôn ngữ vẫn áp dụng ngay (chuỗi nằm sẵn trong app)</span></div>
+  <div class="content"><div class="sx-wrap">
+    <p class="sx-lead" data-vi="Chọn ngôn ngữ cho giao diện. Đổi ngay, không cần cài lại hay đăng nhập lại." data-en="Pick the interface language. It changes instantly — no reinstall or sign-in needed." data-ja="表示言語を選びます。再インストールや再ログインなしですぐに変わります。">Chọn ngôn ngữ cho giao diện. Đổi ngay, không cần cài lại hay đăng nhập lại.</p>
+    <div class="sx-sec"><div class="list" role="radiogroup" aria-label="Language" id="langList">
+      <button class="list-item opt sx-opt " data-group="lang" data-v="system" role="radio" aria-checked="false"><span class="txt"><span class="t1"><span id="sysName"></span></span><span class="t2"><span id="sysSub"></span></span></span><span class="trail"><span class="radio"></span></span></button>
+      <button class="list-item opt sx-opt " data-group="lang" data-v="vi" role="radio" aria-checked="false"><span class="txt"><span class="t1">Tiếng Việt</span><span class="t2">Xin chào</span></span><span class="trail"><span class="radio"></span></span></button>
+      <button class="list-item opt sx-opt " data-group="lang" data-v="en" role="radio" aria-checked="false"><span class="txt"><span class="t1">English</span><span class="t2">Hello</span></span><span class="trail"><span class="radio"></span></span></button>
+      <button class="list-item opt sx-opt " data-group="lang" data-v="ja" role="radio" aria-checked="false"><span class="txt"><span class="t1">日本語</span><span class="t2">こんにちは</span></span><span class="trail"><span class="radio"></span></span></button>
+    </div></div>
+    <div class="sx-h" data-vi="Xem trước" data-en="Preview" data-ja="プレビュー">Xem trước</div>
+    <div class="sx-sec"><div class="sx-card sx-prev" id="prev" aria-live="polite">
+      <div class="gr sx-scr" id="pvGreet"></div>
+      <div class="ln"><i data-icon="calendar" data-c="sm"></i><span class="sx-scr" id="pvDate"></span></div>
+      <div class="ln"><i data-icon="users" data-c="sm"></i><span class="sx-scr" id="pvMem"></span></div>
+      <div class="sx-user"><span class="avatar sm" style="background:#2563EB">田</span><div class="grow"><div class="nt">顧客インタビューまとめ</div><div class="sx-mini" data-vi="Nội dung bạn viết giữ nguyên, không bị dịch" data-en="What you write stays as is — never translated" data-ja="書いた内容はそのまま。翻訳されません">Nội dung bạn viết giữ nguyên, không bị dịch</div></div></div>
+    </div></div>
+    <div class="sx-h" data-vi="Ghi chú" data-en="Good to know" data-ja="ご案内">Ghi chú</div>
+    <div class="sx-sec"><div class="list">
+      <div class="list-item"><span class="lead"><i data-icon="user"></i></span><span class="txt"><span class="t1" data-vi="Cùng một giá trị với Hồ sơ" data-en="Same value as Profile" data-ja="プロフィールと同じ設定">Cùng một giá trị với Hồ sơ</span><span class="t2" data-vi="Đổi ở đâu cũng được, chỉ có một cài đặt." data-en="Change it in either place — it’s one setting." data-ja="どちらで変更しても同じ設定です。">Đổi ở đâu cũng được, chỉ có một cài đặt.</span></span><button class="btn text sm" data-go="SCR-AUTH-PROFILE"><span data-vi="Mở Hồ sơ" data-en="Open Profile" data-ja="開く">Mở Hồ sơ</span></button></div>
+      <div class="list-item"><span class="lead"><i data-icon="bell"></i></span><span class="txt"><span class="t1" data-vi="Thông báo đẩy" data-en="Push notifications" data-ja="プッシュ通知">Thông báo đẩy</span><span class="t2" data-vi="Theo ngôn ngữ giao diện (T303 và T206 sẽ chốt)." data-en="Follow the interface language (to be settled in T303 and T206)." data-ja="表示言語に合わせます（T303・T206で確定）。">Theo ngôn ngữ giao diện (T303 và T206 sẽ chốt).</span></span></div>
+    </div></div>
+    <div class="sx-gap"></div>
+  </div></div>
+</div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+var DATE={vi:'Chủ Nhật, 25/10/2026 · 14:30',en:'Sun, Oct 25, 2026 · 2:30 PM',ja:'2026年10月25日（日） 14:30'};
+var GREET={vi:'Xin chào, Quân',en:'Hello, Quan',ja:'こんにちは、クアンさん'};
+var MEM={vi:'6 thành viên · 124 ghi chú',en:'6 members · 124 notes',ja:'メンバー6人 · ノート124件'};
+var NAMES={vi:['Theo hệ thống','Hiện tại: Tiếng Việt'],en:['System default','Currently: English'],ja:['システム設定に従う','現在：日本語']};
+function sysLang(){var n=(navigator.language||'vi').slice(0,2);return n==='ja'||n==='en'||n==='vi'?n:'en'}
+var mode=lsGet('langmode');if(!mode)mode=TCN.params.lang;
+function sel(){if(mode==='system'&&TCN.params.lang!==sysLang())mode=TCN.params.lang;if(mode!=='system'&&mode!==TCN.params.lang)mode=TCN.params.lang;
+  $$('#langList .opt').forEach(function(o){var on=o.getAttribute('data-v')===(mode==='system'?'system':TCN.params.lang);o.classList.toggle('on',on);o.setAttribute('aria-checked',on);var r=$('.radio',o);r&&r.classList.toggle('on',on)})}
+function render(){
+  var L=TCN.params.lang;$('#pvGreet').textContent=GREET[L];$('#pvDate').textContent=DATE[L];$('#pvMem').textContent=MEM[L];
+  var sl=sysLang();$('#sysName').textContent=NAMES[L][0];$('#sysSub').textContent=({vi:'Tiếng Việt',en:'English',ja:'日本語'})[sl]+' · '+NAMES[L][1].replace(/.*[:：]\s?/,'');
+  sel();
+}
+var POOL='ABCDEFGHKLMNPRSTUVXYabcdefghklmnpstuvxyあいうえおかきくけこさしすせそ0123456789';
+function scramble(el,to,ms,done){var n=Math.max(to.length,6),t0=performance.now();
+  (function f(now){var p=Math.min(1,(now-t0)/ms),s='';for(var i=0;i<to.length;i++){s+=(i/to.length<p||to[i]===' '||/[,·:()（）]/.test(to[i]))?to[i]:POOL.charAt(Math.floor(Math.random()*POOL.length))}el.textContent=s;if(p<1)requestAnimationFrame(f);else{el.textContent=to;done&&done()}})(t0)}
+var busy=false;
+function choose(v){
+  if(busy)return;var tgt=v==='system'?sysLang():v;mode=v;lsSet('langmode',v);
+  if(tgt===TCN.params.lang){sel();return}
+  busy=true;var motion=TCN.params.motion==='1';
+  if(motion){TCN.request({lang:tgt});busy=false;TCN.goal('lang-change');return}
+  document.body.classList.add('sx-swapping');
+  scramble($('#pvGreet'),GREET[tgt],420);scramble($('#pvDate'),DATE[tgt],420);scramble($('#pvMem'),MEM[tgt],420);
+  setTimeout(function(){TCN.request({lang:tgt});TCN.goal('lang-change');var m=toastFor(tgt);TCN.toast({vi:m,en:m,ja:m});},430);
+  setTimeout(function(){document.body.classList.remove('sx-swapping');busy=false},800);
+}
+function toastFor(l){return l==='vi'?'Đã đổi sang Tiếng Việt':l==='en'?'Switched to English':'日本語に切り替えました'}
+document.addEventListener('tcn:change',function(e){var o=e.target.closest&&e.target.closest('#langList .opt');if(o)choose(o.getAttribute('data-v'))});
+window.addEventListener('tcn:params',render);
+render();
+
+})();
+</script>
+</body>
+</html>

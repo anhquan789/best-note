@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Họp đã kết thúc</title>
+<meta name="scr-id" content="SCR-LIVE-END">
+<meta name="scr-title" content="Kết thúc họp: tóm tắt tự sinh và lưu">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-07,LS-08,US-0802,US-0812,US-0811,US-0803,US-0813,US-1104">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty,ended-by-other,offline">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ct.css">
+<style>
+/* LE = màn hình END */
+.le-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) var(--s6)}
+@media (min-width:840px){.le-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.le-hero{display:flex;gap:var(--s4);align-items:center;padding:var(--s5);border-radius:var(--r-xl);background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft))}
+.le-hero .tx{min-width:0;display:flex;flex-direction:column;gap:var(--s1);flex:1}
+.le-hero .t-title{overflow-wrap:anywhere}
+.le-check{width:64px;height:64px;flex:none}
+.le-check circle{fill:var(--success);stroke:none;transform-origin:center;animation:ctPop var(--dur-3) var(--ease-spring) both}
+.le-check path{fill:none;stroke:var(--bg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:leDraw .6s .25s var(--ease) forwards}
+@keyframes leDraw{to{stroke-dashoffset:0}}
+:root[data-motion="reduce"] .le-check path{animation:none;stroke-dashoffset:0}
+.le-stats{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s1)}
+.le-snaps{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--s4) * -1);padding:2px var(--s4) var(--s2)}
+.le-snaps::-webkit-scrollbar{display:none}
+.le-snap{flex:0 0 min(86%,420px);scroll-snap-align:center;text-align:left;border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:840px){.le-snaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));overflow:visible;margin:0;padding:0}.le-snap{flex:none}}
+.le-snap canvas{width:100%;aspect-ratio:16/10;display:block}
+.le-snap .cap{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s3);min-height:48px}
+.le-snap .cap b{flex:1;min-width:0;overflow-wrap:anywhere;font-size:var(--t-sm)}
+.le-snap .cap span{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+.le-list{display:flex;flex-direction:column;gap:var(--s2)}
+.le-it{--c:var(--c1);display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);animation:ctRise var(--dur-3) var(--ease) both;animation-delay:calc(var(--i,0)*var(--ct-stag))}
+.le-it.decision{--c:var(--c1)}.le-it.action{--c:var(--c5)}.le-it.question{--c:var(--c2)}.le-it.note{--c:var(--c8)}
+.le-it .tile{width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--c) 18%,var(--surface));color:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
+.le-it .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.le-it .tx b{font-weight:650;overflow-wrap:anywhere}
+.le-it .by{font-size:var(--t-xs);color:var(--ink-3);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.le-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.le-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s3) 0 var(--s2);border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-sm);font-weight:650;color:var(--ink-2);transition:background var(--dur-1),transform var(--dur-1)}
+.le-chip:active{transform:scale(.97)}
+.le-chip.miss{background:var(--warn-soft);color:var(--warn)}
+.le-chip.set{background:var(--primary-soft);color:var(--primary)}
+.le-chip .avatar{flex:none}
+.le-more{font-size:var(--t-sm);color:var(--ink-3);padding:var(--s2) 0}
+.le-contrib{display:flex;flex-direction:column;gap:var(--s3)}
+.le-ct{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.le-ct .nm{flex:1 1 110px;min-width:0;font-weight:650;display:flex;align-items:center;gap:var(--s2)}
+.le-ct .bars{flex:2 1 200px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.le-b{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;color:var(--ink-2)}
+.le-b svg.ic{width:15px;height:15px;color:var(--bc)}
+.le-b .tr{flex:1;height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden}
+.le-b .tr i{display:block;height:100%;width:0;border-radius:4px;background:var(--bc);transition:width calc(var(--dur-3)*2) var(--ease)}
+.le-b .n{min-width:24px;text-align:right;font-variant-numeric:tabular-nums}
+.le-b.s{--bc:var(--c2)}.le-b.n2{--bc:var(--c6)}.le-b.m{--bc:var(--c1)}
+.le-fly{position:fixed;inset:0;z-index:130;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px);display:none}
+.le-fly.show{display:block;animation:ctPop var(--dur-2) var(--ease)}
+.le-target{position:absolute;left:50%;top:56%;width:min(86%,360px);transform:translate(-50%,-50%);border-radius:var(--r-xl);background:var(--surface);box-shadow:var(--shadow-3);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);transition:transform var(--dur-2) var(--ease-spring)}
+.le-target.bump{transform:translate(-50%,-50%) scale(1.04)}
+.le-target .h{display:flex;align-items:center;gap:var(--s3)}
+.le-target .h .ic{width:44px;height:44px;border-radius:14px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.le-target .h b{font-size:var(--t-body);line-height:1.25;overflow-wrap:anywhere}
+.le-target .ln{height:9px;border-radius:5px;background:var(--surface-3)}
+.le-target .ln:nth-child(2){width:85%}.le-target .ln:nth-child(3){width:60%}
+.le-target .res{display:flex;align-items:center;gap:var(--s2);font-weight:700;color:var(--success);min-height:28px}
+.le-target .res.q{color:var(--warn)}
+.le-chipfly{position:fixed;z-index:131;left:0;top:0;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--r-pill);background:var(--primary);color:var(--primary-ink);font-weight:700;font-size:var(--t-sm);box-shadow:var(--shadow-2);pointer-events:none;white-space:nowrap}
+.le-empty{padding:var(--s6) var(--s4)}
+.le-sec-empty{font-size:var(--t-sm);color:var(--ink-3);padding:var(--s3);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line)}
+.le-asg{display:flex;flex-direction:column;gap:var(--s1)}
+.le-asg button{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s3);border-radius:var(--r-md);text-align:left;width:100%}
+.le-asg button:active,.le-asg button.on{background:var(--primary-soft)}
+.le-asg .ck{margin-left:auto;color:var(--primary)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EVN-NOTE" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button>
+    <h1 class="title" data-vi="Họp đã kết thúc" data-en="Meeting ended" data-ja="会議が終了しました">Họp đã kết thúc</h1>
+  </header>
+  <div class="content pad" id="leContent"><div class="ct-page wide" id="leRoot"></div><div class="ct-page wide"><div id="leTray"></div></div></div>
+  <div class="ct-foot" id="leFoot"></div>
+</div></div>
+
+<div class="sheet" id="sSnap">
+  <div class="grab"></div>
+  <div class="sheet-h" id="sSnapH"></div>
+  <div class="sheet-body"><canvas id="sSnapCv" style="width:100%;aspect-ratio:16/10;border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);display:block"></canvas><p class="t-sm muted mt2" data-vi="Ảnh chụp lúc kết thúc họp. Nét vẽ của mọi người, mỗi người một màu." data-en="Snapshot taken when the meeting ended. Everyone’s strokes, one color per person." data-ja="会議終了時のスナップショット。全員の線が、人ごとに別の色で表示されます。">Ảnh chụp lúc kết thúc họp. Nét vẽ của mọi người, mỗi người một màu.</p></div>
+  <div class="sheet-actions"><button class="btn primary" data-close data-vi="Xong" data-en="Done" data-ja="完了">Xong</button></div>
+</div>
+<div class="sheet" id="sAsg">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Giao cho ai?" data-en="Assign to whom?" data-ja="誰に割り当てますか？">Giao cho ai?</div>
+  <div class="sheet-body"><div class="le-asg" id="sAsgList"></div></div>
+</div>
+<div class="le-fly" id="leFly" aria-live="polite">
+  <div class="le-target" id="leTarget">
+    <div class="h"><span class="ic"><i data-icon="notes"></i></span><div><div class="caps" data-vi="Ghi chú sự kiện" data-en="Event note" data-ja="予定のノート">Ghi chú sự kiện</div><b id="leTT"></b></div></div>
+    <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+    <div class="res" id="leRes"><span class="ct-spin"></span><span id="leResT"></span></div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_ct.js"></script>
+<script>
+(function(){
+var T=CT.T,L=CT.L,P=TCN.params,D=TCN.data,esc=CT.esc;
+var $=function(i){return document.getElementById(i)};
+var asgId=null,saving=false,drawn=false;
+var DUES=['','Hôm nay','Ngày mai','Tuần này'];
+var DUEL={'Hôm nay':{vi:'Hôm nay',en:'Today',ja:'今日'},'Ngày mai':{vi:'Ngày mai',en:'Tomorrow',ja:'明日'},'Tuần này':{vi:'Tuần này',en:'This week',ja:'今週'}};
+var DUEN={'Hôm nay':0,'Ngày mai':1,'Tuần này':4};
+var LANE={decision:{icon:'flag',vi:'Quyết định',en:'Decisions',ja:'決定事項'},action:{icon:'checklist',vi:'Công việc',en:'Tasks',ja:'タスク'},question:{icon:'help',vi:'Câu hỏi còn mở',en:'Open questions',ja:'未解決の質問'},note:{icon:'note',vi:'Ghi chú',en:'Notes',ja:'ノート'}};
+function isOff(){return CT.net()||P.state==='offline'}
+function data(){var S=L.state();return {S:S,dec:S.minutes.filter(function(m){return m.lane==='decision'}),act:S.minutes.filter(function(m){return m.lane==='action'}),q:S.minutes.filter(function(m){return m.lane==='question'}),note:S.minutes.filter(function(m){return m.lane==='note'})}}
+function isEmpty(d){return P.state==='empty'||(!d.S.strokes.length&&!d.S.stickies.length&&!d.S.minutes.length)}
+function canSave(){return TCN.can('editor')}
+function pendingN(d){return d.dec.length+d.act.length+d.q.length+d.note.length+d.S.frames.filter(function(f){return !CT.frameStats(d.S,f.id).empty}).length}
+function dueLbl(v){return v?(DUEL[v]?TCN.t(DUEL[v]):esc(v)):T('Không hạn','No due date','期限なし')}
+function by(m){return '<span class="by">'+CT.av(m.u,'xs')+'<span>'+esc(CT.nm(m.u))+' · '+CT.hhmm(m.t)+'</span></span>'}
+function itemHtml(m,i,lane){
+  var tail='';
+  if(lane==='action'){
+    var who=m.assignee?'<button class="le-chip set" data-asg="'+m.id+'" '+CT.al('Đổi người nhận','Change assignee','担当者を変更')+'>'+TCN.avatar(TCN.user(m.assignee),'xs')+'<span>'+esc(CT.nm(m.assignee))+'</span></button>':'<button class="le-chip miss" data-asg="'+m.id+'">'+CT.ic('user')+'<span>'+T('Chưa có người nhận','No assignee yet','担当者なし')+'</span></button>';
+    var due='<button class="le-chip'+(m.due?' set':' miss')+'" data-due="'+m.id+'" '+CT.al('Đổi hạn','Change due date','期限を変更')+'>'+CT.ic('calendar')+'<span>'+dueLbl(m.due)+'</span></button>';
+    tail='<div class="le-chips">'+who+due+'</div>';
+  }
+  return '<div class="le-it '+lane+'" style="--i:'+i+'"><span class="tile">'+TCN.icon(LANE[lane].icon,'sm')+'</span><div class="tx"><b>'+esc(m.text)+'</b>'+(lane==='action'?'':by(m))+tail+(lane==='action'?by(m):'')+'</div></div>';
+}
+function sec(lane,arr,max,icoClr){
+  var h='<h2 class="ct-sec" data-fly="'+lane+'">'+TCN.icon(LANE[lane].icon,'sm')+TCN.t(LANE[lane])+'<span class="n">'+arr.length+'</span></h2>';
+  if(!arr.length)return h+'<div class="le-sec-empty">'+(lane==='decision'?T('Chưa ghi quyết định nào.','No decisions recorded.','決定事項はまだありません。'):lane==='action'?T('Không có công việc nào được giao.','No tasks were assigned.','割り当てられたタスクはありません。'):lane==='question'?T('Không còn câu hỏi mở.','No open questions.','未解決の質問はありません。'):T('Chưa có ghi chú.','No notes yet.','ノートはまだありません。'))+'</div>';
+  var show=max?arr.slice(0,max):arr;
+  return h+'<div class="le-list">'+show.map(function(m,i){return itemHtml(m,i,lane)}).join('')+'</div>'+(max&&arr.length>max?'<div class="le-more">'+T('+ '+(arr.length-max)+' ghi chú nữa trong ghi chú sự kiện','+ '+(arr.length-max)+' more in the event note','＋ほか'+(arr.length-max)+'件は予定のノートに保存されます')+'</div>':'');
+}
+function snapsHtml(d){
+  var fr=d.S.frames.filter(function(f){return !CT.frameStats(d.S,f.id).empty});
+  var h='<h2 class="ct-sec" data-fly="snap">'+TCN.icon('palette','sm')+T('Ảnh chụp bảng','Board snapshots','ボードのスナップショット')+'<span class="n">'+fr.length+'</span></h2>';
+  if(!fr.length)return h+'<div class="le-sec-empty">'+T('Bảng không có nét nào nên không có ảnh chụp.','The board is blank, so there are no snapshots.','ボードは白紙のため、スナップショットはありません。')+'</div>';
+  return h+'<div class="le-snaps">'+fr.map(function(f,i){var st=CT.frameStats(d.S,f.id);return '<button class="le-snap" data-snap="'+f.id+'" '+CT.al('Phóng to: '+f.title,'Enlarge: '+f.title,'拡大：'+f.title)+'><canvas data-fid="'+f.id+'"></canvas><span class="cap"><b>'+T('Khung '+(i+1)+' · '+esc(f.title),'Frame '+(i+1)+' · '+esc(f.title),'フレーム'+(i+1)+'・'+esc(f.title))+'</b><span>'+T(st.strokes+' nét · '+st.notes+' ghi chú dán',st.strokes+' strokes · '+st.notes+' stickies',st.strokes+'線・付箋'+st.notes)+'</span></span></button>'}).join('')+'</div>';
+}
+function contribHtml(d){
+  var st=L.stats(),ids=Object.keys(st);
+  Object.keys(d.S.participants).forEach(function(u){if(ids.indexOf(u)<0)ids.push(u)});
+  var mx={strokes:1,notes:1,minutes:1};ids.forEach(function(u){var s=st[u]||{};['strokes','notes','minutes'].forEach(function(k){mx[k]=Math.max(mx[k],s[k]||0)})});
+  var h='<h2 class="ct-sec" data-fly="who">'+TCN.icon('users','sm')+T('Ai đóng góp gì','Who contributed what','誰が何をしたか')+'<span class="n">'+ids.length+'</span></h2><div class="ct-card le-contrib">';
+  ids.sort(function(a,b){var x=st[a]||{},y=st[b]||{};return ((y.strokes||0)+(y.notes||0)+(y.minutes||0))-((x.strokes||0)+(x.notes||0)+(x.minutes||0))});
+  ids.forEach(function(u){
+    var s=st[u]||{strokes:0,notes:0,minutes:0},nm=TCN.user(u);
+    function bar(k,cls,icon,lab){var v=s[k]||0;return '<div class="le-b '+cls+'" '+CT.al(lab+': '+v,lab+': '+v,lab+'：'+v)+'>'+TCN.icon(icon)+'<span class="tr"><i data-w="'+Math.round(v/mx[k]*100)+'"></i></span><span class="n">'+v+'</span></div>'}
+    h+='<div class="le-ct">'+CT.av(u,'')+'<span class="nm"><span class="ellipsis">'+esc(nm.name.split(' ')[0])+'</span></span><div class="bars">'+bar('strokes','s','edit',T('Nét vẽ','Strokes','線'))+bar('notes','n2','note',T('Ghi chú dán','Sticky notes','付箋'))+bar('minutes','m','file',T('Mục biên bản','Minutes items','議事録の項目'))+'</div></div>';
+  });
+  return h+'</div>';
+}
+function heroHtml(d,noStats){
+  var s=d.S.session,end=s.ended||Date.now(),dur=end-s.started,np=Object.keys(d.S.participants).length||1;
+  var other=P.state==='ended-by-other'||(s.status==='ended'&&s.endedBy&&s.endedBy!==L.me);
+  var who=s.host!==L.me?s.host:'u2';
+  var h='';
+  if(other)h+='<div class="ct-why info mb4 ct-rise">'+CT.ic('info')+'<div class="grow">'+T(CT.nm(who)+' đã kết thúc cuộc họp lúc '+CT.hhmm(end)+'. Bản tóm tắt này được gửi cho mọi người trong phòng.',CT.nm(who)+' ended the meeting at '+CT.hhmm(end)+'. This summary goes to everyone who was in the room.',CT.nm(who)+'が'+CT.hhmm(end)+'に会議を終了しました。この要約は参加者全員に届きます。')+'</div></div>';
+  if(isOff())h+='<div class="ct-why warn mb4 ct-rise">'+CT.ic('cloud_off')+'<div class="grow"><b>'+T('Ngoại tuyến — chờ gửi '+pendingN(d),'Offline — '+pendingN(d)+' waiting to send','オフライン：送信待ち'+pendingN(d)+'件')+'</b><br>'+T('Tóm tắt đã lưu trên máy này và sẽ vào ghi chú sự kiện khi có mạng. Không mất gì.','The summary is saved on this device and will go into the event note when you’re back online. Nothing is lost.','要約はこの端末に保存済みで、ネットワークに戻ると予定のノートに入ります。失われるものはありません。')+'</div></div>';
+  var nS=d.S.strokes.length,nN=d.S.stickies.length,nM=d.S.minutes.length;
+  h+='<div class="le-hero ct-rise" style="--i:1"><svg class="le-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26"/><path d="M14 27l8 8 16-17"/></svg><div class="tx"><div class="t-title">'+esc(s.title||'')+'</div>'+
+   '<div class="t-sm soft">'+(s.status==='ended'?T('Kết thúc '+CT.hhmm(end)+' · kéo dài '+CT.dur(dur)+' · '+np+' người','Ended '+CT.hhmm(end)+' · lasted '+CT.dur(dur)+' · '+np+' people','終了 '+CT.hhmm(end)+'・所要'+CT.dur(dur)+'・'+np+'人'):T('Tóm tắt lúc '+CT.hhmm(end)+' · đã họp '+CT.dur(dur),'Summary at '+CT.hhmm(end)+' · '+CT.dur(dur)+' in','要約 '+CT.hhmm(end)+'・経過'+CT.dur(dur)))+'</div>'+
+   (noStats?'':'<div class="le-stats"><span class="badge info">'+CT.ic('edit')+T(nS+' nét',nS+' strokes',nS+'線')+'</span><span class="badge warn">'+CT.ic('note')+T(nN+' ghi chú dán',nN+' stickies','付箋'+nN)+'</span><span class="badge primary">'+CT.ic('file')+T(nM+' mục biên bản',nM+' minutes items','議事録'+nM+'件')+'</span></div>')+'</div></div>';
+  return h;
+}
+function render(){
+  var d=data(),h='';
+  if(isEmpty(d)&&P.state!=='ended-by-other'){
+    h=heroHtml(d,true)+'<div class="empty le-empty ct-rise" style="--i:2"><div class="art">'+TCN.icon('note','lg')+'</div><h3>'+T('Họp xong nhưng chưa có nội dung','The meeting ended with nothing recorded','記録された内容がないまま終了しました')+'</h3><p>'+T('Không có nét vẽ, ghi chú dán hay mục biên bản nào, nên không có gì để lưu vào ghi chú sự kiện.','No strokes, sticky notes or minutes items, so there’s nothing to save to the event note.','線・付箋・議事録の項目がないため、予定のノートに保存するものはありません。')+'</p><button class="btn tonal" data-go="SCR-EVN-NOTE">'+CT.ic('notes')+'<span>'+T('Về ghi chú sự kiện','Back to the event note','予定のノートに戻る')+'</span></button></div>';
+    TCN.render('#leRoot',h);TCN.render('#leFoot','');$('leFoot').style.display='none';CT.tray('#leTray');return;
+  }
+  $('leFoot').style.display='';
+  var left=snapsHtml(d)+contribHtml(d),right=sec('decision',d.dec)+sec('action',d.act)+sec('question',d.q)+sec('note',d.note,3);
+  h=heroHtml(d)+(canSave()?'':'<div class="ct-why mt4">'+CT.ic('lock')+'<div class="grow">'+T('Chỉ Người chỉnh sửa trở lên lưu được vào ghi chú sự kiện. Bạn vẫn xem được bản tóm tắt này.','Only Editors and above can save to the event note. You can still read this summary.','予定のノートに保存できるのは編集者以上です。この要約は閲覧できます。')+'</div></div>')+'<div class="le-grid"><div>'+left+'</div><div>'+right+'</div></div>';
+  TCN.render('#leRoot',h);
+  var n=d.act.length,off=isOff();
+  TCN.render('#leFoot','<div class="in wide">'+(canSave()?'<button class="btn primary ls-go" id="leSave" style="flex:2 1 220px">'+CT.ic(off?'cloud_off':'download')+'<span>'+(off?T('Lưu khi có mạng · chờ gửi '+pendingN(d),'Save when online · '+pendingN(d)+' waiting','オンライン時に保存・送信待ち'+pendingN(d)):T('Lưu vào ghi chú sự kiện','Save to the event note','予定のノートに保存'))+'</span></button>':'<button class="btn primary ls-go" data-go="SCR-EVN-NOTE" style="flex:2 1 220px">'+CT.ic('notes')+'<span>'+T('Xem ghi chú sự kiện','Open the event note','予定のノートを開く')+'</span></button>')+
+   '<button class="btn tonal" id="leDue"'+(canSave()?'':' data-go="SCR-DAY-DUE"')+'>'+CT.ic('calendar_check')+'<span>'+T('Việc lên lịch ('+n+')','Scheduled tasks ('+n+')','スケジュール済みタスク（'+n+'）')+'</span></button></div>');
+  /* vẽ ảnh chụp + thanh đóng góp */
+  var cvs=document.querySelectorAll('canvas[data-fid]'),dd=data();
+  cvs.forEach(function(cv,i){CT.drawFrame(cv,dd.S,cv.getAttribute('data-fid'),{progress:(drawn||!CT.motion())?1:0})});
+  if(!drawn&&CT.motion()){var t0=null,dur=1300;(function step(ts){t0=t0||ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);document.querySelectorAll('canvas[data-fid]').forEach(function(cv,i){var pp=Math.min(1,Math.max(0,(e*(1+i*.25)-i*.15)));CT.drawFrame(cv,dd.S,cv.getAttribute('data-fid'),{progress:pp})});if(p<1)requestAnimationFrame(step)})(performance.now())}
+  drawn=true;
+  setTimeout(function(){document.querySelectorAll('.le-b i[data-w]').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%'})},60);
+  CT.tray('#leTray');
+}
+/* ---------- giao việc / hạn ngay trên bản tóm tắt ---------- */
+function asgList(){
+  var m=L.state().minutes.filter(function(x){return x.id===asgId})[0];
+  var h='<button data-pick="" class="'+(m&&!m.assignee?'on':'')+'"><span class="avatar" style="background:var(--surface-3);color:var(--ink-2)">'+TCN.icon('user','sm')+'</span><span class="bold">'+T('Chưa giao','Unassigned','未割り当て')+'</span>'+(m&&!m.assignee?'<span class="ck">'+CT.ic('check')+'</span>':'')+'</button>';
+  D.users.forEach(function(u){h+='<button data-pick="'+u.id+'" class="'+(m&&m.assignee===u.id?'on':'')+'">'+TCN.avatar(u,'')+'<span class="grow"><span class="bold" style="display:block">'+esc(u.name)+'</span><span class="t-xs muted">'+CT.rname(u.role)+'</span></span>'+(m&&m.assignee===u.id?'<span class="ck">'+CT.ic('check')+'</span>':'')+'</button>'});
+  TCN.render('#sAsgList',h);
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-asg]');
+  if(a){if(!canSave()){CT.toast('Cần quyền Người chỉnh sửa để giao công việc.','Assigning tasks needs Editor access.','タスクの割り当てには編集権限が必要です。');return}asgId=a.getAttribute('data-asg');asgList();TCN.open('sAsg');return}
+  var p=e.target.closest('#sAsgList [data-pick]');
+  if(p){var u=p.getAttribute('data-pick')||null;L.minute({id:asgId,assignee:u});TCN.close();render();
+    if(u)CT.toast('Đã giao cho '+CT.nm(u)+'.','Assigned to '+CT.nm(u)+'.',CT.nm(u)+'に割り当てました。');return}
+  var du=e.target.closest('[data-due]');
+  if(du){if(!canSave()){CT.toast('Cần quyền Người chỉnh sửa để đặt hạn.','Setting a due date needs Editor access.','期限の設定には編集権限が必要です。');return}
+    var id=du.getAttribute('data-due'),m=L.state().minutes.filter(function(x){return x.id===id})[0],k=DUES.indexOf(m.due||'');var nx=DUES[(k+1)%DUES.length];
+    L.minute({id:id,due:nx||null});render();return}
+  var sn=e.target.closest('[data-snap]');
+  if(sn){var fid=sn.getAttribute('data-snap'),d=data(),f=d.S.frames.filter(function(x){return x.id===fid})[0];
+    $('sSnapH').textContent=f?f.title:'';TCN.open('sSnap');setTimeout(function(){CT.drawFrame($('sSnapCv'),d.S,fid)},30);return}
+  if(e.target.closest('#leSave')){save();return}
+  if(e.target.closest('#leDue')&&canSave()){commit(true);TCN.goal('live-scheduled');TCN.toast({vi:'Đã đưa '+data().act.length+' công việc lên lịch.',en:data().act.length+' tasks added to your calendar.',ja:data().act.length+'件のタスクをカレンダーに追加しました。'});setTimeout(function(){TCN.go('SCR-DAY-DUE','push')},500)}
+},false);
+
+/* ---------- lưu vào ghi chú sự kiện (kho tcnp-cn của khu 06) ---------- */
+function commit(tasksOnly){
+  var d=data(),n=0;
+  try{
+    var s=JSON.parse(localStorage.getItem('tcnp-cn')||'null')||{};
+    s.decisions=s.decisions||[];s.added=s.added||[];
+    if(!tasksOnly)d.dec.forEach(function(m){if(!s.decisions.some(function(x){return x.t===m.text})){s.decisions.push({t:m.text,src:1,at:CT.hhmm(m.t)});n++}});
+    d.act.forEach(function(m){var id='tl-'+m.id;if(!s.added.some(function(x){return x.id===id})){s.added.push({id:id,text:m.text,who:m.assignee||null,due:DUEN[m.due]==null?null:DUEN[m.due],note:'e1',made:CT.hhmm(m.t)});n++}});
+    if(isOff())s.pend=(s.pend||0)+n;
+    localStorage.setItem('tcnp-cn',JSON.stringify(s));
+  }catch(x){}
+  return n;
+}
+function save(){
+  if(saving)return;saving=true;
+  var d=data(),off=isOff();
+  var srcs=[['snap',TCN.icon('palette','sm'),T('Ảnh bảng','Snapshots','スナップショット')],['decision',TCN.icon('flag','sm'),T('Quyết định','Decisions','決定事項')],['action',TCN.icon('checklist','sm'),T('Công việc','Tasks','タスク')],['question',TCN.icon('help','sm'),T('Câu hỏi','Questions','質問')],['who',TCN.icon('users','sm'),T('Đóng góp','Contributions','貢献')]];
+  $('leTT').textContent=d.S.session.title||'';
+  var fly=$('leFly'),tg=$('leTarget'),res=$('leRes'),rt=$('leResT');
+  res.className='res'+(off?' q':'');res.firstChild.style.display='';rt.textContent=off?T('Đang xếp vào hàng chờ…','Queuing…','送信待ちに追加中…'):T('Đang lưu…','Saving…','保存中…');
+  fly.classList.add('show');TCN.icons(fly);
+  function done(){
+    commit(false);TCN.goal('live-saved');
+    res.firstChild.style.display='none';res.querySelector('.ic')&&res.querySelector('.ic').remove();
+    rt.innerHTML=(off?CT.ic('clock')+' '+T('Đã xếp hàng — sẽ lưu khi có mạng','Queued — saves when you’re online','送信待ちに追加済み。接続時に保存されます'):CT.ic('check')+' '+T('Đã lưu vào ghi chú sự kiện','Saved to the event note','予定のノートに保存しました'));
+    setTimeout(function(){TCN.go('SCR-EVN-NOTE','push')},CT.motion()?900:200);
+  }
+  if(!CT.motion()){setTimeout(done,250);return}
+  var tr=tg.getBoundingClientRect(),i=0,landed=0;
+  srcs.forEach(function(s,k){
+    var el=document.querySelector('[data-fly="'+s[0]+'"]');if(!el){return}
+    var r=el.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)r={left:window.innerWidth/2-40,top:window.innerHeight-20,width:80,height:20};
+    var c=document.createElement('div');c.className='le-chipfly';c.innerHTML=s[1]+'<span>'+s[2]+'</span>';document.body.appendChild(c);
+    var x0=r.left,y0=r.top,x1=tr.left+tr.width/2-50,y1=tr.top+tr.height/2-10;
+    var an=c.animate([{transform:'translate('+x0+'px,'+y0+'px) scale(1)',opacity:0},{transform:'translate('+x0+'px,'+y0+'px) scale(1)',opacity:1,offset:.15},{transform:'translate('+((x0+x1)/2)+'px,'+(Math.min(y0,y1)-40)+'px) scale(.95)',opacity:1,offset:.55},{transform:'translate('+x1+'px,'+y1+'px) scale(.35)',opacity:0}],{duration:820,delay:120+k*170,easing:'cubic-bezier(.4,.1,.2,1)',fill:'both'});
+    i++;
+    an.onfinish=function(){c.remove();tg.classList.add('bump');setTimeout(function(){tg.classList.remove('bump')},160);landed++;if(landed===i)setTimeout(done,150)};
+  });
+  if(!i)setTimeout(done,300);
+}
+CT.watch(function(){if(!saving)render()},['minute','stroke','sticky','change','frame','session']);
+CT.onParams(function(){drawn=true;render()});
+render();
+})();
+</script>
+</body>
+</html>

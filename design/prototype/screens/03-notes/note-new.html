@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tạo ghi chú mới</title>
+<meta name="scr-id" content="SCR-NOTE-NEW">
+<meta name="scr-title" content="Tạo ghi chú mới">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0302,US-0314,US-0303">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,no-permission">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.nw-wrap{max-width:640px;margin:0 auto;width:100%}
+.nw-lab{font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:var(--s5) 0 var(--s2)}
+.nw-dest{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--s4) * -1);padding:0 var(--s4)}
+.nw-dest::-webkit-scrollbar{display:none}
+.nw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.nw-card{position:relative;display:flex;flex-direction:column;gap:var(--s3);text-align:left;padding:var(--s4);min-height:200px;border-radius:var(--r-xl);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);overflow:hidden;transition:transform var(--dur-2) var(--ease-spring),box-shadow var(--dur-2)}
+.nw-card:active{transform:scale(.96)}
+.nw-card.launch{transform:scale(1.06);box-shadow:inset 0 0 0 2px var(--primary),var(--shadow-3);z-index:3}
+.nw-card .nw-h{font-weight:700;font-size:var(--t-h)}
+.nw-card .nw-s{font-size:var(--t-sm);color:var(--ink-3)}
+.nw-paper{flex:1;min-height:92px;border-radius:var(--r-md);background:var(--bg);padding:var(--s3);display:flex;flex-direction:column;gap:7px;box-shadow:inset 0 0 0 1px var(--line)}
+.nw-ln{height:7px;border-radius:4px;background:var(--surface-3);transform-origin:left;animation:nwDraw 3.2s var(--ease) infinite}
+.nw-ln.t{height:10px;background:var(--ink-3);width:60%}
+.nw-caret{width:2px;height:16px;background:var(--primary);animation:caret 1s steps(1) infinite;margin-top:2px}
+.nw-ck{display:flex;align-items:center;gap:8px}
+.nw-ck i{width:14px;height:14px;border-radius:5px;border:2px solid var(--ink-3);flex:none;animation:nwTick 3.2s infinite}
+.nw-ck b{height:7px;border-radius:4px;background:var(--surface-3);flex:1;display:block}
+.nw-ck:nth-child(2) i{animation-delay:.5s}.nw-ck:nth-child(3) i{animation-delay:1s}
+@keyframes nwDraw{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+@keyframes nwTick{0%,15%{background:transparent;border-color:var(--ink-3)}30%,90%{background:var(--primary);border-color:var(--primary)}100%{background:transparent}}
+.nw-wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:76px;gap:var(--s4)}
+.nw-ico{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--accent-soft);color:var(--warn)}
+.nw-tpl{display:flex;gap:var(--s3);overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--s4) * -1);padding:var(--s1) var(--s4) var(--s3);scroll-snap-type:x proximity}
+.nw-tpl::-webkit-scrollbar{display:none}
+.nw-tpl button{flex:none;scroll-snap-align:start;width:128px;min-height:112px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s3);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--s2);text-align:left;font-weight:650;font-size:var(--t-sm);transition:transform var(--dur-2) var(--ease-spring)}
+.nw-tpl button:active{transform:scale(.95)}
+.nw-tpl .more{background:var(--primary-soft);color:var(--primary);box-shadow:none;align-items:center;justify-content:center;text-align:center}
+.nw-tick{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.nw-hint{display:flex;gap:var(--s2);align-items:center;color:var(--ink-3);font-size:var(--t-xs);margin-top:var(--s5)}
+@media (max-width:330px){.nw-grid{grid-template-columns:1fr}.nw-card{min-height:150px}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button>
+    <h1 class="title" data-vi="Ghi chú mới" data-en="New note" data-ja="新しいノート">Ghi chú mới</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — ghi chú lưu trên máy, đồng bộ khi có mạng" data-en="Offline — notes are saved on this device and sync later" data-ja="オフライン — 端末に保存し、接続後に同期します">Ngoại tuyến — ghi chú lưu trên máy, đồng bộ khi có mạng</span></div>
+  <div class="content pad"><div class="nw-wrap" id="root"></div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var D=TCN.data,P=TCN.params,folder='';
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var TPL=[
+ {id:'meeting',ic:'users',c:'var(--c1)',n:S('Họp','Meeting','会議')},
+ {id:'retro',ic:'repeat',c:'var(--c3)',n:S('Retro','Retro','振り返り')},
+ {id:'todo',ic:'checklist',c:'var(--c5)',n:S('Danh sách công việc','Task list','タスクリスト')},
+ {id:'minutes',ic:'file',c:'var(--c2)',n:S('議事録','Minutes','議事録')}
+];
+function blocked(){return !TCN.can('editor')||P.state==='no-permission'}
+function dest(){
+  var h='<button class="chip tap '+(folder===''?'sel':'')+'" data-f=""><i data-icon="notes" data-c="sm"></i>'+S('Không thư mục','No folder','フォルダーなし')+'</button>';
+  D.folders.forEach(function(f){h+='<button class="chip tap '+(folder===f.name?'sel':'')+'" data-f="'+f.name+'"><i data-icon="folder" data-c="sm" style="color:'+f.color+'"></i>'+f.name+'</button>'});
+  TCN.render('#dest',h);
+}
+function render(){
+  if(blocked()){
+    TCN.render('#root','<div class="empty"><div class="art" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="lock" data-c="lg"></i></div><h3>'+S('Bạn chỉ có quyền xem','You have view access only','閲覧のみ可能です')+'</h3><p>'+S('Vai trò hiện tại của bạn ở Studio Hoa Mai chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.','Your role in Studio Hoa Mai can’t create notes. Ask an admin to upgrade your role, or switch workspace.','現在のロールではノートを作成できません。管理者にロール変更を依頼するか、別のワークスペースに切り替えてください。')+'</p><button class="btn tonal" data-go="SCR-WS-SWITCHER" data-t="up"><i data-icon="users" data-c="sm"></i><span>'+S('Chuyển không gian làm việc','Switch workspace','ワークスペースを切り替え')+'</span></button><button class="btn text" data-back="SCR-NOTE-LIST"><span>'+S('Về danh sách','Back to list','一覧へ戻る')+'</span></button></div>');
+    return;
+  }
+  var h='<div class="nw-lab" style="margin-top:var(--s2)">'+S('Lưu vào','Save to','保存先')+'</div><div class="nw-dest" id="dest"></div>'+
+  '<div class="nw-lab">'+S('Bắt đầu từ','Start from','始め方')+'</div><div class="nw-grid">'+
+  '<button class="nw-card" data-start="new"><div class="nw-paper"><div class="nw-ln t" style="animation:none"></div><div class="nw-caret"></div></div><div><div class="nw-h">'+S('Ghi chú trống','Blank note','空のノート')+'</div><div class="nw-s">'+S('Con trỏ nằm sẵn ở tiêu đề','Cursor ready in the title','タイトルにカーソルが入ります')+'</div></div></button>'+
+  '<button class="nw-card" data-start="new-checklist"><div class="nw-paper"><div class="nw-ck"><i></i><b style="max-width:80%"></b></div><div class="nw-ck"><i></i><b style="max-width:62%"></b></div><div class="nw-ck"><i></i><b style="max-width:72%"></b></div></div><div><div class="nw-h">'+S('Checklist','Checklist','チェックリスト')+'</div><div class="nw-s">'+S('Tích khi xong từng mục','Tick items as you go','完了したらタップでチェック')+'</div></div></button>'+
+  '<button class="nw-card nw-wide" data-go="SCR-NOTE-QUICK" data-t="up"><span class="nw-ico"><i data-icon="sparkle"></i></span><div class="grow"><div class="nw-h">'+S('Ghi chú nhanh','Quick note','クイックノート')+'</div><div class="nw-s">'+S('Gõ ngay, một chạm để lưu','Type now, save in one tap','すぐ入力、ワンタップで保存')+'</div></div><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button></div>'+
+  '<div class="row" style="margin-top:var(--s5)"><div class="nw-lab grow" style="margin:0">'+S('Từ mẫu','From a template','テンプレートから')+'</div><span class="badge info">'+S('Mẫu','Template','テンプレート')+'</span></div>'+
+  '<div class="nw-tpl" style="margin-top:var(--s2)">'+TPL.map(function(t){return '<button data-start="tpl-'+t.id+'"><span class="nw-tick" style="background:'+t.c+';color:#fff"><i data-icon="'+t.ic+'" data-c="sm"></i></span><span>'+t.n+'</span></button>'}).join('')+
+  '<button class="more" data-go="SCR-NOTE-TEMPLATES"><i data-icon="template"></i><span>'+S('Xem tất cả mẫu','See all templates','すべてのテンプレート')+'</span></button></div>'+
+  '<div class="nw-hint"><i data-icon="info" data-c="sm"></i><span>'+S('Thoát khi chưa gõ gì thì ghi chú trống không được lưu.','If you leave without typing, the empty note isn’t saved.','何も入力せずに閉じると、空のノートは保存されません。')+'</span></div>';
+  TCN.render('#root',h);dest();
+}
+function launch(el,st){
+  if(el.classList.contains('launch'))return;
+  el.classList.add('launch');TCN.goal('note-create-start');
+  setTimeout(function(){TCN.go('SCR-EDIT-NOTE','up',{state:st,folder:folder})},P.motion==='1'?0:260);
+}
+document.getElementById('root').addEventListener('click',function(e){
+  var f=e.target.closest('[data-f]');if(f){folder=f.getAttribute('data-f');dest();return}
+  var s=e.target.closest('[data-start]');if(s){launch(s,s.getAttribute('data-start'))}
+});
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>

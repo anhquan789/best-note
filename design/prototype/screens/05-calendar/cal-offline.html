@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lịch khi ngoại tuyến</title>
+<meta name="scr-id" content="SCR-CAL-OFFLINE">
+<meta name="scr-title" content="Tạo / sửa sự kiện khi ngoại tuyến">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0712,US-0701,US-0714">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,synced">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.of-pill{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);font-weight:700;transition:background var(--dur-3),color var(--dur-3)}
+.of-pill.off{background:var(--warn-soft);color:var(--warn)}.of-pill.sync{background:var(--info-soft);color:var(--info)}.of-pill.ok{background:var(--success-soft);color:var(--success)}
+.of-pill .ico{display:flex}.of-pill.sync .ico{animation:of-spin 1s linear infinite}
+@keyframes of-spin{to{transform:rotate(360deg)}}
+.of-pill small{display:block;font-weight:500;opacity:.85}
+.of-list{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin-top:var(--s4)}
+.of-it{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s2) var(--s4);position:relative;animation:cal-in var(--dur-3) var(--ease) both}
+.of-it+.of-it{box-shadow:inset 0 1px 0 var(--line)}
+.of-it .txt{flex:1;min-width:0}.of-it .t1{font-weight:650}.of-it .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.of-st{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:700;border-radius:var(--r-pill);padding:2px 10px;flex:none}
+.of-st.pending{background:var(--warn-soft);color:var(--warn)}.of-st.syncing{background:var(--info-soft);color:var(--info)}.of-st.ok{background:var(--success-soft);color:var(--success)}.of-st.rejected{background:var(--danger-soft);color:var(--danger)}
+.of-it.pending .cal-bar{background:repeating-linear-gradient(180deg,var(--ec) 0 5px,transparent 5px 8px)}
+.of-prog{position:absolute;left:0;bottom:0;height:3px;background:var(--info);width:0;transition:width 700ms linear}
+.of-rej{margin:0 var(--s4) var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--danger-soft);color:var(--danger);font-size:var(--t-sm)}
+.of-act{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
+.of-act .btn{flex:1 1 180px}
+.of-cache{display:flex;gap:var(--s2);align-items:center;margin-top:var(--s3);font-size:var(--t-xs);color:var(--ink-3)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-CAL-MONTH" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Lịch khi ngoại tuyến" data-en="Calendar offline" data-ja="オフラインのカレンダー">Lịch khi ngoại tuyến</h1>
+    <button class="icon-btn" data-go="SCR-SYNC-PENDING" data-al-vi="Hàng đợi đồng bộ" data-al-en="Sync queue" data-al-ja="同期キュー" aria-label="Hàng đợi đồng bộ"><i data-icon="cloud_sync"></i></button>
+  </header>
+  <div class="content pad"><div class="cal-narrow">
+    <div class="of-pill off" id="pill" aria-live="polite"></div>
+    <div class="of-cache"><i data-icon="info" data-c="sm"></i><span id="cache"></span></div>
+    <div class="of-list" id="list"></div>
+    <div id="rej"></div>
+    <div class="of-act">
+      <button class="btn tonal" id="add" data-role-min="editor"><i data-icon="plus" data-c="sm"></i><span data-vi="Tạo sự kiện (ngoại tuyến)" data-en="Create event (offline)" data-ja="予定を作成（オフライン）">Tạo sự kiện (ngoại tuyến)</span></button>
+      <button class="btn primary" id="go"><i data-icon="wifi" data-c="sm"></i><span id="goT"></span></button>
+    </div>
+    <p class="t-xs muted mt4" data-role-max="commenter" data-vi="Bạn chỉ có quyền xem nên không tạo được sự kiện khi ngoại tuyến." data-en="You have view-only access, so you can’t create events offline." data-ja="閲覧のみの権限のため、オフラインで予定は作成できません。">Bạn chỉ có quyền xem nên không tạo được sự kiện khi ngoại tuyến.</p>
+    <p class="t-xs muted mt4" data-vi="Thay đổi lưu trên máy, không mất khi tắt và mở lại app. Nếu người khác đã xóa sự kiện bạn sửa, app báo rõ và giữ nội dung của bạn." data-en="Changes are saved on this device and survive closing the app. If someone deleted an event you edited, we tell you and keep your content." data-ja="変更は端末に保存され、アプリを閉じても消えません。編集中の予定が他の人に削除された場合は通知し、内容は保持します。">Thay đổi lưu trên máy, không mất khi tắt và mở lại app. Nếu người khác đã xóa sự kiện bạn sửa, app báo rõ và giữ nội dung của bạn.</p>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params;
+var mode=P.state==='synced'?'ok':'off',busy=false,extra=0;
+var items=[];
+function reset(){
+  items=[
+   {t:'Gửi báo giá cho Kuma',k:{vi:'Tạo mới · 13:45',en:'Created · 1:45 PM',ja:'新規作成 · 13:45'},c:6,s:'pending'},
+   {t:'Retro sprint 13',k:{vi:'Đổi giờ → 17:00',en:'Time changed → 5:00 PM',ja:'時刻変更 → 17:00'},c:4,s:'pending'},
+   {t:'Review thiết kế màn hình',k:{vi:'Sửa địa điểm',en:'Location edited',ja:'場所を編集'},c:2,s:'pending',rej:true}
+  ];extra=0;mode='off';draw();
+}
+function stLbl(s){return L({pending:{vi:'Chờ đồng bộ',en:'Waiting to sync',ja:'同期待ち'},syncing:{vi:'Đang đồng bộ',en:'Syncing',ja:'同期中'},ok:{vi:'Đã đồng bộ',en:'Synced',ja:'同期済み'},rejected:{vi:'Bị từ chối',en:'Rejected',ja:'却下'}}[s])}
+function draw(){
+  var np=items.filter(function(i){return i.s==='pending'}).length,pill=$('#pill');
+  pill.className='of-pill '+(mode==='off'?'off':mode==='sync'?'sync':'ok');
+  var ico=mode==='off'?'cloud_off':mode==='sync'?'refresh':'check';
+  TCN.render('#pill','<span class="ico">'+TCN.icon(ico)+'</span><span><span>'+esc(mode==='off'?L({vi:'Ngoại tuyến · '+np+' thay đổi chờ đồng bộ',en:'Offline · '+np+' changes waiting to sync',ja:'オフライン・同期待ち'+np+'件'}):mode==='sync'?L({vi:'Đang đồng bộ…',en:'Syncing…',ja:'同期中…'}):L({vi:'Đã đồng bộ xong',en:'All synced',ja:'同期が完了しました'}))+'</span><small>'+esc(mode==='off'?L({vi:'Hiện ngay trên lịch của bạn, gửi tới mọi người khi có mạng',en:'Shown on your calendar now, sent to everyone when online',ja:'自分のカレンダーにはすぐ表示され、接続後に全員へ届きます'}):mode==='sync'?L({vi:'Giữ ứng dụng mở trong giây lát',en:'Keep the app open for a moment',ja:'アプリを開いたままお待ちください'}):L({vi:'Mọi thành viên đã thấy thay đổi hợp lệ',en:'Everyone can see the valid changes',ja:'有効な変更は全員に反映されました'}))+'</small></span>');
+  TCN.render('#list',items.map(function(i,n){return '<div class="of-it '+i.s+'" style="--ec:var(--c'+i.c+')"><span class="cal-bar"></span><span class="txt"><span class="t1 ellipsis" style="display:block">'+esc(i.t)+'</span><span class="t2" style="display:block">'+esc(L(i.k))+'</span></span><span class="of-st '+i.s+'">'+(i.s==='syncing'?'<i class="d" style="width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1s infinite"></i>':'')+esc(stLbl(i.s))+'</span><i class="of-prog" id="pg'+n+'"></i></div>'}).join(''));
+  var rj=items.filter(function(i){return i.s==='rejected'})[0];
+  TCN.render('#rej',rj?'<div class="of-rej" style="margin:var(--s3) 0 0"><b>'+esc(rj.t)+'</b><br>'+esc(L({vi:'Không áp dụng được: Linh Trần đã xóa sự kiện này. Nội dung bạn nhập vẫn được giữ để xem hoặc sao chép.',en:'Couldn’t apply: Linh Trần deleted this event. What you entered is kept so you can view or copy it.',ja:'適用できません：Linh Trần さんがこの予定を削除しました。入力内容は保持され、確認・コピーできます。'}))+'<br><button class="btn text sm" data-go="SCR-SYNC-REJECTED" style="padding-left:0;color:var(--danger)">'+esc(L({vi:'Xem và giữ bản của tôi',en:'View and keep my version',ja:'自分の版を確認して保持'}))+'</button></div>':'');
+  $('#goT').textContent=mode==='ok'?L({vi:'Làm lại mô phỏng',en:'Run again',ja:'もう一度試す'}):L({vi:'Có mạng trở lại — đồng bộ',en:'Back online — sync now',ja:'接続を回復して同期'});
+  $('#cache').textContent=L({vi:'Dữ liệu đã tải trên máy: tháng 8 – tháng 12/2026. Ngoài khoảng này báo “chưa có dữ liệu”.',en:'Downloaded on this device: Aug – Dec 2026. Outside this range shows “no data yet”.',ja:'端末に取得済み：2026年8月〜12月。範囲外は「データなし」と表示されます。'});
+}
+$('#add').addEventListener('click',function(){
+  if(busy||!TCN.can('editor'))return;
+  var n=extra++;items.push({t:L({vi:'Gọi khách hàng #'+(n+1),en:'Call customer #'+(n+1),ja:'顧客に電話 #'+(n+1)}),k:{vi:'Tạo mới · '+CAL.t(900+n*30),en:'Created · '+CAL.t(900+n*30),ja:'新規作成 · '+CAL.t(900+n*30)},c:5,s:'pending'});
+  TCN.goal('event-create-offline');mode='off';draw();
+});
+$('#go').addEventListener('click',function(){
+  if(busy)return;if(mode==='ok'){reset();return}
+  busy=true;mode='sync';var q=items.filter(function(i){return i.s==='pending'}),k=0;
+  q.forEach(function(i){i.s='syncing'});draw();
+  (function step(){
+    if(k>=q.length){mode='ok';busy=false;draw();TCN.goal('offline-synced');return}
+    var i=q[k],idx=items.indexOf(i),bar=$('#pg'+idx);if(bar){void bar.offsetWidth;bar.style.width='100%'}
+    setTimeout(function(){i.s=i.rej?'rejected':'ok';k++;draw();setTimeout(step,150)},750);
+  })();
+});
+window.addEventListener('tcn:params',draw);
+reset();if(P.state==='synced'){items.forEach(function(i){i.s=i.rej?'rejected':'ok'});mode='ok';draw()}
+})();
+</script>
+</body>
+</html>

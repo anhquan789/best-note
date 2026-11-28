@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xem dữ liệu đã tải khi ngoại tuyến</title>
+<meta name="scr-id" content="SCR-SYNC-OFFLINE">
+<meta name="scr-title" content="Xem dữ liệu đã tải khi ngoại tuyến">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1102,US-1106,US-0408">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,nodata">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.so-bar{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);font-size:var(--t-sm);font-weight:600;min-height:56px;flex:none;transition:background var(--dur-3),color var(--dur-3)}
+.so-bar.on{background:var(--success-soft);color:var(--success)}
+.so-bar .sw{margin-left:auto;flex:none}
+.so-meta{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4) 0;font-size:var(--t-xs);color:var(--ink-3)}
+.so-row{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);min-height:72px;width:100%;text-align:left;background:var(--surface);position:relative;transition:opacity var(--dur-3)}
+.so-row+.so-row{box-shadow:inset 0 1px 0 var(--line)}
+.so-row:active{background:var(--surface-2)}
+.so-row .bar{width:4px;align-self:stretch;min-height:44px;border-radius:2px;flex:none}
+.so-row .cl{color:var(--ink-3);opacity:.7;margin-top:2px}
+.so-row.un{opacity:.5}
+.so-row.un .t1{font-style:italic}
+.so-load{animation:soLd 1.1s ease}
+@keyframes soLd{0%{opacity:.4}100%{opacity:1}}
+.month-grid .day{width:100%}
+.so-day.un .n{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink-3);border-style:dashed}
+.so-day.un{opacity:.55}
+.so-day .dots i{background:var(--c1)}
+.so-tabs{padding:var(--s3) var(--s4) 0}
+.so-card{margin:var(--s3) var(--s4) 0}
+.so-ev{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) 0}
+.so-ev+.so-ev{box-shadow:inset 0 1px 0 var(--line)}
+</style>
+</head>
+<body data-shell="notes">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SYNC-STATUS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title"><span data-vi="Dữ liệu đã tải" data-en="Downloaded data" data-ja="ダウンロード済みデータ">Dữ liệu đã tải</span></h1>
+    <button class="icon-btn" data-go="SCR-SYNC-STATUS" aria-label="Trung tâm đồng bộ" data-al-vi="Trung tâm đồng bộ" data-al-en="Sync center" data-al-ja="同期センター"><i data-icon="cloud_sync"></i></button>
+  </header>
+  <div class="so-bar" id="soBar" role="status" aria-live="polite"><span id="soIc"></span><span class="grow" id="soTxt"></span><span class="sw switch-hit"><span class="switch on" id="soSw" role="switch" aria-checked="true" aria-label="Mô phỏng ngoại tuyến" data-al-vi="Mô phỏng ngoại tuyến" data-al-en="Simulate offline" data-al-ja="オフラインを模擬"></span></span></div>
+  <div class="content">
+   <div class="n8-page">
+    <div class="so-meta"><i data-icon="clock" data-c="sm"></i><span id="soMeta"></span></div>
+    <div class="n8-note warn" data-role-max="viewer" style="margin-top:var(--s3)"><i data-icon="eye" data-c="sm"></i><span><span data-vi="Quyền xem: bạn đọc được mọi thứ đã tải, nhưng không sửa được — giống khi có mạng." data-en="View access: you can read everything downloaded but not edit — same as online." data-ja="閲覧権限：ダウンロード済みの内容は読めますが編集できません（オンライン時と同じ）。">Quyền xem: bạn đọc được mọi thứ đã tải, nhưng không sửa được — giống khi có mạng.</span></span></div>
+    <div class="so-tabs"><div class="segmented" id="soSeg"><button class="on" data-p="notes"><i data-icon="notes" data-c="sm"></i> <span data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</span></button><button data-p="cal"><i data-icon="calendar" data-c="sm"></i> <span data-vi="Lịch" data-en="Calendar" data-ja="カレンダー">Lịch</span></button></div></div>
+    <div id="soNotes"><div class="n8-h"><span data-vi="Ghi chú trên máy" data-en="Notes on this device" data-ja="端末内のノート">Ghi chú trên máy</span></div><div class="list" id="soList" style="margin:0 var(--s4);overflow:hidden"></div></div>
+    <div id="soCal" class="hide"><div class="n8-h" id="soMon"></div><div class="month-grid" id="soGrid"></div><div class="n8-card so-card" id="soDay"></div></div>
+    <div style="height:var(--s8)"></div>
+   </div>
+  </div>
+</div></div>
+
+<div class="dialog" id="dNo" role="alertdialog"><h3><span data-vi="Chưa có dữ liệu trên máy" data-en="Not on this device yet" data-ja="この端末にはまだデータがありません">Chưa có dữ liệu trên máy</span></h3><p id="dNoT"></p><div class="d-actions"><button class="btn text" data-close><span data-vi="Đã hiểu" data-en="Got it" data-ja="OK">Đã hiểu</span></button><button class="btn tonal" id="dNoTry"><span data-vi="Thử khi có mạng" data-en="Try when online" data-ja="接続後に試す">Thử khi có mạng</span></button></div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,off=TCN.params.state==='nodata'?true:true,tab='notes',day=25,loaded={};
+var D=TCN.data;
+var CACHED={n1:1,n2:1,n3:1,n4:1,n5:1,n6:0,n7:0};
+function bar(){var b=document.getElementById('soBar');b.classList.toggle('on',!off);
+ document.getElementById('soIc').innerHTML=TCN.icon(off?'cloud_off':'cloud_sync');
+ document.getElementById('soTxt').textContent=off?t('Ngoại tuyến — đang xem dữ liệu đã tải','Offline — viewing downloaded data','オフライン：ダウンロード済みデータを表示中'):t('Đã có mạng — đang cập nhật…','Back online — updating…','オンライン復帰：更新中…');
+ var sw=document.getElementById('soSw');sw.classList.toggle('on',off);sw.setAttribute('aria-checked',off);
+ document.getElementById('soMeta').textContent=off?t('Đồng bộ gần nhất: 14:05 hôm nay · 38 ghi chú, lịch 4 tuần','Last synced: today 2:05 PM · 38 notes, 4 weeks of calendar','最終同期：今日 14:05・ノート38件・カレンダー4週間'):t('Vừa cập nhật · mọi mục đều mở được','Just updated · everything opens','更新しました・すべて開けます')}
+function isC(id){return !off||CACHED[id]}
+function notes(){var h='';D.notes.forEach(function(n){var c=isC(n.id),u=TCN.user(n.by);
+ h+='<button class="so-row'+(c?'':' un')+(off?'':' so-load')+'" data-n="'+n.id+'"><span class="bar" style="background:'+n.color+'"></span><span class="grow" style="min-width:0"><span class="t1 bold ellipsis" style="display:block">'+n.title+'</span><span class="t-sm muted clamp2" style="display:block">'+(c?n.preview:t('Chưa tải — cần mạng để xem nội dung','Not downloaded — needs a connection','未ダウンロード：内容の表示には接続が必要です'))+'</span><span class="t-xs muted" style="display:flex;gap:6px;align-items:center;margin-top:4px">'+TCN.avatar(u,'xs')+n.time+'</span></span><span class="cl">'+(c?TCN.icon(off?'cloud':'check','sm'):TCN.icon('cloud_off','sm'))+'</span></button>'});
+ TCN.render('#soList',h)}
+function cal(){document.getElementById('soMon').textContent=t('Tháng 10 – 11/2026','Oct – Nov 2026','2026年10月〜11月');
+ var dn=[t('T2','Mon','月'),t('T3','Tue','火'),t('T4','Wed','水'),t('T5','Thu','木'),t('T6','Fri','金'),t('T7','Sat','土'),t('CN','Sun','日')],h='';
+ dn.forEach(function(d){h+='<div class="dow">'+d+'</div>'});
+ for(var i=0;i<35;i++){var off0=i-3,dd=off0+1;var date=dd>=1&&dd<=31?dd:(dd<1?30+dd-0:dd-31);var key=i;var c=!off||i>=14;var dots=c&&(i%4===1||i===21)?'<i></i>':'';
+  var isT=i===27;h+='<button class="day so-day'+(c?'':' un')+(isT?' today':'')+(key===sel?' sel':'')+'" data-d="'+i+'"><span class="n">'+(dd<1?30+dd+ (0):dd>31?dd-31:dd)+'</span><span class="dots">'+dots+'</span></button>'}
+ var g=document.getElementById('soGrid');g.innerHTML=h;dayCard()}
+var sel=27;
+function dayCard(){var c=!off||sel>=14,el=document.getElementById('soDay'),h='';
+ if(c){var ev=sel===27?D.events.slice(0,3):(sel%4===1||sel===21?[D.events[3]]:[]);
+  h+='<div class="bold" style="margin-bottom:var(--s2)">'+t('Sự kiện đã tải','Downloaded events','ダウンロード済みの予定')+'</div>';
+  if(!ev.length)h+='<p class="muted t-sm">'+t('Không có sự kiện nào ngày này (đã tải).','No events this day (downloaded).','この日の予定はありません（ダウンロード済み）。')+'</p>';
+  ev.forEach(function(e){h+='<div class="so-ev"><span class="ev-bar" style="background:var(--c'+e.color+');min-height:36px"></span><div class="grow"><div class="bold">'+e.title+'</div><div class="t-sm muted">'+e.start+'–'+e.end+(e.loc?' · '+e.loc:'')+'</div></div></div>'})}
+ else{h='<div style="text-align:center;padding:var(--s3) 0"><div class="n8-ico grey" style="margin:0 auto var(--s3)">'+TCN.icon('cloud_off')+'</div><div class="bold">'+t('Chưa có dữ liệu trên máy, cần mạng','Not on this device — needs a connection','端末にデータがなく、接続が必要です')+'</div><p class="t-sm muted mt2">'+t('Khoảng thời gian này chưa từng được tải. Trang trống ở đây không có nghĩa là không có sự kiện.','This range was never downloaded. An empty page here doesn’t mean there are no events.','この期間はまだダウンロードされていません。空白でも予定がないとは限りません。')+'</p></div>'}
+ TCN.render('#soDay',h)}
+function panes(){document.getElementById('soNotes').classList.toggle('hide',tab!=='notes');document.getElementById('soCal').classList.toggle('hide',tab!=='cal')}
+function draw(){bar();notes();cal();panes()}
+function pop(n){var c=isC(n.id);var el=document.getElementById('dNoT');el.textContent=t('“'+n.title+'” chưa được tải về máy này. Hãy mở khi có mạng.','“'+n.title+'” hasn’t been downloaded to this device. Open it when you’re online.','「'+n.title+'」はこの端末にまだダウンロードされていません。接続後に開いてください。');TCN.open('dNo')}
+document.addEventListener('click',function(e){
+ var s=e.target.closest('#soSeg button');if(s){tab=s.getAttribute('data-p');panes();return}
+ var d=e.target.closest('[data-d]');if(d){sel=+d.getAttribute('data-d');cal();return}
+ if(e.target.closest('#soSw')){setTimeout(function(){off=document.getElementById('soSw').classList.contains('on');draw()},0);return}
+ var n=e.target.closest('[data-n]');if(n){var nt=D.notes.filter(function(x){return x.id===n.getAttribute('data-n')})[0];if(isC(nt.id)){TCN.go('SCR-EDIT-NOTE','push',off?{offline:'1'}:{})}else pop(nt);return}
+ if(e.target.closest('#dNoTry')){TCN.close();TCN.toast(off?{vi:'Vẫn ngoại tuyến — chưa mở được',en:'Still offline — can’t open yet',ja:'まだオフラインです。開けません'}:{vi:'Đang tải…',en:'Loading…',ja:'読み込み中…'})}
+});
+window.addEventListener('tcn:params',draw);draw();
+})();
+</script>
+</body>
+</html>

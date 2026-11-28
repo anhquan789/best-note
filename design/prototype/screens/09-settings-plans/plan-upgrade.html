@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>So sánh và chọn gói</title>
+<meta name="scr-id" content="SCR-PLAN-UPGRADE">
+<meta name="scr-title" content="So sánh và chọn gói">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1302,US-1304">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-needs{transition:opacity var(--dur-2)}
+body[data-offline="1"] .sx-needs{opacity:.5}
+.sx-hero2{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary),var(--c2));color:var(--primary-ink);position:relative;overflow:hidden}
+.sx-hero2::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
+.sx-hero2 .pn{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em;line-height:1.1}
+.sx-hero2 .sm{font-size:var(--t-sm);opacity:.9}
+.sx-hero2 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.2);font-size:var(--t-xs);font-weight:700}
+.sx-meter2{padding:var(--s3) 0}
+.sx-meter2+.sx-meter2{border-top:1px solid var(--line)}
+.sx-meter2 .top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.sx-meter2 .nm{font-weight:650}
+.sx-meter2 .val{font-weight:750;font-variant-numeric:tabular-nums}
+.sx-meter2 .progress{height:12px;border-radius:6px;margin-top:var(--s2)}
+.sx-meter2 .progress i{border-radius:6px;width:0;transition:width 1.1s var(--ease),background var(--dur-2)}
+.sx-meter2 .st{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:var(--t-xs);font-weight:650;color:var(--ink-3);min-height:20px}
+.sx-meter2.warn .progress i{background:var(--accent)}.sx-meter2.warn .st{color:var(--warn)}
+.sx-meter2.full .progress i{background:var(--danger)}.sx-meter2.full .st{color:var(--danger)}
+.sx-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.sx-price .n{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em}
+.sx-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s3)}
+.sx-pc{position:relative;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.sx-pc.rec{box-shadow:inset 0 0 0 2px var(--primary)}
+.sx-pc .rb{position:absolute;top:-12px;left:var(--s4)}
+.sx-pc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--t-sm)}
+.sx-pc li{display:flex;gap:var(--s2);align-items:flex-start}.sx-pc li svg{color:var(--success);margin-top:2px}
+.sx-tw{overflow-x:auto;border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);background:var(--surface);-webkit-overflow-scrolling:touch}
+.sx-tw table{border-collapse:separate;border-spacing:0;min-width:520px;width:100%;font-size:var(--t-sm)}
+.sx-tw th,.sx-tw td{padding:var(--s3);text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.sx-tw th:first-child,.sx-tw td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;box-shadow:1px 0 0 var(--line);min-width:140px}
+.sx-tw tr:last-child td{border-bottom:0}
+.sx-tw th{font-weight:700;background:var(--surface-2)}
+.sx-tw th:first-child{background:var(--surface-2)}
+.sx-tw .hl{background:var(--primary-soft)}
+.sx-sw{display:flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s4);font-size:var(--t-xs);color:var(--ink-3)}
+.sx-cta{position:sticky;bottom:0;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);background:var(--surface);border-top:1px solid var(--line);flex-wrap:wrap}
+.sx-cta .grow{min-width:140px}
+.sx-ti{display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--t-sm);padding:var(--s2) 0}
+.sx-ti svg{flex:none;color:var(--primary)}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-PLAN-CURRENT" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Nâng cấp gói" data-en="Upgrade plan" data-ja="プランをアップグレード">Nâng cấp gói</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — cần có mạng để nâng cấp" data-en="Offline — you need a connection to upgrade" data-ja="オフライン — アップグレードには接続が必要です">Ngoại tuyến — cần có mạng để nâng cấp</span></div>
+  <div class="sx-g1"><span class="badge warn"><i data-icon="flag" data-c="sm"></i><span data-vi="Chờ G1" data-en="Pending G1" data-ja="G1待ち">Chờ G1</span></span><span class="sx-mini" data-vi="Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí" data-en="Illustrative figures, price not final · only applies if G1 ships 1.0 with a paid plan" data-ja="数値はイメージで価格は未確定 · G1で有料プランありの1.0を選んだ場合のみ有効">Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí</span></div>
+  <div class="content" id="scroller"><div class="sx-wrap">
+   <div class="sx-noperm" data-role-max="editor"><div class="art"><i data-icon="lock" data-c="lg"></i></div><h3 data-vi="Chỉ Chủ sở hữu mới nâng cấp được" data-en="Only the owner can upgrade" data-ja="アップグレードできるのはオーナーのみです">Chỉ Chủ sở hữu mới nâng cấp được</h3><p data-vi="Hãy nhờ Chủ sở hữu Studio Hoa Mai nâng cấp gói giúp team." data-en="Ask the owner of Studio Hoa Mai to upgrade the plan for your team." data-ja="Studio Hoa Maiのオーナーにチームのプランのアップグレードを依頼してください。">Hãy nhờ Chủ sở hữu Studio Hoa Mai nâng cấp gói giúp team.</p><button class="btn tonal" data-go="SCR-PLAN-CURRENT"><span data-vi="Quay lại Cài đặt" data-en="Back to Settings" data-ja="設定に戻る">Quay lại Cài đặt</span></button></div>
+   <div data-role-min="admin">
+    <p class="sx-lead" data-vi="Một gói trả phí cho cả team. Giới hạn cao hơn; dữ liệu đã có không bao giờ bị khóa." data-en="One paid plan for the whole team. Higher limits; your existing data is never locked." data-ja="チーム全体で1つの有料プラン。上限が上がり、既存のデータがロックされることはありません。">Một gói trả phí cho cả team. Giới hạn cao hơn; dữ liệu đã có không bao giờ bị khóa.</p>
+    <div class="sx-sec">
+     <div class="segmented" id="bill" role="radiogroup"><button data-b="m"><span data-vi="Theo tháng" data-en="Monthly" data-ja="月払い">Theo tháng</span></button><button data-b="y"><span data-vi="Theo năm" data-en="Yearly" data-ja="年払い">Theo năm</span> <span class="badge success" style="margin-left:4px" data-vi="-17%" data-en="-17%" data-ja="-17%">-17%</span></button></div>
+     <div class="segmented mt2" id="viewSeg"><button class="on" data-pane="pvCards"><i data-icon="grid" data-c="sm"></i> <span data-vi="Thẻ" data-en="Cards" data-ja="カード">Thẻ</span></button><button data-pane="pvTable"><i data-icon="list" data-c="sm"></i> <span data-vi="Bảng so sánh" data-en="Compare table" data-ja="比較表">Bảng so sánh</span></button></div>
+    </div>
+    <div class="sx-gap"></div>
+    <div class="pane" data-in="viewSeg" id="pvCards"><div class="sx-sec"><div class="sx-plans">
+      <div class="sx-pc"><div><div class="t-h bold" data-vi="Miễn phí" data-en="Free" data-ja="無料">Miễn phí</div><div class="sx-price"><span class="n">0</span><span class="muted" id="freePer"></span></div></div>
+        <ul><li><i data-icon="check" data-c="sm"></i><span id="f1"></span></li><li><i data-icon="check" data-c="sm"></i><span id="f2"></span></li><li><i data-icon="check" data-c="sm"></i><span id="f3"></span></li><li><i data-icon="check" data-c="sm"></i><span data-vi="Đọc, xuất và khôi phục luôn miễn phí" data-en="Reading, exporting and restoring are always free" data-ja="閲覧・エクスポート・復元は常に無料">Đọc, xuất và khôi phục luôn miễn phí</span></li></ul>
+        <button class="btn outline block disabled" id="curFree"><span data-vi="Gói hiện tại" data-en="Current plan" data-ja="現在のプラン">Gói hiện tại</span></button></div>
+      <div class="sx-pc rec"><span class="rb badge primary"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Khuyên dùng" data-en="Recommended" data-ja="おすすめ">Khuyên dùng</span></span><div><div class="t-h bold">Team</div><div class="sx-price"><span class="n" id="price">0</span><span class="muted" id="per"></span></div><div class="sx-mini" id="perm"></div></div>
+        <ul><li><i data-icon="check" data-c="sm"></i><span id="t1"></span></li><li><i data-icon="check" data-c="sm"></i><span id="t2"></span></li><li><i data-icon="check" data-c="sm"></i><span id="t3"></span></li><li><i data-icon="check" data-c="sm"></i><span data-vi="Một mức giá cho cả team, không tính theo thành viên" data-en="One price for the whole team, not per member" data-ja="メンバー数に関係なくチームで1つの料金">Một mức giá cho cả team, không tính theo thành viên</span></li></ul>
+        <button class="btn outline block disabled hide" id="curTeam"><span data-vi="Gói hiện tại" data-en="Current plan" data-ja="現在のプラン">Gói hiện tại</span></button>
+        <button class="btn primary block sx-needs" id="pick"><span data-vi="Chọn gói Team" data-en="Choose Team" data-ja="チームプランを選ぶ">Chọn gói Team</span></button></div>
+    </div></div></div>
+    <div class="pane hide" data-in="viewSeg" id="pvTable"><div class="sx-sec"><div class="sx-tw" id="tw" tabindex="0" aria-label="Bảng so sánh gói, vuốt ngang" data-al-vi="Bảng so sánh gói, vuốt ngang" data-al-en="Plan comparison table, scroll sideways" data-al-ja="プラン比較表（横にスクロール）"></div>
+      <div class="sx-sw"><i data-icon="arrow_r" data-c="sm"></i><span data-vi="Vuốt ngang để xem hết bảng" data-en="Swipe sideways to see the whole table" data-ja="横にスワイプして表全体を見る">Vuốt ngang để xem hết bảng</span></div></div></div>
+    <div class="sx-h" data-vi="Điều khoản gói đăng ký" data-en="Subscription terms" data-ja="サブスクリプションの条件">Điều khoản gói đăng ký</div>
+    <div class="sx-sec"><div class="sx-card">
+      <div class="sx-ti"><i data-icon="receipt" data-c="sm"></i><span id="term1"></span></div>
+      <div class="sx-ti"><i data-icon="repeat" data-c="sm"></i><span data-vi="Tự gia hạn cho tới khi bạn hủy." data-en="Renews automatically until you cancel." data-ja="解約するまで自動更新されます。">Tự gia hạn cho tới khi bạn hủy.</span></div>
+      <div class="sx-ti"><i data-icon="settings" data-c="sm"></i><span id="term3"></span></div>
+      <div class="sx-ti"><i data-icon="credit_card" data-c="sm"></i><span id="term4"></span></div>
+      <div class="row wrap mt2"><button class="btn text sm" data-go="SCR-AUTH-LEGAL"><span data-vi="Điều khoản sử dụng" data-en="Terms of use" data-ja="利用規約">Điều khoản sử dụng</span></button><button class="btn text sm" data-go="SCR-AUTH-LEGAL"><span data-vi="Chính sách quyền riêng tư" data-en="Privacy policy" data-ja="プライバシーポリシー">Chính sách quyền riêng tư</span></button></div>
+    </div></div>
+    <div class="sx-gap"></div>
+   </div>
+  </div>
+  <div class="sx-cta" data-role-only="owner" id="cta"><div class="grow"><div class="t-sm muted">Team · <span id="ctaP"></span></div><div class="bold" id="ctaAmt"></div></div><button class="btn primary sx-needs" id="ctaBtn"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Tiếp tục" data-en="Continue" data-ja="続ける">Tiếp tục</span></button></div>
+  <div class="sx-cta" data-role-only="admin"><i data-icon="info" data-c="sm"></i><span class="t-sm grow" data-vi="Chỉ Chủ sở hữu mới chọn gói. Bạn đang xem để tham khảo." data-en="Only the owner can choose a plan. You’re viewing for reference." data-ja="プランを選べるのはオーナーのみです。参考表示です。">Chỉ Chủ sở hữu mới chọn gói. Bạn đang xem để tham khảo.</span></div>
+  </div>
+</div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+function curPlan(){var s=TCN.params.state;if(s==='paid')return 'team';if(s==='free'||s==='over')return 'free';return lsGet('plan')==='team'?'team':'free'}
+function storeOf(){var d=TCN.params.dev||'';if(/iphone|ipad|ios/i.test(d))return 'ios';if(/android|pixel|fold|tablet/i.test(d))return 'android';return lsGet('store')||'ios'}
+function storeName(){return storeOf()==='ios'?'App Store':'Google Play'}
+function billing(){return lsGet('billing')==='y'?'y':'m'}
+function moneyVal(kind){var L=TCN.params.lang;return ({vi:{m:99000,y:990000},en:{m:3.99,y:39.99},ja:{m:580,y:5800}})[L][kind]}
+function fmtMoney(v){var L=TCN.params.lang;if(L==='vi')return Math.round(v).toLocaleString('de-DE')+' ₫';if(L==='ja')return '¥'+Math.round(v).toLocaleString('en-US');return '$'+v.toFixed(2)}
+function perTxt(kind){return kind==='y'?t('/năm','/year','/年'):t('/tháng','/month','/月')}
+function periodTxt(kind){return kind==='y'?t('hằng năm','yearly','年払い'):t('hằng tháng','monthly','月払い')}
+function tween(el,from,to,f,ms){if(TCN.params.motion==='1'){el.textContent=f(to);return}var t0=performance.now();(function s(n){var p=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=f(from+(to-from)*e);if(p<1)requestAnimationFrame(s)})(t0)}
+function netGo(id,tr,ex){if(isOff()){needNet();return}TCN.go(id,tr||'push',ex)}
+
+var PL={free:{members:10,storage:1,hist:30},team:{members:50,storage:20,hist:365}};
+var shown=null;
+function feat(){
+  $('#f1').textContent=t('Tới '+PL.free.members+' thành viên','Up to '+PL.free.members+' members','最大'+PL.free.members+'人');
+  $('#f2').textContent=t(PL.free.storage+' GB dung lượng',PL.free.storage+' GB storage',PL.free.storage+'GBのストレージ');
+  $('#f3').textContent=t('Lịch sử phiên bản '+PL.free.hist+' ngày','Version history: '+PL.free.hist+' days','バージョン履歴：'+PL.free.hist+'日');
+  $('#t1').textContent=t('Tới '+PL.team.members+' thành viên','Up to '+PL.team.members+' members','最大'+PL.team.members+'人');
+  $('#t2').textContent=t(PL.team.storage+' GB dung lượng',PL.team.storage+' GB storage',PL.team.storage+'GBのストレージ');
+  $('#t3').textContent=t('Lịch sử phiên bản 1 năm','Version history: 1 year','バージョン履歴：1年');
+  $('#freePer').textContent=t('mãi mãi','forever','ずっと');
+}
+function table(){
+  var rows=[
+   [t('Thành viên','Members','メンバー'),t('Tới '+PL.free.members,'Up to '+PL.free.members,'最大'+PL.free.members),t('Tới '+PL.team.members,'Up to '+PL.team.members,'最大'+PL.team.members)],
+   [t('Dung lượng','Storage','ストレージ'),PL.free.storage+' GB',PL.team.storage+' GB'],
+   [t('Lịch sử phiên bản','Version history','バージョン履歴'),t(PL.free.hist+' ngày',PL.free.hist+' days',PL.free.hist+'日'),t('1 năm','1 year','1年')],
+   [t('Đọc, xuất, khôi phục','Read, export, restore','閲覧・エクスポート・復元'),t('Luôn có','Always','常に利用可'),t('Luôn có','Always','常に利用可')],
+   [t('Tính năng nâng cao (con trỏ người khác, so sánh phiên bản…)','Advanced features (others’ cursors, version compare…)','高度な機能（他の人のカーソル、バージョン比較など）'),t('Có, không khóa ở 1.0','Included, not locked in 1.0','含まれる（1.0ではロックしません）'),t('Có','Included','含まれる')],
+   [t('Hỗ trợ ưu tiên','Priority support','優先サポート'),'—',t('Chưa đề xuất ở 1.0','Not proposed for 1.0','1.0では未提案')]];
+  $('#tw').innerHTML='<table><thead><tr><th>'+t('Tính năng','Feature','機能')+'</th><th>'+t('Miễn phí','Free','無料')+'</th><th class="hl">Team</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td class="hl">'+r[2]+'</td></tr>'}).join('')+'<tr><td><b>'+t('Giá','Price','料金')+'</b></td><td>0</td><td class="hl"><b>'+fmtMoney(moneyVal(billing()))+perTxt(billing())+'</b></td></tr></tbody></table>';
+}
+function terms(){
+  var b=billing();
+  $('#term1').textContent=t('Gói Team · kỳ thanh toán '+periodTxt(b)+' · '+fmtMoney(moneyVal(b))+perTxt(b),'Team plan · billed '+periodTxt(b)+' · '+fmtMoney(moneyVal(b))+perTxt(b),'チームプラン · '+periodTxt(b)+' · '+fmtMoney(moneyVal(b))+perTxt(b));
+  $('#term3').textContent=t('Hủy bất kỳ lúc nào trong cài đặt của '+storeName()+'. Gói về Miễn phí khi hết kỳ, dữ liệu không bị xóa.','Cancel any time in '+storeName()+' settings. The plan returns to Free when the period ends; your data isn’t deleted.',storeName()+'の設定でいつでも解約できます。期間終了後は無料プランに戻りますが、データは削除されません。');
+  $('#term4').textContent=t('Giá do '+storeName()+' hiển thị theo tiền tệ và quốc gia của bạn; con số ở đây chỉ minh họa. App không thu thập hay lưu thông tin thẻ.','The price is shown by '+storeName()+' in your currency and country; figures here are illustrative. The app never collects or stores card details.','料金は'+storeName()+'があなたの通貨・国に合わせて表示します。ここの数値はイメージです。アプリはカード情報を取得・保存しません。');
+  $('#ctaP').textContent=periodTxt(b);
+}
+function setBill(b,anim){
+  var old=shown===null?0:moneyVal(shown);lsSet('billing',b);var nv=moneyVal(b);shown=b;
+  $$('#bill button').forEach(function(x){var on=x.getAttribute('data-b')===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
+  tween($('#price'),anim?old:nv,nv,fmtMoney,420);tween($('#ctaAmt'),anim?old:nv,nv,function(v){return fmtMoney(v)+perTxt(b)},420);
+  $('#per').textContent=perTxt(b);
+  $('#perm').textContent=b==='y'?t('Tương đương '+fmtMoney(moneyVal('y')/12)+'/tháng — tiết kiệm 2 tháng','About '+fmtMoney(moneyVal('y')/12)+'/month — you save 2 months','月あたり約'+fmtMoney(moneyVal('y')/12)+' — 2か月分お得'):t('Hủy lúc nào cũng được','Cancel any time','いつでも解約できます');
+  terms();table();
+  var pr=$('#price');pr.classList.remove('sx-pop');void pr.offsetWidth;if(anim&&TCN.params.motion!=='1')pr.classList.add('sx-pop');
+}
+$$('#bill button').forEach(function(x){x.addEventListener('click',function(){setBill(x.getAttribute('data-b'),true)})});
+function go(){if(isOff()){needNet();return}lsSet('planpick','team');TCN.goal('plan-pick');TCN.go('SCR-PLAN-STORE','up')}
+$('#pick').addEventListener('click',go);$('#ctaBtn').addEventListener('click',go);
+function render(){
+  feat();var team=curPlan()==='team';
+  $('#curFree').classList.toggle('hide',team);$('#curTeam').classList.toggle('hide',!team);$('#pick').classList.toggle('hide',team);$('#cta').classList.toggle('hide',team||!TCN.can('owner'));
+  setBill(billing(),false);
+}
+window.addEventListener('tcn:params',render);
+render();
+
+})();
+</script>
+</body>
+</html>

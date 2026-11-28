@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lời nhắc trước sự kiện</title>
+<meta name="scr-id" content="SCR-NOTIF-REMINDER">
+<meta name="scr-title" content="Lời nhắc trước sự kiện">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1004,US-1003">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,denied">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.rm-ev{margin:var(--s2) var(--s4) 0;border-radius:var(--r-lg);padding:var(--s4);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;gap:var(--s3);align-items:center}
+.rm-ev .bar{width:5px;align-self:stretch;border-radius:3px;background:var(--c2)}
+.rm-track{position:relative;height:84px;margin:var(--s5) var(--s6) 0}
+.rm-line{position:absolute;left:0;right:14px;top:34px;height:4px;border-radius:2px;background:var(--surface-3)}
+.rm-end{position:absolute;right:0;top:20px;width:30px;height:30px;border-radius:50%;background:var(--c2);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--info-soft)}
+.rm-pin{position:absolute;top:24px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--accent);color:#1B2024;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-1);animation:rmPop var(--dur-3) var(--ease-spring) both}
+.rm-pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;background:var(--accent);margin-left:-1px}
+.rm-pin .ic{width:14px;height:14px}
+@keyframes rmPop{from{transform:translateY(-18px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+.rm-lbl{position:absolute;top:0;font-size:10px;font-weight:700;color:var(--ink-3);transform:translateX(-50%)}
+.rm-chips{display:flex;flex-wrap:wrap;gap:var(--s2);padding:var(--s3) var(--s4) 0}
+.rm-chips .chip{min-height:48px;padding:0 var(--s4);font-size:var(--t-body)}
+.rm-chips .chip .ic{width:16px;height:16px}
+.rm-fire{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4);animation:n8in var(--dur-3) both}
+.rm-fire .t{font-family:var(--font-mono);font-weight:700;font-size:var(--t-h);min-width:52px}
+.rm-cust{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);flex-wrap:wrap}
+.rm-cust .input{width:84px;text-align:center;font-weight:700}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-CAL-EVENT" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title"><span data-vi="Lời nhắc" data-en="Reminders" data-ja="リマインダー">Lời nhắc</span></h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span><span data-vi="Ngoại tuyến: lời nhắc vẫn đến đúng giờ từ dữ liệu trên máy." data-en="Offline: reminders still fire on time from data on this device." data-ja="オフライン：端末内のデータで時間どおりに通知されます。">Ngoại tuyến: lời nhắc vẫn đến đúng giờ từ dữ liệu trên máy.</span></span></div>
+  <div class="content">
+   <div class="n8-page">
+    <div class="banner warn" data-state-show="denied" style="margin-top:var(--s2);border-radius:var(--r-md);margin-inline:var(--s4)"><i data-icon="bell_off" data-c="sm"></i><span><span data-vi="Thông báo đang tắt trên máy nên lời nhắc sẽ không hiện." data-en="Notifications are off on this device, so reminders won’t show." data-ja="この端末では通知がオフのため、リマインダーは表示されません。">Thông báo đang tắt trên máy nên lời nhắc sẽ không hiện.</span></span><button class="act" data-go="SCR-NOTIF-DENIED"><span data-vi="Bật lại" data-en="Enable" data-ja="オンにする">Bật lại</span></button></div>
+    <div class="rm-ev"><span class="bar"></span><div class="grow"><div class="t-h bold">Review thiết kế màn hình</div><div class="t-sm muted"><span data-vi="Hôm nay · 15:00–16:15 · giờ Hà Nội" data-en="Today · 3:00–4:15 PM · Hanoi time" data-ja="今日 · 15:00–16:15 · ハノイ時間">Hôm nay · 15:00–16:15 · giờ Hà Nội</span></div></div></div>
+
+    <div class="n8-h"><span data-vi="Nhắc tôi trước" data-en="Remind me before" data-ja="事前に通知">Nhắc tôi trước</span></div>
+    <div class="rm-chips" id="rmChips" role="group"></div>
+    <div class="rm-cust" id="rmCust" style="display:none">
+      <button class="icon-btn filled" id="rmMinus" aria-label="Giảm" data-al-vi="Giảm" data-al-en="Decrease" data-al-ja="減らす"><i data-icon="minus"></i></button>
+      <input class="input" id="rmN" inputmode="numeric" value="2" aria-label="Số lượng" data-al-vi="Số lượng" data-al-en="Amount" data-al-ja="数">
+      <button class="icon-btn filled" id="rmPlus" aria-label="Tăng" data-al-vi="Tăng" data-al-en="Increase" data-al-ja="増やす"><i data-icon="plus"></i></button>
+      <div class="segmented grow" id="rmU" style="min-width:200px"><button data-u="1"><span data-vi="phút" data-en="min" data-ja="分">phút</span></button><button class="on" data-u="60"><span data-vi="giờ" data-en="hr" data-ja="時間">giờ</span></button><button data-u="1440"><span data-vi="ngày" data-en="day" data-ja="日">ngày</span></button></div>
+      <button class="btn tonal sm" id="rmAdd"><span data-vi="Thêm" data-en="Add" data-ja="追加">Thêm</span></button>
+    </div>
+
+    <div class="rm-track" id="rmTrack" aria-hidden="true"><div class="rm-line"></div></div>
+    <div class="n8-group" id="rmFire" style="margin-top:var(--s2)"></div>
+
+    <div class="n8-group" style="margin-top:var(--s4)"><div class="n8-row"><span class="txt"><span class="t1" style="display:block"><span data-vi="Đặt làm mặc định cho sự kiện mới" data-en="Use as default for new events" data-ja="新しい予定のデフォルトにする">Đặt làm mặc định cho sự kiện mới</span></span><span class="t2" style="display:block"><span data-vi="Đổi sau ở Cài đặt › Thông báo" data-en="Change later in Settings › Notifications" data-ja="設定 › 通知で変更できます">Đổi sau ở Cài đặt › Thông báo</span></span></span><span class="switch-hit"><span class="switch" id="rmDef" role="switch" aria-checked="false" aria-label="Đặt làm mặc định" data-al-vi="Đặt làm mặc định" data-al-en="Use as default" data-al-ja="デフォルトにする"></span></span></div></div>
+    <p class="n8-foot"><span data-vi="Nếu sự kiện đổi giờ, lời nhắc dời theo. Nếu bị hủy, lời nhắc tự hủy." data-en="If the event moves, reminders move with it. If it’s canceled, reminders are canceled." data-ja="予定の時間が変わるとリマインダーも移動し、キャンセルされると自動で取り消されます。">Nếu sự kiện đổi giờ, lời nhắc dời theo. Nếu bị hủy, lời nhắc tự hủy.</span></p>
+    <div style="height:var(--s4)"></div>
+   </div>
+  </div>
+  <div class="n8-bar"><button class="btn text" data-back="SCR-CAL-EVENT"><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn primary" id="rmSave" data-back="SCR-CAL-EVENT" data-goal="reminder-set"><span data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</span></button></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,sel=[10],custom=false;
+var P;function mkP(){P=[[0,t('Vào giờ','At start','開始時刻')],[5,t('5 phút','5 min','5分前')],[10,t('10 phút','10 min','10分前')],[30,t('30 phút','30 min','30分前')],[60,t('1 giờ','1 hr','1時間前')],[1440,t('1 ngày','1 day','1日前')]];}
+var START=15*60;
+function lab(m){if(m===0)return t('Vào giờ','At start','開始時刻');if(m%1440===0)return (m/1440)+' '+t('ngày trước','day(s) before','日前');if(m%60===0)return (m/60)+' '+t('giờ trước','hr before','時間前');return m+' '+t('phút trước','min before','分前')}
+function hhmm(x){x=((x%1440)+1440)%1440;var h=Math.floor(x/60),m=x%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m}
+function chips(){var h='';P.forEach(function(p){var on=sel.indexOf(p[0])>=0;h+='<button class="chip'+(on?' sel':'')+'" data-m="'+p[0]+'" aria-pressed="'+on+'">'+(on?TCN.icon('check'):'')+p[1]+'</button>'});
+ sel.filter(function(m){return !P.some(function(p){return p[0]===m})}).forEach(function(m){h+='<button class="chip sel" data-m="'+m+'" aria-pressed="true">'+TCN.icon('check')+lab(m)+'</button>'});
+ h+='<button class="chip'+(custom?' sel':'')+'" id="rmC" aria-expanded="'+custom+'">'+TCN.icon('plus')+t('Tùy chỉnh','Custom','カスタム')+'</button>';TCN.render('#rmChips',h)}
+function track(){var s=sel.slice().sort(function(a,b){return a-b}),h='<div class="rm-line"></div><div class="rm-end">'+TCN.icon('calendar','sm')+'</div><div class="rm-lbl" style="right:-8px;transform:none">15:00</div>';
+ var W=document.getElementById('rmTrack').clientWidth-14;
+ s.forEach(function(m){var pos=Math.max(0,100-(Math.log(1+m)/Math.log(1+1440))*88);if(m===0)pos=99;h+='<span class="rm-pin" style="left:calc('+pos+'% - 7px*'+(pos/100)+')">'+TCN.icon('bell','sm')+'</span>'});
+ document.getElementById('rmTrack').innerHTML=h;
+ var f='';if(!s.length)f='<div class="rm-fire muted">'+t('Không có lời nhắc — bạn sẽ không được báo trước.','No reminder — you won’t be notified ahead.','リマインダーなし：事前通知は届きません。')+'</div>';
+ s.slice().reverse().forEach(function(m){f+='<div class="rm-fire"><span class="t">'+hhmm(START-m)+'</span><span class="n8-ico amber" style="width:32px;height:32px">'+TCN.icon('alarm','sm')+'</span><span class="grow"><span class="bold">Review thiết kế màn hình</span><br><span class="t-xs muted">'+lab(m)+'</span></span></div>'});
+ TCN.render('#rmFire',f)}
+function draw(){mkP();chips();track();document.getElementById('rmCust').style.display=custom?'flex':'none'}
+document.addEventListener('click',function(e){var c=e.target.closest('#rmChips [data-m]');
+ if(c){var m=+c.getAttribute('data-m'),i=sel.indexOf(m);if(i>=0)sel.splice(i,1);else{if(sel.length>=3){TCN.toast({vi:'Tối đa 3 lời nhắc cho mỗi sự kiện',en:'Up to 3 reminders per event',ja:'1つの予定につき最大3件です'});return}sel.push(m)}draw();return}
+ if(e.target.closest('#rmC')){custom=!custom;draw();return}
+ var u=e.target.closest('#rmU button');if(u){return}
+ var nI=document.getElementById('rmN');
+ if(e.target.closest('#rmMinus')){nI.value=Math.max(1,(+nI.value||1)-1);return}
+ if(e.target.closest('#rmPlus')){nI.value=Math.min(99,(+nI.value||1)+1);return}
+ if(e.target.closest('#rmAdd')){var un=+document.querySelector('#rmU .on').getAttribute('data-u'),m2=(+nI.value||1)*un;if(m2>10080){TCN.toast({vi:'Tối đa 7 ngày',en:'Up to 7 days',ja:'最大7日前までです'});return}
+  if(sel.indexOf(m2)>=0)return;if(sel.length>=3){TCN.toast({vi:'Tối đa 3 lời nhắc cho mỗi sự kiện',en:'Up to 3 reminders per event',ja:'1つの予定につき最大3件です'});return}sel.push(m2);custom=false;draw();return}
+ if(e.target.closest('#rmSave')){if(document.getElementById('rmDef').classList.contains('on')&&sel.length)N8.ls('remdef',String(sel[0]));TCN.toast({vi:'Đã lưu lời nhắc',en:'Reminders saved',ja:'リマインダーを保存しました'})}
+},true);
+window.addEventListener('tcn:params',draw);window.addEventListener('resize',track);draw();
+})();
+</script>
+</body>
+</html>

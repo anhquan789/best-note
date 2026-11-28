@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phím tắt iPad</title>
+<meta name="scr-id" content="SCR-SET-SHORTCUTS">
+<meta name="scr-title" content="Phím tắt iPad">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1209">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-g{margin-bottom:var(--s3)}
+.sx-sc{display:flex;align-items:center;gap:var(--s3);min-height:52px;padding:var(--s2) var(--s4);position:relative;background:var(--surface)}
+.sx-sc+.sx-sc{box-shadow:inset 0 1px 0 var(--line)}
+.sx-sc .nm{flex:1;min-width:0;font-weight:600}
+.sx-sc .ks{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.sx-sc.hit{animation:sxhit 1s ease}
+.sx-sc.lk{opacity:.6}
+@keyframes sxhit{0%,60%{background:var(--primary-soft)}100%{background:var(--surface)}}
+.kbd.on{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);transform:translateY(1px)}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;transition:all var(--dur-1)}
+.kbd.big{min-width:48px;height:48px;font-size:18px;border-radius:10px;border-bottom-width:4px}
+.sx-test{text-align:center}
+.sx-keys{display:flex;gap:var(--s2);justify-content:center;flex-wrap:wrap;min-height:52px;margin:var(--s3) 0}
+.sx-res{min-height:48px;display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s2) var(--s3);border-radius:var(--r-md);background:var(--surface-2);font-weight:650;font-size:var(--t-sm);transition:background var(--dur-2)}
+.sx-res.ok{background:var(--success-soft);color:var(--success)}
+.sx-res.no{background:var(--warn-soft);color:var(--warn)}
+.sx-vk{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:var(--s2);margin-top:var(--s3)}
+.sx-k{min-height:48px;border-radius:10px;background:var(--surface-2);font:700 16px var(--font-mono);box-shadow:inset 0 -3px 0 var(--surface-3);transition:transform var(--dur-1),background var(--dur-1)}
+.sx-k:active{transform:translateY(2px);background:var(--primary-soft);box-shadow:none}
+.sx-k.mod{grid-column:span 2;font-family:var(--font)}
+.sx-k.mod[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);box-shadow:none}
+.sx-cheat{position:fixed;inset:0;z-index:99970;display:none;align-items:center;justify-content:center;background:var(--scrim);padding:var(--s4)}
+.sx-cheat.show{display:flex}
+.sx-cheat .cc{background:var(--surface);border-radius:var(--r-xl);padding:var(--s4);max-width:420px;width:100%;max-height:80%;overflow:auto;box-shadow:var(--shadow-3);animation:sxpop var(--dur-3) var(--ease-spring) both}
+.sx-cheat .cr{display:flex;justify-content:space-between;gap:var(--s3);padding:6px 0;font-size:var(--t-sm);border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Phím tắt iPad" data-en="iPad shortcuts" data-ja="iPadのショートカット">Phím tắt iPad</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — phím tắt vẫn chạy với mọi thao tác hỗ trợ ngoại tuyến" data-en="Offline — shortcuts still run for every offline-capable action" data-ja="オフライン — オフライン対応の操作ならショートカットも動きます">Ngoại tuyến — phím tắt vẫn chạy với mọi thao tác hỗ trợ ngoại tuyến</span></div>
+  <div class="content"><div class="sx-wrap">
+    <p class="sx-lead" data-vi="Dành cho iPad có bàn phím rời. Giữ phím ⌘ trong app để hệ điều hành hiện danh sách này bằng ngôn ngữ đang chọn." data-en="For iPad with an external keyboard. Hold ⌘ in the app and iPadOS shows this list in your chosen language." data-ja="外付けキーボードを使うiPad向け。アプリ内で⌘を長押しすると、選択中の言語でこの一覧が表示されます。">Dành cho iPad có bàn phím rời. Giữ phím ⌘ trong app để hệ điều hành hiện danh sách này bằng ngôn ngữ đang chọn.</p>
+    <div class="sx-sec"><div class="sx-card sx-test">
+      <div class="bold" data-vi="Thử phím tắt" data-en="Try a shortcut" data-ja="ショートカットを試す">Thử phím tắt</div>
+      <div class="t-sm soft" data-vi="Nhấn tổ hợp phím trên bàn phím (⌘ hoặc Ctrl), hoặc chạm bàn phím ảo bên dưới." data-en="Press a key combination (⌘ or Ctrl), or tap the on-screen keys below." data-ja="キーの組み合わせ（⌘またはCtrl）を押すか、下の画面キーをタップしてください。">Nhấn tổ hợp phím trên bàn phím (⌘ hoặc Ctrl), hoặc chạm bàn phím ảo bên dưới.</div>
+      <div class="sx-keys" id="keys" aria-live="polite"></div>
+      <div class="sx-res" id="res"></div>
+      <div class="sx-vk" id="vk">
+        <button class="sx-k mod" id="kMeta" aria-pressed="true" aria-label="Phím lệnh ⌘ (giữ để xem danh sách)" data-al-vi="Phím lệnh ⌘ (giữ để xem danh sách)" data-al-en="Command ⌘ (hold for the list)" data-al-ja="コマンド⌘（長押しで一覧）">⌘</button>
+        <button class="sx-k mod" id="kShift" aria-pressed="false" aria-label="Phím Shift" data-al-vi="Phím Shift" data-al-en="Shift key" data-al-ja="Shiftキー">⇧ Shift</button>
+        <button class="sx-k" data-k="n">N</button><button class="sx-k" data-k="f">F</button><button class="sx-k" data-k="t">T</button><button class="sx-k" data-k="e">E</button>
+        <button class="sx-k" data-k="b">B</button><button class="sx-k" data-k="i">I</button><button class="sx-k" data-k="u">U</button><button class="sx-k" data-k="z">Z</button>
+        <button class="sx-k" data-k="1">1</button><button class="sx-k" data-k="2">2</button><button class="sx-k" data-k="3">3</button><button class="sx-k" data-k=",">,</button>
+        <button class="sx-k" data-k="[">[</button><button class="sx-k" data-k="←">←</button><button class="sx-k" data-k="→">→</button><button class="sx-k" data-k="x">X</button>
+      </div>
+      <p class="sx-mini mt2" data-vi="Giữ nút ⌘ ảo khoảng một giây để mở danh sách như iPadOS." data-en="Hold the on-screen ⌘ for about a second to open the list, like iPadOS." data-ja="画面の⌘を1秒ほど長押しすると、iPadOSのように一覧が開きます。">Giữ nút ⌘ ảo khoảng một giây để mở danh sách như iPadOS.</p>
+    </div></div>
+    <div id="groups"></div>
+    <div class="sx-gap"></div>
+  </div></div>
+</div></div>
+<div class="sx-cheat" id="cheat"><div class="cc"><div class="t-h bold" style="margin-bottom:var(--s2)" data-vi="Phím tắt của Team Calendar Notes" data-en="Team Calendar Notes shortcuts" data-ja="Team Calendar Notesのショートカット">Phím tắt của Team Calendar Notes</div><div id="cheatBody"></div></div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+var G=[
+ {t:{vi:'Ghi chú',en:'Notes',ja:'ノート'},r:[
+  {id:'new',m:0,k:'n',n:{vi:'Tạo ghi chú',en:'Create note',ja:'ノートを作成'},need:'editor'},
+  {id:'quick',m:1,k:'n',n:{vi:'Ghi chú nhanh',en:'Quick note',ja:'クイックノート'},need:'editor'},
+  {id:'search',m:0,k:'f',n:{vi:'Tìm kiếm',en:'Search',ja:'検索'}}]},
+ {t:{vi:'Lịch',en:'Calendar',ja:'カレンダー'},r:[
+  {id:'today',m:0,k:'t',n:{vi:'Tới hôm nay',en:'Go to today',ja:'今日へ移動'}},
+  {id:'prev',m:0,k:'←',n:{vi:'Ngày hoặc tuần trước',en:'Previous day or week',ja:'前の日・週'}},
+  {id:'next',m:0,k:'→',n:{vi:'Ngày hoặc tuần sau',en:'Next day or week',ja:'次の日・週'}},
+  {id:'vd',m:0,k:'1',n:{vi:'Xem theo ngày',en:'Day view',ja:'日表示'}},
+  {id:'vw',m:0,k:'2',n:{vi:'Xem theo tuần',en:'Week view',ja:'週表示'}},
+  {id:'vm',m:0,k:'3',n:{vi:'Xem theo tháng',en:'Month view',ja:'月表示'}},
+  {id:'ne',m:1,k:'e',n:{vi:'Tạo sự kiện',en:'Create event',ja:'予定を作成'},need:'editor'}]},
+ {t:{vi:'Khi soạn ghi chú',en:'While editing',ja:'編集中'},r:[
+  {id:'b',m:0,k:'b',n:{vi:'Chữ đậm',en:'Bold',ja:'太字'},need:'editor'},
+  {id:'i',m:0,k:'i',n:{vi:'Chữ nghiêng',en:'Italic',ja:'斜体'},need:'editor'},
+  {id:'u',m:0,k:'u',n:{vi:'Gạch chân',en:'Underline',ja:'下線'},need:'editor'},
+  {id:'z',m:0,k:'z',n:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},need:'editor'},
+  {id:'y',m:1,k:'z',n:{vi:'Làm lại',en:'Redo',ja:'やり直す'},need:'editor'}]},
+ {t:{vi:'Chung',en:'General',ja:'共通'},r:[
+  {id:'set',m:0,k:',',n:{vi:'Mở Cài đặt',en:'Open Settings',ja:'設定を開く'}},
+  {id:'back',m:0,k:'[',n:{vi:'Quay lại',en:'Go back',ja:'戻る'}}]}
+];
+var MSG={new:{vi:'Đã tạo ghi chú mới',en:'New note created',ja:'新しいノートを作成しました'},quick:{vi:'Mở ghi chú nhanh',en:'Quick note opened',ja:'クイックノートを開きました'},search:{vi:'Mở tìm kiếm',en:'Search opened',ja:'検索を開きました'},today:{vi:'Nhảy tới hôm nay',en:'Jumped to today',ja:'今日へ移動しました'},prev:{vi:'Ngày trước',en:'Previous day',ja:'前の日へ'},next:{vi:'Ngày sau',en:'Next day',ja:'次の日へ'},vd:{vi:'Chuyển sang xem ngày',en:'Switched to day view',ja:'日表示に切り替えました'},vw:{vi:'Chuyển sang xem tuần',en:'Switched to week view',ja:'週表示に切り替えました'},vm:{vi:'Chuyển sang xem tháng',en:'Switched to month view',ja:'月表示に切り替えました'},ne:{vi:'Mở tạo sự kiện',en:'Create event opened',ja:'予定の作成を開きました'},b:{vi:'Bật chữ đậm',en:'Bold toggled',ja:'太字を切り替えました'},i:{vi:'Bật chữ nghiêng',en:'Italic toggled',ja:'斜体を切り替えました'},u:{vi:'Bật gạch chân',en:'Underline toggled',ja:'下線を切り替えました'},z:{vi:'Đã hoàn tác',en:'Undone',ja:'元に戻しました'},y:{vi:'Đã làm lại',en:'Redone',ja:'やり直しました'},set:{vi:'Mở Cài đặt',en:'Settings opened',ja:'設定を開きました'},back:{vi:'Quay lại màn trước',en:'Went back',ja:'前の画面へ戻りました'}};
+function label(r){var s=[];if(r.m)s.push('⇧');return ['⌘'].concat(s).concat([r.k.toUpperCase()])}
+function kbds(arr,cls){return arr.map(function(x){return '<span class="kbd '+(cls||'')+'">'+x+'</span>'}).join('')}
+function renderList(){
+  var h='';G.forEach(function(g){
+    h+='<div class="sx-h">'+TCN.t(g.t)+'</div><div class="sx-sec"><div class="list">';
+    g.r.forEach(function(r){var lk=r.need&&!TCN.can(r.need);
+      h+='<div class="sx-sc'+(lk?' lk':'')+'" id="sc-'+r.id+'"><span class="nm">'+TCN.t(r.n)+'</span>'+(lk?'<span class="sx-mini" style="display:flex;align-items:center;gap:4px">'+TCN.icon('lock','sm')+t('Cần quyền sửa','Needs edit access','編集権限が必要')+'</span>':'')+'<span class="ks">'+kbds(label(r))+'</span></div>'});
+    h+='</div></div>'});
+  TCN.render('#groups',h);
+  var c='';G.forEach(function(g){g.r.forEach(function(r){c+='<div class="cr"><span>'+TCN.t(r.n)+'</span><span>'+kbds(label(r))+'</span></div>'})});
+  TCN.render('#cheatBody',c);
+}
+var meta=true,shift=false,clr=null;
+function setMod(){$('#kMeta').setAttribute('aria-pressed',meta);$('#kShift').setAttribute('aria-pressed',shift)}
+function show(keys,res,cls){
+  $('#keys').innerHTML=kbds(keys,'big on');var r=$('#res');r.className='sx-res '+(cls||'');r.innerHTML=res;
+  clearTimeout(clr);clr=setTimeout(function(){$$('#keys .kbd').forEach(function(k){k.classList.remove('on')})},900);
+}
+function run(m,sh,k){
+  var keys=(m?['⌘']:[]).concat(sh?['⇧']:[]).concat([k.toUpperCase()]);
+  if(!m){show(keys,TCN.icon('info','sm')+'<span>'+t('Cần giữ ⌘ cùng phím này','Hold ⌘ together with this key','⌘を押しながらこのキーを押してください')+'</span>','no');return}
+  var hit=null;G.forEach(function(g){g.r.forEach(function(r){if(r.k===k&&!!r.m===!!sh)hit=r})});
+  if(!hit){show(keys,TCN.icon('info','sm')+'<span>'+t('Chưa có phím tắt này','No shortcut for this','このショートカットはありません')+'</span>','no');return}
+  if(hit.need&&!TCN.can(hit.need)){show(keys,TCN.icon('lock','sm')+'<span>'+t('Không có gì chạy: bạn chỉ có quyền xem hoặc bình luận','Nothing happens: you have view or comment access only','何も実行されません：閲覧・コメント権限のみです')+'</span>','no');return}
+  show(keys,TCN.icon('check','sm')+'<span>'+TCN.t(hit.n)+' — '+TCN.t(MSG[hit.id])+'</span>','ok');
+  var row=$('#sc-'+hit.id);if(row){row.classList.remove('hit');void row.offsetWidth;row.classList.add('hit');row.scrollIntoView({block:'nearest',behavior:TCN.params.motion==='1'?'auto':'smooth'});$$('.kbd',row).forEach(function(x){x.classList.add('on');setTimeout(function(){x.classList.remove('on')},900)})}
+  TCN.goal('shortcut-used');
+}
+document.addEventListener('keydown',function(e){
+  var tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
+  var kn={ArrowLeft:'←',ArrowRight:'→'}[e.key]||e.key.toLowerCase();
+  if(kn==='meta'||kn==='control'||kn==='shift'){show((e.metaKey||e.ctrlKey?['⌘']:[]).concat(e.shiftKey?['⇧']:[]),'<span>'+t('Nhấn thêm một phím','Now press another key','もう1つキーを押してください')+'</span>','');return}
+  if(!(e.metaKey||e.ctrlKey))return;
+  var sh=e.shiftKey;if(kn.length===1&&sh&&e.code&&/^Key/.test(e.code))kn=e.code.slice(3).toLowerCase();
+  var known=false;G.forEach(function(g){g.r.forEach(function(r){if(r.k===kn)known=true})});
+  if(known)e.preventDefault();run(true,sh,kn);
+});
+$('#kMeta').addEventListener('click',function(){meta=!meta;setMod()});
+$('#kShift').addEventListener('click',function(){shift=!shift;setMod()});
+$$('#vk [data-k]').forEach(function(b){b.addEventListener('click',function(){run(meta,shift,b.getAttribute('data-k'));if(shift){shift=false;setMod()}})});
+/* giữ ⌘ ảo để xem danh sách */
+var hold=null,ch=$('#cheat');
+$('#kMeta').addEventListener('pointerdown',function(){hold=setTimeout(function(){ch.classList.add('show');meta=true;setMod();$('#kMeta').setAttribute('data-held','1')},750)});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){$('#kMeta').addEventListener(ev,function(){clearTimeout(hold);ch.classList.remove('show')})});
+$('#kMeta').addEventListener('click',function(e){if(e.currentTarget.getAttribute('data-held')==='1'){meta=true;setMod();e.currentTarget.removeAttribute('data-held')}},true);
+window.addEventListener('tcn:params',renderList);
+renderList();show([],'<span>'+t('Chưa nhấn phím nào','No key pressed yet','まだキーが押されていません')+'</span>','');
+
+})();
+</script>
+</body>
+</html>

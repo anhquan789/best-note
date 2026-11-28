@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tệp đính kèm</title>
+<meta name="scr-id" content="SCR-NOTE-ATTACH">
+<meta name="scr-title" content="Tệp đính kèm">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0313">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,empty,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.at-wrap{max-width:680px;margin:0 auto;width:100%}
+.at-note{display:flex;align-items:center;gap:var(--s3);margin:var(--s2) var(--s4) var(--s2);padding:var(--s3) var(--s4);background:var(--surface-2);border-radius:var(--r-lg)}
+.at-f{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s2) var(--s3) var(--s4);min-height:68px;background:var(--surface);transition:max-height .35s var(--ease),opacity .3s;max-height:160px;overflow:hidden}
+.at-f+.at-f{box-shadow:inset 0 1px 0 var(--line)}
+.at-f.in{animation:atIn .4s var(--ease-spring) both}
+.at-f.gone{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+@keyframes atIn{from{transform:translateY(-14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.at-t{width:44px;height:48px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;font-size:10px;font-weight:800;gap:1px;letter-spacing:.03em}
+.at-t.pdf{background:var(--danger-soft);color:var(--danger)}.at-t.doc{background:var(--info-soft);color:var(--info)}.at-t.xls{background:var(--success-soft);color:var(--success)}
+.at-m{font-size:var(--t-xs);color:var(--ink-3)}
+.at-bar{margin-top:6px}
+.at-err{color:var(--danger);font-weight:650}
+.at-q{color:var(--warn);font-weight:650}
+.at-pick{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:60px;text-align:left;padding:var(--s2) 0}
+.at-pick+.at-pick{box-shadow:inset 0 1px 0 var(--line)}
+.at-add{margin:var(--s4)}
+.at-lim{display:flex;gap:var(--s2);align-items:center;color:var(--ink-3);font-size:var(--t-xs);padding:var(--s2) var(--s4)}
+.at-ok{animation:atOk .6s ease}
+@keyframes atOk{30%{background:var(--success-soft)}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Tệp đính kèm" data-en="Attachments" data-ja="添付ファイル">Tệp đính kèm</h1>
+    <button class="icon-btn" data-open="sPick" data-role-min="editor" data-al-vi="Thêm tệp" data-al-en="Add file" data-al-ja="ファイルを追加" aria-label="Thêm tệp"><i data-icon="paperclip"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — tệp mới xếp hàng, tự tải lên khi có mạng" data-en="Offline — new files queue up and upload when you’re back online" data-ja="オフライン — 追加したファイルは待機し、接続後にアップロードされます">Ngoại tuyến — tệp mới xếp hàng, tự tải lên khi có mạng</span></div>
+  <div class="content" id="scroller"><div class="at-wrap">
+    <div class="at-note"><i data-icon="note"></i><div class="grow" style="min-width:0"><div class="bold ellipsis">Họp kế hoạch quý 4</div><div class="at-m" id="cnt"></div></div></div>
+    <div id="warn"></div>
+    <div id="lst"></div>
+    <div class="at-add" data-role-min="editor"><button class="btn primary block" data-open="sPick"><i data-icon="plus" data-c="sm"></i><span data-vi="Thêm tệp" data-en="Add file" data-ja="ファイルを追加">Thêm tệp</span></button></div>
+    <div class="at-lim"><i data-icon="info" data-c="sm"></i><span data-vi="Tối đa 25 MB mỗi tệp · PDF, Word, Excel, PowerPoint, ảnh, văn bản." data-en="Up to 25 MB per file · PDF, Word, Excel, PowerPoint, images, text." data-ja="1ファイル最大25MB · PDF、Word、Excel、PowerPoint、画像、テキスト。">Tối đa 25 MB mỗi tệp · PDF, Word, Excel, PowerPoint, ảnh, văn bản.</span></div>
+    <div class="at-lim" data-role-max="commenter"><i data-icon="eye" data-c="sm"></i><span data-vi="Bạn chỉ có quyền xem: tải xuống được, không thêm hay xóa." data-en="View access: you can download, not add or remove." data-ja="閲覧のみ：ダウンロードはできますが、追加・削除はできません。">Bạn chỉ có quyền xem: tải xuống được, không thêm hay xóa.</span></div>
+    <div style="height:40px"></div>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="sPick">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Chọn tệp" data-en="Choose a file" data-ja="ファイルを選択">Chọn tệp</div>
+  <div class="sheet-body" id="pk"></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,LIM=25,seq=10;
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SAMPLES=[
+ {n:'Ke-hoach-Q4.xlsx',mb:1.1,t:'xls'},
+ {n:'デザイン案_v3.pdf',mb:3.2,t:'pdf'},
+ {n:'Hop-dong-scan.pdf',mb:8.6,t:'pdf',flaky:true},
+ {n:'demo-san-pham.mov',mb:86,t:'mov'},
+ {n:'installer.exe',mb:12,t:'exe'}
+];
+var F=P.state==='empty'?[]:[
+ {id:'a1',n:'Bao-gia-Kuma.pdf',mb:2.4,t:'pdf',by:'u2',st:'ok',when:'18/10'},
+ {id:'a2',n:'議事録_10月.docx',mb:0.18,t:'doc',by:'u3',st:'ok',when:'20/10'}
+];
+if(P.state==='error')F.unshift({id:'a0',n:'Hop-dong-scan.pdf',mb:8.6,t:'pdf',by:'u1',st:'err',pct:62,flaky:true,retried:true,when:''});
+var timers={};
+function can(){return TCN.can('editor')}
+function size(mb){return mb<1?Math.round(mb*1000)+' KB':mb.toFixed(1)+' MB'}
+function tile(t){var l={pdf:'PDF',doc:'DOC',xls:'XLS',mov:'MOV',exe:'EXE'}[t]||'FILE';return '<span class="at-t '+(t==='pdf'||t==='doc'||t==='xls'?t:'')+'" style="'+(t==='mov'||t==='exe'?'background:var(--surface-2);color:var(--ink-3)':'')+'"><i data-icon="file" data-c="sm"></i>'+l+'</span>'}
+function row(f){
+  var meta,right='',bar='';
+  if(f.st==='ok'){meta=size(f.mb)+' · '+esc(TCN.user(f.by).name)+(f.when?' · '+f.when:'');
+    right='<button class="icon-btn" data-dl="'+f.id+'" aria-label="'+S('Tải xuống','Download','ダウンロード')+'"><i data-icon="download"></i></button>'+(can()?'<button class="icon-btn" data-rm="'+f.id+'" aria-label="'+S('Gỡ tệp','Remove file','ファイルを削除')+'"><i data-icon="trash" data-c="sm"></i></button>':'')}
+  else if(f.st==='up'){meta='<span>'+S('Đang tải lên… '+Math.round(f.pct)+'%','Uploading… '+Math.round(f.pct)+'%','アップロード中… '+Math.round(f.pct)+'%')+'</span>';bar='<div class="progress at-bar"><i style="width:'+f.pct+'%"></i></div>';
+    right='<button class="icon-btn" data-cancel="'+f.id+'" aria-label="'+S('Hủy tải lên','Cancel upload','アップロードを中止')+'"><i data-icon="x"></i></button>'}
+  else if(f.st==='q'){meta='<span class="at-q"><i data-icon="cloud_off" data-c="sm"></i> '+S('Chờ mạng để tải lên','Waiting for network to upload','接続待ち（アップロード待機中）')+'</span>';right='<button class="icon-btn" data-cancel="'+f.id+'" aria-label="'+S('Bỏ khỏi hàng đợi','Remove from queue','待機から削除')+'"><i data-icon="x"></i></button>'}
+  else{meta='<span class="at-err">'+S('Tải lên thất bại ở '+Math.round(f.pct||0)+'% — ghi chú không bị ảnh hưởng','Upload failed at '+Math.round(f.pct||0)+'% — your note is unaffected','アップロードに失敗（'+Math.round(f.pct||0)+'%）— ノートには影響しません')+'</span>';
+    right='<button class="btn tonal sm" data-retry="'+f.id+'"><i data-icon="refresh" data-c="sm"></i><span>'+S('Thử lại','Retry','再試行')+'</span></button><button class="icon-btn" data-cancel="'+f.id+'" aria-label="'+S('Bỏ','Dismiss','削除')+'"><i data-icon="x" data-c="sm"></i></button>'}
+  return '<div class="at-f'+(f.fresh?' in':'')+'" data-id="'+f.id+'">'+tile(f.t)+'<div class="grow" style="min-width:0"><div class="bold ellipsis">'+esc(f.n)+'</div><div class="at-m">'+meta+'</div>'+bar+'</div><div class="row" style="gap:2px;flex-wrap:wrap;justify-content:flex-end;max-width:45%">'+right+'</div></div>';
+}
+function render(){
+  var ok=F.filter(function(f){return f.st==='ok'}).length;
+  document.getElementById('cnt').textContent=S(ok+' tệp đính kèm'+(F.length>ok?' · '+(F.length-ok)+' đang xử lý':''),ok+' attachments'+(F.length>ok?' · '+(F.length-ok)+' in progress':''),ok+'件の添付'+(F.length>ok?' · '+(F.length-ok)+'件処理中':''));
+  if(!F.length){TCN.render('#lst','<div class="empty"><div class="art"><i data-icon="paperclip" data-c="lg"></i></div><h3>'+S('Chưa có tệp đính kèm','No attachments','添付ファイルはありません')+'</h3><p>'+S('Đính kèm báo giá, hợp đồng hay biên bản để cả team mở ngay từ ghi chú.','Attach quotes, contracts or minutes so the team can open them from the note.','見積書・契約書・議事録を添付すると、チームがノートからすぐ開けます。')+'</p></div>');return}
+  TCN.render('#lst','<div class="list">'+F.map(row).join('')+'</div>');F.forEach(function(f){f.fresh=false});
+}
+function showWarn(msg){TCN.render('#warn','<div class="banner danger" style="margin:0 var(--s4) var(--s3);border-radius:var(--r-md);align-items:flex-start"><i data-icon="alert" data-c="sm" style="margin-top:2px"></i><span class="grow">'+msg+'</span><button class="icon-btn" data-wx="1" aria-label="'+S('Đóng','Dismiss','閉じる')+'" style="margin:-8px -8px -8px 0"><i data-icon="x" data-c="sm"></i></button></div>')}
+function pump(f){
+  clearInterval(timers[f.id]);
+  f.st='up';f.pct=f.pct&&f.pct<100?f.pct:0;render();
+  timers[f.id]=setInterval(function(){
+    f.pct+=Math.random()*9+4+(30/f.mb);
+    if(f.flaky&&f.pct>=62&&!f.retried){f.pct=62;f.st='err';f.retried=true;clearInterval(timers[f.id]);render();TCN.toast({vi:'Mất kết nối khi tải “'+f.n+'”',en:'Connection lost uploading “'+f.n+'”',ja:'「'+f.n+'」のアップロード中に接続が切れました'});return}
+    if(f.pct>=100){f.pct=100;f.st='ok';f.by='u1';f.when=S('vừa xong','just now','たった今');clearInterval(timers[f.id]);render();TCN.goal('attach-done');TCN.toast({vi:'Đã đính kèm “'+f.n+'”',en:'Attached “'+f.n+'”',ja:'「'+f.n+'」を添付しました'});return}
+    var el=document.querySelector('.at-f[data-id="'+f.id+'"] .progress i');
+    if(el){el.style.width=f.pct+'%';var tx=el.closest('.grow').querySelector('.at-m span');if(tx)tx.textContent=S('Đang tải lên… '+Math.round(f.pct)+'%','Uploading… '+Math.round(f.pct)+'%','アップロード中… '+Math.round(f.pct)+'%')}
+  },P.motion==='1'?20:140);
+}
+function add(s){
+  TCN.close();
+  var ext=s.n.split('.').pop().toLowerCase();
+  if(s.mb>LIM){showWarn('<b>'+esc(s.n)+'</b>: '+S('lớn hơn '+LIM+' MB ('+size(s.mb)+'). Hãy nén tệp hoặc gửi bằng liên kết.','larger than '+LIM+' MB ('+size(s.mb)+'). Compress it or share a link instead.',LIM+'MBを超えています（'+size(s.mb)+'）。圧縮するかリンクで共有してください。'));return}
+  if(['exe','bat','apk'].indexOf(ext)>=0){showWarn('<b>'+esc(s.n)+'</b>: '+S('loại tệp “.'+ext+'” không được hỗ trợ.','“.'+ext+'” files aren’t supported.','「.'+ext+'」形式はサポートされていません。'));return}
+  TCN.render('#warn','');
+  var f={id:'a'+(++seq),n:s.n,mb:s.mb,t:s.t,by:'u1',st:'q',pct:0,flaky:s.flaky,fresh:true};
+  F.unshift(f);
+  if(P.offline==='1'){f.st='q';render();TCN.toast({vi:'Đã xếp hàng — tải lên khi có mạng',en:'Queued — uploads when online',ja:'待機中 — 接続後にアップロードします'})}else pump(f);
+}
+function pk(){
+  TCN.render('#pk','<div class="at-pick" style="min-height:44px;color:var(--ink-3);font-size:var(--t-xs)">'+S('Mô phỏng bộ chọn tệp của hệ điều hành. Thử tệp lớn hoặc “.exe” để xem thông báo lỗi.','Simulated OS file picker. Try the big file or “.exe” to see the errors.','OSのファイル選択を模擬しています。大きなファイルや「.exe」でエラー表示を試せます。')+'</div>'+SAMPLES.map(function(s,i){return '<button class="at-pick" data-pk="'+i+'">'+tile(s.t)+'<span class="grow" style="min-width:0"><span class="bold ellipsis" style="display:block">'+esc(s.n)+'</span><span class="at-m">'+size(s.mb)+'</span></span><i data-icon="plus" data-c="sm" style="color:var(--primary)"></i></button>'}).join(''));
+}
+document.addEventListener('click',function(e){
+  var t=e.target,x;
+  if(x=t.closest('[data-open="sPick"]')){pk();return}
+  if(x=t.closest('[data-pk]')){add(SAMPLES[+x.getAttribute('data-pk')]);return}
+  if(t.closest('[data-wx]')){TCN.render('#warn','');return}
+  if(x=t.closest('[data-dl]')){var f=F.filter(function(a){return a.id===x.getAttribute('data-dl')})[0];TCN.toast({vi:'Đang tải “'+f.n+'” về máy…',en:'Downloading “'+f.n+'”…',ja:'「'+f.n+'」をダウンロード中…'});return}
+  if(x=t.closest('[data-retry]')){var r=F.filter(function(a){return a.id===x.getAttribute('data-retry')})[0];r.pct=0;if(P.offline==='1'){r.st='q';render()}else pump(r);return}
+  if(x=t.closest('[data-cancel]')){var id=x.getAttribute('data-cancel');clearInterval(timers[id]);F=F.filter(function(a){return a.id!==id});render();TCN.toast({vi:'Đã bỏ tệp khỏi hàng đợi',en:'File removed from queue',ja:'ファイルを待機から削除しました'});return}
+  if(x=t.closest('[data-rm]')){var id2=x.getAttribute('data-rm'),i=F.map(function(a){return a.id}).indexOf(id2),gone=F[i],el=document.querySelector('.at-f[data-id="'+id2+'"]');
+    if(el)el.classList.add('gone');setTimeout(function(){F.splice(i,1);render();TCN.toast({vi:'Đã gỡ “'+gone.n+'”',en:'Removed “'+gone.n+'”',ja:'「'+gone.n+'」を削除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){F.splice(i,0,gone);render()}})},P.motion==='1'?0:330)}
+});
+window.addEventListener('tcn:params',function(){
+  if(P.offline!=='1')F.filter(function(f){return f.st==='q'}).forEach(function(f){f.pct=0;pump(f)});
+  render();pk();
+});
+render();pk();
+})();
+</script>
+</body>
+</html>

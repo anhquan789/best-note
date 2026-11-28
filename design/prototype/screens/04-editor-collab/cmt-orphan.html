@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bình luận của đoạn đã xóa</title>
+<meta name="scr-id" content="SCR-CMT-ORPHAN">
+<meta name="scr-title" content="Bình luận khi đoạn bị xóa / khôi phục bản">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0606,US-0604,US-0504">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,restored">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.or-wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s4)}
+.or-note{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.or-p{display:flex;gap:var(--s3);align-items:flex-start;padding:6px 8px;border-radius:var(--r-sm);overflow:hidden;transition:max-height .6s var(--ease),opacity .5s,padding .5s,background .3s;max-height:160px;line-height:1.55}
+.or-p .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.or-p.gone{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+.or-p.pick{background:var(--primary-soft);cursor:pointer;box-shadow:0 0 0 2px var(--primary)}
+.or-p.new .tx{background:var(--accent-soft);border-bottom:2px solid var(--accent);border-radius:3px}
+.or-p mark.cm{cursor:default}
+.or-th{margin:6px 0 10px 8px;padding:var(--s3);border-radius:var(--r-md);background:var(--surface-2);animation:ec-in var(--dur-3)}
+.or-tray{border-radius:var(--r-lg);border:2px dashed var(--danger);background:var(--danger-soft);padding:var(--s4);min-height:92px;transition:background .3s,border-color .3s}
+.or-tray.empty{border-color:var(--line);background:var(--surface-2)}
+.or-tray h2{font-size:var(--t-h);font-weight:700;display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.or-card{background:var(--surface);border-radius:var(--r-md);padding:var(--s3);box-shadow:var(--shadow-1);animation:ec-popin var(--dur-3) var(--ease-spring) both}
+.or-fly{position:fixed;z-index:200;pointer-events:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--r-pill);background:var(--accent);color:var(--ink);font-weight:800;box-shadow:var(--shadow-3)}
+.or-act{display:flex;gap:var(--s2);flex-wrap:wrap}
+.or-act .btn{min-height:44px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-CMT-LIST" data-al-vi="Quay lại bình luận" data-al-en="Back to comments" data-al-ja="コメントに戻る" aria-label="Quay lại bình luận"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Bình luận của đoạn đã xóa" data-en="Comments on deleted paragraphs" data-ja="削除された段落のコメント">Bình luận của đoạn đã xóa</h1>
+    <button class="icon-btn" data-go="SCR-VER-LIST" data-al-vi="Lịch sử phiên bản" data-al-en="Version history" data-al-ja="バージョン履歴" aria-label="Lịch sử phiên bản"><i data-icon="history"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — không bình luận nào mất khi gộp lại" data-en="Offline — no comment is lost when changes merge" data-ja="オフライン — 統合してもコメントは失われません">Ngoại tuyến — không bình luận nào mất khi gộp lại</span></div>
+  <div class="content pad" id="sc"><div class="or-wrap">
+    <div class="ec-note-card"><i data-icon="info" data-c="sm"></i><span data-vi="Khi đoạn có bình luận bị xóa — hoặc bạn khôi phục ghi chú về bản cũ — bình luận không bị xóa. Nó chuyển sang “đoạn đã xóa”, vẫn đọc, trả lời và xử lý được." data-en="When a commented paragraph is deleted — or you restore the note to an older version — the comment isn’t deleted. It moves to “deleted paragraph” and can still be read, answered and resolved." data-ja="コメントのある段落が削除されたり、ノートを古いバージョンに戻したりしても、コメントは消えません。「削除された段落」に移り、読む・返信する・解決することができます。">Khi đoạn có bình luận bị xóa — hoặc bạn khôi phục ghi chú về bản cũ — bình luận không bị xóa. Nó chuyển sang “đoạn đã xóa”, vẫn đọc, trả lời và xử lý được.</span></div>
+
+    <section class="or-note"><div class="row" style="margin-bottom:var(--s2)"><span class="caps grow" data-vi="Ghi chú (mô phỏng)" data-en="Note (simulation)" data-ja="ノート（シミュレーション）">Ghi chú (mô phỏng)</span><span class="badge" id="verB"></span></div>
+      <div id="doc"></div></section>
+
+    <div class="or-act" id="act"></div>
+    <p class="t-xs muted" id="actHint"></p>
+
+    <section class="or-tray" id="tray"><h2><i data-icon="alert"></i><span id="trayT"></span></h2><div id="trayB"></div></section>
+  </div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,AN='Ngân sách marketing: 20 triệu';
+var paras=[{k:'A',t:'Mục tiêu: ra bản beta trước 15/12 cho Studio Hoa Mai và khách hàng Kuma.'},{k:'B',t:'Ngân sách marketing: 20 triệu cho đợt beta.'},{k:'C',t:'Retro cuối quý: thứ Sáu 16:30, Phòng Sen · 3F'}];
+var hasB=TCN.params.state==='restored',attach=hasB?'B':null,picking=false,busy=false,view=null;
+function lines(){return paras.filter(function(p){return p.k!=='B'||hasB}).map(function(p){return p.t})}
+function th(){return EC.thread('th5')}
+function render(){
+  var ed=TCN.can('editor'),h='';
+  paras.forEach(function(p){
+    var gone=p.k==='B'&&!hasB,t=EC.esc(p.t);
+    if(p.k==='B'&&hasB&&attach==='B')t=t.replace(EC.esc(AN),'<mark class="cm" data-k="B">'+EC.esc(AN)+'</mark>');
+    h+='<div class="or-p'+(gone?' gone':'')+(picking&&!gone?' pick':'')+'" data-k="'+p.k+'"><span class="tx">'+t+'</span>'+(attach===p.k&&!gone&&p.k!=='B'?'<span class="badge warn">'+EC.ic('comment')+'1</span>':'')+'</div>'+(attach===p.k&&!gone?'<div class="or-th" id="thA"></div>':'');
+  });
+  $('#doc').innerHTML=h;
+  $('#verB').textContent=hasB?T('Bản 24/10 09:15 (có đoạn)','Oct 24 09:15 (has paragraph)','10/24 09:15（段落あり）'):T('Bản hiện tại','Current version','現在のバージョン');
+  var orphan=!attach;
+  $('#tray').classList.toggle('empty',!orphan);
+  $('#trayT').textContent=orphan?T('Đoạn đã xóa · 1 bình luận','Deleted paragraph · 1 comment','削除された段落・コメント1件'):T('Không có bình luận mất đoạn gốc','No comments without a paragraph','段落を失ったコメントはありません');
+  $('#trayB').innerHTML=orphan?'<div class="or-card"><div id="thO"></div></div>':'<p class="t-sm soft">'+T('Bình luận đã gắn lại vào đoạn ở trên.','The comment is attached to the paragraph above.','コメントは上の段落に再び付きました。')+'</p>';
+  var host=$(orphan?'#thO':'#thA');
+  if(host)view=EC.threadView(host,'th5',{lines:attach?[paras.filter(function(p){return p.k===attach})[0].t+' '+AN]:lines(),onJump:function(){if(orphan)TCN.toast({vi:'Đoạn gốc đã bị xóa — bình luận vẫn còn trong danh sách',en:'The original paragraph was deleted — the comment stays in the list',ja:'元の段落は削除されましたが、コメントは一覧に残っています'})}});
+  var a='';
+  if(ed){
+    a+=hasB?'<button class="btn danger-soft" id="del">'+EC.ic('trash','sm')+T('Xóa đoạn “Ngân sách…”','Delete the “Budget…” paragraph','「予算…」の段落を削除')+'</button>':'<button class="btn primary" id="rest">'+EC.ic('history','sm')+T('Khôi phục bản 24/10 (có đoạn)','Restore the Oct 24 version (has paragraph)','10/24のバージョンを復元（段落あり）')+'</button>';
+    if(orphan)a+='<button class="btn tonal" id="pick">'+EC.ic('link','sm')+(picking?T('Hủy chọn','Cancel','キャンセル'):T('Gắn vào đoạn khác','Attach to another paragraph','別の段落に付ける'))+'</button>';
+  }else a='<div class="ec-ro">'+EC.ic('lock')+'<span>'+T('Bạn chỉ có quyền xem/bình luận nên không xóa đoạn hay khôi phục bản được. Bạn vẫn đọc và trả lời bình luận (nếu có quyền bình luận).','You can only view/comment, so you can’t delete paragraphs or restore versions. You can still read and reply to comments (if you may comment).','閲覧/コメントのみの権限のため、段落の削除や復元はできません。コメントの閲覧と返信（コメント権限がある場合）はできます。')+'</span></div>';
+  $('#act').innerHTML=a;
+  $('#actHint').textContent=picking?T('Chạm vào một đoạn để gắn bình luận vào đó.','Tap a paragraph to attach the comment to it.','コメントを付ける段落をタップしてください。'):hasB?T('Thử xóa đoạn: bình luận sẽ bay vào khay “đoạn đã xóa”, không mất.','Try deleting the paragraph: the comment flies into the “deleted paragraph” tray, nothing is lost.','段落を削除してみてください。コメントは「削除された段落」トレイに移り、失われません。'):T('Thử khôi phục bản cũ: đoạn quay lại và bình luận tự gắn lại đúng chỗ.','Try restoring the old version: the paragraph returns and the comment re-attaches itself.','古いバージョンを復元すると、段落が戻りコメントが元の場所に自動で付き直されます。');
+}
+function fly(from,to,cb){
+  if(!from||!to||TCN.params.motion==='1'){cb();return}
+  var a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),f=document.createElement('div');f.className='or-fly';f.innerHTML=EC.ic('comment','sm')+'<span>1</span>';document.body.appendChild(f);
+  f.style.left=a.left+'px';f.style.top=a.top+'px';
+  var an=f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+((b.left-a.left)/2)+'px,'+((b.top-a.top)/2-60)+'px) scale(1.25)',opacity:1},{transform:'translate('+(b.left-a.left+12)+'px,'+(b.top-a.top+12)+'px) scale(.9)',opacity:.9}],{duration:900,easing:'cubic-bezier(.3,.7,.3,1)'});
+  an.onfinish=function(){f.remove();cb()};
+}
+function doDelete(){
+  if(busy)return;busy=true;var from=$('.or-p[data-k="B"] mark.cm')||$('.or-p[data-k="B"]'),to=$('#tray');
+  var p=$('.or-p[data-k="B"]');p.style.textDecoration='line-through';p.style.background='var(--danger-soft)';
+  setTimeout(function(){fly(from,to,function(){})},350);
+  setTimeout(function(){hasB=false;attach=null;picking=false;render();busy=false;TCN.toast({vi:'Đoạn bị xóa — bình luận chuyển sang “đoạn đã xóa”, không mất',en:'Paragraph deleted — the comment moved to “deleted paragraph”, nothing lost',ja:'段落を削除しました。コメントは「削除された段落」に移り、失われません'});TCN.goal('comment-orphan')},1350);
+}
+function doRestore(){
+  if(busy)return;busy=true;var from=$('#tray .or-card')||$('#tray');
+  hasB=true;attach=null;var keep=from.getBoundingClientRect;render();
+  var p=$('.or-p[data-k="B"]');p.classList.add('gone');void p.offsetWidth;p.classList.remove('gone');p.classList.add('new');
+  var tcard=$('#tray .or-card');
+  setTimeout(function(){fly(tcard||$('#tray'),$('.or-p[data-k="B"]'),function(){attach='B';render();busy=false;TCN.toast({vi:'Đoạn quay lại — bình luận tự gắn lại đúng đoạn',en:'The paragraph is back — the comment re-attached itself',ja:'段落が戻り、コメントが自動で元の場所に付き直されました'});TCN.goal('comment-reattach')})},500);
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#del'))doDelete();
+  else if(e.target.closest('#rest'))doRestore();
+  else if(e.target.closest('#pick')){picking=!picking;render()}
+  else{var p=e.target.closest('.or-p.pick');if(p&&picking&&!attach){var k=p.getAttribute('data-k');picking=false;var to=p;fly($('#tray .or-card'),to,function(){attach=k;render();TCN.toast({vi:'Đã gắn bình luận vào đoạn mới',en:'Comment attached to the new paragraph',ja:'コメントを新しい段落に付けました'})})}}
+});
+EC.reRender(render);render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ngôn ngữ và khu vực</title>
+<meta name="scr-id" content="SCR-SET-REGION">
+<meta name="scr-title" content="Ngôn ngữ và khu vực">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-08,CS-01,US-0708,US-0701,US-0709,US-1202">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_dp.css">
+<style>
+.rg-lh{width:100%;text-align:left;background:none;border-radius:var(--r-md)}
+.rg-lh .trail{display:flex;align-items:center;gap:var(--s2);color:var(--ink-3);flex:none}
+.rg-weeks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.rg-weeks span{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:var(--r-sm);background:var(--surface-2);font-size:var(--t-xs);font-weight:700;color:var(--ink-2);animation:dppop var(--dur-3) var(--ease-spring) both;position:relative}
+.rg-weeks span.we{color:var(--danger)}
+.rg-weeks span.f{background:var(--primary);color:var(--primary-ink)}
+.rg-weeks span.f::after{content:"";position:absolute;left:30%;right:30%;bottom:4px;height:2px;border-radius:1px;background:currentColor;opacity:.6}
+.rg-slider{display:flex;flex-direction:column;gap:2px;margin-bottom:var(--s3)}
+.rg-slider .top{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--t-sm);font-weight:650;flex-wrap:wrap}
+.rg-slider .top b{color:var(--primary);font-variant-numeric:tabular-nums}
+.rg-cards{display:grid;gap:var(--s2);grid-template-columns:1fr}
+.rg-card{border-radius:var(--r-md);background:var(--surface-2);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);min-width:0;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow var(--dur-2),background var(--dur-2)}
+.rg-card.cur{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.rg-ch{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;color:var(--ink-2);flex-wrap:wrap}
+.rg-lg{background:var(--ink);color:var(--surface);border-radius:6px;padding:1px 6px;font-weight:800;letter-spacing:.04em}
+.rg-curb{margin-left:auto;color:var(--primary);display:inline-flex;align-items:center;gap:4px}
+.rg-evt{display:flex;gap:var(--s3);align-items:stretch}
+.rg-evt>i{width:4px;border-radius:2px;background:var(--c1);flex:none}
+.rg-et{font-weight:700;overflow-wrap:anywhere}
+.rg-ed{font-size:var(--t-sm);color:var(--ink-2);overflow-wrap:anywhere}
+.rg-etm{font-size:var(--t-h);font-weight:780;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rg-etz{font-size:var(--t-xs);color:var(--ink-3);overflow-wrap:anywhere}
+.rg-et2{font-size:var(--t-sm);color:var(--primary);font-weight:650;overflow-wrap:anywhere}
+.rg-zone{margin-top:var(--s3)}
+.rg-zh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);flex-wrap:wrap;margin-bottom:6px;font-size:var(--t-sm)}
+.rg-zh b{font-weight:750}.rg-zh .tm{font-weight:750;color:var(--primary);font-variant-numeric:tabular-nums}
+.rg-zh .off{color:var(--ink-3);font-size:var(--t-xs);font-weight:600;margin-left:6px}
+.rg-track{position:relative;height:40px;border-radius:10px}
+.rg-cells{display:flex;height:100%;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.rg-cells i{flex:1;background:var(--surface-2);display:block}
+.rg-cells i.n{background:var(--surface-3)}
+.rg-cells i.w{background:var(--primary-soft)}
+.rg-cells i.b{background:color-mix(in srgb,var(--primary) 34%,var(--surface))}
+.rg-evb{position:absolute;top:5px;bottom:5px;min-width:6px;border-radius:7px;background:var(--accent);box-shadow:0 0 0 2px var(--surface);transition:left var(--dur-2) var(--ease),width var(--dur-2) var(--ease)}
+.rg-ticks{position:relative;height:18px;margin-top:2px}
+.rg-ticks span{position:absolute;top:0;transform:translateX(-50%);font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rg-ticks span.mid{color:var(--accent);font-weight:800}
+.rg-diff{display:flex;align-items:center;justify-content:center;gap:var(--s2);margin:var(--s3) 0 0;padding:var(--s2) var(--s3);border-radius:var(--r-pill);background:var(--accent-soft);color:var(--warn);font-size:var(--t-sm);font-weight:700;text-align:center;animation:dppop var(--dur-3) var(--ease-spring) both}
+.rg-ov{margin-top:var(--s2);font-size:var(--t-sm);color:var(--ink-2)}
+.rg-ov b{color:var(--ink)}
+.rg-key{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2);font-size:var(--t-xs);color:var(--ink-3)}
+.rg-key span{display:inline-flex;align-items:center;gap:5px}
+.rg-key i{width:12px;height:12px;border-radius:3px;display:block;box-shadow:inset 0 0 0 1px var(--line)}
+@media (min-width:600px) and (max-width:839px){.rg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Ngôn ngữ và khu vực" data-en="Language & region" data-ja="言語と地域">Ngôn ngữ và khu vực</h1>
+    <button class="icon-btn" data-menu="mDpMore" aria-label="Thêm" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他"><i data-icon="more_v"></i></button></header>
+  <div class="content"><div class="dp-wrap cols">
+    <p class="dp-lead" data-vi="Cùng một sự kiện, mỗi người thấy theo cách quen thuộc của mình. Đổi là áp dụng ngay, không có nút Lưu." data-en="The same event, shown the way each person is used to. Changes apply instantly; there is no Save button." data-ja="同じ予定を、それぞれ見慣れた形で表示します。変更はすぐ反映され、保存ボタンはありません。">Cùng một sự kiện, mỗi người thấy theo cách quen thuộc của mình. Đổi là áp dụng ngay, không có nút Lưu.</p>
+    <div class="dp-cols" id="dpCols"></div>
+  </div></div>
+</div></div>
+<div class="menu" id="mDpMore">
+  <button class="mi" data-dp-resetgroup="region"><i data-icon="refresh"></i><span data-vi="Đặt lại nhóm này" data-en="Reset this group" data-ja="このグループをリセット">Đặt lại nhóm này</span></button>
+  <button class="mi" data-go="SCR-SET-LOG"><i data-icon="history"></i><span data-vi="Nhật ký cài đặt" data-en="Settings log" data-ja="設定ログ">Nhật ký cài đặt</span></button>
+  <button class="mi" data-go="SCR-SET-SCOPES"><i data-icon="info"></i><span data-vi="Phạm vi cài đặt" data-en="Settings scopes" data-ja="設定の範囲">Phạm vi cài đặt</span></button>
+</div>
+<div class="dialog" id="dDpReset"></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_dp.js"></script>
+<script>
+(function(){
+if(!window.DP)return;
+var PF=TCNPrefs,t=DP.t,L=DP.L,Q=DP.$;
+var ev={s:14*60,dur:60};
+var sv=DP.ls('region-ev');if(sv&&typeof sv.s==='number')ev.s=sv.s;
+var LN={vi:'Tiếng Việt',en:'English',ja:'日本語'};
+var EVT={vi:'Họp kế hoạch quý 4',en:'Q4 planning meeting',ja:'第4四半期の計画会議'};
+var HN=DP.HN;
+
+function tz2(){var v=PF.get('region.tz2');return v&&DP.TZ[v]?{id:v,z:DP.TZ[v],set:true}:{id:'Asia/Tokyo',z:DP.TZ['Asia/Tokyo'],set:false}}
+function dayNote(sh,l){if(!sh)return '';return sh>0?(l==='vi'?' · hôm sau':l==='ja'?'（翌日）':' (+1 day)'):(l==='vi'?' · hôm trước':l==='ja'?'（前日）':' (−1 day)')}
+function range(s,e,l,tm){return DP.fmtTime(s,l,tm)+(l==='ja'||l==='vi'?'–':' – ')+DP.fmtTime(e,l,tm)}
+function card(l){
+  var fm=PF.get('region.dateFmt'),tm=PF.get('region.time24'),z2=tz2(),cur=(l===DP.lang()),fd=DP.firstDay();
+  var hnOff=HN.off,diff=z2.z.off-hnOff,s2=ev.s+diff,sh=Math.floor(s2/1440);
+  var days='';for(var i=0;i<7;i++){var d=(fd+i)%7;days+='<span class="'+(d===0||d===6?'we':'')+'">'+DP.dowS(d,l)+'</span>'}
+  return '<div class="rg-card'+(cur?' cur':'')+' dp-rise" data-l="'+l+'"><div class="rg-ch"><span class="rg-lg">'+l.toUpperCase()+'</span><span>'+LN[l]+'</span>'+(cur?'<span class="rg-curb">'+DP.ic('check','sm')+t('Đang dùng','In use','使用中')+'</span>':'')+'</div>'+
+   '<div class="rg-evt"><i></i><div><div class="rg-et">'+EVT[l]+'</div><div class="rg-ed">'+DP.fmtDate(DP.today,l,fm)+'</div><div class="rg-etm">'+range(ev.s,ev.s+ev.dur,l,tm)+'</div><div class="rg-etz">'+HN.n[l]+' ('+HN.ab+', UTC+7)</div>'+
+   (z2.set?'<div class="rg-et2">= '+range(s2,s2+ev.dur,l,tm)+' '+z2.z.n[l]+' ('+z2.z.ab+')'+dayNote(sh,l)+'</div>':'')+'</div></div>'+
+   '<div class="rg-weeks" style="grid-template-columns:repeat(7,minmax(0,1fr))" aria-hidden="true">'+days+'</div></div>'}
+
+/* thanh so sánh hai múi giờ: cùng một trục thời gian tuyệt đối (giờ Hà Nội), mỗi thanh gắn nhãn giờ địa phương của mình */
+function zoneBar(z,diffMin,ws,we,otherDiff,isOther){
+  var cells='',ticks='',i;
+  for(i=0;i<48;i++){var abs=i*30,loc=(((abs+diffMin)%1440)+1440)%1440,lh=loc/60;
+    var night=lh<6||lh>=18,work=lh>=ws&&lh<we;
+    var oloc=(((abs+otherDiff)%1440)+1440)%1440,owork=oloc/60>=ws&&oloc/60<we;
+    cells+='<i class="'+(work&&owork?'b':work?'w':night?'n':'')+'"></i>'}
+  var tm=PF.get('region.time24'),l=DP.lang();
+  for(var k=0;k<4;k++){var locMin=k*360,absMin=((locMin-diffMin)%1440+1440)%1440,x=absMin/1440*100;
+    ticks+='<span class="'+(k===0?'mid':'')+'" style="left:'+x.toFixed(2)+'%">'+(DP.is24(l,tm)?DP.z(k*6):DP.fmtHour(k*6,l,tm).replace(/:00/,''))+'</span>'}
+  var left=ev.s/1440*100,w=ev.dur/1440*100;
+  return '<div class="rg-track" role="img" aria-label="'+DP.esc(z.n[l])+'"><div class="rg-cells">'+cells+'</div><div class="rg-evb" style="left:'+left+'%;width:'+w+'%"></div></div><div class="rg-ticks">'+ticks+'</div>'}
+function viz(){
+  var z2=tz2(),l=DP.lang(),tm=PF.get('region.time24'),diff=z2.z.off-HN.off,dh=diff/60;
+  var ws=PF.get('cal.workStart'),we=PF.get('cal.workEnd');
+  var s2=ev.s+diff,sh=Math.floor(s2/1440);
+  /* giờ làm việc của tz2 quy về giờ Hà Nội */
+  var oa=ws*60-diff,ob=we*60-diff,a=Math.max(ws*60,oa),b=Math.min(we*60,ob),ovl=b>a?(b-a):0;
+  var inBoth=ev.s>=a&&ev.s+ev.dur<=b,outHere=!(ev.s>=ws*60&&ev.s+ev.dur<=we*60),outThere=!((((s2%1440)+1440)%1440)>=ws*60&&(((s2%1440)+1440)%1440)+ev.dur<=we*60);
+  var sign=dh>=0?'+':'−',adh=Math.abs(dh),dtxt=(adh%1?String(adh).replace('.',l==='vi'?',':'.'):adh);
+  var rel=dh===0?t('Hai nơi cùng giờ','Same time in both places','同じ時刻です'):dh>0?t(z2.z.n.vi+' sớm hơn '+HN.n.vi+' '+dtxt+' giờ',z2.z.n.en+' is '+dtxt+' h ahead of '+HN.n.en,z2.z.n.ja+'は'+HN.n.ja+'より'+dtxt+'時間進んでいます'):t(z2.z.n.vi+' chậm hơn '+HN.n.vi+' '+dtxt+' giờ',z2.z.n.en+' is '+dtxt+' h behind '+HN.n.en,z2.z.n.ja+'は'+HN.n.ja+'より'+dtxt+'時間遅れています');
+  var ovs=ovl>0?'<b>'+range(a,b,l,tm)+'</b> '+t('('+HN.n.vi+')','('+HN.n.en+')','（'+HN.n.ja+'）'):t('không có','none','なし');
+  var verdict=inBoth?{c:'ok',x:t('Nằm trong giờ làm việc của cả hai nơi.','Inside working hours in both places.','両方の勤務時間内です。')}:outThere?{c:'warn',x:t('Ngoài giờ làm việc ở '+z2.z.n.vi+'. Cân nhắc dời giờ.','Outside working hours in '+z2.z.n.en+'. Consider moving it.',z2.z.n.ja+'では勤務時間外です。時間の変更を検討してください。')}:{c:'warn',x:t('Ngoài giờ làm việc của bạn.','Outside your working hours.','あなたの勤務時間外です。')};
+  return '<div class="rg-zone"><div class="rg-zh"><span><b>'+HN.n[l]+'</b><span class="off">UTC+7</span></span><span class="tm">'+range(ev.s,ev.s+ev.dur,l,tm)+'</span></div>'+zoneBar(HN,420-420,ws,we,diff,false)+'</div>'+
+   '<div class="rg-diff">'+DP.ic('arrow_r','sm')+'<span>'+sign+dtxt+t(' giờ',' h',' 時間')+' · '+rel+'</span></div>'+
+   '<div class="rg-zone"><div class="rg-zh"><span><b>'+z2.z.n[l]+'</b><span class="off">UTC'+(z2.z.off<0?'−':'+')+Math.abs(z2.z.off/60)+'</span>'+(z2.set?'':'<span class="off">'+t('· ví dụ','· example','・例')+'</span>')+'</span><span class="tm">'+range(s2,s2+ev.dur,l,tm)+dayNote(sh,l)+'</span></div>'+zoneBar(z2.z,diff,ws,we,0,true)+'</div>'+
+   '<div class="rg-key"><span><i style="background:var(--surface-3)"></i>'+t('Ban đêm','Night','夜')+'</span><span><i style="background:var(--primary-soft)"></i>'+t('Giờ làm việc','Working hours','勤務時間')+'</span><span><i style="background:color-mix(in srgb,var(--primary) 34%,var(--surface))"></i>'+t('Trùng nhau','Overlap','重なる時間')+'</span><span><i style="background:var(--accent)"></i>'+t('Sự kiện','Event','予定')+'</span></div>'+
+   '<p class="rg-ov">'+t('Giờ làm việc trùng nhau: ','Overlapping working hours: ','勤務時間の重なり：')+ovs+'</p>'+
+   '<div class="dp-note '+verdict.c+'" style="margin-top:var(--s3)">'+DP.ic(verdict.c==='ok'?'check':'alert','sm')+'<span>'+verdict.x+'</span></div>'}
+
+function buildPv(){
+  var h='<div class="dp-pv" id="rgPv"><div class="dp-pv-h"><span class="live"></span>'+t('Xem trước sống','Live preview','ライブプレビュー')+'</div>'+
+   '<div class="rg-slider"><div class="top"><span>'+t('Kéo để đổi giờ họp (giờ Hà Nội)','Drag to move the meeting (Hanoi time)','ドラッグして開始時刻を変更（ハノイ時間）')+'</span><b id="rgSv"></b></div><input class="slider" id="rgS" type="range" min="0" max="1380" step="30" value="'+ev.s+'" aria-label="'+DP.esc(t('Giờ bắt đầu cuộc họp','Meeting start time','会議の開始時刻'))+'"></div>'+
+   '<div class="rg-cards" id="rgCards"></div><div id="rgViz"></div></div>';
+  return h}
+function renderPv(){
+  var c=Q('#rgCards');if(!c)return;
+  var os={vi:0,en:1,ja:2},ls=['vi','en','ja'],old=c.getAttribute('data-sig'),sig=JSON.stringify([PF.get('region.dateFmt'),PF.get('region.time24'),PF.get('region.firstDay'),PF.get('region.tz2'),ev.s,DP.lang()]);
+  var html=ls.map(card).join('');
+  if(old!==sig){c.innerHTML=html;c.setAttribute('data-sig',sig)}
+  Q('#rgViz').innerHTML=viz();
+  Q('#rgSv').textContent=DP.fmtTime(ev.s,DP.lang(),PF.get('region.time24'));
+}
+function weekStrip(){var fd=DP.firstDay(),h='';for(var i=0;i<7;i++){var d=(fd+i)%7;h+='<span class="'+(i===0?'f ':'')+(d===0||d===6?'we':'')+'" style="animation-delay:'+(i*30)+'ms">'+DP.dowS(d)+'</span>'}return h}
+function sync(){
+  DP.syncChips();DP.syncSwitches();DP.refreshMeta();
+  var l=DP.lang(),fm=PF.get('region.dateFmt'),tm=PF.get('region.time24');
+  var s1=Q('[data-sample=date]');if(s1)s1.innerHTML=t('Ví dụ:','Example:','例：')+' <b>'+DP.fmtDate(DP.today,l,fm)+'</b>';
+  var s2=Q('[data-sample=time]');if(s2)s2.innerHTML=t('Ví dụ:','Example:','例：')+' <b>'+DP.fmtTime(9*60+5,l,tm)+'</b> · <b>'+DP.fmtTime(14*60+30,l,tm)+'</b> · <b>'+DP.fmtTime(21*60,l,tm)+'</b>';
+  var w=Q('[data-weekstrip]');if(w&&w.getAttribute('data-fd')!==String(DP.firstDay())){w.innerHTML=weekStrip();w.setAttribute('data-fd',DP.firstDay())}
+  var fn=Q('[data-fdname]');if(fn){var auto=PF.get('region.firstDay')==='auto';fn.innerHTML=t('Tuần bắt đầu từ ','Week starts on ','週の始まり：')+'<b>'+L(DP.firstDayName(DP.firstDay()))+'</b>'+(auto?t(' (theo ngôn ngữ)',' (from language)','（言語に合わせる）'):'')}
+  var lv=Q('[data-langval]');if(lv)lv.textContent=LN[PF.get('lang')]||'';
+  renderPv();
+}
+function build(){
+  var o=function(vi,en,ja){return {vi:vi,en:en,ja:ja}};
+  var m='';
+  m+='<div class="dp-h">'+t('Ngôn ngữ','Language','言語')+'</div><div class="dp-card dp-rise"><div class="dp-row"><button class="dp-rh rg-lh" data-go="SCR-SET-LANG"><span class="lead">'+DP.ic('globe')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Ngôn ngữ giao diện','Interface language','表示言語')+'</span><span class="dp-t2" data-langval style="display:block"></span></span><span class="trail">'+DP.ic('chevron_r','sm')+'</span></button>'+DP.meta('lang')+'</div></div>';
+  m+='<div class="dp-h">'+t('Ngày và giờ','Date & time','日付と時刻')+'</div><div class="dp-card dp-rise" style="animation-delay:40ms">';
+  m+=DP.row({k:'region.dateFmt',ic:'calendar',t:o('Định dạng ngày','Date format','日付の形式'),d:o('Hiện trong lịch, ghi chú và thông báo.','Shown in the calendar, notes and notifications.','カレンダー・ノート・通知に表示されます。'),
+    body:DP.chips('region.dateFmt',[{v:'auto',l:o('Tự động','Automatic','自動')},{v:'dmy',l:o('Ngày/tháng/năm','Day/Month/Year','日/月/年')},{v:'mdy',l:o('Tháng/ngày/năm','Month/Day/Year','月/日/年')},{v:'ymd',l:o('Năm-tháng-ngày','Year-Month-Day','年-月-日')}])+'<div class="dp-sample" data-sample="date"></div>'});
+  m+=DP.row({k:'region.time24',ic:'clock',t:o('Đồng hồ','Clock','時計'),d:o('Tự động: Việt, Nhật dùng 24 giờ; Anh dùng 12 giờ.','Automatic: Vietnamese and Japanese use 24-hour; English uses 12-hour.','自動：ベトナム語・日本語は24時間、英語は12時間表示。'),
+    body:DP.chips('region.time24',[{v:'auto',l:o('Tự động','Automatic','自動')},{v:'24',l:o('24 giờ','24-hour','24時間')},{v:'12',l:o('12 giờ (SA/CH)','12-hour (AM/PM)','12時間（午前/午後）')}])+'<div class="dp-sample" data-sample="time"></div>'});
+  m+=DP.row({k:'region.firstDay',ic:'calendar_check',t:o('Ngày đầu tuần','First day of the week','週の始まり'),d:o('Áp dụng cho lịch tháng, tuần và chọn ngày.','Applies to the month and week views and the date picker.','月・週ビューと日付選択に反映されます。'),
+    body:DP.chips('region.firstDay',[{v:'auto',l:o('Tự động','Automatic','自動')},{v:'mon',l:o('Thứ Hai','Monday','月曜日')},{v:'sun',l:o('Chủ Nhật','Sunday','日曜日')},{v:'sat',l:o('Thứ Bảy','Saturday','土曜日')}])+'<div class="rg-weeks" data-weekstrip aria-hidden="true"></div><div class="dp-mini" data-fdname></div>'});
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Múi giờ','Time zone','タイムゾーン')+'</div><div class="dp-card dp-rise" style="animation-delay:80ms">';
+  m+=DP.row({k:'region.tz2',ic:'globe',t:o('Múi giờ thứ hai','Second time zone','2つ目のタイムゾーン'),d:o('Thêm một dòng giờ thứ hai bên cạnh giờ máy này, tiện cho đồng đội ở nơi khác (NFR-012).','Adds a second time next to this device’s time, handy for teammates elsewhere.','この端末の時刻の横に2つ目の時刻を表示します。離れたチームメイトとの調整に便利です。'),
+    body:DP.chips('region.tz2',[{v:'',l:o('Không','None','なし')},{v:'Asia/Tokyo',l:o('Tokyo','Tokyo','東京')},{v:'Asia/Ho_Chi_Minh',l:o('TP. Hồ Chí Minh','Ho Chi Minh City','ホーチミン')},{v:'Europe/London',l:o('London','London','ロンドン')},{v:'America/New_York',l:o('New York','New York','ニューヨーク')}])+'<div class="dp-note">'+DP.ic('info','sm')+'<span>'+t('Sự kiện vẫn lưu theo múi giờ gốc của nó; đổi cài đặt này không làm đổi giờ của bất kỳ sự kiện nào.','Events stay stored in their original time zone; changing this never moves any event.','予定は元のタイムゾーンのまま保存されます。この設定で予定の時刻が変わることはありません。')+'</span></div>'});
+  m+='</div><div id="rgSlotIn" style="margin-top:var(--s5)"></div>'+DP.footLinks();
+  Q('#dpCols').innerHTML='<div class="dp-aside" id="rgAside"></div><div class="dp-main">'+m+'</div>';
+  var pv=document.createElement('div');pv.innerHTML=buildPv();pv=pv.firstChild;
+  DP.dock(pv,Q('#rgSlotIn'),Q('#rgAside'));
+  var sl=Q('#rgS');
+  sl.addEventListener('input',function(){ev.s=+sl.value;DP.ls('region-ev',{s:ev.s});renderPv()});
+  DP.syncChips();sync();
+}
+DP.init();
+PF.on(function(){sync()});
+window.addEventListener('tcn:params',function(){build();TCN.audit()});
+build();
+})();
+</script>
+</body>
+</html>

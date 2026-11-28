@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tùy chỉnh lần đầu</title>
+<meta name="scr-id" content="SCR-SET-SETUP">
+<meta name="scr-title" content="Tùy chỉnh lần đầu">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-14,CS-08,CS-03,US-1201,US-1202,US-1205,US-1206,US-1001">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,summary">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_pz.css">
+<style>
+.pw-top{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s2) 0 var(--s4);flex:none;min-height:56px;max-width:592px;margin:0 auto;width:100%}
+.pw-top .tt{flex:1;min-width:0;font-weight:700;font-size:var(--t-sm);color:var(--ink-2);overflow-wrap:anywhere}
+.pw-steps{display:flex;align-items:flex-start;padding:var(--s2) var(--s4) 0;max-width:560px;margin:0 auto;width:100%;flex:none;position:relative}
+.pw-nd{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;position:relative;z-index:1;min-width:44px}
+.pw-nd .c{width:44px;height:44px;border-radius:50%;background:var(--surface-2);color:var(--ink-3);font-weight:760;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px transparent;transition:background var(--dur-2),color var(--dur-2),box-shadow var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.pw-nd .c:active{transform:scale(.92)}
+.pw-nd.cur .c{background:var(--surface);color:var(--primary);box-shadow:inset 0 0 0 2.5px var(--primary)}
+.pw-nd.done .c{background:var(--primary);color:var(--primary-ink)}
+.pw-nd.skip .c{background:var(--surface-3);color:var(--ink-2)}
+.pw-nd .l{font-size:var(--t-xs);font-weight:650;color:var(--ink-3);text-align:center;max-width:74px;line-height:1.2;overflow-wrap:anywhere}
+.pw-nd.cur .l{color:var(--ink)}
+.pw-ln{flex:1;height:3px;margin-top:20px;background:var(--surface-3);border-radius:2px;position:relative;overflow:hidden;min-width:8px}
+.pw-ln i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--primary);transition:width var(--dur-3) var(--ease)}
+.pw-ln.on i{width:100%}
+@media (max-width:419px){.pw-nd:not(.cur) .l{display:none}.pw-nd.cur .l{position:absolute;top:48px;white-space:nowrap;max-width:none}.pw-steps{padding-bottom:var(--s5)}}
+.pw-bar{max-width:560px;margin:var(--s2) auto 0;padding:0 var(--s4);width:100%;flex:none}
+.pw-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--s4) var(--s4) var(--s3);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pw-pane{max-width:560px;margin:0 auto}
+.pw-pane.in-next{animation:pwnext .38s var(--ease) both}
+.pw-pane.in-prev{animation:pwprev .38s var(--ease) both}
+@keyframes pwnext{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pwprev{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
+.pw-h{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.2}
+.pw-sub{color:var(--ink-2);margin:var(--s2) 0 var(--s4)}
+.pw-foot{flex:none;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--line)}
+.pw-foot .in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s1)}
+.pw-foot .row2{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.pw-foot .btn.text{padding:0 var(--s2)}
+.pw-foot .btn[disabled]{opacity:.5}
+.pw-sec{margin-top:var(--s5)}
+.pw-sec>h3{font-size:var(--t-sm);font-weight:700;color:var(--ink-2);margin-bottom:var(--s2);display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+/* bước 1 */
+.pw-langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s2)}
+.pw-lang{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s2) var(--s3);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;position:relative;transition:box-shadow var(--dur-2),background var(--dur-2),transform var(--dur-1) var(--ease)}
+.pw-lang:active{transform:scale(.97)}
+.pw-lang.on{box-shadow:inset 0 0 0 2.5px var(--primary);background:var(--primary-soft)}
+.pw-lang .g{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.pw-lang.on .g{background:var(--primary);color:var(--primary-ink)}
+.pw-lang .n{font-weight:700;display:block}.pw-lang .s{font-size:var(--t-sm);color:var(--ink-3);display:block}
+.pw-chips{display:flex;gap:var(--s2);flex-wrap:wrap}
+.pw-chips .chip{min-height:44px}
+.pw-dt{margin-top:var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--primary-soft);color:var(--ink)}
+.pw-dt .d1{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere}
+.pw-dt .d2{color:var(--ink-2);font-weight:650;margin-top:2px}
+.pw-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:var(--s3)}
+.pw-wk div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:var(--r-md);background:var(--surface);font-size:var(--t-xs);font-weight:650;color:var(--ink-3);animation:pzpop var(--dur-3) var(--ease-spring) both}
+.pw-wk div b{font-size:var(--t-sm);color:var(--ink)}
+.pw-wk div.t{background:var(--accent);color:#1B2024}.pw-wk div.t b{color:#1B2024}
+.pw-wk div.f{box-shadow:inset 0 0 0 2px var(--primary)}
+/* bước 2 */
+.pw-pv{margin-top:var(--s3);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.pw-pv b{display:block;font-size:var(--t-h)}
+.pw-pv p{color:var(--ink-2);font-size:var(--t-sm);margin-top:2px}
+.pw-sz{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s2)}
+.pw-sz span{font-weight:760;flex:none}
+.pw-sz .slider{flex:1;min-width:0}
+.pw-val{font-weight:760;color:var(--primary);min-width:3.2em;text-align:right}
+/* bước 3 */
+.pw-push{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4);border-radius:var(--r-xl);margin-bottom:var(--s4);overflow:hidden}
+.pw-push .os-card{display:flex;gap:var(--s3);align-items:center;padding:10px 12px;border-radius:16px;animation:pwslide .6s var(--ease-spring) both}
+.pw-push .os-card:nth-child(2){animation-delay:.35s}.pw-push .os-card:nth-child(3){animation-delay:.7s}
+@keyframes pwslide{from{transform:translateY(-24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.pw-push .ap{width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.pw-push .os-card b{font-size:13px;display:block}.pw-push .os-card>span:last-child>span{font-size:12px;opacity:.75;display:block}
+.pw-ben{display:flex;flex-direction:column;gap:var(--s3);margin:0;padding:0;list-style:none}
+.pw-ben li{display:flex;gap:var(--s3);align-items:flex-start}
+.pw-ben .i{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.pw-ben b{display:block}.pw-ben span{color:var(--ink-2);font-size:var(--t-sm)}
+/* bước 4 */
+.pw-hands{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--s3)}
+.pw-hand{display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s3);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;position:relative;min-height:var(--touch);transition:box-shadow var(--dur-2),background var(--dur-2),transform var(--dur-1) var(--ease)}
+.pw-hand:active{transform:scale(.97)}
+.pw-hand.on{box-shadow:inset 0 0 0 2.5px var(--primary);background:var(--primary-soft);color:var(--primary)}
+.pw-hand svg.hd{width:96px;height:120px}
+.pw-hand .arc{fill:var(--success);opacity:.25}
+.pw-hand .arcl{fill:none;stroke:var(--success);stroke-width:2;stroke-dasharray:4 4}
+.pw-hand.on .arc{animation:pwarc 1.6s ease-in-out infinite}
+@keyframes pwarc{50%{opacity:.5}}
+.pw-hand .sub{font-size:var(--t-xs);font-weight:550;color:var(--ink-3)}
+.pw-hand.on .sub{color:var(--primary)}
+.pw-hand .ck{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:none;align-items:center;justify-content:center}
+.pw-hand.on .ck{display:flex;animation:pzpop var(--dur-3) var(--ease-spring) both}
+.pw-cta{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4);padding:var(--s3);border-radius:var(--r-lg);background:var(--surface-2);width:100%;text-align:left;min-height:56px}
+.pw-cta .i{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.pw-cta .tx{flex:1;min-width:0}.pw-cta b{display:block}.pw-cta span.s{font-size:var(--t-sm);color:var(--ink-3);display:block}
+/* tóm tắt */
+.pw-sumhead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2);position:relative}
+.pw-ring{width:132px;height:132px;position:relative}
+.pw-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pw-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.pw-ring .bg{stroke:var(--surface-3)}
+.pw-ring .fg{stroke:var(--primary);transition:stroke-dashoffset .9s var(--ease)}
+.pw-ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.pw-burst{position:absolute;left:50%;top:66px;width:0;height:0;pointer-events:none}
+.pw-burst i{position:absolute;width:8px;height:8px;border-radius:50%;margin:-4px;background:var(--accent);animation:pwb .9s var(--ease) both}
+@keyframes pwb{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--bx),var(--by)) scale(1);opacity:0}}
+.pw-res{margin-top:var(--s4)}
+.pw-res .list-item{cursor:default}
+.pw-res .t1,.pw-res .t2{display:block}
+.pw-res .list-item .btn{flex:none}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <div class="pz-g1"><i data-icon="flag" data-c="sm"></i><span class="pz-mini" data-vi="Đề xuất CS-14 — chờ Quan duyệt ở G1 (GQ-33)" data-en="Proposal CS-14 — awaiting Quan’s approval at G1 (GQ-33)" data-ja="提案 CS-14 — G1（GQ-33）での承認待ち">Đề xuất CS-14 — chờ Quan duyệt ở G1 (GQ-33)</span></div>
+  <div class="pw-top"><span class="tt" id="topTx"></span><button class="btn text sm" id="btnSkipAll"><span data-vi="Bỏ qua tất cả" data-en="Skip all" data-ja="すべてスキップ">Bỏ qua tất cả</span></button></div>
+  <div class="pw-steps" id="steps" role="list"></div>
+  <div class="pw-bar"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="prog"><i id="progI" style="width:0"></i></div></div>
+  <div class="pw-body" id="body"><div class="pw-pane" id="pane"></div></div>
+  <div class="pw-foot"><div class="in">
+    <button class="btn primary block" id="btnNext"><span id="nextTx"></span></button>
+    <div class="row2"><button class="btn text" id="btnBack"><i data-icon="arrow_l" data-c="sm"></i><span data-vi="Quay lại" data-en="Back" data-ja="戻る">Quay lại</span></button><button class="btn text" id="btnSkip"><span data-vi="Bỏ qua bước này" data-en="Skip this step" data-ja="このステップをスキップ">Bỏ qua bước này</span></button></div>
+  </div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_pz.js"></script>
+<script>
+(function(){
+var t=PZ.t,$=PZ.$,$$=PZ.$$,N=4;
+var ST={step:1,s:{},notif:false,hand:''};
+var TITLES=[['Ngôn ngữ','Language','言語'],['Giao diện','Look','外観'],['Thông báo','Alerts','通知'],['Tay cầm','Grip','持ち方']];
+var LONG=[['Ngôn ngữ và khu vực','Language & region','言語と地域'],['Giao diện và cỡ chữ','Appearance & text size','外観と文字サイズ'],['Thông báo','Notifications','通知'],['Bạn cầm máy bằng tay nào?','Which hand holds your phone?','どちらの手で持ちますか？']];
+var L3=function(a){return TCN.t({vi:a[0],en:a[1],ja:a[2]})};
+function load(){var j=PZ.json('setup');if(j&&j.v===1){ST.step=Math.max(1,Math.min(N+1,j.step||1));ST.s=j.s||{};ST.notif=!!j.notif;ST.hand=j.hand||''}}
+function save(){PZ.lsSet('setup',JSON.stringify({v:1,step:ST.step,s:ST.s,notif:ST.notif,hand:ST.hand,t:Date.now()}))}
+function count(){var c=0;for(var i=1;i<=N;i++)if(ST.s[i]==='done')c++;return c}
+function lang(){return TCN.params.lang}
+var DEFA={vi:{fmt:'dmy',h24:'24',fd:'mon'},en:{fmt:'mdy',h24:'12',fd:'sun'},ja:{fmt:'ymd',h24:'24',fd:'sun'}};
+function reg(){var a=DEFA[lang()]||DEFA.vi,f=TCNPrefs.get('region.dateFmt'),h=TCNPrefs.get('region.time24'),d=TCNPrefs.get('region.firstDay');return {fmt:f==='auto'?a.fmt:f,h24:h==='auto'?a.h24:h,fd:d==='auto'?a.fd:d}}
+var WD={vi:['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ja:['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日']};
+var WS={vi:['CN','T2','T3','T4','T5','T6','T7'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ja:['日','月','火','水','木','金','土']};
+function p2(n){return (n<10?'0':'')+n}
+function dateStr(d,r){var D=p2(d.getDate()),M=p2(d.getMonth()+1),Y=d.getFullYear();return r.fmt==='dmy'?D+'/'+M+'/'+Y:r.fmt==='mdy'?M+'/'+D+'/'+Y:Y+'/'+M+'/'+D}
+function timeStr(d,r){var h=d.getHours(),m=p2(d.getMinutes());if(r.h24==='24')return p2(h)+':'+m;var h12=h%12||12,pm=h>=12;var l=lang();return l==='ja'?(pm?'午後':'午前')+h12+':'+m:l==='vi'?h12+':'+m+' '+(pm?'CH':'SA'):h12+':'+m+' '+(pm?'PM':'AM')}
+function weekStrip(r){
+  var now=new Date(),start={mon:1,sun:0,sat:6}[r.fd],back=(now.getDay()-start+7)%7,s0=new Date(now.getFullYear(),now.getMonth(),now.getDate()-back),h='';
+  for(var k=0;k<7;k++){var d=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+k);h+='<div class="'+(d.toDateString()===now.toDateString()?'t':'')+(k===0?' f':'')+'" style="animation-delay:'+(k*30)+'ms">'+WS[lang()][d.getDay()]+'<b>'+d.getDate()+'</b></div>'}
+  return h}
+
+/* ---------- nội dung từng bước ---------- */
+function chipRow(key,opts){var cur=TCNPrefs.get(key);return '<div class="pw-chips" role="radiogroup" data-key="'+key+'">'+opts.map(function(o){return '<button class="chip tap'+(String(cur)===o[0]?' sel':'')+'" role="radio" aria-checked="'+(String(cur)===o[0])+'" data-v="'+o[0]+'">'+L3(o[1])+'</button>'}).join('')+'</div>'}
+function pane(n){
+  var h='<h2 class="pw-h">'+L3(LONG[n-1])+'</h2>';
+  if(n===1){
+    var cur=TCNPrefs.get('lang'),LG=[['vi','Aa','Tiếng Việt','Xin chào!'],['en','A','English','Hello!'],['ja','あ','日本語','こんにちは！']];
+    h+='<p class="pw-sub">'+t('Chọn ngôn ngữ giao diện. Ngày giờ sẽ theo khu vực bạn chọn bên dưới.','Pick the interface language. Dates and times follow the region you choose below.','表示言語を選んでください。日付と時刻は下で選ぶ地域に合わせます。')+'</p>';
+    h+='<div class="pw-langs" role="radiogroup" aria-label="'+PZ.esc(t('Ngôn ngữ','Language','言語'))+'">'+LG.map(function(g){return '<button class="pw-lang'+(cur===g[0]?' on':'')+'" role="radio" aria-checked="'+(cur===g[0])+'" data-lg="'+g[0]+'"><span class="g">'+g[1]+'</span><span><span class="n">'+g[2]+'</span><span class="s">'+g[3]+'</span></span></button>'}).join('')+'</div>';
+    h+='<div class="pw-sec"><h3>'+t('Khu vực','Region','地域')+' <span data-scope="region.dateFmt"></span></h3>'+
+     '<div class="pw-sec" style="margin-top:0"><div class="pz-mini" style="margin-bottom:6px">'+t('Định dạng ngày','Date format','日付の形式')+'</div>'+chipRow('region.dateFmt',[['auto',['Tự động','Auto','自動']],['dmy',['Ngày/tháng/năm','D/M/Y','日/月/年']],['mdy',['Tháng/ngày/năm','M/D/Y','月/日/年']],['ymd',['Năm/tháng/ngày','Y/M/D','年/月/日']]])+'</div>'+
+     '<div class="pw-sec" style="margin-top:var(--s3)"><div class="pz-mini" style="margin-bottom:6px">'+t('Đồng hồ','Clock','時計')+'</div>'+chipRow('region.time24',[['auto',['Tự động','Auto','自動']],['24',['24 giờ','24-hour','24時間']],['12',['12 giờ','12-hour','12時間']]])+'</div>'+
+     '<div class="pw-sec" style="margin-top:var(--s3)"><div class="pz-mini" style="margin-bottom:6px">'+t('Ngày đầu tuần','First day of the week','週の始まり')+'</div>'+chipRow('region.firstDay',[['auto',['Tự động','Auto','自動']],['mon',['Thứ Hai','Monday','月曜']],['sun',['Chủ nhật','Sunday','日曜']],['sat',['Thứ Bảy','Saturday','土曜']]])+'</div></div>';
+    h+='<div class="pw-dt" aria-live="polite" id="dt"></div>';
+  }
+  if(n===2){
+    var th=TCNPrefs.get('look.theme'),sc=parseInt(TCN.params.scale,10)||100;
+    h+='<p class="pw-sub">'+t('Chọn giao diện và cỡ chữ dễ đọc nhất với bạn. Khung bên dưới đổi ngay.','Pick the look and text size that reads best for you. The sample below updates instantly.','読みやすい外観と文字サイズを選んでください。下のサンプルがすぐ変わります。')+'</p>';
+    h+='<div class="pw-sec" style="margin-top:0"><h3>'+t('Giao diện','Appearance','外観')+' <span data-scope="look.theme"></span></h3><div class="segmented" id="segTheme" role="radiogroup">'+[['light',t('Sáng','Light','ライト')],['dark',t('Tối','Dark','ダーク')],['auto',t('Theo hệ thống','System','システム')]].map(function(o){return '<button role="radio" data-th="'+o[0]+'" class="'+(th===o[0]?'on':'')+'" aria-checked="'+(th===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>';
+    h+='<div class="pw-sec"><h3>'+t('Cỡ chữ','Text size','文字サイズ')+' <span data-scope="look.scale"></span></h3><div class="pw-sz"><span style="font-size:13px" aria-hidden="true">A</span><input class="slider" id="scale" type="range" min="85" max="200" step="5" value="'+sc+'" aria-label="'+PZ.esc(t('Cỡ chữ, phần trăm','Text size, percent','文字サイズ（％）'))+'"><span style="font-size:24px" aria-hidden="true">A</span><span class="pw-val" id="scaleVal">'+sc+'%</span></div>'+
+     '<div class="pw-chips mt2">'+[[90,t('Nhỏ','Small','小')],[100,t('Chuẩn','Default','標準')],[130,t('Lớn','Large','大')],[160,t('Rất lớn','Larger','特大')]].map(function(o){return '<button class="chip tap" data-sc="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div></div>';
+    h+='<div class="pw-pv"><b>Họp kế hoạch quý 4</b><p>'+t('Mục tiêu: ra bản beta trước 15/12. 田中さんと確認する。','Goal: ship the beta before Dec 15. Check with 田中さん.','目標：12/15までにベータ版。田中さんと確認する。')+'</p><div class="row mt2"><span class="chip tag sel">kế-hoạch</span><button class="btn primary sm" data-toast-vi="Nút chính trông như thế này" data-toast-en="This is how the main button looks" data-toast-ja="メインボタンはこのように見えます"><span data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</span></button></div></div>';
+    h+='<button class="pw-cta" data-go="SCR-SET-PERSONALIZE"><span class="i">'+TCN.icon('palette')+'</span><span class="tx"><b>'+t('Tùy chỉnh sâu hơn trong Studio giao diện','Customize further in Appearance Studio','外観スタジオでさらにカスタマイズ')+'</b><span class="s">'+t('Màu nhấn, mật độ, bo góc. Tiến độ của bạn được giữ lại.','Accent, density, corners. Your progress is kept.','アクセント・密度・角の丸み。進捗は保存されます。')+'</span></span>'+TCN.icon('chevron_r','sm')+'</button>';
+  }
+  if(n===3){
+    h+='<p class="pw-sub">'+t('Thông báo giúp bạn không lỡ việc quan trọng. Bạn quyết định bật loại nào, và tắt được bất cứ lúc nào.','Notifications keep you from missing what matters. You choose which kinds to turn on and can switch them off any time.','通知は大事な予定ややり取りを見逃さないためのものです。種類は自分で選べ、いつでもオフにできます。')+'</p>';
+    h+='<div class="pw-push lock-bg" aria-hidden="true"><div class="os-card"><span class="ap">'+TCN.icon('calendar','sm')+'</span><span><b>'+t('Họp kế hoạch quý 4','Q4 planning meeting','Q4計画会議')+'</b><span>'+t('Bắt đầu sau 10 phút · Phòng Sen','Starts in 10 min · Sen room','10分後に開始・蓮の間')+'</span></span></div>'+
+      '<div class="os-card"><span class="ap">'+TCN.icon('at','sm')+'</span><span><b>'+t('Linh nhắc bạn','Linh mentioned you','Linhさんがあなたに言及')+'</b><span>'+t('“@Quân xem lại mục 3 giúp mình” · Retro sprint 12','“@Quân can you check item 3?” · Retro sprint 12','「@Quân 3番を確認して」・Retro sprint 12')+'</span></span></div>'+
+      '<div class="os-card"><span class="ap">'+TCN.icon('checklist','sm')+'</span><span><b>'+t('Hà giao việc cho bạn','Hà assigned you a task','Hàさんがタスクを割り当て')+'</b><span>'+t('Gửi báo giá cho Kuma · hạn hôm nay','Send the quote to Kuma · due today','Kumaに見積を送る・今日まで')+'</span></span></div></div>';
+    h+='<ul class="pw-ben"><li><span class="i">'+TCN.icon('alarm')+'</span><span><b>'+t('Không lỡ cuộc họp','Never miss a meeting','会議を逃さない')+'</b><span>'+t('Nhắc đúng giờ, trước sự kiện bao lâu do bạn chọn.','Timely reminders, as early as you choose.','好きなタイミングで時間どおりに通知します。')+'</span></span></li>'+
+     '<li><span class="i">'+TCN.icon('at')+'</span><span><b>'+t('Biết khi có người cần bạn','Know when someone needs you','必要とされたらすぐわかる')+'</b><span>'+t('@nhắc, giao việc, trả lời bình luận của bạn.','@mentions, assigned tasks and replies to your comments.','@メンション、タスクの割り当て、コメントへの返信。')+'</span></span></li>'+
+     '<li><span class="i">'+TCN.icon('shield')+'</span><span><b>'+t('Chỉ những gì quan trọng','Only what matters','大事なことだけ')+'</b><span>'+t('Bật hoặc tắt từng loại, đặt giờ yên lặng. Thông báo không hiện nội dung nhạy cảm trên màn hình khóa nếu bạn muốn.','Switch each kind on or off and set quiet hours. Lock-screen alerts can hide sensitive content.','種類ごとにオン／オフ、おやすみ時間も設定できます。ロック画面では内容を隠せます。')+'</span></span></li></ul>';
+    h+='<button class="pw-cta" data-go-primer><span class="i">'+TCN.icon('bell')+'</span><span class="tx"><b>'+t('Xem cách bật thông báo','See how to turn on notifications','通知をオンにする方法を見る')+'</b><span class="s">'+(ST.notif?t('Bạn đã xem hướng dẫn. Quay lại đây để tiếp tục.','You’ve seen the guide. Come back here to continue.','ガイドを確認済みです。ここに戻って続けてください。'):t('Giải thích ngắn trước khi hệ điều hành hỏi quyền.','A short explanation before the system asks for permission.','OSが許可を求める前の短い説明です。'))+'</span></span>'+TCN.icon('chevron_r','sm')+'</button>';
+  }
+  if(n===4){
+    var ch=ST.hand;
+    var hd=function(r){var side=r?'R':'L';return '<svg class="hd" viewBox="0 0 96 120" aria-hidden="true"><rect x="22" y="4" width="52" height="106" rx="12" fill="none" stroke="currentColor" stroke-width="3"/><path class="arc" d="'+(r?'M74 110 L74 54 A56 56 0 0 0 20 110 Z':'M22 110 L22 54 A56 56 0 0 1 76 110 Z')+'"/><path class="arcl" d="'+(r?'M74 54 A56 56 0 0 0 20 110':'M22 54 A56 56 0 0 1 76 110')+'"/><circle cx="'+(r?66:30)+'" cy="96" r="7" fill="currentColor"/><path d="M'+(r?'92 116 C80 116 72 108 68 100':'4 116 C16 116 24 108 28 100')+'" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>'};
+    h+='<p class="pw-sub">'+t('App sẽ đặt nút + và thanh công cụ vào chỗ ngón cái với tới dễ nhất.','The app puts the + button and toolbar where your thumb reaches most easily.','＋ボタンとツールバーを、親指がいちばん届きやすい位置に置きます。')+'</p>';
+    h+='<div class="pw-hands" role="radiogroup">'+[['R',t('Tay phải','Right hand','右手'),t('Nút + ở bên phải','+ button on the right','＋は右側')],['L',t('Tay trái','Left hand','左手'),t('Nút + ở bên trái','+ button on the left','＋は左側')]].map(function(x){return '<button class="pw-hand'+(ch===x[0]?' on':'')+'" role="radio" aria-checked="'+(ch===x[0])+'" data-hd="'+x[0]+'">'+hd(x[0]==='R')+'<span>'+x[1]+'</span><span class="sub">'+x[2]+'</span><span class="ck">'+TCN.icon('check','sm')+'</span></button>'}).join('')+'</div>';
+    h+='<div class="pw-chips mt4"><button class="chip tap'+(ch==='both'?' sel':'')+'" data-hd="both">'+t('Cả hai tay / chưa chắc','Both hands / not sure','両手／わからない')+'</button></div>';
+    h+='<button class="pw-cta" data-go="SCR-SET-REACH"><span class="i">'+TCN.icon('phone')+'</span><span class="tx"><b>'+t('Hiệu chỉnh vùng với tới (30 giây)','Calibrate your thumb reach (30 sec)','親指の届く範囲を調整（30秒）')+'</b><span class="s">'+t('Chạm vài điểm, app gợi ý chính xác hơn. Bỏ qua cũng được.','Tap a few points for sharper suggestions. Optional.','数か所タップすると提案がより正確になります。任意です。')+'</span></span>'+TCN.icon('chevron_r','sm')+'</button>';
+  }
+  return h;
+}
+/* ---------- tóm tắt ---------- */
+function summary(){
+  var c=count(),R=2*Math.PI*56,h='<div class="pw-sumhead"><div class="pw-ring" aria-hidden="true"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="56"/><circle class="fg" id="ringFg" cx="66" cy="66" r="56" stroke-dasharray="'+R.toFixed(1)+'" stroke-dashoffset="'+R.toFixed(1)+'"/></svg><span class="n">'+c+'/'+N+'</span></div><div class="pw-burst" id="burst"></div>'+
+   '<h2 class="pw-h">'+t('Đã đặt '+c+'/'+N,'Set up '+c+' of '+N,N+'項目中'+c+'項目を設定')+'</h2><p class="pw-sub" style="margin:0">'+(c===N?t('Tuyệt! App đã vừa với bạn.','Great! The app now fits you.','完璧です！アプリがあなたに合いました。'):t('Phần còn lại dùng mặc định — đổi bất cứ lúc nào trong Cài đặt.','The rest uses defaults — change them any time in Settings.','残りは標準のまま。設定からいつでも変更できます。'))+'</p></div>';
+  var ic=['globe','palette','bell','phone'];
+  h+='<div class="list pw-res" style="margin:var(--s5) 0 0">'+[1,2,3,4].map(function(i){var s=ST.s[i];return '<div class="list-item"><span class="lead'+(s==='done'?' primary':'')+'">'+TCN.icon(ic[i-1])+'</span><span class="txt"><span class="t1">'+L3(LONG[i-1])+'</span><span class="t2">'+(s==='done'?t('Đã đặt','Set','設定済み'):t('Bỏ qua — dùng mặc định','Skipped — using the default','スキップ・標準のまま'))+'</span></span><button class="btn text sm" data-edit="'+i+'">'+(s==='done'?t('Sửa','Edit','編集'):t('Đặt ngay','Set now','設定する'))+'</button></div>'}).join('')+'</div>';
+  h+='<div class="pz-btnrow mt4"><button class="btn tonal" id="btnRestart"><i data-icon="refresh" data-c="sm"></i><span>'+t('Làm lại từ đầu','Start over','最初からやり直す')+'</span></button></div>';
+  h+='<p class="pz-note mt4"><i data-icon="info" data-c="sm"></i><span>'+t('Tiến độ chỉ lưu trên máy này. Bạn luôn mở lại được từ Cài đặt.','Your progress is stored on this device only. You can always reopen this from Settings.','進捗はこの端末にのみ保存されます。設定からいつでも開き直せます。')+'</span></p>';
+  return h;
+}
+/* ---------- dựng khung ---------- */
+function renderChrome(){
+  var st=ST.step,sum=st>N,h='';
+  for(var i=1;i<=N;i++){var s=ST.s[i],cls=(i===st&&!sum?'cur':'')+(s==='done'?' done':s==='skip'?' skip':'');
+    h+='<div class="pw-nd '+cls+'" role="listitem"><button class="c" data-step="'+i+'" aria-label="'+PZ.esc(t('Bước '+i+': '+L3(TITLES[i-1]),'Step '+i+': '+L3(TITLES[i-1]),'ステップ'+i+'：'+L3(TITLES[i-1])))+(i===st&&!sum?'" aria-current="step':'')+'">'+(s==='done'?TCN.icon('check','sm'):s==='skip'?TCN.icon('minus','sm'):i)+'</button><span class="l">'+L3(TITLES[i-1])+'</span></div>';
+    if(i<N)h+='<div class="pw-ln'+(i<st?' on':'')+'"><i></i></div>'}
+  $('#steps').innerHTML=h;
+  var pct=sum?100:Math.round((st-1)/N*100);$('#progI').style.width=pct+'%';$('#prog').setAttribute('aria-valuenow',pct);
+  $('#topTx').textContent=sum?t('Hoàn tất','All done','完了'):t('Bước '+st+'/'+N+' · '+L3(TITLES[st-1]),'Step '+st+' of '+N+' · '+L3(TITLES[st-1]),'ステップ '+st+'/'+N+'・'+L3(TITLES[st-1]));
+  $('#btnSkipAll').classList.toggle('hide',sum);$('#btnSkip').classList.toggle('hide',sum);$('#btnBack').style.visibility=(st===1)?'hidden':'visible';
+  var nt=$('#nextTx'),nx=$('#btnNext');nx.disabled=false;
+  if(sum){nt.textContent=t('Vào app','Open the app','アプリを開く')}
+  else if(st===3){nt.textContent=ST.notif?t('Tiếp tục','Continue','続ける'):t('Bật thông báo','Turn on notifications','通知をオンにする')}
+  else if(st===4){nt.textContent=t('Xong','Done','完了');nx.disabled=!ST.hand}
+  else nt.textContent=t('Tiếp tục','Continue','続ける');
+}
+function renderPane(dir){
+  var p=$('#pane'),sum=ST.step>N;p.className='pw-pane'+(dir?' in-'+dir:'');
+  p.innerHTML=sum?summary():pane(ST.step);TCN.icons(p);PZ.fillScopes(p);
+  if(!sum&&ST.step===1)dt();
+  if(sum){setTimeout(function(){var c=count(),R=2*Math.PI*56,f=$('#ringFg');if(f)f.setAttribute('stroke-dashoffset',(R*(1-c/N)).toFixed(1));burst(c)},120)}
+  $('#body').scrollTop=0;
+}
+function render(dir){renderChrome();renderPane(dir)}
+function burst(c){if(PZ.reduced()||!c)return;var b=$('#burst');if(!b)return;var h='';for(var i=0;i<14;i++){var a=i/14*Math.PI*2,r=70+(i%3)*14;h+='<i style="--bx:'+Math.round(Math.cos(a)*r)+'px;--by:'+Math.round(Math.sin(a)*r)+'px;animation-delay:'+(i%4)*40+'ms;background:'+['var(--accent)','var(--primary)','var(--c3)','var(--c4)'][i%4]+'"></i>'}b.innerHTML=h}
+function dt(){var e=$('#dt');if(!e)return;var r=reg(),now=new Date();
+  e.innerHTML='<div class="pz-mini" style="color:var(--ink-2)">'+t('Xem trước ngày giờ của bạn','Preview of your date and time','日付と時刻のプレビュー')+'</div><div class="d1">'+WD[lang()][now.getDay()]+' · '+dateStr(now,r)+'</div><div class="d2">'+timeStr(now,r)+'</div><div class="pw-wk">'+weekStrip(r)+'</div><div class="pz-mini mt2" style="color:var(--ink-2)">'+t('Ô viền xanh là ngày đầu tuần. Ô vàng là hôm nay.','The outlined cell is the first day of the week. Yellow is today.','枠線のセルが週の始まり、黄色が今日です。')+'</div>'}
+
+/* ---------- điều hướng bước ---------- */
+function go(n,dir){ST.step=n;save();render(dir||(n>=ST.step?'next':'prev'))}
+function next(){var st=ST.step;
+  if(st>N){TCN.goal('setup-complete');TCN.go('SCR-NOTE-LIST','up');return}
+  if(st===3){if(!ST.notif){primer();return}ST.s[3]='done'}
+  else if(st===4){ST.s[4]=ST.hand?'done':'skip'}
+  else ST.s[st]='done';
+  PZ.buzz(10);save();go(st+1,'next')}
+function skip(){var st=ST.step;if(st>N)return;ST.s[st]='skip';save();go(st+1,'next')}
+function primer(){save();TCN.go('SCR-NOTIF-PRIMER','push')}
+$('#btnNext').addEventListener('click',next);
+$('#btnSkip').addEventListener('click',skip);
+$('#btnBack').addEventListener('click',function(){if(ST.step>1)go(ST.step-1,'prev')});
+$('#btnSkipAll').addEventListener('click',function(){for(var i=ST.step;i<=N;i++)if(!ST.s[i])ST.s[i]='skip';save();go(N+1,'next');TCN.toast({vi:'Đã bỏ qua phần còn lại — dùng mặc định',en:'Skipped the rest — using defaults',ja:'残りをスキップしました（標準設定）'})});
+document.addEventListener('click',function(e){var x;
+  if((x=e.target.closest('[data-step]'))){var n=parseInt(x.getAttribute('data-step'),10);if(n!==ST.step||ST.step>N)go(n,n>ST.step?'next':'prev');return}
+  if((x=e.target.closest('[data-edit]'))){go(parseInt(x.getAttribute('data-edit'),10),'prev');return}
+  if(e.target.closest('#btnRestart')){var old=JSON.stringify(ST);ST={step:1,s:{},notif:false,hand:''};save();render('prev');TCN.toast({vi:'Đã làm lại từ đầu',en:'Started over',ja:'最初からやり直します'},{act:PZ.UNDO,fn:function(){ST=JSON.parse(old);save();render('next')}});return}
+  if((x=e.target.closest('[data-lg]'))){var l=x.getAttribute('data-lg');if(l!==TCNPrefs.get('lang')){PZ.apply({'lang':l},{vi:'Đã đổi ngôn ngữ — theo tài khoản',en:'Language changed — follows your account',ja:'言語を変更しました（アカウントに同期）'});PZ.buzz(8)}return}
+  if((x=e.target.closest('.pw-chips [data-v]'))&&x.parentNode.getAttribute('data-key')){var k=x.parentNode.getAttribute('data-key'),v=x.getAttribute('data-v');PZ.apply((function(){var c={};c[k]=v;return c})(),{vi:'Đã đổi — theo tài khoản',en:'Changed — follows your account',ja:'変更しました（アカウントに同期）'});$$('.pw-chips[data-key="'+k+'"] .chip').forEach(function(c){var on=c.getAttribute('data-v')===v;c.classList.toggle('sel',on);c.setAttribute('aria-checked',on)});dt();PZ.buzz(8);return}
+  if((x=e.target.closest('[data-th]'))){var th=x.getAttribute('data-th');PZ.apply({'look.theme':th},{vi:'Đã đổi giao diện — chỉ máy này',en:'Appearance changed — this device only',ja:'外観を変更しました（この端末のみ）'});$$('#segTheme button').forEach(function(b){var on=b.getAttribute('data-th')===th;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});return}
+  if((x=e.target.closest('[data-sc]'))){var sv=x.getAttribute('data-sc');PZ.apply({'look.scale':sv},{vi:'Cỡ chữ '+sv+'%',en:'Text size '+sv+'%',ja:'文字サイズ '+sv+'%'});var s=$('#scale');if(s){s.value=sv;$('#scaleVal').textContent=sv+'%'}return}
+  if(e.target.closest('[data-go-primer]')){ST.notif=true;primer();return}
+  if((x=e.target.closest('[data-hd]'))){var hv=x.getAttribute('data-hd');ST.hand=hv;if(hv!=='both')PZ.apply({'look.hand':hv},{vi:'Nút + sang bên '+(hv==='R'?'phải':'trái')+' — chỉ máy này',en:'+ button on the '+(hv==='R'?'right':'left')+' — this device only',ja:'＋ボタンを'+(hv==='R'?'右':'左')+'側に — この端末のみ'});else TCN.toast({vi:'Giữ mặc định — hiệu chỉnh sau nếu muốn',en:'Keeping the default — calibrate later if you like',ja:'標準のままにします。あとで調整できます'},{ms:1800});save();$$('[data-hd]').forEach(function(b){var on=b.getAttribute('data-hd')===hv;b.classList.toggle('on',on);if(b.classList.contains('chip'))b.classList.toggle('sel',on);b.setAttribute('aria-checked',on)});$('#btnNext').disabled=false;PZ.buzz(10);return}
+});
+document.addEventListener('input',function(e){if(e.target.id==='scale'){var v=e.target.value;$('#scaleVal').textContent=v+'%';TCN.request({scale:String(v)})}});
+document.addEventListener('change',function(e){if(e.target.id==='scale'){PZ.apply({'look.scale':e.target.value},{vi:'Cỡ chữ '+e.target.value+'%',en:'Text size '+e.target.value+'%',ja:'文字サイズ '+e.target.value+'%'})}});
+window.addEventListener('tcn:params',function(){renderChrome();var sl=document.activeElement&&document.activeElement.id==='scale';if(!sl)renderPane('');});
+window.addEventListener('pageshow',function(e){if(e.persisted){load();render('')}});
+
+/* ---------- khởi động ---------- */
+PZ.syncLook();load();
+var q=new URLSearchParams(location.search);
+if(q.get('step')){ST.step=Math.max(1,Math.min(N+1,parseInt(q.get('step'),10)||1))}
+if(TCN.params.state==='summary'&&!Object.keys(ST.s).length){ST.s={1:'done',2:'done',3:'skip',4:'done'};ST.step=N+1}
+render('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trang liên kết công khai chỉ đọc</title>
+<meta name="scr-id" content="SCR-LINK-PUBLIC">
+<meta name="scr-title" content="Trang liên kết công khai chỉ đọc">
+<meta name="scr-area" content="10-share-links">
+<meta name="scr-us" content="US-1608">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,disabled,notfound,loading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+body.wide .sheet:not(.show){opacity:0;pointer-events:none}
+
+.pb-top{display:flex;align-items:center;gap:var(--s2);padding:6px var(--s3);background:var(--bg);flex:none;min-height:60px;position:relative;z-index:20}
+.pb-logo{display:flex;align-items:center;gap:var(--s2);font-weight:780;min-width:0}
+.pb-logo .m{width:34px;height:34px;border-radius:10px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;flex:none}
+@media (max-width:419px){.pb-logo .nm{display:none}}
+.pb-tools{margin-left:auto;display:flex;gap:2px;align-items:center}
+.pb-prog{height:3px;background:var(--surface-2);flex:none;position:relative;z-index:20}
+.pb-prog i{display:block;height:100%;width:0;background:var(--primary);transition:width 80ms linear}
+.pb-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--r-pill);background:var(--info-soft);color:var(--info);font-size:var(--t-xs);font-weight:750;min-height:32px;white-space:nowrap}
+.pb-art{max-width:720px;margin:0 auto;padding:var(--s5) var(--s5) var(--s6);font-size:calc(var(--t-body) * var(--pb,1));line-height:1.7}
+.pb-art h1{font-size:calc(var(--t-display) * var(--pb,1));font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:var(--s3) 0}
+.pb-art h2{font-size:calc(var(--t-title) * var(--pb,1));font-weight:740;margin:var(--s6) 0 var(--s2)}
+.pb-art p{margin:0 0 var(--s3)}
+.pb-meta{display:flex;gap:var(--s2) var(--s3);flex-wrap:wrap;font-size:var(--t-sm);color:var(--ink-3);align-items:center}
+.pb-pub{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--warn-soft);color:var(--ink);font-size:var(--t-sm);margin:var(--s4) 0}
+.pb-pub svg{color:var(--warn)}
+.pb-cl{display:flex;gap:var(--s3);align-items:flex-start;margin-bottom:var(--s2)}
+.pb-cl .check{margin-top:5px;opacity:.9}
+.pb-cl.done .tx{text-decoration:line-through;color:var(--ink-3)}
+.pb-quote{border-left:4px solid var(--primary);padding:var(--s2) var(--s4);background:var(--primary-soft);border-radius:0 var(--r-md) var(--r-md) 0;margin:var(--s4) 0;font-style:italic}
+.pb-tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.pb-tl li{position:relative;padding:0 0 var(--s4) var(--s5)}
+.pb-tl li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--bg)}
+.pb-tl b{display:block}
+.pb-cta{margin:var(--s6) 0 0;padding:var(--s6) var(--s5);border-radius:var(--r-xl);background:var(--primary);color:var(--primary-ink);text-align:center}
+.pb-cta h3{font-size:var(--t-title);font-weight:780;margin-bottom:var(--s2)}
+.pb-cta p{opacity:.9;margin-bottom:var(--s4)!important;font-size:var(--t-sm)}
+.pb-cta .btn{background:var(--primary-ink);color:var(--primary)}
+.pb-stick{position:absolute;left:var(--s3);right:var(--s3);bottom:calc(var(--s3) + var(--safe-bottom));z-index:30;transform:translateY(140%);transition:transform var(--dur-3) var(--ease)}
+.pb-stick.on{transform:none}
+.pb-stick .btn{box-shadow:var(--shadow-3)}
+.pb-foot{max-width:720px;margin:0 auto;padding:0 var(--s5) var(--s8);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);font-size:var(--t-sm);color:var(--ink-3)}
+.pb-foot a,.pb-foot button{min-height:44px;display:inline-flex;align-items:center;color:var(--ink-3)}
+.pb-sim{max-width:720px;margin:0 auto;padding:0 var(--s5) var(--s6)}
+.pb-sim .box{padding:var(--s3);border:1.5px dashed var(--line);border-radius:var(--r-lg)}
+.pb-gone{max-width:480px;margin:0 auto;padding:var(--s10) var(--s5);text-align:center;animation:pb-in var(--dur-3) var(--ease) both}
+@keyframes pb-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pb-gone .art{width:112px;height:112px;border-radius:32px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center;margin:0 auto var(--s4)}
+.pb-skel .skel{margin-bottom:12px}
+.pb-rep .opt{display:flex;align-items:center;gap:var(--s3);min-height:48px;padding:0 var(--s2);border-radius:var(--r-md)}
+
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <div class="pb-top"><div class="pb-logo"><span class="m"><i data-icon="calendar_check" data-c="sm"></i></span><span class="nm">Team Calendar Notes</span></div>
+    <div class="pb-tools"><span class="pb-badge" id="ro"><i data-icon="eye" data-c="sm"></i><span data-vi="Chỉ đọc" data-en="Read-only" data-ja="閲覧のみ">Chỉ đọc</span></span>
+      <button class="icon-btn" id="fMinus" aria-label="Giảm cỡ chữ" data-al-vi="Giảm cỡ chữ" data-al-en="Smaller text" data-al-ja="文字を小さく"><span style="font-weight:800;font-size:14px">A−</span></button>
+      <button class="icon-btn" id="fPlus" aria-label="Tăng cỡ chữ" data-al-vi="Tăng cỡ chữ" data-al-en="Larger text" data-al-ja="文字を大きく"><span style="font-weight:800;font-size:19px">A+</span></button>
+      <button class="icon-btn" id="cpy" aria-label="Sao chép liên kết" data-al-vi="Sao chép liên kết" data-al-en="Copy link" data-al-ja="リンクをコピー"><i data-icon="link"></i></button></div></div>
+  <div class="pb-prog"><i id="bar"></i></div>
+  <div class="content" id="sc" style="padding:0">
+    <div id="page"></div>
+  </div>
+  <div class="pb-stick" id="stick"><button class="btn primary block" data-go="SCR-LINK-WEB"><i data-icon="plus" data-c="sm"></i><span data-vi="Tạo ghi chú của riêng bạn" data-en="Create your own notes" data-ja="自分のノートを作成">Tạo ghi chú của riêng bạn</span></button></div>
+</div></div>
+<div class="dialog pb-rep" id="dRep" role="dialog"><h3><span data-vi="Báo cáo trang này" data-en="Report this page" data-ja="このページを報告">Báo cáo trang này</span></h3><p><span data-vi="Chọn lý do. Chúng tôi xem xét và có thể tắt liên kết." data-en="Choose a reason. We’ll review it and may turn the link off." data-ja="理由を選んでください。確認のうえ、リンクを無効にする場合があります。">Chọn lý do. Chúng tôi xem xét và có thể tắt liên kết.</span></p>
+  <div style="margin-top:var(--s3)">
+    <button class="opt" data-group="rp"><span class="radio"></span><span><span data-vi="Nội dung lừa đảo hoặc spam" data-en="Scam or spam" data-ja="詐欺またはスパム">Nội dung lừa đảo hoặc spam</span></span></button>
+    <button class="opt" data-group="rp"><span class="radio"></span><span><span data-vi="Nội dung gây hại hoặc quấy rối" data-en="Harmful or harassing" data-ja="有害または嫌がらせ">Nội dung gây hại hoặc quấy rối</span></span></button>
+    <button class="opt" data-group="rp"><span class="radio"></span><span><span data-vi="Lộ thông tin riêng tư của tôi" data-en="Exposes my private information" data-ja="私の個人情報が公開されている">Lộ thông tin riêng tư của tôi</span></span></button></div>
+  <div class="d-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn primary" data-close data-toast-vi="Đã gửi báo cáo. Cảm ơn bạn." data-toast-en="Report sent. Thank you." data-toast-ja="報告を送信しました。ありがとうございます。"><span data-vi="Gửi báo cáo" data-en="Send report" data-ja="報告を送信">Gửi báo cáo</span></button></div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,$=TCN.$,$$=TCN.$$,D=TCN.data;
+function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+
+var sc=$('#sc'),bar=$('#bar'),stick=$('#stick'),fs=1,off=(P.state==='disabled'||P.state==='notfound');
+function art(){
+  var h='<div class="pb-art"><span class="pb-badge" style="background:var(--surface-2);color:var(--ink-2)">'+TCN.icon('globe','sm')+T('Ghi chú công khai · Studio Hoa Mai','Public note · Studio Hoa Mai','公開ノート · Studio Hoa Mai')+'</span>'+
+   '<h1>Đề xuất hợp tác Studio Hoa Mai × Kuma</h1><div class="pb-meta"><span>'+T('Cập nhật 10:42 hôm nay','Updated today 10:42','今日 10:42 更新')+'</span><span>·</span><span>'+T('4 phút đọc','4 min read','読了目安 4分')+'</span></div>'+
+   '<div class="pb-pub">'+TCN.icon('eye','sm')+'<span>'+T('Bất kỳ ai có liên kết đều xem được trang này. Bạn không cần tài khoản và không thể chỉnh sửa.','Anyone with the link can view this page. No account needed, and you can’t edit it.','リンクを知っている人は誰でもこのページを閲覧できます。アカウントは不要で、編集はできません。')+'</span></div>'+
+   '<h2>'+T('Mục tiêu','Goals','目的')+'</h2><p>'+T('Cùng xây một bộ công cụ lịch và ghi chú chung cho các team Việt–Nhật, chạy tốt cả khi ngoại tuyến. 双方のチームが同じ画面で予定とノートを見られることを目指します。','Build a shared calendar and notes toolkit for Vietnam–Japan teams that works well offline too. 双方のチームが同じ画面で予定とノートを見られることを目指します。','ベトナムと日本のチーム向けに、オフラインでも使える共有カレンダーとノートを作ります。双方のチームが同じ画面で予定とノートを見られることを目指します。')+'</p>'+
+   '<div class="pb-quote">'+T('“Ghi chú nào cũng nên mở được ngay cả khi mất mạng.” — Hà Lê','“Every note should open even without a connection.” — Hà Lê','「ネットがなくてもノートは開けるべき」 — Hà Lê')+'</div>'+
+   '<h2>'+T('Lộ trình','Timeline','スケジュール')+'</h2><ol class="pb-tl"><li><b>'+T('Tháng 11 · Bản thử','Nov · Pilot','11月・試験運用')+'</b>'+T('Hai team dùng thử, thu phản hồi hằng tuần.','Two teams try it with weekly feedback.','2チームが試用し、毎週フィードバックを集めます。')+'</li><li><b>'+T('Tháng 12 · Beta','Dec · Beta','12月・ベータ')+'</b>'+T('Ra bản beta trước 15/12.','Beta release before Dec 15.','12月15日までにベータ版を公開。')+'</li><li><b>'+T('Quý 1 · Phát hành','Q1 · Launch','第1四半期・正式リリース')+'</b>'+T('Mở cho mọi team.','Open to every team.','すべてのチームに公開。')+'</li></ol>'+
+   '<h2>'+T('Việc cần chuẩn bị','To prepare','準備すること')+'</h2>'+
+   [[T('Chốt phạm vi bản 1.0','Settle the 1.0 scope','1.0の範囲を確定'),1],[T('Gửi báo giá cho Kuma','Send the quote to Kuma','Kumaに見積もりを送る'),0],[T('議事録を共有する','Share the meeting minutes','議事録を共有する'),0]].map(function(c){return '<div class="pb-cl'+(c[1]?' done':'')+'"><span class="check '+(c[1]?'on':'')+'" data-lock="1">'+TCN.icon('check','sm')+'</span><span class="tx">'+c[0]+'</span></div>'}).join('')+
+   '<div class="pb-cta"><h3>'+T('Tạo ghi chú của riêng bạn','Create your own notes','自分のノートを作成')+'</h3><p>'+T('Lịch và ghi chú chung cho team — miễn phí trên App Store và Google Play.','Shared calendar and notes for your team — free on the App Store and Google Play.','チームの共有カレンダーとノート — App StoreとGoogle Playで無料。')+'</p><button class="btn block" data-go="SCR-LINK-WEB" data-goal="public-cta">'+T('Tạo ghi chú của riêng bạn','Create your own notes','自分のノートを作成')+'</button></div></div>'+
+   '<div class="pb-foot"><button data-open="dRep">'+TCN.icon('flag','sm')+'&nbsp;'+T('Báo cáo trang này','Report this page','このページを報告')+'</button><a data-go="SCR-AUTH-LEGAL">'+T('Chính sách riêng tư','Privacy policy','プライバシーポリシー')+'</a><a data-go="SCR-AUTH-LEGAL">'+T('Điều khoản','Terms','利用規約')+'</a></div>'+
+   '<div class="pb-sim"><div class="box"><span class="caps">'+T('Thử: góc nhìn của chủ ghi chú (chỉ có trong prototype)','Try: the owner’s side (prototype only)','試す：オーナー側の操作（プロトタイプ専用）')+'</span><button class="btn danger-soft block mt2" id="kill">'+TCN.icon('lock','sm')+T('Tắt liên kết công khai ngay','Turn off the public link now','公開リンクを今すぐオフ')+'</button></div></div>';
+  return h;
+}
+function gone(nf){
+  return '<div class="pb-gone"><div class="art">'+TCN.icon(nf?'search':'lock','lg')+'</div><h2 class="t-title">'+(nf?T('Không tìm thấy trang này','We couldn’t find this page','ページが見つかりません'):T('Liên kết công khai đã được tắt','This public link was turned off','公開リンクはオフになりました'))+'</h2><p class="soft mt2">'+(nf?T('Liên kết có thể bị gõ sai hoặc không tồn tại.','The link may be mistyped or may not exist.','リンクが間違っているか、存在しない可能性があります。'):T('Chủ ghi chú đã ngừng chia sẻ. Trang này không còn xem được.','The owner stopped sharing. This page can no longer be viewed.','オーナーが共有を停止しました。このページは閲覧できなくなりました。'))+'</p><button class="btn tonal mt4" data-go="SCR-LINK-WEB">'+T('Tìm hiểu về app','Learn about the app','アプリについて')+'</button></div>';
+}
+function skel(){return '<div class="pb-art pb-skel"><div class="skel" style="width:40%;height:24px"></div><div class="skel" style="width:90%;height:40px"></div><div class="skel" style="width:30%"></div><div class="skel" style="height:80px"></div><div class="skel" style="width:70%"></div><div class="skel" style="height:80px"></div></div>'}
+function render(){
+  var s=P.state,pg=$('#page');
+  $('#ro').style.display=(s==='disabled'||s==='notfound')?'none':'';
+  if(s==='loading'){pg.innerHTML=skel();return}
+  if(s==='notfound'){pg.innerHTML=gone(true);TCN.icons(pg);return}
+  if(off||s==='disabled'){pg.innerHTML=gone(false);TCN.icons(pg);return}
+  TCN.render('#page',art());
+  document.documentElement.style.setProperty('--pb',fs);
+}
+function scroll(){var m=sc.scrollHeight-sc.clientHeight,p=m>0?sc.scrollTop/m:0;bar.style.width=(p*100)+'%';stick.classList.toggle('on',p>.25&&!off&&P.state!=='loading')}
+sc.addEventListener('scroll',scroll);
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('#fPlus')){fs=Math.min(1.5,fs+.15);document.documentElement.style.setProperty('--pb',fs);return}
+  if(t.closest('#fMinus')){fs=Math.max(.85,fs-.15);document.documentElement.style.setProperty('--pb',fs);return}
+  if(t.closest('#cpy')){TCN.toast({vi:'Đã sao chép liên kết',en:'Link copied',ja:'リンクをコピーしました'});return}
+  if(t.closest('#kill')){var pg=$('#page');pg.style.transition='opacity .25s';pg.style.opacity='0';setTimeout(function(){off=true;pg.innerHTML=gone(false);TCN.icons(pg);pg.style.opacity='1';$('#ro').style.display='none';stick.classList.remove('on');sc.scrollTop=0;TCN.toast({vi:'Liên kết ngừng dùng ngay lập tức',en:'The link stopped working immediately',ja:'リンクはすぐに無効になりました'})},P.motion==='1'?0:260)}
+});
+window.addEventListener('tcn:params',function(){if(P.state!=='disabled'&&P.state!=='notfound')off=false;render();scroll()});
+render();scroll();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thư mục</title>
+<meta name="scr-id" content="SCR-NOTE-FOLDERS">
+<meta name="scr-title" content="Thư mục">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0307">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.fo-wrap{max-width:640px;margin:0 auto;width:100%}
+.fo-list{background:var(--surface);border-radius:var(--r-lg);margin:0 var(--s4);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.fo-row{display:flex;align-items:center;min-height:68px;background:var(--surface);position:relative;touch-action:pan-y}
+.fo-row+.fo-row{box-shadow:inset 0 1px 0 var(--line)}
+.fo-row.lift{z-index:6;box-shadow:var(--shadow-3),inset 0 0 0 2px var(--primary);border-radius:var(--r-md);transition:none!important}
+.fo-row.gone{transition:transform .35s var(--ease),opacity .35s;transform:translateX(-40%) scale(.9);opacity:0}
+.fo-main{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s4);min-height:68px;text-align:left}
+.fo-ic{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-2);transition:transform var(--dur-2) var(--ease-spring)}
+.fo-row.lift .fo-ic{transform:scale(1.15) rotate(-6deg)}
+.fo-drag{width:44px;height:56px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);touch-action:none;cursor:grab;flex:none}
+.fo-drag:active{cursor:grabbing;color:var(--primary)}
+.fo-tip{display:flex;gap:var(--s2);align-items:center;margin:var(--s3) var(--s4) 0;color:var(--ink-3);font-size:var(--t-xs)}
+.fo-sw{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.fo-sw button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.fo-sw button i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform var(--dur-2) var(--ease-spring)}
+.fo-sw button.on i{transform:scale(1.18);box-shadow:0 0 0 3px var(--surface),0 0 0 5px currentColor}
+.fo-sw button svg{width:16px;height:16px;opacity:0}.fo-sw button.on svg{opacity:1}
+.fo-opts .opt{display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s3);min-height:56px;border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);margin-top:var(--s2);text-align:left;width:100%}
+.fo-opts .opt.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.fo-opts .opt .radio{margin-top:2px}
+.fo-sum{font-size:var(--t-xs);color:var(--ink-3);padding:var(--s3) var(--s4) 0}
+</style>
+</head>
+<body data-shell="notes">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Thư mục" data-en="Folders" data-ja="フォルダー">Thư mục</h1>
+    <button class="icon-btn" id="fNew" data-role-min="editor" data-al-vi="Tạo thư mục" data-al-en="New folder" data-al-ja="フォルダーを作成" aria-label="Tạo thư mục"><i data-icon="plus"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — thay đổi thư mục sẽ đồng bộ khi có mạng" data-en="Offline — folder changes sync when you’re back online" data-ja="オフライン — フォルダーの変更は接続後に同期されます">Ngoại tuyến — thay đổi thư mục sẽ đồng bộ khi có mạng</span></div>
+  <div class="content" id="scroller"><div class="fo-wrap">
+    <div class="banner" data-role-max="commenter" style="margin:var(--s2) var(--s4) 0;border-radius:var(--r-md)"><i data-icon="eye" data-c="sm"></i><span data-vi="Bạn chỉ có quyền xem thư mục." data-en="You can view folders but not change them." data-ja="フォルダーは閲覧のみ可能です。">Bạn chỉ có quyền xem thư mục.</span></div>
+    <div class="section-h" data-vi="Mặc định" data-en="Default" data-ja="標準">Mặc định</div>
+    <div class="fo-list">
+      <button class="fo-row" style="width:100%;text-align:left" data-go="SCR-NOTE-LIST"><span class="fo-main"><span class="fo-ic" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="notes"></i></span><span class="grow"><span class="t-h bold" style="display:block" data-vi="Tất cả ghi chú" data-en="All notes" data-ja="すべてのノート">Tất cả ghi chú</span></span><span class="muted t-sm" id="cAll"></span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></span></button>
+      <button class="fo-row" style="width:100%;text-align:left" data-go="SCR-NOTE-LIST"><span class="fo-main"><span class="fo-ic"><i data-icon="note"></i></span><span class="grow"><span class="t-h bold" style="display:block" data-vi="Không thư mục" data-en="No folder" data-ja="フォルダーなし">Không thư mục</span></span><span class="muted t-sm">4</span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></span></button>
+    </div>
+    <div class="section-h" data-vi="Thư mục của không gian" data-en="Workspace folders" data-ja="ワークスペースのフォルダー">Thư mục của không gian</div>
+    <div id="lst"></div>
+    <div class="fo-tip" id="tip"><i data-icon="drag" data-c="sm"></i><span data-vi="Giữ và kéo biểu tượng ≡ để sắp xếp lại." data-en="Press and drag the ≡ handle to reorder." data-ja="≡ を押したままドラッグして並べ替えます。">Giữ và kéo biểu tượng ≡ để sắp xếp lại.</span></div>
+    <div class="fo-sum" data-vi="Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian." data-en="One folder level. Folders have no permissions of their own: access follows your role in the workspace." data-ja="フォルダーは1階層です。フォルダー独自の権限はなく、ワークスペースでのロールに従います。">Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian.</div>
+    <div style="height:32px"></div>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="sF">
+  <div class="grab"></div>
+  <div class="sheet-h" id="sFh"></div>
+  <div class="sheet-body">
+    <div class="field"><label for="fName" data-vi="Tên thư mục" data-en="Folder name" data-ja="フォルダー名">Tên thư mục</label><input class="input" id="fName" maxlength="40" data-ph-vi="Ví dụ: Khách hàng Nhật" data-ph-en="e.g. Japan clients" data-ph-ja="例：日本のお客様"><div class="hint error hide" id="fErr"></div></div>
+    <div class="label mt4" data-vi="Màu" data-en="Color" data-ja="色">Màu</div>
+    <div class="fo-sw" id="fSw"></div>
+  </div>
+  <div class="sheet-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="fSave" data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</button></div>
+</div>
+<div class="sheet" id="sM">
+  <div class="grab"></div>
+  <div class="sheet-h ellipsis" id="sMh"></div>
+  <div class="sheet-body" style="padding-bottom:var(--s3)">
+    <div class="list flat">
+      <button class="list-item" data-a="ren"><i data-icon="edit"></i><span class="txt t1" data-vi="Đổi tên và màu" data-en="Rename and recolor" data-ja="名前と色を変更">Đổi tên và màu</span></button>
+      <button class="list-item" data-a="up"><i data-icon="arrow_up"></i><span class="txt t1" data-vi="Đưa lên" data-en="Move up" data-ja="上へ移動">Đưa lên</span></button>
+      <button class="list-item" data-a="down"><span style="display:inline-flex;transform:rotate(180deg)"><i data-icon="arrow_up"></i></span><span class="txt t1" data-vi="Đưa xuống" data-en="Move down" data-ja="下へ移動">Đưa xuống</span></button>
+      <button class="list-item" data-a="del" style="color:var(--danger)"><i data-icon="trash"></i><span class="txt t1" data-vi="Xóa thư mục" data-en="Delete folder" data-ja="フォルダーを削除">Xóa thư mục</span></button>
+    </div>
+  </div>
+</div>
+<div class="dialog" id="dDel">
+  <h3 id="dDelH"></h3>
+  <div id="dDelB"></div>
+  <div class="d-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn danger" id="dDelGo" data-vi="Xóa thư mục" data-en="Delete folder" data-ja="フォルダーを削除">Xóa thư mục</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,D=TCN.data;
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)'];
+var F=P.state==='empty'?[]:D.folders.map(function(f){return {id:f.id,name:f.name,n:f.n,color:f.color}});
+var cur=null,mode='new',pick=COL[0],drag=null;
+function can(){return TCN.can('editor')}
+function row(f){
+  return '<div class="fo-row" data-id="'+f.id+'"><button class="fo-main" data-go="SCR-NOTE-LIST"><span class="fo-ic" style="color:'+f.color+'"><i data-icon="folder"></i></span><span class="grow"><span class="t-h bold ellipsis" style="display:block">'+esc(f.name)+'</span><span class="t-xs muted">'+S(f.n+' ghi chú',f.n+(f.n===1?' note':' notes'),f.n+'件のノート')+'</span></span></button>'+
+   (can()?'<button class="icon-btn" data-more="'+f.id+'" aria-label="'+S('Thao tác thư mục','Folder actions','フォルダー操作')+'"><i data-icon="more_v"></i></button><button class="fo-drag" data-drag="'+f.id+'" aria-label="'+S('Kéo để sắp xếp','Drag to reorder','ドラッグで並べ替え')+'"><i data-icon="drag"></i></button>':'<i data-icon="chevron_r" style="color:var(--ink-3);margin-right:var(--s4)"></i>')+'</div>';
+}
+function render(){
+  document.getElementById('cAll').textContent=String(F.reduce(function(a,f){return a+f.n},4));
+  document.getElementById('tip').style.display=(can()&&F.length>1)?'':'none';
+  if(!F.length){
+    TCN.render('#lst','<div class="empty" style="padding-top:var(--s6)"><div class="art"><i data-icon="folder" data-c="lg"></i></div><h3>'+S('Chưa có thư mục nào','No folders yet','フォルダーはまだありません')+'</h3><p>'+S('Gom ghi chú theo chủ đề hoặc khách hàng để cả team dễ tìm.','Group notes by topic or client so your team finds them faster.','トピックや顧客ごとにノートをまとめると、チームが探しやすくなります。')+'</p>'+(can()?'<button class="btn primary" data-newf="1"><i data-icon="plus" data-c="sm"></i><span>'+S('Tạo thư mục đầu tiên','Create the first folder','最初のフォルダーを作成')+'</span></button>':'<p class="t-sm muted">'+S('Bạn chỉ có quyền xem nên chưa thể tạo thư mục.','You have view access so you can’t create folders.','閲覧のみの権限のため、フォルダーは作成できません。')+'</p>')+'</div>');
+    return;
+  }
+  TCN.render('#lst','<div class="fo-list" id="fl">'+F.map(row).join('')+'</div>');
+}
+function find(id){return F.filter(function(f){return f.id===id})[0]}
+function swatches(){
+  TCN.render('#fSw',COL.map(function(c,i){return '<button class="'+(c===pick?'on':'')+'" data-c="'+i+'" style="color:'+c+'" aria-label="'+S('Màu','Color','色')+' '+(i+1)+'"><i style="background:'+c+'">'+TCN.icon('check')+'</i></button>'}).join(''));
+}
+function openForm(m,f){
+  mode=m;cur=f||null;pick=f?f.color:COL[(F.length)%8];
+  document.getElementById('sFh').textContent=m==='new'?S('Thư mục mới','New folder','新しいフォルダー'):S('Sửa thư mục','Edit folder','フォルダーを編集');
+  var inp=document.getElementById('fName');inp.value=f?f.name:'';document.getElementById('fErr').classList.add('hide');inp.classList.remove('error');
+  swatches();TCN.open('sF');setTimeout(function(){inp.focus()},350);
+}
+function toast(m,undo){TCN.toast(m,undo?{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:undo}:undefined)}
+/* ---- kéo thả bằng pointer events ---- */
+function startDrag(e,btn){
+  var rowEl=btn.closest('.fo-row'),rows=Array.prototype.slice.call(document.querySelectorAll('#fl .fo-row')),idx=rows.indexOf(rowEl);
+  if(idx<0)return;e.preventDefault();
+  var h=rowEl.getBoundingClientRect().height;
+  drag={el:rowEl,rows:rows,idx:idx,to:idx,h:h,y0:e.clientY,before:F.slice(),id:e.pointerId,btn:btn};
+  rowEl.classList.add('lift');rows.forEach(function(r){if(r!==rowEl)r.style.transition='transform .2s var(--ease)'});
+  try{btn.setPointerCapture(e.pointerId)}catch(_){}
+  if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
+}
+function moveDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var n=drag.rows.length,dy=Math.max(-drag.idx*drag.h,Math.min((n-1-drag.idx)*drag.h,e.clientY-drag.y0));
+  drag.el.style.transform='translateY('+dy+'px)';
+  var to=Math.max(0,Math.min(n-1,Math.round(drag.idx+dy/drag.h)));drag.to=to;
+  drag.rows.forEach(function(r,i){if(r===drag.el)return;var s=0;if(drag.idx<to&&i>drag.idx&&i<=to)s=-drag.h;else if(drag.idx>to&&i<drag.idx&&i>=to)s=drag.h;r.style.transform=s?'translateY('+s+'px)':''});
+}
+function endDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var d=drag;drag=null;
+  d.el.classList.remove('lift');d.el.style.transition='transform .2s var(--ease)';d.el.style.transform='translateY('+((d.to-d.idx)*d.h)+'px)';
+  setTimeout(function(){
+    if(d.to!==d.idx){var m=F.splice(d.idx,1)[0];F.splice(d.to,0,m);toast({vi:'Đã đổi thứ tự thư mục',en:'Folder order updated',ja:'フォルダーの順序を変更しました'},function(){F=d.before;render()})}
+    render();
+  },P.motion==='1'?0:210);
+}
+document.addEventListener('pointerdown',function(e){var b=e.target.closest('[data-drag]');if(b)startDrag(e,b)});
+document.addEventListener('pointermove',moveDrag);
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+function moveBy(f,d){var i=F.indexOf(f),j=i+d;if(j<0||j>=F.length){toast({vi:'Đã ở vị trí '+(d<0?'đầu':'cuối'),en:'Already '+(d<0?'first':'last'),ja:'すでに'+(d<0?'先頭':'末尾')+'です'});return}var before=F.slice();F.splice(i,1);F.splice(j,0,f);render();toast({vi:'Đã đổi thứ tự thư mục',en:'Folder order updated',ja:'フォルダーの順序を変更しました'},function(){F=before;render()})}
+function openDel(f){
+  document.getElementById('dDelH').textContent=S('Xóa thư mục “'+f.name+'”?','Delete folder “'+f.name+'”?','フォルダー「'+f.name+'」を削除しますか？');
+  TCN.render('#dDelB','<p>'+S('Thư mục có '+f.n+' ghi chú. Bạn muốn xử lý ghi chú bên trong thế nào?','This folder has '+f.n+' notes. What should happen to them?','このフォルダーには'+f.n+'件のノートがあります。中のノートをどうしますか？')+'</p><div class="fo-opts"><button class="opt on" data-group="delmode" data-v="out" role="radio" aria-checked="true"><span class="radio on"></span><span><b>'+S('Chuyển ra ngoài','Move out','フォルダー外へ移動')+'</b><br><span class="t-sm muted">'+S('Ghi chú vẫn còn, ở mục “Không thư mục”.','Notes stay, under “No folder”.','ノートは残り、「フォルダーなし」に入ります。')+'</span></span></button><button class="opt" data-group="delmode" data-v="trash" role="radio" aria-checked="false"><span class="radio"></span><span><b>'+S('Chuyển vào thùng rác','Move to trash','ゴミ箱へ移動')+'</b><br><span class="t-sm muted">'+S('Khôi phục được trong thời hạn giữ.','Restorable during the retention period.','保持期間内なら復元できます。')+'</span></span></button></div>');
+  cur=f;TCN.open('dDel');
+}
+document.addEventListener('click',function(e){
+  var t=e.target,x;
+  if(t.closest('#fNew')||t.closest('[data-newf]')){openForm('new');return}
+  if(x=t.closest('[data-more]')){cur=find(x.getAttribute('data-more'));document.getElementById('sMh').textContent=cur.name;TCN.open('sM');return}
+  if(x=t.closest('#sM [data-a]')){var a=x.getAttribute('data-a'),f=cur;
+    if(a==='ren'){TCN.close();setTimeout(function(){openForm('ren',f)},260)}
+    if(a==='up'){TCN.close();moveBy(f,-1)}if(a==='down'){TCN.close();moveBy(f,1)}
+    if(a==='del'){TCN.close();setTimeout(function(){openDel(f)},260)}return}
+  if(x=t.closest('#fSw [data-c]')){pick=COL[+x.getAttribute('data-c')];swatches();return}
+  if(t.closest('#fSave')){
+    var inp=document.getElementById('fName'),v=inp.value.trim(),err=document.getElementById('fErr');
+    var dup=F.some(function(f){return f!==cur&&f.name.toLowerCase()===v.toLowerCase()});
+    if(!v||dup){err.textContent=!v?S('Hãy đặt tên cho thư mục.','Please name the folder.','フォルダー名を入力してください。'):S('Đã có thư mục tên này.','A folder with this name exists.','同じ名前のフォルダーがあります。');err.classList.remove('hide');inp.classList.add('error');return}
+    if(mode==='new'){F.push({id:'f'+Date.now(),name:v,n:0,color:pick});toast({vi:'Đã tạo thư mục “'+v+'”',en:'Folder “'+v+'” created',ja:'フォルダー「'+v+'」を作成しました'});TCN.goal('folder-create')}
+    else{cur.name=v;cur.color=pick;toast({vi:'Đã cập nhật thư mục',en:'Folder updated',ja:'フォルダーを更新しました'})}
+    TCN.close();render();return}
+  if(t.closest('#dDelGo')){
+    var f2=cur,mode2=(document.querySelector('#dDelB .opt.on')||{getAttribute:function(){return 'out'}}).getAttribute('data-v'),i=F.indexOf(f2);
+    TCN.close();var el=document.querySelector('.fo-row[data-id="'+f2.id+'"]');if(el)el.classList.add('gone');
+    setTimeout(function(){F.splice(i,1);render();toast(mode2==='trash'?{vi:'Đã xóa “'+f2.name+'”, '+f2.n+' ghi chú vào thùng rác',en:'Deleted “'+f2.name+'”; '+f2.n+' notes moved to trash',ja:'「'+f2.name+'」を削除し、'+f2.n+'件をゴミ箱へ移動しました'}:{vi:'Đã xóa “'+f2.name+'”, '+f2.n+' ghi chú ra ngoài',en:'Deleted “'+f2.name+'”; '+f2.n+' notes moved out',ja:'「'+f2.name+'」を削除し、'+f2.n+'件をフォルダー外へ移動しました'},function(){F.splice(i,0,f2);render()})},P.motion==='1'?0:350);
+  }
+});
+document.getElementById('fName').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('fSave').click()});
+window.addEventListener('tcn:params',function(){if(!drag)render()});
+render();
+})();
+</script>
+</body>
+</html>

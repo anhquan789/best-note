@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/tokens.dart';
+import 'widgets/auth_widgets.dart';
+
+/// SCR-AUTH-LOGIN — trạng thái default. Đăng nhập thật (Firebase Auth) làm ở M1.
+class LoginPage extends StatelessWidget {
+  const LoginPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    void signIn() => context.go('/intro'); // TODO(M1): Firebase Auth (Google/Apple), rồi CONSENT.
+    Widget link(String s) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Text(s, style: ts(t.primary, 14, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
+        );
+    return Scaffold(
+      backgroundColor: t.bg,
+      body: AuthStage(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 32, 20, 16),
+          child: Column(
+            children: [
+              const AppLogo(),
+              const SizedBox(height: 20),
+              Text('Chào mừng bạn', textAlign: TextAlign.center, style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
+              Text('Đăng nhập để cả team cùng xem lịch và ghi chú.', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5, ls: -0.1)),
+              const SizedBox(height: 20),
+              ProviderButton(google: true, onTap: signIn),
+              const SizedBox(height: 12),
+              ProviderButton(google: false, onTap: signIn),
+              const SizedBox(height: 12),
+              Text('Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.',
+                  textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+              const SizedBox(height: 28),
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text('Khi tiếp tục, bạn đồng ý với ', style: ts(t.ink3, 14)),
+                  link('Điều khoản'),
+                  Text(' và ', style: ts(t.ink3, 14)),
+                  link('Chính sách quyền riêng tư'),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giao diện sáng/tối</title>
+<meta name="scr-id" content="SCR-SET-APPEARANCE">
+<meta name="scr-title" content="Giao diện sáng/tối">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1205">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-pvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:var(--s3)}
+.sx-pvc{display:flex;flex-direction:column;gap:var(--s2);align-items:stretch;padding:var(--s2);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);position:relative;transition:box-shadow var(--dur-2),transform var(--dur-1) var(--ease);text-align:center}
+.sx-pvc:active{transform:scale(.97)}
+.sx-pvc.on{box-shadow:inset 0 0 0 3px var(--primary)}
+.sx-pvc .lb{font-weight:700;font-size:var(--t-sm);min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+.sx-pvc .ck{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:none;align-items:center;justify-content:center;z-index:3}
+.sx-pvc.on .ck{display:flex;animation:sxpop var(--dur-3) var(--ease-spring) both}
+/* Bản sao có chủ đích của bảng màu tokens.css để xem trước CẢ HAI giao diện cùng lúc (không đổi theo giao diện hiện tại) */
+.sx-pl{--p-bg:#FAF8F4;--p-sf:#FFFFFF;--p-ink:#1B2024;--p-ink3:#7A858D;--p-pri:#0F766E;--p-soft:#D9F0EC;--p-line:#E3DED5}
+.sx-pd{--p-bg:#121518;--p-sf:#1B1F23;--p-ink:#ECEFF1;--p-ink3:#8C979F;--p-pri:#3FC1B3;--p-soft:#173A36;--p-line:#2E353B}
+.sx-ph{position:relative;aspect-ratio:9/13;border-radius:12px;background:var(--p-bg);overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px var(--p-line);width:100%}
+.sx-ph .b{height:8px;width:55%;border-radius:4px;background:var(--p-ink)}
+.sx-ph .ch{display:flex;gap:4px}.sx-ph .ch i{height:8px;width:26%;border-radius:4px;background:var(--p-soft)}.sx-ph .ch i:first-child{background:var(--p-pri)}
+.sx-ph .c{background:var(--p-sf);border-radius:7px;padding:6px;display:flex;flex-direction:column;gap:4px;box-shadow:inset 0 0 0 1px var(--p-line)}
+.sx-ph .c i{height:5px;border-radius:3px;background:var(--p-ink);opacity:.85;width:80%}.sx-ph .c i+i{background:var(--p-ink3);width:55%;opacity:1}
+.sx-ph .f{position:absolute;right:8px;bottom:8px;width:18px;height:18px;border-radius:50%;background:var(--p-pri)}
+.sx-ph.half{position:absolute;inset:0;aspect-ratio:auto;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.sx-sysph{position:relative;aspect-ratio:9/13;border-radius:12px;overflow:hidden}
+.sx-os{display:flex;align-items:center;gap:var(--s3)}
+.sx-sun{width:40px;height:40px;position:relative;flex:none;color:var(--warn)}
+.sx-sun svg{position:absolute;inset:6px;transition:transform .5s var(--ease),opacity .3s}
+.sx-sun .mo{opacity:0;transform:rotate(-60deg) scale(.5)}
+body.sx-osdark .sx-sun .su{opacity:0;transform:rotate(60deg) scale(.5)}
+body.sx-osdark .sx-sun .mo{opacity:1;transform:none}
+body.sx-osdark .sx-sun{color:var(--info)}
+.sx-reveal{position:fixed;border-radius:50%;z-index:99980;pointer-events:none;transform:scale(0);transition:transform .46s cubic-bezier(.5,0,.2,1),opacity .32s}
+.sx-reveal.go{transform:scale(1)}.sx-reveal.out{opacity:0}
+.sx-stat{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-stat .badge{padding:6px 10px;font-size:var(--t-sm)}
+.sx-osrow.dim{opacity:.55}
+.sx-sun .su,.sx-sun .mo{transition:transform .5s var(--ease),opacity .3s}.sx-sun .mo{opacity:0;transform:rotate(-60deg) scale(.5)}body.sx-osdark .sx-sun .su{opacity:0;transform:rotate(60deg) scale(.5)}body.sx-osdark .sx-sun .mo{opacity:1;transform:none}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Giao diện" data-en="Appearance" data-ja="外観">Giao diện</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — đổi giao diện vẫn áp dụng ngay" data-en="Offline — appearance changes still apply instantly" data-ja="オフライン — 外観の変更はすぐ反映されます">Ngoại tuyến — đổi giao diện vẫn áp dụng ngay</span></div>
+  <div class="content"><div class="sx-wrap">
+    <p class="sx-lead" data-vi="Chạm một thẻ để đổi ngay. Lựa chọn được giữ khi mở lại app." data-en="Tap a card to switch right away. Your choice is kept next time you open the app." data-ja="カードをタップするとすぐに切り替わります。選択は次回起動時も保持されます。">Chạm một thẻ để đổi ngay. Lựa chọn được giữ khi mở lại app.</p>
+    <div class="sx-sec"><div class="sx-pvs" role="radiogroup" aria-label="Appearance">
+      <button class="sx-pvc" data-m="light" role="radio" aria-checked="false"><span class="ck"><i data-icon="check" data-c="sm"></i></span><div class="sx-pl"><div class="sx-ph "><div class="b"></div><div class="ch"><i></i><i></i><i></i></div><div class="c"><i></i><i></i></div><div class="c"><i></i><i></i></div><span class="f"></span></div></div><span class="lb"><i data-icon="sun" data-c="sm"></i><span data-vi="Sáng" data-en="Light" data-ja="ライト">Sáng</span></span></button>
+      <button class="sx-pvc" data-m="dark" role="radio" aria-checked="false"><span class="ck"><i data-icon="check" data-c="sm"></i></span><div class="sx-pd"><div class="sx-ph "><div class="b"></div><div class="ch"><i></i><i></i><i></i></div><div class="c"><i></i><i></i></div><div class="c"><i></i><i></i></div><span class="f"></span></div></div><span class="lb"><i data-icon="moon" data-c="sm"></i><span data-vi="Tối" data-en="Dark" data-ja="ダーク">Tối</span></span></button>
+      <button class="sx-pvc" data-m="system" role="radio" aria-checked="false"><span class="ck"><i data-icon="check" data-c="sm"></i></span><div class="sx-sysph"><div class="sx-pl" style="position:absolute;inset:0"><div class="sx-ph "><div class="b"></div><div class="ch"><i></i><i></i><i></i></div><div class="c"><i></i><i></i></div><div class="c"><i></i><i></i></div><span class="f"></span></div></div><div class="sx-pd" style="position:absolute;inset:0"><div class="sx-ph half"><div class="b"></div><div class="ch"><i></i><i></i><i></i></div><div class="c"><i></i><i></i></div><div class="c"><i></i><i></i></div><span class="f"></span></div></div></div><span class="lb"><i data-icon="phone" data-c="sm"></i><span data-vi="Theo hệ thống" data-en="System" data-ja="システム">Theo hệ thống</span></span></button>
+    </div></div>
+    <div class="sx-gap"></div>
+    <div class="sx-sec"><div class="sx-card sx-os">
+      <div class="sx-sun" aria-hidden="true"><span class="su" style="position:absolute;inset:6px;display:block;transition:transform .5s var(--ease),opacity .3s"><i data-icon="sun" data-c="lg"></i></span><span class="mo" style="position:absolute;inset:6px;display:block;transition:transform .5s var(--ease),opacity .3s"><i data-icon="moon" data-c="lg"></i></span></div>
+      <div class="grow"><div class="bold" id="stTitle"></div><div class="t-sm soft" id="stSub"></div></div>
+    </div></div>
+    <div class="sx-h" data-vi="Thử “Theo hệ thống” (chỉ trong prototype)" data-en="Try “System” (prototype only)" data-ja="「システム」を試す（プロトタイプ専用）">Thử “Theo hệ thống” (chỉ trong prototype)</div>
+    <div class="sx-sec"><div class="list" id="osList">
+      <div class="list-item sx-swrow" ><span class="lead"><i data-icon="moon"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Hệ điều hành đang ở chế độ tối" data-en="Device is in dark mode" data-ja="端末がダークモード">Hệ điều hành đang ở chế độ tối</span><span class="t2" data-vi="Giả lập đổi sáng/tối của máy; app sẽ đổi theo nếu bạn chọn Theo hệ thống." data-en="Simulates the device switching; the app follows when System is selected." data-ja="端末の切り替えを再現。「システム」選択中はアプリも追従します。">Giả lập đổi sáng/tối của máy; app sẽ đổi theo nếu bạn chọn Theo hệ thống.</span></span><span class="switch-hit"><span class="switch" id="swOs" role="switch" aria-checked="false" tabindex="0" aria-label="Hệ điều hành đang ở chế độ tối" data-al-vi="Hệ điều hành đang ở chế độ tối" data-al-en="Device is in dark mode" data-al-ja="端末がダークモード"></span></span></div>
+    </div></div>
+    <div class="sx-h" data-vi="Thông tin không chỉ dựa vào màu" data-en="Meaning never relies on color alone" data-ja="色だけに頼らない表示">Thông tin không chỉ dựa vào màu</div>
+    <div class="sx-sec"><div class="sx-card">
+      <div class="sx-stat">
+        <span class="badge success"><i data-icon="check" data-c="sm"></i><span data-vi="Đã đồng bộ" data-en="Synced" data-ja="同期済み">Đã đồng bộ</span></span>
+        <span class="badge warn"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến" data-en="Offline" data-ja="オフライン">Ngoại tuyến</span></span>
+        <span class="badge danger"><i data-icon="alert" data-c="sm"></i><span data-vi="Lỗi đồng bộ" data-en="Sync error" data-ja="同期エラー">Lỗi đồng bộ</span></span>
+        <span class="badge info"><i data-icon="refresh" data-c="sm"></i><span data-vi="Đang đồng bộ" data-en="Syncing" data-ja="同期中">Đang đồng bộ</span></span>
+      </div>
+      <p class="t-sm soft mt4" data-vi="Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022)." data-en="Both light and dark meet text contrast ≥ 4.5:1 (NFR-020); every status carries an icon and a label (NFR-022)." data-ja="ライト・ダークとも文字のコントラスト比は4.5:1以上（NFR-020）。状態にはアイコンと文字が必ず付きます（NFR-022）。">Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).</p>
+    </div></div>
+    <div class="sx-gap"></div>
+  </div></div>
+</div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+var COL={light:'#FAF8F4',dark:'#121518'};
+var mode=lsGet('thememode')||(TCN.params.theme==='auto'?'system':TCN.params.theme);
+var osDark=lsGet('ossim')==='dark';
+function eff(m){return m==='system'?(osDark?'dark':'light'):m}
+function nameOf(m){return m==='dark'?t('Tối','Dark','ダーク'):m==='light'?t('Sáng','Light','ライト'):t('Theo hệ thống','System','システム')}
+function render(){
+  $$('.sx-pvc').forEach(function(c){var on=c.getAttribute('data-m')===mode;c.classList.toggle('on',on);c.setAttribute('aria-checked',on)});
+  document.body.classList.toggle('sx-osdark',mode==='system'?osDark:TCN.params.theme==='dark');
+  var sw=$('#swOs');sw.classList.toggle('on',osDark);sw.setAttribute('aria-checked',osDark);
+  $('#osList').classList.toggle('dim',mode!=='system');
+  $('#stTitle').textContent=t('Đang dùng: ','Now using: ','現在：')+(mode==='system'?nameOf(eff(mode))+t(' (theo hệ thống)',' (from system)','（システム設定）'):nameOf(mode));
+  $('#stSub').textContent=mode==='system'?t('Hệ điều hành đổi sáng/tối thì app đổi theo, không cần mở lại.','When the device switches, the app follows — no restart.','端末の切り替えにアプリが自動で追従します。再起動は不要です。'):t('Giữ nguyên dù hệ điều hành đổi sáng/tối.','Stays as is, whatever the device does.','端末の設定が変わってもこのままです。');
+}
+function reveal(to,x,y){
+  if(TCN.params.motion==='1'||TCN.params.theme===to){TCN.request({theme:to});return}
+  var d=Math.hypot(innerWidth,innerHeight),o=document.createElement('div');o.className='sx-reveal';
+  o.style.cssText='background:'+COL[to]+';width:'+(2*d)+'px;height:'+(2*d)+'px;left:'+x+'px;top:'+y+'px;margin:'+(-d)+'px 0 0 '+(-d)+'px';
+  document.body.appendChild(o);requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('go')})});
+  setTimeout(function(){TCN.request({theme:to})},300);setTimeout(function(){o.classList.add('out')},360);setTimeout(function(){o.remove()},760);
+}
+function choose(m,x,y){mode=m;lsSet('thememode',m);var e=eff(m);if(e!==TCN.params.theme)reveal(e,x,y);else render();render();TCN.goal('theme-change')}
+$$('.sx-pvc').forEach(function(c){c.addEventListener('click',function(ev){var r=c.getBoundingClientRect();choose(c.getAttribute('data-m'),ev.clientX||r.left+r.width/2,ev.clientY||r.top+r.height/2)})});
+document.addEventListener('tcn:change',function(e){if(e.target.id==='swOs'){osDark=e.target.classList.contains('on');lsSet('ossim',osDark?'dark':'light');if(mode==='system'){var r=e.target.getBoundingClientRect();reveal(eff('system'),r.left+r.width/2,r.top+r.height/2)}render()}});
+window.addEventListener('tcn:params',render);
+render();
+
+})();
+</script>
+</body>
+</html>

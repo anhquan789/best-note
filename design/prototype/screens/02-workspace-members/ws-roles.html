@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vai trò và quyền</title>
+<meta name="scr-id" content="SCR-WS-ROLES">
+<meta name="scr-title" content="Vai trò và quyền (ma trận tương tác)">
+<meta name="scr-area" content="02-workspace-members">
+<meta name="scr-us" content="US-0213,US-0210">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* WS: lớp dùng chung của khu 02 */
+.ws-page{width:100%;max-width:600px;margin:0 auto}
+.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
+.ws-tile svg.ic{width:52%;height:52%}
+.ws-pop{animation:wsPop var(--dur-3) var(--ease-spring)}
+@keyframes wsPop{0%{transform:scale(.72)}100%{transform:none}}
+.ws-shake{animation:wsShake var(--dur-3) linear}
+@keyframes wsShake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.ws-hero{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+.ws-sec{margin:var(--s5) 0 var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.ws-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm)}
+.ws-note>svg{margin-top:1px}
+.ws-note.warn{background:var(--warn-soft);color:var(--warn)}.ws-note.danger{background:var(--danger-soft);color:var(--danger)}.ws-note.info{background:var(--info-soft);color:var(--info)}.ws-note.ok{background:var(--success-soft);color:var(--success)}
+.ws-foot{flex:none;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.ws-foot .in{max-width:600px;margin:0 auto;display:flex;gap:var(--s3);flex-wrap:wrap}
+.ws-foot .btn{flex:1 1 140px}
+.ws-conf{position:fixed;left:50%;top:34%;pointer-events:none;z-index:120}
+.ws-conf i{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:wsConf calc(var(--dur-3)*3) var(--ease) forwards}
+@keyframes wsConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rt))}}
+.ws-rchip{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:700;background:var(--surface-2);color:var(--ink-2);flex:none;transition:transform var(--dur-1)}
+.ws-rchip:active{transform:scale(.96)}
+.ws-rchip.owner{background:var(--accent-soft);color:var(--warn)}.ws-rchip.admin{background:var(--info-soft);color:var(--info)}.ws-rchip.editor{background:var(--primary-soft);color:var(--primary)}
+.ws-rchip.static{pointer-events:none}
+.ws-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:wsSpin .8s linear infinite;flex:none}
+@keyframes wsSpin{to{transform:rotate(360deg)}}
+.ws-optrow{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);min-height:var(--touch);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);width:100%;text-align:left;transition:box-shadow var(--dur-1),background var(--dur-1)}
+.ws-optrow.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.ws-optrow.lock{opacity:.55}
+.ws-optrow .radio{margin-top:2px}
+body[data-offline="1"] .ws-net{opacity:.5}
+.ws-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ws-avs{display:flex;align-items:center;gap:var(--s3)}
+@media (min-width:840px){.ws-page{max-width:640px}}
+</style>
+<style>
+.rl-roles{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:var(--s2) var(--s4) var(--s3);margin:0 calc(var(--s4)*-1)}
+.rl-roles::-webkit-scrollbar{display:none}
+.rl-role{flex:none;width:118px;min-height:92px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:var(--s2);text-align:center;font-size:var(--t-sm);font-weight:700;position:relative;transition:transform var(--dur-3) var(--ease-spring),box-shadow var(--dur-2),background var(--dur-2)}
+.rl-role .ic-w{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-2);transition:all var(--dur-2)}
+.rl-role small{font-size:var(--t-xs);font-weight:600;color:var(--ink-3)}
+.rl-role.on{transform:translateY(-4px);box-shadow:inset 0 0 0 2px var(--primary),var(--shadow-2);background:var(--primary-soft)}
+.rl-role.on .ic-w{background:var(--primary);color:var(--primary-ink)}
+.rl-role .me{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+.rl-sum{display:flex;align-items:center;gap:var(--s4)}
+.rl-ring{width:84px;height:84px;flex:none;position:relative}
+.rl-ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.rl-ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.rl-ring .bg{stroke:var(--surface-3)}.rl-ring .fg{stroke:var(--primary);transition:stroke-dashoffset var(--dur-3) var(--ease)}
+.rl-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--t-h);font-variant-numeric:tabular-nums}
+.rl-row{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:var(--s2) var(--s4);text-align:left;background:var(--surface);flex-wrap:wrap}
+.rl-row+.rl-row{box-shadow:inset 0 1px 0 var(--line)}
+.rl-row .lb{flex:1;min-width:0;font-weight:560}
+.rl-sw{position:relative;width:52px;height:32px;border-radius:16px;background:var(--surface-3);flex:none;transition:background var(--dur-3)}
+.rl-sw::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:var(--shadow-1);transition:transform var(--dur-3) var(--ease-spring)}
+.rl-row[data-v="1"] .rl-sw{background:var(--success)}.rl-row[data-v="1"] .rl-sw::after{transform:translateX(20px)}
+.rl-row[data-v="p"] .rl-sw{background:var(--accent)}.rl-row[data-v="p"] .rl-sw::after{transform:translateX(10px)}
+.rl-row[data-v="0"] .lb{color:var(--ink-3)}
+.rl-note{flex-basis:100%;max-height:0;overflow:hidden;opacity:0;font-size:var(--t-sm);color:var(--warn);transition:all var(--dur-3) var(--ease);display:flex;gap:6px;align-items:flex-start}
+.rl-row.open .rl-note{max-height:90px;opacity:1;padding-bottom:var(--s2)}
+.rl-grp{margin:var(--s5) 0 var(--s2)}
+.rl-as{position:sticky;top:0;z-index:5}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-WS-SETTINGS" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Vai trò và quyền" data-en="Roles and permissions" data-ja="ロールと権限">Vai trò và quyền</h1>
+  </header>
+  <div class="banner warn hide" id="rlAs"><i data-icon="eye" data-c="sm"></i><span id="rlAsT"></span><button class="act" id="rlBack" data-vi="Về vai trò của tôi" data-en="Back to my role" data-ja="自分のロールに戻る">Về vai trò của tôi</button></div>
+  <div class="content pad"><div class="ws-page">
+    <p class="t-sm soft" data-vi="Chạm một vai trò để xem họ làm được gì. Vai trò cao có đủ quyền của vai trò thấp." data-en="Tap a role to see what it can do. Higher roles include everything the lower ones can." data-ja="ロールをタップして権限を確認。上位のロールは下位の権限をすべて含みます。">Chạm một vai trò để xem họ làm được gì. Vai trò cao có đủ quyền của vai trò thấp.</p>
+    <div class="rl-roles" id="rlRoles" role="tablist"></div>
+
+    <div class="card elev">
+      <div class="rl-sum"><div class="rl-ring"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" id="rlFg" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><b id="rlNum"></b></div>
+        <div class="grow"><div class="t-h bold" id="rlName"></div><div class="t-sm soft mt2" id="rlDesc"></div><div class="row mt2" style="gap:6px"><span class="avatar-stack" id="rlAv"></span><span class="t-xs muted" id="rlWho"></span></div></div></div>
+    </div>
+
+    <div id="rlGroups"></div>
+    <div class="row mt4 t-xs muted wrap" style="gap:var(--s4)"><span class="row" style="gap:6px"><span class="rl-sw" style="width:28px;height:18px;background:var(--success)"></span><span data-vi="Có" data-en="Yes" data-ja="可">Có</span></span><span class="row" style="gap:6px"><span class="rl-sw" style="width:28px;height:18px;background:var(--accent)"></span><span data-vi="Có điều kiện (chạm dòng để xem)" data-en="With conditions (tap the row)" data-ja="条件付き（行をタップ）">Có điều kiện (chạm dòng để xem)</span></span><span class="row" style="gap:6px"><span class="rl-sw" style="width:28px;height:18px"></span><span data-vi="Không" data-en="No" data-ja="不可">Không</span></span></div>
+    <div style="height:var(--s4)"></div>
+  </div></div>
+  <div class="ws-foot"><div class="in"><button class="btn primary block" id="rlView"><i data-icon="eye" data-c="sm"></i><span id="rlViewT"></span></button></div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>/* WS: thư viện dùng chung của khu 02 */
+(function(){
+var P=TCN.params,D=TCN.data;
+function t(o){return TCN.t(o)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var R=['owner','admin','editor','commenter','viewer'];
+var RN={owner:{vi:'Chủ sở hữu',en:'Owner',ja:'オーナー'},admin:{vi:'Quản trị viên',en:'Admin',ja:'管理者'},editor:{vi:'Người chỉnh sửa',en:'Editor',ja:'編集者'},commenter:{vi:'Người bình luận',en:'Commenter',ja:'コメント可'},viewer:{vi:'Người xem',en:'Viewer',ja:'閲覧者'}};
+var RD={
+ owner:{vi:'Quản lý mọi thứ: thành viên, gói, xóa không gian làm việc, chuyển quyền.',en:'Manages everything: members, plan, deleting the workspace, transferring ownership.',ja:'メンバー、プラン、削除、オーナー譲渡まですべて管理できます。'},
+ admin:{vi:'Quản lý thành viên và cài đặt chung; không xóa được không gian làm việc.',en:'Manages members and general settings; can’t delete the workspace.',ja:'メンバーと共通設定を管理。ワークスペースの削除はできません。'},
+ editor:{vi:'Tạo, sửa, xóa ghi chú, sự kiện và công việc.',en:'Creates, edits and deletes notes, events and tasks.',ja:'ノート・予定・タスクの作成、編集、削除ができます。'},
+ commenter:{vi:'Đọc mọi thứ và bình luận; không sửa nội dung.',en:'Reads everything and comments; can’t edit content.',ja:'すべて閲覧しコメントできます。内容の編集はできません。'},
+ viewer:{vi:'Chỉ đọc.',en:'Read-only.',ja:'閲覧のみ。'}};
+var WSL=[
+ {id:'w1',name:'Studio Hoa Mai',short:'H',color:'var(--c1)',members:6,role:'owner',unread:3,cached:true,notes:24,events:58},
+ {id:'w2',name:'Kuma 開発チーム',short:'K',color:'var(--c3)',members:4,role:'editor',unread:12,cached:true,notes:41,events:19},
+ {id:'w3',name:'Gia đình',short:'G',color:'var(--c5)',members:3,role:'admin',unread:0,cached:false,notes:9,events:23}];
+var PENDING=[{id:'p1',email:'hung.vo@example.com',role:'editor',when:{vi:'Gửi 2 giờ trước',en:'Sent 2 hours ago',ja:'2時間前に送信'}},{id:'p2',email:'yamada@example.com',role:'viewer',when:{vi:'Gửi hôm qua',en:'Sent yesterday',ja:'昨日送信'}}];
+function store(k,v){try{if(v===undefined){var s=localStorage.getItem('tcnp-ws-'+k);if(!s)return null;var o=JSON.parse(s);if(Date.now()-o.ts>20*60000){localStorage.removeItem('tcnp-ws-'+k);return null}return o.v}localStorage.setItem('tcnp-ws-'+k,JSON.stringify({v:v,ts:Date.now()}))}catch(e){return null}}
+function roleMap(){var m=store('roles')||{},o={};D.users.forEach(function(u){o[u.id]=m[u.id]||u.role});return o}
+function meId(){var m=roleMap(),pref={owner:'u1',admin:'u2',editor:'u3',commenter:'u4',viewer:'u5'}[P.role]||'u1';if(m[pref]===P.role)return pref;var f=D.users.filter(function(u){return m[u.id]===P.role})[0];return f?f.id:pref}
+function setRole(id,r){var m=store('roles')||{};m[id]=r;store('roles',m)}
+function members(){var m=roleMap();return D.users.map(function(u){return Object.assign({},u,{role:m[u.id]})})}
+function cur(){var id=store('cur');return WSL.filter(function(w){return w.id===id})[0]||WSL[0]}
+function tile(w,sz){var inner=w.icon?TCN.icon(w.icon):esc(w.short);return '<span class="ws-tile" style="--sz:'+(sz||48)+'px;background:'+w.color+'">'+inner+'</span>'}
+function rname(r){return t(RN[r])}
+function rbadge(r){return '<span class="role-badge '+r+'">'+(r==='owner'?TCN.icon('crown','sm')+' ':'')+rname(r)+'</span>'}
+function offline(){return P.offline==='1'}
+function needNet(){TCN.toast({vi:'Cần có mạng để thực hiện thao tác này',en:'You need to be online for this',ja:'この操作にはネットワーク接続が必要です'})}
+function noPerm(){TCN.toast({vi:'Bạn không có quyền thực hiện thao tác này',en:'You don’t have permission to do this',ja:'この操作の権限がありません'})}
+function cd(ms){if(ms<=0)return t({vi:'Đã hết hạn',en:'Expired',ja:'期限切れ'});var s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);s%=60;function p(n){return (n<10?'0':'')+n}var b=p(h)+':'+p(m)+':'+p(s);return d>0?d+t({vi:' ngày ',en:'d ',ja:'日 '})+b:b}
+function confetti(){var host=document.createElement('div');host.className='ws-conf';var cs=['--c1','--c2','--c3','--c4','--c5','--c6','--c7'],h='';for(var i=0;i<26;i++){var a=Math.random()*Math.PI*2,d=90+Math.random()*130;h+='<i style="--c:var('+cs[i%cs.length]+');--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d-40+Math.random()*120)+'px;--rt:'+Math.round(Math.random()*540-270)+'deg;animation-delay:'+Math.round(Math.random()*120)+'ms"></i>'}host.innerHTML=h;document.body.appendChild(host);setTimeout(function(){host.remove()},1800)}
+function empty(icon,title,text,tone){var st=tone==='danger'?' style="background:var(--danger-soft);color:var(--danger)"':tone==='warn'?' style="background:var(--warn-soft);color:var(--warn)"':'';return '<div class="empty"><div class="art"'+st+'>'+TCN.icon(icon,'lg')+'</div><h3>'+t(title)+'</h3><p>'+t(text)+'</p></div>'}
+function note(icon,text,tone){return '<div class="ws-note '+(tone||'')+'">'+TCN.icon(icon,'sm')+'<span>'+t(text)+'</span></div>'}
+window.WS={R:R,RN:RN,RD:RD,WSL:WSL,PENDING:PENDING,store:store,roleMap:roleMap,meId:meId,setRole:setRole,members:members,cur:cur,tile:tile,rname:rname,rbadge:rbadge,offline:offline,needNet:needNet,noPerm:noPerm,cd:cd,confetti:confetti,empty:empty,note:note,esc:esc,t:t};
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},P=TCN.params,sel=P.role,built=false;
+var ICO={owner:'crown',admin:'shield',editor:'edit',commenter:'comment',viewer:'eye'};
+var G=[
+ {g:{vi:'Ghi chú',en:'Notes',ja:'ノート'},r:[
+  [{vi:'Xem ghi chú và lịch',en:'View notes and calendar',ja:'ノートとカレンダーを見る'},[1,1,1,1,1]],
+  [{vi:'Ghim ghi chú cho riêng mình',en:'Pin notes for yourself',ja:'自分用にノートをピン留め'},[1,1,1,1,1]],
+  [{vi:'Tạo và sửa ghi chú',en:'Create and edit notes',ja:'ノートの作成・編集'},[1,1,1,0,0]],
+  [{vi:'Xóa ghi chú (vào thùng rác)',en:'Delete notes (to trash)',ja:'ノートの削除（ゴミ箱へ）'},[1,1,1,0,0]],
+  [{vi:'Xóa vĩnh viễn khỏi thùng rác',en:'Permanently empty trash',ja:'ゴミ箱から完全に削除'},[1,1,0,0,0]]]},
+ {g:{vi:'Bình luận',en:'Comments',ja:'コメント'},r:[
+  [{vi:'Viết bình luận',en:'Write comments',ja:'コメントを書く'},[1,1,1,1,0]],
+  [{vi:'Đánh dấu bình luận đã xử lý',en:'Resolve comment threads',ja:'コメントを解決済みにする'},[1,1,1,'p',0],{commenter:{vi:'Chỉ luồng do chính bạn viết.',en:'Only threads you started.',ja:'自分が始めたスレッドのみ。'}}]]},
+ {g:{vi:'Lịch và việc',en:'Calendar and tasks',ja:'予定とタスク'},r:[
+  [{vi:'Tạo và sửa sự kiện',en:'Create and edit events',ja:'予定の作成・編集'},[1,1,1,0,0]],
+  [{vi:'Giao việc, đánh dấu hoàn thành',en:'Assign tasks, mark done',ja:'タスクの割り当て・完了'},[1,1,1,0,0]]]},
+ {g:{vi:'Thành viên',en:'Members',ja:'メンバー'},r:[
+  [{vi:'Xem danh sách thành viên',en:'See the member list',ja:'メンバー一覧を見る'},[1,1,1,1,1]],
+  [{vi:'Mời thành viên',en:'Invite members',ja:'メンバーを招待'},[1,'p',0,0,0],{admin:{vi:'Chỉ mời được từ Người chỉnh sửa trở xuống; Quản trị viên mới chỉ mời qua email.',en:'Can invite up to Editor only; new Admins are invited by email.',ja:'招待できるのは編集者以下のみ。管理者の招待はメールで行います。'}}],
+  [{vi:'Đổi vai trò, xóa thành viên',en:'Change roles, remove members',ja:'ロール変更・メンバー削除'},[1,'p',0,0,0],{admin:{vi:'Không đổi hay xóa Quản trị viên khác và Chủ sở hữu; không nâng ai lên Quản trị viên.',en:'Can’t change or remove other Admins or the Owner; can’t promote anyone to Admin.',ja:'他の管理者やオーナーは変更・削除できず、管理者への昇格もできません。'}}]]},
+ {g:{vi:'Không gian làm việc',en:'Workspace',ja:'ワークスペース'},r:[
+  [{vi:'Đổi tên và cài đặt chung',en:'Rename and general settings',ja:'名前と共通設定の変更'},[1,1,0,0,0]],
+  [{vi:'Xuất dữ liệu',en:'Export data',ja:'データのエクスポート'},[1,0,0,0,0]],
+  [{vi:'Chuyển quyền chủ sở hữu',en:'Transfer ownership',ja:'オーナー権限の譲渡'},[1,0,0,0,0]],
+  [{vi:'Xóa không gian làm việc',en:'Delete the workspace',ja:'ワークスペースの削除'},[1,0,0,0,0]],
+  [{vi:'Rời khỏi',en:'Leave',ja:'退出する'},['p',1,1,1,1],{owner:{vi:'Chủ sở hữu phải chuyển quyền hoặc xóa trước khi rời.',en:'The Owner must transfer ownership or delete first.',ja:'オーナーは譲渡か削除をしてから退出します。'}}]]}
+];
+var TOT=0;G.forEach(function(g){TOT+=g.r.length});
+function real(){var r=WS.store('real');return r||P.role}
+function build(){
+  var h='',i=0;
+  G.forEach(function(g){h+='<div class="ws-sec rl-grp">'+WS.t(g.g)+'</div><div class="list" style="margin:0">';g.r.forEach(function(r,k){h+='<button class="rl-row" data-v="0" data-i="'+i+'" aria-expanded="false"><span class="lb">'+WS.t(r[0])+'</span><span class="rl-sw" aria-hidden="true"></span><span class="rl-note">'+TCN.icon('info','sm')+'<span></span></span></button>';i++});h+='</div>'});
+  $('rlGroups').innerHTML=h;TCN.icons($('rlGroups'));built=true;
+}
+function flat(){var a=[];G.forEach(function(g){g.r.forEach(function(r){a.push(r)})});return a}
+function paint(anim){
+  var idx=WS.R.indexOf(sel),rows=document.querySelectorAll('.rl-row'),F=flat(),yes=0;
+  F.forEach(function(r,i){var v=r[1][idx];if(v)yes++;var el=rows[i];function set(){el.setAttribute('data-v',String(v===1?1:v==='p'?'p':0));var n=r[2]&&r[2][sel];el.querySelector('.rl-note span:last-child').textContent=n?WS.t(n):'';el.classList.toggle('has',!!n)}
+    if(anim)setTimeout(set,i*32);else set()});
+  var C=226.2;$('rlFg').style.strokeDashoffset=String(C*(1-yes/TOT));
+  $('rlNum').textContent=yes+'/'+TOT;
+  $('rlName').textContent=WS.rname(sel);$('rlDesc').textContent=WS.t(WS.RD[sel]);
+  var mem=WS.members().filter(function(u){return u.role===sel});
+  $('rlAv').innerHTML=mem.slice(0,4).map(function(u){return TCN.avatar(u,'sm')}).join('');
+  $('rlWho').textContent=mem.length?WS.t({vi:mem.length+' người đang giữ vai trò này',en:mem.length+' people hold this role',ja:'このロールの人数：'+mem.length+'人'}):WS.t({vi:'Chưa có ai',en:'Nobody yet',ja:'該当者なし'});
+}
+function roles(){
+  var cnt={};WS.members().forEach(function(u){cnt[u.role]=(cnt[u.role]||0)+1});
+  $('rlRoles').innerHTML=WS.R.map(function(r){return '<button class="rl-role'+(r===sel?' on':'')+'" role="tab" aria-selected="'+(r===sel)+'" data-r="'+r+'">'+(r===P.role?'<i class="me" title="me"></i>':'')+'<span class="ic-w">'+TCN.icon(ICO[r])+'</span>'+WS.rname(r)+'<small>'+WS.t({vi:(cnt[r]||0)+' người',en:(cnt[r]||0)+' ppl',ja:(cnt[r]||0)+'人'})+'</small></button>'}).join('');
+  var vb=$('rlViewT'),same=sel===P.role;
+  vb.textContent=same?WS.t({vi:'Đây là vai trò hiện tại của bạn',en:'This is your current role',ja:'現在のあなたのロールです'}):WS.t({vi:'Xem app như '+WS.rname(sel),en:'View the app as '+WS.rname(sel),ja:WS.rname(sel)+'としてアプリを見る'});
+  $('rlView').classList.toggle('disabled',same);
+  var rr=real(),as=$('rlAs');as.classList.toggle('hide',rr===P.role);
+  $('rlAsT').textContent=WS.t({vi:'Đang xem như '+WS.rname(P.role)+' (vai trò thật: '+WS.rname(rr)+')',en:'Viewing as '+WS.rname(P.role)+' (your real role: '+WS.rname(rr)+')',ja:WS.rname(P.role)+'として表示中（本来のロール：'+WS.rname(rr)+'）'});
+}
+document.addEventListener('click',function(e){
+  var r=e.target.closest('[data-r]');if(r){sel=r.getAttribute('data-r');roles();paint(true);TCN.goal('roles-explored');var t=document.querySelector('.rl-role.on');if(t&&t.scrollIntoView)try{t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}}
+  var row=e.target.closest('.rl-row');if(row&&row.classList.contains('has')){var o=row.classList.toggle('open');row.setAttribute('aria-expanded',o)}
+  else if(row){var v=row.getAttribute('data-v');TCN.toast(v==='1'?{vi:WS.rname(sel)+' làm được việc này',en:WS.rname(sel)+' can do this',ja:WS.rname(sel)+'はこの操作ができます'}:{vi:WS.rname(sel)+' không làm được việc này',en:WS.rname(sel)+' can’t do this',ja:WS.rname(sel)+'はこの操作ができません'})}
+});
+$('rlView').addEventListener('click',function(){
+  if(sel===P.role)return;
+  if(!WS.store('real'))WS.store('real',P.role);
+  var rr=real();TCN.request({role:sel});TCN.goal('roles-preview');
+  TCN.toast({vi:'Đang xem app như '+WS.rname(sel),en:'Now viewing as '+WS.rname(sel),ja:WS.rname(sel)+'として表示中'},{act:{vi:'Thử ở ghi chú',en:'Try in notes',ja:'ノートで試す'},fn:function(){TCN.go('SCR-NOTE-LIST','fade')},ms:5000});
+});
+$('rlBack').addEventListener('click',function(){var rr=real();TCN.request({role:rr});try{localStorage.removeItem('tcnp-ws-real')}catch(_){}sel=rr;roles();paint(true)});
+window.addEventListener('tcn:params',function(){build();roles();paint(false)});
+build();roles();
+setTimeout(function(){paint(true)},80);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dữ liệu của tôi</title>
+<meta name="scr-id" content="SCR-SET-PRIVACY">
+<meta name="scr-title" content="Quyền riêng tư và dữ liệu (đồng ý, chính sách, xem lại giới thiệu)">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-09,CS-01,US-1402,US-1403,US-1404,US-1405,US-0107,US-0111,US-1504">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,offline">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ac.css">
+<style>
+/* ===== SET-PRIVACY (tiền tố pv-) ===== */
+.pv-hero{margin:var(--s4) var(--s4) 0;border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(150deg,var(--primary-soft),var(--info-soft));display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+.pv-hero .ic-big{width:64px;height:64px;border-radius:22px;background:var(--surface);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--shadow-1)}
+.pv-hero .ic-big svg{width:34px;height:34px}
+.pv-hero h2{font-size:var(--t-title);font-weight:780;line-height:1.2}
+.pv-hero p{color:var(--ink-2);font-size:var(--t-sm);margin-top:4px;line-height:1.45}
+.pv-hero .txt{flex:1 1 200px;min-width:0}
+.pv-count{display:flex;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
+.pv-count .badge{font-size:var(--t-sm);padding:4px 10px}
+.pv-draft{display:flex;gap:var(--s2);align-items:flex-start;padding:var(--s2) var(--s4) 0;font-size:var(--t-xs);color:var(--warn);font-weight:600;line-height:1.4}
+.pv-tabs{padding:0 var(--s4)}
+.pane.hide{display:none}
+.pv-list{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin:var(--s3) var(--s4) 0}
+.pv-item{display:flex;align-items:flex-start;gap:var(--s3);width:100%;text-align:left;padding:var(--s3) var(--s4);min-height:56px;position:relative}
+.pv-item+.pv-item{box-shadow:inset 0 1px 0 var(--line)}
+.pv-item:active{background:var(--surface-2)}
+.pv-mark{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--success-soft);color:var(--success)}
+.pv-not .pv-mark{background:var(--surface-2);color:var(--ink-2)}
+.pv-body{flex:1;min-width:0;padding-top:2px}
+.pv-body .t1{font-weight:650;display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.pv-body .t2{font-size:var(--t-sm);color:var(--ink-3);margin-top:2px}
+.pv-why{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-3) var(--ease)}
+.pv-why>div{overflow:hidden}
+.pv-why-t{display:block;padding-top:var(--s2);font-size:var(--t-sm);color:var(--ink-2);line-height:1.5}
+.pv-item.open .pv-why{grid-template-rows:1fr}
+.pv-chev{margin-top:6px;color:var(--ink-3);transition:transform var(--dur-2) var(--ease);flex:none}
+.pv-item.open .pv-chev{transform:rotate(180deg)}
+.pv-pane{animation:ac-rise var(--dur-3) var(--ease) both}
+.pv-ret{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);min-height:56px}
+.pv-ret+.pv-ret{box-shadow:inset 0 1px 0 var(--line)}
+.pv-ret .txt{flex:1;min-width:0}
+.pv-ret .t2{font-size:var(--t-sm);color:var(--ink-3);display:block}
+.pv-ret .val{font-weight:700;white-space:nowrap}
+.pv-done{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:background var(--dur-3)}
+.pv-done.on{background:var(--success-soft);box-shadow:none}
+.pv-done .tk{width:36px;height:36px;border-radius:50%;background:var(--surface-3);color:var(--ink-3);display:flex;align-items:center;justify-content:center;flex:none;transition:background var(--dur-2),color var(--dur-2),transform var(--dur-3) var(--ease-spring)}
+.pv-done.on .tk{background:var(--success);color:var(--surface);transform:scale(1.1)}
+.pv-danger{margin:var(--s8) var(--s4) 0;border-radius:var(--r-lg);overflow:hidden;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--danger) 45%,var(--line))}
+.pv-danger .list-item .t1,.pv-danger .list-item .lead{color:var(--danger)}
+.pv-danger .list-item .lead{background:var(--danger-soft)}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SET-HOME" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Dữ liệu của tôi" data-en="My data" data-ja="自分のデータ">Dữ liệu của tôi</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — đọc được mọi thứ ở đây; xuất dữ liệu cần mạng" data-en="Offline — everything here is readable; exporting needs a connection" data-ja="オフライン — ここの内容は読めます。エクスポートにはネット接続が必要です">Ngoại tuyến — đọc được mọi thứ ở đây; xuất dữ liệu cần mạng</span></div>
+  <div class="content" id="scroller"><div class="ac-wrap">
+
+    <div class="pv-hero"><span class="ic-big"><i data-icon="shield"></i></span>
+      <div class="txt"><h2 data-vi="Dữ liệu của bạn thuộc về bạn" data-en="Your data is yours" data-ja="データはあなたのものです">Dữ liệu của bạn thuộc về bạn</h2><p data-vi="Dưới đây là chúng tôi lưu gì, giữ bao lâu và bạn làm gì với nó — nói thẳng, không thuật ngữ." data-en="Here’s what we keep, for how long, and what you can do with it — plainly, without jargon." data-ja="何を保存し、どれくらい保持し、あなたが何をできるか。専門用語なしでお伝えします。">Dưới đây là chúng tôi lưu gì, giữ bao lâu và bạn làm gì với nó — nói thẳng, không thuật ngữ.</p></div></div>
+
+    <div class="ac-h" data-vi="Đồng ý, chính sách, giới thiệu" data-en="Consent, policies, intro" data-ja="同意・規約・紹介">Đồng ý, chính sách, giới thiệu</div>
+    <div class="ac-sec"><div class="list">
+      <button class="list-item ac-row" data-go="SCR-PRIV-MANAGE"><span class="lead primary"><i data-icon="eye"></i></span><span class="txt"><span class="t1" data-vi="Chia sẻ dữ liệu sử dụng" data-en="Share usage data" data-ja="利用データの共有">Chia sẻ dữ liệu sử dụng</span><span class="t2" data-vi="Xem lại hoặc rút lại đồng ý bất cứ lúc nào" data-en="Review or withdraw consent any time" data-ja="同意の確認・撤回はいつでも">Xem lại hoặc rút lại đồng ý bất cứ lúc nào</span></span><span class="trail"><span class="badge" id="consentB"></span><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      <button class="list-item ac-row" data-go="SCR-PRIV-CRASH"><span class="lead primary"><i data-icon="alert"></i></span><span class="txt"><span class="t1" data-vi="Báo lỗi không lộ nội dung" data-en="Crash reports without your content" data-ja="内容を含まない不具合レポート">Báo lỗi không lộ nội dung</span><span class="t2" data-vi="Xem một báo lỗi gồm những gì" data-en="See what a crash report contains" data-ja="不具合レポートの中身を見る">Xem một báo lỗi gồm những gì</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      <button class="list-item ac-row" data-go="SCR-SET-EXPORT" data-role-only="owner" data-role-mode="lock"><span class="lead primary"><i data-icon="download"></i></span><span class="txt"><span class="t1" data-vi="Xuất dữ liệu không gian" data-en="Export workspace data" data-ja="ワークスペースのデータをエクスポート">Xuất dữ liệu không gian</span><span class="t2" data-vi="Chỉ Chủ sở hữu. Tải về bản sao ghi chú và lịch" data-en="Owner only. Download a copy of notes and calendar" data-ja="オーナーのみ。ノートとカレンダーのコピーをダウンロード">Chỉ Chủ sở hữu. Tải về bản sao ghi chú và lịch</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      <button class="list-item ac-row" data-go="SCR-AUTH-LEGAL"><span class="lead primary"><i data-icon="file"></i></span><span class="txt"><span class="t1" data-vi="Chính sách riêng tư và điều khoản" data-en="Privacy policy and terms" data-ja="プライバシーポリシーと利用規約">Chính sách riêng tư và điều khoản</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+      <button class="list-item ac-row" data-go="SCR-AUTH-INTRO" data-goal="intro-replay"><span class="lead primary"><i data-icon="play"></i></span><span class="txt"><span class="t1" data-vi="Xem lại giới thiệu" data-en="Replay the intro" data-ja="紹介をもう一度見る">Xem lại giới thiệu</span><span class="t2" data-vi="3 màn giới thiệu ngắn" data-en="The 3 short intro screens" data-ja="短い紹介画面（3枚）">3 màn giới thiệu ngắn</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+    </div></div>
+
+    <div class="pv-draft" style="margin-top:var(--s5)"><i data-icon="info" data-c="sm"></i><span data-vi="Từ đây xuống: phần “Dữ liệu của tôi” (CS-09) là đề xuất sau 1.0, không thuộc 1.0 mặc định (D-73)." data-en="From here down: the “My data” section (CS-09) is proposed after 1.0, not in the default 1.0 (D-73)." data-ja="ここから下：「自分のデータ」（CS-09）は1.0以降の提案で、1.0の既定には含まれません（D-73）。">Từ đây xuống: phần “Dữ liệu của tôi” (CS-09) là đề xuất sau 1.0, không thuộc 1.0 mặc định (D-73).</span></div>
+
+    <div class="ac-h" data-vi="Chúng tôi lưu gì — và không lưu gì" data-en="What we keep — and what we don’t" data-ja="保存するもの・しないもの">Chúng tôi lưu gì — và không lưu gì</div>
+    <div class="pv-tabs"><div class="segmented" id="pvTabs" role="tablist">
+      <button class="on" data-pane="pvSave" role="tab"><span data-vi="Chúng tôi lưu" data-en="We keep" data-ja="保存する">Chúng tôi lưu</span></button>
+      <button data-pane="pvNot" role="tab"><span data-vi="Không lưu" data-en="We don’t keep" data-ja="保存しない">Không lưu</span></button></div></div>
+    <div class="pane" data-in="pvTabs" id="pvSave"><div class="pv-list" id="listSave"></div></div>
+    <div class="pane hide" data-in="pvTabs" id="pvNot"><div class="pv-list pv-not" id="listNot"></div></div>
+    <div class="pv-draft"><i data-icon="alert" data-c="sm"></i><span data-vi="Bản nháp thiết kế, chờ pháp lý và Quan duyệt trước khi dùng thật (T701)." data-en="Design draft — pending legal and product-owner approval before real use (T701)." data-ja="設計上のドラフトです。実際の利用前に法務とプロダクトオーナーの承認が必要です（T701）。">Bản nháp thiết kế, chờ pháp lý và Quan duyệt trước khi dùng thật (T701).</span></div>
+
+    <div class="ac-h" data-vi="Giữ bao lâu" data-en="How long we keep it" data-ja="保持期間">Giữ bao lâu</div>
+    <div class="ac-sec"><div class="list" id="listRet"></div>
+      <div class="ac-note warn" style="margin-top:var(--s3)"><i data-icon="info" data-c="sm"></i><span data-vi="Các thời hạn ghi “Chờ pháp lý” là giả định thiết kế, chưa phải cam kết. Số ngày sẽ được điền khi có kết luận (NFR-018)." data-en="Periods marked “Pending legal” are design assumptions, not commitments. Day counts will be filled in once decided (NFR-018)." data-ja="「法務判断待ち」の期間は設計上の仮定であり、約束ではありません。決定後に日数を記載します（NFR-018）。">Các thời hạn ghi “Chờ pháp lý” là giả định thiết kế, chưa phải cam kết. Số ngày sẽ được điền khi có kết luận (NFR-018).</span></div></div>
+
+    <div class="ac-h" data-vi="Đã xem xong?" data-en="All read?" data-ja="確認は済みましたか？">Đã xem xong?</div>
+    <div class="ac-sec"><div class="pv-done" id="doneBox"><span class="tk" id="doneTk"></span><div class="grow"><div class="bold" id="doneT"></div><div class="t-sm muted" id="doneS"></div></div><button class="btn sm tonal" id="doneBtn"></button></div></div>
+
+    <div class="pv-danger"><button class="list-item ac-row" data-go="SCR-AUTH-DELETE-INFO"><span class="lead"><i data-icon="trash"></i></span><span class="txt"><span class="t1" data-vi="Xóa tài khoản và dữ liệu" data-en="Delete account and data" data-ja="アカウントとデータを削除">Xóa tài khoản và dữ liệu</span><span class="t2" data-vi="Xem hậu quả trước khi quyết định" data-en="See what happens before you decide" data-ja="決める前に影響を確認">Xem hậu quả trước khi quyết định</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button></div>
+  </div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_ac.js"></script>
+<script>
+(function(){
+var t=AC.t,$=AC.$,$$=AC.$$;
+function consent(){var v=null;try{v=localStorage.getItem('tcnp-n8-consent')}catch(e){}return v}
+var SAVE=[
+ {ic:'user',ti:t('Tên, email và ảnh đại diện','Name, email and photo','名前・メール・写真'),su:t('Lấy từ Google hoặc Apple khi bạn đăng nhập','Taken from Google or Apple when you sign in','ログイン時にGoogleまたはAppleから取得'),why:t('Để đồng đội nhận ra bạn trong danh sách thành viên và lịch sử phiên bản. Bạn sửa được ở Hồ sơ.','So teammates recognise you in member lists and version history. You can edit it in Profile.','メンバー一覧やバージョン履歴で同僚があなたを識別できるようにするため。プロフィールで編集できます。')},
+ {ic:'notes',ti:t('Ghi chú, sự kiện và bình luận của bạn','Your notes, events and comments','ノート・予定・コメント'),su:t('Nằm trên máy chủ để đồng bộ và chia sẻ','Kept on the server for sync and sharing','同期と共有のためサーバーに保存'),why:t('Đây là lý do app tồn tại: mở trên máy nào cũng thấy cùng nội dung, và đồng đội thấy phần được chia sẻ.','This is why the app exists: the same content on every device, and teammates see what’s shared with them.','どの端末でも同じ内容が見られ、共有した分を同僚が見られる。それがこのアプリの目的です。')},
+ {ic:'phone',ti:t('Các máy đã đăng nhập','Devices you’re signed in on','ログイン中の端末'),su:t('Loại máy, hệ điều hành, địa điểm gần đúng, lần dùng gần nhất','Model, OS, approximate location, last used','機種・OS・おおよその場所・最終利用'),why:t('Để bạn phát hiện máy lạ và đăng xuất từ xa (màn Thiết bị đã đăng nhập). Thời hạn lưu: chờ pháp lý.','So you can spot unknown devices and sign them out remotely (Signed-in devices). Retention: pending legal.','見覚えのない端末を見つけてリモートログアウトできるようにするため。保持期間は法務判断待ちです。')},
+ {ic:'settings',ti:t('Cài đặt theo tài khoản','Account-level settings','アカウント単位の設定'),su:t('Ví dụ ngôn ngữ, ngày đầu tuần','For example language and first day of the week','例：言語、週の始まり'),why:t('Để mọi máy của bạn giống nhau. Cài đặt “Máy này” thì ở lại trên máy, không lên máy chủ.','So all your devices match. “This device” settings stay on the device and never go to the server.','すべての端末で同じ設定にするため。「この端末」の設定は端末内に留まり、サーバーには送られません。')},
+ {ic:'sparkle',ti:t('Số liệu sử dụng ẩn danh','Anonymous usage data','匿名の利用データ'),su:t('Chỉ khi bạn đồng ý','Only if you agree','同意した場合のみ'),why:t('Chúng tôi đo mức dùng tính năng để biết cái nào nên cải thiện. Bạn bật hoặc tắt ở “Chia sẻ dữ liệu sử dụng”.','We measure feature use to see what to improve. Turn it on or off in “Share usage data”.','改善点を知るため機能の利用状況を測定します。「利用データの共有」でオン・オフできます。'),badge:true}
+];
+var NOT=[
+ {ic:'key',ti:t('Mật khẩu Google hoặc Apple','Your Google or Apple password','Google・Appleのパスワード'),su:t('Chúng tôi không nhận','We never receive it','当社は受け取りません'),why:t('Việc đăng nhập do Google hoặc Apple xử lý. App chỉ nhận lại xác nhận “đúng người” cùng tên và email.','Google or Apple handles sign-in. The app only gets back a “yes, it’s them” plus name and email.','ログインはGoogleまたはAppleが処理します。アプリが受け取るのは本人確認の結果と名前・メールだけです。')},
+ {ic:'lock',ti:t('Mã khóa ứng dụng','Your app-lock code','アプリロックのコード'),su:t('Chỉ nằm trên máy này','Stays on this device','この端末内にのみ保存'),why:t('Mã không bao giờ gửi lên máy chủ. Đó cũng là lý do quên mã thì phải đăng xuất rồi đăng nhập lại.','The code is never sent to the server. That’s also why a forgotten code means signing out and back in.','コードはサーバーに送信されません。コードを忘れるとログアウトして再ログインが必要になるのもそのためです。')},
+ {ic:'file',ti:t('Nội dung ghi chú trong báo lỗi','Note content in crash reports','不具合レポート内のノート内容'),su:t('Báo lỗi chỉ có thông tin kỹ thuật','Reports hold technical details only','レポートには技術情報のみ'),why:t('Khi app gặp lỗi, báo cáo gửi đi không chứa tiêu đề hay nội dung ghi chú. Xem mẫu ở “Báo lỗi không lộ nội dung”.','When the app crashes, the report has no note titles or text. See a sample in “Crash reports without your content”.','アプリが不具合を起こしても、レポートにノートのタイトルや本文は含まれません。「内容を含まない不具合レポート」でサンプルを確認できます。')},
+ {ic:'map_pin',ti:t('Vị trí chính xác của bạn','Your precise location','正確な位置情報'),su:t('Địa điểm máy chỉ là ước tính','Device place is only an estimate','端末の場所は推定のみ'),why:t('Chỉ dùng địa chỉ mạng để ước tính thành phố/quốc gia trong danh sách thiết bị. App không xin quyền vị trí.','Only the network address is used to estimate city/country in the device list. The app doesn’t ask for location permission.','端末一覧の都市・国の推定にネットワークアドレスのみを使用します。位置情報の権限は要求しません。')},
+ {ic:'users',ti:t('Danh bạ của bạn','Your contacts','連絡先'),su:t('Không truy cập','Not accessed','アクセスしません'),why:t('Bạn mời người khác bằng liên kết hoặc email do chính bạn nhập, không cần mở danh bạ.','You invite people with a link or an email you type yourself — no contacts access needed.','招待はリンクや自分で入力したメールで行うため、連絡先へのアクセスは不要です。')}
+];
+function item(x,i,open){
+  return '<button class="pv-item" aria-expanded="false" data-i="'+i+'"><span class="pv-mark">'+TCN.icon(open?'check':'x','sm')+'</span><span class="pv-body"><span class="t1">'+AC.esc(x.ti)+(x.badge?'<span class="badge '+(consent()==='no'?'':'success')+'">'+AC.esc(consent()==='no'?t('Đang tắt','Off','オフ'):t('Đang bật','On','オン'))+'</span>':'')+'</span><span class="t2" style="display:block">'+AC.esc(x.su)+'</span><span class="pv-why"><span style="overflow:hidden;display:block"><span class="pv-why-t">'+AC.esc(x.why)+'</span></span></span></span><span class="pv-chev">'+TCN.icon('chevron_d','sm')+'</span></button>';
+}
+function renderLists(){
+  TCN.render('#listSave',SAVE.map(function(x,i){return item(x,i,true)}).join(''));
+  TCN.render('#listNot',NOT.map(function(x,i){return item(x,i,false)}).join(''));
+  var c=consent(),b=$('#consentB');
+  b.textContent=c==='no'?t('Đang tắt','Off','オフ'):c==='yes'?t('Đang bật','On','オン'):t('Xem','View','確認');
+  b.className='badge '+(c==='yes'?'success':'');
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.pv-item');if(!b)return;
+  var o=!b.classList.contains('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');
+});
+document.addEventListener('click',function(e){var s=e.target.closest('#pvTabs button');if(!s)return;setTimeout(function(){$$('.pv-list').forEach(function(l){var p=l.parentNode;if(!p.classList.contains('hide')){p.classList.remove('pv-pane');void p.offsetWidth;p.classList.add('pv-pane')}})},0)});
+
+function renderRet(){
+  var td=TCNPrefs.get('ws.trashDays');
+  var rows=[
+   {ic:'trash',ti:t('Ghi chú trong Thùng rác','Notes in Trash','ゴミ箱のノート'),su:t('Do Quản trị viên của không gian đặt','Set by the workspace Admin','ワークスペースの管理者が設定'),val:TCN.t(AC.enumLabels['ws.trashDays'][td]),ok:true},
+   {ic:'user',ti:t('Sau khi bạn xóa tài khoản','After you delete your account','アカウント削除後'),su:t('Thời hạn hoàn tất xóa dữ liệu','Time to finish erasing your data','データ消去が完了するまでの期間'),val:t('Chờ pháp lý','Pending legal','法務判断待ち')},
+   {ic:'phone',ti:t('Nhật ký đăng nhập các máy','Device sign-in log','端末のログイン履歴'),su:t('Dùng cho cảnh báo máy lạ','Used for unknown-device alerts','不明な端末の警告に使用'),val:t('Chờ pháp lý','Pending legal','法務判断待ち')},
+   {ic:'sparkle',ti:t('Số liệu sử dụng ẩn danh','Anonymous usage data','匿名の利用データ'),su:t('Chỉ khi bạn đồng ý','Only if you agree','同意した場合のみ'),val:t('Chờ pháp lý','Pending legal','法務判断待ち')}
+  ];
+  TCN.render('#listRet',rows.map(function(r){return '<div class="pv-ret"><span class="lead" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-2);flex:none">'+TCN.icon(r.ic)+'</span><span class="txt"><b>'+AC.esc(r.ti)+'</b><span class="t2">'+AC.esc(r.su)+'</span></span><span class="val">'+(r.ok?AC.esc(r.val):'<span class="badge warn">'+AC.esc(r.val)+'</span>')+'</span></div>'}).join(''));
+}
+function renderDone(){
+  var on=!!AC.ls('privChecked',false);
+  $('#doneBox').classList.toggle('on',on);
+  $('#doneTk').innerHTML=TCN.icon(on?'check':'shield','sm');
+  $('#doneT').textContent=on?t('Đã rà quyền riêng tư','Privacy reviewed','プライバシーを確認済み'):t('Đã đọc và hiểu?','Read and understood?','読んで理解しましたか？');
+  $('#doneS').textContent=on?t('Hiện trong “Sức khỏe tài khoản”','Counted in “Account health”','「アカウントの健康度」に反映されます'):t('Một chạm để ghi nhận. Không bắt buộc.','One tap to record it. Optional.','1タップで記録。任意です。');
+  $('#doneBtn').textContent=on?t('Bỏ dấu','Undo','取り消す'):t('Đã xem','I’ve read it','確認した');
+  $('#doneBtn').className='btn sm '+(on?'outline':'tonal');
+}
+$('#doneBtn').addEventListener('click',function(){var on=!AC.ls('privChecked',false);AC.lsSet('privChecked',on);renderDone();if(on)TCN.toast({vi:'Đã ghi nhận: bạn đã rà quyền riêng tư',en:'Recorded: you’ve reviewed your privacy',ja:'記録しました：プライバシーを確認済み'})});
+function all(){renderLists();renderRet();renderDone()}
+all();
+window.addEventListener('tcn:params',all);
+window.addEventListener('pageshow',all);
+TCNPrefs.on(renderRet);
+})();
+</script>
+</body>
+</html>

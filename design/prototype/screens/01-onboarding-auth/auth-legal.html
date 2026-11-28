@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chính sách, điều khoản và hỗ trợ</title>
+<meta name="scr-id" content="SCR-AUTH-LEGAL">
+<meta name="scr-title" content="Chính sách, điều khoản và hỗ trợ">
+<meta name="scr-area" content="01-onboarding-auth">
+<meta name="scr-us" content="US-0111">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,offline">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* ===== khu AUTH: kiểu dùng chung (tiền tố au-) ===== */
+.au-stage{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.au-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.au-bg i:nth-child(1){width:62vmin;height:62vmin;left:-16vmin;top:-14vmin;background:var(--primary-soft);animation:au-drift 14s ease-in-out infinite alternate}
+.au-bg i:nth-child(2){width:50vmin;height:50vmin;right:-14vmin;bottom:6vmin;background:var(--accent-soft);animation:au-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes au-drift{to{transform:translate(6vmin,4vmin) scale(1.12)}}
+.au-col{width:100%;max-width:460px;margin:0 auto;padding:var(--s4) var(--s5)}
+.au-col.wide{max-width:960px}
+.au-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4)}
+.au-brand{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.au-h1{font-size:var(--t-display);font-weight:780;letter-spacing:-.025em;line-height:1.12}
+.au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
+@keyframes au-draw{to{stroke-dashoffset:0}}
+.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-rise{animation:au-rise .6s var(--ease) both}
+@keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
+@keyframes au-rot{to{transform:rotate(360deg)}}
+.au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
+.au-prov:active,.au-prov.press{transform:scale(.97)}
+.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
+.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
+:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov[disabled]{opacity:.55;pointer-events:none}
+.au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.au-note>svg{margin-top:1px;color:var(--ink-3)}
+.au-note.warn{background:var(--warn-soft);color:var(--warn)}.au-note.warn>svg{color:var(--warn)}
+.au-note.danger{background:var(--danger-soft);color:var(--danger)}.au-note.danger>svg{color:var(--danger)}
+.au-note.ok{background:var(--success-soft);color:var(--success)}.au-note.ok>svg{color:var(--success)}
+.au-note.info{background:var(--info-soft);color:var(--info)}.au-note.info>svg{color:var(--info)}
+.au-sim{margin-top:var(--s6);border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);color:var(--ink-3)}
+.au-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.au-sim summary::-webkit-details-marker{display:none}
+.au-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.au-bar .btn{flex:1 1 150px}
+.au-pop{animation:au-pop .5s var(--ease-spring) both}
+@keyframes au-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.au-shake{animation:au-shake .42s ease}
+@keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.run{background:transparent;color:var(--primary)}
+.au-tick.fail{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+:root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+
+.lg-prog{height:3px;background:var(--surface-3);flex:none}.lg-prog i{display:block;height:100%;width:0;background:var(--primary);transition:width .1s linear}
+.lg-seg{margin:var(--s2) var(--s4);flex:none}
+.lg-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.lg-toc{flex:none;border-bottom:1px solid var(--line)}.lg-toc-h{display:none}
+.lg-toc-l{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:0 var(--s4) var(--s2)}.lg-toc-l::-webkit-scrollbar{display:none}
+.lg-toc-i{flex:none;min-height:44px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-sm);font-weight:650;color:var(--ink-2);transition:background var(--dur-2),color var(--dur-2)}
+.lg-toc-i.on{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.lg-toc-i.gone,.lg-sec.gone{display:none}
+.lg-content{padding:var(--s4)}.lg-art{max-width:720px;margin:0 auto}
+.lg-sec{padding-top:var(--s5);scroll-margin-top:var(--s2)}
+.lg-h2{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;margin-bottom:var(--s2);display:block}
+.lg-p{color:var(--ink-2);line-height:1.65;margin-bottom:var(--s3);display:block}
+.lg-contact{padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);margin-top:var(--s3)}
+@media (min-width:840px){.lg-body{flex-direction:row}.lg-toc{width:260px;border-bottom:0;border-right:1px solid var(--line);padding:var(--s4);overflow-y:auto}.lg-toc-h{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:var(--s2)}.lg-toc-l{flex-direction:column;overflow:visible;padding:0}.lg-toc-i{text-align:left;border-radius:var(--r-md);background:transparent;padding:0 var(--s3);display:flex;align-items:center}.lg-content{flex:1;padding:var(--s6)}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+<header class="appbar"><button class="icon-btn" data-back="SCR-AUTH-LOGIN" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Pháp lý và hỗ trợ" data-en="Legal and support" data-ja="規約とサポート">Pháp lý và hỗ trợ</h1><button class="icon-btn" data-toast-vi="Mở bản web trong trình duyệt (giả lập)" data-toast-en="Opening the web version in your browser (simulated)" data-toast-ja="Web版をブラウザで開く（シミュレーション）" aria-label="Mở trong trình duyệt" data-al-vi="Mở trong trình duyệt" data-al-en="Open in browser" data-al-ja="ブラウザで開く"><i data-icon="globe"></i></button></header>
+<div class="lg-prog"><i id="lgProg"></i></div>
+<div class="segmented lg-seg" id="lgTabs"><button class="on" data-k="privacy"><span data-vi="Quyền riêng tư" data-en="Privacy" data-ja="プライバシー">Quyền riêng tư</span></button><button data-k="terms"><span data-vi="Điều khoản" data-en="Terms" data-ja="利用規約">Điều khoản</span></button><button data-k="support"><span data-vi="Hỗ trợ" data-en="Support" data-ja="サポート">Hỗ trợ</span></button></div>
+<div class="lg-body">
+ <nav class="lg-toc" id="lgToc" aria-label="Mục lục" data-al-vi="Mục lục" data-al-en="Contents" data-al-ja="目次"><div class="lg-toc-h"><span data-vi="Mục lục" data-en="Contents" data-ja="目次">Mục lục</span></div><div class="lg-toc-l"><button class="lg-toc-i" data-t="p1" data-tab="privacy"><span data-vi="Chúng tôi thu thập gì" data-en="What we collect" data-ja="収集する情報">Chúng tôi thu thập gì</span></button><button class="lg-toc-i" data-t="p2" data-tab="privacy"><span data-vi="Dùng dữ liệu để làm gì" data-en="How we use it" data-ja="利用目的">Dùng dữ liệu để làm gì</span></button><button class="lg-toc-i" data-t="p3" data-tab="privacy"><span data-vi="Chia sẻ với ai" data-en="Who sees it" data-ja="共有先">Chia sẻ với ai</span></button><button class="lg-toc-i" data-t="p4" data-tab="privacy"><span data-vi="Quyền của bạn và xóa dữ liệu" data-en="Your rights and deletion" data-ja="あなたの権利とデータ削除">Quyền của bạn và xóa dữ liệu</span></button><button class="lg-toc-i" data-t="t1" data-tab="terms"><span data-vi="Chấp nhận điều khoản" data-en="Accepting the terms" data-ja="規約への同意">Chấp nhận điều khoản</span></button><button class="lg-toc-i" data-t="t2" data-tab="terms"><span data-vi="Tài khoản và không gian" data-en="Accounts and workspaces" data-ja="アカウントとワークスペース">Tài khoản và không gian</span></button><button class="lg-toc-i" data-t="t3" data-tab="terms"><span data-vi="Nội dung của bạn" data-en="Your content" data-ja="あなたのコンテンツ">Nội dung của bạn</span></button><button class="lg-toc-i" data-t="t4" data-tab="terms"><span data-vi="Chấm dứt và thay đổi" data-en="Ending and changes" data-ja="終了と変更">Chấm dứt và thay đổi</span></button><button class="lg-toc-i" data-t="s1" data-tab="support"><span data-vi="Liên hệ hỗ trợ" data-en="Contact support" data-ja="サポートへの連絡">Liên hệ hỗ trợ</span></button><button class="lg-toc-i" data-t="s2" data-tab="support"><span data-vi="Báo cáo nội dung lạm dụng" data-en="Report abusive content" data-ja="不適切なコンテンツの報告">Báo cáo nội dung lạm dụng</span></button><button class="lg-toc-i" data-t="s3" data-tab="support"><span data-vi="Xóa tài khoản" data-en="Deleting your account" data-ja="アカウントの削除">Xóa tài khoản</span></button></div></nav>
+ <div class="content lg-content" id="lgContent"><article class="lg-art">
+  <div class="au-note info"><i data-icon="info" data-c="sm"></i><span><span data-vi="Bản nháp minh họa để thử bố cục. Nội dung pháp lý chính thức do bộ phận pháp lý soạn (T701/T702). Trang mở theo ngôn ngữ giao diện của bạn." data-en="Illustrative draft to test the layout. Official legal text is written by legal (T701/T702). The page opens in your interface language." data-ja="レイアウト確認用の仮の文面です。正式な法的文書は法務が作成します（T701/T702）。ページは表示言語で開きます。">Bản nháp minh họa để thử bố cục. Nội dung pháp lý chính thức do bộ phận pháp lý soạn (T701/T702). Trang mở theo ngôn ngữ giao diện của bạn.</span></span></div>
+  <div id="lgOff" class="empty hide"><div class="art" style="background:var(--warn-soft);color:var(--warn)"><i data-icon="cloud_off" data-c="lg"></i></div><h3><span data-vi="Không mở được trang vì ngoại tuyến" data-en="Can’t open the page while offline" data-ja="オフラインのためページを開けません">Không mở được trang vì ngoại tuyến</span></h3><p><span data-vi="Hãy kết nối Internet rồi thử lại." data-en="Connect to the internet and try again." data-ja="インターネットに接続してから再試行してください。">Hãy kết nối Internet rồi thử lại.</span></p><button class="btn tonal" id="lgRetry"><i data-icon="refresh" data-c="sm"></i><span data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></button></div>
+  <div id="lgDoc"><section class="lg-sec" id="p1" data-tab="privacy"><h2 class="lg-h2" data-vi="Chúng tôi thu thập gì" data-en="What we collect" data-ja="収集する情報">Chúng tôi thu thập gì</h2><p class="lg-p" data-vi="Tên, email và ảnh từ tài khoản Google/Apple khi bạn cho phép; nội dung ghi chú, lịch bạn tạo; thông tin thiết bị cần để đồng bộ." data-en="Name, email and photo from your Google/Apple account when you allow it; the notes and events you create; device details needed for sync." data-ja="許可した場合にGoogle/Appleアカウントの名前・メール・写真、作成したノートや予定、同期に必要な端末情報を収集します。">Tên, email và ảnh từ tài khoản Google/Apple khi bạn cho phép; nội dung ghi chú, lịch bạn tạo; thông tin thiết bị cần để đồng bộ.</p></section><section class="lg-sec" id="p2" data-tab="privacy"><h2 class="lg-h2" data-vi="Dùng dữ liệu để làm gì" data-en="How we use it" data-ja="利用目的">Dùng dữ liệu để làm gì</h2><p class="lg-p" data-vi="Chỉ để vận hành app: đăng nhập, đồng bộ, thông báo. Không bán dữ liệu và không dùng nội dung ghi chú để quảng cáo." data-en="Only to run the app: sign-in, sync, notifications. We don’t sell data or use note content for ads." data-ja="ログイン・同期・通知などアプリの運営のみに使います。データの販売や、ノート内容の広告利用は行いません。">Chỉ để vận hành app: đăng nhập, đồng bộ, thông báo. Không bán dữ liệu và không dùng nội dung ghi chú để quảng cáo.</p></section><section class="lg-sec" id="p3" data-tab="privacy"><h2 class="lg-h2" data-vi="Chia sẻ với ai" data-en="Who sees it" data-ja="共有先">Chia sẻ với ai</h2><p class="lg-p" data-vi="Thành viên cùng không gian làm việc thấy nội dung theo vai trò. Nhà cung cấp hạ tầng chỉ xử lý theo hợp đồng." data-en="Members of a workspace see content according to their role. Infrastructure providers only process it under contract." data-ja="ワークスペースのメンバーは役割に応じて内容を閲覧できます。インフラ提供者は契約に基づき処理するのみです。">Thành viên cùng không gian làm việc thấy nội dung theo vai trò. Nhà cung cấp hạ tầng chỉ xử lý theo hợp đồng.</p></section><section class="lg-sec" id="p4" data-tab="privacy"><h2 class="lg-h2" data-vi="Quyền của bạn và xóa dữ liệu" data-en="Your rights and deletion" data-ja="あなたの権利とデータ削除">Quyền của bạn và xóa dữ liệu</h2><p class="lg-p" data-vi="Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất: theo chính sách (chốt bởi pháp lý)." data-en="You can export your data and delete your account in the app or on the web. Completion time follows policy (set by legal)." data-ja="アプリまたはWebでデータのエクスポートとアカウント削除ができます。完了までの期間はポリシーに従います（法務が決定）。">Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất: theo chính sách (chốt bởi pháp lý).</p></section><section class="lg-sec" id="t1" data-tab="terms"><h2 class="lg-h2" data-vi="Chấp nhận điều khoản" data-en="Accepting the terms" data-ja="規約への同意">Chấp nhận điều khoản</h2><p class="lg-p" data-vi="Khi đăng nhập và dùng app, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không dùng app." data-en="By signing in and using the app you agree to these terms. If you don’t agree, please don’t use it." data-ja="ログインして利用することで、この規約に同意したものとみなされます。同意しない場合は利用しないでください。">Khi đăng nhập và dùng app, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không dùng app.</p></section><section class="lg-sec" id="t2" data-tab="terms"><h2 class="lg-h2" data-vi="Tài khoản và không gian" data-en="Accounts and workspaces" data-ja="アカウントとワークスペース">Tài khoản và không gian</h2><p class="lg-p" data-vi="Bạn chịu trách nhiệm về tài khoản của mình. Chủ sở hữu quản lý thành viên và quyền trong không gian làm việc." data-en="You’re responsible for your account. The owner manages members and permissions in a workspace." data-ja="アカウントの管理はあなたの責任です。ワークスペースのメンバーと権限はオーナーが管理します。">Bạn chịu trách nhiệm về tài khoản của mình. Chủ sở hữu quản lý thành viên và quyền trong không gian làm việc.</p></section><section class="lg-sec" id="t3" data-tab="terms"><h2 class="lg-h2" data-vi="Nội dung của bạn" data-en="Your content" data-ja="あなたのコンテンツ">Nội dung của bạn</h2><p class="lg-p" data-vi="Nội dung thuộc về bạn và team của bạn. Không đăng nội dung vi phạm pháp luật hoặc lạm dụng người khác." data-en="Content belongs to you and your team. Don’t post unlawful content or abuse others." data-ja="コンテンツはあなたとチームのものです。違法な内容や他者への嫌がらせを投稿しないでください。">Nội dung thuộc về bạn và team của bạn. Không đăng nội dung vi phạm pháp luật hoặc lạm dụng người khác.</p></section><section class="lg-sec" id="t4" data-tab="terms"><h2 class="lg-h2" data-vi="Chấm dứt và thay đổi" data-en="Ending and changes" data-ja="終了と変更">Chấm dứt và thay đổi</h2><p class="lg-p" data-vi="Bạn có thể xóa tài khoản bất cứ lúc nào. Khi điều khoản thay đổi quan trọng, app sẽ thông báo trước." data-en="You can delete your account any time. We’ll notify you in the app before material changes." data-ja="アカウントはいつでも削除できます。重要な変更がある場合は事前にアプリでお知らせします。">Bạn có thể xóa tài khoản bất cứ lúc nào. Khi điều khoản thay đổi quan trọng, app sẽ thông báo trước.</p></section><section class="lg-sec" id="s1" data-tab="support"><h2 class="lg-h2" data-vi="Liên hệ hỗ trợ" data-en="Contact support" data-ja="サポートへの連絡">Liên hệ hỗ trợ</h2><p class="lg-p" data-vi="Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc)." data-en="Email us with the version number below for faster help. Support in Tiếng Việt, English and 日本語 (business hours)." data-ja="下記のバージョン番号を添えてメールしてください。対応言語：ベトナム語・英語・日本語（営業時間内）。">Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc).</p><div class="lg-contact"><div class="row" style="gap:var(--s3)"><span class="lead primary" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)"><i data-icon="mail"></i></span><div class="grow"><div class="bold">support@teamnotes.example</div><div class="t-xs muted"><span data-vi="Địa chỉ giả — chờ tên miền thật (O-04)" data-en="Placeholder — awaiting the real domain (O-04)" data-ja="仮のアドレス — 正式ドメイン待ち（O-04）">Địa chỉ giả — chờ tên miền thật (O-04)</span></div></div></div>
+ <div class="row mt4 wrap" style="gap:var(--s2)"><button class="btn primary sm" data-toast-vi="Mở ứng dụng email (giả lập)" data-toast-en="Opening email app (simulated)" data-toast-ja="メールアプリを開く（シミュレーション）"><i data-icon="mail" data-c="sm"></i><span data-vi="Gửi email" data-en="Send email" data-ja="メールを送る">Gửi email</span></button><button class="btn tonal sm" id="lgVer"><i data-icon="copy" data-c="sm"></i><span data-vi="Sao chép phiên bản" data-en="Copy version" data-ja="バージョンをコピー">Sao chép phiên bản</span>: v1.0.0 (100)</button></div></div></section><section class="lg-sec" id="s2" data-tab="support"><h2 class="lg-h2" data-vi="Báo cáo nội dung lạm dụng" data-en="Report abusive content" data-ja="不適切なコンテンツの報告">Báo cáo nội dung lạm dụng</h2><p class="lg-p" data-vi="Gặp nội dung hoặc người dùng lạm dụng? Dùng Cài đặt › Báo cáo trong app để gửi cho hỗ trợ." data-en="See abusive content or a user? Use Settings › Report in the app to send it to support." data-ja="不適切な内容やユーザーを見つけたら、アプリの「設定 › 報告」からサポートに送信してください。">Gặp nội dung hoặc người dùng lạm dụng? Dùng Cài đặt › Báo cáo trong app để gửi cho hỗ trợ.</p></section><section class="lg-sec" id="s3" data-tab="support"><h2 class="lg-h2" data-vi="Xóa tài khoản" data-en="Deleting your account" data-ja="アカウントの削除">Xóa tài khoản</h2><p class="lg-p" data-vi="Xóa trong app (Hồ sơ › Xóa tài khoản) hoặc qua trang web nếu bạn không còn thiết bị." data-en="Delete in the app (Profile › Delete account) or on the web if you no longer have your device." data-ja="アプリ（プロフィール › アカウントを削除）で削除するか、端末がない場合はWebから行えます。">Xóa trong app (Hồ sơ › Xóa tài khoản) hoặc qua trang web nếu bạn không còn thiết bị.</p></section>
+  <p class="t-xs muted mt6"><span data-vi="Cập nhật lần cuối: 25/10/2026 (bản nháp)" data-en="Last updated: Oct 25, 2026 (draft)" data-ja="最終更新：2026年10月25日（草案）">Cập nhật lần cuối: 25/10/2026 (bản nháp)</span></p>
+  <div style="height:40vh"></div></div>
+ </article></div>
+</div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+function AUREADY(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+function $1(s,r){return (r||document).querySelector(s)}
+function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+var tab='privacy',spyLock=0,sc=$1('#lgContent');
+function setTab(k,silent){tab=k;$a('#lgTabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});
+  $a('.lg-sec').forEach(function(s){s.classList.toggle('gone',s.getAttribute('data-tab')!==k)});$a('.lg-toc-i').forEach(function(s){s.classList.toggle('gone',s.getAttribute('data-tab')!==k)});
+  sc.scrollTo({top:0,behavior:'auto'});spy();offUi()}
+function offUi(){var off=TCN.params.offline==='1'||TCN.params.state==='offline';$1('#lgOff').classList.toggle('hide',!off);$1('#lgDoc').classList.toggle('hide',off);$1('#lgToc').style.opacity=off?.4:'';$1('#lgToc').style.pointerEvents=off?'none':''}
+function spy(){
+  var secs=$a('.lg-sec:not(.gone)'),cur=secs[0],top=sc.getBoundingClientRect().top+24;
+  secs.forEach(function(s){if(s.getBoundingClientRect().top<=top)cur=s});
+  if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4&&secs.length)cur=secs[secs.length-1];
+  $a('.lg-toc-i').forEach(function(b){var on=cur&&b.getAttribute('data-t')===cur.id;b.classList.toggle('on',on);if(on&&b.scrollIntoView&&!spyLock){var p=b.parentNode;p.scrollLeft=b.offsetLeft-16}});
+  var max=sc.scrollHeight-sc.clientHeight;$1('#lgProg').style.width=(max>0?Math.min(100,sc.scrollTop/max*100):0)+'%';
+}
+sc.addEventListener('scroll',spy,{passive:true});
+$1('#lgTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTab(b.getAttribute('data-k'))});
+$1('#lgToc').addEventListener('click',function(e){var b=e.target.closest('.lg-toc-i');if(!b)return;var el=document.getElementById(b.getAttribute('data-t'));if(!el)return;spyLock=1;el.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){spyLock=0;spy()},700)});
+$1('#lgRetry').addEventListener('click',function(){if(TCN.params.offline==='1')TCN.toast({vi:'Vẫn chưa có mạng',en:'Still offline',ja:'まだオフラインです'});else{TCN.request({state:'default'});offUi()}});
+document.addEventListener('click',function(e){if(e.target.closest('#lgVer')){try{navigator.clipboard.writeText('v1.0.0 (100)')}catch(_){}TCN.toast({vi:'Đã sao chép phiên bản v1.0.0 (100)',en:'Copied version v1.0.0 (100)',ja:'バージョン v1.0.0 (100) をコピーしました'})}});
+window.addEventListener('tcn:params',function(){offUi();spy()});
+window.addEventListener('resize',spy);
+AUREADY(function(){var q=new URLSearchParams(location.search).get('sec');var m={privacy:'privacy',terms:'terms',support:'support'};setTab(m[q]||'privacy');TCN.goal('legal-open')});
+
+</script>
+</body>
+</html>

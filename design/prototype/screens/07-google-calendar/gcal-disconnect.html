@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ngắt kết nối Lịch Google</title>
+<meta name="scr-id" content="SCR-GCAL-DISCONNECT">
+<meta name="scr-title" content="Ngắt kết nối Lịch Google và thu hồi quyền">
+<meta name="scr-area" content="07-google-calendar">
+<meta name="scr-us" content="US-0905">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,offline,done,pending">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+body.wide .sheet:not(.show){opacity:0;pointer-events:none}
+.dc-wrap{max-width:560px;margin:0 auto;width:100%}
+.dc-acct{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);border-radius:var(--r-xl);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.dc-g{width:48px;height:48px;border-radius:16px;background:var(--surface-2);color:#3c4043;font:800 26px/1 var(--font);display:flex;align-items:center;justify-content:center;flex:none}
+:root[data-theme="dark"] .dc-g{color:var(--ink)}
+.dc-sec{font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:var(--s6) 0 var(--s2)}
+.dc-eff{display:flex;flex-direction:column;gap:var(--s2)}
+.dc-e{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.dc-e .ico{width:36px;height:36px;border-radius:12px;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;flex:none}
+.dc-e.keep .ico{background:var(--success-soft);color:var(--success)}
+.dc-e .t1{font-weight:650}.dc-e .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.dc-rows{display:flex;flex-direction:column;gap:var(--s2)}
+.dc-row{display:flex;align-items:center;gap:var(--s3);min-height:52px;padding:var(--s2) var(--s3);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);max-height:90px;overflow:hidden;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-3),margin var(--dur-3),padding var(--dur-3),transform var(--dur-3) var(--ease)}
+.dc-row .t1{font-weight:650}.dc-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.dc-row .txt{flex:1;min-width:0}
+.dc-row.goo{background:transparent;box-shadow:none;border:2px dashed var(--info)}
+.dc-row.goo .t1{color:var(--info)}
+.dc-row.gone{max-height:0;opacity:0;margin:0 0 calc(var(--s2) * -1);padding-top:0;padding-bottom:0;min-height:0;border-width:0;transform:translateX(40px) scale(.96)}
+.od-g-badge{width:20px;height:20px;border-radius:50%;background:var(--surface);color:#3c4043;font:800 12px/1 var(--font);display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px var(--info);flex:none}
+:root[data-theme="dark"] .od-g-badge{color:var(--ink)}
+.dc-empty{display:none;text-align:center;padding:var(--s4);color:var(--ink-3);font-size:var(--t-sm);border-radius:var(--r-md);border:2px dashed var(--line)}
+.dc-rows.cleared .dc-empty{display:block}
+.dc-prog{display:none;flex-direction:column;gap:var(--s2);margin-top:var(--s5)}
+.dc-prog.on{display:flex}
+.dc-p{display:flex;align-items:center;gap:var(--s3);min-height:48px;padding:0 var(--s3);border-radius:var(--r-md);background:var(--surface-2);font-weight:600;color:var(--ink-3);transition:all var(--dur-3)}
+.dc-p .st{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid var(--surface-3)}
+.dc-p.run{color:var(--ink);background:var(--info-soft)}
+.dc-p.run .st{border-color:var(--info);border-top-color:transparent;animation:dc-spin .8s linear infinite}
+.dc-p.ok{color:var(--success);background:var(--success-soft)}
+.dc-p.ok .st{background:var(--success);border-color:var(--success);color:#fff}
+.dc-p.wait{color:var(--warn);background:var(--warn-soft)}
+.dc-p.wait .st{border-color:var(--warn);color:var(--warn)}
+.dc-p .st svg{width:16px;height:16px}
+@keyframes dc-spin{to{transform:rotate(360deg)}}
+.dc-done{display:none;text-align:center;flex-direction:column;align-items:center;gap:var(--s3);padding:var(--s5);border-radius:var(--r-xl);background:var(--success-soft);margin-top:var(--s5);animation:dc-in var(--dur-3) var(--ease) both}
+.dc-done.warn{background:var(--warn-soft)}
+.dc-done.on{display:flex}
+@keyframes dc-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.dc-done h2{font-size:var(--t-title);font-weight:760;color:var(--success)}.dc-done.warn h2{color:var(--warn)}
+.dc-done p{font-size:var(--t-sm);color:var(--ink-2)}
+.dc-ring{width:84px;height:84px}
+.dc-ring svg{width:84px;height:84px}
+.dc-ring circle{fill:none;stroke:var(--success);stroke-width:6;stroke-linecap:round;stroke-dasharray:238;stroke-dashoffset:238;animation:dc-d .8s var(--ease) forwards;transform:rotate(-90deg);transform-origin:center}
+.dc-ring path{fill:none;stroke:var(--success);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:dc-d .4s var(--ease) .7s forwards}
+.dc-done.warn .dc-ring circle,.dc-done.warn .dc-ring path{stroke:var(--warn)}
+@keyframes dc-d{to{stroke-dashoffset:0}}
+.dc-manual{text-align:left;width:100%;font-size:var(--t-sm);color:var(--ink-2);background:var(--surface);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+.dc-manual ol{margin:var(--s2) 0 0;padding-left:20px}
+.dc-gl{margin-top:var(--s4);border-radius:var(--r-lg);overflow:hidden}
+.dc-gl .list-item{min-height:64px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SET-HOME" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Ngắt kết nối Lịch Google" data-en="Disconnect Google Calendar" data-ja="Googleカレンダーの連携を解除">Ngắt kết nối Lịch Google</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — dữ liệu trên máy xóa ngay, thu hồi ở Google khi có mạng" data-en="Offline — device data is removed now, Google access is revoked when you’re online" data-ja="オフライン — 端末のデータはすぐ削除、Google側の取り消しは接続後に実行">Ngoại tuyến — dữ liệu trên máy xóa ngay, thu hồi ở Google khi có mạng</span></div>
+  <div class="content pad">
+   <div class="dc-wrap">
+    <div class="dc-acct"><span class="dc-g">G</span><div class="grow"><div class="bold">Quân Phạm</div><div class="t-sm muted">quan@example.com</div><div class="t-xs muted" data-vi="Kết nối từ 12/10/2026 · chỉ đọc" data-en="Connected since Oct 12, 2026 · read-only" data-ja="2026年10月12日から連携・読み取り専用">Kết nối từ 12/10/2026 · chỉ đọc</div></div><span class="badge success"><i data-icon="check" data-c="sm"></i><span data-vi="Đang kết nối" data-en="Connected" data-ja="連携中">Đang kết nối</span></span></div>
+
+    <div id="before">
+    <div class="dc-sec" data-vi="Khi bạn ngắt kết nối" data-en="When you disconnect" data-ja="連携を解除すると">Khi bạn ngắt kết nối</div>
+    <div class="dc-eff">
+      <div class="dc-e"><span class="ico"><i data-icon="key" data-c="sm"></i></span><div><div class="t1" data-vi="App thu hồi quyền đã nhận từ Google" data-en="The app revokes the access it got from Google" data-ja="アプリがGoogleから受けた権限を取り消します">App thu hồi quyền đã nhận từ Google</div><div class="t2" data-vi="Token bị xóa; app không thể đọc lịch của bạn nữa." data-en="The token is deleted; the app can no longer read your calendar." data-ja="トークンは削除され、アプリはカレンダーを読み取れなくなります。">Token bị xóa; app không thể đọc lịch của bạn nữa.</div></div></div>
+      <div class="dc-e"><span class="ico"><i data-icon="trash" data-c="sm"></i></span><div><div class="t1" data-vi="Xóa dữ liệu lịch Google đã lưu" data-en="Deletes saved Google Calendar data" data-ja="保存したGoogleカレンダーのデータを削除">Xóa dữ liệu lịch Google đã lưu</div><div class="t2" data-vi="Trên máy này và trên máy chủ của app." data-en="On this device and on the app’s servers." data-ja="この端末とアプリのサーバーの両方から。">Trên máy này và trên máy chủ của app.</div></div></div>
+      <div class="dc-e"><span class="ico"><i data-icon="eye_off" data-c="sm"></i></span><div><div class="t1" data-vi="Lớp Lịch Google biến khỏi Lịch" data-en="The Google layer disappears from Calendar" data-ja="カレンダーからGoogleのレイヤーが消えます">Lớp Lịch Google biến khỏi Lịch</div><div class="t2" data-vi="Xem thử bên dưới." data-en="See a preview below." data-ja="下でプレビューを確認できます。">Xem thử bên dưới.</div></div></div>
+      <div class="dc-e keep"><span class="ico"><i data-icon="check" data-c="sm"></i></span><div><div class="t1" data-vi="Không đổi: lịch trên Google và lịch của team" data-en="Unchanged: your Google calendar and your team calendar" data-ja="変わらないもの：Google上のカレンダーとチームのカレンダー">Không đổi: lịch trên Google và lịch của team</div><div class="t2" data-vi="Không sự kiện nào bị xóa." data-en="No events are deleted." data-ja="予定は1件も削除されません。">Không sự kiện nào bị xóa.</div></div></div>
+    </div>
+    </div>
+
+    <div class="dc-sec" data-vi="Lớp Google trên Lịch của bạn" data-en="Google layer on your calendar" data-ja="カレンダー上のGoogleレイヤー">Lớp Google trên Lịch của bạn</div>
+    <div class="dc-rows" id="rows"></div>
+
+    <div class="dc-prog" id="prog"></div>
+    <div class="dc-done" id="done"></div>
+
+    <div id="act" class="col mt6">
+      <button class="btn danger-soft block" data-open="dConfirm" data-goal="gcal-disconnect-start"><i data-icon="logout" data-c="sm"></i><span data-vi="Ngắt kết nối Lịch Google" data-en="Disconnect Google Calendar" data-ja="Googleカレンダーの連携を解除">Ngắt kết nối Lịch Google</span></button>
+      <button class="btn text block" data-back="SCR-SET-HOME"><span data-vi="Giữ kết nối" data-en="Keep connected" data-ja="連携を続ける">Giữ kết nối</span></button>
+    </div>
+
+    <div class="list dc-gl" style="margin:var(--s5) 0 0">
+      <button class="list-item" data-toast-vi="Mở myaccount.google.com/permissions (mô phỏng)" data-toast-en="Opening myaccount.google.com/permissions (simulated)" data-toast-ja="myaccount.google.com/permissions を開きます（模擬）"><span class="lead"><i data-icon="globe"></i></span><span class="txt"><span class="t1" data-vi="Xem quyền ở trang quản lý của Google" data-en="See permissions on Google’s manage page" data-ja="Googleの管理ページで権限を確認">Xem quyền ở trang quản lý của Google</span><br><span class="t2" data-vi="Cách thu hồi thủ công — mở trong trình duyệt" data-en="A manual way to revoke — opens in your browser" data-ja="手動で取り消す方法 — ブラウザで開きます">Cách thu hồi thủ công — mở trong trình duyệt</span></span><span class="trail"><i data-icon="arrow_up" data-c="sm" style="transform:rotate(45deg)"></i></span></button>
+    </div>
+   </div>
+  </div>
+</div></div>
+
+<div class="dialog" id="dConfirm" role="alertdialog">
+  <h3 data-vi="Ngắt kết nối Lịch Google?" data-en="Disconnect Google Calendar?" data-ja="Googleカレンダーの連携を解除しますか？">Ngắt kết nối Lịch Google?</h3>
+  <p data-vi="App sẽ thu hồi quyền, xóa dữ liệu lịch Google trên máy và máy chủ. Lịch trên Google của bạn không bị ảnh hưởng." data-en="The app will revoke access and delete Google Calendar data on your device and servers. Your calendar on Google isn’t affected." data-ja="アプリは権限を取り消し、端末とサーバー上のGoogleカレンダーのデータを削除します。Google上のカレンダーには影響しません。">App sẽ thu hồi quyền, xóa dữ liệu lịch Google trên máy và máy chủ. Lịch trên Google của bạn không bị ảnh hưởng.</p>
+  <div class="d-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn danger" id="goDis" data-vi="Ngắt kết nối" data-en="Disconnect" data-ja="解除する">Ngắt kết nối</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,$=TCN.$,$$=TCN.$$;
+function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+var phase='idle',offline=false,pending=false,steps=[0,0,0]; /* 0 chờ,1 chạy,2 xong,3 chờ mạng */
+function isOff(){return P.offline==='1'}
+function rowsHtml(cleared){
+  var R=[
+   {k:'t',t:T('Họp kế hoạch quý 4','Q4 planning meeting','第4四半期の計画会議'),s:'09:00–10:00',c:1},
+   {k:'g',t:T('Khám răng — Nha khoa Sakura','Dentist — Sakura Dental','歯医者 — さくら歯科'),s:'15:00–16:15'},
+   {k:'t',t:T('Review thiết kế màn hình','Screen design review','画面デザインレビュー'),s:'15:00–16:15',c:2},
+   {k:'g',t:T('Đón con ở trường','School pickup','子どものお迎え'),s:'17:00–17:45'},
+   {k:'g',t:T('Yoga buổi tối','Evening yoga','夜のヨガ'),s:'19:00–20:00'},
+   {k:'g',t:T('Ăn trưa với bạn cũ','Lunch with an old friend','旧友とランチ'),s:'12:00–13:00'}];
+  var h='',gi=0;
+  R.forEach(function(r){
+    if(r.k==='t')h+='<div class="dc-row"><span class="ev-bar" style="background:var(--c'+r.c+');min-height:32px"></span><span class="txt"><span class="t1">'+r.t+'</span><br><span class="t2">'+r.s+'</span></span></div>';
+    else h+='<div class="dc-row goo'+(cleared?' gone':'')+'" data-g="'+(gi++)+'"><span class="od-g-badge">G</span><span class="txt"><span class="t1">'+r.t+'</span><br><span class="t2">'+r.s+'</span></span></div>';
+  });
+  h+='<div class="dc-empty">'+T('Không còn sự kiện Google trên Lịch.','No Google events left in Calendar.','カレンダーにGoogleの予定はもうありません。')+'</div>';
+  return h;
+}
+function renderRows(cleared){TCN.render('#rows',rowsHtml(cleared));$('#rows').classList.toggle('cleared',!!cleared)}
+function stepHtml(){
+  var L=[T('Thu hồi quyền ở Google','Revoke access at Google','Google側の権限を取り消す'),T('Xóa dữ liệu lịch Google đã lưu','Delete saved Google Calendar data','保存したGoogleカレンダーのデータを削除'),T('Gỡ lớp Google khỏi Lịch','Remove the Google layer from Calendar','カレンダーからGoogleのレイヤーを外す')];
+  var h='';L.forEach(function(l,i){var s=steps[i],cls=s===1?'run':s===2?'ok':s===3?'wait':'';
+    var ic=s===2?TCN.icon('check'):s===3?TCN.icon('clock'):'';
+    h+='<div class="dc-p '+cls+'"><span class="st">'+ic+'</span><span class="grow">'+l+'</span>'+(s===3?'<span class="t-xs bold">'+T('Chờ có mạng','Waiting for network','接続待ち')+'</span>':'')+'</div>'});
+  TCN.render('#prog',h);
+}
+function doneHtml(){
+  var warn=pending;
+  var h='<div class="dc-ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="38"/><path d="M26 44l11 11 22-24"/></svg></div>'+
+   '<h2>'+(warn?T('Đã xóa dữ liệu trên máy','Data removed from this device','端末のデータを削除しました'):T('Đã ngắt kết nối','Disconnected','連携を解除しました'))+'</h2>'+
+   '<p>'+(warn?T('Lớp Lịch Google đã biến khỏi Lịch. Yêu cầu thu hồi quyền ở Google chưa gửi được vì ngoại tuyến — app sẽ gửi khi có mạng.','The Google layer is gone from Calendar. The request to revoke access at Google couldn’t be sent while offline — the app will send it when you’re back online.','カレンダーからGoogleのレイヤーが消えました。オフラインのためGoogle側の権限取り消しはまだ送信されていません。接続が戻ったら自動で送信します。'):T('Quyền đã được thu hồi, dữ liệu lịch Google đã bị xóa và lớp Google đã biến khỏi Lịch.','Access was revoked, Google Calendar data deleted and the Google layer removed from Calendar.','権限を取り消し、Googleカレンダーのデータを削除し、カレンダーからレイヤーを外しました。'))+'</p>';
+  if(warn)h+='<div class="dc-manual"><b>'+T('Muốn thu hồi ngay?','Want to revoke it right now?','今すぐ取り消すには？')+'</b><ol><li>'+T('Mở Tài khoản Google','Open your Google Account','Googleアカウントを開く')+'</li><li>'+T('Chọn Bảo mật → Kết nối của bên thứ ba','Go to Security → Third-party connections','「セキュリティ」→「サードパーティ接続」')+'</li><li>'+T('Chọn Team Calendar Notes → Xóa kết nối','Pick Team Calendar Notes → Remove access','Team Calendar Notes →「アクセス権を削除」')+'</li></ol></div><button class="btn tonal block" id="retryRev"><i data-icon="refresh" data-c="sm"></i>'+T('Thử thu hồi lại','Try revoking again','もう一度取り消す')+'</button>';
+  h+='<button class="btn primary block" data-go="SCR-SET-HOME" data-goal="gcal-disconnected"><i data-icon="settings" data-c="sm"></i>'+T('Về Cài đặt','Back to Settings','設定に戻る')+'</button>';
+  TCN.render('#done',h);
+  var rb=$('#retryRev');if(rb)rb.onclick=function(){
+    if(isOff()){TCN.toast({vi:'Vẫn ngoại tuyến — chưa thử lại được',en:'Still offline — can’t retry yet',ja:'まだオフラインです — 再試行できません'});return}
+    pending=false;steps[0]=2;stepHtml();doneHtml();TCN.toast({vi:'Đã thu hồi quyền ở Google',en:'Access revoked at Google',ja:'Google側の権限を取り消しました'})};
+}
+function setPhase(p){
+  phase=p;
+  $('#before').style.display=p==='idle'?'':'none';
+  $('#act').style.display=p==='idle'?'':'none';
+  $('#prog').classList.toggle('on',p!=='idle');
+  $('#done').classList.toggle('on',p==='done');
+}
+function run(){
+  offline=isOff();pending=offline;steps=[0,0,0];setPhase('run');stepHtml();
+  var sc=$('.content');if(sc)sc.scrollTo({top:0,behavior:'smooth'});
+  steps[0]=1;stepHtml();
+  setTimeout(function(){steps[0]=offline?3:2;steps[1]=1;stepHtml();
+    setTimeout(function(){steps[1]=2;steps[2]=1;stepHtml();
+      /* các sự kiện Google lần lượt biến mất */
+      var g=$$('#rows .dc-row.goo');g.forEach(function(el,i){setTimeout(function(){el.classList.add('gone')},i*260)});
+      setTimeout(function(){$('#rows').classList.add('cleared')},g.length*260+200);
+      setTimeout(function(){steps[2]=2;stepHtml();setPhase('done');doneHtml();TCN.goal('gcal-disconnected')},g.length*260+500);
+    },800);
+  },800);
+}
+$('#goDis').addEventListener('click',function(){TCN.close();run()});
+function init(){
+  var s=P.state;
+  if(s==='done'||s==='pending'){pending=s==='pending';steps=[pending?3:2,2,2];renderRows(true);setPhase('done');stepHtml();doneHtml()}
+  else{renderRows(false);setPhase('idle')}
+}
+window.addEventListener('tcn:params',function(){if(phase==='idle')renderRows(false);else{stepHtml();if(phase==='done')doneHtml()}});
+init();
+})();
+</script>
+</body>
+</html>

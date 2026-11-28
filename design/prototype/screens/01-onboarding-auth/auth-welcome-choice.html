@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bắt đầu: tạo hay tham gia</title>
+<meta name="scr-id" content="SCR-AUTH-WELCOME-CHOICE">
+<meta name="scr-title" content="Bắt đầu: tạo hay tham gia">
+<meta name="scr-area" content="01-onboarding-auth">
+<meta name="scr-us" content="US-1201,US-0201,US-0208">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,invited">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* ===== khu AUTH: kiểu dùng chung (tiền tố au-) ===== */
+.au-stage{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.au-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.au-bg i:nth-child(1){width:62vmin;height:62vmin;left:-16vmin;top:-14vmin;background:var(--primary-soft);animation:au-drift 14s ease-in-out infinite alternate}
+.au-bg i:nth-child(2){width:50vmin;height:50vmin;right:-14vmin;bottom:6vmin;background:var(--accent-soft);animation:au-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes au-drift{to{transform:translate(6vmin,4vmin) scale(1.12)}}
+.au-col{width:100%;max-width:460px;margin:0 auto;padding:var(--s4) var(--s5)}
+.au-col.wide{max-width:960px}
+.au-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4)}
+.au-brand{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.au-h1{font-size:var(--t-display);font-weight:780;letter-spacing:-.025em;line-height:1.12}
+.au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
+@keyframes au-draw{to{stroke-dashoffset:0}}
+.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-rise{animation:au-rise .6s var(--ease) both}
+@keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
+@keyframes au-rot{to{transform:rotate(360deg)}}
+.au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
+.au-prov:active,.au-prov.press{transform:scale(.97)}
+.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
+.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
+:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov[disabled]{opacity:.55;pointer-events:none}
+.au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.au-note>svg{margin-top:1px;color:var(--ink-3)}
+.au-note.warn{background:var(--warn-soft);color:var(--warn)}.au-note.warn>svg{color:var(--warn)}
+.au-note.danger{background:var(--danger-soft);color:var(--danger)}.au-note.danger>svg{color:var(--danger)}
+.au-note.ok{background:var(--success-soft);color:var(--success)}.au-note.ok>svg{color:var(--success)}
+.au-note.info{background:var(--info-soft);color:var(--info)}.au-note.info>svg{color:var(--info)}
+.au-sim{margin-top:var(--s6);border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);color:var(--ink-3)}
+.au-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.au-sim summary::-webkit-details-marker{display:none}
+.au-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.au-bar .btn{flex:1 1 150px}
+.au-pop{animation:au-pop .5s var(--ease-spring) both}
+@keyframes au-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.au-shake{animation:au-shake .42s ease}
+@keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.run{background:transparent;color:var(--primary)}
+.au-tick.fail{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+:root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+
+.wc-card{display:flex;align-items:center;gap:var(--s3);width:100%;padding:var(--s4);border-radius:var(--r-xl);background:var(--surface);box-shadow:var(--shadow-1),inset 0 0 0 1.5px var(--line);text-align:left;transition:transform var(--dur-2) var(--ease-spring),box-shadow var(--dur-2);min-height:88px}
+button.wc-card:active{transform:scale(.98)}
+button.wc-card:hover{box-shadow:var(--shadow-2),inset 0 0 0 1.5px var(--primary)}
+.wc-join{display:block;transition:box-shadow var(--dur-2)}.wc-join:focus-within{box-shadow:var(--shadow-2),inset 0 0 0 1.5px var(--primary)}
+.wc-ic{width:48px;height:48px;border-radius:16px;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.wc-ic.alt{background:var(--accent-soft);color:var(--warn)}
+.tl{text-align:left;display:block}
+.wc-prev{display:flex;gap:var(--s3);align-items:center;margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--success-soft);animation:au-rise .4s var(--ease) both}
+@media (min-width:760px){.au-col{max-width:560px}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main"><div class="content" style="padding:0">
+<div class="au-stage"><div class="au-bg"><i></i><i></i></div>
+<div class="banner warn offline-banner" style="position:relative;z-index:2"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — tạo không gian cần mạng" data-en="Offline — creating a workspace needs a connection" data-ja="オフライン — ワークスペースの作成には接続が必要です">Ngoại tuyến — tạo không gian cần mạng</span></div>
+<div class="au-col" style="padding-top:var(--s6)">
+ <div class="row au-rise" style="gap:var(--s3)"><span class="avatar lg" style="background:var(--primary)" id="wcAv">Q</span><div><div class="t-sm muted"><span data-vi="Đăng nhập thành công" data-en="Signed in" data-ja="ログイン完了">Đăng nhập thành công</span></div><div class="t-title" id="wcName">Quân Phạm</div></div></div>
+ <h1 class="au-h1 au-rise" style="margin-top:var(--s5);animation-delay:.05s"><span data-vi="Bắt đầu thế nào?" data-en="How do you want to start?" data-ja="どうやって始めますか？">Bắt đầu thế nào?</span></h1>
+ <p class="au-sub mt2" data-vi="Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team." data-en="You need a workspace to keep your team’s calendar and notes." data-ja="チームのカレンダーとノートを置くワークスペースが必要です。">Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.</p>
+
+ <div class="col" style="gap:var(--s3);margin-top:var(--s5)">
+  <button class="wc-card online-only au-rise" id="wcCreate" data-go="SCR-WS-CREATE" data-goal="welcome-create" style="animation-delay:.1s">
+   <span class="wc-ic"><i data-icon="plus"></i></span><span class="grow tl"><b data-vi="Tạo không gian làm việc" data-en="Create a workspace" data-ja="ワークスペースを作成">Tạo không gian làm việc</b><br><span class="t-sm muted" data-vi="Dành cho team mới: đặt tên, chọn màu, mời mọi người." data-en="For a new team: name it, pick a color, invite people." data-ja="新しいチーム向け：名前と色を決めてメンバーを招待。">Dành cho team mới: đặt tên, chọn màu, mời mọi người.</span></span><i data-icon="chevron_r"></i></button>
+
+  <div class="wc-card wc-join au-rise" id="wcJoin" style="animation-delay:.16s">
+   <div class="row" style="gap:var(--s3);align-items:flex-start"><span class="wc-ic alt"><i data-icon="link"></i></span><span class="grow tl"><b data-vi="Tôi có lời mời" data-en="I have an invitation" data-ja="招待を受け取りました">Tôi có lời mời</b><br><span class="t-sm muted" data-vi="Dán liên kết mời mà đồng đội gửi cho bạn." data-en="Paste the invite link your teammate sent." data-ja="チームメイトから届いた招待リンクを貼り付けます。">Dán liên kết mời mà đồng đội gửi cho bạn.</span></span></div>
+   <div class="row" style="gap:var(--s2);margin-top:var(--s3)"><input class="input" id="wcLink" inputmode="url" autocomplete="off" placeholder="Dán liên kết mời…" data-ph-vi="Dán liên kết mời…" data-ph-en="Paste invite link…" data-ph-ja="招待リンクを貼り付け…" aria-label="Liên kết mời" data-al-vi="Liên kết mời" data-al-en="Invite link" data-al-ja="招待リンク"><button class="btn tonal sm" id="wcPaste" aria-label="Dán liên kết mẫu" data-al-vi="Dán liên kết mẫu" data-al-en="Paste sample link" data-al-ja="サンプルリンクを貼り付け"><i data-icon="copy" data-c="sm"></i></button></div>
+   <div class="wc-prev hide" id="wcPrev"><span class="avatar sm" style="background:#DB2777">L</span><div class="grow"><div class="bold t-sm">Studio Hoa Mai</div><div class="t-xs muted"><span data-vi="Linh Trần mời bạn · Người chỉnh sửa" data-en="Linh Trần invited you · Editor" data-ja="Linh Trần さんからの招待 · 編集者">Linh Trần mời bạn · Người chỉnh sửa</span></div></div><span class="au-tick on"><i data-icon="check" data-c="sm"></i></span></div>
+   <div class="hint error hide" id="wcBad"><span data-vi="Liên kết chưa đúng. Liên kết mời bắt đầu bằng teamnotes.example/join/…" data-en="That doesn’t look like an invite link. It starts with teamnotes.example/join/…" data-ja="招待リンクの形式が違います。teamnotes.example/join/… で始まります。">Liên kết chưa đúng. Liên kết mời bắt đầu bằng teamnotes.example/join/…</span></div>
+   <button class="btn primary block mt4" id="wcOpen" data-go="SCR-WS-JOIN" disabled><span data-vi="Xem lời mời" data-en="View invitation" data-ja="招待を見る">Xem lời mời</span></button>
+  </div>
+ </div>
+ <div class="tc" style="margin-top:var(--s5)"><button class="btn text" data-go="SCR-NOTE-LIST" data-t="fade" data-goal="welcome-skip"><span data-vi="Để sau — vào app trước" data-en="Later — take me in first" data-ja="あとで — まずアプリへ">Để sau — vào app trước</span></button>
+  <p class="t-xs muted" style="margin-top:var(--s2)"><span data-vi="Chưa tham gia không gian nào thì bạn sẽ thấy màn hình trống có hướng dẫn, không xem được dữ liệu của người khác." data-en="Until you join a workspace you’ll see an empty guide screen — never anyone else’s data." data-ja="ワークスペースに参加するまでは案内付きの空の画面が表示され、他人のデータは見えません。">Chưa tham gia không gian nào thì bạn sẽ thấy màn hình trống có hướng dẫn, không xem được dữ liệu của người khác.</span></p></div>
+</div></div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+function AUREADY(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+function $1(s,r){return (r||document).querySelector(s)}
+function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+var SAMPLE='https://teamnotes.example/join/hm-7Kq2Xa';
+function valid(v){return /^https?:\/\/[^\s\/]+\/join\/[A-Za-z0-9_-]{4,}$/.test(v.trim())}
+function check(){
+  var v=$1('#wcLink').value,ok=valid(v),bad=v.trim().length>8&&!ok;
+  $1('#wcPrev').classList.toggle('hide',!ok);$1('#wcBad').classList.toggle('hide',!bad);$1('#wcLink').classList.toggle('error',bad);
+  var b=$1('#wcOpen');if(ok)b.removeAttribute('disabled');else b.setAttribute('disabled','');
+}
+$1('#wcLink').addEventListener('input',check);
+$1('#wcPaste').addEventListener('click',function(){var el=$1('#wcLink');el.value='';var i=0;(function s(){if(i<=SAMPLE.length){el.value=SAMPLE.slice(0,i++);setTimeout(s,14)}else check()})()});
+AUREADY(function(){var m=TCN.data.me;$1('#wcName').textContent=m.name;$1('#wcAv').textContent=m.short;
+  if(TCN.params.state==='invited'){$1('#wcLink').value=SAMPLE;check()}});
+
+</script>
+</body>
+</html>

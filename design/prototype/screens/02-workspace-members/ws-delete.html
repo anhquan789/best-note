@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xóa không gian làm việc</title>
+<meta name="scr-id" content="SCR-WS-DELETE">
+<meta name="scr-title" content="Xóa không gian làm việc">
+<meta name="scr-area" content="02-workspace-members">
+<meta name="scr-us" content="US-0203">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,done">
+<meta name="scr-roles" content="owner">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* WS: lớp dùng chung của khu 02 */
+.ws-page{width:100%;max-width:600px;margin:0 auto}
+.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
+.ws-tile svg.ic{width:52%;height:52%}
+.ws-pop{animation:wsPop var(--dur-3) var(--ease-spring)}
+@keyframes wsPop{0%{transform:scale(.72)}100%{transform:none}}
+.ws-shake{animation:wsShake var(--dur-3) linear}
+@keyframes wsShake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.ws-hero{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+.ws-sec{margin:var(--s5) 0 var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.ws-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm)}
+.ws-note>svg{margin-top:1px}
+.ws-note.warn{background:var(--warn-soft);color:var(--warn)}.ws-note.danger{background:var(--danger-soft);color:var(--danger)}.ws-note.info{background:var(--info-soft);color:var(--info)}.ws-note.ok{background:var(--success-soft);color:var(--success)}
+.ws-foot{flex:none;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.ws-foot .in{max-width:600px;margin:0 auto;display:flex;gap:var(--s3);flex-wrap:wrap}
+.ws-foot .btn{flex:1 1 140px}
+.ws-conf{position:fixed;left:50%;top:34%;pointer-events:none;z-index:120}
+.ws-conf i{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:wsConf calc(var(--dur-3)*3) var(--ease) forwards}
+@keyframes wsConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rt))}}
+.ws-rchip{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:700;background:var(--surface-2);color:var(--ink-2);flex:none;transition:transform var(--dur-1)}
+.ws-rchip:active{transform:scale(.96)}
+.ws-rchip.owner{background:var(--accent-soft);color:var(--warn)}.ws-rchip.admin{background:var(--info-soft);color:var(--info)}.ws-rchip.editor{background:var(--primary-soft);color:var(--primary)}
+.ws-rchip.static{pointer-events:none}
+.ws-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:wsSpin .8s linear infinite;flex:none}
+@keyframes wsSpin{to{transform:rotate(360deg)}}
+.ws-optrow{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);min-height:var(--touch);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);width:100%;text-align:left;transition:box-shadow var(--dur-1),background var(--dur-1)}
+.ws-optrow.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.ws-optrow.lock{opacity:.55}
+.ws-optrow .radio{margin-top:2px}
+body[data-offline="1"] .ws-net{opacity:.5}
+.ws-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ws-avs{display:flex;align-items:center;gap:var(--s3)}
+@media (min-width:840px){.ws-page{max-width:640px}}
+</style>
+<style>
+.dl-ghost{font-size:var(--t-h);font-weight:700;letter-spacing:.01em;word-break:break-word;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);line-height:1.4}
+.dl-ghost span{color:var(--ink-3);transition:color var(--dur-1)}
+.dl-ghost span.ok{color:var(--success)}.dl-ghost span.bad{color:var(--danger);text-decoration:underline wavy}
+.dl-cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);width:100%}
+.dl-cnt div{background:var(--surface);border-radius:var(--r-md);padding:var(--s3) var(--s2);text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+.dl-cnt b{display:block;font-size:var(--t-title)}.dl-cnt span{font-size:var(--t-xs);color:var(--ink-3)}
+.dl-steps{display:none;flex-direction:column;gap:var(--s3);padding:var(--s4) 0}
+body.dl-run .dl-steps{display:flex}body.dl-run #dlForm,body.dl-run .ws-foot{display:none}
+.dl-st{display:flex;align-items:center;gap:var(--s3);color:var(--ink-3);transition:color var(--dur-2)}
+.dl-st .d{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;transition:all var(--dur-2) var(--ease-spring)}
+.dl-st.run{color:var(--ink)}.dl-st.run .d{border-color:var(--danger);border-right-color:transparent;animation:wsSpin .8s linear infinite}
+.dl-st.fin{color:var(--ink)}.dl-st.fin .d{background:var(--success);border-color:var(--success);color:#fff}
+.dl-st .d svg{width:16px;height:16px;opacity:0}.dl-st.fin .d svg{opacity:1}
+#dlDone{display:none}body.dl-end #dlDone{display:block}body.dl-end .dl-steps,body.dl-end #dlForm,body.dl-end .ws-foot{display:none!important}
+.dl-tile-fall{animation:dlFall calc(var(--dur-3)*2) var(--ease) forwards}
+@keyframes dlFall{to{transform:translateY(30px) scale(.6) rotate(-8deg);opacity:.25;filter:grayscale(1)}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-WS-SETTINGS" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Xóa không gian làm việc" data-en="Delete workspace" data-ja="ワークスペースを削除">Xóa không gian làm việc</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Cần có mạng để xóa. Chưa có gì bị đánh dấu là đã xóa." data-en="You need to be online to delete. Nothing is marked as deleted." data-ja="削除にはネットワーク接続が必要です。削除済みにはなりません。">Cần có mạng để xóa. Chưa có gì bị đánh dấu là đã xóa.</span></div>
+
+  <div class="content pad"><div class="ws-page">
+    <div id="dlNoPerm" class="hide"></div>
+    <div id="dlMain">
+      <div class="ws-hero" style="background:var(--danger-soft)">
+        <div id="dlTile"></div>
+        <h2 class="t-title" id="dlName"></h2>
+        <div class="dl-cnt"><div><b>24</b><span data-vi="ghi chú" data-en="notes" data-ja="ノート">ghi chú</span></div><div><b>58</b><span data-vi="sự kiện" data-en="events" data-ja="予定">sự kiện</span></div><div><b>6</b><span data-vi="thành viên" data-en="members" data-ja="メンバー">thành viên</span></div></div>
+      </div>
+
+      <div class="dl-steps" id="dlSteps"></div>
+
+      <div id="dlForm">
+        <div class="ws-sec" data-vi="Điều gì sẽ xảy ra" data-en="What will happen" data-ja="何が起こるか">Điều gì sẽ xảy ra</div>
+        <div class="col gap2">
+          <div class="ws-note danger"><i data-icon="trash" data-c="sm"></i><span data-vi="Toàn bộ ghi chú, lịch và thành viên bị xóa theo chính sách giữ dữ liệu." data-en="All notes, calendar and members are deleted under the data-retention policy." data-ja="すべてのノート・予定・メンバーがデータ保持ポリシーに従って削除されます。">Toàn bộ ghi chú, lịch và thành viên bị xóa theo chính sách giữ dữ liệu.</span></div>
+          <div class="ws-note"><i data-icon="bell" data-c="sm"></i><span data-vi="5 thành viên khác sẽ nhận được thông báo; mục này biến khỏi danh sách của họ." data-en="The other 5 members are notified and this disappears from their lists." data-ja="ほかの5人のメンバーに通知され、一覧から消えます。">5 thành viên khác sẽ nhận được thông báo; mục này biến khỏi danh sách của họ.</span></div>
+        </div>
+        <div class="card tint mt4"><div class="row"><i data-icon="crown"></i><div class="grow t-sm"><span class="bold" data-vi="Chỉ muốn rời đi?" data-en="Just want to step away?" data-ja="手を引くだけですか？">Chỉ muốn rời đi?</span> <span data-vi="Chuyển quyền chủ sở hữu để team vẫn còn dữ liệu." data-en="Transfer ownership so the team keeps its data." data-ja="オーナーを譲渡すればデータは残ります。">Chuyển quyền chủ sở hữu để team vẫn còn dữ liệu.</span></div><button class="btn text sm" data-go="SCR-WS-TRANSFER" data-vi="Chuyển quyền" data-en="Transfer" data-ja="譲渡">Chuyển quyền</button></div></div>
+
+        <div class="field mt6">
+          <label for="dlIn"><span data-vi="Gõ đúng tên để xác nhận" data-en="Type the exact name to confirm" data-ja="確認のため名前をそのまま入力">Gõ đúng tên để xác nhận</span></label>
+          <div class="dl-ghost" id="dlGhost" aria-hidden="true"></div>
+          <input class="input" id="dlIn" autocomplete="off" autocapitalize="off" spellcheck="false" data-ph-vi="Nhập tên ở trên" data-ph-en="Type the name above" data-ph-ja="上の名前を入力" placeholder="Nhập tên ở trên">
+          <span class="hint" id="dlHint" data-vi="Phân biệt hoa thường." data-en="Case-sensitive." data-ja="大文字小文字を区別します。">Phân biệt hoa thường.</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="dlDone">
+      <div class="empty"><div class="art" style="background:var(--success-soft);color:var(--success)"><i data-icon="check" data-c="lg"></i></div><h3 data-vi="Đã xóa" data-en="Deleted" data-ja="削除しました">Đã xóa</h3><p id="dlDoneP"></p>
+        <button class="btn primary" data-go="SCR-WS-SWITCHER" data-t="fade"><i data-icon="users" data-c="sm"></i><span data-vi="Chọn không gian khác" data-en="Pick another workspace" data-ja="別のワークスペースを選ぶ">Chọn không gian khác</span></button></div>
+    </div>
+  </div></div>
+  <div class="ws-foot" id="dlFoot"><div class="in"><button class="btn outline" data-back="SCR-WS-SETTINGS" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn danger ws-net disabled" id="dlGo"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa vĩnh viễn" data-en="Delete permanently" data-ja="完全に削除">Xóa vĩnh viễn</span></button></div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>/* WS: thư viện dùng chung của khu 02 */
+(function(){
+var P=TCN.params,D=TCN.data;
+function t(o){return TCN.t(o)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var R=['owner','admin','editor','commenter','viewer'];
+var RN={owner:{vi:'Chủ sở hữu',en:'Owner',ja:'オーナー'},admin:{vi:'Quản trị viên',en:'Admin',ja:'管理者'},editor:{vi:'Người chỉnh sửa',en:'Editor',ja:'編集者'},commenter:{vi:'Người bình luận',en:'Commenter',ja:'コメント可'},viewer:{vi:'Người xem',en:'Viewer',ja:'閲覧者'}};
+var RD={
+ owner:{vi:'Quản lý mọi thứ: thành viên, gói, xóa không gian làm việc, chuyển quyền.',en:'Manages everything: members, plan, deleting the workspace, transferring ownership.',ja:'メンバー、プラン、削除、オーナー譲渡まですべて管理できます。'},
+ admin:{vi:'Quản lý thành viên và cài đặt chung; không xóa được không gian làm việc.',en:'Manages members and general settings; can’t delete the workspace.',ja:'メンバーと共通設定を管理。ワークスペースの削除はできません。'},
+ editor:{vi:'Tạo, sửa, xóa ghi chú, sự kiện và công việc.',en:'Creates, edits and deletes notes, events and tasks.',ja:'ノート・予定・タスクの作成、編集、削除ができます。'},
+ commenter:{vi:'Đọc mọi thứ và bình luận; không sửa nội dung.',en:'Reads everything and comments; can’t edit content.',ja:'すべて閲覧しコメントできます。内容の編集はできません。'},
+ viewer:{vi:'Chỉ đọc.',en:'Read-only.',ja:'閲覧のみ。'}};
+var WSL=[
+ {id:'w1',name:'Studio Hoa Mai',short:'H',color:'var(--c1)',members:6,role:'owner',unread:3,cached:true,notes:24,events:58},
+ {id:'w2',name:'Kuma 開発チーム',short:'K',color:'var(--c3)',members:4,role:'editor',unread:12,cached:true,notes:41,events:19},
+ {id:'w3',name:'Gia đình',short:'G',color:'var(--c5)',members:3,role:'admin',unread:0,cached:false,notes:9,events:23}];
+var PENDING=[{id:'p1',email:'hung.vo@example.com',role:'editor',when:{vi:'Gửi 2 giờ trước',en:'Sent 2 hours ago',ja:'2時間前に送信'}},{id:'p2',email:'yamada@example.com',role:'viewer',when:{vi:'Gửi hôm qua',en:'Sent yesterday',ja:'昨日送信'}}];
+function store(k,v){try{if(v===undefined){var s=localStorage.getItem('tcnp-ws-'+k);if(!s)return null;var o=JSON.parse(s);if(Date.now()-o.ts>20*60000){localStorage.removeItem('tcnp-ws-'+k);return null}return o.v}localStorage.setItem('tcnp-ws-'+k,JSON.stringify({v:v,ts:Date.now()}))}catch(e){return null}}
+function roleMap(){var m=store('roles')||{},o={};D.users.forEach(function(u){o[u.id]=m[u.id]||u.role});return o}
+function meId(){var m=roleMap(),pref={owner:'u1',admin:'u2',editor:'u3',commenter:'u4',viewer:'u5'}[P.role]||'u1';if(m[pref]===P.role)return pref;var f=D.users.filter(function(u){return m[u.id]===P.role})[0];return f?f.id:pref}
+function setRole(id,r){var m=store('roles')||{};m[id]=r;store('roles',m)}
+function members(){var m=roleMap();return D.users.map(function(u){return Object.assign({},u,{role:m[u.id]})})}
+function cur(){var id=store('cur');return WSL.filter(function(w){return w.id===id})[0]||WSL[0]}
+function tile(w,sz){var inner=w.icon?TCN.icon(w.icon):esc(w.short);return '<span class="ws-tile" style="--sz:'+(sz||48)+'px;background:'+w.color+'">'+inner+'</span>'}
+function rname(r){return t(RN[r])}
+function rbadge(r){return '<span class="role-badge '+r+'">'+(r==='owner'?TCN.icon('crown','sm')+' ':'')+rname(r)+'</span>'}
+function offline(){return P.offline==='1'}
+function needNet(){TCN.toast({vi:'Cần có mạng để thực hiện thao tác này',en:'You need to be online for this',ja:'この操作にはネットワーク接続が必要です'})}
+function noPerm(){TCN.toast({vi:'Bạn không có quyền thực hiện thao tác này',en:'You don’t have permission to do this',ja:'この操作の権限がありません'})}
+function cd(ms){if(ms<=0)return t({vi:'Đã hết hạn',en:'Expired',ja:'期限切れ'});var s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);s%=60;function p(n){return (n<10?'0':'')+n}var b=p(h)+':'+p(m)+':'+p(s);return d>0?d+t({vi:' ngày ',en:'d ',ja:'日 '})+b:b}
+function confetti(){var host=document.createElement('div');host.className='ws-conf';var cs=['--c1','--c2','--c3','--c4','--c5','--c6','--c7'],h='';for(var i=0;i<26;i++){var a=Math.random()*Math.PI*2,d=90+Math.random()*130;h+='<i style="--c:var('+cs[i%cs.length]+');--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d-40+Math.random()*120)+'px;--rt:'+Math.round(Math.random()*540-270)+'deg;animation-delay:'+Math.round(Math.random()*120)+'ms"></i>'}host.innerHTML=h;document.body.appendChild(host);setTimeout(function(){host.remove()},1800)}
+function empty(icon,title,text,tone){var st=tone==='danger'?' style="background:var(--danger-soft);color:var(--danger)"':tone==='warn'?' style="background:var(--warn-soft);color:var(--warn)"':'';return '<div class="empty"><div class="art"'+st+'>'+TCN.icon(icon,'lg')+'</div><h3>'+t(title)+'</h3><p>'+t(text)+'</p></div>'}
+function note(icon,text,tone){return '<div class="ws-note '+(tone||'')+'">'+TCN.icon(icon,'sm')+'<span>'+t(text)+'</span></div>'}
+window.WS={R:R,RN:RN,RD:RD,WSL:WSL,PENDING:PENDING,store:store,roleMap:roleMap,meId:meId,setRole:setRole,members:members,cur:cur,tile:tile,rname:rname,rbadge:rbadge,offline:offline,needNet:needNet,noPerm:noPerm,cd:cd,confetti:confetti,empty:empty,note:note,esc:esc,t:t};
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},P=TCN.params,ws=WS.cur(),input=$('dlIn'),ok=false;
+function ghost(){
+  var exp=Array.from(ws.name),got=Array.from(input.value),h='',bad=false;
+  exp.forEach(function(c,i){var cls='';if(i<got.length){cls=(got[i]===c&&!bad)?'ok':'bad';if(cls==='bad')bad=true}h+='<span class="'+cls+'">'+WS.esc(c)+'</span>'});
+  $('dlGhost').innerHTML=h;
+  ok=input.value===ws.name;
+  $('dlGo').classList.toggle('disabled',!ok);
+  var hint=$('dlHint');
+  if(got.length>exp.length||bad){hint.textContent=WS.t({vi:'Chưa khớp với tên ở trên',en:'Doesn’t match the name above',ja:'上の名前と一致しません'});hint.className='hint error'}
+  else if(ok){hint.textContent=WS.t({vi:'Khớp — nút xóa đã mở',en:'Match — delete is unlocked',ja:'一致しました — 削除できます'});hint.className='hint';hint.style.color='var(--success)'}
+  else{hint.textContent=WS.t({vi:'Phân biệt hoa thường.',en:'Case-sensitive.',ja:'大文字小文字を区別します。'});hint.className='hint';hint.style.color=''}
+}
+function render(){
+  $('dlTile').innerHTML=WS.tile(ws,72);$('dlName').textContent=ws.name;ghost();
+  var np=!TCN.can('owner');
+  $('dlNoPerm').classList.toggle('hide',!np);$('dlMain').classList.toggle('hide',np);$('dlFoot').classList.toggle('hide',np);
+  if(np)TCN.render('#dlNoPerm',WS.empty('lock',{vi:'Chỉ Chủ sở hữu mới xóa được',en:'Only the Owner can delete',ja:'削除できるのはオーナーのみです'},{vi:'Bạn là '+WS.rname(P.role)+'. Hãy nhờ Chủ sở hữu nếu cần xóa '+ws.name+'.',en:'You are '+WS.rname(P.role)+'. Ask the Owner if '+ws.name+' needs to be deleted.',ja:'あなたは'+WS.rname(P.role)+'です。'+ws.name+'を削除したい場合はオーナーに依頼してください。'})+'<div class="tc"><button class="btn tonal" data-back="SCR-WS-SETTINGS">'+WS.t({vi:'Quay lại cài đặt',en:'Back to settings',ja:'設定に戻る'})+'</button></div>');
+}
+input.addEventListener('input',ghost);
+var STEPS=[{vi:'Xóa ghi chú và tệp đính kèm',en:'Deleting notes and attachments',ja:'ノートと添付ファイルを削除中'},{vi:'Xóa lịch và sự kiện',en:'Deleting calendar and events',ja:'カレンダーと予定を削除中'},{vi:'Thông báo cho 5 thành viên',en:'Notifying the 5 other members',ja:'ほかの5人に通知中'},{vi:'Gỡ khỏi danh sách của mọi người',en:'Removing from everyone’s lists',ja:'全員の一覧から削除中'}];
+function finish(){document.body.classList.remove('dl-run');document.body.classList.add('dl-end');$('dlDoneP').textContent=WS.t({vi:ws.name+' đã được xóa. Mọi thành viên đã được thông báo.',en:ws.name+' was deleted. All members were notified.',ja:ws.name+'を削除しました。全メンバーに通知しました。'});TCN.goal('ws-delete')}
+$('dlGo').addEventListener('click',function(){
+  if(!ok||!TCN.can('owner'))return;
+  if(WS.offline()){WS.needNet();return}
+  document.body.classList.add('dl-run');$('dlTile').firstChild.classList.add('dl-tile-fall');
+  $('dlSteps').innerHTML=STEPS.map(function(s){return '<div class="dl-st"><span class="d">'+TCN.icon('check')+'</span><span>'+WS.t(s)+'</span></div>'}).join('');
+  var rows=$('dlSteps').children;Array.prototype.forEach.call(rows,function(r,i){setTimeout(function(){r.classList.add('run')},i*700);setTimeout(function(){r.classList.remove('run');r.classList.add('fin');if(i===rows.length-1)setTimeout(finish,450)},i*700+600)});
+});
+window.addEventListener('tcn:params',render);
+render();
+if(P.state==='done'){finish()}
+})();
+</script>
+</body>
+</html>

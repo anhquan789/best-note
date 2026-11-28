@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chạm giới hạn gói</title>
+<meta name="scr-id" content="SCR-PLAN-LIMIT">
+<meta name="scr-title" content="Chạm giới hạn gói">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1305">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,members,storage,kept">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-needs{transition:opacity var(--dur-2)}
+body[data-offline="1"] .sx-needs{opacity:.5}
+.sx-hero2{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary),var(--c2));color:var(--primary-ink);position:relative;overflow:hidden}
+.sx-hero2::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
+.sx-hero2 .pn{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em;line-height:1.1}
+.sx-hero2 .sm{font-size:var(--t-sm);opacity:.9}
+.sx-hero2 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.2);font-size:var(--t-xs);font-weight:700}
+.sx-meter2{padding:var(--s3) 0}
+.sx-meter2+.sx-meter2{border-top:1px solid var(--line)}
+.sx-meter2 .top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.sx-meter2 .nm{font-weight:650}
+.sx-meter2 .val{font-weight:750;font-variant-numeric:tabular-nums}
+.sx-meter2 .progress{height:12px;border-radius:6px;margin-top:var(--s2)}
+.sx-meter2 .progress i{border-radius:6px;width:0;transition:width 1.1s var(--ease),background var(--dur-2)}
+.sx-meter2 .st{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:var(--t-xs);font-weight:650;color:var(--ink-3);min-height:20px}
+.sx-meter2.warn .progress i{background:var(--accent)}.sx-meter2.warn .st{color:var(--warn)}
+.sx-meter2.full .progress i{background:var(--danger)}.sx-meter2.full .st{color:var(--danger)}
+.sx-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.sx-price .n{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em}
+.sx-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s3)}
+.sx-pc{position:relative;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.sx-pc.rec{box-shadow:inset 0 0 0 2px var(--primary)}
+.sx-pc .rb{position:absolute;top:-12px;left:var(--s4)}
+.sx-pc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--t-sm)}
+.sx-pc li{display:flex;gap:var(--s2);align-items:flex-start}.sx-pc li svg{color:var(--success);margin-top:2px}
+.sx-tw{overflow-x:auto;border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);background:var(--surface);-webkit-overflow-scrolling:touch}
+.sx-tw table{border-collapse:separate;border-spacing:0;min-width:520px;width:100%;font-size:var(--t-sm)}
+.sx-tw th,.sx-tw td{padding:var(--s3);text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.sx-tw th:first-child,.sx-tw td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;box-shadow:1px 0 0 var(--line);min-width:140px}
+.sx-tw tr:last-child td{border-bottom:0}
+.sx-tw th{font-weight:700;background:var(--surface-2)}
+.sx-tw th:first-child{background:var(--surface-2)}
+.sx-tw .hl{background:var(--primary-soft)}
+.sx-sw{display:flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s4);font-size:var(--t-xs);color:var(--ink-3)}
+.sx-cta{position:sticky;bottom:0;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);background:var(--surface);border-top:1px solid var(--line);flex-wrap:wrap}
+.sx-cta .grow{min-width:140px}
+.sx-ti{display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--t-sm);padding:var(--s2) 0}
+.sx-ti svg{flex:none;color:var(--primary)}
+
+.sx-lh{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s6) var(--s5) var(--s4)}
+.sx-shield{width:96px;height:96px;border-radius:30px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;animation:float 4s ease-in-out infinite}
+.sx-shield svg{width:48px;height:48px}
+.sx-safe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s3)}
+.sx-safe li{display:flex;gap:var(--s3);align-items:flex-start;opacity:0;animation:sxrise var(--dur-3) var(--ease) forwards}
+.sx-safe li:nth-child(2){animation-delay:.2s}.sx-safe li:nth-child(3){animation-delay:.4s}
+.sx-safe .ci{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--success-soft);color:var(--success)}
+.sx-safe .ci.no{background:var(--warn-soft);color:var(--warn)}
+.sx-blk{display:flex;gap:var(--s3);align-items:center;padding:var(--s3);border-radius:var(--r-md);background:var(--warn-soft);color:var(--warn);font-size:var(--t-sm);font-weight:600}
+.sx-cl{min-height:60px}
+.sx-cl .t1{white-space:normal}
+.sx-msg{background:var(--surface-2);border-radius:var(--r-md);padding:var(--s3);font-size:var(--t-sm);color:var(--ink-2)}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-PLAN-CURRENT" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Chạm giới hạn gói" data-en="Plan limit reached" data-ja="プランの上限に達しました">Chạm giới hạn gói</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — nội dung bạn tạo vẫn được giữ trên máy và đồng bộ khi có mạng" data-en="Offline — what you create stays on this device and syncs when you’re back online" data-ja="オフライン — 作成した内容は端末に保持され、接続後に同期されます">Ngoại tuyến — nội dung bạn tạo vẫn được giữ trên máy và đồng bộ khi có mạng</span></div>
+  <div class="sx-g1"><span class="badge warn"><i data-icon="flag" data-c="sm"></i><span data-vi="Chờ G1" data-en="Pending G1" data-ja="G1待ち">Chờ G1</span></span><span class="sx-mini" data-vi="Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí" data-en="Illustrative figures, price not final · only applies if G1 ships 1.0 with a paid plan" data-ja="数値はイメージで価格は未確定 · G1で有料プランありの1.0を選んだ場合のみ有効">Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí</span></div>
+  <div class="content" id="scroller"><div class="sx-wrap">
+    <div class="sx-lh"><div class="sx-shield"><i data-icon="shield"></i></div><h2 class="t-title" id="hT"></h2><p class="soft" id="hS"></p></div>
+    <div class="sx-sec"><div class="sx-blk"><i data-icon="lock" data-c="sm"></i><span id="blkTx"></span></div></div>
+    <div class="banner warn hide" id="keptBan" style="margin:var(--s3) var(--s4) 0;border-radius:var(--r-md);align-items:flex-start"><i data-icon="cloud_sync" data-c="sm"></i><span data-vi="3 ghi chú bạn tạo khi ngoại tuyến vượt giới hạn lúc đồng bộ. Chúng không mất: app giữ lại cho bạn. Dọn bớt hoặc nâng cấp rồi đồng bộ lại." data-en="3 notes you created offline went over the limit when syncing. They aren’t lost — the app is keeping them for you. Free up space or upgrade, then sync again." data-ja="オフライン中に作成した3件のノートが同期時に上限を超えました。失われてはおらず、アプリが保持しています。空きを作るかアップグレードしてから、もう一度同期してください。">3 ghi chú bạn tạo khi ngoại tuyến vượt giới hạn lúc đồng bộ. Chúng không mất: app giữ lại cho bạn. Dọn bớt hoặc nâng cấp rồi đồng bộ lại.</span></div>
+    <div class="sx-h" data-vi="Dữ liệu của bạn" data-en="Your data" data-ja="あなたのデータ">Dữ liệu của bạn</div>
+    <div class="sx-sec"><div class="sx-card"><ul class="sx-safe">
+      <li><span class="ci"><i data-icon="check" data-c="sm"></i></span><span><b data-vi="Không mất gì cả." data-en="Nothing is lost." data-ja="失われるものはありません。">Không mất gì cả.</b> <span data-vi="Mọi ghi chú, sự kiện, bình luận vẫn nguyên." data-en="Every note, event and comment is intact." data-ja="ノート・予定・コメントはすべてそのままです。">Mọi ghi chú, sự kiện, bình luận vẫn nguyên.</span></span></li>
+      <li><span class="ci"><i data-icon="check" data-c="sm"></i></span><span data-vi="Vẫn đọc, sửa, bình luận và xuất dữ liệu như bình thường." data-en="You can still read, edit, comment and export as usual." data-ja="閲覧・編集・コメント・エクスポートはこれまでどおり行えます。">Vẫn đọc, sửa, bình luận và xuất dữ liệu như bình thường.</span></li>
+      <li><span class="ci no"><i data-icon="lock" data-c="sm"></i></span><span id="onlyTx"></span></li>
+    </ul></div></div>
+    <div class="sx-h" data-vi="Hạn mức hiện tại" data-en="Current usage" data-ja="現在の使用量">Hạn mức hiện tại</div>
+    <div class="sx-sec"><div class="sx-card"><div class="sx-meter2 full" id="mt"><div class="top"><span class="nm" id="mtN"></span><span class="val" id="mtV"></span></div><div class="progress"><i id="mtB"></i></div><div class="st" id="mtS"></div></div></div></div>
+    <div class="sx-h" data-vi="Bạn có thể" data-en="What you can do" data-ja="できること">Bạn có thể</div>
+    <div class="sx-sec">
+     <div data-role-only="owner" class="col"><button class="btn primary block sx-needs" id="btnUp"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Nâng cấp gói Team" data-en="Upgrade to Team" data-ja="チームプランにアップグレード">Nâng cấp gói Team</span></button></div>
+     <div class="col mt2" data-role-min="admin"><button class="btn tonal block" id="btnClean"><i data-icon="trash" data-c="sm"></i><span data-vi="Dọn bớt để có chỗ" data-en="Free up space" data-ja="整理して空きを作る">Dọn bớt để có chỗ</span></button></div>
+     <div data-role-max="editor"><div class="sx-card"><div class="bold" data-vi="Hãy nhờ Chủ sở hữu hoặc Quản trị viên" data-en="Ask the owner or an admin" data-ja="オーナーか管理者に依頼してください">Hãy nhờ Chủ sở hữu hoặc Quản trị viên</div><div class="sx-msg mt2" id="msgTx"></div><button class="btn tonal block mt4" id="btnMsg"><i data-icon="copy" data-c="sm"></i><span data-vi="Sao chép lời nhắn" data-en="Copy the message" data-ja="メッセージをコピー">Sao chép lời nhắn</span></button></div></div>
+     <div data-role-only="admin"><div class="sx-card mt2"><div class="row" style="align-items:flex-start"><i data-icon="info"></i><div class="t-sm" data-vi="Chỉ Chủ sở hữu mới nâng cấp được. Bạn có thể dọn bớt hoặc nhờ Quân Phạm." data-en="Only the owner can upgrade. You can free up space or ask Quan Pham." data-ja="アップグレードできるのはオーナーのみです。空きを作るか、Quân Phạmさんに依頼できます。">Chỉ Chủ sở hữu mới nâng cấp được. Bạn có thể dọn bớt hoặc nhờ Quân Phạm.</div></div></div></div>
+    </div>
+    <div class="hide" id="cleanV">
+      <div class="sx-h" id="clH"></div>
+      <div class="sx-sec"><div class="list" id="clList"></div>
+        <button class="btn danger-soft block mt4" id="doClean"><i data-icon="trash" data-c="sm"></i><span id="doT"></span></button></div>
+    </div>
+    <div class="sx-gap"></div>
+  </div></div>
+</div></div>
+<div class="dialog" id="dClean"><h3 data-vi="Dọn các mục đã chọn?" data-en="Remove the selected items?" data-ja="選んだ項目を整理しますか？">Dọn các mục đã chọn?</h3><p id="dTx"></p><div class="d-actions"><button class="btn text" data-close><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button><button class="btn danger" id="dOk"><span data-vi="Dọn" data-en="Remove" data-ja="整理する">Dọn</span></button></div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+function curPlan(){var s=TCN.params.state;if(s==='paid')return 'team';if(s==='free'||s==='over')return 'free';return lsGet('plan')==='team'?'team':'free'}
+function storeOf(){var d=TCN.params.dev||'';if(/iphone|ipad|ios/i.test(d))return 'ios';if(/android|pixel|fold|tablet/i.test(d))return 'android';return lsGet('store')||'ios'}
+function storeName(){return storeOf()==='ios'?'App Store':'Google Play'}
+function billing(){return lsGet('billing')==='y'?'y':'m'}
+function moneyVal(kind){var L=TCN.params.lang;return ({vi:{m:99000,y:990000},en:{m:3.99,y:39.99},ja:{m:580,y:5800}})[L][kind]}
+function fmtMoney(v){var L=TCN.params.lang;if(L==='vi')return Math.round(v).toLocaleString('de-DE')+' ₫';if(L==='ja')return '¥'+Math.round(v).toLocaleString('en-US');return '$'+v.toFixed(2)}
+function perTxt(kind){return kind==='y'?t('/năm','/year','/年'):t('/tháng','/month','/月')}
+function periodTxt(kind){return kind==='y'?t('hằng năm','yearly','年払い'):t('hằng tháng','monthly','月払い')}
+function tween(el,from,to,f,ms){if(TCN.params.motion==='1'){el.textContent=f(to);return}var t0=performance.now();(function s(n){var p=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=f(from+(to-from)*e);if(p<1)requestAnimationFrame(s)})(t0)}
+function netGo(id,tr,ex){if(isOff()){needNet();return}TCN.go(id,tr||'push',ex)}
+
+var kind=TCN.params.state==='storage'?'storage':'members',kept=TCN.params.state==='kept',picked={},freed=0;
+var ITEMS;function build(){ITEMS={members:[
+ {id:'a',n:'佐藤 健',s:{vi:'Người xem · hoạt động lần cuối 40 ngày trước',en:'Viewer · last active 40 days ago',ja:'閲覧者 · 最終アクティビティ40日前'},v:1},
+ {id:'b',n:'Minh Nguyễn',s:{vi:'Người bình luận · 25 ngày trước',en:'Commenter · 25 days ago',ja:'コメント可 · 25日前'},v:1},
+ {id:'c',n:t('2 lời mời chưa ai nhận','2 invitations nobody accepted','誰も受けていない招待2件'),s:{vi:'Liên kết đã hết hạn',en:'Links expired',ja:'リンクの期限切れ'},v:2}],
+ storage:[
+ {id:'a',n:'video-demo-khach-hang.mov',s:{vi:'Đính kèm · 0,31 GB',en:'Attachment · 0.31 GB',ja:'添付 · 0.31GB'},v:.31},
+ {id:'b',n:'scan-hop-dong-2025.pdf',s:{vi:'Đính kèm · 0,12 GB',en:'Attachment · 0.12 GB',ja:'添付 · 0.12GB'},v:.12},
+ {id:'c',n:t('38 ảnh cũ năm 2025','38 old photos from 2025','2025年の古い写真38枚'),s:{vi:'Ảnh trong ghi chú · 0,21 GB',en:'Photos in notes · 0.21 GB',ja:'ノート内の写真 · 0.21GB'},v:.21}]}}
+function base(){return kind==='members'?{used:10,lim:10}:{used:1.0,lim:1}}
+function cur(){var b=base(),pk=0;ITEMS[kind].forEach(function(i){if(picked[i.id])pk+=i.v});return {used:Math.max(0,+(b.used-freed).toFixed(2)),lim:b.lim,pk:pk}}
+function fmtV(v){return kind==='members'?String(Math.round(v)):(TCN.params.lang==='vi'?v.toFixed(2).replace('.',','):v.toFixed(2))}
+function drawHead(){
+  build();var m=kind==='members',c=cur(),full=c.used>=c.lim;
+  $('#hT').textContent=full?(m?t('Studio Hoa Mai đã đạt giới hạn thành viên','Studio Hoa Mai reached its member limit','Studio Hoa Maiはメンバー数の上限に達しました'):t('Studio Hoa Mai đã hết dung lượng lưu trữ','Studio Hoa Mai is out of storage','Studio Hoa Maiのストレージが上限に達しました')):t('Đã có chỗ trống','There’s room again','空きができました');
+  $('#hS').textContent=full?t('Chúng tôi đã dừng thao tác vừa rồi. Dữ liệu của bạn vẫn an toàn.','We stopped the last action. Your data is safe.','直前の操作は停止しました。データは安全です。'):t('Bạn có thể thêm lại ngay.','You can add again right away.','すぐに追加し直せます。');
+  $('#blkTx').textContent=full?(m?t('Chưa thực hiện: mời thêm “Ayumi Kato” (kato@example.com)','Not done: inviting “Ayumi Kato” (kato@example.com)','未実行：「Ayumi Kato」（kato@example.com）の招待'):t('Chưa thực hiện: đính kèm “bao-gia-q4.pdf” (24 MB)','Not done: attaching “bao-gia-q4.pdf” (24 MB)','未実行：「bao-gia-q4.pdf」（24MB）の添付')):t('Sẵn sàng thử lại thao tác vừa bị chặn','Ready to retry the blocked action','ブロックされた操作を再試行できます');
+  $('#onlyTx').textContent=m?t('Chỉ việc thêm thành viên mới bị chặn cho tới khi có chỗ.','Only adding new members is blocked until there’s room.','空きができるまで、新しいメンバーの追加だけが制限されます。'):t('Chỉ việc thêm tệp và ảnh mới bị chặn cho tới khi có chỗ.','Only adding new files and photos is blocked until there’s room.','空きができるまで、新しいファイルや写真の追加だけが制限されます。');
+  $('#mtN').textContent=m?t('Thành viên','Members','メンバー'):t('Dung lượng','Storage','ストレージ');
+  $('#mtV').textContent=fmtV(c.used)+' / '+fmtV(c.lim)+(m?'':' GB');
+  var mt=$('#mt');mt.className='sx-meter2 '+(c.used>=c.lim?'full':c.used/c.lim>=.8?'warn':'');
+  $('#mtB').style.width=Math.min(100,c.used/c.lim*100)+'%';
+  $('#mtS').innerHTML=TCN.icon(full?'alert':'check','sm')+'<span>'+(full?t('Đã đạt giới hạn — chặn thêm mới','Limit reached — new additions blocked','上限に達しました — 新規追加は制限されます'):t('Còn chỗ trống','Room available','空きあり'))+'</span>';
+  $('#msgTx').textContent=m?t('Chào Quân, Studio Hoa Mai đã đủ 10/10 thành viên nên mình chưa mời thêm được. Nhờ bạn nâng cấp gói hoặc dọn bớt giúp nhé.','Hi Quan, Studio Hoa Mai is at 10/10 members so I can’t invite more. Could you upgrade the plan or free up a seat?','クアンさん、Studio Hoa Maiが10/10人になり、これ以上招待できません。プランのアップグレードか整理をお願いできますか？'):t('Chào Quân, Studio Hoa Mai đã hết dung lượng nên mình chưa đính kèm thêm được. Nhờ bạn nâng cấp gói hoặc dọn bớt giúp nhé.','Hi Quan, Studio Hoa Mai is out of storage so I can’t attach more. Could you upgrade the plan or free up space?','クアンさん、Studio Hoa Maiのストレージがいっぱいで添付できません。プランのアップグレードか整理をお願いできますか？');
+  $('#keptBan').classList.toggle('hide',!kept);
+}
+function drawClean(){
+  build();var m=kind==='members';$('#clH').textContent=m?t('Chọn thành viên hoặc lời mời để dọn','Pick members or invitations to remove','整理するメンバー・招待を選択'):t('Chọn tệp để dọn','Pick files to remove','整理するファイルを選択');
+  var h='';ITEMS[kind].forEach(function(i){h+='<div class="list-item sx-swrow sx-cl"><span class="check-hit"><span class="check'+(picked[i.id]?' on':'')+'" data-id="'+i.id+'" role="checkbox" aria-checked="'+!!picked[i.id]+'" tabindex="0">'+TCN.icon('check','sm')+'</span></span><span class="txt"><span class="t1" style="display:block">'+i.n+'</span><span class="t2" style="display:block">'+TCN.t(i.s)+'</span></span></div>'});
+  $('#clList').innerHTML=h;
+  var n=Object.keys(picked).filter(function(k){return picked[k]}).length,b=$('#doClean');b.classList.toggle('disabled',!n);
+  $('#doT').textContent=n?t('Dọn '+n+' mục đã chọn','Remove '+n+' selected','選択した'+n+'件を整理'):t('Chọn mục để dọn','Select items to remove','整理する項目を選択');
+}
+document.addEventListener('tcn:change',function(e){var id=e.target.getAttribute&&e.target.getAttribute('data-id');if(id&&e.target.classList.contains('check')){picked[id]=e.target.classList.contains('on');drawClean()}});
+$('#btnClean').addEventListener('click',function(){var v=$('#cleanV');v.classList.toggle('hide');if(!v.classList.contains('hide')){drawClean();v.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#doClean').addEventListener('click',function(){var n=Object.keys(picked).filter(function(k){return picked[k]}).length;if(!n)return;
+  $('#dTx').textContent=kind==='members'?t('Thành viên bị xóa sẽ mất quyền truy cập ngay; ghi chú họ viết vẫn ở lại. Thao tác này không hoàn tác được với thành viên.','Removed members lose access right away; the notes they wrote stay. This can’t be undone for members.','削除したメンバーはすぐにアクセスできなくなりますが、書いたノートは残ります。メンバーの削除は元に戻せません。'):t('Tệp đã dọn chuyển vào Thùng rác và còn khôi phục được trong thời gian giữ.','Removed files move to Trash and can be restored while it’s kept.','整理したファイルはゴミ箱に移動し、保持期間中は復元できます。');
+  TCN.open('dClean')});
+$('#dOk').addEventListener('click',function(){
+  var f=0;ITEMS[kind].forEach(function(i){if(picked[i.id])f+=i.v});freed+=f;picked={};TCN.close();drawHead();drawClean();TCN.goal('plan-cleaned');
+  TCN.toast({vi:'Đã dọn xong, đã có chỗ trống',en:'Cleaned up — there’s room now',ja:'整理しました。空きができました'},{act:{vi:'Thử lại thao tác',en:'Retry the action',ja:'操作を再試行'},fn:function(){TCN.toast({vi:'Đã thực hiện thao tác bị chặn',en:'The blocked action went through',ja:'ブロックされていた操作を実行しました'})}});
+});
+$('#btnUp').addEventListener('click',function(){netGo('SCR-PLAN-UPGRADE')});
+$('#btnMsg').addEventListener('click',function(){var tx=$('#msgTx').textContent;try{navigator.clipboard.writeText(tx)}catch(e){}TCN.toast({vi:'Đã sao chép lời nhắn gửi Chủ sở hữu',en:'Message copied for the owner',ja:'オーナー宛のメッセージをコピーしました'})});
+window.addEventListener('tcn:params',function(){drawHead();drawClean()});
+drawHead();drawClean();
+
+})();
+</script>
+</body>
+</html>

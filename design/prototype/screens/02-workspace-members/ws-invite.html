@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mời thành viên</title>
+<meta name="scr-id" content="SCR-WS-INVITE">
+<meta name="scr-title" content="Mời thành viên (liên kết và email)">
+<meta name="scr-area" content="02-workspace-members">
+<meta name="scr-us" content="US-0205,US-0207">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,noperm">
+<meta name="scr-roles" content="owner,admin">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* WS: lớp dùng chung của khu 02 */
+.ws-page{width:100%;max-width:600px;margin:0 auto}
+.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
+.ws-tile svg.ic{width:52%;height:52%}
+.ws-pop{animation:wsPop var(--dur-3) var(--ease-spring)}
+@keyframes wsPop{0%{transform:scale(.72)}100%{transform:none}}
+.ws-shake{animation:wsShake var(--dur-3) linear}
+@keyframes wsShake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.ws-hero{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+.ws-sec{margin:var(--s5) 0 var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.ws-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm)}
+.ws-note>svg{margin-top:1px}
+.ws-note.warn{background:var(--warn-soft);color:var(--warn)}.ws-note.danger{background:var(--danger-soft);color:var(--danger)}.ws-note.info{background:var(--info-soft);color:var(--info)}.ws-note.ok{background:var(--success-soft);color:var(--success)}
+.ws-foot{flex:none;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.ws-foot .in{max-width:600px;margin:0 auto;display:flex;gap:var(--s3);flex-wrap:wrap}
+.ws-foot .btn{flex:1 1 140px}
+.ws-conf{position:fixed;left:50%;top:34%;pointer-events:none;z-index:120}
+.ws-conf i{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:wsConf calc(var(--dur-3)*3) var(--ease) forwards}
+@keyframes wsConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rt))}}
+.ws-rchip{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:700;background:var(--surface-2);color:var(--ink-2);flex:none;transition:transform var(--dur-1)}
+.ws-rchip:active{transform:scale(.96)}
+.ws-rchip.owner{background:var(--accent-soft);color:var(--warn)}.ws-rchip.admin{background:var(--info-soft);color:var(--info)}.ws-rchip.editor{background:var(--primary-soft);color:var(--primary)}
+.ws-rchip.static{pointer-events:none}
+.ws-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:wsSpin .8s linear infinite;flex:none}
+@keyframes wsSpin{to{transform:rotate(360deg)}}
+.ws-optrow{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);min-height:var(--touch);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);width:100%;text-align:left;transition:box-shadow var(--dur-1),background var(--dur-1)}
+.ws-optrow.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.ws-optrow.lock{opacity:.55}
+.ws-optrow .radio{margin-top:2px}
+body[data-offline="1"] .ws-net{opacity:.5}
+.ws-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ws-avs{display:flex;align-items:center;gap:var(--s3)}
+@media (min-width:840px){.ws-page{max-width:640px}}
+</style>
+<style>
+.iv-qrbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--s3);padding:var(--s5);border-radius:var(--r-xl);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+/* QR cần nền trắng, mô-đun đen cố định ở cả giao diện tối để máy quét đọc được */
+.iv-qr{width:min(220px,62vw);aspect-ratio:1;background:#fff;border-radius:16px;padding:8px;position:relative;transition:filter var(--dur-3),opacity var(--dur-3)}
+.iv-qr svg{width:100%;height:100%;display:block}
+.iv-qr rect{fill:#111;opacity:0;animation:ivQ var(--dur-3) var(--ease) forwards}
+@keyframes ivQ{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.iv-qr svg rect{transform-box:fill-box;transform-origin:center}
+.iv-qr.stale{filter:blur(5px);opacity:.35}
+.iv-qrmsg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:var(--s4);font-weight:700;color:var(--ink);z-index:2}
+.iv-qrbox.stale .iv-qrmsg{display:flex}
+.iv-link{display:flex;align-items:center;gap:var(--s2);width:100%;padding:var(--s2) var(--s2) var(--s2) var(--s4);border-radius:var(--r-pill);background:var(--surface-2)}
+.iv-link code{font-family:var(--font-mono);font-size:var(--t-sm);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iv-copy{min-width:48px;transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.iv-copy.ok{background:var(--success);color:#fff;transform:scale(1.04)}
+.iv-cd{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-sm);font-weight:650;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.iv-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.iv-chip{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 4px 0 var(--s3);border-radius:var(--r-pill);background:var(--primary-soft);color:var(--primary);font-weight:650;font-size:var(--t-sm);max-width:100%;animation:wsPop var(--dur-3) var(--ease-spring)}
+.iv-chip span{overflow:hidden;text-overflow:ellipsis}
+.iv-chip button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.iv-pr{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3) var(--s2) var(--s4);min-height:64px;background:var(--surface)}
+.iv-pr+.iv-pr{box-shadow:inset 0 1px 0 var(--line)}
+.iv-pr.fresh{animation:ivFresh calc(var(--dur-3)*3) var(--ease)}
+@keyframes ivFresh{0%{background:var(--primary-soft)}100%{background:var(--surface)}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-WS-MEMBERS" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Mời thành viên" data-en="Invite members" data-ja="メンバーを招待">Mời thành viên</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Cần có mạng — liên kết mời phải đăng ký với máy chủ" data-en="Needs a connection — invite links are registered on our server" data-ja="ネットワークが必要です — 招待リンクはサーバーに登録されます">Cần có mạng — liên kết mời phải đăng ký với máy chủ</span></div>
+
+  <div class="content pad" id="ivNo"></div>
+
+  <div class="content nopad-bottom" id="ivMain">
+   <div class="ws-page" style="padding:0 var(--s4)">
+    <div class="tabs" id="ivTabs" style="margin:0 calc(var(--s4)*-1)"><button class="on" data-pane="paLink" data-vi="Liên kết" data-en="Link" data-ja="リンク">Liên kết</button><button data-pane="paMail" data-vi="Email" data-en="Email" data-ja="メール">Email</button></div>
+
+    <div class="pane mt4" id="paLink" data-in="ivTabs">
+      <div class="iv-qrbox stale" id="ivBox">
+        <div class="iv-qr stale" id="ivQr"></div>
+        <div class="iv-qrmsg" id="ivQrMsg"></div>
+        <div class="iv-link"><code id="ivUrl">teamnotes.example/j/········</code><button class="btn tonal iv-copy ws-net" id="ivCopy" aria-label="Sao chép liên kết" data-al-vi="Sao chép liên kết" data-al-en="Copy link" data-al-ja="リンクをコピー"><i data-icon="copy" data-c="sm"></i><span id="ivCopyT" data-vi="Sao chép" data-en="Copy" data-ja="コピー">Sao chép</span></button></div>
+        <div class="iv-cd"><i data-icon="clock" data-c="sm"></i><span id="ivCd"></span></div>
+      </div>
+
+      <div class="ws-sec" data-vi="Người tham gia sẽ là" data-en="People who join will be" data-ja="参加者のロール">Người tham gia sẽ là</div>
+      <div class="segmented" id="ivRole"><button data-r="editor" class="on" data-vi="Chỉnh sửa" data-en="Editor" data-ja="編集者">Chỉnh sửa</button><button data-r="commenter" data-vi="Bình luận" data-en="Commenter" data-ja="コメント可">Bình luận</button><button data-r="viewer" data-vi="Chỉ xem" data-en="Viewer" data-ja="閲覧者">Chỉ xem</button></div>
+      <p class="t-sm soft mt2" id="ivRoleD"></p>
+      <p class="t-xs muted mt2"><span data-vi="Muốn mời làm Quản trị viên? " data-en="Want to invite an Admin? " data-ja="管理者として招待するには ">Muốn mời làm Quản trị viên? </span><button class="primary bold" id="ivToMail" style="min-height:44px" data-vi="Dùng email" data-en="Use email" data-ja="メールを使う">Dùng email</button></p>
+
+      <div class="ws-sec" data-vi="Hết hạn sau" data-en="Expires after" data-ja="有効期限">Hết hạn sau</div>
+      <div class="segmented" id="ivExp"><button data-d="1" data-vi="1 ngày" data-en="1 day" data-ja="1日">1 ngày</button><button data-d="7" class="on" data-vi="7 ngày" data-en="7 days" data-ja="7日">7 ngày</button><button data-d="30" data-vi="30 ngày" data-en="30 days" data-ja="30日">30 ngày</button></div>
+      <div class="ws-note info mt4"><i data-icon="info" data-c="sm"></i><span data-vi="Ai có liên kết đều tham gia được cho tới khi hết hạn hoặc bị thu hồi. Hãy gửi cho đúng người." data-en="Anyone with the link can join until it expires or is revoked. Send it to the right people." data-ja="リンクを持つ人は期限切れか無効化されるまで参加できます。送る相手にご注意ください。">Ai có liên kết đều tham gia được cho tới khi hết hạn hoặc bị thu hồi. Hãy gửi cho đúng người.</span></div>
+      <button class="btn block tonal mt4" data-go="SCR-WS-INVITE-LINKS"><i data-icon="link" data-c="sm"></i><span data-vi="Quản lý các liên kết đã tạo" data-en="Manage existing links" data-ja="作成済みリンクを管理">Quản lý các liên kết đã tạo</span></button>
+    </div>
+
+    <div class="pane mt4 hide" id="paMail" data-in="ivTabs">
+      <div class="field">
+        <label for="ivEm" data-vi="Email người được mời" data-en="Invitee email" data-ja="招待する人のメール">Email người được mời</label>
+        <div class="row"><input class="input grow" id="ivEm" type="email" inputmode="email" autocomplete="off" autocapitalize="off" data-ph-vi="ten@example.com" data-ph-en="name@example.com" data-ph-ja="name@example.com" placeholder="ten@example.com"><button class="btn tonal" id="ivAdd" aria-label="Thêm email" data-al-vi="Thêm email" data-al-en="Add email" data-al-ja="メールを追加"><i data-icon="plus" data-c="sm"></i><span data-vi="Thêm" data-en="Add" data-ja="追加">Thêm</span></button></div>
+        <span class="hint error hide" id="ivErr"></span>
+      </div>
+      <div class="iv-chips mt2" id="ivChips"></div>
+
+      <div class="ws-sec" data-vi="Vai trò" data-en="Role" data-ja="ロール">Vai trò</div>
+      <div class="segmented" id="ivMailRole" style="flex-wrap:wrap"></div>
+      <p class="t-sm soft mt2" id="ivMailRoleD"></p>
+      <button class="btn primary block mt4 ws-net disabled" id="ivSend"><i data-icon="mail" data-c="sm"></i><span id="ivSendT"></span></button>
+
+      <div class="ws-sec" data-vi="Đang chờ phản hồi" data-en="Pending" data-ja="返信待ち">Đang chờ phản hồi</div>
+      <div class="list" style="margin:0" id="ivPend"></div>
+    </div>
+    <div style="height:var(--s6)"></div>
+   </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>/* WS: thư viện dùng chung của khu 02 */
+(function(){
+var P=TCN.params,D=TCN.data;
+function t(o){return TCN.t(o)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var R=['owner','admin','editor','commenter','viewer'];
+var RN={owner:{vi:'Chủ sở hữu',en:'Owner',ja:'オーナー'},admin:{vi:'Quản trị viên',en:'Admin',ja:'管理者'},editor:{vi:'Người chỉnh sửa',en:'Editor',ja:'編集者'},commenter:{vi:'Người bình luận',en:'Commenter',ja:'コメント可'},viewer:{vi:'Người xem',en:'Viewer',ja:'閲覧者'}};
+var RD={
+ owner:{vi:'Quản lý mọi thứ: thành viên, gói, xóa không gian làm việc, chuyển quyền.',en:'Manages everything: members, plan, deleting the workspace, transferring ownership.',ja:'メンバー、プラン、削除、オーナー譲渡まですべて管理できます。'},
+ admin:{vi:'Quản lý thành viên và cài đặt chung; không xóa được không gian làm việc.',en:'Manages members and general settings; can’t delete the workspace.',ja:'メンバーと共通設定を管理。ワークスペースの削除はできません。'},
+ editor:{vi:'Tạo, sửa, xóa ghi chú, sự kiện và công việc.',en:'Creates, edits and deletes notes, events and tasks.',ja:'ノート・予定・タスクの作成、編集、削除ができます。'},
+ commenter:{vi:'Đọc mọi thứ và bình luận; không sửa nội dung.',en:'Reads everything and comments; can’t edit content.',ja:'すべて閲覧しコメントできます。内容の編集はできません。'},
+ viewer:{vi:'Chỉ đọc.',en:'Read-only.',ja:'閲覧のみ。'}};
+var WSL=[
+ {id:'w1',name:'Studio Hoa Mai',short:'H',color:'var(--c1)',members:6,role:'owner',unread:3,cached:true,notes:24,events:58},
+ {id:'w2',name:'Kuma 開発チーム',short:'K',color:'var(--c3)',members:4,role:'editor',unread:12,cached:true,notes:41,events:19},
+ {id:'w3',name:'Gia đình',short:'G',color:'var(--c5)',members:3,role:'admin',unread:0,cached:false,notes:9,events:23}];
+var PENDING=[{id:'p1',email:'hung.vo@example.com',role:'editor',when:{vi:'Gửi 2 giờ trước',en:'Sent 2 hours ago',ja:'2時間前に送信'}},{id:'p2',email:'yamada@example.com',role:'viewer',when:{vi:'Gửi hôm qua',en:'Sent yesterday',ja:'昨日送信'}}];
+function store(k,v){try{if(v===undefined){var s=localStorage.getItem('tcnp-ws-'+k);if(!s)return null;var o=JSON.parse(s);if(Date.now()-o.ts>20*60000){localStorage.removeItem('tcnp-ws-'+k);return null}return o.v}localStorage.setItem('tcnp-ws-'+k,JSON.stringify({v:v,ts:Date.now()}))}catch(e){return null}}
+function roleMap(){var m=store('roles')||{},o={};D.users.forEach(function(u){o[u.id]=m[u.id]||u.role});return o}
+function meId(){var m=roleMap(),pref={owner:'u1',admin:'u2',editor:'u3',commenter:'u4',viewer:'u5'}[P.role]||'u1';if(m[pref]===P.role)return pref;var f=D.users.filter(function(u){return m[u.id]===P.role})[0];return f?f.id:pref}
+function setRole(id,r){var m=store('roles')||{};m[id]=r;store('roles',m)}
+function members(){var m=roleMap();return D.users.map(function(u){return Object.assign({},u,{role:m[u.id]})})}
+function cur(){var id=store('cur');return WSL.filter(function(w){return w.id===id})[0]||WSL[0]}
+function tile(w,sz){var inner=w.icon?TCN.icon(w.icon):esc(w.short);return '<span class="ws-tile" style="--sz:'+(sz||48)+'px;background:'+w.color+'">'+inner+'</span>'}
+function rname(r){return t(RN[r])}
+function rbadge(r){return '<span class="role-badge '+r+'">'+(r==='owner'?TCN.icon('crown','sm')+' ':'')+rname(r)+'</span>'}
+function offline(){return P.offline==='1'}
+function needNet(){TCN.toast({vi:'Cần có mạng để thực hiện thao tác này',en:'You need to be online for this',ja:'この操作にはネットワーク接続が必要です'})}
+function noPerm(){TCN.toast({vi:'Bạn không có quyền thực hiện thao tác này',en:'You don’t have permission to do this',ja:'この操作の権限がありません'})}
+function cd(ms){if(ms<=0)return t({vi:'Đã hết hạn',en:'Expired',ja:'期限切れ'});var s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);s%=60;function p(n){return (n<10?'0':'')+n}var b=p(h)+':'+p(m)+':'+p(s);return d>0?d+t({vi:' ngày ',en:'d ',ja:'日 '})+b:b}
+function confetti(){var host=document.createElement('div');host.className='ws-conf';var cs=['--c1','--c2','--c3','--c4','--c5','--c6','--c7'],h='';for(var i=0;i<26;i++){var a=Math.random()*Math.PI*2,d=90+Math.random()*130;h+='<i style="--c:var('+cs[i%cs.length]+');--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d-40+Math.random()*120)+'px;--rt:'+Math.round(Math.random()*540-270)+'deg;animation-delay:'+Math.round(Math.random()*120)+'ms"></i>'}host.innerHTML=h;document.body.appendChild(host);setTimeout(function(){host.remove()},1800)}
+function empty(icon,title,text,tone){var st=tone==='danger'?' style="background:var(--danger-soft);color:var(--danger)"':tone==='warn'?' style="background:var(--warn-soft);color:var(--warn)"':'';return '<div class="empty"><div class="art"'+st+'>'+TCN.icon(icon,'lg')+'</div><h3>'+t(title)+'</h3><p>'+t(text)+'</p></div>'}
+function note(icon,text,tone){return '<div class="ws-note '+(tone||'')+'">'+TCN.icon(icon,'sm')+'<span>'+t(text)+'</span></div>'}
+window.WS={R:R,RN:RN,RD:RD,WSL:WSL,PENDING:PENDING,store:store,roleMap:roleMap,meId:meId,setRole:setRole,members:members,cur:cur,tile:tile,rname:rname,rbadge:rbadge,offline:offline,needNet:needNet,noPerm:noPerm,cd:cd,confetti:confetti,empty:empty,note:note,esc:esc,t:t};
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},P=TCN.params;
+var role='editor',days=7,made=false,exp=0,tick=null,mail=[],mailRole='editor',pend=WS.PENDING.map(function(p){return {id:p.id,email:p.email,role:p.role,when:p.when}});
+function noperm(){return P.state==='noperm'||!TCN.can('admin')}
+/* ---- QR minh họa: ma trận giả ổn định theo mã, có 3 ô định vị ---- */
+function qr(seed){
+  var N=25,s=2166136261,i,x,y,m=[];
+  for(i=0;i<seed.length;i++){s=Math.imul(s^seed.charCodeAt(i),16777619)>>>0}
+  function rnd(){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}
+  for(y=0;y<N;y++){m[y]=[];for(x=0;x<N;x++)m[y][x]=rnd()<.47?1:0}
+  function finder(ox,oy){for(y=-1;y<=7;y++)for(x=-1;x<=7;x++){var X=ox+x,Y=oy+y;if(X<0||Y<0||X>=N||Y>=N)continue;var on=x>=0&&x<=6&&y>=0&&y<=6&&(x===0||x===6||y===0||y===6||(x>=2&&x<=4&&y>=2&&y<=4));m[Y][X]=on?1:0}}
+  finder(0,0);finder(N-7,0);finder(0,N-7);
+  for(y=0;y<5;y++)for(x=0;x<5;x++)m[N-9+y][N-9+x]=(x===0||x===4||y===0||y===4||(x===2&&y===2))?1:0;
+  for(i=8;i<N-8;i++){m[6][i]=i%2?0:1;m[i][6]=i%2?0:1}
+  var h='<svg viewBox="-1 -1 '+(N+2)+' '+(N+2)+'" role="img" aria-label="QR">',k=0;
+  for(y=0;y<N;y++)for(x=0;x<N;x++)if(m[y][x]){h+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" style="animation-delay:'+Math.round((x+y)*14)+'ms"/>';k++}
+  return h+'</svg>';
+}
+function code(){var a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='';for(var i=0;i<8;i++)c+=a.charAt(Math.floor(Math.random()*a.length));return c}
+function rdesc(){var d=WS.t(WS.RD[role]);$('ivRoleD').textContent=d}
+function stale(){
+  made=false;$('ivBox').classList.add('stale');$('ivQr').classList.add('stale');
+  $('ivQrMsg').textContent=WS.t({vi:'Chạm “Tạo liên kết” bên dưới',en:'Tap “Create link” below',ja:'下の「リンクを作成」をタップ'});
+  clearInterval(tick);$('ivCd').textContent=WS.t({vi:'Chưa tạo liên kết',en:'No link yet',ja:'リンクは未作成'});
+  $('ivUrl').textContent='teamnotes.example/j/········';
+  $('ivCopy').classList.add('disabled');$('ivMk').classList.remove('hide');
+}
+function tickCd(){var ms=exp-Date.now();$('ivCd').textContent=WS.t({vi:'Hết hạn sau ',en:'Expires in ',ja:'有効期限まで '})+WS.cd(ms)}
+function make(){
+  if(WS.offline()){WS.needNet();return}
+  var c=code();$('ivQr').innerHTML=qr(c+role+days);
+  $('ivUrl').textContent='teamnotes.example/j/'+c;
+  $('ivBox').classList.remove('stale');$('ivQr').classList.remove('stale');made=true;
+  exp=Date.now()+days*86400000-1000;tickCd();clearInterval(tick);tick=setInterval(tickCd,1000);
+  $('ivCopy').classList.remove('disabled');$('ivMk').classList.add('hide');
+  TCN.goal('invite-link-created');
+  TCN.toast({vi:'Đã tạo liên kết mời',en:'Invite link created',ja:'招待リンクを作成しました'});
+}
+/* ---- email ---- */
+function valid(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)}
+function isMember(e){return TCN.data.users.some(function(u){return u.email.toLowerCase()===e})||pend.some(function(p){return p.email===e})}
+function chips(){
+  TCN.render('#ivChips',mail.map(function(e,i){return '<span class="iv-chip"><span>'+WS.esc(e)+'</span><button data-rm="'+i+'" aria-label="'+WS.t({vi:'Bỏ ',en:'Remove ',ja:'削除 '})+WS.esc(e)+'">'+TCN.icon('x','sm')+'</button></span>'}).join(''));
+  $('ivSendT').textContent=mail.length?WS.t({vi:'Gửi lời mời ('+mail.length+')',en:'Send invitations ('+mail.length+')',ja:'招待を送信（'+mail.length+'）'}):WS.t({vi:'Thêm ít nhất một email',en:'Add at least one email',ja:'メールを1件以上追加'});
+  $('ivSend').classList.toggle('disabled',!mail.length);
+}
+function add(){
+  var v=$('ivEm').value.trim().toLowerCase(),e=$('ivErr'),msg='';
+  if(!v)return;
+  if(!valid(v))msg=WS.t({vi:'Email chưa hợp lệ — kiểm tra lại dấu @ và tên miền',en:'That email doesn’t look right — check the @ and domain',ja:'メールアドレスが正しくありません。@とドメインを確認してください'});
+  else if(isMember(v))msg=WS.t({vi:v+' đã là thành viên hoặc đang được mời',en:v+' is already a member or invited',ja:v+'はすでにメンバーか招待済みです'});
+  e.textContent=msg;e.classList.toggle('hide',!msg);$('ivEm').classList.toggle('error',!!msg);
+  if(msg){$('ivEm').classList.add('ws-shake');setTimeout(function(){$('ivEm').classList.remove('ws-shake')},400);return}
+  if(mail.indexOf(v)<0)mail.push(v);$('ivEm').value='';chips();$('ivEm').focus();
+}
+function mailRoles(){
+  var opts=['editor','commenter','viewer'];if(TCN.can('owner'))opts.unshift('admin');
+  if(opts.indexOf(mailRole)<0)mailRole='editor';
+  TCN.render('#ivMailRole',opts.map(function(r){return '<button data-mr="'+r+'" class="'+(r===mailRole?'on':'')+'" style="flex:1 1 auto;padding:0 var(--s3)">'+WS.rname(r)+'</button>'}).join(''));
+  $('ivMailRoleD').textContent=WS.t(WS.RD[mailRole])+(TCN.can('owner')?'':WS.t({vi:' (Quản trị viên chỉ do Chủ sở hữu mời.)',en:' (Only the Owner can invite Admins.)',ja:'（管理者を招待できるのはオーナーのみです。）'}));
+}
+function pending(){
+  var h=pend.map(function(p){return '<div class="iv-pr'+(p.fresh?' fresh':'')+'" data-p="'+p.id+'"><span class="avatar" style="background:var(--surface-3);color:var(--ink-2)">'+TCN.icon('mail','sm')+'</span><span class="grow"><span class="bold ellipsis" style="display:block">'+WS.esc(p.email)+'</span><span class="t-xs muted">'+WS.rbadge(p.role)+' · '+WS.t(p.when)+'</span></span><button class="icon-btn" data-re="'+p.id+'" aria-label="'+WS.t({vi:'Gửi lại',en:'Resend',ja:'再送'})+'">'+TCN.icon('refresh','sm')+'</button><button class="icon-btn" data-rv="'+p.id+'" aria-label="'+WS.t({vi:'Thu hồi',en:'Revoke',ja:'取り消し'})+'">'+TCN.icon('x','sm')+'</button></div>'}).join('');
+  if(!pend.length)h='<div class="t-sm muted tc" style="padding:var(--s5)">'+WS.t({vi:'Không có lời mời nào đang chờ',en:'No pending invitations',ja:'返信待ちの招待はありません'})+'</div>';
+  TCN.render('#ivPend',h);
+}
+function send(){
+  if(WS.offline()){WS.needNet();return}
+  if(!mail.length)return;
+  var b=$('ivSend'),old=b.innerHTML;b.innerHTML='<span class="ws-spin"></span>';
+  setTimeout(function(){
+    mail.forEach(function(e,i){pend.unshift({id:'n'+Date.now()+i,email:e,role:mailRole,when:{vi:'Vừa gửi',en:'Just sent',ja:'たった今送信'},fresh:true})});
+    var n=mail.length;mail=[];b.innerHTML=old;TCN.icons(b);chips();pending();TCN.goal('invite-sent');
+    TCN.toast({vi:'Đã gửi '+n+' lời mời',en:n+' invitation(s) sent',ja:n+'件の招待を送信しました'});
+  },800);
+}
+document.addEventListener('click',function(e){
+  var r=e.target.closest('#ivRole button');if(r){role=r.getAttribute('data-r');rdesc();if(made)stale()}
+  var d=e.target.closest('#ivExp button');if(d){days=+d.getAttribute('data-d');if(made)stale()}
+  var mr=e.target.closest('#ivMailRole button');if(mr){mailRole=mr.getAttribute('data-mr');mailRoles()}
+  var rm=e.target.closest('[data-rm]');if(rm){mail.splice(+rm.getAttribute('data-rm'),1);chips()}
+  var re=e.target.closest('[data-re]');if(re){if(WS.offline()){WS.needNet();return}var p=pend.filter(function(x){return x.id===re.getAttribute('data-re')})[0];if(p){p.when={vi:'Vừa gửi lại',en:'Just resent',ja:'再送しました'};pending();TCN.toast({vi:'Đã gửi lại tới '+p.email,en:'Resent to '+p.email,ja:p.email+'に再送しました'})}}
+  var rv=e.target.closest('[data-rv]');if(rv){if(WS.offline()){WS.needNet();return}var id=rv.getAttribute('data-rv'),idx=pend.map(function(x){return x.id}).indexOf(id),it=pend[idx];if(it){pend.splice(idx,1);pending();TCN.toast({vi:'Đã thu hồi lời mời '+it.email,en:'Invitation to '+it.email+' revoked',ja:it.email+'への招待を取り消しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){pend.splice(idx,0,it);pending()},ms:5000})}}
+});
+$('ivAdd').addEventListener('click',add);
+$('ivEm').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===','){e.preventDefault();add()}});
+$('ivEm').addEventListener('input',function(){$('ivErr').classList.add('hide');$('ivEm').classList.remove('error')});
+$('ivSend').addEventListener('click',send);
+$('ivToMail').addEventListener('click',function(){var b=document.querySelector('#ivTabs button[data-pane="paMail"]');if(b)b.click()});
+$('ivCopy').addEventListener('click',function(){
+  if(!made)return;var b=this;
+  try{navigator.clipboard&&navigator.clipboard.writeText('https://'+$('ivUrl').textContent)}catch(_){}
+  b.classList.add('ok');b.querySelector('svg').outerHTML=TCN.icon('check','sm');$('ivCopyT').textContent=WS.t({vi:'Đã sao chép',en:'Copied',ja:'コピーしました'});
+  setTimeout(function(){b.classList.remove('ok');b.querySelector('svg').outerHTML=TCN.icon('copy','sm');$('ivCopyT').textContent=WS.t({vi:'Sao chép',en:'Copy',ja:'コピー'})},1700);
+});
+function shell(){
+  var np=noperm();
+  $('ivMain').classList.toggle('hide',np);$('ivNo').classList.toggle('hide',!np);
+  if(np){TCN.render('#ivNo','<div class="ws-page">'+WS.empty('lock',{vi:'Chỉ Quản trị viên mới mời được',en:'Only Admins can invite',ja:'招待できるのは管理者以上です'},{vi:'Bạn là '+WS.rname(P.role)+' nên chưa có nút mời. Hãy nhờ Quản trị viên hoặc Chủ sở hữu.',en:'You are '+WS.rname(P.role)+', so there’s no invite button. Ask an Admin or the Owner.',ja:'あなたは'+WS.rname(P.role)+'のため招待ボタンはありません。管理者かオーナーに依頼してください。'})+'<div class="tc"><button class="btn tonal" data-back="SCR-WS-MEMBERS">'+WS.t({vi:'Về danh sách thành viên',en:'Back to members',ja:'メンバー一覧へ'})+'</button></div></div>')}
+}
+/* nút tạo liên kết nằm trong pane liên kết */
+var mk=document.createElement('button');mk.className='btn primary block mt4 ws-net';mk.id='ivMk';mk.innerHTML=TCN.icon('link','sm')+'<span></span>';
+$('ivBox').appendChild(mk);mk.addEventListener('click',make);
+function labels(){mk.lastChild.textContent=WS.t({vi:'Tạo liên kết mời',en:'Create invite link',ja:'招待リンクを作成'})}
+function refresh(){labels();rdesc();mailRoles();chips();pending();shell();if(!made){stale()}}
+window.addEventListener('tcn:params',refresh);
+refresh();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hồ sơ</title>
+<meta name="scr-id" content="SCR-AUTH-PROFILE">
+<meta name="scr-title" content="Hồ sơ">
+<meta name="scr-area" content="01-onboarding-auth">
+<meta name="scr-us" content="US-0104">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,other,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* ===== khu AUTH: kiểu dùng chung (tiền tố au-) ===== */
+.au-stage{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.au-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.au-bg i:nth-child(1){width:62vmin;height:62vmin;left:-16vmin;top:-14vmin;background:var(--primary-soft);animation:au-drift 14s ease-in-out infinite alternate}
+.au-bg i:nth-child(2){width:50vmin;height:50vmin;right:-14vmin;bottom:6vmin;background:var(--accent-soft);animation:au-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes au-drift{to{transform:translate(6vmin,4vmin) scale(1.12)}}
+.au-col{width:100%;max-width:460px;margin:0 auto;padding:var(--s4) var(--s5)}
+.au-col.wide{max-width:960px}
+.au-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4)}
+.au-brand{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.au-h1{font-size:var(--t-display);font-weight:780;letter-spacing:-.025em;line-height:1.12}
+.au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
+@keyframes au-draw{to{stroke-dashoffset:0}}
+.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-rise{animation:au-rise .6s var(--ease) both}
+@keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
+@keyframes au-rot{to{transform:rotate(360deg)}}
+.au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
+.au-prov:active,.au-prov.press{transform:scale(.97)}
+.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
+.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
+:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov[disabled]{opacity:.55;pointer-events:none}
+.au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.au-note>svg{margin-top:1px;color:var(--ink-3)}
+.au-note.warn{background:var(--warn-soft);color:var(--warn)}.au-note.warn>svg{color:var(--warn)}
+.au-note.danger{background:var(--danger-soft);color:var(--danger)}.au-note.danger>svg{color:var(--danger)}
+.au-note.ok{background:var(--success-soft);color:var(--success)}.au-note.ok>svg{color:var(--success)}
+.au-note.info{background:var(--info-soft);color:var(--info)}.au-note.info>svg{color:var(--info)}
+.au-sim{margin-top:var(--s6);border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);color:var(--ink-3)}
+.au-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.au-sim summary::-webkit-details-marker{display:none}
+.au-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.au-bar .btn{flex:1 1 150px}
+.au-pop{animation:au-pop .5s var(--ease-spring) both}
+@keyframes au-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.au-shake{animation:au-shake .42s ease}
+@keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.run{background:transparent;color:var(--primary)}
+.au-tick.fail{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+:root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+
+.pf-hero{display:flex;align-items:center;gap:var(--s4)}
+.pf-av{position:relative;border-radius:50%;flex:none;min-width:96px;min-height:96px}
+.pf-av .avatar{transition:background var(--dur-3),transform var(--dur-2) var(--ease-spring)}.pf-av:active .avatar{transform:scale(.95)}
+.pf-cam{position:absolute;right:-2px;bottom:-2px;width:36px;height:36px;border-radius:50%;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-2)}
+.pf-clocks{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);flex-wrap:wrap}
+.pf-time{font:700 var(--t-title) var(--font-mono);letter-spacing:-.02em}
+.pf-sws{display:flex;gap:var(--s2);flex-wrap:wrap}
+.pf-sw{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--surface),0 0 0 1.5px var(--line);transition:transform var(--dur-2) var(--ease-spring)}.pf-sw:active{transform:scale(.9)}
+.pf-ro .input,.pf-ro .select{pointer-events:none;background:var(--surface-2)}
+#pfBar{transition:transform var(--dur-3) var(--ease)}#pfBar.off{display:none}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+<header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Hồ sơ" data-en="Profile" data-ja="プロフィール">Hồ sơ</h1></header>
+<div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — thay đổi lưu trên máy, đồng bộ khi có mạng" data-en="Offline — changes stay on this device and sync when you’re online" data-ja="オフライン — 変更は端末に保存され、接続後に同期されます">Ngoại tuyến — thay đổi lưu trên máy, đồng bộ khi có mạng</span></div>
+<div class="content"><div class="au-col" style="padding-top:var(--s2)">
+ <div class="pf-hero"><button class="pf-av" id="pfAvBtn" data-open="sAv" aria-label="Đổi ảnh đại diện" data-al-vi="Đổi ảnh đại diện" data-al-en="Change profile photo" data-al-ja="プロフィール写真を変更"><span class="avatar xl" id="pfAv" style="background:var(--primary)">Q</span><span class="pf-cam" id="pfCam"><i data-icon="camera" data-c="sm"></i></span></button>
+  <div class="grow"><div class="t-title ellipsis" id="pfTitle">Quân Phạm</div><div class="row gap2 mt2 wrap"><span class="role-badge owner" id="pfRole"></span><span class="badge success"><i data-icon="check" data-c="sm"></i>Google</span></div></div></div>
+
+ <div class="au-note info hide mt4" id="pfOther"><i data-icon="eye" data-c="sm"></i><span><span data-vi="Bạn đang xem hồ sơ của một thành viên cùng không gian — chỉ đọc." data-en="You’re viewing a teammate’s profile in your workspace — read only." data-ja="同じワークスペースのメンバーのプロフィールです（閲覧のみ）。">Bạn đang xem hồ sơ của một thành viên cùng không gian — chỉ đọc.</span></span></div>
+
+ <div class="col mt4" style="gap:var(--s4)" id="pfForm">
+  <div class="field"><label for="pfName"><span data-vi="Tên hiển thị" data-en="Display name" data-ja="表示名">Tên hiển thị</span></label><input class="input" id="pfName" value="Quân Phạm" autocomplete="off"><div class="row"><span class="hint error hide" id="pfErr"></span><span class="grow"></span><span class="hint" id="pfCnt">10/40</span></div></div>
+  <div class="field"><label><span data-vi="Email" data-en="Email" data-ja="メール">Email</span></label><div class="input row" style="background:var(--surface-2)"><i data-icon="mail" data-c="sm"></i><span class="grow ellipsis" id="pfMail">quan@example.com</span><i data-icon="lock" data-c="sm"></i></div><span class="hint" id="pfMailH"><span data-vi="Lấy từ tài khoản Google, không sửa ở đây." data-en="Comes from your Google account; not editable here." data-ja="Googleアカウントの情報です。ここでは編集できません。">Lấy từ tài khoản Google, không sửa ở đây.</span></span></div>
+  <div class="field"><label><span data-vi="Ngôn ngữ" data-en="Language" data-ja="言語">Ngôn ngữ</span></label><div class="segmented" id="pfLang"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="ja">日本語</button></div><span class="hint"><span data-vi="Cùng một giá trị với Cài đặt › Ngôn ngữ." data-en="Same value as Settings › Language." data-ja="設定の「言語」と同じ値です。">Cùng một giá trị với Cài đặt › Ngôn ngữ.</span></span></div>
+  <div class="field"><label for="pfTz"><span data-vi="Múi giờ" data-en="Time zone" data-ja="タイムゾーン">Múi giờ</span></label>
+   <select class="select" id="pfTz"><option value="Asia/Ho_Chi_Minh">Hà Nội · Asia/Ho_Chi_Minh (UTC+7)</option><option value="Asia/Tokyo">東京 · Asia/Tokyo (UTC+9)</option><option value="Asia/Singapore">Singapore (UTC+8)</option><option value="UTC">UTC</option></select>
+   <div class="pf-clocks"><div><div class="t-xs muted" id="pfC1n"></div><div class="pf-time" id="pfC1">--:--</div></div><i data-icon="arrow_r" data-c="sm"></i><div><div class="t-xs muted">東京</div><div class="pf-time" id="pfC2">--:--</div></div><div class="t-xs muted grow tc" id="pfDiff"></div></div></div>
+ </div>
+
+ <div class="col mt6" id="pfZone" style="gap:var(--s2)">
+  <div class="section-h" style="padding-left:0"><span data-vi="Tài khoản" data-en="Account" data-ja="アカウント">Tài khoản</span></div>
+  <button class="btn outline block" data-go="SCR-AUTH-LOGOUT" data-t="up"><i data-icon="logout" data-c="sm"></i><span data-vi="Đăng xuất" data-en="Sign out" data-ja="ログアウト">Đăng xuất</span></button>
+  <button class="btn danger-soft block" data-go="SCR-AUTH-DELETE-INFO"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa tài khoản" data-en="Delete account" data-ja="アカウントを削除">Xóa tài khoản</span></button>
+ </div>
+</div></div>
+<div class="au-bar" id="pfBar"><button class="btn text" id="pfReset" disabled><span data-vi="Hoàn tác" data-en="Undo" data-ja="元に戻す">Hoàn tác</span></button><button class="btn primary" id="pfSave" disabled><span data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</span></button></div>
+</div></div>
+<div class="sheet" id="sAv"><div class="grab"></div><div class="sheet-h"><span data-vi="Ảnh đại diện" data-en="Profile photo" data-ja="プロフィール写真">Ảnh đại diện</span></div><div class="sheet-body">
+ <div class="pf-sws"><button class="pf-sw" data-c="#0F766E" style="background:#0F766E" aria-label="#0F766E"></button><button class="pf-sw" data-c="#DB2777" style="background:#DB2777" aria-label="#DB2777"></button><button class="pf-sw" data-c="#2563EB" style="background:#2563EB" aria-label="#2563EB"></button><button class="pf-sw" data-c="#EA580C" style="background:#EA580C" aria-label="#EA580C"></button><button class="pf-sw" data-c="#7C3AED" style="background:#7C3AED" aria-label="#7C3AED"></button><button class="pf-sw" data-c="#CA8A04" style="background:#CA8A04" aria-label="#CA8A04"></button></div>
+ <div class="list flat mt4"><button class="list-item" data-close data-toast-vi="Mở máy ảnh (giả lập)" data-toast-en="Opening camera (simulated)" data-toast-ja="カメラを起動（シミュレーション）"><span class="lead"><i data-icon="camera"></i></span><span class="txt t1"><span data-vi="Chụp ảnh" data-en="Take photo" data-ja="写真を撮る">Chụp ảnh</span></span></button>
+ <button class="list-item" data-close data-toast-vi="Mở thư viện ảnh (giả lập)" data-toast-en="Opening photo library (simulated)" data-toast-ja="フォトライブラリを開く（シミュレーション）"><span class="lead"><i data-icon="image"></i></span><span class="txt t1"><span data-vi="Chọn từ thư viện" data-en="Choose from library" data-ja="ライブラリから選択">Chọn từ thư viện</span></span></button>
+ <button class="list-item" id="pfRmPhoto" data-close><span class="lead"><i data-icon="trash"></i></span><span class="txt t1"><span data-vi="Dùng chữ cái đầu của tên" data-en="Use my initial" data-ja="名前の頭文字を使う">Dùng chữ cái đầu của tên</span></span></button></div>
+ </div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+function AUREADY(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+function $1(s,r){return (r||document).querySelector(s)}
+function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+var orig={name:'Quân Phạm',lang:TCN.params.lang,tz:'Asia/Ho_Chi_Minh',color:'#0F766E'},cur=Object.assign({},orig),other=false;
+function tzTime(tz){try{return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz,hour12:false}).format(new Date())}catch(e){return '--:--'}}
+function offs(tz){try{var d=new Date();var f=function(z){return new Date(d.toLocaleString('en-US',{timeZone:z})).getTime()};return Math.round((f('Asia/Tokyo')-f(tz))/36e5)}catch(e){return 0}}
+function clocks(){var tz=$1('#pfTz').value;$1('#pfC1n').textContent=$1('#pfTz').options[$1('#pfTz').selectedIndex].text.split(' · ')[0].split(' (')[0];$1('#pfC1').textContent=tzTime(tz);$1('#pfC2').textContent=tzTime('Asia/Tokyo');var o=offs(tz);
+  $1('#pfDiff').textContent=o===0?L('Cùng giờ với Tokyo','Same time as Tokyo','東京と同じ時刻'):L('Tokyo '+(o>0?'hơn ':'kém ')+Math.abs(o)+' giờ','Tokyo is '+Math.abs(o)+'h '+(o>0?'ahead':'behind'),'東京は'+Math.abs(o)+'時間'+(o>0?'進んでいます':'遅れています'))}
+function validate(){var v=$1('#pfName').value.trim(),e=$1('#pfErr'),ok=true;
+  if(!v){e.textContent=L('Vui lòng nhập tên hiển thị','Please enter a display name','表示名を入力してください');ok=false}
+  else if(v.length>40){e.textContent=L('Tên quá dài (tối đa 40 ký tự)','Name is too long (40 characters max)','名前が長すぎます（最大40文字）');ok=false}
+  e.classList.toggle('hide',ok);$1('#pfName').classList.toggle('error',!ok);$1('#pfCnt').textContent=$1('#pfName').value.length+'/40';return ok}
+function dirty(){cur.name=$1('#pfName').value;cur.tz=$1('#pfTz').value;var d=cur.name!==orig.name||cur.lang!==orig.lang||cur.tz!==orig.tz||cur.color!==orig.color;
+  $1('#pfSave').disabled=!d;$1('#pfReset').disabled=!d;$1('#pfTitle').textContent=cur.name.trim()||'…';$1('#pfAv').textContent=(cur.name.trim()[0]||'?').toUpperCase();$1('#pfAv').style.background=cur.color}
+function langUi(){$a('#pfLang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===TCN.params.lang)})}
+$1('#pfName').addEventListener('input',function(){validate();dirty()});
+$1('#pfTz').addEventListener('change',function(){clocks();dirty()});
+$1('#pfLang').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur.lang=b.getAttribute('data-v');TCN.request({lang:cur.lang});langUi();dirty()});
+$a('.pf-sw').forEach(function(s){s.addEventListener('click',function(){cur.color=s.getAttribute('data-c');dirty();TCN.close()})});
+$1('#pfRmPhoto').addEventListener('click',function(){cur.color=orig.color;dirty()});
+$1('#pfReset').addEventListener('click',function(){$1('#pfName').value=orig.name;$1('#pfTz').value=orig.tz;cur=Object.assign({},orig);if(TCN.params.lang!==orig.lang)TCN.request({lang:orig.lang});validate();clocks();dirty();langUi()});
+$1('#pfSave').addEventListener('click',function(){
+  if(!validate()){$1('#pfName').classList.add('au-shake');setTimeout(function(){$1('#pfName').classList.remove('au-shake')},500);$1('#pfName').focus();return}
+  orig=Object.assign({},cur,{name:$1('#pfName').value.trim()});$1('#pfName').value=orig.name;dirty();TCN.goal('profile-saved');
+  TCN.toast(TCN.params.offline==='1'?{vi:'Đã lưu trên máy — sẽ đồng bộ khi có mạng',en:'Saved on this device — will sync when online',ja:'端末に保存しました。接続後に同期します'}:{vi:'Đã lưu hồ sơ',en:'Profile saved',ja:'プロフィールを保存しました'})});
+function applyOther(){
+  other=TCN.params.state==='other';
+  $1('#pfOther').classList.toggle('hide',!other);$1('#pfForm').classList.toggle('pf-ro',other);
+  $1('#pfZone').classList.toggle('hide',other);$1('#pfBar').classList.toggle('off',other);$1('#pfCam').classList.toggle('hide',other);
+  $1('#pfAvBtn').style.pointerEvents=other?'none':'';
+  if(other){$1('#pfName').value='田中 優子';$1('#pfMail').textContent='tanaka@example.com';$1('#pfTz').value='Asia/Tokyo';$1('#pfAv').style.background='#2563EB';$1('#pfAv').textContent='田';$1('#pfTitle').textContent='田中 優子';$1('#pfMailH').textContent=L('Hiển thị tên và ảnh cho thành viên cùng không gian.','Teammates in your workspace see name and photo.','同じワークスペースのメンバーに名前と写真が表示されます。');$a('#pfForm input,#pfForm select,#pfForm button').forEach(function(x){x.setAttribute('tabindex','-1')});$1('#pfRole').className='role-badge editor';$1('#pfRole').textContent=L('Người chỉnh sửa','Editor','編集者')}
+  else{$1('#pfRole').className='role-badge owner';$1('#pfRole').textContent=L('Chủ sở hữu','Owner','オーナー')}
+  if(TCN.params.state==='error'&&!other){$1('#pfName').value='';validate();dirty()}
+}
+window.addEventListener('tcn:params',function(){langUi();applyOther();clocks()});
+AUREADY(function(){var m=TCN.data.me;$1('#pfMail').textContent=m.email;validate();langUi();clocks();setInterval(clocks,20000);applyOther();dirty()});
+
+</script>
+</body>
+</html>

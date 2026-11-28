@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Báo cáo nội dung lạm dụng</title>
+<meta name="scr-id" content="SCR-SET-REPORT">
+<meta name="scr-title" content="Báo cáo nội dung lạm dụng">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1208">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,sent,error,noaccess">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-rs{min-height:56px}
+.sx-rs .t1{white-space:normal}
+.sx-rs.on{background:var(--primary-soft)}
+.sx-ctx{display:flex;gap:var(--s3);align-items:flex-start}
+.sx-ctx .li{width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink-2)}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-cnt{text-align:right;font-size:var(--t-xs);color:var(--ink-3);margin-top:4px}
+.sx-att{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2)}
+.sx-att .chip{min-height:44px;padding-right:4px}
+.sx-att .chip .rm{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.sx-att .th{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,var(--c2),var(--c1))}
+.sx-sendbar{padding:var(--s3) var(--s4);position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 24%);}
+.sx-sentv,.sx-sendv{display:none}
+.sx-sentv.show,.sx-sendv.show{display:flex}
+.sx-sendv{flex-direction:column;align-items:center;gap:var(--s4);padding:var(--s10) var(--s6);text-align:center}
+.sx-ring{width:56px;height:56px;border-radius:50%;border:5px solid var(--surface-3);border-top-color:var(--primary)}
+.sx-sentv{flex-direction:column;align-items:center;gap:var(--s3);padding:var(--s8) var(--s5);text-align:center}
+.sx-okc{width:96px;height:96px;border-radius:50%;background:var(--success-soft);color:var(--success);display:flex;align-items:center;justify-content:center;animation:sxpop var(--dur-3) var(--ease-spring) both}
+.sx-okc svg{width:48px;height:48px;stroke-dasharray:30;stroke-dashoffset:30;animation:sxdraw .5s .2s ease forwards}
+@keyframes sxdraw{to{stroke-dashoffset:0}}
+.sx-tkt{font:700 var(--t-h) var(--font-mono);letter-spacing:.04em;padding:var(--s2) var(--s4);background:var(--surface-2);border-radius:var(--r-md)}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Báo cáo nội dung lạm dụng" data-en="Report abuse" data-ja="不適切な内容を報告">Báo cáo nội dung lạm dụng</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — cần có mạng để gửi báo cáo" data-en="Offline — you need a connection to send a report" data-ja="オフライン — 報告の送信には接続が必要です">Ngoại tuyến — cần có mạng để gửi báo cáo</span></div>
+  <div class="banner danger hide" id="errBan"><i data-icon="alert" data-c="sm"></i><span data-vi="Chưa gửi được báo cáo. Nội dung bạn nhập vẫn còn, thử lại nhé." data-en="Couldn’t send the report. What you wrote is still here — try again." data-ja="報告を送信できませんでした。入力内容は残っています。もう一度お試しください。">Chưa gửi được báo cáo. Nội dung bạn nhập vẫn còn, thử lại nhé.</span></div>
+  <div class="content" id="scroller"><div class="sx-wrap">
+   <div data-state-show="noaccess"><div class="sx-noperm" ><div class="art"><i data-icon="lock" data-c="lg"></i></div><h3 data-vi="Không có lệnh Báo cáo cho nội dung này" data-en="No Report option for this content" data-ja="この内容には報告機能はありません">Không có lệnh Báo cáo cho nội dung này</h3><p data-vi="Bạn không có quyền xem nội dung đó nên không thể báo cáo nó." data-en="You don’t have access to view this content, so you can’t report it." data-ja="この内容を閲覧する権限がないため、報告できません。">Bạn không có quyền xem nội dung đó nên không thể báo cáo nó.</p><button class="btn tonal" data-go="SCR-SET-HOME"><span data-vi="Quay lại Cài đặt" data-en="Back to Settings" data-ja="設定に戻る">Quay lại Cài đặt</span></button></div></div>
+   <div data-state-hide="noaccess">
+    <div id="formV">
+     <p class="sx-lead" data-vi="Cho hỗ trợ biết nội dung hoặc người dùng nào đang gây hại. Mã nội dung và mã không gian được đính kèm tự động." data-en="Tell support which content or user is causing harm. The content ID and workspace ID are attached automatically." data-ja="どの内容・ユーザーに問題があるかをサポートにお知らせください。内容IDとワークスペースIDは自動で添付されます。">Cho hỗ trợ biết nội dung hoặc người dùng nào đang gây hại. Mã nội dung và mã không gian được đính kèm tự động.</p>
+     <div class="sx-sec"><div class="segmented" id="kind"><button class="on" data-k="note"><span data-vi="Ghi chú" data-en="Note" data-ja="ノート">Ghi chú</span></button><button data-k="cmt"><span data-vi="Bình luận" data-en="Comment" data-ja="コメント">Bình luận</span></button><button data-k="mem"><span data-vi="Thành viên" data-en="Member" data-ja="メンバー">Thành viên</span></button></div></div>
+     <div class="sx-gap"></div>
+     <div class="sx-sec"><div class="sx-card sx-ctx"><span class="li" id="ctxI"></span><div class="grow"><div class="bold" id="ctxT"></div><div class="t-sm soft" id="ctxS"></div><div class="sx-code mt2" id="ctxC"></div></div></div></div>
+     <div class="sx-h" data-vi="Lý do" data-en="Reason" data-ja="理由">Lý do</div>
+     <div class="sx-sec"><div class="list" role="radiogroup" id="reasons">
+       <button class="list-item opt sx-rs" data-group="reason" data-v="spam" role="radio" aria-checked="false"><span class="txt"><span class="t1" data-vi="Spam hoặc quảng cáo" data-en="Spam or advertising" data-ja="スパム・広告">Spam hoặc quảng cáo</span><span class="t2" style="display:block" data-vi="Liên kết lừa đảo, tin rác lặp lại" data-en="Scam links, repeated junk" data-ja="詐欺リンク、繰り返しの迷惑投稿">Liên kết lừa đảo, tin rác lặp lại</span></span><span class="trail"><span class="radio"></span></span></button>
+       <button class="list-item opt sx-rs" data-group="reason" data-v="harass" role="radio" aria-checked="false"><span class="txt"><span class="t1" data-vi="Quấy rối hoặc lăng mạ" data-en="Harassment or abuse" data-ja="嫌がらせ・誹謗中傷">Quấy rối hoặc lăng mạ</span><span class="t2" style="display:block" data-vi="Đe dọa, xúc phạm một người hoặc nhóm" data-en="Threats or insults toward a person or group" data-ja="個人や集団への脅し・侮辱">Đe dọa, xúc phạm một người hoặc nhóm</span></span><span class="trail"><span class="radio"></span></span></button>
+       <button class="list-item opt sx-rs" data-group="reason" data-v="inappr" role="radio" aria-checked="false"><span class="txt"><span class="t1" data-vi="Nội dung không phù hợp" data-en="Inappropriate content" data-ja="不適切なコンテンツ">Nội dung không phù hợp</span><span class="t2" style="display:block" data-vi="Bạo lực, khiêu dâm, nội dung gây hại" data-en="Violence, sexual or harmful content" data-ja="暴力的・性的・有害な内容">Bạo lực, khiêu dâm, nội dung gây hại</span></span><span class="trail"><span class="radio"></span></span></button>
+       <button class="list-item opt sx-rs" data-group="reason" data-v="privacy" role="radio" aria-checked="false"><span class="txt"><span class="t1" data-vi="Lộ thông tin cá nhân" data-en="Exposes personal information" data-ja="個人情報の漏えい">Lộ thông tin cá nhân</span><span class="t2" style="display:block" data-vi="Số điện thoại, địa chỉ, giấy tờ của người khác" data-en="Someone’s phone number, address or ID" data-ja="他人の電話番号・住所・身分証など">Số điện thoại, địa chỉ, giấy tờ của người khác</span></span><span class="trail"><span class="radio"></span></span></button>
+       <button class="list-item opt sx-rs" data-group="reason" data-v="other" role="radio" aria-checked="false"><span class="txt"><span class="t1" data-vi="Lý do khác" data-en="Something else" data-ja="その他">Lý do khác</span><span class="t2" style="display:block" data-vi="Mô tả ngắn ở ô ghi chú bên dưới" data-en="Describe it briefly in the note below" data-ja="下のメモに簡単に書いてください">Mô tả ngắn ở ô ghi chú bên dưới</span></span><span class="trail"><span class="radio"></span></span></button>
+     </div></div>
+     <div class="sx-h" data-vi="Ghi chú thêm (không bắt buộc)" data-en="Extra details (optional)" data-ja="補足（任意）">Ghi chú thêm (không bắt buộc)</div>
+     <div class="sx-sec"><textarea class="textarea" id="note" maxlength="500" placeholder="Điều gì đã xảy ra?" data-ph-vi="Điều gì đã xảy ra?" data-ph-en="What happened?" data-ph-ja="何が起きましたか？" aria-label="Ghi chú thêm" data-al-vi="Ghi chú thêm" data-al-en="Extra details" data-al-ja="補足"></textarea><div class="sx-cnt" id="cnt">0/500</div></div>
+     <div class="sx-h" data-vi="Ảnh chụp màn hình (tối đa 3)" data-en="Screenshots (up to 3)" data-ja="スクリーンショット（最大3枚）">Ảnh chụp màn hình (tối đa 3)</div>
+     <div class="sx-sec"><div class="sx-att" id="atts"></div><button class="btn outline sm mt2" id="addAtt"><i data-icon="image" data-c="sm"></i><span data-vi="Thêm ảnh chụp" data-en="Add screenshot" data-ja="画像を追加">Thêm ảnh chụp</span></button></div>
+     <div class="sx-gap"></div>
+     <div class="sx-sec"><div class="card tint"><div class="row" style="align-items:flex-start"><i data-icon="shield"></i><div class="t-sm"><b data-vi="Người bị báo cáo không biết ai đã gửi." data-en="The person you report won’t know it was you." data-ja="報告された相手には、誰が報告したか伝わりません。">Người bị báo cáo không biết ai đã gửi.</b> <span data-vi="(giả định PM, bộ phận pháp lý sẽ xác nhận)" data-en="(PM assumption, legal to confirm)" data-ja="（PMの想定。法務が確認予定）">(giả định PM, bộ phận pháp lý sẽ xác nhận)</span></div></div></div></div>
+     <div class="sx-gap"></div>
+     <div class="sx-sendbar"><button class="btn primary block disabled" id="btnSend"><i data-icon="flag" data-c="sm"></i><span data-vi="Gửi tới hỗ trợ" data-en="Send to support" data-ja="サポートに送信">Gửi tới hỗ trợ</span></button><p class="sx-mini tc mt2" id="sendHint"></p></div>
+    </div>
+    <div class="sx-sendv" id="sendV" role="status"><div class="sx-ring sx-spin"></div><div class="t-h bold" data-vi="Đang gửi tới hỗ trợ…" data-en="Sending to support…" data-ja="サポートに送信中…">Đang gửi tới hỗ trợ…</div><p class="t-sm soft" data-vi="Đính kèm mã nội dung và mã không gian" data-en="Attaching content ID and workspace ID" data-ja="内容IDとワークスペースIDを添付中">Đính kèm mã nội dung và mã không gian</p></div>
+    <div class="sx-sentv" id="sentV"><div class="sx-okc"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 class="t-title" data-vi="Đã gửi tới hỗ trợ" data-en="Sent to support" data-ja="サポートに送信しました">Đã gửi tới hỗ trợ</h2>
+      <p class="soft" data-vi="Chúng tôi đã nhận báo cáo của bạn. Hỗ trợ sẽ xem xét và xử lý; bạn không cần làm gì thêm." data-en="We’ve received your report. Support will review it — there’s nothing more you need to do." data-ja="報告を受け付けました。サポートが確認して対応します。これ以上の操作は不要です。">Chúng tôi đã nhận báo cáo của bạn. Hỗ trợ sẽ xem xét và xử lý; bạn không cần làm gì thêm.</p>
+      <div class="sx-tkt" id="tkt">HT-261025-0042</div><div class="sx-mini" data-vi="Mã báo cáo (số liệu minh họa)" data-en="Report ID (illustrative)" data-ja="報告ID（イメージ）">Mã báo cáo (số liệu minh họa)</div>
+      <div class="sx-btnrow mt4" style="width:100%;max-width:360px"><button class="btn primary" data-go="SCR-SET-HOME"><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button><button class="btn tonal" id="again"><span data-vi="Gửi báo cáo khác" data-en="Report something else" data-ja="別の報告をする">Gửi báo cáo khác</span></button></div></div>
+   </div>
+  </div></div>
+</div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+var KINDS={note:{i:'note',t:'Menu tiệc cuối năm',s:{vi:'Ghi chú · sửa lần cuối bởi Hà Lê',en:'Note · last edited by Ha Le',ja:'ノート · 最終編集：Hà Lê'},c:'NOTE-7F3A · WS-17C9'},
+  cmt:{i:'comment',t:'“Bản này chưa đúng, xóa đi!!”',s:{vi:'Bình luận của Minh Nguyễn trong “Họp kế hoạch quý 4”',en:'Comment by Minh Nguyen in “Q4 planning meeting”',ja:'Minh Nguyễnさんのコメント（「Q4計画会議」内）'},c:'CMT-2B91 · WS-17C9'},
+  mem:{i:'user',t:'佐藤 健',s:{vi:'Thành viên · Người xem · tham gia 12/10/2026',en:'Member · Viewer · joined Oct 12, 2026',ja:'メンバー · 閲覧者 · 2026年10月12日に参加'},c:'USR-5D40 · WS-17C9'}};
+var kind='note',reason=null,atts=[],failedOnce=false;
+function drawCtx(){var k=KINDS[kind];$('#ctxI').innerHTML=TCN.icon(k.i);$('#ctxT').textContent=k.t;$('#ctxS').textContent=TCN.t(k.s);$('#ctxC').textContent=t('Mã nội dung · mã không gian: ','Content ID · workspace ID: ','内容ID・ワークスペースID：')+k.c}
+function drawAtts(){var h=atts.map(function(a,i){return '<span class="chip"><span class="th"></span>'+a+'<button class="rm" data-rm="'+i+'" aria-label="'+t('Gỡ ảnh','Remove image','画像を外す')+'">'+TCN.icon('x','sm')+'</button></span>'}).join('');TCN.render('#atts',h);$('#addAtt').classList.toggle('hide',atts.length>=3)}
+function canSend(){return !!reason&&!isOff()}
+function upd(){var b=$('#btnSend'),ok=canSend();b.classList.toggle('disabled',!ok);b.disabled=!ok;
+  $('#sendHint').textContent=isOff()?t('Cần có mạng để gửi.','You need to be online to send.','送信にはネット接続が必要です。'):(!reason?t('Chọn một lý do để gửi.','Pick a reason to send.','理由を選ぶと送信できます。'):'')}
+$$('#kind button').forEach(function(b){b.addEventListener('click',function(){kind=b.getAttribute('data-k');drawCtx()})});
+document.addEventListener('tcn:change',function(e){var o=e.target.closest&&e.target.closest('#reasons .opt');if(o){reason=o.getAttribute('data-v');upd()}});
+$('#note').addEventListener('input',function(){$('#cnt').textContent=this.value.length+'/500'});
+$('#addAtt').addEventListener('click',function(){atts.push('anh-chup-'+(atts.length+1)+'.png');drawAtts()});
+document.addEventListener('click',function(e){var r=e.target.closest('[data-rm]');if(r){atts.splice(parseInt(r.getAttribute('data-rm'),10),1);drawAtts()}});
+function view(v){$('#formV').style.display=v==='form'?'':'none';$('#sendV').classList.toggle('show',v==='send');$('#sentV').classList.toggle('show',v==='sent')}
+function send(){
+  if(!canSend()){if(isOff())needNet();return}
+  $('#errBan').classList.add('hide');view('send');
+  setTimeout(function(){
+    if(TCN.params.state==='error'&&!failedOnce){failedOnce=true;view('form');$('#errBan').classList.remove('hide');$('#scroller').scrollTo({top:0});return}
+    view('sent');TCN.goal('report-sent');
+  },TCN.params.motion==='1'?200:1500);
+}
+$('#btnSend').addEventListener('click',send);
+$('#again').addEventListener('click',function(){reason=null;atts=[];failedOnce=false;$$('#reasons .opt').forEach(function(o){o.classList.remove('on');var r=$('.radio',o);r&&r.classList.remove('on')});$('#note').value='';$('#cnt').textContent='0/500';drawAtts();upd();view('form')});
+window.addEventListener('tcn:params',function(){drawCtx();drawAtts();upd()});
+drawCtx();drawAtts();upd();view(TCN.params.state==='sent'?'sent':'form');
+
+})();
+</script>
+</body>
+</html>

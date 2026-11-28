@@ -1,0 +1,57 @@
+rules_version = '2';
+
+// Quy tắc tối thiểu cho khung dự án. Nguồn quy tắc thật: PERMISSIONS.md (chưa có trong repo).
+// Mặc định từ chối; thay đổi quyền/gói/xóa chỉ qua Cloud Functions (Admin SDK).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function memberDoc(wid) {
+      return get(/databases/$(database)/documents/workspaces/$(wid)/members/$(request.auth.uid));
+    }
+    function isMember(wid) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/workspaces/$(wid)/members/$(request.auth.uid));
+    }
+    function role(wid) { return memberDoc(wid).data.role; }
+    function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor']; }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /workspaces/{wid} {
+      allow read: if isMember(wid);
+      allow write: if false; // chỉ Functions
+
+      match /members/{uid} {
+        allow read: if isMember(wid);
+        allow write: if false; // chỉ Functions
+      }
+
+      match /invites/{id} {
+        allow read, write: if false; // chỉ Functions
+      }
+
+      match /{coll}/{doc} {
+        allow read: if isMember(wid) && coll in ['folders', 'notes', 'events', 'tasks'];
+        allow write: if canWrite(wid) && coll in ['folders', 'notes', 'events', 'tasks'];
+      }
+
+      match /notes/{nid}/{sub}/{doc} {
+        allow read: if isMember(wid) && sub in ['updates', 'snapshots', 'comments'];
+        allow create: if canWrite(wid) && sub == 'updates';
+        allow create, update: if isMember(wid) && role(wid) != 'viewer' && sub == 'comments';
+        allow write: if false;
+      }
+    }
+
+    match /publicLinks/{token} {
+      allow read, write: if false; // đọc qua Function getPublicNote
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

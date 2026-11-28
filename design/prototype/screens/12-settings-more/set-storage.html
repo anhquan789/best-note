@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dung lượng trên máy</title>
+<meta name="scr-id" content="SCR-SET-STORAGE">
+<meta name="scr-title" content="Dung lượng trên máy">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-11,CS-01,US-1102,US-1104,US-1105,US-1504">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,pending,cleared">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_dp.css">
+<style>
+.st-tot{display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.st-big{font-size:var(--t-display);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.st-track{position:relative;height:36px;border-radius:12px;background:repeating-linear-gradient(135deg,var(--surface-3) 0 6px,var(--surface-2) 6px 12px);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);margin-top:var(--s3)}
+.st-stack{position:absolute;left:0;top:0;bottom:0;display:flex;transition:width 700ms var(--ease);width:0;overflow:hidden;border-radius:12px 0 0 12px}
+.st-seg{height:100%;flex:none;transition:width 700ms var(--ease),opacity var(--dur-2),filter var(--dur-2);cursor:pointer;box-shadow:inset -2px 0 0 var(--surface);min-width:0}
+.st-stack.dim .st-seg{opacity:.28}.st-stack.dim .st-seg.sel{opacity:1}
+.st-lg{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.st-lg .chip{gap:8px;white-space:normal;max-width:100%;text-align:left}
+.st-lg .chip i{width:12px;height:12px;border-radius:4px;display:block;flex:none}
+.st-lg .chip small{font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.st-lg .chip.sel small{color:inherit}
+.st-det{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);animation:dprise var(--dur-3) var(--ease) both}
+.st-det h4{font-size:var(--t-h);font-weight:750;display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.st-det h4 i{width:12px;height:12px;border-radius:4px;display:block}
+.st-det p{font-size:var(--t-sm);color:var(--ink-2);margin:4px 0 var(--s2)}
+.st-dr{display:grid;grid-template-columns:minmax(70px,1fr) 2fr auto;gap:var(--s2);align-items:center;font-size:var(--t-sm);min-height:28px}
+.st-dr .dp-bar{height:8px}.st-dr .dp-bar i{transition:width 700ms var(--ease)}
+.st-dr b{font-variant-numeric:tabular-nums;font-size:var(--t-xs)}
+.st-ws{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.st-ws+.st-ws{box-shadow:inset 0 1px 0 var(--line)}
+.st-wh{display:flex;align-items:center;gap:var(--s3)}
+.st-wh .sz{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-wh .nm{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.st-wbar{height:12px}.st-wbar i{transition:width 700ms var(--ease);flex:none}
+.st-wk{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);font-size:var(--t-xs);color:var(--ink-3)}
+.st-wk span{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.st-wk i{width:9px;height:9px;border-radius:3px;display:block}
+.st-pend{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:750;color:var(--warn);background:var(--warn-soft);border-radius:var(--r-pill);padding:3px 10px;align-self:flex-start}
+.st-pend .ic{width:14px;height:14px}
+.st-ok{color:var(--success);background:var(--success-soft)}
+.st-acts{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.st-acts .btn{flex:1 1 160px}
+.st-ul{list-style:none;margin:var(--s3) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--t-sm);text-align:left}
+.st-ul li{display:flex;gap:var(--s2);align-items:flex-start}
+.st-ul .ic{flex:none;margin-top:2px;color:var(--success)}
+.st-ul li.w .ic{color:var(--warn)}
+.st-est{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Dung lượng trên máy" data-en="Storage on this device" data-ja="この端末の容量">Dung lượng trên máy</h1>
+    <button class="icon-btn" data-menu="mDpMore" aria-label="Thêm" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他"><i data-icon="more_v"></i></button></header>
+  <div class="content"><div class="dp-wrap cols">
+    <p class="dp-lead" data-vi="Xem app đang dùng bao nhiêu chỗ trên máy này. Dữ liệu gốc luôn nằm ở máy chủ, dọn dẹp ở đây không làm mất ghi chú hay lịch của bạn." data-en="See how much room the app uses on this device. Your originals always live on the server, so cleaning up here never loses a note or event." data-ja="このアプリが端末で使っている容量を確認できます。元のデータは常にサーバーにあるため、ここで整理してもノートや予定は消えません。">Xem app đang dùng bao nhiêu chỗ trên máy này. Dữ liệu gốc luôn nằm ở máy chủ, dọn dẹp ở đây không làm mất ghi chú hay lịch của bạn.</p>
+    <div class="dp-cols" id="dpCols"></div>
+  </div></div>
+</div></div>
+<div class="menu" id="mDpMore">
+  <button class="mi" id="stReset"><i data-icon="refresh"></i><span data-vi="Khôi phục số liệu mẫu" data-en="Restore sample numbers" data-ja="サンプル数値を元に戻す">Khôi phục số liệu mẫu</span></button>
+  <button class="mi" data-go="SCR-SYNC-PENDING"><i data-icon="cloud_sync"></i><span data-vi="Thay đổi chưa đồng bộ" data-en="Unsynced changes" data-ja="未同期の変更">Thay đổi chưa đồng bộ</span></button>
+  <button class="mi" data-go="SCR-SET-LOG"><i data-icon="history"></i><span data-vi="Nhật ký cài đặt" data-en="Settings log" data-ja="設定ログ">Nhật ký cài đặt</span></button>
+</div>
+<div class="dialog" id="dDpReset"></div>
+<div class="dialog" id="dSt"></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_dp.js"></script>
+<script>
+(function(){
+if(!window.DP)return;
+var PF=TCNPrefs,t=DP.t,Q=DP.$,QA=DP.$$,o=function(vi,en,ja){return {vi:vi,en:en,ja:ja}};
+var CATS=[
+ {k:'notes',c:'var(--c1)',n:o('Ghi chú và lịch','Notes & calendar','ノートと予定'),d:o('Bản sao để đọc và sửa khi không có mạng. Giữ theo mục “Dùng khi không có mạng”.','Copies for reading and editing without a connection. Kept according to “Use without a connection”.','ネットなしで読み書きするためのコピー。「オフラインで使う」の設定に従って保持されます。'),u:o('mục','items','件')},
+ {k:'images',c:'var(--c3)',n:o('Ảnh','Photos','画像'),d:o('Ảnh trong ghi chú đã mở hoặc tải sẵn. Xóa rồi vẫn mở lại được vì ảnh gốc ở máy chủ.','Photos from notes you opened or pre-loaded. They reload from the server when needed.','開いた・先読みしたノートの画像。必要なときにサーバーから再取得されます。'),u:o('ảnh','photos','枚')},
+ {k:'files',c:'var(--c6)',n:o('Tệp đính kèm','Attachments','添付ファイル'),d:o('PDF, tài liệu đã mở. Tệp lớn chỉ tải khi bạn chạm.','PDFs and documents you opened. Large files load only when you tap.','開いたPDFや書類。大きなファイルはタップしたときだけ読み込まれます。'),u:o('tệp','files','件')},
+ {k:'cache',c:'var(--c8)',n:o('Bộ nhớ đệm','Cache','キャッシュ'),d:o('Ảnh thu nhỏ, bản xem trước và dữ liệu tạm giúp app mở nhanh. Xóa an toàn bất cứ lúc nào.','Thumbnails, previews and temporary data that make the app open fast. Always safe to clear.','サムネイル、プレビュー、一時データ。アプリを素早く開くためのもので、いつでも安全に削除できます。'),u:o('mục','items','件')}];
+var DEF={w1:{notes:42,images:186,files:64,cache:128,pend:3},w2:{notes:18,images:74,files:112,cache:66,pend:0},w3:{notes:6,images:220,files:12,cache:31,pend:0}};
+var S=DP.ls('st-data');if(!S||!S.w1)S=JSON.parse(JSON.stringify(DEF));
+if(TCN.params.state==='pending'){S.w2.pend=2}
+if(TCN.params.state==='cleared'){['w1','w2','w3'].forEach(function(w){S[w].cache=0;S[w].pend=0})}
+var WS=TCN_DATA.workspaces,MAXW=0,MAXT=0,sel='';
+Object.keys(DEF).forEach(function(w){var s=0;CATS.forEach(function(c){s+=DEF[w][c.k]});MAXW=Math.max(MAXW,s);MAXT+=s});
+function save(){DP.ls('st-data',S)}
+function tot(k){var s=0;Object.keys(S).forEach(function(w){s+=k?S[w][k]:CATS.reduce(function(a,c){return a+S[w][c.k]},0)});return s}
+function wtot(w){return CATS.reduce(function(a,c){return a+S[w][c.k]},0)}
+function wsOf(id){return WS.filter(function(x){return x.id===id})[0]}
+var shown=0,tw=null;
+function countTo(v){var el=Q('#stBig');if(!el)return;var a=shown,t0=performance.now(),D=TCN.params.motion==='1'?1:700;cancelAnimationFrame(tw);(function f(n){var p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);shown=a+(v-a)*e;el.textContent=DP.mbText(shown);if(p<1)tw=requestAnimationFrame(f)})(t0)}
+function build(){
+  var m='';
+  m+='<div class="dp-h">'+t('Tổng cộng trên máy này','Total on this device','この端末の合計')+'</div><div class="dp-card pad dp-rise"><div class="st-tot"><span class="st-big" id="stBig">0 MB</span><span class="dp-mini" id="stOf"></span></div>'+
+   '<div class="st-track" id="stTrack" role="img"><div class="st-stack" id="stStack">'+CATS.map(function(c){return '<div class="st-seg" data-cat="'+c.k+'" style="background:'+c.c+';width:0"></div>'}).join('')+'</div></div>'+
+   '<div class="st-lg" role="radiogroup" aria-label="'+DP.esc(t('Loại dữ liệu','Data type','データの種類'))+'">'+CATS.map(function(c){return '<button class="chip tap" role="radio" aria-checked="false" data-cat="'+c.k+'"><i style="background:'+c.c+'"></i><span>'+DP.L(c.n)+'</span><small data-sz="'+c.k+'"></small></button>'}).join('')+'</div><div id="stDet"></div></div>';
+  m+='<div class="dp-h">'+t('Theo không gian làm việc','By workspace','ワークスペース別')+'</div><div class="dp-card dp-rise" style="animation-delay:40ms">';
+  WS.forEach(function(w){m+='<div class="st-ws" data-w="'+w.id+'"><div class="st-wh"><span class="avatar sm" style="background:'+w.color+'">'+w.short+'</span><span class="nm">'+DP.esc(w.name)+'</span><span class="sz" data-wsz></span></div><div class="dp-bar st-wbar" data-wbar>'+CATS.map(function(c){return '<i data-c="'+c.k+'" style="background:'+c.c+';width:0"></i>'}).join('')+'</div><div class="st-wk" data-wk></div><div data-wst></div><div class="st-acts"><button class="btn tonal sm" data-clear="'+w.id+'">'+DP.ic('trash','sm')+'<span data-clb></span></button></div></div>'});
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Tự dọn dẹp','Automatic cleanup','自動整理')+'</div><div class="dp-card dp-rise" style="animation-delay:80ms">';
+  m+=DP.row({k:'data.autoClear',ic:'history',t:o('Tự xóa bộ nhớ đệm cũ','Auto-clear old cache','古いキャッシュを自動削除'),d:o('Chỉ xóa bộ nhớ đệm lâu không dùng. Ghi chú, ảnh, tệp bạn đã giữ để dùng khi không có mạng thì không bị đụng tới.','Only cache you haven’t used for a while. Notes, photos and files you keep for offline use are never touched.','しばらく使っていないキャッシュのみ削除します。オフライン用に保持したノート・画像・ファイルには触れません。'),
+    body:DP.chips('data.autoClear',[{v:7,l:o('Sau 7 ngày','After 7 days','7日後')},{v:30,l:o('Sau 30 ngày','After 30 days','30日後')},{v:90,l:o('Sau 90 ngày','After 90 days','90日後')},{v:0,l:o('Không tự xóa','Never','自動削除しない')}])+'<div class="dp-sample" id="stEst"></div>'});
+  m+='<button class="dp-link" data-go="SCR-SET-OFFLINE"><span class="lead primary">'+DP.ic('cloud_off')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Dùng khi không có mạng','Use without a connection','オフラインで使う')+'</span><span class="dp-t2" style="display:block">'+t('Chọn không gian giữ lại trên máy','Choose which workspaces stay on this device','端末に保持するワークスペースを選択')+'</span></span><span class="trail">'+DP.ic('chevron_r','sm')+'</span></button>';
+  m+='<button class="dp-link" data-go="SCR-SYNC-PENDING"><span class="lead">'+DP.ic('cloud_sync')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Thay đổi chưa đồng bộ','Unsynced changes','未同期の変更')+'</span><span class="dp-t2" style="display:block" id="stPT"></span></span><span class="trail">'+DP.ic('chevron_r','sm')+'</span></button></div>';
+  m+=DP.footLinks();
+  Q('#dpCols').innerHTML='<div class="dp-main">'+m+'</div>';
+  update(true);
+}
+function detail(){
+  var d=Q('#stDet');if(!d)return;if(!sel){d.innerHTML='';return}
+  var c=CATS.filter(function(x){return x.k===sel})[0],T=tot(),v=tot(sel),mx=0;WS.forEach(function(w){mx=Math.max(mx,S[w.id][sel])});
+  var h='<div class="st-det"><h4><i style="background:'+c.c+'"></i>'+DP.L(c.n)+' · '+DP.mbText(v)+'<span class="dp-mini">'+(T?Math.round(v/T*100):0)+'%</span></h4><p>'+DP.L(c.d)+'</p>';
+  WS.forEach(function(w){var x=S[w.id][sel];h+='<div class="st-dr"><span class="ellipsis">'+DP.esc(w.name)+'</span><span class="dp-bar"><i style="width:'+(mx?x/mx*100:0)+'%;background:'+c.c+'"></i></span><b>'+DP.mbText(x)+'</b></div>'});
+  if(sel==='cache')h+='<button class="btn primary sm block mt4" data-clear="all">'+DP.ic('trash','sm')+'<span>'+t('Xóa bộ nhớ đệm mọi không gian','Clear cache for all workspaces','すべてのキャッシュを削除')+'</span></button>';
+  d.innerHTML=h+'</div>'}
+function update(first){
+  var T=tot();
+  countTo(T);
+  Q('#stOf').textContent=t('trên máy này, từ '+WS.length+' không gian','on this device, from '+WS.length+' workspaces','この端末に保存・'+WS.length+'ワークスペース');
+  Q('#stStack').style.width=(MAXT?T/MAXT*100:0)+'%';
+  Q('#stStack').classList.toggle('dim',!!sel);
+  QA('.st-seg').forEach(function(s){var k=s.getAttribute('data-cat');s.style.width=(T?tot(k)/T*100:0)+'%';s.classList.toggle('sel',k===sel)});
+  QA('.st-lg .chip').forEach(function(c){var k=c.getAttribute('data-cat');c.classList.toggle('sel',k===sel);c.setAttribute('aria-checked',k===sel);Q('small',c).textContent=DP.mbText(tot(k))});
+  var pend=0;
+  WS.forEach(function(w){var el=Q('[data-w="'+w.id+'"]'),x=S[w.id];if(!el)return;
+    Q('[data-wsz]',el).textContent=DP.mbText(wtot(w.id));
+    QA('[data-wbar] i',el).forEach(function(i){i.style.width=(x[i.getAttribute('data-c')]/MAXW*100)+'%'});
+    Q('[data-wk]',el).innerHTML=CATS.map(function(c){return '<span><i style="background:'+c.c+'"></i>'+DP.L(c.n)+' '+DP.mbText(x[c.k])+'</span>'}).join('');
+    pend+=x.pend;
+    Q('[data-wst]',el).innerHTML=x.pend?'<span class="st-pend">'+DP.ic('alert')+t(x.pend+' thay đổi chưa đồng bộ',x.pend+' unsynced change(s)',x.pend+'件の未同期の変更')+'</span>':'<span class="st-pend st-ok">'+DP.ic('check')+t('Đã đồng bộ hết','Everything is synced','すべて同期済み')+'</span>';
+    var b=Q('[data-clear]',el);b.disabled=!x.cache;Q('[data-clb]',el).textContent=x.cache?t('Xóa bộ nhớ đệm · '+DP.mbText(x.cache),'Clear cache · '+DP.mbText(x.cache),'キャッシュを削除・'+DP.mbText(x.cache)):t('Bộ nhớ đệm đã sạch','Cache is already clear','キャッシュは空です')});
+  Q('#stPT').textContent=pend?t(pend+' thay đổi đang chờ gửi lên máy chủ',pend+' change(s) waiting to reach the server',pend+'件がサーバーへの送信待ち'):t('Không có thay đổi nào đang chờ','Nothing is waiting','待機中の変更はありません');
+  var days=PF.get('data.autoClear'),frac={7:.7,30:.4,90:.1,0:0}[days],c=tot('cache');
+  Q('#stEst').innerHTML=days?t('Với mức này, ước tính dọn được khoảng ','At this setting, about ','この設定では、約')+'<b class="st-est">'+DP.mbText(c*frac)+'</b>'+t(' từ bộ nhớ đệm hiện tại.',' of the current cache would be cleared.','のキャッシュが整理される見込みです。'):t('Bộ nhớ đệm chỉ bị xóa khi bạn tự xóa.','The cache is only cleared when you do it yourself.','キャッシュは手動で削除したときだけ消えます。');
+  detail();DP.syncChips();DP.refreshMeta();
+}
+function askClear(w){
+  var d=Q('#dSt'),ids=w==='all'?WS.filter(function(x){return S[x.id].cache&&!S[x.id].pend}).map(function(x){return x.id}):[w];
+  var blocked=w==='all'?WS.filter(function(x){return S[x.id].pend}):(S[w].pend?[wsOf(w)]:[]);
+  if(w!=='all'&&S[w].pend){
+    var n=S[w].pend;
+    d.innerHTML='<h3>'+t('Chưa thể xóa lúc này','Can’t clear right now','今は削除できません')+'</h3><p>'+t('«'+wsOf(w).name+'» còn '+n+' thay đổi chưa đồng bộ.','“'+wsOf(w).name+'” still has '+n+' unsynced change(s).','「'+wsOf(w).name+'」にはまだ'+n+'件の未同期の変更があります。')+'</p><div class="dp-note warn" style="margin-top:var(--s3)">'+DP.ic('alert','sm')+'<span>'+t('Để chắc chắn không mất gì, hãy để các thay đổi này gửi lên máy chủ trước, rồi quay lại dọn.','To be sure nothing is lost, let these changes reach the server first, then come back to clean up.','何も失わないよう、まず変更をサーバーに送信してから整理してください。')+'</span></div><div class="d-actions"><button class="btn text" data-close>'+t('Để sau','Later','あとで')+'</button><button class="btn primary" data-go="SCR-SYNC-PENDING">'+t('Xem thay đổi chờ gửi','See waiting changes','待機中の変更を見る')+'</button></div>';
+    TCN.open('dSt');return}
+  var mb=ids.reduce(function(a,i){return a+S[i].cache},0);
+  var nm=w==='all'?t('mọi không gian','all workspaces','すべてのワークスペース'):'«'+wsOf(w).name+'»';
+  d.innerHTML='<h3>'+t('Xóa bộ nhớ đệm của '+nm+'?','Clear the cache for '+(w==='all'?nm:'“'+wsOf(w).name+'”')+'?',(w==='all'?nm:'「'+wsOf(w).name+'」')+'のキャッシュを削除しますか？')+'</h3><p>'+t('Giải phóng khoảng ','Frees about ','約')+'<b>'+DP.mbText(mb)+'</b>'+t('.','.','の容量が空きます。')+'</p>'+
+   '<ul class="st-ul"><li>'+DP.ic('check','sm')+'<span><b>'+t('Dữ liệu gốc ở máy chủ, không mất gì.','Your originals are on the server; nothing is lost.','元のデータはサーバーにあり、何も失われません。')+'</b></span></li>'+
+   '<li>'+DP.ic('check','sm')+'<span>'+t('Thay đổi chưa đồng bộ được giữ lại (chúng không nằm trong bộ nhớ đệm).','Unsynced changes are kept (they don’t live in the cache).','未同期の変更は保持されます（キャッシュには含まれません）。')+'</span></li>'+
+   '<li class="w">'+DP.ic('info','sm')+'<span>'+t('Ảnh và bản xem trước sẽ tải lại khi bạn mở, cần có mạng.','Photos and previews reload when you open them; this needs a connection.','画像やプレビューは開くときに再読み込みされます（ネット接続が必要）。')+'</span></li></ul>'+
+   (DP.offline()?'<div class="dp-note warn" style="margin-top:var(--s3)">'+DP.ic('cloud_off','sm')+'<span>'+t('Bạn đang ngoại tuyến: sau khi xóa, phần chưa tải sẽ chưa xem được cho tới khi có mạng.','You’re offline: after clearing, anything not yet downloaded won’t open until you reconnect.','オフライン中です。削除すると、未ダウンロードの内容は接続が戻るまで開けません。')+'</span></div>':'')+
+   '<div class="d-actions"><button class="btn text" data-close>'+t('Hủy','Cancel','キャンセル')+'</button><button class="btn primary" id="stDo">'+t('Xóa '+DP.mbText(mb),'Clear '+DP.mbText(mb),DP.mbText(mb)+'を削除')+'</button></div>';
+  TCN.open('dSt');
+  Q('#stDo').addEventListener('click',function(){
+    var bk=JSON.parse(JSON.stringify(S));ids.forEach(function(i){S[i].cache=0});save();TCN.close();update();
+    TCN.toast({vi:'Đã giải phóng '+DP.mbText(mb),en:'Freed '+DP.mbText(mb),ja:DP.mbText(mb)+'を解放しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){S=bk;save();update()},ms:4000});
+    TCN.goal('clear-cache');
+    if(w==='all'&&blocked.length)setTimeout(function(){TCN.toast({vi:'Bỏ qua '+blocked.length+' không gian còn thay đổi chưa đồng bộ',en:'Skipped '+blocked.length+' workspace(s) with unsynced changes',ja:'未同期の変更がある'+blocked.length+'件は対象外にしました'})},700)})}
+function wire(){
+  var dc=Q('#dpCols');
+  dc.addEventListener('click',function(e){
+    var c=e.target.closest('[data-cat]');if(c){var k=c.getAttribute('data-cat');sel=(sel===k?'':k);update();return}
+    var b=e.target.closest('[data-clear]');if(b&&!b.disabled){askClear(b.getAttribute('data-clear'))}
+  });
+  Q('#stReset').addEventListener('click',function(){S=JSON.parse(JSON.stringify(DEF));save();sel='';update();TCN.close();TCN.toast({vi:'Đã khôi phục số liệu mẫu',en:'Sample numbers restored',ja:'サンプル数値を元に戻しました'})},true);
+}
+DP.init();wire();
+PF.on(function(){update()});
+window.addEventListener('tcn:params',function(){shown=0;build();TCN.audit()});
+build();
+})();
+</script>
+</body>
+</html>

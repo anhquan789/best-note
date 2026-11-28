@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lịch sử phiên bản</title>
+<meta name="scr-id" content="SCR-VER-LIST">
+<meta name="scr-title" content="Lịch sử phiên bản">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0501,US-0502,US-0505,US-0506">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty,loading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.vl-wrap{max-width:720px;margin:0 auto;padding:0 var(--s4)}
+.vl-cmpbar{position:absolute;left:var(--s4);right:var(--s4);bottom:calc(var(--s4) + var(--safe-bottom));z-index:30;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-xl);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-3);transform:translateY(140%);transition:transform var(--dur-3) var(--ease-spring)}
+.vl-cmpbar.show{transform:none}
+.vl-cmpbar .btn{min-height:44px}
+.vl-info{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);font-size:var(--t-sm);color:var(--ink-2);margin:var(--s2) 0 var(--s3)}
+.vl-act .list-item{min-height:56px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại ghi chú" data-al-en="Back to note" data-al-ja="ノートに戻る" aria-label="Quay lại ghi chú"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Lịch sử phiên bản" data-en="Version history" data-ja="バージョン履歴">Lịch sử phiên bản</h1>
+    <button class="icon-btn" data-go="SCR-VER-SCRUB" data-al-vi="Xem theo dòng thời gian" data-al-en="Timeline view" data-al-ja="タイムライン表示" aria-label="Xem theo dòng thời gian"><i data-icon="play"></i></button>
+    <button class="icon-btn" id="cmpTog" data-al-vi="So sánh hai phiên bản" data-al-en="Compare two versions" data-al-ja="2つのバージョンを比較" aria-label="So sánh hai phiên bản"><i data-icon="compare"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — chỉ xem được các bản đã tải về máy" data-en="Offline — only versions saved on this device can be opened" data-ja="オフライン — 端末に保存済みのバージョンのみ開けます">Ngoại tuyến — chỉ xem được các bản đã tải về máy</span></div>
+  <div class="content" id="sc" style="padding-bottom:120px">
+   <div class="vl-wrap">
+    <div class="large-title" style="padding:var(--s2) 0" data-vi="Họp kế hoạch quý 4" data-en="Q4 planning meeting" data-ja="第4四半期の計画会議">Họp kế hoạch quý 4</div>
+    <div data-state-show="loading"><div class="skel" style="height:76px;margin-bottom:12px"></div><div class="skel" style="height:76px;margin-bottom:12px"></div><div class="skel" style="height:76px"></div></div>
+    <div data-state-show="empty"><div class="empty"><div class="art"><i data-icon="history" data-c="lg"></i></div><h3 data-vi="Chưa có phiên bản nào" data-en="No versions yet" data-ja="バージョンはまだありません">Chưa có phiên bản nào</h3><p data-vi="Ghi chú mới tạo. Phiên bản đầu tiên sẽ tự được lưu sau khi có người sửa nội dung." data-en="This note is new. The first version is saved automatically once someone edits it." data-ja="新しいノートです。誰かが編集すると、最初のバージョンが自動で保存されます。">Ghi chú mới tạo. Phiên bản đầu tiên sẽ tự được lưu sau khi có người sửa nội dung.</p><button class="btn tonal" data-go="SCR-EDIT-NOTE"><span data-vi="Về ghi chú" data-en="Back to note" data-ja="ノートへ">Về ghi chú</span></button></div></div>
+    <div data-state-hide="empty loading">
+      <div class="vl-info"><i data-icon="info" data-c="sm"></i><span data-vi="Phiên bản được lưu tự động theo mốc thời gian, ghi tên những người đã sửa. Chạm một bản để xem; bấm biểu tượng so sánh để chọn hai bản." data-en="Versions are saved automatically at time milestones, listing everyone who edited. Tap one to view it; use the compare icon to pick two." data-ja="バージョンは一定の区切りで自動保存され、編集した人の名前が記録されます。タップで表示、比較アイコンで2つを選べます。">Phiên bản được lưu tự động theo mốc thời gian, ghi tên những người đã sửa. Chạm một bản để xem; bấm biểu tượng so sánh để chọn hai bản.</span></div>
+      <div class="scroll-x" style="padding:0 0 var(--s2)" id="flt"></div>
+      <div id="vlist"></div>
+      <p class="tc t-xs muted mt4" data-vi="Phiên bản cũ hơn giới hạn của gói hiện tại sẽ không còn trong lịch sử." data-en="Versions older than your plan’s limit are no longer kept in history." data-ja="現在のプランの保存期間より古いバージョンは履歴に残りません。">Phiên bản cũ hơn giới hạn của gói hiện tại sẽ không còn trong lịch sử.</p>
+    </div>
+   </div>
+  </div>
+  <div class="vl-cmpbar" id="cmpbar"><span class="grow t-sm bold" id="cmpT"></span><button class="btn text" id="cmpX" style="color:inherit" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="cmpGo"><i data-icon="compare" data-c="sm"></i><span data-vi="So sánh" data-en="Compare" data-ja="比較">So sánh</span></button></div>
+</div></div>
+
+<div class="sheet" id="sAct"><div class="grab"></div>
+  <div class="sheet-h" id="actT"></div>
+  <div class="sheet-body vl-act" style="padding:0 0 var(--s4)" id="actB"></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,cmp=false,pick=[],named=false,actV=null;
+function chips(){$('#flt').innerHTML='<button class="chip tap'+(!named?' sel':'')+'" data-f="all">'+T('Tất cả','All','すべて')+'</button><button class="chip tap'+(named?' sel':'')+'" data-f="named">'+EC.ic('star')+T('Bản đặt tên','Named','名前付き')+'</button>'}
+function row(v){
+  var cur=v.idx===EC.VER.length-1,off=!EC.cached(v),sel=pick.indexOf(v.id)>=0;
+  return '<div class="ec-vrow'+(cur?' cur':'')+(v.name?' named':'')+'"><span class="ec-vspine"><i></i></span>'+
+   '<div class="ec-vbody'+(sel?' sel':'')+'" role="button" tabindex="0" data-v="'+v.id+'" style="cursor:pointer">'+
+   (cmp?'<span class="ec-vsel"><i class="'+(sel?'on':'')+'">'+EC.ic('check','sm')+'</i></span>':'')+
+   '<span class="avatar-stack">'+v.by.map(function(i){return EC.av(i,'sm')}).join('')+'</span>'+
+   '<span class="ec-vmain"><span class="row wrap gap2" style="gap:6px"><span class="bold">'+EC.verTime(v).replace(/^(Hôm nay|Hôm qua|Today|Yesterday|今日|昨日|22\/10|Oct 22|10月22日) /,'')+'</span>'+(cur?'<span class="badge primary">'+T('Bản hiện tại','Current','現在')+'</span>':'')+EC.deltaHTML(v.delta)+(off?'<span class="ec-pend">'+EC.ic('cloud_off')+T('Cần mạng','Needs network','要ネット')+'</span>':'')+'</span>'+
+   (v.name?'<span class="ec-vname">'+EC.ic('star')+EC.esc(EC.verName(v))+'</span>':'')+
+   '<span class="t-xs muted ellipsis">'+EC.esc(EC.authors(v))+'</span></span>'+
+   (cmp?'':'<button class="icon-btn" data-more="'+v.id+'" aria-label="'+T('Tùy chọn phiên bản','Version options','バージョンのオプション')+'" style="margin:-8px -8px -8px 0">'+EC.ic('more_v')+'</button>')+'</div></div>';
+}
+function render(){
+  chips();
+  var vs=EC.VER.slice().reverse().filter(function(v){return !named||v.name||v.idx===EC.VER.length-1&&0}),h='',day='';
+  if(!vs.length)h='<div class="empty" style="padding:var(--s6)"><p class="t-sm">'+T('Chưa có bản nào được đặt tên. Mở một bản rồi chạm “Đặt tên”.','No named versions yet. Open one and tap “Name version”.','名前付きバージョンはまだありません。バージョンを開いて「名前を付ける」をタップします。')+'</p></div>';
+  vs.forEach(function(v){if(v.d!==day){day=v.d;h+='<div class="ec-day">'+EC.dayLabel(v.d)+'</div>'}h+=row(v)});
+  $('#vlist').innerHTML=h;
+  var b=$('#cmpbar');b.classList.toggle('show',cmp);
+  $('#cmpT').textContent=pick.length<2?T('Chọn '+(2-pick.length)+' phiên bản nữa','Pick '+(2-pick.length)+' more version(s)','あと'+(2-pick.length)+'つ選択'):T('Đã chọn 2 phiên bản','2 versions selected','2つ選択済み');
+  $('#cmpGo').classList.toggle('disabled',pick.length<2);
+  $('#cmpTog').style.background=cmp?'var(--primary-soft)':'';$('#cmpTog').style.color=cmp?'var(--primary)':'';
+}
+$('#vlist').addEventListener('click',function(e){
+  var m=e.target.closest('[data-more]');if(m){actV=EC.ver(m.getAttribute('data-more'));sheet();return}
+  var r=e.target.closest('[data-v]');if(!r)return;var v=EC.ver(r.getAttribute('data-v'));
+  if(cmp){var i=pick.indexOf(v.id);if(i>=0)pick.splice(i,1);else{if(pick.length>=2)pick.shift();pick.push(v.id)}render();return}
+  if(!EC.cached(v)){TCN.toast({vi:'Cần mạng để xem phiên bản này',en:'You need a connection to view this version',ja:'このバージョンを表示するにはネットワークが必要です'});return}
+  TCN.go('SCR-VER-VIEW','push',{v:v.id});
+});
+$('#flt').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){named=b.getAttribute('data-f')==='named';render()}});
+$('#cmpTog').addEventListener('click',function(){cmp=!cmp;pick=[];render();if(cmp)TCN.toast({vi:'Chọn hai phiên bản để so sánh',en:'Pick two versions to compare',ja:'比較する2つのバージョンを選択'})});
+$('#cmpX').addEventListener('click',function(){cmp=false;pick=[];render()});
+$('#cmpGo').addEventListener('click',function(){if(pick.length<2)return;var a=EC.ver(pick[0]),b=EC.ver(pick[1]);if(!EC.cached(a)||!EC.cached(b)){TCN.toast({vi:'Cần mạng để so sánh bản chưa tải',en:'You need a connection to compare versions not on this device',ja:'端末にないバージョンの比較にはネットワークが必要です'});return}var o=a.idx<b.idx?[a,b]:[b,a];TCN.go('SCR-VER-COMPARE','push',{a:o[0].id,b:o[1].id})});
+function sheet(){
+  var v=actV,ed=TCN.can('editor');
+  $('#actT').textContent=EC.verTime(v)+(v.name?' · '+EC.verName(v):'');
+  function it(ic,t,s,id,lock){return '<button class="list-item'+(lock?' disabled':'')+'" data-a="'+id+'"><span class="lead">'+EC.ic(ic)+'</span><span class="txt"><span class="t1">'+t+'</span>'+(s?'<span class="t2">'+s+'</span>':'')+'</span></button>'}
+  var cur=v.idx===EC.VER.length-1;
+  $('#actB').innerHTML=it('eye',T('Xem phiên bản này','View this version','このバージョンを表示'),'','view')+it('compare',T('So sánh với bản hiện tại','Compare with current','現在のバージョンと比較'),cur?T('Đây đã là bản hiện tại','This is already the current version','これが現在のバージョンです'):'','cmp',cur)+
+   (ed?it('star',v.name?T('Sửa tên phiên bản','Rename version','名前を編集'):T('Đặt tên phiên bản','Name this version','名前を付ける'),'','name')+it('refresh',T('Khôi phục bản này','Restore this version','このバージョンを復元'),T('Tạo bản mới, không xóa lịch sử','Creates a new version, history is kept','新しいバージョンを作成。履歴は消えません'),'res',cur):
+   '<p class="t-xs muted" style="padding:var(--s3) var(--s5)">'+EC.ic('lock')+' '+T('Người xem và người bình luận chỉ xem, so sánh được; không đặt tên hay khôi phục.','Viewers and commenters can view and compare, not name or restore.','閲覧者とコメント可のユーザーは表示と比較のみ。名前付けや復元はできません。')+'</p>');
+  TCN.open('sAct');
+}
+$('#actB').addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b||b.classList.contains('disabled'))return;var a=b.getAttribute('data-a'),v=actV;
+  if((a==='view'||a==='cmp')&&!EC.cached(v)){TCN.toast({vi:'Cần mạng để mở phiên bản này',en:'You need a connection to open this version',ja:'このバージョンを開くにはネットワークが必要です'});return}
+  TCN.close();
+  if(a==='view')TCN.go('SCR-VER-VIEW','push',{v:v.id});
+  if(a==='cmp')TCN.go('SCR-VER-COMPARE','push',{a:v.id,b:EC.VER[EC.VER.length-1].id});
+  if(a==='name')TCN.go('SCR-VER-NAME','up',{v:v.id});
+  if(a==='res')TCN.go('SCR-VER-RESTORE','up',{v:v.id});
+});
+EC.reRender(render);render();
+})();
+</script>
+</body>
+</html>

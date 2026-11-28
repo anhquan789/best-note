@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Sweep — kiểm lỗi hàng loạt</title>
+<style>body{font:13px system-ui;margin:16px;background:#111;color:#eee}td,th{border-bottom:1px solid #333;padding:3px 8px;text-align:left;font-size:12px}.bad{color:#ff6b6b}.ok{color:#6fd98c}iframe{position:absolute;left:-9999px;border:0}</style>
+<h3>Sweep: <span id="cfg"></span></h3><div id="prog"></div><table id="t"></table>
+<script src="../assets/js/manifest.js"></script>
+<script>
+var q=new URLSearchParams(location.search);var W=+q.get('w')||393,H=+q.get('h')||852,SC=q.get('scale')||'100',LANG=q.get('lang')||'vi',ROLE=q.get('role')||'owner',THEME=q.get('theme')||'light',OFF=q.get('offline')||'0';
+document.getElementById('cfg').textContent=W+'×'+H+' scale '+SC+' '+LANG+' '+ROLE+' '+THEME+' offline '+OFF;
+var AR=q.get('area'),ids=Object.keys(TCN_MANIFEST).filter(function(i){return !AR||TCN_MANIFEST[i].area.indexOf(AR)===0}),res=[],i=0;window.__sweep={done:false,res:res};
+function next(){if(i>=ids.length){window.__sweep.done=true;document.getElementById('prog').textContent='xong';return}
+ var id=ids[i++],m=TCN_MANIFEST[id],states=m.states&&m.states.length?m.states:['default'];runState(id,m,states,0,next)}
+function runState(id,m,states,k,cb){if(k>=states.length)return cb();var st=states[k];
+ var f=document.createElement('iframe');f.style.width=W+'px';f.style.height=H+'px';var errs=[],audit=null,done=false;
+ var url='../'+m.path+'?raw=1&lang='+LANG+'&scale='+SC+'&role='+ROLE+'&theme='+THEME+'&offline='+OFF+'&state='+st+'&audit=1&st=47&sb=34';
+ function fin(){if(done)return;done=true;var d=f.contentDocument,w=f.contentWindow,ov=0;try{var b=d.body,sc=d.scrollingElement;ov=Math.max(0,sc.scrollWidth-sc.clientWidth);
+   var wide=[].slice.call(d.querySelectorAll('.content *,.appbar *')).filter(function(e){var r=e.getBoundingClientRect();return r.width>0&&r.right>W+2&&!e.closest('.scroll-x,.tabs,.fmt-bar,[style*="overflow"]')&&getComputedStyle(e).position!=='fixed'}).length}catch(e){errs.push('doc: '+e.message)}
+   res.push({id:id,state:st,errs:errs,fail:audit?audit.fail:-1,total:audit?audit.total:-1,hscroll:ov,wide:wide||0});
+   var tr=document.createElement('tr');tr.innerHTML='<td>'+id+'</td><td>'+st+'</td><td class="'+(errs.length?'bad':'ok')+'">'+(errs.length?errs.length+' lỗi JS':'ok')+'</td><td class="'+(audit&&audit.fail?'bad':'ok')+'">'+(audit?audit.fail+'/'+audit.total:'?')+'</td><td class="'+(wide?'bad':'ok')+'">'+(wide||0)+'</td>';document.getElementById('t').appendChild(tr);
+   f.remove();document.getElementById('prog').textContent=i+'/'+ids.length;runState(id,m,states,k+1,cb)}
+ f.onload=function(){var w=f.contentWindow;w.addEventListener('error',function(e){errs.push(e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno)});
+   window.addEventListener('message',function h(e){if(e.source===w&&e.data&&e.data.tcn==='audit')audit=e.data});setTimeout(fin,1400)};
+ f.src=url;document.body.appendChild(f)}
+next();
+</script>

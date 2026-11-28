@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chia sẻ dữ liệu sử dụng</title>
+<meta name="scr-id" content="SCR-PRIV-CONSENT">
+<meta name="scr-title" content="Chia sẻ dữ liệu sử dụng (đồng ý đo lường; trong luồng mở đầu: sau Đăng nhập, trước Giới thiệu)">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1401,US-1403">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,update">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.pc-two{display:block}
+body.wide .pc-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:0 var(--s4)}
+.pc-box{margin:var(--s3) var(--s4) 0;border-radius:var(--r-lg);padding:var(--s4);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+body.wide .pc-box{margin:0}
+.pc-box.yes{box-shadow:inset 0 0 0 1.5px var(--success)}.pc-box.no{box-shadow:inset 0 0 0 1.5px var(--danger)}
+.pc-box h3{font-size:var(--t-h);font-weight:700;display:flex;gap:var(--s2);align-items:center;margin-bottom:var(--s2)}
+.pc-box.yes h3{color:var(--success)}.pc-box.no h3{color:var(--danger)}
+.pc-li{display:flex;gap:var(--s2);align-items:flex-start;padding:5px 0;line-height:1.4}
+.pc-li .ic{margin-top:2px}
+.pc-code{margin:var(--s3) var(--s4) 0;border-radius:var(--r-lg);background:var(--surface-2);padding:var(--s4);font-family:var(--font-mono);font-size:calc(12.5px*var(--font-scale,1));line-height:1.7;overflow-x:auto;display:none}
+.pc-code.show{display:block;animation:n8in var(--dur-3) both}
+.pc-code .k{color:var(--info)}.pc-code .v{color:var(--success)}
+.pc-code .ln{display:block;white-space:pre}
+.pc-scan{margin:var(--s3) var(--s4) 0;display:none;gap:var(--s2);flex-wrap:wrap}
+.pc-scan.show{display:flex}
+.pc-scan .n8-st{opacity:0;transform:translateY(6px);transition:all var(--dur-3) var(--ease)}
+.pc-scan .n8-st.in{opacity:1;transform:none}
+.pc-btns{display:flex;gap:var(--s3);flex-wrap:wrap}
+.pc-btns .btn{flex:1 1 140px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <div class="banner" data-state-show="update" style="margin:var(--s2) var(--s4) 0;border-radius:var(--r-md)"><i data-icon="sparkle" data-c="sm"></i><span><span data-vi="Bản mới thêm một loại dữ liệu: thời gian mở app. Bạn xem lại và chọn lại." data-en="This version adds one kind of data: app launch time. Please review and choose again." data-ja="新バージョンで「アプリの起動時間」を追加しました。内容を確認して選び直してください。">Bản mới thêm một loại dữ liệu: thời gian mở app. Bạn xem lại và chọn lại.</span></span></div>
+  <div class="banner warn offline-banner" style="margin:var(--s2) var(--s4) 0;border-radius:var(--r-md)"><i data-icon="cloud_off" data-c="sm"></i><span><span data-vi="Ngoại tuyến: lựa chọn của bạn lưu ngay trên máy." data-en="Offline: your choice is saved on this device right away." data-ja="オフライン：選択はすぐに端末へ保存されます。">Ngoại tuyến: lựa chọn của bạn lưu ngay trên máy.</span></span></div>
+  <div class="content">
+   <div class="n8-page">
+    <div class="n8-art blue"><i data-icon="shield" data-c="lg"></i></div>
+    <h1 class="n8-title"><span data-vi="Bạn có muốn giúp cải thiện Team Notes?" data-en="Want to help improve Team Notes?" data-ja="Team Notes の改善にご協力いただけますか？">Bạn có muốn giúp cải thiện Team Notes?</span></h1>
+    <p class="n8-lead"><span data-vi="Chọn nào cũng được và mọi tính năng vẫn dùng đầy đủ. Chưa chọn thì app chưa gửi gì cả." data-en="Either choice is fine and every feature works. Until you choose, nothing is sent." data-ja="どちらを選んでも全機能を使えます。選ぶまでは何も送信されません。">Chọn nào cũng được và mọi tính năng vẫn dùng đầy đủ. Chưa chọn thì app chưa gửi gì cả.</span></p>
+
+    <div class="pc-two" style="margin-top:var(--s4)">
+      <div class="pc-box yes"><h3><i data-icon="check"></i><span data-vi="Chúng tôi chỉ đo" data-en="We only measure" data-ja="計測するのは">Chúng tôi chỉ đo</span></h3>
+        <div class="pc-li"><i data-icon="check" data-c="sm"></i><span><span data-vi="Màn hình bạn mở, nút bạn chạm (ví dụ “tạo ghi chú”)" data-en="Screens you open and buttons you tap (e.g. “create note”)" data-ja="開いた画面、タップしたボタン（例：「ノート作成」）">Màn hình bạn mở, nút bạn chạm (ví dụ “tạo ghi chú”)</span></span></div>
+        <div class="pc-li"><i data-icon="check" data-c="sm"></i><span><span data-vi="Mẫu máy, hệ điều hành, phiên bản app" data-en="Device model, OS, app version" data-ja="端末モデル、OS、アプリのバージョン">Mẫu máy, hệ điều hành, phiên bản app</span></span></div>
+        <div class="pc-li"><i data-icon="check" data-c="sm"></i><span><span data-vi="Mã ẩn danh, không phải email" data-en="An anonymous ID, not your email" data-ja="メールではなく匿名ID">Mã ẩn danh, không phải email</span></span></div></div>
+      <div class="pc-box no"><h3><i data-icon="x"></i><span data-vi="Không bao giờ thu" data-en="Never collected" data-ja="収集しないもの">Không bao giờ thu</span></h3>
+        <div class="pc-li"><i data-icon="x" data-c="sm"></i><span><span data-vi="Nội dung và tiêu đề ghi chú, bình luận" data-en="Note content and titles, comments" data-ja="ノートの内容・タイトル、コメント">Nội dung và tiêu đề ghi chú, bình luận</span></span></div>
+        <div class="pc-li"><i data-icon="x" data-c="sm"></i><span><span data-vi="Tên người, email, tên không gian làm việc" data-en="People’s names, emails, workspace names" data-ja="人名、メールアドレス、ワークスペース名">Tên người, email, tên không gian làm việc</span></span></div>
+        <div class="pc-li"><i data-icon="x" data-c="sm"></i><span><span data-vi="Vị trí, danh bạ, ảnh" data-en="Location, contacts, photos" data-ja="位置情報、連絡先、写真">Vị trí, danh bạ, ảnh</span></span></div></div>
+    </div>
+    <div class="pc-box"><div class="bold"><span data-vi="Để làm gì?" data-en="What for?" data-ja="何のため？">Để làm gì?</span></div><p class="soft t-sm mt2" style="line-height:1.5"><span data-vi="Biết tính năng nào hay dùng, chỗ nào hay bị bỏ dở, để sửa app cho dễ dùng hơn. Không dùng để quảng cáo." data-en="To see which features get used and where people get stuck, so we can make the app easier. Never for ads." data-ja="よく使われる機能やつまずく箇所を知り、使いやすく改善するためです。広告には使いません。">Biết tính năng nào hay dùng, chỗ nào hay bị bỏ dở, để sửa app cho dễ dùng hơn. Không dùng để quảng cáo.</span></p>
+      <div class="bold mt4"><span data-vi="Ai nhận dữ liệu?" data-en="Who receives it?" data-ja="データの受け取り先">Ai nhận dữ liệu?</span></div><p class="soft t-sm mt2">Google Firebase Analytics</p>
+      <button class="btn text" data-go="SCR-AUTH-LEGAL" style="padding:0;justify-content:flex-start;min-height:44px"><i data-icon="file" data-c="sm"></i><span><span data-vi="Đọc chính sách quyền riêng tư" data-en="Read the privacy policy" data-ja="プライバシーポリシーを読む">Đọc chính sách quyền riêng tư</span></span></button></div>
+
+    <div style="padding:var(--s3) var(--s4) 0"><button class="btn tonal block" id="pcPeek" aria-expanded="false"><i data-icon="eye" data-c="sm"></i><span id="pcPeekT"><span data-vi="Xem một sự kiện mẫu" data-en="See a sample event" data-ja="サンプルイベントを見る">Xem một sự kiện mẫu</span></span></button></div>
+    <div class="pc-code" id="pcCode" aria-live="polite"></div>
+    <div class="pc-scan" id="pcScan"></div>
+    <p class="n8-foot"><span data-vi="Nếu máy của bạn đang hạn chế theo dõi, app luôn tôn trọng cài đặt đó dù bạn chọn Đồng ý. Bạn đổi ý lúc nào cũng được ở Cài đặt › Quyền riêng tư." data-en="If your device restricts tracking, the app always respects that even if you choose Agree. You can change your mind anytime in Settings › Privacy." data-ja="端末でトラッキングが制限されている場合、「同意する」を選んでもその設定を尊重します。設定 › プライバシーからいつでも変更できます。">Nếu máy của bạn đang hạn chế theo dõi, app luôn tôn trọng cài đặt đó dù bạn chọn Đồng ý. Bạn đổi ý lúc nào cũng được ở Cài đặt › Quyền riêng tư.</span></p>
+    <div style="height:var(--s4)"></div>
+   </div>
+  </div>
+  <div class="n8-bar"><div class="pc-btns" style="width:100%"><button class="btn tonal" id="pcNo" data-goal="consent-decided"><span><span data-vi="Không đồng ý" data-en="Don’t agree" data-ja="同意しない">Không đồng ý</span></span></button><button class="btn tonal" id="pcYes" data-goal="consent-decided"><span><span data-vi="Đồng ý" data-en="Agree" data-ja="同意する">Đồng ý</span></span></button></div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,shown=false;
+var ROWS=[['event','note_created','v'],['screen','note_list','v'],['app_version','"1.0.0 (42)"','v'],['os','"iOS 19.1"','v'],['device','"iPhone15,2"','v'],['user_id','"a91f…c3e (ẩn danh / anonymous)"','v']];
+function sample(){var h='<span class="ln">{</span>';ROWS.forEach(function(r,i){h+='<span class="ln">  <span class="k">'+r[0]+'</span>: <span class="'+r[2]+'">'+(r[0]==='event'||r[0]==='screen'?'"'+r[1]+'"':r[1])+'</span>'+(i<ROWS.length-1?',':'')+'</span>'});h+='<span class="ln">}</span>';return h}
+function scan(){var c=[[t('Tiêu đề ghi chú','Note title','ノートのタイトル'),0],[t('Nội dung ghi chú','Note content','ノートの内容'),0],[t('Bình luận','Comments','コメント'),0],[t('Email, tên','Email, name','メール・名前'),0],[t('Mã ẩn danh','Anonymous ID','匿名ID'),1]],h='';
+ c.forEach(function(x){h+='<span class="n8-st '+(x[1]?'done':'bad')+'">'+TCN.icon(x[1]?'check':'x','sm')+x[0]+': '+(x[1]?t('có','included','含む'):t('không có','not included','含まない'))+'</span>'});
+ var el=document.getElementById('pcScan');el.innerHTML=h;TCN.icons(el);[].forEach.call(el.children,function(n,i){setTimeout(function(){n.classList.add('in')},N8.ms(300+i*260))})}
+function peek(){var c=document.getElementById('pcCode'),s=document.getElementById('pcScan'),b=document.getElementById('pcPeek');shown=!shown;b.setAttribute('aria-expanded',shown);
+ document.getElementById('pcPeekT').textContent=shown?t('Ẩn sự kiện mẫu','Hide sample event','サンプルを隠す'):t('Xem một sự kiện mẫu','See a sample event','サンプルイベントを見る');
+ c.classList.toggle('show',shown);s.classList.toggle('show',shown);if(shown){c.innerHTML=sample();scan();TCN.goal('consent-sample-viewed')}}
+function pick(v){N8.ls('consent',v);N8.ls('consent-at','25/10/2026 14:32 · v1');
+ TCN.toast(v==='yes'?(N8.off()?{vi:'Đã lưu lựa chọn trên máy: Đồng ý',en:'Saved on this device: Agree',ja:'端末に保存：同意'}:{vi:'Cảm ơn bạn đã giúp cải thiện app',en:'Thanks for helping improve the app',ja:'ご協力ありがとうございます'}):(N8.off()?{vi:'Đã lưu lựa chọn trên máy: Không đồng ý',en:'Saved on this device: Don’t agree',ja:'端末に保存：同意しない'}:{vi:'Đã ghi nhận: không thu dữ liệu sử dụng',en:'Noted: no usage data will be collected',ja:'記録しました：利用データは収集しません'}));
+ var onb=false;try{onb=new URLSearchParams(location.search).get('flow')==='onboarding'}catch(e){}
+ setTimeout(function(){if(onb)TCN.go('SCR-AUTH-INTRO','push',{flow:'onboarding'});else TCN.go('SCR-NOTE-LIST','fade')},N8.ms(800))}
+document.addEventListener('click',function(e){
+ if(e.target.closest('#pcPeek')){peek();return}
+ if(e.target.closest('#pcYes')){pick('yes');return}
+ if(e.target.closest('#pcNo')){pick('no')}
+});
+window.addEventListener('tcn:params',function(){document.getElementById('pcPeekT').textContent=shown?t('Ẩn sự kiện mẫu','Hide sample event','サンプルを隠す'):t('Xem một sự kiện mẫu','See a sample event','サンプルイベントを見る');if(shown)scan()});
+})();
+</script>
+</body>
+</html>

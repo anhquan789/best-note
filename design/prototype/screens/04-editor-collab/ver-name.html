@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đặt tên phiên bản</title>
+<meta name="scr-id" content="SCR-VER-NAME">
+<meta name="scr-title" content="Đặt tên phiên bản">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0505">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.vn-prev{margin:var(--s2) 0 var(--s3)}
+.vn-prev .ec-vbody{margin:0;animation:none}
+.vn-cnt{font-size:var(--t-xs);color:var(--ink-3);text-align:right;margin-top:4px}
+.vn-cnt.warn{color:var(--danger);font-weight:700}
+.vn-star{display:inline-flex;animation:ec-popin var(--dur-3) var(--ease-spring)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-VER-LIST" data-al-vi="Quay lại lịch sử" data-al-en="Back to history" data-al-ja="履歴に戻る" aria-label="Quay lại lịch sử"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Lịch sử phiên bản" data-en="Version history" data-ja="バージョン履歴">Lịch sử phiên bản</h1>
+  </header>
+  <div class="content ec-bd pad" id="bd"></div>
+</div></div>
+
+<div class="sheet" id="sName"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" id="shT"></span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="shB"></div>
+  <div class="sheet-actions" id="shA"></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,v=EC.ver(EC.q('v')||'v5'),MAX=40,val=null,had=!!v.name,saved=false;
+var SUG=[T('Bản gửi khách','Sent to client','顧客送付版'),T('Trước khi họp','Before the meeting','会議前'),T('Bản chốt','Final','確定版'),'最終版','共有用'];
+function backdrop(){
+  $('#bd').innerHTML=EC.VER.slice().reverse().slice(0,5).map(function(x){return '<div class="ec-vrow'+(x.id===v.id?' named':'')+'"><span class="ec-vspine"><i></i></span><div class="ec-vbody"><span class="avatar-stack">'+x.by.map(function(i){return EC.av(i,'sm')}).join('')+'</span><span class="ec-vmain"><span class="bold">'+EC.verTime(x)+'</span><span class="t-xs muted">'+EC.esc(EC.authors(x))+'</span></span></div></div>'}).join('');
+}
+function prev(){
+  var n=($('#in')?$('#in').value:val).trim(),x=EC.VER.filter(function(q){return q.id===v.id})[0];
+  return '<div class="ec-vrow'+(n?' named':'')+'" style="min-height:0"><span class="ec-vspine"><i></i></span><div class="ec-vbody"><span class="avatar-stack">'+x.by.map(function(i){return EC.av(i,'sm')}).join('')+'</span><span class="ec-vmain"><span class="bold">'+EC.verTime(x)+'</span>'+(n?'<span class="ec-vname"><span class="vn-star">'+EC.ic('star')+'</span>'+EC.esc(n)+'</span>':'<span class="t-xs muted">'+T('Chưa đặt tên','Not named','名前なし')+'</span>')+'</span></div></div>';
+}
+function render(){
+  if(val===null)val=EC.verName(v);
+  var ed=TCN.can('editor');
+  $('#shT').textContent=ed?(had?T('Sửa tên phiên bản','Rename version','バージョン名を編集'):T('Đặt tên phiên bản','Name this version','バージョンに名前を付ける')):T('Tên phiên bản','Version name','バージョン名');
+  if(!ed){
+    $('#shB').innerHTML='<div class="vn-prev">'+prev()+'</div><div class="ec-note-card">'+EC.ic('lock')+'<span>'+T('Bạn thấy được tên phiên bản nhưng chỉ Người chỉnh sửa trở lên mới đặt, sửa hoặc xóa được.','You can see version names, but only Editors and above can add, edit or remove them.','バージョン名は見られますが、追加・編集・削除ができるのは編集者以上です。')+'</span></div>';
+    $('#shA').innerHTML='<button class="btn outline" data-close>'+T('Đóng','Close','閉じる')+'</button>';return}
+  $('#shB').innerHTML='<div class="vn-prev" id="pv">'+prev()+'</div>'+
+   '<label class="t-sm bold" for="in">'+T('Tên (tối đa '+MAX+' ký tự)','Name (max '+MAX+' characters)','名前（最大'+MAX+'文字）')+'</label><input class="input mt2" id="in" maxlength="'+(MAX+10)+'" value="'+EC.esc(val)+'" placeholder="'+T('Ví dụ: Bản gửi khách','e.g. Sent to client','例：顧客送付版')+'" autocomplete="off"><div class="vn-cnt" id="cnt"></div>'+
+   '<div class="ec-sec">'+T('Gợi ý','Suggestions','候補')+'</div><div class="row wrap gap2">'+SUG.map(function(s){return '<button class="chip tap" data-s="'+EC.esc(s)+'">'+EC.esc(s)+'</button>'}).join('')+'</div>'+
+   '<p class="t-xs muted mt4">'+EC.ic('star','sm')+' '+T('Phiên bản có tên được giữ ưu tiên khi lịch sử được dọn.','Named versions are kept first when history is cleaned up.','名前付きバージョンは履歴の整理時に優先して残されます。')+(EC.offline()?'<br>'+EC.ic('cloud_off','sm')+' '+T('Đang ngoại tuyến: tên lưu trên máy và đồng bộ khi có mạng.','Offline: the name is saved on this device and syncs when you’re back.','オフライン：名前は端末に保存され、接続後に同期されます。'):'')+'</p>';
+  $('#shA').innerHTML=(had?'<button class="btn danger-soft" id="rm">'+EC.ic('trash','sm')+T('Xóa tên','Remove name','名前を削除')+'</button>':'<button class="btn outline" data-close>'+T('Hủy','Cancel','キャンセル')+'</button>')+'<button class="btn primary" id="sv">'+T('Lưu','Save','保存')+'</button>';
+  count();
+}
+function count(){var l=Array.from($('#in').value).length,c=$('#cnt');c.textContent=l+'/'+MAX;c.classList.toggle('warn',l>MAX);$('#sv').classList.toggle('disabled',l>MAX)}
+$('#shB').addEventListener('input',function(e){if(e.target.id==='in'){$('#pv').innerHTML=prev();count()}});
+$('#shB').addEventListener('click',function(e){var s=e.target.closest('[data-s]');if(s){$('#in').value=s.getAttribute('data-s');$('#pv').innerHTML=prev();count();$('#in').focus()}});
+$('#shA').addEventListener('click',function(e){
+  var go=function(msg){saved=true;TCN.toast(msg);TCN.goal('version-name');setTimeout(function(){TCN.go('SCR-VER-LIST','pop')},350)};
+  if(e.target.closest('#sv')){var n=$('#in').value.trim();if(Array.from(n).length>MAX)return;
+    if(!n&&!had){EC.shake($('#in'));return}
+    go(!n?{vi:'Đã xóa tên phiên bản',en:'Version name removed',ja:'バージョン名を削除しました'}:{vi:'Đã lưu tên “'+n+'”'+(EC.offline()?' trên máy — sẽ đồng bộ khi có mạng':''),en:'Saved name “'+n+'”'+(EC.offline()?' on device — will sync when online':''),ja:'「'+n+'」を保存しました'+(EC.offline()?'（接続後に同期）':'')})}
+  if(e.target.closest('#rm'))go({vi:'Đã xóa tên phiên bản',en:'Version name removed',ja:'バージョン名を削除しました'});
+});
+EC.reRender(function(){var k=$('#in')?$('#in').value:null;if(k!==null)val=k;backdrop();render()});
+backdrop();render();EC.sheetScreen('sName','SCR-VER-LIST');
+})();
+</script>
+</body>
+</html>

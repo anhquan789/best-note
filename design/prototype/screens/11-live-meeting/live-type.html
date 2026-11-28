@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gõ nhanh (họp trực tiếp)</title>
+<meta name="scr-id" content="SCR-LIVE-TYPE">
+<meta name="scr-title" content="Gõ nhanh (họp trực tiếp)">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-04,LS-02,LS-08,US-0803,US-0811,US-0813,US-0402,US-0407,US-0408">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,readonly,offline,empty,locked">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ph.css">
+<style>
+/* ===== SCR-LIVE-TYPE — tiền tố pt- ===== */
+.pt-modes{padding:2px var(--s4) var(--s1);flex:none}
+.pt-modes .segmented button{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;line-height:1.15;min-width:0}
+.pt-modes .segmented button svg.ic{width:18px;height:18px}
+.pt-modes .segmented button.locked{opacity:.55}
+.pt-modes .segmented button>span{min-width:0;overflow-wrap:anywhere}
+.pt-t{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.pt-board{flex:none;padding:0 var(--s4) var(--s2)}
+.pt-bh{display:flex;align-items:center;gap:var(--s1)}
+.pt-bt{flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:44px;font-weight:750;font-size:var(--t-sm);text-align:left}
+.pt-bt .fr{color:var(--ink-3);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-bt .cv{transition:transform var(--dur-2) var(--ease)}
+.pt-board.coll .pt-bt .cv{transform:rotate(-90deg)}
+.pt-bwrap{display:block;width:100%;position:relative;border-radius:var(--r-lg);overflow:hidden;max-height:260px;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-2);text-align:left;cursor:zoom-in}
+.pt-bwrap .ph-board{aspect-ratio:auto;height:clamp(88px,19vh,176px)}
+.pt-t.kb .pt-bwrap,.pt-t.kb .pt-lockcard,.pt-board.coll .pt-bwrap,.pt-board.coll .pt-lockcard{max-height:0;opacity:0;pointer-events:none;margin:0}
+.pt-lockcard{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--warn-soft);color:var(--ink);max-height:260px;overflow:hidden;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-2)}
+.pt-lockcard svg{color:var(--warn);margin-top:2px}
+.pt-lockcard b{display:block}
+.pt-lockcard span{font-size:var(--t-sm);color:var(--ink-2)}
+.pt-ppl{display:none}
+.pt-fw{flex:1 1 0;min-height:132px;display:flex;flex-direction:column;position:relative}
+.pt-fh{display:flex;align-items:center;gap:var(--s1);padding:0 var(--s2) 0 var(--s4);min-height:44px;flex:none}
+.pt-fh h2{flex:1;min-width:0;font-size:var(--t-sm);font-weight:750;color:var(--ink-2)}
+.pt-fh .btn.text{padding:0 var(--s2);min-height:44px;font-size:var(--t-sm)}
+.pt-feed{flex:1;min-height:0;overflow-y:auto;padding:var(--s1) var(--s4) var(--s3);overscroll-behavior:contain;scroll-behavior:smooth}
+.pt-items{display:flex;flex-direction:column;gap:var(--s2)}
+.pt-ty{display:flex;align-items:center;gap:var(--s2);min-height:32px;padding:4px 4px 0;font-size:var(--t-xs);font-weight:650;color:var(--ink-3)}
+.pt-ty:empty{display:none}
+.pt-ty .avatar-stack .avatar{box-shadow:0 0 0 2px var(--bg)}
+.pt-newpill{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--primary);color:var(--primary-ink);font-weight:750;font-size:var(--t-sm);box-shadow:var(--shadow-2);display:flex;align-items:center;gap:6px;animation:ph-pop var(--dur-3) var(--ease) both}
+.pt-cw{position:sticky;bottom:0;z-index:5;flex:none;background:var(--surface);border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -1px 0 var(--line),0 -8px 24px color-mix(in srgb,var(--ink) 9%,transparent);padding:var(--s3) var(--s3) calc(var(--s3) + var(--safe-bottom))}
+.pt-lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pt-ln{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 2px;border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-xs);font-weight:700;line-height:1.15;text-align:center;overflow-wrap:anywhere;box-shadow:inset 0 0 0 2px transparent;transition:background var(--dur-1),box-shadow var(--dur-1),transform var(--dur-2) var(--ease-spring)}
+.pt-ln svg.ic{width:22px;height:22px;color:var(--lc)}
+.pt-ln:active{transform:scale(.96)}
+.pt-ln[aria-checked=true]{background:color-mix(in srgb,var(--lc) 16%,var(--surface));color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--lc);transform:translateY(-1px)}
+.pt-t.kb #tpl,.pt-t.kb .pt-foot,.pt-t.kb .pt-strip-x{display:none}
+.pt-ln.pulse{animation:ph-pop var(--dur-3) var(--ease) both}
+.pt-lanes.scroll{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--s3));padding:2px var(--s3)}
+.pt-lanes.scroll .pt-ln{flex:none;flex-direction:row;gap:6px;min-width:112px;padding:0 var(--s3);min-height:48px}
+.pt-ex{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2)}
+.pt-ex .chip{min-height:44px;max-width:100%}
+.pt-ex .chip span.tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-ex .chip.set{background:var(--primary-soft);color:var(--primary)}
+.pt-tp{display:flex;gap:var(--s2);overflow-x:auto;margin:var(--s2) calc(-1*var(--s3)) 0;padding:0 var(--s3);scrollbar-width:none}
+.pt-tp .chip{min-height:44px}
+.pt-in{display:flex;align-items:flex-end;gap:var(--s2);margin-top:var(--s2)}
+.pt-in .textarea{flex:1;min-width:0;min-height:52px;max-height:150px;padding:13px var(--s3);font-size:max(16px,var(--t-body));line-height:1.4;overflow-y:auto;border-left:5px solid var(--lc,var(--line))}
+.pt-send{flex:none;min-height:56px;min-width:56px;padding:0 var(--s4);border-radius:28px}
+.pt-send.dim{opacity:.5}
+.pt-foot{display:flex;align-items:center;gap:var(--s2);margin-top:6px;min-height:28px;font-size:var(--t-xs);color:var(--ink-3);flex-wrap:wrap}
+.pt-foot .hint{margin-left:auto;font-weight:650;color:var(--ink-3)}
+.pt-foot .hint.typ{color:var(--primary)}
+.pt-ro{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s2) var(--s1)}
+.pt-ro .hd{display:flex;gap:var(--s3);align-items:flex-start}
+.pt-ro .ic-box{width:44px;height:44px;border-radius:14px;background:var(--surface-2);color:var(--ink-2);display:flex;align-items:center;justify-content:center;flex:none}
+.pt-ro b{display:block;font-size:var(--t-h)}
+.pt-ro p{font-size:var(--t-sm);color:var(--ink-2)}
+.pt-ro .acts{display:flex;gap:var(--s2);flex-wrap:wrap}
+.pt-ro .acts .btn{flex:1 1 150px}
+.pt-ghost{position:fixed;z-index:97;pointer-events:none;padding:10px 14px;border-radius:var(--r-md);background:color-mix(in srgb,var(--lc) 18%,var(--surface));border-left:5px solid var(--lc);box-shadow:var(--shadow-2);font-size:var(--t-sm);font-weight:600;transition:transform .38s var(--ease),opacity .38s ease-in;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pt-zoom{position:fixed;inset:0;z-index:95;background:var(--bg);display:flex;flex-direction:column;padding-top:var(--safe-top);transform:scale(.94);opacity:0;pointer-events:none;visibility:hidden;transition:transform var(--dur-3) var(--ease),opacity var(--dur-2),visibility 0s var(--dur-3)}
+.pt-zoom.show{transform:none;opacity:1;pointer-events:auto;visibility:visible;transition:transform var(--dur-3) var(--ease),opacity var(--dur-2)}
+.pt-zh{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s2) var(--s1) var(--s4)}
+.pt-zh h2{flex:1;min-width:0;font-size:var(--t-h);font-weight:700}
+.pt-zf{display:flex;gap:var(--s2);overflow-x:auto;padding:0 var(--s4) var(--s2);scrollbar-width:none}
+.pt-zf .chip{min-height:44px}
+.pt-zb{flex:1;min-height:0;padding:0 var(--s2) calc(var(--s2) + var(--safe-bottom))}
+.pt-zb .ph-board{height:100%;aspect-ratio:auto;border-radius:var(--r-lg)}
+.pt-zhint{padding:0 var(--s4) var(--s2);font-size:var(--t-xs);color:var(--ink-3)}
+/* tablet / ngang: bảng bên trái, biên bản + ô gõ bên phải */
+@media(min-width:760px){
+ .pt-t{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"st st" "bd fd" "bd cw";column-gap:var(--s4)}
+ .pt-t>#strip{grid-area:st}.pt-board{grid-area:bd;padding-right:0;align-self:start;position:sticky;top:0}
+ .pt-fw{grid-area:fd;min-height:0}.pt-cw{grid-area:cw;border-radius:var(--r-xl) var(--r-xl) 0 0;margin-right:var(--s4)}
+ .pt-bwrap .ph-board{height:auto;aspect-ratio:16/10}
+ .pt-feed{padding-right:var(--s4)}
+ .pt-ppl{display:block;margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--line)}
+ .pt-ppl h3{font-size:var(--t-xs);font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);min-height:28px;display:flex;align-items:center}
+}
+@media(min-width:760px) and (max-width:839px){.pt-t{grid-template-columns:minmax(0,1fr) minmax(320px,1fr)}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EVN-NOTE" data-al-vi="Rời màn hình họp, về ghi chú sự kiện" data-al-en="Leave the meeting screen, back to the event note" data-al-ja="会議画面を出て予定のノートに戻る" aria-label="Rời màn hình họp, về ghi chú sự kiện"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Gõ nhanh" data-en="Quick type" data-ja="クイック入力">Gõ nhanh</h1>
+    <button class="icon-btn" data-menu="mMore" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="pt-modes">
+    <div class="segmented" id="modes" role="group" data-al-vi="Chế độ tham gia" data-al-en="Participation mode" data-al-ja="参加モード" aria-label="Chế độ tham gia">
+      <button id="mDraw" type="button"><i data-icon="edit" data-c="sm"></i><span data-vi="Vẽ &amp; ghi" data-en="Draw &amp; write" data-ja="描いて書く">Vẽ &amp; ghi</span></button>
+      <button id="mType" type="button"><i data-icon="keyboard" data-c="sm"></i><span data-vi="Gõ nhanh" data-en="Quick type" data-ja="クイック入力">Gõ nhanh</span></button>
+      <button id="mWatch" type="button" data-go="SCR-LIVE-WATCH"><i data-icon="eye" data-c="sm"></i><span data-vi="Chỉ xem" data-en="View only" data-ja="閲覧のみ">Chỉ xem</span></button>
+    </div>
+  </div>
+  <div class="banner warn hide" id="offBanner"><i data-icon="cloud_off" data-c="sm"></i><span id="offTx"></span><button class="act" data-go="SCR-LIVE-OFFLINE" data-vi="Xem" data-en="View" data-ja="詳細">Xem</button></div>
+  <div class="banner hide" id="endBanner"><i data-icon="flag" data-c="sm"></i><span data-vi="Họp đã kết thúc. Biên bản được giữ nguyên." data-en="The meeting has ended. The minutes are kept as they are." data-ja="会議は終了しました。議事録はそのまま保存されます。">Họp đã kết thúc. Biên bản được giữ nguyên.</span><button class="act" data-go="SCR-LIVE-END" data-vi="Tóm tắt" data-en="Summary" data-ja="サマリー">Tóm tắt</button></div>
+
+  <div class="pt-t" id="t">
+    <div class="ph-strip" id="strip"></div>
+
+    <section class="pt-board" id="board">
+      <div class="pt-bh">
+        <button class="pt-bt" id="bToggle" type="button" aria-expanded="true"><span class="cv"><i data-icon="chevron_d" data-c="sm"></i></span><span data-vi="Bảng" data-en="Board" data-ja="ボード">Bảng</span><span class="fr" id="bFrame"></span></button>
+        <button class="icon-btn" id="bZoomBtn" data-al-vi="Phóng to bảng" data-al-en="Enlarge the board" data-al-ja="ボードを拡大" aria-label="Phóng to bảng"><i data-icon="search"></i></button>
+      </div>
+      <button class="pt-bwrap" id="bWrap" type="button" data-al-vi="Chạm để phóng to bảng" data-al-en="Tap to enlarge the board" data-al-ja="タップしてボードを拡大" aria-label="Chạm để phóng to bảng">
+        <div class="ph-board"><canvas id="cv"></canvas>
+          <span class="ph-ov tl pen hide" id="penOv"><i></i><span class="tx" id="penTx"></span></span>
+          <span class="ph-ov tr hide" id="lockOv"><i data-icon="lock" data-c="sm"></i><span class="tx" data-vi="Bảng đang khóa" data-en="Board locked" data-ja="ボードはロック中">Bảng đang khóa</span></span>
+        </div>
+      </button>
+      <div class="pt-ppl" id="ppl" aria-live="polite"></div>
+      <div class="pt-lockcard hide" id="lockCard"><i data-icon="lock"></i><div><b id="lockT"></b><span id="lockD"></span></div></div>
+    </section>
+
+    <section class="pt-fw" id="fw">
+      <div class="pt-fh">
+        <h2 data-vi="Biên bản trực tiếp" data-en="Live minutes" data-ja="ライブ議事録">Biên bản trực tiếp</h2>
+        <button class="icon-btn" data-ph="sim" data-al-vi="Mô phỏng đồng đội" data-al-en="Simulate teammates" data-al-ja="チームメイトを再現" aria-label="Mô phỏng đồng đội"><i data-icon="sparkle"></i></button>
+        <button class="btn text" data-go="SCR-LIVE-MINUTES" data-vi="Xem đầy đủ" data-en="See all" data-ja="すべて見る">Xem đầy đủ</button>
+      </div>
+      <div class="pt-feed" id="feed" role="log" aria-live="polite" data-al-vi="Biên bản trực tiếp" data-al-en="Live minutes" data-al-ja="ライブ議事録" aria-label="Biên bản trực tiếp">
+        <div class="pt-items" id="items"></div>
+        <div class="pt-ty" id="typing"></div>
+      </div>
+      <button class="pt-newpill hide" id="newPill" type="button"><i data-icon="chevron_d" data-c="sm"></i><span id="newTx"></span></button>
+    </section>
+
+    <section class="pt-cw" id="cw">
+      <form id="comp" autocomplete="off">
+        <div class="pt-lanes" id="lanes" role="radiogroup" data-al-vi="Chọn làn cho mục sắp gửi" data-al-en="Choose the lane for the next item" data-al-ja="次の項目の種類を選ぶ" aria-label="Chọn làn cho mục sắp gửi"></div>
+        <div class="pt-ex hide" id="extra"></div>
+        <div class="pt-tp" id="tpl"></div>
+        <div class="pt-in">
+          <textarea class="textarea" id="tx" rows="1" enterkeyhint="enter" autocapitalize="sentences" data-ph-vi="Gõ ghi chú nhanh…" data-ph-en="Jot a quick note…" data-ph-ja="ノートをすばやく入力…" placeholder="Gõ ghi chú nhanh…" data-al-vi="Nội dung mục gửi vào biên bản" data-al-en="Text to add to the minutes" data-al-ja="議事録に追加する内容" aria-label="Nội dung mục gửi vào biên bản"></textarea>
+          <button class="btn primary pt-send dim" id="send" type="submit" data-al-vi="Gửi vào biên bản" data-al-en="Send to the minutes" data-al-ja="議事録に送信" aria-label="Gửi vào biên bản"><i data-icon="arrow_up"></i><span class="pt-sendtx" data-vi="Gửi" data-en="Send" data-ja="送信">Gửi</span></button>
+        </div>
+        <div class="pt-foot"><span data-vi="Gửi vào" data-en="Sending to" data-ja="送信先">Gửi vào</span><span id="footLane"></span><span class="hint" id="hint"></span></div>
+      </form>
+      <div class="pt-ro hide" id="ro"></div>
+    </section>
+  </div>
+
+  <div class="pt-zoom" id="zoom" role="dialog" aria-modal="true" data-al-vi="Bảng toàn màn hình" data-al-en="Full-screen board" data-al-ja="ボードを全画面で表示" aria-label="Bảng toàn màn hình">
+    <div class="pt-zh"><h2 id="zTitle"></h2><button class="icon-btn" id="zClose" data-al-vi="Đóng bảng" data-al-en="Close the board" data-al-ja="ボードを閉じる" aria-label="Đóng bảng"><i data-icon="x"></i></button></div>
+    <div class="pt-zf" id="zFrames"></div>
+    <div class="pt-zb"><div class="ph-board"><canvas id="zcv"></canvas></div></div>
+    <p class="pt-zhint" data-vi="Kéo để di chuyển, hai ngón để phóng to. Bảng chỉ để xem ở chế độ này." data-en="Drag to move, pinch to zoom. The board is view-only in this mode." data-ja="ドラッグで移動、2本指で拡大。このモードでは閲覧のみです。">Kéo để di chuyển, hai ngón để phóng to. Bảng chỉ để xem ở chế độ này.</p>
+  </div>
+</div></div>
+
+<div class="sheet" id="mAssign"><div class="grab"></div><div class="sheet-h" data-vi="Giao cho ai?" data-en="Assign to" data-ja="担当者を選ぶ">Giao cho ai?</div><div class="sheet-body" id="asList"></div></div>
+<div class="sheet" id="mDue"><div class="grab"></div><div class="sheet-h" data-vi="Hạn" data-en="Due" data-ja="期限">Hạn</div><div class="sheet-body" id="dueList"></div></div>
+<div class="sheet" id="mLane"><div class="grab"></div><div class="sheet-h" data-vi="Chuyển mục vừa gửi sang làn khác" data-en="Move the item you just sent to another lane" data-ja="送信した項目の種類を変更">Chuyển mục vừa gửi sang làn khác</div><div class="sheet-body" id="laneList"></div></div>
+<div class="menu" id="mMore">
+  <button class="mi" data-go="SCR-LIVE-MINUTES"><i data-icon="list"></i><span data-vi="Biên bản đầy đủ" data-en="Full minutes" data-ja="議事録の全体">Biên bản đầy đủ</span></button>
+  <button class="mi" data-go="SCR-LIVE-PEOPLE"><i data-icon="users"></i><span data-vi="Người trong phòng" data-en="People in the room" data-ja="参加者">Người trong phòng</span></button>
+  <button class="mi" data-ph="sim"><i data-icon="sparkle"></i><span class="ph-off" data-vi="Mô phỏng đồng đội" data-en="Simulate teammates" data-ja="チームメイトを再現">Mô phỏng đồng đội</span><span class="ph-on" data-vi="Đang mô phỏng… bấm để dừng" data-en="Simulating… tap to stop" data-ja="再現中…タップで停止">Đang mô phỏng… bấm để dừng</span></button>
+  <button class="mi" data-ph="net"><i data-icon="wifi_off"></i><span class="ph-off" data-vi="Giả lập mất mạng" data-en="Simulate network loss" data-ja="オフラインを再現">Giả lập mất mạng</span><span class="ph-on" data-vi="Giả lập có mạng lại" data-en="Simulate back online" data-ja="オンライン復帰を再現">Giả lập có mạng lại</span></button>
+  <button class="mi danger" data-open="dReset"><i data-icon="refresh"></i><span data-vi="Đặt lại cuộc họp mẫu" data-en="Reset the sample meeting" data-ja="サンプル会議をリセット">Đặt lại cuộc họp mẫu</span></button>
+</div>
+<div class="dialog" id="dReset"><h3 data-vi="Đặt lại cuộc họp mẫu?" data-en="Reset the sample meeting?" data-ja="サンプル会議をリセットしますか？">Đặt lại cuộc họp mẫu?</h3><p data-vi="Xóa nét vẽ, biên bản và người tham gia mẫu, rồi nạp lại dữ liệu mẫu ban đầu. Chỉ dùng khi thử." data-en="Clears the sample strokes, minutes and participants, then loads the original sample data. For testing only." data-ja="サンプルの描画・議事録・参加者を消して、最初のサンプルデータを読み込み直します。テスト用です。">Xóa nét vẽ, biên bản và người tham gia mẫu, rồi nạp lại dữ liệu mẫu ban đầu. Chỉ dùng khi thử.</p><div class="d-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn danger" data-ph="reset-do" data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_ph.js"></script>
+<script>
+(function(){
+'use strict';
+var P=TCN.params,T=PH.T,esc=PH.esc,$=TCN.$,$$=TCN.$$,S=P.state||'default';
+var L=TCNLive.fromParams(P),src=PH.mkSrc(L);
+var since=S==='empty'?Date.now():0;
+PH.seed(L);
+var allowType=L.allowedModes().indexOf('type')>=0;
+PH.join(L,S==='readonly'?'watch':(allowType?(L.mode()==='draw'?'draw':'type'):'watch'));
+PH.bindTest(L);
+
+/* ----- trạng thái soạn (giữ bản nháp trong localStorage tcnp-lv-draft) ----- */
+var DK='tcnp-lv-draft',QK='tcnp-lv-queue',CK='tcnp-lv-board-coll';
+var cur=Object.assign({lane:'note',assignee:'',due:'',text:''},PH.store.get(DK,{}));
+if(!PH.LANES.some(function(l){return l.id===cur.lane}))cur.lane='note';
+var queue=PH.store.get(QK,[]),hold={},force={},seen=null,lastSent=null,newCount=0,lastPref=null,lastMention='',typing=false,bt=0,syncing=false;
+var tx=$('#tx'),feed=$('#feed');
+function canType(){return L.canType()&&!PH.ended(L)}
+function off(){return PH.isOff()}
+function whyRole(){var r=P.role;
+  if(r==='viewer')return T('Vai trò Người xem chỉ xem được và thả phản ứng.','The Viewer role can only watch and react.','閲覧者は見ることとリアクションだけができます。');
+  if(r==='commenter')return T('Vai trò Người bình luận xem và bình luận được, chưa gõ vào biên bản.','The Commenter role can watch and comment, but not type into the minutes.','コメント可の権限では、見てコメントできますが、議事録には入力できません。');
+  return T('Đang xem để khỏi gõ nhầm. Chuyển sang Gõ nhanh khi cần ghi.','Watching so nothing is typed by accident. Switch to Quick type when you need to write.','誤入力を防ぐため閲覧中です。記録するときはクイック入力に切り替えます。')}
+function frameId(){var sp=L.session().spotlight;return (sp&&sp.f)||'f1'}
+function frameName(f){var fr=(src.get().frames||L.state().frames).filter(function(x){return x.id===f})[0];return fr?fr.title:''}
+
+/* ----- bảng thu nhỏ ----- */
+var B=new PH.Board($('#cv'),{src:function(){return src.get()},since:since,me:L.me,frame:frameId()});
+PH.wireBoard(L,B,{frozen:function(){return src.frozen()},onLive:updatePen});
+var ZB=null;
+function updatePen(){var ps=src.get().participants||{},name='',col='';Object.keys(ps).forEach(function(u){if(u!==L.me&&ps[u].online&&ps[u].drawing){name=PH.first(u);col=TCN.user(u).color}});
+  var ov=$('#penOv');ov.classList.toggle('hide',!name||S==='locked');if(name){ov.style.setProperty('--pc',col);$('#penTx').textContent=T(name+' đang vẽ…',name+' is drawing…',name+'が描いています…')}}
+function renderBoardHead(){
+  $('#bFrame').textContent='· '+frameName(B.frame);
+  var locked=S==='locked',real=L.session().boardLocked;
+  $('#bWrap').classList.toggle('hide',locked);$('#bZoomBtn').classList.toggle('hide',locked);
+  $('#lockCard').classList.toggle('hide',!locked);
+  $('#lockOv').classList.toggle('hide',locked||!real);
+  if(locked){var h=PH.first(L.session().host);$('#lockT').textContent=T('Bảng đang khóa','The board is locked','ボードはロック中です');$('#lockD').textContent=T(h+' đang trình bày nên bảng chỉ để xem. Bạn vẫn gõ vào biên bản được.',h+' is presenting, so the board is view-only. You can still type into the minutes.',h+'が発表中のため、ボードは閲覧のみです。議事録には入力できます。')}
+}
+function setColl(v){var b=$('#board');b.classList.toggle('coll',v);$('#bToggle').setAttribute('aria-expanded',v?'false':'true');[$('#bWrap'),$('#lockCard')].forEach(function(e){if(v)e.setAttribute('inert','');else e.removeAttribute('inert')});if(!v)B.kick();PH.store.set(CK,v?1:0)}
+$('#bToggle').addEventListener('click',function(){setColl(!$('#board').classList.contains('coll'))});
+var c0=PH.store.get(CK,null);setColl(c0==null?(innerWidth<340||innerHeight<640):!!c0);
+
+/* ----- toàn màn hình ----- */
+function openZoom(){if(S==='locked')return;var z=$('#zoom');
+  if(!ZB){ZB=new PH.Board($('#zcv'),{src:function(){return src.get()},since:since,me:L.me,frame:B.frame,interactive:true});PH.wireBoard(L,ZB,{frozen:function(){return src.frozen()}})}
+  ZB.frame=B.frame;ZB.cam={x:800,y:500,z:1};renderZoomHead();z.classList.add('show');setTimeout(function(){ZB.kick()},30);setTimeout(function(){$('#zClose').focus()},60)}
+function closeZoom(){$('#zoom').classList.remove('show');$('#bWrap').focus()}
+function renderZoomHead(){$('#zTitle').textContent=T('Bảng · ','Board · ','ボード · ')+frameName(ZB?ZB.frame:B.frame);
+  $('#zFrames').innerHTML=L.state().frames.map(function(f){return '<button class="chip tap'+((ZB&&ZB.frame===f.id)?' sel':'')+'" data-f="'+f.id+'">'+esc(f.title)+'</button>'}).join('')}
+$('#bWrap').addEventListener('click',openZoom);$('#bZoomBtn').addEventListener('click',openZoom);$('#zClose').addEventListener('click',closeZoom);
+$('#zFrames').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;ZB.frame=b.getAttribute('data-f');ZB.cam={x:800,y:500,z:1};renderZoomHead();ZB.kick()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#zoom').classList.contains('show'))closeZoom()});
+
+/* ----- thanh chế độ ----- */
+function renderModes(){var mode=L.mode(),am=L.allowedModes(),d=$('#mDraw'),t=$('#mType'),w=$('#mWatch');
+  var canD=am.indexOf('draw')>=0,canT=am.indexOf('type')>=0;
+  d.classList.toggle('locked',!canD);d.setAttribute('aria-disabled',canD?'false':'true');if(canD)d.setAttribute('data-go','SCR-LIVE-BOARD');else d.removeAttribute('data-go');
+  t.classList.toggle('locked',!canT);t.setAttribute('aria-disabled',canT?'false':'true');
+  [d,t,w].forEach(function(b){b.classList.remove('on')});
+  (mode==='watch'?w:t).classList.add('on');(mode==='watch'?w:t).setAttribute('aria-current','true');(mode==='watch'?t:w).removeAttribute('aria-current');d.removeAttribute('aria-current')}
+$('#mDraw').addEventListener('click',function(){if(L.allowedModes().indexOf('draw')>=0){L.setMode('draw')}else TCN.toast({vi:'Không vẽ được: '+whyRole(),en:'Can’t draw: '+whyRole(),ja:'描けません: '+whyRole()})});
+$('#mType').addEventListener('click',function(){if(L.allowedModes().indexOf('type')>=0){L.setMode('type');renderAll();setTimeout(function(){tx.focus()},60)}else TCN.toast({vi:'Không gõ được: '+whyRole(),en:'Can’t type: '+whyRole(),ja:'入力できません: '+whyRole()})});
+$('#mWatch').addEventListener('click',function(){L.setMode('watch')});
+
+/* ----- thanh trạng thái, biểu ngữ ----- */
+var strip=$('#strip');
+function renderStrip(){PH.strip(strip,L,{pending:queue.length,syncing:syncing})}
+PH.onTick(function(){PH.tickStrip(strip,L)});
+function renderBanners(){var o=off();$('#offBanner').classList.toggle('hide',!o);
+  if(o)$('#offTx').textContent=queue.length?T('Ngoại tuyến — chưa gửi '+queue.length+' mục, đang giữ trên máy','Offline — '+queue.length+' item'+(queue.length>1?'s':'')+' not sent, kept on this device','オフライン — 未送信'+queue.length+'件を端末に保存中'):T('Ngoại tuyến — nháp được giữ trên máy','Offline — drafts are kept on this device','オフライン — 下書きは端末に保存');
+  $('#endBanner').classList.toggle('hide',!PH.ended(L))}
+
+/* ----- nguồn cấp biên bản ----- */
+function items(){return (src.get().minutes||[]).filter(function(m){return !since||m.t>=since}).slice().sort(function(a,b){return a.t-b.t})}
+function nearBottom(){return feed.scrollHeight-feed.scrollTop-feed.clientHeight<70}
+function renderFeed(justSent){
+  var list=items(),atB=nearBottom(),fresh={},k=0,first=!seen;seen=seen||{};
+  list.forEach(function(m){if(!seen[m.id]){seen[m.id]=1;if(!first&&!hold[m.id]){fresh[m.id]=1;k++}}if(force[m.id])fresh[m.id]=1});
+  var h=list.map(function(m){return PH.card(m,{me:L.me,tick:canType()&&!off(),fresh:!!fresh[m.id],hold:!!hold[m.id]})}).join('');
+  h+=queue.map(function(q){return PH.card({id:q.id,u:L.me,lane:q.lane,text:q.text,assignee:q.assignee,due:q.due,t:q.t},{me:L.me,pending:true})}).join('');
+  if(!h)h='<div class="ph-empty"><div class="art">'+TCN.icon('note','lg')+'</div><h3>'+esc(T('Chưa có gì trong biên bản','Nothing in the minutes yet','議事録はまだ空です'))+'</h3><p>'+esc(T('Gõ mục đầu tiên ở bên dưới: quyết định, công việc, ghi chú hoặc câu hỏi.','Type the first item below: a decision, task, note or question.','下から最初の項目を入力: 決定事項・タスク・ノート・質問。'))+'</p></div>';
+  $('#items').innerHTML=h;
+  if(first||atB||justSent){feed.scrollTo({top:feed.scrollHeight,behavior:(first||PH.reduce())?'instant':'smooth'});newCount=0}else if(k){newCount+=k}
+  var np=$('#newPill');np.classList.toggle('hide',!newCount);if(newCount)$('#newTx').textContent=T(newCount+' mục mới',newCount+' new','新着'+newCount+'件');
+}
+function renderPeople(){var s=src.get(),ps=s.participants||{},ids=Object.keys(ps).filter(function(u){return ps[u].online});
+  $('#ppl').innerHTML='<h3>'+esc(T('Trong phòng · '+ids.length,'In the room · '+ids.length,'参加中 · '+ids.length))+'</h3>'+ids.map(function(u){return PH.personRow(L,u,{src:s})}).join('')}
+function renderTyping(){var ps=src.get().participants||{},ids=Object.keys(ps).filter(function(u){return u!==L.me&&ps[u].online&&ps[u].typing});
+  $('#typing').innerHTML=ids.length&&!off()?'<span class="avatar-stack">'+ids.map(function(u){return TCN.avatar(TCN.user(u),'xs')}).join('')+'</span><span>'+esc(T(ids.map(PH.first).join(', ')+' đang gõ',ids.map(PH.first).join(', ')+' typing',ids.map(PH.first).join('、')+'が入力中'))+'</span><span class="ph-dots"><i></i><i></i><i></i></span>':''}
+feed.addEventListener('scroll',function(){if(nearBottom()){newCount=0;$('#newPill').classList.add('hide')}});
+$('#newPill').addEventListener('click',function(){feed.scrollTop=feed.scrollHeight;newCount=0;$('#newPill').classList.add('hide')});
+function findMin(id){return (L.state().minutes||[]).filter(function(m){return m.id===id})[0]}
+feed.addEventListener('click',function(e){var b=e.target.closest('[data-act=tick]');if(!b)return;var id=b.closest('.ph-m').getAttribute('data-id'),m=findMin(id);if(!m||!canType())return;
+  var done=!m.done;L.minute({id:id,u:m.u,t:m.t,done:done,doneBy:done?L.me:null,doneT:done?Date.now():null});TCN.goal('live-minute-done')});
+
+/* ----- ô gõ ----- */
+function laneOf(txt){for(var i=0;i<PH.LANES.length;i++)if(PH.LANES[i].pre.test(txt))return PH.LANES[i].id;return null}
+function setLane(id,auto){cur.lane=id;if(!auto)lastPref=laneOf(tx.value);renderComposer();saveDraft();
+  if(auto){var b=$('#lanes [data-lane="'+id+'"]');if(b&&!PH.reduce()){b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}}}
+function renderLanes(){var el=$('#lanes');
+  el.innerHTML=PH.LANES.map(function(l){return '<button type="button" class="pt-ln l-'+l.id+'" role="radio" data-lane="'+l.id+'" aria-checked="'+(cur.lane===l.id?'true':'false')+'">'+TCN.icon(l.icon)+'<span>'+esc(T(l.vi,l.en,l.ja))+'</span></button>'}).join('');
+  fitLanes()}
+function fitLanes(){var el=$('#lanes'),sc=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-scale'))||1;el.classList.toggle('scroll',innerWidth<340||(sc>1.25&&innerWidth<600));
+  var a=el.querySelector('[aria-checked=true]');if(a&&el.classList.contains('scroll'))a.scrollIntoView({inline:'center',block:'nearest'})}
+function renderComposer(){
+  var l=PH.lane(cur.lane);$$('#lanes .pt-ln').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-lane')===cur.lane?'true':'false')});
+  PH.LANES.forEach(function(x){$('#comp').classList.remove('l-'+x.id)});$('#comp').classList.add('l-'+l.id);tx.setAttribute('placeholder',T(l.ph[0],l.ph[1],l.ph[2]));
+  $('#footLane').innerHTML=PH.laneChip(l.id);
+  var a=cur.lane==='action',ex=$('#extra');ex.classList.toggle('hide',!a);
+  if(a){ex.innerHTML='<button type="button" class="chip tap'+(cur.assignee?' set':'')+'" data-open="mAssign">'+(cur.assignee?TCN.avatar(TCN.user(cur.assignee),'xs'):TCN.icon('at','sm'))+'<span class="tx">'+esc(cur.assignee?PH.first(cur.assignee):T('Giao cho…','Assign to…','担当者…'))+'</span></button><button type="button" class="chip tap'+(cur.due?' set':'')+'" data-open="mDue">'+TCN.icon('clock','sm')+'<span class="tx">'+esc(T('Hạn: ','Due: ','期限: ')+(cur.due?PH.dueLbl(cur.due):T('không','none','なし')))+'</span></button>';
+    $('#asList').innerHTML=PH.assigneeOpts(cur.assignee);$('#dueList').innerHTML=PH.dueOpts(cur.due)}
+  $('#tpl').innerHTML=l.tpl.map(function(x,i){return '<button type="button" class="chip tap" data-tpl="'+i+'">'+esc(T(x[0],x[1],x[2]).trim())+'</button>'}).join('');
+  $('#tpl').classList.toggle('hide',!!tx.value.trim()||innerHeight<700);$('.pt-foot').classList.toggle('hide',!tx.value.trim()&&!typing);
+  $('#send').classList.toggle('dim',!tx.value.trim());
+  hint()}
+function hint(){var h=$('#hint');h.classList.toggle('typ',typing);
+  h.textContent=typing?T('Bạn đang gõ… mọi người thấy','You are typing… everyone can see','入力中… 全員に表示されます'):(tx.value.trim()?(off()?T('Bản nháp lưu trên máy','Draft kept on this device','下書きは端末に保存'):T('Bản nháp được giữ','Draft is kept','下書きを保持')):'')}
+function autosize(){tx.style.height='auto';tx.style.height=Math.min(150,Math.max(52,tx.scrollHeight+2))+'px'}
+function saveDraft(){PH.store.set(DK,{lane:cur.lane,assignee:cur.assignee,due:cur.due,text:cur.text||''})}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function mention(txt){var re=/@([^\s@]+)/g,m,res=null;while((m=re.exec(txt))){var q=norm(m[1]);TCN.data.users.forEach(function(u){if(u.role==='viewer')return;var f=norm(u.name.split(' ')[0]);if(f===q||(q.length>=2&&f.indexOf(q)===0))res=res||u.id})}return res}
+function stopType(){if(typing){typing=false;L.busy(false,false);hint()}}
+function busyType(){if(!canType())return;if(!typing){typing=true;L.busy(false,true);hint()}clearTimeout(bt);bt=setTimeout(stopType,3000)}
+tx.addEventListener('input',function(){cur.text=tx.value;autosize();
+  var pl=laneOf(tx.value);if(pl&&pl!==lastPref&&pl!==cur.lane){lastPref=pl;setLane(pl,true)}else if(!pl)lastPref=null;
+  var mu=mention(tx.value);if(mu&&mu!==lastMention){lastMention=mu;cur.assignee=mu;if(cur.lane!=='action'){setLane('action',true)}}
+  saveDraft();renderComposer();busyType()});
+function compact(){return (window.visualViewport?visualViewport.height:innerHeight)<600}
+tx.addEventListener('focus',function(){if(compact())$('#t').classList.add('kb')});
+tx.addEventListener('blur',function(){stopType();$('#t').classList.remove('kb')});
+tx.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing){e.preventDefault();doSend()}});
+$('#lanes').addEventListener('click',function(e){var b=e.target.closest('[data-lane]');if(b){setLane(b.getAttribute('data-lane'),false);tx.focus()}});
+$('#tpl').addEventListener('click',function(e){var b=e.target.closest('[data-tpl]');if(!b)return;var x=PH.lane(cur.lane).tpl[+b.getAttribute('data-tpl')],s=T(x[0],x[1],x[2]);tx.value=s;cur.text=s;lastPref=laneOf(s);autosize();saveDraft();renderComposer();tx.focus();try{tx.setSelectionRange(s.length,s.length)}catch(_){}});
+$('#asList').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;cur.assignee=b.getAttribute('data-v');lastMention=cur.assignee;TCN.close();renderComposer();saveDraft()});
+$('#dueList').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;cur.due=b.getAttribute('data-v');TCN.close();renderComposer();saveDraft()});
+$('#comp').addEventListener('submit',function(e){e.preventDefault();doSend()});
+$('#laneList').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b||!lastSent)return;var m=findMin(lastSent.id);TCN.close();if(!m)return;
+  var o={id:m.id,u:m.u,t:m.t,lane:b.getAttribute('data-v')};if(o.lane!=='action'){o.assignee=null;o.due=null}L.minute(o);TCN.toast({vi:'Đã chuyển sang '+PH.laneName(o.lane),en:'Moved to '+PH.laneName(o.lane),ja:PH.laneName(o.lane)+'に移動しました'})});
+function stripPrefix(t,lane){var re=PH.lane(lane).pre;return t.replace(re,'').trim()||t}
+function fly(text,lane,done){if(PH.reduce()){done();return}
+  var r=tx.getBoundingClientRect(),fr=feed.getBoundingClientRect(),g=document.createElement('div');g.className='pt-ghost l-'+lane;g.textContent=text.slice(0,90);
+  g.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+Math.max(120,r.width)+'px';document.body.appendChild(g);void g.offsetWidth;
+  g.style.transform='translateY('+Math.round(fr.bottom-r.top-52)+'px) scale(.92)';g.style.opacity='.1';setTimeout(function(){g.remove();done()},390)}
+function doSend(){
+  var txt=tx.value.trim();
+  if(PH.ended(L)){TCN.toast({vi:'Họp đã kết thúc, chưa gửi thêm được',en:'The meeting has ended; you can’t add more',ja:'会議は終了しました。追加できません'});return}
+  if(!canType())return;
+  if(!txt){var b=$('#send');b.classList.remove('ph-shake');void b.offsetWidth;b.classList.add('ph-shake');tx.focus();return}
+  var m={id:'m'+Math.random().toString(36).slice(2,8),lane:cur.lane,text:stripPrefix(txt,cur.lane)};
+  if(cur.lane==='action'){if(cur.assignee)m.assignee=cur.assignee;if(cur.due)m.due=cur.due}
+  var ln=cur.lane;
+  if(off()){queue.push({id:m.id,lane:m.lane,text:m.text,assignee:m.assignee||'',due:m.due||'',t:Date.now()});PH.store.set(QK,queue);renderStrip();renderBanners();renderFeed(true)}
+  else{hold[m.id]=1;syncing=true;renderStrip();L.minute(m);fly(txt,ln,function(){delete hold[m.id];force[m.id]=1;renderFeed(true);delete force[m.id]});setTimeout(function(){syncing=false;renderStrip()},900)}
+  lastSent={id:m.id,lane:ln};
+  tx.value='';cur.text='';cur.assignee='';cur.due='';lastMention='';lastPref=null;autosize();saveDraft();stopType();renderComposer();
+  TCN.goal('live-minute-sent');
+  var lnm=PH.laneName(ln);
+  TCN.toast(off()?{vi:'Đã giữ trên máy, sẽ gửi khi có mạng',en:'Kept on this device; it will send when you are online',ja:'端末に保存しました。接続後に送信します'}:{vi:'Đã gửi vào '+lnm,en:'Sent to '+lnm,ja:lnm+'に送信しました'},off()?{}:{ms:5200,act:{vi:'Đổi làn',en:'Change lane',ja:'種類を変更'},fn:function(){$('#laneList').innerHTML=PH.LANES.map(function(l){return '<button class="ph-opt l-'+l.id+(l.id===ln?' on':'')+'" data-v="'+l.id+'">'+TCN.icon(l.icon)+'<span class="grow">'+esc(T(l.vi,l.en,l.ja))+'</span>'+(l.id===ln?TCN.icon('check'):'')+'</button>'}).join('');TCN.open('mLane')}});
+  if(!off())tx.focus()}
+function flush(){if(!queue.length)return;var n=queue.length;queue.forEach(function(q){var m={id:q.id,lane:q.lane,text:q.text,t:q.t};if(q.assignee)m.assignee=q.assignee;if(q.due)m.due=q.due;L.minute(m)});queue=[];PH.store.set(QK,queue);
+  TCN.toast({vi:'Đã gửi '+n+' mục đang chờ',en:n+' waiting item'+(n>1?'s':'')+' sent',ja:'待機中の'+n+'件を送信しました'})}
+
+/* ----- thanh chỉ xem / họp kết thúc thay ô gõ ----- */
+function renderRO(){var ok=canType(),ro=$('#ro'),ended=PH.ended(L);
+  $('#comp').classList.toggle('hide',!ok);ro.classList.toggle('hide',ok);if(ok)return;
+  var canSwitch=L.allowedModes().indexOf('type')>=0&&!ended;
+  if(ended){ro.innerHTML='<div class="hd"><span class="ic-box">'+TCN.icon('flag')+'</span><div><b>'+esc(T('Họp đã kết thúc','The meeting has ended','会議は終了しました'))+'</b><p>'+esc(T('Không thêm được mục mới. Xem tóm tắt để lưu vào ghi chú sự kiện.','New items can’t be added. Open the summary to save it to the event note.','新しい項目は追加できません。サマリーを開いて予定のノートに保存します。'))+'</p></div></div><div class="acts"><button class="btn primary" data-go="SCR-LIVE-END">'+esc(T('Xem tóm tắt','See summary','サマリーを見る'))+'</button></div>';return}
+  ro.innerHTML='<div class="hd"><span class="ic-box">'+TCN.icon('eye')+'</span><div><b>'+esc(T('Bạn đang ở chế độ Chỉ xem','You are in View only mode','閲覧のみモードです'))+'</b><p>'+esc(whyRole())+'</p></div></div><div class="acts">'
+    +(canSwitch?'<button class="btn primary" id="roSwitch">'+TCN.icon('keyboard','sm')+'<span>'+esc(T('Chuyển sang Gõ nhanh','Switch to Quick type','クイック入力に切り替え'))+'</span></button><button class="btn outline" data-go="SCR-LIVE-WATCH">'+TCN.icon('eye','sm')+'<span>'+esc(T('Sang màn Chỉ xem','Open View only','閲覧画面へ'))+'</span></button>'
+     :'<button class="btn primary" data-go="SCR-LIVE-WATCH">'+TCN.icon('eye','sm')+'<span>'+esc(T('Sang màn Chỉ xem','Open View only','閲覧画面へ'))+'</span></button>'+(L.canComment()?'<button class="btn outline" data-go="SCR-CMT-NEW">'+TCN.icon('comment','sm')+'<span>'+esc(T('Bình luận','Comment','コメント'))+'</span></button>':'<button class="btn outline" data-go="SCR-WS-ROLES">'+TCN.icon('shield','sm')+'<span>'+esc(T('Xem quyền theo vai trò','See permissions by role','役割ごとの権限を見る'))+'</span></button>')
+    )+'</div>';
+  var sw=$('#roSwitch');if(sw)sw.addEventListener('click',function(){L.setMode('type');renderAll();setTimeout(function(){tx.focus()},80)})}
+
+/* ----- tổng hợp ----- */
+function renderAll(){renderModes();renderStrip();renderBanners();renderBoardHead();renderLanes();renderComposer();renderRO();renderFeed();renderTyping();updatePen();renderPeople()}
+var rt=0;function soon(){if(rt)return;rt=setTimeout(function(){rt=0;if(off()&&!src.frozen())src.freeze();renderStrip();renderModes();renderBanners();renderBoardHead();renderRO();renderFeed();renderTyping();updatePen();renderPeople()},30)}
+['minute','minuteDel','session','join','leave','mode','busy','change','hand'].forEach(function(ev){L.on(ev,function(op){
+  if(ev==='session'){var f=frameId();if(B.frame!==f&&!src.frozen()){B.frame=f;B.kick()}}
+  if(ev==='busy'){renderTyping();updatePen();renderStrip();renderPeople();return}
+  if(src.frozen()&&ev!=='mode')return;soon()})});
+window.addEventListener('ph:net',onNet);
+function onNet(){if(off()){if(!src.frozen())src.freeze()}else{if(src.frozen()){src.thaw();B.live={};B.frame=frameId();B.kick();flush()}}
+  renderAll()}
+window.addEventListener('tcn:params',function(){if(off()&&!src.frozen())src.freeze();else if(!off()&&src.frozen()){src.thaw();flush()}renderAll();B.kick();if(ZB)ZB.kick();if(S==='locked')renderBoardHead()});
+window.addEventListener('resize',function(){fitLanes();renderComposer()});
+window.addEventListener('storage',function(){});
+if(off())src.freeze();
+tx.value=cur.text||'';autosize();lastPref=laneOf(tx.value);lastMention=cur.assignee||'';
+renderAll();B.frame=frameId();B.kick();
+if(S==='readonly'||!canType()){}
+})();
+</script>
+</body>
+</html>

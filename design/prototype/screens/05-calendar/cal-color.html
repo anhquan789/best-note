@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Màu sự kiện</title>
+<meta name="scr-id" content="SCR-CAL-COLOR">
+<meta name="scr-title" content="Màu sự kiện">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0711,US-0704,US-0712,US-0714">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.co-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:var(--s3);margin-top:var(--s3)}
+.co-sw{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px;padding:var(--s2) 0;border-radius:var(--r-lg);font-size:var(--t-xs);font-weight:650;text-align:center;overflow-wrap:anywhere}
+.co-sw .dot{width:52px;height:52px;border-radius:50%;background:var(--ec);display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:20px;font-weight:800;position:relative;transition:transform var(--dur-3) var(--ease-spring),box-shadow var(--dur-2)}
+.co-sw:active .dot{transform:scale(.9)}
+.co-sw.on .dot{transform:scale(1.1);box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--ec)}
+.co-sw.on{color:var(--ink)}
+.co-sw .ck{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:none;align-items:center;justify-content:center}
+.co-sw.on .ck{display:flex}
+.co-prev{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-md);background:color-mix(in srgb,var(--ec) 22%,var(--surface));box-shadow:inset 4px 0 0 var(--ec);transition:all var(--dur-3) var(--ease)}
+.co-prev b{display:block}.co-prev span{font-size:var(--t-sm);color:var(--ink-2)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main cal-bg" id="bg"></div></div>
+
+<div class="sheet" id="sCol" aria-label="Màu sự kiện" data-al-vi="Màu sự kiện" data-al-en="Event color" data-al-ja="予定の色">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Màu sự kiện" data-en="Event color" data-ja="予定の色">Màu sự kiện</div>
+  <div class="sheet-body">
+    <div class="cal-lock mb4" data-role-max="commenter"><i data-icon="lock" data-c="sm"></i><span data-vi="Bạn thấy màu nhưng không đổi được." data-en="You can see the color but not change it." data-ja="色は閲覧のみ可能です。">Bạn thấy màu nhưng không đổi được.</span></div>
+    <div data-role-min="editor" data-role-mode="lock"><div class="co-grid" id="grid" role="radiogroup" aria-label="Màu" data-al-vi="Màu" data-al-en="Color" data-al-ja="色"></div></div>
+    <p class="t-xs muted mt4" data-vi="Mỗi màu có kèm tên và hình riêng, nên vẫn phân biệt được khi không nhìn rõ màu." data-en="Every color has its own name and shape, so events stay distinguishable without color vision." data-ja="各色に名前と形が付いているため、色が見分けにくくても区別できます。">Mỗi màu có kèm tên và hình riêng, nên vẫn phân biệt được khi không nhìn rõ màu.</p>
+    <div class="co-prev" id="prev" aria-live="polite"></div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn text" data-back="SCR-CAL-EDIT" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button>
+    <button class="btn primary" id="ok" data-role-min="editor"><i data-icon="check" data-c="sm"></i><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button>
+    <button class="btn tonal" data-back="SCR-CAL-EDIT" data-role-max="commenter" data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</button>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc;
+var d=CAL.draft(),c=d.color||1;
+function grid(){
+  TCN.render('#grid',CAL.colors.map(function(x){return '<button class="co-sw'+(x.n===c?' on':'')+'" style="--ec:var(--c'+x.n+')" role="radio" aria-checked="'+(x.n===c)+'" data-n="'+x.n+'" aria-label="'+esc(x[TCN.params.lang]||x.en)+'"><span class="dot"><span aria-hidden="true">'+x.g+'</span><span class="ck">'+TCN.icon('check','sm')+'</span></span>'+esc(x[TCN.params.lang]||x.en)+'</button>'}).join(''));
+  $('#prev').style.setProperty('--ec','var(--c'+c+')');
+  TCN.render('#prev','<b>'+esc(d.title||L({vi:'Họp kế hoạch quý 4',en:'Q4 planning meeting',ja:'第4四半期の計画会議'}))+'</b><span>'+esc(CAL.range(d.s,d.e)+' · '+CAL.cname(c))+'</span>');
+}
+$('#grid').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b||!TCN.can('editor'))return;c=+b.getAttribute('data-n');grid()});
+$('#ok').addEventListener('click',function(){d.color=c;CAL.saveDraft(d,{_inflow:true});TCN.goal('event-color-set');TCN.back('SCR-CAL-EDIT')});
+window.addEventListener('tcn:params',grid);
+CAL.sheetScreen('sCol','SCR-CAL-EDIT');
+TCN.render('#bg',CAL.bgHTML(L({vi:'Sự kiện',en:'Event',ja:'予定'})));
+grid();
+})();
+</script>
+</body>
+</html>

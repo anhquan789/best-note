@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xác nhận xóa tài khoản</title>
+<meta name="scr-id" content="SCR-AUTH-DELETE-CONFIRM">
+<meta name="scr-title" content="Xác nhận xóa tài khoản">
+<meta name="scr-area" content="01-onboarding-auth">
+<meta name="scr-us" content="US-0107,US-0110">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,apple,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* ===== khu AUTH: kiểu dùng chung (tiền tố au-) ===== */
+.au-stage{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.au-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.au-bg i:nth-child(1){width:62vmin;height:62vmin;left:-16vmin;top:-14vmin;background:var(--primary-soft);animation:au-drift 14s ease-in-out infinite alternate}
+.au-bg i:nth-child(2){width:50vmin;height:50vmin;right:-14vmin;bottom:6vmin;background:var(--accent-soft);animation:au-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes au-drift{to{transform:translate(6vmin,4vmin) scale(1.12)}}
+.au-col{width:100%;max-width:460px;margin:0 auto;padding:var(--s4) var(--s5)}
+.au-col.wide{max-width:960px}
+.au-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4)}
+.au-brand{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.au-h1{font-size:var(--t-display);font-weight:780;letter-spacing:-.025em;line-height:1.12}
+.au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
+@keyframes au-draw{to{stroke-dashoffset:0}}
+.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-rise{animation:au-rise .6s var(--ease) both}
+@keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
+@keyframes au-rot{to{transform:rotate(360deg)}}
+.au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
+.au-prov:active,.au-prov.press{transform:scale(.97)}
+.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
+.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
+:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov[disabled]{opacity:.55;pointer-events:none}
+.au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.au-note>svg{margin-top:1px;color:var(--ink-3)}
+.au-note.warn{background:var(--warn-soft);color:var(--warn)}.au-note.warn>svg{color:var(--warn)}
+.au-note.danger{background:var(--danger-soft);color:var(--danger)}.au-note.danger>svg{color:var(--danger)}
+.au-note.ok{background:var(--success-soft);color:var(--success)}.au-note.ok>svg{color:var(--success)}
+.au-note.info{background:var(--info-soft);color:var(--info)}.au-note.info>svg{color:var(--info)}
+.au-sim{margin-top:var(--s6);border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);color:var(--ink-3)}
+.au-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.au-sim summary::-webkit-details-marker{display:none}
+.au-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.au-bar .btn{flex:1 1 150px}
+.au-pop{animation:au-pop .5s var(--ease-spring) both}
+@keyframes au-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.au-shake{animation:au-shake .42s ease}
+@keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.run{background:transparent;color:var(--primary)}
+.au-tick.fail{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+:root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+
+.cf-steps{display:flex;align-items:center;gap:var(--s3);justify-content:center}
+.cf-s{display:flex;align-items:center;gap:var(--s2);opacity:.55;transition:opacity var(--dur-2)}.cf-s.on{opacity:1}
+.cf-s .au-tick{font-size:var(--t-xs);font-weight:800}
+.cf-line{width:40px;height:2px;background:var(--surface-3);border-radius:1px}
+.cf-hold-box{display:flex;flex-direction:column;align-items:center;gap:var(--s3);margin-top:var(--s6);opacity:.4;pointer-events:none;transition:opacity var(--dur-3)}
+.cf-hold-box.ready{opacity:1;pointer-events:auto}
+.cf-hold{position:relative;width:132px;height:132px;touch-action:none}.cf-hold svg{position:absolute;inset:0}
+.cf-btn{position:absolute;inset:14px;border-radius:50%;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;transition:transform var(--dur-2) var(--ease-spring),background var(--dur-2);touch-action:none;-webkit-touch-callout:none}
+.cf-hold.holding .cf-btn{transform:scale(.88);background:var(--danger);color:#fff}
+.cf-hold.full{animation:au-pop .45s var(--ease-spring)}
+.cf-prog{margin-top:var(--s8)}
+#cfBox.hide,#cfProg.hide{display:none}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+<header class="appbar"><button class="icon-btn" data-back="SCR-AUTH-DELETE-INFO" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Xác nhận xóa" data-en="Confirm deletion" data-ja="削除の確認">Xác nhận xóa</h1></header>
+<div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — không thể xóa lúc này" data-en="Offline — can’t delete right now" data-ja="オフライン — 現在は削除できません">Ngoại tuyến — không thể xóa lúc này</span></div>
+<div class="content"><div class="au-col" style="padding-top:var(--s2)">
+ <div class="cf-steps"><div class="cf-s on" id="cfS1"><span class="au-tick" id="cfT1">1</span><span class="t-sm bold" data-vi="Xác minh" data-en="Verify" data-ja="本人確認">Xác minh</span></div><i class="cf-line"></i><div class="cf-s" id="cfS2"><span class="au-tick" id="cfT2">2</span><span class="t-sm bold" data-vi="Giữ để xóa" data-en="Hold to delete" data-ja="長押しで削除">Giữ để xóa</span></div></div>
+
+ <div class="au-note danger hide mt4" id="cfErr" role="alert"><i data-icon="alert" data-c="sm"></i><div><b><span data-vi="Chưa xóa được" data-en="Couldn’t delete" data-ja="削除できませんでした">Chưa xóa được</span></b><br><span id="cfErrD"></span></div></div>
+
+ <div class="card mt4" id="cfAuth"><div class="row" style="gap:var(--s3)"><span class="au-tick" style="width:40px;height:40px" id="cfPv"></span><div class="grow"><div class="bold" id="cfAuthT"></div><div class="t-sm muted">quan@example.com</div></div></div>
+  <button class="au-prov google mt4" id="cfReauth"></button></div>
+
+ <div class="cf-hold-box" id="cfBox">
+  <div class="cf-hold" id="cfHold"><svg viewBox="0 0 132 132" width="132" height="132" aria-hidden="true"><circle cx="66" cy="66" r="58" fill="none" style="stroke:var(--surface-3)" stroke-width="8"/><circle id="cfArc" cx="66" cy="66" r="58" fill="none" style="stroke:var(--danger)" stroke-width="8" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" transform="rotate(-90 66 66)"/></svg>
+   <button class="cf-btn" id="cfBtn" disabled aria-label="Giữ để xóa tài khoản" data-al-vi="Giữ để xóa tài khoản" data-al-en="Hold to delete account" data-al-ja="長押しでアカウントを削除"><span id="cfIc"><i data-icon="trash" data-c="lg"></i></span></button></div>
+  <div class="tc"><div class="bold" id="cfLbl"></div><div class="t-xs muted mt2" id="cfSub"></div></div>
+  <button class="btn text" id="cfAlt"><span data-vi="Không giữ được? Gõ xác nhận thay thế" data-en="Can’t hold? Type to confirm instead" data-ja="長押しできない場合：入力で確認">Không giữ được? Gõ xác nhận thay thế</span></button>
+  <div class="hide col" id="cfTypeBox" style="width:100%;gap:var(--s2)"><label class="t-sm bold" for="cfType" id="cfTypeL"></label><input class="input" id="cfType" autocomplete="off"><button class="btn danger block" id="cfTypeGo" disabled><span data-vi="Xóa tài khoản vĩnh viễn" data-en="Delete account permanently" data-ja="アカウントを完全に削除">Xóa tài khoản vĩnh viễn</span></button></div>
+ </div>
+ <div class="cf-prog hide" id="cfProg"><div class="au-spin" style="margin:0 auto var(--s3);width:36px;height:36px"></div><div class="bold tc"><span data-vi="Đang xóa tài khoản…" data-en="Deleting your account…" data-ja="アカウントを削除しています…">Đang xóa tài khoản…</span></div><div class="progress mt4"><i id="cfPb" style="width:0"></i></div><div class="t-xs muted tc mt2" id="cfPs"></div></div>
+</div></div>
+<div class="au-bar" id="cfBar"><button class="btn tonal block" data-go="SCR-AUTH-PROFILE" data-t="pop"><span data-vi="Hủy, giữ tài khoản" data-en="Cancel, keep account" data-ja="キャンセルして残す">Hủy, giữ tài khoản</span></button></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+function AUREADY(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+function $1(s,r){return (r||document).querySelector(s)}
+function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+var apple=false,reauthed=false,DUR=1800,raf=0,t0=0,holding=false,done=false,CIRC=364.4;
+var WORD={vi:'XÓA',en:'DELETE',ja:'削除'};
+function word(){return WORD[TCN.params.lang]||WORD.en}
+function render(){
+  apple=TCN.params.state==='apple';var off=TCN.params.offline==='1';
+  var rb=$1('#cfReauth');rb.className='au-prov '+(apple?'apple':'google');
+  if(!reauthed)rb.innerHTML=(apple?'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.1 8.8.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.3-.88-2.28-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>':'<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>')+'<span>'+(apple?L('Đăng nhập lại bằng Apple','Sign in again with Apple','Appleで再ログイン'):L('Đăng nhập lại bằng Google','Sign in again with Google','Googleで再ログイン'))+'</span>';
+  $1('#cfAuthT').textContent=reauthed?L('Đã xác minh là bạn','Verified it’s you','本人確認済み'):L('Xác minh đây là bạn','Confirm it’s you','ご本人であることを確認');
+  $1('#cfPv').innerHTML=reauthed?TCN.icon('check','sm'):TCN.icon('shield','sm');$1('#cfPv').className='au-tick '+(reauthed?'on':'');
+  $1('#cfAuth').classList.toggle('hide',reauthed&&false);rb.classList.toggle('hide',reauthed);
+  $1('#cfBox').classList.toggle('ready',reauthed&&!off&&!done);$1('#cfBtn').disabled=!(reauthed&&!off&&!done);
+  $1('#cfS2').classList.toggle('on',reauthed);$1('#cfT1').className='au-tick '+(reauthed?'on':'');$1('#cfT1').innerHTML=reauthed?TCN.icon('check','sm'):'1';
+  $1('#cfLbl').textContent=L('Giữ nút để xóa tài khoản','Hold the button to delete your account','ボタンを長押ししてアカウントを削除');
+  $1('#cfSub').textContent=off?L('Cần mạng để xóa','A connection is required','削除には接続が必要です'):L('Giữ khoảng 2 giây; thả sớm sẽ hủy','Hold about 2 seconds; letting go early cancels','約2秒間押し続けます。途中で離すとキャンセルされます');
+  $1('#cfTypeL').textContent=L('Gõ “'+word()+'” để xác nhận','Type “'+word()+'” to confirm','「'+word()+'」と入力して確認');
+  $1('#cfTypeGo').disabled=$1('#cfType').value.trim().toUpperCase()!==word().toUpperCase()||!reauthed||off;
+}
+$1('#cfReauth').addEventListener('click',function(){
+  if(TCN.params.offline==='1'){TCN.toast({vi:'Cần mạng để xác minh',en:'You need a connection to verify',ja:'確認には接続が必要です'});return}
+  var b=this;b.innerHTML='<i class="au-spin" style="width:20px;height:20px;border-width:2.5px"></i><span>'+L('Đang xác minh…','Verifying…','確認中…')+'</span>';b.style.pointerEvents='none';
+  setTimeout(function(){reauthed=true;b.style.pointerEvents='';render();TCN.goal('reauth-done')},1100)});
+function setArc(p){$1('#cfArc').style.strokeDashoffset=CIRC*(1-p)}
+function tick(ts){if(!holding)return;if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/DUR);setArc(p);if(p>=1){holding=false;complete();return}raf=requestAnimationFrame(tick)}
+function startHold(e){if(done||$1('#cfBtn').disabled)return;e.preventDefault();holding=true;t0=0;$1('.cf-hold').classList.add('holding');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function endHold(){if(!holding)return;holding=false;cancelAnimationFrame(raf);$1('.cf-hold').classList.remove('holding');var arc=$1('#cfArc');arc.style.transition='stroke-dashoffset .35s var(--ease)';setArc(0);setTimeout(function(){arc.style.transition=''},400);var h=$1('.cf-hold');h.classList.add('au-shake');setTimeout(function(){h.classList.remove('au-shake')},450);TCN.toast({vi:'Đã hủy — hãy giữ lâu hơn',en:'Canceled — hold a bit longer',ja:'キャンセルしました。もう少し長く押してください'})}
+var bt=$1('#cfBtn');
+bt.addEventListener('pointerdown',function(e){startHold(e);try{bt.setPointerCapture(e.pointerId)}catch(_){}});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(n){bt.addEventListener(n,endHold)});
+bt.addEventListener('contextmenu',function(e){e.preventDefault()});
+bt.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)startHold(e)});
+bt.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')endHold()});
+function complete(){
+  done=true;var h=$1('.cf-hold');h.classList.remove('holding');h.classList.add('full');if(navigator.vibrate)try{navigator.vibrate(30)}catch(_){}
+  setTimeout(function(){doDelete()},350)}
+function doDelete(){
+  $1('#cfBox').classList.add('hide');$1('#cfAuth').classList.add('hide');$1('#cfBar').classList.add('hide');$1('#cfProg').classList.remove('hide');
+  var steps=[L('Đang thu hồi liên kết đăng nhập…','Revoking sign-in links…','ログイン連携を解除中…'),L('Đang loại bạn khỏi không gian…','Removing you from workspaces…','ワークスペースから退出中…'),L('Đang xóa hồ sơ…','Erasing your profile…','プロフィールを削除中…')],i=0;
+  (function s(){if(i<steps.length){$1('#cfPs').textContent=steps[i];$1('#cfPb').style.width=((i+1)/steps.length*100)+'%';i++;setTimeout(s,650)}else{
+    if(TCN.params.state==='error'){$1('#cfProg').classList.add('hide');$1('#cfBox').classList.remove('hide');$1('#cfAuth').classList.remove('hide');$1('#cfBar').classList.remove('hide');$1('#cfErr').classList.remove('hide');$1('#cfErrD').textContent=L('Không thu hồi được liên kết đăng nhập. Tài khoản của bạn vẫn nguyên vẹn, chưa bị xóa dở. Hãy thử lại.','We couldn’t revoke your sign-in link. Your account is intact — nothing was half-deleted. Please try again.','ログイン連携を解除できませんでした。アカウントはそのままで、削除は途中で止まっていません。もう一度お試しください。');done=false;setArc(0);$1('.cf-hold').classList.remove('full');render();TCN.request({state:'default'})}
+    else{TCN.goal('account-deleted');TCN.go('SCR-AUTH-DELETE-DONE','fade',{state:apple?'apple':'default'})}}})()
+}
+$1('#cfAlt').addEventListener('click',function(){$1('#cfTypeBox').classList.toggle('hide');$1('#cfType').focus()});
+$1('#cfType').addEventListener('input',render);
+$1('#cfTypeGo').addEventListener('click',function(){if(!done){done=true;doDelete()}});
+window.addEventListener('tcn:params',render);
+AUREADY(render);
+
+</script>
+</body>
+</html>

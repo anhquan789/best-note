@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>So sánh hai phiên bản</title>
+<meta name="scr-id" content="SCR-VER-COMPARE">
+<meta name="scr-title" content="So sánh hai phiên bản">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0506">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,same,neednet">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.cp-wrap{max-width:900px;margin:0 auto}
+.cp-pick{display:flex;gap:var(--s2);align-items:stretch}
+.cp-pick .p{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;padding:var(--s2) var(--s3);min-height:56px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);justify-content:center}
+.cp-pick .p .l{font-size:var(--t-xs);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.cp-pick .p.a .l{color:var(--danger)}.cp-pick .p.b .l{color:var(--success)}
+.cp-sw{width:44px;align-self:center;height:44px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none}
+.cp-sum{display:flex;gap:var(--s2);flex-wrap:wrap;margin:var(--s3) 0}
+.cp-body{display:flex;flex-direction:column;gap:2px}
+.cp-row{display:grid;grid-template-columns:1fr;gap:2px}
+@media (min-width:600px){.cp-cols .cp-row{grid-template-columns:1fr 1fr;gap:var(--s2)}}
+.cp-cell{min-width:0}
+.cp-cell .lb{display:none;font-size:var(--t-xs);font-weight:800;color:var(--ink-3);padding:2px var(--s2)}
+.cp-cols .cp-row .cp-cell:empty{display:none}
+@media (min-width:600px){.cp-cols .cp-row .cp-cell:empty{display:block}}
+@media (max-width:599px){.cp-cols .cp-cell .lb{display:block}}
+.cp-ph{min-height:100%;border-radius:var(--r-sm);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--surface-2) 6px 8px)}
+.cp-same .ec-dl{color:var(--ink-3)}
+.cp-nav{position:absolute;left:var(--s4);right:var(--s4);bottom:calc(var(--s4) + var(--safe-bottom));z-index:20;display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-radius:var(--r-pill);background:var(--ink);color:var(--bg);box-shadow:var(--shadow-3);max-width:420px;margin:0 auto}
+.cp-nav .icon-btn{color:inherit}.cp-nav .icon-btn:active{background:rgba(255,255,255,.18)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-VER-LIST" data-al-vi="Quay lại lịch sử" data-al-en="Back to history" data-al-ja="履歴に戻る" aria-label="Quay lại lịch sử"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="So sánh hai phiên bản" data-en="Compare two versions" data-ja="2つのバージョンを比較">So sánh hai phiên bản</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — bản chưa tải về máy cần có mạng để so sánh" data-en="Offline — versions not on this device need a connection to compare" data-ja="オフライン — 端末にないバージョンの比較にはネットワークが必要です">Ngoại tuyến — bản chưa tải về máy cần có mạng để so sánh</span></div>
+  <div class="content pad" id="sc" style="padding-bottom:110px"><div class="cp-wrap">
+    <div class="cp-pick"><button class="p a" id="pa"></button><span class="cp-sw" id="sw" role="button" tabindex="0" data-al-vi="Đổi chỗ hai bản" data-al-en="Swap versions" data-al-ja="入れ替え" aria-label="Đổi chỗ hai bản"><i data-icon="refresh" data-c="sm"></i></span><button class="p b" id="pb"></button></div>
+    <div class="segmented mt4" id="mode"><button class="on" data-m="uni" data-vi="Hợp nhất theo dòng" data-en="Unified" data-ja="統合表示">Hợp nhất theo dòng</button><button data-m="cols" data-vi="Hai cột" data-en="Side by side" data-ja="2列">Hai cột</button></div>
+    <div id="res"></div>
+  </div></div>
+  <div class="cp-nav hide" id="nav"><button class="icon-btn" id="up" data-al-vi="Thay đổi trước" data-al-en="Previous change" data-al-ja="前の変更" aria-label="Thay đổi trước"><i data-icon="chevron_u"></i></button><span class="grow tc t-sm bold" id="navT"></span><button class="icon-btn" id="dn" data-al-vi="Thay đổi tiếp theo" data-al-en="Next change" data-al-ja="次の変更" aria-label="Thay đổi tiếp theo"><i data-icon="chevron_d"></i></button></div>
+</div></div>
+
+<div class="sheet" id="sPick"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" id="pkT"></span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" style="padding:0 0 var(--s4)" id="pkB"></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,N=EC.VER.length,A=EC.ver(EC.q('a')||'v5'),B=EC.ver(EC.q('b')||'v7'),mode='uni',picking=null,hi=-1;
+if(TCN.params.state==='same')B=A;
+function lab(v){return EC.verTime(v)+(v.name?' · '+EC.verName(v):'')}
+function cell(o,side){
+  if(!o)return '<div class="cp-cell"><div class="cp-ph"></div></div>';
+  return '<div class="cp-cell"><span class="lb">'+(side==='a'?T('Trước','Before','変更前'):T('Sau','After','変更後'))+'</span>'+o+'</div>';
+}
+function render(){
+  $('#pa').innerHTML='<span class="l">'+T('Từ (cũ)','From (older)','比較元（旧）')+'</span><span class="bold ellipsis">'+EC.esc(lab(A))+'</span><span class="t-xs muted ellipsis">'+EC.esc(EC.authors(A))+'</span>';
+  $('#pb').innerHTML='<span class="l">'+T('Đến (mới)','To (newer)','比較先（新）')+'</span><span class="bold ellipsis">'+EC.esc(lab(B))+'</span><span class="t-xs muted ellipsis">'+EC.esc(EC.authors(B))+'</span>';
+  var r=$('#res'),nav=$('#nav');nav.classList.add('hide');
+  if(TCN.params.state==='neednet'||!EC.cached(A)||!EC.cached(B)){r.innerHTML='<div class="empty"><div class="art" style="background:var(--warn-soft);color:var(--warn)">'+EC.ic('cloud_off','lg')+'</div><h3>'+T('Cần mạng để so sánh','You need a connection to compare','比較にはネットワークが必要です')+'</h3><p class="t-sm">'+T('Một trong hai phiên bản chưa được tải về máy.','One of the two versions isn’t on this device yet.','どちらかのバージョンがまだ端末にありません。')+'</p><button class="btn tonal" id="net">'+EC.ic('wifi','sm')+T('Bật mạng','Turn network on','ネットワークをオン')+'</button></div>';return}
+  var ops=EC.diff(A.lines,B.lines),sm=EC.diffSummary(ops);
+  if(!sm.total){r.innerHTML='<div class="empty"><div class="art" style="background:var(--success-soft);color:var(--success)">'+EC.ic('check','lg')+'</div><h3>'+T('Không có khác biệt','No differences','違いはありません')+'</h3><p class="t-sm">'+T('Hai phiên bản giống hệt nhau.','The two versions are identical.','2つのバージョンは同一です。')+'</p></div>';return}
+  var h='<div class="cp-sum"><span class="badge success">+ '+T(sm.add+' dòng thêm',sm.add+' added',sm.add+'行追加')+'</span><span class="badge danger">− '+T(sm.del+' dòng xóa',sm.del+' removed',sm.del+'行削除')+'</span><span class="badge warn">~ '+T(sm.mod+' dòng sửa',sm.mod+' edited',sm.mod+'行変更')+'</span></div>';
+  h+='<div class="cp-body'+(mode==='cols'?' cp-cols':'')+'" id="cb">';
+  ops.forEach(function(o){
+    var t=EC.lineType(o.a||o.b);
+    if(mode==='uni'){
+      if(o.k==='same')h+='<div class="cp-same">'+EC.lineHTML('',' ',EC.plain(o.a),t)+'</div>';
+      else if(o.k==='add')h+=EC.lineHTML('add','+',EC.plain(o.b),t,'chg');
+      else if(o.k==='del')h+=EC.lineHTML('del','−',EC.plain(o.a),t,'chg');
+      else{var w=EC.wordDiff(EC.plain(o.a).slice(EC.linePrefix(o.a).length),EC.plain(o.b).slice(EC.linePrefix(o.b).length));h+=EC.lineHTML('del','−','<span class="x">'+EC.linePrefix(o.a)+w.left+'</span>',t,'chg')+EC.lineHTML('add','+',EC.linePrefix(o.b)+w.right,t)}
+    }else{
+      var l=null,rr=null;
+      if(o.k==='same'){l=EC.lineHTML('',' ',EC.plain(o.a),t);rr=l}
+      else if(o.k==='add')rr=EC.lineHTML('add','+',EC.plain(o.b),t,'chg');
+      else if(o.k==='del')l=EC.lineHTML('del','−',EC.plain(o.a),t,'chg');
+      else{var w2=EC.wordDiff(EC.plain(o.a).slice(EC.linePrefix(o.a).length),EC.plain(o.b).slice(EC.linePrefix(o.b).length));l=EC.lineHTML('del','−',EC.linePrefix(o.a)+w2.left,t,'chg');rr=EC.lineHTML('add','+',EC.linePrefix(o.b)+w2.right,t)}
+      h+='<div class="cp-row'+(o.k==='same'?' cp-same':'')+'">'+cell(l,'a')+cell(rr,'b')+'</div>';
+    }
+  });
+  r.innerHTML=h+'</div>';
+  var ch=$$('#cb .chg');hi=-1;if(ch.length){nav.classList.remove('hide');navT()}
+}
+function navT(){var n=$$('#cb .chg').length;$('#navT').textContent=(hi<0?'–':hi+1)+'/'+n+' '+T('thay đổi','changes','件の変更')}
+function step(d){var ch=$$('#cb .chg');if(!ch.length)return;hi=(hi+d+ch.length)%ch.length;var e=ch[hi];e.scrollIntoView({block:'center',behavior:'smooth'});e.classList.remove('focus');void e.offsetWidth;e.classList.add('focus');navT()}
+$('#up').addEventListener('click',function(){step(-1)});$('#dn').addEventListener('click',function(){step(1)});
+$('#mode').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b){mode=b.getAttribute('data-m');render()}});
+$('#res').addEventListener('click',function(e){if(e.target.closest('#net'))TCN.request({offline:'0'})});
+function swap(){var t=A;A=B;B=t;if(A.idx>B.idx){}render()}
+$('#sw').addEventListener('click',swap);$('#sw').addEventListener('keydown',function(e){if(e.key==='Enter')swap()});
+function pick(which){
+  picking=which;$('#pkT').textContent=which==='a'?T('Chọn phiên bản “Từ”','Pick the “From” version','「比較元」を選択'):T('Chọn phiên bản “Đến”','Pick the “To” version','「比較先」を選択');
+  var cur=which==='a'?A:B;
+  $('#pkB').innerHTML='<div class="list">'+EC.VER.slice().reverse().map(function(v){return '<button class="list-item" data-v="'+v.id+'"><span class="radio'+(v.id===cur.id?' on':'')+'"></span><span class="txt"><span class="t1">'+EC.esc(lab(v))+'</span><span class="t2">'+EC.esc(EC.dayLabel(v.d)+' · '+EC.authors(v))+'</span></span>'+(EC.cached(v)?'':'<span class="trail">'+EC.ic('cloud_off')+'</span>')+'</button>'}).join('')+'</div>';
+  TCN.open('sPick');
+}
+$('#pa').addEventListener('click',function(){pick('a')});$('#pb').addEventListener('click',function(){pick('b')});
+$('#pkB').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=EC.ver(b.getAttribute('data-v'));if(picking==='a')A=v;else B=v;TCN.close();render();TCN.goal('version-compare')});
+EC.reRender(render);render();
+})();
+</script>
+</body>
+</html>

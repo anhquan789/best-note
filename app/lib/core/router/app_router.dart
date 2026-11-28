@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/choose_page.dart';
+import '../../features/auth/intro_page.dart';
+import '../../features/auth/login_page.dart';
+import '../../features/auth/profile_page.dart';
+import '../../features/auth/welcome_page.dart';
+import '../../features/calendar/calendar_page.dart';
+import '../../features/notes/notes_page.dart';
+import '../../features/settings/settings_page.dart';
+import 'app_shell.dart';
+
+/// Luồng mở đầu: /welcome → /login → /intro → /choose → /notes.
+/// TODO(M1): bỏ qua onboarding khi đã có phiên đăng nhập (redirect theo trạng thái Auth).
+final routerProvider = Provider<GoRouter>((ref) {
+  return GoRouter(
+    initialLocation: '/welcome',
+    routes: [
+      GoRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
+      GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
+      GoRoute(path: '/intro', builder: (_, _) => const IntroPage()),
+      GoRoute(path: '/choose', builder: (_, _) => const ChoosePage()),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(shell: shell),
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(path: '/notes', builder: (_, _) => const NotesPage()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: '/calendar', builder: (_, _) => const CalendarPage()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/settings',
+              builder: (_, _) => const SettingsPage(),
+              routes: [GoRoute(path: 'profile', builder: (_, _) => const ProfilePage())],
+            ),
+          ]),
+        ],
+      ),
+    ],
+    errorBuilder: (_, state) => Scaffold(body: Center(child: Text('Không tìm thấy: ${state.uri}'))),
+  );
+});

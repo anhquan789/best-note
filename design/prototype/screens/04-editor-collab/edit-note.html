@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trình soạn thảo ghi chú</title>
+<meta name="scr-id" content="SCR-EDIT-NOTE">
+<meta name="scr-title" content="Trình soạn thảo ghi chú">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0304,US-0305,US-0401,US-0402,US-0403,US-0407,US-0601,US-0602">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,new,loading,error,no-permission">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.ec-body{flex:1;min-height:0;display:flex;position:relative}
+.ec-docbox{flex:1;min-width:0;position:relative}
+.ec-docbox .content{padding:var(--s2) var(--s4) calc(var(--safe-bottom) + 120px)}
+.ec-side{display:none;width:360px;flex:none;border-left:1px solid var(--line);background:var(--surface);flex-direction:column;min-height:0}
+.ec-side .ec-sh{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4) 0;font-size:var(--t-h);font-weight:700}
+.ec-side .ec-sb{flex:1;min-height:0;overflow-y:auto;padding:var(--s3) var(--s4) var(--s6)}
+@media (min-width:840px){
+  .ec-side{display:flex}.ec-narrow-only{display:none!important}
+  .ec-docbox .content{padding-top:var(--s6)}
+  .ec-paper.sheetlike{background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow-1);padding:var(--s4) var(--s6) var(--s8)}
+}
+.ec-cbadge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--ink);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ec-prog{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-xs);font-weight:700;color:var(--ink-2)}
+.ec-prog .bar{width:34px;height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden}.ec-prog .bar i{display:block;height:100%;background:var(--success);width:0;transition:width var(--dur-3) var(--ease)}
+.ec-skel{padding:var(--s5)}
+.ec-skel .skel{margin-bottom:var(--s3)}
+.cl .check.on{animation:ec-tick var(--dur-3) var(--ease-spring)}
+@keyframes ec-tick{50%{transform:scale(1.25)}}
+#doc.sync-flash{animation:ec-sf 1.2s}
+@keyframes ec-sf{0%{box-shadow:inset 3px 0 0 var(--primary)}100%{box-shadow:inset 3px 0 0 transparent}}
+.ec-viewer-chip{display:inline-flex;align-items:center;gap:6px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Quay lại danh sách ghi chú" data-al-en="Back to notes" data-al-ja="ノート一覧に戻る" aria-label="Quay lại danh sách ghi chú"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" id="ttl" data-vi="Họp kế hoạch quý 4" data-en="Q4 planning meeting" data-ja="第4四半期の計画会議">Họp kế hoạch quý 4</h1>
+    <button class="ec-pres" id="presBtn" data-open="sPres" data-al-vi="Người đang xem ghi chú" data-al-en="People viewing this note" data-al-ja="このノートを見ている人" aria-label="Người đang xem ghi chú"><span class="avatar-stack" id="presStack"></span></button>
+    <button class="icon-btn ec-narrow-only" id="cmtBtn" data-go="SCR-CMT-LIST" data-al-vi="Bình luận" data-al-en="Comments" data-al-ja="コメント" aria-label="Bình luận"><i data-icon="comment"></i><span class="ec-cbadge" id="cmtBadge">0</span></button>
+    <button class="icon-btn" data-menu="mEditMore" data-al-vi="Thêm tùy chọn" data-al-en="More options" data-al-ja="その他のオプション" aria-label="Thêm tùy chọn"><i data-icon="more_v"></i></button>
+  </header>
+
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng" data-en="Offline — you can still edit; changes merge when you’re back" data-ja="オフライン — 編集は続けられ、接続後に統合されます">Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng</span><button class="act" data-go="SCR-EDIT-OFFLINE" data-vi="Xem cách gộp" data-en="How merging works" data-ja="統合のしくみ">Xem cách gộp</button></div>
+  <div class="banner" id="roBanner"><i data-icon="lock" data-c="sm"></i><span id="roTxt"></span></div>
+
+  <div class="ec-bar2" data-state-hide="loading error no-permission">
+    <button class="ec-sync" id="syncBtn" data-go="SCR-SYNC-STATUS" data-al-vi="Trạng thái đồng bộ" data-al-en="Sync status" data-al-ja="同期の状態" aria-label="Trạng thái đồng bộ"><span class="sync-pill" id="syncPill"></span></button>
+    <span class="ec-lock hide" id="roChip"><i data-icon="lock" data-c="sm"></i><span id="roChipT"></span></span>
+    <span class="ec-prog hide" id="prog"><i data-icon="checklist" data-c="sm"></i><span id="progT"></span><span class="bar"><i id="progB"></i></span></span>
+  </div>
+
+  <div data-state-show="loading" class="ec-skel">
+    <div class="skel" style="width:70%;height:34px"></div><div class="skel" style="width:96%"></div><div class="skel" style="width:88%"></div><div class="skel" style="width:40%;height:22px;margin-top:20px"></div><div class="skel" style="width:76%"></div><div class="skel" style="width:82%"></div>
+    <p class="tc t-xs muted mt4" data-vi="Đang mở ghi chú đã lưu trên máy…" data-en="Opening the note saved on this device…" data-ja="端末に保存したノートを開いています…">Đang mở ghi chú đã lưu trên máy…</p>
+  </div>
+  <div data-state-show="error"><div class="empty"><div class="art" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="alert" data-c="lg"></i></div><h3 data-vi="Chưa mở được ghi chú" data-en="Couldn’t open this note" data-ja="ノートを開けません">Chưa mở được ghi chú</h3><p data-vi="Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng." data-en="The connection may be weak. Your saved copy is safe. Try again when online." data-ja="接続が弱い可能性があります。端末内のコピーは失われません。接続後に再試行してください。">Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.</p><button class="btn tonal" data-go="SCR-EDIT-NOTE" data-t="fade"><i data-icon="refresh" data-c="sm"></i><span data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></button></div></div>
+  <div data-state-show="no-permission"><div class="empty"><div class="art" style="background:var(--warn-soft);color:var(--warn)"><i data-icon="lock" data-c="lg"></i></div><h3 data-vi="Bạn không có quyền xem ghi chú này" data-en="You don’t have access to this note" data-ja="このノートを閲覧する権限がありません">Bạn không có quyền xem ghi chú này</h3><p data-vi="Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào." data-en="Ask the workspace owner or an admin to invite you." data-ja="ワークスペースのオーナーまたは管理者に招待を依頼してください。">Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.</p><button class="btn outline" data-back="SCR-NOTE-LIST"><span data-vi="Về danh sách ghi chú" data-en="Back to notes" data-ja="ノート一覧へ">Về danh sách ghi chú</span></button></div></div>
+
+  <div class="ec-body" data-state-hide="loading error no-permission">
+    <div class="ec-docbox">
+      <div class="content" id="docScroll">
+        <div class="ec-paper sheetlike"><div class="editor ec-doc" id="doc" spellcheck="false" autocapitalize="sentences"></div></div>
+      </div>
+      <div class="ec-selbar hide" id="selbar"></div>
+    </div>
+    <aside class="ec-side" id="side" aria-label="Bình luận">
+      <div class="ec-sh"><i data-icon="comment"></i><span data-vi="Bình luận" data-en="Comments" data-ja="コメント">Bình luận</span></div>
+      <div class="ec-sb" id="sidePanel"></div>
+    </aside>
+  </div>
+
+  <div class="fmt-bar" id="fmt" role="toolbar" data-state-hide="loading error no-permission" data-al-vi="Định dạng" data-al-en="Formatting" data-al-ja="書式" aria-label="Định dạng">
+    <button data-c="bold" data-al-vi="Đậm" data-al-en="Bold" data-al-ja="太字" aria-label="Đậm"><i data-icon="bold"></i></button>
+    <button data-c="italic" data-al-vi="Nghiêng" data-al-en="Italic" data-al-ja="斜体" aria-label="Nghiêng"><i data-icon="italic"></i></button>
+    <button data-c="underline" data-al-vi="Gạch chân" data-al-en="Underline" data-al-ja="下線" aria-label="Gạch chân"><i data-icon="underline"></i></button>
+    <span class="sep"></span>
+    <button data-c="h" data-al-vi="Tiêu đề" data-al-en="Heading" data-al-ja="見出し" aria-label="Tiêu đề"><i data-icon="heading"></i></button>
+    <button data-c="ul" data-al-vi="Danh sách gạch đầu dòng" data-al-en="Bulleted list" data-al-ja="箇条書き" aria-label="Danh sách gạch đầu dòng"><i data-icon="list_ul"></i></button>
+    <button data-c="ol" data-al-vi="Danh sách đánh số" data-al-en="Numbered list" data-al-ja="番号付きリスト" aria-label="Danh sách đánh số"><i data-icon="list_ol"></i></button>
+    <button data-c="cl" data-al-vi="Checklist" data-al-en="Checklist" data-al-ja="チェックリスト" aria-label="Checklist"><i data-icon="checklist"></i></button>
+    <button data-c="quote" data-al-vi="Trích dẫn" data-al-en="Quote" data-al-ja="引用" aria-label="Trích dẫn"><i data-icon="quote"></i></button>
+    <button data-c="link" data-al-vi="Chèn liên kết" data-al-en="Insert link" data-al-ja="リンクを挿入" aria-label="Chèn liên kết"><i data-icon="link"></i></button>
+    <span class="sep"></span>
+    <button data-c="undo" data-al-vi="Hoàn tác" data-al-en="Undo" data-al-ja="元に戻す" aria-label="Hoàn tác"><i data-icon="undo"></i></button>
+    <button data-c="redo" data-al-vi="Làm lại" data-al-en="Redo" data-al-ja="やり直し" aria-label="Làm lại"><i data-icon="redo"></i></button>
+    <span class="sep"></span>
+    <button data-c="cmt" data-al-vi="Thêm bình luận vào đoạn đang chọn" data-al-en="Comment on selected text" data-al-ja="選択部分にコメント" aria-label="Thêm bình luận vào đoạn đang chọn"><i data-icon="comment_plus"></i></button>
+  </div>
+</div></div>
+
+<!-- Sheet: ai đang xem (cùng nội dung với SCR-EDIT-PRESENCE) -->
+<div class="sheet" id="sPres"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" id="presTitle"></span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="presBody" style="padding:0 0 var(--s4)"></div></div>
+<!-- Sheet: luồng bình luận (SCR-CMT-THREAD) -->
+<div class="sheet" id="sThread"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Bình luận" data-en="Comment" data-ja="コメント">Bình luận</span><button class="btn text" data-go="SCR-CMT-LIST" data-vi="Tất cả" data-en="All" data-ja="すべて">Tất cả</button><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="thBody"></div></div>
+<!-- Sheet: bình luận mới (SCR-CMT-NEW) -->
+<div class="sheet" id="sNew"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Thêm bình luận" data-en="Add comment" data-ja="コメントを追加">Thêm bình luận</span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="newBody"></div></div>
+
+<div class="menu" id="mEditMore" style="max-height:calc(100% - 80px);overflow-y:auto">
+  <button class="mi" data-go="SCR-VER-LIST"><i data-icon="history"></i><span data-vi="Lịch sử phiên bản" data-en="Version history" data-ja="バージョン履歴">Lịch sử phiên bản</span></button>
+  <button class="mi" data-go="SCR-CMT-LIST"><i data-icon="comment"></i><span data-vi="Tất cả bình luận" data-en="All comments" data-ja="すべてのコメント">Tất cả bình luận</span></button>
+  <button class="mi" data-go="SCR-SHARE-NOTE" data-t="up"><i data-icon="share"></i><span data-vi="Chia sẻ" data-en="Share" data-ja="共有">Chia sẻ</span></button>
+  <button class="mi" data-go="SCR-EVN-NOTE"><i data-icon="calendar"></i><span data-vi="Ghi chú sự kiện liên quan" data-en="Related event note" data-ja="関連する予定のノート">Ghi chú sự kiện liên quan</span></button>
+  <button class="mi" data-go="SCR-NOTE-ACTIONS" data-t="up"><i data-icon="folder"></i><span data-vi="Thư mục, thẻ, xóa" data-en="Folder, tags, delete" data-ja="フォルダー・タグ・削除">Thư mục, thẻ, xóa</span></button>
+  <div class="divider"></div>
+  <button class="mi" id="miReplay"><i data-icon="play"></i><span data-vi="Phát lại: đồng đội gõ cùng" data-en="Replay: teammates typing" data-ja="再生：チームメイトが入力">Phát lại: đồng đội gõ cùng</span></button>
+  <button class="mi" data-go="SCR-EDIT-IME"><i data-icon="keyboard"></i><span data-vi="Thử gõ tiếng Việt / Nhật" data-en="Try Vietnamese / Japanese typing" data-ja="ベトナム語・日本語入力を試す">Thử gõ tiếng Việt / Nhật</span></button>
+  <button class="mi" data-go="SCR-EDIT-OFFLINE"><i data-icon="cloud_off"></i><span data-vi="Thử sửa ngoại tuyến" data-en="Try offline editing" data-ja="オフライン編集を試す">Thử sửa ngoại tuyến</span></button>
+  <button class="mi" data-go="SCR-EDIT-LONG"><i data-icon="list"></i><span data-vi="Thử ghi chú rất dài" data-en="Try a very long note" data-ja="とても長いノートを試す">Thử ghi chú rất dài</span></button>
+  <button class="mi" data-go="SCR-EDIT-READONLY"><i data-icon="eye"></i><span data-vi="Xem chế độ chỉ đọc" data-en="See read-only mode" data-ja="閲覧専用モードを見る">Xem chế độ chỉ đọc</span></button>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,doc=$('#doc'),timers=[],pending=0,dirtyT,wasOffline=EC.offline(),started=false;
+var viewers=EC.VIEWERS.slice(0,2),panel=null,lastOrph='',selRange=null,selText='',typed=false;
+try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function clearSim(){timers.forEach(clearTimeout);timers=[];$$('.ec-ghost').forEach(function(g){var t=$('.ec-ghost-t',g);if(t){g.parentNode.replaceChild(document.createTextNode(t.textContent),g)}else g.remove()})}
+function canEdit(){return TCN.can('editor')&&!['loading','error','no-permission'].includes(TCN.params.state)}
+function wide(){return window.matchMedia('(min-width:840px)').matches}
+
+/* ----- dựng nội dung ----- */
+function build(){
+  if(TCN.params.state==='new'){doc.innerHTML='<h1 data-ph=""></h1><p data-ph=""></p>';return}
+  doc.innerHTML=EC.blocksHTML(EC.CUR,{threads:EC.threads()});
+}
+function phs(){var h=$('h1[data-ph]',doc),p=$('p[data-ph]',doc);if(h)h.setAttribute('data-ph',T('Tiêu đề ghi chú','Note title','ノートのタイトル'));if(p)p.setAttribute('data-ph',T('Bắt đầu viết… hoặc chạm biểu tượng checklist ở thanh dưới','Start writing… or tap the checklist icon below','書き始めましょう… または下のチェックリストをタップ'))}
+
+/* ----- vai trò ----- */
+function applyRole(){
+  var ed=canEdit(),cm=TCN.can('commenter'),r=TCN.params.role;
+  doc.contentEditable=ed?'true':'false';doc.classList.toggle('ro',!ed);
+  if(ed){doc.setAttribute('inputmode','text')}else{doc.setAttribute('inputmode','none')}
+  $('#fmt').classList.toggle('hide',!ed||['loading','error','no-permission'].indexOf(TCN.params.state)>=0);
+  var b=$('#roBanner'),chip=$('#roChip');
+  if(ed){b.classList.add('hide');chip.classList.add('hide')}
+  else{
+    b.classList.remove('hide');chip.classList.remove('hide');
+    $('#roTxt').textContent=cm?T('Bạn có thể đọc và bình luận, chưa sửa được nội dung.','You can read and comment, but not edit the content.','閲覧とコメントはできますが、内容は編集できません。'):T('Bạn chỉ có quyền xem. Bàn phím sẽ không hiện khi chạm vào ghi chú.','You have view-only access. The keyboard won’t appear when you tap the note.','閲覧のみの権限です。タップしてもキーボードは表示されません。');
+    $('#roChipT').textContent=cm?T('Chỉ bình luận','Comment only','コメントのみ'):T('Chỉ xem','View only','閲覧のみ');
+  }
+  if(TCN.params.state==='no-permission')b.classList.add('hide');
+  $('#presBtn').classList.toggle('hide',EC.offline());
+  phs();
+}
+
+/* ----- trạng thái lưu ----- */
+function setSync(k){
+  var p=$('#syncPill'),ic=function(n){return EC.ic(n)};
+  if(k==='saving'){p.className='sync-pill syncing';p.innerHTML=ic('cloud_sync')+'<span>'+T('Đang lưu…','Saving…','保存中…')+'</span>'}
+  else if(k==='local'){p.className='sync-pill offline';p.innerHTML=ic('cloud_off')+'<span>'+T('Đã lưu trên máy · '+pending+' chờ đồng bộ','Saved on device · '+pending+' waiting to sync','端末に保存済み・'+pending+'件が同期待ち')+'</span>'}
+  else if(EC.offline()){p.className='sync-pill offline';p.innerHTML=ic('cloud_off')+'<span>'+(pending?T('Đã lưu trên máy · '+pending+' chờ đồng bộ','Saved on device · '+pending+' waiting to sync','端末に保存済み・'+pending+'件が同期待ち'):T('Ngoại tuyến · đã lưu trên máy','Offline · saved on device','オフライン・端末に保存済み'))+'</span>'}
+  else{p.className='sync-pill';p.innerHTML=ic('check')+'<span>'+T('Đã đồng bộ','Synced','同期済み')+'</span>'}
+}
+function dirty(remote){
+  setSync('saving');clearTimeout(dirtyT);
+  dirtyT=setTimeout(function(){if(EC.offline()&&!remote){pending++;setSync('local')}else setSync('synced')},remote?500:900);
+  if(!remote&&!typed){typed=true;TCN.goal('note-edit-start')}
+  updateOrph();$('#ttl').textContent=($('h1',doc)||{textContent:''}).textContent.trim()||T('Ghi chú mới','New note','新しいノート');
+}
+
+/* ----- tiến độ checklist ----- */
+function prog(){
+  var rows=$$('.cl',doc),done=$$('.cl.done',doc).length,p=$('#prog');
+  p.classList.toggle('hide',!rows.length);if(!rows.length)return;
+  $('#progT').textContent=done+'/'+rows.length+' '+T('xong','done','完了');$('#progB').style.width=(100*done/rows.length)+'%';
+}
+
+/* ----- hiện diện ----- */
+function renderPres(popId){
+  var st=$('#presStack'),h='',show=viewers.slice(0,3),more=viewers.length-show.length;
+  show.forEach(function(v){var u=TCN.user(v.id);h+='<span class="avatar sm live'+(v.id===popId?' ec-pop-in':'')+'" style="background:'+u.color+'" title="'+EC.esc(u.name)+'">'+u.short+'</span>'});
+  if(more>0)h+='<span class="ec-more">+'+more+'</span>';
+  st.innerHTML=h;
+  var b=$('#presBtn');b.setAttribute('aria-label',T('Đang xem: '+viewers.length+' người','Viewing now: '+viewers.length,'閲覧中：'+viewers.length+'人'));
+  presSheet();
+}
+function presSheet(){
+  $('#presTitle').textContent=T('Đang xem · '+viewers.length,'Viewing now · '+viewers.length,'閲覧中・'+viewers.length+'人');
+  var b=$('#presBody');
+  if(EC.offline()){b.innerHTML='<div class="ec-note-card amber" style="margin:0 var(--s5)">'+EC.ic('cloud_off')+'<span>'+T('Ngoại tuyến nên không hiện người đang xem. Bạn vẫn sửa bình thường.','You’re offline, so who’s viewing isn’t shown. You can still edit normally.','オフラインのため閲覧中の人は表示されません。編集は通常どおりできます。')+'</span></div>';return}
+  b.innerHTML='<div class="list">'+EC.presenceRows(viewers,{jump:true})+'</div><p class="t-xs muted" style="padding:var(--s3) var(--s5) 0">'+T('Người xem (chỉ đọc) cũng hiện ở đây, và họ cũng thấy bạn đang xem.','Read-only viewers appear here too, and they can see you’re viewing.','閲覧専用の人もここに表示され、あなたが閲覧中であることも見えます。')+'</p>';
+}
+
+/* ----- người khác gõ cùng ----- */
+function ghost(host,uid,text,ms,done){
+  var u=TCN.user(uid),g=document.createElement('span');g.className='ec-ghost';g.contentEditable='false';g.setAttribute('data-u',uid);
+  g.innerHTML='<span class="ec-ghost-t in" style="--cur:'+u.color+'"></span><span class="cursor-flag" style="--cur:'+u.color+'"><b>'+EC.esc(EC.first(uid))+'</b></span>';
+  host.appendChild(g);var t=$('.ec-ghost-t',g),f=$('.cursor-flag',g);setSync('saving');
+  TCN.typeInto(t,text,ms||70,function(){
+    dirty(true);
+    later(function(){t.classList.add('settled')},1400);
+    later(function(){f.classList.add('gone')},4200);
+    later(function(){if(g.isConnected&&!f.classList.contains('x')){g.parentNode.replaceChild(document.createTextNode(t.textContent),g);prog();updateOrph()}},4800);
+    if(done)done();
+  });
+  return g;
+}
+function runSim(){
+  clearSim();if(EC.offline()||TCN.params.state!=='default')return;
+  var li=$('ul li:first-child',doc),cls=$$('.cl .tx',doc),lastCl=cls[cls.length-1];
+  later(function(){if(li)ghost(li,'u2',' — chốt hạn review thiết kế 28/10',75)},2200);
+  later(function(){if(lastCl)ghost(lastCl,'u3','（金曜まで）',140)},3600);
+  later(function(){var ul=$('ul',doc);if(!ul)return;var n=document.createElement('li');ul.appendChild(n);ghost(n,'u2','Demo cho khách Kuma ngày 3/11',80)},13500);
+  later(function(){join('u6')},7000);later(function(){join('u4')},16000);later(function(){leave('u6')},30000);
+}
+function join(id){if(EC.offline()||viewers.some(function(v){return v.id===id}))return;viewers.push({id:id,st:'view'});renderPres(id);TCN.toast({vi:EC.first(id)+' đang xem ghi chú',en:EC.first(id)+' is viewing this note',ja:EC.first(id)+'さんがこのノートを見ています'},{ms:1800})}
+function leave(id){viewers=viewers.filter(function(v){return v.id!==id});renderPres()}
+
+/* ----- bình luận ----- */
+function docLines(){return [doc.innerText]}
+function updateOrph(){
+  var th=EC.threads(),sig=th.filter(function(t){return EC.isOrphan(t,docLines())}).map(function(t){return t.id}).join();
+  if(sig!==lastOrph){lastOrph=sig;if(panel)panel.render()}
+}
+function badge(){var c=EC.threadCount(),b=$('#cmtBadge');b.textContent=c.open;b.classList.toggle('hide',!c.open)}
+function refreshMarks(){EC.threads().forEach(function(t){$$('mark.cm[data-th="'+t.id+'"]',doc).forEach(function(m){m.classList.toggle('resolved',t.status==='resolved')})});badge()}
+function flash(id){var m=$('mark.cm[data-th="'+id+'"]',doc);if(!m)return;m.scrollIntoView({block:'center',behavior:P.motion==='1'?'auto':'smooth'});m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
+var P=TCN.params;
+function showThread(id){
+  if(wide()){panel.open(id);flash(id);return}
+  EC.threadView($('#thBody'),id,{lines:docLines(),onJump:function(){TCN.close();flash(id)},onChange:function(){refreshMarks();if(panel)panel.render()}});
+  TCN.open('sThread');
+}
+function openNew(){
+  if(!TCN.can('commenter'))return;
+  if(!selText){TCN.toast({vi:'Chọn một đoạn chữ trước, rồi chạm Bình luận',en:'Select some text first, then tap Comment',ja:'先にテキストを選択してから「コメント」をタップ'});return}
+  var range=selRange,anchor=selText;
+  var nc=EC.newComment($('#newBody'),{anchor:anchor,onPosted:function(th){
+    TCN.close();
+    try{if(range){var m=document.createElement('mark');m.className='cm';m.setAttribute('data-th',th.id);m.tabIndex=0;range.surroundContents(m)}}catch(e){}
+    getSelection().removeAllRanges();hideSel();refreshMarks();if(panel)panel.render();dirty();
+    TCN.toast({vi:'Đã gửi bình luận',en:'Comment sent',ja:'コメントを送信しました'},{act:{vi:'Xem luồng',en:'View thread',ja:'スレッドを見る'},fn:function(){showThread(th.id)}});
+    flash(th.id);
+  }});
+  TCN.open('sNew');setTimeout(function(){if(nc.comp)nc.comp.focus()},380);
+}
+
+/* ----- thanh nổi theo vùng chọn ----- */
+function hideSel(){$('#selbar').classList.add('hide')}
+function onSel(){
+  var s=getSelection(),bar=$('#selbar');
+  if(!s.rangeCount||s.isCollapsed||!doc.contains(s.anchorNode)||!TCN.can('commenter')||TCN.params.state==='new'){bar.classList.add('hide');return}
+  var txt=s.toString().replace(/\s+/g,' ').trim();if(!txt){bar.classList.add('hide');return}
+  selText=txt.slice(0,70);selRange=s.getRangeAt(0).cloneRange();
+  var r=selRange.getBoundingClientRect(),box=$('.ec-docbox').getBoundingClientRect();
+  var x=Math.max(70,Math.min(box.width-70,r.left+r.width/2-box.left)),y=r.top-box.top-10;
+  bar.innerHTML='<button data-c="cmt">'+EC.ic('comment_plus')+T('Bình luận','Comment','コメント')+'</button>'+(canEdit()?'<button data-c="bold" aria-label="'+T('Đậm','Bold','太字')+'">'+EC.ic('bold')+'</button>':'');
+  bar.style.left=x+'px';bar.style.top=Math.max(52,y)+'px';bar.classList.remove('hide');
+}
+document.addEventListener('selectionchange',function(){clearTimeout(onSel.t);onSel.t=setTimeout(onSel,160);updateActive()});
+$('#selbar').addEventListener('mousedown',function(e){e.preventDefault()});
+$('#selbar').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b)cmd(b.getAttribute('data-c'))});
+
+/* ----- định dạng ----- */
+function blockOf(){var s=getSelection();if(!s.rangeCount)return null;var n=s.anchorNode;while(n&&n.parentNode!==doc)n=n.parentNode;return n&&n.nodeType===1?n:null}
+function inside(tag){var s=getSelection();if(!s.rangeCount)return false;var n=s.anchorNode;while(n&&n!==doc){if(n.nodeType===1&&n.matches(tag))return true;n=n.parentNode}return false}
+function makeCl(html,done){var d=document.createElement('div');d.className='cl'+(done?' done':'');d.innerHTML='<span class="check-hit" contenteditable="false"><span class="check'+(done?' on':'')+'" data-lock role="checkbox" aria-checked="'+(done?'true':'false')+'">'+EC.ic('check')+'</span></span><span class="tx">'+(html||'')+'</span>';return d}
+function caretIn(el,end){var r=document.createRange();r.selectNodeContents(el);r.collapse(!end);var s=getSelection();s.removeAllRanges();s.addRange(r);el.focus&&el.focus()}
+function toggleCl(){
+  var b=blockOf();if(!b){TCN.toast({vi:'Đặt con trỏ vào một dòng trước',en:'Place the cursor on a line first',ja:'先に行にカーソルを置いてください'});return}
+  if(b.classList&&b.classList.contains('cl')){var p=document.createElement('p');p.innerHTML=$('.tx',b).innerHTML||'<br>';doc.replaceChild(p,b);caretIn(p,true);return}
+  if(/^(P|DIV)$/.test(b.tagName)){var c=makeCl(b.innerHTML.replace(/^<br>$/,''));doc.replaceChild(c,b);caretIn($('.tx',c),true);return}
+  if(b.tagName==='UL'||b.tagName==='OL'){var s=getSelection(),li=s.anchorNode;while(li&&li.nodeName!=='LI')li=li.parentNode;if(li){var c2=makeCl(li.innerHTML);b.parentNode.insertBefore(c2,b.nextSibling);li.remove();if(!$('li',b))b.remove();caretIn($('.tx',c2),true);return}}
+  TCN.toast({vi:'Dùng checklist ở một đoạn văn thường',en:'Use checklist on a normal paragraph',ja:'通常の段落でチェックリストを使ってください'});
+}
+function cmd(c){
+  if(c==='cmt'){openNew();return}
+  if(!canEdit())return;
+  if(c!=='undo'&&c!=='redo'&&doc!==document.activeElement&&!doc.contains(document.activeElement))doc.focus();
+  if(c==='bold'||c==='italic'||c==='underline')document.execCommand(c);
+  else if(c==='h')document.execCommand('formatBlock',false,inside('h2')?'p':'h2');
+  else if(c==='quote')document.execCommand('formatBlock',false,inside('blockquote')?'p':'blockquote');
+  else if(c==='ul')document.execCommand('insertUnorderedList');
+  else if(c==='ol')document.execCommand('insertOrderedList');
+  else if(c==='cl')toggleCl();
+  else if(c==='undo')document.execCommand('undo');
+  else if(c==='redo')document.execCommand('redo');
+  else if(c==='link'){var s=getSelection();if(s.isCollapsed){TCN.toast({vi:'Chọn chữ cần gắn liên kết trước',en:'Select the text to link first',ja:'リンクにするテキストを先に選択'});return}document.execCommand('createLink',false,'https://teamnotes.example/hoa-mai');TCN.toast({vi:'Đã chèn liên kết',en:'Link inserted',ja:'リンクを挿入しました'})}
+  dirty();updateActive();prog();
+}
+function updateActive(){
+  if(!canEdit())return;var st={};
+  ['bold','italic','underline'].forEach(function(k){try{st[k]=document.queryCommandState(k)}catch(e){}});
+  try{st.ul=document.queryCommandState('insertUnorderedList');st.ol=document.queryCommandState('insertOrderedList')}catch(e){}
+  st.h=inside('h2');st.cl=inside('.cl');st.quote=inside('blockquote');
+  $$('#fmt button[data-c]').forEach(function(b){b.classList.toggle('on',!!st[b.getAttribute('data-c')])});
+}
+$('#fmt').addEventListener('mousedown',function(e){e.preventDefault()});
+$('#fmt').addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(b)cmd(b.getAttribute('data-c'))});
+
+/* ----- sự kiện trong tài liệu ----- */
+doc.addEventListener('input',function(){dirty();prog()});
+doc.addEventListener('click',function(e){
+  var h=e.target.closest('.check-hit');
+  if(h){
+    if(!canEdit()){TCN.toast({vi:'Bạn chỉ có quyền xem nên không đổi được ô này',en:'View-only access — you can’t change this box',ja:'閲覧のみの権限のため、変更できません'});return}
+    var c=$('.check',h),row=h.parentNode,on=!c.classList.contains('on');c.classList.toggle('on',on);c.setAttribute('aria-checked',on);row.classList.toggle('done',on);dirty();prog();return;
+  }
+  var m=e.target.closest('mark.cm');
+  if(m&&getSelection().isCollapsed)showThread(m.getAttribute('data-th'));
+});
+doc.addEventListener('keydown',function(e){
+  var tx=e.target.closest&&e.target.closest('.cl .tx');
+  var s=getSelection(),n=s.anchorNode,txn=n&&(n.nodeType===1?n:n.parentNode);txn=txn&&txn.closest&&txn.closest('.cl .tx');
+  if(e.key==='Enter'&&txn){
+    e.preventDefault();var row=txn.parentNode;
+    if(!txn.textContent.trim()){var p=document.createElement('p');p.innerHTML='<br>';doc.replaceChild(p,row);caretIn(p,true)}
+    else{var nr=makeCl('');row.parentNode.insertBefore(nr,row.nextSibling);caretIn($('.tx',nr),true)}
+    dirty();prog();return;
+  }
+  if(e.key==='Backspace'&&txn&&!txn.textContent&&s.isCollapsed){e.preventDefault();var row2=txn.parentNode,p2=document.createElement('p');p2.innerHTML='<br>';doc.replaceChild(p2,row2);caretIn(p2,true);dirty();prog()}
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('mark.cm')&&s.isCollapsed)showThread(e.target.getAttribute('data-th'));
+});
+doc.addEventListener('focus',function(){},true);
+
+/* ----- bảng hiện diện ----- */
+$('#presBody').addEventListener('click',function(e){
+  var r=e.target.closest('.ec-prow');if(!r)return;var id=r.getAttribute('data-u'),g=$('.ec-ghost[data-u="'+id+'"]',doc);
+  TCN.close();
+  if(g){g.scrollIntoView({block:'center',behavior:'smooth'});TCN.toast({vi:'Đã nhảy tới con trỏ của '+EC.first(id),en:'Jumped to '+EC.first(id)+'’s cursor',ja:EC.first(id)+'さんのカーソルへ移動しました'})}
+  else TCN.toast({vi:EC.first(id)+' đang xem, chưa có con trỏ trong ghi chú',en:EC.first(id)+' is viewing — no cursor in the note yet',ja:EC.first(id)+'さんは閲覧中です（カーソルはまだありません）'});
+});
+$('#miReplay').addEventListener('click',function(){TCN.close();TCN.toast({vi:'Đồng đội sắp gõ cùng bạn…',en:'Teammates are about to type with you…',ja:'チームメイトがまもなく入力します…'});viewers=EC.VIEWERS.slice(0,2);renderPres();runSim()});
+
+/* ----- khởi động ----- */
+function init(){
+  build();applyRole();badge();prog();setSync();renderPres();
+  var ph=$('h1[data-ph]',doc);if(ph&&canEdit())setTimeout(function(){doc.focus();caretIn(ph)},300);
+  if(!panel)panel=EC.commentPanel($('#sidePanel'),{lines:docLines,onJump:function(th){flash(th.id)},onOpen:function(th){flash(th.id)},onChange:function(){refreshMarks()}});
+  var f=EC.q('focus');if(f&&/^th/.test(f))setTimeout(function(){flash(f);if(!wide())showThread(f);else panel.open(f)},500);
+  if(!started&&TCN.params.state==='default'){started=true;runSim()}
+}
+window.addEventListener('tcn:params',function(){
+  if(!doc.innerHTML.trim()){init();return}
+  applyRole();setSync();
+  var off=EC.offline();if(off!==wasOffline){wasOffline=off;if(off){clearSim();viewers=[];renderPres();TCN.toast({vi:'Ngoại tuyến — ẩn người đang xem, ghi chú vẫn sửa được',en:'Offline — presence hidden, you can still edit',ja:'オフライン — 閲覧者は非表示、編集は可能'})}else{viewers=EC.VIEWERS.slice(0,2);renderPres();pending=0;setSync('saving');setTimeout(function(){setSync('synced');$('#doc').classList.add('sync-flash')},900);runSim()}}
+  renderPres();if(panel)panel.render();phs();
+});
+init();
+})();
+</script>
+<script>
+/* Cài đặt Ghi chú (T205r, SCR-SET-NOTES): cỡ chữ và giãn dòng của vùng soạn thảo theo notes.fontScale / notes.lineHeight. Chỉ đổi khi người dùng đã chỉnh. */
+(function(){try{
+var d=document.getElementById('doc');if(!d||!window.TCNPrefs)return;
+function ap(){var fs=TCNPrefs.isDefault('notes.fontScale')?null:TCNPrefs.get('notes.fontScale'),lh=TCNPrefs.isDefault('notes.lineHeight')?null:TCNPrefs.get('notes.lineHeight');
+d.style.fontSize=fs?'calc(var(--t-body) * '+(fs/100)+')':'';d.style.lineHeight=lh?String(lh):''}
+ap();TCNPrefs.on(function(k){if(k==='*'||k==='notes.fontScale'||k==='notes.lineHeight')ap()});
+}catch(e){}})();
+</script>
+</body>
+</html>

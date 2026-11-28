@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bảng vẽ họp trực tiếp</title>
+<meta name="scr-id" content="SCR-LIVE-BOARD">
+<meta name="scr-title" content="Bảng vẽ họp trực tiếp (Vẽ & ghi)">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-03,LS-06,LS-08,LS-09,US-0401,US-0402,US-0403,US-0306,US-0407,US-0408,US-0803">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,locked,offline,viewer,empty,spotlight">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_bd.css">
+<style>
+#mMore{max-height:calc(100vh - 72px);overflow-y:auto}
+.menu .mi.exp-only{display:none}
+body[data-size="expanded"] .menu .mi.exp-only{display:flex}
+</style>
+</head>
+<body data-shell="none" class="bd" data-hand="left">
+<div class="app"><div class="main">
+
+  <header class="bd-top">
+    <button class="icon-btn" data-open="dLeave" data-al-vi="Rời phòng họp" data-al-en="Leave the meeting room" data-al-ja="会議から退出" aria-label="Rời phòng họp"><i data-icon="arrow_l"></i></button>
+    <div class="bd-title">
+      <span class="bd-live"><i></i><span data-vi="Trực tiếp" data-en="Live" data-ja="ライブ">Trực tiếp</span></span>
+      <h1 class="clamp2" id="bdTitle">Họp kế hoạch quý 4</h1>
+      <div class="bd-sub clamp2" id="bdSub"></div>
+    </div>
+    <button class="bd-mode" id="bdModeBtn" data-menu="mMode" aria-label="Chế độ tham gia"></button>
+    <button class="icon-btn" data-menu="mMore" data-al-vi="Thêm tùy chọn" data-al-en="More options" data-al-ja="その他のオプション" aria-label="Thêm tùy chọn"><i data-icon="more_v"></i></button>
+  </header>
+
+  <div class="bd-people" id="bdPeople"></div>
+  <div class="bd-spot hide" id="bdSpot"></div>
+  <div class="bd-banners" id="bdBanners"></div>
+
+  <div class="bd-body">
+    <section class="bd-stage" id="bdStage">
+      <div class="bd-frames" id="bdFrames" role="tablist"></div>
+      <div class="bd-work">
+        <div class="bd-tools" id="bdTools" role="toolbar" data-al-vi="Công cụ vẽ" data-al-en="Drawing tools" data-al-ja="描画ツール" aria-label="Công cụ vẽ"></div>
+        <div class="bd-vp" id="bdVp">
+          <div class="bd-world bd-paper" id="bdWorld"><div class="bd-ftitle" id="bdFtitle"></div><div id="bdNotes"></div></div>
+          <canvas class="bd-cv" id="bdCv" data-al-vi="Bảng vẽ chung" data-al-en="Shared drawing board" data-al-ja="共有ボード" aria-label="Bảng vẽ chung" role="img"></canvas>
+          <div class="bd-world bd-over" id="bdOver"><div class="bd-selbox" id="bdSelbox"></div><div class="bd-laser hide" id="bdLaser"></div></div>
+          <div class="bd-fl" id="bdFl">
+            <div class="bd-hint hide" id="bdHint"></div>
+            <div class="bd-editor" id="bdEditor"><textarea id="bdEdTa" rows="3" data-al-vi="Nội dung ghi chú dán" data-al-en="Sticky note text" data-al-ja="付箋の内容" aria-label="Nội dung ghi chú dán"></textarea></div>
+            <div class="bd-act" id="bdAct" role="toolbar"></div>
+            <div class="bd-hist" id="bdHist"></div>
+            <button class="bd-minbtn" id="bdMinBtn"><i data-icon="list_ul"></i><span data-vi="Biên bản" data-en="Minutes" data-ja="議事録">Biên bản</span><span class="badge" id="bdMinCount2"></span></button>
+            <div class="bd-zoom">
+              <button id="bdZoomOut" data-al-vi="Thu nhỏ" data-al-en="Zoom out" data-al-ja="縮小" aria-label="Thu nhỏ"><i data-icon="minus"></i></button>
+              <button id="bdZoomLbl" data-al-vi="Vừa khung" data-al-en="Fit to screen" data-al-ja="画面に合わせる" aria-label="Vừa khung">100%</button>
+              <button id="bdZoomIn" data-al-vi="Phóng to" data-al-en="Zoom in" data-al-ja="拡大" aria-label="Phóng to"><i data-icon="plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bd-pop" id="bdPop" role="dialog" data-al-vi="Màu và độ dày" data-al-en="Color and size" data-al-ja="色と太さ" aria-label="Màu và độ dày">
+        <div class="sec" id="popInk"><h4 data-vi="Màu bút" data-en="Pen color" data-ja="ペンの色">Màu bút</h4><div class="bd-sw" id="swInk"></div></div>
+        <div class="sec" id="popW"><h4 data-vi="Độ dày" data-en="Thickness" data-ja="太さ">Độ dày</h4><div class="bd-wprev"><i id="wPrev"></i></div><input class="slider" type="range" id="wRange" min="2" max="24" step="1" data-al-vi="Độ dày nét" data-al-en="Stroke thickness" data-al-ja="線の太さ" aria-label="Độ dày nét"></div>
+        <div class="sec hide" id="popNote"><h4 data-vi="Màu ghi chú dán" data-en="Sticky note color" data-ja="付箋の色">Màu ghi chú dán</h4><div class="bd-sw paper" id="swNote"></div></div>
+        <div class="sec"><div class="row sw"><div class="txt"><span data-vi="Chỉ nhận bút" data-en="Pen only" data-ja="ペンのみ">Chỉ nhận bút</span><small data-vi="Ngón tay chỉ cuộn và phóng to bảng bằng 2 ngón, lòng bàn tay không vẽ nhầm." data-en="Fingers only scroll and zoom the board with 2 fingers, so palms can’t draw by accident." data-ja="指は2本でスクロール・拡大のみ。手のひらで誤って描くことがありません。">Ngón tay chỉ cuộn và phóng to bảng bằng 2 ngón, lòng bàn tay không vẽ nhầm.</small></div><span class="switch-hit"><span class="switch" id="swPen" role="switch" aria-checked="false" data-al-vi="Chỉ nhận bút" data-al-en="Pen only" data-al-ja="ペンのみ" aria-label="Chỉ nhận bút"></span></span></div></div>
+      </div>
+    </section>
+
+    <aside class="bd-side" id="bdSide" data-al-vi="Biên bản trực tiếp" data-al-en="Live minutes" data-al-ja="ライブ議事録" aria-label="Biên bản trực tiếp">
+      <div class="bd-side-h">
+        <button class="bd-side-tg" id="bdSideTg" aria-expanded="false"><i data-icon="list_ul"></i><span class="tt" data-vi="Biên bản" data-en="Minutes" data-ja="議事録">Biên bản</span><span class="badge primary" id="bdMinCount">0</span><span class="pv" id="bdMinPv"></span><span class="chev"><i data-icon="chevron_u"></i></span></button>
+        <button class="icon-btn bd-side-x" id="bdSideX" data-al-vi="Đóng biên bản" data-al-en="Close minutes" data-al-ja="議事録を閉じる" aria-label="Đóng biên bản"><i data-icon="x"></i></button>
+      </div>
+      <div class="bd-lanes" id="bdLanes"></div>
+      <div class="bd-list" id="bdList" aria-live="polite"></div>
+      <div class="bd-add" id="bdAdd">
+        <div class="lanes" id="bdAddLanes"></div>
+        <div class="who hide" id="bdWho"><select class="select" id="bdAssignee" data-al-vi="Giao cho" data-al-en="Assign to" data-al-ja="担当者" aria-label="Giao cho"></select></div>
+        <div class="in"><input class="input" id="bdAddIn" type="text" enterkeyhint="send" autocomplete="off" data-ph-vi="Ghi chú nhanh…" data-ph-en="Quick note…" data-ph-ja="クイックメモ…" placeholder="Ghi chú nhanh…" data-al-vi="Thêm vào biên bản" data-al-en="Add to minutes" data-al-ja="議事録に追加" aria-label="Thêm vào biên bản"><button class="send" id="bdSend" disabled data-al-vi="Gửi" data-al-en="Send" data-al-ja="送信" aria-label="Gửi"><i data-icon="arrow_up"></i></button></div>
+        <div class="why hide" id="bdAddWhy"></div>
+      </div>
+    </aside>
+  </div>
+</div></div>
+
+<!-- Menu chế độ (nội dung do JS dựng theo vai trò) -->
+<div class="menu bd-modemenu" id="mMode" role="menu"></div>
+
+<!-- Menu ⋯ -->
+<div class="menu" id="mMore" role="menu">
+  <button class="mi" id="miShot"><i data-icon="camera"></i><span data-vi="Chụp bảng (ảnh PNG)" data-en="Capture board (PNG)" data-ja="ボードを撮影（PNG）">Chụp bảng (ảnh PNG)</span></button>
+  <button class="mi" data-go="SCR-LIVE-REPLAY"><i data-icon="history"></i><span data-vi="Phát lại bảng" data-en="Replay the board" data-ja="ボードを再生">Phát lại bảng</span></button>
+  <button class="mi" data-go="SCR-LIVE-PEOPLE"><i data-icon="users"></i><span data-vi="Người trong phòng" data-en="People in the room" data-ja="参加者">Người trong phòng</span></button>
+  <button class="mi hide" id="miHost" data-go="SCR-LIVE-HOST"><i data-icon="settings"></i><span data-vi="Điều khiển cuộc họp" data-en="Host controls" data-ja="ホスト操作">Điều khiển cuộc họp</span></button>
+  <button class="mi" id="miHand"><i data-icon="flag"></i><span id="miHandT" data-vi="Giơ tay" data-en="Raise hand" data-ja="手を挙げる">Giơ tay</span></button>
+  <button class="mi" id="miClear"><i data-icon="trash"></i><span data-vi="Xóa nét của tôi" data-en="Delete my ink" data-ja="自分の線を削除">Xóa nét của tôi</span></button>
+  <button class="mi exp-only" id="miSide"><i data-icon="move"></i><span id="miSideT" data-vi="Chuyển thanh công cụ sang phải" data-en="Move toolbar to the right" data-ja="ツールバーを右へ">Chuyển thanh công cụ sang phải</span></button>
+  <div class="sep"></div>
+  <div class="hd" data-vi="Chỉ để thử" data-en="For testing only" data-ja="テスト専用">Chỉ để thử</div>
+  <button class="mi lab" id="miSim"><i data-icon="sparkle"></i><span class="tx"><span id="miSimT" data-vi="Mô phỏng đồng đội" data-en="Simulate teammates" data-ja="チームメイトを再現">Mô phỏng đồng đội</span><span class="sm" data-vi="Chỉ để thử: bot vẽ và gõ trong 25 giây" data-en="For testing only: bots draw and type for 25 s" data-ja="テスト専用：ボットが25秒間描画・入力">Chỉ để thử: bot vẽ và gõ trong 25 giây</span></span></button>
+  <button class="mi lab" id="miReset"><i data-icon="refresh"></i><span class="tx"><span data-vi="Đặt lại bảng mẫu" data-en="Reset sample board" data-ja="サンプルボードをリセット">Đặt lại bảng mẫu</span><span class="sm" data-vi="Chỉ để thử: xóa dữ liệu họp mẫu" data-en="For testing only: clears the sample meeting" data-ja="テスト専用：サンプル会議を消去">Chỉ để thử: xóa dữ liệu họp mẫu</span></span></button>
+  <div class="sep"></div>
+  <button class="mi danger" data-open="dLeave"><i data-icon="logout"></i><span data-vi="Rời phòng" data-en="Leave room" data-ja="退出">Rời phòng</span></button>
+</div>
+
+<!-- Rời phòng -->
+<div class="dialog" id="dLeave">
+  <h3 data-vi="Rời phòng họp?" data-en="Leave the meeting room?" data-ja="会議から退出しますか？">Rời phòng họp?</h3>
+  <p id="dLeaveM" data-vi="Cuộc họp vẫn tiếp tục. Bạn có thể vào lại từ ghi chú sự kiện bất cứ lúc nào." data-en="The meeting continues. You can rejoin from the event note at any time." data-ja="会議は続きます。予定のノートからいつでも再参加できます。">Cuộc họp vẫn tiếp tục. Bạn có thể vào lại từ ghi chú sự kiện bất cứ lúc nào.</p>
+  <p id="dLeaveH" class="hide" data-vi="Bạn là người điều phối. Rời phòng thì cuộc họp vẫn tiếp tục; hoặc kết thúc họp cho mọi người rồi lưu vào ghi chú sự kiện." data-en="You are the host. Leaving keeps the meeting going; or end it for everyone and save it to the event note." data-ja="あなたはホストです。退出しても会議は続きます。全員の会議を終了して予定のノートに保存することもできます。">Bạn là người điều phối. Rời phòng thì cuộc họp vẫn tiếp tục; hoặc kết thúc họp cho mọi người rồi lưu vào ghi chú sự kiện.</p>
+  <div class="d-actions">
+    <button class="btn text" data-close data-vi="Ở lại" data-en="Stay" data-ja="残る">Ở lại</button>
+    <button class="btn tonal" id="bdLeave" data-go="SCR-EVN-NOTE" data-t="pop" data-vi="Rời phòng" data-en="Leave room" data-ja="退出">Rời phòng</button>
+    <button class="btn danger hide" id="bdEnd" data-go="SCR-LIVE-END" data-vi="Kết thúc họp" data-en="End meeting" data-ja="会議を終了">Kết thúc họp</button>
+  </div>
+</div>
+
+<!-- Xóa nét của tôi -->
+<div class="dialog" id="dClear">
+  <h3 data-vi="Xóa nét của bạn?" data-en="Delete your ink?" data-ja="自分の線を削除しますか？">Xóa nét của bạn?</h3>
+  <p data-vi="Chỉ xóa nét bạn đã vẽ trên khung này. Nét của người khác được giữ nguyên. Bạn có thể Hoàn tác." data-en="Only the ink you drew on this frame is removed. Other people’s ink stays. You can undo." data-ja="このフレームで自分が描いた線だけを削除します。他の人の線は残ります。元に戻せます。">Chỉ xóa nét bạn đã vẽ trên khung này. Nét của người khác được giữ nguyên. Bạn có thể Hoàn tác.</p>
+  <div class="d-actions">
+    <button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button>
+    <button class="btn danger" id="bdClearOk" data-vi="Xóa nét của tôi" data-en="Delete my ink" data-ja="自分の線を削除">Xóa nét của tôi</button>
+  </div>
+</div>
+
+<!-- Thêm khung -->
+<div class="dialog" id="dFrame">
+  <h3 data-vi="Thêm khung" data-en="Add a frame" data-ja="フレームを追加">Thêm khung</h3>
+  <p class="t-sm" data-vi="Mỗi khung là một trang bảng riêng, thường theo từng mục chương trình." data-en="Each frame is a separate board page, usually one per agenda item." data-ja="フレームは別ページのボードで、通常は議題ごとに1つ使います。">Mỗi khung là một trang bảng riêng, thường theo từng mục chương trình.</p>
+  <div class="field mt4"><input class="input" id="bdFrameName" type="text" maxlength="40" autocomplete="off" data-ph-vi="Tên khung" data-ph-en="Frame name" data-ph-ja="フレーム名" placeholder="Tên khung" data-al-vi="Tên khung" data-al-en="Frame name" data-al-ja="フレーム名" aria-label="Tên khung"></div>
+  <div class="d-actions">
+    <button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button>
+    <button class="btn primary" id="bdFrameOk" data-vi="Thêm" data-en="Add" data-ja="追加">Thêm</button>
+  </div>
+</div>
+
+<!-- Ảnh chụp bảng -->
+<div class="sheet" id="mShot">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Ảnh chụp bảng" data-en="Board snapshot" data-ja="ボードのスナップショット">Ảnh chụp bảng</div>
+  <div class="sheet-body">
+    <img class="bd-shot" id="bdShotImg" alt="" data-al-vi="Ảnh chụp khung hiện tại" data-al-en="Snapshot of the current frame" data-al-ja="現在のフレームのスナップショット">
+    <p class="t-sm soft mt4" data-vi="Ảnh của khung đang xem, gồm nét vẽ và ghi chú dán. Khi kết thúc họp, ảnh này được đưa vào bản tóm tắt." data-en="Snapshot of the frame you are viewing, with ink and sticky notes. When the meeting ends it goes into the summary." data-ja="表示中のフレーム（線と付箋）の画像です。会議終了時に要約へ入ります。">Ảnh của khung đang xem, gồm nét vẽ và ghi chú dán. Khi kết thúc họp, ảnh này được đưa vào bản tóm tắt.</p>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn text" data-close data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</button>
+    <a class="btn primary" id="bdShotDl" href="#" download="bang-hop.png" data-vi="Tải ảnh PNG" data-en="Download PNG" data-ja="PNGを保存">Tải ảnh PNG</a>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_bd.js"></script>
+<script src="_bd.board.js"></script>
+</body>
+</html>

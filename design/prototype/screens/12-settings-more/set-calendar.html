@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lịch</title>
+<meta name="scr-id" content="SCR-SET-CALENDAR">
+<meta name="scr-title" content="Cài đặt lịch">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-06,CS-01,US-0701,US-0706,US-0709,US-0708,US-1004">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_dp.css">
+<style>
+.cl-views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+@media (max-width:420px){.cl-views{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cl-v{display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--s2);min-height:92px;border-radius:var(--r-md);background:var(--surface-2);font-size:var(--t-xs);font-weight:700;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px transparent;transition:background var(--dur-2),box-shadow var(--dur-2),transform var(--dur-1)}
+.cl-v:active{transform:scale(.96)}
+.cl-v.sel{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.cl-g{width:44px;height:36px;border-radius:6px;background:var(--surface);display:grid;gap:2px;padding:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.cl-g i{background:var(--surface-3);border-radius:2px;display:block}
+.cl-g.m{grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);gap:1.5px}.cl-g.m i.t{background:var(--accent)}
+.cl-g.w{grid-template-columns:repeat(7,1fr)}.cl-g.w i:nth-child(3){background:var(--primary)}
+.cl-g.d{grid-template-columns:1fr}.cl-g.d i:nth-child(2){background:var(--primary)}
+.cl-g.a{grid-template-columns:1fr}.cl-g.a i:nth-child(odd){background:var(--primary);opacity:.7}
+.cl-tl{position:relative;height:216px;border-radius:var(--r-md);background:var(--surface-2);overflow:hidden;padding-left:46px}
+.cl-hr{position:absolute;left:0;right:0;height:36px;border-top:1px solid var(--line);font-size:10px;color:var(--ink-3)}
+.cl-hr span{position:absolute;left:6px;top:2px;width:36px}
+.cl-hr:after{content:"";position:absolute;left:46px;right:0;top:17px;border-top:1px dashed var(--line);opacity:.7}
+.cl-ev{position:absolute;left:52px;right:10px;border-radius:8px;background:var(--primary);color:var(--primary-ink);padding:6px 8px;font-size:var(--t-xs);font-weight:700;overflow:hidden;transition:height var(--dur-3) var(--ease-spring),top var(--dur-3) var(--ease);box-shadow:var(--shadow-1)}
+.cl-ev small{display:block;font-weight:600;opacity:.85}
+.cl-bell{position:absolute;left:30px;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--accent);color:#1B2024;display:flex;align-items:center;justify-content:center;transition:top var(--dur-3) var(--ease);box-shadow:0 0 0 3px var(--surface-2);z-index:2}
+.cl-bell .ic{width:16px;height:16px}
+.cl-bl{position:absolute;left:58px;right:10px;border-top:2px dotted var(--accent);transition:top var(--dur-3) var(--ease);z-index:1}
+.cl-cap{margin-top:var(--s2);font-size:var(--t-sm);color:var(--ink-2)}
+.cl-cap b{color:var(--ink)}
+.cl-wk{position:relative;margin:36px 22px 0;height:48px}
+.cl-tr{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--surface-3) 0 6px,var(--surface-2) 6px 12px);box-shadow:inset 0 0 0 1px var(--line)}
+.cl-zone{position:absolute;top:0;bottom:0;background:var(--primary-soft);box-shadow:inset 0 0 0 1.5px var(--primary);border-radius:8px;transition:left 60ms,width 60ms}
+.cl-evs{position:absolute;left:0;right:0;bottom:5px;height:14px}
+.cl-evs i{position:absolute;height:14px;min-width:4px;border-radius:4px;background:var(--primary);display:block}
+.cl-evs i.out{background:var(--warn)}
+.cl-hd{position:absolute;top:-6px;width:44px;height:60px;margin-left:-22px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ew-resize;z-index:3;border-radius:12px}
+.cl-hd:focus-visible{outline:2px solid var(--primary)}
+.cl-hd i{display:block;width:10px;height:100%;border-radius:5px;background:var(--primary);box-shadow:0 0 0 3px var(--surface);transition:transform var(--dur-1)}
+.cl-hd.drag i{transform:scaleX(1.4)}
+.cl-hd .tip{position:absolute;bottom:100%;margin-bottom:2px;background:var(--ink);color:var(--surface);font-size:var(--t-xs);font-weight:750;padding:2px 8px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity var(--dur-2);pointer-events:none;font-variant-numeric:tabular-nums}
+.cl-hd.drag .tip{opacity:1}
+.cl-tk{position:relative;margin:4px 22px 0;height:16px}
+.cl-tk span{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl-steps{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);margin-top:var(--s2)}
+.cl-steps .g{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;font-size:var(--t-sm);font-weight:650}
+.cl-legend{display:flex;flex-wrap:wrap;gap:var(--s3);font-size:var(--t-xs);color:var(--ink-3);margin-top:var(--s2)}
+.cl-legend span{display:inline-flex;align-items:center;gap:5px}.cl-legend i{width:12px;height:8px;border-radius:3px;display:block}
+.cl-mini .month-grid{padding:0;grid-template-columns:repeat(7,1fr)}
+.cl-mini.wn .month-grid{grid-template-columns:30px repeat(7,1fr)}
+.cl-mini .month-grid .dow{padding:4px 0}
+.cl-mini .month-grid .day{min-height:38px;padding:2px 0}
+.cl-mini .month-grid .day .n{width:28px;height:28px;font-size:var(--t-sm)}
+.cl-mini .wk{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:750;color:var(--primary);background:var(--primary-soft);border-radius:8px;margin:5px 4px;animation:dppop var(--dur-3) var(--ease-spring) both}
+.cl-mini .dow.we,.cl-mini .day.we .n{color:var(--danger)}
+.cl-mini .day.today.we .n,.cl-mini .day.sel.we .n{color:inherit}
+.cl-mini .dow.f{color:var(--primary)}
+.cl-mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s2);font-weight:750}
+</style>
+</head>
+<body data-shell="settings">
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Lịch" data-en="Calendar" data-ja="カレンダー">Lịch</h1>
+    <button class="icon-btn" data-menu="mDpMore" aria-label="Thêm" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他"><i data-icon="more_v"></i></button></header>
+  <div class="content"><div class="dp-wrap cols">
+    <p class="dp-lead" data-vi="Đặt sẵn cách lịch mở ra và một sự kiện mới trông thế nào, để tạo sự kiện chỉ còn một chạm." data-en="Choose how the calendar opens and what a new event looks like, so creating one takes a single tap." data-ja="カレンダーの開き方と新しい予定の初期値を決めておくと、予定の作成がワンタップで済みます。">Đặt sẵn cách lịch mở ra và một sự kiện mới trông thế nào, để tạo sự kiện chỉ còn một chạm.</p>
+    <div class="dp-cols" id="dpCols"></div>
+  </div></div>
+</div></div>
+<div class="menu" id="mDpMore">
+  <button class="mi" data-dp-resetgroup="calendar"><i data-icon="refresh"></i><span data-vi="Đặt lại nhóm này" data-en="Reset this group" data-ja="このグループをリセット">Đặt lại nhóm này</span></button>
+  <button class="mi" data-go="SCR-NOTIF-REMINDER"><i data-icon="alarm"></i><span data-vi="Lời nhắc chi tiết" data-en="Reminder details" data-ja="リマインダーの詳細">Lời nhắc chi tiết</span></button>
+  <button class="mi" data-go="SCR-SET-LOG"><i data-icon="history"></i><span data-vi="Nhật ký cài đặt" data-en="Settings log" data-ja="設定ログ">Nhật ký cài đặt</span></button>
+</div>
+<div class="dialog" id="dDpReset"></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_dp.js"></script>
+<script>
+(function(){
+if(!window.DP)return;
+var PF=TCNPrefs,t=DP.t,L=DP.L,Q=DP.$,o=function(vi,en,ja){return {vi:vi,en:en,ja:ja}};
+var SAMPLE=[{s:9,e:10},{s:12,e:13},{s:16.5,e:17.5},{s:19.5,e:20.5}];
+
+function remText(m){return m===0?t('Đúng giờ','At start','開始時刻'):m>=1440?t('1 ngày trước','1 day before','1日前'):m>=60?t((m/60)+' giờ trước',(m/60)+' hr before',(m/60)+'時間前'):t(m+' phút trước',m+' min before',m+'分前')}
+function mm(h){return DP.fmtHour(h,DP.lang())}
+
+/* dòng thời gian mini: khối sự kiện co giãn theo thời lượng, chuông nhắc dời theo lời nhắc */
+function tlHtml(){
+  var h='<div class="cl-tl" id="clTl" role="img" aria-label="'+DP.esc(t('Xem trước sự kiện mới','New event preview','新しい予定のプレビュー'))+'">';
+  for(var i=0;i<6;i++)h+='<div class="cl-hr" style="top:'+(i*36)+'px"><span>'+DP.fmtHour(9+i,DP.lang())+'</span></div>';
+  h+='<div class="cl-bl" id="clBl"></div><div class="cl-bell" id="clBell">'+DP.ic('alarm')+'</div><div class="cl-ev" id="clEv"></div></div><div class="cl-cap" id="clCap"></div>';
+  return h}
+function tlSync(){
+  var ev=Q('#clEv');if(!ev)return;var d=PF.get('cal.duration'),r=PF.get('cal.reminder'),start=10*60;
+  var top=(start-9*60)/60*36,hgt=Math.max(14,d/60*36);
+  ev.style.top=top+'px';ev.style.height=hgt+'px';
+  ev.innerHTML=t('Cuộc họp mới','New meeting','新しい会議')+'<small>'+DP.fmtTime(start,DP.lang())+'–'+DP.fmtTime(start+d,DP.lang())+'</small>';
+  var by=top-r/60*36,off=by<0;by=Math.max(8,by);
+  Q('#clBell').style.top=by+'px';Q('#clBl').style.top=by+'px';
+  Q('#clCap').innerHTML=t('Kéo dài ','Lasts ','所要時間 ')+'<b>'+DP.durText(d)+'</b> · '+t('nhắc ','reminder ','通知 ')+'<b>'+(r===0?t('đúng lúc '+DP.fmtTime(start,'vi'),'at '+DP.fmtTime(start,'en'),DP.fmtTime(start,'ja')+'ちょうど'):(off?remText(r):DP.fmtTime(start-r,DP.lang())+' ('+remText(r)+')'))+'</b>';
+}
+
+/* giờ làm việc */
+function wkHtml(){
+  var h='<div class="cl-wk" id="clWk"><div class="cl-tr"><div class="cl-zone" id="clZone"></div><div class="cl-evs" id="clEvs"></div></div>'+
+   '<button class="cl-hd" id="hS" role="slider" aria-label="'+DP.esc(t('Bắt đầu giờ làm việc','Start of working hours','勤務開始'))+'" aria-valuemin="0" aria-valuemax="23.5"><span class="tip"></span><i></i></button>'+
+   '<button class="cl-hd" id="hE" role="slider" aria-label="'+DP.esc(t('Kết thúc giờ làm việc','End of working hours','勤務終了'))+'" aria-valuemin="0.5" aria-valuemax="24"><span class="tip"></span><i></i></button></div>'+
+   '<div class="cl-tk">'+[0,6,12,18,24].map(function(x){return '<span style="left:'+(x/24*100)+'%">'+(x===24?'24':DP.z(x))+'</span>'}).join('')+'</div>'+
+   '<div class="cl-steps"><div class="g"><span>'+t('Từ','From','開始')+'</span><span class="dp-step"><button data-wk="s-" aria-label="'+DP.esc(t('Bắt đầu sớm hơn 30 phút','Start 30 min earlier','開始を30分早める'))+'">'+DP.ic('minus')+'</button><output id="oS"></output><button data-wk="s+" aria-label="'+DP.esc(t('Bắt đầu muộn hơn 30 phút','Start 30 min later','開始を30分遅らせる'))+'">'+DP.ic('plus')+'</button></span></div>'+
+   '<div class="g"><span>'+t('Đến','To','終了')+'</span><span class="dp-step"><button data-wk="e-" aria-label="'+DP.esc(t('Kết thúc sớm hơn 30 phút','End 30 min earlier','終了を30分早める'))+'">'+DP.ic('minus')+'</button><output id="oE"></output><button data-wk="e+" aria-label="'+DP.esc(t('Kết thúc muộn hơn 30 phút','End 30 min later','終了を30分遅らせる'))+'">'+DP.ic('plus')+'</button></span></div></div>'+
+   '<div class="cl-legend"><span><i style="background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)"></i>'+t('Giờ làm việc','Working hours','勤務時間')+'</span><span><i style="background:var(--primary)"></i>'+t('Sự kiện trong giờ','Event in hours','時間内の予定')+'</span><span><i style="background:var(--warn)"></i>'+t('Sự kiện ngoài giờ','Event outside hours','時間外の予定')+'</span></div><div class="dp-sample" id="clWsum" style="margin-top:var(--s3)"></div>';
+  return h}
+function wkSync(){
+  var s=PF.get('cal.workStart'),e=PF.get('cal.workEnd'),z=Q('#clZone');if(!z)return;
+  z.style.left=(s/24*100)+'%';z.style.width=((e-s)/24*100)+'%';
+  [['hS',s],['hE',e]].forEach(function(a){var b=Q('#'+a[0]);b.style.left=(a[1]/24*100)+'%';b.setAttribute('aria-valuenow',a[1]);b.setAttribute('aria-valuetext',mm(a[1]));Q('.tip',b).textContent=mm(a[1])});
+  Q('#oS').textContent=mm(s);Q('#oE').textContent=e===24?(DP.is24(DP.lang())?'24:00':mm(0)):mm(e);
+  Q('[data-wk="s-"]').disabled=s<=0;Q('[data-wk="s+"]').disabled=s+1>e-0.5;Q('[data-wk="e-"]').disabled=e-1<s+0.5||e<=s+1;Q('[data-wk="e+"]').disabled=e>=24;
+  var out=0;Q('#clEvs').innerHTML=SAMPLE.map(function(x){var inn=x.s>=s&&x.e<=e;if(!inn)out++;return '<i class="'+(inn?'':'out')+'" style="left:'+(x.s/24*100)+'%;width:'+((x.e-x.s)/24*100)+'%"></i>'}).join('');
+  var hrs=e-s,hs=String(hrs).replace('.',DP.lang()==='vi'?',':'.');
+  Q('#clWsum').innerHTML='<b>'+mm(s)+' → '+(e===24?'24:00':mm(e))+'</b> · '+t(hs+' giờ/ngày · '+(hrs*5).toString().replace('.',',')+' giờ/tuần',hs+' h/day · '+hrs*5+' h/week',hs+'時間/日・週'+hrs*5+'時間')+(out?' · <span style="color:var(--warn);font-weight:700">'+t(out+' sự kiện mẫu nằm ngoài giờ',out+' sample event(s) outside hours','範囲外のサンプル予定 '+out+'件')+'</span>':'');
+}
+function wkInit(){
+  var wk=Q('#clWk');
+  function val(ev){var r=wk.getBoundingClientRect();return Math.round(Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*48)/2}
+  function setS(v){var e=PF.get('cal.workEnd');v=Math.max(0,Math.min(e-0.5,v));DP.live('cal.workStart',v)}
+  function setE(v){var s=PF.get('cal.workStart');v=Math.min(24,Math.max(s+0.5,v));DP.live('cal.workEnd',v)}
+  [['hS',setS,'cal.workStart'],['hE',setE,'cal.workEnd']].forEach(function(a){
+    var b=Q('#'+a[0]);
+    b.addEventListener('pointerdown',function(ev){ev.preventDefault();b.classList.add('drag');try{b.setPointerCapture(ev.pointerId)}catch(_){}});
+    b.addEventListener('pointermove',function(ev){if(b.classList.contains('drag'))a[1](val(ev))});
+    function up(){if(!b.classList.contains('drag'))return;b.classList.remove('drag');DP.flush(a[2],mm(PF.get(a[2])))}
+    b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
+    b.addEventListener('keydown',function(ev){var st=ev.shiftKey?1:0.5,d=0;if(ev.key==='ArrowLeft'||ev.key==='ArrowDown')d=-st;else if(ev.key==='ArrowRight'||ev.key==='ArrowUp')d=st;else return;ev.preventDefault();a[1](PF.get(a[2])+d)});
+  });
+  if(!window.__clL){window.__clL=1;Q('#dpCols').addEventListener('click',function(ev){var b=ev.target.closest('[data-wk]');if(!b)return;var c=b.getAttribute('data-wk'),s=PF.get('cal.workStart'),e=PF.get('cal.workEnd');
+    if(c==='s-')setS(s-0.5);if(c==='s+')setS(s+0.5);if(c==='e-')setE(e-0.5);if(c==='e+')setE(e+0.5);DP.flush('cal.workStart');DP.flush('cal.workEnd')})}
+}
+
+/* lịch tháng nhỏ: đổi theo ngày đầu tuần và số tuần thật */
+function monthHtml(){
+  var fd=DP.firstDay(),wn=!!PF.get('cal.weekNum'),l=DP.lang(),Y=2026,M=9;
+  var first=new Date(Y,M,1),lead=(first.getDay()-fd+7)%7,start=new Date(Y,M,1-lead);
+  var h='<div class="cl-mini'+(wn?' wn':'')+'"><div class="cl-mh"><span>'+(l==='vi'?'Tháng 10, 2026':l==='ja'?'2026年10月':'October 2026')+'</span><span class="dp-mini">'+t('Tuần bắt đầu ','Week starts ','週の始まり ')+L(DP.firstDayName(fd))+'</span></div><div class="month-grid">';
+  if(wn)h+='<div class="dow">'+t('Tuần','Wk','週')+'</div>';
+  for(var i=0;i<7;i++){var d=(fd+i)%7;h+='<div class="dow'+(i===0?' f':'')+(d===0||d===6?' we':'')+'">'+DP.dowS(d)+'</div>'}
+  var ev={3:1,8:1,12:1,15:1,19:1,22:1,26:1,28:1};
+  var rows=Math.ceil((lead+31)/7);
+  for(var r=0;r<rows;r++){
+    var rowStart=new Date(start.getFullYear(),start.getMonth(),start.getDate()+r*7),thu=null;
+    for(var c=0;c<7;c++){var dd=new Date(rowStart.getFullYear(),rowStart.getMonth(),rowStart.getDate()+c);if(dd.getDay()===4)thu=dd}
+    if(wn)h+='<div class="wk" style="animation-delay:'+(r*30)+'ms">'+DP.isoWeek(thu)+'</div>';
+    for(var c2=0;c2<7;c2++){var x=new Date(rowStart.getFullYear(),rowStart.getMonth(),rowStart.getDate()+c2),inm=x.getMonth()===M,wd=x.getDay(),td=inm&&x.getDate()===26;
+      h+='<div class="day'+(inm?'':' out')+(td?' today':'')+((wd===0||wd===6)?' we':'')+'"><span class="n">'+x.getDate()+'</span><span class="dots">'+(inm&&ev[x.getDate()]?'<i></i>':'')+'</span></div>'}
+  }
+  return h+'</div></div>'}
+function pvSync(){var b=Q('#clPvBody');if(b)b.innerHTML=monthHtml()}
+
+function sync(){
+  DP.syncChips();DP.syncSwitches();DP.refreshMeta();
+  QA('[data-view]').forEach(function(b){var on=b.getAttribute('data-view')===PF.get('cal.view');b.classList.toggle('sel',on);b.setAttribute('aria-checked',on)});
+  tlSync();wkSync();pvSync();
+  var f=Q('[data-fdval]');if(f)f.textContent=L(DP.firstDayName(DP.firstDay()))+(PF.get('region.firstDay')==='auto'?t(' · theo ngôn ngữ',' · from language',' ・言語に合わせる'):'');
+}
+var QA=DP.$$;
+function glyph(k){var n=k==='m'?35:k==='w'?7:k==='d'?5:6,s='';for(var i=0;i<n;i++)s+='<i'+(k==='m'&&i===22?' class="t"':'')+'></i>';return '<span class="cl-g '+k+'">'+s+'</span>'}
+function build(){
+  var m='';
+  var views=[['month',t('Tháng','Month','月'),'m'],['week',t('Tuần','Week','週'),'w'],['day',t('Ngày','Day','日'),'d'],['agenda',t('Danh sách','Agenda','リスト'),'a']];
+  m+='<div class="dp-h">'+t('Khi mở lịch','When you open the calendar','カレンダーを開いたとき')+'</div><div class="dp-card dp-rise">';
+  m+=DP.row({k:'cal.view',ic:'calendar',t:o('Kiểu xem mặc định','Default view','既定のビュー'),d:o('Lịch luôn mở ở kiểu này; vẫn đổi nhanh được trong lịch.','The calendar always opens like this; you can still switch inside it.','カレンダーは常にこの表示で開きます。中でいつでも切り替えられます。'),
+    body:'<div class="cl-views" role="radiogroup" aria-label="'+DP.esc(DP.label('cal.view'))+'">'+views.map(function(v){return '<button class="cl-v" role="radio" aria-checked="false" data-view="'+v[0]+'">'+glyph(v[2])+'<span>'+v[1]+'</span></button>'}).join('')+'</div>'});
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Sự kiện mới','New events','新しい予定')+'</div><div class="dp-card dp-rise" style="animation-delay:40ms">';
+  var dop=[15,30,45,60,90,120].map(function(v){return {v:v,l:DP.durText(v)}});
+  m+=DP.row({k:'cal.duration',ic:'clock',t:o('Thời lượng mặc định','Default length','既定の長さ'),d:o('Dùng khi tạo nhanh hoặc chạm vào ô giờ trống.','Used for quick-create and when you tap an empty slot.','クイック作成や空き時間のタップで使われます。'),body:DP.chips('cal.duration',dop)});
+  var rop=(PF.defs['cal.reminder'].options||[0,5,10,15,30,60,1440]).map(function(v){return {v:v,l:remText(v)}});
+  m+=DP.row({k:'cal.reminder',ic:'alarm',t:o('Lời nhắc mặc định','Default reminder','既定のリマインダー'),d:o('Mỗi sự kiện mới tự có lời nhắc này; sửa riêng từng sự kiện được.','Every new event gets this reminder; you can change it per event.','新しい予定には自動でこのリマインダーが付きます。予定ごとに変更もできます。'),body:DP.chips('cal.reminder',rop)+'<button class="btn text sm" data-go="SCR-NOTIF-REMINDER" style="align-self:flex-start;padding:0">'+DP.ic('chevron_r','sm')+'<span>'+t('Lời nhắc chi tiết','Reminder details','リマインダーの詳細')+'</span></button>'});
+  m+='<div class="dp-row"><div class="dp-pvh dp-mini" style="font-weight:750;text-transform:uppercase;letter-spacing:.05em">'+t('Xem trước một sự kiện mới','Preview of a new event','新しい予定のプレビュー')+'</div>'+tlHtml()+'</div>';
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Giờ làm việc','Working hours','勤務時間')+'</div><div class="dp-card dp-rise" style="animation-delay:80ms">';
+  m+='<div class="dp-row"><div class="dp-rh"><span class="lead info">'+DP.ic('users')+'</span><div class="dp-rt"><div class="dp-t1">'+t('Kéo hai tay nắm','Drag the two handles','2つのハンドルをドラッグ')+'</div><div class="dp-t2">'+t('Lịch tô nền giờ làm việc; đồng đội thấy bạn rảnh hay bận theo khung này.','The calendar shades working hours so teammates can tell when you’re around.','カレンダーに勤務時間を表示し、チームメイトが在席時間を把握できます。')+'</div></div></div><div class="dp-rb">'+wkHtml()+'</div>'+DP.meta('cal.workStart')+'</div>';
+  m+='</div>';
+  m+='<div class="dp-h">'+t('Hiển thị','Display','表示')+'</div><div class="dp-card dp-rise" style="animation-delay:120ms">';
+  m+=DP.row({k:'cal.weekNum',ic:'list',t:o('Hiện số tuần','Show week numbers','週番号を表示'),d:o('Thêm cột số tuần (theo ISO) bên trái lịch tháng.','Adds an ISO week-number column to the month view.','月ビューの左にISO週番号の列を追加します。'),ctl:DP.sw('cal.weekNum'),sw:true});
+  m+='<div class="dp-row"><button class="dp-rh rg-lh" data-go="SCR-SET-REGION" style="width:100%;text-align:left"><span class="lead">'+DP.ic('globe')+'</span><span class="dp-rt"><span class="dp-t1" style="display:block">'+t('Ngày đầu tuần','First day of the week','週の始まり')+'</span><span class="dp-t2" style="display:block" data-fdval></span></span><span class="trail" style="display:flex;color:var(--ink-3)">'+DP.ic('chevron_r','sm')+'</span></button>'+DP.meta('region.firstDay')+'</div>';
+  m+='<div class="dp-row" id="clSlot"></div></div>'+DP.footLinks();
+  QA('#dpCols').length&&(Q('#dpCols').innerHTML='<div class="dp-aside" id="clAside"></div><div class="dp-main">'+m+'</div>');
+  var pv=document.createElement('div');pv.className='dp-pv';pv.innerHTML='<div class="dp-pv-h"><span class="live"></span>'+t('Xem trước lịch tháng','Month preview','月ビューのプレビュー')+'</div><div id="clPvBody"></div>';
+  DP.dock(pv,Q('#clSlot'),Q('#clAside'));
+  wkInit();
+  if(!window.__clV){window.__clV=1;Q('#dpCols').addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(!b)return;var v=b.getAttribute('data-view');DP.set('cal.view',v,{txt:o({month:'Tháng',week:'Tuần',day:'Ngày',agenda:'Danh sách'}[v],{month:'Month',week:'Week',day:'Day',agenda:'Agenda'}[v],{month:'月',week:'週',day:'日',agenda:'リスト'}[v])})})}
+  sync();
+}
+DP.init();
+PF.on(function(){sync()});
+window.addEventListener('tcn:params',function(){build();TCN.audit()});
+build();
+})();
+</script>
+</body>
+</html>

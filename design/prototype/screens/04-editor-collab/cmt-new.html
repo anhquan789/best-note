@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thêm bình luận vào đoạn</title>
+<meta name="scr-id" content="SCR-CMT-NEW">
+<meta name="scr-title" content="Thêm bình luận vào đoạn">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0601,US-0607">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>.cn-alt{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}.cn-alt .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại ghi chú" data-al-en="Back to note" data-al-ja="ノートに戻る" aria-label="Quay lại ghi chú"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Họp kế hoạch quý 4" data-en="Q4 planning meeting" data-ja="第4四半期の計画会議">Họp kế hoạch quý 4</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng" data-en="Offline — comments stay on this device and send when you’re back" data-ja="オフライン — コメントは端末に保存され、接続後に送信されます">Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng</span></div>
+  <div class="content ec-bd" id="bd"></div>
+</div></div>
+
+<div class="sheet" id="sh"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Thêm bình luận" data-en="Add comment" data-ja="コメントを追加">Thêm bình luận</span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="shB"></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$;
+function backdrop(hl){
+  $('#bd').innerHTML=EC.noteStatic(EC.CUR,EC.threads());
+  if(hl){var m=$('#bd mark.cm[data-th="'+hl+'"]');if(m){m.classList.add('flash');setTimeout(function(){m.scrollIntoView({block:'center'})},50)}}
+}
+
+var alts=['Rà soát tiến độ sprint 12','Phòng Sen · 3F','Studio Hoa Mai và khách hàng Kuma','Đặt phòng họp tuần sau'],nc;
+function build(){
+  var body=$('#shB'),cur=nc&&nc.anchor;
+  body.innerHTML='<div id="host"></div><div class="ec-sec">'+T('Gắn vào đoạn khác','Attach to another paragraph','別の段落に付ける')+'</div><div class="cn-alt" id="alt">'+alts.map(function(a){return '<button class="chip tap" data-a="'+EC.esc(a)+'">'+EC.esc(a)+'</button>'}).join('')+'</div>';
+  var keep=cur||alts[0];
+  var r=EC.newComment($('#host'),{anchor:keep,onPosted:function(th){backdrop(th.id);TCN.toast({vi:'Đã gửi bình luận',en:'Comment sent',ja:'コメントを送信しました'},{act:{vi:'Xem luồng',en:'View thread',ja:'スレッドを見る'},fn:function(){TCN.go('SCR-CMT-THREAD','up',{t:th.id})}});setTimeout(function(){TCN.go('SCR-CMT-THREAD','up',{t:th.id})},900)}});
+  nc={anchor:keep,r:r};
+  if(r.comp&&r.comp.restored)TCN.toast({vi:'Đã khôi phục bản nháp bình luận của bạn',en:'Your comment draft was restored',ja:'コメントの下書きを復元しました'});
+  if(!EC.canComment())$('#alt').classList.add('hide');
+}
+$('#shB').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;nc.anchor=b.getAttribute('data-a');nc.r.setAnchor(nc.anchor)});
+EC.reRender(function(){var h=nc&&nc.r&&nc.r.comp?nc.r.comp.el.innerHTML:'';backdrop();build();if(h&&nc.r.comp)nc.r.comp.setHTML(h)});
+backdrop();build();EC.sheetScreen('sh','SCR-EDIT-NOTE');
+setTimeout(function(){if(nc.r.comp)nc.r.comp.focus()},800);
+
+})();
+</script>
+</body>
+</html>

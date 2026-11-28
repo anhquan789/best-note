@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lặp lại</title>
+<meta name="scr-id" content="SCR-CAL-REPEAT">
+<meta name="scr-title" content="Chọn kiểu lặp lại">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0706,US-0704,US-0708,US-0712,US-0714">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,custom,ends">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.rp-panel{overflow:hidden;max-height:520px;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-2)}
+.rp-panel.off{max-height:0;opacity:0;visibility:hidden;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-2),visibility 0s var(--dur-3)}
+.rp-box{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface-2)}
+.rp-step{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.rp-step .n{min-width:44px;text-align:center;font-size:var(--t-title);font-weight:760;font-variant-numeric:tabular-nums}
+.rp-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:var(--s2);margin-top:var(--s3)}
+.rp-days button{min-height:44px;border-radius:var(--r-md);background:var(--surface);font-weight:700;font-size:var(--t-sm);transition:all var(--dur-2) var(--ease-spring);overflow-wrap:anywhere;padding:0}
+.rp-days button.sel{background:var(--primary);color:var(--primary-ink);transform:scale(1.04)}
+.rp-lbl{margin-top:var(--s4);font-size:var(--t-sm);font-weight:650;color:var(--ink-2)}
+.rp-end{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2)}
+.rp-prev{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin-top:var(--s2);padding-bottom:4px}
+.rp-prev span{flex:none;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--s3);border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);font-size:var(--t-xs);font-weight:700;line-height:1.2;animation:q-pop var(--dur-3) var(--ease-spring) both}
+@keyframes q-pop{from{transform:scale(.8);opacity:0}}
+.rp-date{margin-top:var(--s2)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main cal-bg" id="bg"></div></div>
+
+<div class="sheet" id="sRep" aria-label="Lặp lại" data-al-vi="Lặp lại" data-al-en="Repeat" data-al-ja="繰り返し">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Lặp lại" data-en="Repeat" data-ja="繰り返し">Lặp lại</div>
+  <div class="sheet-body">
+    <div class="cal-sentence" aria-live="polite"><i data-icon="repeat"></i><span class="s" id="sent"></span></div>
+    <div data-role-min="editor" data-role-mode="lock" id="lockWrap">
+      <div class="col" style="gap:2px;margin-top:var(--s3)" id="opts" role="radiogroup" aria-label="Kiểu lặp" data-al-vi="Kiểu lặp" data-al-en="Repeat type" data-al-ja="繰り返しの種類">
+        <button class="cal-opt opt" data-group="rp" data-v="none" role="radio"><span class="radio"></span><span class="txt"><span class="t1" data-vi="Không lặp" data-en="Does not repeat" data-ja="繰り返しなし">Không lặp</span></span></button>
+        <button class="cal-opt opt" data-group="rp" data-v="daily" role="radio"><span class="radio"></span><span class="txt"><span class="t1" data-vi="Hằng ngày" data-en="Daily" data-ja="毎日">Hằng ngày</span></span></button>
+        <button class="cal-opt opt" data-group="rp" data-v="weekly" role="radio"><span class="radio"></span><span class="txt"><span class="t1" data-vi="Hằng tuần" data-en="Weekly" data-ja="毎週">Hằng tuần</span><span class="t2" id="wkHint"></span></span></button>
+        <button class="cal-opt opt" data-group="rp" data-v="monthly" role="radio"><span class="radio"></span><span class="txt"><span class="t1" data-vi="Hằng tháng" data-en="Monthly" data-ja="毎月">Hằng tháng</span><span class="t2" id="moHint"></span></span></button>
+        <button class="cal-opt opt" data-group="rp" data-v="custom" role="radio"><span class="radio"></span><span class="txt"><span class="t1" data-vi="Tùy chỉnh" data-en="Custom" data-ja="カスタム">Tùy chỉnh</span><span class="t2" data-vi="Mỗi 2 tuần, thứ Hai và thứ Tư…" data-en="Every 2 weeks, Mon and Wed…" data-ja="2週間ごと、月曜と水曜など">Mỗi 2 tuần, thứ Hai và thứ Tư…</span></span></button>
+      </div>
+
+      <div class="rp-panel off" id="pCustom">
+        <div class="rp-box">
+          <div class="rp-step"><span class="bold" data-vi="Mỗi" data-en="Every" data-ja="間隔">Mỗi</span>
+            <button class="icon-btn" id="nMinus" data-al-vi="Giảm" data-al-en="Decrease" data-al-ja="減らす" aria-label="Giảm"><i data-icon="minus"></i></button>
+            <span class="n" id="nVal">1</span>
+            <button class="icon-btn" id="nPlus" data-al-vi="Tăng" data-al-en="Increase" data-al-ja="増やす" aria-label="Tăng"><i data-icon="plus"></i></button>
+          </div>
+          <div class="segmented mt4" id="unit"><button data-u="daily" data-vi="Ngày" data-en="Day(s)" data-ja="日">Ngày</button><button data-u="weekly" class="on" data-vi="Tuần" data-en="Week(s)" data-ja="週">Tuần</button><button data-u="monthly" data-vi="Tháng" data-en="Month(s)" data-ja="か月">Tháng</button></div>
+          <div id="daysBox"><div class="rp-days" id="days" role="group" aria-label="Ngày trong tuần" data-al-vi="Ngày trong tuần" data-al-en="Days of the week" data-al-ja="曜日"></div></div>
+        </div>
+      </div>
+
+      <div class="rp-lbl" data-vi="Kết thúc" data-en="Ends" data-ja="終了">Kết thúc</div>
+      <div class="rp-end" id="endOpts" role="radiogroup" aria-label="Kết thúc" data-al-vi="Kết thúc" data-al-en="Ends" data-al-ja="終了">
+        <button class="chip tap" data-e="never" role="radio" data-vi="Không bao giờ" data-en="Never" data-ja="なし">Không bao giờ</button>
+        <button class="chip tap" data-e="date" role="radio" data-vi="Đến ngày" data-en="On a date" data-ja="日付まで">Đến ngày</button>
+        <button class="chip tap" data-e="count" role="radio" data-vi="Sau số lần" data-en="After N times" data-ja="回数">Sau số lần</button>
+      </div>
+      <div class="rp-panel off" id="pDate"><div class="rp-date">
+        <input class="input" type="date" id="endDate" aria-label="Ngày kết thúc" data-al-vi="Ngày kết thúc" data-al-en="End date" data-al-ja="終了日">
+        <div class="rp-end"><button class="chip tap" data-q="m1" data-vi="+1 tháng" data-en="+1 month" data-ja="+1か月">+1 tháng</button><button class="chip tap" data-q="m3" data-vi="+3 tháng" data-en="+3 months" data-ja="+3か月">+3 tháng</button><button class="chip tap" data-q="ye" data-vi="Hết năm" data-en="End of year" data-ja="年末">Hết năm</button></div>
+      </div></div>
+      <div class="rp-panel off" id="pCount"><div class="rp-box"><div class="rp-step"><button class="icon-btn" id="cMinus" data-al-vi="Giảm" data-al-en="Decrease" data-al-ja="減らす" aria-label="Giảm"><i data-icon="minus"></i></button><span class="n" id="cVal">10</span><button class="icon-btn" id="cPlus" data-al-vi="Tăng" data-al-en="Increase" data-al-ja="増やす" aria-label="Tăng"><i data-icon="plus"></i></button><span id="cLbl" class="muted"></span></div></div></div>
+
+      <div class="rp-lbl" data-vi="Các lần kế tiếp" data-en="Next occurrences" data-ja="今後の予定日">Các lần kế tiếp</div>
+      <div class="rp-prev" id="prev" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn text" data-back="SCR-CAL-EDIT" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button>
+    <button class="btn primary" id="ok" data-role-min="editor"><i data-icon="check" data-c="sm"></i><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button>
+    <button class="btn tonal" data-back="SCR-CAL-EDIT" data-role-max="commenter" data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</button>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params;
+var d=CAL.draft(),dt=CAL.parse(d.date),wd=dt.getDay();
+var r=JSON.parse(JSON.stringify(d.rep||{k:'none'}));
+var opt='none',n=1,unit='weekly',days=[wd],endT='never',endDate=(dt.getFullYear())+'-12-31',cnt=10;
+(function infer(){
+  if(r.k==='none'){opt='none';return}
+  n=r.n||1;
+  if(r.k==='daily'){unit='daily';opt=n===1?'daily':'custom'}
+  else if(r.k==='weekly'){unit='weekly';days=(r.days||[wd]).slice();opt=(n===1&&days.length===1&&days[0]===wd)?'weekly':'custom'}
+  else if(r.k==='monthly'){unit='monthly';opt=n===1?'monthly':'custom'}
+  if(r.end){endT=r.end.t;if(r.end.t==='date')endDate=r.end.v;if(r.end.t==='count')cnt=r.end.v}
+})();
+if(P.state==='custom'){opt='custom';n=2;unit='weekly';days=[1,3]}
+if(P.state==='ends'){if(opt==='none')opt='weekly';endT='date'}
+function build(){
+  if(opt==='none')return {k:'none'};
+  var o;
+  if(opt==='daily')o={k:'daily',n:1};
+  else if(opt==='weekly')o={k:'weekly',n:1,days:[wd]};
+  else if(opt==='monthly')o={k:'monthly',n:1};
+  else{o={k:unit,n:n};if(unit==='weekly')o.days=days.slice()}
+  o.end=endT==='date'?{t:'date',v:endDate}:endT==='count'?{t:'count',v:cnt}:{t:'never'};
+  return o;
+}
+function sentence(){
+  var s=CAL.repText(build(),dt),e=$('#sent');
+  e.textContent=s;e.classList.remove('s');void e.offsetWidth;e.classList.add('s');
+}
+function dayChips(){
+  var h='',i;
+  for(i=0;i<7;i++){var x=(i+CAL.wso())%7;h+='<button data-d="'+x+'" class="'+(days.indexOf(x)>=0?'sel':'')+'" aria-pressed="'+(days.indexOf(x)>=0)+'" aria-label="'+esc(CAL.dowL(x))+'">'+CAL.dowS(x)+'</button>'}
+  TCN.render('#days',h);
+}
+function sync(){
+  Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'),function(o){var on=o.getAttribute('data-v')===opt;o.classList.toggle('on',on);o.setAttribute('aria-checked',on);var rr=o.querySelector('.radio');if(rr)rr.classList.toggle('on',on)});
+  Array.prototype.forEach.call(document.querySelectorAll('#endOpts .chip'),function(c){var on=c.getAttribute('data-e')===endT;c.classList.toggle('sel',on);c.setAttribute('aria-checked',on)});
+  $('#pCustom').classList.toggle('off',opt!=='custom');
+  $('#daysBox').style.display=unit==='weekly'?'':'none';
+  Array.prototype.forEach.call(document.querySelectorAll('#unit button'),function(b){b.classList.toggle('on',b.getAttribute('data-u')===unit)});
+  $('#nVal').textContent=n;
+  $('#pDate').classList.toggle('off',endT!=='date'||opt==='none');$('#pCount').classList.toggle('off',endT!=='count'||opt==='none');
+  $('#endDate').value=endDate;$('#cVal').textContent=cnt;
+  $('#cLbl').textContent=L({vi:'lần',en:'times',ja:'回'});
+  $('#wkHint').textContent=L({vi:'Vào '+CAL.dowLow(wd),en:'On '+CAL.dowL(wd),ja:CAL.dowL(wd)});
+  $('#moHint').textContent=L({vi:'Vào ngày '+dt.getDate()+' mỗi tháng',en:'On day '+dt.getDate()+' of each month',ja:'毎月'+dt.getDate()+'日'});
+  var occ=CAL.occList(build(),dt,6);
+  TCN.render('#prev',occ.map(function(x,i){return '<span style="animation-delay:'+i*45+'ms">'+esc(CAL.dowS(x.getDay()))+'<br>'+esc(CAL.fmt(x,'dm'))+'</span>'}).join(''));
+  sentence();
+}
+document.addEventListener('tcn:change',function(e){
+  var t=e.target;if(!t.closest)return;
+  var o=t.closest('#opts .opt');if(o){opt=o.getAttribute('data-v');if(opt==='custom'&&n===1&&unit==='weekly'&&days.length===1){n=2;days=[1,3].indexOf(wd)>=0?[1,3]:[wd]}sync();dayChips();return}
+  var u=t.closest('#unit button');if(u){unit=u.getAttribute('data-u');sync();return}
+});
+$('#endOpts').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;endT=c.getAttribute('data-e');sync()});
+$('#days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=+b.getAttribute('data-d'),i=days.indexOf(x);if(i>=0){if(days.length>1)days.splice(i,1)}else days.push(x);dayChips();sync()});
+$('#nMinus').addEventListener('click',function(){n=Math.max(1,n-1);sync()});
+$('#nPlus').addEventListener('click',function(){n=Math.min(30,n+1);sync()});
+$('#cMinus').addEventListener('click',function(){cnt=Math.max(2,cnt-1);sync()});
+$('#cPlus').addEventListener('click',function(){cnt=Math.min(99,cnt+1);sync()});
+$('#endDate').addEventListener('input',function(){if(this.value){endDate=this.value;sync()}});
+$('#pDate').addEventListener('click',function(e){
+  var q=e.target.closest('[data-q]');if(!q)return;var k=q.getAttribute('data-q'),x=k==='ye'?new Date(dt.getFullYear(),11,31):CAL.add(new Date(dt.getFullYear(),dt.getMonth()+(k==='m1'?1:3),dt.getDate()),0);endDate=CAL.key(x);sync();
+});
+$('#ok').addEventListener('click',function(){d.rep=build();CAL.saveDraft(d,{_inflow:true});TCN.goal('event-repeat-set');TCN.back('SCR-CAL-EDIT')});
+window.addEventListener('tcn:params',function(){dayChips();sync()});
+CAL.sheetScreen('sRep','SCR-CAL-EDIT');
+TCN.render('#bg',CAL.bgHTML(L({vi:'Sự kiện',en:'Event',ja:'予定'})));
+dayChips();sync();
+})();
+</script>
+</body>
+</html>

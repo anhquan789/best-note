@@ -1,0 +1,218 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import 'widgets/auth_widgets.dart';
+
+/// SCR-AUTH-PROFILE — hồ sơ người dùng (vào từ Cài đặt).
+class ProfilePage extends StatefulWidget {
+  const ProfilePage({super.key});
+
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  final _name = TextEditingController(text: 'Quân Phạm');
+  int _lang = 0;
+  int _tz = 0;
+
+  static const _tzs = ['Hà Nội · Asia/Ho_Chi_Minh (UTC+7)', '東京 · Asia/Tokyo (UTC+9)', 'Singapore (UTC+8)', 'UTC'];
+
+  @override
+  void initState() {
+    super.initState();
+    _name.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  bool get _dirty => _name.text != 'Quân Phạm' || _lang != 0 || _tz != 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget label(String s) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(s, style: ts(t.ink2, 14, w: FontWeight.w700)));
+    Widget help(String s) => Padding(padding: const EdgeInsets.only(top: 8), child: Text(s, style: ts(t.ink3, 12)));
+    BoxDecoration field(Color bg) => BoxDecoration(color: bg, borderRadius: BorderRadius.circular(16), border: Border.all(color: t.line, width: 1.5));
+
+    return ColoredBox(
+      color: t.bg,
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            SizedBox(
+              height: 56,
+              child: Row(children: [
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => context.canPop() ? context.pop() : context.go('/settings'),
+                  child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                ),
+                Text('Hồ sơ', style: ts(t.ink, 18, w: FontWeight.w800)),
+              ]),
+            ),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                children: [
+                  Row(children: [
+                    SizedBox(
+                      width: 96,
+                      height: 96,
+                      child: Stack(clipBehavior: Clip.none, children: [
+                        Container(
+                          width: 96,
+                          height: 96,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
+                          child: Text('Q', style: ts(t.primaryInk, 34, w: FontWeight.w800)),
+                        ),
+                        Positioned(
+                          right: -4,
+                          bottom: -2,
+                          child: Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: t.surface,
+                              shape: BoxShape.circle,
+                              boxShadow: const [BoxShadow(color: Color(0x2914181C), offset: Offset(0, 2), blurRadius: 8)],
+                            ),
+                            child: Center(child: AppIcon.sm('camera', color: t.ink)),
+                          ),
+                        ),
+                      ]),
+                    ),
+                    const SizedBox(width: 18),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('Quân Phạm', style: ts(t.ink, 24, w: FontWeight.w800, h: 1.2, ls: -0.3)),
+                        const SizedBox(height: 8),
+                        Wrap(spacing: 6, runSpacing: 6, children: [
+                          _Badge('Chủ sở hữu', t.warnSoft, t.warn),
+                          _Badge('Google', t.successSoft, t.success, icon: 'check'),
+                        ]),
+                      ]),
+                    ),
+                  ]),
+                  const SizedBox(height: 22),
+                  label('Tên hiển thị'),
+                  Container(
+                    height: 58,
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    decoration: field(t.surface),
+                    alignment: Alignment.centerLeft,
+                    child: TextField(
+                      controller: _name,
+                      inputFormatters: [LengthLimitingTextInputFormatter(40)],
+                      style: ts(t.ink, 17),
+                      decoration: const InputDecoration.collapsed(hintText: ''),
+                    ),
+                  ),
+                  Align(alignment: Alignment.centerRight, child: help('${_name.text.characters.length}/40')),
+                  const SizedBox(height: 14),
+                  label('Email'),
+                  Container(
+                    height: 58,
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    decoration: field(t.surface2),
+                    child: Row(children: [
+                      AppIcon.sm('mail', color: t.ink2),
+                      const SizedBox(width: 12),
+                      Expanded(child: Text('quan@example.com', style: ts(t.ink2, 17))),
+                      AppIcon.sm('lock', color: t.ink3),
+                    ]),
+                  ),
+                  help('Lấy từ tài khoản Google, không sửa ở đây.'),
+                  const SizedBox(height: 14),
+                  label('Ngôn ngữ'),
+                  Container(
+                    height: 56,
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+                    child: Row(children: [
+                      for (var i = 0; i < 3; i++)
+                        Expanded(
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => setState(() => _lang = i),
+                            child: Container(
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: i == _lang ? t.surface : Colors.transparent,
+                                borderRadius: BorderRadius.circular(999),
+                                boxShadow: i == _lang ? const [BoxShadow(color: Color(0x1414181C), offset: Offset(0, 1), blurRadius: 2)] : null,
+                              ),
+                              child: Text(['Tiếng Việt', 'English', '日本語'][i], style: ts(i == _lang ? t.ink : t.ink2, 15, w: FontWeight.w700)),
+                            ),
+                          ),
+                        ),
+                    ]),
+                  ),
+                  help('Cùng một giá trị với Cài đặt › Ngôn ngữ.'),
+                  const SizedBox(height: 14),
+                  label('Múi giờ'),
+                  GestureDetector(
+                    onTap: () => setState(() => _tz = (_tz + 1) % _tzs.length),
+                    child: Container(
+                      height: 58,
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      decoration: field(t.surface),
+                      child: Row(children: [
+                        Expanded(child: Text(_tzs[_tz], style: ts(t.ink, 17), overflow: TextOverflow.ellipsis)),
+                        AppIcon.sm('chevron_d', color: t.ink2),
+                      ]),
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  Text('TÀI KHOẢN', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
+                  const SizedBox(height: 10),
+                  PillButton(label: 'Đăng xuất', kind: BtnKind.outline, onTap: () => context.go('/welcome')),
+                  const SizedBox(height: 12),
+                  PillButton(label: 'Xóa tài khoản', kind: BtnKind.dangerSoft, onTap: () {}),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+              decoration: BoxDecoration(color: t.bg, border: Border(top: BorderSide(color: t.line))),
+              child: Row(children: [
+                Expanded(
+                  flex: 2,
+                  child: PillButton(label: 'Hoàn tác', kind: BtnKind.text, height: 56, onTap: _dirty ? () => setState(() { _name.text = 'Quân Phạm'; _lang = 0; _tz = 0; }) : null),
+                ),
+                const SizedBox(width: 12),
+                Expanded(flex: 3, child: PillButton(label: 'Lưu', height: 56, onTap: _dirty ? () {} : null)),
+              ]),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge(this.text, this.bg, this.fg, {this.icon});
+  final String text;
+  final Color bg, fg;
+  final String? icon;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (icon != null) ...[AppIcon.sm(icon!, color: fg), const SizedBox(width: 4)],
+          Text(text, style: ts(fg, 13, w: FontWeight.w700)),
+        ]),
+      );
+}

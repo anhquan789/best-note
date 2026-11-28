@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bắt đầu họp trực tiếp</title>
+<meta name="scr-id" content="SCR-LIVE-START">
+<meta name="scr-title" content="Bắt đầu họp trực tiếp (điều phối)">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-01,LS-06,US-0801,US-0803,US-0802">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,noperm,offline,live">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ct.css">
+<style>
+/* LS = màn hình START */
+.ls-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) var(--s6)}
+.ls-col{min-width:0}
+@media (min-width:840px){.ls-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ls-ev{display:flex;border-radius:var(--r-xl);background:var(--surface);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line);overflow:hidden}
+.ls-evbar{width:8px;flex:none;background:var(--ev,var(--c1))}
+.ls-evmain{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);min-width:0;flex:1}
+.ls-evmain .t-title{overflow-wrap:anywhere}
+.ls-opts{display:flex;flex-direction:column;gap:var(--s2);transition:opacity var(--dur-2)}
+.ls-opt{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;width:100%;transition:box-shadow var(--dur-2),background var(--dur-2),transform var(--dur-1)}
+.ls-opt:active{transform:scale(.99)}
+.ls-opt.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.ls-opt .grow{display:flex;flex-direction:column;gap:2px}
+.ls-ot{font-weight:700}
+.ls-od{font-size:var(--t-sm);color:var(--ink-2)}
+.ls-oi{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-2);flex:none;transition:background var(--dur-2),color var(--dur-2)}
+.ls-opt.on .ls-oi{background:var(--primary);color:var(--primary-ink)}
+.ls-opts.off .ls-opt{opacity:.45;pointer-events:none}
+.ls-prev{padding:var(--s2) var(--s3);display:flex;flex-direction:column}
+.ls-pr{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;flex-wrap:wrap}
+.ls-pr+.ls-pr{border-top:1px solid var(--line)}
+.ls-pr .who{flex:1 1 130px;min-width:0}
+.ls-pr .who .nm{font-weight:650;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ls-chips{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.ls-pair{display:inline-flex;align-items:center;gap:5px}
+.ls-pair>svg{color:var(--ink-3)}
+.ls-lockt{font-size:var(--t-xs);color:var(--ink-3);display:inline-flex;align-items:center;gap:4px}
+.ls-rows{border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.ls-row{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s3) var(--s3) var(--s4);min-height:64px}
+.ls-row+.ls-row{box-shadow:inset 0 1px 0 var(--line)}
+.ls-row .lead{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink-2)}
+.ls-row .txt{flex:1;min-width:0}
+.ls-row .t1{font-weight:650}.ls-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.ls-ag-wrap{overflow:hidden;max-height:1800px;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-2);padding-top:var(--s3)}
+.ls-ag-wrap.off{max-height:0;opacity:0;padding-top:0;pointer-events:none}
+.ls-bar{position:relative;display:flex;gap:3px;height:22px;border-radius:11px;overflow:visible}
+.ls-bar i{flex-basis:0;min-width:6px;border-radius:7px;transition:flex-grow var(--dur-3) var(--ease);animation:ctPop var(--dur-3) var(--ease-spring) both}
+.ls-bar i.free{background:repeating-linear-gradient(135deg,var(--surface-3) 0 5px,transparent 5px 10px);box-shadow:inset 0 0 0 1px var(--line)}
+.ls-bar .cap{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:1px;transition:left var(--dur-3) var(--ease)}
+.ls-bart{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;margin:var(--s2) 0 var(--s3);font-size:var(--t-xs);font-weight:700;color:var(--ink-2)}
+.ls-bart .over{color:var(--warn)}
+.ls-agi{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:var(--s2) 0;animation:ctRise var(--dur-3) var(--ease) both}
+.ls-agi+.ls-agi{border-top:1px solid var(--line)}
+.ls-agn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--t-xs);font-weight:800;color:var(--bg);flex:none}
+.ls-agi .input{flex:1 1 160px;min-width:0}
+.ls-step{display:inline-flex;align-items:center;gap:2px;margin-left:auto;background:var(--surface-2);border-radius:var(--r-pill)}
+.ls-step button{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ls-step button:active{background:var(--surface-3)}
+.ls-step b{min-width:64px;text-align:center;font-size:var(--t-sm);font-variant-numeric:tabular-nums}
+.ls-fr{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.ls-fr span{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--s3) 0 6px;border-radius:var(--r-sm);border:1.5px dashed var(--line);font-size:var(--t-xs);font-weight:650;color:var(--ink-2);max-width:100%;animation:ctPop var(--dur-3) var(--ease-spring) both}
+.ls-fr b{width:22px;height:22px;border-radius:6px;background:var(--surface-3);display:flex;align-items:center;justify-content:center;flex:none}
+.ls-fr em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ls-go{min-height:60px;font-size:var(--t-h);gap:var(--s3)}
+.ls-ov{position:fixed;inset:0;z-index:120;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--s5);text-align:center;padding:var(--s6)}
+.ls-ov.show{display:flex;animation:ctPop var(--dur-3) var(--ease)}
+.ls-rings{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+.ls-rings i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--danger);opacity:0;animation:lsRing 1.5s var(--ease) infinite}
+.ls-rings i:nth-child(2){animation-delay:.5s}.ls-rings i:nth-child(3){animation-delay:1s}
+.ls-rings span{width:72px;height:72px;border-radius:50%;background:var(--danger);color:var(--bg);display:flex;align-items:center;justify-content:center;z-index:1}
+.ls-rings span svg.ic{width:34px;height:34px}
+@keyframes lsRing{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+:root[data-motion="reduce"] .ls-rings i{animation:none;opacity:.3}
+.ls-lock-art{width:112px;height:112px;border-radius:32px;background:var(--warn-soft);color:var(--warn);display:flex;align-items:center;justify-content:center;margin:0 auto var(--s2)}
+.ls-who2{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center;margin-top:var(--s3)}
+.ls-live{background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));border-radius:var(--r-xl);padding:var(--s5);display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EVN-NOTE" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button>
+    <h1 class="title" data-vi="Bắt đầu họp trực tiếp" data-en="Start a live meeting" data-ja="ライブ会議を開始">Bắt đầu họp trực tiếp</h1>
+    <button class="icon-btn" id="lsInvTop" data-open="sInv" data-role-min="editor" data-al-vi="Mời thêm người" data-al-en="Invite more people" data-al-ja="さらに招待" aria-label="Mời thêm người"><i data-icon="user_plus"></i></button>
+  </header>
+  <div class="content pad" id="lsContent">
+    <div class="ct-page wide" id="lsRoot"></div>
+    <div class="ct-page wide"><div id="lsTray"></div></div>
+  </div>
+  <div class="ct-foot" id="lsFoot"></div>
+</div></div>
+
+<div class="sheet" id="sInv">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Mời thêm vào cuộc họp" data-en="Invite to the meeting" data-ja="会議に招待">Mời thêm vào cuộc họp</div>
+  <div class="sheet-body"><div id="sInvBody" data-invbox="1"></div></div>
+  <div class="sheet-actions"><button class="btn primary" data-close data-vi="Xong" data-en="Done" data-ja="完了">Xong</button></div>
+</div>
+<div class="ls-ov" id="lsOv" role="status" aria-live="polite">
+  <div class="ls-rings"><i></i><i></i><i></i><span><i data-icon="play"></i></span></div>
+  <div><div class="t-title" data-vi="Đang mở phòng họp…" data-en="Opening the meeting room…" data-ja="会議ルームを開いています…">Đang mở phòng họp…</div>
+  <p class="soft mt2" data-vi="Gửi thông báo cho người được mời" data-en="Notifying the people you invited" data-ja="招待した人に通知しています">Gửi thông báo cho người được mời</p></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_ct.js"></script>
+<script>
+(function(){
+var T=CT.T,L=CT.L,P=TCN.params,D=TCN.data,esc=CT.esc;
+var $=function(i){return document.getElementById(i)};
+var EV=D.events[0],CAP=60;
+var cfg={pol:'editors',board:true,clock:true,react:true,starting:false};
+var ag=JSON.parse(JSON.stringify(TCNLive.AGENDA));
+var prevPred={};
+function isOff(){return CT.net()||P.state==='offline'}
+function noperm(){return !TCN.can('editor')||P.state==='noperm'}
+function live(){return P.state==='live'}
+
+/* ---------- thẻ sự kiện ---------- */
+function evCard(){
+  var att=EV.attendees.map(function(u){return TCN.avatar(TCN.user(u),'sm')}).join('');
+  return '<div class="ls-ev ct-rise" style="--ev:var(--c'+EV.color+')"><div class="ls-evbar"></div><div class="ls-evmain">'+
+   '<div class="row wrap" style="gap:var(--s2)"><span class="badge warn">'+CT.ic('clock')+T('Chưa bắt đầu','Not started','未開始')+'</span><span class="t-xs muted">'+T('Hôm nay','Today','今日')+' · '+EV.start+'–'+EV.end+'</span></div>'+
+   '<div class="t-title">'+esc(EV.title)+'</div>'+
+   '<div class="t-sm soft row" style="gap:6px;align-items:flex-start">'+CT.ic('map_pin')+'<span>'+esc(EV.loc)+'</span></div>'+
+   '<div class="row wrap"><span class="avatar-stack">'+att+'</span><span class="t-xs muted">'+T(EV.attendees.length+' người tham gia',EV.attendees.length+' attendees','参加者'+EV.attendees.length+'人')+'</span></div>'+
+   '<div class="row wrap" style="gap:var(--s1)"><button class="btn text sm" data-go="SCR-CAL-EVENT">'+CT.ic('calendar')+T('Sự kiện','Event','予定')+'</button><button class="btn text sm" data-go="SCR-EVN-NOTE">'+CT.ic('notes')+T('Ghi chú sự kiện','Event note','予定のノート')+'</button></div>'+
+  '</div></div>';
+}
+function opt(k,icon,t,d){return '<button class="ls-opt'+(cfg.pol===k?' on':'')+'" role="radio" aria-checked="'+(cfg.pol===k)+'" data-pol="'+k+'"><span class="ls-oi">'+TCN.icon(icon)+'</span><span class="grow"><span class="ls-ot">'+t+'</span><span class="ls-od">'+d+'</span></span><span class="radio'+(cfg.pol===k?' on':'')+'"></span></button>'}
+function swRow(k,icon,t,dOn,dOff){return '<div class="ls-row"><span class="lead">'+TCN.icon(icon)+'</span><div class="txt"><div class="t1">'+t+'</div><div class="t2" data-k2="'+k+'">'+(cfg[k]?dOn:dOff)+'</div></div><span class="switch-hit"><span class="switch'+(cfg[k]?' on':'')+'" data-k="'+k+'" role="switch" aria-checked="'+cfg[k]+'" tabindex="0" aria-label="'+esc(t)+'"></span></span></div>'}
+var SWT={
+ board:{icon:'palette',t:['Bảng vẽ','Drawing board','描画ボード'],on:['Một bảng chung cho cả phòng; mỗi mục chương trình một khung.','One shared board for the room; one frame per agenda item.','全員で使う共有ボード。アジェンダ項目ごとに1フレーム。'],off:['Không có bảng — mọi người chỉ dùng Biên bản.','No board — everyone uses the minutes only.','ボードなし。全員が議事録だけを使います。']},
+ clock:{icon:'clock',t:['Đồng hồ chương trình','Agenda timer','アジェンダタイマー'],on:['Đếm ngược từng mục, báo khi gần hết giờ.','Counts down each item and warns when time is almost up.','項目ごとにカウントダウンし、終了間際にお知らせします。'],off:['Không bấm giờ; chương trình chỉ để tham khảo.','No timing; the agenda is just a reference.','時間は計らず、アジェンダは参考表示のみです。']},
+ react:{icon:'sparkle',t:['Phản ứng của mọi người','Reactions from everyone','全員のリアクション'],on:['Cho phép thả 👍 🎉 và giơ tay; tắt được khi thuyết trình.','Allows 👍 🎉 and raised hands; can be muted while presenting.','👍🎉と挙手を許可。発表中はオフにできます。'],off:['Phản ứng đang tắt; chỉ điều phối thả được.','Reactions are off; only the host can react.','リアクションはオフ。ホストのみ使えます。']}
+};
+function sw(k){var o=SWT[k];return swRow(k,o.icon,T(o.t[0],o.t[1],o.t[2]),T(o.on[0],o.on[1],o.on[2]),T(o.off[0],o.off[1],o.off[2]))}
+
+/* ---------- xem trước: người được mời vào chế độ nào ---------- */
+function pair(dev,role){
+  var m=CT.predict(role,dev,{boardOff:!cfg.board,policy:cfg.pol==='editors'?'editors':'cohost'});
+  var key=role+dev,chg=prevPred[key]!==undefined&&prevPred[key]!==m;prevPred[key]=m;
+  return '<span class="ls-pair">'+TCN.icon(CT.DEV[dev].icon,'sm')+'<span class="'+(chg?'ct-pop':'')+'">'+CT.mchip(m)+'</span></span>';
+}
+function prevRow(uid,me,i){
+  var u=TCN.user(uid),role=me?P.role:u.role,wo=CT.RANK[role]<2;
+  var chips=wo?'<span class="ls-pair">'+TCN.icon('lock','sm')+CT.mchip('watch')+'</span><span class="ls-lockt">'+T('luôn Chỉ xem','always view only','常に閲覧のみ')+'</span>':pair('ipad',role)+pair('phone',role);
+  return '<div class="ls-pr ct-rise" style="--i:'+i+'">'+CT.av(uid,'')+'<div class="who"><div class="nm"><span>'+esc(u.name)+(me?' <span class="t-xs muted">('+T('Bạn · điều phối','You · host','あなた・ホスト')+')</span>':'')+'</span>'+CT.rbadge(role)+'</div></div><div class="ls-chips">'+chips+'</div></div>';
+}
+function renderPrev(){
+  var inv=CT.invited().filter(function(x){return x!==L.me}),h=prevRow(L.me,true,0);
+  inv.forEach(function(u,i){h+=prevRow(u,false,i+1)});
+  $('lsPrev').innerHTML=h;TCN.icons($('lsPrev'));
+  var n=inv.length+1;$('lsPrevN').textContent=T(n+' người',n+' people',n+'人');
+}
+
+/* ---------- chương trình ---------- */
+function agTitle(a){return TCN.t(a.t)}
+function renderAgenda(){
+  var total=ag.reduce(function(s,a){return s+a.min},0),span=Math.max(total,CAP);
+  var bar='';ag.forEach(function(a,i){bar+='<i style="flex-grow:'+a.min+';background:var(--c'+((i%8)+1)+')" title="'+esc(agTitle(a))+'"></i>'});
+  if(total<CAP)bar+='<i class="free" style="flex-grow:'+(CAP-total)+'"></i>';
+  bar+='<span class="cap" style="left:'+(CAP/span*100)+'%"></span>';
+  $('lsBar').innerHTML=bar;
+  var over=total-CAP;
+  $('lsBarT').innerHTML='<span>'+T('Tổng '+total+' phút','Total '+total+' min','合計'+total+'分')+'</span><span class="'+(over>0?'over':'')+'">'+(over>0?T('Vượt giờ sự kiện '+over+' phút','Over the event by '+over+' min','予定を'+over+'分超過'):T('Sự kiện dài '+CAP+' phút · còn '+(CAP-total),'Event is '+CAP+' min · '+(CAP-total)+' left','予定は'+CAP+'分・残り'+(CAP-total)+'分'))+'</span>';
+  var h='';
+  ag.forEach(function(a,i){
+    h+='<div class="ls-agi" data-i="'+i+'"><span class="ls-agn" style="background:var(--c'+((i%8)+1)+')">'+(i+1)+'</span><input class="input" value="'+esc(agTitle(a))+'" '+CT.al('Tên mục '+(i+1),'Item '+(i+1)+' title','項目'+(i+1)+'の名前')+' data-i="'+i+'"><span class="ls-step"><button data-step="-5" data-i="'+i+'" '+CT.al('Bớt 5 phút','5 minutes less','5分減らす')+'>−</button><b>'+T(a.min+' phút',a.min+' min',a.min+'分')+'</b><button data-step="5" data-i="'+i+'" '+CT.al('Thêm 5 phút','5 minutes more','5分増やす')+'>+</button></span><button class="icon-btn" data-del="'+i+'" '+CT.al('Xóa mục','Remove item','項目を削除')+'>'+TCN.icon('trash')+'</button></div>';
+  });
+  $('lsAgList').innerHTML=h;TCN.icons($('lsAgList'));
+  var fr='';if(cfg.board){ag.forEach(function(a,i){fr+='<span style="animation-delay:'+(i*40)+'ms"><b>'+(i+1)+'</b><em>'+esc(agTitle(a))+'</em></span>'})}
+  $('lsFrames').innerHTML=cfg.board?'<div class="t-xs muted mt4">'+T('Bảng sẽ có '+ag.length+' khung — mỗi mục một khung, điều phối chuyển khung thì mọi người tự theo.',ag.length+' board frames — one per item; when the host moves on, everyone follows.','ボードは'+ag.length+'フレーム。項目ごとに1つで、ホストが移ると全員が追従します。')+'</div><div class="ls-fr">'+fr+'</div>':'';
+}
+
+/* ---------- vẽ trang ---------- */
+function formHtml(){
+  var colA=evCard()+
+   '<h2 class="ct-sec ct-rise" style="--i:1">'+TCN.icon('edit','sm')+T('Ai được vẽ trên bảng?','Who can draw on the board?','ボードに描けるのは誰？')+'</h2>'+
+   '<div class="ls-opts ct-rise'+(cfg.board?'':' off')+'" id="lsOpts" role="radiogroup" style="--i:2" '+CT.al('Ai được vẽ','Who can draw','描ける人')+'>'+
+     opt('editors','users',T('Mọi Người chỉnh sửa','All Editors','編集者全員'),T('Người chỉnh sửa, Quản trị viên và Chủ sở hữu cùng vẽ.','Editors, Admins and the Owner all draw together.','編集者・管理者・オーナーが一緒に描けます。'))+
+     opt('cohost','user',T('Chỉ tôi và đồng điều phối','Only me and co-hosts','自分と共同ホストのみ'),T('Người khác gõ biên bản và xem bảng, không vẽ.','Everyone else types minutes and views the board.','ほかの人は議事録の入力とボードの閲覧のみです。'))+
+   '</div><div id="lsBoardOff" class="mt2"></div>'+
+   '<h2 class="ct-sec ct-rise" style="--i:3">'+TCN.icon('users','sm')+T('Người được mời sẽ vào chế độ nào','Which mode each invitee joins','招待された人が入るモード')+'<span class="n" id="lsPrevN"></span></h2>'+
+   '<div class="ct-card ls-prev ct-rise" id="lsPrev" style="--i:4"></div>'+
+   '<div class="ct-why info mt2 ct-rise" style="--i:5">'+CT.ic('lock')+'<div class="grow">'+T('Người xem và Người bình luận luôn vào Chỉ xem. Vai trò quyết định, chế độ chỉ giới hạn thêm.','Viewers and Commenters always join View only. The role decides; a mode only restricts further.','閲覧者とコメント可の人は常に閲覧のみで入ります。ロールが決め、モードはさらに制限するだけです。')+' <button class="lnk" data-go="SCR-LIVE-MODES">'+T('Vì sao?','Why?','なぜ？')+'</button></div></div>'+
+   '<button class="btn tonal block mt4 ct-rise" style="--i:6" data-open="sInv">'+CT.ic('user_plus')+'<span>'+T('Mời thêm người','Invite more people','さらに招待')+'</span></button>';
+  var colB=
+   '<h2 class="ct-sec ct-rise" style="--i:2">'+TCN.icon('settings','sm')+T('Phòng họp','Room setup','ルーム設定')+'</h2>'+
+   '<div class="ls-rows ct-rise" style="--i:3">'+sw('board')+sw('clock')+sw('react')+'</div>'+
+   '<div class="ct-card mt4 ct-rise" style="--i:4"><div class="row" style="gap:var(--s2)">'+CT.ic('clock')+'<b class="grow">'+T('Chương trình','Agenda','アジェンダ')+'</b></div>'+
+    '<div class="ls-ag-wrap'+(cfg.clock?'':' off')+'" id="lsAg"><div class="ls-bar" id="lsBar"></div><div class="ls-bart" id="lsBarT"></div><div id="lsAgList"></div>'+
+    '<button class="btn tonal block mt2" id="lsAdd">'+CT.ic('plus')+'<span>'+T('Thêm mục','Add item','項目を追加')+'</span></button><div id="lsFrames"></div></div>'+
+    '<p class="t-sm muted mt2" id="lsClockOff" style="'+(cfg.clock?'display:none':'')+'">'+T('Đồng hồ đang tắt. Bật để sửa mục và số phút.','The timer is off. Turn it on to edit items and minutes.','タイマーはオフです。オンにすると項目と時間を編集できます。')+'</p></div>';
+  return '<div class="ls-grid"><div class="ls-col">'+colA+'</div><div class="ls-col">'+colB+'</div></div>';
+}
+function nopermHtml(){
+  var who=D.users.filter(function(u){return CT.RANK[u.role]>=2});
+  return '<div class="empty ct-rise"><div class="ls-lock-art">'+TCN.icon('lock','lg')+'</div>'+
+   '<h3>'+T('Chỉ Người chỉnh sửa trở lên mới bắt đầu được họp trực tiếp','Only Editors and above can start a live meeting','ライブ会議を開始できるのは編集者以上です')+'</h3>'+
+   '<p>'+T('Cuộc họp có ghi biên bản và giao công việc nên cần quyền chỉnh sửa. Vai trò của bạn: ','A live meeting records minutes and assigns tasks, so it needs edit access. Your role: ','ライブ会議では議事録の記録とタスクの割り当てを行うため、編集権限が必要です。あなたのロール：')+CT.rbadge(P.role)+'</p>'+
+   '<p>'+T('Bạn vẫn vào xem, theo dõi và thả phản ứng được khi có người bắt đầu họp.','You can still watch, follow along and react once someone starts the meeting.','誰かが会議を開始すれば、閲覧・追従・リアクションはできます。')+'</p>'+
+   '<div class="ls-who2">'+who.map(function(u){return '<span class="row" style="gap:6px">'+TCN.avatar(u,'sm')+'<span class="t-sm">'+esc(u.name.split(' ')[0])+'</span>'+CT.rbadge(u.role)+'</span>'}).join('')+'</div>'+
+   '<div class="col mt4" style="width:100%;max-width:360px"><button class="btn tonal block" data-toast-vi="Đã nhờ Quân bắt đầu họp" data-toast-en="Asked Quân to start the meeting" data-toast-ja="Quânさんに会議の開始を依頼しました">'+CT.ic('bell')+'<span>'+T('Nhờ Quân bắt đầu họp','Ask Quân to start','Quânさんに開始を依頼')+'</span></button>'+
+   '<button class="btn text block" data-go="SCR-LIVE-MODES">'+T('Xem bảng vai trò × chế độ','See the role × mode table','ロール×モードの表を見る')+'</button></div></div>';
+}
+function liveHtml(){
+  var s=CT.sess();
+  return '<div class="ls-live ct-rise"><span class="ct-live-badge">'+T('Trực tiếp','Live','ライブ')+'</span><div class="t-title">'+esc(s.title||EV.title)+'</div>'+
+   '<p class="soft">'+T(CT.nm(s.host)+' đã bắt đầu lúc '+CT.hhmm(s.started)+'. Bạn có thể vào phòng ngay.',CT.nm(s.host)+' started at '+CT.hhmm(s.started)+'. You can join now.',CT.nm(s.host)+'が'+CT.hhmm(s.started)+'に開始しました。今すぐ参加できます。')+'</p></div>'+
+   '<div class="ct-why info mt4">'+CT.ic('info')+'<div class="grow">'+T('Cuộc họp của sự kiện này đang diễn ra nên không bắt đầu thêm một phòng nữa.','This event’s meeting is already running, so a second room can’t be started.','この予定の会議はすでに進行中のため、別のルームは開始できません。')+'</div></div>';
+}
+function footHtml(){
+  if(noperm())return '<div class="in"><button class="btn tonal" data-go="SCR-LIVE-JOIN">'+CT.ic('eye')+'<span>'+T('Vào xem khi họp bắt đầu','Watch once it starts','開始したら閲覧する')+'</span></button></div>';
+  if(live())return '<div class="in"><button class="btn primary ls-go" data-go="SCR-LIVE-JOIN">'+CT.ic('login')+'<span>'+T('Vào phòng','Join the room','ルームに入る')+'</span></button>'+(CT.isCo()?'<button class="btn tonal" data-go="SCR-LIVE-HOST">'+CT.ic('settings')+'<span>'+T('Mở điều khiển','Open controls','コントロールを開く')+'</span></button>':'')+'</div>';
+  var off=isOff();
+  return '<div class="in"><button class="btn primary ls-go" id="lsStart"'+(off?' aria-disabled="true" style="opacity:.5"':'')+'>'+CT.ic('play')+'<span>'+T('Bắt đầu họp','Start meeting','会議を開始')+'</span></button>'+
+   '<p class="note">'+(off?T('Cần có mạng để bắt đầu họp. Bạn vẫn chuẩn bị trước được.','You need a connection to start. You can still prepare.','開始にはネットワークが必要です。準備は先にできます。'):T('Người được mời nhận thông báo “Cuộc họp đang diễn ra”.','Invitees get a “Meeting in progress” notification.','招待された人に「会議が進行中」の通知が届きます。'))+'</p></div>';
+}
+function render(){
+  var h='';
+  if(isOff()&&!noperm())h+='<div class="ct-why warn mb4">'+CT.ic('cloud_off')+'<div class="grow">'+T('Bạn đang ngoại tuyến. Có thể chuẩn bị phòng họp, nhưng bắt đầu họp cần có mạng.','You’re offline. You can prepare the room, but starting needs a connection.','オフラインです。ルームの準備はできますが、開始にはネットワークが必要です。')+'</div></div>';
+  h+=noperm()?nopermHtml():live()?liveHtml():formHtml();
+  TCN.render('#lsRoot',h);
+  TCN.render('#lsFoot',footHtml());
+  if(!noperm()&&!live()){renderPrev();renderAgenda();sync()}
+  CT.fillInvite('#sInvBody',{mode:'prep'});
+  CT.tray('#lsTray',{seed:false});
+  $('lsInvTop').classList.toggle('hide',noperm());
+}
+function sync(){
+  var o=$('lsOpts');if(!o)return;
+  o.classList.toggle('off',!cfg.board);
+  $('lsBoardOff').innerHTML=cfg.board?'':CT.why('palette',T('Bảng đang tắt nên “Vẽ & ghi” không có trong cuộc họp này. Người dùng iPad sẽ vào Gõ nhanh.','The board is off, so “Draw & note” isn’t offered. iPad users will join with Quick type.','ボードがオフのため「描画とメモ」は使えません。iPadの人はクイック入力で入ります。'));
+  ['board','clock','react'].forEach(function(k){var e=document.querySelector('[data-k2="'+k+'"]');if(e){var x=SWT[k],a=cfg[k]?x.on:x.off;e.textContent=T(a[0],a[1],a[2])}});
+  $('lsAg').classList.toggle('off',!cfg.clock);$('lsClockOff').style.display=cfg.clock?'none':'';
+  renderPrev();renderAgenda();
+}
+
+/* ---------- tương tác ---------- */
+document.addEventListener('click',function(e){
+  var o=e.target.closest('[data-pol]');
+  if(o){cfg.pol=o.getAttribute('data-pol');$$a('.ls-opt').forEach(function(b){var on=b.getAttribute('data-pol')===cfg.pol;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);b.querySelector('.radio').classList.toggle('on',on)});renderPrev();return}
+  var st=e.target.closest('[data-step]');
+  if(st){var i=+st.getAttribute('data-i'),d=+st.getAttribute('data-step');ag[i].min=Math.max(5,Math.min(60,ag[i].min+d));renderAgenda();return}
+  var dl=e.target.closest('[data-del]');
+  if(dl){if(ag.length<=1){CT.toast('Cần ít nhất một mục chương trình.','Keep at least one agenda item.','アジェンダは最低1項目必要です。');return}var j=+dl.getAttribute('data-del'),rm=ag.splice(j,1)[0];renderAgenda();CT.toast('Đã xóa mục “'+agTitle(rm)+'”.','Removed “'+agTitle(rm)+'”.','「'+agTitle(rm)+'」を削除しました。',CT.UNDO,function(){ag.splice(j,0,rm);renderAgenda()});return}
+  if(e.target.closest('#lsAdd')){if(ag.length>=8){CT.toast('Tối đa 8 mục.','At most 8 items.','最大8項目です。');return}var n=ag.length+1;ag.push({id:'a'+Date.now(),t:{vi:'Mục '+n,en:'Item '+n,ja:'項目'+n},min:5});renderAgenda();var l=$('lsAgList').querySelector('.ls-agi:last-child .input');if(l)l.focus();return}
+  var s=e.target.closest('#lsStart');
+  if(s){start()}
+},false);
+function $$a(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+document.addEventListener('input',function(e){var t=e.target;if(t.matches&&t.matches('.ls-agi .input')){var i=+t.getAttribute('data-i');var v=t.value||'';ag[i].t={vi:v,en:v,ja:v};
+  var fr=$('lsFrames').querySelectorAll('em')[i];if(fr)fr.textContent=v}});
+document.addEventListener('tcn:change',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k)return;cfg[k]=e.target.classList.contains('on');e.target.setAttribute('aria-checked',cfg[k]);sync()});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('switch')){e.preventDefault();e.target.click()}});
+
+function start(){
+  if(isOff()){CT.toast('Cần có mạng để bắt đầu họp.','You need a connection to start the meeting.','会議の開始にはネットワークが必要です。');return}
+  if(cfg.starting)return;cfg.starting=true;$('lsOv').classList.add('show');
+  setTimeout(go,CT.motion()?1100:0);
+}
+function go(){
+  var wide=window.innerWidth>=600,mode=(wide&&cfg.board)?'draw':'type';
+  if(L.state().session.status==='ended')L.reset();
+  L.patchSession({status:'live',started:Date.now(),ended:null,host:L.me,title:EV.title,event:EV.id,drawPolicy:cfg.pol,boardEnabled:cfg.board,boardLocked:false,spotlight:null,reactionsOff:!cfg.react,clockOn:cfg.clock,agenda:ag.map(function(a){return {id:a.id,t:a.t,min:a.min}}),agendaIdx:0,agendaT:Date.now(),forcedWatch:{}});
+  L.join(mode);
+  TCN.goal('live-started');
+  TCN.go(CT.target(mode),'push');
+}
+CT.onParams(function(){render()});
+render();
+})();
+</script>
+</body>
+</html>

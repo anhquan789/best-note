@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Một ngày — ghi chú, sự kiện, việc đến hạn</title>
+<meta name="scr-id" content="SCR-DAY-CANVAS">
+<meta name="scr-title" content="Một ngày: ghi chú + sự kiện + việc đến hạn">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0810,US-0812,US-0813,US-0809,US-0801">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty,loading,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.cv-week{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px var(--s3) var(--s2);flex:none}
+.cv-week::-webkit-scrollbar{display:none}
+.cv-d{flex:1 0 48px;min-height:64px;border-radius:var(--r-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.cv-d .w{font-size:var(--t-xs);font-weight:700;color:var(--ink-3)}
+.cv-d .n{font-size:var(--t-h);font-weight:760;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cv-d .dots{display:flex;gap:3px;height:6px}.cv-d .dots i{width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
+.cv-d .dots i.e{background:var(--c1)}.cv-d .dots i.t{background:var(--accent)}
+.cv-d.today .n{background:var(--accent);color:#1B2024}
+.cv-d.sel{background:var(--primary-soft)}.cv-d.sel .w{color:var(--primary)}
+.cv-d.sel .n{background:var(--primary);color:var(--primary-ink);transform:scale(1.06)}
+.cv-sum{display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4) var(--s2);flex-wrap:wrap}
+.cv-sum .grow{font-size:var(--t-sm);color:var(--ink-2);font-weight:600}
+.cv-main{padding:0 var(--s4) calc(96px + var(--safe-bottom));max-width:820px;margin:0 auto;animation:cn-in var(--dur-3) var(--ease) both}
+.cv-main.sl{animation:cv-sl .34s var(--ease) both}.cv-main.sr{animation:cv-sr .34s var(--ease) both}
+@keyframes cv-sl{from{transform:translateX(44px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cv-sr{from{transform:translateX(-44px);opacity:0}to{transform:none;opacity:1}}
+.cv-daily{display:flex;gap:var(--s3);align-items:flex-start;width:100%;text-align:left;border-radius:var(--r-lg);padding:var(--s3) var(--s4);background:var(--surface);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line);min-height:64px;position:relative;overflow:hidden}
+.cv-daily::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
+.cv-daily .pv{color:var(--ink-2);font-size:var(--t-sm);white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;margin-top:2px}
+.cv-daily.none{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink-3);align-items:center}
+.cv-daily:active{background:var(--surface-2)}
+.cv-due{padding:var(--s2) var(--s4) var(--s3)}
+.cv-grp{font-size:var(--t-xs);font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin:var(--s2) 0 0}
+.cv-grp.over{color:var(--danger)}
+.cv-dt{position:relative;border-radius:var(--r-md);transition:background var(--dur-2)}
+.cv-dt .cn-tmain{padding-right:28px;touch-action:pan-y}
+.cv-dt.hold{background:var(--primary-soft);transform:scale(1.01)}
+.cv-grip{position:absolute;right:2px;top:12px;color:var(--ink-3);opacity:.6;pointer-events:none}
+.cv-tb{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;color:var(--primary);margin:-14px 0 -14px -4px}
+.cv-hint{display:flex;gap:8px;align-items:center;font-size:var(--t-xs);color:var(--ink-3);margin-top:var(--s2);padding:0 2px}
+.cv-rail{position:relative;margin-top:var(--s2)}
+.cv-rail::before{content:"";position:absolute;left:calc(var(--t-xs) * 3.6 + 12px);top:6px;bottom:6px;width:2px;background:var(--line);border-radius:1px}
+.cv-item{display:flex;gap:var(--s3);margin-bottom:var(--s2);position:relative}
+.cv-time{width:calc(var(--t-xs) * 3.6);flex:none;font-size:var(--t-xs);font-weight:700;color:var(--ink-3);padding-top:12px;text-align:right;font-variant-numeric:tabular-nums}
+.cv-body{flex:1;min-width:0;padding-left:var(--s2)}
+.cv-ev{cursor:pointer}
+.cv-ev .tt{font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.cv-ev .mt{font-size:var(--t-xs);color:var(--ink-2);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap}
+.cv-ev .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.cv-ev .chip{min-height:44px;background:color-mix(in srgb,var(--cx) 16%,var(--surface));font-size:var(--t-xs)}
+.cv-ev.past{opacity:.62}
+.cv-live{display:inline-flex;align-items:center;gap:5px;background:var(--danger);color:#fff;border-radius:var(--r-pill);padding:1px 8px;font-size:var(--t-xs);font-weight:750}
+.cv-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+.cv-chg{background:var(--accent-soft);color:var(--warn);border-radius:var(--r-pill);padding:1px 8px;font-weight:750}
+.cv-tk{border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);padding:0 var(--s3) 0 0;position:relative;overflow:hidden}
+.cv-tk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.cv-now{display:flex;align-items:center;gap:var(--s3);margin:2px 0 var(--s2)}
+.cv-now b{width:calc(var(--t-xs) * 3.6);text-align:right;font-size:var(--t-xs);color:var(--danger);font-variant-numeric:tabular-nums}
+.cv-now i{flex:1;height:2px;background:var(--danger);position:relative;margin-left:var(--s2)}.cv-now i::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--danger)}
+.cv-slot{height:0;overflow:hidden;opacity:0;margin:0;transition:height var(--dur-3) var(--ease),opacity var(--dur-2),margin var(--dur-3)}
+.cv-slot .cv-time{padding-top:10px}
+.cv-slot .tg{flex:1;margin-left:var(--s2);border:1.5px dashed var(--line);border-radius:var(--r-md);height:40px;display:flex;align-items:center;padding:0 var(--s3);font-size:var(--t-xs);font-weight:650;color:var(--ink-3);transition:all var(--dur-1)}
+body.cv-dragging .cv-slot{height:44px;opacity:1;margin-bottom:var(--s1)}
+.cv-slot.over .tg{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);border-style:solid}
+.cv-ghost{position:fixed;z-index:300;left:0;top:0;pointer-events:none;background:var(--primary);color:var(--primary-ink);padding:10px 14px;border-radius:14px;font-weight:700;font-size:var(--t-sm);box-shadow:var(--shadow-3);max-width:240px;display:flex;gap:8px;align-items:center;transform:translate(-9999px,-9999px)}
+.cv-ghost span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.cv-dragging .content{overflow:hidden}
+.cv-empty{text-align:center;padding:var(--s6) var(--s4);color:var(--ink-3);font-size:var(--t-sm)}
+.cv-tchip{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-md);background:var(--surface-2);font-weight:700;font-variant-numeric:tabular-nums}
+.cv-tchip.sel{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 2px var(--primary)}
+.cv-tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:var(--s2)}
+@media(min-width:840px){.cv-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 var(--s6);align-items:start}.cv-main>.cv-left{position:sticky;top:0}}
+</style>
+</head>
+<body data-shell="calendar">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <h1 class="title" id="ttl"></h1>
+    <button class="icon-btn" id="prev" data-al-vi="Ngày trước" data-al-en="Previous day" data-al-ja="前の日" aria-label="Ngày trước"><i data-icon="chevron_l"></i></button>
+    <button class="icon-btn" id="next" data-al-vi="Ngày sau" data-al-en="Next day" data-al-ja="次の日" aria-label="Ngày sau"><i data-icon="chevron_r"></i></button>
+    <button class="icon-btn" data-menu="mMore" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — hiện dữ liệu đã tải; thay đổi sẽ đồng bộ sau" data-en="Offline — showing downloaded data; changes sync later" data-ja="オフライン — ダウンロード済みのデータを表示。変更は後で同期されます">Ngoại tuyến — hiện dữ liệu đã tải; thay đổi sẽ đồng bộ sau</span><button class="act" data-go="SCR-SYNC-STATUS" data-vi="Chi tiết" data-en="Details" data-ja="詳細">Chi tiết</button></div>
+  <div class="cv-week" id="week"></div>
+  <div class="cv-sum"><span class="grow" id="sum"></span><button class="btn sm tonal hide" id="btnToday"><i data-icon="calendar_check" data-c="sm"></i><span data-vi="Hôm nay" data-en="Today" data-ja="今日">Hôm nay</span></button></div>
+
+  <div class="content" id="scroller">
+    <div class="cv-main" data-state-show="loading" style="animation:none">
+      <div class="skel" style="height:64px;border-radius:16px"></div>
+      <div class="skel" style="height:140px;margin-top:12px;border-radius:16px"></div>
+      <div class="skel" style="height:84px;margin-top:12px;border-radius:12px"></div><div class="skel" style="height:84px;margin-top:8px;border-radius:12px"></div>
+      <p class="tc t-xs muted mt4" data-vi="Đang hiện dữ liệu đã lưu trên máy…" data-en="Showing data saved on this device…" data-ja="端末に保存したデータを表示中…">Đang hiện dữ liệu đã lưu trên máy…</p>
+    </div>
+    <div data-state-show="error"><div class="empty"><div class="art" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="alert" data-c="lg"></i></div><h3 data-vi="Chưa tải được ngày này" data-en="Couldn’t load this day" data-ja="この日を読み込めません">Chưa tải được ngày này</h3><p data-vi="Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng." data-en="Saved data still works. Try again when online." data-ja="保存済みのデータは使えます。接続後に再試行してください。">Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.</p><button class="btn tonal" data-toast-vi="Đang thử lại…" data-toast-en="Retrying…" data-toast-ja="再試行中…"><i data-icon="refresh" data-c="sm"></i><span data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></button></div></div>
+    <div data-state-hide="loading error" id="mainWrap"><div class="cv-main" id="main"></div></div>
+  </div>
+  <button class="fab" id="fab" data-role-min="editor" data-menu="mAdd" data-al-vi="Thêm vào ngày này" data-al-en="Add to this day" data-al-ja="この日に追加" aria-label="Thêm vào ngày này"><i data-icon="plus"></i></button>
+</div></div>
+<div class="cv-ghost" id="ghost"><i data-icon="clock" data-c="sm"></i><span id="ghostTx"></span></div>
+
+<div class="menu" id="mAdd">
+  <button class="mi" data-go="SCR-CAL-QUICK" data-t="up"><i data-icon="calendar"></i><span data-vi="Sự kiện mới" data-en="New event" data-ja="新しい予定">Sự kiện mới</span></button>
+  <button class="mi" id="miDaily"><i data-icon="note"></i><span data-vi="Ghi chú hằng ngày" data-en="Daily note" data-ja="デイリーノート">Ghi chú hằng ngày</span></button>
+  <button class="mi" data-go="SCR-DAY-ASSIGN" data-t="up"><i data-icon="user_plus"></i><span data-vi="Giao việc có hạn" data-en="Assign a task" data-ja="期限付きタスクを割り当て">Giao việc có hạn</span></button>
+</div>
+<div class="menu" id="mMore">
+  <button class="mi" data-go="SCR-CAL-MONTH"><i data-icon="grid"></i><span data-vi="Xem theo tháng" data-en="Month view" data-ja="月表示">Xem theo tháng</span></button>
+  <button class="mi" data-go="SCR-DAY-DUE"><i data-icon="calendar_check"></i><span data-vi="Công việc có hạn" data-en="Tasks with due dates" data-ja="期限付きタスク">Công việc có hạn</span></button>
+  <button class="mi" data-go="SCR-CAL-AGENDA"><i data-icon="list"></i><span data-vi="Dạng danh sách" data-en="Agenda view" data-ja="アジェンダ表示">Dạng danh sách</span></button>
+</div>
+<div class="sheet" id="mTime">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Đặt giờ cho công việc" data-en="Set a time for the task" data-ja="タスクの時間を設定">Đặt giờ cho công việc</div>
+  <div class="sheet-body"><p class="t-sm muted" id="mTimeTask" style="margin-bottom:var(--s3)"></p><div class="cv-tgrid" id="tgrid"></div>
+    <button class="btn text mt4" id="tNone" data-vi="Bỏ giờ (chỉ giữ ngày hạn)" data-en="Remove the time (keep the due date)" data-ja="時間を外す（期限日は維持）">Bỏ giờ (chỉ giữ ngày hạn)</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var T=CN.T,esc=CN.esc,$=TCN.$,$$=TCN.$$;
+var off=parseInt(CN.q('day',CN.s().day||0),10)||0,dir='',timeFor=null,drag=null,justDragged=false;
+function mins(s){var a=s.split(':');return (+a[0])*60+(+a[1])}
+function pad2(n){return (n<10?'0':'')+n}
+function empty(){return TCN.params.state==='empty'}
+function dayData(o){
+  if(empty()&&o===0)return {ev:[],tasks:[],over:[],daily:null};
+  var all=CN.tasksOn(o);
+  return {ev:CN.events(o),tasks:all,over:o===0?CN.tasks().filter(function(t){return t.due!=null&&t.due<0&&!t.done}):[],daily:(empty()&&o===0)?null:CN.dailyText(o)};
+}
+function mondayOf(o){var w=CN.date(o).getDay();return o-((w+6)%7)}
+
+function rHeader(){
+  $('#ttl').textContent=CN.day(off)+(off===0?' · '+T('Hôm nay','Today','今日'):'');
+  var m=mondayOf(off),h='';
+  for(var i=0;i<7;i++){var o=m+i,d=dayData(o),ne=d.ev.length,nt=d.tasks.length,dots='';
+    for(var j=0;j<Math.min(ne,2);j++)dots+='<i class="e"></i>';for(var k=0;k<Math.min(nt,2);k++)dots+='<i class="t"></i>';
+    h+='<button class="cv-d'+(o===off?' sel':'')+(o===0?' today':'')+'" data-d="'+o+'" aria-label="'+esc(CN.day(o))+'"><span class="w">'+CN.wd(o,true)+'</span><span class="n">'+CN.date(o).getDate()+'</span><span class="dots">'+dots+'</span></button>'}
+  TCN.render('#week',h);
+  var sc=$('.cv-d.sel');if(sc&&sc.parentNode&&sc.scrollIntoView){try{sc.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+  $('#btnToday').classList.toggle('hide',off===0);
+}
+function rSum(d){
+  var open=d.tasks.filter(function(t){return !t.done}).length;
+  $('#sum').textContent=T(d.ev.length+' sự kiện · '+open+'/'+d.tasks.length+' việc còn lại'+(d.daily!=null?' · 1 ghi chú':''),d.ev.length+' events · '+open+'/'+d.tasks.length+' tasks left'+(d.daily!=null?' · 1 note':''),'予定'+d.ev.length+'件・タスク残り'+open+'/'+d.tasks.length+(d.daily!=null?'・ノート1件':''));
+}
+function taskBlock(t){
+  var btn='<button class="cv-tb" data-time="'+t.id+'" data-role-min="editor" data-role-mode="lock">'+TCN.icon('clock','sm')+(t.time?esc(t.time):T('Đặt giờ','Set time','時間を設定'))+'</button>';
+  return CN.taskLine(t,{cls:'cv-dt',hold:true,meta:btn,tail:'<span class="cv-grip" aria-hidden="true">'+TCN.icon('drag','sm')+'</span>'});
+}
+function rMain(){
+  var d=dayData(off),pending=d.tasks.filter(function(t){return !t.time}),timed=d.tasks.filter(function(t){return t.time});
+  rSum(d);
+  var left='',right='';
+  /* ghi chú hằng ngày */
+  var pv=d.daily!=null?esc(d.daily).slice(0,160):null;
+  left+='<div class="cn-sec" style="margin-top:var(--s2)"><h2>'+T('Ghi chú hằng ngày','Daily note','デイリーノート')+'</h2><span class="badge">'+TCN.icon('users','sm')+T('chung','shared','共有')+'</span></div>';
+  if(d.daily!=null)left+='<button class="cv-daily" data-go="SCR-DAY-DAILY" data-goal="open-daily">'+TCN.icon('note')+'<span class="grow"><span class="bold" style="display:block">'+T('Ghi chú ngày '+CN.dm(off),'Note for '+CN.dm(off),CN.dm(off)+'のノート')+'</span><span class="pv">'+pv+'</span></span>'+TCN.icon('chevron_r','sm')+'</button>';
+  else left+='<button class="cv-daily none" data-act="newdaily" data-role-min="editor" data-role-mode="lock">'+TCN.icon('plus')+'<span class="grow bold">'+T('Chưa có — chạm để viết ghi chú cho '+CN.dm(off),'None yet — tap to write the note for '+CN.dm(off),'まだありません — タップして'+CN.dm(off)+'のノートを書く')+'</span></button>';
+  /* việc đến hạn */
+  left+='<div class="cn-sec"><h2>'+T('Việc đến hạn','Tasks due','期限のタスク')+'</h2><span class="cn-count">'+(d.tasks.filter(function(t){return t.done}).length)+'/'+d.tasks.length+'</span></div><div class="cn-paper cv-due">';
+  if(d.over.length)left+='<div class="cv-grp over">'+T('Quá hạn','Overdue','期限切れ')+'</div>'+d.over.map(taskBlock).join('');
+  if(!d.tasks.length&&!d.over.length)left+='<div class="cv-empty">'+TCN.icon('check','lg')+'<div class="mt2">'+T('Không có công việc nào đến hạn ngày này.','No tasks are due this day.','この日に期限のタスクはありません。')+'</div></div>';
+  else{
+    if(d.over.length)left+='<div class="cv-grp">'+T('Hôm nay','Today','今日')+'</div>';
+    left+=pending.map(taskBlock).join('');
+    if(!pending.length&&timed.length)left+='<div class="cv-empty" style="padding:var(--s3)">'+T('Mọi việc đã có giờ — xem ở dòng thời gian.','Every task has a time — see the timeline.','すべてのタスクに時間があります — タイムラインを確認。')+'</div>';
+  }
+  left+='</div>';
+  if(TCN.can('editor')&&(pending.length||d.over.length))left+='<div class="cv-hint">'+TCN.icon('drag','sm')+'<span>'+T('Giữ một việc rồi kéo vào khung giờ để đặt giờ nhắc (hoặc chạm “Đặt giờ”).','Press and hold a task, then drag it to a time slot (or tap “Set time”).','タスクを長押ししてドラッグすると時間を設定できます（または「時間を設定」をタップ）。')+'</span></div>';
+  /* dòng thời gian */
+  var items=[];
+  d.ev.forEach(function(e){items.push({k:'ev',m:mins(e.start),e:e})});
+  timed.forEach(function(t){items.push({k:'tk',m:mins(t.time),t:t})});
+  if(off===0)items.push({k:'now',m:mins(CN.now)+.5});
+  for(var h=7;h<=19;h++)items.push({k:'slot',m:h*60-.5,h:h});
+  items.sort(function(a,b){return a.m-b.m});
+  right+='<div class="cn-sec" style="margin-top:var(--s2)"><h2>'+T('Dòng thời gian','Timeline','タイムライン')+'</h2><span class="cn-count">'+d.ev.length+'</span></div><div class="cv-rail">';
+  if(!d.ev.length&&!timed.length)right+='<div class="cv-empty">'+TCN.icon('calendar','lg')+'<div class="mt2">'+T('Không có sự kiện nào. Ghi chú hằng ngày vẫn mở được.','No events. The daily note is still open to you.','予定はありません。デイリーノートは開けます。')+'</div></div>';
+  items.forEach(function(it){
+    if(it.k==='slot'){right+='<div class="cv-item cv-slot" data-slot="'+pad2(it.h)+':00"><div class="cv-time">'+pad2(it.h)+':00</div><div class="tg">'+TCN.icon('clock','sm')+'&nbsp;'+T('Thả vào đây','Drop here','ここにドロップ')+'</div></div>';return}
+    if(it.k==='now'){right+='<div class="cv-now"><b>'+CN.now+'</b><i></i></div>';return}
+    if(it.k==='tk'){right+='<div class="cv-item"><div class="cv-time">'+esc(it.t.time)+'</div><div class="cv-body"><div class="cv-tk">'+CN.taskLine(it.t,{src:true})+'</div></div></div>';return}
+    var e=it.e,live=off===0&&e.id==='e1'&&!e.shifted&&mins(CN.now)>=mins(e.start)&&mins(CN.now)<mins(e.end),past=off<0||(off===0&&mins(e.end)<=mins(CN.now));
+    var chips='';
+    if(e.note)chips+='<button class="chip" data-go="SCR-EVN-NOTE" data-goal="open-event-note">'+TCN.icon('note','sm')+T('Ghi chú','Note','ノート')+'</button>';
+    else chips+='<button class="chip" data-act="mknote" data-role-min="editor" data-role-mode="lock">'+TCN.icon('plus','sm')+T('Tạo ghi chú','Create note','ノートを作成')+'</button>';
+    if(live)chips+='<button class="chip" data-go="SCR-EVN-MEETING" data-t="up" data-role-min="editor">'+TCN.icon('play','sm')+T('Chế độ họp','Meeting mode','会議モード')+'</button>';
+    var att=e.attendees.slice(0,4).map(function(id){return TCN.avatar(TCN.user(id),'xs')}).join('');
+    right+='<div class="cv-item"><div class="cv-time">'+esc(e.start)+'</div><div class="cv-body"><div class="cn-evc cv-ev'+(past?' past':'')+'" style="--cx:'+CN.evColor(e)+'" data-go="SCR-CAL-EVENT" role="button" tabindex="0"><div class="tt">'+esc(e.title)+(live?' <span class="cv-live">'+T('Đang họp','Live','進行中')+'</span>':'')+(e.shifted?' <span class="cv-chg">'+T('đã đổi giờ','time changed','時間変更')+'</span>':'')+'</div><div class="mt"><span>'+esc(e.start)+' – '+esc(e.end)+'</span>'+(e.loc?'<span>· '+esc(e.loc)+'</span>':'')+(e.series?'<span>'+TCN.icon('repeat','sm')+'</span>':'')+'</div><div class="chips"><span class="avatar-stack" style="margin-right:4px">'+att+'</span>'+chips+'</div></div></div></div>';
+  });
+  right+='</div>';
+  var m=$('#main');m.className='cv-main'+(dir?' '+dir:'');dir='';
+  TCN.render('#main','<div class="cv-left">'+left+'</div><div class="cv-right">'+right+'</div>');
+}
+function paint(){rHeader();rMain()}
+function go(n,d){off=n;dir=d||'';CN.s().day=off;CN.save();paint();var sc=$('#scroller');if(sc)sc.scrollTop=0;try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}}
+$('#prev').addEventListener('click',function(){go(off-1,'sr')});
+$('#next').addEventListener('click',function(){go(off+1,'sl')});
+$('#btnToday').addEventListener('click',function(){go(0,off<0?'sl':'sr')});
+$('#miDaily').addEventListener('click',function(){TCN.close();CN.goDay(off,'SCR-DAY-DAILY')});
+CN.onTick($('#main'),function(){paint()});
+
+document.addEventListener('click',function(e){
+  var d=e.target.closest('[data-d]');if(d){var n=parseInt(d.getAttribute('data-d'),10);go(n,n>off?'sl':'sr');return}
+  var a=e.target.closest('[data-act]');
+  if(a){var k=a.getAttribute('data-act');
+    if(k==='newdaily'){CN.goDay(off,'SCR-DAY-DAILY')}
+    if(k==='mknote'){TCN.go('SCR-EVN-NOTE','push',{state:'empty'})}
+  }
+  var tb=e.target.closest('[data-time]');
+  if(tb){timeFor=tb.getAttribute('data-time');var t=CN.task(timeFor);$('#mTimeTask').textContent=t.text;
+    var hs='';for(var h=8;h<=18;h++){var v=pad2(h)+':00';hs+='<button class="cv-tchip'+(t.time===v?' sel':'')+'" data-tv="'+v+'">'+v+'</button>'}
+    $('#tgrid').innerHTML=hs;TCN.open('mTime');return}
+  var hm=e.target.closest('.cv-dt .cn-tmain');
+  if(hm&&!e.target.closest('.cv-tb')&&!justDragged){var tk=CN.task(hm.getAttribute('data-hold'));if(tk){TCN.go(CN.noteGo(tk.note),'push');return}}
+  var tv=e.target.closest('[data-tv]');
+  if(tv){setTime(timeFor,tv.getAttribute('data-tv'));TCN.close()}
+});
+$('#tNone').addEventListener('click',function(){setTime(timeFor,null);TCN.close()});
+function setTime(id,v){
+  var prev=CN.task(id).time||null;CN.patch(id,{time:v});CN.bumpPending(1);paint();
+  TCN.toast(v?{vi:'Đã đặt '+v+' cho công việc',en:'Set '+v+' for the task',ja:'タスクを'+v+'に設定しました'}:{vi:'Đã bỏ giờ',en:'Time removed',ja:'時間を外しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){CN.patch(id,{time:prev});paint()},ms:3800});
+  if(v)TCN.goal('task-time');
+}
+
+/* giữ rồi kéo một việc vào khung giờ */
+(function(){
+  var timer=null,sx=0,sy=0,pid=null,ghost=$('#ghost'),over=null;
+  document.addEventListener('pointerdown',function(e){
+    var h=e.target.closest('[data-hold]');if(!h||e.target.closest('.cn-chk,.cv-tb'))return;
+    if(!TCN.can('editor'))return;
+    sx=e.clientX;sy=e.clientY;pid=h.getAttribute('data-hold');var row=h.closest('.cv-dt');
+    clearTimeout(timer);timer=setTimeout(function(){
+      var t=CN.task(pid);if(!t)return;drag={id:pid,row:row};
+      if(row)row.classList.add('hold');document.body.classList.add('cv-dragging');
+      $('#ghostTx').textContent=t.text;place(sx,sy);
+      try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+    },380);
+  });
+  function place(x,y){ghost.style.transform='translate('+Math.round(x-60)+'px,'+Math.round(y-58)+'px)'}
+  document.addEventListener('pointermove',function(e){
+    if(!drag){if(timer&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){clearTimeout(timer);timer=null}return}
+    place(e.clientX,e.clientY);
+    var el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest('.cv-slot');
+    if(over&&over!==sl)over.classList.remove('over');if(sl)sl.classList.add('over');over=sl;
+    var sc=$('#scroller'),r=sc.getBoundingClientRect();
+    if(e.clientY<r.top+56)sc.scrollTop-=14;else if(e.clientY>r.bottom-56)sc.scrollTop+=14;
+  });
+  document.addEventListener('touchmove',function(e){if(drag)e.preventDefault()},{passive:false});
+  function end(cancel){
+    clearTimeout(timer);timer=null;if(!drag)return;
+    var d=drag,slot=over&&over.getAttribute('data-slot');drag=null;over=null;justDragged=true;setTimeout(function(){justDragged=false},350);
+    document.body.classList.remove('cv-dragging');ghost.style.transform='translate(-9999px,-9999px)';
+    if(d.row)d.row.classList.remove('hold');
+    if(slot&&!cancel)setTime(d.id,slot);else if(!cancel)TCN.toast({vi:'Thả vào một khung giờ để đặt giờ',en:'Drop on a time slot to set the time',ja:'時間枠にドロップして時間を設定'});
+    $$('.cv-slot.over').forEach(function(s){s.classList.remove('over')});
+  }
+  document.addEventListener('pointerup',function(){end(false)});
+  document.addEventListener('pointercancel',function(){end(true)});
+})();
+
+/* vuốt ngang đổi ngày (không khi đang kéo) */
+(function(){
+  var x0=0,y0=0,on=false,box=$('#scroller');
+  box.addEventListener('pointerdown',function(e){if(drag||e.target.closest('.cn-chk,button,.chip,[data-hold]'))return;on=true;x0=e.clientX;y0=e.clientY});
+  box.addEventListener('pointerup',function(e){
+    if(!on)return;on=false;var dx=e.clientX-x0,dy=e.clientY-y0;
+    if(Math.abs(dx)>70&&Math.abs(dy)<45&&Math.abs(dx)>Math.abs(dy)*2){go(off+(dx<0?1:-1),dx<0?'sl':'sr')}
+  });
+  box.addEventListener('pointercancel',function(){on=false});
+})();
+
+window.addEventListener('tcn:params',paint);
+window.addEventListener('cn:change',paint);
+paint();
+})();
+</script>
+</body>
+</html>

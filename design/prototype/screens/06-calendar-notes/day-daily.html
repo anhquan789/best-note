@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghi chú hằng ngày</title>
+<meta name="scr-id" content="SCR-DAY-DAILY">
+<meta name="scr-title" content="Ghi chú hằng ngày (dùng chung)">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0809,US-0810">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty,loading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.dd-bar{display:flex;align-items:center;gap:var(--s1);padding:0 var(--s2) var(--s2);flex:none}
+.dd-bar .mid{flex:1;min-width:0;text-align:center}
+.dd-bar .dt{font-weight:760;font-size:var(--t-h);line-height:1.2;overflow-wrap:anywhere}
+.dd-bar .sub{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:2px}
+.dd-share{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--accent-soft);color:var(--warn);font-size:var(--t-sm)}
+.dd-share .s{color:var(--ink-2);margin-top:2px}
+.dd-share .badge{margin-top:6px}
+.dd-paper{min-height:240px;padding:var(--s4) var(--s5);margin-top:var(--s3);animation:cn-in var(--dur-3) var(--ease) both}
+.dd-paper.sl{animation:dd-sl .34s var(--ease) both}.dd-paper.sr{animation:dd-sr .34s var(--ease) both}
+@keyframes dd-sl{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes dd-sr{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+.dd-ed{outline:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;min-height:200px;font-size:var(--t-body)}
+.dd-ed:empty::before{content:attr(data-ph);color:var(--ink-3)}
+.dd-tools{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.dd-status{display:flex;align-items:center;gap:8px;font-size:var(--t-xs);color:var(--ink-3);font-weight:650;margin-top:var(--s2);min-height:24px}
+.dd-ghost{border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s6) var(--s4);text-align:center;margin-top:var(--s3);background:var(--surface)}
+.dd-ghost .art{width:72px;height:72px;border-radius:22px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto var(--s3)}
+.dd-pres{display:inline-flex;align-items:center;gap:6px}
+.dd-hint{display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--t-xs);color:var(--ink-3);margin-top:var(--s2)}
+.dd-hint svg{animation:dd-nudge 2s ease-in-out infinite}
+@keyframes dd-nudge{50%{transform:translateX(5px)}}
+.dd-cur{display:inline}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-DAY-CANVAS" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Ghi chú hằng ngày" data-en="Daily note" data-ja="デイリーノート">Ghi chú hằng ngày</h1>
+    <span class="avatar-stack" id="pres"></span>
+    <button class="icon-btn" data-menu="mMore" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="dd-bar">
+    <button class="icon-btn" id="prev" data-al-vi="Ngày trước" data-al-en="Previous day" data-al-ja="前の日" aria-label="Ngày trước"><i data-icon="chevron_l"></i></button>
+    <div class="mid"><div class="dt" id="dt"></div><div class="sub" id="sub"></div></div>
+    <button class="icon-btn" id="next" data-al-vi="Ngày sau" data-al-en="Next day" data-al-ja="次の日" aria-label="Ngày sau"><i data-icon="chevron_r"></i></button>
+  </div>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — bạn vẫn viết được, sẽ đồng bộ sau" data-en="Offline — you can still write; it syncs later" data-ja="オフライン — 書き込みは可能で、後で同期されます">Ngoại tuyến — bạn vẫn viết được, sẽ đồng bộ sau</span></div>
+
+  <div class="content" id="scroller">
+    <div class="cn-wrap" data-state-show="loading">
+      <div class="skel" style="height:64px;border-radius:16px"></div><div class="skel" style="height:260px;margin-top:12px;border-radius:16px"></div>
+    </div>
+    <div class="cn-wrap" data-state-hide="loading" id="main" style="touch-action:pan-y">
+      <div class="dd-share">
+        <i data-icon="users"></i>
+        <div><div class="bold" data-vi="Một ghi chú chung cho cả không gian" data-en="One shared note for the whole workspace" data-ja="ワークスペース全体で共有する1つのノート">Một ghi chú chung cho cả không gian</div>
+        <div class="s" data-vi="Mỗi ngày chỉ có một ghi chú; ai trong Studio Hoa Mai mở cũng vào cùng bản này." data-en="There is one note per day; anyone in Studio Hoa Mai opens the same one." data-ja="1日につきノートは1つ。Studio Hoa Maiの誰が開いても同じノートです。">Mỗi ngày chỉ có một ghi chú; ai trong Studio Hoa Mai mở cũng vào cùng bản này.</div>
+        <span class="badge warn"><i data-icon="flag" data-c="sm"></i><span data-vi="Đề xuất — chờ xác nhận ở G1" data-en="Proposal — to be confirmed at G1" data-ja="提案 — G1で確認">Đề xuất — chờ xác nhận ở G1</span></span></div>
+      </div>
+
+      <div id="body"></div>
+      <div class="dd-hint" id="swHint"><i data-icon="arrow_r" data-c="sm"></i><span data-vi="Vuốt ngang để đổi ngày" data-en="Swipe sideways to change day" data-ja="横にスワイプで日付を変更">Vuốt ngang để đổi ngày</span></div>
+
+      <div class="cn-sec"><h2 data-vi="Việc từ ghi chú này" data-en="Tasks from this note" data-ja="このノートのタスク">Việc từ ghi chú này</h2><button class="btn sm text" data-role-min="editor" data-go="SCR-DAY-ASSIGN" data-t="up"><i data-icon="plus" data-c="sm"></i><span data-vi="Giao việc" data-en="Assign" data-ja="タスクを割り当て">Giao việc</span></button></div>
+      <div class="cn-paper" id="tasks" style="padding-top:var(--s2);padding-bottom:var(--s2)"></div>
+      <div class="row mt4" style="justify-content:center"><button class="btn tonal" id="toCanvas"><i data-icon="calendar" data-c="sm"></i><span data-vi="Xem cả ngày trên lịch" data-en="See the whole day on the calendar" data-ja="カレンダーで1日を見る">Xem cả ngày trên lịch</span></button></div>
+
+      <div class="cn-sim online-only">
+        <div class="cn-simtag"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Phòng thử" data-en="Test lab" data-ja="テスト用">Phòng thử</span></div>
+        <button class="btn sm block" id="btnHa"><i data-icon="users" data-c="sm"></i><span data-vi="Hà ghi thêm một dòng ở máy khác" data-en="Hà adds a line on another device" data-ja="Hàが別の端末で一行追加">Hà ghi thêm một dòng ở máy khác</span></button>
+        <p class="hint mt2" data-vi="Thấy ghi chú chung được cùng viết: dòng của Hà hiện ra với con trỏ màu." data-en="See the shared note being written together: Hà’s line appears with a colored cursor." data-ja="共有ノートを一緒に書く様子: Hàの行が色付きカーソルで表示されます。">Thấy ghi chú chung được cùng viết: dòng của Hà hiện ra với con trỏ màu.</p>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="menu" id="mMore">
+  <button class="mi" id="miCanvas"><i data-icon="calendar"></i><span data-vi="Mở ngày trên lịch" data-en="Open the day on the calendar" data-ja="カレンダーで開く">Mở ngày trên lịch</span></button>
+  <button class="mi" data-go="SCR-VER-LIST"><i data-icon="history"></i><span data-vi="Lịch sử phiên bản" data-en="Version history" data-ja="バージョン履歴">Lịch sử phiên bản</span></button>
+  <button class="mi" data-go="SCR-SHARE-NOTE"><i data-icon="share"></i><span data-vi="Chia sẻ ghi chú" data-en="Share note" data-ja="ノートを共有">Chia sẻ ghi chú</span></button>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var T=CN.T,esc=CN.esc,$=TCN.$;
+var off=parseInt(CN.q('day',CN.s().day||0),10)||0,dir='';
+function key(){return String(off)}
+function text(){return CN.dailyText(off)}
+function created(){return text()!=null&&!(TCN.params.state==='empty'&&off===0&&CN.s().daily[key()]==null)}
+function save(v){CN.s().daily[key()]=v;CN.bumpPending(1);CN.save()}
+function rBar(){
+  $('#dt').textContent=CN.dayLong(off);
+  TCN.render('#sub',(off===0?'<span class="badge warn">'+T('Hôm nay','Today','今日')+'</span>':'')+'<span class="badge">'+TCN.icon('users','sm')+T('Chung cả không gian','Shared with workspace','ワークスペース共有')+'</span>');
+  TCN.render('#pres','<span class="avatar sm live" style="background:'+TCN.user('u6').color+'">H</span><span class="avatar sm" style="background:'+TCN.user('u2').color+'">L</span>');
+}
+function rBody(){
+  var ed=TCN.can('editor'),t=created()?text():null,h='';
+  if(t==null){
+    h='<div class="dd-ghost"><div class="art">'+TCN.icon('calendar_check','lg')+'</div><div class="bold t-h">'+T('Chưa có ghi chú cho '+CN.dm(off),'No note for '+CN.dm(off)+' yet','まだ'+CN.dm(off)+'のノートはありません')+'</div>'+
+     (ed?'<p class="t-sm muted mt2">'+T('Bắt đầu gõ hoặc chạm bên dưới để tạo. Cả team sẽ thấy cùng một ghi chú.','Start typing or tap below to create it. The whole team sees the same note.','入力を始めるか下をタップして作成。チーム全員が同じノートを見ます。')+'</p><div class="dd-tools" style="justify-content:center"><button class="btn primary" data-act="start" data-goal="daily-create">'+TCN.icon('edit','sm')+'<span>'+T('Tạo ghi chú ngày này','Create this day’s note','この日のノートを作成')+'</span></button><button class="btn tonal" data-act="tpl">'+TCN.icon('template','sm')+'<span>'+T('Dùng mẫu tự điền ngày','Use the date template','日付入りテンプレート')+'</span></button></div>'
+       :'<p class="t-sm muted mt2">'+T('Bạn chỉ có quyền xem nên không tạo được ghi chú mới.','You have view-only access, so you can’t create a new note.','閲覧のみの権限のため、新しいノートは作成できません。')+'</p>')+'</div>';
+  }else{
+    h='<div class="cn-paper dd-paper'+(dir?' '+dir:'')+'"><div class="dd-ed" id="ed" contenteditable="'+ed+'" spellcheck="false" data-ph="'+esc(T('Bắt đầu gõ…','Start typing…','入力を始める…'))+'"></div></div>'+
+     '<div class="dd-status"><span id="saveSt"></span></div>'+
+     (ed?'<div class="dd-tools"><button class="btn sm tonal" data-act="tpl">'+TCN.icon('template','sm')+'<span>'+T('Chèn mẫu theo ngày','Insert date template','日付テンプレートを挿入')+'</span></button></div>':'');
+  }
+  $('#body').innerHTML=h;TCN.icons($('#body'));
+  var e=$('#ed');if(e){e.textContent=t;e.addEventListener('input',function(){save(e.innerText.replace(/\n$/,''));status(true)});status(false)}
+  dir='';
+}
+function status(editing){
+  var s=$('#saveSt');if(!s)return;var o=CN.offline();
+  s.innerHTML=o?'<i class="cn-pd"></i>'+T('Đã lưu trên máy · chưa đồng bộ','Saved on device · not synced','端末に保存済み · 未同期'):TCN.icon('cloud','sm')+T('Đã lưu · cả team thấy ngay','Saved · the team sees it instantly','保存済み · チームにすぐ反映');
+}
+function rTasks(){
+  var ts=CN.tasks().filter(function(t){return t.note==='daily'&&t.due===off});
+  TCN.render('#tasks',ts.length?ts.map(function(t){return CN.taskLine(t)}).join(''):'<p class="muted t-sm" style="padding:12px 4px">'+T('Ngày này chưa có công việc nào gắn với ghi chú hằng ngày.','No tasks tied to this day’s note yet.','この日のデイリーノートに紐づくタスクはまだありません。')+'</p>');
+}
+function paint(){rBar();rBody();rTasks()}
+function go(n,d){off=n;dir=d||'';CN.s().day=off;CN.save();paint();var sc=$('#scroller');if(sc)sc.scrollTop=0}
+$('#prev').addEventListener('click',function(){go(off-1,'sr')});
+$('#next').addEventListener('click',function(){go(off+1,'sl')});
+function toCanvas(){CN.goDay(off)}
+$('#toCanvas').addEventListener('click',toCanvas);$('#miCanvas').addEventListener('click',function(){TCN.close();toCanvas()});
+CN.onTick($('#tasks'),function(){rTasks()});
+
+/* mẫu tự điền ngày: gõ từng ký tự */
+function template(){
+  var d=CN.dayLong(off);
+  return d+'\n\n'+T('Mục tiêu hôm nay','Goals for today','今日の目標')+'\n- \n\n'+T('Đã làm','Done','やったこと')+'\n- \n\n'+T('Vướng mắc','Blockers','課題')+'\n- \n\n'+T('Việc ngày mai','For tomorrow','明日やること')+'\n- ';
+}
+function startNote(withTpl){
+  var s=CN.s();s.daily[key()]=withTpl?'':'';CN.save();paint();var e=$('#ed');if(!e)return;e.focus();
+  if(withTpl){var tx=template(),i=0;(function step(){if(i<=tx.length){e.textContent=tx.slice(0,i);i+=3;setTimeout(step,16)}else{e.textContent=tx;save(tx);status(true);TCN.toast({vi:'Đã điền ngày '+CN.dm(off)+' vào mẫu',en:'Template filled with '+CN.dm(off),ja:'テンプレートに'+CN.dm(off)+'を入力しました'})}})()}
+  else TCN.toast({vi:'Đã tạo ghi chú cho '+CN.dm(off),en:'Created the note for '+CN.dm(off),ja:CN.dm(off)+'のノートを作成しました'});
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-act]');if(!a)return;var k=a.getAttribute('data-act');
+  if(k==='start')startNote(false);
+  if(k==='tpl'){
+    var e2=$('#ed');
+    if(!e2||!(created()&&(text()||'').trim())){startNote(true)}
+    else{var t0=template();e2.textContent=t0+'\n\n'+e2.textContent;save(e2.innerText);status(true);TCN.toast({vi:'Đã chèn mẫu của ngày '+CN.dm(off),en:'Inserted the template for '+CN.dm(off),ja:CN.dm(off)+'のテンプレートを挿入しました'})}
+  }
+});
+
+/* vuốt ngang đổi ngày */
+(function(){
+  var area=$('#main'),x0=0,y0=0,on=false,t0=0;
+  area.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.target.closest('.dd-ed'))return;on=true;x0=e.clientX;y0=e.clientY;t0=Date.now()});
+  area.addEventListener('pointerup',function(e){
+    if(!on)return;on=false;var dx=e.clientX-x0,dy=e.clientY-y0;
+    if(Math.abs(dx)>70&&Math.abs(dy)<45&&Math.abs(dx)>Math.abs(dy)*2){if(dx<0)go(off+1,'sl');else go(off-1,'sr');var h=$('#swHint');if(h)h.style.display='none'}
+  });
+  area.addEventListener('pointercancel',function(){on=false});
+})();
+
+/* Hà ghi thêm một dòng: con trỏ màu, gõ từng chữ */
+$('#btnHa').addEventListener('click',function(){
+  var e=$('#ed');
+  if(!e){TCN.toast({vi:'Hãy tạo ghi chú của ngày này trước',en:'Create this day’s note first',ja:'先にこの日のノートを作成してください'});return}
+  var line='\nHà: đã chốt xong số khách tiệc — 26 người.',cur=document.createElement('span');
+  cur.className='cursor-flag';cur.style.setProperty('--cur',TCN.user('u6').color);cur.innerHTML='<b>Hà</b>';
+  e.appendChild(cur);e.scrollIntoView({block:'center',behavior:'smooth'});
+  var i=0,tn=document.createTextNode('');e.insertBefore(tn,cur);
+  (function step(){if(i<line.length){tn.nodeValue+=line.charAt(i++);setTimeout(step,45)}else{setTimeout(function(){cur.remove();save(e.innerText);status(true)},700)}})();
+});
+window.addEventListener('tcn:params',paint);
+window.addEventListener('cn:change',paint);
+paint();
+})();
+</script>
+</body>
+</html>

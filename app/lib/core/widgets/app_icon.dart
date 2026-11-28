@@ -1,0 +1,52 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+/// Icon nét 24×24 lấy nguyên path từ design/prototype/assets/js/icons.js
+/// (stroke 1.9, bo tròn đầu/góc — giống `svg.ic` trong base.css).
+class AppIcon extends StatelessWidget {
+  const AppIcon(this.name, {super.key, this.size = 24, this.color});
+
+  /// size 18 = `data-c="sm"`, 24 = mặc định, 32 = `lg`.
+  const AppIcon.sm(this.name, {super.key, this.color}) : size = 18;
+
+  final String name;
+  final double size;
+  final Color? color;
+
+  static const _paths = <String, String>{
+    'search': '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+    'bell': '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
+    'more_v': '<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',
+    'chevron_d': '<path d="M5 9l7 7 7-7"/>',
+    'pin': '<path d="M9 3h6l-1 6 3 3v1.5H7V12l3-3z"/><path d="M12 13.5V21"/>',
+    'folder': '<path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V18a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+    'list': '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    'grid':
+        '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    'plus': '<path d="M12 5v14M5 12h14"/>',
+    'notes': '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    'calendar': '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    'settings':
+        '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+    'globe': '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.3 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.3-3.5-8.5s1-6 3.5-8.5z"/>',
+    'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    'chevron_r': '<path d="M9 5l7 7-7 7"/>',
+    'link': '<path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/>',
+    'copy': '<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 00-2.5-2.5H6A2.5 2.5 0 003.5 6v7A2.5 2.5 0 006 15.5h2.5"/>',
+    'lock': '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>',
+    'mail': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5L12 13l8.5-5.5"/>',
+    'camera': '<path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/>',
+    'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    'arrow_right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'arrow_left': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final c = color ?? DefaultTextStyle.of(context).style.color ?? const Color(0xFF000000);
+    final hex = '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+    final svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="$hex" '
+        'stroke-opacity="${c.a}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${_paths[name]!}</svg>';
+    return SvgPicture.string(svg, width: size, height: size);
+  }
+}

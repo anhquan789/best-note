@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cài đặt</title>
+<meta name="scr-id" content="SCR-SET-HOME">
+<meta name="scr-title" content="Cài đặt">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1207,US-1202,US-1205,US-1206,US-1203,CS-01,CS-13,CS-14,CS-15">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,loading,signedout">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../12-settings-more/_mt.css">
+<style>
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-search{padding:var(--s1) var(--s4) var(--s2)}
+.sx-chips{padding:var(--s1) var(--s4) var(--s2);display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none}
+.sx-chips::-webkit-scrollbar{display:none}
+.sx-count{padding:0 var(--s5) var(--s1);font-size:var(--t-xs);color:var(--ink-3);min-height:18px}
+.banner .act{min-width:48px;justify-content:center}
+.sx-nores{display:none}
+.sx-nores.show{display:flex}
+.sx-h{padding:var(--s5) var(--s4) var(--s2)}
+
+/* ---- thẻ hồ sơ + không gian ---- */
+.hm-hero{position:relative;overflow:hidden;border-radius:var(--r-xl);background:linear-gradient(140deg,color-mix(in srgb,var(--primary) 20%,var(--surface)),var(--surface) 62%);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s2)}
+.hm-blob{position:absolute;border-radius:50%;filter:blur(26px);opacity:.5;pointer-events:none;animation:hmdrift 14s ease-in-out infinite alternate}
+.hm-blob.a{width:150px;height:150px;right:-40px;top:-50px;background:var(--c2)}
+.hm-blob.b{width:120px;height:120px;left:30%;bottom:-70px;background:var(--c4);animation-delay:-6s;opacity:.32}
+@keyframes hmdrift{to{transform:translate(-26px,20px) scale(1.15)}}
+:root[data-motion="reduce"] .hm-blob{animation:none}
+.hm-prof{position:relative;display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;min-height:84px;padding:var(--s3) var(--s3);border-radius:var(--r-lg)}
+.hm-prof:active{background:color-mix(in srgb,var(--surface) 50%,transparent)}
+.hm-av{position:relative;width:64px;height:64px;flex:none}
+.hm-av::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--primary),var(--c2),var(--c4),var(--accent),var(--primary));animation:sxspin 9s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
+:root[data-motion="reduce"] .hm-av::before{animation:none}
+.hm-prof .nm{display:block;font-size:var(--t-h);font-weight:750;overflow-wrap:anywhere}
+.hm-prof .em{display:block;font-size:var(--t-sm);color:var(--ink-2);overflow-wrap:anywhere}
+.hm-wsrow{position:relative;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s2) var(--s2)}
+.hm-ws{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);min-height:56px;border-radius:var(--r-lg);background:color-mix(in srgb,var(--surface) 78%,transparent);text-align:left;box-shadow:inset 0 0 0 1px var(--line)}
+.hm-ws:active{background:var(--surface-2)}
+.hm-ws .s{display:block;font-size:var(--t-xs);color:var(--ink-3)}
+.hm-ws b{display:block;overflow-wrap:anywhere}
+.hm-mini{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:var(--s2);padding:0 var(--s2) var(--s2)}
+.hm-mt{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);min-height:56px;border-radius:var(--r-lg);background:color-mix(in srgb,var(--surface) 78%,transparent);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.hm-mt:active{background:var(--surface-2)}
+.hm-mt .mi{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.hm-mt.sy .mi{background:var(--info-soft);color:var(--info)}
+.hm-mt .s{display:block;font-size:var(--t-xs);color:var(--ink-3)}
+.hm-mt b{display:block;font-size:var(--t-sm);line-height:1.25;overflow-wrap:break-word}
+.hm-mt .badge{white-space:nowrap}
+
+/* ---- Sức khỏe cài đặt ---- */
+.hm-health{padding:var(--s4);margin-top:var(--s3)}
+.hm-hh{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.hm-ring{width:96px;height:96px;flex:none;position:relative}
+.hm-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hm-ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.hm-ring .trk{stroke:var(--surface-3)}
+.hm-ring .seg{transition:stroke-dashoffset .7s var(--ease)}
+.hm-ring .seg.done{stroke:var(--primary)}
+.hm-ring .seg.skip{stroke:var(--ink-3);opacity:.55}
+.hm-ring .seg.blocked{stroke:var(--warn)}
+.hm-ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.hm-ring .mid b{font-size:var(--t-title);font-weight:800;font-variant-numeric:tabular-nums}
+.hm-ring .mid span{font-size:var(--t-xs);color:var(--ink-3)}
+.hm-ring.full{animation:sxpop var(--dur-3) var(--ease-spring)}
+.hm-htx{flex:1 1 160px;min-width:0}
+.hm-htx .ti{font-weight:750;font-size:var(--t-h)}
+.hm-tasks{margin-top:var(--s3);display:flex;flex-direction:column}
+.hm-task{display:flex;align-items:center;min-height:52px;border-radius:var(--r-md);position:relative}
+.hm-task+.hm-task{box-shadow:inset 0 1px 0 var(--line)}
+.hm-task .mn{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s3);min-height:52px;padding:var(--s2) var(--s1);text-align:left}
+.hm-task .mn:active{background:var(--surface-2)}
+.hm-task .ck{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink-3);color:transparent;transition:all var(--dur-2) var(--ease-spring)}
+.hm-task.done .ck{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.hm-task.skip .ck{border-style:dashed;color:var(--ink-3)}
+.hm-task.blocked .ck{border-color:var(--warn);color:var(--warn)}
+.hm-task .tt{font-weight:620;overflow-wrap:anywhere}
+.hm-task .ss{font-size:var(--t-xs);color:var(--ink-3);overflow-wrap:anywhere}
+.hm-task.done .tt{color:var(--ink-2)}
+.hm-task .later{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-3);flex:none}
+.hm-task .later:active{background:var(--surface-2)}
+
+/* ---- ô cài đặt nhanh ---- */
+.hm-qh{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s5) var(--s4) var(--s1)}
+.hm-qh .l{font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.hm-qh .btn{min-height:44px;padding:0 var(--s2);font-size:var(--t-sm)}
+.hm-qs{display:flex;gap:var(--s2);overflow-x:auto;padding:var(--s1) var(--s4) var(--s2);scrollbar-width:none;scroll-snap-type:x proximity}
+.hm-qs::-webkit-scrollbar{display:none}
+.hm-qt{flex:0 0 auto;width:calc((100% - 3 * var(--s2)) / 3.4);min-width:104px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);min-height:100px;padding:var(--s3);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-align:left;position:relative;transition:background var(--dur-2),transform var(--dur-1) var(--ease),box-shadow var(--dur-2)}
+.hm-qt:active{transform:scale(.96)}
+.hm-qt .qi{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-2);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-3) var(--ease-spring)}
+.hm-qt .qn{font-weight:700;font-size:var(--t-sm);line-height:1.2;overflow-wrap:anywhere}
+.hm-qt .qv{font-size:var(--t-xs);color:var(--ink-3);font-weight:650}
+.hm-qt .sc{position:absolute;right:8px;top:8px;color:var(--ink-3);opacity:.8}
+.hm-qt.on{background:var(--primary-soft);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.hm-qt.on .qi{background:var(--primary);color:var(--primary-ink);transform:rotate(-8deg) scale(1.06)}
+.hm-qt.on .qv{color:var(--primary)}
+
+/* ---- chip tiện ích ---- */
+.hm-chips{display:flex;gap:var(--s2);overflow-x:auto;padding:var(--s1) var(--s4) var(--s1);scrollbar-width:none}
+.hm-chips::-webkit-scrollbar{display:none}
+.hm-chips .chip{gap:6px}
+.hm-chips .chip .n{font-size:var(--t-xs);font-weight:800;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent-soft);color:var(--warn);display:inline-flex;align-items:center;justify-content:center}
+.hm-chips .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+
+/* ---- nhóm (SM-2) ---- */
+.hm-g{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:var(--s2);overflow:hidden}
+.hm-gh{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;min-height:68px;padding:var(--s3) var(--s4);position:relative}
+.hm-gh:active{background:var(--surface-2)}
+.hm-gi{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;background:color-mix(in srgb,var(--c) 15%,var(--surface));color:var(--c);transition:transform var(--dur-3) var(--ease-spring),background var(--dur-2)}
+.hm-g.open .hm-gi{transform:rotate(-6deg) scale(1.05);background:var(--c);color:var(--surface)}
+.hm-gh .t1,.hm-gh .t2,.hm-it .t1,.hm-it .t2,.hm-r .t1,.hm-r .t2{display:block}
+.hm-gh .t1{font-weight:700;overflow-wrap:anywhere}
+.hm-gh .t2{font-size:var(--t-sm);color:var(--ink-3);overflow-wrap:anywhere}
+.hm-gh .txt{flex:1;min-width:0}
+.hm-gh .trail{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:var(--s1) var(--s2);color:var(--ink-3);flex:none;max-width:45%;text-align:right}
+.hm-gh .cv{transition:transform var(--dur-2) var(--ease)}
+.hm-g.open .hm-gh .cv{transform:rotate(180deg)}
+.hm-chg{font-size:var(--t-xs);font-weight:800;padding:2px 8px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--warn);text-align:center}
+.hm-gb{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-3) var(--ease)}
+.hm-g.open .hm-gb{grid-template-rows:1fr}
+.hm-gb>div{overflow:hidden;min-height:0}
+.hm-it{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;min-height:56px;padding:var(--s2) var(--s4) var(--s2) calc(var(--s4) + 56px);box-shadow:inset 0 1px 0 var(--line);position:relative}
+.hm-it:active{background:var(--surface-2)}
+.hm-it .txt{flex:1;min-width:0}
+.hm-it .t1{font-weight:600;overflow-wrap:anywhere}
+.hm-it .t2{font-size:var(--t-sm);color:var(--ink-3);overflow-wrap:anywhere}
+.hm-it .trail{display:flex;align-items:center;gap:var(--s2);color:var(--ink-3);flex:none;max-width:46%;text-align:right;font-size:var(--t-sm)}
+.hm-it .trail .v{overflow-wrap:anywhere}
+.hm-it .ic{color:var(--ink-3)}
+.hm-it.danger .t1,.hm-it.danger .ic{color:var(--danger)}
+.hm-it.sel,.hm-gh.sel{box-shadow:inset 3px 0 0 var(--primary);background:var(--primary-soft)}
+.hm-it .dotc{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.hm-it .dotn{width:8px;height:8px;border-radius:50%;background:var(--primary);flex:none;box-shadow:0 0 0 3px var(--primary-soft)}
+.hm-sh{padding:var(--s2) var(--s4) 0 calc(var(--s4) + 56px);font-size:var(--t-xs);color:var(--ink-3);display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.hm-sh:empty{display:none}
+.hm-sh{padding-bottom:var(--s2)}
+
+/* ---- kết quả tìm kiếm ---- */
+.hm-res{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.hm-r{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;min-height:64px;padding:var(--s3) var(--s4);position:relative}
+.hm-r+.hm-r{box-shadow:inset 0 1px 0 var(--line)}
+.hm-r:active{background:var(--surface-2)}
+.hm-r .lead{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.hm-r.danger .lead{background:var(--danger-soft);color:var(--danger)}
+.hm-r.danger .t1{color:var(--danger)}
+.hm-r .txt{flex:1;min-width:0}
+.hm-r .t1{font-weight:650;overflow-wrap:anywhere}
+.hm-r .t2{font-size:var(--t-sm);color:var(--ink-3);overflow-wrap:anywhere}
+.hm-r .t3{margin-top:4px;display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.hm-r .t3 .v{font-size:var(--t-xs);font-weight:700;color:var(--ink-2);overflow-wrap:anywhere}
+.hm-rh{padding:var(--s4) var(--s1) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.hm-r.sel{box-shadow:inset 3px 0 0 var(--primary);background:var(--primary-soft)}
+.hm-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.hm-danger{margin-top:var(--s4)}
+.hm-danger .hm-it{padding-left:var(--s4)}
+.hm-danger .hm-it .lead2{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--danger-soft);color:var(--danger);flex:none}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><h1 class="title" data-vi="Cài đặt" data-en="Settings" data-ja="設定">Cài đặt</h1>
+    <button class="icon-btn" id="btnFocus" aria-label="Tìm trong cài đặt" data-al-vi="Tìm trong cài đặt" data-al-en="Search settings" data-al-ja="設定を検索"><i data-icon="search"></i></button></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — cài đặt trên máy vẫn dùng được, mục cần mạng sẽ báo rõ" data-en="Offline — on-device settings still work; items that need a connection will say so" data-ja="オフライン — 端末内の設定は使えます。接続が必要な項目は案内されます">Ngoại tuyến — cài đặt trên máy vẫn dùng được, mục cần mạng sẽ báo rõ</span><button class="act" data-go="SCR-SYNC-STATUS"><span data-vi="Chi tiết" data-en="Details" data-ja="詳細">Chi tiết</span></button></div>
+  <div class="split">
+   <div class="pane-list">
+    <div class="content" id="scroller"><div class="sx-wrap">
+      <div class="sx-search"><label class="search"><i data-icon="search" data-c="sm"></i><input id="q" type="search" autocomplete="off" placeholder="Tìm cài đặt: chữ lớn, tối, gói…" data-ph-vi="Tìm cài đặt: chữ lớn, tối, gói…" data-ph-en="Search settings: large text, dark, plan…" data-ph-ja="設定を検索：大きな文字、ダーク、プラン…" aria-label="Tìm cài đặt" data-al-vi="Tìm cài đặt" data-al-en="Search settings" data-al-ja="設定を検索"><button class="icon-btn hide" id="qx" aria-label="Xóa tìm kiếm" data-al-vi="Xóa tìm kiếm" data-al-en="Clear search" data-al-ja="検索をクリア"><i data-icon="x" data-c="sm"></i></button></label></div>
+      <div class="sx-chips" id="chips">
+        <button class="chip tap" data-chip><span data-vi="Chữ lớn" data-en="Large text" data-ja="大きな文字">Chữ lớn</span></button>
+        <button class="chip tap" data-chip><span data-vi="Tối" data-en="Dark" data-ja="ダーク">Tối</span></button>
+        <button class="chip tap" data-chip><span data-vi="Gói" data-en="Plan" data-ja="プラン">Gói</span></button>
+        <button class="chip tap" data-chip><span data-vi="Xuất dữ liệu" data-en="Export" data-ja="エクスポート">Xuất dữ liệu</span></button>
+      </div>
+      <div class="sx-count" id="count" aria-live="polite"></div>
+
+      <div data-state-show="loading">
+        <div class="sx-sec"><div class="list">
+          <div class="list-item"><div class="skel" style="width:64px;height:64px;border-radius:50%"></div><div class="col grow"><div class="skel" style="width:55%;height:16px"></div><div class="skel" style="width:75%"></div></div></div>
+        </div></div>
+        <div class="sx-gap"></div>
+        <div class="sx-sec"><div class="list">
+          <div class="list-item"><div class="col grow"><div class="skel" style="width:40%;height:16px"></div></div></div>
+          <div class="list-item"><div class="col grow"><div class="skel" style="width:55%;height:16px"></div></div></div>
+          <div class="list-item"><div class="col grow"><div class="skel" style="width:35%;height:16px"></div></div></div>
+        </div></div>
+        <p class="tc t-xs muted mt4" data-vi="Đang đọc cài đặt đã lưu trên máy…" data-en="Reading settings saved on this device…" data-ja="端末に保存した設定を読み込み中…">Đang đọc cài đặt đã lưu trên máy…</p>
+      </div>
+
+      <div data-state-show="signedout">
+        <div class="sx-sec"><div class="card amber">
+          <div class="row"><i data-icon="info"></i><div class="grow"><div class="bold" data-vi="Bạn chưa đăng nhập" data-en="You’re not signed in" data-ja="ログインしていません">Bạn chưa đăng nhập</div>
+          <div class="t-sm soft" data-vi="Chỉ có Ngôn ngữ, Giao diện, Chính sách và Hỗ trợ. Đăng nhập để dùng đủ cài đặt." data-en="Only Language, Appearance, Policies and Support are available. Sign in for all settings." data-ja="言語・外観・規約・サポートのみ利用できます。ログインするとすべての設定を使えます。">Chỉ có Ngôn ngữ, Giao diện, Chính sách và Hỗ trợ. Đăng nhập để dùng đủ cài đặt.</div></div></div>
+          <button class="btn primary block mt4" data-go="SCR-AUTH-LOGIN"><i data-icon="login" data-c="sm"></i><span data-vi="Đăng nhập" data-en="Sign in" data-ja="ログイン">Đăng nhập</span></button>
+        </div></div>
+      </div>
+
+      <div data-state-hide="loading" id="mainBlock">
+        <!-- Đầu trang: hồ sơ + không gian + sức khỏe + nhanh -->
+        <div id="topBlock" data-state-hide="signedout">
+          <div class="sx-sec">
+            <div class="hm-hero"><span class="hm-blob a"></span><span class="hm-blob b"></span>
+              <button class="hm-prof" id="rowProf" data-go="SCR-AUTH-PROFILE" aria-label="Hồ sơ: Quân Phạm" data-al-vi="Hồ sơ: Quân Phạm" data-al-en="Profile: Quân Phạm" data-al-ja="プロフィール：Quân Phạm"><span class="hm-av"><span class="avatar lg" style="background:#0F766E;width:64px;height:64px">Q</span></span>
+                <span class="txt grow"><span class="nm">Quân Phạm</span><span class="em">quan@example.com</span><span class="role-badge owner" data-role-text></span></span><span class="trail" style="color:var(--ink-3)"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+              <div class="hm-wsrow">
+                <button class="hm-ws" data-go="SCR-WS-SETTINGS"><span class="ws-badge" style="background:#0F766E">H</span><span class="grow" style="min-width:0"><span class="s" data-vi="Không gian làm việc" data-en="Workspace" data-ja="ワークスペース">Không gian làm việc</span><b>Studio Hoa Mai</b></span><i data-icon="chevron_r" data-c="sm"></i></button>
+                <button class="icon-btn filled" data-go="SCR-WS-SWITCHER" aria-label="Đổi không gian" data-al-vi="Đổi không gian" data-al-en="Switch workspace" data-al-ja="ワークスペースを切り替え"><i data-icon="repeat"></i></button>
+              </div>
+              <div class="hm-mini">
+                <button class="hm-mt" data-go="SCR-PLAN-CURRENT" data-split><span class="mi"><i data-icon="crown" data-c="sm"></i></span><span class="grow" style="min-width:0"><span class="s" data-vi="Gói" data-en="Plan" data-ja="プラン">Gói</span><b><span data-vi="Miễn phí" data-en="Free" data-ja="無料">Miễn phí</span> <span class="badge warn" data-vi="Chờ G1" data-en="Pending G1" data-ja="G1待ち">Chờ G1</span></b></span></button>
+                <button class="hm-mt sy" data-go="SCR-SYNC-STATUS"><span class="mi"><i data-icon="cloud_sync" data-c="sm"></i></span><span class="grow" style="min-width:0"><span class="s" data-vi="Đồng bộ" data-en="Sync" data-ja="同期">Đồng bộ</span><b class="sx-onl" data-vi="Đã đồng bộ 14:32" data-en="Synced 2:32 PM" data-ja="同期済み 14:32">Đã đồng bộ 14:32</b><b class="sx-ofl" data-vi="Ngoại tuyến · 3 chờ" data-en="Offline · 3 waiting" data-ja="オフライン · 3件待機">Ngoại tuyến · 3 chờ</b></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sx-sec"><p class="t-xs muted" style="margin:0 0 var(--s2)"><span class="badge" data-vi="Đề xuất sau 1.0 — sức khỏe cài đặt (SETTINGS.md)" data-en="Proposed after 1.0 — settings health (SETTINGS.md)" data-ja="1.0以降の提案 — 設定の健康度（SETTINGS.md）">Đề xuất sau 1.0 — sức khỏe cài đặt (SETTINGS.md)</span></p><div class="card hm-health" id="health" aria-live="polite"></div></div>
+
+          <div class="hm-qh"><span class="l" data-vi="Cài đặt nhanh" data-en="Quick settings" data-ja="クイック設定">Cài đặt nhanh</span><span class="badge" data-vi="Sau 1.0" data-en="After 1.0" data-ja="1.0以降">Sau 1.0</span><button class="btn text" data-go="SCR-SET-QUICK" data-split><span data-vi="Bảng cài đặt nhanh" data-en="Quick settings panel" data-ja="クイック設定パネル">Bảng cài đặt nhanh</span><i data-icon="chevron_r" data-c="sm"></i></button></div>
+          <div class="hm-qs" id="quick" role="group" aria-label="Cài đặt nhanh" data-al-vi="Cài đặt nhanh" data-al-en="Quick settings" data-al-ja="クイック設定"></div>
+          <div class="hm-chips" id="utilChips"></div>
+        </div>
+
+        <!-- Kết quả tìm kiếm (thay danh sách nhóm khi đang gõ) -->
+        <div class="sx-sec hide" id="results"></div>
+
+        <!-- 9 nhóm theo SCREENS.md + nhóm "Thêm" -->
+        <div id="secs">
+          <div class="sx-h" id="grpH" data-vi="Mọi cài đặt" data-en="All settings" data-ja="すべての設定">Mọi cài đặt</div>
+          <div class="sx-sec" id="groups"></div>
+        </div>
+        <div class="sx-sec hm-danger" id="dangerSec" data-state-hide="signedout"><div class="sx-h" style="padding-left:0" data-vi="Tài khoản của bạn" data-en="Your account" data-ja="アカウント操作">Tài khoản của bạn</div>
+          <div class="hm-g">
+            <button class="hm-it danger" data-go="SCR-AUTH-LOGOUT" data-kw="dang xuat sign out logout ログアウト"><span class="lead2"><i data-icon="logout"></i></span><span class="txt"><span class="t1" data-vi="Đăng xuất" data-en="Sign out" data-ja="ログアウト">Đăng xuất</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+            <button class="hm-it danger" data-go="SCR-AUTH-DELETE-INFO" data-kw="xoa tai khoan delete account アカウント削除"><span class="lead2"><i data-icon="trash"></i></span><span class="txt"><span class="t1" data-vi="Xóa tài khoản" data-en="Delete account" data-ja="アカウントを削除">Xóa tài khoản</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+          </div></div>
+        <div class="empty sx-nores" id="noRes"><div class="art"><i data-icon="search" data-c="lg"></i></div><h3 data-vi="Không thấy cài đặt phù hợp" data-en="No matching setting" data-ja="該当する設定がありません">Không thấy cài đặt phù hợp</h3><p><span data-vi="Thử từ khác, ví dụ “ngôn ngữ”, “gói”, “tối”." data-en="Try another word, such as “language”, “plan” or “dark”." data-ja="別の言葉をお試しください（例：「言語」「プラン」「ダーク」）。">Thử từ khác, ví dụ “ngôn ngữ”, “gói”, “tối”.</span></p><button class="btn tonal" id="noResClear"><span data-vi="Xóa tìm kiếm" data-en="Clear search" data-ja="検索をクリア">Xóa tìm kiếm</span></button><button class="btn text" data-go="SCR-SET-HELP"><span data-vi="Mở Trợ giúp" data-en="Open Help" data-ja="ヘルプを開く">Mở Trợ giúp</span></button></div>
+      </div>
+      <p class="tc t-xs muted mt6" style="padding-bottom:var(--s4)">Team Calendar Notes 1.0.0 (42)</p>
+    </div></div>
+   </div>
+   <div class="pane-detail">
+     <div class="pane-empty"><div class="empty" style="padding:0"><div class="art"><i data-icon="settings" data-c="lg"></i></div><h3 data-vi="Chọn một mục cài đặt" data-en="Pick a setting" data-ja="設定を選択">Chọn một mục cài đặt</h3><p class="t-sm" data-vi="Nội dung hiện ở đây trên màn hình lớn." data-en="Details appear here on large screens." data-ja="大きな画面ではここに内容が表示されます。">Nội dung hiện ở đây trên màn hình lớn.</p></div></div>
+     <iframe title="settings"></iframe>
+   </div>
+  </div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../12-settings-more/_mt.js"></script>
+<script>
+(function(){
+var t=MT.t,$=MT.$,$$=MT.$$,esc=MT.esc;
+function T3(a,b,c){return {vi:a,en:b,ja:c}}
+var LANGS={vi:'Tiếng Việt',en:'English',ja:'日本語'};
+var ROLES=['viewer','commenter','editor','admin','owner'];
+
+/* ===== 9 nhóm + nhóm "Thêm" theo SCREENS.md SCR-SET-HOME (nguồn chính thức); mục SETTINGS.md ngoài 1.0 gom vào "Thêm" có nhãn "Sau 1.0"; nhãn "Lát cắt D-73" = CS-01…CS-15 ưu tiên cắt đầu ===== */
+function I(s,ic,tt,dd,kw,o){o=o||{};o.s=s;o.ic=ic;o.t=tt;o.d=dd;o.kw=kw;return o}
+var G=[
+ {id:'account',ic:'user',c:'--c2',auth:true,t:T3('Tài khoản','Account','アカウント'),d:T3('Hồ sơ, đăng nhập, thiết bị đã đăng nhập','Profile, sign-in, signed-in devices','プロフィール・ログイン・ログイン中の端末'),items:[
+  I('SCR-AUTH-PROFILE','user',T3('Hồ sơ','Profile','プロフィール'),T3('Tên, ảnh đại diện, ngôn ngữ','Name, photo, language','名前・写真・言語'),'ho so profile ten anh dai dien avatar account tai khoan アカウント プロフィール'),
+  I('SCR-SET-ACCOUNT','key',T3('Tài khoản và đăng nhập','Account & sign-in','アカウントとログイン'),T3('Đăng nhập đã liên kết, bảo mật tài khoản','Linked sign-ins, account security','連携済みログイン・アカウントの保護'),'tai khoan dang nhap google apple lien ket linked sign in login アカウント ログイン'),
+  I('SCR-SET-DEVICES','phone',T3('Thiết bị đã đăng nhập','Signed-in devices','ログイン中の端末'),T3('Đăng xuất từ xa, máy lạ','Remote sign-out, unknown devices','リモートログアウト・見覚えのない端末'),'thiet bi may dang nhap dang xuat tu xa ipad iphone devices sessions 端末 ログイン中',{badge:T3('Lát cắt D-73','D-73 slice','D-73スライス')})]},
+ {id:'ws',ic:'users',c:'--c5',auth:true,t:T3('Không gian làm việc','Workspace','ワークスペース'),d:T3('Quản trị, thành viên, vai trò, thùng rác, xuất dữ liệu','Admin, members, roles, trash, export','管理・メンバー・役割・ゴミ箱・エクスポート'),items:[
+  I('SCR-WS-SETTINGS','settings',T3('Cài đặt của không gian','Workspace settings','ワークスペースの設定'),T3('Tên, màu, chuyển quyền','Name, color, transfer ownership','名前・色・オーナー移譲'),'khong gian workspace cai dat ten mau ワークスペース',{rmin:'admin'}),
+  I('SCR-SET-WSADMIN','shield',T3('Quản trị không gian','Workspace administration','ワークスペースの管理'),T3('Vai trò mặc định, liên kết công khai, thùng rác','Default role, public links, trash','既定の役割・公開リンク・ゴミ箱'),'quan tri khong gian admin vai tro mac dinh moi invite role lien ket cong khai public link thung rac trash giu ghi chu hang ngay daily 管理 公開リンク ゴミ箱',{key:'ws.trashDays',badge:T3('Lát cắt D-73','D-73 slice','D-73スライス')}),
+  I('SCR-WS-MEMBERS','users',T3('Thành viên','Members','メンバー'),null,'thanh vien member moi invite vai tro role メンバー 招待',{v:'6'}),
+  I('SCR-SET-EXPORT','download',T3('Xuất dữ liệu','Export data','データをエクスポート'),T3('Chỉ Chủ sở hữu','Owner only','オーナーのみ'),'xuat du lieu export backup tai ve download zip エクスポート',{ronly:'owner'}),
+  I('SCR-WS-LEAVE','logout',T3('Rời không gian','Leave workspace','ワークスペースを退出'),null,'roi khong gian leave workspace 退出',{rmax:'admin',danger:true}),
+  I('SCR-WS-DELETE','trash',T3('Xóa không gian','Delete workspace','ワークスペースを削除'),null,'xoa khong gian delete workspace 削除',{ronly:'owner',danger:true})]},
+ {id:'notif',ic:'bell',c:'--c3',auth:true,t:T3('Thông báo','Notifications','通知'),d:T3('Theo từng loại, lời nhắc','By type, reminders','種類別・リマインダー'),items:[
+  I('SCR-NOTIF-SETTINGS','bell',T3('Thông báo','Notifications','通知'),T3('Theo từng loại, lời nhắc','By type, reminders','種類別・リマインダー'),'thong bao notification push nhac nho reminder mention 通知')]},
+ {id:'look',ic:'palette',c:'--c4',t:T3('Giao diện và ngôn ngữ','Appearance & language','外観と言語'),d:T3('Ngôn ngữ, sáng/tối, cỡ chữ, định dạng ngày giờ','Language, light/dark, text size, date & time format','言語・ライト/ダーク・文字サイズ・日時の形式'),items:[
+  I('SCR-SET-LANG','globe',T3('Ngôn ngữ','Language','言語'),null,'ngon ngu language tieng viet english 日本語 dich translate locale',{key:'lang'}),
+  I('SCR-SET-APPEARANCE','sun',T3('Giao diện','Appearance','外観'),null,'giao dien appearance theme sang toi dark light he thong night mode dem 外観 ダーク ライト',{key:'look.theme'}),
+  I('SCR-SET-TEXT','type',T3('Cỡ chữ và trợ năng','Text size & accessibility','文字サイズとアクセシビリティ'),null,'co chu chu lon text size accessibility tro nang voiceover talkback tuong phan contrast giam chuyen dong reduce motion 文字 大きな',{key:'look.scale',auth:true}),
+  I('SCR-SET-REGION','clock',T3('Ngôn ngữ và khu vực','Language & region','言語と地域'),null,'ngon ngu khu vuc region dinh dang ngay date format 24 gio 12 gio ngay dau tuan thu hai chu nhat mui gio time zone 地域 日付 週の始まり タイムゾーン',{key:'region.firstDay',badge:T3('Lát cắt D-73','D-73 slice','D-73スライス')})]},
+ {id:'calendar',ic:'calendar',c:'--c1',auth:true,t:T3('Lịch','Calendar','カレンダー'),d:T3('Kiểu xem, thời lượng, lời nhắc, lịch Google','View, length, reminders, Google Calendar','表示・長さ・リマインダー・Googleカレンダー'),items:[
+  I('SCR-SET-CALENDAR','calendar',T3('Cài đặt lịch','Calendar settings','カレンダーの設定'),T3('Kiểu xem, thời lượng, lời nhắc, giờ làm việc','View, length, reminders, working hours','表示・長さ・リマインダー・勤務時間'),'lich calendar kieu xem view thoi luong duration nhac reminder gio lam viec working hours so tuan week number カレンダー リマインダー 勤務時間',{key:'cal.view',badge:T3('Lát cắt D-73','D-73 slice','D-73スライス')}),
+  I('SCR-GCAL-CONNECT','calendar_check',T3('Lịch Google','Google Calendar','Googleカレンダー'),T3('Chỉ mình bạn thấy','Only you can see it','自分だけに表示'),'google calendar lich ket noi connect 連携')]},
+ {id:'data',ic:'cloud',c:'--c2',auth:true,t:T3('Dữ liệu và ngoại tuyến','Data & offline','データとオフライン'),d:T3('Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ','Storage, pre-download, Wi-Fi only, sync status','容量・先読み・Wi-Fiのみ・同期の状態'),items:[
+  I('SCR-SET-STORAGE','folder',T3('Dung lượng trên máy','Storage on this device','端末の容量'),T3('Bộ nhớ đệm theo không gian','Cache by workspace','ワークスペース別キャッシュ'),'dung luong storage bo nho cache xoa bo nho dem tep file anh 容量 キャッシュ ストレージ',{key:'data.autoClear',badge:T3('Lát cắt D-73','D-73 slice','D-73スライス')}),
+  I('SCR-SET-OFFLINE','cloud_off',T3('Tải sẵn để dùng ngoại tuyến','Keep offline','オフライン用に保存'),T3('Chọn không gian và số tháng lịch','Pick workspaces and months of calendar','ワークスペースとカレンダーの月数を選択'),'ngoai tuyen offline tai truoc download pre-download khong gian thang month オフライン 先読み',{key:'data.offlineMonths',badge:T3('Lát cắt D-73','D-73 slice','D-73スライス')}),
+  I('SCR-SET-SYNC','cloud_sync',T3('Đồng bộ và tiết kiệm dữ liệu','Sync & low-data mode','同期とデータ節約'),T3('Chỉ Wi-Fi, tiết kiệm dữ liệu di động','Wi-Fi only, save mobile data','Wi-Fiのみ・モバイルデータの節約'),'dong bo sync wifi tiet kiem du lieu low data mobile data 4g 5g 同期 データ節約',{key:'data.lowData'}),
+  I('SCR-SYNC-STATUS','refresh',T3('Trạng thái đồng bộ','Sync status','同期の状態'),T3('Hàng đợi, xung đột','Queue, conflicts','待機中・競合'),'dong bo sync trang thai status trung tam hang doi queue pending 同期 状態')]},
+ {id:'plan',ic:'crown',c:'--c6',auth:true,t:T3('Gói','Plan','プラン'),d:T3('Gói hiện tại, giới hạn, nâng cấp, khôi phục','Current plan, limits, upgrade, restore','現在のプラン・上限・アップグレード・復元'),items:[
+  I('SCR-PLAN-CURRENT','crown',T3('Gói','Plan','プラン'),T3('Miễn phí · chờ G1','Free · pending G1','無料 · G1待ち'),'goi plan nang cap upgrade tra phi subscription premium プラン アップグレード gioi han limit')]},
+ {id:'privacy',ic:'shield',c:'--c8',t:T3('Quyền riêng tư','Privacy','プライバシー'),d:T3('Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi','Usage-data consent, policies, replay the intro, my data','利用データの同意・規約・紹介の再表示・自分のデータ'),items:[
+  I('SCR-SET-PRIVACY','eye',T3('Quyền riêng tư và dữ liệu của tôi','Privacy & my data','プライバシーと自分のデータ'),T3('Xem, tải về hoặc xóa dữ liệu của bạn','See, download or delete your data','自分のデータの確認・ダウンロード・削除'),'quyen rieng tu privacy du lieu cua toi my data xoa du lieu do luong analytics プライバシー',{auth:true}),
+  I('SCR-PRIV-MANAGE','shield',T3('Chia sẻ dữ liệu sử dụng','Share usage data','利用データの共有'),null,'du lieu su dung usage data analytics rieng tu privacy do luong 利用データ プライバシー'),
+  I('SCR-AUTH-LEGAL','file',T3('Chính sách và điều khoản','Privacy & terms','プライバシーと利用規約'),null,'chinh sach rieng tu dieu khoan privacy policy terms legal 規約 プライバシー')]},
+ {id:'help',ic:'help',c:'--c3',t:T3('Hỗ trợ','Support','サポート'),d:T3('Liên hệ, phiên bản app, điều khoản, có gì mới, báo cáo lạm dụng','Contact, app version, terms, what’s new, report abuse','連絡・アプリのバージョン・規約・新機能・不適切な内容の報告'),items:[
+  I('SCR-SET-HELP','help',T3('Trợ giúp','Help','ヘルプ'),T3('Câu hỏi thường gặp, liên hệ hỗ trợ','FAQ, contact support','よくある質問・サポートへの連絡'),'tro giup help faq cau hoi lien he ho tro support contact ヘルプ サポート よくある質問'),
+  I('SCR-SET-ABOUT','info',T3('Về ứng dụng và phiên bản','About & version','アプリ情報とバージョン'),null,'tro giup ho tro help support phien ban version lien he contact email giay phep license ヘルプ サポート バージョン',{v:'1.0.0'}),
+  I('SCR-SET-WHATSNEW','star',T3('Có gì mới','What’s new','新機能'),T3('Ghi chú phát hành','Release notes','リリースノート'),'co gi moi whats new release notes ban phat hanh cap nhat update 新機能 リリースノート',{unread:true}),
+  I('SCR-SET-REPORT','flag',T3('Báo cáo nội dung lạm dụng','Report abuse','不適切な内容を報告'),null,'bao cao lam dung report abuse spam quay roi harassment 報告 不適切',{auth:true})]},
+ {id:'more',ic:'sparkle',c:'--c7',more:true,t:T3('Thêm — đề xuất sau 1.0','More — proposed after 1.0','その他 — 1.0以降の提案'),d:T3('Mở rộng của SETTINGS.md, không thuộc 1.0 mặc định (D-73); chỉ để thử trong prototype','SETTINGS.md extensions, not in the default 1.0 (D-73); for trying in the prototype only','SETTINGS.md の拡張。1.0 の既定には含まれません（D-73）。プロトタイプでの試用のみ'),items:[
+  I('SCR-SET-PERSONALIZE','sparkle',T3('Studio giao diện','Appearance Studio','外観スタジオ'),T3('Màu nhấn, mật độ, bo góc, vùng chạm','Accent, density, corners, touch size','アクセント・密度・角丸・タップ領域'),'studio giao dien mau nhan accent mat do density bo goc radius vung cham touch personalize tuy bien theme color 色 密度 角丸 スタジオ',{key:'look.accent',auth:true,badge:T3('Sau 1.0','After 1.0','1.0以降')}),
+  I('SCR-SET-REACH','phone',T3('Vùng với tới và một tay','Reach zone & one hand','親指の届く範囲と片手'),T3('Hiệu chỉnh theo ngón cái, tay thuận','Calibrate to your thumb, dominant hand','親指に合わせて調整・利き手'),'mot tay one hand tay thuan left right reach thumb vung voi toi 片手 利き手 親指',{key:'look.onehand',auth:true,badge:T3('Sau 1.0','After 1.0','1.0以降')}),
+  I('SCR-SET-LAYOUT','tablet',T3('Bố cục và xoay màn hình','Layout & rotation','レイアウトと画面の回転'),T3('Điện thoại, tablet, 3 hay 4 tab','Phone, tablet, 3 or 4 tabs','スマホ・タブレット・タブ数'),'bo cuc layout xoay man hinh rotate tablet dien thoai phone tab navigation ipad レイアウト 回転',{auth:true,badge:T3('Sau 1.0','After 1.0','1.0以降')}),
+  I('SCR-SET-GESTURES','drag',T3('Cử chỉ','Gestures','ジェスチャー'),T3('Chọn việc cho vuốt, nhấn giữ và nút +','Choose what swipes, long-press and + do','スワイプ・長押し・＋の動作を選択'),'cu chi gesture vuot swipe nhan giu long press rung haptic am thanh sound nut fab ジェスチャー スワイプ 長押し 触覚',{key:'gest.swipeL',badge:T3('Sau 1.0','After 1.0','1.0以降')}),
+  I('SCR-SET-NOTES','note',T3('Cài đặt ghi chú','Notes settings','ノートの設定'),null,'ghi chu notes thu muc folder mac dinh co chu giai dong line spacing checklist chinh ta spell ノート フォルダー 行間 スペルチェック',{key:'notes.fontScale',badge:T3('Sau 1.0','After 1.0','1.0以降')}),
+  I('SCR-SET-SECURITY','shield',T3('Bảo mật','Security','セキュリティ'),T3('Ẩn nội dung khi chuyển app','Hide content in the app switcher','アプリ切替で内容を隠す'),'bao mat security an noi dung chuyen app switcher セキュリティ',{key:'priv.hideSwitcher',auth:true,badge:T3('Sau 1.0','After 1.0','1.0以降')}),
+  I('SCR-SET-APPLOCK','lock',T3('Khóa ứng dụng','App lock','アプリロック'),T3('Mã số, Face ID hoặc vân tay','Passcode, Face ID or fingerprint','パスコード・Face ID・指紋'),'khoa ung dung app lock ma pin face id van tay fingerprint biometric アプリロック 生体認証',{key:'priv.applock',auth:true,badge:T3('Sau 1.0','After 1.0','1.0以降')}),
+  I('SCR-SET-SETUP','sparkle',T3('Tùy chỉnh lần đầu','First-time setup','はじめの設定'),T3('4 bước ngắn, bỏ qua được','4 short steps, skippable','4つの簡単なステップ・スキップ可'),'tuy chinh lan dau setup tutorial huong dan bat dau first time onboarding はじめの設定 ガイド',{auth:true,badge:T3('Sau 1.0','After 1.0','1.0以降')}),
+  I('SCR-SET-SHORTCUTS','keyboard',T3('Phím tắt iPad','iPad shortcuts','iPadのショートカット'),null,'phim tat shortcut keyboard ban phim ipad ショートカット キーボード',{auth:true,badge:'iPad',badge:T3('Sau 1.0','After 1.0','1.0以降')})]}
+];
+/* mục chỉ có trong chỉ mục tìm kiếm (công cụ về cài đặt, nguy hiểm) */
+var EXTRA=[
+ I('SCR-SET-SCOPES','grid',T3('Phạm vi cài đặt','Settings scope','設定の範囲'),T3('Tài khoản, máy này hay không gian?','Account, this device or workspace?','アカウント・この端末・ワークスペース'),'pham vi scope tai khoan may nay khong gian account device workspace 範囲 この端末',{path:T3('Công cụ cài đặt','Settings tools','設定ツール')}),
+ I('SCR-SET-LOG','history',T3('Nhật ký cài đặt','Settings log','設定ログ'),T3('Đã đổi gì, hoàn tác, đặt lại','What changed, undo, reset','変更履歴・元に戻す・初期化'),'nhat ky log lich su history hoan tac undo dat lai reset mac dinh default 設定ログ 履歴 元に戻す 初期設定',{path:T3('Công cụ cài đặt','Settings tools','設定ツール')}),
+ I('SCR-SET-QUICK','sparkle',T3('Bảng cài đặt nhanh','Quick settings panel','クイック設定パネル'),T3('Tối/sáng, một tay, ngoại tuyến thử…','Dark/light, one hand, offline test…','ダーク/ライト・片手・オフラインテスト…'),'cai dat nhanh quick settings bang dieu khien panel toggle クイック設定',{path:T3('Công cụ cài đặt','Settings tools','設定ツール')}),
+ I('SCR-AUTH-LOGOUT','logout',T3('Đăng xuất','Sign out','ログアウト'),null,'dang xuat sign out logout ログアウト',{auth:true,danger:true,path:T3('Tài khoản của bạn','Your account','アカウント操作')}),
+ I('SCR-AUTH-DELETE-INFO','trash',T3('Xóa tài khoản','Delete account','アカウントを削除'),null,'xoa tai khoan delete account アカウント削除',{auth:true,danger:true,path:T3('Tài khoản của bạn','Your account','アカウント操作')})
+];
+/* từ đồng nghĩa thêm cho từng khóa cài đặt */
+var KSYN={'look.theme':'toi sang dark light dem night ダーク ライト','look.scale':'chu lon text size font 文字 大きな','look.accent':'mau nhan accent color 色 テーマ','look.onehand':'mot tay one hand 片手','look.touch':'vung cham lon touch target タップ','look.density':'mat do gon thoang compact density 密度','region.firstDay':'tuan thu hai chu nhat monday sunday 月曜 日曜','region.time24':'24 gio 12 gio am pm 24h 時間','priv.applock':'khoa app pin face id 指紋 ロック','data.lowData':'tiet kiem du lieu 4g data saver','data.wifiOnly':'chi wifi mobile data wi-fi','ws.publicLinks':'lien ket cong khai public link 公開','ws.trashDays':'thung rac trash ゴミ箱','lang':'ngon ngu language 言語'};
+
+/* ===== trạng thái, quyền ===== */
+var st={q:'',open:{},sel:'',skip:null};
+try{st.open=JSON.parse(MT.lsGet('hm-open')||'{}')||{}}catch(e){st.open={}}
+function signedOut(){return TCN.params.state==='signedout'}
+function allowed(it){
+  if(it.auth&&signedOut())return false;
+  var r=ROLES.indexOf(TCN.params.role);
+  if(it.rmin&&r<ROLES.indexOf(it.rmin))return false;
+  if(it.rmax&&r>ROLES.indexOf(it.rmax))return false;
+  if(it.ronly&&it.ronly.split(/[ ,]+/).indexOf(TCN.params.role)<0)return false;
+  return true;
+}
+function gAllowed(g){return !(g.auth&&signedOut())}
+function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase()}
+function keyGroup(k){var d=TCNPrefs.defs[k];if(!d)return '';var g=d.group;if(k==='lang')return 'look';return {region:'region',calendar:'calendar',notes:'notes',look:'look',gestures:'gestures',privacy:'privacy',data:'data',workspace:'ws'}[g]||''}
+function changedBy(){var c={};TCNPrefs.changed().forEach(function(k){var g=keyGroup(k);if(g)c[g]=(c[g]||0)+1});return c}
+function valText(it){
+  if(it.v)return it.v;if(!it.key)return '';var k=it.key;
+  if(k==='lang')return LANGS[TCN.params.lang];
+  if(k==='look.theme'){var th=TCN.params.theme;return th==='auto'?t('Theo hệ thống','System','システム'):th==='dark'?t('Tối','Dark','ダーク'):t('Sáng','Light','ライト')}
+  if(k==='look.scale')return (parseInt(TCN.params.scale,10)||100)+'%';
+  if(k==='look.onehand')return MT.onOff(TCN.params.onehand==='1');
+  if(k==='look.accent')return TCN.params.accent?'#'+String(TCN.params.accent).toUpperCase():t('Mặc định','Default','標準');
+  if(k==='region.firstDay'){var a=MT.fmtVal('region.firstDay',TCNPrefs.get('region.firstDay'));return a}
+  if(k==='cal.view')return MT.fmtVal(k,TCNPrefs.get(k));
+  if(k==='gest.swipeL')return '';
+  if(k==='notes.fontScale')return MT.fmtVal(k,TCNPrefs.get(k));
+  if(k==='priv.applock'||k==='priv.hideSwitcher'||k==='data.lowData')return MT.onOff(TCNPrefs.get(k));
+  if(k==='data.offlineMonths'||k==='data.autoClear'||k==='ws.trashDays')return MT.fmtVal(k,TCNPrefs.get(k));
+  return '';
+}
+function itemChanged(it){return it.key&&!TCNPrefs.isDefault(it.key)}
+
+/* ===== sức khỏe cài đặt (5 việc) ===== */
+function skipGet(id){return MT.lsGet('hs-skip-'+id)==='1'}
+function health(){
+  var perm=MT.lsGet('n8-perm');
+  var T=[
+   {id:'notif',ic:'bell',t:T3('Bật thông báo','Turn on notifications','通知をオンにする'),
+    done:perm==='granted',blocked:perm==='denied',go:perm==='granted'?'SCR-NOTIF-SETTINGS':perm==='denied'?'SCR-NOTIF-DENIED':'SCR-NOTIF-PRIMER',
+    s:perm==='granted'?T3('Đã bật — chỉnh theo từng loại','On — fine-tune by type','オン — 種類別に調整'):perm==='denied'?T3('Đang bị tắt trong cài đặt máy','Blocked in your phone’s settings','端末の設定でオフになっています'):T3('Đừng lỡ lời mời và nhắc việc','Don’t miss invites and reminders','招待やリマインダーを見逃さない')},
+   {id:'lock',ic:'lock',t:T3('Đặt khóa ứng dụng','Set an app lock','アプリロックを設定'),done:!!TCNPrefs.get('priv.applock'),go:'SCR-SET-APPLOCK',
+    s:TCNPrefs.get('priv.applock')?T3('Đã khóa trên máy này','Locked on this device','この端末でロック中'):T3('Tùy chọn — bảo vệ ghi chú trên máy này','Optional — protects notes on this device','任意 — この端末のノートを保護')},
+   {id:'gcal',ic:'calendar_check',t:T3('Kết nối lịch Google','Connect Google Calendar','Googleカレンダーを連携'),done:MT.lsGet('gcal')==='1'||MT.lsGet('gcal-connected')==='1',go:(MT.lsGet('gcal')==='1'||MT.lsGet('gcal-connected')==='1')?'SCR-GCAL-OVERLAY':'SCR-GCAL-CONNECT',
+    s:(MT.lsGet('gcal')==='1'||MT.lsGet('gcal-connected')==='1')?T3('Đã kết nối — chỉ mình bạn thấy','Connected — only you can see it','連携済み — 自分だけに表示'):T3('Thấy lịch cá nhân cạnh lịch của team','See your own calendar next to the team’s','個人の予定をチームの予定と並べて表示')},
+   {id:'offline',ic:'cloud_off',t:T3('Tải sẵn để dùng ngoại tuyến','Keep data for offline','オフライン用に保存'),done:TCNPrefs.get('data.offlineMonths')>0&&(TCNPrefs.get('data.offlineWs')||[]).length>0,go:'SCR-SET-OFFLINE',
+    s:TCNPrefs.get('data.offlineMonths')>0?T3('Lịch '+TCNPrefs.get('data.offlineMonths')+' tháng · '+(TCNPrefs.get('data.offlineWs')||[]).length+' không gian','Calendar '+TCNPrefs.get('data.offlineMonths')+' mo · '+(TCNPrefs.get('data.offlineWs')||[]).length+' workspace(s)','カレンダー'+TCNPrefs.get('data.offlineMonths')+'か月 · '+(TCNPrefs.get('data.offlineWs')||[]).length+'ワークスペース'):T3('Đang tắt — mất mạng sẽ không xem được lịch','Off — no calendar when you lose signal','オフ — 圏外ではカレンダーを見られません')},
+   {id:'region',ic:'globe',t:T3('Chọn ngôn ngữ và khu vực','Set language & region','言語と地域を設定'),done:!!MT.lsGet('langmode')||['region.dateFmt','region.time24','region.firstDay','region.tz2'].some(function(k){return !TCNPrefs.isDefault(k)}),go:'SCR-SET-REGION',
+    s:T3('Ngày đầu tuần, 12/24 giờ, múi giờ','First day, 12/24-hour, time zone','週の始まり・12/24時間・タイムゾーン')}
+  ];
+  T.forEach(function(x){x.skip=!x.done&&!x.blocked&&skipGet(x.id)});
+  return T;
+}
+var ringShown=false;
+function drawHealth(){
+  var T=health(),done=T.filter(function(x){return x.done}).length,resolved=T.filter(function(x){return x.done||x.skip}).length,left=T.filter(function(x){return !x.done&&!x.skip}),full=resolved===5;
+  var C=2*Math.PI*36,seg=C/5-6,h='<div class="hm-hh"><div class="hm-ring'+(full?' full':'')+'" role="img" aria-label="'+esc(t('Sức khỏe cài đặt: '+done+' trên 5 việc đã xong','Settings health: '+done+' of 5 done','設定の健康度：5件中'+done+'件完了'))+'"><svg viewBox="0 0 88 88">';
+  for(var i=0;i<5;i++){var x=T[i],cls=x.done?'done':x.blocked?'blocked':x.skip?'skip':'',rot=i*72+3;
+    h+='<circle class="trk" cx="44" cy="44" r="36" stroke-dasharray="'+seg+' '+(C-seg)+'" transform="rotate('+rot+' 44 44)"/>';
+    h+='<circle class="seg '+cls+'" cx="44" cy="44" r="36" data-seg="'+seg+'" stroke-dasharray="'+seg+' '+(C-seg)+'" stroke-dashoffset="'+((cls&&ringShown)?0:seg)+'" transform="rotate('+rot+' 44 44)" style="transition-delay:'+(i*110)+'ms"/>'}
+  h+='</svg><div class="mid"><b>'+done+'/5</b><span>'+esc(t('xong','done','完了'))+'</span></div></div>'
+   +'<div class="hm-htx"><div class="ti">'+esc(t('Sức khỏe cài đặt','Settings health','設定の健康度'))+'</div><div class="t-sm soft">'+esc(full?t('Mọi thứ đã sẵn sàng. Bạn có thể xem lại bất cứ lúc nào.','You’re all set. You can revisit any of these any time.','準備は万端です。いつでも見直せます。'):t('Còn '+left.length+' việc nhỏ — không bắt buộc, làm lúc nào cũng được.',left.length+' small thing'+(left.length>1?'s':'')+' left — optional, do them whenever.','小さなタスクがあと'+left.length+'件。必須ではなく、いつでも大丈夫です。'))+'</div>'
+   +(left.length?'<button class="btn tonal sm mt2" data-go="'+left[0].go+'" data-split>'+esc(t('Làm tiếp: ','Next: ','次へ：')+MT.T(left[0].t))+'</button>':'')+'</div></div><div class="hm-tasks">';
+  T.forEach(function(x){var cls=x.done?'done':x.blocked?'blocked':x.skip?'skip':'';
+    h+='<div class="hm-task '+cls+'"><button class="mn" data-go="'+x.go+'" data-split aria-label="'+esc(MT.T(x.t)+'. '+(x.done?t('Đã xong','Done','完了'):x.skip?t('Để sau','Later','あとで'):x.blocked?t('Cần chú ý','Needs attention','要確認'):t('Chưa làm','Not done','未完了')))+'"><span class="ck">'+TCN.icon(x.blocked?'alert':x.skip?'clock':'check','sm')+'</span><span class="grow" style="min-width:0"><span class="tt" style="display:block">'+esc(MT.T(x.t))+'</span><span class="ss" style="display:block">'+esc(MT.T(x.s))+'</span></span>'+TCN.icon('chevron_r','sm')+'</button>'
+     +((x.done||x.blocked)?'':'<button class="later" data-later="'+x.id+'" aria-pressed="'+(!!x.skip)+'" aria-label="'+esc(x.skip?t('Bỏ “để sau”: ','Undo “later”: ','「あとで」を取り消す：')+MT.T(x.t):t('Để sau: ','Later: ','あとで：')+MT.T(x.t))+'">'+TCN.icon(x.skip?'refresh':'x','sm')+'</button>')+'</div>'});
+  h+='</div>';
+  TCN.render('#health',h);
+  if(!ringShown){requestAnimationFrame(function(){requestAnimationFrame(function(){$$('#health .seg').forEach(function(c){if(c.getAttribute('class').replace('seg','').trim())c.setAttribute('stroke-dashoffset','0')});ringShown=true})})}
+}
+$('#health').addEventListener('click',function(e){var b=e.target.closest('[data-later]');if(!b)return;e.stopPropagation();var id=b.getAttribute('data-later'),was=skipGet(id);if(was)MT.lsDel('hs-skip-'+id);else MT.lsSet('hs-skip-'+id,'1');drawHealth();
+  if(!was)TCN.toast({vi:'Đã để sau — bạn vẫn làm được bất cứ lúc nào',en:'Saved for later — you can do it any time',ja:'あとにしました。いつでも実行できます'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){MT.lsDel('hs-skip-'+id);drawHealth()}})},true);
+
+/* ===== ô cài đặt nhanh ===== */
+function isDark(){var th=TCN.params.theme;return th==='dark'||(th==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)}
+function setPref(k,v){if(!TCNPrefs.set(k,v)){var m={'look.theme':{theme:v},'look.onehand':{onehand:v?'1':'0'}}[k];if(m)TCN.request(m);return false}return true}
+function drawQuick(){
+  var dark=isDark(),one=TCN.params.onehand==='1',low=!!TCNPrefs.get('data.lowData'),off=TCN.params.offline==='1';
+  var Q=[
+   {id:'dark',ic:dark?'moon':'sun',n:t('Giao diện tối','Dark mode','ダークモード'),on:dark,k:'look.theme'},
+   {id:'one',ic:'phone',n:t('Một tay','One hand','片手モード'),on:one,k:'look.onehand'},
+   {id:'low',ic:'cloud',n:t('Tiết kiệm dữ liệu','Low data','データ節約'),on:low,k:'data.lowData'},
+   {id:'off',ic:'wifi_off',n:t('Thử ngoại tuyến','Test offline','オフラインを試す'),on:off,sc:'device'}];
+  var h=Q.map(function(q){var sc=q.k?TCNPrefs.defs[q.k].scope:'device';
+    return '<button class="hm-qt'+(q.on?' on':'')+'" data-q="'+q.id+'" role="switch" aria-checked="'+q.on+'" aria-label="'+esc(q.n+', '+MT.scopeShort(sc)+', '+MT.onOff(q.on))+'"><span class="sc" title="'+esc(MT.scopeLong(sc))+'">'+TCN.icon(MT.scopeIcon(sc),'sm')+'</span><span class="qi">'+TCN.icon(q.ic,'sm')+'</span><span class="qn">'+esc(q.n)+'</span><span class="qv">'+esc(MT.onOff(q.on))+'</span></button>'}).join('');
+  TCN.render('#quick',h);
+}
+$('#quick').addEventListener('click',function(e){
+  var b=e.target.closest('[data-q]');if(!b)return;var id=b.getAttribute('data-q');
+  if(id==='off'){var o=TCN.params.offline==='1';TCN.request({offline:o?'0':'1'});TCN.toast(o?{vi:'Đã có mạng trở lại',en:'Back online',ja:'オンラインに戻りました'}:{vi:'Đang thử ngoại tuyến — bấm lại để có mạng',en:'Testing offline — tap again to reconnect',ja:'オフラインテスト中 — もう一度タップで復帰'});return}
+  var n0=TCNPrefs.history().length,msg;
+  if(id==='dark'){var d=isDark();setPref('look.theme',d?'light':'dark');msg={vi:d?'Đã chuyển sang giao diện sáng':'Đã chuyển sang giao diện tối',en:d?'Switched to light mode':'Switched to dark mode',ja:d?'ライトモードにしました':'ダークモードにしました'}}
+  else if(id==='one'){var o1=TCN.params.onehand==='1';setPref('look.onehand',!o1);msg={vi:o1?'Đã tắt chế độ một tay':'Đã bật chế độ một tay — thanh công cụ xuống dưới',en:o1?'One-handed mode off':'One-handed mode on — toolbar moves to the bottom',ja:o1?'片手モードをオフにしました':'片手モードをオンにしました（ツールバーが下へ）'}}
+  else{var l=!!TCNPrefs.get('data.lowData');setPref('data.lowData',!l);msg={vi:l?'Đã tắt tiết kiệm dữ liệu':'Đã bật tiết kiệm dữ liệu',en:l?'Low-data mode off':'Low-data mode on',ja:l?'データ節約をオフにしました':'データ節約をオンにしました'}}
+  var n=TCNPrefs.history().length-n0;
+  if(n>0)MT.toastUndo(msg,n);else TCN.toast(msg);
+  MT.pulse(b.querySelector('.qi'));
+});
+
+/* ===== chip tiện ích ===== */
+function drawChips(){
+  var n=TCNPrefs.changed().length,un=MT.lsGet('wn-read')?false:true;
+  var wnRead=[];try{wnRead=JSON.parse(MT.lsGet('wn-read')||'["0.9.3","0.9.1","0.9.0"]')}catch(e){}
+  var newRel=wnRead.indexOf('1.0.0')<0;
+  var h='<button class="chip tap" data-go="SCR-SET-LOG" data-split>'+TCN.icon('history','sm')+esc(t('Đã đổi','Changed','変更済み'))+(n?' <span class="n">'+n+'</span>':'')+'</button>'
+   +'<button class="chip tap" data-go="SCR-SET-SCOPES" data-split>'+TCN.icon('grid','sm')+esc(t('Phạm vi','Scope','範囲'))+'</button>'
+   +'<button class="chip tap" data-go="SCR-SET-WHATSNEW" data-split>'+TCN.icon('star','sm')+esc(t('Có gì mới','What’s new','新機能'))+(newRel?' <i class="dot"></i>':'')+'</button>'
+   +'<button class="chip tap" data-go="SCR-SET-HELP" data-split>'+TCN.icon('help','sm')+esc(t('Trợ giúp','Help','ヘルプ'))+'</button>';
+  TCN.render('#utilChips',h);
+}
+
+/* ===== danh sách nhóm ===== */
+function itemHtml(it,gid){
+  var v=valText(it),ch=itemChanged(it),d=it.d?MT.T(it.d):'',un=it.unread&&((function(){try{return JSON.parse(MT.lsGet('wn-read')||'["0.9.3","0.9.1","0.9.0"]').indexOf('1.0.0')<0}catch(e){return true}})());
+  var rattr=(it.rmin?' data-role-min="'+it.rmin+'"':'')+(it.rmax?' data-role-max="'+it.rmax+'"':'')+(it.ronly?' data-role-only="'+it.ronly+'"':'');
+  var sel=(st.sel===it.s)?' sel':'';
+  return '<button class="hm-it'+(it.danger?' danger':'')+sel+'" data-go="'+it.s+'" data-split data-it="'+it.s+'"'+rattr+'><span class="ic">'+TCN.icon(it.ic,'sm')+'</span><span class="txt"><span class="t1">'+esc(MT.T(it.t))+'</span>'+(d?'<span class="t2">'+esc(d)+'</span>':'')+'</span><span class="trail">'+(ch?'<span class="dotc" title="'+esc(t('Đã đổi khác mặc định','Changed from default','初期設定から変更'))+'"></span>':'')+(un?'<span class="dotn" title="'+esc(t('Mới','New','新着'))+'"></span>':'')+(it.badge?'<span class="badge">'+esc(typeof it.badge==='string'?it.badge:MT.T(it.badge))+'</span>':'')+(v?'<span class="v">'+esc(v)+'</span>':'')+TCN.icon('chevron_r','sm')+'</span></button>'}
+function drawGroups(){
+  var ch=changedBy(),h='';
+  G.forEach(function(g){
+    if(!gAllowed(g))return;
+    var its=g.items.filter(allowed);if(!its.length)return;
+    var n=ch[g.id]||0,open=!!st.open[g.id],chg=n?'<span class="hm-chg">'+esc(t(n+' đã đổi',n+' changed',n+'件変更'))+'</span>':'';
+    var style='--c:var('+g.c+')';
+    if(its.length===1){var it=its[0],v=valText(it);
+      h+='<div class="hm-g" data-g="'+g.id+'" style="'+style+'"><button class="hm-gh'+(st.sel===it.s?' sel':'')+'" data-go="'+it.s+'" data-split data-it="'+it.s+'"><span class="hm-gi">'+TCN.icon(g.ic)+'</span><span class="txt"><span class="t1">'+esc(MT.T(g.t))+'</span><span class="t2">'+esc(MT.T(g.d))+'</span></span><span class="trail">'+chg+(v?'<span class="t-sm">'+esc(v)+'</span>':'')+TCN.icon('chevron_r','sm')+'</span></button></div>';
+    }else{
+      var sh='';if(g.id==='ws')sh='<div class="hm-sh"><span>'+esc(t('Vai trò của bạn:','Your role:','あなたの役割：'))+'</span><span class="role-badge" data-role-text></span></div>';
+      h+='<div class="hm-g'+(open?' open':'')+'" data-g="'+g.id+'" style="'+style+'"><button class="hm-gh" data-tg="'+g.id+'" aria-expanded="'+open+'"><span class="hm-gi">'+TCN.icon(g.ic)+'</span><span class="txt"><span class="t1">'+esc(MT.T(g.t))+'</span><span class="t2">'+esc(MT.T(g.d))+'</span></span><span class="trail">'+chg+'<span class="cv">'+TCN.icon('chevron_d','sm')+'</span></span></button><div class="hm-gb"><div>'+sh+its.map(function(it){return itemHtml(it,g.id)}).join('')+'</div></div></div>';
+    }
+  });
+  TCN.render('#groups',h);
+}
+$('#groups').addEventListener('click',function(e){
+  var g=e.target.closest('[data-tg]');if(g){var id=g.getAttribute('data-tg');st.open[id]=!st.open[id];MT.lsSet('hm-open',JSON.stringify(st.open));var box=g.closest('.hm-g');box.classList.toggle('open',st.open[id]);g.setAttribute('aria-expanded',st.open[id]);if(st.open[id]&&MT.motion())setTimeout(function(){var r=box.getBoundingClientRect(),c=$('#scroller').getBoundingClientRect();if(r.bottom>c.bottom)$('#scroller').scrollBy({top:r.bottom-c.bottom+16,behavior:'smooth'})},330);return}
+  markSel(e.target.closest('[data-it]'));
+});
+$('#results').addEventListener('click',function(e){markSel(e.target.closest('[data-it]'))});
+function markSel(it){if(!it)return;st.sel=it.getAttribute('data-it');if(document.body.classList.contains('two-col')){$$('#groups .sel,#results .sel').forEach(function(x){x.classList.remove('sel')});it.classList.add('sel')}}
+
+/* ===== tìm kiếm: chỉ mục ~40 màn + từng cài đặt ===== */
+var INDEX=null;
+function buildIndex(){
+  var out=[];
+  G.forEach(function(g){g.items.forEach(function(it){out.push({kind:'screen',it:it,g:g,path:g.t,label:it.t,desc:it.d,key:it.key,hay:norm([it.t.vi,it.t.en,it.t.ja,it.d?it.d.vi+' '+it.d.en+' '+it.d.ja:'',it.kw,g.t.vi,g.t.en,g.t.ja].join(' ')),core:norm([it.t.vi,it.t.en,it.t.ja,it.kw].join(' '))})})});
+  EXTRA.forEach(function(it){out.push({kind:'screen',it:it,g:null,path:it.path,label:it.t,desc:it.d,hay:norm([it.t.vi,it.t.en,it.t.ja,it.d?it.d.vi+' '+it.d.en+' '+it.d.ja:'',it.kw].join(' ')),core:norm([it.t.vi,it.t.en,it.t.ja,it.kw].join(' '))})});
+  TCNPrefs.order.forEach(function(k){var d=TCNPrefs.defs[k],g=G.filter(function(x){return x.id===keyGroup(k)})[0];
+    out.push({kind:'pref',key:k,it:{s:MT.targetFor(k),ic:'settings',auth:g&&g.auth,rmin:null},g:g,path:g?g.t:null,label:d.label,hay:norm([d.label.vi,d.label.en,d.label.ja,KSYN[k]||''].join(' ')),core:norm([d.label.vi,d.label.en,d.label.ja,KSYN[k]||''].join(' '))})});
+  return out;
+}
+function search(q){
+  if(!INDEX)INDEX=buildIndex();
+  var toks=norm(q).split(/\s+/).filter(Boolean),res=[];
+  INDEX.forEach(function(e){
+    if(!allowed(e.it))return;
+    if(e.kind==='pref'&&e.g&&!gAllowed(e.g))return;
+    var ok=toks.every(function(w){return e.hay.indexOf(w)>=0});if(!ok)return;
+    var score=toks.every(function(w){return e.core.indexOf(w)>=0})?0:1;
+    res.push({e:e,score:score+(e.kind==='pref'?.5:0)});
+  });
+  res.sort(function(a,b){return a.score-b.score});
+  var scr=res.filter(function(x){return x.e.kind==='screen'}),prf=res.filter(function(x){return x.e.kind==='pref'}).filter(function(x){return !scr.some(function(y){return y.e.it.s===x.e.it.s&&y.e.label.vi===x.e.label.vi})}).slice(0,10);
+  /* ẩn cài đặt riêng lẻ nếu màn hình chủ của nó đã có trong kết quả và trùng nhãn */
+  return {screens:scr.map(function(x){return x.e}),prefs:prf.map(function(x){return x.e})};
+}
+function resRow(e,i){
+  var it=e.it,isP=e.kind==='pref',k=isP?e.key:it.key,path=e.path?MT.T(e.path):t('Cài đặt','Settings','設定');
+  var screenT=isP?''+(function(){var s=null;G.forEach(function(g){g.items.forEach(function(x){if(x.s===it.s&&!s)s=x})});EXTRA.forEach(function(x){if(x.s===it.s&&!s)s=x});return s?' › '+MT.T(s.t):''})():'';
+  var val=isP?MT.fmtVal(k,TCNPrefs.get(k)):valText(it);
+  if(isP&&k==='lang')val=LANGS[TCN.params.lang];
+  if(isP&&k==='look.theme')val=valText({key:'look.theme'});
+  var bd=k&&TCNPrefs.defs[k]?TCNPrefs.badge(k):'';
+  return '<button class="hm-r'+(it.danger?' danger':'')+(st.sel===it.s?' sel':'')+' hm-rise" style="animation-delay:'+Math.min(i,8)*28+'ms" data-go="'+it.s+'" data-split data-it="'+it.s+'"><span class="lead">'+TCN.icon(isP?'settings':it.ic,'sm')+'</span><span class="txt"><span class="t1">'+esc(MT.T(e.label))+'</span><span class="t2">'+esc(path+screenT)+'</span>'+((bd||val)?'<span class="t3">'+bd+(val?'<span class="v">'+esc(val)+'</span>':'')+'</span>':'')+'</span>'+TCN.icon('chevron_r','sm')+'</button>';
+}
+function filter(){
+  var qv=$('#q').value.trim();st.q=qv;
+  $('#qx').classList.toggle('hide',!qv);
+  $('#topBlock').classList.toggle('sx-nomatch',!!qv);
+  $('#secs').classList.toggle('sx-nomatch',!!qv);
+  $('#dangerSec').classList.toggle('sx-nomatch',!!qv);
+  var R=$('#results'),nr=$('#noRes');
+  if(!qv){R.classList.add('hide');R.innerHTML='';nr.classList.remove('show');$('#count').textContent='';return}
+  var r=search(qv),n=r.screens.length+r.prefs.length,h='';
+  if(r.screens.length){h+='<div class="hm-rh">'+esc(t('Màn hình','Screens','画面'))+'</div><div class="hm-res">'+r.screens.map(resRow).join('')+'</div>'}
+  if(r.prefs.length){h+='<div class="hm-rh">'+esc(t('Cài đặt cụ thể','Individual settings','個別の設定'))+'</div><div class="hm-res">'+r.prefs.map(resRow).join('')+'</div>'}
+  R.classList.toggle('hide',!n);
+  TCN.render('#results',h);
+  nr.classList.toggle('show',n===0);
+  $('#count').textContent=n?t(n+' kết quả',n+(n>1?' results':' result'),n+'件の結果'):'';
+}
+$('#q').addEventListener('input',filter);
+$('#qx').addEventListener('click',function(){$('#q').value='';filter();$('#q').focus()});
+$('#noResClear').addEventListener('click',function(){$('#q').value='';filter()});
+$('#btnFocus').addEventListener('click',function(){var c=$('#scroller');c.scrollTo({top:0});setTimeout(function(){$('#q').focus()},120)});
+$$('[data-chip]').forEach(function(c){c.addEventListener('click',function(){$('#q').value=c.textContent.trim();filter();$('#scroller').scrollTo({top:0})})});
+
+/* ===== vẽ lại, hai cột ===== */
+function drawAll(){INDEX=null;drawHealth();drawQuick();drawChips();drawGroups();if(st.q)filter()}
+var auto=false;
+function openDefault(){
+  if(auto||!document.body.classList.contains('two-col'))return;
+  var pane=$('.pane-detail iframe');if(!pane||pane.getAttribute('src'))return;
+  auto=true;if(!st.open.look){st.open.look=true;drawGroups()}
+  var r=$('[data-it="SCR-SET-LANG"]');if(r)r.click();
+}
+MT.watch(drawAll);
+window.addEventListener('tcn:params',function(){setTimeout(openDefault,60)});
+window.addEventListener('resize',function(){setTimeout(openDefault,80)});
+window.addEventListener('storage',function(){drawHealth();drawChips()});
+window.addEventListener('pageshow',function(){drawHealth();drawChips()});
+drawAll();
+})();
+</script>
+</body>
+</html>

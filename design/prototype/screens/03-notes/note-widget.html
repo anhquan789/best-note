@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Widget ghi chú nhanh</title>
+<meta name="scr-id" content="SCR-NOTE-WIDGET">
+<meta name="scr-title" content="Widget ghi chú nhanh">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0315,US-0303">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,logged-out">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.wg-wrap{max-width:720px;margin:0 auto;width:100%;padding:0 var(--s4)}
+.wg-stage{display:flex;justify-content:center;padding:var(--s2) 0 var(--s3)}
+.wg-phone{--gap:10px;--cell:50px;position:relative;width:min(100%,320px);border-radius:38px;padding:44px 14px 14px;background:linear-gradient(160deg,#3a3f5c,#1d4e6b 55%,#0f766e);box-shadow:var(--shadow-3),inset 0 0 0 4px #0b0d0f;color:#fff;overflow:hidden;transition:transform .3s var(--ease),opacity .3s}
+.wg-phone.android{border-radius:30px;background:linear-gradient(160deg,#2b4162,#385f71 50%,#f2a65a)}
+.wg-phone.launch{transform:scale(1.12);opacity:.1}
+.wg-sb{position:absolute;top:12px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
+.wg-isl{position:absolute;top:10px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#0b0d0f}
+.wg-phone.android .wg-isl{width:14px;height:14px;margin-left:-7px;border-radius:50%;top:14px}
+.wg-grid{display:grid;grid-template-columns:repeat(4,var(--cell));grid-auto-rows:var(--cell);gap:var(--gap);justify-content:center}
+.wg-app{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:44px;min-height:44px;font-size:9px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.wg-app .i{width:calc(var(--cell) - 14px);height:calc(var(--cell) - 14px);border-radius:26%;display:flex;align-items:center;justify-content:center;color:#fff}
+.wg-app .i svg{width:55%;height:55%}
+.wg-app span.n{line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wg-dock{margin-top:12px;display:flex;justify-content:center;gap:var(--gap);background:rgba(255,255,255,.2);backdrop-filter:blur(10px);border-radius:26px;padding:8px}
+.wg-phone.android .wg-dock{background:rgba(255,255,255,.9);color:#222;border-radius:30px;padding:0 16px;min-height:48px;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
+.wg-w{position:relative;border-radius:var(--wr,22px);background:var(--surface);color:var(--ink);text-align:left;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.28);padding:12px;display:flex;flex-direction:column;gap:6px;transition:transform .18s var(--ease-spring);min-width:0;min-height:0;font-size:12px;line-height:1.25}
+.wg-phone.android{--wr:26px}
+.wg-w:active{transform:scale(.95)}
+.wg-w.teal{background:var(--primary);color:var(--primary-ink)}
+.wg-w .hd{display:flex;align-items:center;gap:8px;font-weight:750}
+.wg-w .pen{width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.wg-w.teal .pen{background:var(--primary-ink);color:var(--primary)}
+.wg-w .pen svg{width:16px;height:16px}
+.wg-w .pill{display:flex;align-items:center;gap:6px;min-height:34px;border-radius:999px;background:var(--surface-2);padding:0 12px;color:var(--ink-3);font-weight:600}
+.wg-w.teal .pill{background:rgba(255,255,255,.2);color:var(--primary-ink)}
+.wg-w .pill svg{width:16px;height:16px;flex:none}
+.wg-w .ln{display:flex;align-items:center;gap:6px;color:var(--ink-2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-w.teal .ln{color:var(--primary-ink)}
+.wg-w .ln i{width:3px;height:14px;border-radius:2px;flex:none}
+.wg-w .plus{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center}
+.wg-w.teal .plus{background:var(--primary-ink);color:var(--primary)}
+.wg-w .off{display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--warn);font-weight:700}
+.wg-w.teal .off{color:var(--primary-ink)}
+.wg-w .sm-t{font-weight:750;font-size:13px;margin-top:auto;padding-right:36px}
+.wg-w .rm{display:none}
+.wg-phone.edit .wg-w .rm{display:flex;position:absolute;top:0;left:0;width:44px;height:44px;align-items:center;justify-content:center;z-index:3}
+.wg-phone.edit .wg-w .rm i{width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;display:flex;align-items:center;justify-content:center}
+.wg-phone.edit .wg-w .rm svg{width:14px;height:14px}
+.wg-phone.edit .wg-it{animation:wgJig .22s ease-in-out infinite alternate}
+@keyframes wgJig{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.wg-drop{animation:wgDrop .55s var(--ease-spring) both}
+@keyframes wgDrop{from{transform:translateY(-40px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.wg-edit{position:absolute;top:36px;left:10px;right:10px;display:none;justify-content:space-between;z-index:5}
+.wg-phone.edit .wg-edit{display:flex}
+.wg-edit button{min-width:44px;min-height:44px;border-radius:22px;background:rgba(255,255,255,.28);backdrop-filter:blur(8px);color:#fff;font-weight:700;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px}
+.wg-hint{text-align:center;color:var(--ink-3);font-size:var(--t-sm);padding:0 var(--s2) var(--s2)}
+.wg-cta{display:flex;gap:var(--s2);flex-wrap:wrap;justify-content:center;padding-bottom:var(--s3)}
+.wg-cta .btn{flex:1;min-width:150px;max-width:260px}
+.wg-pv{border-radius:var(--r-lg);padding:var(--s4) 0;margin-bottom:var(--s3);background:linear-gradient(160deg,#3a3f5c,#1d4e6b 55%,#0f766e);--cell:clamp(40px,calc((min(100vw,560px) - 120px)/4),64px);--gap:10px;display:flex;justify-content:center}
+.wg-opt{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:var(--s2) var(--s3);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);margin-top:var(--s2);text-align:left}
+.wg-opt.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Widget ghi chú nhanh" data-en="Quick note widget" data-ja="クイックノートのウィジェット">Widget ghi chú nhanh</h1>
+  </header>
+  <div class="content" id="scroller"><div class="wg-wrap">
+    <div class="segmented" id="os" style="margin:var(--s2) 0 var(--s3)"><button class="on" data-o="ios"><i data-icon="apple" data-c="sm"></i><span>iOS</span></button><button data-o="android"><i data-icon="phone" data-c="sm"></i><span>Android</span></button></div>
+    <div class="wg-stage"><div class="wg-phone" id="phone">
+      <div class="wg-isl"></div>
+      <div class="wg-sb"><span>9:41</span><span class="row" style="gap:4px"><i data-icon="wifi" data-c="sm"></i><span>92%</span></span></div>
+      <div class="wg-edit"><button id="addIn" data-al-vi="Thêm widget" data-al-en="Add widget" data-al-ja="ウィジェットを追加" aria-label="Thêm widget"><i data-icon="plus" data-c="sm"></i></button><button id="doneEd"><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button></div>
+      <div class="wg-grid" id="grid"></div>
+      <div class="wg-dock" id="dock"></div>
+    </div></div>
+    <p class="wg-hint" data-vi="Chạm widget để mở Ghi chú nhanh. Giữ vào khoảng trống để thêm hoặc xóa widget." data-en="Tap the widget to open Quick note. Press and hold empty space to add or remove widgets." data-ja="ウィジェットをタップでクイックノートを開きます。空きスペースを長押しで追加・削除できます。">Chạm widget để mở Ghi chú nhanh. Giữ vào khoảng trống để thêm hoặc xóa widget.</p>
+    <div class="wg-cta"><button class="btn primary" id="addBtn"><i data-icon="widget" data-c="sm"></i><span data-vi="Thêm widget" data-en="Add widget" data-ja="ウィジェットを追加">Thêm widget</span></button><button class="btn tonal" id="toggleLogin"><i data-icon="key" data-c="sm"></i><span id="loginTxt"></span></button></div>
+    <p class="tc t-xs muted" style="padding:0 var(--s4) var(--s5)" id="note"></p>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="sCfg">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Cấu hình widget" data-en="Widget settings" data-ja="ウィジェットの設定">Cấu hình widget</div>
+  <div class="sheet-body" id="cfg"></div>
+  <div class="sheet-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="cfgAdd" data-vi="Thêm vào màn hình chính" data-en="Add to Home Screen" data-ja="ホーム画面に追加">Thêm vào màn hình chính</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,D=TCN.data;
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var os=/pixel|android|fold|tablet/i.test(P.dev||'')&&!/ipad/i.test(P.dev||'')?'android':'ios';
+var loggedOut=P.state==='logged-out',edit=false,seq=1,sel=null,drop='';
+var W=[{id:'w0',size:'M',ws:'w1',folder:'',last:true,theme:'auto'}];
+var APPS=[['phone',['Điện thoại','Phone','電話'],'#16A34A'],['comment',['Tin nhắn','Messages','メッセージ'],'#2563EB'],['camera',['Máy ảnh','Camera','カメラ'],'#475569'],['comment',['Zalo','Zalo','Zalo'],'#0068FF'],['map_pin',['Bản đồ','Maps','マップ'],'#EA580C'],['image',['Ảnh','Photos','写真'],'#DB2777'],['mail',['Mail','Mail','メール'],'#2563EB'],['settings',['Cài đặt','Settings','設定'],'#64748B'],['calendar',['Lịch','Calendar','カレンダー'],'#DC2626'],['clock',['Đồng hồ','Clock','時計'],'#111827'],['globe',['Trình duyệt','Browser','ブラウザ'],'#0EA5E9'],['file',['Tệp','Files','ファイル'],'#CA8A04']];
+function dims(sz){if(sz==='S')return {c:2,r:2};if(sz==='M')return {c:4,r:2};return os==='ios'?{c:4,r:4}:{c:4,r:1}}
+function sizeName(sz){return sz==='S'?'2×2':sz==='M'?'4×2':(os==='ios'?'4×4':'4×1')}
+function wsOf(id){return D.workspaces.filter(function(w){return w.id===id})[0]}
+function widget(w,preview){
+  var d=dims(w.size),cls='wg-w wg-it'+(w.theme==='teal'?' teal':'')+(w.id===drop?' wg-drop':''),ws=wsOf(w.ws);
+  var st='grid-column:span '+d.c+';grid-row:span '+d.r;
+  var pen='<span class="pen">'+TCN.icon('edit')+'</span>';
+  var off=P.offline==='1'?'<span class="off">'+TCN.icon('cloud_off')+S('Trên máy','On device','端末内')+'</span>':'';
+  var inner;
+  if(loggedOut){inner=pen+'<div class="sm-t" style="padding-right:0">'+S('Đăng nhập để ghi nhanh','Sign in to jot notes','ログインして記録')+'</div>'}
+  else if(w.size==='S'){inner='<div class="hd">'+pen+'</div><div class="sm-t">'+S('Ghi chú nhanh','Quick note','クイックノート')+'</div><span class="plus">'+TCN.icon('plus')+'</span>'}
+  else if(w.size==='L'&&os==='android'){inner='<div class="hd" style="height:100%">'+pen+'<span class="pill grow">'+TCN.icon('edit')+S('Ghi nhanh…','Jot something…','メモを入力…')+'</span><span class="pen" style="background:var(--surface-2);color:var(--ink-2)">'+TCN.icon('camera')+'</span></div>'}
+  else{
+    inner='<div class="hd">'+pen+'<span class="grow" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+S('Ghi chú nhanh','Quick note','クイックノート')+'</span>'+off+'</div><div class="pill">'+TCN.icon('edit')+'<span class="grow">'+S('Ghi nhanh…','Jot something…','メモを入力…')+'</span>'+TCN.icon('mic')+'</div>';
+    if(w.last){var n=w.size==='L'?4:1;inner+=D.notes.slice(0,n).map(function(x){return '<div class="ln"><i style="background:'+x.color+'"></i>'+esc(x.title)+'</div>'}).join('')}
+    if(w.size==='L')inner+='<div class="ln" style="margin-top:auto;font-weight:500;opacity:.8">'+esc(ws.name)+(w.folder?' · '+esc(w.folder):'')+'</div>'}
+  return '<button class="'+cls+'" style="'+st+'" data-w="'+w.id+'" aria-label="'+S('Widget ghi chú nhanh','Quick note widget','クイックノートのウィジェット')+'"><span class="rm" data-rm="'+w.id+'" role="button" aria-label="'+S('Xóa widget','Remove widget','ウィジェットを削除')+'"><i>'+TCN.icon('minus')+'</i></span>'+inner+'</button>';
+}
+function fit(){
+  var ph=document.getElementById('phone');if(!ph)return;
+  var inner=ph.clientWidth-28,cell=Math.floor((inner-30)/4);ph.style.setProperty('--cell',Math.max(40,Math.min(cell,64))+'px');
+}
+function home(){
+  var ph=document.getElementById('phone');ph.className='wg-phone'+(os==='android'?' android':'')+(edit?' edit':'');
+  var used=0;W.forEach(function(w){var d=dims(w.size);used+=d.c*d.r});
+  var free=Math.max(0,24-used),icons='';
+  var list=[['notes',['Team Notes','Team Notes','Team Notes'],'#0F766E','SCR-NOTE-LIST']].concat(APPS);
+  for(var i=0;i<free&&i<list.length+4;i++){var a=list[i%list.length],lab=S(a[1][0],a[1][1],a[1][2]);
+    icons+='<button class="wg-app wg-it" '+(a[3]?'data-go="SCR-NOTE-LIST" data-t="fade"':'data-other="1"')+' aria-label="'+esc(lab)+'"><span class="i" style="background:'+a[2]+'">'+TCN.icon(a[0])+'</span><span class="n">'+esc(lab)+'</span></button>'}
+  TCN.render('#grid',W.map(function(w){return widget(w)}).join('')+icons);
+  if(os==='ios'){document.getElementById('dock').className='wg-dock';TCN.render('#dock',[['phone','#16A34A'],['comment','#2563EB'],['globe','#0EA5E9'],['music','#DC2626']].map(function(a){return '<button class="wg-app" data-other="1" aria-label="'+a[0]+'"><span class="i" style="background:'+a[1]+'">'+TCN.icon(a[0]==='music'?'mic':a[0])+'</span></button>'}).join(''))}
+  else{TCN.render('#dock','<span class="row" style="gap:8px">'+TCN.icon('google')+S('Tìm kiếm','Search','検索')+'</span><span class="row" style="gap:12px">'+TCN.icon('mic')+TCN.icon('camera')+'</span>');document.getElementById('dock').className='wg-dock'}
+  fit();drop='';
+  document.getElementById('loginTxt').textContent=loggedOut?S('Thử khi đã đăng nhập','Try signed in','ログイン済みで試す'):S('Thử khi chưa đăng nhập','Try signed out','未ログインで試す');
+  document.getElementById('note').textContent=os==='ios'?S('iOS: widget Nhỏ, Vừa, Lớn; cấu hình khi thêm (WidgetKit).','iOS: Small, Medium, Large widgets; configured when added (WidgetKit).','iOS：小・中・大のウィジェット。追加時に設定（WidgetKit）。'):S('Android: widget 2×2, 4×2 và dải 4×1; chọn cấu hình ngay khi thả vào màn hình.','Android: 2×2, 4×2 and a 4×1 strip; choose settings when you drop it on screen.','Android：2×2、4×2、4×1のストリップ。追加時に設定を選びます。');
+}
+function cfgView(){
+  var d=sel;
+  var sizes=['S','M','L'].map(function(s){return '<button class="'+(d.size===s?'on':'')+'" data-sz="'+s+'">'+sizeName(s)+'</button>'}).join('');
+  var h='<div class="wg-pv"><div class="wg-grid" style="pointer-events:none">'+widget(Object.assign({},d,{id:'prev'}),true)+'</div></div>'+
+   '<div class="label">'+S('Kích cỡ','Size','サイズ')+'</div><div class="segmented" id="szSeg" style="margin-top:6px">'+sizes+'</div>'+
+   '<div class="label mt4">'+S('Không gian làm việc','Workspace','ワークスペース')+'</div>'+D_ws().map(function(w){return '<button class="wg-opt'+(d.ws===w.id?' on':'')+'" data-cws="'+w.id+'"><span class="ws-badge" style="background:'+w.color+';width:32px;height:32px;border-radius:10px">'+w.short+'</span><span class="grow bold ellipsis">'+esc(w.name)+'</span><span class="radio'+(d.ws===w.id?' on':'')+'"></span></button>'}).join('')+
+   '<div class="label mt4">'+S('Lưu vào thư mục','Save into folder','保存先フォルダー')+'</div><div class="scroll-x" style="padding:var(--s2) 0 0;margin:0 calc(var(--s5) * -1);padding-left:var(--s5);padding-right:var(--s5)"><button class="chip tap'+(d.folder===''?' sel':'')+'" data-cfo="">'+S('Không','None','なし')+'</button>'+D.folders.map(function(f){return '<button class="chip tap'+(d.folder===f.name?' sel':'')+'" data-cfo="'+esc(f.name)+'">'+esc(f.name)+'</button>'}).join('')+'</div>'+
+   '<div class="row mt4" style="justify-content:space-between"><div class="grow"><div class="bold">'+S('Hiện ghi chú gần đây','Show recent notes','最近のノートを表示')+'</div><div class="t-xs muted">'+S('Chỉ ở cỡ Vừa và Lớn','Medium and Large only','中・大サイズのみ')+'</div></div><span class="switch-hit"><span class="switch'+(d.last?' on':'')+'" id="swLast" role="switch" aria-checked="'+d.last+'"></span></span></div>'+
+   '<div class="label mt4">'+S('Màu nền','Background','背景色')+'</div><div class="segmented" id="thSeg" style="margin-top:6px"><button class="'+(d.theme==='auto'?'on':'')+'" data-th="auto">'+S('Theo hệ thống','System','システム')+'</button><button class="'+(d.theme==='teal'?'on':'')+'" data-th="teal">'+S('Màu chủ đạo','Brand color','ブランドカラー')+'</button></div>';
+  TCN.render('#cfg',h);
+}
+function D_ws(){return D.workspaces}
+function openCfg(){sel={id:'w'+(++seq),size:'M',ws:'w1',folder:'',last:true,theme:'auto'};cfgView();TCN.open('sCfg')}
+var lpT;
+document.getElementById('phone').addEventListener('pointerdown',function(e){
+  if(e.target.closest('.wg-w,.wg-app,.wg-edit'))return;var sx=e.clientX,sy=e.clientY;
+  clearTimeout(lpT);lpT=setTimeout(function(){edit=true;home();if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}},600);
+  var mv=function(ev){if(Math.abs(ev.clientX-sx)>8||Math.abs(ev.clientY-sy)>8)clearTimeout(lpT)};document.addEventListener('pointermove',mv,{once:true})});
+['pointerup','pointercancel'].forEach(function(ev){document.addEventListener(ev,function(){clearTimeout(lpT)})});
+document.addEventListener('click',function(e){
+  var t=e.target,x;
+  if(x=t.closest('#os [data-o]')){os=x.getAttribute('data-o');W.forEach(function(w){if(w.size==='L'&&false)w.size='M'});home();return}
+  if(t.closest('#addBtn')||t.closest('#addIn')){openCfg();return}
+  if(t.closest('#doneEd')){edit=false;home();return}
+  if(t.closest('#toggleLogin')){loggedOut=!loggedOut;home();TCN.toast(loggedOut?{vi:'Widget khi chưa đăng nhập',en:'Widget when signed out',ja:'未ログイン時のウィジェット'}:{vi:'Widget khi đã đăng nhập',en:'Widget when signed in',ja:'ログイン済みのウィジェット'});return}
+  if(t.closest('[data-other]')){TCN.toast({vi:'Ứng dụng khác (chỉ minh họa)',en:'Another app (illustration only)',ja:'他のアプリ（イメージのみ）'});return}
+  if(x=t.closest('[data-rm]')){e.stopPropagation();var id=x.getAttribute('data-rm'),i=W.map(function(w){return w.id}).indexOf(id),gone=W[i];W.splice(i,1);home();TCN.toast({vi:'Đã xóa widget',en:'Widget removed',ja:'ウィジェットを削除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){W.splice(i,0,gone);home()}});return}
+  if(x=t.closest('#phone [data-w]')){
+    if(edit)return;
+    if(loggedOut){TCN.toast({vi:'Chưa đăng nhập — mở màn hình đăng nhập',en:'Not signed in — opening sign-in',ja:'未ログイン — ログイン画面を開きます'});setTimeout(function(){TCN.go('SCR-AUTH-LOGIN','push')},450);return}
+    TCN.goal('widget-tap');document.getElementById('phone').classList.add('launch');setTimeout(function(){TCN.go('SCR-NOTE-QUICK','fade')},P.motion==='1'?0:260);return}
+  if(!t.closest('#sCfg'))return;
+  if(x=t.closest('#szSeg [data-sz]')){sel.size=x.getAttribute('data-sz');cfgView();return}
+  if(x=t.closest('[data-cws]')){sel.ws=x.getAttribute('data-cws');cfgView();return}
+  if(x=t.closest('[data-cfo]')){sel.folder=x.getAttribute('data-cfo');cfgView();return}
+  if(x=t.closest('#thSeg [data-th]')){sel.theme=x.getAttribute('data-th');cfgView();return}
+  if(t.closest('#swLast')){sel.last=!sel.last;cfgView();return}
+  if(t.closest('#cfgAdd')){
+    var d=dims(sel.size),used=0;W.forEach(function(w){var q=dims(w.size);used+=q.c*q.r});
+    var removed=[];while(used+d.c*d.r>24&&W.length){var o=W.shift();removed.push(o);var q2=dims(o.size);used-=q2.c*q2.r}
+    W.push(sel);drop=sel.id;TCN.close();edit=false;home();TCN.goal('widget-add');
+    TCN.toast(removed.length?{vi:'Đã thêm widget (thay widget cũ vì hết chỗ)',en:'Widget added (replaced an old one to make room)',ja:'ウィジェットを追加しました（スペース確保のため古いものを置換）'}:{vi:'Đã thêm widget vào màn hình chính',en:'Widget added to Home Screen',ja:'ホーム画面に追加しました'})}
+});
+window.addEventListener('resize',fit);
+window.addEventListener('tcn:params',function(){home();if(document.getElementById('sCfg').classList.contains('show'))cfgView()});
+home();
+})();
+</script>
+</body>
+</html>

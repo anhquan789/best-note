@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tính năng tạm thời tắt</title>
+<meta name="scr-id" content="SCR-PRIV-KILLSWITCH">
+<meta name="scr-title" content="Tính năng tạm thời tắt">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1405,US-1106">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,enabled">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.ks-ban{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4);background:var(--warn-soft);color:var(--warn);font-weight:650;font-size:var(--t-sm);flex:none;min-height:56px;transition:all var(--dur-3)}
+.ks-ban.ok{background:var(--success-soft);color:var(--success)}
+.ks-art{position:relative;width:112px;height:112px;margin:var(--s5) auto var(--s3)}
+.ks-art .base{position:absolute;inset:0;border-radius:32px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center;transition:all var(--dur-3)}
+.ks-art.live .base{background:var(--primary-soft);color:var(--primary)}
+.ks-art .slash{position:absolute;left:14px;top:50%;width:84px;height:5px;border-radius:3px;background:var(--danger);transform:rotate(-38deg) scaleX(1);transform-origin:center;transition:transform .5s var(--ease)}
+.ks-art.live .slash{transform:rotate(-38deg) scaleX(0)}
+.ks-art .ic{width:48px;height:48px}
+.ks-wave{position:absolute;right:-8px;top:-8px;width:28px;height:28px;border-radius:50%;background:var(--info-soft);color:var(--info);display:flex;align-items:center;justify-content:center}
+.ks-wave::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--info);opacity:0;animation:ksW 2s infinite}
+@keyframes ksW{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.ks-op{margin:var(--s5) var(--s4) 0;border-radius:var(--r-lg);padding:var(--s4);border:2px dashed var(--line);background:var(--surface)}
+.ks-op .row{gap:var(--s3)}
+.ks-conn{padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);margin:var(--s3) var(--s4) 0;box-shadow:inset 0 0 0 1px var(--line);animation:n8in var(--dur-3) both}
+.ks-cd{font-family:var(--font-mono);font-weight:700}
+</style>
+</head>
+<body data-shell="calendar">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-CAL-MONTH" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title"><span data-vi="Lịch Google" data-en="Google Calendar" data-ja="Googleカレンダー">Lịch Google</span></h1>
+  </header>
+  <div class="ks-ban" id="ksBan" role="status" aria-live="polite"><span id="ksBI"></span><span class="grow" id="ksBT"></span></div>
+  <div class="content">
+   <div class="n8-page">
+    <div class="ks-art" id="ksArt"><div class="base"><i data-icon="calendar"></i></div><span class="slash"></span><span class="ks-wave" id="ksWave"></span></div>
+    <h2 class="n8-title" id="ksH"></h2>
+    <p class="n8-lead" id="ksP"></p>
+
+    <div id="ksOff">
+      <div class="n8-h"><span data-vi="Vẫn dùng bình thường" data-en="Still working" data-ja="通常どおり使えます">Vẫn dùng bình thường</span></div>
+      <div class="n8-group">
+        <button class="n8-row" data-go="SCR-NOTE-LIST" data-t="fade"><span class="n8-ico"><i data-icon="notes"></i></span><span class="txt"><span class="t1"><span data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</span></span></span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+        <button class="n8-row" data-go="SCR-CAL-MONTH" data-t="fade"><span class="n8-ico blue"><i data-icon="calendar"></i></span><span class="txt"><span class="t1"><span data-vi="Lịch của không gian làm việc" data-en="Workspace calendar" data-ja="ワークスペースのカレンダー">Lịch của không gian làm việc</span></span></span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+        <button class="n8-row" data-go="SCR-SYNC-STATUS"><span class="n8-ico green"><i data-icon="cloud_sync"></i></span><span class="txt"><span class="t1"><span data-vi="Đồng bộ" data-en="Sync" data-ja="同期">Đồng bộ</span></span></span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+      </div>
+      <div class="n8-note ok"><i data-icon="shield" data-c="sm"></i><span><span data-vi="Dữ liệu và 2 thay đổi đang chờ gửi vẫn an toàn trên máy. Chúng được gửi khi tính năng bật lại." data-en="Your data and the 2 changes waiting to send are safe on this device. They’ll send when the feature is back." data-ja="データと送信待ちの2件の変更は端末内で安全です。機能が再開されると送信されます。">Dữ liệu và 2 thay đổi đang chờ gửi vẫn an toàn trên máy. Chúng được gửi khi tính năng bật lại.</span></span></div>
+      <div style="padding:var(--s4);display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center"><button class="btn tonal" id="ksRe"><i data-icon="refresh" data-c="sm"></i><span><span data-vi="Kiểm tra lại" data-en="Check again" data-ja="再確認">Kiểm tra lại</span></span></button><span class="t-xs muted" id="ksLast"></span></div>
+    </div>
+    <div id="ksOn" class="hide">
+      <div class="ks-conn"><div class="row"><span class="n8-ico blue"><i data-icon="calendar"></i></span><div class="grow"><div class="bold"><span data-vi="Phủ lịch cá nhân Google" data-en="Overlay your Google calendar" data-ja="Googleカレンダーを重ねて表示">Phủ lịch cá nhân Google</span></div><div class="t-sm muted"><span data-vi="Chỉ mình bạn thấy. Chưa kết nối." data-en="Only you can see it. Not connected yet." data-ja="あなただけに表示されます。未連携です。">Chỉ mình bạn thấy. Chưa kết nối.</span></div></div></div><button class="btn primary block mt4" data-go="SCR-GCAL-CONNECT"><span data-vi="Kết nối" data-en="Connect" data-ja="連携する">Kết nối</span></button></div>
+    </div>
+
+    <div class="ks-op">
+      <div class="row"><span class="n8-ico grey"><i data-icon="key"></i></span><div class="grow"><div class="bold t-sm"><span data-vi="Giả lập người vận hành" data-en="Simulate the operator" data-ja="運用担当者を模擬">Giả lập người vận hành</span></div><div class="t-xs muted"><span data-vi="Cờ tính năng từ xa. Người dùng thường không có công tắc này." data-en="The remote feature flag. Regular users don’t have this switch." data-ja="リモートのフィーチャーフラグ。一般ユーザーにはこのスイッチはありません。">Cờ tính năng từ xa. Người dùng thường không có công tắc này.</span></div></div><span class="switch-hit"><span class="switch" id="ksSw" role="switch" aria-checked="false" aria-label="Cờ tính năng" data-al-vi="Cờ tính năng" data-al-en="Feature flag" data-al-ja="フィーチャーフラグ"></span></span></div>
+      <div class="t-xs muted mt2" id="ksFlag"></div>
+    </div>
+    <div style="height:var(--s8)"></div>
+   </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,flag=TCN.params.state==='enabled',saved=true,cd=null;
+function draw(){
+ var art=document.getElementById('ksArt');art.classList.toggle('live',flag);
+ document.getElementById('ksWave').innerHTML=TCN.icon(N8.off()?'cloud_off':'cloud','sm');
+ var b=document.getElementById('ksBan');b.classList.toggle('ok',flag);
+ document.getElementById('ksBI').innerHTML=TCN.icon(flag?'check':'alert','sm');
+ document.getElementById('ksBT').textContent=flag?t('Tính năng đã bật lại. Mọi thứ hoạt động bình thường.','The feature is back on. Everything works normally.','機能が再開されました。すべて通常どおり動作します。'):t('Một tính năng đang tạm dừng. Phần còn lại của app vẫn dùng bình thường.','One feature is paused. The rest of the app works normally.','一部の機能を一時停止しています。ほかの機能は通常どおり使えます。');
+ document.getElementById('ksH').textContent=flag?t('Lịch Google đã sẵn sàng','Google Calendar is ready','Googleカレンダーが利用可能になりました'):t('Lịch Google tạm thời không dùng được','Google Calendar is temporarily unavailable','Googleカレンダーは一時的に利用できません');
+ document.getElementById('ksP').textContent=flag?t('Bạn có thể kết nối lại như bình thường.','You can connect as usual.','通常どおり連携できます。'):t('Chúng tôi vừa tắt tính năng này để xử lý một lỗi. Không có gì bị mất và bạn không cần làm gì.','We switched this feature off to fix a problem. Nothing is lost and you don’t need to do anything.','不具合の修正のため、この機能を一時的にオフにしました。失われたものはなく、操作は不要です。');
+ document.getElementById('ksOff').classList.toggle('hide',flag);document.getElementById('ksOn').classList.toggle('hide',!flag);
+ var sw=document.getElementById('ksSw');sw.classList.toggle('on',flag);sw.setAttribute('aria-checked',flag);
+ document.getElementById('ksFlag').textContent=t('google_calendar_overlay = '+(flag?'bật / true':'tắt / false')+(N8.off()?' · thiết bị này đang dùng giá trị đã lưu':' · đã nhận trong 0,8 giây'),'google_calendar_overlay = '+(flag?'true':'false')+(N8.off()?' · this device is using the saved value':' · received in 0.8 s'),'google_calendar_overlay = '+(flag?'true':'false')+(N8.off()?'・この端末は保存済みの値を使用中':'・0.8秒で受信'));
+ document.getElementById('ksLast').textContent=t('Kiểm tra lần cuối 14:30','Last checked 2:30 PM','最終確認 14:30')}
+document.addEventListener('tcn:change',function(e){if(e.target.id!=='ksSw')return;flag=document.getElementById('ksSw').classList.contains('on');TCN.goal('killswitch-toggled');
+ if(N8.off()){TCN.toast({vi:'Thiết bị ngoại tuyến: vẫn dùng giá trị đã lưu cho tới khi có mạng',en:'Offline device: keeps the saved value until it’s back online',ja:'オフラインの端末：接続するまで保存済みの値を使用します'});flag=!flag;setTimeout(function(){document.getElementById('ksSw').classList.toggle('on',flag);draw()},300);return}
+ draw();TCN.toast(flag?{vi:'Máy chủ bật cờ — thiết bị nhận giá trị mới',en:'Flag turned on — device received the new value',ja:'フラグをオン：端末が新しい値を受信しました'}:{vi:'Máy chủ tắt cờ — tính năng bị ẩn, dữ liệu giữ nguyên',en:'Flag turned off — feature hidden, data kept',ja:'フラグをオフ：機能を非表示にしました（データは保持）'})});
+document.addEventListener('click',function(e){if(!e.target.closest('#ksRe'))return;
+ if(N8.off()){TCN.toast({vi:'Ngoại tuyến — dùng trạng thái đã lưu',en:'Offline — using the saved state',ja:'オフライン：保存済みの状態を使用'});return}
+ var el=document.getElementById('ksLast'),n=3;clearInterval(cd);el.innerHTML=t('Đang kiểm tra… ','Checking… ','確認中… ')+'<span class="ks-cd">'+n+'</span>';
+ cd=setInterval(function(){n--;if(n<=0){clearInterval(cd);el.textContent=flag?t('Đã bật','Enabled','有効'):t('Vẫn tạm tắt — thử lại sau','Still paused — try again later','まだ停止中：あとで再確認してください');TCN.toast(flag?{vi:'Tính năng đã bật',en:'Feature enabled',ja:'機能が有効です'}:{vi:'Vẫn đang tạm tắt',en:'Still paused',ja:'まだ一時停止中です'})}else el.querySelector('.ks-cd').textContent=n},N8.ms(800))});
+window.addEventListener('tcn:params',draw);draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chi tiết sự kiện</title>
+<meta name="scr-id" content="SCR-CAL-EVENT">
+<meta name="scr-title" content="Chi tiết sự kiện">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0702,US-0714,US-0708,US-0706,US-0710,US-0711">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,tz,loading,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.ev-hero{position:relative;border-radius:var(--r-xl);padding:var(--s5);background:color-mix(in srgb,var(--ec) 16%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ec) 30%,transparent);overflow:hidden}
+.ev-hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ec)}
+.ev-hero h2{font-size:var(--t-display);font-weight:760;letter-spacing:-.02em;line-height:1.15;word-break:break-word}
+.ev-chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.ev-chips .badge{min-height:28px;font-size:var(--t-xs)}
+.ev-cd{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-1)}
+.ev-cd .ring{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--ec) calc(var(--p,0)*1%),var(--surface-3) 0);position:relative}
+.ev-cd .ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--surface)}
+.ev-cd .ring i{position:relative;z-index:1;color:var(--ink-2);display:flex}
+.ev-cd b{font-variant-numeric:tabular-nums;font-size:var(--t-h)}
+.ev-sec{margin-top:var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.ev-r{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);min-height:56px;align-items:flex-start;width:100%;text-align:left}
+.ev-r+.ev-r{box-shadow:inset 0 1px 0 var(--line)}
+.ev-r>i,.ev-r>svg{margin-top:2px;color:var(--ink-3);flex:none}
+.ev-r .t1{font-weight:650}.ev-r .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.ev-link{color:var(--primary);text-decoration:underline;text-underline-offset:3px;font-weight:650;min-height:44px;display:inline-flex;align-items:center;text-align:left;word-break:break-all}
+.ev-tz{margin-top:var(--s2);display:flex;align-items:center;gap:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:600}
+.ev-tz .dual{display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+.ev-day{margin-top:var(--s3);height:10px;border-radius:5px;background:var(--surface-3);position:relative;overflow:hidden}
+.ev-day i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--surface-3);opacity:.9}
+.ev-day i.me{background:var(--ec);opacity:1}
+.ev-person{display:flex;align-items:center;gap:var(--s3);min-height:44px}
+.ev-note{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);margin-top:var(--s4);border-radius:var(--r-lg);background:var(--primary-soft);color:var(--primary);width:100%;text-align:left;min-height:64px}
+.ev-note .txt{flex:1;min-width:0}.ev-note .t1{font-weight:700}.ev-note .t2{font-size:var(--t-sm);opacity:.85}
+.ev-bar{display:flex;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--surface);border-top:1px solid var(--line);flex:none;justify-content:center}
+.ev-bar .btn{flex:1;max-width:280px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-CAL-MONTH" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Sự kiện" data-en="Event" data-ja="予定">Sự kiện</h1>
+    <button class="icon-btn" data-go="SCR-SHARE-EVENT" data-al-vi="Chia sẻ sự kiện" data-al-en="Share event" data-al-ja="予定を共有" aria-label="Chia sẻ sự kiện"><i data-icon="share"></i></button>
+    <button class="icon-btn" id="editTop" data-role-min="editor" data-go="SCR-CAL-EDIT" data-t="up" data-al-vi="Sửa sự kiện" data-al-en="Edit event" data-al-ja="予定を編集" aria-label="Sửa sự kiện"><i data-icon="edit"></i></button>
+    <button class="icon-btn" data-menu="mMoreEv" data-al-vi="Thêm" data-al-en="More" data-al-ja="その他" aria-label="Thêm"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="banner success" role="button" tabindex="0" data-go="SCR-LIVE-START" data-role-min="editor" style="cursor:pointer;min-height:48px"><i data-icon="video" data-c="sm"></i><span data-vi="Họp trực tiếp: cùng vẽ, gõ và xem trên một trang" data-en="Live meeting: draw, type and watch on one page" data-ja="ライブ会議：1つのページで描く・入力する・見る">Họp trực tiếp: cùng vẽ, gõ và xem trên một trang</span><span class="act" data-vi="Bắt đầu" data-en="Start" data-ja="開始">Bắt đầu</span></div>
+  <div class="banner success" role="button" tabindex="0" data-go="SCR-LIVE-JOIN" data-role-max="commenter" style="cursor:pointer;min-height:48px"><i data-icon="video" data-c="sm"></i><span data-vi="Họp trực tiếp: vào xem cuộc họp" data-en="Live meeting: join to watch" data-ja="ライブ会議：参加して見る">Họp trực tiếp: vào xem cuộc họp</span><span class="act" data-vi="Tham gia" data-en="Join" data-ja="参加">Tham gia</span></div>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — đang xem bản đã tải" data-en="Offline — viewing the loaded copy" data-ja="オフライン — 読み込み済みの内容を表示">Ngoại tuyến — đang xem bản đã tải</span></div>
+  <div class="content pad" id="body">
+    <div class="cal-narrow">
+      <div data-state-show="loading">
+        <div class="skel" style="height:150px;border-radius:24px"></div><div class="skel mt4" style="height:72px"></div><div class="skel mt4" style="height:160px"></div>
+      </div>
+      <div data-state-show="error">
+        <div class="empty"><div class="art" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="alert" data-c="lg"></i></div><h3 data-vi="Chưa mở được sự kiện" data-en="Couldn’t open this event" data-ja="予定を開けません">Chưa mở được sự kiện</h3><p data-vi="Sự kiện có thể đã bị xóa hoặc chưa tải về máy." data-en="It may have been deleted or not downloaded yet." data-ja="削除されたか、まだ端末に取得されていない可能性があります。">Sự kiện có thể đã bị xóa hoặc chưa tải về máy.</p><button class="btn tonal" data-back="SCR-CAL-MONTH"><span data-vi="Về lịch" data-en="Back to calendar" data-ja="カレンダーへ戻る">Về lịch</span></button></div>
+      </div>
+      <div data-state-hide="loading error" id="main"></div>
+    </div>
+  </div>
+  <div class="ev-bar" data-role-min="editor" data-state-hide="loading error">
+    <button class="btn primary" id="editBtn" data-go="SCR-CAL-EDIT" data-t="up"><i data-icon="edit" data-c="sm"></i><span data-vi="Sửa" data-en="Edit" data-ja="編集">Sửa</span></button>
+    <button class="btn danger-soft" id="delBtn" data-go="SCR-CAL-DELETE" data-t="up"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa" data-en="Delete" data-ja="削除">Xóa</span></button>
+  </div>
+</div></div>
+
+<div class="menu" id="mMoreEv">
+  <button class="mi" data-toast-vi="Đã nhân bản — mở bản sao để chỉnh" data-toast-en="Duplicated — open the copy to adjust" data-toast-ja="複製しました。コピーを開いて調整できます" data-role-min="editor"><i data-icon="copy"></i><span data-vi="Nhân bản" data-en="Duplicate" data-ja="複製">Nhân bản</span></button>
+  <button class="mi" data-go="SCR-NOTIF-REMINDER"><i data-icon="alarm"></i><span data-vi="Lời nhắc" data-en="Reminder" data-ja="リマインダー">Lời nhắc</span></button>
+  <button class="mi danger" data-go="SCR-CAL-DELETE" data-t="up" data-role-min="editor"><i data-icon="trash"></i><span data-vi="Xóa sự kiện" data-en="Delete event" data-ja="予定を削除">Xóa sự kiện</span></button>
+</div>
+
+<div class="dialog" id="dLink">
+  <h3 data-vi="Mở liên kết?" data-en="Open this link?" data-ja="リンクを開きますか？">Mở liên kết?</h3>
+  <p id="dLinkTxt" style="word-break:break-all"></p>
+  <p class="t-sm muted mt2" data-vi="Liên kết sẽ mở bằng trình duyệt hoặc ứng dụng tương ứng." data-en="It opens in your browser or the matching app." data-ja="ブラウザまたは対応するアプリで開きます。">Liên kết sẽ mở bằng trình duyệt hoặc ứng dụng tương ứng.</p>
+  <div class="d-actions"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" data-close data-toast-vi="Đang mở liên kết…" data-toast-en="Opening link…" data-toast-ja="リンクを開いています…" data-vi="Mở" data-en="Open" data-ja="開く">Mở</button></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params,ev=null,timer=null;
+var t0=Date.now();
+function nowSec(){return 640*60+Math.floor((Date.now()-t0)/1000)}
+function pad(n){return n<10?'0'+n:''+n}
+function getEv(){return P.state==='tz'?CAL.byOid('e2@'+CAL.key(CAL.today)):CAL.current()}
+function ctxBar(e){
+  var h='<div class="ev-day" aria-hidden="true">';
+  CAL.eventsOn(CAL.parse(e.date)).forEach(function(x){if(x.allDay)return;h+='<i class="'+(x.oid===e.oid?'me':'')+'" style="left:'+(x.s/14.4)+'%;width:'+Math.max(.8,(x.e-x.s)/14.4)+'%'+(x.oid===e.oid?';--ec:var(--c'+e.color+')':'')+'"></i>'});
+  return h+'</div>';
+}
+function build(){
+  ev=getEv();if(!ev)return '';
+  var d=CAL.parse(ev.date),tzx=ev.tz&&ev.tz!=='hn',z=CAL.zone(ev.tz||'hn'),h='';
+  h+='<div class="ev-hero" style="--ec:var(--c'+ev.color+')"><h2>'+esc(ev.title)+'</h2><div class="ev-chips">';
+  if(ev.rep&&ev.rep.k!=='none')h+='<span class="badge primary">'+TCN.icon('repeat','sm')+esc(L({vi:'Lặp lại',en:'Repeats',ja:'繰り返し'}))+'</span>';
+  if(ev.allDay)h+='<span class="badge">'+esc(L(CAL.S.allday))+'</span>';
+  h+='<span class="badge"><span style="color:var(--c'+ev.color+')" aria-hidden="true">'+CAL.colors[ev.color-1].g+'</span> '+esc(CAL.cname(ev.color))+'</span>';
+  if(P.offline==='1'&&ev.off)h+='<span class="cal-pend"><i></i>'+esc(L(CAL.S.pending))+'</span>';
+  h+='</div><div id="cd"></div></div>';
+  h+='<div class="ev-sec">';
+  h+='<div class="ev-r">'+TCN.icon('clock')+'<div class="grow"><div class="t1">'+esc(CAL.fmt(d,'full'))+'</div><div class="t1" style="font-variant-numeric:tabular-nums">'+(ev.allDay?esc(L(CAL.S.allday)):esc(CAL.range(ev.s,ev.e))+' <span class="t2">('+esc(CAL.dur(ev.e-ev.s))+')</span>')+'</div>';
+  if(!ev.allDay)h+='<div class="t2">'+esc(L({vi:'Giờ theo máy của bạn · ',en:'Your device time · ',ja:'お使いの端末の時刻 · '})+CAL.zname('hn')+' ('+CAL.utc(420)+')')+'</div>';
+  if(tzx&&!ev.allDay){var w=CAL.fromDev(ev.date,ev.s,ev.tz),diff=CAL.delta(ev.tz)/60;
+    h+='<div class="ev-tz">'+TCN.icon('globe')+'<div class="dual"><span>'+esc(L({vi:'Múi giờ gốc: ',en:'Original time zone: ',ja:'元のタイムゾーン：'})+CAL.zname(z)+' ('+z.ab+', '+CAL.utc(z.off)+')')+'</span><span><b>'+esc(CAL.range(w.s,w.s+ev.e-ev.s))+'</b> '+esc(CAL.zname(z))+' ⇄ <b>'+esc(CAL.range(ev.s,ev.e))+'</b> '+esc(CAL.zname('hn'))+' · '+esc(L({vi:'chênh '+diff+' giờ',en:diff+' h difference',ja:diff+'時間差'}))+'</span></div></div>'}
+  if(!ev.allDay)h+=ctxBar(ev);
+  h+='</div></div>';
+  if(ev.rep&&ev.rep.k!=='none')h+='<div class="ev-r">'+TCN.icon('repeat')+'<div class="grow"><div class="t1">'+esc(CAL.repText(ev.rep,d))+'</div><div class="t2">'+esc(L({vi:'Sửa hoặc xóa sẽ hỏi phạm vi: chỉ lần này, các lần sau hoặc cả chuỗi.',en:'Editing or deleting asks for the scope: this one, following, or all.',ja:'編集・削除時に範囲（この回のみ／以降／すべて）を確認します。'}))+'</div></div></div>';
+  if(ev.loc){var isUrl=/^https?:\/\//.test(ev.loc);h+='<div class="ev-r">'+TCN.icon('map_pin')+'<div class="grow"><div class="t2">'+esc(L({vi:'Địa điểm',en:'Location',ja:'場所'}))+'</div>'+(isUrl?'<button class="ev-link" id="lnk" data-open="dLink">'+esc(ev.loc)+'</button>':'<div class="t1">'+esc(ev.loc)+'</div>')+'</div></div>'}
+  h+='</div>';
+  /* người tham gia */
+  var att=ev.att||[];
+  h+='<div class="ev-sec"><div class="ev-r">'+TCN.icon('users')+'<div class="grow"><div class="t1">'+esc(L({vi:att.length+' người tham gia',en:att.length+(att.length===1?' attendee':' attendees'),ja:'参加者 '+att.length+'人'}))+'</div>';
+  att.slice(0,5).forEach(function(id,i){var u=TCN.user(id);h+='<div class="ev-person">'+TCN.avatar(u,'sm')+'<span class="grow ellipsis">'+esc(u.name)+'</span>'+(i===0?'<span class="badge primary">'+esc(L({vi:'Người tạo',en:'Organizer',ja:'作成者'}))+'</span>':'')+'</div>'});
+  h+='<button class="btn text sm" data-go="SCR-CAL-INVITEES" data-t="up" style="padding-left:0">'+esc(att.length>5?L({vi:'Xem cả '+att.length+' người',en:'See all '+att.length,ja:'全'+att.length+'人を見る'}):L({vi:'Xem danh sách',en:'View list',ja:'リストを見る'}))+'</button></div></div></div>';
+  /* ghi chú sự kiện */
+  if(ev.note)h+='<button class="ev-note" data-go="SCR-EVN-NOTE">'+TCN.icon('note')+'<span class="txt"><span class="t1" style="display:block">'+esc(L({vi:'Mở ghi chú sự kiện',en:'Open event note',ja:'予定のノートを開く'}))+'</span><span class="t2" style="display:block">'+esc(L({vi:'Tờ họp: chương trình, quyết định, việc cần làm',en:'Meeting sheet: agenda, decisions, to-dos',ja:'議事：アジェンダ・決定事項・ToDo'}))+'</span></span>'+TCN.icon('chevron_r')+'</button>';
+  else h+='<div class="ev-sec" style="padding:var(--s3) var(--s4)"><div class="t2 muted">'+esc(L({vi:'Sự kiện này chưa có ghi chú.',en:'This event has no note yet.',ja:'この予定にはまだノートがありません。'}))+'</div><button class="btn tonal sm mt2" data-role-min="editor" data-go="SCR-EVN-NOTE" data-goal="event-note-create">'+TCN.icon('plus','sm')+'<span>'+esc(L({vi:'Tạo ghi chú cho sự kiện',en:'Create note for this event',ja:'予定のノートを作成'}))+'</span></button></div>';
+  h+='<div class="cal-lock mt4" data-role-max="commenter">'+TCN.icon('lock','sm')+'<span>'+esc(L({vi:'Bạn chỉ xem được sự kiện này — không có lệnh Sửa hoặc Xóa.',en:'You can only view this event — no Edit or Delete.',ja:'この予定は閲覧のみです。編集・削除はできません。'}))+'</span></div>';
+  h+='<div style="height:24px"></div>';
+  return h;
+}
+function countdown(){
+  var c=$('#cd');if(!c||!ev)return;
+  if(ev.allDay||CAL.key(CAL.today)!==ev.date){
+    var df=CAL.idx(CAL.parse(ev.date))-CAL.idx(CAL.today);
+    c.innerHTML=df>0?'<div class="ev-cd" style="--ec:var(--c'+ev.color+')"><span class="ring" style="--p:0">'+TCN.icon('calendar','sm')+'</span><span>'+esc(L({vi:'Còn '+df+' ngày',en:'In '+df+(df===1?' day':' days'),ja:'あと'+df+'日'}))+'</span></div>':'';return}
+  var n=nowSec(),s=ev.s*60,e=ev.e*60,html;
+  if(n<s){var r=s-n;html='<span class="ring" style="--p:'+Math.max(0,100-r/36)+'">'+TCN.icon('clock','sm')+'</span><span><span class="t-xs muted" style="display:block">'+esc(L({vi:'Bắt đầu sau',en:'Starts in',ja:'開始まで'}))+'</span><b>'+pad(Math.floor(r/3600))+':'+pad(Math.floor(r%3600/60))+':'+pad(r%60)+'</b></span>'}
+  else if(n<e){html='<span class="ring" style="--p:'+((n-s)/(e-s)*100)+'">'+TCN.icon('play','sm')+'</span><span><span class="t-xs muted" style="display:block">'+esc(L({vi:'Đang diễn ra · còn',en:'In progress · left',ja:'進行中・残り'}))+'</span><b>'+pad(Math.floor((e-n)/60))+':'+pad((e-n)%60)+'</b></span>'}
+  else html='<span class="ring" style="--p:100">'+TCN.icon('check','sm')+'</span><span>'+esc(L({vi:'Đã kết thúc',en:'Ended',ja:'終了しました'}))+'</span>';
+  c.innerHTML='<div class="ev-cd" style="--ec:var(--c'+ev.color+')">'+html+'</div>';
+}
+function draw(){
+  TCN.render('#main',build());countdown();
+}
+function seed(){if(ev)CAL.saveDraft(CAL.draftFromEvent(ev),{_fresh:true})}
+['editTop','editBtn'].forEach(function(id){$('#'+id).addEventListener('click',seed)});
+document.addEventListener('click',function(e){var l=e.target.closest('#lnk');if(l)$('#dLinkTxt').textContent=ev.loc});
+window.addEventListener('tcn:params',draw);
+draw();
+clearInterval(timer);timer=setInterval(countdown,1000);
+})();
+</script>
+</body>
+</html>

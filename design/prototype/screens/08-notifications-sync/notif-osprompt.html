@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hộp thoại quyền của hệ điều hành</title>
+<meta name="scr-id" content="SCR-NOTIF-OSPROMPT">
+<meta name="scr-title" content="Hộp thoại quyền của hệ điều hành">
+<meta name="scr-area" content="08-notifications-sync">
+<meta name="scr-us" content="US-1001">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.n8-page{max-width:640px;margin:0 auto;width:100%}
+.n8-group{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.n8-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3) var(--s4);position:relative;width:100%;text-align:left}
+.n8-row+.n8-row{box-shadow:inset 0 1px 0 var(--line)}
+button.n8-row:active{background:var(--surface-2)}
+.n8-row .txt{flex:1;min-width:0}.n8-row .t1{font-weight:620}.n8-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.n8-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+.n8-ico.amber{background:var(--accent-soft);color:var(--warn)}.n8-ico.blue{background:var(--info-soft);color:var(--info)}.n8-ico.rose{background:var(--danger-soft);color:var(--danger)}.n8-ico.green{background:var(--success-soft);color:var(--success)}.n8-ico.grey{background:var(--surface-2);color:var(--ink-2)}
+.n8-h{padding:var(--s5) var(--s5) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.n8-foot{padding:var(--s2) var(--s5) 0;font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
+.n8-bar{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none}
+.n8-bar .btn{flex:1 1 140px}
+.n8-bar.col{flex-direction:column;align-items:stretch}.n8-bar.col .btn{flex:none}
+.n8-art{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;margin:var(--s4) auto var(--s3);background:var(--primary-soft);color:var(--primary);position:relative}
+.n8-art.amber{background:var(--accent-soft);color:var(--warn)}.n8-art.rose{background:var(--danger-soft);color:var(--danger)}.n8-art.blue{background:var(--info-soft);color:var(--info)}.n8-art.green{background:var(--success-soft);color:var(--success)}
+.n8-title{font-size:var(--t-title);font-weight:760;letter-spacing:-.01em;line-height:1.25;text-align:center;padding:0 var(--s5)}
+.n8-lead{color:var(--ink-2);text-align:center;padding:var(--s2) var(--s6) 0;line-height:1.5}
+.n8-card{margin:0 var(--s4);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.n8-note{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s3) var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:560;line-height:1.45}
+.n8-note.warn{background:var(--warn-soft);color:var(--warn)}.n8-note.danger{background:var(--danger-soft);color:var(--danger)}.n8-note.ok{background:var(--success-soft);color:var(--success)}
+.n8-note .ic{margin-top:1px}
+.n8-in{animation:n8in var(--dur-3) var(--ease) both}
+@keyframes n8in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.n8-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.n8-st.wait{background:var(--warn-soft);color:var(--warn)}.n8-st.send{background:var(--info-soft);color:var(--info)}.n8-st.done{background:var(--success-soft);color:var(--success)}.n8-st.bad{background:var(--danger-soft);color:var(--danger)}
+.n8-sticky-top{position:sticky;top:0;z-index:5}
+@media (prefers-reduced-motion:reduce){.n8-in{animation:none}}
+.segmented button{min-height:44px}
+
+</style>
+<style>
+.os-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--s4);z-index:5}
+.os-dim{position:absolute;inset:0;background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
+.os-bgapp{position:absolute;inset:0;padding:var(--s6) var(--s4);filter:saturate(.8)}
+.os-bgapp .bar{height:14px;border-radius:7px;background:var(--surface-3);margin-bottom:var(--s3)}
+.os-ios{position:relative;width:min(270px,100%);border-radius:14px;background:rgba(245,245,247,.96);color:#111;text-align:center;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:osPop var(--dur-3) var(--ease-spring) both}
+:root[data-theme="dark"] .os-ios{background:rgba(44,44,46,.96);color:#f2f2f2}
+.os-ios .in{padding:20px 16px 16px}.os-ios h2{font-size:17px;font-weight:600;margin:0 0 4px;line-height:1.25}.os-ios p{font-size:13px;margin:0;line-height:1.35;opacity:.85}
+.os-ios .bt{display:flex;flex-direction:column;border-top:1px solid rgba(128,128,128,.35)}
+.os-ios .bt button{min-height:48px;font-size:17px;color:#0a84ff;border-top:1px solid rgba(128,128,128,.35)}
+.os-ios .bt button:first-child{border-top:0}.os-ios .bt button.b{font-weight:600}
+.os-and{position:relative;width:min(312px,100%);border-radius:28px;background:#fdfbff;color:#1b1b1f;padding:24px 24px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:osPop var(--dur-3) var(--ease-spring) both}
+:root[data-theme="dark"] .os-and{background:#2b2930;color:#e6e0e9}
+.os-and .ic0{width:32px;height:32px;margin:0 auto 12px;display:block;color:#6750a4}
+:root[data-theme="dark"] .os-and .ic0{color:#d0bcff}
+.os-and h2{font-size:22px;font-weight:400;text-align:center;margin:0 0 16px;line-height:1.3}
+.os-and .bt{display:flex;flex-direction:column;gap:4px}
+.os-and .bt button{min-height:48px;border-radius:24px;border:1px solid rgba(128,128,128,.4);color:#6750a4;font-weight:500;font-size:14px}
+:root[data-theme="dark"] .os-and .bt button{color:#d0bcff}
+.os-and .bt button.b{background:#6750a4;color:#fff;border-color:transparent}
+:root[data-theme="dark"] .os-and .bt button.b{background:#d0bcff;color:#381e72}
+@keyframes osPop{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
+.os-cap{position:absolute;left:var(--s4);right:var(--s4);bottom:calc(var(--s4) + var(--safe-bottom));z-index:6;display:flex;gap:var(--s3);align-items:flex-start;background:var(--surface);border-radius:var(--r-lg);padding:var(--s3) var(--s4);box-shadow:var(--shadow-2);font-size:var(--t-sm);color:var(--ink-2);max-width:560px;margin:0 auto}
+.os-top{position:absolute;top:calc(var(--s2) + var(--safe-top));left:0;right:0;z-index:7;display:flex;justify-content:center}
+.os-top .segmented{width:min(240px,calc(100% - 32px));background:rgba(255,255,255,.88)}
+:root[data-theme="dark"] .os-top .segmented{background:rgba(40,44,48,.9)}
+.os-shake{animation:osShake .4s}
+@keyframes osShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <div class="os-bgapp" aria-hidden="true">
+    <div class="bar" style="width:46%;height:26px"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:72%"></div><div class="bar" style="width:84%"></div>
+    <div class="bar" style="width:60%;margin-top:var(--s6)"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:50%"></div>
+  </div>
+  <div class="os-dim"></div>
+  <div class="os-top"><div class="segmented" id="osSeg"><button class="on" data-os="ios">iOS</button><button data-os="and">Android</button></div></div>
+  <div class="os-wrap" id="osWrap"></div>
+  <div class="os-cap"><i data-icon="info" data-c="sm"></i><span><span data-vi="Đây là hộp thoại của hệ điều hành — app không sửa được chữ. Chạm một nút để thử cả hai kết quả." data-en="This is the system dialog — the app can’t change its wording. Tap a button to try either outcome." data-ja="これは端末のシステムダイアログで、アプリは文言を変えられません。どちらかのボタンを試してください。">Đây là hộp thoại của hệ điều hành — app không sửa được chữ. Chạm một nút để thử cả hai kết quả.</span></span></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+var N8={
+ t:function(a,b,c){return TCN.t({vi:a,en:b,ja:c})},
+ ls:function(k,v){try{if(v===undefined)return localStorage.getItem('tcnp-n8-'+k);localStorage.setItem('tcnp-n8-'+k,v)}catch(e){return null}},
+ sleep:function(ms){return new Promise(function(r){setTimeout(r,TCN.params.motion==='1'?Math.min(ms,30):ms)})},
+ ms:function(n){return TCN.params.motion==='1'?0:n},
+ off:function(){return TCN.params.offline==='1'},
+ date:function(){return N8.t('Chủ nhật, 25 tháng 10','Sunday, October 25','10月25日（日）')}
+};
+
+</script>
+<script>
+(function(){
+var t=N8.t,plat='ios';
+function iosHtml(){return '<div class="os-ios" role="alertdialog" aria-labelledby="osTi"><div class="in"><h2 id="osTi">'+t('“Team Notes” muốn gửi thông báo cho bạn','“Team Notes” Would Like to Send You Notifications','“Team Notes”は通知を送信します。よろしいですか？')+'</h2><p>'+t('Thông báo có thể gồm cảnh báo, âm thanh và huy hiệu biểu tượng. Bạn đổi được trong Cài đặt.','Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.','通知にはアラート、サウンド、アイコンバッジが含まれる場合があります。「設定」で変更できます。')+'</p></div><div class="bt"><button data-r="deny">'+t('Không cho phép','Don’t Allow','許可しない')+'</button><button class="b" data-r="allow">'+t('Cho phép','Allow','許可')+'</button></div></div>'}
+function andHtml(){return '<div class="os-and" role="alertdialog" aria-labelledby="osTa"><svg class="ic0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><h2 id="osTa">'+t('Cho phép Team Notes gửi thông báo cho bạn?','Allow Team Notes to send you notifications?','Team Notes に通知の送信を許可しますか？')+'</h2><div class="bt"><button class="b" data-r="allow">'+t('Cho phép','Allow','許可')+'</button><button data-r="deny">'+t('Không cho phép','Don’t allow','許可しない')+'</button></div></div>'}
+function draw(){var w=document.getElementById('osWrap');w.innerHTML=plat==='ios'?iosHtml():andHtml();document.querySelectorAll('#osSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-os')===plat)})}
+document.addEventListener('click',function(e){
+ var s=e.target.closest('#osSeg button');if(s){plat=s.getAttribute('data-os');draw();return}
+ var b=e.target.closest('[data-r]');if(!b)return;var r=b.getAttribute('data-r');
+ if(r==='allow'){N8.ls('perm','granted');TCN.goal('notif-permission-granted');TCN.toast({vi:'Đã cho phép thông báo',en:'Notifications allowed',ja:'通知を許可しました'});setTimeout(function(){TCN.go('SCR-NOTIF-SETTINGS','push')},N8.ms(500))}
+ else{N8.ls('perm','denied');TCN.toast({vi:'Không sao — app vẫn dùng đủ tính năng',en:'No problem — the app still works fully',ja:'大丈夫です。アプリは通常どおり使えます'});setTimeout(function(){TCN.go('SCR-NOTIF-DENIED','push')},N8.ms(600))}
+});
+window.addEventListener('tcn:params',draw);draw();
+})();
+</script>
+</body>
+</html>

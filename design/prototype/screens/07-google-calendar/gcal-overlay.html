@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lịch có lớp Google</title>
+<meta name="scr-id" content="SCR-GCAL-OVERLAY">
+<meta name="scr-title" content="Lịch có lớp Google (chỉ mình tôi thấy)">
+<meta name="scr-area" content="07-google-calendar">
+<meta name="scr-us" content="US-0902,US-0903">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty,loading,offline,nocache,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+body.wide .sheet:not(.show){opacity:0;pointer-events:none}
+#sc{padding-inline:max(0px,calc((100% - 720px)/2))}
+.od-tl .ev{text-align:left}
+.od-ctl{display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4) var(--s3);flex-wrap:wrap}
+.od-ctl .segmented{width:168px;flex:none}
+.od-layer{margin-left:auto;display:flex;align-items:center;gap:var(--s1);padding:2px 4px 2px 12px;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);min-height:48px;transition:box-shadow var(--dur-2),background var(--dur-2)}
+.od-layer.on{box-shadow:inset 0 0 0 1.5px var(--info);background:var(--info-soft)}
+.od-layer .lb{font-weight:700;font-size:var(--t-sm);display:flex;align-items:center;gap:6px;min-height:44px}
+.od-g-badge{width:20px;height:20px;border-radius:50%;background:var(--surface);color:#3c4043;font:800 12px/1 var(--font);display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px var(--info);flex:none}
+:root[data-theme="dark"] .od-g-badge{color:var(--ink)}
+.od-status{margin:0 var(--s4) var(--s3);flex-wrap:wrap;display:flex;gap:var(--s2);align-items:center;padding:var(--s2) var(--s3);border-radius:var(--r-md);font-size:var(--t-sm);font-weight:600;background:var(--info-soft);color:var(--info)}
+.od-status.warn{background:var(--warn-soft);color:var(--warn)}.od-status.danger{background:var(--danger-soft);color:var(--danger)}
+.od-status .act{margin-left:auto;font-weight:750;min-height:44px;display:flex;align-items:center;padding:0 var(--s2);flex:none}
+/* tháng */
+.od-grid .day{transition:background var(--dur-2)}
+.od-grid .day:active{background:var(--surface-2)}
+.od-grid .dots{flex-wrap:nowrap;justify-content:center}
+.dots i.gd{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--info);transition:opacity var(--dur-3),transform var(--dur-3) var(--ease)}
+body.od-off .dots i.gd,body.od-off .od-rd i.gd{opacity:0;transform:scale(0)}
+.od-ribbon{display:none;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 var(--s2) var(--s3)}
+.od-rd{flex:none;min-width:52px;min-height:76px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:650}
+.od-rd .w{font-size:var(--t-xs);color:var(--ink-3)}.od-rd .n{font-size:var(--t-h);font-weight:750}
+.od-rd .dd{display:flex;gap:3px;height:6px}.od-rd .dd i{width:6px;height:6px;border-radius:50%}
+.od-rd .dd i.gd{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--info)}
+.od-rd.today .n{color:var(--warn)}.od-rd.today.sel .n{color:inherit}.od-rd.sel{background:var(--primary);color:var(--primary-ink);box-shadow:none}.od-rd.sel .w{color:inherit;opacity:.8}.od-rd.sel .dd i.gd{box-shadow:inset 0 0 0 1.5px currentColor}
+@media (max-width:339px){.od-ribbon{display:flex}.od-grid,.od-dow{display:none}}
+.od-agh{display:flex;align-items:baseline;gap:var(--s2);padding:var(--s4) var(--s4) var(--s2)}
+.od-agh .d{font-size:var(--t-title);font-weight:760}.od-agh .m{font-size:var(--t-sm);color:var(--ink-3)}
+.od-rows{display:flex;flex-direction:column;padding:0 var(--s4)}
+.od-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s3);margin-bottom:var(--s2);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-align:left;width:100%;max-height:110px;transition:max-height var(--dur-3) var(--ease),opacity var(--dur-3),margin var(--dur-3),padding var(--dur-3),transform var(--dur-3) var(--ease);overflow:hidden}
+.od-row:active{background:var(--surface-2)}
+.od-row .txt{flex:1;min-width:0}.od-row .t1{font-weight:650}.od-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.od-row.goo{background:transparent;box-shadow:none;border:2px dashed var(--info);color:var(--ink)}
+.od-row.goo .t1{color:var(--info)}
+body.od-off .od-row.goo{max-height:0;opacity:0;margin:0;padding-top:0;padding-bottom:0;min-height:0;border-width:0;transform:translateX(24px);pointer-events:none}
+.od-row.stale{opacity:.5;border-style:dotted}
+.od-tag{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:700;padding:2px 8px;border-radius:var(--r-pill);background:var(--info-soft);color:var(--info);white-space:nowrap}
+.od-tag.stale{background:var(--warn-soft);color:var(--warn)}
+.od-empty-day{padding:var(--s4);text-align:center;color:var(--ink-3);font-size:var(--t-sm)}
+/* ngày */
+.od-tl{position:relative;margin:0 var(--s2) var(--s6)}
+.od-tl .ev{transition:left var(--dur-3) var(--ease),right var(--dur-3) var(--ease),opacity var(--dur-3),transform var(--dur-3) var(--ease)}
+.od-tl .ev.team{left:56px;right:8px}
+.od-tl.g-on .ev.team{right:calc(8px + (100% - 64px) * .47)}
+.od-tl .ev.goo{left:calc(56px + (100% - 64px) * .55);right:8px;background:var(--surface);color:var(--info);border:2px dashed var(--info);border-left-width:2px;box-shadow:none;opacity:0;transform:scale(.92);pointer-events:none}
+.od-tl.g-on .ev.goo{opacity:1;transform:none;pointer-events:auto}
+.od-tl .ev.goo.stale{opacity:.45;border-style:dotted}
+.od-tl .ev .et{display:block}
+.od-tl .ev.skeleton{border:0;background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 37%,var(--surface-2) 63%);background-size:400% 100%;animation:shimmer 1.4s infinite;color:transparent}
+.od-tl .lane-h{position:sticky;top:0;z-index:6;display:flex;margin-left:56px;margin-right:8px;font-size:var(--t-xs);font-weight:700;color:var(--ink-3);gap:var(--s2);height:30px;box-sizing:border-box;padding:2px 0 6px;background:var(--bg)}
+.od-tl .lane-h span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.od-tl .lane-h .lg{opacity:0;transition:opacity var(--dur-3);color:var(--info)}
+.od-tl.g-on .lane-h .lg{opacity:1}
+.od-tl .now-line{left:46px}
+/* riêng tư */
+.od-priv{margin:var(--s6) var(--s4) var(--s4)}
+.od-priv h3{font-size:var(--t-h);font-weight:700;display:flex;gap:var(--s2);align-items:center}
+.od-who{display:flex;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
+.od-who button{display:flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s3) 0 6px;border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-sm);font-weight:650;transition:all var(--dur-2)}
+.od-who button.on{background:var(--primary-soft);box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--primary)}
+.od-who .eye{margin-left:2px;color:var(--ink-3)}.od-who button.on .eye{color:inherit}
+.od-conn{margin:var(--s4);text-align:center}
+.od-sk{height:56px;margin:0 var(--s4) var(--s2);border-radius:var(--r-md)}
+.od-sheet-hd{display:flex;gap:var(--s3);align-items:flex-start}
+.od-sheet-hd .od-g-badge{width:36px;height:36px;font-size:20px;margin-top:2px}
+.od-dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s3) var(--s3);margin:var(--s4) 0;align-items:start}
+.od-dl svg{color:var(--ink-3)}
+.od-ro{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2)}
+.od-cal-r{display:flex;align-items:center;gap:var(--s3);min-height:56px}
+.od-cal-r .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.fab.od-fab{bottom:calc(var(--s4) + var(--safe-bottom))}
+@keyframes od-spin{to{transform:rotate(360deg)}}
+.spin svg{animation:od-spin .8s linear infinite}
+</style>
+</head>
+<body data-shell="calendar">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" id="prev" data-toast-vi="Bản prototype chỉ có tháng 10/2026" data-toast-en="This prototype only has October 2026" data-toast-ja="このプロトタイプは2026年10月のみです" data-al-vi="Tháng trước" data-al-en="Previous month" data-al-ja="前の月" aria-label="Tháng trước"><i data-icon="chevron_l"></i></button>
+    <h1 class="title" id="mTitle" style="text-align:center">Tháng 10, 2026</h1>
+    <button class="icon-btn" id="next" data-toast-vi="Bản prototype chỉ có tháng 10/2026" data-toast-en="This prototype only has October 2026" data-toast-ja="このプロトタイプは2026年10月のみです" data-al-vi="Tháng sau" data-al-en="Next month" data-al-ja="次の月" aria-label="Tháng sau"><i data-icon="chevron_r"></i></button>
+    <button class="icon-btn" data-open="mLayer" data-al-vi="Cài đặt lớp Lịch Google" data-al-en="Google Calendar layer settings" data-al-ja="Googleカレンダーのレイヤー設定" aria-label="Cài đặt lớp Lịch Google"><i data-icon="filter"></i></button>
+  </header>
+
+  <div class="content nopad-bottom" id="sc">
+    <div class="od-ctl">
+      <div class="segmented" id="vw"><button class="on" data-pane="pMonth" data-vi="Tháng" data-en="Month" data-ja="月">Tháng</button><button data-pane="pDay" data-vi="Ngày" data-en="Day" data-ja="日">Ngày</button></div>
+      <div class="od-layer on" id="layerCtl"><span class="lb"><span class="od-g-badge">G</span><span data-vi="Lịch Google" data-en="Google" data-ja="Google">Lịch Google</span></span><span class="switch-hit"><span class="switch on" id="gSw" data-sync="gl" role="switch" aria-checked="true" tabindex="0" data-al-vi="Bật hoặc tắt lớp Lịch Google" data-al-en="Show or hide the Google Calendar layer" data-al-ja="Googleカレンダーのレイヤーの表示／非表示" aria-label="Bật hoặc tắt lớp Lịch Google"></span></span></div>
+    </div>
+    <div id="status"></div>
+
+    <div class="pane" id="pMonth" data-in="vw">
+      <div class="month-grid od-dow" id="dow"></div>
+      <div class="month-grid od-grid" id="grid"></div>
+      <div class="od-ribbon" id="ribbon"></div>
+      <div id="ag"></div>
+    </div>
+    <div class="pane hide" id="pDay" data-in="vw">
+      <div id="dayHd"></div>
+      <div class="od-tl tl g-on" id="tl"></div>
+    </div>
+
+    <div class="card od-priv" id="priv">
+      <h3><i data-icon="eye_off"></i><span data-vi="Ai thấy lịch Google của bạn?" data-en="Who can see your Google events?" data-ja="Googleの予定は誰に見える？">Ai thấy lịch Google của bạn?</span></h3>
+      <p class="t-sm soft mt2" data-vi="Chỉ mình bạn. Đồng đội và cả quản trị viên đều không thấy. Thử xem lịch như người khác:" data-en="Only you. Teammates and even admins can’t. Try viewing the calendar as someone else:" data-ja="見えるのはあなただけ。チームメンバーや管理者にも見えません。他の人として表示してみましょう：">Chỉ mình bạn. Đồng đội và cả quản trị viên đều không thấy. Thử xem lịch như người khác:</p>
+      <div class="od-who" id="who"></div>
+    </div>
+    <div style="height:96px"></div>
+  </div>
+  <button class="fab" data-role-min="editor" data-go="SCR-CAL-QUICK" data-t="up" data-al-vi="Tạo sự kiện" data-al-en="Create event" data-al-ja="予定を作成" aria-label="Tạo sự kiện"><i data-icon="plus"></i></button>
+</div></div>
+
+<!-- Chi tiết sự kiện Google: chỉ đọc -->
+<div class="sheet" id="mG"><div class="grab"></div>
+  <div class="sheet-body" id="mGb"></div>
+  <div class="sheet-actions"><button class="btn outline" data-toast-vi="Mở app Lịch Google (mô phỏng)" data-toast-en="Opening the Google Calendar app (simulated)" data-toast-ja="Googleカレンダーアプリを開きます（模擬）"><i data-icon="arrow_r" data-c="sm"></i><span data-vi="Mở trong Lịch Google" data-en="Open in Google Calendar" data-ja="Googleカレンダーで開く">Mở trong Lịch Google</span></button><button class="btn tonal" data-close data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</button></div>
+</div>
+<!-- Cài đặt lớp -->
+<div class="sheet" id="mLayer"><div class="grab"></div>
+  <div class="sheet-h row"><span class="od-g-badge" style="width:32px;height:32px;font-size:18px">G</span><span class="grow" data-vi="Lớp Lịch Google" data-en="Google Calendar layer" data-ja="Googleカレンダーのレイヤー">Lớp Lịch Google</span></div>
+  <div class="sheet-body">
+    <div class="od-cal-r"><div class="grow"><div class="bold" data-vi="Hiện lớp Google trên Lịch" data-en="Show Google layer in Calendar" data-ja="カレンダーにGoogleのレイヤーを表示">Hiện lớp Google trên Lịch</div><div class="t-sm muted" data-vi="Chỉ trên máy này, theo tài khoản của bạn" data-en="On this device only, for your account" data-ja="この端末のみ・あなたのアカウント用">Chỉ trên máy này, theo tài khoản của bạn</div></div><span class="switch-hit"><span class="switch on" data-sync="gl" role="switch" aria-checked="true" tabindex="0"></span></span></div>
+    <div class="divider"></div>
+    <div id="calRows"></div>
+    <div class="banner mt4" style="border-radius:var(--r-md)"><i data-icon="clock" data-c="sm"></i><span id="lastUp"></span><button class="act" id="refBtn"><span data-vi="Làm mới" data-en="Refresh" data-ja="更新">Làm mới</span></button></div>
+    <div class="col mt4"><button class="btn outline block" data-go="SCR-GCAL-DISCONNECT"><i data-icon="logout" data-c="sm"></i><span data-vi="Quản lý kết nối" data-en="Manage connection" data-ja="連携を管理">Quản lý kết nối</span></button></div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,$=TCN.$,$$=TCN.$$,D=TCN.data;
+function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+var TODAY=25,sel=25,layer=true,who='me',vw='month';
+var CALS=[{n:'Quân Phạm',c:'#2563EB',on:true},{n:'Gia đình',c:'#16A34A',on:true},{n:'日本の祝日',c:'#EA580C',on:false}];
+/* mẫu sự kiện (đa văn hóa) */
+var TP=[ // team
+ {t:'Họp kế hoạch quý 4',s:'09:00',e:'10:00',c:1,l:'Phòng Sen · 3F'},{t:'Gặp khách hàng Kuma',s:'11:30',e:'12:30',c:3,l:'Google Meet'},
+ {t:'Review thiết kế màn hình',s:'15:00',e:'16:15',c:2,l:''},{t:'Retro sprint 13',s:'16:30',e:'17:30',c:4,l:'Phòng Sen · 3F'}];
+var GP=[ // google
+ {t:{vi:'Khám răng — Nha khoa Sakura',en:'Dentist — Sakura Dental',ja:'歯医者 — さくら歯科'},s:'15:00',e:'16:15',l:'Quận 1, TP.HCM',c:0},
+ {t:{vi:'Đón con ở trường',en:'School pickup',ja:'子どものお迎え'},s:'17:00',e:'17:45',l:'Trường Hoa Sen',c:1},
+ {t:{vi:'Ăn trưa với bạn cũ',en:'Lunch with an old friend',ja:'旧友とランチ'},s:'12:00',e:'13:00',l:'渋谷',c:0},
+ {t:{vi:'Yoga buổi tối',en:'Evening yoga',ja:'夜のヨガ'},s:'19:00',e:'20:00',l:'Lotus Studio',c:1},
+ {t:{vi:'Cà phê với anh Hùng',en:'Coffee with Hung',ja:'ハンさんとコーヒー'},s:'08:00',e:'08:45',l:'The Coffee House',c:0},
+ {t:{vi:'Nhớ trả sách thư viện',en:'Return library books',ja:'図書館の本を返却'},s:'13:30',e:'14:00',l:'',c:0}];
+var TM={1:[1],5:[2],8:[3],12:[1],15:[2,3],19:[1],22:[3],25:[0,1,2,3],26:[0,1],28:[3],30:[2]};
+var GM={3:[4],7:[2],10:[5],14:[3],17:[1],21:[2],24:[4],25:[0,1],26:[5],29:[3]};
+function teamOf(d){return (TM[d]||[]).map(function(i){return TP[i]})}
+function gooOf(d){if(P.state==='nocache')return [];return (GM[d]||[]).filter(function(i){return CALS[GP[i].c].on}).map(function(i){var g=GP[i];return {t:T(g.t.vi,g.t.en,g.t.ja),s:g.s,e:g.e,l:g.l,c:g.c,i:i}})}
+function flags(){
+  var st=P.state,off=P.offline==='1'||st==='offline'||st==='nocache';
+  var connected=st!=='empty';
+  return {st:st,off:off,connected:connected,stale:st==='error',loading:st==='loading',on:connected&&layer&&who==='me'}
+}
+function hm(s){var a=s.split(':');return +a[0]+a[1]/60}
+function dowIdx(d){return (d+2)%7} /* 1/10/2026 = Thứ Năm; 0 = Thứ Hai */
+var DOW={vi:['T2','T3','T4','T5','T6','T7','CN'],en:['M','T','W','T','F','S','S'],ja:['月','火','水','木','金','土','日']};
+var DOWL={vi:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ Nhật'],en:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],ja:['月曜日','火曜日','水曜日','木曜日','金曜日','土曜日','日曜日']};
+function dowName(d,l){return DOWL[P.lang||'vi'][dowIdx(d)]}
+function dots(d,f){var h='';teamOf(d).slice(0,3).forEach(function(e){h+='<i style="background:var(--c'+e.c+')"></i>'});if(gooOf(d).length&&f.connected)h+='<i class="gd"></i>';return h}
+function render(){
+  var f=flags();
+  document.body.classList.toggle('od-off',!f.on);
+  $('#mTitle').textContent=window.innerWidth<340?T('10/2026','Oct 2026','2026年10月'):T('Tháng 10, 2026','October 2026','2026年10月');
+  /* điều khiển lớp */
+  var lc=$('#layerCtl');lc.style.display=f.connected?'':'none';lc.classList.toggle('on',f.on);
+  if(who!=='me')lc.classList.remove('on');
+  $$('[data-sync="gl"]').forEach(function(s){s.classList.toggle('on',layer);s.setAttribute('aria-checked',layer)});
+  $('#gSw').parentNode.style.pointerEvents=who==='me'?'':'none';lc.style.opacity=who==='me'?'':'.5';
+  /* trạng thái */
+  var s='';
+  if(who!=='me'){var u=TCN.user(who);s='<div class="od-status"><i data-icon="eye_off" data-c="sm"></i><span>'+T('Đang xem lịch như '+u.name+' — bạn không thấy lịch Google của '+TCN.user('u1').name.split(' ')[1]+'.','Viewing as '+u.name+' — you can’t see '+TCN.user('u1').name.split(' ')[1]+'’s Google events.',u.name+'さんとして表示中 — '+TCN.user('u1').name.split(' ')[1]+'さんのGoogleの予定は見えません。')+'</span></div>'}
+  else if(f.stale){s='<div class="od-status danger"><i data-icon="alert" data-c="sm"></i><span>'+T('Kết nối Lịch Google đã hết hiệu lực — sự kiện Google có thể đã cũ.','The Google Calendar connection has expired — Google events may be out of date.','Googleカレンダーの連携が失効しました。Googleの予定は古い可能性があります。')+'</span><button class="act" data-go="SCR-GCAL-ERROR">'+T('Kết nối lại','Reconnect','再連携')+'</button></div>'}
+  else if(f.loading){s='<div class="od-status"><span class="spin"><i data-icon="refresh" data-c="sm"></i></span><span>'+T('Đang lấy lịch Google…','Fetching Google Calendar…','Googleカレンダーを取得中…')+'</span></div>'}
+  else if(f.off&&f.connected){s='<div class="od-status warn"><i data-icon="cloud_off" data-c="sm"></i><span>'+(P.state==='nocache'?T('Ngoại tuyến — chưa có dữ liệu Google trên máy này.','Offline — no Google data on this device yet.','オフライン — この端末にはまだGoogleのデータがありません。'):T('Ngoại tuyến — hiện lịch Google đã lưu, cập nhật lần cuối 10:42.','Offline — showing saved Google events, last updated 10:42.','オフライン — 保存済みのGoogleの予定を表示中（最終更新 10:42）。'))+'</span></div>'}
+  else if(!f.connected){s='<div class="card tint" style="margin:0 var(--s4) var(--s3)"><div class="row"><span class="od-g-badge" style="width:36px;height:36px;font-size:20px">G</span><div class="grow"><div class="bold">'+T('Xem Lịch Google cạnh lịch của team','See Google Calendar next to your team calendar','Googleカレンダーをチームのカレンダーと並べて表示')+'</div><div class="t-sm soft">'+T('Chỉ đọc, chỉ mình bạn thấy.','Read-only, only you can see it.','読み取り専用・あなただけに表示。')+'</div></div></div><button class="btn primary block mt4" data-go="SCR-GCAL-CONNECT">'+T('Kết nối Lịch Google','Connect Google Calendar','Googleカレンダーを連携')+'</button></div>'}
+  TCN.render('#status',s);
+  /* tháng */
+  var dw='';DOW[P.lang||'vi'].forEach(function(x){dw+='<div class="dow">'+x+'</div>'});TCN.render('#dow',dw);
+  var g='',rb='';
+  for(var i=0;i<dowIdx(1);i++){var pd=30-(dowIdx(1)-1-i);g+='<div class="day out" aria-hidden="true"><span class="n">'+pd+'</span></div>'}
+  for(var d=1;d<=31;d++){
+    var cls='day'+(d===TODAY?' today':'')+(d===sel?' sel':'');
+    g+='<button class="'+cls+'" data-d="'+d+'" aria-label="'+d+'"><span class="n">'+d+'</span><span class="dots">'+dots(d,f)+'</span></button>';
+    rb+='<button class="od-rd'+(d===TODAY?' today':'')+(d===sel?' sel':'')+'" data-d="'+d+'"><span class="w">'+DOW[P.lang||'vi'][dowIdx(d)]+'</span><span class="n">'+d+'</span><span class="dd">'+dots(d,f)+'</span></button>';
+  }
+  var rest=(7-(dowIdx(1)+31)%7)%7;for(var k=1;k<=rest;k++)g+='<div class="day out" aria-hidden="true"><span class="n">'+k+'</span></div>';
+  TCN.render('#grid',g);TCN.render('#ribbon',rb);var rs=$('.od-rd.sel');if(rs&&$('#ribbon').scrollWidth>$('#ribbon').clientWidth)$('#ribbon').scrollLeft=rs.offsetLeft-($('#ribbon').clientWidth-rs.offsetWidth)/2;
+  agenda(f);dayView(f);who_();layerSheet(f);
+}
+function agenda(f){
+  var d=sel,tm=teamOf(d).map(function(e){return {k:'t',e:e,s:hm(e.s)}});
+  var gm=f.connected?gooOf(d).map(function(e){return {k:'g',e:e,s:hm(e.s)}}):[];
+  var all=tm.concat(gm).sort(function(a,b){return a.s-b.s});
+  var h='<div class="od-agh"><span class="d">'+d+'</span><span class="m">'+dowName(d)+(d===TODAY?' · '+T('Hôm nay','Today','今日'):'')+'</span></div><div class="od-rows">';
+  if(f.loading&&f.connected){h+='<div class="skel od-sk"></div>'}
+  all.forEach(function(x){
+    var e=x.e;
+    if(x.k==='t'){h+='<button class="od-row" data-go="SCR-CAL-EVENT"><span class="ev-bar" style="background:var(--c'+e.c+');min-height:36px"></span><span class="txt"><span class="t1">'+e.t+'</span><br><span class="t2">'+e.s+'–'+e.e+(e.l?' · '+e.l:'')+'</span></span></button>'}
+    else{h+='<button class="od-row goo g-ev'+(f.stale?' stale':'')+'" data-open="mG" data-i="'+e.i+'"><span class="od-g-badge">G</span><span class="txt"><span class="t1">'+e.t+'</span><br><span class="t2">'+e.s+'–'+e.e+(e.l?' · '+e.l:'')+'</span><br><span class="od-tag'+(f.stale?' stale':'')+'" style="margin-top:4px"><i data-icon="'+(f.stale?'alert':'eye_off')+'" data-c="sm"></i>'+(f.stale?T('Có thể đã cũ','May be old','古い可能性'):T('Chỉ mình bạn','Only you','自分のみ'))+'</span></span></button>'}
+  });
+  if(!all.length&&!(f.loading&&f.connected))h+='<div class="od-empty-day">'+T('Không có sự kiện nào trong ngày này.','Nothing scheduled this day.','この日の予定はありません。')+'</div>';
+  h+='</div>';
+  TCN.render('#ag',h);
+}
+function dayView(f){
+  var d=sel,H0=8,H1=20,h='';
+  var hd='<div class="od-agh"><span class="d">'+d+'</span><span class="m">'+dowName(d)+' · '+T('Tháng 10','Oct','10月')+'</span></div>';
+  TCN.render('#dayHd',hd);
+  h+='<div class="lane-h"><span>'+T('Không gian làm việc','Workspace','ワークスペース')+'</span><span class="lg">'+T('Google · chỉ bạn','Google · only you','Google・自分のみ')+'</span></div>';
+  for(var x=H0;x<H1;x++)h+='<div class="tl-hour"><div class="hl">'+(x<10?'0':'')+x+':00</div><div class="hb"></div></div>';
+  function pos(s,e){return 'top:'+(30+(hm(s)-H0)*64)+'px;height:'+Math.max(30,(hm(e)-hm(s))*64-3)+'px'}
+  teamOf(d).forEach(function(e){h+='<button class="ev team" data-go="SCR-CAL-EVENT" style="'+pos(e.s,e.e)+';background:var(--c'+e.c+')">'+e.t+'<span class="et">'+e.s+'–'+e.e+'</span></button>'});
+  if(f.connected){
+    if(f.loading){h+='<div class="ev goo skeleton" style="'+pos('11:00','12:00')+'">.</div><div class="ev goo skeleton" style="'+pos('14:00','15:00')+'">.</div>'}
+    gooOf(d).forEach(function(e){h+='<button class="ev goo g-ev'+(f.stale?' stale':'')+'" data-open="mG" data-i="'+e.i+'" style="'+pos(e.s,e.e)+'">G · '+e.t+'<span class="et">'+e.s+'–'+e.e+'</span></button>'})}
+  if(d===TODAY)h+='<div class="now-line" style="top:'+(30+(10.7-H0)*64)+'px"></div>';
+  var tl=$('#tl');TCN.render('#tl',h);tl.classList.toggle('g-on',f.on);
+  /* nội dung ghi ra là nút trong .tl: đảm bảo .ev là button full */
+}
+function who_(){
+  var m=[{id:'me',u:'u1',l:T('Tôi','Me','自分')},{id:'u2',u:'u2',l:T('Linh · Quản trị viên','Linh · Admin','Linh・管理者')},{id:'u4',u:'u4',l:T('Minh · Người bình luận','Minh · Commenter','Minh・コメント可')}];
+  var h='';m.forEach(function(x){h+='<button class="'+(who===x.id?'on':'')+'" data-who="'+x.id+'">'+TCN.avatar(TCN.user(x.u),'sm')+'<span>'+x.l+'</span><span class="eye">'+TCN.icon(x.id==='me'?'eye':'eye_off','sm')+'</span></button>'});
+  TCN.render('#who',h);
+}
+function layerSheet(f){
+  var h='';CALS.forEach(function(c,i){h+='<div class="od-cal-r"><span class="dot" style="background:'+c.c+'"></span><span class="grow bold">'+c.n+'</span><span class="switch-hit"><span class="switch '+(c.on?'on':'')+'" data-ci="'+i+'" role="switch" aria-checked="'+c.on+'" tabindex="0"></span></span></div>'});
+  TCN.render('#calRows',h);
+  $('#lastUp').textContent=T('Cập nhật lần cuối: 10:42 hôm nay','Last updated: 10:42 today','最終更新：今日 10:42');
+}
+function openG(i){
+  var g=GP[i],u=T(g.t.vi,g.t.en,g.t.ja),f=flags();
+  var h='<div class="od-sheet-hd"><span class="od-g-badge">G</span><div class="grow"><div class="t-title">'+u+'</div><div class="od-ro"><span class="od-tag"><i data-icon="eye" data-c="sm"></i>'+T('Chỉ đọc','Read-only','読み取り専用')+'</span><span class="od-tag"><i data-icon="eye_off" data-c="sm"></i>'+T('Chỉ mình bạn thấy','Only you can see this','自分のみ表示')+'</span>'+(f.stale?'<span class="od-tag stale"><i data-icon="alert" data-c="sm"></i>'+T('Có thể đã cũ','May be out of date','古い可能性')+'</span>':'')+'</div></div></div>';
+  h+='<div class="od-dl"><i data-icon="clock"></i><div>'+T('Chủ Nhật 25/10','Sunday, Oct 25','10月25日（日）')+' · '+g.s+'–'+g.e+'</div>'+(g.l?'<i data-icon="map_pin"></i><div>'+g.l+'</div>':'')+'<i data-icon="calendar"></i><div><span class="cn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+CALS[g.c].c+';margin-right:6px"></span>'+CALS[g.c].n+' · '+T('Lịch Google','Google Calendar','Googleカレンダー')+'</div></div>';
+  h+='<div class="banner" style="border-radius:var(--r-md)"><i data-icon="info" data-c="sm"></i><span>'+T('Sự kiện này đến từ Lịch Google. Bạn không thể sửa, xóa hay tạo ghi chú cho nó trong app.','This event comes from Google Calendar. You can’t edit, delete or add a note to it in the app.','この予定はGoogleカレンダーのものです。アプリ内では編集・削除・ノート作成はできません。')+'</span></div>';
+  TCN.render('#mGb',h);
+}
+/* sự kiện */
+window.addEventListener('click',function(e){
+  var g=e.target.closest('.g-ev');if(g)openG(+g.getAttribute('data-i'));
+},true);
+document.addEventListener('click',function(e){
+  var d=e.target.closest('[data-d]');if(d&&!d.classList.contains('out')){sel=+d.getAttribute('data-d');render();return}
+  var w=e.target.closest('[data-who]');if(w){who=w.getAttribute('data-who');render();if(who!=='me')TCN.toast({vi:'Lớp Google biến mất — đúng như người khác thấy',en:'The Google layer is gone — just as others see it',ja:'Googleのレイヤーが消えました — 他の人からの見え方です'});return}
+  var rf=e.target.closest('#refBtn');if(rf){rf.querySelector('span').textContent=T('Đang làm mới…','Refreshing…','更新中…');setTimeout(function(){rf.querySelector('span').textContent=T('Làm mới','Refresh','更新');TCN.toast({vi:'Đã cập nhật lịch Google',en:'Google Calendar updated',ja:'Googleカレンダーを更新しました'})},900)}
+});
+document.addEventListener('tcn:change',function(e){
+  var t=e.target;
+  if(t.hasAttribute('data-sync')){layer=t.classList.contains('on');render();return}
+  if(t.hasAttribute('data-ci')){CALS[+t.getAttribute('data-ci')].on=t.classList.contains('on');render()}
+  if(t.closest&&t.closest('#vw')){vw=t.getAttribute('data-pane')==='pDay'?'day':'month'}
+});
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>

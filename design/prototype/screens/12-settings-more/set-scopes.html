@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phạm vi cài đặt</title>
+<meta name="scr-id" content="SCR-SET-SCOPES">
+<meta name="scr-title" content="Phạm vi cài đặt">
+<meta name="scr-area" content="12-settings-more">
+<meta name="scr-us" content="CS-01,US-1207,US-1202,US-1205,US-1206">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_mt.css">
+<style>
+/* sơ đồ: một tài khoản — ba máy — một không gian */
+.mtsc-stage{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:clamp(26px,9vw,46px);padding:var(--s4) var(--s3);overflow:hidden;border-radius:var(--r-lg);background:radial-gradient(120% 90% at 50% 0%,var(--primary-soft),transparent 70%),var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.mtsc-lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mtsc-lines path{fill:none;stroke:var(--surface-3);stroke-width:2;stroke-linecap:round;transition:stroke var(--dur-3),opacity var(--dur-3)}
+.mtsc-lines path.ws{stroke-dasharray:4 6}
+.mtsc-lines path.on{stroke:var(--primary);opacity:1}
+.mtsc-lines path.wson{stroke:var(--warn);opacity:1}
+.mtsc-lines path.off{opacity:.35}
+.mtsc-lines .pl{fill:var(--primary);filter:drop-shadow(0 0 4px var(--primary))}
+.mtsc-lines .pl.w{fill:var(--warn);filter:drop-shadow(0 0 4px var(--warn))}
+.mtsc-r{display:flex;justify-content:center;position:relative;z-index:1}
+.mtsc-r.devs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.mtsc-n{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:var(--s3) var(--s2);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);min-width:0;transition:box-shadow var(--dur-3),background var(--dur-3),opacity var(--dur-3),transform var(--dur-3) var(--ease-spring)}
+.mtsc-n b{font-size:var(--t-sm);line-height:1.2;overflow-wrap:anywhere}
+.mtsc-n .sub{font-size:var(--t-xs);color:var(--ink-3);overflow-wrap:anywhere}
+.mtsc-n .ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-2);margin-bottom:2px}
+.mtsc-n.acc{flex-direction:row;gap:var(--s3);text-align:left;padding:var(--s2) var(--s4) var(--s2) var(--s2);border-radius:var(--r-pill);max-width:100%}
+.mtsc-n.acc .tx{display:flex;flex-direction:column;min-width:0}
+.mtsc-n.me .ico{background:var(--primary-soft);color:var(--primary)}
+.mtsc-n.ws{flex-direction:row;gap:var(--s3);text-align:left;padding:var(--s2) var(--s4) var(--s2) var(--s2);border-radius:var(--r-pill);max-width:100%}
+.mtsc-n.ws .ico{background:var(--accent-soft);color:var(--warn);margin:0}
+.mtsc-n.ws .tx{display:flex;flex-direction:column;min-width:0}
+.mtsc-n.lit{box-shadow:inset 0 0 0 2px var(--primary),0 0 0 6px var(--primary-soft);transform:scale(1.03)}
+.mtsc-n.wlit{box-shadow:inset 0 0 0 2px var(--warn),0 0 0 6px var(--accent-soft);transform:scale(1.03)}
+.mtsc-n.dim{opacity:.5}
+.mtsc-n .st{font-size:var(--t-xs);font-weight:750;min-height:18px;color:var(--ink-3);display:flex;align-items:center;gap:3px;justify-content:center;flex-wrap:wrap;overflow-wrap:anywhere}
+.mtsc-n .st.ok{color:var(--success)}
+.mtsc-n .st.warn{color:var(--warn)}
+.mtsc-n .lk{position:absolute;right:6px;top:6px;color:var(--warn)}
+.mtsc-cap{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface-2);min-height:88px}
+.mtsc-cap .top{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s2)}
+.mtsc-try{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.mtsc-try .chip{flex:1 1 auto;justify-content:center;white-space:normal;text-align:center;height:auto}
+.mtsc-lg{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.mtsc-lg button{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);text-align:left;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);min-height:96px;transition:box-shadow var(--dur-2),transform var(--dur-1)}
+.mtsc-lg button:active{transform:scale(.98)}
+.mtsc-lg button.sel{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.mtsc-lg .d{font-size:var(--t-sm);color:var(--ink-2)}
+.mtsc-sch{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding:var(--s5) var(--s1) var(--s2)}
+.mtsc-sch .ds{flex:1 1 180px;font-size:var(--t-xs);color:var(--ink-3)}
+.mtsc-gh{padding:var(--s2) var(--s4);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);background:var(--surface-2)}
+.mtsc-sr{display:flex;align-items:center;gap:var(--s2);padding:0 var(--s2) 0 0;min-height:56px;background:var(--surface);position:relative}
+.mtsc-sr+.mtsc-sr,.mtsc-gh+.mtsc-sr{box-shadow:inset 0 1px 0 var(--line)}
+.mtsc-sr .mn{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s2) var(--s3) var(--s4);text-align:left;min-height:56px}
+.mtsc-sr .mn:active{background:var(--surface-2)}
+.mtsc-sr .txt{flex:1;min-width:0}
+.mtsc-sr .t1,.mtsc-sr .t2{display:block}
+.mtsc-sr .t1{font-weight:620;overflow-wrap:anywhere}
+.mtsc-sr .t2{font-size:var(--t-sm);color:var(--ink-2);overflow-wrap:anywhere}
+.mtsc-sr.ch .t2 .mt-val{color:var(--primary)}
+.mtsc-sr .meta{font-size:var(--t-xs);color:var(--ink-3);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mtsc-sr.hl{animation:mtschl 1.2s var(--ease)}
+@keyframes mtschl{0%{background:var(--primary-soft)}100%{background:var(--surface)}}
+.mtsc-sr.fly{animation:mtscfly .5s var(--ease-spring)}
+@keyframes mtscfly{0%{background:var(--primary-soft);transform:translateX(-8px)}100%{background:var(--surface);transform:none}}
+.mtsc-ro{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--warn-soft);color:var(--warn);font-size:var(--t-sm);margin-bottom:var(--s3)}
+.mtsc-ro b{color:var(--warn)}
+.mtsc-clone{display:flex;gap:var(--s3);align-items:center}
+.mtsc-clone .ic2{width:48px;height:48px;border-radius:16px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.mtsc-cl-row{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4);min-height:56px;position:relative;background:var(--surface)}
+.mtsc-cl-row+.mtsc-cl-row{box-shadow:inset 0 1px 0 var(--line)}
+.mtsc-cl-row .tk{width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:transparent;display:flex;align-items:center;justify-content:center;flex:none;transition:all var(--dur-2) var(--ease-spring)}
+.mtsc-cl-row.done .tk{background:var(--success);color:#fff;transform:scale(1.1)}
+.mtsc-cl-row.skip{opacity:.7}
+.mtsc-empty{display:none;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s8) var(--s5);text-align:center;color:var(--ink-2)}
+.mtsc-empty.show{display:flex}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Phạm vi cài đặt" data-en="Settings scope" data-ja="設定の範囲">Phạm vi cài đặt</h1>
+    <button class="icon-btn" data-go="SCR-SET-LOG" aria-label="Nhật ký cài đặt" data-al-vi="Nhật ký cài đặt" data-al-en="Settings log" data-al-ja="設定ログ"><i data-icon="history"></i></button></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — cài đặt Máy này đổi được; cài đặt Tài khoản và Không gian sẽ đồng bộ khi có mạng" data-en="Offline — This-device settings still change; Account and Workspace settings sync when you’re back online" data-ja="オフライン — この端末の設定は変更できます。アカウントとワークスペースの設定は接続後に同期されます">Ngoại tuyến — cài đặt Máy này đổi được; cài đặt Tài khoản và Không gian sẽ đồng bộ khi có mạng</span></div>
+  <div class="content" id="scroller"><div class="sx-wrap">
+    <p class="sx-lead" data-vi="Mỗi cài đặt chỉ có hiệu lực ở một phạm vi. Chọn một cài đặt mẫu để thấy nó lan tới đâu." data-en="Every setting applies in exactly one scope. Pick a sample setting to see how far it reaches." data-ja="設定はそれぞれ1つの範囲にだけ効きます。サンプルを選んで、どこまで届くか確認しましょう。">Mỗi cài đặt chỉ có hiệu lực ở một phạm vi. Chọn một cài đặt mẫu để thấy nó lan tới đâu.</p>
+
+    <div class="sx-sec">
+      <div class="mtsc-stage" id="stage" role="img" aria-label="Sơ đồ: một tài khoản nối tới ba thiết bị và một không gian làm việc" data-al-vi="Sơ đồ: một tài khoản nối tới ba thiết bị và một không gian làm việc" data-al-en="Diagram: one account connected to three devices and one workspace" data-al-ja="図：1つのアカウントが3台の端末と1つのワークスペースにつながっている">
+        <svg class="mtsc-lines" id="lines" aria-hidden="true"></svg>
+        <div class="mtsc-r"><div class="mtsc-n acc" id="nAcc"><span class="avatar" style="background:#0F766E">Q</span><span class="tx"><b data-vi="Tài khoản của bạn" data-en="Your account" data-ja="あなたのアカウント">Tài khoản của bạn</b><span class="sub">quan@example.com</span></span></div></div>
+        <div class="mtsc-r devs">
+          <div class="mtsc-n me" id="nD1"><span class="ico"><i data-icon="phone"></i></span><b data-vi="Máy này" data-en="This device" data-ja="この端末">Máy này</b><span class="sub">iPhone</span><span class="st" id="s1"></span></div>
+          <div class="mtsc-n" id="nD2"><span class="ico"><i data-icon="tablet"></i></span><b>iPad Pro</b><span class="sub" data-vi="của bạn" data-en="yours" data-ja="あなたの端末">của bạn</span><span class="st" id="s2"></span></div>
+          <div class="mtsc-n" id="nD3"><span class="ico"><i data-icon="phone"></i></span><b>Pixel Fold</b><span class="sub" data-vi="của bạn" data-en="yours" data-ja="あなたの端末">của bạn</span><span class="st" id="s3"></span></div>
+        </div>
+        <div class="mtsc-r"><div class="mtsc-n ws" id="nWs"><span class="ico"><i data-icon="users"></i></span><span class="tx"><b>Studio Hoa Mai</b><span class="sub" data-vi="Không gian làm việc · 6 thành viên" data-en="Workspace · 6 members" data-ja="ワークスペース · メンバー6人">Không gian làm việc · 6 thành viên</span></span><span class="lk hide" id="wsLock"><i data-icon="lock" data-c="sm"></i></span></div></div>
+      </div>
+      <div class="mtsc-try" id="try" role="group" aria-label="Thử đổi một cài đặt" data-al-vi="Thử đổi một cài đặt" data-al-en="Try changing a setting" data-al-ja="設定を変えてみる">
+        <button class="chip tap sel" data-demo="account"><i data-icon="globe" data-c="sm"></i><span data-vi="Ngôn ngữ" data-en="Language" data-ja="言語">Ngôn ngữ</span></button>
+        <button class="chip tap" data-demo="device"><i data-icon="moon" data-c="sm"></i><span data-vi="Giao diện tối" data-en="Dark mode" data-ja="ダークモード">Giao diện tối</span></button>
+        <button class="chip tap" data-demo="workspace"><i data-icon="trash" data-c="sm"></i><span data-vi="Giữ thùng rác" data-en="Trash retention" data-ja="ゴミ箱の保存期間">Giữ thùng rác</span></button>
+      </div>
+      <div class="mtsc-cap" id="cap" aria-live="polite"></div>
+    </div>
+
+    <div class="sx-h" data-vi="Ba phạm vi" data-en="Three scopes" data-ja="3つの範囲">Ba phạm vi</div>
+    <div class="sx-sec"><div class="mtsc-lg" id="legend"></div></div>
+
+    <div class="sx-gap"></div>
+    <div class="sx-sec"><div class="sx-card mtsc-clone">
+      <span class="ic2"><i data-icon="copy"></i></span>
+      <div class="grow"><div class="bold" data-vi="Dùng như máy khác" data-en="Use another device’s settings" data-ja="ほかの端末と同じ設定にする">Dùng như máy khác</div><div class="t-sm soft" data-vi="Sao chép cài đặt Máy này từ iPad hay Pixel sang máy đang cầm — xem trước từng mục, hoàn tác được." data-en="Copy This-device settings from your iPad or Pixel to this phone — preview each item, undo anytime." data-ja="iPadやPixelの端末設定をこの端末にコピー。項目ごとに確認でき、元に戻せます。">Sao chép cài đặt Máy này từ iPad hay Pixel sang máy đang cầm — xem trước từng mục, hoàn tác được.</div></div>
+      <button class="btn tonal sm" data-open="mClone"><span data-vi="Chọn máy" data-en="Choose" data-ja="選ぶ">Chọn máy</span></button>
+    </div></div>
+
+    <div class="sx-h" data-vi="Mọi cài đặt theo phạm vi" data-en="Every setting by scope" data-ja="すべての設定（範囲別）">Mọi cài đặt theo phạm vi</div>
+    <div class="mt-chips" id="filter" role="group" aria-label="Lọc theo phạm vi" data-al-vi="Lọc theo phạm vi" data-al-en="Filter by scope" data-al-ja="範囲で絞り込み"></div>
+    <div class="sx-sec" id="listHost"></div>
+    <div class="mtsc-empty" id="empty"><div class="art" style="width:72px;height:72px;border-radius:24px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center"><i data-icon="check" data-c="lg"></i></div><h3 data-vi="Chưa có gì đổi khác mặc định" data-en="Nothing differs from the defaults yet" data-ja="まだ初期設定から変わったものはありません">Chưa có gì đổi khác mặc định</h3><p class="t-sm" data-vi="Mặc định đã được chọn để hợp với đa số người dùng." data-en="Defaults are chosen to suit most people." data-ja="初期設定はほとんどの方に合うよう選んであります。">Mặc định đã được chọn để hợp với đa số người dùng.</p><button class="btn tonal" id="showAll"><span data-vi="Xem mọi cài đặt" data-en="Show every setting" data-ja="すべて表示">Xem mọi cài đặt</span></button></div>
+    <div class="sx-sec mt4"><div class="list">
+      <button class="list-item" data-go="SCR-SET-LOG"><span class="lead primary"><i data-icon="history"></i></span><span class="txt"><span class="t1" data-vi="Nhật ký cài đặt" data-en="Settings log" data-ja="設定ログ">Nhật ký cài đặt</span><span class="t2" data-vi="Đã đổi gì, lúc nào, hoàn tác và đặt lại tất cả" data-en="What changed and when; undo or reset everything" data-ja="何がいつ変わったか。元に戻す・すべて初期化">Đã đổi gì, lúc nào, hoàn tác và đặt lại tất cả</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
+    </div></div>
+    <p class="tc t-xs muted mt6" style="padding:0 var(--s5) var(--s4)" data-vi="Khi quy tắc của không gian và cài đặt của bạn xung đột (ví dụ ghi chú hằng ngày), quy tắc của không gian được ưu tiên và có chú thích." data-en="When a workspace rule conflicts with your own setting (for example daily notes), the workspace rule wins and is labelled." data-ja="ワークスペースのルールとあなたの設定が食い違う場合（例：デイリーノート）は、ワークスペースのルールが優先され、注記が表示されます。">Khi quy tắc của không gian và cài đặt của bạn xung đột (ví dụ ghi chú hằng ngày), quy tắc của không gian được ưu tiên và có chú thích.</p>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="mClone"><div class="grab"></div><div class="sheet-h" data-vi="Dùng như máy khác" data-en="Use another device’s settings" data-ja="ほかの端末と同じ設定にする">Dùng như máy khác</div><div class="sheet-body">
+  <p class="t-sm soft" data-vi="Chọn máy để lấy cài đặt. Chỉ cài đặt Máy này được sao chép; tài khoản và không gian không bị đổi." data-en="Pick a device to copy from. Only This-device settings are copied; your account and workspace stay untouched." data-ja="コピー元の端末を選びます。コピーされるのは端末設定だけで、アカウントとワークスペースは変わりません。">Chọn máy để lấy cài đặt. Chỉ cài đặt Máy này được sao chép; tài khoản và không gian không bị đổi.</p>
+  <div class="list mt4" style="margin:var(--s3) 0 0" role="radiogroup" id="srcList">
+    <button class="list-item opt on" data-group="clonesrc" data-v="ipad" role="radio" aria-checked="true" style="min-height:64px"><span class="lead"><i data-icon="tablet"></i></span><span class="txt"><span class="t1">iPad Pro 11</span><span class="t2" data-vi="Dùng lần cuối: hôm qua 21:40" data-en="Last used: yesterday 9:40 PM" data-ja="最終使用：昨日 21:40">Dùng lần cuối: hôm qua 21:40</span></span><span class="trail"><span class="radio on"></span></span></button>
+    <button class="list-item opt" data-group="clonesrc" data-v="pixel" role="radio" aria-checked="false" style="min-height:64px"><span class="lead"><i data-icon="phone"></i></span><span class="txt"><span class="t1">Pixel Fold</span><span class="t2" data-vi="Dùng lần cuối: 3 ngày trước" data-en="Last used: 3 days ago" data-ja="最終使用：3日前">Dùng lần cuối: 3 ngày trước</span></span><span class="trail"><span class="radio"></span></span></button>
+  </div>
+  <div class="sx-h" style="padding-left:0" id="cloneH"></div>
+  <div class="list" style="margin:0" id="cloneList"></div>
+  <div class="mt-box mt4 t-sm soft" id="cloneNote"></div>
+</div><div class="sheet-actions"><button class="btn tonal" data-close><span data-vi="Để sau" data-en="Not now" data-ja="あとで">Để sau</span></button><button class="btn primary" id="cloneGo"><i data-icon="check" data-c="sm"></i><span id="cloneGoT">Sao chép</span></button></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/prefs.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_mt.js"></script>
+<script>
+(function(){
+var t=MT.t,$=MT.$,$$=MT.$$,esc=MT.esc;
+var SCOPES=['account','device','workspace'];
+var filter='all',onlyCh=false,token=0,demo='account',cloneBusy=false;
+var WSMETA={'ws.inviteRole':['Quân Phạm',10,2],'ws.membersInvite':['Quân Phạm',10,12],'ws.publicLinks':['Quân Phạm',10,2],'ws.trashDays':['Quân Phạm',10,2],'ws.dailyShared':['Linh Trần',10,5]};
+function dshort(m,d){var L=TCN.params.lang;return L==='vi'?d+'/'+m:L==='ja'?m+'月'+d+'日':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+d}
+
+/* ---------- sơ đồ ---------- */
+var paths={};
+function pt(id,side){var st=$('#stage').getBoundingClientRect(),r=$(id).getBoundingClientRect();return {x:r.left-st.left+r.width/2,y:(side==='top'?r.top:r.bottom)-st.top}}
+function drawLines(){
+  var st=$('#stage').getBoundingClientRect(),svg=$('#lines');if(!st.width)return;
+  svg.setAttribute('viewBox','0 0 '+st.width+' '+st.height);
+  var h='',ids=['#nD1','#nD2','#nD3'];
+  ids.forEach(function(id,i){var a=pt('#nAcc','bottom'),b=pt(id,'top'),m=(a.y+b.y)/2;h+='<path id="pa'+(i+1)+'" d="M'+a.x+' '+a.y+' C'+a.x+' '+m+' '+b.x+' '+m+' '+b.x+' '+b.y+'"/>'});
+  ids.forEach(function(id,i){var a=pt('#nWs','top'),b=pt(id,'bottom'),m=(a.y+b.y)/2;h+='<path class="ws" id="pw'+(i+1)+'" d="M'+a.x+' '+a.y+' C'+a.x+' '+m+' '+b.x+' '+m+' '+b.x+' '+b.y+'"/>'});
+  svg.innerHTML=h;paths={};$$('path',svg).forEach(function(p){paths[p.id]=p});
+  paintPaths();
+}
+var PST={a:[0,0,0],w:[0,0,0],aOn:false};
+function paintPaths(){
+  ['pa1','pa2','pa3'].forEach(function(id,i){if(paths[id]){paths[id].setAttribute('class',PST.a[i]===1?'on':PST.a[i]===-1?'off':'')}});
+  ['pw1','pw2','pw3'].forEach(function(id,i){if(paths[id]){paths[id].setAttribute('class','ws'+(PST.w[i]===1?' wson':PST.w[i]===-1?' off':''))}});
+}
+function fly(id,rev,warn,ms){return new Promise(function(res){
+  var p=paths[id];if(!p||!MT.motion()){res();return}
+  var len=p.getTotalLength(),c=document.createElementNS('http://www.w3.org/2000/svg','circle'),t0=performance.now();
+  c.setAttribute('r','6');c.setAttribute('class','pl'+(warn?' w':''));$('#lines').appendChild(c);
+  (function f(now){var k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,2.2),q=p.getPointAtLength((rev?1-e:e)*len);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);if(k<1)requestAnimationFrame(f);else{c.remove();res()}})(t0);
+})}
+function nodeCls(id,add,rm){var e=$(id);if(!e)return;(rm||[]).forEach(function(c){e.classList.remove(c)});(add||[]).forEach(function(c){e.classList.add(c)})}
+function setSt(i,txt,cls){var e=$('#s'+i);e.className='st '+(cls||'');e.innerHTML=txt||''}
+function clearAll(){PST={a:[0,0,0],w:[0,0,0]};['#nAcc','#nD1','#nD2','#nD3','#nWs'].forEach(function(id){nodeCls(id,[],['lit','wlit','dim'])});[1,2,3].forEach(function(i){setSt(i,'')});paintPaths()}
+function chg(){return TCN.icon('check','sm')+t('Đã đổi','Changed','変更済み')}
+function keep(){return t('Giữ nguyên','Unchanged','そのまま')}
+var SAMPLE={account:{key:'lang',label:{vi:'Ngôn ngữ giao diện',en:'Interface language',ja:'表示言語'},sc:'account'},device:{key:'look.theme',sc:'device'},workspace:{key:'ws.trashDays',sc:'workspace'}};
+function caption(kind){
+  var s=SAMPLE[kind],k=s.key,cur=MT.fmtVal(k,TCNPrefs.get(k)),role=document.querySelector('[data-role-text]');
+  var txt;
+  if(kind==='account')txt=t('Bạn đổi ngôn ngữ trên điện thoại này → lưu vào tài khoản → iPad và Pixel đổi theo ngay.','You change the language on this phone → it’s saved to your account → your iPad and Pixel follow right away.','この端末で言語を変更 → アカウントに保存 → iPadとPixelもすぐに切り替わります。');
+  else if(kind==='device')txt=t('Giao diện tối chỉ đổi trên điện thoại này. iPad và Pixel vẫn giữ giao diện riêng của chúng — mỗi máy một sở thích.','Dark mode changes on this phone only. Your iPad and Pixel keep their own look — each device has its own taste.','ダークモードはこの端末だけに適用されます。iPadとPixelはそれぞれの外観のまま。端末ごとに好みを持てます。');
+  else if(MT.canAdmin())txt=t('Quản trị viên đổi thời gian giữ thùng rác → mọi thành viên, trên mọi máy của họ, dùng quy tắc mới. Đổi cần mạng.','An admin changes how long trash is kept → every member, on every device, gets the new rule. Needs a connection.','管理者がゴミ箱の保存期間を変更 → 全メンバーのすべての端末に新しいルールが適用されます。接続が必要です。');
+  else txt=t('Quy tắc này của cả không gian. Bạn chỉ xem được — chỉ Chủ sở hữu và Quản trị viên mới đổi. Hãy nhờ họ nếu cần.','This rule belongs to the whole workspace. You can view it but only Owners and Admins can change it. Ask one of them if needed.','このルールはワークスペース全体のものです。閲覧のみ可能で、変更できるのはオーナーと管理者だけです。必要なら依頼してください。');
+  var name=kind==='account'?t('Ngôn ngữ giao diện','Interface language','表示言語'):MT.keyLabel(k);
+  $('#cap').innerHTML='<div class="top">'+MT.scopeBadge(s.sc)+'<span class="bold">'+esc(name)+'</span></div><p class="t-sm soft">'+esc(txt)+'</p><div class="row wrap mt2" style="gap:var(--s2)"><span class="t-sm">'+esc(t('Hiện tại:','Now:','現在：'))+' <b class="mt-val">'+esc(cur)+'</b></span><button class="btn text sm" data-go="'+MT.targetFor(k)+'">'+esc(t('Mở cài đặt này','Open this setting','この設定を開く'))+'</button></div>';
+  TCN.icons($('#cap'));
+}
+function runDemo(kind){
+  demo=kind;var tk=++token;clearAll();
+  $$('#try .chip').forEach(function(c){c.classList.toggle('sel',c.getAttribute('data-demo')===kind)});
+  caption(kind);
+  var ok=function(){return tk===token};
+  if(kind==='account'){
+    nodeCls('#nWs',['dim']);PST.w=[-1,-1,-1];paintPaths();nodeCls('#nD1',['lit']);setSt(1,TCN.icon('check','sm')+t('Bạn đổi ở đây','You change here','ここで変更'),'ok');PST.a=[1,0,0];paintPaths();
+    fly('pa1',true,false,520).then(function(){if(!ok())return;nodeCls('#nAcc',['lit']);PST.a=[1,1,1];paintPaths();return Promise.all([fly('pa2',false,false,620),fly('pa3',false,false,620)])}).then(function(){if(!ok())return;nodeCls('#nD2',['lit']);nodeCls('#nD3',['lit']);setSt(2,chg(),'ok');setSt(3,chg(),'ok');PST.a=[1,1,1];paintPaths();TCN.goal('scopes-demo')});
+    if(!MT.motion()){nodeCls('#nAcc',['lit']);nodeCls('#nD2',['lit']);nodeCls('#nD3',['lit']);setSt(2,chg(),'ok');setSt(3,chg(),'ok');PST.a=[1,1,1];paintPaths()}
+  }else if(kind==='device'){
+    nodeCls('#nAcc',['dim']);nodeCls('#nWs',['dim']);nodeCls('#nD1',['lit']);nodeCls('#nD2',['dim']);nodeCls('#nD3',['dim']);PST.a=[-1,-1,-1];PST.w=[-1,-1,-1];paintPaths();
+    setSt(1,TCN.icon('check','sm')+t('Đã đổi','Changed','変更済み'),'ok');setSt(2,keep());setSt(3,keep());
+    if(MT.motion())MT.pulse($('#nD1'));TCN.goal('scopes-demo');
+  }else{
+    var admin=MT.canAdmin();$('#wsLock').classList.toggle('hide',admin);
+    nodeCls('#nAcc',['dim']);PST.a=[-1,-1,-1];
+    if(!admin){nodeCls('#nWs',['dim']);PST.w=[-1,-1,-1];[1,2,3].forEach(function(i){setSt(i,TCN.icon('eye','sm')+t('Chỉ xem','View only','閲覧のみ'),'warn')});paintPaths();return}
+    nodeCls('#nWs',['wlit']);PST.w=[1,1,1];paintPaths();
+    Promise.all([fly('pw1',false,true,700),fly('pw2',false,true,700),fly('pw3',false,true,700)]).then(function(){if(!ok())return;[1,2,3].forEach(function(i){nodeCls('#nD'+i,['wlit']);setSt(i,chg(),'ok')});TCN.goal('scopes-demo')});
+    if(!MT.motion()){[1,2,3].forEach(function(i){nodeCls('#nD'+i,['wlit']);setSt(i,chg(),'ok')})}
+  }
+}
+$('#try').addEventListener('click',function(e){var b=e.target.closest('[data-demo]');if(b)runDemo(b.getAttribute('data-demo'))});
+
+/* ---------- chú giải ---------- */
+function drawLegend(){
+  var D={account:[t('Tài khoản','Account','アカウント'),t('Đi theo bạn sang mọi máy. Ví dụ: ngôn ngữ, ngày đầu tuần, màu nhấn.','Follows you to every device. For example: language, first day of the week, accent color.','すべての端末についてきます。例：言語、週の始まり、アクセントカラー。')],
+   device:[t('Máy này','This device','この端末'),t('Chỉ ở máy bạn đang cầm. Đổi trên iPad không đổi điện thoại. Ví dụ: sáng/tối, cỡ chữ, khóa app.','Stays on the device in your hand. Changing it on the iPad won’t change your phone. For example: light/dark, text size, app lock.','手元の端末だけに適用。iPadで変えてもスマホは変わりません。例：ライト/ダーク、文字サイズ、アプリロック。')],
+   workspace:[t('Không gian','Workspace','ワークスペース'),t('Quy tắc chung của cả team. Chỉ Chủ sở hữu và Quản trị viên đổi được. Ví dụ: giữ thùng rác, liên kết công khai.','The whole team’s shared rules. Only Owners and Admins can change them. For example: trash retention, public links.','チーム全体の共通ルール。変更できるのはオーナーと管理者だけ。例：ゴミ箱の保存期間、公開リンク。')]};
+  var h='';SCOPES.forEach(function(sc){var n=TCNPrefs.order.filter(function(k){return TCNPrefs.defs[k].scope===sc}).length;
+    h+='<button data-lg="'+sc+'" class="'+(filter===sc?'sel':'')+'" aria-pressed="'+(filter===sc)+'">'+MT.scopeBadge(sc)+'<span class="bold">'+esc(D[sc][0])+'</span><span class="d">'+esc(D[sc][1])+'</span><span class="sx-mini">'+esc(t(n+' cài đặt',n+' settings',n+'件の設定'))+'</span></button>'});
+  TCN.render('#legend',h);
+}
+$('#legend').addEventListener('click',function(e){var b=e.target.closest('[data-lg]');if(b){setFilter(filter===b.getAttribute('data-lg')?'all':b.getAttribute('data-lg'));$('#filter').scrollIntoView({block:'start',behavior:MT.motion()?'smooth':'auto'})}});
+
+/* ---------- bộ lọc + danh sách ---------- */
+function counts(){var c={all:TCNPrefs.order.length,account:0,device:0,workspace:0,changed:TCNPrefs.changed().length};TCNPrefs.order.forEach(function(k){c[TCNPrefs.defs[k].scope]++});return c}
+function drawFilter(){
+  var c=counts(),F=[['all',t('Tất cả','All','すべて'),c.all],['account',MT.scopeShort('account'),c.account],['device',MT.scopeShort('device'),c.device],['workspace',MT.scopeShort('workspace'),c.workspace]];
+  var h=F.map(function(f){return '<button class="chip tap'+(filter===f[0]?' sel':'')+'" data-f="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+esc(f[1])+' <span class="n">'+f[2]+'</span></button>'}).join('');
+  h+='<button class="chip tap'+(onlyCh?' sel':'')+'" data-only="1" aria-pressed="'+onlyCh+'"><span class="mt-dot"></span>'+esc(t('Đã đổi','Changed','変更済み'))+' <span class="n">'+c.changed+'</span></button>';
+  TCN.render('#filter',h);
+}
+function setFilter(f){filter=f;drawFilter();drawLegend();drawList()}
+$('#filter').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){setFilter(b.getAttribute('data-f'));return}var o=e.target.closest('[data-only]');if(o){onlyCh=!onlyCh;drawFilter();drawList()}});
+$('#showAll').addEventListener('click',function(){onlyCh=false;filter='all';drawFilter();drawList()});
+function row(k,flash){
+  var d=TCNPrefs.defs[k],v=TCNPrefs.get(k),ch=!TCNPrefs.isDefault(k),ws=d.scope==='workspace',ro=ws&&!TCNPrefs.canEdit(k),lab=MT.keyLabel(k);
+  var val=MT.fmtVal(k,v),def=MT.fmtVal(k,d.def);
+  var meta='';
+  if(ws){var m=WSMETA[k]||['Quân Phạm',10,2];meta='<div class="meta">'+(ro?'<span class="mt-lock">'+TCN.icon('lock','sm')+esc(t('Chỉ đọc','Read-only','読み取り専用'))+'</span>':'')+'<span>'+esc(t('Đổi bởi '+m[0]+' · '+dshort(m[1],m[2]),'Changed by '+m[0]+' · '+dshort(m[1],m[2]),m[0]+'さんが変更 · '+dshort(m[1],m[2])))+'</span></div>'}
+  var aria=lab+', '+MT.scopeShort(d.scope)+', '+val+(ch?', '+t('đã đổi khác mặc định','changed from default','初期設定から変更済み'):'')+(ro?', '+t('chỉ đọc','read-only','読み取り専用'):'');
+  var reset=(ch&&!ro)?'<button class="icon-btn" data-reset="'+esc(k)+'" aria-label="'+esc(t('Đặt lại về mặc định: ','Reset to default: ','初期設定に戻す：')+lab+' ('+def+')')+'">'+TCN.icon('refresh','sm')+'</button>':'';
+  return '<div class="mtsc-sr'+(ch?' ch':'')+(flash?' fly':'')+'" data-k="'+esc(k)+'"><button class="mn" data-go="'+MT.targetFor(k)+'" aria-label="'+esc(aria)+'"><span class="txt"><span class="t1">'+esc(lab)+'</span><span class="t2">'+(ch?'<span class="mt-dot" style="margin-right:6px"></span>':'')+'<span class="mt-val">'+esc(val)+'</span>'+(ch?' <span class="mt-old">'+esc(def)+'</span>':'')+'</span>'+meta+'</span></button>'+reset+'</div>';
+}
+function drawList(flashKeys){
+  flashKeys=flashKeys||[];var h='',any=0;
+  SCOPES.forEach(function(sc){
+    if(filter!=='all'&&filter!==sc)return;
+    var keys=TCNPrefs.order.filter(function(k){return TCNPrefs.defs[k].scope===sc&&(!onlyCh||!TCNPrefs.isDefault(k))});
+    if(!keys.length)return;any+=keys.length;
+    var desc={account:t('đồng bộ mọi máy của bạn','syncs to all your devices','すべての端末に同期'),device:t('không đổi các máy khác','doesn’t change other devices','ほかの端末は変わりません'),workspace:t('mọi thành viên — cần quyền Quản trị viên','all members — needs Admin','全メンバー — 管理者が必要')}[sc];
+    h+='<div class="mtsc-sch">'+MT.scopeBadge(sc)+'<span class="ds">'+esc(desc)+'</span><span class="mt-pill">'+keys.length+'</span></div>';
+    if(sc==='workspace'&&!MT.canAdmin())h+='<div class="mtsc-ro">'+TCN.icon('lock','sm')+'<div><b>'+esc(t('Bạn chỉ xem được mục này.','You can only view these.','これらは閲覧のみです。'))+'</b> '+esc(t('Cài đặt của không gian do Chủ sở hữu và Quản trị viên quản lý; bạn đang là ','Workspace settings are managed by Owners and Admins; your role is ','ワークスペースの設定はオーナーと管理者が管理します。あなたの役割：'))+'<b data-role-text></b>.</div></div>';
+    h+='<div class="list">';var lastG='';
+    keys.forEach(function(k){var g=TCNPrefs.defs[k].group;if(g!==lastG){h+='<div class="mtsc-gh">'+esc(MT.groupName(g))+'</div>';lastG=g}h+=row(k,flashKeys.indexOf(k)>=0)});
+    h+='</div>';
+  });
+  TCN.render('#listHost',h);
+  $('#empty').classList.toggle('show',!any);
+}
+$('#listHost').addEventListener('click',function(e){
+  var b=e.target.closest('[data-reset]');if(!b)return;e.stopPropagation();
+  var k=b.getAttribute('data-reset'),d=TCNPrefs.defs[k];
+  if(d.scope==='workspace'){if(!TCNPrefs.canEdit(k))return;if(MT.isOff()){MT.needNet();return}}
+  var lab=MT.keyLabel(k),n0=TCNPrefs.history().length;TCNPrefs.reset(k);
+  MT.toastUndo({vi:'Đã đặt lại “'+lab+'” về mặc định',en:'“'+lab+'” reset to default',ja:'「'+lab+'」を初期設定に戻しました'},TCNPrefs.history().length-n0||1);
+},true);
+/* mọi thay đổi (từ khung khác, nút hoàn tác…) → vẽ lại */
+MT.watch(function(){drawLegend();drawFilter();drawList();caption(demo);drawLines()});
+
+/* ---------- Dùng như máy khác ---------- */
+var PROF={ipad:{'look.theme':'dark','look.density':'spacious','look.touch':'56','look.radius':'round','gest.swipeL':'pin','gest.swipeR':'move','fb.sounds':true,'data.wifiOnly':true,'data.offlineMonths':6,'priv.applock':true},
+  pixel:{'look.onehand':true,'look.hand':'L','look.scale':'125','look.motion':true,'fb.haptics':false,'gest.long':'menu','gest.fab':'quick','data.lowData':true,'priv.hideSwitcher':false}};
+var SKIP=['priv.applock'];
+var src='ipad';
+function diffs(){var P=PROF[src],out=[];Object.keys(P).forEach(function(k){if(SKIP.indexOf(k)>=0)return;var cur=TCNPrefs.get(k);if(JSON.stringify(cur)!==JSON.stringify(P[k]))out.push(k)});return out}
+function drawClone(){
+  var P=PROF[src],ks=diffs(),nm=src==='ipad'?'iPad Pro 11':'Pixel Fold';
+  $('#cloneH').textContent=t('Sẽ đổi trên máy này ('+ks.length+')','Will change on this device ('+ks.length+')','この端末で変わる項目（'+ks.length+'）');
+  var h=ks.map(function(k){return '<div class="mtsc-cl-row" data-ck="'+esc(k)+'"><span class="tk">'+TCN.icon('check','sm')+'</span><span class="txt grow"><span class="t1 bold" style="display:block">'+esc(MT.keyLabel(k))+'</span><span class="t-sm"><span class="mt-old">'+esc(MT.fmtVal(k,TCNPrefs.get(k)))+'</span><span class="mt-arrow">'+TCN.icon('arrow_r','sm')+'</span><b class="mt-val">'+esc(MT.fmtVal(k,P[k]))+'</b></span></span></div>'}).join('');
+  Object.keys(P).forEach(function(k){if(SKIP.indexOf(k)>=0)h+='<div class="mtsc-cl-row skip"><span class="tk" style="background:var(--warn-soft);color:var(--warn)">'+TCN.icon('lock','sm')+'</span><span class="txt grow"><span class="t1 bold" style="display:block">'+esc(MT.keyLabel(k))+'</span><span class="t-sm soft">'+esc(t('Không sao chép — để bảo mật, khóa app đặt riêng trên từng máy.','Not copied — for safety, app lock is set separately on each device.','コピーされません。安全のため、アプリロックは端末ごとに設定します。'))+'</span></span></div>'});
+  if(!ks.length)h='<div class="mtsc-cl-row"><span class="tk done" style="background:var(--success);color:#fff">'+TCN.icon('check','sm')+'</span><span class="txt grow"><span class="t1 bold">'+esc(t('Hai máy đã giống nhau','Both devices already match','2台はすでに同じ設定です'))+'</span></span></div>'+h;
+  TCN.render('#cloneList',h);
+  $('#cloneNote').textContent=t('Mỗi mục được ghi vào Nhật ký cài đặt, nên bạn hoàn tác được từng bước hoặc cả lượt.','Every item is written to the Settings log, so you can undo step by step or all at once.','各項目は設定ログに記録されるので、1つずつでもまとめてでも元に戻せます。');
+  var b=$('#cloneGo');b.disabled=!ks.length;b.classList.toggle('disabled',!ks.length);$('#cloneGoT').textContent=t('Sao chép '+ks.length+' mục từ '+nm,'Copy '+ks.length+' from '+nm,nm+'から'+ks.length+'件コピー');
+}
+document.addEventListener('tcn:change',function(e){var o=e.target.closest&&e.target.closest('#srcList .opt');if(o){src=o.getAttribute('data-v');drawClone()}});
+document.addEventListener('click',function(e){if(e.target.closest('[data-open="mClone"]')){setTimeout(drawClone,0)}},true);
+$('#cloneGo').addEventListener('click',function(){
+  if(cloneBusy)return;var ks=diffs();if(!ks.length)return;cloneBusy=true;var n0=TCNPrefs.history().length,rows=$$('#cloneList [data-ck]'),i=0,P=PROF[src];
+  $('#cloneGo').disabled=true;
+  (function step(){
+    if(i>=ks.length){setTimeout(function(){TCN.close();cloneBusy=false;var n=TCNPrefs.history().length-n0;MT.toastUndo({vi:'Đã sao chép '+n+' cài đặt từ '+(src==='ipad'?'iPad Pro 11':'Pixel Fold'),en:'Copied '+n+' settings from '+(src==='ipad'?'iPad Pro 11':'Pixel Fold'),ja:(src==='ipad'?'iPad Pro 11':'Pixel Fold')+'から'+n+'件の設定をコピーしました'},n);TCN.goal('scopes-clone')},MT.motion()?500:0);return}
+    var k=ks[i],r=rows[i];TCNPrefs.set(k,P[k]);if(r)r.classList.add('done');i++;setTimeout(step,MT.motion()?260:0)})();
+});
+
+/* ---------- khởi động ---------- */
+$('#wsLock').classList.toggle('hide',MT.canAdmin());
+drawLegend();drawFilter();drawList();
+window.addEventListener('load',function(){drawLines();runDemo('account')});
+window.addEventListener('resize',function(){drawLines()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawLines);
+window.addEventListener('tcn:params',function(){$('#wsLock').classList.toggle('hide',MT.canAdmin());setTimeout(function(){drawLines();paintPaths()},60)});
+if(window.ResizeObserver)new ResizeObserver(function(){drawLines()}).observe($('#stage'));
+})();
+</script>
+</body>
+</html>

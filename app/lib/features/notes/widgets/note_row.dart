@@ -1,0 +1,123 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/app_icon.dart';
+import '../notes_data.dart';
+
+const _lh = 1.45;
+
+/// `.list` — thẻ bo 16, viền trong 1px, ngăn dòng 1px.
+class NoteList extends StatelessWidget {
+  const NoteList({super.key, required this.notes});
+  final List<NoteItem> notes;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      clipBehavior: Clip.antiAlias,
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppTokens.rLg),
+        border: Border.all(color: t.line),
+      ),
+      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+      child: Column(
+        children: [
+          for (var i = 0; i < notes.length; i++) ...[
+            if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
+            NoteRow(note: notes[i]),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class NoteRow extends StatelessWidget {
+  const NoteRow({super.key, required this.note});
+  final NoteItem note;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 72),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        color: t.surface,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                width: 4,
+                constraints: const BoxConstraints(minHeight: 44),
+                decoration: BoxDecoration(color: t.eventColors[note.colorIndex], borderRadius: BorderRadius.circular(2)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(note.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600, height: _lh)),
+                        ),
+                        if (note.pinned) ...[const SizedBox(width: 6), AppIcon.sm('pin', color: t.ink)],
+                        const SizedBox(width: 6),
+                        Text(note.time, style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
+                      ],
+                    ),
+                    Text(note.preview,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: t.ink3, fontSize: 14, height: _lh)),
+                    const SizedBox(height: AppTokens.s2),
+                    _Meta(note: note),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Meta extends StatelessWidget {
+  const _Meta({required this.note});
+  final NoteItem note;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final style = TextStyle(color: t.ink3, fontSize: 12, height: _lh);
+    return Row(
+      children: [
+        Container(
+          width: 22,
+          height: 22,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: Color(note.by.color), shape: BoxShape.circle),
+          child: Text(note.by.short, style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w800, height: _lh)),
+        ),
+        const SizedBox(width: 6),
+        Text(note.by.displayName, style: style),
+        if (note.folder.isNotEmpty) ...[const SizedBox(width: 6), Flexible(child: Text('· ${note.folder}', maxLines: 1, overflow: TextOverflow.ellipsis, style: style))],
+        if (note.collab > 0) ...[
+          const SizedBox(width: 6),
+          Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
+          const SizedBox(width: 6),
+          Text('${note.collab}', style: TextStyle(color: t.success, fontSize: 12, height: _lh)),
+        ],
+      ],
+    );
+  }
+}

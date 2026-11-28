@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ai đang xem ghi chú</title>
+<meta name="scr-id" content="SCR-EDIT-PRESENCE">
+<meta name="scr-title" content="Ai đang xem ghi chú">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0402,US-0403">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,many">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.pr-prev{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);margin:0 0 var(--s3);border-radius:var(--r-lg);background:var(--surface-2)}
+.pr-prev .avatar-stack .avatar{box-shadow:0 0 0 2px var(--surface-2)}
+.pr-prev .ec-more{box-shadow:0 0 0 2px var(--surface-2)}
+.pr-row{animation:pr-in var(--dur-3) var(--ease) both}
+.pr-row.leaving{animation:pr-out var(--dur-3) var(--ease) forwards}
+@keyframes pr-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes pr-out{to{opacity:0;transform:translateX(-30px);max-height:0;min-height:0;padding-top:0;padding-bottom:0}}
+.pr-cur{display:inline-block;width:3px;height:14px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.pr-me .t1{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EDIT-NOTE" data-al-vi="Quay lại ghi chú" data-al-en="Back to note" data-al-ja="ノートに戻る" aria-label="Quay lại ghi chú"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Họp kế hoạch quý 4" data-en="Q4 planning meeting" data-ja="第4四半期の計画会議">Họp kế hoạch quý 4</h1>
+  </header>
+  <div class="content ec-bd" id="bd"></div>
+</div></div>
+
+<div class="sheet" id="sPres"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" id="title"></span><button class="icon-btn" data-close data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="body" style="padding:0 var(--s4) var(--s4)"></div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,EXTRA=[
+ {id:'x1',name:'Phương Võ',short:'P',color:'#0E7490',role:'editor'},{id:'x2',name:'山本 彩',short:'山',color:'#9333EA',role:'commenter'},
+ {id:'x3',name:'Tuấn Đỗ',short:'T',color:'#B45309',role:'viewer'},{id:'x4',name:'鈴木 翔',short:'鈴',color:'#15803D',role:'editor'},
+ {id:'x5',name:'Thảo Bùi',short:'T',color:'#BE185D',role:'viewer'},{id:'x6',name:'高橋 美咲',short:'高',color:'#1D4ED8',role:'commenter'},
+ {id:'x7',name:'Nam Lý',short:'N',color:'#475569',role:'viewer'},{id:'x8',name:'中村 大輔',short:'中',color:'#C2410C',role:'editor'}];
+var many=TCN.params.state==='many';
+var list=[{id:'u2',st:'typing'},{id:'u3',st:'typing'},{id:'u6',st:'view'},{id:'u4',st:'view'},{id:'u5',st:'view'}];
+if(many)EXTRA.forEach(function(x){list.push({id:x.id,st:'view',x:x})});
+function who(v){return v.x||TCN.user(v.id)}
+function role(u){return EC.roleName(u.role)}
+function row(v,cls){
+  var u=who(v);
+  return '<button type="button" class="list-item pr-row '+(cls||'')+'" data-u="'+v.id+'" style="min-height:64px"><span class="avatar" style="background:'+u.color+'">'+u.short+'<span class="dot" style="background:'+(v.st==='view'?'var(--ink-3)':'var(--success)')+'"></span></span><span class="txt"><span class="t1">'+EC.esc(u.name)+'</span><span class="t2">'+(v.st==='typing'?'<i class="pr-cur" style="background:'+u.color+'"></i>':'')+role(u)+' · '+EC.stateLabel(v.st)+(v.st==='typing'?'<span class="ec-dots"><i></i><i></i><i></i></span>':'')+'</span></span><span class="trail">'+(v.st==='typing'?'<span class="badge primary">'+EC.ic('arrow_r')+T('Tới con trỏ','Go to cursor','カーソルへ')+'</span>':'')+'</span></button>';
+}
+function render(){
+  var off=EC.offline(),total=list.length+1,b=$('#body');
+  $('#title').textContent=off?T('Đang xem','Viewing now','閲覧中'):T('Đang xem · '+total,'Viewing now · '+total,'閲覧中・'+total+'人');
+  if(off){b.innerHTML='<div class="ec-note-card amber">'+EC.ic('cloud_off')+'<span>'+T('Bạn đang ngoại tuyến nên app không hiện người đang xem và cũng không báo lỗi. Bạn vẫn đọc và sửa bình thường; mọi thay đổi gộp khi có mạng.','You’re offline, so the app doesn’t show who’s viewing — and doesn’t show an error either. You can read and edit as usual; changes merge when you’re back online.','オフラインのため閲覧中の人は表示されず、エラーも出ません。読み書きは通常どおりでき、接続後に統合されます。')+'</span></div><div class="ec-center" style="padding:var(--s8) 0"><div class="avatar lg" style="background:var(--surface-3);color:var(--ink-3)">'+EC.ic('cloud_off','lg')+'</div></div>';return}
+  var shown=list.slice(0,3),more=total-3-0;
+  var h='<div class="pr-prev"><span class="avatar-stack">'+EC.av('u1','sm')+shown.slice(0,2).map(function(v){var u=who(v);return '<span class="avatar sm live" style="background:'+u.color+'">'+u.short+'</span>'}).join('')+'</span>'+(more>0?'<span class="ec-more">+'+more+'</span>':'')+'<span class="t-sm soft grow">'+(more>0?T('Thanh ghi chú chỉ đủ chỗ cho vài ảnh — số “+'+more+'” là người còn lại. Chạm để xem đủ tên ở đây.','The note bar only has room for a few avatars — “+'+more+'” is everyone else. Tap to see every name here.','ノートのバーには数人分しか入りません。「+'+more+'」は残りの人数です。タップで全員の名前が見られます。'):T('Ảnh của họ hiện ở đầu ghi chú. Khi họ thoát, ảnh tự biến mất.','Their avatars show at the top of the note and disappear when they leave.','アバターはノートの上部に表示され、退出すると消えます。'))+'</span></div>';
+  h+='<div class="list"><div class="list-item pr-me" style="min-height:64px"><span class="avatar" style="background:'+TCN.user(EC.me).color+'">'+TCN.user(EC.me).short+'<span class="dot"></span></span><span class="txt"><span class="t1">'+TCN.user(EC.me).name+' <span class="badge primary">'+T('Bạn','You','あなた')+'</span></span><span class="t2">'+EC.roleName(TCN.params.role)+' · '+(TCN.can('editor')?T('Đang sửa','Editing','編集中'):T('Đang xem','Viewing now','閲覧中'))+'</span></span></div>'+list.map(function(v){return row(v)}).join('')+'</div>';
+  h+='<p class="t-xs muted" style="padding:var(--s3) var(--s2) 0">'+T('Người xem (chỉ đọc) vẫn hiện ở đây và cũng thấy bạn. Con trỏ chỉ hiện cho người đang sửa; Người xem không có con trỏ sửa.','Read-only viewers still appear here and can see you. Cursors are only shown for people who are editing; viewers have no editing cursor.','閲覧専用の人もここに表示され、あなたも見えます。カーソルは編集中の人にだけ表示され、閲覧者には編集カーソルがありません。')+'</p>';
+  b.innerHTML=h;TCN.icons(b);
+}
+function backdrop(){
+  var bd=$('#bd');bd.innerHTML=EC.noteStatic();
+  var li=$('li',bd),cl=$$('.cl .tx',bd);function flag(host,id){if(!host)return;var u=TCN.user(id);var s=document.createElement('span');s.className='cursor-flag';s.style.setProperty('--cur',u.color);s.innerHTML='<b>'+EC.first(id)+'</b>';host.appendChild(s)}
+  flag(li,'u2');flag(cl[cl.length-1],'u3');
+}
+$('#body').addEventListener('click',function(e){
+  var r=e.target.closest('.pr-row');if(!r)return;var id=r.getAttribute('data-u'),v=list.filter(function(x){return x.id===id})[0],u=who(v);
+  if(v.st==='typing'){TCN.toast({vi:'Đang chuyển tới con trỏ của '+u.name.split(' ')[0],en:'Going to '+u.name.split(' ')[0]+'’s cursor',ja:u.name.split(' ')[0]+'さんのカーソルへ移動します'});setTimeout(function(){TCN.go('SCR-EDIT-NOTE','pop')},500)}
+  else TCN.toast({vi:u.name.split(' ')[0]+' đang xem, chưa sửa — chưa có con trỏ',en:u.name.split(' ')[0]+' is viewing, not editing — no cursor yet',ja:u.name.split(' ')[0]+'さんは閲覧中で、カーソルはありません'});
+});
+EC.reRender(function(){backdrop();render()});
+backdrop();render();EC.sheetScreen('sPres','SCR-EDIT-NOTE');
+/* cuộc sống: người ra vào */
+setTimeout(function(){if(EC.offline())return;var i=list.findIndex(function(v){return v.id==='u4'});if(i<0)return;var el=$('.pr-row[data-u="u4"]');if(el){el.classList.add('leaving');setTimeout(function(){list.splice(i,1);render()},380)}},7000);
+setTimeout(function(){if(EC.offline()||list.some(function(v){return v.id==='x1'}))return;list.push({id:'x1',st:'view',x:EXTRA[0]});render()},11000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+functions/lib/
+.firebase/
+firebase-debug.log
+*.log
+.env
+.env.*
+# Cấu hình Firebase theo môi trường (sinh bằng flutterfire configure) — quyết định commit hay không ở M0
+app/android/app/google-services.json
+app/ios/Runner/GoogleService-Info.plist
+service-account*.json

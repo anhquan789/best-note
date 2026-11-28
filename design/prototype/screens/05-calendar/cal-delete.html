@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xóa sự kiện</title>
+<meta name="scr-id" content="SCR-CAL-DELETE">
+<meta name="scr-title" content="Xóa sự kiện (lặp / không lặp)">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0704,US-0706,US-0712,US-0714">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,single">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.dl-strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:var(--s3);padding-bottom:2px}
+.dl-strip span{flex:none;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;border-radius:var(--r-md);background:var(--surface-2);font-size:var(--t-xs);font-weight:700;line-height:1.2;transition:all var(--dur-3) var(--ease)}
+.dl-strip span.x{background:var(--danger-soft);color:var(--danger);text-decoration:line-through;transform:scale(.94)}
+.dl-imp{margin-top:var(--s3);font-size:var(--t-sm);color:var(--ink-2);display:flex;flex-direction:column;gap:4px}
+.dl-imp div{display:flex;gap:var(--s2);align-items:flex-start}
+.dialog{width:min(380px,calc(100% - 32px));max-height:calc(100% - 32px);overflow-y:auto}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main cal-bg" id="bg"></div></div>
+
+<div class="dialog" id="dDel" role="alertdialog" aria-labelledby="dTitle">
+  <h3 id="dTitle"></h3>
+  <p id="dName" class="bold"></p>
+  <div class="cal-lock" data-role-max="commenter" style="margin-top:var(--s3)"><i data-icon="lock" data-c="sm"></i><span data-vi="Bạn chỉ có quyền xem nên không xóa được sự kiện." data-en="You have view-only access, so you can’t delete events." data-ja="閲覧のみの権限のため、予定は削除できません。">Bạn chỉ có quyền xem nên không xóa được sự kiện.</span></div>
+  <div id="scopeBox" data-role-min="editor">
+    <div class="col" style="gap:0;margin-top:var(--s3)" role="radiogroup" aria-label="Phạm vi xóa" data-al-vi="Phạm vi xóa" data-al-en="Delete scope" data-al-ja="削除の範囲">
+      <button class="cal-opt opt on" data-group="ds" data-v="this" role="radio" aria-checked="true"><span class="radio on"></span><span class="txt"><span class="t1" data-vi="Chỉ sự kiện này" data-en="This event only" data-ja="この予定のみ">Chỉ sự kiện này</span></span></button>
+      <button class="cal-opt opt" data-group="ds" data-v="future" role="radio" aria-checked="false"><span class="radio"></span><span class="txt"><span class="t1" data-vi="Sự kiện này và các lần sau" data-en="This and following events" data-ja="この予定以降すべて">Sự kiện này và các lần sau</span></span></button>
+      <button class="cal-opt opt" data-group="ds" data-v="all" role="radio" aria-checked="false"><span class="radio"></span><span class="txt"><span class="t1" data-vi="Tất cả các lần" data-en="All events in the series" data-ja="シリーズのすべて">Tất cả các lần</span></span></button>
+    </div>
+    <div class="dl-strip" id="strip" aria-hidden="true"></div>
+  </div>
+  <div class="dl-imp" id="imp" data-role-min="editor"></div>
+  <div class="d-actions">
+    <button class="btn text" data-back="SCR-CAL-EVENT" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button>
+    <button class="btn danger" id="ok" data-role-min="editor"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa" data-en="Delete" data-ja="削除">Xóa</span></button>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params;
+var ev=P.state==='single'?CAL.byOid('e3@'+CAL.key(CAL.today)):CAL.current();
+var rep=ev&&ev.rep&&ev.rep.k!=='none',scope='this';
+function draw(){
+  $('#dTitle').textContent=rep?L({vi:'Xóa sự kiện lặp lại?',en:'Delete repeating event?',ja:'繰り返しの予定を削除しますか？'}):L({vi:'Xóa sự kiện?',en:'Delete event?',ja:'予定を削除しますか？'});
+  $('#dName').textContent=ev?ev.title+' · '+CAL.fmt(CAL.parse(ev.date),'mid'):'';
+  $('#scopeBox').style.display=rep?'':'none';
+  var n=ev?(ev.att||[]).length-1:0;
+  TCN.render('#imp','<div>'+TCN.icon('bell_off','sm')+'<span>'+esc(L({vi:n+' người tham gia sẽ nhận thông báo hủy.',en:n+(n===1?' attendee':' attendees')+' will be notified of the cancellation.',ja:'参加者'+n+'人にキャンセルが通知されます。'}))+'</span></div>'+(ev&&ev.note?'<div>'+TCN.icon('note','sm')+'<span>'+esc(L({vi:'Ghi chú của sự kiện vẫn được giữ lại.',en:'The event note is kept.',ja:'予定のノートは残ります。'}))+'</span></div>':'')+'<div>'+TCN.icon('undo','sm')+'<span>'+esc(L({vi:'Có thể hoàn tác ngay sau khi xóa.',en:'You can undo right after deleting.',ja:'削除直後は元に戻せます。'}))+'</span></div>');
+  strip();
+}
+function strip(){
+  if(!rep||!ev)return;
+  var occ=CAL.occList(ev.rep,CAL.parse(ev.date),6);
+  TCN.render('#strip',occ.map(function(x,i){var gone=scope==='all'||scope==='future'||i===0;return '<span class="'+(gone?'x':'')+'">'+esc(CAL.dowS(x.getDay()))+'<br>'+esc(CAL.fmt(x,'dm'))+'</span>'}).join('')+(scope!=='this'?'<span class="x">…</span>':''));
+}
+document.addEventListener('tcn:change',function(e){var o=e.target.closest&&e.target.closest('.opt[data-group="ds"]');if(o){scope=o.getAttribute('data-v');strip()}});
+$('#ok').addEventListener('click',function(){
+  if(!ev||!TCN.can('editor'))return;
+  var x=CAL.delEvent(ev.oid,rep?scope:'this');TCN.goal('event-delete');
+  TCN.toast({vi:'Đã xóa “'+ev.title+'”',en:'Deleted “'+ev.title+'”',ja:'「'+ev.title+'」を削除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){CAL.undoDel(x)},ms:5000});
+  TCN.go('SCR-CAL-MONTH','fade');
+});
+window.addEventListener('tcn:params',draw);
+CAL.sheetScreen('dDel','SCR-CAL-EVENT');
+TCN.render('#bg',CAL.bgHTML(L({vi:'Sự kiện',en:'Event',ja:'予定'})));
+draw();
+})();
+</script>
+</body>
+</html>

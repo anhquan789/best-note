@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ai xem và sửa ghi chú sự kiện</title>
+<meta name="scr-id" content="SCR-EVN-ACCESS">
+<meta name="scr-title" content="Ai xem và sửa ghi chú sự kiện">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0804,US-0806">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,loading,error,denied">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.ea-hero{display:flex;gap:var(--s3);align-items:flex-start;background:var(--primary-soft);border-radius:var(--r-lg);padding:var(--s4);color:var(--ink)}
+.ea-hero .ic-wrap{width:44px;height:44px;border-radius:14px;background:var(--surface);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.ea-hero p{font-size:var(--t-sm);color:var(--ink-2);margin-top:2px}
+.ea-roles{padding:0;margin:0 -2px}
+.ea-prev{margin-top:var(--s3);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line);overflow:hidden}
+.ea-prev-h{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);background:var(--surface-2);font-size:var(--t-sm);font-weight:700}
+.ea-cap{display:flex;align-items:center;gap:var(--s3);min-height:52px;padding:6px var(--s4);border-top:1px solid var(--line);transition:background var(--dur-2)}
+.ea-cap .st{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;transition:transform var(--dur-3) var(--ease-spring),background var(--dur-2)}
+.ea-cap.yes .st{background:var(--success-soft);color:var(--success)}
+.ea-cap.no .st{background:var(--surface-2);color:var(--ink-3)}
+.ea-cap.no .tx{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line)}
+.ea-cap .tx{flex:1;min-width:0;font-weight:600}
+.ea-cap .sm{font-size:var(--t-xs);font-weight:700}
+.ea-cap.flip .st{animation:cn-pop .5s var(--ease-spring)}
+.ea-mem{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);min-height:68px}
+.ea-mem+.ea-mem{box-shadow:inset 0 1px 0 var(--line)}
+.ea-mem .txt{flex:1;min-width:0}
+.ea-dots{display:flex;gap:6px}
+.ea-dots i{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-3)}
+.ea-dots i.y{background:var(--success-soft);color:var(--success)}
+.ea-dots svg{width:15px;height:15px}
+.ea-att{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:650;color:var(--primary)}
+.ea-att.no{color:var(--ink-3)}
+.ea-phone{margin:var(--s3) auto 0;width:min(100%,260px);border-radius:26px;background:var(--surface-2);padding:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.ea-screen{border-radius:18px;background:var(--surface);min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:var(--s4);text-align:center;font-size:var(--t-sm);overflow:hidden;position:relative}
+.ea-screen .shield{width:56px;height:56px;border-radius:50%;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;animation:cn-pop .6s var(--ease-spring) both}
+.ea-bar{height:6px;border-radius:3px;background:var(--surface-3);width:80%;overflow:hidden}
+.ea-bar i{display:block;height:100%;width:0;background:var(--primary);transition:width 1.1s var(--ease)}
+.ea-steps{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s3)}
+.ea-step{display:flex;gap:var(--s3);align-items:flex-start;opacity:.35;transform:translateX(-6px);transition:all var(--dur-3) var(--ease)}
+.ea-step.on{opacity:1;transform:none}
+.ea-step .n{width:28px;height:28px;border-radius:50%;background:var(--surface-3);color:var(--ink-2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:var(--t-xs);flex:none}
+.ea-step.on .n{background:var(--primary);color:var(--primary-ink)}
+.ea-step.bad.on .n{background:var(--danger);color:#fff}
+.ea-rej{margin-top:var(--s3);animation:cn-in var(--dur-3) var(--ease) both}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EVN-NOTE" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Ai xem và sửa" data-en="Who can view and edit" data-ja="閲覧・編集できる人">Ai xem và sửa</h1>
+    <button class="icon-btn" data-go="SCR-EVN-NOTE" data-al-vi="Mở ghi chú" data-al-en="Open note" data-al-ja="ノートを開く" aria-label="Mở ghi chú"><i data-icon="note"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — quyền hiện là bản đã tải, sẽ kiểm lại khi có mạng" data-en="Offline — roles shown are the last loaded; checked again when online" data-ja="オフライン — 権限は最後に読み込んだ内容です。接続時に再確認します">Ngoại tuyến — quyền hiện là bản đã tải, sẽ kiểm lại khi có mạng</span></div>
+
+  <div class="content">
+    <div class="cn-wrap" data-state-show="loading">
+      <div class="skel" style="height:84px;border-radius:16px"></div>
+      <div class="skel" style="height:44px;margin-top:16px;border-radius:22px"></div>
+      <div class="skel" style="height:240px;margin-top:12px;border-radius:16px"></div>
+    </div>
+    <div data-state-show="error"><div class="empty"><div class="art" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="alert" data-c="lg"></i></div><h3 data-vi="Chưa tải được danh sách thành viên" data-en="Couldn’t load the member list" data-ja="メンバー一覧を読み込めません">Chưa tải được danh sách thành viên</h3><p data-vi="Quyền của bạn vẫn áp dụng như lần tải gần nhất." data-en="Your role still applies as of the last load." data-ja="あなたの権限は最後の読み込み時のまま適用されます。">Quyền của bạn vẫn áp dụng như lần tải gần nhất.</p><button class="btn tonal" data-toast-vi="Đang thử lại…" data-toast-en="Retrying…" data-toast-ja="再試行中…"><i data-icon="refresh" data-c="sm"></i><span data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></button></div></div>
+    <div data-state-show="denied"><div class="empty">
+      <div class="art" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="lock" data-c="lg"></i></div>
+      <h3 data-vi="Bạn chưa là thành viên của không gian này" data-en="You’re not a member of this workspace" data-ja="このワークスペースのメンバーではありません">Bạn chưa là thành viên của không gian này</h3>
+      <p data-vi="Ghi chú họp chỉ dành cho thành viên. Máy chủ đã chặn nên nội dung không được tải về máy bạn." data-en="Meeting notes are for members only. The server blocked the request, so nothing was downloaded." data-ja="会議ノートはメンバー専用です。サーバーがブロックしたため、内容は端末にダウンロードされていません。">Ghi chú họp chỉ dành cho thành viên. Máy chủ đã chặn nên nội dung không được tải về máy bạn.</p>
+      <button class="btn primary" data-toast-vi="Đã gửi yêu cầu tới chủ sở hữu" data-toast-en="Request sent to the owner" data-toast-ja="オーナーにリクエストを送信しました"><i data-icon="key" data-c="sm"></i><span data-vi="Xin quyền truy cập" data-en="Request access" data-ja="アクセスをリクエスト">Xin quyền truy cập</span></button>
+      <button class="btn text" data-go="SCR-NOTE-LIST" data-vi="Về danh sách ghi chú" data-en="Back to notes" data-ja="ノート一覧へ">Về danh sách ghi chú</button>
+    </div></div>
+
+    <div class="cn-wrap" data-state-hide="loading error denied" id="main">
+      <div class="ea-hero"><span class="ic-wrap"><i data-icon="shield"></i></span><div><div class="bold" data-vi="Ghi chú theo quyền của không gian" data-en="Notes follow workspace roles" data-ja="ノートはワークスペースの権限に従います">Ghi chú theo quyền của không gian</div><p data-vi="Ai là thành viên thì xem được ghi chú sự kiện. Quyền sửa phụ thuộc vai trò, không phụ thuộc việc có được mời vào sự kiện hay không." data-en="Every member can read event notes. Editing depends on role, not on whether you were invited to the event." data-ja="メンバーなら誰でも予定のノートを読めます。編集できるかは役割で決まり、予定に招待されたかは関係ありません。">Ai là thành viên thì xem được ghi chú sự kiện. Quyền sửa phụ thuộc vai trò, không phụ thuộc việc có được mời vào sự kiện hay không.</p></div></div>
+
+      <div class="cn-sec"><h2 data-vi="Thử xem như vai trò…" data-en="Try it as role…" data-ja="この役割で試す…">Thử xem như vai trò…</h2></div>
+      <div class="scroll-x ea-roles" id="roleChips"></div>
+      <div class="ea-prev"><div class="ea-prev-h" id="prevH"></div><div id="caps"></div></div>
+      <div class="row mt2" style="justify-content:flex-end"><button class="cn-link" id="openAs"><i data-icon="arrow_r" data-c="sm"></i><span data-vi="Mở ghi chú với vai trò này" data-en="Open the note with this role" data-ja="この役割でノートを開く">Mở ghi chú với vai trò này</span></button></div>
+
+      <div class="cn-sec"><h2 data-vi="Thành viên và quyền" data-en="Members and access" data-ja="メンバーと権限">Thành viên và quyền</h2><button class="btn sm text" data-role-min="admin" data-go="SCR-WS-MEMBERS"><i data-icon="users" data-c="sm"></i><span data-vi="Quản lý" data-en="Manage" data-ja="管理">Quản lý</span></button></div>
+      <div class="list" style="margin:0" id="members"></div>
+      <p class="hint mt2" id="legend"></p>
+
+      <div class="cn-sec"><h2 data-vi="Người ngoài không gian" data-en="People outside the workspace" data-ja="ワークスペース外の人">Người ngoài không gian</h2></div>
+      <div class="cn-paper">
+        <div class="row"><span class="lead" style="width:40px;height:40px;border-radius:12px;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center"><i data-icon="lock"></i></span><div class="grow"><div class="bold" data-vi="Có liên kết cũng không mở được" data-en="Having the link isn’t enough" data-ja="リンクがあっても開けません">Có liên kết cũng không mở được</div><div class="t-sm muted" data-vi="Máy chủ kiểm tra thành viên trước khi trả nội dung." data-en="The server checks membership before returning any content." data-ja="サーバーがメンバーかどうかを確認してから内容を返します。">Máy chủ kiểm tra thành viên trước khi trả nội dung.</div></div></div>
+        <button class="btn tonal block mt4" id="btnOut"><i data-icon="link" data-c="sm"></i><span data-vi="Thử mở bằng tài khoản ngoài" data-en="Try opening with an outside account" data-ja="外部アカウントで開いてみる">Thử mở bằng tài khoản ngoài</span></button>
+        <div class="ea-phone hide" id="outPhone"><div class="ea-screen" id="outScreen"></div></div>
+      </div>
+
+      <div class="cn-sim" id="simRev">
+        <div class="cn-simtag"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Phòng thử" data-en="Test lab" data-ja="テスト用">Phòng thử</span></div>
+        <div class="bold" data-vi="Quyền bị thu hồi khi đang ngoại tuyến" data-en="Role revoked while you were offline" data-ja="オフライン中に権限が取り消された場合">Quyền bị thu hồi khi đang ngoại tuyến</div>
+        <button class="btn sm block mt2" id="btnRev"><i data-icon="play" data-c="sm"></i><span data-vi="Chạy kịch bản" data-en="Run scenario" data-ja="シナリオを実行">Chạy kịch bản</span></button>
+        <div class="ea-steps" id="revSteps"></div>
+        <div id="revOut"></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var D=TCN.data,T=CN.T,esc=CN.esc,$=TCN.$;
+var RANK=['viewer','commenter','editor','admin','owner'],ROLEDEF=['owner','admin','editor','commenter','viewer'];
+var CAP=[
+ {k:'view',min:'viewer',i:'eye',vi:'Đọc ghi chú sự kiện',en:'Read the event note',ja:'予定のノートを読む'},
+ {k:'comment',min:'commenter',i:'comment',vi:'Bình luận trong ghi chú',en:'Comment in the note',ja:'ノートにコメントする'},
+ {k:'edit',min:'editor',i:'edit',vi:'Sửa nội dung, quyết định, chương trình',en:'Edit content, decisions, agenda',ja:'内容・決定事項・アジェンダを編集'},
+ {k:'task',min:'editor',i:'checklist',vi:'Giao việc và đánh dấu hoàn thành',en:'Assign tasks and mark them done',ja:'タスクの割り当てと完了'},
+ {k:'create',min:'editor',i:'plus',vi:'Tạo ghi chú cho sự kiện chưa có',en:'Create a note for an event without one',ja:'ノートのない予定にノートを作成'}
+];
+var sel=P_role();var flip=false;
+function P_role(){return TCN.params.role||'owner'}
+function ok(role,min){return RANK.indexOf(role)>=RANK.indexOf(min)}
+function rRoles(){
+  TCN.render('#roleChips',ROLEDEF.map(function(r){return '<button class="chip tap'+(r===sel?' sel':'')+'" data-r="'+r+'">'+CN.roleName(r)+'</button>'}).join(''));
+}
+function rCaps(){
+  $('#prevH').innerHTML=TCN.icon('note','sm')+'<span>'+T('Họp kế hoạch quý 4 — với tư cách ','Q4 planning meeting — as ','第4四半期の計画会議 — 役割: ')+'<b>'+CN.roleName(sel)+'</b></span>';
+  TCN.render('#caps',CAP.map(function(c){var y=ok(sel,c.min);return '<div class="ea-cap '+(y?'yes':'no')+(flip?' flip':'')+'"><span class="st">'+TCN.icon(y?'check':'lock','sm')+'</span><span class="tx">'+T(c.vi,c.en,c.ja)+'</span><span class="sm '+(y?'success':'muted')+'">'+(y?T('Được','Allowed','可'):T('Không','No','不可'))+'</span></div>'}).join(''));
+}
+function rMembers(){
+  var att=['u1','u2','u3'];
+  TCN.render('#members',D.users.map(function(u){
+    var d=function(min,ic){return '<i class="'+(ok(u.role,min)?'y':'')+'">'+TCN.icon(ic,'sm')+'</i>'};
+    return '<div class="ea-mem">'+TCN.avatar(u,'')+'<div class="txt"><div class="t1 bold ellipsis">'+esc(u.name)+(u.id==='u1'?' · '+T('Bạn','You','あなた'):'')+'</div><div class="row gap2 wrap" style="gap:6px"><span class="role-badge '+u.role+'">'+CN.roleName(u.role)+'</span>'+(att.indexOf(u.id)>=0?'<span class="ea-att">'+TCN.icon('calendar_check','sm')+T('Có trong sự kiện','In the event','予定に参加')+'</span>':'<span class="ea-att no">'+T('Không trong sự kiện','Not in the event','予定に不参加')+'</span>')+'</div></div><div class="ea-dots" aria-hidden="true">'+d('viewer','eye')+d('commenter','comment')+d('editor','edit')+'</div></div>'}).join(''));
+  $('#legend').textContent=T('Ba ô: xem · bình luận · sửa. Xanh là được. Người tham gia sự kiện chỉ là người được báo, không đổi quyền.','Three tiles: view · comment · edit. Green means allowed. Attendees are only notified; it doesn’t change their role.','3つのアイコン: 閲覧・コメント・編集。緑は可。参加者は通知を受けるだけで、権限は変わりません。');
+}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-r]');
+  if(c){sel=c.getAttribute('data-r');flip=true;rRoles();rCaps();setTimeout(function(){flip=false},600)}
+});
+$('#openAs').addEventListener('click',function(){TCN.go('SCR-EVN-NOTE','push',{role:sel})});
+
+/* người ngoài: hoạt cảnh bị chặn */
+$('#btnOut').addEventListener('click',function(){
+  var ph=$('#outPhone'),sc=$('#outScreen');ph.classList.remove('hide');
+  sc.innerHTML='<div class="t-xs muted">'+T('Mở liên kết ghi chú…','Opening note link…','ノートのリンクを開いています…')+'</div><div class="ea-bar"><i id="outBar"></i></div>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){var b=$('#outBar');if(b)b.style.width='100%'})});
+  setTimeout(function(){
+    sc.innerHTML='<span class="shield">'+TCN.icon('shield','lg')+'</span><div class="bold">'+T('Bạn không có quyền xem ghi chú này','You don’t have access to this note','このノートを閲覧する権限がありません')+'</div><div class="t-xs muted">'+T('Không có nội dung nào được tải về.','No content was downloaded.','内容はダウンロードされていません。')+'</div>';
+    TCN.toast({vi:'Máy chủ đã chặn — không lộ nội dung',en:'Blocked by the server — nothing leaked',ja:'サーバーがブロック — 内容は漏れていません'});
+  },1300);
+});
+
+/* kịch bản: quyền thu hồi khi offline */
+function steps(n,done){
+  var S=[
+   {vi:'Bạn mất mạng ở tầng hầm và sửa 2 dòng trong ghi chú họp.',en:'You lose signal in a basement and edit 2 lines of the meeting note.',ja:'地下で圏外になり、会議ノートを2行編集。'},
+   {vi:'Trong lúc đó, quản trị viên đổi vai trò của bạn thành Người xem.',en:'Meanwhile an admin changes your role to Viewer.',ja:'その間に管理者があなたを閲覧者に変更。'},
+   {vi:'Có mạng lại: máy chủ từ chối 2 thay đổi và báo rõ cho bạn.',en:'Back online: the server rejects the 2 changes and tells you clearly.',ja:'再接続: サーバーが2件の変更を拒否し、明確に通知。'}];
+  TCN.render('#revSteps',S.map(function(s,i){return '<div class="ea-step'+(i<n?' on':'')+(i===2?' bad':'')+'"><span class="n">'+(i+1)+'</span><span class="t-sm" style="padding-top:3px">'+T(s.vi,s.en,s.ja)+'</span></div>'}).join(''));
+  if(done)TCN.render('#revOut','<div class="banner danger ea-rej" style="border-radius:var(--r-md);align-items:flex-start"><i data-icon="alert" data-c="sm"></i><div class="grow"><div class="bold">'+T('2 thay đổi chưa được lưu','2 changes weren’t saved','2件の変更は保存されませんでした')+'</div><div class="t-sm" style="font-weight:500">'+T('Quyền của bạn đã đổi sang Người xem khi đang ngoại tuyến. Chữ bạn đã gõ vẫn còn trên máy để sao chép.','Your role changed to Viewer while offline. The text you typed is still on this device so you can copy it.','オフライン中に権限が閲覧者に変更されました。入力した文字は端末に残っているのでコピーできます。')+'</div><div class="row mt2"><button class="btn sm tonal" data-toast-vi="Đã sao chép nội dung của bạn" data-toast-en="Your text was copied" data-toast-ja="入力内容をコピーしました"><i data-icon="copy" data-c="sm"></i><span>'+T('Sao chép chữ của tôi','Copy my text','自分の文字をコピー')+'</span></button></div></div></div>');
+  else $('#revOut').innerHTML='';
+}
+var rt=[];
+$('#btnRev').addEventListener('click',function(){
+  rt.forEach(clearTimeout);rt=[];steps(0,false);
+  rt.push(setTimeout(function(){steps(1,false)},250));rt.push(setTimeout(function(){steps(2,false)},1500));rt.push(setTimeout(function(){steps(3,true)},2800));
+});
+function render(){rRoles();rCaps();rMembers();steps(0,false)}
+window.addEventListener('tcn:params',function(){sel=P_role();render()});
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xem trước liên kết trong chat Zalo/LINE</title>
+<meta name="scr-id" content="SCR-LINK-PREVIEW">
+<meta name="scr-title" content="Xem trước liên kết trong chat Zalo/LINE">
+<meta name="scr-area" content="10-share-links">
+<meta name="scr-us" content="US-1607">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+body.wide .sheet:not(.show){opacity:0;pointer-events:none}
+
+.pv-wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:var(--s6);padding:var(--s4)}
+body.wide .pv-wrap{grid-template-columns:minmax(340px,420px) 1fr;align-items:start}
+.pv-ctl{display:flex;flex-direction:column;gap:var(--s3);margin-bottom:var(--s3)}
+.pv-ctl .segmented button{min-height:44px;padding:0 var(--s2)}
+.pv-ctl .row{flex-wrap:wrap;gap:var(--s2)}
+.pv-phone{border-radius:28px;overflow:hidden;box-shadow:var(--shadow-2);border:1px solid var(--line);display:flex;flex-direction:column;height:clamp(420px,62vh,560px);background:#E8EEF7;transition:background var(--dur-3)}
+.pv-phone.line{background:#7C93B9}
+.pv-hd{display:flex;align-items:center;gap:var(--s3);padding:10px var(--s3);color:#fff;background:#0068FF;flex:none;min-height:56px;transition:background var(--dur-3)}
+.pv-phone.line .pv-hd{background:#f7f8fa;color:#111;border-bottom:1px solid #dde}
+.pv-hd .nm{font-weight:700;line-height:1.2}.pv-hd .sub{font-size:11px;opacity:.85}
+.pv-msgs{flex:1;min-height:0;overflow-y:auto;padding:var(--s3);display:flex;flex-direction:column;gap:var(--s3);scroll-behavior:smooth}
+.pv-m{display:flex;gap:8px;align-items:flex-end;max-width:92%;color:#111}
+.pv-m.me{align-self:flex-end;flex-direction:row-reverse}
+.pv-b{background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);word-break:break-word}
+.pv-m.me .pv-b{background:#D6E8FF;border-radius:16px 16px 4px 16px}
+.pv-phone.line .pv-m.me .pv-b{background:#8DE055}
+.pv-nm{font-size:11px;color:#556;margin:0 0 2px 4px}
+.pv-url{color:#0068FF;text-decoration:underline;word-break:break-all}
+.pv-phone.line .pv-url{color:#0a58ca}
+.pv-card{display:block;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.15);width:min(260px,100%);text-align:left;margin-top:6px;border:2px solid transparent;transition:border-color var(--dur-2),transform var(--dur-1)}
+.pv-card:active{transform:scale(.98)}
+.pv-card .im{height:96px;background:linear-gradient(135deg,var(--c1),#2E86AB);display:flex;align-items:center;justify-content:center;color:#fff}
+.pv-card .im svg{width:40px;height:40px}
+.pv-card .tx{padding:8px 10px}
+.pv-card .tt{font-weight:700;font-size:14px;color:#111;line-height:1.25}
+.pv-card .ds{font-size:12px;color:#556;margin-top:2px;line-height:1.3}
+.pv-card .dm{font-size:11px;color:#889;margin-top:4px;text-transform:lowercase}
+.pv-card.leak{border-color:#C62828}
+.pv-card.leak .im{background:linear-gradient(135deg,#8E44AD,#E4572E)}
+.pv-card.skeleton .im,.pv-card.skeleton .tt,.pv-card.skeleton .ds{background:linear-gradient(90deg,#eee 25%,#ddd 37%,#eee 63%);background-size:400% 100%;animation:shimmer 1.2s infinite;color:transparent;border-radius:6px}
+.pv-card.skeleton .tt{height:14px;margin-bottom:6px}.pv-card.skeleton .ds{height:10px}
+.pv-leaktag{display:inline-flex;align-items:center;gap:4px;background:#C62828;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:6px}
+.pv-in{display:flex;gap:var(--s2);padding:8px var(--s3);background:#fff;align-items:center;flex:none}
+.pv-in .f{flex:1;min-height:44px;border-radius:22px;background:#f0f2f5;display:flex;align-items:center;padding:0 14px;color:#778;font-size:14px}
+.pv-in button{width:48px;height:48px;border-radius:50%;background:#0068FF;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.pv-phone.line .pv-in button{background:#06C755}
+.pv-av{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.pv-cmp{display:grid;grid-template-columns:1fr;gap:var(--s3)}
+@media (min-width:520px){.pv-cmp{grid-template-columns:1fr 1fr}}
+.pv-col{border-radius:var(--r-xl);padding:var(--s4)}
+.pv-col.yes{background:var(--success-soft)}.pv-col.no{background:var(--danger-soft)}
+.pv-col h3{font-size:var(--t-h);font-weight:750;display:flex;gap:var(--s2);align-items:center;margin-bottom:var(--s3)}
+.pv-col.yes h3{color:var(--success)}.pv-col.no h3{color:var(--danger)}
+.pv-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
+.pv-col li{display:flex;gap:var(--s2);align-items:flex-start;font-size:var(--t-sm);min-height:28px}
+.pv-col.no li .x{text-decoration:line-through;text-decoration-color:var(--danger);opacity:.85}
+.pv-col li svg{flex:none;margin-top:1px}
+.pv-note{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);display:flex;gap:var(--s3)}
+.pv-sw{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-sm);color:var(--ink-2)}
+
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-SHARE-NOTE" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title"><span data-vi="Xem trước trong chat" data-en="Preview in chat" data-ja="チャットでのプレビュー">Xem trước trong chat</span></h1>
+  </header>
+  <div class="content" style="padding:0"><div class="pv-wrap">
+    <div>
+      <div class="pv-ctl">
+        <div class="segmented" id="app"><button class="on" data-a="zalo" data-vi="Zalo" data-en="Zalo" data-ja="Zalo">Zalo</button><button data-a="line" data-vi="LINE" data-en="LINE" data-ja="LINE">LINE</button></div>
+        <div class="row"><span class="caps"><span data-vi="Liên kết" data-en="Link type" data-ja="リンクの種類">Liên kết</span></span>
+          <button class="chip tap sel" data-k="note"><span data-vi="Ghi chú" data-en="Note" data-ja="ノート">Ghi chú</span></button><button class="chip tap" data-k="event"><span data-vi="Sự kiện" data-en="Event" data-ja="予定">Sự kiện</span></button><button class="chip tap" data-k="invite"><span data-vi="Lời mời" data-en="Invitation" data-ja="招待">Lời mời</span></button></div>
+        <div class="segmented" id="cardMode"><button class="on" data-m="safe" data-vi="Thẻ của app" data-en="The app’s card" data-ja="アプリのカード">Thẻ của app</button><button data-m="leak" data-vi="Ví dụ sai: thẻ rò rỉ" data-en="Bad example: leaky card" data-ja="悪い例：漏れるカード">Ví dụ sai: thẻ rò rỉ</button></div>
+        <div class="row"><label class="pv-sw"><span class="switch-hit"><span class="switch" id="noPrev" role="switch" aria-checked="false" tabindex="0"></span></span><span data-vi="Chat không hiện thẻ xem trước" data-en="Chat shows no preview card" data-ja="チャットがプレビューカードを表示しない">Chat không hiện thẻ xem trước</span></label></div>
+        <div class="segmented" id="rcv"><button class="on" data-r="no" data-vi="Người nhận chưa cài app" data-en="Recipient without the app" data-ja="アプリ未インストールの受信者">Người nhận chưa cài app</button><button data-r="yes" data-vi="Đã cài app" data-en="Has the app" data-ja="アプリあり">Đã cài app</button></div>
+      </div>
+      <div class="pv-phone" id="ph">
+        <div class="pv-hd"><span class="pv-av" style="background:rgba(255,255,255,.25)"><i data-icon="users" data-c="sm"></i></span><div class="grow"><div class="nm">Team Hoa Mai · 6</div><div class="sub" id="hsub"></div></div></div>
+        <div class="pv-msgs" id="msgs"></div>
+        <div class="pv-in"><div class="f" id="inp"></div><button id="send" aria-label="Gửi liên kết" data-al-vi="Gửi liên kết" data-al-en="Send the link" data-al-ja="リンクを送信" data-goal="preview-send"><i data-icon="arrow_up"></i></button></div>
+      </div>
+    </div>
+    <div>
+      <h2 class="t-title"><span data-vi="Cái gì hiện, cái gì không" data-en="What shows, what doesn’t" data-ja="何が表示され、何が表示されないか">Cái gì hiện, cái gì không</span></h2>
+      <p class="soft mt2 t-sm"><span data-vi="Nhóm chat có thể có người ngoài team. Thẻ chỉ mang thông tin chung — như nhau cho ghi chú, sự kiện và lời mời." data-en="A chat can include people outside your team. The card holds generic info only — identical for notes, events and invitations." data-ja="チャットにはチーム外の人がいるかもしれません。カードは汎用情報のみで、ノート・予定・招待のどれでも同じです。">Nhóm chat có thể có người ngoài team. Thẻ chỉ mang thông tin chung — như nhau cho ghi chú, sự kiện và lời mời.</span></p>
+      <div class="pv-cmp mt4">
+        <div class="pv-col yes"><h3><i data-icon="check"></i><span data-vi="Hiện" data-en="Shown" data-ja="表示される">Hiện</span></h3><ul id="yes"></ul></div>
+        <div class="pv-col no"><h3><i data-icon="x"></i><span data-vi="Không hiện" data-en="Never shown" data-ja="表示されない">Không hiện</span></h3><ul id="no"></ul></div>
+      </div>
+      <div class="pv-note"><i data-icon="info" data-c="sm"></i><span id="pnote"></span></div>
+    </div>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,$=TCN.$,$$=TCN.$$,D=TCN.data;
+function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+
+var app='zalo',kind='note',mode='safe',recv='no',sent=0;
+var CODE={note:'n/k7Qx9a',event:'e/e5Tm2Lx',invite:'i/hM7pQ'};
+function url(){return 'teamnotes.example/'+CODE[kind]}
+function cardHtml(skel){
+  if(skel)return '<div class="pv-card skeleton"><div class="im"></div><div class="tx"><div class="tt">.</div><div class="ds">.</div></div></div>';
+  var leak=mode==='leak',to=recv==='yes'?'SCR-LINK-OPEN':'SCR-LINK-WEB';
+  var lt={note:{t:'Họp kế hoạch quý 4',d:'Mục tiêu: ra bản beta trước 15/12. Việc cần làm: chốt phạm vi…'},event:{t:'Họp kế hoạch quý 4 · 26/10 09:00',d:'Phòng Sen · 3F — Linh, Minh, 田中さん'},invite:{t:'Mời vào Studio Hoa Mai',d:'Linh Trần mời bạn tham gia không gian làm việc'}}[kind];
+  var h='<button class="pv-card'+(leak?' leak':'')+'" data-go="'+to+'"><div class="im">'+TCN.icon(leak?'note':'calendar_check')+'</div><div class="tx"><div class="tt">'+(leak?lt.t:'Team Calendar Notes')+'</div><div class="ds">'+(leak?lt.d:T('Mở liên kết trong ứng dụng Team Calendar Notes.','Open this link in the Team Calendar Notes app.','Team Calendar Notesアプリでリンクを開きます。'))+'</div><div class="dm">teamnotes.example</div></div></button>';
+  if(leak)h+='<span class="pv-leaktag">'+TCN.icon('alert','sm')+T('KHÔNG làm vậy','Never do this','これはNG')+'</span>';
+  return h;
+}
+function bubble(who,txt,extra,me){
+  var u=TCN.user(who);
+  return '<div class="pv-m'+(me?' me':'')+'">'+(me?'':'<span class="pv-av" style="background:'+u.color+'">'+u.short+'</span>')+'<div>'+(me?'':'<div class="pv-nm">'+u.name+'</div>')+'<div class="pv-b">'+txt+(extra||'')+'</div></div></div>';
+}
+function msgs(skel){
+  var line=app==='line',h='';
+  h+=bubble('u2',T('Mọi người xem giúp mình nhé 🙏','Could everyone take a look 🙏','みなさん確認お願いします 🙏'));
+  if(sent){
+    var link='<div class="pv-url">'+url()+'</div>';
+    h+=bubble('u2',link,P_noPrev()?'':cardHtml(skel));
+    h+=bubble('u1',T('OK, mình mở ngay!','OK, opening it now!','OK、すぐ開きます！'),line?'<div class="t-xs" style="color:#556;margin-top:2px;text-align:right">'+T('Đã xem','Read','既読')+'</div>':'',true);
+  }
+  TCN.render('#msgs',h);var m=$('#msgs');m.scrollTop=m.scrollHeight;
+}
+function P_noPrev(){return $('#noPrev').classList.contains('on')}
+function lists(){
+  var Y=[T('Tên app: Team Calendar Notes','App name: Team Calendar Notes','アプリ名：Team Calendar Notes'),T('Một câu chung về việc mở trong app','One generic line about opening in the app','アプリで開くという汎用の一文'),T('Tên miền: teamnotes.example','Domain: teamnotes.example','ドメイン：teamnotes.example'),T('Biểu tượng app','The app icon','アプリのアイコン')];
+  var N=[T('Tiêu đề ghi chú “Họp kế hoạch quý 4”','Note title “Họp kế hoạch quý 4”','ノートのタイトル「Họp kế hoạch quý 4」'),T('Nội dung hay đoạn trích của ghi chú','Note content or an excerpt','ノートの内容や抜粋'),T('Tên sự kiện, giờ, địa điểm, người tham gia','Event name, time, place, attendees','予定名・時刻・場所・参加者'),T('Tên người chia sẻ','The sharer’s name','共有した人の名前'),T('Tên không gian làm việc (cả với lời mời)','Workspace name (even for invitations)','ワークスペース名（招待でも）'),T('Loại liên kết: ghi chú, sự kiện hay lời mời','Link type: note, event or invitation','リンクの種類（ノート・予定・招待）')];
+  var hy='',hn='';Y.forEach(function(x){hy+='<li>'+TCN.icon('check','sm')+'<span>'+x+'</span></li>'});N.forEach(function(x){hn+='<li>'+TCN.icon('x','sm')+'<span class="x">'+x+'</span></li>'});
+  TCN.render('#yes',hy);TCN.render('#no',hn);
+  TCN.render('#pnote',T('Nếu Zalo hay LINE không hiện thẻ xem trước, liên kết vẫn mở bình thường — thẻ chỉ là phần thêm. Người ngoài team lấy được liên kết cũng không biết bên trong có gì.','If Zalo or LINE shows no preview card, the link still works — the card is only a bonus. Someone outside the team who gets the link still can’t tell what’s inside.','ZaloやLINEがプレビューカードを表示しなくても、リンクは通常どおり開けます。チーム外の人がリンクを入手しても、中身は分かりません。'));
+}
+function chrome(){
+  var ph=$('#ph');ph.classList.toggle('line',app==='line');
+  $('#hsub').textContent=app==='zalo'?T('Nhóm Zalo · đang hoạt động','Zalo group · active','Zaloグループ · アクティブ'):T('LINEグループ · 6人','LINE group · 6 members','LINEグループ · 6人');
+  $('#inp').textContent=app==='zalo'?T('Tin nhắn','Message','メッセージ'):T('メッセージを入力','Type a message','メッセージを入力');
+  $$('#app button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-a')===app)});
+  $$('[data-k]').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-k')===kind)});
+  $$('#cardMode button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===mode)});
+  $$('#rcv button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-r')===recv)});
+}
+function render(){chrome();lists();msgs(false)}
+function send(){
+  if(sent&&!window._busy){sent=0;msgs(false)}
+  window._busy=1;sent=1;
+  var inp=$('#inp');inp.textContent='';
+  var u=url();
+  function done(){inp.textContent=app==='zalo'?T('Tin nhắn','Message','メッセージ'):T('メッセージを入力','Type a message','メッセージを入力');
+    msgs(true);setTimeout(function(){msgs(false);window._busy=0;TCN.goal('preview-sent')},P.motion==='1'?0:1100)}
+  if(P.motion==='1'){done()}else TCN.typeInto(inp,u,22,function(){setTimeout(done,250)});
+}
+document.addEventListener('click',function(e){
+  var t=e.target,a=t.closest('#app button');if(a){app=a.getAttribute('data-a');chrome();return}
+  var k=t.closest('[data-k]');if(k){kind=k.getAttribute('data-k');chrome();msgs(false);if(sent)TCN.toast({vi:'Thẻ giống hệt nhau cho mọi loại liên kết',en:'The card is identical for every link type',ja:'どのリンクの種類でもカードは同じです'});return}
+  var m=t.closest('#cardMode button');if(m){mode=m.getAttribute('data-m');chrome();if(!sent){send()}else msgs(false);return}
+  var r=t.closest('#rcv button');if(r){recv=r.getAttribute('data-r');chrome();msgs(false);return}
+  if(t.closest('#send')){send();return}
+});
+document.addEventListener('tcn:change',function(e){if(e.target.id==='noPrev'){msgs(false);if(P_noPrev())TCN.toast({vi:'Không có thẻ — liên kết vẫn chạm mở được',en:'No card — the link still opens when tapped',ja:'カードなし — リンクはタップで開けます'})}});
+window.addEventListener('tcn:params',render);
+render();
+sent=1;msgs(false);
+
+})();
+</script>
+</body>
+</html>

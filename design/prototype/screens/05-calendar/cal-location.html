@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Địa điểm</title>
+<meta name="scr-id" content="SCR-CAL-LOCATION">
+<meta name="scr-title" content="Địa điểm sự kiện">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0710,US-0704,US-0712,US-0714">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,link">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.lc-prev{margin-top:var(--s3);border-radius:var(--r-lg);background:var(--info-soft);color:var(--info);padding:var(--s3) var(--s4);display:flex;gap:var(--s3);align-items:center;font-size:var(--t-sm);font-weight:600;animation:cal-in var(--dur-3) var(--ease) both}
+.lc-gen{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;min-height:56px;padding:var(--s2) var(--s4);border-radius:var(--r-lg);background:var(--primary-soft);color:var(--primary);font-weight:700;margin-top:var(--s3)}
+.lc-gen .bar{height:4px;border-radius:2px;background:var(--surface-3);overflow:hidden;margin-top:6px}
+.lc-gen .bar i{display:block;height:100%;width:0;background:var(--primary);transition:width 900ms linear}
+.lc-row{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s1);width:100%;text-align:left;border-radius:var(--r-md)}
+.lc-row:active{background:var(--surface-2)}
+.lc-row+.lc-row{box-shadow:inset 0 1px 0 var(--line)}
+.lc-row .t1{font-weight:650;word-break:break-word}.lc-row .t2{font-size:var(--t-xs);color:var(--ink-3)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main cal-bg" id="bg"></div></div>
+
+<div class="sheet" id="sLoc" aria-label="Địa điểm" data-al-vi="Địa điểm" data-al-en="Location" data-al-ja="場所">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Địa điểm" data-en="Location" data-ja="場所">Địa điểm</div>
+  <div class="sheet-body">
+    <div class="cal-lock mb4" data-role-max="commenter"><i data-icon="lock" data-c="sm"></i><span data-vi="Bạn xem được địa điểm nhưng không sửa." data-en="You can view the location but not edit it." data-ja="場所は閲覧のみ可能です。">Bạn xem được địa điểm nhưng không sửa.</span></div>
+    <div data-role-min="editor" data-role-mode="lock">
+      <div class="search"><i data-icon="map_pin" data-c="sm"></i><input id="loc" autocomplete="off" data-ph-vi="Phòng họp, địa chỉ hoặc liên kết họp" data-ph-en="Room, address or meeting link" data-ph-ja="会議室・住所・会議リンク" placeholder="Phòng họp, địa chỉ hoặc liên kết họp" aria-label="Địa điểm" data-al-vi="Địa điểm" data-al-en="Location" data-al-ja="場所"><button class="icon-btn" id="clr" data-al-vi="Xóa" data-al-en="Clear" data-al-ja="クリア" aria-label="Xóa" style="display:none"><i data-icon="x" data-c="sm"></i></button></div>
+      <div id="prev"></div>
+      <button class="lc-gen" id="gen"><i data-icon="video"></i><span class="grow"><span id="genT" style="display:block" data-vi="Tạo liên kết họp trực tuyến" data-en="Create an online meeting link" data-ja="オンライン会議リンクを作成">Tạo liên kết họp trực tuyến</span><span class="bar" id="genB" style="display:none"><i></i></span></span></button>
+      <div class="section-h" style="padding-left:0" data-vi="Gần đây" data-en="Recent" data-ja="最近使用">Gần đây</div>
+      <div id="recent"></div>
+    </div>
+    <p class="t-xs muted mt4" data-vi="Địa điểm chỉ là chữ (chưa có bản đồ). Liên kết web sẽ hỏi xác nhận trước khi mở." data-en="Location is plain text (no map yet). Web links ask for confirmation before opening." data-ja="場所はテキストのみ（地図は未対応）。Webリンクは開く前に確認します。">Địa điểm chỉ là chữ (chưa có bản đồ). Liên kết web sẽ hỏi xác nhận trước khi mở.</p>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn text" data-back="SCR-CAL-EDIT" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button>
+    <button class="btn primary" id="ok" data-role-min="editor"><i data-icon="check" data-c="sm"></i><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button>
+    <button class="btn tonal" data-back="SCR-CAL-EDIT" data-role-max="commenter" data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</button>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params;
+var d=CAL.draft(),inp=$('#loc');
+var RECENT=['Phòng Sen · 3F','Google Meet','Quán Cơm Nhà','渋谷オフィス 会議室B','https://meet.example.com/kuma-dev'];
+inp.value=P.state==='link'?'https://meet.example.com/hoa-mai-weekly':d.loc||'';
+function isUrl(s){return /^https?:\/\/\S+$/i.test(s.trim())}
+function prev(){
+  var v=inp.value;$('#clr').style.display=v?'':'none';
+  TCN.render('#prev',isUrl(v)?'<div class="lc-prev">'+TCN.icon('link')+'<span>'+esc(L({vi:'Đây là liên kết web — người xem chạm vào sẽ được hỏi xác nhận trước khi mở.',en:'This is a web link — viewers are asked to confirm before it opens.',ja:'Webリンクです。開く前に確認が表示されます。'}))+'</span></div>':'');
+}
+function recent(){
+  TCN.render('#recent',RECENT.map(function(r,i){return '<button class="lc-row" data-i="'+i+'">'+TCN.icon(isUrl(r)?'link':'map_pin')+'<span class="grow"><span class="t1" style="display:block">'+esc(r)+'</span></span></button>'}).join(''));
+}
+$('#recent').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;inp.value=RECENT[+b.getAttribute('data-i')];prev()});
+inp.addEventListener('input',prev);
+$('#clr').addEventListener('click',function(){inp.value='';prev();inp.focus()});
+/* hoạt cảnh "đang tạo liên kết" */
+$('#gen').addEventListener('click',function(){
+  var b=$('#genB'),i=b.firstChild;b.style.display='block';i.style.width='0';void i.offsetWidth;i.style.width='100%';
+  $('#genT').textContent=L({vi:'Đang tạo liên kết…',en:'Creating link…',ja:'リンクを作成中…'});
+  setTimeout(function(){
+    var c='abcdefghijklmnopqrstuvwxyz',s='';for(var k=0;k<10;k++)s+=c[Math.floor(Math.random()*26)]+(k===2||k===6?'-':'');
+    inp.value='https://meet.example.com/'+s;b.style.display='none';i.style.width='0';
+    $('#genT').textContent=L({vi:'Đã tạo — chạm để tạo liên kết khác',en:'Created — tap for another link',ja:'作成しました（タップで再作成）'});prev();
+  },950);
+});
+$('#ok').addEventListener('click',function(){d.loc=inp.value.trim();CAL.saveDraft(d,{_inflow:true});TCN.goal('event-location-set');TCN.back('SCR-CAL-EDIT')});
+window.addEventListener('tcn:params',function(){prev();recent()});
+CAL.sheetScreen('sLoc','SCR-CAL-EDIT');
+TCN.render('#bg',CAL.bgHTML(L({vi:'Sự kiện',en:'Event',ja:'予定'})));
+prev();recent();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rớt mạng giữa họp</title>
+<meta name="scr-id" content="SCR-LIVE-OFFLINE">
+<meta name="scr-title" content="Rớt mạng giữa họp (lưu cục bộ, gộp khi có lại)">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-08,US-1104,US-1105,US-0408,US-1107,US-1102">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,viewer,locked">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ct.css">
+<style>
+/* LO = màn hình OFFLINE */
+.lo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) var(--s6)}
+@media (min-width:840px){.lo-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.lo-net{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);border-radius:var(--r-xl);background:var(--success-soft);color:var(--ink);transition:background var(--dur-3),box-shadow var(--dur-3)}
+.lo-net.off{background:var(--warn-soft)}
+.lo-net .ic{width:52px;height:52px;border-radius:18px;background:var(--success);color:var(--bg);display:flex;align-items:center;justify-content:center;flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring)}
+.lo-net.off .ic{background:var(--warn);animation:loNo 2.4s ease-in-out infinite}
+@keyframes loNo{0%,100%{transform:rotate(0)}10%{transform:rotate(-8deg)}20%{transform:rotate(7deg)}30%{transform:rotate(0)}}
+:root[data-motion="reduce"] .lo-net.off .ic{animation:none}
+.lo-net .ic svg{width:28px;height:28px}
+.lo-net .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.lo-net .tx b{font-size:var(--t-h)}.lo-net .tx span{font-size:var(--t-sm);color:var(--ink-2)}
+.lo-tl{margin:var(--s3) 0 0;padding:var(--s3) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.lo-tl .row2{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--t-xs);font-weight:700;color:var(--ink-2);flex-wrap:wrap}
+.lo-tl .bar{position:relative;height:14px;margin:var(--s2) 6px;border-radius:7px;background:var(--success-soft)}
+.lo-tl .bar i{position:absolute;top:0;bottom:0;border-radius:7px;background:repeating-linear-gradient(135deg,var(--warn) 0 6px,color-mix(in srgb,var(--warn) 55%,var(--surface)) 6px 12px);transition:width var(--dur-3) var(--ease)}
+.lo-tl .bar b{position:absolute;top:-3px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 4px var(--success)}
+.lo-tl .bar b.a{left:-6px}.lo-tl .bar b.b{right:-6px}
+.lo-tl .bar b.b.pending{box-shadow:inset 0 0 0 4px var(--warn)}
+.lo-seg{margin:var(--s3) 0 0}
+.lo-pill{display:inline-flex}
+.lo-work{display:flex;flex-direction:column;gap:var(--s3)}
+.lo-card{border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s3);position:relative}
+.lo-card h3{font-size:var(--t-sm);font-weight:700;display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s2);color:var(--ink-2)}
+.lo-card h3 .sync-pill{margin-left:auto}
+.lo-cv{width:100%;aspect-ratio:16/10;display:block;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line);touch-action:none;cursor:crosshair;background:var(--surface)}
+.lo-cvw{position:relative}
+.lo-cvw.frozen .lo-cv{filter:grayscale(.85) contrast(.92);opacity:.78;cursor:default}
+.lo-rib{position:absolute;left:var(--s2);top:var(--s2);display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:var(--warn);color:var(--bg);font-size:var(--t-xs);font-weight:800;pointer-events:none;animation:ctPop var(--dur-3) var(--ease-spring) both}
+.lo-sweep{position:absolute;inset:0;border-radius:var(--r-md);overflow:hidden;pointer-events:none}
+.lo-sweep i{position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--primary) 35%,transparent),transparent);animation:loSweep 1s var(--ease) forwards}
+@keyframes loSweep{to{left:110%}}
+.lo-tools{display:flex;gap:var(--s2);align-items:center;margin-top:var(--s2);flex-wrap:wrap}
+.lo-tools .t{font-size:var(--t-xs);color:var(--ink-3);flex:1 1 140px}
+.lo-in{display:flex;gap:var(--s2);align-items:center;margin-top:var(--s2)}
+.lo-in .input{flex:1;min-width:0}
+.lo-feed{display:flex;flex-direction:column;gap:var(--s1);min-height:54px}
+.lo-fi{display:flex;gap:var(--s2);align-items:flex-start;padding:var(--s2) var(--s3);border-radius:var(--r-sm);background:var(--surface-2);font-size:var(--t-sm);animation:ctRise var(--dur-3) var(--ease) both}
+.lo-fi .lane{flex:none;font-size:var(--t-xs);font-weight:800;padding:1px 8px;border-radius:var(--r-pill);background:var(--surface);color:var(--ink-2)}
+.lo-fi.pend{background:transparent;box-shadow:inset 0 0 0 1.5px var(--warn);border-style:dashed}
+.lo-fi.pend::after{content:"";width:14px;height:14px;flex:none;margin-left:auto;margin-top:2px;background:var(--warn);-webkit-mask:var(--clk) center/contain no-repeat;mask:var(--clk) center/contain no-repeat}
+:root{--clk:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>")}
+.lo-q{display:flex;flex-direction:column;gap:var(--s2)}
+.lo-qi{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);min-height:48px;border-radius:var(--r-md);border:1.5px dashed var(--warn);background:var(--warn-soft);font-size:var(--t-sm);font-weight:600;animation:ctPop var(--dur-3) var(--ease-spring) both}
+.lo-qi svg{color:var(--warn)}
+.lo-qi span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lo-qi small{font-size:var(--t-xs);color:var(--ink-3);font-weight:700}
+.lo-bump{animation:loBump var(--dur-3) var(--ease-spring)}
+@keyframes loBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.lo-chipfly{position:fixed;z-index:131;left:0;top:0;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--r-pill);background:var(--primary);color:var(--primary-ink);font-weight:700;font-size:var(--t-sm);box-shadow:var(--shadow-2);pointer-events:none;white-space:nowrap}
+.lo-rej{border-radius:var(--r-lg);padding:var(--s4);background:var(--danger-soft);display:flex;flex-direction:column;gap:var(--s3);animation:ctPop var(--dur-3) var(--ease-spring) both}
+.lo-rej h3{font-size:var(--t-h);display:flex;gap:var(--s2);align-items:flex-start;color:var(--danger)}
+.lo-rej p{font-size:var(--t-sm);color:var(--ink)}
+.lo-rej canvas{width:100%;max-width:260px;aspect-ratio:16/10;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line);display:block}
+.lo-rej .acts{display:flex;flex-direction:column;gap:var(--s2)}
+.lo-keep{border-radius:var(--r-lg);padding:var(--s4);background:var(--accent-soft);display:flex;flex-direction:column;gap:var(--s3);animation:ctPop var(--dur-3) var(--ease-spring) both}
+.lo-keep h3{font-size:var(--t-body);display:flex;gap:var(--s2);align-items:center}
+.lo-keep canvas{width:100%;max-width:220px;aspect-ratio:16/10;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line);display:block}
+.lo-keep .acts{display:flex;gap:var(--s2);flex-wrap:wrap}
+.lo-keep .acts .btn{flex:1 1 140px}
+.lo-note{font-size:var(--t-xs);color:var(--ink-3)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-LIVE-BOARD" data-al-vi="Quay lại phòng họp" data-al-en="Back to the meeting" data-al-ja="会議に戻る" aria-label="Quay lại phòng họp"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Rớt mạng giữa họp" data-en="Dropped connection mid-meeting" data-ja="会議中の回線切断">Rớt mạng giữa họp</h1>
+    <button class="icon-btn" data-go="SCR-SYNC-STATUS" data-al-vi="Trung tâm đồng bộ" data-al-en="Sync center" data-al-ja="同期センター" aria-label="Trung tâm đồng bộ"><i data-icon="cloud_sync"></i></button>
+  </header>
+  <div class="content pad"><div class="ct-page wide" id="loRoot"></div><div class="ct-page wide"><div id="loTray"></div></div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_ct.js"></script>
+<script>
+(function(){
+var T=CT.T,L=CT.L,P=TCN.params,D=TCN.data,esc=CT.esc;
+var $=function(i){return document.getElementById(i)};
+var wasOff=null,offAt=0,onAt=0,frozen=null,pend=CT.store('offq')||[],kept=CT.store('offkeep')||null,rej=null,res=null,sweep=false;
+var lane='note',inpVal='',curS=null,flushing=false,viewPick=null,drawRaf=0;
+function isOff(){return CT.net()}
+function role(){return P.role}
+function canEdit(){return TCN.can('editor')}
+function viewMode(){if(!canEdit())return 'viewer';if(P.state==='viewer')return 'viewer';return viewPick||'author'}
+function saveQ(){CT.store('offq',pend)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function freeze(){var S=L.state();frozen={at:Date.now(),strokes:clone(S.strokes),stickies:clone(S.stickies),minutes:clone(S.minutes),frames:clone(S.frames)}}
+function base(){var S=L.state();if(isOff()&&frozen)return frozen;return {strokes:S.strokes,stickies:S.stickies,minutes:S.minutes,frames:S.frames}}
+var simLock=false;
+function lockedReal(){var s=CT.sess();return !!s.boardLocked&&!CT.isCo()}
+function lockedNow(){return simLock||lockedReal()}
+function myColor(){return TCN.user(L.me).color}
+function uid(p){return p+Math.random().toString(36).slice(2,8)}
+
+/* ---------- dựng giao diện ---------- */
+function netHtml(){
+  var off=isOff();
+  return '<div class="lo-net'+(off?' off':'')+' ct-rise"><span class="ic">'+TCN.icon(off?'wifi_off':'wifi')+'</span><div class="tx"><b>'+(off?T('Mất mạng — đang chạy cục bộ','Offline — working locally','オフライン：ローカルで作業中'):T('Đang trực tuyến','Online','オンライン'))+'</b><span>'+T('Công tắc giả lập: gạt để thử rớt mạng.','Prototype switch: flip it to simulate a dropped connection.','プロトタイプ用スイッチ：切り替えて回線切断を再現します。')+'</span></div><span class="switch-hit"><span class="switch'+(off?'':' on')+'" id="loSw" role="switch" aria-checked="'+(!off)+'" tabindex="0" '+CT.al('Mạng (giả lập)','Network (simulated)','ネットワーク（シミュレーション）')+'></span></span></div>';
+}
+function tlHtml(){
+  if(!offAt)return '';
+  var off=isOff(),end=off?Date.now():onAt,span=Math.max(1000,end-offAt),w=off?Math.min(100,18+span/1000):100;
+  return '<div class="lo-tl ct-rise"><div class="row2"><span>'+T('Mất mạng '+CT.hhmm(offAt),'Went offline '+CT.hhmm(offAt),CT.hhmm(offAt)+'に切断')+'</span><span id="loDur">'+(off?T('đã '+CT.mmss(span/1000),CT.mmss(span/1000)+' so far','経過'+CT.mmss(span/1000)):T('mất '+CT.mmss(span/1000),'gap '+CT.mmss(span/1000),'途切れ'+CT.mmss(span/1000)))+'</span><span>'+(off?T('đang chờ có lại…','waiting to reconnect…','再接続待ち…'):T('Có lại '+CT.hhmm(onAt),'Back '+CT.hhmm(onAt),CT.hhmm(onAt)+'に復帰'))+'</span></div><div class="bar"><b class="a"></b><i style="left:8px;width:calc('+w+'% - 16px)" id="loBar"></i><b class="b'+(off?' pending':'')+'"></b></div></div>';
+}
+function segHtml(){
+  if(!canEdit())return '<div class="ct-why mt4 ct-rise">'+CT.ic('eye')+'<div class="grow">'+T('Vai trò '+CT.rname(role())+' chỉ xem: bạn thấy cảnh “đang xem bản cũ”. Đổi sang Người chỉnh sửa để thử cảnh vẽ và gõ.','The '+CT.rname(role())+' role is view-only, so you see the “old copy” scene. Switch to Editor to try drawing and typing.','ロール「'+CT.rname(role())+'」は閲覧のみのため「古い内容を表示」の場面になります。描画・入力を試すには編集者に切り替えてください。')+'</div></div>';
+  var m=viewMode();
+  return '<div class="segmented lo-seg ct-rise" role="radiogroup"><button class="'+(m==='author'?'on':'')+'" role="radio" aria-checked="'+(m==='author')+'" data-v="author">'+T('Tôi đang vẽ và gõ','I’m drawing and typing','描画・入力中')+'</button><button class="'+(m==='viewer'?'on':'')+'" role="radio" aria-checked="'+(m==='viewer')+'" data-v="viewer">'+T('Tôi đang xem','I’m watching','閲覧中')+'</button></div>';
+}
+function pillHtml(){var w=isOff()||pend.length;return '<span class="sync-pill'+(w?' offline':'')+'" id="loPill"><span class="d"></span>'+(w?T('Chưa gửi '+pend.length,pend.length+' waiting to send','未送信'+pend.length+'件'):T('Đã đồng bộ','Synced','同期済み'))+'</span>'}
+function cvEl(label,style){return '<canvas class="lo-cv" id="loCv" role="img" aria-label="'+esc(label)+'"'+(style?' style="'+style+'"':'')+'></canvas>'}
+function feedBox(){return '<div class="lo-feed" id="loFeed">'+feedHtml()+'</div>'}
+function feedHtml(){
+  var b=base(),m=b.minutes.slice(-3),LN={decision:T('Quyết định','Decision','決定'),action:T('Công việc','Task','タスク'),question:T('Câu hỏi','Question','質問'),note:T('Ghi chú','Note','ノート')};
+  var h='';m.forEach(function(x){h+='<div class="lo-fi"><span class="lane">'+LN[x.lane||'note']+'</span><span>'+esc(x.text)+'</span></div>'});
+  pend.filter(function(q){return q.t==='minute'}).forEach(function(q){h+='<div class="lo-fi pend"><span class="lane">'+LN[q.m.lane||'note']+'</span><span>'+esc(q.m.text)+'</span></div>'});
+  return h||'<div class="lo-note">'+T('Biên bản đang trống.','The minutes are empty.','議事録はまだ空です。')+'</div>';
+}
+function authorHtml(){
+  var off=isOff(),LNS=[['decision',T('Quyết định','Decision','決定事項')],['action',T('Công việc','Task','タスク')],['note',T('Ghi chú','Note','ノート')],['question',T('Câu hỏi','Question','質問')]];
+  var h='<div class="lo-work"><div class="lo-card ct-rise"><h3>'+TCN.icon('palette','sm')+T('Bảng — khung 1','Board — frame 1','ボード・フレーム1')+pillHtml()+'</h3><div class="lo-cvw">'+cvEl(T('Bảng vẽ thử: dùng bút hoặc ngón tay','Sketch pad: use a pen or your finger','お試しボード：ペンか指で描きます'))+'</div>'+
+   '<div class="lo-tools"><button class="btn sm outline" id="loUndo">'+CT.ic('undo')+'<span>'+T('Hoàn tác của tôi','Undo mine','自分の線を元に戻す')+'</span></button><span class="t">'+(off?T('Nét được lưu trên máy này, chưa gửi.','Strokes are saved on this device, not sent yet.','線はこの端末に保存され、まだ送信されていません。'):T('Nét được gửi ngay cho mọi người.','Strokes go straight to everyone.','線はすぐ全員に送信されます。'))+'</span></div></div>'+
+   '<div class="lo-card ct-rise" style="--i:1"><h3>'+TCN.icon('file','sm')+T('Biên bản','Minutes','議事録')+'</h3>'+feedBox()+
+   '<div class="ct-scroll mt2" role="radiogroup" '+CT.al('Loại mục','Item type','項目の種類')+'>'+LNS.map(function(x){return '<button class="ct-pillbtn'+(lane===x[0]?' on':'')+'" role="radio" aria-checked="'+(lane===x[0])+'" data-ln="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+   '<div class="lo-in"><input class="input" id="loIn" value="'+esc(inpVal)+'" '+CT.al('Gõ nhanh vào biên bản','Quick type into the minutes','議事録にクイック入力')+' placeholder="'+esc(T('Gõ một quyết định, công việc…','Type a decision, a task…','決定事項やタスクを入力…'))+'" maxlength="140"><button class="btn primary" id="loSend" '+CT.al('Gửi','Send','送信')+'>'+CT.ic('arrow_up')+'<span>'+T('Gửi','Send','送信')+'</span></button></div></div></div>';
+  return h;
+}
+function viewerHtml(){
+  var off=isOff(),b=base(),h='<div class="lo-work">';
+  if(off&&frozen)h+='<div class="ct-why warn ct-rise">'+CT.ic('clock')+'<div class="grow"><b>'+T('Đang xem bản cũ lúc '+CT.hhmm(frozen.at),'Viewing an older copy from '+CT.hhmm(frozen.at),CT.hhmm(frozen.at)+'時点の古い内容を表示中')+'</b><br>'+T('Mất mạng nên bảng và biên bản không tự cập nhật. Có mạng lại thì cập nhật ngay.','You’re offline, so the board and minutes won’t update. They refresh the moment you’re back.','オフラインのためボードと議事録は更新されません。接続が戻るとすぐに更新されます。')+'</div></div>';
+  else if(res&&res.kind==='viewer')h+='<div class="ct-why ok ct-rise">'+CT.ic('check')+'<div class="grow"><b>'+T('Đã cập nhật đến '+CT.hhmm(res.at),'Up to date as of '+CT.hhmm(res.at),CT.hhmm(res.at)+'時点で最新')+'</b><br>'+T(res.n+' thay đổi mới kể từ '+CT.hhmm(res.from)+'.',res.n+' new changes since '+CT.hhmm(res.from)+'.',CT.hhmm(res.from)+'以降の新しい変更は'+res.n+'件です。')+'</div></div>';
+  h+='<div class="lo-card ct-rise" style="--i:1"><h3>'+TCN.icon('palette','sm')+T('Bảng — khung 1','Board — frame 1','ボード・フレーム1')+'<span class="sync-pill '+(off?'offline':'')+'"><span class="d"></span>'+(off?T('Bản cũ','Old copy','古い内容'):T('Trực tiếp','Live','ライブ'))+'</span></h3><div class="lo-cvw'+(off?' frozen':'')+'" id="loCvw">'+cvEl(T('Bảng chỉ xem','Read-only board','閲覧専用ボード'),'cursor:default')+(off?'<span class="lo-rib">'+CT.ic('clock')+T('Bản cũ '+CT.hhmm(frozen&&frozen.at),'Old copy '+CT.hhmm(frozen&&frozen.at),'古い内容 '+CT.hhmm(frozen&&frozen.at))+'</span>':'')+(sweep?'<span class="lo-sweep"><i></i></span>':'')+'</div></div>';
+  h+='<div class="lo-card ct-rise" style="--i:2"><h3>'+TCN.icon('file','sm')+T('Biên bản','Minutes','議事録')+'</h3>'+feedBox()+'</div>';
+  h+='<div class="lo-card ct-rise" style="--i:3"><h3>'+TCN.icon('sparkle','sm')+T('Phản ứng','Reactions','リアクション')+'</h3><div class="row wrap" style="gap:var(--s2)">'+['👍','🎉','❓'].map(function(e){return '<button class="btn outline sm" data-react="'+e+'"'+(off?' aria-disabled="true" style="opacity:.5"':'')+'>'+e+'</button>'}).join('')+'</div>'+(off?'<p class="lo-note mt2">'+T('Phản ứng cần có mạng nên đang tạm khóa.','Reactions need a connection, so they’re paused.','リアクションにはネットワークが必要なため一時的に使えません。')+'</p>':'')+'</div>';
+  return h+'</div>';
+}
+function sideHtml(){
+  var off=isOff(),h='<h2 class="ct-sec ct-rise">'+TCN.icon('cloud_sync','sm')+T('Hàng chờ gửi','Waiting to send','送信待ち')+'<span class="n lo-count" id="loCnt">'+pend.length+'</span></h2>';
+  if(viewMode()==='viewer'){
+    h+='<div class="ct-why ct-rise">'+CT.ic('info')+'<div class="grow">'+T('Người xem không có gì để gửi. Chỉ có việc “nhận”: khi mất mạng bạn giữ bản cũ, khi có lại thì nhận phần mới.','Viewers have nothing to send — only to receive. Offline you keep the old copy; back online you get what’s new.','閲覧者には送るものがなく、受け取るだけです。オフライン中は古い内容を保持し、復帰すると新しい内容を受け取ります。')+'</div></div>';
+  }else{
+    h+='<div class="lo-q" id="loQ">'+(pend.length?pend.map(function(q,i){return qItem(q,i)}).join(''):'<div class="lo-note">'+(off?T('Vẽ hoặc gõ thử — mọi thứ được lưu trên máy này.','Try drawing or typing — everything is saved on this device.','描くか入力してみてください。すべてこの端末に保存されます。'):T('Không có gì chờ gửi.','Nothing is waiting.','送信待ちはありません。'))+'</div>')+'</div>';
+    if(pend.length&&!off)h+='<button class="btn primary block mt4" id="loFlush">'+CT.ic('refresh')+'<span>'+T('Gộp '+pend.length+' thay đổi','Merge '+pend.length+' changes',pend.length+'件の変更を統合')+'</span></button>';
+    if(pend.length&&off)h+='<p class="lo-note mt2">'+T('Có mạng lại là tự gộp, không cần bấm gì.','It merges by itself once you’re back — no taps needed.','接続が戻ると自動で統合されます。操作は不要です。')+'</p>';
+  }
+  if(res&&res.kind==='merged')h+='<div class="ct-why ok mt4" id="loRes">'+CT.ic('check')+'<div class="grow"><b>'+T('Đã gộp '+res.n+' thay đổi, không mất gì','Merged '+res.n+' changes, nothing lost',res.n+'件の変更を統合しました。失われたものはありません')+'</b>'+(res.rej?'':'<br>'+T('Nét của bạn nằm trên bảng; mục biên bản nằm đúng thứ tự giờ.','Your strokes are on the board; minutes items sit in time order.','線はボードに、議事録の項目は時刻順に入りました。'))+'</div></div>';
+  if(rej)h+=rejHtml();
+  if(kept)h+=keptHtml();
+  return h;
+}
+function qItem(q,i){
+  var ic=q.t==='stroke'?'edit':'file',txt=q.t==='stroke'?T('Nét vẽ · '+q.s.pts.length+' điểm','Stroke · '+q.s.pts.length+' points','線・'+q.s.pts.length+'点'):esc(q.m.text);
+  return '<div class="lo-qi" data-qi="'+q.id+'">'+TCN.icon(ic,'sm')+'<span>'+txt+'</span><small>'+CT.hhmm(q.at)+'</small></div>';
+}
+function rejHtml(){
+  var s=CT.sess();
+  return '<div class="lo-rej mt4" id="loRej"><h3>'+TCN.icon('lock')+'<span>'+T('Bảng đã bị khóa lúc '+CT.hhmm(rej.at)+' — nét của bạn chưa vào bảng','The board was locked at '+CT.hhmm(rej.at)+' — your strokes haven’t reached it','ボードが'+CT.hhmm(rej.at)+'にロックされました。あなたの線はまだボードに入っていません')+'</span></h3>'+
+   '<canvas id="loRejCv" aria-hidden="true"></canvas>'+
+   '<p>'+T(CT.nm(s.host)+' khóa bảng khi bạn ngoại tuyến. '+rej.items.length+' nét vẫn còn trên máy bạn, không mất.',CT.nm(s.host)+' locked the board while you were offline. Your '+rej.items.length+' strokes are still on your device — nothing is lost.','オフライン中に'+CT.nm(s.host)+'がボードをロックしました。線'+rej.items.length+'本はお手元に残っており、失われていません。')+'</p>'+
+   '<div class="acts"><button class="btn primary" id="loKeep">'+CT.ic('note')+'<span>'+T('Giữ bản của tôi dưới dạng ghi chú dán riêng','Keep mine as a private sticky note','自分の版を非公開の付箋として残す')+'</span></button><button class="btn danger-soft" id="loDrop">'+CT.ic('trash')+'<span>'+T('Bỏ nét của tôi','Discard my strokes','自分の線を破棄')+'</span></button><button class="btn text" data-go="SCR-SYNC-REJECTED">'+T('Chi tiết thay đổi bị từ chối','Details of the rejected change','拒否された変更の詳細')+'</button></div></div>';
+}
+function keptHtml(){
+  var lk=lockedNow();
+  return '<div class="lo-keep mt4" id="loKept"><h3>'+TCN.icon('note','sm')+'<span>'+T('Bản của tôi (chỉ mình bạn thấy)','My version (only you can see it)','自分の版（自分だけに表示）')+'</span></h3><canvas id="loKeepCv" aria-hidden="true"></canvas><p class="t-sm soft">'+(lk?T('Bảng đang khóa. Khi điều phối mở khóa, bạn dán được lên bảng.','The board is locked. Once the host unlocks it you can paste this onto the board.','ボードはロック中です。ホストが解除すると、ボードに貼り付けられます。'):T('Bảng đã mở khóa. Bạn dán được lên bảng ngay.','The board is unlocked. You can paste this onto the board now.','ボードのロックが解除されました。今すぐ貼り付けられます。'))+'</p><div class="acts"><button class="btn primary" id="loPaste"'+(lk?' aria-disabled="true" style="opacity:.5"':'')+'>'+CT.ic('upload')+'<span>'+T('Dán lên bảng','Paste onto the board','ボードに貼り付け')+'</span></button><button class="btn outline" id="loKDrop">'+CT.ic('trash')+'<span>'+T('Bỏ','Discard','破棄')+'</span></button></div></div>';
+}
+function render(){
+  var keepIn=document.activeElement&&document.activeElement.id==='loIn';var iv=$('loIn');if(iv)inpVal=iv.value;
+  var vm=viewMode(),h='<div class="lo-grid"><div>'+netHtml()+tlHtml()+segHtml()+'<div class="mt4">'+(vm==='author'?authorHtml():viewerHtml())+'</div></div><div>'+sideHtml()+'</div></div>';
+  TCN.render('#loRoot',h);
+  paint();
+  CT.tray('#loTray',{extra:[{id:'lock',icon:'lock',vi:(CT.sess().boardLocked||simLock)?'Điều phối mở khóa bảng':'Điều phối khóa bảng',en:(CT.sess().boardLocked||simLock)?'Host unlocks the board':'Host locks the board',ja:(CT.sess().boardLocked||simLock)?'ホストがボードのロックを解除':'ホストがボードをロック'}]});
+  if(keepIn){var n=$('loIn');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
+}
+function paint(){
+  var cv=$('loCv');
+  if(cv){var b=base(),st={strokes:b.strokes.slice(),stickies:b.stickies,frames:b.frames};
+    if(viewMode()==='author'){pend.filter(function(q){return q.t==='stroke'}).forEach(function(q){st.strokes.push(q.s)});if(curS)st.strokes.push(curS)}
+    CT.drawFrame(cv,st,'f1')}
+  var rc=$('loRejCv');if(rc&&rej)CT.drawFrame(rc,{strokes:rej.items.map(function(q){return q.s}),stickies:[],frames:[]},'f1');
+  var kc=$('loKeepCv');if(kc&&kept)CT.drawFrame(kc,{strokes:kept.items.map(function(q){return q.s}),stickies:[],frames:[]},'f1');
+}
+function tickTl(){var d=$('loDur'),b=$('loBar');if(!d||!isOff()||!offAt)return;var span=Date.now()-offAt;d.textContent=T('đã '+CT.mmss(span/1000),CT.mmss(span/1000)+' so far','経過'+CT.mmss(span/1000));if(b)b.style.width='calc('+Math.min(100,18+span/1000)+'% - 16px)'}
+
+/* ---------- mất mạng / có lại ---------- */
+function onNet(){
+  var off=isOff();
+  if(wasOff===null){wasOff=off;if(off){offAt=Date.now();freeze()}render();return}
+  if(off&&!wasOff){offAt=Date.now();freeze();res=null;rej=null;sweep=false;wasOff=true;TCN.goal('live-offline');render();return}
+  if(!off&&wasOff){wasOff=false;onAt=Date.now();reconnect();return}
+  render();
+}
+function reconnect(){
+  var vm=viewMode();
+  if(vm==='viewer'||!canEdit()){
+    var S=L.state(),f=frozen||{strokes:[],stickies:[],minutes:[],at:offAt},n=Math.max(0,(S.strokes.length-f.strokes.length)+(S.stickies.length-f.stickies.length)+(S.minutes.length-f.minutes.length));
+    res={kind:'viewer',n:n,at:Date.now(),from:f.at};frozen=null;sweep=true;render();setTimeout(function(){sweep=false;var s=document.querySelector('.lo-sweep');if(s)s.remove()},1300);TCN.goal('live-resync');return;
+  }
+  frozen=null;if(P.state==='locked')simLock=true;render();
+  if(pend.length)setTimeout(flush,CT.motion()?500:0);
+}
+function flush(){
+  if(flushing||!pend.length)return;flushing=true;
+  var items=pend.slice(),n=items.length,locked=lockedNow(),acc=0,rejected=[];
+  var cvr=($('loCv')||document.body).getBoundingClientRect(),fr=($('loFeed')||document.body).getBoundingClientRect(),done=0;
+  items.forEach(function(q,i){
+    var el=document.querySelector('[data-qi="'+q.id+'"]'),isRej=locked&&q.t==='stroke';
+    function land(){
+      if(isRej){rejected.push(q)}
+      else if(q.t==='stroke'){L.addStroke(q.s);acc++}
+      else{L.minute(q.m);acc++}
+      pend=pend.filter(function(x){return x.id!==q.id});saveQ();
+      var c=$('loCnt');if(c){c.textContent=pend.length;c.classList.remove('lo-bump');void c.offsetWidth;c.classList.add('lo-bump')}
+      var pl=$('loPill');if(pl)pl.lastChild.textContent=pend.length?T('Chưa gửi '+pend.length,pend.length+' waiting to send','未送信'+pend.length+'件'):T('Đã đồng bộ','Synced','同期済み');
+      if(el)el.remove();
+      paint();var fd=$('loFeed');if(fd)fd.innerHTML=feedHtml();
+      if(++done===n)finish();
+    }
+    if(!CT.motion()||!el){setTimeout(land,i*30);return}
+    var r=el.getBoundingClientRect(),tx=q.t==='stroke'?cvr.left+cvr.width/2:fr.left+fr.width/2,ty=q.t==='stroke'?cvr.top+cvr.height/2:fr.top+fr.height/2;
+    if(isRej){el.classList.add('ct-shake');setTimeout(land,300+i*120);return}
+    var c=document.createElement('div');c.className='lo-chipfly';c.innerHTML=TCN.icon(q.t==='stroke'?'edit':'file','sm')+'<span>'+(q.t==='stroke'?T('Nét','Stroke','線'):T('Mục','Item','項目'))+'</span>';document.body.appendChild(c);
+    var an=c.animate([{transform:'translate('+r.left+'px,'+r.top+'px) scale(1)',opacity:1},{transform:'translate('+tx+'px,'+ty+'px) scale(.4)',opacity:.2}],{duration:620,delay:i*200,easing:'cubic-bezier(.4,.1,.2,1)',fill:'both'});
+    el.style.opacity='.35';
+    an.onfinish=function(){c.remove();land()};
+  });
+  function finish(){
+    flushing=false;
+    if(rejected.length)rej={at:Date.now()-60000,items:rejected};
+    res={kind:'merged',n:acc,rej:rejected.length};
+    if(acc)TCN.goal('live-merged');
+    render();
+  }
+}
+
+/* ---------- thao tác ---------- */
+document.addEventListener('tcn:change',function(e){
+  if(e.target.id!=='loSw')return;
+  var on=e.target.classList.contains('on');TCN.request({offline:on?'0':'1'});
+});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.id==='loSw'){e.preventDefault();e.target.click()}if(e.key==='Enter'&&e.target.id==='loIn')send()});
+function send(){
+  var i=$('loIn');if(!i)return;var v=i.value.trim();
+  if(!v){i.classList.remove('ct-shake');void i.offsetWidth;i.classList.add('ct-shake');i.focus();return}
+  var m={id:uid('m'),u:L.me,lane:lane,text:v,t:Date.now()};
+  if(lane==='action')m.assignee=L.me;
+  if(isOff()){pend.push({id:uid('q'),t:'minute',m:m,at:Date.now()});saveQ()}
+  else L.minute(m);
+  inpVal='';i.value='';TCN.goal('live-typed');render();
+  if(isOff()){var c=$('loCnt');if(c)c.classList.add('lo-bump')}
+}
+function undoMine(){
+  for(var i=pend.length-1;i>=0;i--)if(pend[i].t==='stroke'){pend.splice(i,1);saveQ();render();return}
+  if(isOff()){CT.toast('Không còn nét nào của bạn trên máy để hoàn tác.','No strokes of yours left on this device to undo.','元に戻せる自分の線がありません。');return}
+  var r=L.undoMine('f1');if(!r)CT.toast('Bạn chưa có nét nào để hoàn tác.','You have no strokes to undo yet.','元に戻せる線がまだありません。');else render();
+}
+document.addEventListener('click',function(e){
+  var v=e.target.closest('[data-v]');if(v){viewPick=v.getAttribute('data-v');render();return}
+  var ln=e.target.closest('[data-ln]');if(ln){lane=ln.getAttribute('data-ln');document.querySelectorAll('[data-ln]').forEach(function(b){var on=b===ln;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});return}
+  if(e.target.closest('#loSend')){send();return}
+  if(e.target.closest('#loUndo')){undoMine();return}
+  if(e.target.closest('#loFlush')){flush();return}
+  var r=e.target.closest('[data-react]');
+  if(r){if(isOff()){CT.toast('Phản ứng cần có mạng.','Reactions need a connection.','リアクションにはネットワークが必要です。');return}L.react(r.getAttribute('data-react'));CT.toast('Đã gửi '+r.getAttribute('data-react'),'Sent '+r.getAttribute('data-react'),r.getAttribute('data-react')+'を送信しました');return}
+  if(e.target.closest('#loKeep')){kept={items:rej.items.slice(),at:Date.now()};CT.store('offkeep',{at:kept.at,items:kept.items});rej=null;TCN.goal('live-kept-mine');render();CT.toast('Đã giữ bản của bạn. Chỉ mình bạn thấy.','Kept your version. Only you can see it.','あなたの版を残しました。自分だけに表示されます。');return}
+  if(e.target.closest('#loDrop')){var bak=rej;rej=null;render();CT.toast('Đã bỏ '+bak.items.length+' nét của bạn.','Discarded your '+bak.items.length+' strokes.','あなたの線'+bak.items.length+'本を破棄しました。',CT.UNDO,function(){rej=bak;render()});return}
+  if(e.target.closest('#loPaste')){
+    if(lockedNow()){CT.toast('Bảng đang khóa — điều phối mở khóa thì dán được.','The board is locked — you can paste once the host unlocks it.','ボードはロック中です。ホストが解除すると貼り付けられます。');return}
+    kept.items.forEach(function(q){L.addStroke(q.s)});var n=kept.items.length;kept=null;CT.store('offkeep',null);render();CT.toast('Đã dán '+n+' nét lên bảng.','Pasted '+n+' strokes onto the board.',n+'本の線をボードに貼り付けました。');return}
+  if(e.target.closest('#loKDrop')){kept=null;CT.store('offkeep',null);render();return}
+  var a=e.target.closest('[data-ct-act="lock"]');
+  if(a){var was=simLock||CT.sess().boardLocked;simLock=false;L.lockBoard(!was);setTimeout(render,80)}
+},false);
+/* vẽ bằng bút/ngón tay */
+function lp(e){var cv=$('loCv'),r=cv.getBoundingClientRect();return [Math.max(0,Math.min(1600,(e.clientX-r.left)/r.width*1600)),Math.max(0,Math.min(1000,(e.clientY-r.top)/r.height*1000)),e.pressure||.5]}
+document.addEventListener('pointerdown',function(e){
+  if(e.target.id!=='loCv'||viewMode()!=='author')return;
+  if(!isOff()&&lockedNow()){CT.toast(CT.nm(CT.sess().host)+' đang trình bày — bảng đang khóa, chỉ xem.',CT.nm(CT.sess().host)+' is presenting — the board is locked, view only.',CT.nm(CT.sess().host)+'が発表中：ボードはロックされており閲覧のみです。');return}
+  curS={id:uid('s'),f:'f1',tool:'pen',color:myColor(),w:5,pts:[lp(e)],u:L.me,t:Date.now()};
+  try{e.target.setPointerCapture(e.pointerId)}catch(x){}
+});
+document.addEventListener('pointermove',function(e){
+  if(!curS||e.target.id!=='loCv')return;curS.pts.push(lp(e));
+  if(!drawRaf)drawRaf=requestAnimationFrame(function(){drawRaf=0;paint()});
+});
+function up(e){
+  if(!curS)return;var s=curS;curS=null;
+  if(s.pts.length<2)s.pts.push([s.pts[0][0]+2,s.pts[0][1]+2,.5]);
+  if(isOff()){pend.push({id:uid('q'),t:'stroke',s:s,at:Date.now()});saveQ()}
+  else L.addStroke(s);
+  TCN.goal('live-drew-offline');render();
+}
+document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+/* sự kiện từ phòng */
+CT.watch(function(){if(curS||flushing)return;if(isOff()&&viewMode()==='viewer'){return}render()},['stroke','sticky','minute','session','change','frame']);
+CT.onParams(function(){onNet()});
+setInterval(tickTl,1000);
+onNet();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hoàn thành công việc ở lịch và ghi chú</title>
+<meta name="scr-id" content="SCR-DAY-DONE">
+<meta name="scr-title" content="Đánh dấu hoàn thành ở cả lịch và ghi chú">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="US-0813,US-0812,US-0811">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,loading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cn.css">
+<style>
+.dn-two{display:grid;gap:var(--s3)}
+@media(min-width:700px){.dn-two{grid-template-columns:1fr 1fr}}
+.dn-win{border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line);overflow:hidden}
+.dn-win .bar{display:flex;align-items:center;gap:8px;padding:10px var(--s4);background:var(--surface-2);font-size:var(--t-xs);font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.dn-win .bd{padding:var(--s2) var(--s3) var(--s3)}
+.dn-win.flash{animation:cn-flash 1.2s var(--ease) 1}
+.dn-ev{border-radius:var(--r-md);padding:8px 12px 8px 14px;margin:var(--s2) 0;font-size:var(--t-sm);font-weight:650}
+.dn-note p{margin:6px 0;color:var(--ink-2)}
+.dn-card{margin-top:var(--s4);border-radius:var(--r-lg);padding:var(--s4);background:var(--surface-2)}
+.dn-st{display:flex;gap:var(--s3);align-items:center;min-height:48px}
+.dn-st .big{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:all var(--dur-3) var(--ease-spring)}
+.dn-st.done .big{background:var(--success-soft);color:var(--success);transform:scale(1.08)}
+.dn-hist{margin-top:var(--s3);display:flex;flex-direction:column;gap:6px}
+.dn-h{display:flex;gap:8px;align-items:center;font-size:var(--t-sm);color:var(--ink-2);animation:cn-in var(--dur-3) var(--ease) both}
+.dn-h svg{color:var(--ink-3)}
+.dn-h.d svg{color:var(--success)}
+.dn-lock{display:none;gap:8px;align-items:flex-start;margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--warn-soft);color:var(--warn);font-size:var(--t-sm);font-weight:600}
+body[data-role="viewer"] .dn-lock,body[data-role="commenter"] .dn-lock{display:flex}
+.dn-conf{margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);animation:cn-in var(--dur-3) var(--ease) both}
+.dn-wrap{max-width:900px;margin:0 auto;padding:var(--s4);padding-bottom:calc(var(--s10) + var(--safe-bottom))}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-DAY-CANVAS" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Hoàn thành công việc" data-en="Completing a task" data-ja="タスクの完了">Hoàn thành công việc</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — đánh dấu áp dụng trên máy, đồng bộ sau" data-en="Offline — the check applies on this device and syncs later" data-ja="オフライン — 完了はこの端末に反映され、後で同期されます">Ngoại tuyến — đánh dấu áp dụng trên máy, đồng bộ sau</span></div>
+  <div class="content">
+    <div class="dn-wrap" data-state-show="loading"><div class="skel" style="height:150px;border-radius:16px"></div><div class="skel" style="height:150px;margin-top:12px;border-radius:16px"></div></div>
+    <div class="dn-wrap" data-state-hide="loading">
+      <p class="soft t-sm" data-vi="Một công việc, hai nơi: tick ở lịch hoặc ở ghi chú đều được, nơi kia cập nhật ngay." data-en="One task, two places: tick it on the calendar or in the note and the other updates instantly." data-ja="1つのタスク、2つの場所。カレンダーでもノートでも完了にでき、もう一方にもすぐ反映されます。">Một công việc, hai nơi: tick ở lịch hoặc ở ghi chú đều được, nơi kia cập nhật ngay.</p>
+      <div class="dn-two mt4">
+        <div class="dn-win" id="wCal"><div class="bar"><i data-icon="calendar" data-c="sm"></i><span id="hCal"></span></div><div class="bd"><div class="dn-ev cn-evc" style="--cx:var(--c1)">09:30 · Họp kế hoạch quý 4</div><div id="rowCal"></div></div></div>
+        <div class="dn-win" id="wNote"><div class="bar"><i data-icon="note" data-c="sm"></i><span id="hNote"></span></div><div class="bd dn-note"><p class="bold" style="color:var(--ink)" id="nTitle"></p><div id="rowNote"></div></div></div>
+      </div>
+      <div class="dn-lock"><i data-icon="lock" data-c="sm"></i><span data-vi="Bạn chỉ có quyền xem hoặc bình luận nên ô hoàn thành bị khóa. Người có quyền chỉnh sửa tick được, kể cả khi không phải người được giao." data-en="With view or comment access the done box is locked. Anyone who can edit may tick it, even if they aren’t the assignee." data-ja="閲覧またはコメント権限では完了ボックスはロックされます。編集権限のある人は、担当者でなくても完了にできます。">Bạn chỉ có quyền xem hoặc bình luận nên ô hoàn thành bị khóa. Người có quyền chỉnh sửa tick được, kể cả khi không phải người được giao.</span></div>
+
+      <div class="dn-card"><div class="dn-st" id="stat"></div><div class="dn-hist" id="hist"></div><div id="conf"></div>
+        <div class="row mt4 wrap"><button class="btn tonal" id="btnUndo" data-role-min="editor" data-role-mode="lock"><i data-icon="undo" data-c="sm"></i><span data-vi="Hoàn tác" data-en="Undo" data-ja="元に戻す">Hoàn tác</span></button><button class="btn text" data-go="SCR-DAY-CANVAS" data-vi="Xem ở một ngày" data-en="See in day view" data-ja="1日表示で見る">Xem ở một ngày</button></div></div>
+
+      <div class="cn-sim online-only"><div class="cn-simtag"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Phòng thử" data-en="Test lab" data-ja="テスト用">Phòng thử</span></div>
+        <div class="row wrap"><button class="btn sm" id="btnHa"><i data-icon="users" data-c="sm"></i><span data-vi="Hà tick ở máy khác" data-en="Hà ticks on another device" data-ja="Hàが別の端末で完了">Hà tick ở máy khác</span></button><button class="btn sm" id="btnBoth"><i data-icon="refresh" data-c="sm"></i><span data-vi="Hai người cùng bấm" data-en="Two people tap at once" data-ja="2人が同時にタップ">Hai người cùng bấm</span></button></div>
+        <button class="btn sm text mt2" id="btnReset" data-vi="Đặt lại công việc" data-en="Reset the task" data-ja="タスクをリセット">Đặt lại công việc</button></div>
+    </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cn.js"></script>
+<script>
+(function(){
+var T=CN.T,esc=CN.esc,$=TCN.$,ID='t2',conf=null,fl=null;
+function t(){return CN.task(ID)}
+function paint(){
+  var k=t();
+  $('#hCal').textContent=T('Trên lịch · '+CN.day(0)+' · Việc đến hạn','On the calendar · '+CN.day(0)+' · Tasks due','カレンダー · '+CN.day(0)+' · 期限のタスク');
+  $('#hNote').textContent=T('Trong ghi chú sự kiện','In the event note','予定のノート内');
+  $('#nTitle').textContent=T('Việc cần làm','Action items','やること');
+  TCN.render('#rowCal',CN.taskLine(k));
+  TCN.render('#rowNote',CN.taskLine(k));
+  ['wCal','wNote'].forEach(function(w){var e=$('#'+w);e.classList.toggle('flash',fl===w)});
+  var done=!!k.done;
+  TCN.render('#stat','<span class="big">'+TCN.icon(done?'check':'clock')+'</span><div class="grow"><div class="bold">'+(done?CN.stamp(k):T('Chưa hoàn thành','Not done yet','未完了'))+'</div><div class="t-sm muted">'+T('Người được giao: ','Assignee: ','担当者: ')+esc(TCN.user(k.who).name)+' · '+T('mọi người có quyền sửa đều tick được','anyone who can edit may tick','編集権限のある人なら誰でも完了可')+'</div></div>');
+  $('#stat').className='dn-st'+(done?' done':'');
+  var h=(CN.s().hist[ID]||[]).slice(-4).reverse();
+  TCN.render('#hist',h.map(function(x){var n=CN.nm(x.by);return '<div class="dn-h '+(x.act==='done'?'d':'')+'">'+TCN.icon(x.act==='done'?'check':'undo','sm')+'<span>'+(x.act==='done'?T(n+' hoàn thành lúc '+x.at,n+' completed at '+x.at,n+'が'+x.at+'に完了'):T(n+' bỏ dấu lúc '+x.at,n+' unchecked at '+x.at,n+'が'+x.at+'に解除'))+'</span></div>'}).join('')||'<div class="t-sm muted">'+T('Chưa có lịch sử — thử tick.','No history yet — try ticking.','履歴はまだありません — 完了にしてみましょう。')+'</div>');
+  TCN.render('#conf',conf?'<div class="dn-conf">'+conf+'</div>':'');
+}
+function flash(w){fl=w;paint();setTimeout(function(){fl=null},1300)}
+CN.onTick($('.dn-wrap[data-state-hide]'),function(id,done){TCN.goal('task-done');fl='wNote';paint();setTimeout(function(){fl=null},1300)});
+$('#btnUndo').addEventListener('click',function(){var k=t();if(!k.done&&!(CN.s().hist[ID]||[]).length)return;CN.setDone(ID,!k.done,'u1');paint();flash('wCal')});
+$('#btnHa').addEventListener('click',function(){CN.setDone(ID,!t().done,'u6');conf=null;flash('wCal');TCN.toast({vi:'Hà vừa '+(t().done?'hoàn thành':'bỏ dấu')+' công việc ở máy khác',en:'Hà just '+(t().done?'completed':'unchecked')+' the task on another device',ja:'Hàが別の端末でタスクを'+(t().done?'完了':'解除')+'しました'})});
+$('#btnBoth').addEventListener('click',function(){
+  CN.setDone(ID,true,'u2');var a=CN.task(ID).at;CN.setDone(ID,true,'u1');var b=CN.task(ID).at;
+  conf=T('Linh và Quân cùng bấm lúc '+a+'. Kết quả thống nhất ở mọi máy: Hoàn thành ('+CN.nm('u1')+', '+b+'). Không mất nội dung ghi chú.','Linh and Quân tapped at '+a+'. Every device agrees: Done ('+CN.nm('u1')+', '+b+'). No note content lost.','LinhとQuânが'+a+'に同時にタップ。全端末で「完了」('+CN.nm('u1')+'、'+b+')に統一。ノート内容は失われません。');
+  flash('wCal');
+});
+$('#btnReset').addEventListener('click',function(){CN.patch(ID,{done:false,by:null,at:null});CN.s().hist[ID]=[];CN.save();conf=null;paint()});
+window.addEventListener('tcn:params',paint);window.addEventListener('cn:change',paint);
+paint();
+})();
+</script>
+</body>
+</html>

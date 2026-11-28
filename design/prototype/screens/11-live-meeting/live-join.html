@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vào phòng họp</title>
+<meta name="scr-id" content="SCR-LIVE-JOIN">
+<meta name="scr-title" content="Sảnh vào phòng họp (chọn chế độ)">
+<meta name="scr-area" content="11-live-meeting">
+<meta name="scr-us" content="LS-02,LS-05,US-0402,US-0407,US-0801">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,notstarted,ended,full,need-login">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_ct.css">
+<style>
+/* LJ = màn hình JOIN */
+.lj-top{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) var(--s6)}
+@media (min-width:600px){.lj-top{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
+.lj-hero{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));display:flex;flex-direction:column;gap:var(--s2);position:relative;overflow:hidden}
+.lj-hero .t-title{overflow-wrap:anywhere}
+.lj-hero .links{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0 calc(var(--s2) * -1)}
+.lj-hero .btn.text{padding:0 var(--s2)}
+.lj-wait{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+.lj-wait .ring{position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center}
+.lj-wait .ring i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--primary);opacity:0;animation:ljRing 2s var(--ease) infinite}
+.lj-wait .ring i:nth-child(2){animation-delay:1s}
+@keyframes ljRing{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+:root[data-motion="reduce"] .lj-wait .ring i{animation:none;opacity:.25}
+.lj-news{flex:1;min-width:0;text-align:right;font-size:var(--t-xs);font-weight:700;color:var(--primary);text-transform:none;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity var(--dur-3)}
+.ct-sec .lj-news+.n{margin-left:var(--s2)}
+.lj-room{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(164px * var(--font-scale,1))),1fr))}
+.lj-pp{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.lj-pp{padding:var(--s3) var(--s2) var(--s3) var(--s3)}
+.lj-pp .tx{min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.lj-pp .nm{font-weight:700;max-width:100%}
+.lj-empty{padding:var(--s5);text-align:center;color:var(--ink-3);font-size:var(--t-sm);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line)}
+.lj-meter{display:inline-flex;gap:4px;align-items:center;margin-left:auto}
+.lj-meter i{width:10px;height:10px;border-radius:50%;background:var(--surface-3);transition:background var(--dur-2)}
+.lj-meter i.on{background:var(--ct-draw)}
+.lj-modes{display:grid;gap:var(--s3)}
+@media (min-width:600px){.lj-modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lj-mc{--m:var(--ct-draw);position:relative;display:grid;grid-template-columns:76px 1fr;gap:var(--s3);align-items:start;text-align:left;padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow var(--dur-2),background var(--dur-2),transform var(--dur-2) var(--ease-spring);width:100%;min-height:96px}
+.lj-mc.draw{--m:var(--ct-draw)}.lj-mc.type{--m:var(--ct-type)}.lj-mc.watch{--m:var(--ct-watch)}
+.lj-mc:active{transform:scale(.99)}
+.lj-mc.sel{background:color-mix(in srgb,var(--m) 10%,var(--surface));box-shadow:inset 0 0 0 2.5px var(--m)}
+.lj-mc .wb{width:76px;justify-self:center;transition:filter var(--dur-3),opacity var(--dur-3);padding-top:2px}
+.lj-mc.lock .wb{filter:grayscale(1);opacity:.45}
+.lj-mc .b{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.lj-mc .hd{display:flex;align-items:center;gap:var(--s2);padding-right:34px}
+.lj-mc .hd b{display:block;font-size:var(--t-h);line-height:1.2}
+.lj-mc .hd small{display:block;font-size:var(--t-xs);color:var(--ink-3)}
+.lj-mc .d{font-size:var(--t-sm);color:var(--ink-2)}
+.lj-mc .radio{position:absolute;right:var(--s3);top:var(--s3)}
+.lj-mc.sel .radio{border-color:var(--m)}.lj-mc.sel .radio::after{background:var(--m)}
+.lj-mc.lock .radio{display:none}
+.lj-mc .lk{position:absolute;right:var(--s3);top:var(--s3);color:var(--ink-3)}
+.lj-sug{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font-size:var(--t-xs);font-weight:800;padding:2px 9px;border-radius:var(--r-pill);background:var(--m);color:var(--bg);animation:ctPop var(--dur-3) var(--ease-spring) both}
+.lj-sug svg.ic{width:13px;height:13px}
+.lj-lockwhy{display:flex;gap:var(--s2);align-items:flex-start;padding:var(--s2) var(--s3);border-radius:var(--r-sm);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-xs);font-weight:600;line-height:1.4}
+.lj-lockwhy svg{margin-top:1px;flex:none;color:var(--ink-3)}
+@media (min-width:600px){
+  .lj-mc{grid-template-columns:1fr;justify-items:stretch}
+  .lj-mc .wb{width:min(150px,80%);margin:0 auto var(--s1)}
+  .lj-mc[data-m="draw"] .wb{width:min(180px,90%)}
+}
+.lj-ok{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s5)}
+.lj-blur{filter:blur(7px);pointer-events:none;user-select:none}
+.lj-login{display:flex;flex-direction:column;gap:var(--s3);margin-top:var(--s4)}
+.lj-flash{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);animation:ctPop var(--dur-3) var(--ease)}
+.lj-flash .box{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s6)}
+.lj-flash .ico{width:88px;height:88px;border-radius:50%;background:var(--success);color:var(--bg);display:flex;align-items:center;justify-content:center}
+.lj-flash .ico svg.ic{width:44px;height:44px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-EVN-NOTE" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる" aria-label="Đóng"><i data-icon="x"></i></button>
+    <h1 class="title" data-vi="Vào phòng họp" data-en="Join the meeting" data-ja="会議に参加">Vào phòng họp</h1>
+    <button class="icon-btn" data-go="SCR-LIVE-MODES" data-al-vi="Vai trò và chế độ tham gia là gì?" data-al-en="What are roles and join modes?" data-al-ja="ロールと参加モードとは？" aria-label="Vai trò và chế độ tham gia là gì?"><i data-icon="help"></i></button>
+  </header>
+  <div class="content pad"><div class="ct-page wide" id="ljRoot"></div><div class="ct-page wide"><div id="ljTray"></div></div></div>
+  <div class="ct-foot" id="ljFoot"></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/live.js"></script>
+<script src="_ct.js"></script>
+<script>
+(function(){
+var T=CT.T,L=CT.L,P=TCN.params,D=TCN.data,esc=CT.esc;
+var $=function(i){return document.getElementById(i)};
+var lastDr=0,sel=null,known=null,ghosts={},newsT=null,entering=false,notify=true,wantSlot=false,autoNote='';
+function sess(){return CT.sess()}
+function view(){
+  if(P.state==='need-login')return 'login';
+  if(P.state==='ended'||(P.state==='default'&&sess().status==='ended'))return 'ended';
+  if(P.state==='notstarted'||sess().status==='scheduled')return 'wait';
+  return 'lobby';
+}
+function isFull(){return P.state==='full'}
+function drawerCount(){return isFull()?CT.MAXDRAW:CT.drawers()}
+
+/* ---------- đầu trang: thẻ cuộc họp ---------- */
+function heroHtml(v){
+  var s=sess(),t=s.title||'Họp kế hoạch quý 4',host=CT.nm(s.host);
+  var links='<div class="links"><button class="btn text sm" data-go="SCR-CAL-EVENT">'+CT.ic('calendar')+T('Sự kiện','Event','予定')+'</button><button class="btn text sm" data-go="SCR-EVN-NOTE">'+CT.ic('notes')+T('Ghi chú sự kiện','Event note','予定のノート')+'</button></div>';
+  if(v==='wait')return '<div class="lj-hero lj-wait ct-rise"><div class="ring"><i></i><i></i>'+CT.av(s.host,'lg')+'</div><span class="ct-live-badge idle">'+T('Chưa bắt đầu','Not started','未開始')+'</span><div class="t-title">'+T('Chờ '+host+' bắt đầu họp','Waiting for '+host+' to start','ホスト（'+host+'）の開始待ち')+'</div><p class="soft t-sm">'+T('Bạn sẽ tự vào phòng khi cuộc họp bắt đầu.','You’ll go into the room automatically when it starts.','開始すると自動でルームに入ります。')+'</p>'+
+    '<button class="ct-pillbtn'+(notify?' on':'')+'" id="ljNotify" aria-pressed="'+notify+'">'+CT.ic(notify?'bell':'bell_off')+'<span>'+T(notify?'Sẽ báo khi bắt đầu':'Báo tôi khi bắt đầu',notify?'We’ll notify you':'Notify me when it starts',notify?'開始時に通知します':'開始時に通知')+'</span></button>'+links+'</div>';
+  if(v==='ended'){var d=(s.ended||Date.now())-s.started;return '<div class="lj-hero ct-rise"><span class="ct-live-badge idle">'+T('Đã kết thúc','Ended','終了')+'</span><div class="t-title">'+esc(t)+'</div><p class="soft t-sm">'+T(host+' đã kết thúc lúc '+CT.hhmm(s.ended||Date.now())+' · kéo dài '+CT.dur(d),host+' ended it at '+CT.hhmm(s.ended||Date.now())+' · lasted '+CT.dur(d),host+'が'+CT.hhmm(s.ended||Date.now())+'に終了・所要'+CT.dur(d))+'</p>'+links+'</div>'}
+  return '<div class="lj-hero ct-rise"><div class="row wrap" style="gap:var(--s2)"><span class="ct-live-badge">'+T('Trực tiếp','Live','ライブ')+'</span><span class="t-xs soft" id="ljEl"></span></div><div class="t-title">'+esc(t)+'</div><p class="soft t-sm">'+T('Điều phối: '+host+' · bắt đầu '+CT.hhmm(s.started),'Host: '+host+' · started '+CT.hhmm(s.started),'ホスト：'+host+'・開始 '+CT.hhmm(s.started))+'</p>'+links+'</div>';
+}
+function tick(){var e=$('ljEl');if(e){var s=sess();e.textContent=T('đã họp '+CT.dur(Date.now()-s.started),'in progress for '+CT.dur(Date.now()-s.started),'開始から'+CT.dur(Date.now()-s.started))}}
+
+/* ---------- ai đang trong phòng ---------- */
+function tile(uid,cls,i){
+  var p=L.state().participants[uid]||{},u=TCN.user(uid);
+  return '<div class="lj-pp '+(cls||'')+'" data-u="'+uid+'" style="--i:'+(i||0)+'">'+CT.av(uid,'',{dev:p.device,cls:p.drawing||p.typing?'on':''})+'<div class="tx"><span class="nm ellipsis">'+esc(u.name.split(' ')[0])+(uid===L.me?' <span class="t-xs muted">('+T('bạn','you','あなた')+')</span>':'')+'</span>'+CT.mchip(p.mode||'watch')+CT.act(p)+'</div></div>';
+}
+function roomHtml(first){
+  var on=L.online(),now=Date.now(),list=on.slice();
+  Object.keys(ghosts).forEach(function(u){if(now-ghosts[u]<700&&list.indexOf(u)<0)list.push(u)});
+  var n=on.length,h='<h2 class="ct-sec">'+TCN.icon('users','sm')+T('Đang trong phòng','In the room now','ルームにいる人')+'<span class="lj-news" id="ljNews" aria-live="polite"></span><span class="n" id="ljN">'+T(n+' người',n+' people',n+'人')+'</span></h2>';
+  if(!list.length)return h+'<div class="lj-empty">'+T('Chưa có ai trong phòng. Bạn sẽ là người đầu tiên.','No one is in the room yet. You’ll be the first.','まだ誰もいません。あなたが最初です。')+'</div>';
+  h+='<div class="lj-room">';
+  list.forEach(function(u,i){var isNew=known&&known.indexOf(u)<0&&on.indexOf(u)>=0,gone=on.indexOf(u)<0;h+=tile(u,gone?'ct-out':isNew?'ct-pop':first?'ct-rise':'',i)});
+  h+='</div>';
+  if(isFull()){var m='';for(var i=0;i<CT.MAXDRAW;i++)m+='<i class="on"></i>';
+    h+='<div class="row mt2" style="gap:var(--s2)"><span class="t-xs bold">'+T('Người đang vẽ: '+CT.MAXDRAW+'/'+CT.MAXDRAW,'Drawing now: '+CT.MAXDRAW+'/'+CT.MAXDRAW,'描画中：'+CT.MAXDRAW+'/'+CT.MAXDRAW)+'</span><span class="lj-meter" aria-hidden="true">'+m+'</span></div>'}
+  return h;
+}
+
+/* ---------- ba thẻ chế độ ---------- */
+function cardHtml(m,i){
+  var st=CT.status(m,{full:isFull()}),o=CT.MODE[m],sug=L.suggestMode()===m&&st.ok,dev=CT.devForWidth(),nm=CT.WIRENAME[dev];
+  var role=P.role;
+  var h='<button class="lj-mc '+m+(sel===m?' sel':'')+(st.ok?'':' lock')+' ct-rise" style="--i:'+i+'" role="radio" aria-checked="'+(sel===m)+'"'+(st.ok?'':' aria-disabled="true"')+' data-m="'+m+'">'+
+   '<span class="wb">'+CT.wire(dev,m,TCN.t(o)+' · '+TCN.t(nm))+'</span><span class="b">'+
+   '<span class="hd">'+CT.mtile(m,!st.ok)+'<span class="grow"><b>'+TCN.t(o)+'</b><small>'+TCN.t(o.dev)+'</small></span></span>';
+  if(sug)h+='<span class="lj-sug">'+TCN.icon('sparkle')+T('Gợi ý cho thiết bị này','Suggested for this device','この端末のおすすめ')+'</span>';
+  h+='<span class="d">'+TCN.t(o.desc)+'</span>'+CT.pips(role,m);
+  if(!st.ok)h+='<span class="lj-lockwhy">'+TCN.icon('lock','sm')+'<span>'+st.reason+'</span></span>';
+  h+='</span>'+(st.ok?'<span class="radio'+(sel===m?' on':'')+'"></span>':'')+'</button>';
+  return h;
+}
+function modesHtml(){
+  return '<h2 class="ct-sec">'+TCN.icon('sparkle','sm')+T('Bạn muốn tham gia thế nào?','How do you want to join?','どのように参加しますか？')+'</h2>'+
+   '<p class="ct-sub">'+T('Đã chọn sẵn theo thiết bị của bạn. Đổi bất cứ lúc nào ở chip trên đầu màn hình.','Pre-selected for your device. Change it any time from the chip at the top of the screen.','お使いの端末に合わせて選択済みです。画面上部のチップからいつでも変更できます。')+'</p>'+
+   (autoNote?'<div class="ct-why info mb2 ct-pop">'+CT.ic('info')+'<div class="grow">'+autoNote+'</div></div>':'')+
+   '<div class="lj-modes" role="radiogroup" '+CT.al('Chế độ tham gia','Join mode','参加モード')+'>'+CT.MODES.map(cardHtml).join('')+'</div>'+
+   (isFull()?'<button class="ct-pillbtn mt4'+(wantSlot?' on':'')+'" id="ljSlot" aria-pressed="'+wantSlot+'">'+CT.ic(wantSlot?'bell':'bell_off')+'<span>'+T(wantSlot?'Sẽ báo khi có chỗ vẽ':'Báo tôi khi có chỗ vẽ',wantSlot?'We’ll tell you when a spot opens':'Tell me when a drawing spot opens',wantSlot?'描画の空きができたら通知します':'描画の空きを通知')+'</span></button>':'');
+}
+
+/* ---------- đăng nhập / đã kết thúc ---------- */
+function loginHtml(){
+  var s=sess(),n=Math.max(L.online().length,4);
+  return '<div class="lj-hero ct-rise"><div class="row wrap" style="gap:var(--s2)"><span class="ct-live-badge">'+T('Trực tiếp','Live','ライブ')+'</span><span class="t-xs soft">'+T(n+' người đang họp',n+' people in the meeting',n+'人が参加中')+'</span></div><div class="t-title">'+esc(s.title)+'</div></div>'+
+   '<div class="lj-room lj-blur mt4" aria-hidden="true">'+['u2','u3','u6'].map(function(u,i){return '<div class="lj-pp">'+CT.av(u,'',{dev:i?'phone':'ipad'})+'<div class="tx"><span class="nm">'+esc(TCN.user(u).name.split(' ')[0])+'</span>'+CT.mchip(i?'type':'draw')+'</div></div>'}).join('')+'</div>'+
+   '<div class="ct-card mt4 ct-rise" style="--i:2"><div class="row" style="gap:var(--s3);align-items:flex-start">'+CT.ic('lock')+'<div class="grow"><b>'+T('Đăng nhập để vào phòng','Sign in to enter the room','ログインしてルームに入る')+'</b><p class="t-sm soft mt2">'+T('Tên và nét vẽ của bạn được gắn với tài khoản. Đăng nhập xong bạn quay lại đúng phòng này, đã chọn sẵn chế độ.','Your name and strokes are tied to your account. After signing in you’ll return to this room with a mode pre-selected.','名前と描画はアカウントに紐づきます。ログイン後はこのルームに戻り、モードも選択済みです。')+'</p></div></div>'+
+   '<div class="lj-login"><button class="btn primary block" data-go="SCR-AUTH-LOGIN">'+CT.ic('google')+'<span>'+T('Tiếp tục với Google','Continue with Google','Googleで続ける')+'</span></button><button class="btn outline block" data-go="SCR-AUTH-LOGIN">'+CT.ic('apple')+'<span>'+T('Tiếp tục với Apple','Continue with Apple','Appleで続ける')+'</span></button></div></div>';
+}
+function endedHtml(){
+  return '<div class="ct-card ct-rise mt4 lj-ok"><div class="empty" style="padding:var(--s4)"><div class="art" style="background:var(--surface-2);color:var(--ink-2)">'+TCN.icon('flag','lg')+'</div><h3>'+T('Cuộc họp đã kết thúc','The meeting has ended','会議は終了しました')+'</h3><p>'+T('Không vào phòng được nữa. Xem tóm tắt: bảng, quyết định, công việc.','The room is closed. See the summary: board, decisions, tasks.','ルームは閉じられました。ボード・決定事項・タスクの要約を見られます。')+'</p></div></div>';
+}
+function footHtml(v){
+  if(v==='login')return '';
+  if(v==='ended')return '<div class="in"><button class="btn primary ls-go" data-go="SCR-LIVE-END">'+CT.ic('checklist')+'<span>'+T('Xem tóm tắt','See the summary','要約を見る')+'</span></button><button class="btn tonal" data-go="SCR-EVN-NOTE">'+CT.ic('notes')+'<span>'+T('Ghi chú sự kiện','Event note','予定のノート')+'</span></button></div>';
+  if(v==='wait')return '<div class="in"><button class="btn primary ls-go" id="ljGoW" aria-disabled="true" style="opacity:.55"><span class="ct-spin"></span><span>'+T('Đang chờ '+CT.nm(sess().host)+'…','Waiting for '+CT.nm(sess().host)+'…',CT.nm(sess().host)+'を待っています…')+'</span></button><p class="note">'+T('Chọn sẵn chế độ ở trên: bạn sẽ vào đúng chế độ đó khi họp bắt đầu.','Pick a mode above: you’ll enter with it when the meeting starts.','上でモードを選んでおくと、開始時にそのモードで入ります。')+'</p></div>';
+  return '<div class="in"><button class="btn primary ls-go" id="ljGo">'+CT.ic('login')+'<span>'+T('Vào phòng','Join the room','ルームに入る')+'</span></button><p class="note">'+T('Bạn vào với ','You’ll join with ','参加モード：')+'<b>'+CT.mname(sel)+'</b>'+T('. Đổi bất cứ lúc nào.','. Change it any time.','。いつでも変更できます。')+'</p></div>';
+}
+
+function render(){
+  var v=view();
+  if(!sel||!CT.status(sel,{full:isFull()}).ok){var was=sel;sel=CT.pick({full:isFull()});if(was&&was!==sel&&isFull())autoNote=T('Bảng đã đủ người nên mình chọn sẵn '+CT.mname(sel)+' cho bạn.','The board is full, so we pre-selected '+CT.mname(sel)+' for you.','ボードが満員のため、'+CT.mname(sel)+'を選択しておきました。')}
+  if(isFull()&&!autoNote&&L.suggestMode()==='draw'&&sel!=='draw')autoNote=T('Bảng đã đủ '+CT.MAXDRAW+' người đang vẽ nên mình chọn sẵn '+CT.mname(sel)+' cho bạn.',CT.MAXDRAW+' people are already drawing, so we pre-selected '+CT.mname(sel)+' for you.','描画中の人数が'+CT.MAXDRAW+'人に達したため、'+CT.mname(sel)+'を選択しておきました。');
+  var h='';
+  if(v==='login')h=loginHtml();
+  else if(v==='ended')h='<div class="lj-top">'+heroHtml(v)+'<div>'+endedHtml()+'</div></div>';
+  else h='<div class="lj-top">'+heroHtml(v)+'<div id="ljRoomBox">'+roomHtml(true)+'</div></div>'+modesHtml();
+  TCN.render('#ljRoot',h);TCN.render('#ljFoot',footHtml(v));
+  known=L.online().slice();tick();
+  CT.tray('#ljTray',{extra:v==='wait'?[{id:'start',icon:'play',vi:'Giả lập: điều phối bấm Bắt đầu',en:'Simulate: host taps Start',ja:'シミュレート：ホストが開始'}]:[]});
+}
+function renderRoom(){var b=$('ljRoomBox');if(!b)return;TCN.render('#ljRoomBox',roomHtml(false));known=L.online().slice();var d=CT.drawers();if(d!==lastDr){lastDr=d;var m=document.querySelector('.lj-modes');if(m&&!isFull()){var keep=sel;render();return}}}
+function news(vi,en,ja){var e=$('ljNews');if(!e)return;e.textContent=T(vi,en,ja);e.style.opacity=1;clearTimeout(newsT);newsT=setTimeout(function(){e.style.opacity=0},3200)}
+
+/* ---------- tương tác ---------- */
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.lj-mc');
+  if(c){var m=c.getAttribute('data-m'),st=CT.status(m,{full:isFull()});
+    if(!st.ok){c.classList.remove('ct-shake');void c.offsetWidth;c.classList.add('ct-shake');TCN.toast({vi:st.reason,en:st.reason,ja:st.reason});return}
+    sel=m;autoNote='';
+    document.querySelectorAll('.lj-mc').forEach(function(b){var on=b===c;b.classList.toggle('sel',on);b.setAttribute('aria-checked',on);var r=b.querySelector('.radio');if(r)r.classList.toggle('on',on)});
+    var n=document.querySelector('#ljFoot .note b');if(n)n.textContent=CT.mname(sel);
+    var nn=$('ljRoot').querySelector('.ct-why.info');if(nn&&nn.parentNode)nn.remove();
+    return}
+  if(e.target.closest('#ljNotify')){notify=!notify;render();return}
+  if(e.target.closest('#ljSlot')){wantSlot=!wantSlot;render();return}
+  var g=e.target.closest('#ljGo,#ljGoW');
+  if(g){
+    if(view()==='wait'){TCN.toast({vi:'Chưa bắt đầu — bạn sẽ tự vào khi '+CT.nm(sess().host)+' bấm Bắt đầu.',en:'Not started — you’ll go in automatically when '+CT.nm(sess().host)+' taps Start.',ja:'まだ開始前です。'+CT.nm(sess().host)+'が開始すると自動で入ります。'});return}
+    enter(sel);return}
+  var a=e.target.closest('[data-ct-act="start"]');
+  if(a){L.patchSession({status:'live',started:Date.now(),ended:null})}
+},false);
+function enter(m,auto){
+  if(entering)return;var st=CT.status(m,{full:isFull()});if(!st.ok)return;entering=true;
+  L.join(m);TCN.goal('live-joined');
+  if(auto){var f=document.createElement('div');f.className='lj-flash';f.innerHTML='<div class="box"><div class="ico">'+TCN.icon('play')+'</div><div class="t-title">'+T('Cuộc họp bắt đầu!','The meeting has started!','会議が始まりました！')+'</div><p class="soft">'+T('Đang vào với '+CT.mname(m),'Joining with '+CT.mname(m),CT.mname(m)+'で参加中')+'</p></div>';document.body.appendChild(f);setTimeout(function(){TCN.go(CT.target(m),'push')},CT.motion()?900:0)}
+  else{var g=$('ljGo');if(g)g.innerHTML=CT.ic('check')+'<span>'+T('Đang vào…','Joining…','参加中…')+'</span>';TCN.go(CT.target(m),'push')}
+}
+/* người khác vào / ra, họp bắt đầu / kết thúc */
+L.on('join',function(op){renderRoom();if(op.u!==L.me)news(CT.nm(op.u)+' vừa vào phòng',CT.nm(op.u)+' just joined',CT.nm(op.u)+'が参加しました')});
+L.on('leave',function(op){ghosts[op.u]=Date.now();renderRoom();setTimeout(renderRoom,760);if(op.u!==L.me)news(CT.nm(op.u)+' đã rời phòng',CT.nm(op.u)+' left the room',CT.nm(op.u)+'が退出しました')});
+L.on('session',function(op){var p=op.patch||{};
+  if(p.status==='live'&&view()==='wait'&&P.state==='notstarted'&&notify){P.state='default';enter(sel,true);return}
+  if(p.status==='live'&&P.state==='notstarted'){P.state='default';render();return}
+  render()});
+CT.watch(renderRoom,['mode','busy','hand','change','frame']);
+CT.onParams(function(){autoNote='';sel=null;render()});
+setInterval(function(){tick();var n=$('ljN');if(n&&view()==='lobby'){/* giữ nguyên */}},15000);
+render();
+})();
+</script>
+</body>
+</html>

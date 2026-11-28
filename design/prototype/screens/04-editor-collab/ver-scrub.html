@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dòng thời gian phiên bản</title>
+<meta name="scr-id" content="SCR-VER-SCRUB">
+<meta name="scr-title" content="Thanh trượt dòng thời gian">
+<meta name="scr-area" content="04-editor-collab">
+<meta name="scr-us" content="US-0507,US-0504">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,loading">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="ec.css">
+<style>
+.sc-doc{flex:1;min-height:0}
+.sc-paper{max-width:720px;margin:0 auto;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-1);padding:var(--s4) var(--s5);min-height:200px;position:relative}
+.sc-l{overflow:hidden;line-height:1.6;transition:max-height .6s var(--ease),opacity .5s,margin .6s;max-height:200px;overflow-wrap:anywhere;padding:2px 0}
+.sc-l.h1{font-size:var(--t-title);font-weight:760;margin-bottom:var(--s2)}
+.sc-l.h2{font-size:var(--t-h);font-weight:720;margin-top:var(--s3)}
+.sc-l.li::before{content:"•";margin-right:8px;color:var(--ink-3)}
+.sc-l.cl::before{content:"☐";margin-right:8px;color:var(--ink-3)}
+.sc-l.cl.done::before{content:"☑";color:var(--success)}.sc-l.cl.done{color:var(--ink-3)}
+.sc-l.add{animation:sc-add 1.5s var(--ease)}
+@keyframes sc-add{0%{background:var(--success-soft);transform:translateX(-10px);opacity:0}25%{opacity:1;transform:none}70%{background:var(--success-soft)}100%{background:transparent}}
+.sc-l.ghost{max-height:0;opacity:0;text-decoration:line-through;color:var(--danger);background:var(--danger-soft)}
+.sc-l.ghost.start{max-height:60px;opacity:1}
+.sc-l .diff-add{animation:sc-fl 1.6s var(--ease)}
+@keyframes sc-fl{0%,40%{background:var(--success-soft);box-shadow:0 0 0 3px var(--success-soft)}100%{background:transparent;box-shadow:none}}
+.sc-need{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s6) 0;color:var(--ink-2)}
+.sc-panel{flex:none;background:var(--surface);border-top:1px solid var(--line);padding:var(--s2) var(--s4) calc(var(--s3) + var(--safe-bottom));box-shadow:0 -8px 24px rgba(20,24,28,.06)}
+.sc-in{max-width:720px;margin:0 auto}
+.sc-meta{display:flex;align-items:center;gap:var(--s3);min-height:56px}
+.sc-trackw{position:relative;height:120px;margin:0 var(--s3);touch-action:none;cursor:grab;user-select:none}
+.sc-trackw:active{cursor:grabbing}
+.sc-trackw:focus-visible{outline-offset:6px}
+.sc-line{position:absolute;left:0;right:0;top:78px;height:6px;border-radius:3px;background:var(--surface-3)}
+.sc-fill{position:absolute;left:0;top:78px;height:6px;border-radius:3px;background:var(--primary)}
+.sc-tick{position:absolute;top:75px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--surface);border:3px solid var(--ink-3);transition:transform var(--dur-2) var(--ease-spring),border-color var(--dur-2)}
+.sc-tick.past{border-color:var(--primary)}.sc-tick.on{transform:scale(1.5)}
+.sc-star{position:absolute;top:56px;margin-left:-8px;color:var(--accent);width:16px}
+.sc-star svg{width:16px;height:16px;fill:currentColor}
+.sc-bar{position:absolute;bottom:42px;width:8px;margin-left:-4px;border-radius:3px 3px 0 0;background:var(--surface-3);transition:background var(--dur-2)}
+.sc-bar.past{background:var(--primary-soft)}.sc-bar.on{background:var(--primary)}
+.sc-day{position:absolute;top:96px;font-size:var(--t-xs);font-weight:700;color:var(--ink-3);transform:translateX(-6px);white-space:nowrap}
+.sc-thumb{position:absolute;top:70px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft),var(--shadow-2);z-index:3;transition:left .22s var(--ease-spring)}
+.sc-trackw.drag .sc-thumb,.sc-trackw.drag .sc-fill,.sc-trackw.drag .sc-puck{transition:none}
+.sc-fill{transition:width .22s var(--ease-spring)}
+.sc-puck{position:absolute;top:0;margin-left:0;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;transition:left .22s var(--ease-spring);pointer-events:none}
+.sc-puck .pv{display:flex;align-items:center;padding:3px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow-2);animation:ec-popin var(--dur-2) var(--ease-spring)}
+.sc-puck .pv .avatar{box-shadow:0 0 0 2px var(--surface)}
+.sc-puck .tm{background:var(--ink);color:var(--bg);font-size:var(--t-xs);font-weight:700;padding:3px 8px;border-radius:8px;white-space:nowrap}
+.sc-puck::after{content:"";width:2px;height:12px;background:var(--primary);order:3}
+.sc-ctl{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2)}
+.sc-ctl .btn{min-height:44px}
+.sc-ctl .grow{min-width:8px}
+.sc-bump{animation:sc-bump .25s var(--ease-spring)}
+@keyframes sc-bump{50%{transform:scale(1.2)}}
+@media (min-width:840px){.sc-doc .content{padding:var(--s6)}}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-VER-LIST" data-al-vi="Quay lại lịch sử" data-al-en="Back to history" data-al-ja="履歴に戻る" aria-label="Quay lại lịch sử"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Dòng thời gian" data-en="Timeline" data-ja="タイムライン">Dòng thời gian</h1>
+    <button class="icon-btn" data-go="SCR-VER-LIST" data-al-vi="Danh sách phiên bản" data-al-en="Version list" data-al-ja="バージョン一覧" aria-label="Danh sách phiên bản"><i data-icon="list"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — kéo qua bản chưa tải sẽ báo cần mạng" data-en="Offline — dragging over versions not on this device shows a network notice" data-ja="オフライン — 端末にないバージョンを通過するとネットワークが必要と表示されます">Ngoại tuyến — kéo qua bản chưa tải sẽ báo cần mạng</span></div>
+  <div class="sc-doc content pad" id="docw" data-state-hide="loading"><div class="sc-paper" id="paper"></div></div>
+  <div class="content pad" data-state-show="loading"><div class="skel" style="height:30px;width:60%;margin-bottom:14px"></div><div class="skel" style="margin-bottom:10px"></div><div class="skel" style="width:80%"></div><p class="tc t-xs muted mt4" data-vi="Đang nạp các phiên bản…" data-en="Loading versions…" data-ja="バージョンを読み込み中…">Đang nạp các phiên bản…</p></div>
+  <div class="sc-panel" data-state-hide="loading"><div class="sc-in">
+    <div class="sc-meta" id="meta"></div>
+    <div class="sc-trackw" id="trk" tabindex="0" role="slider" aria-valuemin="1" data-al-vi="Dòng thời gian phiên bản" data-al-en="Version timeline" data-al-ja="バージョンのタイムライン" aria-label="Dòng thời gian phiên bản">
+      <div class="sc-line"></div><div class="sc-fill" id="fill"></div><div id="ticks"></div><div class="sc-puck" id="puck"></div><div class="sc-thumb" id="thumb"></div>
+    </div>
+    <div class="sc-ctl" id="ctl"></div>
+  </div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="ec.js"></script>
+<script>
+(function(){
+if(!window.EC)return;
+var T=EC.T,$=EC.$,$$=EC.$$,N=EC.VER.length,idx=N-1,pos=N-1,drag=false,playing=false,pt,shown=-1,tm=[],maxD=Math.max.apply(null,EC.VER.map(function(v){return Math.abs(v.delta)}));
+var q=EC.q('v');if(q)idx=pos=EC.ver(q).idx;
+function pct(i){return N>1?100*i/(N-1):0}
+function lineEl(s,cls,html){var t=EC.lineType(s),c=/^- /.test(s)?'li':/^\[/.test(s)?'cl'+(/^\[x\]/.test(s)?' done':''):t||'p';return '<div class="sc-l '+c+' '+(cls||'')+'">'+(html||EC.esc(s.replace(/^(# |## |- |\[ \] |\[x\] )/,'')))+'</div>'}
+function paper(i,from){
+  var v=EC.VER[i],p=$('#paper');tm.forEach(clearTimeout);tm=[];
+  if(!EC.cached(v)){p.innerHTML='<div class="sc-need">'+EC.ic('cloud_off','lg')+'<b>'+T('Cần mạng để xem bản này','You need a connection to see this version','このバージョンの表示にはネットワークが必要です')+'</b><span class="t-sm">'+T('Phiên bản này chưa được tải về máy.','This version isn’t on your device yet.','このバージョンはまだ端末にありません。')+'</span></div>';return}
+  if(from==null||from<0||!EC.cached(EC.VER[from])||P0()){p.innerHTML=v.lines.map(function(s){return lineEl(s,'')}).join('');return}
+  var ops=EC.diff(EC.VER[from].lines,v.lines),h='',ghosts=false;
+  ops.forEach(function(o){
+    if(o.k==='same')h+=lineEl(o.a,'');
+    else if(o.k==='add')h+=lineEl(o.b,'add');
+    else if(o.k==='del'){ghosts=true;h+=lineEl(o.a,'ghost start')}
+    else{var w=EC.wordDiff(o.a.replace(/^(# |## |- |\[ \] |\[x\] )/,''),o.b.replace(/^(# |## |- |\[ \] |\[x\] )/,''));h+=lineEl(o.b,'',w.right)}
+  });
+  p.innerHTML=h;
+  if(ghosts)tm.push(setTimeout(function(){$$('.sc-l.ghost',p).forEach(function(g){g.classList.remove('start')})},60));
+  tm.push(setTimeout(function(){$$('.sc-l.ghost',p).forEach(function(g){g.remove()})},900));
+}
+function P0(){return TCN.params.motion==='1'}
+function ticks(){
+  var h='',day='';
+  EC.VER.forEach(function(v,i){
+    var c=TCN.user(v.by[0]).color;
+    h+='<span class="sc-bar" data-b="'+i+'" style="left:'+pct(i)+'%;height:'+Math.max(6,Math.round(34*Math.abs(v.delta)/maxD))+'px"></span><span class="sc-tick" data-t="'+i+'" style="left:'+pct(i)+'%;border-color:'+c+'"></span>';
+    if(v.name)h+='<span class="sc-star" style="left:'+pct(i)+'%">'+EC.ic('star')+'</span>';
+    if(v.d!==day){day=v.d;h+='<span class="sc-day" style="left:'+pct(i)+'%">'+EC.dayLabel(v.d).replace(/^[^·]*· ?/,'')+'</span>'}
+  });
+  $('#ticks').innerHTML=h;
+}
+function info(){
+  var v=EC.VER[idx],prev=idx?EC.VER[idx-1]:null,cur=idx===N-1,ed=TCN.can('editor');
+  var sm=prev?EC.diffSummary(EC.diff(prev.lines,v.lines)):{add:v.lines.length,del:0,mod:0};
+  $('#meta').innerHTML='<span class="avatar-stack">'+v.by.map(function(i){return EC.av(i,'')}).join('')+'</span><span class="grow" style="min-width:0"><span class="bold">'+EC.esc(EC.authors(v))+'</span><br><span class="t-xs muted">'+EC.verTime(v)+' · '+(prev?T('+'+sm.add+' dòng · −'+sm.del+' · ~'+sm.mod,'+'+sm.add+' lines · −'+sm.del+' · ~'+sm.mod,'+'+sm.add+'行 · −'+sm.del+' · ~'+sm.mod):T('Bản đầu tiên','First version','最初のバージョン'))+'</span>'+(v.name?'<br><span class="ec-vname">'+EC.ic('star')+EC.esc(EC.verName(v))+'</span>':'')+'</span>'+(cur?'<span class="badge primary">'+T('Hiện tại','Current','現在')+'</span>':'');
+  $('#ctl').innerHTML='<button class="icon-btn filled" id="pv" data-al-vi="Bản trước" data-al-en="Previous version" data-al-ja="前のバージョン" aria-label="Bản trước">'+EC.ic('chevron_l')+'</button><button class="btn tonal" id="pl">'+EC.ic(playing?'pause':'play','sm')+'<span>'+(playing?T('Dừng','Pause','一時停止'):T('Phát','Play','再生'))+'</span></button><button class="icon-btn filled" id="nx" data-al-vi="Bản sau" data-al-en="Next version" data-al-ja="次のバージョン" aria-label="Bản sau">'+EC.ic('chevron_r')+'</button><span class="grow"></span>'+
+   (ed?'<button class="btn primary'+(cur?' disabled':'')+'" id="rs">'+EC.ic('refresh','sm')+T('Khôi phục','Restore','復元')+'</button>':'<span class="t-xs muted" style="max-width:150px">'+EC.ic('lock','sm')+' '+T('Chỉ xem, không khôi phục','View only — no restore','閲覧のみ・復元不可')+'</span>')+
+   '<button class="icon-btn" id="cp" data-al-vi="So sánh với bản trước" data-al-en="Compare with previous" data-al-ja="前のバージョンと比較" aria-label="So sánh với bản trước">'+EC.ic('compare')+'</button>';
+  $('#trk').setAttribute('aria-valuenow',idx+1);$('#trk').setAttribute('aria-valuemax',N);$('#trk').setAttribute('aria-valuetext',EC.verTime(v)+' '+EC.authors(v));
+}
+function place(){
+  var l=pct(pos)+'%';$('#thumb').style.left=l;$('#fill').style.width=l;
+  var pk=$('#puck');pk.style.left=l;
+  $$('.sc-tick').forEach(function(t,i){t.classList.toggle('on',i===idx);t.classList.toggle('past',i<=idx)});
+  $$('.sc-bar').forEach(function(t,i){t.classList.toggle('on',i===idx);t.classList.toggle('past',i<idx)});
+}
+function puck(){var v=EC.VER[idx];$('#puck').innerHTML='<span class="tm">'+EC.verTime(v)+'</span><span class="pv">'+v.by.map(function(i){return EC.av(i,'sm')}).join('')+'</span>'}
+function setIdx(i,silent){
+  i=Math.max(0,Math.min(N-1,i));if(i===idx&&shown===idx){place();return}
+  var from=shown;idx=i;shown=i;paper(i,from);puck();info();
+  var pv=$('#puck .pv');if(pv){pv.classList.remove('sc-bump');void pv.offsetWidth;pv.classList.add('sc-bump')}
+  if(!silent&&navigator.vibrate)try{navigator.vibrate(6)}catch(e){}
+  place();TCN.goal('version-scrub');
+}
+function fromX(x){var r=$('#trk').getBoundingClientRect();return Math.max(0,Math.min(N-1,(x-r.left)/r.width*(N-1)))}
+var trk=$('#trk');
+trk.addEventListener('pointerdown',function(e){stop();drag=true;trk.classList.add('drag');trk.setPointerCapture(e.pointerId);pos=fromX(e.clientX);setIdx(Math.round(pos));place()});
+trk.addEventListener('pointermove',function(e){if(!drag)return;pos=fromX(e.clientX);setIdx(Math.round(pos));place()});
+function end(){if(!drag)return;drag=false;trk.classList.remove('drag');pos=idx;place()}
+trk.addEventListener('pointerup',end);trk.addEventListener('pointercancel',end);
+trk.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stop();pos=idx-1;setIdx(idx-1)}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stop();pos=idx+1;setIdx(idx+1)}if(e.key==='Home'){pos=0;setIdx(0)}if(e.key==='End'){pos=N-1;setIdx(N-1)}});
+function stop(){playing=false;clearTimeout(pt);var b=$('#pl');if(b)b.innerHTML=EC.ic('play','sm')+'<span>'+T('Phát','Play','再生')+'</span>'}
+function play(){
+  if(playing){stop();return}
+  playing=true;if(idx>=N-1){pos=0;setIdx(0)}
+  (function tick(){var b=$('#pl');if(b)b.innerHTML=EC.ic('pause','sm')+'<span>'+T('Dừng','Pause','一時停止')+'</span>';pt=setTimeout(function(){if(!playing)return;if(idx>=N-1){stop();return}pos=idx+1;setIdx(idx+1);tick()},1300)})();
+}
+$('#ctl').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var id=b.id;
+  if(id==='pl')play();
+  else if(id==='pv'){stop();pos=idx-1;setIdx(idx-1)}
+  else if(id==='nx'){stop();pos=idx+1;setIdx(idx+1)}
+  else if(id==='rs'&&!b.classList.contains('disabled'))TCN.go('SCR-VER-RESTORE','up',{v:EC.VER[idx].id});
+  else if(id==='cp'){var a=idx?EC.VER[idx-1]:EC.VER[0],c=EC.VER[idx];if(!EC.cached(a)||!EC.cached(c)){TCN.toast({vi:'Cần mạng để so sánh bản chưa tải',en:'You need a connection to compare versions not on this device',ja:'端末にないバージョンの比較にはネットワークが必要です'});return}TCN.go('SCR-VER-COMPARE','push',{a:a.id,b:c.id})}
+});
+EC.reRender(function(){ticks();shown=-1;setIdx(idx,true);});
+ticks();setIdx(idx,true);
+if(!q&&TCN.params.state!=='loading')setTimeout(function(){if(!drag&&idx===N-1)TCN.toast({vi:'Kéo chấm tròn sang trái để xem ghi chú ngày xưa',en:'Drag the dot left to see the note as it was',ja:'丸を左にドラッグすると過去のノートが見られます'})},700);
+})();
+</script>
+</body>
+</html>

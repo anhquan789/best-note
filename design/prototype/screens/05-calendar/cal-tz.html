@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Múi giờ</title>
+<meta name="scr-id" content="SCR-CAL-TZ">
+<meta name="scr-title" content="Chọn múi giờ">
+<meta name="scr-area" content="05-calendar">
+<meta name="scr-us" content="US-0708,US-0705,US-0706,US-0712,US-0714">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="_cal.css">
+<style>
+.tz-card{background:var(--info-soft);color:var(--ink);border-radius:var(--r-lg);padding:var(--s3) var(--s4)}
+.tz-pair{display:flex;align-items:center;gap:var(--s2);justify-content:space-between;flex-wrap:wrap}
+.tz-side{display:flex;flex-direction:column;min-width:0}
+.tz-side small{font-size:var(--t-xs);color:var(--ink-2);font-weight:650}
+.tz-side b{font-size:var(--t-title);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tz-diff{display:inline-flex;align-items:center;gap:6px;background:var(--surface);color:var(--info);font-weight:750;font-size:var(--t-sm);padding:4px 12px;border-radius:var(--r-pill)}
+.tz-rows{margin-top:var(--s3);display:flex;flex-direction:column;gap:6px}
+.tz-lane{position:relative;height:28px;border-radius:8px;background:var(--surface-3);overflow:hidden;touch-action:none}
+.tz-lane i.w{position:absolute;top:0;bottom:0;background:var(--success-soft);box-shadow:inset 0 0 0 1px var(--success)}
+.tz-lane span{position:absolute;left:8px;top:4px;font-size:var(--t-xs);font-weight:700;color:var(--ink-2);z-index:2;pointer-events:none}
+.tz-line{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--danger);z-index:3}
+.tz-wrap{position:relative;touch-action:none;cursor:ew-resize}
+.tz-wrap .tz-line{top:-4px;bottom:-4px;border-radius:2px}
+.tz-hint{font-size:var(--t-xs);color:var(--ink-2);margin-top:var(--s2)}
+.tz-row{display:flex;align-items:center;gap:var(--s3);min-height:60px;padding:var(--s2) var(--s2);width:100%;text-align:left;border-radius:var(--r-md);cursor:pointer}
+.tz-row:active{background:var(--surface-2)}.tz-row.on{background:var(--primary-soft)}
+.tz-row .txt{flex:1;min-width:0}.tz-row .t1{font-weight:650}.tz-row .t2{font-size:var(--t-xs);color:var(--ink-3)}
+.tz-row .tm{font-variant-numeric:tabular-nums;text-align:right;font-weight:700;font-size:var(--t-sm)}
+.tz-row .tm small{display:block;font-weight:500;color:var(--ink-3);font-size:var(--t-xs)}
+.tz-dst{display:inline-block;font-size:var(--t-xs);font-weight:700;color:var(--warn);background:var(--warn-soft);border-radius:var(--r-pill);padding:0 8px;margin-left:4px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main cal-bg" id="bg"></div></div>
+
+<div class="sheet" id="sTz" aria-label="Múi giờ" data-al-vi="Múi giờ" data-al-en="Time zone" data-al-ja="タイムゾーン" style="max-height:94%">
+  <div class="grab"></div>
+  <div class="sheet-h" data-vi="Múi giờ" data-en="Time zone" data-ja="タイムゾーン">Múi giờ</div>
+  <div class="sheet-body">
+    <div class="tz-card" id="card" aria-live="polite"></div>
+    <div class="search mt4"><i data-icon="search" data-c="sm"></i><input id="q" type="search" autocomplete="off" data-ph-vi="Tìm thành phố (Tokyo, 東京, Ha Noi…)" data-ph-en="Search city (Tokyo, 東京, Hanoi…)" data-ph-ja="都市を検索（東京、Tokyo…）" placeholder="Tìm thành phố" aria-label="Tìm múi giờ" data-al-vi="Tìm múi giờ" data-al-en="Search time zone" data-al-ja="タイムゾーンを検索"></div>
+    <div data-role-min="editor" data-role-mode="lock"><div id="list" class="mt4"></div></div>
+    <div id="none" class="empty" style="display:none;padding:var(--s6)"><p data-vi="Không tìm thấy múi giờ nào." data-en="No time zone found." data-ja="該当するタイムゾーンがありません。">Không tìm thấy múi giờ nào.</p></div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn text" data-back="SCR-CAL-EDIT" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button>
+    <button class="btn primary" id="ok" data-role-min="editor"><i data-icon="check" data-c="sm"></i><span data-vi="Xong" data-en="Done" data-ja="完了">Xong</span></button>
+    <button class="btn tonal" data-back="SCR-CAL-EDIT" data-role-max="commenter" data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</button>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_cal.js"></script>
+<script>
+(function(){
+var $=TCN.$,L=CAL.L,esc=CAL.esc,P=TCN.params;
+var d=CAL.draft(),tz=d.tz||'hn',q='';
+var t=d.allDay?600:d.s,me=CAL.zone('hn');   /* t = giờ trên đồng hồ của máy bạn (Hà Nội) — kéo thanh để xem quy đổi */
+t=Math.round(CAL.toDev(d.date,d.s,tz).s/15)*15;
+function dst(z){return z.dst?'<span class="tz-dst">'+esc(L({vi:'giờ mùa hè/đổi giờ',en:'DST',ja:'夏時間'}))+'</span>':''}
+function card(){
+  var z=CAL.zone(tz),df=(z.off-me.off)/60,other=t+(z.off-me.off);
+  function lane(off,lab){
+    var lo=(9*60-off)/14.4,w=9*60/14.4;/* giờ làm việc 9–18 của vùng đó, vẽ theo trục giờ máy */
+    var a=lo,b=lo+w,h='<div class="tz-lane"><span>'+esc(lab)+'</span>';
+    [[a,b],[a-100,b-100],[a+100,b+100]].forEach(function(r){var l=Math.max(0,r[0]),rr=Math.min(100,r[1]);if(rr>l)h+='<i class="w" style="left:'+l+'%;width:'+(rr-l)+'%"></i>'});
+    return h+'</div>';
+  }
+  var h='<div class="tz-pair"><div class="tz-side"><small>'+esc(CAL.zname(me)+' · '+L({vi:'giờ của bạn',en:'your time',ja:'あなた'}))+'</small><b id="tA">'+esc(CAL.t(t))+'</b></div><span class="tz-diff">'+TCN.icon('globe','sm')+esc(df===0?L({vi:'Cùng giờ',en:'Same time',ja:'同じ時刻'}):(df>0?'+':'−')+Math.abs(df)+L({vi:' giờ',en:' h',ja:'時間'}))+'</span><div class="tz-side" style="text-align:right"><small>'+esc(CAL.zname(z)+' · '+z.ab)+'</small><b id="tB">'+esc(CAL.t(other))+'</b></div></div>';
+  h+='<div class="tz-rows tz-wrap" id="wrap">'+lane(me.off,CAL.zname(me))+lane(z.off,CAL.zname(z))+'<i class="tz-line" id="ln" style="left:'+(t/14.4)+'%"></i></div>';
+  h+='<div class="tz-hint">'+esc(L({vi:'Kéo thanh đỏ để xem giờ quy đổi · vùng xanh là giờ làm việc 9:00–18:00',en:'Drag the red line to convert · green is working hours 9:00–18:00',ja:'赤い線をドラッグして換算 · 緑は勤務時間 9:00–18:00'}))+'</div>';
+  TCN.render('#card',h);bindDrag();
+}
+function bindDrag(){
+  var w=$('#wrap'),on=false;
+  function set(e){var r=w.getBoundingClientRect();t=Math.max(0,Math.min(1425,Math.round((e.clientX-r.left)/r.width*1440/15)*15));upd()}
+  function upd(){var z=CAL.zone(tz);$('#ln').style.left=(t/14.4)+'%';$('#tA').textContent=CAL.t(t);$('#tB').textContent=CAL.t(t+z.off-me.off);list()}
+  w.addEventListener('pointerdown',function(e){on=true;try{w.setPointerCapture(e.pointerId)}catch(_){}set(e)});
+  w.addEventListener('pointermove',function(e){if(on)set(e)});
+  w.addEventListener('pointerup',function(){on=false});w.addEventListener('pointercancel',function(){on=false});
+}
+function list(){
+  var nq=CAL.norm(q),h='',n=0;
+  CAL.zones.forEach(function(z){
+    var nm=CAL.norm(z.vi+' '+z.en+' '+z.ab)+' '+z.ja;
+    if(nq&&nm.indexOf(nq)<0&&z.ja.indexOf(q)<0)return;n++;
+    var loc=t+z.off-me.off,dd=Math.floor(loc/1440);loc=((loc%1440)+1440)%1440;
+    h+='<button class="tz-row'+(z.id===tz?' on':'')+'" data-z="'+z.id+'" role="radio" aria-checked="'+(z.id===tz)+'"><span class="radio'+(z.id===tz?' on':'')+'"></span><span class="txt"><span class="t1">'+esc(CAL.zname(z))+dst(z)+'</span><span class="t2">'+esc(z.ab+' · '+CAL.utc(z.off))+'</span></span><span class="tm">'+esc(CAL.t(loc))+'<small>'+(dd!==0?esc(dd>0?L({vi:'hôm sau',en:'next day',ja:'翌日'}):L({vi:'hôm trước',en:'prev. day',ja:'前日'})):esc(L({vi:'cùng ngày',en:'same day',ja:'同日'})))+'</small></span></button>';
+  });
+  TCN.render('#list',h);$('#none').style.display=n?'none':'';
+}
+$('#list').addEventListener('click',function(e){var r=e.target.closest('[data-z]');if(!r||!TCN.can('editor'))return;tz=r.getAttribute('data-z');card();list()});
+$('#q').addEventListener('input',function(){q=this.value;list()});
+$('#ok').addEventListener('click',function(){
+  /* giữ nguyên giờ trên đồng hồ vùng đã chọn */
+  var z=CAL.zone(tz),wall=t+z.off-me.off;d.tz=tz;d.s=((wall%1440)+1440)%1440;d.e=d.s+Math.max(15,d.e-d.s);if(d.e>1440)d.e=1440;
+  CAL.saveDraft(d,{_inflow:true,_tzset:true});TCN.goal('event-tz-set');TCN.back('SCR-CAL-EDIT');
+});
+window.addEventListener('tcn:params',function(){card();list()});
+CAL.sheetScreen('sTz','SCR-CAL-EDIT');
+TCN.render('#bg',CAL.bgHTML(L({vi:'Sự kiện',en:'Event',ja:'予定'})));
+card();list();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xuất dữ liệu không gian</title>
+<meta name="scr-id" content="SCR-SET-EXPORT">
+<meta name="scr-title" content="Xuất dữ liệu không gian">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1504">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,running,done,error">
+<meta name="scr-roles" content="owner">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-xo{min-height:60px}
+.sx-xo .t1{white-space:normal}
+.sx-xo.on{background:var(--primary-soft)}
+.sx-est{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.sx-prg{margin-top:var(--s4)}
+.sx-stg{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--s3)}
+.sx-stg li{display:flex;align-items:center;gap:var(--s3);color:var(--ink-3);font-size:var(--t-sm);transition:color var(--dur-2)}
+.sx-stg li .si{width:28px;height:28px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;transition:all var(--dur-2) var(--ease-spring)}
+.sx-stg li.now{color:var(--ink);font-weight:650}.sx-stg li.now .si{background:var(--primary-soft);color:var(--primary)}
+.sx-stg li.done{color:var(--ink-2)}.sx-stg li.done .si{background:var(--success);color:#fff}
+.sx-pct{font-size:var(--t-display);font-weight:760;letter-spacing:-.02em}
+.sx-file{display:flex;align-items:center;gap:var(--s3)}
+.sx-file .fi{width:56px;height:64px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none;animation:sxpop var(--dur-3) var(--ease-spring) both}
+.sx-file .fn{font:600 var(--t-sm) var(--font-mono);overflow-wrap:anywhere}
+.sx-share{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:var(--s3)}
+.sx-share button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;padding:var(--s2);border-radius:var(--r-md);font-size:var(--t-xs);font-weight:650;text-align:center}
+.sx-share button:active{background:var(--surface-2)}
+.sx-share .si{width:48px;height:48px;border-radius:14px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Xuất dữ liệu" data-en="Export data" data-ja="データをエクスポート">Xuất dữ liệu</h1></header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — cần có mạng để tạo tệp xuất" data-en="Offline — you need a connection to create the export" data-ja="オフライン — エクスポートファイルの作成には接続が必要です">Ngoại tuyến — cần có mạng để tạo tệp xuất</span></div>
+  <div class="banner danger hide" id="errBan"><i data-icon="alert" data-c="sm"></i><span data-vi="Tạo tệp bị gián đoạn ở bước nén. Chưa có dữ liệu nào bị đổi, hãy thử lại." data-en="The export stopped at the compression step. Nothing was changed — please try again." data-ja="圧縮の途中でエクスポートが中断しました。データは変更されていません。もう一度お試しください。">Tạo tệp bị gián đoạn ở bước nén. Chưa có dữ liệu nào bị đổi, hãy thử lại.</span><button class="act" id="retry"><span data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></button></div>
+  <div class="content" id="scroller"><div class="sx-wrap">
+   <div class="sx-noperm" data-role-max="admin"><div class="art"><i data-icon="lock" data-c="lg"></i></div><h3 data-vi="Chỉ Chủ sở hữu mới xuất được dữ liệu" data-en="Only the owner can export data" data-ja="エクスポートできるのはオーナーのみです">Chỉ Chủ sở hữu mới xuất được dữ liệu</h3><p data-vi="Bạn không phải Chủ sở hữu của Studio Hoa Mai nên không có lệnh Xuất dữ liệu." data-en="You’re not the owner of Studio Hoa Mai, so there’s no Export option for you." data-ja="あなたはStudio Hoa Maiのオーナーではないため、エクスポートは利用できません。">Bạn không phải Chủ sở hữu của Studio Hoa Mai nên không có lệnh Xuất dữ liệu.</p><button class="btn tonal" data-go="SCR-SET-HOME"><span data-vi="Quay lại Cài đặt" data-en="Back to Settings" data-ja="設定に戻る">Quay lại Cài đặt</span></button></div>
+   <div data-role-only="owner">
+    <div id="cfgV">
+     <p class="sx-lead" data-vi="Tải về toàn bộ dữ liệu của Studio Hoa Mai ở dạng đọc được, để có bản của riêng bạn hoặc để rời đi khi cần." data-en="Download everything in Studio Hoa Mai in a readable format — a copy of your own, or to leave whenever you need." data-ja="Studio Hoa Maiのデータをすべて読める形式でダウンロードします。手元のコピーとして、または移行したいときに使えます。">Tải về toàn bộ dữ liệu của Studio Hoa Mai ở dạng đọc được, để có bản của riêng bạn hoặc để rời đi khi cần.</p>
+     <div class="sx-h" data-vi="Bao gồm" data-en="Include" data-ja="含めるもの">Bao gồm</div>
+     <div class="sx-sec"><div class="list" id="scope">
+       <div class="list-item sx-swrow"><span class="check-hit"><span class="check on" data-ck="notes" role="checkbox" aria-checked="true" tabindex="0"><i data-icon="check" data-c="sm"></i></span></span><span class="txt"><span class="t1" style="display:block" data-vi="Ghi chú" data-en="Notes" data-ja="ノート">Ghi chú</span></span><span class="trail t-sm muted">124</span></div>
+       <div class="list-item sx-swrow"><span class="check-hit"><span class="check on" data-ck="events" role="checkbox" aria-checked="true" tabindex="0"><i data-icon="check" data-c="sm"></i></span></span><span class="txt"><span class="t1" style="display:block" data-vi="Sự kiện" data-en="Events" data-ja="予定">Sự kiện</span></span><span class="trail t-sm muted">58</span></div>
+       <div class="list-item sx-swrow"><span class="check-hit"><span class="check on" data-ck="cmts" role="checkbox" aria-checked="true" tabindex="0"><i data-icon="check" data-c="sm"></i></span></span><span class="txt"><span class="t1" style="display:block" data-vi="Bình luận" data-en="Comments" data-ja="コメント">Bình luận</span></span><span class="trail t-sm muted">231</span></div>
+       <div class="list-item sx-swrow"><span class="check-hit"><span class="check" data-ck="files" role="checkbox" aria-checked="false" tabindex="0"><i data-icon="check" data-c="sm"></i></span></span><span class="txt"><span class="t1" style="display:block" data-vi="Tệp đính kèm (chờ T304)" data-en="Attachments (pending T304)" data-ja="添付ファイル（T304待ち）">Tệp đính kèm (chờ T304)</span></span><span class="trail t-sm muted">37</span></div>
+     </div></div>
+     <div class="sx-h" data-vi="Định dạng" data-en="Format" data-ja="形式">Định dạng</div>
+     <div class="sx-sec"><div class="list" role="radiogroup">
+       <button class="list-item opt sx-xo on" data-group="fmt" data-v="read" role="radio" aria-checked="false"><span class="txt"><span class="t1" data-vi="Dễ đọc (khuyên dùng)" data-en="Readable (recommended)" data-ja="読みやすい形式（推奨）">Dễ đọc (khuyên dùng)</span><span class="t2" style="display:block" data-vi="Ghi chú dạng Markdown, lịch dạng .ics — mở được bằng mọi app." data-en="Notes as Markdown, calendar as .ics — opens in any app." data-ja="ノートはMarkdown、予定は.ics。どのアプリでも開けます。">Ghi chú dạng Markdown, lịch dạng .ics — mở được bằng mọi app.</span></span><span class="trail"><span class="radio"></span></span></button>
+       <button class="list-item opt sx-xo " data-group="fmt" data-v="json" role="radio" aria-checked="false"><span class="txt"><span class="t1" data-vi="Dữ liệu thô (JSON)" data-en="Raw data (JSON)" data-ja="生データ（JSON）">Dữ liệu thô (JSON)</span><span class="t2" style="display:block" data-vi="Dành cho người muốn chuyển sang dịch vụ khác." data-en="For moving to another service." data-ja="他のサービスへ移行したい方向け。">Dành cho người muốn chuyển sang dịch vụ khác.</span></span><span class="trail"><span class="radio"></span></span></button>
+       <button class="list-item opt sx-xo " data-group="fmt" data-v="both" role="radio" aria-checked="false"><span class="txt"><span class="t1" data-vi="Cả hai" data-en="Both" data-ja="両方">Cả hai</span><span class="t2" style="display:block" data-vi="Tệp lớn hơn." data-en="A larger file." data-ja="ファイルサイズが大きくなります。">Tệp lớn hơn.</span></span><span class="trail"><span class="radio"></span></span></button>
+     </div><p class="sx-mini mt2" style="padding:0 var(--s2)" data-vi="Định dạng cuối cùng do T304 chốt." data-en="The final format is set in T304." data-ja="最終的な形式はT304で確定します。">Định dạng cuối cùng do T304 chốt.</p></div>
+     <div class="sx-gap"></div>
+     <div class="sx-sec"><div class="sx-card sx-est"><div><div class="t-sm muted" data-vi="Dung lượng ước tính" data-en="Estimated size" data-ja="推定サイズ">Dung lượng ước tính</div><div class="t-title" id="est"></div></div><div class="sx-mini" style="max-width:220px" data-vi="Bạn chỉ nhận dữ liệu của không gian bạn làm chủ. Lượt xuất được ghi lại để truy vết." data-en="You only get data from workspaces you own. Each export is logged for traceability." data-ja="エクスポートできるのは自分がオーナーのワークスペースのデータのみ。実行は追跡のため記録されます。">Bạn chỉ nhận dữ liệu của không gian bạn làm chủ. Lượt xuất được ghi lại để truy vết.</div></div></div>
+     <div class="sx-gap"></div>
+     <div class="sx-sec"><button class="btn primary block online-only" id="go"><i data-icon="download" data-c="sm"></i><span data-vi="Tạo tệp xuất" data-en="Create export" data-ja="エクスポートを作成">Tạo tệp xuất</span></button></div>
+     <div class="sx-gap"></div>
+    </div>
+    <div class="hide" id="runV"><div class="sx-sec"><div class="sx-card">
+      <div class="row"><div class="sx-pct" id="pct">0%</div><div class="grow t-sm soft" id="stTx" aria-live="polite"></div></div>
+      <div class="progress sx-prg"><i id="bar" style="width:0%"></i></div>
+      <ul class="sx-stg" id="stg"></ul>
+      <button class="btn outline block mt4" id="cancel"><span data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</span></button>
+    </div></div></div>
+    <div class="hide" id="doneV"><div class="sx-sec"><div class="sx-card">
+      <div class="sx-file"><span class="fi"><i data-icon="file" data-c="lg"></i></span><div class="grow"><div class="bold" data-vi="Tệp xuất đã sẵn sàng" data-en="Your export is ready" data-ja="エクスポートの準備ができました">Tệp xuất đã sẵn sàng</div><div class="fn" id="fname"></div><div class="t-sm muted" id="fsize"></div></div></div>
+      <div class="sx-btnrow mt4"><button class="btn primary" data-open="mSave"><i data-icon="share_ios" data-c="sm"></i><span data-vi="Lưu hoặc chia sẻ" data-en="Save or share" data-ja="保存・共有">Lưu hoặc chia sẻ</span></button><button class="btn tonal" id="again"><span data-vi="Xuất lại" data-en="Export again" data-ja="もう一度エクスポート">Xuất lại</span></button></div>
+      <p class="sx-mini mt4" data-vi="Tệp chỉ nằm trên máy bạn. Hãy cất ở nơi an toàn: trong đó có nội dung của cả team." data-en="The file lives only on your device. Keep it somewhere safe — it contains your whole team’s content." data-ja="ファイルは端末内にのみ保存されます。チーム全体の内容が含まれるため、安全な場所に保管してください。">Tệp chỉ nằm trên máy bạn. Hãy cất ở nơi an toàn: trong đó có nội dung của cả team.</p>
+    </div></div></div>
+   </div>
+  </div></div>
+</div></div>
+<div class="sheet" id="mSave"><div class="grab"></div><div class="sheet-h" data-vi="Lưu hoặc chia sẻ tệp" data-en="Save or share the file" data-ja="ファイルを保存・共有">Lưu hoặc chia sẻ tệp</div><div class="sheet-body"><div class="sx-share">
+  <button data-close data-toast-vi="Đã lưu vào Tệp" data-toast-en="Saved to Files" data-toast-ja="「ファイル」に保存しました"><span class="si"><i data-icon="folder"></i></span><span data-vi="Lưu vào Tệp" data-en="Save to Files" data-ja="ファイルに保存">Lưu vào Tệp</span></button>
+  <button data-close data-toast-vi="Đã gửi qua AirDrop" data-toast-en="Sent with AirDrop" data-toast-ja="AirDropで送信しました"><span class="si"><i data-icon="share_ios"></i></span><span>AirDrop</span></button>
+  <button data-close data-toast-vi="Đã lưu vào Google Drive" data-toast-en="Saved to Google Drive" data-toast-ja="Googleドライブに保存しました"><span class="si"><i data-icon="cloud"></i></span><span>Google Drive</span></button>
+  <button data-close data-toast-vi="Đã mở Gmail với tệp đính kèm" data-toast-en="Opened Gmail with the file attached" data-toast-ja="ファイルを添付してGmailを開きました"><span class="si"><i data-icon="mail"></i></span><span>Gmail</span></button>
+  <button data-close data-toast-vi="Đã chép liên kết tệp" data-toast-en="File link copied" data-toast-ja="ファイルのリンクをコピーしました"><span class="si"><i data-icon="copy"></i></span><span data-vi="Sao chép" data-en="Copy" data-ja="コピー">Sao chép</span></button>
+</div></div><div class="sheet-actions"><button class="btn tonal" data-close><span data-vi="Đóng" data-en="Close" data-ja="閉じる">Đóng</span></button></div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+var SIZES={notes:3.1,events:0.4,cmts:0.7,files:118},MULT={read:1,json:0.8,both:1.8};
+var fmt='read',stage=0,pct=0,tm=null,failed=false,STG=[
+ {n:'Thu thập ghi chú (124)',en:'Collecting notes (124)',ja:'ノートを収集中（124件）'},
+ {n:'Thu thập sự kiện (58)',en:'Collecting events (58)',ja:'予定を収集中（58件）'},
+ {n:'Thu thập bình luận (231)',en:'Collecting comments (231)',ja:'コメントを収集中（231件）'},
+ {n:'Nén thành tệp .zip',en:'Compressing into a .zip',ja:'.zipに圧縮中'}];
+function sel(i){var c=$('[data-ck="'+i+'"]');return c&&c.classList.contains('on')}
+function estSize(){var s=0;['notes','events','cmts','files'].forEach(function(k){if(sel(k))s+=SIZES[k]});return s*MULT[fmt]}
+function fmtMB(v){var s=v.toFixed(1);if(TCN.params.lang==='vi')s=s.replace('.',',');return s+' MB'}
+function drawEst(){var v=estSize();$('#est').textContent=v?('~ '+fmtMB(v)):t('Chưa chọn gì','Nothing selected','未選択');$('#go').classList.toggle('disabled',!v)}
+function view(v){$('#cfgV').style.display=v==='cfg'?'':'none';$('#runV').classList.toggle('hide',v!=='run');$('#doneV').classList.toggle('hide',v!=='done')}
+function stages(){$('#stg').innerHTML=STG.map(function(s,i){var c=i<stage?'done':i===stage?'now':'';return '<li class="'+c+'"><span class="si">'+(i<stage?TCN.icon('check','sm'):i===stage?'<span class="sx-spin" style="display:block">'+TCN.icon('refresh','sm')+'</span>':'')+'</span><span>'+t(s.n,s.en,s.ja)+'</span></li>'}).join('');$('#stTx').textContent=t(STG[Math.min(stage,3)].n,STG[Math.min(stage,3)].en,STG[Math.min(stage,3)].ja)}
+function start(from){
+  if(isOff()){needNet();return}
+  $('#errBan').classList.add('hide');view('run');pct=from||0;stage=Math.floor(pct/25);stages();clearInterval(tm);
+  var step=TCN.params.motion==='1'?8:1.4;
+  tm=setInterval(function(){
+    pct+=step+Math.random()*step*.6;
+    if(TCN.params.state==='error'&&!failed&&pct>=70){clearInterval(tm);failed=true;view('cfg');$('#errBan').classList.remove('hide');return}
+    if(pct>=100){pct=100;clearInterval(tm);$('#bar').style.width='100%';$('#pct').textContent='100%';setTimeout(finish,320);return}
+    var ns=Math.min(3,Math.floor(pct/25));if(ns!==stage){stage=ns;stages()}
+    $('#bar').style.width=pct+'%';$('#pct').textContent=Math.floor(pct)+'%';
+  },60);
+}
+function finish(){
+  stage=4;view('done');$('#fname').textContent='teamnotes-studio-hoa-mai-2026-10-25.zip';$('#fsize').textContent=fmtMB(estSize())+' · '+t('Ghi chú, sự kiện, bình luận','Notes, events, comments','ノート・予定・コメント');TCN.goal('export-done');
+}
+document.addEventListener('tcn:change',function(e){var o=e.target.closest&&e.target.closest('.opt[data-group="fmt"]');if(o){fmt=o.getAttribute('data-v');drawEst()}if(e.target.hasAttribute&&e.target.hasAttribute('data-ck'))drawEst()});
+$('#go').addEventListener('click',function(){if(!estSize())return;failed=failed;start(0)});
+$('#retry').addEventListener('click',function(){start(60)});
+$('#cancel').addEventListener('click',function(){clearInterval(tm);view('cfg');TCN.toast({vi:'Đã hủy, chưa có tệp nào được tạo',en:'Canceled — no file was created',ja:'キャンセルしました。ファイルは作成されていません'})});
+$('#again').addEventListener('click',function(){view('cfg')});
+window.addEventListener('tcn:params',function(){drawEst();if(!$('#runV').classList.contains('hide'))stages()});
+drawEst();view('cfg');
+if(TCN.params.state==='running'){setTimeout(function(){if(TCN.can('owner'))start(38)},200)}
+if(TCN.params.state==='done'){setTimeout(function(){if(TCN.can('owner'))finish()},100)}
+
+})();
+</script>
+</body>
+</html>

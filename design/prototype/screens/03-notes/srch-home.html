@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tìm kiếm</title>
+<meta name="scr-id" content="SCR-SRCH-HOME">
+<meta name="scr-title" content="Tìm kiếm chung (hai tab: Ghi chú, Sự kiện)">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="US-0310,US-0713,US-0308,US-0307">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,empty,loading,error,noaccess">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../05-calendar/_cal.css">
+<style>
+.sc-bar{display:flex;align-items:center;gap:var(--s1);padding:0 var(--s2) var(--s2);background:var(--bg);flex:none}
+.sc-bar .search{flex:1;min-width:0;padding-right:0}
+.sc-bar .search:focus-within{box-shadow:0 0 0 2px var(--primary)}
+.sc-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-3);flex:none}
+.sc-filters{padding:var(--s1) 0 var(--s2)}
+.sc-filters .scroll-x{padding-bottom:var(--s1)}
+.sc-wrap{max-width:720px;margin:0 auto;width:100%}
+.sc-meta{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s4);font-size:var(--t-xs);color:var(--ink-3);flex-wrap:wrap}
+.sc-meta .grow{min-width:60px}
+.sc-r{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;text-align:left;padding:var(--s3) var(--s4);min-height:72px;animation:scIn .28s var(--ease) both;animation-delay:calc(var(--i,0) * 28ms)}
+@keyframes scIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sc-r .tt{font-weight:700}
+.sc-r .sn{font-size:var(--t-sm);color:var(--ink-2);line-height:1.45}
+.sc-r .mm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:var(--t-xs);color:var(--ink-3)}
+.sc-m{background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:0 1px;box-shadow:0 -1px 0 var(--accent-soft);font-weight:inherit}
+.sc-rec{display:flex;align-items:center;min-height:48px;gap:var(--s3);padding:0 0 0 var(--s4);width:100%}
+.sc-rec .go{flex:1;display:flex;align-items:center;gap:var(--s3);min-height:48px;text-align:left}
+.sc-try{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--s2);padding:0 var(--s4)}
+.sc-try button{min-height:64px;border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s2) var(--s3);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}
+.sc-try b{font-size:var(--t-sm)}.sc-try span{font-size:var(--t-xs);color:var(--ink-3)}
+.sc-fold{font-size:10px}
+.sc-tabs{flex:none;padding:0 var(--s2)}
+.sc-tabs button{display:flex;align-items:center;justify-content:center;gap:var(--s2)}
+.sc-cnt{font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-3);border-radius:var(--r-pill);padding:1px 8px;min-width:22px;text-align:center}
+.tabs button.on .sc-cnt{background:var(--primary-soft);color:var(--primary)}
+.sr-m{padding:var(--s4) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sr-row{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s2) var(--s2) var(--s2) var(--s4);position:relative;cursor:pointer;animation:cal-in var(--dur-3) var(--ease) both}
+.sr-row:active{background:var(--surface-2)}
+.sr-row+.sr-row{box-shadow:inset 0 1px 0 var(--line)}
+.sr-d{width:48px;flex:none;text-align:center;line-height:1.15}
+.sr-d b{display:block;font-size:var(--t-title)}.sr-d small{font-size:var(--t-xs);color:var(--ink-3);font-weight:650}
+.sr-row .txt{flex:1;min-width:0}.sr-row .t1{font-weight:650}.sr-row .t2{font-size:var(--t-sm);color:var(--ink-3)}
+.sr-row mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px;box-shadow:0 2px 0 var(--accent)}
+.sr-jump{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--primary)}
+</style>
+</head>
+<body data-shell="notes">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-LIST" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る" aria-label="Quay lại"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Tìm kiếm" data-en="Search" data-ja="検索">Tìm kiếm</h1>
+  </header>
+  <div class="sc-bar">
+    <label class="search" for="q"><i data-icon="search" data-c="sm"></i>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-ph-vi="Tìm ghi chú và sự kiện…" data-ph-en="Search notes and events…" data-ph-ja="ノートと予定を検索…" placeholder="Tìm ghi chú và sự kiện…" aria-label="Tìm kiếm" data-al-vi="Tìm kiếm" data-al-en="Search" data-al-ja="検索">
+      <button class="sc-x hide" id="clr" data-al-vi="Xóa từ khóa" data-al-en="Clear search" data-al-ja="キーワードを消去" aria-label="Xóa từ khóa"><i data-icon="x" data-c="sm"></i></button>
+    </label>
+  </div>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)" data-en="Offline — searching notes and events saved on this device only (events about ±2 months)" data-ja="オフライン — 端末に保存済みのノートと予定（予定は約±2か月）のみ検索">Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)</span></div>
+  <div class="tabs sc-tabs" role="tablist" id="tabs" data-state-hide="loading error noaccess">
+    <button role="tab" class="on" data-tab="notes" id="tabN"></button><button role="tab" data-tab="events" id="tabE"></button>
+  </div>
+  <div class="content" id="stateBox" data-state-show="loading error noaccess"></div>
+  <div class="content nopad-bottom" id="scroller" data-state-hide="loading error noaccess"><div class="sc-wrap">
+    <div class="sc-filters"><div class="scroll-x" id="chips"></div></div>
+    <div id="body"></div>
+    <div style="height:32px"></div>
+  </div></div>
+</div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../05-calendar/_cal.js"></script>
+<script>
+(function(){
+var D=TCN.data,P=TCN.params,q=document.getElementById('q'),clr=document.getElementById('clr');
+var tab='notes',ef='all',fFolder='',fTag='',recent=['hop nhom','会議','ke hoach'];
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+try{var r=JSON.parse(localStorage.getItem('tcnp-recent-search')||'null');if(r&&r.length)recent=r}catch(e){}
+function saveRecent(){try{localStorage.setItem('tcnp-recent-search',JSON.stringify(recent))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* Chuẩn hóa: bỏ dấu tiếng Việt (NFD), đ→d, hạ chữ, NFKC (toàn/bán chiều) — giữ ánh xạ về vị trí gốc để tô sáng */
+function fold(ch){return ch.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase().normalize('NFKC')}
+function norm(s){var out='',map=[];for(var i=0;i<s.length;i++){var c=fold(s.charAt(i));for(var j=0;j<c.length;j++){out+=c.charAt(j);map.push(i)}}return {s:out,m:map}}
+var EX={
+ n1:'Mục tiêu: ra bản beta trước 15/12. Họp nhóm thiết kế vào thứ Ba, chốt phạm vi và phân công. Linh kiểm tra với dev.',
+ n2:'Tốt: giao đúng hạn. Cần cải thiện: review chậm. Hành động: họp nhóm review mỗi sáng 10 phút, ai rảnh thì vào trước.',
+ n3:'田中さん：オフラインでも使えることが最重要。日本語入力の変換中に文字が消えないこと。会議の議事録をすぐ共有したい。',
+ n4:'Cho phép đọc nhanh một ý, tự chuyển thành checklist. Cần thử với giọng Nam và giọng Huế.',
+ n5:'☐ Gửi báo giá  ☐ Đặt phòng họp  ☑ Cập nhật website. Nhờ Hà kiểm tra hợp đồng.',
+ n6:'Khoảng 24 người. Hỏi dị ứng: hải sản, đậu phộng. Đặt bàn trước 20/12 tại quán gần ga.',
+ n7:'Ngày 1: tài khoản, thiết bị. Ngày 2: giới thiệu team, họp nhóm chào mừng. Ngày 3: học quy trình.'
+};
+var NOTES=D.notes.map(function(n){return {id:n.id,title:n.title,body:EX[n.id]||n.preview,folder:n.folder,tags:n.tags,time:n.time,color:n.color}}).concat([
+ {id:'n8',title:'Kế hoạch marketing tháng 11',body:'Chiến dịch Black Friday, ngân sách 40 triệu. Họp nhóm nội dung thứ Năm. Gửi bản nháp cho 佐藤さん.',folder:'Ý tưởng sản phẩm',tags:['kế-hoạch','ưu-tiên'],time:'16/10',color:'var(--c5)'},
+ {id:'n9',title:'東京出張メモ',body:'新幹線 9:30 発。渋谷で打ち合わせ、夜は取引先と夕食。Lịch trình: bay chiều thứ Hai, về thứ Sáu.',folder:'Khách hàng',tags:['khách-hàng'],time:'15/10',color:'var(--c2)'},
+ {id:'n10',title:'デザインレビュー 議事録',body:'決定事項：ボタンの色を変更。次回：11月5日。Quyết định: đổi màu nút chính, chữ lớn hơn cho người lớn tuổi.',folder:'Họp hằng tuần',tags:['設計'],time:'12/10',color:'var(--c3)'},
+ {id:'n11',title:'Họp nhóm kỹ thuật thứ Sáu',body:'Chủ đề: đồng bộ ngoại tuyến, xung đột khi hai người cùng sửa. Kết luận: dùng gộp tự động, hiếm khi hỏi người dùng.',folder:'Họp hằng tuần',tags:['設計','kế-hoạch'],time:'10/10',color:'var(--c1)'},
+ {id:'n12',title:'Hợp đồng thuê văn phòng',body:'Thời hạn 24 tháng, đặt cọc 2 tháng. Cần bản dịch tiếng Nhật cho chủ nhà. Hạn ký: 30/11.',folder:'',tags:['ưu-tiên'],time:'08/10',color:'var(--c6)'}
+]);
+function terms(s){return s.split(/[\s　]+/).filter(Boolean)}
+function find(nt,term){ /* trả về mảng khoảng [a,b) trong văn bản gốc */
+  var out=[],i=0,idx;while((idx=nt.s.indexOf(term,i))>=0&&out.length<20){out.push([nt.m[idx],nt.m[idx+term.length-1]+1]);i=idx+Math.max(1,term.length)}return out}
+function mark(text,ranges){
+  if(!ranges.length)return esc(text);ranges.sort(function(a,b){return a[0]-b[0]});
+  var m=[],c=ranges[0].slice();for(var i=1;i<ranges.length;i++){if(ranges[i][0]<=c[1])c[1]=Math.max(c[1],ranges[i][1]);else{m.push(c);c=ranges[i].slice()}}m.push(c);
+  var h='',p=0;m.forEach(function(r){h+=esc(text.slice(p,r[0]))+'<mark class="sc-m">'+esc(text.slice(r[0],r[1]))+'</mark>';p=r[1]});return h+esc(text.slice(p));
+}
+function snippet(body,ranges){
+  if(!ranges.length)return {t:body.slice(0,90),r:[]};
+  var a=Math.max(0,ranges[0][0]-24),b=Math.min(body.length,a+96),pre=a>0?1:0;
+  var t=(pre?'…':'')+body.slice(a,b)+(b<body.length?'…':''),r=[];
+  ranges.forEach(function(x){if(x[0]>=a&&x[0]<b)r.push([x[0]-a+pre,Math.min(x[1],b)-a+pre])});
+  return {t:t,r:r};
+}
+function run(){
+  var t0=performance.now(),qs=terms(q.value),res=[];
+  var tn=qs.map(function(x){return norm(x).s});
+  NOTES.forEach(function(n){
+    if(fFolder&&n.folder!==fFolder)return;if(fTag&&n.tags.indexOf(fTag)<0)return;
+    var nt=norm(n.title),nb=norm(n.body),score=0,tr=[],br=[],fold_=false,ok=true;
+    tn.forEach(function(t,k){
+      var a=find(nt,t),b=find(nb,t),tg=n.tags.some(function(g){return norm(g).s.indexOf(t)>=0});
+      if(!a.length&&!b.length&&!tg){ok=false;return}
+      score+=a.length*3+b.length+(tg?2:0);tr=tr.concat(a);br=br.concat(b);
+      var raw=qs[k].toLowerCase();if((a.length&&n.title.toLowerCase().indexOf(raw)<0)||(!a.length&&b.length&&n.body.toLowerCase().indexOf(raw)<0))fold_=true;
+    });
+    if(qs.length&&!ok)return;
+    res.push({n:n,score:score,tr:tr,br:br,fold:fold_&&/[a-z]/i.test(q.value)});
+  });
+  if(qs.length)res.sort(function(a,b){return b.score-a.score});
+  return {res:res,ms:Math.max(0.1,performance.now()-t0),qs:qs};
+}
+function chips(){
+  var h='<button class="chip tap'+(tab==='events'?' sel':'')+'" data-only="1" aria-pressed="'+(tab==='events')+'">'+TCN.icon('calendar','sm')+S('Chỉ lịch','Calendar only','カレンダーのみ')+'</button>';
+  if(tab==='events'){EF.forEach(function(x){h+='<button class="chip tap'+(ef===x[0]?' sel':'')+'" data-ef="'+x[0]+'">'+esc(CAL.L(x[1]))+'</button>'});TCN.render('#chips',h);return}
+  h+='<button class="chip tap '+(!fFolder&&!fTag?'sel':'')+'" data-fa="1">'+S('Tất cả','All','すべて')+'</button>';
+  D.folders.forEach(function(f){h+='<button class="chip tap '+(fFolder===f.name?'sel':'')+'" data-ff="'+esc(f.name)+'"><i data-icon="folder" data-c="sm" style="color:'+f.color+'"></i>'+esc(f.name)+'</button>'});
+  D.tags.forEach(function(g){h+='<button class="chip tap tag '+(fTag===g?'sel':'')+'" data-ft="'+esc(g)+'">'+esc(g)+'</button>'});
+  TCN.render('#chips',h);
+}
+function recents(){
+  var h='<div class="section-h">'+S('Gần đây','Recent','最近の検索')+'</div><div class="list">'+recent.map(function(r,i){return '<div class="list-item sc-rec" style="padding:0"><button class="go" data-r="'+i+'" style="padding-left:var(--s4)"><i data-icon="clock" data-c="sm" style="color:var(--ink-3)"></i><span class="grow ellipsis">'+esc(r)+'</span></button><button class="icon-btn" data-rx="'+i+'" aria-label="'+S('Xóa khỏi gần đây','Remove from recent','履歴から削除')+'"><i data-icon="x" data-c="sm"></i></button></div>'}).join('')+'</div>';
+  return recent.length?h:'';
+}
+function tryBox(){
+  return '<div class="section-h">'+S('Thử ngay','Try it','試してみる')+'</div><div class="sc-try">'+
+   '<button data-try="hop nhom"><b>hop nhom</b><span>'+S('Không dấu vẫn ra “Họp nhóm”','No accents still finds “Họp nhóm”','アクセントなしでも「Họp nhóm」が見つかる')+'</span></button>'+
+   '<button data-try="họp nhóm"><b>họp nhóm</b><span>'+S('Có dấu cũng khớp bản viết không dấu','Accents also match unaccented text','アクセント付きでも一致')+'</span></button>'+
+   '<button data-try="議事録"><b>議事録</b><span>'+S('Tiếng Nhật: khớp chuỗi con','Japanese: substring match','日本語：部分一致')+'</span></button>'+
+   '<button data-try="ke hoach 15/12"><b>ke hoach 15/12</b><span>'+S('Nhiều từ: ghi chú chứa đủ cả hai','Several words: notes containing all','複数語：すべてを含む')+'</span></button></div>';
+}
+function renderNotes(){
+  var out=run(),hasQ=out.qs.length>0,active=hasQ||fFolder||fTag;
+  var h='';
+  if(!active){h=recents()+tryBox()+'<div class="sc-meta" style="margin-top:var(--s4)"><i data-icon="shield" data-c="sm"></i><span>'+S('Chỉ tìm trong ghi chú bạn có quyền xem ở Studio Hoa Mai.','Only searches notes you can view in Studio Hoa Mai.','Studio Hoa Mai で閲覧できるノートのみ検索します。')+'</span></div>'}
+  else if(!out.res.length){
+    h='<div class="empty"><div class="art" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="search" data-c="lg"></i></div><h3>'+S('Không tìm thấy','Nothing found','見つかりません')+'</h3><p>'+S('Không có ghi chú nào khớp'+(hasQ?' “'+esc(q.value)+'”':'')+'. Thử bớt từ khóa hoặc bỏ bộ lọc.','No notes match'+(hasQ?' “'+esc(q.value)+'”':'')+'. Try fewer words or clear filters.',(hasQ?'「'+esc(q.value)+'」':'')+'に一致するノートはありません。キーワードを減らすか、絞り込みを解除してください。')+'</p><button class="btn tonal" data-clear="1"><i data-icon="refresh" data-c="sm"></i><span>'+S('Xóa từ khóa và bộ lọc','Clear keyword and filters','キーワードと絞り込みを解除')+'</span></button></div>';
+  }else{
+    h='<div class="sc-meta"><span class="bold" style="color:var(--ink)">'+S(out.res.length+' kết quả',out.res.length+(out.res.length>1?' results':' result'),out.res.length+'件')+'</span><span>· '+out.ms.toFixed(1)+' ms</span><span class="grow"></span>'+(P.offline==='1'?'<span class="badge warn"><i data-icon="cloud_off" data-c="sm"></i>'+S('Trên máy','On device','端末内')+'</span>':'<span class="badge success"><i data-icon="check" data-c="sm"></i>'+S('Đã tải đủ','Fully loaded','読み込み済み')+'</span>')+'</div><div class="list">';
+    out.res.forEach(function(r,i){
+      var n=r.n,sn=snippet(n.body,r.br.slice().sort(function(a,b){return a[0]-b[0]}));
+      h+='<button class="list-item sc-r" style="--i:'+Math.min(i,10)+'" data-go="SCR-EDIT-NOTE" data-t="push"><div class="row" style="gap:8px;width:100%"><span class="ev-bar" style="background:'+n.color+';align-self:stretch;min-height:20px"></span><span class="tt grow clamp2">'+mark(n.title,r.tr)+'</span><span class="t-xs muted">'+esc(n.time)+'</span></div>'+
+        '<div class="sn clamp2">'+mark(sn.t,sn.r)+'</div><div class="mm">'+(n.folder?'<i data-icon="folder" data-c="sm"></i><span>'+esc(n.folder)+'</span>':'')+n.tags.map(function(g){return '<span class="badge">#'+esc(g)+'</span>'}).join('')+(r.fold?'<span class="badge info sc-fold">'+S('khớp không dấu','accent-free match','アクセント無視で一致')+'</span>':'')+'</div></button>';
+    });
+    h+='</div>';
+  }
+  TCN.render('#body',h);
+}
+
+/* ===== Tab Sự kiện (logic của màn tìm sự kiện cũ, gộp theo SCREENS.md SRCH-HOME) ===== */
+var EF=[['all',{vi:'Tất cả',en:'All',ja:'すべて'}],['up',{vi:'Sắp tới',en:'Upcoming',ja:'今後'}],['past',{vi:'Đã qua',en:'Past',ja:'過去'}],['mine',{vi:'Có tôi',en:'With me',ja:'自分の予定'}],['note',{vi:'Có ghi chú',en:'With notes',ja:'ノートあり'}]];
+var evAll=null;
+function evLoad(){if(evAll)return evAll;evAll=[];for(var i=-60;i<=130;i++){var d=CAL.add(CAL.today,i);CAL.eventsOn(d).forEach(function(e){evAll.push(e)})}return evAll}
+function evHay(e){return CAL.norm(e.title+' '+(e.loc||'')+' '+(e.att||[]).map(function(id){return TCN.user(id).name}).join(' '))}
+function evHl(text,nq){var n=CAL.norm(text),i=nq?n.indexOf(nq):-1;if(i<0||n.length!==text.length)return esc(text);return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+nq.length))+'</mark>'+esc(text.slice(i+nq.length))}
+function evRun(){
+  var nq=CAL.norm(q.value.trim());if(!nq)return [];var nowK=CAL.key(CAL.today);
+  var r=evLoad().filter(function(e){
+    if(evHay(e).indexOf(nq)<0&&(e.title+(e.loc||'')).indexOf(q.value.trim())<0)return false;
+    if(ef==='up')return e.date>=nowK;if(ef==='past')return e.date<nowK;if(ef==='mine')return (e.att||[]).indexOf('u1')>=0;if(ef==='note')return !!e.note;return true});
+  var seen={};r=r.filter(function(e){seen[e.id]=(seen[e.id]||0)+1;return seen[e.id]<=3||!e.rep});
+  r.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.s-b.s});return r}
+function renderEvents(){
+  var nq=CAL.norm(q.value.trim()),h='';
+  if(!nq&&P.state!=='empty'){
+    h=recents()+'<p class="t-sm muted" style="padding:var(--s4)">'+S('Gõ không dấu cũng tìm được: “hop ke hoach”. Tiếng Nhật tìm theo chuỗi con: “会議”. Tìm theo tên, địa điểm hoặc người tham gia.','Accents are optional: “hop ke hoach” works. Japanese matches substrings: “会議”. Search by title, place or attendee.','アクセントなしでも検索できます：「hop ke hoach」。日本語は部分一致：「会議」。タイトル・場所・参加者で検索できます。')+'</p>';
+    TCN.render('#body',h);return}
+  var r=evRun();
+  if(!r.length){TCN.render('#body','<div class="empty"><div class="art"><i data-icon="search" data-c="lg"></i></div><h3>'+S('Không có sự kiện nào khớp','No matching events','一致する予定はありません')+'</h3><p>'+S('Thử từ khóa khác hoặc bỏ bộ lọc.','Try another keyword or clear the filter.','別のキーワードを試すか、フィルターを解除してください。')+'</p></div>');return}
+  h='<p class="t-xs muted" style="padding:0 var(--s4) var(--s2)">'+S(r.length+' kết quả',r.length+(r.length===1?' result':' results'),r.length+'件')+'</p>';var last='';
+  r.forEach(function(e,i){
+    var d=CAL.parse(e.date),m=d.getFullYear()+'-'+d.getMonth();
+    if(m!==last){if(last)h+='</div>';h+='<div class="sr-m">'+esc(CAL.fmt(d,'month'))+'</div><div class="sr-list">';last=m}
+    h+='<div class="sr-row" role="button" tabindex="0" style="animation-delay:'+Math.min(i,10)*30+'ms" data-oid="'+e.oid+'" data-go="SCR-CAL-EVENT"><span class="sr-d"><b>'+d.getDate()+'</b><small>'+CAL.dowS(d.getDay())+'</small></span><span class="cal-bar" style="--ec:var(--c'+e.color+')"></span><span class="txt"><span class="t1 ellipsis" style="display:block">'+evHl(e.title,nq)+'</span><span class="t2 ellipsis" style="display:block">'+esc((e.allDay?CAL.L(CAL.S.allday):CAL.range(e.s,e.e))+(e.loc?' · ':''))+(e.loc?evHl(e.loc,nq):'')+'</span></span>'+(e.note?'<button class="cal-noteb" data-go="SCR-EVN-NOTE" aria-label="'+esc(CAL.L(CAL.S.noteOpen))+'">'+TCN.icon('note','sm')+'</button>':'')+'<button class="sr-jump" data-go="SCR-CAL-DAY" data-day="'+e.date+'" aria-label="'+S('Nhảy tới ngày','Jump to day','この日へ移動')+'">'+TCN.icon('calendar','sm')+'</button></div>';
+  });
+  TCN.render('#body',h+'</div>');
+}
+function skel(){TCN.render('#body','<div class="sr-list" style="margin-top:var(--s3)">'+[1,2,3].map(function(){return '<div class="sr-row"><span class="skel" style="width:40px;height:36px"></span><span class="txt" style="gap:6px"><span class="skel" style="display:block;width:60%;height:16px;margin-bottom:6px"></span><span class="skel" style="display:block;width:40%"></span></span></div>'}).join('')+'</div>')}
+function counts(){
+  var hasQ=terms(q.value).length>0,nn=hasQ?run().res.length:null,ne=hasQ?evRun().length:null;
+  TCN.render('#tabN',S('Ghi chú','Notes','ノート')+(nn!==null?'<span class="sc-cnt">'+nn+'</span>':''));
+  TCN.render('#tabE',S('Sự kiện','Events','予定')+(ne!==null?'<span class="sc-cnt">'+ne+'</span>':''));
+  [].forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.getAttribute('data-tab')===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+}
+function render(){
+  clr.classList.toggle('hide',!q.value);
+  if(tab==='events')renderEvents();else renderNotes();
+  chips();counts();
+}
+function setTab(t){if(t===tab)return;tab=t;try{sessionStorage.setItem('tcnp-srch-tab',t)}catch(e){}render();TCN.goal('search-tab-'+t)}
+function typeDemo(txt){
+  q.value='';q.focus();var i=0;(function step(){if(i<=txt.length){q.value=txt.slice(0,i++);render();setTimeout(step,P.motion==='1'?0:120)}else{commit()}})();
+}
+function commit(){var v=q.value.trim();if(!v)return;recent=[v].concat(recent.filter(function(x){return x!==v})).slice(0,5);saveRecent();TCN.goal('note-search')}
+var tmr=null;q.addEventListener('input',function(){clearTimeout(tmr);if(tab==='events'&&q.value.trim()&&P.motion!=='1'){skel();counts();tmr=setTimeout(render,240)}else render()});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){commit();q.blur()}});
+q.addEventListener('blur',function(){commit()});
+clr.addEventListener('click',function(e){e.preventDefault();q.value='';render();q.focus()});
+document.addEventListener('click',function(e){
+  var t=e.target,x;
+  if(x=t.closest('[data-tab]')){setTab(x.getAttribute('data-tab'));return}
+  if(x=t.closest('[data-only]')){setTab(tab==='events'?'notes':'events');return}
+  if(x=t.closest('[data-ef]')){ef=x.getAttribute('data-ef');render();return}
+  var jd=t.closest('[data-day]');if(jd){e.preventDefault();e.stopPropagation();CAL.sel(CAL.parse(jd.getAttribute('data-day')));TCN.go('SCR-CAL-DAY','push');return}
+  if(x=t.closest('[data-fa]')){fFolder='';fTag='';render();return}
+  if(x=t.closest('[data-ff]')){var v=x.getAttribute('data-ff');fFolder=fFolder===v?'':v;render();return}
+  if(x=t.closest('[data-ft]')){var g=x.getAttribute('data-ft');fTag=fTag===g?'':g;render();return}
+  if(x=t.closest('[data-try]')){typeDemo(x.getAttribute('data-try'));return}
+  if(x=t.closest('[data-rx]')){var i=+x.getAttribute('data-rx'),gone=recent.splice(i,1)[0];saveRecent();render();TCN.toast({vi:'Đã xóa khỏi gần đây',en:'Removed from recent',ja:'履歴から削除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){recent.splice(i,0,gone);saveRecent();render()}});return}
+  if(x=t.closest('[data-r]')){q.value=recent[+x.getAttribute('data-r')];render();q.focus();return}
+  if(x=t.closest('[data-clear]')){q.value='';fFolder='';fTag='';render();q.focus()}
+});
+window.addEventListener('tcn:params',function(){evAll=null;CAL.mountState('#stateBox');render()});
+try{var qp=new URLSearchParams(location.search).get('tab');var st=qp||sessionStorage.getItem('tcnp-srch-tab');if(qp==='events'||qp==='notes')tab=qp}catch(e){}
+if(P.state==='empty'){q.value='zzz'}
+CAL.mountState('#stateBox');render();
+setTimeout(function(){if(P.state!=='empty')q.focus()},300);
+})();
+</script>
+</body>
+</html>

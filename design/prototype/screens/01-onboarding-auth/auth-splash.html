@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khởi động</title>
+<meta name="scr-id" content="SCR-AUTH-SPLASH">
+<meta name="scr-title" content="Khởi động (màn của hệ điều hành, không thiết kế)">
+<meta name="scr-area" content="01-onboarding-auth">
+<meta name="scr-us" content="US-0106,US-1101">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default,firstrun,error">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+/* ===== khu AUTH: kiểu dùng chung (tiền tố au-) ===== */
+.au-stage{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.au-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.au-bg i:nth-child(1){width:62vmin;height:62vmin;left:-16vmin;top:-14vmin;background:var(--primary-soft);animation:au-drift 14s ease-in-out infinite alternate}
+.au-bg i:nth-child(2){width:50vmin;height:50vmin;right:-14vmin;bottom:6vmin;background:var(--accent-soft);animation:au-drift 18s ease-in-out infinite alternate-reverse}
+@keyframes au-drift{to{transform:translate(6vmin,4vmin) scale(1.12)}}
+.au-col{width:100%;max-width:460px;margin:0 auto;padding:var(--s4) var(--s5)}
+.au-col.wide{max-width:960px}
+.au-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4)}
+.au-brand{font-size:var(--t-title);font-weight:780;letter-spacing:-.02em}
+.au-h1{font-size:var(--t-display);font-weight:780;letter-spacing:-.025em;line-height:1.12}
+.au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
+.au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
+@keyframes au-draw{to{stroke-dashoffset:0}}
+.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-rise{animation:au-rise .6s var(--ease) both}
+@keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
+@keyframes au-rot{to{transform:rotate(360deg)}}
+.au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
+.au-prov:active,.au-prov.press{transform:scale(.97)}
+.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
+.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
+:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov[disabled]{opacity:.55;pointer-events:none}
+.au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
+.au-note>svg{margin-top:1px;color:var(--ink-3)}
+.au-note.warn{background:var(--warn-soft);color:var(--warn)}.au-note.warn>svg{color:var(--warn)}
+.au-note.danger{background:var(--danger-soft);color:var(--danger)}.au-note.danger>svg{color:var(--danger)}
+.au-note.ok{background:var(--success-soft);color:var(--success)}.au-note.ok>svg{color:var(--success)}
+.au-note.info{background:var(--info-soft);color:var(--info)}.au-note.info>svg{color:var(--info)}
+.au-sim{margin-top:var(--s6);border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:var(--s3) var(--s4);color:var(--ink-3)}
+.au-sim summary{min-height:44px;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.au-sim summary::-webkit-details-marker{display:none}
+.au-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.au-bar .btn{flex:1 1 150px}
+.au-pop{animation:au-pop .5s var(--ease-spring) both}
+@keyframes au-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.au-shake{animation:au-shake .42s ease}
+@keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
+.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.run{background:transparent;color:var(--primary)}
+.au-tick.fail{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+:root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+
+.sp-load{width:100%;max-width:340px;text-align:left;display:flex;flex-direction:column;gap:var(--s3)}
+.sp-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
+.sp-steps li{display:flex;align-items:center;gap:var(--s3);font-size:var(--t-sm);color:var(--ink-3);transition:color var(--dur-2),opacity var(--dur-2);opacity:.6}
+.sp-steps li.run,.sp-steps li.done{opacity:1}.sp-steps li.run{color:var(--ink)}.sp-steps li.done{color:var(--ink-2)}
+.sp-steps li.fail{color:var(--danger);opacity:1}
+.au-logo-btn{display:flex}
+.au-logo-btn:active .au-logo{transform:scale(.94)}.au-logo{transition:transform var(--dur-2) var(--ease-spring)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main"><div class="content" style="padding:0">
+<div class="au-stage" style="min-height:100%">
+ <div class="au-bg"><i></i><i></i></div>
+ <div class="banner warn offline-banner" style="position:relative;z-index:2"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — đang khôi phục phiên đã lưu trên máy" data-en="Offline — restoring your saved session on this device" data-ja="オフライン — 端末に保存したセッションを復元中">Ngoại tuyến — đang khôi phục phiên đã lưu trên máy</span></div>
+ <div class="au-col au-center" style="flex:1;gap:var(--s5)">
+  <button class="au-logo-btn" id="spLogo" style="border-radius:32px;min-width:44px;min-height:44px" aria-label="Phát lại hoạt cảnh" data-al-vi="Phát lại hoạt cảnh" data-al-en="Replay animation" data-al-ja="アニメーションを再生"><svg class="au-logo " viewBox="0 0 96 96" width="112" height="112" aria-hidden="true">
+<rect x="6" y="6" width="84" height="84" rx="26" style="fill:var(--primary)"/>
+<rect x="24" y="26" width="48" height="46" rx="9" style="fill:var(--primary-ink)"/>
+<path d="M24 36a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v3H24z" style="fill:var(--accent)"/>
+<path class="au-draw" pathLength="1" d="M35 57l8 8 17-18" fill="none" style="stroke:var(--primary)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="22" r="3.4" style="fill:var(--primary-ink)"/><circle cx="60" cy="22" r="3.4" style="fill:var(--primary-ink)"/>
+</svg></button>
+  <div><div class="au-brand">Team Calendar Notes</div>
+  <p class="au-sub" data-vi="Lịch và ghi chú cho cả team" data-en="Calendar and notes for your whole team" data-ja="チームのためのカレンダーとノート">Lịch và ghi chú cho cả team</p></div>
+
+  <div class="sp-load" id="spLoad">
+   <div class="progress" style="height:6px"><i id="spBar" style="width:0"></i></div>
+   <ul class="sp-steps" id="spSteps"></ul>
+  </div>
+
+  <div class="au-note danger hide" id="spErr" style="text-align:left"><i data-icon="alert" data-c="sm"></i><div><b><span data-vi="Chưa mở được dữ liệu trên máy" data-en="Couldn’t open data on this device" data-ja="端末のデータを開けません">Chưa mở được dữ liệu trên máy</span></b><br><span data-vi="Dữ liệu của bạn vẫn an toàn. Thử lại, hoặc đăng nhập lại để tải về." data-en="Your data is safe. Try again, or sign in again to download it." data-ja="データは安全です。再試行するか、ログインし直して再取得してください。">Dữ liệu của bạn vẫn an toàn. Thử lại, hoặc đăng nhập lại để tải về.</span></div></div>
+
+  <div class="col" style="width:100%;gap:var(--s2)">
+   <button class="btn primary block hide" id="spGo" data-go="SCR-NOTE-LIST" data-t="fade"><span data-vi="Mở ghi chú" data-en="Open notes" data-ja="ノートを開く">Mở ghi chú</span></button>
+   <button class="btn primary block hide" id="spFirst" data-go="SCR-AUTH-LANG"><span data-vi="Bắt đầu" data-en="Get started" data-ja="はじめる">Bắt đầu</span></button>
+   <button class="btn tonal block hide" id="spRetry"><i data-icon="refresh" data-c="sm"></i><span data-vi="Thử lại" data-en="Retry" data-ja="再試行">Thử lại</span></button>
+   <button class="btn text block hide" id="spLogin" data-go="SCR-AUTH-LOGIN"><span data-vi="Đăng nhập lại" data-en="Sign in again" data-ja="ログインし直す">Đăng nhập lại</span></button>
+  </div>
+ </div>
+ <p class="tc t-xs muted" id="spOs" style="padding:0 var(--s5) 0"><span class="badge" data-vi="Màn khởi động của hệ điều hành — không thiết kế" data-en="OS launch screen — not designed" data-ja="OSの起動画面 — 設計対象外">Màn khởi động của hệ điều hành — không thiết kế</span></p>
+ <p class="tc t-xs muted" style="padding:var(--s2) var(--s5) var(--s5)">v1.0.0 · <span data-vi="Dữ liệu đã lưu trên máy được mở trước, đồng bộ sau." data-en="Saved data opens first; sync comes after." data-ja="保存済みデータを先に開き、同期は後で行います。">Dữ liệu đã lưu trên máy được mở trước, đồng bộ sau.</span></p>
+</div></div></div></div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+function AUREADY(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
+function $1(s,r){return (r||document).querySelector(s)}
+function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+var tm=[],key='',cls=['','',''];
+function icon(n){return TCN.icon(n,'sm')}
+function stepsFor(){
+  var p=TCN.params,off=p.offline==='1',first=p.state==='firstrun';
+  if(first)return [L('Chuẩn bị lần đầu mở app','Getting ready for first launch','初回起動の準備'),L('Tạo kho dữ liệu trên máy','Creating local storage','端末内の保存領域を作成'),L('Sẵn sàng','Ready','準備完了')];
+  return [off?L('Ngoại tuyến — dùng phiên đã lưu','Offline — using saved session','オフライン — 保存済みセッションを使用'):L('Kiểm tra phiên đăng nhập','Checking your sign-in','ログイン状態を確認中'),
+   L('Mở dữ liệu đã lưu trên máy','Opening data saved on this device','端末に保存したデータを開いています'),L('Sẵn sàng — đồng bộ chạy nền','Ready — syncing in background','準備完了 — 同期はバックグラウンドで実行')];
+}
+function tick(c){return c==='done'?icon('check'):c==='run'?'<i class="au-spin" style="width:16px;height:16px;border-width:2.5px"></i>':c==='fail'?icon('x'):''}
+function draw(){
+  TCN.render('#spSteps',stepsFor().map(function(s,i){var c=cls[i];return '<li class="'+c+'"><span class="au-tick '+(c==='done'?'on':c==='run'?'run':c==='fail'?'fail':'')+'">'+tick(c)+'</span><span>'+s+'</span></li>'}).join(''));
+}
+function setStep(i,c){cls[i]=c;draw()}
+function run(){
+  tm.forEach(clearTimeout);tm=[];var st=TCN.params.state;cls=['','',''];
+  $a('.au-draw').forEach(function(e){e.style.animation='none';void e.getBoundingClientRect();e.style.animation=''});
+  ['spGo','spFirst','spRetry','spLogin','spErr'].forEach(function(id){document.getElementById(id).classList.add('hide')});
+  var bar=$1('#spBar');bar.style.width='0';bar.style.background='';
+  setStep(0,'run');
+  tm.push(setTimeout(function(){bar.style.width='34%'},60));
+  tm.push(setTimeout(function(){setStep(0,'done');setStep(1,'run');bar.style.width='72%'},900));
+  tm.push(setTimeout(function(){
+    if(st==='error'){setStep(1,'fail');bar.style.background='var(--danger)';$1('#spErr').classList.remove('hide');$1('#spRetry').classList.remove('hide');$1('#spLogin').classList.remove('hide');return}
+    setStep(1,'done');setStep(2,'done');bar.style.width='100%';
+    tm.push(setTimeout(function(){var b=document.getElementById(st==='firstrun'?'spFirst':'spGo');b.classList.remove('hide');b.classList.add('au-rise')},380));
+  },1900));
+}
+document.getElementById('spLogo').addEventListener('click',run);
+document.getElementById('spRetry').addEventListener('click',function(){TCN.toast({vi:'Đang thử lại…',en:'Retrying…',ja:'再試行中…'});TCN.request({state:'default'})});
+window.addEventListener('tcn:params',function(){var k=TCN.params.state+TCN.params.offline;if(k!==key){key=k;run()}else draw()});
+AUREADY(function(){key=TCN.params.state+TCN.params.offline;run()});
+
+</script>
+</body>
+</html>

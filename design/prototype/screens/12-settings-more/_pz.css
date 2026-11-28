@@ -1,0 +1,59 @@
+/* _pz.css — kiểu dùng chung cho 5 màn hình Cá nhân hóa · Cử chỉ · Nhanh (T205r, khu 12-settings-more).
+   Chỉ dùng biến CSS của tokens.css (sáng/tối tự đổi). Tiền tố pz- = dùng chung; ps-/pr-/pg-/pq-/pw- = riêng từng màn hình. */
+.pz-wrap{max-width:680px;margin:0 auto;width:100%}
+.pz-pad{padding:0 var(--s4)}
+.pz-gap{height:var(--s4)}
+.pz-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.pz-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.pz-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.pz-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.pz-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.pz-btnrow .btn{flex:1 1 140px}
+.pz-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4);position:relative}
+.pz-card+.pz-card{margin-top:var(--s3)}
+.pz-g1{display:flex;align-items:flex-start;flex-wrap:nowrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.pz-g1 .pz-mini{color:var(--warn);font-weight:600;flex:1;min-width:0;padding-top:1px}
+.pz-g1 svg.ic{margin-top:1px}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+body[data-offline="1"] .pz-onl{display:none!important}
+body:not([data-offline="1"]) .pz-ofl{display:none!important}
+@keyframes pzpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes pzrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pzspin{to{transform:rotate(360deg)}}
+@keyframes pzshake{0%,100%{transform:translateX(0)}15%{transform:translateX(-5px) rotate(-1.5deg)}35%{transform:translateX(5px) rotate(1.5deg)}55%{transform:translateX(-4px)}75%{transform:translateX(3px)}}
+@keyframes pzpulse{0%{box-shadow:0 0 0 0 var(--primary)}100%{box-shadow:0 0 0 12px transparent}}
+.pz-pop{animation:pzpop var(--dur-3) var(--ease-spring) both}
+.pz-rise{animation:pzrise var(--dur-3) var(--ease) both}
+.pz-shake{animation:pzshake .42s var(--ease) both}
+/* hàng điều khiển: tiêu đề + nhãn phạm vi + chấm "đã đổi" + đặt lại */
+.pz-ch{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.pz-ch .pz-t{font-weight:700;font-size:var(--t-h);flex:1 1 auto;min-width:0}
+.pz-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;display:none}
+.pz-dot.on{display:inline-block;animation:pzpop var(--dur-3) var(--ease-spring) both}
+.pz-reset{min-height:44px;padding:0 var(--s3);font-size:var(--t-sm);font-weight:650;color:var(--primary);border-radius:var(--r-pill)}
+.pz-reset.hide{display:none}
+.pz-desc{font-size:var(--t-sm);color:var(--ink-2)}
+/* ô chọn */
+.pz-opts{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:3px}
+.pz-opts::-webkit-scrollbar{display:none}
+.pz-opt{flex:1 0 88px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:var(--s3) var(--s2);min-height:max(var(--touch),72px);border-radius:var(--r-md);background:var(--surface-2);box-shadow:inset 0 0 0 2px transparent;font-weight:650;font-size:var(--t-sm);text-align:center;color:var(--ink);position:relative;transition:background var(--dur-2),box-shadow var(--dur-2),transform var(--dur-1) var(--ease)}
+.pz-opt:active{transform:scale(.96)}
+.pz-opt.on{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 2px var(--primary)}
+.pz-opt .pz-ck{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:none;align-items:center;justify-content:center}
+.pz-opt.on .pz-ck{display:flex;animation:pzpop var(--dur-3) var(--ease-spring) both}
+.pz-opt .pz-sub{font-size:var(--t-xs);font-weight:550;color:var(--ink-3)}
+.pz-opt.on .pz-sub{color:var(--primary)}
+.pz-opt svg.pz-il{width:56px;height:40px;flex:none}
+.pz-opt.warnring{box-shadow:inset 0 0 0 2px var(--warn)}
+.pz-opt[aria-disabled="true"]{opacity:.5}
+.pz-chiprow{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:2px 3px}
+.pz-chiprow::-webkit-scrollbar{display:none}
+/* hàng công tắc */
+.pz-swrow{display:flex;align-items:center;gap:var(--s3);min-height:var(--touch);cursor:pointer}
+.pz-swrow .txt{flex:1;min-width:0}
+.pz-swrow .t1{font-weight:620;display:block}
+.pz-swrow .t2{font-size:var(--t-sm);color:var(--ink-3);display:block}
+.pz-note{display:flex;gap:var(--s2);align-items:flex-start;font-size:var(--t-xs);color:var(--ink-3)}
+.pz-note svg.ic{margin-top:1px}
+.pz-lock{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:650;color:var(--ink-3)}

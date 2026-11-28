@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bố cục và xoay màn hình</title>
+<meta name="scr-id" content="SCR-SET-LAYOUT">
+<meta name="scr-title" content="Bố cục và xoay màn hình">
+<meta name="scr-area" content="09-settings-plans">
+<meta name="scr-us" content="US-1203,US-1204">
+<meta name="scr-priority" content="Must">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sx-wrap{max-width:680px;margin:0 auto;width:100%}
+.sx-sec{padding:0 var(--s4)}
+.sx-sec .list{margin:0}
+.sx-gap{height:var(--s4)}
+.sx-h{padding:var(--s5) var(--s4) var(--s2);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sx-lead{color:var(--ink-2);font-size:var(--t-sm);padding:var(--s2) var(--s4) var(--s3)}
+.sx-mini{font-size:var(--t-xs);color:var(--ink-3)}
+.sx-row .txt>span{display:block}
+.sx-row .t2{margin-top:2px}
+.sx-row.danger .t1,.sx-row.danger .lead{color:var(--danger)}
+.sx-row.danger .lead{background:var(--danger-soft)}
+body.embed .navrail,body.embed .navbar{display:none!important}
+body.embed .app{flex-direction:column}
+html.sx-hc:root{--ink-3:var(--ink-2);--line:var(--ink-3)}
+html.sx-bold:root body{font-weight:560}
+.sx-g1{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4);background:var(--warn-soft);color:var(--warn);flex:none}
+.sx-g1 .sx-mini{color:var(--warn);font-weight:600}
+.sx-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s4)}
+.sx-card+.sx-card{margin-top:var(--s3)}
+.sx-noperm{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s8) var(--s5);color:var(--ink-2)}
+.sx-noperm .art{width:88px;height:88px;border-radius:28px;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.sx-noperm h3{font-size:var(--t-title);font-weight:700;color:var(--ink)}
+.sx-pop{animation:sxpop var(--dur-3) var(--ease-spring) both}
+@keyframes sxpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@keyframes sxrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sx-rise{animation:sxrise var(--dur-3) var(--ease) both}
+.sx-spin{animation:sxspin 1s linear infinite}
+body[data-offline="1"] .sx-onl{display:none!important}
+body:not([data-offline="1"]) .sx-ofl{display:none!important}
+.sx-nomatch{display:none!important}
+.sx-code{font:600 var(--t-xs) var(--font-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.sx-btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sx-btnrow .btn{flex:1 1 140px}
+
+.sx-cur{display:flex;align-items:center;gap:var(--s3)}
+.sx-cur .dot{width:12px;height:12px;border-radius:50%;background:var(--success);animation:blink 1.6s infinite;flex:none}
+.sx-lps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.sx-lp{display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--s2) 4px;min-height:84px;border-radius:var(--r-md);background:var(--surface-2);font-size:var(--t-xs);font-weight:650;text-align:center;transition:background var(--dur-2),transform var(--dur-1)}
+.sx-lp:active{transform:scale(.96)}
+.sx-lp.on{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.sx-lp svg.ic{width:28px;height:28px}
+.sx-stage{height:196px;display:flex;align-items:center;justify-content:flex-start;padding:var(--s3);background:var(--surface-2);border-radius:var(--r-lg);margin-top:var(--s3);overflow:hidden}
+.sx-fr{display:flex;height:100%;background:var(--surface);border-radius:12px;box-shadow:inset 0 0 0 2px var(--ink-3);overflow:hidden;position:relative;flex:none;min-width:44px}
+.sx-fr .rail{display:none;width:14%;min-width:14px;background:var(--surface-2);flex-direction:column;gap:8px;align-items:center;padding:10px 0}
+.sx-fr .rail i{width:8px;height:8px;border-radius:50%;background:var(--ink-3)}.sx-fr .rail i:first-child{background:var(--primary)}
+.sx-fr .pn{flex:1;padding:8px 8px 26px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sx-fr .pn b{height:9px;border-radius:5px;background:var(--surface-3)}.sx-fr .pn b:nth-child(odd){width:85%}.sx-fr .pn b:nth-child(even){width:60%}
+.sx-fr .pn b.h{height:12px;width:45%;background:var(--ink-2)}
+.sx-fr .p2{display:none;flex:1.35;background:var(--primary-soft);padding:10px;flex-direction:column;gap:6px;border-left:1px solid var(--line)}
+.sx-fr .p2 b{height:9px;border-radius:5px;background:var(--surface)}.sx-fr .p2 b.h{height:12px;width:60%;background:var(--primary)}
+.sx-fr .bar{position:absolute;left:0;right:0;bottom:0;height:20px;background:var(--surface-2);display:flex;justify-content:space-around;align-items:center}
+.sx-fr .bar i{width:14px;height:6px;border-radius:3px;background:var(--ink-3)}.sx-fr .bar i:first-child{background:var(--primary)}
+.sx-fr[data-sz="medium"] .rail,.sx-fr[data-sz="expanded"] .rail{display:flex}
+.sx-fr[data-sz="medium"] .bar,.sx-fr[data-sz="expanded"] .bar{display:none}
+.sx-fr[data-sz="expanded"] .p2{display:flex}
+.sx-fr[data-sz="medium"] .pn,.sx-fr[data-sz="expanded"] .pn{padding-bottom:8px}
+.sx-bps{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.sx-bps .chip{min-height:36px}
+.sx-sdesc{margin-top:var(--s3);font-size:var(--t-sm);color:var(--ink-2);min-height:44px}
+.sx-rotwrap{display:flex;justify-content:center;padding:var(--s3) 0;background:var(--surface-2);border-radius:var(--r-lg);margin-top:var(--s3);min-height:240px;align-items:center;overflow:hidden}
+.sx-dev{position:relative;background:var(--ink);border-radius:20px;padding:8px;transition:width .5s var(--ease),height .5s var(--ease);width:128px;height:216px;max-width:100%}
+.sx-dev.land{width:224px;height:128px}
+.sx-dev .scr{position:absolute;inset:8px;background:var(--surface);border-radius:13px;overflow:hidden;display:flex}
+.sx-dev .sd{display:none;width:34%;background:var(--surface-2);padding:8px 6px;flex-direction:column;gap:6px;border-right:1px solid var(--line)}
+.sx-dev.land .sd{display:flex}
+.sx-dev .sd b{height:8px;border-radius:4px;background:var(--surface-3)}.sx-dev .sd b:first-child{background:var(--primary)}
+.sx-dev .mn{flex:1;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:0;position:relative}
+.sx-dev .tt{font-size:11px;font-weight:700;line-height:1.2}
+.sx-draft{flex:1;min-height:0;width:100%;resize:none;border:0;background:var(--surface-2);border-radius:8px;padding:6px;font:inherit;font-size:11px;color:var(--ink);outline:0;line-height:1.35}
+.sx-ime{font-size:10px;color:var(--ink-2)}.sx-ime u{text-decoration-color:var(--primary);text-decoration-thickness:2px}
+.sx-mdlg{position:absolute;left:10%;right:10%;top:30%;background:var(--surface);border-radius:10px;box-shadow:var(--shadow-3);padding:8px;font-size:10px;font-weight:650;text-align:center;display:none;z-index:2}
+.sx-mdlg.show{display:block;animation:sxpop var(--dur-3) var(--ease-spring) both}
+.sx-ckl{list-style:none;margin:var(--s3) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
+.sx-ckl li{display:flex;gap:var(--s2);align-items:flex-start;font-size:var(--t-sm)}
+.sx-ckl li .ci{color:var(--success);flex:none}
+.sx-ckl.go li{animation:sxrise var(--dur-3) var(--ease) both}.sx-ckl.go li:nth-child(2){animation-delay:.12s}.sx-ckl.go li:nth-child(3){animation-delay:.24s}.sx-ckl.go li:nth-child(4){animation-delay:.36s}
+.sx-nb{display:flex;background:var(--surface);border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin-top:var(--s3)}
+.sx-nb div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:var(--t-xs);font-weight:600;color:var(--ink-3);animation:sxpop var(--dur-3) var(--ease-spring) both;min-width:0}
+.sx-nb div:first-child{color:var(--primary)}
+.sx-nb span.l{max-width:100%;overflow-wrap:anywhere;text-align:center}
+#bps .chip{min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body data-shell="settings">
+
+<div class="app"><div class="main">
+  <header class="appbar"><button class="icon-btn" data-back="SCR-SET-HOME" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button><h1 class="title" data-vi="Bố cục và xoay màn hình" data-en="Layout & rotation" data-ja="レイアウトと画面の回転">Bố cục và xoay màn hình</h1></header>
+  <div class="content"><div class="sx-wrap">
+    <p class="sx-lead" data-vi="App tự đổi bố cục theo bề rộng cửa sổ (đơn vị dp), không theo loại máy. Kéo để xem ba cỡ." data-en="The app adapts to the window width (dp), not to the device type. Drag to see all three sizes." data-ja="アプリは機種ではなくウィンドウ幅（dp）に合わせてレイアウトを変えます。ドラッグして3つのサイズを確認できます。">App tự đổi bố cục theo bề rộng cửa sổ (đơn vị dp), không theo loại máy. Kéo để xem ba cỡ.</p>
+    <div class="sx-sec"><div class="sx-card sx-cur"><span class="dot"></span><div class="grow"><div class="t-sm muted" data-vi="Cửa sổ thật của bạn lúc này" data-en="Your actual window right now" data-ja="現在のウィンドウ">Cửa sổ thật của bạn lúc này</div><div class="bold" id="curSize"></div></div></div></div>
+    <div class="sx-h" data-vi="Ba cỡ bố cục" data-en="Three layout sizes" data-ja="3つのレイアウト">Ba cỡ bố cục</div>
+    <div class="sx-sec"><div class="sx-card">
+      <div class="sx-lps">
+        <button class="sx-lp" data-w="360"><i data-icon="phone"></i><span data-vi="Compact" data-en="Compact" data-ja="Compact">Compact</span><span class="sx-mini">< 600dp</span></button>
+        <button class="sx-lp" data-w="744"><i data-icon="tablet"></i><span data-vi="Medium" data-en="Medium" data-ja="Medium">Medium</span><span class="sx-mini">600–839dp</span></button>
+        <button class="sx-lp" data-w="1194"><i data-icon="tablet"></i><span data-vi="Expanded" data-en="Expanded" data-ja="Expanded">Expanded</span><span class="sx-mini">≥ 840dp</span></button>
+      </div>
+      <div class="sx-stage" id="stage"><div class="sx-fr" id="fr" data-sz="compact"><div class="rail"><i></i><i></i><i></i></div><div class="pn"><b class="h"></b><b></b><b></b><b></b><b></b></div><div class="p2"><b class="h"></b><b></b><b></b><b></b></div><div class="bar"><i></i><i></i><i></i></div></div></div>
+      <div class="row mt4"><span class="t-sm bold" id="wv" style="min-width:76px"></span><input class="slider" id="lw" type="range" min="280" max="1280" step="2" value="360" aria-label="Bề rộng cửa sổ, dp" data-al-vi="Bề rộng cửa sổ, dp" data-al-en="Window width, dp" data-al-ja="ウィンドウ幅（dp）"></div>
+      <div class="sx-bps" id="bps"><span class="chip" data-s="compact">Compact</span><span class="chip" data-s="medium">Medium</span><span class="chip" data-s="expanded">Expanded</span></div>
+      <p class="sx-sdesc" id="sdesc" aria-live="polite"></p>
+    </div></div>
+    <div class="sx-h" data-vi="Xoay màn hình không mất việc đang làm" data-en="Rotate without losing your place" data-ja="画面を回転しても作業は消えません">Xoay màn hình không mất việc đang làm</div>
+    <div class="sx-sec"><div class="sx-card">
+      <div class="sx-rotwrap"><div class="sx-dev" id="dev"><div class="scr"><div class="sd"><b></b><b></b><b></b><b></b></div><div class="mn">
+        <div class="tt">Họp kế hoạch quý 4</div>
+        <textarea class="sx-draft" id="draft" aria-label="Chữ đang gõ" data-al-vi="Chữ đang gõ" data-al-en="Text being typed" data-al-ja="入力中の文字">Mục tiêu: ra bản beta trước 15/12. 田中さんと確認する</textarea>
+        <div class="sx-ime"><span id="imeL"></span> <u id="imeU">bê ta</u></div>
+        <div class="sx-mdlg" id="mdlg" data-vi="Chia sẻ ghi chú?" data-en="Share this note?" data-ja="ノートを共有しますか？">Chia sẻ ghi chú?</div>
+      </div></div></div></div>
+      <div class="sx-btnrow mt4"><button class="btn primary" id="btnRot"><i data-icon="refresh" data-c="sm"></i><span data-vi="Xoay màn hình" data-en="Rotate" data-ja="画面を回転">Xoay màn hình</span></button></div>
+      <div class="list mt4" style="margin:var(--s3) 0 0"><div class="list-item sx-swrow" ><span class="lead"><i data-icon="share"></i></span><span class="txt"><span class="t1" style="display:block" data-vi="Mở một hộp thoại trước khi xoay" data-en="Open a dialog before rotating" data-ja="回転前にダイアログを開く">Mở một hộp thoại trước khi xoay</span><span class="t2" data-vi="Hộp thoại vẫn ở đó sau khi xoay." data-en="The dialog is still there after rotating." data-ja="回転後もダイアログは残ります。">Hộp thoại vẫn ở đó sau khi xoay.</span></span><span class="switch-hit"><span class="switch" id="swDlg" role="switch" aria-checked="false" tabindex="0" aria-label="Mở một hộp thoại trước khi xoay" data-al-vi="Mở một hộp thoại trước khi xoay" data-al-en="Open a dialog before rotating" data-al-ja="回転前にダイアログを開く"></span></span></div></div>
+      <ul class="sx-ckl go" id="ckl">
+        <li><span class="ci"><i data-icon="check" data-c="sm"></i></span><span data-vi="Vị trí con trỏ và chữ đang gõ được giữ nguyên." data-en="Cursor position and typed text are kept." data-ja="カーソル位置と入力中の文字は保持されます。">Vị trí con trỏ và chữ đang gõ được giữ nguyên.</span></li>
+        <li><span class="ci"><i data-icon="check" data-c="sm"></i></span><span data-vi="Chữ đang soạn bằng bộ gõ tiếng Việt/Nhật (gạch chân) không mất, không lặp." data-en="Text still being composed with the Vietnamese/Japanese input method (underlined) isn’t lost or duplicated." data-ja="ベトナム語・日本語入力で変換中の文字（下線）は消えたり重複したりしません。">Chữ đang soạn bằng bộ gõ tiếng Việt/Nhật (gạch chân) không mất, không lặp.</span></li>
+        <li><span class="ci"><i data-icon="check" data-c="sm"></i></span><span data-vi="Vị trí cuộn được giữ nguyên." data-en="Scroll position is kept." data-ja="スクロール位置は保持されます。">Vị trí cuộn được giữ nguyên.</span></li>
+        <li><span class="ci"><i data-icon="check" data-c="sm"></i></span><span data-vi="Hộp thoại hoặc bảng chia sẻ đang mở vẫn hoạt động tiếp. Máy khóa xoay thì app theo hệ điều hành." data-en="An open dialog or share sheet keeps working. If rotation is locked, the app follows the OS." data-ja="開いているダイアログや共有シートはそのまま使えます。回転ロック中はOSの設定に従います。">Hộp thoại hoặc bảng chia sẻ đang mở vẫn hoạt động tiếp. Máy khóa xoay thì app theo hệ điều hành.</span></li>
+      </ul>
+    </div></div>
+    <div class="sx-h" data-vi="Thanh điều hướng" data-en="Navigation bar" data-ja="ナビゲーション">Thanh điều hướng</div>
+    <div class="sx-sec"><div class="sx-card">
+      <p class="t-sm soft" style="margin-bottom:var(--s3)" data-vi="Chọn 3 hay 4 mục ở thanh dưới (thanh bên trên tablet). Đổi thật ngay trong prototype." data-en="Choose 3 or 4 items in the bottom bar (side rail on tablets). It changes for real in this prototype." data-ja="下部バー（タブレットでは側面レール）の項目数を3つか4つから選べます。プロトタイプでは実際に切り替わります。">Chọn 3 hay 4 mục ở thanh dưới (thanh bên trên tablet). Đổi thật ngay trong prototype.</p>
+      <div class="segmented" id="navSeg"><button data-n="3"><span data-vi="3 mục" data-en="3 items" data-ja="3項目">3 mục</span></button><button data-n="4"><span data-vi="4 mục" data-en="4 items" data-ja="4項目">4 mục</span></button></div>
+      <div class="sx-nb" id="nb"></div>
+      <p class="sx-mini mt2" data-vi="4 mục thêm Thông báo cạnh Ghi chú, Lịch, Cài đặt." data-en="4 items add Notifications next to Notes, Calendar and Settings." data-ja="4項目ではノート・カレンダー・設定に通知が加わります。">4 mục thêm Thông báo cạnh Ghi chú, Lịch, Cài đặt.</p>
+    </div></div>
+    <div class="sx-gap"></div>
+  </div></div>
+</div></div>
+
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+
+var t=function(a,b,c){return TCN.t({vi:a,en:b,ja:c})};
+function lsGet(k){try{return localStorage.getItem('tcnp-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('tcnp-'+k,v)}catch(e){}}
+function isOff(){return TCN.params.offline==='1'}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function needNet(){TCN.toast({vi:'Cần có mạng để làm việc này',en:'You need to be online for this',ja:'この操作にはネット接続が必要です'})}
+document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow');if(r&&!e.target.closest('.switch,.check,.check-hit,button,a,input')){var s=r.querySelector('.switch,.check');if(s)s.click()}});
+(function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
+
+
+var SZ={compact:{lb:'Compact',d:t('Một cột, thanh điều hướng ở dưới. Dành cho điện thoại, kể cả Fold gập 280dp.','One column, navigation at the bottom. For phones, including a folded 280dp Fold.','1列で下部ナビ。スマホ（折りたたんだ280dpのFoldを含む）向け。')},
+  medium:{lb:'Medium',d:t('Một cột rộng hơn, thanh điều hướng chuyển sang bên trái. Tablet dọc, Fold mở.','A wider single column; navigation moves to the left rail. Portrait tablets, unfolded Fold.','幅の広い1列で、ナビは左のレールへ。縦向きタブレット、開いたFold向け。')},
+  expanded:{lb:'Expanded',d:t('Hai cột: danh sách bên trái, nội dung bên phải. Tablet ngang, chia đôi màn hình lớn.','Two columns: list on the left, content on the right. Landscape tablets and large split-screen.','2列：左にリスト、右に内容。横向きタブレットや大きな分割画面向け。')}};
+function sizeOf(w){return w>=840?'expanded':w>=600?'medium':'compact'}
+function lang(){return TCN.params.lang}
+var stage=$('#stage'),fr=$('#fr'),lw=$('#lw');
+function drawFrame(){
+  var v=parseInt(lw.value,10),s=sizeOf(v);
+  var k=v/1280,w=Math.max(44,k*(stage.clientWidth-24));fr.style.width=w+'px';fr.setAttribute('data-sz',s);
+  $('#wv').textContent=v+'dp';
+  $$('#bps .chip').forEach(function(c){c.classList.toggle('sel',c.getAttribute('data-s')===s)});
+  SZ.compact.d=t('Một cột, thanh điều hướng ở dưới. Dành cho điện thoại, kể cả Fold gập 280dp.','One column, navigation at the bottom. For phones, including a folded 280dp Fold.','1列で下部ナビ。スマホ（折りたたんだ280dpのFoldを含む）向け。');
+  $('#sdesc').textContent=({compact:t('Một cột, thanh điều hướng ở dưới. Dành cho điện thoại, kể cả Fold gập 280dp.','One column, navigation at the bottom. For phones, including a folded 280dp Fold.','1列で下部ナビ。スマホ（折りたたんだ280dpのFoldを含む）向け。'),
+   medium:t('Một cột rộng hơn, thanh điều hướng chuyển sang bên trái. Tablet dọc, Fold mở.','A wider single column; navigation moves to the left rail. Portrait tablets, unfolded Fold.','幅の広い1列で、ナビは左のレールへ。縦向きタブレット、開いたFold向け。'),
+   expanded:t('Hai cột: danh sách bên trái, nội dung bên phải. Tablet ngang, chia đôi màn hình lớn.','Two columns: list on the left, content on the right. Landscape tablets and large split-screen.','2列：左にリスト、右に内容。横向きタブレットや大きな分割画面向け。')})[s];
+  $$('.sx-lp').forEach(function(b){var bw=parseInt(b.getAttribute('data-w'),10);b.classList.toggle('on',sizeOf(bw)===s)});
+}
+lw.addEventListener('input',drawFrame);
+var tw=null;
+$$('.sx-lp').forEach(function(b){b.addEventListener('click',function(){
+  var to=parseInt(b.getAttribute('data-w'),10),from=parseInt(lw.value,10),t0=performance.now(),D=TCN.params.motion==='1'?1:520;
+  cancelAnimationFrame(tw);(function f(now){var p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);lw.value=Math.round(from+(to-from)*e);drawFrame();if(p<1)tw=requestAnimationFrame(f)})(t0)})});
+function cur(){var w=window.innerWidth,s=sizeOf(w);$('#curSize').textContent=w+'dp · '+SZ[s].lb+' · '+({compact:t('điện thoại','phone','スマホ'),medium:t('tablet dọc','portrait tablet','縦向きタブレット'),expanded:t('hai cột','two columns','2列')})[s]}
+window.addEventListener('resize',function(){cur();drawFrame()});
+/* xoay */
+var dev=$('#dev'),land=false,dlg=$('#mdlg');
+function ime(){$('#imeL').textContent=t('Đang soạn:','Composing:','変換中：')}
+$('#btnRot').addEventListener('click',function(){land=!land;dev.classList.toggle('land',land);var k=$('#ckl');k.classList.remove('go');void k.offsetWidth;k.classList.add('go');TCN.goal('rotate-demo')});
+document.addEventListener('tcn:change',function(e){if(e.target.id==='swDlg')dlg.classList.toggle('show',e.target.classList.contains('on'))});
+/* nav */
+function nbar(){
+  var n=TCN.params.nav==='4'?4:3,items=[['notes',t('Ghi chú','Notes','ノート')],['calendar',t('Lịch','Calendar','カレンダー')]];
+  if(n===4)items.push(['bell',t('Thông báo','Alerts','通知')]);items.push(['settings',t('Cài đặt','Settings','設定')]);
+  $('#nb').innerHTML=items.map(function(x,i){return '<div style="animation-delay:'+(i*40)+'ms">'+TCN.icon(x[0])+'<span class="l">'+x[1]+'</span></div>'}).join('');
+  $$('#navSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-n')===String(n))});
+}
+$$('#navSeg button').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-n');TCN.request({nav:n});nbar();TCN.toast({vi:'Thanh điều hướng: '+n+' mục',en:'Navigation: '+n+' items',ja:'ナビゲーション：'+n+'項目'})})});
+window.addEventListener('tcn:params',function(){cur();ime();nbar();drawFrame()});
+cur();ime();nbar();drawFrame();setTimeout(drawFrame,60);
+
+})();
+</script>
+</body>
+</html>
