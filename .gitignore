@@ -10,3 +10,45 @@ firebase-debug.log
 app/android/app/google-services.json
 app/ios/Runner/GoogleService-Info.plist
 service-account*.json
+
+# Thư viện / phụ thuộc (không commit)
+node_modules/
+.pnp.*
+.yarn/
+.pub-cache/
+.pub/
+**/Pods/
+**/.symlinks/
+**/vendor/bundle/
+
+# Build / sinh tự động
+**/.dart_tool/
+**/build/
+**/.gradle/
+**/DerivedData/
+**/dist/
+**/coverage/
+**/*.tsbuildinfo
+.flutter-plugins
+.flutter-plugins-dependencies
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/.last_build_id
+**/android/local.properties
+**/android/.kotlin/
+**/GeneratedPluginRegistrant.*
+
+# Khóa ký, môi trường cục bộ
+*.jks
+*.keystore
+key.properties
+
+# IDE / OS / cache
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+__pycache__/
+*.pyc
+*.swp
