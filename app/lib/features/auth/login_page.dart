@@ -11,7 +11,7 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    void signIn() => context.go('/intro'); // TODO(M1): Firebase Auth (Google/Apple), rồi CONSENT.
+    void signIn() => context.go('/consent'); // TODO(M1): Firebase Auth (Google/Apple).
     Widget link(String s, String tab) => GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => context.push('/legal?tab=$tab'),

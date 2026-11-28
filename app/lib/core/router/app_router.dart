@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/choose_page.dart';
+import '../../features/auth/consent_page.dart';
 import '../../features/auth/delete/delete_confirm_page.dart';
 import '../../features/auth/delete/delete_done_page.dart';
 import '../../features/auth/delete/delete_info_page.dart';
@@ -26,6 +27,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
       GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
+      GoRoute(path: '/consent', builder: (_, _) => const ConsentPage()),
       GoRoute(path: '/intro', builder: (_, _) => const IntroPage()),
       GoRoute(path: '/choose', builder: (_, _) => const ChoosePage()),
       GoRoute(path: '/session-expired', builder: (_, state) => SessionExpiredPage(deleted: state.uri.queryParameters['state'] == 'deleted')),
