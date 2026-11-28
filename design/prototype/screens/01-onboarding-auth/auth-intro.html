@@ -30,17 +30,17 @@
 .au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
 .au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
 @keyframes au-draw{to{stroke-dashoffset:0}}
-.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-logo{filter:drop-shadow(0 10px 22px color-mix(in srgb, var(--primary) 28%, transparent));max-width:none}
 .au-rise{animation:au-rise .6s var(--ease) both}
 @keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
 @keyframes au-rot{to{transform:rotate(360deg)}}
 .au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
 .au-prov:active,.au-prov.press{transform:scale(.97)}
-.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
-.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
-:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
-:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov.google{background:var(--white);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line),var(--shadow-1)}
+.au-prov.apple{background:var(--black);color:var(--white);box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:var(--brand-google-bg);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line)}
+:root[data-theme="dark"] .au-prov.apple{background:var(--white);color:var(--black)}
 .au-prov[disabled]{opacity:.55;pointer-events:none}
 .au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 .au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
@@ -59,9 +59,9 @@
 .au-shake{animation:au-shake .42s ease}
 @keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
-.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.on{background:var(--success);color:var(--on-color);transform:scale(1.08)}
 .au-tick.run{background:transparent;color:var(--primary)}
-.au-tick.fail{background:var(--danger);color:#fff}
+.au-tick.fail{background:var(--danger);color:var(--on-color)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 :root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
 
@@ -103,7 +103,7 @@
 <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — vẫn xem được phần giới thiệu" data-en="Offline — you can still view the intro" data-ja="オフライン — 紹介は引き続き表示できます">Ngoại tuyến — vẫn xem được phần giới thiệu</span></div>
 <header class="appbar"><span class="grow"></span><button class="btn text" id="inSkip" data-go="SCR-AUTH-WELCOME-CHOICE" data-t="push"><span data-vi="Bỏ qua" data-en="Skip" data-ja="スキップ">Bỏ qua</span></button></header>
 <div class="in-track" id="inTrack" tabindex="0" aria-label="Giới thiệu, vuốt ngang" data-al-vi="Giới thiệu, vuốt ngang" data-al-en="Introduction, swipe sideways" data-al-ja="紹介。横にスワイプ">
-<section class="in-slide" data-i="0"><div class="in-ill"><div class="in-layer" data-d="-10"><div class="in-card in-note"><div class="row gap2" style="margin-bottom:8px"><span class="avatar-stack"><span class="avatar xs" style="background:#DB2777">L</span><span class="avatar xs" style="background:#2563EB">田</span></span><span class="badge success"><i class="collab-d"></i><span data-vi="2 người đang xem" data-en="2 viewing now" data-ja="2人が閲覧中">2 người đang xem</span></span></div>
+<section class="in-slide" data-i="0"><div class="in-ill"><div class="in-layer" data-d="-10"><div class="in-card in-note"><div class="row gap2" style="margin-bottom:8px"><span class="avatar-stack"><span class="avatar xs" style="background:var(--c4)">L</span><span class="avatar xs" style="background:var(--c2)">田</span></span><span class="badge success"><i class="collab-d"></i><span data-vi="2 người đang xem" data-en="2 viewing now" data-ja="2人が閲覧中">2 người đang xem</span></span></div>
  <div class="in-h">Họp kế hoạch quý 4</div>
  <p class="in-line" id="inT1"></p><p class="in-line" id="inT2"></p></div></div></div><div class="in-txt"><h2 class="in-title" data-vi="Cả team cùng viết một ghi chú" data-en="Write one note, together" data-ja="チームで一つのノートを書く">Cả team cùng viết một ghi chú</h2><p class="in-desc" data-vi="Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại." data-en="See everyone’s cursor and name as they type — no more passing files around." data-ja="編集中の人のカーソルと名前が見え、ファイルのやり取りは不要です。">Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại.</p></div></section>
 <section class="in-slide" data-i="1"><div class="in-ill"><div class="in-layer" data-d="-8"><div class="in-card in-cal" id="inCal" role="button" tabindex="0" aria-label="Chạm để xem ghi chú của sự kiện" data-al-vi="Chạm để xem ghi chú của sự kiện" data-al-en="Tap to see the event note" data-al-ja="タップして予定のノートを表示">

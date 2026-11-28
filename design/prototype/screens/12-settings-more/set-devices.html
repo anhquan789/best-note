@@ -43,7 +43,7 @@
 .dv-proof li{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-sm);color:var(--ink-3);opacity:.5;transition:opacity .3s,color .3s}
 .dv-proof li.on{opacity:1;color:var(--ink)}
 .dv-tick{width:22px;height:22px;border-radius:50%;background:var(--surface-3);display:flex;align-items:center;justify-content:center;flex:none;color:transparent;transition:background .25s,color .25s,transform .35s var(--ease-spring)}
-.dv-proof li.on .dv-tick{background:var(--success);color:#fff;transform:scale(1.1)}
+.dv-proof li.on .dv-tick{background:var(--success);color:var(--on-color);transform:scale(1.1)}
 .dv-tick svg{width:13px;height:13px}
 
 /* thẻ cảnh báo "Bạn có nhận ra không?" */
@@ -180,7 +180,7 @@ function renderChecked(strange){
   var on=!!AC.ls('devChecked',false);
   var c=$('#chk');c.classList.toggle('on',on);
   $('#chkTick').innerHTML=TCN.icon(on?'check':'shield','sm');
-  $('#chkTick').style.background=on?'var(--success)':'var(--surface-3)';$('#chkTick').style.color=on?'#fff':'var(--ink-3)';
+  $('#chkTick').style.background=on?'var(--success)':'var(--surface-3)';$('#chkTick').style.color=on?'var(--white)':'var(--ink-3)';
   $('#chkT').textContent=on?t('Đã kiểm tra thiết bị','Devices reviewed','端末を確認済み'):t('Bạn nhận ra mọi máy ở trên?','Do you recognise every device above?','上の端末はすべて心当たりがありますか？');
   $('#chkS').textContent=on?t('Hiện trong “Sức khỏe tài khoản”','Counted in “Account health”','「アカウントの健康度」に反映されます'):(strange?t('Hãy trả lời “Bạn có nhận ra không?” trước','Answer “Do you recognise this?” first','先に「心当たりはありますか？」に答えてください'):t('Một chạm để ghi nhận','One tap to record it','1タップで記録'));
   var b=$('#chkBtn');b.textContent=on?t('Bỏ dấu','Undo','取り消す'):t('Đúng, ổn cả','Yes, all good','はい、問題なし');

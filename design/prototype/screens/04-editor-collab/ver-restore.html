@@ -27,7 +27,7 @@
 .rs-prog{height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden;margin:var(--s3) 0}
 .rs-prog i{display:block;height:100%;width:0;background:var(--primary);transition:width 1.1s var(--ease)}
 .rs-ok{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:var(--s3) 0;animation:ec-popin var(--dur-3) var(--ease-spring) both}
-.rs-ok .big{width:72px;height:72px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center}
+.rs-ok .big{width:72px;height:72px;border-radius:50%;background:var(--success);color:var(--on-color);display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body data-shell="none">
@@ -76,7 +76,7 @@ function render(){
   if(done)setTimeout(function(){var s=$('.rs-stack');if(s)s.classList.add('go')},60);
 }
 function stack(after){
-  return '<div class="rs-stack'+(after?'':'')+'" id="stk"><div class="rs-card newc"><span class="avatar sm" style="background:var(--success);color:#fff">'+EC.ic('refresh','sm')+'</span><span class="grow"><span class="tag">'+T('Bản mới · bạn khôi phục','New · restored by you','新規・あなたが復元')+'</span><br><span class="bold">'+T('Khôi phục từ '+EC.verTime(v),'Restored from '+EC.verTime(v),EC.verTime(v)+'から復元')+'</span></span></div>'+
+  return '<div class="rs-stack'+(after?'':'')+'" id="stk"><div class="rs-card newc"><span class="avatar sm" style="background:var(--success);color:var(--on-color)">'+EC.ic('refresh','sm')+'</span><span class="grow"><span class="tag">'+T('Bản mới · bạn khôi phục','New · restored by you','新規・あなたが復元')+'</span><br><span class="bold">'+T('Khôi phục từ '+EC.verTime(v),'Restored from '+EC.verTime(v),EC.verTime(v)+'から復元')+'</span></span></div>'+
    '<div class="rs-card rs-cur"><span class="avatar-stack">'+cur.by.map(function(i){return EC.av(i,'sm')}).join('')+'</span><span class="grow"><span class="tag">'+T('Bản hiện tại','Current','現在')+'</span><br><span class="bold">'+EC.verTime(cur)+'</span></span><span class="badge success">'+T('Vẫn còn','Kept','保持')+'</span></div>'+
    '<div class="rs-card src"><span class="avatar-stack">'+v.by.map(function(i){return EC.av(i,'sm')}).join('')+'</span><span class="grow"><span class="tag">'+T('Bản sẽ khôi phục','Version to restore','復元するバージョン')+'</span><br><span class="bold">'+EC.verTime(v)+(v.name?' · '+EC.esc(EC.verName(v)):'')+'</span></span></div></div>';
 }

@@ -34,8 +34,8 @@ body.wide .wb-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
 .wb-dev .segmented{max-width:420px}
 .wb-dev .segmented button{padding:0 var(--s2);min-height:44px}
 .wb-cta{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);align-items:stretch}
-.wb-store{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:0 var(--s5) 0 var(--s4);border-radius:14px;background:#111;color:#fff;text-align:left;transition:transform var(--dur-1);flex:none}
-:root[data-theme="dark"] .wb-store{background:#fff;color:#111}
+.wb-store{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:0 var(--s5) 0 var(--s4);border-radius:14px;background:var(--brand-ios-ink);color:var(--white);text-align:left;transition:transform var(--dur-1);flex:none}
+:root[data-theme="dark"] .wb-store{background:var(--white);color:var(--brand-ios-ink)}
 .wb-store:active{transform:scale(.97)}
 .wb-store svg{width:28px;height:28px}
 .wb-store small{display:block;font-size:11px;opacity:.8;line-height:1.1}
@@ -67,7 +67,7 @@ body.wide .wb-steps{grid-template-columns:repeat(3,1fr)}
 .wb-why .chev{transition:transform var(--dur-2)}
 .wb-why ul{margin:var(--s2) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s2)}
 .wb-why li{display:flex;gap:var(--s2);align-items:flex-start}
-.wb-qr{width:132px;background:#fff;border-radius:14px;padding:8px;box-shadow:var(--shadow-1);flex:none}
+.wb-qr{width:132px;background:var(--white);border-radius:14px;padding:8px;box-shadow:var(--shadow-1);flex:none}
 .wb-qr svg{display:block;width:100%}
 .wb-foot{margin-top:var(--s8);padding-top:var(--s4);border-top:1px solid var(--line);display:flex;gap:var(--s2) var(--s5);flex-wrap:wrap;font-size:var(--t-sm);color:var(--ink-3)}
 .wb-foot a{min-height:44px;display:inline-flex;align-items:center}
@@ -123,7 +123,7 @@ function seed(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i)
 function qr(c){var n=25,r=seed(c),m=[],i,j;for(i=0;i<n;i++){m[i]=[];for(j=0;j<n;j++)m[i][j]=r()>.5?1:0}
  function fin(x,y){for(i=-1;i<8;i++)for(j=-1;j<8;j++){var xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=n||yy>=n)continue;var on=(i>=0&&i<7&&j>=0&&j<7)&&(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4));m[xx][yy]=on?1:0}}
  fin(0,0);fin(n-7,0);fin(0,n-7);var d='';for(i=0;i<n;i++)for(j=0;j<n;j++)if(m[i][j])d+='M'+(j+1)+' '+(i+1)+'h1v1h-1z';
- return '<svg viewBox="0 0 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges"><path d="'+d+'" fill="#111"/></svg>'}
+ return '<svg viewBox="0 0 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges"><path d="'+d+'" fill="var(--brand-ios-ink)"/></svg>'}
 function store(k){return '<button class="wb-store" data-store="'+k+'">'+TCN.icon(k==='ios'?'apple':'google')+'<span><small>'+(k==='ios'?T('Tải trên','Download on the','ダウンロード'):T('Tải trên','Get it on','ダウンロード'))+'</small><b>'+(k==='ios'?'App Store':'Google Play')+'</b></span></button>'}
 function render(){
   $$('#wl button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===P.lang)});

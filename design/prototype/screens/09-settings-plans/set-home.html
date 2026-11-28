@@ -36,7 +36,7 @@
 .hm-prof{position:relative;display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;min-height:84px;padding:var(--s3) var(--s3);border-radius:var(--r-lg)}
 .hm-prof:active{background:color-mix(in srgb,var(--surface) 50%,transparent)}
 .hm-av{position:relative;width:64px;height:64px;flex:none}
-.hm-av::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--primary),var(--c2),var(--c4),var(--accent),var(--primary));animation:sxspin 9s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
+.hm-av::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--primary),var(--c2),var(--c4),var(--accent),var(--primary));animation:sxspin 9s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),var(--black) calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),var(--black) calc(100% - 2px))}
 :root[data-motion="reduce"] .hm-av::before{animation:none}
 .hm-prof .nm{display:block;font-size:var(--t-h);font-weight:750;overflow-wrap:anywhere}
 .hm-prof .em{display:block;font-size:var(--t-sm);color:var(--ink-2);overflow-wrap:anywhere}
@@ -207,10 +207,10 @@
         <div id="topBlock" data-state-hide="signedout">
           <div class="sx-sec">
             <div class="hm-hero"><span class="hm-blob a"></span><span class="hm-blob b"></span>
-              <button class="hm-prof" id="rowProf" data-go="SCR-AUTH-PROFILE" aria-label="Hồ sơ: Quân Phạm" data-al-vi="Hồ sơ: Quân Phạm" data-al-en="Profile: Quân Phạm" data-al-ja="プロフィール：Quân Phạm"><span class="hm-av"><span class="avatar lg" style="background:#0F766E;width:64px;height:64px">Q</span></span>
+              <button class="hm-prof" id="rowProf" data-go="SCR-AUTH-PROFILE" aria-label="Hồ sơ: Quân Phạm" data-al-vi="Hồ sơ: Quân Phạm" data-al-en="Profile: Quân Phạm" data-al-ja="プロフィール：Quân Phạm"><span class="hm-av"><span class="avatar lg" style="background:var(--primary);width:64px;height:64px">Q</span></span>
                 <span class="txt grow"><span class="nm">Quân Phạm</span><span class="em">quan@example.com</span><span class="role-badge owner" data-role-text></span></span><span class="trail" style="color:var(--ink-3)"><i data-icon="chevron_r" data-c="sm"></i></span></button>
               <div class="hm-wsrow">
-                <button class="hm-ws" data-go="SCR-WS-SETTINGS"><span class="ws-badge" style="background:#0F766E">H</span><span class="grow" style="min-width:0"><span class="s" data-vi="Không gian làm việc" data-en="Workspace" data-ja="ワークスペース">Không gian làm việc</span><b>Studio Hoa Mai</b></span><i data-icon="chevron_r" data-c="sm"></i></button>
+                <button class="hm-ws" data-go="SCR-WS-SETTINGS"><span class="ws-badge" style="background:var(--primary)">H</span><span class="grow" style="min-width:0"><span class="s" data-vi="Không gian làm việc" data-en="Workspace" data-ja="ワークスペース">Không gian làm việc</span><b>Studio Hoa Mai</b></span><i data-icon="chevron_r" data-c="sm"></i></button>
                 <button class="icon-btn filled" data-go="SCR-WS-SWITCHER" aria-label="Đổi không gian" data-al-vi="Đổi không gian" data-al-en="Switch workspace" data-al-ja="ワークスペースを切り替え"><i data-icon="repeat"></i></button>
               </div>
               <div class="hm-mini">

@@ -78,7 +78,7 @@
 .mtsc-cl-row{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4);min-height:56px;position:relative;background:var(--surface)}
 .mtsc-cl-row+.mtsc-cl-row{box-shadow:inset 0 1px 0 var(--line)}
 .mtsc-cl-row .tk{width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:transparent;display:flex;align-items:center;justify-content:center;flex:none;transition:all var(--dur-2) var(--ease-spring)}
-.mtsc-cl-row.done .tk{background:var(--success);color:#fff;transform:scale(1.1)}
+.mtsc-cl-row.done .tk{background:var(--success);color:var(--on-color);transform:scale(1.1)}
 .mtsc-cl-row.skip{opacity:.7}
 .mtsc-empty{display:none;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s8) var(--s5);text-align:center;color:var(--ink-2)}
 .mtsc-empty.show{display:flex}
@@ -96,7 +96,7 @@
     <div class="sx-sec">
       <div class="mtsc-stage" id="stage" role="img" aria-label="Sơ đồ: một tài khoản nối tới ba thiết bị và một không gian làm việc" data-al-vi="Sơ đồ: một tài khoản nối tới ba thiết bị và một không gian làm việc" data-al-en="Diagram: one account connected to three devices and one workspace" data-al-ja="図：1つのアカウントが3台の端末と1つのワークスペースにつながっている">
         <svg class="mtsc-lines" id="lines" aria-hidden="true"></svg>
-        <div class="mtsc-r"><div class="mtsc-n acc" id="nAcc"><span class="avatar" style="background:#0F766E">Q</span><span class="tx"><b data-vi="Tài khoản của bạn" data-en="Your account" data-ja="あなたのアカウント">Tài khoản của bạn</b><span class="sub">quan@example.com</span></span></div></div>
+        <div class="mtsc-r"><div class="mtsc-n acc" id="nAcc"><span class="avatar" style="background:var(--primary)">Q</span><span class="tx"><b data-vi="Tài khoản của bạn" data-en="Your account" data-ja="あなたのアカウント">Tài khoản của bạn</b><span class="sub">quan@example.com</span></span></div></div>
         <div class="mtsc-r devs">
           <div class="mtsc-n me" id="nD1"><span class="ico"><i data-icon="phone"></i></span><b data-vi="Máy này" data-en="This device" data-ja="この端末">Máy này</b><span class="sub">iPhone</span><span class="st" id="s1"></span></div>
           <div class="mtsc-n" id="nD2"><span class="ico"><i data-icon="tablet"></i></span><b>iPad Pro</b><span class="sub" data-vi="của bạn" data-en="yours" data-ja="あなたの端末">của bạn</span><span class="st" id="s2"></span></div>
@@ -290,7 +290,7 @@ function drawClone(){
   $('#cloneH').textContent=t('Sẽ đổi trên máy này ('+ks.length+')','Will change on this device ('+ks.length+')','この端末で変わる項目（'+ks.length+'）');
   var h=ks.map(function(k){return '<div class="mtsc-cl-row" data-ck="'+esc(k)+'"><span class="tk">'+TCN.icon('check','sm')+'</span><span class="txt grow"><span class="t1 bold" style="display:block">'+esc(MT.keyLabel(k))+'</span><span class="t-sm"><span class="mt-old">'+esc(MT.fmtVal(k,TCNPrefs.get(k)))+'</span><span class="mt-arrow">'+TCN.icon('arrow_r','sm')+'</span><b class="mt-val">'+esc(MT.fmtVal(k,P[k]))+'</b></span></span></div>'}).join('');
   Object.keys(P).forEach(function(k){if(SKIP.indexOf(k)>=0)h+='<div class="mtsc-cl-row skip"><span class="tk" style="background:var(--warn-soft);color:var(--warn)">'+TCN.icon('lock','sm')+'</span><span class="txt grow"><span class="t1 bold" style="display:block">'+esc(MT.keyLabel(k))+'</span><span class="t-sm soft">'+esc(t('Không sao chép — để bảo mật, khóa app đặt riêng trên từng máy.','Not copied — for safety, app lock is set separately on each device.','コピーされません。安全のため、アプリロックは端末ごとに設定します。'))+'</span></span></div>'});
-  if(!ks.length)h='<div class="mtsc-cl-row"><span class="tk done" style="background:var(--success);color:#fff">'+TCN.icon('check','sm')+'</span><span class="txt grow"><span class="t1 bold">'+esc(t('Hai máy đã giống nhau','Both devices already match','2台はすでに同じ設定です'))+'</span></span></div>'+h;
+  if(!ks.length)h='<div class="mtsc-cl-row"><span class="tk done" style="background:var(--success);color:var(--on-color)">'+TCN.icon('check','sm')+'</span><span class="txt grow"><span class="t1 bold">'+esc(t('Hai máy đã giống nhau','Both devices already match','2台はすでに同じ設定です'))+'</span></span></div>'+h;
   TCN.render('#cloneList',h);
   $('#cloneNote').textContent=t('Mỗi mục được ghi vào Nhật ký cài đặt, nên bạn hoàn tác được từng bước hoặc cả lượt.','Every item is written to the Settings log, so you can undo step by step or all at once.','各項目は設定ログに記録されるので、1つずつでもまとめてでも元に戻せます。');
   var b=$('#cloneGo');b.disabled=!ks.length;b.classList.toggle('disabled',!ks.length);$('#cloneGoT').textContent=t('Sao chép '+ks.length+' mục từ '+nm,'Copy '+ks.length+' from '+nm,nm+'から'+ks.length+'件コピー');

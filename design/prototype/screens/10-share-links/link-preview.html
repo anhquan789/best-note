@@ -22,38 +22,38 @@ body.wide .pv-wrap{grid-template-columns:minmax(340px,420px) 1fr;align-items:sta
 .pv-ctl{display:flex;flex-direction:column;gap:var(--s3);margin-bottom:var(--s3)}
 .pv-ctl .segmented button{min-height:44px;padding:0 var(--s2)}
 .pv-ctl .row{flex-wrap:wrap;gap:var(--s2)}
-.pv-phone{border-radius:28px;overflow:hidden;box-shadow:var(--shadow-2);border:1px solid var(--line);display:flex;flex-direction:column;height:clamp(420px,62vh,560px);background:#E8EEF7;transition:background var(--dur-3)}
-.pv-phone.line{background:#7C93B9}
-.pv-hd{display:flex;align-items:center;gap:var(--s3);padding:10px var(--s3);color:#fff;background:#0068FF;flex:none;min-height:56px;transition:background var(--dur-3)}
-.pv-phone.line .pv-hd{background:#f7f8fa;color:#111;border-bottom:1px solid #dde}
+.pv-phone{border-radius:28px;overflow:hidden;box-shadow:var(--shadow-2);border:1px solid var(--line);display:flex;flex-direction:column;height:clamp(420px,62vh,560px);background:var(--surface-2);transition:background var(--dur-3)}
+.pv-phone.line{background:var(--brand-line-bg)}
+.pv-hd{display:flex;align-items:center;gap:var(--s3);padding:10px var(--s3);color:var(--white);background:var(--brand-zalo);flex:none;min-height:56px;transition:background var(--dur-3)}
+.pv-phone.line .pv-hd{background:var(--surface-2);color:var(--brand-ios-ink);border-bottom:1px solid var(--line)}
 .pv-hd .nm{font-weight:700;line-height:1.2}.pv-hd .sub{font-size:11px;opacity:.85}
 .pv-msgs{flex:1;min-height:0;overflow-y:auto;padding:var(--s3);display:flex;flex-direction:column;gap:var(--s3);scroll-behavior:smooth}
-.pv-m{display:flex;gap:8px;align-items:flex-end;max-width:92%;color:#111}
+.pv-m{display:flex;gap:8px;align-items:flex-end;max-width:92%;color:var(--brand-ios-ink)}
 .pv-m.me{align-self:flex-end;flex-direction:row-reverse}
-.pv-b{background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);word-break:break-word}
-.pv-m.me .pv-b{background:#D6E8FF;border-radius:16px 16px 4px 16px}
-.pv-phone.line .pv-m.me .pv-b{background:#8DE055}
-.pv-nm{font-size:11px;color:#556;margin:0 0 2px 4px}
-.pv-url{color:#0068FF;text-decoration:underline;word-break:break-all}
+.pv-b{background:var(--white);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:0 1px 1px var(--shadow);word-break:break-word}
+.pv-m.me .pv-b{background:var(--info-soft);border-radius:16px 16px 4px 16px}
+.pv-phone.line .pv-m.me .pv-b{background:var(--brand-line)}
+.pv-nm{font-size:11px;color:var(--ink-3);margin:0 0 2px 4px}
+.pv-url{color:var(--brand-zalo);text-decoration:underline;word-break:break-all}
 .pv-phone.line .pv-url{color:#0a58ca}
-.pv-card{display:block;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.15);width:min(260px,100%);text-align:left;margin-top:6px;border:2px solid transparent;transition:border-color var(--dur-2),transform var(--dur-1)}
+.pv-card{display:block;background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px var(--shadow);width:min(260px,100%);text-align:left;margin-top:6px;border:2px solid transparent;transition:border-color var(--dur-2),transform var(--dur-1)}
 .pv-card:active{transform:scale(.98)}
-.pv-card .im{height:96px;background:linear-gradient(135deg,var(--c1),#2E86AB);display:flex;align-items:center;justify-content:center;color:#fff}
+.pv-card .im{height:96px;background:linear-gradient(135deg,var(--c1),var(--u2));display:flex;align-items:center;justify-content:center;color:var(--white)}
 .pv-card .im svg{width:40px;height:40px}
 .pv-card .tx{padding:8px 10px}
-.pv-card .tt{font-weight:700;font-size:14px;color:#111;line-height:1.25}
-.pv-card .ds{font-size:12px;color:#556;margin-top:2px;line-height:1.3}
+.pv-card .tt{font-weight:700;font-size:14px;color:var(--brand-ios-ink);line-height:1.25}
+.pv-card .ds{font-size:12px;color:var(--ink-3);margin-top:2px;line-height:1.3}
 .pv-card .dm{font-size:11px;color:#889;margin-top:4px;text-transform:lowercase}
-.pv-card.leak{border-color:#C62828}
-.pv-card.leak .im{background:linear-gradient(135deg,#8E44AD,#E4572E)}
-.pv-card.skeleton .im,.pv-card.skeleton .tt,.pv-card.skeleton .ds{background:linear-gradient(90deg,#eee 25%,#ddd 37%,#eee 63%);background-size:400% 100%;animation:shimmer 1.2s infinite;color:transparent;border-radius:6px}
+.pv-card.leak{border-color:var(--danger)}
+.pv-card.leak .im{background:linear-gradient(135deg,var(--u3),var(--u1))}
+.pv-card.skeleton .im,.pv-card.skeleton .tt,.pv-card.skeleton .ds{background:linear-gradient(90deg,var(--line) 25%,var(--line) 37%,var(--line) 63%);background-size:400% 100%;animation:shimmer 1.2s infinite;color:transparent;border-radius:6px}
 .pv-card.skeleton .tt{height:14px;margin-bottom:6px}.pv-card.skeleton .ds{height:10px}
-.pv-leaktag{display:inline-flex;align-items:center;gap:4px;background:#C62828;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:6px}
-.pv-in{display:flex;gap:var(--s2);padding:8px var(--s3);background:#fff;align-items:center;flex:none}
+.pv-leaktag{display:inline-flex;align-items:center;gap:4px;background:var(--danger);color:var(--white);font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:6px}
+.pv-in{display:flex;gap:var(--s2);padding:8px var(--s3);background:var(--white);align-items:center;flex:none}
 .pv-in .f{flex:1;min-height:44px;border-radius:22px;background:#f0f2f5;display:flex;align-items:center;padding:0 14px;color:#778;font-size:14px}
-.pv-in button{width:48px;height:48px;border-radius:50%;background:#0068FF;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
-.pv-phone.line .pv-in button{background:#06C755}
-.pv-av{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.pv-in button{width:48px;height:48px;border-radius:50%;background:var(--brand-zalo);color:var(--white);display:flex;align-items:center;justify-content:center;flex:none}
+.pv-phone.line .pv-in button{background:var(--brand-line)}
+.pv-av{width:32px;height:32px;border-radius:50%;color:var(--white);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
 .pv-cmp{display:grid;grid-template-columns:1fr;gap:var(--s3)}
 @media (min-width:520px){.pv-cmp{grid-template-columns:1fr 1fr}}
 .pv-col{border-radius:var(--r-xl);padding:var(--s4)}
@@ -86,7 +86,7 @@ body.wide .pv-wrap{grid-template-columns:minmax(340px,420px) 1fr;align-items:sta
         <div class="segmented" id="rcv"><button class="on" data-r="no" data-vi="Người nhận chưa cài app" data-en="Recipient without the app" data-ja="アプリ未インストールの受信者">Người nhận chưa cài app</button><button data-r="yes" data-vi="Đã cài app" data-en="Has the app" data-ja="アプリあり">Đã cài app</button></div>
       </div>
       <div class="pv-phone" id="ph">
-        <div class="pv-hd"><span class="pv-av" style="background:rgba(255,255,255,.25)"><i data-icon="users" data-c="sm"></i></span><div class="grow"><div class="nm">Team Hoa Mai · 6</div><div class="sub" id="hsub"></div></div></div>
+        <div class="pv-hd"><span class="pv-av" style="background:color-mix(in srgb, var(--white) 25%, transparent)"><i data-icon="users" data-c="sm"></i></span><div class="grow"><div class="nm">Team Hoa Mai · 6</div><div class="sub" id="hsub"></div></div></div>
         <div class="pv-msgs" id="msgs"></div>
         <div class="pv-in"><div class="f" id="inp"></div><button id="send" aria-label="Gửi liên kết" data-al-vi="Gửi liên kết" data-al-en="Send the link" data-al-ja="リンクを送信" data-goal="preview-send"><i data-icon="arrow_up"></i></button></div>
       </div>
@@ -132,7 +132,7 @@ function msgs(skel){
   if(sent){
     var link='<div class="pv-url">'+url()+'</div>';
     h+=bubble('u2',link,P_noPrev()?'':cardHtml(skel));
-    h+=bubble('u1',T('OK, mình mở ngay!','OK, opening it now!','OK、すぐ開きます！'),line?'<div class="t-xs" style="color:#556;margin-top:2px;text-align:right">'+T('Đã xem','Read','既読')+'</div>':'',true);
+    h+=bubble('u1',T('OK, mình mở ngay!','OK, opening it now!','OK、すぐ開きます！'),line?'<div class="t-xs" style="color:var(--ink-3);margin-top:2px;text-align:right">'+T('Đã xem','Read','既読')+'</div>':'',true);
   }
   TCN.render('#msgs',h);var m=$('#msgs');m.scrollTop=m.scrollHeight;
 }

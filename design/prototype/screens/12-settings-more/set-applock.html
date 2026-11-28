@@ -24,10 +24,10 @@
 .al-h1{font-size:var(--t-title);font-weight:780;letter-spacing:-.01em;line-height:1.2}
 .al-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
 .al-art{position:relative;width:132px;height:132px;margin:var(--s2) auto 0;display:flex;align-items:center;justify-content:center}
-.al-art::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--primary),var(--accent),var(--primary-soft),var(--primary));animation:ac-spin 9s linear infinite;-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.al-art::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--primary),var(--accent),var(--primary-soft),var(--primary));animation:ac-spin 9s linear infinite;-webkit-mask:radial-gradient(circle,transparent 58%,var(--black) 60%);mask:radial-gradient(circle,transparent 58%,var(--black) 60%)}
 .al-art b{width:92px;height:92px;border-radius:30px;background:var(--surface);box-shadow:var(--shadow-2);display:flex;align-items:center;justify-content:center;color:var(--primary);position:relative}
 .al-art b svg{width:44px;height:44px}
-.al-art.done::before{animation:none;background:var(--success);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.al-art.done::before{animation:none;background:var(--success);-webkit-mask:radial-gradient(circle,transparent 58%,var(--black) 60%);mask:radial-gradient(circle,transparent 58%,var(--black) 60%)}
 .al-art.done b{color:var(--success);animation:ac-pop var(--dur-3) var(--ease-spring)}
 .al-pts{display:flex;flex-direction:column;gap:var(--s3);text-align:left;width:100%}
 .al-pt{display:flex;gap:var(--s3);align-items:flex-start;line-height:1.45}

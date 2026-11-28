@@ -20,7 +20,7 @@
 .tg-top .search{flex:1;min-width:0}
 .tg-top .segmented{width:96px;flex:none}
 .tg-cloud{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;justify-content:center;padding:var(--s4);margin:0 var(--s4);background:var(--surface);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--line);min-height:160px}
-.tg-bub{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);font-weight:700;color:#fff;transition:transform var(--dur-2) var(--ease-spring);animation:tgPop .45s var(--ease-spring) both;animation-delay:calc(var(--i) * 50ms)}
+.tg-bub{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);font-weight:700;color:var(--white);transition:transform var(--dur-2) var(--ease-spring);animation:tgPop .45s var(--ease-spring) both;animation-delay:calc(var(--i) * 50ms)}
 .tg-bub:active{transform:scale(.92)}
 .tg-bub small{font-weight:650;opacity:.85;font-size:.75em}
 @keyframes tgPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
@@ -35,7 +35,7 @@
 .tg-nl{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4) var(--s2) calc(var(--s4) + 26px);min-height:48px;width:100%;text-align:left;background:var(--surface-2)}
 .tg-sw2{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
 .tg-sw2 button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%}
-.tg-sw2 button i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform var(--dur-2) var(--ease-spring)}
+.tg-sw2 button i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);transition:transform var(--dur-2) var(--ease-spring)}
 .tg-sw2 button.on i{transform:scale(1.18);box-shadow:0 0 0 3px var(--surface),0 0 0 5px currentColor}
 .tg-sw2 button svg{width:16px;height:16px;opacity:0}.tg-sw2 button.on svg{opacity:1}
 .tg-prev{margin-top:var(--s3);display:flex;align-items:center;gap:var(--s2);color:var(--ink-3);font-size:var(--t-sm)}
@@ -116,7 +116,7 @@ function render(){
   TCN.render('#body',mode==='cloud'?cloudView(arr):listView(arr));createBar();
 }
 function swatches(){TCN.render('#tSw',COL.map(function(c,i){return '<button class="'+(c===pick?'on':'')+'" data-c="'+i+'" style="color:'+c+'" aria-label="'+S('Màu','Color','色')+' '+(i+1)+'"><i style="background:'+c+'">'+TCN.icon('check')+'</i></button>'}).join(''));prev()}
-function prev(){var p=document.getElementById('tPrev');p.textContent=slug(document.getElementById('tName').value)||'…';p.style.background=pick;p.style.color='#fff';p.style.boxShadow='none'}
+function prev(){var p=document.getElementById('tPrev');p.textContent=slug(document.getElementById('tName').value)||'…';p.style.background=pick;p.style.color='var(--white)';p.style.boxShadow='none'}
 function openSheet(t,isNew){
   cur=t;tmode=isNew?'new':'edit';pick=t.c;
   document.getElementById('sTh').textContent=isNew?S('Thẻ mới','New tag','新しいタグ'):S('Sửa thẻ','Edit tag','タグを編集');

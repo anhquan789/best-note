@@ -17,7 +17,7 @@
 <style>
 /* WS: lớp dùng chung của khu 02 */
 .ws-page{width:100%;max-width:600px;margin:0 auto}
-.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
+.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
 .ws-tile svg.ic{width:52%;height:52%}
 .ws-pop{animation:wsPop var(--dur-3) var(--ease-spring)}
 @keyframes wsPop{0%{transform:scale(.72)}100%{transform:none}}
@@ -66,8 +66,8 @@ body[data-offline="1"] .ws-net{opacity:.5}
 .tc-hold .rg .bg{stroke:var(--surface-3)}.tc-hold .rg .fg{stroke:var(--warn);stroke-dasharray:150.8;stroke-dashoffset:150.8}
 .tc-hold .tx{position:relative;flex:1}
 .tc-hold.press{transform:scale(.985)}
-.tc-hold.ok{background:var(--success);color:#fff}.tc-hold.ok .fill{display:none}.tc-hold.ok .rg{color:#fff}
-.tc-hold.ok .rg .fg{stroke:#fff}
+.tc-hold.ok{background:var(--success);color:var(--on-color)}.tc-hold.ok .fill{display:none}.tc-hold.ok .rg{color:var(--on-color)}
+.tc-hold.ok .rg .fg{stroke:var(--white)}
 .tc-ch{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) 0}
 .tc-ch+.tc-ch{border-top:1px solid var(--line)}
 .tc-ch .ic-w{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-2);color:var(--ink-2)}

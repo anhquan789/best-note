@@ -21,7 +21,7 @@
 .cn-prog{display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s4) var(--s2);font-size:var(--t-xs);color:var(--ink-3);font-weight:650}
 .cn-hero{display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s4) 0 var(--s2)}
 .cn-node{width:76px;height:76px;border-radius:24px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--shadow-2)}
-.cn-node.g{background:var(--surface);color:#3c4043;font:800 38px/1 var(--font);box-shadow:inset 0 0 0 1.5px var(--line),var(--shadow-1)}
+.cn-node.g{background:var(--surface);color:var(--brand-google-ink2);font:800 38px/1 var(--font);box-shadow:inset 0 0 0 1.5px var(--line),var(--shadow-1)}
 .cn-node.appn{background:var(--primary);color:var(--primary-ink)}
 .cn-node.appn svg{width:36px;height:36px}
 .cn-flow{position:relative;flex:1;min-width:48px;max-width:150px;height:30px}
@@ -52,26 +52,26 @@
 .cn-bar{flex:none;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));border-top:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:var(--s1);align-items:center}
 .cn-bar .btn.block{max-width:560px}
 /* màn đồng ý Google giả (bên thứ ba: màu cứng có chủ ý) */
-.gc{position:absolute;inset:0;z-index:40;background:#e8eaed;display:flex;flex-direction:column;color:#202124;font-family:Roboto,var(--font)}
-.gc-chrome{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f1f3f4;border-bottom:1px solid #dadce0;flex:none}
-.gc-url{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#fff;border-radius:20px;padding:0 12px;min-height:36px;font-size:13px;color:#5f6368}
-.gc-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#5f6368;flex:none}
+.gc{position:absolute;inset:0;z-index:40;background:var(--line);display:flex;flex-direction:column;color:var(--brand-google-ink);font-family:Roboto,var(--font)}
+.gc-chrome{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface-2);border-bottom:1px solid var(--brand-google-line);flex:none}
+.gc-url{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:var(--white);border-radius:20px;padding:0 12px;min-height:36px;font-size:13px;color:var(--brand-google-ink3)}
+.gc-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brand-google-ink3);flex:none}
 .gc-body{flex:1;min-height:0;overflow-y:auto;padding:var(--s4);display:flex;justify-content:center}
-.gc-card{background:#fff;border-radius:20px;padding:28px 24px 20px;width:100%;max-width:440px;height:fit-content;box-shadow:0 1px 3px rgba(60,64,67,.3)}
-.gc-g{width:44px;height:44px;border-radius:50%;border:1px solid #dadce0;display:flex;align-items:center;justify-content:center;font:700 24px/1 Roboto,var(--font);color:#5f6368;margin:0 auto 12px}
+.gc-card{background:var(--white);border-radius:20px;padding:28px 24px 20px;width:100%;max-width:440px;height:fit-content;box-shadow:0 1px 3px color-mix(in srgb, var(--brand-google-ink2) 30%, transparent)}
+.gc-g{width:44px;height:44px;border-radius:50%;border:1px solid var(--brand-google-line);display:flex;align-items:center;justify-content:center;font:700 24px/1 Roboto,var(--font);color:var(--brand-google-ink3);margin:0 auto 12px}
 .gc-card h2{font-size:22px;font-weight:400;text-align:center;line-height:1.3;margin:0 0 6px}
-.gc-acct{display:flex;align-items:center;gap:8px;margin:14px auto;border:1px solid #dadce0;border-radius:20px;padding:4px 12px 4px 4px;width:fit-content;max-width:100%;font-size:14px}
-.gc-perm{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e8eaed;font-size:14px;line-height:1.4}
-.gc-perm .gc-ck{width:22px;height:22px;border-radius:4px;background:#1a73e8;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
-.gc-perm small{display:block;color:#5f6368;margin-top:2px}
+.gc-acct{display:flex;align-items:center;gap:8px;margin:14px auto;border:1px solid var(--brand-google-line);border-radius:20px;padding:4px 12px 4px 4px;width:fit-content;max-width:100%;font-size:14px}
+.gc-perm{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.gc-perm .gc-ck{width:22px;height:22px;border-radius:4px;background:var(--brand-gcal);color:var(--white);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.gc-perm small{display:block;color:var(--brand-google-ink3);margin-top:2px}
 .gc-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
-.gc-btn{min-height:44px;padding:0 20px;border-radius:22px;font-weight:600;font-size:14px;color:#1a73e8}
-.gc-btn.fill{background:#1a73e8;color:#fff;position:relative}
-.gc-wait{display:none;align-items:center;justify-content:center;gap:10px;margin-top:16px;color:#5f6368;font-size:14px}
-.gc-wait i{width:18px;height:18px;border-radius:50%;border:3px solid #dadce0;border-top-color:#1a73e8;animation:spin .8s linear infinite}
+.gc-btn{min-height:44px;padding:0 20px;border-radius:22px;font-weight:600;font-size:14px;color:var(--brand-gcal)}
+.gc-btn.fill{background:var(--brand-gcal);color:var(--white);position:relative}
+.gc-wait{display:none;align-items:center;justify-content:center;gap:10px;margin-top:16px;color:var(--brand-google-ink3);font-size:14px}
+.gc-wait i{width:18px;height:18px;border-radius:50%;border:3px solid var(--brand-google-line);border-top-color:var(--brand-gcal);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .gc.busy .gc-btns{display:none}.gc.busy .gc-wait{display:flex}
-.gc-foot{font-size:12px;color:#5f6368;margin-top:12px;line-height:1.4}
+.gc-foot{font-size:12px;color:var(--brand-google-ink3);margin-top:12px;line-height:1.4}
 .gc-note{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--s3) + var(--safe-bottom));background:var(--ink);color:var(--bg);font-size:var(--t-xs);font-weight:650;padding:6px 12px;border-radius:var(--r-pill);white-space:nowrap}
 /* chọn lịch */
 .cn-cal{min-height:56px}
@@ -91,7 +91,7 @@
 .cn-pev .tm{font-weight:500;opacity:.85;margin-left:auto;font-size:var(--t-xs);white-space:nowrap}
 .cn-illu{width:112px;height:112px;border-radius:32px;margin:var(--s6) auto var(--s3);display:flex;align-items:center;justify-content:center;position:relative;animation:float 4s ease-in-out infinite}
 .cn-illu .gl{font:800 46px/1 var(--font)}
-.cn-illu .bd{position:absolute;right:-8px;bottom:-8px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow-2)}
+.cn-illu .bd{position:absolute;right:-8px;bottom:-8px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);box-shadow:var(--shadow-2)}
 .cn-tips{margin-top:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
 </style>
 </head>
@@ -166,7 +166,7 @@
   <!-- Bị hủy -->
   <div class="content pad cn-pane hide" id="sDenied">
    <div class="cn-wrap tc">
-    <div class="cn-illu" style="background:var(--surface-2);color:#3c4043"><span class="gl">G</span><span class="bd" style="background:var(--danger)"><i data-icon="x"></i></span></div>
+    <div class="cn-illu" style="background:var(--surface-2);color:var(--brand-google-ink2)"><span class="gl">G</span><span class="bd" style="background:var(--danger)"><i data-icon="x"></i></span></div>
     <h2 class="t-title" data-vi="Chưa kết nối Lịch Google" data-en="Google Calendar isn’t connected" data-ja="Googleカレンダーは未連携です">Chưa kết nối Lịch Google</h2>
     <p class="soft mt2" data-vi="Bạn đã hủy ở màn hình của Google nên không có kết nối nào được tạo. Không có gì thay đổi trong lịch của bạn." data-en="You cancelled on Google’s screen, so no connection was made. Nothing changed in your calendar." data-ja="Googleの画面でキャンセルしたため、連携は作成されていません。カレンダーに変更はありません。">Bạn đã hủy ở màn hình của Google nên không có kết nối nào được tạo. Không có gì thay đổi trong lịch của bạn.</p>
     <div class="col mt6"><button class="btn primary block" data-act="restart"><i data-icon="refresh" data-c="sm"></i><span data-vi="Thử lại" data-en="Try again" data-ja="もう一度試す">Thử lại</span></button>
@@ -202,7 +202,7 @@
     <div class="gc-body"><div class="gc-card">
       <div class="gc-g">G</div>
       <h2 data-vi="Team Calendar Notes muốn truy cập Tài khoản Google của bạn" data-en="Team Calendar Notes wants to access your Google Account" data-ja="Team Calendar Notesがあなたのアカウントへのアクセスを求めています">Team Calendar Notes muốn truy cập Tài khoản Google của bạn</h2>
-      <div class="gc-acct"><span class="avatar xs" style="background:#0F766E">Q</span><span>quan@example.com</span></div>
+      <div class="gc-acct"><span class="avatar xs" style="background:var(--primary)">Q</span><span>quan@example.com</span></div>
       <div class="gc-perm"><span class="gc-ck"><i data-icon="check" data-c="sm"></i></span><div><span data-vi="Xem các lịch của bạn trong Lịch Google" data-en="See the calendars in your Google Calendar" data-ja="Googleカレンダーのカレンダーを表示">Xem các lịch của bạn trong Lịch Google</span><small data-vi="Chỉ đọc. App không thể sửa hay xóa." data-en="Read-only. The app can’t change or delete." data-ja="読み取り専用。アプリは変更や削除ができません。">Chỉ đọc. App không thể sửa hay xóa.</small></div></div>
       <p class="gc-foot" data-vi="Chỉ cấp quyền cho ứng dụng mà bạn tin cậy. Bạn có thể thu hồi quyền bất cứ lúc nào trong Tài khoản Google." data-en="Only grant access to apps you trust. You can revoke access any time in your Google Account." data-ja="信頼できるアプリにのみアクセスを許可してください。権限はGoogleアカウントからいつでも取り消せます。">Chỉ cấp quyền cho ứng dụng mà bạn tin cậy. Bạn có thể thu hồi quyền bất cứ lúc nào trong Tài khoản Google.</p>
       <div class="gc-btns"><button class="gc-btn" id="gcNo" data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="gc-btn fill" id="gcYes" data-vi="Cho phép" data-en="Allow" data-ja="許可">Cho phép</button></div>
@@ -221,11 +221,11 @@ var P=TCN.params,$=TCN.$,$$=TCN.$$;
 function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
 var scenario='ok',cur='',panes=['sIntro','sPick','sDone','sDenied','sBlocked'];
 var CALS=[
- {n:'Quân Phạm',s:{vi:'Lịch chính',en:'Primary',ja:'メイン'},c:'#2563EB',on:true},
- {n:'Gia đình',s:{vi:'Lịch được chia sẻ',en:'Shared with you',ja:'共有されたカレンダー'},c:'#16A34A',on:false},
- {n:'Ngày lễ ở Việt Nam',s:{vi:'Lịch công cộng',en:'Public calendar',ja:'公開カレンダー'},c:'#DB2777',on:false},
- {n:'日本の祝日',s:{vi:'Lịch công cộng',en:'Public calendar',ja:'公開カレンダー'},c:'#EA580C',on:false},
- {n:'Sinh nhật',s:{vi:'Từ Danh bạ',en:'From Contacts',ja:'連絡先から'},c:'#7C3AED',on:false}
+ {n:'Quân Phạm',s:{vi:'Lịch chính',en:'Primary',ja:'メイン'},c:'var(--c2)',on:true},
+ {n:'Gia đình',s:{vi:'Lịch được chia sẻ',en:'Shared with you',ja:'共有されたカレンダー'},c:'var(--c7)',on:false},
+ {n:'Ngày lễ ở Việt Nam',s:{vi:'Lịch công cộng',en:'Public calendar',ja:'公開カレンダー'},c:'var(--c4)',on:false},
+ {n:'日本の祝日',s:{vi:'Lịch công cộng',en:'Public calendar',ja:'公開カレンダー'},c:'var(--c5)',on:false},
+ {n:'Sinh nhật',s:{vi:'Từ Danh bạ',en:'From Contacts',ja:'連絡先から'},c:'var(--c3)',on:false}
 ];
 function show(id){try{if(id==='sDone')localStorage.setItem('tcnp-gcal','1')}catch(e){}
   cur=id;panes.forEach(function(p){var e=document.getElementById(p);e.classList.toggle('hide',p!==id);if(p===id){e.style.animation='none';void e.offsetWidth;e.style.animation=''}});

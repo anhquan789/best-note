@@ -50,7 +50,7 @@ button.n8-row:active{background:var(--surface-2)}
 .dn-step+.dn-step{box-shadow:inset 0 1px 0 var(--line)}
 .dn-num{width:32px;height:32px;border-radius:50%;background:var(--surface-2);color:var(--ink-2);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;transition:all var(--dur-2) var(--ease-spring)}
 .dn-step.cur .dn-num{background:var(--primary);color:var(--primary-ink);transform:scale(1.1)}
-.dn-step.done .dn-num{background:var(--success);color:#fff}
+.dn-step.done .dn-num{background:var(--success);color:var(--on-color)}
 .dn-step .t1{font-weight:650}.dn-step .t2{font-size:var(--t-sm);color:var(--ink-3);margin-top:2px}
 .fk-sheet .sheet-body{padding:0}
 .fk-bar{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s4) var(--s3);font-weight:700;font-size:var(--t-h)}
@@ -125,9 +125,9 @@ function fake(){
  var h='';
  var row=function(label,pulse,go,color){return '<button class="fk-row'+(pulse?' fk-pulse':'')+'" data-fk="'+go+'"><span class="dot" style="background:'+color+'"></span><span class="grow">'+label+'</span>'+(go?'<span style="color:var(--ink-3)">'+TCN.icon('chevron_r','sm')+'</span>':'')+'</button>'};
  if(page===0){document.getElementById('fkTitle').textContent=plat==='ios'?t('Cài đặt','Settings','設定'):t('Ứng dụng','Apps','アプリ');
-  h='<div class="fk-list">'+row(t('Lịch','Calendar','カレンダー'),0,'x','#e5484d')+row('Team Notes',1,'1','var(--primary)')+row('Zalo',0,'x','#0068ff')+row('LINE',0,'x','#06c755')+'</div>'}
+  h='<div class="fk-list">'+row(t('Lịch','Calendar','カレンダー'),0,'x','var(--danger)')+row('Team Notes',1,'1','var(--primary)')+row('Zalo',0,'x','var(--brand-zalo)')+row('LINE',0,'x','var(--brand-line)')+'</div>'}
  else if(page===1){document.getElementById('fkTitle').textContent='Team Notes';
-  h='<div class="fk-list">'+row(t('Thông báo','Notifications','通知'),1,'2','#e5484d')+row(t('Làm mới nền','Background refresh','Appのバックグラウンド更新'),0,'x','#8e8e93')+row(t('Dữ liệu di động','Mobile data','モバイル通信'),0,'x','#34c759')+'</div>'}
+  h='<div class="fk-list">'+row(t('Thông báo','Notifications','通知'),1,'2','var(--danger)')+row(t('Làm mới nền','Background refresh','Appのバックグラウンド更新'),0,'x','var(--brand-ios-gray)')+row(t('Dữ liệu di động','Mobile data','モバイル通信'),0,'x','var(--brand-ios-green)')+'</div>'}
  else{document.getElementById('fkTitle').textContent=t('Thông báo','Notifications','通知');
   h='<div class="fk-list"><div class="fk-row'+(on?'':' fk-pulse')+'"><span class="grow bold">'+(plat==='ios'?t('Cho phép thông báo','Allow Notifications','通知を許可'):t('Hiện thông báo','Show notifications','通知を表示'))+'</span><span class="switch-hit"><span class="switch'+(on?' on':'')+'" id="fkSw" role="switch" aria-checked="'+on+'"></span></span></div></div>'
    +(on?'<div class="fk-ok">'+TCN.icon('check','lg')+'<span>'+t('Đã bật! Team Notes sẽ nhắn bạn khi có việc.','Done! Team Notes can notify you again.','オンになりました。通知が届きます。')+'</span><button class="btn primary" id="fkBack" style="margin-top:var(--s3)">'+t('Quay lại Team Notes','Back to Team Notes','Team Notes に戻る')+'</button></div>':'<p class="tc t-sm muted" style="padding:0 var(--s5) var(--s4)">'+t('Chạm công tắc để bật','Tap the switch to turn it on','スイッチをタップしてオン')+'</p>')}

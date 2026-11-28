@@ -51,7 +51,7 @@ function draw(){
   if(!bw||!D)return;var sc=Math.min((bw-16)/W,(bh-16)/H),ox=(bw-W*sc)/2,oy=(bh-H*sc)/2;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
   ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
-  ctx.save();ctx.shadowColor='rgba(20,24,28,.18)';ctx.shadowBlur=18;ctx.shadowOffsetY=4;ctx.fillStyle=BD.cssVar('--surface')||'#fff';BD.rr(ctx,0,0,W,H,8);ctx.fill();ctx.restore();
+  ctx.save();ctx.shadowColor='var(--shadow-strong)';ctx.shadowBlur=18;ctx.shadowOffsetY=4;ctx.fillStyle=BD.cssVar('--surface')||'#fff';BD.rr(ctx,0,0,W,H,8);ctx.fill();ctx.restore();
   if(!pat){var pc=document.createElement('canvas');pc.width=pc.height=40;var g=pc.getContext('2d');g.fillStyle=BD.cssVar('--line')||'#ddd';g.beginPath();g.arc(20,20,1.7,0,6.2832);g.fill();pat=ctx.createPattern(pc,'repeat')}
   ctx.fillStyle=pat;BD.rr(ctx,0,0,W,H,8);ctx.fill();
   var f=curFrame(),fr=(S().frames.filter(function(x){return x.id===f})[0]||{title:''});

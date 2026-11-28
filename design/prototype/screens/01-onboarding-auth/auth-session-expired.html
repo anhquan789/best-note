@@ -30,17 +30,17 @@
 .au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
 .au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
 @keyframes au-draw{to{stroke-dashoffset:0}}
-.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-logo{filter:drop-shadow(0 10px 22px color-mix(in srgb, var(--primary) 28%, transparent));max-width:none}
 .au-rise{animation:au-rise .6s var(--ease) both}
 @keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
 @keyframes au-rot{to{transform:rotate(360deg)}}
 .au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
 .au-prov:active,.au-prov.press{transform:scale(.97)}
-.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
-.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
-:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
-:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov.google{background:var(--white);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line),var(--shadow-1)}
+.au-prov.apple{background:var(--black);color:var(--white);box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:var(--brand-google-bg);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line)}
+:root[data-theme="dark"] .au-prov.apple{background:var(--white);color:var(--black)}
 .au-prov[disabled]{opacity:.55;pointer-events:none}
 .au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 .au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
@@ -59,9 +59,9 @@
 .au-shake{animation:au-shake .42s ease}
 @keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
-.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.on{background:var(--success);color:var(--on-color);transform:scale(1.08)}
 .au-tick.run{background:transparent;color:var(--primary)}
-.au-tick.fail{background:var(--danger);color:#fff}
+.au-tick.fail{background:var(--danger);color:var(--on-color)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 :root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
 
@@ -81,7 +81,7 @@
  <div class="au-rise" style="animation-delay:.06s"><h1 class="au-h1" id="seH"></h1><p class="au-sub mt2" id="seP" style="max-width:36ch"></p></div>
  <div class="au-note ok" style="text-align:left" id="seKeep"><i data-icon="shield" data-c="sm"></i><span><span data-vi="Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại." data-en="Your data on this device is still here. 2 unsynced changes will be sent after you sign in again." data-ja="端末のデータはそのまま残っています。未同期の2件の変更は、再ログイン後に送信されます。">Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại.</span></span></div>
  <div class="col" style="width:100%;gap:var(--s3)">
-  <button class="au-prov google" id="seQuick"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="grow tl" style="text-align:left;display:block;overflow:hidden"><span class="t-sm" style="opacity:.7;display:block"><span data-vi="Tiếp tục với" data-en="Continue as" data-ja="次のアカウントで続行">Tiếp tục với</span></span><b class="ellipsis" style="display:block">quan@example.com</b></span></button>
+  <button class="au-prov google" id="seQuick"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="var(--brand-google-red)" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="var(--brand-google-blue)" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="var(--brand-google-yellow)" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="var(--brand-google-green)" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="grow tl" style="text-align:left;display:block;overflow:hidden"><span class="t-sm" style="opacity:.7;display:block"><span data-vi="Tiếp tục với" data-en="Continue as" data-ja="次のアカウントで続行">Tiếp tục với</span></span><b class="ellipsis" style="display:block">quan@example.com</b></span></button>
   <button class="btn tonal block" id="seOther" data-go="SCR-AUTH-LOGIN" data-t="pop"><span data-vi="Dùng cách đăng nhập khác" data-en="Use another way to sign in" data-ja="別の方法でログイン">Dùng cách đăng nhập khác</span></button>
  </div>
  <p class="t-xs muted"><span data-vi="Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng." data-en="Session ended at 14:02 · for safety the app asks again after a long time away." data-ja="セッションは14:02に終了しました。安全のため、長期間使わないと再確認します。">Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.</span></p>

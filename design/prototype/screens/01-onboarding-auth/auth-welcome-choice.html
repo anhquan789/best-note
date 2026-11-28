@@ -30,17 +30,17 @@
 .au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
 .au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
 @keyframes au-draw{to{stroke-dashoffset:0}}
-.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-logo{filter:drop-shadow(0 10px 22px color-mix(in srgb, var(--primary) 28%, transparent));max-width:none}
 .au-rise{animation:au-rise .6s var(--ease) both}
 @keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
 @keyframes au-rot{to{transform:rotate(360deg)}}
 .au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
 .au-prov:active,.au-prov.press{transform:scale(.97)}
-.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
-.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
-:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
-:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov.google{background:var(--white);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line),var(--shadow-1)}
+.au-prov.apple{background:var(--black);color:var(--white);box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:var(--brand-google-bg);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line)}
+:root[data-theme="dark"] .au-prov.apple{background:var(--white);color:var(--black)}
 .au-prov[disabled]{opacity:.55;pointer-events:none}
 .au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 .au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
@@ -59,9 +59,9 @@
 .au-shake{animation:au-shake .42s ease}
 @keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
-.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.on{background:var(--success);color:var(--on-color);transform:scale(1.08)}
 .au-tick.run{background:transparent;color:var(--primary)}
-.au-tick.fail{background:var(--danger);color:#fff}
+.au-tick.fail{background:var(--danger);color:var(--on-color)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 :root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
 
@@ -92,7 +92,7 @@ button.wc-card:hover{box-shadow:var(--shadow-2),inset 0 0 0 1.5px var(--primary)
   <div class="wc-card wc-join au-rise" id="wcJoin" style="animation-delay:.16s">
    <div class="row" style="gap:var(--s3);align-items:flex-start"><span class="wc-ic alt"><i data-icon="link"></i></span><span class="grow tl"><b data-vi="Tôi có lời mời" data-en="I have an invitation" data-ja="招待を受け取りました">Tôi có lời mời</b><br><span class="t-sm muted" data-vi="Dán liên kết mời mà đồng đội gửi cho bạn." data-en="Paste the invite link your teammate sent." data-ja="チームメイトから届いた招待リンクを貼り付けます。">Dán liên kết mời mà đồng đội gửi cho bạn.</span></span></div>
    <div class="row" style="gap:var(--s2);margin-top:var(--s3)"><input class="input" id="wcLink" inputmode="url" autocomplete="off" placeholder="Dán liên kết mời…" data-ph-vi="Dán liên kết mời…" data-ph-en="Paste invite link…" data-ph-ja="招待リンクを貼り付け…" aria-label="Liên kết mời" data-al-vi="Liên kết mời" data-al-en="Invite link" data-al-ja="招待リンク"><button class="btn tonal sm" id="wcPaste" aria-label="Dán liên kết mẫu" data-al-vi="Dán liên kết mẫu" data-al-en="Paste sample link" data-al-ja="サンプルリンクを貼り付け"><i data-icon="copy" data-c="sm"></i></button></div>
-   <div class="wc-prev hide" id="wcPrev"><span class="avatar sm" style="background:#DB2777">L</span><div class="grow"><div class="bold t-sm">Studio Hoa Mai</div><div class="t-xs muted"><span data-vi="Linh Trần mời bạn · Người chỉnh sửa" data-en="Linh Trần invited you · Editor" data-ja="Linh Trần さんからの招待 · 編集者">Linh Trần mời bạn · Người chỉnh sửa</span></div></div><span class="au-tick on"><i data-icon="check" data-c="sm"></i></span></div>
+   <div class="wc-prev hide" id="wcPrev"><span class="avatar sm" style="background:var(--c4)">L</span><div class="grow"><div class="bold t-sm">Studio Hoa Mai</div><div class="t-xs muted"><span data-vi="Linh Trần mời bạn · Người chỉnh sửa" data-en="Linh Trần invited you · Editor" data-ja="Linh Trần さんからの招待 · 編集者">Linh Trần mời bạn · Người chỉnh sửa</span></div></div><span class="au-tick on"><i data-icon="check" data-c="sm"></i></span></div>
    <div class="hint error hide" id="wcBad"><span data-vi="Liên kết chưa đúng. Liên kết mời bắt đầu bằng teamnotes.example/join/…" data-en="That doesn’t look like an invite link. It starts with teamnotes.example/join/…" data-ja="招待リンクの形式が違います。teamnotes.example/join/… で始まります。">Liên kết chưa đúng. Liên kết mời bắt đầu bằng teamnotes.example/join/…</span></div>
    <button class="btn primary block mt4" id="wcOpen" data-go="SCR-WS-JOIN" disabled><span data-vi="Xem lời mời" data-en="View invitation" data-ja="招待を見る">Xem lời mời</span></button>
   </div>

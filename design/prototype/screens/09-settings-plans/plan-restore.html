@@ -53,10 +53,10 @@ body:not([data-offline="1"]) .sx-ofl{display:none!important}
 .sx-needs{transition:opacity var(--dur-2)}
 body[data-offline="1"] .sx-needs{opacity:.5}
 .sx-hero2{border-radius:var(--r-xl);padding:var(--s5);background:linear-gradient(135deg,var(--primary),var(--c2));color:var(--primary-ink);position:relative;overflow:hidden}
-.sx-hero2::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
+.sx-hero2::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:color-mix(in srgb, var(--white) 14%, transparent)}
 .sx-hero2 .pn{font-size:var(--t-display);font-weight:780;letter-spacing:-.02em;line-height:1.1}
 .sx-hero2 .sm{font-size:var(--t-sm);opacity:.9}
-.sx-hero2 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.2);font-size:var(--t-xs);font-weight:700}
+.sx-hero2 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:color-mix(in srgb, var(--white) 20%, transparent);font-size:var(--t-xs);font-weight:700}
 .sx-meter2{padding:var(--s3) 0}
 .sx-meter2+.sx-meter2{border-top:1px solid var(--line)}
 .sx-meter2 .top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
@@ -101,7 +101,7 @@ body[data-offline="1"] .sx-needs{opacity:.5}
 .sx-steps li{display:flex;gap:var(--s3);align-items:center;color:var(--ink-3);font-size:var(--t-sm)}
 .sx-steps li .si{width:28px;height:28px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;transition:all var(--dur-2) var(--ease-spring)}
 .sx-steps li.now{color:var(--ink);font-weight:650}.sx-steps li.now .si{background:var(--primary-soft);color:var(--primary)}
-.sx-steps li.done{color:var(--ink-2)}.sx-steps li.done .si{background:var(--success);color:#fff}
+.sx-steps li.done{color:var(--ink-2)}.sx-steps li.done .si{background:var(--success);color:var(--on-color)}
 .sx-rcpt{border-radius:var(--r-lg);border:2px dashed var(--line);padding:var(--s4);background:var(--surface)}
 .sx-rcpt .rw{display:flex;justify-content:space-between;gap:var(--s3);padding:6px 0;font-size:var(--t-sm)}
 .sx-rcpt .rw span:first-child{color:var(--ink-3)}

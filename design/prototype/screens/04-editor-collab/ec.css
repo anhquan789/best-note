@@ -48,7 +48,7 @@ mark.cm.flash{animation:ec-flash 1.5s var(--ease)}
 .fmt-bar button[disabled]{opacity:.35}
 .ec-selbar{position:absolute;z-index:40;display:flex;gap:2px;padding:4px;background:var(--ink);color:var(--bg);border-radius:var(--r-lg);box-shadow:var(--shadow-3);transform:translate(-50%,-100%);animation:ec-popin var(--dur-2) var(--ease-spring) both}
 .ec-selbar button{min-height:44px;min-width:44px;padding:0 var(--s3);border-radius:12px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:var(--t-sm);color:inherit}
-.ec-selbar button:active{background:rgba(255,255,255,.18)}
+.ec-selbar button:active{background:color-mix(in srgb, var(--white) 18%, transparent)}
 .ec-selbar::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:var(--ink);transform:translateX(-50%) rotate(45deg);border-radius:2px;z-index:-1}
 
 /* ---------- Mention / composer ---------- */

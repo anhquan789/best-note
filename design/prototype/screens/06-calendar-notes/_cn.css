@@ -54,7 +54,7 @@
 
 /* vuốt ngang trên hàng */
 .cn-sw{position:relative;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3)}
-.cn-sw .cn-sw-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--s4);color:#fff;font-size:var(--t-xs);font-weight:750;opacity:0;transition:opacity var(--dur-1)}
+.cn-sw .cn-sw-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--s4);color:var(--white);font-size:var(--t-xs);font-weight:750;opacity:0;transition:opacity var(--dur-1)}
 .cn-sw.drag .cn-sw-bg{opacity:1}
 .cn-sw[data-dir="r"] .cn-sw-bg{background:var(--c2)}.cn-sw[data-dir="l"] .cn-sw-bg{background:var(--danger)}
 .cn-sw .cn-sw-bg span{display:flex;align-items:center;gap:6px}

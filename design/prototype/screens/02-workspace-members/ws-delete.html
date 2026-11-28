@@ -17,7 +17,7 @@
 <style>
 /* WS: lớp dùng chung của khu 02 */
 .ws-page{width:100%;max-width:600px;margin:0 auto}
-.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
+.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
 .ws-tile svg.ic{width:52%;height:52%}
 .ws-pop{animation:wsPop var(--dur-3) var(--ease-spring)}
 @keyframes wsPop{0%{transform:scale(.72)}100%{transform:none}}
@@ -61,7 +61,7 @@ body.dl-run .dl-steps{display:flex}body.dl-run #dlForm,body.dl-run .ws-foot{disp
 .dl-st{display:flex;align-items:center;gap:var(--s3);color:var(--ink-3);transition:color var(--dur-2)}
 .dl-st .d{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;transition:all var(--dur-2) var(--ease-spring)}
 .dl-st.run{color:var(--ink)}.dl-st.run .d{border-color:var(--danger);border-right-color:transparent;animation:wsSpin .8s linear infinite}
-.dl-st.fin{color:var(--ink)}.dl-st.fin .d{background:var(--success);border-color:var(--success);color:#fff}
+.dl-st.fin{color:var(--ink)}.dl-st.fin .d{background:var(--success);border-color:var(--success);color:var(--on-color)}
 .dl-st .d svg{width:16px;height:16px;opacity:0}.dl-st.fin .d svg{opacity:1}
 #dlDone{display:none}body.dl-end #dlDone{display:block}body.dl-end .dl-steps,body.dl-end #dlForm,body.dl-end .ws-foot{display:none!important}
 .dl-tile-fall{animation:dlFall calc(var(--dur-3)*2) var(--ease) forwards}

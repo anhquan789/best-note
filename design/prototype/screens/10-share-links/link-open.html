@@ -20,7 +20,7 @@ body.wide .sheet:not(.show){opacity:0;pointer-events:none}
 .lo-wrap{max-width:520px;margin:0 auto;width:100%}
 .lo-src{display:flex;align-items:center;gap:var(--s2);justify-content:center;flex-wrap:wrap;font-size:var(--t-xs);color:var(--ink-3);margin-bottom:var(--s3)}
 .lo-src .pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);padding:4px 10px;border-radius:var(--r-pill);font-weight:650}
-.lo-src .zd{width:10px;height:10px;border-radius:50%;background:#0068FF}
+.lo-src .zd{width:10px;height:10px;border-radius:50%;background:var(--brand-zalo)}
 .lo-sim{padding:var(--s3);border-radius:var(--r-lg);border:1.5px dashed var(--line);margin-bottom:var(--s4)}
 .lo-sim .caps{display:block;margin-bottom:var(--s2)}
 .lo-sim .segmented button{min-height:44px;padding:0 var(--s2);font-size:var(--t-sm)}
@@ -32,7 +32,7 @@ body.wide .sheet:not(.show){opacity:0;pointer-events:none}
 .lo-chk{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start;font-size:var(--t-sm);color:var(--ink-3)}
 .lo-chk div{display:flex;gap:var(--s2);align-items:center;min-height:28px;transition:color var(--dur-2)}
 .lo-chk div .d{width:20px;height:20px;border-radius:50%;border:2px solid var(--surface-3);display:flex;align-items:center;justify-content:center;flex:none}
-.lo-chk div.on{color:var(--success)}.lo-chk div.on .d{background:var(--success);border-color:var(--success);color:#fff}
+.lo-chk div.on{color:var(--success)}.lo-chk div.on .d{background:var(--success);border-color:var(--success);color:var(--on-color)}
 .lo-chk .d svg{width:12px;height:12px}
 .lo-res{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s3);animation:lo-in var(--dur-3) var(--ease) both}
 @keyframes lo-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -55,7 +55,7 @@ body.wide .sheet:not(.show){opacity:0;pointer-events:none}
 .lo-res p{color:var(--ink-2)}
 .lo-btns{display:flex;flex-direction:column;gap:var(--s2);width:100%;margin-top:var(--s2)}
 .lo-dest{width:100%;text-align:left;border-radius:var(--r-xl);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);padding:var(--s4);display:flex;gap:var(--s3);align-items:center}
-.lo-dest .ic2{width:48px;height:48px;border-radius:14px;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.lo-dest .ic2{width:48px;height:48px;border-radius:14px;color:var(--white);display:flex;align-items:center;justify-content:center;flex:none}
 .lo-path{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:700;color:var(--ink-3);flex-wrap:wrap;justify-content:center}
 .lo-path span.s{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:var(--surface-2)}
 .lo-path span.s.on{background:var(--primary-soft);color:var(--primary)}
@@ -63,7 +63,7 @@ body.wide .sheet:not(.show){opacity:0;pointer-events:none}
 .lo-who .role-badge{white-space:nowrap;flex:none;padding:4px 10px}
 .lo-who{flex-wrap:wrap;justify-content:center}
 .lo-pend{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:700;padding:4px 10px;border-radius:var(--r-pill);background:var(--warn-soft);color:var(--warn)}
-.btn.lo-copy.done{background:var(--success);color:#fff}
+.btn.lo-copy.done{background:var(--success);color:var(--on-color)}
 
 </style>
 </head>

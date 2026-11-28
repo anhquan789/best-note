@@ -54,7 +54,7 @@ button.n8-row:active{background:var(--surface-2)}
 .pm-flow.on .pm-line i{animation:pmGo 2.4s linear infinite}
 .pm-flow.on .pm-line i:nth-child(2){animation-delay:.8s}.pm-flow.on .pm-line i:nth-child(3){animation-delay:1.6s}
 @keyframes pmGo{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
-.pm-cut{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);width:36px;height:36px;border-radius:50%;background:var(--danger);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform var(--dur-3) var(--ease-spring)}
+.pm-cut{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);width:36px;height:36px;border-radius:50%;background:var(--danger);color:var(--on-color);display:flex;align-items:center;justify-content:center;transition:transform var(--dur-3) var(--ease-spring)}
 .pm-flow:not(.on) .pm-cut{transform:translate(-50%,-50%) scale(1)}
 .pm-cnt{display:flex;align-items:baseline;gap:var(--s2);padding:var(--s3) var(--s4)}
 .pm-cnt b{font-size:var(--t-display);font-weight:780;font-variant-numeric:tabular-nums}

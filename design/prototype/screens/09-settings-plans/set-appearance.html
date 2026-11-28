@@ -58,8 +58,8 @@ body:not([data-offline="1"]) .sx-ofl{display:none!important}
 .sx-pvc .ck{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:none;align-items:center;justify-content:center;z-index:3}
 .sx-pvc.on .ck{display:flex;animation:sxpop var(--dur-3) var(--ease-spring) both}
 /* Bản sao có chủ đích của bảng màu tokens.css để xem trước CẢ HAI giao diện cùng lúc (không đổi theo giao diện hiện tại) */
-.sx-pl{--p-bg:#FAF8F4;--p-sf:#FFFFFF;--p-ink:#1B2024;--p-ink3:#7A858D;--p-pri:#0F766E;--p-soft:#D9F0EC;--p-line:#E3DED5}
-.sx-pd{--p-bg:#121518;--p-sf:#1B1F23;--p-ink:#ECEFF1;--p-ink3:#8C979F;--p-pri:#3FC1B3;--p-soft:#173A36;--p-line:#2E353B}
+.sx-pl{--p-bg:var(--bg);--p-sf:var(--white);--p-ink:var(--ink);--p-ink3:var(--ink-3);--p-pri:var(--primary);--p-soft:var(--primary-soft);--p-line:var(--line)}
+.sx-pd{--p-bg:var(--bg);--p-sf:var(--surface);--p-ink:var(--ink);--p-ink3:var(--ink-3);--p-pri:var(--primary);--p-soft:var(--primary-soft);--p-line:var(--line)}
 .sx-ph{position:relative;aspect-ratio:9/13;border-radius:12px;background:var(--p-bg);overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px var(--p-line);width:100%}
 .sx-ph .b{height:8px;width:55%;border-radius:4px;background:var(--p-ink)}
 .sx-ph .ch{display:flex;gap:4px}.sx-ph .ch i{height:8px;width:26%;border-radius:4px;background:var(--p-soft)}.sx-ph .ch i:first-child{background:var(--p-pri)}

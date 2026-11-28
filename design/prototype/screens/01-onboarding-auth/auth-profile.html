@@ -30,17 +30,17 @@
 .au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
 .au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
 @keyframes au-draw{to{stroke-dashoffset:0}}
-.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-logo{filter:drop-shadow(0 10px 22px color-mix(in srgb, var(--primary) 28%, transparent));max-width:none}
 .au-rise{animation:au-rise .6s var(--ease) both}
 @keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
 @keyframes au-rot{to{transform:rotate(360deg)}}
 .au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
 .au-prov:active,.au-prov.press{transform:scale(.97)}
-.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
-.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
-:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
-:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov.google{background:var(--white);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line),var(--shadow-1)}
+.au-prov.apple{background:var(--black);color:var(--white);box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:var(--brand-google-bg);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line)}
+:root[data-theme="dark"] .au-prov.apple{background:var(--white);color:var(--black)}
 .au-prov[disabled]{opacity:.55;pointer-events:none}
 .au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 .au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
@@ -59,9 +59,9 @@
 .au-shake{animation:au-shake .42s ease}
 @keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
-.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.on{background:var(--success);color:var(--on-color);transform:scale(1.08)}
 .au-tick.run{background:transparent;color:var(--primary)}
-.au-tick.fail{background:var(--danger);color:#fff}
+.au-tick.fail{background:var(--danger);color:var(--on-color)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 :root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
 
@@ -105,7 +105,7 @@
 <div class="au-bar" id="pfBar"><button class="btn text" id="pfReset" disabled><span data-vi="Hoàn tác" data-en="Undo" data-ja="元に戻す">Hoàn tác</span></button><button class="btn primary" id="pfSave" disabled><span data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</span></button></div>
 </div></div>
 <div class="sheet" id="sAv"><div class="grab"></div><div class="sheet-h"><span data-vi="Ảnh đại diện" data-en="Profile photo" data-ja="プロフィール写真">Ảnh đại diện</span></div><div class="sheet-body">
- <div class="pf-sws"><button class="pf-sw" data-c="#0F766E" style="background:#0F766E" aria-label="#0F766E"></button><button class="pf-sw" data-c="#DB2777" style="background:#DB2777" aria-label="#DB2777"></button><button class="pf-sw" data-c="#2563EB" style="background:#2563EB" aria-label="#2563EB"></button><button class="pf-sw" data-c="#EA580C" style="background:#EA580C" aria-label="#EA580C"></button><button class="pf-sw" data-c="#7C3AED" style="background:#7C3AED" aria-label="#7C3AED"></button><button class="pf-sw" data-c="#CA8A04" style="background:#CA8A04" aria-label="#CA8A04"></button></div>
+ <div class="pf-sws"><button class="pf-sw" data-c="var(--primary)" style="background:var(--primary)" aria-label="primary"></button><button class="pf-sw" data-c="var(--c4)" style="background:var(--c4)" aria-label="c4"></button><button class="pf-sw" data-c="var(--c2)" style="background:var(--c2)" aria-label="c2"></button><button class="pf-sw" data-c="var(--c5)" style="background:var(--c5)" aria-label="c5"></button><button class="pf-sw" data-c="var(--c3)" style="background:var(--c3)" aria-label="c3"></button><button class="pf-sw" data-c="var(--c6)" style="background:var(--c6)" aria-label="c6"></button></div>
  <div class="list flat mt4"><button class="list-item" data-close data-toast-vi="Mở máy ảnh (giả lập)" data-toast-en="Opening camera (simulated)" data-toast-ja="カメラを起動（シミュレーション）"><span class="lead"><i data-icon="camera"></i></span><span class="txt t1"><span data-vi="Chụp ảnh" data-en="Take photo" data-ja="写真を撮る">Chụp ảnh</span></span></button>
  <button class="list-item" data-close data-toast-vi="Mở thư viện ảnh (giả lập)" data-toast-en="Opening photo library (simulated)" data-toast-ja="フォトライブラリを開く（シミュレーション）"><span class="lead"><i data-icon="image"></i></span><span class="txt t1"><span data-vi="Chọn từ thư viện" data-en="Choose from library" data-ja="ライブラリから選択">Chọn từ thư viện</span></span></button>
  <button class="list-item" id="pfRmPhoto" data-close><span class="lead"><i data-icon="trash"></i></span><span class="txt t1"><span data-vi="Dùng chữ cái đầu của tên" data-en="Use my initial" data-ja="名前の頭文字を使う">Dùng chữ cái đầu của tên</span></span></button></div>
@@ -120,7 +120,7 @@ function L(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
 function $1(s,r){return (r||document).querySelector(s)}
 function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 
-var orig={name:'Quân Phạm',lang:TCN.params.lang,tz:'Asia/Ho_Chi_Minh',color:'#0F766E'},cur=Object.assign({},orig),other=false;
+var orig={name:'Quân Phạm',lang:TCN.params.lang,tz:'Asia/Ho_Chi_Minh',color:'var(--primary)'},cur=Object.assign({},orig),other=false;
 function tzTime(tz){try{return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz,hour12:false}).format(new Date())}catch(e){return '--:--'}}
 function offs(tz){try{var d=new Date();var f=function(z){return new Date(d.toLocaleString('en-US',{timeZone:z})).getTime()};return Math.round((f('Asia/Tokyo')-f(tz))/36e5)}catch(e){return 0}}
 function clocks(){var tz=$1('#pfTz').value;$1('#pfC1n').textContent=$1('#pfTz').options[$1('#pfTz').selectedIndex].text.split(' · ')[0].split(' (')[0];$1('#pfC1').textContent=tzTime(tz);$1('#pfC2').textContent=tzTime('Asia/Tokyo');var o=offs(tz);
@@ -147,7 +147,7 @@ function applyOther(){
   $1('#pfOther').classList.toggle('hide',!other);$1('#pfForm').classList.toggle('pf-ro',other);
   $1('#pfZone').classList.toggle('hide',other);$1('#pfBar').classList.toggle('off',other);$1('#pfCam').classList.toggle('hide',other);
   $1('#pfAvBtn').style.pointerEvents=other?'none':'';
-  if(other){$1('#pfName').value='田中 優子';$1('#pfMail').textContent='tanaka@example.com';$1('#pfTz').value='Asia/Tokyo';$1('#pfAv').style.background='#2563EB';$1('#pfAv').textContent='田';$1('#pfTitle').textContent='田中 優子';$1('#pfMailH').textContent=L('Hiển thị tên và ảnh cho thành viên cùng không gian.','Teammates in your workspace see name and photo.','同じワークスペースのメンバーに名前と写真が表示されます。');$a('#pfForm input,#pfForm select,#pfForm button').forEach(function(x){x.setAttribute('tabindex','-1')});$1('#pfRole').className='role-badge editor';$1('#pfRole').textContent=L('Người chỉnh sửa','Editor','編集者')}
+  if(other){$1('#pfName').value='田中 優子';$1('#pfMail').textContent='tanaka@example.com';$1('#pfTz').value='Asia/Tokyo';$1('#pfAv').style.background='var(--c2)';$1('#pfAv').textContent='田';$1('#pfTitle').textContent='田中 優子';$1('#pfMailH').textContent=L('Hiển thị tên và ảnh cho thành viên cùng không gian.','Teammates in your workspace see name and photo.','同じワークスペースのメンバーに名前と写真が表示されます。');$a('#pfForm input,#pfForm select,#pfForm button').forEach(function(x){x.setAttribute('tabindex','-1')});$1('#pfRole').className='role-badge editor';$1('#pfRole').textContent=L('Người chỉnh sửa','Editor','編集者')}
   else{$1('#pfRole').className='role-badge owner';$1('#pfRole').textContent=L('Chủ sở hữu','Owner','オーナー')}
   if(TCN.params.state==='error'&&!other){$1('#pfName').value='';validate();dirty()}
 }

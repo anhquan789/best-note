@@ -218,7 +218,7 @@ CT.drawFrame=function(cv,st,fid,o){
       x.font='600 '+fs+'px system-ui,sans-serif';
       words.forEach(function(wd){var t=cur2?cur2+' '+wd:wd;if(x.measureText(t).width>w2-pad2*2&&cur2){ln.push(cur2);cur2=wd}else cur2=t});if(cur2)ln.push(cur2);
       var hh=pad2*2+ln.length*(fs+8);
-      x.shadowColor='rgba(0,0,0,.18)';x.shadowBlur=14;x.shadowOffsetY=5;
+      x.shadowColor='var(--shadow)';x.shadowBlur=14;x.shadowOffsetY=5;
       x.fillStyle=n.color||'#FDEFD0';x.beginPath();x.roundRect?x.roundRect(n.x,n.y,w2,hh,12):x.rect(n.x,n.y,w2,hh);x.fill();
       x.shadowColor='transparent';x.fillStyle='#1B2024';x.textBaseline='top';
       ln.forEach(function(t,i){x.fillText(t,n.x+pad2,n.y+pad2+i*(fs+8))});

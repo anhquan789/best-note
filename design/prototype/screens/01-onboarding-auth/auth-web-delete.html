@@ -30,17 +30,17 @@
 .au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
 .au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
 @keyframes au-draw{to{stroke-dashoffset:0}}
-.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-logo{filter:drop-shadow(0 10px 22px color-mix(in srgb, var(--primary) 28%, transparent));max-width:none}
 .au-rise{animation:au-rise .6s var(--ease) both}
 @keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
 @keyframes au-rot{to{transform:rotate(360deg)}}
 .au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
 .au-prov:active,.au-prov.press{transform:scale(.97)}
-.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
-.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
-:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
-:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov.google{background:var(--white);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line),var(--shadow-1)}
+.au-prov.apple{background:var(--black);color:var(--white);box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:var(--brand-google-bg);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line)}
+:root[data-theme="dark"] .au-prov.apple{background:var(--white);color:var(--black)}
 .au-prov[disabled]{opacity:.55;pointer-events:none}
 .au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 .au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
@@ -59,9 +59,9 @@
 .au-shake{animation:au-shake .42s ease}
 @keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
-.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.on{background:var(--success);color:var(--on-color);transform:scale(1.08)}
 .au-tick.run{background:transparent;color:var(--primary)}
-.au-tick.fail{background:var(--danger);color:#fff}
+.au-tick.fail{background:var(--danger);color:var(--on-color)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 :root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
 
@@ -83,7 +83,7 @@
 .wd-tl li.on{color:var(--ink)}.wd-tl li.done{color:var(--ink-2)}
 .wd-pane{animation:au-rise .4s var(--ease) both}
 .wd-ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
-.wd-big{width:76px;height:76px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.wd-big{width:76px;height:76px;border-radius:50%;background:var(--success);color:var(--on-color);display:flex;align-items:center;justify-content:center;margin:0 auto}
 .wd-ref{display:flex;align-items:center;gap:var(--s2);justify-content:center;flex-wrap:wrap;background:var(--surface-2);border-radius:var(--r-md);padding:var(--s2) var(--s3)}.wd-ref b{font-family:var(--font-mono)}
 .wd-foot{display:flex;gap:var(--s4);align-items:center;justify-content:center;padding:var(--s4);flex-wrap:wrap}
 .lo-l{text-align:center;white-space:normal}
@@ -120,7 +120,7 @@
    <h2 class="t-title"><span data-vi="2. Xác minh bạn là chủ tài khoản" data-en="2. Verify you own the account" data-ja="2. アカウントの持ち主であることを確認">2. Xác minh bạn là chủ tài khoản</span></h2>
    <p class="t-sm soft mt2"><span data-vi="Đăng nhập bằng đúng cách bạn đã dùng khi đăng ký. Chúng tôi không xóa gì nếu email không khớp." data-en="Sign in the same way you signed up. Nothing is deleted if the email doesn’t match." data-ja="登録時と同じ方法でログインしてください。メールが一致しない場合は何も削除されません。">Đăng nhập bằng đúng cách bạn đã dùng khi đăng ký. Chúng tôi không xóa gì nếu email không khớp.</span></p>
    <div class="au-note danger hide mt4" id="wdBad" role="alert"><i data-icon="alert" data-c="sm"></i><div><b><span data-vi="Không khớp — yêu cầu chưa được nhận" data-en="Doesn’t match — request not accepted" data-ja="一致しません — リクエストは受け付けられていません">Không khớp — yêu cầu chưa được nhận</span></b><br><span id="wdBadD"></span><div class="mt2"><button class="au-link" data-toast-vi="Mở email tới support@teamnotes.example (giả lập)" data-toast-en="Opening email to support@teamnotes.example (simulated)" data-toast-ja="support@teamnotes.example 宛のメールを開く（シミュレーション）"><span data-vi="Liên hệ hỗ trợ" data-en="Contact support" data-ja="サポートに連絡">Liên hệ hỗ trợ</span></button></div></div></div>
-   <div class="col mt4" style="gap:var(--s3)"><button class="au-prov google" data-p="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="lo-l"><span data-vi="Xác minh bằng Google" data-en="Verify with Google" data-ja="Googleで確認">Xác minh bằng Google</span></span></button><button class="au-prov apple" data-p="apple"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.1 8.8.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.3-.88-2.28-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span class="lo-l"><span data-vi="Xác minh bằng Apple" data-en="Verify with Apple" data-ja="Appleで確認">Xác minh bằng Apple</span></span></button></div>
+   <div class="col mt4" style="gap:var(--s3)"><button class="au-prov google" data-p="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="var(--brand-google-red)" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="var(--brand-google-blue)" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="var(--brand-google-yellow)" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="var(--brand-google-green)" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="lo-l"><span data-vi="Xác minh bằng Google" data-en="Verify with Google" data-ja="Googleで確認">Xác minh bằng Google</span></span></button><button class="au-prov apple" data-p="apple"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.1 8.8.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.3-.88-2.28-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span class="lo-l"><span data-vi="Xác minh bằng Apple" data-en="Verify with Apple" data-ja="Appleで確認">Xác minh bằng Apple</span></span></button></div>
    <button class="btn text mt2" id="wdBack1"><span data-vi="Đổi email" data-en="Change email" data-ja="メールを変更">Đổi email</span></button>
   </div>
   <div class="wd-pane hide" id="p3">

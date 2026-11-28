@@ -50,10 +50,10 @@
 (function(){
 if(!window.EC)return;
 var T=EC.T,$=EC.$,$$=EC.$$,EXTRA=[
- {id:'x1',name:'Phương Võ',short:'P',color:'#0E7490',role:'editor'},{id:'x2',name:'山本 彩',short:'山',color:'#9333EA',role:'commenter'},
- {id:'x3',name:'Tuấn Đỗ',short:'T',color:'#B45309',role:'viewer'},{id:'x4',name:'鈴木 翔',short:'鈴',color:'#15803D',role:'editor'},
- {id:'x5',name:'Thảo Bùi',short:'T',color:'#BE185D',role:'viewer'},{id:'x6',name:'高橋 美咲',short:'高',color:'#1D4ED8',role:'commenter'},
- {id:'x7',name:'Nam Lý',short:'N',color:'#475569',role:'viewer'},{id:'x8',name:'中村 大輔',short:'中',color:'#C2410C',role:'editor'}];
+ {id:'x1',name:'Phương Võ',short:'P',color:'var(--info)',role:'editor'},{id:'x2',name:'山本 彩',short:'山',color:'var(--c3)',role:'commenter'},
+ {id:'x3',name:'Tuấn Đỗ',short:'T',color:'var(--warn)',role:'viewer'},{id:'x4',name:'鈴木 翔',short:'鈴',color:'var(--success)',role:'editor'},
+ {id:'x5',name:'Thảo Bùi',short:'T',color:'var(--c4)',role:'viewer'},{id:'x6',name:'高橋 美咲',short:'高',color:'var(--c2)',role:'commenter'},
+ {id:'x7',name:'Nam Lý',short:'N',color:'var(--c8)',role:'viewer'},{id:'x8',name:'中村 大輔',short:'中',color:'var(--c5)',role:'editor'}];
 var many=TCN.params.state==='many';
 var list=[{id:'u2',st:'typing'},{id:'u3',st:'typing'},{id:'u6',st:'view'},{id:'u4',st:'view'},{id:'u5',st:'view'}];
 if(many)EXTRA.forEach(function(x){list.push({id:x.id,st:'view',x:x})});

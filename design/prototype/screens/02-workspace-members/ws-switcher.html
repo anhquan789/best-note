@@ -17,7 +17,7 @@
 <style>
 /* WS: lớp dùng chung của khu 02 */
 .ws-page{width:100%;max-width:600px;margin:0 auto}
-.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
+.ws-tile{width:var(--sz,48px);height:var(--sz,48px);border-radius:calc(var(--sz,48px)*.3);display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:800;font-size:calc(var(--sz,48px)*.42);flex:none;transition:background var(--dur-3),transform var(--dur-3) var(--ease-spring);line-height:1}
 .ws-tile svg.ic{width:52%;height:52%}
 .ws-pop{animation:wsPop var(--dur-3) var(--ease-spring)}
 @keyframes wsPop{0%{transform:scale(.72)}100%{transform:none}}
@@ -57,7 +57,7 @@ body[data-offline="1"] .ws-net{opacity:.5}
 .sw-item.off{opacity:.55}
 .sw-item.gone{max-height:0;opacity:0;padding-top:0;padding-bottom:0;min-height:0}
 .sw-item.go{transform:scale(.97)}
-.sw-badge{min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:var(--danger);color:#fff;font-weight:750;font-size:var(--t-xs);display:flex;align-items:center;justify-content:center;transition:transform var(--dur-2) var(--ease-spring),opacity var(--dur-2);flex:none}
+.sw-badge{min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:var(--danger);color:var(--on-color);font-weight:750;font-size:var(--t-xs);display:flex;align-items:center;justify-content:center;transition:transform var(--dur-2) var(--ease-spring),opacity var(--dur-2);flex:none}
 .sw-badge.out{transform:scale(0);opacity:0}
 .sw-sub{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;font-size:var(--t-xs);color:var(--ink-3)}
 .sw-list{display:flex;flex-direction:column;gap:var(--s1)}

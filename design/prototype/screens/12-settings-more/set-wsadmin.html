@@ -153,7 +153,7 @@ function canOwner(){return effRole()==='owner'}
 /* dữ liệu mẫu */
 var LINKS=[{id:'l1',ti:'Báo cáo quý 3',by:'Linh Trần',d:'12/10'},{id:'l2',ti:'Menu tiệc cuối năm',by:'Hà Lê',d:'20/10'},{id:'l3',ti:'Họp kế hoạch quý 4 (bản chỉ xem)',by:'Quân Phạm',d:'22/10'}];
 var TRASH=[{ti:'Nháp email báo giá',age:2},{ti:'Menu thử nghiệm',age:5},{ti:'Biên bản họp tuần 3',age:9},{ti:'Danh sách khách cũ',age:16},{ti:'Ý tưởng: ghi chú bằng giọng nói (bản 1)',age:24},{ti:'Bản nháp báo giá 2025',age:38},{ti:'Ghi chú thử nghiệm Kuma',age:52}];
-var PEOPLE=[{id:'u1',name:'Quân Phạm',role:'owner',color:'#0F766E',short:'Q'},{id:'u2',name:'Linh Trần',role:'admin',color:'#DB2777',short:'L'}];
+var PEOPLE=[{id:'u1',name:'Quân Phạm',role:'owner',color:'var(--primary)',short:'Q'},{id:'u2',name:'Linh Trần',role:'admin',color:'var(--c4)',short:'L'}];
 var META0={'ws.publicLinks':{who:'Linh',when:T('10:24 hôm qua','10:24 yesterday','昨日 10:24')},'ws.inviteRole':{who:'Quân',when:T('ngày 09/10','on 09/10','10/09')},'ws.trashDays':{who:'Quân',when:T('ngày 01/10','on 01/10','10/01')}};
 function META(){return AC.ls('wsMeta',{})}
 function metaOf(k){var m=META()[k];if(m)return m;return META0[k]||null}

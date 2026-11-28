@@ -30,17 +30,17 @@
 .au-sub{color:var(--ink-2);font-size:var(--t-body);line-height:1.5}
 .au-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:au-draw .9s .25s var(--ease) forwards}
 @keyframes au-draw{to{stroke-dashoffset:0}}
-.au-logo{filter:drop-shadow(0 10px 22px rgba(15,118,110,.28));max-width:none}
+.au-logo{filter:drop-shadow(0 10px 22px color-mix(in srgb, var(--primary) 28%, transparent));max-width:none}
 .au-rise{animation:au-rise .6s var(--ease) both}
 @keyframes au-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .au-spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:au-rot .8s linear infinite;flex:none}
 @keyframes au-rot{to{transform:rotate(360deg)}}
 .au-prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 var(--s5);border-radius:16px;font-weight:650;font-size:var(--t-body);position:relative;overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2),opacity var(--dur-2)}
 .au-prov:active,.au-prov.press{transform:scale(.97)}
-.au-prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}
-.au-prov.apple{background:#000;color:#fff;box-shadow:var(--shadow-1)}
-:root[data-theme="dark"] .au-prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}
-:root[data-theme="dark"] .au-prov.apple{background:#fff;color:#000}
+.au-prov.google{background:var(--white);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line),var(--shadow-1)}
+.au-prov.apple{background:var(--black);color:var(--white);box-shadow:var(--shadow-1)}
+:root[data-theme="dark"] .au-prov.google{background:var(--brand-google-bg);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line)}
+:root[data-theme="dark"] .au-prov.apple{background:var(--white);color:var(--black)}
 .au-prov[disabled]{opacity:.55;pointer-events:none}
 .au-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 .au-note{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);font-size:var(--t-sm);line-height:1.45}
@@ -59,9 +59,9 @@
 .au-shake{animation:au-shake .42s ease}
 @keyframes au-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .au-tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);transition:background var(--dur-2),color var(--dur-2),transform var(--dur-2) var(--ease-spring)}
-.au-tick.on{background:var(--success);color:#fff;transform:scale(1.08)}
+.au-tick.on{background:var(--success);color:var(--on-color);transform:scale(1.08)}
 .au-tick.run{background:transparent;color:var(--primary)}
-.au-tick.fail{background:var(--danger);color:#fff}
+.au-tick.fail{background:var(--danger);color:var(--on-color)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 :root[data-motion="reduce"] *{animation-duration:.001ms!important;animation-iteration-count:1!important}
 
@@ -88,16 +88,16 @@
 
  <div class="section-h" style="padding-left:0"><span data-vi="Cần xử lý" data-en="Needs action" data-ja="対応が必要">Cần xử lý</span></div>
  <div class="col" style="gap:var(--s3)">
-  <div class="ow-card" data-w="w1"><div class="row" style="gap:var(--s3)"><span class="ws-badge" style="background:#0F766E">H</span><div class="grow"><div class="bold">Studio Hoa Mai</div><div class="t-xs muted"><span data-vi="6 thành viên · bạn là chủ sở hữu" data-en="6 members · you are the owner" data-ja="メンバー6人・あなたがオーナー">6 thành viên · bạn là chủ sở hữu</span></div></div><span class="badge warn ow-st"></span></div>
+  <div class="ow-card" data-w="w1"><div class="row" style="gap:var(--s3)"><span class="ws-badge" style="background:var(--primary)">H</span><div class="grow"><div class="bold">Studio Hoa Mai</div><div class="t-xs muted"><span data-vi="6 thành viên · bạn là chủ sở hữu" data-en="6 members · you are the owner" data-ja="メンバー6人・あなたがオーナー">6 thành viên · bạn là chủ sở hữu</span></div></div><span class="badge warn ow-st"></span></div>
    <div class="ow-acts"><button class="btn tonal sm" data-go="SCR-WS-TRANSFER"><i data-icon="crown" data-c="sm"></i><span data-vi="Chuyển quyền" data-en="Transfer ownership" data-ja="オーナーを譲渡">Chuyển quyền</span></button><button class="btn danger-soft sm" data-go="SCR-WS-DELETE"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa không gian" data-en="Delete workspace" data-ja="ワークスペースを削除">Xóa không gian</span></button></div>
    <button class="ow-demo t-xs" data-demo="w1"><span data-vi="Giả lập: đã xử lý xong" data-en="Simulate: done" data-ja="シミュレーション：対応済み">Giả lập: đã xử lý xong</span></button></div>
-  <div class="ow-card" data-w="w4"><div class="row" style="gap:var(--s3)"><span class="ws-badge" style="background:#CA8A04">G</span><div class="grow"><div class="bold">Góc riêng của Quân</div><div class="t-xs muted"><span data-vi="Chỉ có mình bạn · sẽ bị xóa cùng tài khoản" data-en="Just you · will be deleted with your account" data-ja="あなた一人・アカウントと一緒に削除">Chỉ có mình bạn · sẽ bị xóa cùng tài khoản</span></div></div><span class="badge warn ow-st"></span></div>
+  <div class="ow-card" data-w="w4"><div class="row" style="gap:var(--s3)"><span class="ws-badge" style="background:var(--c6)">G</span><div class="grow"><div class="bold">Góc riêng của Quân</div><div class="t-xs muted"><span data-vi="Chỉ có mình bạn · sẽ bị xóa cùng tài khoản" data-en="Just you · will be deleted with your account" data-ja="あなた一人・アカウントと一緒に削除">Chỉ có mình bạn · sẽ bị xóa cùng tài khoản</span></div></div><span class="badge warn ow-st"></span></div>
    <label class="row ow-ack" style="gap:var(--s2)"><span class="check-hit"><span class="check" id="owAck" role="checkbox" aria-checked="false" tabindex="0"><i data-icon="check" data-c="sm"></i></span></span><span class="t-sm"><span data-vi="Tôi hiểu không gian này và 12 ghi chú sẽ bị xóa" data-en="I understand this workspace and its 12 notes will be deleted" data-ja="このワークスペースと12件のノートが削除されることを理解しました">Tôi hiểu không gian này và 12 ghi chú sẽ bị xóa</span></span></label></div>
  </div>
  <div class="section-h" style="padding-left:0"><span data-vi="Bạn chỉ là thành viên — không cần làm gì" data-en="You’re a member — nothing to do" data-ja="メンバーのため、操作は不要">Bạn chỉ là thành viên — không cần làm gì</span></div>
  <div class="list" style="margin:0">
-  <div class="list-item"><span class="ws-badge" style="background:#7C3AED">K</span><div class="txt"><div class="t1">Kuma 開発チーム</div><div class="t2"><span data-vi="Bạn bị loại; nội dung ở lại cho team" data-en="You’re removed; content stays with the team" data-ja="退出します。内容はチームに残ります">Bạn bị loại; nội dung ở lại cho team</span></div></div><span class="role-badge editor"><span data-vi="Người chỉnh sửa" data-en="Editor" data-ja="編集者">Người chỉnh sửa</span></span></div>
-  <div class="list-item"><span class="ws-badge" style="background:#EA580C">G</span><div class="txt"><div class="t1">Gia đình</div><div class="t2"><span data-vi="Bạn bị loại; nội dung ở lại cho team" data-en="You’re removed; content stays with the team" data-ja="退出します。内容はチームに残ります">Bạn bị loại; nội dung ở lại cho team</span></div></div><span class="role-badge admin"><span data-vi="Quản trị viên" data-en="Admin" data-ja="管理者">Quản trị viên</span></span></div>
+  <div class="list-item"><span class="ws-badge" style="background:var(--c3)">K</span><div class="txt"><div class="t1">Kuma 開発チーム</div><div class="t2"><span data-vi="Bạn bị loại; nội dung ở lại cho team" data-en="You’re removed; content stays with the team" data-ja="退出します。内容はチームに残ります">Bạn bị loại; nội dung ở lại cho team</span></div></div><span class="role-badge editor"><span data-vi="Người chỉnh sửa" data-en="Editor" data-ja="編集者">Người chỉnh sửa</span></span></div>
+  <div class="list-item"><span class="ws-badge" style="background:var(--c5)">G</span><div class="txt"><div class="t1">Gia đình</div><div class="t2"><span data-vi="Bạn bị loại; nội dung ở lại cho team" data-en="You’re removed; content stays with the team" data-ja="退出します。内容はチームに残ります">Bạn bị loại; nội dung ở lại cho team</span></div></div><span class="role-badge admin"><span data-vi="Quản trị viên" data-en="Admin" data-ja="管理者">Quản trị viên</span></span></div>
  </div>
  </div>
  <div id="owNone" class="hide"><div class="au-note ok"><i data-icon="check" data-c="sm"></i><span><span data-vi="Bạn không phải chủ sở hữu của không gian nào. Bạn chỉ bị loại khỏi các không gian, nội dung ở lại cho team — không cần chuyển quyền." data-en="You don’t own any workspace. You’ll just be removed from them and your content stays — no transfer needed." data-ja="どのワークスペースのオーナーでもありません。退出するだけで、内容はチームに残ります。譲渡は不要です。">Bạn không phải chủ sở hữu của không gian nào. Bạn chỉ bị loại khỏi các không gian, nội dung ở lại cho team — không cần chuyển quyền.</span></span></div></div>

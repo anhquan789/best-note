@@ -110,6 +110,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double s1 = 4, s2 = 8, s3 = 12, s4 = 16, s5 = 20, s6 = 24, s8 = 32, s10 = 40;
   static const double rSm = 8, rMd = 12, rLg = 16, rXl = 24;
   static const double touch = 48;
+  /// Trung tính cố định, không đổi theo theme (--white / --black trong tokens.css).
+  static const Color white = Color(0xFFFFFFFF), black = Color(0xFF000000);
 
   // Bóng đổ dựng từ token, khớp --shadow-1/2/3 của prototype.
   List<BoxShadow> get elev1 => [

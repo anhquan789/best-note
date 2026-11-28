@@ -116,7 +116,7 @@ BD.drawNote=function(ctx,st,o){
   var sc=o.scale==null?1:o.scale;
   ctx.globalAlpha=a;
   ctx.translate(x+W/2,y+h/2);if(sc!==1)ctx.scale(sc,sc);ctx.translate(-W/2,-h/2);
-  ctx.shadowColor='rgba(20,24,28,.16)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;
+  ctx.shadowColor='var(--shadow)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;
   ctx.fillStyle=BD.noteBg(st.color);rr(ctx,0,0,W,h,12);ctx.fill();
   ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   ctx.fillStyle=BD.cssVar('--ink')||'#1B2024';ctx.textBaseline='top';

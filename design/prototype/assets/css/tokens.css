@@ -45,6 +45,14 @@
   --brand-google-bg:#FFFFFF; --brand-google-fg:#1F1F1F; --brand-google-line:#DADCE0;
   --brand-apple-bg:#000000; --brand-apple-fg:#FFFFFF;
   --brand-google-red:#EA4335; --brand-google-blue:#4285F4; --brand-google-yellow:#FBBC05; --brand-google-green:#34A853;
+  /* Trung tính cố định — không đổi theo theme (mã QR, nút gạt, lớp phủ trên ảnh/video) */
+  --white:#FFFFFF; --black:#000000;
+  /* Bên thứ ba / giả lập UI hệ điều hành — theo guideline từng hãng, không đổi theo theme app */
+  --brand-google-ink:#202124; --brand-google-ink2:#3C4043; --brand-google-ink3:#5F6368; --brand-gcal:#1A73E8;
+  --brand-zalo:#0068FF; --brand-line:#06C755; --brand-line-bg:#7C93B9; --brand-messenger:#1A82FB;
+  --brand-play:#01875F; --brand-ios-blue:#0A60D8; --brand-ios-green:#34C759; --brand-ios-gray:#8E8E93;
+  --brand-ios-bg:#F2F2F7; --brand-ios-ink:#111111; --brand-ios-dark:#2C2C2E;
+  --brand-md-primary:#6750A4; --brand-md-dark:#312F38;
   --shadow-1:0 1px 2px rgba(20,24,28,.08),0 1px 1px rgba(20,24,28,.04);
   --shadow-2:0 6px 20px rgba(20,24,28,.12),0 2px 6px rgba(20,24,28,.06);
   --shadow-3:0 16px 48px rgba(20,24,28,.22);
@@ -66,6 +74,7 @@
   --brand-google-bg:#131314; --brand-google-fg:#E3E3E3; --brand-google-line:#8E918F;
   --brand-apple-bg:#FFFFFF; --brand-apple-fg:#000000;
   --shadow-1:0 1px 2px rgba(0,0,0,.5); --shadow-2:0 8px 24px rgba(0,0,0,.5); --shadow-3:0 18px 50px rgba(0,0,0,.65);
+  --brand-md-primary:#D0BCFF;
   --c1:#3FC1B3; --c2:#7AA7FF; --c3:#B79BFF; --c4:#FF8CC1; --c5:#FF9B66; --c6:#E6C14D; --c7:#6FD98C; --c8:#A5B4C4;
   color-scheme: dark;
 }
