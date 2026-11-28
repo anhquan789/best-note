@@ -42,7 +42,7 @@ class _NotesPageState extends State<NotesPage> {
           children: [
             Column(
               children: [
-                const NotesAppBar(workspaceName: 'Studio Hoa Mai', workspaceInitial: 'H', workspaceColor: Color(0xFF0F766E)),
+                NotesAppBar(workspaceName: 'Studio Hoa Mai', workspaceInitial: 'H', workspaceColor: context.tokens.eventColors[0]),
                 Expanded(
                   child: ListView(
                     padding: EdgeInsets.zero,
@@ -89,10 +89,7 @@ class _Fab extends StatelessWidget {
           decoration: BoxDecoration(
             color: t.primary,
             borderRadius: BorderRadius.circular(18),
-            boxShadow: const [
-              BoxShadow(color: Color(0x1F14181C), offset: Offset(0, 6), blurRadius: 20),
-              BoxShadow(color: Color(0x0F14181C), offset: Offset(0, 2), blurRadius: 6),
-            ],
+            boxShadow: t.elev2,
           ),
           alignment: Alignment.center,
           child: AppIcon('plus', color: t.primaryInk),

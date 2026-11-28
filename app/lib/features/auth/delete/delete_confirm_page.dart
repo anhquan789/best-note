@@ -62,7 +62,7 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
                   height: 40,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: _verified ? t.success : t.surface3, shape: BoxShape.circle),
-                  child: _verified ? const AppIcon('check', color: Colors.white) : AppIcon.sm('shield', color: t.ink2),
+                  child: _verified ? AppIcon('check', color: t.onColor) : AppIcon.sm('shield', color: t.ink2),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -136,7 +136,7 @@ class ReauthGoogleButton extends StatelessWidget {
             color: t.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: t.line, width: 1.5),
-            boxShadow: const [BoxShadow(color: Color(0x1414181C), offset: Offset(0, 1), blurRadius: 2)],
+            boxShadow: t.elev1,
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             ProviderButton.mark(),
@@ -161,7 +161,7 @@ class _Stepper extends StatelessWidget {
           height: 28,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: done ? t.success : t.surface3, shape: BoxShape.circle),
-          child: done ? AppIcon('check', size: 16, color: Colors.white) : Text(n, style: ts(active ? t.ink : t.ink3, 13, w: FontWeight.w800)),
+          child: done ? AppIcon('check', size: 16, color: t.onColor) : Text(n, style: ts(active ? t.ink : t.ink3, 13, w: FontWeight.w800)),
         );
     return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
       dot('1', verified, !verified),

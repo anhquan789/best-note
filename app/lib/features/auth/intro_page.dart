@@ -129,15 +129,15 @@ BoxDecoration _cardDeco(AppTokens t) => BoxDecoration(
       color: t.surface,
       borderRadius: BorderRadius.circular(18),
       border: Border.all(color: t.line),
-      boxShadow: const [BoxShadow(color: Color(0x1F14181C), offset: Offset(0, 6), blurRadius: 20)],
+      boxShadow: t.elev2,
     );
 
-Widget _avatar(String s, Color c, {double size = 28}) => Container(
+Widget _avatar(AppTokens t, String s, Color c, {double size = 28}) => Container(
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: c, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 2)),
-      child: Text(s, style: ts(Colors.white, 11, w: FontWeight.w800)),
+      decoration: BoxDecoration(color: c, shape: BoxShape.circle, border: Border.all(color: t.surface, width: 2)),
+      child: Text(s, style: ts(t.onColor, 11, w: FontWeight.w800)),
     );
 
 class _ArtCollab extends StatelessWidget {
@@ -158,8 +158,8 @@ class _ArtCollab extends StatelessWidget {
               width: 46,
               height: 28,
               child: Stack(children: [
-                Positioned(left: 0, child: _avatar('L', const Color(0xFFDB2777))),
-                Positioned(left: 18, child: _avatar('田', const Color(0xFF2563EB))),
+                Positioned(left: 0, child: _avatar(t, 'L', t.eventColors[3])),
+                Positioned(left: 18, child: _avatar(t, '田', t.eventColors[1])),
               ]),
             ),
             const SizedBox(width: 6),

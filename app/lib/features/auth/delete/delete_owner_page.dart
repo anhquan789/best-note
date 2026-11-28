@@ -65,7 +65,7 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
           _Card(
             t: t,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _WsHead(t: t, letter: 'H', color: const Color(0xFF0F766E), name: 'Studio Hoa Mai', sub: '6 thành viên · bạn là chủ sở hữu', done: _wsDone),
+              _WsHead(t: t, letter: 'H', color: t.eventColors[0], name: 'Studio Hoa Mai', sub: '6 thành viên · bạn là chủ sở hữu', done: _wsDone),
               const SizedBox(height: 14),
               Row(children: [
                 Expanded(child: PillButton(label: 'Chuyển quyền', kind: BtnKind.tonal, leading: 'crown', small: true, height: 44, onTap: () => setState(() => _wsDone = true))),
@@ -78,7 +78,7 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
           _Card(
             t: t,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _WsHead(t: t, letter: 'G', color: const Color(0xFFCA8A04), name: 'Góc riêng của Quân', sub: 'Chỉ có mình bạn · sẽ bị xóa cùng tài khoản', done: _soloDone),
+              _WsHead(t: t, letter: 'G', color: t.eventColors[5], name: 'Góc riêng của Quân', sub: 'Chỉ có mình bạn · sẽ bị xóa cùng tài khoản', done: _soloDone),
               const SizedBox(height: 10),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -109,12 +109,12 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
           const SizedBox(height: 10),
           _Card(
             t: t,
-            child: _WsHead(t: t, letter: 'K', color: const Color(0xFF7C3AED), name: 'Kuma 開発チーム', sub: 'Bạn bị loại; nội dung ở lại cho team', role: 'Người chỉnh sửa'),
+            child: _WsHead(t: t, letter: 'K', color: t.eventColors[2], name: 'Kuma 開発チーム', sub: 'Bạn bị loại; nội dung ở lại cho team', role: 'Người chỉnh sửa'),
           ),
           const SizedBox(height: 14),
           _Card(
             t: t,
-            child: _WsHead(t: t, letter: 'G', color: const Color(0xFFEA580C), name: 'Gia đình', sub: 'Bạn bị loại; nội dung ở lại cho team', role: 'Quản trị viên'),
+            child: _WsHead(t: t, letter: 'G', color: t.eventColors[4], name: 'Gia đình', sub: 'Bạn bị loại; nội dung ở lại cho team', role: 'Quản trị viên'),
           ),
         ],
       ),
@@ -157,7 +157,7 @@ class _WsHead extends StatelessWidget {
         height: 40,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
-        child: Text(letter, style: ts(Colors.white, 15, w: FontWeight.w800)),
+        child: Text(letter, style: ts(t.onColor, 15, w: FontWeight.w800)),
       ),
       const SizedBox(width: 12),
       Expanded(

@@ -159,7 +159,7 @@ class _LegalPageState extends State<LegalPage> {
                         decoration: BoxDecoration(
                           color: k == _tab ? t.surface : Colors.transparent,
                           borderRadius: BorderRadius.circular(999),
-                          boxShadow: k == _tab ? const [BoxShadow(color: Color(0x1414181C), offset: Offset(0, 1), blurRadius: 2)] : null,
+                          boxShadow: k == _tab ? t.elev1 : null,
                         ),
                         child: Text(label, style: ts(k == _tab ? t.ink : t.ink2, 14, w: FontWeight.w700)),
                       ),

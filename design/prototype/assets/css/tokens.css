@@ -38,6 +38,13 @@
   --warn:#B26A00; --warn-soft:#FFF0D6;
   --info:#1D5FBF; --info-soft:#E1ECFB;
   --scrim:rgba(20,24,28,.45);
+  --shadow:rgba(20,24,28,.12);          /* màu bóng đổ thường */
+  --shadow-strong:rgba(20,24,28,.22);   /* màu bóng đổ đậm (sheet, popup) */
+  --on-color:#FFFFFF;                   /* chữ/icon trên nền màu (success, danger, primary...) */
+  /* Màu thương hiệu bên thứ ba — bắt buộc theo guideline Google/Apple, không đổi theo theme app */
+  --brand-google-bg:#FFFFFF; --brand-google-fg:#1F1F1F; --brand-google-line:#DADCE0;
+  --brand-apple-bg:#000000; --brand-apple-fg:#FFFFFF;
+  --brand-google-red:#EA4335; --brand-google-blue:#4285F4; --brand-google-yellow:#FBBC05; --brand-google-green:#34A853;
   --shadow-1:0 1px 2px rgba(20,24,28,.08),0 1px 1px rgba(20,24,28,.04);
   --shadow-2:0 6px 20px rgba(20,24,28,.12),0 2px 6px rgba(20,24,28,.06);
   --shadow-3:0 16px 48px rgba(20,24,28,.22);
@@ -55,6 +62,9 @@
   --danger:#FF8A80; --danger-soft:#3E1F1D; --success:#81C784; --success-soft:#1D3320;
   --warn:#FFB74D; --warn-soft:#3A2C12; --info:#8AB4F8; --info-soft:#1B2B45;
   --scrim:rgba(0,0,0,.6);
+  --shadow:rgba(0,0,0,.5); --shadow-strong:rgba(0,0,0,.65); --on-color:#0B1114;
+  --brand-google-bg:#131314; --brand-google-fg:#E3E3E3; --brand-google-line:#8E918F;
+  --brand-apple-bg:#FFFFFF; --brand-apple-fg:#000000;
   --shadow-1:0 1px 2px rgba(0,0,0,.5); --shadow-2:0 8px 24px rgba(0,0,0,.5); --shadow-3:0 18px 50px rgba(0,0,0,.65);
   --c1:#3FC1B3; --c2:#7AA7FF; --c3:#B79BFF; --c4:#FF8CC1; --c5:#FF9B66; --c6:#E6C14D; --c7:#6FD98C; --c8:#A5B4C4;
   color-scheme: dark;

@@ -1,0 +1,241 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/brand_colors.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import 'widgets/auth_widgets.dart';
+
+/// SCR-AUTH-SESSION-EXPIRED — vòng đếm ngược rồi khóa lại; `deleted` = tài khoản đã bị xóa.
+/// TODO(M1): "Tiếp tục với …" gọi đăng nhập lại Firebase thật; hiện vào thẳng /notes.
+class SessionExpiredPage extends StatefulWidget {
+  const SessionExpiredPage({super.key, this.deleted = false});
+  final bool deleted;
+
+  @override
+  State<SessionExpiredPage> createState() => _SessionExpiredPageState();
+}
+
+class _SessionExpiredPageState extends State<SessionExpiredPage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _arc = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2000),
+  );
+  Timer? _lockTimer;
+  bool _closed = false, _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _replay();
+  }
+
+  void _replay() {
+    _lockTimer?.cancel();
+    setState(() => _closed = false);
+    _arc.value = 1;
+    Future<void>.delayed(const Duration(milliseconds: 120), () {
+      if (mounted) _arc.animateTo(0, curve: Curves.easeOut);
+    });
+    _lockTimer = Timer(const Duration(milliseconds: 2300), () {
+      if (mounted) setState(() => _closed = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _lockTimer?.cancel();
+    _arc.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final d = widget.deleted;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final gFg = BrandPalette.googleFg(dark);
+    return Scaffold(
+      backgroundColor: t.bg,
+      body: AuthStage(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 56, 20, 24),
+          child: Column(
+            children: [
+              GestureDetector(
+                onTap: _replay,
+                child: SizedBox(
+                  width: 132,
+                  height: 132,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SizedBox(
+                        width: 132,
+                        height: 132,
+                        child: AnimatedBuilder(
+                          animation: _arc,
+                          builder: (_, _) => CircularProgressIndicator(
+                            value: _arc.value,
+                            strokeWidth: 8 * 132 / 120,
+                            strokeCap: StrokeCap.round,
+                            color: t.warn,
+                            backgroundColor: t.surface3,
+                          ),
+                        ),
+                      ),
+                      AnimatedScale(
+                        scale: _closed ? 1.08 : 1,
+                        duration: const Duration(milliseconds: 340),
+                        curve: Curves.elasticOut,
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 340),
+                          width: 64,
+                          height: 64,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: _closed ? t.dangerSoft : t.warnSoft,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: AppIcon(
+                            d ? 'x' : (_closed ? 'lock' : 'unlock'),
+                            size: 32,
+                            color: _closed ? t.danger : t.warn,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                d
+                    ? 'Tài khoản không còn tồn tại'
+                    : 'Phiên đăng nhập đã hết hạn',
+                textAlign: TextAlign.center,
+                style: ts(t.ink, 26, w: FontWeight.w800, h: 1.12, ls: -0.7),
+              ),
+              const SizedBox(height: 8),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 300),
+                child: Text(
+                  d
+                      ? 'Tài khoản này đã bị xóa nên không thể vào tiếp. Bạn có thể đăng nhập bằng tài khoản khác.'
+                      : 'Hãy đăng nhập lại để tiếp tục. Chỉ mất vài giây.',
+                  textAlign: TextAlign.center,
+                  style: ts(t.ink2, 16, h: 1.5),
+                ),
+              ),
+              const SizedBox(height: 20),
+              if (!d) ...[
+                const NoteBox(
+                  tone: NoteTone.ok,
+                  icon: 'shield',
+                  text: 'Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại.',
+                ),
+                const SizedBox(height: 20),
+                GestureDetector(
+                  onTap: _busy
+                      ? null
+                      : () {
+                          setState(() => _busy = true);
+                          final router = GoRouter.of(context);
+                          Future<void>.delayed(
+                            const Duration(milliseconds: 1300),
+                            () {
+                              if (mounted) router.go('/notes');
+                            },
+                          );
+                        },
+                  child: Container(
+                    height: 54,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    decoration: BoxDecoration(
+                      color: BrandPalette.googleBg(dark),
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: BrandPalette.googleLine(dark),
+                          spreadRadius: 1.5,
+                        ),
+                        ...t.elev1,
+                      ],
+                    ),
+                    child: _busy
+                        ? Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.5,
+                                  color: gFg,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Text(
+                                'Đang đăng nhập…',
+                                style: ts(gFg, 16, w: FontWeight.w700),
+                              ),
+                            ],
+                          )
+                        : Row(
+                            children: [
+                              ProviderButton.mark(),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Tiếp tục với',
+                                      style: ts(
+                                        gFg.withValues(alpha: .7),
+                                        14,
+                                        h: 1.1,
+                                      ),
+                                    ),
+                                    Text(
+                                      'quan@example.com',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: ts(
+                                        gFg,
+                                        16,
+                                        w: FontWeight.w700,
+                                        h: 1.2,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              PillButton(
+                label: d ? 'Về màn hình đăng nhập' : 'Dùng cách đăng nhập khác',
+                kind: d ? BtnKind.primary : BtnKind.tonal,
+                onTap: () => context.go('/login'),
+              ),
+              const SizedBox(height: 20),
+              if (!d)
+                Text(
+                  'Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.',
+                  textAlign: TextAlign.center,
+                  style: ts(t.ink3, 12),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
+import 'logout_sheet.dart';
 import 'widgets/auth_widgets.dart';
 
 /// SCR-AUTH-PROFILE — hồ sơ người dùng (vào từ Cài đặt).
@@ -84,7 +85,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             decoration: BoxDecoration(
                               color: t.surface,
                               shape: BoxShape.circle,
-                              boxShadow: const [BoxShadow(color: Color(0x2914181C), offset: Offset(0, 2), blurRadius: 8)],
+                              boxShadow: t.elev2,
                             ),
                             child: Center(child: AppIcon.sm('camera', color: t.ink)),
                           ),
@@ -149,7 +150,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               decoration: BoxDecoration(
                                 color: i == _lang ? t.surface : Colors.transparent,
                                 borderRadius: BorderRadius.circular(999),
-                                boxShadow: i == _lang ? const [BoxShadow(color: Color(0x1414181C), offset: Offset(0, 1), blurRadius: 2)] : null,
+                                boxShadow: i == _lang ? t.elev1 : null,
                               ),
                               child: Text(['Tiếng Việt', 'English', '日本語'][i], style: ts(i == _lang ? t.ink : t.ink2, 15, w: FontWeight.w700)),
                             ),
@@ -175,7 +176,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: 28),
                   Text('TÀI KHOẢN', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
                   const SizedBox(height: 10),
-                  PillButton(label: 'Đăng xuất', kind: BtnKind.outline, onTap: () => context.go('/welcome')),
+                  PillButton(label: 'Đăng xuất', kind: BtnKind.outline, onTap: () => showLogoutSheet(context)),
                   const SizedBox(height: 12),
                   PillButton(label: 'Xóa tài khoản', kind: BtnKind.dangerSoft, onTap: () => context.push('/delete/info')),
                 ],

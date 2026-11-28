@@ -6,12 +6,11 @@
 <title>Yêu cầu xóa tài khoản — Team Calendar Notes</title>
 <!-- SCR-AUTH-WEB-DELETE. Giao diện theo design/prototype/screens/01-onboarding-auth/auth-web-delete.html.
      TODO(M1): bước 2 dùng Firebase Auth (Google/Apple popup) và bước 3 gọi Cloud Function requestAccountDeletion. Hiện mô phỏng. -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<script>/* tokens.css đổi theme qua data-theme; theo hệ điều hành */
+try{if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}
+</script>
 <style>
-:root{--font:system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP","Noto Sans",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
---bg:#FAF8F4;--surface:#fff;--surface-2:#F3F0EA;--surface-3:#E9E5DD;--ink:#1B2024;--ink-2:#4A545C;--ink-3:#7A858D;--line:#E3DED5;
---primary:#0F766E;--primary-ink:#fff;--primary-soft:#D9F0EC;--danger:#C62828;--danger-soft:#FBE3E1;--success:#2E7D32;--success-soft:#E1F2E2;--warn:#B26A00;--warn-soft:#FFF0D6;--info:#1D5FBF;--info-soft:#E1ECFB;
---shadow-1:0 1px 2px rgba(20,24,28,.08);--shadow-2:0 6px 20px rgba(20,24,28,.12),0 2px 6px rgba(20,24,28,.06);color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121518;--surface:#1B1F23;--surface-2:#242A2F;--surface-3:#2E353B;--ink:#ECEFF1;--ink-2:#B4BDC4;--ink-3:#8C979F;--line:#2E353B;--primary:#3FC1B3;--primary-ink:#06201D;--primary-soft:#173A36;--danger:#FF8A80;--danger-soft:#3E1F1D;--success:#81C784;--success-soft:#1D3320;--warn:#FFB74D;--warn-soft:#3A2C12;--info:#8AB4F8;--info-soft:#1B2B45;color-scheme:dark}}
 *{box-sizing:border-box}html,body{margin:0}
 body{font-family:var(--font);background:var(--surface-2);color:var(--ink);line-height:1.45;font-size:16px}
 button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
@@ -31,11 +30,10 @@ label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}
 .input{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);outline:none}.input:focus{border-color:var(--primary)}
 .hint{display:block;font-size:12px;min-height:16px;margin-top:4px;color:var(--danger)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:999px;font-weight:700;background:var(--primary);color:var(--primary-ink)}
-.btn.tonal{background:var(--primary-soft);color:var(--primary)}.btn.danger{background:var(--danger);color:#fff}.btn.text{background:none;color:var(--primary);margin-top:8px}
+.btn.tonal{background:var(--primary-soft);color:var(--primary)}.btn.danger{background:var(--danger);color:var(--on-color)}.btn.text{background:none;color:var(--primary);margin-top:8px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .prov{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;border-radius:16px;font-weight:650;margin-top:12px}
-.prov.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1.5px #dadce0,var(--shadow-1)}.prov.apple{background:#000;color:#fff}
-@media(prefers-color-scheme:dark){.prov.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1.5px #8e918f}.prov.apple{background:#fff;color:#000}}
+.prov.google{background:var(--brand-google-bg);color:var(--brand-google-fg);box-shadow:inset 0 0 0 1.5px var(--brand-google-line),var(--shadow-1)}.prov.apple{background:var(--brand-apple-bg);color:var(--brand-apple-fg)}
 .note{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;background:var(--surface-2);color:var(--ink-2);font-size:14px}
 .note.info{background:var(--info-soft);color:var(--info)}.note.ok{background:var(--success-soft);color:var(--success)}.note.warn{background:var(--warn-soft);color:var(--warn)}.note.danger{background:var(--danger-soft);color:var(--danger)}
 .link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
@@ -44,21 +42,21 @@ ol.tl{list-style:none;margin:20px 0 0;padding:0}
 .tl li::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--surface-3)}.tl li:last-child::before{display:none}
 .tl li.on{color:var(--ink)}.tl li.done{color:var(--ink-2)}
 .tick{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-3);color:var(--ink-3);font-size:12px;font-weight:700}
-.tl li.on .tick{background:var(--primary);color:var(--primary-ink)}.tl li.done .tick{background:var(--success);color:#fff}
+.tl li.on .tick{background:var(--primary);color:var(--primary-ink)}.tl li.done .tick{background:var(--success);color:var(--on-color)}
 .tl li span.tx{padding-top:2px}
 ul.l{margin:16px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
 .pane{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}.hide{display:none!important}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .chk{display:flex;align-items:center;gap:8px;margin-top:16px;cursor:pointer;font-size:14px;min-height:44px}
 .chk input{width:22px;height:22px;accent-color:var(--primary)}
-.big{width:76px;height:76px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.big{width:76px;height:76px;border-radius:50%;background:var(--success);color:var(--on-color);display:flex;align-items:center;justify-content:center;margin:0 auto}
 .tc{text-align:center}
-.ref{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;background:var(--surface-2);border-radius:12px;padding:8px 12px;margin-top:16px}.ref b{font-family:var(--mono)}.ref small{color:var(--ink-3)}
+.ref{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;background:var(--surface-2);border-radius:12px;padding:8px 12px;margin-top:16px}.ref b{font-family:var(--font-mono)}.ref small{color:var(--ink-3)}
 .bar{height:8px;background:var(--surface-3);border-radius:999px;overflow:hidden;margin-top:16px}.bar i{display:block;height:100%;width:8%;background:var(--primary)}
 .barl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:6px}
 .foot{display:flex;gap:16px;align-items:center;justify-content:center;padding:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}
 .spin{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
-dialog{border:0;border-radius:24px;padding:24px;max-width:340px;background:var(--surface);color:var(--ink);box-shadow:0 16px 48px rgba(20,24,28,.3)}dialog::backdrop{background:rgba(20,24,28,.45)}
+dialog{border:0;border-radius:24px;padding:24px;max-width:340px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-3)}dialog::backdrop{background:var(--scrim)}
 dialog h3{margin:0 0 8px;font-size:20px}dialog p{margin:0 0 20px;color:var(--ink-2)}.acts{display:flex;gap:8px;justify-content:flex-end}.acts .btn{width:auto;padding:0 20px;margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important}}
@@ -67,7 +65,7 @@ dialog h3{margin:0 0 8px;font-size:20px}dialog p{margin:0 0 20px;color:var(--ink
 <body>
 <header class="top">
   <div class="brand">
-    <svg viewBox="0 0 96 96" width="32" height="32" aria-hidden="true"><rect x="6" y="6" width="84" height="84" rx="26" fill="var(--primary)"/><rect x="24" y="26" width="48" height="46" rx="9" fill="var(--primary-ink)"/><path d="M24 36a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v3H24z" fill="#F59E0B"/><path d="M35 57l8 8 17-18" fill="none" stroke="var(--primary)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="22" r="3.4" fill="var(--primary-ink)"/><circle cx="60" cy="22" r="3.4" fill="var(--primary-ink)"/></svg>
+    <svg viewBox="0 0 96 96" width="32" height="32" aria-hidden="true"><rect x="6" y="6" width="84" height="84" rx="26" fill="var(--primary)"/><rect x="24" y="26" width="48" height="46" rx="9" fill="var(--primary-ink)"/><path d="M24 36a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v3H24z" fill="var(--accent)"/><path d="M35 57l8 8 17-18" fill="none" stroke="var(--primary)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="22" r="3.4" fill="var(--primary-ink)"/><circle cx="60" cy="22" r="3.4" fill="var(--primary-ink)"/></svg>
     Team Calendar Notes
   </div>
   <span class="grow"></span>
@@ -95,7 +93,7 @@ dialog h3{margin:0 0 8px;font-size:20px}dialog p{margin:0 0 20px;color:var(--ink
       <h2 data-i="s2t"></h2>
       <p class="t-sm" data-i="s2d"></p>
       <div class="note danger hide mt4" id="bad" role="alert"><div><b data-i="badT"></b><br><span id="badD"></span></div></div>
-      <button class="prov google" data-p="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i="vG"></span></button>
+      <button class="prov google" data-p="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path style="fill:var(--brand-google-red)" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path style="fill:var(--brand-google-blue)" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path style="fill:var(--brand-google-yellow)" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path style="fill:var(--brand-google-green)" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i="vG"></span></button>
       <button class="prov apple" data-p="apple"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.1 8.8.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.3-.88-2.28-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span data-i="vA"></span></button>
       <button class="btn text" id="back1" data-i="chg"></button>
     </div>

@@ -106,7 +106,7 @@ class _Meta extends StatelessWidget {
           height: 22,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: Color(note.by.color), shape: BoxShape.circle),
-          child: Text(note.by.short, style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w800, height: _lh)),
+          child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: 9, fontWeight: FontWeight.w800, height: _lh)),
         ),
         const SizedBox(width: 6),
         Text(note.by.displayName, style: style),

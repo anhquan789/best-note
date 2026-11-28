@@ -26,6 +26,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.infoSoft,
     required this.warn,
     required this.info,
+    required this.shadow,
+    required this.shadowStrong,
+    required this.onColor,
     required this.eventColors,
   });
 
@@ -34,6 +37,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final Color primary, primaryInk, primarySoft;
   final Color accent, accentSoft;
   final Color danger, dangerSoft, success, successSoft, warn, warnSoft, info, infoSoft;
+
+  /// Màu bóng đổ (--shadow, --shadow-strong) và chữ/icon trên nền màu (--on-color).
+  final Color shadow, shadowStrong, onColor;
 
   /// 8 màu sự kiện / thẻ (--c1…--c8).
   final List<Color> eventColors;
@@ -60,6 +66,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
     warnSoft: Color(0xFFFFF0D6),
     info: Color(0xFF1D5FBF),
     infoSoft: Color(0xFFE1ECFB),
+    shadow: Color(0x1F14181C),
+    shadowStrong: Color(0x3814181C),
+    onColor: Color(0xFFFFFFFF),
     eventColors: [
       Color(0xFF0F766E), Color(0xFF2563EB), Color(0xFF7C3AED), Color(0xFFDB2777),
       Color(0xFFEA580C), Color(0xFFCA8A04), Color(0xFF16A34A), Color(0xFF475569),
@@ -88,6 +97,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
     warnSoft: Color(0xFF3A2C12),
     info: Color(0xFF8AB4F8),
     infoSoft: Color(0xFF1B2B45),
+    shadow: Color(0x80000000),
+    shadowStrong: Color(0xA6000000),
+    onColor: Color(0xFF0B1114),
     eventColors: [
       Color(0xFF3FC1B3), Color(0xFF7AA7FF), Color(0xFFB79BFF), Color(0xFFFF8CC1),
       Color(0xFFFF9B66), Color(0xFFE6C14D), Color(0xFF6FD98C), Color(0xFFA5B4C4),
@@ -98,6 +110,17 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double s1 = 4, s2 = 8, s3 = 12, s4 = 16, s5 = 20, s6 = 24, s8 = 32, s10 = 40;
   static const double rSm = 8, rMd = 12, rLg = 16, rXl = 24;
   static const double touch = 48;
+
+  // Bóng đổ dựng từ token, khớp --shadow-1/2/3 của prototype.
+  List<BoxShadow> get elev1 => [
+        BoxShadow(color: shadow.withValues(alpha: shadow.a * .67), offset: const Offset(0, 1), blurRadius: 2),
+        BoxShadow(color: shadow.withValues(alpha: shadow.a * .33), offset: const Offset(0, 1), blurRadius: 1),
+      ];
+  List<BoxShadow> get elev2 => [
+        BoxShadow(color: shadow, offset: const Offset(0, 6), blurRadius: 20),
+        BoxShadow(color: shadow.withValues(alpha: shadow.a * .5), offset: const Offset(0, 2), blurRadius: 6),
+      ];
+  List<BoxShadow> get elev3 => [BoxShadow(color: shadowStrong, offset: const Offset(0, 16), blurRadius: 48)];
 
   @override
   AppTokens copyWith() => this;

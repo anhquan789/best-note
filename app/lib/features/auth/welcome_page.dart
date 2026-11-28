@@ -112,10 +112,7 @@ class _PhonePreview extends StatelessWidget {
         color: t.surface,
         borderRadius: BorderRadius.circular(26),
         border: Border.all(color: t.line),
-        boxShadow: const [
-          BoxShadow(color: Color(0x1F14181C), offset: Offset(0, 6), blurRadius: 20),
-          BoxShadow(color: Color(0x0F14181C), offset: Offset(0, 2), blurRadius: 6),
-        ],
+        boxShadow: t.elev2,
       ),
       child: Stack(
         children: [
@@ -131,8 +128,8 @@ class _PhonePreview extends StatelessWidget {
                       width: 26,
                       height: 26,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: const Color(0xFF0F766E), borderRadius: BorderRadius.circular(8)),
-                      child: Text('H', style: ts(Colors.white, 12, w: FontWeight.w800)),
+                      decoration: BoxDecoration(color: t.eventColors[0], borderRadius: BorderRadius.circular(8)),
+                      child: Text('H', style: ts(t.onColor, 12, w: FontWeight.w800)),
                     ),
                     const SizedBox(width: 8),
                     Expanded(child: Text('Studio Hoa Mai', style: ts(t.ink, 16, w: FontWeight.w700))),
@@ -174,7 +171,7 @@ class _PhonePreview extends StatelessWidget {
               decoration: BoxDecoration(
                 color: t.primary,
                 borderRadius: BorderRadius.circular(16),
-                boxShadow: const [BoxShadow(color: Color(0x1F14181C), offset: Offset(0, 6), blurRadius: 20)],
+                boxShadow: t.elev2,
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm('plus', color: t.primaryInk),

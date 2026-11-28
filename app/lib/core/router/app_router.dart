@@ -11,6 +11,7 @@ import '../../features/auth/intro_page.dart';
 import '../../features/auth/legal_page.dart';
 import '../../features/auth/login_page.dart';
 import '../../features/auth/profile_page.dart';
+import '../../features/auth/session_expired_page.dart';
 import '../../features/auth/welcome_page.dart';
 import '../../features/calendar/calendar_page.dart';
 import '../../features/notes/notes_page.dart';
@@ -27,6 +28,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
       GoRoute(path: '/intro', builder: (_, _) => const IntroPage()),
       GoRoute(path: '/choose', builder: (_, _) => const ChoosePage()),
+      GoRoute(path: '/session-expired', builder: (_, state) => SessionExpiredPage(deleted: state.uri.queryParameters['state'] == 'deleted')),
       GoRoute(path: '/legal', builder: (_, state) => LegalPage(initialTab: state.uri.queryParameters['tab'] ?? 'privacy')),
       GoRoute(path: '/delete/info', builder: (_, _) => const DeleteInfoPage()),
       GoRoute(path: '/delete/owner', builder: (_, _) => const DeleteOwnerPage()),

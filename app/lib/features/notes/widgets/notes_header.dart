@@ -38,7 +38,7 @@ class NotesAppBar extends StatelessWidget {
                       height: 32,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: workspaceColor, borderRadius: BorderRadius.circular(10)),
-                      child: Text(workspaceInitial, style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w800, height: _lh)),
+                      child: Text(workspaceInitial, style: TextStyle(color: t.onColor, fontSize: 14, fontWeight: FontWeight.w800, height: _lh)),
                     ),
                     const SizedBox(width: 8),
                     Flexible(
@@ -155,12 +155,7 @@ class _SegBtn extends StatelessWidget {
           decoration: BoxDecoration(
             color: on ? t.surface : Colors.transparent,
             borderRadius: BorderRadius.circular(999),
-            boxShadow: on
-                ? const [
-                    BoxShadow(color: Color(0x1414181C), offset: Offset(0, 1), blurRadius: 2),
-                    BoxShadow(color: Color(0x0A14181C), offset: Offset(0, 1), blurRadius: 1),
-                  ]
-                : null,
+            boxShadow: on ? t.elev1 : null,
           ),
           child: AppIcon.sm(icon, color: on ? t.ink : t.ink2),
         ),
