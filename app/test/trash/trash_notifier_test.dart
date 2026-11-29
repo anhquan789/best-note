@@ -132,6 +132,27 @@ void main() {
     });
   });
 
+  test('hoàn tác lỗi giữa chừng: chỉ ghi chú đã xử lý trở lại, phần còn lại vẫn đã khôi phục', () async {
+    final repo = TestRepo([note('a', 1), note('b', 2), note('c', 3)]);
+    final c = await make(repo);
+    final all = [...c.read(trashProvider).requireValue];
+    await c.read(trashProvider.notifier).restoreAll();
+    repo.okCalls = 1; // chỉ một lần undo thành công
+    await expectLater(c.read(trashProvider.notifier).undoRestore(all), throwsA(isA<TrashException>()));
+    expect(ids(c), ['a']);
+    expect(repo.calls.where((e) => e.startsWith('undo')), ['undo:a']);
+  });
+
+  test('hoàn tác lỗi ngay: danh sách vẫn trống', () async {
+    final repo = TestRepo([note('a', 1)]);
+    final c = await make(repo);
+    final all = [...c.read(trashProvider).requireValue];
+    await c.read(trashProvider.notifier).restoreAll();
+    repo.okCalls = 0;
+    await expectLater(c.read(trashProvider.notifier).undoRestore(all), throwsA(isA<TrashException>()));
+    expect(ids(c), isEmpty);
+  });
+
   test('hoàn tác khôi phục đưa ghi chú trở lại đúng thứ tự', () async {
     final repo = TestRepo([note('a', 1), note('b', 2)]);
     final c = await make(repo);
