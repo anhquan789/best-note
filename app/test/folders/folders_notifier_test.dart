@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
@@ -15,6 +17,11 @@ import 'package:flutter_test/flutter_test.dart';
 class FlakyFolders implements FoldersRepository {
   FlakyFolders({this.fail = false});
   bool fail;
+
+  /// Khi bật, `create` chờ tới khi gọi [release] (mô phỏng mạng chậm).
+  bool slow = false;
+  final _gate = Completer<void>();
+  void release() => _gate.complete();
   final calls = <String>[];
   List<Folder> items = const [
     Folder(id: 'a', name: 'Họp', count: 1, colorIndex: 0),
@@ -31,6 +38,7 @@ class FlakyFolders implements FoldersRepository {
   Future<List<Folder>> load() async => items;
   @override
   Future<Folder> create(String name, int colorIndex) async {
+    if (slow) await _gate.future;
     _check('create:$name');
     return Folder(id: 'n', name: name, count: 0, colorIndex: colorIndex);
   }
@@ -133,6 +141,19 @@ void main() {
         expect(repo.calls, isEmpty);
       });
     }
+  });
+
+  test('tạo thư mục khi danh sách đổi trong lúc chờ: giữ thay đổi đó', () async {
+    final repo = FlakyFolders()..slow = true;
+    final c = ProviderContainer(overrides: [foldersRepositoryProvider.overrideWithValue(repo), currentRoleProvider.overrideWith(() => _Role(WorkspaceRole.owner))]);
+    addTearDown(c.dispose);
+    await c.read(foldersProvider.future);
+    final n = c.read(foldersProvider.notifier);
+    final creating = n.create('Mới', 3); // dừng ở repository
+    await n.move('c', -1); // đổi thứ tự trong lúc chờ
+    repo.release();
+    await creating;
+    expect(names(c), ['Họp', 'Khách', 'Ý tưởng', 'Mới'], reason: 'không dùng bản chụp cũ trước await');
   });
 
   group('hoàn tác thứ tự không làm mất thư mục tạo sau đó', () {

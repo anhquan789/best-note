@@ -59,7 +59,8 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
     if (err != null) throw FolderException(err);
     final before = _items;
     final created = await _guard(before, () => _repo.create(name.trim(), colorIndex));
-    state = AsyncData([...before, created]);
+    // Ghép vào danh sách HIỆN TẠI: trong lúc chờ repository, danh sách có thể đã đổi (ví dụ đổi thứ tự).
+    state = AsyncData([..._items, created]);
   }
 
   Future<void> edit(String id, String name, int colorIndex) async {
