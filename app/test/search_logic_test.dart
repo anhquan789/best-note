@@ -52,4 +52,64 @@ void main() {
     final (a, b) = s.ranges.single;
     expect(s.text.substring(a, b), 'nhóm');
   });
+
+  NoteItem n(String title, {String preview = ''}) => NoteItem(
+        title: title,
+        preview: preview,
+        time: '',
+        pinned: false,
+        folder: '',
+        tags: const [],
+        by: const NoteUser('A', 'A', 0),
+        collab: 0,
+        colorIndex: 0,
+      );
+
+  test('cùng điểm thì giữ thứ tự gốc, ổn định qua các lần gõ', () {
+    final list = [for (var i = 0; i < 30; i++) n('họp $i')];
+    final order = list.map((e) => e.title).toList();
+    for (final q in ['hop', 'họp', 'HOP']) {
+      expect(searchNotes(list, q).map((h) => h.note.title), order, reason: q);
+    }
+    // điểm cao hơn vẫn lên trước
+    final mixed = [n('abc', preview: 'hop'), n('hop'), n('xyz', preview: 'hop')];
+    expect(searchNotes(mixed, 'hop').map((h) => h.note.title), ['hop', 'abc', 'xyz']);
+  });
+
+  test('cặp thay thế (emoji, 𠮷): khoảng khớp bao trọn ký tự, không cắt giữa', () {
+    const text = 'a😀b 𠮷野家 c';
+    final f = foldText(text);
+    final e = findRanges(f, '😀').single;
+    expect(text.substring(e.$1, e.$2), '😀');
+    final k = findRanges(f, '𠮷').single;
+    expect(text.substring(k.$1, k.$2), '𠮷');
+    final b = findRanges(f, 'b').single;
+    expect(text.substring(b.$1, b.$2), 'b');
+    expect(findRanges(foldText('Họp 😀 nhóm'), 'nhom').single, (7, 11));
+    final hits = searchNotes([n('Vui 😀 họp', preview: '𠮷野家で会議')], '𠮷');
+    expect(hits, hasLength(1));
+    final (a, z) = hits.single.bodyRanges.single;
+    expect('𠮷野家で会議'.substring(a, z), '𠮷');
+  });
+
+  test('đoạn trích không cắt giữa cặp thay thế', () {
+    for (var pad = 20; pad < 40; pad++) {
+      final body = '${'x' * pad}😀${'y' * 5}nhom${'😀' * 60}';
+      final f = foldText(body);
+      final r = mergeRanges(findRanges(f, 'nhom'));
+      final s = snippet(body, r);
+      expect(() => s.text.runes.toList(), returnsNormally);
+      // chuỗi hợp lệ UTF-16: không có đơn vị thay thế lẻ
+      final units = s.text.codeUnits;
+      for (var i = 0; i < units.length; i++) {
+        final hi = units[i] >= 0xD800 && units[i] <= 0xDBFF;
+        final lo = units[i] >= 0xDC00 && units[i] <= 0xDFFF;
+        if (hi) expect(i + 1 < units.length && units[i + 1] >= 0xDC00 && units[i + 1] <= 0xDFFF, isTrue, reason: 'pad=$pad hi lẻ ở $i');
+        if (lo) expect(i > 0 && units[i - 1] >= 0xD800 && units[i - 1] <= 0xDBFF, isTrue, reason: 'pad=$pad lo lẻ ở $i');
+      }
+      for (final (a, z) in s.ranges) {
+        expect(s.text.substring(a, z), 'nhom');
+      }
+    }
+  });
 }

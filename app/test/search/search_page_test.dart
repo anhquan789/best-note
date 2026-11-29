@@ -3,12 +3,19 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
 import 'package:best_note/features/notes/notes_providers.dart';
 import 'package:best_note/features/search/search_page.dart';
+import 'package:best_note/features/search/search_providers.dart';
+import 'package:best_note/core/router/guards.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
+
+class _SeededRecents extends RecentSearchesNotifier {
+  @override
+  List<String> build() => const ['hop nhom', '会議', 'ke hoach'];
+}
 
 class _Offline extends OfflineNotifier {
   _Offline(this.v);
@@ -32,6 +39,7 @@ Future<void> pump(
     overrides: [
       notesRepositoryProvider.overrideWithValue(FakeNotesRepository(scenario)),
       offlineProvider.overrideWith(() => _Offline(offline)),
+      recentSearchesProvider.overrideWith(_SeededRecents.new),
     ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -150,5 +158,30 @@ void main() {
       }
     }
     handle.dispose();
+  });
+
+  test('tìm gần đây mặc định rỗng và bị xóa khi đăng xuất', () {
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    expect(c.read(recentSearchesProvider), isEmpty);
+    c.read(sessionProvider.notifier).signIn();
+    c.read(recentSearchesProvider.notifier).add('hop');
+    c.read(recentSearchesProvider.notifier).add('ke hoach');
+    expect(c.read(recentSearchesProvider), ['ke hoach', 'hop']);
+    c.read(sessionProvider.notifier).signOut();
+    expect(c.read(recentSearchesProvider), isEmpty);
+  });
+
+  testWidgets('chưa có lịch sử tìm thì không hiện mục "Tìm gần đây"', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [notesRepositoryProvider.overrideWithValue(const FakeNotesRepository())],
+      child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: SearchPage())),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
+    expect(find.text('TÌM GẦN ĐÂY'), findsNothing);
   });
 }

@@ -1,10 +1,13 @@
 import '../../data/models/note.dart';
 
-/// Văn bản đã chuẩn hóa kèm ánh xạ về vị trí gốc để tô sáng đúng chỗ.
+/// Văn bản đã chuẩn hóa kèm ánh xạ về ranh giới ký tự trong văn bản gốc (đơn vị UTF-16 của String)
+/// để tô sáng đúng chỗ và không bao giờ cắt giữa cặp thay thế (emoji, chữ Hán hiếm như 𠮷).
 class Folded {
-  const Folded(this.text, this.map);
+  const Folded(this.text, this.starts, this.ends);
   final String text;
-  final List<int> map;
+
+  /// Với mỗi đơn vị UTF-16 của [text]: vị trí bắt đầu / kết thúc (loại trừ) của ký tự gốc sinh ra nó.
+  final List<int> starts, ends;
 }
 
 const _accents = {
@@ -21,8 +24,8 @@ final Map<int, String> _fold = {
 };
 
 /// Bỏ dấu tiếng Việt, đ→d, hạ chữ, toàn chiều → bán chiều (giống `fold` của prototype).
-String _foldChar(String ch) {
-  final lower = ch.toLowerCase();
+String _foldRune(int rune) {
+  final lower = String.fromCharCode(rune).toLowerCase();
   final b = StringBuffer();
   for (final r in lower.runes) {
     if (r >= 0x0300 && r <= 0x036F) continue; // dấu rời (chuỗi NFD)
@@ -39,15 +42,19 @@ String _foldChar(String ch) {
 
 Folded foldText(String s) {
   final out = StringBuffer();
-  final map = <int>[];
-  for (var i = 0; i < s.length; i++) {
-    final c = _foldChar(s[i]);
+  final starts = <int>[], ends = <int>[];
+  var pos = 0;
+  for (final rune in s.runes) {
+    final len = rune > 0xFFFF ? 2 : 1;
+    final c = _foldRune(rune);
+    out.write(c);
     for (var j = 0; j < c.length; j++) {
-      out.write(c[j]);
-      map.add(i);
+      starts.add(pos);
+      ends.add(pos + len);
     }
+    pos += len;
   }
-  return Folded(out.toString(), map);
+  return Folded(out.toString(), starts, ends);
 }
 
 /// Các khoảng [bắt đầu, kết thúc) trong văn bản gốc khớp với [term] (đã chuẩn hóa), tối đa 20.
@@ -58,8 +65,8 @@ List<(int, int)> findRanges(Folded f, String term) {
   while (out.length < 20) {
     final idx = f.text.indexOf(term, i);
     if (idx < 0) break;
-    out.add((f.map[idx], f.map[idx + term.length - 1] + 1));
-    i = idx + (term.isEmpty ? 1 : term.length);
+    out.add((f.starts[idx], f.ends[idx + term.length - 1]));
+    i = idx + term.length;
   }
   return out;
 }
@@ -99,6 +106,7 @@ List<SearchHit> searchNotes(List<NoteItem> notes, String query, {String folder =
   final terms = queryTerms(query);
   final folded = terms.map((t) => foldText(t).text).toList();
   final hits = <SearchHit>[];
+  final order = <SearchHit, int>{};
   for (final n in notes) {
     if (folder.isNotEmpty && n.folder != folder) continue;
     if (tag.isNotEmpty && !n.tags.contains(tag)) continue;
@@ -119,17 +127,32 @@ List<SearchHit> searchNotes(List<NoteItem> notes, String query, {String folder =
       if ((a.isNotEmpty && !n.title.toLowerCase().contains(raw)) || (a.isEmpty && b.isNotEmpty && !n.preview.toLowerCase().contains(raw))) fold = true;
     }
     if (terms.isNotEmpty && !ok) continue;
-    hits.add(SearchHit(note: n, score: score, titleRanges: mergeRanges(tr), bodyRanges: mergeRanges(br), foldedMatch: fold && RegExp('[a-zA-Z]').hasMatch(query)));
+    final hit = SearchHit(note: n, score: score, titleRanges: mergeRanges(tr), bodyRanges: mergeRanges(br), foldedMatch: fold && RegExp('[a-zA-Z]').hasMatch(query));
+    order[hit] = hits.length;
+    hits.add(hit);
   }
-  if (terms.isNotEmpty) hits.sort((a, b) => b.score.compareTo(a.score));
+  // List.sort của Dart không ổn định: cùng điểm thì giữ thứ tự gốc để kết quả không nhảy giữa các lần gõ.
+  if (terms.isNotEmpty) {
+    hits.sort((a, b) {
+      final c = b.score.compareTo(a.score);
+      return c != 0 ? c : order[a]!.compareTo(order[b]!);
+    });
+  }
   return hits;
 }
 
 /// Đoạn trích quanh chỗ khớp đầu tiên; khoảng tô sáng được dịch theo đoạn trích.
 ({String text, List<(int, int)> ranges}) snippet(String body, List<(int, int)> ranges) {
-  if (ranges.isEmpty) return (text: body.length > 90 ? body.substring(0, 90) : body, ranges: const []);
-  final a = (ranges.first.$1 - 24).clamp(0, body.length);
-  final b = (a + 96).clamp(0, body.length);
+  if (ranges.isEmpty) {
+    var e = body.length > 90 ? 90 : body.length;
+    if (e < body.length && body.codeUnitAt(e) >= 0xDC00 && body.codeUnitAt(e) <= 0xDFFF) e++;
+    return (text: body.substring(0, e), ranges: const []);
+  }
+  bool low(int i) => i > 0 && i < body.length && body.codeUnitAt(i) >= 0xDC00 && body.codeUnitAt(i) <= 0xDFFF;
+  var a = (ranges.first.$1 - 24).clamp(0, body.length);
+  if (low(a)) a--; // không cắt giữa cặp thay thế
+  var b = (a + 96).clamp(0, body.length);
+  if (low(b)) b++;
   final pre = a > 0 ? 1 : 0;
   final text = '${pre == 1 ? '…' : ''}${body.substring(a, b)}${b < body.length ? '…' : ''}';
   final r = <(int, int)>[
