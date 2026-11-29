@@ -90,7 +90,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: '/calendar', builder: (_, _) => const CalendarPage()),
+            GoRoute(path: '/calendar', builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '')),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
