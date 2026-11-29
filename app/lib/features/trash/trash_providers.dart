@@ -65,12 +65,20 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
     await _apply([..._items], _repo.purge);
   }
 
-  /// "Hoàn tác" sau khi khôi phục: đưa các ghi chú trở lại thùng rác.
+  /// "Hoàn tác" sau khi khôi phục: đưa các ghi chú trở lại thùng rác, lần lượt từng ghi chú.
+  /// Mỗi ghi chú chỉ xuất hiện lại trong danh sách SAU khi repository xác nhận; lỗi giữa chừng thì những ghi chú
+  /// chưa xử lý vẫn ở trạng thái đã khôi phục (không hiện trong thùng rác) và [TrashException] được ném.
   Future<void> undoRestore(List<TrashedNote> notes) async {
     for (final n in notes) {
-      await _repo.undoRestore(n.id);
+      try {
+        await _repo.undoRestore(n.id);
+      } on TrashException {
+        rethrow;
+      } catch (_) {
+        throw const TrashException('Không hoàn tác được. Kiểm tra mạng rồi thử lại.');
+      }
+      state = AsyncData(_byNewest([..._items, n]));
     }
-    state = AsyncData(_byNewest([..._items, ...notes]));
   }
 }
 
