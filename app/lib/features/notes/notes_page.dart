@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
@@ -132,7 +133,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
             text: 'Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa.',
             actions: [
               if (canEdit)
-                PillButton(label: 'Tạo ghi chú', leading: 'plus', expand: false, onTap: () {})
+                PillButton(label: 'Tạo ghi chú', leading: 'plus', expand: false, onTap: () => context.push('/notes/new'))
               else
                 Text('Bạn chỉ có quyền xem nên chưa thể tạo ghi chú.', textAlign: TextAlign.center, style: ts(t.ink3, 14)),
             ],
@@ -179,7 +180,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
               Positioned(
                 right: AppTokens.s4,
                 bottom: AppTokens.s4,
-                child: _Fab(onTap: () {}),
+                child: _Fab(onTap: () => context.push('/notes/new')),
               ),
           ],
         ),
