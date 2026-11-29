@@ -8,8 +8,11 @@ const _lh = 1.45;
 
 /// `.list` — thẻ bo 16, viền trong 1px, ngăn dòng 1px.
 class NoteList extends StatelessWidget {
-  const NoteList({super.key, required this.notes});
+  const NoteList({super.key, required this.notes, this.folderNames = const {}});
   final List<NoteItem> notes;
+
+  /// id thư mục → tên, tra từ danh sách thư mục hiện tại.
+  final Map<String, String> folderNames;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +29,7 @@ class NoteList extends StatelessWidget {
         children: [
           for (var i = 0; i < notes.length; i++) ...[
             if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
-            NoteRow(note: notes[i]),
+            NoteRow(note: notes[i], folderName: folderNames[notes[i].folderId] ?? ''),
           ],
         ],
       ),
@@ -35,8 +38,9 @@ class NoteList extends StatelessWidget {
 }
 
 class NoteRow extends StatelessWidget {
-  const NoteRow({super.key, required this.note});
+  const NoteRow({super.key, required this.note, this.folderName = ''});
   final NoteItem note;
+  final String folderName;
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +83,7 @@ class NoteRow extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(color: t.ink3, fontSize: 14, height: _lh)),
                     const SizedBox(height: AppTokens.s2),
-                    _Meta(note: note),
+                    _Meta(note: note, folderName: folderName),
                   ],
                 ),
               ),
@@ -92,8 +96,9 @@ class NoteRow extends StatelessWidget {
 }
 
 class _Meta extends StatelessWidget {
-  const _Meta({required this.note});
+  const _Meta({required this.note, required this.folderName});
   final NoteItem note;
+  final String folderName;
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +115,7 @@ class _Meta extends StatelessWidget {
         ),
         const SizedBox(width: 6),
         Text(note.by.displayName, style: style),
-        if (note.folder.isNotEmpty) ...[const SizedBox(width: 6), Flexible(child: Text('· ${note.folder}', maxLines: 1, overflow: TextOverflow.ellipsis, style: style))],
+        if (folderName.isNotEmpty) ...[const SizedBox(width: 6), Flexible(child: Text('· $folderName', maxLines: 1, overflow: TextOverflow.ellipsis, style: style))],
         if (note.collab > 0) ...[
           const SizedBox(width: 6),
           Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),

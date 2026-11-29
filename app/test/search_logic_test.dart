@@ -35,8 +35,8 @@ void main() {
 
   test('tìm được tiếng Nhật và lọc theo thư mục / thẻ', () {
     expect(searchNotes(notes, '顧客').map((h) => h.note.title), ['顧客インタビューまとめ']);
-    final onlyKh = searchNotes(notes, '', folder: 'Khách hàng');
-    expect(onlyKh.every((h) => h.note.folder == 'Khách hàng'), isTrue);
+    final onlyKh = searchNotes(notes, '', folder: 'f3');
+    expect(onlyKh.every((h) => h.note.folderId == 'f3'), isTrue);
     expect(searchNotes(notes, '', tag: 'retro').single.note.title, 'Retro sprint 12');
   });
 
@@ -58,7 +58,7 @@ void main() {
         preview: preview,
         time: '',
         pinned: false,
-        folder: '',
+        folderId: '',
         tags: const [],
         by: const NoteUser('A', 'A', 0),
         collab: 0,

@@ -108,7 +108,7 @@ List<SearchHit> searchNotes(List<NoteItem> notes, String query, {String folder =
   final hits = <SearchHit>[];
   final order = <SearchHit, int>{};
   for (final n in notes) {
-    if (folder.isNotEmpty && n.folder != folder) continue;
+    if (folder.isNotEmpty && n.folderId != folder) continue;
     if (tag.isNotEmpty && !n.tags.contains(tag)) continue;
     final nt = foldText(n.title), nb = foldText(n.preview);
     var score = 0, ok = true, fold = false;

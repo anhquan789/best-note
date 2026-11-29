@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
-import '../../../data/models/note.dart';
+import '../../../data/models/folder.dart';
 
 const _lh = 1.45; // line-height 23.2/16 trong prototype
 
@@ -203,13 +203,14 @@ class _SegBtn extends StatelessWidget {
 class FilterChips extends StatelessWidget {
   const FilterChips({super.key, required this.selected, required this.onSelected, this.folders = const [], this.tags = const []});
   final String selected;
-  final List<FolderItem> folders;
+  final List<Folder> folders;
   final List<String> tags;
   final ValueChanged<String> onSelected;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final palette = t.eventColors;
     final chips = <Widget>[
       _Chip(label: 'Tất cả', sel: selected == 'all', onTap: () => onSelected('all')),
       _Chip(label: 'Đã ghim', icon: 'pin', iconColor: t.ink, sel: selected == 'pin', onTap: () => onSelected('pin')),
@@ -217,9 +218,9 @@ class FilterChips extends StatelessWidget {
         _Chip(
           label: f.name,
           icon: 'folder',
-          iconColor: t.eventColors[f.colorIndex],
-          sel: selected == 'f:${f.name}',
-          onTap: () => onSelected('f:${f.name}'),
+          iconColor: palette[f.colorIndex % palette.length],
+          sel: selected == 'f:${f.id}',
+          onTap: () => onSelected('f:${f.id}'),
         ),
       for (final g in tags.take(3)) _Chip(label: g, tag: true, sel: selected == 't:$g', onTap: () => onSelected('t:$g')),
     ];

@@ -3,7 +3,7 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_folders_repository.dart';
 import 'package:best_note/features/folders/folders_page.dart';
-import 'package:best_note/features/folders/folders_providers.dart';
+import 'package:best_note/data/providers/folders_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,7 +1,7 @@
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/models/note.dart';
 import 'package:best_note/data/repositories/trash_repository.dart';
-import 'package:best_note/features/trash/trash_providers.dart';
+import 'package:best_note/data/providers/trash_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

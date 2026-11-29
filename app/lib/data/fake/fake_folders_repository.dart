@@ -46,7 +46,9 @@ class FakeFoldersRepository implements FoldersRepository {
   Future<void> reorder(List<String> idsInOrder) async {
     await _lag();
     final byId = {for (final f in _items ?? <Folder>[]) f.id: f};
-    _items = [for (final id in idsInOrder) if (byId[id] != null) byId[id]!];
+    // Thư mục không có trong [idsInOrder] được giữ lại ở cuối, không bị xóa ngầm.
+    final known = idsInOrder.where(byId.containsKey).toList();
+    _items = [for (final id in known) byId[id]!, for (final f in _items ?? <Folder>[]) if (!known.contains(f.id)) f];
   }
 
   @override

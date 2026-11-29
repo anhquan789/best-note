@@ -7,12 +7,14 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
+import '../../data/models/folder.dart';
 import '../../data/models/note.dart';
+import '../../data/providers/folders_providers.dart';
 import '../../data/repositories/notes_repository.dart';
-import '../notes/notes_providers.dart';
-import '../notes/widgets/notes_states.dart';
+import '../../data/providers/notes_providers.dart';
 import 'search_logic.dart';
 import 'search_providers.dart';
+import '../../core/widgets/skeleton.dart';
 
 /// SCR-SRCH-HOME — tìm chung, hai tab Ghi chú / Sự kiện. Trạng thái: default, loading, empty (không kết quả),
 /// error, noaccess, ngoại tuyến. [noAccess] chỉ để thử trạng thái (prototype `?state=noaccess`).
@@ -97,13 +99,15 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   Widget _notesTab(AppTokens t, NotesSnapshot snap, String q) {
     final hits = searchNotes(snap.notes, q, folder: _folder, tag: _tag);
     final recents = ref.watch(recentSearchesProvider);
+    final folders = ref.watch(foldersProvider).asData?.value ?? const <Folder>[];
+    final folderNames = {for (final f in folders) f.id: f.name};
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _Filters(
-        folders: snap.folders,
+        folders: folders,
         tags: snap.tags,
         folder: _folder,
         tag: _tag,
-        onFolder: (f) => setState(() => _folder = _folder == f ? '' : f),
+        onFolder: (id) => setState(() => _folder = _folder == id ? '' : id),
         onTag: (g) => setState(() => _tag = _tag == g ? '' : g),
       ),
       if (q.trim().isEmpty && recents.isNotEmpty) _Recents(items: recents, onPick: (s) => _ctrl.text = s, onClear: () => ref.read(recentSearchesProvider.notifier).clear()),
@@ -125,7 +129,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           child: Column(children: [
             for (var i = 0; i < hits.length; i++) ...[
               if (i > 0) Divider(height: 1, color: t.line),
-              _HitRow(hit: hits[i]),
+              _HitRow(hit: hits[i], folderName: folderNames[hits[i].note.folderId] ?? ''),
             ],
           ]),
         ),
@@ -252,7 +256,7 @@ class _Tabs extends StatelessWidget {
 
 class _Filters extends StatelessWidget {
   const _Filters({required this.folders, required this.tags, required this.folder, required this.tag, required this.onFolder, required this.onTag});
-  final List<FolderItem> folders;
+  final List<Folder> folders;
   final List<String> tags;
   final String folder, tag;
   final ValueChanged<String> onFolder, onTag;
@@ -289,7 +293,7 @@ class _Filters extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(children: [
-        for (final f in folders) ...[chip(f.name, folder == f.name, () => onFolder(f.name), icon: 'folder'), const SizedBox(width: 8)],
+        for (final f in folders) ...[chip(f.name, folder == f.id, () => onFolder(f.id), icon: 'folder'), const SizedBox(width: 8)],
         for (final g in tags) ...[chip('#$g', tag == g, () => onTag(g)), const SizedBox(width: 8)],
       ]),
     );
@@ -346,8 +350,9 @@ class _Recents extends StatelessWidget {
 }
 
 class _HitRow extends StatelessWidget {
-  const _HitRow({required this.hit});
+  const _HitRow({required this.hit, required this.folderName});
   final SearchHit hit;
+  final String folderName;
 
   TextSpan _marked(String text, List<(int, int)> ranges, TextStyle base, AppTokens t) {
     final spans = <TextSpan>[];
@@ -378,7 +383,7 @@ class _HitRow extends StatelessWidget {
             const SizedBox(height: 4),
             Text.rich(_marked(snip.text, snip.ranges, ts(t.ink2, 14, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
             const SizedBox(height: 4),
-            Text([if (n.folder.isNotEmpty) n.folder, n.time].join(' · ') + (hit.foldedMatch ? ' · đã bỏ dấu' : ''), style: ts(t.ink3, 12)),
+            Text([if (folderName.isNotEmpty) folderName, n.time].join(' · ') + (hit.foldedMatch ? ' · đã bỏ dấu' : ''), style: ts(t.ink3, 12)),
           ]),
         ),
       ),

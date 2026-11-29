@@ -1,7 +1,9 @@
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/data/providers/folders_providers.dart';
 import 'package:best_note/features/notes/notes_page.dart';
+import 'package:best_note/features/notes/widgets/notes_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -155,5 +157,58 @@ void main() {
     addTearDown(c.dispose);
     expect(c.read(currentRoleProvider), WorkspaceRole.viewer);
     expect(c.read(currentRoleProvider).canEdit, isFalse);
+  });
+
+  group('thư mục dùng chung một nguồn với màn Thư mục', () {
+    Future<ProviderContainer> pumpShared(WidgetTester tester) async {
+      await tester.binding.setSurfaceSize(const Size(402, 874));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final c = ProviderContainer(overrides: [currentRoleProvider.overrideWith(() => _Role(WorkspaceRole.owner))]);
+      addTearDown(c.dispose);
+      await tester.pumpWidget(UncontrolledProviderScope(
+        container: c,
+        child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: NotesPage())),
+      ));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump();
+      return c;
+    }
+
+    testWidgets('tạo thư mục ở nơi khác thì bộ lọc ở màn Ghi chú có thư mục đó', (tester) async {
+      final c = await pumpShared(tester);
+      expect(find.text('Họp hằng tuần'), findsWidgets);
+      final f = c.read(foldersProvider.notifier).create('Thư mục vừa tạo', 3);
+      await tester.pump(const Duration(milliseconds: 300)); // repository giả dùng Future.delayed: phải bơm đồng hồ trước khi await
+      await f;
+      await tester.pump();
+      await tester.scrollUntilVisible(find.text('Thư mục vừa tạo'), 150, scrollable: find.descendant(of: find.byType(FilterChips), matching: find.byType(Scrollable)), maxScrolls: 30);
+      expect(find.text('Thư mục vừa tạo'), findsOneWidget);
+    });
+
+    testWidgets('đổi tên thư mục: ghi chú vẫn thuộc thư mục và hiện tên mới', (tester) async {
+      final c = await pumpShared(tester);
+      await tester.tap(find.text('Họp hằng tuần').first); // chip lọc theo id f1
+      await tester.pump();
+      expect(find.text('Họp kế hoạch quý 4'), findsOneWidget);
+      expect(find.text('Khách hàng'), findsNothing, reason: 'ghi chú thư mục khác bị lọc');
+      final f = c.read(foldersProvider.notifier).edit('f1', 'Họp tuần mới', 0);
+      await tester.pump(const Duration(milliseconds: 300));
+      await f;
+      await tester.pump();
+      expect(find.text('Họp kế hoạch quý 4'), findsOneWidget, reason: 'bộ lọc theo id, đổi tên không làm mất liên kết');
+      expect(find.textContaining('Họp tuần mới'), findsWidgets);
+      expect(find.text('Họp hằng tuần'), findsNothing);
+    });
+
+    testWidgets('xóa thư mục: ghi chú không còn hiện tên thư mục đã xóa', (tester) async {
+      final c = await pumpShared(tester);
+      final f = c.read(foldersProvider.notifier).delete('f1', notesToTrash: false);
+      await tester.pump(const Duration(milliseconds: 300));
+      await f;
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('· Họp hằng tuần'), findsNothing);
+    });
   });
 }

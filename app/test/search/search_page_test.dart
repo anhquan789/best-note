@@ -1,7 +1,7 @@
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
-import 'package:best_note/features/notes/notes_providers.dart';
+import 'package:best_note/data/providers/notes_providers.dart';
 import 'package:best_note/features/search/search_page.dart';
 import 'package:best_note/features/search/search_providers.dart';
 import 'package:best_note/core/router/guards.dart';
@@ -49,6 +49,9 @@ Future<void> pump(
     ),
   ));
   await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+  await tester.pump();
+  // Thư mục (foldersProvider) chỉ bắt đầu tải sau khi ghi chú tải xong.
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump();
 }
@@ -182,6 +185,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('TÌM GẦN ĐÂY'), findsNothing);
   });
 }

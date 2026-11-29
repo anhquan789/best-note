@@ -1,7 +1,15 @@
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/data/fake/fake_notes_repository.dart';
+import 'package:best_note/data/fake/fake_trash_repository.dart';
 import 'package:best_note/data/models/folder.dart';
+import 'package:best_note/data/models/note.dart';
 import 'package:best_note/data/repositories/folders_repository.dart';
-import 'package:best_note/features/folders/folders_providers.dart';
+import 'package:best_note/data/providers/folders_providers.dart';
+import 'package:best_note/data/providers/notes_providers.dart';
+import 'package:best_note/data/providers/trash_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 class FlakyFolders implements FoldersRepository {
@@ -35,9 +43,16 @@ class FlakyFolders implements FoldersRepository {
   Future<void> delete(String id, {required bool notesToTrash}) async => _check('delete:$id:$notesToTrash');
 }
 
-Future<(ProviderContainer, FlakyFolders)> make({bool fail = false}) async {
+class _Role extends CurrentRoleNotifier {
+  _Role(this.r);
+  final WorkspaceRole r;
+  @override
+  WorkspaceRole build() => r;
+}
+
+Future<(ProviderContainer, FlakyFolders)> make({bool fail = false, WorkspaceRole role = WorkspaceRole.owner, List<Override> extra = const []}) async {
   final repo = FlakyFolders(fail: fail);
-  final c = ProviderContainer(overrides: [foldersRepositoryProvider.overrideWithValue(repo)]);
+  final c = ProviderContainer(overrides: [foldersRepositoryProvider.overrideWithValue(repo), currentRoleProvider.overrideWith(() => _Role(role)), ...extra]);
   addTearDown(c.dispose);
   await c.read(foldersProvider.future);
   return (c, repo);
@@ -119,4 +134,92 @@ void main() {
       });
     }
   });
+
+  group('hoàn tác thứ tự không làm mất thư mục tạo sau đó', () {
+    test('thư mục mới sau khi đổi thứ tự vẫn còn sau khi hoàn tác (notifier và repository)', () async {
+      final (c, repo) = await make();
+      final n = c.read(foldersProvider.notifier);
+      final before = c.read(foldersProvider).requireValue.map((f) => f.id).toList();
+      await n.move('c', -1);
+      await n.create('Mới', 3);
+      await n.restoreOrder(before);
+      expect(names(c), ['Họp', 'Ý tưởng', 'Khách', 'Mới']);
+      expect(repo.calls.last, 'reorder:abcn', reason: 'thứ tự gửi lên repository gồm cả thư mục mới ở cuối');
+    });
+  });
+
+  group('quyền được kiểm trong notifier', () {
+    for (final role in [WorkspaceRole.viewer, WorkspaceRole.commenter]) {
+      test('${role.name} không tạo/sửa/đổi thứ tự/xóa được, repository không bị gọi', () async {
+        final (c, repo) = await make(role: role);
+        final n = c.read(foldersProvider.notifier);
+        await expectLater(n.create('Mới', 0), throwsA(isA<FolderException>()));
+        await expectLater(n.edit('a', 'Đổi', 0), throwsA(isA<FolderException>()));
+        await expectLater(n.move('a', 1), throwsA(isA<FolderException>()));
+        await expectLater(n.restoreOrder(['c', 'b', 'a']), throwsA(isA<FolderException>()));
+        await expectLater(n.delete('a', notesToTrash: false), throwsA(isA<FolderException>()));
+        expect(repo.calls, isEmpty);
+        expect(names(c), ['Họp', 'Ý tưởng', 'Khách']);
+      });
+    }
+
+    test('editor và admin thì được', () async {
+      for (final role in [WorkspaceRole.editor, WorkspaceRole.admin, WorkspaceRole.owner]) {
+        final (c, _) = await make(role: role);
+        await c.read(foldersProvider.notifier).create('Mới ${role.name}', 0);
+        expect(names(c).last, 'Mới ${role.name}');
+      }
+    });
+  });
+
+  group('xóa thư mục làm mới danh sách ghi chú và thùng rác', () {
+    test('notesProvider và trashProvider được tải lại sau khi xóa thành công', () async {
+      final notesRepo = CountingNotes();
+      final trashRepo = CountingTrash();
+      final (c, _) = await make(extra: [notesRepositoryProvider.overrideWithValue(notesRepo), trashRepositoryProvider.overrideWithValue(trashRepo)]);
+      // giữ hai provider sống như khi màn hình đang mở
+      final s1 = c.listen(notesProvider, (_, _) {});
+      final s2 = c.listen(trashProvider, (_, _) {});
+      await c.read(notesProvider.future);
+      await c.read(trashProvider.future);
+      expect(notesRepo.loads, 1);
+      expect(trashRepo.loads, 1);
+      await c.read(foldersProvider.notifier).delete('a', notesToTrash: true);
+      await c.read(notesProvider.future);
+      await c.read(trashProvider.future);
+      expect(notesRepo.loads, 2);
+      expect(trashRepo.loads, 2);
+      s1.close();
+      s2.close();
+    });
+
+    test('xóa lỗi thì không làm mới gì cả', () async {
+      final notesRepo = CountingNotes();
+      final (c, repo) = await make(fail: true, extra: [notesRepositoryProvider.overrideWithValue(notesRepo)]);
+      final s1 = c.listen(notesProvider, (_, _) {});
+      await c.read(notesProvider.future);
+      await expectLater(c.read(foldersProvider.notifier).delete('a', notesToTrash: true), throwsA(isA<FolderException>()));
+      expect(notesRepo.loads, 1);
+      expect(repo.calls, isEmpty);
+      s1.close();
+    });
+  });
+}
+
+class CountingNotes extends FakeNotesRepository {
+  int loads = 0;
+  @override
+  Future<NotesSnapshot> loadNotes() {
+    loads++;
+    return super.loadNotes();
+  }
+}
+
+class CountingTrash extends FakeTrashRepository {
+  int loads = 0;
+  @override
+  Future<List<TrashedNote>> load() {
+    loads++;
+    return super.load();
+  }
 }

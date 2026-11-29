@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/fake/fake_folders_repository.dart';
-import '../../data/models/folder.dart';
-import '../../data/repositories/folders_repository.dart';
+import '../../core/state/app_state.dart';
+import '../fake/fake_folders_repository.dart';
+import '../models/folder.dart';
+import '../repositories/folders_repository.dart';
+import 'notes_providers.dart';
+import 'trash_providers.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final foldersRepositoryProvider = Provider<FoldersRepository>((ref) {
@@ -24,14 +27,19 @@ String? validateFolderName(String raw, List<Folder> existing, {String? exceptId}
   return null;
 }
 
-/// Danh sách thư mục. Mọi thay đổi cập nhật ngay (lạc quan) và HOÀN LẠI khi repository lỗi, rồi ném [FolderException].
-/// Tên được kiểm lại trong notifier nên không phụ thuộc giao diện.
+/// Danh sách thư mục, NGUỒN DUY NHẤT cho màn Thư mục, bộ lọc ở Ghi chú/Tìm kiếm và nhãn thư mục trong thùng rác.
+/// Mọi thay đổi cập nhật ngay (lạc quan) và HOÀN LẠI khi repository lỗi, rồi ném [FolderException].
+/// Tên và quyền (editor+) được kiểm lại trong notifier nên không phụ thuộc giao diện; Security Rules vẫn là kiểm soát thật ở M2.
 class FoldersNotifier extends AsyncNotifier<List<Folder>> {
   @override
   Future<List<Folder>> build() => ref.watch(foldersRepositoryProvider).load();
 
   List<Folder> get _items => state.asData?.value ?? const [];
   FoldersRepository get _repo => ref.read(foldersRepositoryProvider);
+
+  void _requireEdit() {
+    if (!ref.read(currentRoleProvider).canEdit) throw const FolderException('Bạn không có quyền sửa thư mục');
+  }
 
   Future<T> _guard<T>(List<Folder> rollback, Future<T> Function() op) async {
     try {
@@ -46,6 +54,7 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
   }
 
   Future<void> create(String name, int colorIndex) async {
+    _requireEdit();
     final err = validateFolderName(name, _items);
     if (err != null) throw FolderException(err);
     final before = _items;
@@ -54,6 +63,7 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
   }
 
   Future<void> edit(String id, String name, int colorIndex) async {
+    _requireEdit();
     final err = validateFolderName(name, _items, exceptId: id);
     if (err != null) throw FolderException(err);
     final before = _items;
@@ -63,6 +73,7 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
 
   /// Đổi vị trí một bước; trả false nếu đã ở đầu/cuối. [undo] đưa thứ tự cũ về.
   Future<bool> move(String id, int delta) async {
+    _requireEdit();
     final before = _items;
     final i = before.indexWhere((f) => f.id == id);
     final j = i + delta;
@@ -75,18 +86,26 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
   }
 
   Future<void> restoreOrder(List<String> ids) async {
+    _requireEdit();
     final byId = {for (final f in _items) f.id: f};
     final before = _items;
-    final ordered = [for (final id in ids) if (byId[id] != null) byId[id]!];
+    final known = ids.where(byId.containsKey).toList();
+    // Thư mục tạo sau lúc chụp thứ tự cũ không có trong [ids]: nối vào cuối thay vì làm mất.
+    final ordered = [for (final id in known) byId[id]!, for (final f in before) if (!known.contains(f.id)) f];
     state = AsyncData(ordered);
-    await _guard(before, () => _repo.reorder(ids));
+    await _guard(before, () => _repo.reorder(ordered.map((f) => f.id).toList()));
   }
 
   Future<void> delete(String id, {required bool notesToTrash}) async {
+    _requireEdit();
     final before = _items;
     state = AsyncData([for (final f in before) if (f.id != id) f]);
     await _guard(before, () => _repo.delete(id, notesToTrash: notesToTrash));
+    // Ghi chú đã đổi thư mục hoặc vào thùng rác: các nguồn khác phải tải lại.
+    ref.invalidate(notesProvider);
+    ref.invalidate(trashProvider);
   }
 }
 
-final foldersProvider = AsyncNotifierProvider.autoDispose<FoldersNotifier, List<Folder>>(FoldersNotifier.new, retry: (_, _) => null);
+/// `dependencies` vì notifier làm mới notesProvider (provider này có thể bị ghi đè trong ProviderScope lồng nhau).
+final foldersProvider = AsyncNotifierProvider.autoDispose<FoldersNotifier, List<Folder>>(FoldersNotifier.new, retry: (_, _) => null, dependencies: [notesProvider, trashProvider]);

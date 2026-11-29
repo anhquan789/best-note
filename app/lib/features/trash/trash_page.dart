@@ -7,10 +7,12 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
+import '../../data/models/folder.dart';
 import '../../data/models/note.dart';
+import '../../data/providers/folders_providers.dart';
 import '../../data/repositories/trash_repository.dart';
-import '../notes/widgets/notes_states.dart';
-import 'trash_providers.dart';
+import '../../data/providers/trash_providers.dart';
+import '../../core/widgets/skeleton.dart';
 
 /// SCR-NOTE-TRASH — thùng rác giữ 30 ngày. Khôi phục: từ Người chỉnh sửa; xóa vĩnh viễn: từ Quản trị viên và cần mạng.
 /// Trạng thái: default, empty, loading, error, ngoại tuyến, chỉ xem.
@@ -35,11 +37,15 @@ class TrashPage extends ConsumerWidget {
     }
   }
 
-  String _restoredText(List<TrashedNote> l) {
+  /// Thư mục gốc đã bị xóa khi [folderId] không rỗng mà không còn trong danh sách thư mục hiện tại.
+  static bool folderGone(String folderId, Map<String, String> names) => folderId.isNotEmpty && !names.containsKey(folderId);
+
+  String _restoredText(List<TrashedNote> l, Map<String, String> names) {
     if (l.length > 1) return 'Đã khôi phục ${l.length} ghi chú';
     final n = l.single;
-    final where = n.folder.isNotEmpty && !n.folderGone ? '“${n.folder}”' : 'danh sách chính';
-    return 'Đã khôi phục về $where${n.folderGone ? ' (thư mục cũ đã mất)' : ''} cùng lịch sử phiên bản';
+    final gone = folderGone(n.folderId, names);
+    final where = n.folderId.isNotEmpty && !gone ? '“${names[n.folderId]}”' : 'danh sách chính';
+    return 'Đã khôi phục về $where${gone ? ' (thư mục cũ đã mất)' : ''} cùng lịch sử phiên bản';
   }
 
   Future<bool> _confirm(BuildContext context, {required String title, required String text}) async {
@@ -72,6 +78,7 @@ class TrashPage extends ConsumerWidget {
     final trash = ref.watch(trashProvider);
     final offline = ref.watch(offlineProvider);
     final role = ref.watch(currentRoleProvider);
+    final folderNames = {for (final f in ref.watch(foldersProvider).asData?.value ?? const <Folder>[]) f.id: f.name};
     final now = ref.watch(clockProvider)();
     // Mục đã hết hạn (kể cả khi màn hình mở qua nửa đêm) không hiện nữa.
     final items = (trash.asData?.value ?? const <TrashedNote>[]).where((n) => !n.isExpired(now)).toList();
@@ -80,7 +87,7 @@ class TrashPage extends ConsumerWidget {
     Future<void> restore(List<TrashedNote> l) async {
       final ok = await _run(context, () => l.length == 1 ? notifier.restore(l.single) : notifier.restoreAll());
       if (ok && context.mounted) {
-        _toast(context, _restoredText(l), action: SnackBarAction(label: 'Hoàn tác', onPressed: () => _run(context, () => notifier.undoRestore(l))));
+        _toast(context, _restoredText(l, folderNames), action: SnackBarAction(label: 'Hoàn tác', onPressed: () => _run(context, () => notifier.undoRestore(l))));
       }
     }
 
@@ -126,6 +133,8 @@ class TrashPage extends ConsumerWidget {
           for (final n in list)
             _TrashCard(
               note: n,
+              folderName: folderNames[n.folderId] ?? '',
+              folderGone: folderGone(n.folderId, folderNames),
               now: now,
               canRestore: role.canEdit,
               canPurge: role.canAdmin,
@@ -234,8 +243,10 @@ class _Banner extends StatelessWidget {
 }
 
 class _TrashCard extends StatelessWidget {
-  const _TrashCard({required this.note, required this.now, required this.canRestore, required this.canPurge, required this.offline, required this.onRestore, required this.onPurge});
+  const _TrashCard({required this.note, required this.folderName, required this.folderGone, required this.now, required this.canRestore, required this.canPurge, required this.offline, required this.onRestore, required this.onPurge});
   final TrashedNote note;
+  final String folderName;
+  final bool folderGone;
   final DateTime now;
   final bool canRestore, canPurge, offline;
   final VoidCallback onRestore, onPurge;
@@ -269,7 +280,7 @@ class _TrashCard extends StatelessWidget {
                 Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text('${note.deletedBy} đã xóa · ${note.daysAgo(now) == 0 ? 'hôm nay' : '${note.daysAgo(now)} ngày trước'}', style: ts(t.ink3, 12)),
-                Text('$remain${note.folder.isNotEmpty ? ' · ${note.folder}' : ''}${note.folderGone ? ' (đã xóa)' : ''}', style: ts(metaColor, 12, w: soon ? FontWeight.w700 : FontWeight.w400)),
+                Text('$remain${folderGone ? ' · Thư mục cũ (đã xóa)' : (folderName.isNotEmpty ? ' · $folderName' : '')}', style: ts(metaColor, 12, w: soon ? FontWeight.w700 : FontWeight.w400)),
               ]),
             ),
           ]),

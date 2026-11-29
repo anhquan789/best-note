@@ -9,8 +9,8 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/repositories/folders_repository.dart';
-import '../notes/widgets/notes_states.dart';
-import 'folders_providers.dart';
+import '../../data/providers/folders_providers.dart';
+import '../../core/widgets/skeleton.dart';
 
 /// SCR-NOTE-FOLDERS — thư mục một cấp: tạo, đổi tên/màu, đưa lên/xuống (kèm Hoàn tác), xóa (chuyển ghi chú ra ngoài hoặc vào thùng rác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (vẫn sửa được, đồng bộ sau), chỉ xem.

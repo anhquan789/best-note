@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
-import '../../data/fake/fake_trash_repository.dart';
-import '../../data/models/note.dart';
-import '../../data/repositories/trash_repository.dart';
+import '../fake/fake_trash_repository.dart';
+import '../models/note.dart';
+import '../repositories/trash_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final trashRepositoryProvider = Provider<TrashRepository>((ref) {
