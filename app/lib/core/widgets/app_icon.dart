@@ -16,6 +16,12 @@ class AppIcon extends StatelessWidget {
   final Color? color;
 
   static const _paths = <String, String>{
+    'star': '<path d="M12 3.5l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17.3 6.6 20.2l1.1-6.1L3.2 9.9l6.1-.8z"/>',
+    'sparkle': '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+    'flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    'user_plus': '<circle cx="10" cy="8" r="4"/><path d="M3 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5M19 8v6M16 11h6"/>',
+    'login': '<path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M9 8l-4 4 4 4M5 12h10"/>',
+    'cloud_off': '<path d="M3 3l18 18M7 18.5a4.5 4.5 0 01-.5-9 6 6 0 011.6-2.5M10 5.5a6 6 0 018 5 4 4 0 011.8 7.2"/>',
     'search': '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
     'bell': '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
     'more_v': '<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',
