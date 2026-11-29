@@ -1,0 +1,159 @@
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/features/notes/notes_page.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/golden_comparator.dart';
+import '../support/test_fonts.dart';
+
+class _Offline extends OfflineNotifier {
+  _Offline(this.v);
+  final bool v;
+  @override
+  bool build() => v;
+}
+
+class _Role extends CurrentRoleNotifier {
+  _Role(this.r);
+  final WorkspaceRole r;
+  @override
+  WorkspaceRole build() => r;
+}
+
+/// Dựng NotesPage rồi chờ dữ liệu giả (300 ms) tải xong, trừ kịch bản `loading`.
+Future<void> pump(
+  WidgetTester tester, {
+  String scenario = '',
+  bool offline = false,
+  WorkspaceRole role = WorkspaceRole.owner,
+  bool dark = false,
+  double scale = 1,
+}) async {
+  await tester.binding.setSurfaceSize(const Size(402, 874));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+  await tester.pumpWidget(ProviderScope(
+    key: UniqueKey(),
+    overrides: [
+      offlineProvider.overrideWith(() => _Offline(offline)),
+      currentRoleProvider.overrideWith(() => _Role(role)),
+    ],
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(dark ? Brightness.dark : Brightness.light),
+      builder: (context, c) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)), child: c!),
+      home: Scaffold(body: NotesPage(scenario: scenario)),
+    ),
+  ));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+  await tester.pump();
+}
+
+final skeleton = find.byWidgetPredicate((w) => w is Semantics && w.properties.label == 'Đang tải ghi chú');
+
+void main() {
+  setUpAll(() async {
+    await loadTestFonts();
+    useTolerantGoldenComparator();
+  });
+
+  const cases = <String, ({String scenario, bool offline, WorkspaceRole role})>{
+    'default': (scenario: '', offline: false, role: WorkspaceRole.owner),
+    'offline': (scenario: '', offline: true, role: WorkspaceRole.owner),
+    'loading': (scenario: 'loading', offline: false, role: WorkspaceRole.owner),
+    'empty': (scenario: 'empty', offline: false, role: WorkspaceRole.owner),
+    'empty-viewer': (scenario: 'empty', offline: false, role: WorkspaceRole.viewer),
+    'error': (scenario: 'error', offline: false, role: WorkspaceRole.owner),
+  };
+
+  for (final e in cases.entries) {
+    for (final dark in [false, true]) {
+      testWidgets('golden notes ${e.key} ${dark ? 'dark' : 'light'}', (tester) async {
+        await pump(tester, scenario: e.value.scenario, offline: e.value.offline, role: e.value.role, dark: dark);
+        await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/notes_${e.key}_${dark ? 'dark' : 'light'}.png'));
+      });
+    }
+    testWidgets('notes ${e.key} ở 200% không tràn', (tester) async {
+      await pump(tester, scenario: e.value.scenario, offline: e.value.offline, role: e.value.role, scale: 2);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('tải xong: hiện ghi chú đã ghim và nút tạo cho người chỉnh sửa', (tester) async {
+    await pump(tester);
+    expect(find.text('Họp kế hoạch quý 4'), findsOneWidget);
+    expect(find.bySemanticsLabel('Tạo ghi chú'), findsOneWidget);
+  });
+
+  testWidgets('người xem: không có nút tạo ghi chú', (tester) async {
+    await pump(tester, role: WorkspaceRole.viewer);
+    expect(find.text('Họp kế hoạch quý 4'), findsOneWidget);
+    expect(find.bySemanticsLabel('Tạo ghi chú'), findsNothing);
+  });
+
+  testWidgets('đang tải: khung xương, chưa có ghi chú thật', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pump(tester, scenario: 'loading');
+    expect(skeleton, findsOneWidget);
+    expect(find.text('Đang hiện dữ liệu đã lưu trên máy…'), findsOneWidget);
+    expect(find.text('Họp kế hoạch quý 4'), findsNothing);
+    handle.dispose();
+  });
+
+  testWidgets('rỗng: người chỉnh sửa thấy nút tạo, người xem thấy lời giải thích', (tester) async {
+    await pump(tester, scenario: 'empty');
+    expect(find.text('Chưa có ghi chú nào'), findsOneWidget);
+    expect(find.text('Tạo ghi chú'), findsOneWidget);
+    await pump(tester, scenario: 'empty', role: WorkspaceRole.viewer);
+    expect(find.text('Bạn chỉ có quyền xem nên chưa thể tạo ghi chú.'), findsOneWidget);
+    expect(find.text('Tạo ghi chú'), findsNothing);
+  });
+
+  testWidgets('lỗi: hiện thông báo và nút thử lại gọi tải lại', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pump(tester, scenario: 'error');
+    expect(find.text('Chưa tải được ghi chú'), findsOneWidget);
+    await tester.tap(find.text('Thử lại'));
+    await tester.pump();
+    expect(find.text('Đang thử lại…'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(skeleton, findsOneWidget, reason: 'đang tải lại');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
+    expect(find.text('Chưa tải được ghi chú'), findsOneWidget, reason: 'kịch bản vẫn lỗi nên quay lại màn lỗi');
+    handle.dispose();
+  });
+
+  testWidgets('ngoại tuyến: banner, nút Chi tiết và nhãn trên dòng đồng bộ', (tester) async {
+    await pump(tester, offline: true);
+    expect(find.text('Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng'), findsOneWidget);
+    expect(find.text('Ngoại tuyến'), findsOneWidget);
+    expect(find.text('Đã đồng bộ'), findsNothing);
+  });
+
+  testWidgets('vùng chạm các nút ≥ 44dp ở mọi trạng thái', (tester) async {
+    final handle = tester.ensureSemantics();
+    for (final e in cases.entries) {
+      await pump(tester, scenario: e.value.scenario, offline: e.value.offline, role: e.value.role);
+      final buttons = tester.semantics.simulatedAccessibilityTraversal().where((n) => n.flagsCollection.isButton).toList();
+      expect(buttons, isNotEmpty, reason: e.key);
+      for (final n in buttons) {
+        // Nút bị cắt ở mép màn hình (cuộn dở) có chiều cao hiển thị nhỏ hơn thật; bỏ qua.
+        final clipped = n.rect.bottom >= 874 - 0.5 || n.rect.top <= 0.5;
+        if (clipped) continue;
+        expect(n.rect.height, greaterThanOrEqualTo(44), reason: '${e.key}: ${n.label}');
+      }
+    }
+    handle.dispose();
+  });
+
+  test('vai trò mặc định ít quyền nhất (viewer); chỉ debug/test mới nâng quyền', () {
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    expect(c.read(currentRoleProvider), WorkspaceRole.viewer);
+    expect(c.read(currentRoleProvider).canEdit, isFalse);
+  });
+}

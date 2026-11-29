@@ -6,6 +6,7 @@ import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/state_block.dart';
 import 'providers.dart';
 import 'widgets.dart';
 
@@ -32,6 +33,7 @@ class JoinPage extends ConsumerWidget {
     void toList() => context.canPop() ? context.pop() : context.go(ref.read(sessionProvider).workspaceChosen ? '/notes' : '/choose');
 
     return invite.when(
+      skipLoadingOnRefresh: false,
       loading: () => const JoinShell(offline: false, body: JoinSkeleton(), onClose: null),
       error: (e, _) => JoinShell(
         offline: offline,

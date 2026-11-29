@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
-import '../notes_data.dart';
+import '../../../data/models/note.dart';
 
 const _lh = 1.45;
 

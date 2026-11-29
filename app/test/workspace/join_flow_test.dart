@@ -122,6 +122,7 @@ void createFlowTests() {
     expect(find.text('Không gian trống và sẵn sàng. Bạn là Chủ sở hữu.'), findsOneWidget);
     await tester.tap(find.text('Để sau, vào ghi chú'));
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('Ghi chú'), findsWidgets);
     expect(c.read(sessionProvider).workspaceChosen, isTrue);
   });
@@ -143,6 +144,7 @@ void createFlowTests() {
     expect(router.state.uri.path, '/join/abc');
     await tester.tap(find.text('Mở ghi chú'));
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(router.state.uri.path, '/notes');
     expect(c.read(sessionProvider).workspaceChosen, isTrue);
   });
