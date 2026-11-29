@@ -17,7 +17,10 @@ import '../../features/auth/session_expired_page.dart';
 import '../../features/auth/welcome_page.dart';
 import '../../features/calendar/calendar_page.dart';
 import '../../features/folders/folders_page.dart';
+import '../../features/notes/editor_placeholder_page.dart';
+import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
+import '../../features/notes/templates_page.dart';
 import '../../features/search/search_page.dart';
 import '../../features/tags/tags_page.dart';
 import '../../features/settings/settings_page.dart';
@@ -60,6 +63,16 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: '/notes',
               builder: (_, state) => NotesPage(scenario: state.uri.queryParameters['state'] ?? '', initialFilter: state.uri.queryParameters['filter'] ?? 'all'),
               routes: [
+                GoRoute(path: 'new', builder: (_, _) => const NewNotePage()),
+                GoRoute(path: 'templates', builder: (_, _) => const TemplatesPage()),
+                GoRoute(
+                  path: 'editor',
+                  builder: (_, state) => EditorPlaceholderPage(
+                    start: state.uri.queryParameters['start'] ?? 'blank',
+                    folderId: state.uri.queryParameters['folder'] ?? '',
+                    templateId: state.uri.queryParameters['tpl'] ?? '',
+                  ),
+                ),
                 GoRoute(path: 'tags', builder: (_, _) => const TagsPage()),
                 GoRoute(path: 'folders', builder: (_, _) => const FoldersPage()),
                 GoRoute(path: 'trash', builder: (_, _) => const TrashPage()),
