@@ -70,7 +70,7 @@ class NotesAppBar extends StatelessWidget {
 }
 
 /// Menu "Thêm" (`#mMore`): Thư mục, Thẻ, Thùng rác, Thành viên.
-/// TODO: Thư mục, Thẻ và Thành viên chưa có màn hình; hiện chỉ báo "sắp có".
+/// TODO: Thẻ và Thành viên chưa có màn hình; hiện chỉ báo "sắp có".
 Future<void> _openMore(BuildContext context) async {
   final box = context.findRenderObject() as RenderBox?;
   final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
@@ -90,8 +90,8 @@ Future<void> _openMore(BuildContext context) async {
     ],
   );
   if (!context.mounted || choice == null) return;
-  if (choice == 'trash') {
-    context.push('/notes/trash');
+  if (choice == 'trash' || choice == 'folders') {
+    context.push('/notes/$choice');
   } else {
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Màn này sẽ có ở bước sau')));
   }
