@@ -69,7 +69,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Không gian trống và sẵn sàng. Bạn là Chủ sở hữu.'), findsOneWidget);
     expect(find.text('Mời thành viên'), findsOneWidget);
-    expect(c.read(sessionProvider).workspaceChosen, isTrue);
+    expect(c.read(sessionProvider).workspaceChosen, isFalse, reason: 'chỉ ghi nhận khi rời màn hoàn tất');
   });
 
   testWidgets('lỗi mạng khi tạo: hiện lỗi và nút thử lại, chưa có không gian', (tester) async {

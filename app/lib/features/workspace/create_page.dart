@@ -72,7 +72,6 @@ class _CreatePageState extends ConsumerState<CreatePage> {
     try {
       await ref.read(workspaceRepositoryProvider).createWorkspace(name: _ctrl.text.trim(), colorIndex: _color, icon: _icon);
       if (!mounted) return;
-      ref.read(sessionProvider.notifier).chooseWorkspace();
       setState(() {
         _busy = false;
         _done = true;
@@ -88,6 +87,12 @@ class _CreatePageState extends ConsumerState<CreatePage> {
   }
 
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+
+  /// Chỉ ghi nhận "đã có không gian" khi rời màn hoàn tất: đổi trạng thái sớm sẽ làm guard đẩy người dùng đi ngay, bỏ lỡ màn mời người đầu tiên.
+  void _enterApp() {
+    ref.read(sessionProvider.notifier).chooseWorkspace();
+    context.go('/notes');
+  }
 
   void _back() => context.canPop() ? context.pop() : context.go('/choose');
 
@@ -256,9 +261,9 @@ class _CreatePageState extends ConsumerState<CreatePage> {
         ),
         const SizedBox(height: 16),
         // TODO(M1-C): màn mời thành viên (SCR-WS-INVITE) chưa dựng; tạm dẫn vào ghi chú.
-        PillButton(label: 'Mời thành viên', leading: 'user_plus', onTap: () => context.go('/notes')),
+        PillButton(label: 'Mời thành viên', leading: 'user_plus', onTap: _enterApp),
         const SizedBox(height: 8),
-        PillButton(label: 'Để sau, vào ghi chú', kind: BtnKind.text, onTap: () => context.go('/notes')),
+        PillButton(label: 'Để sau, vào ghi chú', kind: BtnKind.text, onTap: _enterApp),
       ]);
 }
 

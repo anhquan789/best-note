@@ -52,9 +52,12 @@ class JoinPage extends ConsumerWidget {
         onLogin: toLogin,
         onJoin: () async {
           await ref.read(workspaceRepositoryProvider).acceptInvite(token);
-          session.chooseWorkspace();
         },
-        onOpenNotes: () => context.go('/notes'),
+        // Đổi trạng thái sớm sẽ làm guard đẩy đi ngay và bỏ lỡ màn chào mừng, nên chỉ ghi nhận khi vào app.
+        onOpenNotes: () {
+          session.chooseWorkspace();
+          context.go('/notes');
+        },
       ),
     );
   }

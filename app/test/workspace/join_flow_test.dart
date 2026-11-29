@@ -92,11 +92,57 @@ void main() {
     expect(find.text('Trượt để tham gia Studio Hoa Mai'), findsOneWidget, reason: 'đã quay lại lời mời');
   });
 
+  createFlowTests();
+
   testWidgets('chưa đồng ý thì không vào được /notes dù đã đăng nhập', (tester) async {
     final c = await pumpApp(tester, StubRepo());
     c.read(sessionProvider.notifier).signIn();
     c.read(routerProvider).go('/notes');
     await tester.pumpAndSettle();
     expect(find.text('Bạn có muốn giúp cải thiện Team Notes?'), findsOneWidget);
+  });
+}
+
+void createFlowTests() {
+  testWidgets('tạo không gian từ màn Chọn: hiện màn hoàn tất, không bị đẩy sang /notes', (tester) async {
+    final c = await pumpApp(tester, StubRepo());
+    c.read(sessionProvider.notifier)
+      ..signIn()
+      ..consent();
+    final router = c.read(routerProvider)..go('/choose');
+    await tester.pumpAndSettle();
+    router.push('/workspace/create');
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Studio Hoa Mai');
+    await tester.tap(find.text('Tạo không gian làm việc').last);
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+    expect(find.text('Không gian trống và sẵn sàng. Bạn là Chủ sở hữu.'), findsOneWidget);
+    await tester.tap(find.text('Để sau, vào ghi chú'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ghi chú'), findsWidgets);
+    expect(c.read(sessionProvider).workspaceChosen, isTrue);
+  });
+
+  testWidgets('tham gia xong hiện màn chào mừng rồi mới vào ghi chú', (tester) async {
+    final c = await pumpApp(tester, StubRepo());
+    c.read(sessionProvider.notifier)
+      ..signIn()
+      ..consent();
+    final router = c.read(routerProvider)..go('/join/abc');
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Trượt hoặc chạm để tham gia'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump();
+    expect(find.text('Chào mừng đến Studio Hoa Mai!'), findsOneWidget);
+    expect(router.state.uri.path, '/join/abc');
+    await tester.tap(find.text('Mở ghi chú'));
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, '/notes');
+    expect(c.read(sessionProvider).workspaceChosen, isTrue);
   });
 }
