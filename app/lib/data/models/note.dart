@@ -42,3 +42,15 @@ class NotesSnapshot {
   final List<FolderItem> folders;
   final List<String> tags;
 }
+
+/// Ghi chú trong thùng rác: giữ [retentionDays] ngày kể từ lúc xóa rồi tự xóa hẳn.
+class TrashedNote {
+  const TrashedNote({required this.id, required this.title, required this.preview, required this.deletedBy, required this.daysAgo, this.folder = '', this.folderGone = false, this.colorIndex = 0});
+  static const retentionDays = 30;
+  final String id, title, preview, deletedBy, folder;
+  final int daysAgo, colorIndex;
+
+  /// Thư mục gốc đã bị xóa: ghi chú sẽ về "Không thư mục" khi khôi phục.
+  final bool folderGone;
+  int get daysLeft => retentionDays - daysAgo;
+}
