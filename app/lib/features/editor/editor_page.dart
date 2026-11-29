@@ -1,0 +1,408 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/models/folder.dart';
+import '../../data/models/note_document.dart';
+import '../../data/providers/editor_providers.dart';
+import '../../data/providers/folders_providers.dart';
+import '../../data/repositories/note_documents_repository.dart';
+
+/// Điểm vào từ router: làm sạch tham số URL (không đáng tin) rồi mở [EditorPage].
+/// `start` ngoài {blank, checklist, template} thành `blank`; `folder` không tồn tại thì bỏ qua.
+class EditorRoute extends ConsumerWidget {
+  const EditorRoute({super.key, this.noteId = '', this.start = 'blank', this.folderId = '', this.templateId = ''});
+  final String noteId, start, folderId, templateId;
+
+  static const validStarts = {'blank', 'checklist', 'template'};
+  static String sanitizeStart(String s) => validStarts.contains(s) ? s : 'blank';
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final folders = ref.watch(foldersProvider);
+    if (noteId.isEmpty && folderId.isNotEmpty && !folders.hasValue && !folders.hasError) {
+      return ColoredBox(color: context.tokens.bg, child: const SafeArea(child: NotesSkeleton()));
+    }
+    final list = folders.asData?.value ?? const <Folder>[];
+    final kind = sanitizeStart(start);
+    final args = EditorArgs(
+      noteId: noteId,
+      start: kind,
+      folderId: list.any((f) => f.id == folderId) ? folderId : '',
+      templateId: kind == 'template' ? templateId : '',
+    );
+    return EditorPage(args: args);
+  }
+}
+
+/// SCR-EDIT-NOTE — trình soạn thảo theo khối (tiêu đề, đoạn, tiêu đề mục, việc cần làm), tự lưu, ngoại tuyến vẫn sửa.
+/// Trạng thái: default, new, loading, error (thử lại), không có quyền xem, chỉ đọc (người xem/bình luận), ngoại tuyến.
+/// TODO(M3): định dạng đậm/nghiêng, cộng tác Yjs, hiện diện, bình luận, phiên bản (docs/ARCHITECTURE.md mục 5);
+/// hiện chưa chọn thư viện soạn thảo (flutter_quill hay AppFlowy) nên dùng ô nhập gốc của Flutter, mô hình khối giữ nguyên khi đổi.
+class EditorPage extends ConsumerStatefulWidget {
+  const EditorPage({super.key, required this.args});
+  final EditorArgs args;
+
+  @override
+  ConsumerState<EditorPage> createState() => _EditorPageState();
+}
+
+class _EditorPageState extends ConsumerState<EditorPage> {
+  final _title = TextEditingController();
+  final _ctrls = <String, TextEditingController>{};
+  final _nodes = <String, FocusNode>{};
+  String? _focused;
+
+  @override
+  void dispose() {
+    _title.dispose();
+    for (final c in _ctrls.values) {
+      c.dispose();
+    }
+    for (final n in _nodes.values) {
+      n.dispose();
+    }
+    super.dispose();
+  }
+
+  TextEditingController _ctrlFor(DocBlock b) {
+    final c = _ctrls.putIfAbsent(b.id, () => TextEditingController(text: b.text));
+    if (c.text != b.text) c.text = b.text;
+    return c;
+  }
+
+  FocusNode _nodeFor(String id) => _nodes.putIfAbsent(id, () => FocusNode()..addListener(() => _onFocus(id)));
+
+  void _onFocus(String id) {
+    if (_nodes[id]?.hasFocus ?? false) setState(() => _focused = id);
+  }
+
+  Future<void> _close() async {
+    final notifier = ref.read(editorProvider(widget.args).notifier);
+    try {
+      await notifier.close();
+    } catch (_) {}
+    if (mounted) context.canPop() ? context.pop() : context.go('/notes');
+  }
+
+  void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+
+  void _focusLater(String id) => WidgetsBinding.instance.addPostFrameCallback((_) => _nodes[id]?.requestFocus());
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final st = ref.watch(editorProvider(widget.args));
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final offline = ref.watch(offlineProvider);
+    final notifier = ref.read(editorProvider(widget.args).notifier);
+
+    Widget? body;
+    if (st.isLoading && !st.hasValue) {
+      body = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+    } else if (st.hasError && !st.hasValue) {
+      final e = st.error;
+      final noAccess = e is DocumentException && e.noAccess;
+      body = noAccess
+          ? StateBlock(
+              art: const ToneArt(icon: 'lock', tone: NoteTone.warn),
+              title: 'Bạn không có quyền xem ghi chú này',
+              text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.',
+              actions: [PillButton(label: 'Về danh sách ghi chú', kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))],
+            )
+          : StateBlock(
+              art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+              title: 'Chưa mở được ghi chú',
+              text: e is DocumentException ? e.message : 'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.',
+              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args)))],
+            );
+    }
+
+    final state = st.asData?.value;
+    final doc = state?.doc;
+    if (doc != null && _title.text != doc.title) _title.text = doc.title;
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _close();
+      },
+      child: ColoredBox(
+        color: t.bg,
+        child: SafeArea(
+          bottom: false,
+          child: Column(children: [
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', status: state?.save, onBack: _close, onRetry: notifier.retrySave),
+            if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng', warn: true),
+            if (doc != null && !canEdit) const _Banner(icon: 'lock', text: 'Bạn chỉ có quyền đọc ghi chú này: xem được nhưng không sửa.'),
+            Expanded(
+              child: body != null
+                  ? SingleChildScrollView(child: body)
+                  : SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          if (doc!.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
+                          TextField(
+                            controller: _title,
+                            readOnly: !canEdit,
+                            maxLines: null,
+                            textCapitalization: TextCapitalization.sentences,
+                            onChanged: notifier.setTitle,
+                            style: ts(t.ink, 28, w: FontWeight.w800, h: 1.2, ls: -.4),
+                            decoration: InputDecoration.collapsed(hintText: 'Tiêu đề', hintStyle: ts(t.ink3, 28, w: FontWeight.w800, h: 1.2, ls: -.4)),
+                          ),
+                          const SizedBox(height: 12),
+                          for (final b in doc.blocks)
+                            _BlockRow(
+                              key: ValueKey(b.id),
+                              block: b,
+                              controller: _ctrlFor(b),
+                              node: _nodeFor(b.id),
+                              canEdit: canEdit,
+                              onChanged: (v) => notifier.setText(b.id, v),
+                              onToggle: () => notifier.toggleDone(b.id),
+                              onEnter: () => _focusLater(notifier.insertAfter(b.id, DocBlockKind.task)),
+                            ),
+                        ]),
+                      ),
+                    ),
+            ),
+            if (doc != null && canEdit)
+              _Toolbar(
+                onKind: (k) {
+                  final id = _focused ?? doc.blocks.last.id;
+                  if (doc.blocks.any((b) => b.id == id)) notifier.setKind(id, k);
+                },
+                onAdd: () => _focusLater(notifier.insertAfter(_focused, DocBlockKind.paragraph)),
+                onUp: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.move(_focused!, -1),
+                onDown: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.move(_focused!, 1),
+                onDelete: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.remove(_focused!),
+              ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry});
+  final String title;
+  final SaveStatus? status;
+  final VoidCallback onBack, onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+      child: Row(children: [
+        Semantics(
+          button: true,
+          label: 'Quay lại danh sách ghi chú',
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onBack,
+            child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+          ),
+        ),
+        Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
+        if (status != null) _SavePill(status: status!, onRetry: onRetry),
+      ]),
+    );
+  }
+}
+
+class _SavePill extends StatelessWidget {
+  const _SavePill({required this.status, required this.onRetry});
+  final SaveStatus status;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final (label, bg, fg) = switch (status) {
+      SaveStatus.saved => ('Đã lưu', t.successSoft, t.success),
+      SaveStatus.saving => ('Đang lưu…', t.surface2, t.ink2),
+      SaveStatus.pending => ('Đã lưu trên máy', t.warnSoft, t.warn),
+      SaveStatus.failed => ('Chưa lưu được · Thử lại', t.dangerSoft, t.danger),
+    };
+    final pill = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+      child: Text(label, style: ts(fg, 12, w: FontWeight.w700)),
+    );
+    if (status != SaveStatus.failed) return Semantics(label: 'Trạng thái lưu: $label', child: pill);
+    return Semantics(
+      button: true,
+      label: 'Thử lưu lại',
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onRetry,
+        child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch), child: Center(child: pill)),
+      ),
+    );
+  }
+}
+
+class _Banner extends StatelessWidget {
+  const _Banner({required this.icon, required this.text, this.warn = false});
+  final String icon, text;
+  final bool warn;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final bg = warn ? t.warnSoft : t.surface2, fg = warn ? t.warn : t.ink2;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        AppIcon.sm(icon, color: fg),
+        const SizedBox(width: 8),
+        Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
+      ]),
+    );
+  }
+}
+
+class _Progress extends StatelessWidget {
+  const _Progress({required this.done, required this.total});
+  final int done, total;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(children: [
+        AppIcon.sm('checklist', color: t.success),
+        const SizedBox(width: 8),
+        Text('$done/$total việc', style: ts(t.ink2, 12, w: FontWeight.w700)),
+        const SizedBox(width: 8),
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(value: total == 0 ? 0 : done / total, minHeight: 6, backgroundColor: t.surface3, color: t.success),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _BlockRow extends StatelessWidget {
+  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter});
+  final DocBlock block;
+  final TextEditingController controller;
+  final FocusNode node;
+  final bool canEdit;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onToggle, onEnter;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final isTask = block.kind == DocBlockKind.task;
+    final style = switch (block.kind) {
+      DocBlockKind.heading => ts(t.primary, 17, w: FontWeight.w800, h: 1.3),
+      DocBlockKind.task => ts(block.done ? t.ink3 : t.ink, 16, h: 1.5).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
+      DocBlockKind.paragraph => ts(t.ink, 16, h: 1.5),
+    };
+    final field = TextField(
+      controller: controller,
+      focusNode: node,
+      readOnly: !canEdit,
+      maxLines: isTask ? 1 : null,
+      textInputAction: isTask ? TextInputAction.next : TextInputAction.newline,
+      onSubmitted: isTask && canEdit ? (_) => onEnter() : null,
+      onChanged: onChanged,
+      style: style,
+      decoration: InputDecoration.collapsed(
+        hintText: switch (block.kind) { DocBlockKind.heading => 'Tiêu đề mục', DocBlockKind.task => 'Việc cần làm', DocBlockKind.paragraph => 'Viết gì đó…' },
+        hintStyle: style.copyWith(color: t.ink3, decoration: null),
+      ),
+    );
+    return Padding(
+      padding: EdgeInsets.only(top: block.kind == DocBlockKind.heading ? 12 : 0),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppTokens.touch),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          if (isTask)
+            Semantics(
+              button: true,
+              checked: block.done,
+              enabled: canEdit,
+              label: block.done ? 'Bỏ tích việc' : 'Tích hoàn thành việc',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: canEdit ? onToggle : null,
+                child: SizedBox(
+                  width: AppTokens.touch,
+                  height: AppTokens.touch,
+                  child: Center(
+                    child: Container(
+                      width: 24,
+                      height: 24,
+                      decoration: BoxDecoration(color: block.done ? t.success : Colors.transparent, borderRadius: BorderRadius.circular(7), border: Border.all(color: block.done ? t.success : t.ink3, width: 2)),
+                      child: block.done ? AppIcon('check', size: 16, color: t.onColor) : null,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: field)),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Toolbar extends StatelessWidget {
+  const _Toolbar({required this.onKind, required this.onAdd, required this.onUp, required this.onDown, required this.onDelete});
+  final ValueChanged<DocBlockKind> onKind;
+  final VoidCallback onAdd, onUp, onDown, onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget btn(String icon, String label, VoidCallback tap, {bool danger = false}) => Semantics(
+          button: true,
+          label: label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: tap,
+            child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: danger ? t.danger : t.ink))),
+          ),
+        );
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        child: Row(children: [
+          btn('heading', 'Tiêu đề mục', () => onKind(DocBlockKind.heading)),
+          btn('note', 'Đoạn văn', () => onKind(DocBlockKind.paragraph)),
+          btn('checklist', 'Việc cần làm', () => onKind(DocBlockKind.task)),
+          Container(width: 1, height: 24, margin: const EdgeInsets.symmetric(horizontal: 4), color: t.line),
+          btn('plus', 'Thêm khối', onAdd),
+          btn('arrow_up', 'Đưa khối lên', onUp),
+          btn('arrow_down', 'Đưa khối xuống', onDown),
+          btn('trash', 'Xóa khối', onDelete, danger: true),
+        ]),
+      ),
+    );
+  }
+}

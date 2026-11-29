@@ -54,6 +54,7 @@ void main() {
   });
 
   NoteItem n(String title, {String preview = ''}) => NoteItem(
+        id: title,
         title: title,
         preview: preview,
         time: '',

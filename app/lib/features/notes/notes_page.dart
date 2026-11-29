@@ -146,8 +146,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
           );
         }
         return Column(children: [
-          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins, folderNames: folderNames)],
-          if (filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames)],
+          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'))],
+          if (filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'))],
         ]);
       },
     );

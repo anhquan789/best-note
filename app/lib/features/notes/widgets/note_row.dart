@@ -8,8 +8,11 @@ const _lh = 1.45;
 
 /// `.list` — thẻ bo 16, viền trong 1px, ngăn dòng 1px.
 class NoteList extends StatelessWidget {
-  const NoteList({super.key, required this.notes, this.folderNames = const {}});
+  const NoteList({super.key, required this.notes, this.folderNames = const {}, this.onOpen});
   final List<NoteItem> notes;
+
+  /// Chạm vào một ghi chú để mở.
+  final ValueChanged<NoteItem>? onOpen;
 
   /// id thư mục → tên, tra từ danh sách thư mục hiện tại.
   final Map<String, String> folderNames;
@@ -29,7 +32,7 @@ class NoteList extends StatelessWidget {
         children: [
           for (var i = 0; i < notes.length; i++) ...[
             if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
-            NoteRow(note: notes[i], folderName: folderNames[notes[i].folderId] ?? ''),
+            NoteRow(note: notes[i], folderName: folderNames[notes[i].folderId] ?? '', onTap: onOpen == null ? null : () => onOpen!(notes[i])),
           ],
         ],
       ),
@@ -38,16 +41,21 @@ class NoteList extends StatelessWidget {
 }
 
 class NoteRow extends StatelessWidget {
-  const NoteRow({super.key, required this.note, this.folderName = ''});
+  const NoteRow({super.key, required this.note, this.folderName = '', this.onTap});
   final NoteItem note;
   final String folderName;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Semantics(
       button: true,
-      child: Container(
+      label: note.title,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
         constraints: const BoxConstraints(minHeight: 72),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         color: t.surface,
@@ -90,6 +98,7 @@ class NoteRow extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

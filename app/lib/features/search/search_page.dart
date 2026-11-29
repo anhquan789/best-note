@@ -132,7 +132,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           child: Column(children: [
             for (var i = 0; i < hits.length; i++) ...[
               if (i > 0) Divider(height: 1, color: t.line),
-              _HitRow(hit: hits[i], folderName: folderNames[hits[i].note.folderId] ?? ''),
+              _HitRow(hit: hits[i], folderName: folderNames[hits[i].note.folderId] ?? '', onTap: () => context.push('/notes/edit/${hits[i].note.id}')),
             ],
           ]),
         ),
@@ -353,9 +353,10 @@ class _Recents extends StatelessWidget {
 }
 
 class _HitRow extends StatelessWidget {
-  const _HitRow({required this.hit, required this.folderName});
+  const _HitRow({required this.hit, required this.folderName, required this.onTap});
   final SearchHit hit;
   final String folderName;
+  final VoidCallback onTap;
 
   TextSpan _marked(String text, List<(int, int)> ranges, TextStyle base, AppTokens t) {
     final spans = <TextSpan>[];
@@ -377,7 +378,10 @@ class _HitRow extends StatelessWidget {
     return Semantics(
       button: true,
       label: n.title,
-      child: ConstrainedBox(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: AppTokens.touch),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -389,6 +393,7 @@ class _HitRow extends StatelessWidget {
             Text([if (folderName.isNotEmpty) folderName, n.time].join(' · ') + (hit.foldedMatch ? ' · đã bỏ dấu' : ''), style: ts(t.ink3, 12)),
           ]),
         ),
+      ),
       ),
     );
   }
