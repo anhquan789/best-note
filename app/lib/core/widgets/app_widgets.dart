@@ -42,10 +42,12 @@ class PillButton extends StatelessWidget {
     }
     final child = Container(
       constraints: BoxConstraints(minHeight: height),
-      alignment: Alignment.center,
       padding: EdgeInsets.symmetric(horizontal: small ? 12 : 20, vertical: 4),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999), border: border),
-      child: Row(
+      // Center(widthFactor: 1) để nút `expand: false` ôm nội dung thay vì giãn hết chiều ngang.
+      child: Center(
+        widthFactor: expand ? null : 1,
+        child: Row(
         mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -53,6 +55,7 @@ class PillButton extends StatelessWidget {
           Flexible(child: Text(label, style: ts(fg, small ? 14 : 16, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis)),
           if (trailing != null) ...[const SizedBox(width: 8), AppIcon(trailing!, size: 20, color: fg)],
         ],
+      ),
       ),
     );
     return Semantics(
