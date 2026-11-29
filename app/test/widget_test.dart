@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:best_note/main.dart';
 
 void main() {
-  testWidgets('luồng onboarding: Chào → Đăng nhập → Giới thiệu → Chọn → Ghi chú', (tester) async {
+  testWidgets('luồng onboarding: Chào → Đăng nhập → Đồng ý → Giới thiệu → Chọn → Ghi chú', (tester) async {
     // Font mặc định của flutter_test (Ahem) rộng hơn font thật nên bỏ qua lỗi tràn chữ trong test;
     // bố cục thật được kiểm trên simulator.
     final prev = FlutterError.onError;
@@ -25,6 +25,11 @@ void main() {
     expect(find.text('Đăng nhập bằng Google'), findsOneWidget);
 
     await tester.tap(find.text('Đăng nhập bằng Google'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bạn có muốn giúp cải thiện Team Notes?'), findsOneWidget);
+
+    await tester.tap(find.text('Đồng ý'));
+    await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     expect(find.text('Cả team cùng viết một ghi chú'), findsOneWidget);
 
