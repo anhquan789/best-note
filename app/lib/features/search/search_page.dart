@@ -1,0 +1,387 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/models/note.dart';
+import '../../data/repositories/notes_repository.dart';
+import '../notes/notes_providers.dart';
+import '../notes/widgets/notes_states.dart';
+import 'search_logic.dart';
+import 'search_providers.dart';
+
+/// SCR-SRCH-HOME — tìm chung, hai tab Ghi chú / Sự kiện. Trạng thái: default, loading, empty (không kết quả),
+/// error, noaccess, ngoại tuyến. [noAccess] chỉ để thử trạng thái (prototype `?state=noaccess`).
+/// TODO: tab Sự kiện chờ tab Lịch; tìm theo nội dung đầy đủ chờ repository thật (hiện tìm trong tiêu đề, xem trước, thẻ).
+class SearchPage extends ConsumerStatefulWidget {
+  const SearchPage({super.key, this.noAccess = false});
+  final bool noAccess;
+
+  @override
+  ConsumerState<SearchPage> createState() => _SearchPageState();
+}
+
+class _SearchPageState extends ConsumerState<SearchPage> {
+  final _ctrl = TextEditingController();
+  bool _events = false;
+  String _folder = '', _tag = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _back() => context.canPop() ? context.pop() : context.go('/notes');
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final offline = ref.watch(offlineProvider);
+    final notes = ref.watch(notesProvider);
+    final q = _ctrl.text;
+
+    Widget body;
+    if (widget.noAccess) {
+      body = const StateBlock(
+        art: ToneArt(icon: 'lock', tone: NoteTone.danger),
+        title: 'Bạn chưa có quyền tìm kiếm',
+        text: 'Quản trị viên chưa cho phép vai trò của bạn tìm trong không gian này.',
+      );
+    } else {
+      body = notes.when(
+        skipLoadingOnRefresh: false,
+        loading: () => const NotesSkeleton(),
+        error: (e, _) => StateBlock(
+          art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+          title: 'Chưa tìm được lúc này',
+          text: e is NotesLoadException ? e.message : 'Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.',
+          actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
+        ),
+        data: (snap) => _events ? _eventsTab() : _notesTab(t, snap, q),
+      );
+    }
+
+    final tabsVisible = !widget.noAccess && (notes.hasValue);
+    return ColoredBox(
+      color: t.bg,
+      child: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          _Header(onBack: _back),
+          _SearchField(controller: _ctrl, onSubmit: (v) => ref.read(recentSearchesProvider.notifier).add(v)),
+          if (offline) const _OfflineHint(),
+          if (tabsVisible) _Tabs(events: _events, onChanged: (v) => setState(() => _events = v)),
+          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.only(bottom: 32), child: body)),
+        ]),
+      ),
+    );
+  }
+
+  Widget _eventsTab() => const StateBlock(
+        art: ToneArt(icon: 'calendar', tone: NoteTone.info),
+        title: 'Chưa tìm được sự kiện',
+        text: 'Tìm sự kiện sẽ dùng được khi tab Lịch hoàn thiện.',
+      );
+
+  Widget _notesTab(AppTokens t, NotesSnapshot snap, String q) {
+    final hits = searchNotes(snap.notes, q, folder: _folder, tag: _tag);
+    final recents = ref.watch(recentSearchesProvider);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      _Filters(
+        folders: snap.folders,
+        tags: snap.tags,
+        folder: _folder,
+        tag: _tag,
+        onFolder: (f) => setState(() => _folder = _folder == f ? '' : f),
+        onTag: (g) => setState(() => _tag = _tag == g ? '' : g),
+      ),
+      if (q.trim().isEmpty && recents.isNotEmpty) _Recents(items: recents, onPick: (s) => _ctrl.text = s, onClear: () => ref.read(recentSearchesProvider.notifier).clear()),
+      if (hits.isEmpty)
+        StateBlock(
+          art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
+          title: q.trim().isEmpty ? 'Chưa có ghi chú nào' : 'Không có kết quả cho “${q.trim()}”',
+          text: q.trim().isEmpty ? 'Thử bỏ bộ lọc thư mục hoặc thẻ.' : 'Thử từ khóa khác, bỏ dấu hoặc bỏ bớt bộ lọc.',
+        )
+      else ...[
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+          child: Text(q.trim().isEmpty ? 'TẤT CẢ GHI CHÚ' : '${hits.length} KẾT QUẢ', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)),
+        ),
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+          clipBehavior: Clip.antiAlias,
+          child: Column(children: [
+            for (var i = 0; i < hits.length; i++) ...[
+              if (i > 0) Divider(height: 1, color: t.line),
+              _HitRow(hit: hits[i]),
+            ],
+          ]),
+        ),
+      ],
+    ]);
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.onBack});
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+      child: Row(children: [
+        Semantics(
+          button: true,
+          label: 'Quay lại',
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onBack,
+            child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+          ),
+        ),
+        Expanded(child: Text('Tìm kiếm', style: ts(t.ink, 17, w: FontWeight.w700))),
+      ]),
+    );
+  }
+}
+
+class _SearchField extends StatelessWidget {
+  const _SearchField({required this.controller, required this.onSubmit});
+  final TextEditingController controller;
+  final ValueChanged<String> onSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      constraints: const BoxConstraints(minHeight: AppTokens.touch),
+      padding: const EdgeInsets.only(left: 16),
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+      child: Row(children: [
+        AppIcon.sm('search', color: t.ink3),
+        const SizedBox(width: 8),
+        Expanded(
+          child: TextField(
+            controller: controller,
+            textInputAction: TextInputAction.search,
+            onSubmitted: onSubmit,
+            autocorrect: false,
+            style: ts(t.ink, 16),
+            decoration: InputDecoration.collapsed(hintText: 'Tìm ghi chú và sự kiện…', hintStyle: ts(t.ink3, 16)),
+          ),
+        ),
+        if (controller.text.isNotEmpty)
+          Semantics(
+            button: true,
+            label: 'Xóa từ khóa',
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: controller.clear,
+              child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon.sm('x', color: t.ink2))),
+            ),
+          )
+        else
+          const SizedBox(width: 16),
+      ]),
+    );
+  }
+}
+
+class _OfflineHint extends StatelessWidget {
+  const _OfflineHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        AppIcon.sm('cloud_off', color: t.warn),
+        const SizedBox(width: 8),
+        Expanded(child: Text('Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)', style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+      ]),
+    );
+  }
+}
+
+class _Tabs extends StatelessWidget {
+  const _Tabs({required this.events, required this.onChanged});
+  final bool events;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget tab(String label, bool on, VoidCallback tap) => Expanded(
+          child: Semantics(
+            button: true,
+            selected: on,
+            label: label,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: tap,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(border: Border(bottom: BorderSide(color: on ? t.primary : t.line, width: on ? 3 : 1))),
+                child: Text(label, style: ts(on ? t.primary : t.ink2, 16, w: FontWeight.w700)),
+              ),
+            ),
+          ),
+        );
+    return Row(children: [tab('Ghi chú', !events, () => onChanged(false)), tab('Sự kiện', events, () => onChanged(true))]);
+  }
+}
+
+class _Filters extends StatelessWidget {
+  const _Filters({required this.folders, required this.tags, required this.folder, required this.tag, required this.onFolder, required this.onTag});
+  final List<FolderItem> folders;
+  final List<String> tags;
+  final String folder, tag;
+  final ValueChanged<String> onFolder, onTag;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget chip(String label, bool on, VoidCallback tap, {String? icon}) => Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: tap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.touch),
+              alignment: Alignment.center,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                decoration: BoxDecoration(
+                  color: on ? t.primarySoft : t.surface2,
+                  borderRadius: BorderRadius.circular(999),
+                  border: on ? Border.all(color: t.primary, width: 1.5) : null,
+                ),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (icon != null) ...[AppIcon.sm(icon, color: on ? t.primary : t.ink2), const SizedBox(width: 6)],
+                  Text(label, style: ts(on ? t.primary : t.ink, 14, w: FontWeight.w600)),
+                ]),
+              ),
+            ),
+          ),
+        );
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(children: [
+        for (final f in folders) ...[chip(f.name, folder == f.name, () => onFolder(f.name), icon: 'folder'), const SizedBox(width: 8)],
+        for (final g in tags) ...[chip('#$g', tag == g, () => onTag(g)), const SizedBox(width: 8)],
+      ]),
+    );
+  }
+}
+
+class _Recents extends StatelessWidget {
+  const _Recents({required this.items, required this.onPick, required this.onClear});
+  final List<String> items;
+  final ValueChanged<String> onPick;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: Text('TÌM GẦN ĐÂY', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7))),
+          Semantics(
+            button: true,
+            label: 'Xóa lịch sử tìm',
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onClear,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
+                child: Center(child: Text('Xóa', style: ts(t.primary, 14, w: FontWeight.w700))),
+              ),
+            ),
+          ),
+        ]),
+        for (final s in items)
+          Semantics(
+            button: true,
+            label: s,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => onPick(s),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                child: Row(children: [
+                  AppIcon.sm('clock', color: t.ink3),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(s, style: ts(t.ink, 16))),
+                ]),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+class _HitRow extends StatelessWidget {
+  const _HitRow({required this.hit});
+  final SearchHit hit;
+
+  TextSpan _marked(String text, List<(int, int)> ranges, TextStyle base, AppTokens t) {
+    final spans = <TextSpan>[];
+    var p = 0;
+    for (final (a, b) in ranges) {
+      if (a > p) spans.add(TextSpan(text: text.substring(p, a)));
+      spans.add(TextSpan(text: text.substring(a, b), style: TextStyle(backgroundColor: t.accentSoft, color: t.ink, fontWeight: FontWeight.w700)));
+      p = b;
+    }
+    if (p < text.length) spans.add(TextSpan(text: text.substring(p)));
+    return TextSpan(style: base, children: spans);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final n = hit.note;
+    final snip = snippet(n.preview, hit.bodyRanges);
+    return Semantics(
+      button: true,
+      label: n.title,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppTokens.touch),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text.rich(_marked(n.title, hit.titleRanges, ts(t.ink, 16, w: FontWeight.w700), t)),
+            const SizedBox(height: 4),
+            Text.rich(_marked(snip.text, snip.ranges, ts(t.ink2, 14, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
+            const SizedBox(height: 4),
+            Text([if (n.folder.isNotEmpty) n.folder, n.time].join(' · ') + (hit.foldedMatch ? ' · đã bỏ dấu' : ''), style: ts(t.ink3, 12)),
+          ]),
+        ),
+      ),
+    );
+  }
+}

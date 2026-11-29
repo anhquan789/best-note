@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
@@ -57,7 +58,7 @@ class NotesAppBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          _IconBtn('search', 'Tìm kiếm', t.ink),
+          _IconBtn('search', 'Tìm kiếm', t.ink, onTap: () => context.push('/notes/search')),
           const SizedBox(width: 4),
           _IconBtn('bell', 'Thông báo', t.ink),
           const SizedBox(width: 4),
@@ -69,15 +70,20 @@ class NotesAppBar extends StatelessWidget {
 }
 
 class _IconBtn extends StatelessWidget {
-  const _IconBtn(this.icon, this.label, this.color);
+  const _IconBtn(this.icon, this.label, this.color, {this.onTap});
   final String icon, label;
   final Color color;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
         label: label,
-        child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: color))),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: color))),
+        ),
       );
 }
 
