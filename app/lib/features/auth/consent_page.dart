@@ -110,7 +110,7 @@ class _ConsentPageState extends State<ConsentPage> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm(inc ? 'check' : 'x', color: inc ? t.success : t.danger),
                 const SizedBox(width: 4),
-                Text('$label: ${inc ? 'có' : 'không có'}', style: ts(inc ? t.success : t.danger, 12, w: FontWeight.w700)),
+                Flexible(child: Text('$label: ${inc ? 'có' : 'không có'}', style: ts(inc ? t.success : t.danger, 12, w: FontWeight.w700))),
               ]),
             ),
         ]),
@@ -176,12 +176,12 @@ class _ConsentPageState extends State<ConsentPage> {
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: () => context.push('/legal?tab=privacy'),
-                            child: SizedBox(
-                              height: 44,
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: 44),
                               child: Row(children: [
                                 AppIcon.sm('note', color: t.primary),
                                 const SizedBox(width: 8),
-                                Text('Đọc chính sách quyền riêng tư', style: ts(t.primary, 16, w: FontWeight.w700)),
+                                Expanded(child: Text('Đọc chính sách quyền riêng tư', style: ts(t.primary, 16, w: FontWeight.w700))),
                               ]),
                             ),
                           ),

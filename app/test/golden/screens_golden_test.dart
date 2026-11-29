@@ -10,10 +10,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../support/golden_comparator.dart';
+import '../support/test_fonts.dart';
+
 /// Golden: 6 màn mở đầu × sáng/tối × cỡ chữ 100%/200%.
 /// Cập nhật ảnh: `flutter test --update-goldens test/golden`.
-/// Font mặc định của flutter_test (Ahem) rộng hơn font thật nên bỏ qua lỗi tràn chữ; bố cục thật kiểm trên simulator.
+/// Dùng Roboto thật (không Ahem) và KHÔNG bỏ qua lỗi tràn chữ: tràn ở 200% làm test đỏ.
 void main() {
+  setUpAll(() async {
+    await loadTestFonts();
+    useTolerantGoldenComparator();
+  });
+
   final screens = <String, Widget Function()>{
     'welcome': () => const WelcomePage(),
     'login': () => const LoginPage(),
@@ -28,11 +36,6 @@ void main() {
       for (final scale in [1.0, 2.0]) {
         final name = '${entry.key}_${dark ? 'dark' : 'light'}_${(scale * 100).round()}';
         testWidgets('golden $name', (tester) async {
-          final prev = FlutterError.onError;
-          FlutterError.onError = (d) {
-            if (!d.exceptionAsString().contains('overflowed')) prev?.call(d);
-          };
-          addTearDown(() => FlutterError.onError = prev);
           await tester.binding.setSurfaceSize(const Size(402, 874));
           addTearDown(() => tester.binding.setSurfaceSize(null));
 

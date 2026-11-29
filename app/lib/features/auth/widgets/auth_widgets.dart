@@ -107,15 +107,16 @@ class PillButton extends StatelessWidget {
         bg = t.danger; fg = t.onColor; border = null;
     }
     final child = Container(
-      height: height,
-      padding: EdgeInsets.symmetric(horizontal: small ? 12 : 20),
+      constraints: BoxConstraints(minHeight: height),
+      alignment: Alignment.center,
+      padding: EdgeInsets.symmetric(horizontal: small ? 12 : 20, vertical: 4),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999), border: border),
       child: Row(
         mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (leading != null) ...[AppIcon.sm(leading!, color: fg), const SizedBox(width: 8)],
-          Flexible(child: Text(label, style: ts(fg, small ? 14 : 16, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis)),
+          Flexible(child: Text(label, style: ts(fg, small ? 14 : 16, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis)),
           if (trailing != null) ...[const SizedBox(width: 8), AppIcon(trailing!, size: 20, color: fg)],
         ],
       ),
@@ -166,14 +167,15 @@ class ProviderButton extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 54,
+          constraints: const BoxConstraints(minHeight: 54),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(16), border: border, boxShadow: shadow),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SvgPicture.string(google ? BrandPalette.googleMarkSvg : _apple(hex), width: 20, height: 20),
               const SizedBox(width: 12),
-              Text(label, style: ts(fg, 16, w: FontWeight.w700)),
+              Flexible(child: Text(label, textAlign: TextAlign.center, style: ts(fg, 16, w: FontWeight.w700))),
             ],
           ),
         ),

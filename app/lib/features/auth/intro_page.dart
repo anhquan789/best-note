@@ -102,24 +102,30 @@ class _Slide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 28),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            height: 206,
-            width: double.infinity,
-            decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(32)),
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            alignment: Alignment.center,
-            child: art,
+    return LayoutBuilder(
+      builder: (context, cons) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 28),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: cons.maxHeight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                height: 206,
+                width: double.infinity,
+                decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(32)),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                alignment: Alignment.center,
+                // Minh họa mô phỏng giao diện app, bố cục cố định nên không phóng chữ theo cỡ chữ hệ thống.
+                child: MediaQuery.withNoTextScaling(child: art),
+              ),
+              const SizedBox(height: 36),
+              Text(title, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.3)),
+              const SizedBox(height: 10),
+              Text(sub, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+            ],
           ),
-          const SizedBox(height: 36),
-          Text(title, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.3)),
-          const SizedBox(height: 10),
-          Text(sub, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
-        ],
+        ),
       ),
     );
   }
