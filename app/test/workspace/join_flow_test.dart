@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/router/guards.dart';
+import 'package:best_note/data/fake/fake_workspace_repository.dart';
 import 'package:best_note/features/workspace/providers.dart';
 import 'package:best_note/main.dart';
 import 'package:flutter/material.dart';

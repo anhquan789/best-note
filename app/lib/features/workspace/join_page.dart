@@ -23,8 +23,9 @@ class JoinPage extends ConsumerWidget {
     final session = ref.read(sessionProvider.notifier);
 
     void toLogin() {
-      session.pendingLocation = '/join/${Uri.encodeComponent(token)}';
-      session.signOut();
+      session
+        ..signOut(keepPending: true)
+        ..pendingLocation = '/join/${Uri.encodeComponent(token)}';
       context.go('/login');
     }
 

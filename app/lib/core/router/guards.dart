@@ -23,7 +23,10 @@ class SessionNotifier extends Notifier<SessionState> {
   void signIn() => state = state.copyWith(signedIn: true);
   void consent() => state = state.copyWith(consented: true);
   void chooseWorkspace() => state = state.copyWith(workspaceChosen: true);
-  void signOut() {
+  /// Đăng xuất và xóa đích đã lưu để phiên sau không dùng nhầm đích của phiên trước.
+  /// [keepPending] chỉ dùng khi chủ ý đặt đích rồi mới đổi tài khoản (màn lời mời).
+  void signOut({bool keepPending = false}) {
+    if (!keepPending) pendingLocation = null;
     state = const SessionState();
   }
 

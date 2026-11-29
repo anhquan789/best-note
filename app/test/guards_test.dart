@@ -1,4 +1,5 @@
 import 'package:best_note/core/router/guards.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 String? r(SessionState s, String path, {List<String>? saved}) =>
@@ -57,5 +58,21 @@ void main() {
     final n = SessionNotifier()..pendingLocation = '/join/x';
     expect(n.takePending('/intro'), '/join/x');
     expect(n.takePending('/intro'), '/intro');
+  });
+
+  test('signOut xóa đích đã lưu, trừ khi keepPending', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final n = container.read(sessionProvider.notifier);
+    n
+      ..signIn()
+      ..pendingLocation = '/join/old'
+      ..signOut();
+    expect(n.pendingLocation, isNull, reason: 'phiên sau không được dùng đích của phiên trước');
+    expect(container.read(sessionProvider).signedIn, isFalse);
+
+    n.pendingLocation = '/join/keep';
+    n.signOut(keepPending: true);
+    expect(n.pendingLocation, '/join/keep');
   });
 }
