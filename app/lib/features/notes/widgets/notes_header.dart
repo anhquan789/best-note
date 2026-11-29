@@ -16,18 +16,19 @@ class NotesAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      height: 56,
+      constraints: const BoxConstraints(minHeight: 56),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       color: t.bg,
       child: Row(
         children: [
-          ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .62),
-            child: Semantics(
+          Flexible(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Semantics(
               button: true,
               label: 'Chuyển không gian làm việc',
               child: Container(
-                height: 44,
+                constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
                 decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
                 child: Row(
@@ -53,8 +54,9 @@ class NotesAppBar extends StatelessWidget {
                 ),
               ),
             ),
+            ),
           ),
-          const Spacer(),
+          const SizedBox(width: 8),
           _IconBtn('search', 'Tìm kiếm', t.ink),
           const SizedBox(width: 4),
           _IconBtn('bell', 'Thông báo', t.ink),
@@ -93,8 +95,9 @@ class LargeTitle extends StatelessWidget {
 
 /// `.sync-row`: viên "Đã đồng bộ" + số ghi chú + nút chuyển danh sách/lưới (96dp, đẩy sang phải).
 class SyncRow extends StatelessWidget {
-  const SyncRow({super.key, required this.noteCount});
+  const SyncRow({super.key, required this.noteCount, this.offline = false});
   final int noteCount;
+  final bool offline;
 
   @override
   Widget build(BuildContext context) {
@@ -106,13 +109,13 @@ class SyncRow extends StatelessWidget {
           Container(
             height: 32,
             padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(color: t.successSoft, borderRadius: BorderRadius.circular(999)),
+            decoration: BoxDecoration(color: offline ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(999)),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
+                Container(width: 8, height: 8, decoration: BoxDecoration(color: offline ? t.warn : t.success, shape: BoxShape.circle)),
                 const SizedBox(width: 6),
-                Text('Đã đồng bộ', style: TextStyle(color: t.success, fontSize: 12, fontWeight: FontWeight.w700, height: _lh)),
+                Text(offline ? 'Ngoại tuyến' : 'Đã đồng bộ', style: TextStyle(color: offline ? t.warn : t.success, fontSize: 12, fontWeight: FontWeight.w700, height: _lh)),
               ],
             ),
           ),

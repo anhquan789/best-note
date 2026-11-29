@@ -1,20 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/state_block.dart';
 import 'notes_data.dart';
+import 'notes_providers.dart';
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
+import 'widgets/notes_states.dart';
 
-/// SCR-NOTE-LIST (prototype: screens/03-notes/note-list.html), trạng thái default, vai trò owner.
-class NotesPage extends StatefulWidget {
-  const NotesPage({super.key});
+/// SCR-NOTE-LIST (prototype: screens/03-notes/note-list.html).
+/// Trạng thái: default, loading (khung xương), empty (theo vai trò), error (thử lại), ngoại tuyến.
+/// [scenario] chỉ để thử trạng thái: '', `empty`, `loading`, `error` (prototype `?state=`).
+class NotesPage extends ConsumerStatefulWidget {
+  const NotesPage({super.key, this.scenario = ''});
+  final String scenario;
 
   @override
-  State<NotesPage> createState() => _NotesPageState();
+  ConsumerState<NotesPage> createState() => _NotesPageState();
 }
 
-class _NotesPageState extends State<NotesPage> {
+class _NotesPageState extends ConsumerState<NotesPage> {
   /// Giá trị: `all`, `pin`, `f:tên-thư-mục` hoặc `t:thẻ`.
   String _filter = 'all';
 
@@ -26,13 +35,67 @@ class _NotesPageState extends State<NotesPage> {
     return true;
   }
 
+  void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final items = mockNotes.where(_match).toList();
+    final notes = ref.watch(notesProvider(widget.scenario));
+    final offline = ref.watch(offlineProvider);
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+
+    final loaded = notes.asData?.value;
+    final hasData = loaded != null && loaded.isNotEmpty;
+    final items = (loaded ?? const <NoteItem>[]).where(_match).toList();
     final pins = items.where((n) => n.pinned).toList();
     final rest = items.where((n) => !n.pinned).toList();
-    final onlyPin = _filter == 'pin';
+
+    final Widget body = notes.when(
+      skipLoadingOnRefresh: false,
+      loading: () => const NotesSkeleton(),
+      error: (e, _) => StateBlock(
+        art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+        title: 'Chưa tải được ghi chú',
+        text: e is NotesLoadException ? e.message : 'Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.',
+        actions: [
+          PillButton(
+            label: 'Thử lại',
+            kind: BtnKind.tonal,
+            leading: 'refresh',
+            expand: false,
+            onTap: () {
+              _toast('Đang thử lại…');
+              ref.invalidate(notesProvider(widget.scenario));
+            },
+          ),
+        ],
+      ),
+      data: (all) {
+        if (all.isEmpty) {
+          return StateBlock(
+            art: const ToneArt(icon: 'notes', tone: NoteTone.neutral),
+            title: 'Chưa có ghi chú nào',
+            text: 'Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa.',
+            actions: [
+              if (canEdit)
+                PillButton(label: 'Tạo ghi chú', leading: 'plus', expand: false, onTap: () {})
+              else
+                Text('Bạn chỉ có quyền xem nên chưa thể tạo ghi chú.', textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+            ],
+          );
+        }
+        if (items.isEmpty) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
+            child: Text('Không có ghi chú nào trong mục này.', textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+          );
+        }
+        return Column(children: [
+          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins)],
+          if (_filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest)],
+        ]);
+      },
+    );
 
     return ColoredBox(
       color: t.bg,
@@ -43,27 +106,27 @@ class _NotesPageState extends State<NotesPage> {
             Column(
               children: [
                 NotesAppBar(workspaceName: 'Studio Hoa Mai', workspaceInitial: 'H', workspaceColor: context.tokens.eventColors[0]),
+                if (offline) OfflineBanner(onDetails: () => _toast('Màn trạng thái đồng bộ sẽ có ở bước sau')),
                 Expanded(
                   child: ListView(
                     padding: EdgeInsets.zero,
                     children: [
                       const LargeTitle('Ghi chú'),
-                      SyncRow(noteCount: mockNotes.length),
-                      FilterChips(selected: _filter, onSelected: (f) => setState(() => _filter = f)),
-                      if (!onlyPin && pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins)],
-                      if (onlyPin && pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins)],
-                      if (!onlyPin && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest)],
+                      if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
+                      if (hasData) FilterChips(selected: _filter, onSelected: (f) => setState(() => _filter = f)),
+                      body,
                       const SizedBox(height: 96),
                     ],
                   ),
                 ),
               ],
             ),
-            Positioned(
-              right: AppTokens.s4,
-              bottom: AppTokens.s4,
-              child: _Fab(onTap: () {}),
-            ),
+            if (hasData && canEdit)
+              Positioned(
+                right: AppTokens.s4,
+                bottom: AppTokens.s4,
+                child: _Fab(onTap: () {}),
+              ),
           ],
         ),
       ),

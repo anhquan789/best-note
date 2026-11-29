@@ -39,6 +39,7 @@ void main() {
 
     await tester.tap(find.text('Để sau — vào app trước'));
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1)); // chờ dữ liệu giả của danh sách ghi chú tải xong
     expect(find.text('Lịch'), findsOneWidget);
     expect(find.text('Cài đặt'), findsOneWidget);
   });

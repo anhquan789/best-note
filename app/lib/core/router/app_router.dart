@@ -51,7 +51,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [
-            GoRoute(path: '/notes', builder: (_, _) => const NotesPage()),
+            GoRoute(path: '/notes', builder: (_, state) => NotesPage(scenario: state.uri.queryParameters['state'] ?? '')),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: '/calendar', builder: (_, _) => const CalendarPage()),
