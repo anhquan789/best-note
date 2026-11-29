@@ -54,15 +54,15 @@ body.wide .cr-box{margin:0}
 .cr-box h3{font-size:var(--t-h);font-weight:700;display:flex;gap:var(--s2);align-items:center;margin-bottom:var(--s2);color:var(--success)}
 .cr-box.no h3{color:var(--danger)}
 .cr-li{display:flex;gap:var(--s2);padding:5px 0;line-height:1.4}.cr-li .ic{margin-top:2px;flex:none}
-.cr-log{margin:var(--s3) var(--s4) 0;border-radius:var(--r-lg);background:var(--ink);color:var(--log-ink);font-family:var(--font-mono);font-size:calc(12px*var(--font-scale,1));line-height:1.75;padding:var(--s4);overflow-x:auto;position:relative}
+.cr-log{margin:var(--s3) var(--s4) 0;border-radius:var(--r-lg);background:var(--surface-2);color:var(--ink);font-family:var(--font-mono);font-size:calc(12px*var(--font-scale,1));line-height:1.75;padding:var(--s4);overflow-x:auto;position:relative}
 .cr-log .ln{display:block;white-space:pre;position:relative;padding-left:14px}
 .cr-log .ln::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:2px;background:transparent}
 .cr-log .ln.sens::before{background:var(--danger)}
-.cr-log .ln.scan{background:color-mix(in srgb, var(--white) 10%, transparent)}
-.cr-log .ln.red .val{background:var(--black);color:var(--black);border-radius:3px;box-shadow:0 0 0 1px var(--ink-2);user-select:none}
-.cr-log .ln.red .val::after{content:" [" attr(data-t) "]";color:var(--log-ink-2);background:var(--ink);margin-left:6px}
+.cr-log .ln.scan{background:color-mix(in srgb, var(--ink) 10%, transparent)}
+.cr-log .ln.red .val{background:var(--ink);color:var(--ink);border-radius:3px;box-shadow:0 0 0 1px var(--ink-2);user-select:none}
+.cr-log .ln.red .val::after{content:" [" attr(data-t) "]";color:var(--ink-2);background:var(--surface-2);margin-left:6px}
 .cr-log .val{transition:all .4s}
-.cr-log .dim{color:var(--log-ink-3)}
+.cr-log .dim{color:var(--ink-3)}
 .cr-sum{margin:var(--s3) var(--s4) 0;display:none;gap:var(--s2);flex-wrap:wrap}
 .cr-sum.show{display:flex;animation:n8in var(--dur-3) both}
 .cr-beam{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);top:0;opacity:0}
