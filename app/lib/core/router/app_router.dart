@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,7 @@ import '../../features/auth/session_expired_page.dart';
 import '../../features/auth/welcome_page.dart';
 import '../../features/calendar/calendar_page.dart';
 import '../../features/notes/notes_page.dart';
+import '../../features/search/search_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/workspace/workspace_routes.dart';
 import 'app_shell.dart';
@@ -51,7 +53,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [
-            GoRoute(path: '/notes', builder: (_, state) => NotesPage(scenario: state.uri.queryParameters['state'] ?? '')),
+            GoRoute(
+              path: '/notes',
+              builder: (_, state) => NotesPage(scenario: state.uri.queryParameters['state'] ?? ''),
+              routes: [
+                GoRoute(path: 'search', builder: (_, state) => SearchPage(noAccess: kDebugMode && state.uri.queryParameters['state'] == 'noaccess')),
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: '/calendar', builder: (_, _) => const CalendarPage()),

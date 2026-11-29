@@ -46,7 +46,7 @@ void main() {
 
   test('gộp khoảng chồng nhau và dịch khoảng theo đoạn trích', () {
     expect(mergeRanges([(0, 3), (2, 5), (8, 9)]), [(0, 5), (8, 9)]);
-    final body = 'x' * 60 + 'nhóm' + 'y' * 80;
+    final body = '${'x' * 60}nhóm${'y' * 80}';
     final s = snippet(body, [(60, 64)]);
     expect(s.text.startsWith('…'), isTrue);
     final (a, b) = s.ranges.single;
