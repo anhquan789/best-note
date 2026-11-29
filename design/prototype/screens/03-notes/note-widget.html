@@ -17,11 +17,11 @@
 <style>
 .wg-wrap{max-width:720px;margin:0 auto;width:100%;padding:0 var(--s4)}
 .wg-stage{display:flex;justify-content:center;padding:var(--s2) 0 var(--s3)}
-.wg-phone{--gap:10px;--cell:50px;position:relative;width:min(100%,320px);border-radius:38px;padding:44px 14px 14px;background:linear-gradient(160deg,#3a3f5c,#1d4e6b 55%,var(--primary));box-shadow:var(--shadow-3),inset 0 0 0 4px #0b0d0f;color:var(--white);overflow:hidden;transition:transform .3s var(--ease),opacity .3s}
-.wg-phone.android{border-radius:30px;background:linear-gradient(160deg,#2b4162,#385f71 50%,#f2a65a)}
+.wg-phone{--gap:10px;--cell:50px;position:relative;width:min(100%,320px);border-radius:38px;padding:44px 14px 14px;background:linear-gradient(160deg,var(--art-36),var(--art-37) 55%,var(--primary));box-shadow:var(--shadow-3),inset 0 0 0 4px var(--art-1);color:var(--white);overflow:hidden;transition:transform .3s var(--ease),opacity .3s}
+.wg-phone.android{border-radius:30px;background:linear-gradient(160deg,var(--art-38),var(--art-39) 50%,var(--art-40))}
 .wg-phone.launch{transform:scale(1.12);opacity:.1}
 .wg-sb{position:absolute;top:12px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
-.wg-isl{position:absolute;top:10px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#0b0d0f}
+.wg-isl{position:absolute;top:10px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:var(--art-1)}
 .wg-phone.android .wg-isl{width:14px;height:14px;margin-left:-7px;border-radius:50%;top:14px}
 .wg-grid{display:grid;grid-template-columns:repeat(4,var(--cell));grid-auto-rows:var(--cell);gap:var(--gap);justify-content:center}
 .wg-app{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:44px;min-height:44px;font-size:9px;font-weight:600;color:var(--white);text-shadow:0 1px 3px color-mix(in srgb, var(--black) 50%, transparent)}
@@ -29,7 +29,7 @@
 .wg-app .i svg{width:55%;height:55%}
 .wg-app span.n{line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wg-dock{margin-top:12px;display:flex;justify-content:center;gap:var(--gap);background:color-mix(in srgb, var(--white) 20%, transparent);backdrop-filter:blur(10px);border-radius:26px;padding:8px}
-.wg-phone.android .wg-dock{background:color-mix(in srgb, var(--white) 90%, transparent);color:#222;border-radius:30px;padding:0 16px;min-height:48px;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
+.wg-phone.android .wg-dock{background:color-mix(in srgb, var(--white) 90%, transparent);color:var(--art-41);border-radius:30px;padding:0 16px;min-height:48px;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
 .wg-w{position:relative;border-radius:var(--wr,22px);background:var(--surface);color:var(--ink);text-align:left;overflow:hidden;box-shadow:0 6px 18px var(--shadow);padding:12px;display:flex;flex-direction:column;gap:6px;transition:transform .18s var(--ease-spring);min-width:0;min-height:0;font-size:12px;line-height:1.25}
 .wg-phone.android{--wr:26px}
 .wg-w:active{transform:scale(.95)}
@@ -63,7 +63,7 @@
 .wg-hint{text-align:center;color:var(--ink-3);font-size:var(--t-sm);padding:0 var(--s2) var(--s2)}
 .wg-cta{display:flex;gap:var(--s2);flex-wrap:wrap;justify-content:center;padding-bottom:var(--s3)}
 .wg-cta .btn{flex:1;min-width:150px;max-width:260px}
-.wg-pv{border-radius:var(--r-lg);padding:var(--s4) 0;margin-bottom:var(--s3);background:linear-gradient(160deg,#3a3f5c,#1d4e6b 55%,var(--primary));--cell:clamp(40px,calc((min(100vw,560px) - 120px)/4),64px);--gap:10px;display:flex;justify-content:center}
+.wg-pv{border-radius:var(--r-lg);padding:var(--s4) 0;margin-bottom:var(--s3);background:linear-gradient(160deg,var(--art-36),var(--art-37) 55%,var(--primary));--cell:clamp(40px,calc((min(100vw,560px) - 120px)/4),64px);--gap:10px;display:flex;justify-content:center}
 .wg-opt{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:var(--s2) var(--s3);border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);margin-top:var(--s2);text-align:left}
 .wg-opt.on{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
 </style>
@@ -108,7 +108,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 var os=/pixel|android|fold|tablet/i.test(P.dev||'')&&!/ipad/i.test(P.dev||'')?'android':'ios';
 var loggedOut=P.state==='logged-out',edit=false,seq=1,sel=null,drop='';
 var W=[{id:'w0',size:'M',ws:'w1',folder:'',last:true,theme:'auto'}];
-var APPS=[['phone',['Điện thoại','Phone','電話'],'var(--c7)'],['comment',['Tin nhắn','Messages','メッセージ'],'var(--c2)'],['camera',['Máy ảnh','Camera','カメラ'],'var(--c8)'],['comment',['Zalo','Zalo','Zalo'],'var(--brand-zalo)'],['map_pin',['Bản đồ','Maps','マップ'],'var(--c5)'],['image',['Ảnh','Photos','写真'],'var(--c4)'],['mail',['Mail','Mail','メール'],'var(--c2)'],['settings',['Cài đặt','Settings','設定'],'#64748B'],['calendar',['Lịch','Calendar','カレンダー'],'var(--danger)'],['clock',['Đồng hồ','Clock','時計'],'#111827'],['globe',['Trình duyệt','Browser','ブラウザ'],'var(--info)'],['file',['Tệp','Files','ファイル'],'var(--c6)']];
+var APPS=[['phone',['Điện thoại','Phone','電話'],'var(--c7)'],['comment',['Tin nhắn','Messages','メッセージ'],'var(--c2)'],['camera',['Máy ảnh','Camera','カメラ'],'var(--c8)'],['comment',['Zalo','Zalo','Zalo'],'var(--brand-zalo)'],['map_pin',['Bản đồ','Maps','マップ'],'var(--c5)'],['image',['Ảnh','Photos','写真'],'var(--c4)'],['mail',['Mail','Mail','メール'],'var(--c2)'],['settings',['Cài đặt','Settings','設定'],'var(--art-35)'],['calendar',['Lịch','Calendar','カレンダー'],'var(--danger)'],['clock',['Đồng hồ','Clock','時計'],'var(--art-42)'],['globe',['Trình duyệt','Browser','ブラウザ'],'var(--info)'],['file',['Tệp','Files','ファイル'],'var(--c6)']];
 function dims(sz){if(sz==='S')return {c:2,r:2};if(sz==='M')return {c:4,r:2};return os==='ios'?{c:4,r:4}:{c:4,r:1}}
 function sizeName(sz){return sz==='S'?'2×2':sz==='M'?'4×2':(os==='ios'?'4×4':'4×1')}
 function wsOf(id){return D.workspaces.filter(function(w){return w.id===id})[0]}

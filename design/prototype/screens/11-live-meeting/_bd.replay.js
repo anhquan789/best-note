@@ -51,11 +51,11 @@ function draw(){
   if(!bw||!D)return;var sc=Math.min((bw-16)/W,(bh-16)/H),ox=(bw-W*sc)/2,oy=(bh-H*sc)/2;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
   ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
-  ctx.save();ctx.shadowColor='var(--shadow-strong)';ctx.shadowBlur=18;ctx.shadowOffsetY=4;ctx.fillStyle=BD.cssVar('--surface')||'#fff';BD.rr(ctx,0,0,W,H,8);ctx.fill();ctx.restore();
-  if(!pat){var pc=document.createElement('canvas');pc.width=pc.height=40;var g=pc.getContext('2d');g.fillStyle=BD.cssVar('--line')||'#ddd';g.beginPath();g.arc(20,20,1.7,0,6.2832);g.fill();pat=ctx.createPattern(pc,'repeat')}
+  ctx.save();ctx.shadowColor=BD.cssVar('--shadow-strong');ctx.shadowBlur=18;ctx.shadowOffsetY=4;ctx.fillStyle=BD.cssVar('--surface');BD.rr(ctx,0,0,W,H,8);ctx.fill();ctx.restore();
+  if(!pat){var pc=document.createElement('canvas');pc.width=pc.height=40;var g=pc.getContext('2d');g.fillStyle=BD.cssVar('--line');g.beginPath();g.arc(20,20,1.7,0,6.2832);g.fill();pat=ctx.createPattern(pc,'repeat')}
   ctx.fillStyle=pat;BD.rr(ctx,0,0,W,H,8);ctx.fill();
   var f=curFrame(),fr=(S().frames.filter(function(x){return x.id===f})[0]||{title:''});
-  ctx.fillStyle=BD.cssVar('--ink-3')||'#777';ctx.font='700 30px system-ui,-apple-system,"Hiragino Sans",sans-serif';ctx.textBaseline='top';ctx.fillText(fr.title,24,14);
+  ctx.fillStyle=BD.cssVar('--ink-3');ctx.font='700 30px system-ui,-apple-system,"Hiragino Sans",sans-serif';ctx.textBaseline='top';ctx.fillText(fr.title,24,14);
   var active=null;
   D.ev.forEach(function(e){
     if(e.k==='stroke'&&e.f===f&&visible(e)){
@@ -71,7 +71,7 @@ function draw(){
 }
 function tag(x,y,name,color,sc){
   ctx.save();var k=1/sc;ctx.translate(x+10*k,y+10*k);ctx.scale(k,k);ctx.font='700 13px system-ui,-apple-system,"Hiragino Sans",sans-serif';var w=ctx.measureText(name).width+30;
-  ctx.fillStyle=color;BD.rr(ctx,0,0,w,24,12);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(12,12,4,0,6.2832);ctx.fill();ctx.textBaseline='middle';ctx.fillText(name,22,12.5);ctx.restore();
+  ctx.fillStyle=color;BD.rr(ctx,0,0,w,24,12);ctx.fill();ctx.fillStyle=BD.cssVar('--white');ctx.beginPath();ctx.arc(12,12,4,0,6.2832);ctx.fill();ctx.textBaseline='middle';ctx.fillText(name,22,12.5);ctx.restore();
 }
 function who(active){
   var el=$('#rpWho'),best=null,txt='';
@@ -157,21 +157,21 @@ $('#swSkip').addEventListener('tcn:change',function(){compress=$('#swSkip').clas
 
 /* ---------- bảng trống & bản mẫu ---------- */
 function seedSample(){
-  var base=Date.now()-9*60000,sh=TCNLive.shapes,clr={u1:'#0F766E',u2:'#DB2777',u3:'#2563EB',u6:'#CA8A04'};
+  var base=Date.now()-9*60000,sh=TCNLive.shapes,clr={u1:BD.cssVar('--c1'),u2:BD.cssVar('--c4'),u3:BD.cssVar('--c2'),u6:BD.cssVar('--c6')};
   function st(u,f,pts,at,o){o=o||{};L.addStroke({u:u,f:f,tool:o.tool||'pen',color:o.color||clr[u],w:o.w||5,pts:pts,t:base+at,d:Math.max(500,pts.length*34)})}
   function mn(u,lane,text,at,x){var m={u:u,lane:lane,text:text,t:base+at};if(x)for(var k in x)m[k]=x[k];L.minute(m)}
   function nt(u,f,x,y,text,color,at){L.sticky({u:u,a:u,f:f,x:x,y:y,text:text,color:color,t:base+at})}
   st('u2','f1',sh.rect(180,150,300,130),5000);st('u2','f1',sh.squiggle(210,215,230),9500,{w:4});
   var a=sh.arrow(480,215,700,215);st('u2','f1',a.body,14000);st('u2','f1',a.head,16500);st('u2','f1',sh.rect(700,150,300,130),20000);st('u2','f1',sh.squiggle(730,215,220),25000,{w:4});
   mn('u6','note','Phạm vi 1.0: đăng nhập, ghi chú, lịch, ghi chú gắn sự kiện',32000);
-  nt('u2','f1',220,380,'Rủi ro: lệch giờ Hà Nội–Tokyo','#FDEFD0',52000);
+  nt('u2','f1',220,380,'Rủi ro: lệch giờ Hà Nội–Tokyo',BD.cssVar('--note-1'),52000);
   st('u1','f1',sh.squiggle(200,340,520),162000,{tool:'highlight',w:6});
   mn('u3','decision','Beta trước 15/12; Should để sau beta',168000);
-  nt('u3','f1',560,400,'Cần UX xem lại tuần dọc','#D9F0EC',181000);
+  nt('u3','f1',560,400,'Cần UX xem lại tuần dọc',BD.cssVar('--note-2'),181000);
   mn('u6','action','Gửi báo giá cho Kuma',190000,{assignee:'u6',due:'Ngày mai'});
   mn('u1','decision','Bảng vẽ chuyển sang bản 1.1; 1.0 giữ biên bản trực tiếp và theo dõi',380000);
   st('u2','f2',sh.line(160,520,1400,520,26),392000,{w:6});[300,700,1100].forEach(function(x,i){st('u2','f2',sh.rect(x-70,440,140,160),398000+i*7000,{color:clr.u2})});
-  nt('u1','f2',420,640,'Beta 15/12','#E1ECFB',424000);
+  nt('u1','f2',420,640,'Beta 15/12',BD.cssVar('--note-3'),424000);
   mn('u1','question','Có cần bản xem trên web cho khách không?',436000);
 }
 $('#rpLoad').addEventListener('click',function(){

@@ -22,12 +22,12 @@
 .si-art h2{font-size:var(--t-title);font-weight:760;line-height:1.2;margin-bottom:var(--s3)}
 .si-hero{height:120px;border-radius:var(--r-md);background:linear-gradient(135deg,var(--c2),var(--primary));margin-bottom:var(--s3);display:flex;align-items:flex-end;padding:var(--s3);color:var(--white);font-weight:700}
 .si-sk{height:10px;border-radius:5px;background:var(--surface-3);margin-bottom:8px}
-.si-chat{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3) var(--s4);background:#e8f0fe}
-:root[data-theme="dark"] .si-chat{background:#16233a}
+.si-chat{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3) var(--s4);background:var(--brand-chat-bg)}
+:root[data-theme="dark"] .si-chat{background:var(--brand-chat-bg)}
 .si-bub{max-width:85%;padding:var(--s3) var(--s4);border-radius:4px 18px 18px 18px;background:var(--surface);box-shadow:var(--shadow-1);font-size:var(--t-body)}
 .si-bub.me{align-self:flex-end;background:var(--brand-zalo);color:var(--white);border-radius:18px 4px 18px 18px}
 .si-bub small{display:block;font-size:var(--t-xs);opacity:.7;margin-bottom:2px;font-weight:700}
-.si-photo{margin:var(--s3) var(--s4);border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:linear-gradient(#8ecae6,#e9f5db);position:relative}
+.si-photo{margin:var(--s3) var(--s4);border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:linear-gradient(var(--art-6),var(--art-7));position:relative}
 .si-photo svg{width:100%;height:100%}
 .si-share{position:absolute;left:0;right:0;bottom:0;padding:var(--s3) var(--s4) calc(var(--s3) + var(--safe-bottom));background:var(--surface);border-top:1px solid var(--line);display:flex;gap:var(--s3)}
 .si-share .btn{flex:1}
@@ -102,12 +102,12 @@ function source(){
   var h='';
   if(src==='web')h='<div class="si-addr"><i data-icon="lock" data-c="sm"></i><span class="ellipsis">tin-tuc.example/lam-viec-tu-xa-nhat-ban</span></div><div class="si-art"><div class="si-hero">'+S('Công nghệ','Technology','テクノロジー')+'</div><h2>Xu hướng làm việc từ xa tại Nhật Bản 2026</h2><div class="si-sk" style="width:96%"></div><div class="si-sk" style="width:90%"></div><div class="si-sk" style="width:94%"></div><div class="si-sk" style="width:60%"></div></div>';
   else if(src==='chat')h='<div class="si-chat"><div class="si-bub"><small>Lan</small>Mai họp nhóm lúc mấy giờ vậy em?</div><div class="si-bub me">9h30 chị nhé 👍</div><div class="si-bub"><small>Lan</small>Địa chỉ quán: 12 Lê Lợi, Q.1. Đặt bàn 7h tối thứ Sáu nhé</div></div><p class="tc t-xs muted mt2">'+S('Giữ một tin nhắn → Chia sẻ (ở đây dùng nút phía dưới).','Press and hold a message → Share (use the button below here).','メッセージを長押し → 共有（ここでは下のボタンを使います）。')+'</p>';
-  else h='<div class="si-photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#8ecae6"/><circle cx="320" cy="60" r="26" fill="#ffd166"/><rect x="60" y="100" width="170" height="150" fill="#adb5bd"/><rect x="230" y="150" width="110" height="100" fill="#ced4da"/><rect y="250" width="400" height="50" fill="#6a994e"/><rect x="170" y="206" width="40" height="44" fill="#6c757d"/></svg></div>';
+  else h='<div class="si-photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="var(--art-6)"/><circle cx="320" cy="60" r="26" fill="var(--art-19)"/><rect x="60" y="100" width="170" height="150" fill="var(--art-20)"/><rect x="230" y="150" width="110" height="100" fill="var(--art-21)"/><rect y="250" width="400" height="50" fill="var(--art-23)"/><rect x="170" y="206" width="40" height="44" fill="var(--art-24)"/></svg></div>';
   TCN.render('#source',h);
 }
 function osOpen(){
   var it=ITEM();document.getElementById('osH').innerHTML='<div class="row" style="gap:var(--s3)"><span class="th" style="width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none">'+TCN.icon(it.ic)+'</span><div class="grow" style="min-width:0"><div class="t-sm bold ellipsis" style="white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(it.t)+'</div><div class="t-xs muted ellipsis" style="font-weight:500">'+esc(it.sub)+'</div></div></div>';
-  var apps=[['mail','Mail','var(--c2)'],['comment','Messages','var(--c7)'],['copy',S('Sao chép','Copy','コピー'),'#64748B'],['more',S('Thêm','More','その他'),'var(--c8)']];
+  var apps=[['mail','Mail','var(--c2)'],['comment','Messages','var(--c7)'],['copy',S('Sao chép','Copy','コピー'),'var(--art-35)'],['more',S('Thêm','More','その他'),'var(--c8)']];
   TCN.render('#osApps','<button class="si-app us" data-us="1"><span class="ic2">'+TCN.icon('notes')+'</span>Team Notes</button>'+apps.map(function(a){return '<button class="si-app" data-other="1"><span class="ic2" style="background:'+a[2]+'">'+TCN.icon(a[0])+'</span>'+a[1]+'</button>'}).join(''));
   TCN.open('sOS');
 }
@@ -125,7 +125,7 @@ function inView(){
   var dest;
   if(mode==='new'){dest='<div class="field mt4"><label for="siTitle">'+S('Tiêu đề','Title','タイトル')+'</label><input class="input" id="siTitle" value="'+esc(title)+'"></div><div class="label mt4">'+S('Thư mục (tùy chọn)','Folder (optional)','フォルダー（任意）')+'</div><div class="scroll-x" style="padding:var(--s2) 0 0;margin:0 calc(var(--s5) * -1);padding-left:var(--s5);padding-right:var(--s5)"><button class="chip tap'+(folder===''?' sel':'')+'" data-fo="">'+S('Không','None','なし')+'</button>'+D.folders.map(function(f){return '<button class="chip tap'+(folder===f.name?' sel':'')+'" data-fo="'+esc(f.name)+'"><i data-icon="folder" data-c="sm" style="color:'+f.color+'"></i>'+esc(f.name)+'</button>'}).join('')+'</div>'}
   else{dest='<div class="label mt4">'+S('Chọn ghi chú','Choose a note','ノートを選択')+'</div>'+D.notes.slice(0,5).map(function(n){var on=noteId===n.id;return '<button class="si-ws'+(on?' on':'')+'" data-note="'+n.id+'"><span class="ev-bar" style="background:'+n.color+';min-height:32px"></span><span class="grow" style="min-width:0"><span class="bold ellipsis" style="display:block">'+esc(n.title)+'</span><span class="t-xs muted">'+n.time+'</span></span><span class="radio'+(on?' on':'')+'"></span></button>'}).join('')}
-  h='<div class="si-pv"><span class="th">'+(it.type==='image'?'<svg class="big" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#8ecae6"/><rect x="60" y="100" width="170" height="150" fill="#adb5bd"/><rect y="250" width="400" height="50" fill="#6a994e"/></svg>':TCN.icon(it.ic))+'</div><div class="grow" style="min-width:0"><div class="t-xs muted">'+S('Từ ','From ','共有元：')+esc(it.from)+'</div><div class="bold clamp2">'+esc(it.t)+'</div><div class="t-xs muted ellipsis">'+esc(it.sub)+'</div></div></div>'+
+  h='<div class="si-pv"><span class="th">'+(it.type==='image'?'<svg class="big" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="var(--art-6)"/><rect x="60" y="100" width="170" height="150" fill="var(--art-20)"/><rect y="250" width="400" height="50" fill="var(--art-23)"/></svg>':TCN.icon(it.ic))+'</div><div class="grow" style="min-width:0"><div class="t-xs muted">'+S('Từ ','From ','共有元：')+esc(it.from)+'</div><div class="bold clamp2">'+esc(it.t)+'</div><div class="t-xs muted ellipsis">'+esc(it.sub)+'</div></div></div>'+
    '<div class="segmented" id="siMode"><button class="'+(mode==='new'?'on':'')+'" data-m="new">'+S('Ghi chú mới','New note','新規ノート')+'</button><button class="'+(mode==='add'?'on':'')+'" data-m="add">'+S('Thêm vào ghi chú','Add to a note','既存ノートに追加')+'</button></div>'+
    '<div class="label mt4">'+S('Không gian làm việc','Workspace','ワークスペース')+'</div>'+sw+dest;
   TCN.render('#inBody',h);

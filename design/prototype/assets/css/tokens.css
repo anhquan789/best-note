@@ -53,6 +53,35 @@
   --brand-play:#01875F; --brand-ios-blue:#0A60D8; --brand-ios-green:#34C759; --brand-ios-gray:#8E8E93;
   --brand-ios-bg:#F2F2F7; --brand-ios-ink:#111111; --brand-ios-dark:#2C2C2E;
   --brand-md-primary:#6750A4; --brand-md-dark:#312F38;
+  /* Giả lập UI chat / hệ điều hành / log — cố định theo hãng, không đổi theo theme app */
+  --brand-chat-link:#0A58CA;
+  --brand-chat-ink3:#888899;
+  --brand-chat-ink4:#777788;
+  --brand-chat-input:#F0F2F5;
+  --brand-chat-bg:#E8F0FE;
+  --brand-ios-ink-on-dark:#F2F2F2;
+  --brand-md-surface:#FDFBFF;
+  --brand-md-ink:#1B1B1F;
+  --brand-md-surface-dark:#2B2930;
+  --brand-md-ink-dark:#E6E0E9;
+  --brand-md-on-primary:#381E72;
+  --log-ink:#D7DDE2;
+  --log-ink-2:#8B949E;
+  --log-ink-3:#7D8790;
+  /* Nền thông báo theo theme, dùng khi cần màu của theme đích (hiệu ứng chuyển theme) */
+  --theme-bg-light:#FAF8F4; --theme-bg-dark:#121518;
+  /* Bảng họp trực tiếp (canvas đọc qua getComputedStyle): giấy nhớ, bút, mực theo theme */
+  --note-1:#FDEFD0; --note-2:#D9F0EC; --note-3:#E1ECFB; --note-4:#FBE3E1; --note-5:#E1F2E2;
+  --pen-1:#1B2024; --pen-2:#2563EB; --pen-3:#DC2626; --pen-4:#16A34A; --pen-5:#F59E0B;
+  --theme-ink-light:#1B2024; --theme-ink-dark:#ECEFF1;
+  /* Ảnh minh họa giả lập (ảnh chụp, hình nền widget) — cố định, không đổi theo theme */
+  --art-1:#0B0D0F; --art-2:#DFE6EA; --art-3:#C3CED5; --art-4:#9A7B5B; --art-5:#6E553C; --art-6:#8ECAE6;
+  --art-7:#E9F5DB; --art-8:#134E4A; --art-9:#F4A261; --art-10:#E76F51; --art-11:#1E3A8A; --art-12:#FBFBF8;
+  --art-13:#8A97A0; --art-14:#FDE68A; --art-15:#BBF7D0; --art-16:#78909C; --art-17:#FFFEF8; --art-18:#9AA5AB;
+  --art-19:#FFD166; --art-20:#ADB5BD; --art-21:#CED4DA; --art-22:#DBE9F4; --art-23:#6A994E; --art-24:#6C757D;
+  --art-25:#FCD5B5; --art-26:#F1C27D; --art-27:#E0AC69; --art-28:#C68642; --art-29:#F472B6; --art-30:#60A5FA;
+  --art-31:#A78BFA; --art-32:#E9C46A; --art-33:#E63946; --art-34:#E0E7FF; --art-35:#64748B; --art-36:#3A3F5C;
+  --art-37:#1D4E6B; --art-38:#2B4162; --art-39:#385F71; --art-40:#F2A65A; --art-41:#222222; --art-42:#111827;
   --shadow-1:0 1px 2px rgba(20,24,28,.08),0 1px 1px rgba(20,24,28,.04);
   --shadow-2:0 6px 20px rgba(20,24,28,.12),0 2px 6px rgba(20,24,28,.06);
   --shadow-3:0 16px 48px rgba(20,24,28,.22);
@@ -75,6 +104,7 @@
   --brand-apple-bg:#FFFFFF; --brand-apple-fg:#000000;
   --shadow-1:0 1px 2px rgba(0,0,0,.5); --shadow-2:0 8px 24px rgba(0,0,0,.5); --shadow-3:0 18px 50px rgba(0,0,0,.65);
   --brand-md-primary:#D0BCFF;
+  --brand-chat-bg:#16233A;
   --c1:#3FC1B3; --c2:#7AA7FF; --c3:#B79BFF; --c4:#FF8CC1; --c5:#FF9B66; --c6:#E6C14D; --c7:#6FD98C; --c8:#A5B4C4;
   color-scheme: dark;
 }

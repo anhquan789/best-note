@@ -3,6 +3,8 @@
    luật "chế độ nào dùng được và vì sao khóa", khung dây thiết bị, vẽ lại một khung bảng lên canvas, khay thử (đồng đội giả lập, nội dung mẫu). */
 (function(){
 'use strict';
+function cv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+
 var P=TCN.params,D=TCN.data,$=TCN.$,$$=TCN.$$;
 var CT=window.CT={};
 function T(vi,en,ja){return TCN.t({vi:vi,en:en,ja:ja})}
@@ -219,8 +221,8 @@ CT.drawFrame=function(cv,st,fid,o){
       words.forEach(function(wd){var t=cur2?cur2+' '+wd:wd;if(x.measureText(t).width>w2-pad2*2&&cur2){ln.push(cur2);cur2=wd}else cur2=t});if(cur2)ln.push(cur2);
       var hh=pad2*2+ln.length*(fs+8);
       x.shadowColor='var(--shadow)';x.shadowBlur=14;x.shadowOffsetY=5;
-      x.fillStyle=n.color||'#FDEFD0';x.beginPath();x.roundRect?x.roundRect(n.x,n.y,w2,hh,12):x.rect(n.x,n.y,w2,hh);x.fill();
-      x.shadowColor='transparent';x.fillStyle='#1B2024';x.textBaseline='top';
+      x.fillStyle=n.color||cv('--note-1');x.beginPath();x.roundRect?x.roundRect(n.x,n.y,w2,hh,12):x.rect(n.x,n.y,w2,hh);x.fill();
+      x.shadowColor='transparent';x.fillStyle=cv('--pen-1');x.textBaseline='top';
       ln.forEach(function(t,i){x.fillText(t,n.x+pad2,n.y+pad2+i*(fs+8))});
       x.restore();
     });
@@ -248,9 +250,9 @@ CT.seed=function(){
   st('u2','f2',sh.line(160,500,1440,500,40),0,0,9000);
   [260,560,860,1160].forEach(function(xx,i){st('u2','f2',sh.line(xx,470,xx,530,6),0,0,9100+i*100)});
   st('u1','f2',sh.rect(520,330,320,110),0,0,9600);
-  L.sticky({u:'u2',f:'f1',x:220,y:400,text:'Rủi ro: lệch giờ Hà Nội–Tokyo',color:'#FDEFD0'});
-  L.sticky({u:'u6',f:'f1',x:600,y:420,text:'Cần UX xem lại tuần dọc',color:'#D9F0EC'});
-  L.sticky({u:'u1',f:'f2',x:980,y:380,text:'Beta 15/12',color:'#E1ECFB'});
+  L.sticky({u:'u2',f:'f1',x:220,y:400,text:'Rủi ro: lệch giờ Hà Nội–Tokyo',color:cv('--note-1')});
+  L.sticky({u:'u6',f:'f1',x:600,y:420,text:'Cần UX xem lại tuần dọc',color:cv('--note-2')});
+  L.sticky({u:'u1',f:'f2',x:980,y:380,text:'Beta 15/12',color:cv('--note-3')});
   var m=function(u,lane,text,mi,extra){L.minute(Object.assign({u:u,lane:lane,text:text,t:t0+mi*60000},extra||{}))};
   m('u3','decision','Beta trước 15/12; các mục Should để sau beta',8);
   m('u1','decision','Giao diện tiếng Nhật do 田中 duyệt trước 6/11',19);

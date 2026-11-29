@@ -136,7 +136,7 @@ document.addEventListener('click',function(e){var r=e.target.closest('.sx-swrow'
 (function(){var d=document.documentElement;if(lsGet('hc')==='1')d.classList.add('sx-hc');if(lsGet('bold')==='1')d.classList.add('sx-bold')})();
 
 
-var COL={light:'#FAF8F4',dark:'#121518'};
+var COL={light:'var(--theme-bg-light)',dark:'var(--theme-bg-dark)'};
 var mode=lsGet('thememode')||(TCN.params.theme==='auto'?'system':TCN.params.theme);
 var osDark=lsGet('ossim')==='dark';
 function eff(m){return m==='system'?(osDark?'dark':'light'):m}
