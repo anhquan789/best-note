@@ -37,7 +37,7 @@ void main() {
     expect(searchNotes(notes, '顧客').map((h) => h.note.title), ['顧客インタビューまとめ']);
     final onlyKh = searchNotes(notes, '', folder: 'f3');
     expect(onlyKh.every((h) => h.note.folderId == 'f3'), isTrue);
-    expect(searchNotes(notes, '', tag: 'retro').single.note.title, 'Retro sprint 12');
+    expect(searchNotes(notes, '', tag: 't5').single.note.title, 'Retro sprint 12');
   });
 
   test('truy vấn rỗng trả toàn bộ theo thứ tự gốc', () {
@@ -59,7 +59,7 @@ void main() {
         time: '',
         pinned: false,
         folderId: '',
-        tags: const [],
+        tagIds: const [],
         by: const NoteUser('A', 'A', 0),
         collab: 0,
         colorIndex: 0,

@@ -17,7 +17,7 @@ class NotesSkeleton extends StatelessWidget {
         );
     Widget row(double a, double b) => Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(children: [bar(a, 16), const SizedBox(height: 8), bar(b, 12)]),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [bar(a, 16), const SizedBox(height: 8), bar(b, 12)]),
         );
     return Semantics(
       container: true,

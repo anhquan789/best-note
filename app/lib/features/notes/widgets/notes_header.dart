@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../data/models/folder.dart';
+import '../../../data/models/tag.dart';
 
 const _lh = 1.45; // line-height 23.2/16 trong prototype
 
@@ -70,7 +71,7 @@ class NotesAppBar extends StatelessWidget {
 }
 
 /// Menu "Thêm" (`#mMore`): Thư mục, Thẻ, Thùng rác, Thành viên.
-/// TODO: Thẻ và Thành viên chưa có màn hình; hiện chỉ báo "sắp có".
+/// TODO: Thành viên chưa có màn hình; hiện chỉ báo "sắp có".
 Future<void> _openMore(BuildContext context) async {
   final box = context.findRenderObject() as RenderBox?;
   final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
@@ -90,7 +91,7 @@ Future<void> _openMore(BuildContext context) async {
     ],
   );
   if (!context.mounted || choice == null) return;
-  if (choice == 'trash' || choice == 'folders') {
+  if (choice == 'trash' || choice == 'folders' || choice == 'tags') {
     context.push('/notes/$choice');
   } else {
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Màn này sẽ có ở bước sau')));
@@ -204,7 +205,7 @@ class FilterChips extends StatelessWidget {
   const FilterChips({super.key, required this.selected, required this.onSelected, this.folders = const [], this.tags = const []});
   final String selected;
   final List<Folder> folders;
-  final List<String> tags;
+  final List<Tag> tags;
   final ValueChanged<String> onSelected;
 
   @override
@@ -222,7 +223,7 @@ class FilterChips extends StatelessWidget {
           sel: selected == 'f:${f.id}',
           onTap: () => onSelected('f:${f.id}'),
         ),
-      for (final g in tags.take(3)) _Chip(label: g, tag: true, sel: selected == 't:$g', onTap: () => onSelected('t:$g')),
+      for (final g in tags.take(3)) _Chip(label: g.name, tag: true, sel: selected == 't:${g.id}', onTap: () => onSelected('t:${g.id}')),
     ];
     return SizedBox(
       height: 56,

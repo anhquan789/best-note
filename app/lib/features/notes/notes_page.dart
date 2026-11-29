@@ -10,7 +10,9 @@ import '../../core/widgets/state_block.dart';
 import '../../data/fake/fake_notes_repository.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note.dart';
+import '../../data/models/tag.dart';
 import '../../data/providers/folders_providers.dart';
+import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
 import '../../data/providers/notes_providers.dart';
 import 'widgets/note_row.dart';
@@ -22,8 +24,11 @@ import '../../core/widgets/skeleton.dart';
 /// Trạng thái: default, loading (khung xương), empty (theo vai trò), error (thử lại), ngoại tuyến.
 /// [scenario] chỉ để thử trạng thái: '', `empty`, `loading`, `error` (prototype `?state=`).
 class NotesPage extends StatelessWidget {
-  const NotesPage({super.key, this.scenario = ''});
+  const NotesPage({super.key, this.scenario = '', this.initialFilter = 'all'});
   final String scenario;
+
+  /// Bộ lọc ban đầu: `all`, `pin`, `f:<folderId>`, `t:<tagId>` (từ màn Thẻ).
+  final String initialFilter;
 
   static const _scenarios = {
     'empty': FakeNotesScenario.empty,
@@ -35,13 +40,14 @@ class NotesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     // Kịch bản chỉ có tác dụng ở debug/test, và đi qua provider override chứ không qua giao diện repository.
     final s = _scenarios[scenario];
-    if (!kDebugMode || s == null) return const _NotesView();
-    return ProviderScope(overrides: [notesRepositoryProvider.overrideWithValue(FakeNotesRepository(s))], child: const _NotesView());
+    if (!kDebugMode || s == null) return _NotesView(initialFilter: initialFilter);
+    return ProviderScope(overrides: [notesRepositoryProvider.overrideWithValue(FakeNotesRepository(s))], child: _NotesView(initialFilter: initialFilter));
   }
 }
 
 class _NotesView extends ConsumerStatefulWidget {
-  const _NotesView();
+  const _NotesView({required this.initialFilter});
+  final String initialFilter;
 
   @override
   ConsumerState<_NotesView> createState() => _NotesPageState();
@@ -49,13 +55,20 @@ class _NotesView extends ConsumerStatefulWidget {
 
 class _NotesPageState extends ConsumerState<_NotesView> {
   /// Giá trị: `all`, `pin`, `f:tên-thư-mục` hoặc `t:thẻ`.
-  String _filter = 'all';
+  late String _filter = widget.initialFilter;
+
+  @override
+  void didUpdateWidget(_NotesView old) {
+    super.didUpdateWidget(old);
+    // Tab Ghi chú được giữ sống: mở lại từ màn Thẻ với bộ lọc khác thì áp dụng bộ lọc mới.
+    if (old.initialFilter != widget.initialFilter) _filter = widget.initialFilter;
+  }
 
   bool _match(NoteItem n) {
     if (_filter == 'all') return true;
     if (_filter == 'pin') return n.pinned;
     if (_filter.startsWith('f:')) return n.folderId == _filter.substring(2);
-    if (_filter.startsWith('t:')) return n.tags.contains(_filter.substring(2));
+    if (_filter.startsWith('t:')) return n.tagIds.contains(_filter.substring(2));
     return true;
   }
 
@@ -70,6 +83,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
 
     // Thư mục có một nguồn duy nhất (foldersProvider): tạo/đổi tên/xóa ở màn Thư mục là bộ lọc và nhãn ở đây đổi theo.
     final folders = ref.watch(foldersProvider).asData?.value ?? const <Folder>[];
+    final tags = ref.watch(tagsProvider).asData?.value ?? const <Tag>[];
     final folderNames = {for (final f in folders) f.id: f.name};
     final snapshot = notes.asData?.value;
     final loaded = snapshot?.notes;
@@ -142,7 +156,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                     children: [
                       const LargeTitle('Ghi chú'),
                       if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
-                      if (hasData) FilterChips(selected: _filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: snapshot!.tags),
+                      if (hasData) FilterChips(selected: _filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
                       body,
                       const SizedBox(height: 96),
                     ],

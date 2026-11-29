@@ -1,0 +1,88 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/state/app_state.dart';
+import '../fake/fake_tags_repository.dart';
+import '../models/tag.dart';
+import '../repositories/tags_repository.dart';
+import 'notes_providers.dart';
+
+/// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
+final tagsRepositoryProvider = Provider<TagsRepository>((ref) {
+  if (kReleaseMode) throw UnimplementedError('TagsRepository thật chưa được nối (M2). Ghi đè tagsRepositoryProvider.');
+  return FakeTagsRepository();
+});
+
+const maxTagName = 24;
+
+/// Chuẩn hóa tên thẻ như prototype: bỏ '#' đầu, khoảng trắng/gạch dưới → '-', chữ thường.
+String normalizeTagName(String raw) => raw.trim().replaceFirst(RegExp(r'^#'), '').replaceAll(RegExp(r'[\s_]+'), '-').toLowerCase();
+
+/// Kiểm tên thẻ (đã chuẩn hóa): không rỗng, tối đa [maxTagName] ký tự (đếm theo ký tự), không trùng. null = hợp lệ.
+String? validateTagName(String raw, List<Tag> existing, {String? exceptId}) {
+  final n = normalizeTagName(raw);
+  final len = n.runes.length;
+  if (len == 0) return 'Hãy nhập tên thẻ';
+  if (len > maxTagName) return 'Tên tối đa $maxTagName ký tự, đang dư ${len - maxTagName}';
+  if (existing.any((t) => t.id != exceptId && t.name == n)) return 'Đã có thẻ này';
+  return null;
+}
+
+/// Danh sách thẻ, NGUỒN DUY NHẤT cho màn Thẻ, bộ lọc ở Ghi chú/Tìm kiếm. Cùng quy ước với FoldersNotifier:
+/// cập nhật lạc quan, hoàn lại khi repository lỗi, kiểm tên và quyền (editor+) ngay trong notifier.
+class TagsNotifier extends AsyncNotifier<List<Tag>> {
+  @override
+  Future<List<Tag>> build() => ref.watch(tagsRepositoryProvider).load();
+
+  List<Tag> get _items => state.asData?.value ?? const [];
+  TagsRepository get _repo => ref.read(tagsRepositoryProvider);
+
+  void _requireEdit() {
+    if (!ref.read(currentRoleProvider).canEdit) throw const TagException('Bạn không có quyền sửa thẻ');
+  }
+
+  Future<T> _guard<T>(List<Tag> rollback, Future<T> Function() op) async {
+    try {
+      return await op();
+    } on TagException {
+      state = AsyncData(rollback);
+      rethrow;
+    } catch (_) {
+      state = AsyncData(rollback);
+      throw const TagException('Không thực hiện được. Kiểm tra mạng rồi thử lại.');
+    }
+  }
+
+  /// Tạo thẻ, trả về thẻ đã tạo (để giao diện mở sheet chọn màu).
+  Future<Tag> create(String rawName, [int? colorIndex]) async {
+    _requireEdit();
+    final err = validateTagName(rawName, _items);
+    if (err != null) throw TagException(err);
+    final color = colorIndex ?? _items.length % 8;
+    final created = await _guard(_items, () => _repo.create(normalizeTagName(rawName), color));
+    state = AsyncData([..._items, created]);
+    return created;
+  }
+
+  Future<void> edit(String id, String rawName, int colorIndex) async {
+    _requireEdit();
+    final err = validateTagName(rawName, _items, exceptId: id);
+    if (err != null) throw TagException(err);
+    final before = _items;
+    final name = normalizeTagName(rawName);
+    state = AsyncData([for (final t in before) t.id == id ? t.copyWith(name: name, colorIndex: colorIndex) : t]);
+    await _guard(before, () => _repo.update(id, name: name, colorIndex: colorIndex));
+  }
+
+  Future<void> delete(String id) async {
+    _requireEdit();
+    final before = _items;
+    state = AsyncData([for (final t in before) if (t.id != id) t]);
+    await _guard(before, () => _repo.delete(id));
+    // Thẻ đã được gỡ khỏi ghi chú: danh sách ghi chú phải tải lại.
+    ref.invalidate(notesProvider);
+  }
+}
+
+/// `dependencies` vì notifier làm mới notesProvider (provider này có thể bị ghi đè trong ProviderScope lồng nhau).
+final tagsProvider = AsyncNotifierProvider.autoDispose<TagsNotifier, List<Tag>>(TagsNotifier.new, retry: (_, _) => null, dependencies: [notesProvider]);
