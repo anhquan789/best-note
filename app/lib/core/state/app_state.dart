@@ -1,0 +1,27 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../models/workspace_role.dart';
+
+/// TODO(M1): nối với connectivity_plus; hiện mặc định có mạng và test có thể ghi đè.
+class OfflineNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void set(bool v) => state = v;
+}
+
+final offlineProvider = NotifierProvider<OfflineNotifier, bool>(OfflineNotifier.new);
+
+/// Vai trò của người dùng trong không gian đang mở; điều khiển nút hiển thị (docs/APP-FLOW mục 3.4).
+/// TODO(M1): đọc từ members/{uid}.role của không gian hiện tại.
+class CurrentRoleNotifier extends Notifier<WorkspaceRole> {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+  void set(WorkspaceRole r) => state = r;
+}
+
+final currentRoleProvider = NotifierProvider<CurrentRoleNotifier, WorkspaceRole>(CurrentRoleNotifier.new);
+
+extension WorkspaceRolePermissions on WorkspaceRole {
+  /// Tạo và sửa ghi chú: từ Người chỉnh sửa trở lên.
+  bool get canEdit => this == WorkspaceRole.owner || this == WorkspaceRole.admin || this == WorkspaceRole.editor;
+}
