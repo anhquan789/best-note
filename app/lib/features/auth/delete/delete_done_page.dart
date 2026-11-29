@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/router/guards.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../widgets/auth_widgets.dart';
@@ -67,7 +69,10 @@ class DeleteDonePage extends StatelessWidget {
               text: 'Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được.',
             ),
             const SizedBox(height: 18),
-            PillButton(label: 'Về màn hình đăng nhập', onTap: () => context.go('/login')),
+            PillButton(label: 'Về màn hình đăng nhập', onTap: () {
+              ProviderScope.containerOf(context).read(sessionProvider.notifier).signOut();
+              context.go('/login');
+            }),
           ]),
         ),
       ),

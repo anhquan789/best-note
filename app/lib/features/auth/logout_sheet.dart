@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
@@ -11,6 +13,7 @@ import 'widgets/auth_widgets.dart';
 /// TODO(M1): đọc số thay đổi chưa gửi từ hàng đợi Drift; đăng xuất thật bằng Firebase Auth và xóa dữ liệu cục bộ.
 Future<void> showLogoutSheet(BuildContext context, {bool clean = false}) {
   final router = GoRouter.of(context);
+  final session = ProviderScope.containerOf(context).read(sessionProvider.notifier);
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -20,7 +23,10 @@ Future<void> showLogoutSheet(BuildContext context, {bool clean = false}) {
       borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl)),
     ),
     builder: (_) =>
-        _LogoutSheet(clean: clean, onDone: () => router.go('/login')),
+        _LogoutSheet(clean: clean, onDone: () {
+      session.signOut();
+      router.go('/login');
+    }),
   );
 }
 

@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/router/guards.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -223,7 +225,10 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
               PillButton(
                 label: d ? 'Về màn hình đăng nhập' : 'Dùng cách đăng nhập khác',
                 kind: d ? BtnKind.primary : BtnKind.tonal,
-                onTap: () => context.go('/login'),
+                onTap: () {
+                  ProviderScope.containerOf(context).read(sessionProvider.notifier).signOut();
+                  context.go('/login');
+                },
               ),
               const SizedBox(height: 20),
               if (!d)

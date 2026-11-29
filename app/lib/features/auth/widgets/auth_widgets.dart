@@ -5,12 +5,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/theme/brand_colors.dart';
 import '../../../core/theme/tokens.dart';
-import '../../../core/widgets/app_icon.dart';
 
-const kLh = 1.45;
-
-TextStyle ts(Color c, double size, {FontWeight w = FontWeight.w400, double h = kLh, double ls = 0}) =>
-    TextStyle(color: c, fontSize: size, fontWeight: w, height: h, letterSpacing: ls);
+export '../../../core/widgets/app_widgets.dart';
+import '../../../core/widgets/app_widgets.dart';
 
 /// `.au-stage`: nền có hai đốm mờ (primary-soft góc trên trái, accent-soft góc dưới phải).
 class AuthStage extends StatelessWidget {
@@ -74,66 +71,6 @@ class AppLogo extends StatelessWidget {
   }
 }
 
-enum BtnKind { primary, text, tonal, outline, dangerSoft, danger }
-
-/// `.btn` — viên thuốc cao 48, chữ w650.
-class PillButton extends StatelessWidget {
-  const PillButton({super.key, required this.label, this.onTap, this.kind = BtnKind.primary, this.trailing, this.leading, this.height = 48, this.expand = true, this.small = false});
-  final String label;
-  final VoidCallback? onTap;
-  final BtnKind kind;
-  final String? trailing, leading;
-  final double height;
-  final bool expand, small;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final disabled = onTap == null;
-    Color bg, fg;
-    Border? border;
-    switch (kind) {
-      case BtnKind.primary:
-        bg = t.primary; fg = t.primaryInk; border = null;
-      case BtnKind.text:
-        bg = Colors.transparent; fg = t.primary; border = null;
-      case BtnKind.tonal:
-        bg = t.primarySoft; fg = t.primary; border = null;
-      case BtnKind.outline:
-        bg = Colors.transparent; fg = t.ink; border = Border.all(color: t.line, width: 1.5);
-      case BtnKind.dangerSoft:
-        bg = t.dangerSoft; fg = t.danger; border = null;
-      case BtnKind.danger:
-        bg = t.danger; fg = t.onColor; border = null;
-    }
-    final child = Container(
-      constraints: BoxConstraints(minHeight: height),
-      alignment: Alignment.center,
-      padding: EdgeInsets.symmetric(horizontal: small ? 12 : 20, vertical: 4),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999), border: border),
-      child: Row(
-        mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          if (leading != null) ...[AppIcon.sm(leading!, color: fg), const SizedBox(width: 8)],
-          Flexible(child: Text(label, style: ts(fg, small ? 14 : 16, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis)),
-          if (trailing != null) ...[const SizedBox(width: 8), AppIcon(trailing!, size: 20, color: fg)],
-        ],
-      ),
-    );
-    return Semantics(
-      button: true,
-      enabled: !disabled,
-      label: label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Opacity(opacity: disabled ? .55 : 1, child: child),
-      ),
-    );
-  }
-}
-
 /// `.au-prov` — nút đăng nhập Google / Apple, cao 54, bo 16.
 class ProviderButton extends StatelessWidget {
   const ProviderButton({super.key, required this.google, required this.onTap});
@@ -183,60 +120,3 @@ class ProviderButton extends StatelessWidget {
     );
   }
 }
-
-enum NoteTone { neutral, info, warn, danger, ok }
-
-/// `.au-note` — hộp thông tin có icon.
-class NoteBox extends StatelessWidget {
-  const NoteBox({super.key, required this.text, this.icon = 'info', this.tone = NoteTone.neutral});
-  final String text, icon;
-  final NoteTone tone;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final (bg, fg, ic) = switch (tone) {
-      NoteTone.neutral => (t.surface2, t.ink2, t.ink3),
-      NoteTone.info => (t.infoSoft, t.info, t.info),
-      NoteTone.warn => (t.warnSoft, t.warn, t.warn),
-      NoteTone.danger => (t.dangerSoft, t.danger, t.danger),
-      NoteTone.ok => (t.successSoft, t.success, t.success),
-    };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(padding: const EdgeInsets.only(top: 1), child: AppIcon.sm(icon, color: ic)),
-          const SizedBox(width: 12),
-          Expanded(child: Text(text, style: ts(fg, 14))),
-        ],
-      ),
-    );
-  }
-}
-
-/// Thanh nút cố định đáy (`.au-bar`): nền bg, viền trên 1px.
-class BottomBar extends StatelessWidget {
-  const BottomBar({super.key, required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      decoration: BoxDecoration(color: t.bg, border: Border(top: BorderSide(color: t.line))),
-      child: child,
-    );
-  }
-}
-
-/// Thẻ trắng có viền trong (card/list).
-BoxDecoration cardDecoration(AppTokens t, {double radius = 20}) => BoxDecoration(
-      color: t.surface,
-      borderRadius: BorderRadius.circular(radius),
-      border: Border.all(color: t.line, width: 1.5),
-      boxShadow: t.elev1,
-    );

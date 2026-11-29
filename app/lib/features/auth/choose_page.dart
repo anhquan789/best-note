@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
 
 /// SCR-AUTH-WELCOME-CHOICE — tạo không gian hay tham gia bằng lời mời.
-class ChoosePage extends StatefulWidget {
+class ChoosePage extends ConsumerStatefulWidget {
   const ChoosePage({super.key});
 
   @override
-  State<ChoosePage> createState() => _ChoosePageState();
+  ConsumerState<ChoosePage> createState() => _ChoosePageState();
 }
 
-class _ChoosePageState extends State<ChoosePage> {
+class _ChoosePageState extends ConsumerState<ChoosePage> {
   final _link = TextEditingController();
 
   @override
@@ -26,6 +28,14 @@ class _ChoosePageState extends State<ChoosePage> {
   void dispose() {
     _link.dispose();
     super.dispose();
+  }
+
+  /// Lấy token từ liên kết dán vào (đoạn cuối của đường dẫn) rồi mở màn lời mời.
+  void _openInvite() {
+    final raw = _link.text.trim();
+    final seg = raw.split(RegExp(r'[/?#]')).where((s) => s.isNotEmpty).toList();
+    if (seg.isEmpty) return;
+    context.push('/join/${Uri.encodeComponent(seg.last)}');
   }
 
   @override
@@ -58,14 +68,17 @@ class _ChoosePageState extends State<ChoosePage> {
               const SizedBox(height: 8),
               Text('Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.', style: ts(t.ink2, 16, h: 1.5)),
               const SizedBox(height: 20),
-              _CreateCard(onTap: () {}),
+              _CreateCard(onTap: () => context.push('/workspace/create')),
               const SizedBox(height: 14),
-              _JoinCard(controller: _link),
+              _JoinCard(controller: _link, onOpen: _openInvite),
               const SizedBox(height: 24),
               Center(
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => context.go('/notes'),
+                  onTap: () {
+                    ref.read(sessionProvider.notifier).chooseWorkspace();
+                    context.go('/notes');
+                  },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
                     child: Text('Để sau — vào app trước', style: ts(t.primary, 16, w: FontWeight.w700)),
@@ -125,8 +138,9 @@ class _CreateCard extends StatelessWidget {
 }
 
 class _JoinCard extends StatelessWidget {
-  const _JoinCard({required this.controller});
+  const _JoinCard({required this.controller, required this.onOpen});
   final TextEditingController controller;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -184,7 +198,7 @@ class _JoinCard extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: 14),
-          PillButton(label: 'Xem lời mời', height: 48, onTap: empty ? null : () {}),
+          PillButton(label: 'Xem lời mời', height: 48, onTap: empty ? null : onOpen),
         ],
       ),
     );

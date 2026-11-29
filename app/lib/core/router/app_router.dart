@@ -17,14 +17,25 @@ import '../../features/auth/welcome_page.dart';
 import '../../features/calendar/calendar_page.dart';
 import '../../features/notes/notes_page.dart';
 import '../../features/settings/settings_page.dart';
+import '../../features/workspace/workspace_routes.dart';
 import 'app_shell.dart';
+import 'guards.dart';
 
 /// Luồng mở đầu: /welcome → /login → /intro → /choose → /notes.
 /// TODO(M1): bỏ qua onboarding khi đã có phiên đăng nhập (redirect theo trạng thái Auth).
 final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
   return GoRouter(
     initialLocation: '/welcome',
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final session = ref.read(sessionProvider.notifier);
+      return guardRedirect(ref.read(sessionProvider), state.uri, onDeferred: (loc) => session.pendingLocation = loc);
+    },
     routes: [
+      ...workspaceRoutes,
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
       GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
       GoRoute(path: '/consent', builder: (_, _) => const ConsentPage()),
