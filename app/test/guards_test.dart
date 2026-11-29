@@ -40,7 +40,7 @@ void main() {
   test('đã đồng ý chưa có không gian → /choose, cho phép intro/tạo/tham gia', () {
     expect(r(noWs, '/notes'), '/choose');
     expect(r(noWs, '/calendar'), '/choose');
-    for (final p in ['/intro', '/choose', '/workspace/create', '/join/abc', '/legal']) {
+    for (final p in ['/consent', '/intro', '/choose', '/workspace/create', '/join/abc', '/legal']) {
       expect(r(noWs, p), isNull, reason: p);
     }
   });

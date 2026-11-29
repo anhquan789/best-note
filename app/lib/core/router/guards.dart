@@ -64,7 +64,8 @@ String? guardRedirect(SessionState s, Uri uri, {void Function(String location)? 
     return '/consent';
   }
   if (!s.workspaceChosen) {
-    if (path == '/legal' || path == '/intro' || path == '/choose' || path.startsWith('/workspace/') || _isJoin(path)) return null;
+    // /consent vẫn được phép: ngay sau khi đồng ý, màn này còn hiện thêm một nhịp trước khi sang /intro.
+    if (path == '/legal' || path == '/consent' || path == '/intro' || path == '/choose' || path.startsWith('/workspace/') || _isJoin(path)) return null;
     return '/choose';
   }
   if (_onboarding.contains(path)) return '/notes';
