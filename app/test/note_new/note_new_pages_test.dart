@@ -93,7 +93,7 @@ void main() {
     'tpl-default': (w: Which.templates, s: FakeTemplatesScenario.normal, offline: false, role: WorkspaceRole.owner),
     'tpl-offline': (w: Which.templates, s: FakeTemplatesScenario.normal, offline: true, role: WorkspaceRole.owner),
     'tpl-viewer': (w: Which.templates, s: FakeTemplatesScenario.normal, offline: false, role: WorkspaceRole.viewer),
-    'tpl-empty': (w: Which.templates, s: FakeTemplatesScenario.empty, offline: false, role: WorkspaceRole.owner),
+    'tpl-builtin-only': (w: Which.templates, s: FakeTemplatesScenario.empty, offline: false, role: WorkspaceRole.owner),
     'tpl-loading': (w: Which.templates, s: FakeTemplatesScenario.loading, offline: false, role: WorkspaceRole.owner),
     'tpl-error': (w: Which.templates, s: FakeTemplatesScenario.error, offline: false, role: WorkspaceRole.owner),
   };
@@ -236,6 +236,15 @@ void main() {
       expect(find.text('Họp 1-1 mới'), findsWidgets);
     });
 
+    testWidgets('mẫu có sẵn luôn hiện đủ 4 mẫu trước mẫu của team', (tester) async {
+      await pump(tester, Which.templates);
+      for (final name in ['Retro', 'Danh sách công việc', 'Biên bản họp']) {
+        await tester.tap(find.bySemanticsLabel('Mẫu sau'));
+        await tester.pumpAndSettle();
+        expect(find.text(name), findsWidgets, reason: name);
+      }
+    });
+
     testWidgets('mẫu có sẵn không có nút thao tác; người xem không lưu, không sửa, không dùng', (tester) async {
       await pump(tester, Which.templates, role: WorkspaceRole.viewer);
       expect(find.bySemanticsLabel('Lưu thành mẫu'), findsNothing);
@@ -245,9 +254,10 @@ void main() {
       expect(find.textContaining('EDITOR'), findsNothing, reason: 'người xem chưa được tạo ghi chú');
     });
 
-    testWidgets('rỗng, lỗi (thử lại), ngoại tuyến có thông báo', (tester) async {
+    testWidgets('chưa có mẫu của team vẫn còn mẫu có sẵn; lỗi (thử lại), ngoại tuyến có thông báo', (tester) async {
       await pump(tester, Which.templates, scenario: FakeTemplatesScenario.empty);
-      expect(find.text('Chưa có mẫu nào'), findsOneWidget);
+      expect(find.text('Chưa có mẫu nào'), findsNothing, reason: 'mẫu có sẵn luôn có, nên không bao giờ rỗng hẳn');
+      expect(find.text('Mẫu có sẵn'), findsWidgets);
       await pump(tester, Which.templates, scenario: FakeTemplatesScenario.error);
       expect(find.text('Chưa tải được mẫu'), findsOneWidget);
       expect(find.text('Thử lại'), findsOneWidget);

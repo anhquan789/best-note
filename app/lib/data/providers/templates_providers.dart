@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../fake/fake_templates_repository.dart';
+import '../models/builtin_templates.dart';
 import '../models/note_template.dart';
 import '../repositories/templates_repository.dart';
 
@@ -29,7 +30,11 @@ String? validateTemplateName(String raw, List<NoteTemplate> existing, {String? e
 /// kiểm tên và quyền (editor+) trong notifier; mẫu có sẵn không đổi tên/xóa được.
 class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
   @override
-  Future<List<NoteTemplate>> build() => ref.watch(templatesRepositoryProvider).load();
+  Future<List<NoteTemplate>> build() async {
+    final custom = await ref.watch(templatesRepositoryProvider).load();
+    // Mẫu có sẵn là nội dung sản phẩm: luôn ở đầu danh sách, dù repository là thật hay giả.
+    return [...builtInTemplates, ...custom.where((t) => t.custom)];
+  }
 
   List<NoteTemplate> get _items => state.asData?.value ?? const [];
   TemplatesRepository get _repo => ref.read(templatesRepositoryProvider);
@@ -75,21 +80,25 @@ class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
     await _guard(before, () => _repo.rename(id, name.trim()));
   }
 
-  /// Xóa mẫu của team; trả về mẫu đã xóa để giao diện đưa vào nút "Hoàn tác".
-  Future<NoteTemplate> delete(String id) async {
+  /// Xóa mẫu của team; trả về mẫu đã xóa và vị trí cũ để giao diện đưa vào nút "Hoàn tác".
+  Future<({NoteTemplate template, int index})> delete(String id) async {
     _requireEdit();
     final t = _custom(id);
     final before = _items;
+    final index = before.indexWhere((x) => x.id == id);
     state = AsyncData([for (final x in before) if (x.id != id) x]);
     await _guard(before, () => _repo.delete(id));
-    return t;
+    return (template: t, index: index);
   }
 
-  Future<void> undoDelete(NoteTemplate t) async {
+  /// Chèn lại mẫu vừa xóa đúng vị trí cũ ([index] tính trên cả danh sách, gồm mẫu có sẵn).
+  Future<void> undoDelete(NoteTemplate t, int index) async {
     _requireEdit();
     final before = _items;
-    state = AsyncData([...before, t]);
-    await _guard(before, () => _repo.restore(t));
+    final after = [...before]..insert(index.clamp(builtInTemplates.length, before.length), t);
+    state = AsyncData(after);
+    final customIndex = after.where((x) => x.custom).toList().indexWhere((x) => x.id == t.id);
+    await _guard(before, () => _repo.restore(t, index: customIndex));
   }
 }
 

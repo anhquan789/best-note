@@ -96,11 +96,11 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
         final name = await _askName('Đổi tên mẫu', tp.name, list, editing: tp);
         if (name != null && mounted && await _run(() => notifier.rename(tp.id, name)) && mounted) _toast('Đã đổi tên mẫu');
       } else {
-        NoteTemplate? removed;
+        ({NoteTemplate template, int index})? removed;
         final ok = await _run(() async => removed = await notifier.delete(tp.id));
         if (ok && mounted && removed != null) {
           final r = removed!;
-          _toast('Đã xóa mẫu “${r.name}”', action: SnackBarAction(label: 'Hoàn tác', onPressed: () => _run(() => notifier.undoDelete(r))));
+          _toast('Đã xóa mẫu “${r.template.name}”', action: SnackBarAction(label: 'Hoàn tác', onPressed: () => _run(() => notifier.undoDelete(r.template, r.index))));
         }
       }
     }

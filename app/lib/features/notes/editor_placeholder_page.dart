@@ -1,25 +1,39 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
+import '../../data/providers/folders_providers.dart';
+import '../../data/providers/templates_providers.dart';
 
-/// Trang GIỮ CHỖ cho SCR-EDIT-NOTE (trình soạn thảo, mốc M2-C). Chỉ cho thấy tham số "Ghi chú mới" truyền sang.
-class EditorPlaceholderPage extends StatelessWidget {
+/// Trang GIỮ CHỖ cho SCR-EDIT-NOTE (trình soạn thảo, mốc M2/M3 trong docs/APP-FLOW-AND-STRUCTURE.md).
+/// Tham số URL không đáng tin: `start` ngoài {blank, checklist, template} thành `blank`; `folder` và `tpl`
+/// không tồn tại thì bị bỏ qua. Việc chặn người không có quyền sửa nằm ở `redirect` của route.
+class EditorPlaceholderPage extends ConsumerWidget {
   const EditorPlaceholderPage({super.key, required this.start, this.folderId = '', this.templateId = ''});
 
-  /// `blank`, `checklist`, `template`.
   final String start;
   final String folderId, templateId;
 
+  static const validStarts = {'blank', 'checklist', 'template'};
+
+  /// `start` hợp lệ; ngược lại `blank`.
+  static String sanitizeStart(String s) => validStarts.contains(s) ? s : 'blank';
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
-    final what = switch (start) {
+    final kind = sanitizeStart(start);
+    final folders = ref.watch(foldersProvider).asData?.value ?? const [];
+    final templates = ref.watch(templatesProvider).asData?.value ?? const [];
+    final folder = folders.where((f) => f.id == folderId).firstOrNull;
+    final template = kind == 'template' ? templates.where((x) => x.id == templateId).firstOrNull : null;
+    final what = switch (kind) {
       'checklist' => 'Checklist',
-      'template' => 'Từ mẫu${templateId.isEmpty ? '' : ' “$templateId”'}',
+      'template' => template == null ? 'Ghi chú trống' : 'Từ mẫu “${template.name}”',
       _ => 'Ghi chú trống',
     };
     return ColoredBox(
@@ -47,7 +61,7 @@ class EditorPlaceholderPage extends StatelessWidget {
               child: StateBlock(
                 art: const ToneArt(icon: 'edit', tone: NoteTone.info),
                 title: 'Trình soạn thảo sẽ có ở bước sau',
-                text: 'Bắt đầu từ: $what${folderId.isEmpty ? '' : ' · thư mục $folderId'}.',
+                text: 'Bắt đầu từ: $what${folder == null ? '' : ' · thư mục ${folder.name}'}.',
                 actions: [PillButton(label: 'Về danh sách', kind: BtnKind.tonal, expand: false, onTap: () => context.go('/notes'))],
               ),
             ),

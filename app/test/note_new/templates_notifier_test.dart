@@ -1,6 +1,6 @@
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
-import 'package:best_note/data/fake/fake_templates_repository.dart';
+import 'package:best_note/data/models/builtin_templates.dart';
 import 'package:best_note/data/models/note_template.dart';
 import 'package:best_note/data/providers/templates_providers.dart';
 import 'package:best_note/data/repositories/templates_repository.dart';
@@ -11,8 +11,8 @@ class FlakyTemplates implements TemplatesRepository {
   FlakyTemplates({this.fail = false});
   bool fail;
   final calls = <String>[];
+  // Repository chỉ trả mẫu của team; mẫu có sẵn do notifier ghép vào.
   final List<NoteTemplate> items = [
-    ...builtInTemplates,
     NoteTemplate(id: 'c1', name: 'Mẫu team', description: '', icon: 'star', colorIndex: 3, blocks: builtInTemplates.first.blocks, custom: true),
   ];
 
@@ -34,7 +34,7 @@ class FlakyTemplates implements TemplatesRepository {
   @override
   Future<void> delete(String id) async => _check('delete:$id');
   @override
-  Future<void> restore(NoteTemplate t) async => _check('restore:${t.id}');
+  Future<void> restore(NoteTemplate t, {required int index}) async => _check('restore:${t.id}@$index');
 }
 
 class _Role extends CurrentRoleNotifier {
@@ -78,9 +78,9 @@ void main() {
     expect(names(c), contains('Mẫu team mới'));
     final removed = await n.delete('c1');
     expect(names(c), isNot(contains('Mẫu team mới')));
-    await n.undoDelete(removed);
+    await n.undoDelete(removed.template, removed.index);
     expect(names(c), contains('Mẫu team mới'));
-    expect(repo.calls, containsAllInOrder(['create:Họp 1-1', 'rename:c1:Mẫu team mới', 'delete:c1', 'restore:c1']));
+    expect(repo.calls, containsAllInOrder(['create:Họp 1-1', 'rename:c1:Mẫu team mới', 'delete:c1', 'restore:c1@0']));
   });
 
   test('mẫu có sẵn không đổi tên hay xóa được', () async {
@@ -105,7 +105,7 @@ void main() {
       ('create', (n) => n.create('Mới', const [])),
       ('rename', (n) => n.rename('c1', 'Đổi')),
       ('delete', (n) => n.delete('c1')),
-      ('undoDelete', (n) => n.undoDelete(builtInTemplates.first.copyWith(name: 'Tạm'))),
+      ('undoDelete', (n) => n.undoDelete(builtInTemplates.first.copyWith(name: 'Tạm'), 5)),
     ]) {
       test(name, () async {
         final (c, repo) = await make(fail: true);
@@ -135,6 +135,60 @@ void main() {
         await c.read(templatesProvider.notifier).create('Mới ${role.name}', const []);
         expect(names(c).last, 'Mới ${role.name}');
       }
+    });
+  });
+
+  group('mẫu có sẵn là nội dung sản phẩm, không phụ thuộc repository', () {
+    test('luôn có đúng 4 mẫu có sẵn ở đầu danh sách, kể cả khi repository trống', () async {
+      final (c, repo) = await make();
+      repo.items.clear();
+      c.invalidate(templatesProvider);
+      await c.read(templatesProvider.future);
+      final list = c.read(templatesProvider).requireValue;
+      expect(list.map((t) => t.id), ['meeting', 'retro', 'todo', 'minutes']);
+      expect(list.every((t) => !t.custom), isTrue);
+    });
+
+    test('mẫu của team nằm sau mẫu có sẵn; repository lỡ trả mẫu "có sẵn" thì bị bỏ', () async {
+      final (c, repo) = await make();
+      repo.items.add(builtInTemplates.first); // custom == false: không được nhân đôi
+      c.invalidate(templatesProvider);
+      await c.read(templatesProvider.future);
+      final list = c.read(templatesProvider).requireValue;
+      expect(list.map((t) => t.id), ['meeting', 'retro', 'todo', 'minutes', 'c1']);
+    });
+
+    test('4 mẫu có sẵn có nội dung', () {
+      expect(builtInTemplates, hasLength(4));
+      for (final t in builtInTemplates) {
+        expect(t.blocks, isNotEmpty, reason: t.id);
+        expect(t.name, isNotEmpty);
+      }
+    });
+  });
+
+  group('hoàn tác xóa trả mẫu về đúng vị trí', () {
+    test('mẫu ở giữa trở lại giữa, không xuống cuối', () async {
+      final (c, repo) = await make();
+      final n = c.read(templatesProvider.notifier);
+      await n.create('Hai', const []);
+      await n.create('Ba', const []);
+      final ids = c.read(templatesProvider).requireValue.map((t) => t.id).toList();
+      expect(ids, ['meeting', 'retro', 'todo', 'minutes', 'c1', 'n', 'n']);
+      final removed = await n.delete('c1'); // mẫu team đầu tiên (chỉ số 4)
+      expect(removed.index, 4);
+      await n.undoDelete(removed.template, removed.index);
+      expect(c.read(templatesProvider).requireValue.map((t) => t.name).toList().sublist(4), ['Mẫu team', 'Hai', 'Ba']);
+      expect(repo.calls.last, 'restore:c1@0');
+    });
+
+    test('chỉ số lạc quá giới hạn thì kẹp vào sau mẫu có sẵn / cuối danh sách', () async {
+      final (c, _) = await make();
+      final n = c.read(templatesProvider.notifier);
+      final removed = await n.delete('c1');
+      await n.undoDelete(removed.template.copyWith(name: 'Lại'), 0); // 0 sẽ chèn lên trên mẫu có sẵn nếu không kẹp
+      expect(names(c).first, 'Họp', reason: 'mẫu có sẵn vẫn ở đầu');
+      expect(names(c)[4], 'Lại');
     });
   });
 }
