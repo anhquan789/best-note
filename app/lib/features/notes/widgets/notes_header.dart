@@ -62,10 +62,38 @@ class NotesAppBar extends StatelessWidget {
           const SizedBox(width: 4),
           _IconBtn('bell', 'Thông báo', t.ink),
           const SizedBox(width: 4),
-          _IconBtn('more_v', 'Thêm', t.ink),
+          _IconBtn('more_v', 'Thêm', t.ink, onTap: () => _openMore(context)),
         ],
       ),
     );
+  }
+}
+
+/// Menu "Thêm" (`#mMore`): Thư mục, Thẻ, Thùng rác, Thành viên.
+/// TODO: Thư mục, Thẻ và Thành viên chưa có màn hình; hiện chỉ báo "sắp có".
+Future<void> _openMore(BuildContext context) async {
+  final box = context.findRenderObject() as RenderBox?;
+  final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+  final origin = box == null ? Offset.zero : box.localToGlobal(Offset(box.size.width, box.size.height), ancestor: overlay);
+  final t = context.tokens;
+  final choice = await showMenu<String>(
+    context: context,
+    color: t.surface,
+    position: RelativeRect.fromLTRB(origin.dx - 200, origin.dy, overlay.size.width - origin.dx, 0),
+    items: [
+      for (final (id, icon, label) in const [('folders', 'folder', 'Thư mục'), ('tags', 'tag', 'Thẻ'), ('trash', 'trash', 'Thùng rác'), ('members', 'users', 'Thành viên')])
+        PopupMenuItem<String>(
+          value: id,
+          height: AppTokens.touch,
+          child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: 12), Text(label, style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600))]),
+        ),
+    ],
+  );
+  if (!context.mounted || choice == null) return;
+  if (choice == 'trash') {
+    context.push('/notes/trash');
+  } else {
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Màn này sẽ có ở bước sau')));
   }
 }
 

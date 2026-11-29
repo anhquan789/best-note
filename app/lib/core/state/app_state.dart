@@ -25,5 +25,10 @@ final currentRoleProvider = NotifierProvider<CurrentRoleNotifier, WorkspaceRole>
 
 extension WorkspaceRolePermissions on WorkspaceRole {
   /// Tạo và sửa ghi chú: từ Người chỉnh sửa trở lên.
+  /// Xóa vĩnh viễn, quản lý thành viên: Chủ sở hữu và Quản trị viên.
+  bool get canAdmin => this == WorkspaceRole.owner || this == WorkspaceRole.admin;
   bool get canEdit => this == WorkspaceRole.owner || this == WorkspaceRole.admin || this == WorkspaceRole.editor;
 }
+
+/// Đồng hồ có thể thay trong test (hạn thùng rác, v.v.).
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
