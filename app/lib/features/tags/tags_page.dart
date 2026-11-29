@@ -69,7 +69,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
   Future<void> _edit(Tag tag) async {
     final t = context.tokens;
     final tags = ref.read(tagsProvider).asData?.value ?? const <Tag>[];
-    final result = await showModalBottomSheet<({String? name, int color, bool delete})>(
+    final result = await showModalBottomSheet<({String? name, int color, bool delete, String? mergeInto})>(
       context: context,
       isScrollControlled: true,
       useRootNavigator: true,
@@ -79,6 +79,13 @@ class _TagsPageState extends ConsumerState<TagsPage> {
     );
     if (result == null || !mounted) return;
     final notifier = ref.read(tagsProvider.notifier);
+    final target = result.mergeInto == null ? null : tags.where((g) => g.id == result.mergeInto).firstOrNull;
+    if (target != null) {
+      final sure = await showDialog<bool>(context: context, builder: (_) => _ConfirmMerge(from: tag, into: target));
+      if (sure != true || !mounted) return;
+      if (await _run(() => notifier.merge(tag.id, target.id)) && mounted) _toast('Đã gộp #${tag.name} vào #${target.name}');
+      return;
+    }
     if (result.delete) {
       final sure = await showDialog<bool>(context: context, builder: (_) => _ConfirmDelete(tag: tag));
       if (sure != true || !mounted) return;
@@ -453,6 +460,16 @@ class _TagFormState extends State<_TagForm> {
 
   String? get _error => validateTagName(_ctrl.text, widget.existing, exceptId: widget.tag.id);
 
+  /// Thẻ khác đang dùng đúng tên đã gõ: đề nghị gộp thay vì chỉ báo trùng.
+  Tag? get _conflict {
+    final n = normalizeTagName(_ctrl.text);
+    if (n.isEmpty) return null;
+    for (final g in widget.existing) {
+      if (g.id != widget.tag.id && g.name == n) return g;
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
@@ -479,6 +496,15 @@ class _TagFormState extends State<_TagForm> {
               child: TextField(controller: _ctrl, autocorrect: false, onChanged: (_) => setState(() {}), style: ts(t.ink, 16), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
             if (err != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(err, style: ts(t.danger, 12))),
+            if (_conflict != null) ...[
+              const SizedBox(height: 8),
+              PillButton(
+                label: 'Gộp #${widget.tag.name} vào #${_conflict!.name}',
+                kind: BtnKind.tonal,
+                leading: 'link',
+                onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: false, mergeInto: _conflict!.id)),
+              ),
+            ],
             const SizedBox(height: 16),
             Text('Màu', style: ts(t.ink2, 14, w: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -521,12 +547,38 @@ class _TagFormState extends State<_TagForm> {
             ]),
             const SizedBox(height: 20),
             Row(children: [
-              Expanded(child: PillButton(label: 'Xóa thẻ', kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: true)))),
+              Expanded(child: PillButton(label: 'Xóa thẻ', kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: true, mergeInto: null)))),
               const SizedBox(width: 8),
-              Expanded(child: PillButton(label: 'Lưu', onTap: err == null ? () => Navigator.of(context).pop((name: _ctrl.text, color: _color, delete: false)) : null)),
+              Expanded(child: PillButton(label: 'Lưu', onTap: err == null ? () => Navigator.of(context).pop((name: _ctrl.text, color: _color, delete: false, mergeInto: null)) : null)),
             ]),
           ]),
         ),
+      ),
+    );
+  }
+}
+
+class _ConfirmMerge extends StatelessWidget {
+  const _ConfirmMerge({required this.from, required this.into});
+  final Tag from, into;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Dialog(
+      backgroundColor: t.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Gộp #${from.name} vào #${into.name}?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: 8),
+          Text('${from.count} ghi chú của #${from.name} sẽ chuyển sang #${into.name}, rồi thẻ #${from.name} bị xóa.', style: ts(t.ink2, 16, h: 1.5)),
+          const SizedBox(height: 20),
+          PillButton(label: 'Gộp thẻ', onTap: () => Navigator.of(context).pop(true)),
+          const SizedBox(height: 8),
+          PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false)),
+        ]),
       ),
     );
   }

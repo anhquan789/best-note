@@ -2,6 +2,7 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_tags_repository.dart';
+import 'package:best_note/data/providers/folders_providers.dart';
 import 'package:best_note/data/providers/tags_providers.dart';
 import 'package:best_note/features/notes/notes_page.dart';
 import 'package:best_note/features/notes/widgets/notes_header.dart';
@@ -248,5 +249,120 @@ void main() {
       }
     }
     handle.dispose();
+  });
+
+  testWidgets('đổi tên thành tên đã có: báo trùng và đề nghị gộp; gộp xong thẻ nguồn mất, đích cộng số', (tester) async {
+    await pump(tester);
+    await tester.tap(find.bySemanticsLabel('Sửa thẻ #retro'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, '##Kế Hoạch');
+    await tester.pump();
+    expect(find.text('Đã có thẻ này'), findsOneWidget);
+    expect(find.text('Gộp #retro vào #kế-hoạch'), findsOneWidget);
+    await tester.tap(find.text('Gộp #retro vào #kế-hoạch'));
+    await tester.pumpAndSettle();
+    expect(find.text('Gộp #retro vào #kế-hoạch?'), findsOneWidget);
+    expect(find.textContaining('5 ghi chú của #retro'), findsOneWidget);
+    await tester.tap(find.text('Gộp thẻ'));
+    await settle(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('#retro'), findsNothing);
+    expect(find.text('11'), findsOneWidget, reason: '6 + 5');
+    expect(find.text('Đã gộp #retro vào #kế-hoạch'), findsOneWidget);
+  });
+
+  testWidgets('hủy hộp gộp thì không đổi gì', (tester) async {
+    await pump(tester);
+    await tester.tap(find.bySemanticsLabel('Sửa thẻ #retro'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'kế hoạch');
+    await tester.pump();
+    await tester.tap(find.text('Gộp #retro vào #kế-hoạch'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hủy'));
+    await tester.pumpAndSettle();
+    expect(find.text('#retro'), findsOneWidget);
+  });
+
+  testWidgets('tên toàn ký hiệu bị coi là rỗng', (tester) async {
+    await pump(tester);
+    await tester.enterText(find.byType(TextField), '__');
+    await tester.pump();
+    expect(find.textContaining('Tạo thẻ'), findsNothing);
+    await tester.tap(find.bySemanticsLabel('Sửa thẻ #retro'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, ' _ ');
+    await tester.pump();
+    expect(find.text('Hãy nhập tên thẻ'), findsOneWidget);
+  });
+
+  group('bộ lọc ở màn Ghi chú', () {
+    Future<ProviderContainer> pumpNotes(WidgetTester tester, String filter) async {
+      await tester.binding.setSurfaceSize(const Size(402, 874));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final c = ProviderContainer(overrides: [currentRoleProvider.overrideWith(() => _Role(WorkspaceRole.owner))]);
+      addTearDown(c.dispose);
+      await tester.pumpWidget(UncontrolledProviderScope(
+        container: c,
+        child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: NotesPage(initialFilter: filter))),
+      ));
+      await settle(tester);
+      await tester.pump();
+      return c;
+    }
+
+    testWidgets('xóa thẻ đang lọc thì quay về "Tất cả"', (tester) async {
+      final c = await pumpNotes(tester, 't:t1');
+      expect(find.text('Danh sách việc tuần này'), findsNothing, reason: 'đang lọc theo thẻ');
+      final f = c.read(tagsProvider.notifier).delete('t1');
+      await tester.pump(const Duration(milliseconds: 300));
+      await f;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400)); // danh sách ghi chú tải lại sau khi xóa
+      await tester.pump();
+      expect(find.text('Danh sách việc tuần này'), findsOneWidget, reason: 'đã về Tất cả');
+      expect(find.text('Chưa có ghi chú nào'), findsNothing);
+    });
+
+    testWidgets('mở với id thẻ không tồn tại: về "Tất cả", không rơi vào khối rỗng', (tester) async {
+      await pumpNotes(tester, 't:khong-ton-tai');
+      await tester.pump();
+      expect(find.text('Danh sách việc tuần này'), findsOneWidget);
+      expect(find.text('Không có ghi chú nào trong mục này.'), findsNothing);
+    });
+
+    testWidgets('xóa thư mục đang lọc thì quay về "Tất cả"', (tester) async {
+      final c = await pumpNotes(tester, 'f:f1');
+      expect(find.text('Danh sách việc tuần này'), findsNothing);
+      final f = c.read(foldersProvider.notifier).delete('f1', notesToTrash: false);
+      await tester.pump(const Duration(milliseconds: 300));
+      await f;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump();
+      expect(find.text('Danh sách việc tuần này'), findsOneWidget);
+    });
+
+    testWidgets('thẻ đang lọc ngoài 3 chip đầu vẫn hiện, đang chọn, có nút bỏ lọc', (tester) async {
+      await pumpNotes(tester, 't:t5'); // t5 là thẻ thứ 5: ngoài take(3)
+      final handle = tester.ensureSemantics();
+      await tester.scrollUntilVisible(find.text('retro'), 150, scrollable: find.descendant(of: find.byType(FilterChips), matching: find.byType(Scrollable)), maxScrolls: 30);
+      expect(find.text('retro'), findsOneWidget);
+      expect(find.bySemanticsLabel('Bỏ lọc #retro'), findsOneWidget);
+      expect(find.text('Retro sprint 12'), findsOneWidget);
+      expect(find.text('Danh sách việc tuần này'), findsNothing);
+      await tester.tap(find.bySemanticsLabel('Bỏ lọc #retro'));
+      await tester.pump();
+      expect(find.text('Danh sách việc tuần này'), findsOneWidget, reason: 'bỏ lọc thì về Tất cả');
+      expect(find.text('retro'), findsNothing, reason: 'chip phụ biến mất cùng bộ lọc');
+      handle.dispose();
+    });
+
+    testWidgets('thẻ nằm trong 3 chip đầu thì không có nút bỏ lọc phụ', (tester) async {
+      await pumpNotes(tester, 't:t1');
+      final handle = tester.ensureSemantics();
+      expect(find.bySemanticsLabel(RegExp('Bỏ lọc')), findsNothing);
+      handle.dispose();
+    });
   });
 }

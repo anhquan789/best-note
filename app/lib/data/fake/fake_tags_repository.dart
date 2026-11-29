@@ -45,6 +45,14 @@ class FakeTagsRepository implements TagsRepository {
   }
 
   @override
+  Future<void> merge(String fromId, String toId) async {
+    await _lag();
+    final items = _items ?? <Tag>[];
+    final from = items.firstWhere((t) => t.id == fromId);
+    _items = [for (final t in items) if (t.id != fromId) t.id == toId ? t.copyWith(count: t.count + from.count) : t];
+  }
+
+  @override
   Future<void> delete(String id) async {
     await _lag();
     _items = [for (final t in _items ?? <Tag>[]) if (t.id != id) t];

@@ -15,8 +15,9 @@ final tagsRepositoryProvider = Provider<TagsRepository>((ref) {
 
 const maxTagName = 24;
 
-/// Chuẩn hóa tên thẻ như prototype: bỏ '#' đầu, khoảng trắng/gạch dưới → '-', chữ thường.
-String normalizeTagName(String raw) => raw.trim().replaceFirst(RegExp(r'^#'), '').replaceAll(RegExp(r'[\s_]+'), '-').toLowerCase();
+/// Chuẩn hóa tên thẻ: bỏ mọi '#' đầu, khoảng trắng/gạch dưới → '-', gộp '-' liên tiếp, cắt '-' ở hai đầu, chữ thường.
+/// Kết quả rỗng nghĩa là tên vô nghĩa (ví dụ "__", "#", " - ").
+String normalizeTagName(String raw) => raw.trim().replaceFirst(RegExp(r'^#+'), '').replaceAll(RegExp(r'[\s_]+'), '-').replaceAll(RegExp(r'-{2,}'), '-').replaceAll(RegExp(r'^-+|-+$'), '').toLowerCase();
 
 /// Kiểm tên thẻ (đã chuẩn hóa): không rỗng, tối đa [maxTagName] ký tự (đếm theo ký tự), không trùng. null = hợp lệ.
 String? validateTagName(String raw, List<Tag> existing, {String? exceptId}) {
@@ -72,6 +73,18 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
     final name = normalizeTagName(rawName);
     state = AsyncData([for (final t in before) t.id == id ? t.copyWith(name: name, colorIndex: colorIndex) : t]);
     await _guard(before, () => _repo.update(id, name: name, colorIndex: colorIndex));
+  }
+
+  /// Gộp thẻ [fromId] vào [toId]: ghi chú chuyển sang thẻ đích, thẻ nguồn bị xóa. Hoàn lại khi lỗi; làm mới ghi chú khi thành công.
+  Future<void> merge(String fromId, String toId) async {
+    _requireEdit();
+    final before = _items;
+    final from = before.where((t) => t.id == fromId).firstOrNull;
+    final to = before.where((t) => t.id == toId).firstOrNull;
+    if (fromId == toId || from == null || to == null) throw const TagException('Không gộp được thẻ này');
+    state = AsyncData([for (final t in before) if (t.id != fromId) t.id == toId ? t.copyWith(count: t.count + from.count) : t]);
+    await _guard(before, () => _repo.merge(fromId, toId));
+    ref.invalidate(notesProvider);
   }
 
   Future<void> delete(String id) async {

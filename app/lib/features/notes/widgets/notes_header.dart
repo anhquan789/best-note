@@ -212,6 +212,15 @@ class FilterChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final palette = t.eventColors;
+    final shownTags = [...tags.take(3)];
+    final selectedTagId = selected.startsWith('t:') ? selected.substring(2) : null;
+    Tag? extraTag;
+    if (selectedTagId != null && !shownTags.any((g) => g.id == selectedTagId)) {
+      for (final g in tags) {
+        if (g.id == selectedTagId) extraTag = g;
+      }
+      if (extraTag != null) shownTags.add(extraTag);
+    }
     final chips = <Widget>[
       _Chip(label: 'Tất cả', sel: selected == 'all', onTap: () => onSelected('all')),
       _Chip(label: 'Đã ghim', icon: 'pin', iconColor: t.ink, sel: selected == 'pin', onTap: () => onSelected('pin')),
@@ -223,7 +232,15 @@ class FilterChips extends StatelessWidget {
           sel: selected == 'f:${f.id}',
           onTap: () => onSelected('f:${f.id}'),
         ),
-      for (final g in tags.take(3)) _Chip(label: g.name, tag: true, sel: selected == 't:${g.id}', onTap: () => onSelected('t:${g.id}')),
+      for (final g in shownTags)
+        _Chip(
+          label: g.name,
+          tag: true,
+          sel: selected == 't:${g.id}',
+          onTap: () => onSelected('t:${g.id}'),
+          // Thẻ đang lọc nhưng ngoài 3 chip đầu: vẫn hiện (đang chọn) kèm nút bỏ lọc để người dùng biết mình đang lọc gì.
+          onClear: extraTag?.id == g.id ? () => onSelected('all') : null,
+        ),
     ];
     return SizedBox(
       height: 56,
@@ -239,12 +256,15 @@ class FilterChips extends StatelessWidget {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.sel, required this.onTap, this.icon, this.iconColor, this.tag = false});
+  const _Chip({required this.label, required this.sel, required this.onTap, this.icon, this.iconColor, this.tag = false, this.onClear});
   final String label;
   final String? icon;
   final Color? iconColor;
   final bool sel, tag;
   final VoidCallback onTap;
+
+  /// Có thì hiện nút × bỏ lọc ở cuối chip.
+  final VoidCallback? onClear;
 
   @override
   Widget build(BuildContext context) {
@@ -269,6 +289,16 @@ class _Chip extends StatelessWidget {
               if (icon != null) ...[AppIcon.sm(icon!, color: sel ? t.primary : iconColor), const SizedBox(width: 6)],
               if (tag) Text('#', style: TextStyle(color: fg.withValues(alpha: .6), fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
               Text(label, style: TextStyle(color: fg, fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
+              if (onClear != null)
+                Semantics(
+                  button: true,
+                  label: 'Bỏ lọc #$label',
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onClear,
+                    child: SizedBox(width: 36, height: 44, child: Center(child: AppIcon.sm('x', color: fg))),
+                  ),
+                ),
             ],
           ),
         ),

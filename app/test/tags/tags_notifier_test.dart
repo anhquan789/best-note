@@ -42,6 +42,8 @@ class FlakyTags implements TagsRepository {
   Future<void> update(String id, {required String name, required int colorIndex}) async => _check('update:$id:$name');
   @override
   Future<void> delete(String id) async => _check('delete:$id');
+  @override
+  Future<void> merge(String fromId, String toId) async => _check('merge:$fromId>$toId');
 }
 
 class _Role extends CurrentRoleNotifier {
@@ -64,6 +66,7 @@ Future<(ProviderContainer, FlakyTags)> make({bool fail = false, WorkspaceRole ro
   final repo = FlakyTags(fail: fail);
   final c = ProviderContainer(overrides: [tagsRepositoryProvider.overrideWithValue(repo), currentRoleProvider.overrideWith(() => _Role(role)), ...extra]);
   addTearDown(c.dispose);
+  c.listen(tagsProvider, (_, _) {}); // provider autoDispose: giữ sống như khi màn hình đang mở
   await c.read(tagsProvider.future);
   return (c, repo);
 }
@@ -77,6 +80,23 @@ void main() {
     test('bỏ #, khoảng trắng và gạch dưới thành gạch ngang, chữ thường', () {
       expect(normalizeTagName('  #Kế Hoạch_Q4 '), 'kế-hoạch-q4');
       expect(normalizeTagName('設計'), '設計');
+    });
+
+    test('kẽ hở: nhiều #, gạch ngang liên tiếp, gạch ngang hai đầu, chỉ ký hiệu', () {
+      expect(normalizeTagName('##a'), 'a');
+      expect(normalizeTagName('#-a'), 'a');
+      expect(normalizeTagName('a--b'), 'a-b');
+      expect(normalizeTagName('a - - b'), 'a-b');
+      expect(normalizeTagName('-a-'), 'a');
+      expect(normalizeTagName('__'), '');
+      expect(normalizeTagName(' _ '), '');
+      expect(normalizeTagName('#'), '');
+      expect(normalizeTagName('###'), '');
+      expect(normalizeTagName('  - '), '');
+      for (final bad in ['__', ' _ ', '#', '##', ' - ']) {
+        expect(validateTagName(bad, existing), 'Hãy nhập tên thẻ', reason: bad);
+      }
+      expect(validateTagName('##Kế Hoạch', existing), 'Đã có thẻ này', reason: 'sau chuẩn hóa trùng tên có sẵn');
     });
 
     test('rỗng, quá dài (đếm theo ký tự), trùng, hợp lệ', () {
@@ -179,6 +199,57 @@ void main() {
       final sub2 = c2.listen(notesProvider, (_, _) {});
       await c2.read(notesProvider.future);
       await expectLater(c2.read(tagsProvider.notifier).delete('a'), throwsA(isA<TagException>()));
+      expect(notes2.loads, 1);
+      sub2.close();
+    });
+  });
+
+  group('gộp thẻ', () {
+    test('thẻ nguồn biến mất, thẻ đích cộng số ghi chú, repository nhận merge', () async {
+      final (c, repo) = await make();
+      await c.read(tagsProvider.notifier).merge('a', 'b');
+      expect(names(c), ['retro']);
+      expect(c.read(tagsProvider).requireValue.single.count, 3, reason: '2 + 1');
+      expect(repo.calls, ['merge:a>b']);
+    });
+
+    test('lỗi repository: danh sách và số đếm được hoàn lại', () async {
+      final (c, repo) = await make(fail: true);
+      await expectLater(c.read(tagsProvider.notifier).merge('a', 'b'), throwsA(isA<TagException>()));
+      expect(names(c), ['kế-hoạch', 'retro']);
+      expect(c.read(tagsProvider).requireValue.last.count, 1);
+      expect(repo.calls, isEmpty);
+    });
+
+    test('không gộp vào chính nó hoặc thẻ không tồn tại', () async {
+      final (c, repo) = await make();
+      final n = c.read(tagsProvider.notifier);
+      await expectLater(n.merge('a', 'a'), throwsA(isA<TagException>()));
+      await expectLater(n.merge('a', 'zzz'), throwsA(isA<TagException>()));
+      await expectLater(n.merge('zzz', 'a'), throwsA(isA<TagException>()));
+      expect(repo.calls, isEmpty);
+    });
+
+    test('viewer không gộp được', () async {
+      final (c, repo) = await make(role: WorkspaceRole.viewer);
+      await expectLater(c.read(tagsProvider.notifier).merge('a', 'b'), throwsA(isA<TagException>()));
+      expect(repo.calls, isEmpty);
+    });
+
+    test('gộp thành công làm mới danh sách ghi chú, lỗi thì không', () async {
+      final notes = CountingNotes();
+      final (c, _) = await make(extra: [notesRepositoryProvider.overrideWithValue(notes)]);
+      final sub = c.listen(notesProvider, (_, _) {});
+      await c.read(notesProvider.future);
+      await c.read(tagsProvider.notifier).merge('a', 'b');
+      await c.read(notesProvider.future);
+      expect(notes.loads, 2);
+      sub.close();
+      final notes2 = CountingNotes();
+      final (c2, _) = await make(fail: true, extra: [notesRepositoryProvider.overrideWithValue(notes2)]);
+      final sub2 = c2.listen(notesProvider, (_, _) {});
+      await c2.read(notesProvider.future);
+      await expectLater(c2.read(tagsProvider.notifier).merge('a', 'b'), throwsA(isA<TagException>()));
       expect(notes2.loads, 1);
       sub2.close();
     });

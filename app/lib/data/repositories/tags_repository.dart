@@ -9,6 +9,9 @@ abstract class TagsRepository {
 
   /// Xóa thẻ và gỡ nó khỏi mọi ghi chú.
   Future<void> delete(String id);
+
+  /// Gộp: ghi chú của thẻ [fromId] chuyển sang [toId] (không nhân đôi nếu đã có), rồi xóa thẻ [fromId].
+  Future<void> merge(String fromId, String toId);
 }
 
 class TagException implements Exception {

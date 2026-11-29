@@ -64,11 +64,11 @@ class _NotesPageState extends ConsumerState<_NotesView> {
     if (old.initialFilter != widget.initialFilter) _filter = widget.initialFilter;
   }
 
-  bool _match(NoteItem n) {
-    if (_filter == 'all') return true;
-    if (_filter == 'pin') return n.pinned;
-    if (_filter.startsWith('f:')) return n.folderId == _filter.substring(2);
-    if (_filter.startsWith('t:')) return n.tagIds.contains(_filter.substring(2));
+  bool _match(NoteItem n, String filter) {
+    if (filter == 'all') return true;
+    if (filter == 'pin') return n.pinned;
+    if (filter.startsWith('f:')) return n.folderId == filter.substring(2);
+    if (filter.startsWith('t:')) return n.tagIds.contains(filter.substring(2));
     return true;
   }
 
@@ -82,13 +82,24 @@ class _NotesPageState extends ConsumerState<_NotesView> {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
 
     // Thư mục có một nguồn duy nhất (foldersProvider): tạo/đổi tên/xóa ở màn Thư mục là bộ lọc và nhãn ở đây đổi theo.
-    final folders = ref.watch(foldersProvider).asData?.value ?? const <Folder>[];
-    final tags = ref.watch(tagsProvider).asData?.value ?? const <Tag>[];
+    final foldersAsync = ref.watch(foldersProvider);
+    final folders = foldersAsync.asData?.value ?? const <Folder>[];
+    final tagsAsync = ref.watch(tagsProvider);
+    final tags = tagsAsync.asData?.value ?? const <Tag>[];
     final folderNames = {for (final f in folders) f.id: f.name};
     final snapshot = notes.asData?.value;
     final loaded = snapshot?.notes;
     final hasData = loaded != null && loaded.isNotEmpty;
-    final items = (loaded ?? const <NoteItem>[]).where(_match).toList();
+    // Bộ lọc trỏ tới thẻ/thư mục không còn tồn tại (đã xóa, hoặc link cũ) thì quay về "Tất cả".
+    var filter = _filter;
+    if (filter.startsWith('f:') && foldersAsync.hasValue && !folders.any((f) => f.id == filter.substring(2))) filter = 'all';
+    if (filter.startsWith('t:') && tagsAsync.hasValue && !tags.any((g) => g.id == filter.substring(2))) filter = 'all';
+    if (filter != _filter) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _filter = filter);
+      });
+    }
+    final items = (loaded ?? const <NoteItem>[]).where((n) => _match(n, filter)).toList();
     final pins = items.where((n) => n.pinned).toList();
     final rest = items.where((n) => !n.pinned).toList();
 
@@ -135,7 +146,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
         }
         return Column(children: [
           if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins, folderNames: folderNames)],
-          if (_filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames)],
+          if (filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames)],
         ]);
       },
     );
@@ -156,7 +167,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                     children: [
                       const LargeTitle('Ghi chú'),
                       if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
-                      if (hasData) FilterChips(selected: _filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
+                      if (hasData) FilterChips(selected: filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
                       body,
                       const SizedBox(height: 96),
                     ],
