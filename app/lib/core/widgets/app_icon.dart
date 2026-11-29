@@ -23,6 +23,7 @@ class AppIcon extends StatelessWidget {
     'arrow_up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
     'arrow_down': '<path d="M12 5v14M18 13l-6 6-6-6"/>',
     'drag': '<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',
+    'filter': '<path d="M4 5h16l-6 7.500V19l-4 1.500v-8z"/>',
     'star': '<path d="M12 3.5l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17.3 6.6 20.2l1.1-6.1L3.2 9.9l6.1-.8z"/>',
     'sparkle': '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
     'flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',

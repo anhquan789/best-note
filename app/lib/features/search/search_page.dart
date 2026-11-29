@@ -9,7 +9,9 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note.dart';
+import '../../data/models/tag.dart';
 import '../../data/providers/folders_providers.dart';
+import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
 import '../../data/providers/notes_providers.dart';
 import 'search_logic.dart';
@@ -97,18 +99,19 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       );
 
   Widget _notesTab(AppTokens t, NotesSnapshot snap, String q) {
-    final hits = searchNotes(snap.notes, q, folder: _folder, tag: _tag);
+    final tags = ref.watch(tagsProvider).asData?.value ?? const <Tag>[];
+    final hits = searchNotes(snap.notes, q, folder: _folder, tag: _tag, tagNames: {for (final t in tags) t.id: t.name});
     final recents = ref.watch(recentSearchesProvider);
     final folders = ref.watch(foldersProvider).asData?.value ?? const <Folder>[];
     final folderNames = {for (final f in folders) f.id: f.name};
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _Filters(
         folders: folders,
-        tags: snap.tags,
+        tags: tags,
         folder: _folder,
         tag: _tag,
         onFolder: (id) => setState(() => _folder = _folder == id ? '' : id),
-        onTag: (g) => setState(() => _tag = _tag == g ? '' : g),
+        onTag: (id) => setState(() => _tag = _tag == id ? '' : id),
       ),
       if (q.trim().isEmpty && recents.isNotEmpty) _Recents(items: recents, onPick: (s) => _ctrl.text = s, onClear: () => ref.read(recentSearchesProvider.notifier).clear()),
       if (hits.isEmpty)
@@ -257,7 +260,7 @@ class _Tabs extends StatelessWidget {
 class _Filters extends StatelessWidget {
   const _Filters({required this.folders, required this.tags, required this.folder, required this.tag, required this.onFolder, required this.onTag});
   final List<Folder> folders;
-  final List<String> tags;
+  final List<Tag> tags;
   final String folder, tag;
   final ValueChanged<String> onFolder, onTag;
 
@@ -294,7 +297,7 @@ class _Filters extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(children: [
         for (final f in folders) ...[chip(f.name, folder == f.id, () => onFolder(f.id), icon: 'folder'), const SizedBox(width: 8)],
-        for (final g in tags) ...[chip('#$g', tag == g, () => onTag(g)), const SizedBox(width: 8)],
+        for (final g in tags) ...[chip('#${g.name}', tag == g.id, () => onTag(g.id)), const SizedBox(width: 8)],
       ]),
     );
   }

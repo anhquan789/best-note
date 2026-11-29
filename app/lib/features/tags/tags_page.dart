@@ -1,0 +1,611 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/models/note.dart';
+import '../../data/models/tag.dart';
+import '../../data/providers/notes_providers.dart';
+import '../../data/providers/tags_providers.dart';
+import '../../data/repositories/tags_repository.dart';
+
+/// SCR-NOTE-TAGS — tìm hoặc tạo thẻ, danh sách (mở rộng xem ghi chú) hoặc đám mây, sửa màu/tên, xóa.
+/// Trạng thái: default, empty, không khớp, loading, error, ngoại tuyến (vẫn sửa được), chỉ xem.
+class TagsPage extends ConsumerStatefulWidget {
+  const TagsPage({super.key});
+
+  @override
+  ConsumerState<TagsPage> createState() => _TagsPageState();
+}
+
+class _TagsPageState extends ConsumerState<TagsPage> {
+  final _q = TextEditingController();
+  bool _cloud = false;
+  String _open = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _q.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _q.dispose();
+    super.dispose();
+  }
+
+  void _toast(String m, {SnackBarAction? action}) {
+    final bar = ScaffoldMessenger.of(context);
+    bar.hideCurrentSnackBar();
+    bar.showSnackBar(SnackBar(content: Text(m), action: action));
+  }
+
+  Future<bool> _run(Future<void> Function() op) async {
+    try {
+      await op();
+      return true;
+    } on TagException catch (e) {
+      if (mounted) _toast(e.message);
+      return false;
+    }
+  }
+
+  Future<void> _create(String raw) async {
+    final notifier = ref.read(tagsProvider.notifier);
+    Tag? created;
+    final ok = await _run(() async => created = await notifier.create(raw));
+    if (!ok || !mounted || created == null) return;
+    _q.clear();
+    final tag = created!;
+    _toast('Đã tạo thẻ #${tag.name}', action: SnackBarAction(label: 'Chọn màu', onPressed: () => _edit(tag)));
+  }
+
+  Future<void> _edit(Tag tag) async {
+    final t = context.tokens;
+    final tags = ref.read(tagsProvider).asData?.value ?? const <Tag>[];
+    final result = await showModalBottomSheet<({String? name, int color, bool delete, String? mergeInto})>(
+      context: context,
+      isScrollControlled: true,
+      useRootNavigator: true,
+      backgroundColor: t.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
+      builder: (_) => _TagForm(tag: tag, existing: tags),
+    );
+    if (result == null || !mounted) return;
+    final notifier = ref.read(tagsProvider.notifier);
+    final target = result.mergeInto == null ? null : tags.where((g) => g.id == result.mergeInto).firstOrNull;
+    if (target != null) {
+      final sure = await showDialog<bool>(context: context, builder: (_) => _ConfirmMerge(from: tag, into: target));
+      if (sure != true || !mounted) return;
+      if (await _run(() => notifier.merge(tag.id, target.id)) && mounted) _toast('Đã gộp #${tag.name} vào #${target.name}');
+      return;
+    }
+    if (result.delete) {
+      final sure = await showDialog<bool>(context: context, builder: (_) => _ConfirmDelete(tag: tag));
+      if (sure != true || !mounted) return;
+      if (await _run(() => notifier.delete(tag.id)) && mounted) _toast('Đã xóa thẻ #${tag.name}');
+      return;
+    }
+    if (await _run(() => notifier.edit(tag.id, result.name ?? tag.name, result.color)) && mounted) _toast('Đã lưu thẻ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final tags = ref.watch(tagsProvider);
+    final notes = ref.watch(notesProvider).asData?.value.notes ?? const <NoteItem>[];
+    final offline = ref.watch(offlineProvider);
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final all = tags.asData?.value ?? const <Tag>[];
+    final q = normalizeTagName(_q.text);
+    final shown = [for (final g in all) if (q.isEmpty || _fold(g.name).contains(_fold(q))) g];
+    final canCreate = canEdit && q.isNotEmpty && !all.any((g) => g.name == q);
+
+    final Widget body = tags.when(
+      skipLoadingOnRefresh: false,
+      loading: () => const NotesSkeleton(),
+      error: (e, _) => StateBlock(
+        art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+        title: 'Chưa tải được thẻ',
+        text: e is TagException ? e.message : 'Thử lại khi có mạng.',
+        actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tagsProvider))],
+      ),
+      data: (_) {
+        if (all.isEmpty) {
+          return const StateBlock(
+            art: ToneArt(icon: 'tag', tone: NoteTone.neutral),
+            title: 'Chưa có thẻ nào',
+            text: 'Gõ tên vào ô phía trên để tạo thẻ đầu tiên, rồi gắn vào ghi chú.',
+          );
+        }
+        if (shown.isEmpty) {
+          return StateBlock(
+            art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
+            title: 'Không có thẻ khớp',
+            text: canEdit ? 'Chạm nút phía trên để tạo thẻ mới.' : 'Thử từ khóa khác.',
+          );
+        }
+        return _cloud ? _CloudView(tags: shown) : _ListView(tags: shown, notes: notes, open: _open, canEdit: canEdit, onToggle: (id) => setState(() => _open = _open == id ? '' : id), onEdit: _edit);
+      },
+    );
+
+    return ColoredBox(
+      color: t.bg,
+      child: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+            child: Row(children: [
+              Semantics(
+                button: true,
+                label: 'Quay lại',
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
+                  child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                ),
+              ),
+              Expanded(child: Text('Thẻ', style: ts(t.ink, 17, w: FontWeight.w700))),
+            ]),
+          ),
+          if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — thay đổi thẻ sẽ đồng bộ khi có mạng', warn: true),
+          if (tags.hasValue)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: Row(children: [
+                Expanded(
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                    padding: const EdgeInsets.only(left: 16, right: 12),
+                    decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+                    child: Row(children: [
+                      AppIcon.sm('tag', color: t.ink3),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          controller: _q,
+                          autocorrect: false,
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) => canCreate ? _create(_q.text) : null,
+                          style: ts(t.ink, 16),
+                          decoration: InputDecoration.collapsed(hintText: 'Tìm hoặc tạo thẻ…', hintStyle: ts(t.ink3, 16)),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                _Seg(cloud: _cloud, onChanged: (v) => setState(() => _cloud = v)),
+              ]),
+            ),
+          if (canCreate && tags.hasValue)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: PillButton(label: 'Tạo thẻ #$q', kind: BtnKind.tonal, leading: 'plus', onTap: () => _create(_q.text)),
+            ),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 32),
+              child: Column(children: [
+                body,
+                if (!canEdit && tags.hasValue) const _Banner(icon: 'info', text: 'Bạn xem và lọc theo thẻ được, nhưng không thêm hay bỏ thẻ.'),
+              ]),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  /// Bỏ dấu đơn giản cho ô tìm thẻ (giống `fold` của prototype); chi tiết tìm kiếm đầy đủ ở màn Tìm kiếm.
+  static String _fold(String s) => s.toLowerCase().replaceAll('đ', 'd');
+}
+
+class _Banner extends StatelessWidget {
+  const _Banner({required this.icon, required this.text, this.warn = false});
+  final String icon, text;
+  final bool warn;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final bg = warn ? t.warnSoft : t.infoSoft, fg = warn ? t.warn : t.info;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        AppIcon.sm(icon, color: fg),
+        const SizedBox(width: 8),
+        Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
+      ]),
+    );
+  }
+}
+
+class _Seg extends StatelessWidget {
+  const _Seg({required this.cloud, required this.onChanged});
+  final bool cloud;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget btn(String icon, String label, bool on, VoidCallback tap) => Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: tap,
+            child: Container(
+              width: AppTokens.touch,
+              height: AppTokens.touch,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: on ? t.surface : Colors.transparent, shape: BoxShape.circle, boxShadow: on ? t.elev1 : null),
+              child: AppIcon.sm(icon, color: on ? t.ink : t.ink2),
+            ),
+          ),
+        );
+    return Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+      child: Row(children: [btn('list', 'Dạng danh sách', !cloud, () => onChanged(false)), btn('sparkle', 'Dạng đám mây', cloud, () => onChanged(true))]),
+    );
+  }
+}
+
+class _ListView extends StatelessWidget {
+  const _ListView({required this.tags, required this.notes, required this.open, required this.canEdit, required this.onToggle, required this.onEdit});
+  final List<Tag> tags;
+  final List<NoteItem> notes;
+  final String open;
+  final bool canEdit;
+  final ValueChanged<String> onToggle;
+  final ValueChanged<Tag> onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+      child: Column(children: [
+        for (var i = 0; i < tags.length; i++) ...[
+          if (i > 0) Divider(height: 1, color: t.line),
+          _TagRow(
+            tag: tags[i],
+            color: palette[tags[i].colorIndex % palette.length],
+            notes: [for (final n in notes) if (n.tagIds.contains(tags[i].id)) n],
+            open: open == tags[i].id,
+            canEdit: canEdit,
+            onToggle: () => onToggle(tags[i].id),
+            onEdit: () => onEdit(tags[i]),
+          ),
+        ],
+      ]),
+    );
+  }
+}
+
+class _TagRow extends StatelessWidget {
+  const _TagRow({required this.tag, required this.color, required this.notes, required this.open, required this.canEdit, required this.onToggle, required this.onEdit});
+  final Tag tag;
+  final Color color;
+  final List<NoteItem> notes;
+  final bool open, canEdit;
+  final VoidCallback onToggle, onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final more = tag.count - notes.length;
+    final palette = t.eventColors;
+    return Column(children: [
+      Row(children: [
+        Expanded(
+          child: Semantics(
+            button: true,
+            expanded: open,
+            label: '#${tag.name}, ${tag.count} ghi chú',
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onToggle,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 56),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                  child: Row(children: [
+                    Container(width: 16, height: 16, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text('#${tag.name}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+                      child: Text('${tag.count}', style: ts(t.ink2, 12, w: FontWeight.w700)),
+                    ),
+                    const SizedBox(width: 8),
+                    AnimatedRotation(turns: open ? .25 : 0, duration: const Duration(milliseconds: 200), child: AppIcon.sm('chevron_r', color: t.ink3)),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (canEdit)
+          Semantics(
+            button: true,
+            label: 'Sửa thẻ #${tag.name}',
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onEdit,
+              child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon.sm('edit', color: t.ink2))),
+            ),
+          )
+        else
+          const SizedBox(width: 8),
+      ]),
+      AnimatedSize(
+        duration: const Duration(milliseconds: 200),
+        alignment: Alignment.topCenter,
+        child: !open
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  for (final n in notes.take(3))
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                      child: Row(children: [
+                        Container(width: 4, height: 20, decoration: BoxDecoration(color: palette[n.colorIndex % palette.length], borderRadius: BorderRadius.circular(2))),
+                        const SizedBox(width: 12),
+                        Expanded(child: Text(n.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16))),
+                        const SizedBox(width: 8),
+                        Text(n.time, style: ts(t.ink3, 12)),
+                      ]),
+                    ),
+                  if (more > 0)
+                    ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch), child: Align(alignment: Alignment.centerLeft, child: Text('… và $more ghi chú khác', style: ts(t.ink3, 12)))),
+                  Semantics(
+                    button: true,
+                    label: 'Lọc danh sách theo #${tag.name}',
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => context.go('/notes?filter=${Uri.encodeQueryComponent('t:${tag.id}')}'),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                        child: Row(children: [
+                          AppIcon.sm('filter', color: t.primary),
+                          const SizedBox(width: 8),
+                          Expanded(child: Text('Lọc danh sách theo #${tag.name}', style: ts(t.primary, 16, w: FontWeight.w700))),
+                        ]),
+                      ),
+                    ),
+                  ),
+                ]),
+              ),
+      ),
+    ]);
+  }
+}
+
+class _CloudView extends StatelessWidget {
+  const _CloudView({required this.tags});
+  final List<Tag> tags;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    final mx = tags.fold<int>(1, (m, g) => g.count > m ? g.count : m);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(children: [
+        Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
+          for (final g in tags)
+            Semantics(
+              button: true,
+              label: '#${g.name}, ${g.count} ghi chú',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => context.go('/notes?filter=${Uri.encodeQueryComponent('t:${g.id}')}'),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      decoration: BoxDecoration(color: palette[g.colorIndex % palette.length], borderRadius: BorderRadius.circular(999)),
+                      child: Text('#${g.name} ${g.count}', style: ts(t.onColor, 14 * (.9 + .55 * g.count / mx), w: FontWeight.w700)),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ]),
+        const SizedBox(height: 16),
+        Text('Thẻ càng dùng nhiều càng lớn. Chạm để lọc danh sách.', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+      ]),
+    );
+  }
+}
+
+/// Sheet sửa thẻ: tên, màu, xem trước, Xóa / Lưu.
+class _TagForm extends StatefulWidget {
+  const _TagForm({required this.tag, required this.existing});
+  final Tag tag;
+  final List<Tag> existing;
+
+  @override
+  State<_TagForm> createState() => _TagFormState();
+}
+
+class _TagFormState extends State<_TagForm> {
+  late final _ctrl = TextEditingController(text: widget.tag.name);
+  late int _color = widget.tag.colorIndex;
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  String? get _error => validateTagName(_ctrl.text, widget.existing, exceptId: widget.tag.id);
+
+  /// Thẻ khác đang dùng đúng tên đã gõ: đề nghị gộp thay vì chỉ báo trùng.
+  Tag? get _conflict {
+    final n = normalizeTagName(_ctrl.text);
+    if (n.isEmpty) return null;
+    for (final g in widget.existing) {
+      if (g.id != widget.tag.id && g.name == n) return g;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    final err = _error;
+    final name = normalizeTagName(_ctrl.text);
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
+            const SizedBox(height: 12),
+            Text('Sửa thẻ', style: ts(t.ink, 22, w: FontWeight.w800)),
+            const SizedBox(height: 16),
+            Text('Tên thẻ', style: ts(t.ink2, 14, w: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.touch),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              alignment: Alignment.centerLeft,
+              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: 1.5)),
+              child: TextField(controller: _ctrl, autocorrect: false, onChanged: (_) => setState(() {}), style: ts(t.ink, 16), decoration: const InputDecoration.collapsed(hintText: '')),
+            ),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(err, style: ts(t.danger, 12))),
+            if (_conflict != null) ...[
+              const SizedBox(height: 8),
+              PillButton(
+                label: 'Gộp #${widget.tag.name} vào #${_conflict!.name}',
+                kind: BtnKind.tonal,
+                leading: 'link',
+                onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: false, mergeInto: _conflict!.id)),
+              ),
+            ],
+            const SizedBox(height: 16),
+            Text('Màu', style: ts(t.ink2, 14, w: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (var i = 0; i < palette.length; i++)
+                Semantics(
+                  button: true,
+                  selected: i == _color,
+                  label: 'Màu ${i + 1}',
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _color = i),
+                    child: Container(
+                      width: AppTokens.touch,
+                      height: AppTokens.touch,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: palette[i],
+                        borderRadius: BorderRadius.circular(14),
+                        boxShadow: i == _color ? [BoxShadow(color: t.surface, spreadRadius: 3), BoxShadow(color: t.ink, spreadRadius: 5)] : null,
+                      ),
+                      child: i == _color ? AppIcon('check', color: t.onColor) : null,
+                    ),
+                  ),
+                ),
+            ]),
+            const SizedBox(height: 16),
+            Row(children: [
+              Text('Xem trước', style: ts(t.ink3, 12)),
+              const SizedBox(width: 12),
+              Flexible(
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 36),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  decoration: BoxDecoration(color: palette[_color], borderRadius: BorderRadius.circular(999)),
+                  child: Text(name.isEmpty ? '…' : '#$name', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.onColor, 14, w: FontWeight.w700)),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 20),
+            Row(children: [
+              Expanded(child: PillButton(label: 'Xóa thẻ', kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: true, mergeInto: null)))),
+              const SizedBox(width: 8),
+              Expanded(child: PillButton(label: 'Lưu', onTap: err == null ? () => Navigator.of(context).pop((name: _ctrl.text, color: _color, delete: false, mergeInto: null)) : null)),
+            ]),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+class _ConfirmMerge extends StatelessWidget {
+  const _ConfirmMerge({required this.from, required this.into});
+  final Tag from, into;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Dialog(
+      backgroundColor: t.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Gộp #${from.name} vào #${into.name}?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: 8),
+          Text('${from.count} ghi chú của #${from.name} sẽ chuyển sang #${into.name}, rồi thẻ #${from.name} bị xóa.', style: ts(t.ink2, 16, h: 1.5)),
+          const SizedBox(height: 20),
+          PillButton(label: 'Gộp thẻ', onTap: () => Navigator.of(context).pop(true)),
+          const SizedBox(height: 8),
+          PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false)),
+        ]),
+      ),
+    );
+  }
+}
+
+class _ConfirmDelete extends StatelessWidget {
+  const _ConfirmDelete({required this.tag});
+  final Tag tag;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Dialog(
+      backgroundColor: t.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Xóa thẻ #${tag.name}?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: 8),
+          Text('Thẻ sẽ được gỡ khỏi ${tag.count} ghi chú. Ghi chú vẫn còn nguyên.', style: ts(t.ink2, 16, h: 1.5)),
+          const SizedBox(height: 20),
+          PillButton(label: 'Xóa thẻ', kind: BtnKind.danger, onTap: () => Navigator.of(context).pop(true)),
+          const SizedBox(height: 8),
+          PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false)),
+        ]),
+      ),
+    );
+  }
+}

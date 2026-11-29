@@ -15,7 +15,7 @@ class NoteItem {
     required this.time,
     required this.pinned,
     required this.folderId,
-    required this.tags,
+    required this.tagIds,
     required this.by,
     required this.collab,
     required this.colorIndex,
@@ -24,19 +24,20 @@ class NoteItem {
 
   /// Id thư mục chứa ghi chú ('' = không thư mục); tên được tra từ danh sách thư mục nên đổi tên không làm mất liên kết.
   final String folderId;
+
+  /// Id các thẻ gắn vào ghi chú; tên và màu tra từ danh sách thẻ.
+  final List<String> tagIds;
   final bool pinned;
-  final List<String> tags;
   final NoteUser by;
   final int collab;
   final int colorIndex; // 0..7 ↔ --c1..--c8
 }
 
 
-/// Kết quả một lần tải danh sách ghi chú: ghi chú và thẻ. Thư mục có nguồn riêng (foldersProvider).
+/// Kết quả một lần tải danh sách ghi chú. Thư mục và thẻ có nguồn riêng (foldersProvider, tagsProvider).
 class NotesSnapshot {
-  const NotesSnapshot({required this.notes, this.tags = const []});
+  const NotesSnapshot({required this.notes});
   final List<NoteItem> notes;
-  final List<String> tags;
 }
 
 /// Ghi chú trong thùng rác: giữ [retentionDays] ngày kể từ [trashedAt] rồi tự xóa hẳn.

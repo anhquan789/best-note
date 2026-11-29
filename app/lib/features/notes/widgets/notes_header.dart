@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../data/models/folder.dart';
+import '../../../data/models/tag.dart';
 
 const _lh = 1.45; // line-height 23.2/16 trong prototype
 
@@ -70,7 +71,7 @@ class NotesAppBar extends StatelessWidget {
 }
 
 /// Menu "Thêm" (`#mMore`): Thư mục, Thẻ, Thùng rác, Thành viên.
-/// TODO: Thẻ và Thành viên chưa có màn hình; hiện chỉ báo "sắp có".
+/// TODO: Thành viên chưa có màn hình; hiện chỉ báo "sắp có".
 Future<void> _openMore(BuildContext context) async {
   final box = context.findRenderObject() as RenderBox?;
   final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
@@ -90,7 +91,7 @@ Future<void> _openMore(BuildContext context) async {
     ],
   );
   if (!context.mounted || choice == null) return;
-  if (choice == 'trash' || choice == 'folders') {
+  if (choice == 'trash' || choice == 'folders' || choice == 'tags') {
     context.push('/notes/$choice');
   } else {
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Màn này sẽ có ở bước sau')));
@@ -204,13 +205,22 @@ class FilterChips extends StatelessWidget {
   const FilterChips({super.key, required this.selected, required this.onSelected, this.folders = const [], this.tags = const []});
   final String selected;
   final List<Folder> folders;
-  final List<String> tags;
+  final List<Tag> tags;
   final ValueChanged<String> onSelected;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final palette = t.eventColors;
+    final shownTags = [...tags.take(3)];
+    final selectedTagId = selected.startsWith('t:') ? selected.substring(2) : null;
+    Tag? extraTag;
+    if (selectedTagId != null && !shownTags.any((g) => g.id == selectedTagId)) {
+      for (final g in tags) {
+        if (g.id == selectedTagId) extraTag = g;
+      }
+      if (extraTag != null) shownTags.add(extraTag);
+    }
     final chips = <Widget>[
       _Chip(label: 'Tất cả', sel: selected == 'all', onTap: () => onSelected('all')),
       _Chip(label: 'Đã ghim', icon: 'pin', iconColor: t.ink, sel: selected == 'pin', onTap: () => onSelected('pin')),
@@ -222,7 +232,15 @@ class FilterChips extends StatelessWidget {
           sel: selected == 'f:${f.id}',
           onTap: () => onSelected('f:${f.id}'),
         ),
-      for (final g in tags.take(3)) _Chip(label: g, tag: true, sel: selected == 't:$g', onTap: () => onSelected('t:$g')),
+      for (final g in shownTags)
+        _Chip(
+          label: g.name,
+          tag: true,
+          sel: selected == 't:${g.id}',
+          onTap: () => onSelected('t:${g.id}'),
+          // Thẻ đang lọc nhưng ngoài 3 chip đầu: vẫn hiện (đang chọn) kèm nút bỏ lọc để người dùng biết mình đang lọc gì.
+          onClear: extraTag?.id == g.id ? () => onSelected('all') : null,
+        ),
     ];
     return SizedBox(
       height: 56,
@@ -238,12 +256,15 @@ class FilterChips extends StatelessWidget {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.sel, required this.onTap, this.icon, this.iconColor, this.tag = false});
+  const _Chip({required this.label, required this.sel, required this.onTap, this.icon, this.iconColor, this.tag = false, this.onClear});
   final String label;
   final String? icon;
   final Color? iconColor;
   final bool sel, tag;
   final VoidCallback onTap;
+
+  /// Có thì hiện nút × bỏ lọc ở cuối chip.
+  final VoidCallback? onClear;
 
   @override
   Widget build(BuildContext context) {
@@ -268,6 +289,16 @@ class _Chip extends StatelessWidget {
               if (icon != null) ...[AppIcon.sm(icon!, color: sel ? t.primary : iconColor), const SizedBox(width: 6)],
               if (tag) Text('#', style: TextStyle(color: fg.withValues(alpha: .6), fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
               Text(label, style: TextStyle(color: fg, fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
+              if (onClear != null)
+                Semantics(
+                  button: true,
+                  label: 'Bỏ lọc #$label',
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onClear,
+                    child: SizedBox(width: 36, height: 44, child: Center(child: AppIcon.sm('x', color: fg))),
+                  ),
+                ),
             ],
           ),
         ),

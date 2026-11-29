@@ -19,6 +19,7 @@ import '../../features/calendar/calendar_page.dart';
 import '../../features/folders/folders_page.dart';
 import '../../features/notes/notes_page.dart';
 import '../../features/search/search_page.dart';
+import '../../features/tags/tags_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/trash/trash_page.dart';
 import '../../features/workspace/workspace_routes.dart';
@@ -57,8 +58,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: '/notes',
-              builder: (_, state) => NotesPage(scenario: state.uri.queryParameters['state'] ?? ''),
+              builder: (_, state) => NotesPage(scenario: state.uri.queryParameters['state'] ?? '', initialFilter: state.uri.queryParameters['filter'] ?? 'all'),
               routes: [
+                GoRoute(path: 'tags', builder: (_, _) => const TagsPage()),
                 GoRoute(path: 'folders', builder: (_, _) => const FoldersPage()),
                 GoRoute(path: 'trash', builder: (_, _) => const TrashPage()),
                 GoRoute(path: 'search', builder: (_, state) => SearchPage(noAccess: kDebugMode && state.uri.queryParameters['state'] == 'noaccess')),

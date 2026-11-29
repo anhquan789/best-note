@@ -102,20 +102,20 @@ class SearchHit {
 
 /// Tìm trong tiêu đề, nội dung xem trước và thẻ. Mọi từ khóa phải khớp; điểm: tiêu đề ×3, nội dung ×1, thẻ +2.
 /// Truy vấn rỗng trả toàn bộ (sau lọc thư mục/thẻ) theo thứ tự gốc.
-List<SearchHit> searchNotes(List<NoteItem> notes, String query, {String folder = '', String tag = ''}) {
+List<SearchHit> searchNotes(List<NoteItem> notes, String query, {String folder = '', String tag = '', Map<String, String> tagNames = const {}}) {
   final terms = queryTerms(query);
   final folded = terms.map((t) => foldText(t).text).toList();
   final hits = <SearchHit>[];
   final order = <SearchHit, int>{};
   for (final n in notes) {
     if (folder.isNotEmpty && n.folderId != folder) continue;
-    if (tag.isNotEmpty && !n.tags.contains(tag)) continue;
+    if (tag.isNotEmpty && !n.tagIds.contains(tag)) continue;
     final nt = foldText(n.title), nb = foldText(n.preview);
     var score = 0, ok = true, fold = false;
     final tr = <(int, int)>[], br = <(int, int)>[];
     for (var k = 0; k < folded.length; k++) {
       final a = findRanges(nt, folded[k]), b = findRanges(nb, folded[k]);
-      final tg = n.tags.any((g) => foldText(g).text.contains(folded[k]));
+      final tg = n.tagIds.any((id) => foldText(tagNames[id] ?? '').text.contains(folded[k]));
       if (a.isEmpty && b.isEmpty && !tg) {
         ok = false;
         break;
