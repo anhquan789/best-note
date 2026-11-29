@@ -2,6 +2,7 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_trash_repository.dart';
+import 'package:best_note/data/repositories/trash_repository.dart';
 import 'package:best_note/features/trash/trash_page.dart';
 import 'package:best_note/features/trash/trash_providers.dart';
 import 'package:flutter/material.dart';
@@ -167,4 +168,50 @@ void main() {
     }
     handle.dispose();
   });
+
+  testWidgets('khôi phục hiện thông báo kèm nút Hoàn tác, bấm thì ghi chú trở lại', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('Khôi phục').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Retro sprint 11'), findsNothing);
+    await tester.pump(const Duration(milliseconds: 600)); // chờ SnackBar trượt vào hết
+    expect(find.textContaining('Đã khôi phục về “Họp hằng tuần” cùng lịch sử phiên bản'), findsOneWidget);
+    await tester.tap(find.text('Hoàn tác'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Retro sprint 11'), findsOneWidget);
+  });
+
+  testWidgets('thư mục cũ đã mất: thông báo nói rõ', (tester) async {
+    await pump(tester);
+    await tester.scrollUntilVisible(find.text('Danh sách khách hàng Hà Nội'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Khôi phục').at(3));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.textContaining('danh sách chính (thư mục cũ đã mất)'), findsOneWidget);
+  });
+
+  testWidgets('repository lỗi: ghi chú ở lại và có thông báo lỗi', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final repo = _FailingRestore();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [trashRepositoryProvider.overrideWithValue(repo), currentRoleProvider.overrideWith(() => _Role(WorkspaceRole.owner))],
+      child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: TrashPage())),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
+    await tester.tap(find.text('Khôi phục').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Retro sprint 11'), findsOneWidget);
+    expect(find.text('Mất mạng'), findsOneWidget);
+  });
+}
+
+class _FailingRestore extends FakeTrashRepository {
+  @override
+  Future<void> restore(String id) async => throw const TrashException('Mất mạng');
 }

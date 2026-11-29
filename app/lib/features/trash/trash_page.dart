@@ -18,7 +18,29 @@ import 'trash_providers.dart';
 class TrashPage extends ConsumerWidget {
   const TrashPage({super.key});
 
-  void _toast(BuildContext c, String m) => ScaffoldMessenger.of(c).showSnackBar(SnackBar(content: Text(m)));
+  void _toast(BuildContext c, String m, {SnackBarAction? action}) {
+    final bar = ScaffoldMessenger.of(c);
+    bar.hideCurrentSnackBar();
+    bar.showSnackBar(SnackBar(content: Text(m), action: action, duration: Duration(milliseconds: action == null ? 4000 : 4500)));
+  }
+
+  /// Chạy một thao tác; lỗi từ notifier (mất mạng, repository) hiện thành thông báo.
+  Future<bool> _run(BuildContext context, Future<void> Function() op) async {
+    try {
+      await op();
+      return true;
+    } on TrashException catch (e) {
+      if (context.mounted) _toast(context, e.message);
+      return false;
+    }
+  }
+
+  String _restoredText(List<TrashedNote> l) {
+    if (l.length > 1) return 'Đã khôi phục ${l.length} ghi chú';
+    final n = l.single;
+    final where = n.folder.isNotEmpty && !n.folderGone ? '“${n.folder}”' : 'danh sách chính';
+    return 'Đã khôi phục về $where${n.folderGone ? ' (thư mục cũ đã mất)' : ''} cùng lịch sử phiên bản';
+  }
 
   Future<bool> _confirm(BuildContext context, {required String title, required String text}) async {
     final t = context.tokens;
@@ -50,19 +72,35 @@ class TrashPage extends ConsumerWidget {
     final trash = ref.watch(trashProvider);
     final offline = ref.watch(offlineProvider);
     final role = ref.watch(currentRoleProvider);
-    final items = trash.asData?.value ?? const <TrashedNote>[];
+    final now = ref.watch(clockProvider)();
+    // Mục đã hết hạn (kể cả khi màn hình mở qua nửa đêm) không hiện nữa.
+    final items = (trash.asData?.value ?? const <TrashedNote>[]).where((n) => !n.isExpired(now)).toList();
     final notifier = ref.read(trashProvider.notifier);
 
+    Future<void> restore(List<TrashedNote> l) async {
+      final ok = await _run(context, () => l.length == 1 ? notifier.restore(l.single) : notifier.restoreAll());
+      if (ok && context.mounted) {
+        _toast(context, _restoredText(l), action: SnackBarAction(label: 'Hoàn tác', onPressed: () => _run(context, () => notifier.undoRestore(l))));
+      }
+    }
+
     Future<void> purge(TrashedNote n) async {
-      if (offline) return _toast(context, 'Cần có mạng để xóa vĩnh viễn');
+      // Việc chặn ngoại tuyến nằm trong notifier; ở đây hỏi xác nhận chỉ khi có mạng để khỏi hỏi vô ích.
+      if (offline) {
+        await _run(context, () => notifier.purge(n));
+        return;
+      }
       final ok = await _confirm(context, title: 'Xóa vĩnh viễn “${n.title}”?', text: 'Không thể khôi phục sau khi xóa.');
-      if (ok) await notifier.purge(n.id);
+      if (ok && context.mounted) await _run(context, () => notifier.purge(n));
     }
 
     Future<void> purgeAll() async {
-      if (offline) return _toast(context, 'Cần có mạng để xóa vĩnh viễn');
+      if (offline) {
+        await _run(context, notifier.purgeAll);
+        return;
+      }
       final ok = await _confirm(context, title: 'Dọn thùng rác (${items.length})?', text: 'Toàn bộ ghi chú trong thùng rác sẽ bị xóa vĩnh viễn, không thể khôi phục.');
-      if (ok) await notifier.purgeAll();
+      if (ok && context.mounted) await _run(context, notifier.purgeAll);
     }
 
     final Widget body = trash.when(
@@ -74,7 +112,8 @@ class TrashPage extends ConsumerWidget {
         text: e is TrashException ? e.message : 'Thử lại khi có mạng.',
         actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(trashProvider))],
       ),
-      data: (list) {
+      data: (all) {
+        final list = all.where((n) => !n.isExpired(now)).toList();
         if (list.isEmpty) {
           return StateBlock(
             art: const ToneArt(icon: 'trash', tone: NoteTone.neutral),
@@ -87,13 +126,11 @@ class TrashPage extends ConsumerWidget {
           for (final n in list)
             _TrashCard(
               note: n,
+              now: now,
               canRestore: role.canEdit,
               canPurge: role.canAdmin,
               offline: offline,
-              onRestore: () async {
-                await notifier.restore(n.id);
-                if (context.mounted) _toast(context, n.folderGone ? 'Đã khôi phục vào “Không thư mục”' : 'Đã khôi phục “${n.title}”');
-              },
+              onRestore: () => restore([n]),
               onPurge: () => purge(n),
             ),
           if (role.canAdmin)
@@ -143,10 +180,7 @@ class TrashPage extends ConsumerWidget {
                   label: 'Khôi phục tất cả',
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () async {
-                      await notifier.restoreAll();
-                      if (context.mounted) _toast(context, 'Đã khôi phục tất cả');
-                    },
+                    onTap: () => restore(items),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
                       child: Center(child: Text('Khôi phục tất cả', style: ts(t.primary, 14, w: FontWeight.w700))),
@@ -200,15 +234,16 @@ class _Banner extends StatelessWidget {
 }
 
 class _TrashCard extends StatelessWidget {
-  const _TrashCard({required this.note, required this.canRestore, required this.canPurge, required this.offline, required this.onRestore, required this.onPurge});
+  const _TrashCard({required this.note, required this.now, required this.canRestore, required this.canPurge, required this.offline, required this.onRestore, required this.onPurge});
   final TrashedNote note;
+  final DateTime now;
   final bool canRestore, canPurge, offline;
   final VoidCallback onRestore, onPurge;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final l = note.daysLeft;
+    final l = note.daysLeft(now);
     final urgent = l <= 1, soon = l <= 7;
     final ringColor = urgent ? t.danger : (soon ? t.warn : t.primary);
     final remain = urgent ? 'Hết hạn ngày mai' : 'Còn $l ngày';
@@ -233,7 +268,7 @@ class _TrashCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700)),
                 const SizedBox(height: 2),
-                Text('${note.deletedBy} đã xóa · ${note.daysAgo == 0 ? 'hôm nay' : '${note.daysAgo} ngày trước'}', style: ts(t.ink3, 12)),
+                Text('${note.deletedBy} đã xóa · ${note.daysAgo(now) == 0 ? 'hôm nay' : '${note.daysAgo(now)} ngày trước'}', style: ts(t.ink3, 12)),
                 Text('$remain${note.folder.isNotEmpty ? ' · ${note.folder}' : ''}${note.folderGone ? ' (đã xóa)' : ''}', style: ts(metaColor, 12, w: soon ? FontWeight.w700 : FontWeight.w400)),
               ]),
             ),

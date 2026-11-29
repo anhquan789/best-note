@@ -29,3 +29,6 @@ extension WorkspaceRolePermissions on WorkspaceRole {
   bool get canAdmin => this == WorkspaceRole.owner || this == WorkspaceRole.admin;
   bool get canEdit => this == WorkspaceRole.owner || this == WorkspaceRole.admin || this == WorkspaceRole.editor;
 }
+
+/// Đồng hồ có thể thay trong test (hạn thùng rác, v.v.).
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);

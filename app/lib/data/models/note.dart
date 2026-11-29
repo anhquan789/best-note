@@ -43,14 +43,29 @@ class NotesSnapshot {
   final List<String> tags;
 }
 
-/// Ghi chú trong thùng rác: giữ [retentionDays] ngày kể từ lúc xóa rồi tự xóa hẳn.
+/// Ghi chú trong thùng rác: giữ [retentionDays] ngày kể từ [trashedAt] rồi tự xóa hẳn.
+/// Hạn luôn tính từ đồng hồ truyền vào (không chốt lúc tải) để màn hình mở qua nửa đêm vẫn đúng.
 class TrashedNote {
-  const TrashedNote({required this.id, required this.title, required this.preview, required this.deletedBy, required this.daysAgo, this.folder = '', this.folderGone = false, this.colorIndex = 0});
+  const TrashedNote({required this.id, required this.title, required this.preview, required this.deletedBy, required this.trashedAt, this.folder = '', this.folderGone = false, this.colorIndex = 0});
   static const retentionDays = 30;
   final String id, title, preview, deletedBy, folder;
-  final int daysAgo, colorIndex;
+  final DateTime trashedAt;
+  final int colorIndex;
 
   /// Thư mục gốc đã bị xóa: ghi chú sẽ về "Không thư mục" khi khôi phục.
   final bool folderGone;
-  int get daysLeft => retentionDays - daysAgo;
+
+  DateTime get expiresAt => trashedAt.add(const Duration(days: retentionDays));
+
+  /// Số ngày còn lại, làm tròn lên; 0 khi đã hết hạn.
+  int daysLeft(DateTime now) {
+    final rem = expiresAt.difference(now);
+    if (rem <= Duration.zero) return 0;
+    return (rem.inMinutes / Duration.minutesPerDay).ceil();
+  }
+
+  bool isExpired(DateTime now) => daysLeft(now) == 0;
+
+  /// Số ngày nguyên đã trôi qua kể từ lúc xóa.
+  int daysAgo(DateTime now) => now.difference(trashedAt).inDays;
 }
