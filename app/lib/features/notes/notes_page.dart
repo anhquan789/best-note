@@ -8,12 +8,15 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/fake/fake_notes_repository.dart';
+import '../../data/models/folder.dart';
 import '../../data/models/note.dart';
+import '../../data/providers/folders_providers.dart';
 import '../../data/repositories/notes_repository.dart';
-import 'notes_providers.dart';
+import '../../data/providers/notes_providers.dart';
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
 import 'widgets/notes_states.dart';
+import '../../core/widgets/skeleton.dart';
 
 /// SCR-NOTE-LIST (prototype: screens/03-notes/note-list.html).
 /// Trạng thái: default, loading (khung xương), empty (theo vai trò), error (thử lại), ngoại tuyến.
@@ -51,7 +54,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
   bool _match(NoteItem n) {
     if (_filter == 'all') return true;
     if (_filter == 'pin') return n.pinned;
-    if (_filter.startsWith('f:')) return n.folder == _filter.substring(2);
+    if (_filter.startsWith('f:')) return n.folderId == _filter.substring(2);
     if (_filter.startsWith('t:')) return n.tags.contains(_filter.substring(2));
     return true;
   }
@@ -65,6 +68,9 @@ class _NotesPageState extends ConsumerState<_NotesView> {
     final offline = ref.watch(offlineProvider);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
 
+    // Thư mục có một nguồn duy nhất (foldersProvider): tạo/đổi tên/xóa ở màn Thư mục là bộ lọc và nhãn ở đây đổi theo.
+    final folders = ref.watch(foldersProvider).asData?.value ?? const <Folder>[];
+    final folderNames = {for (final f in folders) f.id: f.name};
     final snapshot = notes.asData?.value;
     final loaded = snapshot?.notes;
     final hasData = loaded != null && loaded.isNotEmpty;
@@ -114,8 +120,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
           );
         }
         return Column(children: [
-          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins)],
-          if (_filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest)],
+          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins, folderNames: folderNames)],
+          if (_filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames)],
         ]);
       },
     );
@@ -136,7 +142,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                     children: [
                       const LargeTitle('Ghi chú'),
                       if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
-                      if (hasData) FilterChips(selected: _filter, onSelected: (f) => setState(() => _filter = f), folders: snapshot!.folders, tags: snapshot.tags),
+                      if (hasData) FilterChips(selected: _filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: snapshot!.tags),
                       body,
                       const SizedBox(height: 96),
                     ],

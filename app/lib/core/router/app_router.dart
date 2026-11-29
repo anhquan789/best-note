@@ -16,6 +16,7 @@ import '../../features/auth/profile_page.dart';
 import '../../features/auth/session_expired_page.dart';
 import '../../features/auth/welcome_page.dart';
 import '../../features/calendar/calendar_page.dart';
+import '../../features/folders/folders_page.dart';
 import '../../features/notes/notes_page.dart';
 import '../../features/search/search_page.dart';
 import '../../features/settings/settings_page.dart';
@@ -58,6 +59,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: '/notes',
               builder: (_, state) => NotesPage(scenario: state.uri.queryParameters['state'] ?? ''),
               routes: [
+                GoRoute(path: 'folders', builder: (_, _) => const FoldersPage()),
                 GoRoute(path: 'trash', builder: (_, _) => const TrashPage()),
                 GoRoute(path: 'search', builder: (_, state) => SearchPage(noAccess: kDebugMode && state.uri.queryParameters['state'] == 'noaccess')),
               ],

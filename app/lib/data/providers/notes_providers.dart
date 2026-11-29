@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/fake/fake_notes_repository.dart';
-import '../../data/models/note.dart';
-import '../../data/repositories/notes_repository.dart';
+import '../fake/fake_notes_repository.dart';
+import '../models/note.dart';
+import '../repositories/notes_repository.dart';
 
 /// Bản release phải nối repository thật (M2: Drift/Firestore); chỉ debug/test dùng bản giả.
 final notesRepositoryProvider = Provider<NotesRepository>((ref) {

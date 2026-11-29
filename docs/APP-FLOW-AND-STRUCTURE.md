@@ -151,7 +151,9 @@ app/lib/
 │   ├── remote/                       Firestore, Storage, Functions (datasource, không chứa UI)
 │   ├── sync/                         sync_engine, outbox_worker, conflict_resolver, connectivity
 │   ├── models/                       entity bất biến (freezed): User, Workspace, Member, Note, Event, Task, Comment, Version…
-│   └── repositories/                 AuthRepo, WorkspaceRepo, NoteRepo, EventRepo, CommentRepo, ShareRepo, PlanRepo…
+│   ├── repositories/                 AuthRepo, WorkspaceRepo, NoteRepo, EventRepo, CommentRepo, ShareRepo, PlanRepo… (giao diện)
+│   ├── providers/                    provider/notifier Riverpod DÙNG CHUNG ≥ 2 feature: notes, trash, folders…
+│   └── fake/                         bản giả của repository (dữ liệu mẫu, kịch bản lỗi/rỗng); chỉ debug/test
 ├── features/
 │   ├── onboarding/   welcome · consent · intro · choose
 │   ├── auth/         login · session_expired · logout · profile
@@ -184,7 +186,14 @@ features/<tên>/
 ├── providers.dart         Riverpod (state, controller)
 └── <tên>_routes.dart      GoRoute của feature, gom vào app_router
 ```
-Quy tắc phụ thuộc: `features → data/repositories → data/local|remote`. Feature **không** import feature khác, chỉ qua `core` hoặc repository. Widget dùng ≥ 2 feature thì đưa lên `core/widgets`.
+Quy tắc phụ thuộc: `features → data/providers → data/repositories → data/local|remote`. Feature **không** import feature khác, chỉ qua `core` hoặc `data`. Widget dùng ≥ 2 feature thì đưa lên `core/widgets`.
+
+Quy ước provider (đã áp dụng cho notes, trash, folders):
+- State chỉ một feature dùng: `features/<tên>/providers.dart`. State hai feature trở lên cùng đọc hoặc ghi (ví dụ danh sách thư mục dùng ở Thư mục, Ghi chú, Tìm kiếm, Thùng rác): đặt ở `data/providers/<tên>_providers.dart`.
+- Provider repository mặc định trả bản giả ở debug/test và **ném `UnimplementedError` ở release** cho tới khi nối bản thật; bản giả nằm trong `data/fake/`, không lẫn trong `features/`.
+- Notifier tự kiểm quyền (`currentRoleProvider`) và ngoại tuyến, hoàn lại state khi repository lỗi rồi ném exception của miền; giao diện chỉ hiển thị. Security Rules vẫn là kiểm soát thật.
+- Thao tác làm đổi dữ liệu của provider khác (xóa thư mục → ghi chú, thùng rác) gọi `ref.invalidate` sau khi thành công và khai báo `dependencies`.
+- Kịch bản thử trạng thái (`?state=empty|loading|error`) chỉ có tác dụng ở `kDebugMode`, qua provider override, không đi qua giao diện repository.
 
 Mapping trình soạn thảo: UI do `flutter_quill`/AppFlowy, nội dung là Yjs doc (`data/sync`), theo mục 5 của `ARCHITECTURE.md`.
 

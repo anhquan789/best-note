@@ -14,13 +14,16 @@ class NoteItem {
     required this.preview,
     required this.time,
     required this.pinned,
-    required this.folder,
+    required this.folderId,
     required this.tags,
     required this.by,
     required this.collab,
     required this.colorIndex,
   });
-  final String title, preview, time, folder;
+  final String title, preview, time;
+
+  /// Id thư mục chứa ghi chú ('' = không thư mục); tên được tra từ danh sách thư mục nên đổi tên không làm mất liên kết.
+  final String folderId;
   final bool pinned;
   final List<String> tags;
   final NoteUser by;
@@ -28,32 +31,25 @@ class NoteItem {
   final int colorIndex; // 0..7 ↔ --c1..--c8
 }
 
-class FolderItem {
-  const FolderItem(this.name, this.colorIndex);
-  final String name;
-  final int colorIndex;
-}
 
-
-/// Kết quả một lần tải danh sách ghi chú: ghi chú, thư mục và thẻ của không gian hiện tại.
+/// Kết quả một lần tải danh sách ghi chú: ghi chú và thẻ. Thư mục có nguồn riêng (foldersProvider).
 class NotesSnapshot {
-  const NotesSnapshot({required this.notes, this.folders = const [], this.tags = const []});
+  const NotesSnapshot({required this.notes, this.tags = const []});
   final List<NoteItem> notes;
-  final List<FolderItem> folders;
   final List<String> tags;
 }
 
 /// Ghi chú trong thùng rác: giữ [retentionDays] ngày kể từ [trashedAt] rồi tự xóa hẳn.
 /// Hạn luôn tính từ đồng hồ truyền vào (không chốt lúc tải) để màn hình mở qua nửa đêm vẫn đúng.
 class TrashedNote {
-  const TrashedNote({required this.id, required this.title, required this.preview, required this.deletedBy, required this.trashedAt, this.folder = '', this.folderGone = false, this.colorIndex = 0});
+  const TrashedNote({required this.id, required this.title, required this.preview, required this.deletedBy, required this.trashedAt, this.folderId = '', this.colorIndex = 0});
   static const retentionDays = 30;
-  final String id, title, preview, deletedBy, folder;
+  final String id, title, preview, deletedBy;
+
+  /// Id thư mục gốc ('' = không có). Nếu id không còn trong danh sách thư mục thì thư mục đã bị xóa.
+  final String folderId;
   final DateTime trashedAt;
   final int colorIndex;
-
-  /// Thư mục gốc đã bị xóa: ghi chú sẽ về "Không thư mục" khi khôi phục.
-  final bool folderGone;
 
   DateTime get expiresAt => trashedAt.add(const Duration(days: retentionDays));
 

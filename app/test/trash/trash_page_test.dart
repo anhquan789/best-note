@@ -4,7 +4,7 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_trash_repository.dart';
 import 'package:best_note/data/repositories/trash_repository.dart';
 import 'package:best_note/features/trash/trash_page.dart';
-import 'package:best_note/features/trash/trash_providers.dart';
+import 'package:best_note/data/providers/trash_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
