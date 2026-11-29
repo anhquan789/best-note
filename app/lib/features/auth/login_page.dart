@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import 'widgets/auth_widgets.dart';
 
 /// SCR-AUTH-LOGIN — trạng thái default. Đăng nhập thật (Firebase Auth) làm ở M1.
-class LoginPage extends StatelessWidget {
+class LoginPage extends ConsumerWidget {
   const LoginPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
-    void signIn() => context.go('/consent'); // TODO(M1): Firebase Auth (Google/Apple).
+    void signIn() {
+      // TODO(M1): Firebase Auth (Google/Apple).
+      ref.read(sessionProvider.notifier).signIn();
+      context.go('/consent');
+    }
     Widget link(String s, String tab) => GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => context.push('/legal?tab=$tab'),

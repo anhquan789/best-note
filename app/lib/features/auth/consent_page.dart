@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
 
 /// SCR-PRIV-CONSENT — đồng ý đo lường, sau Đăng nhập và trước Giới thiệu.
 /// TODO(M1): lưu lựa chọn + phiên bản chính sách vào Firestore/Drift, bật/tắt Firebase Analytics theo lựa chọn.
-class ConsentPage extends StatefulWidget {
+class ConsentPage extends ConsumerStatefulWidget {
   const ConsentPage({super.key});
 
   @override
-  State<ConsentPage> createState() => _ConsentPageState();
+  ConsumerState<ConsentPage> createState() => _ConsentPageState();
 }
 
-class _ConsentPageState extends State<ConsentPage> {
+class _ConsentPageState extends ConsumerState<ConsentPage> {
   bool _peek = false, _saved = false;
 
   static const _rows = [
@@ -36,8 +38,9 @@ class _ConsentPageState extends State<ConsentPage> {
   void _pick() {
     if (_saved) return;
     setState(() => _saved = true);
+    final session = ref.read(sessionProvider.notifier)..consent();
     Future<void>.delayed(const Duration(milliseconds: 800), () {
-      if (mounted) context.go('/intro');
+      if (mounted) context.go(session.takePending('/intro'));
     });
   }
 
