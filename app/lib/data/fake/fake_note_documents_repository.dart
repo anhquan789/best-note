@@ -48,18 +48,33 @@ class FakeNoteDocumentsRepository implements NoteDocumentsRepository {
   @override
   Future<NoteDocument> create(NoteDocument draft) async {
     await Future<void>.delayed(const Duration(milliseconds: 100));
-    final doc = draft.copyWith(id: 'n${_seq++}');
+    final doc = draft.copyWith(id: 'n${_seq++}', revision: 1);
     _docs[doc.id] = doc;
     return doc;
   }
 
   @override
-  Future<void> save(NoteDocument doc) async {
-    await Future<void>.delayed(const Duration(milliseconds: 100));
+  Future<NoteDocument> save(NoteDocument doc) async {
+    await Future<void>.delayed(saveLatency);
     saves++;
     if (failSaves) throw const DocumentException('Không lưu được');
-    _docs[doc.id] = doc;
+    final current = _docs[doc.id];
+    if (current != null && current.revision != doc.revision) throw DocumentException.conflict(current);
+    final saved = doc.copyWith(revision: doc.revision + 1);
+    _docs[doc.id] = saved;
+    return saved;
   }
+
+  /// Độ trễ của `save` (test dùng giá trị lớn để mô phỏng mạng chậm).
+  Duration saveLatency = const Duration(milliseconds: 100);
+
+  /// Mô phỏng thiết bị khác vừa sửa ghi chú: tăng revision và đổi tiêu đề.
+  void editElsewhere(String id, String title) {
+    final c = _docs[id] ?? _fallback(id);
+    _docs[id] = c.copyWith(title: title, revision: c.revision + 1);
+  }
+
+  NoteDocument? peek(String id) => _docs[id];
 
   @override
   Future<void> discard(String id) async {

@@ -16,15 +16,19 @@ class DocBlock {
 /// Tài liệu ghi chú: tiêu đề + danh sách khối. M3: nội dung đồng bộ bằng Yjs (docs/ARCHITECTURE.md mục 5);
 /// mô hình khối này là lớp trình bày/lưu cục bộ, giữ nguyên khi đổi thư viện soạn thảo.
 class NoteDocument {
-  const NoteDocument({required this.id, required this.title, required this.blocks, this.folderId = ''});
+  const NoteDocument({required this.id, required this.title, required this.blocks, this.folderId = '', this.revision = 0});
 
   /// Rỗng khi ghi chú mới chưa được lưu lần nào.
   final String id;
   final String title, folderId;
   final List<DocBlock> blocks;
 
-  NoteDocument copyWith({String? id, String? title, List<DocBlock>? blocks, String? folderId}) =>
-      NoteDocument(id: id ?? this.id, title: title ?? this.title, blocks: blocks ?? this.blocks, folderId: folderId ?? this.folderId);
+  /// Số phiên bản do máy chủ/kho cục bộ cấp; `save` với revision cũ bị coi là xung đột (không ghi đè im lặng).
+  /// M3: Yjs gộp được thay đổi đồng thời nên hợp đồng này sẽ đổi.
+  final int revision;
+
+  NoteDocument copyWith({String? id, String? title, List<DocBlock>? blocks, String? folderId, int? revision}) =>
+      NoteDocument(id: id ?? this.id, title: title ?? this.title, blocks: blocks ?? this.blocks, folderId: folderId ?? this.folderId, revision: revision ?? this.revision);
 
   /// Ghi chú mới chưa gõ gì: không được lưu (prototype `note-new`).
   bool get isEmpty => title.trim().isEmpty && blocks.every((b) => b.text.trim().isEmpty);

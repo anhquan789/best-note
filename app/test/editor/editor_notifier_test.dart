@@ -10,11 +10,15 @@ import 'package:flutter_test/flutter_test.dart';
 /// Repository không độ trễ, đếm số lần gọi.
 class Repo implements NoteDocumentsRepository {
   final docs = <String, NoteDocument>{
-    'n1': const NoteDocument(id: 'n1', title: 'Cũ', blocks: [DocBlock(id: 'a', kind: DocBlockKind.paragraph, text: 'Một'), DocBlock(id: 'b', kind: DocBlockKind.task, text: 'Việc')]),
+    'n1': const NoteDocument(id: 'n1', revision: 1, title: 'Cũ', blocks: [DocBlock(id: 'a', kind: DocBlockKind.paragraph, text: 'Một'), DocBlock(id: 'b', kind: DocBlockKind.task, text: 'Việc')]),
   };
   final saved = <NoteDocument>[];
   var creates = 0, discards = 0;
   bool fail = false;
+
+  /// Độ trễ thật của mỗi lần lưu (mô phỏng mạng chậm).
+  Duration latency = Duration.zero;
+  var revision = 1;
 
   @override
   Future<NoteDocument> load(String id) async => docs[id] ?? (throw const DocumentException('không có', noAccess: true));
@@ -22,16 +26,21 @@ class Repo implements NoteDocumentsRepository {
   Future<NoteDocument> create(NoteDocument d) async {
     if (fail) throw const DocumentException('lỗi');
     creates++;
-    final c = d.copyWith(id: 'new$creates');
+    final c = d.copyWith(id: 'new$creates', revision: 1);
     docs[c.id] = c;
     return c;
   }
 
   @override
-  Future<void> save(NoteDocument d) async {
+  Future<NoteDocument> save(NoteDocument d) async {
+    if (latency > Duration.zero) await Future<void>.delayed(latency);
     if (fail) throw const DocumentException('lỗi');
-    saved.add(d);
-    docs[d.id] = d;
+    final cur = docs[d.id];
+    if (cur != null && cur.revision != d.revision) throw DocumentException.conflict(cur);
+    final out = d.copyWith(revision: d.revision + 1);
+    saved.add(out);
+    docs[d.id] = out;
+    return out;
   }
 
   @override
@@ -271,6 +280,114 @@ void main() {
         n.setTitle('ok ${role.name}');
         expect(st(c, existing).doc.title, 'ok ${role.name}');
       }
+    });
+  });
+
+  group('thoát khi đang có lần lưu chạy dở (không mất chữ)', () {
+    test('gõ thêm trong lúc lưu rồi thoát ngay: nội dung cuối cùng vẫn vào repository', () async {
+      final (c, repo, n) = await open(existing);
+      repo.latency = const Duration(milliseconds: 300);
+      n.setTitle('Lần một');
+      await wait(750); // debounce xong, lần lưu đầu đang chạy (300 ms)
+      expect(repo.saved, isEmpty, reason: 'lần lưu đầu chưa xong');
+      n.setTitle('Lần hai - gõ thêm trong lúc lưu');
+      final ok = await n.close();
+      expect(ok, isTrue);
+      expect(repo.docs['n1']!.title, 'Lần hai - gõ thêm trong lúc lưu');
+      expect(st(c, existing).save, SaveStatus.saved);
+    });
+
+    test('gõ nhiều lần liên tiếp trong lúc lưu: lưu lặp tới khi hết thay đổi, không có hai lần lưu song song', () async {
+      final (_, repo, n) = await open(existing);
+      repo.latency = const Duration(milliseconds: 200);
+      n.setTitle('a');
+      final f1 = n.flush();
+      n.setTitle('ab');
+      final f2 = n.flush();
+      n.setTitle('abc');
+      await Future.wait([f1, f2, n.flush()]);
+      expect(repo.docs['n1']!.title, 'abc');
+    });
+
+    test('flush không còn thay đổi thì không lưu thêm', () async {
+      final (_, repo, n) = await open(existing);
+      await n.flush();
+      expect(repo.saved, isEmpty);
+    });
+  });
+
+  group('thoát khi lưu lỗi hoặc xung đột', () {
+    test('close trả false khi lưu lỗi và giữ nguyên chữ; trả true khi ổn', () async {
+      final (c, repo, n) = await open(existing);
+      repo.fail = true;
+      n.setTitle('Chưa lưu');
+      expect(await n.close(), isFalse);
+      expect(st(c, existing).doc.title, 'Chưa lưu');
+      expect(st(c, existing).save, SaveStatus.failed);
+      repo.fail = false;
+      await n.retrySave();
+      expect(await n.close(), isTrue);
+    });
+
+    test('close không bỏ ghi chú mới khi lưu lỗi', () async {
+      const a = EditorArgs();
+      final (c, repo, n) = await open(a);
+      repo.fail = true;
+      n.setTitle('Nháp');
+      expect(await n.close(), isFalse);
+      expect(repo.discards, 0);
+      expect(st(c, a).doc.title, 'Nháp');
+    });
+  });
+
+  group('xung đột phiên bản', () {
+    test('save mang revision cũ thì báo xung đột, giữ chữ của mình, chưa ghi đè', () async {
+      final (c, repo, n) = await open(existing);
+      repo.docs['n1'] = repo.docs['n1']!.copyWith(title: 'Máy khác', revision: 5);
+      n.setTitle('Của tôi');
+      await n.flush();
+      expect(st(c, existing).save, SaveStatus.conflict);
+      expect(st(c, existing).doc.title, 'Của tôi');
+      expect(repo.docs['n1']!.title, 'Máy khác', reason: 'không ghi đè im lặng');
+      expect(n.remote!.revision, 5);
+      expect(await n.close(), isFalse);
+    });
+
+    test('giữ bản của tôi: ghi đè lên revision mới nhất', () async {
+      final (c, repo, n) = await open(existing);
+      repo.docs['n1'] = repo.docs['n1']!.copyWith(title: 'Máy khác', revision: 5);
+      n.setTitle('Của tôi');
+      await n.flush();
+      await n.resolveConflict(keepMine: true);
+      expect(repo.docs['n1']!.title, 'Của tôi');
+      expect(repo.docs['n1']!.revision, 6);
+      expect(st(c, existing).save, SaveStatus.saved);
+      expect(n.remote, isNull);
+    });
+
+    test('dùng bản mới: thay nội dung bằng bản từ máy chủ, bỏ chữ của mình', () async {
+      final (c, repo, n) = await open(existing);
+      repo.docs['n1'] = repo.docs['n1']!.copyWith(title: 'Máy khác', revision: 5);
+      n.setTitle('Của tôi');
+      await n.flush();
+      await n.resolveConflict(keepMine: false);
+      expect(st(c, existing).doc.title, 'Máy khác');
+      expect(st(c, existing).doc.revision, 5);
+      expect(st(c, existing).save, SaveStatus.saved);
+      expect(await n.close(), isTrue);
+    });
+
+    test('revision được cập nhật sau mỗi lần lưu nên các lần lưu liên tiếp không tự xung đột', () async {
+      final (c, repo, n) = await open(existing);
+      n.setTitle('1');
+      await n.flush();
+      n.setTitle('2');
+      await n.flush();
+      n.setTitle('3');
+      await n.flush();
+      expect(st(c, existing).save, SaveStatus.saved);
+      expect(repo.docs['n1']!.revision, 4);
+      expect(st(c, existing).doc.revision, 4);
     });
   });
 }

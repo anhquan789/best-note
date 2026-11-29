@@ -85,10 +85,27 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
   Future<void> _close() async {
     final notifier = ref.read(editorProvider(widget.args).notifier);
+    var saved = true;
     try {
-      await notifier.close();
-    } catch (_) {}
+      saved = await notifier.close();
+    } catch (_) {
+      saved = false;
+    }
+    if (!mounted) return;
+    if (!saved) {
+      // Còn chữ chưa lưu được: không im lặng bỏ. (Offline-first sẽ ghi bản nháp xuống Drift ở M2.)
+      final conflict = ref.read(editorProvider(widget.args)).asData?.value.save == SaveStatus.conflict;
+      final leave = await showDialog<bool>(context: context, builder: (_) => _LeaveDialog(conflict: conflict));
+      if (leave != true || !mounted) return;
+    }
     if (mounted) context.canPop() ? context.pop() : context.go('/notes');
+  }
+
+  Future<void> _resolveConflict() async {
+    final notifier = ref.read(editorProvider(widget.args).notifier);
+    final keepMine = await showDialog<bool>(context: context, builder: (_) => _ConflictDialog(remoteTitle: notifier.remote?.title ?? ''));
+    if (keepMine == null || !mounted) return;
+    await notifier.resolveConflict(keepMine: keepMine);
   }
 
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
@@ -138,7 +155,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         child: SafeArea(
           bottom: false,
           child: Column(children: [
-            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', status: state?.save, onBack: _close, onRetry: notifier.retrySave),
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict),
             if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng', warn: true),
             if (doc != null && !canEdit) const _Banner(icon: 'lock', text: 'Bạn chỉ có quyền đọc ghi chú này: xem được nhưng không sửa.'),
             Expanded(
@@ -196,10 +213,10 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry});
+  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict});
   final String title;
   final SaveStatus? status;
-  final VoidCallback onBack, onRetry;
+  final VoidCallback onBack, onRetry, onConflict;
 
   @override
   Widget build(BuildContext context) {
@@ -217,16 +234,16 @@ class _Header extends StatelessWidget {
           ),
         ),
         Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
-        if (status != null) _SavePill(status: status!, onRetry: onRetry),
+        if (status != null) _SavePill(status: status!, onRetry: onRetry, onConflict: onConflict),
       ]),
     );
   }
 }
 
 class _SavePill extends StatelessWidget {
-  const _SavePill({required this.status, required this.onRetry});
+  const _SavePill({required this.status, required this.onRetry, required this.onConflict});
   final SaveStatus status;
-  final VoidCallback onRetry;
+  final VoidCallback onRetry, onConflict;
 
   @override
   Widget build(BuildContext context) {
@@ -236,19 +253,20 @@ class _SavePill extends StatelessWidget {
       SaveStatus.saving => ('Đang lưu…', t.surface2, t.ink2),
       SaveStatus.pending => ('Đã lưu trên máy', t.warnSoft, t.warn),
       SaveStatus.failed => ('Chưa lưu được · Thử lại', t.dangerSoft, t.danger),
+      SaveStatus.conflict => ('Có bản mới · Chọn', t.warnSoft, t.warn),
     };
     final pill = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
       child: Text(label, style: ts(fg, 12, w: FontWeight.w700)),
     );
-    if (status != SaveStatus.failed) return Semantics(label: 'Trạng thái lưu: $label', child: pill);
+    if (status != SaveStatus.failed && status != SaveStatus.conflict) return Semantics(label: 'Trạng thái lưu: $label', child: pill);
     return Semantics(
       button: true,
-      label: 'Thử lưu lại',
+      label: status == SaveStatus.failed ? 'Thử lưu lại' : 'Chọn bản giữ lại',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: onRetry,
+        onTap: status == SaveStatus.failed ? onRetry : onConflict,
         child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch), child: Center(child: pill)),
       ),
     );
@@ -401,6 +419,63 @@ class _Toolbar extends StatelessWidget {
           btn('arrow_up', 'Đưa khối lên', onUp),
           btn('arrow_down', 'Đưa khối xuống', onDown),
           btn('trash', 'Xóa khối', onDelete, danger: true),
+        ]),
+      ),
+    );
+  }
+}
+
+class _LeaveDialog extends StatelessWidget {
+  const _LeaveDialog({required this.conflict});
+  final bool conflict;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Dialog(
+      backgroundColor: t.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(conflict ? 'Ghi chú đã được sửa ở nơi khác' : 'Chưa lưu được', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: 8),
+          Text(
+            conflict ? 'Thay đổi của bạn chưa được lưu. Thoát bây giờ sẽ bỏ chúng.' : 'Thay đổi gần nhất chưa lưu được. Thoát bây giờ sẽ mất phần chưa lưu.',
+            style: ts(t.ink2, 16, h: 1.5),
+          ),
+          const SizedBox(height: 20),
+          PillButton(label: 'Ở lại', onTap: () => Navigator.of(context).pop(false)),
+          const SizedBox(height: 8),
+          PillButton(label: 'Thoát và bỏ', kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop(true)),
+        ]),
+      ),
+    );
+  }
+}
+
+class _ConflictDialog extends StatelessWidget {
+  const _ConflictDialog({required this.remoteTitle});
+  final String remoteTitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Dialog(
+      backgroundColor: t.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Ghi chú đã được sửa ở nơi khác', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: 8),
+          Text('Bản mới có tiêu đề “$remoteTitle”. Bạn muốn giữ bản nào?', style: ts(t.ink2, 16, h: 1.5)),
+          const SizedBox(height: 20),
+          PillButton(label: 'Giữ bản của tôi', onTap: () => Navigator.of(context).pop(true)),
+          const SizedBox(height: 8),
+          PillButton(label: 'Dùng bản mới', kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop(false)),
+          const SizedBox(height: 8),
+          PillButton(label: 'Để sau', kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
         ]),
       ),
     );

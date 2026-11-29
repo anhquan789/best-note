@@ -8,16 +8,24 @@ abstract class NoteDocumentsRepository {
 
   /// Tạo ghi chú mới, trả về bản có `id`.
   Future<NoteDocument> create(NoteDocument draft);
-  Future<void> save(NoteDocument doc);
+
+  /// Lưu và trả về tài liệu với `revision` mới. Ném [DocumentException.conflict] nếu `doc.revision` đã cũ
+  /// (nơi khác đã sửa), kèm bản hiện có của máy chủ để giao diện cho người dùng chọn.
+  Future<NoteDocument> save(NoteDocument doc);
 
   /// Bỏ ghi chú (ví dụ ghi chú mới còn trống khi thoát).
   Future<void> discard(String id);
 }
 
 class DocumentException implements Exception {
-  const DocumentException(this.message, {this.noAccess = false});
+  const DocumentException(this.message, {this.noAccess = false, this.remote});
+
+  /// Xung đột phiên bản: [remote] là bản đang có trên máy chủ.
+  const DocumentException.conflict(NoteDocument this.remote) : message = 'Ghi chú đã được sửa ở nơi khác', noAccess = false;
   final String message;
   final bool noAccess;
+  final NoteDocument? remote;
+  bool get isConflict => remote != null;
   @override
   String toString() => message;
 }

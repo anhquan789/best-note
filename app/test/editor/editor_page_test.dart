@@ -235,6 +235,73 @@ void main() {
     expect(find.text('LIST'), findsOneWidget);
   });
 
+  testWidgets('thoát khi lưu lỗi: hỏi lại; "Ở lại" giữ nguyên chữ', (tester) async {
+    final (_, repo) = await pump(tester);
+    repo.failSaves = true;
+    await tester.enterText(find.widgetWithText(TextField, 'Ra bản beta trước 15/12.'), 'Chữ chưa lưu');
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Quay lại danh sách ghi chú'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chưa lưu được'), findsOneWidget);
+    await tester.tap(find.text('Ở lại'));
+    await tester.pumpAndSettle();
+    expect(find.text('LIST'), findsNothing);
+    expect(find.text('Chữ chưa lưu'), findsOneWidget);
+  });
+
+  testWidgets('thoát khi lưu lỗi: "Thoát và bỏ" mới rời đi', (tester) async {
+    final (_, repo) = await pump(tester);
+    repo.failSaves = true;
+    await tester.enterText(find.widgetWithText(TextField, 'Ra bản beta trước 15/12.'), 'Chữ chưa lưu');
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Quay lại danh sách ghi chú'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Thoát và bỏ'));
+    await tester.pumpAndSettle();
+    expect(find.text('LIST'), findsOneWidget);
+  });
+
+  testWidgets('xung đột: hiện "Có bản mới · Chọn"; giữ bản mới thay nội dung', (tester) async {
+    final (_, repo) = await pump(tester);
+    repo.editElsewhere('n1', 'Đã sửa ở máy khác');
+    await tester.enterText(find.widgetWithText(TextField, 'Ra bản beta trước 15/12.'), 'Của tôi');
+    await autosave(tester);
+    expect(find.text('Có bản mới · Chọn'), findsOneWidget);
+    expect(find.text('Của tôi'), findsOneWidget);
+    await tester.tap(find.text('Có bản mới · Chọn'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Đã sửa ở máy khác'), findsWidgets);
+    await tester.tap(find.text('Dùng bản mới'));
+    await tester.pumpAndSettle();
+    expect(find.text('Của tôi'), findsNothing);
+    expect(find.text('Đã lưu'), findsOneWidget);
+  });
+
+  testWidgets('xung đột: giữ bản của tôi thì ghi đè và về "Đã lưu"', (tester) async {
+    final (_, repo) = await pump(tester);
+    repo.editElsewhere('n1', 'Đã sửa ở máy khác');
+    await tester.enterText(find.widgetWithText(TextField, 'Ra bản beta trước 15/12.'), 'Của tôi');
+    await autosave(tester);
+    await tester.tap(find.text('Có bản mới · Chọn'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Giữ bản của tôi'));
+    await autosave(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('Đã lưu'), findsOneWidget);
+    expect(repo.peek('n1')!.blocks.any((b) => b.text == 'Của tôi'), isTrue);
+  });
+
+  testWidgets('thoát khi đang xung đột: cảnh báo riêng', (tester) async {
+    final (_, repo) = await pump(tester);
+    repo.editElsewhere('n1', 'Máy khác');
+    await tester.enterText(find.widgetWithText(TextField, 'Ra bản beta trước 15/12.'), 'Của tôi');
+    await autosave(tester);
+    await tester.tap(find.bySemanticsLabel('Quay lại danh sách ghi chú'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ghi chú đã được sửa ở nơi khác'), findsOneWidget);
+    expect(find.text('Thay đổi của bạn chưa được lưu. Thoát bây giờ sẽ bỏ chúng.'), findsOneWidget);
+  });
+
   for (final e in cases.entries) {
     testWidgets('vùng chạm các nút ≥ 44dp: ${e.key}', (tester) async {
       final handle = tester.ensureSemantics();
