@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
-import '../notes_data.dart';
+import '../../../data/models/note.dart';
 
 const _lh = 1.45; // line-height 23.2/16 trong prototype
 
@@ -167,8 +167,10 @@ class _SegBtn extends StatelessWidget {
 
 /// `.scroll-x.chips-row` — Tất cả, Đã ghim, thư mục, 3 thẻ đầu.
 class FilterChips extends StatelessWidget {
-  const FilterChips({super.key, required this.selected, required this.onSelected});
+  const FilterChips({super.key, required this.selected, required this.onSelected, this.folders = const [], this.tags = const []});
   final String selected;
+  final List<FolderItem> folders;
+  final List<String> tags;
   final ValueChanged<String> onSelected;
 
   @override
@@ -177,7 +179,7 @@ class FilterChips extends StatelessWidget {
     final chips = <Widget>[
       _Chip(label: 'Tất cả', sel: selected == 'all', onTap: () => onSelected('all')),
       _Chip(label: 'Đã ghim', icon: 'pin', iconColor: t.ink, sel: selected == 'pin', onTap: () => onSelected('pin')),
-      for (final f in mockFolders)
+      for (final f in folders)
         _Chip(
           label: f.name,
           icon: 'folder',
@@ -185,7 +187,7 @@ class FilterChips extends StatelessWidget {
           sel: selected == 'f:${f.name}',
           onTap: () => onSelected('f:${f.name}'),
         ),
-      for (final g in mockTags.take(3)) _Chip(label: g, tag: true, sel: selected == 't:$g', onTap: () => onSelected('t:$g')),
+      for (final g in tags.take(3)) _Chip(label: g, tag: true, sel: selected == 't:$g', onTap: () => onSelected('t:$g')),
     ];
     return SizedBox(
       height: 56,

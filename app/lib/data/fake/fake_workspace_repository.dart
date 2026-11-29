@@ -1,4 +1,6 @@
-import '../../features/workspace/providers.dart';
+import '../../core/models/workspace_role.dart';
+import '../models/invite.dart';
+import '../repositories/workspace_repository.dart';
 
 /// Bản giả lập cho tới M1 (Firebase). Token đặc biệt dùng để thử từng trạng thái:
 /// `expired`, `revoked`, `member`, `wrong`, `viewer`, `commenter`, `invalid` (không tìm thấy), `error` (lỗi mạng).

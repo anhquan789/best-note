@@ -149,4 +149,11 @@ void main() {
     }
     handle.dispose();
   });
+
+  test('vai trò mặc định ít quyền nhất (viewer); chỉ debug/test mới nâng quyền', () {
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    expect(c.read(currentRoleProvider), WorkspaceRole.viewer);
+    expect(c.read(currentRoleProvider).canEdit, isFalse);
+  });
 }

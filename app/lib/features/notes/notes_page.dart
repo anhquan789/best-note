@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,7 +7,9 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
-import 'notes_data.dart';
+import '../../data/fake/fake_notes_repository.dart';
+import '../../data/models/note.dart';
+import '../../data/repositories/notes_repository.dart';
 import 'notes_providers.dart';
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
@@ -15,15 +18,33 @@ import 'widgets/notes_states.dart';
 /// SCR-NOTE-LIST (prototype: screens/03-notes/note-list.html).
 /// Trạng thái: default, loading (khung xương), empty (theo vai trò), error (thử lại), ngoại tuyến.
 /// [scenario] chỉ để thử trạng thái: '', `empty`, `loading`, `error` (prototype `?state=`).
-class NotesPage extends ConsumerStatefulWidget {
+class NotesPage extends StatelessWidget {
   const NotesPage({super.key, this.scenario = ''});
   final String scenario;
 
+  static const _scenarios = {
+    'empty': FakeNotesScenario.empty,
+    'loading': FakeNotesScenario.loading,
+    'error': FakeNotesScenario.error,
+  };
+
   @override
-  ConsumerState<NotesPage> createState() => _NotesPageState();
+  Widget build(BuildContext context) {
+    // Kịch bản chỉ có tác dụng ở debug/test, và đi qua provider override chứ không qua giao diện repository.
+    final s = _scenarios[scenario];
+    if (!kDebugMode || s == null) return const _NotesView();
+    return ProviderScope(overrides: [notesRepositoryProvider.overrideWithValue(FakeNotesRepository(s))], child: const _NotesView());
+  }
 }
 
-class _NotesPageState extends ConsumerState<NotesPage> {
+class _NotesView extends ConsumerStatefulWidget {
+  const _NotesView();
+
+  @override
+  ConsumerState<_NotesView> createState() => _NotesPageState();
+}
+
+class _NotesPageState extends ConsumerState<_NotesView> {
   /// Giá trị: `all`, `pin`, `f:tên-thư-mục` hoặc `t:thẻ`.
   String _filter = 'all';
 
@@ -40,11 +61,12 @@ class _NotesPageState extends ConsumerState<NotesPage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final notes = ref.watch(notesProvider(widget.scenario));
+    final notes = ref.watch(notesProvider);
     final offline = ref.watch(offlineProvider);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
 
-    final loaded = notes.asData?.value;
+    final snapshot = notes.asData?.value;
+    final loaded = snapshot?.notes;
     final hasData = loaded != null && loaded.isNotEmpty;
     final items = (loaded ?? const <NoteItem>[]).where(_match).toList();
     final pins = items.where((n) => n.pinned).toList();
@@ -65,12 +87,13 @@ class _NotesPageState extends ConsumerState<NotesPage> {
             expand: false,
             onTap: () {
               _toast('Đang thử lại…');
-              ref.invalidate(notesProvider(widget.scenario));
+              ref.invalidate(notesProvider);
             },
           ),
         ],
       ),
-      data: (all) {
+      data: (snap) {
+        final all = snap.notes;
         if (all.isEmpty) {
           return StateBlock(
             art: const ToneArt(icon: 'notes', tone: NoteTone.neutral),
@@ -113,7 +136,7 @@ class _NotesPageState extends ConsumerState<NotesPage> {
                     children: [
                       const LargeTitle('Ghi chú'),
                       if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
-                      if (hasData) FilterChips(selected: _filter, onSelected: (f) => setState(() => _filter = f)),
+                      if (hasData) FilterChips(selected: _filter, onSelected: (f) => setState(() => _filter = f), folders: snapshot!.folders, tags: snapshot.tags),
                       body,
                       const SizedBox(height: 96),
                     ],
