@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | Nền tảng 1.0: **iOS + Android**; web chỉ có trang liên kết công khai và trang xóa tài khoản | Thêm web app đầy đủ → Flutter Web hoặc app riêng |
 | 2 | Quy mô 6–12 tháng đầu: ≤ 10.000 người dùng, ≤ 2.000 không gian | Lớn hơn → xem lại chi phí Firestore |
-| 3 | Vùng dữ liệu: `asia-southeast1` (Singapore) | Yêu cầu lưu trong nước → không đáp ứng được bằng Firebase |
+| 3 | Vùng dữ liệu: **`asia-east1` (Đài Loan)** cho Firestore, Storage và Cloud Functions — đã chốt (2026-11-30); vùng Firestore không đổi được sau khi tạo | Yêu cầu lưu trong nước → không đáp ứng được bằng Firebase |
 | 4 | Họp trực tiếp/bảng vẽ **ngoài 1.0** (D-73) | Đưa vào 1.0 → thêm Realtime Database/WebSocket |
 | 5 | Xóa tài khoản hoàn tất trong 30 ngày (NFR-018) | Đổi thời hạn → chỉnh job xóa |
 
