@@ -14,7 +14,6 @@ class FakeCalendarRepository implements CalendarRepository {
   /// Giả lập lỗi khi lưu (để thử hoàn lại).
   bool failSave;
   final _created = <CalendarEvent>[];
-  int _seq = 0;
 
   @override
   Future<CalendarData> load(DateTime around) async {
@@ -51,10 +50,11 @@ class FakeCalendarRepository implements CalendarRepository {
   Future<CalendarEvent> createEvent(CalendarEvent draft) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     if (failSave) throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
-    final saved = draft.allDay
-        ? CalendarEvent.allDay(id: 'new${++_seq}', title: draft.title, startDate: draft.startDate!, endDate: draft.endDate, colorIndex: draft.colorIndex, noteId: draft.noteId)
-        : CalendarEvent.timed(id: 'new${++_seq}', title: draft.title, startUtc: draft.startUtc!, endUtc: draft.endUtc!, tz: draft.tz!, colorIndex: draft.colorIndex, noteId: draft.noteId);
-    _created.add(saved);
+    // Upsert theo id (idempotent): gọi lại cùng id thì thay bản cũ, không thêm bản thứ hai.
+    final saved = draft;
+    _created
+      ..removeWhere((e) => e.id == draft.id)
+      ..add(saved);
     return saved;
   }
 }

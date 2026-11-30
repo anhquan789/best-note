@@ -6,6 +6,7 @@ import '../../core/state/haptics.dart';
 import '../../core/state/now.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
+import '../../core/utils/ids.dart';
 import '../../core/utils/quick_parse.dart';
 import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/app_icon.dart';
@@ -46,6 +47,8 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   late DateTime _baseDay;
   late final int _baseStart;
   int _duration = 60;
+  // Một mã cho mỗi lần soạn: bấm Lưu lại sau lỗi mạng gửi cùng mã nên không tạo trùng (repository.createEvent idempotent).
+  final _eventId = newUuid();
   bool _dayOverride = false, _busy = false;
   String? _error, _note;
 
@@ -107,7 +110,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       _error = null;
     });
     try {
-      final saved = await ref.read(calendarProvider.notifier).createTimed(title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: tz);
+      final saved = await ref.read(calendarProvider.notifier).createTimed(id: _eventId, title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: tz);
       ref.read(hapticsProvider).success();
       widget.messenger
         ..hideCurrentSnackBar()

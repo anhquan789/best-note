@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kReleaseMode, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
+import '../../core/utils/ids.dart';
 import '../fake/fake_calendar_repository.dart';
 import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
@@ -25,26 +26,26 @@ String? validateEventTitle(String raw) {
 /// Sự kiện đã tải về máy quanh "hôm nay" (đồng hồ thay được trong test) và là NGUỒN DUY NHẤT cho các màn lịch.
 /// Cùng quy ước với TagsNotifier: cập nhật lạc quan, hoàn lại khi repository lỗi, kiểm tên và quyền (editor+) trong notifier.
 class CalendarNotifier extends AsyncNotifier<CalendarData> {
-  int _pending = 0;
-
   @override
   Future<CalendarData> build() => ref.watch(calendarRepositoryProvider).load(ref.watch(clockProvider)());
 
   List<CalendarEvent> get _events => state.asData?.value.events ?? const [];
 
   /// Tạo sự kiện có giờ. [startUtc]/[endUtc] đã đổi từ giờ tường của người xem; [tz] là múi giờ của sự kiện.
-  Future<CalendarEvent> createTimed({required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0}) async {
+  /// [id] là mã thật của sự kiện (UUID máy khách). Màn hình giữ một id cho mỗi lần soạn và truyền lại khi thử lại để việc lưu idempotent;
+  /// không truyền thì sinh mới.
+  Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0}) async {
     if (!ref.read(currentRoleProvider).canEdit) throw const CalendarException('Bạn không có quyền tạo sự kiện');
     final err = validateEventTitle(title);
     if (err != null) throw CalendarException(err);
     if (!endUtc.isAfter(startUtc)) throw const CalendarException('Giờ kết thúc phải sau giờ bắt đầu.');
     final data = state.asData?.value;
     if (data == null) throw const CalendarException('Lịch chưa tải xong, thử lại sau giây lát.');
-    final draft = CalendarEvent.timed(id: 'pending-${++_pending}', title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex);
-    state = AsyncData(data.copyWith(events: [..._events, draft]));
+    final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex);
+    state = AsyncData(data.copyWith(events: [for (final e in _events) if (e.id != draft.id) e, draft]));
     try {
       final saved = await ref.read(calendarRepositoryProvider).createEvent(draft);
-      // Ghép vào danh sách hiện tại (có thể đã đổi trong lúc chờ): thay bản tạm bằng bản đã lưu.
+      // Ghép vào danh sách hiện tại (có thể đã đổi trong lúc chờ): thay bản nháp bằng bản đã lưu (cùng id).
       final cur = state.asData?.value ?? data;
       state = AsyncData(cur.copyWith(events: [for (final e in cur.events) e.id == draft.id ? saved : e]));
       return saved;

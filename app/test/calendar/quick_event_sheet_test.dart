@@ -244,4 +244,22 @@ void main() {
     await tester.pump();
     expect(find.textContaining('sẽ có ở bước sau'), findsOneWidget);
   });
+
+  testWidgets('lưu lỗi rồi bấm Lưu lại thành công: chỉ có MỘT sự kiện (cùng mã, không trùng)', (tester) async {
+    final repo = FakeCalendarRepository(FakeCalendarScenario.normal, true);
+    final c = await open(tester, repo: repo);
+    await tester.enterText(find.byType(TextField), 'Họp 3pm');
+    await tester.pump();
+    await tester.tap(find.text('Lưu'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Không lưu được sự kiện'), findsOneWidget);
+    repo.failSave = false;
+    await tester.tap(find.text('Lưu'));
+    await tester.pumpAndSettle();
+    final mine = c.read(calendarProvider).value!.events.where((e) => e.title == 'Họp').toList();
+    expect(mine, hasLength(1));
+    // load() dùng Future.delayed nên phải chạy ngoài đồng hồ giả của widget test.
+    final reloaded = (await tester.runAsync(() => repo.load(DateTime(2026, 10, 26))))!.events.where((e) => e.title == 'Họp');
+    expect(reloaded, hasLength(1));
+  });
 }

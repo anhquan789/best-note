@@ -1,5 +1,6 @@
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/core/utils/ids.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
@@ -28,6 +29,8 @@ ProviderContainer make(FakeCalendarRepository repo, {WorkspaceRole role = Worksp
 final start = DateTime.utc(2026, 10, 27, 8);
 final end = DateTime.utc(2026, 10, 27, 9);
 
+final _uuidV4 = RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$');
+
 void main() {
   test('tạo sự kiện: hiện ngay (lạc quan) rồi thay bằng bản đã lưu có id thật', () async {
     final c = make(FakeCalendarRepository());
@@ -36,13 +39,13 @@ void main() {
     final f = c.read(calendarProvider.notifier).createTimed(title: '  Họp mới  ', startUtc: start, endUtc: end, tz: 'Asia/Ho_Chi_Minh');
     final during = c.read(calendarProvider).value!.events;
     expect(during, hasLength(before + 1));
-    expect(during.last.id, startsWith('pending-'));
+    expect(during.last.id, matches(_uuidV4), reason: 'mã thật do máy khách sinh ngay từ đầu');
     expect(during.last.title, 'Họp mới', reason: 'tên được cắt khoảng trắng');
     final saved = await f;
     final after = c.read(calendarProvider).value!.events;
     expect(after, hasLength(before + 1));
-    expect(after.any((e) => e.id == saved.id && e.id.startsWith('new')), isTrue);
-    expect(after.any((e) => e.id.startsWith('pending-')), isFalse);
+    expect(saved.id, during.last.id, reason: 'mã không đổi sau khi lưu');
+    expect(after.where((e) => e.id == saved.id), hasLength(1));
   });
 
   test('sự kiện mới nằm trong chỉ mục theo ngày của người xem', () async {
@@ -115,7 +118,31 @@ void main() {
     final titles = c.read(calendarProvider).value!.events.map((e) => e.title).toList();
     expect(titles, containsAll(['A', 'B']));
     expect(titles.where((t) => t == 'A' || t == 'B'), hasLength(2));
-    expect(c.read(calendarProvider).value!.events.where((e) => e.id.startsWith('pending-')), isEmpty);
+    expect(c.read(calendarProvider).value!.events.map((e) => e.id).toSet(), hasLength(c.read(calendarProvider).value!.events.length), reason: 'không có mã trùng');
+  });
+
+  test('thử lại cùng mã sau lỗi mạng không tạo trùng (idempotent)', () async {
+    final repo = FakeCalendarRepository(FakeCalendarScenario.normal, true);
+    final c = make(repo);
+    await c.read(calendarProvider.future);
+    final n = c.read(calendarProvider.notifier);
+    const id = '11111111-1111-4111-8111-111111111111';
+    await expectLater(n.createTimed(id: id, title: 'Họp', startUtc: start, endUtc: end, tz: 'UTC'), throwsA(isA<CalendarException>()));
+    repo.failSave = false;
+    await n.createTimed(id: id, title: 'Họp', startUtc: start, endUtc: end, tz: 'UTC');
+    await n.createTimed(id: id, title: 'Họp (sửa)', startUtc: start, endUtc: end, tz: 'UTC');
+    final mine = c.read(calendarProvider).value!.events.where((e) => e.id == id).toList();
+    expect(mine, hasLength(1));
+    expect(mine.single.title, 'Họp (sửa)', reason: 'cùng mã là upsert');
+    final fresh = make(repo);
+    final loaded = await fresh.read(calendarProvider.future);
+    expect(loaded.events.where((e) => e.id == id), hasLength(1), reason: 'repository cũng chỉ giữ một bản');
+  });
+
+  test('newUuid: đúng dạng UUID v4 và không trùng', () {
+    final ids = {for (var i = 0; i < 2000; i++) newUuid()};
+    expect(ids, hasLength(2000));
+    expect(ids.every(_uuidV4.hasMatch), isTrue);
   });
 }
 
