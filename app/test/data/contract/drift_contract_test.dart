@@ -7,13 +7,13 @@ import 'folders_contract.dart';
 import 'tags_contract.dart';
 
 void main() {
-  foldersContract('Drift', () => DriftFoldersRepository(memoryDb(), now: () => t0));
+  foldersContract('Drift', () => DriftFoldersRepository(memoryDb(), now: () => t0, actorId: () => 'u1'));
   tagsContract('Drift', () => DriftTagsRepository(memoryDb()));
 
   group('Drift: ràng buộc dữ liệu thật', () {
     test('xóa thư mục, ghi chú chuyển ra "không thư mục"', () async {
       final db = memoryDb();
-      final repo = DriftFoldersRepository(db, now: () => t0);
+      final repo = DriftFoldersRepository(db, now: () => t0, actorId: () => 'u1');
       final f = await repo.create('A', 0);
       await db.notes.insert(note('n1', folderId: f.id));
       await repo.delete(f.id, notesToTrash: false);
@@ -24,17 +24,18 @@ void main() {
 
     test('xóa thư mục với notesToTrash: ghi chú vào thùng rác lúc `now`', () async {
       final db = memoryDb();
-      final repo = DriftFoldersRepository(db, now: () => t0);
+      final repo = DriftFoldersRepository(db, now: () => t0, actorId: () => 'u1');
       final f = await repo.create('A', 0);
       await db.notes.insert(note('n1', folderId: f.id));
-      await repo.delete(f.id, notesToTrash: true);
+      await DriftFoldersRepository(db, now: () => t0, actorId: () => 'u9').delete(f.id, notesToTrash: true);
       final n = await db.notes.byId('n1');
       expect(n!.deletedAt, t0);
+      expect(n.deletedBy, 'u9', reason: 'khớp NotesDao.softDelete: ghi cả người xóa');
     });
 
     test('count của thư mục không tính ghi chú trong thùng rác', () async {
       final db = memoryDb();
-      final repo = DriftFoldersRepository(db, now: () => t0);
+      final repo = DriftFoldersRepository(db, now: () => t0, actorId: () => 'u1');
       final f = await repo.create('A', 0);
       await db.notes.insert(note('n1', folderId: f.id));
       await db.notes.insert(note('n2', folderId: f.id));
