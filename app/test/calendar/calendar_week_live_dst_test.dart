@@ -29,6 +29,8 @@ class FixedRepo implements CalendarRepository {
   final List<CalendarEvent> events;
   @override
   Future<CalendarData> load(DateTime around) async => CalendarData(events: events, from: DateTime(2026, 1, 1), to: DateTime(2026, 12, 31));
+  @override
+  Future<CalendarEvent> createEvent(CalendarEvent draft) async => draft;
 }
 
 

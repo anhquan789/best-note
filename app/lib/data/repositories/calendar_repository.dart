@@ -5,6 +5,9 @@ import '../models/calendar_event.dart';
 abstract class CalendarRepository {
   /// Tải sự kiện quanh [around] (mặc định ±2 tháng đã có trên máy).
   Future<CalendarData> load(DateTime around);
+
+  /// Lưu sự kiện mới; [draft] chưa có id thật. Trả về sự kiện đã lưu (có id). Lỗi: [CalendarException].
+  Future<CalendarEvent> createEvent(CalendarEvent draft);
 }
 
 class CalendarException implements Exception {

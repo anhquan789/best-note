@@ -9,12 +9,62 @@ import '../repositories/calendar_repository.dart';
 /// Bản release phải nối repository thật (M4: Drift + Firestore); chỉ debug/test dùng bản giả.
 final calendarRepositoryProvider = Provider<CalendarRepository>((ref) {
   if (kReleaseMode) throw UnimplementedError('CalendarRepository thật chưa được nối (M4). Ghi đè calendarRepositoryProvider.');
-  return const FakeCalendarRepository();
+  return FakeCalendarRepository();
 });
 
-/// Sự kiện đã tải về máy quanh "hôm nay" (đồng hồ thay được trong test).
-final calendarProvider = FutureProvider.autoDispose<CalendarData>(
-  (ref) => ref.watch(calendarRepositoryProvider).load(ref.watch(clockProvider)()),
+const maxEventTitle = 120;
+
+/// Kiểm tên sự kiện đã cắt khoảng trắng đầu/cuối: không rỗng, tối đa [maxEventTitle] ký tự (đếm theo ký tự). null = hợp lệ.
+String? validateEventTitle(String raw) {
+  final t = raw.trim();
+  if (t.isEmpty) return 'Nhập tên sự kiện trước khi lưu.';
+  if (t.runes.length > maxEventTitle) return 'Tên tối đa $maxEventTitle ký tự, đang dư ${t.runes.length - maxEventTitle}';
+  return null;
+}
+
+/// Sự kiện đã tải về máy quanh "hôm nay" (đồng hồ thay được trong test) và là NGUỒN DUY NHẤT cho các màn lịch.
+/// Cùng quy ước với TagsNotifier: cập nhật lạc quan, hoàn lại khi repository lỗi, kiểm tên và quyền (editor+) trong notifier.
+class CalendarNotifier extends AsyncNotifier<CalendarData> {
+  int _pending = 0;
+
+  @override
+  Future<CalendarData> build() => ref.watch(calendarRepositoryProvider).load(ref.watch(clockProvider)());
+
+  List<CalendarEvent> get _events => state.asData?.value.events ?? const [];
+
+  /// Tạo sự kiện có giờ. [startUtc]/[endUtc] đã đổi từ giờ tường của người xem; [tz] là múi giờ của sự kiện.
+  Future<CalendarEvent> createTimed({required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0}) async {
+    if (!ref.read(currentRoleProvider).canEdit) throw const CalendarException('Bạn không có quyền tạo sự kiện');
+    final err = validateEventTitle(title);
+    if (err != null) throw CalendarException(err);
+    if (!endUtc.isAfter(startUtc)) throw const CalendarException('Giờ kết thúc phải sau giờ bắt đầu.');
+    final data = state.asData?.value;
+    if (data == null) throw const CalendarException('Lịch chưa tải xong, thử lại sau giây lát.');
+    final draft = CalendarEvent.timed(id: 'pending-${++_pending}', title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex);
+    state = AsyncData(data.copyWith(events: [..._events, draft]));
+    try {
+      final saved = await ref.read(calendarRepositoryProvider).createEvent(draft);
+      // Ghép vào danh sách hiện tại (có thể đã đổi trong lúc chờ): thay bản tạm bằng bản đã lưu.
+      final cur = state.asData?.value ?? data;
+      state = AsyncData(cur.copyWith(events: [for (final e in cur.events) e.id == draft.id ? saved : e]));
+      return saved;
+    } on CalendarException {
+      _rollback(draft.id);
+      rethrow;
+    } catch (_) {
+      _rollback(draft.id);
+      throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+    }
+  }
+
+  void _rollback(String id) {
+    final cur = state.asData?.value;
+    if (cur != null) state = AsyncData(cur.copyWith(events: [for (final e in cur.events) if (e.id != id) e]));
+  }
+}
+
+final calendarProvider = AsyncNotifierProvider.autoDispose<CalendarNotifier, CalendarData>(
+  CalendarNotifier.new,
   retry: (_, _) => null,
   // Để ProviderScope lồng nhau (kịch bản debug) ghi đè được repository.
   dependencies: [calendarRepositoryProvider],

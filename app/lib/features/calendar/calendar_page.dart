@@ -16,6 +16,7 @@ import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
 import '../../core/theme/app_motion.dart';
+import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 
 /// SCR-CAL-MONTH — lịch tháng: vuốt ngang đổi tháng, chạm ngày để xem trước, nút Hôm nay.
@@ -185,7 +186,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                   itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
                 ),
               ),
-              _Drawer(day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.go('/calendar/day?d=${dateKey(_selected)}'), onAdd: () => _toast('Tạo sự kiện sẽ có ở bước sau')),
+              _Drawer(day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.go('/calendar/day?d=${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
             ],
           ]),
           if (state == null && canEdit)
@@ -196,7 +197,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                 button: true,
                 label: 'Tạo sự kiện',
                 child: GestureDetector(
-                  onTap: () => _toast('Tạo sự kiện sẽ có ở bước sau'),
+                  onTap: () => showQuickEvent(context, day: _selected),
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),

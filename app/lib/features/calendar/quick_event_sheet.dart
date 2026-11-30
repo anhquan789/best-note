@@ -1,0 +1,244 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/state/haptics.dart';
+import '../../core/state/now.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/calendar_dates.dart';
+import '../../core/utils/quick_parse.dart';
+import '../../core/utils/zoned_time.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../data/providers/calendar_providers.dart';
+import '../../data/repositories/calendar_repository.dart';
+import 'calendar_strings.dart';
+
+/// SCR-CAL-QUICK — sheet tạo sự kiện nhanh: gõ tự nhiên ("Họp 3pm mai"), app hiểu ngày và giờ, chọn thời lượng rồi Lưu.
+/// [day] là ngày đang xem (mặc định khi câu gõ không nói ngày). Người chỉ xem thấy thông báo không có quyền.
+/// TODO(M4): "Thêm chi tiết", chọn giờ và múi giờ chi tiết (SCR-CAL-EDIT/TIME/TZ), nháp giữa các màn.
+Future<void> showQuickEvent(BuildContext context, {required DateTime day}) {
+  final container = ProviderScope.containerOf(context);
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useRootNavigator: true,
+    backgroundColor: context.tokens.surface,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
+    // Sheet nằm ngoài cây của trang nên mang theo container (kể cả ProviderScope lồng nhau của kịch bản debug).
+    builder: (_) => UncontrolledProviderScope(container: container, child: QuickEventSheet(day: day, messenger: ScaffoldMessenger.of(context))),
+  );
+}
+
+class QuickEventSheet extends ConsumerStatefulWidget {
+  const QuickEventSheet({super.key, required this.day, required this.messenger});
+  final DateTime day;
+  final ScaffoldMessengerState messenger;
+
+  @override
+  ConsumerState<QuickEventSheet> createState() => _QuickEventSheetState();
+}
+
+class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
+  static const _durations = [15, 30, 60, 120];
+
+  final _ctrl = TextEditingController();
+  late DateTime _baseDay;
+  late final int _baseStart;
+  int _duration = 60;
+  bool _dayOverride = false, _busy = false;
+  String? _error, _note;
+
+  @override
+  void initState() {
+    super.initState();
+    _baseDay = dayOf(widget.day);
+    final now = ref.read(nowProvider);
+    // Giờ tròn nửa tiếng kế tiếp nếu đang xem hôm nay, ngược lại 09:00.
+    _baseStart = sameDay(_baseDay, now) ? (((now.hour * 60 + now.minute) / 30).ceil() * 30).clamp(0, 23 * 60 + 30) : 9 * 60;
+    _ctrl.addListener(() => setState(() => _error = null));
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  QuickParse get _parsed => parseQuick(_ctrl.text);
+
+  DateTime get _date {
+    final p = _parsed;
+    final today = dayOf(ref.read(nowProvider));
+    if (!_dayOverride) {
+      if (p.dayOffset != null) return addDays(today, p.dayOffset!);
+      if (p.weekday != null) return addDays(today, daysUntilWeekday(today, p.weekday!));
+    }
+    return _baseDay;
+  }
+
+  int get _start => _parsed.startMinutes ?? _baseStart;
+  int get _dur => (_start + _duration > 1440) ? 1440 - _start : _duration;
+
+  /// Chạm chip ngày: chuyển lần lượt các ngày kế tiếp trong 7 ngày (như prototype), ghi đè ngày trong câu gõ.
+  void _cycleDay() {
+    final today = dayOf(ref.read(nowProvider));
+    var n = _date.difference(today).inDays + 1;
+    if (n > 6 || n < 0) n = 0;
+    setState(() {
+      _baseDay = addDays(today, n);
+      _dayOverride = true;
+    });
+  }
+
+  Future<void> _save() async {
+    final p = _parsed;
+    final err = validateEventTitle(p.title);
+    if (err != null) {
+      setState(() => _error = err);
+      return;
+    }
+    final tz = ref.read(viewerTzProvider);
+    final d = _date;
+    final startUtc = utcFromWall(DateTime(d.year, d.month, d.day, _start ~/ 60, _start % 60), tz);
+    final offline = ref.read(offlineProvider);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final saved = await ref.read(calendarProvider.notifier).createTimed(title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: tz);
+      ref.read(hapticsProvider).success();
+      widget.messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(offline ? CalendarStrings.quickSavedOffline() : CalendarStrings.quickCreated(saved.title))));
+      if (mounted) Navigator.of(context).pop();
+    } on CalendarException catch (e) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = e.message;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final labels = ref.watch(calendarLabelsProvider);
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final offline = ref.watch(offlineProvider);
+    final today = dayOf(ref.watch(nowProvider.select(dayOf)));
+    final p = _parsed;
+    final date = _date;
+    final rel = labels.relativeDay(date.difference(today).inDays);
+    final end = _start + _dur;
+    Widget chip(String icon, String text, VoidCallback onTap, {bool parsed = false, String? label}) => Semantics(
+          button: true,
+          label: label ?? text,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
+              decoration: BoxDecoration(color: parsed ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: parsed ? Border.all(color: t.primary) : null),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                AppIcon.sm(icon, color: parsed ? t.primary : t.ink2),
+                const SizedBox(width: 6),
+                Flexible(child: Text(text, style: ts(parsed ? t.primary : t.ink, 14, w: FontWeight.w600))),
+              ]),
+            ),
+          ),
+        );
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
+          const SizedBox(height: 12),
+          Text(CalendarStrings.quickTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: 12),
+          if (offline) ...[NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.quickOffline), const SizedBox(height: 12)],
+          if (!canEdit)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
+              decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+              child: Row(children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: 12), Expanded(child: Text(CalendarStrings.quickLocked, style: ts(t.ink2, 14, h: 1.4)))]),
+            )
+          else ...[
+            Text(CalendarStrings.quickField, style: ts(t.ink2, 14, w: FontWeight.w600)),
+            const SizedBox(height: 8),
+            Container(
+              constraints: const BoxConstraints(minHeight: 52),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: _error == null ? t.line : t.danger, width: 1.5)),
+              alignment: Alignment.centerLeft,
+              child: TextField(
+                controller: _ctrl,
+                enabled: !_busy,
+                autofocus: false,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _save(),
+                style: ts(t.ink, 16),
+                decoration: InputDecoration.collapsed(hintText: CalendarStrings.quickHint, hintStyle: ts(t.ink3, 16)),
+              ),
+            ),
+            if (_error != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(_error!, style: ts(t.danger, 12))),
+            const SizedBox(height: 8),
+            Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+              Text(CalendarStrings.quickTry, style: ts(t.ink3, 12)),
+              for (final ex in const [CalendarStrings.quickExample1, CalendarStrings.quickExample2])
+                Semantics(
+                  button: true,
+                  label: ex,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _ctrl.text = ex,
+                    child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: Center(widthFactor: 1, child: Text(ex, style: ts(t.primary, 12, w: FontWeight.w700))))),
+                  ),
+                ),
+            ]),
+            const SizedBox(height: 4),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              chip(p.hasDay && !_dayOverride ? 'sparkle' : 'calendar', '${labels.dayLabel(date)}${rel.isEmpty ? '' : ' · $rel'}', _cycleDay, parsed: p.hasDay && !_dayOverride, label: labels.dayLabel(date)),
+              chip(p.hasTime ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', () => setState(() => _note = CalendarStrings.quickTimeSoon), parsed: p.hasTime),
+              chip('globe', ref.watch(viewerTzProvider), () => setState(() => _note = CalendarStrings.quickTimeSoon)),
+            ]),
+            if (_note != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_note!, style: ts(t.ink3, 12))),
+            const SizedBox(height: 16),
+            Text(CalendarStrings.quickEndsAfter, style: ts(t.ink2, 14, w: FontWeight.w600)),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final m in _durations)
+                Semantics(
+                  button: true,
+                  selected: _duration == m,
+                  label: labels.duration(m),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _duration = m),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 44, minWidth: 64),
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
+                      decoration: BoxDecoration(color: _duration == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: _duration == m ? Border.all(color: t.primary) : null),
+                      // widthFactor: 1 giữ chip ôm sát chữ (Container có alignment sẽ giãn hết bề ngang trong Wrap).
+                      child: Center(widthFactor: 1, child: Text(CalendarStrings.durationLabel(m), style: ts(_duration == m ? t.primary : t.ink, 14, w: FontWeight.w600))),
+                    ),
+                  ),
+                ),
+            ]),
+          ],
+          const SizedBox(height: 20),
+          Row(children: [
+            Expanded(child: PillButton(label: CalendarStrings.quickMore, kind: BtnKind.outline, onTap: canEdit && !_busy ? () => setState(() => _note = CalendarStrings.quickDetailSoon) : null)),
+            if (canEdit) ...[const SizedBox(width: 12), Expanded(child: PillButton(label: _busy ? '…' : CalendarStrings.quickSave, leading: _busy ? null : 'check', onTap: _busy ? null : _save))],
+          ]),
+        ]),
+      ),
+    );
+  }
+}

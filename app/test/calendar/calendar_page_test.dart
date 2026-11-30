@@ -191,12 +191,13 @@ void main() {
     expect(find.text('Thêm'), findsNothing);
   });
 
-  testWidgets('người chỉnh sửa thấy nút tạo; bấm báo tạm thời chưa có', (tester) async {
+  testWidgets('người chỉnh sửa thấy nút tạo; bấm mở sheet tạo sự kiện nhanh', (tester) async {
     await pump(tester);
     await tester.tap(find.bySemanticsLabel('Tạo sự kiện'));
-    await tester.pump();
-    expect(find.text('Tạo sự kiện sẽ có ở bước sau'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Sự kiện mới'), findsOneWidget);
   });
+
 
   testWidgets('ngoại tuyến: banner kèm "Chi tiết"', (tester) async {
     await pump(tester, offline: true);
