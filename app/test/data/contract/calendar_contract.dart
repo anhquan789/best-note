@@ -30,13 +30,29 @@ void calendarContract(String label, CalendarRepository Function() factory) {
       expect(e.allDay, isFalse);
     });
 
-    test('tạo cùng id hai lần (gửi lại) không tạo trùng, giữ nội dung mới nhất, revision không giảm', () async {
+    test('tạo cùng id hai lần (gửi lại) không tạo trùng, không ghi đè và trả về đúng bản đang lưu', () async {
       final first = await repo.createEvent(_timed('a', title: 'Cũ'));
       final second = await repo.createEvent(_timed('a', title: 'Mới'));
       final items = await _events(repo);
       expect(items, hasLength(1));
-      expect(items.single.title, 'Mới');
-      expect(second.revision, greaterThanOrEqualTo(first.revision));
+      expect(items.single.title, 'Cũ');
+      expect(second.title, 'Cũ');
+      expect(second.revision, first.revision);
+    });
+
+    test('gửi lại createEvent sau khi đã sửa lên revision 2: vẫn là bản revision 2, không mất thay đổi', () async {
+      final a = _timed('a', title: 'Gốc');
+      final v1 = await repo.createEvent(a);
+      final v2 = await repo.updateEvent(v1.copyWith(title: 'Đã sửa'));
+      expect(v2.revision, v1.revision + 1);
+      final replay = await repo.createEvent(a); // hàng đợi phát lại lệnh tạo ban đầu
+      expect(replay.title, 'Đã sửa');
+      expect(replay.revision, v2.revision);
+      final stored = (await _events(repo)).single;
+      expect(stored.title, 'Đã sửa');
+      expect(stored.revision, v2.revision);
+      final v3 = await repo.updateEvent(stored.copyWith(title: 'Lần 3'));
+      expect(v3.revision, v2.revision + 1);
     });
 
     test('sự kiện cả ngày nhiều ngày giữ nguyên ngày bắt đầu/kết thúc', () async {
