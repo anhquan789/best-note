@@ -1,3 +1,5 @@
+// coverage:ignore-file
+// Khai báo lược đồ (Drift): không có logic chạy lúc runtime; tính đúng đắn được kiểm bằng migration_test và file schema.
 import 'package:drift/drift.dart';
 
 // Lược đồ DB cục bộ (Drift). Đổi schema: tăng AppDatabase.schemaVersion, thêm bước migration, chạy
