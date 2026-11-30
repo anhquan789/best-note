@@ -60,6 +60,8 @@ class CalendarData {
   final List<CalendarEvent> events;
   final DateTime from, to;
 
+  CalendarData copyWith({List<CalendarEvent>? events}) => CalendarData(events: events ?? this.events, from: from, to: to);
+
   bool loaded(DateTime day) => !DateTime(day.year, day.month, day.day).isBefore(from) && !DateTime(day.year, day.month, day.day).isAfter(to);
 
   /// Sự kiện của ngày [day] theo múi giờ người xem [tz]: cả ngày trước, rồi theo giờ bắt đầu.

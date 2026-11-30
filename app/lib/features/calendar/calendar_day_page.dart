@@ -16,6 +16,7 @@ import '../../data/fake/fake_calendar_repository.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
+import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'widgets/hour_grid.dart';
 
@@ -173,7 +174,7 @@ class _DayViewState extends ConsumerState<_DayView> {
                 button: true,
                 label: 'Tạo sự kiện',
                 child: GestureDetector(
-                  onTap: () => _toast('Tạo sự kiện sẽ có ở bước sau'),
+                  onTap: () => showQuickEvent(context, day: _selected),
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),

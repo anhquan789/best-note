@@ -28,7 +28,7 @@ Future<void> pump(WidgetTester tester, FakeClock clock, {DateTime? initialDay}) 
   // ProviderScope sở hữu container: gỡ cây thì hủy hẹn giờ của nowProvider.
   await tester.pumpWidget(ProviderScope(
     overrides: [
-      calendarRepositoryProvider.overrideWithValue(const FakeCalendarRepository()),
+      calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository()),
       clockProvider.overrideWithValue(() => clock.now),
       currentRoleProvider.overrideWith(_Role.new),
     ],

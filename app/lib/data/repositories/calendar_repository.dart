@@ -5,6 +5,10 @@ import '../models/calendar_event.dart';
 abstract class CalendarRepository {
   /// Tải sự kiện quanh [around] (mặc định ±2 tháng đã có trên máy).
   Future<CalendarData> load(DateTime around);
+
+  /// Lưu sự kiện; `draft.id` là mã thật do máy khách sinh (UUID) nên lệnh này IDEMPOTENT: gọi lại cùng id là upsert, không tạo trùng
+  /// (người dùng bấm Lưu lại sau khi mất mạng, hàng đợi offline phát lại). Trả về sự kiện đã lưu. Lỗi: [CalendarException].
+  Future<CalendarEvent> createEvent(CalendarEvent draft);
 }
 
 class CalendarException implements Exception {

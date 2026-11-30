@@ -77,6 +77,8 @@ class _FixedRepo implements CalendarRepository {
   final List<CalendarEvent> events;
   @override
   Future<CalendarData> load(DateTime around) async => CalendarData(events: events, from: DateTime(2026, 8, 1), to: DateTime(2027, 6, 30));
+  @override
+  Future<CalendarEvent> createEvent(CalendarEvent draft) async => draft;
 }
 
 Future<void> pumpEvents(WidgetTester tester, List<CalendarEvent> events, FakeClock clock) async {

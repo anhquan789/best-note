@@ -18,6 +18,7 @@ import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
 import 'calendar_strings.dart';
+import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 
 /// SCR-CAL-AGENDA — lịch dạng danh sách: nhóm theo ngày (chỉ ngày có sự kiện, hôm nay luôn hiện), cuộn vô hạn xuống tối đa 150 ngày,
@@ -245,7 +246,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                           art: const ToneArt(icon: 'calendar', tone: NoteTone.info),
                           title: CalendarStrings.emptyTitle,
                           text: CalendarStrings.emptyText,
-                          actions: [if (canEdit) PillButton(label: CalendarStrings.createEvent, leading: 'plus', expand: false, onTap: () => _toast(CalendarStrings.createSoon))],
+                          actions: [if (canEdit) PillButton(label: CalendarStrings.createEvent, leading: 'plus', expand: false, onTap: () => showQuickEvent(context, day: _selected))],
                         ),
                       )
                     : CustomScrollView(
@@ -308,7 +309,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                 button: true,
                 label: CalendarStrings.createEvent,
                 child: GestureDetector(
-                  onTap: () => _toast(CalendarStrings.createSoon),
+                  onTap: () => showQuickEvent(context, day: _selected),
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
