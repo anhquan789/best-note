@@ -1,8 +1,10 @@
 import 'package:best_note/core/router/app_page.dart';
+import 'package:best_note/core/state/haptics.dart';
 import 'package:best_note/core/theme/app_motion.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -147,15 +149,15 @@ void main() {
     });
   });
 
-  group('chuyển trang (AppPage qua appRoute)', () {
-    Future<GoRouter> pumpRouter(WidgetTester tester, {required bool reduce}) async {
+  group('chuyển trang (appRoute)', () {
+    Future<GoRouter> pumpRouter(WidgetTester tester, {required bool reduce, TargetPlatform? platform}) async {
       final router = GoRouter(routes: [
         appRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('A'))),
         appRoute(path: '/b', builder: (_, _) => const Scaffold(body: Text('B'))),
       ]);
       addTearDown(router.dispose);
       await tester.pumpWidget(MaterialApp.router(
-        theme: buildTheme(Brightness.light),
+        theme: buildTheme(Brightness.light).copyWith(platform: platform),
         routerConfig: router,
         builder: (context, c) => MediaQuery(data: MediaQuery.of(context).copyWith(disableAnimations: reduce), child: c!),
       ));
@@ -164,8 +166,8 @@ void main() {
 
     double opacityOfB(WidgetTester tester) => tester.widget<FadeTransition>(find.ancestor(of: find.text('B'), matching: find.byType(FadeTransition)).first).opacity.value;
 
-    testWidgets('bình thường: đang mờ dần giữa chừng, xong sau 340 ms', (tester) async {
-      final router = await pumpRouter(tester, reduce: false);
+    testWidgets('Android: mờ dần + trượt theo token, xong sau 340 ms', (tester) async {
+      final router = await pumpRouter(tester, reduce: false, platform: TargetPlatform.android);
       router.push('/b');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
@@ -174,13 +176,92 @@ void main() {
       expect(opacityOfB(tester), 1);
     });
 
-    testWidgets('giảm chuyển động: trang mới hiện đủ ngay sau khung đầu tiên', (tester) async {
-      final router = await pumpRouter(tester, reduce: true);
+    for (final p in [TargetPlatform.android, TargetPlatform.iOS]) {
+      testWidgets('giảm chuyển động ($p): trang mới hiện ngay, quay lại cũng ngay', (tester) async {
+        final router = await pumpRouter(tester, reduce: true, platform: p);
+        router.push('/b');
+        await tester.pump();
+        await tester.pump();
+        expect(find.text('B'), findsOneWidget);
+        expect(tester.hasRunningAnimations, isFalse);
+        router.pop();
+        await tester.pump();
+        await tester.pump();
+        expect(find.text('B'), findsNothing);
+      });
+    }
+
+    testWidgets('iOS: vuốt từ mép trái để quay lại (cử chỉ gốc không bị mất)', (tester) async {
+      final router = await pumpRouter(tester, reduce: false, platform: TargetPlatform.iOS);
       router.push('/b');
-      await tester.pump();
-      await tester.pump();
-      expect(opacityOfB(tester), 1);
-      expect(tester.hasRunningAnimations, isFalse);
+      await tester.pumpAndSettle();
+      expect(find.text('B'), findsOneWidget);
+      await tester.dragFrom(const Offset(4, 300), const Offset(600, 0)); // quá nửa chiều rộng thì thoát
+      await tester.pumpAndSettle();
+      expect(find.text('B'), findsNothing);
+      expect(find.text('A'), findsOneWidget);
+    });
+
+    testWidgets('Android: vuốt từ mép trái không tự động quay lại (dùng cử chỉ hệ thống)', (tester) async {
+      final router = await pumpRouter(tester, reduce: false, platform: TargetPlatform.android);
+      router.push('/b');
+      await tester.pumpAndSettle();
+      await tester.dragFrom(const Offset(4, 300), const Offset(600, 0));
+      await tester.pumpAndSettle();
+      expect(find.text('B'), findsOneWidget);
     });
   });
+
+  group('Haptics (có cài đặt tắt rung)', () {
+    Future<List<String>> record(WidgetTester tester, Future<void> Function(ProviderContainer c) body, {bool enabled = true}) async {
+      final calls = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (c) async {
+        if (c.method == 'HapticFeedback.vibrate') calls.add('${c.arguments}');
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      final c = ProviderContainer(overrides: [if (!enabled) hapticsEnabledProvider.overrideWith(() => _HapticsOff())]);
+      addTearDown(c.dispose);
+      await body(c);
+      return calls;
+    }
+
+    testWidgets('mặc định bật: bốn loại rung phát ra', (tester) async {
+      final calls = await record(tester, (c) async {
+        final h = c.read(hapticsProvider);
+        await h.tap();
+        await h.select();
+        await h.success();
+        await h.warning();
+      });
+      expect(calls, ['HapticFeedbackType.lightImpact', 'HapticFeedbackType.selectionClick', 'HapticFeedbackType.mediumImpact', 'HapticFeedbackType.heavyImpact']);
+    });
+
+    testWidgets('tắt rung: không phát gì', (tester) async {
+      final calls = await record(tester, (c) async {
+        final h = c.read(hapticsProvider);
+        await h.tap();
+        await h.select();
+        await h.success();
+        await h.warning();
+      }, enabled: false);
+      expect(calls, isEmpty);
+    });
+
+    testWidgets('đổi cài đặt giữa chừng có hiệu lực ngay', (tester) async {
+      final calls = await record(tester, (c) async {
+        await c.read(hapticsProvider).tap();
+        c.read(hapticsEnabledProvider.notifier).set(false);
+        await c.read(hapticsProvider).tap();
+        c.read(hapticsEnabledProvider.notifier).set(true);
+        await c.read(hapticsProvider).tap();
+      });
+      expect(calls, hasLength(2));
+    });
+  });
+}
+
+class _HapticsOff extends HapticsEnabledNotifier {
+  @override
+  bool build() => false;
 }

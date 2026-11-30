@@ -9,6 +9,7 @@ import '../../core/widgets/app_widgets.dart';
 import 'providers.dart';
 import 'widgets.dart';
 import '../../core/theme/app_motion.dart';
+import '../../core/state/haptics.dart';
 
 /// SCR-WS-CREATE — tạo không gian làm việc: xem trước, tên, màu, biểu tượng; xong thì mời người đầu tiên.
 /// Trạng thái: mặc định, lỗi tên (rỗng / quá 40 ký tự), `limit` (đủ số lượng của gói), ngoại tuyến, đang tạo, lỗi mạng, hoàn tất.
@@ -73,6 +74,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
     try {
       await ref.read(workspaceRepositoryProvider).createWorkspace(name: _ctrl.text.trim(), colorIndex: _color, icon: _icon);
       if (!mounted) return;
+      ref.read(hapticsProvider).success();
       setState(() {
         _busy = false;
         _done = true;
