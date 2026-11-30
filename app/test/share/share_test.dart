@@ -234,7 +234,7 @@ void main() {
     expect(find.textContaining(code.substring(0, 4)), findsOneWidget);
     await tester.tap(find.text('Sao chép liên kết'));
     await tester.pump();
-    expect(clip, 'https://teamnotes.example/n/$code');
+    expect(clip, 'https://${c.read(shareHostProvider)}/n/$code');
     expect(find.text('Đã sao chép'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
     expect(find.text('Sao chép liên kết'), findsOneWidget);
