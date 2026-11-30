@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'app_motion.dart';
 import 'tokens.dart';
 
 ThemeData buildTheme(Brightness brightness) {
@@ -53,7 +54,7 @@ ThemeData buildTheme(Brightness brightness) {
     textTheme: textTheme,
     colorScheme: scheme,
     scaffoldBackgroundColor: t.bg,
-    extensions: [t],
+    extensions: [t, AppMotion.standardSet],
     appBarTheme: AppBarTheme(
       backgroundColor: t.bg,
       foregroundColor: t.ink,

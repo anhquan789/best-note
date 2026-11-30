@@ -28,6 +28,7 @@ import '../../features/trash/trash_page.dart';
 import '../../features/workspace/workspace_routes.dart';
 import 'app_shell.dart';
 import '../state/app_state.dart';
+import 'app_page.dart';
 import 'guards.dart';
 
 /// Luồng mở đầu: /welcome → /login → /intro → /choose → /notes.
@@ -45,28 +46,28 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       ...workspaceRoutes,
-      GoRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
-      GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
-      GoRoute(path: '/consent', builder: (_, _) => const ConsentPage()),
-      GoRoute(path: '/intro', builder: (_, _) => const IntroPage()),
-      GoRoute(path: '/choose', builder: (_, _) => const ChoosePage()),
-      GoRoute(path: '/session-expired', builder: (_, state) => SessionExpiredPage(deleted: state.uri.queryParameters['state'] == 'deleted')),
-      GoRoute(path: '/legal', builder: (_, state) => LegalPage(initialTab: state.uri.queryParameters['tab'] ?? 'privacy')),
-      GoRoute(path: '/delete/info', builder: (_, _) => const DeleteInfoPage()),
-      GoRoute(path: '/delete/owner', builder: (_, _) => const DeleteOwnerPage()),
-      GoRoute(path: '/delete/confirm', builder: (_, _) => const DeleteConfirmPage()),
-      GoRoute(path: '/delete/done', builder: (_, _) => const DeleteDonePage()),
+      appRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
+      appRoute(path: '/login', builder: (_, _) => const LoginPage()),
+      appRoute(path: '/consent', builder: (_, _) => const ConsentPage()),
+      appRoute(path: '/intro', builder: (_, _) => const IntroPage()),
+      appRoute(path: '/choose', builder: (_, _) => const ChoosePage()),
+      appRoute(path: '/session-expired', builder: (_, state) => SessionExpiredPage(deleted: state.uri.queryParameters['state'] == 'deleted')),
+      appRoute(path: '/legal', builder: (_, state) => LegalPage(initialTab: state.uri.queryParameters['tab'] ?? 'privacy')),
+      appRoute(path: '/delete/info', builder: (_, _) => const DeleteInfoPage()),
+      appRoute(path: '/delete/owner', builder: (_, _) => const DeleteOwnerPage()),
+      appRoute(path: '/delete/confirm', builder: (_, _) => const DeleteConfirmPage()),
+      appRoute(path: '/delete/done', builder: (_, _) => const DeleteDonePage()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [
-            GoRoute(
+            appRoute(
               path: '/notes',
               builder: (_, state) => NotesPage(scenario: state.uri.queryParameters['state'] ?? '', initialFilter: state.uri.queryParameters['filter'] ?? 'all'),
               routes: [
-                GoRoute(path: 'new', builder: (_, _) => const NewNotePage()),
-                GoRoute(path: 'templates', builder: (_, _) => const TemplatesPage()),
-                GoRoute(
+                appRoute(path: 'new', builder: (_, _) => const NewNotePage()),
+                appRoute(path: 'templates', builder: (_, _) => const TemplatesPage()),
+                appRoute(
                   path: 'editor',
                   // Chặn cả liên kết sâu: người không có quyền sửa không vào được trình soạn thảo "ghi chú mới".
                   // TODO(M2-C): trình soạn thảo thật phải tự kiểm quyền và Security Rules vẫn là kiểm soát thật.
@@ -77,26 +78,26 @@ final routerProvider = Provider<GoRouter>((ref) {
                     templateId: state.uri.queryParameters['tpl'] ?? '',
                   ),
                 ),
-                GoRoute(
+                appRoute(
                   path: 'edit/:id',
                   // Đọc được với mọi vai trò (chỉ-đọc cho người xem); sửa bị chặn trong EditorNotifier.
                   builder: (_, state) => EditorRoute(noteId: state.pathParameters['id'] ?? ''),
                 ),
-                GoRoute(path: 'tags', builder: (_, _) => const TagsPage()),
-                GoRoute(path: 'folders', builder: (_, _) => const FoldersPage()),
-                GoRoute(path: 'trash', builder: (_, _) => const TrashPage()),
-                GoRoute(path: 'search', builder: (_, state) => SearchPage(noAccess: kDebugMode && state.uri.queryParameters['state'] == 'noaccess')),
+                appRoute(path: 'tags', builder: (_, _) => const TagsPage()),
+                appRoute(path: 'folders', builder: (_, _) => const FoldersPage()),
+                appRoute(path: 'trash', builder: (_, _) => const TrashPage()),
+                appRoute(path: 'search', builder: (_, state) => SearchPage(noAccess: kDebugMode && state.uri.queryParameters['state'] == 'noaccess')),
               ],
             ),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: '/calendar', builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '')),
+            appRoute(path: '/calendar', builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '')),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(
+            appRoute(
               path: '/settings',
               builder: (_, _) => const SettingsPage(),
-              routes: [GoRoute(path: 'profile', builder: (_, _) => const ProfilePage())],
+              routes: [appRoute(path: 'profile', builder: (_, _) => const ProfilePage())],
             ),
           ]),
         ],
