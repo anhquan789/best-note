@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
+import '../../core/state/now.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/widgets/app_icon.dart';
@@ -50,7 +51,6 @@ class _WeekView extends ConsumerStatefulWidget {
 }
 
 class _WeekViewState extends ConsumerState<_WeekView> {
-  late final DateTime _today;
   late DateTime _selected;
   late final ScrollController _scroll;
   bool _scrolled = false;
@@ -58,8 +58,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
   @override
   void initState() {
     super.initState();
-    _today = dayOf(ref.read(clockProvider)());
-    _selected = dayOf(widget.initialDay ?? _today);
+    _selected = dayOf(widget.initialDay ?? ref.read(nowProvider));
     _scroll = ScrollController();
   }
 
@@ -71,8 +70,11 @@ class _WeekViewState extends ConsumerState<_WeekView> {
 
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
+  /// "Hôm nay" và "bây giờ" lấy từ [nowProvider] (cập nhật mỗi phút, qua nửa đêm đổi ngày).
+  DateTime get _today => dayOf(ref.read(nowProvider));
+
   int _nowMinutes() {
-    final n = ref.read(clockProvider)();
+    final n = ref.read(nowProvider);
     return n.hour * 60 + n.minute;
   }
 
@@ -101,6 +103,11 @@ class _WeekViewState extends ConsumerState<_WeekView> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    ref.watch(nowProvider);
+    // Qua nửa đêm: nếu đang chọn đúng "hôm nay" cũ thì theo sang ngày mới (tuần tự đổi nếu sang tuần mới); chọn ngày khác thì giữ nguyên.
+    ref.listen(nowProvider, (prev, next) {
+      if (prev != null && !sameDay(prev, next) && sameDay(_selected, prev)) setState(() => _selected = dayOf(next));
+    });
     final data = ref.watch(calendarProvider);
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
