@@ -7,27 +7,36 @@ import '../../core/utils/zoned_time.dart';
 /// - Có giờ ([CalendarEvent.timed]): thời điểm UTC [startUtc] đến [endUtc] (loại trừ) kèm tên múi giờ IANA [tz]
 ///   của sự kiện; giờ hiển thị đổi theo múi giờ người xem.
 class CalendarEvent {
-  const CalendarEvent._({required this.id, required this.title, required this.colorIndex, required this.noteId, this.startDate, this.endDate, this.startUtc, this.endUtc, this.tz});
+  const CalendarEvent._({required this.id, required this.title, required this.colorIndex, required this.noteId, this.revision = 0, this.startDate, this.endDate, this.startUtc, this.endUtc, this.tz});
 
-  factory CalendarEvent.allDay({required String id, required String title, required DateTime startDate, DateTime? endDate, int colorIndex = 0, String noteId = ''}) {
+  factory CalendarEvent.allDay({required String id, required String title, required DateTime startDate, DateTime? endDate, int colorIndex = 0, String noteId = '', int revision = 0}) {
     DateTime plain(DateTime d) => DateTime.utc(d.year, d.month, d.day);
     final s = plain(startDate), e = plain(endDate ?? startDate);
     assert(!e.isBefore(s), 'endDate (bao gồm) không được trước startDate');
-    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, startDate: s, endDate: e.isBefore(s) ? s : e);
+    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startDate: s, endDate: e.isBefore(s) ? s : e);
   }
 
-  factory CalendarEvent.timed({required String id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, String noteId = ''}) {
+  factory CalendarEvent.timed({required String id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, String noteId = '', int revision = 0}) {
     final s = startUtc.toUtc(), e = endUtc.toUtc();
     assert(!e.isBefore(s), 'endUtc không được trước startUtc');
-    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, startUtc: s, endUtc: e.isBefore(s) ? s : e, tz: tz);
+    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startUtc: s, endUtc: e.isBefore(s) ? s : e, tz: tz);
   }
 
   final String id, title, noteId;
   final int colorIndex;
+
+  /// Số phiên bản do máy chủ/kho cục bộ cấp (tăng mỗi lần ghi). Sửa/xóa kèm revision đã thấy; revision cũ là xung đột
+  /// ([CalendarException.conflict]) chứ không ghi đè im lặng, như `NoteDocument.revision`. 0 = chưa từng được lưu.
+  final int revision;
   final DateTime? startDate, endDate, startUtc, endUtc;
   final String? tz;
 
   bool get allDay => startDate != null;
+
+  /// Bản sao đổi tên, màu, ghi chú gắn hoặc revision (giữ nguyên dạng cả ngày/có giờ và thời gian).
+  CalendarEvent copyWith({String? title, int? colorIndex, String? noteId, int? revision}) => allDay
+      ? CalendarEvent.allDay(id: id, title: title ?? this.title, startDate: startDate!, endDate: endDate, colorIndex: colorIndex ?? this.colorIndex, noteId: noteId ?? this.noteId, revision: revision ?? this.revision)
+      : CalendarEvent.timed(id: id, title: title ?? this.title, startUtc: startUtc!, endUtc: endUtc!, tz: tz!, colorIndex: colorIndex ?? this.colorIndex, noteId: noteId ?? this.noteId, revision: revision ?? this.revision);
 
   /// Giờ bắt đầu / kết thúc theo đồng hồ tường của múi giờ người xem [viewerTz]; chỉ dùng cho sự kiện có giờ.
   DateTime startIn(String viewerTz) => wallTime(startUtc!, viewerTz);
@@ -59,6 +68,13 @@ class CalendarData {
   const CalendarData({required this.events, required this.from, required this.to});
   final List<CalendarEvent> events;
   final DateTime from, to;
+
+  CalendarEvent? eventById(String id) {
+    for (final e in events) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
 
   CalendarData copyWith({List<CalendarEvent>? events}) => CalendarData(events: events ?? this.events, from: from, to: to);
 

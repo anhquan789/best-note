@@ -24,6 +24,7 @@ class HourGrid extends StatelessWidget {
     this.dense = false,
     this.selected,
     this.onSelectDay,
+    this.onTapEvent,
   });
 
   final ScrollController controller;
@@ -45,6 +46,9 @@ class HourGrid extends StatelessWidget {
   /// Có [onSelectDay] thì hiện hàng tiêu đề ngày và chạm vào để chọn.
   final DateTime? selected;
   final ValueChanged<DateTime>? onSelectDay;
+
+  /// Chạm một khối sự kiện (mở chi tiết).
+  final ValueChanged<String>? onTapEvent;
 
   @override
   Widget build(BuildContext context) {
@@ -140,7 +144,7 @@ class HourGrid extends StatelessWidget {
                       width: colW / s.columns - 2,
                       top: s.startMin / 60 * hh,
                       height: (s.endMin - s.startMin) / 60 * hh,
-                      child: _EventBlock(slot: s, tz: tz, labels: labels, detail: detail, fill: mix(s.event.colorIndex), bar: palette[s.event.colorIndex % palette.length]),
+                      child: _EventBlock(onTap: onTapEvent == null ? null : () => onTapEvent!(s.event.id), slot: s, tz: tz, labels: labels, detail: detail, fill: mix(s.event.colorIndex), bar: palette[s.event.colorIndex % palette.length]),
                     ),
                 if (todayCol >= 0)
                   Positioned(
@@ -159,7 +163,8 @@ class HourGrid extends StatelessWidget {
 }
 
 class _EventBlock extends StatelessWidget {
-  const _EventBlock({required this.slot, required this.tz, required this.labels, required this.detail, required this.fill, required this.bar});
+  const _EventBlock({required this.onTap, required this.slot, required this.tz, required this.labels, required this.detail, required this.fill, required this.bar});
+  final VoidCallback? onTap;
   final DaySlot slot;
   final String tz;
   final CalendarLabels labels;
@@ -174,7 +179,10 @@ class _EventBlock extends StatelessWidget {
     return Semantics(
       button: true,
       label: '${e.title}, $time',
-      child: ClipRRect(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: ColoredBox(
           color: fill,
@@ -195,6 +203,7 @@ class _EventBlock extends StatelessWidget {
               ),
             ),
           ]),
+        ),
         ),
       ),
     );

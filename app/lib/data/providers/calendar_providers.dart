@@ -46,21 +46,104 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     try {
       final saved = await ref.read(calendarRepositoryProvider).createEvent(draft);
       // Ghép vào danh sách hiện tại (có thể đã đổi trong lúc chờ): thay bản nháp bằng bản đã lưu (cùng id).
-      final cur = state.asData?.value ?? data;
-      state = AsyncData(cur.copyWith(events: [for (final e in cur.events) e.id == draft.id ? saved : e]));
+      _swap(draft, saved);
       return saved;
     } on CalendarException {
-      _rollback(draft.id);
+      _swap(draft, null);
       rethrow;
     } catch (_) {
-      _rollback(draft.id);
+      _swap(draft, null);
       throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
     }
   }
 
-  void _rollback(String id) {
+  /// Sửa sự kiện [next] (cùng id với bản đang có; `next.revision` là revision người dùng đã thấy). Kiểm quyền, tên và (sự kiện có giờ)
+  /// giờ kết thúc ngay trong notifier; cập nhật lạc quan, hoàn lại về bản cũ khi repository lỗi.
+  /// Bản đã được sửa ở nơi khác: ném [CalendarException.conflict] và danh sách quay về bản mới (`remote`), giao diện giữ bản của người dùng
+  /// để họ chọn "Giữ bản của tôi" (gọi lại với `next.copyWith(revision: remote.revision)`) hoặc "Dùng bản mới".
+  Future<CalendarEvent> edit(CalendarEvent next) async {
+    _requireEdit('sửa');
+    final err = validateEventTitle(next.title);
+    if (err != null) throw CalendarException(err);
+    if (!next.allDay && !next.endUtc!.isAfter(next.startUtc!)) throw const CalendarException('Giờ kết thúc phải sau giờ bắt đầu.');
+    final data = state.asData?.value;
+    final before = data?.eventById(next.id);
+    if (data == null || before == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    final clean = next.copyWith(title: next.title.trim());
+    state = AsyncData(data.copyWith(events: [for (final e in data.events) e.id == next.id ? clean : e]));
+    try {
+      final saved = await ref.read(calendarRepositoryProvider).updateEvent(clean);
+      _swap(clean, saved);
+      return saved;
+    } on CalendarException catch (e) {
+      _swap(clean, e.remote ?? before);
+      rethrow;
+    } catch (_) {
+      _swap(clean, before);
+      throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+    }
+  }
+
+  /// Xóa sự kiện [id]; trả về sự kiện đã xóa để giao diện cho "Hoàn tác" ([restore]). Lạc quan, hoàn lại khi lỗi.
+  /// Gửi kèm revision đã thấy ([revision] mặc định là bản đang có): bản đã bị sửa ở nơi khác thì ném [CalendarException.conflict]
+  /// và KHÔNG xóa (danh sách quay về bản mới).
+  Future<CalendarEvent> delete(String id, {int? revision}) async {
+    _requireEdit('xóa');
+    final data = state.asData?.value;
+    final removed = data?.eventById(id);
+    if (data == null || removed == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    state = AsyncData(data.copyWith(events: [for (final e in data.events) if (e.id != id) e]));
+    try {
+      await ref.read(calendarRepositoryProvider).deleteEvent(id, revision: revision ?? removed.revision);
+      return removed;
+    } on CalendarException catch (e) {
+      _readdIfAbsent(e.remote ?? removed);
+      rethrow;
+    } catch (_) {
+      _readdIfAbsent(removed);
+      throw const CalendarException('Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.');
+    }
+  }
+
+  /// Hoàn tác xóa: thêm lại đúng sự kiện (cùng id) nên idempotent ở repository.
+  Future<void> restore(CalendarEvent event) async {
+    _requireEdit('khôi phục');
+    _readd(event);
+    try {
+      // Dùng bản đã lưu (revision mới) để lần sửa kế tiếp không bị coi là xung đột với chính mình.
+      _swap(event, await ref.read(calendarRepositoryProvider).createEvent(event));
+    } on CalendarException {
+      _swap(event, null);
+      rethrow;
+    } catch (_) {
+      _swap(event, null);
+      throw const CalendarException('Không khôi phục được sự kiện. Kiểm tra mạng rồi thử lại.');
+    }
+  }
+
+  void _requireEdit(String verb) {
+    if (!ref.read(currentRoleProvider).canEdit) throw CalendarException('Bạn không có quyền $verb sự kiện');
+  }
+
+  /// Thay [expected] bằng [replacement] (null = bỏ) CHỈ khi trong danh sách hiện tại sự kiện đó vẫn đúng là [expected] (cùng đối tượng).
+  /// Nếu trong lúc chờ có thay đổi khác lên sự kiện này (sửa tiếp, đồng bộ về bản mới) thì giữ bản hiện tại, không ghi đè/hoàn lại nhầm.
+  void _swap(CalendarEvent expected, CalendarEvent? replacement) {
     final cur = state.asData?.value;
-    if (cur != null) state = AsyncData(cur.copyWith(events: [for (final e in cur.events) if (e.id != id) e]));
+    if (cur == null) return;
+    final now = cur.eventById(expected.id);
+    if (!identical(now, expected)) return;
+    state = AsyncData(cur.copyWith(events: [for (final e in cur.events) if (e.id != expected.id) e else ?replacement]));
+  }
+
+  /// Thêm lại [e] sau khi xóa lỗi, trừ khi sự kiện đó đã có mặt trở lại (ví dụ đồng bộ vừa đưa về bản mới).
+  void _readdIfAbsent(CalendarEvent e) {
+    final cur = state.asData?.value;
+    if (cur != null && cur.eventById(e.id) == null) state = AsyncData(cur.copyWith(events: [...cur.events, e]));
+  }
+
+  void _readd(CalendarEvent e) {
+    final cur = state.asData?.value;
+    if (cur != null) state = AsyncData(cur.copyWith(events: [for (final x in cur.events) if (x.id != e.id) x, e]));
   }
 }
 

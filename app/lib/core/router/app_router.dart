@@ -17,6 +17,8 @@ import '../../features/auth/session_expired_page.dart';
 import '../../features/auth/welcome_page.dart';
 import '../utils/calendar_dates.dart';
 import '../../features/calendar/calendar_day_page.dart';
+import '../../features/calendar/calendar_event_edit_page.dart';
+import '../../features/calendar/calendar_event_page.dart';
 import '../../features/calendar/calendar_list_page.dart';
 import '../../features/calendar/calendar_page.dart';
 import '../../features/calendar/calendar_week_page.dart';
@@ -62,7 +64,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       appRoute(path: '/delete/confirm', builder: (_, _) => const DeleteConfirmPage()),
       appRoute(path: '/delete/done', builder: (_, _) => const DeleteDonePage()),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(shell: shell),
+        // Chi tiết/sửa sự kiện là màn toàn trang (prototype `data-shell="none"`): ẩn thanh tab đáy.
+        builder: (context, state, shell) => AppShell(shell: shell, hideNav: state.uri.path.startsWith('/calendar/event')),
         branches: [
           StatefulShellBranch(routes: [
             appRoute(
@@ -99,6 +102,9 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: '/calendar',
               builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d'])),
               routes: [
+                appRoute(path: 'event/:id', builder: (_, state) => CalendarEventPage(eventId: state.pathParameters['id'] ?? ''), routes: [
+                  appRoute(path: 'edit', builder: (_, state) => CalendarEventEditPage(eventId: state.pathParameters['id'] ?? '')),
+                ]),
                 appRoute(path: 'list', builder: (_, state) => CalendarListPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'week', builder: (_, state) => CalendarWeekPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'day', builder: (_, state) => CalendarDayPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),

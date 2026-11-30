@@ -98,7 +98,20 @@ class _ListViewState extends ConsumerState<_ListView> {
     return (ctx.findRenderObject() as RenderBox).localToGlobal(Offset.zero, ancestor: scroller).dy;
   }
 
+  bool _measureScheduled = false;
+
+  /// Listener cuộn chạy TRƯỚC khi bố cục cập nhật nên đo vị trí các nhóm sau khung hình (một lần cho mỗi khung).
   void _onScroll() {
+    if (_scroll.hasClients && _scroll.position.pixels + _scroll.position.viewportDimension > _scroll.position.maxScrollExtent - 260) _more();
+    if (_measureScheduled) return;
+    _measureScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _measureScheduled = false;
+      if (mounted) _measure();
+    });
+  }
+
+  void _measure() {
     if (!_scroll.hasClients) return;
     // Chỉ các nhóm đang được dựng có vị trí; duyệt theo ngày tăng dần.
     String? cur, earliestBuilt;
@@ -123,7 +136,6 @@ class _ListViewState extends ConsumerState<_ListView> {
         _todayAbove = above;
       });
     }
-    if (_scroll.position.pixels + viewport > _scroll.position.maxScrollExtent - 260) _more();
   }
 
   /// Dữ liệu đã nằm trên máy nên thêm ngày ngay, không chờ. TODO(M4): khi cần dữ liệu ngoài khoảng đã tải thì gọi
@@ -139,7 +151,8 @@ class _ListViewState extends ConsumerState<_ListView> {
   void _toDay(DateTime d, {bool animate = false}) {
     final ctx = _groupKeys[dateKey(d)]?.currentContext;
     if (ctx != null) {
-      Scrollable.ensureVisible(ctx, alignment: 0, duration: animate ? context.motion.slow : Duration.zero, curve: AppMotion.standard);
+      // Đo lại khi cuộn xong: thông báo cuộn cuối có thể đến trước khi bố cục ổn định.
+      Scrollable.ensureVisible(ctx, alignment: 0, duration: animate ? context.motion.slow : Duration.zero, curve: AppMotion.standard).then((_) => _measureSoon());
       return;
     }
     setState(() {
@@ -148,10 +161,20 @@ class _ListViewState extends ConsumerState<_ListView> {
       if (!_to.isAfter(d)) _to = addDays(d, 21);
     });
     if (_scroll.hasClients) _scroll.jumpTo(0);
-    // Bố cục mới chỉ có sau khung kế tiếp: cập nhật tiêu đề và nút "Về hôm nay" lúc đó.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _onScroll();
+    // Bố cục mới (đổi neo) chỉ ổn định sau vài khung: đo lại ở hai khung kế tiếp.
+    _measureSoon();
+  }
+
+  void _measureSoon() {
+    final b = WidgetsBinding.instance;
+    b.addPostFrameCallback((_) {
+      if (!mounted) return;
+      b.addPostFrameCallback((_) {
+        if (mounted) _measure();
+      });
+      b.scheduleFrame();
     });
+    b.scheduleFrame();
   }
 
   void _onSwitch(int i) {
@@ -208,7 +231,7 @@ class _ListViewState extends ConsumerState<_ListView> {
     final after = anchor == null ? const <DateTime>[] : days.where((d) => !d.isBefore(anchor)).toList();
     final before = anchor == null ? const <DateTime>[] : days.where((d) => d.isBefore(anchor)).toList().reversed.toList();
 
-    Widget group(DateTime d) => _Group(key: _keyOf(d), day: d, today: today, events: index?.on(d) ?? const [], tz: tz, labels: labels);
+    Widget group(DateTime d) => _Group(onOpen: (id) => context.push('/calendar/event/$id'), key: _keyOf(d), day: d, today: today, events: index?.on(d) ?? const [], tz: tz, labels: labels);
 
     final topDay = _topMonth.isEmpty
         ? _selected
@@ -321,7 +344,8 @@ class _ListViewState extends ConsumerState<_ListView> {
 }
 
 class _Group extends StatelessWidget {
-  const _Group({super.key, required this.day, required this.today, required this.events, required this.tz, required this.labels});
+  final ValueChanged<String> onOpen;
+  const _Group({super.key, required this.onOpen, required this.day, required this.today, required this.events, required this.tz, required this.labels});
   final DateTime day, today;
   final List<CalendarEvent> events;
   final String tz;
@@ -361,7 +385,7 @@ class _Group extends StatelessWidget {
           if (events.isEmpty)
             Padding(padding: const EdgeInsets.all(AppTokens.s4), child: Text(labels.eventCount(0), style: ts(t.ink3, 14)))
           else
-            for (var i = 0; i < events.length; i++) _Row(event: events[i], tz: tz, labels: labels, divider: i > 0),
+            for (var i = 0; i < events.length; i++) _Row(onTap: () => onOpen(events[i].id), event: events[i], tz: tz, labels: labels, divider: i > 0),
         ]),
       ),
     );
@@ -369,7 +393,8 @@ class _Group extends StatelessWidget {
 }
 
 class _Row extends StatelessWidget {
-  const _Row({required this.event, required this.tz, required this.labels, required this.divider});
+  final VoidCallback onTap;
+  const _Row({required this.onTap, required this.event, required this.tz, required this.labels, required this.divider});
   final CalendarEvent event;
   final String tz;
   final CalendarLabels labels;
@@ -384,7 +409,10 @@ class _Row extends StatelessWidget {
     return Semantics(
       button: true,
       label: CalendarStrings.eventLabel(e.title, e.allDay ? CalendarStrings.allDay.toLowerCase() : CalendarStrings.timeRange(start!, end!)),
-      child: Container(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
         constraints: const BoxConstraints(minHeight: 60),
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
         decoration: divider ? BoxDecoration(border: Border(top: BorderSide(color: t.line))) : null,
@@ -403,6 +431,7 @@ class _Row extends StatelessWidget {
           ]),
         ),
       ),
+        ),
     );
   }
 }

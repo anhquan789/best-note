@@ -177,6 +177,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
               Expanded(
                 child: loaded
                     ? HourGrid(
+                        onTapEvent: (id) => context.push('/calendar/event/$id'),
                         controller: _scroll,
                         days: days,
                         events: events,

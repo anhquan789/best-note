@@ -161,7 +161,7 @@ class _DayViewState extends ConsumerState<_DayView> {
               _Summary(day: _selected, today: _today, events: events, loaded: loaded, isEmpty: calendar!.events.isEmpty, tz: tz, labels: labels, nowMinutes: _nowMinutes()),
               Expanded(
                 child: loaded
-                    ? HourGrid(controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes())
+                    ? HourGrid(onTapEvent: (id) => context.push('/calendar/event/$id'), controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes())
                     : const SizedBox.shrink(),
               ),
             ],

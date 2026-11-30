@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/utils/ids.dart';
@@ -144,9 +146,239 @@ void main() {
     expect(ids, hasLength(2000));
     expect(ids.every(_uuidV4.hasMatch), isTrue);
   });
+
+  group('sửa / xóa / hoàn tác', () {
+    CalendarEvent timed(String id, String title, {int hour = 8}) => CalendarEvent.timed(id: id, title: title, startUtc: DateTime.utc(2026, 10, 27, hour), endUtc: DateTime.utc(2026, 10, 27, hour + 1), tz: 'UTC');
+
+    test('sửa: cập nhật ngay, lưu bản cắt khoảng trắng, repository nhớ lại khi tải lại', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      final data = await c.read(calendarProvider.future);
+      final e2 = data.eventById('e2')!;
+      final next = CalendarEvent.timed(id: 'e2', title: '  Mới  ', startUtc: e2.startUtc!, endUtc: e2.endUtc!, tz: e2.tz!, colorIndex: 5, revision: e2.revision);
+      final f = c.read(calendarProvider.notifier).edit(next);
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Mới', reason: 'lạc quan');
+      await f;
+      final again = await make(repo).read(calendarProvider.future);
+      expect(again.eventById('e2')!.title, 'Mới');
+      expect(again.eventById('e2')!.colorIndex, 5);
+      expect(again.events.where((e) => e.id == 'e2'), hasLength(1));
+    });
+
+    test('sửa: quyền, tên, giờ kết thúc, sự kiện không còn đều bị từ chối và không đổi dữ liệu', () async {
+      final viewer = make(FakeCalendarRepository(), role: WorkspaceRole.viewer);
+      await viewer.read(calendarProvider.future);
+      final e = viewer.read(calendarProvider).value!.eventById('e2')!;
+      await expectLater(viewer.read(calendarProvider.notifier).edit(CalendarEvent.timed(id: 'e2', title: 'X', startUtc: e.startUtc!, endUtc: e.endUtc!, tz: e.tz!)), throwsA(isA<CalendarException>()));
+      final c = make(FakeCalendarRepository());
+      await c.read(calendarProvider.future);
+      final n = c.read(calendarProvider.notifier);
+      final s = e.startUtc!, en = e.endUtc!;
+      await expectLater(n.edit(CalendarEvent.timed(id: 'e2', title: '  ', startUtc: s, endUtc: en, tz: 'UTC')), throwsA(isA<CalendarException>()));
+      await expectLater(n.edit(CalendarEvent.timed(id: 'e2', title: 'X', startUtc: s, endUtc: s, tz: 'UTC')), throwsA(isA<CalendarException>()), reason: 'độ dài 0');
+      await expectLater(n.edit(timed('khong-co', 'X')), throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Khách hàng Nhật: demo');
+    });
+
+    test('sửa lỗi repository: hoàn lại bản cũ', () async {
+      final repo = FakeCalendarRepository(FakeCalendarScenario.normal, true);
+      final c = make(repo);
+      final data = await c.read(calendarProvider.future);
+      final e = data.eventById('e2')!;
+      await expectLater(c.read(calendarProvider.notifier).edit(CalendarEvent.timed(id: 'e2', title: 'Hỏng', startUtc: e.startUtc!, endUtc: e.endUtc!, tz: e.tz!)), throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Khách hàng Nhật: demo');
+    });
+
+    test('xóa: biến mất ngay, trả về sự kiện đã xóa, tải lại không còn; hoàn tác đưa lại đúng một bản', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      await c.read(calendarProvider.future);
+      final n = c.read(calendarProvider.notifier);
+      final f = n.delete('e2');
+      expect(c.read(calendarProvider).value!.eventById('e2'), isNull, reason: 'lạc quan');
+      final removed = await f;
+      expect(removed.id, 'e2');
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2'), isNull);
+      await n.restore(removed);
+      await n.restore(removed); // hoàn tác lặp không tạo trùng
+      expect(c.read(calendarProvider).value!.events.where((e) => e.id == 'e2'), hasLength(1));
+      expect((await make(repo).read(calendarProvider.future)).events.where((e) => e.id == 'e2'), hasLength(1));
+    });
+
+    test('xóa: quyền, không tồn tại, lỗi repository (hoàn lại)', () async {
+      final viewer = make(FakeCalendarRepository(), role: WorkspaceRole.viewer);
+      await viewer.read(calendarProvider.future);
+      await expectLater(viewer.read(calendarProvider.notifier).delete('e2'), throwsA(isA<CalendarException>()));
+      expect(viewer.read(calendarProvider).value!.eventById('e2'), isNotNull);
+      final c = make(FakeCalendarRepository());
+      await c.read(calendarProvider.future);
+      await expectLater(c.read(calendarProvider.notifier).delete('khong-co'), throwsA(isA<CalendarException>()));
+      final bad = make(FakeCalendarRepository(FakeCalendarScenario.normal, true));
+      await bad.read(calendarProvider.future);
+      await expectLater(bad.read(calendarProvider.notifier).delete('e2'), throwsA(isA<CalendarException>()));
+      expect(bad.read(calendarProvider).value!.eventById('e2'), isNotNull);
+    });
+
+    test('hoàn tác khi repository lỗi: không để lại sự kiện treo', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      await c.read(calendarProvider.future);
+      final removed = await c.read(calendarProvider.notifier).delete('e2');
+      repo.failSave = true;
+      await expectLater(c.read(calendarProvider.notifier).restore(removed), throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.eventById('e2'), isNull);
+    });
+
+    CalendarEvent mine(CalendarEvent e, String title) => e.copyWith(title: title);
+
+    test('revision tăng sau mỗi lần ghi (tạo 1, sửa +1)', () async {
+      final c = make(FakeCalendarRepository());
+      final data = await c.read(calendarProvider.future);
+      final e2 = data.eventById('e2')!;
+      expect(e2.revision, 1);
+      final saved = await c.read(calendarProvider.notifier).edit(mine(e2, 'Lần 1'));
+      expect(saved.revision, 2);
+      final again = await c.read(calendarProvider.notifier).edit(mine(saved, 'Lần 2'));
+      expect(again.revision, 3);
+      final created = await c.read(calendarProvider.notifier).createTimed(title: 'Mới', startUtc: DateTime.utc(2026, 10, 28, 3), endUtc: DateTime.utc(2026, 10, 28, 4), tz: 'UTC');
+      expect(created.revision, 1);
+    });
+
+    test('sửa khi người khác đã sửa trước: ném conflict, danh sách quay về bản mới, không ghi đè', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      final data = await c.read(calendarProvider.future);
+      final seen = data.eventById('e2')!; // revision 1 người dùng đã thấy
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh'); // revision 2 ở máy chủ
+      Object? err;
+      try {
+        await c.read(calendarProvider.notifier).edit(mine(seen, 'Bản của tôi'));
+      } catch (e) {
+        err = e;
+      }
+      expect(err, isA<CalendarException>().having((e) => e.isConflict, 'isConflict', isTrue).having((e) => e.remote!.title, 'remote.title', 'Bản của Linh'));
+      final shown = c.read(calendarProvider).value!.eventById('e2')!;
+      expect(shown.title, 'Bản của Linh');
+      expect(shown.revision, 2);
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2')!.title, 'Bản của Linh', reason: 'máy chủ không bị ghi đè');
+    });
+
+    test('"Giữ bản của tôi": gọi lại với revision của bản mới thì ghi đè có chủ ý', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      final seen = (await c.read(calendarProvider.future)).eventById('e2')!;
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh');
+      late CalendarException conflict;
+      try {
+        await c.read(calendarProvider.notifier).edit(mine(seen, 'Bản của tôi'));
+      } on CalendarException catch (e) {
+        conflict = e;
+      }
+      final saved = await c.read(calendarProvider.notifier).edit(mine(seen, 'Bản của tôi').copyWith(revision: conflict.remote!.revision));
+      expect(saved.title, 'Bản của tôi');
+      expect(saved.revision, 3);
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2')!.title, 'Bản của tôi');
+    });
+
+    test('xóa khi người khác vừa sửa: ném conflict, KHÔNG xóa, danh sách giữ bản mới; "Vẫn xóa" xóa đúng bản mới', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      final seen = (await c.read(calendarProvider.future)).eventById('e2')!;
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh');
+      late CalendarException conflict;
+      try {
+        await c.read(calendarProvider.notifier).delete('e2');
+      } on CalendarException catch (e) {
+        conflict = e;
+      }
+      expect(conflict.isConflict, isTrue);
+      expect(seen.revision, 1);
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Bản của Linh');
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2'), isNotNull, reason: 'máy chủ vẫn còn sự kiện');
+      final removed = await c.read(calendarProvider.notifier).delete('e2', revision: conflict.remote!.revision);
+      expect(removed.title, 'Bản của Linh');
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2'), isNull);
+    });
+
+    test('hoàn tác xóa giữ revision tăng đơn điệu', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      await c.read(calendarProvider.future);
+      final removed = await c.read(calendarProvider.notifier).delete('e2');
+      await c.read(calendarProvider.notifier).restore(removed);
+      expect(c.read(calendarProvider).value!.eventById('e2')!.revision, greaterThan(removed.revision));
+    });
+
+    test('hoàn lại khi lỗi KHÔNG ghi đè thay đổi mới hơn lên cùng sự kiện (sửa tiếp trong lúc chờ)', () async {
+      final repo = _Gated();
+      final c = make(repo);
+      final seen = (await c.read(calendarProvider.future)).eventById('e2')!;
+      final n = c.read(calendarProvider.notifier);
+      final first = n.edit(seen.copyWith(title: 'Lần 1 (sẽ lỗi)'));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Lần 1 (sẽ lỗi)');
+      // Người dùng sửa tiếp khi lần 1 còn đang chờ: lần 2 thành công (revision đúng vì lần 1 chưa tới máy chủ).
+      final second = await n.edit(seen.copyWith(title: 'Lần 2'));
+      expect(second.title, 'Lần 2');
+      repo.releaseFirst(); // lần 1 giờ mới báo lỗi
+      await expectLater(first, throwsA(isA<CalendarException>()));
+      final shown = c.read(calendarProvider).value!.eventById('e2')!;
+      expect(shown.title, 'Lần 2', reason: 'không bị hoàn lại về bản gốc làm mất lần sửa 2');
+      expect(shown.revision, second.revision);
+    });
+
+    test('hoàn lại khi lỗi vẫn hoạt động bình thường nếu không có thay đổi nào khác', () async {
+      final repo = _Gated();
+      final c = make(repo);
+      final seen = (await c.read(calendarProvider.future)).eventById('e2')!;
+      final f = c.read(calendarProvider.notifier).edit(seen.copyWith(title: 'Sẽ lỗi'));
+      await Future<void>.delayed(Duration.zero);
+      repo.releaseFirst();
+      await expectLater(f, throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, seen.title);
+    });
+
+    test('xóa lỗi: sự kiện được hoàn lại đúng một bản', () async {
+      final repo = FakeCalendarRepository(FakeCalendarScenario.normal, true);
+      final c = make(repo);
+      await c.read(calendarProvider.future);
+      await expectLater(c.read(calendarProvider.notifier).delete('e2'), throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.events.where((e) => e.id == 'e2'), hasLength(1));
+    });
+
+    test('chỉ mục theo ngày theo kịp sau khi sửa ngày và sau khi xóa', () async {
+      final c = make(FakeCalendarRepository());
+      final data = await c.read(calendarProvider.future);
+      final e = data.eventById('e4')!; // Retro sprint 12, ngày mai 10:00 giờ Hà Nội
+      expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 27)).map((x) => x.id), contains('e4'));
+      await c.read(calendarProvider.notifier).edit(CalendarEvent.timed(id: 'e4', title: e.title, startUtc: e.startUtc!.add(const Duration(days: 2)), endUtc: e.endUtc!.add(const Duration(days: 2)), tz: e.tz!, revision: e.revision));
+      expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 27)).map((x) => x.id), isNot(contains('e4')));
+      expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 29)).map((x) => x.id), contains('e4'));
+      await c.read(calendarProvider.notifier).delete('e4');
+      expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 29)).map((x) => x.id), isNot(contains('e4')));
+    });
+  });
 }
 
 class _Boom extends FakeCalendarRepository {
   @override
   Future<CalendarEvent> createEvent(CalendarEvent draft) async => throw StateError('boom');
+}
+
+/// Repository mà lần gọi updateEvent ĐẦU TIÊN chờ rồi báo lỗi khi được thả, các lần sau chạy bình thường.
+class _Gated extends FakeCalendarRepository {
+  final _gate = Completer<void>();
+  bool _first = true;
+
+  void releaseFirst() => _gate.complete();
+
+  @override
+  Future<CalendarEvent> updateEvent(CalendarEvent event) async {
+    if (_first) {
+      _first = false;
+      await _gate.future;
+      throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+    }
+    return super.updateEvent(event);
+  }
 }

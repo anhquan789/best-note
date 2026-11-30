@@ -186,7 +186,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                   itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
                 ),
               ),
-              _Drawer(day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.go('/calendar/day?d=${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
+              _Drawer(onOpenEvent: (id) => context.push('/calendar/event/$id'), day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.go('/calendar/day?d=${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
             ],
           ]),
           if (state == null && canEdit)
@@ -323,13 +323,14 @@ class _DayCell extends StatelessWidget {
 }
 
 class _Drawer extends StatelessWidget {
-  const _Drawer({required this.day, required this.tz, required this.labels, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
+  const _Drawer({required this.onOpenEvent, required this.day, required this.tz, required this.labels, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
   final DateTime day;
   final String tz;
   final CalendarLabels labels;
   final CalendarData calendar;
   final bool canEdit;
   final VoidCallback onOpenDay, onAdd;
+  final ValueChanged<String> onOpenEvent;
 
   @override
   Widget build(BuildContext context) {
@@ -391,7 +392,7 @@ class _Drawer extends StatelessWidget {
                             label: '${e.title}, ${e.allDay ? 'cả ngày' : '${labels.hm(e.startIn(tz))} đến ${labels.hm(e.endIn(tz))}'}',
                             child: GestureDetector(
                               behavior: HitTestBehavior.opaque,
-                              onTap: onOpenDay,
+                              onTap: () => onOpenEvent(e.id),
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(minHeight: AppTokens.touch),
                                 child: Padding(

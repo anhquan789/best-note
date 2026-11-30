@@ -42,4 +42,58 @@ abstract final class CalendarStrings {
   static String quickSavedOffline() => 'Đã lưu trên máy — sẽ đồng bộ khi có mạng';
   static String quickCreated(String title) => 'Đã tạo “$title”';
   static String durationLabel(int minutes) => minutes == 60 ? '+1h' : (minutes == 120 ? '+2h' : '+$minutes');
+
+  // Chi tiết / sửa / xóa sự kiện
+  static const eventTitle = 'Sự kiện';
+  static const eventOpenError = 'Chưa mở được sự kiện';
+  static const eventNotFound = 'Sự kiện này không còn nữa hoặc chưa tải về máy.';
+  static const back = 'Quay lại';
+  static const edit = 'Sửa';
+  static const delete = 'Xóa';
+  static const share = 'Chia sẻ sự kiện';
+  static const shareSoon = 'Chia sẻ sự kiện sẽ có ở bước sau';
+  static const more = 'Thêm';
+  static const duplicateSoon = 'Nhân bản sự kiện sẽ có ở bước sau';
+  static const deleteEvent = 'Xóa sự kiện';
+  static const offlineViewing = 'Ngoại tuyến — đang xem bản đã tải';
+  static const viewOnlyEvent = 'Bạn chỉ xem được sự kiện này — không có lệnh Sửa hoặc Xóa.';
+  static const noNote = 'Sự kiện này chưa có ghi chú.';
+  static const openNote = 'Mở ghi chú sự kiện';
+  static const noteSoon = 'Ghi chú sự kiện sẽ có ở bước sau';
+  static const yourTime = 'Giờ theo múi giờ của bạn · ';
+  static const originalZone = 'Múi giờ gốc: ';
+  static const ongoing = 'Đang diễn ra';
+  static const ended = 'Đã kết thúc';
+  static String startsIn(String d) => 'Bắt đầu sau $d';
+  static String remaining(String d) => 'Đang diễn ra · còn $d';
+  static String deleteTitle() => 'Xóa sự kiện?';
+  static const deleteViewOnly = 'Bạn chỉ có quyền xem nên không xóa được sự kiện.';
+  static const cancel = 'Hủy';
+  static String deleted(String title) => 'Đã xóa “$title”';
+  static const undo = 'Hoàn tác';
+  static const editTitle = 'Sửa sự kiện';
+  static const close = 'Đóng';
+  static const eventName = 'Tên sự kiện';
+  static const allDayLabel = 'Cả ngày';
+  static const date = 'Ngày';
+  static const starts = 'Bắt đầu';
+  static const ends = 'Kết thúc';
+  static const endAfterStart = 'Giờ kết thúc phải sau giờ bắt đầu.';
+  static const color = 'Màu';
+  static const saveEvent = 'Lưu sự kiện';
+  static const savedChanges = 'Đã lưu thay đổi';
+  static const editLocked = 'Bạn chỉ có quyền xem lịch nên các ô bên dưới bị khóa.';
+  static const discardTitle = 'Bỏ thay đổi?';
+  static const discardText = 'Các thay đổi chưa lưu sẽ mất.';
+  static const keepEditing = 'Tiếp tục sửa';
+  static const discard = 'Bỏ thay đổi';
+  static const colorNames = ['Xanh ngọc', 'Xanh dương', 'Tím', 'Hồng', 'Cam', 'Vàng', 'Xanh lá', 'Xám'];
+  // Xung đột khi sửa/xóa
+  static const conflictTitle = 'Sự kiện đã được sửa ở nơi khác';
+  static String conflictText(String remoteTitle) => 'Bản mới có tên “$remoteTitle”. Bạn muốn giữ bản nào?';
+  static const keepMine = 'Giữ bản của tôi';
+  static const useRemote = 'Dùng bản mới';
+  static const later = 'Để sau';
+  static String deleteConflict(String remoteTitle) => 'Sự kiện vừa được sửa ở nơi khác (“$remoteTitle”). Bạn vẫn muốn xóa bản mới này?';
+  static const deleteAnyway = 'Vẫn xóa';
 }
