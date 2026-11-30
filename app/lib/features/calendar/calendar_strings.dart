@@ -88,4 +88,12 @@ abstract final class CalendarStrings {
   static const keepEditing = 'Tiếp tục sửa';
   static const discard = 'Bỏ thay đổi';
   static const colorNames = ['Xanh ngọc', 'Xanh dương', 'Tím', 'Hồng', 'Cam', 'Vàng', 'Xanh lá', 'Xám'];
+  // Xung đột khi sửa/xóa
+  static const conflictTitle = 'Sự kiện đã được sửa ở nơi khác';
+  static String conflictText(String remoteTitle) => 'Bản mới có tên “$remoteTitle”. Bạn muốn giữ bản nào?';
+  static const keepMine = 'Giữ bản của tôi';
+  static const useRemote = 'Dùng bản mới';
+  static const later = 'Để sau';
+  static String deleteConflict(String remoteTitle) => 'Sự kiện vừa được sửa ở nơi khác (“$remoteTitle”). Bạn vẫn muốn xóa bản mới này?';
+  static const deleteAnyway = 'Vẫn xóa';
 }

@@ -39,7 +39,7 @@ class _Repo implements CalendarRepository {
   @override
   Future<CalendarEvent> updateEvent(CalendarEvent e) async => e;
   @override
-  Future<void> deleteEvent(String id) async {}
+  Future<void> deleteEvent(String id, {required int revision}) async {}
 }
 
 final _today = DateTime(2026, 10, 26, 10, 40);
@@ -501,6 +501,72 @@ void main() {
       await tester.pumpAndSettle();
       expect(h.location, '/calendar/event/e2');
       expect(h.container.read(calendarProvider).value!.eventById('e2')!.title, 'Khách hàng Nhật: demo');
+    });
+
+    testWidgets('người khác vừa sửa: hiện hộp thoại xung đột; "Giữ bản của tôi" ghi đè có chủ ý', (tester) async {
+      final repo = FakeCalendarRepository();
+      final h = await open(tester, 'e2', edit: true, repo: repo);
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh');
+      await tester.enterText(find.byType(TextField), 'Bản của tôi');
+      await tester.pump();
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sự kiện đã được sửa ở nơi khác'), findsOneWidget);
+      expect(find.textContaining('Bản mới có tên “Bản của Linh”'), findsOneWidget);
+      await tester.tap(find.text('Giữ bản của tôi'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.title, 'Bản của tôi');
+      expect(h.location, '/calendar/event/e2');
+      expect(find.text('Đã lưu thay đổi'), findsOneWidget);
+    });
+
+    testWidgets('xung đột: "Dùng bản mới" bỏ thay đổi của tôi và hiện bản mới', (tester) async {
+      final repo = FakeCalendarRepository();
+      final h = await open(tester, 'e2', edit: true, repo: repo);
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh');
+      await tester.enterText(find.byType(TextField), 'Bản của tôi');
+      await tester.pump();
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dùng bản mới'));
+      await tester.pumpAndSettle();
+      expect(h.location, '/calendar/event/e2');
+      expect(find.text('Bản của Linh'), findsOneWidget);
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.title, 'Bản của Linh');
+    });
+
+    testWidgets('xung đột: "Để sau" ở lại trang sửa, nội dung đang gõ còn nguyên, lưu lại vẫn hỏi', (tester) async {
+      final repo = FakeCalendarRepository();
+      final h = await open(tester, 'e2', edit: true, repo: repo);
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh');
+      await tester.enterText(find.byType(TextField), 'Bản của tôi');
+      await tester.pump();
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Để sau'));
+      await tester.pumpAndSettle();
+      expect(h.location, '/calendar/event/e2/edit');
+      expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'Bản của tôi');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sự kiện đã được sửa ở nơi khác'), findsOneWidget);
+    });
+
+    testWidgets('xóa khi người khác vừa sửa: cảnh báo, chưa xóa; "Vẫn xóa" mới xóa bản mới', (tester) async {
+      final repo = FakeCalendarRepository();
+      final h = await open(tester, 'e2', repo: repo);
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh');
+      await tester.tap(find.text('Xóa').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.widgetWithText(GestureDetector, 'Xóa').last);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Sự kiện vừa được sửa ở nơi khác (“Bản của Linh”)'), findsOneWidget);
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.title, 'Bản của Linh');
+      await tester.tap(find.text('Vẫn xóa'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e2'), isNull);
+      expect(find.text('Đã xóa “Bản của Linh”'), findsOneWidget);
     });
 
     testWidgets('người xem: ô bị khóa, có thông báo, không có nút Lưu', (tester) async {

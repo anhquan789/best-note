@@ -135,6 +135,7 @@ class _DeleteDialog extends ConsumerStatefulWidget {
 class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
   bool _busy = false;
   String? _error;
+  CalendarEvent? _conflict; // bản mới do người khác vừa sửa
 
   Future<void> _delete() async {
     setState(() {
@@ -142,13 +143,14 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
       _error = null;
     });
     try {
-      final removed = await ref.read(calendarProvider.notifier).delete(widget.event.id);
+      final removed = await ref.read(calendarProvider.notifier).delete(widget.event.id, revision: _conflict?.revision);
       if (mounted) Navigator.of(context).pop(removed);
     } on CalendarException catch (e) {
       if (mounted) {
         setState(() {
           _busy = false;
-          _error = e.message;
+          _conflict = e.remote;
+          _error = e.isConflict ? null : e.message;
         });
       }
     }
@@ -169,10 +171,11 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
           Text(widget.subtitle, style: ts(t.ink, 16, w: FontWeight.w700)),
           if (!canEdit) ...[const SizedBox(height: 12), NoteBox(icon: 'lock', text: CalendarStrings.deleteViewOnly)],
           if (_error != null) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.danger, icon: 'alert', text: _error!)],
+          if (_conflict != null) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.warn, icon: 'alert', text: CalendarStrings.deleteConflict(_conflict!.title))],
           const SizedBox(height: 20),
           Row(children: [
             Expanded(child: PillButton(label: CalendarStrings.cancel, kind: BtnKind.text, onTap: _busy ? null : () => Navigator.of(context).pop())),
-            if (canEdit) ...[const SizedBox(width: 8), Expanded(child: PillButton(label: _busy ? '…' : CalendarStrings.delete, leading: _busy ? null : 'trash', kind: BtnKind.danger, onTap: _busy ? null : _delete))],
+            if (canEdit) ...[const SizedBox(width: 8), Expanded(child: PillButton(label: _busy ? '…' : (_conflict != null ? CalendarStrings.deleteAnyway : CalendarStrings.delete), leading: _busy ? null : 'trash', kind: BtnKind.danger, onTap: _busy ? null : _delete))],
           ]),
         ]),
       ),

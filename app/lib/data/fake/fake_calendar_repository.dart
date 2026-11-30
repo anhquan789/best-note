@@ -16,7 +16,7 @@ class FakeCalendarRepository implements CalendarRepository {
   final _created = <CalendarEvent>[];
   final _overrides = <String, CalendarEvent>{};
   final _deleted = <String>{};
-  final _seededIds = <String>{};
+  final _seededById = <String, CalendarEvent>{};
 
   @override
   Future<CalendarData> load(DateTime around) async {
@@ -30,8 +30,8 @@ class FakeCalendarRepository implements CalendarRepository {
     const zone = 'Asia/Ho_Chi_Minh';
     DateTime at(int dayOffset, int h, [int m = 0]) => utcFromWall(DateTime(today.year, today.month, today.day + dayOffset, h, m), zone);
     CalendarEvent ev(String id, String title, int day, int h, int mins, int color, {bool allDay = false, int days = 1}) => allDay
-        ? CalendarEvent.allDay(id: id, title: title, startDate: DateTime(today.year, today.month, today.day + day), endDate: DateTime(today.year, today.month, today.day + day + days - 1), colorIndex: color)
-        : CalendarEvent.timed(id: id, title: title, startUtc: at(day, h), endUtc: at(day, h).add(Duration(minutes: mins)), tz: zone, colorIndex: color);
+        ? CalendarEvent.allDay(id: id, title: title, startDate: DateTime(today.year, today.month, today.day + day), endDate: DateTime(today.year, today.month, today.day + day + days - 1), colorIndex: color, revision: 1)
+        : CalendarEvent.timed(id: id, title: title, startUtc: at(day, h), endUtc: at(day, h).add(Duration(minutes: mins)), tz: zone, colorIndex: color, revision: 1);
     final seeded = <CalendarEvent>[
       ev('e1', 'Họp kế hoạch quý 4', 0, 9, 90, 0),
       ev('e2', 'Khách hàng Nhật: demo', 0, 14, 60, 2),
@@ -46,27 +46,39 @@ class FakeCalendarRepository implements CalendarRepository {
       ev('e11', 'Họp hằng tuần', 7, 9, 60, 0),
       ev('e12', 'Tiệc cuối năm', 40, 18, 180, 3),
     ];
-    _seededIds.addAll(seeded.map((e) => e.id));
+    for (final e in seeded) {
+      _seededById[e.id] = e;
+    }
     // Áp dụng sửa/xóa của phiên này lên dữ liệu mẫu, rồi thêm sự kiện đã tạo.
     return CalendarData(from: from, to: to, events: [..._created, for (final e in seeded) if (!_deleted.contains(e.id)) _overrides[e.id] ?? e]);
+  }
+
+  CalendarEvent? _current(String id) {
+    if (_deleted.contains(id)) return null;
+    for (final e in _created) {
+      if (e.id == id) return e;
+    }
+    return _overrides[id] ?? _seededById[id];
+  }
+
+  void _put(CalendarEvent e) {
+    if (_seededById.containsKey(e.id)) {
+      _deleted.remove(e.id);
+      _overrides[e.id] = e;
+    } else {
+      _created
+        ..removeWhere((x) => x.id == e.id)
+        ..add(e);
+    }
   }
 
   @override
   Future<CalendarEvent> createEvent(CalendarEvent draft) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     if (failSave) throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
-    // Upsert theo id (idempotent): gọi lại cùng id thì thay bản cũ, không thêm bản thứ hai.
-    final saved = draft;
-    // Khôi phục một sự kiện mẫu đã xóa: ghi đè lại chính nó (không thêm bản thứ hai bên cạnh bản mẫu).
-    if (_seededIds.contains(draft.id)) {
-      _deleted.remove(draft.id);
-      _overrides[draft.id] = saved;
-      return saved;
-    }
-    _created
-      ..removeWhere((e) => e.id == draft.id)
-      ..add(saved);
-    _deleted.remove(draft.id);
+    // Upsert theo id (idempotent): gọi lại cùng id thì thay bản cũ, không thêm bản thứ hai; revision luôn tăng.
+    final saved = draft.copyWith(revision: (_current(draft.id)?.revision ?? draft.revision) + 1);
+    _put(saved);
     return saved;
   }
 
@@ -74,22 +86,29 @@ class FakeCalendarRepository implements CalendarRepository {
   Future<CalendarEvent> updateEvent(CalendarEvent event) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     if (failSave) throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
-    final i = _created.indexWhere((e) => e.id == event.id);
-    if (i >= 0) {
-      _created[i] = event;
-    } else {
-      _overrides[event.id] = event;
-    }
-    _deleted.remove(event.id);
-    return event;
+    final cur = _current(event.id);
+    if (cur == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+    if (cur.revision != event.revision) throw CalendarException.conflict(cur);
+    final saved = event.copyWith(revision: cur.revision + 1);
+    _put(saved);
+    return saved;
   }
 
   @override
-  Future<void> deleteEvent(String id) async {
+  Future<void> deleteEvent(String id, {required int revision}) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     if (failSave) throw const CalendarException('Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.');
+    final cur = _current(id);
+    if (cur == null) return;
+    if (cur.revision != revision) throw CalendarException.conflict(cur);
     _created.removeWhere((e) => e.id == id);
     _overrides.remove(id);
-    _deleted.add(id);
+    if (_seededById.containsKey(id)) _deleted.add(id);
+  }
+
+  /// Mô phỏng người khác vừa sửa sự kiện [id] (đổi tên, tăng revision) để thử xung đột.
+  void simulateRemoteEdit(String id, {required String title}) {
+    final cur = _current(id);
+    if (cur != null) _put(cur.copyWith(title: title, revision: cur.revision + 1));
   }
 }

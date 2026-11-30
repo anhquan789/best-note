@@ -62,6 +62,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   late int _span; // số ngày của sự kiện cả ngày nhiều ngày (1 = một ngày)
   late int _color;
   late final String _snapshot;
+  late int _baseRevision; // revision lúc mở form: gửi kèm khi lưu để phát hiện người khác đã sửa trước
   bool _busy = false;
   String? _titleError, _failure;
 
@@ -70,6 +71,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     super.initState();
     final e = widget.event;
     _tz = ref.read(viewerTzProvider);
+    _baseRevision = e.revision;
     _title.text = e.title;
     _color = e.colorIndex;
     _allDay = e.allDay;
@@ -108,10 +110,10 @@ class _EditFormState extends ConsumerState<_EditForm> {
   CalendarEvent _build() {
     final e = widget.event;
     if (_allDay) {
-      return CalendarEvent.allDay(id: e.id, title: _title.text.trim(), startDate: _date, endDate: addDays(_date, e.allDay ? _span - 1 : 0), colorIndex: _color, noteId: e.noteId);
+      return CalendarEvent.allDay(id: e.id, title: _title.text.trim(), startDate: _date, endDate: addDays(_date, e.allDay ? _span - 1 : 0), colorIndex: _color, noteId: e.noteId, revision: _baseRevision);
     }
     // Giữ múi giờ gốc của sự kiện; sự kiện cả ngày chuyển thành có giờ thì dùng múi giờ của người xem.
-    return CalendarEvent.timed(id: e.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: e.tz ?? _tz, colorIndex: _color, noteId: e.noteId);
+    return CalendarEvent.timed(id: e.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: e.tz ?? _tz, colorIndex: _color, noteId: e.noteId, revision: _baseRevision);
   }
 
   Future<void> _pickDate() async {
@@ -170,12 +172,47 @@ class _EditFormState extends ConsumerState<_EditForm> {
         context.pop();
       }
     } on CalendarException catch (e) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _failure = e.message;
-        });
-      }
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _failure = e.isConflict ? null : e.message;
+      });
+      if (e.isConflict) await _resolveConflict(e.remote!);
+    }
+  }
+
+  /// Người khác đã sửa sự kiện này trước khi bạn lưu: giữ bản của bạn (ghi đè có chủ ý), dùng bản mới (bỏ thay đổi của bạn) hoặc để sau.
+  Future<void> _resolveConflict(CalendarEvent remote) async {
+    final t = context.tokens;
+    final keepMine = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: t.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Semantics(header: true, child: Text(CalendarStrings.conflictTitle, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25))),
+            const SizedBox(height: 8),
+            Text(CalendarStrings.conflictText(remote.title), style: ts(t.ink2, 16, h: 1.5)),
+            const SizedBox(height: 20),
+            PillButton(label: CalendarStrings.keepMine, onTap: () => Navigator.of(ctx).pop(true)),
+            const SizedBox(height: 8),
+            PillButton(label: CalendarStrings.useRemote, kind: BtnKind.tonal, onTap: () => Navigator.of(ctx).pop(false)),
+            const SizedBox(height: 8),
+            PillButton(label: CalendarStrings.later, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop()),
+          ]),
+        ),
+      ),
+    );
+    if (keepMine == null || !mounted) return;
+    if (keepMine) {
+      _baseRevision = remote.revision;
+      await _save();
+    } else {
+      _snapshotSaved = true;
+      setState(() {});
+      context.pop();
     }
   }
 

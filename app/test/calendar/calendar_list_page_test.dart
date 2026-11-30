@@ -82,7 +82,7 @@ class _FixedRepo implements CalendarRepository {
   @override
   Future<CalendarEvent> updateEvent(CalendarEvent event) async => event;
   @override
-  Future<void> deleteEvent(String id) async {}
+  Future<void> deleteEvent(String id, {required int revision}) async {}
 }
 
 Future<void> pumpEvents(WidgetTester tester, List<CalendarEvent> events, FakeClock clock) async {

@@ -58,8 +58,10 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     }
   }
 
-  /// Sửa sự kiện [next] (cùng id với bản đang có). Kiểm quyền, tên và (sự kiện có giờ) giờ kết thúc ngay trong notifier;
-  /// cập nhật lạc quan, hoàn lại về bản cũ khi repository lỗi.
+  /// Sửa sự kiện [next] (cùng id với bản đang có; `next.revision` là revision người dùng đã thấy). Kiểm quyền, tên và (sự kiện có giờ)
+  /// giờ kết thúc ngay trong notifier; cập nhật lạc quan, hoàn lại về bản cũ khi repository lỗi.
+  /// Bản đã được sửa ở nơi khác: ném [CalendarException.conflict] và danh sách quay về bản mới (`remote`), giao diện giữ bản của người dùng
+  /// để họ chọn "Giữ bản của tôi" (gọi lại với `next.copyWith(revision: remote.revision)`) hoặc "Dùng bản mới".
   Future<CalendarEvent> edit(CalendarEvent next) async {
     _requireEdit('sửa');
     final err = validateEventTitle(next.title);
@@ -68,14 +70,14 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     final data = state.asData?.value;
     final before = data?.eventById(next.id);
     if (data == null || before == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
-    final clean = _withTitle(next, next.title.trim());
+    final clean = next.copyWith(title: next.title.trim());
     state = AsyncData(data.copyWith(events: [for (final e in data.events) e.id == next.id ? clean : e]));
     try {
       final saved = await ref.read(calendarRepositoryProvider).updateEvent(clean);
       _replace(saved);
       return saved;
-    } on CalendarException {
-      _replace(before);
+    } on CalendarException catch (e) {
+      _replace(e.remote ?? before);
       rethrow;
     } catch (_) {
       _replace(before);
@@ -84,17 +86,19 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   }
 
   /// Xóa sự kiện [id]; trả về sự kiện đã xóa để giao diện cho "Hoàn tác" ([restore]). Lạc quan, hoàn lại khi lỗi.
-  Future<CalendarEvent> delete(String id) async {
+  /// Gửi kèm revision đã thấy ([revision] mặc định là bản đang có): bản đã bị sửa ở nơi khác thì ném [CalendarException.conflict]
+  /// và KHÔNG xóa (danh sách quay về bản mới).
+  Future<CalendarEvent> delete(String id, {int? revision}) async {
     _requireEdit('xóa');
     final data = state.asData?.value;
     final removed = data?.eventById(id);
     if (data == null || removed == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
     state = AsyncData(data.copyWith(events: [for (final e in data.events) if (e.id != id) e]));
     try {
-      await ref.read(calendarRepositoryProvider).deleteEvent(id);
+      await ref.read(calendarRepositoryProvider).deleteEvent(id, revision: revision ?? removed.revision);
       return removed;
-    } on CalendarException {
-      _readd(removed);
+    } on CalendarException catch (e) {
+      _readd(e.remote ?? removed);
       rethrow;
     } catch (_) {
       _readd(removed);
@@ -107,7 +111,8 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     _requireEdit('khôi phục');
     _readd(event);
     try {
-      await ref.read(calendarRepositoryProvider).createEvent(event);
+      // Dùng bản đã lưu (revision mới) để lần sửa kế tiếp không bị coi là xung đột với chính mình.
+      _replace(await ref.read(calendarRepositoryProvider).createEvent(event));
     } on CalendarException {
       _rollback(event.id);
       rethrow;
@@ -120,10 +125,6 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   void _requireEdit(String verb) {
     if (!ref.read(currentRoleProvider).canEdit) throw CalendarException('Bạn không có quyền $verb sự kiện');
   }
-
-  CalendarEvent _withTitle(CalendarEvent e, String title) => e.allDay
-      ? CalendarEvent.allDay(id: e.id, title: title, startDate: e.startDate!, endDate: e.endDate, colorIndex: e.colorIndex, noteId: e.noteId)
-      : CalendarEvent.timed(id: e.id, title: title, startUtc: e.startUtc!, endUtc: e.endUtc!, tz: e.tz!, colorIndex: e.colorIndex, noteId: e.noteId);
 
   void _replace(CalendarEvent e) {
     final cur = state.asData?.value;

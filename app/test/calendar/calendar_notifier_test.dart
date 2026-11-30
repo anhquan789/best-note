@@ -153,7 +153,7 @@ void main() {
       final c = make(repo);
       final data = await c.read(calendarProvider.future);
       final e2 = data.eventById('e2')!;
-      final next = CalendarEvent.timed(id: 'e2', title: '  Mới  ', startUtc: e2.startUtc!, endUtc: e2.endUtc!, tz: e2.tz!, colorIndex: 5);
+      final next = CalendarEvent.timed(id: 'e2', title: '  Mới  ', startUtc: e2.startUtc!, endUtc: e2.endUtc!, tz: e2.tz!, colorIndex: 5, revision: e2.revision);
       final f = c.read(calendarProvider.notifier).edit(next);
       expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Mới', reason: 'lạc quan');
       await f;
@@ -227,12 +227,92 @@ void main() {
       expect(c.read(calendarProvider).value!.eventById('e2'), isNull);
     });
 
+    CalendarEvent mine(CalendarEvent e, String title) => e.copyWith(title: title);
+
+    test('revision tăng sau mỗi lần ghi (tạo 1, sửa +1)', () async {
+      final c = make(FakeCalendarRepository());
+      final data = await c.read(calendarProvider.future);
+      final e2 = data.eventById('e2')!;
+      expect(e2.revision, 1);
+      final saved = await c.read(calendarProvider.notifier).edit(mine(e2, 'Lần 1'));
+      expect(saved.revision, 2);
+      final again = await c.read(calendarProvider.notifier).edit(mine(saved, 'Lần 2'));
+      expect(again.revision, 3);
+      final created = await c.read(calendarProvider.notifier).createTimed(title: 'Mới', startUtc: DateTime.utc(2026, 10, 28, 3), endUtc: DateTime.utc(2026, 10, 28, 4), tz: 'UTC');
+      expect(created.revision, 1);
+    });
+
+    test('sửa khi người khác đã sửa trước: ném conflict, danh sách quay về bản mới, không ghi đè', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      final data = await c.read(calendarProvider.future);
+      final seen = data.eventById('e2')!; // revision 1 người dùng đã thấy
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh'); // revision 2 ở máy chủ
+      Object? err;
+      try {
+        await c.read(calendarProvider.notifier).edit(mine(seen, 'Bản của tôi'));
+      } catch (e) {
+        err = e;
+      }
+      expect(err, isA<CalendarException>().having((e) => e.isConflict, 'isConflict', isTrue).having((e) => e.remote!.title, 'remote.title', 'Bản của Linh'));
+      final shown = c.read(calendarProvider).value!.eventById('e2')!;
+      expect(shown.title, 'Bản của Linh');
+      expect(shown.revision, 2);
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2')!.title, 'Bản của Linh', reason: 'máy chủ không bị ghi đè');
+    });
+
+    test('"Giữ bản của tôi": gọi lại với revision của bản mới thì ghi đè có chủ ý', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      final seen = (await c.read(calendarProvider.future)).eventById('e2')!;
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh');
+      late CalendarException conflict;
+      try {
+        await c.read(calendarProvider.notifier).edit(mine(seen, 'Bản của tôi'));
+      } on CalendarException catch (e) {
+        conflict = e;
+      }
+      final saved = await c.read(calendarProvider.notifier).edit(mine(seen, 'Bản của tôi').copyWith(revision: conflict.remote!.revision));
+      expect(saved.title, 'Bản của tôi');
+      expect(saved.revision, 3);
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2')!.title, 'Bản của tôi');
+    });
+
+    test('xóa khi người khác vừa sửa: ném conflict, KHÔNG xóa, danh sách giữ bản mới; "Vẫn xóa" xóa đúng bản mới', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      final seen = (await c.read(calendarProvider.future)).eventById('e2')!;
+      repo.simulateRemoteEdit('e2', title: 'Bản của Linh');
+      late CalendarException conflict;
+      try {
+        await c.read(calendarProvider.notifier).delete('e2');
+      } on CalendarException catch (e) {
+        conflict = e;
+      }
+      expect(conflict.isConflict, isTrue);
+      expect(seen.revision, 1);
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Bản của Linh');
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2'), isNotNull, reason: 'máy chủ vẫn còn sự kiện');
+      final removed = await c.read(calendarProvider.notifier).delete('e2', revision: conflict.remote!.revision);
+      expect(removed.title, 'Bản của Linh');
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2'), isNull);
+    });
+
+    test('hoàn tác xóa giữ revision tăng đơn điệu', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      await c.read(calendarProvider.future);
+      final removed = await c.read(calendarProvider.notifier).delete('e2');
+      await c.read(calendarProvider.notifier).restore(removed);
+      expect(c.read(calendarProvider).value!.eventById('e2')!.revision, greaterThan(removed.revision));
+    });
+
     test('chỉ mục theo ngày theo kịp sau khi sửa ngày và sau khi xóa', () async {
       final c = make(FakeCalendarRepository());
       final data = await c.read(calendarProvider.future);
       final e = data.eventById('e4')!; // Retro sprint 12, ngày mai 10:00 giờ Hà Nội
       expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 27)).map((x) => x.id), contains('e4'));
-      await c.read(calendarProvider.notifier).edit(CalendarEvent.timed(id: 'e4', title: e.title, startUtc: e.startUtc!.add(const Duration(days: 2)), endUtc: e.endUtc!.add(const Duration(days: 2)), tz: e.tz!));
+      await c.read(calendarProvider.notifier).edit(CalendarEvent.timed(id: 'e4', title: e.title, startUtc: e.startUtc!.add(const Duration(days: 2)), endUtc: e.endUtc!.add(const Duration(days: 2)), tz: e.tz!, revision: e.revision));
       expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 27)).map((x) => x.id), isNot(contains('e4')));
       expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 29)).map((x) => x.id), contains('e4'));
       await c.read(calendarProvider.notifier).delete('e4');
