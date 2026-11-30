@@ -79,12 +79,16 @@ void main() {
     await db.notes.moveToFolder('n1', 'f2');
     await db.notes.setTags('n1', ['t2', 't1']);
     var n = (await db.notes.byId('n1'))!;
-    expect((n.pinned, n.doc.folderId, ([...n.tagIds]..sort())), (true, 'f2', ['t1', 't2']));
+    expect(n.pinned, true);
+    expect(n.doc.folderId, 'f2');
+    expect([...n.tagIds]..sort(), ['t1', 't2']);
     await db.notes.moveToFolder('n1', null);
     await db.notes.setTags('n1', []);
     await db.notes.setPinned('n1', false);
     n = (await db.notes.byId('n1'))!;
-    expect((n.pinned, n.doc.folderId, n.tagIds), (false, '', isEmpty));
+    expect(n.pinned, false);
+    expect(n.doc.folderId, '');
+    expect(n.tagIds, isEmpty);
   });
 
   test('thao tác trên id không tồn tại không ném và không tạo bản ghi', () async {
