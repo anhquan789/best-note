@@ -15,11 +15,12 @@ class DriftTasksRepository implements TasksRepository {
     return TasksData(tasks: tasks, from: from, to: to);
   }
 
-  /// Upsert theo id (gửi lại không tạo trùng); revision luôn tăng so với bản đang có hoặc bản đầu vào.
+  /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
   @override
   Future<DayTask> create(DayTask task) => db.transaction(() async {
         final cur = await db.tasks.byId(task.id);
-        final saved = task.copyWith(revision: (cur?.revision ?? task.revision) + 1);
+        if (cur != null) return cur;
+        final saved = task.copyWith(revision: task.revision + 1);
         await db.tasks.upsert(saved);
         return saved;
       });

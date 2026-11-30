@@ -45,7 +45,9 @@ class FakeTasksRepository implements TasksRepository {
   Future<DayTask> create(DayTask task) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     if (failSave) throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
-    final saved = task.copyWith(revision: (_items[task.id]?.revision ?? task.revision) + 1);
+    final cur = _items[task.id];
+    if (cur != null) return cur; // idempotent: gửi lại không ghi đè
+    final saved = task.copyWith(revision: task.revision + 1);
     _items[task.id] = saved;
     return saved;
   }
