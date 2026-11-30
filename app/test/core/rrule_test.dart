@@ -4,7 +4,6 @@ import 'package:best_note/core/utils/rrule.dart';
 import 'package:best_note/core/utils/zoned_time.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'rrule_case.dart';
 import 'rrule_reference.dart';
 import 'rrule_rfc_table.dart';
 
