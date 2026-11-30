@@ -29,13 +29,14 @@ void tasksContract(String label, TasksRepository Function() factory) {
       expect(items.single.hasTime, isFalse);
     });
 
-    test('tạo cùng id hai lần (gửi lại) không tạo trùng, giữ nội dung mới nhất, revision không giảm', () async {
+    test('tạo cùng id hai lần (gửi lại) không tạo trùng, không ghi đè và trả về đúng bản đang lưu', () async {
       final first = await repo.create(_dated('a', title: 'Cũ'));
       final second = await repo.create(_dated('a', title: 'Mới'));
       final items = await _load(repo);
       expect(items, hasLength(1));
-      expect(items.single.title, 'Mới');
-      expect(second.revision, greaterThanOrEqualTo(first.revision));
+      expect(items.single.title, 'Cũ');
+      expect(second.title, 'Cũ');
+      expect(second.revision, first.revision);
     });
 
     test('việc có giờ giữ nguyên thời điểm UTC và múi giờ', () async {
