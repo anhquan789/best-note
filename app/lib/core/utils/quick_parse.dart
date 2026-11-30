@@ -47,6 +47,8 @@ final _timeRe = RegExp(
 // Buổi trong ngày đứng ngay sau giờ ("3 giờ chiều", "9h sáng"); đứng trước hoặc xa giờ thì là một phần của tên ("Ăn trưa").
 final _periodRe = RegExp(r'^\s*(sáng|trưa|chiều|tối|đêm)(?![\p{L}])', caseSensitive: false, unicode: true);
 
+/// TODO(M4): chưa hiểu ngày cụ thể ("15/12", "12月5日", "Dec 5"), "tuần sau", "next Monday", khoảng giờ ("2-3pm");
+/// ngày chỉ qua chip, "hôm nay/mai/mốt" hoặc thứ trong tuần.
 /// Hiểu câu gõ tự nhiên: tách ngày, giờ, phần tên còn lại. Không hiểu thì để nguyên toàn bộ làm tên.
 QuickParse parseQuick(String input) {
   var text = input;
