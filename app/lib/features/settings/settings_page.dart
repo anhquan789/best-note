@@ -82,7 +82,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final offline = ref.watch(offlineProvider);
     final themeMode = ref.watch(themeModeProvider);
     final dark = themeMode == ThemeMode.dark || (themeMode == ThemeMode.system && MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-    final query = foldVietnamese(_search.text.trim());
+    final query = foldText(_search.text.trim()).text;
 
     final groups = [
       for (final g in settingsGroups)
@@ -94,7 +94,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         : [
             for (final (g, items) in groups)
               for (final i in items)
-                if (foldVietnamese('${i.title} ${i.desc ?? ''} ${i.keywords} ${g.title}').contains(query)) (g, i),
+                if (foldText('${i.title} ${i.desc ?? ''} ${i.keywords} ${g.title}').text.contains(query)) (g, i),
           ];
 
     Widget chip(String label, String icon, VoidCallback onTap, {bool on = false}) => Semantics(

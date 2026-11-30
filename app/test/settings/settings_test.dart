@@ -46,8 +46,10 @@ Future<ProviderContainer> pump(WidgetTester tester, Widget page, {WorkspaceRole 
 void main() {
   setUpAll(loadTestFonts);
 
-  test('foldVietnamese bỏ dấu và đ', () {
-    expect(foldVietnamese('Ngôn ngữ Đồng bộ'), 'ngon ngu dong bo');
+  test('foldText bỏ dấu, đ, NFD, toàn chiều', () {
+    expect(foldText('Ngôn ngữ Đồng bộ').text, 'ngon ngu dong bo');
+    expect(foldText('Ngo\u0302n ngu\u031B\u0303 \u0110o\u0302\u0300ng').text, 'ngon ngu dong'); // NFD
+    expect(foldText('ＡＢＣ　１２３').text, 'abc 123'); // toàn chiều
   });
 
   test('catalog: vai trò và đăng nhập quyết định mục hiển thị', () {
