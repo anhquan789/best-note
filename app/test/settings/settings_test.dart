@@ -3,6 +3,7 @@ import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/bootstrap.dart';
 import 'package:best_note/core/utils/text_fold.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:best_note/features/settings/appearance_page.dart';
@@ -141,6 +142,26 @@ void main() {
     addTearDown(c.dispose);
     expect(c.read(themeModeProvider), ThemeMode.system);
     expect(c.read(languageChoiceProvider), LanguageChoice.system);
+  });
+
+  testWidgets('MaterialApp theo lựa chọn: English -> Localizations.localeOf là en, Nhật -> ja, Theo máy -> vi', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const BestNoteApp()));
+    await tester.pump();
+    Locale current() => Localizations.localeOf(tester.element(find.byType(Scaffold).first));
+    expect(current().languageCode, 'vi');
+    c.read(languageChoiceProvider.notifier).set(LanguageChoice.en);
+    await tester.pump();
+    await tester.pump();
+    expect(current().languageCode, 'en');
+    expect(MaterialLocalizations.of(tester.element(find.byType(Scaffold).first)).cancelButtonLabel, 'Cancel');
+    c.read(languageChoiceProvider.notifier).set(LanguageChoice.ja);
+    await tester.pump();
+    await tester.pump();
+    expect(current().languageCode, 'ja');
   });
 
   testWidgets('chữ 200% không tràn, mục chạm ≥ 44dp', (tester) async {

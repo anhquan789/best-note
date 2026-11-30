@@ -41,10 +41,11 @@ abstract final class SettingsStrings {
   static const statusNote = 'Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).';
 
   static const languageTitle = 'Ngôn ngữ';
-  static const languageLead = 'Chọn ngôn ngữ cho giao diện. Đổi ngay, không cần cài lại hay đăng nhập lại.';
+  static const languageLead = 'Chọn ngôn ngữ ưu tiên. Đổi ngay, không cần cài lại hay đăng nhập lại.';
   static const languageOffline = 'Ngoại tuyến — đổi ngôn ngữ vẫn áp dụng ngay (chuỗi nằm sẵn trong app)';
   static const systemLanguage = 'Theo ngôn ngữ của máy';
   static const preview = 'Xem trước';
   static const previewKept = 'Nội dung bạn viết giữ nguyên, không bị dịch';
-  static const languageTodo = 'Nhãn ngày giờ của lịch đã đổi theo ngay; phần chữ còn lại của app đổi ở bước i18n.';
+  static const languageScope = 'Hiện chỉ áp dụng cho lịch (ngày, tháng, thứ), các màn khác sẽ có sau';
+  static const languageTodo = 'Chữ còn lại của app giữ tiếng Việt cho đến bước i18n; lựa chọn của bạn được lưu sẵn.';
 }

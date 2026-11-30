@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -44,6 +45,10 @@ class BestNoteApp extends ConsumerWidget {
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: ref.watch(themeModeProvider),
+      // Chỉ áp dụng cho widget của Flutter (lịch chọn ngày, tooltip…) và nhãn lịch; chuỗi của app chờ bước i18n (ARB).
+      locale: ref.watch(effectiveLocaleProvider),
+      supportedLocales: [for (final c in supportedLanguageCodes) Locale(c)],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       routerConfig: ref.watch(routerProvider),
     );
   }
