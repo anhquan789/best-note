@@ -50,3 +50,66 @@ class DayTask {
   /// Bỏ giờ: giữ ngày hạn theo lịch của người xem, thành dạng chỉ có ngày.
   DayTask withoutTime(String viewerTz) => hasTime ? DayTask.dated(id: id, title: title, dueDate: dayIn(viewerTz), done: done, revision: revision) : this;
 }
+
+/// Việc đã tải về máy trong khoảng [from, to] (cùng khoảng với lịch, ±2 tháng quanh hôm nay) cộng việc vừa tạo trong phiên.
+class TasksData {
+  const TasksData({required this.tasks, required this.from, required this.to});
+  final List<DayTask> tasks;
+  final DateTime from, to;
+
+  TasksData copyWith({List<DayTask>? tasks}) => TasksData(tasks: tasks ?? this.tasks, from: from, to: to);
+
+  DayTask? byId(String id) {
+    for (final t in tasks) {
+      if (t.id == id) return t;
+    }
+    return null;
+  }
+}
+
+/// Chỉ mục việc theo ngày của người xem (dựng một lần cho cả khoảng đã tải, như `EventIndex`): tra một ngày là O(1) thay vì lọc cả danh sách mỗi lần dựng.
+class TaskIndex {
+  TaskIndex._(this._byDay, this._open);
+
+  final Map<int, List<DayTask>> _byDay;
+  final List<(int, DayTask)> _open; // việc chưa xong, tăng dần theo ngày
+
+  static int _key(DateTime d) => DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+
+  factory TaskIndex.build(TasksData data, String tz) {
+    final by = <int, List<DayTask>>{};
+    final open = <(int, DayTask)>[];
+    for (final t in data.tasks) {
+      final k = _key(t.dayIn(tz));
+      (by[k] ??= []).add(t);
+      if (!t.done) open.add((k, t));
+    }
+    open.sort((a, b) => a.$1.compareTo(b.$1));
+    return TaskIndex._(by, open);
+  }
+
+  /// Việc đến hạn ngày [day] (theo lịch của người xem), thứ tự như trong dữ liệu.
+  List<DayTask> on(DateTime day) => _byDay[_key(day)] ?? const [];
+
+  /// Việc chưa xong có ngày hạn trước [day], cũ nhất trước, tối đa [limit] việc; [total] (nếu cần) nhận tổng số.
+  List<DayTask> overdueBefore(DateTime day, {int limit = 20}) {
+    final k = _key(day);
+    final out = <DayTask>[];
+    for (final (key, t) in _open) {
+      if (key >= k || out.length >= limit) break;
+      out.add(t);
+    }
+    return out;
+  }
+
+  /// Tổng số việc chưa xong có hạn trước [day].
+  int overdueCount(DateTime day) {
+    final k = _key(day);
+    var n = 0;
+    for (final (key, _) in _open) {
+      if (key >= k) break;
+      n++;
+    }
+    return n;
+  }
+}

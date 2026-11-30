@@ -17,6 +17,7 @@ abstract final class DayPageStrings {
   static String dailyNone(String dm) => 'Chưa có — chạm để viết ghi chú cho $dm';
   static const tasksDue = 'Việc đến hạn';
   static const overdue = 'Quá hạn';
+  static String overdueMore(int n) => 'và $n việc quá hạn khác';
   static const noTasks = 'Không có công việc nào đến hạn ngày này.';
   static const events = 'Sự kiện';
   static const allDay = 'Cả ngày';

@@ -17,7 +17,7 @@ class FakeTasksRepository implements TasksRepository {
   bool _seeded = false;
 
   @override
-  Future<List<DayTask>> load(DateTime today) async {
+  Future<TasksData> load({required DateTime today, required DateTime from, required DateTime to}) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     if (!_seeded && !empty) {
       _seeded = true;
@@ -32,7 +32,13 @@ class FakeTasksRepository implements TasksRepository {
         _items[t.id] = t;
       }
     }
-    return _items.values.toList();
+    // Chỉ trả việc trong khoảng đã yêu cầu (việc giờ lấy ngày UTC ± 1 ngày để không sót vì chênh múi giờ).
+    bool inRange(DayTask t) {
+      final d = t.dayIn('UTC');
+      return !d.isBefore(from.subtract(const Duration(days: 1))) && !d.isAfter(to.add(const Duration(days: 1)));
+    }
+
+    return TasksData(tasks: _items.values.where(inRange).toList(), from: from, to: to);
   }
 
   @override

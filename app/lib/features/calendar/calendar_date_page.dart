@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
-import '../../core/state/haptics.dart';
 import '../../core/state/now.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
@@ -24,6 +23,7 @@ import 'calendar_strings.dart';
 import 'day_page_strings.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
+import 'widgets/day_tasks.dart';
 
 /// SCR-DAY-CANVAS — một ngày: dải tuần (chấm sự kiện/việc), tóm tắt, ghi chú hằng ngày, việc đến hạn (quá hạn, đặt giờ, đánh dấu xong)
 /// và sự kiện theo dòng thời gian (việc có giờ xen vào, đường "bây giờ", sự kiện đã qua mờ đi, nhãn "Đang diễn ra").
@@ -98,7 +98,7 @@ class _DateViewState extends ConsumerState<_DateView> {
       case 'daily':
         _toast(DayPageStrings.dailySoon);
       case 'task':
-        await _showAddTask(context, _day);
+        await showAddTask(context, _day);
     }
   }
 
@@ -131,11 +131,11 @@ class _DateViewState extends ConsumerState<_DateView> {
             );
     }
 
-    final allTasks = tasks.asData?.value ?? const <DayTask>[];
+    final taskIndex = ref.watch(taskIndexProvider);
     final events = index?.on(_day) ?? const <CalendarEvent>[];
-    final tz = ref.watch(viewerTzProvider);
-    final dayTasks = allTasks.where((x) => sameDay(x.dayIn(tz), _day)).toList();
-    final overdue = isToday ? allTasks.where((x) => x.dayIn(tz).isBefore(today) && !x.done).toList() : const <DayTask>[];
+    final dayTasks = taskIndex?.on(_day) ?? const <DayTask>[];
+    final overdue = isToday ? (taskIndex?.overdueBefore(today) ?? const <DayTask>[]) : const <DayTask>[];
+    final overdueTotal = isToday ? (taskIndex?.overdueCount(today) ?? 0) : 0;
     final open = dayTasks.where((x) => !x.done).length;
 
     return ColoredBox(
@@ -163,7 +163,7 @@ class _DateViewState extends ConsumerState<_DateView> {
             if (offline) CalendarOfflineBanner(onDetails: () => _toast(CalendarStrings.offlineDetailsSoon)),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
-              _Week(day: _day, today: today, firstDay: firstDay, labels: labels, index: index, tasks: allTasks, tz: tz, onSelect: (d) => setState(() => _day = d)),
+              _Week(day: _day, today: today, firstDay: firstDay, labels: labels, index: index, taskIndex: taskIndex, onSelect: (d) => setState(() => _day = d)),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 8, 4),
                 child: Row(children: [
@@ -174,7 +174,7 @@ class _DateViewState extends ConsumerState<_DateView> {
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
-                  child: _Main(day: _day, today: today, nowMinutes: now.hour * 60 + now.minute, labels: labels, events: events, tasks: tasks, dayTasks: dayTasks, overdue: overdue, canEdit: canEdit, onDaily: () => _toast(DayPageStrings.dailySoon)),
+                  child: _Main(day: _day, today: today, nowMinutes: now.hour * 60 + now.minute, labels: labels, events: events, tasks: tasks, dayTasks: dayTasks, overdue: overdue, overdueTotal: overdueTotal, canEdit: canEdit, onDaily: () => _toast(DayPageStrings.dailySoon)),
                 ),
               ),
             ],
@@ -211,13 +211,12 @@ class _IconButton extends StatelessWidget {
 }
 
 class _Week extends StatelessWidget {
-  const _Week({required this.tz, required this.day, required this.today, required this.firstDay, required this.labels, required this.index, required this.tasks, required this.onSelect});
+  const _Week({required this.taskIndex, required this.day, required this.today, required this.firstDay, required this.labels, required this.index, required this.onSelect});
   final DateTime day, today;
   final int firstDay;
   final CalendarLabels labels;
   final EventIndex? index;
-  final List<DayTask> tasks;
-  final String tz;
+  final TaskIndex? taskIndex;
   final ValueChanged<DateTime> onSelect;
 
   @override
@@ -231,7 +230,7 @@ class _Week extends StatelessWidget {
           Builder(builder: (_) {
             final d = addDays(start, i);
             final isToday = sameDay(d, today), isSel = sameDay(d, day);
-            final ne = index?.on(d).length ?? 0, nt = tasks.where((x) => sameDay(x.dayIn(tz), d)).length;
+            final ne = index?.on(d).length ?? 0, nt = taskIndex?.on(d).length ?? 0;
             return Expanded(
               child: Semantics(
                 button: true,
@@ -291,13 +290,14 @@ class _SectionHeader extends StatelessWidget {
 }
 
 class _Main extends ConsumerWidget {
-  const _Main({required this.day, required this.today, required this.nowMinutes, required this.labels, required this.events, required this.tasks, required this.dayTasks, required this.overdue, required this.canEdit, required this.onDaily});
+  const _Main({required this.day, required this.today, required this.nowMinutes, required this.labels, required this.events, required this.tasks, required this.dayTasks, required this.overdue, required this.overdueTotal, required this.canEdit, required this.onDaily});
   final DateTime day, today;
   final int nowMinutes;
   final CalendarLabels labels;
   final List<CalendarEvent> events;
-  final AsyncValue<List<DayTask>> tasks;
+  final AsyncValue<TasksData> tasks;
   final List<DayTask> dayTasks, overdue;
+  final int overdueTotal;
   final bool canEdit;
   final VoidCallback onDaily;
 
@@ -395,11 +395,12 @@ class _Main extends ConsumerWidget {
         paper([
           if (overdue.isNotEmpty) ...[
             Padding(padding: const EdgeInsets.only(top: 8), child: Text(DayPageStrings.overdue.toUpperCase(), style: ts(t.danger, 12, w: FontWeight.w800))),
-            for (final x in overdue) _TaskLine(task: x, labels: labels, canEdit: canEdit, overdue: true),
+            for (final x in overdue) TaskLine(task: x, labels: labels, canEdit: canEdit, overdue: true),
+            if (overdueTotal > overdue.length) Padding(padding: const EdgeInsets.only(left: 12, bottom: 8), child: Text(DayPageStrings.overdueMore(overdueTotal - overdue.length), style: ts(t.danger, 12))),
           ],
           if (dayTasks.isEmpty && overdue.isEmpty)
             Padding(padding: const EdgeInsets.symmetric(vertical: 24), child: Column(children: [AppIcon('check', size: 32, color: t.ink3), const SizedBox(height: 8), Text(DayPageStrings.noTasks, textAlign: TextAlign.center, style: ts(t.ink3, 14))])),
-          for (final x in untimed) _TaskLine(task: x, labels: labels, canEdit: canEdit),
+          for (final x in untimed) TaskLine(task: x, labels: labels, canEdit: canEdit),
         ]),
       _SectionHeader(title: DayPageStrings.events),
       if (allDay.isNotEmpty)
@@ -504,264 +505,7 @@ class _TimelineTask extends StatelessWidget {
     final t = context.tokens;
     return Container(
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line), boxShadow: t.elev1),
-      child: _TaskLine(task: task, labels: labels, canEdit: canEdit, compact: true),
-    );
-  }
-}
-
-class _TaskLine extends ConsumerWidget {
-  const _TaskLine({required this.task, required this.labels, required this.canEdit, this.overdue = false, this.compact = false});
-  final DayTask task;
-  final CalendarLabels labels;
-  final bool canEdit, overdue, compact;
-
-  Future<void> _run(BuildContext context, WidgetRef ref, Future<Object?> Function() op) async {
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await op();
-    } on TaskException catch (e) {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(e.isConflict ? '${e.message}. Đã cập nhật theo bản mới.' : e.message)));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.tokens;
-    final notifier = ref.read(tasksProvider.notifier);
-    final tz = ref.watch(viewerTzProvider);
-    final time = task.minutesIn(tz);
-    return Container(
-      constraints: const BoxConstraints(minHeight: AppTokens.touch),
-      padding: EdgeInsets.only(right: compact ? 8 : 0),
-      child: Row(children: [
-        Semantics(
-          button: true,
-          checked: task.done,
-          enabled: canEdit,
-          label: '${task.done ? DayPageStrings.taskDone(task.title) : DayPageStrings.taskOpen(task.title)}. ${DayPageStrings.checked(task.done)}',
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: canEdit
-                ? () {
-                    ref.read(hapticsProvider).select();
-                    _run(context, ref, () => notifier.toggleDone(task.id));
-                  }
-                : null,
-            child: SizedBox(
-              width: AppTokens.touch,
-              height: AppTokens.touch,
-              child: Center(
-                child: Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(color: task.done ? t.primary : null, shape: BoxShape.circle, border: Border.all(color: task.done ? t.primary : t.ink3, width: 2)),
-                  child: task.done ? AppIcon('check', size: 16, color: t.primaryInk) : null,
-                ),
-              ),
-            ),
-          ),
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(task.title, style: ts(task.done ? t.ink3 : t.ink, 16, w: FontWeight.w600, h: 1.3).copyWith(decoration: task.done ? TextDecoration.lineThrough : null)),
-              if (overdue) Text(labels.dayLabel(task.dayIn(tz)), style: ts(t.danger, 12)),
-            ]),
-          ),
-        ),
-        if (!compact || time != null)
-          Semantics(
-            button: canEdit,
-            label: time != null ? labels.hm(DateTime(2000, 1, 1, time ~/ 60, time % 60)) : DayPageStrings.setTime,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: canEdit ? () => _showTimeSheet(context, task) : null,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    AppIcon.sm('clock', color: t.primary),
-                    const SizedBox(width: 4),
-                    Text(time != null ? labels.hm(DateTime(2000, 1, 1, time ~/ 60, time % 60)) : DayPageStrings.setTime, style: ts(t.primary, 12, w: FontWeight.w700)),
-                  ]),
-                ),
-              ),
-            ),
-          ),
-      ]),
-    );
-  }
-}
-
-Future<void> _showTimeSheet(BuildContext context, DayTask task) {
-  final container = ProviderScope.containerOf(context);
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useRootNavigator: true,
-    backgroundColor: context.tokens.surface,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
-    builder: (_) => UncontrolledProviderScope(container: container, child: _TimeSheet(task: task, messenger: ScaffoldMessenger.of(context))),
-  );
-}
-
-class _TimeSheet extends ConsumerWidget {
-  const _TimeSheet({required this.task, required this.messenger});
-  final DayTask task;
-  final ScaffoldMessengerState messenger;
-
-  Future<void> _pick(BuildContext context, WidgetRef ref, int? minutes) async {
-    Navigator.of(context).pop();
-    try {
-      await ref.read(tasksProvider.notifier).setTime(task.id, minutes);
-    } on TaskException catch (e) {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(e.message)));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.tokens;
-    final labels = ref.watch(calendarLabelsProvider);
-    final cur = task.minutesIn(ref.watch(viewerTzProvider));
-    final slots = [for (var m = 6 * 60; m <= 21 * 60 + 30; m += 30) m];
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
-        const SizedBox(height: 12),
-        Semantics(header: true, child: Text(DayPageStrings.setTimeTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-        const SizedBox(height: 4),
-        Text(task.title, style: ts(t.ink3, 14)),
-        const SizedBox(height: 12),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final m in slots)
-            Semantics(
-              button: true,
-              selected: cur == m,
-              label: labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)),
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => _pick(context, ref, m),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 48, minWidth: 76),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(color: cur == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: cur == m ? Border.all(color: t.primary, width: 2) : null),
-                  child: Center(widthFactor: 1, child: Text(labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)), style: ts(cur == m ? t.primary : t.ink, 16, w: FontWeight.w700))),
-                ),
-              ),
-            ),
-        ]),
-        const SizedBox(height: 12),
-        PillButton(label: DayPageStrings.removeTime, kind: BtnKind.text, onTap: () => _pick(context, ref, null)),
-      ]),
-    );
-  }
-}
-
-Future<void> _showAddTask(BuildContext context, DateTime day) {
-  final container = ProviderScope.containerOf(context);
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useRootNavigator: true,
-    backgroundColor: context.tokens.surface,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
-    builder: (_) => UncontrolledProviderScope(container: container, child: _AddTaskSheet(day: day)),
-  );
-}
-
-class _AddTaskSheet extends ConsumerStatefulWidget {
-  const _AddTaskSheet({required this.day});
-  final DateTime day;
-
-  @override
-  ConsumerState<_AddTaskSheet> createState() => _AddTaskSheetState();
-}
-
-class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
-  final _ctrl = TextEditingController();
-  // Một mã cho mỗi lần soạn: bấm Thêm lại sau lỗi mạng gửi cùng mã nên không tạo trùng.
-  late final String _id = ref.read(taskIdProvider)();
-  bool _busy = false;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl.addListener(() => setState(() => _error = null));
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    final err = validateTaskTitle(_ctrl.text);
-    if (err != null) {
-      setState(() => _error = err);
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await ref.read(tasksProvider.notifier).create(_ctrl.text, widget.day, id: _id);
-      ref.read(hapticsProvider).success();
-      if (mounted) Navigator.of(context).pop();
-    } on TaskException catch (e) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _error = e.message;
-        });
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final labels = ref.watch(calendarLabelsProvider);
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
-          const SizedBox(height: 12),
-          Semantics(header: true, child: Text(DayPageStrings.addTaskTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-          const SizedBox(height: 4),
-          Text(DayPageStrings.addTaskFor(labels.dayLabel(widget.day)), style: ts(t.ink3, 14)),
-          const SizedBox(height: 12),
-          Container(
-            constraints: const BoxConstraints(minHeight: 52),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: _error == null ? t.line : t.danger, width: 1.5)),
-            alignment: Alignment.centerLeft,
-            child: TextField(
-              controller: _ctrl,
-              enabled: !_busy,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _submit(),
-              style: ts(t.ink, 16),
-              decoration: InputDecoration.collapsed(hintText: DayPageStrings.taskHint, hintStyle: ts(t.ink3, 16)),
-            ),
-          ),
-          if (_error != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(_error!, style: ts(t.danger, 12))),
-          const SizedBox(height: 16),
-          PillButton(label: _busy ? '…' : DayPageStrings.add, leading: _busy ? null : 'plus', onTap: _busy ? null : _submit),
-        ]),
-      ),
+      child: TaskLine(task: task, labels: labels, canEdit: canEdit, compact: true),
     );
   }
 }

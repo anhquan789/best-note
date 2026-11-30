@@ -5,6 +5,8 @@ import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/fake/fake_tasks_repository.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/tasks_providers.dart';
+import 'package:best_note/data/models/day_task.dart';
+import 'package:best_note/data/repositories/tasks_repository.dart';
 import 'package:best_note/features/calendar/calendar_date_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,6 +51,7 @@ Future<Harness> open(
   bool dark = false,
   double scale = 1,
   DateTime? now,
+  TasksRepository? tasksOverride,
 }) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -66,7 +69,7 @@ Future<Harness> open(
     key: UniqueKey(),
     overrides: [
       calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(scenario)),
-      tasksRepositoryProvider.overrideWithValue(tasksRepo),
+      tasksRepositoryProvider.overrideWithValue(tasksOverride ?? tasksRepo),
       clockProvider.overrideWithValue(() => now ?? _today),
       offlineProvider.overrideWith(() => _Offline(offline)),
       currentRoleProvider.overrideWith(() => _Role(role)),
@@ -186,8 +189,8 @@ void main() {
     await settle(tester);
     expect(find.text('2/3'), findsOneWidget);
     expect(find.text('3 sự kiện · 1/3 việc còn lại'), findsOneWidget);
-    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').done, isTrue);
-    expect((await tester.runAsync(() => h.tasks.load(DateTime(2026, 10, 26))))!.firstWhere((t) => t.id == 't2').done, isTrue);
+    expect(h.container.read(tasksProvider).value!.tasks.firstWhere((t) => t.id == 't2').done, isTrue);
+    expect((await tester.runAsync(() => h.tasks.load(today: DateTime(2026, 10, 26), from: DateTime(2026, 8, 1), to: DateTime(2026, 12, 31))))!.tasks.firstWhere((t) => t.id == 't2').done, isTrue);
     handle.dispose();
   });
 
@@ -197,7 +200,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel(RegExp('Chưa xong: Gửi báo giá cho Kuma')));
     await settle(tester);
     expect(find.textContaining('Không lưu được việc'), findsOneWidget);
-    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').done, isFalse);
+    expect(h.container.read(tasksProvider).value!.tasks.firstWhere((t) => t.id == 't2').done, isFalse);
     handle.dispose();
   });
 
@@ -208,7 +211,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel(RegExp('Chưa xong: Gửi báo giá cho Kuma')));
     await settle(tester);
     expect(find.textContaining('Việc đã được sửa ở nơi khác'), findsOneWidget);
-    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').done, isTrue);
+    expect(h.container.read(tasksProvider).value!.tasks.firstWhere((t) => t.id == 't2').done, isTrue);
     handle.dispose();
   });
 
@@ -220,14 +223,14 @@ void main() {
     expect(find.text('Đặt giờ cho công việc'), findsOneWidget);
     await tester.tap(find.text('12:00'));
     await settle(tester);
-    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't5').minutesIn('Asia/Ho_Chi_Minh'), 720);
+    expect(h.container.read(tasksProvider).value!.tasks.firstWhere((t) => t.id == 't5').minutesIn('Asia/Ho_Chi_Minh'), 720);
     expect(find.text('12:00'), findsWidgets);
     // Mở lại để bỏ giờ.
     await tester.tap(find.text('12:00').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bỏ giờ (chỉ giữ ngày hạn)'));
     await settle(tester);
-    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't5').minutesIn('Asia/Ho_Chi_Minh'), isNull);
+    expect(h.container.read(tasksProvider).value!.tasks.firstWhere((t) => t.id == 't5').minutesIn('Asia/Ho_Chi_Minh'), isNull);
   });
 
   testWidgets('thêm việc từ nút +: có trong danh sách của ngày đang xem, đóng sheet', (tester) async {
@@ -245,7 +248,7 @@ void main() {
     await settle(tester);
     expect(find.text('Thêm việc có hạn'), findsNothing);
     expect(find.text('Gọi khách hàng'), findsOneWidget);
-    expect(h.container.read(tasksProvider).value!.where((t) => t.title == 'Gọi khách hàng'), hasLength(1));
+    expect(h.container.read(tasksProvider).value!.tasks.where((t) => t.title == 'Gọi khách hàng'), hasLength(1));
     handle.dispose();
   });
 
@@ -268,8 +271,8 @@ void main() {
     h.tasks.failSave = false;
     await tester.tap(find.text('Thêm').last);
     await settle(tester);
-    expect(h.container.read(tasksProvider).value!.where((t) => t.title == 'Việc thử lại'), hasLength(1));
-    expect((await tester.runAsync(() => h.tasks.load(DateTime(2026, 10, 26))))!.where((t) => t.title == 'Việc thử lại'), hasLength(1));
+    expect(h.container.read(tasksProvider).value!.tasks.where((t) => t.title == 'Việc thử lại'), hasLength(1));
+    expect((await tester.runAsync(() => h.tasks.load(today: DateTime(2026, 10, 26), from: DateTime(2026, 8, 1), to: DateTime(2026, 12, 31))))!.tasks.where((t) => t.title == 'Việc thử lại'), hasLength(1));
     handle.dispose();
   });
 
@@ -334,7 +337,7 @@ void main() {
     expect(find.bySemanticsLabel('Thêm vào ngày này'), findsNothing);
     await tester.tap(find.bySemanticsLabel(RegExp('Chưa xong: Gửi báo giá cho Kuma')), warnIfMissed: false);
     await tester.pump();
-    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').done, isFalse);
+    expect(h.container.read(tasksProvider).value!.tasks.firstWhere((t) => t.id == 't2').done, isFalse);
     handle.dispose();
   });
 
@@ -357,4 +360,74 @@ void main() {
     expect(h.location, '/');
     handle.dispose();
   });
+
+  group('hiệu năng và khoảng tải', () {
+    // 5000 việc rải trong khoảng đã tải, rất nhiều việc chưa xong đã quá hạn.
+    List<DayTask> many() => [
+          for (var i = 0; i < 5000; i++)
+            if (i % 5 == 0)
+              DayTask.timed(id: 'm$i', title: 'Việc giờ $i', dueUtc: DateTime.utc(2026, 9, 1, 3).add(Duration(days: i % 120, hours: i % 9)), tz: 'Asia/Ho_Chi_Minh')
+            else
+              DayTask.dated(id: 'm$i', title: 'Việc $i', dueDate: DateTime(2026, 9, 1 + i % 120)),
+        ];
+
+    testWidgets('5000 việc: chỉ mục dựng một lần, tick phút không dựng lại, số dòng việc bị giới hạn (quá hạn tối đa 20)', (tester) async {
+      final h = await open(tester, tasksOverride: _BigRepo(many()));
+      expect(taskIndexBuildCount, greaterThan(0));
+      final builds = taskIndexBuildCount;
+      final rows = find.byWidgetPredicate((w) => w is Semantics && (w.properties.label ?? '').startsWith('Chưa xong:')).evaluate().length;
+      expect(rows, lessThan(80), reason: 'không dựng 5000 dòng (đang dựng $rows)');
+      expect(find.textContaining('việc quá hạn khác'), findsOneWidget);
+      for (var m = 1; m <= 5; m++) {
+        await tester.pump(const Duration(seconds: 60));
+      }
+      expect(taskIndexBuildCount, builds, reason: 'tick phút không dựng lại chỉ mục việc');
+      expect(h.container.read(tasksProvider).value!.tasks, hasLength(5000));
+    });
+
+    testWidgets('chỉ mục việc khớp lọc toàn bộ theo ngày của người xem (cả hai múi giờ)', (tester) async {
+      final data = TasksData(tasks: many(), from: DateTime(2026, 8, 1), to: DateTime(2026, 12, 31));
+      for (final tz in ['Asia/Ho_Chi_Minh', 'Asia/Tokyo', 'America/New_York']) {
+        final index = TaskIndex.build(data, tz);
+        for (var d = DateTime(2026, 9, 1); d.isBefore(DateTime(2026, 9, 20)); d = d.add(const Duration(days: 1))) {
+          final expected = data.tasks.where((t) => DateTime(d.year, d.month, d.day) == t.dayIn(tz)).map((t) => t.id).toSet();
+          expect(index.on(d).map((t) => t.id).toSet(), expected, reason: '$tz $d');
+        }
+      }
+    });
+
+    testWidgets('quá hạn: cũ nhất trước, giới hạn, tổng đúng; việc đã xong không tính', (tester) async {
+      final tasks = [
+        for (var i = 0; i < 30; i++) DayTask.dated(id: 'o$i', title: 'Quá hạn $i', dueDate: DateTime(2026, 10, 1 + (i % 20)), done: i == 3),
+        DayTask.dated(id: 'today', title: 'Hôm nay', dueDate: DateTime(2026, 10, 26)),
+      ];
+      final index = TaskIndex.build(TasksData(tasks: tasks, from: DateTime(2026, 8, 1), to: DateTime(2026, 12, 31)), 'UTC');
+      expect(index.overdueCount(DateTime(2026, 10, 26)), 29);
+      final first = index.overdueBefore(DateTime(2026, 10, 26), limit: 5);
+      expect(first, hasLength(5));
+      expect(first.map((t) => t.dueDate!.day).toList(), [1, 1, 2, 2, 3], reason: 'tăng dần theo ngày');
+      expect(first.any((t) => t.done), isFalse);
+      expect(index.overdueBefore(DateTime(2026, 10, 1)), isEmpty);
+    });
+
+    test('tải theo khoảng: việc ngoài khoảng không được trả về, việc trong khoảng thì có', () async {
+      final repo = FakeTasksRepository();
+      final base = await repo.load(today: DateTime(2026, 10, 26), from: DateTime(2026, 8, 1), to: DateTime(2026, 12, 31));
+      expect(base.tasks, hasLength(5));
+      await repo.create(DayTask.dated(id: 'far', title: 'Xa', dueDate: DateTime(2027, 6, 1)));
+      await repo.create(DayTask.dated(id: 'near', title: 'Gần', dueDate: DateTime(2026, 11, 3)));
+      final again = await repo.load(today: DateTime(2026, 10, 26), from: DateTime(2026, 8, 1), to: DateTime(2026, 12, 31));
+      expect(again.tasks.map((t) => t.id), contains('near'));
+      expect(again.tasks.map((t) => t.id), isNot(contains('far')));
+      expect(again.from, DateTime(2026, 8, 1));
+    });
+  });
+}
+
+class _BigRepo extends FakeTasksRepository {
+  _BigRepo(this.items);
+  final List<DayTask> items;
+
+  @override
+  Future<TasksData> load({required DateTime today, required DateTime from, required DateTime to}) async => TasksData(tasks: items, from: from, to: to);
 }
