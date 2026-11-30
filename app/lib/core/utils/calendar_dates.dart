@@ -25,3 +25,15 @@ List<DateTime> monthGrid(DateTime month, {int firstDay = DateTime.monday}) {
   final start = weekStart(firstOfMonth(month), firstDay: firstDay);
   return [for (var i = 0; i < 42; i++) addDays(start, i)];
 }
+
+/// "2026-10-28" — dùng làm tham số đường dẫn.
+String dateKey(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// Đọc "yyyy-MM-dd"; sai định dạng hoặc ngày không tồn tại (31/2) thì trả `null`.
+DateTime? parseDateKey(String? s) {
+  final m = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(s ?? '');
+  if (m == null) return null;
+  final y = int.parse(m[1]!), mo = int.parse(m[2]!), d = int.parse(m[3]!);
+  final r = DateTime(y, mo, d);
+  return r.year == y && r.month == mo && r.day == d ? r : null;
+}
