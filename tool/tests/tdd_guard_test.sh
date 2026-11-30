@@ -45,4 +45,14 @@ expect_exit 0 "không có commit nào so với base: qua" bash "$GUARD" main
 new_repo; commit_files "test" app/test/a_test.dart
 expect_exit 2 "base không tồn tại: lỗi cấu hình (exit 2)" bash "$GUARD" khong-co-nhanh-nay
 
+# Commit đỏ theo docs/TASKS-TDD.md: "test: ... (red)" được kèm khai báo kiểu/chữ ký hàm tối thiểu trong app/lib để test biên dịch được.
+new_repo; commit_files "test: việc X (red)" app/test/a_test.dart app/lib/a.dart; commit_files "feat: việc X" app/lib/a.dart
+expect_exit 0 "commit 'test:' kèm khung khai báo trong app/lib (bước đỏ): qua" bash "$GUARD" main
+
+new_repo; commit_files "feat: làm luôn" app/test/a_test.dart app/lib/a.dart
+expect_exit 1 "commit 'feat:' chạm cả test lẫn lib vẫn không tính là test trước: fail" bash "$GUARD" main
+
+new_repo; commit_files "test: chỉ lib giả danh" app/lib/a.dart
+expect_exit 1 "commit 'test:' chỉ sửa lib, không có test nào: fail" bash "$GUARD" main
+
 finish
