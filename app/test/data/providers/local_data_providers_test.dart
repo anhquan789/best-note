@@ -1,0 +1,48 @@
+import 'package:best_note/data/drift/drift_folders_repository.dart';
+import 'package:best_note/data/drift/drift_tags_repository.dart';
+import 'package:best_note/data/fake/fake_folders_repository.dart';
+import 'package:best_note/data/fake/fake_tags_repository.dart';
+import 'package:best_note/data/providers/database_providers.dart';
+import 'package:best_note/data/providers/folders_providers.dart';
+import 'package:best_note/data/providers/tags_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('mặc định (debug/test) dùng bản giả', () {
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    expect(c.read(foldersRepositoryProvider), isA<FakeFoldersRepository>());
+    expect(c.read(tagsRepositoryProvider), isA<FakeTagsRepository>());
+  });
+
+  test('bật dữ liệu thật cục bộ (release) thì dùng bản Drift, không ném lỗi', () {
+    final c = ProviderContainer(overrides: [useLocalDataProvider.overrideWithValue(true)]);
+    addTearDown(c.dispose);
+    expect(c.read(foldersRepositoryProvider), isA<DriftFoldersRepository>());
+    expect(c.read(tagsRepositoryProvider), isA<DriftTagsRepository>());
+  });
+
+  test('repository Drift của provider chạy được trên DB trong bộ nhớ và dùng chung một DB', () async {
+    final c = ProviderContainer(overrides: [useLocalDataProvider.overrideWithValue(true)]);
+    addTearDown(c.dispose);
+    final folder = await c.read(foldersRepositoryProvider).create('A', 1);
+    expect((await c.read(foldersRepositoryProvider).load()).single.id, folder.id);
+    expect(identical(c.read(appDatabaseProvider), c.read(appDatabaseProvider)), isTrue);
+  });
+
+  test('DB bị đóng khi container bị hủy', () async {
+    final c = ProviderContainer();
+    final db = c.read(appDatabaseProvider);
+    await db.raw('select 1'); // mở kết nối
+    c.dispose();
+    await Future<void>.delayed(const Duration(milliseconds: 50)); // close() của Drift là bất đồng bộ
+    await expectLater(db.raw('select 1'), throwsA(anything));
+  });
+
+  test('người dùng hiện tại mặc định là "local" cho tới khi nối Firebase Auth', () {
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    expect(c.read(currentUserIdProvider), 'local');
+  });
+}
