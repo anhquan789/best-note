@@ -144,6 +144,101 @@ void main() {
     expect(ids, hasLength(2000));
     expect(ids.every(_uuidV4.hasMatch), isTrue);
   });
+
+  group('sửa / xóa / hoàn tác', () {
+    CalendarEvent timed(String id, String title, {int hour = 8}) => CalendarEvent.timed(id: id, title: title, startUtc: DateTime.utc(2026, 10, 27, hour), endUtc: DateTime.utc(2026, 10, 27, hour + 1), tz: 'UTC');
+
+    test('sửa: cập nhật ngay, lưu bản cắt khoảng trắng, repository nhớ lại khi tải lại', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      final data = await c.read(calendarProvider.future);
+      final e2 = data.eventById('e2')!;
+      final next = CalendarEvent.timed(id: 'e2', title: '  Mới  ', startUtc: e2.startUtc!, endUtc: e2.endUtc!, tz: e2.tz!, colorIndex: 5);
+      final f = c.read(calendarProvider.notifier).edit(next);
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Mới', reason: 'lạc quan');
+      await f;
+      final again = await make(repo).read(calendarProvider.future);
+      expect(again.eventById('e2')!.title, 'Mới');
+      expect(again.eventById('e2')!.colorIndex, 5);
+      expect(again.events.where((e) => e.id == 'e2'), hasLength(1));
+    });
+
+    test('sửa: quyền, tên, giờ kết thúc, sự kiện không còn đều bị từ chối và không đổi dữ liệu', () async {
+      final viewer = make(FakeCalendarRepository(), role: WorkspaceRole.viewer);
+      await viewer.read(calendarProvider.future);
+      final e = viewer.read(calendarProvider).value!.eventById('e2')!;
+      await expectLater(viewer.read(calendarProvider.notifier).edit(CalendarEvent.timed(id: 'e2', title: 'X', startUtc: e.startUtc!, endUtc: e.endUtc!, tz: e.tz!)), throwsA(isA<CalendarException>()));
+      final c = make(FakeCalendarRepository());
+      await c.read(calendarProvider.future);
+      final n = c.read(calendarProvider.notifier);
+      final s = e.startUtc!, en = e.endUtc!;
+      await expectLater(n.edit(CalendarEvent.timed(id: 'e2', title: '  ', startUtc: s, endUtc: en, tz: 'UTC')), throwsA(isA<CalendarException>()));
+      await expectLater(n.edit(CalendarEvent.timed(id: 'e2', title: 'X', startUtc: s, endUtc: s, tz: 'UTC')), throwsA(isA<CalendarException>()), reason: 'độ dài 0');
+      await expectLater(n.edit(timed('khong-co', 'X')), throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Khách hàng Nhật: demo');
+    });
+
+    test('sửa lỗi repository: hoàn lại bản cũ', () async {
+      final repo = FakeCalendarRepository(FakeCalendarScenario.normal, true);
+      final c = make(repo);
+      final data = await c.read(calendarProvider.future);
+      final e = data.eventById('e2')!;
+      await expectLater(c.read(calendarProvider.notifier).edit(CalendarEvent.timed(id: 'e2', title: 'Hỏng', startUtc: e.startUtc!, endUtc: e.endUtc!, tz: e.tz!)), throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Khách hàng Nhật: demo');
+    });
+
+    test('xóa: biến mất ngay, trả về sự kiện đã xóa, tải lại không còn; hoàn tác đưa lại đúng một bản', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      await c.read(calendarProvider.future);
+      final n = c.read(calendarProvider.notifier);
+      final f = n.delete('e2');
+      expect(c.read(calendarProvider).value!.eventById('e2'), isNull, reason: 'lạc quan');
+      final removed = await f;
+      expect(removed.id, 'e2');
+      expect((await make(repo).read(calendarProvider.future)).eventById('e2'), isNull);
+      await n.restore(removed);
+      await n.restore(removed); // hoàn tác lặp không tạo trùng
+      expect(c.read(calendarProvider).value!.events.where((e) => e.id == 'e2'), hasLength(1));
+      expect((await make(repo).read(calendarProvider.future)).events.where((e) => e.id == 'e2'), hasLength(1));
+    });
+
+    test('xóa: quyền, không tồn tại, lỗi repository (hoàn lại)', () async {
+      final viewer = make(FakeCalendarRepository(), role: WorkspaceRole.viewer);
+      await viewer.read(calendarProvider.future);
+      await expectLater(viewer.read(calendarProvider.notifier).delete('e2'), throwsA(isA<CalendarException>()));
+      expect(viewer.read(calendarProvider).value!.eventById('e2'), isNotNull);
+      final c = make(FakeCalendarRepository());
+      await c.read(calendarProvider.future);
+      await expectLater(c.read(calendarProvider.notifier).delete('khong-co'), throwsA(isA<CalendarException>()));
+      final bad = make(FakeCalendarRepository(FakeCalendarScenario.normal, true));
+      await bad.read(calendarProvider.future);
+      await expectLater(bad.read(calendarProvider.notifier).delete('e2'), throwsA(isA<CalendarException>()));
+      expect(bad.read(calendarProvider).value!.eventById('e2'), isNotNull);
+    });
+
+    test('hoàn tác khi repository lỗi: không để lại sự kiện treo', () async {
+      final repo = FakeCalendarRepository();
+      final c = make(repo);
+      await c.read(calendarProvider.future);
+      final removed = await c.read(calendarProvider.notifier).delete('e2');
+      repo.failSave = true;
+      await expectLater(c.read(calendarProvider.notifier).restore(removed), throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.eventById('e2'), isNull);
+    });
+
+    test('chỉ mục theo ngày theo kịp sau khi sửa ngày và sau khi xóa', () async {
+      final c = make(FakeCalendarRepository());
+      final data = await c.read(calendarProvider.future);
+      final e = data.eventById('e4')!; // Retro sprint 12, ngày mai 10:00 giờ Hà Nội
+      expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 27)).map((x) => x.id), contains('e4'));
+      await c.read(calendarProvider.notifier).edit(CalendarEvent.timed(id: 'e4', title: e.title, startUtc: e.startUtc!.add(const Duration(days: 2)), endUtc: e.endUtc!.add(const Duration(days: 2)), tz: e.tz!));
+      expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 27)).map((x) => x.id), isNot(contains('e4')));
+      expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 29)).map((x) => x.id), contains('e4'));
+      await c.read(calendarProvider.notifier).delete('e4');
+      expect(c.read(eventIndexProvider)!.on(DateTime(2026, 10, 29)).map((x) => x.id), isNot(contains('e4')));
+    });
+  });
 }
 
 class _Boom extends FakeCalendarRepository {

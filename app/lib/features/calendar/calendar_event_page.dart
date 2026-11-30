@@ -1,0 +1,418 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/state/haptics.dart';
+import '../../core/state/now.dart';
+import '../../core/theme/app_motion.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/calendar_dates.dart';
+import '../../core/utils/calendar_labels.dart';
+import '../../core/utils/zoned_time.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/models/calendar_event.dart';
+import '../../data/providers/calendar_providers.dart';
+import '../../data/repositories/calendar_repository.dart';
+import 'calendar_strings.dart';
+
+/// SCR-CAL-EVENT — chi tiết sự kiện: tiêu đề + màu, đếm ngược trong ngày, ngày giờ (kèm múi giờ gốc nếu khác), dải ngày, ghi chú,
+/// thanh Sửa/Xóa (editor+), xóa có Hoàn tác. Trạng thái: loading, không tìm thấy, ngoại tuyến, chỉ xem.
+/// TODO(M4): lặp (RRULE) và phạm vi sửa/xóa, người tham gia, địa điểm/liên kết họp, ghi chú sự kiện, chia sẻ, nhân bản, lời nhắc.
+class CalendarEventPage extends ConsumerWidget {
+  const CalendarEventPage({super.key, required this.eventId});
+  final String eventId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final data = ref.watch(calendarProvider);
+    final tz = ref.watch(viewerTzProvider);
+    final labels = ref.watch(calendarLabelsProvider);
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final offline = ref.watch(offlineProvider);
+    final event = data.asData?.value.eventById(eventId);
+
+    void toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+
+    Widget header() => Container(
+          constraints: const BoxConstraints(minHeight: 56),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(children: [
+            _IconBtn(icon: 'arrow_left', label: CalendarStrings.back, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
+            Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(CalendarStrings.eventTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
+            if (event != null) ...[
+              _IconBtn(icon: 'link', label: CalendarStrings.share, onTap: () => toast(CalendarStrings.shareSoon)),
+              if (canEdit) _IconBtn(icon: 'edit', label: CalendarStrings.editTitle, onTap: () => context.push('/calendar/event/$eventId/edit')),
+              _MoreMenu(canEdit: canEdit, onDuplicate: () => toast(CalendarStrings.duplicateSoon), onDelete: () => _confirmDelete(context, ref, event, tz, labels)),
+            ],
+          ]),
+        );
+
+    Widget body;
+    if (data.isLoading && !data.hasValue) {
+      body = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+    } else if (event == null) {
+      body = StateBlock(
+        art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+        title: CalendarStrings.eventOpenError,
+        text: CalendarStrings.eventNotFound,
+        actions: [PillButton(label: CalendarStrings.back, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
+      );
+    } else {
+      body = _Body(event: event, tz: tz, labels: labels, canEdit: canEdit, onNote: () => toast(CalendarStrings.noteSoon));
+    }
+
+    return Scaffold(
+      backgroundColor: t.bg,
+      body: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          header(),
+          if (offline) const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 8), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.offlineViewing)),
+          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), child: body)),
+          if (event != null && canEdit)
+            Container(
+              padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.paddingOf(context).bottom),
+              decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
+              child: Row(children: [
+                Expanded(child: PillButton(label: CalendarStrings.edit, leading: 'edit', onTap: () => context.push('/calendar/event/$eventId/edit'))),
+                const SizedBox(width: 12),
+                Expanded(child: PillButton(label: CalendarStrings.delete, leading: 'trash', kind: BtnKind.dangerSoft, onTap: () => _confirmDelete(context, ref, event, tz, labels))),
+              ]),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent event, String tz, CalendarLabels labels) async {
+  final container = ProviderScope.containerOf(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final router = GoRouter.of(context);
+  final day = event.daySpan(tz).$1;
+  final removed = await showDialog<CalendarEvent>(
+    context: context,
+    builder: (_) => UncontrolledProviderScope(container: container, child: _DeleteDialog(event: event, subtitle: '${event.title} · ${labels.dayLabel(day)}')),
+  );
+  if (removed == null) return;
+  container.read(hapticsProvider).warning();
+  if (router.canPop()) {
+    router.pop();
+  } else {
+    router.go('/calendar');
+  }
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      content: Text(CalendarStrings.deleted(removed.title)),
+      duration: AppMotion.toastWithAction,
+      action: SnackBarAction(
+        label: CalendarStrings.undo,
+        onPressed: () {
+          container.read(hapticsProvider).tap();
+          container.read(calendarProvider.notifier).restore(removed).catchError((Object e) {
+            messenger.showSnackBar(SnackBar(content: Text(e is CalendarException ? e.message : CalendarStrings.errorFallback)));
+          });
+        },
+      ),
+    ));
+}
+
+class _DeleteDialog extends ConsumerStatefulWidget {
+  const _DeleteDialog({required this.event, required this.subtitle});
+  final CalendarEvent event;
+  final String subtitle;
+
+  @override
+  ConsumerState<_DeleteDialog> createState() => _DeleteDialogState();
+}
+
+class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
+  bool _busy = false;
+  String? _error;
+
+  Future<void> _delete() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final removed = await ref.read(calendarProvider.notifier).delete(widget.event.id);
+      if (mounted) Navigator.of(context).pop(removed);
+    } on CalendarException catch (e) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = e.message;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    return Dialog(
+      backgroundColor: t.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Semantics(header: true, child: Text(CalendarStrings.deleteTitle(), style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+          const SizedBox(height: 8),
+          Text(widget.subtitle, style: ts(t.ink, 16, w: FontWeight.w700)),
+          if (!canEdit) ...[const SizedBox(height: 12), NoteBox(icon: 'lock', text: CalendarStrings.deleteViewOnly)],
+          if (_error != null) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.danger, icon: 'alert', text: _error!)],
+          const SizedBox(height: 20),
+          Row(children: [
+            Expanded(child: PillButton(label: CalendarStrings.cancel, kind: BtnKind.text, onTap: _busy ? null : () => Navigator.of(context).pop())),
+            if (canEdit) ...[const SizedBox(width: 8), Expanded(child: PillButton(label: _busy ? '…' : CalendarStrings.delete, leading: _busy ? null : 'trash', kind: BtnKind.danger, onTap: _busy ? null : _delete))],
+          ]),
+        ]),
+      ),
+    );
+  }
+}
+
+class _IconBtn extends StatelessWidget {
+  const _IconBtn({required this.icon, required this.label, required this.onTap});
+  final String icon, label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: t.ink)))),
+    );
+  }
+}
+
+class _MoreMenu extends StatelessWidget {
+  const _MoreMenu({required this.canEdit, required this.onDuplicate, required this.onDelete});
+  final bool canEdit;
+  final VoidCallback onDuplicate, onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return PopupMenuButton<String>(
+      tooltip: CalendarStrings.more,
+      color: t.surface,
+      onSelected: (v) => v == 'dup' ? onDuplicate() : onDelete(),
+      itemBuilder: (_) => [
+        if (canEdit) PopupMenuItem(value: 'dup', height: AppTokens.touch, child: Row(children: [AppIcon('copy', color: t.ink), const SizedBox(width: 12), Text('Nhân bản', style: ts(t.ink, 16, w: FontWeight.w600))])),
+        if (canEdit) PopupMenuItem(value: 'del', height: AppTokens.touch, child: Row(children: [AppIcon('trash', color: t.danger), const SizedBox(width: 12), Text(CalendarStrings.deleteEvent, style: ts(t.danger, 16, w: FontWeight.w600))])),
+      ],
+      child: Semantics(label: CalendarStrings.more, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('more_v', color: t.ink)))),
+    );
+  }
+}
+
+class _Body extends ConsumerWidget {
+  const _Body({required this.event, required this.tz, required this.labels, required this.canEdit, required this.onNote});
+  final CalendarEvent event;
+  final String tz;
+  final CalendarLabels labels;
+  final bool canEdit;
+  final VoidCallback onNote;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    final color = palette[event.colorIndex % palette.length];
+    final now = ref.watch(nowProvider);
+    final (first, last) = event.daySpan(tz);
+    final multiDay = last.isAfter(first);
+    final soft = Color.alphaBlend(color.withValues(alpha: .16), t.surface);
+
+    Widget section(List<Widget> rows) => Container(
+          margin: const EdgeInsets.only(top: 16),
+          decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+          child: ClipRRect(borderRadius: BorderRadius.circular(AppTokens.rLg - 1), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows)),
+        );
+
+    final dateText = multiDay ? '${labels.fullDate(first)} – ${labels.fullDate(last)}' : '${labels.dayLabel(first)} · ${labels.fullDate(first)}';
+    String? range, duration;
+    if (!event.allDay) {
+      final s = event.startIn(tz), e = event.endIn(tz);
+      range = '${labels.hm(s)} – ${labels.hm(e)}';
+      duration = labels.duration(event.endUtc!.difference(event.startUtc!).inMinutes);
+    }
+
+    // Đếm ngược chỉ cho sự kiện có giờ đang/sắp diễn ra trong ngày hôm nay.
+    Widget? countdown;
+    if (!event.allDay) {
+      final todayKey = DateTime(now.year, now.month, now.day);
+      if (sameDay(first, todayKey) || (!todayKey.isBefore(first) && !todayKey.isAfter(last))) {
+        final nowInst = utcFromWall(DateTime(now.year, now.month, now.day, now.hour, now.minute), tz);
+        final start = event.startUtc!, end = event.endUtc!;
+        double p;
+        String text;
+        if (nowInst.isBefore(start)) {
+          p = 0;
+          text = CalendarStrings.startsIn(labels.duration(start.difference(nowInst).inMinutes.clamp(1, 1 << 30)));
+        } else if (nowInst.isBefore(end)) {
+          p = nowInst.difference(start).inSeconds / end.difference(start).inSeconds;
+          text = CalendarStrings.remaining(labels.duration(end.difference(nowInst).inMinutes.clamp(1, 1 << 30)));
+        } else {
+          p = 1;
+          text = CalendarStrings.ended;
+        }
+        countdown = Container(
+          margin: const EdgeInsets.only(top: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), boxShadow: t.elev1),
+          child: Row(children: [
+            SizedBox(width: 44, height: 44, child: CircularProgressIndicator(value: p, strokeWidth: 5, color: color, backgroundColor: t.surface3)),
+            const SizedBox(width: 12),
+            Expanded(child: Text(text, style: ts(t.ink, 16, w: FontWeight.w700))),
+          ]),
+        );
+      }
+    }
+
+    final differentZone = !event.allDay && event.tz != tz;
+    final index = ref.watch(eventIndexProvider);
+    final dayEvents = index?.on(first).where((e) => !e.allDay).toList() ?? const <CalendarEvent>[];
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(color: soft, borderRadius: BorderRadius.circular(AppTokens.rXl), border: Border.all(color: color.withValues(alpha: .3))),
+        child: IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Container(width: 6, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3))),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Semantics(header: true, child: Text(event.title, style: ts(t.ink, 26, w: FontWeight.w800, h: 1.15))),
+                const SizedBox(height: 12),
+                Wrap(spacing: 8, runSpacing: 8, children: [
+                  if (event.allDay) _Badge(text: CalendarStrings.allDayLabel),
+                  _Badge(text: CalendarStrings.colorNames[event.colorIndex % CalendarStrings.colorNames.length], dot: color),
+                ]),
+              ]),
+            ),
+          ]),
+        ),
+      ),
+      ?countdown,
+      section([
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(padding: const EdgeInsets.only(top: 2), child: AppIcon('clock', color: t.ink3)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(dateText, style: ts(t.ink, 16, w: FontWeight.w600)),
+                if (range != null) Text.rich(TextSpan(children: [TextSpan(text: range, style: ts(t.ink, 16, w: FontWeight.w600)), TextSpan(text: ' ($duration)', style: ts(t.ink3, 14))])),
+                if (!event.allDay) Padding(padding: const EdgeInsets.only(top: 2), child: Text('${CalendarStrings.yourTime}$tz', style: ts(t.ink3, 14))),
+                if (differentZone)
+                  Container(
+                    margin: const EdgeInsets.only(top: 8),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+                    child: Row(children: [
+                      AppIcon.sm('globe', color: t.info),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text('${CalendarStrings.originalZone}${event.tz} · ${labels.hm(wallTime(event.startUtc!, event.tz!))} – ${labels.hm(wallTime(event.endUtc!, event.tz!))}', style: ts(t.info, 14, w: FontWeight.w600))),
+                    ]),
+                  ),
+                if (!event.allDay && dayEvents.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: _DayBar(events: dayEvents, current: event, tz: tz, day: first, color: color),
+                  ),
+              ]),
+            ),
+          ]),
+        ),
+      ]),
+      if (event.noteId.isNotEmpty)
+        Semantics(
+          button: true,
+          label: CalendarStrings.openNote,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onNote,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 64),
+              margin: const EdgeInsets.only(top: 16),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+              child: Row(children: [AppIcon('note', color: t.primary), const SizedBox(width: 12), Expanded(child: Text(CalendarStrings.openNote, style: ts(t.primary, 16, w: FontWeight.w700)))]),
+            ),
+          ),
+        )
+      else
+        section([Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12), child: Text(CalendarStrings.noNote, style: ts(t.ink3, 14)))]),
+      if (!canEdit) Padding(padding: const EdgeInsets.only(top: 16), child: NoteBox(icon: 'lock', text: CalendarStrings.viewOnlyEvent)),
+    ]);
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge({required this.text, this.dot});
+  final String text;
+  final Color? dot;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      constraints: const BoxConstraints(minHeight: 28),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        if (dot != null) ...[Container(width: 8, height: 8, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)), const SizedBox(width: 6)],
+        Text(text, style: ts(t.ink2, 12, w: FontWeight.w700)),
+      ]),
+    );
+  }
+}
+
+/// Dải 24 giờ của ngày với các sự kiện có giờ; sự kiện đang xem được tô màu.
+class _DayBar extends StatelessWidget {
+  const _DayBar({required this.events, required this.current, required this.tz, required this.day, required this.color});
+  final List<CalendarEvent> events;
+  final CalendarEvent current;
+  final String tz;
+  final DateTime day;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    int minutes(DateTime w) => DateTime.utc(w.year, w.month, w.day, w.hour, w.minute).difference(DateTime.utc(day.year, day.month, day.day)).inMinutes.clamp(0, 1440);
+    return ExcludeSemantics(
+      child: LayoutBuilder(builder: (context, c) {
+        final w = c.maxWidth;
+        return Container(
+          height: 10,
+          decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(5)),
+          child: Stack(children: [
+            for (final e in events)
+              Positioned(
+                left: minutes(e.startIn(tz)) / 1440 * w,
+                width: ((minutes(e.endIn(tz)) - minutes(e.startIn(tz))) / 1440 * w).clamp(3.0, w),
+                top: 0,
+                bottom: 0,
+                child: DecoratedBox(decoration: BoxDecoration(color: e.id == current.id ? color : t.ink3.withValues(alpha: .4), borderRadius: BorderRadius.circular(3))),
+              ),
+          ]),
+        );
+      }),
+    );
+  }
+}

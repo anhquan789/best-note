@@ -7,9 +7,12 @@ import '../widgets/app_icon.dart';
 /// Khung 3 tab đáy theo prototype (`.navbar`): nền surface, viền trên 1px,
 /// mỗi mục cao 56, "viên" 64×32 bo 16 đổi màu primary-soft khi chọn.
 class AppShell extends StatelessWidget {
-  const AppShell({super.key, required this.shell});
+  const AppShell({super.key, required this.shell, this.hideNav = false});
 
   final StatefulNavigationShell shell;
+
+  /// Ẩn thanh tab đáy cho các màn toàn trang đẩy lên trên một tab.
+  final bool hideNav;
 
   static const _items = [
     ('notes', 'Ghi chú'),
@@ -23,7 +26,7 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       backgroundColor: t.bg,
       body: shell,
-      bottomNavigationBar: Container(
+      bottomNavigationBar: hideNav ? null : Container(
         decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
         padding: EdgeInsets.fromLTRB(0, 6, 0, 6 + MediaQuery.paddingOf(context).bottom),
         child: Row(

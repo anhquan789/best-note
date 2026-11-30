@@ -60,6 +60,13 @@ class CalendarData {
   final List<CalendarEvent> events;
   final DateTime from, to;
 
+  CalendarEvent? eventById(String id) {
+    for (final e in events) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
+
   CalendarData copyWith({List<CalendarEvent>? events}) => CalendarData(events: events ?? this.events, from: from, to: to);
 
   bool loaded(DateTime day) => !DateTime(day.year, day.month, day.day).isBefore(from) && !DateTime(day.year, day.month, day.day).isAfter(to);

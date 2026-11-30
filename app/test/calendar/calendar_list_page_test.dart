@@ -79,6 +79,10 @@ class _FixedRepo implements CalendarRepository {
   Future<CalendarData> load(DateTime around) async => CalendarData(events: events, from: DateTime(2026, 8, 1), to: DateTime(2027, 6, 30));
   @override
   Future<CalendarEvent> createEvent(CalendarEvent draft) async => draft;
+  @override
+  Future<CalendarEvent> updateEvent(CalendarEvent event) async => event;
+  @override
+  Future<void> deleteEvent(String id) async {}
 }
 
 Future<void> pumpEvents(WidgetTester tester, List<CalendarEvent> events, FakeClock clock) async {
@@ -193,6 +197,7 @@ void main() {
     await tester.pump();
     await tester.drag(scroller, const Offset(0, -3000));
     await tester.pump();
+    await tester.pump(); // đo sau khung hình rồi mới dựng nút
     expect(find.bySemanticsLabel(RegExp('Về hôm nay')), findsOneWidget);
     await tester.tap(find.bySemanticsLabel(RegExp('Về hôm nay')));
     await tester.pumpAndSettle();

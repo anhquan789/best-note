@@ -9,6 +9,12 @@ abstract class CalendarRepository {
   /// Lưu sự kiện; `draft.id` là mã thật do máy khách sinh (UUID) nên lệnh này IDEMPOTENT: gọi lại cùng id là upsert, không tạo trùng
   /// (người dùng bấm Lưu lại sau khi mất mạng, hàng đợi offline phát lại). Trả về sự kiện đã lưu. Lỗi: [CalendarException].
   Future<CalendarEvent> createEvent(CalendarEvent draft);
+
+  /// Ghi đè sự kiện theo id (idempotent). Lỗi: [CalendarException].
+  Future<CalendarEvent> updateEvent(CalendarEvent event);
+
+  /// Xóa sự kiện theo id; xóa sự kiện không tồn tại không phải lỗi (idempotent). Lỗi: [CalendarException].
+  Future<void> deleteEvent(String id);
 }
 
 class CalendarException implements Exception {
