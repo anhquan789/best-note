@@ -1,0 +1,228 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/state/app_state.dart';
+import '../fake/fake_note_documents_repository.dart';
+import '../models/note_document.dart';
+import '../models/note_template.dart';
+import '../repositories/note_documents_repository.dart';
+import 'templates_providers.dart';
+
+/// Bản release phải nối repository thật (M3: Drift + Yjs); chỉ debug/test dùng bản giả.
+final noteDocumentsRepositoryProvider = Provider<NoteDocumentsRepository>((ref) {
+  if (kReleaseMode) throw UnimplementedError('NoteDocumentsRepository thật chưa được nối (M3). Ghi đè noteDocumentsRepositoryProvider.');
+  return FakeNoteDocumentsRepository();
+});
+
+/// Tham số mở trình soạn thảo: ghi chú có sẵn ([noteId]) hoặc ghi chú mới ([start]: blank|checklist|template).
+class EditorArgs {
+  const EditorArgs({this.noteId = '', this.start = 'blank', this.folderId = '', this.templateId = ''});
+  final String noteId, start, folderId, templateId;
+
+  bool get isNew => noteId.isEmpty;
+
+  @override
+  bool operator ==(Object other) => other is EditorArgs && other.noteId == noteId && other.start == start && other.folderId == folderId && other.templateId == templateId;
+  @override
+  int get hashCode => Object.hash(noteId, start, folderId, templateId);
+}
+
+/// Trạng thái lưu hiển thị ở thanh trên: đã lưu, đang lưu, đã lưu trên máy chờ đồng bộ (ngoại tuyến), lỗi,
+/// xung đột (nơi khác đã sửa ghi chú này; người dùng chọn giữ bản nào).
+enum SaveStatus { saved, saving, pending, failed, conflict }
+
+class EditorState {
+  const EditorState({required this.doc, this.save = SaveStatus.saved});
+  final NoteDocument doc;
+  final SaveStatus save;
+
+  bool get isNew => doc.id.isEmpty;
+  EditorState copyWith({NoteDocument? doc, SaveStatus? save}) => EditorState(doc: doc ?? this.doc, save: save ?? this.save);
+}
+
+const autosaveDelay = Duration(milliseconds: 600);
+
+/// Bộ điều khiển trình soạn thảo cho một ghi chú. Mọi thao tác sửa kiểm quyền (editor+) tại đây;
+/// nội dung tự lưu sau [autosaveDelay] kể từ lần sửa cuối; ghi chú mới chỉ được tạo khi đã gõ gì đó.
+/// Lỗi lưu giữ nguyên nội dung trên màn hình và đặt trạng thái `failed` (không mất chữ), thử lại bằng [retrySave].
+class EditorNotifier extends AsyncNotifier<EditorState> {
+  EditorNotifier(this.args);
+  final EditorArgs args;
+
+  Timer? _timer;
+  var _version = 0, _savedVersion = 0;
+  var _createdHere = false;
+  var _seq = 0;
+
+  NoteDocumentsRepository get _repo => ref.read(noteDocumentsRepositoryProvider);
+
+  @override
+  Future<EditorState> build() async {
+    ref.onDispose(() => _timer?.cancel());
+    if (!args.isNew) return EditorState(doc: await ref.watch(noteDocumentsRepositoryProvider).load(args.noteId));
+    return EditorState(doc: await _draft());
+  }
+
+  String _newId() => 'b${DateTime.now().microsecondsSinceEpoch}_${_seq++}';
+
+  Future<NoteDocument> _draft() async {
+    var title = '';
+    var blocks = <DocBlock>[DocBlock(id: _newId(), kind: DocBlockKind.paragraph)];
+    if (args.start == 'checklist') {
+      blocks = [DocBlock(id: _newId(), kind: DocBlockKind.task)];
+    } else if (args.start == 'template') {
+      final list = await ref.read(templatesProvider.future);
+      final t = list.where((x) => x.id == args.templateId).firstOrNull;
+      if (t != null) {
+        final fromTemplate = <DocBlock>[];
+        for (final b in t.blocks) {
+          if (b.kind == TemplateBlockKind.title) {
+            title = b.text;
+          } else {
+            fromTemplate.add(DocBlock(id: _newId(), kind: switch (b.kind) { TemplateBlockKind.heading => DocBlockKind.heading, TemplateBlockKind.task => DocBlockKind.task, _ => DocBlockKind.paragraph }, text: b.text));
+          }
+        }
+        if (fromTemplate.isNotEmpty) blocks = fromTemplate;
+      }
+    }
+    return NoteDocument(id: '', title: title, blocks: blocks, folderId: args.folderId);
+  }
+
+  EditorState get _s => state.requireValue;
+
+  void _requireEdit() {
+    if (!ref.read(currentRoleProvider).canEdit) throw const DocumentException('Bạn không có quyền sửa ghi chú này');
+  }
+
+  void _change(NoteDocument doc) {
+    _requireEdit();
+    state = AsyncData(_s.copyWith(doc: doc, save: SaveStatus.saving));
+    _version++;
+    _timer?.cancel();
+    _timer = Timer(autosaveDelay, _saveNow);
+  }
+
+  void setTitle(String v) => _change(_s.doc.copyWith(title: v));
+
+  void setText(String blockId, String v) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v) : b]));
+
+  void setKind(String blockId, DocBlockKind k) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(kind: k, done: k == DocBlockKind.task ? b.done : false) : b]));
+
+  void toggleDone(String blockId) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId && b.kind == DocBlockKind.task ? b.copyWith(done: !b.done) : b]));
+
+  /// Chèn khối mới sau [afterId] (hoặc cuối nếu null); trả về id khối mới để giao diện đặt con trỏ vào.
+  String insertAfter(String? afterId, DocBlockKind kind) {
+    final id = _newId();
+    final list = [..._s.doc.blocks];
+    final at = afterId == null ? list.length : list.indexWhere((b) => b.id == afterId) + 1;
+    list.insert(at.clamp(0, list.length), DocBlock(id: id, kind: kind));
+    _change(_s.doc.copyWith(blocks: list));
+    return id;
+  }
+
+  /// Xóa khối; luôn giữ lại ít nhất một khối (khối cuối cùng chỉ bị xóa chữ).
+  void remove(String blockId) {
+    final list = [..._s.doc.blocks];
+    if (list.length <= 1) {
+      _change(_s.doc.copyWith(blocks: [list.first.copyWith(text: '', done: false)]));
+      return;
+    }
+    list.removeWhere((b) => b.id == blockId);
+    _change(_s.doc.copyWith(blocks: list));
+  }
+
+  void move(String blockId, int delta) {
+    final list = [..._s.doc.blocks];
+    final i = list.indexWhere((b) => b.id == blockId), j = i + delta;
+    if (i < 0 || j < 0 || j >= list.length) return;
+    list.insert(j, list.removeAt(i));
+    _change(_s.doc.copyWith(blocks: list));
+  }
+
+  Future<void>? _inflight;
+  NoteDocument? _remote;
+
+  /// Bản đang có trên máy chủ khi `save == conflict`.
+  NoteDocument? get remote => _remote;
+
+  bool get _blocked => state.hasValue && (_s.save == SaveStatus.failed || _s.save == SaveStatus.conflict);
+
+  /// Lưu mọi thay đổi còn chờ, KỂ CẢ khi đang có một lần lưu chạy dở: chờ nó xong rồi lặp tới khi không còn gì mới.
+  /// Dừng sớm nếu lưu lỗi hoặc xung đột (chữ vẫn còn trên màn hình, người dùng quyết định).
+  Future<void> flush() async {
+    _timer?.cancel();
+    while (state.hasValue && _version != _savedVersion && !_blocked) {
+      await _saveNow();
+    }
+    _timer?.cancel();
+  }
+
+  Future<void> retrySave() => _saveNow();
+
+  /// Chỉ một lần lưu chạy tại một thời điểm; gọi lúc đang lưu thì chờ chính lần đó.
+  Future<void> _saveNow() => _inflight ??= _runSave().whenComplete(() => _inflight = null);
+
+  Future<void> _runSave() async {
+    if (!state.hasValue) return;
+    _timer?.cancel();
+    final startVersion = _version;
+    var doc = _s.doc;
+    // Ghi chú mới còn trống thì không tạo.
+    if (doc.id.isEmpty && doc.isEmpty) {
+      _savedVersion = startVersion;
+      state = AsyncData(_s.copyWith(save: SaveStatus.saved));
+      return;
+    }
+    state = AsyncData(_s.copyWith(save: SaveStatus.saving));
+    try {
+      final NoteDocument result;
+      if (doc.id.isEmpty) {
+        result = await _repo.create(doc);
+        _createdHere = true;
+      } else {
+        result = await _repo.save(doc);
+      }
+      // Giữ nội dung người dùng vừa gõ trong lúc chờ; chỉ lấy id/revision mới.
+      state = AsyncData(_s.copyWith(doc: _s.doc.copyWith(id: result.id, revision: result.revision)));
+      _savedVersion = startVersion;
+      _remote = null;
+      state = AsyncData(_s.copyWith(save: _version == startVersion ? (ref.read(offlineProvider) ? SaveStatus.pending : SaveStatus.saved) : SaveStatus.saving));
+    } on DocumentException catch (e) {
+      if (e.isConflict) _remote = e.remote;
+      state = AsyncData(_s.copyWith(save: e.isConflict ? SaveStatus.conflict : SaveStatus.failed));
+    } catch (_) {
+      state = AsyncData(_s.copyWith(save: SaveStatus.failed));
+    }
+    if (_version != startVersion && !_blocked && !(_timer?.isActive ?? false)) _timer = Timer(autosaveDelay, _saveNow);
+  }
+
+  /// Giải quyết xung đột: giữ bản của mình (ghi đè lên revision hiện có) hoặc dùng bản mới từ nơi khác.
+  Future<void> resolveConflict({required bool keepMine}) async {
+    final remote = _remote;
+    if (remote == null || !state.hasValue) return;
+    if (keepMine) {
+      state = AsyncData(_s.copyWith(doc: _s.doc.copyWith(revision: remote.revision), save: SaveStatus.saving));
+      _version++;
+      _remote = null;
+      await _saveNow();
+    } else {
+      state = AsyncData(EditorState(doc: remote));
+      _savedVersion = _version;
+      _remote = null;
+    }
+  }
+
+  /// Thoát: lưu phần đang chờ. Trả `false` nếu còn chữ CHƯA lưu được (lỗi hoặc xung đột) để giao diện hỏi người dùng
+  /// thay vì im lặng bỏ chữ. Ghi chú mới do phiên này tạo mà đã xóa hết chữ thì bỏ đi.
+  Future<bool> close() async {
+    await flush();
+    if (!state.hasValue) return true;
+    if (_blocked) return false;
+    if (_createdHere && _s.doc.isEmpty && _s.doc.id.isNotEmpty) await _repo.discard(_s.doc.id);
+    return true;
+  }
+}
+
+final editorProvider = AsyncNotifierProvider.autoDispose.family<EditorNotifier, EditorState, EditorArgs>(EditorNotifier.new, retry: (_, _) => null);

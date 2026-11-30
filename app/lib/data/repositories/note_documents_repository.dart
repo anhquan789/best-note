@@ -1,0 +1,31 @@
+import '../models/note_document.dart';
+
+/// Lưu và đọc nội dung ghi chú. M3: bản thật ghi vào Drift (nguồn cục bộ) + outbox, đồng bộ Yjs lên Firestore.
+/// Quyền sửa (editor+) PHẢI do Security Rules thực thi; đọc cần là thành viên không gian.
+abstract class NoteDocumentsRepository {
+  /// Ném [DocumentException] (kèm `noAccess` nếu người dùng không có quyền xem).
+  Future<NoteDocument> load(String id);
+
+  /// Tạo ghi chú mới, trả về bản có `id`.
+  Future<NoteDocument> create(NoteDocument draft);
+
+  /// Lưu và trả về tài liệu với `revision` mới. Ném [DocumentException.conflict] nếu `doc.revision` đã cũ
+  /// (nơi khác đã sửa), kèm bản hiện có của máy chủ để giao diện cho người dùng chọn.
+  Future<NoteDocument> save(NoteDocument doc);
+
+  /// Bỏ ghi chú (ví dụ ghi chú mới còn trống khi thoát).
+  Future<void> discard(String id);
+}
+
+class DocumentException implements Exception {
+  const DocumentException(this.message, {this.noAccess = false, this.remote});
+
+  /// Xung đột phiên bản: [remote] là bản đang có trên máy chủ.
+  const DocumentException.conflict(NoteDocument this.remote) : message = 'Ghi chú đã được sửa ở nơi khác', noAccess = false;
+  final String message;
+  final bool noAccess;
+  final NoteDocument? remote;
+  bool get isConflict => remote != null;
+  @override
+  String toString() => message;
+}

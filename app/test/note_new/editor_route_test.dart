@@ -2,7 +2,7 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/app_state.dart';
-import 'package:best_note/features/notes/editor_placeholder_page.dart';
+import 'package:best_note/features/editor/editor_page.dart';
 import 'package:best_note/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,29 +52,31 @@ void main() {
     });
   }
 
-  testWidgets('người chỉnh sửa vào được; start lạ thành "Ghi chú trống"', (tester) async {
+  testWidgets('người chỉnh sửa vào được; start lạ thành ghi chú trống', (tester) async {
     final c = await pumpApp(tester, WorkspaceRole.editor);
     await go(tester, c, '/notes/editor?start=hack');
     expect(c.read(routerProvider).state.uri.path, '/notes/editor');
-    expect(find.text('Bắt đầu từ: Ghi chú trống.'), findsOneWidget);
+    expect(find.text('Tiêu đề'), findsOneWidget, reason: 'gợi ý ô tiêu đề của ghi chú trống');
+    expect(find.text('Họp: [Chủ đề]'), findsNothing);
   });
 
-  testWidgets('thư mục và mẫu không tồn tại bị bỏ qua; có thật thì hiện tên', (tester) async {
+  testWidgets('mẫu không tồn tại bị bỏ qua; mẫu có thật thì điền tiêu đề và thư mục', (tester) async {
     final c = await pumpApp(tester, WorkspaceRole.owner);
     await go(tester, c, '/notes/editor?start=template&folder=khong-co&tpl=khong-co');
-    expect(find.text('Bắt đầu từ: Ghi chú trống.'), findsOneWidget, reason: 'tpl và folder lạ đều bị bỏ qua');
+    expect(find.text('Tiêu đề'), findsOneWidget, reason: 'tpl lạ thành ghi chú trống');
     await go(tester, c, '/notes/editor?start=template&folder=f3&tpl=retro');
-    expect(find.text('Bắt đầu từ: Từ mẫu “Retro” · thư mục Khách hàng.'), findsOneWidget);
+    expect(find.text('Retro sprint [số]'), findsWidgets);
     await go(tester, c, '/notes/editor?start=checklist&tpl=retro');
-    expect(find.text('Bắt đầu từ: Checklist.'), findsOneWidget, reason: 'tpl chỉ có nghĩa khi start=template');
+    expect(find.text('Retro sprint [số]'), findsNothing, reason: 'tpl chỉ có nghĩa khi start=template');
+    expect(find.text('Việc cần làm'), findsOneWidget);
   });
 
   test('sanitizeStart chỉ nhận blank, checklist, template', () {
-    expect(EditorPlaceholderPage.sanitizeStart('blank'), 'blank');
-    expect(EditorPlaceholderPage.sanitizeStart('checklist'), 'checklist');
-    expect(EditorPlaceholderPage.sanitizeStart('template'), 'template');
+    expect(EditorRoute.sanitizeStart('blank'), 'blank');
+    expect(EditorRoute.sanitizeStart('checklist'), 'checklist');
+    expect(EditorRoute.sanitizeStart('template'), 'template');
     for (final bad in ['', 'x', 'BLANK', 'template ', '../notes']) {
-      expect(EditorPlaceholderPage.sanitizeStart(bad), 'blank', reason: bad);
+      expect(EditorRoute.sanitizeStart(bad), 'blank', reason: bad);
     }
   });
 }

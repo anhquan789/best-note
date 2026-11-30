@@ -10,6 +10,7 @@ class NoteUser {
 
 class NoteItem {
   const NoteItem({
+    required this.id,
     required this.title,
     required this.preview,
     required this.time,
@@ -20,7 +21,7 @@ class NoteItem {
     required this.collab,
     required this.colorIndex,
   });
-  final String title, preview, time;
+  final String id, title, preview, time;
 
   /// Id thư mục chứa ghi chú ('' = không thư mục); tên được tra từ danh sách thư mục nên đổi tên không làm mất liên kết.
   final String folderId;
