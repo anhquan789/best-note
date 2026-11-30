@@ -1,3 +1,4 @@
+import '../../core/utils/rrule.dart';
 import '../../core/utils/zoned_time.dart';
 
 /// Sự kiện lịch, hai dạng:
@@ -7,7 +8,7 @@ import '../../core/utils/zoned_time.dart';
 /// - Có giờ ([CalendarEvent.timed]): thời điểm UTC [startUtc] đến [endUtc] (loại trừ) kèm tên múi giờ IANA [tz]
 ///   của sự kiện; giờ hiển thị đổi theo múi giờ người xem.
 class CalendarEvent {
-  const CalendarEvent._({required this.id, required this.title, required this.colorIndex, required this.noteId, this.revision = 0, this.startDate, this.endDate, this.startUtc, this.endUtc, this.tz, this.rrule, this.exdates = const []});
+  const CalendarEvent._({required this.id, required this.title, required this.colorIndex, required this.noteId, this.revision = 0, this.startDate, this.endDate, this.startUtc, this.endUtc, this.tz, this.rrule, this.exdates = const [], this.isOccurrence = false});
 
   factory CalendarEvent.allDay({required String id, required String title, required DateTime startDate, DateTime? endDate, int colorIndex = 0, String noteId = '', int revision = 0, String? rrule, List<DateTime> exdates = const []}) {
     DateTime plain(DateTime d) => DateTime.utc(d.year, d.month, d.day);
@@ -31,11 +32,48 @@ class CalendarEvent {
   final DateTime? startDate, endDate, startUtc, endUtc;
   final String? tz;
 
-  /// Luật lặp RFC 5545 (khung khai báo, bước ĐỎ).
+  /// Luật lặp RFC 5545 (`FREQ=WEEKLY;BYDAY=MO`); null = không lặp. Lặp theo giờ tường của [tz] (sự kiện có giờ) hoặc theo ngày (cả ngày).
   final String? rrule;
+
+  /// Các lần bị loại khỏi chuỗi: có giờ = thời điểm UTC bắt đầu của lần đó; cả ngày = ngày thuần UTC.
   final List<DateTime> exdates;
-  bool get isRecurring => throw UnimplementedError('isRecurring');
-  bool get isOccurrence => throw UnimplementedError('isOccurrence');
+
+  /// true nếu đây là MỘT LẦN xảy ra do [EventIndex]/[CalendarData.on] trải ra từ sự kiện lặp (cùng [id] với sự kiện gốc, thời gian đã dịch).
+  /// Sự kiện lấy từ kho (`eventById`) luôn là bản gốc (false).
+  final bool isOccurrence;
+
+  bool get isRecurring => (rrule ?? '').trim().isNotEmpty;
+
+  CalendarEvent _occurrence(DateTime start) {
+    if (allDay) {
+      final s = DateTime.utc(start.year, start.month, start.day);
+      final days = endDate!.difference(startDate!).inDays;
+      return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startDate: s, endDate: DateTime.utc(s.year, s.month, s.day + days), rrule: rrule, exdates: exdates, isOccurrence: true);
+    }
+    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startUtc: start, endUtc: start.add(endUtc!.difference(startUtc!)), tz: tz, rrule: rrule, exdates: exdates, isOccurrence: true);
+  }
+
+  /// Các lần xảy ra chạm vào các ngày [fromDay]..[toDay] (bao gồm, lịch của người xem [viewerTz]); lần bắt đầu trước [fromDay] nhưng còn kéo dài vào
+  /// khoảng cũng được lấy. Sự kiện không lặp (hoặc luật hỏng: không sập, chỉ coi như không lặp) trả về chính nó. Tối đa [limit] lần.
+  List<CalendarEvent> occurrencesBetween(DateTime fromDay, DateTime toDay, {required String viewerTz, int limit = 1000}) {
+    if (!isRecurring) return [this];
+    final RRule rule;
+    try {
+      rule = RRule.parse(rrule!);
+    } on FormatException {
+      return [this];
+    }
+    if (allDay) {
+      final span = endDate!.difference(startDate!).inDays;
+      final from = DateTime.utc(fromDay.year, fromDay.month, fromDay.day - span);
+      final to = DateTime.utc(toDay.year, toDay.month, toDay.day);
+      return [for (final d in expandDates(rule, startDate: startDate!, fromDay: from, toDay: to, exdates: exdates, limit: limit)) _occurrence(d)];
+    }
+    final dur = endUtc!.difference(startUtc!);
+    final from = utcFromWall(DateTime(fromDay.year, fromDay.month, fromDay.day), viewerTz).subtract(dur);
+    final to = utcFromWall(DateTime(toDay.year, toDay.month, toDay.day + 1), viewerTz);
+    return [for (final u in expandTimed(rule, startUtc: startUtc!, tz: tz!, fromUtc: from, toUtc: to, exdates: exdates, limit: limit)) _occurrence(u)];
+  }
 
   bool get allDay => startDate != null;
 
@@ -88,7 +126,7 @@ class CalendarData {
 
   /// Sự kiện của ngày [day] theo múi giờ người xem [tz]: cả ngày trước, rồi theo giờ bắt đầu.
   List<CalendarEvent> on(DateTime day, {required String tz}) {
-    final list = events.where((e) => e.occursOn(day, tz: tz)).toList()
+    final list = [for (final e in events) ...e.occurrencesBetween(day, day, viewerTz: tz)].where((e) => e.occursOn(day, tz: tz)).toList()
       ..sort((a, b) {
         if (a.allDay != b.allDay) return a.allDay ? -1 : 1;
         return a.allDay ? a.startDate!.compareTo(b.startDate!) : a.startUtc!.compareTo(b.startUtc!);
@@ -98,7 +136,7 @@ class CalendarData {
 }
 
 /// Chỉ mục sự kiện theo ngày (múi giờ người xem) dựng một lần cho cả khoảng đã tải: tra một ngày là O(1) thay vì quét mọi sự kiện
-/// và đổi múi giờ lại. Sự kiện dài chỉ được ghi trong khoảng [CalendarData.from, CalendarData.to]. Mỗi ngày: cả ngày trước, rồi theo giờ bắt đầu.
+/// và đổi múi giờ lại. Sự kiện lặp được trải ra từng lần xảy ra trong khoảng đã tải (tối đa [maxOccurrencesPerEvent] lần mỗi sự kiện). Sự kiện dài chỉ được ghi trong khoảng [CalendarData.from, CalendarData.to]. Mỗi ngày: cả ngày trước, rồi theo giờ bắt đầu.
 class EventIndex {
   EventIndex._(this._byDay);
 
@@ -109,10 +147,12 @@ class EventIndex {
   factory EventIndex.build(CalendarData data, String tz, {int maxOccurrencesPerEvent = 1000}) {
     final by = <int, List<CalendarEvent>>{};
     final lo = _key(data.from), hi = _key(data.to);
-    for (final e in data.events) {
-      final (first, last) = e.daySpan(tz);
-      for (var k = _key(first) < lo ? lo : _key(first); k <= hi && k <= _key(last); k++) {
-        (by[k] ??= []).add(e);
+    for (final base in data.events) {
+      for (final e in base.occurrencesBetween(data.from, data.to, viewerTz: tz, limit: maxOccurrencesPerEvent)) {
+        final (first, last) = e.daySpan(tz);
+        for (var k = _key(first) < lo ? lo : _key(first); k <= hi && k <= _key(last); k++) {
+          (by[k] ??= []).add(e);
+        }
       }
     }
     for (final l in by.values) {
