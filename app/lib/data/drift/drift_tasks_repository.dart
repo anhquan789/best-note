@@ -1,0 +1,37 @@
+import '../db/app_database.dart';
+import '../db/calendar_window.dart';
+import '../models/day_task.dart';
+import '../repositories/tasks_repository.dart';
+
+/// Việc lưu trong Drift. Khoảng ngày tính theo múi giờ người xem [timeZone] (cùng quy ước với lịch).
+class DriftTasksRepository implements TasksRepository {
+  DriftTasksRepository(this.db, {required this.timeZone});
+  final AppDatabase db;
+  final String Function() timeZone;
+
+  @override
+  Future<TasksData> load({required DateTime today, required DateTime from, required DateTime to}) async {
+    final tasks = await db.tasks.inWindow(CalendarWindow.days(from, to, timeZone()));
+    return TasksData(tasks: tasks, from: from, to: to);
+  }
+
+  /// Upsert theo id (gửi lại không tạo trùng); revision luôn tăng so với bản đang có hoặc bản đầu vào.
+  @override
+  Future<DayTask> create(DayTask task) => db.transaction(() async {
+        final cur = await db.tasks.byId(task.id);
+        final saved = task.copyWith(revision: (cur?.revision ?? task.revision) + 1);
+        await db.tasks.upsert(saved);
+        return saved;
+      });
+
+  /// So sánh-và-đặt trên revision, nguyên tử trong một giao dịch.
+  @override
+  Future<DayTask> update(DayTask task) => db.transaction(() async {
+        final cur = await db.tasks.byId(task.id);
+        if (cur == null) throw const TaskException('Không tìm thấy việc (có thể đã bị xóa ở nơi khác).');
+        if (cur.revision != task.revision) throw TaskException.conflict(cur);
+        final saved = task.copyWith(revision: cur.revision + 1);
+        await db.tasks.upsert(saved);
+        return saved;
+      });
+}

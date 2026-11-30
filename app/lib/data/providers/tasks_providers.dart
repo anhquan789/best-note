@@ -1,16 +1,18 @@
-import 'package:flutter/foundation.dart' show kReleaseMode, visibleForTesting;
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../../core/utils/zoned_time.dart';
+import '../drift/drift_tasks_repository.dart';
+import 'database_providers.dart';
 import '../fake/fake_tasks_repository.dart';
 import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
 
 /// Bản release phải nối repository thật (M4); chỉ debug/test dùng bản giả.
 final tasksRepositoryProvider = Provider<TasksRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('TasksRepository thật chưa được nối (M4). Ghi đè tasksRepositoryProvider.');
+  if (ref.watch(useLocalDataProvider)) return DriftTasksRepository(ref.watch(appDatabaseProvider), timeZone: () => ref.read(viewerTzProvider));
   return FakeTasksRepository();
 });
 
