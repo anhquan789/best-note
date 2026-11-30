@@ -11,7 +11,7 @@ void main() {
   calendarContract('Drift', () => DriftCalendarRepository(memoryDb(), timeZone: () => 'Asia/Ho_Chi_Minh'));
 
   group('Drift Calendar: cửa sổ tải', () {
-    final around = DateTime(2026, 11, 20); // cửa sổ: 1/9/2026 .. 28/2/2027 (như bản giả)
+    final around = DateTime(2026, 11, 20); // cửa sổ: 1/9/2026 .. 31/1/2027 (như bản giả)
     late DriftCalendarRepository repo;
     setUp(() => repo = DriftCalendarRepository(memoryDb(), timeZone: () => 'Asia/Ho_Chi_Minh'));
 
@@ -22,7 +22,7 @@ void main() {
       final data = await repo.load(around);
       expect(data.events.map((e) => e.id), ['trong']);
       expect(data.from, DateTime(2026, 9, 1));
-      expect(data.to, DateTime(2027, 2, 28));
+      expect(data.to, DateTime(2027, 1, 31));
     });
 
     test('chuỗi lặp bắt đầu trước cửa sổ vẫn được tải; chuỗi lặp bắt đầu sau cửa sổ thì không', () async {
