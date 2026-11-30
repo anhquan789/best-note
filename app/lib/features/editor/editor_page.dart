@@ -13,6 +13,7 @@ import '../../data/models/note_document.dart';
 import '../../data/providers/editor_providers.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
+import '../../core/state/haptics.dart';
 
 /// Điểm vào từ router: làm sạch tham số URL (không đáng tin) rồi mở [EditorPage].
 /// `start` ngoài {blank, checklist, template} thành `blank`; `folder` không tồn tại thì bỏ qua.
@@ -187,7 +188,10 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                               node: _nodeFor(b.id),
                               canEdit: canEdit,
                               onChanged: (v) => notifier.setText(b.id, v),
-                              onToggle: () => notifier.toggleDone(b.id),
+                              onToggle: () {
+                                ref.read(hapticsProvider).select();
+                                notifier.toggleDone(b.id);
+                              },
                               onEnter: () => _focusLater(notifier.insertAfter(b.id, DocBlockKind.task)),
                             ),
                         ]),

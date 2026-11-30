@@ -1,0 +1,43 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'core/env/app_env.dart';
+import 'core/models/workspace_role.dart';
+import 'core/router/app_router.dart';
+import 'core/state/app_state.dart';
+import 'core/theme/app_theme.dart';
+
+/// Điểm vào chung của mọi flavor (`main.dart`, `main_dev.dart`, `main_staging.dart`, `main_prod.dart`).
+void bootstrap(AppEnv env) {
+  // TODO(M0): WidgetsFlutterBinding + Firebase.initializeApp(options theo env) sau khi chủ dự án gửi firebase_options.
+  runApp(ProviderScope(
+    overrides: [
+      appEnvProvider.overrideWithValue(env),
+      // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).
+      if (kDebugMode) currentRoleProvider.overrideWith(_DebugOwner.new),
+    ],
+    child: const BestNoteApp(),
+  ));
+}
+
+class _DebugOwner extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
+class BestNoteApp extends ConsumerWidget {
+  const BestNoteApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final env = ref.watch(appEnvProvider);
+    return MaterialApp.router(
+      title: env.appName,
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      routerConfig: ref.watch(routerProvider),
+    );
+  }
+}

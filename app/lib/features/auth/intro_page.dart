@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
+import '../../core/theme/app_motion.dart';
 
 /// SCR-AUTH-INTRO — 3 slide giới thiệu, có "Bỏ qua".
 /// Minh họa slide 2 và 3 là bản gần đúng (chưa đối chiếu từng pixel với prototype).
@@ -29,7 +30,7 @@ class _IntroPageState extends State<IntroPage> {
 
   void _next() {
     if (_i == 2) return _done();
-    _ctrl.nextPage(duration: const Duration(milliseconds: 280), curve: Curves.easeOutCubic);
+    _ctrl.goTo(context, _i + 1);
   }
 
   @override
@@ -74,7 +75,7 @@ class _IntroPageState extends State<IntroPage> {
                 children: [
                   for (var i = 0; i < 3; i++)
                     AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
+                      duration: context.motion.base,
                       margin: const EdgeInsets.symmetric(horizontal: 6),
                       width: i == _i ? 36 : 8,
                       height: 8,

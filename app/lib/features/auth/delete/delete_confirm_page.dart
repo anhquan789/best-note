@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../widgets/auth_widgets.dart';
 import 'delete_widgets.dart';
+import '../../../core/theme/app_motion.dart';
+import '../../../core/state/haptics.dart';
 
 /// SCR-AUTH-DELETE-CONFIRM — 1) đăng nhập lại để xác minh, 2) giữ nút 2 giây (hoặc gõ "XÓA").
 /// TODO(M1): xác minh bằng Firebase reauthenticate; xóa thật bằng Cloud Function.
@@ -16,9 +19,12 @@ class DeleteConfirmPage extends StatefulWidget {
 }
 
 class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTickerProviderStateMixin {
-  late final AnimationController _hold = AnimationController(vsync: this, duration: const Duration(seconds: 2))
+  late final AnimationController _hold = AnimationController(vsync: this, duration: AppMotion.holdToConfirm)
     ..addStatusListener((s) {
-      if (s == AnimationStatus.completed) _finish();
+      if (s == AnimationStatus.completed) {
+        ProviderScope.containerOf(context).read(hapticsProvider).warning();
+        _finish();
+      }
     });
   final _typed = TextEditingController();
   bool _verified = false;

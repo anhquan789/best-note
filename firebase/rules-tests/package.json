@@ -1,0 +1,13 @@
+{
+  "name": "best-note-rules-tests",
+  "private": true,
+  "description": "Kiểm thử Firestore Security Rules bằng Firebase Emulator (khung; ma trận vai trò × thao tác đầy đủ làm ở M1).",
+  "scripts": {
+    "test": "firebase emulators:exec --config ../firebase.json --only firestore --project demo-best-note \"node --test\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.0.0",
+    "firebase-tools": "^14.0.0"
+  }
+}
