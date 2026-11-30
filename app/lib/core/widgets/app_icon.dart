@@ -35,6 +35,8 @@ class AppIcon extends StatelessWidget {
     'flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     'user_plus': '<circle cx="10" cy="8" r="4"/><path d="M3 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5M19 8v6M16 11h6"/>',
     'login': '<path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M9 8l-4 4 4 4M5 12h10"/>',
+    'share': '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+    'share_ios': '<path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1v-8a1 1 0 00-1-1h-1"/>',
     'cloud_off': '<path d="M3 3l18 18M7 18.5a4.5 4.5 0 01-.5-9 6 6 0 011.6-2.5M10 5.5a6 6 0 018 5 4 4 0 011.8 7.2"/>',
     'search': '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
     'bell': '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
