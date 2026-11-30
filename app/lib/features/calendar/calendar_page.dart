@@ -105,7 +105,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
       case 1:
         context.go('/calendar/week?d=${dateKey(_selected)}');
       case 3:
-        _toast('Màn này sẽ có ở bước sau');
+        context.go('/calendar/list?d=${dateKey(_selected)}');
     }
   }
 

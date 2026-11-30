@@ -39,15 +39,16 @@ class CalendarEvent {
   /// Sự kiện có rơi vào ngày [day] (ngày trên lịch của người xem) không.
   /// Sự kiện có giờ tính theo [tz] của người xem: kết thúc đúng 00:00 không tính sang ngày kế.
   bool occursOn(DateTime day, {required String tz}) {
-    if (allDay) {
-      final d = DateTime.utc(day.year, day.month, day.day);
-      return !d.isBefore(startDate!) && !d.isAfter(endDate!);
-    }
+    final (first, last) = daySpan(tz);
     final d = _dayOf(day);
-    final first = _dayOf(wallTime(startUtc!, tz));
-    final lastInstant = endUtc!.isAfter(startUtc!) ? endUtc!.subtract(const Duration(seconds: 1)) : startUtc!;
-    final last = _dayOf(wallTime(lastInstant, tz));
     return !d.isBefore(first) && !d.isAfter(last);
+  }
+
+  /// Ngày đầu và ngày cuối (bao gồm) mà sự kiện chiếm trên lịch của người xem [tz]. Cả ngày: ngày thuần, không phụ thuộc múi giờ.
+  (DateTime, DateTime) daySpan(String tz) {
+    if (allDay) return (DateTime(startDate!.year, startDate!.month, startDate!.day), DateTime(endDate!.year, endDate!.month, endDate!.day));
+    final lastInstant = endUtc!.isAfter(startUtc!) ? endUtc!.subtract(const Duration(seconds: 1)) : startUtc!;
+    return (_dayOf(wallTime(startUtc!, tz)), _dayOf(wallTime(lastInstant, tz)));
   }
 }
 
@@ -70,4 +71,35 @@ class CalendarData {
       });
     return list;
   }
+}
+
+/// Chỉ mục sự kiện theo ngày (múi giờ người xem) dựng một lần cho cả khoảng đã tải: tra một ngày là O(1) thay vì quét mọi sự kiện
+/// và đổi múi giờ lại. Sự kiện dài chỉ được ghi trong khoảng [CalendarData.from, CalendarData.to]. Mỗi ngày: cả ngày trước, rồi theo giờ bắt đầu.
+class EventIndex {
+  EventIndex._(this._byDay);
+
+  final Map<int, List<CalendarEvent>> _byDay;
+
+  static int _key(DateTime d) => DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+
+  factory EventIndex.build(CalendarData data, String tz) {
+    final by = <int, List<CalendarEvent>>{};
+    final lo = _key(data.from), hi = _key(data.to);
+    for (final e in data.events) {
+      final (first, last) = e.daySpan(tz);
+      for (var k = _key(first) < lo ? lo : _key(first); k <= hi && k <= _key(last); k++) {
+        (by[k] ??= []).add(e);
+      }
+    }
+    for (final l in by.values) {
+      l.sort((a, b) {
+        if (a.allDay != b.allDay) return a.allDay ? -1 : 1;
+        return a.allDay ? a.startDate!.compareTo(b.startDate!) : a.startUtc!.compareTo(b.startUtc!);
+      });
+    }
+    return EventIndex._(by);
+  }
+
+  /// Sự kiện của ngày [day] (đã sắp xếp); rỗng nếu không có hoặc ngoài khoảng đã tải.
+  List<CalendarEvent> on(DateTime day) => _byDay[_key(day)] ?? const [];
 }

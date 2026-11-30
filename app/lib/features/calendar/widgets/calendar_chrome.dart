@@ -84,10 +84,13 @@ class CalendarOfflineBanner extends StatelessWidget {
 }
 
 class CalendarTitleRow extends StatelessWidget {
-  const CalendarTitleRow({super.key, required this.title, required this.calm, required this.onPrev, required this.onNext, required this.onToday});
+  const CalendarTitleRow({super.key, required this.title, required this.calm, required this.onPrev, required this.onNext, required this.onToday, this.showArrows = true});
   final String title;
   final bool calm;
   final VoidCallback onPrev, onNext, onToday;
+
+  /// Danh sách cuộn liên tục nên không có nút tháng trước/sau (chỉ "Hôm nay").
+  final bool showArrows;
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +119,7 @@ class CalendarTitleRow extends StatelessWidget {
         ),
       ),
     );
-    final nav = Row(mainAxisSize: MainAxisSize.min, children: [navBtn('chevron_l', 'Tháng trước', onPrev), navBtn('chevron_r', 'Tháng sau', onNext), today]);
+    final nav = Row(mainAxisSize: MainAxisSize.min, children: [if (showArrows) ...[navBtn('chevron_l', 'Tháng trước', onPrev), navBtn('chevron_r', 'Tháng sau', onNext)], today]);
     final titleText = Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: titleStyle);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
@@ -125,7 +128,7 @@ class CalendarTitleRow extends StatelessWidget {
         final scaler = MediaQuery.textScalerOf(context);
         final titleW = (TextPainter(text: TextSpan(text: title, style: titleStyle), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout()).width;
         final todayW = (TextPainter(text: TextSpan(text: 'Hôm nay', style: ts(t.ink, 14, w: FontWeight.w700)), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout()).width + 24;
-        final navW = AppTokens.touch * 2 + todayW;
+        final navW = (showArrows ? AppTokens.touch * 2 : 0) + todayW;
         if (titleW + navW <= c.maxWidth) {
           return Row(children: [Expanded(child: titleText), nav]);
         }
