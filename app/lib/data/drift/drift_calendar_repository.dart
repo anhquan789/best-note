@@ -16,11 +16,12 @@ class DriftCalendarRepository implements CalendarRepository {
     return CalendarData(events: events, from: from, to: to);
   }
 
-  /// Upsert theo id (gửi lại không tạo trùng); revision luôn tăng so với bản đang có hoặc bản đầu vào.
+  /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
   @override
   Future<CalendarEvent> createEvent(CalendarEvent draft) => db.transaction(() async {
         final cur = await db.events.byId(draft.id);
-        final saved = draft.copyWith(revision: (cur?.revision ?? draft.revision) + 1);
+        if (cur != null) return cur;
+        final saved = draft.copyWith(revision: draft.revision + 1);
         await db.events.upsert(saved);
         return saved;
       });
