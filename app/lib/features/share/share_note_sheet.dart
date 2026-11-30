@@ -18,8 +18,8 @@ import 'share_strings.dart';
 /// SCR-SHARE-NOTE — sheet chia sẻ ghi chú: liên kết thành viên (mở theo vai trò của từng người, không cấp thêm quyền)
 /// hoặc liên kết công khai (chỉ chủ/quản trị viên bật, có xác nhận). Sao chép liên kết; "Gửi…" chờ bảng chia sẻ của hệ điều hành.
 /// Trạng thái: default, ngoại tuyến (có/chưa có liên kết), thùng rác, không có quyền xem, loading, error.
-/// TODO(M4): Gửi… bằng bảng chia sẻ hệ điều hành (share_plus), trang xem công khai, tên không gian thật thay "Studio Hoa Mai".
-Future<void> showShareNoteSheet(BuildContext context, {required String noteId, required String title, String workspace = 'Studio Hoa Mai'}) {
+/// TODO(M4): Gửi… bằng bảng chia sẻ hệ điều hành (share_plus), trang xem công khai.
+Future<void> showShareNoteSheet(BuildContext context, {required String noteId, required String title}) {
   final container = ProviderScope.containerOf(context);
   return showModalBottomSheet<void>(
     context: context,
@@ -28,13 +28,13 @@ Future<void> showShareNoteSheet(BuildContext context, {required String noteId, r
     useRootNavigator: true,
     backgroundColor: context.tokens.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
-    builder: (_) => UncontrolledProviderScope(container: container, child: ShareNoteSheet(noteId: noteId, title: title, workspace: workspace)),
+    builder: (_) => UncontrolledProviderScope(container: container, child: ShareNoteSheet(noteId: noteId, title: title)),
   );
 }
 
 class ShareNoteSheet extends ConsumerStatefulWidget {
-  const ShareNoteSheet({super.key, required this.noteId, required this.title, this.workspace = 'Studio Hoa Mai'});
-  final String noteId, title, workspace;
+  const ShareNoteSheet({super.key, required this.noteId, required this.title});
+  final String noteId, title;
 
   @override
   ConsumerState<ShareNoteSheet> createState() => _ShareNoteSheetState();
@@ -84,6 +84,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     final offline = ref.watch(offlineProvider);
     final role = ref.watch(currentRoleProvider);
     final host = ref.watch(shareHostProvider);
+    final workspace = ref.watch(currentWorkspaceNameProvider);
 
     // Tự tạo liên kết thành viên khi có mạng và chưa có (prototype: khung xương rồi hiện mã).
     ref.listen(shareProvider(widget.noteId), (_, next) {
@@ -126,7 +127,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
           _Option(
             selected: !isPub,
             icon: 'users',
-            title: ShareStrings.members(widget.workspace),
+            title: ShareStrings.members(workspace),
             text: ShareStrings.membersText,
             onTap: () {
               if (isPub && !_busy) _run(ref.read(shareProvider(widget.noteId).notifier).disablePublic);
@@ -173,7 +174,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
               ]),
             ),
           const SizedBox(height: 12),
-          if (!isPub) _MemberPerm(preview: _preview, workspace: widget.workspace, onPick: (r) => setState(() => _preview = r)) else _PublicPerm(onOff: _busy ? null : () => _run(ref.read(shareProvider(widget.noteId).notifier).disablePublic)),
+          if (!isPub) _MemberPerm(preview: _preview, workspace: workspace, onPick: (r) => setState(() => _preview = r)) else _PublicPerm(onOff: _busy ? null : () => _run(ref.read(shareProvider(widget.noteId).notifier).disablePublic)),
           _Section(ShareStrings.link),
           _LinkBox(link: active, host: host, noLink: noLink, flash: _copied),
           if (!noLink) ...[
@@ -407,7 +408,7 @@ class _LinkBox extends StatelessWidget {
                   label: link!.url(host),
                   child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
                     Text(link!.display(host), style: mono),
-                    Container(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(6)), child: Text(link!.code, style: mono.copyWith(color: t.primary, fontWeight: FontWeight.w800))),
+                    Container(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(6)), child: Text(link!.shortCode, style: mono.copyWith(color: t.primary, fontWeight: FontWeight.w800))),
                   ]),
                 ),
     );

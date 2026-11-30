@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/env/app_env.dart';
 import '../../core/state/app_state.dart';
 import '../fake/fake_share_repository.dart';
 import '../models/share_link.dart';
@@ -12,8 +13,8 @@ final shareRepositoryProvider = Provider<ShareRepository>((ref) {
   return FakeShareRepository();
 });
 
-/// Tên miền của liên kết chia sẻ. TODO(M4): lấy từ AppEnv theo flavor.
-final shareHostProvider = Provider<String>((ref) => 'teamnotes.example');
+/// Tên miền của liên kết chia sẻ theo flavor (AppEnv).
+final shareHostProvider = Provider<String>((ref) => ref.watch(appEnvProvider).shareHost);
 
 /// Trạng thái chia sẻ của một ghi chú. Bật/tắt công khai và tạo liên kết kiểm quyền và mạng ngay trong notifier;
 /// lỗi thì giữ nguyên trạng thái cũ (không lạc quan vì bật công khai là quyết định nhạy cảm, chờ máy chủ xác nhận).
@@ -49,11 +50,19 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
     state = AsyncData(_cur.copyWith(member: link));
   }
 
-  /// Bật liên kết công khai: chỉ Chủ sở hữu/Quản trị viên, cần mạng.
-  Future<void> enablePublic() async {
-    if (_cur.blocked != null) throw const ShareException('Không chia sẻ được ghi chú này');
-    if (!ref.read(currentRoleProvider).canAdmin) throw const ShareException('Chỉ Chủ sở hữu hoặc Quản trị viên mới bật được liên kết công khai');
-    _requireOnline('bật liên kết công khai');
+  Future<void>? _enabling;
+
+  /// Bật liên kết công khai: chỉ Chủ sở hữu/Quản trị viên, cần mạng. IDEMPOTENT: đang bật thì không làm gì (giữ nguyên mã);
+  /// gọi chồng khi một lần bật đang chạy (bấm đúp, thử lại) dùng chung đúng một lần gọi repository nên không sinh mã thừa còn hiệu lực.
+  Future<void> enablePublic() {
+    if (_cur.blocked != null) return Future.error(const ShareException('Không chia sẻ được ghi chú này'));
+    if (!ref.read(currentRoleProvider).canAdmin) return Future.error(const ShareException('Chỉ Chủ sở hữu hoặc Quản trị viên mới bật được liên kết công khai'));
+    if (ref.read(offlineProvider)) return Future.error(const ShareException('Cần mạng để bật liên kết công khai'));
+    if (_cur.public != null) return Future.value();
+    return _enabling ??= _enable().whenComplete(() => _enabling = null);
+  }
+
+  Future<void> _enable() async {
     final link = await _guard(() => ref.read(shareRepositoryProvider).enablePublic(noteId));
     state = AsyncData(_cur.copyWith(public: link));
   }
@@ -69,5 +78,5 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
 
 final shareProvider = AsyncNotifierProvider.autoDispose.family<ShareNotifier, ShareState, String>(ShareNotifier.new, retry: (_, _) => null);
 
-/// Tên không gian đang mở. Khung khai báo (bước ĐỎ).
-final currentWorkspaceNameProvider = Provider<String>((ref) => '');
+/// Tên không gian đang mở. TODO(M1): lấy từ không gian hiện tại (workspaces/{wid}.name) khi có Firebase.
+final currentWorkspaceNameProvider = Provider<String>((ref) => 'Studio Hoa Mai');
