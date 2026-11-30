@@ -28,6 +28,7 @@ class AppIcon extends StatelessWidget {
     'file': '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
     'template': '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9.500h16M10 9.500V20"/>',
     'chevron_l': '<path d="M15 5l-7 7 7 7"/>',
+    'chevron_u': '<path d="M5 15l7-7 7 7"/>',
     'heading': '<path d="M5 4v16M19 4v16M5 12h14"/>',
     'star': '<path d="M12 3.5l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17.3 6.6 20.2l1.1-6.1L3.2 9.9l6.1-.8z"/>',
     'sparkle': '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',

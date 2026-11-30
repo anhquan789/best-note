@@ -46,6 +46,37 @@ class CalendarLabels {
         _ => '${a.day}/${a.month} – ${b.day}/${b.month}/${b.year}',
       };
 
+  /// "26/10" / "10/26" / "10月26日".
+  String dayMonth(DateTime d) => switch (_code) {
+        'en' => '${d.month}/${d.day}',
+        'ja' => '${d.month}月${d.day}日',
+        _ => '${d.day}/${d.month}',
+      };
+
+  /// "26/10/2026" / "10/26/2026" / "2026年10月26日".
+  String fullDate(DateTime d) => switch (_code) {
+        'en' => '${d.month}/${d.day}/${d.year}',
+        'ja' => '${d.year}年${d.month}月${d.day}日',
+        _ => '${d.day}/${d.month}/${d.year}',
+      };
+
+  /// "Thứ Hai · 26/10" (đầu mỗi nhóm ngày trong danh sách).
+  String agendaDay(DateTime d) => '${dowLong(d.weekday)} · ${dayMonth(d)}';
+
+  /// Nhãn tương đối cho hôm qua/nay/mai ([diff] = số ngày so với hôm nay); ngày khác trả về rỗng.
+  String relativeDay(int diff) => switch ((_code, diff)) {
+        ('en', 0) => 'Today',
+        ('en', 1) => 'Tomorrow',
+        ('en', -1) => 'Yesterday',
+        ('ja', 0) => '今日',
+        ('ja', 1) => '明日',
+        ('ja', -1) => '昨日',
+        (_, 0) => 'Hôm nay',
+        (_, 1) => 'Ngày mai',
+        (_, -1) => 'Hôm qua',
+        _ => '',
+      };
+
   /// Giờ 24 giờ "09:05".
   String hm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 
