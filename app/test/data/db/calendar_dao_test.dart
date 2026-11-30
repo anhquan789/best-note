@@ -140,6 +140,14 @@ void main() {
       expect((await db.tasks.inWindow(w)).map((t) => t.id).toSet(), {'atFrom', 'mid', 'd2'});
     });
 
+    test('all: theo hạn rồi id, trộn hai dạng', () async {
+      final db = memoryDb();
+      await db.tasks.upsert(DayTask.timed(id: 'b', title: 'x', dueUtc: DateTime.utc(2026, 10, 22, 9), tz: 'UTC'));
+      await db.tasks.upsert(DayTask.dated(id: 'a', title: 'x', dueDate: DateTime.utc(2026, 10, 22)));
+      await db.tasks.upsert(DayTask.timed(id: 'c', title: 'x', dueUtc: DateTime.utc(2026, 10, 21, 9), tz: 'UTC'));
+      expect((await db.tasks.all()).map((t) => t.id), ['c', 'a', 'b']);
+    });
+
     test('inWindow sắp theo hạn rồi id', () async {
       final db = memoryDb();
       final w = win(DateTime(2026, 10, 21), DateTime(2026, 10, 23), 'UTC');
