@@ -16,6 +16,7 @@ import '../../features/auth/profile_page.dart';
 import '../../features/auth/session_expired_page.dart';
 import '../../features/auth/welcome_page.dart';
 import '../utils/calendar_dates.dart';
+import '../../features/calendar/calendar_date_page.dart';
 import '../../features/calendar/calendar_day_page.dart';
 import '../../features/calendar/calendar_event_edit_page.dart';
 import '../../features/calendar/calendar_event_page.dart';
@@ -102,6 +103,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: '/calendar',
               builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d'])),
               routes: [
+                appRoute(path: 'date/:d', builder: (_, state) => CalendarDatePage(day: parseDateKey(state.pathParameters['d']) ?? DateTime.now(), scenario: state.uri.queryParameters['state'] ?? '')),
                 appRoute(path: 'event/:id', builder: (_, state) => CalendarEventPage(eventId: state.pathParameters['id'] ?? ''), routes: [
                   appRoute(path: 'edit', builder: (_, state) => CalendarEventEditPage(eventId: state.pathParameters['id'] ?? '')),
                 ]),

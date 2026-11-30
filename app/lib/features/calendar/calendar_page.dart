@@ -186,7 +186,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                   itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
                 ),
               ),
-              _Drawer(onOpenEvent: (id) => context.push('/calendar/event/$id'), day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.go('/calendar/day?d=${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
+              _Drawer(onOpenEvent: (id) => context.push('/calendar/event/$id'), day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.push('/calendar/date/${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
             ],
           ]),
           if (state == null && canEdit)

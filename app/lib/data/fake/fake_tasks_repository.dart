@@ -1,0 +1,63 @@
+import 'dart:async';
+
+import '../models/day_task.dart';
+import '../repositories/tasks_repository.dart';
+
+/// Dữ liệu mẫu theo prototype (sinh tương đối quanh "hôm nay"), chỉ dùng cho debug và test.
+class FakeTasksRepository implements TasksRepository {
+  FakeTasksRepository({this.failSave = false, this.empty = false});
+
+  /// Không sinh dữ liệu mẫu (lịch/ngày trống).
+  final bool empty;
+
+  /// Giả lập lỗi khi lưu (để thử hoàn lại).
+  bool failSave;
+  final _items = <String, DayTask>{};
+  bool _seeded = false;
+
+  @override
+  Future<List<DayTask>> load(DateTime today) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    if (!_seeded && !empty) {
+      _seeded = true;
+      DateTime d(int off) => DateTime(today.year, today.month, today.day + off);
+      for (final t in [
+        DayTask(id: 't1', title: 'Chốt phạm vi quý 4', due: d(0), done: true, revision: 1),
+        DayTask(id: 't2', title: 'Gửi báo giá cho Kuma', due: d(0), revision: 1),
+        DayTask(id: 't3', title: '議事録を共有する', due: d(0), timeMinutes: 16 * 60, revision: 1),
+        DayTask(id: 't4', title: 'Chuẩn bị demo khách Nhật', due: d(1), revision: 1),
+        DayTask(id: 't5', title: 'Nộp báo cáo tuần trước', due: d(-2), revision: 1),
+      ]) {
+        _items[t.id] = t;
+      }
+    }
+    return _items.values.toList();
+  }
+
+  @override
+  Future<DayTask> create(DayTask task) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    if (failSave) throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
+    final saved = task.copyWith(revision: (_items[task.id]?.revision ?? task.revision) + 1);
+    _items[task.id] = saved;
+    return saved;
+  }
+
+  @override
+  Future<DayTask> update(DayTask task) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    if (failSave) throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
+    final cur = _items[task.id];
+    if (cur == null) throw const TaskException('Không tìm thấy việc (có thể đã bị xóa ở nơi khác).');
+    if (cur.revision != task.revision) throw TaskException.conflict(cur);
+    final saved = task.copyWith(revision: cur.revision + 1);
+    _items[task.id] = saved;
+    return saved;
+  }
+
+  /// Mô phỏng người khác vừa đổi trạng thái hoàn thành của việc [id] (tăng revision).
+  void simulateRemoteToggle(String id) {
+    final cur = _items[id];
+    if (cur != null) _items[id] = cur.copyWith(done: !cur.done, revision: cur.revision + 1);
+  }
+}
