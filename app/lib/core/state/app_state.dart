@@ -4,12 +4,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/workspace_role.dart';
 import '../utils/calendar_labels.dart';
+import '../services/connectivity_service.dart';
 import 'prefs.dart';
 
-/// TODO(M1): nối với connectivity_plus; hiện mặc định có mạng và test có thể ghi đè.
+/// Ngoại tuyến theo trạng thái mạng thật của thiết bị ([ConnectivityService]). Chưa biết thì coi là có mạng (không nháy banner lúc mở app);
+/// sự kiện mạng luôn thắng kết quả kiểm tra ban đầu về muộn. `set` chỉ để mô phỏng trong công cụ debug và test.
 class OfflineNotifier extends Notifier<bool> {
   @override
-  bool build() => false;
+  bool build() {
+    final service = ref.watch(connectivityServiceProvider);
+    var gotEvent = false;
+    final sub = service.onChanged.listen((online) {
+      gotEvent = true;
+      state = !online;
+    });
+    ref.onDispose(sub.cancel);
+    service.isOnline().then((online) {
+      if (!gotEvent && ref.mounted) state = !online;
+    }, onError: (Object _) {});
+    return false;
+  }
+
   void set(bool v) => state = v;
 }
 

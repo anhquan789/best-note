@@ -6,17 +6,35 @@ on:
   pull_request:
 
 jobs:
+  # Quy trình test trước, code sau (docs/TASKS-TDD.md mục 1): script có test riêng, rồi kiểm thứ tự commit của PR.
+  tdd-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Test cho tool/*.sh
+        run: bash tool/tests/run_all.sh
+      - name: Thứ tự commit (chỉ PR)
+        if: github.event_name == 'pull_request'
+        run: bash tool/tdd_guard.sh "origin/${{ github.base_ref }}"
+
   app:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: app } }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: subosito/flutter-action@v2
         # Ghim phiên bản trùng máy dev. Flutter 3.50+ đánh dấu material.dart là deprecated (chuyển sang material_ui) nên analyze đỏ; migrate là việc riêng.
         with: { flutter-version: 3.47.9, channel: stable, cache: true }
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test
+      - run: flutter test --coverage
+      # Mã mới trong app/lib/data/** và app/lib/core/utils/** phải được phủ >= 90% (chỉ PR).
+      - name: Độ phủ mã mới
+        if: github.event_name == 'pull_request'
+        working-directory: .
+        run: bash tool/coverage_gate.sh app/coverage/lcov.info "origin/${{ github.base_ref }}"
 
   functions:
     runs-on: ubuntu-latest
