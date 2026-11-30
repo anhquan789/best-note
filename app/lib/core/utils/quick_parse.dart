@@ -38,9 +38,11 @@ final _dayWords = <(RegExp, int?, int?)>[
 ];
 
 // 3pm, 3 pm, 3:30pm, 15h, 14h30, 12 giờ, 12 giờ 30, 15時, 15時30分, 15:00. Giờ phải có dấu hiệu (am/pm, h, giờ, 時, hoặc dấu hai chấm).
+// Đơn vị Latin (h, am, pm) phải đứng riêng, không là phần đầu của một từ: "2 hours", "3 hotfix", "4 amazing", "3 pmo" không phải giờ.
 final _timeRe = RegExp(
-  r'(?<![\d/])(\d{1,2})\s*(?:(?::|h|giờ|時)\s*(\d{1,2})?\s*(?:分|phút)?\s*(am|pm)?|(am|pm))(?!\d)',
+  r'(?<![\d/])(\d{1,2})\s*(?:(?::|h(?!\p{L})|giờ|時)\s*(\d{1,2})?\s*(?:分|phút)?\s*(am(?!\p{L})|pm(?!\p{L}))?|(am(?!\p{L})|pm(?!\p{L})))(?!\d)',
   caseSensitive: false,
+  unicode: true,
 );
 // Buổi trong ngày đứng ngay sau giờ ("3 giờ chiều", "9h sáng"); đứng trước hoặc xa giờ thì là một phần của tên ("Ăn trưa").
 final _periodRe = RegExp(r'^\s*(sáng|trưa|chiều|tối|đêm)(?![\p{L}])', caseSensitive: false, unicode: true);
@@ -81,6 +83,11 @@ QuickParse parseQuick(String input) {
     }
   }
 
-  final title = text.replaceAll(RegExp(r'\s+'), ' ').replaceAll(RegExp(r'^[\s,;:\-–—]+|[\s,;:\-–—]+$'), '').trim();
+  final title = text
+      .replaceAll(RegExp(r'[(（]\s*[)）]'), ' ') // ngoặc rỗng sau khi bỏ "(3pm)"
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceAllMapped(RegExp(r'\s+([.,;:])'), (m) => m[1]!)
+      .replaceAll(RegExp(r'^[\s,;:.\-–—]+|[\s,;:.\-–—]+$'), '')
+      .trim();
   return QuickParse(title: title, dayOffset: dayOffset, weekday: weekday, startMinutes: start);
 }

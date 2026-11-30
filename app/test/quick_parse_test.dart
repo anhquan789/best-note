@@ -66,6 +66,34 @@ void main() {
     test('khoảng trắng và dấu thừa được dọn', () => check('  Họp,  3pm  mai  ', title: 'Họp', day: 1, start: 15 * 60));
   });
 
+  group('đơn vị giờ Latin phải đứng riêng (không là đầu một từ)', () {
+    test('chữ bắt đầu bằng h/am/pm không bị coi là giờ', () {
+      check('2 hours review', title: '2 hours review');
+      check('Sprint 3 hotfix', title: 'Sprint 3 hotfix');
+      check('Phase 2 high school', title: 'Phase 2 high school');
+      check('Q4 amazing review', title: 'Q4 amazing review');
+      check('3 pmo', title: '3 pmo');
+      check('5 hrs', title: '5 hrs');
+      check('Họp 2 họp nhóm', title: 'Họp 2 họp nhóm');
+    });
+    test('các ca hợp lệ vẫn hiểu đúng', () {
+      check('Họp 2h', title: 'Họp', start: 120);
+      check('Họp 2 h', title: 'Họp', start: 120);
+      check('Họp 14h30', title: 'Họp', start: 14 * 60 + 30);
+      check('Họp 3pm', title: 'Họp', start: 15 * 60);
+      check('Họp 3 PM', title: 'Họp', start: 15 * 60);
+      check('Họp 3:30 pm review', title: 'Họp review', start: 15 * 60 + 30);
+      check('Họp 12 giờ', title: 'Họp', start: 12 * 60);
+      check('会議 15時', title: '会議', start: 15 * 60);
+      check('2h review', title: 'review', start: 120);
+      check('Call 9am sharp', title: 'Call sharp', start: 9 * 60);
+    });
+    test('đơn vị đứng cuối câu hoặc trước dấu câu', () {
+      check('Họp lúc 9h.', title: 'Họp lúc', start: 9 * 60);
+      check('Họp (3pm)', start: 15 * 60);
+    });
+  });
+
   test('daysUntilWeekday: hôm nay tính nếu trùng thứ, sau đó tính tới tuần kế', () {
     final monday = DateTime(2026, 10, 26);
     expect(daysUntilWeekday(monday, 1), 0);
