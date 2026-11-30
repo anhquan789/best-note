@@ -1,18 +1,346 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class SettingsPage extends StatelessWidget {
+import '../../core/models/workspace_role.dart';
+import '../../core/router/guards.dart';
+import '../../core/state/app_state.dart';
+import '../../core/state/prefs.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/text_fold.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/state_block.dart';
+import '../auth/logout_sheet.dart';
+import 'settings_catalog.dart';
+import 'settings_strings.dart';
+
+/// SCR-SET-HOME — Cài đặt: tìm kiếm, cài đặt nhanh (Tối, Chữ lớn, Gói, Xuất dữ liệu), trạng thái đồng bộ, 9 nhóm có thể mở rộng
+/// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa có màn báo "sẽ có ở bước sau".
+/// TODO(M5): các màn con còn lại, cài đặt nhanh Chữ lớn, nhớ nhóm đang mở, bố cục hai cột trên máy tính bảng, "Chờ G1" của gói.
+class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
 
   @override
+  ConsumerState<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends ConsumerState<SettingsPage> {
+  final _search = TextEditingController();
+  final _open = <String>{'account'};
+
+  @override
+  void initState() {
+    super.initState();
+    _search.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _toast(String m) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(m)));
+
+  void _go(SettingsItem it) {
+    if (it.route.isNotEmpty) {
+      context.push(it.route);
+    } else {
+      _toast(SettingsStrings.soon);
+    }
+  }
+
+  String? _value(SettingsItem it) {
+    switch (it.id) {
+      case 'lang':
+        return switch (ref.watch(languageChoiceProvider)) {
+          LanguageChoice.system => SettingsStrings.themeSystem,
+          LanguageChoice.vi => 'Tiếng Việt',
+          LanguageChoice.en => 'English',
+          LanguageChoice.ja => '日本語',
+        };
+      case 'theme':
+        return switch (ref.watch(themeModeProvider)) {
+          ThemeMode.system => SettingsStrings.themeSystem,
+          ThemeMode.light => SettingsStrings.themeLight,
+          ThemeMode.dark => SettingsStrings.themeDark,
+        };
+      case 'about':
+        return SettingsStrings.version;
+    }
+    return null;
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final t = context.tokens;
+    final role = ref.watch(currentRoleProvider);
+    final signedIn = ref.watch(sessionProvider).signedIn;
+    final offline = ref.watch(offlineProvider);
+    final themeMode = ref.watch(themeModeProvider);
+    final dark = themeMode == ThemeMode.dark || (themeMode == ThemeMode.system && MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+    final query = foldVietnamese(_search.text.trim());
+
+    final groups = [
+      for (final g in settingsGroups)
+        if (!(g.needsAuth && !signedIn)) (g, [for (final i in g.items) if (i.visibleTo(role, signedIn: signedIn)) i]),
+    ].where((e) => e.$2.isNotEmpty).toList();
+
+    final results = query.isEmpty
+        ? const <(SettingsGroup, SettingsItem)>[]
+        : [
+            for (final (g, items) in groups)
+              for (final i in items)
+                if (foldVietnamese('${i.title} ${i.desc ?? ''} ${i.keywords} ${g.title}').contains(query)) (g, i),
+          ];
+
+    Widget chip(String label, String icon, VoidCallback onTap, {bool on = false}) => Semantics(
+          button: true,
+          toggled: on ? true : null,
+          label: label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
+              decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: on ? Border.all(color: t.primary) : null),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: on ? t.primary : t.ink2), const SizedBox(width: 6), Flexible(child: Text(label, style: ts(on ? t.primary : t.ink, 14, w: FontWeight.w600)))]),
+            ),
+          ),
+        );
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Cài đặt')),
-      body: ListView(
-        children: [
-          ListTile(title: const Text('Hồ sơ'), trailing: const Icon(Icons.chevron_right), onTap: () => context.go('/settings/profile')),
-          const Padding(padding: EdgeInsets.all(16), child: Text('SCR-SET-HOME — chưa triển khai')),
-        ],
+      backgroundColor: t.bg,
+      body: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          Container(
+            constraints: const BoxConstraints(minHeight: 56),
+            padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
+            alignment: Alignment.centerLeft,
+            child: Semantics(header: true, child: Text(SettingsStrings.title, style: ts(t.ink, 28, w: FontWeight.w800, h: 1.2))),
+          ),
+          if (offline) const Padding(padding: EdgeInsets.fromLTRB(16, 4, 16, 4), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.offlineBanner)),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              children: [
+                if (!signedIn)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(SettingsStrings.signedOutTitle, style: ts(t.ink, 16, w: FontWeight.w700)),
+                        const SizedBox(height: 4),
+                        Text(SettingsStrings.signedOutText, style: ts(t.ink2, 14, h: 1.4)),
+                        const SizedBox(height: 12),
+                        PillButton(label: SettingsStrings.signIn, expand: false, onTap: () => context.go('/login')),
+                      ]),
+                    ),
+                  ),
+                Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: t.line, width: 1.5)),
+                  child: Row(children: [
+                    AppIcon.sm('search', color: t.ink3),
+                    const SizedBox(width: 8),
+                    Expanded(child: TextField(controller: _search, textInputAction: TextInputAction.search, style: ts(t.ink, 16), decoration: InputDecoration.collapsed(hintText: SettingsStrings.searchHint, hintStyle: ts(t.ink3, 16)))),
+                    if (_search.text.isNotEmpty)
+                      Semantics(button: true, label: SettingsStrings.clearSearch, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _search.clear, child: SizedBox(width: 44, height: 44, child: Center(child: AppIcon.sm('x', color: t.ink2))))),
+                  ]),
+                ),
+                if (query.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  if (results.isEmpty)
+                    StateBlock(
+                      art: const ToneArt(icon: 'search', tone: NoteTone.neutral, size: 88),
+                      title: SettingsStrings.noResultTitle,
+                      text: SettingsStrings.noResultText,
+                      actions: [
+                        PillButton(label: SettingsStrings.clearSearch, kind: BtnKind.tonal, expand: false, onTap: _search.clear),
+                        PillButton(label: SettingsStrings.openHelp, kind: BtnKind.text, expand: false, onTap: () => _toast(SettingsStrings.soon)),
+                      ],
+                    )
+                  else
+                    _Card(children: [for (final (g, i) in results) _ItemRow(item: i, value: _value(i), path: g.title, onTap: () => _go(i))]),
+                ] else ...[
+                  const SizedBox(height: 16),
+                  Semantics(header: true, child: Text(SettingsStrings.quick, style: ts(t.ink3, 12, w: FontWeight.w800))),
+                  const SizedBox(height: 8),
+                  Wrap(spacing: 8, runSpacing: 8, children: [
+                    chip(SettingsStrings.quickDark, 'moon', () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark), on: dark),
+                    if (signedIn) chip(SettingsStrings.quickLargeText, 'info', () => _toast(SettingsStrings.soon)),
+                    if (signedIn) chip(SettingsStrings.quickPlan, 'star', () => _toast(SettingsStrings.soon)),
+                    if (signedIn && role == WorkspaceRole.owner) chip(SettingsStrings.quickExport, 'download', () => _toast(SettingsStrings.soon)),
+                  ]),
+                  if (signedIn) ...[
+                    const SizedBox(height: 16),
+                    Semantics(
+                      button: true,
+                      label: '${SettingsStrings.syncTitle}: ${offline ? SettingsStrings.syncOffline : SettingsStrings.synced}',
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _toast(SettingsStrings.soon),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 56),
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          decoration: BoxDecoration(color: offline ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+                          child: Row(children: [
+                            AppIcon(offline ? 'cloud_off' : 'cloud_sync', color: offline ? t.warn : t.success),
+                            const SizedBox(width: 12),
+                            Expanded(child: Text(SettingsStrings.syncTitle, style: ts(t.ink, 16, w: FontWeight.w700))),
+                            Text(offline ? SettingsStrings.syncOffline : SettingsStrings.synced, style: ts(offline ? t.warn : t.success, 14, w: FontWeight.w700)),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  Semantics(header: true, child: Text(SettingsStrings.allSettings, style: ts(t.ink3, 12, w: FontWeight.w800))),
+                  const SizedBox(height: 8),
+                  for (final (g, items) in groups) ...[
+                    _GroupCard(
+                      group: g,
+                      items: items,
+                      open: _open.contains(g.id),
+                      onToggle: () => setState(() => _open.contains(g.id) ? _open.remove(g.id) : _open.add(g.id)),
+                      valueOf: _value,
+                      onItem: _go,
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  if (signedIn) ...[
+                    const SizedBox(height: 8),
+                    Semantics(header: true, child: Text(SettingsStrings.yourAccount, style: ts(t.ink3, 12, w: FontWeight.w800))),
+                    const SizedBox(height: 8),
+                    _Card(children: [
+                      _ItemRow(item: const SettingsItem(id: 'signout', icon: 'logout', title: SettingsStrings.signOut, danger: true), onTap: () => showLogoutSheet(context)),
+                      _ItemRow(item: const SettingsItem(id: 'delete-account', icon: 'trash', title: SettingsStrings.deleteAccount, danger: true), onTap: () => context.push('/delete/info')),
+                    ]),
+                  ],
+                ],
+              ],
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Card extends StatelessWidget {
+  const _Card({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (var i = 0; i < children.length; i++) ...[if (i > 0) Divider(height: 1, thickness: 1, color: t.line), children[i]],
+        ]),
+      ),
+    );
+  }
+}
+
+class _GroupCard extends StatelessWidget {
+  const _GroupCard({required this.group, required this.items, required this.open, required this.onToggle, required this.valueOf, required this.onItem});
+  final SettingsGroup group;
+  final List<SettingsItem> items;
+  final bool open;
+  final VoidCallback onToggle;
+  final String? Function(SettingsItem) valueOf;
+  final ValueChanged<SettingsItem> onItem;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    final color = palette[group.colorIndex % palette.length];
+    return Container(
+      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Semantics(
+            button: true,
+            expanded: open,
+            label: '${group.title}. ${group.desc}',
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onToggle,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 64),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: Row(children: [
+                  Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: Color.alphaBlend(color.withValues(alpha: .18), t.surface), borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(group.icon, color: color)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(group.title, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
+                      Text(group.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.3)),
+                    ]),
+                  ),
+                  const SizedBox(width: 8),
+                  RotatedBox(quarterTurns: open ? 2 : 0, child: AppIcon.sm('chevron_d', color: t.ink3)),
+                ]),
+              ),
+            ),
+          ),
+          if (open) ...[
+            for (final i in items) ...[Divider(height: 1, thickness: 1, color: t.line), _ItemRow(item: i, value: valueOf(i), onTap: () => onItem(i))],
+          ],
+        ]),
+      ),
+    );
+  }
+}
+
+class _ItemRow extends StatelessWidget {
+  const _ItemRow({required this.item, required this.onTap, this.value, this.path});
+  final SettingsItem item;
+  final String? value, path;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final fg = item.danger ? t.danger : t.ink;
+    return Semantics(
+      button: true,
+      label: [item.title, ?value, ?item.desc].join('. '),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 56),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(children: [
+            AppIcon(item.icon, color: item.danger ? t.danger : t.ink2),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                if (path != null) Text(path!, style: ts(t.ink3, 12, h: 1.2)),
+                Text(item.title, style: ts(fg, 16, w: FontWeight.w600, h: 1.3)),
+                if (item.desc != null && path == null) Text(item.desc!, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.3)),
+              ]),
+            ),
+            if (value != null) Padding(padding: const EdgeInsets.only(left: 8), child: Text(value!, style: ts(t.ink2, 14))),
+            const SizedBox(width: 4),
+            AppIcon.sm('chevron_r', color: t.ink3),
+          ]),
+        ),
       ),
     );
   }

@@ -6,6 +6,7 @@ import 'core/env/app_env.dart';
 import 'core/models/workspace_role.dart';
 import 'core/router/app_router.dart';
 import 'core/state/app_state.dart';
+import 'core/state/prefs.dart';
 import 'core/theme/app_theme.dart';
 
 /// Điểm vào chung của mọi flavor (`main.dart`, `main_dev.dart`, `main_staging.dart`, `main_prod.dart`).
@@ -37,6 +38,7 @@ class BestNoteApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
+      themeMode: ref.watch(themeModeProvider),
       routerConfig: ref.watch(routerProvider),
     );
   }
