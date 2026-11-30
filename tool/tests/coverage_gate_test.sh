@@ -37,6 +37,27 @@ new_repo; write_lines app/lib/data/db.g.dart 10; git add -A; git commit -q -m "g
 lcov app/lib/data/db.g.dart "1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0"
 expect_exit 0 "file sinh tự động bị bỏ qua: qua" bash "$GATE" lcov.info main
 
+new_repo; write_lines app/lib/data/db/app_database.steps.dart 10; git add -A; git commit -q -m "steps"
+lcov app/lib/data/db/app_database.steps.dart "1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0"
+expect_exit 0 "file steps do drift_dev sinh bị bỏ qua: qua" bash "$GATE" lcov.info main
+
+new_repo; mkdir -p app/lib/data; { echo "// coverage:ignore-file"; echo "var a = 1;"; echo "var b = 2;"; } > app/lib/data/schema.dart; git add -A; git commit -q -m "schema"
+echo "SF:app/lib/other.dart" > lcov.info; echo "DA:1,1" >> lcov.info; echo "end_of_record" >> lcov.info
+expect_exit 0 "file có '// coverage:ignore-file' (vắng trong lcov vì bị loại khi thu): qua" bash "$GATE" lcov.info main
+
+new_repo; mkdir -p app/lib/data; { echo "// ghi chú coverage:ignore-file nằm trong câu, không phải dấu hiệu"; echo "var a = 1;"; } > app/lib/data/fake_ignore.dart; git add -A; git commit -q -m "fake"
+echo "SF:app/lib/other.dart" > lcov.info; echo "DA:1,1" >> lcov.info; echo "end_of_record" >> lcov.info
+expect_exit 1 "chữ coverage:ignore-file lẫn trong câu không được tính là dấu hiệu bỏ qua: fail" bash "$GATE" lcov.info main
+
+# Diff rất lớn (hàng trăm nghìn dòng, ví dụ file sinh tự động) không được làm script chết vì "Argument list too long".
+new_repo; mkdir -p app/lib/data; seq 1 80000 | awk '{print "var v" $1 " = " $1 ";"}' > app/lib/data/big.dart; git add -A; git commit -q -m "big"
+{ echo "SF:app/lib/data/big.dart"; seq 1 80000 | awk '{print "DA:" $1 ",1"}'; echo "end_of_record"; } > lcov.info
+expect_exit 0 "diff 80000 dòng được phủ hết: qua (không chết vì danh sách đối số quá dài)" bash "$GATE" lcov.info main
+
+new_repo; mkdir -p app/lib/data; seq 1 80000 | awk '{print "var g" $1 " = " $1 ";"}' > app/lib/data/db.g.dart; write_lines app/lib/data/small.dart 4; git add -A; git commit -q -m "gen big + small"
+lcov app/lib/data/small.dart "1:1 2:1 3:1 4:1"
+expect_exit 0 "file sinh khổng lồ + file nhỏ đã phủ: qua" bash "$GATE" lcov.info main
+
 # Dòng cũ chưa phủ không bị tính, chỉ tính dòng mới thêm.
 new_repo; write_lines app/lib/data/old.dart 10; git add -A; git commit -q -m "old" ; git checkout -q main; git merge -q feature; git checkout -q -b feature2
 echo "var added1 = 1;" >> app/lib/data/old.dart; echo "var added2 = 2;" >> app/lib/data/old.dart; git commit -qam "add 2 lines"
