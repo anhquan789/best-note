@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/models/calendar_event.dart';
+import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart' as sql;
@@ -64,6 +65,8 @@ Future<Map<String, Set<String>>> columnsByTable(AppDatabase db) async {
 }
 
 void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true; // test so sánh hai DB trong một tiến trình
+
   test('schemaVersion hiện tại là 2 (có ít nhất một migration thật để kiểm)', () {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -73,7 +76,7 @@ void main() {
   test('nâng cấp từ v1 lên v2 giữ nguyên toàn bộ dữ liệu của mọi bảng', () async {
     final db = openV1Seeded();
     final n1 = (await db.notes.byId('n1'))!;
-    expect((n1.doc.title, n1.doc.folderId, n1.doc.revision, n1.pinned, n1.colorIndex, n1.authorId, n1.tagIds.toSet()), ('Họp kế hoạch quý 4', 'f1', 7, true, 3, 'u1', {'t1', 't2'}));
+    expect((n1.doc.title, n1.doc.folderId, n1.doc.revision, n1.pinned, n1.colorIndex, n1.authorId, ([...n1.tagIds]..sort())), ('Họp kế hoạch quý 4', 'f1', 7, true, 3, 'u1', ['t1', 't2']));
     expect(n1.doc.blocks.map((b) => (b.id, b.text, b.done)), [('b1', 'Mục tiêu 🎯', false), ('b2', 'Chốt phạm vi', true)]);
     expect((await db.notes.listTrashed()).single.id, 'n2');
     expect((await db.notes.byId('n2'))!.deletedBy, 'u3');

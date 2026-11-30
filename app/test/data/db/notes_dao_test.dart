@@ -79,7 +79,7 @@ void main() {
     await db.notes.moveToFolder('n1', 'f2');
     await db.notes.setTags('n1', ['t2', 't1']);
     var n = (await db.notes.byId('n1'))!;
-    expect((n.pinned, n.doc.folderId, n.tagIds.toSet()), (true, 'f2', {'t1', 't2'}));
+    expect((n.pinned, n.doc.folderId, ([...n.tagIds]..sort())), (true, 'f2', ['t1', 't2']));
     await db.notes.moveToFolder('n1', null);
     await db.notes.setTags('n1', []);
     await db.notes.setPinned('n1', false);
