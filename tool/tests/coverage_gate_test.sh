@@ -37,6 +37,10 @@ new_repo; write_lines app/lib/data/db.g.dart 10; git add -A; git commit -q -m "g
 lcov app/lib/data/db.g.dart "1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0"
 expect_exit 0 "file sinh tự động bị bỏ qua: qua" bash "$GATE" lcov.info main
 
+new_repo; write_lines app/lib/data/db/app_database.steps.dart 10; git add -A; git commit -q -m "steps"
+lcov app/lib/data/db/app_database.steps.dart "1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0"
+expect_exit 0 "file steps do drift_dev sinh bị bỏ qua: qua" bash "$GATE" lcov.info main
+
 # Dòng cũ chưa phủ không bị tính, chỉ tính dòng mới thêm.
 new_repo; write_lines app/lib/data/old.dart 10; git add -A; git commit -q -m "old" ; git checkout -q main; git merge -q feature; git checkout -q -b feature2
 echo "var added1 = 1;" >> app/lib/data/old.dart; echo "var added2 = 2;" >> app/lib/data/old.dart; git commit -qam "add 2 lines"
