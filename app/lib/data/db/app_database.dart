@@ -1,112 +1,74 @@
 import 'package:drift/drift.dart';
 
-import '../../core/models/workspace_role.dart';
-import '../models/calendar_event.dart';
-import '../models/day_task.dart';
-import '../models/folder.dart';
-import '../models/member.dart';
-import '../models/note_template.dart';
-import '../models/tag.dart';
-import 'calendar_window.dart';
-import 'note_record.dart';
+import 'daos/events_dao.dart';
+import 'daos/folders_dao.dart';
+import 'daos/members_dao.dart';
+import 'daos/notes_dao.dart';
+import 'daos/tags_dao.dart';
+import 'daos/tasks_dao.dart';
+import 'daos/templates_dao.dart';
+import 'app_database.steps.dart';
+import 'tables.dart';
 
-/// Khung khai báo để test biên dịch (bước ĐỎ). Cài đặt thật bằng Drift ở bước XANH.
-class AppDatabase {
-  AppDatabase(QueryExecutor executor);
+export 'daos/events_dao.dart';
+export 'daos/folders_dao.dart';
+export 'daos/members_dao.dart';
+export 'daos/notes_dao.dart';
+export 'daos/tags_dao.dart';
+export 'daos/tasks_dao.dart';
+export 'daos/templates_dao.dart';
 
-  int get schemaVersion => throw UnimplementedError('schemaVersion');
-  NotesDao get notes => throw UnimplementedError('notes');
-  FoldersDao get folders => throw UnimplementedError('folders');
-  TagsDao get tags => throw UnimplementedError('tags');
-  TemplatesDao get templates => throw UnimplementedError('templates');
-  EventsDao get events => throw UnimplementedError('events');
-  TasksDao get tasks => throw UnimplementedError('tasks');
-  MembersDao get members => throw UnimplementedError('members');
+part 'app_database.g.dart';
 
-  /// Chạy truy vấn thô (dùng trong test để kiểm chỉ mục, bảng, ràng buộc).
-  Future<List<Map<String, Object?>>> raw(String sql, [List<Object?> args = const []]) => throw UnimplementedError('raw');
-  Future<void> close() => throw UnimplementedError('close');
-}
+/// DB cục bộ của app (offline-first): nguồn dữ liệu cho repository thật ở A2 và hàng đợi gửi ở A3.
+/// Phiên bản lược đồ và file schema từng phiên bản nằm ở `drift_schemas/` (xem README ở đó).
+///  - v1: ghi chú (+khối, thẻ), thư mục, thẻ, mẫu, sự kiện, việc, thành viên.
+///  - v2: sự kiện có `rrule`, `exdates` (nền cho B1/B2).
+@DriftDatabase(
+  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows],
+)
+class AppDatabase extends _$AppDatabase {
+  AppDatabase(super.executor);
 
-class NotesDao {
-  /// Thêm ghi chú mới cùng khối và thẻ, trong một giao dịch. Id đã có thì ném.
-  Future<void> insert(NoteRecord note) => throw UnimplementedError();
+  @override
+  int get schemaVersion => 2;
 
-  /// Ghi đè toàn bộ ghi chú (siêu dữ liệu, khối, thẻ) trong một giao dịch; chưa có thì thêm.
-  Future<void> upsert(NoteRecord note) => throw UnimplementedError();
-  Future<NoteRecord?> byId(String id) => throw UnimplementedError();
+  // DAO là lớp thường (không phải DatabaseAccessor) vì tên `delete`/`update` của DAO trùng với phương thức của Drift.
+  late final NotesDao notes = NotesDao(this);
+  late final FoldersDao folders = FoldersDao(this);
+  late final TagsDao tags = TagsDao(this);
+  late final TemplatesDao templates = TemplatesDao(this);
+  late final EventsDao events = EventsDao(this);
+  late final TasksDao tasks = TasksDao(this);
+  late final MembersDao members = MembersDao(this);
 
-  /// Ghi chú còn hoạt động: ghim trước, rồi mới sửa gần nhất trước, rồi theo id.
-  Future<List<NoteRecord>> listActive() => throw UnimplementedError();
+  /// Truy vấn thô, chủ yếu cho test (kiểm chỉ mục, bảng, ràng buộc).
+  Future<List<Map<String, Object?>>> raw(String sql, [List<Object?> args = const []]) async {
+    final rows = await customSelect(sql, variables: [for (final a in args) Variable(a)]).get();
+    return [for (final r in rows) r.data];
+  }
 
-  /// Thùng rác: xóa gần nhất trước.
-  Future<List<NoteRecord>> listTrashed() => throw UnimplementedError();
-  Future<void> setPinned(String id, bool pinned) => throw UnimplementedError();
-
-  /// [folderId] rỗng hoặc null = bỏ khỏi thư mục.
-  Future<void> moveToFolder(String id, String? folderId) => throw UnimplementedError();
-  Future<void> setTags(String id, List<String> tagIds) => throw UnimplementedError();
-  Future<void> softDelete(String id, {required String by, required DateTime at}) => throw UnimplementedError();
-  Future<void> restore(String id) => throw UnimplementedError();
-
-  /// Xóa hẳn (kèm khối và liên kết thẻ). Trả số ghi chú đã xóa (0 nếu không tồn tại).
-  Future<int> purge(String id) => throw UnimplementedError();
-
-  /// Xóa hẳn mọi ghi chú trong thùng rác có deletedAt trước [cutoff] (nghiêm ngặt). Trả số đã xóa.
-  Future<int> purgeTrashedBefore(DateTime cutoff) => throw UnimplementedError();
-}
-
-class FoldersDao {
-  Future<void> insert(Folder folder) => throw UnimplementedError();
-  Future<List<Folder>> all() => throw UnimplementedError();
-  Future<void> update(String id, {String? name, int? colorIndex}) => throw UnimplementedError();
-
-  /// Xóa thư mục: ghi chú trong đó không bị xóa mà về "không thư mục". Trả số thư mục đã xóa.
-  Future<int> delete(String id) => throw UnimplementedError();
-}
-
-class TagsDao {
-  Future<void> insert(Tag tag) => throw UnimplementedError();
-  Future<List<Tag>> all() => throw UnimplementedError();
-  Future<void> update(String id, {String? name, int? colorIndex}) => throw UnimplementedError();
-
-  /// Xóa thẻ và gỡ khỏi mọi ghi chú. Trả số thẻ đã xóa.
-  Future<int> delete(String id) => throw UnimplementedError();
-}
-
-class TemplatesDao {
-  Future<void> insert(NoteTemplate template) => throw UnimplementedError();
-  Future<List<NoteTemplate>> all() => throw UnimplementedError();
-  Future<void> rename(String id, String name) => throw UnimplementedError();
-  Future<int> delete(String id) => throw UnimplementedError();
-}
-
-class EventsDao {
-  /// Thêm hoặc ghi đè theo id (idempotent).
-  Future<void> upsert(CalendarEvent event) => throw UnimplementedError();
-  Future<CalendarEvent?> byId(String id) => throw UnimplementedError();
-  Future<int> delete(String id) => throw UnimplementedError();
-
-  /// Mọi sự kiện, theo thời điểm bắt đầu rồi id.
-  Future<List<CalendarEvent>> all() => throw UnimplementedError();
-
-  /// Sự kiện giao với [window], theo thời điểm bắt đầu rồi id.
-  Future<List<CalendarEvent>> inWindow(CalendarWindow window) => throw UnimplementedError();
-}
-
-class TasksDao {
-  Future<void> upsert(DayTask task) => throw UnimplementedError();
-  Future<DayTask?> byId(String id) => throw UnimplementedError();
-  Future<int> delete(String id) => throw UnimplementedError();
-  Future<List<DayTask>> all() => throw UnimplementedError();
-
-  /// Việc có hạn trong [window] (có giờ: [fromUtc, toUtc); chỉ-có-ngày: [fromDay, toDay]), theo hạn rồi id.
-  Future<List<DayTask>> inWindow(CalendarWindow window) => throw UnimplementedError();
-}
-
-class MembersDao {
-  Future<void> upsert(Member member) => throw UnimplementedError();
-  Future<List<Member>> all() => throw UnimplementedError();
-  Future<void> setRole(String id, WorkspaceRole role) => throw UnimplementedError();
-  Future<int> delete(String id) => throw UnimplementedError();
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (m) => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          if (from > to) {
+            // DB do bản app MỚI HƠN tạo ra: không đoán, không sửa (người dùng hạ cấp app).
+            throw StateError('Cơ sở dữ liệu phiên bản $from mới hơn app (phiên bản $to). Hãy cập nhật app.');
+          }
+          await stepByStep(
+            from1To2: (m, schema) async {
+              await m.addColumn(schema.events, schema.events.rrule);
+              await m.addColumn(schema.events, schema.events.exdates);
+            },
+          )(m, from, to);
+        },
+        beforeOpen: (details) async {
+          await customStatement('PRAGMA foreign_keys = ON');
+          if (details.hadUpgrade) {
+            final broken = await customSelect('PRAGMA foreign_key_check').get();
+            if (broken.isNotEmpty) throw StateError('Dữ liệu vi phạm khóa ngoài sau khi nâng cấp (${broken.length} dòng).');
+          }
+        },
+      );
 }

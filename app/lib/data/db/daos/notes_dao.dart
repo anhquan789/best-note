@@ -1,0 +1,129 @@
+import 'package:drift/drift.dart';
+
+import '../../models/note_document.dart';
+import '../app_database.dart';
+import '../note_record.dart';
+
+class NotesDao {
+  NotesDao(this._db);
+  final AppDatabase _db;
+
+  /// Thêm ghi chú mới cùng khối và thẻ trong một giao dịch (lỗi bất kỳ → không để lại gì). Id đã có thì ném.
+  Future<void> insert(NoteRecord n) => _db.transaction(() async {
+        await _db.into(_db.noteRows).insert(_row(n));
+        await _writeChildren(n);
+      });
+
+  /// Ghi đè toàn bộ ghi chú (siêu dữ liệu, khối, thẻ) trong một giao dịch; chưa có thì thêm.
+  Future<void> upsert(NoteRecord n) => _db.transaction(() async {
+        await _db.into(_db.noteRows).insertOnConflictUpdate(_row(n));
+        await (_db.delete(_db.noteBlockRows)..where((t) => t.noteId.equals(n.id))).go();
+        await (_db.delete(_db.noteTagRows)..where((t) => t.noteId.equals(n.id))).go();
+        await _writeChildren(n);
+      });
+
+  Future<NoteRecord?> byId(String id) async {
+    final r = await (_db.select(_db.noteRows)..where((t) => t.id.equals(id))).getSingleOrNull();
+    return r == null ? null : (await _hydrate([r])).single;
+  }
+
+  /// Còn hoạt động: ghim trước, rồi sửa gần nhất trước, rồi theo id.
+  Future<List<NoteRecord>> listActive() async {
+    final rows = await (_db.select(_db.noteRows)
+          ..where((t) => t.deletedAt.isNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.pinned), (t) => OrderingTerm.desc(t.updatedAt), (t) => OrderingTerm.asc(t.id)]))
+        .get();
+    return _hydrate(rows);
+  }
+
+  /// Thùng rác: xóa gần nhất trước.
+  Future<List<NoteRecord>> listTrashed() async {
+    final rows = await (_db.select(_db.noteRows)
+          ..where((t) => t.deletedAt.isNotNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.deletedAt), (t) => OrderingTerm.asc(t.id)]))
+        .get();
+    return _hydrate(rows);
+  }
+
+  Future<void> setPinned(String id, bool pinned) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(NoteRowsCompanion(pinned: Value(pinned)));
+
+  /// [folderId] null hoặc rỗng = bỏ khỏi thư mục. Thư mục không tồn tại → khóa ngoài từ chối.
+  Future<void> moveToFolder(String id, String? folderId) =>
+      (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(NoteRowsCompanion(folderId: Value((folderId == null || folderId.isEmpty) ? null : folderId)));
+
+  Future<void> setTags(String id, List<String> tagIds) => _db.transaction(() async {
+        await (_db.delete(_db.noteTagRows)..where((t) => t.noteId.equals(id))).go();
+        for (final tag in tagIds.toSet()) {
+          await _db.into(_db.noteTagRows).insert(NoteTagRowsCompanion.insert(noteId: id, tagId: tag));
+        }
+      });
+
+  Future<void> softDelete(String id, {required String by, required DateTime at}) =>
+      (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(NoteRowsCompanion(deletedAt: Value(at.toUtc()), deletedBy: Value(by)));
+
+  Future<void> restore(String id) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(const NoteRowsCompanion(deletedAt: Value(null), deletedBy: Value('')));
+
+  /// Xóa hẳn; khối và liên kết thẻ đi theo nhờ khóa ngoài `ON DELETE CASCADE`.
+  Future<int> purge(String id) => (_db.delete(_db.noteRows)..where((t) => t.id.equals(id))).go();
+
+  /// Xóa hẳn ghi chú trong thùng rác có deletedAt TRƯỚC [cutoff] (nghiêm ngặt: đúng mốc thì còn).
+  Future<int> purgeTrashedBefore(DateTime cutoff) => (_db.delete(_db.noteRows)..where((t) => t.deletedAt.isNotNull() & t.deletedAt.isSmallerThanValue(cutoff.toUtc()))).go();
+
+  NoteRowsCompanion _row(NoteRecord n) => NoteRowsCompanion.insert(
+        id: n.id,
+        title: n.doc.title,
+        folderId: Value(n.doc.folderId.isEmpty ? null : n.doc.folderId),
+        pinned: Value(n.pinned),
+        colorIndex: Value(n.colorIndex),
+        authorId: Value(n.authorId),
+        revision: Value(n.doc.revision),
+        updatedAt: n.updatedAt.toUtc(),
+        deletedAt: Value(n.deletedAt?.toUtc()),
+        deletedBy: Value(n.deletedBy),
+      );
+
+  Future<void> _writeChildren(NoteRecord n) async {
+    await _db.batch((b) {
+      b.insertAll(_db.noteBlockRows, [
+        for (var i = 0; i < n.doc.blocks.length; i++)
+          NoteBlockRowsCompanion.insert(noteId: n.id, position: i, blockId: n.doc.blocks[i].id, kind: n.doc.blocks[i].kind.index, body: Value(n.doc.blocks[i].text), done: Value(n.doc.blocks[i].done)),
+      ]);
+      b.insertAll(_db.noteTagRows, [for (final t in n.tagIds.toSet()) NoteTagRowsCompanion.insert(noteId: n.id, tagId: t)]);
+    });
+  }
+
+  /// Nạp khối và thẻ của [rows] bằng hai truy vấn (không N+1).
+  Future<List<NoteRecord>> _hydrate(List<NoteRow> rows) async {
+    if (rows.isEmpty) return const [];
+    final ids = [for (final r in rows) r.id];
+    final blocks = await (_db.select(_db.noteBlockRows)
+          ..where((t) => t.noteId.isIn(ids))
+          ..orderBy([(t) => OrderingTerm.asc(t.noteId), (t) => OrderingTerm.asc(t.position)]))
+        .get();
+    final tags = await (_db.select(_db.noteTagRows)
+          ..where((t) => t.noteId.isIn(ids))
+          ..orderBy([(t) => OrderingTerm.asc(t.tagId)]))
+        .get();
+    final blocksBy = <String, List<DocBlock>>{};
+    for (final b in blocks) {
+      (blocksBy[b.noteId] ??= []).add(DocBlock(id: b.blockId, kind: DocBlockKind.values[b.kind], text: b.body, done: b.done));
+    }
+    final tagsBy = <String, List<String>>{};
+    for (final t in tags) {
+      (tagsBy[t.noteId] ??= []).add(t.tagId);
+    }
+    return [
+      for (final r in rows)
+        NoteRecord(
+          doc: NoteDocument(id: r.id, title: r.title, folderId: r.folderId ?? '', revision: r.revision, blocks: blocksBy[r.id] ?? const []),
+          updatedAt: r.updatedAt.toUtc(),
+          pinned: r.pinned,
+          colorIndex: r.colorIndex,
+          authorId: r.authorId,
+          deletedAt: r.deletedAt?.toUtc(),
+          deletedBy: r.deletedBy,
+          tagIds: tagsBy[r.id] ?? const [],
+        ),
+    ];
+  }
+}
