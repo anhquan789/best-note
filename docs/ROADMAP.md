@@ -31,7 +31,7 @@ Mỗi mốc có điều kiện "xong" kiểm được bằng test hoặc thao t�
 - [ ] Firebase Auth: Google, Apple; phiên, đăng xuất, hết phiên, xóa tài khoản (luồng đã có giao diện)
 - [ ] Drift: ghi chú, thư mục, thẻ, thùng rác, mẫu; hàng đợi `outbox`; migration có test
 - [ ] Đồng bộ ghi chú, thư mục, thẻ với Firestore (không gian, thành viên, vai trò)
-- [ ] Security Rules thật theo vai trò (xem llại các ghi chú "phải do Security Rules thực thi" trong các giao diện repository), có ma trận test vai trò × thao tác
+- [ ] Security Rules thật theo vai trò (xem lại các ghi chú "phải do Security Rules thực thi" trong các giao diện repository), có ma trận test vai trò × thao tác
 - [ ] Thay mọi repository giả bằng bản thật; bản giả chỉ còn trong test và debug
 - **Xong khi:** tạo ghi chú khi tắt mạng, bật mạng thì hiện ở máy thứ hai; viewer không ghi được dù gọi trực tiếp; xóa ghi chú vào thùng rác và khôi phục hoạt động giữa hai máy.
 
@@ -44,7 +44,7 @@ Mỗi mốc có điều kiện "xong" kiểm được bằng test hoặc thao t�
 - **Xong khi:** sự kiện lặp hiển thị đúng qua giờ mùa hè và đổi múi giờ; nhắc hẹn đến đúng giờ khi app đóng; mở tờ họp từ sự kiện và việc sinh ra hiện đúng ngày hạn.
 
 ### R3 — Cộng tác
-- [ ] Spike (1–2 ttuần): AppFlowy Editor hoặc flutter_quill + y_crdt; thử Telex, VNI, IME tiếng Nhật, bình luận neo đoạn, đọc màn hình
+- [ ] Spike (1–2 tuần): AppFlowy Editor hoặc flutter_quill + y_crdt; thử Telex, VNI, IME tiếng Nhật, bình luận neo đoạn, đọc màn hình
 - [ ] Cổng quyết định thư viện và quyết định có điều kiện ở mục 1
 - [ ] Hiện diện, bình luận, phiên bản (xem, so sánh, khôi phục, đặt tên), gộp khi offline
 - **Xong khi:** hai người gõ cùng lúc không mất chữ và hội tụ cùng nội dung; gõ tiếng Việt và Nhật không lỗi; khôi phục phiên bản không ghi đè lịch sử.
