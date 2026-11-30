@@ -11,7 +11,6 @@ import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
 
 /// SCR-SET-APPEARANCE — ba thẻ xem trước Sáng / Tối / Theo hệ thống; chạm là áp dụng ngay.
-/// TODO(prefs): lưu bền lựa chọn (hiện chỉ giữ trong phiên).
 class AppearancePage extends ConsumerWidget {
   const AppearancePage({super.key});
 

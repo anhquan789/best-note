@@ -4,6 +4,7 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/utils/text_fold.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:best_note/features/settings/appearance_page.dart';
 import 'package:best_note/features/settings/language_page.dart';
 import 'package:best_note/features/settings/settings_catalog.dart';
@@ -116,6 +117,30 @@ void main() {
     tester.platformDispatcher.localeTestValue = const Locale('vi', 'VN');
     await tester.pump();
     expect(c.read(effectiveLocaleProvider).languageCode, 'en', reason: 'lựa chọn rõ ràng thắng ngôn ngữ máy');
+  });
+
+  test('khởi động lại giữ themeMode và ngôn ngữ đã chọn', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final first = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
+    first.read(themeModeProvider.notifier).set(ThemeMode.dark);
+    first.read(languageChoiceProvider.notifier).set(LanguageChoice.ja);
+    first.dispose();
+    // "Khởi động lại": kho nạp lại từ đĩa (mock giữ giá trị), container mới.
+    final reloaded = await SharedPreferences.getInstance();
+    final second = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(reloaded)]);
+    addTearDown(second.dispose);
+    expect(second.read(themeModeProvider), ThemeMode.dark);
+    expect(second.read(languageChoiceProvider), LanguageChoice.ja);
+  });
+
+  test('giá trị đã lưu hỏng thì về mặc định', () async {
+    SharedPreferences.setMockInitialValues({'pref.themeMode': 'purple', 'pref.language': 'xx'});
+    final prefs = await SharedPreferences.getInstance();
+    final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
+    addTearDown(c.dispose);
+    expect(c.read(themeModeProvider), ThemeMode.system);
+    expect(c.read(languageChoiceProvider), LanguageChoice.system);
   });
 
   testWidgets('chữ 200% không tràn, mục chạm ≥ 44dp', (tester) async {

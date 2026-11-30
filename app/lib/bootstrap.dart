@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/env/app_env.dart';
 import 'core/models/workspace_role.dart';
@@ -10,10 +11,14 @@ import 'core/state/prefs.dart';
 import 'core/theme/app_theme.dart';
 
 /// Điểm vào chung của mọi flavor (`main.dart`, `main_dev.dart`, `main_staging.dart`, `main_prod.dart`).
-void bootstrap(AppEnv env) {
-  // TODO(M0): WidgetsFlutterBinding + Firebase.initializeApp(options theo env) sau khi chủ dự án gửi firebase_options.
+Future<void> bootstrap(AppEnv env) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // TODO(M0): Firebase.initializeApp(options theo env) sau khi chủ dự án gửi firebase_options.
+  // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
+  final prefs = await SharedPreferences.getInstance();
   runApp(ProviderScope(
     overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
       appEnvProvider.overrideWithValue(env),
       // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).
       if (kDebugMode) currentRoleProvider.overrideWith(_DebugOwner.new),

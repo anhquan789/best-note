@@ -39,7 +39,6 @@ abstract final class SettingsStrings {
   static const statusError = 'Lỗi đồng bộ';
   static const statusSyncing = 'Đang đồng bộ';
   static const statusNote = 'Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).';
-  static const preferenceNotSaved = 'Lựa chọn chỉ giữ trong phiên này (lưu bền sẽ có ở bước sau).';
 
   static const languageTitle = 'Ngôn ngữ';
   static const languageLead = 'Chọn ngôn ngữ cho giao diện. Đổi ngay, không cần cài lại hay đăng nhập lại.';
