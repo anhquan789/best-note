@@ -28,14 +28,15 @@ ProviderContainer make(FakeTasksRepository repo, {WorkspaceRole role = Workspace
 }
 
 final due = DateTime(2026, 10, 26);
+const vn = 'Asia/Ho_Chi_Minh';
 
 void main() {
   test('tải dữ liệu mẫu quanh hôm nay: 5 việc, có việc quá hạn và việc có giờ', () async {
     final c = make(FakeTasksRepository());
     final list = await c.read(tasksProvider.future);
     expect(list, hasLength(5));
-    expect(list.where((t) => t.due.isBefore(due) && !t.done), hasLength(1));
-    expect(list.where((t) => t.timeMinutes != null), hasLength(1));
+    expect(list.where((t) => t.dayIn(vn).isBefore(due) && !t.done), hasLength(1));
+    expect(list.where((t) => t.hasTime), hasLength(1));
   });
 
   test('tạo việc: hiện ngay với id UUID máy khách, giữ id sau khi lưu, tên được cắt khoảng trắng', () async {
@@ -104,10 +105,10 @@ void main() {
     final c = make(FakeTasksRepository());
     await c.read(tasksProvider.future);
     final n = c.read(tasksProvider.notifier);
-    expect((await n.setTime('t2', 9 * 60 + 30)).timeMinutes, 570);
-    expect(c.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').timeMinutes, 570);
-    expect((await n.setTime('t2', null)).timeMinutes, isNull);
-    expect(c.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').timeMinutes, isNull);
+    expect((await n.setTime('t2', 9 * 60 + 30)).minutesIn(vn), 570);
+    expect(c.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').minutesIn(vn), 570);
+    expect((await n.setTime('t2', null)).minutesIn(vn), isNull);
+    expect(c.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').minutesIn(vn), isNull);
   });
 
   test('đổi lỗi repository: hoàn lại bản cũ; không tìm thấy việc thì từ chối', () async {
@@ -146,10 +147,36 @@ void main() {
     final first = n.setTime('t2', 9 * 60); // chờ rồi lỗi
     await Future<void>.delayed(Duration.zero);
     final second = await n.setTime('t2', 15 * 60); // thành công trong lúc lần 1 còn chờ
-    expect(second.timeMinutes, 900);
+    expect(second.minutesIn(vn), 900);
     repo.releaseFirst();
     await expectLater(first, throwsA(isA<TaskException>()));
-    expect(c.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').timeMinutes, 900, reason: 'không bị hoàn lại về bản gốc');
+    expect(c.read(tasksProvider).value!.firstWhere((t) => t.id == 't2').minutesIn(vn), 900, reason: 'không bị hoàn lại về bản gốc');
+  });
+
+  test('tạo việc chỉ có ngày: ngày thuần UTC, không phụ thuộc múi giờ máy; tạo việc có giờ: UTC + múi giờ người đặt', () async {
+    final c = make(FakeTasksRepository());
+    await c.read(tasksProvider.future);
+    final n = c.read(tasksProvider.notifier);
+    final d = await n.create('Chỉ ngày', DateTime(2026, 10, 28));
+    expect(d.hasTime, isFalse);
+    expect(d.dueDate, DateTime.utc(2026, 10, 28));
+    final t = await n.create('Có giờ', DateTime(2026, 10, 28), timeMinutes: 15 * 60);
+    expect(t.hasTime, isTrue);
+    expect(t.dueUtc, DateTime.utc(2026, 10, 28, 8));
+    expect(t.tz, vn);
+    expect(t.minutesIn('Asia/Tokyo'), 17 * 60);
+  });
+
+  test('đặt giờ rồi bỏ giờ qua notifier giữ đúng ngày theo lịch của người xem', () async {
+    final c = make(FakeTasksRepository());
+    await c.read(tasksProvider.future);
+    final n = c.read(tasksProvider.notifier);
+    final a = await n.setTime('t2', 23 * 60);
+    expect(a.dayIn(vn), DateTime(2026, 10, 26));
+    expect(a.dayIn('Asia/Tokyo'), DateTime(2026, 10, 27), reason: '23:00 Việt Nam là 01:00 hôm sau ở Nhật');
+    final b = await n.setTime('t2', null);
+    expect(b.dayIn(vn), DateTime(2026, 10, 26));
+    expect(b.dayIn('Asia/Tokyo'), DateTime(2026, 10, 26), reason: 'bỏ giờ thì thành ngày thuần');
   });
 }
 

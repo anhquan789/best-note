@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
+import '../../core/utils/zoned_time.dart';
 import '../fake/fake_tasks_repository.dart';
 import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
@@ -45,7 +46,13 @@ class TasksNotifier extends AsyncNotifier<List<DayTask>> {
     final err = validateTaskTitle(title);
     if (err != null) throw TaskException(err);
     if (state.asData == null) throw const TaskException('Danh sách việc chưa tải xong, thử lại sau giây lát.');
-    final draft = DayTask(id: id ?? newUuid(), title: title.trim(), due: DateTime(due.year, due.month, due.day), timeMinutes: timeMinutes);
+    final tz = ref.read(viewerTzProvider);
+    final taskId = id ?? newUuid();
+    final day = DateTime(due.year, due.month, due.day);
+    // Chỉ có ngày: ngày thuần UTC (mọi người thấy cùng ngày). Có giờ: UTC + múi giờ người đặt (hiển thị theo múi giờ người xem).
+    final draft = timeMinutes == null
+        ? DayTask.dated(id: taskId, title: title.trim(), dueDate: day)
+        : DayTask.timed(id: taskId, title: title.trim(), dueUtc: utcFromWall(DateTime(day.year, day.month, day.day, timeMinutes ~/ 60, timeMinutes % 60), tz), tz: tz);
     state = AsyncData([for (final t in _items) if (t.id != draft.id) t, draft]);
     try {
       final saved = await _repo.create(draft);
@@ -63,7 +70,10 @@ class TasksNotifier extends AsyncNotifier<List<DayTask>> {
   Future<DayTask> toggleDone(String id) => _edit(id, (t) => t.copyWith(done: !t.done));
 
   /// Đặt giờ cho việc ([minutes] null = bỏ giờ, chỉ giữ ngày hạn).
-  Future<DayTask> setTime(String id, int? minutes) => _edit(id, (t) => minutes == null ? t.copyWith(clearTime: true) : t.copyWith(timeMinutes: minutes));
+  Future<DayTask> setTime(String id, int? minutes) {
+    final tz = ref.read(viewerTzProvider);
+    return _edit(id, (t) => minutes == null ? t.withoutTime(tz) : t.withTime(minutes, tz));
+  }
 
   Future<DayTask> _edit(String id, DayTask Function(DayTask) change) async {
     _requireEdit();

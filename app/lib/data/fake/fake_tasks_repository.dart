@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../core/utils/zoned_time.dart';
 import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
 
@@ -22,11 +23,11 @@ class FakeTasksRepository implements TasksRepository {
       _seeded = true;
       DateTime d(int off) => DateTime(today.year, today.month, today.day + off);
       for (final t in [
-        DayTask(id: 't1', title: 'Chốt phạm vi quý 4', due: d(0), done: true, revision: 1),
-        DayTask(id: 't2', title: 'Gửi báo giá cho Kuma', due: d(0), revision: 1),
-        DayTask(id: 't3', title: '議事録を共有する', due: d(0), timeMinutes: 16 * 60, revision: 1),
-        DayTask(id: 't4', title: 'Chuẩn bị demo khách Nhật', due: d(1), revision: 1),
-        DayTask(id: 't5', title: 'Nộp báo cáo tuần trước', due: d(-2), revision: 1),
+        DayTask.dated(id: 't1', title: 'Chốt phạm vi quý 4', dueDate: d(0), done: true, revision: 1),
+        DayTask.dated(id: 't2', title: 'Gửi báo giá cho Kuma', dueDate: d(0), revision: 1),
+        DayTask.timed(id: 't3', title: '議事録を共有する', dueUtc: utcFromWall(DateTime(today.year, today.month, today.day, 16), 'Asia/Ho_Chi_Minh'), tz: 'Asia/Ho_Chi_Minh', revision: 1),
+        DayTask.dated(id: 't4', title: 'Chuẩn bị demo khách Nhật', dueDate: d(1), revision: 1),
+        DayTask.dated(id: 't5', title: 'Nộp báo cáo tuần trước', dueDate: d(-2), revision: 1),
       ]) {
         _items[t.id] = t;
       }

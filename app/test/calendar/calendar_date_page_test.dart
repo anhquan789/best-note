@@ -220,14 +220,14 @@ void main() {
     expect(find.text('Đặt giờ cho công việc'), findsOneWidget);
     await tester.tap(find.text('12:00'));
     await settle(tester);
-    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't5').timeMinutes, 720);
+    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't5').minutesIn('Asia/Ho_Chi_Minh'), 720);
     expect(find.text('12:00'), findsWidgets);
     // Mở lại để bỏ giờ.
     await tester.tap(find.text('12:00').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bỏ giờ (chỉ giữ ngày hạn)'));
     await settle(tester);
-    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't5').timeMinutes, isNull);
+    expect(h.container.read(tasksProvider).value!.firstWhere((t) => t.id == 't5').minutesIn('Asia/Ho_Chi_Minh'), isNull);
   });
 
   testWidgets('thêm việc từ nút +: có trong danh sách của ngày đang xem, đóng sheet', (tester) async {

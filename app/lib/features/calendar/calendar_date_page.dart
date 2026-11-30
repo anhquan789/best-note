@@ -133,8 +133,9 @@ class _DateViewState extends ConsumerState<_DateView> {
 
     final allTasks = tasks.asData?.value ?? const <DayTask>[];
     final events = index?.on(_day) ?? const <CalendarEvent>[];
-    final dayTasks = allTasks.where((x) => sameDay(x.due, _day)).toList();
-    final overdue = isToday ? allTasks.where((x) => x.due.isBefore(today) && !x.done).toList() : const <DayTask>[];
+    final tz = ref.watch(viewerTzProvider);
+    final dayTasks = allTasks.where((x) => sameDay(x.dayIn(tz), _day)).toList();
+    final overdue = isToday ? allTasks.where((x) => x.dayIn(tz).isBefore(today) && !x.done).toList() : const <DayTask>[];
     final open = dayTasks.where((x) => !x.done).length;
 
     return ColoredBox(
@@ -162,7 +163,7 @@ class _DateViewState extends ConsumerState<_DateView> {
             if (offline) CalendarOfflineBanner(onDetails: () => _toast(CalendarStrings.offlineDetailsSoon)),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
-              _Week(day: _day, today: today, firstDay: firstDay, labels: labels, index: index, tasks: allTasks, onSelect: (d) => setState(() => _day = d)),
+              _Week(day: _day, today: today, firstDay: firstDay, labels: labels, index: index, tasks: allTasks, tz: tz, onSelect: (d) => setState(() => _day = d)),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 8, 4),
                 child: Row(children: [
@@ -210,12 +211,13 @@ class _IconButton extends StatelessWidget {
 }
 
 class _Week extends StatelessWidget {
-  const _Week({required this.day, required this.today, required this.firstDay, required this.labels, required this.index, required this.tasks, required this.onSelect});
+  const _Week({required this.tz, required this.day, required this.today, required this.firstDay, required this.labels, required this.index, required this.tasks, required this.onSelect});
   final DateTime day, today;
   final int firstDay;
   final CalendarLabels labels;
   final EventIndex? index;
   final List<DayTask> tasks;
+  final String tz;
   final ValueChanged<DateTime> onSelect;
 
   @override
@@ -229,7 +231,7 @@ class _Week extends StatelessWidget {
           Builder(builder: (_) {
             final d = addDays(start, i);
             final isToday = sameDay(d, today), isSel = sameDay(d, day);
-            final ne = index?.on(d).length ?? 0, nt = tasks.where((x) => sameDay(x.due, d)).length;
+            final ne = index?.on(d).length ?? 0, nt = tasks.where((x) => sameDay(x.dayIn(tz), d)).length;
             return Expanded(
               child: Semantics(
                 button: true,
@@ -305,8 +307,8 @@ class _Main extends ConsumerWidget {
     final palette = t.eventColors;
     final tz = ref.watch(viewerTzProvider);
     final isToday = sameDay(day, today);
-    final untimed = dayTasks.where((x) => x.timeMinutes == null).toList();
-    final timed = dayTasks.where((x) => x.timeMinutes != null).toList();
+    final untimed = dayTasks.where((x) => !x.hasTime).toList();
+    final timed = dayTasks.where((x) => x.hasTime).toList();
     final doneCount = dayTasks.where((x) => x.done).length;
 
     Widget paper(List<Widget> children) => Container(
@@ -323,7 +325,7 @@ class _Main extends ConsumerWidget {
           e.startIn(tz).hour * 60 + e.startIn(tz).minute,
           _TimelineEvent(event: e, tz: tz, labels: labels, past: isToday && _endMinutes(e, tz, day) <= nowMinutes, live: isToday && _startMinutes(e, tz, day) <= nowMinutes && nowMinutes < _endMinutes(e, tz, day)),
         ),
-      for (final x in timed) (x.timeMinutes!, _TimelineTask(task: x, labels: labels, canEdit: canEdit)),
+      for (final x in timed) (x.minutesIn(tz)!, _TimelineTask(task: x, labels: labels, canEdit: canEdit)),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
 
     final rows = <Widget>[];
@@ -528,7 +530,8 @@ class _TaskLine extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final notifier = ref.read(tasksProvider.notifier);
-    final time = task.timeMinutes;
+    final tz = ref.watch(viewerTzProvider);
+    final time = task.minutesIn(tz);
     return Container(
       constraints: const BoxConstraints(minHeight: AppTokens.touch),
       padding: EdgeInsets.only(right: compact ? 8 : 0),
@@ -565,7 +568,7 @@ class _TaskLine extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(task.title, style: ts(task.done ? t.ink3 : t.ink, 16, w: FontWeight.w600, h: 1.3).copyWith(decoration: task.done ? TextDecoration.lineThrough : null)),
-              if (overdue) Text(labels.dayLabel(task.due), style: ts(t.danger, 12)),
+              if (overdue) Text(labels.dayLabel(task.dayIn(tz)), style: ts(t.danger, 12)),
             ]),
           ),
         ),
@@ -626,6 +629,7 @@ class _TimeSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final labels = ref.watch(calendarLabelsProvider);
+    final cur = task.minutesIn(ref.watch(viewerTzProvider));
     final slots = [for (var m = 6 * 60; m <= 21 * 60 + 30; m += 30) m];
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
@@ -640,7 +644,7 @@ class _TimeSheet extends ConsumerWidget {
           for (final m in slots)
             Semantics(
               button: true,
-              selected: task.timeMinutes == m,
+              selected: cur == m,
               label: labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)),
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -648,8 +652,8 @@ class _TimeSheet extends ConsumerWidget {
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 48, minWidth: 76),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(color: task.timeMinutes == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: task.timeMinutes == m ? Border.all(color: t.primary, width: 2) : null),
-                  child: Center(widthFactor: 1, child: Text(labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)), style: ts(task.timeMinutes == m ? t.primary : t.ink, 16, w: FontWeight.w700))),
+                  decoration: BoxDecoration(color: cur == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: cur == m ? Border.all(color: t.primary, width: 2) : null),
+                  child: Center(widthFactor: 1, child: Text(labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)), style: ts(cur == m ? t.primary : t.ink, 16, w: FontWeight.w700))),
                 ),
               ),
             ),
