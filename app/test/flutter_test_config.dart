@@ -1,17 +1,28 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+const _connectivityMethod = MethodChannel('dev.fluttercommunity.plus/connectivity');
+const _connectivityEvents = MethodChannel('dev.fluttercommunity.plus/connectivity_status');
+
 /// Máy thử mặc định en_US; app theo ngôn ngữ máy khi được hỗ trợ, nên cố định tiếng Việt để mọi test (và golden) ổn định.
+/// Mạng: plugin connectivity_plus không có trên máy chạy test, nên giả lập "đang có Wi-Fi" cho mọi test (test nào cần mất mạng
+/// thì ghi đè `connectivityServiceProvider` hoặc `offlineProvider`).
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   setUp(() {
     final b = TestWidgetsFlutterBinding.ensureInitialized();
     b.platformDispatcher.localesTestValue = const [Locale('vi', 'VN')];
     b.platformDispatcher.localeTestValue = const Locale('vi', 'VN');
+    final m = b.defaultBinaryMessenger;
+    m.setMockMethodCallHandler(_connectivityMethod, (c) async => c.method == 'check' ? <String>['wifi'] : null);
+    m.setMockMethodCallHandler(_connectivityEvents, (c) async => null);
     addTearDown(() {
       b.platformDispatcher.clearLocalesTestValue();
       b.platformDispatcher.clearLocaleTestValue();
+      m.setMockMethodCallHandler(_connectivityMethod, null);
+      m.setMockMethodCallHandler(_connectivityEvents, null);
     });
   });
   await testMain();
