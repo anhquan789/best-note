@@ -19,17 +19,23 @@ if ! git rev-parse --verify -q "${base}^{commit}" >/dev/null; then
   exit 2
 fi
 
-diff_text="$(git diff -U0 --no-color "${base}...HEAD" -- app/lib/data app/lib/core/utils)"
+# Diff có thể rất lớn (file sinh tự động): đưa qua file tạm, không qua biến môi trường/đối số (giới hạn ~128KB mỗi chuỗi).
+diff_file="$(mktemp)"
+trap 'rm -f "$diff_file"' EXIT
+git diff -U0 --no-color "${base}...HEAD" \
+  -- app/lib/data app/lib/core/utils \
+  ':(exclude)*.g.dart' ':(exclude)*.freezed.dart' ':(exclude)*.drift.dart' ':(exclude)*.steps.dart' ':(exclude)*.gr.dart' ':(exclude)*.mocks.dart' \
+  > "$diff_file"
 
-DIFF_TEXT="$diff_text" python3 - "$lcov" "$threshold" <<'PY'
+python3 - "$lcov" "$threshold" "$diff_file" <<'PY'
 import os, re, sys
 
-lcov_path, threshold = sys.argv[1], float(sys.argv[2])
+lcov_path, threshold, diff_path = sys.argv[1], float(sys.argv[2]), sys.argv[3]
 GENERATED = re.compile(r'(\.g\.dart|\.freezed\.dart|\.drift\.dart|\.steps\.dart|\.gr\.dart|\.mocks\.dart)$|/generated/|/gen/')
 
 # Dòng mới thêm theo từng file (từ diff -U0).
 added, cur = {}, None
-for line in os.environ.get('DIFF_TEXT', '').splitlines():
+for line in open(diff_path, encoding='utf-8').read().splitlines():
     if line.startswith('+++ '):
         p = line[4:]
         cur = p[2:] if p.startswith('b/') else None
