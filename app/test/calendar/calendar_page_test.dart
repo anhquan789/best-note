@@ -41,6 +41,7 @@ Future<void> pump(
   WorkspaceRole role = WorkspaceRole.owner,
   bool dark = false,
   double scale = 1,
+  int firstDay = DateTime.monday,
 }) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -51,6 +52,7 @@ Future<void> pump(
       clockProvider.overrideWithValue(() => _today),
       offlineProvider.overrideWith(() => _Offline(offline)),
       currentRoleProvider.overrideWith(() => _Role(role)),
+      firstDayProvider.overrideWithValue(firstDay),
     ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -172,6 +174,14 @@ void main() {
     expect(find.text('Tháng 2, 2027'), findsOneWidget);
     expect(find.text('Khoảng thời gian này chưa được tải về máy. Cần mạng để xem.'), findsOneWidget);
     expect(find.text('Chưa có dữ liệu ngày này trên máy.'), findsOneWidget);
+  });
+
+  testWidgets('ngày đầu tuần là Chủ nhật: cột đầu là CN và lưới bắt đầu 27/9', (tester) async {
+    await pump(tester, firstDay: DateTime.sunday);
+    final cn = tester.getTopLeft(find.text('CN')).dx, t2 = tester.getTopLeft(find.text('T2')).dx;
+    expect(cn, lessThan(t2));
+    expect(tester.getTopLeft(find.text('27').first).dx, lessThan(tester.getTopLeft(find.text('28').first).dx));
+    expect(find.text('Thứ Hai, 26/10 · 3 sự kiện'), findsOneWidget);
   });
 
   testWidgets('người xem: có thẻ "Chỉ xem", không có nút tạo và nút Thêm', (tester) async {

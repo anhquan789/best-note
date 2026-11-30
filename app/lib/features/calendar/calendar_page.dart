@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
+import '../../core/utils/calendar_labels.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/skeleton.dart';
@@ -107,6 +108,8 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
     final t = context.tokens;
     final data = ref.watch(calendarProvider);
     final tz = ref.watch(viewerTzProvider);
+    final labels = ref.watch(calendarLabelsProvider);
+    final firstDay = ref.watch(firstDayProvider);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final calendar = data.asData?.value;
@@ -137,7 +140,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               _TitleRow(
-                title: monthTitle(_month),
+                title: labels.monthTitle(_month),
                 calm: sameDay(_selected, _today) && _month.year == _today.year && _month.month == _today.month,
                 onPrev: () => _go(_pages.page!.round() - 1),
                 onNext: () => _go(_pages.page!.round() + 1),
@@ -151,10 +154,10 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                 child: PageView.builder(
                   controller: _pages,
                   onPageChanged: _onPage,
-                  itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
+                  itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
                 ),
               ),
-              _Drawer(day: _selected, tz: tz, calendar: calendar!, canEdit: canEdit, onOpenDay: () => _toast('Màn ngày sẽ có ở bước sau'), onAdd: () => _toast('Tạo sự kiện sẽ có ở bước sau')),
+              _Drawer(day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => _toast('Màn ngày sẽ có ở bước sau'), onAdd: () => _toast('Tạo sự kiện sẽ có ở bước sau')),
             ],
           ]),
           if (state == null && canEdit)
@@ -299,16 +302,18 @@ class _TitleRow extends StatelessWidget {
 }
 
 class _MonthPage extends StatelessWidget {
-  const _MonthPage({required this.month, required this.tz, required this.today, required this.selected, required this.calendar, required this.onSelect});
+  const _MonthPage({required this.month, required this.tz, required this.labels, required this.firstDay, required this.today, required this.selected, required this.calendar, required this.onSelect});
   final DateTime month, today, selected;
   final String tz;
+  final CalendarLabels labels;
+  final int firstDay;
   final CalendarData calendar;
   final ValueChanged<DateTime> onSelect;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final days = monthGrid(month);
+    final days = monthGrid(month, firstDay: firstDay);
     final far = !calendar.loaded(firstOfMonth(month)) && !calendar.loaded(DateTime(month.year, month.month, daysInMonth(month)));
     // Lưới dày đặc nên chữ trong ô không phóng quá 1.3 lần; phần còn lại của màn vẫn theo cỡ chữ hệ thống.
     return MediaQuery.withClampedTextScaling(
@@ -316,7 +321,7 @@ class _MonthPage extends StatelessWidget {
       child: Column(children: [
         Row(children: [
           for (var i = 0; i < 7; i++)
-            Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Center(child: Text(dowShort(i), style: ts(t.ink3, 12, w: FontWeight.w700))))),
+            Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Center(child: Text(labels.dowShort(weekdayOfColumn(i, firstDay: firstDay)), style: ts(t.ink3, 12, w: FontWeight.w700))))),
         ]),
         Expanded(
           child: LayoutBuilder(builder: (context, c) {
@@ -329,6 +334,7 @@ class _MonthPage extends StatelessWidget {
                     for (var col = 0; col < 7; col++)
                       Expanded(
                         child: _DayCell(
+                          labels: labels,
                           day: days[r * 7 + col],
                           month: month,
                           today: today,
@@ -358,7 +364,8 @@ class _MonthPage extends StatelessWidget {
 }
 
 class _DayCell extends StatelessWidget {
-  const _DayCell({required this.day, required this.month, required this.today, required this.selected, required this.events, required this.far, required this.onTap});
+  const _DayCell({required this.labels, required this.day, required this.month, required this.today, required this.selected, required this.events, required this.far, required this.onTap});
+  final CalendarLabels labels;
   final DateTime day, month, today, selected;
   final List<CalendarEvent> events;
   final bool far;
@@ -371,7 +378,7 @@ class _DayCell extends StatelessWidget {
     final out = day.month != month.month;
     final isToday = sameDay(day, today), isSel = sameDay(day, selected);
     final n = events.length;
-    final label = '${dayLabel(day)}, ${n == 0 ? 'không có sự kiện' : '$n sự kiện'}';
+    final label = '${labels.dayLabel(day)}, ${n == 0 ? 'không có sự kiện' : '$n sự kiện'}';
     return Semantics(
       button: true,
       selected: isSel,
@@ -408,9 +415,10 @@ class _DayCell extends StatelessWidget {
 }
 
 class _Drawer extends StatelessWidget {
-  const _Drawer({required this.day, required this.tz, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
+  const _Drawer({required this.day, required this.tz, required this.labels, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
   final DateTime day;
   final String tz;
+  final CalendarLabels labels;
   final CalendarData calendar;
   final bool canEdit;
   final VoidCallback onOpenDay, onAdd;
@@ -431,7 +439,7 @@ class _Drawer extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
           child: Row(children: [
-            Expanded(child: Text('${dayLabel(day)} · $count', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3))),
+            Expanded(child: Text('${labels.dayLabel(day)} · $count', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3))),
             Semantics(
               button: true,
               label: 'Mở ngày',
@@ -472,7 +480,7 @@ class _Drawer extends StatelessWidget {
                         for (final e in events)
                           Semantics(
                             button: true,
-                            label: '${e.title}, ${e.allDay ? 'cả ngày' : '${hm(e.startIn(tz))} đến ${hm(e.endIn(tz))}'}',
+                            label: '${e.title}, ${e.allDay ? 'cả ngày' : '${labels.hm(e.startIn(tz))} đến ${labels.hm(e.endIn(tz))}'}',
                             child: GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: onOpenDay,
@@ -486,7 +494,7 @@ class _Drawer extends StatelessWidget {
                                     Expanded(
                                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                         Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.3)),
-                                        Text(e.allDay ? 'Cả ngày' : '${hm(e.startIn(tz))} – ${hm(e.endIn(tz))}', style: ts(t.ink3, 12)),
+                                        Text(e.allDay ? 'Cả ngày' : '${labels.hm(e.startIn(tz))} – ${labels.hm(e.endIn(tz))}', style: ts(t.ink3, 12)),
                                       ]),
                                     ),
                                   ]),

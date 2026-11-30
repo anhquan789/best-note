@@ -1,4 +1,7 @@
+import 'dart:ui' show Locale;
+
 import 'package:best_note/core/utils/calendar_dates.dart';
+import 'package:best_note/core/utils/calendar_labels.dart';
 import 'package:best_note/core/utils/zoned_time.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,12 +33,56 @@ void main() {
     expect(daysInMonth(DateTime(2026, 10)), 31);
   });
 
-  test('định dạng tiếng Việt', () {
-    expect(monthTitle(DateTime(2026, 10, 26)), 'Tháng 10, 2026');
-    expect(dayLabel(DateTime(2026, 10, 26)), 'Thứ Hai, 26/10');
-    expect(dayLabel(DateTime(2026, 11, 1)), 'Chủ Nhật, 1/11');
-    expect([for (var i = 0; i < 7; i++) dowShort(i)], ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
-    expect(hm(DateTime(2026, 1, 1, 9, 5)), '09:05');
+  group('ngày đầu tuần (firstDay)', () {
+    test('Chủ nhật: 1/11/2026 (Chủ Nhật) bắt đầu tuần của chính nó, 31/10 thuộc tuần bắt đầu 25/10', () {
+      expect(weekStart(DateTime(2026, 11, 1), firstDay: DateTime.sunday), DateTime(2026, 11, 1));
+      expect(weekStart(DateTime(2026, 10, 31), firstDay: DateTime.sunday), DateTime(2026, 10, 25));
+      expect(weekStart(DateTime(2026, 11, 1)), DateTime(2026, 10, 26), reason: 'mặc định Thứ Hai');
+    });
+
+    test('lưới tháng 10/2026 bắt đầu Chủ nhật: ô đầu 27/9, 42 ngày, ô đầu là Chủ nhật, chứa trọn tháng', () {
+      final g = monthGrid(DateTime(2026, 10, 15), firstDay: DateTime.sunday);
+      expect(g, hasLength(42));
+      expect(g.first, DateTime(2026, 9, 27));
+      expect(g.first.weekday, DateTime.sunday);
+      expect(g.contains(DateTime(2026, 10, 1)) && g.contains(DateTime(2026, 10, 31)), isTrue);
+    });
+
+    test('thứ của từng cột', () {
+      expect([for (var c = 0; c < 7; c++) weekdayOfColumn(c)], [1, 2, 3, 4, 5, 6, 7]);
+      expect([for (var c = 0; c < 7; c++) weekdayOfColumn(c, firstDay: DateTime.sunday)], [7, 1, 2, 3, 4, 5, 6]);
+      expect([for (var c = 0; c < 7; c++) weekdayOfColumn(c, firstDay: DateTime.saturday)], [6, 7, 1, 2, 3, 4, 5]);
+    });
+  });
+
+  group('CalendarLabels', () {
+    const vi = CalendarLabels(Locale('vi')), en = CalendarLabels(Locale('en')), ja = CalendarLabels(Locale('ja'));
+    final mon = DateTime(2026, 10, 26), sun = DateTime(2026, 11, 1);
+
+    test('tiếng Việt', () {
+      expect(vi.monthTitle(mon), 'Tháng 10, 2026');
+      expect(vi.dayLabel(mon), 'Thứ Hai, 26/10');
+      expect(vi.dayLabel(sun), 'Chủ Nhật, 1/11');
+      expect([for (var w = 1; w <= 7; w++) vi.dowShort(w)], ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
+      expect(vi.hm(DateTime(2026, 1, 1, 9, 5)), '09:05');
+    });
+
+    test('tiếng Anh và tiếng Nhật', () {
+      expect(en.monthTitle(mon), 'October 2026');
+      expect(en.dayLabel(mon), 'Monday, 10/26');
+      expect(ja.monthTitle(mon), '2026年10月');
+      expect(ja.dayLabel(sun), '11月1日 日曜日');
+      expect(ja.dowShort(7), '日');
+    });
+
+    test('tiêu đề cột theo firstDay Chủ nhật', () {
+      final cols = [for (var c = 0; c < 7; c++) vi.dowShort(weekdayOfColumn(c, firstDay: DateTime.sunday))];
+      expect(cols, ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']);
+    });
+
+    test('ngôn ngữ lạ rơi về tiếng Việt', () {
+      expect(const CalendarLabels(Locale('fr')).dowShort(1), 'T2');
+    });
   });
 
   const hcm = 'Asia/Ho_Chi_Minh', ny = 'America/New_York', utc = 'UTC', plus7 = 'Asia/Bangkok', minus5 = 'America/Bogota';
