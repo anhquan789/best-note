@@ -1,0 +1,45 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Môi trường build: khớp với Android `productFlavors` và iOS schemes cùng tên (dev, staging, prod).
+enum Flavor { dev, staging, prod }
+
+/// Cấu hình theo môi trường. Chưa có Firebase: khi chủ dự án gửi `firebase_options`, mỗi flavor sẽ có file riêng và
+/// `AppEnv` chọn `FirebaseOptions` tương ứng (TODO(M0)). Không đặt khóa bí mật ở đây.
+@immutable
+class AppEnv {
+  const AppEnv({required this.flavor, required this.appName, required this.idSuffix});
+
+  /// Tên hiển thị dưới biểu tượng app; trùng `app_name` (Android) và `APP_DISPLAY_NAME` (iOS).
+  final Flavor flavor;
+  final String appName;
+
+  /// Hậu tố mã ứng dụng (`com.bestnote.best_note` + hậu tố); prod không có hậu tố nên cài song song được ba bản.
+  final String idSuffix;
+
+  static const dev = AppEnv(flavor: Flavor.dev, appName: 'Best Note Dev', idSuffix: '.dev');
+  static const staging = AppEnv(flavor: Flavor.staging, appName: 'Best Note Staging', idSuffix: '.staging');
+  static const prod = AppEnv(flavor: Flavor.prod, appName: 'Best Note', idSuffix: '');
+
+  bool get isProd => flavor == Flavor.prod;
+
+  static AppEnv of(Flavor f) => switch (f) {
+        Flavor.dev => dev,
+        Flavor.staging => staging,
+        Flavor.prod => prod,
+      };
+
+  /// Đọc `--dart-define=FLAVOR=dev|staging|prod`. Không đặt thì: dev ở debug/profile, prod ở release (an toàn: bản phát hành không bao giờ tự rơi về dev).
+  /// Giá trị lạ trong release cũng về prod; ở debug thì ném lỗi để lộ sớm.
+  static AppEnv fromDefine([String raw = const String.fromEnvironment('FLAVOR')]) {
+    if (raw.isEmpty) return kReleaseMode ? prod : dev;
+    for (final f in Flavor.values) {
+      if (f.name == raw) return of(f);
+    }
+    if (kReleaseMode) return prod;
+    throw ArgumentError.value(raw, 'FLAVOR', 'Chỉ nhận dev, staging hoặc prod');
+  }
+}
+
+/// Môi trường đang chạy. `main_<flavor>.dart` ghi đè; test dùng mặc định.
+final appEnvProvider = Provider<AppEnv>((ref) => AppEnv.fromDefine());
