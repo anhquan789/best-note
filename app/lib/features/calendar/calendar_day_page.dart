@@ -1,0 +1,292 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/state/now.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/calendar_dates.dart';
+import '../../core/utils/calendar_labels.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/fake/fake_calendar_repository.dart';
+import '../../data/models/calendar_event.dart';
+import '../../data/providers/calendar_providers.dart';
+import '../../data/repositories/calendar_repository.dart';
+import 'quick_event_sheet.dart';
+import 'widgets/calendar_chrome.dart';
+import 'widgets/hour_grid.dart';
+
+/// SCR-CAL-DAY — lịch ngày: dải tuần, tóm tắt, lưới giờ có đường "bây giờ", sự kiện cả ngày ở trên cùng.
+/// Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, ngày chưa tải về máy.
+/// [scenario] chỉ có tác dụng ở debug (prototype `?state=`).
+/// TODO(M4): kéo để tạo / dời sự kiện, mở chi tiết sự kiện, panel bên (máy tính bảng), việc đến hạn.
+class CalendarDayPage extends StatelessWidget {
+  const CalendarDayPage({super.key, this.scenario = '', this.initialDay});
+  final String scenario;
+  final DateTime? initialDay;
+
+  static const _scenarios = {
+    'empty': FakeCalendarScenario.empty,
+    'loading': FakeCalendarScenario.loading,
+    'error': FakeCalendarScenario.error,
+    'noaccess': FakeCalendarScenario.noAccess,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final s = _scenarios[scenario];
+    if (!kDebugMode || s == null) return _DayView(initialDay: initialDay);
+    return ProviderScope(overrides: [calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(s))], child: _DayView(initialDay: initialDay));
+  }
+}
+
+class _DayView extends ConsumerStatefulWidget {
+  const _DayView({this.initialDay});
+  final DateTime? initialDay;
+
+  @override
+  ConsumerState<_DayView> createState() => _DayViewState();
+}
+
+class _DayViewState extends ConsumerState<_DayView> {
+  late DateTime _selected;
+  late final ScrollController _scroll;
+  bool _scrolled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = dayOf(widget.initialDay ?? ref.read(nowProvider));
+    _scroll = ScrollController();
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+
+  void _shift(int n) => setState(() => _selected = addDays(_selected, n));
+
+  /// "Hôm nay" và "bây giờ" lấy từ [nowProvider] (cập nhật mỗi phút, qua nửa đêm đổi ngày).
+  DateTime get _today => dayOf(ref.read(nowProvider));
+
+  int _nowMinutes() {
+    final n = ref.read(nowProvider);
+    return n.hour * 60 + n.minute;
+  }
+
+  /// Lần đầu có lưới: hôm nay cuộn tới trước "bây giờ" 100 phút, ngày khác cuộn tới 07:30 (như prototype).
+  void _scrollOnce() {
+    if (_scrolled) return;
+    _scrolled = true;
+    final mins = sameDay(_selected, _today) ? _nowMinutes() - 100 : 450;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scroll.hasClients) return;
+      _scroll.jumpTo((mins / 60 * AppTokens.calHourH).clamp(0.0, _scroll.position.maxScrollExtent));
+    });
+  }
+
+  void _onSwitch(int i) {
+    switch (i) {
+      case 1:
+        context.go('/calendar/week?d=${dateKey(_selected)}');
+      case 2:
+        context.go('/calendar?d=${dateKey(_selected)}');
+      case 3:
+        context.go('/calendar/list?d=${dateKey(_selected)}');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    ref.watch(nowProvider);
+    // Qua nửa đêm: nếu đang xem đúng "hôm nay" cũ thì theo sang ngày mới; đang xem ngày khác thì giữ nguyên.
+    ref.listen(nowProvider, (prev, next) {
+      if (prev != null && !sameDay(prev, next) && sameDay(_selected, prev)) setState(() => _selected = dayOf(next));
+    });
+    final data = ref.watch(calendarProvider);
+    final tz = ref.watch(viewerTzProvider);
+    final labels = ref.watch(calendarLabelsProvider);
+    final firstDay = ref.watch(firstDayProvider);
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final offline = ref.watch(offlineProvider);
+    final calendar = data.asData?.value;
+
+    Widget? state;
+    if (data.isLoading && !data.hasValue) {
+      state = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+    } else if (data.hasError && !data.hasValue) {
+      final e = data.error;
+      state = e is CalendarException && e.noAccess
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: 'Bạn chưa có quyền xem lịch', text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.')
+          : StateBlock(
+              art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+              title: 'Chưa tải được lịch',
+              text: e is CalendarException ? e.message : 'Thử lại khi có mạng.',
+              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+            );
+    }
+
+    final loaded = calendar?.loaded(_selected) ?? false;
+    final events = loaded ? calendar!.on(_selected, tz: tz) : const <CalendarEvent>[];
+    if (state == null && loaded) _scrollOnce();
+
+    return ColoredBox(
+      color: t.bg,
+      child: SafeArea(
+        bottom: false,
+        child: Stack(children: [
+          Column(children: [
+            CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: () => _toast('Màn này sẽ có ở bước sau')),
+            if (offline) CalendarOfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
+            if (state != null) Expanded(child: SingleChildScrollView(child: state)),
+            if (state == null) ...[
+              CalendarSwitch(active: 0, onSelect: _onSwitch),
+              CalendarTitleRow(
+                title: labels.dayLabel(_selected),
+                calm: sameDay(_selected, _today),
+                onPrev: () => _shift(-1),
+                onNext: () => _shift(1),
+                onToday: () => setState(() => _selected = _today),
+              ),
+              _Strip(selected: _selected, today: _today, firstDay: firstDay, labels: labels, onSelect: (d) => setState(() => _selected = d)),
+              _Summary(day: _selected, today: _today, events: events, loaded: loaded, isEmpty: calendar!.events.isEmpty, tz: tz, labels: labels, nowMinutes: _nowMinutes()),
+              Expanded(
+                child: loaded
+                    ? HourGrid(onTapEvent: (id) => context.push('/calendar/event/$id'), controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes())
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ]),
+          if (state == null && canEdit)
+            Positioned(
+              right: AppTokens.s4,
+              bottom: AppTokens.s4,
+              child: Semantics(
+                button: true,
+                label: 'Tạo sự kiện',
+                child: GestureDetector(
+                  onTap: () => showQuickEvent(context, day: _selected),
+                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                ),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Strip extends StatelessWidget {
+  const _Strip({required this.selected, required this.today, required this.firstDay, required this.labels, required this.onSelect});
+  final DateTime selected, today;
+  final int firstDay;
+  final CalendarLabels labels;
+  final ValueChanged<DateTime> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final start = weekStart(selected, firstDay: firstDay);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppTokens.s2, 0, AppTokens.s2, AppTokens.s2),
+      child: Row(children: [
+        for (var i = 0; i < 7; i++)
+          Builder(builder: (_) {
+            final d = addDays(start, i);
+            final isToday = sameDay(d, today), isSel = sameDay(d, selected);
+            final bg = isToday ? t.accent : (isSel ? t.primary : null);
+            final fg = isToday ? t.ink : (isSel ? t.primaryInk : t.ink);
+            return Expanded(
+              child: Semantics(
+                button: true,
+                selected: isSel,
+                label: labels.dayLabel(d),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => onSelect(d),
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 56),
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Text(labels.dowShort(d.weekday), style: ts(t.ink3, 12, w: FontWeight.w600)),
+                      const SizedBox(height: 2),
+                      Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, 14, w: FontWeight.w600, h: 1))),
+                    ]),
+                  ),
+                ),
+              ),
+            );
+          }),
+      ]),
+    );
+  }
+}
+
+class _Summary extends StatelessWidget {
+  const _Summary({required this.day, required this.today, required this.events, required this.loaded, required this.isEmpty, required this.tz, required this.labels, required this.nowMinutes});
+  final DateTime day, today;
+  final List<CalendarEvent> events;
+  final bool loaded, isEmpty;
+  final String tz;
+  final CalendarLabels labels;
+  final int nowMinutes;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget note(String icon, String text) => Container(
+          margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
+          decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: 8), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
+        );
+    if (!loaded) return note('cloud_off', 'Ngày này chưa được tải về máy. Cần mạng để xem.');
+    if (isEmpty) return note('calendar', 'Ngày này còn trống — chạm một khung giờ hoặc nút + để tạo sự kiện.');
+
+    CalendarEvent? next;
+    if (sameDay(day, today)) {
+      for (final e in events) {
+        if (e.allDay) continue;
+        final s = e.startIn(tz);
+        if (s.hour * 60 + s.minute > nowMinutes) {
+          next = e;
+          break;
+        }
+      }
+    }
+    final withNotes = events.where((e) => e.noteId.isNotEmpty).length;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (next != null)
+        Builder(builder: (_) {
+          final s = next!.startIn(tz);
+          final mins = s.hour * 60 + s.minute - nowMinutes;
+          return Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
+            decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+            child: Row(children: [
+              Container(width: 10, height: 10, decoration: BoxDecoration(color: t.accent, shape: BoxShape.circle)),
+              const SizedBox(width: 12),
+              Expanded(child: Text(next.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 14, w: FontWeight.w600))),
+              const SizedBox(width: 8),
+              Text(labels.startsIn(mins), style: ts(t.ink, 14, w: FontWeight.w600)),
+            ]),
+          );
+        }),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
+        child: Text(labels.eventCount(events.length) + (withNotes > 0 ? ' · ${labels.withNotes(withNotes)}' : ''), style: ts(t.ink3, 14)),
+      ),
+    ]);
+  }
+}

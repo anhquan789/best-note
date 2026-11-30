@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
+import '../../core/theme/app_motion.dart';
 
 /// SCR-AUTH-LEGAL — Quyền riêng tư / Điều khoản / Hỗ trợ, có mục lục và thanh tiến độ đọc.
 /// Nội dung là bản nháp minh họa (pháp lý chốt sau: T701/T702). Chưa làm trạng thái ngoại tuyến.
@@ -110,7 +111,7 @@ class _LegalPageState extends State<LegalPage> {
 
   void _toast(String m) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(m), duration: const Duration(seconds: 2)));
+    ..showSnackBar(SnackBar(content: Text(m), duration: AppMotion.toastBrief));
 
   @override
   Widget build(BuildContext context) {
@@ -184,7 +185,7 @@ class _LegalPageState extends State<LegalPage> {
                       key: _chipKeys[s.id],
                       onTap: () {
                         final c = _keys[s.id]!.currentContext;
-                        if (c != null) Scrollable.ensureVisible(c, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
+                        if (c != null) Scrollable.ensureVisible(c, duration: context.motion.slow, curve: AppMotion.standard);
                       },
                       child: Container(
                         height: 44,

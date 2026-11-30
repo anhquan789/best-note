@@ -7,27 +7,36 @@ import '../../core/utils/zoned_time.dart';
 /// - Có giờ ([CalendarEvent.timed]): thời điểm UTC [startUtc] đến [endUtc] (loại trừ) kèm tên múi giờ IANA [tz]
 ///   của sự kiện; giờ hiển thị đổi theo múi giờ người xem.
 class CalendarEvent {
-  const CalendarEvent._({required this.id, required this.title, required this.colorIndex, required this.noteId, this.startDate, this.endDate, this.startUtc, this.endUtc, this.tz});
+  const CalendarEvent._({required this.id, required this.title, required this.colorIndex, required this.noteId, this.revision = 0, this.startDate, this.endDate, this.startUtc, this.endUtc, this.tz});
 
-  factory CalendarEvent.allDay({required String id, required String title, required DateTime startDate, DateTime? endDate, int colorIndex = 0, String noteId = ''}) {
+  factory CalendarEvent.allDay({required String id, required String title, required DateTime startDate, DateTime? endDate, int colorIndex = 0, String noteId = '', int revision = 0}) {
     DateTime plain(DateTime d) => DateTime.utc(d.year, d.month, d.day);
     final s = plain(startDate), e = plain(endDate ?? startDate);
     assert(!e.isBefore(s), 'endDate (bao gồm) không được trước startDate');
-    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, startDate: s, endDate: e.isBefore(s) ? s : e);
+    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startDate: s, endDate: e.isBefore(s) ? s : e);
   }
 
-  factory CalendarEvent.timed({required String id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, String noteId = ''}) {
+  factory CalendarEvent.timed({required String id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, String noteId = '', int revision = 0}) {
     final s = startUtc.toUtc(), e = endUtc.toUtc();
     assert(!e.isBefore(s), 'endUtc không được trước startUtc');
-    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, startUtc: s, endUtc: e.isBefore(s) ? s : e, tz: tz);
+    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startUtc: s, endUtc: e.isBefore(s) ? s : e, tz: tz);
   }
 
   final String id, title, noteId;
   final int colorIndex;
+
+  /// Số phiên bản do máy chủ/kho cục bộ cấp (tăng mỗi lần ghi). Sửa/xóa kèm revision đã thấy; revision cũ là xung đột
+  /// ([CalendarException.conflict]) chứ không ghi đè im lặng, như `NoteDocument.revision`. 0 = chưa từng được lưu.
+  final int revision;
   final DateTime? startDate, endDate, startUtc, endUtc;
   final String? tz;
 
   bool get allDay => startDate != null;
+
+  /// Bản sao đổi tên, màu, ghi chú gắn hoặc revision (giữ nguyên dạng cả ngày/có giờ và thời gian).
+  CalendarEvent copyWith({String? title, int? colorIndex, String? noteId, int? revision}) => allDay
+      ? CalendarEvent.allDay(id: id, title: title ?? this.title, startDate: startDate!, endDate: endDate, colorIndex: colorIndex ?? this.colorIndex, noteId: noteId ?? this.noteId, revision: revision ?? this.revision)
+      : CalendarEvent.timed(id: id, title: title ?? this.title, startUtc: startUtc!, endUtc: endUtc!, tz: tz!, colorIndex: colorIndex ?? this.colorIndex, noteId: noteId ?? this.noteId, revision: revision ?? this.revision);
 
   /// Giờ bắt đầu / kết thúc theo đồng hồ tường của múi giờ người xem [viewerTz]; chỉ dùng cho sự kiện có giờ.
   DateTime startIn(String viewerTz) => wallTime(startUtc!, viewerTz);
@@ -39,15 +48,16 @@ class CalendarEvent {
   /// Sự kiện có rơi vào ngày [day] (ngày trên lịch của người xem) không.
   /// Sự kiện có giờ tính theo [tz] của người xem: kết thúc đúng 00:00 không tính sang ngày kế.
   bool occursOn(DateTime day, {required String tz}) {
-    if (allDay) {
-      final d = DateTime.utc(day.year, day.month, day.day);
-      return !d.isBefore(startDate!) && !d.isAfter(endDate!);
-    }
+    final (first, last) = daySpan(tz);
     final d = _dayOf(day);
-    final first = _dayOf(wallTime(startUtc!, tz));
-    final lastInstant = endUtc!.isAfter(startUtc!) ? endUtc!.subtract(const Duration(seconds: 1)) : startUtc!;
-    final last = _dayOf(wallTime(lastInstant, tz));
     return !d.isBefore(first) && !d.isAfter(last);
+  }
+
+  /// Ngày đầu và ngày cuối (bao gồm) mà sự kiện chiếm trên lịch của người xem [tz]. Cả ngày: ngày thuần, không phụ thuộc múi giờ.
+  (DateTime, DateTime) daySpan(String tz) {
+    if (allDay) return (DateTime(startDate!.year, startDate!.month, startDate!.day), DateTime(endDate!.year, endDate!.month, endDate!.day));
+    final lastInstant = endUtc!.isAfter(startUtc!) ? endUtc!.subtract(const Duration(seconds: 1)) : startUtc!;
+    return (_dayOf(wallTime(startUtc!, tz)), _dayOf(wallTime(lastInstant, tz)));
   }
 }
 
@@ -58,6 +68,15 @@ class CalendarData {
   const CalendarData({required this.events, required this.from, required this.to});
   final List<CalendarEvent> events;
   final DateTime from, to;
+
+  CalendarEvent? eventById(String id) {
+    for (final e in events) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
+
+  CalendarData copyWith({List<CalendarEvent>? events}) => CalendarData(events: events ?? this.events, from: from, to: to);
 
   bool loaded(DateTime day) => !DateTime(day.year, day.month, day.day).isBefore(from) && !DateTime(day.year, day.month, day.day).isAfter(to);
 
@@ -70,4 +89,35 @@ class CalendarData {
       });
     return list;
   }
+}
+
+/// Chỉ mục sự kiện theo ngày (múi giờ người xem) dựng một lần cho cả khoảng đã tải: tra một ngày là O(1) thay vì quét mọi sự kiện
+/// và đổi múi giờ lại. Sự kiện dài chỉ được ghi trong khoảng [CalendarData.from, CalendarData.to]. Mỗi ngày: cả ngày trước, rồi theo giờ bắt đầu.
+class EventIndex {
+  EventIndex._(this._byDay);
+
+  final Map<int, List<CalendarEvent>> _byDay;
+
+  static int _key(DateTime d) => DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+
+  factory EventIndex.build(CalendarData data, String tz) {
+    final by = <int, List<CalendarEvent>>{};
+    final lo = _key(data.from), hi = _key(data.to);
+    for (final e in data.events) {
+      final (first, last) = e.daySpan(tz);
+      for (var k = _key(first) < lo ? lo : _key(first); k <= hi && k <= _key(last); k++) {
+        (by[k] ??= []).add(e);
+      }
+    }
+    for (final l in by.values) {
+      l.sort((a, b) {
+        if (a.allDay != b.allDay) return a.allDay ? -1 : 1;
+        return a.allDay ? a.startDate!.compareTo(b.startDate!) : a.startUtc!.compareTo(b.startUtc!);
+      });
+    }
+    return EventIndex._(by);
+  }
+
+  /// Sự kiện của ngày [day] (đã sắp xếp); rỗng nếu không có hoặc ngoài khoảng đã tải.
+  List<CalendarEvent> on(DateTime day) => _byDay[_key(day)] ?? const [];
 }

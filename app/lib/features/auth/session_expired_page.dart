@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/guards.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -22,25 +23,27 @@ class SessionExpiredPage extends StatefulWidget {
 
 class _SessionExpiredPageState extends State<SessionExpiredPage>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _arc = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2000),
-  );
+  late final AnimationController _arc = AnimationController(vsync: this);
   Timer? _lockTimer;
-  bool _closed = false, _busy = false;
+  bool _closed = false, _busy = false, _started = false;
 
   @override
-  void initState() {
-    super.initState();
-    _replay();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Cần context (token chuyển động + giảm chuyển động) nên bắt đầu ở đây, một lần.
+    if (!_started) {
+      _started = true;
+      _replay();
+    }
   }
 
   void _replay() {
     _lockTimer?.cancel();
     setState(() => _closed = false);
     _arc.value = 1;
+    final motion = context.motion;
     Future<void>.delayed(const Duration(milliseconds: 120), () {
-      if (mounted) _arc.animateTo(0, curve: Curves.easeOut);
+      if (mounted) _arc.animateTo(0, duration: motion.countdown, curve: AppMotion.standard);
     });
     _lockTimer = Timer(const Duration(milliseconds: 2300), () {
       if (mounted) setState(() => _closed = true);
@@ -91,10 +94,11 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                       ),
                       AnimatedScale(
                         scale: _closed ? 1.08 : 1,
-                        duration: const Duration(milliseconds: 340),
-                        curve: Curves.elasticOut,
+                        duration: context.motion.slow,
+                        curve: AppMotion.spring,
                         child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 340),
+                          duration: context.motion.slow,
+                          curve: AppMotion.standard,
                           width: 64,
                           height: 64,
                           alignment: Alignment.center,

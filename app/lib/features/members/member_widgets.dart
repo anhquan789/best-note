@@ -1,0 +1,245 @@
+import 'package:flutter/material.dart';
+
+import '../../core/models/workspace_role.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../data/models/member.dart';
+import 'members_strings.dart';
+
+/// Màu nền/chữ/nền thanh của từng vai trò (ws-rchip, mb-bar).
+({Color bg, Color fg, Color bar}) roleColors(AppTokens t, WorkspaceRole r) => switch (r) {
+      WorkspaceRole.owner => (bg: t.accentSoft, fg: t.warn, bar: t.accent),
+      WorkspaceRole.admin => (bg: t.infoSoft, fg: t.info, bar: t.info),
+      WorkspaceRole.editor => (bg: t.primarySoft, fg: t.primary, bar: t.primary),
+      WorkspaceRole.commenter => (bg: t.surface2, fg: t.ink2, bar: t.eventColors[3]),
+      WorkspaceRole.viewer => (bg: t.surface2, fg: t.ink2, bar: t.ink3),
+    };
+
+class SectionHeader extends StatelessWidget {
+  const SectionHeader(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+        child: Semantics(header: true, child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, 12, w: FontWeight.w800, ls: .6))),
+      );
+}
+
+/// Thanh tỉ lệ vai trò; vai trò không được chọn mờ đi.
+class RoleBar extends StatelessWidget {
+  const RoleBar({super.key, required this.counts, required this.filter});
+  final Map<WorkspaceRole, int> counts;
+  final WorkspaceRole? filter;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return ExcludeSemantics(
+      child: Container(
+        height: 12,
+        margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: Row(children: [
+            for (final r in WorkspaceRole.values)
+              if (counts[r]! > 0)
+                Expanded(
+                  flex: counts[r]!,
+                  child: Container(
+                    margin: const EdgeInsets.only(right: 2),
+                    decoration: BoxDecoration(color: roleColors(t, r).bar.withValues(alpha: filter == null || filter == r ? 1 : .25), borderRadius: BorderRadius.circular(3)),
+                  ),
+                ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+class RoleFilterChip extends StatelessWidget {
+  const RoleFilterChip({super.key, required this.label, required this.selected, required this.onTap});
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: selected ? Border.all(color: t.primary) : null),
+          child: Text(label, style: ts(selected ? t.primary : t.ink, 14, w: FontWeight.w600)),
+        ),
+      ),
+    );
+  }
+}
+
+/// Avatar tròn chữ cái; [online] thêm chấm xanh.
+class MemberAvatar extends StatelessWidget {
+  const MemberAvatar({super.key, required this.member, this.size = 40});
+  final Member member;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(clipBehavior: Clip.none, children: [
+        Container(
+          width: size,
+          height: size,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: palette[member.colorIndex % palette.length], shape: BoxShape.circle),
+          child: Text(member.initial, style: ts(t.onColor, size * .42, w: FontWeight.w800, h: 1)),
+        ),
+        if (member.online) Positioned(right: -1, bottom: -1, child: Container(width: 12, height: 12, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle, border: Border.all(color: t.surface, width: 2)))),
+      ]),
+    );
+  }
+}
+
+class RoleChip extends StatelessWidget {
+  const RoleChip({super.key, required this.role, this.onTap, this.semanticLabel});
+  final WorkspaceRole role;
+  final VoidCallback? onTap;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final c = roleColors(t, role);
+    final chip = Container(
+      constraints: BoxConstraints(minHeight: onTap == null ? 28 : 44),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(color: c.bg, borderRadius: BorderRadius.circular(999)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        if (role == WorkspaceRole.owner) ...[AppIcon.sm('crown', color: c.fg), const SizedBox(width: 4)],
+        Flexible(child: Text(role.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(c.fg, 14, w: FontWeight.w700))),
+        if (onTap != null) ...[const SizedBox(width: 4), AppIcon.sm('chevron_d', color: c.fg)],
+      ]),
+    );
+    if (onTap == null) return chip;
+    return Semantics(button: true, label: semanticLabel ?? role.label, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: chip));
+  }
+}
+
+class MemberRow extends StatelessWidget {
+  const MemberRow({super.key, required this.member, required this.isMe, required this.canChange, required this.onChange});
+  final Member member;
+  final bool isMe, canChange;
+  final VoidCallback onChange;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      constraints: const BoxConstraints(minHeight: 68),
+      padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+      child: Row(children: [
+        MemberAvatar(member: member),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Flexible(child: Text(member.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3))),
+              if (isMe) Container(
+                margin: const EdgeInsets.only(left: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+                decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(999)),
+                child: Text(MembersStrings.me, style: ts(t.primary, 12, w: FontWeight.w700)),
+              ),
+            ]),
+            if (member.email != null) Text(member.email!, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.3)),
+          ]),
+        ),
+        const SizedBox(width: 8),
+        RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: MembersStrings.changeRoleOf(member.name)),
+      ]),
+    );
+  }
+}
+
+class PendingList extends StatelessWidget {
+  const PendingList({super.key, required this.items, required this.now});
+  final List<PendingInvite> items;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+        child: Column(children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
+            Container(
+              constraints: const BoxConstraints(minHeight: 64),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(children: [
+                Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle), child: AppIcon.sm('mail', color: t.ink2)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(items[i].email, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
+                    Text(MembersStrings.sent(now.difference(items[i].sentAt)), style: ts(t.ink3, 12, h: 1.3)),
+                  ]),
+                ),
+                const SizedBox(width: 8),
+                RoleChip(role: items[i].role),
+              ]),
+            ),
+          ],
+        ]),
+      ),
+    );
+  }
+}
+
+/// Khung xương khi đang tải.
+class MembersSkeleton extends StatelessWidget {
+  const MembersSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget bar(double w, double h) => Container(width: w, height: h, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(6)));
+    return Semantics(
+      container: true,
+      label: MembersStrings.loading,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+        child: Column(children: [
+          for (var i = 0; i < 4; i++)
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(children: [
+                Container(width: 40, height: 40, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle)),
+                const SizedBox(width: 12),
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bar(140, 16), const SizedBox(height: 8), bar(200, 12)]),
+              ]),
+            ),
+        ]),
+      ),
+    );
+  }
+}

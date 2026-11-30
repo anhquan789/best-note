@@ -13,6 +13,8 @@ import '../../data/providers/folders_providers.dart';
 import '../../data/repositories/trash_repository.dart';
 import '../../data/providers/trash_providers.dart';
 import '../../core/widgets/skeleton.dart';
+import '../../core/theme/app_motion.dart';
+import '../../core/state/haptics.dart';
 
 /// SCR-NOTE-TRASH — thùng rác giữ 30 ngày. Khôi phục: từ Người chỉnh sửa; xóa vĩnh viễn: từ Quản trị viên và cần mạng.
 /// Trạng thái: default, empty, loading, error, ngoại tuyến, chỉ xem.
@@ -23,7 +25,7 @@ class TrashPage extends ConsumerWidget {
   void _toast(BuildContext c, String m, {SnackBarAction? action}) {
     final bar = ScaffoldMessenger.of(c);
     bar.hideCurrentSnackBar();
-    bar.showSnackBar(SnackBar(content: Text(m), action: action, duration: Duration(milliseconds: action == null ? 4000 : 4500)));
+    bar.showSnackBar(SnackBar(content: Text(m), action: action, duration: action == null ? AppMotion.toast : AppMotion.toastWithAction));
   }
 
   /// Chạy một thao tác; lỗi từ notifier (mất mạng, repository) hiện thành thông báo.
@@ -87,7 +89,12 @@ class TrashPage extends ConsumerWidget {
     Future<void> restore(List<TrashedNote> l) async {
       final ok = await _run(context, () => l.length == 1 ? notifier.restore(l.single) : notifier.restoreAll());
       if (ok && context.mounted) {
-        _toast(context, _restoredText(l, folderNames), action: SnackBarAction(label: 'Hoàn tác', onPressed: () => _run(context, () => notifier.undoRestore(l))));
+        final haptics = ref.read(hapticsProvider);
+        haptics.success();
+        _toast(context, _restoredText(l, folderNames), action: SnackBarAction(label: 'Hoàn tác', onPressed: () {
+          haptics.tap();
+          _run(context, () => notifier.undoRestore(l));
+        }));
       }
     }
 

@@ -29,4 +29,19 @@ jobs:
       - run: npm run lint
       - run: npm run build
 
-  # TODO(M1): thêm job kiểm thử Security Rules bằng Firebase Emulator (ma trận vai trò × thao tác).
+  # Security Rules chạy trên Firebase Emulator (khung). TODO(M1): ma trận đầy đủ vai trò × thao tác × bộ sưu tập, và Storage rules.
+  rules:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: firebase/rules-tests } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: firebase/rules-tests/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('firebase/rules-tests/package-lock.json') }}
+      - run: npm ci
+      - run: npm test

@@ -1,0 +1,400 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/state/haptics.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/calendar_dates.dart';
+import '../../core/utils/zoned_time.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/models/calendar_event.dart';
+import '../../data/providers/calendar_providers.dart';
+import '../../data/repositories/calendar_repository.dart';
+import 'calendar_strings.dart';
+
+/// SCR-CAL-EDIT — sửa sự kiện: tên, cả ngày, ngày, giờ bắt đầu/kết thúc (theo múi giờ của bạn), màu. Hỏi trước khi bỏ thay đổi.
+/// TODO(M4): múi giờ của sự kiện, lặp (và hộp thoại phạm vi), người tham gia, địa điểm, lời nhắc, tạo ghi chú sự kiện.
+class CalendarEventEditPage extends ConsumerWidget {
+  const CalendarEventEditPage({super.key, required this.eventId});
+  final String eventId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final data = ref.watch(calendarProvider);
+    final event = data.asData?.value.eventById(eventId);
+    if (event != null) return _EditForm(event: event);
+    return Scaffold(
+      backgroundColor: t.bg,
+      body: SafeArea(
+        child: data.isLoading && !data.hasValue
+            ? const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton())
+            : StateBlock(
+                art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+                title: CalendarStrings.eventOpenError,
+                text: CalendarStrings.eventNotFound,
+                actions: [PillButton(label: CalendarStrings.back, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
+              ),
+      ),
+    );
+  }
+}
+
+class _EditForm extends ConsumerStatefulWidget {
+  const _EditForm({required this.event});
+  final CalendarEvent event;
+
+  @override
+  ConsumerState<_EditForm> createState() => _EditFormState();
+}
+
+class _EditFormState extends ConsumerState<_EditForm> {
+  final _title = TextEditingController();
+  late final String _tz;
+  late bool _allDay;
+  late DateTime _date; // ngày bắt đầu theo lịch của người xem
+  late int _start, _end; // phút từ 00:00
+  late int _endDayOffset; // số ngày từ ngày bắt đầu tới ngày kết thúc (sự kiện qua nửa đêm)
+  late int _span; // số ngày của sự kiện cả ngày nhiều ngày (1 = một ngày)
+  late int _color;
+  late final String _snapshot;
+  late int _baseRevision; // revision lúc mở form: gửi kèm khi lưu để phát hiện người khác đã sửa trước
+  bool _busy = false;
+  String? _titleError, _failure;
+
+  @override
+  void initState() {
+    super.initState();
+    final e = widget.event;
+    _tz = ref.read(viewerTzProvider);
+    _baseRevision = e.revision;
+    _title.text = e.title;
+    _color = e.colorIndex;
+    _allDay = e.allDay;
+    final (first, last) = e.daySpan(_tz);
+    _date = first;
+    _span = last.difference(first).inDays + 1;
+    if (e.allDay) {
+      _start = 9 * 60;
+      _end = 10 * 60;
+      _endDayOffset = 0;
+    } else {
+      final s = e.startIn(_tz), en = e.endIn(_tz);
+      _start = s.hour * 60 + s.minute;
+      _end = en.hour * 60 + en.minute;
+      _endDayOffset = DateTime(en.year, en.month, en.day).difference(DateTime(s.year, s.month, s.day)).inDays;
+    }
+    _snapshot = _signature;
+    _title.addListener(() => setState(() => _titleError = null));
+  }
+
+  @override
+  void dispose() {
+    _title.dispose();
+    super.dispose();
+  }
+
+  String get _signature => '${_title.text}|$_allDay|${dateKey(_date)}|$_start|$_end|$_endDayOffset|$_color';
+  bool get _dirty => _signature != _snapshot;
+
+  DateTime _instant(DateTime day, int minutes) => utcFromWall(DateTime(day.year, day.month, day.day, minutes ~/ 60, minutes % 60), _tz);
+
+  DateTime get _startUtc => _instant(_date, _start);
+  DateTime get _endUtc => _instant(addDays(_date, _endDayOffset), _end);
+  bool get _rangeBad => !_allDay && !_endUtc.isAfter(_startUtc);
+
+  CalendarEvent _build() {
+    final e = widget.event;
+    if (_allDay) {
+      return CalendarEvent.allDay(id: e.id, title: _title.text.trim(), startDate: _date, endDate: addDays(_date, e.allDay ? _span - 1 : 0), colorIndex: _color, noteId: e.noteId, revision: _baseRevision);
+    }
+    // Giữ múi giờ gốc của sự kiện; sự kiện cả ngày chuyển thành có giờ thì dùng múi giờ của người xem.
+    return CalendarEvent.timed(id: e.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: e.tz ?? _tz, colorIndex: _color, noteId: e.noteId, revision: _baseRevision);
+  }
+
+  Future<void> _pickDate() async {
+    final picked = await showDatePicker(context: context, initialDate: _date, firstDate: DateTime(2000), lastDate: DateTime(2100));
+    if (picked != null) setState(() => _date = dayOf(picked));
+  }
+
+  Future<void> _pickTime({required bool start}) async {
+    final cur = start ? _start : _end;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: cur ~/ 60, minute: cur % 60),
+      initialEntryMode: TimePickerEntryMode.input,
+      builder: (context, child) => MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!),
+    );
+    if (picked == null) return;
+    final m = picked.hour * 60 + picked.minute;
+    setState(() {
+      if (start) {
+        // Giữ nguyên độ dài khi dời giờ bắt đầu (như lịch gốc), trừ khi người dùng đã đặt giờ kết thúc không hợp lệ.
+        final len = (_endDayOffset * 1440 + _end) - _start;
+        _start = m;
+        if (len > 0) {
+          final e = _start + len;
+          _endDayOffset = e ~/ 1440;
+          _end = e % 1440;
+        }
+      } else {
+        _end = m;
+      }
+    });
+  }
+
+  Future<void> _save() async {
+    final err = validateEventTitle(_title.text);
+    if (err != null) {
+      setState(() => _titleError = err);
+      return;
+    }
+    if (_rangeBad) return;
+    final container = ProviderScope.containerOf(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final offline = ref.read(offlineProvider);
+    setState(() {
+      _busy = true;
+      _failure = null;
+    });
+    try {
+      await ref.read(calendarProvider.notifier).edit(_build());
+      container.read(hapticsProvider).success();
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(offline ? CalendarStrings.quickSavedOffline() : CalendarStrings.savedChanges)));
+      if (mounted) {
+        _snapshotSaved = true;
+        context.pop();
+      }
+    } on CalendarException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _failure = e.isConflict ? null : e.message;
+      });
+      if (e.isConflict) await _resolveConflict(e.remote!);
+    }
+  }
+
+  /// Người khác đã sửa sự kiện này trước khi bạn lưu: giữ bản của bạn (ghi đè có chủ ý), dùng bản mới (bỏ thay đổi của bạn) hoặc để sau.
+  Future<void> _resolveConflict(CalendarEvent remote) async {
+    final t = context.tokens;
+    final keepMine = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: t.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Semantics(header: true, child: Text(CalendarStrings.conflictTitle, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25))),
+            const SizedBox(height: 8),
+            Text(CalendarStrings.conflictText(remote.title), style: ts(t.ink2, 16, h: 1.5)),
+            const SizedBox(height: 20),
+            PillButton(label: CalendarStrings.keepMine, onTap: () => Navigator.of(ctx).pop(true)),
+            const SizedBox(height: 8),
+            PillButton(label: CalendarStrings.useRemote, kind: BtnKind.tonal, onTap: () => Navigator.of(ctx).pop(false)),
+            const SizedBox(height: 8),
+            PillButton(label: CalendarStrings.later, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop()),
+          ]),
+        ),
+      ),
+    );
+    if (keepMine == null || !mounted) return;
+    if (keepMine) {
+      _baseRevision = remote.revision;
+      await _save();
+    } else {
+      _snapshotSaved = true;
+      setState(() {});
+      context.pop();
+    }
+  }
+
+  bool _snapshotSaved = false;
+
+  Future<bool> _confirmDiscard() async {
+    final t = context.tokens;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: t.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Semantics(header: true, child: Text(CalendarStrings.discardTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+            const SizedBox(height: 8),
+            Text(CalendarStrings.discardText, style: ts(t.ink2, 16, h: 1.5)),
+            const SizedBox(height: 20),
+            PillButton(label: CalendarStrings.keepEditing, onTap: () => Navigator.of(ctx).pop(false)),
+            const SizedBox(height: 8),
+            PillButton(label: CalendarStrings.discard, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(ctx).pop(true)),
+          ]),
+        ),
+      ),
+    );
+    return ok ?? false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final labels = ref.watch(calendarLabelsProvider);
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final offline = ref.watch(offlineProvider);
+    final palette = t.eventColors;
+    String hm(int m) => labels.hm(DateTime(2000, 1, 1, m ~/ 60 % 24, m % 60));
+    final dur = (_endDayOffset * 1440 + _end) - _start;
+
+    Widget row({required String label, required Widget trailing, VoidCallback? onTap}) => Semantics(
+          button: onTap != null,
+          label: label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 60),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(border: Border(top: BorderSide(color: t.line))),
+              child: Row(children: [SizedBox(width: 80, child: Text(label, style: ts(t.ink3, 14, w: FontWeight.w600))), Expanded(child: Align(alignment: Alignment.centerLeft, child: trailing))]),
+            ),
+          ),
+        );
+
+    Widget chip(String text, {bool err = false}) => Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(color: err ? t.dangerSoft : t.surface2, borderRadius: BorderRadius.circular(999)),
+          alignment: Alignment.center,
+          child: Text(text, style: ts(err ? t.danger : t.ink, 16, w: FontWeight.w700)),
+        );
+
+    return PopScope(
+      canPop: !_dirty || _busy || _snapshotSaved,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        if (await _confirmDiscard() && context.mounted) {
+          _snapshotSaved = true;
+          setState(() {});
+          context.pop();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: t.bg,
+        body: SafeArea(
+          bottom: false,
+          child: Column(children: [
+            Container(
+              constraints: const BoxConstraints(minHeight: 56),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(children: [
+                Semantics(button: true, label: CalendarStrings.close, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => Navigator.of(context).maybePop(), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink))))),
+                Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(CalendarStrings.editTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
+                if (canEdit) PillButton(label: CalendarStrings.quickSave, kind: BtnKind.text, expand: false, onTap: _busy ? null : _save),
+              ]),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  if (offline) const Padding(padding: EdgeInsets.only(bottom: 12), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.quickOffline)),
+                  if (!canEdit) Padding(padding: const EdgeInsets.only(bottom: 12), child: NoteBox(icon: 'lock', text: CalendarStrings.editLocked)),
+                  if (_failure != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!)),
+                  Container(
+                    constraints: const BoxConstraints(minHeight: 52),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: _titleError == null ? t.line : t.danger, width: 1.5)),
+                    alignment: Alignment.centerLeft,
+                    child: TextField(
+                      controller: _title,
+                      enabled: canEdit && !_busy,
+                      textInputAction: TextInputAction.done,
+                      style: ts(t.ink, 18, w: FontWeight.w600),
+                      decoration: InputDecoration.collapsed(hintText: CalendarStrings.eventName, hintStyle: ts(t.ink3, 18)),
+                    ),
+                  ),
+                  if (_titleError != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(_titleError!, style: ts(t.danger, 12))),
+                  Container(
+                    margin: const EdgeInsets.only(top: 16),
+                    decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        Semantics(
+                          toggled: _allDay,
+                          label: CalendarStrings.allDayLabel,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: canEdit && !_busy ? () => setState(() => _allDay = !_allDay) : null,
+                            child: Container(
+                              constraints: const BoxConstraints(minHeight: 56),
+                              padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
+                              child: Row(children: [
+                                AppIcon('calendar', color: t.ink3),
+                                const SizedBox(width: 12),
+                                Expanded(child: Text(CalendarStrings.allDayLabel, style: ts(t.ink, 16, w: FontWeight.w700))),
+                                ExcludeSemantics(child: IgnorePointer(child: Switch(value: _allDay, onChanged: (_) {}))),
+                              ]),
+                            ),
+                          ),
+                        ),
+                        row(label: CalendarStrings.date, trailing: chip(labels.dayLabel(_date)), onTap: canEdit && !_busy ? _pickDate : null),
+                        if (!_allDay) ...[
+                          row(label: CalendarStrings.starts, trailing: chip(hm(_start)), onTap: canEdit && !_busy ? () => _pickTime(start: true) : null),
+                          row(
+                            label: CalendarStrings.ends,
+                            trailing: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, children: [
+                              chip(hm(_end), err: _rangeBad),
+                              if (_endDayOffset > 0) Text('+$_endDayOffset', style: ts(t.ink3, 14, w: FontWeight.w700)),
+                              if (!_rangeBad) Text(labels.duration(dur), style: ts(t.ink3, 14)),
+                            ]),
+                            onTap: canEdit && !_busy ? () => _pickTime(start: false) : null,
+                          ),
+                          if (_rangeBad) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: Text(CalendarStrings.endAfterStart, style: ts(t.danger, 12))),
+                        ],
+                      ]),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(CalendarStrings.color, style: ts(t.ink2, 14, w: FontWeight.w600)),
+                  const SizedBox(height: 8),
+                  Wrap(spacing: 8, runSpacing: 8, children: [
+                    for (var i = 0; i < palette.length; i++)
+                      Semantics(
+                        button: true,
+                        selected: i == _color,
+                        label: CalendarStrings.colorNames[i],
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: canEdit && !_busy ? () => setState(() => _color = i) : null,
+                          child: Container(
+                            width: AppTokens.touch,
+                            height: AppTokens.touch,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(color: palette[i], borderRadius: BorderRadius.circular(AppTokens.rMd), border: i == _color ? Border.all(color: t.ink, width: 3) : null),
+                            child: i == _color ? AppIcon('check', color: t.onColor) : null,
+                          ),
+                        ),
+                      ),
+                  ]),
+                ]),
+              ),
+            ),
+            if (canEdit)
+              Container(
+                padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.paddingOf(context).bottom),
+                decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
+                child: PillButton(label: _busy ? '…' : CalendarStrings.saveEvent, leading: _busy ? null : 'check', onTap: _busy || _rangeBad ? null : _save),
+              ),
+          ]),
+        ),
+      ),
+    );
+  }
+}

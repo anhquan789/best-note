@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
@@ -14,14 +15,20 @@ import '../../data/fake/fake_calendar_repository.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
+import '../../core/theme/app_motion.dart';
+import 'quick_event_sheet.dart';
+import 'widgets/calendar_chrome.dart';
 
 /// SCR-CAL-MONTH — lịch tháng: vuốt ngang đổi tháng, chạm ngày để xem trước, nút Hôm nay.
 /// Trạng thái: default, empty, loading, error (thử lại), noaccess, ngoại tuyến, chỉ xem, tháng chưa tải về máy.
 /// [scenario] chỉ để thử trạng thái và chỉ có tác dụng ở debug (prototype `?state=`).
 /// TODO(M4): tuần/ngày/danh sách, tạo-sửa sự kiện, lặp, múi giờ, ghi chú gắn sự kiện, lớp Google Calendar.
 class CalendarPage extends StatelessWidget {
-  const CalendarPage({super.key, this.scenario = ''});
+  const CalendarPage({super.key, this.scenario = '', this.initialDay});
   final String scenario;
+
+  /// Ngày được chọn lúc mở (từ màn Ngày); mặc định là hôm nay.
+  final DateTime? initialDay;
 
   static const _scenarios = {
     'empty': FakeCalendarScenario.empty,
@@ -33,25 +40,35 @@ class CalendarPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = _scenarios[scenario];
-    if (!kDebugMode || s == null) return const _CalendarView();
-    return ProviderScope(overrides: [calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(s))], child: const _CalendarView());
+    if (!kDebugMode || s == null) return _CalendarView(initialDay: initialDay);
+    return ProviderScope(overrides: [calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(s))], child: _CalendarView(initialDay: initialDay));
   }
 }
 
 const _basePage = 1200;
 
 class _CalendarView extends ConsumerStatefulWidget {
-  const _CalendarView();
+  const _CalendarView({this.initialDay});
+  final DateTime? initialDay;
 
   @override
   ConsumerState<_CalendarView> createState() => _CalendarViewState();
 }
 
 class _CalendarViewState extends ConsumerState<_CalendarView> {
-  final _pages = PageController(initialPage: _basePage);
-  late final DateTime _today = dayOf(ref.read(clockProvider)());
-  late DateTime _month = firstOfMonth(_today);
-  late DateTime _selected = _today;
+  late final DateTime _today, _start;
+  late final PageController _pages;
+  late DateTime _month, _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    _today = dayOf(ref.read(clockProvider)());
+    _start = dayOf(widget.initialDay ?? _today);
+    _month = firstOfMonth(_start);
+    _selected = _start;
+    _pages = PageController(initialPage: _basePage + (_start.year - _today.year) * 12 + _start.month - _today.month);
+  }
 
   @override
   void dispose() {
@@ -72,13 +89,24 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
     });
   }
 
-  void _go(int page) => _pages.animateToPage(page, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+  void _go(int page) => _pages.goTo(context, page);
 
   void _goToday() {
     if (_month.year == _today.year && _month.month == _today.month) {
       setState(() => _selected = _today);
     } else {
       _go(_basePage);
+    }
+  }
+
+  void _onSwitch(int i) {
+    switch (i) {
+      case 0:
+        context.go('/calendar/day?d=${dateKey(_selected)}');
+      case 1:
+        context.go('/calendar/week?d=${dateKey(_selected)}');
+      case 3:
+        context.go('/calendar/list?d=${dateKey(_selected)}');
     }
   }
 
@@ -135,11 +163,12 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            _Header(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: _more),
-            if (offline) _OfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
+            CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: _more),
+            if (offline) CalendarOfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
-              _TitleRow(
+              CalendarSwitch(active: 2, onSelect: _onSwitch),
+              CalendarTitleRow(
                 title: labels.monthTitle(_month),
                 calm: sameDay(_selected, _today) && _month.year == _today.year && _month.month == _today.month,
                 onPrev: () => _go(_pages.page!.round() - 1),
@@ -157,7 +186,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                   itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
                 ),
               ),
-              _Drawer(day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => _toast('Màn ngày sẽ có ở bước sau'), onAdd: () => _toast('Tạo sự kiện sẽ có ở bước sau')),
+              _Drawer(onOpenEvent: (id) => context.push('/calendar/event/$id'), day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.push('/calendar/date/${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
             ],
           ]),
           if (state == null && canEdit)
@@ -168,135 +197,13 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                 button: true,
                 label: 'Tạo sự kiện',
                 child: GestureDetector(
-                  onTap: () => _toast('Tạo sự kiện sẽ có ở bước sau'),
+                  onTap: () => showQuickEvent(context, day: _selected),
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),
         ]),
       ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header({required this.canEdit, required this.onSearch, required this.onMore});
-  final bool canEdit;
-  final VoidCallback onSearch, onMore;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final palette = t.eventColors;
-    Widget icon(String name, String label, VoidCallback tap) => Semantics(
-          button: true,
-          label: label,
-          child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(name, color: t.ink)))),
-        );
-    return Container(
-      constraints: const BoxConstraints(minHeight: 56),
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Row(children: [
-        Flexible(
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 44),
-              padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
-              decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[0], borderRadius: BorderRadius.circular(10)), child: Text('H', style: ts(t.onColor, 14, w: FontWeight.w800, h: 1))),
-                const SizedBox(width: 8),
-                Flexible(child: Text('Studio Hoa Mai', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600))),
-                const SizedBox(width: 8),
-                AppIcon.sm('chevron_d', color: t.ink),
-              ]),
-            ),
-          ),
-        ),
-        if (!canEdit)
-          Container(
-            margin: const EdgeInsets.only(left: 8),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('info', color: t.ink2), const SizedBox(width: 4), Text('Chỉ xem', style: ts(t.ink2, 12, w: FontWeight.w700))]),
-          ),
-        const SizedBox(width: 4),
-        icon('search', 'Tìm sự kiện', onSearch),
-        icon('more_v', 'Thêm', onMore),
-      ]),
-    );
-  }
-}
-
-class _OfflineBanner extends StatelessWidget {
-  const _OfflineBanner({required this.onDetails});
-  final VoidCallback onDetails;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-      padding: const EdgeInsets.only(left: 16),
-      decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-      child: Row(children: [
-        AppIcon.sm('cloud_off', color: t.warn),
-        const SizedBox(width: 8),
-        Expanded(child: Text('Ngoại tuyến — xem được sự kiện đã tải', style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
-        Semantics(
-          button: true,
-          label: 'Chi tiết',
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onDetails,
-            child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44, minWidth: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Center(child: Text('Chi tiết', style: ts(t.warn, 14, w: FontWeight.w800))))),
-          ),
-        ),
-      ]),
-    );
-  }
-}
-
-class _TitleRow extends StatelessWidget {
-  const _TitleRow({required this.title, required this.calm, required this.onPrev, required this.onNext, required this.onToday});
-  final String title;
-  final bool calm;
-  final VoidCallback onPrev, onNext, onToday;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    Widget nav(String icon, String label, VoidCallback tap) => Semantics(
-          button: true,
-          label: label,
-          child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: t.ink)))),
-        );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
-      child: Row(children: [
-        Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-        nav('chevron_l', 'Tháng trước', onPrev),
-        nav('chevron_r', 'Tháng sau', onNext),
-        Semantics(
-          button: true,
-          label: 'Hôm nay',
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onToday,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AppTokens.touch),
-              child: Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(color: calm ? t.surface2 : t.primarySoft, borderRadius: BorderRadius.circular(999)),
-                  child: Text('Hôm nay', style: ts(calm ? t.ink3 : t.primary, 14, w: FontWeight.w700)),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ]),
     );
   }
 }
@@ -394,7 +301,8 @@ class _DayCell extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppTokens.rMd),
             border: isSel ? Border.all(color: t.primary, width: 1.5) : null,
           ),
-          child: Column(children: [
+          // Ô co lại thay vì tràn khi hàng thấp (màn thấp + chữ lớn).
+          child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topCenter, child: Column(children: [
             Container(
               width: 28,
               height: 28,
@@ -407,7 +315,7 @@ class _DayCell extends StatelessWidget {
               for (final e in events.take(3)) Container(width: 6, height: 6, decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], shape: BoxShape.circle)),
             ]),
             if (n > 3) Text('+${n - 3}', style: ts(t.ink3, 10, w: FontWeight.w700, h: 1.1)),
-          ]),
+          ])),
         ),
       ),
     );
@@ -415,13 +323,14 @@ class _DayCell extends StatelessWidget {
 }
 
 class _Drawer extends StatelessWidget {
-  const _Drawer({required this.day, required this.tz, required this.labels, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
+  const _Drawer({required this.onOpenEvent, required this.day, required this.tz, required this.labels, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
   final DateTime day;
   final String tz;
   final CalendarLabels labels;
   final CalendarData calendar;
   final bool canEdit;
   final VoidCallback onOpenDay, onAdd;
+  final ValueChanged<String> onOpenEvent;
 
   @override
   Widget build(BuildContext context) {
@@ -483,7 +392,7 @@ class _Drawer extends StatelessWidget {
                             label: '${e.title}, ${e.allDay ? 'cả ngày' : '${labels.hm(e.startIn(tz))} đến ${labels.hm(e.endIn(tz))}'}',
                             child: GestureDetector(
                               behavior: HitTestBehavior.opaque,
-                              onTap: onOpenDay,
+                              onTap: () => onOpenEvent(e.id),
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(minHeight: AppTokens.touch),
                                 child: Padding(

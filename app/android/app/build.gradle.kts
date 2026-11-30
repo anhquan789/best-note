@@ -29,6 +29,32 @@ android {
         versionName = flutter.versionName
     }
 
+    buildFeatures {
+        resValues = true // app_name theo flavor
+    }
+
+    // Ba môi trường cài song song được (khác mã ứng dụng và tên hiển thị). Khớp lib/core/env/app_env.dart.
+    // Chạy: flutter run --flavor dev -t lib/main_dev.dart (staging, prod tương tự). Firebase theo flavor: TODO(M0).
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "Best Note Dev")
+        }
+        create("staging") {
+            dimension = "env"
+            applicationIdSuffix = ".staging"
+            versionNameSuffix = "-staging"
+            resValue("string", "app_name", "Best Note Staging")
+        }
+        create("prod") {
+            dimension = "env"
+            resValue("string", "app_name", "Best Note")
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

@@ -69,4 +69,26 @@ void main() {
     }
     expect(violations, isEmpty, reason: 'Hardcode màu, hãy dùng token:\n${violations.join('\n')}');
   });
+
+  test('app/lib không tự đặt thời lượng/đường cong hiệu ứng ngoài app_motion.dart', () {
+    final rules = {
+      'Curves.': RegExp(r'\bCurves\.'),
+      'duration: Duration(...)': RegExp(r'duration:\s*(const\s+)?Duration\('),
+      'AnimationController(... Duration(...))': RegExp(r'AnimationController\([^)]*Duration\('),
+      'Cubic(...)': RegExp(r'\bCubic\('),
+    };
+    final violations = <String>[];
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      final path = f.path.replaceAll(r'\', '/');
+      if (!path.endsWith('.dart') || path.endsWith('core/theme/app_motion.dart') || path.contains('lib/data/')) continue;
+      final lines = f.readAsLinesSync();
+      for (var i = 0; i < lines.length; i++) {
+        final code = lines[i].split('//').first;
+        for (final r in rules.entries) {
+          if (r.value.hasMatch(code)) violations.add('$path:${i + 1} [${r.key}]: ${lines[i].trim()}');
+        }
+      }
+    }
+    expect(violations, isEmpty, reason: 'Dùng context.motion / AppMotion thay vì tự đặt:\n${violations.join('\n')}');
+  });
 }

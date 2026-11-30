@@ -15,7 +15,14 @@ import '../../features/auth/login_page.dart';
 import '../../features/auth/profile_page.dart';
 import '../../features/auth/session_expired_page.dart';
 import '../../features/auth/welcome_page.dart';
+import '../utils/calendar_dates.dart';
+import '../../features/calendar/calendar_date_page.dart';
+import '../../features/calendar/calendar_day_page.dart';
+import '../../features/calendar/calendar_event_edit_page.dart';
+import '../../features/calendar/calendar_event_page.dart';
+import '../../features/calendar/calendar_list_page.dart';
 import '../../features/calendar/calendar_page.dart';
+import '../../features/calendar/calendar_week_page.dart';
 import '../../features/folders/folders_page.dart';
 import '../../features/editor/editor_page.dart';
 import '../../features/notes/new_note_page.dart';
@@ -23,11 +30,14 @@ import '../../features/notes/notes_page.dart';
 import '../../features/notes/templates_page.dart';
 import '../../features/search/search_page.dart';
 import '../../features/tags/tags_page.dart';
+import '../../features/settings/appearance_page.dart';
+import '../../features/settings/language_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/trash/trash_page.dart';
 import '../../features/workspace/workspace_routes.dart';
 import 'app_shell.dart';
 import '../state/app_state.dart';
+import 'app_page.dart';
 import 'guards.dart';
 
 /// Luồng mở đầu: /welcome → /login → /intro → /choose → /notes.
@@ -45,28 +55,29 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       ...workspaceRoutes,
-      GoRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
-      GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
-      GoRoute(path: '/consent', builder: (_, _) => const ConsentPage()),
-      GoRoute(path: '/intro', builder: (_, _) => const IntroPage()),
-      GoRoute(path: '/choose', builder: (_, _) => const ChoosePage()),
-      GoRoute(path: '/session-expired', builder: (_, state) => SessionExpiredPage(deleted: state.uri.queryParameters['state'] == 'deleted')),
-      GoRoute(path: '/legal', builder: (_, state) => LegalPage(initialTab: state.uri.queryParameters['tab'] ?? 'privacy')),
-      GoRoute(path: '/delete/info', builder: (_, _) => const DeleteInfoPage()),
-      GoRoute(path: '/delete/owner', builder: (_, _) => const DeleteOwnerPage()),
-      GoRoute(path: '/delete/confirm', builder: (_, _) => const DeleteConfirmPage()),
-      GoRoute(path: '/delete/done', builder: (_, _) => const DeleteDonePage()),
+      appRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
+      appRoute(path: '/login', builder: (_, _) => const LoginPage()),
+      appRoute(path: '/consent', builder: (_, _) => const ConsentPage()),
+      appRoute(path: '/intro', builder: (_, _) => const IntroPage()),
+      appRoute(path: '/choose', builder: (_, _) => const ChoosePage()),
+      appRoute(path: '/session-expired', builder: (_, state) => SessionExpiredPage(deleted: state.uri.queryParameters['state'] == 'deleted')),
+      appRoute(path: '/legal', builder: (_, state) => LegalPage(initialTab: state.uri.queryParameters['tab'] ?? 'privacy')),
+      appRoute(path: '/delete/info', builder: (_, _) => const DeleteInfoPage()),
+      appRoute(path: '/delete/owner', builder: (_, _) => const DeleteOwnerPage()),
+      appRoute(path: '/delete/confirm', builder: (_, _) => const DeleteConfirmPage()),
+      appRoute(path: '/delete/done', builder: (_, _) => const DeleteDonePage()),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(shell: shell),
+        // Chi tiết/sửa sự kiện là màn toàn trang (prototype `data-shell="none"`): ẩn thanh tab đáy.
+        builder: (context, state, shell) => AppShell(shell: shell, hideNav: state.uri.path.startsWith('/calendar/event')),
         branches: [
           StatefulShellBranch(routes: [
-            GoRoute(
+            appRoute(
               path: '/notes',
               builder: (_, state) => NotesPage(scenario: state.uri.queryParameters['state'] ?? '', initialFilter: state.uri.queryParameters['filter'] ?? 'all'),
               routes: [
-                GoRoute(path: 'new', builder: (_, _) => const NewNotePage()),
-                GoRoute(path: 'templates', builder: (_, _) => const TemplatesPage()),
-                GoRoute(
+                appRoute(path: 'new', builder: (_, _) => const NewNotePage()),
+                appRoute(path: 'templates', builder: (_, _) => const TemplatesPage()),
+                appRoute(
                   path: 'editor',
                   // Chặn cả liên kết sâu: người không có quyền sửa không vào được trình soạn thảo "ghi chú mới".
                   // TODO(M2-C): trình soạn thảo thật phải tự kiểm quyền và Security Rules vẫn là kiểm soát thật.
@@ -77,26 +88,42 @@ final routerProvider = Provider<GoRouter>((ref) {
                     templateId: state.uri.queryParameters['tpl'] ?? '',
                   ),
                 ),
-                GoRoute(
+                appRoute(
                   path: 'edit/:id',
                   // Đọc được với mọi vai trò (chỉ-đọc cho người xem); sửa bị chặn trong EditorNotifier.
                   builder: (_, state) => EditorRoute(noteId: state.pathParameters['id'] ?? ''),
                 ),
-                GoRoute(path: 'tags', builder: (_, _) => const TagsPage()),
-                GoRoute(path: 'folders', builder: (_, _) => const FoldersPage()),
-                GoRoute(path: 'trash', builder: (_, _) => const TrashPage()),
-                GoRoute(path: 'search', builder: (_, state) => SearchPage(noAccess: kDebugMode && state.uri.queryParameters['state'] == 'noaccess')),
+                appRoute(path: 'tags', builder: (_, _) => const TagsPage()),
+                appRoute(path: 'folders', builder: (_, _) => const FoldersPage()),
+                appRoute(path: 'trash', builder: (_, _) => const TrashPage()),
+                appRoute(path: 'search', builder: (_, state) => SearchPage(noAccess: kDebugMode && state.uri.queryParameters['state'] == 'noaccess')),
               ],
             ),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: '/calendar', builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '')),
+            appRoute(
+              path: '/calendar',
+              builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d'])),
+              routes: [
+                appRoute(path: 'date/:d', builder: (_, state) => CalendarDatePage(day: parseDateKey(state.pathParameters['d']) ?? DateTime.now(), scenario: state.uri.queryParameters['state'] ?? '')),
+                appRoute(path: 'event/:id', builder: (_, state) => CalendarEventPage(eventId: state.pathParameters['id'] ?? ''), routes: [
+                  appRoute(path: 'edit', builder: (_, state) => CalendarEventEditPage(eventId: state.pathParameters['id'] ?? '')),
+                ]),
+                appRoute(path: 'list', builder: (_, state) => CalendarListPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
+                appRoute(path: 'week', builder: (_, state) => CalendarWeekPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
+                appRoute(path: 'day', builder: (_, state) => CalendarDayPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(
+            appRoute(
               path: '/settings',
               builder: (_, _) => const SettingsPage(),
-              routes: [GoRoute(path: 'profile', builder: (_, _) => const ProfilePage())],
+              routes: [
+                appRoute(path: 'profile', builder: (_, _) => const ProfilePage()),
+                appRoute(path: 'appearance', builder: (_, _) => const AppearancePage()),
+                appRoute(path: 'language', builder: (_, _) => const LanguagePage()),
+              ],
             ),
           ]),
         ],

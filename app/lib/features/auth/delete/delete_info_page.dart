@@ -5,6 +5,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../widgets/auth_widgets.dart';
 import 'delete_widgets.dart';
+import '../../../core/theme/app_motion.dart';
 
 /// SCR-AUTH-DELETE-INFO — nói rõ 5 hậu quả; chạm từng mục để mở chi tiết.
 class DeleteInfoPage extends StatefulWidget {
@@ -139,11 +140,11 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
               const SizedBox(width: 12),
               Expanded(child: Text(title, style: ts(t.ink, 15, w: FontWeight.w700))),
               const SizedBox(width: 8),
-              AnimatedRotation(turns: open ? .5 : 0, duration: const Duration(milliseconds: 200), child: AppIcon.sm('chevron_d', color: t.ink2)),
+              AnimatedRotation(turns: open ? .5 : 0, duration: context.motion.base, curve: AppMotion.standard, child: AppIcon.sm('chevron_d', color: t.ink2)),
             ]),
             AnimatedSize(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOut,
+              duration: context.motion.base,
+              curve: AppMotion.standard,
               alignment: Alignment.topCenter,
               child: open
                   ? Padding(padding: const EdgeInsets.only(left: 52, top: 10, right: 4), child: Text(desc, style: ts(t.ink2, 14)))
