@@ -29,13 +29,32 @@ void tasksContract(String label, TasksRepository Function() factory) {
       expect(items.single.hasTime, isFalse);
     });
 
-    test('tạo cùng id hai lần (gửi lại) không tạo trùng, giữ nội dung mới nhất, revision không giảm', () async {
+    test('tạo cùng id hai lần (gửi lại) không tạo trùng, không ghi đè và trả về đúng bản đang lưu', () async {
       final first = await repo.create(_dated('a', title: 'Cũ'));
       final second = await repo.create(_dated('a', title: 'Mới'));
       final items = await _load(repo);
       expect(items, hasLength(1));
-      expect(items.single.title, 'Mới');
-      expect(second.revision, greaterThanOrEqualTo(first.revision));
+      expect(items.single.title, 'Cũ');
+      expect(second.title, 'Cũ');
+      expect(second.revision, first.revision);
+    });
+
+    test('gửi lại create sau khi đã sửa lên revision 2: vẫn là bản revision 2, không mất thay đổi', () async {
+      final a = _dated('a', title: 'Gốc');
+      final v1 = await repo.create(a);
+      final v2 = await repo.update(v1.copyWith(title: 'Đã sửa', done: true));
+      expect(v2.revision, v1.revision + 1);
+      final replay = await repo.create(a); // hàng đợi phát lại lệnh tạo ban đầu
+      expect(replay.title, 'Đã sửa');
+      expect(replay.done, isTrue);
+      expect(replay.revision, v2.revision);
+      final stored = (await _load(repo)).single;
+      expect(stored.title, 'Đã sửa');
+      expect(stored.done, isTrue);
+      expect(stored.revision, v2.revision);
+      // và việc sửa tiếp theo với revision 2 vẫn thành công (không bị đẩy lên revision cao hơn bởi lần phát lại)
+      final v3 = await repo.update(stored.copyWith(title: 'Lần 3'));
+      expect(v3.revision, v2.revision + 1);
     });
 
     test('việc có giờ giữ nguyên thời điểm UTC và múi giờ', () async {
