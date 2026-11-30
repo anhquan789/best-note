@@ -36,6 +36,7 @@ void main() {
     final db = c.read(appDatabaseProvider);
     await db.raw('select 1'); // mở kết nối
     c.dispose();
+    await Future<void>.delayed(const Duration(milliseconds: 50)); // close() của Drift là bất đồng bộ
     await expectLater(db.raw('select 1'), throwsA(anything));
   });
 
