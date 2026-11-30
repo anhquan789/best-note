@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -12,7 +11,9 @@ import 'trash_providers.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final foldersRepositoryProvider = Provider<FoldersRepository>((ref) {
-  if (kReleaseMode) return DriftFoldersRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now());
+  if (ref.watch(useLocalDataProvider)) {
+    return DriftFoldersRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider));
+  }
   return FakeFoldersRepository();
 });
 

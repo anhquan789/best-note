@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -11,7 +10,7 @@ import 'notes_providers.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final tagsRepositoryProvider = Provider<TagsRepository>((ref) {
-  if (kReleaseMode) return DriftTagsRepository(ref.watch(appDatabaseProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTagsRepository(ref.watch(appDatabaseProvider));
   return FakeTagsRepository();
 });
 
