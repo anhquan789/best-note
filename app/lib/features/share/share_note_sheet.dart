@@ -221,12 +221,13 @@ class _ObjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final palette = t.eventColors;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
       child: Row(children: [
-        Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.eventColors.first, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon('note', color: t.onColor)),
+        Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: palette.first, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon('note', color: t.onColor)),
         const SizedBox(width: 12),
         Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700))),
       ]),
