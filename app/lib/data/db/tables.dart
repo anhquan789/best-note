@@ -1,0 +1,162 @@
+// coverage:ignore-file
+// Khai báo lược đồ (Drift): không có logic chạy lúc runtime; tính đúng đắn được kiểm bằng migration_test và file schema.
+import 'package:drift/drift.dart';
+
+// Lược đồ DB cục bộ (Drift). Đổi schema: tăng AppDatabase.schemaVersion, thêm bước migration, chạy
+// `dart run drift_dev schema dump lib/data/db/app_database.dart drift_schemas` và `... schema steps ...` (xem README ở drift_schemas/).
+// Thời điểm lưu dạng giây Unix UTC; ngày thuần (cả ngày/chỉ-có-ngày) lưu là 00:00 UTC của ngày đó.
+
+@DataClassName('FolderRow')
+class FolderRows extends Table {
+  @override
+  String get tableName => 'folders';
+
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get colorIndex => integer().withDefault(const Constant(0))();
+
+  /// Thứ tự thêm (hiển thị theo thứ tự tạo).
+  IntColumn get position => integer()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('TagRow')
+class TagRows extends Table {
+  @override
+  String get tableName => 'tags';
+
+  TextColumn get id => text()();
+  TextColumn get name => text().unique()();
+  IntColumn get colorIndex => integer().withDefault(const Constant(0))();
+  IntColumn get position => integer()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@TableIndex(name: 'idx_notes_folder', columns: {#folderId})
+@TableIndex(name: 'idx_notes_deleted_at', columns: {#deletedAt})
+@DataClassName('NoteRow')
+class NoteRows extends Table {
+  @override
+  String get tableName => 'notes';
+
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  TextColumn get folderId => text().nullable().references(FolderRows, #id, onDelete: KeyAction.setNull)();
+  BoolColumn get pinned => boolean().withDefault(const Constant(false))();
+  IntColumn get colorIndex => integer().withDefault(const Constant(0))();
+  TextColumn get authorId => text().withDefault(const Constant(''))();
+  IntColumn get revision => integer().withDefault(const Constant(0))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  /// Có giá trị = ghi chú trong thùng rác (xóa mềm).
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+  TextColumn get deletedBy => text().withDefault(const Constant(''))();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('NoteBlockRow')
+class NoteBlockRows extends Table {
+  @override
+  String get tableName => 'note_blocks';
+
+  TextColumn get noteId => text().references(NoteRows, #id, onDelete: KeyAction.cascade)();
+  IntColumn get position => integer()();
+  TextColumn get blockId => text()();
+  IntColumn get kind => integer()();
+  TextColumn get body => text().withDefault(const Constant(''))();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
+  @override
+  Set<Column> get primaryKey => {noteId, blockId};
+}
+
+@TableIndex(name: 'idx_note_tags_tag', columns: {#tagId})
+@DataClassName('NoteTagRow')
+class NoteTagRows extends Table {
+  @override
+  String get tableName => 'note_tags';
+
+  TextColumn get noteId => text().references(NoteRows, #id, onDelete: KeyAction.cascade)();
+  TextColumn get tagId => text().references(TagRows, #id, onDelete: KeyAction.cascade)();
+  @override
+  Set<Column> get primaryKey => {noteId, tagId};
+}
+
+/// Chỉ mẫu của team (do người dùng lưu); mẫu có sẵn nằm trong mã (`builtin_templates.dart`).
+@DataClassName('TemplateRow')
+class TemplateRows extends Table {
+  @override
+  String get tableName => 'templates';
+
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get description => text().withDefault(const Constant(''))();
+  TextColumn get icon => text().withDefault(const Constant(''))();
+  IntColumn get colorIndex => integer().withDefault(const Constant(0))();
+  TextColumn get createdBy => text().withDefault(const Constant(''))();
+  TextColumn get blocksJson => text()();
+  IntColumn get position => integer()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@TableIndex(name: 'idx_events_start_utc', columns: {#startUtc})
+@TableIndex(name: 'idx_events_start_date', columns: {#startDate})
+@DataClassName('EventRow')
+class EventRows extends Table {
+  @override
+  String get tableName => 'events';
+
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  IntColumn get colorIndex => integer().withDefault(const Constant(0))();
+  TextColumn get noteId => text().withDefault(const Constant(''))();
+  IntColumn get revision => integer().withDefault(const Constant(0))();
+  BoolColumn get allDay => boolean()();
+  DateTimeColumn get startDate => dateTime().nullable()();
+  DateTimeColumn get endDate => dateTime().nullable()();
+  DateTimeColumn get startUtc => dateTime().nullable()();
+  DateTimeColumn get endUtc => dateTime().nullable()();
+  TextColumn get tz => text().nullable()();
+
+  /// v2: sự kiện lặp (RFC 5545) cho B1/B2. NULL = không lặp.
+  TextColumn get rrule => text().nullable()();
+  TextColumn get exdates => text().nullable()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@TableIndex(name: 'idx_tasks_due_utc', columns: {#dueUtc})
+@TableIndex(name: 'idx_tasks_due_date', columns: {#dueDate})
+@DataClassName('TaskRow')
+class TaskRows extends Table {
+  @override
+  String get tableName => 'tasks';
+
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
+  IntColumn get revision => integer().withDefault(const Constant(0))();
+  DateTimeColumn get dueDate => dateTime().nullable()();
+  DateTimeColumn get dueUtc => dateTime().nullable()();
+  TextColumn get tz => text().nullable()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('MemberRow')
+class MemberRows extends Table {
+  @override
+  String get tableName => 'members';
+
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get initial => text()();
+  IntColumn get colorIndex => integer().withDefault(const Constant(0))();
+  TextColumn get email => text().nullable()();
+  IntColumn get role => integer()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
