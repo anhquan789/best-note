@@ -103,6 +103,21 @@ void main() {
     expect(c.read(effectiveLocaleProvider).languageCode, 'en');
   });
 
+  testWidgets('ngôn ngữ hệ thống đổi lúc app chạy thì locale hiệu lực đổi theo (khi chọn "Theo máy")', (tester) async {
+    final c = await pump(tester, const LanguagePage());
+    expect(c.read(effectiveLocaleProvider).languageCode, 'vi');
+    tester.platformDispatcher.localesTestValue = const [Locale('ja', 'JP')];
+    tester.platformDispatcher.localeTestValue = const Locale('ja', 'JP');
+    await tester.pump();
+    expect(c.read(effectiveLocaleProvider).languageCode, 'ja');
+    await tester.tap(find.text('English'));
+    await tester.pump();
+    tester.platformDispatcher.localesTestValue = const [Locale('vi', 'VN')];
+    tester.platformDispatcher.localeTestValue = const Locale('vi', 'VN');
+    await tester.pump();
+    expect(c.read(effectiveLocaleProvider).languageCode, 'en', reason: 'lựa chọn rõ ràng thắng ngôn ngữ máy');
+  });
+
   testWidgets('chữ 200% không tràn, mục chạm ≥ 44dp', (tester) async {
     await pump(tester, const SettingsPage(), scale: 2);
     expect(tester.takeException(), isNull);

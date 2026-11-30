@@ -1,6 +1,6 @@
 import 'dart:ui' show Locale;
 
-import 'package:flutter/material.dart' show ThemeMode, WidgetsBinding;
+import 'package:flutter/material.dart' show ThemeMode, WidgetsBinding, WidgetsBindingObserver;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Tùy chọn người dùng trên máy này (giao diện, ngôn ngữ). Đổi là áp dụng ngay, không cần mạng.
@@ -26,8 +26,20 @@ class LanguageChoiceNotifier extends Notifier<LanguageChoice> {
 
 final languageChoiceProvider = NotifierProvider<LanguageChoiceNotifier, LanguageChoice>(LanguageChoiceNotifier.new);
 
-/// Ngôn ngữ của máy (thay được trong test).
-final deviceLocaleProvider = Provider<Locale>((ref) => WidgetsBinding.instance.platformDispatcher.locale);
+/// Ngôn ngữ của máy; cập nhật khi người dùng đổi ngôn ngữ hệ thống lúc app đang chạy (didChangeLocales).
+class DeviceLocaleNotifier extends Notifier<Locale> with WidgetsBindingObserver {
+  @override
+  Locale build() {
+    final binding = WidgetsBinding.instance..addObserver(this);
+    ref.onDispose(() => binding.removeObserver(this));
+    return binding.platformDispatcher.locale;
+  }
+
+  @override
+  void didChangeLocales(List<Locale>? locales) => state = WidgetsBinding.instance.platformDispatcher.locale;
+}
+
+final deviceLocaleProvider = NotifierProvider<DeviceLocaleNotifier, Locale>(DeviceLocaleNotifier.new);
 
 const supportedLanguageCodes = ['vi', 'en', 'ja'];
 
