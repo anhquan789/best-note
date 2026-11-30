@@ -8,13 +8,20 @@ abstract class MembersRepository {
   Future<List<Member>> load();
   Future<List<PendingInvite>> loadPending();
 
-  /// Ghi vai trò mới. Ném [MemberException] nếu bị từ chối (mất quyền, thành viên đã rời…).
-  Future<void> setRole(String id, WorkspaceRole role);
+  /// So sánh-và-đặt: ghi vai trò [to] CHỈ khi vai trò hiện tại đúng là [expected] (người dùng đã thấy vai trò đó).
+  /// Khác thì ném [MemberException.conflict] kèm thành viên ở bản mới; từ chối khác (mất quyền, đã rời…) ném [MemberException].
+  Future<void> setRole(String id, {required WorkspaceRole expected, required WorkspaceRole to});
 }
 
 class MemberException implements Exception {
-  const MemberException(this.message);
+  const MemberException(this.message) : remote = null;
+
+  /// Vai trò đã bị đổi ở nơi khác; [remote] là thành viên ở bản mới nhất.
+  MemberException.conflict(Member this.remote) : message = 'Vai trò của ${remote.name} vừa được đổi thành ${remote.role.label}';
   final String message;
+  final Member? remote;
+
+  bool get isConflict => remote != null;
   @override
   String toString() => message;
 }

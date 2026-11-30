@@ -43,10 +43,19 @@ class FakeMembersRepository implements MembersRepository {
   }
 
   @override
-  Future<void> setRole(String id, WorkspaceRole role) async {
+  Future<void> setRole(String id, {required WorkspaceRole expected, required WorkspaceRole to}) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     final items = _items ?? await load();
-    if (!items.any((m) => m.id == id)) throw const MemberException('Thành viên này không còn trong không gian làm việc');
+    final cur = items.where((m) => m.id == id).firstOrNull;
+    if (cur == null) throw const MemberException('Thành viên này không còn trong không gian làm việc');
+    if (cur.role != expected) throw MemberException.conflict(cur);
+    _items = [for (final m in items) m.id == id ? m.copyWith(role: to) : m];
+  }
+
+  /// Giả lập người khác đổi vai trò ở nơi khác (dùng trong test và để thử xung đột).
+  void changeElsewhere(String id, WorkspaceRole role) {
+    final items = _items;
+    if (items == null) return;
     _items = [for (final m in items) m.id == id ? m.copyWith(role: role) : m];
   }
 }

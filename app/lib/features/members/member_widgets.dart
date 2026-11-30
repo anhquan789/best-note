@@ -165,7 +165,7 @@ class MemberRow extends StatelessWidget {
                 child: Text(MembersStrings.me, style: ts(t.primary, 12, w: FontWeight.w700)),
               ),
             ]),
-            Text(member.email, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.3)),
+            if (member.email != null) Text(member.email!, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.3)),
           ]),
         ),
         const SizedBox(width: 8),

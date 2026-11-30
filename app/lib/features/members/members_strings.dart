@@ -5,6 +5,7 @@ abstract final class MembersStrings {
   static const rolesTooltip = 'Vai trò và quyền';
   static const offlineBanner = 'Ngoại tuyến — đây là bản đã tải gần nhất, có thể đã cũ';
   static const searchHint = 'Tìm tên hoặc email';
+  static const searchHintName = 'Tìm tên';
   static const all = 'Tất cả';
   static const pending = 'Đang chờ phản hồi';
   static const me = 'Bạn';

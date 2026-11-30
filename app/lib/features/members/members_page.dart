@@ -53,15 +53,16 @@ class _MembersPageState extends ConsumerState<MembersPage> {
     try {
       final old = await ref.read(membersProvider.notifier).setRole(m.id, picked);
       if (!mounted) return;
-      _toast(MembersStrings.roleChanged(m.name, picked.label), action: SnackBarAction(label: MembersStrings.undo, onPressed: () => _undo(m.id, old)));
+      _toast(MembersStrings.roleChanged(m.name, picked.label), action: SnackBarAction(label: MembersStrings.undo, onPressed: () => _undo(m.id, old, picked)));
     } on MemberException catch (e) {
       if (mounted) _toast(e.message);
     }
   }
 
-  Future<void> _undo(String id, WorkspaceRole old) async {
+  /// Hoàn tác chỉ khi vai trò vẫn là [applied] (vai trò mình vừa đặt); đã bị người khác đổi thì báo xung đột, không đè.
+  Future<void> _undo(String id, WorkspaceRole old, WorkspaceRole applied) async {
     try {
-      await ref.read(membersProvider.notifier).setRole(id, old);
+      await ref.read(membersProvider.notifier).setRole(id, old, expected: applied);
     } on MemberException catch (e) {
       if (mounted) _toast(e.message);
     }
@@ -92,7 +93,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
       final qf = foldText(_q.text.trim()).text;
       final shown = [
         for (final m in all)
-          if ((_filter == null || m.role == _filter) && (qf.isEmpty || foldText('${m.name} ${m.email}').text.contains(qf))) m,
+          if ((_filter == null || m.role == _filter) && (qf.isEmpty || foldText('${m.name} ${role.canAdmin ? m.email ?? '' : ''}').text.contains(qf))) m,
       ];
       final alone = all.length == 1 && all.first.id == meId;
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -203,7 +204,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
               child: Row(children: [
                 AppIcon.sm('search', color: t.ink3),
                 const SizedBox(width: 8),
-                Expanded(child: TextField(controller: _q, style: ts(t.ink, 16), decoration: InputDecoration.collapsed(hintText: MembersStrings.searchHint, hintStyle: ts(t.ink3, 16)))),
+                Expanded(child: TextField(controller: _q, style: ts(t.ink, 16), decoration: InputDecoration.collapsed(hintText: role.canAdmin ? MembersStrings.searchHint : MembersStrings.searchHintName, hintStyle: ts(t.ink3, 16)))),
               ]),
             ),
           ),
