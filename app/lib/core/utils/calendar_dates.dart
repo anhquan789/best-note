@@ -1,0 +1,27 @@
+/// Tiện ích tính toán ngày cho lịch (không có chữ hiển thị — nhãn nằm ở `calendar_labels.dart`).
+/// Ngày đầu tuần là tham số `firstDay` theo `DateTime.weekday` (mặc định Thứ Hai, NFR-012).
+/// TODO(prefs): lấy `firstDay` từ cài đặt vùng (`region.firstDay`).
+DateTime dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
+
+bool sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
+
+DateTime addDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
+
+/// Ngày đầu tháng của tháng cách [d] [n] tháng.
+DateTime addMonths(DateTime d, int n) => DateTime(d.year, d.month + n, 1);
+
+DateTime firstOfMonth(DateTime d) => DateTime(d.year, d.month, 1);
+
+int daysInMonth(DateTime d) => DateTime(d.year, d.month + 1, 0).day;
+
+/// Ngày đầu tuần ([firstDay], mặc định Thứ Hai) của tuần chứa [d].
+DateTime weekStart(DateTime d, {int firstDay = DateTime.monday}) => addDays(dayOf(d), -((d.weekday - firstDay) % 7));
+
+/// `DateTime.weekday` của cột [col] (0 = cột đầu) khi tuần bắt đầu từ [firstDay].
+int weekdayOfColumn(int col, {int firstDay = DateTime.monday}) => (firstDay - 1 + col) % 7 + 1;
+
+/// 42 ngày (6 tuần) hiển thị cho tháng của [month], bắt đầu từ [firstDay].
+List<DateTime> monthGrid(DateTime month, {int firstDay = DateTime.monday}) {
+  final start = weekStart(firstOfMonth(month), firstDay: firstDay);
+  return [for (var i = 0; i < 42; i++) addDays(start, i)];
+}

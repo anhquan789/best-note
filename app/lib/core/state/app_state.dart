@@ -1,6 +1,9 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/workspace_role.dart';
+import '../utils/calendar_labels.dart';
 
 /// TODO(M1): nối với connectivity_plus; hiện mặc định có mạng và test có thể ghi đè.
 class OfflineNotifier extends Notifier<bool> {
@@ -32,3 +35,14 @@ extension WorkspaceRolePermissions on WorkspaceRole {
 
 /// Đồng hồ có thể thay trong test (hạn thùng rác, v.v.).
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Múi giờ IANA của người xem. TODO(prefs): lấy từ thiết bị (flutter_timezone) và cài đặt vùng; hiện cố định để test ổn định.
+final viewerTzProvider = Provider<String>((ref) => 'Asia/Ho_Chi_Minh');
+
+/// Ngôn ngữ giao diện. TODO(i18n): nối với cài đặt ngôn ngữ (vi/en/ja) và ngôn ngữ máy.
+final localeProvider = Provider<Locale>((ref) => const Locale('vi'));
+
+/// Ngày đầu tuần theo `DateTime.weekday`. TODO(prefs): theo cài đặt vùng; mặc định Thứ Hai.
+final firstDayProvider = Provider<int>((ref) => DateTime.monday);
+
+final calendarLabelsProvider = Provider<CalendarLabels>((ref) => CalendarLabels(ref.watch(localeProvider)));

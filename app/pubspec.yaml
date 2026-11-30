@@ -37,6 +37,7 @@ dependencies:
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.4
   flutter_svg: ^2.5.1
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:
