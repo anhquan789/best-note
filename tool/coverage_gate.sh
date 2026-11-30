@@ -25,7 +25,7 @@ DIFF_TEXT="$diff_text" python3 - "$lcov" "$threshold" <<'PY'
 import os, re, sys
 
 lcov_path, threshold = sys.argv[1], float(sys.argv[2])
-GENERATED = re.compile(r'(\.g\.dart|\.freezed\.dart|\.drift\.dart|\.gr\.dart|\.mocks\.dart)$|/generated/|/gen/')
+GENERATED = re.compile(r'(\.g\.dart|\.freezed\.dart|\.drift\.dart|\.steps\.dart|\.gr\.dart|\.mocks\.dart)$|/generated/|/gen/')
 
 # Dòng mới thêm theo từng file (từ diff -U0).
 added, cur = {}, None
