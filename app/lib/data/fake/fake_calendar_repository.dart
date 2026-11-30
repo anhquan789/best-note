@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../core/utils/zoned_time.dart';
 import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
 
@@ -19,15 +20,11 @@ class FakeCalendarRepository implements CalendarRepository {
     final today = DateTime(around.year, around.month, around.day);
     final from = DateTime(today.year, today.month - 2, 1), to = DateTime(today.year, today.month + 3, 0);
     if (scenario == FakeCalendarScenario.empty) return CalendarData(events: const [], from: from, to: to);
-    DateTime at(int dayOffset, int h, [int m = 0]) => DateTime(today.year, today.month, today.day + dayOffset, h, m);
-    CalendarEvent ev(String id, String title, int day, int h, int mins, int color, {bool allDay = false, int days = 1}) => CalendarEvent(
-          id: id,
-          title: title,
-          start: allDay ? at(day, 0) : at(day, h),
-          end: allDay ? at(day + days, 0) : at(day, h).add(Duration(minutes: mins)),
-          allDay: allDay,
-          colorIndex: color,
-        );
+    const zone = 'Asia/Ho_Chi_Minh';
+    DateTime at(int dayOffset, int h, [int m = 0]) => utcFromWall(DateTime(today.year, today.month, today.day + dayOffset, h, m), zone);
+    CalendarEvent ev(String id, String title, int day, int h, int mins, int color, {bool allDay = false, int days = 1}) => allDay
+        ? CalendarEvent.allDay(id: id, title: title, startDate: DateTime(today.year, today.month, today.day + day), endDate: DateTime(today.year, today.month, today.day + day + days - 1), colorIndex: color)
+        : CalendarEvent.timed(id: id, title: title, startUtc: at(day, h), endUtc: at(day, h).add(Duration(minutes: mins)), tz: zone, colorIndex: color);
     return CalendarData(from: from, to: to, events: [
       ev('e1', 'Họp kế hoạch quý 4', 0, 9, 90, 0),
       ev('e2', 'Khách hàng Nhật: demo', 0, 14, 60, 2),

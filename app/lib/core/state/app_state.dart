@@ -32,3 +32,6 @@ extension WorkspaceRolePermissions on WorkspaceRole {
 
 /// Đồng hồ có thể thay trong test (hạn thùng rác, v.v.).
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Múi giờ IANA của người xem. TODO(prefs): lấy từ thiết bị (flutter_timezone) và cài đặt vùng; hiện cố định để test ổn định.
+final viewerTzProvider = Provider<String>((ref) => 'Asia/Ho_Chi_Minh');

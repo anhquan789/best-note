@@ -106,6 +106,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final data = ref.watch(calendarProvider);
+    final tz = ref.watch(viewerTzProvider);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final calendar = data.asData?.value;
@@ -150,10 +151,10 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                 child: PageView.builder(
                   controller: _pages,
                   onPageChanged: _onPage,
-                  itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
+                  itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
                 ),
               ),
-              _Drawer(day: _selected, calendar: calendar!, canEdit: canEdit, onOpenDay: () => _toast('Màn ngày sẽ có ở bước sau'), onAdd: () => _toast('Tạo sự kiện sẽ có ở bước sau')),
+              _Drawer(day: _selected, tz: tz, calendar: calendar!, canEdit: canEdit, onOpenDay: () => _toast('Màn ngày sẽ có ở bước sau'), onAdd: () => _toast('Tạo sự kiện sẽ có ở bước sau')),
             ],
           ]),
           if (state == null && canEdit)
@@ -298,8 +299,9 @@ class _TitleRow extends StatelessWidget {
 }
 
 class _MonthPage extends StatelessWidget {
-  const _MonthPage({required this.month, required this.today, required this.selected, required this.calendar, required this.onSelect});
+  const _MonthPage({required this.month, required this.tz, required this.today, required this.selected, required this.calendar, required this.onSelect});
   final DateTime month, today, selected;
+  final String tz;
   final CalendarData calendar;
   final ValueChanged<DateTime> onSelect;
 
@@ -331,7 +333,7 @@ class _MonthPage extends StatelessWidget {
                           month: month,
                           today: today,
                           selected: selected,
-                          events: far ? const [] : calendar.on(days[r * 7 + col]),
+                          events: far ? const [] : calendar.on(days[r * 7 + col], tz: tz),
                           far: far,
                           onTap: () => onSelect(days[r * 7 + col]),
                         ),
@@ -406,8 +408,9 @@ class _DayCell extends StatelessWidget {
 }
 
 class _Drawer extends StatelessWidget {
-  const _Drawer({required this.day, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
+  const _Drawer({required this.day, required this.tz, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
   final DateTime day;
+  final String tz;
   final CalendarData calendar;
   final bool canEdit;
   final VoidCallback onOpenDay, onAdd;
@@ -417,7 +420,7 @@ class _Drawer extends StatelessWidget {
     final t = context.tokens;
     final palette = t.eventColors;
     final loaded = calendar.loaded(day);
-    final events = loaded ? calendar.on(day) : const <CalendarEvent>[];
+    final events = loaded ? calendar.on(day, tz: tz) : const <CalendarEvent>[];
     final count = events.isEmpty ? 'Không có sự kiện' : '${events.length} sự kiện';
     final calendarEmpty = calendar.events.isEmpty;
     return Container(
@@ -469,7 +472,7 @@ class _Drawer extends StatelessWidget {
                         for (final e in events)
                           Semantics(
                             button: true,
-                            label: '${e.title}, ${e.allDay ? 'cả ngày' : '${hm(e.start)} đến ${hm(e.end)}'}',
+                            label: '${e.title}, ${e.allDay ? 'cả ngày' : '${hm(e.startIn(tz))} đến ${hm(e.endIn(tz))}'}',
                             child: GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: onOpenDay,
@@ -483,7 +486,7 @@ class _Drawer extends StatelessWidget {
                                     Expanded(
                                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                         Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.3)),
-                                        Text(e.allDay ? 'Cả ngày' : '${hm(e.start)} – ${hm(e.end)}', style: ts(t.ink3, 12)),
+                                        Text(e.allDay ? 'Cả ngày' : '${hm(e.startIn(tz))} – ${hm(e.endIn(tz))}', style: ts(t.ink3, 12)),
                                       ]),
                                     ),
                                   ]),
