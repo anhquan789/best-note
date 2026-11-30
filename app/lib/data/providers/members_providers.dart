@@ -1,0 +1,93 @@
+import 'package:flutter/foundation.dart' show kReleaseMode, visibleForTesting;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/models/workspace_role.dart';
+import '../../core/state/app_state.dart';
+import '../fake/fake_members_repository.dart';
+import '../models/member.dart';
+import '../repositories/members_repository.dart';
+
+/// Bản release phải nối repository thật (M1); chỉ debug/test dùng bản giả.
+final membersRepositoryProvider = Provider<MembersRepository>((ref) {
+  if (kReleaseMode) throw UnimplementedError('MembersRepository thật chưa được nối (M1). Ghi đè membersRepositoryProvider.');
+  return FakeMembersRepository();
+});
+
+/// Id của người đang dùng app. TODO(M1): lấy từ Firebase Auth uid.
+final meIdProvider = Provider<String>((ref) => FakeMembersRepository.meId);
+
+/// Vai trò [actor] được phép gán cho [target] đang giữ [from]? Chủ sở hữu không đổi được qua đây (dùng "Chuyển quyền chủ sở hữu").
+/// Chủ sở hữu: admin, editor, commenter, viewer. Quản trị viên: chỉ editor, commenter, viewer và chỉ cho người đang ở các vai trò đó.
+bool canAssign(WorkspaceRole actor, WorkspaceRole from, WorkspaceRole to) {
+  if (from == WorkspaceRole.owner || to == WorkspaceRole.owner) return false;
+  if (actor == WorkspaceRole.owner) return true;
+  if (actor == WorkspaceRole.admin) return from != WorkspaceRole.admin && to != WorkspaceRole.admin;
+  return false;
+}
+
+/// Có hiện nút đổi vai trò cho [target] không (không phải mình, có ít nhất một vai trò gán được).
+bool canChangeRole(WorkspaceRole actor, String meId, Member target) =>
+    target.id != meId && WorkspaceRole.values.any((r) => r != target.role && canAssign(actor, target.role, r));
+
+/// Danh sách thành viên: NGUỒN DUY NHẤT cho màn Thành viên. Email chỉ có với Chủ sở hữu/Quản trị viên (các vai trò khác chỉ thấy tên).
+/// Cập nhật lạc quan, hoàn lại khi lỗi và phát hiện xung đột như `CalendarNotifier`.
+class MembersNotifier extends AsyncNotifier<List<Member>> {
+  @override
+  Future<List<Member>> build() async {
+    final canAdmin = ref.watch(currentRoleProvider.select((r) => r.canAdmin));
+    final all = await ref.watch(membersRepositoryProvider).load();
+    return canAdmin ? all : [for (final m in all) m.withoutEmail()];
+  }
+
+  List<Member> get _items => state.asData?.value ?? const [];
+
+  /// Đổi vai trò của [id] sang [to]; trả vai trò cũ (để "Hoàn tác"). [expected] là vai trò người dùng đã thấy (mặc định: đang có).
+  /// Vai trò đã bị đổi ở nơi khác: ném [MemberException.conflict] và danh sách quay về bản mới. Hoàn tác truyền
+  /// `expected: vai trò vừa đặt` nên không bao giờ đè lên vai trò mới hơn. Quyền kiểm ở đây, Security Rules mới là chốt chặn thật.
+  Future<WorkspaceRole> setRole(String id, WorkspaceRole to, {WorkspaceRole? expected}) async {
+    final actor = ref.read(currentRoleProvider);
+    final target = _items.where((m) => m.id == id).firstOrNull;
+    if (target == null) throw const MemberException('Thành viên này không còn trong không gian làm việc');
+    if (id == ref.read(meIdProvider)) throw const MemberException('Bạn không thể đổi vai trò của chính mình');
+    final seen = expected ?? target.role;
+    if (!canAssign(actor, seen, to)) throw const MemberException('Bạn không có quyền đặt vai trò này');
+    final optimistic = target.copyWith(role: to);
+    _swap(target, optimistic);
+    try {
+      await ref.read(membersRepositoryProvider).setRole(id, expected: seen, to: to);
+    } on MemberException catch (e) {
+      _swap(optimistic, e.remote == null ? target : _keepEmailPolicy(e.remote!));
+      rethrow;
+    } catch (_) {
+      _swap(optimistic, target);
+      throw const MemberException('Không đổi được vai trò. Kiểm tra mạng rồi thử lại.');
+    }
+    return seen;
+  }
+
+  /// Chỉ cho test: mô phỏng đồng bộ đưa về vai trò mới của [id] trong lúc một thao tác đang chờ.
+  @visibleForTesting
+  void debugApplyRemote(String id, WorkspaceRole role) =>
+      state = AsyncData([for (final m in _items) m.id == id ? m.copyWith(role: role) : m]);
+
+  Member _keepEmailPolicy(Member m) => ref.read(currentRoleProvider).canAdmin ? m : m.withoutEmail();
+
+  /// Thay [expected] bằng [replacement] CHỈ khi trong danh sách hiện tại thành viên đó vẫn đúng là [expected] (cùng đối tượng).
+  /// Nếu trong lúc chờ có thay đổi khác lên thành viên này (đồng bộ về bản mới, đổi tiếp) thì giữ bản hiện tại, không hoàn lại nhầm.
+  void _swap(Member expected, Member replacement) {
+    final cur = state.asData?.value;
+    if (cur == null) return;
+    final now = cur.where((m) => m.id == expected.id).firstOrNull;
+    if (!identical(now, expected)) return;
+    state = AsyncData([for (final m in cur) m.id == expected.id ? replacement : m]);
+  }
+}
+
+final membersProvider = AsyncNotifierProvider<MembersNotifier, List<Member>>(MembersNotifier.new, retry: (_, _) => null);
+
+/// Lời mời đang chờ (có email người được mời): chỉ Chủ sở hữu/Quản trị viên; vai trò khác nhận danh sách rỗng ngay tại tầng dữ liệu.
+/// Security Rules mới là chốt chặn thật.
+final pendingInvitesProvider = FutureProvider<List<PendingInvite>>((ref) async {
+  if (!ref.watch(currentRoleProvider.select((r) => r.canAdmin))) return const [];
+  return ref.watch(membersRepositoryProvider).loadPending();
+});
