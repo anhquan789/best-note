@@ -34,7 +34,7 @@ void main() {
     test('lần lặp trải ra trong khoảng đang xem qua CalendarData.on', () async {
       await repo.createEvent(_at('cu', DateTime.utc(2026, 11, 2, 3), rrule: 'FREQ=WEEKLY'));
       final data = await repo.load(around);
-      expect(data.on(DateTime(2026, 11, 23), viewerTz: 'Asia/Ho_Chi_Minh').map((e) => e.id), ['cu']);
+      expect(data.on(DateTime(2026, 11, 23), tz: 'Asia/Ho_Chi_Minh').map((e) => e.id), ['cu']);
     });
   });
 }
