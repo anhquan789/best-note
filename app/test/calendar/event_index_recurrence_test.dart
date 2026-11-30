@@ -25,7 +25,8 @@ void main() {
       expect(e.isRecurring, isTrue);
       expect(e.isOccurrence, isFalse);
       final c = e.copyWith(title: 'đổi tên');
-      expect((c.rrule, c.exdates, c.isRecurring), ('FREQ=WEEKLY', [DateTime.utc(2026, 10, 12, 2)], true));
+      expect((c.rrule, c.isRecurring), ('FREQ=WEEKLY', true));
+      expect(c.exdates, [DateTime.utc(2026, 10, 12, 2)]);
       expect(timed('b', DateTime(2026, 10, 5, 9)).isRecurring, isFalse);
       expect(timed('b', DateTime(2026, 10, 5, 9)).exdates, isEmpty);
     });
