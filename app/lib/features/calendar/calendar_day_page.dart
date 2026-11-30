@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
+import '../../core/state/now.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/calendar_labels.dart';
@@ -51,7 +52,6 @@ class _DayView extends ConsumerStatefulWidget {
 }
 
 class _DayViewState extends ConsumerState<_DayView> {
-  late final DateTime _today;
   late DateTime _selected;
   late final ScrollController _scroll;
   bool _scrolled = false;
@@ -59,8 +59,7 @@ class _DayViewState extends ConsumerState<_DayView> {
   @override
   void initState() {
     super.initState();
-    _today = dayOf(ref.read(clockProvider)());
-    _selected = dayOf(widget.initialDay ?? _today);
+    _selected = dayOf(widget.initialDay ?? ref.read(nowProvider));
     _scroll = ScrollController();
   }
 
@@ -74,8 +73,11 @@ class _DayViewState extends ConsumerState<_DayView> {
 
   void _shift(int n) => setState(() => _selected = addDays(_selected, n));
 
+  /// "Hôm nay" và "bây giờ" lấy từ [nowProvider] (cập nhật mỗi phút, qua nửa đêm đổi ngày).
+  DateTime get _today => dayOf(ref.read(nowProvider));
+
   int _nowMinutes() {
-    final n = ref.read(clockProvider)();
+    final n = ref.read(nowProvider);
     return n.hour * 60 + n.minute;
   }
 
@@ -102,6 +104,11 @@ class _DayViewState extends ConsumerState<_DayView> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    ref.watch(nowProvider);
+    // Qua nửa đêm: nếu đang xem đúng "hôm nay" cũ thì theo sang ngày mới; đang xem ngày khác thì giữ nguyên.
+    ref.listen(nowProvider, (prev, next) {
+      if (prev != null && !sameDay(prev, next) && sameDay(_selected, prev)) setState(() => _selected = dayOf(next));
+    });
     final data = ref.watch(calendarProvider);
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
@@ -353,7 +360,7 @@ class _Timeline extends StatelessWidget {
                     left: gw - 5,
                     right: 0,
                     top: nowMinutes / 60 * hh - 4,
-                    child: ExcludeSemantics(child: Row(children: [Container(width: 10, height: 10, decoration: BoxDecoration(color: t.danger, shape: BoxShape.circle)), Expanded(child: Container(height: 2, color: t.danger))])),
+                    child: ExcludeSemantics(child: Row(key: const ValueKey('now-line'), children: [Container(width: 10, height: 10, decoration: BoxDecoration(color: t.danger, shape: BoxShape.circle)), Expanded(child: Container(height: 2, color: t.danger))])),
                   ),
               ]),
             );
