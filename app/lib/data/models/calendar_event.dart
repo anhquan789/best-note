@@ -7,19 +7,19 @@ import '../../core/utils/zoned_time.dart';
 /// - Có giờ ([CalendarEvent.timed]): thời điểm UTC [startUtc] đến [endUtc] (loại trừ) kèm tên múi giờ IANA [tz]
 ///   của sự kiện; giờ hiển thị đổi theo múi giờ người xem.
 class CalendarEvent {
-  const CalendarEvent._({required this.id, required this.title, required this.colorIndex, required this.noteId, this.revision = 0, this.startDate, this.endDate, this.startUtc, this.endUtc, this.tz});
+  const CalendarEvent._({required this.id, required this.title, required this.colorIndex, required this.noteId, this.revision = 0, this.startDate, this.endDate, this.startUtc, this.endUtc, this.tz, this.rrule, this.exdates = const []});
 
-  factory CalendarEvent.allDay({required String id, required String title, required DateTime startDate, DateTime? endDate, int colorIndex = 0, String noteId = '', int revision = 0}) {
+  factory CalendarEvent.allDay({required String id, required String title, required DateTime startDate, DateTime? endDate, int colorIndex = 0, String noteId = '', int revision = 0, String? rrule, List<DateTime> exdates = const []}) {
     DateTime plain(DateTime d) => DateTime.utc(d.year, d.month, d.day);
     final s = plain(startDate), e = plain(endDate ?? startDate);
     assert(!e.isBefore(s), 'endDate (bao gồm) không được trước startDate');
-    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startDate: s, endDate: e.isBefore(s) ? s : e);
+    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startDate: s, endDate: e.isBefore(s) ? s : e, rrule: rrule, exdates: exdates);
   }
 
-  factory CalendarEvent.timed({required String id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, String noteId = '', int revision = 0}) {
+  factory CalendarEvent.timed({required String id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, String noteId = '', int revision = 0, String? rrule, List<DateTime> exdates = const []}) {
     final s = startUtc.toUtc(), e = endUtc.toUtc();
     assert(!e.isBefore(s), 'endUtc không được trước startUtc');
-    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startUtc: s, endUtc: e.isBefore(s) ? s : e, tz: tz);
+    return CalendarEvent._(id: id, title: title, colorIndex: colorIndex, noteId: noteId, revision: revision, startUtc: s, endUtc: e.isBefore(s) ? s : e, tz: tz, rrule: rrule, exdates: exdates);
   }
 
   final String id, title, noteId;
@@ -31,12 +31,18 @@ class CalendarEvent {
   final DateTime? startDate, endDate, startUtc, endUtc;
   final String? tz;
 
+  /// Luật lặp RFC 5545 (khung khai báo, bước ĐỎ).
+  final String? rrule;
+  final List<DateTime> exdates;
+  bool get isRecurring => throw UnimplementedError('isRecurring');
+  bool get isOccurrence => throw UnimplementedError('isOccurrence');
+
   bool get allDay => startDate != null;
 
   /// Bản sao đổi tên, màu, ghi chú gắn hoặc revision (giữ nguyên dạng cả ngày/có giờ và thời gian).
   CalendarEvent copyWith({String? title, int? colorIndex, String? noteId, int? revision}) => allDay
-      ? CalendarEvent.allDay(id: id, title: title ?? this.title, startDate: startDate!, endDate: endDate, colorIndex: colorIndex ?? this.colorIndex, noteId: noteId ?? this.noteId, revision: revision ?? this.revision)
-      : CalendarEvent.timed(id: id, title: title ?? this.title, startUtc: startUtc!, endUtc: endUtc!, tz: tz!, colorIndex: colorIndex ?? this.colorIndex, noteId: noteId ?? this.noteId, revision: revision ?? this.revision);
+      ? CalendarEvent.allDay(id: id, title: title ?? this.title, startDate: startDate!, endDate: endDate, colorIndex: colorIndex ?? this.colorIndex, noteId: noteId ?? this.noteId, revision: revision ?? this.revision, rrule: rrule, exdates: exdates)
+      : CalendarEvent.timed(id: id, title: title ?? this.title, startUtc: startUtc!, endUtc: endUtc!, tz: tz!, colorIndex: colorIndex ?? this.colorIndex, noteId: noteId ?? this.noteId, revision: revision ?? this.revision, rrule: rrule, exdates: exdates);
 
   /// Giờ bắt đầu / kết thúc theo đồng hồ tường của múi giờ người xem [viewerTz]; chỉ dùng cho sự kiện có giờ.
   DateTime startIn(String viewerTz) => wallTime(startUtc!, viewerTz);
@@ -100,7 +106,7 @@ class EventIndex {
 
   static int _key(DateTime d) => DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
 
-  factory EventIndex.build(CalendarData data, String tz) {
+  factory EventIndex.build(CalendarData data, String tz, {int maxOccurrencesPerEvent = 1000}) {
     final by = <int, List<CalendarEvent>>{};
     final lo = _key(data.from), hi = _key(data.to);
     for (final e in data.events) {
