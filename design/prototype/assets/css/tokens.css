@@ -13,7 +13,8 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
   --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:999px;
   --touch: 48px;                                   /* NFR-020: ≥ 44pt iOS / 48dp Android */
-  --cal-hour-h: 64px; --cal-gutter-w: 48px;       /* lưới giờ lịch ngày/tuần */
+  --cal-hour-h: 64px; --cal-gutter-w: 48px;       /* lưới giờ lịch ngày */
+  --cal-hour-h-dense: 56px; --cal-gutter-w-dense: 40px; /* lưới giờ lịch tuần (7 cột) */
   --safe-top: 0px; --safe-bottom: 0px;             /* lab đặt theo thiết bị */
 
   --ease: cubic-bezier(.2,.8,.2,1);

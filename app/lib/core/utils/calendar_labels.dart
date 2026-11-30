@@ -39,6 +39,13 @@ class CalendarLabels {
         _ => '${dowLong(d.weekday)}, ${d.day}/${d.month}',
       };
 
+  /// "26/10 – 1/11/2026" / "Oct 26 – Nov 1, 2026" / "2026年10月26日〜11月1日" cho tuần từ [a] đến [b].
+  String weekTitle(DateTime a, DateTime b) => switch (_code) {
+        'en' => '${_enShort[a.month - 1]} ${a.day} – ${_enShort[b.month - 1]} ${b.day}, ${b.year}',
+        'ja' => '${a.year}年${a.month}月${a.day}日〜${b.month}月${b.day}日',
+        _ => '${a.day}/${a.month} – ${b.day}/${b.month}/${b.year}',
+      };
+
   /// Giờ 24 giờ "09:05".
   String hm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 
@@ -72,5 +79,6 @@ class CalendarLabels {
         _ => 'sau ${duration(mins)}',
       };
 
+  static const _enShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   static const _enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 }

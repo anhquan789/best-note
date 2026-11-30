@@ -116,10 +116,10 @@ void main() {
     expect(find.textContaining('09:00 – 10:30'), findsOneWidget);
   });
 
-  testWidgets('thanh chuyển: đang ở Ngày; chạm Tuần báo chưa có; Tháng đi tới /calendar', (tester) async {
+  testWidgets('thanh chuyển: đang ở Ngày; chạm Danh sách báo chưa có', (tester) async {
     await pump(tester);
     expect(find.text('Ngày'), findsOneWidget);
-    await tester.tap(find.text('Tuần'));
+    await tester.tap(find.text('Danh sách'));
     await tester.pump();
     expect(find.text('Màn này sẽ có ở bước sau'), findsOneWidget);
   });

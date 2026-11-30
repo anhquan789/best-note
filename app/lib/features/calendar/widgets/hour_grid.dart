@@ -1,0 +1,202 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/app_widgets.dart';
+import '../../../core/utils/calendar_dates.dart';
+import '../../../core/utils/calendar_labels.dart';
+import '../../../data/models/calendar_event.dart';
+import '../day_layout.dart';
+
+/// Lưới giờ dùng chung cho lịch ngày (1 cột, có giờ trong khối) và lịch tuần (7 cột, chỉ tiêu đề).
+/// Gồm: hàng tiêu đề ngày (tuỳ chọn), hàng "Cả ngày", phần cuộn có các vạch giờ, khối sự kiện chia cột khi chồng nhau
+/// và đường "bây giờ" ở cột hôm nay.
+class HourGrid extends StatelessWidget {
+  const HourGrid({
+    super.key,
+    required this.controller,
+    required this.days,
+    required this.events,
+    required this.tz,
+    required this.labels,
+    required this.today,
+    required this.nowMinutes,
+    this.detail = true,
+    this.dense = false,
+    this.selected,
+    this.onSelectDay,
+  });
+
+  final ScrollController controller;
+  final List<DateTime> days;
+
+  /// Sự kiện của từng ngày, cùng thứ tự với [days].
+  final List<List<CalendarEvent>> events;
+  final String tz;
+  final CalendarLabels labels;
+  final DateTime today;
+  final int nowMinutes;
+
+  /// Hiện giờ trong khối sự kiện (lịch ngày). Lịch tuần chỉ hiện tiêu đề vì cột hẹp.
+  final bool detail;
+
+  /// Lưới nén cho 7 cột: giờ thấp hơn và lề trái hẹp hơn.
+  final bool dense;
+
+  /// Có [onSelectDay] thì hiện hàng tiêu đề ngày và chạm vào để chọn.
+  final DateTime? selected;
+  final ValueChanged<DateTime>? onSelectDay;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    final hh = dense ? AppTokens.calHourHDense : AppTokens.calHourH;
+    final gw = dense ? AppTokens.calGutterWDense : AppTokens.calGutterW;
+    final n = days.length;
+    Color mix(int c) => Color.alphaBlend(palette[c % palette.length].withValues(alpha: .22), t.surface);
+    final anyAllDay = events.any((l) => l.any((e) => e.allDay));
+    final todayCol = days.indexWhere((d) => sameDay(d, today));
+
+    Widget cols(Widget Function(int i) cell) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [SizedBox(width: gw), for (var i = 0; i < n; i++) Expanded(child: cell(i))]);
+
+    return Column(children: [
+      if (onSelectDay != null)
+        Container(
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.line))),
+          child: cols((i) {
+            final d = days[i];
+            final isToday = sameDay(d, today), isSel = selected != null && sameDay(d, selected!);
+            final bg = isToday ? t.accent : (isSel ? t.primary : null);
+            final fg = isToday ? t.ink : (isSel ? t.primaryInk : t.ink);
+            return Semantics(
+              button: true,
+              selected: isSel,
+              label: labels.dayLabel(d),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onSelectDay!(d),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 56),
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(t.ink3, 12, w: FontWeight.w600)),
+                    const SizedBox(height: 2),
+                    Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, 14, w: FontWeight.w600, h: 1))),
+                  ]),
+                ),
+              ),
+            );
+          }),
+        ),
+      if (anyAllDay)
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.line))),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(width: gw, child: Padding(padding: const EdgeInsets.fromLTRB(0, 6, 6, 0), child: Text('Cả ngày', textAlign: TextAlign.right, style: ts(t.ink3, 12, h: 1.2)))),
+            for (var i = 0; i < n; i++)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 1),
+                  child: Column(children: [
+                    for (final e in events[i].where((e) => e.allDay))
+                      Semantics(
+                        label: '${e.title}, cả ngày',
+                        child: Container(
+                          width: double.infinity,
+                          constraints: const BoxConstraints(minHeight: 26),
+                          margin: const EdgeInsets.symmetric(vertical: 2),
+                          decoration: BoxDecoration(color: mix(e.colorIndex), borderRadius: BorderRadius.circular(6)),
+                          child: Row(children: [
+                            Container(width: 3, height: 26, color: palette[e.colorIndex % palette.length]),
+                            const SizedBox(width: 4),
+                            Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 3), child: Text(e.title, maxLines: detail ? null : 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 12, w: FontWeight.w600, h: 1.25)))),
+                          ]),
+                        ),
+                      ),
+                  ]),
+                ),
+              ),
+          ]),
+        ),
+      Expanded(
+        child: SingleChildScrollView(
+          controller: controller,
+          child: LayoutBuilder(builder: (context, c) {
+            final colW = (c.maxWidth - gw) / n;
+            return SizedBox(
+              height: 24 * hh + AppTokens.s4,
+              child: Stack(children: [
+                if (todayCol >= 0) Positioned(left: gw + colW * todayCol, width: colW, top: 0, bottom: 0, child: ColoredBox(color: t.accent.withValues(alpha: .08))),
+                for (var h = 0; h < 24; h++) ...[
+                  Positioned(left: gw, right: 0, top: h * hh, child: Container(height: 1, color: t.line)),
+                  if (h > 0) Positioned(left: 0, width: gw, top: h * hh - 8, child: Padding(padding: const EdgeInsets.only(right: 6), child: Text(labels.hm(DateTime(2000, 1, 1, h)), maxLines: 1, textAlign: TextAlign.right, style: ts(t.ink3, 12, h: 1.2)))),
+                ],
+                for (var i = 0; i < n; i++) Positioned(left: gw + colW * i, top: 0, bottom: 0, child: Container(width: 1, color: t.line)),
+                for (var i = 0; i < n; i++)
+                  for (final s in layoutDay(events[i], days[i], tz: tz))
+                    Positioned(
+                      left: gw + colW * i + colW * s.column / s.columns + 1,
+                      width: colW / s.columns - 2,
+                      top: s.startMin / 60 * hh,
+                      height: (s.endMin - s.startMin) / 60 * hh,
+                      child: _EventBlock(slot: s, tz: tz, labels: labels, detail: detail, fill: mix(s.event.colorIndex), bar: palette[s.event.colorIndex % palette.length]),
+                    ),
+                if (todayCol >= 0)
+                  Positioned(
+                    left: gw - 5,
+                    right: 0,
+                    top: nowMinutes / 60 * hh - 4,
+                    child: ExcludeSemantics(child: Row(key: const ValueKey('now-line'), children: [Container(width: 10, height: 10, decoration: BoxDecoration(color: t.danger, shape: BoxShape.circle)), Expanded(child: Container(height: 2, color: t.danger))])),
+                  ),
+              ]),
+            );
+          }),
+        ),
+      ),
+    ]);
+  }
+}
+
+class _EventBlock extends StatelessWidget {
+  const _EventBlock({required this.slot, required this.tz, required this.labels, required this.detail, required this.fill, required this.bar});
+  final DaySlot slot;
+  final String tz;
+  final CalendarLabels labels;
+  final bool detail;
+  final Color fill, bar;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final e = slot.event;
+    final time = '${labels.hm(e.startIn(tz))} – ${labels.hm(e.endIn(tz))}';
+    return Semantics(
+      button: true,
+      label: '${e.title}, $time',
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: ColoredBox(
+          color: fill,
+          child: Row(children: [
+            Container(width: 3, color: bar),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(detail ? 6 : 3, 3, detail ? 6 : 2, 3),
+                child: ClipRect(
+                  child: Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: e.title, style: ts(t.ink, 12, w: FontWeight.w700, h: 1.25)),
+                      if (detail && slot.endMin - slot.startMin >= 45) TextSpan(text: '\n$time', style: ts(t.ink2, 12, h: 1.25)),
+                    ]),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}

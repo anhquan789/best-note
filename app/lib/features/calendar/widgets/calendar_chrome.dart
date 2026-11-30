@@ -92,41 +92,52 @@ class CalendarTitleRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    Widget nav(String icon, String label, VoidCallback tap) => Semantics(
+    Widget navBtn(String icon, String label, VoidCallback tap) => Semantics(
           button: true,
           label: label,
           child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: t.ink)))),
         );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
-      child: Row(children: [
-        Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-        nav('chevron_l', 'Tháng trước', onPrev),
-        nav('chevron_r', 'Tháng sau', onNext),
-        Semantics(
-          button: true,
-          label: 'Hôm nay',
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onToday,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AppTokens.touch),
-              child: Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(color: calm ? t.surface2 : t.primarySoft, borderRadius: BorderRadius.circular(999)),
-                  child: Text('Hôm nay', style: ts(calm ? t.ink3 : t.primary, 14, w: FontWeight.w700)),
-                ),
-              ),
+    final titleStyle = ts(t.ink, 22, w: FontWeight.w800, h: 1.25);
+    final today = Semantics(
+      button: true,
+      label: 'Hôm nay',
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onToday,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppTokens.touch),
+          child: Center(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(color: calm ? t.surface2 : t.primarySoft, borderRadius: BorderRadius.circular(999)),
+              child: Text('Hôm nay', style: ts(calm ? t.ink3 : t.primary, 14, w: FontWeight.w700)),
             ),
           ),
         ),
-      ]),
+      ),
+    );
+    final nav = Row(mainAxisSize: MainAxisSize.min, children: [navBtn('chevron_l', 'Tháng trước', onPrev), navBtn('chevron_r', 'Tháng sau', onNext), today]);
+    final titleText = Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: titleStyle);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
+      // Như prototype (flex-wrap): tiêu đề dài thì nút điều hướng xuống dòng dưới thay vì cắt chữ.
+      child: LayoutBuilder(builder: (context, c) {
+        final scaler = MediaQuery.textScalerOf(context);
+        final titleW = (TextPainter(text: TextSpan(text: title, style: titleStyle), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout()).width;
+        final todayW = (TextPainter(text: TextSpan(text: 'Hôm nay', style: ts(t.ink, 14, w: FontWeight.w700)), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout()).width + 24;
+        final navW = AppTokens.touch * 2 + todayW;
+        if (titleW + navW <= c.maxWidth) {
+          return Row(children: [Expanded(child: titleText), nav]);
+        }
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch), child: Align(alignment: Alignment.centerLeft, child: Text(title, maxLines: 2, style: titleStyle))),
+          Align(alignment: Alignment.centerRight, child: nav),
+        ]);
+      }),
     );
   }
 }
 
-/// Thanh chuyển Ngày / Tuần / Tháng / Danh sách (SCR-CAL-*; `active`: 0 ngày, 1 tuần, 2 tháng, 3 danh sách).
 class CalendarSwitch extends StatelessWidget {
   const CalendarSwitch({super.key, required this.active, required this.onSelect});
   final int active;

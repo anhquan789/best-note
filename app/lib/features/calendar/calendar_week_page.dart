@@ -1,0 +1,205 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/calendar_dates.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/fake/fake_calendar_repository.dart';
+import '../../data/models/calendar_event.dart';
+import '../../data/providers/calendar_providers.dart';
+import '../../data/repositories/calendar_repository.dart';
+import 'widgets/calendar_chrome.dart';
+import 'widgets/hour_grid.dart';
+
+/// SCR-CAL-WEEK — lịch tuần: 7 cột có tiêu đề ngày, hàng "Cả ngày", lưới giờ, đường "bây giờ".
+/// Chạm tiêu đề ngày để mở lịch ngày của ngày đó. Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, tuần chưa tải về máy.
+/// [scenario] chỉ có tác dụng ở debug (prototype `?state=`).
+/// TODO(M4): kéo để tạo / dời sự kiện, mở chi tiết sự kiện, gợi ý kéo, vuốt ngang đổi tuần.
+class CalendarWeekPage extends StatelessWidget {
+  const CalendarWeekPage({super.key, this.scenario = '', this.initialDay});
+  final String scenario;
+  final DateTime? initialDay;
+
+  static const _scenarios = {
+    'empty': FakeCalendarScenario.empty,
+    'loading': FakeCalendarScenario.loading,
+    'error': FakeCalendarScenario.error,
+    'noaccess': FakeCalendarScenario.noAccess,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final s = _scenarios[scenario];
+    if (!kDebugMode || s == null) return _WeekView(initialDay: initialDay);
+    return ProviderScope(overrides: [calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(s))], child: _WeekView(initialDay: initialDay));
+  }
+}
+
+class _WeekView extends ConsumerStatefulWidget {
+  const _WeekView({this.initialDay});
+  final DateTime? initialDay;
+
+  @override
+  ConsumerState<_WeekView> createState() => _WeekViewState();
+}
+
+class _WeekViewState extends ConsumerState<_WeekView> {
+  late final DateTime _today;
+  late DateTime _selected;
+  late final ScrollController _scroll;
+  bool _scrolled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _today = dayOf(ref.read(clockProvider)());
+    _selected = dayOf(widget.initialDay ?? _today);
+    _scroll = ScrollController();
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+
+  int _nowMinutes() {
+    final n = ref.read(clockProvider)();
+    return n.hour * 60 + n.minute;
+  }
+
+  /// Lần đầu có lưới: tuần chứa hôm nay cuộn tới trước "bây giờ" 90 phút, tuần khác tới 07:30 (như prototype).
+  void _scrollOnce(bool containsToday) {
+    if (_scrolled) return;
+    _scrolled = true;
+    final mins = containsToday ? _nowMinutes() - 90 : 450;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scroll.hasClients) return;
+      _scroll.jumpTo((mins / 60 * AppTokens.calHourHDense).clamp(0.0, _scroll.position.maxScrollExtent));
+    });
+  }
+
+  void _onSwitch(int i) {
+    switch (i) {
+      case 0:
+        context.go('/calendar/day?d=${dateKey(_selected)}');
+      case 2:
+        context.go('/calendar?d=${dateKey(_selected)}');
+      case 3:
+        _toast('Màn này sẽ có ở bước sau');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final data = ref.watch(calendarProvider);
+    final tz = ref.watch(viewerTzProvider);
+    final labels = ref.watch(calendarLabelsProvider);
+    final firstDay = ref.watch(firstDayProvider);
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final offline = ref.watch(offlineProvider);
+    final calendar = data.asData?.value;
+
+    Widget? state;
+    if (data.isLoading && !data.hasValue) {
+      state = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+    } else if (data.hasError && !data.hasValue) {
+      final e = data.error;
+      state = e is CalendarException && e.noAccess
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: 'Bạn chưa có quyền xem lịch', text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.')
+          : StateBlock(
+              art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+              title: 'Chưa tải được lịch',
+              text: e is CalendarException ? e.message : 'Thử lại khi có mạng.',
+              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+            );
+    }
+
+    final start = weekStart(_selected, firstDay: firstDay);
+    final days = [for (var i = 0; i < 7; i++) addDays(start, i)];
+    final sameWeek = sameDay(start, weekStart(_today, firstDay: firstDay));
+    final loaded = calendar?.loaded(days.first) ?? false;
+    final events = [for (final d in days) loaded ? calendar!.on(d, tz: tz) : const <CalendarEvent>[]];
+    if (state == null && loaded) _scrollOnce(sameWeek);
+
+    Widget note(String icon, String text) => Container(
+          margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
+          decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: 8), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
+        );
+
+    return ColoredBox(
+      color: t.bg,
+      child: SafeArea(
+        bottom: false,
+        child: Stack(children: [
+          Column(children: [
+            CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: () => _toast('Màn này sẽ có ở bước sau')),
+            if (offline) CalendarOfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
+            if (state != null) Expanded(child: SingleChildScrollView(child: state)),
+            if (state == null) ...[
+              CalendarSwitch(active: 1, onSelect: _onSwitch),
+              CalendarTitleRow(
+                title: labels.weekTitle(days.first, days.last),
+                calm: sameWeek,
+                onPrev: () => setState(() {
+                  _selected = addDays(_selected, -7);
+                  _scrolled = false;
+                }),
+                onNext: () => setState(() {
+                  _selected = addDays(_selected, 7);
+                  _scrolled = false;
+                }),
+                onToday: () => setState(() {
+                  _selected = _today;
+                  _scrolled = false;
+                }),
+              ),
+              if (!loaded) note('cloud_off', 'Tuần này chưa được tải về máy. Cần mạng để xem.') else if (calendar!.events.isEmpty) note('calendar', 'Tuần này chưa có sự kiện — chạm nút + để tạo.'),
+              Expanded(
+                child: loaded
+                    ? HourGrid(
+                        controller: _scroll,
+                        days: days,
+                        events: events,
+                        tz: tz,
+                        labels: labels,
+                        today: _today,
+                        nowMinutes: _nowMinutes(),
+                        detail: false,
+                        dense: true,
+                        selected: _selected,
+                        onSelectDay: (d) => context.go('/calendar/day?d=${dateKey(d)}'),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ]),
+          if (state == null && canEdit)
+            Positioned(
+              right: AppTokens.s4,
+              bottom: AppTokens.s4,
+              child: Semantics(
+                button: true,
+                label: 'Tạo sự kiện',
+                child: GestureDetector(
+                  onTap: () => _toast('Tạo sự kiện sẽ có ở bước sau'),
+                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                ),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+}

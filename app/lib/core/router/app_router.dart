@@ -18,6 +18,7 @@ import '../../features/auth/welcome_page.dart';
 import '../utils/calendar_dates.dart';
 import '../../features/calendar/calendar_day_page.dart';
 import '../../features/calendar/calendar_page.dart';
+import '../../features/calendar/calendar_week_page.dart';
 import '../../features/folders/folders_page.dart';
 import '../../features/editor/editor_page.dart';
 import '../../features/notes/new_note_page.dart';
@@ -97,6 +98,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: '/calendar',
               builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d'])),
               routes: [
+                appRoute(path: 'week', builder: (_, state) => CalendarWeekPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'day', builder: (_, state) => CalendarDayPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
               ],
             ),
