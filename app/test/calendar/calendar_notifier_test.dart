@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/utils/ids.dart';
@@ -307,6 +309,43 @@ void main() {
       expect(c.read(calendarProvider).value!.eventById('e2')!.revision, greaterThan(removed.revision));
     });
 
+    test('hoàn lại khi lỗi KHÔNG ghi đè thay đổi mới hơn lên cùng sự kiện (sửa tiếp trong lúc chờ)', () async {
+      final repo = _Gated();
+      final c = make(repo);
+      final seen = (await c.read(calendarProvider.future)).eventById('e2')!;
+      final n = c.read(calendarProvider.notifier);
+      final first = n.edit(seen.copyWith(title: 'Lần 1 (sẽ lỗi)'));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, 'Lần 1 (sẽ lỗi)');
+      // Người dùng sửa tiếp khi lần 1 còn đang chờ: lần 2 thành công (revision đúng vì lần 1 chưa tới máy chủ).
+      final second = await n.edit(seen.copyWith(title: 'Lần 2'));
+      expect(second.title, 'Lần 2');
+      repo.releaseFirst(); // lần 1 giờ mới báo lỗi
+      await expectLater(first, throwsA(isA<CalendarException>()));
+      final shown = c.read(calendarProvider).value!.eventById('e2')!;
+      expect(shown.title, 'Lần 2', reason: 'không bị hoàn lại về bản gốc làm mất lần sửa 2');
+      expect(shown.revision, second.revision);
+    });
+
+    test('hoàn lại khi lỗi vẫn hoạt động bình thường nếu không có thay đổi nào khác', () async {
+      final repo = _Gated();
+      final c = make(repo);
+      final seen = (await c.read(calendarProvider.future)).eventById('e2')!;
+      final f = c.read(calendarProvider.notifier).edit(seen.copyWith(title: 'Sẽ lỗi'));
+      await Future<void>.delayed(Duration.zero);
+      repo.releaseFirst();
+      await expectLater(f, throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.eventById('e2')!.title, seen.title);
+    });
+
+    test('xóa lỗi: sự kiện được hoàn lại đúng một bản', () async {
+      final repo = FakeCalendarRepository(FakeCalendarScenario.normal, true);
+      final c = make(repo);
+      await c.read(calendarProvider.future);
+      await expectLater(c.read(calendarProvider.notifier).delete('e2'), throwsA(isA<CalendarException>()));
+      expect(c.read(calendarProvider).value!.events.where((e) => e.id == 'e2'), hasLength(1));
+    });
+
     test('chỉ mục theo ngày theo kịp sau khi sửa ngày và sau khi xóa', () async {
       final c = make(FakeCalendarRepository());
       final data = await c.read(calendarProvider.future);
@@ -324,4 +363,22 @@ void main() {
 class _Boom extends FakeCalendarRepository {
   @override
   Future<CalendarEvent> createEvent(CalendarEvent draft) async => throw StateError('boom');
+}
+
+/// Repository mà lần gọi updateEvent ĐẦU TIÊN chờ rồi báo lỗi khi được thả, các lần sau chạy bình thường.
+class _Gated extends FakeCalendarRepository {
+  final _gate = Completer<void>();
+  bool _first = true;
+
+  void releaseFirst() => _gate.complete();
+
+  @override
+  Future<CalendarEvent> updateEvent(CalendarEvent event) async {
+    if (_first) {
+      _first = false;
+      await _gate.future;
+      throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+    }
+    return super.updateEvent(event);
+  }
 }
