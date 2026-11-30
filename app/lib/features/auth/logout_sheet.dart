@@ -8,6 +8,7 @@ import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
+import '../../core/theme/app_motion.dart';
 
 /// SCR-AUTH-LOGOUT — bottom sheet: cảnh báo thay đổi chưa đồng bộ, đồng bộ rồi đăng xuất hoặc bỏ.
 /// TODO(M1): đọc số thay đổi chưa gửi từ hàng đợi Drift; đăng xuất thật bằng Firebase Auth và xóa dữ liệu cục bộ.
@@ -215,7 +216,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
         const SizedBox(height: 12),
         for (var i = 0; i < _items.length; i++)
           AnimatedOpacity(
-            duration: const Duration(milliseconds: 340),
+            duration: context.motion.slow,
             opacity: i < _n ? 1 : 0,
             child: SizedBox(
               height: i < _n ? 42 : 0,

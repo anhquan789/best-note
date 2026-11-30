@@ -58,3 +58,16 @@ extension AppMotionContext on BuildContext {
   /// Token chuyển động đã áp dụng "giảm chuyển động" của hệ thống.
   AppMotion get motion => (Theme.of(this).extension<AppMotion>() ?? AppMotion.standardSet).resolve(reduced: MediaQuery.disableAnimationsOf(this));
 }
+
+extension AppMotionPaging on PageController {
+  /// Sang trang [page] bằng token chuyển động. Giảm chuyển động thì nhảy thẳng
+  /// (`animateToPage` với thời lượng 0 vi phạm assert của Flutter).
+  Future<void> goTo(BuildContext context, int page) {
+    final m = context.motion;
+    if (m.slow == Duration.zero) {
+      jumpToPage(page);
+      return Future<void>.value();
+    }
+    return animateToPage(page, duration: m.slow, curve: AppMotion.standard);
+  }
+}

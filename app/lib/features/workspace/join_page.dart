@@ -9,6 +9,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import 'providers.dart';
 import 'widgets.dart';
+import '../../core/theme/app_motion.dart';
 
 /// SCR-WS-JOIN — lời mời tham gia bằng liên kết `/join/:token`.
 /// Trạng thái: tải (khung xương), lỗi mạng (thử lại), không tìm thấy, hết hạn, thu hồi, đã là thành viên,
@@ -411,8 +412,8 @@ class _SlideToJoinState extends State<SlideToJoin> {
               ),
             ),
             AnimatedPositioned(
-              duration: _drag ? Duration.zero : const Duration(milliseconds: 340),
-              curve: Curves.easeOutBack,
+              duration: _drag ? Duration.zero : context.motion.slow,
+              curve: AppMotion.spring,
               left: _pad + _x,
               top: _pad,
               child: Semantics(

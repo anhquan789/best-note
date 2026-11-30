@@ -13,6 +13,7 @@ import '../../data/models/tag.dart';
 import '../../data/providers/notes_providers.dart';
 import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/tags_repository.dart';
+import '../../core/theme/app_motion.dart';
 
 /// SCR-NOTE-TAGS — tìm hoặc tạo thẻ, danh sách (mở rộng xem ghi chú) hoặc đám mây, sửa màu/tên, xóa.
 /// Trạng thái: default, empty, không khớp, loading, error, ngoại tuyến (vẫn sửa được), chỉ xem.
@@ -334,7 +335,7 @@ class _TagRow extends StatelessWidget {
                       child: Text('${tag.count}', style: ts(t.ink2, 12, w: FontWeight.w700)),
                     ),
                     const SizedBox(width: 8),
-                    AnimatedRotation(turns: open ? .25 : 0, duration: const Duration(milliseconds: 200), child: AppIcon.sm('chevron_r', color: t.ink3)),
+                    AnimatedRotation(turns: open ? .25 : 0, duration: context.motion.base, curve: AppMotion.standard, child: AppIcon.sm('chevron_r', color: t.ink3)),
                   ]),
                 ),
               ),
@@ -355,7 +356,7 @@ class _TagRow extends StatelessWidget {
           const SizedBox(width: 8),
       ]),
       AnimatedSize(
-        duration: const Duration(milliseconds: 200),
+        duration: context.motion.base,
         alignment: Alignment.topCenter,
         child: !open
             ? const SizedBox(width: double.infinity)

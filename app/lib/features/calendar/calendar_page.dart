@@ -14,6 +14,7 @@ import '../../data/fake/fake_calendar_repository.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
+import '../../core/theme/app_motion.dart';
 
 /// SCR-CAL-MONTH — lịch tháng: vuốt ngang đổi tháng, chạm ngày để xem trước, nút Hôm nay.
 /// Trạng thái: default, empty, loading, error (thử lại), noaccess, ngoại tuyến, chỉ xem, tháng chưa tải về máy.
@@ -72,7 +73,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
     });
   }
 
-  void _go(int page) => _pages.animateToPage(page, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+  void _go(int page) => _pages.goTo(context, page);
 
   void _goToday() {
     if (_month.year == _today.year && _month.month == _today.month) {

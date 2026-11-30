@@ -8,6 +8,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import 'providers.dart';
 import 'widgets.dart';
+import '../../core/theme/app_motion.dart';
 
 /// SCR-WS-CREATE — tạo không gian làm việc: xem trước, tên, màu, biểu tượng; xong thì mời người đầu tiên.
 /// Trạng thái: mặc định, lỗi tên (rỗng / quá 40 ký tự), `limit` (đủ số lượng của gói), ngoại tuyến, đang tạo, lỗi mạng, hoàn tất.
@@ -286,7 +287,7 @@ class _Swatch extends StatelessWidget {
         onTap: onTap,
         child: AnimatedScale(
           scale: selected ? 1.06 : 1,
-          duration: const Duration(milliseconds: 220),
+          duration: context.motion.base,
           child: Container(
             width: 52,
             height: 52,
@@ -323,7 +324,7 @@ class _IconChoice extends StatelessWidget {
         onTap: onTap,
         child: AnimatedScale(
           scale: selected ? 1.06 : 1,
-          duration: const Duration(milliseconds: 220),
+          duration: context.motion.base,
           child: Container(
             width: 52,
             height: 52,

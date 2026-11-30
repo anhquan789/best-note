@@ -11,6 +11,7 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/note_template.dart';
 import '../../data/providers/templates_providers.dart';
 import '../../data/repositories/templates_repository.dart';
+import '../../core/theme/app_motion.dart';
 
 /// SCR-NOTE-TEMPLATES — duyệt mẫu bằng cách vuốt ngang, dùng mẫu, lưu mẫu của team, đổi tên, xóa (có Hoàn tác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (dùng mẫu đã tải), chỉ xem.
@@ -48,7 +49,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
     }
   }
 
-  void _go(int i) => _pages.animateToPage(i, duration: const Duration(milliseconds: 280), curve: Curves.easeOutCubic);
+  void _go(int i) => _pages.goTo(context, i);
 
   Future<String?> _askName(String title, String hint, List<NoteTemplate> all, {NoteTemplate? editing, String? note}) {
     final t = context.tokens;
@@ -145,7 +146,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () => _go(i),
-                        child: SizedBox(width: 24, height: AppTokens.touch, child: Center(child: AnimatedContainer(duration: const Duration(milliseconds: 200), width: i == _cur ? 20 : 8, height: 8, decoration: BoxDecoration(color: i == _cur ? t.primary : t.surface3, borderRadius: BorderRadius.circular(4))))),
+                        child: SizedBox(width: 24, height: AppTokens.touch, child: Center(child: AnimatedContainer(duration: context.motion.base, curve: AppMotion.standard, width: i == _cur ? 20 : 8, height: 8, decoration: BoxDecoration(color: i == _cur ? t.primary : t.surface3, borderRadius: BorderRadius.circular(4))))),
                       ),
                     ),
                 ]),
@@ -241,7 +242,7 @@ class _TemplateCard extends StatelessWidget {
     final palette = t.eventColors;
     return AnimatedScale(
       scale: active ? 1 : .95,
-      duration: const Duration(milliseconds: 200),
+      duration: context.motion.base,
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rXl), border: Border.all(color: active ? t.primary : t.line, width: active ? 1.5 : 1), boxShadow: active ? t.elev2 : t.elev1),

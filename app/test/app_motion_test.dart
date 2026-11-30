@@ -108,6 +108,45 @@ void main() {
     });
   });
 
+  group('PageController.goTo', () {
+    Future<PageController> pumpPages(WidgetTester tester, {required bool reduce}) async {
+      final c = PageController();
+      addTearDown(c.dispose);
+      await tester.pumpWidget(host(Scaffold(body: PageView(controller: c, children: const [Text('a'), Text('b')])), reduce: reduce));
+      return c;
+    }
+
+    testWidgets('giảm chuyển động: nhảy thẳng, không vi phạm assert thời lượng 0', (tester) async {
+      final c = await pumpPages(tester, reduce: true);
+      late BuildContext ctx;
+      await tester.pumpWidget(host(Builder(builder: (context) {
+        ctx = context;
+        return Scaffold(body: PageView(controller: c, children: const [Text('a'), Text('b')]));
+      }), reduce: true));
+      await c.goTo(ctx, 1);
+      await tester.pump();
+      expect(c.page, 1);
+      expect(find.text('b'), findsOneWidget);
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    testWidgets('bình thường: trượt trong 340 ms', (tester) async {
+      final c = PageController();
+      addTearDown(c.dispose);
+      late BuildContext ctx;
+      await tester.pumpWidget(host(Builder(builder: (context) {
+        ctx = context;
+        return Scaffold(body: PageView(controller: c, children: const [Text('a'), Text('b')]));
+      })));
+      c.goTo(ctx, 1);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(c.page, inExclusiveRange(0, 1));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(c.page, 1);
+    });
+  });
+
   group('chuyển trang (AppPage qua appRoute)', () {
     Future<GoRouter> pumpRouter(WidgetTester tester, {required bool reduce}) async {
       final router = GoRouter(routes: [
