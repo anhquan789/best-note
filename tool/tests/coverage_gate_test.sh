@@ -57,7 +57,7 @@ new_repo; write_lines app/lib/data/repo.dart 3; git add -A; git commit -q -m "fe
 echo "SF:app/lib/other.dart" > lcov.info; echo "DA:1,1" >> lcov.info; echo "end_of_record" >> lcov.info
 expect_exit 1 "file mới thuộc diện kiểm nhưng vắng trong lcov (chưa có test nào nạp): fail" bash "$GATE" lcov.info main
 
-new_repo
+new_repo; : > lcov.info
 expect_exit 0 "không đổi file nào thuộc diện kiểm: qua" bash "$GATE" lcov.info main
 
 new_repo; write_lines app/lib/data/repo.dart 3; git add -A; git commit -q -m "feat"
