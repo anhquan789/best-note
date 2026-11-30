@@ -1,5 +1,8 @@
 import 'package:best_note/data/drift/drift_folders_repository.dart';
+import 'package:best_note/data/drift/drift_calendar_repository.dart';
 import 'package:best_note/data/drift/drift_members_repository.dart';
+import 'package:best_note/data/fake/fake_calendar_repository.dart';
+import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/drift/drift_tags_repository.dart';
 import 'package:best_note/data/drift/drift_tasks_repository.dart';
 import 'package:best_note/data/fake/fake_members_repository.dart';
@@ -30,6 +33,7 @@ void main() {
     expect(c.read(trashRepositoryProvider), isA<FakeTrashRepository>());
     expect(c.read(membersRepositoryProvider), isA<FakeMembersRepository>());
     expect(c.read(tasksRepositoryProvider), isA<FakeTasksRepository>());
+    expect(c.read(calendarRepositoryProvider), isA<FakeCalendarRepository>());
   });
 
   test('bật dữ liệu thật cục bộ (release) thì dùng bản Drift, không ném lỗi', () {
@@ -41,6 +45,7 @@ void main() {
     expect(c.read(trashRepositoryProvider), isA<DriftTrashRepository>());
     expect(c.read(membersRepositoryProvider), isA<DriftMembersRepository>());
     expect(c.read(tasksRepositoryProvider), isA<DriftTasksRepository>());
+    expect(c.read(calendarRepositoryProvider), isA<DriftCalendarRepository>());
   });
 
   test('repository Drift của provider chạy được trên DB trong bộ nhớ và dùng chung một DB', () async {
