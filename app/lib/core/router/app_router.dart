@@ -30,6 +30,8 @@ import '../../features/notes/notes_page.dart';
 import '../../features/notes/templates_page.dart';
 import '../../features/search/search_page.dart';
 import '../../features/tags/tags_page.dart';
+import '../../features/settings/appearance_page.dart';
+import '../../features/settings/language_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/trash/trash_page.dart';
 import '../../features/workspace/workspace_routes.dart';
@@ -117,7 +119,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             appRoute(
               path: '/settings',
               builder: (_, _) => const SettingsPage(),
-              routes: [appRoute(path: 'profile', builder: (_, _) => const ProfilePage())],
+              routes: [
+                appRoute(path: 'profile', builder: (_, _) => const ProfilePage()),
+                appRoute(path: 'appearance', builder: (_, _) => const AppearancePage()),
+                appRoute(path: 'language', builder: (_, _) => const LanguagePage()),
+              ],
             ),
           ]),
         ],

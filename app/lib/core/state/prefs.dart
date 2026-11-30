@@ -1,0 +1,82 @@
+import 'dart:ui' show Locale;
+
+import 'package:flutter/material.dart' show ThemeMode, WidgetsBinding, WidgetsBindingObserver;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Tùy chọn người dùng trên máy này (giao diện, ngôn ngữ). Đổi là áp dụng ngay, không cần mạng.
+/// Lưu cục bộ bằng shared_preferences, đọc xong TRƯỚC runApp (xem bootstrap) nên không nháy giao diện sai lúc khởi động.
+/// TODO(sync): đồng bộ theo tài khoản (Firestore users/{uid}/prefs) khi nối Firebase.
+
+/// Kho tùy chọn đã nạp sẵn. `null` (mặc định, như trong test) nghĩa là chỉ giữ trong bộ nhớ.
+final sharedPreferencesProvider = Provider<SharedPreferences?>((ref) => null);
+
+const _themeKey = 'pref.themeMode';
+const _langKey = 'pref.language';
+
+Future<void> _save(SharedPreferences? p, String key, String value) async {
+  try {
+    await p?.setString(key, value);
+  } catch (_) {
+    // Không lưu được thì vẫn dùng trong phiên này; lần sau mở lại về mặc định.
+  }
+}
+
+/// Sáng / tối / theo hệ thống (SCR-SET-APPEARANCE).
+class ThemeModeNotifier extends Notifier<ThemeMode> {
+  @override
+  ThemeMode build() {
+    final saved = ref.read(sharedPreferencesProvider)?.getString(_themeKey);
+    return ThemeMode.values.where((m) => m.name == saved).firstOrNull ?? ThemeMode.system;
+  }
+
+  void set(ThemeMode m) {
+    state = m;
+    _save(ref.read(sharedPreferencesProvider), _themeKey, m.name);
+  }
+}
+
+final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(ThemeModeNotifier.new);
+
+/// Lựa chọn ngôn ngữ trong Cài đặt: theo máy hoặc một trong ba ngôn ngữ hỗ trợ.
+enum LanguageChoice { system, vi, en, ja }
+
+class LanguageChoiceNotifier extends Notifier<LanguageChoice> {
+  @override
+  LanguageChoice build() {
+    final saved = ref.read(sharedPreferencesProvider)?.getString(_langKey);
+    return LanguageChoice.values.where((c) => c.name == saved).firstOrNull ?? LanguageChoice.system;
+  }
+
+  void set(LanguageChoice c) {
+    state = c;
+    _save(ref.read(sharedPreferencesProvider), _langKey, c.name);
+  }
+}
+
+final languageChoiceProvider = NotifierProvider<LanguageChoiceNotifier, LanguageChoice>(LanguageChoiceNotifier.new);
+
+/// Ngôn ngữ của máy; cập nhật khi người dùng đổi ngôn ngữ hệ thống lúc app đang chạy (didChangeLocales).
+class DeviceLocaleNotifier extends Notifier<Locale> with WidgetsBindingObserver {
+  @override
+  Locale build() {
+    final binding = WidgetsBinding.instance..addObserver(this);
+    ref.onDispose(() => binding.removeObserver(this));
+    return binding.platformDispatcher.locale;
+  }
+
+  @override
+  void didChangeLocales(List<Locale>? locales) => state = WidgetsBinding.instance.platformDispatcher.locale;
+}
+
+final deviceLocaleProvider = NotifierProvider<DeviceLocaleNotifier, Locale>(DeviceLocaleNotifier.new);
+
+const supportedLanguageCodes = ['vi', 'en', 'ja'];
+
+/// Ngôn ngữ thực dùng: lựa chọn rõ ràng, hoặc ngôn ngữ máy nếu được hỗ trợ, nếu không thì tiếng Việt.
+final effectiveLocaleProvider = Provider<Locale>((ref) {
+  final choice = ref.watch(languageChoiceProvider);
+  if (choice != LanguageChoice.system) return Locale(choice.name);
+  final device = ref.watch(deviceLocaleProvider);
+  return supportedLanguageCodes.contains(device.languageCode) ? Locale(device.languageCode) : const Locale('vi');
+});
