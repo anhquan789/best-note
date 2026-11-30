@@ -2,15 +2,17 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
+import '../drift/drift_folders_repository.dart';
+import 'database_providers.dart';
 import '../fake/fake_folders_repository.dart';
 import '../models/folder.dart';
 import '../repositories/folders_repository.dart';
 import 'notes_providers.dart';
 import 'trash_providers.dart';
 
-/// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
+/// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final foldersRepositoryProvider = Provider<FoldersRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('FoldersRepository thật chưa được nối (M2). Ghi đè foldersRepositoryProvider.');
+  if (kReleaseMode) return DriftFoldersRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now());
   return FakeFoldersRepository();
 });
 
