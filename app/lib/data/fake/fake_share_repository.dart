@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import '../models/share_link.dart';
 import '../repositories/share_repository.dart';
@@ -7,8 +8,11 @@ enum FakeShareScenario { normal, loading, error, trash, noAccess }
 
 /// Mã mẫu lấy từ design/prototype/screens/10-share-links/share-note.html (k7Qx9a, Zr83mW); chỉ dùng cho debug và test.
 class FakeShareRepository implements ShareRepository {
-  FakeShareRepository([this.scenario = FakeShareScenario.normal]);
+  FakeShareRepository([this.scenario = FakeShareScenario.normal, this.random]);
   final FakeShareScenario scenario;
+
+  /// Nguồn ngẫu nhiên để test tất định; null = Random.secure().
+  final Random? random;
   final _member = <String, ShareLink>{};
   final _public = <String, ShareLink>{};
 
@@ -41,4 +45,7 @@ class FakeShareRepository implements ShareRepository {
     await _lag();
     _public.remove(noteId);
   }
+
+  @override
+  Future<ShareResolve> resolve(String code) => throw UnimplementedError('resolve');
 }

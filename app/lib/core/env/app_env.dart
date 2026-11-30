@@ -8,7 +8,7 @@ enum Flavor { dev, staging, prod }
 /// `AppEnv` chọn `FirebaseOptions` tương ứng (TODO(M0)). Không đặt khóa bí mật ở đây.
 @immutable
 class AppEnv {
-  const AppEnv({required this.flavor, required this.appName, required this.idSuffix});
+  const AppEnv({required this.flavor, required this.appName, required this.idSuffix, this.shareHost = 'x'});
 
   /// Tên hiển thị dưới biểu tượng app; trùng `app_name` (Android) và `APP_DISPLAY_NAME` (iOS).
   final Flavor flavor;
@@ -16,6 +16,9 @@ class AppEnv {
 
   /// Hậu tố mã ứng dụng (`com.bestnote.best_note` + hậu tố); prod không có hậu tố nên cài song song được ba bản.
   final String idSuffix;
+
+  /// Tên miền của liên kết chia sẻ theo flavor.
+  final String shareHost;
 
   static const dev = AppEnv(flavor: Flavor.dev, appName: 'Best Note Dev', idSuffix: '.dev');
   static const staging = AppEnv(flavor: Flavor.staging, appName: 'Best Note Staging', idSuffix: '.staging');

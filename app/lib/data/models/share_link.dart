@@ -6,6 +6,9 @@ class ShareLink {
   /// true = liên kết công khai (/p/…, ai có liên kết cũng xem được, chỉ đọc); false = liên kết thành viên (/n/…, mở theo vai trò của từng người).
   final bool isPublic;
 
+  /// Dạng rút gọn để hiển thị (khung khai báo, bước ĐỎ).
+  String get shortCode => code;
+
   String url(String host) => 'https://$host/${isPublic ? 'p' : 'n'}/$code';
   String display(String host) => '$host/${isPublic ? 'p' : 'n'}/';
 }

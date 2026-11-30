@@ -68,3 +68,6 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
 }
 
 final shareProvider = AsyncNotifierProvider.autoDispose.family<ShareNotifier, ShareState, String>(ShareNotifier.new, retry: (_, _) => null);
+
+/// Tên không gian đang mở. Khung khai báo (bước ĐỎ).
+final currentWorkspaceNameProvider = Provider<String>((ref) => '');
