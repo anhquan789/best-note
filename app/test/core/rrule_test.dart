@@ -45,6 +45,17 @@ void main() {
       expect(r.toRfc(), 'FREQ=WEEKLY;INTERVAL=2;COUNT=6;BYDAY=MO,WE;WKST=SU');
     });
 
+    test('BYDAY có thứ tự chỉ hợp lệ với MONTHLY/YEARLY (RFC 5545)', () {
+      expect(() => RRule.parse('FREQ=WEEKLY;BYDAY=1MO'), throwsFormatException);
+      expect(() => RRule.parse('FREQ=DAILY;BYDAY=-1FR'), throwsFormatException);
+      expect(RRule.parse('FREQ=YEARLY;BYDAY=20MO').byDay.single.ordinal, 20);
+    });
+
+    test('khóa không phân biệt hoa thường; khoảng trắng hai đầu được bỏ', () {
+      final r = RRule.parse('  rrule:freq=weekly;byday=mo,fr  ');
+      expect((r.freq, r.byDay.length), (RFreq.weekly, 2));
+    });
+
     for (final bad in [
       '',
       'INTERVAL=2',
