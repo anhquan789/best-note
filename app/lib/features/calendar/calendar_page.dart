@@ -98,6 +98,17 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
     }
   }
 
+  void _onSwitch(int i) {
+    switch (i) {
+      case 0:
+        context.go('/calendar/day?d=${dateKey(_selected)}');
+      case 1:
+        context.go('/calendar/week?d=${dateKey(_selected)}');
+      case 3:
+        _toast('Màn này sẽ có ở bước sau');
+    }
+  }
+
   Future<void> _more() async {
     final t = context.tokens;
     final box = context.findRenderObject() as RenderBox?;
@@ -155,7 +166,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
             if (offline) CalendarOfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
-              CalendarSwitch(active: 2, onSelect: (i) => i == 0 ? context.go('/calendar/day?d=${dateKey(_selected)}') : (i == 2 ? null : _toast('Màn này sẽ có ở bước sau'))),
+              CalendarSwitch(active: 2, onSelect: _onSwitch),
               CalendarTitleRow(
                 title: labels.monthTitle(_month),
                 calm: sameDay(_selected, _today) && _month.year == _today.year && _month.month == _today.month,

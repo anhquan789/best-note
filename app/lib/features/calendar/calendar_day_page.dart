@@ -16,8 +16,8 @@ import '../../data/fake/fake_calendar_repository.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
-import 'day_layout.dart';
 import 'widgets/calendar_chrome.dart';
+import 'widgets/hour_grid.dart';
 
 /// SCR-CAL-DAY — lịch ngày: dải tuần, tóm tắt, lưới giờ có đường "bây giờ", sự kiện cả ngày ở trên cùng.
 /// Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, ngày chưa tải về máy.
@@ -93,11 +93,13 @@ class _DayViewState extends ConsumerState<_DayView> {
   }
 
   void _onSwitch(int i) {
-    if (i == 0) return;
-    if (i == 2) {
-      context.go('/calendar?d=${dateKey(_selected)}');
-    } else {
-      _toast('Màn này sẽ có ở bước sau');
+    switch (i) {
+      case 1:
+        context.go('/calendar/week?d=${dateKey(_selected)}');
+      case 2:
+        context.go('/calendar?d=${dateKey(_selected)}');
+      case 3:
+        _toast('Màn này sẽ có ở bước sau');
     }
   }
 
@@ -158,7 +160,7 @@ class _DayViewState extends ConsumerState<_DayView> {
               _Summary(day: _selected, today: _today, events: events, loaded: loaded, isEmpty: calendar!.events.isEmpty, tz: tz, labels: labels, nowMinutes: _nowMinutes()),
               Expanded(
                 child: loaded
-                    ? _Timeline(controller: _scroll, day: _selected, today: _today, events: events, tz: tz, labels: labels, nowMinutes: _nowMinutes())
+                    ? HourGrid(controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes())
                     : const SizedBox.shrink(),
               ),
             ],
@@ -285,130 +287,5 @@ class _Summary extends StatelessWidget {
         child: Text(labels.eventCount(events.length) + (withNotes > 0 ? ' · ${labels.withNotes(withNotes)}' : ''), style: ts(t.ink3, 14)),
       ),
     ]);
-  }
-}
-
-class _Timeline extends StatelessWidget {
-  const _Timeline({required this.controller, required this.day, required this.today, required this.events, required this.tz, required this.labels, required this.nowMinutes});
-  final ScrollController controller;
-  final DateTime day, today;
-  final List<CalendarEvent> events;
-  final String tz;
-  final CalendarLabels labels;
-  final int nowMinutes;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final palette = t.eventColors;
-    const hh = AppTokens.calHourH, gw = AppTokens.calGutterW;
-    final allDay = events.where((e) => e.allDay).toList();
-    final slots = layoutDay(events, day, tz: tz);
-    Color mix(int c) => Color.alphaBlend(palette[c % palette.length].withValues(alpha: .22), t.surface);
-
-    return Column(children: [
-      if (allDay.isNotEmpty)
-        Container(
-          padding: const EdgeInsets.symmetric(vertical: 2),
-          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.line))),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: gw, child: Padding(padding: const EdgeInsets.fromLTRB(0, 6, 6, 0), child: Text('Cả ngày', textAlign: TextAlign.right, style: ts(t.ink3, 12, h: 1.2)))),
-            Expanded(
-              child: Column(children: [
-                for (final e in allDay)
-                  Semantics(
-                    label: '${e.title}, cả ngày',
-                    child: Container(
-                      width: double.infinity,
-                      constraints: const BoxConstraints(minHeight: 26),
-                      margin: const EdgeInsets.symmetric(vertical: 2, horizontal: 1),
-                      decoration: BoxDecoration(color: mix(e.colorIndex), borderRadius: BorderRadius.circular(6)),
-                      child: Row(children: [
-                        Container(width: 3, height: 26, color: palette[e.colorIndex % palette.length]),
-                        const SizedBox(width: 6),
-                        Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 3), child: Text(e.title, style: ts(t.ink, 12, w: FontWeight.w600, h: 1.25)))),
-                      ]),
-                    ),
-                  ),
-              ]),
-            ),
-          ]),
-        ),
-      Expanded(
-        child: SingleChildScrollView(
-          controller: controller,
-          child: LayoutBuilder(builder: (context, c) {
-            final colsW = c.maxWidth - gw;
-            return SizedBox(
-              height: 24 * hh + AppTokens.s4,
-              child: Stack(children: [
-                for (var h = 0; h < 24; h++) ...[
-                  Positioned(left: gw, right: 0, top: h * hh, child: Container(height: 1, color: t.line)),
-                  if (h > 0) Positioned(left: 0, width: gw, top: h * hh - 8, child: Padding(padding: const EdgeInsets.only(right: 6), child: Text(labels.hm(DateTime(2000, 1, 1, h)), textAlign: TextAlign.right, style: ts(t.ink3, 12, h: 1.2)))),
-                ],
-                Positioned(left: gw, top: 0, bottom: 0, child: Container(width: 1, color: t.line)),
-                for (final s in slots)
-                  Positioned(
-                    left: gw + colsW * s.column / s.columns + 1,
-                    width: colsW / s.columns - 2,
-                    top: s.startMin / 60 * hh,
-                    height: (s.endMin - s.startMin) / 60 * hh,
-                    child: _EventBlock(slot: s, tz: tz, labels: labels, fill: mix(s.event.colorIndex), bar: palette[s.event.colorIndex % palette.length]),
-                  ),
-                if (sameDay(day, today))
-                  Positioned(
-                    left: gw - 5,
-                    right: 0,
-                    top: nowMinutes / 60 * hh - 4,
-                    child: ExcludeSemantics(child: Row(key: const ValueKey('now-line'), children: [Container(width: 10, height: 10, decoration: BoxDecoration(color: t.danger, shape: BoxShape.circle)), Expanded(child: Container(height: 2, color: t.danger))])),
-                  ),
-              ]),
-            );
-          }),
-        ),
-      ),
-    ]);
-  }
-}
-
-class _EventBlock extends StatelessWidget {
-  const _EventBlock({required this.slot, required this.tz, required this.labels, required this.fill, required this.bar});
-  final DaySlot slot;
-  final String tz;
-  final CalendarLabels labels;
-  final Color fill, bar;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final e = slot.event;
-    final time = '${labels.hm(e.startIn(tz))} – ${labels.hm(e.endIn(tz))}';
-    return Semantics(
-      button: true,
-      label: '${e.title}, $time',
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: ColoredBox(
-          color: fill,
-          child: Row(children: [
-            Container(width: 3, color: bar),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(6, 3, 6, 3),
-                child: ClipRect(
-                  child: Text.rich(
-                    TextSpan(children: [
-                      TextSpan(text: e.title, style: ts(t.ink, 12, w: FontWeight.w700, h: 1.25)),
-                      if (slot.endMin - slot.startMin >= 45) TextSpan(text: '\n$time', style: ts(t.ink2, 12, h: 1.25)),
-                    ]),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ),
-            ),
-          ]),
-        ),
-      ),
-    );
   }
 }
