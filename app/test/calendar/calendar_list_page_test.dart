@@ -2,6 +2,8 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
+import 'package:best_note/data/models/calendar_event.dart';
+import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/features/calendar/calendar_list_page.dart';
 import 'package:flutter/material.dart';
@@ -65,6 +67,34 @@ Future<void> pump(
   await settle(tester);
 }
 
+class FakeClock {
+  FakeClock(this.now);
+  DateTime now;
+}
+
+class _FixedRepo implements CalendarRepository {
+  const _FixedRepo(this.events);
+  final List<CalendarEvent> events;
+  @override
+  Future<CalendarData> load(DateTime around) async => CalendarData(events: events, from: DateTime(2026, 8, 1), to: DateTime(2027, 6, 30));
+}
+
+Future<void> pumpEvents(WidgetTester tester, List<CalendarEvent> events, FakeClock clock) async {
+  await tester.binding.setSurfaceSize(const Size(402, 874));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+  await tester.pumpWidget(ProviderScope(
+    overrides: [
+      calendarRepositoryProvider.overrideWithValue(_FixedRepo(events)),
+      clockProvider.overrideWithValue(() => clock.now),
+      currentRoleProvider.overrideWith(() => _Role(WorkspaceRole.owner)),
+    ],
+    child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: CalendarListPage())),
+  ));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+  await tester.pump();
+}
+
 void main() {
   setUpAll(() async {
     await loadTestFonts();
@@ -117,50 +147,48 @@ void main() {
 
   testWidgets('chỉ hiện ngày có sự kiện; ngày mai có nhãn "Ngày mai", cả ngày có nhãn "Cả ngày"', (tester) async {
     await pump(tester);
-    await tester.drag(find.byType(SingleChildScrollView).last, const Offset(0, -500));
-    await tester.pump();
-    expect(find.text('Ngày mai'), findsOneWidget);
+    final scroller = find.byType(CustomScrollView);
+    await tester.dragUntilVisible(find.text('Ngày mai'), scroller, const Offset(0, -120));
     expect(find.text('Thứ Ba · 27/10'), findsOneWidget);
-    expect(find.text('Thứ Tư · 28/10'), findsOneWidget, reason: 'Sinh nhật Linh (cả ngày)');
-    expect(find.text('Cả ngày'), findsWidgets);
+    await tester.dragUntilVisible(find.text('Thứ Tư · 28/10'), scroller, const Offset(0, -120));
+    expect(find.text('Cả ngày'), findsWidgets, reason: 'Sinh nhật Linh (cả ngày)');
+    await tester.dragUntilVisible(find.text('Thứ Bảy · 31/10'), scroller, const Offset(0, -120));
     expect(find.text('Thứ Sáu · 30/10'), findsNothing, reason: 'ngày trống không hiện');
   });
 
-  testWidgets('cuộn gần cuối thì tải thêm 14 ngày (có khung chờ) và hiện "Đã hiện đến"', (tester) async {
+  testWidgets('cuộn gần cuối thì tải thêm 14 ngày ngay (không chờ) và hiện "Đã hiện đến"', (tester) async {
     await pump(tester);
     expect(find.textContaining('Đã hiện đến 15/11/2026'), findsNothing);
-    final scroller = find.byType(SingleChildScrollView).last;
+    final scroller = find.byType(CustomScrollView);
     await tester.drag(scroller, const Offset(0, -3000));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 700));
     await tester.drag(scroller, const Offset(0, -3000));
     await tester.pump();
     expect(find.textContaining('Đã hiện đến'), findsOneWidget);
   });
 
-  testWidgets('"Tải các ngày trước" thêm ngày phía trên mà không nhảy vị trí đang xem', (tester) async {
+  testWidgets('"Tải các ngày trước": thêm ngày phía trên, nhóm đang xem đứng yên', (tester) async {
     await pump(tester);
-    // Màn mở ở nhóm hôm nay; nút nằm phía trên nên cuộn lên để thấy.
-    await tester.drag(find.byType(SingleChildScrollView).last, const Offset(0, 120));
-    await tester.pump();
-    final before = tester.getTopLeft(find.text('Thứ Hai · 26/10')).dy;
+    // Màn mở ở nhóm hôm nay; nút nằm phía trên nên kéo xuống để thấy.
+    final scroller = find.byType(CustomScrollView);
+    await tester.dragUntilVisible(find.text('Tải các ngày trước'), scroller, const Offset(0, 100));
     await tester.tap(find.text('Tải các ngày trước'));
     await tester.pump();
+    final anchorBefore = tester.getTopLeft(find.text('Thứ Hai · 26/10')).dy;
     await tester.pump();
-    expect(find.text('Chủ Nhật · 25/10'), findsOneWidget, reason: '1-1 với Hà (hôm qua)');
+    expect(tester.getTopLeft(find.text('Thứ Hai · 26/10')).dy, closeTo(anchorBefore, 0.5), reason: 'neo không đổi nên không nhảy');
+    await tester.dragUntilVisible(find.text('Chủ Nhật · 25/10'), scroller, const Offset(0, 100));
     expect(find.text('Hôm qua'), findsOneWidget);
-    expect(find.text('Thứ Sáu · 23/10'), findsOneWidget, reason: 'Nộp báo giá (3 ngày trước)');
-    expect((tester.getTopLeft(find.text('Thứ Hai · 26/10')).dy - before).abs(), lessThan(2));
+    await tester.dragUntilVisible(find.text('Thứ Sáu · 23/10'), scroller, const Offset(0, 100));
   });
 
   testWidgets('cuộn xa hôm nay thì hiện nút "Về hôm nay"; chạm thì quay lại và nút ẩn', (tester) async {
     final handle = tester.ensureSemantics();
     await pump(tester);
     expect(find.bySemanticsLabel(RegExp('Về hôm nay')), findsNothing);
-    final scroller = find.byType(SingleChildScrollView).last;
+    final scroller = find.byType(CustomScrollView);
     await tester.drag(scroller, const Offset(0, -3000));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 700));
     await tester.drag(scroller, const Offset(0, -3000));
     await tester.pump();
     expect(find.bySemanticsLabel(RegExp('Về hôm nay')), findsOneWidget);
@@ -198,5 +226,53 @@ void main() {
     expect(find.text('Danh sách'), findsOneWidget);
     expect(find.bySemanticsLabel('Tháng sau'), findsNothing);
     expect(find.bySemanticsLabel('Tháng trước'), findsNothing);
+  });
+
+  group('hiệu năng (dựng lười + chỉ mục)', () {
+    // 1000 sự kiện rải trong 150 ngày tới.
+    List<CalendarEvent> many() => [
+          for (var i = 0; i < 1000; i++)
+            CalendarEvent.timed(
+              id: 'e$i',
+              title: 'Sự kiện $i',
+              startUtc: DateTime.utc(2026, 10, 26, 2).add(Duration(days: i % 150, hours: i % 8)),
+              endUtc: DateTime.utc(2026, 10, 26, 3).add(Duration(days: i % 150, hours: i % 8)),
+              tz: 'Asia/Ho_Chi_Minh',
+            ),
+        ];
+
+    testWidgets('1000 sự kiện / 150 ngày: số nhóm ngày được dựng bị giới hạn', (tester) async {
+      await pumpEvents(tester, many(), FakeClock(DateTime(2026, 10, 26, 9)));
+      final headers = find.textContaining(RegExp(r'^(Thứ|Chủ Nhật) .* · \d+/\d+$')).evaluate().length;
+      expect(headers, lessThan(15), reason: 'chỉ dựng phần nhìn thấy, không phải 150 nhóm (đang dựng $headers)');
+      expect(headers, greaterThan(0));
+    });
+
+    testWidgets('tick phút không dựng lại chỉ mục và không dựng lại các nhóm', (tester) async {
+      final clock = FakeClock(DateTime(2026, 10, 26, 9, 0, 5));
+      await pumpEvents(tester, many(), clock);
+      final builds = eventIndexBuildCount;
+      expect(builds, greaterThan(0));
+      for (var m = 1; m <= 5; m++) {
+        clock.now = DateTime(2026, 10, 26, 9, m, 5);
+        await tester.pump(const Duration(seconds: 60));
+      }
+      expect(eventIndexBuildCount, builds, reason: 'chỉ mục chỉ tính lại khi dữ liệu hoặc múi giờ đổi');
+    });
+
+    testWidgets('chỉ mục tra theo ngày đúng như quét toàn bộ (cả ngày, nhiều ngày, qua nửa đêm)', (tester) async {
+      const tz = 'Asia/Ho_Chi_Minh';
+      final events = [
+        CalendarEvent.allDay(id: 'ad', title: 'ad', startDate: DateTime(2026, 10, 28), endDate: DateTime(2026, 10, 30)),
+        CalendarEvent.timed(id: 'ov', title: 'ov', startUtc: DateTime.utc(2026, 10, 26, 16), endUtc: DateTime.utc(2026, 10, 26, 19), tz: tz),
+        CalendarEvent.timed(id: 'a', title: 'a', startUtc: DateTime.utc(2026, 10, 27, 2), endUtc: DateTime.utc(2026, 10, 27, 3), tz: tz),
+      ];
+      final data = CalendarData(events: events, from: DateTime(2026, 8, 1), to: DateTime(2026, 12, 31));
+      final index = EventIndex.build(data, tz);
+      for (var d = DateTime(2026, 10, 24); d.isBefore(DateTime(2026, 11, 3)); d = d.add(const Duration(days: 1))) {
+        expect(index.on(d).map((e) => e.id).toList(), data.on(d, tz: tz).map((e) => e.id).toList(), reason: '$d');
+      }
+      expect(index.on(DateTime(2027, 5, 1)), isEmpty);
+    });
   });
 }

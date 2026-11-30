@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +17,7 @@ import '../../data/fake/fake_calendar_repository.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
+import 'calendar_strings.dart';
 import 'widgets/calendar_chrome.dart';
 
 /// SCR-CAL-AGENDA — lịch dạng danh sách: nhóm theo ngày (chỉ ngày có sự kiện, hôm nay luôn hiện), cuộn vô hạn xuống tối đa 150 ngày,
@@ -57,12 +56,16 @@ class _ListView extends ConsumerStatefulWidget {
 }
 
 class _ListViewState extends ConsumerState<_ListView> {
+  static const _centerKey = ValueKey('agenda-center');
+
   final _scroll = ScrollController();
   final _groupKeys = <String, GlobalKey>{};
   late DateTime _selected, _from, _to; // _to: loại trừ
-  bool _loadingMore = false, _positioned = false, _showJump = false, _todayAbove = false;
+  // Neo: nhóm đầu vùng nhìn lúc mở. Các nhóm trước neo dựng ngược lên, sau neo dựng xuống; neo không đổi khi tải thêm
+  // nên chèn thêm ngày phía trên không làm nhảy vị trí đang xem (không cần chỉnh offset).
+  DateTime? _anchor;
+  bool _showJump = false, _todayAbove = false;
   String _topMonth = '';
-  Timer? _moreTimer;
 
   @override
   void initState() {
@@ -76,7 +79,6 @@ class _ListViewState extends ConsumerState<_ListView> {
 
   @override
   void dispose() {
-    _moreTimer?.cancel();
     _scroll.dispose();
     super.dispose();
   }
@@ -87,30 +89,32 @@ class _ListViewState extends ConsumerState<_ListView> {
 
   GlobalKey _keyOf(DateTime d) => _groupKeys.putIfAbsent(dateKey(d), GlobalKey.new);
 
-  /// Vị trí (khoảng cách từ đỉnh vùng cuộn) của nhóm ngày [d]; null nếu nhóm chưa dựng.
-  double? _topOf(DateTime d) {
-    final ctx = _groupKeys[dateKey(d)]?.currentContext;
+  /// Khoảng cách từ đỉnh vùng cuộn tới nhóm [d]; null nếu nhóm chưa được dựng (danh sách dựng lười).
+  double? _topOf(String key) {
+    final ctx = _groupKeys[key]?.currentContext;
     final scroller = _scroll.hasClients ? _scroll.position.context.storageContext.findRenderObject() as RenderBox? : null;
     if (ctx == null || scroller == null) return null;
-    final box = ctx.findRenderObject() as RenderBox;
-    return box.localToGlobal(Offset.zero, ancestor: scroller).dy;
+    return (ctx.findRenderObject() as RenderBox).localToGlobal(Offset.zero, ancestor: scroller).dy;
   }
 
   void _onScroll() {
     if (!_scroll.hasClients) return;
-    // Tiêu đề = tháng của nhóm đầu tiên đã chạm mép trên.
-    DateTime? cur;
+    // Chỉ các nhóm đang được dựng có vị trí; duyệt theo ngày tăng dần.
+    String? cur, earliestBuilt;
     for (final k in _groupKeys.keys.toList()..sort()) {
-      final d = parseDateKey(k)!;
-      final top = _topOf(d);
-      if (top != null && top <= 64) cur = d;
+      final top = _topOf(k);
+      if (top == null) continue;
+      earliestBuilt ??= k;
+      if (top <= 64) cur = k;
     }
-    final month = cur == null ? '' : '${cur.year}-${cur.month}';
-    final today = _today;
-    final todayTop = _topOf(today);
+    final c = cur == null ? null : parseDateKey(cur);
+    final month = c == null ? '' : '${c.year}-${c.month}';
+    final todayKey = dateKey(_today);
+    final todayTop = _topOf(todayKey);
     final viewport = _scroll.position.viewportDimension;
     final visible = todayTop != null && todayTop > -20 && todayTop < viewport - 20;
-    final above = todayTop == null ? _scroll.offset > 0 && today.isAfter(_from) : todayTop < 0;
+    // Hôm nay chưa dựng: nằm phía trên nếu sớm hơn nhóm sớm nhất đang dựng.
+    final above = todayTop == null ? (earliestBuilt != null && todayKey.compareTo(earliestBuilt) < 0) : todayTop < 0;
     if (month != _topMonth || (!visible) != _showJump || above != _todayAbove) {
       setState(() {
         _topMonth = month;
@@ -118,35 +122,35 @@ class _ListViewState extends ConsumerState<_ListView> {
         _todayAbove = above;
       });
     }
-    if (_scroll.offset + viewport > _scroll.position.maxScrollExtent - 260) _more();
+    if (_scroll.position.pixels + viewport > _scroll.position.maxScrollExtent - 260) _more();
   }
 
+  /// Dữ liệu đã nằm trên máy nên thêm ngày ngay, không chờ. TODO(M4): khi cần dữ liệu ngoài khoảng đã tải thì gọi
+  /// `CalendarRepository.loadRange` (Future thật, độ trễ mô phỏng đặt trong FakeCalendarRepository, không ở UI).
   void _more() {
-    if (_loadingMore || !_to.isBefore(addDays(_today, _limitDays))) return;
-    setState(() => _loadingMore = true);
-    // TODO(M4): thay bằng tải thật từ repository; độ trễ này mô phỏng như prototype.
-    _moreTimer = Timer(const Duration(milliseconds: 650), () {
-      if (!mounted) return;
-      setState(() {
-        _to = addDays(_to, 14);
-        _loadingMore = false;
-      });
-    });
+    if (!_to.isBefore(addDays(_today, _limitDays))) return;
+    setState(() => _to = addDays(_to, 14));
   }
 
-  void _loadEarlier() {
-    final before = _scroll.position.maxScrollExtent;
-    setState(() => _from = addDays(_from, -7));
-    // Giữ nguyên vị trí đang xem sau khi chèn thêm nội dung phía trên.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scroll.hasClients) _scroll.jumpTo(_scroll.offset + _scroll.position.maxScrollExtent - before);
-    });
-  }
+  void _loadEarlier() => setState(() => _from = addDays(_from, -7));
 
+  /// Đưa nhóm [d] lên đầu. Nhóm chưa dựng (ở xa) thì đặt lại neo tại đó và về đầu.
   void _toDay(DateTime d, {bool animate = false}) {
     final ctx = _groupKeys[dateKey(d)]?.currentContext;
-    if (ctx == null) return;
-    Scrollable.ensureVisible(ctx, alignment: 0, duration: animate ? context.motion.slow : Duration.zero, curve: AppMotion.standard);
+    if (ctx != null) {
+      Scrollable.ensureVisible(ctx, alignment: 0, duration: animate ? context.motion.slow : Duration.zero, curve: AppMotion.standard);
+      return;
+    }
+    setState(() {
+      _anchor = d;
+      _from = d.isBefore(_from) ? d : _from;
+      if (!_to.isAfter(d)) _to = addDays(d, 21);
+    });
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    // Bố cục mới chỉ có sau khung kế tiếp: cập nhật tiêu đề và nút "Về hôm nay" lúc đó.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _onScroll();
+    });
   }
 
   void _onSwitch(int i) {
@@ -163,14 +167,15 @@ class _ListViewState extends ConsumerState<_ListView> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    ref.watch(nowProvider);
+    // Chỉ theo dõi NGÀY hôm nay (đổi một lần mỗi ngày), không theo từng phút: danh sách không dựng lại theo tick phút.
+    final today = ref.watch(nowProvider.select((n) => dayOf(n)));
     final data = ref.watch(calendarProvider);
+    final index = ref.watch(eventIndexProvider);
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final calendar = data.asData?.value;
-    final today = _today;
 
     Widget? state;
     if (data.isLoading && !data.hasValue) {
@@ -178,41 +183,38 @@ class _ListViewState extends ConsumerState<_ListView> {
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
-          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: 'Bạn chưa có quyền xem lịch', text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.')
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: CalendarStrings.noAccessTitle, text: CalendarStrings.noAccessText)
           : StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: 'Chưa tải được lịch',
-              text: e is CalendarException ? e.message : 'Thử lại khi có mạng.',
-              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+              title: CalendarStrings.errorTitle,
+              text: e is CalendarException ? e.message : CalendarStrings.errorFallback,
+              actions: [PillButton(label: CalendarStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             );
     }
     final isEmpty = calendar != null && calendar.events.isEmpty;
 
-    if (state == null && calendar != null && !isEmpty && !_positioned) {
-      _positioned = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        // Nhóm đầu tiên có ngày >= ngày đang chọn (hoặc nhóm cuối).
-        final keys = _groupKeys.keys.toList()..sort();
-        final target = keys.firstWhere((k) => k.compareTo(dateKey(_selected)) >= 0, orElse: () => keys.isEmpty ? '' : keys.last);
-        if (target.isNotEmpty) _toDay(parseDateKey(target)!);
-        _onScroll();
-      });
-    }
-
-    final groups = <Widget>[];
-    if (calendar != null && !isEmpty) {
+    // Các ngày hiển thị (chỉ ngày có sự kiện, hôm nay luôn có), tra bằng chỉ mục nên rẻ.
+    final days = <DateTime>[];
+    if (index != null && !isEmpty) {
       for (var d = _from; d.isBefore(_to); d = addDays(d, 1)) {
-        final events = calendar.loaded(d) ? calendar.on(d, tz: tz) : const <CalendarEvent>[];
-        final isToday = sameDay(d, today);
-        if (events.isEmpty && !isToday) continue;
-        groups.add(_Group(key: _keyOf(d), day: d, today: today, events: events, tz: tz, labels: labels));
+        if (sameDay(d, today) || index.on(d).isNotEmpty) days.add(d);
       }
     }
-    final topDay = _topMonth.isEmpty ? _selected : (() {
-      final p = _topMonth.split('-');
-      return DateTime(int.parse(p[0]), int.parse(p[1]));
-    })();
+    if (_anchor == null && days.isNotEmpty) {
+      _anchor = days.firstWhere((d) => !d.isBefore(_selected), orElse: () => days.last);
+    }
+    final anchor = _anchor;
+    final after = anchor == null ? const <DateTime>[] : days.where((d) => !d.isBefore(anchor)).toList();
+    final before = anchor == null ? const <DateTime>[] : days.where((d) => d.isBefore(anchor)).toList().reversed.toList();
+
+    Widget group(DateTime d) => _Group(key: _keyOf(d), day: d, today: today, events: index?.on(d) ?? const [], tz: tz, labels: labels);
+
+    final topDay = _topMonth.isEmpty
+        ? _selected
+        : (() {
+            final p = _topMonth.split('-');
+            return DateTime(int.parse(p[0]), int.parse(p[1]));
+          })();
 
     return ColoredBox(
       color: t.bg,
@@ -220,8 +222,8 @@ class _ListViewState extends ConsumerState<_ListView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: () => _toast('Màn này sẽ có ở bước sau')),
-            if (offline) CalendarOfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
+            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(CalendarStrings.searchSoon), onMore: () => _toast(CalendarStrings.moreSoon)),
+            if (offline) CalendarOfflineBanner(onDetails: () => _toast(CalendarStrings.offlineDetailsSoon)),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               CalendarSwitch(active: 3, onSelect: _onSwitch),
@@ -241,22 +243,33 @@ class _ListViewState extends ConsumerState<_ListView> {
                     ? SingleChildScrollView(
                         child: StateBlock(
                           art: const ToneArt(icon: 'calendar', tone: NoteTone.info),
-                          title: 'Chưa có sự kiện nào',
-                          text: 'Tạo cuộc họp đầu tiên — cả team sẽ thấy trên lịch.',
-                          actions: [if (canEdit) PillButton(label: 'Tạo sự kiện', leading: 'plus', expand: false, onTap: () => _toast('Tạo sự kiện sẽ có ở bước sau'))],
+                          title: CalendarStrings.emptyTitle,
+                          text: CalendarStrings.emptyText,
+                          actions: [if (canEdit) PillButton(label: CalendarStrings.createEvent, leading: 'plus', expand: false, onTap: () => _toast(CalendarStrings.createSoon))],
                         ),
                       )
-                    : SingleChildScrollView(
+                    : CustomScrollView(
                         controller: _scroll,
-                        child: Column(children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
-                            child: PillButton(label: 'Tải các ngày trước', kind: BtnKind.tonal, leading: 'chevron_u', expand: false, onTap: _loadEarlier),
+                        center: _centerKey,
+                        slivers: [
+                          // Phía trên neo (dựng ngược lên); phần tử cuối là nút "Tải các ngày trước".
+                          SliverList.builder(
+                            itemCount: before.length + 1,
+                            itemBuilder: (_, i) => i < before.length
+                                ? group(before[i])
+                                : Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
+                                    child: Center(child: PillButton(label: CalendarStrings.loadEarlier, kind: BtnKind.tonal, leading: 'chevron_u', expand: false, onTap: _loadEarlier)),
+                                  ),
                           ),
-                          ...groups,
-                          _Tail(loading: _loadingMore, offline: offline, upTo: addDays(_to, -1), labels: labels),
-                          const SizedBox(height: 96),
-                        ]),
+                          SliverList.builder(
+                            key: _centerKey,
+                            itemCount: after.length + 1,
+                            itemBuilder: (_, i) => i < after.length
+                                ? group(after[i])
+                                : Column(children: [_Tail(offline: offline, upTo: addDays(_to, -1), labels: labels), const SizedBox(height: 96)]),
+                          ),
+                        ],
                       ),
               ),
             ],
@@ -269,7 +282,7 @@ class _ListViewState extends ConsumerState<_ListView> {
               child: Center(
                 child: Semantics(
                   button: true,
-                  label: 'Về hôm nay',
+                  label: CalendarStrings.backToToday,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => _toDay(today, animate: true),
@@ -293,9 +306,9 @@ class _ListViewState extends ConsumerState<_ListView> {
               bottom: AppTokens.s4,
               child: Semantics(
                 button: true,
-                label: 'Tạo sự kiện',
+                label: CalendarStrings.createEvent,
                 child: GestureDetector(
-                  onTap: () => _toast('Tạo sự kiện sẽ có ở bước sau'),
+                  onTap: () => _toast(CalendarStrings.createSoon),
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
@@ -369,7 +382,7 @@ class _Row extends StatelessWidget {
     final start = e.allDay ? null : labels.hm(e.startIn(tz)), end = e.allDay ? null : labels.hm(e.endIn(tz));
     return Semantics(
       button: true,
-      label: '${e.title}, ${e.allDay ? 'cả ngày' : '$start đến $end'}',
+      label: CalendarStrings.eventLabel(e.title, e.allDay ? CalendarStrings.allDay.toLowerCase() : CalendarStrings.timeRange(start!, end!)),
       child: Container(
         constraints: const BoxConstraints(minHeight: 60),
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
@@ -379,7 +392,7 @@ class _Row extends StatelessWidget {
             SizedBox(
               width: 56,
               child: e.allDay
-                  ? Align(alignment: Alignment.centerLeft, child: Text('Cả ngày', style: ts(t.ink3, 12, w: FontWeight.w700, h: 1.2)))
+                  ? Align(alignment: Alignment.centerLeft, child: Text(CalendarStrings.allDay, style: ts(t.ink3, 12, w: FontWeight.w700, h: 1.2)))
                   : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text(start!, style: ts(t.ink, 14, w: FontWeight.w700, h: 1.3)), Text(end!, style: ts(t.ink3, 12, h: 1.3))]),
             ),
             const SizedBox(width: 12),
@@ -394,18 +407,17 @@ class _Row extends StatelessWidget {
 }
 
 class _Tail extends StatelessWidget {
-  const _Tail({required this.loading, required this.offline, required this.upTo, required this.labels});
-  final bool loading, offline;
+  const _Tail({required this.offline, required this.upTo, required this.labels});
+  final bool offline;
   final DateTime upTo;
   final CalendarLabels labels;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    if (loading) return const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: NotesSkeleton());
     return Padding(
       padding: const EdgeInsets.all(AppTokens.s4),
-      child: Text('${offline ? 'Chỉ hiện sự kiện đã tải trên máy · ' : ''}Đã hiện đến ${labels.fullDate(upTo)}', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+      child: Text('${offline ? CalendarStrings.offlineTail : ''}${CalendarStrings.shownUpTo(labels.fullDate(upTo))}', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
     );
   }
 }
