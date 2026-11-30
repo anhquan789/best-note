@@ -1,5 +1,11 @@
 import 'package:best_note/data/drift/drift_folders_repository.dart';
 import 'package:best_note/data/drift/drift_tags_repository.dart';
+import 'package:best_note/data/drift/drift_templates_repository.dart';
+import 'package:best_note/data/drift/drift_trash_repository.dart';
+import 'package:best_note/data/fake/fake_templates_repository.dart';
+import 'package:best_note/data/fake/fake_trash_repository.dart';
+import 'package:best_note/data/providers/templates_providers.dart';
+import 'package:best_note/data/providers/trash_providers.dart';
 import 'package:best_note/data/fake/fake_folders_repository.dart';
 import 'package:best_note/data/fake/fake_tags_repository.dart';
 import 'package:best_note/data/providers/database_providers.dart';
@@ -14,6 +20,8 @@ void main() {
     addTearDown(c.dispose);
     expect(c.read(foldersRepositoryProvider), isA<FakeFoldersRepository>());
     expect(c.read(tagsRepositoryProvider), isA<FakeTagsRepository>());
+    expect(c.read(templatesRepositoryProvider), isA<FakeTemplatesRepository>());
+    expect(c.read(trashRepositoryProvider), isA<FakeTrashRepository>());
   });
 
   test('bật dữ liệu thật cục bộ (release) thì dùng bản Drift, không ném lỗi', () {
@@ -21,6 +29,8 @@ void main() {
     addTearDown(c.dispose);
     expect(c.read(foldersRepositoryProvider), isA<DriftFoldersRepository>());
     expect(c.read(tagsRepositoryProvider), isA<DriftTagsRepository>());
+    expect(c.read(templatesRepositoryProvider), isA<DriftTemplatesRepository>());
+    expect(c.read(trashRepositoryProvider), isA<DriftTrashRepository>());
   });
 
   test('repository Drift của provider chạy được trên DB trong bộ nhớ và dùng chung một DB', () async {
