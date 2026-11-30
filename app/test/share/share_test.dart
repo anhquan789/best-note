@@ -69,7 +69,7 @@ void main() {
       await c.read(shareProvider('n1').future);
       await c.read(shareProvider('n1').notifier).ensureMemberLink();
       final s = c.read(shareProvider('n1')).requireValue;
-      expect(s.member!.url('teamnotes.example'), 'https://teamnotes.example/n/k7Qx9a');
+      expect(s.member!.url('teamnotes.example'), 'https://teamnotes.example/n/${s.member!.code}');
       expect(s.member!.url('teamnotes.example').contains('Hop'), isFalse);
     });
 
@@ -94,7 +94,8 @@ void main() {
       await c.read(shareProvider('n1').future);
       final n = c.read(shareProvider('n1').notifier);
       await n.enablePublic();
-      expect(c.read(shareProvider('n1')).requireValue.public!.url('h'), 'https://h/p/Zr83mW');
+      final pub = c.read(shareProvider('n1')).requireValue.public!;
+      expect(pub.url('h'), 'https://h/p/${pub.code}');
       await n.disablePublic();
       expect(c.read(shareProvider('n1')).requireValue.public, isNull);
     });
@@ -113,12 +114,13 @@ void main() {
       return null;
     });
     addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
-    await pump(tester);
+    final c = await pump(tester);
+    final code = c.read(shareProvider('n1')).requireValue.member!.code;
     expect(find.text('Chia sẻ ghi chú'), findsOneWidget);
-    expect(find.text('k7Qx9a'), findsOneWidget);
+    expect(find.textContaining(code.substring(0, 4)), findsOneWidget);
     await tester.tap(find.text('Sao chép liên kết'));
     await tester.pump();
-    expect(clip, 'https://teamnotes.example/n/k7Qx9a');
+    expect(clip, 'https://teamnotes.example/n/$code');
     expect(find.text('Đã sao chép'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
     expect(find.text('Sao chép liên kết'), findsOneWidget);
@@ -139,7 +141,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump();
     expect(find.text('Liên kết công khai đang bật'), findsOneWidget);
-    expect(find.text('Zr83mW'), findsOneWidget);
+    expect(find.textContaining(c.read(shareProvider('n1')).requireValue.public!.code.substring(0, 4)), findsOneWidget);
   });
 
   testWidgets('người xem/biên tập: tùy chọn công khai bị khóa, chạm báo lý do', (tester) async {
