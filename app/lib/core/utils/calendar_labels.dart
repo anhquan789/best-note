@@ -42,5 +42,35 @@ class CalendarLabels {
   /// Giờ 24 giờ "09:05".
   String hm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 
+  /// "3 sự kiện" / "Không có sự kiện".
+  String eventCount(int n) => switch (_code) {
+        'en' => n == 0 ? 'No events' : '$n ${n == 1 ? 'event' : 'events'}',
+        'ja' => n == 0 ? '予定なし' : '$n件',
+        _ => n == 0 ? 'Không có sự kiện' : '$n sự kiện',
+      };
+
+  String withNotes(int n) => switch (_code) {
+        'en' => '$n with notes',
+        'ja' => 'ノートあり$n件',
+        _ => '$n có ghi chú',
+      };
+
+  /// "20 phút" / "1 giờ" / "1 giờ 20 phút".
+  String duration(int mins) {
+    final h = mins ~/ 60, m = mins % 60;
+    return switch (_code) {
+      'en' => h == 0 ? '${m}m' : (m == 0 ? '${h}h' : '${h}h ${m}m'),
+      'ja' => h == 0 ? '$m分' : (m == 0 ? '$h時間' : '$h時間$m分'),
+      _ => h == 0 ? '$m phút' : (m == 0 ? '$h giờ' : '$h giờ $m phút'),
+    };
+  }
+
+  /// "sau 20 phút" / "in 20m" / "20分後".
+  String startsIn(int mins) => switch (_code) {
+        'en' => 'in ${duration(mins)}',
+        'ja' => '${duration(mins)}後',
+        _ => 'sau ${duration(mins)}',
+      };
+
   static const _enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 }

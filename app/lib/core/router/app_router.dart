@@ -15,6 +15,8 @@ import '../../features/auth/login_page.dart';
 import '../../features/auth/profile_page.dart';
 import '../../features/auth/session_expired_page.dart';
 import '../../features/auth/welcome_page.dart';
+import '../utils/calendar_dates.dart';
+import '../../features/calendar/calendar_day_page.dart';
 import '../../features/calendar/calendar_page.dart';
 import '../../features/folders/folders_page.dart';
 import '../../features/editor/editor_page.dart';
@@ -91,7 +93,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ]),
           StatefulShellBranch(routes: [
-            appRoute(path: '/calendar', builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '')),
+            appRoute(
+              path: '/calendar',
+              builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d'])),
+              routes: [
+                appRoute(path: 'day', builder: (_, state) => CalendarDayPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
             appRoute(
