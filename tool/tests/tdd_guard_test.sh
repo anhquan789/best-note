@@ -24,6 +24,9 @@ expect_exit 0 "chỉ file sinh tự động trong app/lib: qua" bash "$GUARD" ma
 new_repo; commit_files "feat" app/lib/a.dart
 expect_exit 1 "chỉ có code, không có test: fail" bash "$GUARD" main
 
+new_repo; commit_files "steps" app/lib/data/db/app_database.steps.dart
+expect_exit 0 "file steps do drift_dev sinh: qua" bash "$GUARD" main
+
 new_repo; commit_files "test red" app/test/a_test.dart; commit_files "docs" docs/x.md; commit_files "gen" app/lib/data/db.g.dart; commit_files "feat" app/lib/a.dart
 expect_exit 0 "xen tài liệu và file sinh giữa test và code: qua" bash "$GUARD" main
 
