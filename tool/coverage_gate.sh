@@ -72,6 +72,11 @@ total = covered = 0
 report = []
 for path, lines in sorted(added.items()):
     data = lookup(path)
+    src_text = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+    # `// coverage:ignore-file` (một dòng riêng) làm Flutter loại file khỏi lcov: không tính, không coi là "chưa nạp".
+    if data is None and re.search(r'^\s*//\s*coverage:ignore-file\s*$', src_text, re.M):
+        report.append((path, 0, 0, 'bỏ qua (coverage:ignore-file)'))
+        continue
     if data is None:
         # Chưa test nào nạp file này: mọi dòng mã mới đều chưa phủ.
         src = open(path, encoding='utf-8').read().splitlines() if os.path.exists(path) else []
