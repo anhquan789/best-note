@@ -19,7 +19,7 @@ fi
 # File sinh tự động: không tính là "code" cần test trước.
 is_generated() {
   case "$1" in
-    *.g.dart | *.freezed.dart | *.drift.dart | *.gr.dart | *.mocks.dart | *.arb) return 0 ;;
+    *.g.dart | *.freezed.dart | *.drift.dart | *.steps.dart | *.gr.dart | *.mocks.dart | *.arb) return 0 ;;
     */generated/* | */gen/*) return 0 ;;
     */app_localizations*.dart | */firebase_options*.dart) return 0 ;;
   esac
