@@ -5,6 +5,7 @@
 #
 # PR có sửa app/lib/** (không tính tài liệu và file sinh tự động) thì phải có một commit chạm app/test/**
 # đứng TRƯỚC commit đầu tiên chạm app/lib/**. Test và code trong cùng một commit không tính là "test trước".
+# Ngoại lệ: commit có tiêu đề `test:`/`test(...):` chạm cả app/test lẫn app/lib (khung khai báo của bước đỏ) tính là commit test.
 # Commit merge bị bỏ qua. Exit: 0 qua, 1 vi phạm, 2 cấu hình sai (base không tồn tại).
 #
 # Hạn chế đã biết: chỉ kiểm thứ tự commit nên rebase/gộp commit có thể lách; người review vẫn kiểm tay (bước 5).
@@ -36,6 +37,14 @@ for c in $(git rev-list --no-merges --reverse "${base}..HEAD"); do
       app/lib/*) is_generated "$f" || touches_lib=1 ;;
     esac
   done < <(git diff-tree --no-commit-id --name-only -r "$c")
+
+  # Commit đỏ ("test: ..."): được kèm khung khai báo kiểu/chữ ký hàm tối thiểu trong app/lib để test biên dịch được
+  # (docs/TASKS-TDD.md bước 2). Chỉ tính khi commit đó thật sự có chạm app/test; người review kiểm tay rằng khung không có logic.
+  subject="$(git log -1 --format=%s "$c")"
+  if [ "$touches_lib" -eq 1 ] && [ "$touches_test" -eq 1 ] && [[ "$subject" =~ ^test(\(.*\))?: ]]; then
+    seen_test=1
+    continue
+  fi
 
   if [ "$touches_lib" -eq 1 ]; then
     if [ "$seen_test" -eq 1 ]; then
