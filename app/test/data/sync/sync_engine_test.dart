@@ -21,9 +21,9 @@ void main() {
 
   group('chính sách lùi thời gian (backoff)', () {
     // (số lần đã thử, jitter 0..1, kỳ vọng giây)
-    for (final (n, j, want) in [(1, 1.0, 5), (2, 1.0, 10), (3, 1.0, 20), (4, 1.0, 40), (8, 1.0, 640), (9, 1.0, 900), (30, 1.0, 900), (1, 0.0, 3), (2, 0.0, 5), (30, 0.0, 450)]) {
-      test('lần thử thứ $n, jitter $j → $want giây (tối đa 15 phút; jitter 0 cho nửa thời gian, làm tròn xuống)', () {
-        expect(backoffDelay(n, jitter: j), Duration(seconds: want));
+    for (final (n, j, want) in [(1, 1.0, 5000), (2, 1.0, 10000), (3, 1.0, 20000), (4, 1.0, 40000), (8, 1.0, 640000), (9, 1.0, 900000), (30, 1.0, 900000), (1, 0.0, 2500), (2, 0.0, 5000), (30, 0.0, 450000)]) {
+      test('lần thử thứ $n, jitter $j → $want ms (gốc 5 giây, nhân đôi mỗi lần, tối đa 15 phút; jitter 0 cho nửa thời gian)', () {
+        expect(backoffDelay(n, jitter: j), Duration(milliseconds: want));
       });
     }
 
