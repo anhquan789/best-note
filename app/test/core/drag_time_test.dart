@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('snapMinutes: làm tròn về bước 15 phút và kẹp trong ngày', () {
     // (đầu vào, kỳ vọng)
-    final cases = <(int, int)>[(0, 0), (7, 0), (8, 15), (14, 15), (22, 15), (23, 30), (540, 540), (547, 540), (548, 555), (1425, 1425), (1432, 1440), (1439, 1440), (1440, 1440), (2000, 1440), (-5, 0), (-100, 0)];
+    final cases = <(int, int)>[(0, 0), (7, 0), (8, 15), (14, 15), (22, 15), (23, 30), (540, 540), (547, 540), (548, 555), (1425, 1425), (1432, 1425), (1433, 1440), (1439, 1440), (1440, 1440), (2000, 1440), (-5, 0), (-100, 0)];
     for (final (m, want) in cases) {
       test('$m → $want', () => expect(snapMinutes(m), want));
     }

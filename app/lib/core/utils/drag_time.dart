@@ -1,0 +1,10 @@
+int snapMinutes(int m, {int step = 15}) => throw UnimplementedError();
+int minutesFromDy(double dy, {required double hourHeight}) => throw UnimplementedError();
+(int, int) moveRange(int start, int end, {required double deltaDy, required double hourHeight}) => throw UnimplementedError();
+(int, int) resizeEnd(int start, int end, {required double deltaDy, required double hourHeight}) => throw UnimplementedError();
+(int, int) resizeStart(int start, int end, {required double deltaDy, required double hourHeight}) => throw UnimplementedError();
+(int, int) createRange({required double startDy, required double endDy, required double hourHeight}) => throw UnimplementedError();
+bool isInGap(DateTime day, int wallMinutes, String tz) => throw UnimplementedError();
+int snapOutOfGap(DateTime day, int wallMinutes, String tz) => throw UnimplementedError();
+DateTime wallToUtc(DateTime day, int wallMinutes, String tz) => throw UnimplementedError();
+(DateTime, DateTime) rangeToUtc(DateTime day, int startMinutes, int endMinutes, String tz) => throw UnimplementedError();
