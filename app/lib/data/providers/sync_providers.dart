@@ -1,12 +1,54 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../fake/fake_remote_gateway.dart';
+import '../../core/state/app_state.dart';
 import '../sync/remote_gateway.dart';
 import '../sync/sync_coordinator.dart';
+import '../sync/sync_engine.dart';
 import '../sync/timer_scheduler.dart';
+import '../sync/unconfigured_gateway.dart';
+import 'database_providers.dart';
 
-final remoteGatewayProvider = Provider<RemoteGateway>((ref) => FakeRemoteGateway());
+/// Cổng tới máy chủ. TODO(M1): `FirestoreRemoteGateway` sau khi chủ dự án gửi `firebase_options`; tới lúc đó dùng cổng "chưa kết nối".
+final remoteGatewayProvider = Provider<RemoteGateway>((ref) => UnconfiguredRemoteGateway());
+
 final syncSchedulerProvider = Provider<SyncScheduler>((ref) => TimerSyncScheduler());
-final syncJitterProvider = Provider<double Function()>((ref) => () => 1);
-final syncCoordinatorProvider = Provider<SyncCoordinator>((ref) => throw UnimplementedError());
-final syncStatusProvider = StreamProvider<SyncStatus>((ref) => throw UnimplementedError());
+
+/// Độ nhiễu của thời gian lùi (0..1); thay được trong test.
+final syncJitterProvider = Provider<double Function()>((ref) {
+  final rng = Random();
+  return rng.nextDouble;
+});
+
+/// Bộ điều phối đồng bộ: nghe ghi cục bộ (qua `OutboxRecorder.onRecorded`), trạng thái mạng của app và vòng đời app.
+/// Được tạo lười ở lần ghi đầu tiên hoặc khi một màn hình đọc trạng thái.
+final syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  DateTime now() => DateTime.now().toUtc();
+  final coordinator = SyncCoordinator(
+    engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider)),
+    db: db,
+    now: now,
+    scheduler: ref.watch(syncSchedulerProvider),
+    online: !ref.read(offlineProvider),
+  );
+  ref.listen(offlineProvider, (_, offline) => coordinator.onConnectivity(!offline));
+  final lifecycle = AppLifecycleListener(onResume: coordinator.onAppResumed);
+  ref.onDispose(() {
+    lifecycle.dispose();
+    coordinator.dispose();
+  });
+  // Khởi động: đọc số đếm rồi đồng bộ phần còn tồn từ lần chạy trước.
+  unawaited(coordinator.refresh().then((_) => coordinator.onAppResumed()));
+  return coordinator;
+});
+
+/// Trạng thái đồng bộ cho các màn hình: giá trị hiện tại rồi mọi thay đổi.
+final syncStatusProvider = StreamProvider<SyncStatus>((ref) async* {
+  final coordinator = ref.watch(syncCoordinatorProvider);
+  yield coordinator.status;
+  yield* coordinator.changes;
+});
