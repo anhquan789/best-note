@@ -7,6 +7,7 @@ import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/sync/note_merge.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,6 +22,7 @@ Future<void> settle() async {
 }
 
 void main() {
+  rejectedProviderTests();
   conflictProviderTests();
   late FakeRemoteGateway gateway;
   late ProviderContainer c;
@@ -108,5 +110,62 @@ void conflictProviderTests() {
     expect(c.read(syncCoordinatorProvider).status.conflicts, 0, reason: 'số đếm được làm mới sau khi gộp');
     c.invalidate(conflictOpIdsProvider);
     expect(await c.read(conflictOpIdsProvider.future), isEmpty);
+  });
+}
+
+// (bị từ chối qua provider thật)
+void rejectedProviderTests() {
+  test('rejectedOpIds / rejectedChange / rejectedActions (provider thật): liệt kê, dựng, sao chép, giữ thành ghi chú mới, bỏ; số đếm làm mới', () async {
+    final gateway = FakeRemoteGateway();
+    final c = ProviderContainer(overrides: [
+      useLocalDataProvider.overrideWithValue(true),
+      remoteGatewayProvider.overrideWithValue(gateway),
+      syncSchedulerProvider.overrideWithValue(FakeScheduler()),
+      connectivityServiceProvider.overrideWithValue(FakeConnectivityService()),
+      syncJitterProvider.overrideWithValue(() => 1),
+    ]);
+    addTearDown(c.dispose);
+    final clipboard = <String>[];
+    final messenger = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') clipboard.add((call.arguments as Map)['text'] as String);
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+
+    final docs = c.read(noteDocumentsRepositoryProvider);
+    final created = await docs.create(const NoteDocument(id: 'n1', title: 'Menu', blocks: [DocBlock(id: 'a', kind: DocBlockKind.paragraph, text: 'món A')]));
+    await c.read(syncNowActionProvider)();
+    await settle();
+    gateway.revokeAccess('note', 'n1');
+    await docs.save(created.copyWith(title: 'Menu (sửa)'));
+    await c.read(syncNowActionProvider)();
+    await settle();
+    final ids = await c.read(rejectedOpIdsProvider.future);
+    expect(ids, hasLength(1));
+    expect(c.read(syncCoordinatorProvider).status.rejected, 1);
+
+    final change = (await c.read(rejectedChangeProvider(ids.single).future))!;
+    expect((change.title, change.canKeepAsNote), ('Menu (sửa)', true));
+
+    final actions = c.read(rejectedActionsProvider);
+    await actions.copy(ids.single);
+    expect(clipboard, ['Menu (sửa)\nmón A']);
+    await actions.copy('khong-co');
+    expect(clipboard, hasLength(1));
+
+    final newId = await actions.keepAsNewNote(ids.single);
+    expect(newId, isNotNull);
+    expect((await docs.load(newId!)).title, 'Menu (sửa)');
+    expect(c.read(syncCoordinatorProvider).status.rejected, 0, reason: 'số đếm làm mới sau khi xử lý');
+
+    gateway.revokeAccess('note', newId);
+    await docs.save((await docs.load(newId)).copyWith(title: 'lần nữa'));
+    await c.read(syncNowActionProvider)();
+    await settle();
+    c.invalidate(rejectedOpIdsProvider);
+    final again = (await c.read(rejectedOpIdsProvider.future)).single;
+    await actions.discard(again);
+    expect(c.read(syncCoordinatorProvider).status.rejected, 0);
   });
 }

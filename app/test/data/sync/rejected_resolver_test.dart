@@ -22,6 +22,7 @@ class _BrokenRecorder extends OutboxRecorder {
 DocBlock b(String id, String text, {DocBlockKind kind = DocBlockKind.paragraph, bool done = false}) => DocBlock(id: id, kind: kind, text: text, done: done);
 
 void main() {
+  fallbackTests();
   final now = DateTime.utc(2026, 11, 20, 8);
   var seq = 0, ids = 0;
   late AppDatabase db;
@@ -149,5 +150,29 @@ void main() {
   test('thao tác không còn bị từ chối: discard/keepAsNewNote ném lỗi rõ ràng cho discard, trả null cho keepAsNewNote', () async {
     await expectLater(resolver.discard('khong-co'), throwsA(isA<StateError>()));
     expect(await resolver.keepAsNewNote('khong-co'), isNull);
+  });
+}
+
+// (thao tác bị từ chối mà ghi chú không còn trên máy / payload hỏng)
+void fallbackTests() {
+  test('ghi chú không còn trên máy: dùng nội dung trong thao tác; payload hỏng thì chỉ còn tên chung và không giữ được', () async {
+    final db = memoryDb();
+    final rec = OutboxRecorder(db, now: () => t0, newOpId: () => 'x');
+    final resolver = RejectedResolver(db, recorder: rec, now: () => t0, newId: () => 'moi');
+    OutboxOp op(String id, String entity, String payload) => OutboxOp(opId: id, entity: entity, entityId: 'e-$id', kind: OutboxKind.update, payload: payload, baseRevision: 2, createdAt: t0);
+    await db.outbox.enqueue(op('a', 'note', '{"id":"e-a","title":"Chỉ còn trong hàng đợi","blocks":[{"id":"b","kind":"paragraph","text":"nội dung","done":false}]}'));
+    await db.outbox.enqueue(op('b', 'note', 'không phải json'));
+    await db.outbox.enqueue(op('c', 'folder', '{"name":"Họp"}'));
+    for (final id in ['a', 'b', 'c']) {
+      await db.outbox.markRejected(id, reason: 'x');
+    }
+    final a = (await resolver.load('a'))!;
+    expect((a.title, a.canKeepAsNote), ('Chỉ còn trong hàng đợi', true));
+    expect(a.lines, ['nội dung']);
+    final b = (await resolver.load('b'))!;
+    expect((b.title, b.canKeepAsNote), ('Thay đổi', false));
+    expect((await resolver.load('c'))!.title, 'Họp');
+    expect(await resolver.keepAsNewNote('a'), 'moi');
+    expect((await db.notes.byId('moi'))!.doc.title, 'Chỉ còn trong hàng đợi');
   });
 }
