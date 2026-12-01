@@ -214,7 +214,7 @@ class _Count extends StatelessWidget {
       constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
       padding: const EdgeInsets.symmetric(horizontal: 7),
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Text('$n', style: ts(fg, 12, w: FontWeight.w800, h: 1)),
     );
   }
@@ -242,7 +242,7 @@ class _QueueRow extends StatelessWidget {
       subtitle: d.subtitle,
       trailing: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           AppIcon.sm(chipIcon, color: fg),
           const SizedBox(width: 4),

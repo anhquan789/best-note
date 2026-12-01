@@ -93,8 +93,12 @@ class SyncCoordinator {
     unawaited(_run());
   }
 
-  /// "Gửi ngay". Trả báo cáo, hoặc null khi ngoại tuyến / đã hủy.
-  Future<SyncReport?> syncNow() async => _disposed || !_online ? null : _run();
+  /// "Gửi ngay" / "Thử lại" do người dùng bấm: bỏ qua thời gian chờ lùi và thử ngay. Trả báo cáo, hoặc null khi ngoại tuyến / đã hủy.
+  Future<SyncReport?> syncNow() async {
+    if (_disposed || !_online) return null;
+    await db.outbox.clearBackoff();
+    return _run();
+  }
 
   Future<SyncReport?> _run() {
     if (_disposed || !_online) return Future.value();
