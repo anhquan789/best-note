@@ -27,10 +27,10 @@ class FakeNotesRepository implements NotesRepository {
   }
 }
 
-const _u1 = NoteUser('Quân Phạm', 'Q', 0xFF0F766E);
-const _u2 = NoteUser('Linh Trần', 'L', 0xFFDB2777);
-const _u3 = NoteUser('田中 優子', '田', 0xFF2563EB);
-const _u6 = NoteUser('Hà Lê', 'H', 0xFFCA8A04);
+const _u1 = NoteUser('Quân Phạm', 'Q', 0);
+const _u2 = NoteUser('Linh Trần', 'L', 3);
+const _u3 = NoteUser('田中 優子', '田', 1);
+const _u6 = NoteUser('Hà Lê', 'H', 5);
 
 const _notes = [
   NoteItem(id: 'n1', title: 'Họp kế hoạch quý 4', preview: 'Mục tiêu: ra bản beta trước 15/12. Việc cần làm: chốt phạm vi, phân công…', time: '14:20', pinned: true, folderId: 'f1', tagIds: ['t1'], by: _u2, collab: 2, colorIndex: 0),

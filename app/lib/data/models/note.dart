@@ -1,12 +1,12 @@
 /// Model ghi chú dùng chung giữa tầng data và giao diện.
 class NoteUser {
-  const NoteUser(this.name, this.short, this.color);
+  const NoteUser(this.name, this.short, this.colorIndex);
   final String name, short;
-  final int color;
+
+  /// Chỉ số màu trong bảng màu theo token (`eventColors`), cùng quy ước với avatar thành viên.
+  final int colorIndex;
 
   /// Prototype hiển thị từ cuối của tên (vd. "Linh Trần" → "Trần").
-  int get colorIndex => throw UnimplementedError();
-
   String get displayName => name.split(' ').last;
 }
 

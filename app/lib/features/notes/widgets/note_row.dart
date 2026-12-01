@@ -113,13 +113,14 @@ class _Meta extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final style = TextStyle(color: t.ink3, fontSize: 12, height: _lh);
+    final palette = t.eventColors;
     return Row(
       children: [
         Container(
           width: 22,
           height: 22,
           alignment: Alignment.center,
-          decoration: BoxDecoration(color: Color(note.by.color), shape: BoxShape.circle),
+          decoration: BoxDecoration(color: palette[note.by.colorIndex % palette.length], shape: BoxShape.circle),
           child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: 9, fontWeight: FontWeight.w800, height: _lh)),
         ),
         const SizedBox(width: 6),
