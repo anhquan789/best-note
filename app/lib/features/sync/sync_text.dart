@@ -101,3 +101,7 @@ String formatLastSynced(DateTime? at, DateTime now, String tz) {
   final text = RegExp(r'^\d\d:\d\d$').hasMatch(label) ? '$label hôm nay' : (label == 'Hôm qua' ? 'hôm qua' : label);
   return 'Đồng bộ lần cuối: $text';
 }
+
+SyncHeadline pendingHeadline(SyncStatus s) => throw UnimplementedError();
+
+String pendingItemSubtitle(String subtitle, int attempts) => throw UnimplementedError();
