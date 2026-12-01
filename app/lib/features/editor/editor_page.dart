@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../share/share_note_sheet.dart';
+import '../share/share_strings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -156,7 +158,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         child: SafeArea(
           bottom: false,
           child: Column(children: [
-            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict),
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
             if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng', warn: true),
             if (doc != null && !canEdit) const _Banner(icon: 'lock', text: 'Bạn chỉ có quyền đọc ghi chú này: xem được nhưng không sửa.'),
             Expanded(
@@ -217,10 +219,13 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict});
+  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict, this.onShare});
   final String title;
   final SaveStatus? status;
   final VoidCallback onBack, onRetry, onConflict;
+
+  /// null = chưa chia sẻ được (ghi chú mới chưa lưu).
+  final VoidCallback? onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -239,6 +244,16 @@ class _Header extends StatelessWidget {
         ),
         Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
         if (status != null) _SavePill(status: status!, onRetry: onRetry, onConflict: onConflict),
+        if (onShare != null)
+          Semantics(
+            button: true,
+            label: ShareStrings.share,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onShare,
+              child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('share', color: t.ink))),
+            ),
+          ),
       ]),
     );
   }

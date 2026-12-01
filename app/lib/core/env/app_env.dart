@@ -8,7 +8,7 @@ enum Flavor { dev, staging, prod }
 /// `AppEnv` chọn `FirebaseOptions` tương ứng (TODO(M0)). Không đặt khóa bí mật ở đây.
 @immutable
 class AppEnv {
-  const AppEnv({required this.flavor, required this.appName, required this.idSuffix});
+  const AppEnv({required this.flavor, required this.appName, required this.idSuffix, required this.shareHost});
 
   /// Tên hiển thị dưới biểu tượng app; trùng `app_name` (Android) và `APP_DISPLAY_NAME` (iOS).
   final Flavor flavor;
@@ -17,9 +17,12 @@ class AppEnv {
   /// Hậu tố mã ứng dụng (`com.bestnote.best_note` + hậu tố); prod không có hậu tố nên cài song song được ba bản.
   final String idSuffix;
 
-  static const dev = AppEnv(flavor: Flavor.dev, appName: 'Best Note Dev', idSuffix: '.dev');
-  static const staging = AppEnv(flavor: Flavor.staging, appName: 'Best Note Staging', idSuffix: '.staging');
-  static const prod = AppEnv(flavor: Flavor.prod, appName: 'Best Note', idSuffix: '');
+  /// Tên miền của liên kết chia sẻ theo flavor. TODO(M0): thay bằng tên miền thật khi chủ dự án cấp (Firebase Hosting/Dynamic Links).
+  final String shareHost;
+
+  static const dev = AppEnv(flavor: Flavor.dev, appName: 'Best Note Dev', idSuffix: '.dev', shareHost: 'dev.teamnotes.example');
+  static const staging = AppEnv(flavor: Flavor.staging, appName: 'Best Note Staging', idSuffix: '.staging', shareHost: 'staging.teamnotes.example');
+  static const prod = AppEnv(flavor: Flavor.prod, appName: 'Best Note', idSuffix: '', shareHost: 'teamnotes.example');
 
   bool get isProd => flavor == Flavor.prod;
 
