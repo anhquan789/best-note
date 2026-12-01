@@ -86,6 +86,13 @@ class OutboxDao {
   Future<bool> hasUnsentCreate(String entity, String entityId) async =>
       (await (_db.select(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.create.index))).get()).isNotEmpty;
 
+  /// Giờ hẹn thử lại sớm nhất trong các thao tác đang chờ (bỏ qua xung đột/bị từ chối); null nếu không có.
+  Future<DateTime?> nextRetryAt() async {
+    final row = await _db.customSelect('SELECT MIN(next_attempt_at) AS m FROM outbox WHERE status = ? AND next_attempt_at IS NOT NULL', variables: [Variable<int>(OutboxStatus.pending.index)], readsFrom: {_t}).getSingle();
+    final m = row.read<int?>('m');
+    return m == null ? null : DateTime.fromMillisecondsSinceEpoch(m * 1000, isUtc: true);
+  }
+
   Future<OutboxCounts> counts() async {
     final rows = await _db.customSelect('SELECT status, COUNT(*) AS n FROM outbox GROUP BY status', readsFrom: {_t}).get();
     int of(OutboxStatus s) => rows.where((r) => r.read<int>('status') == s.index).map((r) => r.read<int>('n')).firstOrNull ?? 0;
