@@ -1,0 +1,29 @@
+import '../reminders/reminder_permission.dart';
+
+/// Dịch vụ quyền giả điều khiển được (test và debug): [onRequest] là kết quả của hộp thoại hệ điều hành, [afterSettings] là trạng thái sau khi vào Cài đặt.
+class FakeReminderPermissionService implements ReminderPermissionService {
+  FakeReminderPermissionService(this.current, {this.onRequest, this.afterSettings, this.requestThrows = false, this.statusThrows = false});
+  ReminderPermission current;
+  final ReminderPermission? onRequest, afterSettings;
+  final bool requestThrows, statusThrows;
+  int requestCalls = 0, openSettingsCalls = 0;
+
+  @override
+  Future<ReminderPermission> status() async {
+    if (statusThrows) throw StateError('không đọc được quyền');
+    return current;
+  }
+
+  @override
+  Future<ReminderPermission> request() async {
+    requestCalls++;
+    if (requestThrows) throw StateError('lỗi hộp thoại quyền');
+    return current = onRequest ?? current;
+  }
+
+  @override
+  Future<void> openSettings() async {
+    openSettingsCalls++;
+    if (afterSettings != null) current = afterSettings!;
+  }
+}
