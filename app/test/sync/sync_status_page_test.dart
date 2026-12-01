@@ -7,6 +7,7 @@ import 'package:best_note/data/sync/sync_coordinator.dart';
 import 'package:best_note/features/sync/sync_status_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/golden_comparator.dart';
@@ -60,6 +61,7 @@ Future<Probe> pump(
 }
 
 void main() {
+  conflictNavigationTests();
   setUpAll(() async {
     await loadTestFonts();
     useTolerantGoldenComparator();
@@ -188,4 +190,31 @@ void main() {
       });
     }
   }
+}
+
+// (điều hướng sang màn gộp)
+void conflictNavigationTests() {
+  testWidgets('bấm "Xung đột cần gộp" mở màn gộp của xung đột đầu tiên; không có xung đột thì không mở', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    for (final ids in [<String>['opA', 'opB'], <String>[]]) {
+      final c = ProviderContainer(overrides: [
+        syncStatusProvider.overrideWith((ref) => Stream.value(SyncStatus(mode: SyncMode.pending, pending: 1, conflicts: ids.length))),
+        syncQueueProvider.overrideWith((ref) async => <OutboxOp>[]),
+        conflictOpIdsProvider.overrideWith((ref) async => ids),
+      ]);
+      addTearDown(c.dispose);
+      final router = GoRouter(routes: [
+        GoRoute(path: '/', builder: (_, _) => const Scaffold(body: SyncStatusPage())),
+        GoRoute(path: '/notes/sync/conflict/:id', builder: (_, s) => Scaffold(body: Text('GỘP ${s.pathParameters['id']}'))),
+      ]);
+      await tester.pumpWidget(UncontrolledProviderScope(key: UniqueKey(), container: c, child: MaterialApp.router(theme: buildTheme(Brightness.light), routerConfig: router)));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.scrollUntilVisible(find.text('Xung đột cần gộp'), 300, scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.text('Xung đột cần gộp'));
+      await tester.pumpAndSettle();
+      expect(find.text('GỘP opA'), ids.isEmpty ? findsNothing : findsOneWidget, reason: '$ids');
+    }
+  });
 }

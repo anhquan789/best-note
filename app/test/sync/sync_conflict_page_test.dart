@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -42,7 +44,7 @@ Future<Calls> pump(
   final calls = Calls();
   final c = conflict ?? sample();
   final container = ProviderContainer(overrides: [
-    noteConflictProvider('op1').overrideWith((ref) => loading ? Future<NoteConflict?>.delayed(const Duration(days: 1)) : Future.value(conflict ?? c)),
+    noteConflictProvider('op1').overrideWith((ref) => loading ? Completer<NoteConflict?>().future : Future.value(conflict ?? c)),
     resolveConflictProvider.overrideWithValue((opId, choices, title) async {
       if (calls.failWith != null) throw calls.failWith!;
       calls.resolved.add((opId, choices, title));
