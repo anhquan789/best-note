@@ -64,7 +64,8 @@ void main() {
     expect(await s.pendingIds(), {'a@1', 'c@1'});
     s.failScheduleFor.clear();
     final again = await syncReminders(s, [r('a@1'), r('b@1'), r('c@1')]);
-    expect((again.scheduled, again.failed), (1, isEmpty));
+    expect(again.scheduled, 1);
+    expect(again.failed, isEmpty);
     expect(await s.pendingIds(), {'a@1', 'b@1', 'c@1'});
   });
 
