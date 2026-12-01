@@ -51,6 +51,8 @@ class DriftFoldersRepository implements FoldersRepository {
   @override
   Future<void> delete(String id, {required bool notesToTrash}) => db.transaction(() async {
         if (!(await db.folders.all()).any((f) => f.id == id)) return;
+        // Mọi ghi chú trong thư mục bị đổi (ra khỏi thư mục / vào thùng rác): revision +1, đúng như máy chủ khi áp dụng thao tác xóa thư mục.
+        await db.customUpdate('UPDATE notes SET revision = revision + 1 WHERE folder_id = ?', variables: [Variable<String>(id)], updates: {db.noteRows});
         if (notesToTrash) {
           await (db.update(db.noteRows)..where((t) => t.folderId.equals(id) & t.deletedAt.isNull())).write(NoteRowsCompanion(deletedAt: Value(now().toUtc()), deletedBy: Value(actorId())));
         }

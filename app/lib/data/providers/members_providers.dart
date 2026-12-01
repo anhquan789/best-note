@@ -11,7 +11,7 @@ import '../repositories/members_repository.dart';
 
 /// Bản release phải nối repository thật (M1); chỉ debug/test dùng bản giả.
 final membersRepositoryProvider = Provider<MembersRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftMembersRepository(ref.watch(appDatabaseProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftMembersRepository(ref.watch(appDatabaseProvider), outbox: ref.watch(outboxRecorderProvider));
   return FakeMembersRepository();
 });
 
