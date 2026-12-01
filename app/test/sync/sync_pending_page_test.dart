@@ -99,6 +99,24 @@ void main() {
     expect(calls, hasLength(1));
   });
 
+  testWidgets('ngoại tuyến: bấm nút "Chờ có mạng" không gọi đồng bộ', (tester) async {
+    final calls = <int>[];
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final c = ProviderContainer(overrides: [
+      syncStatusProvider.overrideWith((ref) => Stream.value(const SyncStatus(mode: SyncMode.offline, pending: 3))),
+      syncQueueProvider.overrideWith((ref) async => items),
+      syncNowActionProvider.overrideWithValue(() async => calls.add(1)),
+    ]);
+    addTearDown(c.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: SyncPendingPage()))));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Chờ có mạng'));
+    await tester.pump();
+    expect(calls, isEmpty);
+  });
+
   testWidgets('đang gửi: tiêu đề "Đang gửi…", thanh tiến trình không xác định, nhãn mục "Đang gửi"', (tester) async {
     await pump(tester, status: const SyncStatus(mode: SyncMode.syncing, pending: 3));
     expect(find.text('Đang gửi…'), findsWidgets);
