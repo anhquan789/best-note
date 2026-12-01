@@ -149,6 +149,14 @@ void main() {
       expect(() => importJson('$head"tasks":[{"id":5}]}'), throwsA(isA<ExportFormatException>().having((e) => e.message, 'message', contains('tasks'))));
     });
 
+    test('kiểu sai ở số nguyên, phần tử không phải đối tượng, và mảng chứa kiểu sai: đều thành ExportFormatException (có toString dễ đọc)', () {
+      const head = '{"format":"best-note-export","version":1,"exportedAt":"2026-11-20T08:00:00.000Z","workspace":{"name":"W"},';
+      expect(() => importJson('$head"folders":[{"id":"f","name":"x","colorIndex":"hai"}]}'), throwsA(isA<ExportFormatException>().having((e) => e.message, 'message', contains('colorIndex'))));
+      expect(() => importJson('$head"notes":[5]}'), throwsA(isA<ExportFormatException>().having((e) => e.toString(), 'toString', contains('không phải một đối tượng'))));
+      expect(() => importJson('$head"notes":[{"id":"n","title":"t","updatedAt":"2026-11-19T00:00:00.000Z","blocks":[],"tagIds":[1,2]}]}'), throwsA(isA<ExportFormatException>().having((e) => e.message, 'message', contains('notes'))));
+      expect(() => importJson('$head"notes":{"a":1}}'), throwsA(isA<ExportFormatException>().having((e) => e.message, 'message', contains('danh sách'))));
+    });
+
     test('trường lạ được bỏ qua (đọc được tệp từ phiên bản 1.x có thêm trường)', () {
       final m = jsonDecode(exportJson(sample())) as Map<String, dynamic>;
       m['truongMoi'] = {'x': 1};
