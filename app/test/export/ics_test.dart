@@ -58,8 +58,9 @@ void main() {
 
     test('múi giờ lạ không sập: xuất giờ UTC', () {
       final e = CalendarEvent.timed(id: 'z', title: 'x', startUtc: DateTime.utc(2026, 11, 21, 2), endUtc: DateTime.utc(2026, 11, 21, 3), tz: 'Khong/Co');
-      final l = lines(eventsToIcs([e], now: now));
-      expect(l, contains('DTSTART:20261121T020000Z'));
+      final ics = eventsToIcs([e], now: now);
+      expect(lines(ics), contains('DTSTART:20261121T020000Z'));
+      expect(icsToEvents(ics).single.tz, 'Khong/Co', reason: 'giữ nguyên múi giờ gốc dù không dùng được');
     });
   });
 
@@ -151,6 +152,7 @@ void main() {
         final back = icsToEvents(eventsToIcs([e], now: now)).single;
         expect(back.startUtc, utc);
         expect(back.endUtc, utc.add(const Duration(minutes: 15)));
+        expect(back.tz, 'America/New_York', reason: 'chuyển sang UTC để tránh mơ hồ nhưng không được mất múi giờ của sự kiện');
       }
     });
 
