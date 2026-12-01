@@ -48,7 +48,11 @@ class FakeNoteDocumentsRepository implements NoteDocumentsRepository {
   @override
   Future<NoteDocument> create(NoteDocument draft) async {
     await Future<void>.delayed(const Duration(milliseconds: 100));
-    final doc = draft.copyWith(id: 'n${_seq++}', revision: 1);
+    // Id do máy khách sinh thì dùng đúng id đó; đã có thì không ghi đè, trả bản đang lưu (idempotent thật sự).
+    final id = draft.id.isEmpty ? 'n${_seq++}' : draft.id;
+    final cur = _docs[id];
+    if (cur != null) return cur;
+    final doc = draft.copyWith(id: id, revision: draft.revision + 1);
     _docs[doc.id] = doc;
     return doc;
   }
