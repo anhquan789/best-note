@@ -1,13 +1,15 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/state/app_state.dart';
+import '../drift/drift_notes_repository.dart';
 import '../fake/fake_notes_repository.dart';
+import 'database_providers.dart';
 import '../models/note.dart';
 import '../repositories/notes_repository.dart';
 
-/// Bản release phải nối repository thật (M2: Drift/Firestore); chỉ debug/test dùng bản giả.
+/// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final notesRepositoryProvider = Provider<NotesRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('NotesRepository thật chưa được nối (M2). Ghi đè notesRepositoryProvider.');
+  if (ref.watch(useLocalDataProvider)) return DriftNotesRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), timeZone: () => ref.read(viewerTzProvider));
   return const FakeNotesRepository();
 });
 
