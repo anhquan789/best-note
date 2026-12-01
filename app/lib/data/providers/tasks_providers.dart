@@ -12,7 +12,7 @@ import '../repositories/tasks_repository.dart';
 
 /// Bản release phải nối repository thật (M4); chỉ debug/test dùng bản giả.
 final tasksRepositoryProvider = Provider<TasksRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTasksRepository(ref.watch(appDatabaseProvider), timeZone: () => ref.read(viewerTzProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTasksRepository(ref.watch(appDatabaseProvider), timeZone: () => ref.read(viewerTzProvider), outbox: ref.watch(outboxRecorderProvider));
   return FakeTasksRepository();
 });
 

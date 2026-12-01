@@ -15,7 +15,7 @@ import 'templates_providers.dart';
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final noteDocumentsRepositoryProvider = Provider<NoteDocumentsRepository>((ref) {
   if (ref.watch(useLocalDataProvider)) {
-    return DriftNoteDocumentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid);
+    return DriftNoteDocumentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider));
   }
   return FakeNoteDocumentsRepository();
 });

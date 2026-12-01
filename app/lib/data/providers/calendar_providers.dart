@@ -11,7 +11,7 @@ import '../repositories/calendar_repository.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final calendarRepositoryProvider = Provider<CalendarRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftCalendarRepository(ref.watch(appDatabaseProvider), timeZone: () => ref.read(viewerTzProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftCalendarRepository(ref.watch(appDatabaseProvider), timeZone: () => ref.read(viewerTzProvider), outbox: ref.watch(outboxRecorderProvider));
   return FakeCalendarRepository();
 });
 

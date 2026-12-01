@@ -79,6 +79,13 @@ class OutboxDao {
           _toOp(r),
       ];
 
+  /// Hủy mọi thao tác chờ (kể cả xung đột/bị từ chối) của một bản ghi, ví dụ khi bản ghi mới tạo bị bỏ trước khi kịp gửi. Trả về số thao tác đã hủy.
+  Future<int> removeForEntity(String entity, String entityId) => (_db.delete(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId))).go();
+
+  /// Còn thao tác `create` CHƯA gửi của bản ghi: máy chủ chưa biết bản ghi này nên bỏ nó chỉ cần hủy hàng đợi, không cần gửi xóa.
+  Future<bool> hasUnsentCreate(String entity, String entityId) async =>
+      (await (_db.select(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.create.index))).get()).isNotEmpty;
+
   Future<OutboxCounts> counts() async {
     final rows = await _db.customSelect('SELECT status, COUNT(*) AS n FROM outbox GROUP BY status', readsFrom: {_t}).get();
     int of(OutboxStatus s) => rows.where((r) => r.read<int>('status') == s.index).map((r) => r.read<int>('n')).firstOrNull ?? 0;
