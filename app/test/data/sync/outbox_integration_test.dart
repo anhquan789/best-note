@@ -18,7 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../db/db_helper.dart';
 
 class _BrokenRecorder extends OutboxRecorder {
-  _BrokenRecorder(AppDatabase db) : super(db, now: () => t0, newOpId: () => 'x');
+  _BrokenRecorder(super.db) : super(now: () => t0, newOpId: () => 'x');
   @override
   Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision}) async =>
       throw StateError('không xếp hàng được');
@@ -179,7 +179,11 @@ void main() {
     final g = FakeRemoteGateway();
     final r = await SyncEngine(db: db, gateway: g, now: () => now, jitter: () => 1).syncOnce();
     expect((r.pushed, r.conflicts, r.rejected, r.failed), (4, 0, 0, 0));
-    expect(g.applied.map((o) => '${o.entity}:${o.kind.name}'), ['task:create', 'task:update', 'note:create', 'note:update']);
+    // Chỉ thứ tự trên MỘT bản ghi được đảm bảo (các bản ghi khác nhau có thể xen kẽ giữa các đợt).
+    List<String> of(String entity) => [for (final o in g.applied.where((o) => o.entity == entity)) o.kind.name];
+    expect(of('task'), ['create', 'update']);
+    expect(of('note'), ['create', 'update']);
+    expect(g.applied, hasLength(4));
     expect(g.revisionOf('task', 'k1'), t2.revision);
     expect(g.revisionOf('note', 'n1'), n2.revision);
     expect((await db.outbox.counts()).total, 0);
