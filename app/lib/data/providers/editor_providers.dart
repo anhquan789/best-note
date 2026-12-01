@@ -20,6 +20,9 @@ final noteDocumentsRepositoryProvider = Provider<NoteDocumentsRepository>((ref) 
   return FakeNoteDocumentsRepository();
 });
 
+/// Sinh id ghi chú mới ở máy khách (thay được trong test).
+final noteIdProvider = Provider<String Function()>((ref) => () => '');
+
 /// Tham số mở trình soạn thảo: ghi chú có sẵn ([noteId]) hoặc ghi chú mới ([start]: blank|checklist|template).
 class EditorArgs {
   const EditorArgs({this.noteId = '', this.start = 'blank', this.folderId = '', this.templateId = ''});
