@@ -10,7 +10,7 @@ import 'notes_providers.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final tagsRepositoryProvider = Provider<TagsRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTagsRepository(ref.watch(appDatabaseProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTagsRepository(ref.watch(appDatabaseProvider), outbox: ref.watch(outboxRecorderProvider));
   return FakeTagsRepository();
 });
 

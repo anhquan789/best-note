@@ -71,7 +71,8 @@ class FakeRemoteGateway implements RemoteGateway {
     if (done != null) return done; // gửi trùng gói: cùng kết quả, không áp dụng lần hai
     if (_revoked.contains(key)) return const PushRejected('Bạn không còn quyền sửa bản ghi này');
     final rev = revisionOf(op.entity, op.entityId);
-    if (op.baseRevision != rev) return PushConflict(_payloads[key] ?? '{}');
+    // base âm = thực thể không có revision (ghi đè theo người ghi sau): bỏ qua so sánh-và-đặt.
+    if (op.baseRevision >= 0 && op.baseRevision != rev) return PushConflict(_payloads[key] ?? '{}');
     final result = PushOk(rev + 1);
     _revisions[key] = rev + 1;
     _payloads[key] = op.payload;

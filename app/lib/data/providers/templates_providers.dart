@@ -10,7 +10,7 @@ import '../repositories/templates_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final templatesRepositoryProvider = Provider<TemplatesRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => 'Bạn');
+  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => 'Bạn', outbox: ref.watch(outboxRecorderProvider));
   return FakeTemplatesRepository();
 });
 

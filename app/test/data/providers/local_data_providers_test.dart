@@ -97,4 +97,13 @@ void outboxWiringTests() {
     final counts = await c.read(appDatabaseProvider).outbox.counts();
     expect(counts.pending, 3);
   });
+
+  test('release: thư mục, thẻ, mẫu của team cũng xếp thao tác vào outbox', () async {
+    final c = ProviderContainer(overrides: [useLocalDataProvider.overrideWithValue(true)]);
+    addTearDown(c.dispose);
+    await c.read(foldersRepositoryProvider).create('A', 0);
+    await c.read(tagsRepositoryProvider).create('a', 0);
+    await c.read(templatesRepositoryProvider).create('M', const []);
+    expect((await c.read(appDatabaseProvider).outbox.counts()).pending, 3);
+  });
 }
