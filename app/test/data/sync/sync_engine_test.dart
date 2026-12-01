@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/fake/fake_remote_gateway.dart';
-import 'package:best_note/data/sync/remote_gateway.dart';
 import 'package:best_note/data/sync/sync_engine.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -155,9 +154,10 @@ void main() {
       await db.outbox.requeue('a1', baseRevision: 5);
       await db.outbox.requeue('a1', baseRevision: 5); // gọi hai lần không hại
       final r = await e.syncOnce();
-      expect(r.pushed, 1);
+      expect((r.pushed, r.conflicts), (1, 1));
       expect(g.applied.map((o) => o.opId), ['a1']);
-      expect((await db.outbox.counts()).pending, 1, reason: 'a2 vẫn cũ revision (3) nên sẽ xung đột ở lượt sau, không bị gửi đè');
+      expect((await db.outbox.byStatus(OutboxStatus.conflict)).map((o) => o.opId), ['a2'], reason: 'a2 vẫn mang revision cũ (3) nên xung đột ngay trong lượt này, không bị gửi đè');
+      expect((await db.outbox.counts()).pending, 0);
     });
 
     test('mất quyền: bị từ chối kèm lý do, chặn thao tác sau của bản ghi, bản ghi khác vẫn đi', () async {
