@@ -1,6 +1,9 @@
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
+import '../models/folder.dart';
 import '../models/note_document.dart';
+import '../models/note_template.dart';
+import '../models/tag.dart';
 
 String _day(DateTime d) => d.toIso8601String().substring(0, 10);
 String _utc(DateTime d) => d.toUtc().toIso8601String();
@@ -35,4 +38,20 @@ Map<String, Object?> documentPayload(NoteDocument d) => {
       'title': d.title,
       'folderId': d.folderId,
       'blocks': [for (final b in d.blocks) {'id': b.id, 'kind': b.kind.name, 'text': b.text, 'done': b.done}],
+    };
+
+Map<String, Object?> folderPayload(Folder f) => {'id': f.id, 'name': f.name, 'colorIndex': f.colorIndex};
+
+Map<String, Object?> tagPayload(Tag t) => {'id': t.id, 'name': t.name, 'colorIndex': t.colorIndex};
+
+/// [index] (nếu có) là vị trí trong danh sách mẫu của team, dùng khi khôi phục mẫu đã xóa.
+Map<String, Object?> templatePayload(NoteTemplate t, {int? index}) => {
+      'id': t.id,
+      'name': t.name,
+      'description': t.description,
+      'icon': t.icon,
+      'colorIndex': t.colorIndex,
+      'createdBy': t.createdBy,
+      'blocks': [for (final b in t.blocks) {'kind': b.kind.name, 'text': b.text}],
+      'index': ?index,
     };

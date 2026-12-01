@@ -3,35 +3,45 @@ import 'package:drift/drift.dart';
 import '../db/app_database.dart';
 import '../models/note_template.dart';
 import '../repositories/templates_repository.dart';
+import '../db/outbox_op.dart';
+import '../sync/outbox_recorder.dart';
+import '../sync/payloads.dart';
 import 'record_id.dart';
 
 /// Mẫu của team lưu trong Drift (mẫu có sẵn nằm trong mã, không lưu ở đây).
 class DriftTemplatesRepository implements TemplatesRepository {
-  DriftTemplatesRepository(this.db, {this.actorName = _anon, this.newId = newRecordId});
+  DriftTemplatesRepository(this.db, {this.actorName = _anon, this.newId = newRecordId, this.outbox});
   static String _anon() => '';
   final AppDatabase db;
 
   /// Tên người tạo ghi vào mẫu mới. TODO(M1): lấy từ hồ sơ Firebase Auth.
   final String Function() actorName;
   final String Function() newId;
+  final OutboxRecorder? outbox;
 
   @override
   Future<List<NoteTemplate>> load() => db.templates.all();
 
   @override
-  Future<NoteTemplate> create(String name, List<TemplateBlock> blocks) async {
-    final t = NoteTemplate(id: newId(), name: name, description: 'Mẫu của team.', icon: 'star', colorIndex: 3, blocks: blocks, custom: true, createdBy: actorName());
-    await db.templates.insert(t);
-    return t;
-  }
+  Future<NoteTemplate> create(String name, List<TemplateBlock> blocks) => db.transaction(() async {
+        final t = NoteTemplate(id: newId(), name: name, description: 'Mẫu của team.', icon: 'star', colorIndex: 3, blocks: blocks, custom: true, createdBy: actorName());
+        await db.templates.insert(t);
+        await outbox?.record(entity: 'template', entityId: t.id, kind: OutboxKind.create, payload: templatePayload(t), baseRevision: -1);
+        return t;
+      });
 
   @override
-  Future<void> rename(String id, String name) => db.templates.rename(id, name);
+  Future<void> rename(String id, String name) => db.transaction(() async {
+        if (!(await db.templates.all()).any((t) => t.id == id)) return;
+        await db.templates.rename(id, name);
+        await outbox?.record(entity: 'template', entityId: id, kind: OutboxKind.update, payload: {'id': id, 'name': name}, baseRevision: -1);
+      });
 
   @override
-  Future<void> delete(String id) async {
-    await db.templates.delete(id);
-  }
+  Future<void> delete(String id) => db.transaction(() async {
+        if (await db.templates.delete(id) == 0) return;
+        await outbox?.record(entity: 'template', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: -1);
+      });
 
   @override
   Future<void> restore(NoteTemplate template, {required int index}) => db.transaction(() async {
@@ -41,5 +51,6 @@ class DriftTemplatesRepository implements TemplatesRepository {
         for (var i = 0; i < ids.length; i++) {
           await (db.update(db.templateRows)..where((r) => r.id.equals(ids[i]))).write(TemplateRowsCompanion(position: Value(i)));
         }
+        await outbox?.record(entity: 'template', entityId: template.id, kind: OutboxKind.create, payload: templatePayload(template, index: ids.indexOf(template.id)), baseRevision: -1);
       });
 }

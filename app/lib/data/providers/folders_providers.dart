@@ -12,7 +12,7 @@ import 'trash_providers.dart';
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final foldersRepositoryProvider = Provider<FoldersRepository>((ref) {
   if (ref.watch(useLocalDataProvider)) {
-    return DriftFoldersRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider));
+    return DriftFoldersRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), outbox: ref.watch(outboxRecorderProvider));
   }
   return FakeFoldersRepository();
 });
