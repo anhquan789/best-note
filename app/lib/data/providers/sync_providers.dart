@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../db/outbox_op.dart';
+import '../sync/conflict_resolver.dart';
+import '../sync/note_merge.dart';
 import '../sync/remote_gateway.dart';
 import '../sync/sync_coordinator.dart';
 import '../sync/sync_engine.dart';
@@ -64,3 +66,9 @@ final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
 final syncNowActionProvider = Provider<Future<void> Function()>((ref) => () async {
       await ref.read(syncCoordinatorProvider).syncNow();
     });
+
+final conflictResolverProvider = Provider<ConflictResolver>((ref) => throw UnimplementedError());
+
+final noteConflictProvider = FutureProvider.autoDispose.family<NoteConflict?, String>((ref, opId) async => null);
+
+final resolveConflictProvider = Provider<Future<void> Function(String opId, Map<String, MergeChoice> choices, MergeChoice title)>((ref) => (opId, choices, title) async {});
