@@ -28,4 +28,20 @@ void main() {
     await db.outbox.markDone('b');
     expect(await db.outbox.nextRetryAt(), now.add(const Duration(minutes: 5)));
   });
+
+  test('clearBackoff: bỏ giờ hẹn của mọi thao tác đang chờ (giữ số lần thử và lỗi), không đụng xung đột/từ chối', () async {
+    final db = memoryDb();
+    for (final id in ['a', 'b', 'c']) {
+      await db.outbox.enqueue(_op(id, id));
+    }
+    await db.outbox.markFailed('a', error: 'lỗi a', retryAt: now.add(const Duration(minutes: 5)));
+    await db.outbox.markFailed('c', error: 'lỗi c', retryAt: now.add(const Duration(minutes: 5)));
+    await db.outbox.markConflict('c', remotePayload: '{}');
+    await db.outbox.clearBackoff();
+    expect(await db.outbox.nextRetryAt(), isNull);
+    final a = (await db.outbox.ready(now)).firstWhere((o) => o.opId == 'a');
+    expect((a.attempts, a.lastError), (1, 'lỗi a'));
+    final c = (await db.outbox.byStatus(OutboxStatus.conflict)).single;
+    expect(c.nextAttemptAt, now.add(const Duration(minutes: 5)));
+  });
 }

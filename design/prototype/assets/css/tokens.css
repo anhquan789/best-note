@@ -19,7 +19,7 @@
 
   --ease: cubic-bezier(.2,.8,.2,1);
   --ease-spring: cubic-bezier(.34,1.56,.64,1);
-  --dur-1:120ms; --dur-2:220ms; --dur-3:340ms;
+  --dur-1:120ms; --dur-2:220ms; --dur-3:340ms; --dur-spin:1200ms;
 
   /* Light */
   --bg:#FAF8F4;            /* giấy */

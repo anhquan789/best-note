@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
+import '../db/outbox_op.dart';
 import '../sync/remote_gateway.dart';
 import '../sync/sync_coordinator.dart';
 import '../sync/sync_engine.dart';
@@ -52,3 +53,14 @@ final syncStatusProvider = StreamProvider<SyncStatus>((ref) async* {
   yield coordinator.status;
   yield* coordinator.changes;
 });
+
+/// Các thao tác đang chờ gửi (theo thứ tự xếp hàng), đọc lại mỗi khi trạng thái đồng bộ đổi.
+final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
+  ref.watch(syncStatusProvider);
+  return ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.pending);
+});
+
+/// "Đồng bộ ngay" / "Thử lại" / "Kiểm tra lại"; thay được trong test.
+final syncNowActionProvider = Provider<Future<void> Function()>((ref) => () async {
+      await ref.read(syncCoordinatorProvider).syncNow();
+    });

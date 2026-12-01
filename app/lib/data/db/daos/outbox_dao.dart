@@ -93,6 +93,9 @@ class OutboxDao {
     return m == null ? null : DateTime.fromMillisecondsSinceEpoch(m * 1000, isUtc: true);
   }
 
+  /// Bỏ giờ hẹn thử lại của mọi thao tác đang chờ (giữ số lần thử và lỗi gần nhất) để lượt kế tiếp thử ngay; dùng khi người dùng bấm "Thử lại".
+  Future<void> clearBackoff() => (_db.update(_t)..where((r) => r.status.equals(OutboxStatus.pending.index))).write(const OutboxRowsCompanion(nextAttemptAt: Value(null)));
+
   Future<OutboxCounts> counts() async {
     final rows = await _db.customSelect('SELECT status, COUNT(*) AS n FROM outbox GROUP BY status', readsFrom: {_t}).get();
     int of(OutboxStatus s) => rows.where((r) => r.read<int>('status') == s.index).map((r) => r.read<int>('n')).firstOrNull ?? 0;

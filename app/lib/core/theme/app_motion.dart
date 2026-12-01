@@ -26,6 +26,9 @@ class AppMotion extends ThemeExtension<AppMotion> {
   /// Giữ để xác nhận xóa tài khoản: là ngưỡng an toàn, không phải hiệu ứng nên không về 0 khi giảm chuyển động.
   static const Duration holdToConfirm = Duration(seconds: 2);
 
+  /// Một vòng quay của biểu tượng "đang đồng bộ" (--dur-spin, `ssSp` trong prototype). Vòng lặp trang trí: khi bật giảm chuyển động thì không quay.
+  static const Duration spin = Duration(milliseconds: 1200);
+
   /// Thời gian hiện thông báo nổi (SnackBar): ngắn / thường / có nút hoàn tác.
   static const Duration toastBrief = Duration(seconds: 2), toast = Duration(seconds: 4), toastWithAction = Duration(milliseconds: 4500);
 
