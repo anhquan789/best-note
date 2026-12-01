@@ -23,7 +23,7 @@ void main() {
     ('năm trước: có cả năm', DateTime.utc(2025, 12, 31, 3), tz, '31/12/2025'),
     ('ngày/tháng một chữ số được đệm 0', DateTime.utc(2026, 3, 5, 3), tz, '05/03'),
     ('giờ một chữ số được đệm 0', DateTime.utc(2026, 11, 19, 20, 7), tz, '03:07'),
-    ('qua nửa đêm theo múi giờ: 17:30Z ngày 20 đã là ngày 21 ở Việt Nam', DateTime.utc(2026, 11, 20, 17, 30), tz, '00:30'),
+    ('qua nửa đêm theo múi giờ: 17:30Z ngày 19 đã là 00:30 ngày 20 ở Việt Nam (cùng ngày với "bây giờ")', DateTime.utc(2026, 11, 19, 17, 30), tz, '00:30'),
     ('cùng thời điểm nhưng múi giờ khác thì ngày khác (New York còn là sáng 20/11)', DateTime.utc(2026, 11, 20, 8), 'America/New_York', '03:00'),
     ('tương lai (đồng hồ lệch) cùng ngày vẫn hiện giờ', DateTime.utc(2026, 11, 20, 9), tz, '16:00'),
     ('tương lai ngày khác hiện ngày/tháng, không sập', DateTime.utc(2026, 11, 25, 9), tz, '25/11'),
