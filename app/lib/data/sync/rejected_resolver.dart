@@ -1,13 +1,27 @@
-import '../db/app_database.dart';
-import 'outbox_recorder.dart';
+import 'dart:convert';
 
+import '../db/app_database.dart';
+import '../db/note_record.dart';
+import '../db/outbox_op.dart';
+import '../models/note_document.dart';
+import 'note_merge.dart';
+import 'outbox_recorder.dart';
+import 'payloads.dart';
+
+/// Một thay đổi bị máy chủ từ chối (mất quyền, ghi chú đã bị xóa...), dựng sẵn để hiển thị.
 class RejectedChange {
   const RejectedChange({required this.opId, required this.title, required this.reason, required this.lines, required this.canKeepAsNote});
   final String opId, title, reason;
+
+  /// Nội dung người dùng đã nhập (mỗi khối một dòng; việc có "☐/☑" đầu dòng). Rỗng với loại không phải ghi chú.
   final List<String> lines;
+
+  /// Chỉ ghi chú mới có thể "giữ bản của tôi" thành ghi chú mới.
   final bool canKeepAsNote;
 }
 
+/// Xử lý thay đổi bị từ chối: không bao giờ tự xóa chữ người dùng đã gõ; người dùng chọn giữ thành ghi chú mới, sao chép hoặc bỏ.
+/// "Bản của tôi" luôn là ghi chú cục bộ HIỆN TẠI (đã chứa mọi lần sửa, kể cả các thao tác bị chặn phía sau).
 class RejectedResolver {
   RejectedResolver(this.db, {required this.recorder, required this.now, required this.newId});
   final AppDatabase db;
@@ -15,8 +29,74 @@ class RejectedResolver {
   final DateTime Function() now;
   final String Function() newId;
 
-  Future<RejectedChange?> load(String opId) => throw UnimplementedError();
-  Future<String?> copyText(String opId) => throw UnimplementedError();
-  Future<String?> keepAsNewNote(String opId) => throw UnimplementedError();
-  Future<void> discard(String opId) => throw UnimplementedError();
+  Future<OutboxOp?> _op(String opId) async => (await db.outbox.byStatus(OutboxStatus.rejected)).where((o) => o.opId == opId).firstOrNull;
+
+  Future<NoteDocument?> _noteDoc(OutboxOp op) async {
+    if (op.entity != 'note') return null;
+    final local = await db.notes.byId(op.entityId);
+    if (local != null) return local.doc;
+    try {
+      final v = jsonDecode(op.payload);
+      return v is Map<String, Object?> && v['blocks'] is List ? documentFromPayload(v, revision: op.baseRevision) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static String _line(DocBlock b) => b.kind == DocBlockKind.task ? '${b.done ? '☑' : '☐'} ${b.text}' : b.text;
+
+  Future<RejectedChange?> load(String opId) async {
+    final op = await _op(opId);
+    if (op == null) return null;
+    final doc = await _noteDoc(op);
+    var title = doc?.title ?? '';
+    if (doc == null) {
+      try {
+        final v = jsonDecode(op.payload);
+        final raw = v is Map ? (v['title'] ?? v['name']) : null;
+        if (raw is String) title = raw;
+      } catch (_) {}
+    }
+    return RejectedChange(
+      opId: opId,
+      title: title.trim().isEmpty ? 'Thay đổi' : title.trim(),
+      reason: op.lastError ?? '',
+      lines: [for (final b in doc?.blocks ?? const <DocBlock>[]) _line(b)],
+      canKeepAsNote: doc != null,
+    );
+  }
+
+  /// Văn bản thuần để dán đi nơi khác: tiêu đề rồi từng dòng. null khi thao tác không còn bị từ chối.
+  Future<String?> copyText(String opId) async {
+    final r = await load(opId);
+    return r == null ? null : [r.title, ...r.lines].join('\n');
+  }
+
+  /// Tạo ghi chú MỚI (id mới, revision 1, ngoài mọi thư mục) từ nội dung hiện tại, bỏ ghi chú cũ và hàng đợi của nó khỏi máy.
+  /// Trả về id ghi chú mới, hoặc null nếu không áp dụng được. Nguyên tử: lỗi giữa chừng thì không đổi gì.
+  Future<String?> keepAsNewNote(String opId) async {
+    final op = await _op(opId);
+    if (op == null) return null;
+    final doc = await _noteDoc(op);
+    if (doc == null) return null;
+    return db.transaction(() async {
+      final old = await db.notes.byId(op.entityId);
+      final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
+      await db.outbox.removeForEntity('note', op.entityId);
+      await db.notes.purge(op.entityId);
+      await db.notes.insert(NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0));
+      await recorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: documentPayload(fresh), baseRevision: 0);
+      return fresh.id;
+    });
+  }
+
+  /// Bỏ thay đổi: xóa mọi thao tác chờ của bản ghi (kể cả các thao tác bị chặn phía sau) và, với ghi chú, xóa bản cục bộ.
+  Future<void> discard(String opId) async {
+    final op = await _op(opId);
+    if (op == null) throw StateError('Thay đổi này không còn bị từ chối.');
+    await db.transaction(() async {
+      await db.outbox.removeForEntity(op.entity, op.entityId);
+      if (op.entity == 'note') await db.notes.purge(op.entityId);
+    });
+  }
 }
