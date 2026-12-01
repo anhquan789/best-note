@@ -1,10 +1,437 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-class SyncConflictPage extends ConsumerWidget {
+import '../../core/state/app_state.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/models/note_document.dart';
+import '../../data/providers/sync_providers.dart';
+import '../../data/sync/conflict_resolver.dart';
+import '../../data/sync/note_merge.dart';
+
+enum _Tab { mine, merge, theirs }
+
+/// SCR-SYNC-CONFLICT — gộp thay đổi khi bạn và đồng đội cùng sửa một ghi chú. Gộp theo khối; mặc định giữ cả hai nên không mất chữ nào.
+/// Lưu bản gộp: từ Người chỉnh sửa trở lên. TODO: gộp ở mức ký tự (cần bản gốc/CRDT, M3) và xung đột cho việc/sự kiện.
+class SyncConflictPage extends ConsumerStatefulWidget {
   const SyncConflictPage({super.key, required this.opId});
   final String opId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => const SizedBox();
+  ConsumerState<SyncConflictPage> createState() => _SyncConflictPageState();
+}
+
+class _SyncConflictPageState extends ConsumerState<SyncConflictPage> {
+  _Tab _tab = _Tab.merge;
+  final _choices = <String, MergeChoice>{};
+  MergeChoice _title = MergeChoice.both;
+  bool _saving = false, _done = false, _failed = false;
+
+  void _back() {
+    final nav = Navigator.of(context);
+    if (nav.canPop()) {
+      nav.pop();
+    } else {
+      context.go('/notes/sync');
+    }
+  }
+
+  Future<void> _save(NoteConflict c) async {
+    if (_saving || _done) return; // chạm đúp: lần chạm thứ hai có thể tới khi giao diện chưa kịp dựng lại
+    setState(() {
+      _saving = true;
+      _failed = false;
+    });
+    try {
+      await ref.read(resolveConflictProvider)(widget.opId, {for (final e in _choices.entries) if (e.value != MergeChoice.both) e.key: e.value}, _title);
+      if (mounted) setState(() => _done = true);
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final conflict = ref.watch(noteConflictProvider(widget.opId));
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+
+    Widget bodyFor(NoteConflict? c) {
+      if (_done) return _DoneView(onDone: _back);
+      if (c == null) {
+        return StateBlock(
+          art: const ToneArt(icon: 'check', tone: NoteTone.ok),
+          title: 'Xung đột này đã được xử lý',
+          text: 'Không còn gì cần gộp ở đây.',
+          actions: [PillButton(label: 'Quay lại', kind: BtnKind.tonal, expand: false, onTap: _back)],
+        );
+      }
+      return _MergeView(
+        conflict: c,
+        tab: _tab,
+        choices: _choices,
+        titleChoice: _title,
+        failed: _failed,
+        onTab: (v) => setState(() => _tab = v),
+        onPick: (id, v) => setState(() => _choices[id] = v),
+        onTitle: (v) => setState(() => _title = v),
+      );
+    }
+
+    final loaded = conflict.asData?.value;
+    final showBar = !_done && loaded != null;
+    return ColoredBox(
+      color: t.bg,
+      child: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+            child: Row(children: [
+              Semantics(
+                button: true,
+                label: 'Quay lại',
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _back,
+                  child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                ),
+              ),
+              Expanded(child: Text('Gộp thay đổi', style: ts(t.ink, 17, w: FontWeight.w700))),
+              if (!_done && loaded != null) _Pill(icon: 'repeat', label: 'Xung đột', bg: t.warnSoft, fg: t.warn),
+            ]),
+          ),
+          Expanded(
+            child: conflict.when(
+              skipLoadingOnRefresh: false,
+              loading: () => const KeyedSubtree(key: ValueKey('cf-loading'), child: NotesSkeleton()),
+              error: (_, _) => StateBlock(
+                art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+                title: 'Chưa mở được xung đột',
+                text: 'Thay đổi của bạn vẫn an toàn trên máy.',
+                actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(noteConflictProvider(widget.opId)))],
+              ),
+              data: (c) => SingleChildScrollView(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: bodyFor(c)))),
+            ),
+          ),
+          if (showBar)
+            BottomBar(
+              child: Row(children: [
+                Expanded(child: PillButton(label: 'Để sau', kind: BtnKind.outline, onTap: _back)),
+                const SizedBox(width: 12),
+                Expanded(child: PillButton(label: 'Lưu bản gộp', leading: 'check', onTap: canEdit && !_saving ? () => _save(loaded) : null)),
+              ]),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Pill extends StatelessWidget {
+  const _Pill({required this.icon, required this.label, required this.bg, required this.fg});
+  final String icon, label;
+  final Color bg, fg;
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: fg), const SizedBox(width: 4), Text(label, style: ts(fg, 12, w: FontWeight.w700, h: 1.3))]),
+      );
+}
+
+class _DoneView extends StatelessWidget {
+  const _DoneView({required this.onDone});
+  final VoidCallback onDone;
+  @override
+  Widget build(BuildContext context) => StateBlock(
+        art: const ToneArt(icon: 'check', tone: NoteTone.ok),
+        title: 'Đã gộp xong',
+        text: 'Bản gộp đã lưu trên máy và sẽ được gửi lên máy chủ khi có mạng.',
+        actions: [PillButton(label: 'Xong', expand: false, onTap: onDone)],
+      );
+}
+
+/// (đã giữ, tổng) số chỉnh sửa của hai bên: mỗi chỗ trùng có 2 chỉnh sửa (giữ cả hai thì giữ 2, chọn một bên thì giữ 1), khối một bên có là 1.
+(int, int) _counts(MergeResult r, Map<String, MergeChoice> choices, MergeChoice title) {
+  var kept = r.autoMerged, total = r.autoMerged;
+  for (final s in r.segments.whereType<ConflictBlock>()) {
+    total += 2;
+    kept += (choices[s.blockId] ?? MergeChoice.both) == MergeChoice.both ? 2 : 1;
+  }
+  if (r.titleConflict) {
+    total += 2;
+    kept += title == MergeChoice.both ? 2 : 1;
+  }
+  return (kept, total);
+}
+
+class _MergeView extends StatelessWidget {
+  const _MergeView({required this.conflict, required this.tab, required this.choices, required this.titleChoice, required this.failed, required this.onTab, required this.onPick, required this.onTitle});
+  final NoteConflict conflict;
+  final _Tab tab;
+  final Map<String, MergeChoice> choices;
+  final MergeChoice titleChoice;
+  final bool failed;
+  final ValueChanged<_Tab> onTab;
+  final void Function(String id, MergeChoice v) onPick;
+  final ValueChanged<MergeChoice> onTitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final r = conflict.merge;
+    final (kept, total) = _counts(r, choices, titleChoice);
+    final all = kept == total;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+        child: NoteBox(
+          tone: NoteTone.info,
+          icon: 'info',
+          text: 'Bạn và đồng đội cùng sửa “${r.theirsDoc.title.isEmpty ? r.mineDoc.title : r.theirsDoc.title}” khi một người ngoại tuyến. Không chữ nào bị mất — chỉ cần chọn cách gộp ở ${r.conflictCount} chỗ trùng.',
+        ),
+      ),
+      if (failed) Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: const NoteBox(tone: NoteTone.danger, icon: 'alert', text: 'Chưa lưu được bản gộp. Thử lại nhé.')),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+        child: Wrap(spacing: 8, runSpacing: 8, children: [
+          _Pill(icon: 'user', label: 'Của bạn', bg: t.primarySoft, fg: t.primary),
+          _Pill(icon: 'user', label: 'Của đồng đội', bg: _theirsBg(t), fg: t.ink),
+          _Pill(icon: 'check', label: 'Tự gộp', bg: t.successSoft, fg: t.success),
+        ]),
+      ),
+      Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: _Tabs(tab: tab, onTab: onTab)),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+        child: switch (tab) {
+          _Tab.mine => _DocPanel(title: 'Bản của bạn', subtitle: 'Thay đổi trên máy này', doc: r.mineDoc, tone: _Who.mine),
+          _Tab.theirs => _DocPanel(title: 'Bản của đồng đội', subtitle: 'Bản đã có trên máy chủ', doc: r.theirsDoc, tone: _Who.theirs),
+          _Tab.merge => _MergePanel(result: r, choices: choices, titleChoice: titleChoice, onPick: onPick, onTitle: onTitle),
+        },
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+        child: Semantics(
+          liveRegion: true,
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(text: '$kept/$total ', style: ts(all ? t.success : t.warn, 16, w: FontWeight.w800)),
+              TextSpan(text: all ? 'chỉnh sửa đều có trong bản gộp — không mất chữ nào' : 'chỉnh sửa trong bản gộp. Phần còn lại sẽ không có trong bản gộp.', style: ts(all ? t.success : t.warn, 14, w: FontWeight.w600)),
+            ]),
+          ),
+        ),
+      ),
+      Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), child: Text('Bạn có thể xem lại bản của bạn và bản của đồng đội ở các tab phía trên trước khi lưu.', style: ts(t.ink3, 12))),
+    ]);
+  }
+}
+
+Color _theirsBg(AppTokens t) {
+  final palette = t.eventColors;
+  return palette[4 % palette.length].withValues(alpha: .18);
+}
+
+class _Tabs extends StatelessWidget {
+  const _Tabs({required this.tab, required this.onTab});
+  final _Tab tab;
+  final ValueChanged<_Tab> onTab;
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget one(_Tab v, String label) {
+      final on = v == tab;
+      return Expanded(
+        child: GestureDetector(
+          key: ValueKey('cf-tab-${v.name}'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => onTab(v),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            decoration: BoxDecoration(color: on ? t.surface : Colors.transparent, borderRadius: BorderRadius.circular(AppTokens.rMd), boxShadow: on ? t.elev1 : null),
+            child: Text(label, textAlign: TextAlign.center, style: ts(on ? t.ink : t.ink2, 14, w: on ? FontWeight.w700 : FontWeight.w600)),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+      child: Row(children: [one(_Tab.mine, 'Của bạn'), one(_Tab.merge, 'Bản gộp'), one(_Tab.theirs, 'Của đồng đội')]),
+    );
+  }
+}
+
+enum _Who { mine, theirs }
+
+Widget _panelFrame(AppTokens t, {required String title, required String subtitle, required Widget icon, required List<Widget> body, bool final_ = false}) => Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: final_ ? t.success : t.line, width: final_ ? 1.5 : 1)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          icon,
+          const SizedBox(width: 12),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, 14, w: FontWeight.w700)), Text(subtitle, style: ts(t.ink3, 12))])),
+        ]),
+        const SizedBox(height: 12),
+        ...body,
+      ]),
+    );
+
+Widget _dot(AppTokens t, Color bg, String letter) => Container(width: 28, height: 28, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text(letter, style: ts(t.onColor, 12, w: FontWeight.w800, h: 1)));
+
+class _DocPanel extends StatelessWidget {
+  const _DocPanel({required this.title, required this.subtitle, required this.doc, required this.tone});
+  final String title, subtitle;
+  final NoteDocument doc;
+  final _Who tone;
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    return _panelFrame(
+      t,
+      title: title,
+      subtitle: subtitle,
+      icon: _dot(t, tone == _Who.mine ? t.primary : palette[4 % palette.length], tone == _Who.mine ? 'B' : 'Đ'),
+      body: [
+        Text(doc.title, style: ts(t.ink, 18, w: FontWeight.w800, h: 1.3)),
+        const SizedBox(height: 8),
+        for (final b in doc.blocks) _Line(text: b.text, kind: b.kind, done: b.done),
+      ],
+    );
+  }
+}
+
+class _Line extends StatelessWidget {
+  const _Line({required this.text, this.kind = DocBlockKind.paragraph, this.done = false});
+  final String text;
+  final DocBlockKind kind;
+  final bool done;
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final style = kind == DocBlockKind.heading ? ts(t.ink, 16, w: FontWeight.w800) : ts(done ? t.ink3 : t.ink, 15, h: 1.5).copyWith(decoration: done ? TextDecoration.lineThrough : null);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (kind == DocBlockKind.task) ...[AppIcon.sm('checklist', color: done ? t.success : t.ink3), const SizedBox(width: 8)],
+        Expanded(child: Text(text, style: style)),
+      ]),
+    );
+  }
+}
+
+class _MergePanel extends StatelessWidget {
+  const _MergePanel({required this.result, required this.choices, required this.titleChoice, required this.onPick, required this.onTitle});
+  final MergeResult result;
+  final Map<String, MergeChoice> choices;
+  final MergeChoice titleChoice;
+  final void Function(String id, MergeChoice v) onPick;
+  final ValueChanged<MergeChoice> onTitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    final mineBg = t.primarySoft, theirsBg = palette[4 % palette.length].withValues(alpha: .18);
+
+    Widget conflictBox({required String key, required List<Widget> lines, required MergeChoice value, required ValueChanged<MergeChoice> onChange}) => Container(
+          margin: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [AppIcon.sm('repeat', color: t.warn), const SizedBox(width: 4), Text('Trùng chỗ', style: ts(t.warn, 12, w: FontWeight.w700))]),
+            const SizedBox(height: 4),
+            ...lines,
+            const SizedBox(height: 8),
+            _Pick(idKey: key, value: value, onChange: onChange),
+          ]),
+        );
+
+    Widget tinted(Color bg, Widget child) => Container(width: double.infinity, margin: const EdgeInsets.symmetric(vertical: 2), padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rSm)), child: child);
+
+    final mineTitle = result.mineDoc.title, theirsTitle = result.theirsDoc.title;
+    final titleLines = switch (titleChoice) {
+      MergeChoice.mine => [tinted(mineBg, _Line(text: mineTitle))],
+      MergeChoice.theirs => [tinted(theirsBg, _Line(text: theirsTitle))],
+      MergeChoice.both => [tinted(mineBg, _Line(text: mineTitle)), tinted(theirsBg, _Line(text: theirsTitle))],
+    };
+
+    return _panelFrame(
+      t,
+      final_: true,
+      title: 'Bản gộp (sẽ lưu)',
+      subtitle: 'Chọn cách gộp ở các chỗ trùng',
+      icon: Container(width: 28, height: 28, decoration: BoxDecoration(color: t.successSoft, shape: BoxShape.circle), child: Center(child: AppIcon.sm('repeat', color: t.success))),
+      body: [
+        if (result.titleConflict)
+          conflictBox(key: 'title', lines: titleLines, value: titleChoice, onChange: onTitle)
+        else
+          Text(result.theirsDoc.title, style: ts(t.ink, 18, w: FontWeight.w800, h: 1.3)),
+        const SizedBox(height: 4),
+        for (final s in result.segments)
+          switch (s) {
+            AutoBlock(:final block, :final fromOneSide) => fromOneSide
+                ? tinted(t.successSoft, Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: _Line(text: block.text, kind: block.kind, done: block.done)), const SizedBox(width: 8), _Pill(icon: 'check', label: 'Tự gộp', bg: t.surface, fg: t.success)]))
+                : _Line(text: block.text, kind: block.kind, done: block.done),
+            ConflictBlock(:final blockId, :final mine, :final theirs) => conflictBox(
+                key: blockId,
+                value: choices[blockId] ?? MergeChoice.both,
+                onChange: (v) => onPick(blockId, v),
+                lines: switch (choices[blockId] ?? MergeChoice.both) {
+                  MergeChoice.mine => [tinted(mineBg, _Line(text: mine.text, kind: mine.kind, done: mine.done))],
+                  MergeChoice.theirs => [tinted(theirsBg, _Line(text: theirs.text, kind: theirs.kind, done: theirs.done))],
+                  MergeChoice.both when mine.text == theirs.text => [tinted(mineBg, _Line(text: mine.text, kind: mine.kind, done: mine.done || theirs.done))],
+                  MergeChoice.both => [tinted(mineBg, _Line(text: mine.text, kind: mine.kind, done: mine.done)), tinted(theirsBg, _Line(text: theirs.text, kind: theirs.kind, done: theirs.done))],
+                },
+              ),
+          },
+      ],
+    );
+  }
+}
+
+class _Pick extends StatelessWidget {
+  const _Pick({required this.idKey, required this.value, required this.onChange});
+  final String idKey;
+  final MergeChoice value;
+  final ValueChanged<MergeChoice> onChange;
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget one(MergeChoice v, String label) {
+      final on = v == value;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          child: GestureDetector(
+            key: ValueKey('cf-pick-$idKey-${v.name}'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => onChange(v),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(color: on ? t.primary : t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: on ? t.primary : t.line)),
+              child: Text(label, textAlign: TextAlign.center, style: ts(on ? t.primaryInk : t.ink, 13, w: FontWeight.w700, h: 1.2)),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Row(children: [one(MergeChoice.both, 'Giữ cả hai'), const SizedBox(width: 6), one(MergeChoice.mine, 'Của bạn'), const SizedBox(width: 6), one(MergeChoice.theirs, 'Của đồng đội')]);
+  }
 }

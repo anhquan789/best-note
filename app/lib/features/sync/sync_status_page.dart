@@ -39,7 +39,17 @@ class SyncStatusPage extends ConsumerWidget {
         text: 'Thay đổi của bạn vẫn an toàn trên máy. Hãy thử lại sau ít giây.',
         actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(syncStatusProvider))],
       ),
-      data: (s) => _Content(status: s, queue: queue, now: now, tz: tz, onSync: ref.read(syncNowActionProvider)),
+      data: (s) => _Content(
+        status: s,
+        queue: queue,
+        now: now,
+        tz: tz,
+        onSync: ref.read(syncNowActionProvider),
+        onOpenConflict: () async {
+          final ids = await ref.read(conflictOpIdsProvider.future);
+          if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/conflict/${ids.first}');
+        },
+      ),
     );
 
     return ColoredBox(
@@ -78,12 +88,13 @@ class SyncStatusPage extends ConsumerWidget {
     };
 
 class _Content extends StatelessWidget {
-  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync});
+  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict});
   final SyncStatus status;
   final List<OutboxOp> queue;
   final DateTime now;
   final String tz;
   final Future<void> Function() onSync;
+  final Future<void> Function() onOpenConflict;
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +138,7 @@ class _Content extends StatelessWidget {
       _Header('Cần xem'),
       _Group(children: [
         _Row(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: 'Hàng đợi chưa đồng bộ', subtitle: 'Giữ an toàn trên máy', trailing: _Count(status.pending, NoteTone.warn)),
-        _Row(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: 'Xung đột cần gộp', subtitle: 'Gộp để không mất chữ nào', trailing: _Count(status.conflicts, NoteTone.warn)),
+        _Row(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: 'Xung đột cần gộp', subtitle: 'Gộp để không mất chữ nào', trailing: _Count(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
         _Row(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: 'Thay đổi bị từ chối', subtitle: 'Thường do hết quyền sửa', trailing: _Count(status.rejected, NoteTone.danger)),
       ]),
       _Header('Dữ liệu trên máy'),
@@ -171,17 +182,18 @@ class _Group extends StatelessWidget {
 }
 
 class _Row extends StatelessWidget {
-  const _Row({this.rowKey, required this.icon, required this.tone, required this.title, required this.subtitle, required this.trailing});
+  const _Row({this.rowKey, required this.icon, required this.tone, required this.title, required this.subtitle, required this.trailing, this.onTap});
   final String? rowKey;
   final String icon, title, subtitle;
   final NoteTone tone;
   final Widget? trailing;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final (bg, fg) = _toneColors(t, tone);
-    return ConstrainedBox(
+    final row = ConstrainedBox(
       key: rowKey == null ? null : ValueKey('sync-row-$rowKey'),
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
@@ -196,9 +208,11 @@ class _Row extends StatelessWidget {
             ]),
           ),
           if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+          if (onTap != null) ...[const SizedBox(width: 4), AppIcon('chevron_r', color: t.ink3)],
         ]),
       ),
     );
+    return onTap == null ? row : GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: row);
   }
 }
 
