@@ -54,5 +54,13 @@ final syncStatusProvider = StreamProvider<SyncStatus>((ref) async* {
   yield* coordinator.changes;
 });
 
-final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async => const []);
-final syncNowActionProvider = Provider<Future<void> Function()>((ref) => () async {});
+/// Các thao tác đang chờ gửi (theo thứ tự xếp hàng), đọc lại mỗi khi trạng thái đồng bộ đổi.
+final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
+  ref.watch(syncStatusProvider);
+  return ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.pending);
+});
+
+/// "Đồng bộ ngay" / "Thử lại" / "Kiểm tra lại"; thay được trong test.
+final syncNowActionProvider = Provider<Future<void> Function()>((ref) => () async {
+      await ref.read(syncCoordinatorProvider).syncNow();
+    });
