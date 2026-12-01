@@ -140,7 +140,7 @@ void main() {
       expect((r.pushed, r.conflicts), (1, 1));
       expect(g.applied.map((o) => o.opId), ['b1']);
       final c = (await db.outbox.byStatus(OutboxStatus.conflict)).single;
-      expect((c.opId, c.remote), ('a1', '{"title":"Máy chủ"}'));
+      expect((c.opId, c.remote), ('a1', '{"title":"Máy chủ","revision":5}'));
       expect((await db.outbox.ready(now)).where((o) => o.opId == 'a2'), isEmpty);
     });
 

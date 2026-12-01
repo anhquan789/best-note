@@ -30,7 +30,7 @@ void main() {
     final g = FakeRemoteGateway()..setServer('note', 'n1', revision: 4, payload: '{"title":"Máy chủ"}');
     final r = await g.push(_op('a', base: 3));
     expect(r, isA<PushConflict>());
-    expect((r as PushConflict).remotePayload, '{"title":"Máy chủ"}');
+    expect((r as PushConflict).remotePayload, '{"title":"Máy chủ","revision":4}', reason: 'bản máy chủ kèm revision để người dùng gộp rồi lưu lại đúng cơ sở');
     expect(g.applied, isEmpty);
   });
 
