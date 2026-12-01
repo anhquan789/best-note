@@ -55,6 +55,16 @@ void main() {
       expect(rec.updatedAt, later);
     });
 
+    test('thư mục được lưu khi thư mục tồn tại; thư mục không tồn tại bị khóa ngoài từ chối', () async {
+      final db = memoryDb();
+      final repo = make(db);
+      await db.folders.insert(folder('f1'));
+      await repo.create(const NoteDocument(id: 'n1', title: 'x', folderId: 'f1', blocks: []));
+      expect((await repo.load('n1')).folderId, 'f1');
+      await expectLater(repo.create(const NoteDocument(id: 'n2', title: 'x', folderId: 'khong-co', blocks: [])), throwsA(anything));
+      expect(await db.notes.byId('n2'), isNull, reason: 'giao dịch hoàn tác, không để lại ghi chú nửa vời');
+    });
+
     test('discard xóa hẳn ghi chú (dùng cho ghi chú mới còn trống)', () async {
       final db = memoryDb();
       final repo = make(db);

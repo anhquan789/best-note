@@ -9,7 +9,7 @@ const _blocks = [
   DocBlock(id: 'b4', kind: DocBlockKind.task, text: 'Phân công'),
 ];
 
-NoteDocument _draft({String id = '', String title = 'Họp', String folderId = ''}) => NoteDocument(id: id, title: title, folderId: folderId, blocks: _blocks);
+NoteDocument _draft({String id = '', String title = 'Họp'}) => NoteDocument(id: id, title: title, blocks: _blocks);
 
 List<(String, DocBlockKind, String, bool)> _flat(NoteDocument d) => [for (final b in d.blocks) (b.id, b.kind, b.text, b.done)];
 
@@ -31,11 +31,10 @@ void documentsContract(String label, NoteDocumentsRepository Function() factory)
       expect(loaded.revision, 1);
     });
 
-    test('tạo với id do máy khách sinh thì dùng đúng id đó và lưu thư mục', () async {
-      final a = await repo.create(_draft(id: 'client-1', folderId: 'f1'));
+    test('tạo với id do máy khách sinh thì dùng đúng id đó', () async {
+      final a = await repo.create(_draft(id: 'client-1'));
       expect(a.id, 'client-1');
-      final loaded = await repo.load('client-1');
-      expect(loaded.folderId, 'f1');
+      expect((await repo.load('client-1')).title, 'Họp');
     });
 
     test('gửi lại create cùng id sau khi đã sửa: không ghi đè, trả bản đang lưu (revision 2)', () async {
