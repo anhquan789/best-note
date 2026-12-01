@@ -82,7 +82,8 @@ void main() {
     await engine.syncOnce();
     final opId = (await db.outbox.byStatus(OutboxStatus.rejected)).single.opId;
     final r = (await resolver.load(opId))!;
-    expect((r.title, r.canKeepAsNote, r.lines), ('Gửi báo giá', false, <String>[]));
+    expect((r.title, r.canKeepAsNote), ('Gửi báo giá', false));
+    expect(r.lines, isEmpty);
     expect(await resolver.keepAsNewNote(opId), isNull);
     expect((await db.outbox.byStatus(OutboxStatus.rejected)).length, 1, reason: 'không đổi gì');
   });
