@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
@@ -37,7 +39,7 @@ Future<_Probe> pump(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final probe = _Probe();
   final c = ProviderContainer(overrides: [
-    syncStatusProvider.overrideWith((ref) => loading ? const Stream<SyncStatus>.empty().asyncExpand((_) => const Stream<SyncStatus>.empty()) : (error != null ? Stream<SyncStatus>.error(error) : Stream.value(status))),
+    syncStatusProvider.overrideWith((ref) => loading ? StreamController<SyncStatus>().stream : (error != null ? Stream<SyncStatus>.error(error) : Stream.value(status))),
     syncQueueProvider.overrideWith((ref) async => queue ?? items),
     syncNowActionProvider.overrideWithValue(() async => probe.syncNowCalls++),
   ]);
