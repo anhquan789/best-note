@@ -12,28 +12,135 @@ abstract class SyncTimer {
   void cancel();
 }
 
+/// Trạng thái hiển thị: chờ gửi/xử lý, đang đồng bộ, đã đồng bộ, ngoại tuyến, lỗi (có mạng nhưng gửi chưa được).
 enum SyncMode { pending, syncing, synced, offline, error }
 
 class SyncStatus {
   const SyncStatus({required this.mode, this.pending = 0, this.conflicts = 0, this.rejected = 0, this.lastSyncedAt});
   final SyncMode mode;
+
+  /// Thao tác chờ gửi (kể cả đang chờ thử lại), xung đột cần gộp, và bị từ chối.
   final int pending, conflicts, rejected;
   final DateTime? lastSyncedAt;
 }
 
+/// Quyết định KHI NÀO đồng bộ và báo trạng thái: ghi cục bộ (gom trong [debounce]), có mạng trở lại và mở lại app (ngay), tới giờ hẹn thử lại.
+/// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online});
+  // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2)}) : _online = online;
   final SyncEngine engine;
   final AppDatabase db;
   final DateTime Function() now;
   final SyncScheduler scheduler;
+  final Duration debounce;
 
-  SyncStatus get status => throw UnimplementedError();
-  Stream<SyncStatus> get changes => throw UnimplementedError();
-  Future<void> refresh() => throw UnimplementedError();
-  void onLocalWrite() => throw UnimplementedError();
-  void onConnectivity(bool online) => throw UnimplementedError();
-  void onAppResumed() => throw UnimplementedError();
-  Future<SyncReport?> syncNow() => throw UnimplementedError();
-  void dispose() => throw UnimplementedError();
+  bool _online, _disposed = false, _again = false;
+  Future<SyncReport?>? _running;
+  SyncTimer? _debounce, _retry;
+  SyncStatus _status = const SyncStatus(mode: SyncMode.synced);
+  final _controller = StreamController<SyncStatus>.broadcast();
+
+  SyncStatus get status => _status;
+  Stream<SyncStatus> get changes => _controller.stream;
+
+  void _set(SyncStatus s) {
+    if (_disposed) return;
+    _status = s;
+    _controller.add(s);
+  }
+
+  SyncStatus _with(SyncMode mode, {DateTime? lastSyncedAt, int? pending, int? conflicts, int? rejected}) => SyncStatus(
+        mode: mode,
+        pending: pending ?? _status.pending,
+        conflicts: conflicts ?? _status.conflicts,
+        rejected: rejected ?? _status.rejected,
+        lastSyncedAt: lastSyncedAt ?? _status.lastSyncedAt,
+      );
+
+  /// Đọc lại số đếm từ hàng đợi và đặt trạng thái nghỉ (ngoại tuyến / chờ xử lý / đã đồng bộ).
+  Future<void> refresh() async {
+    final c = await db.outbox.counts();
+    if (_disposed) return;
+    final mode = !_online ? SyncMode.offline : (c.total > 0 ? SyncMode.pending : SyncMode.synced);
+    _set(_with(mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected));
+  }
+
+  /// Gọi sau mỗi lần ghi cục bộ (đã xếp thao tác vào outbox).
+  void onLocalWrite() {
+    if (_disposed || !_online) return;
+    if (_running != null) _again = true;
+    _debounce?.cancel();
+    _debounce = scheduler.schedule(debounce, () => unawaited(_run()));
+  }
+
+  void onConnectivity(bool online) {
+    if (_disposed) return;
+    _online = online;
+    if (!online) {
+      _debounce?.cancel();
+      _retry?.cancel();
+      _set(_with(SyncMode.offline));
+      unawaited(refresh());
+      return;
+    }
+    _debounce?.cancel();
+    unawaited(_run());
+  }
+
+  void onAppResumed() {
+    if (_disposed || !_online) return;
+    unawaited(_run());
+  }
+
+  /// "Gửi ngay". Trả báo cáo, hoặc null khi ngoại tuyến / đã hủy.
+  Future<SyncReport?> syncNow() async => _disposed || !_online ? null : _run();
+
+  Future<SyncReport?> _run() {
+    if (_disposed || !_online) return Future.value();
+    if (_running != null) {
+      _again = true;
+      return _running!;
+    }
+    return _running = _loop().whenComplete(() => _running = null);
+  }
+
+  Future<SyncReport?> _loop() async {
+    _retry?.cancel();
+    SyncReport? report;
+    var failed = false;
+    do {
+      _again = false;
+      final c = await db.outbox.counts();
+      _set(_with(SyncMode.syncing, pending: c.pending, conflicts: c.conflict, rejected: c.rejected));
+      try {
+        report = await engine.syncOnce();
+        if (report.stoppedOffline) failed = true;
+      } catch (_) {
+        failed = true;
+      }
+    } while (_again && _online && !_disposed && !failed);
+    if (_disposed) return report;
+    final c = await db.outbox.counts();
+    final mode = !_online
+        ? SyncMode.offline
+        : failed
+            ? SyncMode.error
+            : (c.total == 0 ? SyncMode.synced : SyncMode.pending);
+    _set(SyncStatus(mode: mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected, lastSyncedAt: mode == SyncMode.synced ? now() : _status.lastSyncedAt));
+    final next = await db.outbox.nextRetryAt();
+    if (next != null && _online && !_disposed) {
+      final wait = next.difference(now());
+      _retry = scheduler.schedule(wait.isNegative ? Duration.zero : wait, () => unawaited(_run()));
+    }
+    return report;
+  }
+
+  void dispose() {
+    if (_disposed) return;
+    _disposed = true;
+    _debounce?.cancel();
+    _retry?.cancel();
+    unawaited(_controller.close());
+  }
 }

@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
