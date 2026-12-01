@@ -8,6 +8,7 @@ import '../../core/state/app_state.dart';
 import '../db/outbox_op.dart';
 import '../sync/conflict_resolver.dart';
 import '../sync/note_merge.dart';
+import '../sync/rejected_resolver.dart';
 import '../sync/remote_gateway.dart';
 import '../sync/sync_coordinator.dart';
 import '../sync/sync_engine.dart';
@@ -87,3 +88,16 @@ final conflictOpIdsProvider = FutureProvider<List<String>>((ref) async {
   ref.watch(syncStatusProvider);
   return [for (final o in await ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.conflict)) o.opId];
 });
+
+final rejectedResolverProvider = Provider<RejectedResolver>((ref) => throw UnimplementedError());
+
+final rejectedChangeProvider = FutureProvider.autoDispose.family<RejectedChange?, String>((ref, opId) async => null);
+
+class RejectedActions {
+  const RejectedActions({required this.keepAsNewNote, required this.discard, required this.copy});
+  final Future<String?> Function(String opId) keepAsNewNote;
+  final Future<void> Function(String opId) discard;
+  final Future<void> Function(String opId) copy;
+}
+
+final rejectedActionsProvider = Provider<RejectedActions>((ref) => throw UnimplementedError());
