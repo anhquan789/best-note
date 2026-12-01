@@ -144,6 +144,22 @@ void main() {
     });
   });
 
+  group('giờ mơ hồ khi lùi giờ (giờ tường xuất hiện hai lần)', () {
+    test('1:30 sáng 1/11/2026 ở New York xảy ra hai lần (05:30Z và 06:30Z): cả hai khứ hồi đúng thời điểm, không lệch một giờ', () {
+      for (final utc in [DateTime.utc(2026, 11, 1, 5, 30), DateTime.utc(2026, 11, 1, 6, 30)]) {
+        final e = timed('amb', utc, tz: 'America/New_York', len: const Duration(minutes: 15));
+        final back = icsToEvents(eventsToIcs([e], now: now)).single;
+        expect(back.startUtc, utc);
+        expect(back.endUtc, utc.add(const Duration(minutes: 15)));
+      }
+    });
+
+    test('giờ không mơ hồ vẫn dùng TZID (chỉ giờ mơ hồ mới chuyển sang UTC)', () {
+      final l = lines(eventsToIcs([timed('ok', DateTime.utc(2026, 11, 1, 12), tz: 'America/New_York')], now: now));
+      expect(l.any((x) => x.startsWith('DTSTART;TZID=America/New_York:')), isTrue);
+    });
+  });
+
   test('khứ hồi ngẫu nhiên (seed cố định): 200 sự kiện đủ loại đọc lại giống hệt, UID duy nhất', () {
     final rng = Random(42);
     const zones = ['Asia/Ho_Chi_Minh', 'Asia/Tokyo', 'America/New_York', 'Europe/Berlin', 'UTC'];
