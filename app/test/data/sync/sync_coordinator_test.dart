@@ -224,6 +224,19 @@ void main() {
       expect(gateway.applied.map((o) => o.opId), ['a']);
     });
 
+    test('"Thử lại"/"Gửi ngay" của người dùng bỏ qua thời gian chờ lùi: thử NGAY dù chưa tới giờ hẹn', () async {
+      await db.outbox.enqueue(op('a'));
+      gateway.online = false;
+      await start();
+      await coord.syncNow();
+      await settle();
+      expect(coord.status.mode, SyncMode.error);
+      gateway.online = true; // chưa tua giờ: còn 5 giây mới tới giờ hẹn
+      final r = await coord.syncNow();
+      expect(r?.pushed, 1);
+      expect(coord.status.mode, SyncMode.synced);
+    });
+
     test('xung đột: không phải lỗi; trạng thái "chờ xử lý" với số xung đột, không hẹn thử lại', () async {
       gateway.setServer('note', 'n1', revision: 5, payload: '{}');
       await db.outbox.enqueue(op('a', base: 1));
