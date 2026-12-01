@@ -2,13 +2,15 @@
 import '../db/app_database.dart';
 import '../models/tag.dart';
 import '../repositories/tags_repository.dart';
+import '../sync/outbox_recorder.dart';
 import 'record_id.dart';
 
 /// Thẻ lưu trong Drift; id sinh bởi [newId].
 class DriftTagsRepository implements TagsRepository {
-  DriftTagsRepository(this.db, {this.newId = newRecordId});
+  DriftTagsRepository(this.db, {this.newId = newRecordId, this.outbox});
   final AppDatabase db;
   final String Function() newId;
+  final OutboxRecorder? outbox;
 
   @override
   Future<List<Tag>> load() => db.tags.all();
