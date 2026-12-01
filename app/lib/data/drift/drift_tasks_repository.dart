@@ -1,13 +1,15 @@
 import '../db/app_database.dart';
+import '../sync/outbox_recorder.dart';
 import '../db/calendar_window.dart';
 import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
 
 /// Việc lưu trong Drift. Khoảng ngày tính theo múi giờ người xem [timeZone] (cùng quy ước với lịch).
 class DriftTasksRepository implements TasksRepository {
-  DriftTasksRepository(this.db, {required this.timeZone});
+  DriftTasksRepository(this.db, {required this.timeZone, this.outbox});
   final AppDatabase db;
   final String Function() timeZone;
+  final OutboxRecorder? outbox;
 
   @override
   Future<TasksData> load({required DateTime today, required DateTime from, required DateTime to}) async {

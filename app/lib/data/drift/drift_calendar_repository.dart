@@ -1,13 +1,15 @@
 import '../db/app_database.dart';
+import '../sync/outbox_recorder.dart';
 import '../db/calendar_window.dart';
 import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
 
 /// Lịch lưu trong Drift. Cửa sổ tải quanh [around] giống bản giả: từ đầu tháng -2 đến cuối tháng +2, tính theo múi giờ người xem [timeZone].
 class DriftCalendarRepository implements CalendarRepository {
-  DriftCalendarRepository(this.db, {required this.timeZone});
+  DriftCalendarRepository(this.db, {required this.timeZone, this.outbox});
   final AppDatabase db;
   final String Function() timeZone;
+  final OutboxRecorder? outbox;
 
   @override
   Future<CalendarData> load(DateTime around) async {

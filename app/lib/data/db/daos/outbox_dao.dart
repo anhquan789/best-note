@@ -79,6 +79,10 @@ class OutboxDao {
           _toOp(r),
       ];
 
+  Future<int> removeForEntity(String entity, String entityId) => throw UnimplementedError();
+
+  Future<bool> hasUnsentCreate(String entity, String entityId) => throw UnimplementedError();
+
   Future<OutboxCounts> counts() async {
     final rows = await _db.customSelect('SELECT status, COUNT(*) AS n FROM outbox GROUP BY status', readsFrom: {_t}).get();
     int of(OutboxStatus s) => rows.where((r) => r.read<int>('status') == s.index).map((r) => r.read<int>('n')).firstOrNull ?? 0;

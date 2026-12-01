@@ -1,15 +1,17 @@
 import '../db/app_database.dart';
+import '../sync/outbox_recorder.dart';
 import '../db/note_record.dart';
 import '../models/note_document.dart';
 import '../repositories/note_documents_repository.dart';
 
 /// Nội dung ghi chú lưu trong Drift. Giờ qua [now], người thao tác qua [actorId], id mới qua [newId] (không gọi đồng hồ/ngẫu nhiên trực tiếp).
 class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
-  DriftNoteDocumentsRepository(this.db, {required this.now, required this.actorId, required this.newId});
+  DriftNoteDocumentsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox});
   final AppDatabase db;
   final DateTime Function() now;
   final String Function() actorId;
   final String Function() newId;
+  final OutboxRecorder? outbox;
 
   @override
   Future<NoteDocument> load(String id) async {
