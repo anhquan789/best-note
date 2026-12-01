@@ -15,6 +15,7 @@ import '../../data/db/outbox_op.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/sync_coordinator.dart';
 import 'sync_text.dart';
+import 'sync_widgets.dart';
 
 /// SCR-SYNC-STATUS — trung tâm đồng bộ: trạng thái, các thay đổi đang chờ, những gì cần xem.
 /// Trạng thái: chờ gửi, đang đồng bộ, đã đồng bộ, ngoại tuyến, lỗi (+ đang tải / không đọc được).
@@ -83,14 +84,6 @@ class SyncStatusPage extends ConsumerWidget {
   }
 }
 
-(Color, Color) _toneColors(AppTokens t, NoteTone tone) => switch (tone) {
-      NoteTone.neutral => (t.surface2, t.ink2),
-      NoteTone.info => (t.infoSoft, t.info),
-      NoteTone.warn => (t.warnSoft, t.warn),
-      NoteTone.danger => (t.dangerSoft, t.danger),
-      NoteTone.ok => (t.successSoft, t.success),
-    };
-
 class _Content extends StatelessWidget {
   const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected});
   final SyncStatus status;
@@ -132,142 +125,26 @@ class _Content extends StatelessWidget {
         ]),
       ),
       Padding(padding: const EdgeInsets.all(16), child: action),
-      _Header('Thay đổi đang chờ'),
-      _Group(children: [
+      SyncSectionHeader('Thay đổi đang chờ'),
+      SyncGroup(children: [
         if (queue.isEmpty)
-          _Row(icon: 'check', tone: NoteTone.ok, title: 'Không có thay đổi nào đang chờ', subtitle: '', trailing: null)
+          SyncRow(icon: 'check', tone: NoteTone.ok, title: 'Không có thay đổi nào đang chờ', subtitle: '', trailing: null)
         else
-          for (final op in queue) _QueueRow(op: op, mode: mode),
+          for (final op in queue) SyncQueueRow(op: op, mode: mode),
       ]),
-      _Header('Cần xem'),
-      _Group(children: [
-        _Row(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: 'Hàng đợi chưa đồng bộ', subtitle: 'Giữ an toàn trên máy', trailing: _Count(status.pending, NoteTone.warn)),
-        _Row(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: 'Xung đột cần gộp', subtitle: 'Gộp để không mất chữ nào', trailing: _Count(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
-        _Row(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: 'Thay đổi bị từ chối', subtitle: 'Thường do hết quyền sửa', trailing: _Count(status.rejected, NoteTone.danger), onTap: status.rejected > 0 ? onOpenRejected : null),
+      SyncSectionHeader('Cần xem'),
+      SyncGroup(children: [
+        SyncRow(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: 'Hàng đợi chưa đồng bộ', subtitle: 'Giữ an toàn trên máy', trailing: SyncCount(status.pending, NoteTone.warn), onTap: () => context.push('/notes/sync/pending')),
+        SyncRow(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: 'Xung đột cần gộp', subtitle: 'Gộp để không mất chữ nào', trailing: SyncCount(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
+        SyncRow(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: 'Thay đổi bị từ chối', subtitle: 'Thường do hết quyền sửa', trailing: SyncCount(status.rejected, NoteTone.danger), onTap: status.rejected > 0 ? onOpenRejected : null),
       ]),
-      _Header('Dữ liệu trên máy'),
-      const _Group(children: [
-        _Row(icon: 'cloud', tone: NoteTone.ok, title: 'Xem được khi ngoại tuyến', subtitle: 'Ghi chú và lịch đã lưu trên máy', trailing: null),
-        _Row(icon: 'cloud_off', tone: NoteTone.neutral, title: 'Thao tác cần mạng', subtitle: 'Biết trước việc nào làm được ngay', trailing: null),
+      SyncSectionHeader('Dữ liệu trên máy'),
+      const SyncGroup(children: [
+        SyncRow(icon: 'cloud', tone: NoteTone.ok, title: 'Xem được khi ngoại tuyến', subtitle: 'Ghi chú và lịch đã lưu trên máy', trailing: null),
+        SyncRow(icon: 'cloud_off', tone: NoteTone.neutral, title: 'Thao tác cần mạng', subtitle: 'Biết trước việc nào làm được ngay', trailing: null),
       ]),
       Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 32), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(status.lastSyncedAt, now, tz), style: ts(t.ink3, 12)))),
     ]);
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header(this.text);
-  final String text;
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-      child: Align(alignment: Alignment.centerLeft, child: Text(text.toUpperCase(), style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72))),
-    );
-  }
-}
-
-class _Group extends StatelessWidget {
-  const _Group({required this.children});
-  final List<Widget> children;
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
-      child: Column(children: [
-        for (var i = 0; i < children.length; i++) ...[if (i > 0) Divider(height: 1, thickness: 1, color: t.line), children[i]],
-      ]),
-    );
-  }
-}
-
-class _Row extends StatelessWidget {
-  const _Row({this.rowKey, required this.icon, required this.tone, required this.title, required this.subtitle, required this.trailing, this.onTap});
-  final String? rowKey;
-  final String icon, title, subtitle;
-  final NoteTone tone;
-  final Widget? trailing;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final (bg, fg) = _toneColors(t, tone);
-    final row = ConstrainedBox(
-      key: rowKey == null ? null : ValueKey('sync-row-$rowKey'),
-      constraints: const BoxConstraints(minHeight: 56),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Row(children: [
-          Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: fg)),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600)),
-              if (subtitle.isNotEmpty) Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 14)),
-            ]),
-          ),
-          if (trailing != null) ...[const SizedBox(width: 8), trailing!],
-          if (onTap != null) ...[const SizedBox(width: 4), AppIcon('chevron_r', color: t.ink3)],
-        ]),
-      ),
-    );
-    return onTap == null ? row : GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: row);
-  }
-}
-
-class _Count extends StatelessWidget {
-  const _Count(this.n, this.tone);
-  final int n;
-  final NoteTone tone;
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final (bg, fg) = n == 0 ? (t.surface2, t.ink2) : _toneColors(t, tone);
-    return Container(
-      constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-      padding: const EdgeInsets.symmetric(horizontal: 7),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-      child: Text('$n', style: ts(fg, 12, w: FontWeight.w800, h: 1)),
-    );
-  }
-}
-
-class _QueueRow extends StatelessWidget {
-  const _QueueRow({required this.op, required this.mode});
-  final OutboxOp op;
-  final SyncMode mode;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final d = describeOp(op);
-    final (label, tone, chipIcon) = switch (mode) {
-      SyncMode.syncing => ('Đang gửi', NoteTone.info, 'refresh'),
-      SyncMode.error => ('Lỗi · sẽ thử lại', NoteTone.danger, 'alert'),
-      _ => ('Chờ gửi', NoteTone.warn, 'clock'),
-    };
-    final (bg, fg) = _toneColors(t, tone);
-    return _Row(
-      icon: d.icon,
-      tone: d.tone,
-      title: d.title,
-      subtitle: d.subtitle,
-      trailing: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          AppIcon.sm(chipIcon, color: fg),
-          const SizedBox(width: 4),
-          Text(label, style: ts(fg, 12, w: FontWeight.w700, h: 1.3)),
-        ]),
-      ),
-    );
   }
 }
 

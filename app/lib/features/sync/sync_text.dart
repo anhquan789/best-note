@@ -102,6 +102,20 @@ String formatLastSynced(DateTime? at, DateTime now, String tz) {
   return 'Đồng bộ lần cuối: $text';
 }
 
-SyncHeadline pendingHeadline(SyncStatus s) => throw UnimplementedError();
+/// Tiêu đề và lời giải thích của màn "Thay đổi chưa đồng bộ" (chi tiết hàng đợi).
+SyncHeadline pendingHeadline(SyncStatus s) {
+  if (s.pending == 0) {
+    return s.conflicts + s.rejected > 0
+        ? const SyncHeadline('Không có thay đổi chờ gửi', 'Một số thay đổi cần bạn xem ở trung tâm đồng bộ.')
+        : const SyncHeadline('Đã đồng bộ tất cả', 'Không có thay đổi nào đang chờ.');
+  }
+  return switch (s.mode) {
+    SyncMode.syncing => const SyncHeadline('Đang gửi…', 'Đang gửi thay đổi lên máy chủ. Bạn cứ dùng app bình thường.'),
+    SyncMode.offline => SyncHeadline('${s.pending} thay đổi đang chờ mạng', 'Bạn đang ngoại tuyến. Thay đổi sẽ được đồng bộ khi có mạng.'),
+    SyncMode.error => const SyncHeadline('Chưa gửi được', 'Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.'),
+    _ => SyncHeadline('${s.pending} thay đổi chờ gửi', 'Sẽ tự gửi khi có mạng ổn định.'),
+  };
+}
 
-String pendingItemSubtitle(String subtitle, int attempts) => throw UnimplementedError();
+/// Mô tả thao tác kèm số lần đã thử gửi (nếu có).
+String pendingItemSubtitle(String subtitle, int attempts) => attempts > 0 ? '$subtitle · đã thử $attempts lần' : subtitle;
