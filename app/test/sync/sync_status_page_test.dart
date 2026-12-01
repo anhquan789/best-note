@@ -63,6 +63,7 @@ Future<Probe> pump(
 void main() {
   conflictNavigationTests();
   rejectedNavigationTests();
+  pendingNavigationTests();
   setUpAll(() async {
     await loadTestFonts();
     useTolerantGoldenComparator();
@@ -244,5 +245,29 @@ void rejectedNavigationTests() {
       await tester.pumpAndSettle();
       expect(find.text('TỪ CHỐI rjA'), ids.isEmpty ? findsNothing : findsOneWidget, reason: '$ids');
     }
+  });
+}
+
+// (điều hướng sang màn hàng đợi)
+void pendingNavigationTests() {
+  testWidgets('bấm "Hàng đợi chưa đồng bộ" mở màn chi tiết hàng đợi', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final c = ProviderContainer(overrides: [
+      syncStatusProvider.overrideWith((ref) => Stream.value(const SyncStatus(mode: SyncMode.pending, pending: 2))),
+      syncQueueProvider.overrideWith((ref) async => <OutboxOp>[]),
+    ]);
+    addTearDown(c.dispose);
+    final router = GoRouter(routes: [
+      GoRoute(path: '/', builder: (_, _) => const Scaffold(body: SyncStatusPage())),
+      GoRoute(path: '/notes/sync/pending', builder: (_, _) => const Scaffold(body: Text('HÀNG ĐỢI'))),
+    ]);
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp.router(theme: buildTheme(Brightness.light), routerConfig: router)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.scrollUntilVisible(find.text('Hàng đợi chưa đồng bộ'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Hàng đợi chưa đồng bộ'));
+    await tester.pumpAndSettle();
+    expect(find.text('HÀNG ĐỢI'), findsOneWidget);
   });
 }

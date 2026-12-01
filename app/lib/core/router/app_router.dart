@@ -34,6 +34,7 @@ import '../../features/settings/appearance_page.dart';
 import '../../features/settings/language_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/sync/sync_conflict_page.dart';
+import '../../features/sync/sync_pending_page.dart';
 import '../../features/sync/sync_rejected_page.dart';
 import '../../features/sync/sync_status_page.dart';
 import '../../features/trash/trash_page.dart';
@@ -101,6 +102,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'trash', builder: (_, _) => const TrashPage()),
                 appRoute(path: 'sync', builder: (_, _) => const SyncStatusPage(), routes: [
                   appRoute(path: 'conflict/:opId', builder: (_, state) => SyncConflictPage(opId: state.pathParameters['opId'] ?? '')),
+                  appRoute(path: 'pending', builder: (_, _) => const SyncPendingPage()),
                   appRoute(path: 'rejected/:opId', builder: (_, state) => SyncRejectedPage(opId: state.pathParameters['opId'] ?? '')),
                 ]),
                 appRoute(path: 'search', builder: (_, state) => SearchPage(noAccess: kDebugMode && state.uri.queryParameters['state'] == 'noaccess')),
