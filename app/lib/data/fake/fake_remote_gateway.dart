@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../db/outbox_op.dart';
 import '../sync/remote_gateway.dart';
 
@@ -45,6 +47,15 @@ class FakeRemoteGateway implements RemoteGateway {
   /// Lần đẩy kế tiếp ném lỗi không phải lỗi mạng (kiểm tra bộ đồng bộ không sập).
   void throwUnexpectedNext(String message) => _unexpected = message;
 
+  /// Hợp đồng: bản máy chủ trong xung đột là JSON kèm `revision` để người dùng gộp rồi lưu lại đúng cơ sở.
+  static String _withRevision(String payload, int revision) {
+    Object? v;
+    try {
+      v = jsonDecode(payload);
+    } catch (_) {}
+    return jsonEncode({if (v is Map<String, Object?>) ...v, 'revision': revision});
+  }
+
   @override
   Future<PushResult> push(OutboxOp op) async {
     pushAttempts++;
@@ -72,7 +83,7 @@ class FakeRemoteGateway implements RemoteGateway {
     if (_revoked.contains(key)) return const PushRejected('Bạn không còn quyền sửa bản ghi này');
     final rev = revisionOf(op.entity, op.entityId);
     // base âm = thực thể không có revision (ghi đè theo người ghi sau): bỏ qua so sánh-và-đặt.
-    if (op.baseRevision >= 0 && op.baseRevision != rev) return PushConflict(_payloads[key] ?? '{}');
+    if (op.baseRevision >= 0 && op.baseRevision != rev) return PushConflict(_withRevision(_payloads[key] ?? '{}', rev));
     final result = PushOk(rev + 1);
     _revisions[key] = rev + 1;
     _payloads[key] = op.payload;
