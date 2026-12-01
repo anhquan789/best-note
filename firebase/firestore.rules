@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Quy tắc tối thiểu cho khung dự án. Nguồn quy tắc thật: PERMISSIONS.md (chưa có trong repo).
+// Quy tắc tối thiểu cho khung dự án. Nguồn quyền DUY NHẤT: firebase/permissions.json (test Rules và test Dart cùng đọc; lệch là CI đỏ).
 // Mặc định từ chối; thay đổi quyền/gói/xóa chỉ qua Cloud Functions (Admin SDK).
 service cloud.firestore {
   match /databases/{database}/documents {

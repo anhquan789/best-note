@@ -47,6 +47,9 @@ extension WorkspaceRolePermissions on WorkspaceRole {
   /// Xóa vĩnh viễn, quản lý thành viên: Chủ sở hữu và Quản trị viên.
   bool get canAdmin => this == WorkspaceRole.owner || this == WorkspaceRole.admin;
   bool get canEdit => this == WorkspaceRole.owner || this == WorkspaceRole.admin || this == WorkspaceRole.editor;
+
+  /// Bình luận: từ Người bình luận trở lên (khớp `canComment` trong `firebase/permissions.json`).
+  bool get canComment => canEdit || this == WorkspaceRole.commenter;
 }
 
 /// Đồng hồ có thể thay trong test (hạn thùng rác, v.v.).
