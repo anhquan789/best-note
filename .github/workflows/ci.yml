@@ -47,7 +47,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
 
-  # Security Rules chạy trên Firebase Emulator (khung). TODO(M1): ma trận đầy đủ vai trò × thao tác × bộ sưu tập, và Storage rules.
+  # Security Rules chạy trên Firebase Emulator: ma trận vai trò × thao tác × bộ sưu tập sinh từ firebase/permissions.json (cùng file test Dart đọc). TODO: Storage rules.
   rules:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: firebase/rules-tests } }

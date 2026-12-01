@@ -1,0 +1,27 @@
+{
+  "$comment": "Ma trận quyền DUY NHẤT dùng chung giữa app (Dart) và Security Rules. Sửa file này thì phải sửa cả hai phía: test Dart (app/test/core/permissions_matrix_test.dart) và test Rules (firebase/rules-tests/permissions.matrix.test.mjs) cùng đọc nó, lệch là CI đỏ.",
+  "version": 1,
+  "roles": ["owner", "admin", "editor", "commenter", "viewer", "stranger", "anonymous"],
+  "capabilities": {
+    "$comment": "Mỗi khả năng là tập vai trò được phép. 'member' = mọi thành viên; 'none' = không ai (chỉ Cloud Functions/Admin SDK).",
+    "member": ["owner", "admin", "editor", "commenter", "viewer"],
+    "canComment": ["owner", "admin", "editor", "commenter"],
+    "canEdit": ["owner", "admin", "editor"],
+    "canAdmin": ["owner", "admin"],
+    "none": []
+  },
+  "collections": {
+    "workspace": { "path": "workspaces/{w}", "get": "member", "create": "none", "update": "none", "delete": "none" },
+    "members": { "path": "workspaces/{w}/members/{id}", "get": "member", "list": "member", "create": "none", "update": "none", "delete": "none" },
+    "invites": { "path": "workspaces/{w}/invites/{id}", "get": "none", "list": "none", "create": "none", "update": "none", "delete": "none" },
+    "folders": { "path": "workspaces/{w}/folders/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "canEdit" },
+    "notes": { "path": "workspaces/{w}/notes/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "canEdit" },
+    "events": { "path": "workspaces/{w}/events/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "canEdit" },
+    "tasks": { "path": "workspaces/{w}/tasks/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "canEdit" },
+    "comments": { "path": "workspaces/{w}/notes/n1/comments/{id}", "get": "member", "list": "member", "create": "canComment", "update": "canComment", "delete": "none" },
+    "updates": { "path": "workspaces/{w}/notes/n1/updates/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "none", "delete": "none" },
+    "snapshots": { "path": "workspaces/{w}/notes/n1/snapshots/{id}", "get": "member", "list": "member", "create": "none", "update": "none", "delete": "none" },
+    "publicLinks": { "path": "publicLinks/{id}", "get": "none", "list": "none", "create": "none", "update": "none", "delete": "none" },
+    "unknownCollection": { "path": "workspaces/{w}/secrets/{id}", "get": "none", "list": "none", "create": "none", "update": "none", "delete": "none" }
+  }
+}
