@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import 'daos/events_dao.dart';
 import 'daos/folders_dao.dart';
 import 'daos/members_dao.dart';
+import 'daos/outbox_dao.dart';
 import 'daos/notes_dao.dart';
 import 'daos/tags_dao.dart';
 import 'daos/tasks_dao.dart';
@@ -13,6 +14,8 @@ import 'tables.dart';
 export 'daos/events_dao.dart';
 export 'daos/folders_dao.dart';
 export 'daos/members_dao.dart';
+export 'daos/outbox_dao.dart';
+export 'outbox_op.dart';
 export 'daos/notes_dao.dart';
 export 'daos/tags_dao.dart';
 export 'daos/tasks_dao.dart';
@@ -41,6 +44,7 @@ class AppDatabase extends _$AppDatabase {
   late final EventsDao events = EventsDao(this);
   late final TasksDao tasks = TasksDao(this);
   late final MembersDao members = MembersDao(this);
+  late final OutboxDao outbox = OutboxDao(this);
 
   /// Truy vấn thô, chủ yếu cho test (kiểm chỉ mục, bảng, ràng buộc).
   Future<List<Map<String, Object?>>> raw(String sql, [List<Object?> args = const []]) async {
