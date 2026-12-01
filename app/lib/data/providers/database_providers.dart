@@ -1,3 +1,5 @@
+import 'dart:async' show Zone;
+
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/utils/ids.dart';
 import '../db/app_database.dart';
 import '../sync/outbox_recorder.dart';
+import 'sync_providers.dart';
 import '../db/open_database.dart';
 
 /// Bật repository thật cục bộ (Drift). Mặc định chỉ bản release; test ghi đè để chạy nhánh thật trên DB trong bộ nhớ.
@@ -21,4 +24,7 @@ final appDatabaseProvider = Provider<AppDatabase>((ref) {
 });
 
 /// Xếp thao tác ghi vào outbox (cùng giao dịch với bản ghi) cho các repository Drift ở release; mã thao tác là UUID máy khách.
-final outboxRecorderProvider = Provider<OutboxRecorder>((ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), newOpId: newUuid));
+final outboxRecorderProvider = Provider<OutboxRecorder>(
+  (ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), newOpId: newUuid, // Chạy ở zone gốc: `onRecorded` được gọi BÊN TRONG giao dịch của Drift; việc của bộ điều phối (truy vấn, hẹn giờ) phải ở ngoài zone giao dịch.
+      onRecorded: () => Zone.root.run(() => ref.read(syncCoordinatorProvider).onLocalWrite())),
+);
