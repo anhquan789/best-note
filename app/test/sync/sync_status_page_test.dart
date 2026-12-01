@@ -62,6 +62,7 @@ Future<Probe> pump(
 
 void main() {
   conflictNavigationTests();
+  rejectedNavigationTests();
   setUpAll(() async {
     await loadTestFonts();
     useTolerantGoldenComparator();
@@ -215,6 +216,33 @@ void conflictNavigationTests() {
       await tester.tap(find.text('Xung đột cần gộp'));
       await tester.pumpAndSettle();
       expect(find.text('GỘP opA'), ids.isEmpty ? findsNothing : findsOneWidget, reason: '$ids');
+    }
+  });
+}
+
+// (điều hướng sang màn bị từ chối)
+void rejectedNavigationTests() {
+  testWidgets('bấm "Thay đổi bị từ chối" mở màn xử lý của thay đổi đầu tiên; không có thì không mở', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    for (final ids in [<String>['rjA', 'rjB'], <String>[]]) {
+      final c = ProviderContainer(overrides: [
+        syncStatusProvider.overrideWith((ref) => Stream.value(SyncStatus(mode: SyncMode.pending, pending: 1, rejected: ids.length))),
+        syncQueueProvider.overrideWith((ref) async => <OutboxOp>[]),
+        rejectedOpIdsProvider.overrideWith((ref) async => ids),
+      ]);
+      addTearDown(c.dispose);
+      final router = GoRouter(routes: [
+        GoRoute(path: '/', builder: (_, _) => const Scaffold(body: SyncStatusPage())),
+        GoRoute(path: '/notes/sync/rejected/:id', builder: (_, s) => Scaffold(body: Text('TỪ CHỐI ${s.pathParameters['id']}'))),
+      ]);
+      await tester.pumpWidget(UncontrolledProviderScope(key: UniqueKey(), container: c, child: MaterialApp.router(theme: buildTheme(Brightness.light), routerConfig: router)));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.scrollUntilVisible(find.text('Thay đổi bị từ chối'), 300, scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.text('Thay đổi bị từ chối'));
+      await tester.pumpAndSettle();
+      expect(find.text('TỪ CHỐI rjA'), ids.isEmpty ? findsNothing : findsOneWidget, reason: '$ids');
     }
   });
 }
