@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../db/outbox_op.dart';
+import '../sync/conflict_resolver.dart';
+import '../sync/note_merge.dart';
 import '../sync/remote_gateway.dart';
 import '../sync/sync_coordinator.dart';
 import '../sync/sync_engine.dart';
@@ -64,3 +66,24 @@ final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
 final syncNowActionProvider = Provider<Future<void> Function()>((ref) => () async {
       await ref.read(syncCoordinatorProvider).syncNow();
     });
+
+final conflictResolverProvider = Provider<ConflictResolver>(
+  (ref) => ConflictResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc()),
+);
+
+/// Xung đột ghi chú đã dựng sẵn để gộp; null khi thao tác không còn là xung đột (đã xử lý ở nơi khác) hoặc không gộp được.
+final noteConflictProvider = FutureProvider.autoDispose.family<NoteConflict?, String>((ref, opId) => ref.watch(conflictResolverProvider).load(opId));
+
+/// Lưu bản gộp theo lựa chọn của người dùng rồi làm mới số đếm đồng bộ; thay được trong test.
+final resolveConflictProvider = Provider<Future<void> Function(String opId, Map<String, MergeChoice> choices, MergeChoice title)>(
+  (ref) => (opId, choices, title) async {
+    await ref.read(conflictResolverProvider).resolve(opId, choices: choices, title: title);
+    await ref.read(syncCoordinatorProvider).refresh();
+  },
+);
+
+/// Mã các thao tác đang xung đột (theo thứ tự xếp hàng), đọc lại khi trạng thái đồng bộ đổi.
+final conflictOpIdsProvider = FutureProvider<List<String>>((ref) async {
+  ref.watch(syncStatusProvider);
+  return [for (final o in await ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.conflict)) o.opId];
+});
