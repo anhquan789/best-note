@@ -1,3 +1,4 @@
+import 'package:best_note/core/widgets/app_icon.dart';
 import 'package:best_note/core/widgets/app_widgets.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/sync/sync_coordinator.dart';
@@ -48,7 +49,7 @@ void main() {
     test('biểu tượng luôn là tên có trong bộ biểu tượng (tránh lỗi null khi dựng)', () {
       for (final e in ['note', 'event', 'task', 'folder', 'folders', 'tag', 'template', 'member', 'lạ']) {
         for (final k in OutboxKind.values) {
-          expect(knownSyncIcons, contains(describeOp(op(e, k, '{}')).icon));
+          expect(AppIcon.names, contains(describeOp(op(e, k, '{}')).icon));
         }
       }
     });
