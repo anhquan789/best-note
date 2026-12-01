@@ -22,11 +22,11 @@ final items = [
   op('5', 'note', OutboxKind.update, '{"deletedAt":"2026-11-20T08:00:00.000Z","deletedBy":"u1"}'),
 ];
 
-class _Probe {
+class Probe {
   int syncNowCalls = 0;
 }
 
-Future<_Probe> pump(
+Future<Probe> pump(
   WidgetTester tester, {
   SyncStatus status = const SyncStatus(mode: SyncMode.pending, pending: 5, conflicts: 1, rejected: 1),
   List<OutboxOp>? queue,
@@ -37,7 +37,7 @@ Future<_Probe> pump(
 }) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  final probe = _Probe();
+  final probe = Probe();
   final c = ProviderContainer(overrides: [
     syncStatusProvider.overrideWith((ref) => loading ? StreamController<SyncStatus>().stream : (error != null ? Stream<SyncStatus>.error(error) : Stream.value(status))),
     syncQueueProvider.overrideWith((ref) async => queue ?? items),
@@ -125,7 +125,9 @@ void main() {
       expect(find.text('Hàng đợi chưa đồng bộ'), findsOneWidget);
       expect(find.text('Xung đột cần gộp'), findsOneWidget);
       expect(find.text('Thay đổi bị từ chối'), findsOneWidget);
-      expect(find.descendant(of: find.bySemanticsLabel('Xung đột cần gộp: 2'), matching: find.text('2')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('sync-row-conflict')), matching: find.text('2')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('sync-row-rejected')), matching: find.text('3')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('sync-row-queue')), matching: find.text('5')), findsOneWidget);
     });
 
     testWidgets('dòng "Đồng bộ lần cuối" theo thời điểm đồng bộ gần nhất', (tester) async {
