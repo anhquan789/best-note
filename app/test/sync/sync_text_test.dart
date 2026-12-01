@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 OutboxOp op(String entity, OutboxKind kind, String payload, {String id = 'x'}) => OutboxOp(opId: 'o', entity: entity, entityId: id, kind: kind, payload: payload, baseRevision: 0, createdAt: DateTime.utc(2026, 11, 20));
 
 void main() {
+  pendingTextTests();
   group('describeOp: mô tả thao tác chờ cho người dùng', () {
     // (thực thể, loại, payload, biểu tượng, sắc thái, tiêu đề, mô tả)
     final cases = <(String, OutboxKind, String, String, NoteTone, String, String)>[
@@ -93,5 +94,35 @@ void main() {
     for (final (at, want) in cases) {
       test('$at → $want', () => expect(formatLastSynced(at, now, tz), want));
     }
+  });
+}
+
+// (màn "Thay đổi chưa đồng bộ")
+void pendingTextTests() {
+  SyncStatus s(SyncMode m, {int p = 0, int c = 0, int r = 0}) => SyncStatus(mode: m, pending: p, conflicts: c, rejected: r);
+  group('pendingHeadline', () {
+    final cases = <(SyncStatus, String, String)>[
+      (s(SyncMode.pending, p: 5), '5 thay đổi chờ gửi', 'Sẽ tự gửi khi có mạng ổn định.'),
+      (s(SyncMode.syncing, p: 3), 'Đang gửi…', 'Đang gửi thay đổi lên máy chủ. Bạn cứ dùng app bình thường.'),
+      (s(SyncMode.offline, p: 5), '5 thay đổi đang chờ mạng', 'Bạn đang ngoại tuyến. Thay đổi sẽ được đồng bộ khi có mạng.'),
+      (s(SyncMode.error, p: 2), 'Chưa gửi được', 'Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.'),
+      (s(SyncMode.synced), 'Đã đồng bộ tất cả', 'Không có thay đổi nào đang chờ.'),
+      (s(SyncMode.pending, c: 1, r: 1), 'Không có thay đổi chờ gửi', 'Một số thay đổi cần bạn xem ở trung tâm đồng bộ.'),
+      (s(SyncMode.offline), 'Đã đồng bộ tất cả', 'Không có thay đổi nào đang chờ.'),
+    ];
+    for (final (st, title, text) in cases) {
+      test('${st.mode.name} p${st.pending} c${st.conflicts} r${st.rejected}', () {
+        final h = pendingHeadline(st);
+        expect((h.title, h.text), (title, text));
+      });
+    }
+  });
+
+  group('pendingItemSubtitle', () {
+    test('chưa thử lần nào: giữ nguyên mô tả; đã thử thì thêm số lần', () {
+      expect(pendingItemSubtitle('Sửa ghi chú', 0), 'Sửa ghi chú');
+      expect(pendingItemSubtitle('Sửa ghi chú', 1), 'Sửa ghi chú · đã thử 1 lần');
+      expect(pendingItemSubtitle('Sửa ghi chú', 12), 'Sửa ghi chú · đã thử 12 lần');
+    });
   });
 }
