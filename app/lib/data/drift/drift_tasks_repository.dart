@@ -1,5 +1,7 @@
 import '../db/app_database.dart';
+import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
+import '../sync/payloads.dart';
 import '../db/calendar_window.dart';
 import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
@@ -24,6 +26,7 @@ class DriftTasksRepository implements TasksRepository {
         if (cur != null) return cur;
         final saved = task.copyWith(revision: task.revision + 1);
         await db.tasks.upsert(saved);
+        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.create, payload: taskPayload(saved), baseRevision: task.revision);
         return saved;
       });
 
@@ -35,6 +38,7 @@ class DriftTasksRepository implements TasksRepository {
         if (cur.revision != task.revision) throw TaskException.conflict(cur);
         final saved = task.copyWith(revision: cur.revision + 1);
         await db.tasks.upsert(saved);
+        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.update, payload: taskPayload(saved), baseRevision: task.revision);
         return saved;
       });
 }

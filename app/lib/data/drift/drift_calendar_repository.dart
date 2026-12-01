@@ -1,5 +1,7 @@
 import '../db/app_database.dart';
+import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
+import '../sync/payloads.dart';
 import '../db/calendar_window.dart';
 import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
@@ -25,6 +27,7 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur != null) return cur;
         final saved = draft.copyWith(revision: draft.revision + 1);
         await db.events.upsert(saved);
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: eventPayload(saved), baseRevision: draft.revision);
         return saved;
       });
 
@@ -36,6 +39,7 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur.revision != event.revision) throw CalendarException.conflict(cur);
         final saved = event.copyWith(revision: cur.revision + 1);
         await db.events.upsert(saved);
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventPayload(saved), baseRevision: event.revision);
         return saved;
       });
 
@@ -45,5 +49,6 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur == null) return;
         if (cur.revision != revision) throw CalendarException.conflict(cur);
         await db.events.delete(id);
+        await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: revision);
       });
 }

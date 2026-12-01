@@ -1,5 +1,7 @@
 import '../db/app_database.dart';
+import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
+import '../sync/payloads.dart';
 import '../db/note_record.dart';
 import '../models/note_document.dart';
 import '../repositories/note_documents_repository.dart';
@@ -28,6 +30,7 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
         if (cur != null) return cur.doc;
         final doc = draft.copyWith(id: id, revision: draft.revision + 1);
         await db.notes.insert(NoteRecord(doc: doc, updatedAt: now().toUtc(), authorId: actorId()));
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.create, payload: documentPayload(doc), baseRevision: draft.revision);
         return doc;
       });
 
@@ -39,11 +42,23 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
         if (cur.doc.revision != doc.revision) throw DocumentException.conflict(cur.doc);
         final saved = doc.copyWith(revision: cur.doc.revision + 1);
         await db.notes.upsert(cur.copyWith(doc: saved, updatedAt: now().toUtc()));
+        await outbox?.record(entity: 'note', entityId: saved.id, kind: OutboxKind.update, payload: documentPayload(saved), baseRevision: doc.revision);
         return saved;
       });
 
+  /// Bỏ ghi chú. Máy chủ chưa biết ghi chú (thao tác tạo chưa gửi) thì chỉ hủy hàng đợi của nó; đã gửi rồi thì xếp thao tác xóa.
   @override
-  Future<void> discard(String id) async {
-    await db.notes.purge(id);
-  }
+  Future<void> discard(String id) => db.transaction(() async {
+        final cur = await db.notes.byId(id);
+        if (cur == null) return;
+        final rec = outbox;
+        if (rec != null) {
+          if (await db.outbox.hasUnsentCreate('note', id)) {
+            await db.outbox.removeForEntity('note', id);
+          } else {
+            await rec.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
+          }
+        }
+        await db.notes.purge(id);
+      });
 }
