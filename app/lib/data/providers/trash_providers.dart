@@ -9,7 +9,7 @@ import '../repositories/trash_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final trashRepositoryProvider = Provider<TrashRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTrashRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTrashRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), outbox: ref.watch(outboxRecorderProvider));
   return FakeTrashRepository(FakeTrashScenario.normal, ref.watch(clockProvider));
 });
 

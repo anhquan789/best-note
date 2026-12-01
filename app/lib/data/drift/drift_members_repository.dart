@@ -1,5 +1,6 @@
 import '../../core/models/workspace_role.dart';
 import '../db/app_database.dart';
+import '../db/outbox_op.dart';
 import '../models/member.dart';
 import '../repositories/members_repository.dart';
 import '../sync/outbox_recorder.dart';
@@ -22,5 +23,6 @@ class DriftMembersRepository implements MembersRepository {
         if (cur == null) throw const MemberException('Thành viên này không còn trong không gian làm việc');
         if (cur.role != expected) throw MemberException.conflict(cur);
         await db.members.setRole(id, to);
+        await outbox?.record(entity: 'member', entityId: id, kind: OutboxKind.update, payload: {'role': to.name, 'expected': expected.name}, baseRevision: -1);
       });
 }

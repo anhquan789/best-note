@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../db/app_database.dart';
 import '../db/note_record.dart';
+import '../db/outbox_op.dart';
 import '../models/note.dart';
 import '../repositories/trash_repository.dart';
 import '../sync/outbox_recorder.dart';
@@ -31,16 +32,36 @@ class DriftTrashRepository implements TrashRepository {
     );
   }
 
-  @override
-  Future<void> restore(String id) => db.notes.restore(id);
+  Future<void> _bumpRevision(String id) => db.customUpdate('UPDATE notes SET revision = revision + 1 WHERE id = ?', variables: [Variable<String>(id)], updates: {db.noteRows});
 
-  /// Đưa lại vào thùng rác; mốc xóa gốc không được lưu nên tính lại từ [now] (hạn 30 ngày bắt đầu lại).
+  /// Mỗi thay đổi ghi chú làm revision +1 (cùng quy ước máy chủ) để lưu tiếp sau đó không xung đột giả; cơ sở của thao tác là revision đã thấy.
+  /// Ghi chú không ở thùng rác hoặc không tồn tại thì không đổi gì.
   @override
-  Future<void> undoRestore(String id) => db.notes.softDelete(id, by: actorId(), at: now());
+  Future<void> restore(String id) => db.transaction(() async {
+        final cur = await db.notes.byId(id);
+        if (cur == null || !cur.isTrashed) return;
+        await db.notes.restore(id);
+        await _bumpRevision(id);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: const {'deletedAt': null}, baseRevision: cur.doc.revision);
+      });
+
+  /// Đưa lại vào thùng rác; mốc xóa gốc không được lưu nên tính lại từ [now] (hạn 30 ngày bắt đầu lại). Đã ở thùng rác thì không làm gì.
+  @override
+  Future<void> undoRestore(String id) => db.transaction(() async {
+        final cur = await db.notes.byId(id);
+        if (cur == null || cur.isTrashed) return;
+        final at = now().toUtc(), by = actorId();
+        await db.notes.softDelete(id, by: by, at: at);
+        await _bumpRevision(id);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'deletedAt': at.toIso8601String(), 'deletedBy': by}, baseRevision: cur.doc.revision);
+      });
 
   /// Chỉ xóa ghi chú đang ở thùng rác, không bao giờ xóa nhầm ghi chú còn dùng.
   @override
-  Future<void> purge(String id) async {
-    await (db.delete(db.noteRows)..where((t) => t.id.equals(id) & t.deletedAt.isNotNull())).go();
-  }
+  Future<void> purge(String id) => db.transaction(() async {
+        final cur = await db.notes.byId(id);
+        if (cur == null || !cur.isTrashed) return;
+        await db.notes.purge(id);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
+      });
 }

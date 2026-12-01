@@ -1,6 +1,8 @@
 import 'package:best_note/data/drift/drift_folders_repository.dart';
 import 'package:best_note/data/drift/drift_calendar_repository.dart';
+import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/data/models/calendar_event.dart';
+import 'package:best_note/data/models/member.dart';
 import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/drift/drift_members_repository.dart';
@@ -105,5 +107,17 @@ void outboxWiringTests() {
     await c.read(tagsRepositoryProvider).create('a', 0);
     await c.read(templatesRepositoryProvider).create('M', const []);
     expect((await c.read(appDatabaseProvider).outbox.counts()).pending, 3);
+  });
+
+  test('release: thùng rác và đổi vai trò thành viên cũng xếp thao tác vào outbox', () async {
+    final c = ProviderContainer(overrides: [useLocalDataProvider.overrideWithValue(true)]);
+    addTearDown(c.dispose);
+    final db = c.read(appDatabaseProvider);
+    await c.read(noteDocumentsRepositoryProvider).create(const NoteDocument(id: 'n1', title: 'N', blocks: []));
+    await db.notes.softDelete('n1', by: 'u1', at: DateTime.utc(2026, 11, 20));
+    await c.read(trashRepositoryProvider).restore('n1');
+    await db.members.upsert(const Member(id: 'u2', name: 'L', initial: 'L', colorIndex: 0, role: WorkspaceRole.editor));
+    await c.read(membersRepositoryProvider).setRole('u2', expected: WorkspaceRole.editor, to: WorkspaceRole.viewer);
+    expect((await db.outbox.counts()).pending, 3, reason: 'create ghi chú + restore + đổi vai trò');
   });
 }
