@@ -15,6 +15,9 @@ class AppIcon extends StatelessWidget {
   final double size;
   final Color? color;
 
+  /// Tên mọi biểu tượng có sẵn (để kiểm tra tên biểu tượng dùng trong mô tả không bị sai).
+  static Iterable<String> get names => _paths.keys;
+
   static const _paths = <String, String>{
     'refresh': '<path d="M20 11a8 8 0 00-14.5-3.5L4 9M4 4v5h5M4 13a8 8 0 0014.5 3.5L20 15M20 20v-5h-5"/>',
     'undo': '<path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12"/>',
