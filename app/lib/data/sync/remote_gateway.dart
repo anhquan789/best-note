@@ -11,7 +11,8 @@ class PushOk extends PushResult {
   final int revision;
 }
 
-/// `baseRevision` không khớp: nơi khác đã sửa. [remotePayload] là bản hiện có của máy chủ (JSON).
+/// `baseRevision` không khớp: nơi khác đã sửa. [remotePayload] là bản hiện có của máy chủ (JSON, BẮT BUỘC có trường `revision`
+/// để người dùng gộp rồi xếp lại thao tác với đúng revision cơ sở).
 class PushConflict extends PushResult {
   const PushConflict(this.remotePayload);
   final String remotePayload;
