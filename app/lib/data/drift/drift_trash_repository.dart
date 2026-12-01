@@ -4,13 +4,15 @@ import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../models/note.dart';
 import '../repositories/trash_repository.dart';
+import '../sync/outbox_recorder.dart';
 
 /// Thùng rác = ghi chú có `deletedAt` (xóa mềm). Giờ qua [now], người thao tác qua [actorId].
 class DriftTrashRepository implements TrashRepository {
-  DriftTrashRepository(this.db, {required this.now, required this.actorId});
+  DriftTrashRepository(this.db, {required this.now, required this.actorId, this.outbox});
   final AppDatabase db;
   final DateTime Function() now;
   final String Function() actorId;
+  final OutboxRecorder? outbox;
 
   @override
   Future<List<TrashedNote>> load() async => [for (final n in await db.notes.listTrashed()) _toTrashed(n)];
