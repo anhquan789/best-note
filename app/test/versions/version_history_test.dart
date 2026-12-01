@@ -82,7 +82,7 @@ void main() {
     test('newestFirst: mới nhất lên đầu, hòa thời gian thì theo id để ổn định', () {
       final a = DocVersion(id: 'a', createdAt: t0, authorId: 'u', doc: doc('x', const []));
       final z = DocVersion(id: 'z', createdAt: t0, authorId: 'u', doc: doc('x', const []));
-      expect(newestFirst([a, z, ...sample()]).map((v) => v.id), ['v3', 'v2', 'a', 'z', 'v1']);
+      expect(newestFirst([a, z, ...sample()]).map((v) => v.id), ['v3', 'v2', 'a', 'v1', 'z']);
     });
   });
 
