@@ -84,6 +84,7 @@ void main() {
     CalendarEvent ev(DateTime start) => CalendarEvent.timed(id: 'w', title: 'Họp', startUtc: start, endUtc: start.add(const Duration(hours: 1)), tz: 'Asia/Ho_Chi_Minh', rrule: 'FREQ=DAILY;COUNT=3');
     await syncReminders(s, planReminders([ev(DateTime.utc(2026, 11, 21, 2))], minutesBefore: 10, now: now, viewerTz: 'Asia/Ho_Chi_Minh'));
     expect((await s.pendingIds()).length, 3);
+    expect([for (final x in s.scheduledReminders) x.fireAtUtc]..sort(), [DateTime.utc(2026, 11, 21, 1, 50), DateTime.utc(2026, 11, 22, 1, 50), DateTime.utc(2026, 11, 23, 1, 50)]);
     final res = await syncReminders(s, planReminders([ev(DateTime.utc(2026, 11, 21, 3))], minutesBefore: 10, now: now, viewerTz: 'Asia/Ho_Chi_Minh'));
     expect((res.scheduled, res.cancelled), (3, 3));
     final gone = await syncReminders(s, planReminders(const [], minutesBefore: 10, now: now, viewerTz: 'Asia/Ho_Chi_Minh'));
