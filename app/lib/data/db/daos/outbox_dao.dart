@@ -1,0 +1,103 @@
+import 'package:drift/drift.dart';
+
+import '../app_database.dart';
+import '../outbox_op.dart';
+
+/// Hàng đợi gửi. Gọi [enqueue] BÊN TRONG cùng giao dịch với việc ghi bản ghi gốc để hai thứ cùng có hoặc cùng không.
+class OutboxDao {
+  OutboxDao(this._db);
+  final AppDatabase _db;
+
+  $OutboxRowsTable get _t => _db.outboxRows;
+
+  /// Xếp hàng; cùng [OutboxOp.opId] đã có thì KHÔNG ghi đè và trả về số thứ tự cũ (idempotent). Trả về `seq`.
+  Future<int> enqueue(OutboxOp op) async {
+    await _db.into(_t).insert(
+          OutboxRowsCompanion.insert(
+            opId: op.opId,
+            entity: op.entity,
+            entityId: op.entityId,
+            kind: op.kind.index,
+            payload: op.payload,
+            baseRevision: op.baseRevision,
+            createdAt: op.createdAt.toUtc(),
+          ),
+          mode: InsertMode.insertOrIgnore,
+        );
+    return (await (_db.select(_t)..where((r) => r.opId.equals(op.opId))).getSingle()).seq;
+  }
+
+  /// Thao tác sẵn sàng gửi lúc [now], theo thứ tự `seq`: chỉ thao tác ĐẦU HÀNG của mỗi (thực thể, id) và chỉ khi nó đang chờ,
+  /// đã tới giờ hẹn. Thao tác đầu hàng đang lùi thời gian, xung đột hoặc bị từ chối thì các thao tác sau của cùng bản ghi phải đợi
+  /// (không đổi thứ tự thao tác trên một bản ghi); bản ghi khác không bị chặn.
+  Future<List<OutboxOp>> ready(DateTime now, {int limit = 50}) async {
+    final q = _db.select(_t)
+      ..where((r) =>
+          r.status.equals(OutboxStatus.pending.index) &
+          (r.nextAttemptAt.isNull() | r.nextAttemptAt.isSmallerOrEqualValue(now.toUtc())) &
+          CustomExpression<bool>('outbox.seq = (SELECT MIN(o2.seq) FROM outbox o2 WHERE o2.entity = outbox.entity AND o2.entity_id = outbox.entity_id)'))
+      ..orderBy([(r) => OrderingTerm.asc(r.seq)])
+      ..limit(limit);
+    return [for (final r in await q.get()) _toOp(r)];
+  }
+
+  /// Gửi xong (hoặc người dùng chọn bỏ): xóa khỏi hàng đợi, mở khóa thao tác sau của bản ghi.
+  Future<void> markDone(String opId) => (_db.delete(_t)..where((r) => r.opId.equals(opId))).go();
+
+  /// Thất bại tạm thời: tăng số lần thử, ghi lỗi, hẹn gửi lại lúc [retryAt]; vẫn ở trạng thái chờ.
+  Future<void> markFailed(String opId, {required String error, required DateTime retryAt}) async {
+    await _db.customUpdate(
+      'UPDATE outbox SET attempts = attempts + 1, last_error = ?, next_attempt_at = ? WHERE op_id = ?',
+      variables: [Variable<String>(error), Variable<DateTime>(retryAt.toUtc()), Variable<String>(opId)],
+      updates: {_t},
+    );
+  }
+
+  /// Xung đột revision: lưu bản của máy chủ, chuyển sang danh sách chờ xử lý, không tự gửi lại.
+  Future<void> markConflict(String opId, {required String remotePayload}) =>
+      (_db.update(_t)..where((r) => r.opId.equals(opId))).write(OutboxRowsCompanion(status: Value(OutboxStatus.conflict.index), remote: Value(remotePayload)));
+
+  /// Máy chủ từ chối (mất quyền...): kèm lý do, không tự gửi lại.
+  Future<void> markRejected(String opId, {required String reason}) =>
+      (_db.update(_t)..where((r) => r.opId.equals(opId))).write(OutboxRowsCompanion(status: Value(OutboxStatus.rejected.index), lastError: Value(reason)));
+
+  /// Đưa lại vào hàng đợi (sau khi người dùng xử lý xung đột) với revision mới nhất đã thấy; số lần thử về 0.
+  Future<void> requeue(String opId, {required int baseRevision}) => (_db.update(_t)..where((r) => r.opId.equals(opId))).write(OutboxRowsCompanion(
+        status: Value(OutboxStatus.pending.index),
+        baseRevision: Value(baseRevision),
+        attempts: const Value(0),
+        nextAttemptAt: const Value(null),
+        lastError: const Value(null),
+        remote: const Value(null),
+      ));
+
+  Future<List<OutboxOp>> byStatus(OutboxStatus status) async => [
+        for (final r in await (_db.select(_t)
+              ..where((r) => r.status.equals(status.index))
+              ..orderBy([(r) => OrderingTerm.asc(r.seq)]))
+            .get())
+          _toOp(r),
+      ];
+
+  Future<OutboxCounts> counts() async {
+    final rows = await _db.customSelect('SELECT status, COUNT(*) AS n FROM outbox GROUP BY status', readsFrom: {_t}).get();
+    int of(OutboxStatus s) => rows.where((r) => r.read<int>('status') == s.index).map((r) => r.read<int>('n')).firstOrNull ?? 0;
+    return OutboxCounts(pending: of(OutboxStatus.pending), conflict: of(OutboxStatus.conflict), rejected: of(OutboxStatus.rejected));
+  }
+
+  OutboxOp _toOp(OutboxRow r) => OutboxOp(
+        seq: r.seq,
+        opId: r.opId,
+        entity: r.entity,
+        entityId: r.entityId,
+        kind: OutboxKind.values[r.kind],
+        payload: r.payload,
+        baseRevision: r.baseRevision,
+        createdAt: r.createdAt.toUtc(),
+        status: OutboxStatus.values[r.status],
+        attempts: r.attempts,
+        nextAttemptAt: r.nextAttemptAt?.toUtc(),
+        lastError: r.lastError,
+        remote: r.remote,
+      );
+}

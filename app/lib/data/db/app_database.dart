@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import 'daos/events_dao.dart';
 import 'daos/folders_dao.dart';
 import 'daos/members_dao.dart';
+import 'daos/outbox_dao.dart';
 import 'daos/notes_dao.dart';
 import 'daos/tags_dao.dart';
 import 'daos/tasks_dao.dart';
@@ -13,6 +14,7 @@ import 'tables.dart';
 export 'daos/events_dao.dart';
 export 'daos/folders_dao.dart';
 export 'daos/members_dao.dart';
+export 'daos/outbox_dao.dart';
 export 'daos/notes_dao.dart';
 export 'daos/tags_dao.dart';
 export 'daos/tasks_dao.dart';
@@ -24,14 +26,15 @@ part 'app_database.g.dart';
 /// Phiên bản lược đồ và file schema từng phiên bản nằm ở `drift_schemas/` (xem README ở đó).
 ///  - v1: ghi chú (+khối, thẻ), thư mục, thẻ, mẫu, sự kiện, việc, thành viên.
 ///  - v2: sự kiện có `rrule`, `exdates` (nền cho B1/B2).
+///  - v3: bảng `outbox` (hàng đợi gửi, A3).
 @DriftDatabase(
-  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows],
+  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   // DAO là lớp thường (không phải DatabaseAccessor) vì tên `delete`/`update` của DAO trùng với phương thức của Drift.
   late final NotesDao notes = NotesDao(this);
@@ -41,6 +44,7 @@ class AppDatabase extends _$AppDatabase {
   late final EventsDao events = EventsDao(this);
   late final TasksDao tasks = TasksDao(this);
   late final MembersDao members = MembersDao(this);
+  late final OutboxDao outbox = OutboxDao(this);
 
   /// Truy vấn thô, chủ yếu cho test (kiểm chỉ mục, bảng, ràng buộc).
   Future<List<Map<String, Object?>>> raw(String sql, [List<Object?> args = const []]) async {
@@ -60,6 +64,10 @@ class AppDatabase extends _$AppDatabase {
             from1To2: (m, schema) async {
               await m.addColumn(schema.events, schema.events.rrule);
               await m.addColumn(schema.events, schema.events.exdates);
+            },
+            from2To3: (m, schema) async {
+              await m.create(schema.outbox);
+              await m.createIndex(schema.idxOutboxEntity);
             },
           )(m, from, to);
         },

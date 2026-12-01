@@ -160,3 +160,30 @@ class MemberRows extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+/// Hàng đợi gửi (outbox): thao tác ghi chờ gửi lên máy chủ, ghi cùng giao dịch với bản ghi gốc (v3).
+/// Thao tác của cùng một (entity, entity_id) được gửi đúng thứ tự `seq`; thao tác đầu hàng chưa xong thì các thao tác sau chờ.
+@TableIndex(name: 'idx_outbox_entity', columns: {#entity, #entityId, #seq})
+@DataClassName('OutboxRow')
+class OutboxRows extends Table {
+  @override
+  String get tableName => 'outbox';
+
+  IntColumn get seq => integer().autoIncrement()();
+  TextColumn get opId => text().unique()();
+  TextColumn get entity => text()();
+  TextColumn get entityId => text()();
+
+  /// Chỉ số của `OutboxKind`.
+  IntColumn get kind => integer()();
+  TextColumn get payload => text()();
+  IntColumn get baseRevision => integer()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Chỉ số của `OutboxStatus`.
+  IntColumn get status => integer().withDefault(const Constant(0))();
+  IntColumn get attempts => integer().withDefault(const Constant(0))();
+  DateTimeColumn get nextAttemptAt => dateTime().nullable()();
+  TextColumn get lastError => text().nullable()();
+  TextColumn get remote => text().nullable()();
+}
