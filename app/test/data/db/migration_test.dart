@@ -67,13 +67,13 @@ Future<Map<String, Set<String>>> columnsByTable(AppDatabase db) async {
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true; // test so sánh hai DB trong một tiến trình
 
-  test('schemaVersion hiện tại là 2 (có ít nhất một migration thật để kiểm)', () {
+  test('schemaVersion hiện tại >= 2 (có ít nhất một migration thật để kiểm)', () {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 2);
+    expect(db.schemaVersion, greaterThanOrEqualTo(2));
   });
 
-  test('nâng cấp từ v1 lên v2 giữ nguyên toàn bộ dữ liệu của mọi bảng', () async {
+  test('nâng cấp từ v1 lên bản mới nhất giữ nguyên toàn bộ dữ liệu của mọi bảng', () async {
     final db = openV1Seeded();
     final n1 = (await db.notes.byId('n1'))!;
     expect((n1.doc.title, n1.doc.folderId, n1.doc.revision, n1.pinned, n1.colorIndex, n1.authorId), ('Họp kế hoạch quý 4', 'f1', 7, true, 3, 'u1'));
@@ -92,7 +92,7 @@ void main() {
     expect((await db.tasks.byId('k2'))!.dueDate, DateTime.utc(2026, 10, 28));
     expect((await db.members.all()).map((m) => m.id), ['u1', 'u5']);
     final ver = await db.raw('pragma user_version');
-    expect(ver.first['user_version'], 2);
+    expect(ver.first['user_version'], 3);
     expect(await db.raw('pragma foreign_key_check'), isEmpty);
   });
 
