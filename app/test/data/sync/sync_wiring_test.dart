@@ -1,4 +1,5 @@
 import 'package:best_note/core/services/connectivity_service.dart';
+import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/services/fake_connectivity_service.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/fake/fake_remote_gateway.dart';
@@ -90,8 +91,10 @@ void main() {
     c.read(syncCoordinatorProvider);
     await settle();
     await db.outbox.enqueue(OutboxOp(opId: 'a', entity: 'task', entityId: 'k9', kind: OutboxKind.create, payload: '{}', baseRevision: 0, createdAt: DateTime.utc(2026, 11, 20)));
-    WidgetsBinding.instance.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    WidgetsBinding.instance.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    // Vòng đời hợp lệ của Flutter đi qua các trạng thái trung gian (inactive/hidden) khi vào nền rồi quay lại.
+    for (final s in [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused, AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+      WidgetsBinding.instance.handleAppLifecycleStateChanged(s);
+    }
     await settle();
     expect(gateway.applied.map((o) => o.entityId), ['k9']);
   });
