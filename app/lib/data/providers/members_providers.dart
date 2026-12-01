@@ -1,15 +1,17 @@
-import 'package:flutter/foundation.dart' show kReleaseMode, visibleForTesting;
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
+import '../drift/drift_members_repository.dart';
+import 'database_providers.dart';
 import '../fake/fake_members_repository.dart';
 import '../models/member.dart';
 import '../repositories/members_repository.dart';
 
 /// Bản release phải nối repository thật (M1); chỉ debug/test dùng bản giả.
 final membersRepositoryProvider = Provider<MembersRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('MembersRepository thật chưa được nối (M1). Ghi đè membersRepositoryProvider.');
+  if (ref.watch(useLocalDataProvider)) return DriftMembersRepository(ref.watch(appDatabaseProvider), outbox: ref.watch(outboxRecorderProvider));
   return FakeMembersRepository();
 });
 

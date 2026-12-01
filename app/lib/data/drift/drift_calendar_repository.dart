@@ -1,0 +1,54 @@
+import '../db/app_database.dart';
+import '../db/outbox_op.dart';
+import '../sync/outbox_recorder.dart';
+import '../sync/payloads.dart';
+import '../db/calendar_window.dart';
+import '../models/calendar_event.dart';
+import '../repositories/calendar_repository.dart';
+
+/// Lịch lưu trong Drift. Cửa sổ tải quanh [around] giống bản giả: từ đầu tháng -2 đến cuối tháng +2, tính theo múi giờ người xem [timeZone].
+class DriftCalendarRepository implements CalendarRepository {
+  DriftCalendarRepository(this.db, {required this.timeZone, this.outbox});
+  final AppDatabase db;
+  final String Function() timeZone;
+  final OutboxRecorder? outbox;
+
+  @override
+  Future<CalendarData> load(DateTime around) async {
+    final from = DateTime(around.year, around.month - 2, 1), to = DateTime(around.year, around.month + 3, 0);
+    final events = await db.events.forCalendar(CalendarWindow.days(from, to, timeZone()));
+    return CalendarData(events: events, from: from, to: to);
+  }
+
+  /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
+  @override
+  Future<CalendarEvent> createEvent(CalendarEvent draft) => db.transaction(() async {
+        final cur = await db.events.byId(draft.id);
+        if (cur != null) return cur;
+        final saved = draft.copyWith(revision: draft.revision + 1);
+        await db.events.upsert(saved);
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: eventPayload(saved), baseRevision: draft.revision);
+        return saved;
+      });
+
+  /// So sánh-và-đặt trên revision, nguyên tử trong một giao dịch.
+  @override
+  Future<CalendarEvent> updateEvent(CalendarEvent event) => db.transaction(() async {
+        final cur = await db.events.byId(event.id);
+        if (cur == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+        if (cur.revision != event.revision) throw CalendarException.conflict(cur);
+        final saved = event.copyWith(revision: cur.revision + 1);
+        await db.events.upsert(saved);
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventPayload(saved), baseRevision: event.revision);
+        return saved;
+      });
+
+  @override
+  Future<void> deleteEvent(String id, {required int revision}) => db.transaction(() async {
+        final cur = await db.events.byId(id);
+        if (cur == null) return;
+        if (cur.revision != revision) throw CalendarException.conflict(cur);
+        await db.events.delete(id);
+        await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: revision);
+      });
+}

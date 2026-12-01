@@ -76,8 +76,10 @@ class FakeCalendarRepository implements CalendarRepository {
   Future<CalendarEvent> createEvent(CalendarEvent draft) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     if (failSave) throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
-    // Upsert theo id (idempotent): gọi lại cùng id thì thay bản cũ, không thêm bản thứ hai; revision luôn tăng.
-    final saved = draft.copyWith(revision: (_current(draft.id)?.revision ?? draft.revision) + 1);
+    // Idempotent thật sự: id đã có thì không ghi đè, trả về bản đang lưu.
+    final cur = _current(draft.id);
+    if (cur != null) return cur;
+    final saved = draft.copyWith(revision: draft.revision + 1);
     _put(saved);
     return saved;
   }

@@ -1,14 +1,15 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
+import '../drift/drift_trash_repository.dart';
+import 'database_providers.dart';
 import '../fake/fake_trash_repository.dart';
 import '../models/note.dart';
 import '../repositories/trash_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final trashRepositoryProvider = Provider<TrashRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('TrashRepository thật chưa được nối (M2). Ghi đè trashRepositoryProvider.');
+  if (ref.watch(useLocalDataProvider)) return DriftTrashRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), outbox: ref.watch(outboxRecorderProvider));
   return FakeTrashRepository(FakeTrashScenario.normal, ref.watch(clockProvider));
 });
 

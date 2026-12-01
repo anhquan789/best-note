@@ -1,15 +1,17 @@
-import 'package:flutter/foundation.dart' show kReleaseMode, visibleForTesting;
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
+import '../drift/drift_calendar_repository.dart';
+import 'database_providers.dart';
 import '../fake/fake_calendar_repository.dart';
 import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
 
-/// Bản release phải nối repository thật (M4: Drift + Firestore); chỉ debug/test dùng bản giả.
+/// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final calendarRepositoryProvider = Provider<CalendarRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('CalendarRepository thật chưa được nối (M4). Ghi đè calendarRepositoryProvider.');
+  if (ref.watch(useLocalDataProvider)) return DriftCalendarRepository(ref.watch(appDatabaseProvider), timeZone: () => ref.read(viewerTzProvider), outbox: ref.watch(outboxRecorderProvider));
   return FakeCalendarRepository();
 });
 

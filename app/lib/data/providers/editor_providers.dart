@@ -1,20 +1,27 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
+import '../../core/utils/ids.dart';
+import '../drift/drift_note_documents_repository.dart';
+import 'database_providers.dart';
 import '../fake/fake_note_documents_repository.dart';
 import '../models/note_document.dart';
 import '../models/note_template.dart';
 import '../repositories/note_documents_repository.dart';
 import 'templates_providers.dart';
 
-/// Bản release phải nối repository thật (M3: Drift + Yjs); chỉ debug/test dùng bản giả.
+/// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final noteDocumentsRepositoryProvider = Provider<NoteDocumentsRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('NoteDocumentsRepository thật chưa được nối (M3). Ghi đè noteDocumentsRepositoryProvider.');
+  if (ref.watch(useLocalDataProvider)) {
+    return DriftNoteDocumentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider));
+  }
   return FakeNoteDocumentsRepository();
 });
+
+/// Sinh id ghi chú mới ở máy khách (thay được trong test).
+final noteIdProvider = Provider<String Function()>((ref) => newUuid);
 
 /// Tham số mở trình soạn thảo: ghi chú có sẵn ([noteId]) hoặc ghi chú mới ([start]: blank|checklist|template).
 class EditorArgs {
@@ -34,12 +41,15 @@ class EditorArgs {
 enum SaveStatus { saved, saving, pending, failed, conflict }
 
 class EditorState {
-  const EditorState({required this.doc, this.save = SaveStatus.saved});
+  const EditorState({required this.doc, this.save = SaveStatus.saved, this.persisted = true});
   final NoteDocument doc;
   final SaveStatus save;
 
-  bool get isNew => doc.id.isEmpty;
-  EditorState copyWith({NoteDocument? doc, SaveStatus? save}) => EditorState(doc: doc ?? this.doc, save: save ?? this.save);
+  /// false với bản nháp mới chưa được repository nhận. Bản nháp có sẵn id (UUID máy khách) ngay từ đầu nên tạo lại sau lỗi là idempotent.
+  final bool persisted;
+
+  bool get isNew => !persisted;
+  EditorState copyWith({NoteDocument? doc, SaveStatus? save, bool? persisted}) => EditorState(doc: doc ?? this.doc, save: save ?? this.save, persisted: persisted ?? this.persisted);
 }
 
 const autosaveDelay = Duration(milliseconds: 600);
@@ -62,7 +72,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   Future<EditorState> build() async {
     ref.onDispose(() => _timer?.cancel());
     if (!args.isNew) return EditorState(doc: await ref.watch(noteDocumentsRepositoryProvider).load(args.noteId));
-    return EditorState(doc: await _draft());
+    return EditorState(doc: await _draft(), persisted: false);
   }
 
   String _newId() => 'b${DateTime.now().microsecondsSinceEpoch}_${_seq++}';
@@ -87,7 +97,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
         if (fromTemplate.isNotEmpty) blocks = fromTemplate;
       }
     }
-    return NoteDocument(id: '', title: title, blocks: blocks, folderId: args.folderId);
+    return NoteDocument(id: ref.read(noteIdProvider)(), title: title, blocks: blocks, folderId: args.folderId);
   }
 
   EditorState get _s => state.requireValue;
@@ -170,7 +180,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     final startVersion = _version;
     var doc = _s.doc;
     // Ghi chú mới còn trống thì không tạo.
-    if (doc.id.isEmpty && doc.isEmpty) {
+    if (!_s.persisted && doc.isEmpty) {
       _savedVersion = startVersion;
       state = AsyncData(_s.copyWith(save: SaveStatus.saved));
       return;
@@ -178,14 +188,14 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     state = AsyncData(_s.copyWith(save: SaveStatus.saving));
     try {
       final NoteDocument result;
-      if (doc.id.isEmpty) {
+      if (!_s.persisted) {
         result = await _repo.create(doc);
         _createdHere = true;
       } else {
         result = await _repo.save(doc);
       }
       // Giữ nội dung người dùng vừa gõ trong lúc chờ; chỉ lấy id/revision mới.
-      state = AsyncData(_s.copyWith(doc: _s.doc.copyWith(id: result.id, revision: result.revision)));
+      state = AsyncData(_s.copyWith(doc: _s.doc.copyWith(id: result.id, revision: result.revision), persisted: true));
       _savedVersion = startVersion;
       _remote = null;
       state = AsyncData(_s.copyWith(save: _version == startVersion ? (ref.read(offlineProvider) ? SaveStatus.pending : SaveStatus.saved) : SaveStatus.saving));

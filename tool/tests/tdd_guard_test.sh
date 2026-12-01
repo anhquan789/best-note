@@ -24,6 +24,9 @@ expect_exit 0 "chỉ file sinh tự động trong app/lib: qua" bash "$GUARD" ma
 new_repo; commit_files "feat" app/lib/a.dart
 expect_exit 1 "chỉ có code, không có test: fail" bash "$GUARD" main
 
+new_repo; commit_files "steps" app/lib/data/db/app_database.steps.dart
+expect_exit 0 "file steps do drift_dev sinh: qua" bash "$GUARD" main
+
 new_repo; commit_files "test red" app/test/a_test.dart; commit_files "docs" docs/x.md; commit_files "gen" app/lib/data/db.g.dart; commit_files "feat" app/lib/a.dart
 expect_exit 0 "xen tài liệu và file sinh giữa test và code: qua" bash "$GUARD" main
 
@@ -41,5 +44,15 @@ expect_exit 0 "không có commit nào so với base: qua" bash "$GUARD" main
 
 new_repo; commit_files "test" app/test/a_test.dart
 expect_exit 2 "base không tồn tại: lỗi cấu hình (exit 2)" bash "$GUARD" khong-co-nhanh-nay
+
+# Commit đỏ theo docs/TASKS-TDD.md: "test: ... (red)" được kèm khai báo kiểu/chữ ký hàm tối thiểu trong app/lib để test biên dịch được.
+new_repo; commit_files "test: việc X (red)" app/test/a_test.dart app/lib/a.dart; commit_files "feat: việc X" app/lib/a.dart
+expect_exit 0 "commit 'test:' kèm khung khai báo trong app/lib (bước đỏ): qua" bash "$GUARD" main
+
+new_repo; commit_files "feat: làm luôn" app/test/a_test.dart app/lib/a.dart
+expect_exit 1 "commit 'feat:' chạm cả test lẫn lib vẫn không tính là test trước: fail" bash "$GUARD" main
+
+new_repo; commit_files "test: chỉ lib giả danh" app/lib/a.dart
+expect_exit 1 "commit 'test:' chỉ sửa lib, không có test nào: fail" bash "$GUARD" main
 
 finish

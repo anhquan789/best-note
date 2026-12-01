@@ -135,7 +135,7 @@ void main() {
     await n.createTimed(id: id, title: 'Họp (sửa)', startUtc: start, endUtc: end, tz: 'UTC');
     final mine = c.read(calendarProvider).value!.events.where((e) => e.id == id).toList();
     expect(mine, hasLength(1));
-    expect(mine.single.title, 'Họp (sửa)', reason: 'cùng mã là upsert');
+    expect(mine.single.title, 'Họp', reason: 'cùng mã: không ghi đè, trả về bản đang lưu (idempotent thật sự)');
     final fresh = make(repo);
     final loaded = await fresh.read(calendarProvider.future);
     expect(loaded.events.where((e) => e.id == id), hasLength(1), reason: 'repository cũng chỉ giữ một bản');

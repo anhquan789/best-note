@@ -1,0 +1,82 @@
+import 'package:drift/drift.dart';
+
+import 'daos/events_dao.dart';
+import 'daos/folders_dao.dart';
+import 'daos/members_dao.dart';
+import 'daos/outbox_dao.dart';
+import 'daos/notes_dao.dart';
+import 'daos/tags_dao.dart';
+import 'daos/tasks_dao.dart';
+import 'daos/templates_dao.dart';
+import 'app_database.steps.dart';
+import 'tables.dart';
+
+export 'daos/events_dao.dart';
+export 'daos/folders_dao.dart';
+export 'daos/members_dao.dart';
+export 'daos/outbox_dao.dart';
+export 'daos/notes_dao.dart';
+export 'daos/tags_dao.dart';
+export 'daos/tasks_dao.dart';
+export 'daos/templates_dao.dart';
+
+part 'app_database.g.dart';
+
+/// DB cục bộ của app (offline-first): nguồn dữ liệu cho repository thật ở A2 và hàng đợi gửi ở A3.
+/// Phiên bản lược đồ và file schema từng phiên bản nằm ở `drift_schemas/` (xem README ở đó).
+///  - v1: ghi chú (+khối, thẻ), thư mục, thẻ, mẫu, sự kiện, việc, thành viên.
+///  - v2: sự kiện có `rrule`, `exdates` (nền cho B1/B2).
+///  - v3: bảng `outbox` (hàng đợi gửi, A3).
+@DriftDatabase(
+  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows],
+)
+class AppDatabase extends _$AppDatabase {
+  AppDatabase(super.executor);
+
+  @override
+  int get schemaVersion => 3;
+
+  // DAO là lớp thường (không phải DatabaseAccessor) vì tên `delete`/`update` của DAO trùng với phương thức của Drift.
+  late final NotesDao notes = NotesDao(this);
+  late final FoldersDao folders = FoldersDao(this);
+  late final TagsDao tags = TagsDao(this);
+  late final TemplatesDao templates = TemplatesDao(this);
+  late final EventsDao events = EventsDao(this);
+  late final TasksDao tasks = TasksDao(this);
+  late final MembersDao members = MembersDao(this);
+  late final OutboxDao outbox = OutboxDao(this);
+
+  /// Truy vấn thô, chủ yếu cho test (kiểm chỉ mục, bảng, ràng buộc).
+  Future<List<Map<String, Object?>>> raw(String sql, [List<Object?> args = const []]) async {
+    final rows = await customSelect(sql, variables: [for (final a in args) Variable(a)]).get();
+    return [for (final r in rows) r.data];
+  }
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (m) => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          if (from > to) {
+            // DB do bản app MỚI HƠN tạo ra: không đoán, không sửa (người dùng hạ cấp app).
+            throw StateError('Cơ sở dữ liệu phiên bản $from mới hơn app (phiên bản $to). Hãy cập nhật app.');
+          }
+          await stepByStep(
+            from1To2: (m, schema) async {
+              await m.addColumn(schema.events, schema.events.rrule);
+              await m.addColumn(schema.events, schema.events.exdates);
+            },
+            from2To3: (m, schema) async {
+              await m.create(schema.outbox);
+              await m.createIndex(schema.idxOutboxEntity);
+            },
+          )(m, from, to);
+        },
+        beforeOpen: (details) async {
+          await customStatement('PRAGMA foreign_keys = ON');
+          if (details.hadUpgrade) {
+            final broken = await customSelect('PRAGMA foreign_key_check').get();
+            if (broken.isNotEmpty) throw StateError('Dữ liệu vi phạm khóa ngoài sau khi nâng cấp (${broken.length} dòng).');
+          }
+        },
+      );
+}

@@ -1,0 +1,44 @@
+import 'package:drift/drift.dart';
+
+import '../../models/day_task.dart';
+import '../app_database.dart';
+import '../calendar_window.dart';
+
+class TasksDao {
+  TasksDao(this._db);
+  final AppDatabase _db;
+
+  /// Thêm hoặc ghi đè theo id; đặt rõ cột của dạng còn lại là NULL khi đổi giữa "có giờ" và "chỉ có ngày".
+  Future<void> upsert(DayTask t) => _db.into(_db.taskRows).insertOnConflictUpdate(TaskRowsCompanion(
+        id: Value(t.id),
+        title: Value(t.title),
+        done: Value(t.done),
+        revision: Value(t.revision),
+        dueDate: Value(t.dueDate),
+        dueUtc: Value(t.dueUtc),
+        tz: Value(t.tz),
+      ));
+
+  Future<DayTask?> byId(String id) async {
+    final r = await (_db.select(_db.taskRows)..where((t) => t.id.equals(id))).getSingleOrNull();
+    return r == null ? null : _toModel(r);
+  }
+
+  Future<int> delete(String id) => (_db.delete(_db.taskRows)..where((t) => t.id.equals(id))).go();
+
+  Future<List<DayTask>> all() async => [for (final r in await (_db.select(_db.taskRows)..orderBy(_order)).get()) _toModel(r)];
+
+  /// Có giờ: hạn trong [fromUtc, toUtc); chỉ-có-ngày: ngày hạn trong [fromDay, toDay].
+  Future<List<DayTask>> inWindow(CalendarWindow w) async {
+    final q = _db.select(_db.taskRows)
+      ..where((t) => (t.dueUtc.isBiggerOrEqualValue(w.fromUtc) & t.dueUtc.isSmallerThanValue(w.toUtc)) | (t.dueDate.isBiggerOrEqualValue(w.fromDay) & t.dueDate.isSmallerOrEqualValue(w.toDay)))
+      ..orderBy(_order);
+    return [for (final r in await q.get()) _toModel(r)];
+  }
+
+  List<OrderClauseGenerator<$TaskRowsTable>> get _order => [(t) => OrderingTerm.asc(coalesce([t.dueUtc, t.dueDate])), (t) => OrderingTerm.asc(t.id)];
+
+  DayTask _toModel(TaskRow r) => r.dueUtc != null
+      ? DayTask.timed(id: r.id, title: r.title, dueUtc: r.dueUtc!.toUtc(), tz: r.tz!, done: r.done, revision: r.revision)
+      : DayTask.dated(id: r.id, title: r.title, dueDate: r.dueDate!.toUtc(), done: r.done, revision: r.revision);
+}

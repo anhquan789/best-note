@@ -1,7 +1,8 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
+import '../drift/drift_templates_repository.dart';
+import 'database_providers.dart';
 import '../fake/fake_templates_repository.dart';
 import '../models/builtin_templates.dart';
 import '../models/note_template.dart';
@@ -9,7 +10,7 @@ import '../repositories/templates_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final templatesRepositoryProvider = Provider<TemplatesRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('TemplatesRepository thật chưa được nối (M2). Ghi đè templatesRepositoryProvider.');
+  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => 'Bạn', outbox: ref.watch(outboxRecorderProvider));
   return FakeTemplatesRepository();
 });
 

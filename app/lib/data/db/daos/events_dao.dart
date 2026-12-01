@@ -1,0 +1,88 @@
+import 'package:drift/drift.dart';
+
+import '../../models/calendar_event.dart';
+import '../app_database.dart';
+import '../calendar_window.dart';
+
+class EventsDao {
+  EventsDao(this._db);
+  final AppDatabase _db;
+
+  /// Thêm hoặc ghi đè theo id (idempotent). Ghi rõ mọi cột của dạng còn lại là NULL để không sót dữ liệu cũ khi đổi dạng.
+  /// `exdates` lưu dạng chuỗi ISO 8601 UTC ngăn cách bằng dấu phẩy (rỗng/NULL = không có).
+  Future<void> upsert(CalendarEvent e) => _db.into(_db.eventRows).insert(
+        EventRowsCompanion.insert(
+          id: e.id,
+          title: e.title,
+          colorIndex: Value(e.colorIndex),
+          noteId: Value(e.noteId),
+          revision: Value(e.revision),
+          allDay: e.allDay,
+          startDate: Value(e.startDate),
+          endDate: Value(e.endDate),
+          startUtc: Value(e.startUtc),
+          endUtc: Value(e.endUtc),
+          tz: Value(e.tz),
+          rrule: Value(e.rrule),
+          exdates: Value(_encodeExdates(e.exdates)),
+        ),
+        onConflict: DoUpdate((_) => EventRowsCompanion(
+              title: Value(e.title),
+              colorIndex: Value(e.colorIndex),
+              noteId: Value(e.noteId),
+              revision: Value(e.revision),
+              allDay: Value(e.allDay),
+              startDate: Value(e.startDate),
+              endDate: Value(e.endDate),
+              startUtc: Value(e.startUtc),
+              endUtc: Value(e.endUtc),
+              tz: Value(e.tz),
+              rrule: Value(e.rrule),
+              exdates: Value(_encodeExdates(e.exdates)),
+            )),
+      );
+
+  Future<CalendarEvent?> byId(String id) async {
+    final r = await (_db.select(_db.eventRows)..where((t) => t.id.equals(id))).getSingleOrNull();
+    return r == null ? null : _toModel(r);
+  }
+
+  Future<int> delete(String id) => (_db.delete(_db.eventRows)..where((t) => t.id.equals(id))).go();
+
+  Future<List<CalendarEvent>> all() async => [for (final r in await (_db.select(_db.eventRows)..orderBy(_order)).get()) _toModel(r)];
+
+  /// Có giờ: giao với [fromUtc, toUtc) (sự kiện độ dài 0 tính tại thời điểm của nó); cả ngày: giao với ngày [fromDay, toDay].
+  Future<List<CalendarEvent>> inWindow(CalendarWindow w) async {
+    final q = _db.select(_db.eventRows)
+      ..where((t) {
+        final timed = t.allDay.equals(false) & t.startUtc.isSmallerThanValue(w.toUtc) & (t.endUtc.isBiggerThanValue(w.fromUtc) | (t.endUtc.equalsExp(t.startUtc) & t.startUtc.isBiggerOrEqualValue(w.fromUtc)));
+        final days = t.allDay.equals(true) & t.startDate.isSmallerOrEqualValue(w.toDay) & t.endDate.isBiggerOrEqualValue(w.fromDay);
+        return timed | days;
+      })
+      ..orderBy(_order);
+    return [for (final r in await q.get()) _toModel(r)];
+  }
+
+  /// Cho lịch: như [inWindow] cộng các chuỗi lặp bắt đầu trước hết cửa sổ (lần lặp của chúng có thể rơi vào cửa sổ dù lần đầu thì không).
+  /// Không đọc `UNTIL`/`COUNT` ở đây: chuỗi đã kết thúc vẫn được trả về, bộ trải (`EventIndex`) sẽ cho ra 0 lần.
+  Future<List<CalendarEvent>> forCalendar(CalendarWindow w) async {
+    final q = _db.select(_db.eventRows)
+      ..where((t) {
+        final timed = t.allDay.equals(false) & t.startUtc.isSmallerThanValue(w.toUtc) & (t.endUtc.isBiggerThanValue(w.fromUtc) | (t.endUtc.equalsExp(t.startUtc) & t.startUtc.isBiggerOrEqualValue(w.fromUtc)));
+        final days = t.allDay.equals(true) & t.startDate.isSmallerOrEqualValue(w.toDay) & t.endDate.isBiggerOrEqualValue(w.fromDay);
+        final recurring = t.rrule.isNotNull() & t.rrule.equals('').not() & ((t.allDay.equals(false) & t.startUtc.isSmallerThanValue(w.toUtc)) | (t.allDay.equals(true) & t.startDate.isSmallerOrEqualValue(w.toDay)));
+        return timed | days | recurring;
+      })
+      ..orderBy(_order);
+    return [for (final r in await q.get()) _toModel(r)];
+  }
+
+  static String? _encodeExdates(List<DateTime> l) => l.isEmpty ? null : l.map((d) => d.toUtc().toIso8601String()).join(',');
+  static List<DateTime> _decodeExdates(String? s) => s == null || s.isEmpty ? const [] : [for (final p in s.split(',')) DateTime.parse(p).toUtc()];
+
+  List<OrderClauseGenerator<$EventRowsTable>> get _order => [(t) => OrderingTerm.asc(coalesce([t.startUtc, t.startDate])), (t) => OrderingTerm.asc(t.id)];
+
+  CalendarEvent _toModel(EventRow r) => r.allDay
+      ? CalendarEvent.allDay(id: r.id, title: r.title, startDate: r.startDate!.toUtc(), endDate: r.endDate!.toUtc(), colorIndex: r.colorIndex, noteId: r.noteId, revision: r.revision, rrule: r.rrule, exdates: _decodeExdates(r.exdates))
+      : CalendarEvent.timed(id: r.id, title: r.title, startUtc: r.startUtc!.toUtc(), endUtc: r.endUtc!.toUtc(), tz: r.tz!, colorIndex: r.colorIndex, noteId: r.noteId, revision: r.revision, rrule: r.rrule, exdates: _decodeExdates(r.exdates));
+}

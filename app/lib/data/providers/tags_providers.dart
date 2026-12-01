@@ -1,15 +1,16 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
+import '../drift/drift_tags_repository.dart';
+import 'database_providers.dart';
 import '../fake/fake_tags_repository.dart';
 import '../models/tag.dart';
 import '../repositories/tags_repository.dart';
 import 'notes_providers.dart';
 
-/// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
+/// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final tagsRepositoryProvider = Provider<TagsRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('TagsRepository thật chưa được nối (M2). Ghi đè tagsRepositoryProvider.');
+  if (ref.watch(useLocalDataProvider)) return DriftTagsRepository(ref.watch(appDatabaseProvider), outbox: ref.watch(outboxRecorderProvider));
   return FakeTagsRepository();
 });
 
