@@ -1,5 +1,8 @@
 import 'package:best_note/data/drift/drift_folders_repository.dart';
 import 'package:best_note/data/drift/drift_calendar_repository.dart';
+import 'package:best_note/data/models/calendar_event.dart';
+import 'package:best_note/data/models/day_task.dart';
+import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/drift/drift_members_repository.dart';
 import 'package:best_note/data/drift/drift_notes_repository.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
@@ -30,6 +33,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  outboxWiringTests();
   test('mặc định (debug/test) dùng bản giả', () {
     final c = ProviderContainer();
     addTearDown(c.dispose);
@@ -79,5 +83,18 @@ void main() {
     final c = ProviderContainer();
     addTearDown(c.dispose);
     expect(c.read(currentUserIdProvider), 'local');
+  });
+}
+
+// (nối outbox ở release)
+void outboxWiringTests() {
+  test('release: ghi qua repository của provider xếp thao tác vào outbox (việc, sự kiện, ghi chú)', () async {
+    final c = ProviderContainer(overrides: [useLocalDataProvider.overrideWithValue(true)]);
+    addTearDown(c.dispose);
+    await c.read(tasksRepositoryProvider).create(DayTask.dated(id: 'k1', title: 'A', dueDate: DateTime.utc(2026, 11, 20)));
+    await c.read(calendarRepositoryProvider).createEvent(CalendarEvent.timed(id: 'e1', title: 'H', startUtc: DateTime.utc(2026, 11, 20, 2), endUtc: DateTime.utc(2026, 11, 20, 3), tz: 'UTC'));
+    await c.read(noteDocumentsRepositoryProvider).create(const NoteDocument(id: 'n1', title: 'N', blocks: []));
+    final counts = await c.read(appDatabaseProvider).outbox.counts();
+    expect(counts.pending, 3);
   });
 }
