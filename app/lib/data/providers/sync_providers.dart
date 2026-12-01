@@ -1,13 +1,16 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
+import '../../core/utils/ids.dart';
 import '../db/outbox_op.dart';
 import '../sync/conflict_resolver.dart';
 import '../sync/note_merge.dart';
+import '../sync/rejected_resolver.dart';
 import '../sync/remote_gateway.dart';
 import '../sync/sync_coordinator.dart';
 import '../sync/sync_engine.dart';
@@ -86,4 +89,45 @@ final resolveConflictProvider = Provider<Future<void> Function(String opId, Map<
 final conflictOpIdsProvider = FutureProvider<List<String>>((ref) async {
   ref.watch(syncStatusProvider);
   return [for (final o in await ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.conflict)) o.opId];
+});
+
+final rejectedResolverProvider = Provider<RejectedResolver>(
+  (ref) => RejectedResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc(), newId: newUuid),
+);
+
+/// Thay đổi bị từ chối đã dựng sẵn để hiển thị; null khi không còn bị từ chối (đã xử lý).
+final rejectedChangeProvider = FutureProvider.autoDispose.family<RejectedChange?, String>((ref, opId) => ref.watch(rejectedResolverProvider).load(opId));
+
+/// Mã các thao tác bị từ chối (theo thứ tự xếp hàng), đọc lại khi trạng thái đồng bộ đổi.
+final rejectedOpIdsProvider = FutureProvider<List<String>>((ref) async {
+  ref.watch(syncStatusProvider);
+  return [for (final o in await ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.rejected)) o.opId];
+});
+
+/// Các hành động của màn "Thay đổi bị từ chối"; thay được trong test. Sau mỗi hành động số đếm đồng bộ được làm mới.
+class RejectedActions {
+  const RejectedActions({required this.keepAsNewNote, required this.discard, required this.copy});
+  final Future<String?> Function(String opId) keepAsNewNote;
+  final Future<void> Function(String opId) discard;
+  final Future<void> Function(String opId) copy;
+}
+
+final rejectedActionsProvider = Provider<RejectedActions>((ref) {
+  final resolver = ref.watch(rejectedResolverProvider);
+  Future<void> refresh() => ref.read(syncCoordinatorProvider).refresh();
+  return RejectedActions(
+    keepAsNewNote: (id) async {
+      final newId = await resolver.keepAsNewNote(id);
+      await refresh();
+      return newId;
+    },
+    discard: (id) async {
+      await resolver.discard(id);
+      await refresh();
+    },
+    copy: (id) async {
+      final text = await resolver.copyText(id);
+      if (text != null) await Clipboard.setData(ClipboardData(text: text));
+    },
+  );
 });

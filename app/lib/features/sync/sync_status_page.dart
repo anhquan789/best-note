@@ -49,6 +49,10 @@ class SyncStatusPage extends ConsumerWidget {
           final ids = await ref.read(conflictOpIdsProvider.future);
           if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/conflict/${ids.first}');
         },
+        onOpenRejected: () async {
+          final ids = await ref.read(rejectedOpIdsProvider.future);
+          if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/rejected/${ids.first}');
+        },
       ),
     );
 
@@ -88,13 +92,13 @@ class SyncStatusPage extends ConsumerWidget {
     };
 
 class _Content extends StatelessWidget {
-  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict});
+  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected});
   final SyncStatus status;
   final List<OutboxOp> queue;
   final DateTime now;
   final String tz;
   final Future<void> Function() onSync;
-  final Future<void> Function() onOpenConflict;
+  final Future<void> Function() onOpenConflict, onOpenRejected;
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +143,7 @@ class _Content extends StatelessWidget {
       _Group(children: [
         _Row(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: 'Hàng đợi chưa đồng bộ', subtitle: 'Giữ an toàn trên máy', trailing: _Count(status.pending, NoteTone.warn)),
         _Row(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: 'Xung đột cần gộp', subtitle: 'Gộp để không mất chữ nào', trailing: _Count(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
-        _Row(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: 'Thay đổi bị từ chối', subtitle: 'Thường do hết quyền sửa', trailing: _Count(status.rejected, NoteTone.danger)),
+        _Row(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: 'Thay đổi bị từ chối', subtitle: 'Thường do hết quyền sửa', trailing: _Count(status.rejected, NoteTone.danger), onTap: status.rejected > 0 ? onOpenRejected : null),
       ]),
       _Header('Dữ liệu trên máy'),
       const _Group(children: [
