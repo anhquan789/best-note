@@ -5,6 +5,8 @@ class NoteUser {
   final int color;
 
   /// Prototype hiển thị từ cuối của tên (vd. "Linh Trần" → "Trần").
+  int get colorIndex => throw UnimplementedError();
+
   String get displayName => name.split(' ').last;
 }
 
