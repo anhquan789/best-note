@@ -29,7 +29,8 @@ void main() {
       expect(c.doc.id, 'id-0');
       expect(c.doc.blocks.map((x) => x.id), ['id-1', 'id-2']);
       expect(c.doc.blocks.map((x) => (x.kind, x.text, x.done)), [(DocBlockKind.heading, 'Mục tiêu', false), (DocBlockKind.task, 'Việc', true)]);
-      expect((c.doc.folderId, c.tagIds, c.colorIndex), ('f1', ['t1', 't2'], 4));
+      expect((c.doc.folderId, c.colorIndex), ('f1', 4));
+      expect(c.tagIds, ['t1', 't2']);
     });
 
     test('bản sao: không ghim, chưa vào thùng rác, revision 1, tác giả là người nhân đôi, thời điểm sửa là bây giờ', () {
