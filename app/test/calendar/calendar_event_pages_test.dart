@@ -5,6 +5,7 @@ import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
+import 'package:best_note/data/providers/members_providers.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/features/calendar/calendar_event_edit_page.dart';
 import 'package:best_note/features/calendar/calendar_event_page.dart';
@@ -97,6 +98,7 @@ Future<Harness> open(
   ));
   await tester.pump();
   container.listen(calendarProvider, (_, _) {});
+  container.listen(membersProvider, (_, _) {}); // bản giả trễ bằng Timer: nạp sẵn để các sheet dùng được ngay
   await tester.pump(const Duration(milliseconds: 400));
   router.push('/calendar/event/$id');
   await tester.pump();
@@ -532,9 +534,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const Key('loc-done')));
       await tester.pumpAndSettle();
-      await tester.tap(find.bySemanticsLabel('Đóng').first, warnIfMissed: false);
-      final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
-      await nav.maybePop();
+      await Navigator.of(tester.element(find.byType(TextField))).maybePop();
       await tester.pumpAndSettle();
       expect(find.text('Bỏ thay đổi?'), findsOneWidget);
     });
