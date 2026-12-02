@@ -94,6 +94,13 @@ void main() {
       expect(data.events.where((e) => e.title == 'Đã dời'), isEmpty);
     });
 
+    test('revision người dùng đã thấy (edited.revision) mới là cơ sở so sánh, không phải bản đang có trong danh sách', () async {
+      final (c, _, s) = await setup();
+      final stale = CalendarEvent.timed(id: s.id, title: 'Đã dời', startUtc: second, endUtc: second.add(const Duration(hours: 1)), tz: s.tz!, rrule: s.rrule, revision: s.revision - 1);
+      await expectLater(c.read(calendarProvider.notifier).editScoped(s.id, second, stale, EditScope.thisOnly), throwsA(isA<CalendarException>().having((e) => e.isConflict, 'isConflict', true)));
+      expect(c.read(calendarProvider).value!.eventById('ser')!.exdates, isEmpty);
+    });
+
     test('repository lỗi: hoàn lại đúng danh sách ban đầu', () async {
       final (c, _, s) = await setup(failSave: true);
       List<(String, int, String?)> snap() => ([for (final e in c.read(calendarProvider).value!.events) (e.id, e.exdates.length, e.rrule)]..sort((a, b) => a.$1.compareTo(b.$1)));

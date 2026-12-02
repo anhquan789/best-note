@@ -226,6 +226,15 @@ void calendarContract(String label, CalendarRepository Function() factory) {
         expect((await _events(repo)).where((e) => e.id == 'new-0'), hasLength(1));
       });
 
+      test('sự kiện mới có id đã tồn tại (tạo lại do phát lại) không bị ghi đè; chuỗi vẫn được cập nhật', () async {
+        final s = await seedSeries();
+        await repo.createEvent(_timed('new-0', title: 'Bản đã lưu trước đó'));
+        await repo.applyScoped(applyScopedEdit(s, nov16, editedOf(s), EditScope.thisOnly, newId: newId));
+        final all = await byId();
+        expect(all['new-0']!.title, 'Bản đã lưu trước đó');
+        expect(all['s']!.exdates, hasLength(1));
+      });
+
       test('xóa chuỗi không còn tồn tại là idempotent; sửa chuỗi không còn tồn tại là lỗi (không phải conflict)', () async {
         final s = _timed('ghost', rrule: 'FREQ=WEEKLY', revision: 3);
         await repo.applyScoped(applyScopedDelete(s, nov16, EditScope.all));
