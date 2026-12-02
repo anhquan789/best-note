@@ -19,6 +19,7 @@ import '../../data/repositories/calendar_repository.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'widgets/hour_grid.dart';
+import '../../core/widgets/swipe_navigator.dart';
 import 'event_change.dart';
 import 'event_paths.dart';
 
@@ -163,7 +164,7 @@ class _DayViewState extends ConsumerState<_DayView> {
               _Summary(day: _selected, today: _today, events: events, loaded: loaded, isEmpty: calendar!.events.isEmpty, tz: tz, labels: labels, nowMinutes: _nowMinutes()),
               Expanded(
                 child: loaded
-                    ? HourGrid(onTapEvent: (e) => context.push(eventPathOf(e)), onCreateRange: canEdit ? (d, s, e) => showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s) : null, onChangeEvent: canEdit ? (ev, d, s, e) => saveDraggedTimes(context, ref, ev, d, s, e) : null, controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes())
+                    ? SwipeNavigator(onStep: _shift, child: HourGrid(onTapEvent: (e) => context.push(eventPathOf(e)), onCreateRange: canEdit ? (d, s, e) => showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s) : null, onChangeEvent: canEdit ? (ev, d, s, e) => saveDraggedTimes(context, ref, ev, d, s, e) : null, controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes()))
                     : const SizedBox.shrink(),
               ),
             ],
