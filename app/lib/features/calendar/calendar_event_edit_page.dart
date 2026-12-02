@@ -21,10 +21,12 @@ import '../../data/calendar/recurrence_edit.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/reminders/event_reminders.dart';
 import '../../data/reminders/reminder.dart';
+import '../../data/providers/reminder_providers.dart';
 import '../../data/calendar/repeat_draft.dart';
 import 'calendar_strings.dart';
 import 'invitees_sheet.dart';
 import 'location_sheet.dart';
+import 'reminder_permission_flow.dart';
 import 'reminder_sheet.dart';
 import 'repeat_sheet.dart';
 import 'timezone_sheet.dart';
@@ -169,9 +171,13 @@ class _EditFormState extends ConsumerState<_EditForm> {
   }
 
   Future<void> _pickReminders() async {
+    if (!ref.read(remindersAvailableProvider)) return;
     final start = _allDay ? utcFromWall(DateTime(_date.year, _date.month, _date.day, allDayReminderHour), _tz) : _startUtc;
     final v = await showReminderSheet(context, initial: _reminders, canEdit: ref.read(currentRoleProvider).canEdit, startUtc: start, viewerTz: _tz, now: ref.read(nowProvider), labels: ref.read(calendarLabelsProvider));
-    if (v != null && mounted) setState(() => _reminders = v);
+    if (v == null || !mounted) return;
+    setState(() => _reminders = v);
+    // Có lời nhắc mà chưa được phép gửi thông báo: giải thích rồi xin quyền. Từ chối cũng không sao, lời nhắc vẫn được lưu.
+    if (v.isNotEmpty) await ensureReminderPermission(context, ref);
   }
 
   Future<void> _pickTz() async {
@@ -342,6 +348,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     final labels = ref.watch(calendarLabelsProvider);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
+    final remindersAvailable = ref.watch(remindersAvailableProvider);
     final palette = t.eventColors;
     String hm(int m) => labels.hm(DateTime(2000, 1, 1, m ~/ 60 % 24, m % 60));
     final dur = (_endDayOffset * 1440 + _end) - _start;
@@ -472,7 +479,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             AppIcon.sm('bell', color: t.ink3),
                             const SizedBox(width: 8),
-                            Flexible(child: Text(_reminders.isEmpty ? CalendarStrings.noReminders : _reminders.map(reminderLabel).join(', '), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600))),
+                            Flexible(child: Text(!remindersAvailable ? CalendarStrings.remindersUnavailable : (_reminders.isEmpty ? CalendarStrings.noReminders : _reminders.map(reminderLabel).join(', ')), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty || !remindersAvailable ? t.ink3 : t.ink, 16, w: FontWeight.w600))),
                           ]),
                           onTap: _busy ? null : _pickReminders,
                         ),

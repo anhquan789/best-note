@@ -1,30 +1,46 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
-import 'calendar_providers.dart';
-
 import '../fake/fake_reminder_permission_service.dart';
-import '../models/calendar_event.dart';
 import '../fake/fake_reminder_scheduler.dart';
+import '../models/calendar_event.dart';
 import '../reminders/reminder_coordinator.dart';
 import '../reminders/reminder_permission.dart';
 import '../reminders/reminder_scheduler.dart';
+import 'calendar_providers.dart';
 
-final reminderSchedulerProvider = Provider<ReminderScheduler>((ref) => FakeReminderScheduler());
+/// Cho phép dùng bản giả của bộ lập lịch/quyền thông báo: chỉ khi KHÔNG phải release. Bản release không được âm thầm dùng bản giả
+/// (thông báo sẽ không bao giờ hiện); cho tới khi có bản thật (TODO `flutter_local_notifications`), lời nhắc ở release báo "chưa khả dụng".
+final allowFakeRemindersProvider = Provider<bool>((ref) => !ref.watch(releaseModeProvider));
 
-final reminderPermissionServiceProvider = Provider<ReminderPermissionService>((ref) => FakeReminderPermissionService(ReminderPermission.notDetermined));
+/// Đang chạy bản release? Thay được trong test (kReleaseMode là hằng của trình biên dịch).
+final releaseModeProvider = Provider<bool>((ref) => kReleaseMode);
 
-final reminderCoordinatorProvider = Provider<ReminderCoordinator>((ref) => ReminderCoordinator(scheduler: ref.watch(reminderSchedulerProvider), gate: ReminderPermissionGate(ref.watch(reminderPermissionServiceProvider))));
+/// Bộ lập lịch và dịch vụ quyền của hệ điều hành; null = chưa có (release chưa có bản thật).
+final reminderSchedulerProvider = Provider<ReminderScheduler?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderScheduler() : null);
 
-/// Nghe lịch và đồng bộ lịch nhắc mỗi khi sự kiện đổi.
+final reminderPermissionServiceProvider = Provider<ReminderPermissionService?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderPermissionService(ReminderPermission.notDetermined) : null);
+
+/// null khi lời nhắc chưa khả dụng.
+final reminderCoordinatorProvider = Provider<ReminderCoordinator?>((ref) {
+  final scheduler = ref.watch(reminderSchedulerProvider), permission = ref.watch(reminderPermissionServiceProvider);
+  if (scheduler == null || permission == null) return null;
+  return ReminderCoordinator(scheduler: scheduler, gate: ReminderPermissionGate(permission));
+});
+
+/// Lời nhắc có chạy được không; false thì giao diện ghi rõ "chưa khả dụng" thay vì để người dùng đặt lời nhắc không bao giờ đến.
+final remindersAvailableProvider = Provider<bool>((ref) => ref.watch(reminderCoordinatorProvider) != null);
+
+/// Nghe lịch và đồng bộ lịch nhắc mỗi khi sự kiện đổi (không làm gì khi lời nhắc chưa khả dụng).
 final reminderAutoSyncProvider = Provider<void>((ref) {
   void run(AsyncValue<CalendarData> v) {
-    final data = v.asData?.value;
-    if (data == null) return;
+    final data = v.asData?.value, coordinator = ref.read(reminderCoordinatorProvider);
+    if (data == null || coordinator == null) return;
     // Lỗi của bộ lập lịch không được làm hỏng lịch: coordinator đã gom lỗi từng lần nhắc, đây chặn thêm lỗi bất ngờ.
-    unawaited(ref.read(reminderCoordinatorProvider).sync(data.events, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider)).then<void>((_) {}, onError: (Object _) {}));
+    unawaited(coordinator.sync(data.events, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider)).then<void>((_) {}, onError: (Object _) {}));
   }
 
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.

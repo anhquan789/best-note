@@ -6,6 +6,9 @@ import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/members_providers.dart';
+import 'package:best_note/data/providers/reminder_providers.dart';
+import 'package:best_note/data/fake/fake_reminder_permission_service.dart';
+import 'package:best_note/data/reminders/reminder_permission.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/features/calendar/calendar_event_edit_page.dart';
 import 'package:best_note/features/calendar/calendar_event_page.dart';
@@ -66,6 +69,8 @@ Future<Harness> open(
   double scale = 1,
   CalendarRepository? repo,
   DateTime? now,
+  ReminderPermission permission = ReminderPermission.granted,
+  bool remindersAvailable = true,
 }) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -85,6 +90,7 @@ Future<Harness> open(
       clockProvider.overrideWithValue(() => now ?? _today),
       offlineProvider.overrideWith(() => _Offline(offline)),
       currentRoleProvider.overrideWith(() => _Role(role)),
+      if (remindersAvailable) reminderPermissionServiceProvider.overrideWithValue(FakeReminderPermissionService(permission)) else allowFakeRemindersProvider.overrideWithValue(false),
     ],
     child: Builder(builder: (context) {
       container = ProviderScope.containerOf(context);
@@ -534,6 +540,49 @@ void main() {
       await tester.tap(find.text('Lưu sự kiện'));
       await tester.pumpAndSettle();
       expect(h.container.read(calendarProvider).value!.eventById('e2')!.reminders, [10, 60]);
+    });
+
+    testWidgets('chọn lời nhắc khi CHƯA có quyền thông báo: hiện màn giải thích; "Để sau" vẫn giữ lời nhắc đã chọn', (tester) async {
+      final h = await open(tester, 'e2', edit: true, permission: ReminderPermission.notDetermined);
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rm-chip-10')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('rm-done')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('notif-primer')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('notif-primer-later')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const Key('edit-reminders-summary'))).data, '10 phút');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.reminders, [10]);
+    });
+
+    testWidgets('lời nhắc chưa khả dụng (không có bộ lập lịch thật ở release): dòng ghi rõ "Chưa khả dụng" và không mở sheet', (tester) async {
+      await open(tester, 'e2', edit: true, remindersAvailable: false);
+      expect(tester.widget<Text>(find.byKey(const Key('edit-reminders-summary'))).data, 'Chưa khả dụng');
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('rm-done')), findsNothing);
+      expect(find.byKey(const Key('rm-close')), findsNothing);
+    });
+
+    testWidgets('đã có quyền, hoặc bỏ hết lời nhắc: không hiện màn giải thích', (tester) async {
+      await open(tester, 'e2', edit: true);
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rm-chip-10')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('rm-done')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('notif-primer')), findsNothing);
+      await open(tester, 'e5', edit: true, permission: ReminderPermission.notDetermined);
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rm-done')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('notif-primer')), findsNothing, reason: 'danh sách rỗng: không cần quyền');
     });
 
     testWidgets('sự kiện cả ngày: xem trước giờ nhắc tính từ 09:00 giờ người xem', (tester) async {
