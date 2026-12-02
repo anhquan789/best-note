@@ -18,6 +18,7 @@ import '../../data/repositories/calendar_repository.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'widgets/hour_grid.dart';
+import 'event_change.dart';
 import 'event_paths.dart';
 
 /// SCR-CAL-WEEK — lịch tuần: 7 cột có tiêu đề ngày, hàng "Cả ngày", lưới giờ, đường "bây giờ".
@@ -180,6 +181,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                     ? HourGrid(
                         onTapEvent: (e) => context.push(eventPathOf(e)),
                         onCreateRange: canEdit ? (d, s, e) => showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s) : null,
+                        onChangeEvent: canEdit ? (ev, d, s, e) => saveDraggedTimes(context, ref, ev, d, s, e) : null,
                         controller: _scroll,
                         days: days,
                         events: events,
