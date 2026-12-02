@@ -115,6 +115,19 @@ void main() {
       expect(find.byKey(const Key('create-ghost')), findsNothing);
     });
 
+    testWidgets('hệ điều hành hủy cử chỉ giữa chừng: khung xem trước biến mất và không tạo gì', (tester) async {
+      final created = await pumpGrid(tester);
+      final g = await tester.startGesture(await at(tester, 100, 9 * hh));
+      await tester.pump(kLongPressTimeout + const Duration(milliseconds: 60));
+      await g.moveTo(await at(tester, 100, 10 * hh));
+      await tester.pump();
+      expect(find.byKey(const Key('create-ghost')), findsOneWidget);
+      await g.cancel();
+      await tester.pump();
+      expect(find.byKey(const Key('create-ghost')), findsNothing);
+      expect(created, isEmpty);
+    });
+
     testWidgets('kéo ngược (từ dưới lên) vẫn ra khoảng đúng thứ tự', (tester) async {
       final created = await pumpGrid(tester);
       final g = await tester.startGesture(await at(tester, 100, 15 * hh));
