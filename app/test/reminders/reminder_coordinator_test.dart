@@ -6,6 +6,7 @@ import 'package:best_note/data/fake/fake_reminder_scheduler.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart';
+import 'package:best_note/data/reminders/reminder.dart';
 import 'package:best_note/data/reminders/reminder_coordinator.dart';
 import 'package:best_note/data/reminders/reminder_permission.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -70,6 +71,17 @@ void main() {
       expect(scheduler.scheduledReminders.map((x) => x.eventId), ['c']);
       expect(r[1], isNull, reason: 'bị lần sau thay thế');
       expect(r[2], isNotNull);
+    });
+
+    test('một lần đồng bộ đang chạy dở thì lần sau xếp hàng chờ (không bao giờ có hai thao tác chạy song song trên bộ lập lịch)', () async {
+      final slow = _SlowScheduler();
+      final c = ReminderCoordinator(scheduler: slow, gate: ReminderPermissionGate(FakeReminderPermissionService(ReminderPermission.granted)));
+      final f1 = c.sync([ev('a'), ev('b')], now: now, viewerTz: vn);
+      await Future<void>.delayed(const Duration(milliseconds: 15)); // lần 1 đã chạy dở
+      final f2 = c.sync([ev('c')], now: now, viewerTz: vn);
+      await Future.wait([f1, f2]);
+      expect(slow.maxActive, 1);
+      expect(slow.scheduledReminders.map((x) => x.eventId), ['c']);
     });
 
     test('lỗi một lần nhắc không chặn các lần khác và được báo trong kết quả', () async {
@@ -141,6 +153,24 @@ void main() {
       expect(scheduler.log, isEmpty);
     });
   });
+}
+
+class _SlowScheduler extends FakeReminderScheduler {
+  int active = 0, maxActive = 0;
+
+  Future<void> _op(Future<void> Function() body) async {
+    active++;
+    if (active > maxActive) maxActive = active;
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    await body();
+    active--;
+  }
+
+  @override
+  Future<void> schedule(Reminder r) => _op(() => super.schedule(r));
+
+  @override
+  Future<void> cancel(String id) => _op(() => super.cancel(id));
 }
 
 String computeId(CalendarEvent e) => '${e.id}@${e.startUtc!.millisecondsSinceEpoch}@${e.reminders.first}';
