@@ -126,4 +126,13 @@ abstract final class CalendarStrings {
   static const repeatDone = 'Xong';
   static const repeatLocked = 'Bạn chỉ có quyền xem nên không đổi được kiểu lặp.';
   static const repeatRawKept = 'Luật lặp này được giữ nguyên. Chọn một kiểu bên dưới để thay thế.';
+
+  // Phạm vi sửa/xóa sự kiện lặp (EVT-SCOPE)
+  static const scopeEditTitle = 'Áp dụng thay đổi cho…';
+  static const scopeThis = 'Chỉ sự kiện này';
+  static const scopeFuture = 'Sự kiện này và các lần sau';
+  static const scopeAll = 'Tất cả các lần';
+  static const scopeSave = 'Lưu';
+  static const deleteRepeatTitle = 'Xóa sự kiện lặp lại?';
+  static const deletedNoUndo = 'Đã xóa';
 }

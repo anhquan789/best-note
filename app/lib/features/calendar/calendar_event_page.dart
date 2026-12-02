@@ -17,14 +17,20 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
+import '../../data/calendar/recurrence_edit.dart';
 import 'calendar_strings.dart';
+import 'event_paths.dart';
+import 'scope_chooser.dart';
 
 /// SCR-CAL-EVENT — chi tiết sự kiện: tiêu đề + màu, đếm ngược trong ngày, ngày giờ (kèm múi giờ gốc nếu khác), dải ngày, ghi chú,
 /// thanh Sửa/Xóa (editor+), xóa có Hoàn tác. Trạng thái: loading, không tìm thấy, ngoại tuyến, chỉ xem.
 /// TODO(M4): lặp (RRULE) và phạm vi sửa/xóa, người tham gia, địa điểm/liên kết họp, ghi chú sự kiện, chia sẻ, nhân bản, lời nhắc.
 class CalendarEventPage extends ConsumerWidget {
-  const CalendarEventPage({super.key, required this.eventId});
+  const CalendarEventPage({super.key, required this.eventId, this.occurrenceStart});
   final String eventId;
+
+  /// Lần xảy ra đang xem/sửa (UTC) khi mở từ sự kiện lặp; null = chính sự kiện.
+  final DateTime? occurrenceStart;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,6 +41,9 @@ class CalendarEventPage extends ConsumerWidget {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final event = data.asData?.value.eventById(eventId);
+    final at = occurrenceStart;
+    // Sự kiện lặp mở từ một lần xảy ra thì hiển thị lần đó (giờ, ngày, đếm ngược), không phải ngày đầu của chuỗi.
+    final view = (event != null && event.isRecurring && at != null) ? event.asOccurrence(at) : event;
 
     void toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
@@ -46,8 +55,8 @@ class CalendarEventPage extends ConsumerWidget {
             Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(CalendarStrings.eventTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
             if (event != null) ...[
               _IconBtn(icon: 'link', label: CalendarStrings.share, onTap: () => toast(CalendarStrings.shareSoon)),
-              if (canEdit) _IconBtn(icon: 'edit', label: CalendarStrings.editTitle, onTap: () => context.push('/calendar/event/$eventId/edit')),
-              _MoreMenu(canEdit: canEdit, onDuplicate: () => toast(CalendarStrings.duplicateSoon), onDelete: () => _confirmDelete(context, ref, event, tz, labels)),
+              if (canEdit) _IconBtn(icon: 'edit', label: CalendarStrings.editTitle, onTap: () => context.push(eventPath(eventId, at: at, edit: true))),
+              _MoreMenu(canEdit: canEdit, onDuplicate: () => toast(CalendarStrings.duplicateSoon), onDelete: () => _confirmDelete(context, ref, event, tz, labels, at)),
             ],
           ]),
         );
@@ -63,7 +72,7 @@ class CalendarEventPage extends ConsumerWidget {
         actions: [PillButton(label: CalendarStrings.back, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
       );
     } else {
-      body = _Body(event: event, tz: tz, labels: labels, canEdit: canEdit, onNote: () => toast(CalendarStrings.noteSoon));
+      body = _Body(event: view!, tz: tz, labels: labels, canEdit: canEdit, onNote: () => toast(CalendarStrings.noteSoon));
     }
 
     return Scaffold(
@@ -79,9 +88,9 @@ class CalendarEventPage extends ConsumerWidget {
               padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.paddingOf(context).bottom),
               decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
               child: Row(children: [
-                Expanded(child: PillButton(label: CalendarStrings.edit, leading: 'edit', onTap: () => context.push('/calendar/event/$eventId/edit'))),
+                Expanded(child: PillButton(label: CalendarStrings.edit, leading: 'edit', onTap: () => context.push(eventPath(eventId, at: at, edit: true)))),
                 const SizedBox(width: 12),
-                Expanded(child: PillButton(label: CalendarStrings.delete, leading: 'trash', kind: BtnKind.dangerSoft, onTap: () => _confirmDelete(context, ref, event, tz, labels))),
+                Expanded(child: PillButton(label: CalendarStrings.delete, leading: 'trash', kind: BtnKind.dangerSoft, onTap: () => _confirmDelete(context, ref, event, tz, labels, at))),
               ]),
             ),
         ]),
@@ -90,14 +99,15 @@ class CalendarEventPage extends ConsumerWidget {
   }
 }
 
-Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent event, String tz, CalendarLabels labels) async {
+Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent event, String tz, CalendarLabels labels, DateTime? at) async {
   final container = ProviderScope.containerOf(context);
   final messenger = ScaffoldMessenger.of(context);
   final router = GoRouter.of(context);
-  final day = event.daySpan(tz).$1;
+  final occurrence = event.isRecurring ? (at ?? (event.allDay ? event.startDate! : event.startUtc!)) : null;
+  final day = (occurrence != null ? event.asOccurrence(occurrence) : event).daySpan(tz).$1;
   final removed = await showDialog<CalendarEvent>(
     context: context,
-    builder: (_) => UncontrolledProviderScope(container: container, child: _DeleteDialog(event: event, subtitle: '${event.title} · ${labels.dayLabel(day)}')),
+    builder: (_) => UncontrolledProviderScope(container: container, child: _DeleteDialog(event: event, occurrence: occurrence, tz: tz, labels: labels, subtitle: '${event.title} · ${labels.dayLabel(day)}')),
   );
   if (removed == null) return;
   container.read(hapticsProvider).warning();
@@ -111,7 +121,8 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
     ..showSnackBar(SnackBar(
       content: Text(CalendarStrings.deleted(removed.title)),
       duration: AppMotion.toastWithAction,
-      action: SnackBarAction(
+      // Xóa theo phạm vi của sự kiện lặp chưa có Hoàn tác (cần khôi phục nhiều bản ghi cùng lúc).
+      action: event.isRecurring ? null : SnackBarAction(
         label: CalendarStrings.undo,
         onPressed: () {
           container.read(hapticsProvider).tap();
@@ -124,8 +135,13 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
 }
 
 class _DeleteDialog extends ConsumerStatefulWidget {
-  const _DeleteDialog({required this.event, required this.subtitle});
+  const _DeleteDialog({required this.event, required this.occurrence, required this.tz, required this.labels, required this.subtitle});
   final CalendarEvent event;
+
+  /// Lần xảy ra đang xóa (null khi sự kiện không lặp).
+  final DateTime? occurrence;
+  final String tz;
+  final CalendarLabels labels;
   final String subtitle;
 
   @override
@@ -136,6 +152,7 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
   bool _busy = false;
   String? _error;
   CalendarEvent? _conflict; // bản mới do người khác vừa sửa
+  EditScope _scope = EditScope.thisOnly;
 
   Future<void> _delete() async {
     setState(() {
@@ -143,7 +160,14 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
       _error = null;
     });
     try {
-      final removed = await ref.read(calendarProvider.notifier).delete(widget.event.id, revision: _conflict?.revision);
+      final n = ref.read(calendarProvider.notifier);
+      final CalendarEvent removed;
+      if (widget.event.isRecurring) {
+        await n.deleteScoped(widget.event.id, widget.occurrence!, _scope, revision: _conflict?.revision);
+        removed = widget.event;
+      } else {
+        removed = await n.delete(widget.event.id, revision: _conflict?.revision);
+      }
       if (mounted) Navigator.of(context).pop(removed);
     } on CalendarException catch (e) {
       if (mounted) {
@@ -166,10 +190,16 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Semantics(header: true, child: Text(CalendarStrings.deleteTitle(), style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+          Semantics(header: true, child: Text(widget.event.isRecurring ? CalendarStrings.deleteRepeatTitle : CalendarStrings.deleteTitle(), style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: 8),
           Text(widget.subtitle, style: ts(t.ink, 16, w: FontWeight.w700)),
           if (!canEdit) ...[const SizedBox(height: 12), NoteBox(icon: 'lock', text: CalendarStrings.deleteViewOnly)],
+          if (widget.event.isRecurring && canEdit) ...[
+            const SizedBox(height: 12),
+            ScopeChooser(value: _scope, enabled: !_busy, onChanged: (s) => setState(() => _scope = s)),
+            const SizedBox(height: 8),
+            _Strip(event: widget.event, occurrence: widget.occurrence!, scope: _scope, tz: widget.tz, labels: widget.labels),
+          ],
           if (_error != null) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.danger, icon: 'alert', text: _error!)],
           if (_conflict != null) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.warn, icon: 'alert', text: CalendarStrings.deleteConflict(_conflict!.title))],
           const SizedBox(height: 20),
@@ -416,6 +446,43 @@ class _DayBar extends StatelessWidget {
           ]),
         );
       }),
+    );
+  }
+}
+
+/// Dải các lần kế tiếp; các lần sẽ bị xóa theo phạm vi đang chọn bị gạch (như `dl-strip` trong prototype).
+class _Strip extends StatelessWidget {
+  const _Strip({required this.event, required this.occurrence, required this.scope, required this.tz, required this.labels});
+  final CalendarEvent event;
+  final DateTime occurrence;
+  final EditScope scope;
+  final String tz;
+  final CalendarLabels labels;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final from = event.asOccurrence(occurrence).daySpan(tz).$1;
+    final occ = event.occurrencesBetween(from, DateTime(from.year + 2, from.month, from.day), viewerTz: tz, limit: 6);
+    return SingleChildScrollView(
+      key: const Key('delete-strip'),
+      scrollDirection: Axis.horizontal,
+      child: Row(children: [
+        for (var i = 0; i < occ.length; i++)
+          Builder(builder: (context) {
+            final gone = scope != EditScope.thisOnly || i == 0;
+            final day = occ[i].daySpan(tz).$1;
+            final style = ts(gone ? t.danger : t.ink, 12, w: FontWeight.w700, h: 1.2).copyWith(decoration: gone ? TextDecoration.lineThrough : null);
+            return Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.touch),
+              margin: const EdgeInsets.only(right: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(color: gone ? t.dangerSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Text(labels.dowShort(day.weekday), style: style), Text(labels.dayMonth(day), style: style)]),
+            );
+          }),
+        if (scope != EditScope.thisOnly) Text('…', style: ts(t.danger, 12, w: FontWeight.w700)),
+      ]),
     );
   }
 }

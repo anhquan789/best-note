@@ -48,7 +48,7 @@ class HourGrid extends StatelessWidget {
   final ValueChanged<DateTime>? onSelectDay;
 
   /// Chạm một khối sự kiện (mở chi tiết).
-  final ValueChanged<String>? onTapEvent;
+  final ValueChanged<CalendarEvent>? onTapEvent;
 
   @override
   Widget build(BuildContext context) {
@@ -144,7 +144,7 @@ class HourGrid extends StatelessWidget {
                       width: colW / s.columns - 2,
                       top: s.startMin / 60 * hh,
                       height: (s.endMin - s.startMin) / 60 * hh,
-                      child: _EventBlock(onTap: onTapEvent == null ? null : () => onTapEvent!(s.event.id), slot: s, tz: tz, labels: labels, detail: detail, fill: mix(s.event.colorIndex), bar: palette[s.event.colorIndex % palette.length]),
+                      child: _EventBlock(onTap: onTapEvent == null ? null : () => onTapEvent!(s.event), slot: s, tz: tz, labels: labels, detail: detail, fill: mix(s.event.colorIndex), bar: palette[s.event.colorIndex % palette.length]),
                     ),
                 if (todayCol >= 0)
                   Positioned(

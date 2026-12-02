@@ -18,6 +18,7 @@ import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
 import 'calendar_strings.dart';
+import 'event_paths.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 
@@ -231,7 +232,7 @@ class _ListViewState extends ConsumerState<_ListView> {
     final after = anchor == null ? const <DateTime>[] : days.where((d) => !d.isBefore(anchor)).toList();
     final before = anchor == null ? const <DateTime>[] : days.where((d) => d.isBefore(anchor)).toList().reversed.toList();
 
-    Widget group(DateTime d) => _Group(onOpen: (id) => context.push('/calendar/event/$id'), key: _keyOf(d), day: d, today: today, events: index?.on(d) ?? const [], tz: tz, labels: labels);
+    Widget group(DateTime d) => _Group(onOpen: (e) => context.push(eventPathOf(e)), key: _keyOf(d), day: d, today: today, events: index?.on(d) ?? const [], tz: tz, labels: labels);
 
     final topDay = _topMonth.isEmpty
         ? _selected
@@ -344,7 +345,7 @@ class _ListViewState extends ConsumerState<_ListView> {
 }
 
 class _Group extends StatelessWidget {
-  final ValueChanged<String> onOpen;
+  final ValueChanged<CalendarEvent> onOpen;
   const _Group({super.key, required this.onOpen, required this.day, required this.today, required this.events, required this.tz, required this.labels});
   final DateTime day, today;
   final List<CalendarEvent> events;
@@ -385,7 +386,7 @@ class _Group extends StatelessWidget {
           if (events.isEmpty)
             Padding(padding: const EdgeInsets.all(AppTokens.s4), child: Text(labels.eventCount(0), style: ts(t.ink3, 14)))
           else
-            for (var i = 0; i < events.length; i++) _Row(onTap: () => onOpen(events[i].id), event: events[i], tz: tz, labels: labels, divider: i > 0),
+            for (var i = 0; i < events.length; i++) _Row(onTap: () => onOpen(events[i]), event: events[i], tz: tz, labels: labels, divider: i > 0),
         ]),
       ),
     );

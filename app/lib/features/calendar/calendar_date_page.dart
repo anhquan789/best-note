@@ -20,6 +20,7 @@ import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
 import '../../data/repositories/tasks_repository.dart';
 import 'calendar_strings.dart';
+import 'event_paths.dart';
 import 'day_page_strings.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
@@ -413,7 +414,7 @@ class _Main extends ConsumerWidget {
                 label: '${e.title}, ${DayPageStrings.allDay.toLowerCase()}',
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => context.push('/calendar/event/${e.id}'),
+                  onTap: () => context.push(eventPathOf(e)),
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 44),
                     padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -461,7 +462,7 @@ class _TimelineEvent extends StatelessWidget {
         label: '${e.title}, $range${live ? ', ${DayPageStrings.live.toLowerCase()}' : ''}',
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: () => context.push('/calendar/event/${e.id}'),
+          onTap: () => context.push(eventPathOf(e)),
           child: Container(
             constraints: const BoxConstraints(minHeight: 56),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

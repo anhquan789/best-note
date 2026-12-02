@@ -125,6 +125,16 @@ void main() {
       expect(c.upserts.map((e) => (e.id, e.title)), [('s', 'Đổi tên')]);
     });
 
+    test('từ lần này trở đi mà đặt KHÔNG lặp: chuỗi cũ bị cắt, từ điểm cắt là một sự kiện đơn (không luật, không EXDATE)', () {
+      final s = series('FREQ=WEEKLY;COUNT=8', ex: [DateTime.utc(2026, 11, 30, 2)]);
+      final e = CalendarEvent.timed(id: s.id, title: 'Chỉ một lần', startUtc: nov16, endUtc: nov16.add(const Duration(hours: 1)), tz: s.tz!, revision: s.revision);
+      final c = applyScopedEdit(s, nov16, e, EditScope.thisAndFollowing, newId: newId);
+      final fresh = c.upserts.firstWhere((x) => x.id == 'new-0');
+      expect(fresh.rrule, isNull);
+      expect(fresh.exdates, isEmpty);
+      expect(occ(c.upserts.firstWhere((x) => x.id == 's')).every((d) => d.isBefore(nov16)), isTrue);
+    });
+
     test('đổi luật lặp ở chuỗi mới (ví dụ sang hằng ngày) mà chuỗi cũ giữ luật cũ', () {
       final s = series('FREQ=WEEKLY');
       final c = applyScopedEdit(s, nov16, edited(s, rrule: 'FREQ=DAILY;COUNT=3'), EditScope.thisAndFollowing, newId: newId);
@@ -159,6 +169,15 @@ void main() {
       expect(r.endUtc!.difference(r.startUtc!), const Duration(minutes: 90));
       expect(r.exdates.map((d) => d.toUtc()), [DateTime.utc(2026, 11, 9, 4)]);
       expect(occ(r).any((d) => d.isAtSameMomentAs(DateTime.utc(2026, 11, 9, 4))), isFalse);
+    });
+
+    test('đặt về KHÔNG lặp (edited.rrule null): chuỗi gốc thành sự kiện đơn, bỏ luật và các lần bị loại', () {
+      final s = series('FREQ=WEEKLY', ex: [DateTime.utc(2026, 11, 9, 2)]);
+      final e = CalendarEvent.timed(id: s.id, title: s.title, startUtc: nov16, endUtc: nov16.add(const Duration(hours: 1)), tz: s.tz!, revision: s.revision);
+      final r = applyScopedEdit(s, nov16, e, EditScope.all, newId: newId).upserts.single;
+      expect(r.rrule, isNull);
+      expect(r.exdates, isEmpty);
+      expect(r.id, 's');
     });
 
     test('đổi luật lặp được áp dụng cho chuỗi gốc', () {
@@ -214,6 +233,18 @@ void main() {
       final c = applyScopedEdit(s, cut, edit, EditScope.thisAndFollowing, newId: newId);
       expect(days(c.upserts.firstWhere((e) => e.id == 'a')).length, 4);
       expect(days(c.upserts.firstWhere((e) => e.id == 'new-0')).length, 6);
+    });
+
+    test('tất cả: đổi tên/độ dài chuỗi cả ngày tại chỗ; đặt không lặp bỏ luật và EXDATE', () {
+      final s = CalendarEvent.allDay(id: 'a', title: 'Sinh nhật', startDate: DateTime.utc(2026, 11, 2), rrule: 'FREQ=DAILY;COUNT=10', exdates: [DateTime.utc(2026, 11, 4)], revision: 1);
+      final e = CalendarEvent.allDay(id: 'a', title: 'Mới', startDate: DateTime.utc(2026, 11, 6), endDate: DateTime.utc(2026, 11, 7), rrule: 'FREQ=DAILY;COUNT=10', revision: 1);
+      final r = applyScopedEdit(s, DateTime.utc(2026, 11, 6), e, EditScope.all, newId: newId).upserts.single;
+      expect((r.title, r.startDate, r.endDate), ('Mới', DateTime.utc(2026, 11, 2), DateTime.utc(2026, 11, 3)));
+      expect(r.exdates.length, 1);
+      final none = CalendarEvent.allDay(id: 'a', title: 'Mới', startDate: DateTime.utc(2026, 11, 6), revision: 1);
+      final c = applyScopedEdit(s, DateTime.utc(2026, 11, 6), none, EditScope.all, newId: newId).upserts.single;
+      expect(c.rrule, isNull);
+      expect(c.exdates, isEmpty);
     });
 
     test('chỉ lần này: EXDATE kiểu ngày và sự kiện đơn lẻ cả ngày', () {

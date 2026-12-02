@@ -18,6 +18,7 @@ import '../../data/repositories/calendar_repository.dart';
 import '../../core/theme/app_motion.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
+import 'event_paths.dart';
 
 /// SCR-CAL-MONTH — lịch tháng: vuốt ngang đổi tháng, chạm ngày để xem trước, nút Hôm nay.
 /// Trạng thái: default, empty, loading, error (thử lại), noaccess, ngoại tuyến, chỉ xem, tháng chưa tải về máy.
@@ -186,7 +187,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                   itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
                 ),
               ),
-              _Drawer(onOpenEvent: (id) => context.push('/calendar/event/$id'), day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.push('/calendar/date/${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
+              _Drawer(onOpenEvent: (e) => context.push(eventPathOf(e)), day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.push('/calendar/date/${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
             ],
           ]),
           if (state == null && canEdit)
@@ -330,7 +331,7 @@ class _Drawer extends StatelessWidget {
   final CalendarData calendar;
   final bool canEdit;
   final VoidCallback onOpenDay, onAdd;
-  final ValueChanged<String> onOpenEvent;
+  final ValueChanged<CalendarEvent> onOpenEvent;
 
   @override
   Widget build(BuildContext context) {
@@ -392,7 +393,7 @@ class _Drawer extends StatelessWidget {
                             label: '${e.title}, ${e.allDay ? 'cả ngày' : '${labels.hm(e.startIn(tz))} đến ${labels.hm(e.endIn(tz))}'}',
                             child: GestureDetector(
                               behavior: HitTestBehavior.opaque,
-                              onTap: () => onOpenEvent(e.id),
+                              onTap: () => onOpenEvent(e),
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(minHeight: AppTokens.touch),
                                 child: Padding(

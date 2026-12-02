@@ -107,11 +107,12 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
       return ScopedChange(upserts: [marked.upserts.single, one], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
 
     case EditScope.all:
-      final rule = edited.rrule ?? series.rrule;
+      final rule = edited.rrule; // null = người dùng đặt "không lặp": bỏ luật và các lần bị loại
+      final cleared = rule == null;
       if (series.allDay) {
         final span = edited.endDate!.difference(edited.startDate!);
         final s = series.startDate!;
-        final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, rrule: rule, end: DateTime.utc(s.year, s.month, s.day + span.inDays));
+        final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, rrule: rule, clearRule: cleared, exdates: cleared ? const [] : null, end: DateTime.utc(s.year, s.month, s.day + span.inDays));
         return ScopedChange(upserts: [r], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
       }
       final tz = series.tz!;
@@ -122,22 +123,24 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
       }
 
       final start = atNewTime(series.startUtc!);
-      final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, rrule: rule, start: start, end: start.add(edited.endUtc!.difference(edited.startUtc!)), exdates: [for (final d in series.exdates) atNewTime(d)]);
+      final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, rrule: rule, clearRule: cleared, start: start, end: start.add(edited.endUtc!.difference(edited.startUtc!)), exdates: cleared ? const [] : [for (final d in series.exdates) atNewTime(d)]);
       return ScopedChange(upserts: [r], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
 
     case EditScope.thisAndFollowing:
       final (old, k) = _truncate(series, occurrenceStartUtc);
       final base = RRule.parse(series.rrule!);
-      final String rule;
-      if (edited.rrule != null && edited.rrule != series.rrule) {
-        rule = edited.rrule!;
+      final String? rule;
+      if (edited.rrule == null) {
+        rule = null; // từ điểm cắt không lặp nữa: chỉ còn một sự kiện đơn
+      } else if (edited.rrule != series.rrule) {
+        rule = edited.rrule;
       } else if (base.count != null) {
         rule = _withEnd(series.rrule!, count: base.count! - k);
       } else {
-        rule = series.rrule!;
+        rule = series.rrule;
       }
       final key = _key(series, occurrenceStartUtc);
-      final fresh = _rebuild(edited, id: newId(), revision: 0, rrule: rule, exdates: [for (final d in series.exdates) if (!_key(series, d).isBefore(key)) d]);
+      final fresh = _rebuild(edited, id: newId(), revision: 0, rrule: rule, clearRule: rule == null, exdates: rule == null ? const [] : [for (final d in series.exdates) if (!_key(series, d).isBefore(key)) d]);
       return ScopedChange(upserts: [old, fresh], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
   }
 }
@@ -147,14 +150,9 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
 ScopedChange applyScopedDelete(CalendarEvent series, DateTime occurrenceStartUtc, EditScope scope) {
   ScopedChange drop() => ScopedChange(upserts: const [], deletes: [series.id], seriesId: series.id, seriesBaseRevision: series.revision);
   if (!series.isRecurring || scope == EditScope.all) return drop();
-  switch (scope) {
-    case EditScope.thisOnly:
-      return _addExdate(series, occurrenceStartUtc);
-    case EditScope.thisAndFollowing:
-      if (_isFirst(series, occurrenceStartUtc)) return drop();
-      final (old, _) = _truncate(series, occurrenceStartUtc);
-      return ScopedChange(upserts: [old], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
-    case EditScope.all:
-      return drop();
-  }
+  if (scope == EditScope.thisOnly) return _addExdate(series, occurrenceStartUtc);
+  // Từ lần này trở đi: lần đầu thì xóa cả chuỗi, ngược lại cắt chuỗi.
+  if (_isFirst(series, occurrenceStartUtc)) return drop();
+  final (old, _) = _truncate(series, occurrenceStartUtc);
+  return ScopedChange(upserts: [old], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
 }
