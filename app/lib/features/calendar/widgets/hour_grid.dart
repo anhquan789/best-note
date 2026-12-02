@@ -5,12 +5,13 @@ import '../../../core/widgets/app_widgets.dart';
 import '../../../core/utils/calendar_dates.dart';
 import '../../../core/utils/calendar_labels.dart';
 import '../../../data/models/calendar_event.dart';
+import '../../../core/utils/drag_time.dart';
 import '../day_layout.dart';
 
 /// Lưới giờ dùng chung cho lịch ngày (1 cột, có giờ trong khối) và lịch tuần (7 cột, chỉ tiêu đề).
 /// Gồm: hàng tiêu đề ngày (tuỳ chọn), hàng "Cả ngày", phần cuộn có các vạch giờ, khối sự kiện chia cột khi chồng nhau
 /// và đường "bây giờ" ở cột hôm nay.
-class HourGrid extends StatelessWidget {
+class HourGrid extends StatefulWidget {
   const HourGrid({
     super.key,
     required this.controller,
@@ -53,6 +54,31 @@ class HourGrid extends StatelessWidget {
 
   /// Chạm ô trống (60 phút) hoặc kéo giữ lâu để tạo: ngày, phút bắt đầu, phút kết thúc (bội 15, trong [0, 1440]). null = chỉ xem.
   final void Function(DateTime day, int startMinutes, int endMinutes)? onCreateRange;
+
+  @override
+  State<HourGrid> createState() => _HourGridState();
+}
+
+class _HourGridState extends State<HourGrid> {
+  ScrollController get controller => widget.controller;
+  List<DateTime> get days => widget.days;
+  List<List<CalendarEvent>> get events => widget.events;
+  String get tz => widget.tz;
+  CalendarLabels get labels => widget.labels;
+  DateTime get today => widget.today;
+  int get nowMinutes => widget.nowMinutes;
+  bool get detail => widget.detail;
+  bool get dense => widget.dense;
+  DateTime? get selected => widget.selected;
+  ValueChanged<DateTime>? get onSelectDay => widget.onSelectDay;
+  ValueChanged<CalendarEvent>? get onTapEvent => widget.onTapEvent;
+  void Function(DateTime day, int startMinutes, int endMinutes)? get onCreateRange => widget.onCreateRange;
+
+  // Kéo giữ lâu để tạo: cột, điểm bắt đầu và điểm hiện tại (toạ độ dọc trong lưới cuộn).
+  int? _dragCol;
+  double _dragStartDy = 0, _dragEndDy = 0;
+
+  void _clearDrag() => setState(() => _dragCol = null);
 
   @override
   Widget build(BuildContext context) {
@@ -132,6 +158,14 @@ class HourGrid extends StatelessWidget {
           controller: controller,
           child: LayoutBuilder(builder: (context, c) {
             final colW = (c.maxWidth - gw) / n;
+            int? colAt(double dx) {
+              final i = ((dx - gw) / colW).floor();
+              return dx < gw || i < 0 || i >= n ? null : i;
+            }
+
+            double clampDy(double dy) => dy.clamp(0, 24 * hh).toDouble();
+            final create = onCreateRange;
+            final ghost = _dragCol == null ? null : createRange(startDy: _dragStartDy, endDy: _dragEndDy, hourHeight: hh);
             return SizedBox(
               height: 24 * hh + AppTokens.s4,
               child: Stack(children: [
@@ -141,6 +175,41 @@ class HourGrid extends StatelessWidget {
                   if (h > 0) Positioned(left: 0, width: gw, top: h * hh - 8, child: Padding(padding: const EdgeInsets.only(right: 6), child: Text(labels.hm(DateTime(2000, 1, 1, h)), maxLines: 1, textAlign: TextAlign.right, style: ts(t.ink3, 12, h: 1.2)))),
                 ],
                 for (var i = 0; i < n; i++) Positioned(left: gw + colW * i, top: 0, bottom: 0, child: Container(width: 1, color: t.line)),
+                // Lớp bắt cử chỉ nằm DƯỚI các khối sự kiện nên khối vẫn nhận chạm của nó. Chỉ có khi được phép tạo.
+                if (create != null)
+                  Positioned.fill(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTapUp: (d) {
+                        final col = colAt(d.localPosition.dx);
+                        if (col == null) return;
+                        final dy = clampDy(d.localPosition.dy);
+                        final r = createRange(startDy: dy, endDy: dy, hourHeight: hh);
+                        create(days[col], r.$1, r.$2);
+                      },
+                      onLongPressStart: (d) {
+                        final col = colAt(d.localPosition.dx);
+                        if (col == null) return;
+                        setState(() {
+                          _dragCol = col;
+                          _dragStartDy = _dragEndDy = clampDy(d.localPosition.dy);
+                        });
+                      },
+                      onLongPressMoveUpdate: (d) {
+                        if (_dragCol != null) setState(() => _dragEndDy = clampDy(d.localPosition.dy));
+                      },
+                      onLongPressEnd: (d) {
+                        final col = _dragCol;
+                        if (col == null) return;
+                        final r = createRange(startDy: _dragStartDy, endDy: clampDy(d.localPosition.dy), hourHeight: hh);
+                        _clearDrag();
+                        create(days[col], r.$1, r.$2);
+                      },
+                      onLongPressCancel: () {
+                        if (_dragCol != null) _clearDrag();
+                      },
+                    ),
+                  ),
                 for (var i = 0; i < n; i++)
                   for (final s in layoutDay(events[i], days[i], tz: tz))
                     Positioned(
@@ -150,6 +219,19 @@ class HourGrid extends StatelessWidget {
                       height: (s.endMin - s.startMin) / 60 * hh,
                       child: _EventBlock(onTap: onTapEvent == null ? null : () => onTapEvent!(s.event), slot: s, tz: tz, labels: labels, detail: detail, fill: mix(s.event.colorIndex), bar: palette[s.event.colorIndex % palette.length]),
                     ),
+                if (ghost != null)
+                  Positioned(
+                    left: gw + colW * _dragCol! + 1,
+                    width: colW - 2,
+                    top: ghost.$1 / 60 * hh,
+                    height: (ghost.$2 - ghost.$1) / 60 * hh,
+                    child: Container(
+                      key: const Key('create-ghost'),
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rSm), border: Border.all(color: t.primary, width: 2)),
+                      child: Text('${labels.hm(DateTime(2000, 1, 1, ghost.$1 ~/ 60, ghost.$1 % 60))} – ${labels.hm(DateTime(2000, 1, 1, ghost.$2 ~/ 60 % 24, ghost.$2 % 60))}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
+                    ),
+                  ),
                 if (todayCol >= 0)
                   Positioned(
                     left: gw - 5,

@@ -18,7 +18,7 @@ import 'calendar_strings.dart';
 /// SCR-CAL-QUICK — sheet tạo sự kiện nhanh: gõ tự nhiên ("Họp 3pm mai"), app hiểu ngày và giờ, chọn thời lượng rồi Lưu.
 /// [day] là ngày đang xem (mặc định khi câu gõ không nói ngày). Người chỉ xem thấy thông báo không có quyền.
 /// TODO(M4): "Thêm chi tiết", chọn giờ và múi giờ chi tiết (SCR-CAL-EDIT/TIME/TZ), nháp giữa các màn.
-Future<void> showQuickEvent(BuildContext context, {required DateTime day}) {
+Future<void> showQuickEvent(BuildContext context, {required DateTime day, int? startMinutes, int? durationMinutes}) {
   final container = ProviderScope.containerOf(context);
   return showModalBottomSheet<void>(
     context: context,
@@ -27,13 +27,16 @@ Future<void> showQuickEvent(BuildContext context, {required DateTime day}) {
     backgroundColor: context.tokens.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
     // Sheet nằm ngoài cây của trang nên mang theo container (kể cả ProviderScope lồng nhau của kịch bản debug).
-    builder: (_) => UncontrolledProviderScope(container: container, child: QuickEventSheet(day: day, messenger: ScaffoldMessenger.of(context))),
+    builder: (_) => UncontrolledProviderScope(container: container, child: QuickEventSheet(day: day, startMinutes: startMinutes, durationMinutes: durationMinutes, messenger: ScaffoldMessenger.of(context))),
   );
 }
 
 class QuickEventSheet extends ConsumerStatefulWidget {
-  const QuickEventSheet({super.key, required this.day, required this.messenger});
+  const QuickEventSheet({super.key, required this.day, required this.messenger, this.startMinutes, this.durationMinutes});
   final DateTime day;
+
+  /// Khoảng giờ đã chọn (kéo/chạm trên lưới giờ); null = tự đoán như trước.
+  final int? startMinutes, durationMinutes;
   final ScaffoldMessengerState messenger;
 
   @override
@@ -58,7 +61,8 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     _baseDay = dayOf(widget.day);
     final now = ref.read(nowProvider);
     // Giờ tròn nửa tiếng kế tiếp nếu đang xem hôm nay, ngược lại 09:00.
-    _baseStart = sameDay(_baseDay, now) ? (((now.hour * 60 + now.minute) / 30).ceil() * 30).clamp(0, 23 * 60 + 30) : 9 * 60;
+    _duration = widget.durationMinutes ?? 60;
+    _baseStart = widget.startMinutes ?? (sameDay(_baseDay, now) ? (((now.hour * 60 + now.minute) / 30).ceil() * 30).clamp(0, 23 * 60 + 30) : 9 * 60);
     _ctrl.addListener(() => setState(() => _error = null));
   }
 
