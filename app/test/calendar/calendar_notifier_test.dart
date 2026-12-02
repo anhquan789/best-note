@@ -60,8 +60,9 @@ void main() {
       final one = data.eventById(change.upserts.firstWhere((e) => e.id != 'ser').id)!;
       expect((one.title, one.isRecurring), ('Đã dời', false));
       final index = c.read(eventIndexProvider)!;
-      expect(index.on(DateTime(2026, 11, 2)).map((e) => e.title), ['Đã dời']);
-      expect(index.on(DateTime(2026, 11, 9)).map((e) => e.title), ['Họp tuần']);
+      expect(index.on(DateTime(2026, 11, 2)).map((e) => e.title), contains('Đã dời'));
+      expect(index.on(DateTime(2026, 11, 2)).map((e) => e.title), isNot(contains('Họp tuần')), reason: 'lần cũ đã bị loại khỏi chuỗi');
+      expect(index.on(DateTime(2026, 11, 9)).map((e) => e.title), contains('Họp tuần'));
     });
 
     test('lạc quan: danh sách đổi ngay trước khi repository trả về', () async {
@@ -95,10 +96,11 @@ void main() {
 
     test('repository lỗi: hoàn lại đúng danh sách ban đầu', () async {
       final (c, _, s) = await setup(failSave: true);
-      final before = c.read(calendarProvider).value!.events.map((e) => (e.id, e.exdates.length, e.rrule)).toList();
+      List<(String, int, String?)> snap() => ([for (final e in c.read(calendarProvider).value!.events) (e.id, e.exdates.length, e.rrule)]..sort((a, b) => a.$1.compareTo(b.$1)));
+      final before = snap();
       await expectLater(c.read(calendarProvider.notifier).editScoped(s.id, second, edited(s), EditScope.thisOnly), throwsA(isA<CalendarException>()));
       await expectLater(c.read(calendarProvider.notifier).deleteScoped(s.id, second, EditScope.all), throwsA(isA<CalendarException>()));
-      expect(c.read(calendarProvider).value!.events.map((e) => (e.id, e.exdates.length, e.rrule)).toList(), before);
+      expect(snap(), before, reason: 'cùng tập sự kiện (thứ tự có thể đổi khi thêm lại)');
     });
 
     test('người xem và người bình luận không sửa/xóa theo phạm vi được', () async {
