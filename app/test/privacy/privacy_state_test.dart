@@ -130,6 +130,10 @@ void main() {
       expect(f.analyticsKilled, isTrue);
       expect(f.crashReportsKilled, isFalse);
       expect(f.disabledFeatures, {'gcal', 'sync'});
+      for (final bad in ['có', 1, 'true', [], {}]) {
+        final g = RemoteFlags.fromMap({'analyticsKilled': bad, 'crashReportsKilled': bad});
+        expect((g.analyticsKilled, g.crashReportsKilled), (false, false), reason: '$bad');
+      }
     });
 
     test('featureAvailable: tính năng bị tắt từ xa thì không khả dụng; tính năng khác không ảnh hưởng', () {
