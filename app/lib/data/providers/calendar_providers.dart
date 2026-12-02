@@ -8,6 +8,7 @@ import '../drift/drift_calendar_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_calendar_repository.dart';
 import '../models/calendar_event.dart';
+import '../reminders/event_reminders.dart';
 import '../repositories/calendar_repository.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
@@ -37,14 +38,14 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// Tạo sự kiện có giờ. [startUtc]/[endUtc] đã đổi từ giờ tường của người xem; [tz] là múi giờ của sự kiện.
   /// [id] là mã thật của sự kiện (UUID máy khách). Màn hình giữ một id cho mỗi lần soạn và truyền lại khi thử lại để việc lưu idempotent;
   /// không truyền thì sinh mới.
-  Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0}) async {
+  Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, List<int> reminders = const []}) async {
     if (!ref.read(currentRoleProvider).canEdit) throw const CalendarException('Bạn không có quyền tạo sự kiện');
     final err = validateEventTitle(title);
     if (err != null) throw CalendarException(err);
     if (!endUtc.isAfter(startUtc)) throw const CalendarException('Giờ kết thúc phải sau giờ bắt đầu.');
     final data = state.asData?.value;
     if (data == null) throw const CalendarException('Lịch chưa tải xong, thử lại sau giây lát.');
-    final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex);
+    final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: normalizeReminders(reminders));
     state = AsyncData(data.copyWith(events: [for (final e in _events) if (e.id != draft.id) e, draft]));
     try {
       final saved = await ref.read(calendarRepositoryProvider).createEvent(draft);
