@@ -92,7 +92,7 @@ void main() {
     expect((await db.tasks.byId('k2'))!.dueDate, DateTime.utc(2026, 10, 28));
     expect((await db.members.all()).map((m) => m.id), ['u1', 'u5']);
     final ver = await db.raw('pragma user_version');
-    expect(ver.first['user_version'], 3);
+    expect(ver.first['user_version'], db.schemaVersion);
     expect(await db.raw('pragma foreign_key_check'), isEmpty);
   });
 

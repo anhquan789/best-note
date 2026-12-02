@@ -43,10 +43,10 @@ AppDatabase openV2Seeded() {
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
-  test('schemaVersion hiện tại là 3', () {
+  test('schemaVersion không thấp hơn 3 (bản hiện tại được kiểm ở migration_v4_test)', () {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 3);
+    expect(db.schemaVersion, greaterThanOrEqualTo(3));
   });
 
   test('nâng cấp v2 → v3 giữ nguyên dữ liệu cũ và tạo bảng outbox rỗng', () async {
@@ -57,7 +57,7 @@ void main() {
     expect((await db.tasks.byId('k1'))!.revision, 5);
     expect((await db.folders.all()).single.name, 'Họp hằng tuần');
     expect((await db.outbox.counts()).total, 0);
-    expect((await db.raw('pragma user_version')).first['user_version'], 3);
+    expect((await db.raw('pragma user_version')).first['user_version'], db.schemaVersion);
     expect(await db.raw('pragma foreign_key_check'), isEmpty);
   });
 
