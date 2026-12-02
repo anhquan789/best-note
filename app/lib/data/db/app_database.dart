@@ -34,7 +34,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   // DAO là lớp thường (không phải DatabaseAccessor) vì tên `delete`/`update` của DAO trùng với phương thức của Drift.
   late final NotesDao notes = NotesDao(this);
@@ -72,6 +72,9 @@ class AppDatabase extends _$AppDatabase {
             from3To4: (m, schema) async {
               await m.addColumn(schema.events, schema.events.location);
               await m.addColumn(schema.events, schema.events.attendees);
+            },
+            from4To5: (m, schema) async {
+              await m.addColumn(schema.events, schema.events.reminders);
             },
           )(m, from, to);
         },

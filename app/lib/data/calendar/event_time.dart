@@ -89,7 +89,7 @@ TimeZoneChange changeEventTimeZone(CalendarEvent e, String newTz) {
       }
     }
   }
-  final changed = CalendarEvent.timed(id: e.id, title: e.title, startUtc: e.startUtc!, endUtc: e.endUtc!, tz: newTz, colorIndex: e.colorIndex, noteId: e.noteId, revision: e.revision, rrule: rule, exdates: e.exdates, location: e.location, attendees: e.attendees);
+  final changed = CalendarEvent.timed(id: e.id, title: e.title, startUtc: e.startUtc!, endUtc: e.endUtc!, tz: newTz, colorIndex: e.colorIndex, noteId: e.noteId, revision: e.revision, rrule: rule, exdates: e.exdates, location: e.location, attendees: e.attendees, reminders: e.reminders);
   var moved = false;
   if (e.isRecurring) {
     final before = _expand(e), after = _expand(changed);

@@ -32,13 +32,14 @@ CalendarEvent _rebuild(
   List<DateTime>? exdates,
   String? location,
   List<String>? attendees,
+  List<int>? reminders,
 }) {
   final rule = clearRule ? null : (rrule ?? e.rrule);
   final ex = exdates ?? e.exdates;
   if (e.allDay) {
-    return CalendarEvent.allDay(id: id ?? e.id, title: title ?? e.title, startDate: start ?? e.startDate!, endDate: end ?? e.endDate, colorIndex: colorIndex ?? e.colorIndex, noteId: noteId ?? e.noteId, revision: revision ?? e.revision, rrule: rule, exdates: ex, location: location ?? e.location, attendees: attendees ?? e.attendees);
+    return CalendarEvent.allDay(id: id ?? e.id, title: title ?? e.title, startDate: start ?? e.startDate!, endDate: end ?? e.endDate, colorIndex: colorIndex ?? e.colorIndex, noteId: noteId ?? e.noteId, revision: revision ?? e.revision, rrule: rule, exdates: ex, location: location ?? e.location, attendees: attendees ?? e.attendees, reminders: reminders ?? e.reminders);
   }
-  return CalendarEvent.timed(id: id ?? e.id, title: title ?? e.title, startUtc: start ?? e.startUtc!, endUtc: end ?? e.endUtc!, tz: e.tz!, colorIndex: colorIndex ?? e.colorIndex, noteId: noteId ?? e.noteId, revision: revision ?? e.revision, rrule: rule, exdates: ex, location: location ?? e.location, attendees: attendees ?? e.attendees);
+  return CalendarEvent.timed(id: id ?? e.id, title: title ?? e.title, startUtc: start ?? e.startUtc!, endUtc: end ?? e.endUtc!, tz: e.tz!, colorIndex: colorIndex ?? e.colorIndex, noteId: noteId ?? e.noteId, revision: revision ?? e.revision, rrule: rule, exdates: ex, location: location ?? e.location, attendees: attendees ?? e.attendees, reminders: reminders ?? e.reminders);
 }
 
 DateTime _start(CalendarEvent e) => e.allDay ? e.startDate! : e.startUtc!;
@@ -114,7 +115,7 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
       if (series.allDay) {
         final span = edited.endDate!.difference(edited.startDate!);
         final s = series.startDate!;
-        final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, location: edited.location, attendees: edited.attendees, rrule: rule, clearRule: cleared, exdates: cleared ? const [] : null, end: DateTime.utc(s.year, s.month, s.day + span.inDays));
+        final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, location: edited.location, attendees: edited.attendees, reminders: edited.reminders, rrule: rule, clearRule: cleared, exdates: cleared ? const [] : null, end: DateTime.utc(s.year, s.month, s.day + span.inDays));
         return ScopedChange(upserts: [r], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
       }
       final tz = series.tz!;
@@ -125,7 +126,7 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
       }
 
       final start = atNewTime(series.startUtc!);
-      final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, location: edited.location, attendees: edited.attendees, rrule: rule, clearRule: cleared, start: start, end: start.add(edited.endUtc!.difference(edited.startUtc!)), exdates: cleared ? const [] : [for (final d in series.exdates) atNewTime(d)]);
+      final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, location: edited.location, attendees: edited.attendees, reminders: edited.reminders, rrule: rule, clearRule: cleared, start: start, end: start.add(edited.endUtc!.difference(edited.startUtc!)), exdates: cleared ? const [] : [for (final d in series.exdates) atNewTime(d)]);
       return ScopedChange(upserts: [r], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
 
     case EditScope.thisAndFollowing:
