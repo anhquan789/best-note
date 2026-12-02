@@ -19,6 +19,7 @@ import '../../data/repositories/calendar_repository.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'widgets/hour_grid.dart';
+import 'event_paths.dart';
 
 /// SCR-CAL-DAY — lịch ngày: dải tuần, tóm tắt, lưới giờ có đường "bây giờ", sự kiện cả ngày ở trên cùng.
 /// Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, ngày chưa tải về máy.
@@ -161,7 +162,7 @@ class _DayViewState extends ConsumerState<_DayView> {
               _Summary(day: _selected, today: _today, events: events, loaded: loaded, isEmpty: calendar!.events.isEmpty, tz: tz, labels: labels, nowMinutes: _nowMinutes()),
               Expanded(
                 child: loaded
-                    ? HourGrid(onTapEvent: (id) => context.push('/calendar/event/$id'), controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes())
+                    ? HourGrid(onTapEvent: (e) => context.push(eventPathOf(e)), controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes())
                     : const SizedBox.shrink(),
               ),
             ],

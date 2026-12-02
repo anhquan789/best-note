@@ -76,7 +76,7 @@ class CalendarEvent {
   }
 
   /// Bản xem của MỘT lần xảy ra bắt đầu tại [start] (UTC; cả ngày: ngày thuần): thời gian đã dời, `isOccurrence` = true.
-  CalendarEvent asOccurrence(DateTime start) => throw UnimplementedError();
+  CalendarEvent asOccurrence(DateTime start) => _occurrence(start);
 
   bool get allDay => startDate != null;
 

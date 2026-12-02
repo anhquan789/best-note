@@ -14,9 +14,11 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
+import '../../data/calendar/recurrence_edit.dart';
 import '../../data/calendar/repeat_draft.dart';
 import 'calendar_strings.dart';
 import 'repeat_sheet.dart';
+import 'scope_chooser.dart';
 import 'repeat_text.dart';
 
 /// SCR-CAL-EDIT — sửa sự kiện: tên, cả ngày, ngày, giờ bắt đầu/kết thúc (theo múi giờ của bạn), màu. Hỏi trước khi bỏ thay đổi.
@@ -33,7 +35,7 @@ class CalendarEventEditPage extends ConsumerWidget {
     final t = context.tokens;
     final data = ref.watch(calendarProvider);
     final event = data.asData?.value.eventById(eventId);
-    if (event != null) return _EditForm(event: event);
+    if (event != null) return _EditForm(event: event, occurrenceStart: occurrenceStart);
     return Scaffold(
       backgroundColor: t.bg,
       body: SafeArea(
@@ -51,8 +53,9 @@ class CalendarEventEditPage extends ConsumerWidget {
 }
 
 class _EditForm extends ConsumerStatefulWidget {
-  const _EditForm({required this.event});
+  const _EditForm({required this.event, this.occurrenceStart});
   final CalendarEvent event;
+  final DateTime? occurrenceStart;
 
   @override
   ConsumerState<_EditForm> createState() => _EditFormState();
@@ -76,12 +79,13 @@ class _EditFormState extends ConsumerState<_EditForm> {
   @override
   void initState() {
     super.initState();
-    final e = widget.event;
+    final series = widget.event;
+    final e = (series.isRecurring && widget.occurrenceStart != null) ? series.asOccurrence(widget.occurrenceStart!) : series;
     _tz = ref.read(viewerTzProvider);
-    _baseRevision = e.revision;
+    _baseRevision = series.revision;
     _title.text = e.title;
     _color = e.colorIndex;
-    _rrule = e.isRecurring ? e.rrule : null;
+    _rrule = series.isRecurring ? series.rrule : null;
     _allDay = e.allDay;
     final (first, last) = e.daySpan(_tz);
     _date = first;
@@ -161,6 +165,8 @@ class _EditFormState extends ConsumerState<_EditForm> {
     });
   }
 
+  EditScope? _scope; // phạm vi đã chọn cho lần lưu này (giữ lại khi giải quyết xung đột để không hỏi lại)
+
   Future<void> _save() async {
     final err = validateEventTitle(_title.text);
     if (err != null) {
@@ -168,6 +174,15 @@ class _EditFormState extends ConsumerState<_EditForm> {
       return;
     }
     if (_rangeBad) return;
+    if (widget.event.isRecurring) {
+      final scope = await showEditScopeDialog(context);
+      if (scope == null || !mounted) return;
+      _scope = scope;
+    }
+    await _commit();
+  }
+
+  Future<void> _commit() async {
     final container = ProviderScope.containerOf(context);
     final messenger = ScaffoldMessenger.of(context);
     final offline = ref.read(offlineProvider);
@@ -176,7 +191,12 @@ class _EditFormState extends ConsumerState<_EditForm> {
       _failure = null;
     });
     try {
-      await ref.read(calendarProvider.notifier).edit(_build());
+      final scope = _scope;
+      if (scope == null || !widget.event.isRecurring) {
+        await ref.read(calendarProvider.notifier).edit(_build());
+      } else {
+        await ref.read(calendarProvider.notifier).editScoped(widget.event.id, widget.occurrenceStart ?? (widget.event.allDay ? widget.event.startDate! : widget.event.startUtc!), _build(), scope);
+      }
       container.read(hapticsProvider).success();
       messenger
         ..hideCurrentSnackBar()
@@ -222,7 +242,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     if (keepMine == null || !mounted) return;
     if (keepMine) {
       _baseRevision = remote.revision;
-      await _save();
+      await _commit();
     } else {
       _snapshotSaved = true;
       setState(() {});
