@@ -83,6 +83,16 @@ void main() {
       expect((b.done, b.title), (true, 'Gửi báo giá v2'));
     });
 
+    test('giao lại việc CÓ GIỜ cũng giữ trạng thái xong hiện có', () async {
+      final c = make(FakeTasksRepository(empty: true));
+      await c.read(tasksProvider.future);
+      final n = c.read(tasksProvider.notifier);
+      final a = await n.assignFromBlock(doc(), 't1', due: due, timeMinutes: 9 * 60, members: members);
+      await n.toggleDone(a.id);
+      final b = await n.assignFromBlock(doc(), 't1', assigneeId: 'u2', due: due, timeMinutes: 10 * 60, members: members);
+      expect((b.done, b.hasTime, b.assigneeId), (true, true, 'u2'));
+    });
+
     test('người bình luận và người xem không giao được (kiểm quyền trong notifier)', () async {
       for (final role in [WorkspaceRole.commenter, WorkspaceRole.viewer]) {
         final c = make(FakeTasksRepository(empty: true), role: role);
@@ -159,6 +169,19 @@ void main() {
       await n.assignFromBlock(doc(), 't1', due: due, members: members);
       repo.failSave = true; // nếu bị gọi sẽ lỗi
       expect(await n.syncFromNote(doc()), 0);
+    });
+
+    test('người xem không kéo về được dù có việc gắn ghi chú đã đổi (repository không bị ghi)', () async {
+      final repo = FakeTasksRepository(empty: true);
+      final owner = make(repo);
+      await owner.read(tasksProvider.future);
+      final a = await owner.read(tasksProvider.notifier).assignFromBlock(doc(), 't1', due: due, members: members);
+      final viewer = make(repo, role: WorkspaceRole.viewer);
+      await viewer.read(tasksProvider.future);
+      final edited = doc(blocks: const [DocBlock(id: 't1', kind: DocBlockKind.task, text: 'Gửi báo giá', done: true)]);
+      expect(await viewer.read(tasksProvider.notifier).syncFromNote(edited), 0);
+      final fresh = make(repo);
+      expect((await fresh.read(tasksProvider.future)).byId(a.id)!.done, isFalse);
     });
 
     test('người xem không kéo về được (không ghi)', () async {

@@ -122,8 +122,9 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   }
 
   /// Giao việc cho khối [b]: mở sheet (điền sẵn nếu đã giao) rồi tạo/cập nhật việc có liên kết tới ghi chú.
-  Future<void> _assign(NoteDocument doc, DocBlock b, DayTask? existing) async {
-    if (doc.id.isEmpty) {
+  Future<void> _assign(NoteDocument doc, DocBlock b, DayTask? existing, {required bool persisted}) async {
+    // Ghi chú mới có mã ngay từ đầu nhưng chưa được lưu: việc gắn vào một ghi chú chưa tồn tại sẽ mồ côi nếu lưu thất bại.
+    if (!persisted) {
       _toast('Hãy lưu ghi chú trước khi giao việc.');
       return;
     }
@@ -238,7 +239,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                               members: members,
                               tz: tz,
                               labels: labels,
-                              onAssign: b.kind == DocBlockKind.task && canAssignTasks(role) ? () => _assign(doc, b, tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull) : null,
+                              onAssign: b.kind == DocBlockKind.task && canAssignTasks(role) ? () => _assign(doc, b, tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull, persisted: !(state?.isNew ?? true)) : null,
                               key: ValueKey(b.id),
                               block: b,
                               controller: _ctrlFor(b),

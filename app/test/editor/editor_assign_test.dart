@@ -154,6 +154,36 @@ void main() {
     expect(c.read(tasksProvider).value!.byId('k0')!.title, 'Phân công lại');
   });
 
+  testWidgets('hạn có giờ gần nửa đêm hiện đúng ngày theo múi giờ người xem (02:00 Việt Nam = hôm trước theo UTC)', (tester) async {
+    await pump(tester);
+    await tester.tap(find.byKey(const Key('assign-b5')));
+    await tester.pumpAndSettle();
+    await tapIn(tester, 'as-quick-tomorrow');
+    await tapIn(tester, 'as-time-toggle');
+    await tester.ensureVisible(find.byKey(const Key('as-time')));
+    await tester.tap(find.byKey(const Key('as-time')));
+    await tester.pumpAndSettle();
+    // Bộ chọn giờ ở chế độ nhập: nhập 02:00.
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(fields.evaluate().length - 2), '02');
+    await tester.enterText(fields.at(fields.evaluate().length - 1), '00');
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tapIn(tester, 'as-done');
+    await settle(tester);
+    expect(find.descendant(of: find.byKey(const Key('task-chip-b5')), matching: find.text('27/10')), findsOneWidget);
+  });
+
+  testWidgets('ghi chú chưa lưu (chưa có mã): báo hãy lưu trước, không mở sheet', (tester) async {
+    await pump(tester, args: const EditorArgs(start: 'checklist'));
+    final assignButtons = find.byWidgetPredicate((w) => w.key.toString().startsWith("[<'assign-"));
+    expect(assignButtons, findsWidgets);
+    await tester.tap(assignButtons.first);
+    await tester.pumpAndSettle();
+    expect(find.text('Hãy lưu ghi chú trước khi giao việc.'), findsOneWidget);
+    expect(find.text('Giao việc'), findsNothing, reason: 'không có sheet (chỉ có nhãn nút bị ẩn)');
+  });
+
   testWidgets('nút giao việc đủ 44dp và có tên cho trình đọc màn hình', (tester) async {
     final handle = tester.ensureSemantics();
     await pump(tester);

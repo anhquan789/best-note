@@ -69,6 +69,13 @@ void main() {
     expect(find.descendant(of: find.byKey(const Key('as-assignee-u2')), matching: find.byKey(const Key('as-radio-on'))), findsOneWidget);
   });
 
+  testWidgets('người đã giao nhưng không còn là thành viên: sheet chọn "Chưa giao" (không giữ mã lạ)', (tester) async {
+    final h = await open(tester, assignee: 'ghost');
+    expect(find.descendant(of: find.byKey(const Key('as-assignee-none')), matching: find.byKey(const Key('as-radio-on'))), findsOneWidget);
+    await tapKey(tester, 'as-done');
+    expect(h.result!.assigneeId, '');
+  });
+
   testWidgets('chọn người rồi Xong trả về người nhận, hạn (ngày) và không giờ; Hủy trả null', (tester) async {
     final a = await open(tester);
     await tapKey(tester, 'as-assignee-u3');
@@ -136,6 +143,10 @@ void main() {
     expect(find.descendant(of: find.byKey(const Key('as-assignee-u2')), matching: find.byKey(const Key('as-radio-on'))), findsOneWidget);
     await tester.tap(find.byKey(const Key('as-quick-tomorrow')));
     await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('as-time-toggle')));
+    await tester.tap(find.byKey(const Key('as-time-toggle')));
+    await tester.pump();
+    expect(find.byKey(const Key('as-time')), findsNothing, reason: 'chỉ xem: không bật được giờ');
     expect(find.byKey(const Key('as-done')), findsNothing);
     await tapKey(tester, 'as-close');
     expect(h.result, isNull);
