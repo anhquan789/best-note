@@ -25,6 +25,7 @@ class HourGrid extends StatelessWidget {
     this.selected,
     this.onSelectDay,
     this.onTapEvent,
+    this.onCreateRange,
   });
 
   final ScrollController controller;
@@ -49,6 +50,9 @@ class HourGrid extends StatelessWidget {
 
   /// Chạm một khối sự kiện (mở chi tiết).
   final ValueChanged<CalendarEvent>? onTapEvent;
+
+  /// Chạm ô trống (60 phút) hoặc kéo giữ lâu để tạo: ngày, phút bắt đầu, phút kết thúc (bội 15, trong [0, 1440]). null = chỉ xem.
+  final void Function(DateTime day, int startMinutes, int endMinutes)? onCreateRange;
 
   @override
   Widget build(BuildContext context) {
