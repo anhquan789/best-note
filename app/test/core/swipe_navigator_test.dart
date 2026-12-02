@@ -1,5 +1,4 @@
 import 'package:best_note/core/widgets/swipe_navigator.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
