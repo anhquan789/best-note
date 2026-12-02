@@ -96,4 +96,34 @@ abstract final class CalendarStrings {
   static const later = 'Để sau';
   static String deleteConflict(String remoteTitle) => 'Sự kiện vừa được sửa ở nơi khác (“$remoteTitle”). Bạn vẫn muốn xóa bản mới này?';
   static const deleteAnyway = 'Vẫn xóa';
+
+  // Màn Lặp (SCR-CAL-REPEAT)
+  static const repeatTitle = 'Lặp lại';
+  static const repeatNone = 'Không lặp';
+  static const repeatDaily = 'Hằng ngày';
+  static const repeatWeekly = 'Hằng tuần';
+  static const repeatMonthly = 'Hằng tháng';
+  static const repeatCustom = 'Tùy chỉnh';
+  static const repeatCustomHint = 'Mỗi 2 tuần, thứ Hai và thứ Tư…';
+  static String repeatOnWeekday(String dow) => 'Vào $dow';
+  static String repeatOnDay(int day) => 'Vào ngày $day mỗi tháng';
+  static const repeatEvery = 'Mỗi';
+  static const repeatUnitDay = 'Ngày';
+  static const repeatUnitWeek = 'Tuần';
+  static const repeatUnitMonth = 'Tháng';
+  static const repeatDecrease = 'Giảm';
+  static const repeatIncrease = 'Tăng';
+  static const repeatEnds = 'Kết thúc';
+  static const repeatEndNever = 'Không bao giờ';
+  static const repeatEndDate = 'Đến ngày';
+  static const repeatEndCount = 'Sau số lần';
+  static const repeatEndDateField = 'Ngày kết thúc';
+  static const repeatPlus1Month = '+1 tháng';
+  static const repeatPlus3Months = '+3 tháng';
+  static const repeatYearEnd = 'Hết năm';
+  static const repeatTimes = 'lần';
+  static const repeatNext = 'Các lần kế tiếp';
+  static const repeatDone = 'Xong';
+  static const repeatLocked = 'Bạn chỉ có quyền xem nên không đổi được kiểu lặp.';
+  static const repeatRawKept = 'Luật lặp này được giữ nguyên. Chọn một kiểu bên dưới để thay thế.';
 }
