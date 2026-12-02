@@ -104,3 +104,24 @@ class SheetField extends StatelessWidget {
     );
   }
 }
+
+/// Avatar tròn của thành viên (chữ cái đầu trên màu của người đó) dùng trong các sheet.
+class SheetAvatar extends StatelessWidget {
+  const SheetAvatar({super.key, required this.initial, required this.colorIndex, this.size = 40});
+  final String initial;
+  final int colorIndex;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: palette[colorIndex % palette.length], shape: BoxShape.circle),
+      child: Text(initial, style: ts(t.onColor, size * .42, w: FontWeight.w800)),
+    );
+  }
+}

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../share/share_note_sheet.dart';
 import '../share/share_strings.dart';
@@ -13,7 +15,15 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/editor_providers.dart';
+import '../../core/utils/calendar_labels.dart';
+import '../../data/models/day_task.dart';
+import '../../data/models/member.dart';
 import '../../data/providers/folders_providers.dart';
+import '../../data/providers/members_providers.dart';
+import '../../data/providers/tasks_providers.dart';
+import '../../data/repositories/tasks_repository.dart';
+import '../../data/tasks/note_tasks.dart';
+import '../calendar/assign_task_sheet.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../core/state/haptics.dart';
 
@@ -111,6 +121,35 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     await notifier.resolveConflict(keepMine: keepMine);
   }
 
+  /// Giao việc cho khối [b]: mở sheet (điền sẵn nếu đã giao) rồi tạo/cập nhật việc có liên kết tới ghi chú.
+  Future<void> _assign(NoteDocument doc, DocBlock b, DayTask? existing) async {
+    if (doc.id.isEmpty) {
+      _toast('Hãy lưu ghi chú trước khi giao việc.');
+      return;
+    }
+    final members = await ref.read(membersProvider.future);
+    if (!mounted) return;
+    final tz = ref.read(viewerTzProvider);
+    final today = ref.read(clockProvider)();
+    final r = await showAssignTaskSheet(
+      context,
+      taskTitle: b.text.trim().isEmpty ? 'Việc cần làm' : b.text.trim(),
+      members: members,
+      initialAssignee: existing?.assigneeId ?? '',
+      initialDue: existing?.dayIn(tz) ?? DateTime(today.year, today.month, today.day),
+      initialTimeMinutes: existing?.minutesIn(tz),
+      today: today,
+      canEdit: ref.read(currentRoleProvider).canEdit,
+      labels: ref.read(calendarLabelsProvider),
+    );
+    if (r == null || !mounted) return;
+    try {
+      await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id});
+    } on TaskException catch (e) {
+      if (mounted) _toast(e.message);
+    }
+  }
+
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
   void _focusLater(String id) => WidgetsBinding.instance.addPostFrameCallback((_) => _nodes[id]?.requestFocus());
@@ -122,6 +161,17 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final notifier = ref.read(editorProvider(widget.args).notifier);
+    final role = ref.watch(currentRoleProvider);
+    final tasksData = ref.watch(tasksProvider).asData?.value;
+    final members = ref.watch(membersProvider).asData?.value ?? const <Member>[];
+    final tz = ref.watch(viewerTzProvider);
+    final labels = ref.watch(calendarLabelsProvider);
+    // Ghi chú đổi (tích/đổi chữ) thì kéo trạng thái về các việc đã giao từ nó (chỉ khi danh sách việc đã tải).
+    ref.listen(editorProvider(widget.args), (prev, next) {
+      final d = next.asData?.value.doc;
+      if (d == null || d.id.isEmpty || identical(prev?.asData?.value.doc, d) || !ref.read(tasksProvider).hasValue) return;
+      unawaited(ref.read(tasksProvider.notifier).syncFromNote(d).then<void>((_) {}, onError: (Object _) {}));
+    });
 
     Widget? body;
     if (st.isLoading && !st.hasValue) {
@@ -184,6 +234,11 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                           const SizedBox(height: 12),
                           for (final b in doc.blocks)
                             _BlockRow(
+                              task: tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull,
+                              members: members,
+                              tz: tz,
+                              labels: labels,
+                              onAssign: b.kind == DocBlockKind.task && canAssignTasks(role) ? () => _assign(doc, b, tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull) : null,
                               key: ValueKey(b.id),
                               block: b,
                               controller: _ctrlFor(b),
@@ -340,8 +395,15 @@ class _Progress extends StatelessWidget {
 }
 
 class _BlockRow extends StatelessWidget {
-  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter});
+  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign});
   final DocBlock block;
+
+  /// Việc đã giao từ khối này (nếu có), thành viên để hiện người nhận, và nút giao việc (null = không có quyền / không phải khối việc).
+  final DayTask? task;
+  final List<Member> members;
+  final String tz;
+  final CalendarLabels labels;
+  final VoidCallback? onAssign;
   final TextEditingController controller;
   final FocusNode node;
   final bool canEdit;
@@ -400,6 +462,18 @@ class _BlockRow extends StatelessWidget {
               ),
             ),
           Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: field)),
+          if (task != null) _TaskChip(key: Key('task-chip-${block.id}'), task: task!, members: members, tz: tz, labels: labels),
+          if (onAssign != null)
+            Semantics(
+              button: true,
+              label: 'Giao việc',
+              child: GestureDetector(
+                key: Key('assign-${block.id}'),
+                behavior: HitTestBehavior.opaque,
+                onTap: onAssign,
+                child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon.sm('user', color: task?.assigneeId.isNotEmpty ?? false ? t.primary : t.ink3))),
+              ),
+            ),
         ]),
       ),
     );
@@ -497,6 +571,34 @@ class _ConflictDialog extends StatelessWidget {
           PillButton(label: 'Để sau', kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
         ]),
       ),
+    );
+  }
+}
+
+/// Thẻ nhỏ ở dòng việc: người được giao (chữ cái đầu) và ngày hạn theo lịch của người xem.
+class _TaskChip extends StatelessWidget {
+  const _TaskChip({super.key, required this.task, required this.members, required this.tz, required this.labels});
+  final DayTask task;
+  final List<Member> members;
+  final String tz;
+  final CalendarLabels labels;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final who = members.where((m) => m.id == task.assigneeId).firstOrNull;
+    final palette = t.eventColors;
+    return Container(
+      margin: const EdgeInsets.only(left: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        if (who != null) ...[
+          Container(width: 20, height: 20, alignment: Alignment.center, decoration: BoxDecoration(color: palette[who.colorIndex % palette.length], shape: BoxShape.circle), child: Text(who.initial, style: ts(t.onColor, 11, w: FontWeight.w800, h: 1))),
+          const SizedBox(width: 6),
+        ],
+        Text(labels.dayMonth(task.dayIn(tz)), style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
+      ]),
     );
   }
 }

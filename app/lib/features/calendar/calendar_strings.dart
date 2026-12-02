@@ -209,4 +209,15 @@ abstract final class CalendarStrings {
   static const deniedNote = 'Tên các mục có thể khác chút tùy phiên bản hệ điều hành.';
   static const deniedOpen = 'Mở Cài đặt';
   static const deniedStillOff = 'Thông báo vẫn đang tắt. Hãy bật rồi quay lại app.';
+
+  // Giao việc (DAY-ASSIGN)
+  static const assignTitle = 'Giao việc';
+  static const assignTo = 'Giao cho';
+  static const assignNone = 'Chưa giao';
+  static const assignDue = 'Hạn (hiện trên lịch)';
+  static const assignToday = 'Hôm nay';
+  static const assignTomorrow = 'Ngày mai';
+  static const assignNextWeek = 'Tuần sau';
+  static const assignTime = 'Đặt giờ';
+  static const assignLocked = 'Bạn chỉ có quyền xem hoặc bình luận nên không đổi được người được giao, hạn hay trạng thái.';
 }

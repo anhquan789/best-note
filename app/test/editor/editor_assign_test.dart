@@ -47,6 +47,13 @@ Future<ProviderContainer> pump(WidgetTester tester, {WorkspaceRole role = Worksp
   return c;
 }
 
+/// Chạm một điều khiển trong sheet (cuộn tới nó trước vì sheet có thể dài hơn màn hình).
+Future<void> tapIn(WidgetTester tester, String key) async {
+  await tester.ensureVisible(find.byKey(Key(key)));
+  await tester.tap(find.byKey(Key(key)));
+  await tester.pump();
+}
+
 Future<void> settle(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 500));
@@ -67,12 +74,12 @@ void main() {
     expect(find.byKey(const Key('assign-b1')), findsNothing);
   });
 
-  testWidgets('người bình luận và người xem không thấy nút giao việc', (tester) async {
-    for (final role in [WorkspaceRole.commenter, WorkspaceRole.viewer]) {
+  for (final role in [WorkspaceRole.commenter, WorkspaceRole.viewer]) {
+    testWidgets('${role.name} không thấy nút giao việc', (tester) async {
       await pump(tester, role: role);
-      expect(find.byKey(const Key('assign-b5')), findsNothing, reason: '$role');
-    }
-  });
+      expect(find.byKey(const Key('assign-b5')), findsNothing);
+    });
+  }
 
   testWidgets('giao việc: chọn người và hạn rồi Xong → việc có liên kết ghi chú, hiện thẻ người nhận + hạn ở dòng', (tester) async {
     final c = await pump(tester);
@@ -81,11 +88,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Giao việc'), findsOneWidget);
     expect(find.text('Phân công'), findsWidgets);
-    await tester.tap(find.byKey(const Key('as-assignee-u2')));
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('as-quick-tomorrow')));
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('as-done')));
+    await tapIn(tester, 'as-assignee-u2');
+    await tapIn(tester, 'as-quick-tomorrow');
+    await tapIn(tester, 'as-done');
     await settle(tester);
     final t = c.read(tasksProvider).value!.tasks.single;
     expect((t.title, t.assigneeId, t.noteId, t.blockId), ('Phân công', 'u2', 'n1', 'b5'));
@@ -99,16 +104,14 @@ void main() {
     final c = await pump(tester);
     await tester.tap(find.byKey(const Key('assign-b5')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('as-assignee-u2')));
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('as-done')));
+    await tapIn(tester, 'as-assignee-u2');
+    await tapIn(tester, 'as-done');
     await settle(tester);
     await tester.tap(find.byKey(const Key('assign-b5')));
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byKey(const Key('as-assignee-u2')), matching: find.byKey(const Key('as-radio-on'))), findsOneWidget);
-    await tester.tap(find.byKey(const Key('as-assignee-u3')));
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('as-done')));
+    await tapIn(tester, 'as-assignee-u3');
+    await tapIn(tester, 'as-done');
     await settle(tester);
     final tasks = c.read(tasksProvider).value!.tasks;
     expect(tasks, hasLength(1));
@@ -121,7 +124,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('assign-b5')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('as-done')));
+    await tapIn(tester, 'as-done');
     await settle(tester);
     expect(find.text('Hãy nhập nội dung việc trước khi giao.'), findsOneWidget);
     expect(c.read(tasksProvider).value!.tasks, isEmpty);
@@ -131,7 +134,7 @@ void main() {
     final c = await pump(tester);
     await tester.tap(find.byKey(const Key('assign-b5')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('as-done')));
+    await tapIn(tester, 'as-done');
     await settle(tester);
     expect(c.read(tasksProvider).value!.byId('k0')!.done, isFalse);
     // b5 là khối việc thứ hai trong n1; nút tích theo thứ tự: b4, b5, b6.
@@ -144,7 +147,7 @@ void main() {
     final c = await pump(tester);
     await tester.tap(find.byKey(const Key('assign-b5')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('as-done')));
+    await tapIn(tester, 'as-done');
     await settle(tester);
     await tester.enterText(find.widgetWithText(TextField, 'Phân công'), 'Phân công lại');
     await settle(tester);
