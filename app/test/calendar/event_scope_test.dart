@@ -1,3 +1,4 @@
+import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/calendar/recurrence_edit.dart';
@@ -16,6 +17,11 @@ import 'package:go_router/go_router.dart';
 import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
 
+class _Role extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
 final _first = DateTime.utc(2026, 10, 19, 2); // thứ Hai 19/10 09:00 giờ Việt Nam
 final _nov2 = DateTime.utc(2026, 11, 2, 2);
 final _today = DateTime(2026, 10, 26, 10, 40);
@@ -27,7 +33,7 @@ class H {
   final GoRouter router;
   final ProviderContainer container;
   final FakeCalendarRepository repo;
-  String get location => router.routerDelegate.currentConfiguration.uri.toString();
+  String get location => router.routerDelegate.currentConfiguration.last.matchedLocation;
   CalendarData get data => container.read(calendarProvider).value!;
 }
 
@@ -35,7 +41,8 @@ Future<H> open(WidgetTester tester, {bool edit = false, DateTime? at, bool dark 
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final repo = FakeCalendarRepository();
-  await repo.createEvent(event ?? series());
+  // Bản giả trì hoãn bằng Timer thật: phải chạy ngoài đồng hồ giả của testWidgets.
+  await tester.runAsync(() => repo.createEvent(event ?? series()));
   final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Center(child: Text('Trang lịch')))),
     GoRoute(
@@ -51,6 +58,7 @@ Future<H> open(WidgetTester tester, {bool edit = false, DateTime? at, bool dark 
     overrides: [
       calendarRepositoryProvider.overrideWithValue(repo),
       clockProvider.overrideWithValue(() => _today),
+      currentRoleProvider.overrideWith(_Role.new),
     ],
     child: Builder(builder: (context) {
       container = ProviderScope.containerOf(context);
@@ -251,6 +259,7 @@ void main() {
         await tester.tap(find.text('Lưu sự kiện'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 400)); // chờ hộp thoại hiện đủ (không chụp giữa chừng hiệu ứng)
         await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/event_scope_edit_${dark ? 'dark' : 'light'}.png'));
       });
     }
@@ -318,6 +327,7 @@ void main() {
         await tester.tap(find.text('Xóa').last);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 400)); // chờ hộp thoại hiện đủ (không chụp giữa chừng hiệu ứng)
         await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/event_scope_delete_${dark ? 'dark' : 'light'}.png'));
       });
     }

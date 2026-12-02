@@ -411,12 +411,17 @@ void main() {
     for (final raw in ['FREQ=DAILY;COUNT=200', 'FREQ=WEEKLY;BYDAY=MO;UNTIL=20261231T165959Z', 'FREQ=MONTHLY;BYDAY=2TU']) {
       testWidgets('dòng Lặp lại: mở sheet rồi bấm Xong không đụng gì thì giữ nguyên chuỗi luật gốc ($raw)', (tester) async {
         final rec = CalendarEvent.timed(id: 'rec', title: 'Họp', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: 'Asia/Ho_Chi_Minh', rrule: raw);
-        final h = await open(tester, 'rec', edit: true, repo: _Repo([rec]));
+        final repo = FakeCalendarRepository();
+        await tester.runAsync(() => repo.createEvent(rec));
+        final h = await open(tester, 'rec', edit: true, repo: repo);
         await tester.tap(find.byKey(const Key('edit-repeat-summary')));
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('repeat-done')));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Lưu sự kiện'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('scope-all')));
+        await tester.tap(find.byKey(const Key('scope-save')));
         await tester.pumpAndSettle();
         expect(h.container.read(calendarProvider).value!.eventById('rec')!.rrule, raw);
       });
@@ -424,7 +429,9 @@ void main() {
 
     testWidgets('dòng Lặp lại: đặt về Không lặp xóa luật và các lần bị loại của sự kiện lặp', (tester) async {
       final rec = CalendarEvent.timed(id: 'rec', title: 'Họp tuần', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: 'Asia/Ho_Chi_Minh', rrule: 'FREQ=WEEKLY;BYDAY=MO', exdates: [DateTime.utc(2026, 11, 2, 2)]);
-      final h = await open(tester, 'rec', edit: true, repo: _Repo([rec]));
+      final repo = FakeCalendarRepository();
+        await tester.runAsync(() => repo.createEvent(rec));
+        final h = await open(tester, 'rec', edit: true, repo: repo);
       expect(tester.widget<Text>(find.byKey(const Key('edit-repeat-summary'))).data, 'Mỗi Thứ Hai');
       await tester.tap(find.byKey(const Key('edit-repeat-summary')));
       await tester.pumpAndSettle();
@@ -433,6 +440,9 @@ void main() {
       await tester.tap(find.byKey(const Key('repeat-done')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('scope-all')));
+      await tester.tap(find.byKey(const Key('scope-save')));
       await tester.pumpAndSettle();
       final e = h.container.read(calendarProvider).value!.eventById('rec')!;
       expect(e.rrule, isNull);
