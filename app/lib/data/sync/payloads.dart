@@ -16,6 +16,9 @@ Map<String, Object?> taskPayload(DayTask t) => {
       if (t.dueDate != null) 'dueDate': _day(t.dueDate!),
       if (t.dueUtc != null) 'dueUtc': _utc(t.dueUtc!),
       if (t.tz != null) 'tz': t.tz,
+      'assigneeId': t.assigneeId,
+      'noteId': t.noteId,
+      'blockId': t.blockId,
     };
 
 Map<String, Object?> eventPayload(CalendarEvent e) => {

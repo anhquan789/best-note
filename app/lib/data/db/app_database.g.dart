@@ -3249,6 +3249,40 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $TaskRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _assigneeIdMeta = const VerificationMeta(
+    'assigneeId',
+  );
+  @override
+  late final GeneratedColumn<String> assigneeId = GeneratedColumn<String>(
+    'assignee_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _noteIdMeta = const VerificationMeta('noteId');
+  @override
+  late final GeneratedColumn<String> noteId = GeneratedColumn<String>(
+    'note_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _blockIdMeta = const VerificationMeta(
+    'blockId',
+  );
+  @override
+  late final GeneratedColumn<String> blockId = GeneratedColumn<String>(
+    'block_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -3323,6 +3357,9 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
   );
   @override
   List<GeneratedColumn> get $columns => [
+    assigneeId,
+    noteId,
+    blockId,
     id,
     title,
     done,
@@ -3343,6 +3380,24 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('assignee_id')) {
+      context.handle(
+        _assigneeIdMeta,
+        assigneeId.isAcceptableOrUnknown(data['assignee_id']!, _assigneeIdMeta),
+      );
+    }
+    if (data.containsKey('note_id')) {
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
+    }
+    if (data.containsKey('block_id')) {
+      context.handle(
+        _blockIdMeta,
+        blockId.isAcceptableOrUnknown(data['block_id']!, _blockIdMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -3392,6 +3447,18 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
   TaskRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return TaskRow(
+      assigneeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignee_id'],
+      )!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      blockId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}block_id'],
+      )!,
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -3430,6 +3497,10 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
 }
 
 class TaskRow extends DataClass implements Insertable<TaskRow> {
+  /// v6: người được giao và liên kết tới khối việc trong ghi chú (rỗng = chưa giao / việc tự do).
+  final String assigneeId;
+  final String noteId;
+  final String blockId;
   final String id;
   final String title;
   final bool done;
@@ -3438,6 +3509,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   final DateTime? dueUtc;
   final String? tz;
   const TaskRow({
+    required this.assigneeId,
+    required this.noteId,
+    required this.blockId,
     required this.id,
     required this.title,
     required this.done,
@@ -3449,6 +3523,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['assignee_id'] = Variable<String>(assigneeId);
+    map['note_id'] = Variable<String>(noteId);
+    map['block_id'] = Variable<String>(blockId);
     map['id'] = Variable<String>(id);
     map['title'] = Variable<String>(title);
     map['done'] = Variable<bool>(done);
@@ -3467,6 +3544,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
 
   TaskRowsCompanion toCompanion(bool nullToAbsent) {
     return TaskRowsCompanion(
+      assigneeId: Value(assigneeId),
+      noteId: Value(noteId),
+      blockId: Value(blockId),
       id: Value(id),
       title: Value(title),
       done: Value(done),
@@ -3487,6 +3567,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return TaskRow(
+      assigneeId: serializer.fromJson<String>(json['assigneeId']),
+      noteId: serializer.fromJson<String>(json['noteId']),
+      blockId: serializer.fromJson<String>(json['blockId']),
       id: serializer.fromJson<String>(json['id']),
       title: serializer.fromJson<String>(json['title']),
       done: serializer.fromJson<bool>(json['done']),
@@ -3500,6 +3583,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'assigneeId': serializer.toJson<String>(assigneeId),
+      'noteId': serializer.toJson<String>(noteId),
+      'blockId': serializer.toJson<String>(blockId),
       'id': serializer.toJson<String>(id),
       'title': serializer.toJson<String>(title),
       'done': serializer.toJson<bool>(done),
@@ -3511,6 +3597,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   }
 
   TaskRow copyWith({
+    String? assigneeId,
+    String? noteId,
+    String? blockId,
     String? id,
     String? title,
     bool? done,
@@ -3519,6 +3608,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     Value<DateTime?> dueUtc = const Value.absent(),
     Value<String?> tz = const Value.absent(),
   }) => TaskRow(
+    assigneeId: assigneeId ?? this.assigneeId,
+    noteId: noteId ?? this.noteId,
+    blockId: blockId ?? this.blockId,
     id: id ?? this.id,
     title: title ?? this.title,
     done: done ?? this.done,
@@ -3529,6 +3621,11 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   );
   TaskRow copyWithCompanion(TaskRowsCompanion data) {
     return TaskRow(
+      assigneeId: data.assigneeId.present
+          ? data.assigneeId.value
+          : this.assigneeId,
+      noteId: data.noteId.present ? data.noteId.value : this.noteId,
+      blockId: data.blockId.present ? data.blockId.value : this.blockId,
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       done: data.done.present ? data.done.value : this.done,
@@ -3542,6 +3639,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   @override
   String toString() {
     return (StringBuffer('TaskRow(')
+          ..write('assigneeId: $assigneeId, ')
+          ..write('noteId: $noteId, ')
+          ..write('blockId: $blockId, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('done: $done, ')
@@ -3554,12 +3654,25 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, title, done, revision, dueDate, dueUtc, tz);
+  int get hashCode => Object.hash(
+    assigneeId,
+    noteId,
+    blockId,
+    id,
+    title,
+    done,
+    revision,
+    dueDate,
+    dueUtc,
+    tz,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is TaskRow &&
+          other.assigneeId == this.assigneeId &&
+          other.noteId == this.noteId &&
+          other.blockId == this.blockId &&
           other.id == this.id &&
           other.title == this.title &&
           other.done == this.done &&
@@ -3570,6 +3683,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
 }
 
 class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
+  final Value<String> assigneeId;
+  final Value<String> noteId;
+  final Value<String> blockId;
   final Value<String> id;
   final Value<String> title;
   final Value<bool> done;
@@ -3579,6 +3695,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   final Value<String?> tz;
   final Value<int> rowid;
   const TaskRowsCompanion({
+    this.assigneeId = const Value.absent(),
+    this.noteId = const Value.absent(),
+    this.blockId = const Value.absent(),
     this.id = const Value.absent(),
     this.title = const Value.absent(),
     this.done = const Value.absent(),
@@ -3589,6 +3708,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     this.rowid = const Value.absent(),
   });
   TaskRowsCompanion.insert({
+    this.assigneeId = const Value.absent(),
+    this.noteId = const Value.absent(),
+    this.blockId = const Value.absent(),
     required String id,
     required String title,
     this.done = const Value.absent(),
@@ -3600,6 +3722,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   }) : id = Value(id),
        title = Value(title);
   static Insertable<TaskRow> custom({
+    Expression<String>? assigneeId,
+    Expression<String>? noteId,
+    Expression<String>? blockId,
     Expression<String>? id,
     Expression<String>? title,
     Expression<bool>? done,
@@ -3610,6 +3735,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (assigneeId != null) 'assignee_id': assigneeId,
+      if (noteId != null) 'note_id': noteId,
+      if (blockId != null) 'block_id': blockId,
       if (id != null) 'id': id,
       if (title != null) 'title': title,
       if (done != null) 'done': done,
@@ -3622,6 +3750,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   }
 
   TaskRowsCompanion copyWith({
+    Value<String>? assigneeId,
+    Value<String>? noteId,
+    Value<String>? blockId,
     Value<String>? id,
     Value<String>? title,
     Value<bool>? done,
@@ -3632,6 +3763,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     Value<int>? rowid,
   }) {
     return TaskRowsCompanion(
+      assigneeId: assigneeId ?? this.assigneeId,
+      noteId: noteId ?? this.noteId,
+      blockId: blockId ?? this.blockId,
       id: id ?? this.id,
       title: title ?? this.title,
       done: done ?? this.done,
@@ -3646,6 +3780,15 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (assigneeId.present) {
+      map['assignee_id'] = Variable<String>(assigneeId.value);
+    }
+    if (noteId.present) {
+      map['note_id'] = Variable<String>(noteId.value);
+    }
+    if (blockId.present) {
+      map['block_id'] = Variable<String>(blockId.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -3676,6 +3819,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   @override
   String toString() {
     return (StringBuffer('TaskRowsCompanion(')
+          ..write('assigneeId: $assigneeId, ')
+          ..write('noteId: $noteId, ')
+          ..write('blockId: $blockId, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('done: $done, ')
@@ -7481,6 +7627,9 @@ typedef $$EventRowsTableProcessedTableManager =
       PrefetchHooks Function()
     >;
 typedef $$TaskRowsTableCreateCompanionBuilder = TaskRowsCompanion Function({
+  Value<String> assigneeId,
+  Value<String> noteId,
+  Value<String> blockId,
   required String id,
   required String title,
   Value<bool> done,
@@ -7491,6 +7640,9 @@ typedef $$TaskRowsTableCreateCompanionBuilder = TaskRowsCompanion Function({
   Value<int> rowid,
 });
 typedef $$TaskRowsTableUpdateCompanionBuilder = TaskRowsCompanion Function({
+  Value<String> assigneeId,
+  Value<String> noteId,
+  Value<String> blockId,
   Value<String> id,
   Value<String> title,
   Value<bool> done,
@@ -7510,6 +7662,21 @@ class $$TaskRowsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get assigneeId => $composableBuilder(
+    column: $table.assigneeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get noteId => $composableBuilder(
+    column: $table.noteId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get blockId => $composableBuilder(
+    column: $table.blockId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -7555,6 +7722,21 @@ class $$TaskRowsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get assigneeId => $composableBuilder(
+    column: $table.assigneeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get noteId => $composableBuilder(
+    column: $table.noteId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get blockId => $composableBuilder(
+    column: $table.blockId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -7600,6 +7782,17 @@ class $$TaskRowsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get assigneeId => $composableBuilder(
+    column: $table.assigneeId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get noteId =>
+      $composableBuilder(column: $table.noteId, builder: (column) => column);
+
+  GeneratedColumn<String> get blockId =>
+      $composableBuilder(column: $table.blockId, builder: (column) => column);
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -7650,6 +7843,9 @@ class $$TaskRowsTableTableManager
               $$TaskRowsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> assigneeId = const Value.absent(),
+                Value<String> noteId = const Value.absent(),
+                Value<String> blockId = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<bool> done = const Value.absent(),
@@ -7659,6 +7855,9 @@ class $$TaskRowsTableTableManager
                 Value<String?> tz = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TaskRowsCompanion(
+                assigneeId: assigneeId,
+                noteId: noteId,
+                blockId: blockId,
                 id: id,
                 title: title,
                 done: done,
@@ -7670,6 +7869,9 @@ class $$TaskRowsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String> assigneeId = const Value.absent(),
+                Value<String> noteId = const Value.absent(),
+                Value<String> blockId = const Value.absent(),
                 required String id,
                 required String title,
                 Value<bool> done = const Value.absent(),
@@ -7679,6 +7881,9 @@ class $$TaskRowsTableTableManager
                 Value<String?> tz = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TaskRowsCompanion.insert(
+                assigneeId: assigneeId,
+                noteId: noteId,
+                blockId: blockId,
                 id: id,
                 title: title,
                 done: done,

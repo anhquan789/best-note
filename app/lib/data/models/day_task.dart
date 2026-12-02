@@ -41,17 +41,17 @@ class DayTask {
   }
 
   DayTask copyWith({String? title, bool? done, int? revision, String? assigneeId, String? noteId, String? blockId}) => hasTime
-      ? DayTask.timed(id: id, title: title ?? this.title, dueUtc: dueUtc!, tz: tz!, done: done ?? this.done, revision: revision ?? this.revision)
-      : DayTask.dated(id: id, title: title ?? this.title, dueDate: dueDate!, done: done ?? this.done, revision: revision ?? this.revision);
+      ? DayTask.timed(id: id, title: title ?? this.title, dueUtc: dueUtc!, tz: tz!, done: done ?? this.done, revision: revision ?? this.revision, assigneeId: assigneeId ?? this.assigneeId, noteId: noteId ?? this.noteId, blockId: blockId ?? this.blockId)
+      : DayTask.dated(id: id, title: title ?? this.title, dueDate: dueDate!, done: done ?? this.done, revision: revision ?? this.revision, assigneeId: assigneeId ?? this.assigneeId, noteId: noteId ?? this.noteId, blockId: blockId ?? this.blockId);
 
   /// Đặt giờ [minutes] (đồng hồ của người xem [viewerTz]) trên ngày hạn hiện tại của người xem; việc thành dạng có giờ với tz = [viewerTz].
   DayTask withTime(int minutes, String viewerTz) {
     final d = dayIn(viewerTz);
-    return DayTask.timed(id: id, title: title, dueUtc: utcFromWall(DateTime(d.year, d.month, d.day, minutes ~/ 60, minutes % 60), viewerTz), tz: viewerTz, done: done, revision: revision);
+    return DayTask.timed(id: id, title: title, dueUtc: utcFromWall(DateTime(d.year, d.month, d.day, minutes ~/ 60, minutes % 60), viewerTz), tz: viewerTz, done: done, revision: revision, assigneeId: assigneeId, noteId: noteId, blockId: blockId);
   }
 
   /// Bỏ giờ: giữ ngày hạn theo lịch của người xem, thành dạng chỉ có ngày.
-  DayTask withoutTime(String viewerTz) => hasTime ? DayTask.dated(id: id, title: title, dueDate: dayIn(viewerTz), done: done, revision: revision) : this;
+  DayTask withoutTime(String viewerTz) => hasTime ? DayTask.dated(id: id, title: title, dueDate: dayIn(viewerTz), done: done, revision: revision, assigneeId: assigneeId, noteId: noteId, blockId: blockId) : this;
 }
 
 /// Việc đã tải về máy trong khoảng [from, to] (cùng khoảng với lịch, ±2 tháng quanh hôm nay) cộng việc vừa tạo trong phiên.
