@@ -75,6 +75,9 @@ class CalendarEvent {
     return [for (final u in expandTimed(rule, startUtc: startUtc!, tz: tz!, fromUtc: from, toUtc: to, exdates: exdates, limit: limit)) _occurrence(u)];
   }
 
+  /// Bản xem của MỘT lần xảy ra bắt đầu tại [start] (UTC; cả ngày: ngày thuần): thời gian đã dời, `isOccurrence` = true.
+  CalendarEvent asOccurrence(DateTime start) => throw UnimplementedError();
+
   bool get allDay => startDate != null;
 
   /// Bản sao đổi tên, màu, ghi chú gắn hoặc revision (giữ nguyên dạng cả ngày/có giờ và thời gian).

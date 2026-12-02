@@ -23,8 +23,11 @@ import 'calendar_strings.dart';
 /// thanh Sửa/Xóa (editor+), xóa có Hoàn tác. Trạng thái: loading, không tìm thấy, ngoại tuyến, chỉ xem.
 /// TODO(M4): lặp (RRULE) và phạm vi sửa/xóa, người tham gia, địa điểm/liên kết họp, ghi chú sự kiện, chia sẻ, nhân bản, lời nhắc.
 class CalendarEventPage extends ConsumerWidget {
-  const CalendarEventPage({super.key, required this.eventId});
+  const CalendarEventPage({super.key, required this.eventId, this.occurrenceStart});
   final String eventId;
+
+  /// Lần xảy ra đang xem/sửa (UTC) khi mở từ sự kiện lặp; null = chính sự kiện.
+  final DateTime? occurrenceStart;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
