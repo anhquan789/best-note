@@ -70,6 +70,7 @@ Future<Harness> open(
   CalendarRepository? repo,
   DateTime? now,
   ReminderPermission permission = ReminderPermission.granted,
+  bool remindersAvailable = true,
 }) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -89,7 +90,7 @@ Future<Harness> open(
       clockProvider.overrideWithValue(() => now ?? _today),
       offlineProvider.overrideWith(() => _Offline(offline)),
       currentRoleProvider.overrideWith(() => _Role(role)),
-      reminderPermissionServiceProvider.overrideWithValue(FakeReminderPermissionService(permission)),
+      if (remindersAvailable) reminderPermissionServiceProvider.overrideWithValue(FakeReminderPermissionService(permission)) else allowFakeRemindersProvider.overrideWithValue(false),
     ],
     child: Builder(builder: (context) {
       container = ProviderScope.containerOf(context);
@@ -556,6 +557,15 @@ void main() {
       await tester.tap(find.text('Lưu sự kiện'));
       await tester.pumpAndSettle();
       expect(h.container.read(calendarProvider).value!.eventById('e2')!.reminders, [10]);
+    });
+
+    testWidgets('lời nhắc chưa khả dụng (không có bộ lập lịch thật ở release): dòng ghi rõ "Chưa khả dụng" và không mở sheet', (tester) async {
+      await open(tester, 'e2', edit: true, remindersAvailable: false);
+      expect(tester.widget<Text>(find.byKey(const Key('edit-reminders-summary'))).data, 'Chưa khả dụng');
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('rm-done')), findsNothing);
+      expect(find.byKey(const Key('rm-close')), findsNothing);
     });
 
     testWidgets('đã có quyền, hoặc bỏ hết lời nhắc: không hiện màn giải thích', (tester) async {
