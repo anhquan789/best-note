@@ -118,6 +118,24 @@ void main() {
     expect(h.result, isFalse);
   });
 
+  testWidgets('thoát màn "đang tắt" bằng cử chỉ quay lại (không có kết quả) → false, không coi là đã bật', (tester) async {
+    final s = FakeReminderPermissionService(ReminderPermission.permanentlyDenied);
+    final h = await run(tester, s);
+    await Navigator.of(tester.element(find.byKey(const Key('notif-denied')))).maybePop();
+    await tester.pumpAndSettle();
+    expect(h.done, isTrue);
+    expect(h.result, isFalse);
+  });
+
+  testWidgets('thoát màn giải thích bằng cử chỉ quay lại → false và không hỏi hệ điều hành', (tester) async {
+    final s = FakeReminderPermissionService(ReminderPermission.notDetermined, onRequest: ReminderPermission.granted);
+    final h = await run(tester, s);
+    await Navigator.of(tester.element(find.byKey(const Key('notif-primer')))).maybePop();
+    await tester.pumpAndSettle();
+    expect(h.result, isFalse);
+    expect(s.requestCalls, 0);
+  });
+
   testWidgets('dịch vụ quyền lỗi khi đọc: coi như chưa hỏi (hiện primer), không sập', (tester) async {
     final s = FakeReminderPermissionService(ReminderPermission.granted, statusThrows: true);
     await run(tester, s);
