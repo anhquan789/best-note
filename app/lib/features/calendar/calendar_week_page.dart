@@ -179,6 +179,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                 child: loaded
                     ? HourGrid(
                         onTapEvent: (e) => context.push(eventPathOf(e)),
+                        onCreateRange: canEdit ? (d, s, e) => showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s) : null,
                         controller: _scroll,
                         days: days,
                         events: events,

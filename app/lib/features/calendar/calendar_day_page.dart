@@ -162,7 +162,7 @@ class _DayViewState extends ConsumerState<_DayView> {
               _Summary(day: _selected, today: _today, events: events, loaded: loaded, isEmpty: calendar!.events.isEmpty, tz: tz, labels: labels, nowMinutes: _nowMinutes()),
               Expanded(
                 child: loaded
-                    ? HourGrid(onTapEvent: (e) => context.push(eventPathOf(e)), controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes())
+                    ? HourGrid(onTapEvent: (e) => context.push(eventPathOf(e)), onCreateRange: canEdit ? (d, s, e) => showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s) : null, controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes())
                     : const SizedBox.shrink(),
               ),
             ],
