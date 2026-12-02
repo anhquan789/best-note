@@ -84,7 +84,7 @@ void main() {
     });
 
     test('đang khóa thì nội dung phải được ẩn trong màn hình đa nhiệm; mở khóa thì không cần ẩn (trừ khi người dùng bật ẩn luôn)', () async {
-      final c = make();
+      final c = make(timeout: LockTimeout.fifteenMinutes);
       expect(c.shouldObscureSnapshot, isTrue);
       await c.unlock();
       expect(c.shouldObscureSnapshot, isFalse);
