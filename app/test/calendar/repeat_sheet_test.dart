@@ -60,7 +60,7 @@ void main() {
     for (final k in ['none', 'daily', 'weekly', 'monthly', 'custom']) {
       expect(find.byKey(Key('repeat-opt-$k')), findsOneWidget, reason: k);
     }
-    expect(tester.getSemantics(find.byKey(const Key('repeat-opt-none'))).flagsCollection.isChecked, isNotNull);
+    expect(find.byKey(const Key('repeat-radio-on')), findsOneWidget);
     expect(sentence(tester), 'Không lặp');
     expect(find.byKey(const Key('repeat-done')), findsOneWidget);
     expect(find.byKey(const Key('repeat-cancel')), findsOneWidget);
@@ -71,7 +71,7 @@ void main() {
     await open(tester);
     await tapKey(tester, 'repeat-opt-weekly');
     expect(sentence(tester), 'Mỗi Thứ Hai');
-    expect(find.byKey(const Key('repeat-preview-chip')), findsNWidgets(6));
+    expect(find.byWidgetPredicate((w) => w.key.toString().startsWith("[<'repeat-preview-")), findsNWidgets(6));
     expect(find.text('2/11'), findsOneWidget);
     expect(find.text('7/12'), findsOneWidget);
   });
@@ -121,7 +121,7 @@ void main() {
       await tapKey(tester, 'repeat-count-minus');
     }
     expect(tester.widget<Text>(find.byKey(const Key('repeat-count-value'))).data, '2');
-    expect(find.byKey(const Key('repeat-preview-chip')), findsNWidgets(2));
+    expect(find.byWidgetPredicate((w) => w.key.toString().startsWith("[<'repeat-preview-")), findsNWidgets(2));
   });
 
   testWidgets('kết thúc: đến ngày, các nút nhanh +1 tháng và hết năm', (tester) async {
