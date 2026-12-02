@@ -177,6 +177,29 @@ void calendarContract(String label, CalendarRepository Function() factory) {
       });
     });
 
+    group('lời nhắc', () {
+      CalendarEvent withReminders(String id, List<int> r) => CalendarEvent.timed(id: id, title: 'Họp', startUtc: DateTime.utc(2026, 11, 20, 2), endUtc: DateTime.utc(2026, 11, 20, 3), tz: 'Asia/Ho_Chi_Minh', reminders: r);
+
+      test('tạo rồi tải: giữ nguyên danh sách và thứ tự lời nhắc', () async {
+        await repo.createEvent(withReminders('a', [10, 60, 1440]));
+        expect((await _events(repo)).single.reminders, [10, 60, 1440]);
+      });
+      test('sửa và xóa sạch lời nhắc', () async {
+        final v1 = await repo.createEvent(withReminders('a', [10]));
+        final v2 = await repo.updateEvent(v1.copyWith(reminders: const [0, 30]));
+        expect(v2.reminders, [0, 30]);
+        await repo.updateEvent(v2.copyWith(reminders: const []));
+        expect((await _events(repo)).single.reminders, isEmpty);
+      });
+      test('sự kiện cả ngày và tạo lại cùng id không ghi đè', () async {
+        await repo.createEvent(CalendarEvent.allDay(id: 'd', title: 'x', startDate: DateTime.utc(2026, 11, 20), reminders: const [0]));
+        expect((await _events(repo)).single.reminders, [0]);
+        await repo.createEvent(withReminders('a', [10]));
+        await repo.createEvent(withReminders('a', [999]));
+        expect((await _events(repo)).firstWhere((e) => e.id == 'a').reminders, [10]);
+      });
+    });
+
     group('applyScoped (sửa/xóa theo phạm vi, nguyên tử)', () {
       final nov16 = DateTime.utc(2026, 11, 16, 2);
       var n = 0;
