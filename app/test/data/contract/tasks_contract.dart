@@ -117,5 +117,40 @@ void tasksContract(String label, TasksRepository Function() factory) {
       await repo.create(DayTask.dated(id: 'sau', title: 'x', dueDate: DateTime.utc(2027, 3, 1)));
       expect([for (final t in await _load(repo)) t.id], ['trong']);
     });
+
+    group('người nhận và liên kết ghi chú', () {
+      DayTask linked(String id, {String assignee = 'u2', String note = 'n1', String block = 't1'}) => DayTask.dated(id: id, title: 'Việc', dueDate: DateTime.utc(2026, 11, 20), assigneeId: assignee, noteId: note, blockId: block);
+
+      test('tạo rồi tải: giữ người nhận, ghi chú và khối (dạng chỉ-có-ngày và có giờ)', () async {
+        await repo.create(linked('a'));
+        await repo.create(DayTask.timed(id: 'b', title: 'Có giờ', dueUtc: DateTime.utc(2026, 11, 20, 8), tz: 'Asia/Ho_Chi_Minh', assigneeId: 'u3', noteId: 'n2', blockId: 't9'));
+        final all = {for (final t in await _load(repo)) t.id: t};
+        expect((all['a']!.assigneeId, all['a']!.noteId, all['a']!.blockId), ('u2', 'n1', 't1'));
+        expect((all['b']!.assigneeId, all['b']!.noteId, all['b']!.blockId), ('u3', 'n2', 't9'));
+      });
+      test('đổi và bỏ người nhận khi sửa', () async {
+        final v1 = await repo.create(linked('a'));
+        final v2 = await repo.update(v1.copyWith(assigneeId: 'u3'));
+        expect(v2.assigneeId, 'u3');
+        await repo.update(v2.copyWith(assigneeId: ''));
+        final t = (await _load(repo)).single;
+        expect(t.assigneeId, '');
+        expect((t.noteId, t.blockId), ('n1', 't1'));
+      });
+      test('tạo lại cùng id không ghi đè người nhận đã lưu', () async {
+        await repo.create(linked('a'));
+        await repo.create(linked('a', assignee: 'u9', note: 'nX', block: 'tX'));
+        final t = (await _load(repo)).single;
+        expect((t.assigneeId, t.noteId, t.blockId), ('u2', 'n1', 't1'));
+      });
+      test('đổi giờ/bỏ giờ (đổi dạng) giữ nguyên người nhận và liên kết', () async {
+        final v1 = await repo.create(linked('a'));
+        final v2 = await repo.update(v1.withTime(540, 'Asia/Ho_Chi_Minh'));
+        expect((v2.assigneeId, v2.noteId, v2.blockId), ('u2', 'n1', 't1'));
+        await repo.update(v2.withoutTime('Asia/Ho_Chi_Minh'));
+        final t = (await _load(repo)).single;
+        expect((t.assigneeId, t.noteId, t.blockId), ('u2', 'n1', 't1'));
+      });
+    });
   });
 }

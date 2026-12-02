@@ -17,6 +17,9 @@ class TasksDao {
         dueDate: Value(t.dueDate),
         dueUtc: Value(t.dueUtc),
         tz: Value(t.tz),
+        assigneeId: Value(t.assigneeId),
+        noteId: Value(t.noteId),
+        blockId: Value(t.blockId),
       ));
 
   Future<DayTask?> byId(String id) async {
@@ -39,6 +42,6 @@ class TasksDao {
   List<OrderClauseGenerator<$TaskRowsTable>> get _order => [(t) => OrderingTerm.asc(coalesce([t.dueUtc, t.dueDate])), (t) => OrderingTerm.asc(t.id)];
 
   DayTask _toModel(TaskRow r) => r.dueUtc != null
-      ? DayTask.timed(id: r.id, title: r.title, dueUtc: r.dueUtc!.toUtc(), tz: r.tz!, done: r.done, revision: r.revision)
-      : DayTask.dated(id: r.id, title: r.title, dueDate: r.dueDate!.toUtc(), done: r.done, revision: r.revision);
+      ? DayTask.timed(id: r.id, title: r.title, dueUtc: r.dueUtc!.toUtc(), tz: r.tz!, done: r.done, revision: r.revision, assigneeId: r.assigneeId, noteId: r.noteId, blockId: r.blockId)
+      : DayTask.dated(id: r.id, title: r.title, dueDate: r.dueDate!.toUtc(), done: r.done, revision: r.revision, assigneeId: r.assigneeId, noteId: r.noteId, blockId: r.blockId);
 }

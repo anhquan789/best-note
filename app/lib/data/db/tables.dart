@@ -142,6 +142,11 @@ class TaskRows extends Table {
   @override
   String get tableName => 'tasks';
 
+  /// v6: người được giao và liên kết tới khối việc trong ghi chú (rỗng = chưa giao / việc tự do).
+  TextColumn get assigneeId => text().withDefault(const Constant(''))();
+  TextColumn get noteId => text().withDefault(const Constant(''))();
+  TextColumn get blockId => text().withDefault(const Constant(''))();
+
   TextColumn get id => text()();
   TextColumn get title => text()();
   BoolColumn get done => boolean().withDefault(const Constant(false))();
