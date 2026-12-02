@@ -119,6 +119,13 @@ void main() {
       expect(occurrenceFromQuery(Uri.parse('/calendar/event/a')), isNull);
       expect(occurrenceFromQuery(Uri.parse('/calendar/event/a?at=abc')), isNull);
     });
+    test('eventPathOf: sự kiện gốc không kèm lần; một lần xảy ra (có giờ hoặc cả ngày) kèm đúng mốc', () {
+      expect(eventPathOf(series()), '/calendar/event/ser');
+      expect(eventPathOf(series().asOccurrence(_nov2)), eventPath('ser', at: _nov2));
+      expect(eventPathOf(series().asOccurrence(_nov2), edit: true), eventPath('ser', at: _nov2, edit: true));
+      final d = CalendarEvent.allDay(id: 'd', title: 'x', startDate: DateTime.utc(2026, 10, 19), rrule: 'FREQ=WEEKLY').asOccurrence(DateTime.utc(2026, 11, 2));
+      expect(occurrenceFromQuery(Uri.parse(eventPathOf(d))), DateTime.utc(2026, 11, 2));
+    });
     test('asOccurrence: dời giờ bắt đầu/kết thúc theo lần xảy ra và đánh dấu isOccurrence; cả ngày dời theo ngày', () {
       final o = series().asOccurrence(_nov2);
       expect((o.startUtc, o.endUtc, o.isOccurrence), (_nov2, _nov2.add(const Duration(hours: 1)), true));
@@ -253,6 +260,24 @@ void main() {
       expect(h.data.events.where((e) => e.title == 'Họp dời'), isEmpty);
     });
 
+    testWidgets('xung đột rồi "Giữ bản của tôi": áp dụng lại ĐÚNG phạm vi đã chọn, không hỏi lại', (tester) async {
+      final h = await open(tester, edit: true);
+      h.repo.simulateRemoteEdit('ser', title: 'Người khác sửa');
+      await tester.enterText(find.byType(TextField), 'Họp dời');
+      await tester.pump();
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tapKey(tester, 'scope-save');
+      await settle(tester);
+      expect(find.text('Sự kiện đã được sửa ở nơi khác'), findsOneWidget);
+      await tester.tap(find.text('Giữ bản của tôi'));
+      await settle(tester);
+      expect(find.text('Áp dụng thay đổi cho…'), findsNothing);
+      expect(h.data.eventById('ser')!.exdates.map((d) => d.toUtc()), [_nov2]);
+      expect(h.data.events.where((e) => e.title == 'Họp dời'), hasLength(1));
+    });
+
     for (final dark in [false, true]) {
       testWidgets('golden hộp thoại phạm vi ${dark ? 'tối' : 'sáng'}', (tester) async {
         await open(tester, edit: true, dark: dark);
@@ -319,6 +344,30 @@ void main() {
       await tester.tap(find.widgetWithText(GestureDetector, 'Xóa').last);
       await settle(tester);
       expect(h2.data.eventById('ser'), isNull);
+    });
+
+    testWidgets('dải các lần kế tiếp: chỉ lần này gạch đúng một thẻ; từ đây trở đi gạch tất cả', (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Xóa').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      int struck() => tester.widgetList<Text>(find.descendant(of: find.byKey(const Key('delete-strip')), matching: find.byType(Text))).where((t) => t.style?.decoration == TextDecoration.lineThrough).length;
+      expect(struck(), 2, reason: 'một thẻ = hai dòng chữ (thứ, ngày)');
+      await tapKey(tester, 'scope-future');
+      expect(struck(), 12);
+      await tapKey(tester, 'scope-this');
+      expect(struck(), 2);
+    });
+
+    testWidgets('xóa sự kiện lặp: thông báo đã xóa nhưng không có Hoàn tác', (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Xóa').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.widgetWithText(GestureDetector, 'Xóa').last);
+      await settle(tester);
+      expect(find.text('Đã xóa “Họp tuần”'), findsOneWidget);
+      expect(find.text('Hoàn tác'), findsNothing);
     });
 
     for (final dark in [false, true]) {
