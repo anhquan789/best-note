@@ -18,6 +18,7 @@ import '../../data/repositories/calendar_repository.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'widgets/hour_grid.dart';
+import '../../core/widgets/swipe_navigator.dart';
 import 'event_change.dart';
 import 'event_paths.dart';
 
@@ -178,7 +179,12 @@ class _WeekViewState extends ConsumerState<_WeekView> {
               if (!loaded) note('cloud_off', 'Tuần này chưa được tải về máy. Cần mạng để xem.') else if (calendar!.events.isEmpty) note('calendar', 'Tuần này chưa có sự kiện — chạm nút + để tạo.'),
               Expanded(
                 child: loaded
-                    ? HourGrid(
+                    ? SwipeNavigator(
+                        onStep: (n) => setState(() {
+                          _selected = addDays(_selected, 7 * n);
+                          _scrolled = false;
+                        }),
+                        child: HourGrid(
                         onTapEvent: (e) => context.push(eventPathOf(e)),
                         onCreateRange: canEdit ? (d, s, e) => showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s) : null,
                         onChangeEvent: canEdit ? (ev, d, s, e) => saveDraggedTimes(context, ref, ev, d, s, e) : null,
@@ -193,7 +199,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                         dense: true,
                         selected: _selected,
                         onSelectDay: (d) => context.go('/calendar/day?d=${dateKey(d)}'),
-                      )
+                      ))
                     : const SizedBox.shrink(),
               ),
             ],
