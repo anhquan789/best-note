@@ -14,7 +14,10 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
+import '../../data/calendar/repeat_draft.dart';
 import 'calendar_strings.dart';
+import 'repeat_sheet.dart';
+import 'repeat_text.dart';
 
 /// SCR-CAL-EDIT — sửa sự kiện: tên, cả ngày, ngày, giờ bắt đầu/kết thúc (theo múi giờ của bạn), màu. Hỏi trước khi bỏ thay đổi.
 /// TODO(M4): múi giờ của sự kiện, lặp (và hộp thoại phạm vi), người tham gia, địa điểm, lời nhắc, tạo ghi chú sự kiện.
@@ -61,6 +64,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   late int _endDayOffset; // số ngày từ ngày bắt đầu tới ngày kết thúc (sự kiện qua nửa đêm)
   late int _span; // số ngày của sự kiện cả ngày nhiều ngày (1 = một ngày)
   late int _color;
+  String? _rrule; // luật lặp đang chọn (null = không lặp)
   late final String _snapshot;
   late int _baseRevision; // revision lúc mở form: gửi kèm khi lưu để phát hiện người khác đã sửa trước
   bool _busy = false;
@@ -74,6 +78,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     _baseRevision = e.revision;
     _title.text = e.title;
     _color = e.colorIndex;
+    _rrule = e.isRecurring ? e.rrule : null;
     _allDay = e.allDay;
     final (first, last) = e.daySpan(_tz);
     _date = first;
@@ -98,7 +103,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     super.dispose();
   }
 
-  String get _signature => '${_title.text}|$_allDay|${dateKey(_date)}|$_start|$_end|$_endDayOffset|$_color';
+  String get _signature => '${_title.text}|$_allDay|${dateKey(_date)}|$_start|$_end|$_endDayOffset|$_color|${_rrule ?? ''}';
   bool get _dirty => _signature != _snapshot;
 
   DateTime _instant(DateTime day, int minutes) => utcFromWall(DateTime(day.year, day.month, day.day, minutes ~/ 60, minutes % 60), _tz);
@@ -110,15 +115,21 @@ class _EditFormState extends ConsumerState<_EditForm> {
   CalendarEvent _build() {
     final e = widget.event;
     if (_allDay) {
-      return CalendarEvent.allDay(id: e.id, title: _title.text.trim(), startDate: _date, endDate: addDays(_date, e.allDay ? _span - 1 : 0), colorIndex: _color, noteId: e.noteId, revision: _baseRevision);
+      return CalendarEvent.allDay(id: e.id, title: _title.text.trim(), startDate: _date, endDate: addDays(_date, e.allDay ? _span - 1 : 0), colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates);
     }
     // Giữ múi giờ gốc của sự kiện; sự kiện cả ngày chuyển thành có giờ thì dùng múi giờ của người xem.
-    return CalendarEvent.timed(id: e.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: e.tz ?? _tz, colorIndex: _color, noteId: e.noteId, revision: _baseRevision);
+    return CalendarEvent.timed(id: e.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: e.tz ?? _tz, colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates);
   }
 
   Future<void> _pickDate() async {
     final picked = await showDatePicker(context: context, initialDate: _date, firstDate: DateTime(2000), lastDate: DateTime(2100));
     if (picked != null) setState(() => _date = dayOf(picked));
+  }
+
+  Future<void> _pickRepeat() async {
+    final labels = ref.read(calendarLabelsProvider);
+    final picked = await showRepeatSheet(context, initial: RepeatDraft.fromRule(_rrule, _date), canEdit: ref.read(currentRoleProvider).canEdit, labels: labels);
+    if (picked != null && picked.dirty && mounted) setState(() => _rrule = picked.toRrule());
   }
 
   Future<void> _pickTime({required bool start}) async {
@@ -358,6 +369,15 @@ class _EditFormState extends ConsumerState<_EditForm> {
                           ),
                           if (_rangeBad) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: Text(CalendarStrings.endAfterStart, style: ts(t.danger, 12))),
                         ],
+                        row(
+                          label: CalendarStrings.repeatTitle,
+                          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                            AppIcon.sm('repeat', color: t.ink3),
+                            const SizedBox(width: 8),
+                            Flexible(child: Text(repeatSentence(RepeatDraft.fromRule(_rrule, _date), labels), key: const Key('edit-repeat-summary'), style: ts(t.ink, 16, w: FontWeight.w600))),
+                          ]),
+                          onTap: _busy ? null : _pickRepeat,
+                        ),
                       ]),
                     ),
                   ),

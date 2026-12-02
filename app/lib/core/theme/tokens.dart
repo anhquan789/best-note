@@ -108,7 +108,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   // Khoảng cách (--s*), bo góc (--r-*), vùng chạm tối thiểu (--touch, NFR-020).
   static const double s1 = 4, s2 = 8, s3 = 12, s4 = 16, s5 = 20, s6 = 24, s8 = 32, s10 = 40;
-  static const double rSm = 8, rMd = 12, rLg = 16, rXl = 24, rPill = 999;
+  static const double rSm = 8, rMd = 12, rLg = 16, rXl = 24, rPill = 999, rGrab = 2;
   static const double touch = 48;
 
   /// --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace (mã liên kết, mã mời).

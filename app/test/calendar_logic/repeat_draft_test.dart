@@ -129,6 +129,33 @@ void main() {
     });
   });
 
+  group('dirty (chỉ ghi lại luật khi người dùng thực sự đổi)', () {
+    test('mới nạp từ luật (kể cả luật bị kẹp/chuẩn hóa) chưa dirty; none() chưa dirty', () {
+      expect(RepeatDraft.none(mon).dirty, isFalse);
+      expect(RepeatDraft.fromRule('FREQ=DAILY;COUNT=200', mon).dirty, isFalse);
+      expect(RepeatDraft.fromRule('FREQ=DAILY;UNTIL=20261231T165959Z', mon).dirty, isFalse);
+      expect(RepeatDraft.fromRule('FREQ=YEARLY', mon).dirty, isFalse);
+      expect(RepeatDraft.fromRule(null, mon).dirty, isFalse);
+    });
+    test('mọi thao tác thay đổi đều làm dirty', () {
+      final x = RepeatDraft.fromRule('FREQ=WEEKLY;BYDAY=MO,WE;INTERVAL=2', mon);
+      expect(x.withOption(RepeatOption.daily).dirty, isTrue);
+      expect(x.withUnit(RepeatUnit.daily).dirty, isTrue);
+      expect(x.withInterval(3).dirty, isTrue);
+      expect(x.toggleDay(5).dirty, isTrue);
+      expect(x.withEnd(RepeatEnd.count).dirty, isTrue);
+      expect(x.withEndDate(DateTime.utc(2027, 1, 1)).dirty, isTrue);
+      expect(x.withEndQuick(EndQuick.month1).dirty, isTrue);
+      expect(x.withCount(5).dirty, isTrue);
+    });
+    test('thao tác không có tác dụng (bỏ ngày cuối cùng) không làm dirty', () {
+      final x = RepeatDraft.fromRule('FREQ=WEEKLY;BYDAY=MO', mon).withOption(RepeatOption.custom);
+      expect(x.dirty, isTrue, reason: 'withOption đã đổi');
+      final y = RepeatDraft.fromRule('FREQ=WEEKLY;INTERVAL=2;BYDAY=TU', mon);
+      expect(y.toggleDay(2).dirty, isFalse, reason: 'giữ ít nhất một ngày → không đổi gì');
+    });
+  });
+
   group('nextOccurrences', () {
     test('hằng tuần: sáu thứ Hai liên tiếp', () {
       expect(none().withOption(RepeatOption.weekly).nextOccurrences(), [for (var i = 0; i < 6; i++) d(2026, 11, 2 + 7 * i)].toList());

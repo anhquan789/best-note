@@ -375,6 +375,67 @@ void main() {
       expect(find.text('Demo khách Nhật'), findsOneWidget, reason: 'trang chi tiết hiện bản mới');
     });
 
+    testWidgets('dòng Lặp lại: sự kiện không lặp hiện "Không lặp"; chọn Hằng ngày rồi lưu ghi luật vào sự kiện', (tester) async {
+      final h = await open(tester, 'e2', edit: true);
+      expect(tester.widget<Text>(find.byKey(const Key('edit-repeat-summary'))).data, 'Không lặp');
+      await tester.tap(find.byKey(const Key('edit-repeat-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('repeat-opt-daily')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('repeat-done')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const Key('edit-repeat-summary'))).data, 'Mỗi ngày');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      final e = h.container.read(calendarProvider).value!.eventById('e2')!;
+      expect(e.rrule, 'FREQ=DAILY');
+    });
+
+    testWidgets('dòng Lặp lại: Hủy trong sheet không đổi gì (không lưu luật)', (tester) async {
+      final h = await open(tester, 'e2', edit: true);
+      await tester.tap(find.byKey(const Key('edit-repeat-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('repeat-opt-weekly')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('repeat-cancel')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const Key('edit-repeat-summary'))).data, 'Không lặp');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.isRecurring, isFalse);
+    });
+
+    for (final raw in ['FREQ=DAILY;COUNT=200', 'FREQ=WEEKLY;BYDAY=MO;UNTIL=20261231T165959Z', 'FREQ=MONTHLY;BYDAY=2TU']) {
+      testWidgets('dòng Lặp lại: mở sheet rồi bấm Xong không đụng gì thì giữ nguyên chuỗi luật gốc ($raw)', (tester) async {
+        final rec = CalendarEvent.timed(id: 'rec', title: 'Họp', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: 'Asia/Ho_Chi_Minh', rrule: raw);
+        final h = await open(tester, 'rec', edit: true, repo: _Repo([rec]));
+        await tester.tap(find.byKey(const Key('edit-repeat-summary')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('repeat-done')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Lưu sự kiện'));
+        await tester.pumpAndSettle();
+        expect(h.container.read(calendarProvider).value!.eventById('rec')!.rrule, raw);
+      });
+    }
+
+    testWidgets('dòng Lặp lại: đặt về Không lặp xóa luật và các lần bị loại của sự kiện lặp', (tester) async {
+      final rec = CalendarEvent.timed(id: 'rec', title: 'Họp tuần', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: 'Asia/Ho_Chi_Minh', rrule: 'FREQ=WEEKLY;BYDAY=MO', exdates: [DateTime.utc(2026, 11, 2, 2)]);
+      final h = await open(tester, 'rec', edit: true, repo: _Repo([rec]));
+      expect(tester.widget<Text>(find.byKey(const Key('edit-repeat-summary'))).data, 'Mỗi Thứ Hai');
+      await tester.tap(find.byKey(const Key('edit-repeat-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('repeat-opt-none')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('repeat-done')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      final e = h.container.read(calendarProvider).value!.eventById('rec')!;
+      expect(e.rrule, isNull);
+      expect(e.exdates, isEmpty);
+    });
+
     testWidgets('bật Cả ngày rồi lưu: thành sự kiện cả ngày một ngày (ngày thuần)', (tester) async {
       final h = await open(tester, 'e2', edit: true);
       await tester.tap(find.text('Cả ngày'));
