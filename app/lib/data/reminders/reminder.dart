@@ -13,8 +13,9 @@ class Reminder {
   /// Chỉ để test; bình thường id suy ra từ sự kiện, lần xảy ra và số phút.
   final String? idOverride;
 
-  /// Ổn định theo (sự kiện, lần xảy ra, số phút): đổi giờ hay số phút thì id đổi nên bộ lập lịch hủy bản cũ và lập bản mới.
-  String get id => idOverride ?? '$eventId@${occurrenceStartUtc.millisecondsSinceEpoch}@$minutesBefore';
+  /// Ổn định theo (sự kiện, lần xảy ra, số phút, NỘI DUNG hiển thị): đổi giờ, số phút hoặc tiêu đề thì id đổi nên bộ lập lịch hủy bản cũ và lập bản mới
+  /// (đổi tên mà giữ giờ không còn để lại thông báo mang tên cũ).
+  String get id => idOverride ?? '$eventId@${occurrenceStartUtc.millisecondsSinceEpoch}@$minutesBefore@${contentFingerprint(title)}';
 }
 
 /// Giờ nhắc của sự kiện cả ngày (giờ tường của người xem).
@@ -53,4 +54,13 @@ List<Reminder> planReminders(List<CalendarEvent> events, {required int minutesBe
     return c != 0 ? c : a.id.compareTo(b.id);
   });
   return all.take(min(limit, all.length)).toList();
+}
+
+/// Dấu vân tay ổn định (FNV-1a 32 bit trên đơn vị UTF-16, hex) của nội dung hiển thị trong thông báo. Không dùng `String.hashCode` vì không ổn định giữa các lần chạy.
+String contentFingerprint(String text) {
+  var h = 0x811c9dc5;
+  for (final u in text.codeUnits) {
+    h = ((h ^ u) * 0x01000193) & 0xffffffff;
+  }
+  return h.toRadixString(16).padLeft(8, '0');
 }

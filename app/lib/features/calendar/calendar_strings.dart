@@ -189,6 +189,7 @@ abstract final class CalendarStrings {
   static const reminderFoot = 'Nếu sự kiện đổi giờ, lời nhắc dời theo. Nếu bị hủy, lời nhắc tự hủy.';
   static const eventReminders = 'Lời nhắc';
   static const noReminders = 'Không nhắc';
+  static const remindersUnavailable = 'Chưa khả dụng';
 
   // Xin quyền thông báo (NOTIF-PRIMER / NOTIF-DENIED)
   static const primerTitle = 'Để bạn không lỡ cuộc họp';

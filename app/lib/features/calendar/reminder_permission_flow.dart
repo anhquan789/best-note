@@ -13,6 +13,7 @@ import 'calendar_strings.dart';
 /// Chưa có phần xem thử thông báo trên màn hình khóa của prototype.
 Future<bool> ensureReminderPermission(BuildContext context, WidgetRef ref) async {
   final coordinator = ref.read(reminderCoordinatorProvider);
+  if (coordinator == null) return false; // lời nhắc chưa khả dụng
   var outcome = await coordinator.permission();
   if (outcome == GateOutcome.granted) return true;
   if (!context.mounted) return false;
@@ -122,7 +123,7 @@ class _NotifDeniedPageState extends ConsumerState<NotifDeniedPage> {
 
   Future<void> _open() async {
     setState(() => _busy = true);
-    final outcome = await ref.read(reminderCoordinatorProvider).openSettings();
+    final outcome = await ref.read(reminderCoordinatorProvider)?.openSettings();
     if (!mounted) return;
     if (outcome == GateOutcome.granted) {
       Navigator.of(context).pop(true);
