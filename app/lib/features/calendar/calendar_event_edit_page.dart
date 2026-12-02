@@ -14,10 +14,16 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
+import '../../data/calendar/event_fields.dart';
+import '../../data/calendar/event_time.dart';
 import '../../data/calendar/recurrence_edit.dart';
+import '../../data/providers/members_providers.dart';
 import '../../data/calendar/repeat_draft.dart';
 import 'calendar_strings.dart';
+import 'invitees_sheet.dart';
+import 'location_sheet.dart';
 import 'repeat_sheet.dart';
+import 'timezone_sheet.dart';
 import 'scope_chooser.dart';
 import 'repeat_text.dart';
 
@@ -71,6 +77,8 @@ class _EditFormState extends ConsumerState<_EditForm> {
   late int _span; // số ngày của sự kiện cả ngày nhiều ngày (1 = một ngày)
   late int _color;
   String? _rrule; // luật lặp đang chọn (null = không lặp)
+  late String _location, _eventTz;
+  late List<String> _attendees;
   late final String _snapshot;
   late int _baseRevision; // revision lúc mở form: gửi kèm khi lưu để phát hiện người khác đã sửa trước
   bool _busy = false;
@@ -86,6 +94,9 @@ class _EditFormState extends ConsumerState<_EditForm> {
     _title.text = e.title;
     _color = e.colorIndex;
     _rrule = series.isRecurring ? series.rrule : null;
+    _location = series.location;
+    _attendees = series.attendees;
+    _eventTz = series.tz ?? _tz;
     _allDay = e.allDay;
     final (first, last) = e.daySpan(_tz);
     _date = first;
@@ -110,7 +121,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     super.dispose();
   }
 
-  String get _signature => '${_title.text}|$_allDay|${dateKey(_date)}|$_start|$_end|$_endDayOffset|$_color|${_rrule ?? ''}';
+  String get _signature => '${_title.text}|$_allDay|${dateKey(_date)}|$_start|$_end|$_endDayOffset|$_color|${_rrule ?? ''}|$_location|${_attendees.join(',')}|$_eventTz';
   bool get _dirty => _signature != _snapshot;
 
   DateTime _instant(DateTime day, int minutes) => utcFromWall(DateTime(day.year, day.month, day.day, minutes ~/ 60, minutes % 60), _tz);
@@ -122,10 +133,10 @@ class _EditFormState extends ConsumerState<_EditForm> {
   CalendarEvent _build() {
     final e = widget.event;
     if (_allDay) {
-      return CalendarEvent.allDay(id: e.id, title: _title.text.trim(), startDate: _date, endDate: addDays(_date, e.allDay ? _span - 1 : 0), colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates);
+      return CalendarEvent.allDay(id: e.id, title: _title.text.trim(), startDate: _date, endDate: addDays(_date, e.allDay ? _span - 1 : 0), colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates, location: _location.trim(), attendees: _attendees);
     }
     // Giữ múi giờ gốc của sự kiện; sự kiện cả ngày chuyển thành có giờ thì dùng múi giờ của người xem.
-    return CalendarEvent.timed(id: e.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: e.tz ?? _tz, colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates);
+    return CalendarEvent.timed(id: e.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: _eventTz, colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates, location: _location.trim(), attendees: _attendees);
   }
 
   Future<void> _pickDate() async {
@@ -137,6 +148,31 @@ class _EditFormState extends ConsumerState<_EditForm> {
     final labels = ref.read(calendarLabelsProvider);
     final picked = await showRepeatSheet(context, initial: RepeatDraft.fromRule(_rrule, _date), canEdit: ref.read(currentRoleProvider).canEdit, labels: labels);
     if (picked != null && picked.dirty && mounted) setState(() => _rrule = picked.toRrule());
+  }
+
+  Future<void> _pickLocation() async {
+    final v = await showLocationSheet(context, initial: _location, canEdit: ref.read(currentRoleProvider).canEdit);
+    if (v != null && mounted) setState(() => _location = v);
+  }
+
+  Future<void> _pickAttendees() async {
+    final members = await ref.read(membersProvider.future);
+    if (!mounted) return;
+    final v = await showInviteesSheet(context, members: members, selected: _attendees, meId: ref.read(meIdProvider), canEdit: ref.read(currentRoleProvider).canEdit);
+    if (v != null && mounted) setState(() => _attendees = v);
+  }
+
+  Future<void> _pickTz() async {
+    final v = await showTimeZoneSheet(context, current: _eventTz, viewerTz: _tz, atUtc: _startUtc, canEdit: ref.read(currentRoleProvider).canEdit, labels: ref.read(calendarLabelsProvider));
+    if (v != null && mounted) setState(() => _eventTz = v);
+  }
+
+  /// Chỉ giữ người tham gia còn là thành viên (người đã rời không gian bị loại, không chặn việc lưu).
+  Future<void> _dropNonMembers() async {
+    if (_attendees.isEmpty) return;
+    final members = await ref.read(membersProvider.future);
+    final bad = invalidAttendees(_attendees, {for (final m in members) m.id}).toSet();
+    if (bad.isNotEmpty) _attendees = [for (final a in _attendees) if (!bad.contains(a)) a];
   }
 
   Future<void> _pickTime({required bool start}) async {
@@ -174,6 +210,8 @@ class _EditFormState extends ConsumerState<_EditForm> {
       return;
     }
     if (_rangeBad) return;
+    await _dropNonMembers();
+    if (!mounted) return;
     if (widget.event.isRecurring) {
       final scope = await showEditScopeDialog(context);
       if (scope == null || !mounted) return;
@@ -252,6 +290,16 @@ class _EditFormState extends ConsumerState<_EditForm> {
 
   bool _snapshotSaved = false;
 
+  String _tzName(String id) {
+    final z = kTimeZones.where((x) => x.id == id).firstOrNull;
+    if (z == null) return id;
+    return switch (ref.read(calendarLabelsProvider).locale.languageCode) {
+      'en' => z.en,
+      'ja' => z.ja,
+      _ => z.vi,
+    };
+  }
+
   Future<bool> _confirmDiscard() async {
     final t = context.tokens;
     final ok = await showDialog<bool>(
@@ -304,7 +352,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     Widget chip(String text, {bool err = false}) => Container(
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 14),
-          decoration: BoxDecoration(color: err ? t.dangerSoft : t.surface2, borderRadius: BorderRadius.circular(999)),
+          decoration: BoxDecoration(color: err ? t.dangerSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
           alignment: Alignment.center,
           child: Text(text, style: ts(err ? t.danger : t.ink, 16, w: FontWeight.w700)),
         );
@@ -392,6 +440,12 @@ class _EditFormState extends ConsumerState<_EditForm> {
                           ),
                           if (_rangeBad) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: Text(CalendarStrings.endAfterStart, style: ts(t.danger, 12))),
                         ],
+                        if (!_allDay && !widget.event.isRecurring)
+                          row(
+                            label: CalendarStrings.eventTimeZone,
+                            trailing: Text(_tzName(_eventTz), key: const Key('edit-tz-summary'), style: ts(t.ink, 16, w: FontWeight.w600)),
+                            onTap: _busy ? null : _pickTz,
+                          ),
                         row(
                           label: CalendarStrings.repeatTitle,
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -400,6 +454,16 @@ class _EditFormState extends ConsumerState<_EditForm> {
                             Flexible(child: Text(repeatSentence(RepeatDraft.fromRule(_rrule, _date), labels), key: const Key('edit-repeat-summary'), style: ts(t.ink, 16, w: FontWeight.w600))),
                           ]),
                           onTap: _busy ? null : _pickRepeat,
+                        ),
+                        row(
+                          label: CalendarStrings.eventLocation,
+                          trailing: Text(_location.trim().isEmpty ? CalendarStrings.noneYet : _location.trim(), key: const Key('edit-location-summary'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(_location.trim().isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
+                          onTap: _busy ? null : _pickLocation,
+                        ),
+                        row(
+                          label: CalendarStrings.eventAttendees,
+                          trailing: Text(_attendees.isEmpty ? CalendarStrings.noInvitees : CalendarStrings.peopleCount(_attendees.length), key: const Key('edit-attendees-summary'), style: ts(_attendees.isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
+                          onTap: _busy ? null : _pickAttendees,
                         ),
                       ]),
                     ),

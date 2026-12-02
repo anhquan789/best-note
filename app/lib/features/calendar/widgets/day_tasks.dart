@@ -138,7 +138,7 @@ class _TimeSheet extends ConsumerWidget {
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
+        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
         const SizedBox(height: 12),
         Semantics(header: true, child: Text(DayPageStrings.setTimeTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: 4),
@@ -241,7 +241,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
+          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
           const SizedBox(height: 12),
           Semantics(header: true, child: Text(DayPageStrings.addTaskTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: 4),
