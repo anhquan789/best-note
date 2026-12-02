@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../core/utils/zoned_time.dart';
+import '../calendar/recurrence_edit.dart';
 import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
 
@@ -113,4 +114,7 @@ class FakeCalendarRepository implements CalendarRepository {
     final cur = _current(id);
     if (cur != null) _put(cur.copyWith(title: title, revision: cur.revision + 1));
   }
+
+  @override
+  Future<List<CalendarEvent>> applyScoped(ScopedChange change) => throw UnimplementedError();
 }

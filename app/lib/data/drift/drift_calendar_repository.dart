@@ -3,6 +3,7 @@ import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
 import '../db/calendar_window.dart';
+import '../calendar/recurrence_edit.dart';
 import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
 
@@ -51,4 +52,7 @@ class DriftCalendarRepository implements CalendarRepository {
         await db.events.delete(id);
         await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: revision);
       });
+
+  @override
+  Future<List<CalendarEvent>> applyScoped(ScopedChange change) => throw UnimplementedError();
 }

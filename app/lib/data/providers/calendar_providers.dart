@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
+import '../calendar/recurrence_edit.dart';
 import '../drift/drift_calendar_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_calendar_repository.dart';
@@ -122,6 +123,12 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
       throw const CalendarException('Không khôi phục được sự kiện. Kiểm tra mạng rồi thử lại.');
     }
   }
+
+  /// Sửa một lần của sự kiện lặp theo [scope] (xem `applyScopedEdit`). Trả về thay đổi đã áp dụng.
+  Future<ScopedChange> editScoped(String eventId, DateTime occurrenceStartUtc, CalendarEvent edited, EditScope scope) => throw UnimplementedError();
+
+  /// Xóa một lần của sự kiện lặp theo [scope] (xem `applyScopedDelete`).
+  Future<ScopedChange> deleteScoped(String eventId, DateTime occurrenceStartUtc, EditScope scope) => throw UnimplementedError();
 
   void _requireEdit(String verb) {
     if (!ref.read(currentRoleProvider).canEdit) throw CalendarException('Bạn không có quyền $verb sự kiện');

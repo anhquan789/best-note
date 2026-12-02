@@ -1,3 +1,4 @@
+import '../calendar/recurrence_edit.dart';
 import '../models/calendar_event.dart';
 
 /// Sự kiện của không gian hiện tại. M4: bản thật đọc `workspaces/{wid}/events` qua Drift (offline-first), mở rộng RRULE.
@@ -17,6 +18,13 @@ abstract class CalendarRepository {
   /// Xóa sự kiện theo id khi [revision] khớp bản hiện có, nếu đã bị sửa ở nơi khác thì ném [CalendarException.conflict] (không xóa
   /// nhầm bản đã đổi). Xóa sự kiện không tồn tại không phải lỗi (idempotent). Lỗi: [CalendarException].
   Future<void> deleteEvent(String id, {required int revision});
+
+  /// Áp dụng MỘT thao tác sửa/xóa theo phạm vi lên sự kiện lặp ([ScopedChange] từ `applyScopedEdit`/`applyScopedDelete`), nguyên tử:
+  /// hoặc ghi hết hoặc không ghi gì. Chuỗi gốc ([ScopedChange.seriesId]) so-sánh-và-đặt với `seriesBaseRevision`: khác thì ném
+  /// [CalendarException.conflict] TRƯỚC khi ghi bất cứ thứ gì (nên phát lại cùng lệnh sau khi đã thành công là xung đột, không tạo trùng).
+  /// Bản ghi mới (id chưa có) được tạo; chuỗi gốc được cập nhật (revision +1); các id trong `deletes` bị xóa (id không còn: bỏ qua).
+  /// Sửa chuỗi không còn tồn tại là lỗi thường. Trả về các sự kiện đã lưu theo thứ tự `upserts`.
+  Future<List<CalendarEvent>> applyScoped(ScopedChange change);
 }
 
 class CalendarException implements Exception {
