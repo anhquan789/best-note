@@ -5,16 +5,19 @@ import '../../core/utils/zoned_time.dart';
 /// - Có giờ ([DayTask.timed]): thời điểm UTC [dueUtc] kèm múi giờ IANA [tz] nơi đặt giờ; hiển thị theo múi giờ của người xem
 ///   (nhóm Việt–Nhật: "15:00 Việt Nam" là 17:00 ở Nhật).
 class DayTask {
-  const DayTask._({required this.id, required this.title, required this.done, required this.revision, this.dueDate, this.dueUtc, this.tz});
+  const DayTask._({required this.id, required this.title, required this.done, required this.revision, this.dueDate, this.dueUtc, this.tz, this.assigneeId = '', this.noteId = '', this.blockId = ''});
 
-  factory DayTask.dated({required String id, required String title, required DateTime dueDate, bool done = false, int revision = 0}) =>
-      DayTask._(id: id, title: title, done: done, revision: revision, dueDate: DateTime.utc(dueDate.year, dueDate.month, dueDate.day));
+  factory DayTask.dated({required String id, required String title, required DateTime dueDate, bool done = false, int revision = 0, String assigneeId = '', String noteId = '', String blockId = ''}) =>
+      DayTask._(id: id, title: title, done: done, revision: revision, dueDate: DateTime.utc(dueDate.year, dueDate.month, dueDate.day), assigneeId: assigneeId, noteId: noteId, blockId: blockId);
 
-  factory DayTask.timed({required String id, required String title, required DateTime dueUtc, required String tz, bool done = false, int revision = 0}) =>
-      DayTask._(id: id, title: title, done: done, revision: revision, dueUtc: dueUtc.toUtc(), tz: tz);
+  factory DayTask.timed({required String id, required String title, required DateTime dueUtc, required String tz, bool done = false, int revision = 0, String assigneeId = '', String noteId = '', String blockId = ''}) =>
+      DayTask._(id: id, title: title, done: done, revision: revision, dueUtc: dueUtc.toUtc(), tz: tz, assigneeId: assigneeId, noteId: noteId, blockId: blockId);
 
   final String id, title;
   final bool done;
+
+  /// Người được giao (mã thành viên; rỗng = chưa giao) và liên kết tới khối việc trong ghi chú (rỗng = việc tự do).
+  final String assigneeId, noteId, blockId;
 
   /// Số phiên bản do máy chủ/kho cục bộ cấp; ghi với revision cũ là xung đột (xem `TaskException.conflict`).
   final int revision;
@@ -37,7 +40,7 @@ class DayTask {
     return w.hour * 60 + w.minute;
   }
 
-  DayTask copyWith({String? title, bool? done, int? revision}) => hasTime
+  DayTask copyWith({String? title, bool? done, int? revision, String? assigneeId, String? noteId, String? blockId}) => hasTime
       ? DayTask.timed(id: id, title: title ?? this.title, dueUtc: dueUtc!, tz: tz!, done: done ?? this.done, revision: revision ?? this.revision)
       : DayTask.dated(id: id, title: title ?? this.title, dueDate: dueDate!, done: done ?? this.done, revision: revision ?? this.revision);
 
