@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import '../../models/calendar_event.dart';
@@ -25,6 +27,8 @@ class EventsDao {
           tz: Value(e.tz),
           rrule: Value(e.rrule),
           exdates: Value(_encodeExdates(e.exdates)),
+          location: Value(e.location),
+          attendees: Value(_encodeAttendees(e.attendees)),
         ),
         onConflict: DoUpdate((_) => EventRowsCompanion(
               title: Value(e.title),
@@ -39,6 +43,8 @@ class EventsDao {
               tz: Value(e.tz),
               rrule: Value(e.rrule),
               exdates: Value(_encodeExdates(e.exdates)),
+              location: Value(e.location),
+              attendees: Value(_encodeAttendees(e.attendees)),
             )),
       );
 
@@ -77,12 +83,16 @@ class EventsDao {
     return [for (final r in await q.get()) _toModel(r)];
   }
 
+  /// Người tham gia lưu dạng JSON mảng chuỗi (mã có thể chứa dấu phẩy); NULL = không có.
+  static String? _encodeAttendees(List<String> l) => l.isEmpty ? null : jsonEncode(l);
+  static List<String> _decodeAttendees(String? s) => s == null || s.isEmpty ? const [] : [for (final x in jsonDecode(s) as List<dynamic>) x as String];
+
   static String? _encodeExdates(List<DateTime> l) => l.isEmpty ? null : l.map((d) => d.toUtc().toIso8601String()).join(',');
   static List<DateTime> _decodeExdates(String? s) => s == null || s.isEmpty ? const [] : [for (final p in s.split(',')) DateTime.parse(p).toUtc()];
 
   List<OrderClauseGenerator<$EventRowsTable>> get _order => [(t) => OrderingTerm.asc(coalesce([t.startUtc, t.startDate])), (t) => OrderingTerm.asc(t.id)];
 
   CalendarEvent _toModel(EventRow r) => r.allDay
-      ? CalendarEvent.allDay(id: r.id, title: r.title, startDate: r.startDate!.toUtc(), endDate: r.endDate!.toUtc(), colorIndex: r.colorIndex, noteId: r.noteId, revision: r.revision, rrule: r.rrule, exdates: _decodeExdates(r.exdates))
-      : CalendarEvent.timed(id: r.id, title: r.title, startUtc: r.startUtc!.toUtc(), endUtc: r.endUtc!.toUtc(), tz: r.tz!, colorIndex: r.colorIndex, noteId: r.noteId, revision: r.revision, rrule: r.rrule, exdates: _decodeExdates(r.exdates));
+      ? CalendarEvent.allDay(id: r.id, title: r.title, startDate: r.startDate!.toUtc(), endDate: r.endDate!.toUtc(), colorIndex: r.colorIndex, noteId: r.noteId, revision: r.revision, rrule: r.rrule, exdates: _decodeExdates(r.exdates), location: r.location, attendees: _decodeAttendees(r.attendees))
+      : CalendarEvent.timed(id: r.id, title: r.title, startUtc: r.startUtc!.toUtc(), endUtc: r.endUtc!.toUtc(), tz: r.tz!, colorIndex: r.colorIndex, noteId: r.noteId, revision: r.revision, rrule: r.rrule, exdates: _decodeExdates(r.exdates), location: r.location, attendees: _decodeAttendees(r.attendees));
 }

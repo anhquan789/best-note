@@ -2494,6 +2494,29 @@ class $EventRowsTable extends EventRows
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _locationMeta = const VerificationMeta(
+    'location',
+  );
+  @override
+  late final GeneratedColumn<String> location = GeneratedColumn<String>(
+    'location',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _attendeesMeta = const VerificationMeta(
+    'attendees',
+  );
+  @override
+  late final GeneratedColumn<String> attendees = GeneratedColumn<String>(
+    'attendees',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2509,6 +2532,8 @@ class $EventRowsTable extends EventRows
     tz,
     rrule,
     exdates,
+    location,
+    attendees,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2600,6 +2625,18 @@ class $EventRowsTable extends EventRows
         exdates.isAcceptableOrUnknown(data['exdates']!, _exdatesMeta),
       );
     }
+    if (data.containsKey('location')) {
+      context.handle(
+        _locationMeta,
+        location.isAcceptableOrUnknown(data['location']!, _locationMeta),
+      );
+    }
+    if (data.containsKey('attendees')) {
+      context.handle(
+        _attendeesMeta,
+        attendees.isAcceptableOrUnknown(data['attendees']!, _attendeesMeta),
+      );
+    }
     return context;
   }
 
@@ -2661,6 +2698,14 @@ class $EventRowsTable extends EventRows
         DriftSqlType.string,
         data['${effectivePrefix}exdates'],
       ),
+      location: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}location'],
+      )!,
+      attendees: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attendees'],
+      ),
     );
   }
 
@@ -2686,6 +2731,10 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   /// v2: sự kiện lặp (RFC 5545) cho B1/B2. NULL = không lặp.
   final String? rrule;
   final String? exdates;
+
+  /// v4: địa điểm/liên kết họp và mã thành viên được mời (JSON mảng chuỗi; NULL = không có).
+  final String location;
+  final String? attendees;
   const EventRow({
     required this.id,
     required this.title,
@@ -2700,6 +2749,8 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     this.tz,
     this.rrule,
     this.exdates,
+    required this.location,
+    this.attendees,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2731,6 +2782,10 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     if (!nullToAbsent || exdates != null) {
       map['exdates'] = Variable<String>(exdates);
     }
+    map['location'] = Variable<String>(location);
+    if (!nullToAbsent || attendees != null) {
+      map['attendees'] = Variable<String>(attendees);
+    }
     return map;
   }
 
@@ -2761,6 +2816,10 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       exdates: exdates == null && nullToAbsent
           ? const Value.absent()
           : Value(exdates),
+      location: Value(location),
+      attendees: attendees == null && nullToAbsent
+          ? const Value.absent()
+          : Value(attendees),
     );
   }
 
@@ -2783,6 +2842,8 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       tz: serializer.fromJson<String?>(json['tz']),
       rrule: serializer.fromJson<String?>(json['rrule']),
       exdates: serializer.fromJson<String?>(json['exdates']),
+      location: serializer.fromJson<String>(json['location']),
+      attendees: serializer.fromJson<String?>(json['attendees']),
     );
   }
   @override
@@ -2802,6 +2863,8 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       'tz': serializer.toJson<String?>(tz),
       'rrule': serializer.toJson<String?>(rrule),
       'exdates': serializer.toJson<String?>(exdates),
+      'location': serializer.toJson<String>(location),
+      'attendees': serializer.toJson<String?>(attendees),
     };
   }
 
@@ -2819,6 +2882,8 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     Value<String?> tz = const Value.absent(),
     Value<String?> rrule = const Value.absent(),
     Value<String?> exdates = const Value.absent(),
+    String? location,
+    Value<String?> attendees = const Value.absent(),
   }) => EventRow(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -2833,6 +2898,8 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     tz: tz.present ? tz.value : this.tz,
     rrule: rrule.present ? rrule.value : this.rrule,
     exdates: exdates.present ? exdates.value : this.exdates,
+    location: location ?? this.location,
+    attendees: attendees.present ? attendees.value : this.attendees,
   );
   EventRow copyWithCompanion(EventRowsCompanion data) {
     return EventRow(
@@ -2851,6 +2918,8 @@ class EventRow extends DataClass implements Insertable<EventRow> {
       tz: data.tz.present ? data.tz.value : this.tz,
       rrule: data.rrule.present ? data.rrule.value : this.rrule,
       exdates: data.exdates.present ? data.exdates.value : this.exdates,
+      location: data.location.present ? data.location.value : this.location,
+      attendees: data.attendees.present ? data.attendees.value : this.attendees,
     );
   }
 
@@ -2869,7 +2938,9 @@ class EventRow extends DataClass implements Insertable<EventRow> {
           ..write('endUtc: $endUtc, ')
           ..write('tz: $tz, ')
           ..write('rrule: $rrule, ')
-          ..write('exdates: $exdates')
+          ..write('exdates: $exdates, ')
+          ..write('location: $location, ')
+          ..write('attendees: $attendees')
           ..write(')'))
         .toString();
   }
@@ -2889,6 +2960,8 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     tz,
     rrule,
     exdates,
+    location,
+    attendees,
   );
   @override
   bool operator ==(Object other) =>
@@ -2906,7 +2979,9 @@ class EventRow extends DataClass implements Insertable<EventRow> {
           other.endUtc == this.endUtc &&
           other.tz == this.tz &&
           other.rrule == this.rrule &&
-          other.exdates == this.exdates);
+          other.exdates == this.exdates &&
+          other.location == this.location &&
+          other.attendees == this.attendees);
 }
 
 class EventRowsCompanion extends UpdateCompanion<EventRow> {
@@ -2923,6 +2998,8 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
   final Value<String?> tz;
   final Value<String?> rrule;
   final Value<String?> exdates;
+  final Value<String> location;
+  final Value<String?> attendees;
   final Value<int> rowid;
   const EventRowsCompanion({
     this.id = const Value.absent(),
@@ -2938,6 +3015,8 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
     this.tz = const Value.absent(),
     this.rrule = const Value.absent(),
     this.exdates = const Value.absent(),
+    this.location = const Value.absent(),
+    this.attendees = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   EventRowsCompanion.insert({
@@ -2954,6 +3033,8 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
     this.tz = const Value.absent(),
     this.rrule = const Value.absent(),
     this.exdates = const Value.absent(),
+    this.location = const Value.absent(),
+    this.attendees = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        title = Value(title),
@@ -2972,6 +3053,8 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
     Expression<String>? tz,
     Expression<String>? rrule,
     Expression<String>? exdates,
+    Expression<String>? location,
+    Expression<String>? attendees,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2988,6 +3071,8 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
       if (tz != null) 'tz': tz,
       if (rrule != null) 'rrule': rrule,
       if (exdates != null) 'exdates': exdates,
+      if (location != null) 'location': location,
+      if (attendees != null) 'attendees': attendees,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3006,6 +3091,8 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
     Value<String?>? tz,
     Value<String?>? rrule,
     Value<String?>? exdates,
+    Value<String>? location,
+    Value<String?>? attendees,
     Value<int>? rowid,
   }) {
     return EventRowsCompanion(
@@ -3022,6 +3109,8 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
       tz: tz ?? this.tz,
       rrule: rrule ?? this.rrule,
       exdates: exdates ?? this.exdates,
+      location: location ?? this.location,
+      attendees: attendees ?? this.attendees,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3068,6 +3157,12 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
     if (exdates.present) {
       map['exdates'] = Variable<String>(exdates.value);
     }
+    if (location.present) {
+      map['location'] = Variable<String>(location.value);
+    }
+    if (attendees.present) {
+      map['attendees'] = Variable<String>(attendees.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3090,6 +3185,8 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
           ..write('tz: $tz, ')
           ..write('rrule: $rrule, ')
           ..write('exdates: $exdates, ')
+          ..write('location: $location, ')
+          ..write('attendees: $attendees, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -6934,6 +7031,8 @@ typedef $$EventRowsTableCreateCompanionBuilder = EventRowsCompanion Function({
   Value<String?> tz,
   Value<String?> rrule,
   Value<String?> exdates,
+  Value<String> location,
+  Value<String?> attendees,
   Value<int> rowid,
 });
 typedef $$EventRowsTableUpdateCompanionBuilder = EventRowsCompanion Function({
@@ -6950,6 +7049,8 @@ typedef $$EventRowsTableUpdateCompanionBuilder = EventRowsCompanion Function({
   Value<String?> tz,
   Value<String?> rrule,
   Value<String?> exdates,
+  Value<String> location,
+  Value<String?> attendees,
   Value<int> rowid,
 });
 
@@ -7024,6 +7125,16 @@ class $$EventRowsTableFilterComposer
 
   ColumnFilters<String> get exdates => $composableBuilder(
     column: $table.exdates,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get location => $composableBuilder(
+    column: $table.location,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attendees => $composableBuilder(
+    column: $table.attendees,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -7101,6 +7212,16 @@ class $$EventRowsTableOrderingComposer
     column: $table.exdates,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get location => $composableBuilder(
+    column: $table.location,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attendees => $composableBuilder(
+    column: $table.attendees,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$EventRowsTableAnnotationComposer
@@ -7152,6 +7273,12 @@ class $$EventRowsTableAnnotationComposer
 
   GeneratedColumn<String> get exdates =>
       $composableBuilder(column: $table.exdates, builder: (column) => column);
+
+  GeneratedColumn<String> get location =>
+      $composableBuilder(column: $table.location, builder: (column) => column);
+
+  GeneratedColumn<String> get attendees =>
+      $composableBuilder(column: $table.attendees, builder: (column) => column);
 }
 
 class $$EventRowsTableTableManager
@@ -7195,6 +7322,8 @@ class $$EventRowsTableTableManager
                 Value<String?> tz = const Value.absent(),
                 Value<String?> rrule = const Value.absent(),
                 Value<String?> exdates = const Value.absent(),
+                Value<String> location = const Value.absent(),
+                Value<String?> attendees = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EventRowsCompanion(
                 id: id,
@@ -7210,6 +7339,8 @@ class $$EventRowsTableTableManager
                 tz: tz,
                 rrule: rrule,
                 exdates: exdates,
+                location: location,
+                attendees: attendees,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -7227,6 +7358,8 @@ class $$EventRowsTableTableManager
                 Value<String?> tz = const Value.absent(),
                 Value<String?> rrule = const Value.absent(),
                 Value<String?> exdates = const Value.absent(),
+                Value<String> location = const Value.absent(),
+                Value<String?> attendees = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EventRowsCompanion.insert(
                 id: id,
@@ -7242,6 +7375,8 @@ class $$EventRowsTableTableManager
                 tz: tz,
                 rrule: rrule,
                 exdates: exdates,
+                location: location,
+                attendees: attendees,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

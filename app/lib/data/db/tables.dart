@@ -124,6 +124,10 @@ class EventRows extends Table {
   /// v2: sự kiện lặp (RFC 5545) cho B1/B2. NULL = không lặp.
   TextColumn get rrule => text().nullable()();
   TextColumn get exdates => text().nullable()();
+
+  /// v4: địa điểm/liên kết họp và mã thành viên được mời (JSON mảng chuỗi; NULL = không có).
+  TextColumn get location => text().withDefault(const Constant(''))();
+  TextColumn get attendees => text().nullable()();
   @override
   Set<Column> get primaryKey => {id};
 }
