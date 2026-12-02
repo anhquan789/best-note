@@ -8,6 +8,7 @@ import '../drift/drift_tasks_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_tasks_repository.dart';
 import '../models/day_task.dart';
+import '../models/note_document.dart';
 import '../repositories/tasks_repository.dart';
 
 /// Bản release phải nối repository thật (M4); chỉ debug/test dùng bản giả.
@@ -75,6 +76,15 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
       throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
     }
   }
+
+  /// Giao việc từ khối [blockId] của ghi chú [doc]: tạo việc mới hoặc cập nhật việc đã gắn với khối đó. Trả về bản đã lưu.
+  Future<DayTask> assignFromBlock(NoteDocument doc, String blockId, {String assigneeId = '', required DateTime due, int? timeMinutes, required Set<String> members}) => throw UnimplementedError();
+
+  /// Đổi người được giao của việc [id] ('' = bỏ giao); người nhận phải thuộc [members].
+  Future<DayTask> setAssignee(String id, String assigneeId, {required Set<String> members}) => throw UnimplementedError();
+
+  /// Kéo trạng thái xong và tiêu đề từ ghi chú [doc] về các việc gắn với nó; trả số việc đã cập nhật.
+  Future<int> syncFromNote(NoteDocument doc) => throw UnimplementedError();
 
   Future<DayTask> toggleDone(String id) => _edit(id, (t) => t.copyWith(done: !t.done));
 
