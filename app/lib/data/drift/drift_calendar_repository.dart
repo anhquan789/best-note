@@ -3,6 +3,7 @@ import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
 import '../db/calendar_window.dart';
+import '../calendar/recurrence_edit.dart';
 import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
 
@@ -50,5 +51,46 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur.revision != revision) throw CalendarException.conflict(cur);
         await db.events.delete(id);
         await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: revision);
+      });
+
+  @override
+  Future<List<CalendarEvent>> applyScoped(ScopedChange change) => db.transaction(() async {
+        final sid = change.seriesId;
+        final cur = sid == null ? null : await db.events.byId(sid);
+        final touchesSeries = sid != null && (change.upserts.any((e) => e.id == sid) || change.deletes.contains(sid));
+        // Kiểm tra TRƯỚC khi ghi; ném lỗi thì giao dịch không ghi gì.
+        if (touchesSeries) {
+          if (cur == null) {
+            if (change.upserts.any((e) => e.id == sid)) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+          } else if (cur.revision != change.seriesBaseRevision) {
+            throw CalendarException.conflict(cur);
+          }
+        }
+        final saved = <CalendarEvent>[];
+        for (final e in change.upserts) {
+          if (e.id == sid) {
+            final s = e.copyWith(revision: cur!.revision + 1);
+            await db.events.upsert(s);
+            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: eventPayload(s), baseRevision: cur.revision);
+            saved.add(s);
+            continue;
+          }
+          final existing = await db.events.byId(e.id);
+          if (existing != null) {
+            saved.add(existing);
+            continue;
+          }
+          final s = e.copyWith(revision: e.revision + 1);
+          await db.events.upsert(s);
+          await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.create, payload: eventPayload(s), baseRevision: e.revision);
+          saved.add(s);
+        }
+        for (final id in change.deletes) {
+          final old = await db.events.byId(id);
+          if (old == null) continue;
+          await db.events.delete(id);
+          await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: old.revision);
+        }
+        return saved;
       });
 }

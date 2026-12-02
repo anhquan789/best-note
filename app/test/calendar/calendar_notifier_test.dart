@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/utils/ids.dart';
+import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
@@ -34,6 +35,101 @@ final end = DateTime.utc(2026, 10, 27, 9);
 final _uuidV4 = RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$');
 
 void main() {
+  group('sửa/xóa sự kiện lặp theo phạm vi', () {
+    final first = DateTime.utc(2026, 10, 26, 2);
+    final second = DateTime.utc(2026, 11, 2, 2);
+    CalendarEvent series() => CalendarEvent.timed(id: 'ser', title: 'Họp tuần', startUtc: first, endUtc: first.add(const Duration(hours: 1)), tz: 'Asia/Ho_Chi_Minh', rrule: 'FREQ=WEEKLY;COUNT=6');
+    CalendarEvent edited(CalendarEvent s, {String title = 'Đã dời'}) => CalendarEvent.timed(id: s.id, title: title, startUtc: second, endUtc: second.add(const Duration(hours: 1)), tz: s.tz!, rrule: s.rrule, revision: s.revision);
+
+    Future<(ProviderContainer, FakeCalendarRepository, CalendarEvent)> setup({WorkspaceRole role = WorkspaceRole.owner, bool failSave = false}) async {
+      final repo = FakeCalendarRepository();
+      final saved = await repo.createEvent(series());
+      repo.failSave = failSave;
+      final c = make(repo, role: role);
+      await c.read(calendarProvider.future);
+      return (c, repo, saved);
+    }
+
+    test('chỉ lần này: danh sách có chuỗi (thêm EXDATE) và sự kiện đơn lẻ mới; chỉ mục ngày phản ánh đúng', () async {
+      final (c, _, s) = await setup();
+      final change = await c.read(calendarProvider.notifier).editScoped(s.id, second, edited(s), EditScope.thisOnly);
+      final data = c.read(calendarProvider).value!;
+      final root = data.eventById('ser')!;
+      expect(root.exdates.map((d) => d.toUtc()), [second]);
+      expect(root.revision, s.revision + 1, reason: 'revision của bản đã lưu, không phải bản lạc quan');
+      final one = data.eventById(change.upserts.firstWhere((e) => e.id != 'ser').id)!;
+      expect((one.title, one.isRecurring), ('Đã dời', false));
+      final index = c.read(eventIndexProvider)!;
+      expect(index.on(DateTime(2026, 11, 2)).map((e) => e.title), contains('Đã dời'));
+      expect(index.on(DateTime(2026, 11, 2)).map((e) => e.title), isNot(contains('Họp tuần')), reason: 'lần cũ đã bị loại khỏi chuỗi');
+      expect(index.on(DateTime(2026, 11, 9)).map((e) => e.title), contains('Họp tuần'));
+    });
+
+    test('lạc quan: danh sách đổi ngay trước khi repository trả về', () async {
+      final (c, _, s) = await setup();
+      final f = c.read(calendarProvider.notifier).editScoped(s.id, second, edited(s), EditScope.thisOnly);
+      expect(c.read(calendarProvider).value!.eventById('ser')!.exdates, hasLength(1));
+      await f;
+    });
+
+    test('từ lần này trở đi và xóa theo phạm vi cập nhật danh sách', () async {
+      final (c, _, s) = await setup();
+      final n = c.read(calendarProvider.notifier);
+      await n.editScoped(s.id, second, edited(s), EditScope.thisAndFollowing);
+      final data = c.read(calendarProvider).value!;
+      expect(data.eventById('ser')!.rrule, 'FREQ=WEEKLY;COUNT=1');
+      expect(data.events.where((e) => e.title == 'Đã dời' && e.isRecurring), hasLength(1));
+      final after = data.eventById('ser')!;
+      await n.deleteScoped('ser', first, EditScope.all);
+      expect(c.read(calendarProvider).value!.eventById('ser'), isNull);
+      expect(after.id, 'ser');
+    });
+
+    test('xung đột: ném conflict, danh sách quay về bản mới của chuỗi và không giữ sự kiện mới', () async {
+      final (c, repo, s) = await setup();
+      repo.simulateRemoteEdit('ser', title: 'Người khác sửa');
+      await expectLater(c.read(calendarProvider.notifier).editScoped(s.id, second, edited(s), EditScope.thisAndFollowing), throwsA(isA<CalendarException>().having((e) => e.isConflict, 'isConflict', true)));
+      final data = c.read(calendarProvider).value!;
+      expect(data.eventById('ser')!.title, 'Người khác sửa');
+      expect(data.events.where((e) => e.title == 'Đã dời'), isEmpty);
+    });
+
+    test('revision người dùng đã thấy (edited.revision) mới là cơ sở so sánh, không phải bản đang có trong danh sách', () async {
+      final (c, _, s) = await setup();
+      final stale = CalendarEvent.timed(id: s.id, title: 'Đã dời', startUtc: second, endUtc: second.add(const Duration(hours: 1)), tz: s.tz!, rrule: s.rrule, revision: s.revision - 1);
+      await expectLater(c.read(calendarProvider.notifier).editScoped(s.id, second, stale, EditScope.thisOnly), throwsA(isA<CalendarException>().having((e) => e.isConflict, 'isConflict', true)));
+      expect(c.read(calendarProvider).value!.eventById('ser')!.exdates, isEmpty);
+    });
+
+    test('repository lỗi: hoàn lại đúng danh sách ban đầu', () async {
+      final (c, _, s) = await setup(failSave: true);
+      List<(String, int, String?)> snap() => ([for (final e in c.read(calendarProvider).value!.events) (e.id, e.exdates.length, e.rrule)]..sort((a, b) => a.$1.compareTo(b.$1)));
+      final before = snap();
+      await expectLater(c.read(calendarProvider.notifier).editScoped(s.id, second, edited(s), EditScope.thisOnly), throwsA(isA<CalendarException>()));
+      await expectLater(c.read(calendarProvider.notifier).deleteScoped(s.id, second, EditScope.all), throwsA(isA<CalendarException>()));
+      expect(snap(), before, reason: 'cùng tập sự kiện (thứ tự có thể đổi khi thêm lại)');
+    });
+
+    test('người xem và người bình luận không sửa/xóa theo phạm vi được', () async {
+      for (final role in [WorkspaceRole.viewer, WorkspaceRole.commenter]) {
+        final (c, _, s) = await setup(role: role);
+        await expectLater(c.read(calendarProvider.notifier).editScoped(s.id, second, edited(s), EditScope.all), throwsA(isA<CalendarException>()), reason: '$role');
+        await expectLater(c.read(calendarProvider.notifier).deleteScoped(s.id, second, EditScope.all), throwsA(isA<CalendarException>()), reason: '$role');
+        expect(c.read(calendarProvider).value!.eventById('ser'), isNotNull);
+      }
+    });
+
+    test('kiểm tên và giờ kết thúc của bản sửa; sự kiện không có trong danh sách là lỗi', () async {
+      final (c, _, s) = await setup();
+      final n = c.read(calendarProvider.notifier);
+      await expectLater(n.editScoped(s.id, second, edited(s, title: '  '), EditScope.thisOnly), throwsA(isA<CalendarException>()));
+      final bad = CalendarEvent.timed(id: s.id, title: 'x', startUtc: second, endUtc: second, tz: s.tz!, rrule: s.rrule, revision: s.revision);
+      await expectLater(n.editScoped(s.id, second, bad, EditScope.thisOnly), throwsA(isA<CalendarException>()));
+      await expectLater(n.editScoped('khong-co', second, edited(s), EditScope.thisOnly), throwsA(isA<CalendarException>()));
+      await expectLater(n.deleteScoped('khong-co', second, EditScope.all), throwsA(isA<CalendarException>()));
+    });
+  });
+
   test('tạo sự kiện: hiện ngay (lạc quan) rồi thay bằng bản đã lưu có id thật', () async {
     final c = make(FakeCalendarRepository());
     await c.read(calendarProvider.future);
@@ -381,4 +477,5 @@ class _Gated extends FakeCalendarRepository {
     }
     return super.updateEvent(event);
   }
+
 }

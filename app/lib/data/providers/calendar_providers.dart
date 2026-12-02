@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
+import '../calendar/recurrence_edit.dart';
 import '../drift/drift_calendar_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_calendar_repository.dart';
@@ -120,6 +121,66 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } catch (_) {
       _swap(event, null);
       throw const CalendarException('Không khôi phục được sự kiện. Kiểm tra mạng rồi thử lại.');
+    }
+  }
+
+  /// Sửa một lần của sự kiện lặp theo [scope] (xem `applyScopedEdit`); `edited.revision` là revision của chuỗi người dùng đã thấy.
+  /// Kiểm quyền, tên và giờ như [edit]; lạc quan, hoàn lại khi lỗi; chuỗi đã bị sửa ở nơi khác thì ném [CalendarException.conflict]
+  /// và danh sách quay về bản mới (không tạo sự kiện mới). Trả về thay đổi đã áp dụng.
+  Future<ScopedChange> editScoped(String eventId, DateTime occurrenceStartUtc, CalendarEvent edited, EditScope scope) async {
+    _requireEdit('sửa');
+    final err = validateEventTitle(edited.title);
+    if (err != null) throw CalendarException(err);
+    if (!edited.allDay && !edited.endUtc!.isAfter(edited.startUtc!)) throw const CalendarException('Giờ kết thúc phải sau giờ bắt đầu.');
+    final before = state.asData?.value.eventById(eventId);
+    if (before == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    final seen = before.copyWith(revision: edited.revision);
+    final change = applyScopedEdit(seen, occurrenceStartUtc, edited.copyWith(title: edited.title.trim()), scope, newId: newUuid);
+    return _applyScoped(before, change, 'Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+  }
+
+  /// Xóa một lần của sự kiện lặp theo [scope] (xem `applyScopedDelete`); cùng quy ước lạc quan/hoàn lại/xung đột với [editScoped].
+  Future<ScopedChange> deleteScoped(String eventId, DateTime occurrenceStartUtc, EditScope scope, {int? revision}) async {
+    _requireEdit('xóa');
+    final before = state.asData?.value.eventById(eventId);
+    if (before == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    final change = applyScopedDelete(revision == null ? before : before.copyWith(revision: revision), occurrenceStartUtc, scope);
+    return _applyScoped(before, change, 'Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.');
+  }
+
+  Future<ScopedChange> _applyScoped(CalendarEvent before, ScopedChange change, String failure) async {
+    final data = state.asData!.value;
+    final ids = {for (final e in change.upserts) e.id};
+    final optimistic = [
+      for (final e in data.events)
+        if (!change.deletes.contains(e.id))
+          if (ids.contains(e.id)) change.upserts.firstWhere((u) => u.id == e.id) else e,
+      for (final u in change.upserts)
+        if (data.eventById(u.id) == null) u,
+    ];
+    state = AsyncData(data.copyWith(events: optimistic));
+    try {
+      final saved = await ref.read(calendarRepositoryProvider).applyScoped(change);
+      for (var i = 0; i < change.upserts.length; i++) {
+        _swap(change.upserts[i], saved[i]);
+      }
+      return change;
+    } on CalendarException catch (e) {
+      _rollbackScoped(before, change, e.remote);
+      rethrow;
+    } catch (_) {
+      _rollbackScoped(before, change, null);
+      throw CalendarException(failure);
+    }
+  }
+
+  void _rollbackScoped(CalendarEvent before, ScopedChange change, CalendarEvent? remote) {
+    for (final u in change.upserts) {
+      _swap(u, u.id == before.id ? (remote ?? before) : null);
+    }
+    if (change.deletes.contains(before.id)) {
+      final cur = state.asData?.value;
+      if (cur != null && cur.eventById(before.id) == null) _readd(remote ?? before);
     }
   }
 

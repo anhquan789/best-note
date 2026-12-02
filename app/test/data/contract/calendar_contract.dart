@@ -1,3 +1,4 @@
+import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -139,6 +140,107 @@ void calendarContract(String label, CalendarRepository Function() factory) {
         expect(e.isConflict, isTrue);
       }
       expect((await _events(repo)).single.title, 'Đã đổi');
+    });
+
+    group('applyScoped (sửa/xóa theo phạm vi, nguyên tử)', () {
+      final nov16 = DateTime.utc(2026, 11, 16, 2);
+      var n = 0;
+      String newId() => 'new-${n++}';
+      setUp(() => n = 0);
+
+      Future<CalendarEvent> seedSeries({String rule = 'FREQ=WEEKLY;COUNT=8'}) => repo.createEvent(_timed('s', title: 'Họp tuần', rrule: rule, start: DateTime.utc(2026, 11, 2, 2)));
+      CalendarEvent editedOf(CalendarEvent s, {String title = 'Đã đổi'}) => CalendarEvent.timed(id: s.id, title: title, startUtc: nov16, endUtc: nov16.add(const Duration(hours: 1)), tz: s.tz!, rrule: s.rrule, exdates: s.exdates, revision: s.revision);
+      Future<Map<String, CalendarEvent>> byId() async => {for (final e in await _events(repo)) e.id: e};
+
+      test('chỉ lần này: chuỗi thêm EXDATE (revision +1) và sự kiện đơn lẻ mới được tạo, trong một lệnh', () async {
+        final s = await seedSeries();
+        final change = applyScopedEdit(s, nov16, editedOf(s), EditScope.thisOnly, newId: newId);
+        final saved = await repo.applyScoped(change);
+        expect(saved.map((e) => e.id).toSet(), {'s', 'new-0'});
+        final all = await byId();
+        expect(all['s']!.revision, s.revision + 1);
+        expect(all['s']!.exdates.map((d) => d.toUtc()), [nov16]);
+        expect(all['new-0']!.title, 'Đã đổi');
+        expect(all['new-0']!.isRecurring, isFalse);
+        expect(all['new-0']!.revision, greaterThan(0));
+      });
+
+      test('từ lần này trở đi: chuỗi cũ bị cắt (COUNT), chuỗi mới được tạo', () async {
+        final s = await seedSeries();
+        await repo.applyScoped(applyScopedEdit(s, nov16, editedOf(s), EditScope.thisAndFollowing, newId: newId));
+        final all = await byId();
+        expect(all['s']!.rrule, 'FREQ=WEEKLY;COUNT=2');
+        expect(all['new-0']!.rrule, 'FREQ=WEEKLY;COUNT=6');
+        expect(all['new-0']!.startUtc, nov16);
+      });
+
+      test('tất cả: sửa tại chỗ, revision +1', () async {
+        final s = await seedSeries();
+        await repo.applyScoped(applyScopedEdit(s, nov16, editedOf(s, title: 'Tên mới'), EditScope.all, newId: newId));
+        final all = await byId();
+        expect(all.keys, ['s']);
+        expect((all['s']!.title, all['s']!.revision), ('Tên mới', s.revision + 1));
+      });
+
+      test('xóa: chỉ lần này thêm EXDATE; từ đây trở đi cắt; tất cả xóa chuỗi', () async {
+        var s = await seedSeries();
+        final r1 = await repo.applyScoped(applyScopedDelete(s, nov16, EditScope.thisOnly));
+        s = r1.single;
+        expect(s.exdates, hasLength(1));
+        final r2 = await repo.applyScoped(applyScopedDelete(s, DateTime.utc(2026, 11, 23, 2), EditScope.thisAndFollowing));
+        s = r2.single;
+        expect(s.rrule, 'FREQ=WEEKLY;COUNT=3');
+        await repo.applyScoped(applyScopedDelete(s, nov16, EditScope.all));
+        expect(await _events(repo), isEmpty);
+      });
+
+      test('xung đột: revision chuỗi đã cũ → ném conflict, KHÔNG ghi gì (không tạo sự kiện mới, chuỗi giữ nguyên)', () async {
+        final s = await seedSeries();
+        await repo.updateEvent(s.copyWith(title: 'Người khác sửa')); // s.revision cũ
+        final change = applyScopedEdit(s, nov16, editedOf(s), EditScope.thisAndFollowing, newId: newId);
+        try {
+          await repo.applyScoped(change);
+          fail('phải ném xung đột');
+        } on CalendarException catch (e) {
+          expect(e.isConflict, isTrue);
+          expect(e.remote!.title, 'Người khác sửa');
+        }
+        final all = await byId();
+        expect(all.keys, ['s']);
+        expect(all['s']!.title, 'Người khác sửa');
+        expect(all['s']!.rrule, 'FREQ=WEEKLY;COUNT=8');
+      });
+
+      test('xóa theo phạm vi với revision cũ cũng là xung đột và không xóa', () async {
+        final s = await seedSeries();
+        await repo.updateEvent(s.copyWith(title: 'Đã đổi'));
+        await expectLater(repo.applyScoped(applyScopedDelete(s, nov16, EditScope.all)), throwsA(isA<CalendarException>().having((e) => e.isConflict, 'isConflict', true)));
+        expect(await _events(repo), hasLength(1));
+      });
+
+      test('phát lại cùng lệnh sau khi đã thành công: xung đột (chuỗi đã đổi) và không tạo trùng sự kiện mới', () async {
+        final s = await seedSeries();
+        final change = applyScopedEdit(s, nov16, editedOf(s), EditScope.thisOnly, newId: newId);
+        await repo.applyScoped(change);
+        await expectLater(repo.applyScoped(change), throwsA(isA<CalendarException>().having((e) => e.isConflict, 'isConflict', true)));
+        expect((await _events(repo)).where((e) => e.id == 'new-0'), hasLength(1));
+      });
+
+      test('sự kiện mới có id đã tồn tại (tạo lại do phát lại) không bị ghi đè; chuỗi vẫn được cập nhật', () async {
+        final s = await seedSeries();
+        await repo.createEvent(_timed('new-0', title: 'Bản đã lưu trước đó'));
+        await repo.applyScoped(applyScopedEdit(s, nov16, editedOf(s), EditScope.thisOnly, newId: newId));
+        final all = await byId();
+        expect(all['new-0']!.title, 'Bản đã lưu trước đó');
+        expect(all['s']!.exdates, hasLength(1));
+      });
+
+      test('xóa chuỗi không còn tồn tại là idempotent; sửa chuỗi không còn tồn tại là lỗi (không phải conflict)', () async {
+        final s = _timed('ghost', rrule: 'FREQ=WEEKLY', revision: 3);
+        await repo.applyScoped(applyScopedDelete(s, nov16, EditScope.all));
+        await expectLater(repo.applyScoped(applyScopedEdit(s, nov16, editedOf(s), EditScope.all, newId: newId)), throwsA(isA<CalendarException>().having((e) => e.isConflict, 'isConflict', false)));
+        expect(await _events(repo), isEmpty);
+      });
     });
   });
 }
