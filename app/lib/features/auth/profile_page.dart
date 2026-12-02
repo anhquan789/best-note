@@ -52,10 +52,14 @@ class _ProfilePageState extends State<ProfilePage> {
             SizedBox(
               height: 56,
               child: Row(children: [
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => context.canPop() ? context.pop() : context.go('/settings'),
-                  child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                Semantics(
+                  button: true,
+                  label: 'Quay lại',
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => context.canPop() ? context.pop() : context.go('/settings'),
+                    child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                  ),
                 ),
                 Text('Hồ sơ', style: ts(t.ink, 18, w: FontWeight.w800)),
               ]),

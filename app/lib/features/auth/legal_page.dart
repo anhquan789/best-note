@@ -128,16 +128,24 @@ class _LegalPageState extends State<LegalPage> {
           SizedBox(
             height: 56,
             child: Row(children: [
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => context.canPop() ? context.pop() : context.go('/login'),
-                child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+              Semantics(
+                button: true,
+                label: 'Quay lại',
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => context.canPop() ? context.pop() : context.go('/login'),
+                  child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                ),
               ),
               Expanded(child: Text('Pháp lý và hỗ trợ', style: ts(t.ink, 17, w: FontWeight.w800))),
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => _toast('Mở bản web trong trình duyệt (giả lập)'),
-                child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('globe', color: t.ink))),
+              Semantics(
+                button: true,
+                label: 'Mở bản web',
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _toast('Mở bản web trong trình duyệt (giả lập)'),
+                  child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('globe', color: t.ink))),
+                ),
               ),
             ]),
           ),

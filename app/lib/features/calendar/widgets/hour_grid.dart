@@ -207,9 +207,11 @@ class _HourGridState extends State<HourGrid> {
                 ],
                 for (var i = 0; i < n; i++) Positioned(left: gw + colW * i, top: 0, bottom: 0, child: Container(width: 1, color: t.line)),
                 // Lớp bắt cử chỉ nằm DƯỚI các khối sự kiện nên khối vẫn nhận chạm của nó. Chỉ có khi được phép tạo.
+                // Cử chỉ chỉ dành cho con trỏ: với trình đọc màn hình, một vùng chạm phủ cả lưới không có ý nghĩa (đã có nút "Tạo sự kiện").
                 if (create != null)
                   Positioned.fill(
-                    child: GestureDetector(
+                    child: ExcludeSemantics(
+                      child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTapUp: (d) {
                         final col = colAt(d.localPosition.dx);
@@ -239,6 +241,7 @@ class _HourGridState extends State<HourGrid> {
                       onLongPressCancel: () {
                         if (_dragCol != null) _clearDrag();
                       },
+                      ),
                     ),
                   ),
                 for (var i = 0; i < n; i++)
