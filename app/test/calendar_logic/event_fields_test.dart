@@ -34,7 +34,8 @@ void main() {
     });
     test('một lần xảy ra mang địa điểm và người tham gia của chuỗi', () {
       final o = timed(location: 'Phòng Sen', attendees: ['u1'], rrule: 'FREQ=WEEKLY').asOccurrence(DateTime.utc(2026, 11, 9, 2));
-      expect((o.location, o.attendees), ('Phòng Sen', ['u1']));
+      expect(o.location, 'Phòng Sen');
+      expect(o.attendees, ['u1']);
       final occ = timed(location: 'Phòng Sen', attendees: ['u1'], rrule: 'FREQ=WEEKLY').occurrencesBetween(DateTime(2026, 11, 8), DateTime(2026, 11, 16), viewerTz: 'Asia/Ho_Chi_Minh');
       expect(occ.every((e) => e.location == 'Phòng Sen'), isTrue);
     });
@@ -43,7 +44,8 @@ void main() {
   group('giữ nguyên qua các thao tác logic', () {
     test('đổi múi giờ giữ địa điểm và người tham gia', () {
       final c = changeEventTimeZone(timed(location: 'Phòng Sen', attendees: ['u1', 'u2']), 'Asia/Tokyo').event;
-      expect((c.location, c.attendees), ('Phòng Sen', ['u1', 'u2']));
+      expect(c.location, 'Phòng Sen');
+      expect(c.attendees, ['u1', 'u2']);
     });
     test('sửa theo phạm vi: chỉ lần này / từ đây / tất cả đều mang giá trị của bản sửa', () {
       final series = timed(location: 'Cũ', attendees: ['u1'], rrule: 'FREQ=WEEKLY;COUNT=8');
@@ -58,13 +60,15 @@ void main() {
       expect(fut.upserts.firstWhere((e) => e.id == 'a').location, 'Cũ');
       expect(fut.upserts.firstWhere((e) => e.id != 'a').attendees, ['u1', 'u2']);
       final all = applyScopedEdit(series, at, edited(), EditScope.all, newId: newId);
-      expect((all.upserts.single.location, all.upserts.single.attendees), ('Mới', ['u1', 'u2']));
+      expect(all.upserts.single.location, 'Mới');
+      expect(all.upserts.single.attendees, ['u1', 'u2']);
     });
     test('sửa tất cả của sự kiện cả ngày cũng mang giá trị mới', () {
       final s = CalendarEvent.allDay(id: 'd', title: 'x', startDate: DateTime.utc(2026, 11, 2), rrule: 'FREQ=DAILY;COUNT=5', location: 'Cũ');
       final e = CalendarEvent.allDay(id: 'd', title: 'x', startDate: DateTime.utc(2026, 11, 3), rrule: 'FREQ=DAILY;COUNT=5', location: 'Mới', attendees: ['u9']);
       final r = applyScopedEdit(s, DateTime.utc(2026, 11, 3), e, EditScope.all, newId: () => 'z').upserts.single;
-      expect((r.location, r.attendees), ('Mới', ['u9']));
+      expect(r.location, 'Mới');
+      expect(r.attendees, ['u9']);
     });
     test('payload đồng bộ có địa điểm và người tham gia', () {
       final p = eventPayload(timed(location: 'Phòng Sen', attendees: ['u1', 'u2']));
