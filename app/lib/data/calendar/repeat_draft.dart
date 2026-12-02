@@ -91,6 +91,9 @@ class RepeatDraft {
   final String? raw;
   bool get isRaw => raw != null;
 
+  /// true khi người dùng đã đổi gì đó sau khi nạp (để không ghi lại luật đã bị kẹp/chuẩn hóa khi mở rồi đóng).
+  bool get dirty => throw UnimplementedError();
+
   RepeatDraft _copy({RepeatOption? option, RepeatUnit? unit, int? interval, Set<int>? days, RepeatEnd? end, DateTime? endDate, int? count, String? raw}) => RepeatDraft._(
         startDay: startDay,
         option: option ?? this.option,
