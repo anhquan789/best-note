@@ -124,15 +124,18 @@ void main() {
     expect(find.byKey(const Key('notif-primer')), findsOneWidget);
   });
 
-  testWidgets('vùng chạm ≥ 44dp và chữ 200% không tràn (primer và đang tắt)', (tester) async {
+  testWidgets('primer: vùng chạm ≥ 44dp và chữ 200% không tràn', (tester) async {
     await run(tester, FakeReminderPermissionService(ReminderPermission.notDetermined), scale: 2);
     expect(tester.takeException(), isNull);
-    for (final k in ['notif-primer-yes', 'notif-primer-later']) {
+    for (final k in ['notif-primer-yes', 'notif-primer-later', 'notif-close']) {
       expect(tester.getSize(find.byKey(Key(k))).height, greaterThanOrEqualTo(44), reason: k);
     }
+  });
+
+  testWidgets('đang tắt: vùng chạm ≥ 44dp và chữ 200% không tràn', (tester) async {
     await run(tester, FakeReminderPermissionService(ReminderPermission.permanentlyDenied), scale: 2);
     expect(tester.takeException(), isNull);
-    for (final k in ['notif-denied-open', 'notif-denied-later']) {
+    for (final k in ['notif-denied-open', 'notif-denied-later', 'notif-close']) {
       expect(tester.getSize(find.byKey(Key(k))).height, greaterThanOrEqualTo(44), reason: k);
     }
   });
