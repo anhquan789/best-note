@@ -17,7 +17,8 @@ void main() {
     });
     test('tùy chỉnh: mỗi 2 tuần thứ Hai và thứ Tư (chuẩn hóa thứ tự phần)', () {
       final x = none().withOption(RepeatOption.custom);
-      expect((x.interval, x.unit, x.days), (2, RepeatUnit.weekly, {1, 3}));
+      expect((x.interval, x.unit), (2, RepeatUnit.weekly));
+      expect(x.days, {1, 3});
       expect(x.toRrule(), 'FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE');
     });
     test('chọn tùy chỉnh khi ngày bắt đầu không phải T2/T4: giữ đúng thứ của ngày bắt đầu', () {
