@@ -8,6 +8,7 @@ import '../drift/drift_calendar_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_calendar_repository.dart';
 import '../models/calendar_event.dart';
+import '../reminders/event_reminders.dart';
 import '../repositories/calendar_repository.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
@@ -44,7 +45,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     if (!endUtc.isAfter(startUtc)) throw const CalendarException('Giờ kết thúc phải sau giờ bắt đầu.');
     final data = state.asData?.value;
     if (data == null) throw const CalendarException('Lịch chưa tải xong, thử lại sau giây lát.');
-    final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex);
+    final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: normalizeReminders(reminders));
     state = AsyncData(data.copyWith(events: [for (final e in _events) if (e.id != draft.id) e, draft]));
     try {
       final saved = await ref.read(calendarRepositoryProvider).createEvent(draft);
