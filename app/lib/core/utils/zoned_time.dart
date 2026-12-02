@@ -26,3 +26,9 @@ DateTime utcFromWall(DateTime wall, String zone) {
   _ensure();
   return tz.TZDateTime(_loc(zone), wall.year, wall.month, wall.day, wall.hour, wall.minute, wall.second).toUtc();
 }
+
+/// Độ lệch so với UTC (phút) của múi giờ IANA [zone] tại thời điểm [utc] (tính cả giờ mùa hè).
+int zoneOffsetMinutes(String zone, DateTime utc) {
+  _ensure();
+  return tz.TZDateTime.from(utc, _loc(zone)).timeZoneOffset.inMinutes;
+}
