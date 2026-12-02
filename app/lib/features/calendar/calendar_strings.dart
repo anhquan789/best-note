@@ -173,4 +173,20 @@ abstract final class CalendarStrings {
   static const noneYet = 'Chưa có';
   static const noInvitees = 'Chưa mời ai';
   static String peopleCount(int n) => '$n người';
+
+  // Lời nhắc (NOTIF-REMINDER)
+  static const reminderTitle = 'Lời nhắc';
+  static const reminderBefore = 'Nhắc tôi trước';
+  static const reminderAdd = 'Thêm';
+  static const reminderUnitMin = 'phút';
+  static const reminderUnitHour = 'giờ';
+  static const reminderUnitDay = 'ngày';
+  static const reminderRemove = 'Bỏ';
+  static const reminderPreview = 'Sẽ nhắc lúc';
+  static const reminderPast = 'Đã qua';
+  static const reminderLimit = 'Tối đa 5 lời nhắc cho mỗi sự kiện.';
+  static const reminderLocked = 'Bạn xem được lời nhắc nhưng không sửa.';
+  static const reminderFoot = 'Nếu sự kiện đổi giờ, lời nhắc dời theo. Nếu bị hủy, lời nhắc tự hủy.';
+  static const eventReminders = 'Lời nhắc';
+  static const noReminders = 'Không nhắc';
 }

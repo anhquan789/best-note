@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/state/haptics.dart';
+import '../../core/state/now.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/zoned_time.dart';
@@ -18,10 +19,13 @@ import '../../data/calendar/event_fields.dart';
 import '../../data/calendar/event_time.dart';
 import '../../data/calendar/recurrence_edit.dart';
 import '../../data/providers/members_providers.dart';
+import '../../data/reminders/event_reminders.dart';
+import '../../data/reminders/reminder.dart';
 import '../../data/calendar/repeat_draft.dart';
 import 'calendar_strings.dart';
 import 'invitees_sheet.dart';
 import 'location_sheet.dart';
+import 'reminder_sheet.dart';
 import 'repeat_sheet.dart';
 import 'timezone_sheet.dart';
 import 'scope_chooser.dart';
@@ -79,6 +83,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   String? _rrule; // luật lặp đang chọn (null = không lặp)
   late String _location, _eventTz;
   late List<String> _attendees;
+  late List<int> _reminders;
   late final String _snapshot;
   late int _baseRevision; // revision lúc mở form: gửi kèm khi lưu để phát hiện người khác đã sửa trước
   bool _busy = false;
@@ -96,6 +101,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     _rrule = series.isRecurring ? series.rrule : null;
     _location = series.location;
     _attendees = series.attendees;
+    _reminders = series.reminders;
     _eventTz = series.tz ?? _tz;
     _allDay = e.allDay;
     final (first, last) = e.daySpan(_tz);
@@ -121,7 +127,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     super.dispose();
   }
 
-  String get _signature => '${_title.text}|$_allDay|${dateKey(_date)}|$_start|$_end|$_endDayOffset|$_color|${_rrule ?? ''}|$_location|${_attendees.join(',')}|$_eventTz';
+  String get _signature => '${_title.text}|$_allDay|${dateKey(_date)}|$_start|$_end|$_endDayOffset|$_color|${_rrule ?? ''}|$_location|${_attendees.join(',')}|$_eventTz|${_reminders.join(',')}';
   bool get _dirty => _signature != _snapshot;
 
   DateTime _instant(DateTime day, int minutes) => utcFromWall(DateTime(day.year, day.month, day.day, minutes ~/ 60, minutes % 60), _tz);
@@ -133,10 +139,10 @@ class _EditFormState extends ConsumerState<_EditForm> {
   CalendarEvent _build() {
     final e = widget.event;
     if (_allDay) {
-      return CalendarEvent.allDay(id: e.id, title: _title.text.trim(), startDate: _date, endDate: addDays(_date, e.allDay ? _span - 1 : 0), colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates, location: _location.trim(), attendees: _attendees);
+      return CalendarEvent.allDay(id: e.id, title: _title.text.trim(), startDate: _date, endDate: addDays(_date, e.allDay ? _span - 1 : 0), colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates, location: _location.trim(), attendees: _attendees, reminders: _reminders);
     }
     // Giữ múi giờ gốc của sự kiện; sự kiện cả ngày chuyển thành có giờ thì dùng múi giờ của người xem.
-    return CalendarEvent.timed(id: e.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: _eventTz, colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates, location: _location.trim(), attendees: _attendees);
+    return CalendarEvent.timed(id: e.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: _eventTz, colorIndex: _color, noteId: e.noteId, revision: _baseRevision, rrule: _rrule, exdates: _rrule == null ? const [] : e.exdates, location: _location.trim(), attendees: _attendees, reminders: _reminders);
   }
 
   Future<void> _pickDate() async {
@@ -160,6 +166,12 @@ class _EditFormState extends ConsumerState<_EditForm> {
     if (!mounted) return;
     final v = await showInviteesSheet(context, members: members, selected: _attendees, meId: ref.read(meIdProvider), canEdit: ref.read(currentRoleProvider).canEdit);
     if (v != null && mounted) setState(() => _attendees = v);
+  }
+
+  Future<void> _pickReminders() async {
+    final start = _allDay ? utcFromWall(DateTime(_date.year, _date.month, _date.day, allDayReminderHour), _tz) : _startUtc;
+    final v = await showReminderSheet(context, initial: _reminders, canEdit: ref.read(currentRoleProvider).canEdit, startUtc: start, viewerTz: _tz, now: ref.read(nowProvider), labels: ref.read(calendarLabelsProvider));
+    if (v != null && mounted) setState(() => _reminders = v);
   }
 
   Future<void> _pickTz() async {
@@ -454,6 +466,15 @@ class _EditFormState extends ConsumerState<_EditForm> {
                             Flexible(child: Text(repeatSentence(RepeatDraft.fromRule(_rrule, _date), labels), key: const Key('edit-repeat-summary'), style: ts(t.ink, 16, w: FontWeight.w600))),
                           ]),
                           onTap: _busy ? null : _pickRepeat,
+                        ),
+                        row(
+                          label: CalendarStrings.eventReminders,
+                          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                            AppIcon.sm('bell', color: t.ink3),
+                            const SizedBox(width: 8),
+                            Flexible(child: Text(_reminders.isEmpty ? CalendarStrings.noReminders : _reminders.map(reminderLabel).join(', '), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600))),
+                          ]),
+                          onTap: _busy ? null : _pickReminders,
                         ),
                         row(
                           label: CalendarStrings.eventLocation,

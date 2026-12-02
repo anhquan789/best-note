@@ -345,6 +345,9 @@ void main() {
     testWidgets('vùng chạm ≥ 44dp khi sửa', (tester) async {
       final handle = tester.ensureSemantics();
       await open(tester, 'e2', edit: true);
+      // Màn Sửa nay dài hơn một màn hình; khung cao để mọi nút nằm trọn trong vùng nhìn (nút bị cắt bởi vùng cuộn có ô ngữ nghĩa thấp hơn thật).
+      await tester.binding.setSurfaceSize(const Size(402, 1500));
+      await tester.pump();
       final buttons = tester.semantics.simulatedAccessibilityTraversal().where((n) => n.flagsCollection.isButton).toList();
       expect(buttons.length, greaterThan(6));
       for (final n in buttons) {
@@ -514,6 +517,65 @@ void main() {
       expect(e.tz, 'Asia/Tokyo');
       expect(e.startUtc, before.startUtc);
       expect(e.endUtc, before.endUtc);
+    });
+
+    testWidgets('dòng Lời nhắc: "Không nhắc" ban đầu; chọn qua sheet rồi lưu', (tester) async {
+      final h = await open(tester, 'e2', edit: true);
+      expect(tester.widget<Text>(find.byKey(const Key('edit-reminders-summary'))).data, 'Không nhắc');
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rm-chip-60')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('rm-chip-10')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('rm-done')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const Key('edit-reminders-summary'))).data, '10 phút, 1 giờ');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.reminders, [10, 60]);
+    });
+
+    testWidgets('sự kiện cả ngày: xem trước giờ nhắc tính từ 09:00 giờ người xem', (tester) async {
+      await open(tester, 'e5', edit: true);
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rm-chip-0')));
+      await tester.pump();
+      expect(find.descendant(of: find.byKey(const Key('rm-fire-0')), matching: find.textContaining('09:00')), findsOneWidget);
+    });
+
+    testWidgets('dòng Lời nhắc có cả ở sự kiện cả ngày; Hủy trong sheet không đổi gì', (tester) async {
+      final h = await open(tester, 'e5', edit: true);
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rm-chip-0')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('rm-cancel')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const Key('edit-reminders-summary'))).data, 'Không nhắc');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e5')!.reminders, isEmpty);
+    });
+
+    testWidgets('sửa lời nhắc của sự kiện lặp đi qua hộp thoại phạm vi (Tất cả) và được lưu', (tester) async {
+      final rec = CalendarEvent.timed(id: 'rec', title: 'Họp', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: 'Asia/Ho_Chi_Minh', rrule: 'FREQ=WEEKLY;COUNT=6');
+      final repo = FakeCalendarRepository();
+      await tester.runAsync(() => repo.createEvent(rec));
+      final h = await open(tester, 'rec', edit: true, repo: repo);
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rm-chip-30')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('rm-done')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('scope-all')));
+      await tester.tap(find.byKey(const Key('scope-save')));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('rec')!.reminders, [30]);
     });
 
     testWidgets('sự kiện cả ngày và sự kiện lặp không có dòng Múi giờ', (tester) async {
