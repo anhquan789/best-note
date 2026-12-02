@@ -183,7 +183,8 @@ void main() {
       expect(c.deletes, isEmpty);
       expect(occ(c.upserts.single).every((d) => d.isBefore(nov16)), isTrue);
       final first = applyScopedDelete(s, s.startUtc!, EditScope.thisAndFollowing);
-      expect((first.deletes, first.upserts), (['s'], isEmpty));
+      expect(first.deletes, ['s']);
+      expect(first.upserts, isEmpty);
     });
 
     test('COUNT khi cắt: chuỗi giữ đúng số lần trước điểm cắt', () {
