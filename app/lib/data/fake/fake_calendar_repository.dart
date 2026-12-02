@@ -104,6 +104,10 @@ class FakeCalendarRepository implements CalendarRepository {
     final cur = _current(id);
     if (cur == null) return;
     if (cur.revision != revision) throw CalendarException.conflict(cur);
+    _remove(id);
+  }
+
+  void _remove(String id) {
     _created.removeWhere((e) => e.id == id);
     _overrides.remove(id);
     if (_seededById.containsKey(id)) _deleted.add(id);
@@ -116,5 +120,38 @@ class FakeCalendarRepository implements CalendarRepository {
   }
 
   @override
-  Future<List<CalendarEvent>> applyScoped(ScopedChange change) => throw UnimplementedError();
+  Future<List<CalendarEvent>> applyScoped(ScopedChange change) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    if (failSave) throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+    final sid = change.seriesId;
+    final cur = sid == null ? null : _current(sid);
+    final touchesSeries = sid != null && (change.upserts.any((e) => e.id == sid) || change.deletes.contains(sid));
+    // Kiểm tra TRƯỚC khi ghi để lệnh nguyên tử: lỗi thì không ghi gì.
+    if (touchesSeries) {
+      if (cur == null) {
+        if (change.upserts.any((e) => e.id == sid)) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+      } else if (cur.revision != change.seriesBaseRevision) {
+        throw CalendarException.conflict(cur);
+      }
+    }
+    final saved = <CalendarEvent>[];
+    for (final e in change.upserts) {
+      if (e.id == sid) {
+        final s = e.copyWith(revision: cur!.revision + 1);
+        _put(s);
+        saved.add(s);
+      } else {
+        final existing = _current(e.id);
+        if (existing != null) {
+          saved.add(existing);
+        } else {
+          final s = e.copyWith(revision: e.revision + 1);
+          _put(s);
+          saved.add(s);
+        }
+      }
+    }
+    change.deletes.forEach(_remove);
+    return saved;
+  }
 }
