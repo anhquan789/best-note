@@ -406,7 +406,7 @@ class _Badge extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minHeight: 28),
       padding: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (dot != null) ...[Container(width: 8, height: 8, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)), const SizedBox(width: 6)],
         Text(text, style: ts(t.ink2, 12, w: FontWeight.w700)),

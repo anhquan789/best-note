@@ -314,7 +314,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                     child: Container(
                       constraints: const BoxConstraints(minHeight: 44),
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-                      decoration: BoxDecoration(color: t.accent, borderRadius: BorderRadius.circular(999), boxShadow: t.elev2),
+                      decoration: BoxDecoration(color: t.accent, borderRadius: BorderRadius.circular(AppTokens.rPill), boxShadow: t.elev2),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         RotatedBox(quarterTurns: _todayAbove ? 0 : 2, child: AppIcon.sm('arrow_up', color: t.ink)),
                         const SizedBox(width: 8),
@@ -377,7 +377,7 @@ class _Group extends StatelessWidget {
                   Container(
                     margin: const EdgeInsets.only(left: 8),
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                    decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(999)),
+                    decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                     child: Text(rel, style: ts(t.ink3, 12)),
                   ),
               ]),
@@ -426,7 +426,7 @@ class _Row extends StatelessWidget {
                   : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text(start!, style: ts(t.ink, 14, w: FontWeight.w700, h: 1.3)), Text(end!, style: ts(t.ink3, 12, h: 1.3))]),
             ),
             const SizedBox(width: 12),
-            Container(width: 4, margin: const EdgeInsets.symmetric(vertical: 2), decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], borderRadius: BorderRadius.circular(2))),
+            Container(width: 4, margin: const EdgeInsets.symmetric(vertical: 2), decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
             const SizedBox(width: 12),
             Expanded(child: Align(alignment: Alignment.centerLeft, child: Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600)))),
           ]),

@@ -352,7 +352,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     Widget chip(String text, {bool err = false}) => Container(
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 14),
-          decoration: BoxDecoration(color: err ? t.dangerSoft : t.surface2, borderRadius: BorderRadius.circular(999)),
+          decoration: BoxDecoration(color: err ? t.dangerSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
           alignment: Alignment.center,
           child: Text(text, style: ts(err ? t.danger : t.ink, 16, w: FontWeight.w700)),
         );

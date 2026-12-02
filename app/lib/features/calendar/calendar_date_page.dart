@@ -363,7 +363,7 @@ class _Main extends ConsumerWidget {
         title: DayPageStrings.dailyNote,
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-          decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+          decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
           child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('users', color: t.ink2), const SizedBox(width: 4), Text(DayPageStrings.shared, style: ts(t.ink2, 12, w: FontWeight.w700))]),
         ),
       ),
@@ -418,7 +418,7 @@ class _Main extends ConsumerWidget {
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 44),
                     padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(color: Color.alphaBlend(palette[e.colorIndex % palette.length].withValues(alpha: .22), t.surface), borderRadius: BorderRadius.circular(999)),
+                    decoration: BoxDecoration(color: Color.alphaBlend(palette[e.colorIndex % palette.length].withValues(alpha: .22), t.surface), borderRadius: BorderRadius.circular(AppTokens.rPill)),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [Text('${DayPageStrings.allDay} · ', style: ts(t.ink3, 12, w: FontWeight.w700)), Flexible(child: Text(e.title, style: ts(t.ink, 14, w: FontWeight.w700)))]),
                   ),
                 ),
@@ -469,7 +469,7 @@ class _TimelineEvent extends StatelessWidget {
             decoration: BoxDecoration(color: Color.alphaBlend(color.withValues(alpha: .16), t.surface), borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: color.withValues(alpha: .3))),
             child: IntrinsicHeight(
               child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Container(width: 4, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2))),
+                Container(width: 4, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppTokens.rGrab))),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -480,7 +480,7 @@ class _TimelineEvent extends StatelessWidget {
                       if (live)
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
-                          decoration: BoxDecoration(color: t.danger, borderRadius: BorderRadius.circular(999)),
+                          decoration: BoxDecoration(color: t.danger, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                           child: Text(DayPageStrings.live, style: ts(t.onColor, 12, w: FontWeight.w800)),
                         ),
                     ]),

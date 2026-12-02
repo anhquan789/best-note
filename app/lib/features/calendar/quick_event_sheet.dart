@@ -146,7 +146,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
             child: Container(
               constraints: const BoxConstraints(minHeight: 44),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-              decoration: BoxDecoration(color: parsed ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: parsed ? Border.all(color: t.primary) : null),
+              decoration: BoxDecoration(color: parsed ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: parsed ? Border.all(color: t.primary) : null),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm(icon, color: parsed ? t.primary : t.ink2),
                 const SizedBox(width: 6),
@@ -161,7 +161,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
+          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
           const SizedBox(height: 12),
           Text(CalendarStrings.quickTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: 12),
@@ -227,7 +227,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                     child: Container(
                       constraints: const BoxConstraints(minHeight: 44, minWidth: 64),
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-                      decoration: BoxDecoration(color: _duration == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: _duration == m ? Border.all(color: t.primary) : null),
+                      decoration: BoxDecoration(color: _duration == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: _duration == m ? Border.all(color: t.primary) : null),
                       // widthFactor: 1 giữ chip ôm sát chữ (Container có alignment sẽ giãn hết bề ngang trong Wrap).
                       child: Center(widthFactor: 1, child: Text(CalendarStrings.durationLabel(m), style: ts(_duration == m ? t.primary : t.ink, 14, w: FontWeight.w600))),
                     ),
