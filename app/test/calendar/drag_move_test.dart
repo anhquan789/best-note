@@ -146,7 +146,8 @@ void main() {
 
     testWidgets('lưới tuần: dời trong đúng cột (ngày giữ nguyên)', (tester) async {
       final days = [for (var i = 0; i < 7; i++) DateTime(2026, 10, 26 + i)];
-      final changed = await pumpGrid(tester, days: days, dense: true);
+      final wed = CalendarEvent.timed(id: 'x', title: 'Họp', startUtc: DateTime.utc(2026, 10, 28, 2), endUtc: DateTime.utc(2026, 10, 28, 3), tz: vn);
+      final changed = await pumpGrid(tester, days: days, dense: true, events: [wed]);
       const dgw = 40.0, dhh = 56.0;
       final colW = (402 - dgw) / 7;
       await longDragBy(tester, x: dgw + colW * 2 + colW / 2, dy: 9.5 * dhh, delta: dhh);
@@ -230,24 +231,24 @@ void main() {
     });
 
     testWidgets('sự kiện lặp: hỏi phạm vi; "Chỉ sự kiện này" loại lần đó và tạo sự kiện đơn ở giờ mới', (tester) async {
-      final series = CalendarEvent.timed(id: 'ser', title: 'Họp tuần', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: vn, rrule: 'FREQ=WEEKLY;COUNT=6');
+      final series = CalendarEvent.timed(id: 'ser', title: 'Họp tuần', startUtc: DateTime.utc(2026, 10, 26, 11), endUtc: DateTime.utc(2026, 10, 26, 12), tz: vn, rrule: 'FREQ=WEEKLY;COUNT=6'); // 18:00 (không trùng dữ liệu mẫu)
       final c = await pumpPage(tester, seed: [series]);
-      await longDragBy(tester, x: 150, dy: 9.5 * hh, delta: hh);
+      await longDragBy(tester, x: 150, dy: 18.5 * hh, delta: hh);
       await tester.pumpAndSettle();
       expect(find.text('Áp dụng thay đổi cho…'), findsOneWidget);
       await tester.tap(find.byKey(const Key('scope-save')));
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
       final data = c.read(calendarProvider).value!;
-      expect(data.eventById('ser')!.exdates.map((d) => d.toUtc()), [DateTime.utc(2026, 10, 26, 2)]);
+      expect(data.eventById('ser')!.exdates.map((d) => d.toUtc()), [DateTime.utc(2026, 10, 26, 11)]);
       final one = data.events.singleWhere((e) => e.id != 'ser' && e.title == 'Họp tuần' && !e.isRecurring);
-      expect(one.startUtc, DateTime.utc(2026, 10, 26, 3));
+      expect(one.startUtc, DateTime.utc(2026, 10, 26, 12));
     });
 
     testWidgets('sự kiện lặp: Hủy hộp thoại phạm vi thì không đổi gì', (tester) async {
-      final series = CalendarEvent.timed(id: 'ser', title: 'Họp tuần', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: vn, rrule: 'FREQ=WEEKLY;COUNT=6');
+      final series = CalendarEvent.timed(id: 'ser', title: 'Họp tuần', startUtc: DateTime.utc(2026, 10, 26, 11), endUtc: DateTime.utc(2026, 10, 26, 12), tz: vn, rrule: 'FREQ=WEEKLY;COUNT=6'); // 18:00 (không trùng dữ liệu mẫu)
       final c = await pumpPage(tester, seed: [series]);
-      await longDragBy(tester, x: 150, dy: 9.5 * hh, delta: hh);
+      await longDragBy(tester, x: 150, dy: 18.5 * hh, delta: hh);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('scope-cancel')));
       await tester.pumpAndSettle();
