@@ -135,4 +135,42 @@ abstract final class CalendarStrings {
   static const scopeSave = 'Lưu';
   static const deleteRepeatTitle = 'Xóa sự kiện lặp lại?';
   static const deletedNoUndo = 'Đã xóa';
+
+  // Địa điểm, người tham gia, múi giờ (CAL-LOCATION / CAL-INVITEES / CAL-TZ)
+  static const locationTitle = 'Địa điểm';
+  static const locationHint = 'Phòng họp, địa chỉ hoặc liên kết họp';
+  static const locationLocked = 'Bạn xem được địa điểm nhưng không sửa.';
+  static const locationNote = 'Địa điểm chỉ là chữ (chưa có bản đồ). Liên kết web sẽ hỏi xác nhận trước khi mở.';
+  static const locationLink = 'Liên kết họp trực tuyến';
+  static const clear = 'Xóa';
+  static const inviteesTitle = 'Người tham gia';
+  static const inviteesSearch = 'Tìm thành viên';
+  static const inviteesAll = 'Chọn tất cả';
+  static const inviteesNone = 'Bỏ chọn tất cả';
+  static const inviteesEmpty = 'Không tìm thấy thành viên nào.';
+  static const inviteesOrganizer = 'Người tổ chức';
+  static const inviteesLocked = 'Bạn xem được danh sách người tham gia nhưng không sửa.';
+  static String inviteeRemove(String name) => 'Bỏ $name';
+  static const tzTitle = 'Múi giờ';
+  static const tzSearch = 'Tìm thành phố (Tokyo, 東京, Hà Nội…)';
+  static const tzEmpty = 'Không tìm thấy múi giờ nào.';
+  static const tzYourTime = 'giờ của bạn';
+  static const tzSame = 'Cùng giờ';
+  static const tzDst = 'giờ mùa hè/đổi giờ';
+  static const tzNextDay = 'hôm sau';
+  static const tzPrevDay = 'hôm trước';
+  static const tzSameDay = 'cùng ngày';
+  static const tzLocked = 'Bạn xem được múi giờ nhưng không sửa.';
+  static String tzDiff(int minutes) {
+    if (minutes == 0) return tzSame;
+    final a = minutes.abs();
+    final mm = a % 60 == 0 ? '' : ':${(a % 60).toString().padLeft(2, '0')}';
+    return '${minutes < 0 ? '−' : '+'}${a ~/ 60}$mm giờ';
+  }
+  static const eventLocation = 'Địa điểm';
+  static const eventAttendees = 'Người tham gia';
+  static const eventTimeZone = 'Múi giờ';
+  static const noneYet = 'Chưa có';
+  static const noInvitees = 'Chưa mời ai';
+  static String peopleCount(int n) => '$n người';
 }
