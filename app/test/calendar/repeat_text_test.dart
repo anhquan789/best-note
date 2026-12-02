@@ -48,6 +48,11 @@ void main() {
     expect(repeatSentence(weekdays, ja), '平日（月〜金）');
   });
 
+  test('thứ 2..6 nhưng mỗi 2 tuần thì liệt kê từng thứ, không gọi là các ngày trong tuần', () {
+    final x = custom().toggleDay(2).toggleDay(4).toggleDay(5); // interval 2
+    expect(repeatSentence(x, vi), 'Mỗi 2 tuần vào Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu');
+  });
+
   test('kết thúc: đến ngày (bỏ năm khi cùng năm) và số lần', () {
     final w = none().withOption(RepeatOption.weekly);
     expect(repeatSentence(w.withEnd(RepeatEnd.date).withEndDate(DateTime.utc(2026, 12, 31)), vi), 'Mỗi Thứ Hai, đến 31/12');
