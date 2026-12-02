@@ -55,16 +55,29 @@ Future<Created> pumpGrid(WidgetTester tester, {List<DateTime>? days, List<List<C
   return created;
 }
 
-Offset gridTop(WidgetTester tester) => tester.getTopLeft(find.descendant(of: find.byType(HourGrid), matching: find.byType(SingleChildScrollView)));
+Finder get _scrollFinder => find.descendant(of: find.byType(HourGrid), matching: find.byType(SingleChildScrollView));
+Offset gridTop(WidgetTester tester) => tester.getTopLeft(_scrollFinder);
+
+/// Điểm trên màn hình ứng với toạ độ NỘI DUNG (x, dy) của lưới, tính cả độ cuộn hiện tại; cuộn trước nếu điểm nằm ngoài vùng nhìn.
+Future<Offset> at(WidgetTester tester, double x, double dy) async {
+  final c = tester.widget<SingleChildScrollView>(_scrollFinder).controller!;
+  final viewport = tester.getSize(_scrollFinder).height;
+  if (dy < c.offset + 40 || dy > c.offset + viewport - 40) {
+    c.jumpTo((dy - viewport / 2).clamp(0, c.position.maxScrollExtent));
+    await tester.pump();
+  }
+  return gridTop(tester) + Offset(x, dy - c.offset);
+}
 
 /// Kéo giữ lâu từ (x, phút a) tới (x, phút b) của cột có tâm x, theo lưới giờ cao [h].
 Future<TestGesture> longDrag(WidgetTester tester, {required double x, required double fromDy, required double toDy}) async {
-  final top = gridTop(tester);
-  final g = await tester.startGesture(Offset(x, top.dy + fromDy));
+  final g = await tester.startGesture(await at(tester, x, fromDy));
   await tester.pump(kLongPressTimeout + const Duration(milliseconds: 60));
-  await g.moveTo(Offset(x, top.dy + (fromDy + toDy) / 2));
+  final c = tester.widget<SingleChildScrollView>(_scrollFinder).controller!;
+  final top = gridTop(tester);
+  await g.moveTo(Offset(x, top.dy + (fromDy + toDy) / 2 - c.offset));
   await tester.pump();
-  await g.moveTo(Offset(x, top.dy + toDy));
+  await g.moveTo(Offset(x, top.dy + toDy - c.offset));
   await tester.pump();
   return g;
 }
@@ -77,22 +90,21 @@ void main() {
   group('HourGrid: tạo bằng cách chạm hoặc kéo giữ lâu', () {
     testWidgets('chạm ô trống tạo sự kiện 60 phút từ giờ chạm (làm tròn 15 phút)', (tester) async {
       final created = await pumpGrid(tester);
-      await tester.tapAt(gridTop(tester) + const Offset(100, 10 * hh));
+      await tester.tapAt(await at(tester, 100, 10 * hh));
       await tester.pump();
       expect(created, [(_monday, 600, 660)]);
-      await tester.tapAt(gridTop(tester) + const Offset(100, 13.4 * hh)); // 13:24 → 13:30
+      await tester.tapAt(await at(tester, 100, 13.4 * hh)); // 13:24 → 13:30
       await tester.pump();
       expect(created.last, (_monday, 810, 870));
     });
 
     testWidgets('kéo giữ lâu từ 09:00 tới 10:30: khoảng 09:00–10:30; hiện khung xem trước khi kéo, mất khi thả', (tester) async {
       final created = await pumpGrid(tester);
-      final top = gridTop(tester);
-      final g = await tester.startGesture(top + const Offset(100, 9 * hh));
+      final g = await tester.startGesture(await at(tester, 100, 9 * hh));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 60));
-      await g.moveTo(top + const Offset(100, 9.5 * hh));
+      await g.moveTo(await at(tester, 100, 9.5 * hh));
       await tester.pump();
-      await g.moveTo(top + const Offset(100, 10.5 * hh));
+      await g.moveTo(await at(tester, 100, 10.5 * hh));
       await tester.pump();
       expect(find.byKey(const Key('create-ghost')), findsOneWidget);
       expect(find.descendant(of: find.byKey(const Key('create-ghost')), matching: find.textContaining('09:00')), findsOneWidget);
@@ -105,12 +117,11 @@ void main() {
 
     testWidgets('kéo ngược (từ dưới lên) vẫn ra khoảng đúng thứ tự', (tester) async {
       final created = await pumpGrid(tester);
-      final top = gridTop(tester);
-      final g = await tester.startGesture(top + const Offset(100, 15 * hh));
+      final g = await tester.startGesture(await at(tester, 100, 15 * hh));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 60));
-      await g.moveTo(top + const Offset(100, 14 * hh));
+      await g.moveTo(await at(tester, 100, 14 * hh));
       await tester.pump();
-      await g.moveTo(top + const Offset(100, 13 * hh));
+      await g.moveTo(await at(tester, 100, 13 * hh));
       await tester.pump();
       await g.up();
       await tester.pump();
@@ -119,12 +130,11 @@ void main() {
 
     testWidgets('kéo xuống tận cuối ngày: kẹp ở 24:00, không tràn sang ngày sau', (tester) async {
       final created = await pumpGrid(tester);
-      final top = gridTop(tester);
-      final g = await tester.startGesture(top + const Offset(100, 23 * hh));
+      final g = await tester.startGesture(await at(tester, 100, 23 * hh));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 60));
-      await g.moveTo(top + const Offset(100, 23.5 * hh));
+      await g.moveTo(await at(tester, 100, 23.5 * hh));
       await tester.pump();
-      await g.moveTo(top + const Offset(100, 24 * hh + 30));
+      await g.moveTo(await at(tester, 100, 24 * hh + 30));
       await tester.pump();
       await g.up();
       await tester.pump();
@@ -134,10 +144,9 @@ void main() {
 
     testWidgets('kéo rất ngắn (dưới 15 phút) vẫn dài tối thiểu 15 phút', (tester) async {
       final created = await pumpGrid(tester);
-      final top = gridTop(tester);
-      final g = await tester.startGesture(top + const Offset(100, 9 * hh));
+      final g = await tester.startGesture(await at(tester, 100, 9 * hh));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 60));
-      await g.moveTo(top + const Offset(100, 9 * hh + 12));
+      await g.moveTo(await at(tester, 100, 9 * hh + 12));
       await tester.pump();
       await g.up();
       await tester.pump();
@@ -149,9 +158,8 @@ void main() {
       final created = await pumpGrid(tester, days: days, dense: true);
       const dgw = 40.0, dhh = 56.0;
       final colW = (402 - dgw) / 7;
-      final top = gridTop(tester);
       for (final c in [0, 3, 6]) {
-        await tester.tapAt(top + Offset(dgw + colW * c + colW / 2, 9 * dhh));
+        await tester.tapAt(await at(tester, dgw + colW * c + colW / 2, 9 * dhh));
         await tester.pump();
         expect(created.last.$1, days[c], reason: 'cột $c');
         expect(created.last.$2, 540);
@@ -160,7 +168,7 @@ void main() {
 
     testWidgets('chạm vào lề giờ (bên trái các cột) không tạo gì', (tester) async {
       final created = await pumpGrid(tester);
-      await tester.tapAt(gridTop(tester) + const Offset(20, 10 * hh));
+      await tester.tapAt(await at(tester, 20, 10 * hh));
       await tester.pump();
       expect(created, isEmpty);
     });
@@ -168,19 +176,18 @@ void main() {
     testWidgets('chạm vào một khối sự kiện không tạo mới (khối nhận chạm)', (tester) async {
       final e = CalendarEvent.timed(id: 'x', title: 'Họp', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: vn); // 09:00–10:00
       final created = await pumpGrid(tester, events: [[e]]);
-      await tester.tapAt(gridTop(tester) + const Offset(150, 9.5 * hh));
+      await tester.tapAt(await at(tester, 150, 9.5 * hh));
       await tester.pump();
       expect(created, isEmpty);
     });
 
     testWidgets('không truyền onCreateRange (chỉ xem): chạm hay kéo đều không tạo và không có khung xem trước', (tester) async {
       final created = await pumpGrid(tester, enabled: false);
-      await tester.tapAt(gridTop(tester) + const Offset(100, 10 * hh));
+      await tester.tapAt(await at(tester, 100, 10 * hh));
       await tester.pump();
-      final top = gridTop(tester);
-      final g = await tester.startGesture(top + const Offset(100, 9 * hh));
+      final g = await tester.startGesture(await at(tester, 100, 9 * hh));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 60));
-      await g.moveTo(top + const Offset(100, 10 * hh));
+      await g.moveTo(await at(tester, 100, 10 * hh));
       await tester.pump();
       expect(find.byKey(const Key('create-ghost')), findsNothing);
       await g.up();
@@ -234,7 +241,7 @@ void main() {
 
     testWidgets('ngày: chạm một ô trống mở sheet với khoảng 60 phút từ giờ chạm', (tester) async {
       await pumpPage(tester, CalendarDayPage(initialDay: _monday));
-      await tester.tapAt(gridTop(tester) + const Offset(150, 14 * hh));
+      await tester.tapAt(await at(tester, 150, 14 * hh));
       await tester.pumpAndSettle();
       expect(find.text('14:00 – 15:00'), findsOneWidget);
     });
@@ -245,7 +252,7 @@ void main() {
       await g.up();
       await tester.pumpAndSettle();
       expect(find.text('Sự kiện mới'), findsNothing);
-      await tester.tapAt(gridTop(tester) + const Offset(150, 14 * hh));
+      await tester.tapAt(await at(tester, 150, 14 * hh));
       await tester.pumpAndSettle();
       expect(find.text('Sự kiện mới'), findsNothing);
     });
@@ -254,12 +261,11 @@ void main() {
       await pumpPage(tester, CalendarWeekPage(initialDay: _monday));
       const dgw = 40.0, dhh = 56.0;
       final colW = (402 - dgw) / 7;
-      final top = gridTop(tester);
-      final g = await tester.startGesture(top + Offset(dgw + colW * 2 + colW / 2, 9 * dhh));
+      final g = await tester.startGesture(await at(tester, dgw + colW * 2 + colW / 2, 9 * dhh));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 60));
-      await g.moveTo(top + Offset(dgw + colW * 2 + colW / 2, 9.5 * dhh));
+      await g.moveTo(await at(tester, dgw + colW * 2 + colW / 2, 9.5 * dhh));
       await tester.pump();
-      await g.moveTo(top + Offset(dgw + colW * 2 + colW / 2, 10 * dhh));
+      await g.moveTo(await at(tester, dgw + colW * 2 + colW / 2, 10 * dhh));
       await tester.pump();
       await g.up();
       await tester.pumpAndSettle();
