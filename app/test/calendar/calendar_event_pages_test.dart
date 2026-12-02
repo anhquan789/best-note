@@ -536,6 +536,15 @@ void main() {
       expect(h.container.read(calendarProvider).value!.eventById('e2')!.reminders, [10, 60]);
     });
 
+    testWidgets('sự kiện cả ngày: xem trước giờ nhắc tính từ 09:00 giờ người xem', (tester) async {
+      await open(tester, 'e5', edit: true);
+      await tester.tap(find.byKey(const Key('edit-reminders-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rm-chip-0')));
+      await tester.pump();
+      expect(find.descendant(of: find.byKey(const Key('rm-fire-0')), matching: find.textContaining('09:00')), findsOneWidget);
+    });
+
     testWidgets('dòng Lời nhắc có cả ở sự kiện cả ngày; Hủy trong sheet không đổi gì', (tester) async {
       final h = await open(tester, 'e5', edit: true);
       await tester.tap(find.byKey(const Key('edit-reminders-summary')));

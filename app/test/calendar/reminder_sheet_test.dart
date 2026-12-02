@@ -129,6 +129,34 @@ void main() {
     expect(h.result, [0, 5, 10, 30, 60]);
   });
 
+  testWidgets('đủ 5 lời nhắc: chọn thêm một lời nhắc NHỎ HƠN không được đẩy lời nhắc lớn nhất ra ngoài', (tester) async {
+    final h = await open(tester, initial: [5, 10, 30, 60, 1440]);
+    await tapKey(tester, 'rm-chip-0');
+    expect(find.byKey(const Key('rm-pill-0')), findsNothing);
+    expect(find.byKey(const Key('rm-pill-1440')), findsOneWidget);
+    await tapKey(tester, 'rm-done');
+    expect(h.result, [5, 10, 30, 60, 1440]);
+  });
+
+  testWidgets('đổi sang đơn vị lớn hơn kẹp lại giá trị (42 giờ → 28 ngày tối đa)', (tester) async {
+    await open(tester);
+    for (var i = 0; i < 45; i++) {
+      await tester.tap(find.byKey(const Key('rm-custom-plus')));
+    }
+    await tester.pumpAndSettle();
+    expect(valueText(tester), '47');
+    await tapKey(tester, 'rm-unit-day');
+    expect(valueText(tester), '28');
+  });
+
+  testWidgets('danh sách ban đầu chưa chuẩn (trùng, âm, sai thứ tự) được chuẩn hóa ngay khi mở', (tester) async {
+    final h = await open(tester, initial: [60, 10, 10, -5]);
+    expect(find.byKey(const Key('rm-pill-0')), findsOneWidget);
+    expect(find.byKey(const Key('rm-pill--5')), findsNothing);
+    await tapKey(tester, 'rm-done');
+    expect(h.result, [0, 10, 60]);
+  });
+
   testWidgets('xem trước giờ nhắc theo giờ người xem; lần đã qua ghi "Đã qua"', (tester) async {
     await open(tester, initial: [60, 1440]);
     expect(find.descendant(of: find.byKey(const Key('rm-fire-60')), matching: find.textContaining('08:00')), findsOneWidget);
