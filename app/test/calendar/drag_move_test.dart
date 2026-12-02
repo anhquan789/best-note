@@ -144,6 +144,12 @@ void main() {
       expect(changed.single, ('x', _monday, 600, 615));
     });
 
+    testWidgets('sự kiện dưới 15 phút (10 phút) khi dời được coi là 15 phút', (tester) async {
+      final changed = await pumpGrid(tester, events: [ev(minutes: 10)]);
+      await longDragBy(tester, x: 150, dy: 9 * hh + 6, delta: hh);
+      expect(changed.single, ('x', _monday, 600, 615));
+    });
+
     testWidgets('lưới tuần: dời trong đúng cột (ngày giữ nguyên)', (tester) async {
       final days = [for (var i = 0; i < 7; i++) DateTime(2026, 10, 26 + i)];
       final wed = CalendarEvent.timed(id: 'x', title: 'Họp', startUtc: DateTime.utc(2026, 10, 28, 2), endUtc: DateTime.utc(2026, 10, 28, 3), tz: vn);
@@ -266,9 +272,15 @@ void main() {
       expect(c.read(calendarProvider).value!.eventById('e2')!.startUtc, DateTime.utc(2026, 10, 26, 7));
     });
 
-    testWidgets('người chỉ xem không kéo được', (tester) async {
+    testWidgets('người chỉ xem không kéo được (không có khung xem trước, không lưu)', (tester) async {
       final c = await pumpPage(tester, role: WorkspaceRole.viewer);
-      await longDragBy(tester, x: 150, dy: 14.5 * hh, delta: hh);
+      final g = await tester.startGesture(await at(tester, 150, 14.5 * hh));
+      await tester.pump(kLongPressTimeout + const Duration(milliseconds: 60));
+      await g.moveBy(const Offset(0, hh));
+      await tester.pump();
+      expect(find.byKey(const Key('move-ghost')), findsNothing);
+      await g.up();
+      await tester.pump();
       await tester.pumpAndSettle();
       expect(c.read(calendarProvider).value!.eventById('e2')!.startUtc, DateTime.utc(2026, 10, 26, 7));
     });
