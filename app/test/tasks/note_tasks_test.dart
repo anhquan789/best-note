@@ -101,6 +101,19 @@ void main() {
       final asPara = syncTaskFromDocument(task, doc(blocks: const [DocBlock(id: 't1', kind: DocBlockKind.paragraph, text: 'x')]));
       expect(asPara.orphaned, isTrue);
     });
+    test('khối không đổi gì so với việc: trả đúng đối tượng việc cũ (không tạo bản sao, tránh ghi thừa)', () {
+      final same = doc(blocks: [const DocBlock(id: 't1', kind: DocBlockKind.task, text: ' Gửi báo giá ')]);
+      final s = syncTaskFromDocument(task, same);
+      expect(s.orphaned, isFalse);
+      expect(identical(s.task, task), isTrue);
+    });
+    test('chữ trong khối bị xóa sạch: việc giữ tiêu đề cũ (không thành tiêu đề rỗng) nhưng vẫn theo trạng thái xong', () {
+      final cleared = doc(blocks: [const DocBlock(id: 't1', kind: DocBlockKind.task, text: '   ', done: true)]);
+      final s = syncTaskFromDocument(task, cleared);
+      expect(s.orphaned, isFalse);
+      expect(s.task.title, 'Gửi báo giá');
+      expect(s.task.done, isTrue);
+    });
     test('việc không gắn ghi chú thì không bao giờ mồ côi và không đổi', () {
       final free = DayTask.dated(id: 'f', title: 'Tự do', dueDate: DateTime.utc(2026, 11, 20));
       final s = syncTaskFromDocument(free, doc());
