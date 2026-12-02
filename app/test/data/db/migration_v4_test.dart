@@ -45,10 +45,10 @@ AppDatabase openV3Seeded() {
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
-  test('schemaVersion hiện tại là 4', () {
+  test('schemaVersion không thấp hơn 4 (bản hiện tại được kiểm ở migration_v5_test)', () {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 4);
+    expect(db.schemaVersion, greaterThanOrEqualTo(4));
   });
 
   test('nâng cấp v3 → v4: sự kiện cũ giữ nguyên dữ liệu, địa điểm rỗng và không người tham gia', () async {
@@ -61,7 +61,7 @@ void main() {
     expect((e2.allDay, e2.location), (true, ''));
     expect((await db.notes.byId('n1'))!.doc.title, 'Họp kế hoạch');
     expect((await db.tasks.byId('k1'))!.revision, 5);
-    expect((await db.raw('pragma user_version')).first['user_version'], 4);
+    expect((await db.raw('pragma user_version')).first['user_version'], db.schemaVersion);
     expect(await db.raw('pragma foreign_key_check'), isEmpty);
   });
 

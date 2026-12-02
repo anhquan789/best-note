@@ -128,6 +128,9 @@ class EventRows extends Table {
   /// v4: địa điểm/liên kết họp và mã thành viên được mời (JSON mảng chuỗi; NULL = không có).
   TextColumn get location => text().withDefault(const Constant(''))();
   TextColumn get attendees => text().nullable()();
+
+  /// v5: nhắc trước N phút (JSON mảng số nguyên; NULL = không nhắc).
+  TextColumn get reminders => text().nullable()();
   @override
   Set<Column> get primaryKey => {id};
 }

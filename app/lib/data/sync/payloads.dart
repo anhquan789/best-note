@@ -33,6 +33,7 @@ Map<String, Object?> eventPayload(CalendarEvent e) => {
       'exdates': [for (final d in e.exdates) _utc(d)],
       'location': e.location,
       'attendees': e.attendees,
+      'reminders': e.reminders,
     };
 
 Map<String, Object?> documentPayload(NoteDocument d) => {
