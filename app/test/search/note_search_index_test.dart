@@ -100,6 +100,12 @@ void main() {
       expect(ids(idx.search('họp')), ids(idx.search('họp')));
     });
 
+    test('rất nhiều kết quả cùng điểm (200): vẫn giữ đúng thứ tự gốc (List.sort của Dart không đảm bảo ổn định nên phải tự giữ)', () {
+      final notes = [for (var i = 0; i < 200; i++) rec('n${i.toString().padLeft(3, '0')}', 'Họp', ['x'], at: DateTime.utc(2026, 1, 1).add(Duration(hours: i)))];
+      final got = ids(NoteSearchIndex.build(notes).search('họp'));
+      expect(got, [for (var i = 199; i >= 0; i--) 'n${i.toString().padLeft(3, '0')}']);
+    });
+
     test('giới hạn số kết quả', () {
       final idx = NoteSearchIndex.build([for (var i = 0; i < 20; i++) rec('n$i', 'Họp $i', ['x'])]);
       expect(idx.search('họp', limit: 5).length, 5);
