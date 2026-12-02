@@ -32,6 +32,7 @@ class RepeatDraft {
     required this.endDate,
     required this.count,
     this.raw,
+    this.dirty = false,
   });
 
   /// [startDay]: ngày của lần đầu (chỉ lấy năm/tháng/ngày).
@@ -41,7 +42,9 @@ class RepeatDraft {
   }
 
   /// Suy ra từ luật đã lưu; luật không hỗ trợ giao diện (BYSETPOS, YEARLY…) được giữ nguyên tới khi người dùng chỉnh.
-  factory RepeatDraft.fromRule(String? rrule, DateTime startDay) {
+  factory RepeatDraft.fromRule(String? rrule, DateTime startDay) => RepeatDraft._parse(rrule, startDay)._loaded();
+
+  factory RepeatDraft._parse(String? rrule, DateTime startDay) {
     final base = RepeatDraft.none(startDay);
     final text = (rrule ?? '').trim();
     if (text.isEmpty) return base;
@@ -92,7 +95,9 @@ class RepeatDraft {
   bool get isRaw => raw != null;
 
   /// true khi người dùng đã đổi gì đó sau khi nạp (để không ghi lại luật đã bị kẹp/chuẩn hóa khi mở rồi đóng).
-  bool get dirty => throw UnimplementedError();
+  final bool dirty;
+
+  RepeatDraft _loaded() => RepeatDraft._(startDay: startDay, option: option, unit: unit, interval: interval, days: days, end: end, endDate: endDate, count: count, raw: raw);
 
   RepeatDraft _copy({RepeatOption? option, RepeatUnit? unit, int? interval, Set<int>? days, RepeatEnd? end, DateTime? endDate, int? count, String? raw}) => RepeatDraft._(
         startDay: startDay,
@@ -104,6 +109,7 @@ class RepeatDraft {
         endDate: endDate ?? this.endDate,
         count: count ?? this.count,
         raw: raw,
+        dirty: true,
       );
 
   RepeatDraft withOption(RepeatOption o) {

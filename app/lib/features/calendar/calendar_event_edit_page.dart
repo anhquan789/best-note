@@ -129,7 +129,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   Future<void> _pickRepeat() async {
     final labels = ref.read(calendarLabelsProvider);
     final picked = await showRepeatSheet(context, initial: RepeatDraft.fromRule(_rrule, _date), canEdit: ref.read(currentRoleProvider).canEdit, labels: labels);
-    if (picked != null && mounted) setState(() => _rrule = picked.toRrule());
+    if (picked != null && picked.dirty && mounted) setState(() => _rrule = picked.toRrule());
   }
 
   Future<void> _pickTime({required bool start}) async {

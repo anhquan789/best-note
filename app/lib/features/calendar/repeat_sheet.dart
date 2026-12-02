@@ -124,7 +124,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
             child: Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(color: on ? t.primary : t.surface2, borderRadius: BorderRadius.circular(999)),
+              decoration: BoxDecoration(color: on ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Center(widthFactor: 1, child: Text(label, style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
             ),
           ),
@@ -140,7 +140,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
         child: Padding(
           padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + bottom),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
             const SizedBox(height: 12),
             Semantics(header: true, child: Text(CalendarStrings.repeatTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: 12),
