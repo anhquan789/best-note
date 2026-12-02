@@ -111,6 +111,11 @@ void main() {
       final past = timed(start: DateTime.utc(2026, 11, 20, 8, 5), reminders: [10]);
       expect(planEventReminders([past], now: now, viewerTz: vn), isEmpty);
     });
+    test('hai lần nhắc cùng giờ: thứ tự theo id, không phụ thuộc thứ tự đầu vào', () {
+      final b = timed(id: 'b', reminders: [10]), a = timed(id: 'a', reminders: [10]);
+      expect(planEventReminders([b, a], now: now, viewerTz: vn).map((r) => r.eventId).toList(), ['a', 'b']);
+      expect(planEventReminders([a, b], now: now, viewerTz: vn).map((r) => r.eventId).toList(), ['a', 'b']);
+    });
     test('lời nhắc bị chuẩn hóa trước khi lập (trùng/âm không sinh lần nhắc thừa)', () {
       final plan = planEventReminders([timed(reminders: [10, 10, -1, 10])], now: now, viewerTz: vn);
       expect(plan.map((r) => r.minutesBefore).toList(), [0, 10].reversed.toList());
