@@ -34,6 +34,13 @@ void main() {
       expect(rem('Họp').id, startsWith('e1@${DateTime.utc(2026, 11, 21, 2).millisecondsSinceEpoch}@10@'));
     });
 
+    test('dấu vân tay phân biệt thứ tự ký tự (không phải tổng) và luôn đủ 8 ký tự hex', () {
+      expect(contentFingerprint('ab') == contentFingerprint('ba'), isFalse);
+      expect(contentFingerprint('Họp tuần') == contentFingerprint('tuần Họp'), isFalse);
+      expect(contentFingerprint('f8'), '0d226273', reason: 'giá trị bắt đầu bằng 0 vẫn được đệm đủ 8 ký tự');
+      expect(contentFingerprint(''), '811c9dc5');
+    });
+
     test('đổi tên sự kiện, giữ nguyên giờ: thông báo cũ bị hủy, thông báo mới mang tên mới được lập', () async {
       final s = FakeReminderScheduler();
       final c = ReminderCoordinator(scheduler: s, gate: ReminderPermissionGate(FakeReminderPermissionService(ReminderPermission.granted)));
@@ -71,6 +78,16 @@ void main() {
       final c = ProviderContainer();
       addTearDown(c.dispose);
       expect(c.read(allowFakeRemindersProvider), !kReleaseMode);
+    });
+
+    test('release (kReleaseMode = true) thì không cho phép bản giả', () {
+      final c = ProviderContainer(overrides: [releaseModeProvider.overrideWithValue(true)]);
+      addTearDown(c.dispose);
+      expect(c.read(allowFakeRemindersProvider), isFalse);
+      expect(c.read(remindersAvailableProvider), isFalse);
+      final d = ProviderContainer(overrides: [releaseModeProvider.overrideWithValue(false)]);
+      addTearDown(d.dispose);
+      expect(d.read(allowFakeRemindersProvider), isTrue);
     });
 
     test('không cho phép bản giả và chưa có bản thật: không có bộ điều phối, lời nhắc "chưa khả dụng", không tạo bản giả nào', () {

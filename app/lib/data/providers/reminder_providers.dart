@@ -14,7 +14,10 @@ import 'calendar_providers.dart';
 
 /// Cho phép dùng bản giả của bộ lập lịch/quyền thông báo: chỉ khi KHÔNG phải release. Bản release không được âm thầm dùng bản giả
 /// (thông báo sẽ không bao giờ hiện); cho tới khi có bản thật (TODO `flutter_local_notifications`), lời nhắc ở release báo "chưa khả dụng".
-final allowFakeRemindersProvider = Provider<bool>((ref) => !kReleaseMode);
+final allowFakeRemindersProvider = Provider<bool>((ref) => !ref.watch(releaseModeProvider));
+
+/// Đang chạy bản release? Thay được trong test (kReleaseMode là hằng của trình biên dịch).
+final releaseModeProvider = Provider<bool>((ref) => kReleaseMode);
 
 /// Bộ lập lịch và dịch vụ quyền của hệ điều hành; null = chưa có (release chưa có bản thật).
 final reminderSchedulerProvider = Provider<ReminderScheduler?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderScheduler() : null);

@@ -136,6 +136,27 @@ void main() {
     expect(s.requestCalls, 0);
   });
 
+  testWidgets('lời nhắc chưa khả dụng (không có dịch vụ quyền): trả false, không hiện màn nào', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    bool? result;
+    await tester.pumpWidget(ProviderScope(
+      overrides: [allowFakeRemindersProvider.overrideWithValue(false)],
+      child: MaterialApp(
+        theme: buildTheme(Brightness.light),
+        home: Scaffold(
+          body: Consumer(
+            builder: (context, ref, _) => TextButton(onPressed: () async => result = await ensureReminderPermission(context, ref), child: const Text('Chạy')),
+          ),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('Chạy'));
+    await tester.pumpAndSettle();
+    expect(result, isFalse);
+    expect(find.byKey(const Key('notif-primer')), findsNothing);
+  });
+
   testWidgets('dịch vụ quyền lỗi khi đọc: coi như chưa hỏi (hiện primer), không sập', (tester) async {
     final s = FakeReminderPermissionService(ReminderPermission.granted, statusThrows: true);
     await run(tester, s);
