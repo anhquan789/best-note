@@ -449,6 +449,104 @@ void main() {
       expect(e.exdates, isEmpty);
     });
 
+    testWidgets('dòng Địa điểm / Người tham gia / Múi giờ: tóm tắt ban đầu', (tester) async {
+      await open(tester, 'e2', edit: true);
+      expect(tester.widget<Text>(find.byKey(const Key('edit-location-summary'))).data, 'Chưa có');
+      expect(tester.widget<Text>(find.byKey(const Key('edit-attendees-summary'))).data, 'Chưa mời ai');
+      expect(tester.widget<Text>(find.byKey(const Key('edit-tz-summary'))).data, 'Hà Nội');
+    });
+
+    testWidgets('đặt địa điểm qua sheet rồi lưu', (tester) async {
+      final h = await open(tester, 'e2', edit: true);
+      await tester.tap(find.byKey(const Key('edit-location-summary')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('loc-field')), '  Phòng Sen · 3F ');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('loc-done')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const Key('edit-location-summary'))).data, 'Phòng Sen · 3F');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.location, 'Phòng Sen · 3F');
+    });
+
+    testWidgets('mời người tham gia (chỉ thành viên) qua sheet rồi lưu', (tester) async {
+      final h = await open(tester, 'e2', edit: true);
+      await tester.tap(find.byKey(const Key('edit-attendees-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('inv-row-u3')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('inv-row-u2')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('inv-done')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const Key('edit-attendees-summary'))).data, '3 người');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.attendees, ['u1', 'u3', 'u2']);
+    });
+
+    testWidgets('người tham gia không còn là thành viên bị loại khi lưu', (tester) async {
+      final ev = CalendarEvent.timed(id: 'g', title: 'Họp', startUtc: DateTime.utc(2026, 11, 2, 2), endUtc: DateTime.utc(2026, 11, 2, 3), tz: 'Asia/Ho_Chi_Minh', attendees: const ['u1', 'ghost', 'u2']);
+      final repo = FakeCalendarRepository();
+      await tester.runAsync(() => repo.createEvent(ev));
+      final h = await open(tester, 'g', edit: true, repo: repo);
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('g')!.attendees, ['u1', 'u2']);
+    });
+
+    testWidgets('đổi múi giờ sự kiện qua sheet: giữ nguyên thời điểm, lưu múi giờ mới', (tester) async {
+      final h = await open(tester, 'e2', edit: true);
+      final before = h.container.read(calendarProvider).value!.eventById('e2')!;
+      await tester.tap(find.byKey(const Key('edit-tz-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('tz-row-Asia/Tokyo')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('tz-done')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const Key('edit-tz-summary'))).data, 'Tokyo');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      final e = h.container.read(calendarProvider).value!.eventById('e2')!;
+      expect(e.tz, 'Asia/Tokyo');
+      expect(e.startUtc, before.startUtc);
+      expect(e.endUtc, before.endUtc);
+    });
+
+    testWidgets('sự kiện cả ngày và sự kiện lặp không có dòng Múi giờ', (tester) async {
+      await open(tester, 'e5', edit: true);
+      expect(find.byKey(const Key('edit-tz-summary')), findsNothing);
+      final rec = CalendarEvent.timed(id: 'rec', title: 'Họp', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: 'Asia/Ho_Chi_Minh', rrule: 'FREQ=WEEKLY');
+      final repo = FakeCalendarRepository();
+      await tester.runAsync(() => repo.createEvent(rec));
+      await open(tester, 'rec', edit: true, repo: repo);
+      expect(find.byKey(const Key('edit-tz-summary')), findsNothing);
+    });
+
+    testWidgets('đổi địa điểm làm form "có thay đổi chưa lưu" (thoát phải hỏi)', (tester) async {
+      await open(tester, 'e2', edit: true);
+      await tester.tap(find.byKey(const Key('edit-location-summary')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('loc-field')), 'Phòng Hoa');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('loc-done')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Đóng').first, warnIfMissed: false);
+      final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+      await nav.maybePop();
+      await tester.pumpAndSettle();
+      expect(find.text('Bỏ thay đổi?'), findsOneWidget);
+    });
+
+    testWidgets('người chỉ xem mở được sheet nhưng ở chế độ khóa', (tester) async {
+      await open(tester, 'e2', edit: true, role: WorkspaceRole.viewer);
+      await tester.tap(find.byKey(const Key('edit-location-summary')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('loc-close')), findsOneWidget);
+      expect(find.byKey(const Key('loc-done')), findsNothing);
+    });
+
     testWidgets('bật Cả ngày rồi lưu: thành sự kiện cả ngày một ngày (ngày thuần)', (tester) async {
       final h = await open(tester, 'e2', edit: true);
       await tester.tap(find.text('Cả ngày'));
