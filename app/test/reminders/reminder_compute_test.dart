@@ -17,7 +17,7 @@ void main() {
       final r = computeReminders(e, minutesBefore: 10, after: now, viewerTz: vn).single;
       expect(r.fireAtUtc, DateTime.utc(2026, 11, 21, 1, 50));
       expect((r.eventId, r.title, r.occurrenceStartUtc, r.minutesBefore), ('e1', 'Khách Nhật: demo', DateTime.utc(2026, 11, 21, 2), 10));
-      expect(r.id, 'e1@${DateTime.utc(2026, 11, 21, 2).millisecondsSinceEpoch}@10');
+      expect(r.id, 'e1@${DateTime.utc(2026, 11, 21, 2).millisecondsSinceEpoch}@10@${contentFingerprint('Khách Nhật: demo')}');
     });
 
     test('giờ nhắc đã qua hoặc đúng bằng "bây giờ" thì không nhắc (chỉ nhắc tương lai nghiêm ngặt)', () {

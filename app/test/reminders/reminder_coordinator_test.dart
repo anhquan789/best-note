@@ -6,6 +6,7 @@ import 'package:best_note/data/fake/fake_reminder_scheduler.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart';
+import 'package:best_note/data/reminders/event_reminders.dart';
 import 'package:best_note/data/reminders/reminder.dart';
 import 'package:best_note/data/reminders/reminder_coordinator.dart';
 import 'package:best_note/data/reminders/reminder_permission.dart';
@@ -87,7 +88,7 @@ void main() {
     test('lỗi một lần nhắc không chặn các lần khác và được báo trong kết quả', () async {
       final c = make(ReminderPermission.granted);
       final bad = ev('a');
-      scheduler.failScheduleFor.add(computeId(bad));
+      scheduler.failScheduleFor.add(planEventReminders([bad], now: now, viewerTz: vn).single.id);
       final r = await c.sync([bad, ev('b')], now: now, viewerTz: vn);
       expect(r!.failed.length, 1);
       expect(scheduler.scheduledReminders.map((x) => x.eventId), ['b']);
@@ -173,4 +174,3 @@ class _SlowScheduler extends FakeReminderScheduler {
   Future<void> cancel(String id) => _op(() => super.cancel(id));
 }
 
-String computeId(CalendarEvent e) => '${e.id}@${e.startUtc!.millisecondsSinceEpoch}@${e.reminders.first}';
