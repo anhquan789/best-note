@@ -37,7 +37,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// Tạo sự kiện có giờ. [startUtc]/[endUtc] đã đổi từ giờ tường của người xem; [tz] là múi giờ của sự kiện.
   /// [id] là mã thật của sự kiện (UUID máy khách). Màn hình giữ một id cho mỗi lần soạn và truyền lại khi thử lại để việc lưu idempotent;
   /// không truyền thì sinh mới.
-  Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0}) async {
+  Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, List<int> reminders = const []}) async {
     if (!ref.read(currentRoleProvider).canEdit) throw const CalendarException('Bạn không có quyền tạo sự kiện');
     final err = validateEventTitle(title);
     if (err != null) throw CalendarException(err);
