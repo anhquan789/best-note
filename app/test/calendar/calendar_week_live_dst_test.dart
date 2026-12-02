@@ -2,6 +2,7 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/utils/zoned_time.dart';
+import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
@@ -35,6 +36,8 @@ class FixedRepo implements CalendarRepository {
   Future<CalendarEvent> updateEvent(CalendarEvent event) async => event;
   @override
   Future<void> deleteEvent(String id, {required int revision}) async {}
+  @override
+  Future<List<CalendarEvent>> applyScoped(ScopedChange change) => throw UnimplementedError();
 }
 
 

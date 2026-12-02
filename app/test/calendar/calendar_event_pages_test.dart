@@ -2,6 +2,7 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
+import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
@@ -40,6 +41,8 @@ class _Repo implements CalendarRepository {
   Future<CalendarEvent> updateEvent(CalendarEvent e) async => e;
   @override
   Future<void> deleteEvent(String id, {required int revision}) async {}
+  @override
+  Future<List<CalendarEvent>> applyScoped(ScopedChange change) => throw UnimplementedError();
 }
 
 final _today = DateTime(2026, 10, 26, 10, 40);
