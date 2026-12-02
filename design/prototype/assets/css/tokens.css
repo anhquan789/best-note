@@ -28,7 +28,7 @@
   --surface-3:#E9E5DD;
   --ink:#1B2024;
   --ink-2:#4A545C;
-  --ink-3:#7A858D;         /* chữ phụ (tỷ lệ tương phản ≥ 4.5 trên --bg) */
+  --ink-3:#5F676D;         /* chữ phụ (tương phản ≥ 4.5 trên mọi nền: bg, surface, surface-2, surface-3) */
   --line:#E3DED5;
   --primary:#0F766E;       /* teal mực */
   --primary-ink:#FFFFFF;
@@ -36,8 +36,8 @@
   --accent:#F59E0B;        /* hổ phách: hôm nay, nhắc việc */
   --accent-soft:#FDEFD0;
   --danger:#C62828; --danger-soft:#FBE3E1;
-  --success:#2E7D32; --success-soft:#E1F2E2;
-  --warn:#B26A00; --warn-soft:#FFF0D6;
+  --success:#2D7A31; --success-soft:#E1F2E2;
+  --warn:#9C5D00; --warn-soft:#FFF0D6;
   --info:#1D5FBF; --info-soft:#E1ECFB;
   --scrim:rgba(20,24,28,.45);
   --shadow:rgba(20,24,28,.12);          /* màu bóng đổ thường */
@@ -92,7 +92,7 @@
 }
 :root[data-theme="dark"]{
   --bg:#121518; --surface:#1B1F23; --surface-2:#242A2F; --surface-3:#2E353B;
-  --ink:#ECEFF1; --ink-2:#B4BDC4; --ink-3:#8C979F; --line:#2E353B;
+  --ink:#ECEFF1; --ink-2:#B4BDC4; --ink-3:#959FA6; --line:#2E353B;
   --primary:#3FC1B3; --primary-ink:#06201D; --primary-soft:#173A36;
   --accent:#FBBF24; --accent-soft:#3A2E10;
   --danger:#FF8A80; --danger-soft:#3E1F1D; --success:#81C784; --success-soft:#1D3320;
