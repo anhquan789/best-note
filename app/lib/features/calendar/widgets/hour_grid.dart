@@ -63,6 +63,9 @@ class HourGrid extends StatefulWidget {
   State<HourGrid> createState() => _HourGridState();
 }
 
+/// Vùng sát mép dưới khối (điểm) dùng để đổi độ dài thay vì dời.
+const _resizeZone = 18.0;
+
 class _HourGridState extends State<HourGrid> {
   ScrollController get controller => widget.controller;
   List<DateTime> get days => widget.days;
@@ -77,10 +80,34 @@ class _HourGridState extends State<HourGrid> {
   ValueChanged<DateTime>? get onSelectDay => widget.onSelectDay;
   ValueChanged<CalendarEvent>? get onTapEvent => widget.onTapEvent;
   void Function(DateTime day, int startMinutes, int endMinutes)? get onCreateRange => widget.onCreateRange;
+  void Function(CalendarEvent event, DateTime day, int startMinutes, int endMinutes)? get onChangeEvent => widget.onChangeEvent;
 
   // Kéo giữ lâu để tạo: cột, điểm bắt đầu và điểm hiện tại (toạ độ dọc trong lưới cuộn).
   int? _dragCol;
   double _dragStartDy = 0, _dragEndDy = 0;
+
+  // Kéo giữ lâu một khối sự kiện để dời (giữa khối) hoặc đổi độ dài (mép dưới).
+  DaySlot? _moveSlot;
+  int _moveCol = 0, _origStart = 0, _origEnd = 0;
+  bool _resize = false;
+  double _moveDy = 0, _moveStartGlobalDy = 0;
+
+  /// Sự kiện nằm trọn trong ngày (kết thúc không quá 24:00) mới kéo được; sự kiện qua nửa đêm chỉ có một phần trong ngày nên bỏ qua.
+  int? _draggableDuration(DaySlot s, DateTime day) {
+    final e = s.event;
+    if (e.allDay) return null;
+    final st = e.startIn(tz), en = e.endIn(tz);
+    final endsToday = sameDay(en, day) || (en.hour == 0 && en.minute == 0 && sameDay(en, DateTime(day.year, day.month, day.day + 1)));
+    if (!sameDay(st, day) || !endsToday) return null;
+    final dur = e.endUtc!.difference(e.startUtc!).inMinutes;
+    return dur < 15 ? 15 : dur;
+  }
+
+  (int, int) _movePreview(double hh) {
+    return _resize ? resizeEnd(_origStart, _origEnd, deltaDy: _moveDy, hourHeight: hh) : moveRange(_origStart, _origEnd, deltaDy: _moveDy, hourHeight: hh);
+  }
+
+  void _clearMove() => setState(() => _moveSlot = null);
 
   void _clearDrag() => setState(() => _dragCol = null);
 
@@ -221,8 +248,61 @@ class _HourGridState extends State<HourGrid> {
                       width: colW / s.columns - 2,
                       top: s.startMin / 60 * hh,
                       height: (s.endMin - s.startMin) / 60 * hh,
-                      child: _EventBlock(onTap: onTapEvent == null ? null : () => onTapEvent!(s.event), slot: s, tz: tz, labels: labels, detail: detail, fill: mix(s.event.colorIndex), bar: palette[s.event.colorIndex % palette.length]),
+                      child: Builder(builder: (context) {
+                        final dur = onChangeEvent == null ? null : _draggableDuration(s, days[i]);
+                        final blockH = (s.endMin - s.startMin) / 60 * hh;
+                        return _EventBlock(
+                          onTap: onTapEvent == null ? null : () => onTapEvent!(s.event),
+                          slot: s,
+                          tz: tz,
+                          labels: labels,
+                          detail: detail,
+                          fill: mix(s.event.colorIndex),
+                          bar: palette[s.event.colorIndex % palette.length],
+                          canDrag: dur != null,
+                          onDragStart: (localDy, globalDy) => setState(() {
+                            _moveSlot = s;
+                            _moveCol = i;
+                            _origStart = s.startMin;
+                            _origEnd = s.startMin + dur!;
+                            _resize = localDy >= blockH - _resizeZone;
+                            _moveDy = 0;
+                            _moveStartGlobalDy = globalDy;
+                          }),
+                          onDragUpdate: (dy) {
+                            if (_moveSlot != null) setState(() => _moveDy = dy);
+                          },
+                          onDragEnd: (globalDy) {
+                            if (_moveSlot == null) return;
+                            _moveDy = globalDy - _moveStartGlobalDy;
+                            final r = _movePreview(hh);
+                            final changed = r.$1 != _origStart || r.$2 != _origEnd;
+                            final event = s.event, day = days[i];
+                            _clearMove();
+                            if (changed) onChangeEvent!(event, day, r.$1, r.$2);
+                          },
+                          onDragCancel: () {
+                            if (_moveSlot != null) _clearMove();
+                          },
+                        );
+                      }),
                     ),
+                if (_moveSlot != null)
+                  Builder(builder: (context) {
+                    final r = _movePreview(hh);
+                    return Positioned(
+                      left: gw + colW * _moveCol + 1,
+                      width: colW - 2,
+                      top: r.$1 / 60 * hh,
+                      height: (r.$2 - r.$1) / 60 * hh,
+                      child: Container(
+                        key: const Key('move-ghost'),
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(color: t.primarySoft.withValues(alpha: .85), borderRadius: BorderRadius.circular(AppTokens.rSm), border: Border.all(color: t.primary, width: 2)),
+                        child: Text('${labels.hm(DateTime(2000, 1, 1, r.$1 ~/ 60, r.$1 % 60))} – ${labels.hm(DateTime(2000, 1, 1, r.$2 ~/ 60 % 24, r.$2 % 60))}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
+                      ),
+                    );
+                  }),
                 if (ghost != null)
                   Positioned(
                     left: gw + colW * _dragCol! + 1,
@@ -253,8 +333,14 @@ class _HourGridState extends State<HourGrid> {
 }
 
 class _EventBlock extends StatelessWidget {
-  const _EventBlock({required this.onTap, required this.slot, required this.tz, required this.labels, required this.detail, required this.fill, required this.bar});
+  const _EventBlock({required this.onTap, required this.slot, required this.tz, required this.labels, required this.detail, required this.fill, required this.bar, this.canDrag = false, this.onDragStart, this.onDragUpdate, this.onDragEnd, this.onDragCancel});
   final VoidCallback? onTap;
+
+  /// Cho kéo giữ lâu để dời/đổi độ dài; các lệnh nhận độ lệch dọc (điểm) so với lúc bắt đầu.
+  final bool canDrag;
+  final void Function(double localDy, double globalDy)? onDragStart;
+  final ValueChanged<double>? onDragUpdate, onDragEnd;
+  final VoidCallback? onDragCancel;
   final DaySlot slot;
   final String tz;
   final CalendarLabels labels;
@@ -272,6 +358,10 @@ class _EventBlock extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
+        onLongPressStart: canDrag ? (d) => onDragStart?.call(d.localPosition.dy, d.globalPosition.dy) : null,
+        onLongPressMoveUpdate: canDrag ? (d) => onDragUpdate?.call(d.offsetFromOrigin.dy) : null,
+        onLongPressEnd: canDrag ? (d) => onDragEnd?.call(d.globalPosition.dy) : null,
+        onLongPressCancel: canDrag ? onDragCancel : null,
         child: ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: ColoredBox(
