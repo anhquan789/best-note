@@ -345,6 +345,9 @@ void main() {
     testWidgets('vùng chạm ≥ 44dp khi sửa', (tester) async {
       final handle = tester.ensureSemantics();
       await open(tester, 'e2', edit: true);
+      // Màn Sửa nay dài hơn một màn hình; khung cao để mọi nút nằm trọn trong vùng nhìn (nút bị cắt bởi vùng cuộn có ô ngữ nghĩa thấp hơn thật).
+      await tester.binding.setSurfaceSize(const Size(402, 1500));
+      await tester.pump();
       final buttons = tester.semantics.simulatedAccessibilityTraversal().where((n) => n.flagsCollection.isButton).toList();
       expect(buttons.length, greaterThan(6));
       for (final n in buttons) {
