@@ -1,4 +1,3 @@
-import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/meeting/meeting_notes.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/note_document.dart';
