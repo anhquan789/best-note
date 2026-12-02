@@ -290,6 +290,18 @@ void main() {
       expect(h.result, isNull);
     });
 
+    testWidgets('ghi chú ngày so với người xem: múi giờ đi trước sang hôm sau', (tester) async {
+      await open<String>(tester, (c) => showTimeZoneSheet(c, current: 'America/Los_Angeles', viewerTz: 'America/Los_Angeles', atUtc: DateTime.utc(2026, 11, 2, 4), canEdit: true));
+      expect(find.text('hôm sau'), findsWidgets, reason: 'Hà Nội/Tokyo… đã sang ngày 2/11 khi Los Angeles còn 1/11');
+      expect(find.text('hôm trước'), findsNothing);
+    });
+
+    testWidgets('ghi chú ngày so với người xem: múi giờ đi sau về hôm trước', (tester) async {
+      await open<String>(tester, (c) => showTimeZoneSheet(c, current: 'Asia/Tokyo', viewerTz: 'Asia/Tokyo', atUtc: DateTime.utc(2026, 11, 2, 0), canEdit: true));
+      expect(find.text('hôm trước'), findsWidgets, reason: 'New York/Los Angeles còn ở ngày 1/11 khi Tokyo là 9:00 2/11');
+      expect(find.text('hôm sau'), findsNothing);
+    });
+
     testWidgets('huy hiệu giờ mùa hè chỉ có ở múi giờ có đổi giờ', (tester) async {
       await tz(tester);
       expect(find.byKey(const Key('tz-dst-America/New_York')), findsOneWidget);
@@ -300,6 +312,7 @@ void main() {
       final h = await tz(tester, canEdit: false);
       await tester.tap(find.byKey(const Key('tz-row-Asia/Tokyo')));
       await tester.pumpAndSettle();
+      expect(find.text('Cùng giờ'), findsOneWidget, reason: 'thẻ quy đổi không đổi khi chỉ xem');
       expect(find.byKey(const Key('tz-done')), findsNothing);
       await tapKey(tester, 'tz-close');
       expect(h.result, isNull);
