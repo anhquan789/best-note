@@ -91,6 +91,10 @@ void main() {
       expect(RepeatDraft.fromRule('FREQ=MONTHLY;BYMONTHDAY=2', mon).option, RepeatOption.monthly);
       expect(RepeatDraft.fromRule('FREQ=MONTHLY', mon).option, RepeatOption.monthly);
     });
+    test('hằng tuần mỗi 2 tuần cùng thứ của ngày bắt đầu vẫn là tùy chỉnh', () {
+      final x = RepeatDraft.fromRule('FREQ=WEEKLY;INTERVAL=2;BYDAY=MO', mon);
+      expect((x.option, x.interval), (RepeatOption.custom, 2));
+    });
     test('đọc COUNT và UNTIL (ngày hoặc có giờ)', () {
       final c = RepeatDraft.fromRule('FREQ=DAILY;COUNT=7', mon);
       expect((c.end, c.count), (RepeatEnd.count, 7));
