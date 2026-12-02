@@ -235,6 +235,18 @@ void main() {
       expect(days(c.upserts.firstWhere((e) => e.id == 'new-0')).length, 6);
     });
 
+    test('tất cả: đổi tên/độ dài chuỗi cả ngày tại chỗ; đặt không lặp bỏ luật và EXDATE', () {
+      final s = CalendarEvent.allDay(id: 'a', title: 'Sinh nhật', startDate: DateTime.utc(2026, 11, 2), rrule: 'FREQ=DAILY;COUNT=10', exdates: [DateTime.utc(2026, 11, 4)], revision: 1);
+      final e = CalendarEvent.allDay(id: 'a', title: 'Mới', startDate: DateTime.utc(2026, 11, 6), endDate: DateTime.utc(2026, 11, 7), rrule: 'FREQ=DAILY;COUNT=10', revision: 1);
+      final r = applyScopedEdit(s, DateTime.utc(2026, 11, 6), e, EditScope.all, newId: newId).upserts.single;
+      expect((r.title, r.startDate, r.endDate), ('Mới', DateTime.utc(2026, 11, 2), DateTime.utc(2026, 11, 3)));
+      expect(r.exdates.length, 1);
+      final none = CalendarEvent.allDay(id: 'a', title: 'Mới', startDate: DateTime.utc(2026, 11, 6), revision: 1);
+      final c = applyScopedEdit(s, DateTime.utc(2026, 11, 6), none, EditScope.all, newId: newId).upserts.single;
+      expect(c.rrule, isNull);
+      expect(c.exdates, isEmpty);
+    });
+
     test('chỉ lần này: EXDATE kiểu ngày và sự kiện đơn lẻ cả ngày', () {
       final s = allDay('FREQ=DAILY;COUNT=10');
       final cut = DateTime.utc(2026, 11, 6);

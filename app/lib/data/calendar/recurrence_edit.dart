@@ -150,14 +150,9 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
 ScopedChange applyScopedDelete(CalendarEvent series, DateTime occurrenceStartUtc, EditScope scope) {
   ScopedChange drop() => ScopedChange(upserts: const [], deletes: [series.id], seriesId: series.id, seriesBaseRevision: series.revision);
   if (!series.isRecurring || scope == EditScope.all) return drop();
-  switch (scope) {
-    case EditScope.thisOnly:
-      return _addExdate(series, occurrenceStartUtc);
-    case EditScope.thisAndFollowing:
-      if (_isFirst(series, occurrenceStartUtc)) return drop();
-      final (old, _) = _truncate(series, occurrenceStartUtc);
-      return ScopedChange(upserts: [old], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
-    case EditScope.all:
-      return drop();
-  }
+  if (scope == EditScope.thisOnly) return _addExdate(series, occurrenceStartUtc);
+  // Từ lần này trở đi: lần đầu thì xóa cả chuỗi, ngược lại cắt chuỗi.
+  if (_isFirst(series, occurrenceStartUtc)) return drop();
+  final (old, _) = _truncate(series, occurrenceStartUtc);
+  return ScopedChange(upserts: [old], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
 }
