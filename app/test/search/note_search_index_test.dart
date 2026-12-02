@@ -182,7 +182,7 @@ void main() {
     test('khoảng khớp trỏ về đúng chữ trong bản gốc có dấu (tiêu đề và nội dung ghép)', () {
       final idx = NoteSearchIndex.build([rec('n1', 'Họp kế hoạch', ['dòng một', 'ra Bản Beta trước'])]);
       final h = idx.search('ke hoach beta').single;
-      expect(h.titleRanges.map((r) => 'Họp kế hoạch'.substring(r.$1, r.$2)), ['kế hoạch']);
+      expect(h.titleRanges.map((r) => 'Họp kế hoạch'.substring(r.$1, r.$2)), ['kế', 'hoạch']);
       expect(h.bodyRanges.map((r) => h.body.substring(r.$1, r.$2)), ['Beta']);
     });
 
