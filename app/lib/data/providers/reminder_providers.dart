@@ -12,6 +12,12 @@ import '../reminders/reminder_coordinator.dart';
 import '../reminders/reminder_permission.dart';
 import '../reminders/reminder_scheduler.dart';
 
+/// Cho phép dùng bản giả của bộ lập lịch/quyền thông báo (chỉ debug và test). Release PHẢI là false cho tới khi có bản thật.
+final allowFakeRemindersProvider = Provider<bool>((ref) => true);
+
+/// Lời nhắc có chạy được không (có bộ lập lịch và dịch vụ quyền thật hoặc giả được phép).
+final remindersAvailableProvider = Provider<bool>((ref) => true);
+
 final reminderSchedulerProvider = Provider<ReminderScheduler>((ref) => FakeReminderScheduler());
 
 final reminderPermissionServiceProvider = Provider<ReminderPermissionService>((ref) => FakeReminderPermissionService(ReminderPermission.notDetermined));
