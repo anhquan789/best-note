@@ -77,6 +77,16 @@ void main() {
     expect(steps, isEmpty);
   });
 
+  testWidgets('sau khi một cử chỉ bị hủy, vuốt kế tiếp vẫn nhận (không kẹt trạng thái "nhiều ngón")', (tester) async {
+    final steps = await pump(tester);
+    final g = await tester.startGesture(const Offset(300, 300));
+    await tester.pump(const Duration(milliseconds: 50));
+    await g.cancel();
+    await tester.pump();
+    await swipe(tester, -150, 0);
+    expect(steps, [1]);
+  });
+
   testWidgets('hủy con trỏ giữa chừng không gây bước', (tester) async {
     final steps = await pump(tester);
     final g = await tester.startGesture(const Offset(300, 300));
