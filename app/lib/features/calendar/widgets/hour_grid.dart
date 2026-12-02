@@ -27,6 +27,7 @@ class HourGrid extends StatefulWidget {
     this.onSelectDay,
     this.onTapEvent,
     this.onCreateRange,
+    this.onChangeEvent,
   });
 
   final ScrollController controller;
@@ -54,6 +55,9 @@ class HourGrid extends StatefulWidget {
 
   /// Chạm ô trống (60 phút) hoặc kéo giữ lâu để tạo: ngày, phút bắt đầu, phút kết thúc (bội 15, trong [0, 1440]). null = chỉ xem.
   final void Function(DateTime day, int startMinutes, int endMinutes)? onCreateRange;
+
+  /// Kéo giữ lâu một khối sự kiện để dời (giữa khối) hoặc đổi độ dài (mép dưới): sự kiện (lần xảy ra), ngày, phút bắt đầu, phút kết thúc mới. null = chỉ xem.
+  final void Function(CalendarEvent event, DateTime day, int startMinutes, int endMinutes)? onChangeEvent;
 
   @override
   State<HourGrid> createState() => _HourGridState();
