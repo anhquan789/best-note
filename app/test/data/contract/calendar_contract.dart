@@ -142,6 +142,38 @@ void calendarContract(String label, CalendarRepository Function() factory) {
       expect((await _events(repo)).single.title, 'Đã đổi');
     });
 
+    group('địa điểm và người tham gia', () {
+      CalendarEvent withFields(String id, {String location = 'Phòng Sen · 3F', List<String> attendees = const ['u1', 'u2']}) => CalendarEvent.timed(id: id, title: 'Họp', startUtc: DateTime.utc(2026, 11, 20, 2), endUtc: DateTime.utc(2026, 11, 20, 3), tz: 'Asia/Ho_Chi_Minh', location: location, attendees: attendees);
+
+      test('tạo rồi tải: giữ nguyên địa điểm và thứ tự người tham gia', () async {
+        await repo.createEvent(withFields('a'));
+        final e = (await _events(repo)).single;
+        expect(e.location, 'Phòng Sen · 3F');
+        expect(e.attendees, ['u1', 'u2']);
+      });
+      test('sửa đổi và xóa sạch địa điểm/người tham gia', () async {
+        final v1 = await repo.createEvent(withFields('a'));
+        final v2 = await repo.updateEvent(v1.copyWith(location: 'https://meet.example.com/x', attendees: const ['u3']));
+        expect((v2.location, v2.attendees), ('https://meet.example.com/x', ['u3']));
+        final v3 = await repo.updateEvent(v2.copyWith(location: '', attendees: const []));
+        final e = (await _events(repo)).single;
+        expect(e.location, '');
+        expect(e.attendees, isEmpty);
+        expect(v3.revision, v2.revision + 1);
+      });
+      test('sự kiện cả ngày cũng lưu địa điểm và người tham gia', () async {
+        await repo.createEvent(CalendarEvent.allDay(id: 'd', title: 'Hội thảo', startDate: DateTime.utc(2026, 11, 20), location: 'Đà Lạt', attendees: const ['u5']));
+        final e = (await _events(repo)).single;
+        expect((e.location, e.attendees), ('Đà Lạt', ['u5']));
+      });
+      test('tạo lại cùng id (phát lại) không ghi đè địa điểm/người tham gia đã lưu', () async {
+        await repo.createEvent(withFields('a'));
+        await repo.createEvent(withFields('a', location: 'Khác', attendees: const ['u9']));
+        final e = (await _events(repo)).single;
+        expect((e.location, e.attendees), ('Phòng Sen · 3F', ['u1', 'u2']));
+      });
+    });
+
     group('applyScoped (sửa/xóa theo phạm vi, nguyên tử)', () {
       final nov16 = DateTime.utc(2026, 11, 16, 2);
       var n = 0;
