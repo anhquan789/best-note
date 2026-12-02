@@ -25,6 +25,7 @@ import '../../data/calendar/repeat_draft.dart';
 import 'calendar_strings.dart';
 import 'invitees_sheet.dart';
 import 'location_sheet.dart';
+import 'reminder_permission_flow.dart';
 import 'reminder_sheet.dart';
 import 'repeat_sheet.dart';
 import 'timezone_sheet.dart';
@@ -171,7 +172,10 @@ class _EditFormState extends ConsumerState<_EditForm> {
   Future<void> _pickReminders() async {
     final start = _allDay ? utcFromWall(DateTime(_date.year, _date.month, _date.day, allDayReminderHour), _tz) : _startUtc;
     final v = await showReminderSheet(context, initial: _reminders, canEdit: ref.read(currentRoleProvider).canEdit, startUtc: start, viewerTz: _tz, now: ref.read(nowProvider), labels: ref.read(calendarLabelsProvider));
-    if (v != null && mounted) setState(() => _reminders = v);
+    if (v == null || !mounted) return;
+    setState(() => _reminders = v);
+    // Có lời nhắc mà chưa được phép gửi thông báo: giải thích rồi xin quyền. Từ chối cũng không sao, lời nhắc vẫn được lưu.
+    if (v.isNotEmpty) await ensureReminderPermission(context, ref);
   }
 
   Future<void> _pickTz() async {
