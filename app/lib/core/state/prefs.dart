@@ -211,3 +211,13 @@ class DefaultEventDurationNotifier extends Notifier<int> {
 }
 
 final defaultEventDurationProvider = NotifierProvider<DefaultEventDurationNotifier, int>(DefaultEventDurationNotifier.new);
+
+/// Hiện cột số tuần ISO ở lịch tháng (SCR-SET-CALENDAR › Hiển thị). Khung tạm cho test đỏ.
+class ShowWeekNumbersNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool v) {}
+}
+
+final showWeekNumbersProvider = NotifierProvider<ShowWeekNumbersNotifier, bool>(ShowWeekNumbersNotifier.new);

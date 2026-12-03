@@ -37,3 +37,6 @@ DateTime? parseDateKey(String? s) {
   final r = DateTime(y, mo, d);
   return r.year == y && r.month == mo && r.day == d ? r : null;
 }
+
+/// Số tuần ISO 8601 (1–53) của [d]. Khung tạm cho test đỏ.
+int isoWeekNumber(DateTime d) => 0;
