@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/tokens.dart';
-import '../../core/widgets/app_icon.dart';
-import '../../core/widgets/app_widgets.dart';
-import 'calendar_strings.dart';
+import '../theme/tokens.dart';
+import 'app_icon.dart';
+import 'app_widgets.dart';
+import 'sheet_strings.dart';
 
-/// Phần dùng chung của các sheet chi tiết sự kiện (Địa điểm, Người tham gia, Múi giờ): khung sheet, thanh kéo, tiêu đề và hàng nút.
+/// Phần dùng chung của các sheet (Địa điểm, Người tham gia, Múi giờ, Lời nhắc, Giao việc…): khung sheet, thanh kéo, tiêu đề và hàng nút.
 Future<T?> showEventSheet<T>(BuildContext context, WidgetBuilder builder) => showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
@@ -57,12 +57,12 @@ class SheetActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!canEdit) {
-      return KeyedSubtree(key: Key('$prefix-close'), child: PillButton(label: CalendarStrings.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()));
+      return KeyedSubtree(key: Key('$prefix-close'), child: PillButton(label: SheetStrings.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()));
     }
     return Row(children: [
-      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: CalendarStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
+      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: SheetStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
       const SizedBox(width: 8),
-      Expanded(child: KeyedSubtree(key: Key('$prefix-done'), child: PillButton(label: CalendarStrings.repeatDone, leading: 'check', onTap: doneEnabled ? onDone : null))),
+      Expanded(child: KeyedSubtree(key: Key('$prefix-done'), child: PillButton(label: SheetStrings.done, leading: 'check', onTap: doneEnabled ? onDone : null))),
     ]);
   }
 }
@@ -101,6 +101,27 @@ class SheetField extends StatelessWidget {
         ),
         ?trailing,
       ]),
+    );
+  }
+}
+
+/// Avatar tròn của thành viên (chữ cái đầu trên màu của người đó) dùng trong các sheet.
+class SheetAvatar extends StatelessWidget {
+  const SheetAvatar({super.key, required this.initial, required this.colorIndex, this.size = 40});
+  final String initial;
+  final int colorIndex;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: palette[colorIndex % palette.length], shape: BoxShape.circle),
+      child: Text(initial, style: ts(t.onColor, size * .42, w: FontWeight.w800)),
     );
   }
 }

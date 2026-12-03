@@ -8,6 +8,8 @@ import '../drift/drift_tasks_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_tasks_repository.dart';
 import '../models/day_task.dart';
+import '../models/note_document.dart';
+import '../tasks/note_tasks.dart';
 import '../repositories/tasks_repository.dart';
 
 /// Bản release phải nối repository thật (M4); chỉ debug/test dùng bản giả.
@@ -62,6 +64,77 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     final draft = timeMinutes == null
         ? DayTask.dated(id: taskId, title: title.trim(), dueDate: day)
         : DayTask.timed(id: taskId, title: title.trim(), dueUtc: utcFromWall(DateTime(day.year, day.month, day.day, timeMinutes ~/ 60, timeMinutes % 60), tz), tz: tz);
+    _set([for (final t in _items) if (t.id != draft.id) t, draft]);
+    try {
+      final saved = await _repo.create(draft);
+      _swap(draft, saved);
+      return saved;
+    } on TaskException {
+      _swap(draft, null);
+      rethrow;
+    } catch (_) {
+      _swap(draft, null);
+      throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
+    }
+  }
+
+  /// Giao việc từ khối [blockId] của ghi chú [doc]: tạo việc mới hoặc cập nhật việc đã gắn với khối đó (giữ id, revision và trạng thái xong). Trả về bản đã lưu.
+  /// Chỉ chủ sở hữu, quản trị viên, người chỉnh sửa; người nhận phải thuộc [members]. Cùng quy ước lạc quan/hoàn lại như [create].
+  Future<DayTask> assignFromBlock(NoteDocument doc, String blockId, {String assigneeId = '', required DateTime due, int? timeMinutes, required Set<String> members}) async {
+    _requireAssign();
+    if (_data == null) throw const TaskException('Danh sách việc chưa tải xong, thử lại sau giây lát.');
+    final tz = ref.read(viewerTzProvider);
+    final day = DateTime(due.year, due.month, due.day);
+    final DayTask built;
+    try {
+      built = taskFromBlock(doc, blockId,
+          id: ref.read(taskIdProvider)(),
+          assigneeId: assigneeId,
+          members: members,
+          dueDate: timeMinutes == null ? day : null,
+          dueUtc: timeMinutes == null ? null : utcFromWall(DateTime(day.year, day.month, day.day, timeMinutes ~/ 60, timeMinutes % 60), tz),
+          tz: timeMinutes == null ? null : tz);
+    } on NoteTaskException catch (e) {
+      throw TaskException(e.message);
+    }
+    final existing = _items.where((t) => t.noteId == doc.id && t.blockId == blockId).firstOrNull;
+    if (existing == null) return _createDraft(built);
+    final next = built.hasTime
+        ? DayTask.timed(id: existing.id, title: built.title, dueUtc: built.dueUtc!, tz: built.tz!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId)
+        : DayTask.dated(id: existing.id, title: built.title, dueDate: built.dueDate!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId);
+    return _edit(existing.id, (_) => next);
+  }
+
+  /// Đổi người được giao của việc [id] ('' = bỏ giao); người nhận phải thuộc [members].
+  Future<DayTask> setAssignee(String id, String assigneeId, {required Set<String> members}) async {
+    _requireAssign();
+    if (assigneeId.isNotEmpty && !members.contains(assigneeId)) throw const TaskException('Người được giao không còn trong không gian làm việc.');
+    return await _edit(id, (t) => t.copyWith(assigneeId: assigneeId));
+  }
+
+  /// Kéo trạng thái xong và tiêu đề từ ghi chú [doc] về các việc gắn với nó (không ghi nếu không có gì đổi; việc mồ côi giữ nguyên); trả số việc đã cập nhật.
+  /// Người không sửa được thì không làm gì (0). Lỗi lưu một việc không chặn các việc khác.
+  Future<int> syncFromNote(NoteDocument doc) async {
+    if (!ref.read(currentRoleProvider).canEdit || _data == null) return 0;
+    var changed = 0;
+    for (final t in tasksOfNote(_items, doc.id)) {
+      final s = syncTaskFromDocument(t, doc);
+      if (s.orphaned || identical(s.task, t)) continue;
+      try {
+        await _edit(t.id, (_) => s.task);
+        changed++;
+      } on TaskException {
+        continue;
+      }
+    }
+    return changed;
+  }
+
+  void _requireAssign() {
+    if (!canAssignTasks(ref.read(currentRoleProvider))) throw const TaskException('Bạn không có quyền giao việc');
+  }
+
+  Future<DayTask> _createDraft(DayTask draft) async {
     _set([for (final t in _items) if (t.id != draft.id) t, draft]);
     try {
       final saved = await _repo.create(draft);

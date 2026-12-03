@@ -5,7 +5,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/event_fields.dart';
 import 'calendar_strings.dart';
-import 'sheet_parts.dart';
+import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-CAL-LOCATION — sheet nhập địa điểm hoặc liên kết họp. Trả về chuỗi đã cắt khoảng trắng; null khi hủy/đóng.
 /// Chưa có "Tạo liên kết họp trực tuyến" và "Gần đây" của prototype (cần tích hợp bên ngoài, xem Google Calendar ở lộ trình sau).
