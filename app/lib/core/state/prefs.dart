@@ -80,3 +80,13 @@ final effectiveLocaleProvider = Provider<Locale>((ref) {
   final device = ref.watch(deviceLocaleProvider);
   return supportedLanguageCodes.contains(device.languageCode) ? Locale(device.languageCode) : const Locale('vi');
 });
+
+/// Cỡ chữ của app, phần trăm (SCR-SET-TEXT): 85–200, bước 5, mặc định 100.
+class TextScaleNotifier extends Notifier<int> {
+  @override
+  int build() => throw UnimplementedError();
+
+  void set(int percent) => throw UnimplementedError();
+}
+
+final textScaleProvider = NotifierProvider<TextScaleNotifier, int>(TextScaleNotifier.new);
