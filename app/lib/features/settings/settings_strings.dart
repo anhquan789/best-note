@@ -138,6 +138,10 @@ abstract final class SettingsStrings {
   static const regionMonday = 'Thứ Hai';
   static const regionSunday = 'Chủ Nhật';
   static const regionSaturday = 'Thứ Bảy';
+  static const regionTimeFormat = 'Định dạng giờ';
+  static const regionTime24 = '24 giờ';
+  static const regionTime12 = '12 giờ';
+  static const regionExample = 'Ví dụ:';
   static const regionNote = 'Áp dụng cho mọi màn lịch (tháng, tuần, ngày). Sự kiện vẫn lưu theo múi giờ gốc; đổi cài đặt này không đổi giờ của sự kiện nào.';
   static const lockTitle = 'Khóa ứng dụng';
   static const lockSwitch = 'Khóa ứng dụng';
