@@ -39,6 +39,7 @@ const settingsGroups = <SettingsGroup>[
   SettingsGroup(id: 'account', icon: 'user', colorIndex: 1, needsAuth: true, title: 'Tài khoản', desc: 'Hồ sơ, đăng nhập, thiết bị đã đăng nhập', items: [
     SettingsItem(id: 'profile', icon: 'user', title: 'Hồ sơ', desc: 'Tên, ảnh đại diện, ngôn ngữ', keywords: 'ho so profile ten anh dai dien avatar account tai khoan', route: '/settings/profile'),
     SettingsItem(id: 'account', icon: 'lock', title: 'Tài khoản và đăng nhập', desc: 'Đăng nhập đã liên kết, bảo mật tài khoản', keywords: 'tai khoan dang nhap google apple lien ket bao mat'),
+    SettingsItem(id: 'applock', icon: 'lock', title: 'Khóa ứng dụng', desc: 'Hỏi xác thực khi mở app', keywords: 'khoa ung dung app lock sinh trac hoc face id van tay mat ma bao mat', route: '/settings/applock'),
     SettingsItem(id: 'devices', icon: 'user', title: 'Thiết bị đã đăng nhập', desc: 'Đăng xuất từ xa, máy lạ', keywords: 'thiet bi may dang nhap dang xuat tu xa ipad iphone'),
   ]),
   SettingsGroup(id: 'ws', icon: 'users', colorIndex: 4, needsAuth: true, title: 'Không gian làm việc', desc: 'Quản trị, thành viên, vai trò, xuất dữ liệu', items: [

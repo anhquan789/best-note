@@ -139,6 +139,19 @@ abstract final class SettingsStrings {
   static const regionSunday = 'Chủ Nhật';
   static const regionSaturday = 'Thứ Bảy';
   static const regionNote = 'Áp dụng cho mọi màn lịch (tháng, tuần, ngày). Sự kiện vẫn lưu theo múi giờ gốc; đổi cài đặt này không đổi giờ của sự kiện nào.';
+  static const lockTitle = 'Khóa ứng dụng';
+  static const lockSwitch = 'Khóa ứng dụng';
+  static const lockSwitchSub = 'Hỏi Face ID, vân tay hoặc mật mã máy khi mở app.';
+  static const lockWhen = 'Khóa lại sau';
+  static const lockAuthFailed = 'Xác thực chưa thành công. Khóa ứng dụng chưa được đổi.';
+  static const lockUnavailable = 'Khóa ứng dụng chưa khả dụng trên bản này.';
+  static const lockLimitsTitle = 'Hãy biết giới hạn';
+  static const lockLimits = [
+    'Chỉ che app trên máy này, không mã hóa dữ liệu.',
+    'Không thay cho khóa màn hình của điện thoại — hãy giữ cả hai.',
+    'Mỗi máy có lựa chọn riêng; máy khác của bạn không bị ảnh hưởng.',
+    'Vào màn hình đa nhiệm, nội dung được che.',
+  ];
   static const appearanceTitle = 'Giao diện';
   static const appearanceLead = 'Chạm một thẻ để đổi ngay. Lựa chọn được giữ khi mở lại app.';
   static const appearanceOffline = 'Ngoại tuyến — đổi giao diện vẫn áp dụng ngay';
