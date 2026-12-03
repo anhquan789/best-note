@@ -98,6 +98,8 @@ class TextScaleNotifier extends Notifier<int> {
     return raw is int ? snapTextScale(raw) : textScaleDefault;
   }
 
+  void useSystem() => throw UnimplementedError();
+
   void set(int percent) {
     state = snapTextScale(percent);
     final p = ref.read(sharedPreferencesProvider);
