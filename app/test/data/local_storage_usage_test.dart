@@ -1,7 +1,10 @@
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/day_task.dart';
+import 'package:best_note/data/providers/database_providers.dart';
+import 'package:best_note/data/providers/storage_providers.dart';
 import 'package:best_note/data/storage/local_storage_usage.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'db/db_helper.dart';
@@ -47,5 +50,15 @@ void main() {
       await db.notes.insert(note('n$i', title: 'Ghi chú số $i ' * 20));
     }
     expect((await readLocalStorageUsage(db)).dbBytes, greaterThanOrEqualTo(before));
+  });
+
+  test('provider thật đọc DB của app (trong bộ nhớ ở test) và thấy ghi chú vừa thêm', () async {
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    final first = await c.read(localStorageUsageProvider.future);
+    expect(first.notes, 0);
+    await c.read(appDatabaseProvider).notes.insert(note('n1'));
+    c.invalidate(localStorageUsageProvider);
+    expect((await c.read(localStorageUsageProvider.future)).notes, 1);
   });
 }
