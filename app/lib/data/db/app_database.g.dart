@@ -4991,6 +4991,273 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
   }
 }
 
+class $EventNoteRowsTable extends EventNoteRows
+    with TableInfo<$EventNoteRowsTable, EventNoteRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EventNoteRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _eventIdMeta = const VerificationMeta(
+    'eventId',
+  );
+  @override
+  late final GeneratedColumn<String> eventId = GeneratedColumn<String>(
+    'event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _occurrenceMsMeta = const VerificationMeta(
+    'occurrenceMs',
+  );
+  @override
+  late final GeneratedColumn<int> occurrenceMs = GeneratedColumn<int>(
+    'occurrence_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(-1),
+  );
+  static const VerificationMeta _noteIdMeta = const VerificationMeta('noteId');
+  @override
+  late final GeneratedColumn<String> noteId = GeneratedColumn<String>(
+    'note_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [eventId, occurrenceMs, noteId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'event_notes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EventNoteRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('event_id')) {
+      context.handle(
+        _eventIdMeta,
+        eventId.isAcceptableOrUnknown(data['event_id']!, _eventIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_eventIdMeta);
+    }
+    if (data.containsKey('occurrence_ms')) {
+      context.handle(
+        _occurrenceMsMeta,
+        occurrenceMs.isAcceptableOrUnknown(
+          data['occurrence_ms']!,
+          _occurrenceMsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note_id')) {
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_noteIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {eventId, occurrenceMs};
+  @override
+  EventNoteRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EventNoteRow(
+      eventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}event_id'],
+      )!,
+      occurrenceMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}occurrence_ms'],
+      )!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+    );
+  }
+
+  @override
+  $EventNoteRowsTable createAlias(String alias) {
+    return $EventNoteRowsTable(attachedDatabase, alias);
+  }
+}
+
+class EventNoteRow extends DataClass implements Insertable<EventNoteRow> {
+  final String eventId;
+  final int occurrenceMs;
+  final String noteId;
+  const EventNoteRow({
+    required this.eventId,
+    required this.occurrenceMs,
+    required this.noteId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['event_id'] = Variable<String>(eventId);
+    map['occurrence_ms'] = Variable<int>(occurrenceMs);
+    map['note_id'] = Variable<String>(noteId);
+    return map;
+  }
+
+  EventNoteRowsCompanion toCompanion(bool nullToAbsent) {
+    return EventNoteRowsCompanion(
+      eventId: Value(eventId),
+      occurrenceMs: Value(occurrenceMs),
+      noteId: Value(noteId),
+    );
+  }
+
+  factory EventNoteRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EventNoteRow(
+      eventId: serializer.fromJson<String>(json['eventId']),
+      occurrenceMs: serializer.fromJson<int>(json['occurrenceMs']),
+      noteId: serializer.fromJson<String>(json['noteId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'eventId': serializer.toJson<String>(eventId),
+      'occurrenceMs': serializer.toJson<int>(occurrenceMs),
+      'noteId': serializer.toJson<String>(noteId),
+    };
+  }
+
+  EventNoteRow copyWith({String? eventId, int? occurrenceMs, String? noteId}) =>
+      EventNoteRow(
+        eventId: eventId ?? this.eventId,
+        occurrenceMs: occurrenceMs ?? this.occurrenceMs,
+        noteId: noteId ?? this.noteId,
+      );
+  EventNoteRow copyWithCompanion(EventNoteRowsCompanion data) {
+    return EventNoteRow(
+      eventId: data.eventId.present ? data.eventId.value : this.eventId,
+      occurrenceMs: data.occurrenceMs.present
+          ? data.occurrenceMs.value
+          : this.occurrenceMs,
+      noteId: data.noteId.present ? data.noteId.value : this.noteId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EventNoteRow(')
+          ..write('eventId: $eventId, ')
+          ..write('occurrenceMs: $occurrenceMs, ')
+          ..write('noteId: $noteId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(eventId, occurrenceMs, noteId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EventNoteRow &&
+          other.eventId == this.eventId &&
+          other.occurrenceMs == this.occurrenceMs &&
+          other.noteId == this.noteId);
+}
+
+class EventNoteRowsCompanion extends UpdateCompanion<EventNoteRow> {
+  final Value<String> eventId;
+  final Value<int> occurrenceMs;
+  final Value<String> noteId;
+  final Value<int> rowid;
+  const EventNoteRowsCompanion({
+    this.eventId = const Value.absent(),
+    this.occurrenceMs = const Value.absent(),
+    this.noteId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EventNoteRowsCompanion.insert({
+    required String eventId,
+    this.occurrenceMs = const Value.absent(),
+    required String noteId,
+    this.rowid = const Value.absent(),
+  }) : eventId = Value(eventId),
+       noteId = Value(noteId);
+  static Insertable<EventNoteRow> custom({
+    Expression<String>? eventId,
+    Expression<int>? occurrenceMs,
+    Expression<String>? noteId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (eventId != null) 'event_id': eventId,
+      if (occurrenceMs != null) 'occurrence_ms': occurrenceMs,
+      if (noteId != null) 'note_id': noteId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EventNoteRowsCompanion copyWith({
+    Value<String>? eventId,
+    Value<int>? occurrenceMs,
+    Value<String>? noteId,
+    Value<int>? rowid,
+  }) {
+    return EventNoteRowsCompanion(
+      eventId: eventId ?? this.eventId,
+      occurrenceMs: occurrenceMs ?? this.occurrenceMs,
+      noteId: noteId ?? this.noteId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (eventId.present) {
+      map['event_id'] = Variable<String>(eventId.value);
+    }
+    if (occurrenceMs.present) {
+      map['occurrence_ms'] = Variable<int>(occurrenceMs.value);
+    }
+    if (noteId.present) {
+      map['note_id'] = Variable<String>(noteId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EventNoteRowsCompanion(')
+          ..write('eventId: $eventId, ')
+          ..write('occurrenceMs: $occurrenceMs, ')
+          ..write('noteId: $noteId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5004,6 +5271,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TaskRowsTable taskRows = $TaskRowsTable(this);
   late final $MemberRowsTable memberRows = $MemberRowsTable(this);
   late final $OutboxRowsTable outboxRows = $OutboxRowsTable(this);
+  late final $EventNoteRowsTable eventNoteRows = $EventNoteRowsTable(this);
   late final Index idxNotesFolder = Index(
     'idx_notes_folder',
     'CREATE INDEX idx_notes_folder ON notes (folder_id)',
@@ -5051,6 +5319,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     taskRows,
     memberRows,
     outboxRows,
+    eventNoteRows,
     idxNotesFolder,
     idxNotesDeletedAt,
     idxNoteTagsTag,
@@ -8503,6 +8772,179 @@ typedef $$OutboxRowsTableProcessedTableManager =
       OutboxRow,
       PrefetchHooks Function()
     >;
+typedef $$EventNoteRowsTableCreateCompanionBuilder =
+    EventNoteRowsCompanion Function({
+      required String eventId,
+      Value<int> occurrenceMs,
+      required String noteId,
+      Value<int> rowid,
+    });
+typedef $$EventNoteRowsTableUpdateCompanionBuilder =
+    EventNoteRowsCompanion Function({
+      Value<String> eventId,
+      Value<int> occurrenceMs,
+      Value<String> noteId,
+      Value<int> rowid,
+    });
+
+class $$EventNoteRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $EventNoteRowsTable> {
+  $$EventNoteRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get occurrenceMs => $composableBuilder(
+    column: $table.occurrenceMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get noteId => $composableBuilder(
+    column: $table.noteId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$EventNoteRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EventNoteRowsTable> {
+  $$EventNoteRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get occurrenceMs => $composableBuilder(
+    column: $table.occurrenceMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get noteId => $composableBuilder(
+    column: $table.noteId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$EventNoteRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EventNoteRowsTable> {
+  $$EventNoteRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get eventId =>
+      $composableBuilder(column: $table.eventId, builder: (column) => column);
+
+  GeneratedColumn<int> get occurrenceMs => $composableBuilder(
+    column: $table.occurrenceMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get noteId =>
+      $composableBuilder(column: $table.noteId, builder: (column) => column);
+}
+
+class $$EventNoteRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EventNoteRowsTable,
+          EventNoteRow,
+          $$EventNoteRowsTableFilterComposer,
+          $$EventNoteRowsTableOrderingComposer,
+          $$EventNoteRowsTableAnnotationComposer,
+          $$EventNoteRowsTableCreateCompanionBuilder,
+          $$EventNoteRowsTableUpdateCompanionBuilder,
+          (
+            EventNoteRow,
+            BaseReferences<_$AppDatabase, $EventNoteRowsTable, EventNoteRow>,
+          ),
+          EventNoteRow,
+          PrefetchHooks Function()
+        > {
+  $$EventNoteRowsTableTableManager(_$AppDatabase db, $EventNoteRowsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EventNoteRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EventNoteRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EventNoteRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> eventId = const Value.absent(),
+                Value<int> occurrenceMs = const Value.absent(),
+                Value<String> noteId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EventNoteRowsCompanion(
+                eventId: eventId,
+                occurrenceMs: occurrenceMs,
+                noteId: noteId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String eventId,
+                Value<int> occurrenceMs = const Value.absent(),
+                required String noteId,
+                Value<int> rowid = const Value.absent(),
+              }) => EventNoteRowsCompanion.insert(
+                eventId: eventId,
+                occurrenceMs: occurrenceMs,
+                noteId: noteId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EventNoteRowsTable, EventNoteRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $EventNoteRowsTable,
+                    EventNoteRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$EventNoteRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EventNoteRowsTable,
+      EventNoteRow,
+      $$EventNoteRowsTableFilterComposer,
+      $$EventNoteRowsTableOrderingComposer,
+      $$EventNoteRowsTableAnnotationComposer,
+      $$EventNoteRowsTableCreateCompanionBuilder,
+      $$EventNoteRowsTableUpdateCompanionBuilder,
+      (
+        EventNoteRow,
+        BaseReferences<_$AppDatabase, $EventNoteRowsTable, EventNoteRow>,
+      ),
+      EventNoteRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8527,4 +8969,6 @@ class $AppDatabaseManager {
       $$MemberRowsTableTableManager(_db, _db.memberRows);
   $$OutboxRowsTableTableManager get outboxRows =>
       $$OutboxRowsTableTableManager(_db, _db.outboxRows);
+  $$EventNoteRowsTableTableManager get eventNoteRows =>
+      $$EventNoteRowsTableTableManager(_db, _db.eventNoteRows);
 }

@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import 'daos/event_notes_dao.dart';
 import 'daos/events_dao.dart';
 import 'daos/folders_dao.dart';
 import 'daos/members_dao.dart';
@@ -28,13 +29,13 @@ part 'app_database.g.dart';
 ///  - v2: sự kiện có `rrule`, `exdates` (nền cho B1/B2).
 ///  - v3: bảng `outbox` (hàng đợi gửi, A3).
 @DriftDatabase(
-  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows],
+  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   // DAO là lớp thường (không phải DatabaseAccessor) vì tên `delete`/`update` của DAO trùng với phương thức của Drift.
   late final NotesDao notes = NotesDao(this);
@@ -43,6 +44,7 @@ class AppDatabase extends _$AppDatabase {
   late final TemplatesDao templates = TemplatesDao(this);
   late final EventsDao events = EventsDao(this);
   late final TasksDao tasks = TasksDao(this);
+  late final EventNotesDao eventNotes = EventNotesDao(this);
   late final MembersDao members = MembersDao(this);
   late final OutboxDao outbox = OutboxDao(this);
 
@@ -80,6 +82,9 @@ class AppDatabase extends _$AppDatabase {
               await m.addColumn(schema.tasks, schema.tasks.assigneeId);
               await m.addColumn(schema.tasks, schema.tasks.noteId);
               await m.addColumn(schema.tasks, schema.tasks.blockId);
+            },
+            from6To7: (m, schema) async {
+              await m.create(schema.eventNotes);
             },
           )(m, from, to);
         },

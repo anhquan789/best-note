@@ -45,10 +45,10 @@ AppDatabase openV5Seeded() {
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
-  test('schemaVersion hiện tại là 6', () {
+  test('schemaVersion không thấp hơn 6 (bản hiện tại được kiểm ở migration_v7_test)', () {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 6);
+    expect(db.schemaVersion, greaterThanOrEqualTo(6));
   });
 
   test('nâng cấp v5 → v6: việc cũ giữ nguyên dữ liệu, chưa giao ai và chưa gắn ghi chú; sự kiện (kể cả lời nhắc) không đổi', () async {
@@ -57,7 +57,7 @@ void main() {
     expect((k.title, k.done, k.revision, k.tz), ('Gửi báo giá', true, 5, 'Asia/Ho_Chi_Minh'));
     expect((k.assigneeId, k.noteId, k.blockId), ('', '', ''));
     expect((await db.events.byId('e1'))!.reminders, [10, 60]);
-    expect((await db.raw('pragma user_version')).first['user_version'], 6);
+    expect((await db.raw('pragma user_version')).first['user_version'], db.schemaVersion);
     expect(await db.raw('pragma foreign_key_check'), isEmpty);
   });
 

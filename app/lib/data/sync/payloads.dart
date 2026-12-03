@@ -1,3 +1,4 @@
+import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
 import '../models/folder.dart';
@@ -61,3 +62,8 @@ Map<String, Object?> templatePayload(NoteTemplate t, {int? index}) => {
       'blocks': [for (final b in t.blocks) {'kind': b.kind.name, 'text': b.text}],
       'index': ?index,
     };
+
+/// Khóa của một liên kết sự kiện–ghi chú trong outbox: "sự kiện|mili giây UTC của lần xảy ra" hoặc "sự kiện|series".
+String eventNoteKey(EventNoteLink l) => '${l.eventId}|${l.occurrenceStartUtc?.toUtc().millisecondsSinceEpoch ?? 'series'}';
+
+Map<String, Object?> eventNotePayload(EventNoteLink l) => {'eventId': l.eventId, 'occurrenceUtc': l.occurrenceStartUtc == null ? null : _utc(l.occurrenceStartUtc!), 'noteId': l.noteId};
