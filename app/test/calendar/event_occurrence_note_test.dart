@@ -29,7 +29,7 @@ class _Role extends CurrentRoleNotifier {
   WorkspaceRole build() => r;
 }
 
-class _Tracking extends FakeNoteDocumentsRepository {
+class TrackingNotes extends FakeNoteDocumentsRepository {
   final created = <String>[];
   @override
   Future<NoteDocument> create(NoteDocument draft) async {
@@ -48,7 +48,7 @@ class H {
   H(this.router, this.container, this.notes, this.links);
   final GoRouter router;
   final ProviderContainer container;
-  final _Tracking notes;
+  final TrackingNotes notes;
   final FakeEventNotesRepository links;
   String get location => router.routerDelegate.currentConfiguration.last.matchedLocation;
 }
@@ -59,7 +59,7 @@ Future<H> open(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner, L
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final calendar = FakeCalendarRepository();
-  final notes = _Tracking();
+  final notes = TrackingNotes();
   final links = failLink ? _FailLink() : FakeEventNotesRepository();
   await tester.runAsync(() async {
     await calendar.createEvent(CalendarEvent.timed(id: 'ev', title: 'Họp kế hoạch', startUtc: o0, endUtc: o0.add(const Duration(hours: 1)), tz: vn, rrule: 'FREQ=WEEKLY;COUNT=5'));

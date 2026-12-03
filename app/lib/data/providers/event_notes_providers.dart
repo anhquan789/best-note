@@ -3,11 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/state/app_state.dart';
 import '../repositories/calendar_repository.dart' show CalendarException;
 
+import '../drift/drift_event_notes_repository.dart';
 import '../fake/fake_event_notes_repository.dart';
+import 'database_providers.dart';
 import '../meeting/meeting_notes.dart';
 import '../repositories/event_notes_repository.dart';
 
-final eventNotesRepositoryProvider = Provider<EventNotesRepository>((ref) => FakeEventNotesRepository());
+/// Release dùng Drift (liên kết nằm cùng DB với ghi chú, xếp outbox); debug/test dùng bản giả.
+final eventNotesRepositoryProvider = Provider<EventNotesRepository>((ref) {
+  if (ref.watch(useLocalDataProvider)) return DriftEventNotesRepository(ref.watch(appDatabaseProvider), outbox: ref.watch(outboxRecorderProvider));
+  return FakeEventNotesRepository();
+});
 
 /// Liên kết sự kiện ⇄ ghi chú (tờ họp). Lạc quan, hoàn lại khi lỗi, kiểm quyền (editor+) như `CalendarNotifier`.
 class EventNotesNotifier extends AsyncNotifier<List<EventNoteLink>> {

@@ -516,10 +516,18 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
       }
       final record = buildMeetingNote(series, occurrenceStartUtc: occurrence, previous: previous, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
       final saved = await docs.create(record.doc.copyWith(revision: 0));
-      if (occurrence != null) {
-        await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: series.id, occurrenceStartUtc: occurrence, noteId: saved.id));
-      } else {
-        await ref.read(calendarProvider.notifier).edit(series.copyWith(noteId: saved.id));
+      try {
+        if (occurrence != null) {
+          await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: series.id, occurrenceStartUtc: occurrence, noteId: saved.id));
+        } else {
+          await ref.read(calendarProvider.notifier).edit(series.copyWith(noteId: saved.id));
+        }
+      } catch (_) {
+        // Bước gắn lỗi: bỏ ghi chú vừa tạo để không còn ghi chú mồ côi (bấm lại sẽ tạo lại từ đầu, chỉ còn một).
+        try {
+          await docs.discard(saved.id);
+        } catch (_) {}
+        rethrow;
       }
       if (!mounted) return;
       router.push('/notes/edit/${saved.id}');
