@@ -1,5 +1,6 @@
 import 'dart:ui' show Tristate;
 
+import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/features/settings/help_faq.dart';
 import 'package:best_note/features/settings/help_page.dart';
@@ -11,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/test_fonts.dart';
 
-Future<List<String>> open(WidgetTester tester, {double scale = 1}) async {
+Future<List<String>> open(WidgetTester tester, {double scale = 1, AppEnv? env}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final copied = <String>[];
@@ -21,6 +22,7 @@ Future<List<String>> open(WidgetTester tester, {double scale = 1}) async {
   });
   addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
   await tester.pumpWidget(ProviderScope(
+    overrides: [if (env != null) appEnvProvider.overrideWithValue(env)],
     child: MaterialApp(
       theme: buildTheme(Brightness.light),
       builder: (ctx, w) => MediaQuery(data: MediaQuery.of(ctx).copyWith(textScaler: TextScaler.linear(scale)), child: w!),
@@ -47,6 +49,21 @@ void main() {
       expect(f.answer.trim(), isNotEmpty);
     }
     expect({for (final f in helpFaq) f.question}.length, helpFaq.length);
+  });
+
+  test('trợ giúp không nhắc tính năng chưa chạy ở bản release (sinh trắc học, đồng bộ máy chủ, mời bằng liên kết)', () {
+    const chuaCo = ['Face ID', 'vân tay', 'sinh trắc', 'máy chủ', 'Wi-Fi', 'liên kết mời', 'đồng bộ'];
+    for (final f in helpFaq) {
+      for (final tu in chuaCo) {
+        expect(f.question.contains(tu) || f.answer.contains(tu), isFalse, reason: '"$tu" trong "${f.question}"');
+      }
+    }
+  });
+
+  testWidgets('bản prod chưa có email hỗ trợ thật thì ẩn dòng email', (tester) async {
+    await open(tester, env: AppEnv.prod);
+    await tester.scrollUntilVisible(find.text(helpFaq.last.question), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('help-mail')), findsNothing);
   });
 
   testWidgets('mở đầu chỉ hiện câu hỏi, chưa hiện câu trả lời', (tester) async {
@@ -82,7 +99,7 @@ void main() {
     await tester.scrollUntilVisible(find.byKey(const Key('help-mail')), 200, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.byKey(const Key('help-mail')));
     await tester.pump();
-    expect(copied, ['support@teamnotes.example']);
+    expect(copied, [AppEnv.dev.supportEmail]);
     expect(find.text('Đã sao chép địa chỉ email hỗ trợ'), findsOneWidget);
   });
 

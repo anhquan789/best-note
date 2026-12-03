@@ -24,6 +24,9 @@ class AppEnv {
   static const staging = AppEnv(flavor: Flavor.staging, appName: 'Best Note Staging', idSuffix: '.staging', shareHost: 'staging.teamnotes.example');
   static const prod = AppEnv(flavor: Flavor.prod, appName: 'Best Note', idSuffix: '', shareHost: 'teamnotes.example');
 
+  /// Khung tạm cho test đỏ: giữ hành vi cũ (mọi flavor dùng địa chỉ giữ chỗ).
+  String? get supportEmail => 'support@teamnotes.example';
+
   bool get isProd => flavor == Flavor.prod;
 
   static AppEnv of(Flavor f) => switch (f) {
