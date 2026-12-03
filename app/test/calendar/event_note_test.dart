@@ -99,6 +99,7 @@ void main() {
     final doc = await tester.runAsync(() => h.notes.load(id));
     expect(doc!.title, 'Họp kế hoạch · 26/10/2026');
     expect([for (final b in doc.blocks) if (b.kind == DocBlockKind.heading) b.text], ['Chương trình', 'Ghi chú', 'Việc cần làm']);
+    expect(doc.revision, 1, reason: 'bản đầu tiên lưu phải là revision 1 (không phải 2)');
   });
 
   testWidgets('sự kiện lặp: ghi chú của cả chuỗi (tên có "(cả chuỗi)"), gắn vào chuỗi gốc chứ không phải bản sao một lần xảy ra', (tester) async {
@@ -146,7 +147,7 @@ void main() {
     await settle(tester);
     expect(h.event.noteId, isEmpty);
     expect(h.location, '/calendar/event/ev');
-    expect(find.byType(SnackBar), findsOneWidget);
+    expect(find.text('Không tạo được ghi chú.'), findsOneWidget, reason: 'thông báo của chính kho ghi chú, không phải câu chung chung');
   });
 
   testWidgets('gắn vào sự kiện lỗi (mất mạng): báo lỗi và ở lại trang, không mở trình soạn thảo', (tester) async {
