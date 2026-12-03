@@ -211,3 +211,30 @@ class DefaultEventDurationNotifier extends Notifier<int> {
 }
 
 final defaultEventDurationProvider = NotifierProvider<DefaultEventDurationNotifier, int>(DefaultEventDurationNotifier.new);
+
+const _weekNumKey = 'pref.cal.weekNum';
+
+/// Hiện cột số tuần ISO ở lịch tháng (SCR-SET-CALENDAR › Hiển thị). Mặc định tắt.
+class ShowWeekNumbersNotifier extends Notifier<bool> {
+  @override
+  bool build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_weekNumKey);
+    } catch (_) {}
+    return raw == true;
+  }
+
+  void set(bool v) {
+    state = v;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setBool(_weekNumKey, v);
+      } catch (_) {}
+    }();
+  }
+}
+
+final showWeekNumbersProvider = NotifierProvider<ShowWeekNumbersNotifier, bool>(ShowWeekNumbersNotifier.new);

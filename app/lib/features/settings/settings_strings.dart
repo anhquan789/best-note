@@ -140,6 +140,9 @@ abstract final class SettingsStrings {
   static const calDuration = 'Thời lượng mặc định';
   static const calDurationHint = 'Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.';
   static String calDurationLabel(int m) => m < 60 ? '$m phút' : (m % 60 == 0 ? '${m ~/ 60} giờ' : '${m ~/ 60} giờ ${m % 60} phút');
+  static const calDisplay = 'Hiển thị';
+  static const calWeekNum = 'Hiện số tuần';
+  static const calWeekNumHint = 'Thêm cột số tuần (theo ISO) bên trái lịch tháng.';
   static const regionTitle = 'Ngôn ngữ và khu vực';
   static const regionLanguage = 'Ngôn ngữ giao diện';
   static const regionFirstDay = 'Tuần bắt đầu từ';
