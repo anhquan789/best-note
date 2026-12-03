@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../theme/tokens.dart';
 import '../widgets/app_icon.dart';
+import '../widgets/app_widgets.dart' show ts;
 
 /// Khung 3 tab đáy theo prototype (`.navbar`): nền surface, viền trên 1px,
 /// mỗi mục cao 56, "viên" 64×32 bo 16 đổi màu primary-soft khi chọn.
