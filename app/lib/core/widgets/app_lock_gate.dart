@@ -76,7 +76,10 @@ class _AppLockGateState extends ConsumerState<AppLockGate> with WidgetsBindingOb
     return Stack(children: [
       ExcludeSemantics(child: widget.child),
       Positioned.fill(
-        child: Container(
+        // Lớp này nằm ngoài mọi Scaffold: cần Material để có kiểu chữ mặc định (không thì chữ bị gạch chân vàng).
+        child: Material(
+          type: MaterialType.transparency,
+          child: Container(
           key: const Key('app-lock-cover'),
           color: t.bg,
           alignment: Alignment.center,
@@ -96,6 +99,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate> with WidgetsBindingOb
                   PillButton(key: const Key('app-lock-unlock'), label: _busy ? 'Đang xác thực…' : 'Mở khóa', leading: 'unlock', onTap: _busy ? null : _unlock),
                 ])
               : const SizedBox.shrink(),
+          ),
         ),
       ),
     ]);
