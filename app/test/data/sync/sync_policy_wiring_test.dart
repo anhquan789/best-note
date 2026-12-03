@@ -80,10 +80,10 @@ void main() {
     c.read(syncSettingsProvider.notifier).pauseForOneHour();
     await settle();
     await c.read(tasksRepositoryProvider).create(_task('k1'));
-    await sched.fire();
+    expect(sched.active.any((d) => d > const Duration(minutes: 59) && d <= const Duration(hours: 1)), isTrue, reason: 'hẹn giờ chạy lại khi hết tạm dừng');
+    await sched.fire(upTo: const Duration(minutes: 10));
     await settle();
     expect(gateway.pushAttempts, 0);
-    expect(sched.active.any((d) => d > const Duration(minutes: 59) && d <= const Duration(hours: 1)), isTrue, reason: 'hẹn giờ chạy lại khi hết tạm dừng');
     c.read(syncSettingsProvider.notifier).resume();
     await settle();
     await sched.fire();
