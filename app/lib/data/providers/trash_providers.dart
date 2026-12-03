@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_trash_repository.dart';
 import 'database_providers.dart';
+import 'event_notes_providers.dart';
 import '../fake/fake_trash_repository.dart';
 import '../models/note.dart';
 import '../repositories/trash_repository.dart';
@@ -58,12 +59,20 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
 
   Future<void> purge(TrashedNote n) async {
     _requireOnline();
-    await _apply([n], _repo.purge);
+    await _apply([n], _purgeAndUnlink);
   }
 
   Future<void> purgeAll() async {
     _requireOnline();
-    await _apply([..._items], _repo.purge);
+    await _apply([..._items], _purgeAndUnlink);
+  }
+
+  /// Xóa hẳn rồi gỡ liên kết sự kiện ⇄ ghi chú của ghi chú đó. Gỡ liên kết lỗi không làm hỏng việc xóa (liên kết mồ côi vô hại, lần sau gỡ lại).
+  Future<void> _purgeAndUnlink(String id) async {
+    await _repo.purge(id);
+    try {
+      await ref.read(eventNotesProvider.notifier).unlinkNote(id);
+    } catch (_) {}
   }
 
   /// "Hoàn tác" sau khi khôi phục: đưa các ghi chú trở lại thùng rác, lần lượt từng ghi chú.
@@ -83,4 +92,4 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
   }
 }
 
-final trashProvider = AsyncNotifierProvider.autoDispose<TrashNotifier, List<TrashedNote>>(TrashNotifier.new, retry: (_, _) => null);
+final trashProvider = AsyncNotifierProvider.autoDispose<TrashNotifier, List<TrashedNote>>(TrashNotifier.new, retry: (_, _) => null, dependencies: [eventNotesProvider]);
