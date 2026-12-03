@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/env/app_env.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart' show ts;
@@ -10,19 +12,19 @@ import 'subpage_scaffold.dart';
 
 /// SCR-SET-HELP — câu hỏi thường gặp (mở một câu mỗi lần) và liên hệ hỗ trợ.
 /// TODO: mở email/trang hỗ trợ thật (cần url_launcher), tìm trong câu hỏi.
-class HelpPage extends StatefulWidget {
+class HelpPage extends ConsumerStatefulWidget {
   const HelpPage({super.key});
 
   @override
-  State<HelpPage> createState() => _HelpPageState();
+  ConsumerState<HelpPage> createState() => _HelpPageState();
 }
 
-class _HelpPageState extends State<HelpPage> {
+class _HelpPageState extends ConsumerState<HelpPage> {
   int? _open;
 
-  Future<void> _copyMail() async {
+  Future<void> _copyMail(String email) async {
     final messenger = ScaffoldMessenger.of(context);
-    await Clipboard.setData(const ClipboardData(text: SettingsStrings.supportEmail));
+    await Clipboard.setData(ClipboardData(text: email));
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(const SnackBar(content: Text(SettingsStrings.aboutCopiedMail)));
@@ -31,6 +33,7 @@ class _HelpPageState extends State<HelpPage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final email = ref.watch(appEnvProvider).supportEmail;
     Widget head(String s) => Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Semantics(header: true, child: Text(s, style: ts(t.ink3, 12, w: FontWeight.w800))));
     Widget question(int i, FaqItem f) {
       final open = _open == i;
@@ -69,6 +72,7 @@ class _HelpPageState extends State<HelpPage> {
       child: SettingsSubpage(title: SettingsStrings.helpTitle, children: [
         head(SettingsStrings.helpFaq),
         card([for (var i = 0; i < helpFaq.length; i++) question(i, helpFaq[i])]),
+        if (email != null) ...[
         head(SettingsStrings.aboutSupport),
         card([
           Semantics(
@@ -78,7 +82,7 @@ class _HelpPageState extends State<HelpPage> {
             child: GestureDetector(
               key: const Key('help-mail'),
               behavior: HitTestBehavior.opaque,
-              onTap: _copyMail,
+              onTap: () => _copyMail(email),
               child: Container(
                 constraints: const BoxConstraints(minHeight: 56),
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -87,7 +91,7 @@ class _HelpPageState extends State<HelpPage> {
                   const SizedBox(width: 12),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(SettingsStrings.aboutMail, style: ts(t.ink, 16, w: FontWeight.w700)),
-                    Text(SettingsStrings.supportEmail, style: ts(t.ink3, 14, h: 1.4)),
+                    Text(email, style: ts(t.ink3, 14, h: 1.4)),
                   ])),
                   AppIcon('copy', color: t.ink3),
                 ]),
@@ -95,6 +99,7 @@ class _HelpPageState extends State<HelpPage> {
             ),
           ),
         ]),
+        ],
       ]),
     );
   }
