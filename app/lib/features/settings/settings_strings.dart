@@ -84,6 +84,8 @@ abstract final class SettingsStrings {
   static const supportEmail = 'support@teamnotes.example';
   static const helpTitle = 'Trợ giúp';
   static const helpFaq = 'Câu hỏi thường gặp';
+  static const whatsNewTitle = 'Có gì mới';
+  static const whatsNewCurrent = 'Bạn đang dùng';
   static const aboutCopyright = '© 2026 Team Calendar Notes';
   static const notifTitle = 'Thông báo';
   static const notifEvents = 'Sự kiện';

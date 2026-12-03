@@ -36,6 +36,7 @@ import '../../features/settings/text_size_page.dart';
 import '../../features/settings/usage_page.dart';
 import '../../features/settings/about_page.dart';
 import '../../features/settings/help_page.dart';
+import '../../features/settings/whats_new_page.dart';
 import '../../features/settings/notification_settings_page.dart';
 import '../../features/settings/region_page.dart';
 import '../../features/settings/app_lock_page.dart';
@@ -144,6 +145,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'usage', builder: (_, _) => const UsagePage()),
                 appRoute(path: 'about', builder: (_, _) => const AboutPage()),
                 appRoute(path: 'help', builder: (_, _) => const HelpPage()),
+                appRoute(path: 'whatsnew', builder: (_, _) => const WhatsNewPage()),
                 appRoute(path: 'notif', builder: (_, _) => const NotificationSettingsPage()),
                 appRoute(path: 'region', builder: (_, _) => const RegionPage()),
                 appRoute(path: 'sync', builder: (_, _) => const SyncSettingsPage()),
