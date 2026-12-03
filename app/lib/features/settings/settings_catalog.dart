@@ -60,7 +60,7 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'region', icon: 'clock', title: 'Ngôn ngữ và khu vực', keywords: 'khu vuc region dinh dang ngay date format 24 gio 12 gio ngay dau tuan thu hai chu nhat mui gio time zone', route: '/settings/region'),
   ]),
   SettingsGroup(id: 'calendar', icon: 'calendar', colorIndex: 0, needsAuth: true, title: 'Lịch', desc: 'Kiểu xem, thời lượng, lời nhắc, lịch Google', items: [
-    SettingsItem(id: 'cal', icon: 'calendar', title: 'Cài đặt lịch', desc: 'Kiểu xem, thời lượng, lời nhắc, giờ làm việc', keywords: 'lich calendar kieu xem view thoi luong reminder gio lam viec'),
+    SettingsItem(id: 'cal', icon: 'calendar', title: 'Cài đặt lịch', desc: 'Kiểu xem, thời lượng, lời nhắc, giờ làm việc', keywords: 'lich calendar kieu xem view thoi luong reminder gio lam viec', route: '/settings/calendar'),
     SettingsItem(id: 'gcal', icon: 'calendar', title: 'Lịch Google', desc: 'Chỉ mình bạn thấy', keywords: 'google calendar lich ket noi connect'),
   ]),
   SettingsGroup(id: 'data', icon: 'cloud', colorIndex: 1, needsAuth: true, title: 'Dữ liệu và ngoại tuyến', desc: 'Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ', items: [

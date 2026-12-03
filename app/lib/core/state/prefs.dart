@@ -181,14 +181,33 @@ class TimeFormatChoiceNotifier extends Notifier<TimeFormatChoice> {
 
 final timeFormatChoiceProvider = NotifierProvider<TimeFormatChoiceNotifier, TimeFormatChoice>(TimeFormatChoiceNotifier.new);
 
-/// Thời lượng mặc định của sự kiện tạo nhanh (phút). Khung tạm cho test đỏ.
+/// Thời lượng mặc định của sự kiện tạo nhanh (phút), dùng khi tạo nhanh không chỉ định (SCR-SET-CALENDAR).
 const calendarDurationChoices = [15, 30, 45, 60, 90, 120];
+
+const _calDurationKey = 'pref.cal.duration';
 
 class DefaultEventDurationNotifier extends Notifier<int> {
   @override
-  int build() => 60;
+  int build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_calDurationKey);
+    } catch (_) {}
+    return raw is int && calendarDurationChoices.contains(raw) ? raw : 60;
+  }
 
-  void set(int minutes) {}
+  /// Giá trị ngoài danh sách bị bỏ qua.
+  void set(int minutes) {
+    if (!calendarDurationChoices.contains(minutes)) return;
+    state = minutes;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setInt(_calDurationKey, minutes);
+      } catch (_) {}
+    }();
+  }
 }
 
 final defaultEventDurationProvider = NotifierProvider<DefaultEventDurationNotifier, int>(DefaultEventDurationNotifier.new);
