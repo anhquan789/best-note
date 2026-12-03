@@ -26,7 +26,7 @@ Future<(GoRouter, List<String>)> open(WidgetTester tester, {bool offline = false
   });
   addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
   final router = GoRouter(routes: [
-    GoRoute(path: '/', builder: (_, _) => const AboutPage()),
+    GoRoute(path: '/', builder: (_, _) => const Scaffold(body: AboutPage())),
     GoRoute(path: '/legal', builder: (_, s) => Scaffold(body: Text('LEGAL ${s.uri.queryParameters['tab']}'))),
   ]);
   addTearDown(router.dispose);
@@ -108,7 +108,7 @@ void main() {
     await open(tester, scale: 2);
     expect(tester.takeException(), isNull);
     for (final k in ['about-mail', 'about-privacy', 'about-terms']) {
-      await tester.ensureVisible(find.byKey(Key(k)));
+      await tester.scrollUntilVisible(find.byKey(Key(k)), 200, scrollable: find.byType(Scrollable).first);
       expect(tester.getSize(find.byKey(Key(k))).height, greaterThanOrEqualTo(44), reason: k);
     }
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
