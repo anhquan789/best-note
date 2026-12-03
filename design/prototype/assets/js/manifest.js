@@ -1593,6 +1593,86 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-MEET-FIND": {
+  "path": "screens/06-calendar-notes/meet-find.html",
+  "title": "Tìm trong ghi chú họp",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-21"
+  ],
+  "priority": "Should",
+  "states": [
+   "default",
+   "empty",
+   "offline"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-MEET-IDEAS": {
+  "path": "screens/06-calendar-notes/meet-ideas.html",
+  "title": "Ý tưởng: ghi chú họp trên Lịch",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-19"
+  ],
+  "priority": "Could",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-MEET-MARKS": {
+  "path": "screens/06-calendar-notes/meet-marks.html",
+  "title": "Họp và ghi chú trên lịch",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-20"
+  ],
+  "priority": "Should",
+  "states": [
+   "default",
+   "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-MEET-SERIES": {
+  "path": "screens/06-calendar-notes/meet-series.html",
+  "title": "Dòng thời gian chuỗi họp",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-22"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-MEET-TODO": {
+  "path": "screens/06-calendar-notes/meet-todo.html",
+  "title": "Việc từ cuộc họp",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-23"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-GCAL-CONNECT": {
   "path": "screens/07-google-calendar/gcal-connect.html",
   "title": "Kết nối Lịch Google",

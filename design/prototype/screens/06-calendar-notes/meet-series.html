@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dòng thời gian chuỗi họp</title>
+<meta name="scr-id" content="SCR-MEET-SERIES">
+<meta name="scr-title" content="Dòng thời gian chuỗi họp">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="NS-22">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sl-wrap{max-width:680px;margin:0 auto}
+.sl-head{background:var(--surface);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);margin-bottom:var(--s4)}
+.sl-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.sl-st{background:var(--surface-2);border-radius:var(--r-md);padding:var(--s3);text-align:center}
+.sl-st b{display:block;font-size:var(--t-title)}.sl-st span{font-size:var(--t-xs);color:var(--ink-3);font-weight:650}
+.sl-tl{position:relative;padding-left:var(--s5)}
+.sl-tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.sl-it{position:relative;margin-bottom:var(--s3)}
+.sl-it::before{content:"";position:absolute;left:calc(-1 * var(--s5) + 3px);top:20px;width:14px;height:14px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px var(--bg)}
+.sl-it.next::before{background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--primary)}
+.sl-it.miss::before{background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--ink-3)}
+.sl-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.sl-ch{display:flex;align-items:center;gap:var(--s2);width:100%;text-align:left;min-height:64px;padding:var(--s3) var(--s4)}
+.sl-ch .txt{flex:1;min-width:0}
+.sl-chev{transition:transform var(--dur-2) var(--ease);color:var(--ink-3)}
+.sl-ch[aria-expanded=true] .sl-chev{transform:rotate(180deg)}
+.sl-bd{padding:0 var(--s4) var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.sl-bd h4{font-size:var(--t-xs);font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.sl-bd li{list-style:none;display:flex;gap:var(--s2);align-items:flex-start;font-size:var(--t-sm);line-height:1.5;margin-bottom:4px}
+.sl-bd li i{flex:none;margin-top:2px}
+.sl-bd li.done{color:var(--ink-3);text-decoration:line-through}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-MEET-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Các lần họp của chuỗi" data-en="Meeting series timeline" data-ja="定例会議のタイムライン">Các lần họp của chuỗi</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — các lần đã tải vẫn xem được" data-en="Offline — loaded sessions can still be viewed" data-ja="オフライン — 読み込み済みの回は閲覧できます">Ngoại tuyến — các lần đã tải vẫn xem được</span></div>
+  <div class="content pad"><div class="sl-wrap">
+    <div class="sl-head">
+      <div><div class="t-title bold">Họp tuần team</div><div class="soft t-sm" data-vi="Hằng tuần · Thứ Hai 09:00" data-en="Weekly · Monday 09:00" data-ja="毎週・月曜 09:00">Hằng tuần · Thứ Hai 09:00</div></div>
+      <div class="sl-stats" id="stats"></div>
+      <div class="row" style="justify-content:space-between;min-height:44px"><span class="t-sm bold" data-vi="Chỉ lần còn việc mở" data-en="Only sessions with open tasks" data-ja="未完了のタスクがある回のみ">Chỉ lần còn việc mở</span><span class="switch-hit"><span class="switch" id="onlyOpen" role="switch" aria-checked="false" tabindex="0" aria-label="Chỉ lần còn việc mở" data-al-vi="Chỉ lần còn việc mở" data-al-en="Only sessions with open tasks" data-al-ja="未完了のタスクがある回のみ"></span></span></div>
+    </div>
+    <div data-state-show="empty"><div class="empty"><div class="art"><i data-icon="repeat" data-c="lg"></i></div><h3 data-vi="Chuỗi này chưa có lần họp nào" data-en="No sessions in this series yet" data-ja="この定例はまだ開催されていません">Chuỗi này chưa có lần họp nào</h3></div></div>
+    <div class="sl-tl" id="tl" data-state-hide="empty"></div>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_mn.js"></script>
+<script>
+(function(){
+var S=MN.S,only=false,openId='w4',P=TCN.params;
+var ser=MN.meetings.filter(function(m){return m.series==='weekly'}).sort(function(a,b){return b.off-a.off});
+function stats(){
+  var past=ser.filter(function(m){return m.past}),dec=0,op=0;past.forEach(function(m){dec+=m.decisions.length;op+=MN.open(m)});
+  TCN.render('#stats','<div class="sl-st"><b>'+past.length+'</b><span>'+S('lần họp','sessions','回')+'</span></div><div class="sl-st"><b>'+dec+'</b><span>'+S('quyết định','decisions','決定')+'</span></div><div class="sl-st"><b>'+op+'</b><span>'+S('việc còn mở','open tasks','未完了')+'</span></div>');
+}
+function card(m,i){
+  var next=!m.past,miss=m.past&&!m.note,op=MN.open(m),isOpen=openId===m.id;
+  var prev=ser[i+1];
+  var sum=next?S('Chưa diễn ra'+(prev&&prev.note?' · lần trước còn '+MN.open(prev)+' việc mở':''),'Not held yet'+(prev&&prev.note?' · last time '+MN.open(prev)+' open':''),'未開催'+(prev&&prev.note?'・前回の未完了'+MN.open(prev)+'件':'')):miss?S('Chưa có ghi chú','No notes yet','ノート未記入'):MN.esc(m.decisions[0]||'');
+  var head='<button class="sl-ch" aria-expanded="'+isOpen+'" data-sid="'+m.id+'"><div class="txt"><div class="t1 bold">'+MN.dow(m.date)+' '+MN.dm(m.date)+(m.off===0?' · '+S('hôm nay','today','今日'):'')+'</div><div class="t2 clamp2">'+sum+'</div></div>'+(m.note?'<span class="badge primary">'+S(m.decisions.length+' quyết định',m.decisions.length+' decisions',m.decisions.length+'件の決定')+'</span>':'')+(op?'<span class="badge warn">'+S(op+' việc',op+' open',op+'件')+'</span>':'')+'<i class="sl-chev" data-icon="chevron_d" data-c="sm"></i>'+'</button>';
+  var bd='';
+  if(isOpen){
+    if(m.note){bd='<div class="sl-bd"><div><h4>'+S('Quyết định','Decisions','決定事項')+'</h4><ul>'+m.decisions.map(function(d){return '<li>'+TCN.icon('check','sm')+MN.esc(d)+'</li>'}).join('')+'</ul></div>'+(m.tasks.length?'<div><h4>'+S('Việc','Tasks','タスク')+'</h4><ul>'+m.tasks.map(function(t){return '<li class="'+(t.done?'done':'')+'">'+TCN.icon(t.done?'check':'checklist','sm')+MN.esc(t.t)+' · '+TCN.user(t.who).name.split(' ').pop()+'</li>'}).join('')+'</ul></div>':'')+'<button class="btn tonal sm" data-go="SCR-EVN-NOTE" data-t="push"><i data-icon="note" data-c="sm"></i><span>'+S('Mở ghi chú lần này','Open this session’s notes','この回のノートを開く')+'</span></button></div>'}
+    else bd='<div class="sl-bd"><p class="soft t-sm">'+(next?S('Chưa diễn ra. Tờ họp sẽ có sẵn phần “So với lần trước”.','Not held yet. The agenda will include “Compared to last time”.','未開催です。議題には「前回との比較」が表示されます。'):S('Cuộc họp này chưa có ghi chú.','This meeting has no notes yet.','この会議にはまだノートがありません。'))+'</p><button class="btn primary sm" data-go="SCR-EVN-NOTE" data-t="push"><i data-icon="edit" data-c="sm"></i><span>'+S(next?'Mở tờ họp':'Ghi ngay','Open'+(next?' agenda':' notes'),next?'議題を開く':'今すぐ記入')+'</span></button></div>'}
+  return '<div class="sl-it'+(next?' next':'')+(miss?' miss':'')+'"><div class="sl-card">'+head+bd+'</div></div>';
+}
+function render(){
+  stats();
+  var list=ser.filter(function(m){return !only||(MN.open(m)>0)||!m.past});
+  if(P.state==='empty')list=[];
+  TCN.render('#tl',list.map(function(m){return card(m,ser.indexOf(m))}).join(''));
+  var sw=document.getElementById('onlyOpen');sw.classList.toggle('on',only);sw.setAttribute('aria-checked',only);
+}
+document.addEventListener('click',function(e){
+  var t=e.target,c=t.closest('[data-sid]');
+  if(c){var id=c.getAttribute('data-sid');openId=openId===id?'':id;render();TCN.goal('series-session-opened');return}
+  if(t.closest('#onlyOpen')){only=!only;render()}
+});
+window.addEventListener('tcn:params',function(){P=TCN.params;render()});
+render();
+})();
+</script>
+</body>
+</html>
