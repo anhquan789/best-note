@@ -7,7 +7,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/event_fields.dart';
 import '../../data/models/member.dart';
 import 'calendar_strings.dart';
-import 'sheet_parts.dart';
+import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-CAL-INVITEES — chọn người tham gia, chỉ trong [members]. Trả về mã theo thứ tự chọn (người tổ chức [meId] luôn đứng đầu); null khi hủy.
 /// Chưa có kiểm tra lịch bận của prototype (cần lịch của từng người).

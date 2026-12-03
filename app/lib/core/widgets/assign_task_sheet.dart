@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/tokens.dart';
-import '../../core/utils/calendar_labels.dart';
-import '../../core/widgets/app_icon.dart';
-import '../../core/widgets/app_widgets.dart';
 import '../../data/models/member.dart';
-import 'calendar_strings.dart';
+import '../theme/tokens.dart';
+import '../utils/calendar_labels.dart';
+import 'app_icon.dart';
+import 'app_widgets.dart';
 import 'sheet_parts.dart';
+import 'sheet_strings.dart';
 
 /// Kết quả sheet giao việc: người nhận ('' = chưa giao), ngày hạn và giờ hạn (phút trong ngày; null = chỉ có ngày).
 class AssignResult {
@@ -141,27 +141,27 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
 
     final hm = _time == null ? '' : '${(_time! ~/ 60).toString().padLeft(2, '0')}:${(_time! % 60).toString().padLeft(2, '0')}';
     return SheetFrame(
-      title: CalendarStrings.assignTitle,
+      title: SheetStrings.assignTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (!edit) ...[const NoteBox(icon: 'lock', text: CalendarStrings.assignLocked), const SizedBox(height: 12)],
+        if (!edit) ...[const NoteBox(icon: 'lock', text: SheetStrings.assignLocked), const SizedBox(height: 12)],
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
           child: Row(children: [AppIcon.sm('checklist', color: t.ink2), const SizedBox(width: 12), Expanded(child: Text(widget.taskTitle, style: ts(t.ink, 16, w: FontWeight.w700)))]),
         ),
         const SizedBox(height: 16),
-        Text(CalendarStrings.assignTo, style: ts(t.ink2, 14, w: FontWeight.w600)),
-        assignee('as-assignee-none', '', CalendarStrings.assignNone, leading: Container(width: 40, height: 40, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle), child: Center(child: AppIcon.sm('user', color: t.ink2)))),
+        Text(SheetStrings.assignTo, style: ts(t.ink2, 14, w: FontWeight.w600)),
+        assignee('as-assignee-none', '', SheetStrings.assignNone, leading: Container(width: 40, height: 40, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle), child: Center(child: AppIcon.sm('user', color: t.ink2)))),
         for (final m in widget.members) assignee('as-assignee-${m.id}', m.id, m.name, leading: SheetAvatar(initial: m.initial, colorIndex: m.colorIndex)),
         const SizedBox(height: 12),
-        Text(CalendarStrings.assignDue, style: ts(t.ink2, 14, w: FontWeight.w600)),
+        Text(SheetStrings.assignDue, style: ts(t.ink2, 14, w: FontWeight.w600)),
         const SizedBox(height: 8),
         field('as-due', widget.labels.dayLabel(_due), _pickDate),
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 8, children: [
-          chip('as-quick-today', CalendarStrings.assignToday, () => setState(() => _due = _plus(0))),
-          chip('as-quick-tomorrow', CalendarStrings.assignTomorrow, () => setState(() => _due = _plus(1))),
-          chip('as-quick-nextweek', CalendarStrings.assignNextWeek, () => setState(() => _due = _plus(7))),
+          chip('as-quick-today', SheetStrings.assignToday, () => setState(() => _due = _plus(0))),
+          chip('as-quick-tomorrow', SheetStrings.assignTomorrow, () => setState(() => _due = _plus(1))),
+          chip('as-quick-nextweek', SheetStrings.assignNextWeek, () => setState(() => _due = _plus(7))),
         ]),
         const SizedBox(height: 12),
         Row(children: [
@@ -169,20 +169,20 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
             child: Semantics(
               toggled: _time != null,
               enabled: edit,
-              label: CalendarStrings.assignTime,
+              label: SheetStrings.assignTime,
               child: GestureDetector(
                 key: const Key('as-time-toggle'),
                 behavior: HitTestBehavior.opaque,
                 onTap: edit ? () => setState(() => _time = _time == null ? 540 : null) : null,
                 child: Container(
                   constraints: const BoxConstraints(minHeight: AppTokens.touch),
-                  child: Row(children: [Expanded(child: Text(CalendarStrings.assignTime, style: ts(t.ink, 16, w: FontWeight.w600))), ExcludeSemantics(child: IgnorePointer(child: Switch(value: _time != null, onChanged: (_) {})))]),
+                  child: Row(children: [Expanded(child: Text(SheetStrings.assignTime, style: ts(t.ink, 16, w: FontWeight.w600))), ExcludeSemantics(child: IgnorePointer(child: Switch(value: _time != null, onChanged: (_) {})))]),
                 ),
               ),
             ),
           ),
         ]),
-        if (_time != null) ...[const SizedBox(height: 8), field('as-time', hm, _pickTime, label: '${CalendarStrings.assignTime} $hm')],
+        if (_time != null) ...[const SizedBox(height: 8), field('as-time', hm, _pickTime, label: '${SheetStrings.assignTime} $hm')],
       ]),
       actions: SheetActions(prefix: 'as', canEdit: edit, onDone: () => Navigator.of(context).pop(AssignResult(assigneeId: _assignee, due: _due, timeMinutes: _time))),
     );

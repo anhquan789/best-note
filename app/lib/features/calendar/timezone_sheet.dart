@@ -7,7 +7,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/event_time.dart';
 import 'calendar_strings.dart';
-import 'sheet_parts.dart';
+import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-CAL-TZ — chọn múi giờ của sự kiện; thẻ quy đổi giờ của [atUtc] giữa múi giờ người xem [viewerTz] và múi giờ đang chọn. Trả về mã IANA; null khi hủy.
 /// Chưa có thanh kéo quy đổi giờ của prototype (hiện quy đổi đúng thời điểm của sự kiện).

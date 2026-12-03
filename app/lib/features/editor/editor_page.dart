@@ -23,7 +23,7 @@ import '../../data/providers/members_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/tasks_repository.dart';
 import '../../data/tasks/note_tasks.dart';
-import '../calendar/assign_task_sheet.dart';
+import '../../core/widgets/assign_task_sheet.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../core/state/haptics.dart';
 
