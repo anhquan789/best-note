@@ -33,6 +33,7 @@ import '../../features/search/search_page.dart';
 import '../../features/tags/tags_page.dart';
 import '../../features/settings/appearance_page.dart';
 import '../../features/settings/text_size_page.dart';
+import '../../features/settings/usage_page.dart';
 import '../../features/settings/language_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/sync/sync_conflict_page.dart';
@@ -134,6 +135,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'profile', builder: (_, _) => const ProfilePage()),
                 appRoute(path: 'appearance', builder: (_, _) => const AppearancePage()),
                 appRoute(path: 'text', builder: (_, _) => const TextSizePage()),
+                appRoute(path: 'usage', builder: (_, _) => const UsagePage()),
                 appRoute(path: 'language', builder: (_, _) => const LanguagePage()),
               ],
             ),

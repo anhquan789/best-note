@@ -4,11 +4,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
+import '../../data/providers/privacy_providers.dart';
 import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
 
 /// SCR-PRIV-CONSENT — đồng ý đo lường, sau Đăng nhập và trước Giới thiệu.
-/// TODO(M1): lưu lựa chọn + phiên bản chính sách vào Firestore/Drift, bật/tắt Firebase Analytics theo lựa chọn.
+/// Lựa chọn lưu cục bộ (`privacyProvider`, kèm phiên bản chính sách + lịch sử). TODO(M1): đồng bộ theo tài khoản, bật/tắt Firebase Analytics theo `canSendAnalytics`.
 class ConsentPage extends ConsumerStatefulWidget {
   const ConsentPage({super.key});
 
@@ -35,9 +36,11 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
     ('Mã ẩn danh', true),
   ];
 
-  void _pick() {
+  void _pick(bool agree) {
     if (_saved) return;
     setState(() => _saved = true);
+    // Ghi lựa chọn (kể cả "Không đồng ý" để không hỏi lại). Báo lỗi là lựa chọn riêng, mặc định tắt.
+    ref.read(privacyProvider.notifier).choose(shareUsage: agree, crashReports: false);
     final session = ref.read(sessionProvider.notifier)..consent();
     Future<void>.delayed(const Duration(milliseconds: 800), () {
       if (mounted) context.go(session.takePending('/intro'));
@@ -212,9 +215,9 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
               child: SafeArea(
                 top: false,
                 child: Row(children: [
-                  Expanded(child: PillButton(label: 'Không đồng ý', kind: BtnKind.tonal, onTap: _saved ? null : _pick)),
+                  Expanded(child: PillButton(label: 'Không đồng ý', kind: BtnKind.tonal, onTap: _saved ? null : () => _pick(false))),
                   const SizedBox(width: 12),
-                  Expanded(child: PillButton(label: 'Đồng ý', kind: BtnKind.tonal, onTap: _saved ? null : _pick)),
+                  Expanded(child: PillButton(label: 'Đồng ý', kind: BtnKind.tonal, onTap: _saved ? null : () => _pick(true))),
                 ]),
               ),
             ),

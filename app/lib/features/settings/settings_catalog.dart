@@ -73,7 +73,7 @@ const settingsGroups = <SettingsGroup>[
   ]),
   SettingsGroup(id: 'privacy', icon: 'shield', colorIndex: 7, title: 'Quyền riêng tư', desc: 'Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi', items: [
     SettingsItem(id: 'privacy', icon: 'shield', title: 'Quyền riêng tư và dữ liệu của tôi', desc: 'Xem, tải về hoặc xóa dữ liệu của bạn', keywords: 'quyen rieng tu privacy du lieu cua toi tai ve xoa data'),
-    SettingsItem(id: 'usage', icon: 'shield', title: 'Chia sẻ dữ liệu sử dụng', keywords: 'du lieu su dung usage data analytics rieng tu do luong'),
+    SettingsItem(id: 'usage', icon: 'shield', title: 'Chia sẻ dữ liệu sử dụng', keywords: 'du lieu su dung usage data analytics rieng tu do luong', route: '/settings/usage'),
     SettingsItem(id: 'legal', icon: 'file', title: 'Chính sách và điều khoản', keywords: 'chinh sach rieng tu dieu khoan privacy policy terms legal', route: '/legal?tab=privacy'),
   ]),
   SettingsGroup(id: 'help', icon: 'info', colorIndex: 2, title: 'Hỗ trợ', desc: 'Liên hệ, phiên bản app, điều khoản, có gì mới, báo cáo lạm dụng', items: [
