@@ -29,6 +29,16 @@ class _Role extends CurrentRoleNotifier {
   WorkspaceRole build() => r;
 }
 
+class _Tracking extends FakeNoteDocumentsRepository {
+  final created = <String>[];
+  @override
+  Future<NoteDocument> create(NoteDocument draft) async {
+    final d = await super.create(draft);
+    created.add(d.id);
+    return d;
+  }
+}
+
 class _FailLink extends FakeEventNotesRepository {
   @override
   Future<void> link(EventNoteLink link) async => throw StateError('mất mạng');
@@ -38,7 +48,7 @@ class H {
   H(this.router, this.container, this.notes, this.links);
   final GoRouter router;
   final ProviderContainer container;
-  final FakeNoteDocumentsRepository notes;
+  final _Tracking notes;
   final FakeEventNotesRepository links;
   String get location => router.routerDelegate.currentConfiguration.last.matchedLocation;
 }
@@ -49,7 +59,7 @@ Future<H> open(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner, L
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final calendar = FakeCalendarRepository();
-  final notes = FakeNoteDocumentsRepository();
+  final notes = _Tracking();
   final links = failLink ? _FailLink() : FakeEventNotesRepository();
   await tester.runAsync(() async {
     await calendar.createEvent(CalendarEvent.timed(id: 'ev', title: 'Họp kế hoạch', startUtc: o0, endUtc: o0.add(const Duration(hours: 1)), tz: vn, rrule: 'FREQ=WEEKLY;COUNT=5'));
@@ -177,6 +187,17 @@ void main() {
     expect(h.location, '/calendar/event/ev');
     expect(find.byType(SnackBar), findsOneWidget);
     expect(h.container.read(eventNotesProvider).value, isEmpty);
+  });
+
+  testWidgets('gắn liên kết lỗi: ghi chú vừa tạo bị hoàn tác (không mồ côi); bấm lại không để lại hai ghi chú', (tester) async {
+    final h = await open(tester, failLink: true);
+    await tester.tap(find.byKey(const Key('event-note-create-occ')));
+    await settle(tester);
+    expect(h.notes.created, hasLength(1));
+    expect(h.notes.peek(h.notes.created.single), isNull, reason: 'ghi chú mồ côi phải bị bỏ');
+    await tester.tap(find.byKey(const Key('event-note-create-occ')));
+    await settle(tester);
+    expect([for (final id in h.notes.created) h.notes.peek(id)].whereType<NoteDocument>(), isEmpty);
   });
 
   testWidgets('bấm hai lần chỉ tạo một ghi chú; nút đủ 44dp', (tester) async {
