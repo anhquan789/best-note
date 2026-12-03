@@ -54,10 +54,9 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
           },
           child: Container(
             constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
-            alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(color: on ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-            child: Text('$p%', style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700)),
+            child: Center(widthFactor: 1, child: Text('$p%', style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
           ),
         ),
       );
@@ -93,11 +92,11 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
               },
             ),
           ),
-          Wrap(alignment: WrapAlignment.spaceBetween, children: [
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('85%', style: ts(t.ink3, 12)),
-            Text(SettingsStrings.textDefault, style: ts(t.ink3, 12)),
+            Flexible(child: Text(SettingsStrings.textDefault, textAlign: TextAlign.center, style: ts(t.ink3, 12))),
             Text('150%', style: ts(t.ink3, 12)),
-            Text(SettingsStrings.textMax, style: ts(t.ink3, 12)),
+            Flexible(child: Text(SettingsStrings.textMax, textAlign: TextAlign.end, style: ts(t.ink3, 12))),
           ]),
           const SizedBox(height: 12),
           Wrap(spacing: 8, runSpacing: 8, children: [for (final p in _presets) chip(p)]),
