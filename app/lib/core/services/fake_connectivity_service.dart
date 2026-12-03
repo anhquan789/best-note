@@ -24,6 +24,14 @@ class FakeConnectivityService implements ConnectivityService {
     _events.add(v);
   }
 
+  void setKind(NetworkKind k) => throw UnimplementedError();
+
+  @override
+  Future<NetworkKind> kind() => throw UnimplementedError();
+
+  @override
+  Stream<NetworkKind> get onKindChanged => throw UnimplementedError();
+
   @override
   Future<bool> isOnline() async {
     final snapshot = _online;

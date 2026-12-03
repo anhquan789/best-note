@@ -6,6 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// vẫn phải xử lý lỗi mạng (xem notifier `_guard`), `offlineProvider` chỉ quyết định banner và nút bị khóa.
 bool isOnlineFrom(List<ConnectivityResult> results) => results.any((r) => r != ConnectivityResult.none);
 
+/// Loại mạng hiện tại: Wi-Fi (kể cả Ethernet), di động, hoặc không có.
+enum NetworkKind { wifi, cellular, none }
+
+NetworkKind networkKindFrom(List<ConnectivityResult> results) => throw UnimplementedError();
+
 /// Trạng thái mạng của thiết bị. Bọc plugin để thay được trong test (xem `FakeConnectivityService`).
 abstract class ConnectivityService {
   /// Kiểm tra một lần, ngay bây giờ.
@@ -13,6 +18,12 @@ abstract class ConnectivityService {
 
   /// Chỉ phát khi trạng thái ĐỔI (lọc trùng); không phát giá trị ban đầu.
   Stream<bool> get onChanged;
+
+  /// Loại mạng hiện tại.
+  Future<NetworkKind> kind();
+
+  /// Chỉ phát khi loại mạng ĐỔI.
+  Stream<NetworkKind> get onKindChanged;
 }
 
 /// Cài đặt thật bằng `connectivity_plus`. Plugin lỗi hoặc chưa cài (máy giả lập, desktop) thì coi là CÓ MẠNG: thà để người dùng thử
@@ -34,6 +45,12 @@ class ConnectivityPlusService implements ConnectivityService {
       return true;
     }
   }
+
+  @override
+  Future<NetworkKind> kind() => throw UnimplementedError();
+
+  @override
+  Stream<NetworkKind> get onKindChanged => throw UnimplementedError();
 
   @override
   Stream<bool> get onChanged => (_changes ?? Connectivity().onConnectivityChanged).map(isOnlineFrom).handleError((Object _) {}).distinct();

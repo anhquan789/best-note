@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../db/app_database.dart';
 import 'sync_engine.dart';
+import 'sync_policy.dart';
 
 /// Hẹn giờ trừu tượng để test tua thời gian (không dùng `Timer` thật trong logic).
 abstract class SyncScheduler {
@@ -28,12 +29,14 @@ class SyncStatus {
 /// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
   // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2)}) : _online = online;
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate}) : _online = online, _gate = gate ?? (() => SyncGate.allow);
   final SyncEngine engine;
   final AppDatabase db;
   final DateTime Function() now;
   final SyncScheduler scheduler;
   final Duration debounce;
+  // ignore: unused_field (stub: dùng ở bước cài đặt)
+  final SyncGate Function() _gate;
 
   bool _online, _disposed = false, _again = false;
   Future<SyncReport?>? _running;
@@ -87,6 +90,9 @@ class SyncCoordinator {
     _debounce?.cancel();
     unawaited(_run());
   }
+
+  /// Gọi khi chính sách đồng bộ hoặc loại mạng đổi.
+  void onPolicyChanged() => throw UnimplementedError();
 
   void onAppResumed() {
     if (_disposed || !_online) return;
