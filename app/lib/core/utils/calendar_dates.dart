@@ -38,5 +38,11 @@ DateTime? parseDateKey(String? s) {
   return r.year == y && r.month == mo && r.day == d ? r : null;
 }
 
-/// Số tuần ISO 8601 (1–53) của [d]. Khung tạm cho test đỏ.
-int isoWeekNumber(DateTime d) => 0;
+/// Số tuần ISO 8601 (1–53) của [d]: tuần tính theo ngày Thứ Năm của tuần Thứ Hai–Chủ Nhật chứa [d],
+/// nên 29/12 có thể thuộc tuần 1 của năm sau và 1/1 có thể thuộc tuần 52/53 của năm trước.
+int isoWeekNumber(DateTime d) {
+  final thursday = addDays(dayOf(d), DateTime.thursday - d.weekday);
+  // Dùng UTC để hiệu hai ngày không bị lệch giờ mùa hè.
+  final days = DateTime.utc(thursday.year, thursday.month, thursday.day).difference(DateTime.utc(thursday.year, 1, 1)).inDays;
+  return days ~/ 7 + 1;
+}

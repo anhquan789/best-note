@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/prefs.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart' show ts;
 import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
 
 /// SCR-SET-CALENDAR — phần "Sự kiện mới": thời lượng mặc định của sự kiện tạo nhanh. Chọn là áp dụng ngay.
-/// TODO: kiểu xem mặc định, lời nhắc mặc định, giờ làm việc, hiện số tuần của prototype.
+/// Phần "Hiển thị": công tắc hiện số tuần ISO ở lịch tháng.
+/// TODO: kiểu xem mặc định, lời nhắc mặc định (chờ nhắc nhở chạy ở release), giờ làm việc của prototype.
 class CalendarSettingsPage extends ConsumerWidget {
   const CalendarSettingsPage({super.key});
 
@@ -16,6 +18,8 @@ class CalendarSettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final current = ref.watch(defaultEventDurationProvider);
+    final weekNum = ref.watch(showWeekNumbersProvider);
+    void toggleWeekNum() => ref.read(showWeekNumbersProvider.notifier).set(!weekNum);
     return Material(
       type: MaterialType.transparency,
       child: SettingsSubpage(title: SettingsStrings.calTitle, children: [
@@ -44,6 +48,34 @@ class CalendarSettingsPage extends ConsumerWidget {
               ),
             ),
         ]),
+        Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Semantics(header: true, child: Text(SettingsStrings.calDisplay, style: ts(t.ink3, 12, w: FontWeight.w800)))),
+        Container(
+          decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+          child: Semantics(
+            container: true,
+            toggled: weekNum,
+            label: SettingsStrings.calWeekNum,
+            hint: SettingsStrings.calWeekNumHint,
+            excludeSemantics: true,
+            onTap: toggleWeekNum,
+            child: GestureDetector(
+              key: const Key('cal-weeknum-row'),
+              behavior: HitTestBehavior.opaque,
+              onTap: toggleWeekNum,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 64),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                child: Row(children: [
+                  AppIcon('list', color: t.ink2),
+                  const SizedBox(width: 12),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(SettingsStrings.calWeekNum, style: ts(t.ink, 16, w: FontWeight.w700)), Text(SettingsStrings.calWeekNumHint, style: ts(t.ink3, 14, h: 1.4))])),
+                  const SizedBox(width: 12),
+                  Switch(key: const Key('cal-weeknum-switch'), value: weekNum, onChanged: (_) => toggleWeekNum(), activeTrackColor: t.primary, activeThumbColor: t.primaryInk, inactiveTrackColor: t.surface3, inactiveThumbColor: t.ink3),
+                ]),
+              ),
+            ),
+          ),
+        ),
       ]),
     );
   }
