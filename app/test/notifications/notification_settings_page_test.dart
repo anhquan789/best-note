@@ -72,10 +72,13 @@ void main() {
     expect(find.byKey(const Key('notif-quiet-start')), findsNothing);
   });
 
-  testWidgets('quyền hệ điều hành: đã cấp → thẻ bình thường; bị từ chối → cảnh báo có nút mở cài đặt máy', (tester) async {
+  testWidgets('quyền hệ điều hành đã cấp: thẻ bình thường, không có cảnh báo', (tester) async {
     await open(tester);
     expect(find.byKey(const Key('notif-perm-ok')), findsOneWidget);
     expect(find.byKey(const Key('notif-perm-denied')), findsNothing);
+  });
+
+  testWidgets('quyền hệ điều hành bị từ chối: cảnh báo có nút mở cài đặt máy', (tester) async {
     final (_, svc) = await open(tester, perm: ReminderPermission.permanentlyDenied);
     expect(find.byKey(const Key('notif-perm-denied')), findsOneWidget);
     await tester.tap(find.byKey(const Key('notif-perm-open-settings')));
