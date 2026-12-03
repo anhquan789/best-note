@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'core/widgets/text_scale_scope.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -49,6 +50,7 @@ class BestNoteApp extends ConsumerWidget {
       locale: ref.watch(effectiveLocaleProvider),
       supportedLocales: [for (final c in supportedLanguageCodes) Locale(c)],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      builder: (context, child) => TextScaleScope(child: child ?? const SizedBox.shrink()),
       routerConfig: ref.watch(routerProvider),
     );
   }

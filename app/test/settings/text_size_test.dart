@@ -3,6 +3,8 @@ import 'dart:ui' show Tristate;
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/text_scale_scope.dart';
+import 'package:best_note/bootstrap.dart';
+import 'package:best_note/features/settings/settings_catalog.dart';
 import 'package:best_note/features/settings/text_size_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -145,5 +147,20 @@ void main() {
       await tester.pump();
       expect(tester.takeException(), isNull);
     });
+  });
+
+  test('mục "Cỡ chữ và trợ năng" trong Cài đặt dẫn tới màn thật, dùng được cả khi chưa đăng nhập/ngoại tuyến', () {
+    final item = [for (final g in settingsGroups) ...g.items].firstWhere((i) => i.id == 'text');
+    expect(item.route, '/settings/text');
+    expect(item.needsAuth, isFalse);
+  });
+
+  testWidgets('cả app áp dụng cỡ chữ đã lưu (BestNoteApp)', (tester) async {
+    final c = await container({'pref.textScale': 150});
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const BestNoteApp()));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    final ctx = tester.element(find.byType(Scaffold).first);
+    expect(MediaQuery.textScalerOf(ctx).scale(10), 15);
   });
 }

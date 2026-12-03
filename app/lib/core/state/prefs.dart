@@ -81,12 +81,32 @@ final effectiveLocaleProvider = Provider<Locale>((ref) {
   return supportedLanguageCodes.contains(device.languageCode) ? Locale(device.languageCode) : const Locale('vi');
 });
 
-/// Cỡ chữ của app, phần trăm (SCR-SET-TEXT): 85–200, bước 5, mặc định 100.
+const _textScaleKey = 'pref.textScale';
+const textScaleMin = 85, textScaleMax = 200, textScaleStep = 5, textScaleDefault = 100;
+
+/// Làm tròn về bội của 5 rồi kẹp trong 85–200.
+int snapTextScale(num percent) => ((percent / textScaleStep).round() * textScaleStep).clamp(textScaleMin, textScaleMax);
+
+/// Cỡ chữ của app, phần trăm (SCR-SET-TEXT): 85–200, bước 5, mặc định 100. Lưu cục bộ; giá trị hỏng thì về mặc định.
 class TextScaleNotifier extends Notifier<int> {
   @override
-  int build() => throw UnimplementedError();
+  int build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_textScaleKey);
+    } catch (_) {}
+    return raw is int ? snapTextScale(raw) : textScaleDefault;
+  }
 
-  void set(int percent) => throw UnimplementedError();
+  void set(int percent) {
+    state = snapTextScale(percent);
+    final p = ref.read(sharedPreferencesProvider);
+    () async {
+      try {
+        await p?.setInt(_textScaleKey, state);
+      } catch (_) {}
+    }();
+  }
 }
 
 final textScaleProvider = NotifierProvider<TextScaleNotifier, int>(TextScaleNotifier.new);
