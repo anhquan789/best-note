@@ -8,7 +8,7 @@ enum Flavor { dev, staging, prod }
 /// `AppEnv` chọn `FirebaseOptions` tương ứng (TODO(M0)). Không đặt khóa bí mật ở đây.
 @immutable
 class AppEnv {
-  const AppEnv({required this.flavor, required this.appName, required this.idSuffix, required this.shareHost});
+  const AppEnv({required this.flavor, required this.appName, required this.idSuffix, required this.shareHost, this.supportEmail});
 
   /// Tên hiển thị dưới biểu tượng app; trùng `app_name` (Android) và `APP_DISPLAY_NAME` (iOS).
   final Flavor flavor;
@@ -20,9 +20,13 @@ class AppEnv {
   /// Tên miền của liên kết chia sẻ theo flavor. TODO(M0): thay bằng tên miền thật khi chủ dự án cấp (Firebase Hosting/Dynamic Links).
   final String shareHost;
 
-  static const dev = AppEnv(flavor: Flavor.dev, appName: 'Best Note Dev', idSuffix: '.dev', shareHost: 'dev.teamnotes.example');
-  static const staging = AppEnv(flavor: Flavor.staging, appName: 'Best Note Staging', idSuffix: '.staging', shareHost: 'staging.teamnotes.example');
+  static const dev = AppEnv(flavor: Flavor.dev, appName: 'Best Note Dev', idSuffix: '.dev', shareHost: 'dev.teamnotes.example', supportEmail: 'support@teamnotes.example');
+  static const staging = AppEnv(flavor: Flavor.staging, appName: 'Best Note Staging', idSuffix: '.staging', shareHost: 'staging.teamnotes.example', supportEmail: 'support@teamnotes.example');
   static const prod = AppEnv(flavor: Flavor.prod, appName: 'Best Note', idSuffix: '', shareHost: 'teamnotes.example');
+
+  /// Email hỗ trợ theo flavor. null = chưa có địa chỉ thật nên màn Về ứng dụng/Trợ giúp ẩn dòng email.
+  /// TODO(M0): điền địa chỉ thật cho prod khi chủ dự án cấp; không dùng địa chỉ `.example` ở prod.
+  final String? supportEmail;
 
   bool get isProd => flavor == Flavor.prod;
 

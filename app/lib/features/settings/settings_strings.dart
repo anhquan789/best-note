@@ -81,6 +81,8 @@ abstract final class SettingsStrings {
   static const aboutLegal = 'Pháp lý';
   static const aboutPrivacy = 'Chính sách quyền riêng tư';
   static const aboutTerms = 'Điều khoản sử dụng';
+  static const helpTitle = 'Trợ giúp';
+  static const helpFaq = 'Câu hỏi thường gặp';
   static const whatsNewTitle = 'Có gì mới';
   static const whatsNewCurrent = 'Bạn đang dùng';
   static const aboutCopyright = '© 2026 Team Calendar Notes';

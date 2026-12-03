@@ -16,12 +16,11 @@ import 'subpage_scaffold.dart';
 class AboutPage extends ConsumerWidget {
   const AboutPage({super.key});
 
-  static const _supportEmail = 'support@teamnotes.example';
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final info = ref.watch(appInfoProvider);
+    final supportEmail = ref.watch(appEnvProvider).supportEmail;
     const name = SettingsStrings.aboutName;
     final offline = ref.watch(offlineProvider);
     final messenger = ScaffoldMessenger.of(context);
@@ -77,7 +76,7 @@ class AboutPage extends ConsumerWidget {
         ),
         head(SettingsStrings.aboutSupport),
         card([
-          row(id: 'mail', icon: 'mail', title: SettingsStrings.aboutMail, sub: _supportEmail, onTap: () => copy(_supportEmail, SettingsStrings.aboutCopiedMail), trailIcon: 'copy'),
+          if (supportEmail != null) row(id: 'mail', icon: 'mail', title: SettingsStrings.aboutMail, sub: supportEmail, onTap: () => copy(supportEmail, SettingsStrings.aboutCopiedMail), trailIcon: 'copy'),
           row(id: 'langs', icon: 'globe', title: SettingsStrings.aboutLangs, sub: SettingsStrings.aboutLangsSub),
         ]),
         head(SettingsStrings.aboutInfoTitle),
