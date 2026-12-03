@@ -135,6 +135,11 @@ abstract final class SettingsStrings {
   static const syncRuleNone = 'Giữ lại trên máy, tự gửi khi có mạng.';
   static const syncRelated = 'Liên quan';
   static const syncCenter = 'Trung tâm đồng bộ';
+  static const calTitle = 'Cài đặt lịch';
+  static const calNewEvents = 'Sự kiện mới';
+  static const calDuration = 'Thời lượng mặc định';
+  static const calDurationHint = 'Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.';
+  static String calDurationLabel(int m) => m < 60 ? '$m phút' : (m % 60 == 0 ? '${m ~/ 60} giờ' : '${m ~/ 60} giờ ${m % 60} phút');
   static const regionTitle = 'Ngôn ngữ và khu vực';
   static const regionLanguage = 'Ngôn ngữ giao diện';
   static const regionFirstDay = 'Tuần bắt đầu từ';
