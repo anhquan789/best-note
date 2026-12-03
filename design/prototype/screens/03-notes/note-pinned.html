@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghim và Gần đây</title>
+<meta name="scr-id" content="SCR-NOTE-PINNED">
+<meta name="scr-title" content="Ghim và Gần đây">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-01">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.pr-sec{display:flex;align-items:center;gap:var(--s2);padding:var(--s4) var(--s4) var(--s2)}
+.pr-sec h2{font-size:var(--t-h);font-weight:700}
+.pr-rail{display:flex;gap:var(--s3);overflow-x:auto;scrollbar-width:none;padding:0 var(--s4) var(--s2);scroll-snap-type:x proximity}
+.pr-rail::-webkit-scrollbar{display:none}
+.pr-card{flex:none;width:176px;min-height:112px;scroll-snap-align:start;background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);padding:var(--s3);display:flex;flex-direction:column;gap:6px;text-align:left;position:relative;transition:transform var(--dur-2) var(--ease)}
+.pr-card:active{transform:scale(.97)}
+.pr-bar{height:4px;width:32px;border-radius:2px}
+.pr-t{font-weight:700;font-size:var(--t-sm);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr-m{font-size:var(--t-xs);color:var(--ink-3);margin-top:auto}
+.pr-pin{position:absolute;top:0;right:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-lg);color:var(--ink-3)}
+.pr-pin.on{color:var(--accent)}
+.pr-cap{margin-left:auto;font-size:var(--t-xs);font-weight:700;color:var(--ink-3)}
+.pr-cap.full{color:var(--warn)}
+.pr-list .list-item{min-height:64px}
+.pr-hint{margin:var(--s2) var(--s4) 0}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Ghim và Gần đây" data-en="Pinned and recent" data-ja="ピン留めと最近">Ghim và Gần đây</h1>
+  </header>
+  <div class="content" id="sc">
+    <div data-state-show="empty"><div class="empty"><div class="art"><i data-icon="clock" data-c="lg"></i></div><h3 data-vi="Chưa có ghi chú nào gần đây" data-en="No recent notes yet" data-ja="最近のノートはまだありません">Chưa có ghi chú nào gần đây</h3><p data-vi="Các ghi chú bạn mở sẽ hiện ở đây để quay lại nhanh." data-en="Notes you open will show up here for quick access." data-ja="開いたノートがここに表示されます。">Các ghi chú bạn mở sẽ hiện ở đây để quay lại nhanh.</p><button class="btn primary" data-go="SCR-NOTE-LIST" data-t="pop"><span data-vi="Về danh sách" data-en="Back to list" data-ja="一覧へ">Về danh sách</span></button></div></div>
+    <div data-state-hide="empty">
+      <div class="pr-sec"><i data-icon="pin" data-c="sm" style="color:var(--accent)"></i><h2 data-vi="Đã ghim" data-en="Pinned" data-ja="ピン留め">Đã ghim</h2><span class="pr-cap" id="cap"></span></div>
+      <div class="pr-rail" id="pinRail"></div>
+      <div class="pr-sec"><i data-icon="clock" data-c="sm" style="color:var(--ink-3)"></i><h2 data-vi="Mở gần đây" data-en="Recently opened" data-ja="最近開いた">Mở gần đây</h2></div>
+      <div class="pr-rail" id="recRail"></div>
+      <p class="t-xs muted pr-hint" data-vi="Chạm biểu tượng ghim trên thẻ để ghim hoặc bỏ ghim. Ghim tối đa 5 ghi chú." data-en="Tap the pin on a card to pin or unpin. Up to 5 pinned notes." data-ja="カードのピンをタップして切り替え。最大5件。">Chạm biểu tượng ghim trên thẻ để ghim hoặc bỏ ghim. Ghim tối đa 5 ghi chú.</p>
+      <div class="pr-sec"><h2 data-vi="Tất cả ghi chú" data-en="All notes" data-ja="すべてのノート">Tất cả ghi chú</h2></div>
+      <div class="list pr-list" id="all"></div>
+      <div style="height:var(--s8)"></div>
+    </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var D=TCN.data,MAX=5,pins={},ago=['2 phút trước','1 giờ trước','Hôm qua','T2','20/10'];
+var agoEn=['2 min ago','1 h ago','Yesterday','Mon','20 Oct'],agoJa=['2分前','1時間前','昨日','月','10/20'];
+D.notes.forEach(function(n){if(n.pinned)pins[n.id]=true});
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function count(){return Object.keys(pins).filter(function(k){return pins[k]}).length}
+function card(n,i,recent){
+  var on=!!pins[n.id];
+  return '<div class="pr-card" role="group"><button class="pr-pin'+(on?' on':'')+'" data-pin="'+n.id+'" aria-pressed="'+on+'" aria-label="'+S(on?'Bỏ ghim':'Ghim',on?'Unpin':'Pin',on?'ピン解除':'ピン留め')+' '+n.title+'"><i data-icon="pin" data-c="sm"></i></button>'+
+   '<span class="pr-bar" style="background:'+n.color+'"></span><button class="pr-t" style="text-align:left;min-height:44px;margin-right:36px" data-go="SCR-EDIT-NOTE">'+n.title+'</button>'+
+   '<span class="pr-m">'+(recent?S(ago[i%5],agoEn[i%5],agoJa[i%5]):n.time)+'</span></div>';
+}
+function render(){
+  var pinned=D.notes.filter(function(n){return pins[n.id]});
+  var cap=document.getElementById('cap');cap.textContent=count()+'/'+MAX;cap.className='pr-cap'+(count()>=MAX?' full':'');
+  TCN.render('#pinRail',pinned.length?pinned.map(function(n,i){return card(n,i,false)}).join(''):'<div class="t-sm muted" style="padding:var(--s3) 0">'+S('Chưa ghim ghi chú nào.','Nothing pinned yet.','ピン留めはありません。')+'</div>');
+  TCN.render('#recRail',D.notes.slice(0,5).map(function(n,i){return card(n,i,true)}).join(''));
+  TCN.render('#all',D.notes.map(function(n){return '<button class="list-item" data-go="SCR-EDIT-NOTE"><span class="ev-bar" style="background:'+n.color+';min-height:36px;align-self:stretch"></span><div class="txt"><div class="t1 ellipsis">'+n.title+'</div><div class="t2 ellipsis">'+n.preview+'</div></div>'+(pins[n.id]?'<i data-icon="pin" data-c="sm" style="color:var(--accent)"></i>':'')+'</button>'}).join(''));
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-pin]');if(!b)return;e.stopPropagation();
+  var id=b.getAttribute('data-pin');
+  if(!pins[id]&&count()>=MAX){TCN.toast({vi:'Đã ghim đủ 5 ghi chú. Bỏ ghim một ghi chú để ghim thêm.',en:'5 notes already pinned. Unpin one to pin another.',ja:'5件ピン留め済みです。1件解除してください。'});return}
+  pins[id]=!pins[id];render();
+  TCN.toast(pins[id]?{vi:'Đã ghim',en:'Pinned',ja:'ピン留めしました'}:{vi:'Đã bỏ ghim',en:'Unpinned',ja:'ピン留めを解除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){pins[id]=!pins[id];render()}});
+},true);
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>

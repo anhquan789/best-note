@@ -515,6 +515,38 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-BACKLINK": {
+  "path": "screens/03-notes/note-backlink.html",
+  "title": "Liên kết giữa ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-03"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "none"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-CHECKDUE": {
+  "path": "screens/03-notes/note-checkdue.html",
+  "title": "Checklist có hạn và nhắc",
+  "area": "03-notes",
+  "us": [
+   "NS-02"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "overdue"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-FOLDERS": {
   "path": "screens/03-notes/note-folders.html",
   "title": "Thư mục",
@@ -526,6 +558,21 @@ window.TCN_MANIFEST={
   "states": [
    "default",
    "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-IDEAS": {
+  "path": "screens/03-notes/note-ideas.html",
+  "title": "Ý tưởng cho Ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-00"
+  ],
+  "priority": "Could",
+  "states": [
+   "default"
   ],
   "kind": "screen",
   "roles": "owner,admin,editor,commenter,viewer",
@@ -574,6 +621,23 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-LOCK": {
+  "path": "screens/03-notes/note-lock.html",
+  "title": "Khóa từng ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-08"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "locked",
+   "failed"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-NEW": {
   "path": "screens/03-notes/note-new.html",
   "title": "Tạo ghi chú mới",
@@ -587,6 +651,38 @@ window.TCN_MANIFEST={
   "states": [
    "default",
    "no-permission"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-OUTLINE": {
+  "path": "screens/03-notes/note-outline.html",
+  "title": "Mục lục và thời gian đọc",
+  "area": "03-notes",
+  "us": [
+   "NS-07"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "short"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-PINNED": {
+  "path": "screens/03-notes/note-pinned.html",
+  "title": "Ghim và Gần đây",
+  "area": "03-notes",
+  "us": [
+   "NS-01"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "empty"
   ],
   "kind": "screen",
   "roles": "owner,admin,editor,commenter,viewer",
@@ -627,6 +723,21 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-STYLE": {
+  "path": "screens/03-notes/note-style.html",
+  "title": "Màu và biểu tượng ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-06"
+  ],
+  "priority": "Could",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-TAGS": {
   "path": "screens/03-notes/note-tags.html",
   "title": "Thẻ",
@@ -660,6 +771,22 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-TOEVENT": {
+  "path": "screens/03-notes/note-toevent.html",
+  "title": "Chữ thành sự kiện",
+  "area": "03-notes",
+  "us": [
+   "NS-04"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "no-match"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-TRASH": {
   "path": "screens/03-notes/note-trash.html",
   "title": "Thùng rác",
@@ -673,6 +800,22 @@ window.TCN_MANIFEST={
   "states": [
    "default",
    "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-VOICE": {
+  "path": "screens/03-notes/note-voice.html",
+  "title": "Ghi chú giọng nói",
+  "area": "03-notes",
+  "us": [
+   "NS-05"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "no-permission"
   ],
   "kind": "screen",
   "roles": "owner,admin,editor,commenter,viewer",
