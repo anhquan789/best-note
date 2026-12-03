@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/services/connectivity_service.dart';
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../db/outbox_op.dart';
@@ -16,7 +17,30 @@ import '../sync/sync_coordinator.dart';
 import '../sync/sync_engine.dart';
 import '../sync/timer_scheduler.dart';
 import '../sync/unconfigured_gateway.dart';
+import '../sync/sync_policy.dart';
 import 'database_providers.dart';
+import 'sync_settings_providers.dart';
+
+/// Loại mạng hiện tại (Wi-Fi / di động / không có).
+/// Chưa biết thì coi là Wi-Fi (không chặn đồng bộ nhầm); sự kiện mạng luôn thắng kết quả kiểm tra ban đầu về muộn.
+class NetworkKindNotifier extends Notifier<NetworkKind> {
+  @override
+  NetworkKind build() {
+    final service = ref.watch(connectivityServiceProvider);
+    var gotEvent = false;
+    final sub = service.onKindChanged.listen((k) {
+      gotEvent = true;
+      state = k;
+    });
+    ref.onDispose(sub.cancel);
+    service.kind().then((k) {
+      if (!gotEvent && ref.mounted) state = k;
+    }, onError: (Object _) {});
+    return NetworkKind.wifi;
+  }
+}
+
+final networkKindProvider = NotifierProvider<NetworkKindNotifier, NetworkKind>(NetworkKindNotifier.new);
 
 /// Cổng tới máy chủ. TODO(M1): `FirestoreRemoteGateway` sau khi chủ dự án gửi `firebase_options`; tới lúc đó dùng cổng "chưa kết nối".
 final remoteGatewayProvider = Provider<RemoteGateway>((ref) => UnconfiguredRemoteGateway());
@@ -40,10 +64,28 @@ final syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
     now: now,
     scheduler: ref.watch(syncSchedulerProvider),
     online: !ref.read(offlineProvider),
+    gate: () => decideSync(ref.read(syncSettingsProvider), ref.read(networkKindProvider), PayloadKind.text, now: now()),
   );
   ref.listen(offlineProvider, (_, offline) => coordinator.onConnectivity(!offline));
+  // Chính sách hoặc loại mạng đổi: cho bộ điều phối cân lại; tạm dừng thì hẹn giờ chạy lại đúng lúc hết hạn.
+  SyncTimer? pauseTimer;
+  void schedulePause() {
+    pauseTimer?.cancel();
+    pauseTimer = null;
+    final until = ref.read(syncSettingsProvider).pausedUntil;
+    if (until != null && until.isAfter(now())) {
+      pauseTimer = ref.read(syncSchedulerProvider).schedule(until.difference(now()), coordinator.onPolicyChanged);
+    }
+  }
+  schedulePause(); // đã tạm dừng từ trước khi bộ điều phối được tạo
+  ref.listen(syncSettingsProvider, (_, _) {
+    schedulePause();
+    coordinator.onPolicyChanged();
+  });
+  ref.listen(networkKindProvider, (_, _) => coordinator.onPolicyChanged());
   final lifecycle = AppLifecycleListener(onResume: coordinator.onAppResumed);
   ref.onDispose(() {
+    pauseTimer?.cancel();
     lifecycle.dispose();
     coordinator.dispose();
   });
