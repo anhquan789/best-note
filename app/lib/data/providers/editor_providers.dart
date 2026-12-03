@@ -7,6 +7,7 @@ import '../../core/utils/ids.dart';
 import '../drift/drift_note_documents_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_note_documents_repository.dart';
+import '../models/day_task.dart';
 import '../models/note_document.dart';
 import '../models/note_template.dart';
 import '../repositories/note_documents_repository.dart';
@@ -113,6 +114,10 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     _timer?.cancel();
     _timer = Timer(autosaveDelay, _saveNow);
   }
+
+  /// Đẩy trạng thái xong và tên của các việc đã giao từ ghi chú này (trên lịch) vào khối tương ứng; trả số khối đã đổi.
+  /// Không đổi gì (đã khớp, việc của ghi chú khác, khối mất) thì không lưu; người không sửa được thì bỏ qua.
+  int applyLinkedTasks(List<DayTask> tasks) => throw UnimplementedError();
 
   void setTitle(String v) => _change(_s.doc.copyWith(title: v));
 
