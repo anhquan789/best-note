@@ -1,3 +1,5 @@
+// coverage:ignore-file
+// Chỉ khai báo giao diện (không có mã chạy lúc runtime); hành vi được kiểm bằng bộ hợp đồng chạy trên bản giả và bản Drift.
 import '../meeting/meeting_notes.dart';
 
 /// Liên kết sự kiện ⇄ ghi chú (tờ họp), theo từng lần xảy ra hoặc cho cả chuỗi (`occurrenceStartUtc == null`).
