@@ -33,6 +33,9 @@ abstract final class SettingsStrings {
   static const textTitle = 'Cỡ chữ và trợ năng';
   static const textLead = 'Kéo để xem trước, nhả tay để áp dụng cho cả app. Cài đặt này nằm trên máy, dùng được cả khi ngoại tuyến.';
   static const textLabel = 'Cỡ chữ';
+  static const textUseSystem = 'Theo hệ thống';
+  static String textSourceSystem(int p) => 'Đang theo cỡ chữ của máy ($p%).';
+  static String textSourceCustom(int p) => 'Cỡ riêng, thay cỡ chữ của máy (máy đang đặt $p%).';
   static const textDefault = 'Chuẩn';
   static const textMax = 'Tối đa 200%';
   static const textSliderLabel = 'Cỡ chữ, phần trăm';

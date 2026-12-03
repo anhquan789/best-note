@@ -82,7 +82,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final offline = ref.watch(offlineProvider);
     final themeMode = ref.watch(themeModeProvider);
     final dark = themeMode == ThemeMode.dark || (themeMode == ThemeMode.system && MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-    final large = ref.watch(textScaleProvider) >= 130;
+    final large = (ref.watch(textScaleProvider) ?? 0) >= 130;
     final query = foldText(_search.text.trim()).text;
 
     final groups = [
@@ -177,7 +177,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   const SizedBox(height: 8),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     chip(SettingsStrings.quickDark, 'moon', () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark), on: dark),
-                    if (signedIn) chip(SettingsStrings.quickLargeText, 'info', () => ref.read(textScaleProvider.notifier).set(large ? textScaleDefault : 130), on: large),
+                    if (signedIn) chip(SettingsStrings.quickLargeText, 'info', () => large ? ref.read(textScaleProvider.notifier).useSystem() : ref.read(textScaleProvider.notifier).set(130), on: large),
                     if (signedIn) chip(SettingsStrings.quickPlan, 'star', () => _toast(SettingsStrings.soon)),
                     if (signedIn && role == WorkspaceRole.owner) chip(SettingsStrings.quickExport, 'download', () => _toast(SettingsStrings.soon)),
                   ]),

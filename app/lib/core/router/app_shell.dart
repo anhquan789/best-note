@@ -78,7 +78,7 @@ class _NavItem extends StatelessWidget {
                 child: AppIcon(icon, color: active ? t.primary : t.ink3),
               ),
               const SizedBox(height: 2),
-              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: active ? t.ink : t.ink3, fontSize: 12, fontWeight: FontWeight.w600, height: 1.45)),
+              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(active ? t.ink : t.ink3, 12, w: FontWeight.w600, h: 1.45)),
             ],
           ),
         ),

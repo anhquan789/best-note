@@ -6,6 +6,7 @@ import '../../core/state/prefs.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/text_scale_scope.dart';
 import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
 
@@ -34,8 +35,9 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final applied = ref.watch(textScaleProvider);
-    final shown = _drag ?? applied;
+    final applied = ref.watch(textScaleProvider); // null = theo cỡ chữ của máy
+    final system = snapTextScale(TextScaleScope.systemOf(context).scale(100));
+    final shown = _drag ?? applied ?? system;
     final offline = ref.watch(offlineProvider);
 
     Widget chip(int p) {
@@ -57,6 +59,30 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(color: on ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
             child: Center(widthFactor: 1, child: Text('$p%', style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
+          ),
+        ),
+      );
+    }
+
+    Widget systemChip() {
+      final on = applied == null && _drag == null;
+      return Semantics(
+        button: true,
+        selected: on,
+        label: SettingsStrings.textUseSystem,
+        excludeSemantics: true,
+        child: GestureDetector(
+          key: const Key('text-size-system'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            setState(() => _drag = null);
+            ref.read(textScaleProvider.notifier).useSystem();
+          },
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(color: on ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+            child: Center(widthFactor: 1, child: Text(SettingsStrings.textUseSystem, style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
           ),
         ),
       );
@@ -99,13 +125,15 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
             Flexible(child: Text(SettingsStrings.textMax, textAlign: TextAlign.end, style: ts(t.ink3, 12))),
           ]),
           const SizedBox(height: 12),
-          Wrap(spacing: 8, runSpacing: 8, children: [for (final p in _presets) chip(p)]),
+          Wrap(spacing: 8, runSpacing: 8, children: [systemChip(), for (final p in _presets) chip(p)]),
           const SizedBox(height: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(AppTokens.rPill),
             child: LinearProgressIndicator(value: (shown - textScaleMin) / (textScaleMax - textScaleMin), minHeight: 8, color: t.primary, backgroundColor: t.surface3),
           ),
           const SizedBox(height: 8),
+          Text(applied == null ? SettingsStrings.textSourceSystem(system) : SettingsStrings.textSourceCustom(system), key: const Key('text-size-source'), style: ts(t.ink3, 12, h: 1.4)),
+          const SizedBox(height: 4),
           Text(_tier(shown), key: const Key('text-size-tier'), style: ts(t.ink2, 14, h: 1.4)),
         ]),
       ),
