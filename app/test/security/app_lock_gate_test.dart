@@ -98,4 +98,12 @@ void main() {
     expect(find.text('NỘI DUNG RIÊNG TƯ', skipOffstage: true).hitTestable(), findsNothing);
     handle.dispose();
   });
+
+  testWidgets('chữ trên lớp che không bị gạch chân vàng (phải có DefaultTextStyle/Material, vì lớp nằm ngoài Scaffold)', (tester) async {
+    await open(tester);
+    for (final text in ['Ứng dụng đã khóa', 'Xác thực để tiếp tục xem ghi chú.', 'Mở khóa']) {
+      final ctx = tester.element(find.text(text));
+      expect(DefaultTextStyle.of(ctx).style.decoration ?? TextDecoration.none, TextDecoration.none, reason: text);
+    }
+  });
 }
