@@ -77,7 +77,7 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('sync-pause-btn')));
     await tester.tap(find.byKey(const Key('sync-pause-btn')));
     await tester.pump();
-    expect(c.read(syncSettingsProvider).pausedUntil, t0.add(const Duration(hours: 1)));
+    expect(c.read(syncSettingsProvider).pausedUntil, t0.toUtc().add(const Duration(hours: 1)));
     expect(find.byKey(const Key('sync-resume-btn')), findsOneWidget);
     expect(find.byKey(const Key('sync-pause-btn')), findsNothing);
     await tester.tap(find.byKey(const Key('sync-resume-btn')));
