@@ -166,6 +166,7 @@ void main() {
     });
 
     testWidgets('có lựa chọn "Theo hệ thống": đang chọn khi chưa đặt riêng, hiện cỡ chữ của máy; chọn lại thì bỏ cỡ riêng', (tester) async {
+      final handle = tester.ensureSemantics();
       final c = await container();
       await open(tester, c, systemScale: 1.3);
       expect(value(tester), '130%', reason: 'hiện cỡ chữ đang theo máy');
@@ -173,8 +174,7 @@ void main() {
       for (final p in [85, 100, 115, 130, 150, 175, 200]) {
         expect(find.byKey(Key('text-size-preset-$p')), findsOneWidget);
       }
-      final sysSel = tester.widget<Semantics>(find.descendant(of: find.byKey(const Key('text-size-system')), matching: find.byType(Semantics)).first);
-      expect(sysSel.properties.selected, isTrue);
+      expect(tester.getSemantics(find.byKey(const Key('text-size-system'))).flagsCollection.isSelected, Tristate.isTrue);
       await tester.tap(find.byKey(const Key('text-size-preset-175')));
       await tester.pump();
       expect(c.read(textScaleProvider), 175);
@@ -182,6 +182,7 @@ void main() {
       await tester.pump();
       expect(c.read(textScaleProvider), isNull);
       expect(value(tester), '130%');
+      handle.dispose();
     });
 
     testWidgets('mức đang chọn có trạng thái selected cho trình đọc màn hình; nút đủ 44dp', (tester) async {
