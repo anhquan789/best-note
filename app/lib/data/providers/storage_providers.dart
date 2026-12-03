@@ -1,7 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../storage/local_storage_usage.dart';
+import 'database_providers.dart';
+import 'sync_providers.dart';
 
-/// Khung tạm cho test đỏ.
-final localStorageUsageProvider = FutureProvider.autoDispose<LocalStorageUsage>((ref) async =>
-    const LocalStorageUsage(dbBytes: 0, notes: 0, trashedNotes: 0, events: 0, tasks: 0, pendingChanges: 0));
+/// Dung lượng và số bản ghi trên máy; đọc lại khi trạng thái đồng bộ đổi (số thay đổi chờ gửi) hoặc khi bị invalidate (nút thử lại).
+/// Không tự thử lại khi lỗi (Riverpod 3 mặc định có): màn hiển thị lỗi ngay và người dùng bấm "Thử lại".
+final localStorageUsageProvider = FutureProvider.autoDispose<LocalStorageUsage>(
+  (ref) {
+    ref.watch(syncStatusProvider);
+    return readLocalStorageUsage(ref.watch(appDatabaseProvider));
+  },
+  retry: (_, _) => null,
+);

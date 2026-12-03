@@ -143,6 +143,17 @@ abstract final class SettingsStrings {
   static const calDisplay = 'Hiển thị';
   static const calWeekNum = 'Hiện số tuần';
   static const calWeekNumHint = 'Thêm cột số tuần (theo ISO) bên trái lịch tháng.';
+  static const storageTitle = 'Dung lượng trên máy';
+  static const storageTotal = 'Cơ sở dữ liệu trên máy này';
+  static const storageKinds = 'Loại dữ liệu';
+  static const storageNotes = 'Ghi chú';
+  static const storageTrashed = 'Ghi chú trong thùng rác';
+  static const storageEvents = 'Sự kiện';
+  static const storageTasks = 'Việc';
+  static const storagePending = 'Thay đổi chưa đồng bộ';
+  static const storageNoCache = 'Ảnh, tệp đính kèm và bộ nhớ đệm chưa có ở bản này nên chưa có gì để xóa.';
+  static const storageError = 'Chưa đọc được dung lượng. Thử lại sau.';
+  static const storageRetry = 'Thử lại';
   static const regionTitle = 'Ngôn ngữ và khu vực';
   static const regionLanguage = 'Ngôn ngữ giao diện';
   static const regionFirstDay = 'Tuần bắt đầu từ';

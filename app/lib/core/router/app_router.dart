@@ -35,6 +35,7 @@ import '../../features/settings/appearance_page.dart';
 import '../../features/settings/text_size_page.dart';
 import '../../features/settings/usage_page.dart';
 import '../../features/settings/about_page.dart';
+import '../../features/settings/storage_page.dart';
 import '../../features/settings/calendar_settings_page.dart';
 import '../../features/settings/help_page.dart';
 import '../../features/settings/whats_new_page.dart';
@@ -145,6 +146,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'text', builder: (_, _) => const TextSizePage()),
                 appRoute(path: 'usage', builder: (_, _) => const UsagePage()),
                 appRoute(path: 'about', builder: (_, _) => const AboutPage()),
+                appRoute(path: 'storage', builder: (_, _) => const StoragePage()),
                 appRoute(path: 'calendar', builder: (_, _) => const CalendarSettingsPage()),
                 appRoute(path: 'help', builder: (_, _) => const HelpPage()),
                 appRoute(path: 'whatsnew', builder: (_, _) => const WhatsNewPage()),
