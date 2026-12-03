@@ -6,7 +6,6 @@ import 'package:best_note/data/fake/fake_app_lock_service.dart';
 import 'package:best_note/data/providers/app_lock_providers.dart';
 import 'package:best_note/data/security/app_lock.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

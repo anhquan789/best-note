@@ -1,10 +1,103 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Lớp khóa ứng dụng bọc cả app.
-class AppLockGate extends StatelessWidget {
+import '../../data/providers/app_lock_providers.dart';
+import '../../data/security/app_lock.dart';
+import '../theme/tokens.dart';
+import 'app_icon.dart';
+import 'app_widgets.dart';
+
+/// Lớp khóa ứng dụng bọc cả app: vào nền là che nội dung NGAY (trước khi hệ điều hành chụp ảnh đa nhiệm); quay lại quá thời gian chờ thì khóa
+/// và tự hỏi xác thực của hệ điều hành; nút "Mở khóa" để hỏi lại. Che bằng nền đặc, không để lộ nội dung phía sau cho trình đọc màn hình.
+class AppLockGate extends ConsumerStatefulWidget {
   const AppLockGate({super.key, required this.child});
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => throw UnimplementedError();
+  ConsumerState<AppLockGate> createState() => _AppLockGateState();
+}
+
+class _AppLockGateState extends ConsumerState<AppLockGate> with WidgetsBindingObserver {
+  UnlockResult? _last;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    final n = ref.read(appLockProvider.notifier);
+    switch (s) {
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.paused:
+        n.onBackgrounded();
+      case AppLifecycleState.resumed:
+        n.onResumed();
+        if (ref.read(appLockProvider).locked) _unlock();
+      case AppLifecycleState.detached:
+        break;
+    }
+  }
+
+  Future<void> _unlock() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final r = await ref.read(appLockProvider.notifier).unlock();
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _last = r;
+    });
+  }
+
+  String? _error(UnlockResult? r, DateTime? retry) => switch (r) {
+        UnlockResult.failed => 'Xác thực chưa thành công. Hãy thử lại.',
+        UnlockResult.tooManyAttempts => 'Thử sai quá nhiều lần. Hãy đợi một lúc rồi thử lại.',
+        UnlockResult.unavailable => 'Thiết bị chưa bật khóa màn hình hoặc sinh trắc học.',
+        _ => null,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final s = ref.watch(appLockProvider);
+    if (!s.obscure) return widget.child;
+    final t = context.tokens;
+    final err = _error(_last, s.retryAfter);
+    return Stack(children: [
+      ExcludeSemantics(child: widget.child),
+      Positioned.fill(
+        child: Container(
+          key: const Key('app-lock-cover'),
+          color: t.bg,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(24),
+          child: s.locked
+              ? Column(mainAxisSize: MainAxisSize.min, children: [
+                  Container(width: 72, height: 72, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rXl)), child: AppIcon('lock', size: 32, color: t.primary)),
+                  const SizedBox(height: 16),
+                  Semantics(header: true, child: Text('Ứng dụng đã khóa', textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800))),
+                  const SizedBox(height: 8),
+                  Text('Xác thực để tiếp tục xem ghi chú.', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+                  if (err != null) ...[
+                    const SizedBox(height: 12),
+                    Text(err, key: const Key('app-lock-error'), textAlign: TextAlign.center, style: ts(t.danger, 14, w: FontWeight.w700)),
+                  ],
+                  const SizedBox(height: 24),
+                  PillButton(key: const Key('app-lock-unlock'), label: _busy ? 'Đang xác thực…' : 'Mở khóa', leading: 'unlock', onTap: _busy ? null : _unlock),
+                ])
+              : const SizedBox.shrink(),
+        ),
+      ),
+    ]);
+  }
 }
