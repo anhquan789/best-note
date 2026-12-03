@@ -50,7 +50,7 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'ws-delete', icon: 'trash', title: 'Xóa không gian', keywords: 'xoa khong gian delete workspace', onlyOwner: true, danger: true),
   ]),
   SettingsGroup(id: 'notif', icon: 'bell', colorIndex: 2, needsAuth: true, title: 'Thông báo', desc: 'Theo từng loại, lời nhắc', items: [
-    SettingsItem(id: 'notif', icon: 'bell', title: 'Thông báo', desc: 'Theo từng loại, lời nhắc', keywords: 'thong bao notification push nhac nho reminder mention'),
+    SettingsItem(id: 'notif', icon: 'bell', title: 'Thông báo', desc: 'Theo từng loại, lời nhắc', keywords: 'thong bao notification push nhac nho reminder mention', route: '/settings/notif'),
   ]),
   SettingsGroup(id: 'look', icon: 'sparkle', colorIndex: 3, title: 'Giao diện và ngôn ngữ', desc: 'Ngôn ngữ, sáng/tối, cỡ chữ, định dạng ngày giờ', items: [
     SettingsItem(id: 'lang', icon: 'globe', title: 'Ngôn ngữ', keywords: 'ngon ngu language tieng viet english dich translate locale', route: '/settings/language'),
