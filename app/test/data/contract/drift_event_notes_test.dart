@@ -22,7 +22,8 @@ void main() {
       repo = DriftEventNotesRepository(db, outbox: OutboxRecorder(db, now: () => t0, newOpId: () => 'op-${seq++}'));
     });
 
-    Future<List<(String, OutboxKind)>> ops() async => [for (final o in (await db.outbox.ready(DateTime.utc(2100)) as List<dynamic>)) (o.entityId as String, o.kind as OutboxKind)];
+    /// Mọi thao tác trong outbox theo thứ tự (không dùng `ready`: nó chỉ trả thao tác ĐẦU HÀNG của từng bản ghi).
+    Future<List<(String, OutboxKind)>> ops() async => [for (final r in await db.raw('select entity_id, kind from outbox order by seq') as List<Map<String, Object?>>) (r['entity_id']! as String, OutboxKind.values[r['kind']! as int])];
 
     test('gắn mới → thao tác create; gắn lại cùng khóa → update; khóa là "sự kiện|thời điểm" hoặc "sự kiện|series"', () async {
       await repo.link(link('e1', 'n1', DateTime.utc(2026, 11, 2, 2)));
@@ -49,8 +50,8 @@ void main() {
       expect(eventNotePayload(link('e1', 'n1', DateTime.utc(2026, 11, 2, 2))), {'eventId': 'e1', 'occurrenceUtc': '2026-11-02T02:00:00.000Z', 'noteId': 'n1'});
       expect(eventNotePayload(link('e1', 'n1')), {'eventId': 'e1', 'occurrenceUtc': null, 'noteId': 'n1'});
       await repo.link(link('e1', 'n1', DateTime.utc(2026, 11, 2, 2)));
-      final op = (await db.outbox.ready(DateTime.utc(2100)) as List<dynamic>).single;
-      expect(jsonDecode(op.payload as String), eventNotePayload(link('e1', 'n1', DateTime.utc(2026, 11, 2, 2))));
+      final rows = await db.raw('select payload from outbox') as List<Map<String, Object?>>;
+      expect(jsonDecode(rows.single['payload']! as String), eventNotePayload(link('e1', 'n1', DateTime.utc(2026, 11, 2, 2))));
     });
 
     test('không có outbox thì vẫn ghi bình thường', () async {
