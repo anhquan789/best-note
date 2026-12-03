@@ -122,3 +122,15 @@ class TextScaleNotifier extends Notifier<int?> {
 }
 
 final textScaleProvider = NotifierProvider<TextScaleNotifier, int?>(TextScaleNotifier.new);
+
+/// Lựa chọn ngày đầu tuần: theo ngôn ngữ (vi → Thứ Hai, còn lại → Chủ Nhật) hoặc chọn rõ.
+enum FirstDayChoice { auto, monday, sunday, saturday }
+
+class FirstDayChoiceNotifier extends Notifier<FirstDayChoice> {
+  @override
+  FirstDayChoice build() => throw UnimplementedError();
+
+  void set(FirstDayChoice c) => throw UnimplementedError();
+}
+
+final firstDayChoiceProvider = NotifierProvider<FirstDayChoiceNotifier, FirstDayChoice>(FirstDayChoiceNotifier.new);

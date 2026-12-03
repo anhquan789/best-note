@@ -1,4 +1,4 @@
-import 'dart:ui' show Locale;
+import 'dart:ui' show Tristate;
 
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
@@ -15,7 +15,7 @@ import '../support/test_fonts.dart';
 Future<ProviderContainer> make({Map<String, Object> saved = const {}, LanguageChoice lang = LanguageChoice.vi}) async {
   SharedPreferences.setMockInitialValues({'pref.language': lang.name, ...saved});
   final prefs = await SharedPreferences.getInstance();
-  final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs), deviceLocaleProvider.overrideWithValue(const Locale('vi'))]);
+  final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
   addTearDown(c.dispose);
   return c;
 }
