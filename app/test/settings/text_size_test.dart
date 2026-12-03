@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/text_scale_scope.dart';
@@ -127,8 +129,8 @@ void main() {
       final handle = tester.ensureSemantics();
       final c = await container({'pref.textScale': 115});
       await open(tester, c);
-      expect(tester.getSemantics(find.byKey(const Key('text-size-preset-115'))).flagsCollection.isSelected.toBoolean(), isTrue);
-      expect(tester.getSemantics(find.byKey(const Key('text-size-preset-100'))).flagsCollection.isSelected.toBoolean(), isFalse);
+      expect(tester.getSemantics(find.byKey(const Key('text-size-preset-115'))).flagsCollection.isSelected, Tristate.isTrue);
+      expect(tester.getSemantics(find.byKey(const Key('text-size-preset-100'))).flagsCollection.isSelected, Tristate.isFalse);
       for (final p in [85, 100, 115, 130, 150, 175, 200]) {
         expect(tester.getSize(find.byKey(Key('text-size-preset-$p'))).height, greaterThanOrEqualTo(44), reason: '$p');
       }
