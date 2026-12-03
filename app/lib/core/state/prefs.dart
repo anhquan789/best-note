@@ -151,3 +151,15 @@ class FirstDayChoiceNotifier extends Notifier<FirstDayChoice> {
 }
 
 final firstDayChoiceProvider = NotifierProvider<FirstDayChoiceNotifier, FirstDayChoice>(FirstDayChoiceNotifier.new);
+
+/// Lựa chọn định dạng giờ: theo ngôn ngữ (English → 12 giờ, còn lại → 24 giờ), 24 giờ, hoặc 12 giờ.
+enum TimeFormatChoice { auto, h24, h12 }
+
+class TimeFormatChoiceNotifier extends Notifier<TimeFormatChoice> {
+  @override
+  TimeFormatChoice build() => throw UnimplementedError();
+
+  void set(TimeFormatChoice c) => throw UnimplementedError();
+}
+
+final timeFormatChoiceProvider = NotifierProvider<TimeFormatChoiceNotifier, TimeFormatChoice>(TimeFormatChoiceNotifier.new);

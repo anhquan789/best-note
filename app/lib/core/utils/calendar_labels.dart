@@ -4,8 +4,11 @@ import 'dart:ui' show Locale;
 /// TODO(i18n): thay bằng `intl` `DateFormat` + ARB khi làm bước i18n; giữ chữ ký (nhận [Locale]) để chỉ đổi phần thân.
 /// Tham số thứ (`weekday`) theo `DateTime.weekday`: 1 = Thứ Hai … 7 = Chủ Nhật.
 class CalendarLabels {
-  const CalendarLabels(this.locale);
+  const CalendarLabels(this.locale, {this.use24h = true});
   final Locale locale;
+
+  /// Giờ 24 giờ (mặc định) hay 12 giờ có SA/CH, AM/PM, 午前/午後.
+  final bool use24h;
 
   static const _short = {
     'vi': ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
