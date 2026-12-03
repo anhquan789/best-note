@@ -80,7 +80,7 @@ const settingsGroups = <SettingsGroup>[
   SettingsGroup(id: 'help', icon: 'info', colorIndex: 2, title: 'Hỗ trợ', desc: 'Liên hệ, phiên bản app, điều khoản, có gì mới, báo cáo lạm dụng', items: [
     SettingsItem(id: 'help', icon: 'info', title: 'Trợ giúp', desc: 'Câu hỏi thường gặp, liên hệ hỗ trợ', keywords: 'tro giup help faq cau hoi lien he ho tro support contact'),
     SettingsItem(id: 'about', icon: 'info', title: 'Về ứng dụng và phiên bản', keywords: 'phien ban version lien he contact email giay phep license ve ung dung about', route: '/settings/about'),
-    SettingsItem(id: 'whatsnew', icon: 'star', title: 'Có gì mới', desc: 'Ghi chú phát hành', keywords: 'co gi moi whats new release notes ban phat hanh cap nhat update'),
+    SettingsItem(id: 'whatsnew', icon: 'star', title: 'Có gì mới', desc: 'Ghi chú phát hành', keywords: 'co gi moi whats new release notes ban phat hanh cap nhat update', route: '/settings/whatsnew'),
     SettingsItem(id: 'report', icon: 'flag', title: 'Báo cáo nội dung lạm dụng', keywords: 'bao cao lam dung report abuse spam quay roi harassment', needsAuth: true),
   ]),
 ];
