@@ -80,3 +80,45 @@ final effectiveLocaleProvider = Provider<Locale>((ref) {
   final device = ref.watch(deviceLocaleProvider);
   return supportedLanguageCodes.contains(device.languageCode) ? Locale(device.languageCode) : const Locale('vi');
 });
+
+const _textScaleKey = 'pref.textScale';
+const textScaleMin = 85, textScaleMax = 200, textScaleStep = 5;
+
+/// Làm tròn về bội của 5 rồi kẹp trong 85–200.
+int snapTextScale(num percent) => ((percent / textScaleStep).round() * textScaleStep).clamp(textScaleMin, textScaleMax);
+
+/// Cỡ chữ riêng của app, phần trăm (SCR-SET-TEXT): 85–200, bước 5. `null` (mặc định) = THEO HỆ THỐNG: không ghi đè cỡ chữ của máy
+/// (Dynamic Type / font scale). Chọn một mức thì THAY cỡ chữ của máy bằng mức đó. Giá trị lưu hỏng thì về theo hệ thống.
+class TextScaleNotifier extends Notifier<int?> {
+  @override
+  int? build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_textScaleKey);
+    } catch (_) {}
+    return raw is int ? snapTextScale(raw) : null;
+  }
+
+  void set(int percent) {
+    state = snapTextScale(percent);
+    _persist((p) => p.setInt(_textScaleKey, state!));
+  }
+
+  /// Bỏ cỡ chữ riêng, trở về theo cỡ chữ của máy.
+  void useSystem() {
+    state = null;
+    _persist((p) => p.remove(_textScaleKey));
+  }
+
+  void _persist(Future<bool> Function(SharedPreferences) op) {
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await op(p);
+      } catch (_) {}
+    }();
+  }
+}
+
+final textScaleProvider = NotifierProvider<TextScaleNotifier, int?>(TextScaleNotifier.new);

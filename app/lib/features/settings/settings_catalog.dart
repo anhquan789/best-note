@@ -55,7 +55,7 @@ const settingsGroups = <SettingsGroup>[
   SettingsGroup(id: 'look', icon: 'sparkle', colorIndex: 3, title: 'Giao diện và ngôn ngữ', desc: 'Ngôn ngữ, sáng/tối, cỡ chữ, định dạng ngày giờ', items: [
     SettingsItem(id: 'lang', icon: 'globe', title: 'Ngôn ngữ', keywords: 'ngon ngu language tieng viet english dich translate locale', route: '/settings/language'),
     SettingsItem(id: 'theme', icon: 'sparkle', title: 'Giao diện', keywords: 'giao dien appearance theme sang toi dark light he thong night mode dem', route: '/settings/appearance'),
-    SettingsItem(id: 'text', icon: 'info', title: 'Cỡ chữ và trợ năng', keywords: 'co chu chu lon text size accessibility tro nang voiceover talkback tuong phan contrast giam chuyen dong reduce motion', needsAuth: true),
+    SettingsItem(id: 'text', icon: 'info', title: 'Cỡ chữ và trợ năng', keywords: 'co chu chu lon text size accessibility tro nang voiceover talkback tuong phan contrast giam chuyen dong reduce motion', route: '/settings/text'),
     SettingsItem(id: 'region', icon: 'clock', title: 'Ngôn ngữ và khu vực', keywords: 'khu vuc region dinh dang ngay date format 24 gio 12 gio ngay dau tuan thu hai chu nhat mui gio time zone'),
   ]),
   SettingsGroup(id: 'calendar', icon: 'calendar', colorIndex: 0, needsAuth: true, title: 'Lịch', desc: 'Kiểu xem, thời lượng, lời nhắc, lịch Google', items: [

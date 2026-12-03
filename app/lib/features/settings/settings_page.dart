@@ -17,7 +17,7 @@ import 'settings_strings.dart';
 
 /// SCR-SET-HOME — Cài đặt: tìm kiếm, cài đặt nhanh (Tối, Chữ lớn, Gói, Xuất dữ liệu), trạng thái đồng bộ, 9 nhóm có thể mở rộng
 /// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa có màn báo "sẽ có ở bước sau".
-/// TODO(M5): các màn con còn lại, cài đặt nhanh Chữ lớn, nhớ nhóm đang mở, bố cục hai cột trên máy tính bảng, "Chờ G1" của gói.
+/// TODO(M5): các màn con còn lại, nhớ nhóm đang mở, bố cục hai cột trên máy tính bảng, "Chờ G1" của gói.
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
 
@@ -82,6 +82,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final offline = ref.watch(offlineProvider);
     final themeMode = ref.watch(themeModeProvider);
     final dark = themeMode == ThemeMode.dark || (themeMode == ThemeMode.system && MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+    final large = (ref.watch(textScaleProvider) ?? 0) >= 130;
     final query = foldText(_search.text.trim()).text;
 
     final groups = [
@@ -176,7 +177,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   const SizedBox(height: 8),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     chip(SettingsStrings.quickDark, 'moon', () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark), on: dark),
-                    if (signedIn) chip(SettingsStrings.quickLargeText, 'info', () => _toast(SettingsStrings.soon)),
+                    if (signedIn) chip(SettingsStrings.quickLargeText, 'info', () => large ? ref.read(textScaleProvider.notifier).useSystem() : ref.read(textScaleProvider.notifier).set(130), on: large),
                     if (signedIn) chip(SettingsStrings.quickPlan, 'star', () => _toast(SettingsStrings.soon)),
                     if (signedIn && role == WorkspaceRole.owner) chip(SettingsStrings.quickExport, 'download', () => _toast(SettingsStrings.soon)),
                   ]),
