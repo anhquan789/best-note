@@ -210,8 +210,6 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
   }
 }
 
-const _weekNumWidth = 22.0;
-
 /// Ngày Thứ Năm trong hàng [r] của lưới tháng.
 DateTime _thursdayOfRow(List<DateTime> days, int r, int firstDay) {
   for (var col = 0; col < 7; col++) {
@@ -240,7 +238,7 @@ class _MonthPage extends StatelessWidget {
       maxScaleFactor: 1.3,
       child: Column(children: [
         Row(children: [
-          if (showWeekNumbers) const SizedBox(width: _weekNumWidth),
+          if (showWeekNumbers) const SizedBox(width: AppTokens.s6),
           for (var i = 0; i < 7; i++)
             Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Center(child: Text(labels.dowShort(weekdayOfColumn(i, firstDay: firstDay)), style: ts(t.ink3, 12, w: FontWeight.w700))))),
         ]),
@@ -254,7 +252,7 @@ class _MonthPage extends StatelessWidget {
                   child: Row(children: [
                     if (showWeekNumbers)
                       SizedBox(
-                        width: _weekNumWidth,
+                        width: AppTokens.s6,
                         child: Center(
                           // Số tuần ISO tính theo ngày Thứ Năm của hàng nên đúng cả khi tuần bắt đầu từ Chủ Nhật/Thứ Bảy.
                           child: Semantics(
