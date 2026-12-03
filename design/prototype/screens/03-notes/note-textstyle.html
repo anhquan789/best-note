@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kiểu chữ và tô sáng</title>
+<meta name="scr-id" content="SCR-NOTE-TEXTSTYLE">
+<meta name="scr-title" content="Kiểu chữ và tô sáng">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-10">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.ts-wrap{max-width:640px;margin:0 auto}
+.ts-paper{background:var(--surface);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);padding:var(--s4);outline:0;line-height:1.7}
+.ts-paper h2{font-size:var(--t-display);font-weight:800;line-height:1.2;margin:0 0 var(--s2)}
+.ts-paper h3{font-size:var(--t-title);font-weight:750;margin:var(--s3) 0 var(--s2)}
+.ts-paper p{margin:0 0 var(--s3)}
+.ts-paper pre{font-family:var(--font-mono);background:var(--surface-2);border-radius:var(--r-sm);padding:var(--s3);margin:0 0 var(--s3);white-space:pre-wrap;font-size:var(--t-sm)}
+mark.h0{background:var(--accent-soft);color:var(--ink)}mark.h1{background:var(--success-soft);color:var(--ink)}mark.h2{background:var(--info-soft);color:var(--ink)}mark.h3{background:var(--danger-soft);color:var(--ink)}mark.h4{background:var(--warn-soft);color:var(--ink)}
+mark{border-radius:4px;padding:0 2px}
+.ts-sec{font-size:var(--t-xs);font-weight:700;color:var(--ink-3);margin:var(--s2) 0}
+.ts-styles{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2)}
+.ts-st{min-height:56px;border-radius:var(--r-md);background:var(--surface-2);text-align:left;padding:0 var(--s3);display:flex;align-items:center}
+.ts-st.on{background:var(--primary-soft);box-shadow:inset 0 0 0 2px var(--primary);color:var(--primary)}
+.ts-dots{display:flex;gap:var(--s2);flex-wrap:wrap}
+.ts-dot{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.ts-dot.none{background:var(--surface)}
+.ts-hint{display:flex;gap:var(--s2);align-items:center;margin-top:var(--s3);font-size:var(--t-sm);color:var(--info);background:var(--info-soft);padding:var(--s3);border-radius:var(--r-md)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Kiểu chữ và tô sáng" data-en="Text style and highlight" data-ja="文字スタイルとハイライト">Kiểu chữ và tô sáng</h1>
+  </header>
+  <div class="content pad"><div class="ts-wrap">
+    <div class="ts-paper" id="doc">
+      <h2 data-vi="Ý tưởng sản phẩm quý 1" data-en="Product ideas for Q1" data-ja="第1四半期のプロダクトアイデア">Ý tưởng sản phẩm quý 1</h2>
+      <h3 data-vi="Ưu tiên" data-en="Priorities" data-ja="優先事項">Ưu tiên</h3>
+      <p data-vi="Chốt phạm vi bản beta và gửi cho khách hàng thử trước ngày 15/12. Phần ghi chú nhanh cần mở dưới 1 giây." data-en="Lock the beta scope and send it to customers before 15 Dec. Quick notes must open in under 1 second." data-ja="12/15までにベータ版の範囲を確定し、顧客に送る。クイックノートは1秒以内に開くこと。">Chốt phạm vi bản beta và gửi cho khách hàng thử trước ngày 15/12. Phần ghi chú nhanh cần mở dưới 1 giây.</p>
+      <pre>flutter test --coverage</pre>
+    </div>
+    <div class="ts-hint"><i data-icon="info" data-c="sm"></i><span data-vi="Bôi chọn một đoạn chữ rồi chọn kiểu hoặc màu tô." data-en="Select some text, then pick a style or highlight colour." data-ja="文字を選択してから、スタイルかハイライト色を選びます。">Bôi chọn một đoạn chữ rồi chọn kiểu hoặc màu tô.</span></div>
+    <div class="ts-sec" data-vi="Kiểu chữ (áp dụng cho đoạn đang chọn)" data-en="Style (applies to the selected block)" data-ja="スタイル（選択中の段落に適用）">Kiểu chữ (áp dụng cho đoạn đang chọn)</div>
+    <div class="ts-styles" id="styles" role="radiogroup"></div>
+    <div class="ts-sec" data-vi="Màu tô sáng" data-en="Highlight colour" data-ja="ハイライト色">Màu tô sáng</div>
+    <div class="ts-dots" id="dots"></div>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var cur=null,curTag='p',doc=document.getElementById('doc');
+var styles=[['h2',S('Tiêu đề','Title','タイトル')],['h3',S('Tiêu đề phụ','Heading','見出し')],['p',S('Nội dung','Body','本文')],['pre',S('Monospace','Monospaced','等幅')]];
+var cols=['accent','success','info','danger','warn'];
+function block(){var s=getSelection();if(!s.rangeCount)return null;var n=s.anchorNode;if(!n||!doc.contains(n))return null;while(n&&n.parentNode!==doc)n=n.parentNode;return n}
+function paint(){
+  TCN.render('#styles',styles.map(function(x){return '<button class="ts-st'+(x[0]===curTag?' on':'')+'" role="radio" aria-checked="'+(x[0]===curTag)+'" data-tag="'+x[0]+'" style="'+(x[0]==='pre'?'font-family:var(--font-mono)':x[0]==='h2'?'font-weight:800;font-size:var(--t-title)':x[0]==='h3'?'font-weight:750;font-size:var(--t-h)':'')+'">'+x[1]+'</button>'}).join(''));
+  TCN.render('#dots','<button class="ts-dot none" data-h="x" aria-label="'+S('Bỏ tô sáng','Remove highlight','ハイライトを解除')+'">'+TCN.icon('x')+'</button>'+cols.map(function(c,i){return '<button class="ts-dot" data-h="'+i+'" style="background:var(--'+c+'-soft)" aria-label="'+S('Tô màu','Highlight colour','ハイライト色')+' '+(i+1)+'"></button>'}).join(''));
+}
+document.addEventListener('mousedown',function(e){if(e.target.closest('.ts-st,.ts-dot'))e.preventDefault()});
+document.addEventListener('selectionchange',function(){var b=block();if(b){var t=b.tagName.toLowerCase();if(t!==curTag){curTag=t;paint()}}});
+doc.setAttribute('contenteditable','true');doc.setAttribute('role','textbox');doc.setAttribute('aria-label',S('Nội dung ghi chú','Note content','ノートの内容'));
+document.addEventListener('click',function(e){
+  var s=e.target.closest('[data-tag]');
+  if(s){var b=block();if(!b){TCN.toast({vi:'Chạm vào một đoạn trước',en:'Tap a paragraph first',ja:'先に段落をタップしてください'});return}
+    var tag=s.getAttribute('data-tag');var n=document.createElement(tag);n.innerHTML=b.innerHTML;doc.replaceChild(n,b);
+    var r=document.createRange();r.selectNodeContents(n);r.collapse(false);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);curTag=tag;paint();TCN.goal('text-style-set');return}
+  var h=e.target.closest('[data-h]');
+  if(h){var sel2=getSelection();
+    if(!sel2.rangeCount||sel2.isCollapsed||!doc.contains(sel2.anchorNode)){TCN.toast({vi:'Hãy bôi chọn chữ trước',en:'Select some text first',ja:'先に文字を選択してください'});return}
+    var rng=sel2.getRangeAt(0),v=h.getAttribute('data-h');
+    if(v==='x'){var mk=rng.commonAncestorContainer;var el=mk.nodeType===1?mk:mk.parentNode;var m=el.closest&&el.closest('mark');if(m){m.replaceWith.apply(m,m.childNodes)}return}
+    try{var mm=document.createElement('mark');mm.className='h'+v;rng.surroundContents(mm);sel2.removeAllRanges();TCN.goal('text-highlighted')}catch(err){TCN.toast({vi:'Chọn trong một đoạn duy nhất',en:'Select within a single paragraph',ja:'1つの段落内で選択してください'})}
+  }
+});
+paint();
+window.addEventListener('tcn:params',paint);
+})();
+</script>
+</body>
+</html>

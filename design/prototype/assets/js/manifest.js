@@ -547,6 +547,53 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-COLLAPSE": {
+  "path": "screens/03-notes/note-collapse.html",
+  "title": "Gập/mở mục",
+  "area": "03-notes",
+  "us": [
+   "NS-11"
+  ],
+  "priority": "Should",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-EXPORT": {
+  "path": "screens/03-notes/note-export.html",
+  "title": "Xuất ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-15"
+  ],
+  "priority": "Should",
+  "states": [
+   "default",
+   "no-permission"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-FIND": {
+  "path": "screens/03-notes/note-find.html",
+  "title": "Tìm trong ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-12"
+  ],
+  "priority": "Should",
+  "states": [
+   "default",
+   "none"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-FOLDERS": {
   "path": "screens/03-notes/note-folders.html",
   "title": "Thư mục",
@@ -555,6 +602,22 @@ window.TCN_MANIFEST={
    "US-0307"
   ],
   "priority": "Must",
+  "states": [
+   "default",
+   "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-GALLERY": {
+  "path": "screens/03-notes/note-gallery.html",
+  "title": "Chế độ thư viện",
+  "area": "03-notes",
+  "us": [
+   "NS-14"
+  ],
+  "priority": "Should",
   "states": [
    "default",
    "empty"
@@ -723,6 +786,21 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-SMART": {
+  "path": "screens/03-notes/note-smart.html",
+  "title": "Thư mục thông minh",
+  "area": "03-notes",
+  "us": [
+   "NS-13"
+  ],
+  "priority": "Should",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-STYLE": {
   "path": "screens/03-notes/note-style.html",
   "title": "Màu và biểu tượng ghi chú",
@@ -731,6 +809,21 @@ window.TCN_MANIFEST={
    "NS-06"
   ],
   "priority": "Could",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-TABLE": {
+  "path": "screens/03-notes/note-table.html",
+  "title": "Bảng trong ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-09"
+  ],
+  "priority": "Should",
   "states": [
    "default"
   ],
@@ -766,6 +859,21 @@ window.TCN_MANIFEST={
   "states": [
    "default",
    "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-TEXTSTYLE": {
+  "path": "screens/03-notes/note-textstyle.html",
+  "title": "Kiểu chữ và tô sáng",
+  "area": "03-notes",
+  "us": [
+   "NS-10"
+  ],
+  "priority": "Should",
+  "states": [
+   "default"
   ],
   "kind": "screen",
   "roles": "owner,admin,editor,commenter,viewer",
