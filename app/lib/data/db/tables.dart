@@ -135,6 +135,19 @@ class EventRows extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// v7: liên kết sự kiện ⇄ ghi chú (tờ họp). `occurrence_ms` = mili giây UTC của lần xảy ra, -1 = tờ của cả chuỗi (khóa chính không nhận NULL).
+@DataClassName('EventNoteRow')
+class EventNoteRows extends Table {
+  @override
+  String get tableName => 'event_notes';
+
+  TextColumn get eventId => text()();
+  IntColumn get occurrenceMs => integer().withDefault(const Constant(-1))();
+  TextColumn get noteId => text()();
+  @override
+  Set<Column> get primaryKey => {eventId, occurrenceMs};
+}
+
 @TableIndex(name: 'idx_tasks_due_utc', columns: {#dueUtc})
 @TableIndex(name: 'idx_tasks_due_date', columns: {#dueDate})
 @DataClassName('TaskRow')
