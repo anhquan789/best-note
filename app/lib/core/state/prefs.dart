@@ -180,3 +180,15 @@ class TimeFormatChoiceNotifier extends Notifier<TimeFormatChoice> {
 }
 
 final timeFormatChoiceProvider = NotifierProvider<TimeFormatChoiceNotifier, TimeFormatChoice>(TimeFormatChoiceNotifier.new);
+
+/// Thời lượng mặc định của sự kiện tạo nhanh (phút). Khung tạm cho test đỏ.
+const calendarDurationChoices = [15, 30, 45, 60, 90, 120];
+
+class DefaultEventDurationNotifier extends Notifier<int> {
+  @override
+  int build() => 60;
+
+  void set(int minutes) {}
+}
+
+final defaultEventDurationProvider = NotifierProvider<DefaultEventDurationNotifier, int>(DefaultEventDurationNotifier.new);
