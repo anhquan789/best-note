@@ -1,3 +1,4 @@
+import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/fake/fake_event_notes_repository.dart';
 import 'package:best_note/data/meeting/meeting_notes.dart';
@@ -9,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final _t0 = DateTime(2026, 11, 29, 12);
+TrashedNote Function(String) pick(ProviderContainer c) => (id) => c.read(trashProvider).value!.firstWhere((e) => e.id == id);
+
 TrashedNote n(String id) => TrashedNote(id: id, title: id, preview: '', deletedBy: 'A', trashedAt: _t0.subtract(const Duration(days: 1)));
 
 class _Trash implements TrashRepository {
@@ -27,6 +30,11 @@ class _Trash implements TrashRepository {
   }
 }
 
+class _Owner extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
 class _BrokenLinks extends FakeEventNotesRepository {
   @override
   Future<void> unlinkNote(String noteId) async => throw StateError('x');
@@ -41,10 +49,11 @@ Future<(ProviderContainer, FakeEventNotesRepository, _Trash)> make({FakeEventNot
   await repo.link(l('e1', 'b'));
   await repo.link(l('e2', 'c'));
   final trash = _Trash([n('a'), n('b')]);
-  final c = ProviderContainer(overrides: [trashRepositoryProvider.overrideWithValue(trash), eventNotesRepositoryProvider.overrideWithValue(repo), clockProvider.overrideWithValue(() => _t0)]);
+  final c = ProviderContainer(overrides: [trashRepositoryProvider.overrideWithValue(trash), eventNotesRepositoryProvider.overrideWithValue(repo), clockProvider.overrideWithValue(() => _t0), currentRoleProvider.overrideWith(_Owner.new)]);
   addTearDown(c.dispose);
   c.listen(eventNotesProvider, (_, _) {});
   await c.read(eventNotesProvider.future);
+  c.listen(trashProvider, (_, _) {});
   await c.read(trashProvider.future);
   return (c, repo, trash);
 }
@@ -52,7 +61,7 @@ Future<(ProviderContainer, FakeEventNotesRepository, _Trash)> make({FakeEventNot
 void main() {
   test('xóa vĩnh viễn một ghi chú: gỡ liên kết của nó khỏi mọi buổi, giữ liên kết khác', () async {
     final (c, repo, _) = await make();
-    await c.read(trashProvider.notifier).purge(n('a'));
+    await c.read(trashProvider.notifier).purge(pick(c)('a'));
     expect(ids(c.read(eventNotesProvider).value!), 'b,c');
     expect(ids(await repo.load()), 'b,c');
   });
@@ -66,19 +75,19 @@ void main() {
   test('xóa vĩnh viễn lỗi: liên kết còn nguyên (khôi phục vẫn dùng được)', () async {
     final (c, repo, trash) = await make();
     trash.fail = true;
-    await expectLater(c.read(trashProvider.notifier).purge(n('a')), throwsA(isA<TrashException>()));
+    await expectLater(c.read(trashProvider.notifier).purge(pick(c)('a')), throwsA(isA<TrashException>()));
     expect(ids(await repo.load()), 'a,b,c');
   });
 
   test('gỡ liên kết lỗi không làm hỏng việc xóa vĩnh viễn', () async {
     final (c, _, _) = await make(links: _BrokenLinks());
-    await c.read(trashProvider.notifier).purge(n('a'));
+    await c.read(trashProvider.notifier).purge(pick(c)('a'));
     expect(c.read(trashProvider).value!.map((e) => e.id), ['b']);
   });
 
   test('khôi phục (không xóa hẳn) giữ liên kết', () async {
     final (c, repo, _) = await make();
-    await c.read(trashProvider.notifier).restore(n('a'));
+    await c.read(trashProvider.notifier).restore(pick(c)('a'));
     expect(ids(await repo.load()), 'a,b,c');
   });
 }
