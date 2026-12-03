@@ -11,11 +11,12 @@ import '../support/test_fonts.dart';
 
 const usage = LocalStorageUsage(dbBytes: 5767168, notes: 12, trashedNotes: 3, events: 40, tasks: 7, pendingChanges: 2);
 
-Future<void> open(WidgetTester tester, {Future<LocalStorageUsage>? future, double scale = 1}) async {
+Future<void> open(WidgetTester tester, {Future<LocalStorageUsage> Function()? make, double scale = 1}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(ProviderScope(
-    overrides: [localStorageUsageProvider.overrideWith((ref) => future ?? Future.value(usage))],
+    key: UniqueKey(),
+    overrides: [localStorageUsageProvider.overrideWith((ref) => make != null ? make() : Future.value(usage))],
     child: MaterialApp(
       theme: buildTheme(Brightness.light),
       builder: (ctx, w) => MediaQuery(data: MediaQuery.of(ctx).copyWith(textScaler: TextScaler.linear(scale)), child: w!),
@@ -50,12 +51,11 @@ void main() {
   });
 
   testWidgets('đang tải: hiện trạng thái tải; lỗi: hiện thông báo và nút thử lại', (tester) async {
-    final slow = Future<LocalStorageUsage>.delayed(const Duration(seconds: 5), () => usage);
-    await open(tester, future: slow);
+    await open(tester, make: () => Future<LocalStorageUsage>.delayed(const Duration(seconds: 5), () => usage));
     expect(find.byKey(const Key('storage-loading')), findsOneWidget);
     await tester.pump(const Duration(seconds: 6));
 
-    await open(tester, future: Future<LocalStorageUsage>.error('x'));
+    await open(tester, make: () => Future<LocalStorageUsage>.error('x'));
     expect(find.byKey(const Key('storage-error')), findsOneWidget);
     expect(find.byKey(const Key('storage-retry')), findsOneWidget);
   });
