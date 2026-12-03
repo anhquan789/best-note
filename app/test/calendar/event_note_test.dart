@@ -7,6 +7,7 @@ import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
+import 'package:best_note/data/repositories/note_documents_repository.dart';
 import 'package:best_note/features/calendar/calendar_event_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,6 +27,12 @@ class _Role extends CurrentRoleNotifier {
 
 CalendarEvent ev({String id = 'ev', String noteId = '', String? rrule}) => CalendarEvent.timed(id: id, title: 'Họp kế hoạch', startUtc: DateTime.utc(2026, 10, 26, 7), endUtc: DateTime.utc(2026, 10, 26, 8), tz: vn, noteId: noteId, rrule: rrule);
 
+/// Kho ghi chú giả mà việc tạo luôn lỗi (kịch bản `error` của bản giả chỉ làm lỗi khi ĐỌC).
+class _FailingNotes extends FakeNoteDocumentsRepository {
+  @override
+  Future<NoteDocument> create(NoteDocument draft) async => throw const DocumentException('Không tạo được ghi chú.');
+}
+
 class H {
   H(this.router, this.container, this.notes, this.calendar);
   final GoRouter router;
@@ -42,7 +49,7 @@ Future<H> open(WidgetTester tester, {CalendarEvent? event, WorkspaceRole role = 
   final calendar = FakeCalendarRepository();
   await tester.runAsync(() => calendar.createEvent(event ?? ev()));
   calendar.failSave = failSave;
-  final notes = FakeNoteDocumentsRepository(failNoteCreate ? FakeDocumentsScenario.error : FakeDocumentsScenario.normal);
+  final notes = failNoteCreate ? _FailingNotes() : FakeNoteDocumentsRepository();
   final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('Trang lịch'))),
     GoRoute(path: '/calendar/event/:id', builder: (_, s) => CalendarEventPage(eventId: s.pathParameters['id']!)),
