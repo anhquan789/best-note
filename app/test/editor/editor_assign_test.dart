@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -141,6 +143,26 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Tích hoàn thành việc').first);
     await settle(tester);
     expect(c.read(tasksProvider).value!.byId('k0')!.done, isTrue);
+  });
+
+  testWidgets('tích việc ở LỊCH → khối trong ghi chú đang mở cũng được tích (và không dội lại thành vòng lặp)', (tester) async {
+    final c = await pump(tester);
+    await tester.tap(find.byKey(const Key('assign-b5')));
+    await tester.pumpAndSettle();
+    await tapIn(tester, 'as-done');
+    await settle(tester);
+    bool b5Done() => c.read(editorProvider(const EditorArgs(noteId: 'n1'))).value!.doc.blocks.firstWhere((b) => b.id == 'b5').done;
+    expect(b5Done(), isFalse);
+    // Repository giả trễ bằng Timer: không `await` trực tiếp (sẽ treo dưới đồng hồ giả), để `settle` chạy đồng hồ.
+    unawaited(c.read(tasksProvider.notifier).toggleDone('k0'));
+    await settle(tester);
+    expect(b5Done(), isTrue);
+    expect(c.read(tasksProvider).value!.byId('k0')!.done, isTrue, reason: 'không bị đảo ngược bởi chiều kia');
+    // bỏ tích ở lịch → khối bỏ tích theo
+    unawaited(c.read(tasksProvider.notifier).toggleDone('k0'));
+    await settle(tester);
+    expect(b5Done(), isFalse);
+    expect(c.read(tasksProvider).value!.byId('k0')!.done, isFalse);
   });
 
   testWidgets('đổi chữ khối việc đã giao → tiêu đề việc trên lịch đổi theo', (tester) async {
