@@ -2,8 +2,14 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   pull_request:
+    branches: [main, staging]
+
+# Huỷ lượt chạy cũ của cùng nhánh khi có commit mới (hai agent đẩy liên tục, tránh tốn phút CI).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   # Quy trình test trước, code sau (docs/TASKS-TDD.md mục 1): script có test riêng, rồi kiểm thứ tự commit của PR.
@@ -14,9 +20,19 @@ jobs:
         with: { fetch-depth: 0 }
       - name: Test cho tool/*.sh
         run: bash tool/tests/run_all.sh
-      - name: Thứ tự commit (chỉ PR)
-        if: github.event_name == 'pull_request'
+      # PR release (staging -> main) gồm nhiều chức năng đã qua cổng này ở PR của từng chức năng nên không kiểm lại.
+      - name: Thứ tự commit (chỉ PR chức năng)
+        if: github.event_name == 'pull_request' && github.head_ref != 'staging'
         run: bash tool/tdd_guard.sh "origin/${{ github.base_ref }}"
+
+  # Nhánh feat/<tên> sửa app/lib phải kèm docs/features/<tên>/README.md và ảnh chụp (docs/GIT-FLOW.md mục 5).
+  feature-docs:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: bash tool/feature_docs_guard.sh "origin/${{ github.base_ref }}" "${{ github.head_ref }}"
 
   app:
     runs-on: ubuntu-latest
@@ -32,7 +48,7 @@ jobs:
       - run: flutter test --coverage
       # Mã mới trong app/lib/data/** và app/lib/core/utils/** phải được phủ >= 90% (chỉ PR).
       - name: Độ phủ mã mới
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && github.head_ref != 'staging'
         working-directory: .
         run: bash tool/coverage_gate.sh app/coverage/lcov.info "origin/${{ github.base_ref }}"
 
