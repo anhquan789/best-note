@@ -122,3 +122,32 @@ class TextScaleNotifier extends Notifier<int?> {
 }
 
 final textScaleProvider = NotifierProvider<TextScaleNotifier, int?>(TextScaleNotifier.new);
+
+/// Lựa chọn ngày đầu tuần: theo ngôn ngữ (vi → Thứ Hai, còn lại → Chủ Nhật) hoặc chọn rõ.
+enum FirstDayChoice { auto, monday, sunday, saturday }
+
+const _firstDayKey = 'pref.firstDay';
+
+class FirstDayChoiceNotifier extends Notifier<FirstDayChoice> {
+  @override
+  FirstDayChoice build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_firstDayKey);
+    } catch (_) {}
+    return FirstDayChoice.values.where((c) => raw is String && c.name == raw).firstOrNull ?? FirstDayChoice.auto;
+  }
+
+  void set(FirstDayChoice c) {
+    state = c;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_firstDayKey, c.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final firstDayChoiceProvider = NotifierProvider<FirstDayChoiceNotifier, FirstDayChoice>(FirstDayChoiceNotifier.new);

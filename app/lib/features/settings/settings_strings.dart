@@ -131,6 +131,14 @@ abstract final class SettingsStrings {
   static const syncRuleNone = 'Giữ lại trên máy, tự gửi khi có mạng.';
   static const syncRelated = 'Liên quan';
   static const syncCenter = 'Trung tâm đồng bộ';
+  static const regionTitle = 'Ngôn ngữ và khu vực';
+  static const regionLanguage = 'Ngôn ngữ giao diện';
+  static const regionFirstDay = 'Tuần bắt đầu từ';
+  static const regionAuto = 'Theo ngôn ngữ';
+  static const regionMonday = 'Thứ Hai';
+  static const regionSunday = 'Chủ Nhật';
+  static const regionSaturday = 'Thứ Bảy';
+  static const regionNote = 'Áp dụng cho mọi màn lịch (tháng, tuần, ngày). Sự kiện vẫn lưu theo múi giờ gốc; đổi cài đặt này không đổi giờ của sự kiện nào.';
   static const lockTitle = 'Khóa ứng dụng';
   static const lockSwitch = 'Khóa ứng dụng';
   static const lockSwitchSub = 'Hỏi Face ID, vân tay hoặc mật mã máy khi mở app.';
