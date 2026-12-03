@@ -35,8 +35,9 @@ class SyncCoordinator {
   final DateTime Function() now;
   final SyncScheduler scheduler;
   final Duration debounce;
-  // ignore: unused_field (stub: dùng ở bước cài đặt)
+  /// Chính sách đồng bộ hiện hành (chỉ Wi-Fi, tiết kiệm dữ liệu, tạm dừng...). Chặn thì thay đổi vẫn nằm trong hàng đợi, chờ tới khi được phép.
   final SyncGate Function() _gate;
+  bool get _allowed => _gate() == SyncGate.allow;
 
   bool _online, _disposed = false, _again = false;
   Future<SyncReport?>? _running;
@@ -72,6 +73,10 @@ class SyncCoordinator {
   /// Gọi sau mỗi lần ghi cục bộ (đã xếp thao tác vào outbox).
   void onLocalWrite() {
     if (_disposed || !_online) return;
+    if (!_allowed) {
+      unawaited(refresh()); // giữ lại, chờ chính sách cho phép
+      return;
+    }
     if (_running != null) _again = true;
     _debounce?.cancel();
     _debounce = scheduler.schedule(debounce, () => unawaited(_run()));
@@ -92,7 +97,16 @@ class SyncCoordinator {
   }
 
   /// Gọi khi chính sách đồng bộ hoặc loại mạng đổi.
-  void onPolicyChanged() => throw UnimplementedError();
+  void onPolicyChanged() {
+    if (_disposed) return;
+    _debounce?.cancel();
+    _retry?.cancel();
+    if (_online && _allowed) {
+      unawaited(_run());
+    } else {
+      unawaited(refresh());
+    }
+  }
 
   void onAppResumed() {
     if (_disposed || !_online) return;
@@ -103,11 +117,15 @@ class SyncCoordinator {
   Future<SyncReport?> syncNow() async {
     if (_disposed || !_online) return null;
     await db.outbox.clearBackoff();
-    return _run();
+    return _run(force: true); // người dùng chủ động bấm: bỏ qua chính sách
   }
 
-  Future<SyncReport?> _run() {
+  Future<SyncReport?> _run({bool force = false}) {
     if (_disposed || !_online) return Future.value();
+    if (!force && !_allowed) {
+      unawaited(refresh());
+      return Future.value();
+    }
     if (_running != null) {
       _again = true;
       return _running!;
