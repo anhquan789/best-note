@@ -6,17 +6,54 @@ enum NetworkKind { wifi, cellular, none }
 /// Loại dữ liệu cần gửi: chữ (nhẹ) hay ảnh/tệp lớn.
 enum PayloadKind { text, attachment }
 
-/// Kết quả quyết định: gửi ngay, hay chờ (mọi thay đổi vẫn được giữ trên máy).
+/// Kết quả quyết định: gửi ngay, hay chờ (mọi thay đổi vẫn được giữ trên máy, không bao giờ mất).
 enum SyncGate { allow, waitOnline, waitWifi, paused }
 
 /// Cài đặt đồng bộ (SCR-SET-SYNC). Bất biến.
 class SyncSettings {
   const SyncSettings({this.wifiOnly = false, this.lowData = false, this.pausedUntil});
   final bool wifiOnly, lowData;
+
+  /// Tạm dừng đồng bộ tới thời điểm này (UTC); null hoặc đã qua = không tạm dừng.
   final DateTime? pausedUntil;
 
-  String toJsonString() => throw UnimplementedError();
-  static SyncSettings tryParse(String? s) => throw UnimplementedError();
+  SyncSettings copyWith({bool? wifiOnly, bool? lowData, DateTime? pausedUntil, bool clearPause = false}) =>
+      SyncSettings(wifiOnly: wifiOnly ?? this.wifiOnly, lowData: lowData ?? this.lowData, pausedUntil: clearPause ? null : (pausedUntil ?? this.pausedUntil));
+
+  bool isPaused(DateTime now) => pausedUntil != null && now.isBefore(pausedUntil!);
+
+  String toJsonString() => jsonEncode({'wifiOnly': wifiOnly, 'lowData': lowData, 'pausedUntil': pausedUntil?.toUtc().toIso8601String()});
+
+  /// Đọc khoan dung: hỏng/sai kiểu thì dùng mặc định từng trường.
+  static SyncSettings tryParse(String? s) {
+    if (s == null) return const SyncSettings();
+    try {
+      final v = jsonDecode(s);
+      if (v is! Map) return const SyncSettings();
+      final p = v['pausedUntil'];
+      return SyncSettings(
+        wifiOnly: v['wifiOnly'] == true,
+        lowData: v['lowData'] == true,
+        pausedUntil: p is String ? DateTime.tryParse(p)?.toUtc() : null,
+      );
+    } catch (_) {
+      return const SyncSettings();
+    }
+  }
 }
 
-SyncGate decideSync(SyncSettings s, NetworkKind network, PayloadKind kind, {required DateTime now}) => throw UnimplementedError();
+/// Quyết định gửi hay chờ. Thứ tự: đang tạm dừng (ý người dùng) → không mạng → quy tắc trên mạng di động
+/// ("Chỉ Wi-Fi" thắng "Tiết kiệm dữ liệu"; tiết kiệm dữ liệu chỉ giữ lại ảnh/tệp lớn) → Wi-Fi gửi hết.
+SyncGate decideSync(SyncSettings s, NetworkKind network, PayloadKind kind, {required DateTime now}) {
+  if (s.isPaused(now)) return SyncGate.paused;
+  switch (network) {
+    case NetworkKind.none:
+      return SyncGate.waitOnline;
+    case NetworkKind.wifi:
+      return SyncGate.allow;
+    case NetworkKind.cellular:
+      if (s.wifiOnly) return SyncGate.waitWifi;
+      if (s.lowData && kind == PayloadKind.attachment) return SyncGate.waitWifi;
+      return SyncGate.allow;
+  }
+}
