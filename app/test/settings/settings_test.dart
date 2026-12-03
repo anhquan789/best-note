@@ -171,4 +171,16 @@ void main() {
       expect(tester.getSize(find.ancestor(of: f, matching: find.byType(Container)).first).height, greaterThanOrEqualTo(44));
     }
   });
+
+  testWidgets('cài đặt nhanh "Chữ lớn": bật đặt cỡ chữ 130%, bấm lại về 100%, đúng trạng thái bật/tắt', (tester) async {
+    final c = await pump(tester, const SettingsPage());
+    expect(c.read(textScaleProvider), 100);
+    await tester.tap(find.text('Chữ lớn').first);
+    await tester.pump();
+    expect(c.read(textScaleProvider), 130);
+    expect(find.text('Màn này sẽ có ở bước sau'), findsNothing);
+    await tester.tap(find.text('Chữ lớn').first);
+    await tester.pump();
+    expect(c.read(textScaleProvider), 100);
+  });
 }
