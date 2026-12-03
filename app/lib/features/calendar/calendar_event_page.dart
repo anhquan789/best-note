@@ -15,7 +15,12 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/calendar_event.dart';
+import '../../core/utils/ids.dart';
+import '../../data/meeting/meeting_notes.dart';
 import '../../data/providers/calendar_providers.dart';
+import '../../data/providers/editor_providers.dart';
+import '../../data/providers/members_providers.dart';
+import '../../data/repositories/note_documents_repository.dart';
 import '../../data/repositories/calendar_repository.dart';
 import '../../data/calendar/recurrence_edit.dart';
 import 'calendar_strings.dart';
@@ -72,7 +77,7 @@ class CalendarEventPage extends ConsumerWidget {
         actions: [PillButton(label: CalendarStrings.back, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
       );
     } else {
-      body = _Body(event: view!, tz: tz, labels: labels, canEdit: canEdit, onNote: () => toast(CalendarStrings.noteSoon));
+      body = _Body(event: view!, tz: tz, labels: labels, canEdit: canEdit);
     }
 
     return Scaffold(
@@ -251,12 +256,11 @@ class _MoreMenu extends StatelessWidget {
 }
 
 class _Body extends ConsumerWidget {
-  const _Body({required this.event, required this.tz, required this.labels, required this.canEdit, required this.onNote});
+  const _Body({required this.event, required this.tz, required this.labels, required this.canEdit});
   final CalendarEvent event;
   final String tz;
   final CalendarLabels labels;
   final bool canEdit;
-  final VoidCallback onNote;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -372,24 +376,7 @@ class _Body extends ConsumerWidget {
           ]),
         ),
       ]),
-      if (event.noteId.isNotEmpty)
-        Semantics(
-          button: true,
-          label: CalendarStrings.openNote,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onNote,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 64),
-              margin: const EdgeInsets.only(top: 16),
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
-              child: Row(children: [AppIcon('note', color: t.primary), const SizedBox(width: 12), Expanded(child: Text(CalendarStrings.openNote, style: ts(t.primary, 16, w: FontWeight.w700)))]),
-            ),
-          ),
-        )
-      else
-        section([Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12), child: Text(CalendarStrings.noNote, style: ts(t.ink3, 14)))]),
+      _NoteSection(eventId: event.id, hasNote: event.noteId.isNotEmpty, noteId: event.noteId, canEdit: canEdit),
       if (!canEdit) Padding(padding: const EdgeInsets.only(top: 16), child: NoteBox(icon: 'lock', text: CalendarStrings.viewOnlyEvent)),
     ]);
   }
@@ -483,6 +470,76 @@ class _Strip extends StatelessWidget {
           }),
         if (scope != EditScope.thisOnly) Text('…', style: ts(t.danger, 12, w: FontWeight.w700)),
       ]),
+    );
+  }
+}
+
+/// Ghi chú của sự kiện: có thì mở, chưa có thì người sửa được tạo "tờ họp" (khung Chương trình / Ghi chú / Việc cần làm) và gắn vào sự kiện.
+/// Sự kiện lặp có một tờ cho CẢ CHUỖI (ghi chú theo từng lần xảy ra cần bảng liên kết riêng, chưa làm). Chưa có mang việc chưa xong từ buổi trước.
+class _NoteSection extends ConsumerStatefulWidget {
+  const _NoteSection({required this.eventId, required this.hasNote, required this.noteId, required this.canEdit});
+  final String eventId, noteId;
+  final bool hasNote, canEdit;
+
+  @override
+  ConsumerState<_NoteSection> createState() => _NoteSectionState();
+}
+
+class _NoteSectionState extends ConsumerState<_NoteSection> {
+  bool _busy = false;
+
+  Future<void> _create() async {
+    if (_busy) return;
+    final series = ref.read(calendarProvider).asData?.value.eventById(widget.eventId);
+    if (series == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
+    setState(() => _busy = true);
+    try {
+      final record = buildMeetingNote(series, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
+      final saved = await ref.read(noteDocumentsRepositoryProvider).create(record.doc.copyWith(revision: 0));
+      await ref.read(calendarProvider.notifier).edit(series.copyWith(noteId: saved.id));
+      if (!mounted) return;
+      router.push('/notes/edit/${saved.id}');
+    } on DocumentException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } on CalendarException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } catch (_) {
+      messenger.showSnackBar(const SnackBar(content: Text(CalendarStrings.noteCreateFailed)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget card(String key, String label, String icon, VoidCallback? onTap) => Semantics(
+          button: true,
+          enabled: onTap != null,
+          excludeSemantics: true,
+          label: label,
+          child: GestureDetector(
+            key: Key(key),
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 64),
+              margin: const EdgeInsets.only(top: 16),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+              child: Row(children: [AppIcon(icon, color: t.primary), const SizedBox(width: 12), Expanded(child: Text(label, style: ts(t.primary, 16, w: FontWeight.w700)))]),
+            ),
+          ),
+        );
+    if (widget.hasNote) return card('event-note-open', CalendarStrings.openNote, 'note', () => context.push('/notes/edit/${widget.noteId}'));
+    if (widget.canEdit) return card('event-note-create', _busy ? CalendarStrings.noteCreating : CalendarStrings.createNote, 'plus', _busy ? null : _create);
+    return Container(
+      margin: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+      child: Text(CalendarStrings.noNote, style: ts(t.ink3, 14)),
     );
   }
 }

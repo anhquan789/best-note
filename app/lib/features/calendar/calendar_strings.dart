@@ -209,4 +209,9 @@ abstract final class CalendarStrings {
   static const deniedNote = 'Tên các mục có thể khác chút tùy phiên bản hệ điều hành.';
   static const deniedOpen = 'Mở Cài đặt';
   static const deniedStillOff = 'Thông báo vẫn đang tắt. Hãy bật rồi quay lại app.';
+
+  // Ghi chú sự kiện
+  static const createNote = 'Tạo ghi chú họp';
+  static const noteCreating = 'Đang tạo…';
+  static const noteCreateFailed = 'Không tạo được ghi chú. Kiểm tra mạng rồi thử lại.';
 }
