@@ -5,6 +5,7 @@ import '../../data/providers/app_lock_providers.dart';
 import '../../data/security/app_lock.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
+import 'app_lock_strings.dart';
 import 'app_widgets.dart';
 
 /// Lớp khóa ứng dụng bọc cả app: vào nền là che nội dung NGAY (trước khi hệ điều hành chụp ảnh đa nhiệm); quay lại quá thời gian chờ thì khóa
@@ -61,9 +62,9 @@ class _AppLockGateState extends ConsumerState<AppLockGate> with WidgetsBindingOb
   }
 
   String? _error(UnlockResult? r, DateTime? retry) => switch (r) {
-        UnlockResult.failed => 'Xác thực chưa thành công. Hãy thử lại.',
-        UnlockResult.tooManyAttempts => 'Thử sai quá nhiều lần. Hãy đợi một lúc rồi thử lại.',
-        UnlockResult.unavailable => 'Thiết bị chưa bật khóa màn hình hoặc sinh trắc học.',
+        UnlockResult.failed => AppLockStrings.failed,
+        UnlockResult.tooManyAttempts => AppLockStrings.tooMany,
+        UnlockResult.unavailable => AppLockStrings.unavailable,
         _ => null,
       };
 
@@ -88,15 +89,15 @@ class _AppLockGateState extends ConsumerState<AppLockGate> with WidgetsBindingOb
               ? Column(mainAxisSize: MainAxisSize.min, children: [
                   Container(width: 72, height: 72, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rXl)), child: AppIcon('lock', size: 32, color: t.primary)),
                   const SizedBox(height: 16),
-                  Semantics(header: true, child: Text('Ứng dụng đã khóa', textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800))),
+                  Semantics(header: true, child: Text(AppLockStrings.lockedTitle, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800))),
                   const SizedBox(height: 8),
-                  Text('Xác thực để tiếp tục xem ghi chú.', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+                  Text(AppLockStrings.lockedSub, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
                   if (err != null) ...[
                     const SizedBox(height: 12),
                     Text(err, key: const Key('app-lock-error'), textAlign: TextAlign.center, style: ts(t.danger, 14, w: FontWeight.w700)),
                   ],
                   const SizedBox(height: 24),
-                  PillButton(key: const Key('app-lock-unlock'), label: _busy ? 'Đang xác thực…' : 'Mở khóa', leading: 'unlock', onTap: _busy ? null : _unlock),
+                  PillButton(key: const Key('app-lock-unlock'), label: _busy ? AppLockStrings.authenticating : AppLockStrings.unlock, leading: 'unlock', onTap: _busy ? null : _unlock),
                 ])
               : const SizedBox.shrink(),
           ),
