@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/services/connectivity_service.dart';
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../db/outbox_op.dart';
@@ -17,6 +18,14 @@ import '../sync/sync_engine.dart';
 import '../sync/timer_scheduler.dart';
 import '../sync/unconfigured_gateway.dart';
 import 'database_providers.dart';
+
+/// Loại mạng hiện tại (Wi-Fi / di động / không có).
+class NetworkKindNotifier extends Notifier<NetworkKind> {
+  @override
+  NetworkKind build() => throw UnimplementedError();
+}
+
+final networkKindProvider = NotifierProvider<NetworkKindNotifier, NetworkKind>(NetworkKindNotifier.new);
 
 /// Cổng tới máy chủ. TODO(M1): `FirestoreRemoteGateway` sau khi chủ dự án gửi `firebase_options`; tới lúc đó dùng cổng "chưa kết nối".
 final remoteGatewayProvider = Provider<RemoteGateway>((ref) => UnconfiguredRemoteGateway());
