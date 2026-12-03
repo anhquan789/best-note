@@ -46,3 +46,16 @@ class AppEnv {
 
 /// Môi trường đang chạy. `main_<flavor>.dart` ghi đè; test dùng mặc định.
 final appEnvProvider = Provider<AppEnv>((ref) => AppEnv.fromDefine());
+
+/// Thông tin bản dựng để hiện ở "Về ứng dụng" và kèm khi báo lỗi.
+/// TODO: đọc từ package_info_plus khi thêm phụ thuộc; hiện khớp `pubspec.yaml` (version: 1.0.0+1).
+@immutable
+class AppInfo {
+  const AppInfo({required this.version, required this.build, required this.platform});
+  final String version, build, platform;
+
+  /// "1.0.0 (1)".
+  String get label => '$version ($build)';
+}
+
+final appInfoProvider = Provider<AppInfo>((ref) => AppInfo(version: '1.0.0', build: '1', platform: defaultTargetPlatform.name));
