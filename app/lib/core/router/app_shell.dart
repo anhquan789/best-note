@@ -63,9 +63,11 @@ class _NavItem extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: SizedBox(
-          height: 56,
+        child: ConstrainedBox(
+          // Cao tối thiểu 56 và nở theo cỡ chữ (nhãn 12sp ở 200% cao hơn 24sp), không cố định để không tràn.
+          constraints: const BoxConstraints(minHeight: 56),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
@@ -76,7 +78,7 @@ class _NavItem extends StatelessWidget {
                 child: AppIcon(icon, color: active ? t.primary : t.ink3),
               ),
               const SizedBox(height: 2),
-              Text(label, style: TextStyle(color: active ? t.ink : t.ink3, fontSize: 12, fontWeight: FontWeight.w600, height: 1.45)),
+              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: active ? t.ink : t.ink3, fontSize: 12, fontWeight: FontWeight.w600, height: 1.45)),
             ],
           ),
         ),
