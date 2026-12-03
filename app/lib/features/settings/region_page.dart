@@ -23,8 +23,15 @@ class RegionPage extends ConsumerWidget {
     FirstDayChoice.saturday: SettingsStrings.regionSaturday,
   };
 
+  static const _timeLabels = {
+    TimeFormatChoice.auto: SettingsStrings.regionAuto,
+    TimeFormatChoice.h24: SettingsStrings.regionTime24,
+    TimeFormatChoice.h12: SettingsStrings.regionTime12,
+  };
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final timeChoice = ref.watch(timeFormatChoiceProvider);
     final t = context.tokens;
     final choice = ref.watch(firstDayChoiceProvider);
     final first = ref.watch(firstDayProvider);
@@ -88,6 +95,29 @@ class RegionPage extends ConsumerWidget {
               Expanded(child: Text(labels.dowShort(weekdayOfColumn(i, firstDay: first)), key: Key('region-dow-$i'), textAlign: TextAlign.center, style: ts(i == 0 ? t.primary : t.ink2, 14, w: FontWeight.w700))),
           ]),
         ),
+        head(SettingsStrings.regionTimeFormat),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final o in TimeFormatChoice.values)
+            Semantics(
+              button: true,
+              selected: timeChoice == o,
+              label: _timeLabels[o],
+              excludeSemantics: true,
+              child: GestureDetector(
+                key: Key('region-time-${o.name}'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => ref.read(timeFormatChoiceProvider.notifier).set(o),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(color: timeChoice == o ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                  child: Center(widthFactor: 1, child: Text(_timeLabels[o]!, style: ts(timeChoice == o ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
+                ),
+              ),
+            ),
+        ]),
+        const SizedBox(height: 8),
+        Text('${SettingsStrings.regionExample} ${labels.hm(DateTime(2026, 12, 3, 14, 30))}', key: const Key('region-time-example'), style: ts(t.ink2, 14)),
         const SizedBox(height: 12),
         Text(SettingsStrings.regionNote, style: ts(t.ink3, 12, h: 1.5)),
       ]),

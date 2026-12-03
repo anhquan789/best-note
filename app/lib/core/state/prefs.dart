@@ -151,3 +151,32 @@ class FirstDayChoiceNotifier extends Notifier<FirstDayChoice> {
 }
 
 final firstDayChoiceProvider = NotifierProvider<FirstDayChoiceNotifier, FirstDayChoice>(FirstDayChoiceNotifier.new);
+
+/// Lựa chọn định dạng giờ: theo ngôn ngữ (English → 12 giờ, còn lại → 24 giờ), 24 giờ, hoặc 12 giờ.
+enum TimeFormatChoice { auto, h24, h12 }
+
+const _timeFormatKey = 'pref.timeFormat';
+
+class TimeFormatChoiceNotifier extends Notifier<TimeFormatChoice> {
+  @override
+  TimeFormatChoice build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_timeFormatKey);
+    } catch (_) {}
+    return TimeFormatChoice.values.where((c) => raw is String && c.name == raw).firstOrNull ?? TimeFormatChoice.auto;
+  }
+
+  void set(TimeFormatChoice c) {
+    state = c;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_timeFormatKey, c.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final timeFormatChoiceProvider = NotifierProvider<TimeFormatChoiceNotifier, TimeFormatChoice>(TimeFormatChoiceNotifier.new);

@@ -69,4 +69,11 @@ final firstDayProvider = Provider<int>((ref) => switch (ref.watch(firstDayChoice
       FirstDayChoice.auto => ref.watch(localeProvider).languageCode == 'vi' ? DateTime.monday : DateTime.sunday,
     });
 
-final calendarLabelsProvider = Provider<CalendarLabels>((ref) => CalendarLabels(ref.watch(localeProvider)));
+/// Giờ 24 giờ hay 12 giờ.
+final use24HourProvider = Provider<bool>((ref) => switch (ref.watch(timeFormatChoiceProvider)) {
+      TimeFormatChoice.h24 => true,
+      TimeFormatChoice.h12 => false,
+      TimeFormatChoice.auto => ref.watch(localeProvider).languageCode != 'en',
+    });
+
+final calendarLabelsProvider = Provider<CalendarLabels>((ref) => CalendarLabels(ref.watch(localeProvider), use24h: ref.watch(use24HourProvider)));
