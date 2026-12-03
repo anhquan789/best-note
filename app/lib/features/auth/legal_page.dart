@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/env/app_env.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
@@ -9,12 +11,12 @@ import '../../core/theme/app_motion.dart';
 
 /// SCR-AUTH-LEGAL — Quyền riêng tư / Điều khoản / Hỗ trợ, có mục lục và thanh tiến độ đọc.
 /// Nội dung là bản nháp minh họa (pháp lý chốt sau: T701/T702). Chưa làm trạng thái ngoại tuyến.
-class LegalPage extends StatefulWidget {
+class LegalPage extends ConsumerStatefulWidget {
   const LegalPage({super.key, this.initialTab = 'privacy'});
   final String initialTab;
 
   @override
-  State<LegalPage> createState() => _LegalPageState();
+  ConsumerState<LegalPage> createState() => _LegalPageState();
 }
 
 class _Sec {
@@ -44,7 +46,7 @@ const _secs = <String, List<_Sec>>{
   ],
 };
 
-class _LegalPageState extends State<LegalPage> {
+class _LegalPageState extends ConsumerState<LegalPage> {
   late String _tab = _tabs.any((e) => e.$1 == widget.initialTab) ? widget.initialTab : 'privacy';
   final _scroll = ScrollController();
   final _tocScroll = ScrollController();
@@ -229,7 +231,7 @@ class _LegalPageState extends State<LegalPage> {
                       Text(s.title, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.3)),
                       const SizedBox(height: 8),
                       Text(s.body, style: ts(t.ink2, 16, h: 1.65)),
-                      if (s.id == 's1') ...[const SizedBox(height: 12), _contact(t)],
+                      if (s.id == 's1') ...[const SizedBox(height: 12), _contact(t, ref.watch(appEnvProvider).supportEmail)],
                     ]),
                   ),
                 const SizedBox(height: 24),
@@ -243,11 +245,12 @@ class _LegalPageState extends State<LegalPage> {
     );
   }
 
-  Widget _contact(AppTokens t) => Container(
+  Widget _contact(AppTokens t, String? email) => Container(
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (email != null) ...[
           Row(children: [
             Container(
               width: 40,
@@ -259,14 +262,15 @@ class _LegalPageState extends State<LegalPage> {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('support@teamnotes.example', style: ts(t.ink, 16, w: FontWeight.w800)),
-                Text('Địa chỉ giả — chờ tên miền thật (O-04)', style: ts(t.ink3, 12)),
+                Text(email, style: ts(t.ink, 16, w: FontWeight.w800)),
+                Text('Địa chỉ thử — chờ tên miền thật (O-04)', style: ts(t.ink3, 12)),
               ]),
             ),
           ]),
           const SizedBox(height: 16),
+          ],
           Wrap(spacing: 8, runSpacing: 8, children: [
-            PillButton(label: 'Gửi email', leading: 'mail', small: true, height: 44, expand: false, onTap: () => _toast('Mở ứng dụng email (giả lập)')),
+            if (email != null) PillButton(label: 'Gửi email', leading: 'mail', small: true, height: 44, expand: false, onTap: () => _toast('Mở ứng dụng email (giả lập)')),
             PillButton(
               label: 'Sao chép phiên bản: v1.0.0 (100)',
               kind: BtnKind.tonal,
