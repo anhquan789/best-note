@@ -34,8 +34,19 @@ void main() {
   setUpAll(loadTestFonts);
 
   group('textScaleProvider', () {
-    test('mặc định 100%', () async {
-      expect((await container()).read(textScaleProvider), 100);
+    test('mặc định là "theo hệ thống" (null): không ghi đè cỡ chữ của máy', () async {
+      expect((await container()).read(textScaleProvider), isNull);
+    });
+
+    test('useSystem bỏ lựa chọn riêng và xóa giá trị đã lưu', () async {
+      final c = await container();
+      c.read(textScaleProvider.notifier).set(150);
+      expect(c.read(textScaleProvider), 150);
+      c.read(textScaleProvider.notifier).useSystem();
+      expect(c.read(textScaleProvider), isNull);
+      await Future<void>.delayed(Duration.zero);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.containsKey('pref.textScale'), isFalse);
     });
 
     test('set làm tròn về bội của 5 và kẹp trong 85–200', () async {
@@ -62,7 +73,7 @@ void main() {
     });
 
     test('giá trị đã lưu hỏng hoặc ngoài khoảng thì về 100% (hoặc kẹp), không ném lỗi', () async {
-      expect((await container({'pref.textScale': 'abc'})).read(textScaleProvider), 100);
+      expect((await container({'pref.textScale': 'abc'})).read(textScaleProvider), isNull);
       expect((await container({'pref.textScale': 5})).read(textScaleProvider), 85);
       expect((await container({'pref.textScale': 999})).read(textScaleProvider), 200);
     });
@@ -80,6 +91,33 @@ void main() {
       c.read(textScaleProvider.notifier).set(200);
       await tester.pump();
       expect(MediaQuery.textScalerOf(inner).scale(10), 20);
+    });
+  });
+
+  group('TextScaleScope và cỡ chữ hệ thống', () {
+    Future<double> effective(WidgetTester tester, ProviderContainer c, double system) async {
+      late BuildContext inner;
+      await tester.pumpWidget(host(c, TextScaleScope(child: Builder(builder: (ctx) {
+        inner = ctx;
+        return const SizedBox();
+      })), systemScale: system));
+      return MediaQuery.textScalerOf(inner).scale(10) / 10;
+    }
+
+    testWidgets('chưa chọn gì: giữ nguyên cỡ chữ của máy (hệ thống 130% vẫn 130%)', (tester) async {
+      expect(await effective(tester, await container(), 1.3), closeTo(1.3, 1e-9));
+    });
+
+    testWidgets('chọn 100% thì là 100% dù máy đặt 130% (thay thế, màn hình nói rõ điều đó)', (tester) async {
+      expect(await effective(tester, await container({'pref.textScale': 100}), 1.3), closeTo(1.0, 1e-9));
+    });
+
+    testWidgets('chọn 200% khi máy 130% thì 200%; giá trị số cũ vẫn đọc được', (tester) async {
+      expect(await effective(tester, await container({'pref.textScale': 200}), 1.3), closeTo(2.0, 1e-9));
+    });
+
+    testWidgets('cỡ chữ máy vượt 200% và chưa chọn gì: không bị cắt bớt', (tester) async {
+      expect(await effective(tester, await container(), 2.5), closeTo(2.5, 1e-9));
     });
   });
 
@@ -121,10 +159,29 @@ void main() {
       s.onChanged!(170);
       await tester.pump();
       expect(value(tester), '170%');
-      expect(c.read(textScaleProvider), 100, reason: 'chưa nhả tay');
+      expect(c.read(textScaleProvider), isNull, reason: 'chưa nhả tay');
       tester.widget<Slider>(find.byKey(const Key('text-size-slider'))).onChangeEnd!(170);
       await tester.pump();
       expect(c.read(textScaleProvider), 170);
+    });
+
+    testWidgets('có lựa chọn "Theo hệ thống": đang chọn khi chưa đặt riêng, hiện cỡ chữ của máy; chọn lại thì bỏ cỡ riêng', (tester) async {
+      final c = await container();
+      await open(tester, c, systemScale: 1.3);
+      expect(value(tester), '130%', reason: 'hiện cỡ chữ đang theo máy');
+      expect(find.byKey(const Key('text-size-source')), findsOneWidget);
+      for (final p in [85, 100, 115, 130, 150, 175, 200]) {
+        expect(find.byKey(Key('text-size-preset-$p')), findsOneWidget);
+      }
+      final sysSel = tester.widget<Semantics>(find.descendant(of: find.byKey(const Key('text-size-system')), matching: find.byType(Semantics)).first);
+      expect(sysSel.properties.selected, isTrue);
+      await tester.tap(find.byKey(const Key('text-size-preset-175')));
+      await tester.pump();
+      expect(c.read(textScaleProvider), 175);
+      await tester.tap(find.byKey(const Key('text-size-system')));
+      await tester.pump();
+      expect(c.read(textScaleProvider), isNull);
+      expect(value(tester), '130%');
     });
 
     testWidgets('mức đang chọn có trạng thái selected cho trình đọc màn hình; nút đủ 44dp', (tester) async {

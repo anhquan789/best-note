@@ -172,15 +172,15 @@ void main() {
     }
   });
 
-  testWidgets('cài đặt nhanh "Chữ lớn": bật đặt cỡ chữ 130%, bấm lại về 100%, đúng trạng thái bật/tắt', (tester) async {
+  testWidgets('cài đặt nhanh "Chữ lớn": bật đặt cỡ chữ 130%, bấm lại về theo hệ thống, đúng trạng thái bật/tắt', (tester) async {
     final c = await pump(tester, const SettingsPage());
-    expect(c.read(textScaleProvider), 100);
+    expect(c.read(textScaleProvider), isNull);
     await tester.tap(find.text('Chữ lớn').first);
     await tester.pump();
     expect(c.read(textScaleProvider), 130);
     expect(find.text('Màn này sẽ có ở bước sau'), findsNothing);
     await tester.tap(find.text('Chữ lớn').first);
     await tester.pump();
-    expect(c.read(textScaleProvider), 100);
+    expect(c.read(textScaleProvider), isNull, reason: 'tắt = về theo cỡ chữ của máy');
   });
 }
