@@ -174,6 +174,12 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       unawaited(ref.read(tasksProvider.notifier).syncFromNote(d).then<void>((_) {}, onError: (Object _) {}));
     });
 
+    // Tích/bỏ tích việc ở LỊCH thì khối tương ứng trong ghi chú đang mở theo (chỉ trạng thái xong; chiều ngược lại ở trên). Không dội lại: đã khớp thì không đổi.
+    ref.listen(tasksProvider, (_, next) {
+      final list = next.asData?.value.tasks;
+      if (list != null && ref.read(editorProvider(widget.args)).hasValue) notifier.applyLinkedTasks(list);
+    });
+
     Widget? body;
     if (st.isLoading && !st.hasValue) {
       body = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());

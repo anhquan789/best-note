@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -151,12 +153,13 @@ void main() {
     await settle(tester);
     bool b5Done() => c.read(editorProvider(const EditorArgs(noteId: 'n1'))).value!.doc.blocks.firstWhere((b) => b.id == 'b5').done;
     expect(b5Done(), isFalse);
-    await c.read(tasksProvider.notifier).toggleDone('k0');
+    // Repository giả trễ bằng Timer: không `await` trực tiếp (sẽ treo dưới đồng hồ giả), để `settle` chạy đồng hồ.
+    unawaited(c.read(tasksProvider.notifier).toggleDone('k0'));
     await settle(tester);
     expect(b5Done(), isTrue);
     expect(c.read(tasksProvider).value!.byId('k0')!.done, isTrue, reason: 'không bị đảo ngược bởi chiều kia');
     // bỏ tích ở lịch → khối bỏ tích theo
-    await c.read(tasksProvider.notifier).toggleDone('k0');
+    unawaited(c.read(tasksProvider.notifier).toggleDone('k0'));
     await settle(tester);
     expect(b5Done(), isFalse);
     expect(c.read(tasksProvider).value!.byId('k0')!.done, isFalse);

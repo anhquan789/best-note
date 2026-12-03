@@ -115,9 +115,25 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     _timer = Timer(autosaveDelay, _saveNow);
   }
 
-  /// Đẩy trạng thái xong và tên của các việc đã giao từ ghi chú này (trên lịch) vào khối tương ứng; trả số khối đã đổi.
-  /// Không đổi gì (đã khớp, việc của ghi chú khác, khối mất) thì không lưu; người không sửa được thì bỏ qua.
-  int applyLinkedTasks(List<DayTask> tasks) => throw UnimplementedError();
+  /// Đẩy trạng thái XONG của các việc đã giao từ ghi chú này (trên lịch) vào khối việc tương ứng; trả số khối đã đổi.
+  /// Chỉ trạng thái xong: chữ của khối thuộc về ghi chú (lịch không có chỗ đổi tên, và ghi đè chữ đang gõ là nguy hiểm).
+  /// Không đổi gì (đã khớp, việc của ghi chú khác, việc tự do, khối mất hoặc không còn là khối việc) thì không lưu; người không sửa được thì bỏ qua.
+  int applyLinkedTasks(List<DayTask> tasks) {
+    if (!ref.read(currentRoleProvider).canEdit) return 0;
+    final cur = state.asData?.value;
+    if (cur == null) return 0;
+    final doneById = <String, bool>{for (final t in tasks) if (t.noteId == cur.doc.id && t.blockId.isNotEmpty) t.blockId: t.done};
+    var changed = 0;
+    final blocks = [
+      for (final b in cur.doc.blocks)
+        if (b.kind == DocBlockKind.task && doneById[b.id] != null && doneById[b.id] != b.done) ...[b.copyWith(done: doneById[b.id]), ] else b,
+    ];
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].done != cur.doc.blocks[i].done) changed++;
+    }
+    if (changed > 0) _change(cur.doc.copyWith(blocks: blocks));
+    return changed;
+  }
 
   void setTitle(String v) => _change(_s.doc.copyWith(title: v));
 

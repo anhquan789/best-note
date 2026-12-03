@@ -67,12 +67,12 @@ void main() {
     expect(st(c).save, SaveStatus.saved);
   });
 
-  test('đổi tên việc trên lịch → chữ của khối đổi theo; nhiều việc cùng lúc', () async {
+  test('chỉ trạng thái xong đi theo chiều lịch → ghi chú; chữ của khối là của ghi chú (không bị tên việc ghi đè, tránh phá chữ đang gõ); nhiều việc cùng lúc', () async {
     final (c, _, n) = await open();
-    expect(n.applyLinkedTasks([task('t1', title: 'Gửi báo giá v2'), task('t2', done: true, title: 'Chốt lịch 28/10')]), 2);
+    expect(n.applyLinkedTasks([task('t1', title: 'Tên cũ trên lịch'), task('t2', done: true, title: 'Chốt lịch 28/10')]), 1);
     final b = {for (final x in st(c).doc.blocks) x.id: x};
-    expect((b['t1']!.text, b['t1']!.done), ('Gửi báo giá v2', false));
-    expect((b['t2']!.text, b['t2']!.done), ('Chốt lịch 28/10', true));
+    expect((b['t1']!.text, b['t1']!.done), ('Gửi báo giá', false));
+    expect((b['t2']!.text, b['t2']!.done), ('Chốt lịch', true));
   });
 
   test('việc của ghi chú khác, việc tự do, khối đã mất hoặc không còn là việc: không đổi gì, không lưu', () async {
@@ -88,7 +88,7 @@ void main() {
   test('đã khớp sẵn: không đổi, không lưu (không dội lại vòng đồng bộ)', () async {
     final (c, repo, n) = await open();
     final before = st(c).doc;
-    expect(n.applyLinkedTasks([task('t1', title: 'Gửi báo giá'), task('t2', title: 'Chốt lịch')]), 0);
+    expect(n.applyLinkedTasks([task('t1'), task('t2')]), 0);
     expect(identical(st(c).doc, before), isTrue);
     await wait();
     expect(repo.saved, isEmpty);
