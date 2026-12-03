@@ -108,30 +108,27 @@ void main() {
     });
   });
 
-  testWidgets('tạo nhanh dùng thời lượng mặc định đã chọn', (tester) async {
+  testWidgets('tạo nhanh dùng thời lượng mặc định đã chọn (đọc từ tùy chọn đã lưu)', (tester) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    final c = await make();
-    c.read(defaultEventDurationProvider.notifier).set(90);
-    final repo = FakeCalendarRepository();
-    late ProviderContainer inner;
-    await tester.pumpWidget(UncontrolledProviderScope(
-      container: c,
-      child: ProviderScope(
-        overrides: [
-          calendarRepositoryProvider.overrideWithValue(repo),
-          clockProvider.overrideWithValue(() => DateTime(2026, 10, 26, 10, 40)),
-          currentRoleProvider.overrideWith(_Role.new),
-        ],
-        child: MaterialApp(
-          theme: buildTheme(Brightness.light),
-          home: Scaffold(
-            body: Builder(builder: (context) {
-              inner = ProviderScope.containerOf(context);
-              inner.listen(calendarProvider, (_, _) {});
-              return TextButton(onPressed: () => showQuickEvent(context, day: DateTime(2026, 10, 26)), child: const Text('Mở'));
-            }),
-          ),
+    SharedPreferences.setMockInitialValues({'pref.cal.duration': 90});
+    final prefs = await SharedPreferences.getInstance();
+    late ProviderContainer container;
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository()),
+        clockProvider.overrideWithValue(() => DateTime(2026, 10, 26, 10, 40)),
+        currentRoleProvider.overrideWith(_Role.new),
+      ],
+      child: MaterialApp(
+        theme: buildTheme(Brightness.light),
+        home: Scaffold(
+          body: Builder(builder: (context) {
+            container = ProviderScope.containerOf(context);
+            container.listen(calendarProvider, (_, _) {});
+            return TextButton(onPressed: () => showQuickEvent(context, day: DateTime(2026, 10, 26)), child: const Text('Mở'));
+          }),
         ),
       ),
     ));
@@ -142,8 +139,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Lưu'));
     await tester.pumpAndSettle();
-    final cal = inner.read(calendarProvider).value!;
-    final e = cal.events.firstWhere((e) => e.title == 'Họp');
+    final e = container.read(calendarProvider).value!.events.firstWhere((e) => e.title == 'Họp');
     expect(e.endIn('Asia/Ho_Chi_Minh').difference(e.startIn('Asia/Ho_Chi_Minh')), const Duration(minutes: 90));
   });
 }
