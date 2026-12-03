@@ -213,5 +213,10 @@ abstract final class CalendarStrings {
   // Ghi chú sự kiện
   static const createNote = 'Tạo ghi chú họp';
   static const noteCreating = 'Đang tạo…';
+  static const openOccurrenceNote = 'Mở ghi chú buổi này';
+  static const createOccurrenceNote = 'Tạo ghi chú buổi này';
+  static const openPreviousNote = 'Mở ghi chú buổi trước';
+  static const openSeriesNote = 'Mở ghi chú cả chuỗi';
+  static const createSeriesNote = 'Tạo ghi chú cả chuỗi';
   static const noteCreateFailed = 'Không tạo được ghi chú. Kiểm tra mạng rồi thử lại.';
 }

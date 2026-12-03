@@ -13,6 +13,9 @@ import 'package:best_note/data/drift/drift_note_documents_repository.dart';
 import 'package:best_note/data/fake/fake_note_documents_repository.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
+import 'package:best_note/data/drift/drift_event_notes_repository.dart';
+import 'package:best_note/data/fake/fake_event_notes_repository.dart';
+import 'package:best_note/data/providers/event_notes_providers.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/drift/drift_tags_repository.dart';
 import 'package:best_note/data/drift/drift_tasks_repository.dart';
@@ -46,6 +49,7 @@ void main() {
     expect(c.read(membersRepositoryProvider), isA<FakeMembersRepository>());
     expect(c.read(tasksRepositoryProvider), isA<FakeTasksRepository>());
     expect(c.read(calendarRepositoryProvider), isA<FakeCalendarRepository>());
+    expect(c.read(eventNotesRepositoryProvider), isA<FakeEventNotesRepository>());
     expect(c.read(notesRepositoryProvider), isA<FakeNotesRepository>());
     expect(c.read(noteDocumentsRepositoryProvider), isA<FakeNoteDocumentsRepository>());
   });
@@ -60,6 +64,7 @@ void main() {
     expect(c.read(membersRepositoryProvider), isA<DriftMembersRepository>());
     expect(c.read(tasksRepositoryProvider), isA<DriftTasksRepository>());
     expect(c.read(calendarRepositoryProvider), isA<DriftCalendarRepository>());
+    expect(c.read(eventNotesRepositoryProvider), isA<DriftEventNotesRepository>());
     expect(c.read(notesRepositoryProvider), isA<DriftNotesRepository>());
     expect(c.read(noteDocumentsRepositoryProvider), isA<DriftNoteDocumentsRepository>());
   });

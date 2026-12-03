@@ -19,6 +19,8 @@ import '../../core/utils/ids.dart';
 import '../../data/meeting/meeting_notes.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/providers/editor_providers.dart';
+import '../../data/providers/event_notes_providers.dart';
+import '../../data/models/note_document.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../data/repositories/calendar_repository.dart';
@@ -77,7 +79,7 @@ class CalendarEventPage extends ConsumerWidget {
         actions: [PillButton(label: CalendarStrings.back, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
       );
     } else {
-      body = _Body(event: view!, tz: tz, labels: labels, canEdit: canEdit);
+      body = _Body(event: view!, tz: tz, labels: labels, canEdit: canEdit, occurrence: event.isRecurring ? at : null);
     }
 
     return Scaffold(
@@ -256,7 +258,8 @@ class _MoreMenu extends StatelessWidget {
 }
 
 class _Body extends ConsumerWidget {
-  const _Body({required this.event, required this.tz, required this.labels, required this.canEdit});
+  const _Body({required this.event, required this.tz, required this.labels, required this.canEdit, this.occurrence});
+  final DateTime? occurrence;
   final CalendarEvent event;
   final String tz;
   final CalendarLabels labels;
@@ -376,7 +379,7 @@ class _Body extends ConsumerWidget {
           ]),
         ),
       ]),
-      _NoteSection(eventId: event.id, hasNote: event.noteId.isNotEmpty, noteId: event.noteId, canEdit: canEdit),
+      _NoteSection(eventId: event.id, hasNote: event.noteId.isNotEmpty, noteId: event.noteId, canEdit: canEdit, occurrence: occurrence),
       if (!canEdit) Padding(padding: const EdgeInsets.only(top: 16), child: NoteBox(icon: 'lock', text: CalendarStrings.viewOnlyEvent)),
     ]);
   }
@@ -475,9 +478,12 @@ class _Strip extends StatelessWidget {
 }
 
 /// Ghi chú của sự kiện: có thì mở, chưa có thì người sửa được tạo "tờ họp" (khung Chương trình / Ghi chú / Việc cần làm) và gắn vào sự kiện.
-/// Sự kiện lặp có một tờ cho CẢ CHUỖI (ghi chú theo từng lần xảy ra cần bảng liên kết riêng, chưa làm). Chưa có mang việc chưa xong từ buổi trước.
+/// Sự kiện lặp mở từ một lần xảy ra: ghi chú của BUỔI NÀY (bảng liên kết `event_notes`, mang việc chưa xong từ buổi trước), ghi chú CẢ CHUỖI và nút mở ghi chú buổi trước.
 class _NoteSection extends ConsumerStatefulWidget {
-  const _NoteSection({required this.eventId, required this.hasNote, required this.noteId, required this.canEdit});
+  const _NoteSection({required this.eventId, required this.hasNote, required this.noteId, required this.canEdit, this.occurrence});
+
+  /// Lần xảy ra đang xem (UTC) của sự kiện lặp; null = ghi chú của chính sự kiện/cả chuỗi.
+  final DateTime? occurrence;
   final String eventId, noteId;
   final bool hasNote, canEdit;
 
@@ -488,7 +494,7 @@ class _NoteSection extends ConsumerStatefulWidget {
 class _NoteSectionState extends ConsumerState<_NoteSection> {
   bool _busy = false;
 
-  Future<void> _create() async {
+  Future<void> _create({DateTime? occurrence}) async {
     if (_busy) return;
     final series = ref.read(calendarProvider).asData?.value.eventById(widget.eventId);
     if (series == null) return;
@@ -496,9 +502,33 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
     final router = GoRouter.of(context);
     setState(() => _busy = true);
     try {
-      final record = buildMeetingNote(series, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
-      final saved = await ref.read(noteDocumentsRepositoryProvider).create(record.doc.copyWith(revision: 0));
-      await ref.read(calendarProvider.notifier).edit(series.copyWith(noteId: saved.id));
+      final docs = ref.read(noteDocumentsRepositoryProvider);
+      NoteDocument? previous;
+      if (occurrence != null) {
+        final prevId = previousOccurrenceNote(ref.read(eventNotesProvider).value ?? const [], series.id, occurrence);
+        if (prevId != null) {
+          try {
+            previous = await docs.load(prevId);
+          } catch (_) {
+            previous = null; // không đọc được buổi trước thì vẫn tạo tờ mới, chỉ không mang việc sang
+          }
+        }
+      }
+      final record = buildMeetingNote(series, occurrenceStartUtc: occurrence, previous: previous, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
+      final saved = await docs.create(record.doc.copyWith(revision: 0));
+      try {
+        if (occurrence != null) {
+          await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: series.id, occurrenceStartUtc: occurrence, noteId: saved.id));
+        } else {
+          await ref.read(calendarProvider.notifier).edit(series.copyWith(noteId: saved.id));
+        }
+      } catch (_) {
+        // Bước gắn lỗi: bỏ ghi chú vừa tạo để không còn ghi chú mồ côi (bấm lại sẽ tạo lại từ đầu, chỉ còn một).
+        try {
+          await docs.discard(saved.id);
+        } catch (_) {}
+        rethrow;
+      }
       if (!mounted) return;
       router.push('/notes/edit/${saved.id}');
     } on DocumentException catch (e) {
@@ -533,6 +563,31 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
             ),
           ),
         );
+    final occ = widget.occurrence;
+    if (occ != null) {
+      final links = ref.watch(eventNotesProvider).value ?? const <EventNoteLink>[];
+      final occId = noteForOccurrence(links, widget.eventId, occ);
+      final seriesId = seriesNoteFor(links, widget.eventId) ?? (widget.hasNote ? widget.noteId : null);
+      final prevId = previousOccurrenceNote(links, widget.eventId, occ);
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (occId != null)
+          card('event-note-open-occ', CalendarStrings.openOccurrenceNote, 'note', () => context.push('/notes/edit/$occId'))
+        else if (widget.canEdit)
+          card('event-note-create-occ', _busy ? CalendarStrings.noteCreating : CalendarStrings.createOccurrenceNote, 'plus', _busy ? null : () => _create(occurrence: occ)),
+        if (prevId != null) card('event-note-open-prev', CalendarStrings.openPreviousNote, 'note', () => context.push('/notes/edit/$prevId')),
+        if (seriesId != null)
+          card('event-note-open-series', CalendarStrings.openSeriesNote, 'note', () => context.push('/notes/edit/$seriesId'))
+        else if (widget.canEdit)
+          card('event-note-create-series', _busy ? CalendarStrings.noteCreating : CalendarStrings.createSeriesNote, 'plus', _busy ? null : _create),
+        if (occId == null && seriesId == null && prevId == null && !widget.canEdit)
+          Container(
+            margin: const EdgeInsets.only(top: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+            child: Text(CalendarStrings.noNote, style: ts(t.ink3, 14)),
+          ),
+      ]);
+    }
     if (widget.hasNote) return card('event-note-open', CalendarStrings.openNote, 'note', () => context.push('/notes/edit/${widget.noteId}'));
     if (widget.canEdit) return card('event-note-create', _busy ? CalendarStrings.noteCreating : CalendarStrings.createNote, 'plus', _busy ? null : _create);
     return Container(
