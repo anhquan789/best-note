@@ -81,6 +81,9 @@ abstract final class SettingsStrings {
   static const aboutLegal = 'Pháp lý';
   static const aboutPrivacy = 'Chính sách quyền riêng tư';
   static const aboutTerms = 'Điều khoản sử dụng';
+  static const supportEmail = 'support@teamnotes.example';
+  static const helpTitle = 'Trợ giúp';
+  static const helpFaq = 'Câu hỏi thường gặp';
   static const aboutCopyright = '© 2026 Team Calendar Notes';
   static const notifTitle = 'Thông báo';
   static const notifEvents = 'Sự kiện';
