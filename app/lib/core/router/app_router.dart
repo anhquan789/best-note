@@ -80,6 +80,10 @@ import '../../features/links/link_open_page.dart';
 import '../../features/members/invite_link_page.dart';
 import '../../features/members/members_page.dart';
 import '../../features/notifications/notifications_page.dart';
+import '../../features/plans/plan_current_page.dart';
+import '../../features/plans/plan_limit_page.dart';
+import '../../features/plans/plan_upgrade_page.dart';
+import '../../data/plans/plans.dart' show LimitKind;
 import '../../data/share/share_links.dart' show LinkKind;
 import '../../features/workspace_admin/ws_member_detail_page.dart';
 import '../../features/workspace_admin/ws_roles_page.dart';
@@ -109,6 +113,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       ...workspaceRoutes,
+      GoRoute(path: '/settings/plan', builder: (_, _) => const PlanCurrentPage()),
+      GoRoute(path: '/settings/plan/upgrade', builder: (_, _) => const PlanUpgradePage()),
+      GoRoute(path: '/settings/plan/limit', builder: (_, st) => PlanLimitPage(kind: LimitKind.values.firstWhere((k) => k.name == st.uri.queryParameters['kind'], orElse: () => LimitKind.members), overflow: int.tryParse(st.uri.queryParameters['overflow'] ?? '') ?? 0)),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsPage()),
       GoRoute(path: '/settings/members', builder: (_, _) => const MembersPage()),
       GoRoute(path: '/settings/members/invite', builder: (_, _) => const InviteLinkPage()),

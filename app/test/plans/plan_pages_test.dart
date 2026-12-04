@@ -103,10 +103,10 @@ void main() {
       expect(textOf(tester, 'meter-storage-value'), contains('1 GB'));
       expect(find.byKey(const Key('plan-over-banner')), findsNothing);
     });
-    testWidgets('thanh giới hạn có nhãn mức độ theo ngưỡng (còn thoải mái / sắp đạt)', (tester) async {
+    testWidgets('thanh giới hạn có nhãn mức độ bằng chữ (không chỉ màu): 6/10 và 0,72/1 GB đều còn thoải mái', (tester) async {
       await pump(tester, const PlanCurrentPage());
       expect(find.descendant(of: find.byKey(const Key('meter-members')), matching: find.text('Còn thoải mái')), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('meter-storage')), matching: find.text('Sắp đạt giới hạn')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('meter-storage')), matching: find.text('Còn thoải mái')), findsOneWidget);
     });
     testWidgets('team đang vượt giới hạn do hạ gói: báo dữ liệu vẫn nguyên, chỉ chặn thêm mới', (tester) async {
       await pump(tester, const PlanCurrentPage(), scenario: FakePlanScenario.over);
