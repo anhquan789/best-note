@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/notif_permission_flow.dart';
 import '../../data/notifications/notification_prefs.dart';
 import '../../data/providers/notification_prefs_providers.dart';
 import '../../data/providers/reminder_providers.dart';
@@ -75,6 +76,17 @@ class NotificationSettingsPage extends ConsumerWidget {
 
     final denied = perm == ReminderPermission.denied || perm == ReminderPermission.permanentlyDenied;
     final granted = perm == ReminderPermission.granted;
+    final available = ref.watch(remindersAvailableProvider);
+    Future<void> runFlow() async {
+      await ensureReminderPermission(context, ref);
+      ref.invalidate(notificationPermissionProvider);
+    }
+
+    Future<void> showGuide() async {
+      await Navigator.of(context).push<bool>(MaterialPageRoute(fullscreenDialog: true, builder: (_) => const NotifDeniedPage()));
+      ref.invalidate(notificationPermissionProvider);
+    }
+
     Widget permCard() {
       final tone = denied ? t.warnSoft : (granted ? t.successSoft : t.surface2);
       final fg = denied ? t.warn : (granted ? t.success : t.ink2);
@@ -89,10 +101,17 @@ class NotificationSettingsPage extends ConsumerWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(denied ? SettingsStrings.notifPermOff : (granted ? SettingsStrings.notifPermOn : SettingsStrings.notifPermUnknown), style: ts(fg, AppTokens.tBody, w: FontWeight.w800)),
               const SizedBox(height: AppTokens.s1),
-              Text(denied ? SettingsStrings.notifPermOffSub : SettingsStrings.notifPermOnSub, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
-              if (denied) ...[
+              Text(!available ? SettingsStrings.notifPermUnavailable : (denied ? SettingsStrings.notifPermOffSub : SettingsStrings.notifPermOnSub), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+              if (denied && available) ...[
                 const SizedBox(height: AppTokens.s2),
-                PillButton(key: const Key('notif-perm-open-settings'), label: SettingsStrings.notifPermHow, kind: BtnKind.tonal, small: true, height: 44, expand: false, onTap: () => ref.read(reminderPermissionServiceProvider)?.openSettings()),
+                Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+                  PillButton(key: const Key('notif-perm-open-settings'), label: SettingsStrings.notifPermHow, kind: BtnKind.tonal, small: true, height: AppTokens.touchMin, expand: false, onTap: () => ref.read(reminderPermissionServiceProvider)?.openSettings()),
+                  PillButton(key: const Key('notif-perm-guide'), label: SettingsStrings.notifPermGuide, kind: BtnKind.outline, small: true, height: AppTokens.touchMin, expand: false, onTap: showGuide),
+                ]),
+              ],
+              if (!denied && !granted && available) ...[
+                const SizedBox(height: AppTokens.s2),
+                PillButton(key: const Key('notif-perm-enable'), label: SettingsStrings.notifPermEnable, leading: 'bell', small: true, height: AppTokens.touchMin, expand: false, onTap: runFlow),
               ],
             ]),
           ),

@@ -24,7 +24,7 @@ final releaseModeProvider = Provider<bool>((ref) => kReleaseMode);
 /// Bộ lập lịch và dịch vụ quyền của hệ điều hành; null = chưa có (release chưa có bản thật).
 final reminderSchedulerProvider = Provider<ReminderScheduler?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderScheduler() : null);
 
-final reminderPermissionServiceProvider = Provider<ReminderPermissionService?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderPermissionService(ReminderPermission.notDetermined) : null);
+final reminderPermissionServiceProvider = Provider<ReminderPermissionService?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderPermissionService(ReminderPermission.notDetermined, afterSettings: ReminderPermission.granted, interactive: true) : null);
 
 /// null khi lời nhắc chưa khả dụng.
 final reminderCoordinatorProvider = Provider<ReminderCoordinator?>((ref) {
