@@ -33,6 +33,9 @@ import '../../features/editor/editor_page.dart';
 import '../../features/attachments/attachments_page.dart';
 import '../../features/editor/note_collapse_page.dart';
 import '../../features/editor/note_find_page.dart';
+import '../../features/editor/note_version_restore_page.dart';
+import '../../features/editor/note_version_view_page.dart';
+import '../../features/editor/note_versions_page.dart';
 import '../../features/attachments/note_images_page.dart';
 import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
@@ -129,6 +132,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                   builder: (_, state) => EditorRoute(noteId: state.pathParameters['id'] ?? ''),
                   routes: [
                     appRoute(path: 'attachments', builder: (_, state) => AttachmentsPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'versions', builder: (_, state) => NoteVersionsPage(noteId: state.pathParameters['id'] ?? ''), routes: [
+                      appRoute(path: ':vid', builder: (_, state) => NoteVersionViewPage(noteId: state.pathParameters['id'] ?? '', versionId: state.pathParameters['vid'] ?? ''), routes: [
+                        appRoute(path: 'restore', builder: (_, state) => NoteVersionRestorePage(noteId: state.pathParameters['id'] ?? '', versionId: state.pathParameters['vid'] ?? '')),
+                      ]),
+                    ]),
                     appRoute(path: 'find', builder: (_, state) => NoteFindPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'links', builder: (_, state) => NoteLinksPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'checkdue', builder: (_, state) => NoteCheckDuePage(noteId: state.pathParameters['id'] ?? '')),
