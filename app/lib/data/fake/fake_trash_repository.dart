@@ -1,13 +1,16 @@
 import 'dart:async';
 
 import '../models/note.dart';
+import '../repositories/event_notes_repository.dart';
 import '../repositories/trash_repository.dart';
 
 enum FakeTrashScenario { normal, empty, loading, error }
 
 /// Dữ liệu mẫu lấy từ design/prototype/screens/03-notes/note-trash.html, chỉ dùng cho debug và test.
 class FakeTrashRepository implements TrashRepository {
-  FakeTrashRepository([this.scenario = FakeTrashScenario.normal, DateTime Function()? clock]) : _clock = clock ?? DateTime.now;
+  /// Khung tạm cho test đỏ: [links] chưa được dùng.
+  FakeTrashRepository([this.scenario = FakeTrashScenario.normal, DateTime Function()? clock, this.links]) : _clock = clock ?? DateTime.now;
+  final EventNotesRepository? links;
   final FakeTrashScenario scenario;
   final DateTime Function() _clock;
 

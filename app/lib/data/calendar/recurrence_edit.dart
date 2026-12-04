@@ -9,11 +9,60 @@ enum EditScope { thisOnly, thisAndFollowing, all }
 /// [seriesId]/[seriesBaseRevision]: chuỗi gốc bị sửa và revision người dùng đã thấy (để lưu kiểu so sánh-và-đặt);
 /// bản ghi mới (id mới) luôn bắt đầu từ revision 0. Null khi không đụng tới chuỗi.
 class ScopedChange {
-  const ScopedChange({required this.upserts, required this.deletes, this.seriesId, this.seriesBaseRevision});
+  const ScopedChange({required this.upserts, required this.deletes, this.seriesId, this.seriesBaseRevision, this.linkOps = const []});
   final List<CalendarEvent> upserts;
   final List<String> deletes;
+
+  /// Việc cần làm với liên kết sự kiện ⇄ ghi chú, áp dụng THEO THỨ TỰ cùng giao dịch với [upserts]/[deletes]. Khung tạm cho test đỏ: chưa ai điền.
+  final List<LinkOp> linkOps;
   final String? seriesId;
   final int? seriesBaseRevision;
+}
+
+/// Việc với liên kết sự kiện ⇄ ghi chú khi sửa/xóa theo phạm vi. `occurrence == null` = tờ của cả chuỗi.
+sealed class LinkOp {
+  const LinkOp();
+}
+
+/// Xóa đúng liên kết (sự kiện, lần xảy ra).
+class DropLink extends LinkOp {
+  const DropLink(this.eventId, this.occurrence);
+  final String eventId;
+  final DateTime? occurrence;
+}
+
+/// Xóa mọi liên kết THEO LẦN của sự kiện có lần xảy ra từ [cut] trở đi (giữ tờ cả chuỗi).
+class DropLinksFrom extends LinkOp {
+  const DropLinksFrom(this.eventId, this.cut);
+  final String eventId;
+  final DateTime cut;
+}
+
+/// Xóa mọi liên kết THEO LẦN của sự kiện (giữ tờ cả chuỗi).
+class DropOccurrenceLinks extends LinkOp {
+  const DropOccurrenceLinks(this.eventId);
+  final String eventId;
+}
+
+/// Chuyển một liên kết sang (sự kiện, lần) khác.
+class MoveLink extends LinkOp {
+  const MoveLink(this.fromEvent, this.fromOccurrence, this.toEvent, this.toOccurrence);
+  final String fromEvent, toEvent;
+  final DateTime? fromOccurrence, toOccurrence;
+}
+
+/// Chuyển mọi liên kết THEO LẦN từ [cut] trở đi sang sự kiện [toEvent] (giữ nguyên lần) và sao chép tờ cả chuỗi sang đó.
+class MoveLinksFrom extends LinkOp {
+  const MoveLinksFrom(this.fromEvent, this.cut, this.toEvent);
+  final String fromEvent, toEvent;
+  final DateTime cut;
+}
+
+/// Dời thời điểm của mọi liên kết THEO LẦN của sự kiện bằng [shift] (khi đổi giờ cả chuỗi).
+class ShiftLinks extends LinkOp {
+  const ShiftLinks(this.eventId, this.shift);
+  final String eventId;
+  final DateTime Function(DateTime occurrence) shift;
 }
 
 DateTime _plain(DateTime d) => DateTime.utc(d.year, d.month, d.day);
