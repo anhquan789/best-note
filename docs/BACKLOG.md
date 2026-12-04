@@ -19,11 +19,11 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q10 | `chore/spacing-tokens-settings` | Chuyển `SizedBox`/`EdgeInsets`/`ts(..., cỡ)` số cứng trong `app/lib/features/settings/**` sang `AppTokens.s*` và token cỡ chữ (thêm token nếu thiếu, cả CSS và Flutter) | Không còn số cứng trong thư mục settings (grep trong mô tả PR); không đổi giao diện (golden/ảnh trước-sau) |
-| Q11 | `feat/note-attach-image` | WP-02 (lát 1): `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE` — đính kèm tệp/ảnh lưu cục bộ (giới hạn cỡ, loại, tên hợp lệ), xem ảnh; chưa tải lên Storage | Logic kiểm tra tệp ở `core/utils` có test; Drift lưu metadata + outbox; ảnh sáng/tối đủ trạng thái (rỗng, vượt giới hạn, lỗi) |
 | Q12 | `feat/calendar-meeting-marks` | WP-10 (lát 1): `SCR-MEET-MARKS` — dấu ghi chú họp trên lịch và bộ lọc có/chưa có ghi chú | Test bộ lọc theo phạm vi ngày và sự kiện lặp; không import chéo feature (dùng provider ở `data`); ảnh sáng/tối |
 | Q13 | `fix/undo-delete-restore-links` | Hoàn tác xóa sự kiện chưa khôi phục liên kết sự kiện–ghi chú đã gỡ khi xóa (README `calendar-time-color-delete` mục "việc còn lại"); khôi phục cùng transaction ở tầng data, cho cả xóa thường và xóa lặp theo phạm vi | Test: xóa rồi hoàn tác giữ nguyên liên kết cho "chỉ lần này/từ đây/tất cả"; không có `try/catch` nuốt lỗi |
 | Q14 | `feat/note-find-collapse` | WP-03 (lát 2): `SCR-NOTE-FIND` (tìm trong ghi chú, nhảy giữa kết quả, tiếng Việt có/không dấu, tiếng Nhật), `SCR-NOTE-COLLAPSE` (gập/mở mục theo tiêu đề, lưu trạng thái) | Logic tìm/ gập ở `core/utils` có test; dùng `search_ranges.dart` nếu hợp; ảnh sáng/tối đủ trạng thái (không kết quả, nhiều kết quả, đã gập) |
+| Q15 | `test/migration-v8-attachments` | Schema Drift v8 (bảng tệp đính kèm) chưa có ca migration riêng: thêm test nâng v7→v8 giữ nguyên dữ liệu cũ và tạo được tệp đính kèm sau khi nâng; kiểm `drift_schema_v8.json` khớp `app_database` | Test migration xanh; không sửa test cũ |
+| Q16 | `feat/note-textstyle-table` | WP-04 (lát 1): `SCR-NOTE-TEXTSTYLE` (kiểu chữ, tô sáng), `SCR-NOTE-TABLE` (bảng trong ghi chú: thêm/xóa hàng cột, nhập ô) | Mô hình khối bảng và kiểu chữ có test (tuần tự hóa vào `NoteDocument`, tương thích bản cũ); xuất Markdown vẫn đúng; ảnh sáng/tối đủ trạng thái |
 
 ## 4. Gói công việc (thứ tự ưu tiên; Tech Lead đưa dần vào mục 3)
 Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu sau khi merge). Mã `SCR-*` lấy từ `design/prototype/assets/js/manifest.js`.
@@ -33,7 +33,7 @@ Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu
 
 ### Pha B — Ghi chú hoàn chỉnh (R1, R4)
 - [x] **WP-01** (xong, #115) Menu hành động, ghi nhanh, ghim/gần đây: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED`
-- [ ] **WP-02** Tệp đính kèm và ảnh (lưu cục bộ, giới hạn cỡ/loại/tên): `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE`, `SCR-NOTE-SHARE-IN`
+- [~] **WP-02** (xong `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE`, #121; còn `SCR-NOTE-SHARE-IN`) Tệp đính kèm và ảnh (lưu cục bộ, giới hạn cỡ/loại/tên): `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE`, `SCR-NOTE-SHARE-IN`
 - [~] **WP-03** (xong `SCR-EDIT-READONLY`, `SCR-NOTE-OUTLINE`, #118; còn `SCR-EDIT-LONG`, `SCR-NOTE-COLLAPSE`, `SCR-NOTE-FIND`) Đọc và điều hướng ghi chú dài: `SCR-EDIT-READONLY`, `SCR-EDIT-LONG`, `SCR-NOTE-OUTLINE`, `SCR-NOTE-COLLAPSE`, `SCR-NOTE-FIND`
 - [ ] **WP-04** Định dạng và liên kết: `SCR-NOTE-TEXTSTYLE`, `SCR-NOTE-TABLE`, `SCR-NOTE-STYLE`, `SCR-NOTE-CHECKDUE`, `SCR-NOTE-BACKLINK`
 - [ ] **WP-05** Tổ chức và tiện ích: `SCR-NOTE-SMART`, `SCR-NOTE-GALLERY`, `SCR-NOTE-EXPORT`, `SCR-NOTE-LOCK`, `SCR-NOTE-TOEVENT`, `SCR-NOTE-VOICE`, `SCR-NOTE-IDEAS` (màn tổng hợp, có thể bỏ)
