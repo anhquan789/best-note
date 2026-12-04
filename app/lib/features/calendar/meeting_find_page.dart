@@ -178,7 +178,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
       color: t.bg,
       child: SafeArea(
         bottom: false,
-        child: Column(children: [
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
