@@ -4,6 +4,7 @@ import '../fake/fake_notification_inbox_repository.dart';
 import '../notifications/inbox.dart' as ib;
 import '../notifications/inbox.dart' show InboxItem;
 import '../repositories/notification_inbox_repository.dart';
+import 'note_lock_providers.dart';
 import 'notification_prefs_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
@@ -17,8 +18,11 @@ class InboxNotifier extends AsyncNotifier<List<InboxItem>> {
     final repo = ref.watch(inboxRepositoryProvider);
     if (repo == null) throw const InboxException(InboxError.unavailable);
     final prefs = ref.watch(notificationPrefsProvider);
+    final locks = ref.watch(noteLockSettingsProvider);
     try {
-      return ib.sortInbox(ib.visibleFor(await repo.load(), prefs));
+      // Thông báo gắn ghi chú đang khóa + "Ẩn xem trước" không bao giờ hiện nội dung (không phụ thuộc phiên mở khóa), cùng quy tắc với danh sách và tìm kiếm.
+      final items = [for (final e in await repo.load()) e.noteId != null && locks[e.noteId]?.hidesContent == true ? e.copyWith(hidden: true, lockedNote: true) : e];
+      return ib.sortInbox(ib.visibleFor(items, prefs));
     } on InboxException {
       rethrow;
     } catch (_) {

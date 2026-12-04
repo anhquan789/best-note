@@ -59,6 +59,8 @@ Map<InboxDay, List<InboxItem>> groupInbox(List<InboxItem> items, {required DateT
 List<InboxItem> visibleFor(List<InboxItem> items, NotificationPrefs prefs) => [for (final e in items) if (prefs.isOn(e.kind)) e];
 
 /// Nội dung được phép hiển thị: mục bị ẩn chỉ trả câu bảo vệ, không trả nội dung gốc.
-({String title, String body}) displayText(InboxItem item) => item.hidden
-    ? (title: 'Bạn không còn quyền xem mục này', body: 'Nội dung đã được ẩn để bảo vệ không gian làm việc. Liên hệ quản trị viên nếu bạn cần xem lại.')
-    : (title: item.title, body: item.body);
+({String title, String body}) displayText(InboxItem item) {
+  if (!item.hidden) return (title: item.title, body: item.body);
+  if (item.lockedNote) return (title: 'Ghi chú này đang khóa', body: 'Nội dung được ẩn khỏi thông báo để bảo vệ ghi chú. Mở khóa ghi chú để xem.');
+  return (title: 'Bạn không còn quyền xem mục này', body: 'Nội dung đã được ẩn để bảo vệ không gian làm việc. Liên hệ quản trị viên nếu bạn cần xem lại.');
+}
