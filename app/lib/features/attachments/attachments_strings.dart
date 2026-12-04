@@ -30,3 +30,36 @@ abstract final class AttachmentStrings {
         AttachmentProblem.badName => 'Tên tệp không hợp lệ. Đổi tên rồi thử lại.',
       };
 }
+
+/// Chuỗi của màn Ảnh trong ghi chú (SCR-NOTE-IMAGE).
+abstract final class ImageStrings {
+  static const title = 'Ảnh trong ghi chú';
+  static const library = 'Thư viện';
+  static const camera = 'Chụp ảnh';
+  static const offline = 'Ngoại tuyến — ảnh hiện trên máy bạn, người khác thấy sau khi tải lên';
+  static const hint = 'Chạm ảnh để xem toàn màn hình · nhấn đúp hoặc chụm hai ngón để phóng.';
+  static const viewOnly = 'Bạn chỉ có quyền xem: xem được ảnh nhưng không thêm hay xóa.';
+  static const emptyTitle = 'Chưa có ảnh nào';
+  static const emptyText = 'Thêm ảnh từ thư viện hoặc chụp mới để cả team cùng xem (tối đa 25 MB mỗi ảnh).';
+  static const emptyViewOnly = 'Ghi chú này chưa có ảnh.';
+  static const errorTitle = 'Chưa tải được ảnh';
+  static const permTitle = 'Cần quyền truy cập máy ảnh và ảnh';
+  static const permText = 'Team Notes chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên.';
+  static const later = 'Để sau';
+  static const openSettings = 'Mở Cài đặt';
+  static const settingsHint = 'Hãy bật quyền máy ảnh và ảnh trong Cài đặt hệ thống.';
+  static const pickerUnavailable = 'Chọn ảnh chưa khả dụng trên bản này.';
+  static const deleted = 'Đã xóa ảnh khỏi ghi chú';
+  static const close = 'Đóng';
+  static const prev = 'Ảnh trước';
+  static const next = 'Ảnh sau';
+  static const zoomIn = 'Phóng to';
+  static const zoomOut = 'Thu nhỏ';
+  static const delete = 'Xóa ảnh khỏi ghi chú';
+
+  static String count(int n) => '$n ảnh';
+  static String position(int i, int n) => '$i/$n';
+  static String zoom(double z) => '${(z * 100).round()}%';
+  static String open(String name) => 'Xem ảnh $name';
+  static String notImage(String name) => 'Chỉ thêm được ảnh ở đây: “$name” không phải ảnh.';
+}
