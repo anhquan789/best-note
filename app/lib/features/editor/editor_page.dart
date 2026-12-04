@@ -25,6 +25,7 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../core/utils/attachment_rules.dart';
 import '../../data/providers/attachments_providers.dart';
 import 'editor_strings.dart';
+import 'note_view_strings.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../data/models/day_task.dart';
 import '../../data/models/member.dart';
@@ -451,6 +452,8 @@ class _AttachChips extends ConsumerWidget {
       child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
         chip(const Key('chip-attachments'), 'paperclip', EditorStrings.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
         chip(const Key('chip-images'), 'image', EditorStrings.imagesChip(images), '/notes/edit/$noteId/images'),
+        chip(const Key('chip-find'), 'search', NoteViewStrings.findChip, '/notes/edit/$noteId/find'),
+        chip(const Key('chip-collapse'), 'chevron_d', NoteViewStrings.collapseChip, '/notes/edit/$noteId/collapse'),
       ]),
     );
   }
