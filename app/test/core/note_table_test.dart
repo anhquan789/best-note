@@ -110,7 +110,9 @@ void main() {
     test('dữ liệu hỏng không làm sập: về bảng 1 × 1 trống', () {
       for (final bad in ['', 'không phải json', '{}', '[]', '{"c":5}', '{"c":[]}', '{"c":[[]]}', 'null', '{"c":"x"}']) {
         final r = decodeTable(bad);
-        expect(r.cells, [''], reason: 'đầu vào: $bad');
+        expect(r.cells, [
+          ['']
+        ], reason: 'đầu vào: $bad');
         expect(r.header, isTrue);
       }
     });

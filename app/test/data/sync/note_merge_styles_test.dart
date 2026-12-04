@@ -44,7 +44,9 @@ void main() {
         ],
       }, revision: 0);
       expect(d.blocks.take(3).map((b) => b.highlight), [0, 0, 0]);
-      expect(d.blocks[3].cells, [''], reason: 'bảng hỏng về 1 × 1 trống');
+      expect(d.blocks[3].cells, [
+        ['']
+      ], reason: 'bảng hỏng về 1 × 1 trống');
       expect(d.blocks[4].cells, [
         ['a', ''],
         ['b', ''],
