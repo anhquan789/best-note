@@ -17,6 +17,7 @@ import '../../data/providers/editor_providers.dart';
 import '../../data/providers/event_note_series_providers.dart';
 import '../../data/providers/event_note_source_providers.dart';
 import '../../data/providers/event_notes_providers.dart';
+import '../../data/providers/note_lock_providers.dart';
 
 /// SCR-EVN-PREVIOUS (Gói WP-09, lát 2) — ghi chú lần này cạnh ghi chú lần họp trước (hai thẻ chuyển qua lại) và mang việc chưa xong của lần trước sang lần này.
 class EventNotePreviousPage extends ConsumerStatefulWidget {
@@ -67,7 +68,9 @@ class _EventNotePreviousPageState extends ConsumerState<EventNotePreviousPage> {
     final occ = source?.occurrenceStartUtc;
     final prevId = source == null || occ == null ? null : previousOccurrenceNote(links, source.event.id, occ);
     final cur = ref.watch(noteDocumentProvider(widget.noteId));
-    final prev = prevId == null ? null : ref.watch(noteDocumentProvider(prevId));
+    // Ghi chú lần trước đang khóa (chưa mở khóa): không tải nội dung, chỉ hiện lối mở khóa.
+    final prevLocked = prevId != null && ref.watch(noteIsLockedProvider(prevId));
+    final prev = prevId == null || prevLocked ? null : ref.watch(noteDocumentProvider(prevId));
     final curDoc = cur.asData?.value, prevDoc = prev?.asData?.value;
     final candidates = curDoc == null || prevDoc == null ? const <String>[] : carryOverCandidates(prevDoc, curDoc);
 
@@ -81,9 +84,17 @@ class _EventNotePreviousPageState extends ConsumerState<EventNotePreviousPage> {
         text: SeriesStrings.prevNoneText,
         actions: [PillButton(key: const Key('prev-open-series'), label: SeriesStrings.allSeries, kind: BtnKind.tonal, leading: 'repeat', expand: false, onTap: () => context.push('/notes/edit/${widget.noteId}/series'))],
       );
-    } else if (cur.isLoading || prev!.isLoading) {
+    } else if (prevLocked && _showPrev) {
+      body = StateBlock(
+        key: const Key('prev-locked'),
+        art: const ToneArt(icon: 'lock', tone: NoteTone.warn),
+        title: SeriesStrings.prevLocked,
+        text: SeriesStrings.prevLockedText,
+        actions: [PillButton(key: const Key('prev-locked-open'), label: SeriesStrings.prevUnlock, kind: BtnKind.tonal, leading: 'lock', expand: false, onTap: () => context.push('/notes/edit/$prevId'))],
+      );
+    } else if (cur.isLoading || (prev?.isLoading ?? false)) {
       body = const SingleChildScrollView(child: NotesSkeleton());
-    } else if (prev.hasError && _showPrev) {
+    } else if ((prev?.hasError ?? false) && _showPrev) {
       body = StateBlock(
         key: const Key('prev-error'),
         art: ToneArt(icon: offline ? 'cloud_off' : 'alert', tone: offline ? NoteTone.warn : NoteTone.danger),

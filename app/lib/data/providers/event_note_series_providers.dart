@@ -11,6 +11,7 @@ import 'calendar_providers.dart';
 import 'editor_providers.dart';
 import 'event_notes_providers.dart';
 import 'members_providers.dart';
+import 'note_lock_providers.dart';
 
 /// Các lần họp của chuỗi [eventId] (SCR-EVN-SERIES, SCR-MEET-SERIES); null khi lịch chưa tải hoặc không có sự kiện đó.
 final seriesSessionsProvider = Provider.autoDispose.family<List<SeriesSession>?, String>(
@@ -49,7 +50,8 @@ final createSessionNoteProvider = Provider<CreateSessionNote>(
     if (noteForOccurrence(links, eventId, occurrence) != null) throw const CalendarException('Lần họp này đã có ghi chú.');
     NoteDocument? previous;
     final prevId = previousOccurrenceNote(links, eventId, occurrence);
-    if (prevId != null) {
+    // Ghi chú lần trước đang khóa (chưa mở): không đọc, không sao chép việc sang ghi chú mới (không để nội dung lọt qua kênh này).
+    if (prevId != null && !ref.read(noteIsLockedProvider(prevId))) {
       try {
         previous = await docs.load(prevId);
       } catch (_) {

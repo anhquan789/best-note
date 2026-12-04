@@ -31,6 +31,9 @@ abstract final class SeriesStrings {
   static const prevNoOccurrence = 'Ghi chú này không thuộc một lần họp cụ thể nên không có lần trước để so.';
   static const prevNone = 'Chưa có ghi chú của lần họp trước';
   static const prevNoneText = 'Khi lần trước có ghi chú, bạn sẽ thấy nó ở đây và mang được việc chưa xong sang.';
+  static const prevLocked = 'Ghi chú lần trước đã khóa';
+  static const prevLockedText = 'Mở khóa ghi chú đó để xem nội dung và mang việc chưa xong sang.';
+  static const prevUnlock = 'Mở khóa để xem';
   static const prevOffline = 'Cần mạng để tải ghi chú lần trước';
   static const prevOfflineText = 'Ghi chú lần trước chưa có trên máy. Kết nối mạng rồi thử lại.';
   static const prevError = 'Chưa mở được ghi chú lần trước';

@@ -16,6 +16,13 @@ Họp lặp thì mỗi lần một ghi chú riêng: xem được mọi lần c�
 - Lỗ hổng cũ chưa làm: "Đổi tên cả chuỗi" của prototype (chỉ đổi các lần chưa diễn ra) — để lát sau. Tóm tắt/quyết định từng lần trên dòng thời gian cũng chưa có (cần cấu trúc "quyết định" trong ghi chú).
 - Xóa sự kiện qua app vẫn gỡ liên kết (như cũ) nên ghi chú thành độc lập; thẻ "đã xóa" xuất hiện khi liên kết mồ côi từ đồng bộ.
 
+## Ghi chú khóa (rà sau review #146)
+Quy tắc: ghi chú đang khóa mà chưa mở (`noteIsLockedProvider`, bất kể "Ẩn xem trước") thì nội dung của nó không được đọc ra ở các màn của chuỗi họp.
+- **So với lần trước** (`SCR-EVN-PREVIOUS`): lần trước đang khóa → không gọi `noteDocumentProvider`, thẻ "Lần trước" chỉ hiện "Ghi chú lần trước đã khóa" + nút **Mở khóa để xem** (đi qua màn khóa của chính ghi chú đó); không có nút mang việc sang. Mở khóa xong quay lại thì hiện bình thường. Đã sửa, có test (khóa + ẩn, khóa + không ẩn, mở khóa, không khóa).
+- **Tạo ghi chú cho lần mới**: lần trước đang khóa → không đọc và **không sao chép việc** sang ghi chú mới (quyết định rõ: kênh sao chép nội dung bị chặn). Có test.
+- **Các lần họp** (`SCR-EVN-SERIES`, `SCR-MEET-SERIES`): chỉ hiện số lần, giờ, trạng thái và nút mở; test xác nhận không tải nội dung ghi chú nào. Mở ghi chú khóa đi qua redirect của #142.
+- **Sự kiện đã xóa** (`SCR-EVN-DELETED`): chỉ thao tác liên kết, không đọc nội dung.
+
 ## Ảnh chụp
 ![Ghi chú (sáng)](screenshots/note-light.png) ![Ghi chú (tối)](screenshots/note-dark.png)
 ![Các lần họp (sáng)](screenshots/series-light.png) ![Các lần họp (tối)](screenshots/series-dark.png)
