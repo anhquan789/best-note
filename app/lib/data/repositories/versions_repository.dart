@@ -8,6 +8,9 @@ abstract class VersionsRepository {
 
   /// Khôi phục = TẠO phiên bản mới mang nội dung của [versionId]; không ghi đè hay xóa lịch sử. Trả về phiên bản mới.
   Future<DocVersion> restore(String noteId, String versionId, {required String actorId});
+
+  /// Đặt/sửa/xóa (name null hoặc rỗng) tên phiên bản; không đổi nội dung. Ném [VersionException] nếu không có phiên bản hoặc không lưu được.
+  Future<DocVersion> rename(String noteId, String versionId, String? name);
 }
 
 enum VersionError { notFound, needsNetwork, forbidden, failed }

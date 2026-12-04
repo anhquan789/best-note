@@ -69,4 +69,49 @@ abstract final class NoteVersionsStrings {
   static String doneText(String when) => 'Bản trước khi khôi phục ($when) vẫn nằm trong lịch sử. Khôi phục nhầm? Mở lịch sử và khôi phục lại bản đó.';
   static const toNote = 'Về ghi chú';
   static const seeHistory = 'Xem lịch sử';
+
+  // Đặt tên phiên bản (SCR-VER-NAME)
+  static const compareChip = 'So sánh';
+  static const scrubChip = 'Dòng thời gian';
+  static const notNamed = 'Chưa đặt tên';
+  static const nameAdd = 'Đặt tên';
+  static const nameEdit = 'Sửa tên';
+  static const nameTitleNew = 'Đặt tên phiên bản';
+  static const nameTitleEdit = 'Sửa tên phiên bản';
+  static const nameTitleView = 'Tên phiên bản';
+  static const nameHint = 'Tên (tối đa 40 ký tự)';
+  static const nameSuggest = 'Gợi ý';
+  static const nameSuggestions = ['Bản gửi khách', 'Trước khi họp', 'Bản chốt', '最終版', '共有用'];
+  static const nameSave = 'Lưu tên';
+  static const nameBusy = 'Đang lưu…';
+  static const nameRemove = 'Xóa tên';
+  static const nameHelp = 'Đặt tên không đổi nội dung của phiên bản.';
+  static const nameViewerNote = 'Bạn thấy được tên phiên bản nhưng chỉ người chỉnh sửa trở lên mới đặt, sửa hoặc xóa được.';
+  static const nameNeedsNetwork = 'Cần mạng để đặt tên. Bạn đang ngoại tuyến.';
+  static const nameFailed = 'Chưa lưu được tên. Thử lại sau.';
+  static const nameForbidden = 'Chỉ người chỉnh sửa trở lên mới đặt được tên.';
+  static String counter(int n) => '$n/40';
+
+  // So sánh hai phiên bản (SCR-VER-COMPARE)
+  static const compareTitle = 'So sánh hai phiên bản';
+  static const compareModeUnified = 'Hợp nhất theo dòng';
+  static const compareModeColumns = 'Hai cột';
+  static const compareFrom = 'Từ (cũ)';
+  static const compareTo = 'Đến (mới)';
+  static const comparePick = 'Chọn phiên bản';
+  static const compareSame = 'Không có khác biệt';
+  static const compareSameText = 'Hai phiên bản giống hệt nhau.';
+  static const compareBefore = 'Trước';
+  static const compareAfter = 'Sau';
+  static const compareNeedTwo = 'Cần ít nhất hai phiên bản để so sánh.';
+  static String compareSummary(int added, int removed, int changed) => '+$added thêm · −$removed xóa · ~$changed sửa';
+
+  // Dòng thời gian (SCR-VER-SCRUB)
+  static const scrubTitle = 'Dòng thời gian';
+  static const scrubHint = 'Kéo để xem ghi chú ở từng thời điểm';
+  static const scrubOpen = 'Xem chi tiết bản này';
+  static const scrubSingle = 'Ghi chú mới có một phiên bản.';
+  static String scrubPosition(int i, int n) => 'Bản $i/$n';
+  static String scrubDelta(int d, bool first) => first ? 'Bản đầu tiên · $d khối' : '$d khối thay đổi';
+  static const scrubSliderLabel = 'Chọn phiên bản theo thời gian';
 }
