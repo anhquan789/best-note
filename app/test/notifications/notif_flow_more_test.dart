@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/notif_permission_flow.dart';
@@ -10,6 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../editor/editor_no_magic_numbers_test.dart' show magicStrokes;
+import '../settings/settings_no_magic_numbers_test.dart' show magicNumbers;
 import '../support/test_fonts.dart';
 
 class Host {
@@ -34,8 +38,20 @@ Future<Host> runFlow(WidgetTester tester, FakeReminderPermissionService svc) asy
   return host;
 }
 
+/// Danh sách dựng lười: cuộn tới khi thấy mục (không cuộn nếu đã thấy).
+Future<void> showKey(WidgetTester tester, String k) async {
+  final f = find.byKey(Key(k));
+  if (f.evaluate().isEmpty && find.byType(Scrollable).evaluate().isNotEmpty) {
+    final sc = find.byType(Scrollable).first;
+    await tester.drag(sc, const Offset(0, 2000)); // về đầu danh sách
+    await tester.pumpAndSettle();
+    if (f.evaluate().isEmpty) await tester.scrollUntilVisible(f, 300, scrollable: sc);
+  }
+  await tester.ensureVisible(f);
+}
+
 Future<void> tapKey(WidgetTester tester, String k) async {
-  await tester.ensureVisible(find.byKey(Key(k)));
+  await showKey(tester, k);
   await tester.tap(find.byKey(Key(k)));
   await tester.pumpAndSettle();
 }
@@ -113,6 +129,7 @@ void main() {
       expect(find.byKey(const Key('notif-primer')), findsOneWidget);
       await tapKey(tester, 'notif-primer-yes');
       expect(svc.requestCalls, 1);
+      await showKey(tester, 'notif-perm-ok');
       expect(find.byKey(const Key('notif-perm-ok')), findsOneWidget);
       expect(find.byKey(const Key('notif-perm-enable')), findsNothing);
     });
@@ -140,6 +157,7 @@ void main() {
       expect(svc.openSettingsCalls, 0);
       await tapKey(tester, 'notif-denied-open');
       expect(svc.openSettingsCalls, 1);
+      await showKey(tester, 'notif-perm-ok');
       expect(find.byKey(const Key('notif-perm-ok')), findsOneWidget);
     });
     testWidgets('đã cấp: không có nút bật', (tester) async {
@@ -147,5 +165,25 @@ void main() {
       expect(find.byKey(const Key('notif-perm-enable')), findsNothing);
       expect(find.byKey(const Key('notif-perm-guide')), findsNothing);
     });
+  });
+
+  test('luồng xin quyền không còn số cứng (khoảng cách, cỡ chữ, độ dày viền) — dùng token', () {
+    final src = File('lib/core/widgets/notif_permission_flow.dart').readAsStringSync();
+    expect(magicNumbers(src), isEmpty);
+    expect(magicStrokes(src), isEmpty);
+  });
+
+  testWidgets('bản chưa có dịch vụ thông báo thật (release): thẻ quyền báo chưa khả dụng, không có nút bật', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs), allowFakeRemindersProvider.overrideWithValue(false)],
+      child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: NotificationSettingsPage())),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('notif-perm-enable')), findsNothing);
+    expect(find.textContaining('chưa khả dụng'), findsOneWidget);
   });
 }

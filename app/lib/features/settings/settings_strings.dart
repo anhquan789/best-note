@@ -113,6 +113,9 @@ abstract final class SettingsStrings {
   static const notifPermOffSub = 'App chưa đẩy được thông báo lên màn hình. Bạn vẫn thấy chúng trong danh sách.';
   static const notifPermUnknown = 'Chưa cấp quyền thông báo';
   static const notifPermHow = 'Xem cách bật lại';
+  static const notifPermEnable = 'Bật thông báo';
+  static const notifPermGuide = 'Hướng dẫn 3 bước';
+  static const notifPermUnavailable = 'Thông báo hệ điều hành chưa khả dụng ở bản này. Lời nhắc vẫn được ghi trong app.';
   static const syncLead = 'Quyết định khi nào app gửi và nhận thay đổi. Dù chọn gì, thay đổi của bạn luôn được giữ trên máy cho tới khi gửi được: không bao giờ mất.';
   static const syncWhen = 'Khi nào đồng bộ';
   static const syncWifiOnly = 'Chỉ đồng bộ qua Wi-Fi';
