@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../storage/local_files.dart';
 import '../../core/services/connectivity_service.dart';
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
@@ -134,7 +135,7 @@ final conflictOpIdsProvider = FutureProvider<List<String>>((ref) async {
 });
 
 final rejectedResolverProvider = Provider<RejectedResolver>(
-  (ref) => RejectedResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc(), newId: newUuid),
+  (ref) => RejectedResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc(), newId: newUuid, removeFiles: deleteLocalFiles),
 );
 
 /// Thay đổi bị từ chối đã dựng sẵn để hiển thị; null khi không còn bị từ chối (đã xử lý).

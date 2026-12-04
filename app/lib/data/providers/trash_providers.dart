@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../storage/local_files.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_trash_repository.dart';
 import 'database_providers.dart';
@@ -10,7 +11,7 @@ import '../repositories/trash_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final trashRepositoryProvider = Provider<TrashRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTrashRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), outbox: ref.watch(outboxRecorderProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTrashRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), outbox: ref.watch(outboxRecorderProvider), removeFiles: deleteLocalFiles);
   return FakeTrashRepository(FakeTrashScenario.normal, ref.watch(clockProvider), ref.watch(eventNotesRepositoryProvider));
 });
 

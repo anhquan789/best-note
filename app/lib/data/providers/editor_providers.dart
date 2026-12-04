@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../storage/local_files.dart';
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../drift/drift_note_documents_repository.dart';
@@ -16,7 +17,7 @@ import 'templates_providers.dart';
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final noteDocumentsRepositoryProvider = Provider<NoteDocumentsRepository>((ref) {
   if (ref.watch(useLocalDataProvider)) {
-    return DriftNoteDocumentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider));
+    return DriftNoteDocumentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider), removeFiles: deleteLocalFiles);
   }
   return FakeNoteDocumentsRepository();
 });

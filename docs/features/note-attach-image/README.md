@@ -38,4 +38,6 @@ Các trạng thái quá cỡ, tệp rỗng, tên sai, thất bại + thử lại
 - Chưa tải lên Storage, chưa có nút tải xuống, chưa chọn tệp/ảnh thật (cần `file_picker`/`image_picker` và xin quyền) — `TODO(M2)` trong code.
 - Trạng thái `failed` hiện chỉ được đặt qua repository (chưa có bộ tải lên); giao diện và thử lại đã sẵn sàng.
 - Gỡ tệp chưa có Hoàn tác.
+- Xóa vĩnh viễn ghi chú (từ thùng rác, bỏ bản nháp, bỏ thay đổi bị từ chối) giờ gỡ đính kèm trong cùng giao dịch: tệp chưa gửi thì hủy thao tác tạo, đã gửi thì xếp thao tác xóa `attachment` vào outbox, rồi xóa tệp cục bộ sau khi commit (không xóa tệp còn đính kèm khác dùng chung; lỗi xóa tệp không làm hỏng việc xóa ghi chú). Khôi phục từ thùng rác giữ nguyên đính kèm (`fix/purge-note-delete-attachments`).
+- Xóa tự động ghi chú quá hạn 30 ngày (`purgeTrashedBefore`) chưa có nơi gọi; khi nối phải đi qua cùng đường dọn đính kèm.
 - `SCR-NOTE-SHARE-IN` (nhận tệp từ app khác) thuộc lát sau của WP-02.

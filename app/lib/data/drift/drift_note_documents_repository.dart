@@ -52,17 +52,22 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
 
   /// Bỏ ghi chú. Máy chủ chưa biết ghi chú (thao tác tạo chưa gửi) thì chỉ hủy hàng đợi của nó; đã gửi rồi thì xếp thao tác xóa.
   @override
-  Future<void> discard(String id) => db.transaction(() async {
-        final cur = await db.notes.byId(id);
-        if (cur == null) return;
-        final rec = outbox;
-        if (rec != null) {
-          if (await db.outbox.hasUnsentCreate('note', id)) {
-            await db.outbox.removeForEntity('note', id);
-          } else {
-            await rec.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
-          }
+  Future<void> discard(String id) async {
+    final paths = await db.transaction(() async {
+      final cur = await db.notes.byId(id);
+      if (cur == null) return const <String>[];
+      final files = await AttachmentCleanup(db, outbox).dropForNote(id);
+      final rec = outbox;
+      if (rec != null) {
+        if (await db.outbox.hasUnsentCreate('note', id)) {
+          await db.outbox.removeForEntity('note', id);
+        } else {
+          await rec.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
         }
-        await db.notes.purge(id);
-      });
+      }
+      await db.notes.purge(id);
+      return files;
+    });
+    await AttachmentCleanup.removeAfterCommit(removeFiles, paths);
+  }
 }

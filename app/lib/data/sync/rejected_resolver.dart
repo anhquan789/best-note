@@ -83,24 +83,31 @@ class RejectedResolver {
     if (op == null) return null;
     final doc = await _noteDoc(op);
     if (doc == null) return null;
-    return db.transaction(() async {
+    final files = <String>[];
+    final id = await db.transaction(() async {
       final old = await db.notes.byId(op.entityId);
       final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
+      files.addAll(await AttachmentCleanup(db, recorder).dropForNote(op.entityId));
       await db.outbox.removeForEntity('note', op.entityId);
       await db.notes.purge(op.entityId);
       await db.notes.insert(NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0));
       await recorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: documentPayload(fresh), baseRevision: 0);
       return fresh.id;
     });
+    await AttachmentCleanup.removeAfterCommit(removeFiles, files);
+    return id;
   }
 
   /// Bỏ thay đổi: xóa mọi thao tác chờ của bản ghi (kể cả các thao tác bị chặn phía sau) và, với ghi chú, xóa bản cục bộ.
   Future<void> discard(String opId) async {
     final op = await _op(opId);
     if (op == null) throw StateError('Thay đổi này không còn bị từ chối.');
-    await db.transaction(() async {
+    final files = await db.transaction(() async {
+      final dropped = op.entity == 'note' ? await AttachmentCleanup(db, recorder).dropForNote(op.entityId) : const <String>[];
       await db.outbox.removeForEntity(op.entity, op.entityId);
       if (op.entity == 'note') await db.notes.purge(op.entityId);
+      return dropped;
     });
+    await AttachmentCleanup.removeAfterCommit(removeFiles, files);
   }
 }
