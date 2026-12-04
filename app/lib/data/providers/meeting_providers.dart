@@ -96,24 +96,83 @@ const meetingSearchFutureDays = 30;
 
 /// Các cuộc họp CÓ GHI CHÚ trong [meetingSearchPastDays] ngày trước tới [meetingSearchFutureDays] ngày sau (SCR-MEET-FIND, SCR-MEET-TODO).
 final meetingNoteEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingEntry>>>(
-  (ref) => const AsyncLoading(),
+  (ref) {
+    final cal = ref.watch(calendarProvider);
+    final data = cal.asData?.value;
+    if (data == null) return cal.hasError ? AsyncError(cal.error!, cal.stackTrace ?? StackTrace.empty) : const AsyncLoading();
+    final tz = ref.watch(viewerTzProvider);
+    final now = ref.watch(clockProvider)();
+    final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
+    final all = meetingEntries(
+      data: data,
+      tz: tz,
+      links: links,
+      nowUtc: utcFromWall(now, tz),
+      fromDay: DateTime(now.year, now.month, now.day - meetingSearchPastDays),
+      toDay: DateTime(now.year, now.month, now.day + meetingSearchFutureDays),
+    );
+    return AsyncData([for (final e in all) if (e.mark == MeetingMark.hasNote) e]);
+  },
   dependencies: [calendarProvider, eventNotesProvider, viewerTzProvider],
 );
 
 /// Ghi chú họp để tìm toàn văn: nội dung chữ thuần của từng ghi chú (bảng gồm cả các ô), thẻ, cờ họp lặp. Ghi chú không đọc được thì bỏ qua.
 final meetingNotesProvider = FutureProvider.autoDispose<List<MeetingNote>>(
-  (ref) async => const [],
+  (ref) async {
+    await ref.watch(calendarProvider.future); // lịch chưa có/lỗi thì chờ/lỗi theo lịch
+    final entries = ref.watch(meetingNoteEntriesProvider).asData?.value ?? const <MeetingEntry>[];
+    final calendar = ref.watch(calendarProvider).asData?.value;
+    final tags = <String, List<String>>{for (final n in ref.watch(notesProvider).asData?.value.notes ?? const <NoteItem>[]) n.id: n.tagIds};
+    final repo = ref.read(noteDocumentsRepositoryProvider);
+    final docs = <String, Future<NoteDocument?>>{};
+    Future<NoteDocument?> load(String id) => docs.putIfAbsent(id, () async {
+          try {
+            return await repo.load(id);
+          } catch (_) {
+            return null;
+          }
+        });
+    final out = <MeetingNote>[];
+    for (final e in entries) {
+      final doc = await load(e.noteId!);
+      if (doc == null) continue;
+      out.add(MeetingNote(
+        entry: e,
+        title: doc.title,
+        body: doc.blocks.map((b) => b.plainText).where((t) => t.trim().isNotEmpty).join('\n'),
+        tagIds: tags[e.noteId] ?? const [],
+        recurring: calendar?.eventById(e.event.id)?.isRecurring ?? false,
+      ));
+    }
+    return out;
+  },
   dependencies: [meetingNoteEntriesProvider, notesProvider, calendarProvider],
 );
 
 /// Mã ghi chú → cuộc họp của nó (ghi chú cả chuỗi dùng chung cho nhiều buổi thì lấy buổi MỚI nhất).
 final meetingTaskSourcesProvider = Provider.autoDispose<AsyncValue<Map<String, MeetingSource>>>(
-  (ref) => const AsyncLoading(),
+  (ref) => ref.watch(meetingNoteEntriesProvider).whenData((entries) {
+    final out = <String, MeetingSource>{};
+    for (final e in entries) {
+      final cur = out[e.noteId!];
+      if (cur == null || e.day.isAfter(cur.day)) out[e.noteId!] = MeetingSource(eventId: e.event.id, title: e.event.title, day: e.day, noteId: e.noteId!);
+    }
+    return out;
+  }),
   dependencies: [meetingNoteEntriesProvider],
 );
 
 /// Việc phát sinh từ cuộc họp (việc gắn với ghi chú họp). Loading/lỗi theo dữ liệu lịch và việc.
 final meetingTasksProvider = Provider.autoDispose<AsyncValue<List<MeetingTask>>>(
-  (ref) => const AsyncLoading(),
+  (ref) {
+    final sources = ref.watch(meetingTaskSourcesProvider);
+    final tasks = ref.watch(tasksProvider);
+    if (sources.hasError) return AsyncError(sources.error!, sources.stackTrace ?? StackTrace.empty);
+    if (tasks.hasError && !tasks.hasValue) return AsyncError(tasks.error!, tasks.stackTrace ?? StackTrace.empty);
+    final s = sources.asData?.value, t = tasks.asData?.value;
+    if (s == null || t == null) return const AsyncLoading();
+    final now = ref.watch(clockProvider)();
+    return AsyncData(meetingTasks(tasks: t.tasks, sourceByNote: s, tz: ref.watch(viewerTzProvider), today: DateTime(now.year, now.month, now.day)));
+  },
   dependencies: [meetingTaskSourcesProvider, tasksProvider, viewerTzProvider],
 );
