@@ -160,7 +160,14 @@ class _WheelState extends State<_Wheel> {
   void didUpdateWidget(_Wheel old) {
     super.didUpdateWidget(old);
     if (old.selected != widget.selected && _c.hasClients) {
-      _c.animateTo(_offset(widget.selected).clamp(0, _c.position.maxScrollExtent).toDouble(), duration: context.motion.base, curve: AppMotion.standard);
+      final target = _offset(widget.selected).clamp(0, _c.position.maxScrollExtent).toDouble();
+      final d = context.motion.base;
+      // Giảm chuyển động (thời lượng 0): nhảy thẳng, vì animateTo không nhận thời lượng 0.
+      if (d == Duration.zero) {
+        _c.jumpTo(target);
+      } else {
+        _c.animateTo(target, duration: d, curve: AppMotion.standard);
+      }
     }
   }
 
