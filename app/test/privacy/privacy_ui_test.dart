@@ -23,6 +23,7 @@ class _Offline extends OfflineNotifier {
   final bool v;
   @override
   bool build() => v;
+  void setOffline(bool x) => state = x;
 }
 
 final t0 = DateTime.utc(2026, 12, 5, 9);
@@ -41,7 +42,7 @@ Future<Ctx> boot({bool offline = false, bool consent = false, bool crash = false
   final sink = FakeCrashSink();
   final c = ProviderContainer(overrides: [
     sharedPreferencesProvider.overrideWithValue(prefs),
-    offlineProvider.overrideWith(() => _Offline(offline)),
+    offlineProvider.overrideWith(() => _Offline(false)),
     releaseModeProvider.overrideWithValue(release),
     clockProvider.overrideWithValue(() => t0),
     if (!release) ...[remoteFlagsGatewayProvider.overrideWithValue(gw), crashSinkProvider.overrideWithValue(sink)],
@@ -51,6 +52,7 @@ Future<Ctx> boot({bool offline = false, bool consent = false, bool crash = false
   c.listen(crashReportsProvider, (_, _) {});
   if (consent) c.read(privacyProvider.notifier).choose(shareUsage: true, crashReports: crash);
   if (off.isNotEmpty) await c.read(remoteFlagsProvider.notifier).refresh();
+  if (offline) (c.read(offlineProvider.notifier) as _Offline).setOffline(true);
   return Ctx(c, gw, sink);
 }
 

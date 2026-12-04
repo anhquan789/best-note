@@ -64,6 +64,11 @@ void main() {
     expect(out.map((i) => i.id), containsAll(['lang', 'theme']));
   });
 
+  test('catalog: mục Quyền riêng tư dẫn tới màn trung tâm quyền riêng tư (SCR-SET-PRIVACY)', () {
+    final p = [for (final g in settingsGroups) ...g.items].firstWhere((i) => i.id == 'privacy');
+    expect(p.route, '/settings/privacy');
+  });
+
   testWidgets('chưa đăng nhập: thấy lời mời đăng nhập, không có Đăng xuất', (tester) async {
     await pump(tester, const SettingsPage(), signedIn: false);
     expect(find.text('Bạn chưa đăng nhập'), findsOneWidget);
