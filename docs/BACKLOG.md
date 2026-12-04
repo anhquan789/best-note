@@ -19,21 +19,17 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q2 | `fix/prod-share-host` | `app_env.dart`: prod không dùng `teamnotes.example`; chưa có domain thật thì `shareHost = null` và ẩn chia sẻ link ở prod | Test cả hai nhánh (có và không có host) |
-| Q3 | `fix/app-version` | `app_env.dart` `AppInfo` cứng `1.0.0`: đồng bộ với `pubspec.yaml` (0.1.0+1) hoặc đọc từ `package_info_plus` | Test hai nguồn không lệch |
 | Q4 | `fix/meeting-prototype-radius` | Trên PR/nhánh prototype ghi chú họp (nếu đã merge thì sửa tiếp): `border-radius` px cứng → `var(--r-*)` ở `06-calendar-notes/meet-*.html`, `03-notes/note-*.html` | `grep -E 'border-radius:[0-9]+px' ` trong các file mới = 0 |
 | Q5 | `chore/structure-debt` | Làm rỗng tập `legacy` trong `app/test/structure_test.dart` (4 nợ import chéo): đưa phần dùng chung xuống `core/widgets` hoặc `data/providers` | Test cấu trúc xanh với `legacy` rỗng |
 | Q6 | `fix/event-note-cleanup` | Dọn liên kết sự kiện–ghi chú ở tầng data, cùng transaction; bỏ `try/catch` nuốt lỗi ở `TrashNotifier._purgeAndUnlink`; `applyScoped` chuyển liên kết | Test xóa, khôi phục, dọn thùng rác, sự kiện lặp "chỉ lần này/từ đây/tất cả" |
 | Q7 | `feat/note-actions` | WP-01: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED` (ghim, chuyển thư mục, gắn thẻ, nhân đôi UUID mới, xóa vào thùng rác; quyền theo vai trò) | Test theo vai trò; ảnh đủ trạng thái |
 | Q8 | `feat/calendar-time-color-delete` | WP-08: `SCR-CAL-TIME` (bước 15 phút), `SCR-CAL-COLOR`, `SCR-CAL-DELETE` (lặp/không lặp), `SCR-CAL-OFFLINE` | Test giờ rơi vào khoảng nhảy giờ mùa hè, xóa theo phạm vi |
 
-> **Lưu ý thứ tự (Tech Lead, 2026-12-04):** dev đã làm `feat/account-page` trước Q2/Q3. Q2 và Q3 là blocker của release v0.1.0, làm NGAY tiếp theo, trước mọi tính năng mới.
-
 ## 4. Gói công việc (thứ tự ưu tiên; Tech Lead đưa dần vào mục 3)
 Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu sau khi merge). Mã `SCR-*` lấy từ `design/prototype/assets/js/manifest.js`.
 
 ### Pha A — Phát hành 0.1 an toàn
-- [ ] **WP-00** Q2–Q6 ở mục 3 (Q1 `fix/release-notes` đã xong, PR #106).
+- [ ] **WP-00** Q4–Q6 ở mục 3 (Q1–Q3 đã xong: #106, #108, #109; blocker release v0.1.0 đã gỡ).
 
 ### Pha B — Ghi chú hoàn chỉnh (R1, R4)
 - [ ] **WP-01** Menu hành động, ghi nhanh, ghim/gần đây: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED`
