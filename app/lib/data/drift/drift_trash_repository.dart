@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../db/app_database.dart';
+import 'event_note_cleanup.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
 import '../models/note.dart';
@@ -57,11 +58,13 @@ class DriftTrashRepository implements TrashRepository {
       });
 
   /// Chỉ xóa ghi chú đang ở thùng rác, không bao giờ xóa nhầm ghi chú còn dùng.
+  /// Liên kết sự kiện ⇄ ghi chú trỏ tới nó được gỡ trong CÙNG giao dịch (lỗi ở đâu thì không ghi gì).
   @override
   Future<void> purge(String id) => db.transaction(() async {
         final cur = await db.notes.byId(id);
         if (cur == null || !cur.isTrashed) return;
         await db.notes.purge(id);
         await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
+        await EventNoteCleanup(db, outbox).dropForNote(id);
       });
 }

@@ -8,7 +8,7 @@ enum FakeTrashScenario { normal, empty, loading, error }
 
 /// Dữ liệu mẫu lấy từ design/prototype/screens/03-notes/note-trash.html, chỉ dùng cho debug và test.
 class FakeTrashRepository implements TrashRepository {
-  /// Khung tạm cho test đỏ: [links] chưa được dùng.
+  /// [links]: kho liên kết sự kiện ⇄ ghi chú; có thì xóa vĩnh viễn gỡ liên kết của ghi chú (debug giống release).
   FakeTrashRepository([this.scenario = FakeTrashScenario.normal, DateTime Function()? clock, this.links]) : _clock = clock ?? DateTime.now;
   final EventNotesRepository? links;
   final FakeTrashScenario scenario;
@@ -43,5 +43,8 @@ class FakeTrashRepository implements TrashRepository {
   Future<void> undoRestore(String id) => Future<void>.delayed(const Duration(milliseconds: 200));
 
   @override
-  Future<void> purge(String id) => Future<void>.delayed(const Duration(milliseconds: 200));
+  Future<void> purge(String id) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await links?.unlinkNote(id);
+  }
 }

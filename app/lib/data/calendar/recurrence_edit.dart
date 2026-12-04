@@ -13,7 +13,8 @@ class ScopedChange {
   final List<CalendarEvent> upserts;
   final List<String> deletes;
 
-  /// Việc cần làm với liên kết sự kiện ⇄ ghi chú, áp dụng THEO THỨ TỰ cùng giao dịch với [upserts]/[deletes]. Khung tạm cho test đỏ: chưa ai điền.
+  /// Việc cần làm với liên kết sự kiện ⇄ ghi chú, áp dụng THEO THỨ TỰ cùng giao dịch với [upserts]/[deletes].
+  /// Sự kiện nằm trong [deletes] luôn bị gỡ HẾT liên kết (lớp dữ liệu tự làm), nên không cần LinkOp riêng.
   final List<LinkOp> linkOps;
   final String? seriesId;
   final int? seriesBaseRevision;
@@ -156,7 +157,8 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
     case EditScope.thisOnly:
       final marked = _addExdate(series, occurrenceStartUtc);
       final one = _rebuild(edited, id: newId(), revision: 0, clearRule: true, exdates: const []);
-      return ScopedChange(upserts: [marked.upserts.single, one], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
+      // Tờ riêng của lần được sửa đi theo sự kiện đơn mới (thành tờ của nó).
+      return ScopedChange(upserts: [marked.upserts.single, one], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision, linkOps: [MoveLink(series.id, _key(series, occurrenceStartUtc), one.id, null)]);
 
     case EditScope.all:
       final rule = edited.rrule; // null = người dùng đặt "không lặp": bỏ luật và các lần bị loại
@@ -165,7 +167,7 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
         final span = edited.endDate!.difference(edited.startDate!);
         final s = series.startDate!;
         final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, location: edited.location, attendees: edited.attendees, reminders: edited.reminders, rrule: rule, clearRule: cleared, exdates: cleared ? const [] : null, end: DateTime.utc(s.year, s.month, s.day + span.inDays));
-        return ScopedChange(upserts: [r], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
+        return ScopedChange(upserts: [r], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision, linkOps: cleared ? [DropOccurrenceLinks(series.id)] : const []);
       }
       final tz = series.tz!;
       final tod = wallTime(edited.startUtc!, tz);
@@ -176,7 +178,9 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
 
       final start = atNewTime(series.startUtc!);
       final r = _rebuild(series, title: edited.title, colorIndex: edited.colorIndex, noteId: edited.noteId, location: edited.location, attendees: edited.attendees, reminders: edited.reminders, rrule: rule, clearRule: cleared, start: start, end: start.add(edited.endUtc!.difference(edited.startUtc!)), exdates: cleared ? const [] : [for (final d in series.exdates) atNewTime(d)]);
-      return ScopedChange(upserts: [r], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
+      // Bỏ lặp: các lần không còn nên gỡ tờ theo lần. Đổi giờ: dời thời điểm của tờ theo lần để vẫn khớp lần xảy ra mới.
+      final ops = cleared ? <LinkOp>[DropOccurrenceLinks(series.id)] : (!start.isAtSameMomentAs(series.startUtc!) ? <LinkOp>[ShiftLinks(series.id, atNewTime)] : const <LinkOp>[]);
+      return ScopedChange(upserts: [r], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision, linkOps: ops);
 
     case EditScope.thisAndFollowing:
       final (old, k) = _truncate(series, occurrenceStartUtc);
@@ -193,7 +197,9 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
       }
       final key = _key(series, occurrenceStartUtc);
       final fresh = _rebuild(edited, id: newId(), revision: 0, rrule: rule, clearRule: rule == null, exdates: rule == null ? const [] : [for (final d in series.exdates) if (!_key(series, d).isBefore(key)) d]);
-      return ScopedChange(upserts: [old, fresh], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
+      // Các lần từ điểm cắt thuộc về chuỗi mới; nếu không lặp nữa thì chỉ lần này còn (thành tờ của sự kiện đơn), các lần sau mất.
+      final ops = rule == null ? <LinkOp>[MoveLink(series.id, key, fresh.id, null), DropLinksFrom(series.id, key)] : <LinkOp>[MoveLinksFrom(series.id, key, fresh.id)];
+      return ScopedChange(upserts: [old, fresh], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision, linkOps: ops);
   }
 }
 
@@ -202,9 +208,12 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
 ScopedChange applyScopedDelete(CalendarEvent series, DateTime occurrenceStartUtc, EditScope scope) {
   ScopedChange drop() => ScopedChange(upserts: const [], deletes: [series.id], seriesId: series.id, seriesBaseRevision: series.revision);
   if (!series.isRecurring || scope == EditScope.all) return drop();
-  if (scope == EditScope.thisOnly) return _addExdate(series, occurrenceStartUtc);
+  if (scope == EditScope.thisOnly) {
+    final c = _addExdate(series, occurrenceStartUtc);
+    return ScopedChange(upserts: c.upserts, deletes: c.deletes, seriesId: c.seriesId, seriesBaseRevision: c.seriesBaseRevision, linkOps: [DropLink(series.id, _key(series, occurrenceStartUtc))]);
+  }
   // Từ lần này trở đi: lần đầu thì xóa cả chuỗi, ngược lại cắt chuỗi.
   if (_isFirst(series, occurrenceStartUtc)) return drop();
   final (old, _) = _truncate(series, occurrenceStartUtc);
-  return ScopedChange(upserts: [old], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
+  return ScopedChange(upserts: [old], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision, linkOps: [DropLinksFrom(series.id, _key(series, occurrenceStartUtc))]);
 }
