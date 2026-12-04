@@ -57,7 +57,7 @@ void main() {
       expect([for (final r in h.titleRanges) h.note.title.substring(r.$1, r.$2)], ['ngân', 'sách']);
       expect(h.snippetRanges, isNotEmpty);
       for (final r in h.snippetRanges) {
-        expect(h.snippet.substring(r.$1, r.$2).toLowerCase(), contains('ngân'));
+        expect(['ngân', 'sách'], contains(h.snippet.substring(r.$1, r.$2).toLowerCase()));
       }
     });
 
