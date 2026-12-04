@@ -83,10 +83,10 @@ void main() {
   });
 
   group('migration v8 → v9', () {
-    test('schemaVersion hiện tại là 9', () {
+    test('schemaVersion không thấp hơn 9 (bản hiện tại được kiểm ở note_style_remind_db_test)', () {
       final db = AppDatabase(NativeDatabase.memory());
       addTearDown(db.close);
-      expect(db.schemaVersion, 9);
+      expect(db.schemaVersion, greaterThanOrEqualTo(9));
     });
 
     test('DB tạo mới có cột highlight (mặc định 0) ở note_blocks', () async {
@@ -106,13 +106,15 @@ void main() {
       ]));
       await first.close();
       raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight');
+      raw.execute('ALTER TABLE notes DROP COLUMN icon'); // cột của v10: DB giả lập cũ chưa có
+      raw.execute('ALTER TABLE tasks DROP COLUMN remind_minutes');
       raw.execute('PRAGMA user_version = 8');
       final db = AppDatabase(NativeDatabase.opened(raw));
       addTearDown(db.close);
       final old = (await db.notes.byId('n1'))!.doc;
       expect(old.title, 'Cũ');
       expect([for (final b in old.blocks) (b.id, b.kind, b.text, b.done, b.highlight)], [('a', DocBlockKind.heading, 'Mục', false, 0), ('b', DocBlockKind.task, 'Việc', true, 0)]);
-      expect((await db.raw('pragma user_version')).first['user_version'], 9);
+      expect((await db.raw('pragma user_version')).first['user_version'], db.schemaVersion);
       await db.notes.insert(note('n2', blocks: blocks));
       expect((await db.notes.byId('n2'))!.doc.blocks[1].highlight, 2);
       expect(await db.raw('pragma foreign_key_check'), isEmpty);

@@ -2835,6 +2835,351 @@ i1.GeneratedColumn<int> _column_61(String aliasedName) =>
       $customConstraints: 'NOT NULL DEFAULT 0',
       defaultValue: const i1.CustomExpression('0'),
     );
+
+final class Schema10 extends i0.VersionedSchema {
+  Schema10({required super.database}) : super(version: 10);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    folders,
+    tags,
+    notes,
+    noteBlocks,
+    noteTags,
+    templates,
+    events,
+    tasks,
+    members,
+    outbox,
+    eventNotes,
+    noteAttachments,
+    idxNotesFolder,
+    idxNotesDeletedAt,
+    idxNoteTagsTag,
+    idxEventsStartUtc,
+    idxEventsStartDate,
+    idxTasksDueUtc,
+    idxTasksDueDate,
+    idxOutboxEntity,
+    idxNoteAttachmentsNote,
+  ];
+  late final Shape0 folders = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'folders',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_1, _column_2, _column_3],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape0 tags = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'tags',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_4, _column_2, _column_3],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 notes = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'notes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_2,
+        _column_20,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_12,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 noteBlocks = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'note_blocks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(note_id, block_id)'],
+      columns: [
+        _column_13,
+        _column_3,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_61,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 noteTags = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'note_tags',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(note_id, tag_id)'],
+      columns: [_column_13, _column_18],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 templates = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'templates',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_19,
+        _column_20,
+        _column_2,
+        _column_21,
+        _column_22,
+        _column_3,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape10 events = Shape10(
+    source: i0.VersionedTable(
+      entityName: 'events',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_5,
+        _column_2,
+        _column_23,
+        _column_9,
+        _column_24,
+        _column_25,
+        _column_26,
+        _column_27,
+        _column_28,
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_49,
+        _column_50,
+        _column_51,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape16 tasks = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'tasks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_52,
+        _column_23,
+        _column_53,
+        _column_62,
+        _column_0,
+        _column_5,
+        _column_17,
+        _column_9,
+        _column_32,
+        _column_33,
+        _column_29,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 members = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'members',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_34,
+        _column_2,
+        _column_35,
+        _column_36,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape8 outbox = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'outbox',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_37,
+        _column_38,
+        _column_39,
+        _column_40,
+        _column_15,
+        _column_41,
+        _column_42,
+        _column_43,
+        _column_44,
+        _column_45,
+        _column_46,
+        _column_47,
+        _column_48,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape12 eventNotes = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'event_notes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(event_id, occurrence_ms)'],
+      columns: [_column_54, _column_55, _column_56],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape13 noteAttachments = Shape13(
+    source: i0.VersionedTable(
+      entityName: 'note_attachments',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_13,
+        _column_1,
+        _column_57,
+        _column_58,
+        _column_44,
+        _column_59,
+        _column_60,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index idxNotesFolder = i1.Index(
+    'idx_notes_folder',
+    'CREATE INDEX idx_notes_folder ON notes (folder_id)',
+  );
+  final i1.Index idxNotesDeletedAt = i1.Index(
+    'idx_notes_deleted_at',
+    'CREATE INDEX idx_notes_deleted_at ON notes (deleted_at)',
+  );
+  final i1.Index idxNoteTagsTag = i1.Index(
+    'idx_note_tags_tag',
+    'CREATE INDEX idx_note_tags_tag ON note_tags (tag_id)',
+  );
+  final i1.Index idxEventsStartUtc = i1.Index(
+    'idx_events_start_utc',
+    'CREATE INDEX idx_events_start_utc ON events (start_utc)',
+  );
+  final i1.Index idxEventsStartDate = i1.Index(
+    'idx_events_start_date',
+    'CREATE INDEX idx_events_start_date ON events (start_date)',
+  );
+  final i1.Index idxTasksDueUtc = i1.Index(
+    'idx_tasks_due_utc',
+    'CREATE INDEX idx_tasks_due_utc ON tasks (due_utc)',
+  );
+  final i1.Index idxTasksDueDate = i1.Index(
+    'idx_tasks_due_date',
+    'CREATE INDEX idx_tasks_due_date ON tasks (due_date)',
+  );
+  final i1.Index idxOutboxEntity = i1.Index(
+    'idx_outbox_entity',
+    'CREATE INDEX idx_outbox_entity ON outbox (entity, entity_id, seq)',
+  );
+  final i1.Index idxNoteAttachmentsNote = i1.Index(
+    'idx_note_attachments_note',
+    'CREATE INDEX idx_note_attachments_note ON note_attachments (note_id)',
+  );
+}
+
+class Shape15 extends i0.VersionedTable {
+  Shape15({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get title =>
+      columnsByName['title']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get folderId =>
+      columnsByName['folder_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get pinned =>
+      columnsByName['pinned']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get colorIndex =>
+      columnsByName['color_index']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get icon =>
+      columnsByName['icon']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get authorId =>
+      columnsByName['author_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get revision =>
+      columnsByName['revision']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get deletedBy =>
+      columnsByName['deleted_by']! as i1.GeneratedColumn<String>;
+}
+
+class Shape16 extends i0.VersionedTable {
+  Shape16({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get assigneeId =>
+      columnsByName['assignee_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get noteId =>
+      columnsByName['note_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get blockId =>
+      columnsByName['block_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get remindMinutes =>
+      columnsByName['remind_minutes']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get title =>
+      columnsByName['title']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get done =>
+      columnsByName['done']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get revision =>
+      columnsByName['revision']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get dueDate =>
+      columnsByName['due_date']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get dueUtc =>
+      columnsByName['due_utc']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get tz =>
+      columnsByName['tz']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_62(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'remind_minutes',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
@@ -2844,6 +3189,7 @@ i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
   required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
+  required Future<void> Function(i1.Migrator m, Schema10 schema) from9To10,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -2887,6 +3233,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from8To9(migrator, schema);
         return 9;
+      case 9:
+        final schema = Schema10(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from9To10(migrator, schema);
+        return 10;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -2902,6 +3253,7 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
   required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
+  required Future<void> Function(i1.Migrator m, Schema10 schema) from9To10,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from1To2: from1To2,
@@ -2912,5 +3264,6 @@ i1.OnUpgrade stepByStep({
     from6To7: from6To7,
     from7To8: from7To8,
     from8To9: from8To9,
+    from9To10: from9To10,
   ),
 );

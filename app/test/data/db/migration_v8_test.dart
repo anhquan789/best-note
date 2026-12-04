@@ -32,6 +32,8 @@ void main() {
     await first.close();
     raw.execute('DROP TABLE note_attachments');
     raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight'); // cột của v9: DB giả lập v7 chưa có
+    raw.execute('ALTER TABLE notes DROP COLUMN icon'); // cột của v10: DB giả lập cũ chưa có
+    raw.execute('ALTER TABLE tasks DROP COLUMN remind_minutes');
     raw.execute('PRAGMA user_version = 7');
     final db = AppDatabase(NativeDatabase.opened(raw));
     addTearDown(db.close);

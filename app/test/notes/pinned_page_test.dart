@@ -29,6 +29,8 @@ class _Full implements NoteActionsRepository {
   @override
   Future<void> setTags(String id, List<String> tagIds) async {}
   @override
+  Future<void> setStyle(String id, {required int colorIndex, required String icon}) async {}
+  @override
   Future<String> duplicate(String id) async => '';
   @override
   Future<void> trash(String id) async {}

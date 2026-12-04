@@ -27,6 +27,7 @@ NoteRecord duplicateNote(NoteRecord src, {required String Function() newId, requ
     doc: NoteDocument(id: id, title: _copyTitle(src.doc.title), folderId: src.doc.folderId, revision: 1, blocks: blocks),
     updatedAt: now.toUtc(),
     colorIndex: src.colorIndex,
+    icon: src.icon,
     authorId: actorId,
     tagIds: List.of(src.tagIds),
   );
