@@ -30,3 +30,14 @@ final versionRestoreProvider = Provider<Future<DocVersion> Function(String noteI
       ref.invalidate(versionHistoryProvider(noteId));
       return v;
     });
+
+/// Đặt/sửa/xóa tên phiên bản: cần quyền sửa và mạng (như khôi phục); không đổi nội dung; thành công thì làm mới lịch sử. Lỗi → [VersionException].
+final versionRenameProvider = Provider<Future<DocVersion> Function(String noteId, String versionId, String? name)>((ref) => (noteId, versionId, name) async {
+      if (!ref.read(currentRoleProvider).canEdit) throw const VersionException(VersionError.forbidden);
+      if (ref.read(offlineProvider)) throw const VersionException(VersionError.needsNetwork);
+      final repo = ref.read(versionsRepositoryProvider);
+      if (repo == null) throw const VersionException(VersionError.failed);
+      final v = await repo.rename(noteId, versionId, name);
+      ref.invalidate(versionHistoryProvider(noteId));
+      return v;
+    });

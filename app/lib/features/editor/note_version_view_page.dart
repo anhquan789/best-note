@@ -11,6 +11,7 @@ import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_bar.dart';
 import '../../data/providers/versions_providers.dart';
 import '../../data/versions/version_history.dart';
+import 'note_version_name_sheet.dart';
 import 'note_version_widgets.dart';
 import 'note_versions_strings.dart';
 
@@ -65,6 +66,12 @@ class _NoteVersionViewPageState extends ConsumerState<NoteVersionViewPage> {
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4),
               children: [
                 NoteBox(icon: isCurrent ? 'info' : 'lock', text: isCurrent ? NoteVersionsStrings.currentBanner : NoteVersionsStrings.oldBanner),
+                const SizedBox(height: AppTokens.s3),
+                Row(children: [
+                  Expanded(child: versionNameChip(context, v, key: const Key('vv-name')) ?? const SizedBox.shrink()),
+                  if (canEdit || v.name != null)
+                    PillButton(key: const Key('vv-name-edit'), label: !canEdit ? NoteVersionsStrings.nameTitleView : (v.name == null ? NoteVersionsStrings.nameAdd : NoteVersionsStrings.nameEdit), kind: BtnKind.outline, leading: 'star', small: true, height: AppTokens.touchMin, expand: false, onTap: () => showVersionNameSheet(context, noteId: widget.noteId, version: v)),
+                ]),
                 const SizedBox(height: AppTokens.s3),
                 if (!isCurrent) ...[
                   Row(children: [

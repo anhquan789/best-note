@@ -50,6 +50,8 @@ import '../../features/editor/event_previous_page.dart';
 import '../../features/editor/event_series_page.dart';
 import '../../features/editor/note_export_page.dart';
 import '../../features/editor/note_links_page.dart';
+import '../../features/editor/note_version_compare_page.dart';
+import '../../features/editor/note_version_scrub_page.dart';
 import '../../features/editor/note_lock_page.dart';
 import '../../features/notes/note_style_page.dart';
 import '../../features/notes/pinned_page.dart';
@@ -149,6 +151,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                   routes: [
                     appRoute(path: 'attachments', builder: (_, state) => AttachmentsPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'versions', builder: (_, state) => NoteVersionsPage(noteId: state.pathParameters['id'] ?? ''), routes: [
+                      appRoute(path: 'compare', builder: (_, state) => NoteVersionComparePage(noteId: state.pathParameters['id'] ?? '', a: state.uri.queryParameters['a'], b: state.uri.queryParameters['b'])),
+                      appRoute(path: 'scrub', builder: (_, state) => NoteVersionScrubPage(noteId: state.pathParameters['id'] ?? '', startAt: state.uri.queryParameters['v'])),
                       appRoute(path: ':vid', builder: (_, state) => NoteVersionViewPage(noteId: state.pathParameters['id'] ?? '', versionId: state.pathParameters['vid'] ?? ''), routes: [
                         appRoute(path: 'restore', builder: (_, state) => NoteVersionRestorePage(noteId: state.pathParameters['id'] ?? '', versionId: state.pathParameters['vid'] ?? '')),
                       ]),
