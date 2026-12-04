@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/router/guards.dart';
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../../core/utils/zoned_time.dart';
@@ -176,3 +177,23 @@ final meetingTasksProvider = Provider.autoDispose<AsyncValue<List<MeetingTask>>>
   },
   dependencies: [meetingTaskSourcesProvider, tasksProvider, viewerTzProvider],
 );
+
+/// Từ khóa tìm ghi chú họp gần đây, mới nhất trước, tối đa 5. Là dữ liệu cá nhân nên mặc định rỗng và bị xóa khi đăng xuất.
+/// TODO(M2): lưu bền theo tài khoản như tìm kiếm chung.
+class MeetingRecentSearchesNotifier extends Notifier<List<String>> {
+  @override
+  List<String> build() {
+    ref.watch(sessionProvider.select((s) => s.signedIn));
+    return const [];
+  }
+
+  void add(String q) {
+    final s = q.trim();
+    if (s.isEmpty) return;
+    state = [s, ...state.where((x) => x != s)].take(5).toList();
+  }
+
+  void clear() => state = const [];
+}
+
+final meetingRecentSearchesProvider = NotifierProvider<MeetingRecentSearchesNotifier, List<String>>(MeetingRecentSearchesNotifier.new);
