@@ -69,7 +69,7 @@ class NotesAppBar extends StatelessWidget {
           const SizedBox(width: 8),
           _IconBtn('search', 'Tìm kiếm', t.ink, onTap: () => context.push('/notes/search')),
           const SizedBox(width: 4),
-          _IconBtn('bell', 'Thông báo', t.ink),
+          _IconBtn('bell', 'Thông báo', t.ink, onTap: () => context.push('/notifications')),
           const SizedBox(width: 4),
           _IconBtn('more_v', 'Thêm', t.ink, onTap: () => _openMore(context)),
         ],
