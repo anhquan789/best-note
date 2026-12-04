@@ -143,12 +143,19 @@ void main() {
     await autosave(tester);
   });
 
+/// Thanh công cụ cuộn ngang; thêm nút kiểu chữ và bảng làm các nút cuối nằm ngoài màn hình hẹp nên cuộn trước khi chạm.
+Future<void> scrollToolbar(WidgetTester tester) async {
+  await tester.drag(find.byKey(const Key('tb-style')), const Offset(-400, 0));
+  await tester.pump();
+}
+
   testWidgets('thanh công cụ: đổi loại khối, thêm khối, xóa khối', (tester) async {
     await pump(tester);
     await tester.tap(find.widgetWithText(TextField, 'Ra bản beta trước 15/12.'));
     await tester.pump();
     await tester.tap(find.bySemanticsLabel('Tiêu đề mục'));
     await tester.pump();
+    await scrollToolbar(tester);
     await tester.tap(find.bySemanticsLabel('Xóa khối'));
     await tester.pump();
     expect(find.text('Ra bản beta trước 15/12.'), findsNothing);
@@ -159,6 +166,7 @@ void main() {
 
   testWidgets('chưa chạm khối nào mà bấm Xóa khối: nhắc chạm trước', (tester) async {
     await pump(tester);
+    await scrollToolbar(tester);
     await tester.tap(find.bySemanticsLabel('Xóa khối'));
     await tester.pump();
     expect(find.text('Chạm vào một khối trước'), findsOneWidget);
