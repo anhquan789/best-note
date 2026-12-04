@@ -23,7 +23,9 @@ import '../../data/reminders/event_reminders.dart';
 import '../../data/reminders/reminder.dart';
 import '../../data/providers/reminder_providers.dart';
 import '../../data/calendar/repeat_draft.dart';
+import '../../data/calendar/time_steps.dart';
 import 'calendar_strings.dart';
+import 'time_sheet.dart';
 import 'invitees_sheet.dart';
 import 'location_sheet.dart';
 import 'reminder_permission_flow.dart';
@@ -193,28 +195,20 @@ class _EditFormState extends ConsumerState<_EditForm> {
     if (bad.isNotEmpty) _attendees = [for (final a in _attendees) if (!bad.contains(a)) a];
   }
 
+  /// SCR-CAL-TIME: bảng chọn giờ bước 15 phút. Sự kiện qua nửa đêm được hiện với giờ kết thúc 24:00 (chỉ áp dụng khi người dùng đổi).
   Future<void> _pickTime({required bool start}) async {
-    final cur = start ? _start : _end;
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: cur ~/ 60, minute: cur % 60),
-      initialEntryMode: TimePickerEntryMode.input,
-      builder: (context, child) => MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!),
-    );
-    if (picked == null) return;
-    final m = picked.hour * 60 + picked.minute;
+    final endAbs = _endDayOffset * 1440 + _end;
+    final input = DayRange(_start, endAbs > 1440 ? 1440 : endAbs);
+    final r = await showTimeSheet(context, range: input, editEnd: !start, canEdit: true, day: _date, zone: _tz);
+    if (r == null || !mounted || r == input) return;
     setState(() {
-      if (start) {
-        // Giữ nguyên độ dài khi dời giờ bắt đầu (như lịch gốc), trừ khi người dùng đã đặt giờ kết thúc không hợp lệ.
-        final len = (_endDayOffset * 1440 + _end) - _start;
-        _start = m;
-        if (len > 0) {
-          final e = _start + len;
-          _endDayOffset = e ~/ 1440;
-          _end = e % 1440;
-        }
+      _start = r.start;
+      if (r.end >= 1440) {
+        _endDayOffset = 1;
+        _end = 0;
       } else {
-        _end = m;
+        _endDayOffset = 0;
+        _end = r.end;
       }
     });
   }
