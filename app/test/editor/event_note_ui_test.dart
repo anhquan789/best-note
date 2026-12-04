@@ -1,4 +1,3 @@
-import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_members_repository.dart';
