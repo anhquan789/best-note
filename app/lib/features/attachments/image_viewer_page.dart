@@ -121,7 +121,7 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             btn('iv-prev', 'chevron_l', ImageStrings.prev, i > 0 ? () => _go(i - 1) : null),
             btn('iv-zout', 'minus', ImageStrings.zoomOut, _zoom > 0 ? () => _setZoom(_zoom - 1) : null),
-            SizedBox(width: 56, child: Text(ImageStrings.zoom(imageZoomSteps[_zoom]), key: const Key('iv-zoom'), textAlign: TextAlign.center, style: ts(AppTokens.white, AppTokens.tSm, w: FontWeight.w700))),
+            SizedBox(width: AppTokens.touchLg, child: Text(ImageStrings.zoom(imageZoomSteps[_zoom]), key: const Key('iv-zoom'), textAlign: TextAlign.center, style: ts(AppTokens.white, AppTokens.tSm, w: FontWeight.w700))),
             btn('iv-zin', 'plus', ImageStrings.zoomIn, _zoom < imageZoomSteps.length - 1 ? () => _setZoom(_zoom + 1) : null),
             btn('iv-next', 'chevron_r', ImageStrings.next, i < list.length - 1 ? () => _go(i + 1) : null),
           ]),
