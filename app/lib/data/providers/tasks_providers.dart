@@ -80,7 +80,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
 
   /// Giao việc từ khối [blockId] của ghi chú [doc]: tạo việc mới hoặc cập nhật việc đã gắn với khối đó (giữ id, revision và trạng thái xong). Trả về bản đã lưu.
   /// Chỉ chủ sở hữu, quản trị viên, người chỉnh sửa; người nhận phải thuộc [members]. Cùng quy ước lạc quan/hoàn lại như [create].
-  Future<DayTask> assignFromBlock(NoteDocument doc, String blockId, {String assigneeId = '', required DateTime due, int? timeMinutes, required Set<String> members}) async {
+  Future<DayTask> assignFromBlock(NoteDocument doc, String blockId, {String assigneeId = '', required DateTime due, int? timeMinutes, required Set<String> members, int? remindMinutes, bool setRemind = false}) async {
     _requireAssign();
     if (_data == null) throw const TaskException('Danh sách việc chưa tải xong, thử lại sau giây lát.');
     final tz = ref.read(viewerTzProvider);

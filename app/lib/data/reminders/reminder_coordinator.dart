@@ -1,4 +1,5 @@
 import '../models/calendar_event.dart';
+import '../models/day_task.dart';
 import 'event_reminders.dart';
 import 'reminder_permission.dart';
 import 'reminder_scheduler.dart';
@@ -15,7 +16,7 @@ class ReminderCoordinator {
   /// Đồng bộ lịch nhắc với [events]. Các lần gọi xếp hàng nên không bao giờ xen kẽ trên bộ lập lịch; nếu đã có lần gọi MỚI HƠN
   /// đang chờ thì lần cũ bỏ qua (kết quả null) vì danh sách mới nhất mới là sự thật.
   /// null cũng có nghĩa chưa có quyền (không chạm bộ lập lịch).
-  Future<ReminderSyncResult?> sync(List<CalendarEvent> events, {required DateTime now, required String viewerTz, int limit = 60}) {
+  Future<ReminderSyncResult?> sync(List<CalendarEvent> events, {List<DayTask> tasks = const [], required DateTime now, required String viewerTz, int limit = 60}) {
     final mine = ++_generation;
     final run = _tail.then((_) async {
       if (mine != _generation) return null;
