@@ -18,6 +18,7 @@ Future<void> open(
   DateTime? day,
   String zone = 'Asia/Ho_Chi_Minh',
   double scale = 1,
+  bool reduceMotion = false,
 }) async {
   result = null;
   closed = false;
@@ -26,7 +27,7 @@ Future<void> open(
   await tester.pumpWidget(MaterialApp(
     key: UniqueKey(),
     theme: buildTheme(Brightness.light),
-    builder: (context, c) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)), child: c!),
+    builder: (context, c) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale), disableAnimations: reduceMotion), child: c!),
     home: Scaffold(
       body: Builder(
         builder: (context) => Center(
@@ -155,6 +156,15 @@ void main() {
     expect(find.byKey(const Key('time-done')), findsNothing);
     await tapKey(tester, 'time-close');
     expect(result, isNull);
+    await unmount(tester);
+  });
+
+  testWidgets('giảm chuyển động: chọn giờ không ném lỗi (cuộn nhảy thẳng)', (tester) async {
+    await open(tester, reduceMotion: true);
+    await tapKey(tester, 'hour-12');
+    await tapKey(tester, 'min-45');
+    expect(tester.takeException(), isNull);
+    expect(find.text('Từ 12:45 đến 13:45 · 1 giờ'), findsOneWidget);
     await unmount(tester);
   });
 
