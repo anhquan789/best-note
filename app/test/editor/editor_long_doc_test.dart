@@ -88,7 +88,7 @@ NoteDocument bigDoc([int n = 5000]) => NoteDocument(id: 'n1', title: 'Nhật ký
     ]);
 
 Future<void> settle(WidgetTester tester) async {
-  for (var i = 0; i < 6; i++) {
+  for (var i = 0; i < 12; i++) {
     await tester.pump(const Duration(milliseconds: 300));
   }
 }

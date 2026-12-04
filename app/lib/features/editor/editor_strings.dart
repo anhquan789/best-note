@@ -15,6 +15,9 @@ abstract final class EditorStrings {
 
   static const outline = 'Mục lục';
   static const outlineClose = 'Đóng';
+  static const toTop = 'Lên đầu ghi chú';
+  static const toBottom = 'Xuống cuối ghi chú';
+  static String sectionNow(String title) => 'Đang ở mục $title';
   static String words(int n) => '$n từ';
   static String readMinutes(int m) => '~$m phút đọc';
   static String outlineItem(String title) => 'Đến mục $title';

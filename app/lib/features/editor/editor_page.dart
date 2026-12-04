@@ -21,6 +21,7 @@ import '../../data/providers/editor_providers.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/rejected_resolver.dart';
 import '../../core/theme/app_motion.dart';
+import '../../core/utils/long_doc.dart';
 import '../../core/utils/note_outline.dart';
 import '../../core/widgets/sheet_parts.dart';
 import '../../core/utils/attachment_rules.dart';
@@ -90,8 +91,23 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   final _rowKeys = <String, GlobalKey>{};
   final _scroll = ScrollController();
 
+  // Ghi chú dài (SCR-EDIT-LONG): dựng lười, nhảy tới khối bằng ước lượng rồi hiệu chỉnh.
+  final _headKey = GlobalKey();
+  final _viewKey = GlobalKey();
+  final _section = ValueNotifier<String?>(null);
+  List<DocBlock>? _longBlocks;
+  List<OutlineBlock> _longOutline = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_onScroll);
+  }
+
   @override
   void dispose() {
+    _section.dispose();
+    _scroll.removeListener(_onScroll);
     _scroll.dispose();
     _title.dispose();
     for (final c in _ctrls.values) {
@@ -170,11 +186,172 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     }
   }
 
+  // ---- Ghi chú dài ----
+
+  /// Dòng tham chiếu (tính từ mép trên vùng cuộn): khối cắt qua dòng này quyết định mục đang đọc; thanh mục nằm phía trên nó.
+  static const _sectionLine = AppTokens.touch + AppTokens.s3;
+
+  /// Khối được cuộn tới nằm ngay dưới thanh mục, trên dòng tham chiếu.
+  static const _revealTop = AppTokens.touch + AppTokens.s2;
+
+  double get _headerExtent {
+    final box = _headKey.currentContext?.findRenderObject();
+    return box is RenderBox && box.hasSize ? AppTokens.s3 + box.size.height : 0;
+  }
+
+  double _avgExtent(ScrollPosition pos, int n) => averageExtent(scrollableExtent: pos.maxScrollExtent + pos.viewportDimension, headerExtent: _headerExtent, blockCount: n);
+
+  void _onScroll() {
+    final blocks = _longBlocks;
+    if (blocks == null || blocks.isEmpty || !_scroll.hasClients) return;
+    final pos = _scroll.position;
+    final head = _headerExtent;
+    if (pos.pixels <= head) {
+      _section.value = null;
+      return;
+    }
+    final avg = _avgExtent(pos, blocks.length);
+    var i = estimatedIndexAt(pos.pixels, averageExtent: avg, headerExtent: head, blockCount: blocks.length);
+    final view = _viewKey.currentContext?.findRenderObject();
+    if (view is RenderBox && view.attached) {
+      final line = view.localToGlobal(Offset.zero).dy + _sectionLine;
+      final from = (i - 40).clamp(0, blocks.length - 1), to = (i + 40).clamp(0, blocks.length - 1);
+      for (var k = from; k <= to; k++) {
+        final ctx = _rowKeys[blocks[k].id]?.currentContext;
+        final box = ctx != null && ctx.mounted ? ctx.findRenderObject() : null;
+        if (box is RenderBox && box.attached && box.hasSize && box.localToGlobal(Offset.zero).dy + box.size.height > line + 1) {
+          i = k;
+          break;
+        }
+      }
+    }
+    _section.value = sectionAt(_longOutline, i);
+  }
+
+  /// Nhảy tới khối [id] kể cả khi chưa được dựng: cuộn tới vị trí ước lượng, chờ dựng, hiệu chỉnh rồi căn đúng.
+  Future<void> _revealBlock(String id) async {
+    final blocks = _longBlocks;
+    if (blocks == null) return;
+    final index = blocks.indexWhere((b) => b.id == id);
+    if (index < 0) return;
+    final d = context.motion.base;
+    for (var attempt = 0; attempt < 12 && _scroll.hasClients; attempt++) {
+      final ctx = _rowKeys[id]?.currentContext;
+      if (ctx != null && ctx.mounted) {
+        final view = _scroll.position.viewportDimension;
+        await Scrollable.ensureVisible(ctx, duration: d, alignment: view <= 0 ? 0 : _revealTop / view, curve: AppMotion.standard);
+        return;
+      }
+      final pos = _scroll.position;
+      final target = estimatedOffsetOf(index, averageExtent: _avgExtent(pos, blocks.length), headerExtent: _headerExtent);
+      _scroll.jumpTo(target.clamp(0, pos.maxScrollExtent));
+      await WidgetsBinding.instance.endOfFrame;
+    }
+  }
+
+  void _toTop() {
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  Future<void> _toBottom() async {
+    for (var i = 0; i < 8 && _scroll.hasClients; i++) {
+      final max = _scroll.position.maxScrollExtent;
+      _scroll.jumpTo(max);
+      await WidgetsBinding.instance.endOfFrame;
+      if (!_scroll.hasClients || _scroll.position.maxScrollExtent == max) return;
+    }
+  }
+
+  Widget _longBody(NoteDocument doc, {required List<Widget> head, required Widget Function(NoteDocument, DocBlock) rowFor}) {
+    final t = context.tokens;
+    final blocks = doc.blocks;
+    if (!identical(_longBlocks, blocks)) {
+      _longBlocks = blocks;
+      _longOutline = [for (final b in blocks) OutlineBlock(b.id, b.text, isHeading: b.isHeadingLike)];
+    }
+    return Stack(key: _viewKey, children: [
+      CustomScrollView(
+        controller: _scroll,
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0),
+            sliver: SliverToBoxAdapter(
+              child: Container(
+                key: _headKey,
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, 0),
+                decoration: BoxDecoration(color: t.surface, borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTokens.rLg))),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: head),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+            sliver: SliverList.builder(
+              itemCount: blocks.length,
+              itemBuilder: (_, i) => ColoredBox(
+                color: t.surface,
+                child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: rowFor(doc, blocks[i])),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s4 + AppTokens.touch),
+            sliver: SliverToBoxAdapter(
+              child: DecoratedBox(
+                decoration: BoxDecoration(color: t.surface, borderRadius: const BorderRadius.vertical(bottom: Radius.circular(AppTokens.rLg))),
+                child: const SizedBox(height: AppTokens.s4, width: double.infinity),
+              ),
+            ),
+          ),
+        ],
+      ),
+      Positioned(
+        left: AppTokens.s3,
+        top: AppTokens.s2,
+        right: AppTokens.s3,
+        child: ValueListenableBuilder<String?>(
+          valueListenable: _section,
+          builder: (_, title, _) => title == null
+              ? const SizedBox.shrink()
+              : Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Semantics(
+                    label: EditorStrings.sectionNow(title),
+                    excludeSemantics: true,
+                    child: Container(
+                      key: const Key('lg-section'),
+                      constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                      decoration: BoxDecoration(color: t.ink, borderRadius: BorderRadius.circular(AppTokens.rPill), boxShadow: t.elev2),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        AppIcon.sm('list', color: t.bg),
+                        const SizedBox(width: AppTokens.s2),
+                        Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.bg, 14, w: FontWeight.w700))),
+                      ]),
+                    ),
+                  ),
+                ),
+        ),
+      ),
+      Positioned(
+        left: AppTokens.s4,
+        bottom: AppTokens.s4,
+        child: Row(children: [
+          _JumpButton(keyName: 'lg-top', label: EditorStrings.toTop, icon: 'arrow_up', onTap: _toTop),
+          const SizedBox(width: AppTokens.s2),
+          _JumpButton(keyName: 'lg-bottom', label: EditorStrings.toBottom, icon: 'arrow_down', onTap: _toBottom),
+        ]),
+      ),
+    ]);
+  }
+
   /// SCR-NOTE-OUTLINE: mở mục lục, chọn một mục thì cuộn tới tiêu đề đó.
   Future<void> _openOutline(List<OutlineEntry> entries) async {
     final d = context.motion.slow;
     final id = await showEventSheet<String>(context, (_) => _OutlineSheet(entries: entries));
     if (id == null || !mounted) return;
+    if (_longBlocks != null) return _revealBlock(id);
     final ctx = _rowKeys[id]?.currentContext;
     if (ctx == null || !ctx.mounted) return;
     await Scrollable.ensureVisible(ctx, duration: d, alignment: .05, curve: AppMotion.standard);
@@ -253,6 +430,69 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     final stats = doc == null ? null : readStats([doc.title, for (final b in doc.blocks) b.text]);
     if (doc != null && _title.text != doc.title) _title.text = doc.title;
 
+    Widget rowFor(NoteDocument doc, DocBlock b) {
+      if (b.isTable) {
+        return KeyedSubtree(
+          key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
+          child: NoteTableBlock(
+            key: ValueKey(b.id),
+            cells: b.cells,
+            headerRow: b.headerRow,
+            canEdit: canEdit,
+            onCell: (r, c, v) => notifier.tableSetCell(b.id, r, c, v),
+            onAddRow: (at) => notifier.tableAddRow(b.id, at),
+            onAddCol: (at) => notifier.tableAddCol(b.id, at),
+            onDeleteRow: (at) => notifier.tableDeleteRow(b.id, at),
+            onDeleteCol: (at) => notifier.tableDeleteCol(b.id, at),
+            onHeader: (h) => notifier.tableSetHeader(b.id, h),
+            onDeleteTable: () => notifier.remove(b.id),
+            onNotice: _toast,
+            onFocusCell: () => setState(() => _focused = b.id),
+          ),
+        );
+    }
+    return KeyedSubtree(
+      key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
+      child: _BlockRow(
+      task: tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull,
+      members: members,
+      tz: tz,
+      labels: labels,
+      onAssign: b.kind == DocBlockKind.task && canAssignTasks(role) ? () => _assign(doc, b, tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull, persisted: !(state?.isNew ?? true)) : null,
+      key: ValueKey(b.id),
+      block: b,
+      controller: _ctrlFor(b),
+      node: _nodeFor(b.id),
+      canEdit: canEdit,
+      onChanged: (v) => notifier.setText(b.id, v),
+      onToggle: () {
+        ref.read(hapticsProvider).select();
+        notifier.toggleDone(b.id);
+      },
+      onEnter: () => _focusLater(notifier.insertAfter(b.id, DocBlockKind.task)),
+      onBlocked: () => _toast(EditorStrings.checkBlocked),
+    ),
+    );
+    }
+
+    List<Widget> headOf(NoteDocument doc) => [
+        if (stats != null) _ReadBadges(stats: stats),
+        if (state?.persisted ?? false) _AttachChips(noteId: widget.args.noteId),
+        if (doc.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
+        TextField(
+          controller: _title,
+          readOnly: !canEdit,
+          maxLines: null,
+          textCapitalization: TextCapitalization.sentences,
+          onChanged: notifier.setTitle,
+          style: ts(t.ink, 28, w: FontWeight.w800, h: 1.2, ls: -.4),
+          decoration: InputDecoration.collapsed(hintText: 'Tiêu đề', hintStyle: ts(t.ink3, 28, w: FontWeight.w800, h: 1.2, ls: -.4)),
+        ),
+        const SizedBox(height: 12),
+    ];
+
+    final isLong = isLongDoc(doc?.blocks.length ?? 0);
+    if (!isLong) _longBlocks = null;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -269,7 +509,12 @@ class _EditorPageState extends ConsumerState<EditorPage> {
             Expanded(
               child: body != null
                   ? SingleChildScrollView(child: body)
-                  : SingleChildScrollView(
+                  : isLong && doc != null
+                      ? _longBody(doc, head: [
+                          if (!canEdit && !widget.args.isNew && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
+                          ...headOf(doc),
+                        ], rowFor: rowFor)
+                      : SingleChildScrollView(
                       controller: _scroll,
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                       child: Column(children: [
@@ -279,62 +524,8 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          if (stats != null) _ReadBadges(stats: stats),
-                          if (state?.persisted ?? false) _AttachChips(noteId: widget.args.noteId),
-                          if (doc!.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
-                          TextField(
-                            controller: _title,
-                            readOnly: !canEdit,
-                            maxLines: null,
-                            textCapitalization: TextCapitalization.sentences,
-                            onChanged: notifier.setTitle,
-                            style: ts(t.ink, 28, w: FontWeight.w800, h: 1.2, ls: -.4),
-                            decoration: InputDecoration.collapsed(hintText: 'Tiêu đề', hintStyle: ts(t.ink3, 28, w: FontWeight.w800, h: 1.2, ls: -.4)),
-                          ),
-                          const SizedBox(height: 12),
-                          for (final b in doc.blocks)
-                            if (b.isTable)
-                              KeyedSubtree(
-                                key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
-                                child: NoteTableBlock(
-                                  key: ValueKey(b.id),
-                                  cells: b.cells,
-                                  headerRow: b.headerRow,
-                                  canEdit: canEdit,
-                                  onCell: (r, c, v) => notifier.tableSetCell(b.id, r, c, v),
-                                  onAddRow: (at) => notifier.tableAddRow(b.id, at),
-                                  onAddCol: (at) => notifier.tableAddCol(b.id, at),
-                                  onDeleteRow: (at) => notifier.tableDeleteRow(b.id, at),
-                                  onDeleteCol: (at) => notifier.tableDeleteCol(b.id, at),
-                                  onHeader: (h) => notifier.tableSetHeader(b.id, h),
-                                  onDeleteTable: () => notifier.remove(b.id),
-                                  onNotice: _toast,
-                                  onFocusCell: () => setState(() => _focused = b.id),
-                                ),
-                              )
-                            else
-                            KeyedSubtree(
-                              key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
-                              child: _BlockRow(
-                              task: tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull,
-                              members: members,
-                              tz: tz,
-                              labels: labels,
-                              onAssign: b.kind == DocBlockKind.task && canAssignTasks(role) ? () => _assign(doc, b, tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull, persisted: !(state?.isNew ?? true)) : null,
-                              key: ValueKey(b.id),
-                              block: b,
-                              controller: _ctrlFor(b),
-                              node: _nodeFor(b.id),
-                              canEdit: canEdit,
-                              onChanged: (v) => notifier.setText(b.id, v),
-                              onToggle: () {
-                                ref.read(hapticsProvider).select();
-                                notifier.toggleDone(b.id);
-                              },
-                              onEnter: () => _focusLater(notifier.insertAfter(b.id, DocBlockKind.task)),
-                              onBlocked: () => _toast(EditorStrings.checkBlocked),
-                            ),
-                            ),
+                          ...headOf(doc!),
+                          if (!isLong) for (final b in doc.blocks) rowFor(doc, b),
                         ]),
                       ),
                       ]),
@@ -363,6 +554,34 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                 onDelete: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.remove(_focused!),
               ),
           ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Nút tròn nổi "Lên đầu / Xuống cuối" của ghi chú dài.
+class _JumpButton extends StatelessWidget {
+  const _JumpButton({required this.keyName, required this.label, required this.icon, required this.onTap});
+  final String keyName, label, icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: Key(keyName),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          width: AppTokens.touch,
+          height: AppTokens.touch,
+          decoration: BoxDecoration(color: t.surface, shape: BoxShape.circle, boxShadow: t.elev2, border: Border.all(color: t.line)),
+          child: Center(child: AppIcon(icon, color: t.ink)),
         ),
       ),
     );

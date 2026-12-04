@@ -14,28 +14,48 @@ void main() {
     });
   });
 
-  group('averageExtent', () {
-    test('chia phần cuộn của các khối cho số khối', () {
-      expect(averageExtent(scrollableExtent: 1200, headerExtent: 200, blockCount: 10), 100);
+  group('longRowExtent', () {
+    test('hai dòng chữ cộng phần đệm dọc', () {
+      expect(longRowExtent(bodySize: 16, lineHeight: 1.5, padding: 32), 80);
     });
-    test('chưa có khối hoặc số liệu âm thì 0', () {
-      expect(averageExtent(scrollableExtent: 1200, headerExtent: 200, blockCount: 0), 0);
-      expect(averageExtent(scrollableExtent: 100, headerExtent: 200, blockCount: 10), 0);
+    test('cỡ chữ hệ thống lớn làm hàng cao hơn', () {
+      expect(longRowExtent(bodySize: 32, lineHeight: 1.5, padding: 32), 128);
     });
   });
 
-  group('estimatedOffsetOf / estimatedIndexAt', () {
-    test('offset của khối = đầu ghi chú + chỉ số × chiều cao trung bình', () {
-      expect(estimatedOffsetOf(0, averageExtent: 50, headerExtent: 120), 120);
-      expect(estimatedOffsetOf(4000, averageExtent: 50, headerExtent: 120), 200120);
+  group('LongDocLayout', () {
+    final layout = LongDocLayout([80, 80, 320, 80, 80]);
+    test('tổng chiều cao và số hàng', () {
+      expect(layout.count, 5);
+      expect(layout.total, 640);
     });
-    test('chỉ số theo offset ngược lại, kẹp trong khoảng hợp lệ', () {
-      expect(estimatedIndexAt(200120, averageExtent: 50, headerExtent: 120, blockCount: 5000), 4000);
-      expect(estimatedIndexAt(0, averageExtent: 50, headerExtent: 120, blockCount: 5000), 0);
-      expect(estimatedIndexAt(9e9, averageExtent: 50, headerExtent: 120, blockCount: 5000), 4999);
+    test('offsetOf là tổng chiều cao các hàng phía trên (hàng cao hơn, ví dụ bảng, được tính đúng)', () {
+      expect([for (var i = 0; i < 5; i++) layout.offsetOf(i)], [0, 80, 160, 480, 560]);
+      expect(layout.extentOf(2), 320);
     });
-    test('chưa có chiều cao trung bình thì chỉ số 0', () {
-      expect(estimatedIndexAt(500, averageExtent: 0, headerExtent: 120, blockCount: 10), 0);
+    test('offsetOf kẹp chỉ số ngoài phạm vi', () {
+      expect(layout.offsetOf(-4), 0);
+      expect(layout.offsetOf(99), 560);
+    });
+    test('indexAt tìm hàng chứa vị trí, kể cả ở biên giữa hai hàng', () {
+      expect(layout.indexAt(0), 0);
+      expect(layout.indexAt(79.9), 0);
+      expect(layout.indexAt(80), 1);
+      expect(layout.indexAt(300), 2);
+      expect(layout.indexAt(480), 3);
+      expect(layout.indexAt(639), 4);
+    });
+    test('indexAt kẹp vị trí ngoài phạm vi và 0 khi rỗng', () {
+      expect(layout.indexAt(-10), 0);
+      expect(layout.indexAt(9e9), 4);
+      expect(LongDocLayout(const []).indexAt(50), 0);
+      expect(LongDocLayout(const []).total, 0);
+    });
+    test('5000 hàng: offsetOf và indexAt khớp nhau', () {
+      final big = LongDocLayout(List.filled(5000, 80));
+      expect(big.offsetOf(4321), 4321 * 80);
+      expect(big.indexAt(4321 * 80 + 10), 4321);
+      expect(big.total, 400000);
     });
   });
 

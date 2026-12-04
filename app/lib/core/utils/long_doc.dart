@@ -6,20 +6,31 @@ const longDocMinBlocks = 200;
 
 bool isLongDoc(int blockCount) => blockCount >= longDocMinBlocks;
 
-/// Chiều cao trung bình mỗi khối ước lượng từ tổng chiều dài cuộn; 0 khi chưa có số liệu.
-double averageExtent({required double scrollableExtent, required double headerExtent, required int blockCount}) {
-  if (blockCount <= 0) return 0;
-  final rows = scrollableExtent - headerExtent;
-  return rows <= 0 ? 0 : rows / blockCount;
-}
+/// Số dòng tối đa của một khối trong chế độ dài (phần dư cuộn trong ô); khớp prototype `--rowh`.
+const longRowLines = 2;
 
-/// Vị trí cuộn ước lượng để khối thứ [index] nằm ở đầu vùng cuộn.
-double estimatedOffsetOf(int index, {required double averageExtent, required double headerExtent}) => headerExtent + index * averageExtent;
+/// Bảng trong chế độ dài cao bằng chừng này hàng, phần dư cuộn trong bảng.
+const longTableRows = 4;
 
-/// Chỉ số khối ước lượng đang ở đầu vùng cuộn tại [offset], luôn nằm trong `0..blockCount-1`.
-int estimatedIndexAt(double offset, {required double averageExtent, required double headerExtent, required int blockCount}) {
-  if (averageExtent <= 0 || blockCount <= 0) return 0;
-  return ((offset - headerExtent) / averageExtent).floor().clamp(0, blockCount - 1);
+/// Chiều cao cố định của một hàng khối: [longRowLines] dòng chữ ([bodySize] đã nhân cỡ chữ hệ thống) cộng [padding] dọc.
+double longRowExtent({required double bodySize, required double lineHeight, required double padding}) => 0;
+
+/// Bố cục các hàng có chiều cao biết trước: vị trí chính xác của từng khối mà không cần dựng các khối phía trên.
+class LongDocLayout {
+  LongDocLayout(List<double> extents);
+
+  int get count => 0;
+
+  /// Tổng chiều cao mọi hàng.
+  double get total => 0;
+
+  double extentOf(int index) => 0;
+
+  /// Vị trí đầu hàng [index] (kẹp trong `0..count-1`).
+  double offsetOf(int index) => 0;
+
+  /// Hàng chứa vị trí [offset] (kẹp trong `0..count-1`; 0 khi rỗng).
+  int indexAt(double offset) => 0;
 }
 
 /// Tiêu đề mục chứa khối [index] (tiêu đề gần nhất ở hoặc trước khối đó); null nếu chưa có tiêu đề nào.
