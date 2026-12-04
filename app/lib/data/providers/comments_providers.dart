@@ -24,17 +24,17 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
     return repo.load(noteId);
   }
 
-  List<CommentThread> get _list => state.asData?.value ?? const [];
   String get _me => ref.read(meIdProvider);
   DateTime get _now => ref.read(clockProvider)();
 
-  CommentThread _thread(String id) => _list.where((t) => t.id == id).firstOrNull ?? (throw const CommentException(CommentError.notFound));
+  CommentThread _thread(List<CommentThread> list, String id) => list.where((t) => t.id == id).firstOrNull ?? (throw const CommentException(CommentError.notFound));
 
   void _need(bool ok) {
     if (!ok) throw const CommentException(CommentError.forbidden);
   }
 
   Future<CommentThread> _commit(CommentThread t) async {
+    final base = await future; // đợi lần tải đầu xong để không bị ghi đè bởi kết quả tải đến muộn
     final repo = ref.read(commentsRepositoryProvider);
     if (repo == null) throw const CommentException(CommentError.unavailable);
     try {
@@ -44,7 +44,7 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
     } catch (_) {
       throw const CommentException(CommentError.failed);
     }
-    state = AsyncData([for (final x in _list) if (x.id != t.id) x, t]);
+    state = AsyncData([for (final x in state.asData?.value ?? base) if (x.id != t.id) x, t]);
     return t;
   }
 
@@ -58,18 +58,18 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
 
   Future<CommentThread> reply(String threadId, String body) async {
     _need(canAddComment(ref.read(currentRoleProvider)));
-    final t = addReply(_thread(threadId), commentId: newUuid(), authorId: _me, body: body, now: _now);
+    final t = addReply(_thread(await future, threadId), commentId: newUuid(), authorId: _me, body: body, now: _now);
     if (t == null) throw const CommentException(CommentError.invalid);
     return await _commit(t);
   }
 
   Future<CommentThread> setThreadResolved(String threadId, bool resolved) async {
     _need(canResolveThread(ref.read(currentRoleProvider)));
-    return await _commit(setResolved(_thread(threadId), resolved, by: _me, now: _now));
+    return await _commit(setResolved(_thread(await future, threadId), resolved, by: _me, now: _now));
   }
 
   Future<CommentThread> edit(String threadId, String commentId, String body) async {
-    final t = _thread(threadId);
+    final t = _thread(await future, threadId);
     final c = t.comments.where((x) => x.id == commentId).firstOrNull ?? (throw const CommentException(CommentError.notFound));
     _need(canEditComment(ref.read(currentRoleProvider), c, _me));
     final n = editComment(t, commentId, body, now: _now);
@@ -78,7 +78,7 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
   }
 
   Future<CommentThread> remove(String threadId, String commentId) async {
-    final t = _thread(threadId);
+    final t = _thread(await future, threadId);
     final c = t.comments.where((x) => x.id == commentId).firstOrNull ?? (throw const CommentException(CommentError.notFound));
     _need(canDeleteComment(ref.read(currentRoleProvider), c, _me));
     return await _commit(deleteComment(t, commentId)!);
@@ -87,7 +87,7 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
   /// Gắn lại luồng (thường là luồng mồ côi) vào [block] khác.
   Future<CommentThread> moveTo(String threadId, DocBlock block) async {
     _need(canAddComment(ref.read(currentRoleProvider)));
-    return await _commit(reattach(_thread(threadId), block));
+    return await _commit(reattach(_thread(await future, threadId), block));
   }
 }
 

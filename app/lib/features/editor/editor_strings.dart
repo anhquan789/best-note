@@ -23,4 +23,7 @@ abstract final class EditorStrings {
   static String outlineItem(String title) => 'Đến mục $title';
   static String attachmentsChip(int n) => 'Tệp đính kèm · $n';
   static String imagesChip(int n) => 'Ảnh · $n';
+
+  /// Lối vào Bình luận (SCR-CMT-LIST) kèm số luồng đang mở.
+  static String commentsChip(int n) => n == 0 ? 'Bình luận' : 'Bình luận · $n';
 }
