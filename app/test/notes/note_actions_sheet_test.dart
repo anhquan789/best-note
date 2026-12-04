@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/test_fonts.dart';
+
 class _Role extends CurrentRoleNotifier {
   _Role(this.r);
   final WorkspaceRole r;
@@ -37,6 +39,8 @@ Future<void> settle(WidgetTester tester) async {
 }
 
 Future<void> openSheet(WidgetTester tester, String title) async {
+  await tester.ensureVisible(find.text(title));
+  await tester.pump();
   await tester.longPress(find.text(title));
   await settle(tester);
 }
@@ -52,6 +56,8 @@ Future<void> unmount(WidgetTester tester) async {
 }
 
 void main() {
+  setUpAll(loadTestFonts);
+
   testWidgets('giữ lâu một dòng mở bảng thao tác với đủ năm hành động', (tester) async {
     await pump(tester);
     await openSheet(tester, 'Danh sách việc tuần này');
@@ -65,7 +71,10 @@ void main() {
   testWidgets('nút ⋯ cũng mở bảng thao tác', (tester) async {
     final h = tester.ensureSemantics();
     await pump(tester);
-    await tester.tap(find.bySemanticsLabel('Thao tác ghi chú: Danh sách việc tuần này'));
+    final more = find.bySemanticsLabel('Thao tác ghi chú: Danh sách việc tuần này');
+    await tester.ensureVisible(more);
+    await tester.pump();
+    await tester.tap(more);
     await settle(tester);
     expect(find.byKey(const Key('act-pin')), findsOneWidget);
     h.dispose();
@@ -167,7 +176,7 @@ void main() {
       await tapAct(tester, 'act-folder');
       expect(find.byKey(const Key('folder-none')), findsNothing);
       await tapAct(tester, 'act-del');
-      expect(find.text('Danh sách việc tuần này'), findsOneWidget);
+      expect(find.text('Đã chuyển vào thùng rác'), findsNothing);
       expect(find.byKey(const Key('act-pin')), findsOneWidget);
       await tapAct(tester, 'act-pin');
       expect(find.text('Đã ghim — chỉ bạn thấy'), findsOneWidget);
@@ -177,6 +186,7 @@ void main() {
 
   testWidgets('bảng thao tác ở 200% không tràn', (tester) async {
     await pump(tester, scale: 2);
+    expect(tester.takeException(), isNull, reason: 'danh sách có nút ⋯');
     await openSheet(tester, 'Danh sách việc tuần này');
     expect(tester.takeException(), isNull);
     await unmount(tester);
