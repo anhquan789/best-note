@@ -72,7 +72,9 @@ void main() {
       await repo.add('n1', name: 'moi.pdf', sizeBytes: 10, localPath: '/data/moi.pdf');
       await trashed('n1');
       await trash.purge('n1');
-      expect([for (final o in await db.outbox.byStatus(OutboxStatus.pending)) o.entity].where((e) => e == 'attachment'), isEmpty);
+      // a1, a2 chèn thẳng vào DB nên coi như đã gửi (có thao tác xóa); riêng `x1` còn thao tác tạo chưa gửi thì không để lại gì.
+      final x1 = [for (final o in await db.outbox.byStatus(OutboxStatus.pending)) if (o.entity == 'attachment' && o.entityId == 'x1') o.kind];
+      expect(x1, isEmpty);
     });
 
     test('đính kèm đã gửi lên máy chủ: xếp thao tác xóa `attachment` vào outbox (cùng giao dịch)', () async {
@@ -82,7 +84,8 @@ void main() {
       await trashed('n1');
       await trash.purge('n1');
       final q = [for (final o in await db.outbox.byStatus(OutboxStatus.pending)) if (o.entity == 'attachment') (o.kind, o.entityId)];
-      expect(q, [(OutboxKind.delete, sent.id)]);
+      expect(q.toSet(), {(OutboxKind.delete, sent.id), (OutboxKind.delete, 'a1'), (OutboxKind.delete, 'a2')});
+      expect(q.length, 3, reason: 'mỗi đính kèm một thao tác xóa, không trùng');
     });
 
     test('khôi phục từ thùng rác (trước khi xóa vĩnh viễn) giữ nguyên đính kèm và không xóa tệp', () async {
