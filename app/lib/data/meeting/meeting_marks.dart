@@ -1,0 +1,53 @@
+// Dấu ghi chú họp trên lịch và bộ lọc có/chưa có ghi chú (SCR-MEET-MARKS, Gói WP-10). Logic thuần.
+import '../models/calendar_event.dart';
+import 'meeting_notes.dart';
+
+/// [hasNote] đã có ghi chú; [missed] đã họp xong mà chưa ghi; [upcoming] chưa/đang họp và chưa có ghi chú.
+enum MeetingMark { hasNote, missed, upcoming }
+
+enum MeetingFilter { all, withNote, withoutNote }
+
+/// Một cuộc họp (một lần xảy ra của sự kiện có giờ) trên lịch của người xem.
+class MeetingEntry {
+  const MeetingEntry({required this.event, required this.day, required this.noteId, required this.mark, this.openTasks = 0, this.preview = ''});
+
+  /// Bản của đúng lần xảy ra (`isOccurrence` với sự kiện lặp).
+  final CalendarEvent event;
+
+  /// Ngày bắt đầu trên lịch của người xem (giờ tường, 00:00).
+  final DateTime day;
+  final String? noteId;
+  final MeetingMark mark;
+
+  /// Số việc chưa xong gắn với ghi chú; 0 nếu không có ghi chú.
+  final int openTasks;
+
+  /// Trích đoạn đầu của ghi chú (rỗng nếu không có).
+  final String preview;
+}
+
+class MeetingCounts {
+  const MeetingCounts({required this.all, required this.withNote, required this.withoutNote});
+  final int all, withNote, withoutNote;
+}
+
+/// Các cuộc họp (sự kiện CÓ GIỜ, kể cả từng lần của sự kiện lặp, bỏ các lần đã loại) bắt đầu trong các ngày [fromDay]..[toDay] (bao gồm,
+/// lịch của người xem [tz]), theo thứ tự thời gian rồi theo mã. Sự kiện cả ngày không phải cuộc họp.
+/// Ghi chú của một lần xảy ra: sự kiện lặp → liên kết đúng lần đó (ghi chú cả chuỗi KHÔNG đánh dấu từng lần); không lặp → `noteId` của sự kiện.
+/// Đã họp xong = giờ kết thúc ≤ [nowUtc].
+List<MeetingEntry> meetingEntries({
+  required CalendarData data,
+  required String tz,
+  required List<EventNoteLink> links,
+  required DateTime nowUtc,
+  required DateTime fromDay,
+  required DateTime toDay,
+  Map<String, int> openTasksByNote = const {},
+  Map<String, String> previewByNote = const {},
+}) =>
+    throw UnimplementedError();
+
+/// Bộ lọc: [MeetingFilter.withNote] = có ghi chú; [MeetingFilter.withoutNote] = ĐÃ họp mà chưa ghi (cuộc họp sắp tới không tính).
+List<MeetingEntry> applyMeetingFilter(List<MeetingEntry> all, MeetingFilter f) => throw UnimplementedError();
+
+MeetingCounts meetingCounts(List<MeetingEntry> all) => throw UnimplementedError();
