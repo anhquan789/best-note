@@ -20,7 +20,7 @@ import 'meeting_strings.dart';
 
 /// SCR-MEET-MARKS (Gói WP-10, lát 1) — Họp và ghi chú: dải tuần với dấu ghi chú, bộ lọc Tất cả / Có ghi chú / Chưa có ghi chú,
 /// xem trước ghi chú, danh sách theo ngày (±14 ngày), ghi nhanh cho cuộc họp đã qua (editor+).
-/// Trạng thái: default, rỗng, không khớp bộ lọc, đang tải, lỗi, ngoại tuyến, chỉ xem. Chưa có nút tìm trong ghi chú họp (SCR-MEET-FIND).
+/// Trạng thái: default, rỗng, không khớp bộ lọc, đang tải, lỗi, ngoại tuyến, chỉ xem. Từ đây mở Tìm trong ghi chú họp (SCR-MEET-FIND) và Việc từ cuộc họp (SCR-MEET-TODO).
 class MeetingMarksPage extends ConsumerStatefulWidget {
   const MeetingMarksPage({super.key});
 
@@ -198,6 +198,18 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
               ),
               Expanded(child: Semantics(header: true, child: Text(MeetingStrings.title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+              Semantics(
+                button: true,
+                label: MeetingStrings.findEntry,
+                excludeSemantics: true,
+                child: GestureDetector(key: const Key('mk-find'), behavior: HitTestBehavior.opaque, onTap: () => context.push('/calendar/meetings/find'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('search', color: t.ink)))),
+              ),
+              Semantics(
+                button: true,
+                label: MeetingStrings.tasksEntry,
+                excludeSemantics: true,
+                child: GestureDetector(key: const Key('mk-tasks'), behavior: HitTestBehavior.opaque, onTap: () => context.push('/calendar/meetings/tasks'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('checklist', color: t.ink)))),
+              ),
             ]),
           ),
           if (offline)
