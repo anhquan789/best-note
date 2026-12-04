@@ -68,6 +68,9 @@ class NoteBlockRows extends Table {
   IntColumn get kind => integer()();
   TextColumn get body => text().withDefault(const Constant(''))();
   BoolColumn get done => boolean().withDefault(const Constant(false))();
+
+  /// Màu tô sáng cả khối (0 = không). Khối bảng lưu ô dạng JSON ở [body].
+  IntColumn get highlight => integer().withDefault(const Constant(0))();
   @override
   Set<Column> get primaryKey => {noteId, blockId};
 }

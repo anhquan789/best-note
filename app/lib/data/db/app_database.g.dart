@@ -1294,6 +1294,18 @@ class $NoteBlockRowsTable extends NoteBlockRows
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _highlightMeta = const VerificationMeta(
+    'highlight',
+  );
+  @override
+  late final GeneratedColumn<int> highlight = GeneratedColumn<int>(
+    'highlight',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     noteId,
@@ -1302,6 +1314,7 @@ class $NoteBlockRowsTable extends NoteBlockRows
     kind,
     body,
     done,
+    highlight,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1359,6 +1372,12 @@ class $NoteBlockRowsTable extends NoteBlockRows
         done.isAcceptableOrUnknown(data['done']!, _doneMeta),
       );
     }
+    if (data.containsKey('highlight')) {
+      context.handle(
+        _highlightMeta,
+        highlight.isAcceptableOrUnknown(data['highlight']!, _highlightMeta),
+      );
+    }
     return context;
   }
 
@@ -1392,6 +1411,10 @@ class $NoteBlockRowsTable extends NoteBlockRows
         DriftSqlType.bool,
         data['${effectivePrefix}done'],
       )!,
+      highlight: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}highlight'],
+      )!,
     );
   }
 
@@ -1408,6 +1431,9 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
   final int kind;
   final String body;
   final bool done;
+
+  /// Màu tô sáng cả khối (0 = không). Khối bảng lưu ô dạng JSON ở [body].
+  final int highlight;
   const NoteBlockRow({
     required this.noteId,
     required this.position,
@@ -1415,6 +1441,7 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
     required this.kind,
     required this.body,
     required this.done,
+    required this.highlight,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1425,6 +1452,7 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
     map['kind'] = Variable<int>(kind);
     map['body'] = Variable<String>(body);
     map['done'] = Variable<bool>(done);
+    map['highlight'] = Variable<int>(highlight);
     return map;
   }
 
@@ -1436,6 +1464,7 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
       kind: Value(kind),
       body: Value(body),
       done: Value(done),
+      highlight: Value(highlight),
     );
   }
 
@@ -1451,6 +1480,7 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
       kind: serializer.fromJson<int>(json['kind']),
       body: serializer.fromJson<String>(json['body']),
       done: serializer.fromJson<bool>(json['done']),
+      highlight: serializer.fromJson<int>(json['highlight']),
     );
   }
   @override
@@ -1463,6 +1493,7 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
       'kind': serializer.toJson<int>(kind),
       'body': serializer.toJson<String>(body),
       'done': serializer.toJson<bool>(done),
+      'highlight': serializer.toJson<int>(highlight),
     };
   }
 
@@ -1473,6 +1504,7 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
     int? kind,
     String? body,
     bool? done,
+    int? highlight,
   }) => NoteBlockRow(
     noteId: noteId ?? this.noteId,
     position: position ?? this.position,
@@ -1480,6 +1512,7 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
     kind: kind ?? this.kind,
     body: body ?? this.body,
     done: done ?? this.done,
+    highlight: highlight ?? this.highlight,
   );
   NoteBlockRow copyWithCompanion(NoteBlockRowsCompanion data) {
     return NoteBlockRow(
@@ -1489,6 +1522,7 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
       kind: data.kind.present ? data.kind.value : this.kind,
       body: data.body.present ? data.body.value : this.body,
       done: data.done.present ? data.done.value : this.done,
+      highlight: data.highlight.present ? data.highlight.value : this.highlight,
     );
   }
 
@@ -1500,13 +1534,15 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
           ..write('blockId: $blockId, ')
           ..write('kind: $kind, ')
           ..write('body: $body, ')
-          ..write('done: $done')
+          ..write('done: $done, ')
+          ..write('highlight: $highlight')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(noteId, position, blockId, kind, body, done);
+  int get hashCode =>
+      Object.hash(noteId, position, blockId, kind, body, done, highlight);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1516,7 +1552,8 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
           other.blockId == this.blockId &&
           other.kind == this.kind &&
           other.body == this.body &&
-          other.done == this.done);
+          other.done == this.done &&
+          other.highlight == this.highlight);
 }
 
 class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
@@ -1526,6 +1563,7 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
   final Value<int> kind;
   final Value<String> body;
   final Value<bool> done;
+  final Value<int> highlight;
   final Value<int> rowid;
   const NoteBlockRowsCompanion({
     this.noteId = const Value.absent(),
@@ -1534,6 +1572,7 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     this.kind = const Value.absent(),
     this.body = const Value.absent(),
     this.done = const Value.absent(),
+    this.highlight = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   NoteBlockRowsCompanion.insert({
@@ -1543,6 +1582,7 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     required int kind,
     this.body = const Value.absent(),
     this.done = const Value.absent(),
+    this.highlight = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : noteId = Value(noteId),
        position = Value(position),
@@ -1555,6 +1595,7 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     Expression<int>? kind,
     Expression<String>? body,
     Expression<bool>? done,
+    Expression<int>? highlight,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1564,6 +1605,7 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
       if (kind != null) 'kind': kind,
       if (body != null) 'body': body,
       if (done != null) 'done': done,
+      if (highlight != null) 'highlight': highlight,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1575,6 +1617,7 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     Value<int>? kind,
     Value<String>? body,
     Value<bool>? done,
+    Value<int>? highlight,
     Value<int>? rowid,
   }) {
     return NoteBlockRowsCompanion(
@@ -1584,6 +1627,7 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
       kind: kind ?? this.kind,
       body: body ?? this.body,
       done: done ?? this.done,
+      highlight: highlight ?? this.highlight,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1609,6 +1653,9 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     if (done.present) {
       map['done'] = Variable<bool>(done.value);
     }
+    if (highlight.present) {
+      map['highlight'] = Variable<int>(highlight.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1624,6 +1671,7 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
           ..write('kind: $kind, ')
           ..write('body: $body, ')
           ..write('done: $done, ')
+          ..write('highlight: $highlight, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7154,6 +7202,7 @@ typedef $$NoteBlockRowsTableCreateCompanionBuilder =
       required int kind,
       Value<String> body,
       Value<bool> done,
+      Value<int> highlight,
       Value<int> rowid,
     });
 typedef $$NoteBlockRowsTableUpdateCompanionBuilder =
@@ -7164,6 +7213,7 @@ typedef $$NoteBlockRowsTableUpdateCompanionBuilder =
       Value<int> kind,
       Value<String> body,
       Value<bool> done,
+      Value<int> highlight,
       Value<int> rowid,
     });
 
@@ -7227,6 +7277,11 @@ class $$NoteBlockRowsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get highlight => $composableBuilder(
+    column: $table.highlight,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$NoteRowsTableFilterComposer get noteId {
     final $$NoteRowsTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -7285,6 +7340,11 @@ class $$NoteBlockRowsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get highlight => $composableBuilder(
+    column: $table.highlight,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$NoteRowsTableOrderingComposer get noteId {
     final $$NoteRowsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -7332,6 +7392,9 @@ class $$NoteBlockRowsTableAnnotationComposer
 
   GeneratedColumn<bool> get done =>
       $composableBuilder(column: $table.done, builder: (column) => column);
+
+  GeneratedColumn<int> get highlight =>
+      $composableBuilder(column: $table.highlight, builder: (column) => column);
 
   $$NoteRowsTableAnnotationComposer get noteId {
     final $$NoteRowsTableAnnotationComposer composer = $composerBuilder(
@@ -7391,6 +7454,7 @@ class $$NoteBlockRowsTableTableManager
                 Value<int> kind = const Value.absent(),
                 Value<String> body = const Value.absent(),
                 Value<bool> done = const Value.absent(),
+                Value<int> highlight = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => NoteBlockRowsCompanion(
                 noteId: noteId,
@@ -7399,6 +7463,7 @@ class $$NoteBlockRowsTableTableManager
                 kind: kind,
                 body: body,
                 done: done,
+                highlight: highlight,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -7409,6 +7474,7 @@ class $$NoteBlockRowsTableTableManager
                 required int kind,
                 Value<String> body = const Value.absent(),
                 Value<bool> done = const Value.absent(),
+                Value<int> highlight = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => NoteBlockRowsCompanion.insert(
                 noteId: noteId,
@@ -7417,6 +7483,7 @@ class $$NoteBlockRowsTableTableManager
                 kind: kind,
                 body: body,
                 done: done,
+                highlight: highlight,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
