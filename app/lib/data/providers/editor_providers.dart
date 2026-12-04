@@ -153,6 +153,17 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     return id;
   }
 
+  void setHighlight(String blockId, int color) {}
+
+  String insertTable(String? afterId) => '';
+
+  bool tableAddRow(String blockId, int after) => false;
+  bool tableAddCol(String blockId, int after) => false;
+  bool tableDeleteRow(String blockId, int at) => false;
+  bool tableDeleteCol(String blockId, int at) => false;
+  void tableSetCell(String blockId, int row, int col, String value) {}
+  void tableSetHeader(String blockId, bool header) {}
+
   /// Xóa khối; luôn giữ lại ít nhất một khối (khối cuối cùng chỉ bị xóa chữ).
   void remove(String blockId) {
     final list = [..._s.doc.blocks];
