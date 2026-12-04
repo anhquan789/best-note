@@ -19,7 +19,6 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q15 | `test/migration-v8-attachments` | Schema Drift v8 (bảng tệp đính kèm) chưa có ca migration riêng: thêm test nâng v7→v8 giữ nguyên dữ liệu cũ và tạo được tệp đính kèm sau khi nâng; kiểm `drift_schema_v8.json` khớp `app_database` | Test migration xanh; không sửa test cũ |
 | Q16 | `feat/note-textstyle-table` | WP-04 (lát 1): `SCR-NOTE-TEXTSTYLE` (kiểu chữ, tô sáng), `SCR-NOTE-TABLE` (bảng trong ghi chú: thêm/xóa hàng cột, nhập ô) | Mô hình khối bảng và kiểu chữ có test (tuần tự hóa vào `NoteDocument`, tương thích bản cũ); xuất Markdown vẫn đúng; ảnh sáng/tối đủ trạng thái |
 | Q17 | `fix/purge-note-delete-attachments` | Xóa vĩnh viễn ghi chú (và dọn thùng rác) phải xóa luôn tệp đính kèm cục bộ và metadata, cùng transaction (TODO trong `drift_attachments_repository.dart`) | Test: xóa vĩnh viễn gỡ bản ghi đính kèm và tệp; khôi phục từ thùng rác (trước khi xóa vĩnh viễn) giữ nguyên đính kèm |
 | Q18 | `feat/meeting-find-todo` | WP-10 (lát 2): `SCR-MEET-FIND` (tìm toàn văn trong ghi chú họp kèm bộ lọc), `SCR-MEET-TODO` (việc từ cuộc họp, người nhận, hạn) | Logic tìm/gom việc ở `data/meeting` có test (không dấu, tiếng Nhật, việc đã xong/chưa); không import chéo feature; ảnh sáng/tối **đủ cặp** cho mọi trạng thái |
