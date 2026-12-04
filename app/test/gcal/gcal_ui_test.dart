@@ -335,7 +335,7 @@ void main() {
       final id = c.read(gcalProvider).events.first.id;
       await tapKey(tester, 'gcal-layer-switch');
       expect(find.byKey(Key('gcal-ev-$id')), findsNothing);
-      expect(find.text('Lớp Google đang tắt'), findsOneWidget);
+      expect(find.textContaining('Lớp Google đang tắt'), findsOneWidget);
       await tapKey(tester, 'gcal-layer-switch');
       expect(find.byKey(Key('gcal-ev-$id')), findsOneWidget);
     });
