@@ -34,24 +34,24 @@ class AppearancePage extends ConsumerWidget {
           onTap: () => ref.read(themeModeProvider.notifier).set(m),
           child: Container(
             constraints: const BoxConstraints(minHeight: 72),
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppTokens.s3),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: on ? t.primary : t.line, width: on ? 2 : 1.5)),
             child: Row(children: [
               Container(
                 width: 72,
                 height: 56,
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(AppTokens.s2),
                 decoration: BoxDecoration(color: pt.bg, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: pt.line)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                   Container(height: 6, width: 40, decoration: BoxDecoration(color: pt.ink, borderRadius: BorderRadius.circular(3))),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppTokens.s1),
                   Container(height: 6, width: 28, decoration: BoxDecoration(color: pt.primary, borderRadius: BorderRadius.circular(3))),
                 ]),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               AppIcon(icon, color: t.ink2),
-              const SizedBox(width: 8),
-              Expanded(child: Text(label, style: ts(t.ink, 16, w: FontWeight.w700))),
+              const SizedBox(width: AppTokens.s2),
+              Expanded(child: Text(label, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
               if (on) AppIcon('check', color: t.primary),
             ]),
           ),
@@ -60,25 +60,25 @@ class AppearancePage extends ConsumerWidget {
     }
 
     return SettingsSubpage(title: SettingsStrings.appearanceTitle, children: [
-      if (offline) const Padding(padding: EdgeInsets.only(bottom: 12), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.appearanceOffline)),
-      Text(SettingsStrings.appearanceLead, style: ts(t.ink2, 14, h: 1.45)),
-      const SizedBox(height: 16),
+      if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.appearanceOffline)),
+      Text(SettingsStrings.appearanceLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+      const SizedBox(height: AppTokens.s4),
       card(ThemeMode.light, SettingsStrings.themeLight, 'sun', Brightness.light),
-      const SizedBox(height: 12),
+      const SizedBox(height: AppTokens.s3),
       card(ThemeMode.dark, SettingsStrings.themeDark, 'moon', Brightness.dark),
-      const SizedBox(height: 12),
+      const SizedBox(height: AppTokens.s3),
       card(ThemeMode.system, SettingsStrings.themeSystem, 'settings', null),
-      const SizedBox(height: 24),
-      Semantics(header: true, child: Text(SettingsStrings.statusTitle, style: ts(t.ink3, 12, w: FontWeight.w800))),
-      const SizedBox(height: 8),
+      const SizedBox(height: AppTokens.s6),
+      Semantics(header: true, child: Text(SettingsStrings.statusTitle, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+      const SizedBox(height: AppTokens.s2),
       Wrap(spacing: 8, runSpacing: 8, children: [
         _Status(SettingsStrings.statusSynced, 'check', t.success, t.successSoft),
         _Status(SettingsStrings.statusOffline, 'cloud_off', t.warn, t.warnSoft),
         _Status(SettingsStrings.statusError, 'info', t.danger, t.dangerSoft),
         _Status(SettingsStrings.statusSyncing, 'cloud_sync', t.primary, t.primarySoft),
       ]),
-      const SizedBox(height: 12),
-      Text(SettingsStrings.statusNote, style: ts(t.ink3, 12, h: 1.45)),
+      const SizedBox(height: AppTokens.s3),
+      Text(SettingsStrings.statusNote, style: ts(t.ink3, AppTokens.tXs, h: 1.45)),
     ]);
   }
 }
@@ -91,8 +91,8 @@ class _Status extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         constraints: const BoxConstraints(minHeight: 32),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: fg), const SizedBox(width: 6), Text(label, style: ts(fg, 14, w: FontWeight.w700))]),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: fg), const SizedBox(width: AppTokens.s1h), Text(label, style: ts(fg, AppTokens.tSm, w: FontWeight.w700))]),
       );
 }
