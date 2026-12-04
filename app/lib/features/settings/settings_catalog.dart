@@ -71,7 +71,7 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'sync-status', icon: 'refresh', title: 'Trạng thái đồng bộ', desc: 'Hàng đợi, xung đột', keywords: 'dong bo sync trang thai status trung tam hang doi queue pending', route: '/notes/sync'),
   ]),
   SettingsGroup(id: 'plan', icon: 'star', colorIndex: 5, needsAuth: true, title: 'Gói', desc: 'Gói hiện tại, giới hạn, nâng cấp, khôi phục', items: [
-    SettingsItem(id: 'plan', icon: 'star', title: 'Gói', desc: 'Miễn phí · chờ G1', keywords: 'goi plan nang cap upgrade tra phi subscription premium gioi han limit'),
+    SettingsItem(id: 'plan', icon: 'star', title: 'Gói', desc: 'Miễn phí · chờ G1', keywords: 'goi plan nang cap upgrade tra phi subscription premium gioi han limit', route: '/settings/plan'),
   ]),
   SettingsGroup(id: 'privacy', icon: 'shield', colorIndex: 7, title: 'Quyền riêng tư', desc: 'Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi', items: [
     SettingsItem(id: 'privacy', icon: 'shield', title: 'Quyền riêng tư và dữ liệu của tôi', desc: 'Xem, tải về hoặc xóa dữ liệu của bạn', keywords: 'quyen rieng tu privacy du lieu cua toi tai ve xoa data'),
