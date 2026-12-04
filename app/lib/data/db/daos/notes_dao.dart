@@ -52,6 +52,8 @@ class NotesDao {
   Future<void> moveToFolder(String id, String? folderId) =>
       (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(NoteRowsCompanion(folderId: Value((folderId == null || folderId.isEmpty) ? null : folderId)));
 
+  Future<void> setStyle(String id, int colorIndex, String icon) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(NoteRowsCompanion(colorIndex: Value(colorIndex), icon: Value(icon)));
+
   Future<void> setTags(String id, List<String> tagIds) => _db.transaction(() async {
         await (_db.delete(_db.noteTagRows)..where((t) => t.noteId.equals(id))).go();
         for (final tag in tagIds.toSet()) {
@@ -77,6 +79,7 @@ class NotesDao {
         folderId: Value(n.doc.folderId.isEmpty ? null : n.doc.folderId),
         pinned: Value(n.pinned),
         colorIndex: Value(n.colorIndex),
+        icon: Value(n.icon),
         authorId: Value(n.authorId),
         revision: Value(n.doc.revision),
         updatedAt: n.updatedAt.toUtc(),
@@ -142,6 +145,7 @@ class NotesDao {
           updatedAt: r.updatedAt.toUtc(),
           pinned: r.pinned,
           colorIndex: r.colorIndex,
+          icon: r.icon,
           authorId: r.authorId,
           deletedAt: r.deletedAt?.toUtc(),
           deletedBy: r.deletedBy,

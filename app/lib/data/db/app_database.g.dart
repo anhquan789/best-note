@@ -679,6 +679,16 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+    'icon',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   static const VerificationMeta _authorIdMeta = const VerificationMeta(
     'authorId',
   );
@@ -744,6 +754,7 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
     folderId,
     pinned,
     colorIndex,
+    icon,
     authorId,
     revision,
     updatedAt,
@@ -791,6 +802,12 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
       context.handle(
         _colorIndexMeta,
         colorIndex.isAcceptableOrUnknown(data['color_index']!, _colorIndexMeta),
+      );
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+        _iconMeta,
+        icon.isAcceptableOrUnknown(data['icon']!, _iconMeta),
       );
     }
     if (data.containsKey('author_id')) {
@@ -854,6 +871,10 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
         DriftSqlType.int,
         data['${effectivePrefix}color_index'],
       )!,
+      icon: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon'],
+      )!,
       authorId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}author_id'],
@@ -889,6 +910,9 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
   final String? folderId;
   final bool pinned;
   final int colorIndex;
+
+  /// v10: biểu tượng ghi chú (tên trong AppIcon); rỗng = mặc định.
+  final String icon;
   final String authorId;
   final int revision;
   final DateTime updatedAt;
@@ -902,6 +926,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
     this.folderId,
     required this.pinned,
     required this.colorIndex,
+    required this.icon,
     required this.authorId,
     required this.revision,
     required this.updatedAt,
@@ -918,6 +943,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
     }
     map['pinned'] = Variable<bool>(pinned);
     map['color_index'] = Variable<int>(colorIndex);
+    map['icon'] = Variable<String>(icon);
     map['author_id'] = Variable<String>(authorId);
     map['revision'] = Variable<int>(revision);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -937,6 +963,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
           : Value(folderId),
       pinned: Value(pinned),
       colorIndex: Value(colorIndex),
+      icon: Value(icon),
       authorId: Value(authorId),
       revision: Value(revision),
       updatedAt: Value(updatedAt),
@@ -958,6 +985,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
       folderId: serializer.fromJson<String?>(json['folderId']),
       pinned: serializer.fromJson<bool>(json['pinned']),
       colorIndex: serializer.fromJson<int>(json['colorIndex']),
+      icon: serializer.fromJson<String>(json['icon']),
       authorId: serializer.fromJson<String>(json['authorId']),
       revision: serializer.fromJson<int>(json['revision']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -974,6 +1002,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
       'folderId': serializer.toJson<String?>(folderId),
       'pinned': serializer.toJson<bool>(pinned),
       'colorIndex': serializer.toJson<int>(colorIndex),
+      'icon': serializer.toJson<String>(icon),
       'authorId': serializer.toJson<String>(authorId),
       'revision': serializer.toJson<int>(revision),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -988,6 +1017,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
     Value<String?> folderId = const Value.absent(),
     bool? pinned,
     int? colorIndex,
+    String? icon,
     String? authorId,
     int? revision,
     DateTime? updatedAt,
@@ -999,6 +1029,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
     folderId: folderId.present ? folderId.value : this.folderId,
     pinned: pinned ?? this.pinned,
     colorIndex: colorIndex ?? this.colorIndex,
+    icon: icon ?? this.icon,
     authorId: authorId ?? this.authorId,
     revision: revision ?? this.revision,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -1014,6 +1045,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
       colorIndex: data.colorIndex.present
           ? data.colorIndex.value
           : this.colorIndex,
+      icon: data.icon.present ? data.icon.value : this.icon,
       authorId: data.authorId.present ? data.authorId.value : this.authorId,
       revision: data.revision.present ? data.revision.value : this.revision,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -1030,6 +1062,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
           ..write('folderId: $folderId, ')
           ..write('pinned: $pinned, ')
           ..write('colorIndex: $colorIndex, ')
+          ..write('icon: $icon, ')
           ..write('authorId: $authorId, ')
           ..write('revision: $revision, ')
           ..write('updatedAt: $updatedAt, ')
@@ -1046,6 +1079,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
     folderId,
     pinned,
     colorIndex,
+    icon,
     authorId,
     revision,
     updatedAt,
@@ -1061,6 +1095,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
           other.folderId == this.folderId &&
           other.pinned == this.pinned &&
           other.colorIndex == this.colorIndex &&
+          other.icon == this.icon &&
           other.authorId == this.authorId &&
           other.revision == this.revision &&
           other.updatedAt == this.updatedAt &&
@@ -1074,6 +1109,7 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
   final Value<String?> folderId;
   final Value<bool> pinned;
   final Value<int> colorIndex;
+  final Value<String> icon;
   final Value<String> authorId;
   final Value<int> revision;
   final Value<DateTime> updatedAt;
@@ -1086,6 +1122,7 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
     this.folderId = const Value.absent(),
     this.pinned = const Value.absent(),
     this.colorIndex = const Value.absent(),
+    this.icon = const Value.absent(),
     this.authorId = const Value.absent(),
     this.revision = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -1099,6 +1136,7 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
     this.folderId = const Value.absent(),
     this.pinned = const Value.absent(),
     this.colorIndex = const Value.absent(),
+    this.icon = const Value.absent(),
     this.authorId = const Value.absent(),
     this.revision = const Value.absent(),
     required DateTime updatedAt,
@@ -1114,6 +1152,7 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
     Expression<String>? folderId,
     Expression<bool>? pinned,
     Expression<int>? colorIndex,
+    Expression<String>? icon,
     Expression<String>? authorId,
     Expression<int>? revision,
     Expression<DateTime>? updatedAt,
@@ -1127,6 +1166,7 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
       if (folderId != null) 'folder_id': folderId,
       if (pinned != null) 'pinned': pinned,
       if (colorIndex != null) 'color_index': colorIndex,
+      if (icon != null) 'icon': icon,
       if (authorId != null) 'author_id': authorId,
       if (revision != null) 'revision': revision,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -1142,6 +1182,7 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
     Value<String?>? folderId,
     Value<bool>? pinned,
     Value<int>? colorIndex,
+    Value<String>? icon,
     Value<String>? authorId,
     Value<int>? revision,
     Value<DateTime>? updatedAt,
@@ -1155,6 +1196,7 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
       folderId: folderId ?? this.folderId,
       pinned: pinned ?? this.pinned,
       colorIndex: colorIndex ?? this.colorIndex,
+      icon: icon ?? this.icon,
       authorId: authorId ?? this.authorId,
       revision: revision ?? this.revision,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -1181,6 +1223,9 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
     }
     if (colorIndex.present) {
       map['color_index'] = Variable<int>(colorIndex.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
     }
     if (authorId.present) {
       map['author_id'] = Variable<String>(authorId.value);
@@ -1211,6 +1256,7 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
           ..write('folderId: $folderId, ')
           ..write('pinned: $pinned, ')
           ..write('colorIndex: $colorIndex, ')
+          ..write('icon: $icon, ')
           ..write('authorId: $authorId, ')
           ..write('revision: $revision, ')
           ..write('updatedAt: $updatedAt, ')
@@ -3331,6 +3377,17 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _remindMinutesMeta = const VerificationMeta(
+    'remindMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> remindMinutes = GeneratedColumn<int>(
+    'remind_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -3408,6 +3465,7 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
     assigneeId,
     noteId,
     blockId,
+    remindMinutes,
     id,
     title,
     done,
@@ -3444,6 +3502,15 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
       context.handle(
         _blockIdMeta,
         blockId.isAcceptableOrUnknown(data['block_id']!, _blockIdMeta),
+      );
+    }
+    if (data.containsKey('remind_minutes')) {
+      context.handle(
+        _remindMinutesMeta,
+        remindMinutes.isAcceptableOrUnknown(
+          data['remind_minutes']!,
+          _remindMinutesMeta,
+        ),
       );
     }
     if (data.containsKey('id')) {
@@ -3507,6 +3574,10 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
         DriftSqlType.string,
         data['${effectivePrefix}block_id'],
       )!,
+      remindMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}remind_minutes'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -3549,6 +3620,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   final String assigneeId;
   final String noteId;
   final String blockId;
+
+  /// v10: nhắc trước hạn bao nhiêu phút (null = không nhắc).
+  final int? remindMinutes;
   final String id;
   final String title;
   final bool done;
@@ -3560,6 +3634,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     required this.assigneeId,
     required this.noteId,
     required this.blockId,
+    this.remindMinutes,
     required this.id,
     required this.title,
     required this.done,
@@ -3574,6 +3649,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     map['assignee_id'] = Variable<String>(assigneeId);
     map['note_id'] = Variable<String>(noteId);
     map['block_id'] = Variable<String>(blockId);
+    if (!nullToAbsent || remindMinutes != null) {
+      map['remind_minutes'] = Variable<int>(remindMinutes);
+    }
     map['id'] = Variable<String>(id);
     map['title'] = Variable<String>(title);
     map['done'] = Variable<bool>(done);
@@ -3595,6 +3673,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       assigneeId: Value(assigneeId),
       noteId: Value(noteId),
       blockId: Value(blockId),
+      remindMinutes: remindMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(remindMinutes),
       id: Value(id),
       title: Value(title),
       done: Value(done),
@@ -3618,6 +3699,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       assigneeId: serializer.fromJson<String>(json['assigneeId']),
       noteId: serializer.fromJson<String>(json['noteId']),
       blockId: serializer.fromJson<String>(json['blockId']),
+      remindMinutes: serializer.fromJson<int?>(json['remindMinutes']),
       id: serializer.fromJson<String>(json['id']),
       title: serializer.fromJson<String>(json['title']),
       done: serializer.fromJson<bool>(json['done']),
@@ -3634,6 +3716,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       'assigneeId': serializer.toJson<String>(assigneeId),
       'noteId': serializer.toJson<String>(noteId),
       'blockId': serializer.toJson<String>(blockId),
+      'remindMinutes': serializer.toJson<int?>(remindMinutes),
       'id': serializer.toJson<String>(id),
       'title': serializer.toJson<String>(title),
       'done': serializer.toJson<bool>(done),
@@ -3648,6 +3731,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     String? assigneeId,
     String? noteId,
     String? blockId,
+    Value<int?> remindMinutes = const Value.absent(),
     String? id,
     String? title,
     bool? done,
@@ -3659,6 +3743,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     assigneeId: assigneeId ?? this.assigneeId,
     noteId: noteId ?? this.noteId,
     blockId: blockId ?? this.blockId,
+    remindMinutes: remindMinutes.present
+        ? remindMinutes.value
+        : this.remindMinutes,
     id: id ?? this.id,
     title: title ?? this.title,
     done: done ?? this.done,
@@ -3674,6 +3761,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           : this.assigneeId,
       noteId: data.noteId.present ? data.noteId.value : this.noteId,
       blockId: data.blockId.present ? data.blockId.value : this.blockId,
+      remindMinutes: data.remindMinutes.present
+          ? data.remindMinutes.value
+          : this.remindMinutes,
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       done: data.done.present ? data.done.value : this.done,
@@ -3690,6 +3780,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           ..write('assigneeId: $assigneeId, ')
           ..write('noteId: $noteId, ')
           ..write('blockId: $blockId, ')
+          ..write('remindMinutes: $remindMinutes, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('done: $done, ')
@@ -3706,6 +3797,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     assigneeId,
     noteId,
     blockId,
+    remindMinutes,
     id,
     title,
     done,
@@ -3721,6 +3813,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           other.assigneeId == this.assigneeId &&
           other.noteId == this.noteId &&
           other.blockId == this.blockId &&
+          other.remindMinutes == this.remindMinutes &&
           other.id == this.id &&
           other.title == this.title &&
           other.done == this.done &&
@@ -3734,6 +3827,7 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   final Value<String> assigneeId;
   final Value<String> noteId;
   final Value<String> blockId;
+  final Value<int?> remindMinutes;
   final Value<String> id;
   final Value<String> title;
   final Value<bool> done;
@@ -3746,6 +3840,7 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     this.assigneeId = const Value.absent(),
     this.noteId = const Value.absent(),
     this.blockId = const Value.absent(),
+    this.remindMinutes = const Value.absent(),
     this.id = const Value.absent(),
     this.title = const Value.absent(),
     this.done = const Value.absent(),
@@ -3759,6 +3854,7 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     this.assigneeId = const Value.absent(),
     this.noteId = const Value.absent(),
     this.blockId = const Value.absent(),
+    this.remindMinutes = const Value.absent(),
     required String id,
     required String title,
     this.done = const Value.absent(),
@@ -3773,6 +3869,7 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     Expression<String>? assigneeId,
     Expression<String>? noteId,
     Expression<String>? blockId,
+    Expression<int>? remindMinutes,
     Expression<String>? id,
     Expression<String>? title,
     Expression<bool>? done,
@@ -3786,6 +3883,7 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
       if (assigneeId != null) 'assignee_id': assigneeId,
       if (noteId != null) 'note_id': noteId,
       if (blockId != null) 'block_id': blockId,
+      if (remindMinutes != null) 'remind_minutes': remindMinutes,
       if (id != null) 'id': id,
       if (title != null) 'title': title,
       if (done != null) 'done': done,
@@ -3801,6 +3899,7 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     Value<String>? assigneeId,
     Value<String>? noteId,
     Value<String>? blockId,
+    Value<int?>? remindMinutes,
     Value<String>? id,
     Value<String>? title,
     Value<bool>? done,
@@ -3814,6 +3913,7 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
       assigneeId: assigneeId ?? this.assigneeId,
       noteId: noteId ?? this.noteId,
       blockId: blockId ?? this.blockId,
+      remindMinutes: remindMinutes ?? this.remindMinutes,
       id: id ?? this.id,
       title: title ?? this.title,
       done: done ?? this.done,
@@ -3836,6 +3936,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     }
     if (blockId.present) {
       map['block_id'] = Variable<String>(blockId.value);
+    }
+    if (remindMinutes.present) {
+      map['remind_minutes'] = Variable<int>(remindMinutes.value);
     }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
@@ -3870,6 +3973,7 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
           ..write('assigneeId: $assigneeId, ')
           ..write('noteId: $noteId, ')
           ..write('blockId: $blockId, ')
+          ..write('remindMinutes: $remindMinutes, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('done: $done, ')
@@ -6501,6 +6605,7 @@ typedef $$NoteRowsTableCreateCompanionBuilder = NoteRowsCompanion Function({
   Value<String?> folderId,
   Value<bool> pinned,
   Value<int> colorIndex,
+  Value<String> icon,
   Value<String> authorId,
   Value<int> revision,
   required DateTime updatedAt,
@@ -6514,6 +6619,7 @@ typedef $$NoteRowsTableUpdateCompanionBuilder = NoteRowsCompanion Function({
   Value<String?> folderId,
   Value<bool> pinned,
   Value<int> colorIndex,
+  Value<String> icon,
   Value<String> authorId,
   Value<int> revision,
   Value<DateTime> updatedAt,
@@ -6627,6 +6733,11 @@ class $$NoteRowsTableFilterComposer
 
   ColumnFilters<int> get colorIndex => $composableBuilder(
     column: $table.colorIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get icon => $composableBuilder(
+    column: $table.icon,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6783,6 +6894,11 @@ class $$NoteRowsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get authorId => $composableBuilder(
     column: $table.authorId,
     builder: (column) => ColumnOrderings(column),
@@ -6854,6 +6970,9 @@ class $$NoteRowsTableAnnotationComposer
     column: $table.colorIndex,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
 
   GeneratedColumn<String> get authorId =>
       $composableBuilder(column: $table.authorId, builder: (column) => column);
@@ -7008,6 +7127,7 @@ class $$NoteRowsTableTableManager
                 Value<String?> folderId = const Value.absent(),
                 Value<bool> pinned = const Value.absent(),
                 Value<int> colorIndex = const Value.absent(),
+                Value<String> icon = const Value.absent(),
                 Value<String> authorId = const Value.absent(),
                 Value<int> revision = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -7020,6 +7140,7 @@ class $$NoteRowsTableTableManager
                 folderId: folderId,
                 pinned: pinned,
                 colorIndex: colorIndex,
+                icon: icon,
                 authorId: authorId,
                 revision: revision,
                 updatedAt: updatedAt,
@@ -7034,6 +7155,7 @@ class $$NoteRowsTableTableManager
                 Value<String?> folderId = const Value.absent(),
                 Value<bool> pinned = const Value.absent(),
                 Value<int> colorIndex = const Value.absent(),
+                Value<String> icon = const Value.absent(),
                 Value<String> authorId = const Value.absent(),
                 Value<int> revision = const Value.absent(),
                 required DateTime updatedAt,
@@ -7046,6 +7168,7 @@ class $$NoteRowsTableTableManager
                 folderId: folderId,
                 pinned: pinned,
                 colorIndex: colorIndex,
+                icon: icon,
                 authorId: authorId,
                 revision: revision,
                 updatedAt: updatedAt,
@@ -8581,6 +8704,7 @@ typedef $$TaskRowsTableCreateCompanionBuilder = TaskRowsCompanion Function({
   Value<String> assigneeId,
   Value<String> noteId,
   Value<String> blockId,
+  Value<int?> remindMinutes,
   required String id,
   required String title,
   Value<bool> done,
@@ -8594,6 +8718,7 @@ typedef $$TaskRowsTableUpdateCompanionBuilder = TaskRowsCompanion Function({
   Value<String> assigneeId,
   Value<String> noteId,
   Value<String> blockId,
+  Value<int?> remindMinutes,
   Value<String> id,
   Value<String> title,
   Value<bool> done,
@@ -8625,6 +8750,11 @@ class $$TaskRowsTableFilterComposer
 
   ColumnFilters<String> get blockId => $composableBuilder(
     column: $table.blockId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get remindMinutes => $composableBuilder(
+    column: $table.remindMinutes,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8688,6 +8818,11 @@ class $$TaskRowsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get remindMinutes => $composableBuilder(
+    column: $table.remindMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -8744,6 +8879,11 @@ class $$TaskRowsTableAnnotationComposer
   GeneratedColumn<String> get blockId =>
       $composableBuilder(column: $table.blockId, builder: (column) => column);
 
+  GeneratedColumn<int> get remindMinutes => $composableBuilder(
+    column: $table.remindMinutes,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -8797,6 +8937,7 @@ class $$TaskRowsTableTableManager
                 Value<String> assigneeId = const Value.absent(),
                 Value<String> noteId = const Value.absent(),
                 Value<String> blockId = const Value.absent(),
+                Value<int?> remindMinutes = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<bool> done = const Value.absent(),
@@ -8809,6 +8950,7 @@ class $$TaskRowsTableTableManager
                 assigneeId: assigneeId,
                 noteId: noteId,
                 blockId: blockId,
+                remindMinutes: remindMinutes,
                 id: id,
                 title: title,
                 done: done,
@@ -8823,6 +8965,7 @@ class $$TaskRowsTableTableManager
                 Value<String> assigneeId = const Value.absent(),
                 Value<String> noteId = const Value.absent(),
                 Value<String> blockId = const Value.absent(),
+                Value<int?> remindMinutes = const Value.absent(),
                 required String id,
                 required String title,
                 Value<bool> done = const Value.absent(),
@@ -8835,6 +8978,7 @@ class $$TaskRowsTableTableManager
                 assigneeId: assigneeId,
                 noteId: noteId,
                 blockId: blockId,
+                remindMinutes: remindMinutes,
                 id: id,
                 title: title,
                 done: done,

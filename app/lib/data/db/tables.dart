@@ -46,6 +46,9 @@ class NoteRows extends Table {
   TextColumn get folderId => text().nullable().references(FolderRows, #id, onDelete: KeyAction.setNull)();
   BoolColumn get pinned => boolean().withDefault(const Constant(false))();
   IntColumn get colorIndex => integer().withDefault(const Constant(0))();
+
+  /// v10: biểu tượng ghi chú (tên trong AppIcon); rỗng = mặc định.
+  TextColumn get icon => text().withDefault(const Constant(''))();
   TextColumn get authorId => text().withDefault(const Constant(''))();
   IntColumn get revision => integer().withDefault(const Constant(0))();
   DateTimeColumn get updatedAt => dateTime()();
@@ -180,6 +183,9 @@ class TaskRows extends Table {
   TextColumn get assigneeId => text().withDefault(const Constant(''))();
   TextColumn get noteId => text().withDefault(const Constant(''))();
   TextColumn get blockId => text().withDefault(const Constant(''))();
+
+  /// v10: nhắc trước hạn bao nhiêu phút (null = không nhắc).
+  IntColumn get remindMinutes => integer().nullable()();
 
   TextColumn get id => text()();
   TextColumn get title => text()();
