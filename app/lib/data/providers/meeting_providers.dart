@@ -5,6 +5,8 @@ import '../../core/utils/ids.dart';
 import '../../core/utils/zoned_time.dart';
 import '../meeting/meeting_marks.dart';
 import '../meeting/meeting_notes.dart';
+import '../meeting/meeting_search.dart';
+import '../meeting/meeting_tasks.dart';
 import '../models/note.dart';
 import '../models/note_document.dart';
 import '../repositories/calendar_repository.dart' show CalendarException;
@@ -86,4 +88,32 @@ final meetingQuickNoteProvider = Provider<MeetingQuickNote>(
     return saved.id;
   },
   dependencies: [calendarProvider, eventNotesProvider],
+);
+
+/// Phạm vi tìm ghi chú họp và gom việc từ họp: các cuộc họp có ghi chú trong khoảng này quanh hôm nay.
+const meetingSearchPastDays = 180;
+const meetingSearchFutureDays = 30;
+
+/// Các cuộc họp CÓ GHI CHÚ trong [meetingSearchPastDays] ngày trước tới [meetingSearchFutureDays] ngày sau (SCR-MEET-FIND, SCR-MEET-TODO).
+final meetingNoteEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingEntry>>>(
+  (ref) => const AsyncLoading(),
+  dependencies: [calendarProvider, eventNotesProvider, viewerTzProvider],
+);
+
+/// Ghi chú họp để tìm toàn văn: nội dung chữ thuần của từng ghi chú (bảng gồm cả các ô), thẻ, cờ họp lặp. Ghi chú không đọc được thì bỏ qua.
+final meetingNotesProvider = FutureProvider.autoDispose<List<MeetingNote>>(
+  (ref) async => const [],
+  dependencies: [meetingNoteEntriesProvider, notesProvider, calendarProvider],
+);
+
+/// Mã ghi chú → cuộc họp của nó (ghi chú cả chuỗi dùng chung cho nhiều buổi thì lấy buổi MỚI nhất).
+final meetingTaskSourcesProvider = Provider.autoDispose<AsyncValue<Map<String, MeetingSource>>>(
+  (ref) => const AsyncLoading(),
+  dependencies: [meetingNoteEntriesProvider],
+);
+
+/// Việc phát sinh từ cuộc họp (việc gắn với ghi chú họp). Loading/lỗi theo dữ liệu lịch và việc.
+final meetingTasksProvider = Provider.autoDispose<AsyncValue<List<MeetingTask>>>(
+  (ref) => const AsyncLoading(),
+  dependencies: [meetingTaskSourcesProvider, tasksProvider, viewerTzProvider],
 );
