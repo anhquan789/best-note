@@ -11,7 +11,9 @@ import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/providers/event_note_source_providers.dart';
 import 'package:best_note/data/providers/event_notes_providers.dart';
+import 'package:best_note/data/providers/note_lock_providers.dart';
 import 'package:best_note/data/providers/notes_providers.dart';
+import 'package:best_note/data/security/note_lock.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/data/repositories/note_documents_repository.dart';
 import 'package:best_note/data/repositories/notes_repository.dart';
@@ -33,6 +35,13 @@ class _Role extends CurrentRoleNotifier {
   final WorkspaceRole r;
   @override
   WorkspaceRole build() => r;
+}
+
+class _Locks extends NoteLockSettingsNotifier {
+  _Locks(this.m);
+  final Map<String, NoteLockSettings> m;
+  @override
+  Map<String, NoteLockSettings> build() => m;
 }
 
 class _Offline extends OfflineNotifier {
@@ -67,9 +76,11 @@ class _Docs implements NoteDocumentsRepository {
   final Map<String, NoteDocument> docs;
   final Set<String> failFor;
   final created = <NoteDocument>[];
+  final loads = <String>[];
   final saved = <NoteDocument>[];
   @override
   Future<NoteDocument> load(String id) async {
+    loads.add(id);
     if (failFor.contains(id)) throw const DocumentException('mất mạng');
     return docs[id] ?? (throw const DocumentException('không có'));
   }
@@ -115,6 +126,7 @@ Future<void> pump(
   WorkspaceRole role = WorkspaceRole.owner,
   bool offline = false,
   Set<String> failFor = const {},
+  Map<String, NoteLockSettings> locks = const {},
 }) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -138,6 +150,7 @@ Future<void> pump(
     clockProvider.overrideWithValue(() => DateTime(2026, 10, 20, 10)),
     currentRoleProvider.overrideWith(() => _Role(role)),
     offlineProvider.overrideWith(() => _Offline(offline)),
+    noteLockSettingsProvider.overrideWith(() => _Locks(locks)),
   ]);
   addTearDown(container.dispose);
   container.listen(calendarProvider, (_, _) {});
@@ -324,6 +337,66 @@ void main() {
       await pump(tester, page: const EventDeletedCard(noteId: 'n7'), seed: orphan, notes: n7);
       expect((await docs.load('n7')).title, 'Biên bản workshop');
       expect(container.read(eventNoteSourceProvider('n7')), isNull);
+    });
+  });
+
+  group('ghi chú khóa của lần trước không lộ qua chuỗi họp (sau review #146)', () {
+    const lockN2 = {'n2': NoteLockSettings(enabled: true, hidePreview: true)};
+    const lockN2NoHide = {'n2': NoteLockSettings(enabled: true, hidePreview: false)};
+
+    testWidgets('so với lần trước: lần trước đang khóa → không tải, không hiện nội dung, không cho mang việc sang; có lối mở khóa', (tester) async {
+      await pump(tester, page: const EventNotePreviousPage(noteId: 'n3'), seed: seed, notes: notes, locks: lockN2);
+      expect(find.byKey(const Key('prev-locked')), findsOneWidget);
+      expect(find.text('Chốt ngân sách'), findsNothing);
+      expect(find.text('Xin duyệt chi phí quảng cáo'), findsNothing);
+      expect(find.byKey(const Key('carry-over')), findsNothing);
+      expect(docs.loads, isNot(contains('n2')));
+      await tapKey(tester, 'prev-locked-open');
+      expect(find.text('NOTE n2'), findsOneWidget, reason: 'mở khóa qua màn của chính ghi chú đó');
+    });
+
+    testWidgets('khóa nhưng tắt "Ẩn xem trước": vẫn là khóa (chưa mở thì không hiện nội dung)', (tester) async {
+      await pump(tester, page: const EventNotePreviousPage(noteId: 'n3'), seed: seed, notes: notes, locks: lockN2NoHide);
+      expect(find.byKey(const Key('prev-locked')), findsOneWidget);
+      expect(find.text('Chốt ngân sách'), findsNothing);
+    });
+
+    testWidgets('đã mở khóa ghi chú lần trước: hiện nội dung và mang việc sang được như thường', (tester) async {
+      await pump(tester, page: const EventNotePreviousPage(noteId: 'n3'), seed: seed, notes: notes, locks: lockN2);
+      container.read(noteLockActionsProvider).markUnlocked('n2');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const Key('prev-locked')), findsNothing);
+      expect(find.text('Chốt ngân sách'), findsOneWidget);
+      expect(find.byKey(const Key('carry-over')), findsOneWidget);
+    });
+
+    testWidgets('không khóa: như cũ', (tester) async {
+      await pump(tester, page: const EventNotePreviousPage(noteId: 'n3'), seed: seed, notes: notes);
+      expect(find.byKey(const Key('prev-locked')), findsNothing);
+      expect(find.text('Chốt ngân sách'), findsOneWidget);
+    });
+
+    testWidgets('tạo ghi chú cho lần mới: lần trước đang khóa → không sao chép việc sang (ghi chú mới trống khung chuẩn)', (tester) async {
+      await pump(tester, page: const EventNoteSeriesPage(noteId: 'n3'), seed: seed, notes: notes, locks: const {'n3': NoteLockSettings(enabled: true, hidePreview: true)});
+      container.read(noteLockActionsProvider).markUnlocked('n3'); // vào được trang chuỗi họp (không phải trang nội dung), rồi khóa lại
+      container.read(noteLockActionsProvider).lockNow('n3');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tapKey(tester, 'series-create-4');
+      expect(docs.created.length, 1);
+      expect(docs.created.single.blocks.any((b) => b.text == carryHeading), isFalse);
+      expect(docs.created.single.blocks.where((b) => b.kind == DocBlockKind.task).map((b) => b.text), isNot(contains('gửi báo giá')));
+      expect(docs.loads, isNot(contains('n3')), reason: 'không đọc nội dung ghi chú khóa');
+    });
+
+    testWidgets('trang các lần họp không tải nội dung ghi chú nào (chỉ giờ, trạng thái, nút mở)', (tester) async {
+      await pump(tester, page: const EventNoteSeriesPage(noteId: 'n3'), seed: seed, notes: notes, locks: lockN2);
+      expect(docs.loads, isEmpty);
+    });
+
+    testWidgets('dòng thời gian chuỗi họp (theo sự kiện) cũng không tải nội dung ghi chú nào', (tester) async {
+      await pump(tester, page: const MeetingSeriesPage(eventId: 'e1'), seed: seed, notes: notes, locks: lockN2);
+      expect(docs.loads, isEmpty);
     });
   });
 }
