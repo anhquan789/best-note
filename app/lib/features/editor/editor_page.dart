@@ -637,7 +637,7 @@ class _BlockRow extends StatelessWidget {
     final style = switch (block.kind) {
       DocBlockKind.heading => ts(t.primary, 17, w: FontWeight.w800, h: 1.3),
       DocBlockKind.task => ts(block.done ? t.ink3 : t.ink, 16, h: 1.5).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
-      DocBlockKind.paragraph => ts(t.ink, 16, h: 1.5),
+      DocBlockKind.paragraph || DocBlockKind.subheading || DocBlockKind.mono || DocBlockKind.table => ts(t.ink, 16, h: 1.5),
     };
     final field = TextField(
       controller: controller,
@@ -649,7 +649,7 @@ class _BlockRow extends StatelessWidget {
       onChanged: onChanged,
       style: style,
       decoration: InputDecoration.collapsed(
-        hintText: switch (block.kind) { DocBlockKind.heading => 'Tiêu đề mục', DocBlockKind.task => 'Việc cần làm', DocBlockKind.paragraph => 'Viết gì đó…' },
+        hintText: switch (block.kind) { DocBlockKind.heading => 'Tiêu đề mục', DocBlockKind.task => 'Việc cần làm', DocBlockKind.paragraph || DocBlockKind.subheading || DocBlockKind.mono || DocBlockKind.table => 'Viết gì đó…' },
         hintStyle: style.copyWith(color: t.ink3, decoration: null),
       ),
     );

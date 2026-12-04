@@ -233,7 +233,7 @@ class _BlockText extends StatelessWidget {
     final base = switch (block.kind) {
       DocBlockKind.heading => ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.3),
       DocBlockKind.task => ts(block.done ? t.ink3 : t.ink2, AppTokens.tBody, h: 1.8).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
-      DocBlockKind.paragraph => ts(t.ink2, AppTokens.tBody, h: 1.8),
+      DocBlockKind.paragraph || DocBlockKind.subheading || DocBlockKind.mono || DocBlockKind.table => ts(t.ink2, AppTokens.tBody, h: 1.8),
     };
     final spans = <InlineSpan>[];
     var pos = 0;

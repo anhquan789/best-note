@@ -43,6 +43,8 @@ String noteToMarkdown(NoteDocument doc, {List<String> tags = const []}) {
           out.write(_encodeLine(lines[i].trimRight()));
           out.write(i < lines.length - 1 ? '  \n' : '\n');
         }
+      case DocBlockKind.subheading || DocBlockKind.mono || DocBlockKind.table:
+        break;
     }
     prevTask = false;
   }
