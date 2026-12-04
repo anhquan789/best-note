@@ -148,6 +148,24 @@ class EventNoteRows extends Table {
   Set<Column> get primaryKey => {eventId, occurrenceMs};
 }
 
+/// Tệp đính kèm của ghi chú (WP-02). Xóa ghi chú thì tệp đi theo. `status`: 0 chờ tải lên, 1 thất bại, 2 đã tải lên (AttachmentStatus.index).
+@TableIndex(name: 'idx_note_attachments_note', columns: {#noteId})
+class NoteAttachmentRows extends Table {
+  @override
+  String get tableName => 'note_attachments';
+
+  TextColumn get id => text()();
+  TextColumn get noteId => text().references(NoteRows, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+  IntColumn get sizeBytes => integer()();
+  TextColumn get localPath => text().withDefault(const Constant(''))();
+  IntColumn get status => integer().withDefault(const Constant(0))();
+  TextColumn get addedBy => text().withDefault(const Constant(''))();
+  DateTimeColumn get addedAt => dateTime()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @TableIndex(name: 'idx_tasks_due_utc', columns: {#dueUtc})
 @TableIndex(name: 'idx_tasks_due_date', columns: {#dueDate})
 @DataClassName('TaskRow')
