@@ -98,8 +98,8 @@ void main() {
 
   testWidgets('hiện số từ và thời gian đọc của ghi chú (tiếng Việt, 200 từ/phút)', (tester) async {
     await pump(tester, longDoc);
-    // Tiêu đề 3 từ + bốn tiêu đề mục (4 + 5 + 6 + 4) + bốn đoạn 150 chữ = 625 từ → 625/200 làm tròn lên 4 phút.
-    expect(find.text('625 từ'), findsOneWidget);
+    // Tiêu đề 3 từ + bốn tiêu đề mục (4 + 5 + 6 + 4) + bốn đoạn 150 chữ = 622 từ → 622/200 làm tròn lên 4 phút.
+    expect(find.text('622 từ'), findsOneWidget);
     expect(find.text('~4 phút đọc'), findsOneWidget);
     expect(find.byKey(const Key('ol-words')), findsOneWidget);
     expect(find.byKey(const Key('ol-read')), findsOneWidget);
@@ -146,16 +146,15 @@ void main() {
   testWidgets('chạm một mục: đóng bảng và cuộn tới tiêu đề đó (nằm trong màn hình)', (tester) async {
     final h0 = tester.ensureSemantics();
     await pump(tester, longDoc);
-    expect(find.text('Tuần 2: đánh giá'), findsNothing, reason: 'tiêu đề cuối chưa được dựng/nhìn thấy ban đầu');
+    final last = find.widgetWithText(TextField, 'Tuần 2: đánh giá');
+    expect(tester.getTopLeft(last).dy, greaterThan(874), reason: 'tiêu đề cuối nằm dưới màn hình lúc đầu');
     await openOutline(tester);
     await tester.tap(find.byKey(const Key('ol-item-h4')));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 800));
     expect(find.byKey(const Key('ol-item-h4')), findsNothing, reason: 'bảng đã đóng');
-    final f = find.widgetWithText(TextField, 'Tuần 2: đánh giá');
-    expect(f, findsOneWidget);
-    final top = tester.getTopLeft(f).dy;
-    expect(top, inInclusiveRange(0, 874));
+    expect(last, findsOneWidget);
+    expect(tester.getTopLeft(last).dy, inInclusiveRange(0, 874));
     h0.dispose();
     await unmount(tester);
   });
