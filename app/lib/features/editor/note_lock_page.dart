@@ -85,9 +85,9 @@ class NoteLockPage extends ConsumerWidget {
                       ref.read(noteLockActionsProvider).markUnlocked(noteId);
                     } : null),
                     if (s.enabled) ...[
-                      Divider(height: 1, thickness: 1, color: t.line),
+                      Divider(height: AppTokens.stroke, thickness: AppTokens.stroke, color: t.line),
                       switchRow('nl-hide', NoteLockStrings.hideLabel, NoteLockStrings.hideSub, s.hidePreview, (v) => set(s.copyWith(hidePreview: v))),
-                      Divider(height: 1, thickness: 1, color: t.line),
+                      Divider(height: AppTokens.stroke, thickness: AppTokens.stroke, color: t.line),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: AppTokens.s3),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
