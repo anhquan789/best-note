@@ -34,6 +34,19 @@ class NoteItem {
   final NoteUser by;
   final int collab;
   final int colorIndex; // 0..7 ↔ --c1..--c8
+
+  NoteItem copyWith({String? id, String? title, bool? pinned, String? folderId, List<String>? tagIds}) => NoteItem(
+        id: id ?? this.id,
+        title: title ?? this.title,
+        preview: preview,
+        time: time,
+        pinned: pinned ?? this.pinned,
+        folderId: folderId ?? this.folderId,
+        tagIds: tagIds ?? this.tagIds,
+        by: by,
+        collab: collab,
+        colorIndex: colorIndex,
+      );
 }
 
 

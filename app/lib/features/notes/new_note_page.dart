@@ -88,7 +88,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
             title: 'Ghi chú nhanh',
             sub: 'Gõ ngay, một chạm để lưu',
             icon: 'sparkle',
-            onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Ghi chú nhanh sẽ có ở bước sau'))),
+            onTap: () => context.push('/notes/quick'),
           ),
           const SizedBox(height: 20),
           Row(children: [

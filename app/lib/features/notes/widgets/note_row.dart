@@ -3,16 +3,20 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../data/models/note.dart';
+import '../note_actions_strings.dart';
 
 const _lh = 1.45;
 
 /// `.list` — thẻ bo 16, viền trong 1px, ngăn dòng 1px.
 class NoteList extends StatelessWidget {
-  const NoteList({super.key, required this.notes, this.folderNames = const {}, this.onOpen});
+  const NoteList({super.key, required this.notes, this.folderNames = const {}, this.onOpen, this.onActions});
   final List<NoteItem> notes;
 
   /// Chạm vào một ghi chú để mở.
   final ValueChanged<NoteItem>? onOpen;
+
+  /// Giữ lâu một dòng hoặc chạm ⋯ để mở bảng thao tác (SCR-NOTE-ACTIONS).
+  final ValueChanged<NoteItem>? onActions;
 
   /// id thư mục → tên, tra từ danh sách thư mục hiện tại.
   final Map<String, String> folderNames;
@@ -32,7 +36,7 @@ class NoteList extends StatelessWidget {
         children: [
           for (var i = 0; i < notes.length; i++) ...[
             if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
-            NoteRow(note: notes[i], folderName: folderNames[notes[i].folderId] ?? '', onTap: onOpen == null ? null : () => onOpen!(notes[i])),
+            NoteRow(note: notes[i], folderName: folderNames[notes[i].folderId] ?? '', onTap: onOpen == null ? null : () => onOpen!(notes[i]), onActions: onActions == null ? null : () => onActions!(notes[i])),
           ],
         ],
       ),
@@ -41,10 +45,10 @@ class NoteList extends StatelessWidget {
 }
 
 class NoteRow extends StatelessWidget {
-  const NoteRow({super.key, required this.note, this.folderName = '', this.onTap});
+  const NoteRow({super.key, required this.note, this.folderName = '', this.onTap, this.onActions});
   final NoteItem note;
   final String folderName;
-  final VoidCallback? onTap;
+  final VoidCallback? onTap, onActions;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +59,7 @@ class NoteRow extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
+        onLongPress: onActions,
         child: Container(
         constraints: const BoxConstraints(minHeight: 72),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -84,6 +89,7 @@ class NoteRow extends StatelessWidget {
                         if (note.pinned) ...[const SizedBox(width: 6), AppIcon.sm('pin', color: t.ink)],
                         const SizedBox(width: 6),
                         Text(note.time, style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
+                        if (onActions != null) _MoreButton(label: NoteActionStrings.semanticsMore(note.title), onTap: onActions!),
                       ],
                     ),
                     Text(note.preview,
@@ -133,6 +139,29 @@ class _Meta extends StatelessWidget {
           Text('${note.collab}', style: TextStyle(color: t.success, fontSize: 12, height: _lh)),
         ],
       ],
+    );
+  }
+}
+
+/// Nút ⋯ (vùng chạm ≥ 44) mở bảng thao tác; cùng việc với giữ lâu dòng.
+class _MoreButton extends StatelessWidget {
+  const _MoreButton({required this.label, required this.onTap});
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      container: true,
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(width: AppTokens.touch - 4, height: AppTokens.touch - 4, child: Center(child: AppIcon.sm('more_v', color: t.ink3))),
+      ),
     );
   }
 }

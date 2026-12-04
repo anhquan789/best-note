@@ -28,6 +28,8 @@ import '../../features/folders/folders_page.dart';
 import '../../features/editor/editor_page.dart';
 import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
+import '../../features/notes/pinned_page.dart';
+import '../../features/notes/quick_note_page.dart';
 import '../../features/notes/templates_page.dart';
 import '../../features/search/search_page.dart';
 import '../../features/tags/tags_page.dart';
@@ -96,6 +98,8 @@ final routerProvider = Provider<GoRouter>((ref) {
               routes: [
                 appRoute(path: 'new', builder: (_, _) => const NewNotePage()),
                 appRoute(path: 'templates', builder: (_, _) => const TemplatesPage()),
+                appRoute(path: 'pinned', builder: (_, _) => const PinnedPage()),
+                appRoute(path: 'quick', builder: (_, _) => const QuickNotePage()),
                 appRoute(
                   path: 'editor',
                   // Chặn cả liên kết sâu: người không có quyền sửa không vào được trình soạn thảo "ghi chú mới".

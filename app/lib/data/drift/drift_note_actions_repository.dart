@@ -1,0 +1,88 @@
+import 'package:drift/drift.dart';
+
+import '../db/app_database.dart';
+import '../db/note_record.dart';
+import '../db/outbox_op.dart';
+import '../models/note_document.dart';
+import '../repositories/note_actions_repository.dart';
+import '../sync/outbox_recorder.dart';
+import '../sync/payloads.dart';
+
+/// Thao tác ghi chú trong Drift. Ghim là dữ liệu riêng của người dùng nên không đổi revision và không vào outbox;
+/// các thao tác còn lại tăng revision (cùng quy ước máy chủ) và xếp một thao tác `update`.
+class DriftNoteActionsRepository implements NoteActionsRepository {
+  DriftNoteActionsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox});
+  final AppDatabase db;
+  final DateTime Function() now;
+  final String Function() actorId;
+  final String Function() newId;
+  final OutboxRecorder? outbox;
+
+  Future<NoteRecord> _active(String id) async {
+    final n = await db.notes.byId(id);
+    if (n == null || n.isTrashed) throw const NoteActionException(NoteActionError.notFound);
+    return n;
+  }
+
+  Future<void> _bump(String id) => db.customUpdate('UPDATE notes SET revision = revision + 1 WHERE id = ?', variables: [Variable<String>(id)], updates: {db.noteRows});
+
+  @override
+  Future<void> pin(String id) => db.transaction(() async {
+        final n = await _active(id);
+        if (n.pinned) return;
+        final pinned = (await db.notes.listActive()).where((e) => e.pinned).length;
+        if (pinned >= NoteActionsRepository.maxPinned) throw const NoteActionException.pinLimit();
+        await db.notes.setPinned(id, true);
+      });
+
+  @override
+  Future<void> unpin(String id) => db.transaction(() async {
+        await _active(id);
+        await db.notes.setPinned(id, false);
+      });
+
+  @override
+  Future<void> moveToFolder(String id, String folderId) => db.transaction(() async {
+        final n = await _active(id);
+        await db.notes.moveToFolder(id, folderId);
+        await _bump(id);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'folderId': folderId}, baseRevision: n.doc.revision);
+      });
+
+  @override
+  Future<void> setTags(String id, List<String> tagIds) => db.transaction(() async {
+        final n = await _active(id);
+        final tags = tagIds.toSet().toList();
+        await db.notes.setTags(id, tags);
+        await _bump(id);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'tagIds': tags}, baseRevision: n.doc.revision);
+      });
+
+  @override
+  Future<String> duplicate(String id) => db.transaction(() async {
+        final n = await _active(id);
+        final newNoteId = newId();
+        final doc = NoteDocument(
+          id: newNoteId,
+          title: '${n.doc.title} (bản sao)',
+          folderId: n.doc.folderId,
+          revision: 1,
+          blocks: [for (final b in n.doc.blocks) DocBlock(id: newId(), kind: b.kind, text: b.text, done: b.done)],
+        );
+        await db.notes.insert(NoteRecord(doc: doc, updatedAt: now().toUtc(), colorIndex: n.colorIndex, authorId: actorId(), tagIds: n.tagIds));
+        await outbox?.record(entity: 'note', entityId: newNoteId, kind: OutboxKind.create, payload: documentPayload(doc), baseRevision: 0);
+        return newNoteId;
+      });
+
+  @override
+  Future<void> trash(String id) => db.transaction(() async {
+        final n = await db.notes.byId(id);
+        if (n == null) throw const NoteActionException(NoteActionError.notFound);
+        if (n.isTrashed) return;
+        final at = now().toUtc(), by = actorId();
+        await db.notes.softDelete(id, by: by, at: at);
+        await db.notes.setPinned(id, false);
+        await _bump(id);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'deletedAt': at.toIso8601String(), 'deletedBy': by}, baseRevision: n.doc.revision);
+      });
+}
