@@ -62,4 +62,8 @@ class AppInfo {
   String get label => '$version ($build)';
 }
 
-final appInfoProvider = Provider<AppInfo>((ref) => AppInfo(version: '1.0.0', build: '1', platform: defaultTargetPlatform.name));
+/// Phiên bản và số bản dựng của app; khung tạm cho test đỏ (giá trị cũ).
+const appVersion = '1.0.0';
+const appBuild = '1';
+
+final appInfoProvider = Provider<AppInfo>((ref) => AppInfo(version: appVersion, build: appBuild, platform: defaultTargetPlatform.name));
