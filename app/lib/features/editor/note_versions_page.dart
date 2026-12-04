@@ -58,6 +58,14 @@ class NoteVersionsPage extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
           children: [
             if (!canEdit) ...[const NoteBox(icon: 'lock', text: NoteVersionsStrings.viewOnlyNote), const SizedBox(height: AppTokens.s3)],
+            if (list.length > 1) ...[
+              Row(children: [
+                Expanded(child: PillButton(key: const Key('ver-compare-open'), label: NoteVersionsStrings.compareChip, kind: BtnKind.tonal, leading: 'compare', small: true, height: AppTokens.touchMin, onTap: () => context.push('/notes/edit/$noteId/versions/compare'))),
+                const SizedBox(width: AppTokens.s2),
+                Expanded(child: PillButton(key: const Key('ver-scrub-open'), label: NoteVersionsStrings.scrubChip, kind: BtnKind.tonal, leading: 'clock', small: true, height: AppTokens.touchMin, onTap: () => context.push('/notes/edit/$noteId/versions/scrub'))),
+              ]),
+              const SizedBox(height: AppTokens.s3),
+            ],
             Container(
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
               child: Column(children: [
@@ -130,6 +138,7 @@ class _Row extends StatelessWidget {
                         child: Text(NoteVersionsStrings.current, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700)),
                       ),
                   ]),
+                  if (versionNameChip(context, version, key: Key('ver-name-${version.id}')) case final chip?) Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: chip),
                   Text(author, style: ts(t.ink2, AppTokens.tSm)),
                   if (restoredFrom != null) Text(NoteVersionsStrings.restoredFrom(restoredFrom!), style: ts(t.accent, AppTokens.tSm, w: FontWeight.w600)),
                   Text(summary, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),

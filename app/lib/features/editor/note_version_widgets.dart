@@ -7,6 +7,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart' show ts;
 import '../../data/models/note_document.dart';
 import '../../data/versions/doc_diff.dart';
+import '../../data/versions/version_history.dart';
 import 'note_versions_strings.dart';
 
 /// "Thứ Sáu, 4/12 · 09:00" theo múi giờ người xem.
@@ -137,4 +138,61 @@ class _DiffLine extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// So sánh hai cột "Trước | Sau": mỗi khối một hàng; khối thêm chỉ có cột Sau, khối xóa chỉ có cột Trước, khối đổi tô chữ xóa ở Trước và chữ thêm ở Sau.
+class VersionColumnsView extends StatelessWidget {
+  const VersionColumnsView({super.key, required this.diff});
+  final DocDiff diff;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget cell(String? head, Widget? child) => Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(AppTokens.s2),
+            decoration: BoxDecoration(color: child == null ? t.bg : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rSm)),
+            child: child == null ? const SizedBox(height: AppTokens.s4) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [if (head != null) Text(head, style: ts(t.ink3, AppTokens.tMicro, w: FontWeight.w700)), child]),
+          ),
+        );
+    Widget side(BlockDiff b, bool before) {
+      final block = (before ? b.before : b.after) ?? (b.after ?? b.before)!;
+      final spans = [for (final s in b.spans) if (before ? s.op != DiffOp.insert : s.op != DiffOp.delete) s];
+      final base = _blockStyle(context, block.kind, done: block.done);
+      return spans.isEmpty ? Text(NoteVersionsStrings.emptyBlock, style: base.copyWith(color: t.ink3)) : _Spans(spans: spans, base: base);
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (diff.titleChanged) ...[
+        Text(NoteVersionsStrings.diffTitleChanged, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+        _Spans(key: const Key('cmp-col-title'), spans: diff.titleSpans, base: ts(t.ink, AppTokens.tH, w: FontWeight.w800, h: 1.25)),
+        const SizedBox(height: AppTokens.s3),
+      ],
+      Row(children: [
+        Expanded(child: Text(NoteVersionsStrings.compareBefore, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+        const SizedBox(width: AppTokens.s2),
+        Expanded(child: Text(NoteVersionsStrings.compareAfter, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+      ]),
+      const SizedBox(height: AppTokens.s1),
+      for (final b in diff.blocks)
+        Padding(
+          key: Key('cmp-col-${b.blockId}'),
+          padding: const EdgeInsets.only(bottom: AppTokens.s2),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            cell(null, b.change == BlockChange.added ? null : side(b, true)),
+            const SizedBox(width: AppTokens.s2),
+            cell(null, b.change == BlockChange.removed ? null : side(b, false)),
+          ]),
+        ),
+    ]);
+  }
+}
+
+/// Nhãn tên phiên bản (sao + tên) hoặc null khi chưa đặt tên.
+Widget? versionNameChip(BuildContext context, DocVersion v, {Key? key}) {
+  final name = v.name;
+  if (name == null) return null;
+  final t = context.tokens;
+  return Row(key: key, mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('star', color: t.warn), const SizedBox(width: AppTokens.s1), Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)))]);
 }
