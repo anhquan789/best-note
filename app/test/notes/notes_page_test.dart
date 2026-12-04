@@ -134,6 +134,16 @@ void main() {
     expect(find.text('Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng'), findsOneWidget);
     expect(find.text('Ngoại tuyến'), findsOneWidget);
     expect(find.text('Đã đồng bộ'), findsNothing);
+    expect(find.byKey(const Key('connectivity-offline')), findsOneWidget, reason: 'dùng biểu ngữ kết nối dùng chung');
+    expect(find.byKey(const Key('connectivity-details')), findsOneWidget);
+  });
+
+  testWidgets('chưa có dữ liệu (đang tải lần đầu): khung chờ, chờ lâu thì giải thích lần đầu mở', (tester) async {
+    await pump(tester, scenario: 'loading');
+    expect(skeleton, findsWidgets);
+    expect(find.byKey(const Key('first-launch-note')), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byKey(const Key('first-launch-note')), findsOneWidget);
   });
 
   testWidgets('vùng chạm các nút ≥ 44dp ở mọi trạng thái', (tester) async {

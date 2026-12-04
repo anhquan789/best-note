@@ -67,6 +67,7 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'storage', icon: 'folder', title: 'Dung lượng trên máy', desc: 'Dữ liệu đã lưu trên máy', keywords: 'dung luong storage bo nho cache xoa bo nho dem tep file anh', route: '/settings/storage'),
     SettingsItem(id: 'offline', icon: 'cloud', title: 'Tải sẵn để dùng ngoại tuyến', desc: 'Chọn không gian và số tháng lịch', keywords: 'ngoai tuyen offline tai truoc download preload'),
     SettingsItem(id: 'sync', icon: 'cloud_sync', title: 'Đồng bộ và tiết kiệm dữ liệu', desc: 'Chỉ Wi-Fi, tiết kiệm dữ liệu di động', keywords: 'dong bo sync wifi tiet kiem du lieu low data', route: '/settings/sync'),
+    SettingsItem(id: 'offline-actions', icon: 'cloud_off', title: 'Cần mạng hay không?', desc: 'Thao tác nào làm được khi ngoại tuyến', keywords: 'can mang ngoai tuyen offline thao tac network khong co mang', route: '/settings/offline-actions'),
     SettingsItem(id: 'sync-status', icon: 'refresh', title: 'Trạng thái đồng bộ', desc: 'Hàng đợi, xung đột', keywords: 'dong bo sync trang thai status trung tam hang doi queue pending', route: '/notes/sync'),
   ]),
   SettingsGroup(id: 'plan', icon: 'star', colorIndex: 5, needsAuth: true, title: 'Gói', desc: 'Gói hiện tại, giới hạn, nâng cấp, khôi phục', items: [

@@ -68,6 +68,7 @@ import '../../features/settings/whats_new_page.dart';
 import '../../features/settings/notification_settings_page.dart';
 import '../../features/settings/region_page.dart';
 import '../../features/settings/app_lock_page.dart';
+import '../../features/settings/offline_actions_page.dart';
 import '../../features/settings/sync_settings_page.dart';
 import '../../features/settings/language_page.dart';
 import '../../features/settings/settings_page.dart';
@@ -211,6 +212,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'about', builder: (_, _) => const AboutPage()),
                 appRoute(path: 'account', builder: (_, _) => const AccountPage()),
                 appRoute(path: 'storage', builder: (_, _) => const StoragePage()),
+                appRoute(path: 'offline-actions', builder: (_, _) => const OfflineActionsPage()),
                 appRoute(path: 'calendar', builder: (_, _) => const CalendarSettingsPage()),
                 appRoute(path: 'help', builder: (_, _) => const HelpPage()),
                 appRoute(path: 'whatsnew', builder: (_, _) => const WhatsNewPage()),
