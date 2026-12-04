@@ -55,7 +55,7 @@ class TextStyleSheet extends ConsumerWidget {
             constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
             alignment: Alignment.centerLeft,
-            decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: on ? Border.all(color: t.primary, width: 2) : null),
+            decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: on ? Border.all(color: t.primary, width: AppTokens.strokeStrong) : null),
             child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: style),
           ),
         ),

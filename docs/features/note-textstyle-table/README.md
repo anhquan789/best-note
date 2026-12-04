@@ -32,6 +32,7 @@ iPhone 17 Pro (simulator, build dev, ghi chú mẫu "Họp kế hoạch quý 4")
 - Ca biên đã phủ: giới hạn 1..6 × 1..20 và chỉ số ngoài khoảng, dữ liệu hỏng/sai kiểu, ký tự đặc biệt/tiếng Nhật/emoji trong ô, `|` và xuống dòng trong ô, khối mã chứa ```, vai trò chỉ xem, bảng là khối duy nhất bị xóa, ghi chú chỉ có bảng không bị coi là rỗng, 200% chữ.
 
 ## Ghi chú / việc còn lại
+- **Giới hạn bảng**: tối đa `tableMaxCols = 6` cột và `tableMaxRows = 20` hàng (`app/lib/core/utils/note_table.dart`); thêm hàng/cột vượt giới hạn bị từ chối và báo cho người dùng, dữ liệu nhập vào ngoài khoảng được kẹp lại.
 - **Tô sáng theo vùng chọn chữ** (prototype bôi chọn một đoạn) chưa làm: hiện tô cả khối; cần mô hình văn bản giàu định dạng (làm cùng bước Yjs, M3).
 - Bảng: chưa có "Chuyển thành văn bản", chưa có hoàn tác khi xóa hàng/cột/bảng (prototype có toast hoàn tác); chưa tìm chữ trong ô ở màn Tìm trong ghi chú; so sánh phiên bản (`doc_diff`) chưa hiển thị thay đổi trong bảng.
 - Nhập Markdown: `###` vẫn đọc thành tiêu đề (không phải tiêu đề phụ) để giữ tương thích; tô sáng mất khi xuất Markdown.
