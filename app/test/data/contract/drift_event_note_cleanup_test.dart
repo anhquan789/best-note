@@ -79,13 +79,13 @@ void main() {
     test('chỉ lần này: chỉ liên kết của lần đó bị gỡ', () async {
       final s = await saved();
       await cal.applyScoped(applyScopedDelete(s, nov16, EditScope.thisOnly));
-      expect(show(await db.eventNotes.all()), 's|23|c s|9|a s|series|ser other|series|o');
+      expect(show(await db.eventNotes.all()), 'other|series|o s|23|c s|9|a s|series|ser');
     });
 
     test('từ lần này trở đi: gỡ liên kết các lần ≥ lần này, giữ lần trước và tờ cả chuỗi', () async {
       final s = await saved();
       await cal.applyScoped(applyScopedDelete(s, nov16, EditScope.thisAndFollowing));
-      expect(show(await db.eventNotes.all()), 's|9|a s|series|ser other|series|o');
+      expect(show(await db.eventNotes.all()), 'other|series|o s|9|a s|series|ser');
     });
   });
 
@@ -96,20 +96,20 @@ void main() {
       final s = await saved();
       final c = applyScopedEdit(s, nov16, edit(s), EditScope.thisOnly, newId: () => 'one');
       await cal.applyScoped(c);
-      expect(show(await db.eventNotes.all()), 'one|series|b s|23|c s|9|a s|series|ser other|series|o');
+      expect(show(await db.eventNotes.all()), 'one|series|b other|series|o s|23|c s|9|a s|series|ser');
     });
 
     test('từ đây trở đi: liên kết các lần ≥ lần này sang chuỗi mới (giữ lần), tờ cả chuỗi được sao chép sang chuỗi mới', () async {
       final s = await saved();
       final c = applyScopedEdit(s, nov16, edit(s), EditScope.thisAndFollowing, newId: () => 'fresh');
       await cal.applyScoped(c);
-      expect(show(await db.eventNotes.all()), 'fresh|16|b fresh|23|c fresh|series|ser s|9|a s|series|ser other|series|o');
+      expect(show(await db.eventNotes.all()), 'fresh|16|b fresh|23|c fresh|series|ser other|series|o s|9|a s|series|ser');
     });
 
     test('tất cả, đổi thành không lặp: gỡ liên kết theo lần, giữ tờ cả chuỗi', () async {
       final s = await saved();
       await cal.applyScoped(applyScopedEdit(s, nov2, edit(s, start: nov2, clearRule: true), EditScope.all, newId: () => 'x'));
-      expect(show(await db.eventNotes.all()), 's|series|ser other|series|o');
+      expect(show(await db.eventNotes.all()), 'other|series|o s|series|ser');
     });
 
     test('tất cả, đổi giờ +1 giờ: liên kết theo lần dời theo để vẫn khớp lần xảy ra', () async {
@@ -145,7 +145,7 @@ void main() {
 
     test('purge gỡ mọi liên kết trỏ tới ghi chú ở mọi sự kiện (cùng giao dịch), ghi delete vào outbox', () async {
       await trash.purge('a');
-      expect(show(await db.eventNotes.all()), 's|16|b s|23|c s|series|ser other|series|o');
+      expect(show(await db.eventNotes.all()), 'other|series|o s|16|b s|23|c s|series|ser');
       expect(await db.notes.byId('a'), isNull);
       expect(await noteOps(db), isNotEmpty);
     });
