@@ -73,6 +73,8 @@ class AppIcon extends StatelessWidget {
     'x': '<path d="M6 6l12 12M18 6L6 18"/>',
     'lock': '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>',
     'mail': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5L12 13l8.5-5.5"/>',
+    'paperclip': '<path d="M20 11.500l-8 8a5 5 0 01-7-7l8.500-8.500a3.300 3.300 0 014.700 4.700L9.800 17.200a1.700 1.700 0 01-2.400-2.400l7.600-7.600"/>',
+    'image': '<rect x="3.500" y="4.500" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.800"/><path d="M4 17l5-4.500 4 3.500 3-2.500 4.500 4"/>',
     'camera': '<path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/>',
     'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     'arrow_right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
