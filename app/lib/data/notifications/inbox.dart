@@ -3,8 +3,14 @@ import '../../core/utils/zoned_time.dart';
 import 'notification_prefs.dart';
 
 class InboxItem {
-  const InboxItem({required this.id, required this.kind, required this.title, required this.body, required this.atUtc, this.read = false, this.hidden = false});
+  const InboxItem({required this.id, required this.kind, required this.title, required this.body, required this.atUtc, this.read = false, this.hidden = false, this.noteId, this.lockedNote = false});
   final String id, title, body;
+
+  /// Ghi chú mà thông báo này nói tới (nếu có).
+  final String? noteId;
+
+  /// [hidden] vì ghi chú đang khóa (khác với mất quyền xem).
+  final bool lockedNote;
   final NotifyKind kind;
   final DateTime atUtc;
   final bool read;
@@ -12,7 +18,7 @@ class InboxItem {
   /// Người dùng không còn quyền xem nội dung (bị gỡ khỏi không gian, ghi chú bị khóa…): không bao giờ lộ [title]/[body].
   final bool hidden;
 
-  InboxItem copyWith({bool? read}) => InboxItem(id: id, kind: kind, title: title, body: body, atUtc: atUtc, read: read ?? this.read, hidden: hidden);
+  InboxItem copyWith({bool? read, bool? hidden, bool? lockedNote}) => InboxItem(id: id, kind: kind, title: title, body: body, atUtc: atUtc, read: read ?? this.read, hidden: hidden ?? this.hidden, noteId: noteId, lockedNote: lockedNote ?? this.lockedNote);
 }
 
 enum InboxDay { today, yesterday, earlier }

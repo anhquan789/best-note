@@ -4,9 +4,13 @@ import '../notifications/notification_prefs.dart';
 import 'event_reminders.dart';
 import 'quiet_hours_plan.dart';
 import 'reminder.dart';
+
 import 'reminder_permission.dart';
 import 'reminder_scheduler.dart';
 import 'task_reminders.dart';
+
+/// Tiêu đề thay thế cho nhắc việc thuộc ghi chú đã khóa (chưa cài đặt).
+const lockedReminderTitle = '';
 
 /// Điều phối nhắc hẹn: kiểm quyền rồi đưa lịch nhắc của hệ điều hành về đúng kế hoạch tính từ các sự kiện.
 class ReminderCoordinator {
@@ -38,7 +42,7 @@ class ReminderCoordinator {
 
 /// Kế hoạch chung cho sự kiện và việc có hạn: sắp theo giờ nhắc (hòa thì theo id), giữ [limit] lần gần nhất
 /// (hệ điều hành giới hạn tổng số thông báo đang chờ).
-List<Reminder> planAllReminders(List<CalendarEvent> events, List<DayTask> tasks, {required DateTime now, required String viewerTz, int limit = 60, NotificationPrefs? prefs}) {
+List<Reminder> planAllReminders(List<CalendarEvent> events, List<DayTask> tasks, {required DateTime now, required String viewerTz, int limit = 60, NotificationPrefs? prefs, Set<String> hiddenNoteIds = const {}}) {
   var all = [...planEventReminders(events, now: now, viewerTz: viewerTz, limit: limit), ...planTaskReminders(tasks, now: now, viewerTz: viewerTz, limit: limit)];
   if (prefs != null) all = applyNotificationPrefs(all, prefs, viewerTz: viewerTz);
   all.sort((a, b) {
