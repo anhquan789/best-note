@@ -116,3 +116,8 @@ final crashReportsProvider =
     NotifierProvider<CrashReportsNotifier, List<CrashReport>>(
       CrashReportsNotifier.new,
     );
+
+/// Tải cờ từ xa một lần khi mở app (không chặn giao diện; lỗi/ngoại tuyến thì giữ mặc định bật).
+final remoteFlagsBootProvider = FutureProvider<void>((ref) async {
+  await ref.read(remoteFlagsProvider.notifier).refresh();
+});
