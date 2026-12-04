@@ -15,11 +15,14 @@ class NoteStyle {
   final String icon;
 
   @override
-  bool operator ==(Object other) => false;
+  bool operator ==(Object other) => other is NoteStyle && other.colorIndex == colorIndex && other.icon == icon;
 
   @override
-  int get hashCode => 0;
+  int get hashCode => Object.hash(colorIndex, icon);
 }
 
 /// Đưa giá trị bất kỳ về kiểu hợp lệ: màu ngoài `0..noteColorCount-1` → 0; biểu tượng rỗng/lạ → [defaultNoteIcon].
-NoteStyle normalizeNoteStyle(int colorIndex, String icon) => const NoteStyle(colorIndex: -1, icon: '');
+NoteStyle normalizeNoteStyle(int colorIndex, String icon) => NoteStyle(
+      colorIndex: colorIndex >= 0 && colorIndex < noteColorCount ? colorIndex : 0,
+      icon: noteIcons.contains(icon) ? icon : defaultNoteIcon,
+    );

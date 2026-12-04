@@ -1,4 +1,6 @@
 // Liên kết giữa ghi chú (SCR-NOTE-BACKLINK, Gói WP-04): `[[Tiêu đề]]` trong văn bản, tra ngược "Được nhắc ở". Logic thuần.
+import 'search_ranges.dart';
+import 'text_fold.dart';
 
 /// Độ dài tối đa của tiêu đề trong một liên kết.
 const noteLinkMaxTitle = 120;
@@ -11,10 +13,21 @@ class NoteLinkRef {
 }
 
 /// Chuỗi chèn vào văn bản cho liên kết tới [title].
-String linkToken(String title) => '';
+String linkToken(String title) => '[[$title]]';
 
 /// Mọi liên kết `[[...]]` trong [text] theo thứ tự xuất hiện; bỏ liên kết rỗng, quá dài hoặc có xuống dòng/ngoặc lồng nhau.
-List<NoteLinkRef> parseNoteLinks(String text) => const [];
+List<NoteLinkRef> parseNoteLinks(String text) {
+  final out = <NoteLinkRef>[];
+  // Phần giữa không chứa ngoặc vuông hay xuống dòng nên liên kết lồng nhau chỉ giữ liên kết trong cùng.
+  for (final m in _link.allMatches(text)) {
+    final title = m.group(1)!.trim();
+    if (title.isEmpty || title.length > noteLinkMaxTitle) continue;
+    out.add(NoteLinkRef(title, m.start, m.end));
+  }
+  return out;
+}
+
+final _link = RegExp(r'\[\[([^\[\]\n\r]*)\]\]');
 
 /// Ghi chú có thể được liên kết tới.
 class LinkTarget {
@@ -30,7 +43,21 @@ class ResolvedLink {
 }
 
 /// Tra các liên kết trong [texts] tới [notes] (so khớp không phân biệt hoa/thường và dấu); mỗi tiêu đề một lần, theo thứ tự xuất hiện.
-List<ResolvedLink> resolveLinks(Iterable<String> texts, List<LinkTarget> notes) => const [];
+List<ResolvedLink> resolveLinks(Iterable<String> texts, List<LinkTarget> notes) {
+  final byTitle = <String, String>{};
+  for (final n in notes) {
+    byTitle.putIfAbsent(foldText(n.title.trim()).text, () => n.id);
+  }
+  final seen = <String>{};
+  final out = <ResolvedLink>[];
+  for (final t in texts) {
+    for (final l in parseNoteLinks(t)) {
+      final key = foldText(l.title).text;
+      if (seen.add(key)) out.add(ResolvedLink(l.title, byTitle[key]));
+    }
+  }
+  return out;
+}
 
 /// Ghi chú nguồn để tìm ngược.
 class LinkSource {
@@ -49,4 +76,20 @@ class Backlink {
 }
 
 /// Các ghi chú trong [sources] có liên kết tới ghi chú [targetTitle] (không tính chính nó [targetId]); sắp theo tiêu đề.
-List<Backlink> backlinksOf(String targetId, String targetTitle, List<LinkSource> sources) => const [];
+List<Backlink> backlinksOf(String targetId, String targetTitle, List<LinkSource> sources) {
+  final key = foldText(targetTitle.trim()).text;
+  if (key.isEmpty) return const [];
+  final out = <Backlink>[];
+  for (final s in sources) {
+    if (s.id == targetId) continue;
+    for (final b in s.blocks) {
+      final hit = parseNoteLinks(b).where((l) => foldText(l.title).text == key).firstOrNull;
+      if (hit == null) continue;
+      final sn = snippet(b, [(hit.start, hit.end)]);
+      out.add(Backlink(noteId: s.id, title: s.title, snippet: sn.text, ranges: sn.ranges));
+      break;
+    }
+  }
+  out.sort((a, b) => foldText(a.title).text.compareTo(foldText(b.title).text));
+  return out;
+}
