@@ -7,7 +7,7 @@ import 'package:best_note/data/fake/fake_share_repository.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/providers/share_providers.dart';
 import 'package:best_note/features/editor/editor_page.dart';
-import 'package:best_note/features/share/share_note_sheet.dart';
+import 'package:best_note/core/widgets/share_note_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

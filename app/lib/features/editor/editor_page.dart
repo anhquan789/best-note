@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import '../share/share_note_sheet.dart';
-import '../share/share_strings.dart';
+import '../../core/widgets/share_note_sheet.dart';
+import '../../core/widgets/share_strings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

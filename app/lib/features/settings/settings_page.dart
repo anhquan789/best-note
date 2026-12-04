@@ -11,7 +11,7 @@ import '../../core/utils/text_fold.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
-import '../auth/logout_sheet.dart';
+import '../../core/widgets/logout_sheet.dart';
 import 'settings_catalog.dart';
 import 'settings_strings.dart';
 

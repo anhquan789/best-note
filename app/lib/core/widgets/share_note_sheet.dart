@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/models/workspace_role.dart';
-import '../../core/state/app_state.dart';
-import '../../core/theme/tokens.dart';
-import '../../core/widgets/app_icon.dart';
-import '../../core/widgets/app_widgets.dart';
-import '../../core/widgets/state_block.dart';
+import '../models/workspace_role.dart';
+import '../state/app_state.dart';
+import '../theme/tokens.dart';
+import 'app_icon.dart';
+import 'app_widgets.dart';
+import 'state_block.dart';
 import '../../data/models/share_link.dart';
 import '../../data/providers/share_providers.dart';
 import '../../data/repositories/share_repository.dart';
