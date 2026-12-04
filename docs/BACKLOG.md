@@ -19,11 +19,12 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q12 | `feat/calendar-meeting-marks` | WP-10 (lát 1): `SCR-MEET-MARKS` — dấu ghi chú họp trên lịch và bộ lọc có/chưa có ghi chú | Test bộ lọc theo phạm vi ngày và sự kiện lặp; không import chéo feature (dùng provider ở `data`); ảnh sáng/tối |
 | Q13 | `fix/undo-delete-restore-links` | Hoàn tác xóa sự kiện chưa khôi phục liên kết sự kiện–ghi chú đã gỡ khi xóa (README `calendar-time-color-delete` mục "việc còn lại"); khôi phục cùng transaction ở tầng data, cho cả xóa thường và xóa lặp theo phạm vi | Test: xóa rồi hoàn tác giữ nguyên liên kết cho "chỉ lần này/từ đây/tất cả"; không có `try/catch` nuốt lỗi |
 | Q14 | `feat/note-find-collapse` | WP-03 (lát 2): `SCR-NOTE-FIND` (tìm trong ghi chú, nhảy giữa kết quả, tiếng Việt có/không dấu, tiếng Nhật), `SCR-NOTE-COLLAPSE` (gập/mở mục theo tiêu đề, lưu trạng thái) | Logic tìm/ gập ở `core/utils` có test; dùng `search_ranges.dart` nếu hợp; ảnh sáng/tối đủ trạng thái (không kết quả, nhiều kết quả, đã gập) |
 | Q15 | `test/migration-v8-attachments` | Schema Drift v8 (bảng tệp đính kèm) chưa có ca migration riêng: thêm test nâng v7→v8 giữ nguyên dữ liệu cũ và tạo được tệp đính kèm sau khi nâng; kiểm `drift_schema_v8.json` khớp `app_database` | Test migration xanh; không sửa test cũ |
 | Q16 | `feat/note-textstyle-table` | WP-04 (lát 1): `SCR-NOTE-TEXTSTYLE` (kiểu chữ, tô sáng), `SCR-NOTE-TABLE` (bảng trong ghi chú: thêm/xóa hàng cột, nhập ô) | Mô hình khối bảng và kiểu chữ có test (tuần tự hóa vào `NoteDocument`, tương thích bản cũ); xuất Markdown vẫn đúng; ảnh sáng/tối đủ trạng thái |
+| Q17 | `fix/purge-note-delete-attachments` | Xóa vĩnh viễn ghi chú (và dọn thùng rác) phải xóa luôn tệp đính kèm cục bộ và metadata, cùng transaction (TODO trong `drift_attachments_repository.dart`) | Test: xóa vĩnh viễn gỡ bản ghi đính kèm và tệp; khôi phục từ thùng rác (trước khi xóa vĩnh viễn) giữ nguyên đính kèm |
+| Q18 | `feat/meeting-find-todo` | WP-10 (lát 2): `SCR-MEET-FIND` (tìm toàn văn trong ghi chú họp kèm bộ lọc), `SCR-MEET-TODO` (việc từ cuộc họp, người nhận, hạn) | Logic tìm/gom việc ở `data/meeting` có test (không dấu, tiếng Nhật, việc đã xong/chưa); không import chéo feature; ảnh sáng/tối **đủ cặp** cho mọi trạng thái |
 
 ## 4. Gói công việc (thứ tự ưu tiên; Tech Lead đưa dần vào mục 3)
 Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu sau khi merge). Mã `SCR-*` lấy từ `design/prototype/assets/js/manifest.js`.
@@ -43,7 +44,7 @@ Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu
 ### Pha C — Lịch hoàn chỉnh (R2, R4)
 - [x] **WP-08** (xong, #117) Sự kiện: `SCR-CAL-TIME`, `SCR-CAL-COLOR`, `SCR-CAL-DELETE`, `SCR-CAL-OFFLINE`
 - [ ] **WP-09** Ghi chú sự kiện / tờ họp: `SCR-EVN-NOTE`, `SCR-EVN-ACCESS`, `SCR-EVN-DELETED`, `SCR-EVN-OFFLINE`, `SCR-EVN-PREVIOUS`, `SCR-EVN-SERIES`, `SCR-EVN-MEETING`, `SCR-DAY-DONE`
-- [ ] **WP-10** Họp và ghi chú trên lịch: `SCR-MEET-MARKS`, `SCR-MEET-FIND`, `SCR-MEET-SERIES`, `SCR-MEET-TODO`, `SCR-MEET-IDEAS`
+- [~] **WP-10** (xong `SCR-MEET-MARKS`, #123; còn `SCR-MEET-FIND`, `SCR-MEET-SERIES`, `SCR-MEET-TODO`, `SCR-MEET-IDEAS`) Họp và ghi chú trên lịch: `SCR-MEET-MARKS`, `SCR-MEET-FIND`, `SCR-MEET-SERIES`, `SCR-MEET-TODO`, `SCR-MEET-IDEAS`
 - [ ] **WP-11** Thông báo: `SCR-NOTIF-PRIMER`, `SCR-NOTIF-OSPROMPT`, `SCR-NOTIF-DENIED`, `SCR-NOTIF-SETTINGS`, `SCR-NOTIF-REMINDER`, `SCR-NOTIF-LIST`, `SCR-NOTIF-PUSH` (nối `ReminderService` thật, quiet hours theo giờ địa phương), `SCR-PRIV-CRASH`, `SCR-PRIV-KILLSWITCH`
 - [ ] **WP-12** Mở app và ngoại tuyến: `SCR-SYNC-LOADING`, `SCR-SYNC-NEEDNET`, `SCR-SYNC-OFFLINE`
 
