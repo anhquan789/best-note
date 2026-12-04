@@ -80,6 +80,8 @@ abstract final class CalendarStrings {
   static const ends = 'Kết thúc';
   static const endAfterStart = 'Giờ kết thúc phải sau giờ bắt đầu.';
   static const color = 'Màu';
+  static String deleteNotifies(int n) => '$n người tham gia sẽ nhận thông báo hủy.';
+  static const deleteKeepsNote = 'Ghi chú của sự kiện vẫn được giữ lại.';
   static const noTitle = '(Chưa đặt tên)';
   static const saveEvent = 'Lưu sự kiện';
   static const savedChanges = 'Đã lưu thay đổi';

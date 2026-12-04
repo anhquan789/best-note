@@ -112,11 +112,12 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
   final router = GoRouter.of(context);
   final occurrence = event.isRecurring ? (at ?? (event.allDay ? event.startDate! : event.startUtc!)) : null;
   final day = (occurrence != null ? event.asOccurrence(occurrence) : event).daySpan(tz).$1;
-  final removed = await showDialog<CalendarEvent>(
+  final result = await showDialog<_Deleted>(
     context: context,
     builder: (_) => UncontrolledProviderScope(container: container, child: _DeleteDialog(event: event, occurrence: occurrence, tz: tz, labels: labels, subtitle: '${event.title} · ${labels.dayLabel(day)}')),
   );
-  if (removed == null) return;
+  if (result == null) return;
+  final removed = result.event;
   container.read(hapticsProvider).warning();
   if (router.canPop()) {
     router.pop();
@@ -128,17 +129,25 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
     ..showSnackBar(SnackBar(
       content: Text(CalendarStrings.deleted(removed.title)),
       duration: AppMotion.toastWithAction,
-      // Xóa theo phạm vi của sự kiện lặp chưa có Hoàn tác (cần khôi phục nhiều bản ghi cùng lúc).
-      action: event.isRecurring ? null : SnackBarAction(
+      action: SnackBarAction(
         label: CalendarStrings.undo,
         onPressed: () {
           container.read(hapticsProvider).tap();
-          container.read(calendarProvider.notifier).restore(removed).catchError((Object e) {
+          final n = container.read(calendarProvider.notifier);
+          final undo = result.change == null ? n.restore(removed) : n.restoreScoped(removed, result.change!);
+          undo.catchError((Object e) {
             messenger.showSnackBar(SnackBar(content: Text(e is CalendarException ? e.message : CalendarStrings.errorFallback)));
           });
         },
       ),
     ));
+}
+
+/// Kết quả xóa: sự kiện gốc (trước khi xóa) và, với sự kiện lặp, thay đổi theo phạm vi để hoàn tác đúng.
+class _Deleted {
+  const _Deleted(this.event, this.change);
+  final CalendarEvent event;
+  final ScopedChange? change;
 }
 
 class _DeleteDialog extends ConsumerStatefulWidget {
@@ -168,14 +177,14 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
     });
     try {
       final n = ref.read(calendarProvider.notifier);
-      final CalendarEvent removed;
+      final _Deleted done;
       if (widget.event.isRecurring) {
-        await n.deleteScoped(widget.event.id, widget.occurrence!, _scope, revision: _conflict?.revision);
-        removed = widget.event;
+        final change = await n.deleteScoped(widget.event.id, widget.occurrence!, _scope, revision: _conflict?.revision);
+        done = _Deleted(widget.event, change);
       } else {
-        removed = await n.delete(widget.event.id, revision: _conflict?.revision);
+        done = _Deleted(await n.delete(widget.event.id, revision: _conflict?.revision), null);
       }
-      if (mounted) Navigator.of(context).pop(removed);
+      if (mounted) Navigator.of(context).pop(done);
     } on CalendarException catch (e) {
       if (mounted) {
         setState(() {
@@ -207,6 +216,8 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
             const SizedBox(height: 8),
             _Strip(event: widget.event, occurrence: widget.occurrence!, scope: _scope, tz: widget.tz, labels: widget.labels),
           ],
+          if (canEdit && widget.event.attendees.isNotEmpty) ...[const SizedBox(height: 12), _Impact(icon: 'bell_off', text: CalendarStrings.deleteNotifies(widget.event.attendees.length))],
+          if (canEdit && widget.event.noteId.isNotEmpty) ...[const SizedBox(height: 8), _Impact(icon: 'note', text: CalendarStrings.deleteKeepsNote)],
           if (_error != null) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.danger, icon: 'alert', text: _error!)],
           if (_conflict != null) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.warn, icon: 'alert', text: CalendarStrings.deleteConflict(_conflict!.title))],
           const SizedBox(height: 20),
@@ -217,6 +228,22 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
         ]),
       ),
     );
+  }
+}
+
+/// Một dòng hệ quả của việc xóa (người tham gia nhận thông báo hủy, ghi chú được giữ).
+class _Impact extends StatelessWidget {
+  const _Impact({required this.icon, required this.text});
+  final String icon, text;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      AppIcon.sm(icon, color: t.ink3),
+      const SizedBox(width: 8),
+      Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4))),
+    ]);
   }
 }
 
