@@ -53,7 +53,6 @@ class AppEnv {
 final appEnvProvider = Provider<AppEnv>((ref) => AppEnv.fromDefine());
 
 /// Thông tin bản dựng để hiện ở "Về ứng dụng" và kèm khi báo lỗi.
-/// TODO: đọc từ package_info_plus khi thêm phụ thuộc; hiện khớp `pubspec.yaml` (version: 1.0.0+1).
 @immutable
 class AppInfo {
   const AppInfo({required this.version, required this.build, required this.platform});
@@ -63,4 +62,9 @@ class AppInfo {
   String get label => '$version ($build)';
 }
 
-final appInfoProvider = Provider<AppInfo>((ref) => AppInfo(version: '1.0.0', build: '1', platform: defaultTargetPlatform.name));
+/// Phiên bản và số bản dựng của app. PHẢI khớp `version:` trong pubspec.yaml (test `app_version_test.dart` canh).
+/// TODO: đọc từ package_info_plus khi thêm phụ thuộc, bỏ hằng này.
+const appVersion = '0.1.0';
+const appBuild = '1';
+
+final appInfoProvider = Provider<AppInfo>((ref) => AppInfo(version: appVersion, build: appBuild, platform: defaultTargetPlatform.name));
