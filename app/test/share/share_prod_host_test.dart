@@ -6,7 +6,6 @@ import 'package:best_note/data/fake/fake_note_documents_repository.dart';
 import 'package:best_note/data/fake/fake_share_repository.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/providers/share_providers.dart';
-import 'package:best_note/data/repositories/share_repository.dart';
 import 'package:best_note/features/editor/editor_page.dart';
 import 'package:best_note/features/share/share_note_sheet.dart';
 import 'package:flutter/material.dart';
@@ -60,6 +59,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const Key('share-unavailable')), findsOneWidget);
     expect(find.text('Sao chép liên kết'), findsNothing);
+    // Gỡ cây và chờ hết bộ hẹn giờ hoạt ảnh (250 ms) trước khi test kết thúc.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('prod: trình soạn thảo ẩn nút Chia sẻ; dev vẫn có', (tester) async {
