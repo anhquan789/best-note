@@ -63,21 +63,25 @@ class _BlockLine extends StatelessWidget {
 
 /// So sánh một phiên bản với bản hiện tại: chữ thêm (xanh, gạch chân), chữ xóa (đỏ, gạch ngang), khối thêm/xóa nguyên khối.
 class VersionDiffView extends StatelessWidget {
-  const VersionDiffView({super.key, required this.diff});
+  const VersionDiffView({super.key, required this.diff, this.showSummary = true});
   final DocDiff diff;
+
+  /// Dòng tóm tắt "So với bản hiện tại…" (chỉ đúng ở màn xem một bản; màn so sánh hai bản có tóm tắt riêng).
+  final bool showSummary;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Container(
+      if (showSummary)
+        Container(
         key: const Key('vv-diff-summary'),
         padding: const EdgeInsets.all(AppTokens.s3),
         decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
         child: Text(diff.isEmpty ? NoteVersionsStrings.diffNone : NoteVersionsStrings.diffSummary(diff.added, diff.removed, diff.changed), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
       ),
       if (diff.titleChanged) ...[
-        const SizedBox(height: AppTokens.s3),
+        if (showSummary) const SizedBox(height: AppTokens.s3),
         Text(NoteVersionsStrings.diffTitleChanged, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         _Spans(key: const Key('vv-diff-title'), spans: diff.titleSpans, base: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
       ],

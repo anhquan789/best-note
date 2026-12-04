@@ -98,9 +98,8 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
                       child: Container(
                         constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-                        alignment: Alignment.center,
                         decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                        child: Text(NoteVersionsStrings.nameSuggestions[i], style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
+                        child: Center(widthFactor: 1, child: Text(NoteVersionsStrings.nameSuggestions[i], style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))),
                       ),
                     ),
                   ),

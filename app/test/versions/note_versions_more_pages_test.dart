@@ -154,6 +154,8 @@ void main() {
       expect(find.byKey(const Key('cmp-summary')), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('cmp-summary'))).data, '+0 thêm · −1 xóa · ~0 sửa');
       expect(find.byKey(const Key('cmp-unified')), findsOneWidget);
+      expect(find.byKey(const Key('vv-diff-summary')), findsNothing, reason: 'không dùng dòng "So với bản hiện tại" của màn xem một bản');
+      expect(find.textContaining('So với bản hiện tại'), findsNothing);
       expect(find.byKey(const Key('cmp-columns')), findsNothing);
       await tapKey(tester, 'cmp-mode-columns');
       expect(find.byKey(const Key('cmp-columns')), findsOneWidget);

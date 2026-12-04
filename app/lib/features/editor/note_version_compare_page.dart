@@ -121,11 +121,11 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
         return ListView(
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
           children: [
-            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               card('cmp-pick-a', NoteVersionsStrings.compareFrom, older, true),
               const SizedBox(width: AppTokens.s2),
               card('cmp-pick-b', NoteVersionsStrings.compareTo, newer, false),
-            ]),
+            ])),
             const SizedBox(height: AppTokens.s3),
             if (diff.isEmpty)
               Container(
@@ -150,7 +150,7 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
               Container(
                 padding: const EdgeInsets.all(AppTokens.s3),
                 decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
-                child: _columns ? VersionColumnsView(key: const Key('cmp-columns'), diff: diff) : VersionDiffView(key: const Key('cmp-unified'), diff: diff),
+                child: _columns ? VersionColumnsView(key: const Key('cmp-columns'), diff: diff) : VersionDiffView(key: const Key('cmp-unified'), diff: diff, showSummary: false),
               ),
             ],
           ],
