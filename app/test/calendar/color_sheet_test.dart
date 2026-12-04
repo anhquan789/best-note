@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/features/calendar/calendar_strings.dart';
 import 'package:best_note/features/calendar/color_sheet.dart';
@@ -76,8 +78,8 @@ void main() {
   testWidgets('màu đang dùng được đánh dấu chọn (ngữ nghĩa selected)', (tester) async {
     final h = tester.ensureSemantics();
     await open(tester, current: 4);
-    expect(tester.getSemantics(find.byKey(const Key('color-4'))).flagsCollection.isSelected.toString(), contains('true'));
-    expect(tester.getSemantics(find.byKey(const Key('color-0'))).flagsCollection.isSelected.toString(), contains('false'));
+    expect(tester.getSemantics(find.byKey(const Key('color-4'))).flagsCollection.isSelected, Tristate.isTrue);
+    expect(tester.getSemantics(find.byKey(const Key('color-0'))).flagsCollection.isSelected, isNot(Tristate.isTrue));
     h.dispose();
     await unmount(tester);
   });
