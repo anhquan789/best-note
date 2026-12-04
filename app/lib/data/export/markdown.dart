@@ -1,3 +1,4 @@
+import '../../core/utils/note_table.dart';
 import '../models/note_document.dart';
 
 /// Ghi chú đọc từ Markdown: nội dung và các thẻ (tên đã chuẩn hóa).
@@ -7,9 +8,36 @@ class MarkdownNote {
   final List<String> tags;
 }
 
-final _needsEscape = RegExp(r'^(\\|#|>|-|\+|\*|\d+[.)](\s|$))');
+final _needsEscape = RegExp(r'^(\\|#|>|-|\+|\*|\||`{3,}|\d+[.)](\s|$))');
 final _task = RegExp(r'^- \[( |x|X)\](?:\s(.*))?$');
 final _heading = RegExp(r'^#{2,}\s*(.*)$');
+
+final _fence = RegExp(r'^(`{3,})[^`]*$');
+final _tableSep = RegExp(r'^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$');
+
+bool _isTableRow(String line) => line.trimLeft().startsWith('|') && line.trimRight().endsWith('|') && line.trim().length > 1;
+
+/// Tách ô của một hàng bảng: bỏ `|` đầu/cuối, `\|` là ký tự `|` trong ô.
+List<String> _splitRow(String line) {
+  final s = line.trim();
+  final inner = s.substring(1, s.length - 1);
+  final cells = <String>[];
+  final cur = StringBuffer();
+  for (var k = 0; k < inner.length; k++) {
+    final ch = inner[k];
+    if (ch == r'\' && k + 1 < inner.length && inner[k + 1] == '|') {
+      cur.write('|');
+      k++;
+    } else if (ch == '|') {
+      cells.add(cur.toString().trim());
+      cur.clear();
+    } else {
+      cur.write(ch);
+    }
+  }
+  cells.add(cur.toString().trim());
+  return cells;
+}
 
 String _oneLine(String s) => s.replaceAll(RegExp(r'\s*[\r\n]+\s*'), ' ').trim();
 
@@ -18,7 +46,8 @@ String _encodeLine(String line) => line.isEmpty ? r'\' : (_needsEscape.hasMatch(
 
 String _decodeLine(String line) => line == r'\' ? '' : (line.startsWith(r'\') ? line.substring(1) : line);
 
-/// Xuất ghi chú sang Markdown: `# tiêu đề`, tùy chọn `> thẻ: a, b`, đề mục `## ...`, đoạn văn, việc `- [ ]`/`- [x]`.
+/// Xuất ghi chú sang Markdown: `# tiêu đề`, tùy chọn `> thẻ: a, b`, đề mục `## ...`, tiêu đề phụ `### ...`, khối mã rào ```, bảng `| a | b |`,
+/// đoạn văn, việc `- [ ]`/`- [x]`. Tô sáng không có cú pháp Markdown chuẩn nên chỉ xuất chữ.
 /// Đoạn văn rỗng không được xuất; đoạn nhiều dòng dùng ngắt dòng cứng (hai khoảng trắng cuối dòng).
 String noteToMarkdown(NoteDocument doc, {List<String> tags = const []}) {
   final out = StringBuffer('# ${_oneLine(doc.title)}\n');
@@ -43,8 +72,18 @@ String noteToMarkdown(NoteDocument doc, {List<String> tags = const []}) {
           out.write(_encodeLine(lines[i].trimRight()));
           out.write(i < lines.length - 1 ? '  \n' : '\n');
         }
-      case DocBlockKind.subheading || DocBlockKind.mono || DocBlockKind.table:
-        break;
+      case DocBlockKind.subheading:
+        if (text.isEmpty) continue;
+        out.write('\n### ${_oneLine(b.text)}\n');
+      case DocBlockKind.mono:
+        if (text.isEmpty) continue;
+        // Rào dài hơn mọi chuỗi ``` trong nội dung để khối mã không bị đóng sớm.
+        final longest = RegExp('`+').allMatches(b.text).fold<int>(0, (m, x) => x.end - x.start > m ? x.end - x.start : m);
+        final fence = '`' * (longest >= 3 ? longest + 1 : 3);
+        out.write('\n$fence\n${b.text.replaceAll(RegExp(r'\s+$'), '')}\n$fence\n');
+      case DocBlockKind.table:
+        if (b.cells.isEmpty) continue;
+        out.write('\n${tableToMarkdown(b.cells, header: b.headerRow)}\n');
     }
     prevTask = false;
   }
@@ -76,6 +115,16 @@ MarkdownNote markdownToNote(String md, {String id = ''}) {
 
   final blocks = <DocBlock>[];
   void add(DocBlockKind kind, String text, {bool done = false}) => blocks.add(DocBlock(id: 'b${blocks.length + 1}', kind: kind, text: text, done: done));
+  void addTable(List<List<String>> cells) {
+    var header = true;
+    var rows = cells;
+    // Hàng tiêu đề toàn khoảng trắng là hàng giữ chỗ do bảng "không có hàng tiêu đề" sinh ra: bỏ và đặt cờ.
+    if (rows.length > 1 && rows.first.every((c) => c.isEmpty)) {
+      header = false;
+      rows = rows.sublist(1);
+    }
+    blocks.add(DocBlock(id: 'b${blocks.length + 1}', kind: DocBlockKind.table, cells: tableCellsFromJson(rows), headerRow: header));
+  }
 
   final para = <String>[];
   void flush() {
@@ -96,6 +145,32 @@ MarkdownNote markdownToNote(String md, {String id = ''}) {
     final line = lines[i];
     if (line.trim().isEmpty) {
       flush();
+      continue;
+    }
+    final fence = _fence.firstMatch(line.trimRight());
+    if (fence != null) {
+      flush();
+      final ticks = fence.group(1)!.length;
+      final body = <String>[];
+      for (i++; i < lines.length; i++) {
+        final l = lines[i].trimRight();
+        final close = RegExp('^`{$ticks,}\\s*\$').hasMatch(l);
+        if (close) break;
+        body.add(lines[i].trimRight());
+      }
+      final code = body.join('\n').replaceAll(RegExp(r'\s+$'), '');
+      if (code.trim().isNotEmpty) add(DocBlockKind.mono, code);
+      continue;
+    }
+    if (_isTableRow(line) && i + 1 < lines.length && _tableSep.hasMatch(lines[i + 1].trim())) {
+      flush();
+      final width = _splitRow(line).length;
+      final rows = <List<String>>[_splitRow(line)];
+      for (i += 2; i < lines.length && _isTableRow(lines[i]); i++) {
+        rows.add(_splitRow(lines[i]));
+      }
+      i--;
+      addTable([for (final r in rows) [...r.take(width), ...List<String>.filled(r.length >= width ? 0 : width - r.length, '')]]);
       continue;
     }
     final t = _task.firstMatch(line.trimRight());
