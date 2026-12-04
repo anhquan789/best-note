@@ -17,6 +17,16 @@ WP-05 lát 1: xuất một ghi chú ra tệp Markdown/Văn bản ngay trên máy
 - Cấu hình khóa lưu cục bộ theo máy (chưa đồng bộ theo tài khoản): đổi máy là mất cài đặt; TODO(sync).
 - Prototype có "Quên mã mở bằng đăng nhập lại" và màn xem trước khóa: chưa làm.
 
+## Giới hạn bảo mật (đọc kỹ)
+- Khóa chỉ chặn **ở giao diện** bằng xác thực của thiết bị. Nội dung **không được mã hóa** trong cơ sở dữ liệu hay tệp trên máy; **tiêu đề vẫn hiện** ở danh sách. Ai có máy đã mở khóa, hoặc máy đã root/jailbreak, vẫn đọc được DB. Đừng hiểu đây là mã hóa.
+
+## Rà các đường lộ nội dung (sau review)
+Quy tắc chung: ghi chú khóa + "Ẩn xem trước" (`NoteLockSettings.hidesContent`) thì nội dung bị che khỏi mọi nơi dưới đây.
+- **Tìm ghi chú họp** (`meetingNotesProvider`): thân để rỗng → chỉ khớp tiêu đề, không có đoạn trích. Đã sửa, có test.
+- **Liên kết ngược** (`noteLinkIndexProvider`): nội dung ghi chú khóa không đưa vào nguồn nên không sinh đoạn trích "Được nhắc ở". Đã sửa, có test.
+- **Danh sách/ghim** (`notesProvider` → `pinned_page`): `preview` rỗng khi khóa + ẩn xem trước; có test xác nhận ba trường hợp (ẩn, tắt ẩn, không khóa).
+- **Việc từ ghi chú khóa** (`SCR-MEET-TODO`, `tasksProvider`) và **nội dung thông báo nhắc việc**: tên việc là dữ liệu của việc (có lịch, người giao), vẫn hiện. Đây là **quyết định có chủ ý**: khóa che ghi chú, không che việc đã giao; ai muốn kín thì không đặt việc trong ghi chú khóa. Ghi vào mục Quyết định.
+
 ## Ảnh chụp
 Sáng/tối đủ cặp trong `screenshots/`: `editor-chips`, `export`, `export-done`, `lock-off`, `lock-on`, `lock-screen`, `list-locked`.
 

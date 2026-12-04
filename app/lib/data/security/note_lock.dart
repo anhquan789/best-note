@@ -20,6 +20,9 @@ class NoteLockSettings {
   final bool enabled, hidePreview;
   final NoteRelock relock;
 
+  /// Nội dung ghi chú phải bị che khỏi danh sách, tìm kiếm, liên kết ngược (cùng quy tắc xóa `preview`).
+  bool get hidesContent => enabled && hidePreview;
+
   NoteLockSettings copyWith({bool? enabled, bool? hidePreview, NoteRelock? relock}) => NoteLockSettings(enabled: enabled ?? this.enabled, hidePreview: hidePreview ?? this.hidePreview, relock: relock ?? this.relock);
   Map<String, Object?> toJson() => {'enabled': enabled, 'hidePreview': hidePreview, 'relock': relock.name};
 
