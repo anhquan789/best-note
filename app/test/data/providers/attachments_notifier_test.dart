@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/utils/attachment_rules.dart';

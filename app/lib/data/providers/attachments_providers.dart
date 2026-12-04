@@ -39,12 +39,46 @@ class AttachmentsNotifier extends AsyncNotifier<List<NoteAttachment>> {
   @override
   Future<List<NoteAttachment>> build() => ref.watch(attachmentsRepositoryProvider).list(noteId);
 
+  AttachmentsRepository get _repo => ref.read(attachmentsRepositoryProvider);
+  List<NoteAttachment> get _items => state.asData?.value ?? const [];
+
+  void _requireEdit() {
+    if (!ref.read(currentRoleProvider).canEdit) throw const AttachmentDeniedException('Bạn chỉ có quyền xem nên không thêm hay gỡ tệp được');
+  }
+
   /// Ném [AttachmentException] khi tệp không hợp lệ, [AttachmentDeniedException] khi không có quyền.
-  Future<NoteAttachment> add({required String name, required int sizeBytes, String localPath = ''}) async => throw UnimplementedError();
+  Future<NoteAttachment> add({required String name, required int sizeBytes, String localPath = ''}) async {
+    _requireEdit();
+    final a = await _repo.add(noteId, name: name, sizeBytes: sizeBytes, localPath: localPath);
+    state = AsyncData([..._items, a]);
+    return a;
+  }
 
-  Future<void> remove(String id) async => throw UnimplementedError();
+  /// Gỡ ngay (lạc quan); repository lỗi thì đặt tệp lại đúng vị trí cũ rồi ném lại lỗi.
+  Future<void> remove(String id) async {
+    _requireEdit();
+    final before = _items;
+    state = AsyncData([for (final a in before) if (a.id != id) a]);
+    try {
+      await _repo.remove(id);
+    } catch (_) {
+      state = AsyncData(before);
+      rethrow;
+    }
+  }
 
-  Future<void> retry(String id) async => throw UnimplementedError();
+  /// Thử lại tệp thất bại: đổi trạng thái ngay (lạc quan), lỗi thì hoàn lại.
+  Future<void> retry(String id) async {
+    _requireEdit();
+    final before = _items;
+    state = AsyncData([for (final a in before) a.id == id && a.status == AttachmentStatus.failed ? a.copyWith(status: AttachmentStatus.local) : a]);
+    try {
+      await _repo.retry(id);
+    } catch (_) {
+      state = AsyncData(before);
+      rethrow;
+    }
+  }
 }
 
 final attachmentsProvider = AsyncNotifierProvider.autoDispose.family<AttachmentsNotifier, List<NoteAttachment>, String>(AttachmentsNotifier.new, retry: (_, _) => null);
