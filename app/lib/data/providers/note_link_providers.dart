@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/note_links.dart';
 import 'editor_providers.dart';
+import 'note_lock_providers.dart';
 import 'notes_providers.dart';
 
 /// Chỉ mục liên kết giữa ghi chú (SCR-NOTE-BACKLINK): ghi chú nào có thể được liên kết tới, và nội dung từng ghi chú để tra ngược.
@@ -30,18 +31,19 @@ class NoteLinkIndex {
 final noteLinkIndexProvider = FutureProvider.autoDispose<NoteLinkIndex>(
   (ref) async {
     final notes = (await ref.watch(notesProvider.future)).notes;
+    final locks = ref.watch(noteLockSettingsProvider);
     final repo = ref.read(noteDocumentsRepositoryProvider);
     final targets = <LinkTarget>[], sources = <LinkSource>[];
     for (final n in notes) {
       try {
         final doc = await repo.load(n.id);
         targets.add(LinkTarget(n.id, doc.title));
-        sources.add(LinkSource(id: n.id, title: doc.title, blocks: [for (final b in doc.blocks) b.plainText]));
+        sources.add(LinkSource(id: n.id, title: doc.title, blocks: locks[n.id]?.hidesContent == true ? const [] : [for (final b in doc.blocks) b.plainText]));
       } catch (_) {
         continue;
       }
     }
     return NoteLinkIndex(targets: targets, sources: sources);
   },
-  dependencies: [notesProvider, noteDocumentsRepositoryProvider],
+  dependencies: [notesProvider, noteDocumentsRepositoryProvider, noteLockSettingsProvider],
 );
