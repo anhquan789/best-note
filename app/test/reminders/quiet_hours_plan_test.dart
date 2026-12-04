@@ -77,7 +77,6 @@ void main() {
 
   group('giờ mùa hè (New York)', () {
     const night = QuietHours(start: 1, end: 3);
-    DateTime nyAt(int mo, int d, int h, [int m = 0]) => utcFromWall(DateTime(2026, mo, d, h, m), ny);
 
     test('chuyển sang giờ mùa hè 08/03/2026: 01:30 (giờ chuẩn) dời tới 03:00 giờ mùa hè = 07:00 UTC', () {
       final fire = DateTime.utc(2026, 3, 8, 6, 30); // 01:30 EST
