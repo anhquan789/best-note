@@ -97,6 +97,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
               opacity: disabled ? .6 : 1,
               child: Container(
                 constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
+                alignment: Alignment.centerLeft,
                 margin: const EdgeInsets.only(bottom: AppTokens.s2),
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
                 decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
@@ -148,6 +149,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
         const SizedBox(height: AppTokens.s1),
         Container(
           constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
+          alignment: Alignment.centerLeft,
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
           decoration: BoxDecoration(color: canEdit ? t.surface : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line, width: AppTokens.strokeStrong)),
           child: TextField(key: const Key('ws-name'), controller: _name, enabled: canEdit && !_busy, style: ts(t.ink, AppTokens.tBody), decoration: const InputDecoration.collapsed(hintText: WsAdminStrings.nameLabel)),

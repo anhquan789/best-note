@@ -82,6 +82,7 @@ class _Row extends StatelessWidget {
         onTap: tappable ? onTap : null,
         child: Container(
           constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
+          alignment: Alignment.centerLeft,
           margin: const EdgeInsets.only(bottom: AppTokens.s2),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),

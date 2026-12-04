@@ -92,6 +92,7 @@ class _WsRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
+          alignment: Alignment.centerLeft,
           margin: const EdgeInsets.only(bottom: AppTokens.s2),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
           decoration: BoxDecoration(color: current ? t.primarySoft : t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: current ? t.primary : t.line, width: current ? AppTokens.strokeStrong : AppTokens.stroke)),
