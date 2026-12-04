@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/router/guards.dart';
-import '../../core/theme/tokens.dart';
-import '../../core/widgets/app_icon.dart';
-import 'widgets/auth_widgets.dart';
-import '../../core/theme/app_motion.dart';
-import '../../core/state/haptics.dart';
+import '../router/guards.dart';
+import '../theme/tokens.dart';
+import 'app_icon.dart';
+import 'app_widgets.dart';
+import '../theme/app_motion.dart';
+import '../state/haptics.dart';
 
 /// SCR-AUTH-LOGOUT — bottom sheet: cảnh báo thay đổi chưa đồng bộ, đồng bộ rồi đăng xuất hoặc bỏ.
 /// TODO(M1): đọc số thay đổi chưa gửi từ hàng đợi Drift; đăng xuất thật bằng Firebase Auth và xóa dữ liệu cục bộ.

@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
-import '../search/search_logic.dart' show foldText;
+import '../../core/utils/text_fold.dart' show foldText;
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
