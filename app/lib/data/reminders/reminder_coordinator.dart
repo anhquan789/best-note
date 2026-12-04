@@ -1,5 +1,6 @@
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
+import '../notifications/notification_prefs.dart';
 import 'event_reminders.dart';
 import 'reminder.dart';
 import 'reminder_permission.dart';
@@ -36,7 +37,7 @@ class ReminderCoordinator {
 
 /// Kế hoạch chung cho sự kiện và việc có hạn: sắp theo giờ nhắc (hòa thì theo id), giữ [limit] lần gần nhất
 /// (hệ điều hành giới hạn tổng số thông báo đang chờ).
-List<Reminder> planAllReminders(List<CalendarEvent> events, List<DayTask> tasks, {required DateTime now, required String viewerTz, int limit = 60}) {
+List<Reminder> planAllReminders(List<CalendarEvent> events, List<DayTask> tasks, {required DateTime now, required String viewerTz, int limit = 60, NotificationPrefs? prefs}) {
   final all = [...planEventReminders(events, now: now, viewerTz: viewerTz, limit: limit), ...planTaskReminders(tasks, now: now, viewerTz: viewerTz, limit: limit)];
   all.sort((a, b) {
     final c = a.fireAtUtc.compareTo(b.fireAtUtc);
