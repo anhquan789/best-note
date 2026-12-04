@@ -140,7 +140,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
             art: const ToneArt(icon: 'users', tone: NoteTone.neutral, size: 88),
             title: MembersStrings.aloneTitle,
             text: MembersStrings.aloneText,
-            actions: [if (role.canAdmin) PillButton(label: MembersStrings.invite, leading: 'user_plus', expand: false, onTap: () => _toast(MembersStrings.soon))],
+            actions: [if (role.canAdmin) PillButton(label: MembersStrings.invite, leading: 'user_plus', expand: false, onTap: () => context.push('/settings/members/invite'))],
           ),
         const SizedBox(height: 104),
       ]);
@@ -153,7 +153,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
               button: true,
               label: MembersStrings.invite,
               child: GestureDetector(
-                onTap: () => _toast(MembersStrings.soon),
+                onTap: () => context.push('/settings/members/invite'),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 56),
                   padding: const EdgeInsets.symmetric(horizontal: 20),
