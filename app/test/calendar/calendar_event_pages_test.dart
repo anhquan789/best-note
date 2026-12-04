@@ -290,6 +290,31 @@ void main() {
       expect(h.container.read(calendarProvider).value!.events.where((e) => e.id == 'e2'), hasLength(1));
     });
 
+    CalendarEvent withPeople({List<String> attendees = const [], String noteId = ''}) => CalendarEvent.timed(id: 'ev9', title: 'Họp nhóm', startUtc: DateTime.utc(2026, 10, 27, 8), endUtc: DateTime.utc(2026, 10, 27, 9), tz: 'Asia/Ho_Chi_Minh', attendees: attendees, noteId: noteId);
+
+    testWidgets('hộp thoại xóa nói rõ hệ quả: người tham gia nhận thông báo hủy, ghi chú của sự kiện được giữ', (tester) async {
+      await open(tester, 'ev9', repo: _Repo([withPeople(attendees: ['u1', 'u2', 'u3'], noteId: 'n1')]));
+      await tester.tap(find.text('Xóa').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('3 người tham gia sẽ nhận thông báo hủy.'), findsOneWidget);
+      expect(find.text('Ghi chú của sự kiện vẫn được giữ lại.'), findsOneWidget);
+    });
+
+    testWidgets('1 người tham gia dùng câu đơn; không có người tham gia hay ghi chú thì không nói gì', (tester) async {
+      await open(tester, 'ev9', repo: _Repo([withPeople(attendees: ['u1'])]));
+      await tester.tap(find.text('Xóa').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('1 người tham gia sẽ nhận thông báo hủy.'), findsOneWidget);
+      expect(find.text('Ghi chú của sự kiện vẫn được giữ lại.'), findsNothing);
+      await open(tester, 'ev9', repo: _Repo([withPeople()]));
+      await tester.tap(find.text('Xóa').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.textContaining('nhận thông báo hủy'), findsNothing);
+    });
+
     testWidgets('Hủy giữ nguyên sự kiện', (tester) async {
       final h = await open(tester, 'e2');
       await tester.tap(find.text('Xóa').last);
