@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../../core/utils/note_table.dart';
 import '../../models/note_document.dart';
 import '../app_database.dart';
 import '../note_record.dart';
@@ -82,11 +83,32 @@ class NotesDao {
         deletedBy: Value(n.deletedBy),
       );
 
+  /// Bảng lưu ô dạng JSON ở `body` (xem `encodeTable`); khối khác lưu chữ như cũ.
+  NoteBlockRowsCompanion _blockRow(String noteId, int position, DocBlock b) => NoteBlockRowsCompanion.insert(
+        noteId: noteId,
+        position: position,
+        blockId: b.id,
+        kind: b.kind.index,
+        body: Value(b.isTable ? encodeTable(b.cells, header: b.headerRow) : b.text),
+        done: Value(b.done),
+        highlight: Value(b.isTable ? 0 : b.highlight),
+      );
+
+  DocBlock _blockFromRow(NoteBlockRow r) {
+    // Chỉ số kiểu lạ (DB do bản app mới hơn ghi) về đoạn văn thay vì sập.
+    final kind = r.kind >= 0 && r.kind < DocBlockKind.values.length ? DocBlockKind.values[r.kind] : DocBlockKind.paragraph;
+    if (kind == DocBlockKind.table) {
+      final t = decodeTable(r.body);
+      return DocBlock(id: r.blockId, kind: kind, cells: t.cells, headerRow: t.header);
+    }
+    return DocBlock(id: r.blockId, kind: kind, text: r.body, done: r.done, highlight: r.highlight.clamp(0, highlightColors));
+  }
+
   Future<void> _writeChildren(NoteRecord n) async {
     await _db.batch((b) {
       b.insertAll(_db.noteBlockRows, [
         for (var i = 0; i < n.doc.blocks.length; i++)
-          NoteBlockRowsCompanion.insert(noteId: n.id, position: i, blockId: n.doc.blocks[i].id, kind: n.doc.blocks[i].kind.index, body: Value(n.doc.blocks[i].text), done: Value(n.doc.blocks[i].done)),
+          _blockRow(n.id, i, n.doc.blocks[i]),
       ]);
       b.insertAll(_db.noteTagRows, [for (final t in n.tagIds.toSet()) NoteTagRowsCompanion.insert(noteId: n.id, tagId: t)]);
     });
@@ -106,7 +128,7 @@ class NotesDao {
         .get();
     final blocksBy = <String, List<DocBlock>>{};
     for (final b in blocks) {
-      (blocksBy[b.noteId] ??= []).add(DocBlock(id: b.blockId, kind: DocBlockKind.values[b.kind], text: b.body, done: b.done));
+      (blocksBy[b.noteId] ??= []).add(_blockFromRow(b));
     }
     final tagsBy = <String, List<String>>{};
     for (final t in tags) {

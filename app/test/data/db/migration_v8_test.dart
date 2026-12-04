@@ -9,10 +9,10 @@ import 'migration_test.dart' show columnsByTable;
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
-  test('schemaVersion hiện tại là 8', () {
+  test('schemaVersion không thấp hơn 8 (bản hiện tại được kiểm ở note_blocks_style_table_test)', () {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 8);
+    expect(db.schemaVersion, greaterThanOrEqualTo(8));
   });
 
   test('DB tạo mới có bảng note_attachments với đủ cột và chỉ mục theo ghi chú', () async {
@@ -31,11 +31,12 @@ void main() {
     await first.customStatement("INSERT INTO notes (id, title, updated_at) VALUES ('n1', 'Cũ', 1)");
     await first.close();
     raw.execute('DROP TABLE note_attachments');
+    raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight'); // cột của v9: DB giả lập v7 chưa có
     raw.execute('PRAGMA user_version = 7');
     final db = AppDatabase(NativeDatabase.opened(raw));
     addTearDown(db.close);
     expect((await db.raw('select title from notes')).single['title'], 'Cũ');
-    expect((await db.raw('pragma user_version')).first['user_version'], 8);
+    expect((await db.raw('pragma user_version')).first['user_version'], db.schemaVersion);
     expect(await db.raw('select * from note_attachments'), isEmpty);
     expect(await db.raw('pragma foreign_key_check'), isEmpty);
   });

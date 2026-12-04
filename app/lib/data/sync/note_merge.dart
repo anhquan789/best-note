@@ -1,3 +1,4 @@
+import '../../core/utils/note_table.dart';
 import '../models/note_document.dart';
 
 /// Cách gộp một chỗ trùng: giữ cả hai (mặc định, không mất chữ nào), chỉ bản của tôi, hoặc chỉ bản máy chủ ("của họ").
@@ -46,13 +47,17 @@ NoteDocument documentFromPayload(Map<String, Object?> payload, {required int rev
       final id = e['id'];
       if (id is! String || id.isEmpty) continue;
       final kind = DocBlockKind.values.where((k) => k.name == e['kind']).firstOrNull ?? DocBlockKind.paragraph;
-      blocks.add(DocBlock(id: id, kind: kind, text: str(e['text']), done: e['done'] == true));
+      final h = e['highlight'];
+      final highlight = h is int && h >= 0 && h <= highlightColors ? h : 0;
+      blocks.add(kind == DocBlockKind.table
+          ? DocBlock(id: id, kind: kind, cells: tableCellsFromJson(e['cells']), headerRow: e['header'] is bool ? e['header'] as bool : true)
+          : DocBlock(id: id, kind: kind, text: str(e['text']), done: e['done'] == true, highlight: highlight));
     }
   }
   return NoteDocument(id: str(payload['id']), title: str(payload['title']), folderId: str(payload['folderId']), blocks: blocks, revision: revision);
 }
 
-bool _same(DocBlock a, DocBlock b) => a.text == b.text && a.kind == b.kind && a.done == b.done;
+bool _same(DocBlock a, DocBlock b) => a.sameContentAs(b);
 
 /// Gộp hai bản của cùng một ghi chú theo khối (id khối). Không có bản gốc chung nên khối chỉ một bên có được coi là thêm mới (giữ lại).
 /// Khung thứ tự là bản [theirs]; khối chỉ có ở [mine] được chèn ngay sau khối đứng trước nó trong bản của tôi.
@@ -101,7 +106,7 @@ NoteDocument applyMerge(MergeResult r, Map<String, MergeChoice> choices, {MergeC
     while (!used.add(id)) {
       id = '$id~';
     }
-    blocks.add(id == b.id ? b : DocBlock(id: id, kind: b.kind, text: b.text, done: b.done));
+    blocks.add(id == b.id ? b : b.withId(id));
   }
 
   for (final s in r.segments) {
@@ -115,11 +120,11 @@ NoteDocument applyMerge(MergeResult r, Map<String, MergeChoice> choices, {MergeC
           case MergeChoice.theirs:
             add(theirs);
           case MergeChoice.both:
-            if (mine.text == theirs.text) {
+            if (mine.kind == theirs.kind && mine.plainText == theirs.plainText && mine.highlight == theirs.highlight) {
               add(mine.copyWith(done: mine.done || theirs.done));
             } else {
               add(mine);
-              add(DocBlock(id: '$blockId~theirs', kind: theirs.kind, text: theirs.text, done: theirs.done));
+              add(theirs.withId('$blockId~theirs'));
             }
         }
     }

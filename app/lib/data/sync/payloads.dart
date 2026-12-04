@@ -45,7 +45,17 @@ Map<String, Object?> documentPayload(NoteDocument d) => {
       'id': d.id,
       'title': d.title,
       'folderId': d.folderId,
-      'blocks': [for (final b in d.blocks) {'id': b.id, 'kind': b.kind.name, 'text': b.text, 'done': b.done}],
+      'blocks': [
+        for (final b in d.blocks)
+          {
+            'id': b.id,
+            'kind': b.kind.name,
+            'text': b.text,
+            'done': b.done,
+            if (b.highlight != 0) 'highlight': b.highlight,
+            if (b.isTable) ...{'cells': b.cells, 'header': b.headerRow},
+          },
+      ],
     };
 
 Map<String, Object?> folderPayload(Folder f) => {'id': f.id, 'name': f.name, 'colorIndex': f.colorIndex};
