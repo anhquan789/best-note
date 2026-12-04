@@ -26,4 +26,5 @@ Thay icon Flutter mặc định bằng icon BestMemo (chữ B, phương án R1) 
 
 ## Ghi chú / việc còn lại
 - Lệnh sinh lại là `scripts/icon/generate.sh` (project không có Makefile). `dev` và `staging` là cùng một bản màu xanh mòng két.
+- Logo chữ "Best Note" (đã chốt phương án vòng hổ phách thay chữ o): `app/assets/logo/`, xem README ở đó. Chưa đưa vào app.
 - Tên hiển thị "BestMemo" và bundle id không đổi (ngoài phạm vi); splash screen làm task riêng.
