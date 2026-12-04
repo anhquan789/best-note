@@ -10,7 +10,11 @@ class FakeRemoteFlagsGateway implements RemoteFlagsGateway {
   int fetchCalls = 0;
 
   @override
-  Future<RemoteFlags> fetch() => throw UnimplementedError();
+  Future<RemoteFlags> fetch() async {
+    fetchCalls++;
+    if (fail) throw Exception('mạng');
+    return flags;
+  }
 }
 
 class FakeCrashSink implements CrashSink {
@@ -18,5 +22,8 @@ class FakeCrashSink implements CrashSink {
   bool fail = false;
 
   @override
-  Future<void> send(List<CrashReport> reports) => throw UnimplementedError();
+  Future<void> send(List<CrashReport> reports) async {
+    if (fail) throw Exception('mạng');
+    sent.addAll(reports);
+  }
 }
