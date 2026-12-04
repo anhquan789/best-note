@@ -222,3 +222,12 @@ abstract final class CalendarStrings {
   static const createSeriesNote = 'Tạo ghi chú cả chuỗi';
   static const noteCreateFailed = 'Không tạo được ghi chú. Kiểm tra mạng rồi thử lại.';
 }
+
+/// Chuỗi của bảng chọn màu (SCR-CAL-COLOR).
+abstract final class ColorSheetStrings {
+  static const title = 'Màu sự kiện';
+  static const group = 'Màu';
+  static const locked = 'Bạn thấy màu nhưng không đổi được.';
+  static const hint = 'Mỗi màu có kèm tên và hình riêng, nên vẫn phân biệt được khi không nhìn rõ màu.';
+  static String preview(String range, String name) => '$range · $name';
+}
