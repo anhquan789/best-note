@@ -30,3 +30,22 @@ abstract final class NoteActionStrings {
   static String semanticsMore(String title) => 'Thao tác ghi chú: $title';
   static String semanticsLocked(String label) => '$label (bị khóa vì chỉ có quyền xem)';
 }
+
+/// Chuỗi của màn Ghim và Gần đây (SCR-NOTE-PINNED).
+abstract final class PinnedStrings {
+  static const title = 'Ghim và Gần đây';
+  static const back = 'Quay lại';
+  static const pinned = 'Đã ghim';
+  static const recent = 'Mở gần đây';
+  static const all = 'Tất cả ghi chú';
+  static const nonePinned = 'Chưa ghim ghi chú nào.';
+  static const hint = 'Chạm biểu tượng ghim trên thẻ để ghim hoặc bỏ ghim. Ghim tối đa 5 ghi chú.';
+  static const emptyTitle = 'Chưa có ghi chú nào gần đây';
+  static const emptyText = 'Các ghi chú bạn mở sẽ hiện ở đây để quay lại nhanh.';
+  static const emptyAction = 'Về danh sách';
+  static const toastPinned = 'Đã ghim';
+  static const errorTitle = 'Chưa tải được ghi chú';
+  static const retry = 'Thử lại';
+  static String pinLabel(bool on, String title) => '${on ? 'Bỏ ghim' : 'Ghim'} $title';
+  static String openLabel(String title) => 'Mở ghi chú $title';
+}
