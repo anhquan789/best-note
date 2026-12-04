@@ -19,6 +19,9 @@ import '../../data/models/note_document.dart';
 import '../../data/providers/editor_providers.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/rejected_resolver.dart';
+import '../../core/theme/app_motion.dart';
+import '../../core/utils/note_outline.dart';
+import '../../core/widgets/sheet_parts.dart';
 import 'editor_strings.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../data/models/day_task.dart';
@@ -77,9 +80,12 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   final _ctrls = <String, TextEditingController>{};
   final _nodes = <String, FocusNode>{};
   String? _focused;
+  final _rowKeys = <String, GlobalKey>{};
+  final _scroll = ScrollController();
 
   @override
   void dispose() {
+    _scroll.dispose();
     _title.dispose();
     for (final c in _ctrls.values) {
       c.dispose();
@@ -157,6 +163,16 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     }
   }
 
+  /// SCR-NOTE-OUTLINE: mở mục lục, chọn một mục thì cuộn tới tiêu đề đó.
+  Future<void> _openOutline(List<OutlineEntry> entries) async {
+    final d = context.motion.slow;
+    final id = await showEventSheet<String>(context, (_) => _OutlineSheet(entries: entries));
+    if (id == null || !mounted) return;
+    final ctx = _rowKeys[id]?.currentContext;
+    if (ctx == null || !ctx.mounted) return;
+    await Scrollable.ensureVisible(ctx, duration: d, alignment: .05, curve: AppMotion.standard);
+  }
+
   Future<void> _copyDraft(RejectedChange c) async {
     await Clipboard.setData(ClipboardData(text: c.lines.join('\n')));
     if (mounted) _toast(EditorStrings.draftCopied);
@@ -216,6 +232,8 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
     final state = st.asData?.value;
     final doc = state?.doc;
+    final outline = doc == null ? const <OutlineEntry>[] : outlineOf([for (final b in doc.blocks) OutlineBlock(b.id, b.text, isHeading: b.kind == DocBlockKind.heading)]);
+    final stats = doc == null ? null : readStats([doc.title, for (final b in doc.blocks) b.text]);
     if (doc != null && _title.text != doc.title) _title.text = doc.title;
 
     return PopScope(
@@ -228,13 +246,14 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         child: SafeArea(
           bottom: false,
           child: Column(children: [
-            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? EditorStrings.chipCommenter : EditorStrings.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', onOutline: outline.isEmpty ? null : () => _openOutline(outline), roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? EditorStrings.chipCommenter : EditorStrings.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
             if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng', warn: true),
             if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? EditorStrings.bannerCommenter : EditorStrings.bannerViewer),
             Expanded(
               child: body != null
                   ? SingleChildScrollView(child: body)
                   : SingleChildScrollView(
+                      controller: _scroll,
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                       child: Column(children: [
                         if (!canEdit && !widget.args.isNew && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
@@ -243,6 +262,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          if (stats != null) _ReadBadges(stats: stats),
                           if (doc!.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
                           TextField(
                             controller: _title,
@@ -255,7 +275,9 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                           ),
                           const SizedBox(height: 12),
                           for (final b in doc.blocks)
-                            _BlockRow(
+                            KeyedSubtree(
+                              key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
+                              child: _BlockRow(
                               task: tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull,
                               members: members,
                               tz: tz,
@@ -273,6 +295,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                               },
                               onEnter: () => _focusLater(notifier.insertAfter(b.id, DocBlockKind.task)),
                               onBlocked: () => _toast(EditorStrings.checkBlocked),
+                            ),
                             ),
                         ]),
                       ),
@@ -298,13 +321,16 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict, this.onShare, this.roleChip});
+  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict, this.onShare, this.roleChip, this.onOutline});
   final String title;
   final SaveStatus? status;
   final VoidCallback onBack, onRetry, onConflict;
 
   /// Nhãn quyền khi chỉ đọc ("Chỉ xem" / "Chỉ bình luận"); null khi sửa được.
   final String? roleChip;
+
+  /// null = ghi chú chưa đủ tiêu đề để có mục lục.
+  final VoidCallback? onOutline;
 
   /// null = chưa chia sẻ được (ghi chú mới chưa lưu).
   final VoidCallback? onShare;
@@ -325,6 +351,13 @@ class _Header extends StatelessWidget {
           ),
         ),
         Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
+        if (onOutline != null)
+          Semantics(
+            button: true,
+            label: EditorStrings.outline,
+            excludeSemantics: true,
+            child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOutline, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('list', color: t.ink)))),
+          ),
         if (roleChip != null) _RoleChip(label: roleChip!),
         if (status != null) _SavePill(status: status!, onRetry: onRetry, onConflict: onConflict),
         if (onShare != null)
@@ -377,6 +410,65 @@ class _RejectedCard extends StatelessWidget {
           PillButton(label: EditorStrings.rejectedDetails, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: onDetails),
         ]),
       ]),
+    );
+  }
+}
+
+class _ReadBadges extends StatelessWidget {
+  const _ReadBadges({required this.stats});
+  final ReadStats stats;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget badge(Key k, String text, Color bg, Color fg) => Container(
+          key: k,
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
+          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+          child: Text(text, style: ts(fg, 12, w: FontWeight.w700)),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppTokens.s3),
+      child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+        badge(const Key('ol-words'), EditorStrings.words(stats.words), t.surface2, t.ink2),
+        if (stats.minutes > 0) badge(const Key('ol-read'), EditorStrings.readMinutes(stats.minutes), t.primarySoft, t.primary),
+      ]),
+    );
+  }
+}
+
+/// Bảng mục lục (từ 3 tiêu đề): chạm một mục để nhảy tới tiêu đề đó.
+class _OutlineSheet extends StatelessWidget {
+  const _OutlineSheet({required this.entries});
+  final List<OutlineEntry> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return SheetFrame(
+      title: EditorStrings.outline,
+      body: Column(children: [
+        for (final e in entries)
+          Semantics(
+            button: true,
+            label: EditorStrings.outlineItem(e.title),
+            excludeSemantics: true,
+            child: GestureDetector(
+              key: Key('ol-item-${e.blockId}'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => Navigator.of(context).pop(e.blockId),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                child: Row(children: [
+                  AppIcon.sm('chevron_r', color: t.ink3),
+                  const SizedBox(width: AppTokens.s2),
+                  Expanded(child: Text(e.title, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.35))),
+                ]),
+              ),
+            ),
+          ),
+      ]),
+      actions: SheetActions(prefix: 'ol-sheet', canEdit: false, onDone: () {}),
     );
   }
 }
