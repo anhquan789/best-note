@@ -49,3 +49,36 @@ abstract final class PinnedStrings {
   static String pinLabel(bool on, String title) => '${on ? 'Bỏ ghim' : 'Ghim'} $title';
   static String openLabel(String title) => 'Mở ghi chú $title';
 }
+
+/// Chuỗi của Ghi chú nhanh (SCR-NOTE-QUICK).
+abstract final class QuickStrings {
+  static const title = 'Ghi chú nhanh';
+  static const close = 'Đóng';
+  static const closeKept = 'Đã giữ nội dung cho lần sau';
+  static const expand = 'Mở rộng';
+  static const offline = 'Ngoại tuyến — lưu trên máy, đồng bộ khi có mạng';
+  static const hint = 'Gõ ý tưởng, địa chỉ, lời nhắc…';
+  static const field = 'Nội dung ghi chú nhanh';
+  static const folderChip = 'Ghi chú nhanh';
+  static const saving = 'Đang lưu…';
+  static const saved = 'Đã lưu tự động';
+  static const task = '☐ Công việc';
+  static const time = 'Giờ';
+  static const date = 'Ngày';
+  static const bullet = '• Gạch đầu dòng';
+  static const clear = 'Xóa nội dung';
+  static const cleared = 'Đã xóa nội dung';
+  static const save = 'Lưu';
+  static const saveFailed = 'Chưa lưu được. Nội dung vẫn được giữ.';
+  static const doneTitle = 'Đã lưu';
+  static const doneToast = 'Đã lưu ghi chú nhanh';
+  static const syncLater = 'Sẽ đồng bộ khi có mạng.';
+  static const again = 'Ghi thêm';
+  static const openNote = 'Mở ghi chú để sửa tiếp';
+  static const finish = 'Xong';
+  static const blockedTitle = 'Không gian này chỉ cho xem';
+  static const blockedText = 'Bạn chỉ có quyền xem nên chưa thể ghi nhanh. Hãy nhờ quản trị viên cấp quyền sửa.';
+  static const backToList = 'Về danh sách';
+  static String stats(int chars, int words) => '$chars ký tự · $words từ';
+  static String savedIn(String first) => '“$first”';
+}
