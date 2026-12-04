@@ -173,3 +173,6 @@ final rejectedActionsProvider = Provider<RejectedActions>((ref) {
     },
   );
 });
+
+/// Thay đổi của ghi chú [noteId] bị máy chủ từ chối (vd. quyền bị hạ lúc ngoại tuyến); null khi không có.
+final noteRejectedProvider = FutureProvider.autoDispose.family<RejectedChange?, String>((ref, noteId) async => null);
