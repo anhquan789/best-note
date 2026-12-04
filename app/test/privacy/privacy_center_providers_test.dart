@@ -79,6 +79,22 @@ void main() {
     });
   });
 
+  group('tải cờ khi mở app', () {
+    test('mở app: cờ được tải một lần, tính năng bị tắt có hiệu lực', () async {
+      final (c, gw, _) = await boot();
+      gw.flags = const RemoteFlags(disabledFeatures: {'gcal'});
+      await c.read(remoteFlagsBootProvider.future);
+      expect(c.read(featureAvailableProvider('gcal')), isFalse);
+      expect(gw.fetchCalls, 1);
+    });
+    test('mở app ngoại tuyến hoặc lỗi: không sập, mọi tính năng bật', () async {
+      final (c, gw, _) = await boot();
+      gw.fail = true;
+      await c.read(remoteFlagsBootProvider.future);
+      expect(c.read(featureAvailableProvider('gcal')), isTrue);
+    });
+  });
+
   group('hàng đợi báo lỗi', () {
     test('ghi lỗi: lưu cục bộ đã lọc, KHÔNG có thông điệp; chưa đồng ý thì chưa gửi', () async {
       final (c, _, sink) = await boot();
