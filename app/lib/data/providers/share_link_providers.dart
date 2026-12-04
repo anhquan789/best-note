@@ -74,7 +74,7 @@ class InviteLinksNotifier extends AsyncNotifier<List<LinkRecord>> {
 final inviteLinksProvider = AsyncNotifierProvider.autoDispose<InviteLinksNotifier, List<LinkRecord>>(InviteLinksNotifier.new, retry: (_, _) => null);
 
 /// Mở liên kết (SCR-LINK-OPEN): tra cứu trạng thái của token; null cổng thì "chưa khả dụng".
-final linkResolutionProvider = FutureProvider.autoDispose.family<LinkResolution, String>((ref, token) async {
+final linkResolutionProvider = FutureProvider.autoDispose.family<LinkResolution, String>(retry: (_, _) => null, (ref, token) async {
   final g = ref.watch(shareLinkGatewayProvider);
   if (g == null) throw const ShareLinkException(ShareLinkError.unavailable);
   try {

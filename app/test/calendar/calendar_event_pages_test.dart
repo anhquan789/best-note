@@ -238,11 +238,12 @@ void main() {
       expect(h.location, '/calendar/event/e2/edit');
     });
 
-    testWidgets('chia sẻ và nhân bản báo "sẽ có ở bước sau"', (tester) async {
+    testWidgets('chia sẻ mở bảng Chia sẻ sự kiện (SCR-SHARE-EVENT)', (tester) async {
       await open(tester, 'e2');
       await tester.tap(find.bySemanticsLabel('Chia sẻ sự kiện'));
-      await tester.pump();
-      expect(find.text('Chia sẻ sự kiện sẽ có ở bước sau'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byKey(const Key('share-event-title')), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
     });
   });
 

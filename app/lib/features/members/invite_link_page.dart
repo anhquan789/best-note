@@ -189,6 +189,6 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
             ),
       ];
     }
-    return Material(type: MaterialType.transparency, child: SubpageScaffold(title: LinkShareStrings.inviteTitle, backLabel: LinkShareStrings.back, fallbackRoute: '/settings/members', children: body));
+    return Scaffold(backgroundColor: t.bg, body: SubpageScaffold(title: LinkShareStrings.inviteTitle, backLabel: LinkShareStrings.back, fallbackRoute: '/settings/members', children: body));
   }
 }
