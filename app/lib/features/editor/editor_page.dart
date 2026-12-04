@@ -20,6 +20,7 @@ import '../../data/models/day_task.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/providers/members_providers.dart';
+import '../../data/providers/share_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/tasks_repository.dart';
 import '../../data/tasks/note_tasks.dart';
@@ -215,7 +216,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         child: SafeArea(
           bottom: false,
           child: Column(children: [
-            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
             if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng', warn: true),
             if (doc != null && !canEdit) const _Banner(icon: 'lock', text: 'Bạn chỉ có quyền đọc ghi chú này: xem được nhưng không sửa.'),
             Expanded(

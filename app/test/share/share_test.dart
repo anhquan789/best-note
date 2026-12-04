@@ -168,10 +168,10 @@ void main() {
   });
 
   group('tên miền theo flavor và tên không gian từ provider', () {
-    test('mỗi flavor có tên miền riêng, prod là tên miền chính thức', () {
+    test('dev và staging có tên miền riêng; prod chưa có tên miền thật nên null (xem share_prod_host_test.dart)', () {
       final hosts = {AppEnv.dev.shareHost, AppEnv.staging.shareHost, AppEnv.prod.shareHost};
       expect(hosts.length, 3);
-      expect(AppEnv.prod.shareHost, 'teamnotes.example');
+      expect(AppEnv.prod.shareHost, isNull);
     });
 
     test('shareHostProvider theo appEnvProvider', () {
