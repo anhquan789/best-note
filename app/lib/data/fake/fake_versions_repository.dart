@@ -43,4 +43,7 @@ class FakeVersionsRepository implements VersionsRepository {
     _store[noteId] = r.history;
     return r.restored;
   }
+
+  @override
+  Future<DocVersion> rename(String noteId, String versionId, String? name) => throw UnimplementedError();
 }

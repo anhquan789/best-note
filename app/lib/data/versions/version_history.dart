@@ -3,8 +3,11 @@ import 'doc_diff.dart';
 
 /// Một phiên bản đã chụp của ghi chú. [restoredFromId] khác null khi phiên bản này được tạo bằng cách khôi phục một phiên bản cũ.
 class DocVersion {
-  const DocVersion({required this.id, required this.createdAt, required this.authorId, required this.doc, this.restoredFromId});
+  const DocVersion({required this.id, required this.createdAt, required this.authorId, required this.doc, this.restoredFromId, this.name});
   final String id, authorId;
+
+  /// Tên do người dùng đặt (tùy chọn, tối đa [versionNameMax] ký tự); đặt tên KHÔNG đổi nội dung hay số bản.
+  final String? name;
   final DateTime createdAt;
   final NoteDocument doc;
   final String? restoredFromId;
@@ -49,3 +52,22 @@ DocDiff? compareVersions(List<DocVersion> history, String aId, String bId) {
   final (older, newer) = _byTime(a, b) <= 0 ? (a, b) : (b, a);
   return diffDocuments(older.doc, newer.doc);
 }
+
+
+const versionNameMax = 40;
+
+/// Chuẩn hóa tên phiên bản (KHUNG).
+String? normalizeVersionName(String? raw) => raw;
+
+/// Đặt/sửa/xóa tên một phiên bản (KHUNG).
+List<DocVersion>? renameVersion(List<DocVersion> history, String versionId, String? name) => null;
+
+/// Một điểm trên thanh dòng thời gian (KHUNG).
+class ScrubPoint {
+  const ScrubPoint({required this.version, required this.index, required this.delta, required this.startsDay});
+  final DocVersion version;
+  final int index, delta;
+  final bool startsDay;
+}
+
+List<ScrubPoint> scrubPoints(List<DocVersion> history, {required String tz}) => const [];

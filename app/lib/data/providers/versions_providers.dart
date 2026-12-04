@@ -30,3 +30,6 @@ final versionRestoreProvider = Provider<Future<DocVersion> Function(String noteI
       ref.invalidate(versionHistoryProvider(noteId));
       return v;
     });
+
+/// Đặt/sửa/xóa tên phiên bản (KHUNG).
+final versionRenameProvider = Provider<Future<DocVersion> Function(String noteId, String versionId, String? name)>((ref) => (noteId, versionId, name) => throw UnimplementedError());
