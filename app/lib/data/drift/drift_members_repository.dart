@@ -27,5 +27,8 @@ class DriftMembersRepository implements MembersRepository {
       });
 
   @override
-  Future<void> remove(String id) => throw UnimplementedError();
+  Future<void> remove(String id) => db.transaction(() async {
+        if (await db.members.delete(id) == 0) throw const MemberException('Thành viên này không còn trong không gian làm việc');
+        await outbox?.record(entity: 'member', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: -1);
+      });
 }

@@ -71,6 +71,23 @@ class WorkspaceSummary {
   final int colorIndex, unread;
   final WorkspaceRole role;
   final bool removed;
+
+  /// Đổi tên thì chữ cái đầu đổi theo (viết hoa).
+  WorkspaceSummary copyWith({String? name, int? colorIndex}) => WorkspaceSummary(
+        id: id,
+        name: name ?? this.name,
+        initial: name == null ? initial : initialOf(name),
+        colorIndex: colorIndex ?? this.colorIndex,
+        role: role,
+        unread: unread,
+        removed: removed,
+      );
+}
+
+/// Chữ cái đầu của tên (viết hoa); tên rỗng thì "?".
+String initialOf(String name) {
+  final t = name.trim();
+  return t.isEmpty ? '?' : String.fromCharCode(t.runes.first).toUpperCase();
 }
 
 enum SwitcherState { single, many }

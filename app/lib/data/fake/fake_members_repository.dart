@@ -53,7 +53,12 @@ class FakeMembersRepository implements MembersRepository {
   }
 
   @override
-  Future<void> remove(String id) => throw UnimplementedError();
+  Future<void> remove(String id) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    final items = _items ?? await load();
+    if (!items.any((m) => m.id == id)) throw const MemberException('Thành viên này không còn trong không gian làm việc');
+    _items = [for (final m in items) if (m.id != id) m];
+  }
 
   /// Giả lập người khác đổi vai trò ở nơi khác (dùng trong test và để thử xung đột).
   void changeElsewhere(String id, WorkspaceRole role) {
