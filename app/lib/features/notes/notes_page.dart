@@ -8,6 +8,8 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_open_skeleton.dart';
 import '../../core/widgets/connectivity_banner.dart';
+import '../../data/providers/workspace_admin_providers.dart';
+import '../../core/widgets/workspace_switcher_sheet.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/connectivity_states.dart';
 import '../../data/sync/sync_coordinator.dart' show SyncMode;
@@ -85,6 +87,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
     final t = context.tokens;
     final notes = ref.watch(notesProvider);
     final offline = ref.watch(offlineProvider);
+    final ws = ref.watch(currentWorkspaceProvider);
     final syncing = ref.watch(syncStatusProvider).asData?.value.mode == SyncMode.syncing;
     final canEdit = ref.watch(currentRoleProvider).canEdit;
 
@@ -166,7 +169,12 @@ class _NotesPageState extends ConsumerState<_NotesView> {
           children: [
             Column(
               children: [
-                NotesAppBar(workspaceName: 'Studio Hoa Mai', workspaceInitial: 'H', workspaceColor: context.tokens.eventColors[0]),
+                NotesAppBar(
+                  workspaceName: ws?.name ?? 'Studio Hoa Mai',
+                  workspaceInitial: ws?.initial ?? 'H',
+                  workspaceColor: context.tokens.eventColors[(ws?.colorIndex ?? 0) % context.tokens.eventColors.length],
+                  onWorkspaceTap: () => showWorkspaceSwitcher(context),
+                ),
                 ConnectivityBanner(kind: bannerKind(offline: offline, syncing: syncing), onDetails: () => context.push('/notes/sync')),
                 Expanded(
                   child: ListView(
