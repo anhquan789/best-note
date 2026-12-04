@@ -18,4 +18,6 @@ abstract final class EditorStrings {
   static String words(int n) => '$n từ';
   static String readMinutes(int m) => '~$m phút đọc';
   static String outlineItem(String title) => 'Đến mục $title';
+  static String attachmentsChip(int n) => 'Tệp đính kèm · $n';
+  static String imagesChip(int n) => 'Ảnh · $n';
 }

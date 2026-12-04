@@ -22,6 +22,8 @@ import '../../data/sync/rejected_resolver.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/utils/note_outline.dart';
 import '../../core/widgets/sheet_parts.dart';
+import '../../core/utils/attachment_rules.dart';
+import '../../data/providers/attachments_providers.dart';
 import 'editor_strings.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../data/models/day_task.dart';
@@ -263,6 +265,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           if (stats != null) _ReadBadges(stats: stats),
+                          if (state?.persisted ?? false) _AttachChips(noteId: widget.args.noteId),
                           if (doc!.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
                           TextField(
                             controller: _title,
@@ -409,6 +412,45 @@ class _RejectedCard extends StatelessWidget {
           PillButton(label: EditorStrings.copyDraft, kind: BtnKind.tonal, leading: 'copy', expand: false, small: true, height: AppTokens.touch, onTap: onCopy),
           PillButton(label: EditorStrings.rejectedDetails, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: onDetails),
         ]),
+      ]),
+    );
+  }
+}
+
+/// Lối vào Tệp đính kèm (SCR-NOTE-ATTACH) và Ảnh (SCR-NOTE-IMAGE), kèm số lượng; chỉ với ghi chú đã lưu.
+class _AttachChips extends ConsumerWidget {
+  const _AttachChips({required this.noteId});
+  final String noteId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final list = ref.watch(attachmentsProvider(noteId)).asData?.value;
+    final files = list?.length ?? 0;
+    final images = list?.where((a) => isImageName(a.name)).length ?? 0;
+    Widget chip(Key k, String icon, String text, String route) => Semantics(
+          button: true,
+          label: text,
+          excludeSemantics: true,
+          child: GestureDetector(
+            key: k,
+            behavior: HitTestBehavior.opaque,
+            onTap: () => context.push(route),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
+                decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Text(text, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))]),
+              ),
+            ),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppTokens.s3),
+      child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+        chip(const Key('chip-attachments'), 'paperclip', EditorStrings.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
+        chip(const Key('chip-images'), 'image', EditorStrings.imagesChip(images), '/notes/edit/$noteId/images'),
       ]),
     );
   }
