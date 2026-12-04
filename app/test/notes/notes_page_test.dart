@@ -5,6 +5,7 @@ import 'package:best_note/data/providers/folders_providers.dart';
 import 'package:best_note/features/notes/notes_page.dart';
 import 'package:best_note/features/notes/widgets/notes_header.dart';
 import 'package:best_note/core/widgets/connectivity_strings.dart';
+import 'package:best_note/core/widgets/ws_admin_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -137,6 +138,15 @@ void main() {
     expect(find.text('Đã đồng bộ'), findsNothing);
     expect(find.byKey(const Key('connectivity-offline')), findsOneWidget, reason: 'dùng biểu ngữ kết nối dùng chung');
     expect(find.byKey(const Key('connectivity-details')), findsOneWidget);
+  });
+
+  testWidgets('chạm tên không gian ở thanh trên mở bảng chuyển nhanh', (tester) async {
+    await pump(tester);
+    await tester.tap(find.byKey(const Key('workspace-chip')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text(WsAdminStrings.switcherTitle), findsOneWidget);
+    expect(find.byKey(const Key('ws-w2')), findsOneWidget);
   });
 
   testWidgets('chưa có dữ liệu (đang tải lần đầu): khung chờ, chờ lâu thì giải thích lần đầu mở', (tester) async {

@@ -12,9 +12,9 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/repositories/members_repository.dart';
-import 'member_widgets.dart';
-import 'members_strings.dart';
-import 'role_sheet.dart';
+import '../../core/widgets/member_widgets.dart';
+import '../../core/widgets/members_strings.dart';
+import '../../core/widgets/role_sheet.dart';
 
 /// SCR-WS-MEMBERS — thanh tỉ lệ vai trò, lọc theo vai trò, tìm tên/email, lời mời đang chờ (admin+), đổi vai trò (có hoàn tác).
 /// TODO(M5): màn chi tiết thành viên, Vai trò và quyền, Mời (nút hiện báo "sẽ có ở bước sau"); bố cục hai cột trên máy tính bảng.
@@ -120,7 +120,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
               child: Column(children: [
                 for (var i = 0; i < shown.length; i++) ...[
                   if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
-                  MemberRow(member: shown[i], isMe: shown[i].id == meId, canChange: canChangeRole(role, meId, shown[i]), onChange: () => _change(shown[i])),
+                  MemberRow(member: shown[i], isMe: shown[i].id == meId, canChange: canChangeRole(role, meId, shown[i]), onChange: () => _change(shown[i]), onOpen: () => context.push('/settings/members/${shown[i].id}')),
                 ],
               ]),
             ),
@@ -188,7 +188,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
                 label: MembersStrings.rolesTooltip,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => _toast(MembersStrings.soon),
+                  onTap: () => context.push('/settings/members/roles'),
                   child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('shield', color: t.ink))),
                 ),
               ),

@@ -77,6 +77,9 @@ import '../../features/settings/language_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/sync/sync_conflict_page.dart';
 import '../../features/members/members_page.dart';
+import '../../features/workspace_admin/ws_member_detail_page.dart';
+import '../../features/workspace_admin/ws_roles_page.dart';
+import '../../features/workspace_admin/ws_settings_page.dart';
 import '../../features/sync/sync_pending_page.dart';
 import '../../features/sync/sync_rejected_page.dart';
 import '../../features/sync/sync_status_page.dart';
@@ -103,6 +106,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       ...workspaceRoutes,
       GoRoute(path: '/settings/members', builder: (_, _) => const MembersPage()),
+      GoRoute(path: '/settings/members/roles', builder: (_, _) => const WsRolesPage()),
+      GoRoute(path: '/settings/members/:id', builder: (_, st) => WsMemberDetailPage(memberId: st.pathParameters['id']!)),
+      GoRoute(path: '/settings/workspace', builder: (_, _) => const WsSettingsPage()),
       appRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
       appRoute(path: '/login', builder: (_, _) => const LoginPage()),
       appRoute(path: '/consent', builder: (_, _) => const ConsentPage()),

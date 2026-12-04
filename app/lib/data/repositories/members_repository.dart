@@ -11,6 +11,9 @@ abstract class MembersRepository {
   /// So sánh-và-đặt: ghi vai trò [to] CHỈ khi vai trò hiện tại đúng là [expected] (người dùng đã thấy vai trò đó).
   /// Khác thì ném [MemberException.conflict] kèm thành viên ở bản mới; từ chối khác (mất quyền, đã rời…) ném [MemberException].
   Future<void> setRole(String id, {required WorkspaceRole expected, required WorkspaceRole to});
+
+  /// Xóa thành viên [id] khỏi không gian. Ghi chú họ đã tạo vẫn ở lại cho team. Không còn thì ném [MemberException].
+  Future<void> remove(String id);
 }
 
 class MemberException implements Exception {

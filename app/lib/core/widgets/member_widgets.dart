@@ -140,15 +140,21 @@ class RoleChip extends StatelessWidget {
 }
 
 class MemberRow extends StatelessWidget {
-  const MemberRow({super.key, required this.member, required this.isMe, required this.canChange, required this.onChange});
+  const MemberRow({super.key, required this.member, required this.isMe, required this.canChange, required this.onChange, this.onOpen});
   final Member member;
   final bool isMe, canChange;
   final VoidCallback onChange;
 
+  /// Mở màn chi tiết thành viên (chạm vào tên); null thì chỉ đọc.
+  final VoidCallback? onOpen;
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    return Container(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onOpen,
+      child: Container(
       constraints: const BoxConstraints(minHeight: 68),
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
       child: Row(children: [
@@ -170,7 +176,7 @@ class MemberRow extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: MembersStrings.changeRoleOf(member.name)),
-      ]),
+      ]),),
     );
   }
 }
