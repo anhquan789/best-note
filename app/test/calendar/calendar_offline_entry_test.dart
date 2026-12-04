@@ -28,6 +28,7 @@ Future<void> open(WidgetTester tester, Widget page) async {
   router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, _) => Scaffold(body: page)),
     GoRoute(path: '/calendar/offline', builder: (_, _) => const Scaffold(body: Text('Màn ngoại tuyến'))),
+    GoRoute(path: '/calendar/meetings', builder: (_, _) => const Scaffold(body: Text('Màn họp'))),
   ]);
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
@@ -70,6 +71,18 @@ void main() {
     await tester.tap(find.text('Xem khi ngoại tuyến'));
     await tester.pumpAndSettle();
     expect(location, '/calendar/offline');
+    h.dispose();
+    await unmount(tester);
+  });
+
+  testWidgets('menu của trang tháng có "Họp và ghi chú" mở /calendar/meetings (SCR-MEET-MARKS)', (tester) async {
+    final h = tester.ensureSemantics();
+    await open(tester, const CalendarPage());
+    await tester.tap(find.bySemanticsLabel('Thêm').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Họp và ghi chú'));
+    await tester.pumpAndSettle();
+    expect(location, '/calendar/meetings');
     h.dispose();
     await unmount(tester);
   });

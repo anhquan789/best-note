@@ -1,0 +1,89 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/utils/ids.dart';
+import '../../core/utils/zoned_time.dart';
+import '../meeting/meeting_marks.dart';
+import '../meeting/meeting_notes.dart';
+import '../models/note.dart';
+import '../models/note_document.dart';
+import '../repositories/calendar_repository.dart' show CalendarException;
+import 'calendar_providers.dart';
+import 'editor_providers.dart';
+import 'event_notes_providers.dart';
+import 'members_providers.dart';
+import 'notes_providers.dart';
+import 'tasks_providers.dart';
+
+/// Số ngày trước/sau hôm nay của danh sách "Họp và ghi chú".
+const meetingWindowDays = 14;
+
+/// Các cuộc họp trong [meetingWindowDays] ngày quanh hôm nay kèm dấu ghi chú, số việc mở và trích đoạn ghi chú
+/// (SCR-MEET-MARKS). Loading/lỗi theo dữ liệu lịch; liên kết/việc/ghi chú chưa tải thì coi như chưa có.
+final meetingEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingEntry>>>(
+  (ref) {
+    final cal = ref.watch(calendarProvider);
+    final data = cal.asData?.value;
+    if (data == null) return cal.hasError ? AsyncError(cal.error!, cal.stackTrace ?? StackTrace.empty) : const AsyncLoading();
+    final tz = ref.watch(viewerTzProvider);
+    final now = ref.watch(clockProvider)();
+    final today = DateTime(now.year, now.month, now.day);
+    final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
+    final open = <String, int>{};
+    for (final t in ref.watch(tasksProvider).asData?.value.tasks ?? const []) {
+      if (t.noteId.isNotEmpty && !t.done) open[t.noteId] = (open[t.noteId] ?? 0) + 1;
+    }
+    final preview = <String, String>{for (final n in ref.watch(notesProvider).asData?.value.notes ?? const <NoteItem>[]) n.id: n.preview};
+    return AsyncData(meetingEntries(
+      data: data,
+      tz: tz,
+      links: links,
+      nowUtc: utcFromWall(now, tz),
+      fromDay: DateTime(today.year, today.month, today.day - meetingWindowDays),
+      toDay: DateTime(today.year, today.month, today.day + meetingWindowDays),
+      openTasksByNote: open,
+      previewByNote: preview,
+    ));
+  },
+  dependencies: [calendarProvider, eventNotesProvider, tasksProvider, notesProvider, viewerTzProvider],
+);
+
+/// Ghi nhanh một cuộc họp: tạo ghi chú họp (khung chuẩn, nội dung vào mục "Ghi chú") và gắn vào đúng lần họp; trả mã ghi chú.
+/// Ném `CalendarException` khi không có quyền sửa hoặc nội dung trống; lỗi lúc gắn thì bỏ ghi chú vừa tạo (không để ghi chú mồ côi).
+typedef MeetingQuickNote = Future<String> Function(MeetingEntry entry, String text);
+
+final meetingQuickNoteProvider = Provider<MeetingQuickNote>(
+  (ref) => (entry, text) async {
+    if (!ref.read(currentRoleProvider).canEdit) throw const CalendarException('Bạn không có quyền ghi chú cho cuộc họp');
+    if (text.trim().isEmpty) throw const CalendarException('Hãy ghi ít nhất một dòng');
+    final base = ref.read(calendarProvider).asData?.value.eventById(entry.event.id);
+    if (base == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    final occurrence = base.isRecurring ? entry.event.startUtc : null;
+    final record = buildMeetingNote(base, occurrenceStartUtc: occurrence, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
+    // Nội dung vào đoạn ngay sau đề mục "Ghi chú".
+    final blocks = [...record.doc.blocks];
+    final at = blocks.indexWhere((b) => b.kind == DocBlockKind.heading && b.text == 'Ghi chú');
+    if (at >= 0 && at + 1 < blocks.length) blocks[at + 1] = blocks[at + 1].copyWith(text: text.trim());
+    final docs = ref.read(noteDocumentsRepositoryProvider);
+    final NoteDocument saved;
+    try {
+      saved = await docs.create(record.doc.copyWith(blocks: blocks, revision: 0));
+    } catch (_) {
+      throw const CalendarException('Không lưu được ghi chú. Thử lại khi có mạng.');
+    }
+    try {
+      if (occurrence != null) {
+        await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: base.id, occurrenceStartUtc: occurrence, noteId: saved.id));
+      } else {
+        await ref.read(calendarProvider.notifier).edit(base.copyWith(noteId: saved.id));
+      }
+    } catch (e) {
+      try {
+        await docs.discard(saved.id);
+      } catch (_) {}
+      throw e is CalendarException ? e : const CalendarException('Không gắn được ghi chú vào cuộc họp.');
+    }
+    return saved.id;
+  },
+  dependencies: [calendarProvider, eventNotesProvider],
+);
