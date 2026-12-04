@@ -12,6 +12,7 @@ import '../../core/utils/calendar_labels.dart';
 import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/series_strings.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/calendar_event.dart';
@@ -606,6 +607,7 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
           card('event-note-open-series', CalendarStrings.openSeriesNote, 'note', () => context.push('/notes/edit/$seriesId'))
         else if (widget.canEdit)
           card('event-note-create-series', _busy ? CalendarStrings.noteCreating : CalendarStrings.createSeriesNote, 'plus', _busy ? null : _create),
+        card('event-series-timeline', SeriesStrings.meetTitle, 'repeat', () => context.push('/calendar/meetings/series/${widget.eventId}')),
         if (occId == null && seriesId == null && prevId == null && !widget.canEdit)
           Container(
             margin: const EdgeInsets.only(top: 16),

@@ -1,3 +1,5 @@
+import 'package:best_note/data/providers/event_note_series_providers.dart';
+import 'package:best_note/data/meeting/event_note_series.dart' show EventNoteLinkState;
 import 'package:best_note/data/providers/event_note_source_providers.dart';
 import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/models/workspace_role.dart';
@@ -79,6 +81,7 @@ void main() {
           appEnvProvider.overrideWithValue(env),
           noteDocumentsRepositoryProvider.overrideWithValue(FakeNoteDocumentsRepository()),
           eventNoteSourceProvider.overrideWith((ref, id) => null),
+    eventNoteLinkStateProvider.overrideWith((ref, id) => EventNoteLinkState.none),
           currentRoleProvider.overrideWith(_Owner.new),
         ],
         child: MaterialApp.router(theme: buildTheme(Brightness.light), routerConfig: router),

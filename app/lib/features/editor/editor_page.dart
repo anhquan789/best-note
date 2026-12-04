@@ -27,6 +27,7 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../core/utils/attachment_rules.dart';
 import '../../data/providers/attachments_providers.dart';
 import 'editor_strings.dart';
+import 'event_deleted_card.dart';
 import 'event_note_header.dart';
 import 'event_note_strings.dart';
 import '../../data/notes/editor_failure.dart';
@@ -475,6 +476,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
     List<Widget> headOf(NoteDocument doc) => [
         if (state?.persisted ?? false) EventNoteHeader(noteId: widget.args.noteId),
+        if (state?.persisted ?? false) EventDeletedCard(noteId: widget.args.noteId),
         if (stats != null) _ReadBadges(stats: stats),
         if (state?.persisted ?? false) _AttachChips(noteId: widget.args.noteId, hasTasks: doc.blocks.any((b) => b.kind == DocBlockKind.task)),
         if (doc.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),

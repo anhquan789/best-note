@@ -25,6 +25,7 @@ import '../../features/calendar/calendar_offline_page.dart';
 import '../../features/calendar/calendar_page.dart';
 import '../../features/calendar/meeting_find_page.dart';
 import '../../features/calendar/meeting_marks_page.dart';
+import '../../features/calendar/meeting_series_page.dart';
 import '../../features/calendar/meeting_tasks_page.dart';
 import '../../features/calendar/calendar_week_page.dart';
 import '../../features/calendar/event_paths.dart';
@@ -42,6 +43,8 @@ import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
 import '../../features/editor/note_checkdue_page.dart';
 import '../../features/editor/event_note_access_page.dart';
+import '../../features/editor/event_previous_page.dart';
+import '../../features/editor/event_series_page.dart';
 import '../../features/editor/note_export_page.dart';
 import '../../features/editor/note_links_page.dart';
 import '../../features/editor/note_lock_page.dart';
@@ -148,6 +151,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                       ]),
                     ]),
                     appRoute(path: 'find', builder: (_, state) => NoteFindPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'series', builder: (_, state) => EventNoteSeriesPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'previous', builder: (_, state) => EventNotePreviousPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'access', builder: (_, state) => EventNoteAccessPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'links', builder: (_, state) => NoteLinksPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'export', builder: (_, state) => NoteExportPage(noteId: state.pathParameters['id'] ?? '')),
@@ -182,6 +187,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'meetings', builder: (_, _) => const MeetingMarksPage(), routes: [
                   appRoute(path: 'find', builder: (_, _) => const MeetingFindPage()),
                   appRoute(path: 'tasks', builder: (_, _) => const MeetingTasksPage()),
+                  appRoute(path: 'series/:eventId', builder: (_, state) => MeetingSeriesPage(eventId: state.pathParameters['eventId'] ?? '')),
                 ]),
                 appRoute(path: 'list', builder: (_, state) => CalendarListPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'week', builder: (_, state) => CalendarWeekPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
