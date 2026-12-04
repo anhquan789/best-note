@@ -36,6 +36,9 @@ import '../../features/editor/note_find_page.dart';
 import '../../features/attachments/note_images_page.dart';
 import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
+import '../../features/editor/note_checkdue_page.dart';
+import '../../features/editor/note_links_page.dart';
+import '../../features/notes/note_style_page.dart';
 import '../../features/notes/pinned_page.dart';
 import '../../features/notes/quick_note_page.dart';
 import '../../features/notes/templates_page.dart';
@@ -107,6 +110,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'new', builder: (_, _) => const NewNotePage()),
                 appRoute(path: 'templates', builder: (_, _) => const TemplatesPage()),
                 appRoute(path: 'pinned', builder: (_, _) => const PinnedPage()),
+                appRoute(path: 'style/:id', builder: (_, state) => NoteStylePage(noteId: state.pathParameters['id'] ?? '')),
                 appRoute(path: 'quick', builder: (_, _) => const QuickNotePage()),
                 appRoute(
                   path: 'editor',
@@ -126,6 +130,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                   routes: [
                     appRoute(path: 'attachments', builder: (_, state) => AttachmentsPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'find', builder: (_, state) => NoteFindPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'links', builder: (_, state) => NoteLinksPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'checkdue', builder: (_, state) => NoteCheckDuePage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'collapse', builder: (_, state) => NoteCollapsePage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'images', builder: (_, state) => NoteImagesPage(noteId: state.pathParameters['id'] ?? '')),
                   ],

@@ -21,6 +21,7 @@ Map<String, Object?> taskPayload(DayTask t) => {
       'assigneeId': t.assigneeId,
       'noteId': t.noteId,
       'blockId': t.blockId,
+      if (t.remindMinutes != null) 'remindMinutes': t.remindMinutes,
     };
 
 Map<String, Object?> eventPayload(CalendarEvent e) => {

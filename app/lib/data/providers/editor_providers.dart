@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../storage/local_files.dart';
+import '../../core/utils/note_links.dart' show linkToken;
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../../core/utils/note_table.dart';
@@ -153,6 +154,22 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     final at = afterId == null ? list.length : list.indexWhere((b) => b.id == afterId) + 1;
     list.insert(at.clamp(0, list.length), DocBlock(id: id, kind: kind));
     _change(_s.doc.copyWith(blocks: list));
+    return id;
+  }
+
+  /// Thêm liên kết `[[title]]` vào cuối ghi chú (SCR-NOTE-BACKLINK): nối vào đoạn chữ cuối nếu có, ngược lại tạo đoạn mới.
+  /// Trả id khối được sửa, hoặc null khi không có quyền sửa / tiêu đề rỗng (không đổi gì).
+  String? appendLink(String title) {
+    final t = title.trim();
+    if (t.isEmpty || !ref.read(currentRoleProvider).canEdit) return null;
+    final token = linkToken(t);
+    final last = _s.doc.blocks.isEmpty ? null : _s.doc.blocks.last;
+    if (last != null && last.kind == DocBlockKind.paragraph) {
+      setText(last.id, last.text.trim().isEmpty ? token : '${last.text.trimRight()} $token');
+      return last.id;
+    }
+    final id = insertAfter(null, DocBlockKind.paragraph);
+    setText(id, token);
     return id;
   }
 

@@ -34,6 +34,7 @@ class DriftNotesRepository implements NotesRepository {
         // Hiện diện cộng tác chỉ có khi online (A3/M1).
         collab: 0,
         colorIndex: r.colorIndex,
+        icon: r.icon,
       );
 
   static String _preview(NoteRecord r) {

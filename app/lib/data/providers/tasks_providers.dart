@@ -80,7 +80,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
 
   /// Giao việc từ khối [blockId] của ghi chú [doc]: tạo việc mới hoặc cập nhật việc đã gắn với khối đó (giữ id, revision và trạng thái xong). Trả về bản đã lưu.
   /// Chỉ chủ sở hữu, quản trị viên, người chỉnh sửa; người nhận phải thuộc [members]. Cùng quy ước lạc quan/hoàn lại như [create].
-  Future<DayTask> assignFromBlock(NoteDocument doc, String blockId, {String assigneeId = '', required DateTime due, int? timeMinutes, required Set<String> members}) async {
+  Future<DayTask> assignFromBlock(NoteDocument doc, String blockId, {String assigneeId = '', required DateTime due, int? timeMinutes, required Set<String> members, int? remindMinutes, bool setRemind = false}) async {
     _requireAssign();
     if (_data == null) throw const TaskException('Danh sách việc chưa tải xong, thử lại sau giây lát.');
     final tz = ref.read(viewerTzProvider);
@@ -93,15 +93,17 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
           members: members,
           dueDate: timeMinutes == null ? day : null,
           dueUtc: timeMinutes == null ? null : utcFromWall(DateTime(day.year, day.month, day.day, timeMinutes ~/ 60, timeMinutes % 60), tz),
-          tz: timeMinutes == null ? null : tz);
+          tz: timeMinutes == null ? null : tz,
+          remindMinutes: remindMinutes);
     } on NoteTaskException catch (e) {
       throw TaskException(e.message);
     }
     final existing = _items.where((t) => t.noteId == doc.id && t.blockId == blockId).firstOrNull;
     if (existing == null) return _createDraft(built);
+    final remind = setRemind ? built.remindMinutes : existing.remindMinutes;
     final next = built.hasTime
-        ? DayTask.timed(id: existing.id, title: built.title, dueUtc: built.dueUtc!, tz: built.tz!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId)
-        : DayTask.dated(id: existing.id, title: built.title, dueDate: built.dueDate!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId);
+        ? DayTask.timed(id: existing.id, title: built.title, dueUtc: built.dueUtc!, tz: built.tz!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId, remindMinutes: remind)
+        : DayTask.dated(id: existing.id, title: built.title, dueDate: built.dueDate!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId, remindMinutes: remind);
     return _edit(existing.id, (_) => next);
   }
 

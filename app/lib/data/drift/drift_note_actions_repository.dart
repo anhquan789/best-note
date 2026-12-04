@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../db/app_database.dart';
+import '../../core/utils/note_style.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
 import '../models/note_document.dart';
@@ -59,6 +60,15 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
       });
 
   @override
+  Future<void> setStyle(String id, {required int colorIndex, required String icon}) => db.transaction(() async {
+        final n = await _active(id);
+        final s = normalizeNoteStyle(colorIndex, icon);
+        await db.notes.setStyle(id, s.colorIndex, s.icon);
+        await _bump(id);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'colorIndex': s.colorIndex, 'icon': s.icon}, baseRevision: n.doc.revision);
+      });
+
+  @override
   Future<String> duplicate(String id) => db.transaction(() async {
         final n = await _active(id);
         final newNoteId = newId();
@@ -69,7 +79,7 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
           revision: 1,
           blocks: [for (final b in n.doc.blocks) b.withId(newId())],
         );
-        await db.notes.insert(NoteRecord(doc: doc, updatedAt: now().toUtc(), colorIndex: n.colorIndex, authorId: actorId(), tagIds: n.tagIds));
+        await db.notes.insert(NoteRecord(doc: doc, updatedAt: now().toUtc(), colorIndex: n.colorIndex, icon: n.icon, authorId: actorId(), tagIds: n.tagIds));
         await outbox?.record(entity: 'note', entityId: newNoteId, kind: OutboxKind.create, payload: documentPayload(doc), baseRevision: 0);
         return newNoteId;
       });

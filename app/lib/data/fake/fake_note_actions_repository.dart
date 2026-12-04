@@ -1,3 +1,4 @@
+import '../../core/utils/note_style.dart';
 import '../models/note.dart';
 import '../repositories/note_actions_repository.dart';
 import 'fake_notes_repository.dart';
@@ -35,6 +36,12 @@ class FakeNoteActionsRepository implements NoteActionsRepository {
 
   @override
   Future<void> setTags(String id, List<String> tagIds) async => _update(id, (n) => n.copyWith(tagIds: tagIds.toSet().toList()));
+
+  @override
+  Future<void> setStyle(String id, {required int colorIndex, required String icon}) async {
+    final s = normalizeNoteStyle(colorIndex, icon);
+    _update(id, (n) => n.copyWith(colorIndex: s.colorIndex, icon: s.icon));
+  }
 
   @override
   Future<String> duplicate(String id) async {

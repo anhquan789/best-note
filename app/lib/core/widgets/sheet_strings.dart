@@ -14,5 +14,11 @@ abstract final class SheetStrings {
   static const assignTomorrow = 'Ngày mai';
   static const assignNextWeek = 'Tuần sau';
   static const assignTime = 'Đặt giờ';
+  static const remindTitle = 'Nhắc việc';
+  static const remindNone = 'Không nhắc';
+  static const remindAtDue = 'Đúng hạn';
+  static const remind15 = 'Trước 15 phút';
+  static const remind60 = 'Trước 1 giờ';
+  static const remindNote = 'Việc có hạn tự hiện trong Việc đến hạn của Lịch. Việc chỉ có ngày nhắc lúc 09:00.';
   static const assignLocked = 'Bạn chỉ có quyền xem hoặc bình luận nên không đổi được người được giao, hạn hay trạng thái.';
 }

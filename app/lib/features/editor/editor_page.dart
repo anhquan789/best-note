@@ -27,6 +27,8 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../core/utils/attachment_rules.dart';
 import '../../data/providers/attachments_providers.dart';
 import 'editor_strings.dart';
+import 'note_checkdue_strings.dart';
+import 'note_links_strings.dart';
 import 'note_format_strings.dart';
 import 'note_table_block.dart';
 import 'note_view_strings.dart';
@@ -36,6 +38,7 @@ import '../../data/models/day_task.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/providers/members_providers.dart';
+import '../../data/providers/reminder_providers.dart' show remindersAvailableProvider;
 import '../../data/providers/share_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/tasks_repository.dart';
@@ -178,10 +181,12 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       today: today,
       canEdit: ref.read(currentRoleProvider).canEdit,
       labels: ref.read(calendarLabelsProvider),
+      remindAvailable: ref.read(remindersAvailableProvider),
+      initialRemind: existing?.remindMinutes,
     );
     if (r == null || !mounted) return;
     try {
-      await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id});
+      await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id}, remindMinutes: r.remindMinutes, setRemind: r.remindChosen);
     } on TaskException catch (e) {
       if (mounted) _toast(e.message);
     }
@@ -451,7 +456,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
     List<Widget> headOf(NoteDocument doc) => [
         if (stats != null) _ReadBadges(stats: stats),
-        if (state?.persisted ?? false) _AttachChips(noteId: widget.args.noteId),
+        if (state?.persisted ?? false) _AttachChips(noteId: widget.args.noteId, hasTasks: doc.blocks.any((b) => b.kind == DocBlockKind.task)),
         if (doc.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
         TextField(
           controller: _title,
@@ -658,8 +663,11 @@ class _RejectedCard extends StatelessWidget {
 
 /// Lối vào Tệp đính kèm (SCR-NOTE-ATTACH) và Ảnh (SCR-NOTE-IMAGE), kèm số lượng; chỉ với ghi chú đã lưu.
 class _AttachChips extends ConsumerWidget {
-  const _AttachChips({required this.noteId});
+  const _AttachChips({required this.noteId, this.hasTasks = false});
   final String noteId;
+
+  /// Ghi chú có khối việc cần làm: hiện chip "Việc có hạn" (SCR-NOTE-CHECKDUE).
+  final bool hasTasks;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -667,6 +675,7 @@ class _AttachChips extends ConsumerWidget {
     final list = ref.watch(attachmentsProvider(noteId)).asData?.value;
     final files = list?.length ?? 0;
     final images = list?.where((a) => isImageName(a.name)).length ?? 0;
+    final dueCount = hasTasks ? tasksOfNote(ref.watch(tasksProvider).asData?.value.tasks ?? const [], noteId).length : 0;
     Widget chip(Key k, String icon, String text, String route) => Semantics(
           button: true,
           label: text,
@@ -690,6 +699,8 @@ class _AttachChips extends ConsumerWidget {
       child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
         chip(const Key('chip-attachments'), 'paperclip', EditorStrings.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
         chip(const Key('chip-images'), 'image', EditorStrings.imagesChip(images), '/notes/edit/$noteId/images'),
+        if (hasTasks) chip(const Key('chip-checkdue'), 'checklist', NoteCheckDueStrings.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
+        chip(const Key('chip-links'), 'link', NoteLinksStrings.chip, '/notes/edit/$noteId/links'),
         chip(const Key('chip-find'), 'search', NoteViewStrings.findChip, '/notes/edit/$noteId/find'),
         chip(const Key('chip-collapse'), 'chevron_d', NoteViewStrings.collapseChip, '/notes/edit/$noteId/collapse'),
       ]),

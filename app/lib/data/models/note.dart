@@ -22,6 +22,7 @@ class NoteItem {
     required this.by,
     required this.collab,
     required this.colorIndex,
+    this.icon = '',
   });
   final String id, title, preview, time;
 
@@ -35,7 +36,10 @@ class NoteItem {
   final int collab;
   final int colorIndex; // 0..7 ↔ --c1..--c8
 
-  NoteItem copyWith({String? id, String? title, bool? pinned, String? folderId, List<String>? tagIds}) => NoteItem(
+  /// Biểu tượng (tên trong `AppIcon`); rỗng = mặc định.
+  final String icon;
+
+  NoteItem copyWith({String? id, String? title, bool? pinned, String? folderId, List<String>? tagIds, int? colorIndex, String? icon}) => NoteItem(
         id: id ?? this.id,
         title: title ?? this.title,
         preview: preview,
@@ -45,7 +49,8 @@ class NoteItem {
         tagIds: tagIds ?? this.tagIds,
         by: by,
         collab: collab,
-        colorIndex: colorIndex,
+        colorIndex: colorIndex ?? this.colorIndex,
+        icon: icon ?? this.icon,
       );
 }
 

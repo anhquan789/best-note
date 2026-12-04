@@ -15,6 +15,9 @@ abstract class NoteActionsRepository {
   Future<void> moveToFolder(String id, String folderId);
   Future<void> setTags(String id, List<String> tagIds);
 
+  /// Đặt màu (`0..7`) và biểu tượng của ghi chú (SCR-NOTE-STYLE); giá trị ngoài khoảng/lạ được đưa về mặc định.
+  Future<void> setStyle(String id, {required int colorIndex, required String icon});
+
   /// Nhân đôi thành ghi chú mới (id mới, tiêu đề "… (bản sao)", không ghim), trả về id mới.
   Future<String> duplicate(String id);
 
@@ -38,6 +41,7 @@ class NoteActionPermissions {
   final WorkspaceRole role;
   bool get canPin => true;
   bool get canMove => role.canEdit;
+  bool get canStyle => role.canEdit;
   bool get canTag => role.canEdit;
   bool get canDuplicate => role.canEdit;
   bool get canDelete => role.canEdit;
