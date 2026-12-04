@@ -180,6 +180,16 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     await Scrollable.ensureVisible(ctx, duration: d, alignment: .05, curve: AppMotion.standard);
   }
 
+  /// Cuộn tới khối [id] sau khi dựng xong (bảng vừa chèn ở cuối không được nằm khuất sau thanh công cụ).
+  void _scrollTo(String id) {
+    final d = context.motion.base;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _rowKeys[id]?.currentContext;
+      if (ctx == null || !ctx.mounted) return;
+      Scrollable.ensureVisible(ctx, duration: d, alignment: .5, curve: AppMotion.standard);
+    });
+  }
+
   Future<void> _copyDraft(RejectedChange c) async {
     await Clipboard.setData(ClipboardData(text: c.lines.join('\n')));
     if (mounted) _toast(EditorStrings.draftCopied);
@@ -342,7 +352,11 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                   if (b == null || b.isTable) return _toast(NoteFormatStrings.touchBlockFirst);
                   showTextStyleSheet(context, args: widget.args, blockId: b.id);
                 },
-                onTable: () => setState(() => _focused = notifier.insertTable(_focused)),
+                onTable: () {
+                  final id = notifier.insertTable(_focused);
+                  setState(() => _focused = id);
+                  _scrollTo(id);
+                },
                 onAdd: () => _focusLater(notifier.insertAfter(_focused, DocBlockKind.paragraph)),
                 onUp: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.move(_focused!, -1),
                 onDown: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.move(_focused!, 1),
