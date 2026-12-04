@@ -57,7 +57,7 @@ class NoteLockTickNotifier extends Notifier<int> {
 final noteLockTickProvider = NotifierProvider<NoteLockTickNotifier, int>(NoteLockTickNotifier.new);
 
 /// Ghi chú đang bị khóa (đã bật khóa và chưa mở khóa/hết thời gian mở).
-final noteIsLockedProvider = Provider.family<bool, String>((ref, noteId) {
+final noteIsLockedProvider = Provider.autoDispose.family<bool, String>((ref, noteId) {
   ref.watch(noteLockTickProvider);
   final s = ref.watch(noteLockSettingsProvider)[noteId] ?? const NoteLockSettings();
   return ref.read(noteLockSessionProvider).isLocked(noteId, s);

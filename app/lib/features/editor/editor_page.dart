@@ -29,6 +29,9 @@ import '../../data/providers/attachments_providers.dart';
 import 'editor_strings.dart';
 import 'note_versions_strings.dart';
 import 'note_checkdue_strings.dart';
+import 'note_export_strings.dart';
+import 'note_lock_gate.dart';
+import 'note_lock_strings.dart';
 import 'note_links_strings.dart';
 import 'note_format_strings.dart';
 import 'note_table_block.dart';
@@ -39,6 +42,7 @@ import '../../data/models/day_task.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/providers/members_providers.dart';
+import '../../data/providers/note_lock_providers.dart';
 import '../../data/providers/reminder_providers.dart' show remindersAvailableProvider;
 import '../../data/providers/share_providers.dart';
 import '../../data/providers/tasks_providers.dart';
@@ -71,7 +75,7 @@ class EditorRoute extends ConsumerWidget {
       folderId: list.any((f) => f.id == folderId) ? folderId : '',
       templateId: kind == 'template' ? templateId : '',
     );
-    return EditorPage(args: args);
+    return noteId.isEmpty ? EditorPage(args: args) : NoteLockGate(noteId: noteId, child: EditorPage(args: args));
   }
 }
 
@@ -676,6 +680,7 @@ class _AttachChips extends ConsumerWidget {
     final list = ref.watch(attachmentsProvider(noteId)).asData?.value;
     final files = list?.length ?? 0;
     final images = list?.where((a) => isImageName(a.name)).length ?? 0;
+    final locked = ref.watch(noteLockSettingsProvider)[noteId]?.enabled ?? false;
     final dueCount = hasTasks ? tasksOfNote(ref.watch(tasksProvider).asData?.value.tasks ?? const [], noteId).length : 0;
     Widget chip(Key k, String icon, String text, String route) => Semantics(
           button: true,
@@ -703,6 +708,8 @@ class _AttachChips extends ConsumerWidget {
         chip(const Key('chip-versions'), 'clock', NoteVersionsStrings.chip, '/notes/edit/$noteId/versions'),
         if (hasTasks) chip(const Key('chip-checkdue'), 'checklist', NoteCheckDueStrings.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
         chip(const Key('chip-links'), 'link', NoteLinksStrings.chip, '/notes/edit/$noteId/links'),
+        chip(const Key('chip-export'), 'download', NoteExportStrings.chip, '/notes/edit/$noteId/export'),
+        chip(const Key('chip-lock'), 'lock', locked ? NoteLockStrings.chipOn : NoteLockStrings.chip, '/notes/edit/$noteId/lock'),
         chip(const Key('chip-find'), 'search', NoteViewStrings.findChip, '/notes/edit/$noteId/find'),
         chip(const Key('chip-collapse'), 'chevron_d', NoteViewStrings.collapseChip, '/notes/edit/$noteId/collapse'),
       ]),
