@@ -53,7 +53,8 @@ void main() {
 
     test('khoảng khớp ở tên và đoạn trích đúng vị trí (đã dịch theo đoạn trích)', () {
       final h = findMeetingNotes(all, query: 'ngan sach', today: today).single;
-      expect(h.note.title.substring(h.titleRanges.single.$1, h.titleRanges.single.$2), 'ngân sách');
+      // Mỗi từ khóa được tô riêng: "ngan" và "sach".
+      expect([for (final r in h.titleRanges) h.note.title.substring(r.$1, r.$2)], ['ngân', 'sách']);
       expect(h.snippetRanges, isNotEmpty);
       for (final r in h.snippetRanges) {
         expect(h.snippet.substring(r.$1, r.$2).toLowerCase(), contains('ngân'));
@@ -119,7 +120,9 @@ void main() {
     test('copyWith đổi đúng trường và giữ trường còn lại', () {
       const base = MeetingFindFilters(date: MeetingDateRange.last7, attendeeIds: {'u1'}, tagIds: {'t'}, recurringOnly: true);
       final c = base.copyWith(date: MeetingDateRange.any);
-      expect((c.date, c.attendeeIds, c.tagIds, c.recurringOnly), (MeetingDateRange.any, {'u1'}, {'t'}, true));
+      expect((c.date, c.recurringOnly), (MeetingDateRange.any, true));
+      expect(c.attendeeIds, {'u1'});
+      expect(c.tagIds, {'t'});
       expect(base.copyWith(recurringOnly: false).recurringOnly, isFalse);
     });
   });
