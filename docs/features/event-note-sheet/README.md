@@ -16,13 +16,14 @@ Mở một ghi chú thuộc sự kiện thì thấy ngay nó thuộc sự kiện
 ![Ai xem và sửa (sáng)](screenshots/access-light.png)
 ![Ai xem và sửa (tối)](screenshots/access-dark.png)
 ![Chưa tải về máy (sáng)](screenshots/offline-light.png)
+![Chưa tải về máy (tối)](screenshots/offline-dark.png)
 
 ## Kiểm thử
 - `test/meeting/event_note_source_test.dart`, `note_access_test.dart`, `editor_failure_test.dart`: logic thuần (đỏ trước, xanh sau).
+- `test/note_export_lock/note_lock_router_test.dart`: thêm `access` vào các màn con bị chặn khi ghi chú khóa chưa mở (trang quyền đi qua `redirect` khóa của #142).
 - `test/editor/event_note_ui_test.dart`: thẻ, nút mở đúng lần họp, trang quyền, ba trạng thái ngoại tuyến/lỗi/không quyền.
 - Ba file test editor cũ chỉ thêm giả lập "không thuộc sự kiện" (editor giờ đọc lịch), không đổi khẳng định.
 
 ## Ghi chú / việc còn lại
-- Ảnh chế độ tối của màn "chưa tải về máy" không chụp được ở simulator; trạng thái này có widget test.
 - Tiêu đề thanh trên của màn lỗi vẫn là "Ghi chú mới" (có sẵn từ trước, chưa sửa).
 - Lát 2 (SCR-EVN-PREVIOUS/SERIES/DELETED) làm ở nhánh khác. Chuỗi tiếng Việt cứng chờ i18n.

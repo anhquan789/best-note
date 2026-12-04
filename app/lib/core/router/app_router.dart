@@ -29,6 +29,7 @@ import '../../features/calendar/meeting_tasks_page.dart';
 import '../../features/calendar/calendar_week_page.dart';
 import '../../features/calendar/event_paths.dart';
 import '../../features/folders/folders_page.dart';
+import '../../data/providers/note_lock_providers.dart';
 import '../../features/editor/editor_page.dart';
 import '../../features/attachments/attachments_page.dart';
 import '../../features/editor/note_collapse_page.dart';
@@ -41,7 +42,9 @@ import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
 import '../../features/editor/note_checkdue_page.dart';
 import '../../features/editor/event_note_access_page.dart';
+import '../../features/editor/note_export_page.dart';
 import '../../features/editor/note_links_page.dart';
+import '../../features/editor/note_lock_page.dart';
 import '../../features/notes/note_style_page.dart';
 import '../../features/notes/pinned_page.dart';
 import '../../features/notes/quick_note_page.dart';
@@ -129,6 +132,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
                 appRoute(
                   path: 'edit/:id',
+                  // Ghi chú đã khóa mà chưa mở: mọi màn con (xuất, tìm, phiên bản…) về màn khóa của ghi chú, không lộ nội dung qua đường tắt.
+                  redirect: (context, state) {
+                    final id = state.pathParameters['id'] ?? '';
+                    if (state.uri.path == '/notes/edit/$id') return null;
+                    return ref.read(noteIsLockedProvider(id)) ? '/notes/edit/$id' : null;
+                  },
                   // Đọc được với mọi vai trò (chỉ-đọc cho người xem); sửa bị chặn trong EditorNotifier.
                   builder: (_, state) => EditorRoute(noteId: state.pathParameters['id'] ?? ''),
                   routes: [
@@ -141,6 +150,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                     appRoute(path: 'find', builder: (_, state) => NoteFindPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'access', builder: (_, state) => EventNoteAccessPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'links', builder: (_, state) => NoteLinksPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'export', builder: (_, state) => NoteExportPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'lock', builder: (_, state) => NoteLockPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'checkdue', builder: (_, state) => NoteCheckDuePage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'collapse', builder: (_, state) => NoteCollapsePage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'images', builder: (_, state) => NoteImagesPage(noteId: state.pathParameters['id'] ?? '')),

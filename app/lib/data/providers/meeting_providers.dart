@@ -1,3 +1,4 @@
+import 'note_lock_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/guards.dart';
@@ -124,6 +125,7 @@ final meetingNotesProvider = FutureProvider.autoDispose<List<MeetingNote>>(
     final entries = ref.watch(meetingNoteEntriesProvider).asData?.value ?? const <MeetingEntry>[];
     final calendar = ref.watch(calendarProvider).asData?.value;
     final tags = <String, List<String>>{for (final n in ref.watch(notesProvider).asData?.value.notes ?? const <NoteItem>[]) n.id: n.tagIds};
+    final locks = ref.watch(noteLockSettingsProvider);
     final repo = ref.read(noteDocumentsRepositoryProvider);
     final docs = <String, Future<NoteDocument?>>{};
     Future<NoteDocument?> load(String id) => docs.putIfAbsent(id, () async {
@@ -140,14 +142,15 @@ final meetingNotesProvider = FutureProvider.autoDispose<List<MeetingNote>>(
       out.add(MeetingNote(
         entry: e,
         title: doc.title,
-        body: doc.blocks.map((b) => b.plainText).where((t) => t.trim().isNotEmpty).join('\n'),
+        // Ghi chú khóa + ẩn xem trước: chỉ khớp theo tiêu đề, không để nội dung lọt vào kết quả tìm.
+        body: locks[e.noteId]?.hidesContent == true ? '' : doc.blocks.map((b) => b.plainText).where((t) => t.trim().isNotEmpty).join('\n'),
         tagIds: tags[e.noteId] ?? const [],
         recurring: calendar?.eventById(e.event.id)?.isRecurring ?? false,
       ));
     }
     return out;
   },
-  dependencies: [meetingNoteEntriesProvider, notesProvider, calendarProvider],
+  dependencies: [meetingNoteEntriesProvider, notesProvider, calendarProvider, noteLockSettingsProvider],
 );
 
 /// Mã ghi chú → cuộc họp của nó (ghi chú cả chuỗi dùng chung cho nhiều buổi thì lấy buổi MỚI nhất).

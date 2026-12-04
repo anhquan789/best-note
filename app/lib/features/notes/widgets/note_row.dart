@@ -55,7 +55,7 @@ class NoteRow extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: note.title,
+      label: note.locked ? NoteActionStrings.lockedLabel(note.title) : note.title,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -105,10 +105,17 @@ class NoteRow extends StatelessWidget {
                         if (onActions != null) _MoreButton(label: NoteActionStrings.semanticsMore(note.title), onTap: onActions!),
                       ],
                     ),
-                    Text(note.preview,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: t.ink3, fontSize: 14, height: _lh)),
+                    if (note.locked && note.preview.isEmpty)
+                      Row(key: Key('note-locked-${note.id}'), children: [
+                        AppIcon.sm('lock', color: t.ink3),
+                        const SizedBox(width: AppTokens.s1),
+                        Text(NoteActionStrings.lockedPreview, style: TextStyle(color: t.ink3, fontSize: 14, height: _lh)),
+                      ])
+                    else
+                      Text(note.preview,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: t.ink3, fontSize: 14, height: _lh)),
                     const SizedBox(height: AppTokens.s2),
                     _Meta(note: note, folderName: folderName),
                   ],

@@ -7,6 +7,8 @@ abstract final class NoteActionStrings {
   static const noFolder = 'Không thư mục';
   static const addTags = 'Gắn thẻ';
   static const noTags = 'Chưa có thẻ';
+  static const lockedPreview = 'Ghi chú đã khóa';
+  static String lockedLabel(String title) => '$title, đã khóa';
   static const style = 'Màu và biểu tượng';
   static const styleSub = 'Hiện ở danh sách và thẻ ghi chú';
   static const duplicate = 'Nhân đôi';
