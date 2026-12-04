@@ -166,7 +166,7 @@ void main() {
 
   testWidgets('chỉ đọc: có thông báo, không có thanh công cụ, ô nhập chỉ đọc', (tester) async {
     final (_, repo) = await pump(tester, role: WorkspaceRole.viewer);
-    expect(find.text('Bạn chỉ có quyền đọc ghi chú này: xem được nhưng không sửa.'), findsOneWidget);
+    expect(find.text('Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.'), findsOneWidget);
     expect(find.bySemanticsLabel('Xóa khối'), findsNothing);
     for (final f in tester.widgetList<TextField>(find.byType(TextField))) {
       expect(f.readOnly, isTrue);

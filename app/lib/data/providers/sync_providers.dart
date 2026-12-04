@@ -173,3 +173,11 @@ final rejectedActionsProvider = Provider<RejectedActions>((ref) {
     },
   );
 });
+
+/// Thay đổi của ghi chú [noteId] bị máy chủ từ chối (vd. quyền bị hạ lúc ngoại tuyến); null khi không có.
+final noteRejectedProvider = FutureProvider.autoDispose.family<RejectedChange?, String>((ref, noteId) async {
+  ref.watch(syncStatusProvider);
+  final ops = await ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.rejected);
+  final op = ops.where((o) => o.entity == 'note' && o.entityId == noteId).firstOrNull;
+  return op == null ? null : ref.watch(rejectedResolverProvider).load(op.opId);
+});
