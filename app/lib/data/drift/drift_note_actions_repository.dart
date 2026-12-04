@@ -59,6 +59,9 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
       });
 
   @override
+  Future<void> setStyle(String id, {required int colorIndex, required String icon}) async {}
+
+  @override
   Future<String> duplicate(String id) => db.transaction(() async {
         final n = await _active(id);
         final newNoteId = newId();

@@ -37,6 +37,9 @@ class FakeNoteActionsRepository implements NoteActionsRepository {
   Future<void> setTags(String id, List<String> tagIds) async => _update(id, (n) => n.copyWith(tagIds: tagIds.toSet().toList()));
 
   @override
+  Future<void> setStyle(String id, {required int colorIndex, required String icon}) async {}
+
+  @override
   Future<String> duplicate(String id) async {
     final n = store.items[_index(id)];
     final copy = n.copyWith(id: 'dup-${++_dup}', title: '${n.title} (bản sao)', pinned: false);
