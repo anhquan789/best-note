@@ -87,6 +87,8 @@ abstract final class CalendarStrings {
   static const discardText = 'Các thay đổi chưa lưu sẽ mất.';
   static const keepEditing = 'Tiếp tục sửa';
   static const discard = 'Bỏ thay đổi';
+  /// Mỗi màu kèm một hình riêng để phân biệt được khi không thấy rõ màu (NFR-022).
+  static const colorGlyphs = ['●', '▲', '■', '◆', '★', '✚', '▼', '♥'];
   static const colorNames = ['Xanh ngọc', 'Xanh dương', 'Tím', 'Hồng', 'Cam', 'Vàng', 'Xanh lá', 'Xám'];
   // Xung đột khi sửa/xóa
   static const conflictTitle = 'Sự kiện đã được sửa ở nơi khác';
