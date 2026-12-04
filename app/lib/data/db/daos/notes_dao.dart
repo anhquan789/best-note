@@ -64,10 +64,11 @@ class NotesDao {
 
   Future<void> restore(String id) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(const NoteRowsCompanion(deletedAt: Value(null), deletedBy: Value('')));
 
-  /// Xóa hẳn; khối và liên kết thẻ đi theo nhờ khóa ngoài `ON DELETE CASCADE`.
+  /// Xóa hẳn; khối và liên kết thẻ đi theo nhờ khóa ngoài `ON DELETE CASCADE`. Người gọi phải dọn đính kèm TRƯỚC (`AttachmentCleanup`) để xử lý outbox và tệp cục bộ.
   Future<int> purge(String id) => (_db.delete(_db.noteRows)..where((t) => t.id.equals(id))).go();
 
   /// Xóa hẳn ghi chú trong thùng rác có deletedAt TRƯỚC [cutoff] (nghiêm ngặt: đúng mốc thì còn).
+  /// TODO: chưa có nơi gọi; khi nối phải dọn đính kèm từng ghi chú (`AttachmentCleanup`) thay vì xóa hàng loạt thẳng.
   Future<int> purgeTrashedBefore(DateTime cutoff) => (_db.delete(_db.noteRows)..where((t) => t.deletedAt.isNotNull() & t.deletedAt.isSmallerThanValue(cutoff.toUtc()))).go();
 
   NoteRowsCompanion _row(NoteRecord n) => NoteRowsCompanion.insert(

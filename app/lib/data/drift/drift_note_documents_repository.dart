@@ -1,4 +1,5 @@
 import '../db/app_database.dart';
+import 'attachment_cleanup.dart';
 import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
@@ -8,12 +9,15 @@ import '../repositories/note_documents_repository.dart';
 
 /// Nội dung ghi chú lưu trong Drift. Giờ qua [now], người thao tác qua [actorId], id mới qua [newId] (không gọi đồng hồ/ngẫu nhiên trực tiếp).
 class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
-  DriftNoteDocumentsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox});
+  DriftNoteDocumentsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox, this.removeFiles});
   final AppDatabase db;
   final DateTime Function() now;
   final String Function() actorId;
   final String Function() newId;
   final OutboxRecorder? outbox;
+
+  /// Xóa tệp đính kèm cục bộ khi bỏ ghi chú (null = không xóa tệp).
+  final LocalFileRemover? removeFiles;
 
   @override
   Future<NoteDocument> load(String id) async {
@@ -48,17 +52,22 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
 
   /// Bỏ ghi chú. Máy chủ chưa biết ghi chú (thao tác tạo chưa gửi) thì chỉ hủy hàng đợi của nó; đã gửi rồi thì xếp thao tác xóa.
   @override
-  Future<void> discard(String id) => db.transaction(() async {
-        final cur = await db.notes.byId(id);
-        if (cur == null) return;
-        final rec = outbox;
-        if (rec != null) {
-          if (await db.outbox.hasUnsentCreate('note', id)) {
-            await db.outbox.removeForEntity('note', id);
-          } else {
-            await rec.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
-          }
+  Future<void> discard(String id) async {
+    final paths = await db.transaction(() async {
+      final cur = await db.notes.byId(id);
+      if (cur == null) return const <String>[];
+      final files = await AttachmentCleanup(db, outbox).dropForNote(id);
+      final rec = outbox;
+      if (rec != null) {
+        if (await db.outbox.hasUnsentCreate('note', id)) {
+          await db.outbox.removeForEntity('note', id);
+        } else {
+          await rec.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
         }
-        await db.notes.purge(id);
-      });
+      }
+      await db.notes.purge(id);
+      return files;
+    });
+    await AttachmentCleanup.removeAfterCommit(removeFiles, paths);
+  }
 }

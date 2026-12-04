@@ -34,6 +34,17 @@ class AttachmentsDao {
 
   Future<int> delete(String id) => (_db.delete(_db.noteAttachmentRows)..where((t) => t.id.equals(id))).go();
 
+  /// Xóa mọi đính kèm của ghi chú; trả số hàng đã xóa.
+  Future<int> deleteForNote(String noteId) => (_db.delete(_db.noteAttachmentRows)..where((t) => t.noteId.equals(noteId))).go();
+
+  /// Trong [paths], những đường dẫn cục bộ còn được một đính kèm (của ghi chú nào) dùng.
+  Future<Set<String>> pathsInUse(Iterable<String> paths) async {
+    final list = paths.where((p) => p.isNotEmpty).toList();
+    if (list.isEmpty) return const {};
+    final rows = await (_db.select(_db.noteAttachmentRows)..where((t) => t.localPath.isIn(list))).get();
+    return {for (final r in rows) r.localPath};
+  }
+
   Future<void> setStatus(String id, AttachmentStatus s) => (_db.update(_db.noteAttachmentRows)..where((t) => t.id.equals(id))).write(NoteAttachmentRowsCompanion(status: Value(s.index)));
 
   NoteAttachment _toModel(NoteAttachmentRow r) => NoteAttachment(
