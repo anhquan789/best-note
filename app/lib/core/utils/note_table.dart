@@ -57,30 +57,33 @@ TableCells setCell(TableCells cells, int row, int col, String value) {
 /// Mã hóa để lưu (JSON `{"h": hàng tiêu đề, "c": ô}`). [decodeTable] đọc lại.
 String encodeTable(TableCells cells, {bool header = true}) => jsonEncode({'h': header, 'c': cells});
 
-/// Đọc lại; dữ liệu hỏng/thiếu không làm sập: về bảng 1 × 1 trống, hàng ngắn được bù ô trống, vượt giới hạn bị cắt.
-({TableCells cells, bool header}) decodeTable(String body) {
+/// Chuẩn hóa ô đọc từ JSON bất kỳ (payload đồng bộ, DB): sai kiểu/thiếu/rỗng về bảng 1 × 1 trống, hàng ngắn được bù ô trống,
+/// giá trị không phải chuỗi thành chuỗi rỗng, vượt giới hạn bị cắt. Luôn trả bảng hình chữ nhật ít nhất 1 × 1.
+TableCells tableCellsFromJson(Object? raw) {
   TableCells empty() => [
         ['']
       ];
-  Object? json;
-  try {
-    json = jsonDecode(body);
-  } catch (_) {
-    return (cells: empty(), header: true);
-  }
-  if (json is! Map) return (cells: empty(), header: true);
-  final header = json['h'] is bool ? json['h'] as bool : true;
-  final raw = json['c'];
-  if (raw is! List) return (cells: empty(), header: header);
+  if (raw is! List) return empty();
   final rows = <List<String>>[];
   for (final r in raw.take(tableMaxRows)) {
     if (r is! List) continue;
     rows.add([for (final v in r.take(tableMaxCols)) v is String ? v : '']);
   }
-  if (rows.isEmpty) return (cells: empty(), header: header);
   final width = rows.fold<int>(0, (m, r) => r.length > m ? r.length : m);
-  if (width == 0) return (cells: empty(), header: header);
-  return (cells: [for (final r in rows) [...r, ...List<String>.filled(width - r.length, '')]], header: header);
+  if (rows.isEmpty || width == 0) return empty();
+  return [for (final r in rows) [...r, ...List<String>.filled(width - r.length, '')]];
+}
+
+/// Đọc lại; dữ liệu hỏng/thiếu không làm sập (xem [tableCellsFromJson]); cờ hàng tiêu đề mặc định true.
+({TableCells cells, bool header}) decodeTable(String body) {
+  Object? json;
+  try {
+    json = jsonDecode(body);
+  } catch (_) {
+    return (cells: tableCellsFromJson(null), header: true);
+  }
+  if (json is! Map) return (cells: tableCellsFromJson(null), header: true);
+  return (cells: tableCellsFromJson(json['c']), header: json['h'] is bool ? json['h'] as bool : true);
 }
 
 /// Các ô, cách nhau bằng tab, mỗi hàng một dòng.

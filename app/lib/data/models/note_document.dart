@@ -36,6 +36,21 @@ class DocBlock {
   /// Văn bản thuần của khối để tìm/đếm/xem trước: bảng thì các ô, cách nhau bằng tab và xuống dòng.
   String get plainText => isTable ? tableToText(cells) : text;
 
+  /// Cùng khối với id khác (đổi id khi gộp hai bản trùng id) mà không mất kiểu, tô sáng, bảng.
+  DocBlock withId(String newId) => DocBlock(id: newId, kind: kind, text: text, done: done, highlight: highlight, cells: cells, headerRow: headerRow);
+
+  /// Cùng nội dung và định dạng (bỏ qua id): kiểu, chữ, việc xong, tô sáng, bảng (ô, hàng tiêu đề).
+  bool sameContentAs(DocBlock o) {
+    if (kind != o.kind || text != o.text || done != o.done || highlight != o.highlight || headerRow != o.headerRow || cells.length != o.cells.length) return false;
+    for (var r = 0; r < cells.length; r++) {
+      if (cells[r].length != o.cells[r].length) return false;
+      for (var c = 0; c < cells[r].length; c++) {
+        if (cells[r][c] != o.cells[r][c]) return false;
+      }
+    }
+    return true;
+  }
+
   DocBlock copyWith({DocBlockKind? kind, String? text, bool? done, int? highlight, List<List<String>>? cells, bool? headerRow}) =>
       DocBlock(id: id, kind: kind ?? this.kind, text: text ?? this.text, done: done ?? this.done, highlight: highlight ?? this.highlight, cells: cells ?? this.cells, headerRow: headerRow ?? this.headerRow);
 }
