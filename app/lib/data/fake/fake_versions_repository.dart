@@ -45,5 +45,10 @@ class FakeVersionsRepository implements VersionsRepository {
   }
 
   @override
-  Future<DocVersion> rename(String noteId, String versionId, String? name) => throw UnimplementedError();
+  Future<DocVersion> rename(String noteId, String versionId, String? name) async {
+    final r = renameVersion(_of(noteId), versionId, name);
+    if (r == null) throw const VersionException(VersionError.notFound);
+    _store[noteId] = r;
+    return r.firstWhere((v) => v.id == versionId);
+  }
 }
