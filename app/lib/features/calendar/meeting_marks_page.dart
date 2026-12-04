@@ -242,8 +242,8 @@ class _Dot extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      width: AppTokens.s2 - 1,
-      height: AppTokens.s2 - 1,
+      width: AppTokens.s1h,
+      height: AppTokens.s1h,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: switch (mark) { MeetingMark.hasNote => t.primary, MeetingMark.missed => Colors.transparent, MeetingMark.upcoming => t.surface3 },
@@ -273,13 +273,13 @@ class _DayCell extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 64),
-          margin: const EdgeInsets.symmetric(horizontal: AppTokens.s1 / 2),
+          margin: const EdgeInsets.symmetric(horizontal: AppTokens.sHalf),
           decoration: BoxDecoration(color: isToday ? t.accentSoft : null, borderRadius: BorderRadius.circular(AppTokens.rMd)),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Text(dow, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700)),
             Text('${day.day}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s1),
-            SizedBox(height: AppTokens.s2, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [for (final m in marks.take(3)) Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1 / 2), child: _Dot(m))])),
+            SizedBox(height: AppTokens.s2, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [for (final m in marks.take(3)) Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.sHalf), child: _Dot(m))])),
           ]),
         ),
       ),
@@ -323,7 +323,7 @@ class _Row extends StatelessWidget {
         child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Container(width: AppTokens.s1, decoration: BoxDecoration(color: t.eventColors[e.colorIndex % t.eventColors.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
           const SizedBox(width: AppTokens.s3),
-          SizedBox(width: 56, child: Text('$start\n$end', style: ts(t.ink3, AppTokens.tXs, h: 1.5))),
+          SizedBox(width: AppTokens.touchLg, child: Text('$start\n$end', style: ts(t.ink3, AppTokens.tXs, h: 1.5))),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Semantics(
