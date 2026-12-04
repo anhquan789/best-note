@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -159,7 +160,7 @@ class _WheelState extends State<_Wheel> {
   void didUpdateWidget(_Wheel old) {
     super.didUpdateWidget(old);
     if (old.selected != widget.selected && _c.hasClients) {
-      _c.animateTo(_offset(widget.selected).clamp(0, _c.position.maxScrollExtent).toDouble(), duration: const Duration(milliseconds: 200), curve: Curves.easeOut);
+      _c.animateTo(_offset(widget.selected).clamp(0, _c.position.maxScrollExtent).toDouble(), duration: context.motion.base, curve: AppMotion.standard);
     }
   }
 
