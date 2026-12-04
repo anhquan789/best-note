@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khóa từng ghi chú</title>
+<meta name="scr-id" content="SCR-NOTE-LOCK">
+<meta name="scr-title" content="Khóa từng ghi chú">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-08">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,locked,failed">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.lk-wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s4)}
+.lk-row{display:flex;align-items:center;gap:var(--s3);min-height:64px}
+.lk-row .txt{flex:1;min-width:0}
+.lk-card{background:var(--surface);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);padding:var(--s2) var(--s4)}
+.lk-card .lk-row+.lk-row{border-top:1px solid var(--line)}
+.lk-sub{padding:var(--s2) 0 var(--s3)}
+.lk-scr{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s4);min-height:100%;padding:var(--s6) var(--s4)}
+.lk-ghost{width:100%;max-width:360px;display:flex;flex-direction:column;gap:var(--s2);filter:blur(7px);opacity:.7;pointer-events:none;user-select:none}
+.lk-ghost i{display:block;height:12px;border-radius:6px;background:var(--surface-3)}
+.lk-ring{width:88px;height:88px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;transition:transform var(--dur-3) var(--ease-spring)}
+.lk-ring.ok{background:var(--success-soft);color:var(--success);transform:scale(1.1)}
+.lk-ring.bad{background:var(--danger-soft);color:var(--danger);animation:lkShake .4s}
+@keyframes lkShake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.lk-ring.bad{animation:none}}
+.lk-col{display:flex;flex-direction:column;gap:var(--s2);width:100%;max-width:320px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Khóa ghi chú" data-en="Lock note" data-ja="ノートをロック">Khóa ghi chú</h1>
+  </header>
+  <div class="content pad" id="sc"><div class="lk-wrap" id="root"></div></div>
+</div></div>
+<div class="dialog" id="dOff"><h3 data-vi="Tắt khóa ghi chú này?" data-en="Turn off lock for this note?" data-ja="このノートのロックを解除しますか？">Tắt khóa ghi chú này?</h3><p data-vi="Ghi chú sẽ lại hiện xem trước trong danh sách, tìm kiếm và widget." data-en="The note will show its preview again in the list, search and widgets." data-ja="リスト、検索、ウィジェットにプレビューが再び表示されます。">Ghi chú sẽ lại hiện xem trước trong danh sách, tìm kiếm và widget.</p><div class="d-actions"><button class="btn text" data-close data-vi="Giữ khóa" data-en="Keep lock" data-ja="ロックを維持">Giữ khóa</button><button class="btn danger" id="offYes" data-vi="Tắt khóa" data-en="Turn off" data-ja="解除する">Tắt khóa</button></div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var P=TCN.params,on=P.state==='locked'||P.state==='failed',hide=true,after='1',phase=(P.state==='locked'||P.state==='failed')?'locked':'settings',tries=P.state==='failed'?3:0,status='';
+function ghost(){return '<div class="lk-ghost" aria-hidden="true"><i style="width:60%;height:20px"></i><i></i><i style="width:92%"></i><i style="width:78%"></i></div>'}
+function settings(){
+  return '<div class="lk-card"><div class="lk-row"><span class="idea-ico" style="width:44px;height:44px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none"><i data-icon="lock"></i></span><div class="txt"><div class="t1 bold">'+S('Khóa ghi chú này','Lock this note','このノートをロック')+'</div><div class="t-xs muted">'+S('Chỉ ghi chú này, không ảnh hưởng ghi chú khác','This note only; others are unaffected','このノートのみ対象')+'</div></div><span class="switch-hit"><span class="switch'+(on?' on':'')+'" id="swLock" role="switch" aria-checked="'+on+'" tabindex="0" aria-label="'+S('Khóa ghi chú này','Lock this note','このノートをロック')+'"></span></span></div>'+
+  (on?'<div class="lk-row"><div class="txt"><div class="t1">'+S('Ẩn xem trước ở danh sách','Hide preview in list','リストでプレビューを隠す')+'</div><div class="t-xs muted">'+S('Cũng ẩn khỏi widget và kết quả tìm kiếm','Also hidden from widgets and search results','ウィジェットと検索結果からも非表示')+'</div></div><span class="switch-hit"><span class="switch'+(hide?' on':'')+'" id="swHide" role="switch" aria-checked="'+hide+'" tabindex="0" aria-label="'+S('Ẩn xem trước','Hide preview','プレビューを隠す')+'"></span></span></div>'+
+  '<div class="lk-sub"><div class="t-sm bold" style="margin-bottom:var(--s2)">'+S('Khóa lại sau','Re-lock after','再ロックまで')+'</div><div class="segmented" id="aft"><button data-a="0" class="'+(after==='0'?'on':'')+'">'+S('Ngay','Right away','すぐ')+'</button><button data-a="1" class="'+(after==='1'?'on':'')+'">'+S('1 phút','1 min','1分')+'</button><button data-a="5" class="'+(after==='5'?'on':'')+'">'+S('5 phút','5 min','5分')+'</button></div></div>':'')+'</div>'+
+  (on?'<div class="banner"><i data-icon="shield" data-c="sm"></i><span>'+S('Mở bằng Face ID/vân tay hoặc mã của app (Cài đặt › Khóa ứng dụng). Quên mã vẫn mở được bằng đăng nhập lại.','Unlock with Face ID/fingerprint or the app code (Settings › App lock). If you forget the code, signing in again unlocks.','Face ID／指紋またはアプリのコードで解除（設定 › アプリロック）。コードを忘れた場合は再ログインで解除できます。')+'</span></div><button class="btn outline block" id="seeLock"><i data-icon="eye" data-c="sm"></i><span>'+S('Xem màn hình khóa','Preview lock screen','ロック画面を確認')+'</span></button>':'<p class="t-sm soft tc">'+S('Bật để yêu cầu xác thực mỗi khi mở ghi chú này.','Turn on to require authentication each time you open this note.','オンにすると、開くたびに認証が必要になります。')+'</p>');
+}
+function locked(){
+  var bad=status==='bad',block=tries>=3;
+  return '<div class="lk-scr">'+ghost()+'<div class="lk-ring'+(status==='ok'?' ok':bad?' bad':'')+'" aria-hidden="true">'+TCN.icon(status==='ok'?'unlock':'lock')+'</div><h2 class="t-title">'+(status==='ok'?S('Đã mở khóa','Unlocked','解除しました'):S('Ghi chú đã khóa','Note is locked','ノートはロック中です'))+'</h2>'+
+   '<p class="soft t-sm" role="status">'+(block?S('Sai quá 3 lần. Thử lại sau 30 giây hoặc dùng mã của app.','Too many attempts. Try again in 30 seconds or use the app code.','3回失敗しました。30秒後に再試行するか、アプリのコードを使ってください。'):bad?S('Chưa nhận ra. Còn '+(3-tries)+' lần thử.','Not recognised. '+(3-tries)+' tries left.','認識できません。残り'+(3-tries)+'回。'):S('Xác thực để xem nội dung.','Authenticate to view the content.','認証して内容を表示します。'))+'</p>'+
+   '<div class="lk-col"><button class="btn primary block'+(block?' disabled':'')+'" id="bio"><i data-icon="shield" data-c="sm"></i><span>'+S('Mở bằng sinh trắc học','Unlock with biometrics','生体認証で解除')+'</span></button><button class="btn tonal block" id="code"><i data-icon="key" data-c="sm"></i><span>'+S('Dùng mã của app','Use app code','アプリのコードを使う')+'</span></button><button class="btn text block" id="backSet"><span>'+S('Quay lại cài đặt','Back to settings','設定に戻る')+'</span></button></div></div>';
+}
+function render(){TCN.render('#root',phase==='locked'?locked():settings())}
+function bio(ok){
+  if(tries>=3)return;
+  if(ok){status='ok';render();TCN.goal('note-unlocked');setTimeout(function(){phase='settings';status='';tries=0;render();TCN.toast({vi:'Đã mở khóa (minh họa): ghi chú sẽ hiện nội dung',en:'Unlocked (demo): the note would show its content',ja:'解除しました（デモ）：内容が表示されます'})},P.motion==='1'?0:900)}
+  else{tries++;status='bad';render()}
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('#swLock')){if(on){TCN.open('dOff')}else{on=true;render();TCN.toast({vi:'Đã khóa ghi chú này',en:'Note locked',ja:'ノートをロックしました'})}return}
+  if(t.closest('#offYes')){on=false;TCN.close();render();return}
+  if(t.closest('#swHide')){hide=!hide;render();return}
+  var a=t.closest('#aft button');if(a){after=a.getAttribute('data-a');render();return}
+  if(t.closest('#seeLock')){phase='locked';status='';tries=0;render();return}
+  if(t.closest('#backSet')){phase='settings';status='';render();return}
+  if(t.closest('#bio')){bio(tries>=1);return}
+  if(t.closest('#code')){tries=0;status='ok';render();setTimeout(function(){phase='settings';status='';render()},P.motion==='1'?0:900)}
+});
+window.addEventListener('tcn:params',function(){P=TCN.params;render()});
+render();
+})();
+</script>
+</body>
+</html>

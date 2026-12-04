@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tìm trong ghi chú</title>
+<meta name="scr-id" content="SCR-NOTE-FIND">
+<meta name="scr-title" content="Tìm trong ghi chú">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-12">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,none">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.fd-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.fd-doc{max-width:680px;margin:0 auto;padding:var(--s2) var(--s4) var(--s6);line-height:1.8}
+.fd-doc h2{font-size:var(--t-title);font-weight:800;margin:var(--s3) 0 var(--s2)}
+.fd-doc p{margin-bottom:var(--s3);color:var(--ink-2)}
+.fd-doc mark{background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:0 1px}
+.fd-doc mark.cur{background:var(--accent);color:var(--ink);box-shadow:0 0 0 2px var(--accent)}
+.fd-bar{flex:none;background:var(--surface);border-top:1px solid var(--line);padding:var(--s2) var(--s3) calc(var(--safe-bottom) + var(--s2));display:flex;flex-direction:column;gap:var(--s2)}
+.fd-row{display:flex;align-items:center;gap:var(--s2)}
+.fd-row .input{flex:1;min-width:0}
+.fd-cnt{min-width:56px;text-align:center;font-size:var(--t-sm);font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fd-cnt.none{color:var(--danger)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Quy trình onboarding nhân sự mới" data-en="New hire onboarding process" data-ja="新入社員オンボーディング手順">Quy trình onboarding nhân sự mới</h1>
+  </header>
+  <div class="fd-body">
+    <div class="content" id="sc"><div class="fd-doc" id="doc"></div></div>
+    <div class="fd-bar" role="search">
+      <div class="fd-row">
+        <input class="input" id="q" type="search" autocomplete="off" data-ph-vi="Tìm trong ghi chú" data-ph-en="Find in note" data-ph-ja="ノート内を検索" placeholder="Tìm trong ghi chú" aria-label="Tìm trong ghi chú" data-al-vi="Tìm trong ghi chú" data-al-en="Find in note" data-al-ja="ノート内を検索">
+        <span class="fd-cnt" id="cnt" role="status" aria-live="polite"></span>
+        <button class="icon-btn" id="prev" aria-label="Kết quả trước" data-al-vi="Kết quả trước" data-al-en="Previous match" data-al-ja="前の結果"><i data-icon="chevron_u"></i></button>
+        <button class="icon-btn" id="next" aria-label="Kết quả sau" data-al-vi="Kết quả sau" data-al-en="Next match" data-al-ja="次の結果"><i data-icon="chevron_d"></i></button>
+      </div>
+      <div class="fd-row" id="repRow" hidden>
+        <input class="input" id="rep" autocomplete="off" data-ph-vi="Thay bằng…" data-ph-en="Replace with…" data-ph-ja="置換後…" placeholder="Thay bằng…" aria-label="Thay bằng" data-al-vi="Thay bằng" data-al-en="Replace with" data-al-ja="置換後">
+        <button class="btn outline" id="r1" data-vi="Thay" data-en="Replace" data-ja="置換">Thay</button>
+        <button class="btn primary" id="rAll" data-vi="Thay tất cả" data-en="Replace all" data-ja="すべて置換">Thay tất cả</button>
+      </div>
+      <div class="row" style="justify-content:space-between"><button class="btn text" id="toggleRep" data-role-min="editor" data-vi="Thay thế" data-en="Replace" data-ja="置換">Thay thế</button><label class="row" style="gap:var(--s2);min-height:44px"><span class="check-hit"><span class="check" id="cs" role="checkbox" aria-checked="false" tabindex="0"><i data-icon="check" data-c="sm"></i></span></span><span class="t-sm" data-vi="Phân biệt hoa/thường" data-en="Match case" data-ja="大文字小文字を区別">Phân biệt hoa/thường</span></label></div>
+    </div>
+  </div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var paras=[['h2','Ngày 1: tài khoản và thiết bị'],['p','Tạo email công ty, cấp laptop và cài công cụ làm việc. Người phụ trách IT kiểm tra từng mục cùng nhân sự mới.'],['h2','Ngày 2: giới thiệu team'],['p','Buổi giới thiệu 30 phút với từng nhóm. Người hướng dẫn chuẩn bị sơ đồ tổ chức và danh sách tài liệu cần đọc.'],['h2','Tuần 1: dự án đầu tiên'],['p','Nhận một việc nhỏ, có người review. Mục tiêu là quen quy trình. Người hướng dẫn nhận xét cuối tuần.']];
+var q='',idx=0,matches=0,cs=false;
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function rx(){return q?new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),cs?'g':'gi'):null}
+function render(){
+  var r=rx(),n=0;
+  var h=paras.map(function(p){var t=esc(p[1]);if(r){t=esc(p[1]).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/&/g,'&amp;'),cs?'g':'gi'),function(m){var s='<mark data-n="'+n+'">'+m+'</mark>';n++;return s})}return '<'+p[0]+'>'+t+'</'+p[0]+'>'}).join('');
+  matches=n;if(idx>=n)idx=0;
+  document.getElementById('doc').innerHTML=h;
+  var cnt=document.getElementById('cnt');
+  if(!q){cnt.textContent='';cnt.className='fd-cnt'}else if(!n){cnt.textContent=S('Không có','None','なし');cnt.className='fd-cnt none'}else{cnt.textContent=(idx+1)+'/'+n;cnt.className='fd-cnt'}
+  var cur=document.querySelector('mark[data-n="'+idx+'"]');if(cur){cur.classList.add('cur');cur.scrollIntoView({block:'center',behavior:TCN.params.motion==='1'?'auto':'smooth'})}
+  document.getElementById('prev').classList.toggle('disabled',!n);document.getElementById('next').classList.toggle('disabled',!n);
+}
+function step(d){if(!matches)return;idx=(idx+d+matches)%matches;render();TCN.goal('find-in-note')}
+function replaceAll(all){
+  var v=document.getElementById('rep').value,r=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),cs?'g':'gi'),k=0;
+  if(!q||!matches)return;
+  paras.forEach(function(p){if(all){p[1]=p[1].replace(r,function(){k++;return v})}});
+  if(!all){var c=0;paras.some(function(p){p[1]=p[1].replace(r,function(m){if(c++===idx){k++;return v}return m});return false})}
+  render();TCN.toast({vi:'Đã thay '+k+' chỗ',en:'Replaced '+k,ja:k+'件置換しました'});
+}
+var qi=document.getElementById('q');
+qi.addEventListener('input',function(){q=qi.value;idx=0;render()});
+qi.addEventListener('keydown',function(e){if(e.key==='Enter')step(e.shiftKey?-1:1)});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('#next'))step(1);else if(t.closest('#prev'))step(-1);
+  else if(t.closest('#toggleRep')){var rr=document.getElementById('repRow');rr.hidden=!rr.hidden}
+  else if(t.closest('#cs')){cs=!cs;var c=document.getElementById('cs');c.classList.toggle('on',cs);c.setAttribute('aria-checked',cs);render()}
+  else if(t.closest('#rAll'))replaceAll(true);else if(t.closest('#r1'))replaceAll(false);
+});
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>

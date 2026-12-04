@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chữ thành sự kiện</title>
+<meta name="scr-id" content="SCR-NOTE-TOEVENT">
+<meta name="scr-title" content="Chữ thành sự kiện">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-04">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,no-match">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.te-wrap{max-width:640px;margin:0 auto}
+.te-paper{background:var(--surface);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);padding:var(--s4)}
+.te-h{font-size:var(--t-title);font-weight:800;margin-bottom:var(--s3)}
+.te-p{line-height:1.7;margin-bottom:var(--s3)}
+.te-hit{min-height:32px;padding:0 2px;border-radius:4px;font:inherit;font-weight:650;color:var(--ink);background:transparent;border-bottom:2px dotted var(--primary);display:inline;cursor:pointer}
+.te-hit:focus-visible{outline:2px solid var(--primary)}
+.te-done{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--success-soft);color:var(--success);font-weight:700;font-size:var(--t-sm)}
+.te-tip{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--t-sm);font-weight:600}
+.te-prev{display:flex;gap:var(--s3);padding:var(--s3);border-radius:var(--r-lg);background:var(--surface-2);margin-bottom:var(--s3)}
+.te-prev .bar{width:6px;border-radius:3px;flex:none}
+.te-row{display:flex;align-items:center;gap:var(--s3);min-height:48px}
+.te-row .k{width:84px;flex:none;font-size:var(--t-xs);font-weight:700;color:var(--ink-3)}
+.te-dots{display:flex;gap:var(--s2);flex-wrap:wrap}
+.te-dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--on-color)}
+.te-dot.sel{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Chữ thành sự kiện" data-en="Text to event" data-ja="文章からイベント">Chữ thành sự kiện</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — sự kiện lưu trên máy, đồng bộ khi có mạng" data-en="Offline — event saved on device, syncs later" data-ja="オフライン — 端末に保存し、後で同期します">Ngoại tuyến — sự kiện lưu trên máy, đồng bộ khi có mạng</span></div>
+  <div class="content pad"><div class="te-wrap">
+    <div class="te-paper">
+      <div class="te-h" data-vi="Gặp khách Hoa Mai" data-en="Meet Hoa Mai client" data-ja="Hoa Mai社との打ち合わせ">Gặp khách Hoa Mai</div>
+      <p class="te-p" id="p1"></p>
+      <p class="te-p" id="p2"></p>
+    </div>
+    <div class="te-tip"><i data-icon="sparkle" data-c="sm"></i><span data-vi="Chạm vào cụm được gạch chấm để tạo sự kiện. Chỉ phân tích trên máy bạn." data-en="Tap a dotted phrase to create an event. Parsed on your device only." data-ja="点線の語句をタップして予定を作成。解析は端末内のみ。">Chạm vào cụm được gạch chấm để tạo sự kiện. Chỉ phân tích trên máy bạn.</span></div>
+    <div data-state-show="no-match"><div class="empty" style="padding:var(--s5) var(--s4)"><p data-vi="Không thấy ngày giờ nào trong ghi chú này." data-en="No date or time found in this note." data-ja="このノートに日時は見つかりませんでした。">Không thấy ngày giờ nào trong ghi chú này.</p></div></div>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="sEv"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Tạo sự kiện từ ghi chú?" data-en="Create event from note?" data-ja="ノートから予定を作成しますか？">Tạo sự kiện từ ghi chú?</span><button class="icon-btn" data-close aria-label="Đóng" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる"><i data-icon="x"></i></button></div>
+  <div class="sheet-body">
+    <div class="te-prev"><span class="bar" id="evBar"></span><div class="col"><div class="t-h bold" id="evTitle"></div><div class="soft t-sm" id="evWhen"></div><div class="soft t-sm" id="evWhere"></div></div></div>
+    <div class="te-row"><span class="k" data-vi="Thời lượng" data-en="Length" data-ja="長さ">Thời lượng</span>
+      <div class="segmented grow" id="len"><button data-m="30" data-vi="30 phút" data-en="30 min" data-ja="30分">30 phút</button><button data-m="60" class="on" data-vi="1 giờ" data-en="1 h" data-ja="1時間">1 giờ</button><button data-m="120" data-vi="2 giờ" data-en="2 h" data-ja="2時間">2 giờ</button></div></div>
+    <div class="te-row"><span class="k" data-vi="Màu" data-en="Colour" data-ja="色">Màu</span><div class="te-dots" id="dots"></div></div>
+  </div>
+  <div class="sheet-actions"><button class="btn outline" data-close data-vi="Bỏ qua" data-en="Skip" data-ja="スキップ">Bỏ qua</button><button class="btn primary" id="mk" data-vi="Tạo sự kiện" data-en="Create event" data-ja="予定を作成">Tạo sự kiện</button></div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function pad(n){return (n<10?'0':'')+n}
+var now=new Date();
+function nextDow(dow){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate());var diff=(dow-d.getDay()+7)%7||7;d.setDate(d.getDate()+diff);return d}
+var tom=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+var found=[{id:0,pre:'Hẹn gặp khách ',hit:'thứ 5 lúc 15:00',post:' tại quán Cộng Cà Phê, bàn demo bản beta.',date:nextDow(4),h:15,m:0,title:'Gặp khách Hoa Mai',where:'Cộng Cà Phê',ci:0,done:false},
+ {id:1,pre:'Nhớ gửi báo giá trước ',hit:'9h sáng mai',post:'.',date:tom,h:9,m:0,title:'Gửi báo giá',where:'',ci:2,done:false}];
+var cur=null,len=60,ci=0,P=TCN.params;
+function fmt(d,h,m,l){var e=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m+l);var wd=[S('CN','Sun','日'),S('T2','Mon','月'),S('T3','Tue','火'),S('T4','Wed','水'),S('T5','Thu','木'),S('T6','Fri','金'),S('T7','Sat','土')][d.getDay()];return wd+', '+d.getDate()+'/'+(d.getMonth()+1)+' · '+pad(h)+':'+pad(m)+'–'+pad(e.getHours())+':'+pad(e.getMinutes())}
+function render(){
+  if(P.state==='no-match'){TCN.render('#p1','');TCN.render('#p2','');return}
+  found.forEach(function(f,i){
+    var h=f.pre+(f.done?'<a class="te-done" href="#" data-go="SCR-CAL-EVENT"><i data-icon="calendar_check" data-c="sm"></i>'+S('Đã có trong lịch · ','In calendar · ','予定済み · ')+pad(f.h)+':'+pad(f.m)+'</a>':'<button class="te-hit" data-hit="'+i+'">'+f.hit+'</button>')+f.post;
+    TCN.render('#p'+(i+1),h);
+  });
+}
+function openFor(i){
+  cur=found[i];len=60;ci=cur.ci;
+  document.getElementById('evTitle').textContent=cur.title;
+  document.getElementById('evWhere').textContent=cur.where?S('Địa điểm: ','Location: ','場所：')+cur.where:'';
+  var segs=document.querySelectorAll('#len button');segs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')==='60')});
+  upd();dots();TCN.open('sEv');
+}
+function upd(){document.getElementById('evWhen').textContent=fmt(cur.date,cur.h,cur.m,len);document.getElementById('evBar').style.background='var(--c'+(ci+1)+')'}
+function dots(){TCN.render('#dots',[0,1,2,3,4].map(function(i){return '<button class="te-dot'+(i===ci?' sel':'')+'" data-ci="'+i+'" style="background:var(--c'+(i+1)+')" aria-label="'+S('Màu','Colour','色')+' '+(i+1)+'" aria-pressed="'+(i===ci)+'">'+(i===ci?TCN.icon('check'):'')+'</button>'}).join(''))}
+document.addEventListener('click',function(e){
+  var t=e.target,h=t.closest('[data-hit]');if(h){openFor(+h.getAttribute('data-hit'));return}
+  var c=t.closest('[data-ci]');if(c){ci=+c.getAttribute('data-ci');upd();dots();return}
+  var l=t.closest('#len button');if(l){len=+l.getAttribute('data-m');upd();return}
+  if(t.closest('#mk')){cur.done=true;TCN.close();render();TCN.goal('note-to-event');TCN.toast({vi:'Đã tạo sự kiện '+pad(cur.h)+':'+pad(cur.m),en:'Event created for '+pad(cur.h)+':'+pad(cur.m),ja:pad(cur.h)+':'+pad(cur.m)+'の予定を作成しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){cur.done=false;render()}})}
+});
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>

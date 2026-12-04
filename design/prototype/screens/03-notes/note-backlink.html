@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liên kết giữa ghi chú</title>
+<meta name="scr-id" content="SCR-NOTE-BACKLINK">
+<meta name="scr-title" content="Liên kết giữa ghi chú">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-03">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,none">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.bl-wrap{max-width:640px;margin:0 auto}
+.bl-paper{background:var(--surface);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);padding:var(--s4);position:relative}
+.bl-h{font-size:var(--t-title);font-weight:800;margin-bottom:var(--s3)}
+.bl-p{line-height:1.6;margin-bottom:var(--s3)}
+.bl-chip{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:var(--t-sm);vertical-align:baseline}
+.bl-in{width:100%;min-height:var(--touch);border:0;border-top:1px dashed var(--line);background:transparent;font:inherit;color:var(--ink);outline:0;padding:var(--s2) 0}
+.bl-pick{margin-top:var(--s2);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-2),inset 0 0 0 1px var(--line);overflow:hidden}
+.bl-pick .list-item{min-height:56px;width:100%;text-align:left}
+.bl-pick .hd{padding:var(--s2) var(--s4);font-size:var(--t-xs);font-weight:700;color:var(--ink-3)}
+.bl-sec{display:flex;align-items:center;gap:var(--s2);margin:var(--s5) 0 var(--s2);font-size:var(--t-h);font-weight:700}
+.bl-ref{display:flex;gap:var(--s3);align-items:flex-start;min-height:64px;width:100%;text-align:left;padding:var(--s3);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:var(--s2)}
+.bl-ref .snip{font-size:var(--t-sm);color:var(--ink-2)}
+.bl-ref mark{background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:0 2px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Liên kết giữa ghi chú" data-en="Links between notes" data-ja="ノート間リンク">Liên kết giữa ghi chú</h1>
+  </header>
+  <div class="content pad"><div class="bl-wrap">
+    <div class="bl-paper">
+      <div class="bl-h" data-vi="Họp kế hoạch quý 4" data-en="Q4 planning meeting" data-ja="第4四半期の計画会議">Họp kế hoạch quý 4</div>
+      <p class="bl-p" id="para" data-vi="Mục tiêu: ra bản beta trước 15/12. Xem lại phản hồi ở " data-en="Goal: ship the beta before 15 Dec. See feedback in " data-ja="目標：12/15までにベータ版。フィードバックは ">Mục tiêu: ra bản beta trước 15/12. Xem lại phản hồi ở </p>
+      <input class="bl-in" id="in" autocomplete="off" data-ph-vi="Gõ [[ để liên kết tới ghi chú khác…" data-ph-en="Type [[ to link another note…" data-ph-ja="[[ で他のノートにリンク…" placeholder="Gõ [[ để liên kết tới ghi chú khác…" aria-label="Ô soạn thảo, gõ hai dấu ngoặc vuông để liên kết" data-al-vi="Ô soạn thảo, gõ hai dấu ngoặc vuông để liên kết" data-al-en="Editor, type two square brackets to link" data-al-ja="エディタ。[[ でリンク">
+      <div class="bl-pick hide" id="pick" role="listbox"></div>
+    </div>
+    <div data-state-show="none">
+      <div class="bl-sec"><i data-icon="link" data-c="sm"></i><span data-vi="Được nhắc ở" data-en="Mentioned in" data-ja="言及されている場所">Được nhắc ở</span></div>
+      <div class="empty" style="padding:var(--s5) var(--s4)"><div class="art" style="width:72px;height:72px;border-radius:24px"><i data-icon="link" data-c="lg"></i></div><p data-vi="Chưa có ghi chú nào nhắc tới ghi chú này." data-en="No note mentions this one yet." data-ja="このノートを言及しているノートはまだありません。">Chưa có ghi chú nào nhắc tới ghi chú này.</p></div>
+    </div>
+    <div data-state-hide="none">
+      <div class="bl-sec"><i data-icon="link" data-c="sm"></i><span data-vi="Được nhắc ở" data-en="Mentioned in" data-ja="言及されている場所">Được nhắc ở</span><span class="badge" id="refN">2</span></div>
+      <button class="bl-ref" data-go="SCR-EDIT-NOTE" data-t="push"><span class="ev-bar" style="background:var(--c2);min-height:40px;align-self:stretch"></span><div class="txt"><div class="t1">Retro sprint 12</div><div class="snip">…<span>cần chốt lại trong </span><mark>[[Họp kế hoạch quý 4]]</mark> trước thứ 6…</div></div></button>
+      <button class="bl-ref" data-go="SCR-EDIT-NOTE" data-t="push"><span class="ev-bar" style="background:var(--c8);min-height:40px;align-self:stretch"></span><div class="txt"><div class="t1">Quy trình onboarding nhân sự mới</div><div class="snip">…<mark>[[Họp kế hoạch quý 4]]</mark> <span>có phần phân công buổi đầu…</span></div></div></button>
+    </div>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var D=TCN.data,inp=document.getElementById('in'),pk=document.getElementById('pick'),para=document.getElementById('para');
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function query(){var v=inp.value,i=v.lastIndexOf('[[');return i<0?null:v.slice(i+2)}
+function show(){
+  var q=query();if(q===null||q.indexOf(']]')>=0){pk.classList.add('hide');return}
+  var low=q.trim().toLowerCase();
+  var res=D.notes.filter(function(n){return !low||n.title.toLowerCase().indexOf(low)>=0}).slice(0,4);
+  var h='<div class="hd">'+S('Liên kết tới ghi chú','Link to note','リンク先のノート')+'</div>'+res.map(function(n){return '<button class="list-item" role="option" data-ins="'+n.id+'"><span class="ev-bar" style="background:'+n.color+';min-height:32px;align-self:stretch"></span><div class="txt"><div class="t1 ellipsis">'+esc(n.title)+'</div><div class="t2">'+n.time+'</div></div></button>'}).join('');
+  if(q.trim())h+='<button class="list-item" data-new="1"><i data-icon="plus" data-c="sm" style="color:var(--primary)"></i><div class="txt"><div class="t1">'+S('Tạo ghi chú mới “','Create new note “','新規ノート「')+esc(q.trim())+S('”','”','」')+'</div></div></button>';
+  TCN.render('#pick',h);pk.classList.remove('hide');
+}
+function insert(title,isNew){
+  var v=inp.value,i=v.lastIndexOf('[[');
+  var chip='<button class="bl-chip" data-go="SCR-EDIT-NOTE"><i data-icon="link" data-c="sm"></i>'+esc(title)+'</button> ';
+  para.insertAdjacentHTML('beforeend',chip);TCN.icons&&TCN.icons(para);
+  inp.value=v.slice(0,i);pk.classList.add('hide');inp.focus();
+  TCN.toast(isNew?{vi:'Đã tạo ghi chú “'+title+'” và gắn liên kết',en:'Created “'+title+'” and linked it',ja:'「'+title+'」を作成してリンクしました'}:{vi:'Đã liên kết · ghi chú kia sẽ thấy “Được nhắc ở”',en:'Linked · the other note will show “Mentioned in”',ja:'リンクしました。相手側に「言及されている場所」が表示されます'});
+  TCN.goal('note-linked');
+}
+inp.addEventListener('input',show);
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-ins]');if(a){var n=D.notes.filter(function(x){return x.id===a.getAttribute('data-ins')})[0];insert(n.title,false);return}
+  if(e.target.closest('[data-new]')){insert(query().trim(),true)}
+});
+window.addEventListener('tcn:params',show);
+})();
+</script>
+</body>
+</html>

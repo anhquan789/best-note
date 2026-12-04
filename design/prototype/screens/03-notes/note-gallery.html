@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chế độ thư viện</title>
+<meta name="scr-id" content="SCR-NOTE-GALLERY">
+<meta name="scr-title" content="Chế độ thư viện">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-14">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.ga-top{display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4) var(--s2)}
+.ga-top .segmented{width:112px;flex:none}
+.ga-sec{padding:var(--s4) var(--s4) var(--s2);font-size:var(--t-sm);font-weight:700;color:var(--ink-2)}
+.ga-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s3);padding:0 var(--s4)}
+.ga-card{display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1);overflow:hidden;text-align:left;min-height:180px;transition:transform var(--dur-2) var(--ease)}
+.ga-card:active{transform:scale(.97)}
+.ga-cover{height:84px;display:flex;align-items:center;justify-content:center;color:var(--on-color);flex:none}
+.ga-cover.txt{background:var(--surface-2);color:var(--ink-3);align-items:flex-start;justify-content:flex-start;padding:var(--s3);font-size:var(--t-xs);line-height:1.4;overflow:hidden}
+.ga-b{padding:var(--s3);display:flex;flex-direction:column;gap:2px;flex:1}
+.ga-t{font-weight:700;font-size:var(--t-sm);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ga-m{font-size:var(--t-xs);color:var(--ink-3);margin-top:auto;display:flex;align-items:center;gap:4px}
+.ga-pin{color:var(--accent)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Chế độ thư viện" data-en="Gallery view" data-ja="ギャラリー表示">Chế độ thư viện</h1>
+    <button class="icon-btn" data-menu="mSort" aria-label="Sắp xếp" data-al-vi="Sắp xếp" data-al-en="Sort" data-al-ja="並べ替え"><i data-icon="sort"></i></button>
+  </header>
+  <div class="content" id="sc">
+    <div class="ga-top"><div class="segmented" id="vw"><button data-v="list" aria-label="Dạng danh sách" data-al-vi="Dạng danh sách" data-al-en="List view" data-al-ja="リスト表示"><i data-icon="list" data-c="sm"></i></button><button data-v="gal" class="on" aria-label="Dạng thư viện" data-al-vi="Dạng thư viện" data-al-en="Gallery view" data-al-ja="ギャラリー表示"><i data-icon="grid" data-c="sm"></i></button></div><span class="t-xs muted grow" id="sortTxt"></span></div>
+    <div data-state-show="empty"><div class="empty"><div class="art"><i data-icon="image" data-c="lg"></i></div><h3 data-vi="Chưa có ghi chú nào" data-en="No notes yet" data-ja="ノートはまだありません">Chưa có ghi chú nào</h3></div></div>
+    <div data-state-hide="empty" id="root"></div>
+    <div style="height:var(--s8)"></div>
+  </div>
+</div></div>
+<div class="menu" id="mSort">
+  <button class="mi" data-sort="edit"><i data-icon="clock"></i><span data-vi="Ngày sửa" data-en="Date edited" data-ja="更新日">Ngày sửa</span></button>
+  <button class="mi" data-sort="new"><i data-icon="calendar"></i><span data-vi="Ngày tạo" data-en="Date created" data-ja="作成日">Ngày tạo</span></button>
+  <button class="mi" data-sort="name"><i data-icon="type"></i><span data-vi="Tên (A–Z)" data-en="Title (A–Z)" data-ja="タイトル（A–Z）">Tên (A–Z)</span></button>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var D=TCN.data,view='gal',sort='edit';
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var covers={n1:'c1',n3:'c3',n6:'c7',n4:'c4'};
+var groups=[{k:'today',l:['Hôm nay','Today','今日'],ids:['n1']},{k:'week',l:['7 ngày qua','Previous 7 days','過去7日間'],ids:['n2','n3','n4','n5']},{k:'old',l:['Cũ hơn','Older','それ以前'],ids:['n6','n7']}];
+var names={edit:['Sắp xếp: Ngày sửa','Sorted by date edited','並び順：更新日'],new:['Sắp xếp: Ngày tạo','Sorted by date created','並び順：作成日'],name:['Sắp xếp: Tên A–Z','Sorted by title A–Z','並び順：タイトル']};
+function get(id){return D.notes.filter(function(n){return n.id===id})[0]}
+function card(n){
+  var cv=covers[n.id];
+  return '<button class="ga-card" data-go="SCR-EDIT-NOTE" data-t="push">'+(cv?'<span class="ga-cover" style="background:var(--'+cv+')">'+TCN.icon('image')+'</span>':'<span class="ga-cover txt">'+n.preview+'</span>')+'<span class="ga-b"><span class="ga-t">'+n.title+'</span><span class="ga-m">'+(n.pinned?'<i class="ga-pin">'+TCN.icon('pin')+'</i>':'')+n.time+'</span></span></button>';
+}
+function row(n){return '<button class="list-item" data-go="SCR-EDIT-NOTE" data-t="push"><span class="ev-bar" style="background:'+n.color+';min-height:36px;align-self:stretch"></span><div class="txt"><div class="t1 ellipsis">'+n.title+'</div><div class="t2 ellipsis">'+n.preview+'</div></div></button>'}
+function render(){
+  document.getElementById('sortTxt').textContent=S(names[sort][0],names[sort][1],names[sort][2]);
+  var gs=groups;
+  if(sort==='name')gs=[{k:'all',l:['Tất cả','All','すべて'],ids:D.notes.map(function(n){return n.id}).sort(function(a,b){return get(a).title.localeCompare(get(b).title)})}];
+  TCN.render('#root',gs.map(function(g){
+    var ns=g.ids.map(get).filter(Boolean);if(!ns.length)return '';
+    return '<div class="ga-sec">'+S(g.l[0],g.l[1],g.l[2])+'</div>'+(view==='gal'?'<div class="ga-grid">'+ns.map(card).join('')+'</div>':'<div class="list">'+ns.map(row).join('')+'</div>')}).join(''));
+  document.querySelectorAll('#vw button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===view)});
+}
+document.addEventListener('click',function(e){
+  var v=e.target.closest('#vw button');if(v){view=v.getAttribute('data-v');render();TCN.goal('gallery-view');return}
+  var s=e.target.closest('[data-sort]');if(s){sort=s.getAttribute('data-sort');render();TCN.toast({vi:'Đã sắp xếp',en:'Sorted',ja:'並べ替えました'})}
+});
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>
