@@ -9,7 +9,6 @@ import 'package:best_note/data/meeting/meeting_notes.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/event_notes_providers.dart';
-import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

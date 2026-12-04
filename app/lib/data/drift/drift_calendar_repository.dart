@@ -96,6 +96,7 @@ class DriftCalendarRepository implements CalendarRepository {
           await _links.dropForEvent(id);
         }
         await _links.apply(change.linkOps);
+        await _links.restore(change.restoreLinks);
         return saved;
       });
 }

@@ -39,6 +39,14 @@ class EventNoteCleanup {
     }
   }
 
+  /// Hoàn tác xóa: đặt lại các liên kết đã gỡ. Ghi chú không còn (đã xóa vĩnh viễn trong lúc chờ) thì bỏ liên kết đó để không bị treo.
+  Future<void> restore(List<EventNoteLink> links) async {
+    for (final l in links) {
+      if (await db.notes.byId(l.noteId) == null) continue;
+      await _put(l);
+    }
+  }
+
   Future<void> apply(List<LinkOp> ops) async {
     for (final op in ops) {
       switch (op) {
