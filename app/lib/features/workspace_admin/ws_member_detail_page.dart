@@ -35,7 +35,16 @@ class WsMemberDetailPage extends ConsumerWidget {
     try {
       final old = await ref.read(membersProvider.notifier).setRole(m.id, picked);
       if (!context.mounted) return;
-      _toast(context, '${WsAdminStrings.roleOf(m.name)}: ${picked.label}', action: SnackBarAction(label: WsAdminStrings.undo, onPressed: () => ref.read(membersProvider.notifier).setRole(m.id, old, expected: picked).then((_) {}, onError: (_) {})));
+      _toast(context, '${WsAdminStrings.roleOf(m.name)}: ${picked.label}', action: SnackBarAction(label: WsAdminStrings.undo, onPressed: () => _undo(context, ref, m.id, old, picked)));
+    } on MemberException catch (e) {
+      if (context.mounted) _toast(context, e.message);
+    }
+  }
+
+  /// Hoàn tác chỉ khi vai trò vẫn là [applied]; đã bị người khác đổi thì báo xung đột, không đè.
+  Future<void> _undo(BuildContext context, WidgetRef ref, String id, WorkspaceRole old, WorkspaceRole applied) async {
+    try {
+      await ref.read(membersProvider.notifier).setRole(id, old, expected: applied);
     } on MemberException catch (e) {
       if (context.mounted) _toast(context, e.message);
     }

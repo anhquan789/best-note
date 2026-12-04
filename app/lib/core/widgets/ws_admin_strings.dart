@@ -26,6 +26,8 @@ abstract final class WsAdminStrings {
   static const rolesSub = 'Ai làm được gì';
   static const data = 'Dữ liệu';
   static const export = 'Xuất dữ liệu';
+  static const exportSub = 'Tải bản sao ghi chú';
+  static const leaveMemberSub = 'Rời khỏi không gian này';
   static const ownership = 'Quyền sở hữu';
   static const transfer = 'Chuyển quyền chủ sở hữu';
   static const transferSub = 'Bạn trở thành Quản trị viên';

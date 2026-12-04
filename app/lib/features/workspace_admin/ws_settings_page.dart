@@ -218,14 +218,14 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
           if (canEdit) row('invite-links', 'link', WsAdminStrings.inviteLinks, WsAdminStrings.inviteLinksSub, disabled: true),
           row('roles', 'shield', WsAdminStrings.rolesRow, WsAdminStrings.rolesSub, onTap: () => context.push('/settings/members/roles')),
         ]),
-        group(WsAdminStrings.data, [row('export', 'download', WsAdminStrings.export, WsAdminStrings.soon, disabled: true)]),
+        group(WsAdminStrings.data, [row('export', 'download', WsAdminStrings.export, WsAdminStrings.exportSub, disabled: true)]),
         group(WsAdminStrings.ownership, [
           if (canTransferOwnership(role)) ...[
             row('transfer', 'crown', WsAdminStrings.transfer, WsAdminStrings.transferSub, disabled: true),
             row('delete', 'trash', WsAdminStrings.deleteWs, WsAdminStrings.deleteSub, disabled: true, danger: true),
           ] else
             Text(WsAdminStrings.noOwnerRows, key: const Key('owner-only-note'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
-          row('leave', 'logout', WsAdminStrings.leave, canTransferOwnership(role) ? WsAdminStrings.leaveSub : WsAdminStrings.soon, disabled: true, danger: true),
+          row('leave', 'logout', WsAdminStrings.leave, canTransferOwnership(role) ? WsAdminStrings.leaveSub : WsAdminStrings.leaveMemberSub, disabled: true, danger: true),
         ]),
       ]),
     );
