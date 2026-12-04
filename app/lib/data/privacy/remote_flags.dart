@@ -49,4 +49,7 @@ class KillSwitchView {
 }
 
 /// Tính năng nào đang tắt / còn dùng bình thường. Cờ lạ bị bỏ qua; ghi chú và lịch của không gian luôn còn.
-KillSwitchView killSwitchView(RemoteFlags f) => throw UnimplementedError();
+KillSwitchView killSwitchView(RemoteFlags f) {
+  final off = [for (final m in managedFeatures) if (f.disabledFeatures.contains(m)) m];
+  return KillSwitchView(off: off, working: [...baseFeatures, for (final m in managedFeatures) if (!off.contains(m)) m]);
+}
