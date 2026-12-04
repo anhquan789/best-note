@@ -1,3 +1,4 @@
+import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/drift/drift_note_actions_repository.dart';
 import 'package:best_note/data/repositories/note_actions_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +43,8 @@ void main() {
       await db.notes.insert(note('n$i', pinned: true));
     }
     await repo.pin('n3');
-    expect((await db.notes.listActive()).where((n) => n.pinned).length, 5);
+    final active = await db.notes.listActive() as List<NoteRecord>;
+    expect(active.where((n) => n.pinned).length, 5);
   });
 
   test('ghi chú trong thùng rác không tính vào giới hạn ghim', () async {
