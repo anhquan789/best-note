@@ -40,6 +40,7 @@ import '../../features/attachments/note_images_page.dart';
 import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
 import '../../features/editor/note_checkdue_page.dart';
+import '../../features/editor/event_note_access_page.dart';
 import '../../features/editor/note_links_page.dart';
 import '../../features/notes/note_style_page.dart';
 import '../../features/notes/pinned_page.dart';
@@ -138,6 +139,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                       ]),
                     ]),
                     appRoute(path: 'find', builder: (_, state) => NoteFindPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'access', builder: (_, state) => EventNoteAccessPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'links', builder: (_, state) => NoteLinksPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'checkdue', builder: (_, state) => NoteCheckDuePage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'collapse', builder: (_, state) => NoteCollapsePage(noteId: state.pathParameters['id'] ?? '')),

@@ -1,3 +1,4 @@
+import 'package:best_note/data/providers/event_note_source_providers.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -40,6 +41,7 @@ Future<(ProviderContainer, FakeNoteDocumentsRepository)> pump(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final repo = FakeNoteDocumentsRepository(scenario);
   final c = ProviderContainer(overrides: [
+    eventNoteSourceProvider.overrideWith((ref, id) => null),
     noteDocumentsRepositoryProvider.overrideWithValue(repo),
     offlineProvider.overrideWith(() => _Offline(offline)),
     currentRoleProvider.overrideWith(() => _Role(role)),
