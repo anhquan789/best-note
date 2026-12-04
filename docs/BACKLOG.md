@@ -19,11 +19,11 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q8 | `feat/calendar-time-color-delete` | WP-08: `SCR-CAL-TIME` (bước 15 phút), `SCR-CAL-COLOR`, `SCR-CAL-DELETE` (lặp/không lặp), `SCR-CAL-OFFLINE` | Test giờ rơi vào khoảng nhảy giờ mùa hè, xóa theo phạm vi |
-| Q9 | `feat/note-readonly-outline` | WP-03 (lát 1): `SCR-EDIT-READONLY` (ghi chú chỉ đọc theo vai trò viewer/commenter), `SCR-NOTE-OUTLINE` (mục lục từ tiêu đề + thời gian đọc) | Logic mục lục và thời gian đọc ở `core/utils` có test (tiếng Việt, Nhật, ghi chú rỗng); viewer không sửa được kể cả gọi trực tiếp notifier; ảnh sáng/tối |
 | Q10 | `chore/spacing-tokens-settings` | Chuyển `SizedBox`/`EdgeInsets`/`ts(..., cỡ)` số cứng trong `app/lib/features/settings/**` sang `AppTokens.s*` và token cỡ chữ (thêm token nếu thiếu, cả CSS và Flutter) | Không còn số cứng trong thư mục settings (grep trong mô tả PR); không đổi giao diện (golden/ảnh trước-sau) |
 | Q11 | `feat/note-attach-image` | WP-02 (lát 1): `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE` — đính kèm tệp/ảnh lưu cục bộ (giới hạn cỡ, loại, tên hợp lệ), xem ảnh; chưa tải lên Storage | Logic kiểm tra tệp ở `core/utils` có test; Drift lưu metadata + outbox; ảnh sáng/tối đủ trạng thái (rỗng, vượt giới hạn, lỗi) |
 | Q12 | `feat/calendar-meeting-marks` | WP-10 (lát 1): `SCR-MEET-MARKS` — dấu ghi chú họp trên lịch và bộ lọc có/chưa có ghi chú | Test bộ lọc theo phạm vi ngày và sự kiện lặp; không import chéo feature (dùng provider ở `data`); ảnh sáng/tối |
+| Q13 | `fix/undo-delete-restore-links` | Hoàn tác xóa sự kiện chưa khôi phục liên kết sự kiện–ghi chú đã gỡ khi xóa (README `calendar-time-color-delete` mục "việc còn lại"); khôi phục cùng transaction ở tầng data, cho cả xóa thường và xóa lặp theo phạm vi | Test: xóa rồi hoàn tác giữ nguyên liên kết cho "chỉ lần này/từ đây/tất cả"; không có `try/catch` nuốt lỗi |
+| Q14 | `feat/note-find-collapse` | WP-03 (lát 2): `SCR-NOTE-FIND` (tìm trong ghi chú, nhảy giữa kết quả, tiếng Việt có/không dấu, tiếng Nhật), `SCR-NOTE-COLLAPSE` (gập/mở mục theo tiêu đề, lưu trạng thái) | Logic tìm/ gập ở `core/utils` có test; dùng `search_ranges.dart` nếu hợp; ảnh sáng/tối đủ trạng thái (không kết quả, nhiều kết quả, đã gập) |
 
 ## 4. Gói công việc (thứ tự ưu tiên; Tech Lead đưa dần vào mục 3)
 Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu sau khi merge). Mã `SCR-*` lấy từ `design/prototype/assets/js/manifest.js`.
@@ -34,14 +34,14 @@ Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu
 ### Pha B — Ghi chú hoàn chỉnh (R1, R4)
 - [x] **WP-01** (xong, #115) Menu hành động, ghi nhanh, ghim/gần đây: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED`
 - [ ] **WP-02** Tệp đính kèm và ảnh (lưu cục bộ, giới hạn cỡ/loại/tên): `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE`, `SCR-NOTE-SHARE-IN`
-- [ ] **WP-03** Đọc và điều hướng ghi chú dài: `SCR-EDIT-READONLY`, `SCR-EDIT-LONG`, `SCR-NOTE-OUTLINE`, `SCR-NOTE-COLLAPSE`, `SCR-NOTE-FIND`
+- [~] **WP-03** (xong `SCR-EDIT-READONLY`, `SCR-NOTE-OUTLINE`, #118; còn `SCR-EDIT-LONG`, `SCR-NOTE-COLLAPSE`, `SCR-NOTE-FIND`) Đọc và điều hướng ghi chú dài: `SCR-EDIT-READONLY`, `SCR-EDIT-LONG`, `SCR-NOTE-OUTLINE`, `SCR-NOTE-COLLAPSE`, `SCR-NOTE-FIND`
 - [ ] **WP-04** Định dạng và liên kết: `SCR-NOTE-TEXTSTYLE`, `SCR-NOTE-TABLE`, `SCR-NOTE-STYLE`, `SCR-NOTE-CHECKDUE`, `SCR-NOTE-BACKLINK`
 - [ ] **WP-05** Tổ chức và tiện ích: `SCR-NOTE-SMART`, `SCR-NOTE-GALLERY`, `SCR-NOTE-EXPORT`, `SCR-NOTE-LOCK`, `SCR-NOTE-TOEVENT`, `SCR-NOTE-VOICE`, `SCR-NOTE-IDEAS` (màn tổng hợp, có thể bỏ)
 - [ ] **WP-06** Phiên bản: `SCR-VER-LIST`, `SCR-VER-VIEW`, `SCR-VER-COMPARE`, `SCR-VER-NAME`, `SCR-VER-RESTORE`, `SCR-VER-SCRUB` (logic đã có ở `data/versions`; nối vào UI, khôi phục tạo bản mới không ghi đè lịch sử)
 - [ ] **WP-07** Cộng tác (giao diện + logic cục bộ, đồng sửa thật chờ spike C2): `SCR-CMT-LIST`, `SCR-CMT-NEW`, `SCR-CMT-THREAD`, `SCR-CMT-MENTION`, `SCR-CMT-ORPHAN`, `SCR-EDIT-PRESENCE`, `SCR-EDIT-OFFLINE`, `SCR-EDIT-IME`
 
 ### Pha C — Lịch hoàn chỉnh (R2, R4)
-- [ ] **WP-08** Sự kiện: `SCR-CAL-TIME`, `SCR-CAL-COLOR`, `SCR-CAL-DELETE`, `SCR-CAL-OFFLINE`
+- [x] **WP-08** (xong, #117) Sự kiện: `SCR-CAL-TIME`, `SCR-CAL-COLOR`, `SCR-CAL-DELETE`, `SCR-CAL-OFFLINE`
 - [ ] **WP-09** Ghi chú sự kiện / tờ họp: `SCR-EVN-NOTE`, `SCR-EVN-ACCESS`, `SCR-EVN-DELETED`, `SCR-EVN-OFFLINE`, `SCR-EVN-PREVIOUS`, `SCR-EVN-SERIES`, `SCR-EVN-MEETING`, `SCR-DAY-DONE`
 - [ ] **WP-10** Họp và ghi chú trên lịch: `SCR-MEET-MARKS`, `SCR-MEET-FIND`, `SCR-MEET-SERIES`, `SCR-MEET-TODO`, `SCR-MEET-IDEAS`
 - [ ] **WP-11** Thông báo: `SCR-NOTIF-PRIMER`, `SCR-NOTIF-OSPROMPT`, `SCR-NOTIF-DENIED`, `SCR-NOTIF-SETTINGS`, `SCR-NOTIF-REMINDER`, `SCR-NOTIF-LIST`, `SCR-NOTIF-PUSH` (nối `ReminderService` thật, quiet hours theo giờ địa phương), `SCR-PRIV-CRASH`, `SCR-PRIV-KILLSWITCH`
