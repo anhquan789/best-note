@@ -38,7 +38,7 @@ class _AppOpenSkeletonState extends State<AppOpenSkeleton> {
 
   @override
   Widget build(BuildContext context) => Column(children: [
-        const NotesSkeleton(),
+        const NotesSkeleton(caption: ConnectivityStrings.firstLaunchCaption),
         if (_slow) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(key: Key('first-launch-note'), icon: 'cloud_sync', tone: NoteTone.info, text: '${ConnectivityStrings.firstLaunchTitle}. ${ConnectivityStrings.firstLaunchText}')),
       ]);
 }

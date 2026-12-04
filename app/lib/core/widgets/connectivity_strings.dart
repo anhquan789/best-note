@@ -14,6 +14,7 @@ abstract final class ConnectivityStrings {
   static const noDataAction = 'Thử khi có mạng';
 
   static const firstLaunchTitle = 'Lần đầu mở: chưa có dữ liệu trên máy';
+  static const firstLaunchCaption = 'Đang tải dữ liệu lần đầu…';
   static const firstLaunchText = 'Cần tải về một lần. Lần sau dữ liệu đã lưu hiện ngay, mạng cập nhật sau.';
 
   static const helpTitle = 'Cần mạng hay không?';
