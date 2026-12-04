@@ -48,3 +48,6 @@ final reminderAutoSyncProvider = Provider<void>((ref) {
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.
   run(ref.watch(calendarProvider), ref.watch(tasksProvider).asData?.value.tasks ?? const []);
 }, dependencies: [calendarProvider, tasksProvider]);
+
+/// Trạng thái quyền thông báo để màn Checklist có hạn báo "chưa bật thông báo"; null khi lời nhắc chưa khả dụng. Làm mới bằng `ref.invalidate`.
+final reminderGateProvider = FutureProvider.autoDispose<GateOutcome?>((ref) async => ref.watch(reminderCoordinatorProvider)?.permission());
