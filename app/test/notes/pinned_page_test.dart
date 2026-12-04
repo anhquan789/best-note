@@ -63,6 +63,9 @@ Future<void> tapPin(WidgetTester tester, String label) async {
   await tester.tap(f);
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump(const Duration(milliseconds: 400));
+  // Danh sách dựng lười: cuộn về đầu để tiêu đề và bộ đếm được dựng lại trước khi kiểm.
+  await tester.drag(find.byType(ListView).first, const Offset(0, 3000));
+  await tester.pump();
 }
 
 Future<void> unmount(WidgetTester tester) async {
