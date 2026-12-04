@@ -12,10 +12,10 @@ import 'migration_test.dart' show columnsByTable;
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
-  test('schemaVersion hiện tại là 7', () {
+  test('schemaVersion không thấp hơn 7 (bản hiện tại được kiểm ở migration_v8_test)', () {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 7);
+    expect(db.schemaVersion, greaterThanOrEqualTo(7));
   });
 
   test('DB tạo mới có bảng event_notes (sự kiện, lần xảy ra, ghi chú) và khóa chính theo (sự kiện, lần xảy ra)', () async {
@@ -38,7 +38,7 @@ void main() {
     final db = AppDatabase(NativeDatabase.opened(raw));
     addTearDown(db.close);
     expect((await db.tasks.byId('k1'))!.revision, 3);
-    expect((await db.raw('pragma user_version')).first['user_version'], 7);
+    expect((await db.raw('pragma user_version')).first['user_version'], db.schemaVersion);
     expect(await db.raw('pragma foreign_key_check'), isEmpty);
     final repo = DriftEventNotesRepository(db);
     expect(await repo.load(), isEmpty);
