@@ -377,7 +377,7 @@ void main() {
       expect(struck(), 2);
     });
 
-    testWidgets('xóa sự kiện lặp: thông báo đã xóa nhưng không có Hoàn tác', (tester) async {
+    testWidgets('xóa sự kiện lặp: thông báo đã xóa kèm Hoàn tác', (tester) async {
       await open(tester);
       await tester.tap(find.text('Xóa').last);
       await tester.pump();
@@ -385,7 +385,7 @@ void main() {
       await tester.tap(find.widgetWithText(GestureDetector, 'Xóa').last);
       await settle(tester);
       expect(find.text('Đã xóa “Họp tuần”'), findsOneWidget);
-      expect(find.text('Hoàn tác'), findsNothing);
+      expect(find.text('Hoàn tác'), findsOneWidget);
     });
 
     for (final dark in [false, true]) {
