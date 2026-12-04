@@ -166,7 +166,7 @@ void main() {
     expect(find.textContaining('ghi chú của bạn vẫn nguyên'), findsOneWidget);
     expect(find.text('3 ảnh'), findsOneWidget);
     await tester.tap(find.text('Để sau'));
-    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
     expect(find.text('Cần quyền truy cập máy ảnh và ảnh'), findsNothing);
     await unmount(tester);
   });
@@ -262,6 +262,7 @@ void main() {
       await pump(tester);
       await openViewer(tester, 'bang-trang.jpg');
       await tapKey(tester, 'iv-close');
+      await tester.pumpAndSettle();
       expect(find.byKey(const Key('iv')), findsNothing);
       expect(find.text('3 ảnh'), findsOneWidget);
       await unmount(tester);
@@ -282,6 +283,7 @@ void main() {
       await pump(tester, repository: await withImages(n: 1));
       await openViewer(tester, 'bang-trang.jpg');
       await tapKey(tester, 'iv-del');
+      await tester.pumpAndSettle();
       expect(find.byKey(const Key('iv')), findsNothing);
       expect(find.text('Chưa có ảnh nào'), findsOneWidget);
       await unmount(tester);
