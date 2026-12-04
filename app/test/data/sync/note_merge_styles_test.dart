@@ -29,7 +29,8 @@ void main() {
 
     test('payload cũ (không có highlight/cells) vẫn đọc được với mặc định', () {
       final d = documentFromPayload({'id': 'n', 'blocks': [{'id': 'a', 'kind': 'heading', 'text': 'Cũ', 'done': false}]}, revision: 0);
-      expect((d.blocks.single.highlight, d.blocks.single.cells, d.blocks.single.headerRow), (0, isEmpty, true));
+      expect((d.blocks.single.highlight, d.blocks.single.headerRow), (0, true));
+      expect(d.blocks.single.cells, isEmpty);
     });
 
     test('tô sáng ngoài khoảng bị đưa về 0; ô sai kiểu không làm sập', () {
