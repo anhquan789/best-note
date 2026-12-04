@@ -74,6 +74,19 @@ class NoteRow extends StatelessWidget {
                 decoration: BoxDecoration(color: t.eventColors[note.colorIndex], borderRadius: BorderRadius.circular(2)),
               ),
               const SizedBox(width: 12),
+              if (note.icon.isNotEmpty) ...[
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: Container(
+                    key: Key('note-icon-${note.id}'),
+                    width: AppTokens.s10,
+                    height: AppTokens.s10,
+                    decoration: BoxDecoration(color: t.eventColors[note.colorIndex % t.eventColors.length], borderRadius: BorderRadius.circular(AppTokens.rMd)),
+                    child: Center(child: AppIcon(note.icon, color: t.onColor)),
+                  ),
+                ),
+                const SizedBox(width: AppTokens.s3),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

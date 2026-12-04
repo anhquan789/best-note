@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
@@ -16,7 +17,7 @@ import '../../data/providers/trash_providers.dart';
 import '../../data/repositories/note_actions_repository.dart';
 import 'note_actions_strings.dart';
 
-enum _Act { pin, folder, tag, duplicate, delete }
+enum _Act { pin, folder, tag, style, duplicate, delete }
 
 /// SCR-NOTE-ACTIONS (Gói WP-01) — bảng thao tác một ghi chú: ghim (riêng bạn, tối đa 5), chuyển thư mục, gắn thẻ, nhân đôi, xóa vào thùng rác.
 /// Quyền: ghim ai cũng dùng được; phần còn lại cần quyền sửa (bị khóa kèm giải thích cho người xem/bình luận).
@@ -57,6 +58,8 @@ Future<void> showNoteActionsSheet(BuildContext context, WidgetRef ref, NoteItem 
       final picked = await showEventSheet<List<String>>(context, (_) => _TagPicker(tags: tags, selected: note.tagIds));
       if (picked == null) return;
       await run(() => repo.setTags(note.id, picked), NoteActionStrings.toastTags);
+    case _Act.style:
+      context.push('/notes/style/${note.id}');
     case _Act.duplicate:
       await run(() => repo.duplicate(note.id), NoteActionStrings.toastDuplicated);
     case _Act.delete:
@@ -95,6 +98,7 @@ class _ActionsSheet extends StatelessWidget {
         _Item(k: 'act-pin', icon: 'pin', title: note.pinned ? NoteActionStrings.unpin : NoteActionStrings.pin, sub: NoteActionStrings.pinSub, enabled: perms.canPin, onTap: () => Navigator.of(context).pop(_Act.pin)),
         _Item(k: 'act-folder', icon: 'folder', title: NoteActionStrings.moveFolder, sub: folderName.isEmpty ? NoteActionStrings.noFolder : folderName, enabled: perms.canMove, chevron: true, onTap: () => Navigator.of(context).pop(_Act.folder)),
         _Item(k: 'act-tag', icon: 'tag', title: NoteActionStrings.addTags, sub: tagNames.isEmpty ? NoteActionStrings.noTags : tagNames.map((n) => '#$n').join(' '), enabled: perms.canTag, chevron: true, onTap: () => Navigator.of(context).pop(_Act.tag)),
+        _Item(k: 'act-style', icon: 'sparkle', title: NoteActionStrings.style, sub: NoteActionStrings.styleSub, enabled: perms.canStyle, chevron: true, onTap: () => Navigator.of(context).pop(_Act.style)),
         _Item(k: 'act-dup', icon: 'copy', title: NoteActionStrings.duplicate, sub: NoteActionStrings.duplicateSub, enabled: perms.canDuplicate, onTap: () => Navigator.of(context).pop(_Act.duplicate)),
         _Item(k: 'act-del', icon: 'trash', title: NoteActionStrings.delete, sub: NoteActionStrings.deleteSub, enabled: perms.canDelete, danger: true, onTap: () => Navigator.of(context).pop(_Act.delete)),
         if (!perms.canDelete) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(NoteActionStrings.lockedHint, style: ts(t.ink3, 12, h: 1.45))),

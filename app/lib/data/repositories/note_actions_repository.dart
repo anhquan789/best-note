@@ -41,6 +41,7 @@ class NoteActionPermissions {
   final WorkspaceRole role;
   bool get canPin => true;
   bool get canMove => role.canEdit;
+  bool get canStyle => role.canEdit;
   bool get canTag => role.canEdit;
   bool get canDuplicate => role.canEdit;
   bool get canDelete => role.canEdit;
