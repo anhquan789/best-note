@@ -45,7 +45,7 @@ const settingsGroups = <SettingsGroup>[
   SettingsGroup(id: 'ws', icon: 'users', colorIndex: 4, needsAuth: true, title: 'Không gian làm việc', desc: 'Quản trị, thành viên, vai trò, xuất dữ liệu', items: [
     SettingsItem(id: 'ws-settings', icon: 'settings', title: 'Cài đặt của không gian', desc: 'Tên, màu, chuyển quyền', keywords: 'khong gian workspace cai dat ten mau', route: '/settings/workspace', minRole: WorkspaceRole.admin),
     SettingsItem(id: 'ws-admin', icon: 'shield', title: 'Quản trị không gian', desc: 'Vai trò mặc định, liên kết công khai, thùng rác', keywords: 'quan tri khong gian admin vai tro lien ket cong khai thung rac', minRole: WorkspaceRole.admin),
-    SettingsItem(id: 'members', icon: 'users', title: 'Thành viên', keywords: 'thanh vien member moi invite vai tro role'),
+    SettingsItem(id: 'members', icon: 'users', title: 'Thành viên', keywords: 'thanh vien member moi invite vai tro role', route: '/settings/members'),
     SettingsItem(id: 'export', icon: 'download', title: 'Xuất dữ liệu', desc: 'Chỉ Chủ sở hữu', keywords: 'xuat du lieu export backup tai ve download zip', onlyOwner: true),
     SettingsItem(id: 'ws-leave', icon: 'logout', title: 'Rời không gian', keywords: 'roi khong gian leave workspace', maxRole: WorkspaceRole.admin, danger: true),
     SettingsItem(id: 'ws-delete', icon: 'trash', title: 'Xóa không gian', keywords: 'xoa khong gian delete workspace', onlyOwner: true, danger: true),
