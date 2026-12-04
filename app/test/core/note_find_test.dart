@@ -18,11 +18,11 @@ void main() {
 
     test('không dấu khớp có dấu, không phân biệt hoa/thường, theo thứ tự khối rồi vị trí', () {
       final m = findInNote(blocks, 'nguoi');
-      expect(show(m), 'p1:17-23 p2:0-6 p2:32-37');
+      expect(show(m), 'p1:19-24 p2:0-5 p2:32-37');
     });
 
     test('có dấu chỉ khớp đúng chữ có dấu', () {
-      expect(show(findInNote(blocks, 'tài khoản')), 'h1:7-16');
+      expect(show(findInNote(blocks, 'tài khoản')), 'h1:8-17');
       expect(findInNote(blocks, 'tài khoan'), hasLength(1));
     });
 
@@ -32,7 +32,7 @@ void main() {
     });
 
     test('phân biệt hoa/thường khi bật matchCase (và phân biệt dấu)', () {
-      expect(show(findInNote(blocks, 'Người', matchCase: true)), 'p1:17-22 p2:0-5');
+      expect(show(findInNote(blocks, 'Người', matchCase: true)), 'p1:19-24 p2:0-5');
       expect(findInNote(blocks, 'nguoi', matchCase: true), isEmpty);
     });
 
@@ -40,7 +40,7 @@ void main() {
       const b = [FindBlock('j', '新入社員のオンボーディング。ＩＴ担当'), FindBlock('k', 'it')];
       expect(show(findInNote(b, '新入社員')), 'j:0-4');
       expect(show(findInNote(b, 'オンボーディング')), 'j:5-13');
-      expect(show(findInNote(b, 'IT')), 'j:15-17 k:0-2');
+      expect(show(findInNote(b, 'IT')), 'j:14-16 k:0-2');
     });
 
     test('khoảng khớp không cắt giữa cặp thay thế (emoji, chữ Hán hiếm)', () {
@@ -50,7 +50,7 @@ void main() {
     });
 
     test('từ khóa chứa khoảng trắng được tìm như một cụm', () {
-      expect(show(findInNote(blocks, 'từng mục')), 'p1:49-57');
+      expect(show(findInNote(blocks, 'từng mục')), 'p1:47-55');
       expect(findInNote(blocks, 'mục từng'), isEmpty);
     });
 
