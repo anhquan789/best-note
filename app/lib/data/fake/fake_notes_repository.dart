@@ -27,6 +27,18 @@ class FakeNotesRepository implements NotesRepository {
   }
 }
 
+/// Bản giả có trạng thái: các thao tác ghi chú (ghim, chuyển thư mục, xóa…) đổi danh sách này nên giao diện debug phản hồi thật.
+class FakeNotesStore extends FakeNotesRepository {
+  FakeNotesStore() : items = List.of(_notes);
+  final List<NoteItem> items;
+
+  @override
+  Future<NotesSnapshot> loadNotes() async {
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    return NotesSnapshot(notes: List.of(items));
+  }
+}
+
 const _u1 = NoteUser('Quân Phạm', 'Q', 0);
 const _u2 = NoteUser('Linh Trần', 'L', 3);
 const _u3 = NoteUser('田中 優子', '田', 1);

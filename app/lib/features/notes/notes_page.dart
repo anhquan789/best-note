@@ -16,6 +16,7 @@ import '../../data/providers/folders_providers.dart';
 import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
 import '../../data/providers/notes_providers.dart';
+import 'note_actions_sheet.dart';
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
 import 'widgets/notes_states.dart';
@@ -146,8 +147,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
           );
         }
         return Column(children: [
-          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'))],
-          if (filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'))],
+          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
+          if (filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
         ]);
       },
     );
