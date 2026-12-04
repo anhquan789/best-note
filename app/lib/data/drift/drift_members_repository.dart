@@ -25,4 +25,7 @@ class DriftMembersRepository implements MembersRepository {
         await db.members.setRole(id, to);
         await outbox?.record(entity: 'member', entityId: id, kind: OutboxKind.update, payload: {'role': to.name, 'expected': expected.name}, baseRevision: -1);
       });
+
+  @override
+  Future<void> remove(String id) => throw UnimplementedError();
 }

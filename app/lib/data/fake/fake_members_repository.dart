@@ -52,6 +52,9 @@ class FakeMembersRepository implements MembersRepository {
     _items = [for (final m in items) m.id == id ? m.copyWith(role: to) : m];
   }
 
+  @override
+  Future<void> remove(String id) => throw UnimplementedError();
+
   /// Giả lập người khác đổi vai trò ở nơi khác (dùng trong test và để thử xung đột).
   void changeElsewhere(String id, WorkspaceRole role) {
     final items = _items;

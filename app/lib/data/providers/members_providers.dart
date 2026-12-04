@@ -67,6 +67,9 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
     return seen;
   }
 
+  /// Xóa thành viên [id]; trả thành viên đã xóa (để hoàn tác khi cần). Kiểm quyền bằng [canRemoveMember].
+  Future<Member> remove(String id) => throw UnimplementedError();
+
   /// Chỉ cho test: mô phỏng đồng bộ đưa về vai trò mới của [id] trong lúc một thao tác đang chờ.
   @visibleForTesting
   void debugApplyRemote(String id, WorkspaceRole role) =>
