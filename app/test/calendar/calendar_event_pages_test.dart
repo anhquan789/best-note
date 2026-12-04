@@ -393,6 +393,26 @@ void main() {
       expect(find.text('15:00'), findsOneWidget);
     });
 
+    testWidgets('dòng Màu hiện tên màu hiện tại; chạm mở bảng chọn màu, chọn Cam rồi Xong thì dòng đổi và lưu đúng màu', (tester) async {
+      final h = await open(tester, 'e2', edit: true);
+      expect(find.byKey(const Key('edit-color-summary')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const Key('edit-color-row')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('edit-color-row')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Màu sự kiện'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('color-4')));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('color-done')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.widget<Text>(find.byKey(const Key('edit-color-summary'))).data, 'Cam');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.colorIndex, 4);
+    });
+
     testWidgets('điền sẵn tên, ngày, giờ theo múi giờ người xem, màu hiện tại', (tester) async {
       await open(tester, 'e2', edit: true);
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'Khách hàng Nhật: demo');
@@ -406,10 +426,16 @@ void main() {
       final h = await open(tester, 'e2', edit: true);
       await tester.enterText(find.byType(TextField), '  Demo khách Nhật  ');
       await tester.pump();
-      final handle = tester.ensureSemantics();
-      await tester.tap(find.bySemanticsLabel('Cam'));
+      await tester.ensureVisible(find.byKey(const Key('edit-color-row')));
       await tester.pump();
-      handle.dispose();
+      await tester.tap(find.byKey(const Key('edit-color-row')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.byKey(const Key('color-4')));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('color-done')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
       await tester.tap(find.text('Lưu sự kiện'));
       await tester.pumpAndSettle();
       final e = h.container.read(calendarProvider).value!.eventById('e2')!;
