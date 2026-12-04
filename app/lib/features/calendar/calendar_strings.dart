@@ -80,6 +80,9 @@ abstract final class CalendarStrings {
   static const ends = 'Kết thúc';
   static const endAfterStart = 'Giờ kết thúc phải sau giờ bắt đầu.';
   static const color = 'Màu';
+  static String deleteNotifies(int n) => '$n người tham gia sẽ nhận thông báo hủy.';
+  static const deleteKeepsNote = 'Ghi chú của sự kiện vẫn được giữ lại.';
+  static const noTitle = '(Chưa đặt tên)';
   static const saveEvent = 'Lưu sự kiện';
   static const savedChanges = 'Đã lưu thay đổi';
   static const editLocked = 'Bạn chỉ có quyền xem lịch nên các ô bên dưới bị khóa.';
@@ -87,6 +90,8 @@ abstract final class CalendarStrings {
   static const discardText = 'Các thay đổi chưa lưu sẽ mất.';
   static const keepEditing = 'Tiếp tục sửa';
   static const discard = 'Bỏ thay đổi';
+  /// Mỗi màu kèm một hình riêng để phân biệt được khi không thấy rõ màu (NFR-022).
+  static const colorGlyphs = ['●', '▲', '■', '◆', '★', '✚', '▼', '♥'];
   static const colorNames = ['Xanh ngọc', 'Xanh dương', 'Tím', 'Hồng', 'Cam', 'Vàng', 'Xanh lá', 'Xám'];
   // Xung đột khi sửa/xóa
   static const conflictTitle = 'Sự kiện đã được sửa ở nơi khác';
@@ -219,4 +224,13 @@ abstract final class CalendarStrings {
   static const openSeriesNote = 'Mở ghi chú cả chuỗi';
   static const createSeriesNote = 'Tạo ghi chú cả chuỗi';
   static const noteCreateFailed = 'Không tạo được ghi chú. Kiểm tra mạng rồi thử lại.';
+}
+
+/// Chuỗi của bảng chọn màu (SCR-CAL-COLOR).
+abstract final class ColorSheetStrings {
+  static const title = 'Màu sự kiện';
+  static const group = 'Màu';
+  static const locked = 'Bạn thấy màu nhưng không đổi được.';
+  static const hint = 'Mỗi màu có kèm tên và hình riêng, nên vẫn phân biệt được khi không nhìn rõ màu.';
+  static String preview(String range, String name) => '$range · $name';
 }

@@ -120,6 +120,7 @@ class FakeCalendarRepository implements CalendarRepository {
   }
 
   @override
+  // TODO: bản giả (debug) chưa dọn/chuyển liên kết sự kiện ⇄ ghi chú theo `change.linkOps` như bản Drift; release dùng Drift nên chưa ảnh hưởng.
   Future<List<CalendarEvent>> applyScoped(ScopedChange change) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     if (failSave) throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');

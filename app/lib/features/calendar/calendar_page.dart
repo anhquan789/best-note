@@ -130,7 +130,11 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
           ),
       ],
     );
-    if (choice != null && mounted) _toast('Màn này sẽ có ở bước sau');
+    if (choice == 'offline' && mounted) {
+      context.push('/calendar/offline');
+    } else if (choice != null && mounted) {
+      _toast('Màn này sẽ có ở bước sau');
+    }
   }
 
   @override
@@ -166,7 +170,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
         child: Stack(children: [
           Column(children: [
             CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: _more),
-            if (offline) CalendarOfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
+            if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               CalendarSwitch(active: 2, onSelect: _onSwitch),
