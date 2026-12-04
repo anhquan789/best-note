@@ -307,7 +307,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         AppIcon.sm('list', color: t.bg),
                         const SizedBox(width: AppTokens.s2),
-                        Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.bg, 14, w: FontWeight.w700))),
+                        Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.bg, AppTokens.tSm, w: FontWeight.w700))),
                       ]),
                     ),
                   ),
@@ -388,7 +388,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
     Widget? body;
     if (st.isLoading && !st.hasValue) {
-      body = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+      body = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (st.hasError && !st.hasValue) {
       final e = st.error;
       final noAccess = e is DocumentException && e.noAccess;
@@ -469,10 +469,10 @@ class _EditorPageState extends ConsumerState<EditorPage> {
           maxLines: null,
           textCapitalization: TextCapitalization.sentences,
           onChanged: notifier.setTitle,
-          style: ts(t.ink, 28, w: FontWeight.w800, h: 1.2, ls: -.4),
-          decoration: InputDecoration.collapsed(hintText: 'Tiêu đề', hintStyle: ts(t.ink3, 28, w: FontWeight.w800, h: 1.2, ls: -.4)),
+          style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2, ls: -.4),
+          decoration: InputDecoration.collapsed(hintText: 'Tiêu đề', hintStyle: ts(t.ink3, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2, ls: -.4)),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
     ];
 
     final isLong = isLongDoc(doc?.blocks.length ?? 0);
@@ -500,12 +500,12 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                         ], rowFor: rowFor)
                       : SingleChildScrollView(
                       controller: _scroll,
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                      padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s4),
                       child: Column(children: [
                         if (!canEdit && !widget.args.isNew && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
                         Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(AppTokens.s4),
                         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           ...headOf(doc!),
@@ -591,7 +591,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s2, AppTokens.s1),
       child: Row(children: [
         Semantics(
           button: true,
@@ -602,7 +602,7 @@ class _Header extends StatelessWidget {
             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
           ),
         ),
-        Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
+        Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
         if (onOutline != null)
           Semantics(
             button: true,
@@ -647,15 +647,15 @@ class _RejectedCard extends StatelessWidget {
           const SizedBox(width: AppTokens.s2),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Semantics(header: true, child: Text(EditorStrings.rejectedTitle, style: ts(t.danger, 16, w: FontWeight.w800, h: 1.3))),
-              Text(EditorStrings.rejectedText, style: ts(t.ink2, 14, h: 1.45)),
+              Semantics(header: true, child: Text(EditorStrings.rejectedTitle, style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3))),
+              Text(EditorStrings.rejectedText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             ]),
           ),
         ]),
         const SizedBox(height: AppTokens.s3),
-        Text(EditorStrings.draftCaption, style: ts(t.ink3, 12, w: FontWeight.w700)),
+        Text(EditorStrings.draftCaption, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s1),
-        for (final l in change.lines) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s1), child: Text(l, style: ts(t.ink, 14, h: 1.45))),
+        for (final l in change.lines) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s1), child: Text(l, style: ts(t.ink, AppTokens.tSm, h: 1.45))),
         const SizedBox(height: AppTokens.s2),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
           PillButton(label: EditorStrings.copyDraft, kind: BtnKind.tonal, leading: 'copy', expand: false, small: true, height: AppTokens.touch, onTap: onCopy),
@@ -728,7 +728,7 @@ class _ReadBadges extends StatelessWidget {
           key: k,
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
           decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-          child: Text(text, style: ts(fg, 12, w: FontWeight.w700)),
+          child: Text(text, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
         );
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTokens.s3),
@@ -765,7 +765,7 @@ class _OutlineSheet extends StatelessWidget {
                 child: Row(children: [
                   AppIcon.sm('chevron_r', color: t.ink3),
                   const SizedBox(width: AppTokens.s2),
-                  Expanded(child: Text(e.title, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.35))),
+                  Expanded(child: Text(e.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.35))),
                 ]),
               ),
             ),
@@ -784,10 +784,10 @@ class _RoleChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      margin: const EdgeInsets.only(right: 4),
+      margin: const EdgeInsets.only(right: AppTokens.s1),
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
       decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(label, style: ts(t.ink2, 12, w: FontWeight.w700))]),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(label, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700))]),
     );
   }
 }
@@ -808,9 +808,9 @@ class _SavePill extends StatelessWidget {
       SaveStatus.conflict => ('Có bản mới · Chọn', t.warnSoft, t.warn),
     };
     final pill = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.s1h),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
-      child: Text(label, style: ts(fg, 12, w: FontWeight.w700)),
+      child: Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
     );
     if (status != SaveStatus.failed && status != SaveStatus.conflict) return Semantics(label: 'Trạng thái lưu: $label', child: pill);
     return Semantics(
@@ -835,13 +835,13 @@ class _Banner extends StatelessWidget {
     final t = context.tokens;
     final bg = warn ? t.warnSoft : t.surface2, fg = warn ? t.warn : t.ink2;
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, 0),
+      padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm(icon, color: fg),
-        const SizedBox(width: 8),
-        Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
+        const SizedBox(width: AppTokens.s2),
+        Expanded(child: Text(text, style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -855,12 +855,12 @@ class _Progress extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: AppTokens.s3),
       child: Row(children: [
         AppIcon.sm('checklist', color: t.success),
-        const SizedBox(width: 8),
-        Text('$done/$total việc', style: ts(t.ink2, 12, w: FontWeight.w700)),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppTokens.s2),
+        Text('$done/$total việc', style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700)),
+        const SizedBox(width: AppTokens.s2),
         Expanded(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(999),
@@ -896,11 +896,11 @@ class _BlockRow extends StatelessWidget {
     final t = context.tokens;
     final isTask = block.kind == DocBlockKind.task;
     final style = switch (block.kind) {
-      DocBlockKind.heading => ts(t.primary, 17, w: FontWeight.w800, h: 1.3),
+      DocBlockKind.heading => ts(t.primary, AppTokens.tH, w: FontWeight.w800, h: 1.3),
       DocBlockKind.subheading => ts(t.ink, AppTokens.tH, w: FontWeight.w700, h: 1.3),
-      DocBlockKind.task => ts(block.done ? t.ink3 : t.ink, 16, h: 1.5).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
+      DocBlockKind.task => ts(block.done ? t.ink3 : t.ink, AppTokens.tBody, h: 1.5).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
       DocBlockKind.mono => ts(t.ink, AppTokens.tSm, h: 1.5).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback),
-      DocBlockKind.paragraph || DocBlockKind.table => ts(t.ink, 16, h: 1.5),
+      DocBlockKind.paragraph || DocBlockKind.table => ts(t.ink, AppTokens.tBody, h: 1.5),
     };
     final field = TextField(
       controller: controller,
@@ -942,14 +942,14 @@ class _BlockRow extends StatelessWidget {
                     child: Container(
                       width: 24,
                       height: 24,
-                      decoration: BoxDecoration(color: block.done ? t.success : Colors.transparent, borderRadius: BorderRadius.circular(7), border: Border.all(color: block.done ? t.success : t.ink3, width: 2)),
+                      decoration: BoxDecoration(color: block.done ? t.success : Colors.transparent, borderRadius: BorderRadius.circular(7), border: Border.all(color: block.done ? t.success : t.ink3, width: AppTokens.strokeStrong)),
                       child: block.done ? AppIcon('check', size: 16, color: t.onColor) : null,
                     ),
                   ),
                 ),
               ),
             ),
-          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: field)),
+          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2h), child: field)),
           if (task != null) _TaskChip(key: Key('task-chip-${block.id}'), task: task!, members: members, tz: tz, labels: labels),
           if (onAssign != null)
             Semantics(
@@ -990,14 +990,14 @@ class _Toolbar extends StatelessWidget {
       decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
         child: Row(children: [
           btn('heading', 'Tiêu đề mục', () => onKind(DocBlockKind.heading)),
           btn('note', 'Đoạn văn', () => onKind(DocBlockKind.paragraph)),
           btn('checklist', 'Việc cần làm', () => onKind(DocBlockKind.task)),
           KeyedSubtree(key: const Key('tb-style'), child: btn('type', NoteFormatStrings.styleButton, onStyle)),
           KeyedSubtree(key: const Key('tb-table'), child: btn('grid', NoteFormatStrings.tableButton, onTable)),
-          Container(width: 1, height: 24, margin: const EdgeInsets.symmetric(horizontal: 4), color: t.line),
+          Container(width: AppTokens.stroke, height: AppTokens.s6, margin: const EdgeInsets.symmetric(horizontal: AppTokens.s1), color: t.line),
           btn('plus', 'Thêm khối', onAdd),
           btn('arrow_up', 'Đưa khối lên', onUp),
           btn('arrow_down', 'Đưa khối xuống', onDown),
@@ -1019,17 +1019,17 @@ class _LeaveDialog extends StatelessWidget {
       backgroundColor: t.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(conflict ? 'Ghi chú đã được sửa ở nơi khác' : 'Chưa lưu được', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-          const SizedBox(height: 8),
+          Text(conflict ? 'Ghi chú đã được sửa ở nơi khác' : 'Chưa lưu được', style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: AppTokens.s2),
           Text(
             conflict ? 'Thay đổi của bạn chưa được lưu. Thoát bây giờ sẽ bỏ chúng.' : 'Thay đổi gần nhất chưa lưu được. Thoát bây giờ sẽ mất phần chưa lưu.',
-            style: ts(t.ink2, 16, h: 1.5),
+            style: ts(t.ink2, AppTokens.tBody, h: 1.5),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.s5),
           PillButton(label: 'Ở lại', onTap: () => Navigator.of(context).pop(false)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: 'Thoát và bỏ', kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop(true)),
         ]),
       ),
@@ -1048,16 +1048,16 @@ class _ConflictDialog extends StatelessWidget {
       backgroundColor: t.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Ghi chú đã được sửa ở nơi khác', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-          const SizedBox(height: 8),
-          Text('Bản mới có tiêu đề “$remoteTitle”. Bạn muốn giữ bản nào?', style: ts(t.ink2, 16, h: 1.5)),
-          const SizedBox(height: 20),
+          Text('Ghi chú đã được sửa ở nơi khác', style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: AppTokens.s2),
+          Text('Bản mới có tiêu đề “$remoteTitle”. Bạn muốn giữ bản nào?', style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+          const SizedBox(height: AppTokens.s5),
           PillButton(label: 'Giữ bản của tôi', onTap: () => Navigator.of(context).pop(true)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: 'Dùng bản mới', kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop(false)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: 'Để sau', kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
         ]),
       ),
@@ -1079,15 +1079,15 @@ class _TaskChip extends StatelessWidget {
     final who = members.where((m) => m.id == task.assigneeId).firstOrNull;
     final palette = t.eventColors;
     return Container(
-      margin: const EdgeInsets.only(left: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      margin: const EdgeInsets.only(left: AppTokens.s1),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
       decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (who != null) ...[
-          Container(width: 20, height: 20, alignment: Alignment.center, decoration: BoxDecoration(color: palette[who.colorIndex % palette.length], shape: BoxShape.circle), child: Text(who.initial, style: ts(t.onColor, 11, w: FontWeight.w800, h: 1))),
-          const SizedBox(width: 6),
+          Container(width: 20, height: 20, alignment: Alignment.center, decoration: BoxDecoration(color: palette[who.colorIndex % palette.length], shape: BoxShape.circle), child: Text(who.initial, style: ts(t.onColor, AppTokens.tMicro, w: FontWeight.w800, h: 1))),
+          const SizedBox(width: AppTokens.s1h),
         ],
-        Text(labels.dayMonth(task.dayIn(tz)), style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
+        Text(labels.dayMonth(task.dayIn(tz)), style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),
       ]),
     );
   }

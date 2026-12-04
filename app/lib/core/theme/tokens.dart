@@ -115,8 +115,11 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double sHalf = 2, s1h = 6, s2h = 10;
   static const double touchMin = 44, touchLg = 56;
 
+  // Độ dày viền (--stroke, --stroke-strong).
+  static const double stroke = 1, strokeStrong = 2;
+
   // Cỡ chữ (--t-*, chưa nhân hệ số cỡ chữ: `ts()` lo việc đó).
-  static const double tXs = 12, tSm = 14, tBody = 16, tH = 17, tLg = 18, tXl = 20, tTitle = 22, tDisplay = 28;
+  static const double tMicro = 11, tXs = 12, tSm = 14, tBody = 16, tH = 17, tLg = 18, tXl = 20, tTitle = 22, tDisplay = 28;
 
   /// --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace (mã liên kết, mã mời).
   static const String fontMono = 'Menlo';
