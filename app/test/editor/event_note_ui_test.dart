@@ -1,3 +1,5 @@
+import 'package:best_note/data/providers/event_note_series_providers.dart';
+import 'package:best_note/data/meeting/event_note_series.dart' show EventNoteLinkState;
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_members_repository.dart';
@@ -42,6 +44,7 @@ Future<void> pumpEditor(WidgetTester tester, {EventNoteSource? source, FakeDocum
     noteDocumentsRepositoryProvider.overrideWithValue(FakeNoteDocumentsRepository(scenario)),
     offlineProvider.overrideWith(() => _Offline(offline)),
     eventNoteSourceProvider.overrideWith((ref, id) => id == 'n1' ? source : null),
+    eventNoteLinkStateProvider.overrideWith((ref, id) => EventNoteLinkState.none),
   ]);
   addTearDown(c.dispose);
   await tester.pumpWidget(UncontrolledProviderScope(

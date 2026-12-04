@@ -1,3 +1,5 @@
+import 'package:best_note/data/providers/event_note_series_providers.dart';
+import 'package:best_note/data/meeting/event_note_series.dart' show EventNoteLinkState;
 import 'package:best_note/data/providers/event_note_source_providers.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
@@ -42,6 +44,7 @@ Future<(ProviderContainer, FakeNoteDocumentsRepository)> pump(
   final repo = FakeNoteDocumentsRepository(scenario);
   final c = ProviderContainer(overrides: [
     eventNoteSourceProvider.overrideWith((ref, id) => null),
+    eventNoteLinkStateProvider.overrideWith((ref, id) => EventNoteLinkState.none),
     noteDocumentsRepositoryProvider.overrideWithValue(repo),
     offlineProvider.overrideWith(() => _Offline(offline)),
     currentRoleProvider.overrideWith(() => _Role(role)),

@@ -36,7 +36,11 @@ List<SeriesSession> seriesSessions(CalendarEvent e, List<EventNoteLink> links, {
   return [...held.skip(held.length > past ? held.length - past : 0), ...upcoming.take(future)];
 }
 
-DateTime _at(CalendarEvent o) => o.allDay ? o.startDate! : o.startUtc!;
+/// Giờ bắt đầu dạng UTC thuần (loại bỏ kiểu múi giờ của thư viện để so sánh/lưu liên kết nhất quán).
+DateTime _at(CalendarEvent o) {
+  final d = o.allDay ? o.startDate! : o.startUtc!;
+  return DateTime.fromMillisecondsSinceEpoch(d.millisecondsSinceEpoch, isUtc: true);
+}
 
 String _key(String t) => t.trim().toLowerCase();
 
@@ -50,8 +54,6 @@ List<String> carryOverCandidates(NoteDocument previous, NoteDocument current) {
   }
   return out;
 }
-
-const carryHeading = 'Từ buổi trước';
 
 /// Thêm [texts] thành các việc (id mới) dưới đề mục "Từ buổi trước" (tạo ở đầu nếu chưa có). Không sửa [current]; rỗng thì trả chính [current].
 NoteDocument applyCarryOver(NoteDocument current, List<String> texts, String Function() newId) {

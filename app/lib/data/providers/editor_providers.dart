@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../meeting/event_note_series.dart';
+
 import '../storage/local_files.dart';
 import '../../core/utils/note_links.dart' show linkToken;
 import '../../core/state/app_state.dart';
@@ -171,6 +173,15 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     final id = insertAfter(null, DocBlockKind.paragraph);
     setText(id, token);
     return id;
+  }
+
+  /// Mang các việc chưa xong của buổi trước sang buổi này (SCR-EVN-PREVIOUS): xếp dưới đề mục "Từ buổi trước", bỏ việc đã có. Trả số việc đã thêm (0 khi không có quyền sửa).
+  int carryOver(NoteDocument previous) {
+    if (!ref.read(currentRoleProvider).canEdit) return 0;
+    final texts = carryOverCandidates(previous, _s.doc);
+    if (texts.isEmpty) return 0;
+    _change(applyCarryOver(_s.doc, texts, _newId));
+    return texts.length;
   }
 
   /// Màu tô sáng cả khối (0 = bỏ, kẹp trong 0..[highlightColors]); bảng không có tô sáng.

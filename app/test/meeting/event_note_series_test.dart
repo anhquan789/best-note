@@ -49,6 +49,11 @@ void main() {
       expect(s.map((x) => x.startUtc).toList(), [DateTime.utc(2026, 3, 2, 14), DateTime.utc(2026, 3, 9, 13), DateTime.utc(2026, 3, 16, 13)]);
     });
 
+    test('giờ bắt đầu luôn là UTC thuần (an toàn để lưu liên kết và so sánh ==)', () {
+      final s = seriesSessions(weekly(), const [], viewerTz: vn, nowUtc: fri(3), past: 2, future: 1);
+      expect(s.every((x) => x.startUtc.isUtc && x.startUtc.runtimeType == DateTime), isTrue);
+    });
+
     test('sự kiện không lặp: một lần duy nhất', () {
       final e = CalendarEvent.timed(id: 's', title: 'Một lần', startUtc: DateTime.utc(2026, 10, 2, 2), endUtc: DateTime.utc(2026, 10, 2, 3), tz: vn);
       final s = seriesSessions(e, const [], viewerTz: vn, nowUtc: DateTime.utc(2026, 11, 1));
@@ -68,13 +73,13 @@ void main() {
     test('thêm đề mục "Từ buổi trước" và các việc ở đầu, id mới, không sửa tài liệu gốc', () {
       final cur = doc([const DocBlock(id: 'p', kind: DocBlockKind.paragraph, text: 'nội dung')]);
       final out = applyCarryOver(cur, ['A', 'B'], nid);
-      expect(out.blocks.map((b) => (b.kind, b.text)).toList().take(3), [(DocBlockKind.heading, 'Từ buổi trước'), (DocBlockKind.task, 'A'), (DocBlockKind.task, 'B')]);
+      expect(out.blocks.map((b) => (b.kind, b.text)).toList().take(3), [(DocBlockKind.heading, carryHeading), (DocBlockKind.task, 'A'), (DocBlockKind.task, 'B')]);
       expect(out.blocks.last.id, 'p');
       expect(cur.blocks.length, 1);
       expect(out.blocks.map((b) => b.id).toSet().length, out.blocks.length);
     });
     test('đã có đề mục "Từ buổi trước": việc mới xếp ngay dưới đề mục đó, không nhân đôi đề mục', () {
-      final cur = doc([const DocBlock(id: 'h', kind: DocBlockKind.heading, text: 'Từ buổi trước'), task('cũ'), const DocBlock(id: 'p', kind: DocBlockKind.paragraph, text: 'x')]);
+      final cur = doc([const DocBlock(id: 'h', kind: DocBlockKind.heading, text: carryHeading), task('cũ'), const DocBlock(id: 'p', kind: DocBlockKind.paragraph, text: 'x')]);
       final out = applyCarryOver(cur, ['mới'], nid);
       expect(out.blocks.where((b) => b.kind == DocBlockKind.heading).length, 1);
       expect(out.blocks[1].text, 'mới');
