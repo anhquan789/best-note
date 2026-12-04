@@ -44,10 +44,41 @@ List<MeetingEntry> meetingEntries({
   required DateTime toDay,
   Map<String, int> openTasksByNote = const {},
   Map<String, String> previewByNote = const {},
-}) =>
-    throw UnimplementedError();
+}) {
+  final first = DateTime(fromDay.year, fromDay.month, fromDay.day), last = DateTime(toDay.year, toDay.month, toDay.day);
+  if (last.isBefore(first)) return const [];
+  final out = <MeetingEntry>[];
+  for (final base in data.events) {
+    if (base.allDay) continue;
+    for (final e in base.occurrencesBetween(first, last, viewerTz: tz)) {
+      final day = e.daySpan(tz).$1;
+      if (day.isBefore(first) || day.isAfter(last)) continue;
+      final noteId = base.isRecurring ? noteForOccurrence(links, base.id, e.startUtc!) : (base.noteId.isEmpty ? null : base.noteId);
+      final MeetingMark mark;
+      if (noteId != null) {
+        mark = MeetingMark.hasNote;
+      } else {
+        mark = e.endUtc!.isAfter(nowUtc) ? MeetingMark.upcoming : MeetingMark.missed;
+      }
+      out.add(MeetingEntry(event: e, day: day, noteId: noteId, mark: mark, openTasks: noteId == null ? 0 : (openTasksByNote[noteId] ?? 0), preview: noteId == null ? '' : (previewByNote[noteId] ?? '')));
+    }
+  }
+  out.sort((a, b) {
+    final c = a.event.startUtc!.compareTo(b.event.startUtc!);
+    return c != 0 ? c : a.event.id.compareTo(b.event.id);
+  });
+  return out;
+}
 
 /// Bộ lọc: [MeetingFilter.withNote] = có ghi chú; [MeetingFilter.withoutNote] = ĐÃ họp mà chưa ghi (cuộc họp sắp tới không tính).
-List<MeetingEntry> applyMeetingFilter(List<MeetingEntry> all, MeetingFilter f) => throw UnimplementedError();
+List<MeetingEntry> applyMeetingFilter(List<MeetingEntry> all, MeetingFilter f) => switch (f) {
+      MeetingFilter.all => List.of(all),
+      MeetingFilter.withNote => [for (final e in all) if (e.mark == MeetingMark.hasNote) e],
+      MeetingFilter.withoutNote => [for (final e in all) if (e.mark == MeetingMark.missed) e],
+    };
 
-MeetingCounts meetingCounts(List<MeetingEntry> all) => throw UnimplementedError();
+MeetingCounts meetingCounts(List<MeetingEntry> all) => MeetingCounts(
+      all: all.length,
+      withNote: all.where((e) => e.mark == MeetingMark.hasNote).length,
+      withoutNote: all.where((e) => e.mark == MeetingMark.missed).length,
+    );
