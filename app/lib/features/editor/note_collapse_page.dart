@@ -28,7 +28,7 @@ class NoteCollapsePage extends ConsumerWidget {
     final collapsed = ref.watch(collapsedSectionsProvider(noteId));
     final notifier = ref.read(collapsedSectionsProvider(noteId).notifier);
     final doc = async.asData?.value;
-    final model = doc == null ? null : collapseModelOf([for (final b in doc.blocks) CollapseBlock(b.id, b.text, isHeading: b.kind == DocBlockKind.heading)]);
+    final model = doc == null ? null : collapseModelOf([for (final b in doc.blocks) CollapseBlock(b.id, b.text, isHeading: b.isHeadingLike)]);
     if (model != null) WidgetsBinding.instance.addPostFrameCallback((_) => notifier.prune(model));
     final byId = {for (final b in doc?.blocks ?? const <DocBlock>[]) b.id: b};
 
@@ -36,7 +36,7 @@ class NoteCollapsePage extends ConsumerWidget {
       final b = byId[id]!;
       return Padding(
         padding: pad.copyWith(bottom: AppTokens.s2),
-        child: Text(b.text, style: ts(b.done && b.kind == DocBlockKind.task ? t.ink3 : t.ink2, AppTokens.tBody, h: 1.7).copyWith(decoration: b.kind == DocBlockKind.task && b.done ? TextDecoration.lineThrough : null)),
+        child: Text(b.plainText, style: ts(b.done && b.kind == DocBlockKind.task ? t.ink3 : t.ink2, AppTokens.tBody, h: 1.7).copyWith(decoration: b.kind == DocBlockKind.task && b.done ? TextDecoration.lineThrough : null)),
       );
     }
 

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/highlight_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -25,7 +26,10 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../core/utils/attachment_rules.dart';
 import '../../data/providers/attachments_providers.dart';
 import 'editor_strings.dart';
+import 'note_format_strings.dart';
+import 'note_table_block.dart';
 import 'note_view_strings.dart';
+import 'text_style_sheet.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../data/models/day_task.dart';
 import '../../data/models/member.dart';
@@ -235,7 +239,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
     final state = st.asData?.value;
     final doc = state?.doc;
-    final outline = doc == null ? const <OutlineEntry>[] : outlineOf([for (final b in doc.blocks) OutlineBlock(b.id, b.text, isHeading: b.kind == DocBlockKind.heading)]);
+    final outline = doc == null ? const <OutlineEntry>[] : outlineOf([for (final b in doc.blocks) OutlineBlock(b.id, b.text, isHeading: b.isHeadingLike)]);
     final stats = doc == null ? null : readStats([doc.title, for (final b in doc.blocks) b.text]);
     if (doc != null && _title.text != doc.title) _title.text = doc.title;
 
@@ -279,6 +283,26 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                           ),
                           const SizedBox(height: 12),
                           for (final b in doc.blocks)
+                            if (b.isTable)
+                              KeyedSubtree(
+                                key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
+                                child: NoteTableBlock(
+                                  key: ValueKey(b.id),
+                                  cells: b.cells,
+                                  headerRow: b.headerRow,
+                                  canEdit: canEdit,
+                                  onCell: (r, c, v) => notifier.tableSetCell(b.id, r, c, v),
+                                  onAddRow: (at) => notifier.tableAddRow(b.id, at),
+                                  onAddCol: (at) => notifier.tableAddCol(b.id, at),
+                                  onDeleteRow: (at) => notifier.tableDeleteRow(b.id, at),
+                                  onDeleteCol: (at) => notifier.tableDeleteCol(b.id, at),
+                                  onHeader: (h) => notifier.tableSetHeader(b.id, h),
+                                  onDeleteTable: () => notifier.remove(b.id),
+                                  onNotice: _toast,
+                                  onFocusCell: () => setState(() => _focused = b.id),
+                                ),
+                              )
+                            else
                             KeyedSubtree(
                               key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
                               child: _BlockRow(
@@ -312,6 +336,13 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                   final id = _focused ?? doc.blocks.last.id;
                   if (doc.blocks.any((b) => b.id == id)) notifier.setKind(id, k);
                 },
+                onStyle: () {
+                  final id = _focused;
+                  final b = doc.blocks.where((x) => x.id == id).firstOrNull;
+                  if (b == null || b.isTable) return _toast(NoteFormatStrings.touchBlockFirst);
+                  showTextStyleSheet(context, args: widget.args, blockId: b.id);
+                },
+                onTable: () => setState(() => _focused = notifier.insertTable(_focused)),
                 onAdd: () => _focusLater(notifier.insertAfter(_focused, DocBlockKind.paragraph)),
                 onUp: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.move(_focused!, -1),
                 onDown: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.move(_focused!, 1),
@@ -636,8 +667,10 @@ class _BlockRow extends StatelessWidget {
     final isTask = block.kind == DocBlockKind.task;
     final style = switch (block.kind) {
       DocBlockKind.heading => ts(t.primary, 17, w: FontWeight.w800, h: 1.3),
+      DocBlockKind.subheading => ts(t.ink, AppTokens.tH, w: FontWeight.w700, h: 1.3),
       DocBlockKind.task => ts(block.done ? t.ink3 : t.ink, 16, h: 1.5).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
-      DocBlockKind.paragraph || DocBlockKind.subheading || DocBlockKind.mono || DocBlockKind.table => ts(t.ink, 16, h: 1.5),
+      DocBlockKind.mono => ts(t.ink, AppTokens.tSm, h: 1.5).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback),
+      DocBlockKind.paragraph || DocBlockKind.table => ts(t.ink, 16, h: 1.5),
     };
     final field = TextField(
       controller: controller,
@@ -649,13 +682,18 @@ class _BlockRow extends StatelessWidget {
       onChanged: onChanged,
       style: style,
       decoration: InputDecoration.collapsed(
-        hintText: switch (block.kind) { DocBlockKind.heading => 'Tiêu đề mục', DocBlockKind.task => 'Việc cần làm', DocBlockKind.paragraph || DocBlockKind.subheading || DocBlockKind.mono || DocBlockKind.table => 'Viết gì đó…' },
+        hintText: switch (block.kind) { DocBlockKind.heading => 'Tiêu đề mục', DocBlockKind.subheading => 'Tiêu đề phụ', DocBlockKind.mono => 'Mã hoặc chữ đơn cách', DocBlockKind.task => 'Việc cần làm', DocBlockKind.paragraph || DocBlockKind.table => 'Viết gì đó…' },
         hintStyle: style.copyWith(color: t.ink3, decoration: null),
       ),
     );
+    // Tô sáng cả khối (token theo sáng/tối); khối mono có nền riêng khi không tô.
+    final fill = t.highlightFill(block.highlight) ?? (block.kind == DocBlockKind.mono ? t.surface2 : null);
     return Padding(
-      padding: EdgeInsets.only(top: block.kind == DocBlockKind.heading ? 12 : 0),
-      child: ConstrainedBox(
+      padding: EdgeInsets.only(top: block.isHeadingLike ? 12 : 0),
+      child: Container(
+        key: Key('block-${block.id}'),
+        decoration: fill == null ? null : BoxDecoration(color: fill, borderRadius: BorderRadius.circular(AppTokens.rSm)),
+        padding: fill == null ? null : const EdgeInsets.symmetric(horizontal: AppTokens.s2),
         constraints: const BoxConstraints(minHeight: AppTokens.touch),
         child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           if (isTask)
@@ -701,9 +739,9 @@ class _BlockRow extends StatelessWidget {
 }
 
 class _Toolbar extends StatelessWidget {
-  const _Toolbar({required this.onKind, required this.onAdd, required this.onUp, required this.onDown, required this.onDelete});
+  const _Toolbar({required this.onKind, required this.onStyle, required this.onTable, required this.onAdd, required this.onUp, required this.onDown, required this.onDelete});
   final ValueChanged<DocBlockKind> onKind;
-  final VoidCallback onAdd, onUp, onDown, onDelete;
+  final VoidCallback onStyle, onTable, onAdd, onUp, onDown, onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -727,6 +765,8 @@ class _Toolbar extends StatelessWidget {
           btn('heading', 'Tiêu đề mục', () => onKind(DocBlockKind.heading)),
           btn('note', 'Đoạn văn', () => onKind(DocBlockKind.paragraph)),
           btn('checklist', 'Việc cần làm', () => onKind(DocBlockKind.task)),
+          KeyedSubtree(key: const Key('tb-style'), child: btn('type', NoteFormatStrings.styleButton, onStyle)),
+          KeyedSubtree(key: const Key('tb-table'), child: btn('grid', NoteFormatStrings.tableButton, onTable)),
           Container(width: 1, height: 24, margin: const EdgeInsets.symmetric(horizontal: 4), color: t.line),
           btn('plus', 'Thêm khối', onAdd),
           btn('arrow_up', 'Đưa khối lên', onUp),

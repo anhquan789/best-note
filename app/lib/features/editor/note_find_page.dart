@@ -205,7 +205,7 @@ class _Doc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    if (doc.blocks.every((b) => b.text.trim().isEmpty)) {
+    if (doc.blocks.every((b) => b.plainText.trim().isEmpty)) {
       return Center(child: Padding(padding: const EdgeInsets.all(AppTokens.s6), child: Text(NoteViewStrings.findEmptyDoc, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tBody))));
     }
     return ListView(
@@ -214,7 +214,7 @@ class _Doc extends StatelessWidget {
         for (final b in doc.blocks)
           Padding(
             key: keys.putIfAbsent(b.id, () => GlobalKey()),
-            padding: EdgeInsets.only(top: b.kind == DocBlockKind.heading ? AppTokens.s3 : 0, bottom: AppTokens.s3),
+            padding: EdgeInsets.only(top: b.isHeadingLike ? AppTokens.s3 : 0, bottom: AppTokens.s3),
             child: _BlockText(block: b, matches: [for (var i = 0; i < matches.length; i++) if (matches[i].blockId == b.id) (matches[i], i == current)]),
           ),
       ],
@@ -233,7 +233,9 @@ class _BlockText extends StatelessWidget {
     final base = switch (block.kind) {
       DocBlockKind.heading => ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.3),
       DocBlockKind.task => ts(block.done ? t.ink3 : t.ink2, AppTokens.tBody, h: 1.8).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
-      DocBlockKind.paragraph || DocBlockKind.subheading || DocBlockKind.mono || DocBlockKind.table => ts(t.ink2, AppTokens.tBody, h: 1.8),
+      DocBlockKind.subheading => ts(t.ink, AppTokens.tH, w: FontWeight.w700, h: 1.3),
+      DocBlockKind.mono => ts(t.ink2, AppTokens.tSm, h: 1.6).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback),
+      DocBlockKind.paragraph || DocBlockKind.table => ts(t.ink2, AppTokens.tBody, h: 1.8),
     };
     final spans = <InlineSpan>[];
     var pos = 0;
@@ -242,6 +244,8 @@ class _BlockText extends StatelessWidget {
       spans.add(TextSpan(text: block.text.substring(m.start, m.end), style: TextStyle(backgroundColor: cur ? t.accent : t.accentSoft, color: t.ink, fontWeight: cur ? FontWeight.w800 : null)));
       pos = m.end;
     }
+    // Bảng không có chỗ khớp (chưa tìm trong ô) nên hiện chữ các ô nguyên văn.
+    if (block.isTable) spans.add(TextSpan(text: block.plainText));
     if (pos < block.text.length) spans.add(TextSpan(text: block.text.substring(pos)));
     return Text.rich(TextSpan(style: base, children: spans));
   }
