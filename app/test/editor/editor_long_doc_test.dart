@@ -154,6 +154,8 @@ void main() {
     final h0 = tester.ensureSemantics();
     await pump(tester, bigDoc(), role: WorkspaceRole.viewer);
     await openOutline(tester);
+    await tester.ensureVisible(find.byKey(const Key('ol-item-b4500')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('ol-item-b4500')));
     await settle(tester);
     expect(onScreen(tester, find.widgetWithText(TextField, 'Mục 9')), isTrue);

@@ -93,9 +93,10 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
   // Ghi chú dài (SCR-EDIT-LONG): dựng lười, nhảy tới khối bằng ước lượng rồi hiệu chỉnh.
   final _headKey = GlobalKey();
-  final _viewKey = GlobalKey();
   final _section = ValueNotifier<String?>(null);
   List<DocBlock>? _longBlocks;
+  LongDocLayout? _layout;
+  double _rowExtent = 0;
   List<OutlineBlock> _longOutline = const [];
 
   @override
@@ -188,7 +189,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
   // ---- Ghi chú dài ----
 
-  /// Dòng tham chiếu (tính từ mép trên vùng cuộn): khối cắt qua dòng này quyết định mục đang đọc; thanh mục nằm phía trên nó.
+  /// Dòng tham chiếu (tính từ mép trên vùng cuộn): hàng cắt qua dòng này quyết định mục đang đọc; thanh mục nằm phía trên nó.
   static const _sectionLine = AppTokens.touch + AppTokens.s3;
 
   /// Khối được cuộn tới nằm ngay dưới thanh mục, trên dòng tham chiếu.
@@ -199,77 +200,41 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     return box is RenderBox && box.hasSize ? AppTokens.s3 + box.size.height : 0;
   }
 
-  double _avgExtent(ScrollPosition pos, int n) => averageExtent(scrollableExtent: pos.maxScrollExtent + pos.viewportDimension, headerExtent: _headerExtent, blockCount: n);
-
   void _onScroll() {
-    final blocks = _longBlocks;
-    if (blocks == null || blocks.isEmpty || !_scroll.hasClients) return;
-    final pos = _scroll.position;
-    final head = _headerExtent;
-    if (pos.pixels <= head) {
-      _section.value = null;
-      return;
-    }
-    final avg = _avgExtent(pos, blocks.length);
-    var i = estimatedIndexAt(pos.pixels, averageExtent: avg, headerExtent: head, blockCount: blocks.length);
-    final view = _viewKey.currentContext?.findRenderObject();
-    if (view is RenderBox && view.attached) {
-      final line = view.localToGlobal(Offset.zero).dy + _sectionLine;
-      final from = (i - 40).clamp(0, blocks.length - 1), to = (i + 40).clamp(0, blocks.length - 1);
-      for (var k = from; k <= to; k++) {
-        final ctx = _rowKeys[blocks[k].id]?.currentContext;
-        final box = ctx != null && ctx.mounted ? ctx.findRenderObject() : null;
-        if (box is RenderBox && box.attached && box.hasSize && box.localToGlobal(Offset.zero).dy + box.size.height > line + 1) {
-          i = k;
-          break;
-        }
-      }
-    }
-    _section.value = sectionAt(_longOutline, i);
+    final layout = _layout;
+    if (layout == null || layout.count == 0 || !_scroll.hasClients) return;
+    final y = _scroll.position.pixels + _sectionLine - _headerExtent;
+    _section.value = y <= 0 ? null : sectionAt(_longOutline, layout.indexAt(y));
   }
 
-  /// Nhảy tới khối [id] kể cả khi chưa được dựng: cuộn tới vị trí ước lượng, chờ dựng, hiệu chỉnh rồi căn đúng.
-  Future<void> _revealBlock(String id) async {
-    final blocks = _longBlocks;
-    if (blocks == null) return;
-    final index = blocks.indexWhere((b) => b.id == id);
-    if (index < 0) return;
-    final d = context.motion.base;
-    for (var attempt = 0; attempt < 12 && _scroll.hasClients; attempt++) {
-      final ctx = _rowKeys[id]?.currentContext;
-      if (ctx != null && ctx.mounted) {
-        final view = _scroll.position.viewportDimension;
-        await Scrollable.ensureVisible(ctx, duration: d, alignment: view <= 0 ? 0 : _revealTop / view, curve: AppMotion.standard);
-        return;
-      }
-      final pos = _scroll.position;
-      final target = estimatedOffsetOf(index, averageExtent: _avgExtent(pos, blocks.length), headerExtent: _headerExtent);
-      _scroll.jumpTo(target.clamp(0, pos.maxScrollExtent));
-      await WidgetsBinding.instance.endOfFrame;
-    }
+  /// Nhảy tới khối [id] kể cả khi chưa được dựng: mọi hàng cao cố định nên vị trí tính chính xác, không dựng các khối phía trên.
+  void _revealBlock(String id) {
+    final layout = _layout;
+    final index = _longBlocks?.indexWhere((b) => b.id == id) ?? -1;
+    if (layout == null || index < 0 || !_scroll.hasClients) return;
+    _scroll.jumpTo((_headerExtent + layout.offsetOf(index) - _revealTop).clamp(0, _scroll.position.maxScrollExtent));
   }
 
   void _toTop() {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  Future<void> _toBottom() async {
-    for (var i = 0; i < 8 && _scroll.hasClients; i++) {
-      final max = _scroll.position.maxScrollExtent;
-      _scroll.jumpTo(max);
-      await WidgetsBinding.instance.endOfFrame;
-      if (!_scroll.hasClients || _scroll.position.maxScrollExtent == max) return;
-    }
+  void _toBottom() {
+    if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);
   }
 
-  Widget _longBody(NoteDocument doc, {required List<Widget> head, required Widget Function(NoteDocument, DocBlock) rowFor}) {
+  Widget _longBody(NoteDocument doc, {required List<Widget> head, required Widget Function(NoteDocument, DocBlock, {bool compact}) rowFor}) {
     final t = context.tokens;
     final blocks = doc.blocks;
-    if (!identical(_longBlocks, blocks)) {
+    final row = longRowExtent(bodySize: MediaQuery.textScalerOf(context).scale(AppTokens.tBody), lineHeight: 1.5, padding: AppTokens.s8);
+    if (!identical(_longBlocks, blocks) || _rowExtent != row) {
       _longBlocks = blocks;
+      _rowExtent = row;
       _longOutline = [for (final b in blocks) OutlineBlock(b.id, b.text, isHeading: b.isHeadingLike)];
+      _layout = LongDocLayout([for (final b in blocks) b.isTable ? row * longTableRows : row]);
     }
-    return Stack(key: _viewKey, children: [
+    final layout = _layout!;
+    return Stack(children: [
       CustomScrollView(
         controller: _scroll,
         slivers: [
@@ -287,12 +252,17 @@ class _EditorPageState extends ConsumerState<EditorPage> {
           ),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-            sliver: SliverList.builder(
+            sliver: SliverVariedExtentList.builder(
               itemCount: blocks.length,
-              itemBuilder: (_, i) => ColoredBox(
-                color: t.surface,
-                child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: rowFor(doc, blocks[i])),
-              ),
+              itemExtentBuilder: (i, _) => layout.extentOf(i),
+              itemBuilder: (_, i) {
+                final b = blocks[i];
+                final child = rowFor(doc, b, compact: true);
+                return ColoredBox(
+                  color: t.surface,
+                  child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: b.isTable ? SingleChildScrollView(child: child) : child),
+                );
+              },
             ),
           ),
           SliverPadding(
@@ -351,7 +321,10 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     final d = context.motion.slow;
     final id = await showEventSheet<String>(context, (_) => _OutlineSheet(entries: entries));
     if (id == null || !mounted) return;
-    if (_longBlocks != null) return _revealBlock(id);
+    if (_longBlocks != null) {
+      _revealBlock(id);
+      return;
+    }
     final ctx = _rowKeys[id]?.currentContext;
     if (ctx == null || !ctx.mounted) return;
     await Scrollable.ensureVisible(ctx, duration: d, alignment: .05, curve: AppMotion.standard);
@@ -430,7 +403,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     final stats = doc == null ? null : readStats([doc.title, for (final b in doc.blocks) b.text]);
     if (doc != null && _title.text != doc.title) _title.text = doc.title;
 
-    Widget rowFor(NoteDocument doc, DocBlock b) {
+    Widget rowFor(NoteDocument doc, DocBlock b, {bool compact = false}) {
       if (b.isTable) {
         return KeyedSubtree(
           key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
@@ -454,6 +427,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     return KeyedSubtree(
       key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
       child: _BlockRow(
+        compact: compact,
       task: tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull,
       members: members,
       tz: tz,
@@ -879,7 +853,7 @@ class _Progress extends StatelessWidget {
 }
 
 class _BlockRow extends StatelessWidget {
-  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, required this.onBlocked, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign});
+  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, required this.onBlocked, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign, this.compact = false});
   final DocBlock block;
 
   /// Việc đã giao từ khối này (nếu có), thành viên để hiện người nhận, và nút giao việc (null = không có quyền / không phải khối việc).
@@ -888,6 +862,9 @@ class _BlockRow extends StatelessWidget {
   final String tz;
   final CalendarLabels labels;
   final VoidCallback? onAssign;
+
+  /// Ghi chú dài: tối đa [longRowLines] dòng (phần dư cuộn trong ô) để mọi hàng cao bằng nhau.
+  final bool compact;
   final TextEditingController controller;
   final FocusNode node;
   final bool canEdit;
@@ -909,7 +886,7 @@ class _BlockRow extends StatelessWidget {
       controller: controller,
       focusNode: node,
       readOnly: !canEdit,
-      maxLines: isTask ? 1 : null,
+      maxLines: isTask ? 1 : (compact ? longRowLines : null),
       textInputAction: isTask ? TextInputAction.next : TextInputAction.newline,
       onSubmitted: isTask && canEdit ? (_) => onEnter() : null,
       onChanged: onChanged,
