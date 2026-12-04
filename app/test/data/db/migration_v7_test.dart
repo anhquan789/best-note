@@ -34,6 +34,7 @@ void main() {
     await first.tasks.upsert(DayTask.dated(id: 'k1', title: 'Việc cũ', dueDate: DateTime.utc(2026, 11, 20), revision: 3));
     await first.close();
     raw.execute('DROP TABLE note_attachments'); // bảng của v8: DB giả lập v6 chưa có
+    raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight'); // cột của v9: DB giả lập v6 chưa có
     raw.execute('DROP TABLE event_notes');
     raw.execute('PRAGMA user_version = 6');
     final db = AppDatabase(NativeDatabase.opened(raw));
