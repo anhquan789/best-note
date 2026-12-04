@@ -78,9 +78,8 @@ class RoleFilterChip extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          alignment: Alignment.center,
           decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: selected ? Border.all(color: t.primary) : null),
-          child: Text(label, style: ts(selected ? t.primary : t.ink, 14, w: FontWeight.w600)),
+          child: Center(widthFactor: 1, child: Text(label, style: ts(selected ? t.primary : t.ink, 14, w: FontWeight.w600))),
         ),
       ),
     );
