@@ -19,20 +19,20 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q6 | `fix/event-note-cleanup` | Dọn liên kết sự kiện–ghi chú ở tầng data, cùng transaction; bỏ `try/catch` nuốt lỗi ở `TrashNotifier._purgeAndUnlink`; `applyScoped` chuyển liên kết | Test xóa, khôi phục, dọn thùng rác, sự kiện lặp "chỉ lần này/từ đây/tất cả" |
-| Q7 | `feat/note-actions` | WP-01: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED` (ghim, chuyển thư mục, gắn thẻ, nhân đôi UUID mới, xóa vào thùng rác; quyền theo vai trò) | Test theo vai trò; ảnh đủ trạng thái |
 | Q8 | `feat/calendar-time-color-delete` | WP-08: `SCR-CAL-TIME` (bước 15 phút), `SCR-CAL-COLOR`, `SCR-CAL-DELETE` (lặp/không lặp), `SCR-CAL-OFFLINE` | Test giờ rơi vào khoảng nhảy giờ mùa hè, xóa theo phạm vi |
 | Q9 | `feat/note-readonly-outline` | WP-03 (lát 1): `SCR-EDIT-READONLY` (ghi chú chỉ đọc theo vai trò viewer/commenter), `SCR-NOTE-OUTLINE` (mục lục từ tiêu đề + thời gian đọc) | Logic mục lục và thời gian đọc ở `core/utils` có test (tiếng Việt, Nhật, ghi chú rỗng); viewer không sửa được kể cả gọi trực tiếp notifier; ảnh sáng/tối |
 | Q10 | `chore/spacing-tokens-settings` | Chuyển `SizedBox`/`EdgeInsets`/`ts(..., cỡ)` số cứng trong `app/lib/features/settings/**` sang `AppTokens.s*` và token cỡ chữ (thêm token nếu thiếu, cả CSS và Flutter) | Không còn số cứng trong thư mục settings (grep trong mô tả PR); không đổi giao diện (golden/ảnh trước-sau) |
+| Q11 | `feat/note-attach-image` | WP-02 (lát 1): `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE` — đính kèm tệp/ảnh lưu cục bộ (giới hạn cỡ, loại, tên hợp lệ), xem ảnh; chưa tải lên Storage | Logic kiểm tra tệp ở `core/utils` có test; Drift lưu metadata + outbox; ảnh sáng/tối đủ trạng thái (rỗng, vượt giới hạn, lỗi) |
+| Q12 | `feat/calendar-meeting-marks` | WP-10 (lát 1): `SCR-MEET-MARKS` — dấu ghi chú họp trên lịch và bộ lọc có/chưa có ghi chú | Test bộ lọc theo phạm vi ngày và sự kiện lặp; không import chéo feature (dùng provider ở `data`); ảnh sáng/tối |
 
 ## 4. Gói công việc (thứ tự ưu tiên; Tech Lead đưa dần vào mục 3)
 Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu sau khi merge). Mã `SCR-*` lấy từ `design/prototype/assets/js/manifest.js`.
 
 ### Pha A — Phát hành 0.1 an toàn
-- [ ] **WP-00** Q6 ở mục 3 (Q1–Q5 đã xong: #106, #108, #109, #110, #112; blocker release v0.1.0 đã gỡ, `legacy` import chéo đã rỗng).
+- [x] **WP-00** Q1–Q6 xong (#106, #108, #109, #110, #112, #114); blocker release v0.1.0 đã gỡ, `legacy` import chéo đã rỗng.
 
 ### Pha B — Ghi chú hoàn chỉnh (R1, R4)
-- [ ] **WP-01** Menu hành động, ghi nhanh, ghim/gần đây: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED`
+- [x] **WP-01** (xong, #115) Menu hành động, ghi nhanh, ghim/gần đây: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED`
 - [ ] **WP-02** Tệp đính kèm và ảnh (lưu cục bộ, giới hạn cỡ/loại/tên): `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE`, `SCR-NOTE-SHARE-IN`
 - [ ] **WP-03** Đọc và điều hướng ghi chú dài: `SCR-EDIT-READONLY`, `SCR-EDIT-LONG`, `SCR-NOTE-OUTLINE`, `SCR-NOTE-COLLAPSE`, `SCR-NOTE-FIND`
 - [ ] **WP-04** Định dạng và liên kết: `SCR-NOTE-TEXTSTYLE`, `SCR-NOTE-TABLE`, `SCR-NOTE-STYLE`, `SCR-NOTE-CHECKDUE`, `SCR-NOTE-BACKLINK`
