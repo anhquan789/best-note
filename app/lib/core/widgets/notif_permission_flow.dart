@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/theme/tokens.dart';
-import '../../core/widgets/app_icon.dart';
-import '../../core/widgets/app_widgets.dart';
+import '../theme/tokens.dart';
+import 'app_icon.dart';
+import 'app_widgets.dart';
 import '../../data/providers/reminder_providers.dart';
 import '../../data/reminders/reminder_permission.dart';
-import 'calendar_strings.dart';
+import 'notif_flow_strings.dart';
 
 /// Luồng xin quyền thông báo cho lời nhắc: đã cấp → true; chưa hỏi → màn giải thích (NOTIF-PRIMER) rồi hộp thoại hệ điều hành;
 /// đã từ chối vĩnh viễn → màn "Thông báo đang tắt" (NOTIF-DENIED). Trả true khi cuối cùng đã được cấp quyền.
@@ -48,7 +48,7 @@ class _Frame extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Semantics(
               button: true,
-              label: CalendarStrings.close,
+              label: NotifFlowStrings.close,
               child: GestureDetector(
                 key: const Key('notif-close'),
                 behavior: HitTestBehavior.opaque,
@@ -94,17 +94,17 @@ class NotifPrimerPage extends StatelessWidget {
         );
     return _Frame(
       key: const Key('notif-primer'),
-      title: CalendarStrings.primerTitle,
-      lead: CalendarStrings.primerLead,
+      title: NotifFlowStrings.primerTitle,
+      lead: NotifFlowStrings.primerLead,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Wrap(spacing: 8, runSpacing: 8, children: [badge(CalendarStrings.primerBadge1), badge(CalendarStrings.primerBadge2), badge(CalendarStrings.primerBadge3)]),
+        Wrap(spacing: 8, runSpacing: 8, children: [badge(NotifFlowStrings.primerBadge1), badge(NotifFlowStrings.primerBadge2), badge(NotifFlowStrings.primerBadge3)]),
         const SizedBox(height: 16),
-        Text(CalendarStrings.primerFoot, style: ts(t.ink3, 14, h: 1.4)),
+        Text(NotifFlowStrings.primerFoot, style: ts(t.ink3, 14, h: 1.4)),
       ]),
       bar: Column(mainAxisSize: MainAxisSize.min, children: [
-        KeyedSubtree(key: const Key('notif-primer-yes'), child: PillButton(label: CalendarStrings.primerYes, leading: 'bell', onTap: () => Navigator.of(context).pop(true))),
+        KeyedSubtree(key: const Key('notif-primer-yes'), child: PillButton(label: NotifFlowStrings.primerYes, leading: 'bell', onTap: () => Navigator.of(context).pop(true))),
         const SizedBox(height: 8),
-        KeyedSubtree(key: const Key('notif-primer-later'), child: PillButton(label: CalendarStrings.primerLater, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false))),
+        KeyedSubtree(key: const Key('notif-primer-later'), child: PillButton(label: NotifFlowStrings.primerLater, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false))),
       ]),
     );
   }
@@ -148,22 +148,22 @@ class _NotifDeniedPageState extends ConsumerState<NotifDeniedPage> {
         );
     return _Frame(
       key: const Key('notif-denied'),
-      title: CalendarStrings.deniedTitle,
-      lead: CalendarStrings.deniedLead,
+      title: NotifFlowStrings.deniedTitle,
+      lead: NotifFlowStrings.deniedLead,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(CalendarStrings.deniedSub, style: ts(t.ink2, 14, w: FontWeight.w600)),
+        Text(NotifFlowStrings.deniedSub, style: ts(t.ink2, 14, w: FontWeight.w600)),
         const SizedBox(height: 4),
-        step(1, CalendarStrings.deniedStep1),
-        step(2, CalendarStrings.deniedStep2),
-        step(3, CalendarStrings.deniedStep3),
+        step(1, NotifFlowStrings.deniedStep1),
+        step(2, NotifFlowStrings.deniedStep2),
+        step(3, NotifFlowStrings.deniedStep3),
         const SizedBox(height: 8),
-        Text(CalendarStrings.deniedNote, style: ts(t.ink3, 12)),
-        if (_stillOff) ...[const SizedBox(height: 16), const NoteBox(key: Key('notif-denied-still-off'), tone: NoteTone.warn, icon: 'bell_off', text: CalendarStrings.deniedStillOff)],
+        Text(NotifFlowStrings.deniedNote, style: ts(t.ink3, 12)),
+        if (_stillOff) ...[const SizedBox(height: 16), const NoteBox(key: Key('notif-denied-still-off'), tone: NoteTone.warn, icon: 'bell_off', text: NotifFlowStrings.deniedStillOff)],
       ]),
       bar: Column(mainAxisSize: MainAxisSize.min, children: [
-        KeyedSubtree(key: const Key('notif-denied-open'), child: PillButton(label: CalendarStrings.deniedOpen, leading: 'settings', onTap: _busy ? null : _open)),
+        KeyedSubtree(key: const Key('notif-denied-open'), child: PillButton(label: NotifFlowStrings.deniedOpen, leading: 'settings', onTap: _busy ? null : _open)),
         const SizedBox(height: 8),
-        KeyedSubtree(key: const Key('notif-denied-later'), child: PillButton(label: CalendarStrings.primerLater, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false))),
+        KeyedSubtree(key: const Key('notif-denied-later'), child: PillButton(label: NotifFlowStrings.primerLater, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false))),
       ]),
     );
   }

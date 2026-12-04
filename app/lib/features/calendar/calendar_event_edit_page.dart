@@ -29,7 +29,7 @@ import 'color_sheet.dart';
 import 'time_sheet.dart';
 import 'invitees_sheet.dart';
 import 'location_sheet.dart';
-import 'reminder_permission_flow.dart';
+import '../../core/widgets/notif_permission_flow.dart';
 import 'reminder_sheet.dart';
 import 'repeat_sheet.dart';
 import 'timezone_sheet.dart';

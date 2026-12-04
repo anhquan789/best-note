@@ -196,25 +196,6 @@ abstract final class CalendarStrings {
   static const noReminders = 'Không nhắc';
   static const remindersUnavailable = 'Chưa khả dụng';
 
-  // Xin quyền thông báo (NOTIF-PRIMER / NOTIF-DENIED)
-  static const primerTitle = 'Để bạn không lỡ cuộc họp';
-  static const primerLead = 'Team Notes chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào.';
-  static const primerBadge1 = 'Chỉ 3 loại';
-  static const primerBadge2 = 'Không quảng cáo';
-  static const primerBadge3 = 'Tắt từng loại';
-  static const primerFoot = 'Từ chối cũng không sao — mọi tính năng vẫn dùng được, bạn bật lại ở Cài đặt.';
-  static const primerYes = 'Bật thông báo';
-  static const primerLater = 'Để sau';
-  static const deniedTitle = 'Thông báo đang tắt';
-  static const deniedSub = 'Bật lại trong 3 bước';
-  static const deniedLead = 'Bạn vẫn dùng đủ mọi tính năng. Lời nhắc vẫn được ghi trong app, chỉ là máy sẽ không đẩy lên màn hình.';
-  static const deniedStep1 = 'Mở Cài đặt của máy';
-  static const deniedStep2 = 'Chọn Team Notes › Thông báo';
-  static const deniedStep3 = 'Bật "Cho phép thông báo"';
-  static const deniedNote = 'Tên các mục có thể khác chút tùy phiên bản hệ điều hành.';
-  static const deniedOpen = 'Mở Cài đặt';
-  static const deniedStillOff = 'Thông báo vẫn đang tắt. Hãy bật rồi quay lại app.';
-
   // Ghi chú sự kiện
   static const createNote = 'Tạo ghi chú họp';
   static const noteCreating = 'Đang tạo…';
