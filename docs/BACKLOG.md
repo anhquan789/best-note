@@ -19,7 +19,6 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q1 | `fix/release-notes` | `release_notes.dart`: bỏ lịch sử bịa (1.0.0, 0.9.0), chỉ giữ 0.1.0 với chức năng thật trên staging | Test không còn phiên bản/ngày bịa; CI xanh |
 | Q2 | `fix/prod-share-host` | `app_env.dart`: prod không dùng `teamnotes.example`; chưa có domain thật thì `shareHost = null` và ẩn chia sẻ link ở prod | Test cả hai nhánh (có và không có host) |
 | Q3 | `fix/app-version` | `app_env.dart` `AppInfo` cứng `1.0.0`: đồng bộ với `pubspec.yaml` (0.1.0+1) hoặc đọc từ `package_info_plus` | Test hai nguồn không lệch |
 | Q4 | `fix/meeting-prototype-radius` | Trên PR/nhánh prototype ghi chú họp (nếu đã merge thì sửa tiếp): `border-radius` px cứng → `var(--r-*)` ở `06-calendar-notes/meet-*.html`, `03-notes/note-*.html` | `grep -E 'border-radius:[0-9]+px' ` trong các file mới = 0 |
@@ -28,11 +27,13 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 | Q7 | `feat/note-actions` | WP-01: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED` (ghim, chuyển thư mục, gắn thẻ, nhân đôi UUID mới, xóa vào thùng rác; quyền theo vai trò) | Test theo vai trò; ảnh đủ trạng thái |
 | Q8 | `feat/calendar-time-color-delete` | WP-08: `SCR-CAL-TIME` (bước 15 phút), `SCR-CAL-COLOR`, `SCR-CAL-DELETE` (lặp/không lặp), `SCR-CAL-OFFLINE` | Test giờ rơi vào khoảng nhảy giờ mùa hè, xóa theo phạm vi |
 
+> **Lưu ý thứ tự (Tech Lead, 2026-12-04):** dev đã làm `feat/account-page` trước Q2/Q3. Q2 và Q3 là blocker của release v0.1.0, làm NGAY tiếp theo, trước mọi tính năng mới.
+
 ## 4. Gói công việc (thứ tự ưu tiên; Tech Lead đưa dần vào mục 3)
 Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu sau khi merge). Mã `SCR-*` lấy từ `design/prototype/assets/js/manifest.js`.
 
 ### Pha A — Phát hành 0.1 an toàn
-- [ ] **WP-00** Q1–Q6 ở mục 3.
+- [ ] **WP-00** Q2–Q6 ở mục 3 (Q1 `fix/release-notes` đã xong, PR #106).
 
 ### Pha B — Ghi chú hoàn chỉnh (R1, R4)
 - [ ] **WP-01** Menu hành động, ghi nhanh, ghim/gần đây: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED`
@@ -53,7 +54,7 @@ Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu
 ### Pha D — Không gian, chia sẻ, tài khoản
 - [ ] **WP-13** Không gian làm việc: `SCR-WS-SETTINGS`, `SCR-WS-ROLES`, `SCR-WS-MEMBER-DETAIL`, `SCR-WS-SWITCHER`, `SCR-WS-LEAVE`, `SCR-WS-DELETE`, `SCR-WS-TRANSFER-CONFIRM`, `SCR-WS-INVITE-LINKS`, `SCR-SET-WSADMIN` (ma trận quyền dùng chung với `firebase/permissions.json`)
 - [ ] **WP-14** Chia sẻ và liên kết: `SCR-SHARE-EVENT`, `SCR-SHARE-INVITE`, `SCR-LINK-OPEN`, `SCR-LINK-PREVIEW`, `SCR-LINK-PUBLIC`, `SCR-LINK-WEB` (token ≥128 bit, chỉ lưu băm, hạn/lượt dùng/thu hồi)
-- [ ] **WP-15** Cài đặt còn lại: `SCR-SET-ACCOUNT`, `SCR-SET-DEVICES`, `SCR-SET-SECURITY`, `SCR-SET-PRIVACY`, `SCR-SET-SCOPES`, `SCR-SET-NOTES`, `SCR-SET-OFFLINE`, `SCR-SET-LAYOUT`, `SCR-SET-EXPORT`, `SCR-SET-REPORT`, `SCR-SET-LOG`, `SCR-SET-QUICK`, `SCR-SET-SETUP`, `SCR-SET-PERSONALIZE`, `SCR-SET-GESTURES`, `SCR-SET-REACH`, `SCR-SET-SHORTCUTS`, `SCR-SET-SECURITY`, `SCR-AUTH-WEB-DELETE` (xác minh từng màn: một số đã có, công cụ có thể báo thiếu)
+- [ ] **WP-15** Cài đặt còn lại: `SCR-SET-ACCOUNT` (xong phần hiển thị, PR #105; còn phiên đăng nhập/liên kết/xóa tài khoản chờ Firebase), `SCR-SET-DEVICES`, `SCR-SET-SECURITY`, `SCR-SET-PRIVACY`, `SCR-SET-SCOPES`, `SCR-SET-NOTES`, `SCR-SET-OFFLINE`, `SCR-SET-LAYOUT`, `SCR-SET-EXPORT`, `SCR-SET-REPORT`, `SCR-SET-LOG`, `SCR-SET-QUICK`, `SCR-SET-SETUP`, `SCR-SET-PERSONALIZE`, `SCR-SET-GESTURES`, `SCR-SET-REACH`, `SCR-SET-SHORTCUTS`, `SCR-SET-SECURITY`, `SCR-AUTH-WEB-DELETE` (xác minh từng màn: một số đã có, công cụ có thể báo thiếu)
 - [ ] **WP-16** Gói và giới hạn: `SCR-PLAN-CURRENT`, `SCR-PLAN-LIMIT`, `SCR-PLAN-UPGRADE`, `SCR-PLAN-MANAGE`, `SCR-PLAN-RESTORE`, `SCR-PLAN-STORE` (mô hình gói và logic giới hạn thuần; thanh toán cửa hàng sau cổng trừu tượng)
 - [ ] **WP-17** Lịch Google (cổng trừu tượng, chỉ đọc): `SCR-GCAL-CONNECT`, `SCR-GCAL-DISCONNECT`, `SCR-GCAL-ERROR`, `SCR-GCAL-OVERLAY`
 
