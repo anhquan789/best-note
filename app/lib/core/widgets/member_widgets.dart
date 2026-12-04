@@ -78,9 +78,8 @@ class RoleFilterChip extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          alignment: Alignment.center,
           decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: selected ? Border.all(color: t.primary) : null),
-          child: Text(label, style: ts(selected ? t.primary : t.ink, 14, w: FontWeight.w600)),
+          child: Center(widthFactor: 1, child: Text(label, style: ts(selected ? t.primary : t.ink, 14, w: FontWeight.w600))),
         ),
       ),
     );
@@ -140,15 +139,21 @@ class RoleChip extends StatelessWidget {
 }
 
 class MemberRow extends StatelessWidget {
-  const MemberRow({super.key, required this.member, required this.isMe, required this.canChange, required this.onChange});
+  const MemberRow({super.key, required this.member, required this.isMe, required this.canChange, required this.onChange, this.onOpen});
   final Member member;
   final bool isMe, canChange;
   final VoidCallback onChange;
 
+  /// Mở màn chi tiết thành viên (chạm vào tên); null thì chỉ đọc.
+  final VoidCallback? onOpen;
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    return Container(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onOpen,
+      child: Container(
       constraints: const BoxConstraints(minHeight: 68),
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
       child: Row(children: [
@@ -170,7 +175,7 @@ class MemberRow extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: MembersStrings.changeRoleOf(member.name)),
-      ]),
+      ]),),
     );
   }
 }

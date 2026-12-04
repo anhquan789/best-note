@@ -76,8 +76,14 @@ import '../../features/settings/sync_settings_page.dart';
 import '../../features/settings/language_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/sync/sync_conflict_page.dart';
+import '../../features/links/link_open_page.dart';
+import '../../features/members/invite_link_page.dart';
 import '../../features/members/members_page.dart';
 import '../../features/notifications/notifications_page.dart';
+import '../../data/share/share_links.dart' show LinkKind;
+import '../../features/workspace_admin/ws_member_detail_page.dart';
+import '../../features/workspace_admin/ws_roles_page.dart';
+import '../../features/workspace_admin/ws_settings_page.dart';
 import '../../features/sync/sync_pending_page.dart';
 import '../../features/sync/sync_rejected_page.dart';
 import '../../features/sync/sync_status_page.dart';
@@ -105,6 +111,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       ...workspaceRoutes,
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsPage()),
       GoRoute(path: '/settings/members', builder: (_, _) => const MembersPage()),
+      GoRoute(path: '/settings/members/invite', builder: (_, _) => const InviteLinkPage()),
+      GoRoute(path: '/i/:code', builder: (_, st) => LinkOpenPage(kind: LinkKind.invite, code: st.pathParameters['code']!)),
+      GoRoute(path: '/e/:code', builder: (_, st) => LinkOpenPage(kind: LinkKind.event, code: st.pathParameters['code']!)),
+      GoRoute(path: '/settings/members/roles', builder: (_, _) => const WsRolesPage()),
+      GoRoute(path: '/settings/members/:id', builder: (_, st) => WsMemberDetailPage(memberId: st.pathParameters['id']!)),
+      GoRoute(path: '/settings/workspace', builder: (_, _) => const WsSettingsPage()),
       appRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
       appRoute(path: '/login', builder: (_, _) => const LoginPage()),
       appRoute(path: '/consent', builder: (_, _) => const ConsentPage()),

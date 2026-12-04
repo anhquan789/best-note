@@ -13,6 +13,8 @@ import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/series_strings.dart';
+import '../../core/widgets/share_event_sheet.dart';
+import '../../data/providers/share_providers.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/calendar_event.dart';
@@ -62,7 +64,7 @@ class CalendarEventPage extends ConsumerWidget {
             _IconBtn(icon: 'arrow_left', label: CalendarStrings.back, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
             Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(CalendarStrings.eventTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
             if (event != null) ...[
-              _IconBtn(icon: 'link', label: CalendarStrings.share, onTap: () => toast(CalendarStrings.shareSoon)),
+              if (ref.watch(shareAvailableProvider)) _IconBtn(icon: 'link', label: CalendarStrings.share, onTap: () => showShareEventSheet(context, eventId: event.id, eventTitle: event.title, occurrenceUtc: at, recurring: event.isOccurrence)),
               if (canEdit) _IconBtn(icon: 'edit', label: CalendarStrings.editTitle, onTap: () => context.push(eventPath(eventId, at: at, edit: true))),
               _MoreMenu(canEdit: canEdit, onDuplicate: () => toast(CalendarStrings.duplicateSoon), onDelete: () => _confirmDelete(context, ref, event, tz, labels, at)),
             ],

@@ -10,9 +10,12 @@ const _lh = 1.45; // line-height 23.2/16 trong prototype
 
 /// `.appbar`: cao 56, padding ngang 8; nút workspace dạng viên thuốc + 3 icon 48dp.
 class NotesAppBar extends StatelessWidget {
-  const NotesAppBar({super.key, required this.workspaceName, required this.workspaceInitial, required this.workspaceColor});
+  const NotesAppBar({super.key, required this.workspaceName, required this.workspaceInitial, required this.workspaceColor, this.onWorkspaceTap});
   final String workspaceName, workspaceInitial;
   final Color workspaceColor;
+
+  /// Mở bảng chuyển không gian (SCR-WS-SWITCHER).
+  final VoidCallback? onWorkspaceTap;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +32,11 @@ class NotesAppBar extends StatelessWidget {
               child: Semantics(
               button: true,
               label: 'Chuyển không gian làm việc',
-              child: Container(
+              child: GestureDetector(
+                key: const Key('workspace-chip'),
+                behavior: HitTestBehavior.opaque,
+                onTap: onWorkspaceTap,
+                child: Container(
                 constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
                 decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
@@ -55,6 +62,7 @@ class NotesAppBar extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
             ),
             ),
           ),
