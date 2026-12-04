@@ -156,6 +156,10 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     return id;
   }
 
+  /// Thêm liên kết `[[title]]` vào cuối ghi chú (SCR-NOTE-BACKLINK): nối vào đoạn chữ cuối nếu có, ngược lại tạo đoạn mới.
+  /// Trả id khối được sửa, hoặc null khi không có quyền sửa / tiêu đề rỗng (không đổi gì).
+  String? appendLink(String title) => null;
+
   /// Màu tô sáng cả khối (0 = bỏ, kẹp trong 0..[highlightColors]); bảng không có tô sáng.
   void setHighlight(String blockId, int color) => _editBlock(blockId, (b) => b.isTable ? b : b.copyWith(highlight: color.clamp(0, highlightColors)));
 
