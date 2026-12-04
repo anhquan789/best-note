@@ -154,6 +154,11 @@ abstract final class SettingsStrings {
   static const storageNoCache = 'Ảnh, tệp đính kèm và bộ nhớ đệm chưa có ở bản này nên chưa có gì để xóa.';
   static const storageError = 'Chưa đọc được dung lượng. Thử lại sau.';
   static const storageRetry = 'Thử lại';
+  static const accountTitle = 'Tài khoản và đăng nhập';
+  static const accountSignedOut = 'Bạn chưa đăng nhập.';
+  static const accountViaGoogle = 'Đăng nhập bằng Google';
+  static const accountViaApple = 'Đăng nhập bằng Apple';
+  static const accountNoPassword = 'Tài khoản đăng nhập qua Google hoặc Apple nên không có mật khẩu riêng để đổi.';
   static const regionTitle = 'Ngôn ngữ và khu vực';
   static const regionLanguage = 'Ngôn ngữ giao diện';
   static const regionFirstDay = 'Tuần bắt đầu từ';
