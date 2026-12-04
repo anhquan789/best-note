@@ -6,6 +6,7 @@ import '../../core/utils/ids.dart';
 import '../calendar/recurrence_edit.dart';
 import '../drift/drift_calendar_repository.dart';
 import 'database_providers.dart';
+import 'event_notes_providers.dart';
 import '../fake/fake_calendar_repository.dart';
 import '../models/calendar_event.dart';
 import '../reminders/event_reminders.dart';
@@ -99,6 +100,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     state = AsyncData(data.copyWith(events: [for (final e in data.events) if (e.id != id) e]));
     try {
       await ref.read(calendarRepositoryProvider).deleteEvent(id, revision: revision ?? removed.revision);
+      ref.invalidate(eventNotesProvider); // lớp dữ liệu đã gỡ liên kết của sự kiện: nạp lại trạng thái liên kết
       return removed;
     } on CalendarException catch (e) {
       _readdIfAbsent(e.remote ?? removed);
@@ -162,6 +164,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     state = AsyncData(data.copyWith(events: optimistic));
     try {
       final saved = await ref.read(calendarRepositoryProvider).applyScoped(change);
+      if (change.linkOps.isNotEmpty || change.deletes.isNotEmpty) ref.invalidate(eventNotesProvider); // liên kết đã đổi ở lớp dữ liệu
       for (var i = 0; i < change.upserts.length; i++) {
         _swap(change.upserts[i], saved[i]);
       }
@@ -215,7 +218,7 @@ final calendarProvider = AsyncNotifierProvider.autoDispose<CalendarNotifier, Cal
   CalendarNotifier.new,
   retry: (_, _) => null,
   // Để ProviderScope lồng nhau (kịch bản debug) ghi đè được repository.
-  dependencies: [calendarRepositoryProvider],
+  dependencies: [calendarRepositoryProvider, eventNotesProvider],
 );
 
 /// Số lần dựng chỉ mục (để test khẳng định tick phút không dựng lại).
