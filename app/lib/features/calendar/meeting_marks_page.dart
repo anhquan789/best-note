@@ -323,7 +323,7 @@ class _Row extends StatelessWidget {
         child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Container(width: AppTokens.s1, decoration: BoxDecoration(color: t.eventColors[e.colorIndex % t.eventColors.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
           const SizedBox(width: AppTokens.s3),
-          SizedBox(width: AppTokens.touchLg, child: Text('$start\n$end', style: ts(t.ink3, AppTokens.tXs, h: 1.5))),
+          SizedBox(width: AppTokens.touchLg + AppTokens.s4, child: Text('$start\n$end', style: ts(t.ink3, AppTokens.tXs, h: 1.5))),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Semantics(
