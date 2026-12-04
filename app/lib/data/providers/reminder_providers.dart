@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'notification_prefs_providers.dart' show notificationPrefsProvider;
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -42,10 +43,11 @@ final reminderAutoSyncProvider = Provider<void>((ref) {
     final data = v.asData?.value, coordinator = ref.read(reminderCoordinatorProvider);
     if (data == null || coordinator == null) return;
     // Lỗi của bộ lập lịch không được làm hỏng lịch: coordinator đã gom lỗi từng lần nhắc, đây chặn thêm lỗi bất ngờ.
-    unawaited(coordinator.sync(data.events, tasks: tasks, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider)).then<void>((_) {}, onError: (Object _) {}));
+    unawaited(coordinator.sync(data.events, tasks: tasks, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider), prefs: ref.read(notificationPrefsProvider)).then<void>((_) {}, onError: (Object _) {}));
   }
 
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.
+  ref.watch(notificationPrefsProvider); // đổi giờ yên lặng/loại nhắc thì lập lịch lại
   run(ref.watch(calendarProvider), ref.watch(tasksProvider).asData?.value.tasks ?? const []);
 }, dependencies: [calendarProvider, tasksProvider]);
 

@@ -1,4 +1,5 @@
-// Hộp thông báo (SCR-NOTIF-LIST, Gói WP-11 lát 2). Logic thuần, chưa cài đặt.
+// Hộp thông báo (SCR-NOTIF-LIST, Gói WP-11 lát 2). Logic thuần.
+import '../../core/utils/zoned_time.dart';
 import 'notification_prefs.dart';
 
 class InboxItem {
@@ -17,17 +18,41 @@ class InboxItem {
 enum InboxDay { today, yesterday, earlier }
 
 /// Mới nhất trước; hòa thì theo id để thứ tự ổn định.
-List<InboxItem> sortInbox(List<InboxItem> items) => throw UnimplementedError();
-int unreadCount(List<InboxItem> items) => throw UnimplementedError();
-List<InboxItem> markRead(List<InboxItem> items, String id) => throw UnimplementedError();
-List<InboxItem> markAllRead(List<InboxItem> items) => throw UnimplementedError();
+List<InboxItem> sortInbox(List<InboxItem> items) => [...items]..sort((a, b) {
+    final c = b.atUtc.compareTo(a.atUtc);
+    return c != 0 ? c : a.id.compareTo(b.id);
+  });
 
-/// Nhóm theo ngày của người xem ([viewerTz]), so với [nowUtc].
-InboxDay dayOf(InboxItem item, {required DateTime nowUtc, required String viewerTz}) => throw UnimplementedError();
-Map<InboxDay, List<InboxItem>> groupInbox(List<InboxItem> items, {required DateTime nowUtc, required String viewerTz}) => throw UnimplementedError();
+int unreadCount(List<InboxItem> items) => items.where((e) => !e.read).length;
+
+List<InboxItem> markRead(List<InboxItem> items, String id) => [for (final e in items) e.id == id ? e.copyWith(read: true) : e];
+
+List<InboxItem> markAllRead(List<InboxItem> items) => [for (final e in items) e.copyWith(read: true)];
+
+/// Nhóm theo ngày của người xem ([viewerTz]), so với [nowUtc]. Thời điểm ở tương lai (lệch đồng hồ) coi là hôm nay.
+InboxDay dayOf(InboxItem item, {required DateTime nowUtc, required String viewerTz}) {
+  DateTime d(DateTime utc) {
+    final w = wallTime(utc, viewerTz);
+    return DateTime.utc(w.year, w.month, w.day);
+  }
+
+  final diff = d(nowUtc).difference(d(item.atUtc)).inDays;
+  if (diff <= 0) return InboxDay.today;
+  return diff == 1 ? InboxDay.yesterday : InboxDay.earlier;
+}
+
+Map<InboxDay, List<InboxItem>> groupInbox(List<InboxItem> items, {required DateTime nowUtc, required String viewerTz}) {
+  final out = <InboxDay, List<InboxItem>>{};
+  for (final e in sortInbox(items)) {
+    (out[dayOf(e, nowUtc: nowUtc, viewerTz: viewerTz)] ??= []).add(e);
+  }
+  return out;
+}
 
 /// Chỉ giữ những loại người dùng đang bật (loại đã tắt không hiện trong hộp).
-List<InboxItem> visibleFor(List<InboxItem> items, NotificationPrefs prefs) => throw UnimplementedError();
+List<InboxItem> visibleFor(List<InboxItem> items, NotificationPrefs prefs) => [for (final e in items) if (prefs.isOn(e.kind)) e];
 
 /// Nội dung được phép hiển thị: mục bị ẩn chỉ trả câu bảo vệ, không trả nội dung gốc.
-({String title, String body}) displayText(InboxItem item) => throw UnimplementedError();
+({String title, String body}) displayText(InboxItem item) => item.hidden
+    ? (title: 'Bạn không còn quyền xem mục này', body: 'Nội dung đã được ẩn để bảo vệ không gian làm việc. Liên hệ quản trị viên nếu bạn cần xem lại.')
+    : (title: item.title, body: item.body);
