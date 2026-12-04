@@ -113,7 +113,9 @@ void main() {
     test('trực tuyến: về chưa kết nối, không tài khoản/lịch/sự kiện, không còn việc chờ thu hồi', () {
       final s = disconnect(live(), online: true);
       expect(s.status, GcalStatus.disconnected);
-      expect((s.account, s.calendars, s.events), (null, isEmpty, isEmpty));
+      expect(s.account, isNull);
+      expect(s.calendars, isEmpty);
+      expect(s.events, isEmpty);
       expect(s.revokePending, isFalse);
       expect(overlayEvents(s, from: t0, to: h(48)), isEmpty);
     });

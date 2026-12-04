@@ -1,4 +1,4 @@
-// Lịch Google chỉ đọc (Gói WP-17). Logic thuần, chưa cài đặt.
+// Lịch Google chỉ đọc (Gói WP-17). Logic thuần.
 
 /// Quyền duy nhất xin từ Google: chỉ đọc lịch.
 const gcalScope = 'https://www.googleapis.com/auth/calendar.readonly';
@@ -57,32 +57,43 @@ class GcalState {
       );
 }
 
-/// Sự kiện Google không bao giờ sửa/xóa/tạo được từ app.
-bool canModifyExternal() => throw UnimplementedError();
+/// Sự kiện Google không bao giờ sửa/xóa/tạo được từ app (chỉ đọc một chiều: Google → app).
+bool canModifyExternal() => false;
 
 /// Kết nối cần mạng.
-bool canConnectGcal({required bool offline}) => throw UnimplementedError();
+bool canConnectGcal({required bool offline}) => !offline;
 
 /// Trạng thái vừa kết nối xong.
-GcalState connected({required GcalAccount account, required List<GcalCalendar> calendars, required List<ExternalEvent> events, required DateTime nowUtc}) => throw UnimplementedError();
+GcalState connected({required GcalAccount account, required List<GcalCalendar> calendars, required List<ExternalEvent> events, required DateTime nowUtc}) =>
+    GcalState(status: GcalStatus.connected, account: account, calendars: calendars, events: events, fetchedAtUtc: nowUtc.toUtc());
 
-bool isStale(GcalState s) => throw UnimplementedError();
+bool isStale(GcalState s) => s.status == GcalStatus.expired || s.status == GcalStatus.revoked || s.status == GcalStatus.error;
+
+GcalState _mark(GcalState s, GcalStatus st) => s.status == GcalStatus.disconnected ? s : s.copyWith(status: st);
 
 /// Token hết hạn / quyền bị thu hồi / Google lỗi: GIỮ dữ liệu đã nạp (đánh dấu có thể cũ), không xóa, không đụng tới lịch của không gian.
-GcalState markExpired(GcalState s) => throw UnimplementedError();
-GcalState markRevoked(GcalState s) => throw UnimplementedError();
-GcalState markError(GcalState s) => throw UnimplementedError();
+GcalState markExpired(GcalState s) => _mark(s, GcalStatus.expired);
+GcalState markRevoked(GcalState s) => _mark(s, GcalStatus.revoked);
+GcalState markError(GcalState s) => _mark(s, GcalStatus.error);
 
 /// Kết nối lại sau lỗi: các lịch đã chọn được giữ nguyên, sự kiện thay bằng bản mới.
-GcalState reconnected(GcalState s, {required List<ExternalEvent> events, required DateTime nowUtc}) => throw UnimplementedError();
+GcalState reconnected(GcalState s, {required List<ExternalEvent> events, required DateTime nowUtc}) => s.copyWith(status: GcalStatus.connected, events: events, fetchedAtUtc: nowUtc.toUtc());
 
-/// Ngắt kết nối: XÓA tài khoản, lịch, sự kiện đã nạp ngay (kể cả ngoại tuyến); [online] false thì còn việc thu hồi ở Google chờ có mạng.
-GcalState disconnect(GcalState s, {required bool online}) => throw UnimplementedError();
+/// Ngắt kết nối: XÓA tài khoản, lịch, sự kiện đã nạp và mọi lựa chọn NGAY (kể cả ngoại tuyến); [online] false thì còn việc thu hồi ở Google chờ có mạng.
+GcalState disconnect(GcalState s, {required bool online}) => GcalState(revokePending: !online);
 
-GcalState toggleCalendar(GcalState s, String id) => throw UnimplementedError();
-GcalState withLayerVisible(GcalState s, bool v) => throw UnimplementedError();
-GcalState withHideStale(GcalState s, bool v) => throw UnimplementedError();
+GcalState toggleCalendar(GcalState s, String id) => s.copyWith(calendars: [for (final c in s.calendars) c.id == id ? c.copyWith(selected: !c.selected) : c]);
+GcalState withLayerVisible(GcalState s, bool v) => s.copyWith(layerVisible: v);
+GcalState withHideStale(GcalState s, bool v) => s.copyWith(hideStale: v);
 
 /// Lớp Google trên Lịch trong khoảng [from, to): chỉ lịch được chọn; chỉ CHỦ TÀI KHOẢN thấy ([viewerIsOwner] false ⇒ rỗng: đồng đội và cả quản trị viên đều không thấy);
-/// rỗng khi chưa kết nối hoặc tắt lớp; kết nối hỏng + [GcalState.hideStale] thì ẩn.
-List<ExternalEvent> overlayEvents(GcalState s, {required DateTime from, required DateTime to, bool viewerIsOwner = true}) => throw UnimplementedError();
+/// rỗng khi chưa kết nối hoặc tắt lớp; kết nối hỏng + [GcalState.hideStale] thì ẩn. Sắp theo giờ bắt đầu.
+List<ExternalEvent> overlayEvents(GcalState s, {required DateTime from, required DateTime to, bool viewerIsOwner = true}) {
+  if (!viewerIsOwner || s.status == GcalStatus.disconnected || !s.layerVisible) return const [];
+  if (isStale(s) && s.hideStale) return const [];
+  final selected = {for (final c in s.calendars) if (c.selected) c.id};
+  return [
+    for (final e in s.events)
+      if (selected.contains(e.calendarId) && e.startUtc.isBefore(to) && e.endUtc.isAfter(from)) e,
+  ]..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+}
