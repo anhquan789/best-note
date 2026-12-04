@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../db/app_database.dart';
+import 'attachment_cleanup.dart';
 import 'event_note_cleanup.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
@@ -10,11 +11,14 @@ import '../sync/outbox_recorder.dart';
 
 /// Thùng rác = ghi chú có `deletedAt` (xóa mềm). Giờ qua [now], người thao tác qua [actorId].
 class DriftTrashRepository implements TrashRepository {
-  DriftTrashRepository(this.db, {required this.now, required this.actorId, this.outbox});
+  DriftTrashRepository(this.db, {required this.now, required this.actorId, this.outbox, this.removeFiles});
   final AppDatabase db;
   final DateTime Function() now;
   final String Function() actorId;
   final OutboxRecorder? outbox;
+
+  /// Xóa tệp đính kèm cục bộ sau khi xóa vĩnh viễn (null = không xóa tệp).
+  final LocalFileRemover? removeFiles;
 
   @override
   Future<List<TrashedNote>> load() async => [for (final n in await db.notes.listTrashed()) _toTrashed(n)];

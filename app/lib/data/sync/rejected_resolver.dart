@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../db/app_database.dart';
+import '../drift/attachment_cleanup.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
 import '../models/note_document.dart';
@@ -23,11 +24,14 @@ class RejectedChange {
 /// Xử lý thay đổi bị từ chối: không bao giờ tự xóa chữ người dùng đã gõ; người dùng chọn giữ thành ghi chú mới, sao chép hoặc bỏ.
 /// "Bản của tôi" luôn là ghi chú cục bộ HIỆN TẠI (đã chứa mọi lần sửa, kể cả các thao tác bị chặn phía sau).
 class RejectedResolver {
-  RejectedResolver(this.db, {required this.recorder, required this.now, required this.newId});
+  RejectedResolver(this.db, {required this.recorder, required this.now, required this.newId, this.removeFiles});
   final AppDatabase db;
   final OutboxRecorder recorder;
   final DateTime Function() now;
   final String Function() newId;
+
+  /// Xóa tệp đính kèm cục bộ của ghi chú bị bỏ (null = không xóa tệp).
+  final LocalFileRemover? removeFiles;
 
   Future<OutboxOp?> _op(String opId) async => (await db.outbox.byStatus(OutboxStatus.rejected)).where((o) => o.opId == opId).firstOrNull;
 
