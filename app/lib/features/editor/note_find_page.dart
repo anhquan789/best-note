@@ -138,7 +138,9 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
                     ]),
                   ),
                 ),
-                ConstrainedBox(
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
+                  child: ConstrainedBox(
                   constraints: const BoxConstraints(minWidth: AppTokens.touchLg),
                   child: Semantics(
                     liveRegion: true,
@@ -150,6 +152,7 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
                       textAlign: TextAlign.center,
                       style: ts(hasQuery && matches.isEmpty ? t.danger : t.ink2, AppTokens.tSm, w: FontWeight.w700),
                     ),
+                  ),
                   ),
                 ),
                 _IconBtn(key: const Key('find-prev'), icon: 'chevron_u', label: NoteViewStrings.prev, enabled: matches.isNotEmpty, onTap: () => _step(matches, -1)),
