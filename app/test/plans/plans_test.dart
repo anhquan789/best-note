@@ -111,7 +111,8 @@ void main() {
     test('hạ gói khi mức dùng vẫn vừa: không loại nào vượt; nâng gói: không vượt', () {
       expect(downgrade(PlanId.team, PlanId.free, const PlanUsage(members: 3)).overKinds, isEmpty);
       final up = downgrade(PlanId.free, PlanId.team, PlanUsage(members: free.members + 5));
-      expect((up.overKinds, up.deletesData), (isEmpty, false));
+      expect(up.overKinds, isEmpty);
+      expect(up.deletesData, isFalse);
       expect(planLimits(PlanId.team).members, greaterThan(free.members + 5), reason: 'Team còn chỗ cho mức dùng này');
       expect(team.members, greaterThan(0));
     });
