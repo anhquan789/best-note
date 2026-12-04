@@ -17,6 +17,7 @@ import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
 import '../../data/providers/notes_providers.dart';
 import 'note_actions_sheet.dart';
+import 'note_actions_strings.dart';
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
 import 'widgets/notes_states.dart';
@@ -169,6 +170,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                     children: [
                       const LargeTitle('Ghi chú'),
                       if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
+                      if (hasData) _PinnedLink(onTap: () => context.push('/notes/pinned')),
                       if (hasData) FilterChips(selected: filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
                       body,
                       const SizedBox(height: 96),
@@ -184,6 +186,38 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                 child: _Fab(onTap: () => context.push('/notes/new')),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Lối vào SCR-NOTE-PINNED (Ghim và Gần đây).
+class _PinnedLink extends StatelessWidget {
+  const _PinnedLink({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      label: PinnedStrings.title,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+            child: Row(children: [
+              AppIcon.sm('pin', color: t.accent),
+              const SizedBox(width: AppTokens.s2),
+              Expanded(child: Text(PinnedStrings.title, style: ts(t.ink2, 14, w: FontWeight.w700))),
+              AppIcon.sm('chevron_r', color: t.ink3),
+            ]),
+          ),
         ),
       ),
     );
