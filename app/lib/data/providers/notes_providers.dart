@@ -8,6 +8,7 @@ import '../fake/fake_note_actions_repository.dart';
 import '../repositories/note_actions_repository.dart';
 import '../fake/fake_notes_repository.dart';
 import 'database_providers.dart';
+import 'note_lock_providers.dart';
 import '../models/note.dart';
 import '../repositories/notes_repository.dart';
 
@@ -23,7 +24,13 @@ final fakeNotesStoreProvider = Provider<FakeNotesStore>((_) => FakeNotesStore())
 /// Tắt tự thử lại của Riverpod 3 để lỗi hiện ngay và người dùng bấm "Thử lại".
 /// `dependencies` để ProviderScope lồng nhau (kịch bản debug) ghi đè được repository.
 final notesProvider = FutureProvider.autoDispose<NotesSnapshot>(
-  (ref) => ref.watch(notesRepositoryProvider).loadNotes(),
+  (ref) async {
+    final snap = await ref.watch(notesRepositoryProvider).loadNotes();
+    final locks = ref.watch(noteLockSettingsProvider);
+    if (locks.isEmpty) return snap;
+    // Ghi chú khóa: đánh dấu và (mặc định) ẩn xem trước nên danh sách, tìm kiếm không lộ nội dung; tiêu đề vẫn hiện.
+    return NotesSnapshot(notes: [for (final n in snap.notes) locks[n.id]?.enabled == true ? n.copyWith(locked: true, preview: locks[n.id]!.hidePreview ? '' : null) : n]);
+  },
   retry: (_, _) => null,
   dependencies: [notesRepositoryProvider],
 );

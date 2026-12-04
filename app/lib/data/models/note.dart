@@ -23,6 +23,7 @@ class NoteItem {
     required this.collab,
     required this.colorIndex,
     this.icon = '',
+    this.locked = false,
   });
   final String id, title, preview, time;
 
@@ -39,10 +40,13 @@ class NoteItem {
   /// Biểu tượng (tên trong `AppIcon`); rỗng = mặc định.
   final String icon;
 
-  NoteItem copyWith({String? id, String? title, bool? pinned, String? folderId, List<String>? tagIds, int? colorIndex, String? icon}) => NoteItem(
+  /// Ghi chú đã bật khóa (SCR-NOTE-LOCK): danh sách có thể ẩn xem trước ([preview] rỗng) và hiện biểu tượng khóa.
+  final bool locked;
+
+  NoteItem copyWith({String? id, String? title, bool? pinned, String? folderId, List<String>? tagIds, int? colorIndex, String? icon, String? preview, bool? locked}) => NoteItem(
         id: id ?? this.id,
         title: title ?? this.title,
-        preview: preview,
+        preview: preview ?? this.preview,
         time: time,
         pinned: pinned ?? this.pinned,
         folderId: folderId ?? this.folderId,
@@ -51,6 +55,7 @@ class NoteItem {
         collab: collab,
         colorIndex: colorIndex ?? this.colorIndex,
         icon: icon ?? this.icon,
+        locked: locked ?? this.locked,
       );
 }
 
