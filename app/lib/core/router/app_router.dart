@@ -29,6 +29,8 @@ import '../../features/calendar/event_paths.dart';
 import '../../features/folders/folders_page.dart';
 import '../../features/editor/editor_page.dart';
 import '../../features/attachments/attachments_page.dart';
+import '../../features/editor/note_collapse_page.dart';
+import '../../features/editor/note_find_page.dart';
 import '../../features/attachments/note_images_page.dart';
 import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
@@ -121,6 +123,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                   builder: (_, state) => EditorRoute(noteId: state.pathParameters['id'] ?? ''),
                   routes: [
                     appRoute(path: 'attachments', builder: (_, state) => AttachmentsPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'find', builder: (_, state) => NoteFindPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'collapse', builder: (_, state) => NoteCollapsePage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'images', builder: (_, state) => NoteImagesPage(noteId: state.pathParameters['id'] ?? '')),
                   ],
                 ),

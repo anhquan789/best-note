@@ -1,0 +1,268 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/app_motion.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/note_find.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/models/note_document.dart';
+import '../../data/providers/note_view_providers.dart';
+import 'note_view_strings.dart';
+
+/// SCR-NOTE-FIND (Gói WP-03, lát 2) — Tìm trong một ghi chú: tô sáng mọi chỗ khớp, nhảy giữa các kết quả (nút, Enter / Shift+Enter),
+/// tiếng Việt có/không dấu và tiếng Nhật, tùy chọn phân biệt hoa/thường. Chỉ đọc nên dùng được ở mọi vai trò và khi ngoại tuyến.
+/// TODO(WP-03): thay thế (Thay / Thay tất cả, editor+) khi trình soạn thảo nhận lệnh sửa từ ngoài.
+/// Trạng thái: default (có kết quả), none (không có kết quả), đang tải, lỗi.
+class NoteFindPage extends ConsumerStatefulWidget {
+  const NoteFindPage({super.key, required this.noteId});
+  final String noteId;
+
+  @override
+  ConsumerState<NoteFindPage> createState() => _NoteFindPageState();
+}
+
+class _NoteFindPageState extends ConsumerState<NoteFindPage> {
+  final _query = TextEditingController();
+  final _keys = <String, GlobalKey>{};
+  var _matchCase = false;
+  var _index = 0;
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
+
+  List<FindMatch> _matches(NoteDocument doc) => findInNote([for (final b in doc.blocks) FindBlock(b.id, b.text)], _query.text, matchCase: _matchCase);
+
+  void _jump(List<FindMatch> matches) {
+    if (matches.isEmpty) return;
+    final d = context.motion.base;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _keys[matches[_index.clamp(0, matches.length - 1)].blockId]?.currentContext;
+      if (ctx == null || !ctx.mounted) return;
+      Scrollable.ensureVisible(ctx, duration: d, alignment: .35, curve: AppMotion.standard);
+    });
+  }
+
+  void _step(List<FindMatch> matches, int delta) {
+    if (matches.isEmpty) return;
+    setState(() => _index = stepMatch(_index, matches.length, delta));
+    _jump(matches);
+  }
+
+  void _changed(NoteDocument doc) {
+    setState(() => _index = 0);
+    _jump(_matches(doc));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final async = ref.watch(noteViewDocProvider(widget.noteId));
+    final doc = async.asData?.value;
+    final matches = doc == null ? const <FindMatch>[] : _matches(doc);
+    final index = matches.isEmpty ? 0 : _index.clamp(0, matches.length - 1);
+    final hasQuery = _query.text.isNotEmpty;
+
+    final Widget body = async.when(
+      loading: () => const NotesSkeleton(),
+      error: (_, _) => StateBlock(
+        art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
+        title: NoteViewStrings.loadError,
+        text: '',
+        actions: [PillButton(label: NoteViewStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
+      ),
+      data: (d) => _Doc(doc: d, matches: matches, current: index, keys: _keys),
+    );
+
+    return ColoredBox(
+      color: t.bg,
+      child: SafeArea(
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
+            child: Row(children: [
+              _IconBtn(icon: 'arrow_left', label: NoteViewStrings.back, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
+              Expanded(child: Semantics(header: true, child: Text(doc?.title.trim().isNotEmpty ?? false ? doc!.title : NoteViewStrings.findChip, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)))),
+            ]),
+          ),
+          Expanded(child: body),
+          Container(
+            decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s3, AppTokens.s2, AppTokens.s3, AppTokens.s2),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Row(children: [
+                Expanded(
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                    padding: const EdgeInsets.only(left: AppTokens.s4),
+                    decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                    child: Row(children: [
+                      AppIcon.sm('search', color: t.ink3),
+                      const SizedBox(width: AppTokens.s2),
+                      Expanded(
+                        child: TextField(
+                          key: const Key('find-field'),
+                          controller: _query,
+                          autofocus: true,
+                          autocorrect: false,
+                          textInputAction: TextInputAction.search,
+                          onChanged: (_) => doc == null ? setState(() => _index = 0) : _changed(doc),
+                          onSubmitted: (_) => _step(matches, 1),
+                          style: ts(t.ink, AppTokens.tBody),
+                          decoration: InputDecoration.collapsed(hintText: NoteViewStrings.findHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
+                        ),
+                      ),
+                      if (hasQuery)
+                        Semantics(
+                          button: true,
+                          label: NoteViewStrings.clear,
+                          excludeSemantics: true,
+                          child: GestureDetector(
+                            key: const Key('find-clear'),
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () {
+                              _query.clear();
+                              setState(() => _index = 0);
+                            },
+                            child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon.sm('x', color: t.ink2))),
+                          ),
+                        )
+                      else
+                        const SizedBox(width: AppTokens.s4),
+                    ]),
+                  ),
+                ),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: AppTokens.touchLg),
+                  child: Semantics(
+                    liveRegion: true,
+                    label: !hasQuery ? null : (matches.isEmpty ? NoteViewStrings.none : NoteViewStrings.countLabel(index, matches.length)),
+                    excludeSemantics: true,
+                    child: Text(
+                      key: const Key('find-count'),
+                      !hasQuery ? '' : (matches.isEmpty ? NoteViewStrings.none : NoteViewStrings.count(index, matches.length)),
+                      textAlign: TextAlign.center,
+                      style: ts(hasQuery && matches.isEmpty ? t.danger : t.ink2, AppTokens.tSm, w: FontWeight.w700),
+                    ),
+                  ),
+                ),
+                _IconBtn(key: const Key('find-prev'), icon: 'chevron_u', label: NoteViewStrings.prev, enabled: matches.isNotEmpty, onTap: () => _step(matches, -1)),
+                _IconBtn(key: const Key('find-next'), icon: 'chevron_d', label: NoteViewStrings.next, enabled: matches.isNotEmpty, onTap: () => _step(matches, 1)),
+              ]),
+              Semantics(
+                checked: _matchCase,
+                label: NoteViewStrings.matchCase,
+                excludeSemantics: true,
+                child: GestureDetector(
+                  key: const Key('find-case'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    setState(() {
+                      _matchCase = !_matchCase;
+                      _index = 0;
+                    });
+                    if (doc != null) _jump(_matches(doc));
+                  },
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+                    child: Row(children: [
+                      Container(
+                        width: AppTokens.s6,
+                        height: AppTokens.s6,
+                        decoration: BoxDecoration(color: _matchCase ? t.primary : t.surface, borderRadius: BorderRadius.circular(AppTokens.rSm), border: Border.all(color: _matchCase ? t.primary : t.ink3, width: 2)),
+                        child: _matchCase ? Center(child: AppIcon.sm('check', color: t.primaryInk)) : null,
+                      ),
+                      const SizedBox(width: AppTokens.s2),
+                      Text(NoteViewStrings.matchCase, style: ts(t.ink2, AppTokens.tSm)),
+                    ]),
+                  ),
+                ),
+              ),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Doc extends StatelessWidget {
+  const _Doc({required this.doc, required this.matches, required this.current, required this.keys});
+  final NoteDocument doc;
+  final List<FindMatch> matches;
+  final int current;
+  final Map<String, GlobalKey> keys;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    if (doc.blocks.every((b) => b.text.trim().isEmpty)) {
+      return Center(child: Padding(padding: const EdgeInsets.all(AppTokens.s6), child: Text(NoteViewStrings.findEmptyDoc, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tBody))));
+    }
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
+      children: [
+        for (final b in doc.blocks)
+          Padding(
+            key: keys.putIfAbsent(b.id, () => GlobalKey()),
+            padding: EdgeInsets.only(top: b.kind == DocBlockKind.heading ? AppTokens.s3 : 0, bottom: AppTokens.s3),
+            child: _BlockText(block: b, matches: [for (var i = 0; i < matches.length; i++) if (matches[i].blockId == b.id) (matches[i], i == current)]),
+          ),
+      ],
+    );
+  }
+}
+
+class _BlockText extends StatelessWidget {
+  const _BlockText({required this.block, required this.matches});
+  final DocBlock block;
+  final List<(FindMatch, bool)> matches;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final base = switch (block.kind) {
+      DocBlockKind.heading => ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.3),
+      DocBlockKind.task => ts(block.done ? t.ink3 : t.ink2, AppTokens.tBody, h: 1.8).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
+      DocBlockKind.paragraph => ts(t.ink2, AppTokens.tBody, h: 1.8),
+    };
+    final spans = <InlineSpan>[];
+    var pos = 0;
+    for (final (m, cur) in matches) {
+      if (m.start > pos) spans.add(TextSpan(text: block.text.substring(pos, m.start)));
+      spans.add(TextSpan(text: block.text.substring(m.start, m.end), style: TextStyle(backgroundColor: cur ? t.accent : t.accentSoft, color: t.ink, fontWeight: cur ? FontWeight.w800 : null)));
+      pos = m.end;
+    }
+    if (pos < block.text.length) spans.add(TextSpan(text: block.text.substring(pos)));
+    return Text.rich(TextSpan(style: base, children: spans));
+  }
+}
+
+class _IconBtn extends StatelessWidget {
+  const _IconBtn({super.key, required this.icon, required this.label, required this.onTap, this.enabled = true});
+  final String icon, label;
+  final VoidCallback onTap;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: enabled ? onTap : null,
+        child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: enabled ? t.ink : t.ink3))),
+      ),
+    );
+  }
+}
