@@ -125,7 +125,7 @@ void main() {
   testWidgets('giờ kết thúc trước giờ bắt đầu: báo lỗi và khóa nút Xong', (tester) async {
     await open(tester, editEnd: true);
     await tapKey(tester, 'hour-08');
-    expect(find.text('Giờ kết thúc phải sau giờ bắt đầu'), findsOneWidget);
+    expect(find.text('Giờ kết thúc phải sau giờ bắt đầu.'), findsOneWidget);
     await tapKey(tester, 'time-done');
     expect(closed, isFalse);
     await unmount(tester);
