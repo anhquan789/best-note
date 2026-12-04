@@ -19,13 +19,13 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q18 | `feat/meeting-find-todo` | WP-10 (lát 2): `SCR-MEET-FIND` (tìm toàn văn trong ghi chú họp kèm bộ lọc), `SCR-MEET-TODO` (việc từ cuộc họp, người nhận, hạn) | Logic tìm/gom việc ở `data/meeting` có test (không dấu, tiếng Nhật, việc đã xong/chưa); không import chéo feature; ảnh sáng/tối **đủ cặp** cho mọi trạng thái |
-| Q19 | `feat/note-long-doc` | WP-03 (lát 3): `SCR-EDIT-LONG` (ghi chú dài 5000+ khối cuộn mượt, mục lục nhảy tới đúng vị trí, không dựng toàn bộ khối) | Test hiệu năng: dựng ghi chú 5000 khối không vượt ngưỡng ghi trong PR, nhảy mục lục tới đúng khối; ảnh sáng/tối |
 | Q20 | `feat/note-style-checkdue-backlink` | WP-04 (lát 2): `SCR-NOTE-STYLE` (màu/biểu tượng ghi chú), `SCR-NOTE-CHECKDUE` (checklist có hạn và nhắc), `SCR-NOTE-BACKLINK` (liên kết giữa ghi chú, backlink) | Mô hình lưu bền + outbox có test; liên kết ghi chú đã xóa hiển thị đúng; không nhắc khi chưa cấp quyền; ảnh sáng/tối **đủ cặp** |
 | Q21 | `feat/note-versions-ui` | WP-06 (lát 1): `SCR-VER-LIST`, `SCR-VER-VIEW`, `SCR-VER-RESTORE` nối vào `data/versions` (xem lịch sử, xem bản cũ, khôi phục tạo bản mới không ghi đè lịch sử) | Test khôi phục không mất lịch sử; viewer không khôi phục được; ảnh sáng/tối |
-| Q22 | `chore/stroke-token-editor` | Thêm token độ dày viền (`--stroke`, `--stroke-strong`; `AppTokens.stroke`...) cả CSS và Flutter; thay `width: 1/2/3` viết cứng ở `features/editor/**` (`text_style_sheet.dart`, `note_table_block.dart`) và `editor_page.dart:706` (`12` → `AppTokens.s3`); nêu giới hạn bảng (`tableMaxRows`/`tableMaxCols`) trong README note-textstyle-table | Test chặn số cứng như `settings_no_magic_numbers_test.dart` cho `features/editor/**`; không đổi giao diện (ảnh trước/sau) |
+| Q22 | `chore/stroke-token-editor` | Thêm token độ dày viền (`--stroke`, `--stroke-strong`; `AppTokens.stroke`...) cả CSS và Flutter; thay `width: 1/2/3` viết cứng ở `features/editor/**` (`text_style_sheet.dart`, `note_table_block.dart`) và `editor_page.dart:465,706` (`12` → `AppTokens.s3`); nêu giới hạn bảng (`tableMaxRows`/`tableMaxCols`) trong README note-textstyle-table | Test chặn số cứng như `settings_no_magic_numbers_test.dart` cho `features/editor/**`; không đổi giao diện (ảnh trước/sau) |
 | Q23 | `feat/note-export-lock` | WP-05 (lát 1): `SCR-NOTE-EXPORT` (xuất ghi chú Markdown/PDF/văn bản dùng `data/export`), `SCR-NOTE-LOCK` (khóa từng ghi chú bằng khóa app/sinh trắc học qua `AppLockService`) | Test xuất vòng tròn (xuất rồi đọc lại bằng bộ đọc Markdown); ghi chú khóa không lộ nội dung ở tìm kiếm/xem trước/đa nhiệm; ảnh sáng/tối **đủ cặp** |
 | Q24 | `feat/event-note-sheet` | WP-09 (lát 1): `SCR-EVN-NOTE` (ghi chú sự kiện, tờ họp tạo từ sự kiện), `SCR-EVN-ACCESS` (ai xem/sửa theo vai trò), `SCR-EVN-OFFLINE` | Test tạo tờ họp từ sự kiện lặp (mỗi lần một ghi chú), quyền theo vai trò, ngoại tuyến; dùng liên kết đã có (`event_notes`); ảnh sáng/tối đủ cặp |
+| Q25 | `feat/event-note-series` | WP-09 (lát 2): `SCR-EVN-PREVIOUS` (ghi chú lần họp trước cạnh lần này), `SCR-EVN-SERIES` (các lần họp của chuỗi lặp, mỗi lần một ghi chú), `SCR-EVN-DELETED` (sự kiện đã xóa, ghi chú còn), `SCR-MEET-SERIES` (dòng thời gian chuỗi họp) | Test với chuỗi lặp qua giờ mùa hè, ngoại lệ "chỉ lần này", sự kiện bị xóa vẫn mở được ghi chú; ảnh sáng/tối đủ cặp |
+| Q26 | `feat/notif-permission-flow` | WP-11 (lát 1): `SCR-NOTIF-PRIMER`, `SCR-NOTIF-OSPROMPT`, `SCR-NOTIF-DENIED`, `SCR-NOTIF-SETTINGS` sau `ReminderScheduler`/dịch vụ quyền trừu tượng (chưa hỏi, từ chối, từ chối vĩnh viễn) | Test luồng xin quyền đủ ba trạng thái bằng bản giả; mở cài đặt máy khi bị từ chối; ảnh sáng/tối đủ cặp |
 
 ## 4. Gói công việc (thứ tự ưu tiên; Tech Lead đưa dần vào mục 3)
 Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu sau khi merge). Mã `SCR-*` lấy từ `design/prototype/assets/js/manifest.js`.
@@ -36,7 +36,7 @@ Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu
 ### Pha B — Ghi chú hoàn chỉnh (R1, R4)
 - [x] **WP-01** (xong, #115) Menu hành động, ghi nhanh, ghim/gần đây: `SCR-NOTE-ACTIONS`, `SCR-NOTE-QUICK`, `SCR-NOTE-PINNED`
 - [~] **WP-02** (xong `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE`, #121; còn `SCR-NOTE-SHARE-IN`) Tệp đính kèm và ảnh (lưu cục bộ, giới hạn cỡ/loại/tên): `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE`, `SCR-NOTE-SHARE-IN`
-- [~] **WP-03** (xong `SCR-EDIT-READONLY`, `SCR-NOTE-OUTLINE`, #118; `SCR-NOTE-FIND`, `SCR-NOTE-COLLAPSE`, #126; còn `SCR-EDIT-LONG`) Đọc và điều hướng ghi chú dài: `SCR-EDIT-READONLY`, `SCR-EDIT-LONG`, `SCR-NOTE-OUTLINE`, `SCR-NOTE-COLLAPSE`, `SCR-NOTE-FIND`
+- [x] **WP-03** (xong, #118, #126, #135) Đọc và điều hướng ghi chú dài: `SCR-EDIT-READONLY`, `SCR-EDIT-LONG`, `SCR-NOTE-OUTLINE`, `SCR-NOTE-COLLAPSE`, `SCR-NOTE-FIND`
 - [~] **WP-04** (xong `SCR-NOTE-TEXTSTYLE`, `SCR-NOTE-TABLE`, #130; còn `SCR-NOTE-STYLE`, `SCR-NOTE-CHECKDUE`, `SCR-NOTE-BACKLINK` = Q20) Định dạng và liên kết: `SCR-NOTE-TEXTSTYLE`, `SCR-NOTE-TABLE`, `SCR-NOTE-STYLE`, `SCR-NOTE-CHECKDUE`, `SCR-NOTE-BACKLINK`
 - [ ] **WP-05** Tổ chức và tiện ích: `SCR-NOTE-SMART`, `SCR-NOTE-GALLERY`, `SCR-NOTE-EXPORT`, `SCR-NOTE-LOCK`, `SCR-NOTE-TOEVENT`, `SCR-NOTE-VOICE`, `SCR-NOTE-IDEAS` (màn tổng hợp, có thể bỏ)
 - [ ] **WP-06** Phiên bản: `SCR-VER-LIST`, `SCR-VER-VIEW`, `SCR-VER-COMPARE`, `SCR-VER-NAME`, `SCR-VER-RESTORE`, `SCR-VER-SCRUB` (logic đã có ở `data/versions`; nối vào UI, khôi phục tạo bản mới không ghi đè lịch sử)
@@ -45,7 +45,7 @@ Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu
 ### Pha C — Lịch hoàn chỉnh (R2, R4)
 - [x] **WP-08** (xong, #117) Sự kiện: `SCR-CAL-TIME`, `SCR-CAL-COLOR`, `SCR-CAL-DELETE`, `SCR-CAL-OFFLINE`
 - [ ] **WP-09** Ghi chú sự kiện / tờ họp: `SCR-EVN-NOTE`, `SCR-EVN-ACCESS`, `SCR-EVN-DELETED`, `SCR-EVN-OFFLINE`, `SCR-EVN-PREVIOUS`, `SCR-EVN-SERIES`, `SCR-EVN-MEETING`, `SCR-DAY-DONE`
-- [~] **WP-10** (xong `SCR-MEET-MARKS`, #123; còn `SCR-MEET-FIND`, `SCR-MEET-SERIES`, `SCR-MEET-TODO`, `SCR-MEET-IDEAS`) Họp và ghi chú trên lịch: `SCR-MEET-MARKS`, `SCR-MEET-FIND`, `SCR-MEET-SERIES`, `SCR-MEET-TODO`, `SCR-MEET-IDEAS`
+- [~] **WP-10** (xong `SCR-MEET-MARKS` #123, `SCR-MEET-FIND`, `SCR-MEET-TODO` #134; còn `SCR-MEET-SERIES`, `SCR-MEET-IDEAS`) Họp và ghi chú trên lịch: `SCR-MEET-MARKS`, `SCR-MEET-FIND`, `SCR-MEET-SERIES`, `SCR-MEET-TODO`, `SCR-MEET-IDEAS`
 - [ ] **WP-11** Thông báo: `SCR-NOTIF-PRIMER`, `SCR-NOTIF-OSPROMPT`, `SCR-NOTIF-DENIED`, `SCR-NOTIF-SETTINGS`, `SCR-NOTIF-REMINDER`, `SCR-NOTIF-LIST`, `SCR-NOTIF-PUSH` (nối `ReminderService` thật, quiet hours theo giờ địa phương), `SCR-PRIV-CRASH`, `SCR-PRIV-KILLSWITCH`
 - [ ] **WP-12** Mở app và ngoại tuyến: `SCR-SYNC-LOADING`, `SCR-SYNC-NEEDNET`, `SCR-SYNC-OFFLINE`
 
