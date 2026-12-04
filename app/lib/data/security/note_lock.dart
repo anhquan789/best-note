@@ -105,6 +105,9 @@ class NoteLockSession {
     }
   }
 
+  /// Coi như vừa mở khóa (người dùng đang xem ghi chú và vừa bật khóa nên không bị khóa văng ra ngay).
+  void markUnlocked(String noteId) => _unlockedAt[noteId] = now();
+
   /// Khóa lại ngay ghi chú này (rời màn hình ghi chú).
   void lockNow(String noteId) => _unlockedAt.remove(noteId);
 

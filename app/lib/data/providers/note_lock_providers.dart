@@ -74,6 +74,11 @@ class NoteLockActions {
     return r;
   }
 
+  void markUnlocked(String noteId) {
+    ref.read(noteLockSessionProvider).markUnlocked(noteId);
+    ref.read(noteLockTickProvider.notifier).bump();
+  }
+
   void lockNow(String noteId) {
     ref.read(noteLockSessionProvider).lockNow(noteId);
     ref.read(noteLockTickProvider.notifier).bump();

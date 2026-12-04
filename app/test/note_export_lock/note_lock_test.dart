@@ -107,6 +107,12 @@ void main() {
       expect(await session.unlock('n1', on), UnlockResult.success);
       expect(session.retryAfter('n1'), isNull);
     });
+    test('markUnlocked: vừa bật khóa khi đang xem thì không bị khóa ngay, nhưng vẫn khóa lại theo thời gian', () {
+      session.markUnlocked('n1');
+      expect(session.isLocked('n1', on), isFalse);
+      clock = clock.add(const Duration(minutes: 1));
+      expect(session.isLocked('n1', on), isTrue);
+    });
     test('tắt khóa rồi bật lại: lại phải xác thực', () async {
       await session.unlock('n1', on);
       expect(session.isLocked('n1', const NoteLockSettings()), isFalse);

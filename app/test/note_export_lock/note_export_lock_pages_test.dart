@@ -178,6 +178,13 @@ void main() {
       await unmount(tester);
     });
 
+    testWidgets('bật khóa khi đang xem ghi chú: không bị khóa văng ngay (đã coi là mở)', (tester) async {
+      await pumpWith(tester, const NoteLockPage(noteId: 'n1'));
+      await tapKey(tester, 'nl-switch');
+      expect(container.read(noteIsLockedProvider('n1')), isFalse);
+      await unmount(tester);
+    });
+
     testWidgets('tắt khóa phải xác nhận: Giữ khóa thì còn, Tắt khóa thì bỏ', (tester) async {
       await pumpWith(tester, const NoteLockPage(noteId: 'n1'), prefs: {'pref.noteLocks': jsonEncode({'n1': const NoteLockSettings(enabled: true).toJson()})});
       await tapKey(tester, 'nl-switch');

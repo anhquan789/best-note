@@ -76,7 +76,14 @@ class NoteLockPage extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                   decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
                   child: Column(children: [
-                    switchRow('nl-switch', NoteLockStrings.switchLabel, NoteLockStrings.switchSub, s.enabled, available || s.enabled ? (v) => v ? set(s.copyWith(enabled: true)) : _turnOff(context, ref) : null),
+                    switchRow('nl-switch', NoteLockStrings.switchLabel, NoteLockStrings.switchSub, s.enabled, available || s.enabled ? (v) {
+                      if (!v) {
+                        _turnOff(context, ref);
+                        return;
+                      }
+                      set(s.copyWith(enabled: true));
+                      ref.read(noteLockActionsProvider).markUnlocked(noteId);
+                    } : null),
                     if (s.enabled) ...[
                       Divider(height: 1, thickness: 1, color: t.line),
                       switchRow('nl-hide', NoteLockStrings.hideLabel, NoteLockStrings.hideSub, s.hidePreview, (v) => set(s.copyWith(hidePreview: v))),
