@@ -9,6 +9,7 @@
   --t-body: calc(16px * var(--font-scale,1));
   --t-sm: calc(14px * var(--font-scale,1));
   --t-xs: calc(12px * var(--font-scale,1));
+  --t-micro: calc(11px * var(--font-scale,1));     /* chữ trong huy hiệu nhỏ (chữ cái đầu người nhận) */
   --t-lg: calc(18px * var(--font-scale,1));
   --t-xl: calc(20px * var(--font-scale,1));
 
@@ -16,6 +17,7 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
   --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:999px; --r-grab:2px;
   --touch-min: 44px; --touch-lg: 56px;             /* vùng chạm tối thiểu iOS / nút lớn (nút quay lại) */
+  --stroke: 1px; --stroke-strong: 2px;             /* độ dày viền: đường kẻ / viền chọn, viền ô nhập */
   --touch: 48px;                                   /* NFR-020: ≥ 44pt iOS / 48dp Android */
   --cal-hour-h: 64px; --cal-gutter-w: 48px;       /* lưới giờ lịch ngày */
   --cal-hour-h-dense: 56px; --cal-gutter-w-dense: 40px; /* lưới giờ lịch tuần (7 cột) */

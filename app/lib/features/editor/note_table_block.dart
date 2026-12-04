@@ -145,7 +145,7 @@ class _NoteTableBlockState extends State<NoteTableBlock> {
             Container(
               decoration: BoxDecoration(
                 color: widget.headerRow && r == 0 ? t.surface2 : null,
-                border: r == _r && c == _c && widget.canEdit ? Border.all(color: t.primary, width: 2) : null,
+                border: r == _r && c == _c && widget.canEdit ? Border.all(color: t.primary, width: AppTokens.strokeStrong) : null,
               ),
               padding: const EdgeInsets.all(AppTokens.s3),
               constraints: const BoxConstraints(minHeight: AppTokens.touch),

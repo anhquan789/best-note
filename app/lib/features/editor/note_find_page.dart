@@ -178,7 +178,7 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
                       Container(
                         width: AppTokens.s6,
                         height: AppTokens.s6,
-                        decoration: BoxDecoration(color: _matchCase ? t.primary : t.surface, borderRadius: BorderRadius.circular(AppTokens.rSm), border: Border.all(color: _matchCase ? t.primary : t.ink3, width: 2)),
+                        decoration: BoxDecoration(color: _matchCase ? t.primary : t.surface, borderRadius: BorderRadius.circular(AppTokens.rSm), border: Border.all(color: _matchCase ? t.primary : t.ink3, width: AppTokens.strokeStrong)),
                         child: _matchCase ? Center(child: AppIcon.sm('check', color: t.primaryInk)) : null,
                       ),
                       const SizedBox(width: AppTokens.s2),
