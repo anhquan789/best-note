@@ -18,27 +18,27 @@ class WhatsNewPage extends ConsumerWidget {
     final current = ref.watch(appInfoProvider).version;
     Widget release(ReleaseNote r) => Container(
           key: Key('whatsnew-${r.version}'),
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.only(bottom: AppTokens.s3),
+          padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text('${SettingsStrings.aboutVersion} ${r.version}', style: ts(t.ink, 16, w: FontWeight.w800)),
+              Text('${SettingsStrings.aboutVersion} ${r.version}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
               if (r.version == current)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
                   decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
-                  child: Text(SettingsStrings.whatsNewCurrent, style: ts(t.primary, 12, w: FontWeight.w800)),
+                  child: Text(SettingsStrings.whatsNewCurrent, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w800)),
                 ),
             ]),
-            Text('${r.date.day}/${r.date.month}/${r.date.year}', style: ts(t.ink3, 12)),
-            const SizedBox(height: 8),
+            Text('${r.date.day}/${r.date.month}/${r.date.year}', style: ts(t.ink3, AppTokens.tXs)),
+            const SizedBox(height: AppTokens.s2),
             for (final item in r.items)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
+                padding: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('• ', style: ts(t.ink2, 14)),
-                  Expanded(child: Text(item, style: ts(t.ink2, 14, h: 1.4))),
+                  Text('• ', style: ts(t.ink2, AppTokens.tSm)),
+                  Expanded(child: Text(item, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
                 ]),
               ),
           ]),

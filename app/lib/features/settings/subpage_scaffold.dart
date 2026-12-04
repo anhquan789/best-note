@@ -21,7 +21,7 @@ class SettingsSubpage extends StatelessWidget {
         bottom: false,
         child: Column(children: [
           SizedBox(
-            height: 56,
+            height: AppTokens.touchLg,
             child: Row(children: [
               Semantics(
                 button: true,
@@ -29,13 +29,13 @@ class SettingsSubpage extends StatelessWidget {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/settings'),
-                  child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                  child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Semantics(header: true, child: Text(title, style: ts(t.ink, 18, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(title, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800)))),
             ]),
           ),
-          Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: children)),
+          Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), children: children)),
         ]),
       ),
     );

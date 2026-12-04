@@ -34,7 +34,7 @@ class _HelpPageState extends ConsumerState<HelpPage> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final email = ref.watch(appEnvProvider).supportEmail;
-    Widget head(String s) => Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Semantics(header: true, child: Text(s, style: ts(t.ink3, 12, w: FontWeight.w800))));
+    Widget head(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(s, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))));
     Widget question(int i, FaqItem f) {
       final open = _open == i;
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -49,16 +49,16 @@ class _HelpPageState extends ConsumerState<HelpPage> {
             onTap: () => setState(() => _open = open ? null : i),
             child: Container(
               constraints: const BoxConstraints(minHeight: 56),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
               child: Row(children: [
-                Expanded(child: Text(f.question, style: ts(t.ink, 16, w: FontWeight.w700))),
-                const SizedBox(width: 8),
+                Expanded(child: Text(f.question, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
+                const SizedBox(width: AppTokens.s2),
                 AppIcon(open ? 'chevron_u' : 'chevron_d', color: t.ink3),
               ]),
             ),
           ),
         ),
-        if (open) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), child: Text(f.answer, style: ts(t.ink2, 14, h: 1.5))),
+        if (open) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s4), child: Text(f.answer, style: ts(t.ink2, AppTokens.tSm, h: 1.5))),
       ]);
     }
 
@@ -85,13 +85,13 @@ class _HelpPageState extends ConsumerState<HelpPage> {
               onTap: () => _copyMail(email),
               child: Container(
                 constraints: const BoxConstraints(minHeight: 56),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                 child: Row(children: [
                   AppIcon('mail', color: t.ink2),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppTokens.s3),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(SettingsStrings.aboutMail, style: ts(t.ink, 16, w: FontWeight.w700)),
-                    Text(email, style: ts(t.ink3, 14, h: 1.4)),
+                    Text(SettingsStrings.aboutMail, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                    Text(email, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
                   ])),
                   AppIcon('copy', color: t.ink3),
                 ]),

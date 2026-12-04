@@ -37,7 +37,7 @@ class RegionPage extends ConsumerWidget {
     final first = ref.watch(firstDayProvider);
     final labels = ref.watch(calendarLabelsProvider);
 
-    Widget head(String s) => Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Semantics(header: true, child: Text(s, style: ts(t.ink3, 12, w: FontWeight.w800))));
+    Widget head(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(s, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))));
 
     return Material(
       type: MaterialType.transparency,
@@ -54,11 +54,11 @@ class RegionPage extends ConsumerWidget {
               onTap: () => context.push('/settings/language'),
               child: Container(
                 constraints: const BoxConstraints(minHeight: 56),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                 child: Row(children: [
                   AppIcon('globe', color: t.ink2),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(SettingsStrings.regionLanguage, style: ts(t.ink, 16, w: FontWeight.w700))),
+                  const SizedBox(width: AppTokens.s3),
+                  Expanded(child: Text(SettingsStrings.regionLanguage, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
                   AppIcon('chevron_r', color: t.ink3),
                 ]),
               ),
@@ -79,20 +79,20 @@ class RegionPage extends ConsumerWidget {
                 onTap: () => ref.read(firstDayChoiceProvider.notifier).set(o),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                   decoration: BoxDecoration(color: choice == o ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Center(widthFactor: 1, child: Text(_labels[o]!, style: ts(choice == o ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
+                  child: Center(widthFactor: 1, child: Text(_labels[o]!, style: ts(choice == o ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
                 ),
               ),
             ),
         ]),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppTokens.s4),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Row(children: [
             for (var i = 0; i < 7; i++)
-              Expanded(child: Text(labels.dowShort(weekdayOfColumn(i, firstDay: first)), key: Key('region-dow-$i'), textAlign: TextAlign.center, style: ts(i == 0 ? t.primary : t.ink2, 14, w: FontWeight.w700))),
+              Expanded(child: Text(labels.dowShort(weekdayOfColumn(i, firstDay: first)), key: Key('region-dow-$i'), textAlign: TextAlign.center, style: ts(i == 0 ? t.primary : t.ink2, AppTokens.tSm, w: FontWeight.w700))),
           ]),
         ),
         head(SettingsStrings.regionTimeFormat),
@@ -109,17 +109,17 @@ class RegionPage extends ConsumerWidget {
                 onTap: () => ref.read(timeFormatChoiceProvider.notifier).set(o),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                   decoration: BoxDecoration(color: timeChoice == o ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Center(widthFactor: 1, child: Text(_timeLabels[o]!, style: ts(timeChoice == o ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
+                  child: Center(widthFactor: 1, child: Text(_timeLabels[o]!, style: ts(timeChoice == o ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
                 ),
               ),
             ),
         ]),
-        const SizedBox(height: 8),
-        Text('${SettingsStrings.regionExample} ${labels.hm(DateTime(2026, 12, 3, 14, 30))}', key: const Key('region-time-example'), style: ts(t.ink2, 14)),
-        const SizedBox(height: 12),
-        Text(SettingsStrings.regionNote, style: ts(t.ink3, 12, h: 1.5)),
+        const SizedBox(height: AppTokens.s2),
+        Text('${SettingsStrings.regionExample} ${labels.hm(DateTime(2026, 12, 3, 14, 30))}', key: const Key('region-time-example'), style: ts(t.ink2, AppTokens.tSm)),
+        const SizedBox(height: AppTokens.s3),
+        Text(SettingsStrings.regionNote, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
       ]),
     );
   }

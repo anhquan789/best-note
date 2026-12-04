@@ -23,11 +23,11 @@ class CalendarSettingsPage extends ConsumerWidget {
     return Material(
       type: MaterialType.transparency,
       child: SettingsSubpage(title: SettingsStrings.calTitle, children: [
-        Padding(padding: const EdgeInsets.only(top: 8, bottom: 8), child: Semantics(header: true, child: Text(SettingsStrings.calNewEvents, style: ts(t.ink3, 12, w: FontWeight.w800)))),
-        Text(SettingsStrings.calDuration, style: ts(t.ink, 16, w: FontWeight.w700)),
-        const SizedBox(height: 4),
-        Text(SettingsStrings.calDurationHint, style: ts(t.ink3, 14, h: 1.4)),
-        const SizedBox(height: 12),
+        Padding(padding: const EdgeInsets.only(top: AppTokens.s2, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(SettingsStrings.calNewEvents, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)))),
+        Text(SettingsStrings.calDuration, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+        const SizedBox(height: AppTokens.s1),
+        Text(SettingsStrings.calDurationHint, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
+        const SizedBox(height: AppTokens.s3),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final m in calendarDurationChoices)
             Semantics(
@@ -41,14 +41,14 @@ class CalendarSettingsPage extends ConsumerWidget {
                 onTap: () => ref.read(defaultEventDurationProvider.notifier).set(m),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                   decoration: BoxDecoration(color: current == m ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Center(widthFactor: 1, child: Text(SettingsStrings.calDurationLabel(m), style: ts(current == m ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
+                  child: Center(widthFactor: 1, child: Text(SettingsStrings.calDurationLabel(m), style: ts(current == m ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
                 ),
               ),
             ),
         ]),
-        Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Semantics(header: true, child: Text(SettingsStrings.calDisplay, style: ts(t.ink3, 12, w: FontWeight.w800)))),
+        Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(SettingsStrings.calDisplay, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)))),
         Container(
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Semantics(
@@ -64,12 +64,12 @@ class CalendarSettingsPage extends ConsumerWidget {
               onTap: toggleWeekNum,
               child: Container(
                 constraints: const BoxConstraints(minHeight: 64),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
                 child: Row(children: [
                   AppIcon('list', color: t.ink2),
-                  const SizedBox(width: 12),
-                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(SettingsStrings.calWeekNum, style: ts(t.ink, 16, w: FontWeight.w700)), Text(SettingsStrings.calWeekNumHint, style: ts(t.ink3, 14, h: 1.4))])),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppTokens.s3),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(SettingsStrings.calWeekNum, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)), Text(SettingsStrings.calWeekNumHint, style: ts(t.ink3, AppTokens.tSm, h: 1.4))])),
+                  const SizedBox(width: AppTokens.s3),
                   Switch(key: const Key('cal-weeknum-switch'), value: weekNum, onChanged: (_) => toggleWeekNum(), activeTrackColor: t.primary, activeThumbColor: t.primaryInk, inactiveTrackColor: t.surface3, inactiveThumbColor: t.ink3),
                 ]),
               ),

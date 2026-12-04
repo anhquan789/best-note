@@ -52,12 +52,12 @@ class NotificationSettingsPage extends ConsumerWidget {
             onTap: onTap,
             child: Container(
               constraints: const BoxConstraints(minHeight: 64),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
               child: Row(children: [
                 AppIcon(icon, color: t.ink2),
-                const SizedBox(width: 12),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, 16, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, 14, h: 1.4))])),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppTokens.s3),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, AppTokens.tSm, h: 1.4))])),
+                const SizedBox(width: AppTokens.s3),
                 Switch(key: Key('$id-switch'), value: on, onChanged: (_) => onTap(), activeTrackColor: t.primary, activeThumbColor: t.primaryInk, inactiveTrackColor: t.surface3, inactiveThumbColor: t.ink3),
               ]),
             ),
@@ -69,7 +69,7 @@ class NotificationSettingsPage extends ConsumerWidget {
           child: Column(children: [for (var i = 0; i < children.length; i++) ...[if (i > 0) Divider(height: 1, color: t.line), children[i]]]),
         );
 
-    Widget head(String s) => Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Semantics(header: true, child: Text(s, style: ts(t.ink3, 12, w: FontWeight.w800))));
+    Widget head(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(s, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))));
 
     Widget kinds(List<(NotifyKind, String, String, String)> list) => card([for (final (k, icon, title, sub) in list) toggleRow('notif-kind-${k.name}', icon, title, sub, p.isOn(k), () => n.setKind(k, !p.isOn(k)))]);
 
@@ -80,18 +80,18 @@ class NotificationSettingsPage extends ConsumerWidget {
       final fg = denied ? t.warn : (granted ? t.success : t.ink2);
       return Container(
         key: Key(denied ? 'notif-perm-denied' : (granted ? 'notif-perm-ok' : 'notif-perm-unknown')),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppTokens.s4),
         decoration: BoxDecoration(color: tone, borderRadius: BorderRadius.circular(AppTokens.rLg)),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           AppIcon(denied ? 'bell_off' : 'bell', color: fg),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppTokens.s3),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(denied ? SettingsStrings.notifPermOff : (granted ? SettingsStrings.notifPermOn : SettingsStrings.notifPermUnknown), style: ts(fg, 16, w: FontWeight.w800)),
-              const SizedBox(height: 4),
-              Text(denied ? SettingsStrings.notifPermOffSub : SettingsStrings.notifPermOnSub, style: ts(t.ink2, 14, h: 1.4)),
+              Text(denied ? SettingsStrings.notifPermOff : (granted ? SettingsStrings.notifPermOn : SettingsStrings.notifPermUnknown), style: ts(fg, AppTokens.tBody, w: FontWeight.w800)),
+              const SizedBox(height: AppTokens.s1),
+              Text(denied ? SettingsStrings.notifPermOffSub : SettingsStrings.notifPermOnSub, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
               if (denied) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: AppTokens.s2),
                 PillButton(key: const Key('notif-perm-open-settings'), label: SettingsStrings.notifPermHow, kind: BtnKind.tonal, small: true, height: 44, expand: false, onTap: () => ref.read(reminderPermissionServiceProvider)?.openSettings()),
               ],
             ]),
@@ -101,9 +101,9 @@ class NotificationSettingsPage extends ConsumerWidget {
     }
 
     Widget slider(String id, String label, double v, void Function(double) onChanged) => Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
           child: Column(children: [
-            Row(children: [Expanded(child: Text(label, style: ts(t.ink2, 14))), Text(_hm(v), style: ts(t.ink, 16, w: FontWeight.w800))]),
+            Row(children: [Expanded(child: Text(label, style: ts(t.ink2, AppTokens.tSm))), Text(_hm(v), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800))]),
             Slider(key: Key(id), min: 0, max: 23.5, divisions: 47, value: v, label: _hm(v), activeColor: t.primary, inactiveColor: t.surface3, onChanged: onChanged),
           ]),
         );
@@ -124,8 +124,8 @@ class NotificationSettingsPage extends ConsumerWidget {
             slider('notif-quiet-end', SettingsStrings.notifQuietTo, p.quiet.end, (v) => n.setQuiet(QuietHours(enabled: true, start: p.quiet.start, end: v))),
           ],
         ]),
-        const SizedBox(height: 12),
-        Text(SettingsStrings.notifFoot, style: ts(t.ink3, 12, h: 1.5)),
+        const SizedBox(height: AppTokens.s3),
+        Text(SettingsStrings.notifFoot, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
       ]),
     );
   }
