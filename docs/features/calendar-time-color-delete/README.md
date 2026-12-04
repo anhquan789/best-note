@@ -28,7 +28,7 @@ Các trạng thái ngoại tuyến có hàng đợi, bị từ chối, giờ mù
 - `app/test/calendar/time_sheet_test.dart`, `color_sheet_test.dart`, `calendar_offline_page_test.dart`, `calendar_offline_entry_test.dart`, `delete_scoped_undo_test.dart`; tích hợp ở `calendar_event_pages_test.dart`, `event_scope_test.dart`.
 
 ## Ghi chú / việc còn lại
-- Hoàn tác xóa không khôi phục liên kết sự kiện ⇄ ghi chú đã bị gỡ khi xóa (giống hoàn tác xóa thường).
+- (Đã xong ở `fix/undo-delete-restore-links`) Hoàn tác xóa khôi phục liên kết sự kiện ⇄ ghi chú đã gỡ, cùng giao dịch ở tầng data.
 - Sự kiện qua nửa đêm được hiện với giờ kết thúc 24:00 trong bảng giờ (chỉ áp dụng khi người dùng đổi); bảng giờ chưa chọn ngày kết thúc khác.
 - `FakeCalendarRepository.applyScoped` (debug) chưa dọn liên kết theo `linkOps` (ghi TODO, theo góp ý PR #114).
 - Màn ngoại tuyến chưa có nút xử lý thay đổi bị từ chối/xung đột (đi qua màn đồng bộ có sẵn).
