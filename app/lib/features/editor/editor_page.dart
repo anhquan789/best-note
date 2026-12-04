@@ -28,6 +28,7 @@ import '../../core/utils/attachment_rules.dart';
 import '../../data/providers/attachments_providers.dart';
 import 'editor_strings.dart';
 import 'note_checkdue_strings.dart';
+import 'note_links_strings.dart';
 import 'note_format_strings.dart';
 import 'note_table_block.dart';
 import 'note_view_strings.dart';
@@ -699,6 +700,7 @@ class _AttachChips extends ConsumerWidget {
         chip(const Key('chip-attachments'), 'paperclip', EditorStrings.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
         chip(const Key('chip-images'), 'image', EditorStrings.imagesChip(images), '/notes/edit/$noteId/images'),
         if (hasTasks) chip(const Key('chip-checkdue'), 'checklist', NoteCheckDueStrings.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
+        chip(const Key('chip-links'), 'link', NoteLinksStrings.chip, '/notes/edit/$noteId/links'),
         chip(const Key('chip-find'), 'search', NoteViewStrings.findChip, '/notes/edit/$noteId/find'),
         chip(const Key('chip-collapse'), 'chevron_d', NoteViewStrings.collapseChip, '/notes/edit/$noteId/collapse'),
       ]),
