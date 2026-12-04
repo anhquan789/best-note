@@ -6,6 +6,11 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_open_skeleton.dart';
+import '../../core/widgets/connectivity_banner.dart';
+import '../../data/providers/sync_providers.dart';
+import '../../data/sync/connectivity_states.dart';
+import '../../data/sync/sync_coordinator.dart' show SyncMode;
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/fake/fake_notes_repository.dart';
@@ -20,8 +25,6 @@ import 'note_actions_sheet.dart';
 import 'note_actions_strings.dart';
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
-import 'widgets/notes_states.dart';
-import '../../core/widgets/skeleton.dart';
 
 /// SCR-NOTE-LIST (prototype: screens/03-notes/note-list.html).
 /// Trạng thái: default, loading (khung xương), empty (theo vai trò), error (thử lại), ngoại tuyến.
@@ -82,6 +85,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
     final t = context.tokens;
     final notes = ref.watch(notesProvider);
     final offline = ref.watch(offlineProvider);
+    final syncing = ref.watch(syncStatusProvider).asData?.value.mode == SyncMode.syncing;
     final canEdit = ref.watch(currentRoleProvider).canEdit;
 
     // Thư mục có một nguồn duy nhất (foldersProvider): tạo/đổi tên/xóa ở màn Thư mục là bộ lọc và nhãn ở đây đổi theo.
@@ -108,7 +112,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
 
     final Widget body = notes.when(
       skipLoadingOnRefresh: false,
-      loading: () => const NotesSkeleton(),
+      loading: () => const AppOpenSkeleton(), // lần đầu (chưa có dữ liệu trên máy): khung xương, chờ lâu thì giải thích
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: 'Chưa tải được ghi chú',
@@ -163,7 +167,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
             Column(
               children: [
                 NotesAppBar(workspaceName: 'Studio Hoa Mai', workspaceInitial: 'H', workspaceColor: context.tokens.eventColors[0]),
-                if (offline) OfflineBanner(onDetails: () => _toast('Màn trạng thái đồng bộ sẽ có ở bước sau')),
+                ConnectivityBanner(kind: bannerKind(offline: offline, syncing: syncing), onDetails: () => context.push('/notes/sync')),
                 Expanded(
                   child: ListView(
                     padding: EdgeInsets.zero,
