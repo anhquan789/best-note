@@ -96,7 +96,8 @@ void main() {
     });
     test('không có luồng nào → rỗng', () {
       final g = groupThreads(const [], blocks);
-      expect((g.blocks, g.orphans), (isEmpty, isEmpty));
+      expect(g.blocks, isEmpty);
+      expect(g.orphans, isEmpty);
     });
   });
 
