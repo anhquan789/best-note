@@ -42,6 +42,9 @@ import '../../features/attachments/note_images_page.dart';
 import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
 import '../../features/editor/note_checkdue_page.dart';
+import '../../features/comments/comment_new_page.dart';
+import '../../features/comments/comment_thread_page.dart';
+import '../../features/comments/comments_list_page.dart';
 import '../../features/editor/event_note_access_page.dart';
 import '../../features/editor/event_previous_page.dart';
 import '../../features/editor/event_series_page.dart';
@@ -155,6 +158,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                       ]),
                     ]),
                     appRoute(path: 'find', builder: (_, state) => NoteFindPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'comments', builder: (_, state) => CommentsListPage(noteId: state.pathParameters['id'] ?? ''), routes: [
+                      appRoute(path: 'new', builder: (_, state) => CommentNewPage(noteId: state.pathParameters['id'] ?? '', blockId: state.uri.queryParameters['block'])),
+                      appRoute(path: ':tid', builder: (_, state) => CommentThreadPage(noteId: state.pathParameters['id'] ?? '', threadId: state.pathParameters['tid'] ?? '')),
+                    ]),
                     appRoute(path: 'series', builder: (_, state) => EventNoteSeriesPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'previous', builder: (_, state) => EventNotePreviousPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'access', builder: (_, state) => EventNoteAccessPage(noteId: state.pathParameters['id'] ?? '')),

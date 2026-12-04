@@ -26,6 +26,7 @@ import '../../core/utils/note_outline.dart';
 import '../../core/widgets/sheet_parts.dart';
 import '../../core/utils/attachment_rules.dart';
 import '../../data/providers/attachments_providers.dart';
+import '../../data/providers/comments_providers.dart';
 import 'editor_strings.dart';
 import 'event_deleted_card.dart';
 import 'event_note_header.dart';
@@ -724,6 +725,7 @@ class _AttachChips extends ConsumerWidget {
         chip(const Key('chip-images'), 'image', EditorStrings.imagesChip(images), '/notes/edit/$noteId/images'),
         chip(const Key('chip-versions'), 'clock', NoteVersionsStrings.chip, '/notes/edit/$noteId/versions'),
         if (hasTasks) chip(const Key('chip-checkdue'), 'checklist', NoteCheckDueStrings.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
+        chip(const Key('chip-comments'), 'note', EditorStrings.commentsChip(ref.watch(openCommentCountProvider(noteId))), '/notes/edit/$noteId/comments'),
         chip(const Key('chip-links'), 'link', NoteLinksStrings.chip, '/notes/edit/$noteId/links'),
         chip(const Key('chip-export'), 'download', NoteExportStrings.chip, '/notes/edit/$noteId/export'),
         chip(const Key('chip-lock'), 'lock', locked ? NoteLockStrings.chipOn : NoteLockStrings.chip, '/notes/edit/$noteId/lock'),
