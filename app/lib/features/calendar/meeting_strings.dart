@@ -26,6 +26,8 @@ abstract final class MeetingStrings {
   static const later = 'Để sau';
   static const save = 'Lưu vào cuộc họp';
   static const saving = 'Đang lưu…';
+  static const findEntry = 'Tìm trong ghi chú họp';
+  static const tasksEntry = 'Việc từ cuộc họp';
 
   static String all(int n) => 'Tất cả $n';
   static String withNote(int n) => 'Có ghi chú $n';
