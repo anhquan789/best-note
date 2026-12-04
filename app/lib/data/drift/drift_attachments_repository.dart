@@ -6,6 +6,8 @@ import '../repositories/attachments_repository.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
 
+// TODO(M2): xóa vĩnh viễn ghi chú làm khóa ngoài xóa luôn hàng `note_attachments` nhưng chưa xếp thao tác xóa `attachment` vào outbox cho tệp đã gửi
+// (góp ý review #121); làm cùng bước nối tải lên Storage.
 /// Tệp đính kèm lưu trong Drift (chỉ metadata + đường dẫn cục bộ; chưa tải lên Storage). Thêm/gỡ đi qua outbox.
 class DriftAttachmentsRepository implements AttachmentsRepository {
   DriftAttachmentsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox});

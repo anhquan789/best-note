@@ -122,7 +122,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
       color: t.surface,
       position: RelativeRect.fromLTRB(origin.dx - 220, origin.dy + 96, overlay.size.width - origin.dx, 0),
       items: [
-        for (final (id, icon, label) in const [('search', 'search', 'Tìm sự kiện'), ('widget', 'calendar', 'Widget lịch'), ('google', 'link', 'Lịch Google'), ('offline', 'cloud_off', 'Xem khi ngoại tuyến')])
+        for (final (id, icon, label) in const [('search', 'search', 'Tìm sự kiện'), ('widget', 'calendar', 'Widget lịch'), ('google', 'link', 'Lịch Google'), ('meetings', 'note', 'Họp và ghi chú'), ('offline', 'cloud_off', 'Xem khi ngoại tuyến')])
           PopupMenuItem<String>(
             value: id,
             height: AppTokens.touch,
@@ -132,6 +132,8 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
     );
     if (choice == 'offline' && mounted) {
       context.push('/calendar/offline');
+    } else if (choice == 'meetings' && mounted) {
+      context.push('/calendar/meetings');
     } else if (choice != null && mounted) {
       _toast('Màn này sẽ có ở bước sau');
     }

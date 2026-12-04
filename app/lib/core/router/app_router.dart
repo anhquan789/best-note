@@ -23,6 +23,7 @@ import '../../features/calendar/calendar_event_page.dart';
 import '../../features/calendar/calendar_list_page.dart';
 import '../../features/calendar/calendar_offline_page.dart';
 import '../../features/calendar/calendar_page.dart';
+import '../../features/calendar/meeting_marks_page.dart';
 import '../../features/calendar/calendar_week_page.dart';
 import '../../features/calendar/event_paths.dart';
 import '../../features/folders/folders_page.dart';
@@ -145,6 +146,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   appRoute(path: 'edit', builder: (_, state) => CalendarEventEditPage(eventId: state.pathParameters['id'] ?? '', occurrenceStart: occurrenceFromQuery(state.uri))),
                 ]),
                 appRoute(path: 'offline', builder: (_, _) => const CalendarOfflinePage()),
+                appRoute(path: 'meetings', builder: (_, _) => const MeetingMarksPage()),
                 appRoute(path: 'list', builder: (_, state) => CalendarListPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'week', builder: (_, state) => CalendarWeekPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'day', builder: (_, state) => CalendarDayPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
