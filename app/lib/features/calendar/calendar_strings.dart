@@ -80,6 +80,7 @@ abstract final class CalendarStrings {
   static const ends = 'Kết thúc';
   static const endAfterStart = 'Giờ kết thúc phải sau giờ bắt đầu.';
   static const color = 'Màu';
+  static const noTitle = '(Chưa đặt tên)';
   static const saveEvent = 'Lưu sự kiện';
   static const savedChanges = 'Đã lưu thay đổi';
   static const editLocked = 'Bạn chỉ có quyền xem lịch nên các ô bên dưới bị khóa.';
