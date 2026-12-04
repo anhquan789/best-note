@@ -1,5 +1,6 @@
 import '../../core/utils/rrule.dart';
 import '../../core/utils/zoned_time.dart';
+import '../meeting/meeting_notes.dart' show EventNoteLink;
 import '../models/calendar_event.dart';
 
 /// Phạm vi áp dụng khi sửa/xóa một lần của sự kiện lặp.
@@ -9,13 +10,16 @@ enum EditScope { thisOnly, thisAndFollowing, all }
 /// [seriesId]/[seriesBaseRevision]: chuỗi gốc bị sửa và revision người dùng đã thấy (để lưu kiểu so sánh-và-đặt);
 /// bản ghi mới (id mới) luôn bắt đầu từ revision 0. Null khi không đụng tới chuỗi.
 class ScopedChange {
-  const ScopedChange({required this.upserts, required this.deletes, this.seriesId, this.seriesBaseRevision, this.linkOps = const []});
+  const ScopedChange({required this.upserts, required this.deletes, this.seriesId, this.seriesBaseRevision, this.linkOps = const [], this.restoreLinks = const []});
   final List<CalendarEvent> upserts;
   final List<String> deletes;
 
   /// Việc cần làm với liên kết sự kiện ⇄ ghi chú, áp dụng THEO THỨ TỰ cùng giao dịch với [upserts]/[deletes].
   /// Sự kiện nằm trong [deletes] luôn bị gỡ HẾT liên kết (lớp dữ liệu tự làm), nên không cần LinkOp riêng.
   final List<LinkOp> linkOps;
+
+  /// Liên kết đã bị gỡ khi xóa, đặt lại SAU [linkOps] cùng giao dịch (hoàn tác xóa). Liên kết trỏ tới ghi chú không còn thì bỏ qua.
+  final List<EventNoteLink> restoreLinks;
   final String? seriesId;
   final int? seriesBaseRevision;
 }
