@@ -131,6 +131,8 @@ void main() {
     await tester.pump();
     expect(find.text('☐ '), findsOneWidget);
     await type(tester, 'Mua sữa');
+    await tester.ensureVisible(find.text('• Gạch đầu dòng'));
+    await tester.pump();
     await tester.tap(find.text('• Gạch đầu dòng'));
     await tester.pump();
     expect(find.byKey(const Key('quick-text')), findsOneWidget);
