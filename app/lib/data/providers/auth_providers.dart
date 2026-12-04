@@ -78,3 +78,6 @@ class AuthController extends Notifier<AuthUiState> {
 }
 
 final authControllerProvider = NotifierProvider<AuthController, AuthUiState>(AuthController.new);
+
+/// Người dùng đang đăng nhập để hiện ở màn Tài khoản. Khung tạm cho test đỏ.
+final currentAccountProvider = Provider<AuthUser?>((ref) => null);
