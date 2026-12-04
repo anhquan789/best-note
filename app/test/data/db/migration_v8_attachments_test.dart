@@ -32,6 +32,7 @@ void main() {
     await first.customStatement("INSERT INTO outbox (op_id, entity, entity_id, kind, payload, base_revision, created_at) VALUES ('op1', 'note', 'n1', 1, '{}', 1, 1)");
     await first.close();
     raw.execute('DROP TABLE note_attachments');
+    raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight'); // cột của v9: DB giả lập v7 chưa có
     raw.execute('PRAGMA user_version = 7');
     final db = AppDatabase(NativeDatabase.opened(raw, closeUnderlyingOnClose: closeRaw));
     addTearDown(db.close);
@@ -51,7 +52,7 @@ void main() {
     expect((e1.title, e1.tz, e1.revision), ('Họp tuần', 'Asia/Tokyo', 4));
     expect((await db.eventNotes.all()).single.noteId, 'n1');
     expect((await db.raw("select entity_id from outbox where op_id = 'op1'")).single['entity_id'], 'n1');
-    expect((await db.raw('pragma user_version')).first['user_version'], 8);
+    expect((await db.raw('pragma user_version')).first['user_version'], db.schemaVersion);
     expect(await db.raw('select * from note_attachments'), isEmpty);
     expect(await db.raw('pragma foreign_key_check'), isEmpty);
   });
@@ -85,7 +86,7 @@ void main() {
     final again = AppDatabase(NativeDatabase.opened(raw));
     addTearDown(again.close);
     expect((await again.attachments.forNote('n1')).single.id, 'a1');
-    expect((await again.raw('pragma user_version')).first['user_version'], 8);
+    expect((await again.raw('pragma user_version')).first['user_version'], again.schemaVersion);
   });
 
   group('drift_schema_v8.json khớp DB thật', () {
