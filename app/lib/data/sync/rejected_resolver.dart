@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
+
 import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
@@ -43,7 +46,9 @@ class RejectedResolver {
     }
   }
 
-  static String _line(DocBlock b) => b.kind == DocBlockKind.task ? '${b.done ? '☑' : '☐'} ${b.text}' : b.text;
+  /// Một dòng của bản nháp: việc có ☑/☐, bảng thì các ô (tab giữa ô), còn lại là chữ.
+  @visibleForTesting
+  static String lineOf(DocBlock b) => b.kind == DocBlockKind.task ? '${b.done ? '☑' : '☐'} ${b.text}' : b.plainText;
 
   Future<RejectedChange?> load(String opId) async {
     final op = await _op(opId);
@@ -61,7 +66,7 @@ class RejectedResolver {
       opId: opId,
       title: title.trim().isEmpty ? 'Thay đổi' : title.trim(),
       reason: op.lastError ?? '',
-      lines: [for (final b in doc?.blocks ?? const <DocBlock>[]) _line(b)],
+      lines: [for (final b in doc?.blocks ?? const <DocBlock>[]) lineOf(b)],
       canKeepAsNote: doc != null,
     );
   }

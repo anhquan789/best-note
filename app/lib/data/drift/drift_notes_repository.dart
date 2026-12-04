@@ -37,7 +37,7 @@ class DriftNotesRepository implements NotesRepository {
       );
 
   static String _preview(NoteRecord r) {
-    final text = r.doc.blocks.map((b) => b.text.trim()).where((t) => t.isNotEmpty).join(' ');
+    final text = r.doc.blocks.map((b) => b.plainText.replaceAll(RegExp(r'\s+'), ' ').trim()).where((t) => t.isNotEmpty).join(' ');
     final runes = text.runes.toList();
     return runes.length <= _previewMax ? text : '${String.fromCharCodes(runes.take(_previewMax))}…';
   }

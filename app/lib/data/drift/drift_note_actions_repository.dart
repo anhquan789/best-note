@@ -67,7 +67,7 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
           title: '${n.doc.title} (bản sao)',
           folderId: n.doc.folderId,
           revision: 1,
-          blocks: [for (final b in n.doc.blocks) DocBlock(id: newId(), kind: b.kind, text: b.text, done: b.done)],
+          blocks: [for (final b in n.doc.blocks) b.withId(newId())],
         );
         await db.notes.insert(NoteRecord(doc: doc, updatedAt: now().toUtc(), colorIndex: n.colorIndex, authorId: actorId(), tagIds: n.tagIds));
         await outbox?.record(entity: 'note', entityId: newNoteId, kind: OutboxKind.create, payload: documentPayload(doc), baseRevision: 0);
