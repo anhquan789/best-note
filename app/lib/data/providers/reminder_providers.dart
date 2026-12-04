@@ -10,7 +10,9 @@ import '../models/calendar_event.dart';
 import '../reminders/reminder_coordinator.dart';
 import '../reminders/reminder_permission.dart';
 import '../reminders/reminder_scheduler.dart';
+import '../models/day_task.dart';
 import 'calendar_providers.dart';
+import 'tasks_providers.dart';
 
 /// Cho phép dùng bản giả của bộ lập lịch/quyền thông báo: chỉ khi KHÔNG phải release. Bản release không được âm thầm dùng bản giả
 /// (thông báo sẽ không bao giờ hiện); cho tới khi có bản thật (TODO `flutter_local_notifications`), lời nhắc ở release báo "chưa khả dụng".
@@ -36,13 +38,13 @@ final remindersAvailableProvider = Provider<bool>((ref) => ref.watch(reminderCoo
 
 /// Nghe lịch và đồng bộ lịch nhắc mỗi khi sự kiện đổi (không làm gì khi lời nhắc chưa khả dụng).
 final reminderAutoSyncProvider = Provider<void>((ref) {
-  void run(AsyncValue<CalendarData> v) {
+  void run(AsyncValue<CalendarData> v, List<DayTask> tasks) {
     final data = v.asData?.value, coordinator = ref.read(reminderCoordinatorProvider);
     if (data == null || coordinator == null) return;
     // Lỗi của bộ lập lịch không được làm hỏng lịch: coordinator đã gom lỗi từng lần nhắc, đây chặn thêm lỗi bất ngờ.
-    unawaited(coordinator.sync(data.events, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider)).then<void>((_) {}, onError: (Object _) {}));
+    unawaited(coordinator.sync(data.events, tasks: tasks, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider)).then<void>((_) {}, onError: (Object _) {}));
   }
 
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.
-  run(ref.watch(calendarProvider));
-}, dependencies: [calendarProvider]);
+  run(ref.watch(calendarProvider), ref.watch(tasksProvider).asData?.value.tasks ?? const []);
+}, dependencies: [calendarProvider, tasksProvider]);

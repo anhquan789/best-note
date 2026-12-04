@@ -93,15 +93,17 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
           members: members,
           dueDate: timeMinutes == null ? day : null,
           dueUtc: timeMinutes == null ? null : utcFromWall(DateTime(day.year, day.month, day.day, timeMinutes ~/ 60, timeMinutes % 60), tz),
-          tz: timeMinutes == null ? null : tz);
+          tz: timeMinutes == null ? null : tz,
+          remindMinutes: remindMinutes);
     } on NoteTaskException catch (e) {
       throw TaskException(e.message);
     }
     final existing = _items.where((t) => t.noteId == doc.id && t.blockId == blockId).firstOrNull;
     if (existing == null) return _createDraft(built);
+    final remind = setRemind ? built.remindMinutes : existing.remindMinutes;
     final next = built.hasTime
-        ? DayTask.timed(id: existing.id, title: built.title, dueUtc: built.dueUtc!, tz: built.tz!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId)
-        : DayTask.dated(id: existing.id, title: built.title, dueDate: built.dueDate!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId);
+        ? DayTask.timed(id: existing.id, title: built.title, dueUtc: built.dueUtc!, tz: built.tz!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId, remindMinutes: remind)
+        : DayTask.dated(id: existing.id, title: built.title, dueDate: built.dueDate!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId, remindMinutes: remind);
     return _edit(existing.id, (_) => next);
   }
 
