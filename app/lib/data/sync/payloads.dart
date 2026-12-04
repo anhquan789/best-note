@@ -2,6 +2,7 @@ import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
 import '../models/folder.dart';
+import '../models/note_attachment.dart';
 import '../models/note_document.dart';
 import '../models/note_template.dart';
 import '../models/tag.dart';
@@ -67,3 +68,5 @@ Map<String, Object?> templatePayload(NoteTemplate t, {int? index}) => {
 String eventNoteKey(EventNoteLink l) => '${l.eventId}|${l.occurrenceStartUtc?.toUtc().millisecondsSinceEpoch ?? 'series'}';
 
 Map<String, Object?> eventNotePayload(EventNoteLink l) => {'eventId': l.eventId, 'occurrenceUtc': l.occurrenceStartUtc == null ? null : _utc(l.occurrenceStartUtc!), 'noteId': l.noteId};
+
+Map<String, Object?> attachmentPayload(NoteAttachment a) => {'id': a.id, 'noteId': a.noteId, 'name': a.name, 'sizeBytes': a.sizeBytes, 'addedBy': a.addedBy};
