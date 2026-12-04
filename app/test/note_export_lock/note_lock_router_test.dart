@@ -48,7 +48,7 @@ void main() {
   testWidgets('ghi chú khóa chưa mở: đi thẳng tới màn con bị đưa về màn khóa của ghi chú', (tester) async {
     final c = await pumpApp(tester);
     c.read(noteLockSettingsProvider.notifier).set('n1', const NoteLockSettings(enabled: true));
-    for (final sub in ['export', 'find', 'versions', 'links', 'checkdue', 'attachments']) {
+    for (final sub in ['export', 'find', 'versions', 'links', 'checkdue', 'attachments', 'access']) {
       await go(tester, c, '/notes/edit/n1/$sub');
       expect(path(c), '/notes/edit/n1', reason: sub);
       expect(find.byKey(const Key('note-lock-cover')), findsOneWidget, reason: sub);

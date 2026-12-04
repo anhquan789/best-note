@@ -27,6 +27,9 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../core/utils/attachment_rules.dart';
 import '../../data/providers/attachments_providers.dart';
 import 'editor_strings.dart';
+import 'event_note_header.dart';
+import 'event_note_strings.dart';
+import '../../data/notes/editor_failure.dart';
 import 'note_versions_strings.dart';
 import 'note_checkdue_strings.dart';
 import 'note_export_strings.dart';
@@ -390,21 +393,32 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     if (st.isLoading && !st.hasValue) {
       body = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (st.hasError && !st.hasValue) {
-      final e = st.error;
-      final noAccess = e is DocumentException && e.noAccess;
-      body = noAccess
-          ? StateBlock(
-              art: const ToneArt(icon: 'lock', tone: NoteTone.warn),
-              title: 'Bạn không có quyền xem ghi chú này',
-              text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.',
-              actions: [PillButton(label: 'Về danh sách ghi chú', kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))],
-            )
-          : StateBlock(
-              art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: 'Chưa mở được ghi chú',
-              text: e is DocumentException ? e.message : 'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.',
-              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args)))],
-            );
+      final e = st.error!;
+      final failure = classifyEditorFailure(e, offline: offline);
+      body = switch (failure) {
+        EditorFailure.noAccess => StateBlock(
+            art: const ToneArt(icon: 'lock', tone: NoteTone.warn),
+            title: 'Bạn không có quyền xem ghi chú này',
+            text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.',
+            actions: [PillButton(label: 'Về danh sách ghi chú', kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))],
+          ),
+        EditorFailure.notDownloaded => StateBlock(
+            key: const Key('editor-not-downloaded'),
+            art: const ToneArt(icon: 'cloud_off', tone: NoteTone.warn),
+            title: EventNoteStrings.offlineTitle,
+            text: EventNoteStrings.offlineText,
+            actions: [
+              PillButton(label: EventNoteStrings.offlineAction, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args))),
+              PillButton(label: EventNoteStrings.offlineBack, kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes')),
+            ],
+          ),
+        EditorFailure.generic => StateBlock(
+            art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+            title: 'Chưa mở được ghi chú',
+            text: e is DocumentException ? e.message : 'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.',
+            actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args)))],
+          ),
+      };
     }
 
     final state = st.asData?.value;
@@ -460,6 +474,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     }
 
     List<Widget> headOf(NoteDocument doc) => [
+        if (state?.persisted ?? false) EventNoteHeader(noteId: widget.args.noteId),
         if (stats != null) _ReadBadges(stats: stats),
         if (state?.persisted ?? false) _AttachChips(noteId: widget.args.noteId, hasTasks: doc.blocks.any((b) => b.kind == DocBlockKind.task)),
         if (doc.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
