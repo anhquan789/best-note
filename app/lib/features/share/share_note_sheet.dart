@@ -67,7 +67,9 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
   }
 
   Future<void> _copy(ShareLink link) async {
-    await Clipboard.setData(ClipboardData(text: link.url(ref.read(shareHostProvider))));
+    final host = ref.read(shareHostProvider);
+    if (host == null) return;
+    await Clipboard.setData(ClipboardData(text: link.url(host)));
     if (!mounted) return;
     setState(() => _copied = true);
     _toast(ShareStrings.copiedToast);
@@ -95,7 +97,18 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     });
 
     Widget body;
-    if (share.isLoading && !share.hasValue) {
+    if (host == null) {
+      // Flavor chưa có tên miền chia sẻ (prod): không tạo hay hiện liên kết nào.
+      body = KeyedSubtree(
+        key: const Key('share-unavailable'),
+        child: StateBlock(
+          art: const ToneArt(icon: 'link', tone: NoteTone.neutral),
+          title: ShareStrings.sheetTitle,
+          text: ShareStrings.unavailableText,
+          actions: [PillButton(label: ShareStrings.close, kind: BtnKind.tonal, expand: false, onTap: () => Navigator.of(context).pop())],
+        ),
+      );
+    } else if (share.isLoading && !share.hasValue) {
       body = Semantics(label: ShareStrings.loading, child: const Padding(padding: EdgeInsets.symmetric(vertical: 24), child: Center(child: CircularProgressIndicator())));
     } else if (share.hasError && !share.hasValue) {
       body = StateBlock(

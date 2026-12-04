@@ -14,10 +14,10 @@ final shareRepositoryProvider = Provider<ShareRepository>((ref) {
 });
 
 /// Tên miền của liên kết chia sẻ theo flavor (AppEnv).
-final shareHostProvider = Provider<String>((ref) => ref.watch(appEnvProvider).shareHost);
+final shareHostProvider = Provider<String?>((ref) => ref.watch(appEnvProvider).shareHost);
 
-/// Khung tạm cho test đỏ: luôn true.
-final shareAvailableProvider = Provider<bool>((ref) => true);
+/// Chia sẻ bằng liên kết chỉ dùng được khi flavor có tên miền (prod chưa có thì ẩn).
+final shareAvailableProvider = Provider<bool>((ref) => ref.watch(shareHostProvider) != null);
 
 /// Trạng thái chia sẻ của một ghi chú. Bật/tắt công khai và tạo liên kết kiểm quyền và mạng ngay trong notifier;
 /// lỗi thì giữ nguyên trạng thái cũ (không lạc quan vì bật công khai là quyết định nhạy cảm, chờ máy chủ xác nhận).

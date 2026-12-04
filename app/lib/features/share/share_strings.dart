@@ -28,6 +28,7 @@ abstract final class ShareStrings {
   static const send = 'Gửi…';
   static const soon = 'Bảng chia sẻ của hệ điều hành sẽ có ở bước sau';
   static const noLinkYet = 'Chưa có liên kết — cần mạng để tạo';
+  static const unavailableText = 'Chia sẻ bằng liên kết chưa khả dụng ở bản này.';
   static const offlineNoLink = 'Ngoại tuyến — cần mạng để tạo liên kết cho ghi chú này.';
   static const offlineHasLink = 'Ngoại tuyến — liên kết đã tạo sẵn vẫn chia sẻ được.';
   static const needNetPublic = 'Cần mạng để bật liên kết công khai';
