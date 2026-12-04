@@ -1,5 +1,7 @@
 // Khóa từng ghi chú (SCR-NOTE-LOCK, Gói WP-05). Logic thuần; xác thực qua [AppLockService] (sinh trắc học / mã thiết bị).
 
+import 'dart:convert';
+
 import 'app_lock.dart';
 
 /// Khóa lại sau bao lâu kể từ lúc mở khóa: ngay (khi rời ghi chú hoặc app vào nền), 1 phút, 5 phút.
@@ -18,20 +20,38 @@ class NoteLockSettings {
   final bool enabled, hidePreview;
   final NoteRelock relock;
 
-  NoteLockSettings copyWith({bool? enabled, bool? hidePreview, NoteRelock? relock}) => this;
-  Map<String, Object?> toJson() => const {};
+  NoteLockSettings copyWith({bool? enabled, bool? hidePreview, NoteRelock? relock}) => NoteLockSettings(enabled: enabled ?? this.enabled, hidePreview: hidePreview ?? this.hidePreview, relock: relock ?? this.relock);
+  Map<String, Object?> toJson() => {'enabled': enabled, 'hidePreview': hidePreview, 'relock': relock.name};
 
   @override
-  bool operator ==(Object other) => false;
+  bool operator ==(Object other) => other is NoteLockSettings && other.enabled == enabled && other.hidePreview == hidePreview && other.relock == relock;
   @override
-  int get hashCode => 0;
+  int get hashCode => Object.hash(enabled, hidePreview, relock);
 }
 
 /// Đọc cấu hình từ JSON đã lưu; hỏng/thiếu/sai kiểu thì trả mặc định (chưa khóa).
-NoteLockSettings decodeNoteLock(Object? raw) => const NoteLockSettings(enabled: true);
+NoteLockSettings decodeNoteLock(Object? raw) {
+  if (raw is! Map) return const NoteLockSettings();
+  return NoteLockSettings(
+    enabled: raw['enabled'] == true,
+    hidePreview: raw['hidePreview'] is bool ? raw['hidePreview'] as bool : true,
+    relock: NoteRelock.values.where((r) => r.name == raw['relock']).firstOrNull ?? NoteRelock.oneMinute,
+  );
+}
 
-String encodeNoteLocks(Map<String, NoteLockSettings> all) => '';
-Map<String, NoteLockSettings> decodeNoteLocks(String? raw) => const {};
+/// Chỉ lưu các ghi chú đang bật khóa.
+String encodeNoteLocks(Map<String, NoteLockSettings> all) => jsonEncode({for (final e in all.entries) if (e.value.enabled) e.key: e.value.toJson()});
+
+Map<String, NoteLockSettings> decodeNoteLocks(String? raw) {
+  if (raw == null) return const {};
+  try {
+    final v = jsonDecode(raw);
+    if (v is! Map) return const {};
+    return {for (final e in v.entries) if (e.key is String && decodeNoteLock(e.value).enabled) e.key as String: decodeNoteLock(e.value)};
+  } catch (_) {
+    return const {};
+  }
+}
 
 /// Phiên mở khóa các ghi chú. Chỉ [AuthOutcome.success] mới mở; hủy/không hỗ trợ/lỗi plugin đều GIỮ KHÓA. Sai [maxAttempts] lần liên tiếp thì chờ [cooldown].
 class NoteLockSession {
@@ -42,13 +62,56 @@ class NoteLockSession {
   static const maxAttempts = 3;
   static const cooldown = Duration(seconds: 30);
 
-  bool isLocked(String noteId, NoteLockSettings s) => false;
-  DateTime? retryAfter(String noteId) => null;
-  Future<UnlockResult> unlock(String noteId, NoteLockSettings s, {String reason = ''}) async => UnlockResult.failed;
+  final _unlockedAt = <String, DateTime>{};
+  final _failed = <String, int>{};
+  final _retryAfter = <String, DateTime>{};
+
+  bool isLocked(String noteId, NoteLockSettings s) {
+    if (!s.enabled) return false;
+    final at = _unlockedAt[noteId];
+    if (at == null) return true;
+    if (s.relock == NoteRelock.immediately) return false;
+    final elapsed = now().difference(at);
+    return elapsed.isNegative || elapsed >= s.relock.duration;
+  }
+
+  DateTime? retryAfter(String noteId) => _retryAfter[noteId];
+
+  Future<UnlockResult> unlock(String noteId, NoteLockSettings s, {String reason = ''}) async {
+    if (!s.enabled) return UnlockResult.success;
+    final until = _retryAfter[noteId];
+    if (until != null && now().isBefore(until)) return UnlockResult.tooManyAttempts;
+    AuthOutcome out;
+    try {
+      out = await service.authenticate(reason);
+    } catch (_) {
+      out = AuthOutcome.failed;
+    }
+    switch (out) {
+      case AuthOutcome.success:
+        _unlockedAt[noteId] = now();
+        _failed.remove(noteId);
+        _retryAfter.remove(noteId);
+        return UnlockResult.success;
+      case AuthOutcome.cancelled:
+        return UnlockResult.cancelled;
+      case AuthOutcome.unavailable:
+        return UnlockResult.unavailable;
+      case AuthOutcome.failed:
+        final n = (_failed[noteId] ?? 0) + 1;
+        _failed[noteId] = n;
+        if (n >= maxAttempts) _retryAfter[noteId] = now().add(cooldown);
+        return UnlockResult.failed;
+    }
+  }
 
   /// Khóa lại ngay ghi chú này (rời màn hình ghi chú).
-  void lockNow(String noteId) {}
+  void lockNow(String noteId) => _unlockedAt.remove(noteId);
 
   /// App vào nền: khóa lại các ghi chú cấu hình "Ngay".
-  void onBackgrounded(Map<String, NoteLockSettings> all) {}
+  void onBackgrounded(Map<String, NoteLockSettings> all) {
+    for (final e in all.entries) {
+      if (e.value.relock == NoteRelock.immediately) _unlockedAt.remove(e.key);
+    }
+  }
 }

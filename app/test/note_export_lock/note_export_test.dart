@@ -42,7 +42,7 @@ void main() {
       expect(exportFileName('???***', NoteExportFormat.text), 'ghi-chu.txt');
     });
     test('quá dài thì cắt ở maxLength, không để gạch nối ở cuối', () {
-      final name = exportFileName('a' * 50 + ' ' + 'b' * 50, NoteExportFormat.markdown, maxLength: 52);
+      final name = exportFileName('${'a' * 50} ${'b' * 50}', NoteExportFormat.markdown, maxLength: 52);
       expect(name.endsWith('-.md'), isFalse);
       expect(name.length, lessThanOrEqualTo(52 + 3));
       expect(name.endsWith('.md'), isTrue);
