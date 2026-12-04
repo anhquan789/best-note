@@ -1,4 +1,5 @@
 import '../../core/models/workspace_role.dart';
+import '../../core/state/app_state.dart' show WorkspaceRolePermissions;
 
 /// Thao tác trên một ghi chú trong danh sách (SCR-NOTE-ACTIONS). Quyền thật phải do Security Rules thực thi;
 /// [NoteActionPermissions] chỉ để ẩn/khóa nút ở giao diện.
@@ -35,9 +36,9 @@ class NoteActionException implements Exception {
 class NoteActionPermissions {
   const NoteActionPermissions(this.role);
   final WorkspaceRole role;
-  bool get canPin => throw UnimplementedError();
-  bool get canMove => throw UnimplementedError();
-  bool get canTag => throw UnimplementedError();
-  bool get canDuplicate => throw UnimplementedError();
-  bool get canDelete => throw UnimplementedError();
+  bool get canPin => true;
+  bool get canMove => role.canEdit;
+  bool get canTag => role.canEdit;
+  bool get canDuplicate => role.canEdit;
+  bool get canDelete => role.canEdit;
 }
