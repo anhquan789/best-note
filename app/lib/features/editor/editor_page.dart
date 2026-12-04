@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../core/widgets/share_note_sheet.dart';
 import '../../core/widgets/share_strings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -15,6 +17,9 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/editor_providers.dart';
+import '../../data/providers/sync_providers.dart';
+import '../../data/sync/rejected_resolver.dart';
+import 'editor_strings.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../data/models/day_task.dart';
 import '../../data/models/member.dart';
@@ -152,6 +157,11 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     }
   }
 
+  Future<void> _copyDraft(RejectedChange c) async {
+    await Clipboard.setData(ClipboardData(text: c.lines.join('\n')));
+    if (mounted) _toast(EditorStrings.draftCopied);
+  }
+
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
   void _focusLater(String id) => WidgetsBinding.instance.addPostFrameCallback((_) => _nodes[id]?.requestFocus());
@@ -168,6 +178,8 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     final members = ref.watch(membersProvider).asData?.value ?? const <Member>[];
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
+    // Quyền bị hạ lúc ngoại tuyến: thao tác sửa bị từ chối, bản nháp vẫn giữ trên máy.
+    final rejected = widget.args.isNew ? null : ref.watch(noteRejectedProvider(widget.args.noteId)).asData?.value;
     // Ghi chú đổi (tích/đổi chữ) thì kéo trạng thái về các việc đã giao từ nó (chỉ khi danh sách việc đã tải).
     ref.listen(editorProvider(widget.args), (prev, next) {
       final d = next.asData?.value.doc;
@@ -216,15 +228,17 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         child: SafeArea(
           bottom: false,
           child: Column(children: [
-            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? EditorStrings.chipCommenter : EditorStrings.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
             if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng', warn: true),
-            if (doc != null && !canEdit) const _Banner(icon: 'lock', text: 'Bạn chỉ có quyền đọc ghi chú này: xem được nhưng không sửa.'),
+            if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? EditorStrings.bannerCommenter : EditorStrings.bannerViewer),
             Expanded(
               child: body != null
                   ? SingleChildScrollView(child: body)
                   : SingleChildScrollView(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                      child: Container(
+                      child: Column(children: [
+                        if (!canEdit && !widget.args.isNew && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
+                        Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
@@ -258,9 +272,11 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                                 notifier.toggleDone(b.id);
                               },
                               onEnter: () => _focusLater(notifier.insertAfter(b.id, DocBlockKind.task)),
+                              onBlocked: () => _toast(EditorStrings.checkBlocked),
                             ),
                         ]),
                       ),
+                      ]),
                     ),
             ),
             if (doc != null && canEdit)
@@ -282,10 +298,13 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict, this.onShare});
+  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict, this.onShare, this.roleChip});
   final String title;
   final SaveStatus? status;
   final VoidCallback onBack, onRetry, onConflict;
+
+  /// Nhãn quyền khi chỉ đọc ("Chỉ xem" / "Chỉ bình luận"); null khi sửa được.
+  final String? roleChip;
 
   /// null = chưa chia sẻ được (ghi chú mới chưa lưu).
   final VoidCallback? onShare;
@@ -306,6 +325,7 @@ class _Header extends StatelessWidget {
           ),
         ),
         Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
+        if (roleChip != null) _RoleChip(label: roleChip!),
         if (status != null) _SavePill(status: status!, onRetry: onRetry, onConflict: onConflict),
         if (onShare != null)
           Semantics(
@@ -318,6 +338,61 @@ class _Header extends StatelessWidget {
             ),
           ),
       ]),
+    );
+  }
+}
+
+/// Thẻ "thay đổi bị từ chối" khi quyền bị hạ lúc ngoại tuyến: liệt kê bản nháp còn trên máy, cho sao chép và xem chi tiết.
+class _RejectedCard extends StatelessWidget {
+  const _RejectedCard({required this.change, required this.onCopy, required this.onDetails});
+  final RejectedChange change;
+  final VoidCallback onCopy, onDetails;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: AppTokens.s4),
+      padding: const EdgeInsets.all(AppTokens.s4),
+      decoration: BoxDecoration(color: t.dangerSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          AppIcon.sm('alert', color: t.danger),
+          const SizedBox(width: AppTokens.s2),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Semantics(header: true, child: Text(EditorStrings.rejectedTitle, style: ts(t.danger, 16, w: FontWeight.w800, h: 1.3))),
+              Text(EditorStrings.rejectedText, style: ts(t.ink2, 14, h: 1.45)),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: AppTokens.s3),
+        Text(EditorStrings.draftCaption, style: ts(t.ink3, 12, w: FontWeight.w700)),
+        const SizedBox(height: AppTokens.s1),
+        for (final l in change.lines) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s1), child: Text(l, style: ts(t.ink, 14, h: 1.45))),
+        const SizedBox(height: AppTokens.s2),
+        Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+          PillButton(label: EditorStrings.copyDraft, kind: BtnKind.tonal, leading: 'copy', expand: false, small: true, height: AppTokens.touch, onTap: onCopy),
+          PillButton(label: EditorStrings.rejectedDetails, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: onDetails),
+        ]),
+      ]),
+    );
+  }
+}
+
+class _RoleChip extends StatelessWidget {
+  const _RoleChip({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      margin: const EdgeInsets.only(right: 4),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
+      decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(label, style: ts(t.ink2, 12, w: FontWeight.w700))]),
     );
   }
 }
@@ -403,7 +478,7 @@ class _Progress extends StatelessWidget {
 }
 
 class _BlockRow extends StatelessWidget {
-  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign});
+  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, required this.onBlocked, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign});
   final DocBlock block;
 
   /// Việc đã giao từ khối này (nếu có), thành viên để hiện người nhận, và nút giao việc (null = không có quyền / không phải khối việc).
@@ -416,7 +491,7 @@ class _BlockRow extends StatelessWidget {
   final FocusNode node;
   final bool canEdit;
   final ValueChanged<String> onChanged;
-  final VoidCallback onToggle, onEnter;
+  final VoidCallback onToggle, onEnter, onBlocked;
 
   @override
   Widget build(BuildContext context) {
@@ -454,7 +529,7 @@ class _BlockRow extends StatelessWidget {
               label: block.done ? 'Bỏ tích việc' : 'Tích hoàn thành việc',
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: canEdit ? onToggle : null,
+                onTap: canEdit ? onToggle : onBlocked,
                 child: SizedBox(
                   width: AppTokens.touch,
                   height: AppTokens.touch,
