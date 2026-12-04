@@ -1,5 +1,8 @@
 // Tìm trong một ghi chú (SCR-NOTE-FIND, Gói WP-03). Logic thuần: tìm theo khối, nhảy giữa kết quả.
 
+import 'search_ranges.dart';
+import 'text_fold.dart';
+
 class FindBlock {
   const FindBlock(this.id, this.text);
   final String id, text;
@@ -14,7 +17,33 @@ class FindMatch {
 
 /// Các chỗ khớp của [query] theo thứ tự khối rồi vị trí. Mặc định bỏ dấu, không phân biệt hoa/thường, toàn/bán chiều (như tìm ghi chú);
 /// [matchCase] = so khớp nguyên văn (phân biệt hoa/thường và dấu). Tối đa [limit] kết quả.
-List<FindMatch> findInNote(List<FindBlock> blocks, String query, {bool matchCase = false, int limit = 500}) => const [];
+List<FindMatch> findInNote(List<FindBlock> blocks, String query, {bool matchCase = false, int limit = 500}) {
+  if (query.isEmpty) return const [];
+  final term = matchCase ? query : foldText(query).text;
+  if (term.isEmpty) return const [];
+  final out = <FindMatch>[];
+  for (final b in blocks) {
+    if (out.length >= limit) break;
+    final room = limit - out.length;
+    final ranges = matchCase ? _exact(b.text, term, room) : findRanges(foldText(b.text), term, limit: room);
+    for (final r in ranges) {
+      out.add(FindMatch(b.id, r.$1, r.$2));
+    }
+  }
+  return out;
+}
+
+List<(int, int)> _exact(String text, String term, int limit) {
+  final out = <(int, int)>[];
+  var i = 0;
+  while (out.length < limit) {
+    final idx = text.indexOf(term, i);
+    if (idx < 0) break;
+    out.add((idx, idx + term.length));
+    i = idx + term.length;
+  }
+  return out;
+}
 
 /// Chỉ số kết quả kế tiếp ([delta] = +1) hoặc trước ([delta] = -1), vòng tròn; 0 khi không có kết quả.
-int stepMatch(int current, int count, int delta) => 0;
+int stepMatch(int current, int count, int delta) => count <= 0 ? 0 : ((current + delta) % count + count) % count;

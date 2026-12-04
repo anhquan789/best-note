@@ -21,17 +21,43 @@ class CollapseModel {
   final List<CollapseSection> sections;
 }
 
-CollapseModel collapseModelOf(List<CollapseBlock> blocks) => const CollapseModel(preface: [], sections: []);
+CollapseModel collapseModelOf(List<CollapseBlock> blocks) {
+  final preface = <String>[];
+  final sections = <CollapseSection>[];
+  String? headingId, title;
+  var body = <String>[];
+  void close() {
+    if (headingId != null) sections.add(CollapseSection(headingId: headingId, title: title!, bodyIds: body));
+    body = <String>[];
+  }
+
+  for (final b in blocks) {
+    if (b.isHeading) {
+      close();
+      headingId = b.id;
+      title = b.text.trim();
+    } else if (headingId == null) {
+      preface.add(b.id);
+    } else {
+      body.add(b.id);
+    }
+  }
+  close();
+  return CollapseModel(preface: preface, sections: sections);
+}
 
 /// Đảo trạng thái gập của mục [headingId].
-Set<String> toggleSection(Set<String> collapsed, String headingId) => collapsed;
+Set<String> toggleSection(Set<String> collapsed, String headingId) => collapsed.contains(headingId) ? ({...collapsed}..remove(headingId)) : {...collapsed, headingId};
 
-Set<String> collapseAll(CollapseModel m) => const {};
+Set<String> collapseAll(CollapseModel m) => {for (final s in m.sections) s.headingId};
 
-Set<String> expandAll() => const {};
+Set<String> expandAll() => <String>{};
 
 /// Bỏ các mã không còn là tiêu đề (tiêu đề bị xóa/đổi thành đoạn) khỏi trạng thái đã lưu.
-Set<String> pruneCollapsed(Set<String> collapsed, CollapseModel m) => collapsed;
+Set<String> pruneCollapsed(Set<String> collapsed, CollapseModel m) {
+  final ids = {for (final s in m.sections) s.headingId};
+  return {for (final id in collapsed) if (ids.contains(id)) id};
+}
 
 /// Số khối bị ẩn của mục khi đang gập (0 khi mở).
-int hiddenCount(CollapseSection s, Set<String> collapsed) => 0;
+int hiddenCount(CollapseSection s, Set<String> collapsed) => collapsed.contains(s.headingId) ? s.bodyIds.length : 0;
