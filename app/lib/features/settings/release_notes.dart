@@ -6,15 +6,13 @@ class ReleaseNote {
   final List<String> items;
 }
 
-/// Mới nhất đứng đầu. Nội dung do chủ dự án chỉnh khi phát hành thật.
+/// Mới nhất đứng đầu. Chỉ ghi chức năng chạy được ở bản phát hành (không bịa lịch sử, không khoe tính năng chưa nối).
+/// Ngày 0.1.0 là ngày mở PR release v0.1.0. Thêm bản mới khi Tech Lead phát hành.
 final List<ReleaseNote> releaseNotes = [
-  ReleaseNote(version: '1.0.0', date: DateTime(2026, 12, 4), items: const [
-    'Lịch tháng, tuần, ngày và danh sách; chọn ngày đầu tuần và giờ 12/24.',
+  ReleaseNote(version: '0.1.0', date: DateTime(2026, 12, 3), items: const [
+    'Lịch tháng, tuần, ngày và danh sách; chọn ngày đầu tuần, giờ 12/24 và hiện số tuần.',
+    'Tạo nhanh sự kiện với thời lượng mặc định tùy chọn.',
     'Ghi chú, thư mục, thẻ, thùng rác và tìm kiếm.',
-    'Khóa ứng dụng bằng sinh trắc học và tiết kiệm dữ liệu khi đồng bộ.',
     'Cỡ chữ lớn hơn và giao diện sáng/tối.',
-  ]),
-  ReleaseNote(version: '0.9.0', date: DateTime(2026, 11, 20), items: const [
-    'Bản thử nghiệm đầu tiên: không gian làm việc, ghi chú và sự kiện.',
   ]),
 ];
