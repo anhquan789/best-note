@@ -151,6 +151,10 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     return _applyScoped(before, change, 'Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.');
   }
 
+  /// Hoàn tác [deleteScoped]: đưa chuỗi [before] về như trước khi xóa theo [change].
+  /// Liên kết sự kiện ⇄ ghi chú đã bị gỡ khi xóa không được khôi phục (giống [restore]).
+  Future<void> restoreScoped(CalendarEvent before, ScopedChange change) async => throw UnimplementedError();
+
   Future<ScopedChange> _applyScoped(CalendarEvent before, ScopedChange change, String failure) async {
     final data = state.asData!.value;
     final ids = {for (final e in change.upserts) e.id};
