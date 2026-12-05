@@ -1,49 +1,73 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/providers/scoped_settings_providers.dart';
+import '../../data/settings/layout_class.dart';
 import '../theme/tokens.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/app_widgets.dart' show ts;
 
-/// Khung 3 tab đáy theo prototype (`.navbar`): nền surface, viền trên 1px,
-/// mỗi mục cao 56, "viên" 64×32 bo 16 đổi màu primary-soft khi chọn.
-class AppShell extends StatelessWidget {
+/// Khung điều hướng theo prototype (`.navbar`): 3 hoặc 4 mục (cài đặt "Bố cục"), thanh ĐÁY khi cửa sổ hẹp (Compact) và thanh BÊN
+/// khi rộng (Medium/Expanded, ví dụ máy bảng hay xoay ngang). Mỗi mục cao ≥ 56, "viên" 64×32 bo 16 đổi màu primary-soft khi chọn.
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell, this.hideNav = false});
 
   final StatefulNavigationShell shell;
 
-  /// Ẩn thanh tab đáy cho các màn toàn trang đẩy lên trên một tab.
+  /// Ẩn thanh điều hướng cho các màn toàn trang đẩy lên trên một tab.
   final bool hideNav;
 
-  static const _items = [
-    ('notes', 'Ghi chú'),
-    ('calendar', 'Lịch'),
-    ('settings', 'Cài đặt'),
-  ];
+  static const _labels = {'notes': 'Ghi chú', 'calendar': 'Lịch', 'notifications': 'Thông báo', 'settings': 'Cài đặt'};
+  static const _icons = {'notes': 'notes', 'calendar': 'calendar', 'notifications': 'bell', 'settings': 'settings'};
+  static const _branch = {'notes': 0, 'calendar': 1, 'settings': 2};
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
+    final ids = navItemIds(ref.watch(navItemCountProvider));
+    final side = navAtSide(layoutClassFor(MediaQuery.sizeOf(context).width));
+    final current = _branch.entries.firstWhere((e) => e.value == shell.currentIndex, orElse: () => const MapEntry('notes', 0)).key;
+
+    Widget item(String id) => _NavItem(
+          icon: _icons[id]!,
+          label: _labels[id]!,
+          active: id == current,
+          onTap: () {
+            final branch = _branch[id];
+            if (branch == null) {
+              context.push('/notifications');
+            } else {
+              shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
+            }
+          },
+        );
+
+    if (side && !hideNav) {
+      return Scaffold(
+        backgroundColor: t.bg,
+        body: Row(children: [
+          Container(
+            width: 96,
+            decoration: BoxDecoration(color: t.surface, border: Border(right: BorderSide(color: t.line))),
+            child: SafeArea(
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [for (final id in ids) item(id)]),
+            ),
+          ),
+          Expanded(child: shell),
+        ]),
+      );
+    }
     return Scaffold(
       backgroundColor: t.bg,
       body: shell,
-      bottomNavigationBar: hideNav ? null : Container(
-        decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
-        padding: EdgeInsets.fromLTRB(0, 6, 0, 6 + MediaQuery.paddingOf(context).bottom),
-        child: Row(
-          children: [
-            for (var i = 0; i < _items.length; i++)
-              Expanded(
-                child: _NavItem(
-                  icon: _items[i].$1,
-                  label: _items[i].$2,
-                  active: shell.currentIndex == i,
-                  onTap: () => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-                ),
-              ),
-          ],
-        ),
-      ),
+      bottomNavigationBar: hideNav
+          ? null
+          : Container(
+              decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
+              padding: EdgeInsets.fromLTRB(0, 6, 0, 6 + MediaQuery.paddingOf(context).bottom),
+              child: Row(children: [for (final id in ids) Expanded(child: item(id))]),
+            ),
     );
   }
 }

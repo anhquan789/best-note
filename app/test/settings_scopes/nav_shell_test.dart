@@ -79,7 +79,7 @@ void main() {
     await open(tester, size: const Size(900, 600));
     expect(tester.takeException(), isNull);
     expect(tester.getCenter(find.text('Lịch')).dx, lessThan(150));
-    expect(tester.getCenter(find.text('trang notes')).dx, greaterThan(150));
+    expect(tester.getTopLeft(find.text('trang notes')).dx, greaterThanOrEqualTo(96), reason: 'nội dung bắt đầu sau thanh bên');
   });
 
   testWidgets('xoay màn hình giữa chừng: đổi từ đáy sang bên mà không mất tab đang mở', (tester) async {
