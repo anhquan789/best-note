@@ -111,7 +111,8 @@ void main() {
   group('tải sẵn để dùng ngoại tuyến', () {
     test('mặc định: chưa chọn không gian nào, 3 tháng', () {
       final p = readOfflinePrefs(const ScopedValues());
-      expect((p.workspaceIds, p.months), (<String>[], 3));
+      expect(p.workspaceIds, isEmpty);
+      expect(p.months, 3);
     });
     test('số tháng chỉ nhận 1, 3, 6, 12; giá trị khác về gần nhất (hòa chọn lớn hơn)', () {
       expect([for (final m in [-5, 0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 24]) snapMonths(m)], [1, 1, 1, 3, 3, 3, 6, 6, 6, 12, 12, 12, 12]);
@@ -119,7 +120,8 @@ void main() {
     test('ghi rồi đọc lại; ghi số tháng lạ thì lưu số hợp lệ', () {
       final v = writeOfflinePrefs(const ScopedValues(), const OfflinePrefs(workspaceIds: ['w1', 'w2'], months: 5));
       final p = readOfflinePrefs(v);
-      expect((p.workspaceIds, p.months), (['w1', 'w2'], 6));
+      expect(p.workspaceIds, ['w1', 'w2']);
+      expect(p.months, 6);
     });
     test('là cài đặt của MÁY: không phụ thuộc không gian đang mở', () {
       final v = writeOfflinePrefs(const ScopedValues(), const OfflinePrefs(workspaceIds: ['w1'], months: 12));

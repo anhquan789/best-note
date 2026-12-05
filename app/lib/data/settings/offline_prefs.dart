@@ -10,11 +10,39 @@ class OfflinePrefs {
 }
 
 /// Số tháng hợp lệ gần nhất (hòa thì chọn lớn hơn).
-int snapMonths(int m) => throw UnimplementedError();
+int snapMonths(int m) {
+  var best = offlineMonthChoices.first;
+  for (final c in offlineMonthChoices) {
+    final dc = (c - m).abs(), db = (best - m).abs();
+    if (dc < db || (dc == db && c > best)) best = c;
+  }
+  return best;
+}
 
-OfflinePrefs readOfflinePrefs(ScopedValues v) => throw UnimplementedError();
+OfflinePrefs readOfflinePrefs(ScopedValues v) => OfflinePrefs(
+  workspaceIds: List<String>.from(v.valueOf(defOfflineWorkspaces) as List),
+  months: v.valueOf(defOfflineMonths) as int,
+);
 
-ScopedValues writeOfflinePrefs(ScopedValues v, OfflinePrefs p) => throw UnimplementedError();
+ScopedValues writeOfflinePrefs(ScopedValues v, OfflinePrefs p) => v
+    .set(defOfflineWorkspaces, p.workspaceIds)
+    .set(defOfflineMonths, snapMonths(p.months));
 
 /// Bật/tắt giữ sẵn một không gian. Mã không có trong [known] bị bỏ qua; kết quả không trùng và giữ thứ tự thêm.
-OfflinePrefs toggleOfflineWorkspace(OfflinePrefs p, String id, {required Set<String> known}) => throw UnimplementedError();
+OfflinePrefs toggleOfflineWorkspace(
+  OfflinePrefs p,
+  String id, {
+  required Set<String> known,
+}) {
+  if (!known.contains(id)) return p;
+  final has = p.workspaceIds.contains(id);
+  return OfflinePrefs(
+    workspaceIds: has
+        ? [
+            for (final w in p.workspaceIds)
+              if (w != id) w,
+          ]
+        : [...p.workspaceIds, id],
+    months: p.months,
+  );
+}
