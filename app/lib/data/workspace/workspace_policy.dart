@@ -66,14 +66,18 @@ bool canRemoveMember(WorkspaceRole actor, String meId, Member target, List<Membe
 }
 
 class WorkspaceSummary {
-  const WorkspaceSummary({required this.id, required this.name, required this.initial, required this.colorIndex, required this.role, this.unread = 0, this.removed = false});
+  const WorkspaceSummary({required this.id, required this.name, required this.initial, required this.colorIndex, required this.role, this.unread = 0, this.removed = false, this.deletionUndoUntilUtc});
   final String id, name, initial;
   final int colorIndex, unread;
   final WorkspaceRole role;
   final bool removed;
 
+  /// Không gian đã được yêu cầu xóa và còn trong thời hạn hoàn tác (null = không có yêu cầu xóa).
+  final DateTime? deletionUndoUntilUtc;
+  bool get pendingDeletion => deletionUndoUntilUtc != null;
+
   /// Đổi tên thì chữ cái đầu đổi theo (viết hoa).
-  WorkspaceSummary copyWith({String? name, int? colorIndex}) => WorkspaceSummary(
+  WorkspaceSummary copyWith({String? name, int? colorIndex, DateTime? deletionUndoUntilUtc, bool clearDeletion = false}) => WorkspaceSummary(
         id: id,
         name: name ?? this.name,
         initial: name == null ? initial : initialOf(name),
@@ -81,6 +85,7 @@ class WorkspaceSummary {
         role: role,
         unread: unread,
         removed: removed,
+        deletionUndoUntilUtc: clearDeletion ? null : (deletionUndoUntilUtc ?? this.deletionUndoUntilUtc),
       );
 }
 
