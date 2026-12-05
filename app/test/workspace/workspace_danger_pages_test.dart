@@ -108,6 +108,7 @@ Future<void> holdKey(WidgetTester tester, String key, Duration hold) async {
   await tester.ensureVisible(f);
   await tester.pump();
   final g = await tester.startGesture(tester.getCenter(f));
+  await tester.pump(); // khung đầu tiên đặt mốc thời gian của bộ đếm
   await tester.pump(hold);
   await g.up();
   await settle(tester);
@@ -148,7 +149,7 @@ void main() {
       }
       await tapKey(tester, 'transfer-cand-u3');
       expect(location, '/settings/workspace/transfer/confirm');
-      expect(router.routerDelegate.currentConfiguration.uri.queryParameters['to'], 'u3');
+      expect(find.textContaining('田中 優子'), findsWidgets, reason: 'màn xác nhận nêu đúng người nhận');
     });
     testWidgets('không có ai khác: báo chưa có thành viên, gợi ý mời', (tester) async {
       await pump(tester, start: '/settings/workspace/transfer', members: FakeMembersScenario.empty);
@@ -197,6 +198,7 @@ void main() {
       await tester.tap(f, warnIfMissed: false);
       await tester.pump();
       await tester.sendKeyDownEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 1700));
       await tester.sendKeyUpEvent(LogicalKeyboardKey.enter);
       await tester.pump(const Duration(seconds: 1));

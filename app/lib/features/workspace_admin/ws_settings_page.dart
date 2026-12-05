@@ -223,11 +223,11 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
         group(WsAdminStrings.data, [row('export', 'download', WsAdminStrings.export, WsAdminStrings.exportSub, disabled: true)]),
         group(WsAdminStrings.ownership, [
           if (canTransferOwnership(role)) ...[
-            row('transfer', 'crown', WsAdminStrings.transfer, WsAdminStrings.transferSub, disabled: true),
-            row('delete', 'trash', WsAdminStrings.deleteWs, WsAdminStrings.deleteSub, disabled: true, danger: true),
+            row('transfer', 'crown', WsAdminStrings.transfer, WsAdminStrings.transferSub, onTap: () => context.push('/settings/workspace/transfer')),
+            row('delete', 'trash', WsAdminStrings.deleteWs, WsAdminStrings.deleteSub, danger: true, onTap: () => context.push('/settings/workspace/delete')),
           ] else
             Text(WsAdminStrings.noOwnerRows, key: const Key('owner-only-note'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
-          row('leave', 'logout', WsAdminStrings.leave, canTransferOwnership(role) ? WsAdminStrings.leaveSub : WsAdminStrings.leaveMemberSub, disabled: true, danger: true),
+          row('leave', 'logout', WsAdminStrings.leave, canTransferOwnership(role) ? WsAdminStrings.leaveSub : WsAdminStrings.leaveMemberSub, danger: true, onTap: () => context.push('/settings/workspace/leave')),
         ]),
       ]),
     );

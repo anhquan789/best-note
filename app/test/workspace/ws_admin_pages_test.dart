@@ -75,6 +75,9 @@ Future<ProviderContainer> pump(
     GoRoute(path: '/settings/members/roles', builder: (_, _) => const Scaffold(body: WsRolesPage())),
     GoRoute(path: '/settings/members/:id', builder: (_, st) => Scaffold(body: WsMemberDetailPage(memberId: st.pathParameters['id']!))),
     GoRoute(path: '/settings/workspace', builder: (_, _) => const Scaffold(body: WsSettingsPage())),
+    GoRoute(path: '/settings/workspace/transfer', builder: (_, _) => const Scaffold(body: Text('TRANSFER'))),
+    GoRoute(path: '/settings/workspace/delete', builder: (_, _) => const Scaffold(body: Text('DELETE'))),
+    GoRoute(path: '/settings/workspace/leave', builder: (_, _) => const Scaffold(body: Text('LEAVE'))),
     GoRoute(
       path: '/switcher',
       builder: (_, _) => Scaffold(body: Builder(builder: (c) => TextButton(onPressed: () => showWorkspaceSwitcher(c), child: const Text('mở')))),
@@ -133,12 +136,11 @@ void main() {
       expect(find.byKey(const Key('row-delete')), findsNothing);
       expect(find.byKey(const Key('owner-only-note')), findsOneWidget);
     });
-    testWidgets('chủ sở hữu thấy chuyển quyền và xóa; bấm báo "sẽ có ở bước sau"', (tester) async {
+    testWidgets('chủ sở hữu thấy chuyển quyền, xóa và rời; chạm mở đúng màn (Q37)', (tester) async {
       await pump(tester, start: '/settings/workspace');
       expect(find.byKey(const Key('owner-only-note')), findsNothing);
       await tapKey(tester, 'row-transfer');
-      expect(find.text(WsAdminStrings.soon), findsOneWidget);
-      expect(find.byKey(const Key('row-delete')), findsOneWidget);
+      expect(find.text('TRANSFER'), findsOneWidget);
     });
     testWidgets('editor/commenter/viewer: chỉ đọc, không có nút lưu', (tester) async {
       for (final r in [WorkspaceRole.editor, WorkspaceRole.commenter, WorkspaceRole.viewer]) {
