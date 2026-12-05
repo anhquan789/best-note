@@ -29,7 +29,7 @@ final notesProvider = FutureProvider.autoDispose<NotesSnapshot>(
     final locks = ref.watch(noteLockSettingsProvider);
     if (locks.isEmpty) return snap;
     // Ghi chú khóa: đánh dấu và (mặc định) ẩn xem trước nên danh sách, tìm kiếm không lộ nội dung; tiêu đề vẫn hiện.
-    return NotesSnapshot(notes: [for (final n in snap.notes) locks[n.id]?.enabled == true ? n.copyWith(locked: true, preview: locks[n.id]!.hidePreview ? '' : null) : n]);
+    return NotesSnapshot(notes: [for (final n in snap.notes) locks[n.id]?.enabled == true ? n.copyWith(locked: true, preview: locks[n.id]!.hidePreview ? '' : null, hasChecklist: locks[n.id]!.hidePreview ? false : null) : n]);
   },
   retry: (_, _) => null,
   dependencies: [notesRepositoryProvider],
