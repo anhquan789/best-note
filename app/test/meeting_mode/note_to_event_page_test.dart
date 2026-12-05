@@ -182,6 +182,7 @@ void main() {
     await open(tester, ['mai 9h']);
     await tap(tester, 'toevent-hit-0');
     await tester.enterText(find.byKey(const Key('toevent-title')), '   ');
+    await tester.pump();
     await tap(tester, 'toevent-create');
     expect(find.text('Hãy đặt tên cho sự kiện'), findsOneWidget);
     expect(cal.created, isEmpty);

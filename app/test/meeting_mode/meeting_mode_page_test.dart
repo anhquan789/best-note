@@ -187,6 +187,7 @@ void main() {
     await open(tester);
     await tap(tester, 'meeting-decision');
     await tester.enterText(find.byKey(const Key('meeting-decision-field')), 'Chốt ngân sách 200 triệu');
+    await tester.pump();
     await tap(tester, 'meeting-decision-done');
     expect(docs.saves, 1);
     expect(texts(docs.doc), containsAllInOrder(['heading:Quyết định', 'paragraph:Chốt ngân sách 200 triệu', 'heading:Việc cần làm']));
@@ -205,6 +206,7 @@ void main() {
     await open(tester);
     await tap(tester, 'meeting-task');
     await tester.enterText(find.byKey(const Key('meeting-task-field')), 'Gửi báo giá');
+    await tester.pump();
     await tap(tester, 'meeting-assignee-u2');
     await tap(tester, 'meeting-due-tomorrow');
     await tap(tester, 'meeting-task-done');
