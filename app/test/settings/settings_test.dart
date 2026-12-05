@@ -74,6 +74,12 @@ void main() {
     expect(gcal.route, '/settings/gcal');
   });
 
+  test('catalog: Rời và Xóa không gian dẫn tới màn tương ứng (SCR-WS-LEAVE, SCR-WS-DELETE)', () {
+    final all = {for (final g in settingsGroups) for (final i in g.items) i.id: i};
+    expect(all['ws-leave']!.route, '/settings/workspace/leave');
+    expect(all['ws-delete']!.route, '/settings/workspace/delete');
+  });
+
   testWidgets('chưa đăng nhập: thấy lời mời đăng nhập, không có Đăng xuất', (tester) async {
     await pump(tester, const SettingsPage(), signedIn: false);
     expect(find.text('Bạn chưa đăng nhập'), findsOneWidget);

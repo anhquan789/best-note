@@ -7,6 +7,7 @@ import '../drift/drift_members_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_members_repository.dart';
 import '../models/member.dart';
+import '../rules/workspace_rules.dart';
 import '../workspace/workspace_policy.dart';
 import '../repositories/members_repository.dart';
 
@@ -43,6 +44,9 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
   }
 
   List<Member> get _items => state.asData?.value ?? const [];
+
+  /// Áp dụng việc chuyển quyền chủ sở hữu từ [fromId] sang [toId] vào danh sách (sau khi máy chủ đã xác nhận).
+  void applyTransfer(String fromId, String toId) => state = AsyncData(applyOwnershipTransfer(_items, fromId: fromId, toId: toId));
 
   /// Đổi vai trò của [id] sang [to]; trả vai trò cũ (để "Hoàn tác"). [expected] là vai trò người dùng đã thấy (mặc định: đang có).
   /// Vai trò đã bị đổi ở nơi khác: ném [MemberException.conflict] và danh sách quay về bản mới. Hoàn tác truyền
