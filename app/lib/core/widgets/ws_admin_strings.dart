@@ -90,5 +90,11 @@ abstract final class WsAdminStrings {
         WorkspaceAdminError.nameTooLong => 'Tên dài quá $workspaceNameMax ký tự',
         WorkspaceAdminError.notFound => 'Không tìm thấy không gian này',
         WorkspaceAdminError.removed => 'Bạn đã bị gỡ khỏi không gian này',
+        WorkspaceAdminError.ownerMustTransfer => 'Hãy chuyển quyền Chủ sở hữu cho người khác trước khi rời',
+        WorkspaceAdminError.onlyMember => 'Bạn là thành viên duy nhất. Muốn bỏ không gian này, hãy xóa nó',
+        WorkspaceAdminError.notMember => 'Bạn không còn là thành viên của không gian này',
+        WorkspaceAdminError.nameMismatch => 'Tên bạn gõ chưa khớp với tên không gian',
+        WorkspaceAdminError.invalidTarget => 'Người nhận phải đang là thành viên khác của không gian này',
+        WorkspaceAdminError.undoExpired => 'Đã quá hạn hoàn tác',
       };
 }

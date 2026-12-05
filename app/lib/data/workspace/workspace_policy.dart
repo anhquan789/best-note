@@ -77,12 +77,12 @@ class WorkspaceSummary {
   bool get pendingDeletion => deletionUndoUntilUtc != null;
 
   /// Đổi tên thì chữ cái đầu đổi theo (viết hoa).
-  WorkspaceSummary copyWith({String? name, int? colorIndex, DateTime? deletionUndoUntilUtc, bool clearDeletion = false}) => WorkspaceSummary(
+  WorkspaceSummary copyWith({String? name, int? colorIndex, WorkspaceRole? role, DateTime? deletionUndoUntilUtc, bool clearDeletion = false}) => WorkspaceSummary(
         id: id,
         name: name ?? this.name,
         initial: name == null ? initial : initialOf(name),
         colorIndex: colorIndex ?? this.colorIndex,
-        role: role,
+        role: role ?? this.role,
         unread: unread,
         removed: removed,
         deletionUndoUntilUtc: clearDeletion ? null : (deletionUndoUntilUtc ?? this.deletionUndoUntilUtc),

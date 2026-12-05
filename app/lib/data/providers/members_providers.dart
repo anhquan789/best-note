@@ -44,6 +44,9 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
 
   List<Member> get _items => state.asData?.value ?? const [];
 
+  /// Áp dụng việc chuyển quyền chủ sở hữu từ [fromId] sang [toId] vào danh sách (sau khi máy chủ đã xác nhận).
+  void applyTransfer(String fromId, String toId) => throw UnimplementedError();
+
   /// Đổi vai trò của [id] sang [to]; trả vai trò cũ (để "Hoàn tác"). [expected] là vai trò người dùng đã thấy (mặc định: đang có).
   /// Vai trò đã bị đổi ở nơi khác: ném [MemberException.conflict] và danh sách quay về bản mới. Hoàn tác truyền
   /// `expected: vai trò vừa đặt` nên không bao giờ đè lên vai trò mới hơn. Quyền kiểm ở đây, Security Rules mới là chốt chặn thật.

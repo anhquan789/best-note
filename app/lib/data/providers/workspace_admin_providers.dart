@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/state/app_state.dart';
 import '../fake/fake_workspace_admin_repository.dart';
 import '../repositories/workspace_admin_repository.dart';
+import '../workspace/danger_policy.dart';
 import '../workspace/workspace_policy.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
@@ -47,6 +48,18 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     final cur = state.asData?.value ?? base;
     state = AsyncData([for (final w in cur) w.id == id ? w.copyWith(name: trimmed, colorIndex: colorIndex) : w]);
   }
+
+  /// Chuyển quyền chủ sở hữu của không gian đang mở cho [toId]; mình thành Quản trị viên. Cần mạng; không đổi gì nếu thất bại.
+  Future<void> transferOwnership(String toId) => throw UnimplementedError();
+
+  /// Rời không gian đang mở rồi chuyển sang nơi khác (trả mã nơi mới, rỗng nếu không còn nơi nào).
+  Future<String> leaveCurrent({required bool wipeLocal}) => throw UnimplementedError();
+
+  /// Yêu cầu xóa không gian đang mở (phải gõ đúng tên). Còn hoàn tác được trong hạn.
+  Future<DeletionPlan> requestDelete(String typedName) => throw UnimplementedError();
+
+  /// Hoàn tác yêu cầu xóa còn trong hạn.
+  Future<void> undoDelete() => throw UnimplementedError();
 
   /// Chuyển sang không gian [id]; không vào được nơi đã bị gỡ hay không tồn tại. Làm được cả khi ngoại tuyến (mở mục đã tải).
   Future<void> switchTo(String id) async {
