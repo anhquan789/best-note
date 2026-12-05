@@ -34,7 +34,7 @@ class _Offline extends OfflineNotifier {
   bool build() => v;
 }
 
-class _Cal implements CalendarRepository {
+class TestCal implements CalendarRepository {
   @override
   Future<CalendarData> load(DateTime around) async => CalendarData(events: const [], from: DateTime(2026, 1, 1), to: DateTime(2027, 6, 30));
   @override
@@ -52,8 +52,8 @@ class _Notes implements NotesRepository {
   Future<NotesSnapshot> loadNotes() async => const NotesSnapshot(notes: []);
 }
 
-class _Docs implements NoteDocumentsRepository {
-  _Docs(this.doc, {this.fail = false});
+class TestDocs implements NoteDocumentsRepository {
+  TestDocs(this.doc, {this.fail = false});
   NoteDocument doc;
   bool fail;
   int saves = 0;
@@ -83,7 +83,7 @@ NoteDocument meetingDoc() => NoteDocument(id: 'n1', title: 'Họp kế hoạch q
       b('t1', DocBlockKind.task),
     ]);
 
-late _Docs docs;
+late TestDocs docs;
 late DateTime now;
 
 Future<void> open(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner, bool offline = false, bool failLoad = false, double textScale = 1, Brightness brightness = Brightness.light}) async {
@@ -91,14 +91,14 @@ Future<void> open(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   now = DateTime(2026, 12, 5, 10);
-  docs = _Docs(meetingDoc(), fail: failLoad);
+  docs = TestDocs(meetingDoc(), fail: failLoad);
   final router = GoRouter(initialLocation: '/home', routes: [
     GoRoute(path: '/home', builder: (_, _) => const Scaffold(body: Text('HOME'))),
     GoRoute(path: '/page', builder: (_, _) => const MeetingModePage(noteId: 'n1')),
   ]);
   addTearDown(router.dispose);
   final container = ProviderContainer(overrides: [
-    calendarRepositoryProvider.overrideWithValue(_Cal()),
+    calendarRepositoryProvider.overrideWithValue(TestCal()),
     noteDocumentsRepositoryProvider.overrideWithValue(docs),
     notesRepositoryProvider.overrideWithValue(_Notes()),
     clockProvider.overrideWithValue(() => now),

@@ -19,8 +19,8 @@ class _Role extends CurrentRoleNotifier {
   WorkspaceRole build() => r;
 }
 
-class _Docs implements NoteDocumentsRepository {
-  _Docs(this.doc);
+class TestDocs implements NoteDocumentsRepository {
+  TestDocs(this.doc);
   NoteDocument doc;
   int saves = 0, conflictsLeft = 0;
   bool fail = false;
@@ -46,7 +46,7 @@ class _Docs implements NoteDocumentsRepository {
   Future<void> discard(String id) => throw UnimplementedError();
 }
 
-class _Cal implements CalendarRepository {
+class TestCal implements CalendarRepository {
   final created = <CalendarEvent>[];
   @override
   Future<CalendarData> load(DateTime around) async => CalendarData(events: const [], from: DateTime(2026, 9, 1), to: DateTime(2027, 1, 31));
@@ -67,10 +67,10 @@ class _Cal implements CalendarRepository {
 NoteDocument d0() => const NoteDocument(id: 'n1', title: 'Họp', revision: 4, blocks: [DocBlock(id: 'a', kind: DocBlockKind.paragraph, text: 'x')]);
 NoteDocument addLine(NoteDocument d, String t) => d.copyWith(blocks: [...d.blocks, DocBlock(id: 'id${d.blocks.length}', kind: DocBlockKind.paragraph, text: t)]);
 
-ProviderContainer make({WorkspaceRole role = WorkspaceRole.owner, _Docs? docs, _Cal? cal}) {
+ProviderContainer make({WorkspaceRole role = WorkspaceRole.owner, TestDocs? docs, TestCal? cal}) {
   final c = ProviderContainer(overrides: [
-    noteDocumentsRepositoryProvider.overrideWithValue(docs ?? _Docs(d0())),
-    calendarRepositoryProvider.overrideWithValue(cal ?? _Cal()),
+    noteDocumentsRepositoryProvider.overrideWithValue(docs ?? TestDocs(d0())),
+    calendarRepositoryProvider.overrideWithValue(cal ?? TestCal()),
     clockProvider.overrideWithValue(() => DateTime(2026, 12, 5, 10)),
     currentRoleProvider.overrideWith(() => _Role(role)),
   ]);
@@ -81,37 +81,37 @@ ProviderContainer make({WorkspaceRole role = WorkspaceRole.owner, _Docs? docs, _
 void main() {
   group('meetingNoteEditProvider', () {
     test('sửa và lưu: trả bản mới, revision tăng', () async {
-      final docs = _Docs(d0());
+      final docs = TestDocs(d0());
       final r = await make(docs: docs).read(meetingNoteEditProvider)('n1', (d) => addLine(d, 'y'));
       expect(r.blocks.map((b) => b.text).toList(), ['x', 'y']);
       expect((docs.saves, docs.doc.revision), (1, 5));
     });
     test('không có thay đổi: không lưu', () async {
-      final docs = _Docs(d0());
+      final docs = TestDocs(d0());
       await make(docs: docs).read(meetingNoteEditProvider)('n1', (d) => d);
       expect(docs.saves, 0);
     });
     test('người xem và người bình luận bị từ chối, không lưu', () async {
       for (final role in [WorkspaceRole.viewer, WorkspaceRole.commenter]) {
-        final docs = _Docs(d0());
+        final docs = TestDocs(d0());
         await expectLater(make(role: role, docs: docs).read(meetingNoteEditProvider)('n1', (d) => addLine(d, 'y')), throwsA(isA<MeetingModeException>()));
         expect(docs.saves, 0);
       }
     });
     test('xung đột một lần: nạp bản mới của nơi khác, áp lại thay đổi rồi lưu (không mất sửa của người khác)', () async {
-      final docs = _Docs(d0())
+      final docs = TestDocs(d0())
         ..conflictsLeft = 1
         ..interleaved = addLine(d0(), 'của người khác');
       final r = await make(docs: docs).read(meetingNoteEditProvider)('n1', (d) => addLine(d, 'y'));
       expect(r.blocks.map((b) => b.text).toList(), ['x', 'của người khác', 'y']);
     });
     test('xung đột liên tiếp: báo lỗi, không lưu đè', () async {
-      final docs = _Docs(d0())..conflictsLeft = 5;
+      final docs = TestDocs(d0())..conflictsLeft = 5;
       await expectLater(make(docs: docs).read(meetingNoteEditProvider)('n1', (d) => addLine(d, 'y')), throwsA(isA<MeetingModeException>()));
       expect(docs.saves, 0);
     });
     test('lỗi lưu (mất mạng): báo lỗi dễ hiểu; không đọc được ghi chú: báo lỗi', () async {
-      final docs = _Docs(d0())..fail = true;
+      final docs = TestDocs(d0())..fail = true;
       await expectLater(make(docs: docs).read(meetingNoteEditProvider)('n1', (d) => addLine(d, 'y')), throwsA(isA<MeetingModeException>().having((e) => e.message, 'message', contains('Không lưu được'))));
     });
   });
@@ -119,7 +119,7 @@ void main() {
   group('eventFromHitProvider', () {
     final hit = DateHit(start: 0, end: 6, text: 'mai 9h', day: DateTime(2026, 12, 6), minuteOfDay: 540);
     test('tạo sự kiện đúng giờ UTC theo múi giờ người xem, đúng thời lượng và màu', () async {
-      final cal = _Cal();
+      final cal = TestCal();
       final e = await make(cal: cal).read(eventFromHitProvider)(title: '  Gặp khách Hoa Mai ', hit: hit, minute: 540, length: const Duration(hours: 1), colorIndex: 2);
       expect(e.title, 'Gặp khách Hoa Mai');
       expect(e.startUtc, DateTime.utc(2026, 12, 6, 2));
@@ -128,14 +128,14 @@ void main() {
       expect(cal.created, hasLength(1));
     });
     test('mơ hồ: dùng giờ người dùng chọn thay cho giờ trong cụm', () async {
-      final cal = _Cal();
+      final cal = TestCal();
       final h = DateHit(start: 0, end: 5, text: 'mai 5h', day: DateTime(2026, 12, 6), askMinutes: const [300, 1020]);
       final e = await make(cal: cal).read(eventFromHitProvider)(title: 'X', hit: h, minute: 1020, length: const Duration(minutes: 30), colorIndex: 0);
       expect(e.startUtc, DateTime.utc(2026, 12, 6, 10));
       expect(e.endUtc, DateTime.utc(2026, 12, 6, 10, 30));
     });
     test('người xem: bị từ chối, không tạo', () async {
-      final cal = _Cal();
+      final cal = TestCal();
       await expectLater(make(role: WorkspaceRole.viewer, cal: cal).read(eventFromHitProvider)(title: 'X', hit: hit, minute: 540, length: const Duration(hours: 1), colorIndex: 0), throwsA(isA<CalendarException>()));
       expect(cal.created, isEmpty);
     });

@@ -33,7 +33,7 @@ class _Offline extends OfflineNotifier {
   bool build() => v;
 }
 
-class _Cal implements CalendarRepository {
+class TestCal implements CalendarRepository {
   final created = <CalendarEvent>[];
   @override
   Future<CalendarData> load(DateTime around) async => CalendarData(events: const [], from: DateTime(2026, 1, 1), to: DateTime(2027, 6, 30));
@@ -56,8 +56,8 @@ class _Notes implements NotesRepository {
   Future<NotesSnapshot> loadNotes() async => const NotesSnapshot(notes: []);
 }
 
-class _Docs implements NoteDocumentsRepository {
-  _Docs(this.doc);
+class TestDocs implements NoteDocumentsRepository {
+  TestDocs(this.doc);
   final NoteDocument doc;
   @override
   Future<NoteDocument> load(String id) async => doc;
@@ -71,13 +71,13 @@ class _Docs implements NoteDocumentsRepository {
 
 NoteDocument docOf(List<String> lines, {String title = 'Gặp khách Hoa Mai'}) => NoteDocument(id: 'n1', title: title, revision: 1, blocks: [for (var i = 0; i < lines.length; i++) DocBlock(id: 'b$i', kind: DocBlockKind.paragraph, text: lines[i])]);
 
-late _Cal cal;
+late TestCal cal;
 
 Future<void> open(WidgetTester tester, List<String> lines, {WorkspaceRole role = WorkspaceRole.owner, bool offline = false, double textScale = 1, Brightness brightness = Brightness.light}) async {
   tester.view.physicalSize = const Size(402, 874);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  cal = _Cal();
+  cal = TestCal();
   final router = GoRouter(initialLocation: '/home', routes: [
     GoRoute(path: '/home', builder: (_, _) => const Scaffold(body: Text('HOME'))),
     GoRoute(path: '/page', builder: (_, _) => const NoteToEventPage(noteId: 'n1')),
@@ -86,7 +86,7 @@ Future<void> open(WidgetTester tester, List<String> lines, {WorkspaceRole role =
   addTearDown(router.dispose);
   final container = ProviderContainer(overrides: [
     calendarRepositoryProvider.overrideWithValue(cal),
-    noteDocumentsRepositoryProvider.overrideWithValue(_Docs(docOf(lines))),
+    noteDocumentsRepositoryProvider.overrideWithValue(TestDocs(docOf(lines))),
     notesRepositoryProvider.overrideWithValue(_Notes()),
     clockProvider.overrideWithValue(() => DateTime(2026, 12, 5, 10)),
     currentRoleProvider.overrideWith(() => _Role(role)),

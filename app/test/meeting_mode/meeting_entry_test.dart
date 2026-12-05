@@ -10,6 +10,7 @@ import 'package:best_note/data/providers/attachments_providers.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/providers/event_note_series_providers.dart';
 import 'package:best_note/data/providers/event_note_source_providers.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/features/editor/editor_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
