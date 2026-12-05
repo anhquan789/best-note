@@ -100,7 +100,7 @@ enum SwitcherState { single, many }
 SwitcherState switcherState(List<WorkspaceSummary> all) => switchable(all).length <= 1 ? SwitcherState.single : SwitcherState.many;
 
 /// Nơi còn vào được (bỏ nơi đã bị gỡ khỏi).
-List<WorkspaceSummary> switchable(List<WorkspaceSummary> all) => [for (final w in all) if (!w.removed) w];
+List<WorkspaceSummary> switchable(List<WorkspaceSummary> all) => [for (final w in all) if (!w.removed && !w.pendingDeletion) w];
 
 /// Nơi người dùng đã bị gỡ (hiện thông báo một lần).
 List<WorkspaceSummary> removedFrom(List<WorkspaceSummary> all) => [for (final w in all) if (w.removed) w];
