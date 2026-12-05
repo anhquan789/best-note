@@ -48,7 +48,7 @@ class AppShell extends ConsumerWidget {
         backgroundColor: t.bg,
         body: Row(children: [
           Container(
-            width: 96,
+            width: AppTokens.navRail,
             decoration: BoxDecoration(color: t.surface, border: Border(right: BorderSide(color: t.line))),
             child: SafeArea(
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [for (final id in ids) item(id)]),
