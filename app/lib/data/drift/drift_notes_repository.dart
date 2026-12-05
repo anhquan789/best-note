@@ -35,6 +35,8 @@ class DriftNotesRepository implements NotesRepository {
         collab: 0,
         colorIndex: r.colorIndex,
         icon: r.icon,
+        updatedAtUtc: r.updatedAt,
+        hasChecklist: r.doc.taskTotal > 0,
       );
 
   static String _preview(NoteRecord r) {

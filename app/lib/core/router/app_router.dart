@@ -59,7 +59,10 @@ import '../../features/editor/note_version_compare_page.dart';
 import '../../features/editor/note_version_scrub_page.dart';
 import '../../features/editor/note_lock_page.dart';
 import '../../features/notes/note_style_page.dart';
+import '../../features/notes/notes_gallery_page.dart';
 import '../../features/notes/pinned_page.dart';
+import '../../features/notes/smart_folder_result_page.dart';
+import '../../features/notes/smart_folders_page.dart';
 import '../../features/notes/quick_note_page.dart';
 import '../../features/notes/templates_page.dart';
 import '../../features/search/search_page.dart';
@@ -166,6 +169,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'new', builder: (_, _) => const NewNotePage()),
                 appRoute(path: 'templates', builder: (_, _) => const TemplatesPage()),
                 appRoute(path: 'pinned', builder: (_, _) => const PinnedPage()),
+                appRoute(path: 'gallery', builder: (_, _) => const NotesGalleryPage()),
+                appRoute(path: 'smart', builder: (_, _) => const SmartFoldersPage(), routes: [
+                  appRoute(path: ':id', builder: (_, state) => SmartFolderResultPage(folderId: state.pathParameters['id'] ?? '')),
+                ]),
                 appRoute(path: 'style/:id', builder: (_, state) => NoteStylePage(noteId: state.pathParameters['id'] ?? '')),
                 appRoute(path: 'quick', builder: (_, _) => const QuickNotePage()),
                 appRoute(
