@@ -61,7 +61,7 @@ const settingsGroups = <SettingsGroup>[
   ]),
   SettingsGroup(id: 'calendar', icon: 'calendar', colorIndex: 0, needsAuth: true, title: 'Lịch', desc: 'Kiểu xem, thời lượng, lời nhắc, lịch Google', items: [
     SettingsItem(id: 'cal', icon: 'calendar', title: 'Cài đặt lịch', desc: 'Kiểu xem, thời lượng, lời nhắc, giờ làm việc', keywords: 'lich calendar kieu xem view thoi luong reminder gio lam viec', route: '/settings/calendar'),
-    SettingsItem(id: 'gcal', icon: 'calendar', title: 'Lịch Google', desc: 'Chỉ mình bạn thấy', keywords: 'google calendar lich ket noi connect'),
+    SettingsItem(id: 'gcal', icon: 'calendar', title: 'Lịch Google', desc: 'Chỉ mình bạn thấy', keywords: 'google calendar lich ket noi connect', route: '/settings/gcal'),
   ]),
   SettingsGroup(id: 'data', icon: 'cloud', colorIndex: 1, needsAuth: true, title: 'Dữ liệu và ngoại tuyến', desc: 'Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ', items: [
     SettingsItem(id: 'storage', icon: 'folder', title: 'Dung lượng trên máy', desc: 'Dữ liệu đã lưu trên máy', keywords: 'dung luong storage bo nho cache xoa bo nho dem tep file anh', route: '/settings/storage'),
