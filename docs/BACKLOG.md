@@ -19,7 +19,6 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q36 | `feat/settings-offline-layout` | WP-15 (lát 2): `SCR-SET-OFFLINE` (Should), `SCR-SET-LAYOUT` (Must: bố cục và xoay màn hình), `SCR-SET-SCOPES` (Should: phạm vi cài đặt máy/không gian) | Test giá trị cài đặt lưu đúng phạm vi, không rò giữa không gian; xoay ngang không tràn/không mất dữ liệu đang nhập; ảnh sáng/tối đủ cặp |
 | Q37 | `feat/workspace-danger` | WP-13 (lát 2): `SCR-WS-DELETE` (Must), `SCR-WS-TRANSFER-CONFIRM` (Must, giữ để xác nhận), `SCR-WS-LEAVE` | Test: owner cuối không rời/không bị xóa quyền; xóa không gian cần gõ lại tên + cooldown, có thể hoàn tác trong thời hạn đã nêu; chuyển quyền chỉ cho thành viên hiện tại; thao tác hủy diệt cần mạng; ảnh sáng/tối đủ cặp |
 | Q38 | `feat/notes-views` | `SCR-NOTE-GALLERY` (chế độ thư viện), `SCR-NOTE-SMART` (thư mục thông minh: lọc lưu sẵn theo thẻ/ngày/ghim, tính ở logic thuần) | Test bộ lọc thông minh (thẻ, khoảng ngày theo múi giờ, ghim, ghi chú khóa không lộ xem trước); thư viện không tải ảnh ngoài màn hình (lazy); ảnh sáng/tối đủ cặp |
 | Q39 | `feat/event-meeting-mode` | `SCR-EVN-MEETING` (bấm giờ chương trình họp, ghi nhanh quyết định và việc vào ghi chú họp), `SCR-NOTE-TOEVENT` (chữ thành sự kiện, phân tích ngày giờ tiếng Việt/Nhật có test) | Test bấm giờ tạm dừng/tiếp tục, quyết định/việc ghi đúng khối; phân tích "mai 9h", "来週月曜" ra đúng ngày theo múi giờ, mơ hồ thì hỏi lại; ảnh sáng/tối đủ cặp |
