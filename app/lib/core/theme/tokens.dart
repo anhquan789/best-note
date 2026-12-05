@@ -115,6 +115,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double sHalf = 2, s1h = 6, s2h = 10;
   static const double touchMin = 44, touchLg = 56;
 
+  /// Bề rộng thanh điều hướng bên (cửa sổ Medium/Expanded).
+  static const double navRail = 96;
+
   // Độ dày viền (--stroke, --stroke-strong).
   static const double stroke = 1, strokeStrong = 2;
 
