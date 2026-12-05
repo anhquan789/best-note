@@ -69,6 +69,11 @@ void main() {
     expect(p.route, '/settings/privacy');
   });
 
+  test('catalog: mục Lịch Google dẫn tới màn kết nối (SCR-GCAL-CONNECT)', () {
+    final gcal = [for (final g in settingsGroups) ...g.items].firstWhere((i) => i.id == 'gcal');
+    expect(gcal.route, '/settings/gcal');
+  });
+
   testWidgets('chưa đăng nhập: thấy lời mời đăng nhập, không có Đăng xuất', (tester) async {
     await pump(tester, const SettingsPage(), signedIn: false);
     expect(find.text('Bạn chưa đăng nhập'), findsOneWidget);
