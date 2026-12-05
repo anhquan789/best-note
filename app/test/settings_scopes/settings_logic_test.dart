@@ -130,16 +130,16 @@ void main() {
     test('bật/tắt không gian: không trùng, giữ thứ tự, bỏ mã lạ', () {
       const known = {'w1', 'w2', 'w3'};
       var p = const OfflinePrefs();
-      p = toggleOfflineWorkspace(p, 'w2', known: known);
-      p = toggleOfflineWorkspace(p, 'w1', known: known);
+      p = toggleOfflineWorkspacePrefs(p, 'w2', known: known);
+      p = toggleOfflineWorkspacePrefs(p, 'w1', known: known);
       expect(p.workspaceIds, ['w2', 'w1']);
-      p = toggleOfflineWorkspace(p, 'w2', known: known);
+      p = toggleOfflineWorkspacePrefs(p, 'w2', known: known);
       expect(p.workspaceIds, ['w1']);
-      p = toggleOfflineWorkspace(p, 'lạ', known: known);
+      p = toggleOfflineWorkspacePrefs(p, 'lạ', known: known);
       expect(p.workspaceIds, ['w1']);
     });
     test('không gian đã bị gỡ khỏi danh sách biết thì không còn trong lựa chọn đọc ra khi bật/tắt', () {
-      final p = toggleOfflineWorkspace(const OfflinePrefs(workspaceIds: ['w1', 'cu']), 'w1', known: {'w1'});
+      final p = toggleOfflineWorkspacePrefs(const OfflinePrefs(workspaceIds: ['w1', 'cu']), 'w1', known: {'w1'});
       expect(p.workspaceIds, ['cu'], reason: 'chỉ đổi mục được chạm; dọn mã cũ do màn hình quyết định');
     });
   });

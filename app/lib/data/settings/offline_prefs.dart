@@ -29,7 +29,7 @@ ScopedValues writeOfflinePrefs(ScopedValues v, OfflinePrefs p) => v
     .set(defOfflineMonths, snapMonths(p.months));
 
 /// Bật/tắt giữ sẵn một không gian. Mã không có trong [known] bị bỏ qua; kết quả không trùng và giữ thứ tự thêm.
-OfflinePrefs toggleOfflineWorkspace(
+OfflinePrefs toggleOfflineWorkspacePrefs(
   OfflinePrefs p,
   String id, {
   required Set<String> known,
