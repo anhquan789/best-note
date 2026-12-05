@@ -143,8 +143,7 @@ class SmChoice extends StatelessWidget {
             minHeight: AppTokens.touch,
             minWidth: AppTokens.touchLg,
           ),
-          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(
             color: selected ? t.primarySoft : t.surface2,
             borderRadius: BorderRadius.circular(AppTokens.rLg),

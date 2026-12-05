@@ -18,8 +18,18 @@ class AppShell extends ConsumerWidget {
   /// Ẩn thanh điều hướng cho các màn toàn trang đẩy lên trên một tab.
   final bool hideNav;
 
-  static const _labels = {'notes': 'Ghi chú', 'calendar': 'Lịch', 'notifications': 'Thông báo', 'settings': 'Cài đặt'};
-  static const _icons = {'notes': 'notes', 'calendar': 'calendar', 'notifications': 'bell', 'settings': 'settings'};
+  static const _labels = {
+    'notes': 'Ghi chú',
+    'calendar': 'Lịch',
+    'notifications': 'Thông báo',
+    'settings': 'Cài đặt',
+  };
+  static const _icons = {
+    'notes': 'notes',
+    'calendar': 'calendar',
+    'notifications': 'bell',
+    'settings': 'settings',
+  };
   static const _branch = {'notes': 0, 'calendar': 1, 'settings': 2};
 
   @override
@@ -27,35 +37,57 @@ class AppShell extends ConsumerWidget {
     final t = context.tokens;
     final ids = navItemIds(ref.watch(navItemCountProvider));
     final side = navAtSide(layoutClassFor(MediaQuery.sizeOf(context).width));
-    final current = _branch.entries.firstWhere((e) => e.value == shell.currentIndex, orElse: () => const MapEntry('notes', 0)).key;
+    final current = _branch.entries
+        .firstWhere(
+          (e) => e.value == shell.currentIndex,
+          orElse: () => const MapEntry('notes', 0),
+        )
+        .key;
 
     Widget item(String id) => _NavItem(
-          icon: _icons[id]!,
-          label: _labels[id]!,
-          active: id == current,
-          onTap: () {
-            final branch = _branch[id];
-            if (branch == null) {
-              context.push('/notifications');
-            } else {
-              shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
-            }
-          },
-        );
+      icon: _icons[id]!,
+      label: _labels[id]!,
+      active: id == current,
+      onTap: () {
+        final branch = _branch[id];
+        if (branch == null) {
+          context.push('/notifications');
+        } else {
+          shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
+        }
+      },
+    );
 
     if (side && !hideNav) {
+      // Vết cắt màn hình (notch) nằm bên trái khi xoay ngang: nền thanh bên phủ cả vùng đó, mục nằm trong vùng an toàn.
+      final inset = MediaQuery.paddingOf(context).left;
       return Scaffold(
         backgroundColor: t.bg,
-        body: Row(children: [
-          Container(
-            width: AppTokens.navRail,
-            decoration: BoxDecoration(color: t.surface, border: Border(right: BorderSide(color: t.line))),
-            child: SafeArea(
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [for (final id in ids) item(id)]),
+        body: Row(
+          children: [
+            Container(
+              width: AppTokens.navRail + inset,
+              decoration: BoxDecoration(
+                color: t.surface,
+                border: Border(right: BorderSide(color: t.line)),
+              ),
+              child: SafeArea(
+                right: false,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [for (final id in ids) item(id)],
+                ),
+              ),
             ),
-          ),
-          Expanded(child: shell),
-        ]),
+            Expanded(
+              child: MediaQuery.removePadding(
+                context: context,
+                removeLeft: true,
+                child: shell,
+              ),
+            ),
+          ],
+        ),
       );
     }
     return Scaffold(
@@ -64,16 +96,31 @@ class AppShell extends ConsumerWidget {
       bottomNavigationBar: hideNav
           ? null
           : Container(
-              decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
-              padding: EdgeInsets.fromLTRB(0, 6, 0, 6 + MediaQuery.paddingOf(context).bottom),
-              child: Row(children: [for (final id in ids) Expanded(child: item(id))]),
+              decoration: BoxDecoration(
+                color: t.surface,
+                border: Border(top: BorderSide(color: t.line)),
+              ),
+              padding: EdgeInsets.fromLTRB(
+                0,
+                6,
+                0,
+                6 + MediaQuery.paddingOf(context).bottom,
+              ),
+              child: Row(
+                children: [for (final id in ids) Expanded(child: item(id))],
+              ),
             ),
     );
   }
 }
 
 class _NavItem extends StatelessWidget {
-  const _NavItem({required this.icon, required this.label, required this.active, required this.onTap});
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.onTap,
+  });
   final String icon, label;
   final bool active;
   final VoidCallback onTap;
@@ -99,11 +146,24 @@ class _NavItem extends StatelessWidget {
                 width: 64,
                 height: 32,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: active ? t.primarySoft : Colors.transparent, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(
+                  color: active ? t.primarySoft : Colors.transparent,
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 child: AppIcon(icon, color: active ? t.primary : t.ink3),
               ),
               const SizedBox(height: 2),
-              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(active ? t.ink : t.ink3, 12, w: FontWeight.w600, h: 1.45)),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: ts(
+                  active ? t.ink : t.ink3,
+                  12,
+                  w: FontWeight.w600,
+                  h: 1.45,
+                ),
+              ),
             ],
           ),
         ),
