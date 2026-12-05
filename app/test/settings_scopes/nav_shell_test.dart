@@ -17,8 +17,8 @@ String get location => router.routerDelegate.currentConfiguration.last.matchedLo
 Future<void> open(WidgetTester tester, {int items = 3, Size size = const Size(402, 874)}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
-  await tester.binding.setSurfaceSize(size);
-  addTearDown(() => tester.binding.setSurfaceSize(null));
+  win(tester, size);
+  addTearDown(tester.view.reset);
   router = GoRouter(initialLocation: '/notes', routes: [
     GoRoute(path: '/notifications', builder: (_, _) => const Scaffold(body: Text('trang thông báo'))),
     StatefulShellRoute.indexedStack(
@@ -37,6 +37,12 @@ Future<void> open(WidgetTester tester, {int items = 3, Size size = const Size(40
 }
 
 /// Thanh điều hướng theo cài đặt (3 hoặc 4 mục) và theo bề rộng cửa sổ (đáy / bên).
+/// Đặt kích thước cửa sổ logic (MediaQuery cũng đổi theo).
+void win(WidgetTester tester, Size size) {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = size;
+}
+
 void main() {
   setUpAll(loadTestFonts);
 
@@ -81,7 +87,7 @@ void main() {
     await tester.tap(find.text('Lịch'));
     await tester.pumpAndSettle();
     expect(find.text('trang calendar'), findsOneWidget);
-    await tester.binding.setSurfaceSize(const Size(900, 600));
+    win(tester, const Size(900, 600));
     await tester.pumpAndSettle();
     expect(find.text('trang calendar'), findsOneWidget);
     expect(location, '/calendar');

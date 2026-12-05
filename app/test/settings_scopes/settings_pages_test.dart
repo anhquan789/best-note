@@ -39,8 +39,8 @@ Future<ProviderContainer> boot({bool offline = false, bool release = false}) asy
 }
 
 Future<void> pumpApp(WidgetTester tester, ProviderContainer c, Widget home, {double scale = 1, bool dark = false, Size size = const Size(402, 1400)}) async {
-  await tester.binding.setSurfaceSize(size);
-  addTearDown(() => tester.binding.setSurfaceSize(null));
+  win(tester, size);
+  addTearDown(tester.view.reset);
   final router = GoRouter(initialLocation: '/x', routes: [
     GoRoute(path: '/x', builder: (_, _) => home),
     GoRoute(path: '/settings', builder: (_, _) => const Scaffold(body: Text('SETTINGS'))),
@@ -69,6 +69,12 @@ Future<void> tapKey(WidgetTester tester, String key) async {
   await tester.pump();
   await tester.tap(f);
   await settle(tester);
+}
+
+/// Đặt kích thước cửa sổ logic (MediaQuery cũng đổi theo).
+void win(WidgetTester tester, Size size) {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = size;
 }
 
 void main() {
@@ -149,7 +155,7 @@ void main() {
       testWidgets('cửa sổ rộng ${w.round()}dp: hiện lớp $name', (tester) async {
         final c = await boot();
         await pumpApp(tester, c, const LayoutPage(), size: Size(w, 1400));
-        expect(find.descendant(of: find.byKey(const Key('layout-current')), matching: find.text(name)), findsOneWidget);
+                expect(find.descendant(of: find.byKey(const Key('layout-current')), matching: find.text(name)), findsOneWidget);
       });
     }
     testWidgets('nêu ba cỡ và ngưỡng', (tester) async {
@@ -172,14 +178,14 @@ void main() {
       await tester.enterText(find.byKey(const Key('layout-demo-field')), 'họp kế hoạch quý 4 ・来週');
       await tapKey(tester, 'layout-demo-dialog');
       expect(find.byKey(const Key('layout-demo-dialog-open')), findsOneWidget);
-      await tester.binding.setSurfaceSize(const Size(874, 402));
+      win(tester, const Size(874, 402));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.byKey(const Key('layout-demo-dialog-open')), findsOneWidget, reason: 'hộp thoại vẫn còn sau khi xoay');
       await tester.tap(find.byKey(const Key('layout-demo-dialog-close')));
       await tester.pumpAndSettle();
       expect(tester.widget<TextField>(find.byKey(const Key('layout-demo-field'))).controller!.text, 'họp kế hoạch quý 4 ・来週');
-      await tester.binding.setSurfaceSize(const Size(402, 874));
+      win(tester, const Size(402, 874));
       await tester.pumpAndSettle();
       expect(tester.widget<TextField>(find.byKey(const Key('layout-demo-field'))).controller!.text, 'họp kế hoạch quý 4 ・来週');
     });
@@ -193,8 +199,8 @@ void main() {
   group('SCR-SET-SCOPES', () {
     testWidgets('ba thẻ phạm vi: Tài khoản, Máy này, không gian đang mở (có tên)', (tester) async {
       final c = await boot();
-      await c.read(workspacesProvider.future);
       await pumpApp(tester, c, const ScopesPage());
+      await tester.pump(const Duration(seconds: 1));
       for (final k in ['account', 'device', 'workspace']) {
         expect(find.byKey(Key('scope-card-$k')), findsOneWidget, reason: k);
       }
