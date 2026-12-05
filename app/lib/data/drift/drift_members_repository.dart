@@ -25,4 +25,10 @@ class DriftMembersRepository implements MembersRepository {
         await db.members.setRole(id, to);
         await outbox?.record(entity: 'member', entityId: id, kind: OutboxKind.update, payload: {'role': to.name, 'expected': expected.name}, baseRevision: -1);
       });
+
+  @override
+  Future<void> remove(String id) => db.transaction(() async {
+        if (await db.members.delete(id) == 0) throw const MemberException('Thành viên này không còn trong không gian làm việc');
+        await outbox?.record(entity: 'member', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: -1);
+      });
 }

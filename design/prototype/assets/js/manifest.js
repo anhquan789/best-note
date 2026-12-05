@@ -515,6 +515,85 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-BACKLINK": {
+  "path": "screens/03-notes/note-backlink.html",
+  "title": "Liên kết giữa ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-03"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "none"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-CHECKDUE": {
+  "path": "screens/03-notes/note-checkdue.html",
+  "title": "Checklist có hạn và nhắc",
+  "area": "03-notes",
+  "us": [
+   "NS-02"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "overdue"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-COLLAPSE": {
+  "path": "screens/03-notes/note-collapse.html",
+  "title": "Gập/mở mục",
+  "area": "03-notes",
+  "us": [
+   "NS-11"
+  ],
+  "priority": "Should",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-EXPORT": {
+  "path": "screens/03-notes/note-export.html",
+  "title": "Xuất ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-15"
+  ],
+  "priority": "Should",
+  "states": [
+   "default",
+   "no-permission"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-FIND": {
+  "path": "screens/03-notes/note-find.html",
+  "title": "Tìm trong ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-12"
+  ],
+  "priority": "Should",
+  "states": [
+   "default",
+   "none"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-FOLDERS": {
   "path": "screens/03-notes/note-folders.html",
   "title": "Thư mục",
@@ -526,6 +605,37 @@ window.TCN_MANIFEST={
   "states": [
    "default",
    "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-GALLERY": {
+  "path": "screens/03-notes/note-gallery.html",
+  "title": "Chế độ thư viện",
+  "area": "03-notes",
+  "us": [
+   "NS-14"
+  ],
+  "priority": "Should",
+  "states": [
+   "default",
+   "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-IDEAS": {
+  "path": "screens/03-notes/note-ideas.html",
+  "title": "Ý tưởng cho Ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-00"
+  ],
+  "priority": "Could",
+  "states": [
+   "default"
   ],
   "kind": "screen",
   "roles": "owner,admin,editor,commenter,viewer",
@@ -574,6 +684,23 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-LOCK": {
+  "path": "screens/03-notes/note-lock.html",
+  "title": "Khóa từng ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-08"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "locked",
+   "failed"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-NEW": {
   "path": "screens/03-notes/note-new.html",
   "title": "Tạo ghi chú mới",
@@ -587,6 +714,38 @@ window.TCN_MANIFEST={
   "states": [
    "default",
    "no-permission"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-OUTLINE": {
+  "path": "screens/03-notes/note-outline.html",
+  "title": "Mục lục và thời gian đọc",
+  "area": "03-notes",
+  "us": [
+   "NS-07"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "short"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-PINNED": {
+  "path": "screens/03-notes/note-pinned.html",
+  "title": "Ghim và Gần đây",
+  "area": "03-notes",
+  "us": [
+   "NS-01"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "empty"
   ],
   "kind": "screen",
   "roles": "owner,admin,editor,commenter,viewer",
@@ -627,6 +786,51 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-SMART": {
+  "path": "screens/03-notes/note-smart.html",
+  "title": "Thư mục thông minh",
+  "area": "03-notes",
+  "us": [
+   "NS-13"
+  ],
+  "priority": "Should",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-STYLE": {
+  "path": "screens/03-notes/note-style.html",
+  "title": "Màu và biểu tượng ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-06"
+  ],
+  "priority": "Could",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-TABLE": {
+  "path": "screens/03-notes/note-table.html",
+  "title": "Bảng trong ghi chú",
+  "area": "03-notes",
+  "us": [
+   "NS-09"
+  ],
+  "priority": "Should",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-TAGS": {
   "path": "screens/03-notes/note-tags.html",
   "title": "Thẻ",
@@ -660,6 +864,37 @@ window.TCN_MANIFEST={
   "roles": "owner,admin,editor,commenter,viewer",
   "flows": []
  },
+ "SCR-NOTE-TEXTSTYLE": {
+  "path": "screens/03-notes/note-textstyle.html",
+  "title": "Kiểu chữ và tô sáng",
+  "area": "03-notes",
+  "us": [
+   "NS-10"
+  ],
+  "priority": "Should",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-TOEVENT": {
+  "path": "screens/03-notes/note-toevent.html",
+  "title": "Chữ thành sự kiện",
+  "area": "03-notes",
+  "us": [
+   "NS-04"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "no-match"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
  "SCR-NOTE-TRASH": {
   "path": "screens/03-notes/note-trash.html",
   "title": "Thùng rác",
@@ -673,6 +908,22 @@ window.TCN_MANIFEST={
   "states": [
    "default",
    "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-NOTE-VOICE": {
+  "path": "screens/03-notes/note-voice.html",
+  "title": "Ghi chú giọng nói",
+  "area": "03-notes",
+  "us": [
+   "NS-05"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "no-permission"
   ],
   "kind": "screen",
   "roles": "owner,admin,editor,commenter,viewer",
@@ -1588,6 +1839,86 @@ window.TCN_MANIFEST={
    "empty",
    "loading",
    "error"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-MEET-FIND": {
+  "path": "screens/06-calendar-notes/meet-find.html",
+  "title": "Tìm trong ghi chú họp",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-21"
+  ],
+  "priority": "Should",
+  "states": [
+   "default",
+   "empty",
+   "offline"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-MEET-IDEAS": {
+  "path": "screens/06-calendar-notes/meet-ideas.html",
+  "title": "Ý tưởng: ghi chú họp trên Lịch",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-19"
+  ],
+  "priority": "Could",
+  "states": [
+   "default"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-MEET-MARKS": {
+  "path": "screens/06-calendar-notes/meet-marks.html",
+  "title": "Họp và ghi chú trên lịch",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-20"
+  ],
+  "priority": "Should",
+  "states": [
+   "default",
+   "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-MEET-SERIES": {
+  "path": "screens/06-calendar-notes/meet-series.html",
+  "title": "Dòng thời gian chuỗi họp",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-22"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "empty"
+  ],
+  "kind": "screen",
+  "roles": "owner,admin,editor,commenter,viewer",
+  "flows": []
+ },
+ "SCR-MEET-TODO": {
+  "path": "screens/06-calendar-notes/meet-todo.html",
+  "title": "Việc từ cuộc họp",
+  "area": "06-calendar-notes",
+  "us": [
+   "NS-23"
+  ],
+  "priority": "Could",
+  "states": [
+   "default",
+   "empty"
   ],
   "kind": "screen",
   "roles": "owner,admin,editor,commenter,viewer",

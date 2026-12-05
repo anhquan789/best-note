@@ -238,11 +238,12 @@ void main() {
       expect(h.location, '/calendar/event/e2/edit');
     });
 
-    testWidgets('chia sẻ và nhân bản báo "sẽ có ở bước sau"', (tester) async {
+    testWidgets('chia sẻ mở bảng Chia sẻ sự kiện (SCR-SHARE-EVENT)', (tester) async {
       await open(tester, 'e2');
       await tester.tap(find.bySemanticsLabel('Chia sẻ sự kiện'));
-      await tester.pump();
-      expect(find.text('Chia sẻ sự kiện sẽ có ở bước sau'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byKey(const Key('share-event-title')), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
     });
   });
 
@@ -288,6 +289,31 @@ void main() {
       expect(after.endUtc, before.endUtc);
       expect(after.colorIndex, before.colorIndex);
       expect(h.container.read(calendarProvider).value!.events.where((e) => e.id == 'e2'), hasLength(1));
+    });
+
+    CalendarEvent withPeople({List<String> attendees = const [], String noteId = ''}) => CalendarEvent.timed(id: 'ev9', title: 'Họp nhóm', startUtc: DateTime.utc(2026, 10, 27, 8), endUtc: DateTime.utc(2026, 10, 27, 9), tz: 'Asia/Ho_Chi_Minh', attendees: attendees, noteId: noteId);
+
+    testWidgets('hộp thoại xóa nói rõ hệ quả: người tham gia nhận thông báo hủy, ghi chú của sự kiện được giữ', (tester) async {
+      await open(tester, 'ev9', repo: _Repo([withPeople(attendees: ['u1', 'u2', 'u3'], noteId: 'n1')]));
+      await tester.tap(find.text('Xóa').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('3 người tham gia sẽ nhận thông báo hủy.'), findsOneWidget);
+      expect(find.text('Ghi chú của sự kiện vẫn được giữ lại.'), findsOneWidget);
+    });
+
+    testWidgets('1 người tham gia dùng câu đơn; không có người tham gia hay ghi chú thì không nói gì', (tester) async {
+      await open(tester, 'ev9', repo: _Repo([withPeople(attendees: ['u1'])]));
+      await tester.tap(find.text('Xóa').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('1 người tham gia sẽ nhận thông báo hủy.'), findsOneWidget);
+      expect(find.text('Ghi chú của sự kiện vẫn được giữ lại.'), findsNothing);
+      await open(tester, 'ev9', repo: _Repo([withPeople()]));
+      await tester.tap(find.text('Xóa').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.textContaining('nhận thông báo hủy'), findsNothing);
     });
 
     testWidgets('Hủy giữ nguyên sự kiện', (tester) async {
@@ -362,6 +388,57 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('chạm Bắt đầu mở bảng chọn giờ bước 15 phút; chọn 16:30 thì dời cả khoảng giữ độ dài 1 giờ', (tester) async {
+      await open(tester, 'e2', edit: true);
+      await tester.tap(find.text('14:00'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Bước 15 phút'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('hour-16')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.byKey(const Key('min-30')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.byKey(const Key('time-done')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('16:30'), findsOneWidget);
+      expect(find.text('17:30'), findsOneWidget);
+      expect(find.text('1 giờ'), findsOneWidget);
+    });
+
+    testWidgets('chạm Kết thúc mở sẵn tab Kết thúc; Hủy không đổi gì', (tester) async {
+      await open(tester, 'e2', edit: true);
+      await tester.tap(find.text('15:00'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const Key('dur-90')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('time-cancel')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('14:00'), findsOneWidget);
+      expect(find.text('15:00'), findsOneWidget);
+    });
+
+    testWidgets('dòng Màu hiện tên màu hiện tại; chạm mở bảng chọn màu, chọn Cam rồi Xong thì dòng đổi và lưu đúng màu', (tester) async {
+      final h = await open(tester, 'e2', edit: true);
+      expect(find.byKey(const Key('edit-color-summary')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const Key('edit-color-row')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('edit-color-row')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Màu sự kiện'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('color-4')));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('color-done')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.widget<Text>(find.byKey(const Key('edit-color-summary'))).data, 'Cam');
+      await tester.tap(find.text('Lưu sự kiện'));
+      await tester.pumpAndSettle();
+      expect(h.container.read(calendarProvider).value!.eventById('e2')!.colorIndex, 4);
+    });
+
     testWidgets('điền sẵn tên, ngày, giờ theo múi giờ người xem, màu hiện tại', (tester) async {
       await open(tester, 'e2', edit: true);
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'Khách hàng Nhật: demo');
@@ -375,10 +452,16 @@ void main() {
       final h = await open(tester, 'e2', edit: true);
       await tester.enterText(find.byType(TextField), '  Demo khách Nhật  ');
       await tester.pump();
-      final handle = tester.ensureSemantics();
-      await tester.tap(find.bySemanticsLabel('Cam'));
+      await tester.ensureVisible(find.byKey(const Key('edit-color-row')));
       await tester.pump();
-      handle.dispose();
+      await tester.tap(find.byKey(const Key('edit-color-row')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.byKey(const Key('color-4')));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('color-done')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
       await tester.tap(find.text('Lưu sự kiện'));
       await tester.pumpAndSettle();
       final e = h.container.read(calendarProvider).value!.eventById('e2')!;
@@ -705,32 +788,35 @@ void main() {
       expect(h.container.read(calendarProvider).value!.eventById('e2')!.title, 'Khách hàng Nhật: demo');
     });
 
-    testWidgets('chọn giờ kết thúc trước giờ bắt đầu: báo lỗi và khóa nút Lưu', (tester) async {
+    testWidgets('chọn giờ kết thúc trước giờ bắt đầu: bảng giờ báo lỗi và khóa Xong; hủy thì giữ nguyên 15:00', (tester) async {
       final h = await open(tester, 'e2', edit: true);
       await tester.tap(find.text('15:00'));
-      await tester.pumpAndSettle();
-      // Chế độ nhập: ô giờ và phút.
-      final fields = find.byType(TextField);
-      await tester.enterText(fields.at(1), '13');
-      await tester.enterText(fields.at(2), '00');
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.byKey(const Key('hour-13')));
+      await tester.pump(const Duration(milliseconds: 500));
       expect(find.text('Giờ kết thúc phải sau giờ bắt đầu.'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('time-done')));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const Key('time-done')), findsOneWidget, reason: 'Xong bị khóa nên bảng vẫn mở');
+      await tester.tap(find.byKey(const Key('time-cancel')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
       await tester.tap(find.text('Lưu sự kiện'));
-      await tester.pump();
-      expect(h.location, '/calendar/event/e2/edit');
+      await tester.pumpAndSettle();
       expect(h.container.read(calendarProvider).value!.eventById('e2')!.endIn('Asia/Ho_Chi_Minh').hour, 15);
     });
 
     testWidgets('dời giờ bắt đầu giữ nguyên độ dài (14:00–15:00 → 16:00 thì kết thúc 17:00)', (tester) async {
       final h = await open(tester, 'e2', edit: true);
       await tester.tap(find.text('14:00'));
-      await tester.pumpAndSettle();
-      final fields = find.byType(TextField);
-      await tester.enterText(fields.at(1), '16');
-      await tester.enterText(fields.at(2), '00');
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.byKey(const Key('hour-16')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.byKey(const Key('time-done')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
       expect(find.text('17:00'), findsOneWidget);
       await tester.tap(find.text('Lưu sự kiện'));
       await tester.pumpAndSettle();

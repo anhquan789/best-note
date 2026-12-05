@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import '../share/share_note_sheet.dart';
-import '../share/share_strings.dart';
+import 'package:flutter/services.dart';
+import '../../core/widgets/share_note_sheet.dart';
+import '../../core/widgets/share_strings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/highlight_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -15,11 +18,38 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/editor_providers.dart';
+import '../../data/providers/sync_providers.dart';
+import '../../data/sync/rejected_resolver.dart';
+import '../../core/theme/app_motion.dart';
+import '../../core/utils/long_doc.dart';
+import '../../core/utils/note_outline.dart';
+import '../../core/widgets/sheet_parts.dart';
+import '../../core/utils/attachment_rules.dart';
+import '../../data/providers/attachments_providers.dart';
+import '../../data/providers/comments_providers.dart';
+import 'editor_strings.dart';
+import 'event_deleted_card.dart';
+import 'event_note_header.dart';
+import 'event_note_strings.dart';
+import '../../data/notes/editor_failure.dart';
+import 'note_versions_strings.dart';
+import 'note_checkdue_strings.dart';
+import 'note_export_strings.dart';
+import 'note_lock_gate.dart';
+import 'note_lock_strings.dart';
+import 'note_links_strings.dart';
+import 'note_format_strings.dart';
+import 'note_table_block.dart';
+import 'note_view_strings.dart';
+import 'text_style_sheet.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../data/models/day_task.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/providers/members_providers.dart';
+import '../../data/providers/note_lock_providers.dart';
+import '../../data/providers/reminder_providers.dart' show remindersAvailableProvider;
+import '../../data/providers/share_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/tasks_repository.dart';
 import '../../data/tasks/note_tasks.dart';
@@ -50,7 +80,7 @@ class EditorRoute extends ConsumerWidget {
       folderId: list.any((f) => f.id == folderId) ? folderId : '',
       templateId: kind == 'template' ? templateId : '',
     );
-    return EditorPage(args: args);
+    return noteId.isEmpty ? EditorPage(args: args) : NoteLockGate(noteId: noteId, child: EditorPage(args: args));
   }
 }
 
@@ -71,9 +101,28 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   final _ctrls = <String, TextEditingController>{};
   final _nodes = <String, FocusNode>{};
   String? _focused;
+  final _rowKeys = <String, GlobalKey>{};
+  final _scroll = ScrollController();
+
+  // Ghi chú dài (SCR-EDIT-LONG): dựng lười, nhảy tới khối bằng ước lượng rồi hiệu chỉnh.
+  final _headKey = GlobalKey();
+  final _section = ValueNotifier<String?>(null);
+  List<DocBlock>? _longBlocks;
+  LongDocLayout? _layout;
+  double _rowExtent = 0;
+  List<OutlineBlock> _longOutline = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_onScroll);
+  }
 
   @override
   void dispose() {
+    _section.dispose();
+    _scroll.removeListener(_onScroll);
+    _scroll.dispose();
     _title.dispose();
     for (final c in _ctrls.values) {
       c.dispose();
@@ -142,13 +191,173 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       today: today,
       canEdit: ref.read(currentRoleProvider).canEdit,
       labels: ref.read(calendarLabelsProvider),
+      remindAvailable: ref.read(remindersAvailableProvider),
+      initialRemind: existing?.remindMinutes,
     );
     if (r == null || !mounted) return;
     try {
-      await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id});
+      await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id}, remindMinutes: r.remindMinutes, setRemind: r.remindChosen);
     } on TaskException catch (e) {
       if (mounted) _toast(e.message);
     }
+  }
+
+  // ---- Ghi chú dài ----
+
+  /// Dòng tham chiếu (tính từ mép trên vùng cuộn): hàng cắt qua dòng này quyết định mục đang đọc; thanh mục nằm phía trên nó.
+  static const _sectionLine = AppTokens.touch + AppTokens.s3;
+
+  /// Khối được cuộn tới nằm ngay dưới thanh mục, trên dòng tham chiếu.
+  static const _revealTop = AppTokens.touch + AppTokens.s2;
+
+  double get _headerExtent {
+    final box = _headKey.currentContext?.findRenderObject();
+    return box is RenderBox && box.hasSize ? AppTokens.s3 + box.size.height : 0;
+  }
+
+  void _onScroll() {
+    final layout = _layout;
+    if (layout == null || layout.count == 0 || !_scroll.hasClients) return;
+    final y = _scroll.position.pixels + _sectionLine - _headerExtent;
+    _section.value = y <= 0 ? null : sectionAt(_longOutline, layout.indexAt(y));
+  }
+
+  /// Nhảy tới khối [id] kể cả khi chưa được dựng: mọi hàng cao cố định nên vị trí tính chính xác, không dựng các khối phía trên.
+  void _revealBlock(String id) {
+    final layout = _layout;
+    final index = _longBlocks?.indexWhere((b) => b.id == id) ?? -1;
+    if (layout == null || index < 0 || !_scroll.hasClients) return;
+    _scroll.jumpTo((_headerExtent + layout.offsetOf(index) - _revealTop).clamp(0, _scroll.position.maxScrollExtent));
+  }
+
+  void _toTop() {
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  void _toBottom() {
+    if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);
+  }
+
+  Widget _longBody(NoteDocument doc, {required List<Widget> head, required Widget Function(NoteDocument, DocBlock, {bool compact}) rowFor}) {
+    final t = context.tokens;
+    final blocks = doc.blocks;
+    final row = longRowExtent(bodySize: MediaQuery.textScalerOf(context).scale(AppTokens.tBody), lineHeight: 1.5, padding: AppTokens.s8);
+    if (!identical(_longBlocks, blocks) || _rowExtent != row) {
+      _longBlocks = blocks;
+      _rowExtent = row;
+      _longOutline = [for (final b in blocks) OutlineBlock(b.id, b.text, isHeading: b.isHeadingLike)];
+      _layout = LongDocLayout([for (final b in blocks) b.isTable ? row * longTableRows : row]);
+    }
+    final layout = _layout!;
+    return Stack(children: [
+      CustomScrollView(
+        controller: _scroll,
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0),
+            sliver: SliverToBoxAdapter(
+              child: Container(
+                key: _headKey,
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, 0),
+                decoration: BoxDecoration(color: t.surface, borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTokens.rLg))),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: head),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+            sliver: SliverVariedExtentList.builder(
+              itemCount: blocks.length,
+              itemExtentBuilder: (i, _) => layout.extentOf(i),
+              itemBuilder: (_, i) {
+                final b = blocks[i];
+                final child = rowFor(doc, b, compact: true);
+                return ColoredBox(
+                  color: t.surface,
+                  child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: b.isTable ? SingleChildScrollView(child: child) : child),
+                );
+              },
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s4 + AppTokens.touch),
+            sliver: SliverToBoxAdapter(
+              child: DecoratedBox(
+                decoration: BoxDecoration(color: t.surface, borderRadius: const BorderRadius.vertical(bottom: Radius.circular(AppTokens.rLg))),
+                child: const SizedBox(height: AppTokens.s4, width: double.infinity),
+              ),
+            ),
+          ),
+        ],
+      ),
+      Positioned(
+        left: AppTokens.s3,
+        top: AppTokens.s2,
+        right: AppTokens.s3,
+        child: ValueListenableBuilder<String?>(
+          valueListenable: _section,
+          builder: (_, title, _) => title == null
+              ? const SizedBox.shrink()
+              : Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Semantics(
+                    label: EditorStrings.sectionNow(title),
+                    excludeSemantics: true,
+                    child: Container(
+                      key: const Key('lg-section'),
+                      constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                      decoration: BoxDecoration(color: t.ink, borderRadius: BorderRadius.circular(AppTokens.rPill), boxShadow: t.elev2),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        AppIcon.sm('list', color: t.bg),
+                        const SizedBox(width: AppTokens.s2),
+                        Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.bg, AppTokens.tSm, w: FontWeight.w700))),
+                      ]),
+                    ),
+                  ),
+                ),
+        ),
+      ),
+      Positioned(
+        left: AppTokens.s4,
+        bottom: AppTokens.s4,
+        child: Row(children: [
+          _JumpButton(keyName: 'lg-top', label: EditorStrings.toTop, icon: 'arrow_up', onTap: _toTop),
+          const SizedBox(width: AppTokens.s2),
+          _JumpButton(keyName: 'lg-bottom', label: EditorStrings.toBottom, icon: 'arrow_down', onTap: _toBottom),
+        ]),
+      ),
+    ]);
+  }
+
+  /// SCR-NOTE-OUTLINE: mở mục lục, chọn một mục thì cuộn tới tiêu đề đó.
+  Future<void> _openOutline(List<OutlineEntry> entries) async {
+    final d = context.motion.slow;
+    final id = await showEventSheet<String>(context, (_) => _OutlineSheet(entries: entries));
+    if (id == null || !mounted) return;
+    if (_longBlocks != null) {
+      _revealBlock(id);
+      return;
+    }
+    final ctx = _rowKeys[id]?.currentContext;
+    if (ctx == null || !ctx.mounted) return;
+    await Scrollable.ensureVisible(ctx, duration: d, alignment: .05, curve: AppMotion.standard);
+  }
+
+  /// Cuộn tới khối [id] sau khi dựng xong (bảng vừa chèn ở cuối không được nằm khuất sau thanh công cụ).
+  void _scrollTo(String id) {
+    final d = context.motion.base;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _rowKeys[id]?.currentContext;
+      if (ctx == null || !ctx.mounted) return;
+      Scrollable.ensureVisible(ctx, duration: d, alignment: .5, curve: AppMotion.standard);
+    });
+  }
+
+  Future<void> _copyDraft(RejectedChange c) async {
+    await Clipboard.setData(ClipboardData(text: c.lines.join('\n')));
+    if (mounted) _toast(EditorStrings.draftCopied);
   }
 
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
@@ -167,6 +376,8 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     final members = ref.watch(membersProvider).asData?.value ?? const <Member>[];
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
+    // Quyền bị hạ lúc ngoại tuyến: thao tác sửa bị từ chối, bản nháp vẫn giữ trên máy.
+    final rejected = widget.args.isNew ? null : ref.watch(noteRejectedProvider(widget.args.noteId)).asData?.value;
     // Ghi chú đổi (tích/đổi chữ) thì kéo trạng thái về các việc đã giao từ nó (chỉ khi danh sách việc đã tải).
     ref.listen(editorProvider(widget.args), (prev, next) {
       final d = next.asData?.value.doc;
@@ -182,29 +393,108 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
     Widget? body;
     if (st.isLoading && !st.hasValue) {
-      body = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+      body = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (st.hasError && !st.hasValue) {
-      final e = st.error;
-      final noAccess = e is DocumentException && e.noAccess;
-      body = noAccess
-          ? StateBlock(
-              art: const ToneArt(icon: 'lock', tone: NoteTone.warn),
-              title: 'Bạn không có quyền xem ghi chú này',
-              text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.',
-              actions: [PillButton(label: 'Về danh sách ghi chú', kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))],
-            )
-          : StateBlock(
-              art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: 'Chưa mở được ghi chú',
-              text: e is DocumentException ? e.message : 'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.',
-              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args)))],
-            );
+      final e = st.error!;
+      final failure = classifyEditorFailure(e, offline: offline);
+      body = switch (failure) {
+        EditorFailure.noAccess => StateBlock(
+            art: const ToneArt(icon: 'lock', tone: NoteTone.warn),
+            title: 'Bạn không có quyền xem ghi chú này',
+            text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.',
+            actions: [PillButton(label: 'Về danh sách ghi chú', kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))],
+          ),
+        EditorFailure.notDownloaded => StateBlock(
+            key: const Key('editor-not-downloaded'),
+            art: const ToneArt(icon: 'cloud_off', tone: NoteTone.warn),
+            title: EventNoteStrings.offlineTitle,
+            text: EventNoteStrings.offlineText,
+            actions: [
+              PillButton(label: EventNoteStrings.offlineAction, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args))),
+              PillButton(label: EventNoteStrings.offlineBack, kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes')),
+            ],
+          ),
+        EditorFailure.generic => StateBlock(
+            art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+            title: 'Chưa mở được ghi chú',
+            text: e is DocumentException ? e.message : 'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.',
+            actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args)))],
+          ),
+      };
     }
 
     final state = st.asData?.value;
     final doc = state?.doc;
+    final outline = doc == null ? const <OutlineEntry>[] : outlineOf([for (final b in doc.blocks) OutlineBlock(b.id, b.text, isHeading: b.isHeadingLike)]);
+    final stats = doc == null ? null : readStats([doc.title, for (final b in doc.blocks) b.text]);
     if (doc != null && _title.text != doc.title) _title.text = doc.title;
 
+    Widget rowFor(NoteDocument doc, DocBlock b, {bool compact = false}) {
+      if (b.isTable) {
+        return KeyedSubtree(
+          key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
+          child: NoteTableBlock(
+            key: ValueKey(b.id),
+            cells: b.cells,
+            headerRow: b.headerRow,
+            canEdit: canEdit,
+            onCell: (r, c, v) => notifier.tableSetCell(b.id, r, c, v),
+            onAddRow: (at) => notifier.tableAddRow(b.id, at),
+            onAddCol: (at) => notifier.tableAddCol(b.id, at),
+            onDeleteRow: (at) => notifier.tableDeleteRow(b.id, at),
+            onDeleteCol: (at) => notifier.tableDeleteCol(b.id, at),
+            onHeader: (h) => notifier.tableSetHeader(b.id, h),
+            onDeleteTable: () => notifier.remove(b.id),
+            onNotice: _toast,
+            onFocusCell: () => setState(() => _focused = b.id),
+          ),
+        );
+    }
+    return KeyedSubtree(
+      key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
+      child: _BlockRow(
+        compact: compact,
+      task: tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull,
+      members: members,
+      tz: tz,
+      labels: labels,
+      onAssign: b.kind == DocBlockKind.task && canAssignTasks(role) ? () => _assign(doc, b, tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull, persisted: !(state?.isNew ?? true)) : null,
+      key: ValueKey(b.id),
+      block: b,
+      controller: _ctrlFor(b),
+      node: _nodeFor(b.id),
+      canEdit: canEdit,
+      onChanged: (v) => notifier.setText(b.id, v),
+      onToggle: () {
+        ref.read(hapticsProvider).select();
+        notifier.toggleDone(b.id);
+      },
+      onEnter: () => _focusLater(notifier.insertAfter(b.id, DocBlockKind.task)),
+      onBlocked: () => _toast(EditorStrings.checkBlocked),
+    ),
+    );
+    }
+
+    List<Widget> headOf(NoteDocument doc) => [
+        if (state?.persisted ?? false) EventNoteHeader(noteId: widget.args.noteId),
+        if (state?.persisted ?? false) EventDeletedCard(noteId: widget.args.noteId),
+        if (stats != null) _ReadBadges(stats: stats),
+        if (state?.persisted ?? false) _AttachChips(noteId: widget.args.noteId, hasTasks: doc.blocks.any((b) => b.kind == DocBlockKind.task)),
+        if (doc.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
+        TextField(
+          controller: _title,
+          readOnly: !canEdit,
+          maxLines: null,
+          textCapitalization: TextCapitalization.sentences,
+          onChanged: notifier.setTitle,
+          style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2, ls: -.4),
+          decoration: InputDecoration.collapsed(hintText: 'Tiêu đề', hintStyle: ts(t.ink3, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2, ls: -.4)),
+        ),
+        const SizedBox(height: AppTokens.s3),
+    ];
+
+    final isLong = isLongDoc(doc?.blocks.length ?? 0);
+    if (!isLong) _longBlocks = null;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -215,51 +505,32 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         child: SafeArea(
           bottom: false,
           child: Column(children: [
-            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', onOutline: outline.isEmpty ? null : () => _openOutline(outline), roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? EditorStrings.chipCommenter : EditorStrings.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
             if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng', warn: true),
-            if (doc != null && !canEdit) const _Banner(icon: 'lock', text: 'Bạn chỉ có quyền đọc ghi chú này: xem được nhưng không sửa.'),
+            if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? EditorStrings.bannerCommenter : EditorStrings.bannerViewer),
             Expanded(
               child: body != null
                   ? SingleChildScrollView(child: body)
-                  : SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                      child: Container(
+                  : isLong && doc != null
+                      ? _longBody(doc, head: [
+                          if (!canEdit && !widget.args.isNew && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
+                          ...headOf(doc),
+                        ], rowFor: rowFor)
+                      : SingleChildScrollView(
+                      controller: _scroll,
+                      padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s4),
+                      child: Column(children: [
+                        if (!canEdit && !widget.args.isNew && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
+                        Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(AppTokens.s4),
                         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          if (doc!.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
-                          TextField(
-                            controller: _title,
-                            readOnly: !canEdit,
-                            maxLines: null,
-                            textCapitalization: TextCapitalization.sentences,
-                            onChanged: notifier.setTitle,
-                            style: ts(t.ink, 28, w: FontWeight.w800, h: 1.2, ls: -.4),
-                            decoration: InputDecoration.collapsed(hintText: 'Tiêu đề', hintStyle: ts(t.ink3, 28, w: FontWeight.w800, h: 1.2, ls: -.4)),
-                          ),
-                          const SizedBox(height: 12),
-                          for (final b in doc.blocks)
-                            _BlockRow(
-                              task: tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull,
-                              members: members,
-                              tz: tz,
-                              labels: labels,
-                              onAssign: b.kind == DocBlockKind.task && canAssignTasks(role) ? () => _assign(doc, b, tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull, persisted: !(state?.isNew ?? true)) : null,
-                              key: ValueKey(b.id),
-                              block: b,
-                              controller: _ctrlFor(b),
-                              node: _nodeFor(b.id),
-                              canEdit: canEdit,
-                              onChanged: (v) => notifier.setText(b.id, v),
-                              onToggle: () {
-                                ref.read(hapticsProvider).select();
-                                notifier.toggleDone(b.id);
-                              },
-                              onEnter: () => _focusLater(notifier.insertAfter(b.id, DocBlockKind.task)),
-                            ),
+                          ...headOf(doc!),
+                          if (!isLong) for (final b in doc.blocks) rowFor(doc, b),
                         ]),
                       ),
+                      ]),
                     ),
             ),
             if (doc != null && canEdit)
@@ -267,6 +538,17 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                 onKind: (k) {
                   final id = _focused ?? doc.blocks.last.id;
                   if (doc.blocks.any((b) => b.id == id)) notifier.setKind(id, k);
+                },
+                onStyle: () {
+                  final id = _focused;
+                  final b = doc.blocks.where((x) => x.id == id).firstOrNull;
+                  if (b == null || b.isTable) return _toast(NoteFormatStrings.touchBlockFirst);
+                  showTextStyleSheet(context, args: widget.args, blockId: b.id);
+                },
+                onTable: () {
+                  final id = notifier.insertTable(_focused);
+                  setState(() => _focused = id);
+                  _scrollTo(id);
                 },
                 onAdd: () => _focusLater(notifier.insertAfter(_focused, DocBlockKind.paragraph)),
                 onUp: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.move(_focused!, -1),
@@ -280,11 +562,45 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   }
 }
 
+/// Nút tròn nổi "Lên đầu / Xuống cuối" của ghi chú dài.
+class _JumpButton extends StatelessWidget {
+  const _JumpButton({required this.keyName, required this.label, required this.icon, required this.onTap});
+  final String keyName, label, icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: Key(keyName),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          width: AppTokens.touch,
+          height: AppTokens.touch,
+          decoration: BoxDecoration(color: t.surface, shape: BoxShape.circle, boxShadow: t.elev2, border: Border.all(color: t.line)),
+          child: Center(child: AppIcon(icon, color: t.ink)),
+        ),
+      ),
+    );
+  }
+}
+
 class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict, this.onShare});
+  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict, this.onShare, this.roleChip, this.onOutline});
   final String title;
   final SaveStatus? status;
   final VoidCallback onBack, onRetry, onConflict;
+
+  /// Nhãn quyền khi chỉ đọc ("Chỉ xem" / "Chỉ bình luận"); null khi sửa được.
+  final String? roleChip;
+
+  /// null = ghi chú chưa đủ tiêu đề để có mục lục.
+  final VoidCallback? onOutline;
 
   /// null = chưa chia sẻ được (ghi chú mới chưa lưu).
   final VoidCallback? onShare;
@@ -293,7 +609,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s2, AppTokens.s1),
       child: Row(children: [
         Semantics(
           button: true,
@@ -304,7 +620,15 @@ class _Header extends StatelessWidget {
             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
           ),
         ),
-        Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
+        Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
+        if (onOutline != null)
+          Semantics(
+            button: true,
+            label: EditorStrings.outline,
+            excludeSemantics: true,
+            child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOutline, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('list', color: t.ink)))),
+          ),
+        if (roleChip != null) _RoleChip(label: roleChip!),
         if (status != null) _SavePill(status: status!, onRetry: onRetry, onConflict: onConflict),
         if (onShare != null)
           Semantics(
@@ -317,6 +641,172 @@ class _Header extends StatelessWidget {
             ),
           ),
       ]),
+    );
+  }
+}
+
+/// Thẻ "thay đổi bị từ chối" khi quyền bị hạ lúc ngoại tuyến: liệt kê bản nháp còn trên máy, cho sao chép và xem chi tiết.
+class _RejectedCard extends StatelessWidget {
+  const _RejectedCard({required this.change, required this.onCopy, required this.onDetails});
+  final RejectedChange change;
+  final VoidCallback onCopy, onDetails;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: AppTokens.s4),
+      padding: const EdgeInsets.all(AppTokens.s4),
+      decoration: BoxDecoration(color: t.dangerSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          AppIcon.sm('alert', color: t.danger),
+          const SizedBox(width: AppTokens.s2),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Semantics(header: true, child: Text(EditorStrings.rejectedTitle, style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3))),
+              Text(EditorStrings.rejectedText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: AppTokens.s3),
+        Text(EditorStrings.draftCaption, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+        const SizedBox(height: AppTokens.s1),
+        for (final l in change.lines) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s1), child: Text(l, style: ts(t.ink, AppTokens.tSm, h: 1.45))),
+        const SizedBox(height: AppTokens.s2),
+        Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+          PillButton(label: EditorStrings.copyDraft, kind: BtnKind.tonal, leading: 'copy', expand: false, small: true, height: AppTokens.touch, onTap: onCopy),
+          PillButton(label: EditorStrings.rejectedDetails, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: onDetails),
+        ]),
+      ]),
+    );
+  }
+}
+
+/// Lối vào Tệp đính kèm (SCR-NOTE-ATTACH) và Ảnh (SCR-NOTE-IMAGE), kèm số lượng; chỉ với ghi chú đã lưu.
+class _AttachChips extends ConsumerWidget {
+  const _AttachChips({required this.noteId, this.hasTasks = false});
+  final String noteId;
+
+  /// Ghi chú có khối việc cần làm: hiện chip "Việc có hạn" (SCR-NOTE-CHECKDUE).
+  final bool hasTasks;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final list = ref.watch(attachmentsProvider(noteId)).asData?.value;
+    final files = list?.length ?? 0;
+    final images = list?.where((a) => isImageName(a.name)).length ?? 0;
+    final locked = ref.watch(noteLockSettingsProvider)[noteId]?.enabled ?? false;
+    final dueCount = hasTasks ? tasksOfNote(ref.watch(tasksProvider).asData?.value.tasks ?? const [], noteId).length : 0;
+    Widget chip(Key k, String icon, String text, String route) => Semantics(
+          button: true,
+          label: text,
+          excludeSemantics: true,
+          child: GestureDetector(
+            key: k,
+            behavior: HitTestBehavior.opaque,
+            onTap: () => context.push(route),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
+                decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Text(text, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))]),
+              ),
+            ),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppTokens.s3),
+      child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+        chip(const Key('chip-attachments'), 'paperclip', EditorStrings.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
+        chip(const Key('chip-images'), 'image', EditorStrings.imagesChip(images), '/notes/edit/$noteId/images'),
+        chip(const Key('chip-versions'), 'clock', NoteVersionsStrings.chip, '/notes/edit/$noteId/versions'),
+        if (hasTasks) chip(const Key('chip-checkdue'), 'checklist', NoteCheckDueStrings.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
+        chip(const Key('chip-comments'), 'note', EditorStrings.commentsChip(ref.watch(openCommentCountProvider(noteId))), '/notes/edit/$noteId/comments'),
+        chip(const Key('chip-links'), 'link', NoteLinksStrings.chip, '/notes/edit/$noteId/links'),
+        chip(const Key('chip-export'), 'download', NoteExportStrings.chip, '/notes/edit/$noteId/export'),
+        chip(const Key('chip-lock'), 'lock', locked ? NoteLockStrings.chipOn : NoteLockStrings.chip, '/notes/edit/$noteId/lock'),
+        chip(const Key('chip-find'), 'search', NoteViewStrings.findChip, '/notes/edit/$noteId/find'),
+        chip(const Key('chip-collapse'), 'chevron_d', NoteViewStrings.collapseChip, '/notes/edit/$noteId/collapse'),
+      ]),
+    );
+  }
+}
+
+class _ReadBadges extends StatelessWidget {
+  const _ReadBadges({required this.stats});
+  final ReadStats stats;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget badge(Key k, String text, Color bg, Color fg) => Container(
+          key: k,
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
+          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+          child: Text(text, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppTokens.s3),
+      child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+        badge(const Key('ol-words'), EditorStrings.words(stats.words), t.surface2, t.ink2),
+        if (stats.minutes > 0) badge(const Key('ol-read'), EditorStrings.readMinutes(stats.minutes), t.primarySoft, t.primary),
+      ]),
+    );
+  }
+}
+
+/// Bảng mục lục (từ 3 tiêu đề): chạm một mục để nhảy tới tiêu đề đó.
+class _OutlineSheet extends StatelessWidget {
+  const _OutlineSheet({required this.entries});
+  final List<OutlineEntry> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return SheetFrame(
+      title: EditorStrings.outline,
+      body: Column(children: [
+        for (final e in entries)
+          Semantics(
+            button: true,
+            label: EditorStrings.outlineItem(e.title),
+            excludeSemantics: true,
+            child: GestureDetector(
+              key: Key('ol-item-${e.blockId}'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => Navigator.of(context).pop(e.blockId),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                child: Row(children: [
+                  AppIcon.sm('chevron_r', color: t.ink3),
+                  const SizedBox(width: AppTokens.s2),
+                  Expanded(child: Text(e.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.35))),
+                ]),
+              ),
+            ),
+          ),
+      ]),
+      actions: SheetActions(prefix: 'ol-sheet', canEdit: false, onDone: () {}),
+    );
+  }
+}
+
+class _RoleChip extends StatelessWidget {
+  const _RoleChip({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      margin: const EdgeInsets.only(right: AppTokens.s1),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
+      decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(label, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700))]),
     );
   }
 }
@@ -337,9 +827,9 @@ class _SavePill extends StatelessWidget {
       SaveStatus.conflict => ('Có bản mới · Chọn', t.warnSoft, t.warn),
     };
     final pill = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.s1h),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
-      child: Text(label, style: ts(fg, 12, w: FontWeight.w700)),
+      child: Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
     );
     if (status != SaveStatus.failed && status != SaveStatus.conflict) return Semantics(label: 'Trạng thái lưu: $label', child: pill);
     return Semantics(
@@ -364,13 +854,13 @@ class _Banner extends StatelessWidget {
     final t = context.tokens;
     final bg = warn ? t.warnSoft : t.surface2, fg = warn ? t.warn : t.ink2;
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, 0),
+      padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm(icon, color: fg),
-        const SizedBox(width: 8),
-        Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
+        const SizedBox(width: AppTokens.s2),
+        Expanded(child: Text(text, style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -384,12 +874,12 @@ class _Progress extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: AppTokens.s3),
       child: Row(children: [
         AppIcon.sm('checklist', color: t.success),
-        const SizedBox(width: 8),
-        Text('$done/$total việc', style: ts(t.ink2, 12, w: FontWeight.w700)),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppTokens.s2),
+        Text('$done/$total việc', style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700)),
+        const SizedBox(width: AppTokens.s2),
         Expanded(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(999),
@@ -402,7 +892,7 @@ class _Progress extends StatelessWidget {
 }
 
 class _BlockRow extends StatelessWidget {
-  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign});
+  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, required this.onBlocked, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign, this.compact = false});
   final DocBlock block;
 
   /// Việc đã giao từ khối này (nếu có), thành viên để hiện người nhận, và nút giao việc (null = không có quyền / không phải khối việc).
@@ -411,38 +901,48 @@ class _BlockRow extends StatelessWidget {
   final String tz;
   final CalendarLabels labels;
   final VoidCallback? onAssign;
+
+  /// Ghi chú dài: tối đa [longRowLines] dòng (phần dư cuộn trong ô) để mọi hàng cao bằng nhau.
+  final bool compact;
   final TextEditingController controller;
   final FocusNode node;
   final bool canEdit;
   final ValueChanged<String> onChanged;
-  final VoidCallback onToggle, onEnter;
+  final VoidCallback onToggle, onEnter, onBlocked;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final isTask = block.kind == DocBlockKind.task;
     final style = switch (block.kind) {
-      DocBlockKind.heading => ts(t.primary, 17, w: FontWeight.w800, h: 1.3),
-      DocBlockKind.task => ts(block.done ? t.ink3 : t.ink, 16, h: 1.5).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
-      DocBlockKind.paragraph => ts(t.ink, 16, h: 1.5),
+      DocBlockKind.heading => ts(t.primary, AppTokens.tH, w: FontWeight.w800, h: 1.3),
+      DocBlockKind.subheading => ts(t.ink, AppTokens.tH, w: FontWeight.w700, h: 1.3),
+      DocBlockKind.task => ts(block.done ? t.ink3 : t.ink, AppTokens.tBody, h: 1.5).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
+      DocBlockKind.mono => ts(t.ink, AppTokens.tSm, h: 1.5).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback),
+      DocBlockKind.paragraph || DocBlockKind.table => ts(t.ink, AppTokens.tBody, h: 1.5),
     };
     final field = TextField(
       controller: controller,
       focusNode: node,
       readOnly: !canEdit,
-      maxLines: isTask ? 1 : null,
+      maxLines: isTask ? 1 : (compact ? longRowLines : null),
       textInputAction: isTask ? TextInputAction.next : TextInputAction.newline,
       onSubmitted: isTask && canEdit ? (_) => onEnter() : null,
       onChanged: onChanged,
       style: style,
       decoration: InputDecoration.collapsed(
-        hintText: switch (block.kind) { DocBlockKind.heading => 'Tiêu đề mục', DocBlockKind.task => 'Việc cần làm', DocBlockKind.paragraph => 'Viết gì đó…' },
+        hintText: switch (block.kind) { DocBlockKind.heading => 'Tiêu đề mục', DocBlockKind.subheading => 'Tiêu đề phụ', DocBlockKind.mono => 'Mã hoặc chữ đơn cách', DocBlockKind.task => 'Việc cần làm', DocBlockKind.paragraph || DocBlockKind.table => 'Viết gì đó…' },
         hintStyle: style.copyWith(color: t.ink3, decoration: null),
       ),
     );
+    // Tô sáng cả khối (token theo sáng/tối); khối mono có nền riêng khi không tô.
+    final fill = t.highlightFill(block.highlight) ?? (block.kind == DocBlockKind.mono ? t.surface2 : null);
     return Padding(
-      padding: EdgeInsets.only(top: block.kind == DocBlockKind.heading ? 12 : 0),
-      child: ConstrainedBox(
+      padding: EdgeInsets.only(top: block.isHeadingLike ? 12 : 0),
+      child: Container(
+        key: Key('block-${block.id}'),
+        decoration: fill == null ? null : BoxDecoration(color: fill, borderRadius: BorderRadius.circular(AppTokens.rSm)),
+        padding: fill == null ? null : const EdgeInsets.symmetric(horizontal: AppTokens.s2),
         constraints: const BoxConstraints(minHeight: AppTokens.touch),
         child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           if (isTask)
@@ -453,7 +953,7 @@ class _BlockRow extends StatelessWidget {
               label: block.done ? 'Bỏ tích việc' : 'Tích hoàn thành việc',
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: canEdit ? onToggle : null,
+                onTap: canEdit ? onToggle : onBlocked,
                 child: SizedBox(
                   width: AppTokens.touch,
                   height: AppTokens.touch,
@@ -461,14 +961,14 @@ class _BlockRow extends StatelessWidget {
                     child: Container(
                       width: 24,
                       height: 24,
-                      decoration: BoxDecoration(color: block.done ? t.success : Colors.transparent, borderRadius: BorderRadius.circular(7), border: Border.all(color: block.done ? t.success : t.ink3, width: 2)),
+                      decoration: BoxDecoration(color: block.done ? t.success : Colors.transparent, borderRadius: BorderRadius.circular(7), border: Border.all(color: block.done ? t.success : t.ink3, width: AppTokens.strokeStrong)),
                       child: block.done ? AppIcon('check', size: 16, color: t.onColor) : null,
                     ),
                   ),
                 ),
               ),
             ),
-          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: field)),
+          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2h), child: field)),
           if (task != null) _TaskChip(key: Key('task-chip-${block.id}'), task: task!, members: members, tz: tz, labels: labels),
           if (onAssign != null)
             Semantics(
@@ -488,9 +988,9 @@ class _BlockRow extends StatelessWidget {
 }
 
 class _Toolbar extends StatelessWidget {
-  const _Toolbar({required this.onKind, required this.onAdd, required this.onUp, required this.onDown, required this.onDelete});
+  const _Toolbar({required this.onKind, required this.onStyle, required this.onTable, required this.onAdd, required this.onUp, required this.onDown, required this.onDelete});
   final ValueChanged<DocBlockKind> onKind;
-  final VoidCallback onAdd, onUp, onDown, onDelete;
+  final VoidCallback onStyle, onTable, onAdd, onUp, onDown, onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -509,12 +1009,14 @@ class _Toolbar extends StatelessWidget {
       decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
         child: Row(children: [
           btn('heading', 'Tiêu đề mục', () => onKind(DocBlockKind.heading)),
           btn('note', 'Đoạn văn', () => onKind(DocBlockKind.paragraph)),
           btn('checklist', 'Việc cần làm', () => onKind(DocBlockKind.task)),
-          Container(width: 1, height: 24, margin: const EdgeInsets.symmetric(horizontal: 4), color: t.line),
+          KeyedSubtree(key: const Key('tb-style'), child: btn('type', NoteFormatStrings.styleButton, onStyle)),
+          KeyedSubtree(key: const Key('tb-table'), child: btn('grid', NoteFormatStrings.tableButton, onTable)),
+          Container(width: AppTokens.stroke, height: AppTokens.s6, margin: const EdgeInsets.symmetric(horizontal: AppTokens.s1), color: t.line),
           btn('plus', 'Thêm khối', onAdd),
           btn('arrow_up', 'Đưa khối lên', onUp),
           btn('arrow_down', 'Đưa khối xuống', onDown),
@@ -536,17 +1038,17 @@ class _LeaveDialog extends StatelessWidget {
       backgroundColor: t.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(conflict ? 'Ghi chú đã được sửa ở nơi khác' : 'Chưa lưu được', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-          const SizedBox(height: 8),
+          Text(conflict ? 'Ghi chú đã được sửa ở nơi khác' : 'Chưa lưu được', style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: AppTokens.s2),
           Text(
             conflict ? 'Thay đổi của bạn chưa được lưu. Thoát bây giờ sẽ bỏ chúng.' : 'Thay đổi gần nhất chưa lưu được. Thoát bây giờ sẽ mất phần chưa lưu.',
-            style: ts(t.ink2, 16, h: 1.5),
+            style: ts(t.ink2, AppTokens.tBody, h: 1.5),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.s5),
           PillButton(label: 'Ở lại', onTap: () => Navigator.of(context).pop(false)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: 'Thoát và bỏ', kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop(true)),
         ]),
       ),
@@ -565,16 +1067,16 @@ class _ConflictDialog extends StatelessWidget {
       backgroundColor: t.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Ghi chú đã được sửa ở nơi khác', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-          const SizedBox(height: 8),
-          Text('Bản mới có tiêu đề “$remoteTitle”. Bạn muốn giữ bản nào?', style: ts(t.ink2, 16, h: 1.5)),
-          const SizedBox(height: 20),
+          Text('Ghi chú đã được sửa ở nơi khác', style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: AppTokens.s2),
+          Text('Bản mới có tiêu đề “$remoteTitle”. Bạn muốn giữ bản nào?', style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+          const SizedBox(height: AppTokens.s5),
           PillButton(label: 'Giữ bản của tôi', onTap: () => Navigator.of(context).pop(true)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: 'Dùng bản mới', kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop(false)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: 'Để sau', kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
         ]),
       ),
@@ -596,15 +1098,15 @@ class _TaskChip extends StatelessWidget {
     final who = members.where((m) => m.id == task.assigneeId).firstOrNull;
     final palette = t.eventColors;
     return Container(
-      margin: const EdgeInsets.only(left: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      margin: const EdgeInsets.only(left: AppTokens.s1),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
       decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (who != null) ...[
-          Container(width: 20, height: 20, alignment: Alignment.center, decoration: BoxDecoration(color: palette[who.colorIndex % palette.length], shape: BoxShape.circle), child: Text(who.initial, style: ts(t.onColor, 11, w: FontWeight.w800, h: 1))),
-          const SizedBox(width: 6),
+          Container(width: 20, height: 20, alignment: Alignment.center, decoration: BoxDecoration(color: palette[who.colorIndex % palette.length], shape: BoxShape.circle), child: Text(who.initial, style: ts(t.onColor, AppTokens.tMicro, w: FontWeight.w800, h: 1))),
+          const SizedBox(width: AppTokens.s1h),
         ],
-        Text(labels.dayMonth(task.dayIn(tz)), style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
+        Text(labels.dayMonth(task.dayIn(tz)), style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),
       ]),
     );
   }

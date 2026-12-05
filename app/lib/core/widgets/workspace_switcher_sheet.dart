@@ -1,0 +1,126 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/sheet_parts.dart';
+import '../../data/providers/workspace_admin_providers.dart';
+import '../../data/repositories/workspace_admin_repository.dart';
+import '../../data/workspace/workspace_policy.dart';
+import '../../core/models/workspace_role.dart';
+import 'ws_admin_strings.dart';
+
+/// SCR-WS-SWITCHER — bảng chuyển nhanh không gian làm việc. Chuyển được cả khi ngoại tuyến (chỉ mở mục đã tải trước).
+Future<void> showWorkspaceSwitcher(BuildContext context) => showEventSheet<void>(context, (_) => const WorkspaceSwitcherBody());
+
+class WorkspaceSwitcherBody extends ConsumerWidget {
+  const WorkspaceSwitcherBody({super.key});
+
+  Future<void> _go(BuildContext context, WidgetRef ref, WorkspaceSummary w) async {
+    final nav = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(workspacesProvider.notifier).switchTo(w.id);
+      nav.pop();
+    } on WorkspaceAdminException catch (e) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(WsAdminStrings.error(e.error))));
+    }
+  }
+
+  void _soon(BuildContext context) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(const SnackBar(content: Text(WsAdminStrings.soon)));
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final offline = ref.watch(offlineProvider);
+    final currentId = ref.watch(currentWorkspaceIdProvider);
+    final all = ref.watch(workspacesProvider);
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Semantics(header: true, child: Text(WsAdminStrings.switcherTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+          const SizedBox(height: AppTokens.s3),
+          if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: WsAdminStrings.switcherOffline)),
+          if (all.hasError && !all.hasValue)
+            NoteBox(tone: NoteTone.warn, icon: 'alert', text: all.error is WorkspaceAdminException ? WsAdminStrings.error((all.error! as WorkspaceAdminException).error) : WsAdminStrings.loadErrorTitle)
+          else if (all.isLoading && !all.hasValue)
+            const Padding(padding: EdgeInsets.all(AppTokens.s5), child: Center(child: CircularProgressIndicator()))
+          else ...[
+            for (final w in removedFrom(all.requireValue))
+              Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: NoteBox(key: Key('removed-${w.id}'), tone: NoteTone.warn, icon: 'alert', text: WsAdminStrings.removedFrom(w.name))),
+            for (final w in switchable(all.requireValue)) _WsRow(w: w, current: w.id == currentId, onTap: () => w.id == currentId ? Navigator.of(context).pop() : _go(context, ref, w)),
+            if (switcherState(all.requireValue) == SwitcherState.single)
+              Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2), child: Text(WsAdminStrings.single, key: const Key('switcher-single'), style: ts(t.ink2, AppTokens.tSm, h: 1.45))),
+          ],
+          const SizedBox(height: AppTokens.s2),
+          Row(children: [
+            Expanded(child: PillButton(label: WsAdminStrings.haveInvite, kind: BtnKind.tonal, leading: 'link', onTap: () => _soon(context))),
+            const SizedBox(width: AppTokens.s2),
+            Expanded(child: PillButton(label: WsAdminStrings.create, leading: 'plus', onTap: () => _soon(context))),
+          ]),
+        ]),
+      ),
+    );
+  }
+}
+
+class _WsRow extends StatelessWidget {
+  const _WsRow({required this.w, required this.current, required this.onTap});
+  final WorkspaceSummary w;
+  final bool current;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final palette = t.eventColors;
+    return Semantics(
+      button: true,
+      selected: current,
+      label: '${w.name}, ${w.role.label}${w.unread > 0 ? ', ${WsAdminStrings.unread(w.unread)}' : ''}${current ? ', ${WsAdminStrings.current}' : ''}',
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: Key('ws-${w.id}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
+          alignment: Alignment.centerLeft,
+          margin: const EdgeInsets.only(bottom: AppTokens.s2),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
+          decoration: BoxDecoration(color: current ? t.primarySoft : t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: current ? t.primary : t.line, width: current ? AppTokens.strokeStrong : AppTokens.stroke)),
+          child: Row(children: [
+            Container(
+              width: AppTokens.touchMin - AppTokens.s2,
+              height: AppTokens.touchMin - AppTokens.s2,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: palette[w.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rMd)),
+              child: Text(w.initial, style: ts(t.onColor, AppTokens.tBody, w: FontWeight.w800, h: 1)),
+            ),
+            const SizedBox(width: AppTokens.s3),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(w.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
+                Text(w.role.label, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
+              ]),
+            ),
+            if (w.unread > 0 && !current)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
+                decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                child: Text(WsAdminStrings.unread(w.unread), style: ts(t.primaryInk, AppTokens.tXs, w: FontWeight.w700)),
+              ),
+            if (current) AppIcon('check', color: t.primary),
+          ]),
+        ),
+      ),
+    );
+  }
+}

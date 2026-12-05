@@ -9,7 +9,7 @@ import '../../data/reminders/event_reminders.dart';
 import 'calendar_strings.dart';
 import '../../core/widgets/sheet_parts.dart';
 
-/// NOTIF-REMINDER — sheet chọn các lời nhắc "trước N phút" của sự kiện. Trả về danh sách chuẩn hóa (tăng dần); null khi hủy/đóng.
+/// SCR-NOTIF-REMINDER — sheet chọn các lời nhắc "trước N phút" của sự kiện. Trả về danh sách chuẩn hóa (tăng dần); null khi hủy/đóng.
 /// [startUtc]: giờ bắt đầu của lần xảy ra dùng để xem trước giờ nhắc; [now] để đánh dấu lần đã qua.
 /// Chưa có "Đặt làm mặc định cho sự kiện mới" của prototype (cần Cài đặt › Thông báo).
 Future<List<int>?> showReminderSheet(

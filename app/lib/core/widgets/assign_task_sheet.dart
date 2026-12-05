@@ -10,10 +10,14 @@ import 'sheet_strings.dart';
 
 /// Kết quả sheet giao việc: người nhận ('' = chưa giao), ngày hạn và giờ hạn (phút trong ngày; null = chỉ có ngày).
 class AssignResult {
-  const AssignResult({required this.assigneeId, required this.due, this.timeMinutes});
+  const AssignResult({required this.assigneeId, required this.due, this.timeMinutes, this.remindMinutes, this.remindChosen = false});
   final String assigneeId;
   final DateTime due;
   final int? timeMinutes;
+
+  /// Mức nhắc người dùng chọn (phút trước hạn; null = không nhắc). Chỉ có nghĩa khi [remindChosen] (sheet có hiện phần nhắc).
+  final int? remindMinutes;
+  final bool remindChosen;
 }
 
 /// SCR-DAY-ASSIGN — giao việc và đặt hạn cho một việc trong ghi chú. Trả về lựa chọn; null khi hủy/đóng.
@@ -27,17 +31,23 @@ Future<AssignResult?> showAssignTaskSheet(
   required DateTime today,
   required bool canEdit,
   CalendarLabels labels = const CalendarLabels(Locale('vi')),
+  bool remindAvailable = false,
+  int? initialRemind,
 }) =>
-    showEventSheet<AssignResult>(context, (_) => AssignTaskSheet(taskTitle: taskTitle, members: members, initialAssignee: initialAssignee, initialDue: initialDue, initialTimeMinutes: initialTimeMinutes, today: today, canEdit: canEdit, labels: labels));
+    showEventSheet<AssignResult>(context, (_) => AssignTaskSheet(taskTitle: taskTitle, members: members, initialAssignee: initialAssignee, initialDue: initialDue, initialTimeMinutes: initialTimeMinutes, today: today, canEdit: canEdit, labels: labels, remindAvailable: remindAvailable, initialRemind: initialRemind));
 
 class AssignTaskSheet extends StatefulWidget {
-  const AssignTaskSheet({super.key, required this.taskTitle, required this.members, required this.initialAssignee, required this.initialDue, required this.initialTimeMinutes, required this.today, required this.canEdit, required this.labels});
+  const AssignTaskSheet({super.key, required this.taskTitle, required this.members, required this.initialAssignee, required this.initialDue, required this.initialTimeMinutes, required this.today, required this.canEdit, required this.labels, this.remindAvailable = false, this.initialRemind});
   final String taskTitle, initialAssignee;
   final List<Member> members;
   final DateTime initialDue, today;
   final int? initialTimeMinutes;
   final bool canEdit;
   final CalendarLabels labels;
+
+  /// Có hiện phần "Nhắc việc" không (false khi nhắc chưa khả dụng ở bản này) và mức nhắc đang có.
+  final bool remindAvailable;
+  final int? initialRemind;
 
   @override
   State<AssignTaskSheet> createState() => _AssignTaskSheetState();
@@ -47,6 +57,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
   late String _assignee = widget.members.any((m) => m.id == widget.initialAssignee) ? widget.initialAssignee : '';
   late DateTime _due = DateTime(widget.initialDue.year, widget.initialDue.month, widget.initialDue.day);
   late int? _time = widget.initialTimeMinutes;
+  late int? _remind = widget.initialRemind;
 
   DateTime _plus(int days) => DateTime(widget.today.year, widget.today.month, widget.today.day + days);
 
@@ -139,6 +150,28 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
           ),
         );
 
+    Widget remindChip(String key, String label, int? minutes) {
+      final on = _remind == minutes;
+      return Semantics(
+        button: true,
+        selected: on,
+        enabled: edit,
+        label: label,
+        excludeSemantics: true,
+        child: GestureDetector(
+          key: Key(key),
+          behavior: HitTestBehavior.opaque,
+          onTap: edit ? () => setState(() => _remind = minutes) : null,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: AppTokens.touch),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: on ? Border.all(color: t.primary) : null),
+            child: Center(widthFactor: 1, child: Text(label, style: ts(on ? t.primary : t.ink, 14, w: FontWeight.w700))),
+          ),
+        ),
+      );
+    }
+
     final hm = _time == null ? '' : '${(_time! ~/ 60).toString().padLeft(2, '0')}:${(_time! % 60).toString().padLeft(2, '0')}';
     return SheetFrame(
       title: SheetStrings.assignTitle,
@@ -183,8 +216,21 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
           ),
         ]),
         if (_time != null) ...[const SizedBox(height: 8), field('as-time', hm, _pickTime, label: '${SheetStrings.assignTime} $hm')],
+        if (widget.remindAvailable) ...[
+          const SizedBox(height: 16),
+          Text(SheetStrings.remindTitle, style: ts(t.ink2, 14, w: FontWeight.w600)),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            remindChip('as-remind-none', SheetStrings.remindNone, null),
+            remindChip('as-remind-0', SheetStrings.remindAtDue, 0),
+            remindChip('as-remind-15', SheetStrings.remind15, 15),
+            remindChip('as-remind-60', SheetStrings.remind60, 60),
+          ]),
+          const SizedBox(height: 8),
+          Text(SheetStrings.remindNote, style: ts(t.ink3, 12, h: 1.45)),
+        ],
       ]),
-      actions: SheetActions(prefix: 'as', canEdit: edit, onDone: () => Navigator.of(context).pop(AssignResult(assigneeId: _assignee, due: _due, timeMinutes: _time))),
+      actions: SheetActions(prefix: 'as', canEdit: edit, onDone: () => Navigator.of(context).pop(AssignResult(assigneeId: _assignee, due: _due, timeMinutes: _time, remindMinutes: _remind, remindChosen: widget.remindAvailable))),
     );
   }
 }

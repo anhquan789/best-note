@@ -10,6 +10,9 @@ class EventNoteLink {
   final DateTime? occurrenceStartUtc;
 }
 
+/// Đề mục chứa các việc chưa xong mang từ buổi trước sang.
+const carryHeading = 'Từ buổi trước';
+
 String _two(int n) => n.toString().padLeft(2, '0');
 
 String _dmy(DateTime d) => '${_two(d.day)}/${_two(d.month)}/${d.year}';
@@ -31,7 +34,7 @@ NoteRecord buildMeetingNote(CalendarEvent e, {DateTime? occurrenceStartUtc, Note
   DocBlock blk(DocBlockKind k, [String text = '']) => DocBlock(id: newId(), kind: k, text: text);
   final carried = [for (final b in previous?.blocks ?? const <DocBlock>[]) if (b.kind == DocBlockKind.task && !b.done && b.text.trim().isNotEmpty) b.text];
   final blocks = [
-    if (carried.isNotEmpty) ...[blk(DocBlockKind.heading, 'Từ buổi trước'), for (final t in carried) blk(DocBlockKind.task, t)],
+    if (carried.isNotEmpty) ...[blk(DocBlockKind.heading, carryHeading), for (final t in carried) blk(DocBlockKind.task, t)],
     blk(DocBlockKind.heading, 'Chương trình'),
     blk(DocBlockKind.paragraph),
     blk(DocBlockKind.heading, 'Ghi chú'),

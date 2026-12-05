@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
+import '../../core/state/prefs.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/calendar_labels.dart';
@@ -121,7 +122,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
       color: t.surface,
       position: RelativeRect.fromLTRB(origin.dx - 220, origin.dy + 96, overlay.size.width - origin.dx, 0),
       items: [
-        for (final (id, icon, label) in const [('search', 'search', 'Tìm sự kiện'), ('widget', 'calendar', 'Widget lịch'), ('google', 'link', 'Lịch Google'), ('offline', 'cloud_off', 'Xem khi ngoại tuyến')])
+        for (final (id, icon, label) in const [('search', 'search', 'Tìm sự kiện'), ('widget', 'calendar', 'Widget lịch'), ('google', 'link', 'Lịch Google'), ('meetings', 'note', 'Họp và ghi chú'), ('offline', 'cloud_off', 'Xem khi ngoại tuyến')])
           PopupMenuItem<String>(
             value: id,
             height: AppTokens.touch,
@@ -129,7 +130,15 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
           ),
       ],
     );
-    if (choice != null && mounted) _toast('Màn này sẽ có ở bước sau');
+    if (choice == 'offline' && mounted) {
+      context.push('/calendar/offline');
+    } else if (choice == 'meetings' && mounted) {
+      context.push('/calendar/meetings');
+    } else if (choice == 'google' && mounted) {
+      context.push('/calendar/google');
+    } else if (choice != null && mounted) {
+      _toast('Màn này sẽ có ở bước sau');
+    }
   }
 
   @override
@@ -165,7 +174,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
         child: Stack(children: [
           Column(children: [
             CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: _more),
-            if (offline) CalendarOfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
+            if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               CalendarSwitch(active: 2, onSelect: _onSwitch),
@@ -184,7 +193,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                 child: PageView.builder(
                   controller: _pages,
                   onPageChanged: _onPage,
-                  itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
+                  itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, showWeekNumbers: ref.watch(showWeekNumbersProvider), today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
                 ),
               ),
               _Drawer(onOpenEvent: (e) => context.push(eventPathOf(e)), day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.push('/calendar/date/${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
@@ -209,12 +218,21 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
   }
 }
 
+/// Ngày Thứ Năm trong hàng [r] của lưới tháng.
+DateTime _thursdayOfRow(List<DateTime> days, int r, int firstDay) {
+  for (var col = 0; col < 7; col++) {
+    if (weekdayOfColumn(col, firstDay: firstDay) == DateTime.thursday) return days[r * 7 + col];
+  }
+  return days[r * 7];
+}
+
 class _MonthPage extends StatelessWidget {
-  const _MonthPage({required this.month, required this.tz, required this.labels, required this.firstDay, required this.today, required this.selected, required this.calendar, required this.onSelect});
+  const _MonthPage({required this.month, required this.tz, required this.labels, required this.firstDay, required this.showWeekNumbers, required this.today, required this.selected, required this.calendar, required this.onSelect});
   final DateTime month, today, selected;
   final String tz;
   final CalendarLabels labels;
   final int firstDay;
+  final bool showWeekNumbers;
   final CalendarData calendar;
   final ValueChanged<DateTime> onSelect;
 
@@ -228,6 +246,7 @@ class _MonthPage extends StatelessWidget {
       maxScaleFactor: 1.3,
       child: Column(children: [
         Row(children: [
+          if (showWeekNumbers) const SizedBox(width: AppTokens.s6),
           for (var i = 0; i < 7; i++)
             Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Center(child: Text(labels.dowShort(weekdayOfColumn(i, firstDay: firstDay)), style: ts(t.ink3, 12, w: FontWeight.w700))))),
         ]),
@@ -239,6 +258,18 @@ class _MonthPage extends StatelessWidget {
                 SizedBox(
                   height: rowH,
                   child: Row(children: [
+                    if (showWeekNumbers)
+                      SizedBox(
+                        width: AppTokens.s6,
+                        child: Center(
+                          // Số tuần ISO tính theo ngày Thứ Năm của hàng nên đúng cả khi tuần bắt đầu từ Chủ Nhật/Thứ Bảy.
+                          child: Semantics(
+                            label: 'Tuần ${isoWeekNumber(_thursdayOfRow(days, r, firstDay))}',
+                            excludeSemantics: true,
+                            child: Text('${isoWeekNumber(_thursdayOfRow(days, r, firstDay))}', key: Key('month-weeknum-$r'), style: ts(t.ink3, 10, w: FontWeight.w700)),
+                          ),
+                        ),
+                      ),
                     for (var col = 0; col < 7; col++)
                       Expanded(
                         child: _DayCell(

@@ -306,7 +306,7 @@ class _DocPanel extends StatelessWidget {
       body: [
         Text(doc.title, style: ts(t.ink, 18, w: FontWeight.w800, h: 1.3)),
         const SizedBox(height: 8),
-        for (final b in doc.blocks) _Line(text: b.text, kind: b.kind, done: b.done),
+        for (final b in doc.blocks) _Line(text: b.plainText, kind: b.kind, done: b.done),
       ],
     );
   }
@@ -382,8 +382,8 @@ class _MergePanel extends StatelessWidget {
         for (final s in result.segments)
           switch (s) {
             AutoBlock(:final block, :final fromOneSide) => fromOneSide
-                ? tinted(t.successSoft, Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: _Line(text: block.text, kind: block.kind, done: block.done)), const SizedBox(width: 8), _Pill(icon: 'check', label: 'Tự gộp', bg: t.surface, fg: t.success)]))
-                : _Line(text: block.text, kind: block.kind, done: block.done),
+                ? tinted(t.successSoft, Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: _Line(text: block.plainText, kind: block.kind, done: block.done)), const SizedBox(width: 8), _Pill(icon: 'check', label: 'Tự gộp', bg: t.surface, fg: t.success)]))
+                : _Line(text: block.plainText, kind: block.kind, done: block.done),
             ConflictBlock(:final blockId, :final mine, :final theirs) => conflictBox(
                 key: blockId,
                 value: choices[blockId] ?? MergeChoice.both,

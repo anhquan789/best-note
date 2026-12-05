@@ -6,7 +6,9 @@ import '../../core/utils/ids.dart';
 import '../calendar/recurrence_edit.dart';
 import '../drift/drift_calendar_repository.dart';
 import 'database_providers.dart';
+import 'event_notes_providers.dart';
 import '../fake/fake_calendar_repository.dart';
+import '../meeting/meeting_notes.dart' show EventNoteLink;
 import '../models/calendar_event.dart';
 import '../reminders/event_reminders.dart';
 import '../repositories/calendar_repository.dart';
@@ -98,7 +100,10 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     if (data == null || removed == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
     state = AsyncData(data.copyWith(events: [for (final e in data.events) if (e.id != id) e]));
     try {
+      final linksBefore = await _links();
       await ref.read(calendarRepositoryProvider).deleteEvent(id, revision: revision ?? removed.revision);
+      _unlinked[id] = _droppedSince(linksBefore, await _links());
+      ref.invalidate(eventNotesProvider); // lớp dữ liệu đã gỡ liên kết của sự kiện: nạp lại trạng thái liên kết
       return removed;
     } on CalendarException catch (e) {
       _readdIfAbsent(e.remote ?? removed);
@@ -115,7 +120,12 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     _readd(event);
     try {
       // Dùng bản đã lưu (revision mới) để lần sửa kế tiếp không bị coi là xung đột với chính mình.
-      _swap(event, await ref.read(calendarRepositoryProvider).createEvent(event));
+      final links = _unlinked.remove(event.id) ?? const <EventNoteLink>[];
+      final repo = ref.read(calendarRepositoryProvider);
+      // Có liên kết đã gỡ: dựng lại sự kiện và liên kết trong MỘT giao dịch ở lớp dữ liệu.
+      final saved = links.isEmpty ? await repo.createEvent(event) : (await repo.applyScoped(ScopedChange(upserts: [event], deletes: const [], restoreLinks: links))).first;
+      if (links.isNotEmpty) ref.invalidate(eventNotesProvider);
+      _swap(event, saved);
     } on CalendarException {
       _swap(event, null);
       rethrow;
@@ -146,7 +156,55 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     final before = state.asData?.value.eventById(eventId);
     if (before == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
     final change = applyScopedDelete(revision == null ? before : before.copyWith(revision: revision), occurrenceStartUtc, scope);
-    return _applyScoped(before, change, 'Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.');
+    final linksBefore = await _links();
+    await _applyScoped(before, change, 'Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.');
+    // Trả về thay đổi kèm liên kết đã gỡ để [restoreScoped] đặt lại (không dùng khi áp dụng thuận).
+    return ScopedChange(
+      upserts: change.upserts,
+      deletes: change.deletes,
+      seriesId: change.seriesId,
+      seriesBaseRevision: change.seriesBaseRevision,
+      linkOps: change.linkOps,
+      restoreLinks: _droppedSince(linksBefore, await _links()),
+    );
+  }
+
+  /// Liên kết hiện có trên máy (đọc lỗi thì coi như rỗng: hoàn tác chỉ mất phần khôi phục liên kết, không chặn xóa).
+  Future<List<EventNoteLink>> _links() async {
+    try {
+      return await ref.read(eventNotesRepositoryProvider).load();
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  static String _linkKey(EventNoteLink l) => '${l.eventId}|${l.occurrenceStartUtc?.millisecondsSinceEpoch ?? 'series'}';
+
+  List<EventNoteLink> _droppedSince(List<EventNoteLink> before, List<EventNoteLink> after) {
+    final kept = {for (final l in after) _linkKey(l)};
+    return [for (final l in before) if (!kept.contains(_linkKey(l))) l];
+  }
+
+  /// Liên kết bị gỡ khi xóa sự kiện thường, giữ tới khi người dùng hoàn tác ([restore]).
+  final Map<String, List<EventNoteLink>> _unlinked = {};
+
+  /// Hoàn tác [deleteScoped]: đưa chuỗi [before] về như trước khi xóa theo [change].
+  /// Liên kết sự kiện ⇄ ghi chú đã gỡ khi xóa ([ScopedChange.restoreLinks] của [change]) được đặt lại cùng giao dịch.
+  Future<void> restoreScoped(CalendarEvent before, ScopedChange change) async {
+    _requireEdit('khôi phục');
+    final cur = state.asData?.value.eventById(before.id);
+    if (cur == null || change.deletes.contains(before.id)) {
+      _unlinked[before.id] = change.restoreLinks;
+      return restore(before);
+    }
+    final undo = ScopedChange(
+      upserts: [before.copyWith(revision: cur.revision)],
+      deletes: [for (final e in change.upserts) if (e.id != before.id) e.id],
+      seriesId: before.id,
+      seriesBaseRevision: cur.revision,
+      restoreLinks: change.restoreLinks,
+    );
+    await _applyScoped(cur, undo, 'Không khôi phục được sự kiện. Kiểm tra mạng rồi thử lại.');
   }
 
   Future<ScopedChange> _applyScoped(CalendarEvent before, ScopedChange change, String failure) async {
@@ -162,6 +220,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     state = AsyncData(data.copyWith(events: optimistic));
     try {
       final saved = await ref.read(calendarRepositoryProvider).applyScoped(change);
+      if (change.linkOps.isNotEmpty || change.deletes.isNotEmpty) ref.invalidate(eventNotesProvider); // liên kết đã đổi ở lớp dữ liệu
       for (var i = 0; i < change.upserts.length; i++) {
         _swap(change.upserts[i], saved[i]);
       }
@@ -215,7 +274,7 @@ final calendarProvider = AsyncNotifierProvider.autoDispose<CalendarNotifier, Cal
   CalendarNotifier.new,
   retry: (_, _) => null,
   // Để ProviderScope lồng nhau (kịch bản debug) ghi đè được repository.
-  dependencies: [calendarRepositoryProvider],
+  dependencies: [calendarRepositoryProvider, eventNotesProvider],
 );
 
 /// Số lần dựng chỉ mục (để test khẳng định tick phút không dựng lại).

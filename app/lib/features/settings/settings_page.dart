@@ -11,7 +11,7 @@ import '../../core/utils/text_fold.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
-import '../auth/logout_sheet.dart';
+import '../../core/widgets/logout_sheet.dart';
 import 'settings_catalog.dart';
 import 'settings_strings.dart';
 
@@ -109,7 +109,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               constraints: const BoxConstraints(minHeight: 44),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
               decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: on ? Border.all(color: t.primary) : null),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: on ? t.primary : t.ink2), const SizedBox(width: 6), Flexible(child: Text(label, style: ts(on ? t.primary : t.ink, 14, w: FontWeight.w600)))]),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: on ? t.primary : t.ink2), const SizedBox(width: AppTokens.s1h), Flexible(child: Text(label, style: ts(on ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600)))]),
             ),
           ),
         );
@@ -121,44 +121,44 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         child: Column(children: [
           Container(
             constraints: const BoxConstraints(minHeight: 56),
-            padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s2, 0),
             alignment: Alignment.centerLeft,
-            child: Semantics(header: true, child: Text(SettingsStrings.title, style: ts(t.ink, 28, w: FontWeight.w800, h: 1.2))),
+            child: Semantics(header: true, child: Text(SettingsStrings.title, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2))),
           ),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(16, 4, 16, 4), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.offlineBanner)),
+          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s1), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.offlineBanner)),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
               children: [
                 if (!signedIn)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.only(bottom: AppTokens.s3),
                     child: Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppTokens.s4),
                       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(SettingsStrings.signedOutTitle, style: ts(t.ink, 16, w: FontWeight.w700)),
-                        const SizedBox(height: 4),
-                        Text(SettingsStrings.signedOutText, style: ts(t.ink2, 14, h: 1.4)),
-                        const SizedBox(height: 12),
+                        Text(SettingsStrings.signedOutTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                        const SizedBox(height: AppTokens.s1),
+                        Text(SettingsStrings.signedOutText, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+                        const SizedBox(height: AppTokens.s3),
                         PillButton(label: SettingsStrings.signIn, expand: false, onTap: () => context.go('/login')),
                       ]),
                     ),
                   ),
                 Container(
                   constraints: const BoxConstraints(minHeight: 48),
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                   decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: t.line, width: 1.5)),
                   child: Row(children: [
                     AppIcon.sm('search', color: t.ink3),
-                    const SizedBox(width: 8),
-                    Expanded(child: TextField(controller: _search, textInputAction: TextInputAction.search, style: ts(t.ink, 16), decoration: InputDecoration.collapsed(hintText: SettingsStrings.searchHint, hintStyle: ts(t.ink3, 16)))),
+                    const SizedBox(width: AppTokens.s2),
+                    Expanded(child: TextField(controller: _search, textInputAction: TextInputAction.search, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: SettingsStrings.searchHint, hintStyle: ts(t.ink3, AppTokens.tBody)))),
                     if (_search.text.isNotEmpty)
-                      Semantics(button: true, label: SettingsStrings.clearSearch, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _search.clear, child: SizedBox(width: 44, height: 44, child: Center(child: AppIcon.sm('x', color: t.ink2))))),
+                      Semantics(button: true, label: SettingsStrings.clearSearch, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _search.clear, child: SizedBox(width: AppTokens.touchMin, height: AppTokens.touchMin, child: Center(child: AppIcon.sm('x', color: t.ink2))))),
                   ]),
                 ),
                 if (query.isNotEmpty) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppTokens.s3),
                   if (results.isEmpty)
                     StateBlock(
                       art: const ToneArt(icon: 'search', tone: NoteTone.neutral, size: 88),
@@ -172,9 +172,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   else
                     _Card(children: [for (final (g, i) in results) _ItemRow(item: i, value: _value(i), path: g.title, onTap: () => _go(i))]),
                 ] else ...[
-                  const SizedBox(height: 16),
-                  Semantics(header: true, child: Text(SettingsStrings.quick, style: ts(t.ink3, 12, w: FontWeight.w800))),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppTokens.s4),
+                  Semantics(header: true, child: Text(SettingsStrings.quick, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+                  const SizedBox(height: AppTokens.s2),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     chip(SettingsStrings.quickDark, 'moon', () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark), on: dark),
                     if (signedIn) chip(SettingsStrings.quickLargeText, 'info', () => large ? ref.read(textScaleProvider.notifier).useSystem() : ref.read(textScaleProvider.notifier).set(130), on: large),
@@ -182,7 +182,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     if (signedIn && role == WorkspaceRole.owner) chip(SettingsStrings.quickExport, 'download', () => _toast(SettingsStrings.soon)),
                   ]),
                   if (signedIn) ...[
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppTokens.s4),
                     Semantics(
                       button: true,
                       label: '${SettingsStrings.syncTitle}: ${offline ? SettingsStrings.syncOffline : SettingsStrings.synced}',
@@ -191,21 +191,21 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                         onTap: () => _toast(SettingsStrings.soon),
                         child: Container(
                           constraints: const BoxConstraints(minHeight: 56),
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                           decoration: BoxDecoration(color: offline ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
                           child: Row(children: [
                             AppIcon(offline ? 'cloud_off' : 'cloud_sync', color: offline ? t.warn : t.success),
-                            const SizedBox(width: 12),
-                            Expanded(child: Text(SettingsStrings.syncTitle, style: ts(t.ink, 16, w: FontWeight.w700))),
-                            Text(offline ? SettingsStrings.syncOffline : SettingsStrings.synced, style: ts(offline ? t.warn : t.success, 14, w: FontWeight.w700)),
+                            const SizedBox(width: AppTokens.s3),
+                            Expanded(child: Text(SettingsStrings.syncTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
+                            Text(offline ? SettingsStrings.syncOffline : SettingsStrings.synced, style: ts(offline ? t.warn : t.success, AppTokens.tSm, w: FontWeight.w700)),
                           ]),
                         ),
                       ),
                     ),
                   ],
-                  const SizedBox(height: 16),
-                  Semantics(header: true, child: Text(SettingsStrings.allSettings, style: ts(t.ink3, 12, w: FontWeight.w800))),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppTokens.s4),
+                  Semantics(header: true, child: Text(SettingsStrings.allSettings, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+                  const SizedBox(height: AppTokens.s2),
                   for (final (g, items) in groups) ...[
                     _GroupCard(
                       group: g,
@@ -215,12 +215,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       valueOf: _value,
                       onItem: _go,
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppTokens.s2),
                   ],
                   if (signedIn) ...[
-                    const SizedBox(height: 8),
-                    Semantics(header: true, child: Text(SettingsStrings.yourAccount, style: ts(t.ink3, 12, w: FontWeight.w800))),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppTokens.s2),
+                    Semantics(header: true, child: Text(SettingsStrings.yourAccount, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+                    const SizedBox(height: AppTokens.s2),
                     _Card(children: [
                       _ItemRow(item: const SettingsItem(id: 'signout', icon: 'logout', title: SettingsStrings.signOut, danger: true), onTap: () => showLogoutSheet(context)),
                       _ItemRow(item: const SettingsItem(id: 'delete-account', icon: 'trash', title: SettingsStrings.deleteAccount, danger: true), onTap: () => context.push('/delete/info')),
@@ -283,17 +283,17 @@ class _GroupCard extends StatelessWidget {
               onTap: onToggle,
               child: Container(
                 constraints: const BoxConstraints(minHeight: 64),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2h),
                 child: Row(children: [
                   Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: Color.alphaBlend(color.withValues(alpha: .18), t.surface), borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(group.icon, color: color)),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppTokens.s3),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(group.title, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
-                      Text(group.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.3)),
+                      Text(group.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
+                      Text(group.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
                     ]),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AppTokens.s2),
                   RotatedBox(quarterTurns: open ? 2 : 0, child: AppIcon.sm('chevron_d', color: t.ink3)),
                 ]),
               ),
@@ -326,19 +326,19 @@ class _ItemRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 56),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
           child: Row(children: [
             AppIcon(item.icon, color: item.danger ? t.danger : t.ink2),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                if (path != null) Text(path!, style: ts(t.ink3, 12, h: 1.2)),
-                Text(item.title, style: ts(fg, 16, w: FontWeight.w600, h: 1.3)),
-                if (item.desc != null && path == null) Text(item.desc!, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.3)),
+                if (path != null) Text(path!, style: ts(t.ink3, AppTokens.tXs, h: 1.2)),
+                Text(item.title, style: ts(fg, AppTokens.tBody, w: FontWeight.w600, h: 1.3)),
+                if (item.desc != null && path == null) Text(item.desc!, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
               ]),
             ),
-            if (value != null) Padding(padding: const EdgeInsets.only(left: 8), child: Text(value!, style: ts(t.ink2, 14))),
-            const SizedBox(width: 4),
+            if (value != null) Padding(padding: const EdgeInsets.only(left: AppTokens.s2), child: Text(value!, style: ts(t.ink2, AppTokens.tSm))),
+            const SizedBox(width: AppTokens.s1),
             AppIcon.sm('chevron_r', color: t.ink3),
           ]),
         ),

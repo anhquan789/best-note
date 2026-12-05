@@ -1,3 +1,6 @@
+import 'package:best_note/data/providers/event_note_series_providers.dart';
+import 'package:best_note/data/meeting/event_note_series.dart' show EventNoteLinkState;
+import 'package:best_note/data/providers/event_note_source_providers.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -39,6 +42,8 @@ Future<(ProviderContainer, FakeNoteDocumentsRepository)> pump(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final repo = FakeNoteDocumentsRepository(scenario);
   final c = ProviderContainer(overrides: [
+    eventNoteSourceProvider.overrideWith((ref, id) => null),
+    eventNoteLinkStateProvider.overrideWith((ref, id) => EventNoteLinkState.none),
     noteDocumentsRepositoryProvider.overrideWithValue(repo),
     offlineProvider.overrideWith(() => _Offline(offline)),
     currentRoleProvider.overrideWith(() => _Role(role)),
@@ -143,12 +148,19 @@ void main() {
     await autosave(tester);
   });
 
+/// Thanh công cụ cuộn ngang; thêm nút kiểu chữ và bảng làm các nút cuối nằm ngoài màn hình hẹp nên cuộn trước khi chạm.
+Future<void> scrollToolbar(WidgetTester tester) async {
+  await tester.drag(find.byKey(const Key('tb-style')), const Offset(-400, 0));
+  await tester.pump();
+}
+
   testWidgets('thanh công cụ: đổi loại khối, thêm khối, xóa khối', (tester) async {
     await pump(tester);
     await tester.tap(find.widgetWithText(TextField, 'Ra bản beta trước 15/12.'));
     await tester.pump();
     await tester.tap(find.bySemanticsLabel('Tiêu đề mục'));
     await tester.pump();
+    await scrollToolbar(tester);
     await tester.tap(find.bySemanticsLabel('Xóa khối'));
     await tester.pump();
     expect(find.text('Ra bản beta trước 15/12.'), findsNothing);
@@ -159,6 +171,7 @@ void main() {
 
   testWidgets('chưa chạm khối nào mà bấm Xóa khối: nhắc chạm trước', (tester) async {
     await pump(tester);
+    await scrollToolbar(tester);
     await tester.tap(find.bySemanticsLabel('Xóa khối'));
     await tester.pump();
     expect(find.text('Chạm vào một khối trước'), findsOneWidget);
@@ -166,7 +179,7 @@ void main() {
 
   testWidgets('chỉ đọc: có thông báo, không có thanh công cụ, ô nhập chỉ đọc', (tester) async {
     final (_, repo) = await pump(tester, role: WorkspaceRole.viewer);
-    expect(find.text('Bạn chỉ có quyền đọc ghi chú này: xem được nhưng không sửa.'), findsOneWidget);
+    expect(find.text('Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.'), findsOneWidget);
     expect(find.bySemanticsLabel('Xóa khối'), findsNothing);
     for (final f in tester.widgetList<TextField>(find.byType(TextField))) {
       expect(f.readOnly, isTrue);

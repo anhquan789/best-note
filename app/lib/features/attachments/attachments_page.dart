@@ -1,0 +1,244 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/attachment_rules.dart';
+import '../../core/utils/byte_format.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/models/note_attachment.dart';
+import '../../data/providers/attachments_providers.dart';
+import '../../data/providers/notes_providers.dart';
+import '../../data/repositories/attachments_repository.dart';
+import 'attachments_strings.dart';
+
+/// SCR-NOTE-ATTACH (Gói WP-02, lát 1) — Tệp đính kèm của một ghi chú: lưu cục bộ, chờ tải lên khi có mạng (chưa nối Storage).
+/// Kiểm cỡ/loại/tên khi thêm; tệp thất bại giữ lại để thử lại. Thêm/gỡ/thử lại từ editor; mọi vai trò xem được danh sách.
+/// Trạng thái: default, rỗng, đang tải, lỗi, ngoại tuyến, chỉ xem. Chưa có nút tải xuống (cần Storage).
+class AttachmentsPage extends ConsumerStatefulWidget {
+  const AttachmentsPage({super.key, required this.noteId});
+  final String noteId;
+
+  @override
+  ConsumerState<AttachmentsPage> createState() => _AttachmentsPageState();
+}
+
+class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
+  String? _problem;
+
+  void _toast(String m) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(m)));
+
+  Future<void> _add() async {
+    final picker = ref.read(filePickerProvider);
+    if (picker == null) {
+      _toast(AttachmentStrings.pickerUnavailable);
+      return;
+    }
+    final f = await picker.pickFile();
+    if (f == null || !mounted) return;
+    try {
+      await ref.read(attachmentsProvider(widget.noteId).notifier).add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
+      if (mounted) setState(() => _problem = null);
+    } on AttachmentException catch (e) {
+      if (mounted) setState(() => _problem = AttachmentStrings.problem(e.problem, f.name));
+    } on AttachmentDeniedException catch (e) {
+      if (mounted) _toast(e.message);
+    }
+  }
+
+  Future<void> _guard(Future<void> Function() op) async {
+    try {
+      await op();
+    } on AttachmentDeniedException catch (e) {
+      if (mounted) _toast(e.message);
+    } catch (_) {
+      if (mounted) _toast('Chưa thực hiện được. Thử lại sau.');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final offline = ref.watch(offlineProvider);
+    final att = ref.watch(attachmentsProvider(widget.noteId));
+    final title = ref.watch(notesProvider).asData?.value.notes.where((n) => n.id == widget.noteId).firstOrNull?.title ?? AttachmentStrings.noteFallback;
+    final notifier = ref.read(attachmentsProvider(widget.noteId).notifier);
+
+    Widget body = att.when(
+      skipLoadingOnRefresh: false,
+      loading: () => const NotesSkeleton(),
+      error: (e, _) => StateBlock(
+        art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+        title: AttachmentStrings.errorTitle,
+        text: '',
+        actions: [PillButton(label: AttachmentStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(attachmentsProvider(widget.noteId)))],
+      ),
+      data: (list) {
+        if (list.isEmpty) {
+          return StateBlock(
+            art: const ToneArt(icon: 'file', tone: NoteTone.neutral),
+            title: AttachmentStrings.emptyTitle,
+            text: canEdit ? AttachmentStrings.emptyText : AttachmentStrings.emptyViewOnly,
+            actions: [if (canEdit) KeyedSubtree(key: const Key('att-empty-add'), child: PillButton(label: AttachmentStrings.add, leading: 'plus', expand: false, onTap: _add))],
+          );
+        }
+        return Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+          child: Column(children: [
+            for (var i = 0; i < list.length; i++) ...[
+              if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
+              _Row(
+                a: list[i],
+                canEdit: canEdit,
+                onRemove: () => _guard(() => notifier.remove(list[i].id)),
+                onRetry: () => _guard(() => notifier.retry(list[i].id)),
+              ),
+            ],
+          ]),
+        );
+      },
+    );
+
+    final list = att.asData?.value;
+    final total = list?.fold<int>(0, (s, a) => s + a.sizeBytes) ?? 0;
+    return ColoredBox(
+      color: t.bg,
+      child: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
+            child: Row(children: [
+              _IconBtn(icon: 'arrow_left', label: AttachmentStrings.back, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
+              Expanded(child: Semantics(header: true, child: Text(AttachmentStrings.title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+              if (canEdit) KeyedSubtree(key: const Key('att-add'), child: _IconBtn(icon: 'paperclip', label: AttachmentStrings.add, onTap: _add)),
+            ]),
+          ),
+          if (offline)
+            Container(
+              margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
+              padding: const EdgeInsets.all(AppTokens.s3),
+              decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(AttachmentStrings.offline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+            ),
+          Expanded(
+            child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
+              Container(
+                padding: const EdgeInsets.all(AppTokens.s3),
+                decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+                child: Row(children: [
+                  AppIcon('note', color: t.ink2),
+                  const SizedBox(width: AppTokens.s3),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                      if (list != null) Text(AttachmentStrings.count(list.length, formatBytes(total)), style: ts(t.ink3, AppTokens.tXs)),
+                    ]),
+                  ),
+                ]),
+              ),
+              if (_problem != null) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.warn, icon: 'alert', text: _problem!)],
+              const SizedBox(height: AppTokens.s3),
+              body,
+              if (canEdit && (list?.isNotEmpty ?? false)) ...[const SizedBox(height: AppTokens.s4), PillButton(label: AttachmentStrings.add, leading: 'plus', onTap: _add)],
+              const SizedBox(height: AppTokens.s4),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [AppIcon.sm('info', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text(AttachmentStrings.limits, style: ts(t.ink3, AppTokens.tXs, h: 1.45)))]),
+              if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(AttachmentStrings.viewOnly, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Row extends StatelessWidget {
+  const _Row({required this.a, required this.canEdit, required this.onRemove, required this.onRetry});
+  final NoteAttachment a;
+  final bool canEdit;
+  final VoidCallback onRemove, onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final kind = attachmentKindOf(a.name);
+    final (String label, Color fg, Color bg) = switch (kind) {
+      AttachmentKind.pdf => ('PDF', t.danger, t.dangerSoft),
+      AttachmentKind.document => ('DOC', t.info, t.infoSoft),
+      AttachmentKind.spreadsheet => ('XLS', t.success, t.successSoft),
+      AttachmentKind.presentation => ('PPT', t.warn, t.warnSoft),
+      AttachmentKind.image => ('IMG', t.primary, t.primarySoft),
+      _ => ('TXT', t.ink2, t.surface3),
+    };
+    final size = formatBytes(a.sizeBytes);
+    final (String meta, Color metaColor) = switch (a.status) {
+      AttachmentStatus.uploaded => ('$size · ${a.addedBy} · ${a.addedAt.toLocal().day}/${a.addedAt.toLocal().month}', t.ink3),
+      AttachmentStatus.local => ('$size · ${AttachmentStrings.waiting}', t.warn),
+      AttachmentStatus.failed => (AttachmentStrings.failed, t.danger),
+    };
+    return Container(
+      key: Key('att-${a.id}'),
+      constraints: const BoxConstraints(minHeight: 64),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
+      child: Row(children: [
+        Container(width: 44, height: 44, alignment: Alignment.center, decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w800))),
+        const SizedBox(width: AppTokens.s3),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.35)),
+            Text(meta, style: ts(metaColor, AppTokens.tXs, h: 1.4)),
+          ]),
+        ),
+        if (canEdit && a.status == AttachmentStatus.failed)
+          Semantics(
+            button: true,
+            label: AttachmentStrings.retryLabel(a.name),
+            excludeSemantics: true,
+            child: GestureDetector(
+              key: Key('att-retry-${a.id}'),
+              behavior: HitTestBehavior.opaque,
+              onTap: onRetry,
+              child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('refresh', color: t.primary))),
+            ),
+          ),
+        if (canEdit)
+          Semantics(
+            button: true,
+            label: AttachmentStrings.removeLabel(a.name),
+            excludeSemantics: true,
+            child: GestureDetector(
+              key: Key('att-rm-${a.id}'),
+              behavior: HitTestBehavior.opaque,
+              onTap: onRemove,
+              child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon.sm('trash', color: t.ink2))),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+class _IconBtn extends StatelessWidget {
+  const _IconBtn({required this.icon, required this.label, required this.onTap});
+  final String icon, label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: t.ink)))),
+    );
+  }
+}

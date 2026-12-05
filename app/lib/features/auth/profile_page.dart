@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
-import 'logout_sheet.dart';
+import '../../core/widgets/logout_sheet.dart';
 import 'widgets/auth_widgets.dart';
 
 /// SCR-AUTH-PROFILE — hồ sơ người dùng (vào từ Cài đặt).

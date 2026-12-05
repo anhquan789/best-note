@@ -36,12 +36,12 @@ class SyncSettingsPage extends ConsumerWidget {
             onTap: onTap,
             child: Container(
               constraints: const BoxConstraints(minHeight: 64),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
               child: Row(children: [
                 AppIcon(icon, color: t.ink2),
-                const SizedBox(width: 12),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, 16, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, 14, h: 1.4))])),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppTokens.s3),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, AppTokens.tSm, h: 1.4))])),
+                const SizedBox(width: AppTokens.s3),
                 Switch(key: Key('$id-switch'), value: on, onChanged: (_) => onTap(), activeTrackColor: t.primary, activeThumbColor: t.primaryInk, inactiveTrackColor: t.surface3, inactiveThumbColor: t.ink3),
               ]),
             ),
@@ -53,15 +53,15 @@ class SyncSettingsPage extends ConsumerWidget {
           child: Column(children: [for (var i = 0; i < children.length; i++) ...[if (i > 0) Divider(height: 1, color: t.line), children[i]]]),
         );
 
-    Widget head(String x) => Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Semantics(header: true, child: Text(x, style: ts(t.ink3, 12, w: FontWeight.w800))));
+    Widget head(String x) => Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(x, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))));
 
     Widget ruleRow(String icon, String title, String? key, String text) => Container(
           constraints: const BoxConstraints(minHeight: 56),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             AppIcon(icon, color: t.ink2),
-            const SizedBox(width: 12),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, 16, w: FontWeight.w700)), Text(text, key: key == null ? null : Key(key), style: ts(t.ink3, 14, h: 1.4))])),
+            const SizedBox(width: AppTokens.s3),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)), Text(text, key: key == null ? null : Key(key), style: ts(t.ink3, AppTokens.tSm, h: 1.4))])),
           ]),
         );
 
@@ -70,18 +70,18 @@ class SyncSettingsPage extends ConsumerWidget {
     return Material(
       type: MaterialType.transparency,
       child: SettingsSubpage(title: SettingsStrings.syncTitle, children: [
-        Text(SettingsStrings.syncLead, style: ts(t.ink2, 14, h: 1.45)),
+        Text(SettingsStrings.syncLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
         if (paused) ...[
-          const SizedBox(height: 16),
+          const SizedBox(height: AppTokens.s4),
           Container(
             key: const Key('sync-paused-card'),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppTokens.s4),
             decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(SettingsStrings.syncPausedTitle, style: ts(t.warn, 16, w: FontWeight.w800)),
-              const SizedBox(height: 4),
-              Text(SettingsStrings.syncPausedSub, style: ts(t.ink2, 14, h: 1.4)),
-              const SizedBox(height: 12),
+              Text(SettingsStrings.syncPausedTitle, style: ts(t.warn, AppTokens.tBody, w: FontWeight.w800)),
+              const SizedBox(height: AppTokens.s1),
+              Text(SettingsStrings.syncPausedSub, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+              const SizedBox(height: AppTokens.s3),
               PillButton(key: const Key('sync-resume-btn'), label: SettingsStrings.syncResume, kind: BtnKind.tonal, onTap: n.resume),
             ]),
           ),
@@ -92,10 +92,10 @@ class SyncSettingsPage extends ConsumerWidget {
           toggleRow('sync-low', 'cloud', SettingsStrings.syncLowData, SettingsStrings.syncLowDataSub, s.lowData, () => n.setLowData(!s.lowData)),
         ]),
         if (!paused) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           PillButton(key: const Key('sync-pause-btn'), label: SettingsStrings.syncPause, kind: BtnKind.tonal, leading: 'clock', onTap: n.pauseForOneHour),
-          const SizedBox(height: 4),
-          Text(SettingsStrings.syncPauseHint, style: ts(t.ink3, 12, h: 1.4)),
+          const SizedBox(height: AppTokens.s1),
+          Text(SettingsStrings.syncPauseHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
         ],
         head(SettingsStrings.syncRules),
         card([
@@ -115,11 +115,11 @@ class SyncSettingsPage extends ConsumerWidget {
               onTap: () => context.push('/notes/sync'),
               child: Container(
                 constraints: const BoxConstraints(minHeight: 56),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                 child: Row(children: [
                   AppIcon('cloud_sync', color: t.ink2),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(SettingsStrings.syncCenter, style: ts(t.ink, 16, w: FontWeight.w700))),
+                  const SizedBox(width: AppTokens.s3),
+                  Expanded(child: Text(SettingsStrings.syncCenter, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
                   AppIcon('chevron_r', color: t.ink3),
                 ]),
               ),
