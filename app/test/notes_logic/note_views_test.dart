@@ -30,8 +30,8 @@ void main() {
     });
     test('sửa trong 7 ngày: tính theo NGÀY LỊCH của người xem (gồm hôm nay), không theo 168 giờ', () {
       // Hôm nay 05/12; 7 ngày gần nhất = 29/11 đến 05/12.
-      expect(noteMatches(n('a', 'A', at: vnTime(29, 0, 1)), const EditedWithinRule(7), nowUtc: now, tz: vn), isTrue, reason: '29/11 00:01 vẫn thuộc ngày thứ 7');
-      expect(noteMatches(n('a', 'A', at: vnTime(28, 23, 59)), const EditedWithinRule(7), nowUtc: now, tz: vn), isFalse, reason: '28/11 23:59 là ngày thứ 8');
+      expect(noteMatches(n('a', 'A', at: vnTime(5, 0, 1).subtract(const Duration(days: 6))), const EditedWithinRule(7), nowUtc: now, tz: vn), isTrue, reason: '29/11 00:01 vẫn thuộc ngày thứ 7');
+      expect(noteMatches(n('a', 'A', at: vnTime(5, 0, 0).subtract(const Duration(days: 6, minutes: 1))), const EditedWithinRule(7), nowUtc: now, tz: vn), isFalse, reason: '28/11 23:59 là ngày thứ 8');
       expect(noteMatches(n('a', 'A', at: vnTime(5, 8)), const EditedWithinRule(1), nowUtc: now, tz: vn), isTrue);
       expect(noteMatches(n('a', 'A', at: vnTime(4, 23, 59)), const EditedWithinRule(1), nowUtc: now, tz: vn), isFalse);
     });
