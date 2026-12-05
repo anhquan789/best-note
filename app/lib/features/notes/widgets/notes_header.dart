@@ -90,7 +90,7 @@ Future<void> _openMore(BuildContext context) async {
     color: t.surface,
     position: RelativeRect.fromLTRB(origin.dx - 200, origin.dy, overlay.size.width - origin.dx, 0),
     items: [
-      for (final (id, icon, label) in const [('folders', 'folder', 'Thư mục'), ('tags', 'tag', 'Thẻ'), ('trash', 'trash', 'Thùng rác'), ('members', 'users', 'Thành viên')])
+      for (final (id, icon, label) in const [('folders', 'folder', 'Thư mục'), ('tags', 'tag', 'Thẻ'), ('smart', 'filter', 'Thư mục thông minh'), ('trash', 'trash', 'Thùng rác'), ('members', 'users', 'Thành viên')])
         PopupMenuItem<String>(
           value: id,
           height: AppTokens.touch,
@@ -99,7 +99,7 @@ Future<void> _openMore(BuildContext context) async {
     ],
   );
   if (!context.mounted || choice == null) return;
-  if (choice == 'trash' || choice == 'folders' || choice == 'tags') {
+  if (choice == 'trash' || choice == 'folders' || choice == 'tags' || choice == 'smart') {
     context.push('/notes/$choice');
   } else {
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Màn này sẽ có ở bước sau')));
@@ -173,7 +173,7 @@ class SyncRow extends StatelessWidget {
               children: [
                 _SegBtn('list', 'Dạng danh sách', on: true, t: t),
                 const SizedBox(width: 2),
-                _SegBtn('grid', 'Dạng lưới', on: false, t: t),
+                _SegBtn('grid', 'Dạng lưới', on: false, t: t, onTap: () => context.push('/notes/gallery')),
               ],
             ),
           ),
@@ -184,17 +184,21 @@ class SyncRow extends StatelessWidget {
 }
 
 class _SegBtn extends StatelessWidget {
-  const _SegBtn(this.icon, this.label, {required this.on, required this.t});
+  const _SegBtn(this.icon, this.label, {required this.on, required this.t, this.onTap});
   final String icon, label;
   final bool on;
   final AppTokens t;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
         selected: on,
         label: label,
-        child: Container(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Container(
           width: 44,
           height: 44,
           alignment: Alignment.center,
@@ -204,6 +208,7 @@ class _SegBtn extends StatelessWidget {
             boxShadow: on ? t.elev1 : null,
           ),
           child: AppIcon.sm(icon, color: on ? t.ink : t.ink2),
+        ),
         ),
       );
 }
