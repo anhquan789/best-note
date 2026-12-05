@@ -134,6 +134,8 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
       context.push('/calendar/offline');
     } else if (choice == 'meetings' && mounted) {
       context.push('/calendar/meetings');
+    } else if (choice == 'google' && mounted) {
+      context.push('/calendar/google');
     } else if (choice != null && mounted) {
       _toast('Màn này sẽ có ở bước sau');
     }

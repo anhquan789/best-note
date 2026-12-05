@@ -22,6 +22,9 @@ import '../../features/calendar/calendar_event_edit_page.dart';
 import '../../features/calendar/calendar_event_page.dart';
 import '../../features/calendar/calendar_list_page.dart';
 import '../../features/calendar/calendar_offline_page.dart';
+import '../../features/gcal/gcal_disconnect_page.dart';
+import '../../features/gcal/gcal_overlay_page.dart';
+import '../../features/gcal/gcal_page.dart';
 import '../../features/calendar/calendar_page.dart';
 import '../../features/calendar/meeting_find_page.dart';
 import '../../features/calendar/meeting_marks_page.dart';
@@ -220,6 +223,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   appRoute(path: 'edit', builder: (_, state) => CalendarEventEditPage(eventId: state.pathParameters['id'] ?? '', occurrenceStart: occurrenceFromQuery(state.uri))),
                 ]),
                 appRoute(path: 'offline', builder: (_, _) => const CalendarOfflinePage()),
+                appRoute(path: 'google', builder: (_, _) => const GcalOverlayPage()),
                 appRoute(path: 'meetings', builder: (_, _) => const MeetingMarksPage(), routes: [
                   appRoute(path: 'find', builder: (_, _) => const MeetingFindPage()),
                   appRoute(path: 'tasks', builder: (_, _) => const MeetingTasksPage()),
@@ -249,6 +253,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'storage', builder: (_, _) => const StoragePage()),
                 appRoute(path: 'offline-actions', builder: (_, _) => const OfflineActionsPage()),
                 appRoute(path: 'calendar', builder: (_, _) => const CalendarSettingsPage()),
+                appRoute(path: 'gcal', builder: (_, _) => const GcalPage(), routes: [
+                  appRoute(path: 'disconnect', builder: (_, _) => const GcalDisconnectPage()),
+                ]),
                 appRoute(path: 'help', builder: (_, _) => const HelpPage()),
                 appRoute(path: 'whatsnew', builder: (_, _) => const WhatsNewPage()),
                 appRoute(path: 'notif', builder: (_, _) => const NotificationSettingsPage()),
