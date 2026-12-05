@@ -47,8 +47,14 @@ final meetingNoteEditProvider = Provider<MeetingNoteEdit>((ref) => (noteId, edit
 typedef EventFromHit = Future<CalendarEvent> Function({required String title, required DateHit hit, required int minute, required Duration length, required int colorIndex});
 
 final eventFromHitProvider = Provider<EventFromHit>((ref) => ({required title, required hit, required minute, required length, required colorIndex}) async {
-  await ref.read(calendarProvider.future); // lịch phải nạp xong trước khi tạo
-  final tz = ref.read(viewerTzProvider);
-  final start = hitStartUtc(hit, tz, minute: minute);
-  return ref.read(calendarProvider.notifier).createTimed(title: title.trim(), startUtc: start, endUtc: start.add(length), tz: tz, colorIndex: colorIndex);
+  // calendarProvider tự hủy khi không ai xem: giữ sống trong lúc nạp và tạo.
+  final keep = ref.listen(calendarProvider, (_, _) {});
+  try {
+    await ref.read(calendarProvider.future);
+    final tz = ref.read(viewerTzProvider);
+    final start = hitStartUtc(hit, tz, minute: minute);
+    return await ref.read(calendarProvider.notifier).createTimed(title: title.trim(), startUtc: start, endUtc: start.add(length), tz: tz, colorIndex: colorIndex);
+  } finally {
+    keep.close();
+  }
 }, dependencies: [calendarProvider]);

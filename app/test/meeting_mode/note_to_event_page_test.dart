@@ -200,7 +200,7 @@ void main() {
     expect(find.byKey(const Key('toevent-offline')), findsOneWidget);
     await tap(tester, 'toevent-hit-0');
     await tap(tester, 'toevent-create');
-    expect(find.textContaining('lưu trên máy'), findsOneWidget);
+    expect(find.descendant(of: find.byType(SnackBar), matching: find.textContaining('lưu trên máy')), findsOneWidget);
   });
 
   for (final b in [Brightness.light, Brightness.dark]) {

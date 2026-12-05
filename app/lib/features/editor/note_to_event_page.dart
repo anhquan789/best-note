@@ -1,9 +1,142 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-/// SCR-NOTE-TOEVENT (chưa dựng).
-class NoteToEventPage extends StatelessWidget {
+import '../../core/state/app_state.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/event_route.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/subpage_bar.dart';
+import '../../data/meeting/text_to_event.dart';
+import '../../data/models/note_document.dart';
+import '../../data/providers/editor_providers.dart';
+import '../../data/providers/meeting_mode_providers.dart';
+import '../../data/repositories/calendar_repository.dart';
+import 'meeting_mode_strings.dart';
+import 'note_to_event_sheet.dart';
+
+/// SCR-NOTE-TOEVENT (Gói WP-05) — gạch chấm các cụm ngày giờ tiếng Việt/Nhật trong ghi chú; chạm một cụm để tạo sự kiện.
+/// Phân tích chỉ chạy trên máy; ngày giờ mơ hồ ("5h") thì hỏi lại sáng hay chiều.
+class NoteToEventPage extends ConsumerStatefulWidget {
   const NoteToEventPage({super.key, required this.noteId});
   final String noteId;
+
   @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
+  ConsumerState<NoteToEventPage> createState() => _NoteToEventPageState();
+}
+
+class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
+  NoteDocument? _doc;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() => _failed = false);
+    try {
+      final d = await ref.read(noteDocumentsRepositoryProvider).load(widget.noteId);
+      if (mounted) setState(() => _doc = d);
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  Future<void> _create(String line, DateHit hit, int hitStart) async {
+    final doc = _doc!;
+    final labels = ref.read(calendarLabelsProvider);
+    final input = await showToEventSheet(context, hit: hit, initialTitle: suggestEventTitle(line, hit, hitStart, doc.title.trim()), labels: labels);
+    if (input == null || !mounted) return;
+    final offline = ref.read(offlineProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
+    try {
+      final e = await ref.read(eventFromHitProvider)(title: input.title, hit: hit, minute: input.minute, length: input.length, colorIndex: input.colorIndex);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(offline ? MeetingModeStrings.savedOffline : MeetingModeStrings.createdEvent(e.title)), action: SnackBarAction(label: MeetingModeStrings.view, onPressed: () => router.push(eventPath(e.id)))));
+    } on CalendarException catch (e) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final offline = ref.watch(offlineProvider);
+    return Scaffold(
+      backgroundColor: t.bg,
+      body: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          SubpageBar(title: MeetingModeStrings.toEventTitle, backLabel: MeetingModeStrings.back, onBack: () => context.canPop() ? context.pop() : context.go('/notes/edit/${widget.noteId}')),
+          Expanded(child: _body(t, canEdit, offline)),
+        ]),
+      ),
+    );
+  }
+
+  Widget _body(AppTokens t, bool canEdit, bool offline) {
+    if (_failed) {
+      return Center(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(MeetingModeStrings.loadError, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
+          const SizedBox(height: AppTokens.s4),
+          PillButton(label: MeetingModeStrings.retry, kind: BtnKind.tonal, expand: false, onTap: _load),
+        ]),
+      );
+    }
+    final doc = _doc;
+    if (doc == null) return const Center(child: CircularProgressIndicator());
+    final now = ref.read(clockProvider)();
+    var n = 0;
+    final rows = <Widget>[];
+    for (final b in doc.blocks) {
+      if (b.kind == DocBlockKind.table || b.text.trim().isEmpty) continue;
+      final hits = parseDateHits(b.text, now);
+      final heading = b.kind == DocBlockKind.heading;
+      final base = ts(heading ? t.ink : t.ink2, heading ? AppTokens.tH : AppTokens.tBody, w: heading ? FontWeight.w700 : FontWeight.w400, h: 1.5);
+      final spans = <InlineSpan>[];
+      var at = 0;
+      for (final h in hits) {
+        if (h.start > at) spans.add(TextSpan(text: b.text.substring(at, h.start)));
+        final idx = n++;
+        spans.add(WidgetSpan(
+          alignment: PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: Semantics(
+            button: canEdit,
+            label: MeetingModeStrings.hitLabel(h.text),
+            excludeSemantics: true,
+            child: GestureDetector(
+              key: Key('toevent-hit-$idx'),
+              onTap: canEdit ? () => _create(b.text, h, h.start) : null,
+              child: Text(h.text, style: base.copyWith(color: t.accent, fontWeight: FontWeight.w700, decoration: TextDecoration.underline, decorationStyle: TextDecorationStyle.dotted, decorationColor: t.accent)),
+            ),
+          ),
+        ));
+        at = h.end;
+      }
+      if (at < b.text.length) spans.add(TextSpan(text: b.text.substring(at)));
+      rows.add(Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: Text.rich(TextSpan(style: base, children: spans))));
+    }
+    return ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
+      Semantics(header: true, child: Text(doc.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+      const SizedBox(height: AppTokens.s3),
+      if (offline) ...[const NoteBox(key: Key('toevent-offline'), icon: 'cloud_off', tone: NoteTone.warn, text: MeetingModeStrings.toEventOffline), const SizedBox(height: AppTokens.s3)],
+      if (!canEdit) ...[const NoteBox(key: Key('toevent-viewer'), icon: 'lock', text: MeetingModeStrings.toEventViewer), const SizedBox(height: AppTokens.s3)],
+      if (n == 0)
+        const NoteBox(key: Key('toevent-empty'), icon: 'calendar', text: MeetingModeStrings.noMatch)
+      else
+        const NoteBox(icon: 'calendar', text: MeetingModeStrings.toEventHint),
+      const SizedBox(height: AppTokens.s4),
+      ...rows,
+    ]);
+  }
 }
