@@ -35,15 +35,45 @@ class FakeWorkspaceAdminRepository implements WorkspaceAdminRepository {
     _items = [for (final w in _items) w.id == id ? w.copyWith(name: name, colorIndex: colorIndex) : w];
   }
 
-  @override
-  Future<void> transferOwnership(String id, String toMemberId) => throw UnimplementedError();
+  WorkspaceSummary _find(String id) => _items.where((w) => w.id == id).firstOrNull ?? (throw const WorkspaceAdminException(WorkspaceAdminError.notFound));
+
+  Future<void> _danger() async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    if (failDanger) throw Exception('mạng');
+  }
 
   @override
-  Future<void> leave(String id, {required bool wipeLocal}) => throw UnimplementedError();
+  Future<void> transferOwnership(String id, String toMemberId) async {
+    await _danger();
+    final cur = _find(id);
+    _items = [for (final w in _items) w.id == cur.id ? w.copyWith(role: WorkspaceRole.admin) : w];
+  }
 
   @override
-  Future<DeletionPlan> scheduleDelete(String id, {required String typedName}) => throw UnimplementedError();
+  Future<void> leave(String id, {required bool wipeLocal}) async {
+    await _danger();
+    _find(id);
+    lastLeaveWipe = wipeLocal;
+    _items = [for (final w in _items) if (w.id != id) w];
+  }
 
   @override
-  Future<void> undoDelete(String id) => throw UnimplementedError();
+  Future<DeletionPlan> scheduleDelete(String id, {required String typedName}) async {
+    await _danger();
+    final cur = _find(id);
+    if (typedName.trim().replaceAll(RegExp(r'\s+'), ' ') != cur.name) throw const WorkspaceAdminException(WorkspaceAdminError.nameMismatch);
+    final plan = scheduleDeletion(now);
+    _items = [for (final w in _items) w.id == id ? w.copyWith(deletionUndoUntilUtc: plan.undoUntilUtc) : w];
+    return plan;
+  }
+
+  @override
+  Future<void> undoDelete(String id) async {
+    await _danger();
+    final cur = _find(id);
+    final until = cur.deletionUndoUntilUtc;
+    if (until == null) throw const WorkspaceAdminException(WorkspaceAdminError.notFound);
+    if (!now.isBefore(until)) throw const WorkspaceAdminException(WorkspaceAdminError.undoExpired);
+    _items = [for (final w in _items) w.id == id ? w.copyWith(clearDeletion: true) : w];
+  }
 }
