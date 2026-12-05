@@ -70,6 +70,9 @@ import '../../features/settings/account_page.dart';
 import '../../features/privacy/feature_off_page.dart';
 import '../../features/privacy/privacy_crash_page.dart';
 import '../../features/privacy/privacy_page.dart';
+import '../../features/settings/layout_page.dart';
+import '../../features/settings/offline_prefs_page.dart';
+import '../../features/settings/scopes_page.dart';
 import '../../features/settings/storage_page.dart';
 import '../../features/settings/calendar_settings_page.dart';
 import '../../features/settings/help_page.dart';
@@ -252,6 +255,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'appearance', builder: (_, _) => const AppearancePage()),
                 appRoute(path: 'text', builder: (_, _) => const TextSizePage()),
                 appRoute(path: 'usage', builder: (_, _) => const UsagePage()),
+                appRoute(path: 'offline', builder: (_, _) => const OfflinePrefsPage()),
+                appRoute(path: 'layout', builder: (_, _) => const LayoutPage()),
+                appRoute(path: 'scopes', builder: (_, _) => const ScopesPage()),
                 appRoute(path: 'privacy', builder: (_, _) => const PrivacyPage(), routes: [
                   appRoute(path: 'crash', builder: (_, _) => const PrivacyCrashPage()),
                   appRoute(path: 'features', builder: (_, _) => const FeatureOffPage()),

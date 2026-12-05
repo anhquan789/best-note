@@ -58,6 +58,8 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'theme', icon: 'sparkle', title: 'Giao diện', keywords: 'giao dien appearance theme sang toi dark light he thong night mode dem', route: '/settings/appearance'),
     SettingsItem(id: 'text', icon: 'info', title: 'Cỡ chữ và trợ năng', keywords: 'co chu chu lon text size accessibility tro nang voiceover talkback tuong phan contrast giam chuyen dong reduce motion', route: '/settings/text'),
     SettingsItem(id: 'region', icon: 'clock', title: 'Ngôn ngữ và khu vực', keywords: 'khu vuc region dinh dang ngay date format 24 gio 12 gio ngay dau tuan thu hai chu nhat mui gio time zone', route: '/settings/region'),
+    SettingsItem(id: 'layout', icon: 'grid', title: 'Bố cục và xoay màn hình', desc: 'Cỡ cửa sổ, thanh điều hướng 3 hay 4 mục', keywords: 'bo cuc layout xoay man hinh rotate landscape ngang thanh dieu huong navigation tablet may bang compact medium expanded', route: '/settings/layout'),
+    SettingsItem(id: 'scopes', icon: 'settings', title: 'Phạm vi cài đặt', desc: 'Tài khoản, Máy này hay Không gian', keywords: 'pham vi cai dat scope may nay tai khoan khong gian dat lai reset mac dinh', route: '/settings/scopes'),
   ]),
   SettingsGroup(id: 'calendar', icon: 'calendar', colorIndex: 0, needsAuth: true, title: 'Lịch', desc: 'Kiểu xem, thời lượng, lời nhắc, lịch Google', items: [
     SettingsItem(id: 'cal', icon: 'calendar', title: 'Cài đặt lịch', desc: 'Kiểu xem, thời lượng, lời nhắc, giờ làm việc', keywords: 'lich calendar kieu xem view thoi luong reminder gio lam viec', route: '/settings/calendar'),
@@ -65,7 +67,7 @@ const settingsGroups = <SettingsGroup>[
   ]),
   SettingsGroup(id: 'data', icon: 'cloud', colorIndex: 1, needsAuth: true, title: 'Dữ liệu và ngoại tuyến', desc: 'Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ', items: [
     SettingsItem(id: 'storage', icon: 'folder', title: 'Dung lượng trên máy', desc: 'Dữ liệu đã lưu trên máy', keywords: 'dung luong storage bo nho cache xoa bo nho dem tep file anh', route: '/settings/storage'),
-    SettingsItem(id: 'offline', icon: 'cloud', title: 'Tải sẵn để dùng ngoại tuyến', desc: 'Chọn không gian và số tháng lịch', keywords: 'ngoai tuyen offline tai truoc download preload'),
+    SettingsItem(id: 'offline', icon: 'cloud', title: 'Tải sẵn để dùng ngoại tuyến', desc: 'Chọn không gian và số tháng lịch', keywords: 'ngoai tuyen offline tai truoc download preload', route: '/settings/offline'),
     SettingsItem(id: 'sync', icon: 'cloud_sync', title: 'Đồng bộ và tiết kiệm dữ liệu', desc: 'Chỉ Wi-Fi, tiết kiệm dữ liệu di động', keywords: 'dong bo sync wifi tiet kiem du lieu low data', route: '/settings/sync'),
     SettingsItem(id: 'offline-actions', icon: 'cloud_off', title: 'Cần mạng hay không?', desc: 'Thao tác nào làm được khi ngoại tuyến', keywords: 'can mang ngoai tuyen offline thao tac network khong co mang', route: '/settings/offline-actions'),
     SettingsItem(id: 'sync-status', icon: 'refresh', title: 'Trạng thái đồng bộ', desc: 'Hàng đợi, xung đột', keywords: 'dong bo sync trang thai status trung tam hang doi queue pending', route: '/notes/sync'),
