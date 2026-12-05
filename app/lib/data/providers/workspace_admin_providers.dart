@@ -1,9 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../fake/fake_workspace_admin_repository.dart';
 import '../repositories/workspace_admin_repository.dart';
+import '../workspace/danger_policy.dart';
 import '../workspace/workspace_policy.dart';
+import '../rules/workspace_rules.dart';
+import 'members_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
 /// Release chưa có cổng thật (TODO M1) nên null → giao diện báo "chưa khả dụng".
@@ -46,6 +50,101 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     }
     final cur = state.asData?.value ?? base;
     state = AsyncData([for (final w in cur) w.id == id ? w.copyWith(name: trimmed, colorIndex: colorIndex) : w]);
+  }
+
+  WorkspaceAdminRepository _repo() => ref.read(workspaceAdminRepositoryProvider) ?? (throw const WorkspaceAdminException(WorkspaceAdminError.unavailable));
+
+  void _needOwner() {
+    if (!canUseDanger(ref.read(currentRoleProvider))) throw const WorkspaceAdminException(WorkspaceAdminError.forbidden);
+  }
+
+  void _needOnline() {
+    if (ref.read(offlineProvider)) throw const WorkspaceAdminException(WorkspaceAdminError.needsNetwork);
+  }
+
+  /// Gọi máy chủ: lỗi quản trị giữ nguyên, lỗi khác (mạng) coi là cần mạng; thất bại thì KHÔNG đổi gì ở máy.
+  Future<T> _call<T>(Future<T> Function() f) async {
+    try {
+      return await f();
+    } on WorkspaceAdminException {
+      rethrow;
+    } catch (_) {
+      throw const WorkspaceAdminException(WorkspaceAdminError.needsNetwork);
+    }
+  }
+
+  /// Chuyển quyền chủ sở hữu của không gian đang mở cho [toId]; mình thành Quản trị viên. Cần mạng; không đổi gì nếu thất bại.
+  Future<void> transferOwnership(String toId) async {
+    _needOwner();
+    _needOnline();
+    final repo = _repo();
+    final meId = ref.read(meIdProvider);
+    final members = await ref.read(membersProvider.future);
+    if (!isValidTransferTarget(members, meId, toId) || checkTransferOwnership(members, actorId: meId, targetId: toId) is! RuleOk) {
+      throw const WorkspaceAdminException(WorkspaceAdminError.invalidTarget);
+    }
+    final id = ref.read(currentWorkspaceIdProvider);
+    await _call(() => repo.transferOwnership(id, toId));
+    ref.read(membersProvider.notifier).applyTransfer(meId, toId);
+    ref.read(currentRoleProvider.notifier).set(WorkspaceRole.admin);
+    final cur = state.asData?.value ?? const <WorkspaceSummary>[];
+    state = AsyncData([for (final w in cur) w.id == id ? w.copyWith(role: WorkspaceRole.admin) : w]);
+  }
+
+  /// Rời không gian đang mở rồi chuyển sang nơi khác (trả mã nơi mới, rỗng nếu không còn nơi nào).
+  Future<String> leaveCurrent({required bool wipeLocal}) async {
+    _needOnline();
+    final repo = _repo();
+    final meId = ref.read(meIdProvider);
+    final members = await ref.read(membersProvider.future);
+    switch (leaveBlockFor(members, meId)) {
+      case LeaveBlock.none:
+        break;
+      case LeaveBlock.ownerMustTransfer:
+        throw const WorkspaceAdminException(WorkspaceAdminError.ownerMustTransfer);
+      case LeaveBlock.onlyMember:
+        throw const WorkspaceAdminException(WorkspaceAdminError.onlyMember);
+      case LeaveBlock.notMember:
+        throw const WorkspaceAdminException(WorkspaceAdminError.notMember);
+    }
+    final id = ref.read(currentWorkspaceIdProvider);
+    await _call(() => repo.leave(id, wipeLocal: wipeLocal));
+    final rest = [for (final w in state.asData?.value ?? const <WorkspaceSummary>[]) if (w.id != id) w];
+    state = AsyncData(rest);
+    final next = switchable(rest).firstOrNull?.id ?? '';
+    ref.read(currentWorkspaceIdProvider.notifier).set(next);
+    return next;
+  }
+
+  /// Yêu cầu xóa không gian đang mở (phải gõ đúng tên). Còn hoàn tác được trong hạn.
+  Future<DeletionPlan> requestDelete(String typedName) async {
+    _needOwner();
+    _needOnline();
+    final repo = _repo();
+    final id = ref.read(currentWorkspaceIdProvider);
+    final cur = await future;
+    final w = cur.where((x) => x.id == id).firstOrNull;
+    if (w == null) throw const WorkspaceAdminException(WorkspaceAdminError.notFound);
+    if (checkDeleteWorkspace(role: ref.read(currentRoleProvider), workspaceName: w.name, typedName: typedName) is! RuleOk) {
+      throw const WorkspaceAdminException(WorkspaceAdminError.nameMismatch);
+    }
+    final plan = await _call(() => repo.scheduleDelete(id, typedName: typedName));
+    state = AsyncData([for (final x in state.asData?.value ?? cur) x.id == id ? x.copyWith(deletionUndoUntilUtc: plan.undoUntilUtc) : x]);
+    return plan;
+  }
+
+  /// Hoàn tác yêu cầu xóa còn trong hạn.
+  Future<void> undoDelete() async {
+    _needOwner();
+    _needOnline();
+    final repo = _repo();
+    final id = ref.read(currentWorkspaceIdProvider);
+    final cur = await future;
+    final until = cur.where((x) => x.id == id).firstOrNull?.deletionUndoUntilUtc;
+    if (until == null) throw const WorkspaceAdminException(WorkspaceAdminError.notFound);
+    if (!ref.read(clockProvider)().toUtc().isBefore(until)) throw const WorkspaceAdminException(WorkspaceAdminError.undoExpired);
+    await _call(() => repo.undoDelete(id));
+    state = AsyncData([for (final x in state.asData?.value ?? cur) x.id == id ? x.copyWith(clearDeletion: true) : x]);
   }
 
   /// Chuyển sang không gian [id]; không vào được nơi đã bị gỡ hay không tồn tại. Làm được cả khi ngoại tuyến (mở mục đã tải).

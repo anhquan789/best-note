@@ -66,21 +66,26 @@ bool canRemoveMember(WorkspaceRole actor, String meId, Member target, List<Membe
 }
 
 class WorkspaceSummary {
-  const WorkspaceSummary({required this.id, required this.name, required this.initial, required this.colorIndex, required this.role, this.unread = 0, this.removed = false});
+  const WorkspaceSummary({required this.id, required this.name, required this.initial, required this.colorIndex, required this.role, this.unread = 0, this.removed = false, this.deletionUndoUntilUtc});
   final String id, name, initial;
   final int colorIndex, unread;
   final WorkspaceRole role;
   final bool removed;
 
+  /// Không gian đã được yêu cầu xóa và còn trong thời hạn hoàn tác (null = không có yêu cầu xóa).
+  final DateTime? deletionUndoUntilUtc;
+  bool get pendingDeletion => deletionUndoUntilUtc != null;
+
   /// Đổi tên thì chữ cái đầu đổi theo (viết hoa).
-  WorkspaceSummary copyWith({String? name, int? colorIndex}) => WorkspaceSummary(
+  WorkspaceSummary copyWith({String? name, int? colorIndex, WorkspaceRole? role, DateTime? deletionUndoUntilUtc, bool clearDeletion = false}) => WorkspaceSummary(
         id: id,
         name: name ?? this.name,
         initial: name == null ? initial : initialOf(name),
         colorIndex: colorIndex ?? this.colorIndex,
-        role: role,
+        role: role ?? this.role,
         unread: unread,
         removed: removed,
+        deletionUndoUntilUtc: clearDeletion ? null : (deletionUndoUntilUtc ?? this.deletionUndoUntilUtc),
       );
 }
 
@@ -95,7 +100,7 @@ enum SwitcherState { single, many }
 SwitcherState switcherState(List<WorkspaceSummary> all) => switchable(all).length <= 1 ? SwitcherState.single : SwitcherState.many;
 
 /// Nơi còn vào được (bỏ nơi đã bị gỡ khỏi).
-List<WorkspaceSummary> switchable(List<WorkspaceSummary> all) => [for (final w in all) if (!w.removed) w];
+List<WorkspaceSummary> switchable(List<WorkspaceSummary> all) => [for (final w in all) if (!w.removed && !w.pendingDeletion) w];
 
 /// Nơi người dùng đã bị gỡ (hiện thông báo một lần).
 List<WorkspaceSummary> removedFrom(List<WorkspaceSummary> all) => [for (final w in all) if (w.removed) w];
