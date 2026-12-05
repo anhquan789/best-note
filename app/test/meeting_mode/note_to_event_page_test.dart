@@ -11,7 +11,9 @@ import 'package:best_note/data/providers/notes_providers.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/data/repositories/note_documents_repository.dart';
 import 'package:best_note/data/repositories/notes_repository.dart';
+import 'package:best_note/data/meeting/text_to_event.dart';
 import 'package:best_note/features/editor/note_to_event_page.dart';
+import 'package:best_note/features/editor/note_to_event_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -119,6 +121,15 @@ Future<void> tap(WidgetTester tester, String key) async {
 /// SCR-NOTE-TOEVENT.
 void main() {
   setUpAll(loadTestFonts);
+
+  test('tên gợi ý: bỏ cụm ngày giờ, không để lại khoảng trắng trước dấu câu; rỗng thì dùng tên ghi chú', () {
+    const line = 'Gặp khách mai 9h, chốt hợp đồng';
+    final hit = parseDateHits(line, DateTime(2026, 12, 5, 10)).single;
+    expect(suggestEventTitle(line, hit, hit.start, 'X'), 'Gặp khách, chốt hợp đồng');
+    const only = 'mai 9h';
+    final h2 = parseDateHits(only, DateTime(2026, 12, 5, 10)).single;
+    expect(suggestEventTitle(only, h2, h2.start, 'Tên ghi chú'), 'Tên ghi chú');
+  });
 
   testWidgets('không có ngày giờ: báo không thấy; Hoa Mai không bị nhận nhầm', (tester) async {
     await open(tester, ['Gặp khách Hoa Mai', 'giá 5 triệu']);

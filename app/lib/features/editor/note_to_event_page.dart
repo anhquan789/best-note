@@ -117,7 +117,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
             child: GestureDetector(
               key: Key('toevent-hit-$idx'),
               onTap: canEdit ? () => _create(b.text, h, h.start) : null,
-              child: Text(h.text, style: base.copyWith(color: t.accent, fontWeight: FontWeight.w700, decoration: TextDecoration.underline, decorationStyle: TextDecorationStyle.dotted, decorationColor: t.accent)),
+              child: Text(h.text, style: base.copyWith(color: t.primary, fontWeight: FontWeight.w700, decoration: TextDecoration.underline, decorationStyle: TextDecorationStyle.dotted, decorationColor: t.primary)),
             ),
           ),
         ));

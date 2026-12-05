@@ -21,7 +21,7 @@ const toEventLengths = [30, 60, 120];
 /// Tên gợi ý: dòng chữ bỏ cụm ngày giờ, cắt dấu câu thừa; rỗng thì dùng [fallback].
 String suggestEventTitle(String line, DateHit hit, int hitStartInLine, String fallback) {
   final s = line.replaceRange(hitStartInLine, hitStartInLine + (hit.end - hit.start), ' ');
-  final cleaned = s.replaceAll(RegExp(r'\s+'), ' ').replaceAll(RegExp(r'^[\s,.;:\-–—]+|[\s,.;:\-–—]+$'), '');
+  final cleaned = s.replaceAll(RegExp(r'\s+'), ' ').replaceAllMapped(RegExp(r' ([,.;:])'), (m) => m[1]!).replaceAll(RegExp(r'^[\s,.;:\-–—]+|[\s,.;:\-–—]+$'), '');
   return cleaned.isEmpty ? fallback : cleaned;
 }
 
@@ -71,7 +71,7 @@ class _ToEventSheetState extends State<_ToEventSheet> {
       body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SheetTextBox(fieldKey: const Key('toevent-title'), controller: _title, hint: MeetingModeStrings.eventName, label: MeetingModeStrings.eventName, error: _error, onChanged: (_) => setState(() => _error = null)),
         const SizedBox(height: AppTokens.s3),
-        Text('${widget.labels.dayLabel(hit.day)} · ${widget.labels.dayMonth(hit.day)}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+        Text(widget.labels.dayLabel(hit.day), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
         if (hit.ambiguous) ...[
           label(MeetingModeStrings.askTime),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
