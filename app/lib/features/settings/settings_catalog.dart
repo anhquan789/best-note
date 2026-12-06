@@ -40,7 +40,8 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'profile', icon: 'user', title: 'Hồ sơ', desc: 'Tên, ảnh đại diện, ngôn ngữ', keywords: 'ho so profile ten anh dai dien avatar account tai khoan', route: '/settings/profile'),
     SettingsItem(id: 'account', icon: 'lock', title: 'Tài khoản và đăng nhập', desc: 'Đăng nhập đã liên kết, bảo mật tài khoản', keywords: 'tai khoan dang nhap google apple lien ket bao mat', route: '/settings/account'),
     SettingsItem(id: 'applock', icon: 'lock', title: 'Khóa ứng dụng', desc: 'Hỏi xác thực khi mở app', keywords: 'khoa ung dung app lock sinh trac hoc face id van tay mat ma bao mat', route: '/settings/applock'),
-    SettingsItem(id: 'devices', icon: 'user', title: 'Thiết bị đã đăng nhập', desc: 'Đăng xuất từ xa, máy lạ', keywords: 'thiet bi may dang nhap dang xuat tu xa ipad iphone'),
+    SettingsItem(id: 'devices', icon: 'user', title: 'Thiết bị đã đăng nhập', desc: 'Đăng xuất từ xa, máy lạ', keywords: 'thiet bi may dang nhap dang xuat tu xa ipad iphone', route: '/settings/devices'),
+    SettingsItem(id: 'security', icon: 'shield', title: 'Bảo mật', desc: 'Khóa ứng dụng, đăng nhập máy mới', keywords: 'bao mat security khoa ung dung dang nhap may moi mat khau xac minh', route: '/settings/security'),
   ]),
   SettingsGroup(id: 'ws', icon: 'users', colorIndex: 4, needsAuth: true, title: 'Không gian làm việc', desc: 'Quản trị, thành viên, vai trò, xuất dữ liệu', items: [
     SettingsItem(id: 'ws-settings', icon: 'settings', title: 'Cài đặt của không gian', desc: 'Tên, màu, chuyển quyền', keywords: 'khong gian workspace cai dat ten mau', route: '/settings/workspace', minRole: WorkspaceRole.admin),
@@ -84,6 +85,6 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'help', icon: 'info', title: 'Trợ giúp', desc: 'Câu hỏi thường gặp, liên hệ hỗ trợ', keywords: 'tro giup help faq cau hoi lien he ho tro support contact', route: '/settings/help'),
     SettingsItem(id: 'about', icon: 'info', title: 'Về ứng dụng và phiên bản', keywords: 'phien ban version lien he contact email giay phep license ve ung dung about', route: '/settings/about'),
     SettingsItem(id: 'whatsnew', icon: 'star', title: 'Có gì mới', desc: 'Ghi chú phát hành', keywords: 'co gi moi whats new release notes ban phat hanh cap nhat update', route: '/settings/whatsnew'),
-    SettingsItem(id: 'report', icon: 'flag', title: 'Báo cáo nội dung lạm dụng', keywords: 'bao cao lam dung report abuse spam quay roi harassment', needsAuth: true),
+    SettingsItem(id: 'report', icon: 'flag', title: 'Báo cáo nội dung lạm dụng', keywords: 'bao cao lam dung report abuse spam quay roi harassment', route: '/settings/report', needsAuth: true),
   ]),
 ];
