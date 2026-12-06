@@ -49,6 +49,8 @@ import '../../features/comments/comment_new_page.dart';
 import '../../features/comments/comment_thread_page.dart';
 import '../../features/comments/comments_list_page.dart';
 import '../../features/editor/event_note_access_page.dart';
+import '../../features/editor/meeting_mode_page.dart';
+import '../../features/editor/note_to_event_page.dart';
 import '../../features/editor/event_previous_page.dart';
 import '../../features/editor/event_series_page.dart';
 import '../../features/editor/note_export_page.dart';
@@ -211,6 +213,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                     appRoute(path: 'series', builder: (_, state) => EventNoteSeriesPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'previous', builder: (_, state) => EventNotePreviousPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'access', builder: (_, state) => EventNoteAccessPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'meeting', builder: (_, state) => MeetingModePage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'toevent', builder: (_, state) => NoteToEventPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'links', builder: (_, state) => NoteLinksPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'export', builder: (_, state) => NoteExportPage(noteId: state.pathParameters['id'] ?? '')),
                     appRoute(path: 'lock', builder: (_, state) => NoteLockPage(noteId: state.pathParameters['id'] ?? '')),

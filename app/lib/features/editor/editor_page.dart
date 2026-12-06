@@ -33,6 +33,7 @@ import 'event_note_header.dart';
 import 'event_note_strings.dart';
 import '../../data/notes/editor_failure.dart';
 import 'note_versions_strings.dart';
+import 'meeting_mode_strings.dart';
 import 'note_checkdue_strings.dart';
 import 'note_export_strings.dart';
 import 'note_lock_gate.dart';
@@ -730,6 +731,7 @@ class _AttachChips extends ConsumerWidget {
         chip(const Key('chip-export'), 'download', NoteExportStrings.chip, '/notes/edit/$noteId/export'),
         chip(const Key('chip-lock'), 'lock', locked ? NoteLockStrings.chipOn : NoteLockStrings.chip, '/notes/edit/$noteId/lock'),
         chip(const Key('chip-find'), 'search', NoteViewStrings.findChip, '/notes/edit/$noteId/find'),
+        chip(const Key('chip-toevent'), 'calendar', MeetingModeStrings.toEventTitle, '/notes/edit/$noteId/toevent'),
         chip(const Key('chip-collapse'), 'chevron_d', NoteViewStrings.collapseChip, '/notes/edit/$noteId/collapse'),
       ]),
     );
