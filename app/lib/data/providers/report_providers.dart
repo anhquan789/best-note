@@ -27,10 +27,12 @@ final reportSenderProvider = Provider<Future<String> Function(AbuseReport)>((
   return (r) async {
     final gw = ref.read(reportGatewayProvider);
     if (gw == null) throw const ReportActionException(ReportError.unavailable);
-    if (ref.read(offlineProvider))
+    if (ref.read(offlineProvider)) {
       throw const ReportActionException(ReportError.needsNetwork);
-    if (!canSubmitReport(r))
+    }
+    if (!canSubmitReport(r)) {
       throw const ReportActionException(ReportError.invalid);
+    }
     try {
       return await gw.submit(r.toPayload());
     } on ReportGatewayException {

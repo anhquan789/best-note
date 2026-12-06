@@ -52,8 +52,9 @@ class DevicesNotifier extends AsyncNotifier<DevicesState> {
   }
 
   void _needOnline() {
-    if (ref.read(offlineProvider))
+    if (ref.read(offlineProvider)) {
       throw const DevicesActionException(DevicesError.needsNetwork);
+    }
   }
 
   /// Làm mới danh sách (cần mạng). Lỗi thì giữ danh sách cũ.
@@ -75,8 +76,9 @@ class DevicesNotifier extends AsyncNotifier<DevicesState> {
     final cur = state.value ?? const DevicesState();
     final d = cur.devices.where((x) => x.id == deviceId).firstOrNull;
     if (d == null) throw const DevicesActionException(DevicesError.failed);
-    if (d.isCurrent)
+    if (d.isCurrent) {
       throw const DevicesActionException(DevicesError.currentDevice);
+    }
     try {
       await gw.signOut(deviceId);
     } on DevicesException {
