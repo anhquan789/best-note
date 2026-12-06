@@ -2,6 +2,7 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/fake/fake_devices_gateway.dart';
 import 'package:best_note/data/providers/devices_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
+import 'package:best_note/data/repositories/devices_gateway.dart' show DevicesFailure;
 import 'package:best_note/data/security/devices.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
