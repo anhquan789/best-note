@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/subpage_scaffold.dart';
+import '../../core/widgets/ws_admin_strings.dart';
+import '../../data/models/member.dart';
+import '../../data/providers/members_providers.dart';
+import '../../data/providers/workspace_admin_providers.dart';
+import '../../data/repositories/workspace_admin_repository.dart';
+import '../../data/workspace/danger_policy.dart';
+import 'ws_danger_strings.dart';
+import 'ws_danger_widgets.dart';
+
+/// SCR-WS-TRANSFER-CONFIRM (Gói WP-13) — xác nhận chuyển quyền bằng cách GIỮ nút (thả sớm thì hủy). Không thể tự lấy lại.
+class WsTransferConfirmPage extends ConsumerStatefulWidget {
+  const WsTransferConfirmPage({super.key, required this.toId});
+  final String toId;
+
+  @override
+  ConsumerState<WsTransferConfirmPage> createState() => _WsTransferConfirmPageState();
+}
+
+class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
+  WorkspaceAdminError? _error;
+  bool _busy = false;
+
+  Future<void> _go(String name) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(workspacesProvider.notifier).transferOwnership(widget.toId);
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      context.go('/settings/workspace');
+      messenger.showSnackBar(SnackBar(content: Text(WsDangerStrings.transferred(name))));
+    } on WorkspaceAdminException catch (e) {
+      if (mounted) setState(() => _error = e.error);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final role = ref.watch(currentRoleProvider);
+    final offline = ref.watch(offlineProvider);
+    final meId = ref.watch(meIdProvider);
+    final members = ref.watch(membersProvider);
+    final list = members.asData?.value ?? const <Member>[];
+    final target = list.where((m) => m.id == widget.toId).firstOrNull;
+    final valid = members.hasValue && isValidTransferTarget(list, meId, widget.toId);
+    final allowed = canUseDanger(role);
+    return Scaffold(
+      backgroundColor: t.bg,
+      body: SubpageScaffold(
+        title: WsDangerStrings.confirmTitle,
+        backLabel: WsDangerStrings.back,
+        fallbackRoute: '/settings/workspace/transfer',
+        children: [
+          if (!allowed)
+            const DangerNote(noteKey: 'danger-forbidden', text: WsDangerStrings.forbidden)
+          else if (members.hasValue && !valid) ...[
+            const DangerNote(noteKey: 'transfer-invalid', text: WsDangerStrings.invalidTarget),
+            KeyedSubtree(key: const Key('transfer-pick-other'), child: PillButton(label: WsDangerStrings.pickOther, onTap: () => context.go('/settings/workspace/transfer'))),
+          ] else ...[
+            if (offline) const DangerNote(noteKey: 'danger-offline', text: WsDangerStrings.offline, icon: 'cloud_off'),
+            if (_error != null) DangerNote(noteKey: 'danger-error', text: WsAdminStrings.error(_error!), tone: NoteTone.danger),
+            Semantics(header: true, child: Text(WsDangerStrings.changesHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+            const SizedBox(height: AppTokens.s2),
+            DangerCard(children: [
+              DangerPoint(WsDangerStrings.becomesOwner(target?.name ?? ''), icon: 'crown'),
+              const DangerPoint(WsDangerStrings.youBecomeAdmin, icon: 'shield'),
+              const DangerPoint(WsDangerStrings.irreversible, icon: 'alert'),
+            ]),
+            const SizedBox(height: AppTokens.s5),
+            KeyedSubtree(
+              key: const Key('transfer-hold'),
+              child: HoldToConfirmButton(label: WsDangerStrings.hold, holdingLabel: WsDangerStrings.holding, enabled: !offline && !_busy && valid, onConfirmed: () => _go(target?.name ?? '')),
+            ),
+            const SizedBox(height: AppTokens.s2),
+            Text(WsDangerStrings.holdHint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+            const SizedBox(height: AppTokens.s4),
+            KeyedSubtree(key: const Key('transfer-pick-other'), child: PillButton(label: WsDangerStrings.pickOther, kind: BtnKind.tonal, onTap: () => context.go('/settings/workspace/transfer'))),
+            const SizedBox(height: AppTokens.s2),
+            PillButton(label: WsDangerStrings.toSettings, kind: BtnKind.text, onTap: () => context.go('/settings/workspace')),
+          ],
+        ],
+      ),
+    );
+  }
+}

@@ -81,6 +81,10 @@ abstract final class SettingsStrings {
   static const aboutLegal = 'Pháp lý';
   static const aboutPrivacy = 'Chính sách quyền riêng tư';
   static const aboutTerms = 'Điều khoản sử dụng';
+  static const helpTitle = 'Trợ giúp';
+  static const helpFaq = 'Câu hỏi thường gặp';
+  static const whatsNewTitle = 'Có gì mới';
+  static const whatsNewCurrent = 'Bạn đang dùng';
   static const aboutCopyright = '© 2026 Team Calendar Notes';
   static const notifTitle = 'Thông báo';
   static const notifEvents = 'Sự kiện';
@@ -109,6 +113,9 @@ abstract final class SettingsStrings {
   static const notifPermOffSub = 'App chưa đẩy được thông báo lên màn hình. Bạn vẫn thấy chúng trong danh sách.';
   static const notifPermUnknown = 'Chưa cấp quyền thông báo';
   static const notifPermHow = 'Xem cách bật lại';
+  static const notifPermEnable = 'Bật thông báo';
+  static const notifPermGuide = 'Hướng dẫn 3 bước';
+  static const notifPermUnavailable = 'Thông báo hệ điều hành chưa khả dụng ở bản này. Lời nhắc vẫn được ghi trong app.';
   static const syncLead = 'Quyết định khi nào app gửi và nhận thay đổi. Dù chọn gì, thay đổi của bạn luôn được giữ trên máy cho tới khi gửi được: không bao giờ mất.';
   static const syncWhen = 'Khi nào đồng bộ';
   static const syncWifiOnly = 'Chỉ đồng bộ qua Wi-Fi';
@@ -131,6 +138,55 @@ abstract final class SettingsStrings {
   static const syncRuleNone = 'Giữ lại trên máy, tự gửi khi có mạng.';
   static const syncRelated = 'Liên quan';
   static const syncCenter = 'Trung tâm đồng bộ';
+  static const calTitle = 'Cài đặt lịch';
+  static const calNewEvents = 'Sự kiện mới';
+  static const calDuration = 'Thời lượng mặc định';
+  static const calDurationHint = 'Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.';
+  static String calDurationLabel(int m) => m < 60 ? '$m phút' : (m % 60 == 0 ? '${m ~/ 60} giờ' : '${m ~/ 60} giờ ${m % 60} phút');
+  static const calDisplay = 'Hiển thị';
+  static const calWeekNum = 'Hiện số tuần';
+  static const calWeekNumHint = 'Thêm cột số tuần (theo ISO) bên trái lịch tháng.';
+  static const storageTitle = 'Dung lượng trên máy';
+  static const storageTotal = 'Cơ sở dữ liệu trên máy này';
+  static const storageKinds = 'Loại dữ liệu';
+  static const storageNotes = 'Ghi chú';
+  static const storageTrashed = 'Ghi chú trong thùng rác';
+  static const storageEvents = 'Sự kiện';
+  static const storageTasks = 'Việc';
+  static const storagePending = 'Thay đổi chưa đồng bộ';
+  static const storageNoCache = 'Ảnh, tệp đính kèm và bộ nhớ đệm chưa có ở bản này nên chưa có gì để xóa.';
+  static const storageError = 'Chưa đọc được dung lượng. Thử lại sau.';
+  static const storageRetry = 'Thử lại';
+  static const accountTitle = 'Tài khoản và đăng nhập';
+  static const accountSignedOut = 'Bạn chưa đăng nhập.';
+  static const accountViaGoogle = 'Đăng nhập bằng Google';
+  static const accountViaApple = 'Đăng nhập bằng Apple';
+  static const accountNoPassword = 'Tài khoản đăng nhập qua Google hoặc Apple nên không có mật khẩu riêng để đổi.';
+  static const regionTitle = 'Ngôn ngữ và khu vực';
+  static const regionLanguage = 'Ngôn ngữ giao diện';
+  static const regionFirstDay = 'Tuần bắt đầu từ';
+  static const regionAuto = 'Theo ngôn ngữ';
+  static const regionMonday = 'Thứ Hai';
+  static const regionSunday = 'Chủ Nhật';
+  static const regionSaturday = 'Thứ Bảy';
+  static const regionTimeFormat = 'Định dạng giờ';
+  static const regionTime24 = '24 giờ';
+  static const regionTime12 = '12 giờ';
+  static const regionExample = 'Ví dụ:';
+  static const regionNote = 'Áp dụng cho mọi màn lịch (tháng, tuần, ngày). Sự kiện vẫn lưu theo múi giờ gốc; đổi cài đặt này không đổi giờ của sự kiện nào.';
+  static const lockTitle = 'Khóa ứng dụng';
+  static const lockSwitch = 'Khóa ứng dụng';
+  static const lockSwitchSub = 'Hỏi Face ID, vân tay hoặc mật mã máy khi mở app.';
+  static const lockWhen = 'Khóa lại sau';
+  static const lockAuthFailed = 'Xác thực chưa thành công. Khóa ứng dụng chưa được đổi.';
+  static const lockUnavailable = 'Khóa ứng dụng chưa khả dụng trên bản này.';
+  static const lockLimitsTitle = 'Hãy biết giới hạn';
+  static const lockLimits = [
+    'Chỉ che app trên máy này, không mã hóa dữ liệu.',
+    'Không thay cho khóa màn hình của điện thoại — hãy giữ cả hai.',
+    'Mỗi máy có lựa chọn riêng; máy khác của bạn không bị ảnh hưởng.',
+    'Vào màn hình đa nhiệm, nội dung được che.',
+  ];
   static const appearanceTitle = 'Giao diện';
   static const appearanceLead = 'Chạm một thẻ để đổi ngay. Lựa chọn được giữ khi mở lại app.';
   static const appearanceOffline = 'Ngoại tuyến — đổi giao diện vẫn áp dụng ngay';

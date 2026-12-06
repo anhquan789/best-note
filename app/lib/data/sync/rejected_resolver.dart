@@ -1,6 +1,10 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
+
 import '../db/app_database.dart';
+import '../drift/attachment_cleanup.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
 import '../models/note_document.dart';
@@ -23,11 +27,14 @@ class RejectedChange {
 /// Xử lý thay đổi bị từ chối: không bao giờ tự xóa chữ người dùng đã gõ; người dùng chọn giữ thành ghi chú mới, sao chép hoặc bỏ.
 /// "Bản của tôi" luôn là ghi chú cục bộ HIỆN TẠI (đã chứa mọi lần sửa, kể cả các thao tác bị chặn phía sau).
 class RejectedResolver {
-  RejectedResolver(this.db, {required this.recorder, required this.now, required this.newId});
+  RejectedResolver(this.db, {required this.recorder, required this.now, required this.newId, this.removeFiles});
   final AppDatabase db;
   final OutboxRecorder recorder;
   final DateTime Function() now;
   final String Function() newId;
+
+  /// Xóa tệp đính kèm cục bộ của ghi chú bị bỏ (null = không xóa tệp).
+  final LocalFileRemover? removeFiles;
 
   Future<OutboxOp?> _op(String opId) async => (await db.outbox.byStatus(OutboxStatus.rejected)).where((o) => o.opId == opId).firstOrNull;
 
@@ -43,7 +50,9 @@ class RejectedResolver {
     }
   }
 
-  static String _line(DocBlock b) => b.kind == DocBlockKind.task ? '${b.done ? '☑' : '☐'} ${b.text}' : b.text;
+  /// Một dòng của bản nháp: việc có ☑/☐, bảng thì các ô (tab giữa ô), còn lại là chữ.
+  @visibleForTesting
+  static String lineOf(DocBlock b) => b.kind == DocBlockKind.task ? '${b.done ? '☑' : '☐'} ${b.text}' : b.plainText;
 
   Future<RejectedChange?> load(String opId) async {
     final op = await _op(opId);
@@ -61,7 +70,7 @@ class RejectedResolver {
       opId: opId,
       title: title.trim().isEmpty ? 'Thay đổi' : title.trim(),
       reason: op.lastError ?? '',
-      lines: [for (final b in doc?.blocks ?? const <DocBlock>[]) _line(b)],
+      lines: [for (final b in doc?.blocks ?? const <DocBlock>[]) lineOf(b)],
       canKeepAsNote: doc != null,
     );
   }
@@ -79,24 +88,31 @@ class RejectedResolver {
     if (op == null) return null;
     final doc = await _noteDoc(op);
     if (doc == null) return null;
-    return db.transaction(() async {
+    final files = <String>[];
+    final id = await db.transaction(() async {
       final old = await db.notes.byId(op.entityId);
       final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
+      files.addAll(await AttachmentCleanup(db, recorder).dropForNote(op.entityId));
       await db.outbox.removeForEntity('note', op.entityId);
       await db.notes.purge(op.entityId);
       await db.notes.insert(NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0));
       await recorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: documentPayload(fresh), baseRevision: 0);
       return fresh.id;
     });
+    await AttachmentCleanup.removeAfterCommit(removeFiles, files);
+    return id;
   }
 
   /// Bỏ thay đổi: xóa mọi thao tác chờ của bản ghi (kể cả các thao tác bị chặn phía sau) và, với ghi chú, xóa bản cục bộ.
   Future<void> discard(String opId) async {
     final op = await _op(opId);
     if (op == null) throw StateError('Thay đổi này không còn bị từ chối.');
-    await db.transaction(() async {
+    final files = await db.transaction(() async {
+      final dropped = op.entity == 'note' ? await AttachmentCleanup(db, recorder).dropForNote(op.entityId) : const <String>[];
       await db.outbox.removeForEntity(op.entity, op.entityId);
       if (op.entity == 'note') await db.notes.purge(op.entityId);
+      return dropped;
     });
+    await AttachmentCleanup.removeAfterCommit(removeFiles, files);
   }
 }

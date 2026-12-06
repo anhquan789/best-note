@@ -28,11 +28,11 @@ class LanguagePage extends ConsumerWidget {
     ];
 
     return SettingsSubpage(title: SettingsStrings.languageTitle, children: [
-      if (offline) const Padding(padding: EdgeInsets.only(bottom: 12), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.languageOffline)),
-      Text(SettingsStrings.languageLead, style: ts(t.ink2, 14, h: 1.45)),
-      const SizedBox(height: 12),
+      if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.languageOffline)),
+      Text(SettingsStrings.languageLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+      const SizedBox(height: AppTokens.s3),
       const NoteBox(tone: NoteTone.info, icon: 'info', text: SettingsStrings.languageScope),
-      const SizedBox(height: 16),
+      const SizedBox(height: AppTokens.s4),
       Container(
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
         child: Column(children: [
@@ -47,12 +47,12 @@ class LanguagePage extends ConsumerWidget {
                 onTap: () => ref.read(languageChoiceProvider.notifier).set(options[i].$1),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 56),
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                   child: Row(children: [
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(options[i].$2, style: ts(t.ink, 16, w: FontWeight.w600)),
-                        if (options[i].$3.isNotEmpty) Text(options[i].$3, style: ts(t.ink3, 12)),
+                        Text(options[i].$2, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
+                        if (options[i].$3.isNotEmpty) Text(options[i].$3, style: ts(t.ink3, AppTokens.tXs)),
                       ]),
                     ),
                     if (choice == options[i].$1) AppIcon('check', color: t.primary),
@@ -63,20 +63,20 @@ class LanguagePage extends ConsumerWidget {
           ],
         ]),
       ),
-      const SizedBox(height: 20),
-      Semantics(header: true, child: Text(SettingsStrings.preview, style: ts(t.ink3, 12, w: FontWeight.w800))),
-      const SizedBox(height: 8),
+      const SizedBox(height: AppTokens.s5),
+      Semantics(header: true, child: Text(SettingsStrings.preview, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+      const SizedBox(height: AppTokens.s2),
       Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppTokens.s4),
         decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
         child: Row(children: [
           AppIcon('info', color: t.ink2),
-          const SizedBox(width: 12),
-          Expanded(child: Text(SettingsStrings.previewKept, style: ts(t.ink, 14, h: 1.4))),
+          const SizedBox(width: AppTokens.s3),
+          Expanded(child: Text(SettingsStrings.previewKept, style: ts(t.ink, AppTokens.tSm, h: 1.4))),
         ]),
       ),
-      const SizedBox(height: 12),
-      Text(SettingsStrings.languageTodo, style: ts(t.ink3, 12, h: 1.45)),
+      const SizedBox(height: AppTokens.s3),
+      Text(SettingsStrings.languageTodo, style: ts(t.ink3, AppTokens.tXs, h: 1.45)),
     ]);
   }
 }

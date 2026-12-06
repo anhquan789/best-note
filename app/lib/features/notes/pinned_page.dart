@@ -1,0 +1,251 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/models/note.dart';
+import '../../data/providers/notes_providers.dart';
+import '../../data/repositories/note_actions_repository.dart';
+import '../../data/repositories/notes_repository.dart';
+import 'note_actions_strings.dart';
+
+/// SCR-NOTE-PINNED (Gói WP-01) — Ghim và Gần đây: dải ghim (tối đa 5, riêng của bạn), dải mở gần đây, tất cả ghi chú.
+/// Trạng thái: default, empty (chưa có ghi chú), loading, error. Ghim dùng được ở mọi vai trò.
+/// TODO: "Mở gần đây" lấy theo thứ tự danh sách (5 ghi chú đầu) cho tới khi có lịch sử mở ghi chú.
+class PinnedPage extends ConsumerWidget {
+  const PinnedPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final notes = ref.watch(notesProvider);
+    return Scaffold(
+      backgroundColor: t.bg,
+      body: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          _Bar(onBack: () => context.canPop() ? context.pop() : context.go('/notes')),
+          Expanded(
+            child: notes.when(
+              skipLoadingOnRefresh: false,
+              loading: () => const SingleChildScrollView(child: NotesSkeleton()),
+              error: (e, _) => StateBlock(
+                art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+                title: PinnedStrings.errorTitle,
+                text: e is NotesLoadException ? e.message : '',
+                actions: [PillButton(label: PinnedStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
+              ),
+              data: (snap) => snap.notes.isEmpty
+                  ? StateBlock(
+                      art: const ToneArt(icon: 'clock', tone: NoteTone.neutral),
+                      title: PinnedStrings.emptyTitle,
+                      text: PinnedStrings.emptyText,
+                      actions: [PillButton(label: PinnedStrings.emptyAction, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/notes'))],
+                    )
+                  : _Body(notes: snap.notes),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Bar extends StatelessWidget {
+  const _Bar({required this.onBack});
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
+      child: Row(children: [
+        Semantics(
+          button: true,
+          label: PinnedStrings.back,
+          excludeSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onBack,
+            child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+          ),
+        ),
+        Expanded(child: Semantics(header: true, child: Text(PinnedStrings.title, style: ts(t.ink, 20, w: FontWeight.w800)))),
+      ]),
+    );
+  }
+}
+
+class _Body extends ConsumerWidget {
+  const _Body({required this.notes});
+  final List<NoteItem> notes;
+
+  Future<void> _toggle(BuildContext context, WidgetRef ref, NoteItem n) async {
+    final repo = ref.read(noteActionsRepositoryProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    void toast(String m, {SnackBarAction? action}) => messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(m), action: action));
+    Future<void> apply(bool pin) async {
+      await (pin ? repo.pin(n.id) : repo.unpin(n.id));
+      ref.invalidate(notesProvider);
+    }
+
+    final pin = !n.pinned;
+    try {
+      await apply(pin);
+      toast(pin ? PinnedStrings.toastPinned : NoteActionStrings.toastUnpinned, action: SnackBarAction(label: NoteActionStrings.undo, onPressed: () => apply(!pin)));
+    } on NoteActionException catch (e) {
+      toast(e.error == NoteActionError.pinLimit ? NoteActionStrings.toastPinLimit : NoteActionStrings.toastFailed);
+    } catch (_) {
+      toast(NoteActionStrings.toastFailed);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final pins = notes.where((n) => n.pinned).toList();
+    final recent = notes.take(5).toList();
+    final full = pins.length >= NoteActionsRepository.maxPinned;
+    void open(NoteItem n) => context.push('/notes/edit/${n.id}');
+    Widget head(String icon, Color c, String title, {String? cap, bool warn = false}) => Padding(
+          padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s2),
+          child: Row(children: [
+            AppIcon.sm(icon, color: c),
+            const SizedBox(width: AppTokens.s2),
+            Expanded(child: Semantics(header: true, child: Text(title, style: ts(t.ink, 18, w: FontWeight.w700)))),
+            if (cap != null) Text(cap, style: ts(warn ? t.warn : t.ink3, 12, w: FontWeight.w700)),
+          ]),
+        );
+    Widget rail(List<NoteItem> list, {required String keyPrefix}) => SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
+          child: IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (final n in list) ...[
+                _Card(key: Key('$keyPrefix-${n.id}'), note: n, onToggle: () => _toggle(context, ref, n), onOpen: () => open(n)),
+                const SizedBox(width: AppTokens.s3),
+              ],
+            ]),
+          ),
+        );
+    return ListView(padding: EdgeInsets.zero, children: [
+      head('pin', t.accent, PinnedStrings.pinned, cap: '${pins.length}/${NoteActionsRepository.maxPinned}', warn: full),
+      if (pins.isEmpty) Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3), child: Text(PinnedStrings.nonePinned, style: ts(t.ink3, 14))) else rail(pins, keyPrefix: 'pin'),
+      head('clock', t.ink3, PinnedStrings.recent),
+      rail(recent, keyPrefix: 'rec'),
+      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: Text(PinnedStrings.hint, style: ts(t.ink3, 12, h: 1.45))),
+      head('notes', t.ink3, PinnedStrings.all),
+      Container(
+        margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+        clipBehavior: Clip.antiAlias,
+        foregroundDecoration: BoxDecoration(borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+        decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+        child: Column(children: [
+          for (var i = 0; i < notes.length; i++) ...[
+            if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
+            _AllRow(note: notes[i], onTap: () => open(notes[i])),
+          ],
+        ]),
+      ),
+      const SizedBox(height: AppTokens.s8),
+    ]);
+  }
+}
+
+class _Card extends StatelessWidget {
+  const _Card({super.key, required this.note, required this.onToggle, required this.onOpen});
+  final NoteItem note;
+  final VoidCallback onToggle, onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      width: 176,
+      constraints: const BoxConstraints(minHeight: 112),
+      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
+      child: Stack(children: [
+        Padding(
+          padding: const EdgeInsets.all(AppTokens.s3),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(width: AppTokens.s8, height: AppTokens.s1, decoration: BoxDecoration(color: t.eventColors[note.colorIndex % t.eventColors.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+            const SizedBox(height: AppTokens.s2),
+            Semantics(
+              button: true,
+              label: PinnedStrings.openLabel(note.title),
+              excludeSemantics: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onOpen,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  child: Padding(padding: const EdgeInsets.only(right: AppTokens.s8), child: Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 14, w: FontWeight.w700, h: 1.35))),
+                ),
+              ),
+            ),
+            const Spacer(),
+            Text(note.time, style: ts(t.ink3, 12)),
+          ]),
+        ),
+        Positioned(
+          top: 0,
+          right: 0,
+          child: Semantics(
+            button: true,
+            toggled: note.pinned,
+            label: PinnedStrings.pinLabel(note.pinned, note.title),
+            excludeSemantics: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onToggle,
+              child: SizedBox(width: AppTokens.touch - 4, height: AppTokens.touch - 4, child: Center(child: AppIcon.sm('pin', color: note.pinned ? t.accent : t.ink3))),
+            ),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _AllRow extends StatelessWidget {
+  const _AllRow({required this.note, required this.onTap});
+  final NoteItem note;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      label: note.title,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 64),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
+          child: IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Container(width: AppTokens.s1, decoration: BoxDecoration(color: t.eventColors[note.colorIndex % t.eventColors.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+              const SizedBox(width: AppTokens.s3),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Text(note.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.4)),
+                  Text(note.preview, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 14, h: 1.4)),
+                ]),
+              ),
+              if (note.pinned) ...[const SizedBox(width: AppTokens.s2), Center(child: AppIcon.sm('pin', color: t.accent))],
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}

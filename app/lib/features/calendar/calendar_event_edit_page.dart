@@ -23,10 +23,13 @@ import '../../data/reminders/event_reminders.dart';
 import '../../data/reminders/reminder.dart';
 import '../../data/providers/reminder_providers.dart';
 import '../../data/calendar/repeat_draft.dart';
+import '../../data/calendar/time_steps.dart';
 import 'calendar_strings.dart';
+import 'color_sheet.dart';
+import 'time_sheet.dart';
 import 'invitees_sheet.dart';
 import 'location_sheet.dart';
-import 'reminder_permission_flow.dart';
+import '../../core/widgets/notif_permission_flow.dart';
 import 'reminder_sheet.dart';
 import 'repeat_sheet.dart';
 import 'timezone_sheet.dart';
@@ -193,28 +196,27 @@ class _EditFormState extends ConsumerState<_EditForm> {
     if (bad.isNotEmpty) _attendees = [for (final a in _attendees) if (!bad.contains(a)) a];
   }
 
+  /// SCR-CAL-COLOR: bảng chọn màu có tên và hình.
+  Future<void> _pickColor() async {
+    final labels = ref.read(calendarLabelsProvider);
+    final c = await showColorSheet(context, current: _color, canEdit: true, title: _title.text.trim().isEmpty ? CalendarStrings.noTitle : _title.text.trim(), rangeText: _allDay ? CalendarStrings.allDayLabel : '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, _end ~/ 60, _end % 60))}');
+    if (c != null && mounted) setState(() => _color = c);
+  }
+
+  /// SCR-CAL-TIME: bảng chọn giờ bước 15 phút. Sự kiện qua nửa đêm được hiện với giờ kết thúc 24:00 (chỉ áp dụng khi người dùng đổi).
   Future<void> _pickTime({required bool start}) async {
-    final cur = start ? _start : _end;
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: cur ~/ 60, minute: cur % 60),
-      initialEntryMode: TimePickerEntryMode.input,
-      builder: (context, child) => MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!),
-    );
-    if (picked == null) return;
-    final m = picked.hour * 60 + picked.minute;
+    final endAbs = _endDayOffset * 1440 + _end;
+    final input = DayRange(_start, endAbs > 1440 ? 1440 : endAbs);
+    final r = await showTimeSheet(context, range: input, editEnd: !start, canEdit: true, day: _date, zone: _tz);
+    if (r == null || !mounted || r == input) return;
     setState(() {
-      if (start) {
-        // Giữ nguyên độ dài khi dời giờ bắt đầu (như lịch gốc), trừ khi người dùng đã đặt giờ kết thúc không hợp lệ.
-        final len = (_endDayOffset * 1440 + _end) - _start;
-        _start = m;
-        if (len > 0) {
-          final e = _start + len;
-          _endDayOffset = e ~/ 1440;
-          _end = e % 1440;
-        }
+      _start = r.start;
+      if (r.end >= 1440) {
+        _endDayOffset = 1;
+        _end = 0;
       } else {
-        _end = m;
+        _endDayOffset = 0;
+        _end = r.end;
       }
     });
   }
@@ -499,25 +501,27 @@ class _EditFormState extends ConsumerState<_EditForm> {
                   const SizedBox(height: 16),
                   Text(CalendarStrings.color, style: ts(t.ink2, 14, w: FontWeight.w600)),
                   const SizedBox(height: 8),
-                  Wrap(spacing: 8, runSpacing: 8, children: [
-                    for (var i = 0; i < palette.length; i++)
-                      Semantics(
-                        button: true,
-                        selected: i == _color,
-                        label: CalendarStrings.colorNames[i],
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: canEdit && !_busy ? () => setState(() => _color = i) : null,
-                          child: Container(
-                            width: AppTokens.touch,
-                            height: AppTokens.touch,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(color: palette[i], borderRadius: BorderRadius.circular(AppTokens.rMd), border: i == _color ? Border.all(color: t.ink, width: 3) : null),
-                            child: i == _color ? AppIcon('check', color: t.onColor) : null,
-                          ),
-                        ),
+                  Semantics(
+                    button: true,
+                    label: '${CalendarStrings.color}: ${CalendarStrings.colorNames[_color % CalendarStrings.colorNames.length]}',
+                    excludeSemantics: true,
+                    child: GestureDetector(
+                      key: const Key('edit-color-row'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: canEdit && !_busy ? _pickColor : null,
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+                        child: Row(children: [
+                          Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[_color % palette.length], shape: BoxShape.circle), child: Text(CalendarStrings.colorGlyphs[_color % CalendarStrings.colorGlyphs.length], style: ts(t.onColor, 14, w: FontWeight.w800))),
+                          const SizedBox(width: 12),
+                          Expanded(child: Text(CalendarStrings.colorNames[_color % CalendarStrings.colorNames.length], key: const Key('edit-color-summary'), style: ts(t.ink, 16, w: FontWeight.w600))),
+                          AppIcon.sm('chevron_r', color: t.ink3),
+                        ]),
                       ),
-                  ]),
+                    ),
+                  ),
                 ]),
               ),
             ),

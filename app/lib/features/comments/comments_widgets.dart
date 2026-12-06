@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+
+import '../../core/theme/tokens.dart';
+import '../../core/utils/note_time.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/sheet_parts.dart';
+import '../../data/comments/comments.dart';
+import '../../data/models/member.dart';
+import '../../data/models/note_document.dart';
+import 'comments_strings.dart';
+
+String authorName(Map<String, Member> members, String id, String meId) => id == meId ? CommentsStrings.me : (members[id]?.name ?? CommentsStrings.unknownAuthor);
+
+String commentWhen(DateTime at, DateTime now, String tz) => formatNoteTime(at, now.toUtc(), tz);
+
+/// Khung trích dẫn đoạn được bình luận.
+class QuoteCard extends StatelessWidget {
+  const QuoteCard({super.key, required this.text, this.orphan = false});
+  final String text;
+  final bool orphan;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppTokens.s3),
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border(left: BorderSide(color: orphan ? t.warn : t.primary, width: AppTokens.strokeStrong * 2))),
+      child: Text(text.isEmpty ? CommentsStrings.emptyBlock : text, maxLines: 3, overflow: TextOverflow.ellipsis, style: ts(orphan ? t.ink3 : t.ink2, AppTokens.tSm, h: 1.45)),
+    );
+  }
+}
+
+/// Ô nhập nhiều dòng có bộ đếm.
+class CommentField extends StatelessWidget {
+  const CommentField({super.key, required this.fieldKey, required this.controller, required this.hint, this.onChanged, this.enabled = true, this.maxLines = 5});
+  final Key fieldKey;
+  final TextEditingController controller;
+  final String hint;
+  final ValueChanged<String>? onChanged;
+  final bool enabled;
+  final int maxLines;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
+      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: AppTokens.strokeStrong)),
+      child: Semantics(
+        label: hint,
+        child: TextField(
+          key: fieldKey,
+          controller: controller,
+          enabled: enabled,
+          onChanged: onChanged,
+          minLines: 1,
+          maxLines: maxLines,
+          textCapitalization: TextCapitalization.sentences,
+          style: ts(t.ink, AppTokens.tBody, h: 1.4),
+          decoration: InputDecoration(border: InputBorder.none, isDense: true, hintText: hint, hintStyle: ts(t.ink3, AppTokens.tBody)),
+        ),
+      ),
+    );
+  }
+}
+
+/// Chọn một đoạn của ghi chú để gắn bình luận. Trả về khối được chọn.
+Future<DocBlock?> pickBlock(BuildContext context, List<DocBlock> blocks, {String? current}) {
+  final usable = [for (final b in blocks) if (b.plainText.trim().isNotEmpty) b];
+  return showEventSheet<DocBlock>(
+    context,
+    (ctx) {
+      final t = ctx.tokens;
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppTokens.s4),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Semantics(header: true, child: Text(CommentsStrings.pickBlock, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
+            const SizedBox(height: AppTokens.s2),
+            if (usable.isEmpty) Text(CommentsStrings.noBlocks, key: const Key('cmt-pick-empty'), style: ts(t.ink3, AppTokens.tSm)),
+            Flexible(
+              child: ListView(shrinkWrap: true, children: [
+                for (final b in usable)
+                  Semantics(
+                    button: true,
+                    selected: b.id == current,
+                    label: quoteOf(b),
+                    excludeSemantics: true,
+                    child: GestureDetector(
+                      key: Key('cmt-pick-${b.id}'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => Navigator.of(ctx).pop(b),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
+                          child: Row(children: [
+                            Expanded(child: Text(quoteOf(b), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(b.id == current ? t.primary : t.ink, AppTokens.tBody, w: b.id == current ? FontWeight.w700 : FontWeight.w400, h: 1.35))),
+                            if (b.id == current) AppIcon.sm('check', color: t.primary),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  ),
+              ]),
+            ),
+          ]),
+        ),
+      );
+    },
+  );
+}

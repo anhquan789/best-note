@@ -61,7 +61,19 @@ final viewerTzProvider = Provider<String>((ref) => 'Asia/Ho_Chi_Minh');
 /// Ngôn ngữ giao diện đang dùng (đã suy ra từ lựa chọn trong Cài đặt › Ngôn ngữ, xem `prefs.dart`).
 final localeProvider = Provider<Locale>((ref) => ref.watch(effectiveLocaleProvider));
 
-/// Ngày đầu tuần theo `DateTime.weekday`. TODO(prefs): theo cài đặt vùng; mặc định Thứ Hai.
-final firstDayProvider = Provider<int>((ref) => DateTime.monday);
+/// Ngày đầu tuần theo `DateTime.weekday`, từ cài đặt vùng: chọn rõ thì theo đó; "theo ngôn ngữ" thì tiếng Việt → Thứ Hai, còn lại → Chủ Nhật.
+final firstDayProvider = Provider<int>((ref) => switch (ref.watch(firstDayChoiceProvider)) {
+      FirstDayChoice.monday => DateTime.monday,
+      FirstDayChoice.sunday => DateTime.sunday,
+      FirstDayChoice.saturday => DateTime.saturday,
+      FirstDayChoice.auto => ref.watch(localeProvider).languageCode == 'vi' ? DateTime.monday : DateTime.sunday,
+    });
 
-final calendarLabelsProvider = Provider<CalendarLabels>((ref) => CalendarLabels(ref.watch(localeProvider)));
+/// Giờ 24 giờ hay 12 giờ.
+final use24HourProvider = Provider<bool>((ref) => switch (ref.watch(timeFormatChoiceProvider)) {
+      TimeFormatChoice.h24 => true,
+      TimeFormatChoice.h12 => false,
+      TimeFormatChoice.auto => ref.watch(localeProvider).languageCode != 'en',
+    });
+
+final calendarLabelsProvider = Provider<CalendarLabels>((ref) => CalendarLabels(ref.watch(localeProvider), use24h: ref.watch(use24HourProvider)));

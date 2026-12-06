@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Màu và biểu tượng ghi chú</title>
+<meta name="scr-id" content="SCR-NOTE-STYLE">
+<meta name="scr-title" content="Màu và biểu tượng ghi chú">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-06">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.st-wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s5)}
+.st-prev{display:flex;gap:var(--s3);align-items:center;padding:var(--s4);border-radius:var(--r-xl);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1)}
+.st-ico{width:56px;height:56px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;color:var(--on-color);flex:none;transition:background var(--dur-2)}
+.st-sec{font-size:var(--t-sm);font-weight:700;color:var(--ink-2);margin-bottom:var(--s2)}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:var(--s2)}
+.st-sw{min-height:56px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;color:var(--on-color);transition:transform var(--dur-2) var(--ease-spring)}
+.st-sw:active{transform:scale(.93)}
+.st-sw.sel{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink)}
+.st-ib{min-height:56px;border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+.st-ib.sel{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 2px var(--primary)}
+.st-bar{display:flex;gap:var(--s3)}.st-bar .btn{flex:1}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Màu và biểu tượng" data-en="Colour and icon" data-ja="色とアイコン">Màu và biểu tượng</h1>
+  </header>
+  <div class="content pad"><div class="st-wrap">
+    <div class="st-prev"><span class="st-ico" id="pIco"></span><div class="txt grow"><div class="t-h bold">Họp kế hoạch quý 4</div><div class="t-sm soft ellipsis" data-vi="Mục tiêu: ra bản beta trước 15/12…" data-en="Goal: ship the beta before 15 Dec…" data-ja="目標：12/15までにベータ版…">Mục tiêu: ra bản beta trước 15/12…</div></div></div>
+    <div><div class="st-sec" data-vi="Màu" data-en="Colour" data-ja="色">Màu</div><div class="st-grid" id="colors" role="radiogroup" aria-label="Chọn màu" data-al-vi="Chọn màu" data-al-en="Choose colour" data-al-ja="色を選ぶ"></div></div>
+    <div><div class="st-sec" data-vi="Biểu tượng" data-en="Icon" data-ja="アイコン">Biểu tượng</div><div class="st-grid" id="icons" role="radiogroup" aria-label="Chọn biểu tượng" data-al-vi="Chọn biểu tượng" data-al-en="Choose icon" data-al-ja="アイコンを選ぶ"></div></div>
+    <div class="st-bar"><button class="btn outline" id="reset" data-vi="Đặt lại" data-en="Reset" data-ja="リセット">Đặt lại</button><button class="btn primary" id="apply" data-vi="Áp dụng" data-en="Apply" data-ja="適用">Áp dụng</button></div>
+    <p class="t-xs muted tc" data-vi="Màu và biểu tượng hiện ở danh sách, thẻ lưới và widget. Màu hiển thị đúng ở giao diện sáng và tối." data-en="Colour and icon show in the list, grid cards and widget. Colours adapt to light and dark themes." data-ja="リスト、グリッド、ウィジェットに表示されます。ライト／ダークに対応。">Màu và biểu tượng hiện ở danh sách, thẻ lưới và widget. Màu hiển thị đúng ở giao diện sáng và tối.</p>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var ics=['note','star','folder','tag','sparkle','calendar','checklist','flag','map_pin','mail','image','globe'];
+var c0=0,i0=0,c=0,ic=0;
+function names(){return [S('Xanh dương','Blue','青'),S('Xanh lá','Green','緑'),S('Cam','Orange','オレンジ'),S('Hồng','Pink','ピンク'),S('Tím','Purple','紫'),S('Vàng','Yellow','黄'),S('Đỏ','Red','赤'),S('Xám','Grey','グレー')]}
+function render(){
+  var nm=names();
+  document.getElementById('pIco').style.background='var(--c'+(c+1)+')';document.getElementById('pIco').innerHTML=TCN.icon(ics[ic]);
+  TCN.render('#colors',[0,1,2,3,4,5,6,7].map(function(i){return '<button class="st-sw'+(i===c?' sel':'')+'" role="radio" aria-checked="'+(i===c)+'" data-c="'+i+'" style="background:var(--c'+(i+1)+')" aria-label="'+nm[i]+'">'+(i===c?TCN.icon('check'):'')+'</button>'}).join(''));
+  TCN.render('#icons',ics.map(function(n,i){return '<button class="st-ib'+(i===ic?' sel':'')+'" role="radio" aria-checked="'+(i===ic)+'" data-i="'+i+'" aria-label="'+n+'">'+TCN.icon(n)+'</button>'}).join(''));
+}
+document.addEventListener('click',function(e){
+  var t=e.target,a=t.closest('[data-c]');if(a){c=+a.getAttribute('data-c');render();return}
+  var b=t.closest('[data-i]');if(b){ic=+b.getAttribute('data-i');render();return}
+  if(t.closest('#reset')){c=c0;ic=i0;render();return}
+  if(t.closest('#apply')){c0=c;i0=ic;TCN.goal('note-style-set');TCN.toast({vi:'Đã áp dụng cho ghi chú này',en:'Applied to this note',ja:'このノートに適用しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){c=0;ic=0;c0=0;i0=0;render()}})}
+});
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>

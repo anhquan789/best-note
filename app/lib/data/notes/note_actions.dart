@@ -22,11 +22,12 @@ String _copyTitle(String title) {
 /// không ở thùng rác, revision 1, tác giả là người nhân đôi, tiêu đề thêm "(bản sao)" ("(bản sao 2)"... khi nhân đôi tiếp).
 NoteRecord duplicateNote(NoteRecord src, {required String Function() newId, required DateTime now, required String actorId}) {
   final id = newId();
-  final blocks = [for (final b in src.doc.blocks) DocBlock(id: newId(), kind: b.kind, text: b.text, done: b.done)];
+  final blocks = [for (final b in src.doc.blocks) b.withId(newId())];
   return NoteRecord(
     doc: NoteDocument(id: id, title: _copyTitle(src.doc.title), folderId: src.doc.folderId, revision: 1, blocks: blocks),
     updatedAt: now.toUtc(),
     colorIndex: src.colorIndex,
+    icon: src.icon,
     authorId: actorId,
     tagIds: List.of(src.tagIds),
   );

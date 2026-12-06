@@ -21,13 +21,49 @@ import '../../features/calendar/calendar_day_page.dart';
 import '../../features/calendar/calendar_event_edit_page.dart';
 import '../../features/calendar/calendar_event_page.dart';
 import '../../features/calendar/calendar_list_page.dart';
+import '../../features/calendar/calendar_offline_page.dart';
+import '../../features/gcal/gcal_disconnect_page.dart';
+import '../../features/gcal/gcal_overlay_page.dart';
+import '../../features/gcal/gcal_page.dart';
 import '../../features/calendar/calendar_page.dart';
+import '../../features/calendar/meeting_find_page.dart';
+import '../../features/calendar/meeting_marks_page.dart';
+import '../../features/calendar/meeting_series_page.dart';
+import '../../features/calendar/meeting_tasks_page.dart';
 import '../../features/calendar/calendar_week_page.dart';
 import '../../features/calendar/event_paths.dart';
 import '../../features/folders/folders_page.dart';
+import '../../data/providers/note_lock_providers.dart';
 import '../../features/editor/editor_page.dart';
+import '../../features/attachments/attachments_page.dart';
+import '../../features/editor/note_collapse_page.dart';
+import '../../features/editor/note_find_page.dart';
+import '../../features/editor/note_version_restore_page.dart';
+import '../../features/editor/note_version_view_page.dart';
+import '../../features/editor/note_versions_page.dart';
+import '../../features/attachments/note_images_page.dart';
 import '../../features/notes/new_note_page.dart';
 import '../../features/notes/notes_page.dart';
+import '../../features/editor/note_checkdue_page.dart';
+import '../../features/comments/comment_new_page.dart';
+import '../../features/comments/comment_thread_page.dart';
+import '../../features/comments/comments_list_page.dart';
+import '../../features/editor/event_note_access_page.dart';
+import '../../features/editor/meeting_mode_page.dart';
+import '../../features/editor/note_to_event_page.dart';
+import '../../features/editor/event_previous_page.dart';
+import '../../features/editor/event_series_page.dart';
+import '../../features/editor/note_export_page.dart';
+import '../../features/editor/note_links_page.dart';
+import '../../features/editor/note_version_compare_page.dart';
+import '../../features/editor/note_version_scrub_page.dart';
+import '../../features/editor/note_lock_page.dart';
+import '../../features/notes/note_style_page.dart';
+import '../../features/notes/notes_gallery_page.dart';
+import '../../features/notes/pinned_page.dart';
+import '../../features/notes/smart_folder_result_page.dart';
+import '../../features/notes/smart_folders_page.dart';
+import '../../features/notes/quick_note_page.dart';
 import '../../features/notes/templates_page.dart';
 import '../../features/search/search_page.dart';
 import '../../features/tags/tags_page.dart';
@@ -35,11 +71,41 @@ import '../../features/settings/appearance_page.dart';
 import '../../features/settings/text_size_page.dart';
 import '../../features/settings/usage_page.dart';
 import '../../features/settings/about_page.dart';
+import '../../features/settings/account_page.dart';
+import '../../features/privacy/feature_off_page.dart';
+import '../../features/privacy/privacy_crash_page.dart';
+import '../../features/privacy/privacy_page.dart';
+import '../../features/settings/layout_page.dart';
+import '../../features/settings/offline_prefs_page.dart';
+import '../../features/settings/scopes_page.dart';
+import '../../features/settings/storage_page.dart';
+import '../../features/settings/calendar_settings_page.dart';
+import '../../features/settings/help_page.dart';
+import '../../features/settings/whats_new_page.dart';
 import '../../features/settings/notification_settings_page.dart';
+import '../../features/settings/region_page.dart';
+import '../../features/settings/app_lock_page.dart';
+import '../../features/settings/offline_actions_page.dart';
 import '../../features/settings/sync_settings_page.dart';
 import '../../features/settings/language_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/sync/sync_conflict_page.dart';
+import '../../features/links/link_open_page.dart';
+import '../../features/members/invite_link_page.dart';
+import '../../features/members/members_page.dart';
+import '../../features/notifications/notifications_page.dart';
+import '../../features/plans/plan_current_page.dart';
+import '../../features/plans/plan_limit_page.dart';
+import '../../features/plans/plan_upgrade_page.dart';
+import '../../data/plans/plans.dart' show LimitKind;
+import '../../data/share/share_links.dart' show LinkKind;
+import '../../features/workspace_admin/ws_member_detail_page.dart';
+import '../../features/workspace_admin/ws_roles_page.dart';
+import '../../features/workspace_admin/ws_delete_page.dart';
+import '../../features/workspace_admin/ws_leave_page.dart';
+import '../../features/workspace_admin/ws_settings_page.dart';
+import '../../features/workspace_admin/ws_transfer_confirm_page.dart';
+import '../../features/workspace_admin/ws_transfer_page.dart';
 import '../../features/sync/sync_pending_page.dart';
 import '../../features/sync/sync_rejected_page.dart';
 import '../../features/sync/sync_status_page.dart';
@@ -65,6 +131,21 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       ...workspaceRoutes,
+      GoRoute(path: '/settings/plan', builder: (_, _) => const PlanCurrentPage()),
+      GoRoute(path: '/settings/plan/upgrade', builder: (_, _) => const PlanUpgradePage()),
+      GoRoute(path: '/settings/plan/limit', builder: (_, st) => PlanLimitPage(kind: LimitKind.values.firstWhere((k) => k.name == st.uri.queryParameters['kind'], orElse: () => LimitKind.members), overflow: int.tryParse(st.uri.queryParameters['overflow'] ?? '') ?? 0)),
+      GoRoute(path: '/notifications', builder: (_, _) => const NotificationsPage()),
+      GoRoute(path: '/settings/members', builder: (_, _) => const MembersPage()),
+      GoRoute(path: '/settings/members/invite', builder: (_, _) => const InviteLinkPage()),
+      GoRoute(path: '/i/:code', builder: (_, st) => LinkOpenPage(kind: LinkKind.invite, code: st.pathParameters['code']!)),
+      GoRoute(path: '/e/:code', builder: (_, st) => LinkOpenPage(kind: LinkKind.event, code: st.pathParameters['code']!)),
+      GoRoute(path: '/settings/members/roles', builder: (_, _) => const WsRolesPage()),
+      GoRoute(path: '/settings/members/:id', builder: (_, st) => WsMemberDetailPage(memberId: st.pathParameters['id']!)),
+      GoRoute(path: '/settings/workspace', builder: (_, _) => const WsSettingsPage()),
+      GoRoute(path: '/settings/workspace/transfer', builder: (_, _) => const WsTransferPage()),
+      GoRoute(path: '/settings/workspace/transfer/confirm', builder: (_, st) => WsTransferConfirmPage(toId: st.uri.queryParameters['to'] ?? '')),
+      GoRoute(path: '/settings/workspace/delete', builder: (_, _) => const WsDeletePage()),
+      GoRoute(path: '/settings/workspace/leave', builder: (_, _) => const WsLeavePage()),
       appRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
       appRoute(path: '/login', builder: (_, _) => const LoginPage()),
       appRoute(path: '/consent', builder: (_, _) => const ConsentPage()),
@@ -87,6 +168,13 @@ final routerProvider = Provider<GoRouter>((ref) {
               routes: [
                 appRoute(path: 'new', builder: (_, _) => const NewNotePage()),
                 appRoute(path: 'templates', builder: (_, _) => const TemplatesPage()),
+                appRoute(path: 'pinned', builder: (_, _) => const PinnedPage()),
+                appRoute(path: 'gallery', builder: (_, _) => const NotesGalleryPage()),
+                appRoute(path: 'smart', builder: (_, _) => const SmartFoldersPage(), routes: [
+                  appRoute(path: ':id', builder: (_, state) => SmartFolderResultPage(folderId: state.pathParameters['id'] ?? '')),
+                ]),
+                appRoute(path: 'style/:id', builder: (_, state) => NoteStylePage(noteId: state.pathParameters['id'] ?? '')),
+                appRoute(path: 'quick', builder: (_, _) => const QuickNotePage()),
                 appRoute(
                   path: 'editor',
                   // Chặn cả liên kết sâu: người không có quyền sửa không vào được trình soạn thảo "ghi chú mới".
@@ -100,8 +188,40 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
                 appRoute(
                   path: 'edit/:id',
+                  // Ghi chú đã khóa mà chưa mở: mọi màn con (xuất, tìm, phiên bản…) về màn khóa của ghi chú, không lộ nội dung qua đường tắt.
+                  redirect: (context, state) {
+                    final id = state.pathParameters['id'] ?? '';
+                    if (state.uri.path == '/notes/edit/$id') return null;
+                    return ref.read(noteIsLockedProvider(id)) ? '/notes/edit/$id' : null;
+                  },
                   // Đọc được với mọi vai trò (chỉ-đọc cho người xem); sửa bị chặn trong EditorNotifier.
                   builder: (_, state) => EditorRoute(noteId: state.pathParameters['id'] ?? ''),
+                  routes: [
+                    appRoute(path: 'attachments', builder: (_, state) => AttachmentsPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'versions', builder: (_, state) => NoteVersionsPage(noteId: state.pathParameters['id'] ?? ''), routes: [
+                      appRoute(path: 'compare', builder: (_, state) => NoteVersionComparePage(noteId: state.pathParameters['id'] ?? '', a: state.uri.queryParameters['a'], b: state.uri.queryParameters['b'])),
+                      appRoute(path: 'scrub', builder: (_, state) => NoteVersionScrubPage(noteId: state.pathParameters['id'] ?? '', startAt: state.uri.queryParameters['v'])),
+                      appRoute(path: ':vid', builder: (_, state) => NoteVersionViewPage(noteId: state.pathParameters['id'] ?? '', versionId: state.pathParameters['vid'] ?? ''), routes: [
+                        appRoute(path: 'restore', builder: (_, state) => NoteVersionRestorePage(noteId: state.pathParameters['id'] ?? '', versionId: state.pathParameters['vid'] ?? '')),
+                      ]),
+                    ]),
+                    appRoute(path: 'find', builder: (_, state) => NoteFindPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'comments', builder: (_, state) => CommentsListPage(noteId: state.pathParameters['id'] ?? ''), routes: [
+                      appRoute(path: 'new', builder: (_, state) => CommentNewPage(noteId: state.pathParameters['id'] ?? '', blockId: state.uri.queryParameters['block'])),
+                      appRoute(path: ':tid', builder: (_, state) => CommentThreadPage(noteId: state.pathParameters['id'] ?? '', threadId: state.pathParameters['tid'] ?? '')),
+                    ]),
+                    appRoute(path: 'series', builder: (_, state) => EventNoteSeriesPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'previous', builder: (_, state) => EventNotePreviousPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'access', builder: (_, state) => EventNoteAccessPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'meeting', builder: (_, state) => MeetingModePage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'toevent', builder: (_, state) => NoteToEventPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'links', builder: (_, state) => NoteLinksPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'export', builder: (_, state) => NoteExportPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'lock', builder: (_, state) => NoteLockPage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'checkdue', builder: (_, state) => NoteCheckDuePage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'collapse', builder: (_, state) => NoteCollapsePage(noteId: state.pathParameters['id'] ?? '')),
+                    appRoute(path: 'images', builder: (_, state) => NoteImagesPage(noteId: state.pathParameters['id'] ?? '')),
+                  ],
                 ),
                 appRoute(path: 'tags', builder: (_, _) => const TagsPage()),
                 appRoute(path: 'folders', builder: (_, _) => const FoldersPage()),
@@ -124,6 +244,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'event/:id', builder: (_, state) => CalendarEventPage(eventId: state.pathParameters['id'] ?? '', occurrenceStart: occurrenceFromQuery(state.uri)), routes: [
                   appRoute(path: 'edit', builder: (_, state) => CalendarEventEditPage(eventId: state.pathParameters['id'] ?? '', occurrenceStart: occurrenceFromQuery(state.uri))),
                 ]),
+                appRoute(path: 'offline', builder: (_, _) => const CalendarOfflinePage()),
+                appRoute(path: 'google', builder: (_, _) => const GcalOverlayPage()),
+                appRoute(path: 'meetings', builder: (_, _) => const MeetingMarksPage(), routes: [
+                  appRoute(path: 'find', builder: (_, _) => const MeetingFindPage()),
+                  appRoute(path: 'tasks', builder: (_, _) => const MeetingTasksPage()),
+                  appRoute(path: 'series/:eventId', builder: (_, state) => MeetingSeriesPage(eventId: state.pathParameters['eventId'] ?? '')),
+                ]),
                 appRoute(path: 'list', builder: (_, state) => CalendarListPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'week', builder: (_, state) => CalendarWeekPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'day', builder: (_, state) => CalendarDayPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
@@ -139,9 +266,27 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'appearance', builder: (_, _) => const AppearancePage()),
                 appRoute(path: 'text', builder: (_, _) => const TextSizePage()),
                 appRoute(path: 'usage', builder: (_, _) => const UsagePage()),
+                appRoute(path: 'offline', builder: (_, _) => const OfflinePrefsPage()),
+                appRoute(path: 'layout', builder: (_, _) => const LayoutPage()),
+                appRoute(path: 'scopes', builder: (_, _) => const ScopesPage()),
+                appRoute(path: 'privacy', builder: (_, _) => const PrivacyPage(), routes: [
+                  appRoute(path: 'crash', builder: (_, _) => const PrivacyCrashPage()),
+                  appRoute(path: 'features', builder: (_, _) => const FeatureOffPage()),
+                ]),
                 appRoute(path: 'about', builder: (_, _) => const AboutPage()),
+                appRoute(path: 'account', builder: (_, _) => const AccountPage()),
+                appRoute(path: 'storage', builder: (_, _) => const StoragePage()),
+                appRoute(path: 'offline-actions', builder: (_, _) => const OfflineActionsPage()),
+                appRoute(path: 'calendar', builder: (_, _) => const CalendarSettingsPage()),
+                appRoute(path: 'gcal', builder: (_, _) => const GcalPage(), routes: [
+                  appRoute(path: 'disconnect', builder: (_, _) => const GcalDisconnectPage()),
+                ]),
+                appRoute(path: 'help', builder: (_, _) => const HelpPage()),
+                appRoute(path: 'whatsnew', builder: (_, _) => const WhatsNewPage()),
                 appRoute(path: 'notif', builder: (_, _) => const NotificationSettingsPage()),
+                appRoute(path: 'region', builder: (_, _) => const RegionPage()),
                 appRoute(path: 'sync', builder: (_, _) => const SyncSettingsPage()),
+                appRoute(path: 'applock', builder: (_, _) => const AppLockPage()),
                 appRoute(path: 'language', builder: (_, _) => const LanguagePage()),
               ],
             ),

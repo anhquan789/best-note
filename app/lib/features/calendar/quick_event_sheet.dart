@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/haptics.dart';
 import '../../core/state/now.dart';
+import '../../core/state/prefs.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/ids.dart';
@@ -44,7 +45,8 @@ class QuickEventSheet extends ConsumerStatefulWidget {
 }
 
 class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
-  static const _durations = [15, 30, 60, 120];
+  static const _baseDurations = [15, 30, 60, 120];
+  late final List<int> _durations;
 
   final _ctrl = TextEditingController();
   late DateTime _baseDay;
@@ -61,7 +63,9 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     _baseDay = dayOf(widget.day);
     final now = ref.read(nowProvider);
     // Giờ tròn nửa tiếng kế tiếp nếu đang xem hôm nay, ngược lại 09:00.
-    _duration = widget.durationMinutes ?? 60;
+    _duration = widget.durationMinutes ?? ref.read(defaultEventDurationProvider);
+    // Thời lượng mặc định (vd 45, 90) không nằm trong dãy chip cơ bản thì thêm vào để chip đang chọn luôn hiện.
+    _durations = ([..._baseDurations, if (!_baseDurations.contains(_duration)) _duration]..sort());
     _baseStart = widget.startMinutes ?? (sameDay(_baseDay, now) ? (((now.hour * 60 + now.minute) / 30).ceil() * 30).clamp(0, 23 * 60 + 30) : 9 * 60);
     _ctrl.addListener(() => setState(() => _error = null));
   }

@@ -2,6 +2,7 @@ import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
 import '../models/folder.dart';
+import '../models/note_attachment.dart';
 import '../models/note_document.dart';
 import '../models/note_template.dart';
 import '../models/tag.dart';
@@ -20,6 +21,7 @@ Map<String, Object?> taskPayload(DayTask t) => {
       'assigneeId': t.assigneeId,
       'noteId': t.noteId,
       'blockId': t.blockId,
+      if (t.remindMinutes != null) 'remindMinutes': t.remindMinutes,
     };
 
 Map<String, Object?> eventPayload(CalendarEvent e) => {
@@ -44,7 +46,17 @@ Map<String, Object?> documentPayload(NoteDocument d) => {
       'id': d.id,
       'title': d.title,
       'folderId': d.folderId,
-      'blocks': [for (final b in d.blocks) {'id': b.id, 'kind': b.kind.name, 'text': b.text, 'done': b.done}],
+      'blocks': [
+        for (final b in d.blocks)
+          {
+            'id': b.id,
+            'kind': b.kind.name,
+            'text': b.text,
+            'done': b.done,
+            if (b.highlight != 0) 'highlight': b.highlight,
+            if (b.isTable) ...{'cells': b.cells, 'header': b.headerRow},
+          },
+      ],
     };
 
 Map<String, Object?> folderPayload(Folder f) => {'id': f.id, 'name': f.name, 'colorIndex': f.colorIndex};
@@ -67,3 +79,5 @@ Map<String, Object?> templatePayload(NoteTemplate t, {int? index}) => {
 String eventNoteKey(EventNoteLink l) => '${l.eventId}|${l.occurrenceStartUtc?.toUtc().millisecondsSinceEpoch ?? 'series'}';
 
 Map<String, Object?> eventNotePayload(EventNoteLink l) => {'eventId': l.eventId, 'occurrenceUtc': l.occurrenceStartUtc == null ? null : _utc(l.occurrenceStartUtc!), 'noteId': l.noteId};
+
+Map<String, Object?> attachmentPayload(NoteAttachment a) => {'id': a.id, 'noteId': a.noteId, 'name': a.name, 'sizeBytes': a.sizeBytes, 'addedBy': a.addedBy};

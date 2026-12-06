@@ -1,4 +1,5 @@
 import '../db/app_database.dart';
+import 'event_note_cleanup.dart';
 import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
@@ -13,6 +14,7 @@ class DriftCalendarRepository implements CalendarRepository {
   final AppDatabase db;
   final String Function() timeZone;
   final OutboxRecorder? outbox;
+  late final EventNoteCleanup _links = EventNoteCleanup(db, outbox);
 
   @override
   Future<CalendarData> load(DateTime around) async {
@@ -51,6 +53,7 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur.revision != revision) throw CalendarException.conflict(cur);
         await db.events.delete(id);
         await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: revision);
+        await _links.dropForEvent(id);
       });
 
   @override
@@ -90,7 +93,10 @@ class DriftCalendarRepository implements CalendarRepository {
           if (old == null) continue;
           await db.events.delete(id);
           await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: old.revision);
+          await _links.dropForEvent(id);
         }
+        await _links.apply(change.linkOps);
+        await _links.restore(change.restoreLinks);
         return saved;
       });
 }

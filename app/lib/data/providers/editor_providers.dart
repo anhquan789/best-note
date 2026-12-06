@@ -2,8 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../meeting/event_note_series.dart';
+
+import '../storage/local_files.dart';
+import '../../core/utils/note_links.dart' show linkToken;
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
+import '../../core/utils/note_table.dart';
 import '../drift/drift_note_documents_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_note_documents_repository.dart';
@@ -16,7 +21,7 @@ import 'templates_providers.dart';
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final noteDocumentsRepositoryProvider = Provider<NoteDocumentsRepository>((ref) {
   if (ref.watch(useLocalDataProvider)) {
-    return DriftNoteDocumentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider));
+    return DriftNoteDocumentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider), removeFiles: deleteLocalFiles);
   }
   return FakeNoteDocumentsRepository();
 });
@@ -139,7 +144,8 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
 
   void setText(String blockId, String v) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v) : b]));
 
-  void setKind(String blockId, DocBlockKind k) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(kind: k, done: k == DocBlockKind.task ? b.done : false) : b]));
+  /// Đổi kiểu khối chữ. Bảng chỉ tạo bằng [insertTable] và không đổi sang kiểu khác (sẽ mất ô), nên bỏ qua.
+  void setKind(String blockId, DocBlockKind k) => _editBlock(blockId, (b) => b.isTable || k == DocBlockKind.table ? b : b.copyWith(kind: k, done: k == DocBlockKind.task ? b.done : false));
 
   void toggleDone(String blockId) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId && b.kind == DocBlockKind.task ? b.copyWith(done: !b.done) : b]));
 
@@ -153,11 +159,71 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     return id;
   }
 
+  /// Thêm liên kết `[[title]]` vào cuối ghi chú (SCR-NOTE-BACKLINK): nối vào đoạn chữ cuối nếu có, ngược lại tạo đoạn mới.
+  /// Trả id khối được sửa, hoặc null khi không có quyền sửa / tiêu đề rỗng (không đổi gì).
+  String? appendLink(String title) {
+    final t = title.trim();
+    if (t.isEmpty || !ref.read(currentRoleProvider).canEdit) return null;
+    final token = linkToken(t);
+    final last = _s.doc.blocks.isEmpty ? null : _s.doc.blocks.last;
+    if (last != null && last.kind == DocBlockKind.paragraph) {
+      setText(last.id, last.text.trim().isEmpty ? token : '${last.text.trimRight()} $token');
+      return last.id;
+    }
+    final id = insertAfter(null, DocBlockKind.paragraph);
+    setText(id, token);
+    return id;
+  }
+
+  /// Mang các việc chưa xong của buổi trước sang buổi này (SCR-EVN-PREVIOUS): xếp dưới đề mục "Từ buổi trước", bỏ việc đã có. Trả số việc đã thêm (0 khi không có quyền sửa).
+  int carryOver(NoteDocument previous) {
+    if (!ref.read(currentRoleProvider).canEdit) return 0;
+    final texts = carryOverCandidates(previous, _s.doc);
+    if (texts.isEmpty) return 0;
+    _change(applyCarryOver(_s.doc, texts, _newId));
+    return texts.length;
+  }
+
+  /// Màu tô sáng cả khối (0 = bỏ, kẹp trong 0..[highlightColors]); bảng không có tô sáng.
+  void setHighlight(String blockId, int color) => _editBlock(blockId, (b) => b.isTable ? b : b.copyWith(highlight: color.clamp(0, highlightColors)));
+
+  /// Chèn bảng 3 × 3 trống sau [afterId] (hoặc cuối nếu null); trả id khối bảng.
+  String insertTable(String? afterId) {
+    final id = _newId();
+    final list = [..._s.doc.blocks];
+    final at = afterId == null ? list.length : list.indexWhere((b) => b.id == afterId) + 1;
+    list.insert(at.clamp(0, list.length), DocBlock(id: id, kind: DocBlockKind.table, cells: newTable()));
+    _change(_s.doc.copyWith(blocks: list));
+    return id;
+  }
+
+  /// Thao tác bảng: trả false khi khối không phải bảng hoặc đã chạm giới hạn (không đổi gì, không lưu).
+  bool tableAddRow(String blockId, int after) => _editTable(blockId, (b) => addRow(b.cells, after));
+  bool tableAddCol(String blockId, int after) => _editTable(blockId, (b) => addCol(b.cells, after));
+  bool tableDeleteRow(String blockId, int at) => _editTable(blockId, (b) => deleteRow(b.cells, at));
+  bool tableDeleteCol(String blockId, int at) => _editTable(blockId, (b) => deleteCol(b.cells, at));
+
+  void tableSetCell(String blockId, int row, int col, String value) => _editTable(blockId, (b) => setCell(b.cells, row, col, value));
+
+  void tableSetHeader(String blockId, bool header) => _editBlock(blockId, (b) => b.isTable ? b.copyWith(headerRow: header) : b);
+
+  bool _editTable(String blockId, TableCells? Function(DocBlock b) edit) {
+    _requireEdit();
+    final b = _s.doc.blocks.where((x) => x.id == blockId && x.isTable).firstOrNull;
+    if (b == null) return false;
+    final next = edit(b);
+    if (next == null) return false;
+    _change(_s.doc.copyWith(blocks: [for (final x in _s.doc.blocks) x.id == blockId ? x.copyWith(cells: next) : x]));
+    return true;
+  }
+
+  void _editBlock(String blockId, DocBlock Function(DocBlock b) edit) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? edit(b) : b]));
+
   /// Xóa khối; luôn giữ lại ít nhất một khối (khối cuối cùng chỉ bị xóa chữ).
   void remove(String blockId) {
     final list = [..._s.doc.blocks];
     if (list.length <= 1) {
-      _change(_s.doc.copyWith(blocks: [list.first.copyWith(text: '', done: false)]));
+      _change(_s.doc.copyWith(blocks: [DocBlock(id: list.first.id, kind: list.first.isTable ? DocBlockKind.paragraph : list.first.kind)]));
       return;
     }
     list.removeWhere((b) => b.id == blockId);

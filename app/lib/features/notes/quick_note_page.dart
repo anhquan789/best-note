@@ -1,0 +1,394 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/state/prefs.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/utils/ids.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/providers/editor_providers.dart';
+import 'note_actions_strings.dart';
+import 'quick_note_logic.dart';
+
+const _draftKey = 'quick.draft';
+
+/// SCR-NOTE-QUICK (Gói WP-01) — ghi nhanh một ý: nháp tự lưu 600 ms và giữ lại khi đóng, chèn nhanh, Lưu tạo ghi chú mới.
+/// Trạng thái: default, no-permission (chỉ xem), đã lưu; ngoại tuyến có biểu ngữ.
+/// TODO(ws): chọn không gian khác khi bị khóa cần danh sách không gian (bước nối Firebase).
+class QuickNotePage extends ConsumerStatefulWidget {
+  const QuickNotePage({super.key});
+
+  @override
+  ConsumerState<QuickNotePage> createState() => _QuickNotePageState();
+}
+
+class _QuickNotePageState extends ConsumerState<QuickNotePage> {
+  late final TextEditingController _ctl;
+  Timer? _debounce;
+  bool _saved = true, _done = false, _busy = false;
+  String _first = '', _lastText = '', _lastId = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _ctl = TextEditingController(text: ref.read(sharedPreferencesProvider)?.getString(_draftKey) ?? '');
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _ctl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _store(String? v) async {
+    try {
+      final p = ref.read(sharedPreferencesProvider);
+      if (v == null || v.trim().isEmpty) {
+        await p?.remove(_draftKey);
+      } else {
+        await p?.setString(_draftKey, v);
+      }
+    } catch (_) {
+      // Không ghi được nháp thì vẫn giữ trong phiên này.
+    }
+  }
+
+  void _changed() {
+    setState(() => _saved = false);
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 600), () {
+      _store(_ctl.text);
+      if (mounted) setState(() => _saved = true);
+    });
+  }
+
+  void _setText(String v) {
+    _ctl.value = TextEditingValue(text: v, selection: TextSelection.collapsed(offset: v.length));
+    _changed();
+  }
+
+  void _toast(String m, {SnackBarAction? action}) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(m), action: action));
+
+  void _leave() {
+    final r = GoRouter.maybeOf(context);
+    if (r == null) {
+      Navigator.of(context).maybePop();
+    } else {
+      r.canPop() ? r.pop() : r.go('/notes');
+    }
+  }
+
+  void _close() {
+    _debounce?.cancel();
+    _store(_ctl.text);
+    _toast(QuickStrings.closeKept);
+    _leave();
+  }
+
+  Future<void> _save() async {
+    final text = _ctl.text;
+    if (text.trim().isEmpty || _busy) return;
+    setState(() => _busy = true);
+    try {
+      final doc = await ref.read(noteDocumentsRepositoryProvider).create(quickDocument(text, newUuid));
+      _debounce?.cancel();
+      await _store(null);
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _done = true;
+        _first = quickTitle(text);
+        _lastText = text;
+        _lastId = doc.id;
+      });
+      _toast(QuickStrings.doneToast, action: SnackBarAction(label: NoteActionStrings.undo, onPressed: _undoSave));
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      _toast(QuickStrings.saveFailed);
+    }
+  }
+
+  Future<void> _undoSave() async {
+    try {
+      await ref.read(noteDocumentsRepositoryProvider).discard(_lastId);
+    } catch (_) {
+      _toast(QuickStrings.saveFailed);
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _done = false);
+    _setText(_lastText);
+  }
+
+  void _clear() {
+    final old = _ctl.text;
+    _setText('');
+    _toast(QuickStrings.cleared, action: SnackBarAction(label: NoteActionStrings.undo, onPressed: () => _setText(old)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final offline = ref.watch(offlineProvider);
+    return Scaffold(
+      backgroundColor: t.bg,
+      body: SafeArea(
+        child: Column(children: [
+          _Bar(onClose: _close, onExpand: canEdit && !_done ? () {
+            _debounce?.cancel();
+            _store(_ctl.text);
+            GoRouter.maybeOf(context)?.push('/notes/editor');
+          } : null),
+          if (offline) _OfflineBanner(),
+          Expanded(
+            child: !canEdit
+                ? StateBlock(
+                    art: const ToneArt(icon: 'lock', tone: NoteTone.neutral),
+                    title: QuickStrings.blockedTitle,
+                    text: QuickStrings.blockedText,
+                    actions: [PillButton(label: QuickStrings.backToList, kind: BtnKind.tonal, expand: false, onTap: _leave)],
+                  )
+                : _done
+                    ? _Done(
+                        first: _first,
+                        offline: offline,
+                        onAgain: () {
+                          setState(() => _done = false);
+                          _setText('');
+                        },
+                        onOpen: () => GoRouter.maybeOf(context)?.push('/notes/edit/$_lastId'),
+                        onFinish: _leave,
+                      )
+                    : _Editor(controller: _ctl, saved: _saved, busy: _busy, onChanged: _changed, onInsert: (k) => _setText(quickInsert(_ctl.text, k, DateTime.now())), onClear: _clear, onSave: _save),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Bar extends StatelessWidget {
+  const _Bar({required this.onClose, required this.onExpand});
+  final VoidCallback onClose;
+  final VoidCallback? onExpand;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
+      child: Row(children: [
+        Semantics(
+          button: true,
+          label: QuickStrings.close,
+          excludeSemantics: true,
+          child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onClose, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink)))),
+        ),
+        Expanded(child: Semantics(header: true, child: Text(QuickStrings.title, style: ts(t.ink, 20, w: FontWeight.w800)))),
+        if (onExpand != null)
+          Semantics(
+            button: true,
+            label: QuickStrings.expand,
+            excludeSemantics: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onExpand,
+              child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(QuickStrings.expand, style: ts(t.primary, 16, w: FontWeight.w700))))),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+class _OfflineBanner extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
+      padding: const EdgeInsets.all(AppTokens.s3),
+      decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+      child: Row(children: [
+        AppIcon.sm('cloud_off', color: t.warn),
+        const SizedBox(width: AppTokens.s2),
+        Expanded(child: Text(QuickStrings.offline, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+      ]),
+    );
+  }
+}
+
+class _Editor extends StatelessWidget {
+  const _Editor({required this.controller, required this.saved, required this.busy, required this.onChanged, required this.onInsert, required this.onClear, required this.onSave});
+  final TextEditingController controller;
+  final bool saved, busy;
+  final VoidCallback onChanged, onClear, onSave;
+  final ValueChanged<QuickToken> onInsert;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final text = controller.text;
+        final s = quickStats(text);
+        final canSave = text.trim().isNotEmpty && !busy;
+        return CustomScrollView(slivers: [
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppTokens.s3),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
+                      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: t.line)),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('folder', color: t.ink2), const SizedBox(width: AppTokens.s2), Text(QuickStrings.folderChip, style: ts(t.ink2, 14, w: FontWeight.w600))]),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 180),
+                    padding: const EdgeInsets.all(AppTokens.s4),
+                    decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rXl), border: Border.all(color: t.line), boxShadow: t.elev1),
+                    child: Column(children: [
+                      Expanded(
+                        child: Semantics(
+                          label: QuickStrings.field,
+                          textField: true,
+                          child: TextField(
+                            key: const Key('quick-text'),
+                            controller: controller,
+                            autofocus: true,
+                            expands: true,
+                            maxLines: null,
+                            minLines: null,
+                            textAlignVertical: TextAlignVertical.top,
+                            keyboardType: TextInputType.multiline,
+                            cursorColor: t.primary,
+                            style: ts(t.ink, 18, h: 1.5),
+                            decoration: InputDecoration.collapsed(hintText: QuickStrings.hint, hintStyle: ts(t.ink3, 18, h: 1.5)),
+                            onChanged: (_) => onChanged(),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppTokens.s2),
+                      Row(children: [
+                        Expanded(child: Text(QuickStrings.stats(s.chars, s.words), style: ts(t.ink3, 12))),
+                        Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: saved ? t.success : t.info, shape: BoxShape.circle)),
+                        const SizedBox(width: AppTokens.s2),
+                        Text(saved ? QuickStrings.saved : QuickStrings.saving, style: ts(t.ink3, 12, w: FontWeight.w700)),
+                      ]),
+                    ]),
+                  ),
+                ),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(vertical: AppTokens.s3),
+                  child: Row(children: [
+                    _Chip(label: QuickStrings.task, onTap: () => onInsert(QuickToken.task)),
+                    const SizedBox(width: AppTokens.s2),
+                    _Chip(label: QuickStrings.time, icon: 'clock', onTap: () => onInsert(QuickToken.time)),
+                    const SizedBox(width: AppTokens.s2),
+                    _Chip(label: QuickStrings.date, icon: 'calendar', onTap: () => onInsert(QuickToken.date)),
+                    const SizedBox(width: AppTokens.s2),
+                    _Chip(label: QuickStrings.bullet, onTap: () => onInsert(QuickToken.bullet)),
+                  ]),
+                ),
+                Row(children: [
+                  Semantics(
+                    button: true,
+                    label: QuickStrings.clear,
+                    excludeSemantics: true,
+                    enabled: text.isNotEmpty,
+                    child: PillButton(label: '', kind: BtnKind.outline, leading: 'trash', expand: false, onTap: text.isEmpty ? null : onClear),
+                  ),
+                  const SizedBox(width: AppTokens.s3),
+                  Expanded(child: KeyedSubtree(key: const Key('quick-save'), child: PillButton(label: QuickStrings.save, leading: 'check', height: 56, onTap: canSave ? onSave : null))),
+                ]),
+              ]),
+            ),
+          ),
+        ]);
+      },
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({required this.label, required this.onTap, this.icon});
+  final String label;
+  final String? icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+        decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: t.line)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (icon != null) ...[AppIcon.sm(icon!, color: t.ink2), const SizedBox(width: AppTokens.s2)],
+          Text(label, style: ts(t.ink, 14, w: FontWeight.w600)),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Done extends StatelessWidget {
+  const _Done({required this.first, required this.offline, required this.onAgain, required this.onOpen, required this.onFinish});
+  final String first;
+  final bool offline;
+  final VoidCallback onAgain, onOpen, onFinish;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppTokens.s4),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Container(width: 96, height: 96, decoration: BoxDecoration(color: t.successSoft, shape: BoxShape.circle), child: Center(child: AppIcon('check', size: 48, color: t.success))),
+          const SizedBox(height: AppTokens.s3),
+          Semantics(header: true, child: Text(QuickStrings.doneTitle, style: ts(t.ink, 22, w: FontWeight.w800))),
+          const SizedBox(height: AppTokens.s2),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 320),
+            child: Text('${QuickStrings.savedIn(first)}${offline ? ' ${QuickStrings.syncLater}' : ''}', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+          ),
+          const SizedBox(height: AppTokens.s4),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 320),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              PillButton(label: QuickStrings.again, leading: 'plus', onTap: onAgain),
+              const SizedBox(height: AppTokens.s3),
+              PillButton(label: QuickStrings.openNote, kind: BtnKind.tonal, leading: 'edit', onTap: onOpen),
+              const SizedBox(height: AppTokens.s3),
+              PillButton(label: QuickStrings.finish, kind: BtnKind.text, onTap: onFinish),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+}

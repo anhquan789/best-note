@@ -122,3 +122,119 @@ class TextScaleNotifier extends Notifier<int?> {
 }
 
 final textScaleProvider = NotifierProvider<TextScaleNotifier, int?>(TextScaleNotifier.new);
+
+/// Lựa chọn ngày đầu tuần: theo ngôn ngữ (vi → Thứ Hai, còn lại → Chủ Nhật) hoặc chọn rõ.
+enum FirstDayChoice { auto, monday, sunday, saturday }
+
+const _firstDayKey = 'pref.firstDay';
+
+class FirstDayChoiceNotifier extends Notifier<FirstDayChoice> {
+  @override
+  FirstDayChoice build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_firstDayKey);
+    } catch (_) {}
+    return FirstDayChoice.values.where((c) => raw is String && c.name == raw).firstOrNull ?? FirstDayChoice.auto;
+  }
+
+  void set(FirstDayChoice c) {
+    state = c;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_firstDayKey, c.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final firstDayChoiceProvider = NotifierProvider<FirstDayChoiceNotifier, FirstDayChoice>(FirstDayChoiceNotifier.new);
+
+/// Lựa chọn định dạng giờ: theo ngôn ngữ (English → 12 giờ, còn lại → 24 giờ), 24 giờ, hoặc 12 giờ.
+enum TimeFormatChoice { auto, h24, h12 }
+
+const _timeFormatKey = 'pref.timeFormat';
+
+class TimeFormatChoiceNotifier extends Notifier<TimeFormatChoice> {
+  @override
+  TimeFormatChoice build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_timeFormatKey);
+    } catch (_) {}
+    return TimeFormatChoice.values.where((c) => raw is String && c.name == raw).firstOrNull ?? TimeFormatChoice.auto;
+  }
+
+  void set(TimeFormatChoice c) {
+    state = c;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_timeFormatKey, c.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final timeFormatChoiceProvider = NotifierProvider<TimeFormatChoiceNotifier, TimeFormatChoice>(TimeFormatChoiceNotifier.new);
+
+/// Thời lượng mặc định của sự kiện tạo nhanh (phút), dùng khi tạo nhanh không chỉ định (SCR-SET-CALENDAR).
+const calendarDurationChoices = [15, 30, 45, 60, 90, 120];
+
+const _calDurationKey = 'pref.cal.duration';
+
+class DefaultEventDurationNotifier extends Notifier<int> {
+  @override
+  int build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_calDurationKey);
+    } catch (_) {}
+    return raw is int && calendarDurationChoices.contains(raw) ? raw : 60;
+  }
+
+  /// Giá trị ngoài danh sách bị bỏ qua.
+  void set(int minutes) {
+    if (!calendarDurationChoices.contains(minutes)) return;
+    state = minutes;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setInt(_calDurationKey, minutes);
+      } catch (_) {}
+    }();
+  }
+}
+
+final defaultEventDurationProvider = NotifierProvider<DefaultEventDurationNotifier, int>(DefaultEventDurationNotifier.new);
+
+const _weekNumKey = 'pref.cal.weekNum';
+
+/// Hiện cột số tuần ISO ở lịch tháng (SCR-SET-CALENDAR › Hiển thị). Mặc định tắt.
+class ShowWeekNumbersNotifier extends Notifier<bool> {
+  @override
+  bool build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_weekNumKey);
+    } catch (_) {}
+    return raw == true;
+  }
+
+  void set(bool v) {
+    state = v;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setBool(_weekNumKey, v);
+      } catch (_) {}
+    }();
+  }
+}
+
+final showWeekNumbersProvider = NotifierProvider<ShowWeekNumbersNotifier, bool>(ShowWeekNumbersNotifier.new);

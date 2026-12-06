@@ -1,0 +1,318 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/state/app_state.dart';
+import '../../core/state/haptics.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/sheet_parts.dart';
+import '../../core/widgets/skeleton.dart';
+import '../../core/widgets/state_block.dart';
+import '../../data/meeting/meeting_tasks.dart';
+import '../../data/models/member.dart';
+import '../../data/providers/meeting_providers.dart';
+import '../../data/providers/members_providers.dart';
+import '../../data/providers/tasks_providers.dart';
+import '../../data/repositories/tasks_repository.dart' show TaskException;
+import 'meeting_tasks_strings.dart';
+
+/// SCR-MEET-TODO (Gói WP-10, lát 2) — Việc từ cuộc họp: gom theo cuộc họp hoặc theo hạn (quá hạn, hôm nay, trong tuần, sau đó, đã xong),
+/// lọc Tất cả / Của tôi, hiện/ẩn việc đã xong, tiến độ, đánh dấu xong ngay trong danh sách (editor+, có Hoàn tác).
+/// Việc đã xong được đẩy vào khối việc của ghi chú họp khi mở ghi chú (cơ chế `applyLinkedTasks`).
+/// Trạng thái: default, không còn việc, chưa có việc, đang tải, lỗi, ngoại tuyến, chỉ xem.
+class MeetingTasksPage extends ConsumerStatefulWidget {
+  const MeetingTasksPage({super.key});
+
+  @override
+  ConsumerState<MeetingTasksPage> createState() => _MeetingTasksPageState();
+}
+
+class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
+  var _grouping = MeetingTaskGrouping.byMeeting;
+  var _mine = false;
+  var _showDone = false;
+
+  Future<void> _toggle(MeetingTask t) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final notifier = ref.read(tasksProvider.notifier);
+    void say(String m, {VoidCallback? undo}) => messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(m), action: undo == null ? null : SnackBarAction(label: MeetingTasksStrings.undo, onPressed: undo)));
+    if (!ref.read(currentRoleProvider).canEdit) return say(MeetingTasksStrings.viewOnly);
+    ref.read(hapticsProvider).select();
+    try {
+      final saved = await notifier.toggleDone(t.task.id);
+      say(saved.done ? MeetingTasksStrings.doneToast(t.source.title) : MeetingTasksStrings.reopened, undo: () async {
+        try {
+          await notifier.toggleDone(t.task.id);
+        } on TaskException catch (e) {
+          say(e.message);
+        }
+      });
+    } on TaskException catch (e) {
+      say(e.message);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final offline = ref.watch(offlineProvider);
+    final async = ref.watch(meetingTasksProvider);
+    final me = ref.watch(meIdProvider);
+    final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
+    final now = ref.watch(clockProvider)();
+    final today = DateTime(now.year, now.month, now.day);
+    final all = async.asData?.value;
+    final who = _mine ? me : null;
+    final visible = all == null ? const <MeetingTask>[] : filterMeetingTasks(all, assigneeId: who, showDone: _showDone);
+    final progress = all == null ? const MeetingTaskProgress(done: 0, total: 0) : meetingTaskProgress(all, assigneeId: who);
+    final groups = groupMeetingTasks(visible, _grouping);
+
+    Widget toggle(Key k, String label, bool on, VoidCallback tap, {bool check = false}) => Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          excludeSemantics: true,
+          child: GestureDetector(
+            key: k,
+            behavior: HitTestBehavior.opaque,
+            onTap: tap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+              decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: on ? Border.all(color: t.primary, width: 2) : null),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                if (check && on) ...[AppIcon.sm('check', color: t.primary), const SizedBox(width: AppTokens.s1)],
+                Text(label, style: ts(on ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w700)),
+              ]),
+            ),
+          ),
+        );
+
+    Widget segment(Key k, String label, MeetingTaskGrouping g) {
+      final on = _grouping == g;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          excludeSemantics: true,
+          child: GestureDetector(
+            key: k,
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() => _grouping = g),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: on ? t.surface : null, borderRadius: BorderRadius.circular(AppTokens.rPill), boxShadow: on ? t.elev1 : null),
+              child: Text(label, style: ts(on ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final Widget body;
+    if (all == null) {
+      body = async.hasError
+          ? StateBlock(
+              art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+              title: MeetingTasksStrings.errorTitle,
+              text: '',
+              actions: [PillButton(label: MeetingTasksStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tasksProvider))],
+            )
+          : const NotesSkeleton();
+    } else if (all.isEmpty) {
+      body = StateBlock(art: const ToneArt(icon: 'checklist', tone: NoteTone.neutral), title: MeetingTasksStrings.noneTitle, text: MeetingTasksStrings.noneText);
+    } else if (groups.isEmpty) {
+      body = StateBlock(art: const ToneArt(icon: 'check', tone: NoteTone.ok), title: MeetingTasksStrings.emptyTitle, text: MeetingTasksStrings.emptyText);
+    } else {
+      body = Column(children: [
+        for (final g in groups)
+          Container(
+            key: Key(g.source != null ? 'mt-g-${g.source!.eventId}' : 'mt-g-${g.bucket!.name}'),
+            margin: const EdgeInsets.only(bottom: AppTokens.s3),
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              _GroupHeader(group: g, onOpen: g.source == null ? null : () => context.push('/notes/edit/${g.source!.noteId}')),
+              for (final task in g.tasks) ...[
+                Divider(height: 1, thickness: 1, color: t.line),
+                _TaskRow(task: task, showSource: g.source == null, today: today, assignee: members[task.task.assigneeId], onToggle: () => _toggle(task)),
+              ],
+            ]),
+          ),
+      ]);
+    }
+
+    return ColoredBox(
+      color: t.bg,
+      child: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
+            child: Row(children: [
+              Semantics(
+                button: true,
+                label: MeetingTasksStrings.back,
+                excludeSemantics: true,
+                child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/calendar/meetings'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
+              ),
+              Expanded(child: Semantics(header: true, child: Text(MeetingTasksStrings.title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+            ]),
+          ),
+          if (offline)
+            Container(
+              margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
+              padding: const EdgeInsets.all(AppTokens.s3),
+              decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(MeetingTasksStrings.offline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+            ),
+          Expanded(
+            child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
+              Semantics(
+                container: true,
+                label: MeetingTasksStrings.groupLabel,
+                child: Container(
+                  padding: const EdgeInsets.all(AppTokens.sHalf),
+                  decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                  child: Row(children: [segment(const Key('mt-by-meeting'), MeetingTasksStrings.byMeeting, MeetingTaskGrouping.byMeeting), segment(const Key('mt-by-due'), MeetingTasksStrings.byDue, MeetingTaskGrouping.byDue)]),
+                ),
+              ),
+              const SizedBox(height: AppTokens.s3),
+              Semantics(
+                container: true,
+                label: MeetingTasksStrings.whoLabel,
+                child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+                  toggle(const Key('mt-all'), MeetingTasksStrings.everyone, !_mine, () => setState(() => _mine = false)),
+                  toggle(const Key('mt-mine'), MeetingTasksStrings.mine, _mine, () => setState(() => _mine = true)),
+                  toggle(const Key('mt-show-done'), MeetingTasksStrings.showDone, _showDone, () => setState(() => _showDone = !_showDone), check: true),
+                ]),
+              ),
+              const SizedBox(height: AppTokens.s3),
+              if (all != null && all.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppTokens.s3),
+                  child: Row(children: [
+                    Text(key: const Key('mt-progress'), MeetingTasksStrings.progress(progress.done, progress.total), style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
+                    const SizedBox(width: AppTokens.s3),
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(AppTokens.rSm),
+                        child: LinearProgressIndicator(value: progress.fraction, minHeight: AppTokens.s2, color: t.success, backgroundColor: t.surface3),
+                      ),
+                    ),
+                  ]),
+                ),
+              body,
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _GroupHeader extends StatelessWidget {
+  const _GroupHeader({required this.group, required this.onOpen});
+  final MeetingTaskGroup group;
+  final VoidCallback? onOpen;
+
+  static String _bucket(MeetingDueBucket b) => switch (b) {
+        MeetingDueBucket.overdue => MeetingTasksStrings.overdue,
+        MeetingDueBucket.today => MeetingTasksStrings.today,
+        MeetingDueBucket.week => MeetingTasksStrings.week,
+        MeetingDueBucket.later => MeetingTasksStrings.later,
+        MeetingDueBucket.done => MeetingTasksStrings.done,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final s = group.source;
+    final overdue = group.bucket == MeetingDueBucket.overdue;
+    final label = s != null ? MeetingTasksStrings.sourceLine(s.title, s.day) : MeetingTasksStrings.groupCount(_bucket(group.bucket!), group.tasks.length);
+    final row = Container(
+      constraints: const BoxConstraints(minHeight: AppTokens.touch),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
+      color: t.surface2,
+      child: Row(children: [
+        Expanded(child: Semantics(header: true, child: Text(label, style: ts(overdue ? t.danger : t.ink, AppTokens.tSm, w: FontWeight.w700)))),
+        if (onOpen != null) AppIcon.sm('chevron_r', color: t.ink3),
+      ]),
+    );
+    if (onOpen == null) return row;
+    return Semantics(button: true, label: MeetingTasksStrings.openMeeting(s!.title), excludeSemantics: true, child: GestureDetector(key: Key('mt-open-${s.eventId}'), behavior: HitTestBehavior.opaque, onTap: onOpen, child: row));
+  }
+}
+
+class _TaskRow extends StatelessWidget {
+  const _TaskRow({required this.task, required this.showSource, required this.today, required this.assignee, required this.onToggle});
+  final MeetingTask task;
+  final bool showSource;
+  final DateTime today;
+  final Member? assignee;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final done = task.done;
+    final d = task.dueDays;
+    final due = DateTime(today.year, today.month, today.day + d);
+    final label = d < 0 ? MeetingTasksStrings.overdueDays(-d) : d == 0 ? MeetingTasksStrings.today : d == 1 ? MeetingTasksStrings.tomorrow : MeetingTasksStrings.dueDate(due);
+    final (bg, fg) = done ? (t.surface2, t.ink3) : d < 0 ? (t.dangerSoft, t.danger) : d == 0 ? (t.primarySoft, t.primary) : (t.surface2, t.ink2);
+    return Container(
+      key: Key('mt-task-${task.task.id}'),
+      constraints: const BoxConstraints(minHeight: AppTokens.touchLg + AppTokens.s1),
+      padding: const EdgeInsets.only(right: AppTokens.s3),
+      child: Row(children: [
+        Semantics(
+          button: true,
+          checked: done,
+          label: MeetingTasksStrings.tickLabel(task.task.title, done),
+          excludeSemantics: true,
+          child: GestureDetector(
+            key: Key('mt-tick-${task.task.id}'),
+            behavior: HitTestBehavior.opaque,
+            onTap: onToggle,
+            child: SizedBox(
+              width: AppTokens.touch,
+              height: AppTokens.touch,
+              child: Center(
+                child: Container(
+                  width: AppTokens.s6,
+                  height: AppTokens.s6,
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: done ? t.success : null, border: Border.all(color: done ? t.success : t.ink3, width: 2)),
+                  child: done ? Center(child: AppIcon.sm('check', color: t.onColor)) : null,
+                ),
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(task.task.title, style: ts(done ? t.ink3 : t.ink, AppTokens.tBody, h: 1.4).copyWith(decoration: done ? TextDecoration.lineThrough : null)),
+              if (showSource) Text(MeetingTasksStrings.sourceLine(task.source.title, task.source.day), style: ts(t.ink3, AppTokens.tXs)),
+            ]),
+          ),
+        ),
+        const SizedBox(width: AppTokens.s2),
+        Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
+            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+            child: Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
+          ),
+          if (assignee != null) ...[const SizedBox(height: AppTokens.s1), SheetAvatar(initial: assignee!.initial, colorIndex: assignee!.colorIndex, size: AppTokens.s6)],
+        ]),
+      ]),
+    );
+  }
+}

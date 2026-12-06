@@ -6,6 +6,13 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_open_skeleton.dart';
+import '../../core/widgets/connectivity_banner.dart';
+import '../../data/providers/workspace_admin_providers.dart';
+import '../../core/widgets/workspace_switcher_sheet.dart';
+import '../../data/providers/sync_providers.dart';
+import '../../data/sync/connectivity_states.dart';
+import '../../data/sync/sync_coordinator.dart' show SyncMode;
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/fake/fake_notes_repository.dart';
@@ -16,10 +23,10 @@ import '../../data/providers/folders_providers.dart';
 import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
 import '../../data/providers/notes_providers.dart';
+import 'note_actions_sheet.dart';
+import 'note_actions_strings.dart';
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
-import 'widgets/notes_states.dart';
-import '../../core/widgets/skeleton.dart';
 
 /// SCR-NOTE-LIST (prototype: screens/03-notes/note-list.html).
 /// Trạng thái: default, loading (khung xương), empty (theo vai trò), error (thử lại), ngoại tuyến.
@@ -80,6 +87,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
     final t = context.tokens;
     final notes = ref.watch(notesProvider);
     final offline = ref.watch(offlineProvider);
+    final ws = ref.watch(currentWorkspaceProvider);
+    final syncing = ref.watch(syncStatusProvider).asData?.value.mode == SyncMode.syncing;
     final canEdit = ref.watch(currentRoleProvider).canEdit;
 
     // Thư mục có một nguồn duy nhất (foldersProvider): tạo/đổi tên/xóa ở màn Thư mục là bộ lọc và nhãn ở đây đổi theo.
@@ -106,7 +115,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
 
     final Widget body = notes.when(
       skipLoadingOnRefresh: false,
-      loading: () => const NotesSkeleton(),
+      loading: () => const AppOpenSkeleton(), // lần đầu (chưa có dữ liệu trên máy): khung xương, chờ lâu thì giải thích
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: 'Chưa tải được ghi chú',
@@ -146,8 +155,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
           );
         }
         return Column(children: [
-          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'))],
-          if (filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'))],
+          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
+          if (filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
         ]);
       },
     );
@@ -160,14 +169,20 @@ class _NotesPageState extends ConsumerState<_NotesView> {
           children: [
             Column(
               children: [
-                NotesAppBar(workspaceName: 'Studio Hoa Mai', workspaceInitial: 'H', workspaceColor: context.tokens.eventColors[0]),
-                if (offline) OfflineBanner(onDetails: () => _toast('Màn trạng thái đồng bộ sẽ có ở bước sau')),
+                NotesAppBar(
+                  workspaceName: ws?.name ?? 'Studio Hoa Mai',
+                  workspaceInitial: ws?.initial ?? 'H',
+                  workspaceColor: context.tokens.eventColors[(ws?.colorIndex ?? 0) % context.tokens.eventColors.length],
+                  onWorkspaceTap: () => showWorkspaceSwitcher(context),
+                ),
+                ConnectivityBanner(kind: bannerKind(offline: offline, syncing: syncing), onDetails: () => context.push('/notes/sync')),
                 Expanded(
                   child: ListView(
                     padding: EdgeInsets.zero,
                     children: [
                       const LargeTitle('Ghi chú'),
                       if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
+                      if (hasData) _PinnedLink(onTap: () => context.push('/notes/pinned')),
                       if (hasData) FilterChips(selected: filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
                       body,
                       const SizedBox(height: 96),
@@ -183,6 +198,38 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                 child: _Fab(onTap: () => context.push('/notes/new')),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Lối vào SCR-NOTE-PINNED (Ghim và Gần đây).
+class _PinnedLink extends StatelessWidget {
+  const _PinnedLink({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      label: PinnedStrings.title,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+            child: Row(children: [
+              AppIcon.sm('pin', color: t.accent),
+              const SizedBox(width: AppTokens.s2),
+              Expanded(child: Text(PinnedStrings.title, style: ts(t.ink2, 14, w: FontWeight.w700))),
+              AppIcon.sm('chevron_r', color: t.ink3),
+            ]),
+          ),
         ),
       ),
     );

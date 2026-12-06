@@ -4,8 +4,11 @@ import 'dart:ui' show Locale;
 /// TODO(i18n): thay bằng `intl` `DateFormat` + ARB khi làm bước i18n; giữ chữ ký (nhận [Locale]) để chỉ đổi phần thân.
 /// Tham số thứ (`weekday`) theo `DateTime.weekday`: 1 = Thứ Hai … 7 = Chủ Nhật.
 class CalendarLabels {
-  const CalendarLabels(this.locale);
+  const CalendarLabels(this.locale, {this.use24h = true});
   final Locale locale;
+
+  /// Giờ 24 giờ (mặc định) hay 12 giờ có SA/CH, AM/PM, 午前/午後.
+  final bool use24h;
 
   static const _short = {
     'vi': ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
@@ -77,8 +80,17 @@ class CalendarLabels {
         _ => '',
       };
 
-  /// Giờ 24 giờ "09:05".
-  String hm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+  /// Giờ "09:05" (24 giờ) hoặc 12 giờ: "9:05 SA" (vi), "9:05 AM" (en), "午前9:05" (ja). 0 giờ = 12:xx sáng, 12 giờ = 12:xx chiều.
+  String hm(DateTime d) {
+    final mm = d.minute.toString().padLeft(2, '0');
+    if (use24h) return '${d.hour.toString().padLeft(2, '0')}:$mm';
+    final h12 = d.hour % 12 == 0 ? 12 : d.hour % 12, am = d.hour < 12;
+    return switch (_code) {
+      'ja' => '${am ? '午前' : '午後'}$h12:$mm',
+      'en' => '$h12:$mm ${am ? 'AM' : 'PM'}',
+      _ => '$h12:$mm ${am ? 'SA' : 'CH'}',
+    };
+  }
 
   /// "3 sự kiện" / "Không có sự kiện".
   String eventCount(int n) => switch (_code) {

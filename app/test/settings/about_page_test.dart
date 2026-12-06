@@ -16,7 +16,7 @@ class _Offline extends OfflineNotifier {
   bool build() => true;
 }
 
-Future<(GoRouter, List<String>)> open(WidgetTester tester, {bool offline = false, double scale = 1}) async {
+Future<(GoRouter, List<String>)> open(WidgetTester tester, {bool offline = false, double scale = 1, AppEnv? env}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final copied = <String>[];
@@ -32,6 +32,7 @@ Future<(GoRouter, List<String>)> open(WidgetTester tester, {bool offline = false
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
     overrides: [
+      if (env != null) appEnvProvider.overrideWithValue(env),
       appInfoProvider.overrideWithValue(const AppInfo(version: '2.3.4', build: '77', platform: 'iOS')),
       if (offline) offlineProvider.overrideWith(_Offline.new),
     ],
@@ -79,6 +80,12 @@ void main() {
     await tester.pump();
     expect(copied, ['support@teamnotes.example']);
     expect(find.byType(SnackBar), findsOneWidget);
+  });
+
+  testWidgets('bản prod chưa có email hỗ trợ thật thì ẩn dòng email', (tester) async {
+    await open(tester, env: AppEnv.prod);
+    expect(find.byKey(const Key('about-mail')), findsNothing);
+    expect(find.byKey(const Key('about-copy-info')), findsOneWidget);
   });
 
   testWidgets('chính sách và điều khoản mở đúng tab của trang pháp lý', (tester) async {

@@ -5,7 +5,10 @@ import 'app_widgets.dart';
 
 /// Khung xương khi đang tải (`.skel`): 3 dòng ghi chú, kèm dòng giải thích.
 class NotesSkeleton extends StatelessWidget {
-  const NotesSkeleton({super.key});
+  const NotesSkeleton({super.key, this.caption = 'Đang hiện dữ liệu đã lưu trên máy…'});
+
+  /// Dòng chú thích dưới khung xương; mở app lần đầu thì không có dữ liệu đã lưu nên đổi chữ.
+  final String caption;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +38,7 @@ class NotesSkeleton extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 16),
-        Text('Đang hiện dữ liệu đã lưu trên máy…', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+        Text(caption, textAlign: TextAlign.center, style: ts(t.ink3, 12)),
       ]),
     );
   }
