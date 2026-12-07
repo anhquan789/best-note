@@ -56,7 +56,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     primary: Color(0xFF0F766E),
     primaryInk: Color(0xFFFFFFFF),
     primarySoft: Color(0xFFD9F0EC),
-    accent: Color(0xFFF59E0B),
+    accent: Color(0xFFBF7B09),
     accentSoft: Color(0xFFFDEFD0),
     danger: Color(0xFFC62828),
     dangerSoft: Color(0xFFFBE3E1),
@@ -71,7 +71,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     onColor: Color(0xFFFFFFFF),
     eventColors: [
       Color(0xFF0F766E), Color(0xFF2563EB), Color(0xFF7C3AED), Color(0xFFDB2777),
-      Color(0xFFEA580C), Color(0xFFCA8A04), Color(0xFF16A34A), Color(0xFF475569),
+      Color(0xFFEA580C), Color(0xFFBA7F04), Color(0xFF159E48), Color(0xFF475569),
     ],
   );
 

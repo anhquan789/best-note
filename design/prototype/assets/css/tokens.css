@@ -40,7 +40,7 @@
   --primary:#0F766E;       /* teal mực */
   --primary-ink:#FFFFFF;
   --primary-soft:#D9F0EC;
-  --accent:#F59E0B;        /* hổ phách: hôm nay, nhắc việc */
+  --accent:#BF7B09;        /* hổ phách: hôm nay, nhắc việc */
   --accent-soft:#FDEFD0;
   --danger:#C62828; --danger-soft:#FBE3E1;
   --success:#2D7A31; --success-soft:#E1F2E2;
@@ -92,7 +92,7 @@
   --shadow-2:0 6px 20px rgba(20,24,28,.12),0 2px 6px rgba(20,24,28,.06);
   --shadow-3:0 16px 48px rgba(20,24,28,.22);
   /* 8 màu sự kiện / thẻ */
-  --c1:#0F766E; --c2:#2563EB; --c3:#7C3AED; --c4:#DB2777; --c5:#EA580C; --c6:#CA8A04; --c7:#16A34A; --c8:#475569;
+  --c1:#0F766E; --c2:#2563EB; --c3:#7C3AED; --c4:#DB2777; --c5:#EA580C; --c6:#BA7F04; --c7:#159E48; --c8:#475569;
   /* màu con trỏ cộng tác */
   --u1:#E4572E; --u2:#2E86AB; --u3:#8E44AD; --u4:#2A9D8F; --u5:#C9A227;
   color-scheme: light;
