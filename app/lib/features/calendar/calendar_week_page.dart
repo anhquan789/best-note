@@ -21,6 +21,7 @@ import 'widgets/hour_grid.dart';
 import '../../core/widgets/swipe_navigator.dart';
 import 'event_change.dart';
 import 'event_paths.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-CAL-WEEK — lịch tuần: 7 cột có tiêu đề ngày, hàng "Cả ngày", lưới giờ, đường "bây giờ".
 /// Chạm tiêu đề ngày để mở lịch ngày của ngày đó. Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, tuần chưa tải về máy.
@@ -126,12 +127,12 @@ class _WeekViewState extends ConsumerState<_WeekView> {
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
-          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: 'Bạn chưa có quyền xem lịch', text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.')
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: context.l10n.calNoAccessTitle, text: context.l10n.calNoAccessText)
           : StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: 'Chưa tải được lịch',
-              text: e is CalendarException ? e.message : 'Thử lại khi có mạng.',
-              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+              title: context.l10n.calErrorTitle,
+              text: e is CalendarException ? e.message : context.l10n.calErrorFallback,
+              actions: [PillButton(label: context.l10n.calRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             );
     }
 
@@ -155,7 +156,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: () => _toast('Màn này sẽ có ở bước sau')),
+            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(context.l10n.calSearchSoon), onMore: () => _toast(context.l10n.calMoreSoon)),
             if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
@@ -176,7 +177,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                   _scrolled = false;
                 }),
               ),
-              if (!loaded) note('cloud_off', 'Tuần này chưa được tải về máy. Cần mạng để xem.') else if (calendar!.events.isEmpty) note('calendar', 'Tuần này chưa có sự kiện — chạm nút + để tạo.'),
+              if (!loaded) note('cloud_off', context.l10n.calWeekNotLoaded) else if (calendar!.events.isEmpty) note('calendar', context.l10n.calWeekEmpty),
               Expanded(
                 child: loaded
                     ? SwipeNavigator(
@@ -210,7 +211,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
               bottom: AppTokens.s4,
               child: Semantics(
                 button: true,
-                label: 'Tạo sự kiện',
+                label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),

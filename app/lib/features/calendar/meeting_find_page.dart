@@ -16,7 +16,8 @@ import '../../data/models/tag.dart';
 import '../../data/providers/meeting_providers.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/providers/tags_providers.dart';
-import 'meeting_find_strings.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-MEET-FIND (Gói WP-10, lát 2) — Tìm toàn văn trong ghi chú của các cuộc họp (180 ngày trước, 30 ngày sau): bỏ dấu, không phân biệt hoa/thường,
 /// tiếng Nhật theo chuỗi; bộ lọc thời gian, người tham dự (phải có mặt cả), thẻ (một trong), chỉ họp lặp; tô sáng chỗ khớp ở tên và đoạn trích;
@@ -39,11 +40,13 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
     super.dispose();
   }
 
-  static String _dateName(MeetingDateRange r) => switch (r) {
-        MeetingDateRange.any => MeetingFindStrings.anyTime,
-        MeetingDateRange.last7 => MeetingFindStrings.days7,
-        MeetingDateRange.last30 => MeetingFindStrings.days30,
-        MeetingDateRange.lastWeek => MeetingFindStrings.lastWeek,
+  String _dateName(MeetingDateRange r) => _dateNameOf(context.l10n, r);
+
+  static String _dateNameOf(AppLocalizations l, MeetingDateRange r) => switch (r) {
+        MeetingDateRange.any => l.meetFindAnyTime,
+        MeetingDateRange.last7 => l.meetFindDays7,
+        MeetingDateRange.last30 => l.meetFindDays30,
+        MeetingDateRange.lastWeek => l.meetFindLastWeek,
       };
 
   Future<void> _openFilters(List<MeetingNote> notes, Map<String, Member> members, Map<String, Tag> tags, DateTime today) async {
@@ -73,7 +76,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
 
     Widget removable(Key k, String what, Widget label, VoidCallback onRemove) => Semantics(
           button: true,
-          label: MeetingFindStrings.removeFilter(what),
+          label: context.l10n.meetFindRemoveFilter(what),
           excludeSemantics: true,
           child: GestureDetector(
             key: k,
@@ -87,7 +90,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
     final active = <Widget>[
       Semantics(
         button: true,
-        label: hasFilter ? MeetingFindStrings.filtersWithCount(_filters.count) : MeetingFindStrings.filters,
+        label: hasFilter ? context.l10n.meetFindFiltersWithCount(_filters.count) : context.l10n.meetFindFilters,
         excludeSemantics: true,
         child: GestureDetector(
           key: const Key('mf-filters'),
@@ -96,7 +99,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
           child: _Chip(on: hasFilter, children: [
             AppIcon.sm('filter', color: hasFilter ? t.primary : t.ink2),
             const SizedBox(width: AppTokens.s1),
-            Text(hasFilter ? MeetingFindStrings.filtersWithCount(_filters.count) : MeetingFindStrings.filters, style: ts(hasFilter ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w700)),
+            Text(hasFilter ? context.l10n.meetFindFiltersWithCount(_filters.count) : context.l10n.meetFindFilters, style: ts(hasFilter ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w700)),
           ]),
         ),
       ),
@@ -104,7 +107,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
       for (final id in _filters.attendeeIds)
         removable(Key('mf-x-p-$id'), members[id]?.name ?? id, chipText((members[id]?.name ?? id).split(' ').last), () => setState(() => _filters = _filters.copyWith(attendeeIds: {..._filters.attendeeIds}..remove(id)))),
       for (final id in _filters.tagIds) removable(Key('mf-x-t-$id'), '#${tags[id]?.name ?? id}', chipText('#${tags[id]?.name ?? id}'), () => setState(() => _filters = _filters.copyWith(tagIds: {..._filters.tagIds}..remove(id)))),
-      if (_filters.recurringOnly) removable(const Key('mf-x-ser'), MeetingFindStrings.recurring, chipText(MeetingFindStrings.recurring), () => setState(() => _filters = _filters.copyWith(recurringOnly: false))),
+      if (_filters.recurringOnly) removable(const Key('mf-x-ser'), context.l10n.meetFindRecurring, chipText(context.l10n.meetFindRecurring), () => setState(() => _filters = _filters.copyWith(recurringOnly: false))),
     ];
 
     Widget body;
@@ -112,17 +115,17 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
       body = async.hasError
           ? StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: MeetingFindStrings.errorTitle,
+              title: context.l10n.meetFindErrorTitle,
               text: '',
-              actions: [PillButton(label: MeetingFindStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(meetingNotesProvider))],
+              actions: [PillButton(label: context.l10n.meetFindRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(meetingNotesProvider))],
             )
           : const NotesSkeleton();
     } else if (notes.isEmpty) {
-      body = StateBlock(art: const ToneArt(icon: 'note', tone: NoteTone.neutral), title: MeetingFindStrings.noNotesTitle, text: MeetingFindStrings.noNotesText);
+      body = StateBlock(art: const ToneArt(icon: 'note', tone: NoteTone.neutral), title: context.l10n.meetFindNoNotesTitle, text: context.l10n.meetFindNoNotesText);
     } else {
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (!hasQuery && !hasFilter && recent.isNotEmpty) ...[
-          Text(MeetingFindStrings.recent, style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700)),
+          Text(context.l10n.meetFindRecent, style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700)),
           const SizedBox(height: AppTokens.s2),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
             for (final r in recent)
@@ -139,7 +142,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
           liveRegion: true,
           child: Text(
             key: const Key('mf-summary'),
-            hasQuery || hasFilter ? (hits.isEmpty ? '' : MeetingFindStrings.summary(hits.length)) : MeetingFindStrings.all,
+            hasQuery || hasFilter ? (hits.isEmpty ? '' : context.l10n.meetFindSummary(hits.length)) : context.l10n.meetFindAll,
             style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700),
           ),
         ),
@@ -147,9 +150,9 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
         if (hits.isEmpty)
           StateBlock(
             art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
-            title: MeetingFindStrings.emptyTitle,
-            text: MeetingFindStrings.emptyText,
-            actions: hasFilter ? [PillButton(key: const Key('mf-clear-filters'), label: MeetingFindStrings.clearFilters, kind: BtnKind.tonal, expand: false, onTap: () => setState(() => _filters = const MeetingFindFilters()))] : const [],
+            title: context.l10n.meetFindEmptyTitle,
+            text: context.l10n.meetFindEmptyText,
+            actions: hasFilter ? [PillButton(key: const Key('mf-clear-filters'), label: context.l10n.meetFindClearFilters, kind: BtnKind.tonal, expand: false, onTap: () => setState(() => _filters = const MeetingFindFilters()))] : const [],
           )
         else
           Container(
@@ -184,11 +187,11 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: MeetingFindStrings.back,
+                label: context.l10n.meetFindBack,
                 excludeSemantics: true,
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/calendar/meetings'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
               ),
-              Expanded(child: Semantics(header: true, child: Text(MeetingFindStrings.title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.meetFindTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
             ]),
           ),
           if (offline)
@@ -196,7 +199,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
               margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
               padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(MeetingFindStrings.offline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.meetFindOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
@@ -209,7 +212,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
                 const SizedBox(width: AppTokens.s2),
                 Expanded(
                   child: Semantics(
-                    label: MeetingFindStrings.field,
+                    label: context.l10n.meetFindField,
                     textField: true,
                     child: TextField(
                       key: const Key('mf-field'),
@@ -219,14 +222,14 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
                       onChanged: (_) => setState(() {}),
                       onSubmitted: (v) => ref.read(meetingRecentSearchesProvider.notifier).add(v),
                       style: ts(t.ink, AppTokens.tBody),
-                      decoration: InputDecoration.collapsed(hintText: MeetingFindStrings.hint, hintStyle: ts(t.ink3, AppTokens.tBody)),
+                      decoration: InputDecoration.collapsed(hintText: context.l10n.meetFindHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
                     ),
                   ),
                 ),
                 if (q.isNotEmpty)
                   Semantics(
                     button: true,
-                    label: MeetingFindStrings.clear,
+                    label: context.l10n.meetFindClear,
                     excludeSemantics: true,
                     child: GestureDetector(
                       key: const Key('mf-clear'),
@@ -245,7 +248,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-              child: Semantics(container: true, label: MeetingFindStrings.filtersGroup, child: Row(children: [for (var i = 0; i < active.length; i++) ...[if (i > 0) const SizedBox(width: AppTokens.s2), active[i]]])),
+              child: Semantics(container: true, label: context.l10n.meetFindFiltersGroup, child: Row(children: [for (var i = 0; i < active.length; i++) ...[if (i > 0) const SizedBox(width: AppTokens.s2), active[i]]])),
             ),
           ),
           Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s8), children: [body])),
@@ -311,7 +314,7 @@ class _Result extends StatelessWidget {
     final color = t.eventColors[n.entry.event.colorIndex % t.eventColors.length];
     return Semantics(
       button: true,
-      label: MeetingFindStrings.resultLabel(n.title, when),
+      label: context.l10n.meetFindResultLabel(n.title, when),
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('mf-hit-${n.noteId}'),
@@ -328,7 +331,7 @@ class _Result extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   _Highlighted(n.title, hit.titleRanges, ts(t.ink, AppTokens.tBody, w: FontWeight.w700), maxLines: 2),
                   const SizedBox(height: AppTokens.sHalf),
-                  Text('$when${n.recurring ? ' · ${MeetingFindStrings.recurring}' : ''}', style: ts(t.ink3, AppTokens.tXs)),
+                  Text('$when${n.recurring ? ' · ${context.l10n.meetFindRecurring}' : ''}', style: ts(t.ink3, AppTokens.tXs)),
                   const SizedBox(height: AppTokens.s1),
                   _Highlighted(hit.snippet, hit.snippetRanges, ts(t.ink2, AppTokens.tSm, h: 1.5), maxLines: 3),
                   if (n.attendeeIds.isNotEmpty || n.tagIds.isNotEmpty) ...[
@@ -395,32 +398,32 @@ class _FilterSheetState extends State<_FilterSheet> {
     final people = _people.where(widget.members.containsKey).toList()..sort((a, b) => widget.members[a]!.name.compareTo(widget.members[b]!.name));
     final tagIds = _tagIds.toList()..sort((a, b) => (widget.tags[a]?.name ?? a).compareTo(widget.tags[b]?.name ?? b));
     return SheetFrame(
-      title: MeetingFindStrings.filters,
+      title: context.l10n.meetFindFilters,
       body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        section(MeetingFindStrings.sheetDate),
+        section(context.l10n.meetFindSheetDate),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-          for (final r in MeetingDateRange.values) pill(Key('mf-d-${r.name}'), _MeetingFindPageState._dateName(r), _f.date == r, () => setState(() => _f = _f.copyWith(date: r))),
+          for (final r in MeetingDateRange.values) pill(Key('mf-d-${r.name}'), _MeetingFindPageState._dateNameOf(context.l10n, r), _f.date == r, () => setState(() => _f = _f.copyWith(date: r))),
         ]),
-        section(MeetingFindStrings.sheetPeople),
+        section(context.l10n.meetFindSheetPeople),
         if (people.isEmpty)
-          Text(MeetingFindStrings.noPeople, style: ts(t.ink3, AppTokens.tSm))
+          Text(context.l10n.meetFindNoPeople, style: ts(t.ink3, AppTokens.tSm))
         else
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
             for (final id in people)
               pill(Key('mf-p-$id'), widget.members[id]!.name, _f.attendeeIds.contains(id), () => setState(() => _f = _f.copyWith(attendeeIds: _toggle(_f.attendeeIds, id))), lead: SheetAvatar(initial: widget.members[id]!.initial, colorIndex: widget.members[id]!.colorIndex, size: AppTokens.s6)),
           ]),
-        section(MeetingFindStrings.sheetTags),
+        section(context.l10n.meetFindSheetTags),
         if (tagIds.isEmpty)
-          Text(MeetingFindStrings.noTags, style: ts(t.ink3, AppTokens.tSm))
+          Text(context.l10n.meetFindNoTags, style: ts(t.ink3, AppTokens.tSm))
         else
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
             for (final id in tagIds) pill(Key('mf-t-$id'), '#${widget.tags[id]?.name ?? id}', _f.tagIds.contains(id), () => setState(() => _f = _f.copyWith(tagIds: _toggle(_f.tagIds, id)))),
           ]),
-        section(MeetingFindStrings.sheetType),
+        section(context.l10n.meetFindSheetType),
         ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
           child: Row(children: [
-            Expanded(child: Text(MeetingFindStrings.recurringOnly, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
+            Expanded(child: Text(context.l10n.meetFindRecurringOnly, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
             Switch(
               key: const Key('mf-ser'),
               value: _f.recurringOnly,
@@ -434,9 +437,9 @@ class _FilterSheetState extends State<_FilterSheet> {
         ),
       ]),
       actions: Row(children: [
-        Expanded(child: PillButton(key: const Key('mf-clear-sheet'), label: MeetingFindStrings.clearSheet, kind: BtnKind.outline, onTap: () => setState(() => _f = const MeetingFindFilters()))),
+        Expanded(child: PillButton(key: const Key('mf-clear-sheet'), label: context.l10n.meetFindClearSheet, kind: BtnKind.outline, onTap: () => setState(() => _f = const MeetingFindFilters()))),
         const SizedBox(width: AppTokens.s2),
-        Expanded(flex: 2, child: PillButton(key: const Key('mf-apply'), label: MeetingFindStrings.show(count), onTap: () => Navigator.of(context).pop(_f))),
+        Expanded(flex: 2, child: PillButton(key: const Key('mf-apply'), label: context.l10n.meetFindShow(count), onTap: () => Navigator.of(context).pop(_f))),
       ]),
     );
   }

@@ -63,10 +63,13 @@ void main() {
     expect(timeSheetDurations, contains(45));
   });
 
-  testWidgets('Lịch bằng tiếng Nhật và tiếng Anh', (tester) async {
+  testWidgets('Lịch bằng tiếng Nhật', (tester) async {
     await open(tester, '/calendar', 'ja');
     expect(find.text('今日'), findsWidgets);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Lịch bằng tiếng Anh', (tester) async {
     await open(tester, '/calendar', 'en');
     expect(find.text('Today'), findsWidgets);
   });

@@ -898,4 +898,1424 @@ class AppLocalizationsEn extends AppLocalizations {
   String notesClearFilter(String label) {
     return 'Clear filter #$label';
   }
+
+  @override
+  String get calSearchSoon => 'Event search comes in a later step';
+
+  @override
+  String get calMoreSoon => 'This screen comes in a later step';
+
+  @override
+  String get calOfflineDetailsSoon => 'The offline view comes in a later step';
+
+  @override
+  String get calNoAccessTitle => 'You don’t have access to the calendar';
+
+  @override
+  String get calNoAccessText =>
+      'Ask the workspace owner or an admin to grant access.';
+
+  @override
+  String get calErrorTitle => 'Couldn’t load the calendar';
+
+  @override
+  String get calErrorFallback => 'Try again when you’re online.';
+
+  @override
+  String get calRetry => 'Retry';
+
+  @override
+  String get calEmptyTitle => 'No events yet';
+
+  @override
+  String get calEmptyText =>
+      'Create the first meeting — the whole team will see it on the calendar.';
+
+  @override
+  String get calCreateEvent => 'Create event';
+
+  @override
+  String get calLoadEarlier => 'Load earlier days';
+
+  @override
+  String get calBackToToday => 'Back to today';
+
+  @override
+  String get calAllDay => 'All day';
+
+  @override
+  String get calOfflineTail =>
+      'Showing only events downloaded on this device · ';
+
+  @override
+  String get calQuickTitle => 'New event';
+
+  @override
+  String get calQuickOffline =>
+      'Offline — events are saved on this device and sync when you’re online';
+
+  @override
+  String get calQuickLocked =>
+      'You have view-only access to the calendar, so you can’t create events.';
+
+  @override
+  String get calQuickField =>
+      'Type naturally — the app understands time and date';
+
+  @override
+  String get calQuickHint => 'Meeting 3pm tomorrow';
+
+  @override
+  String get calQuickTry => 'Try:';
+
+  @override
+  String get calQuickExample1 => 'Meeting 3pm tomorrow';
+
+  @override
+  String get calQuickExample2 => '明日15時 会議';
+
+  @override
+  String get calQuickEndsAfter => 'Ends after';
+
+  @override
+  String get calQuickMore => 'More details';
+
+  @override
+  String get calQuickSave => 'Save';
+
+  @override
+  String get calQuickDetailSoon =>
+      'Event details (repeat, invitees, location…) come in a later step';
+
+  @override
+  String get calQuickTimeSoon =>
+      'Detailed time and time zone picking comes in a later step';
+
+  @override
+  String get calEventTitle => 'Event';
+
+  @override
+  String get calEventOpenError => 'Couldn’t open the event';
+
+  @override
+  String get calEventNotFound =>
+      'This event no longer exists or hasn’t been downloaded to this device.';
+
+  @override
+  String get calBack => 'Back';
+
+  @override
+  String get calEdit => 'Edit';
+
+  @override
+  String get calDelete => 'Delete';
+
+  @override
+  String get calShare => 'Share event';
+
+  @override
+  String get calShareSoon => 'Sharing events comes in a later step';
+
+  @override
+  String get calMore => 'More';
+
+  @override
+  String get calDuplicateSoon => 'Duplicating events comes in a later step';
+
+  @override
+  String get calDeleteEvent => 'Delete event';
+
+  @override
+  String get calOfflineViewing => 'Offline — viewing the downloaded copy';
+
+  @override
+  String get calViewOnlyEvent =>
+      'You can only view this event — there’s no Edit or Delete.';
+
+  @override
+  String get calNoNote => 'This event has no note yet.';
+
+  @override
+  String get calOpenNote => 'Open event note';
+
+  @override
+  String get calNoteSoon => 'Event notes come in a later step';
+
+  @override
+  String get calYourTime => 'Time in your time zone · ';
+
+  @override
+  String get calOriginalZone => 'Original time zone: ';
+
+  @override
+  String get calOngoing => 'Happening now';
+
+  @override
+  String get calEnded => 'Ended';
+
+  @override
+  String get calDeleteViewOnly =>
+      'You have view-only access, so you can’t delete the event.';
+
+  @override
+  String get calCancel => 'Cancel';
+
+  @override
+  String get calUndo => 'Undo';
+
+  @override
+  String get calEditTitle => 'Edit event';
+
+  @override
+  String get calClose => 'Close';
+
+  @override
+  String get calEventName => 'Event name';
+
+  @override
+  String get calAllDayLabel => 'All day';
+
+  @override
+  String get calDate => 'Date';
+
+  @override
+  String get calStarts => 'Start';
+
+  @override
+  String get calEnds => 'End';
+
+  @override
+  String get calEndAfterStart => 'The end time must be after the start time.';
+
+  @override
+  String get calColor => 'Color';
+
+  @override
+  String get calDeleteKeepsNote => 'The event’s note is kept.';
+
+  @override
+  String get calNoTitle => '(Untitled)';
+
+  @override
+  String get calSaveEvent => 'Save event';
+
+  @override
+  String get calSavedChanges => 'Changes saved';
+
+  @override
+  String get calEditLocked =>
+      'You have view-only access, so the fields below are locked.';
+
+  @override
+  String get calDiscardTitle => 'Discard changes?';
+
+  @override
+  String get calDiscardText => 'Unsaved changes will be lost.';
+
+  @override
+  String get calKeepEditing => 'Keep editing';
+
+  @override
+  String get calDiscard => 'Discard changes';
+
+  @override
+  String get calConflictTitle => 'The event was edited elsewhere';
+
+  @override
+  String get calKeepMine => 'Keep mine';
+
+  @override
+  String get calUseRemote => 'Use the new version';
+
+  @override
+  String get calLater => 'Later';
+
+  @override
+  String get calDeleteAnyway => 'Delete anyway';
+
+  @override
+  String get calRepeatTitle => 'Repeat';
+
+  @override
+  String get calRepeatNone => 'Does not repeat';
+
+  @override
+  String get calRepeatDaily => 'Daily';
+
+  @override
+  String get calRepeatWeekly => 'Weekly';
+
+  @override
+  String get calRepeatMonthly => 'Monthly';
+
+  @override
+  String get calRepeatCustom => 'Custom';
+
+  @override
+  String get calRepeatCustomHint => 'Every 2 weeks, Monday and Wednesday…';
+
+  @override
+  String get calRepeatEvery => 'Every';
+
+  @override
+  String get calRepeatUnitDay => 'Day';
+
+  @override
+  String get calRepeatUnitWeek => 'Week';
+
+  @override
+  String get calRepeatUnitMonth => 'Month';
+
+  @override
+  String get calRepeatDecrease => 'Decrease';
+
+  @override
+  String get calRepeatIncrease => 'Increase';
+
+  @override
+  String get calRepeatEnds => 'End';
+
+  @override
+  String get calRepeatEndNever => 'Never';
+
+  @override
+  String get calRepeatEndDate => 'On date';
+
+  @override
+  String get calRepeatEndCount => 'After count';
+
+  @override
+  String get calRepeatEndDateField => 'End date';
+
+  @override
+  String get calRepeatPlus1Month => '+1 month';
+
+  @override
+  String get calRepeatPlus3Months => '+3 months';
+
+  @override
+  String get calRepeatYearEnd => 'End of year';
+
+  @override
+  String get calRepeatTimes => 'times';
+
+  @override
+  String get calRepeatNext => 'Next occurrences';
+
+  @override
+  String get calRepeatDone => 'Done';
+
+  @override
+  String get calRepeatLocked =>
+      'You have view-only access, so you can’t change the repeat.';
+
+  @override
+  String get calRepeatRawKept =>
+      'This repeat rule is kept as is. Pick an option below to replace it.';
+
+  @override
+  String get calScopeEditTitle => 'Apply changes to…';
+
+  @override
+  String get calScopeThis => 'This event only';
+
+  @override
+  String get calScopeFuture => 'This and following events';
+
+  @override
+  String get calScopeAll => 'All events';
+
+  @override
+  String get calScopeSave => 'Save';
+
+  @override
+  String get calDeleteRepeatTitle => 'Delete repeating event?';
+
+  @override
+  String get calDeletedNoUndo => 'Deleted';
+
+  @override
+  String get calLocationTitle => 'Location';
+
+  @override
+  String get calLocationHint => 'Meeting room, address or meeting link';
+
+  @override
+  String get calLocationLocked => 'You can see the location but not edit it.';
+
+  @override
+  String get calLocationNote =>
+      'The location is plain text (no map yet). Web links ask for confirmation before opening.';
+
+  @override
+  String get calLocationLink => 'Online meeting link';
+
+  @override
+  String get calClear => 'Clear';
+
+  @override
+  String get calInviteesTitle => 'Attendees';
+
+  @override
+  String get calInviteesSearch => 'Search members';
+
+  @override
+  String get calInviteesAll => 'Select all';
+
+  @override
+  String get calInviteesNone => 'Deselect all';
+
+  @override
+  String get calInviteesEmpty => 'No members found.';
+
+  @override
+  String get calInviteesOrganizer => 'Organizer';
+
+  @override
+  String get calInviteesLocked =>
+      'You can see the attendee list but not edit it.';
+
+  @override
+  String get calTzTitle => 'Time zone';
+
+  @override
+  String get calTzSearch => 'Search city (Tokyo, 東京, Hà Nội…)';
+
+  @override
+  String get calTzEmpty => 'No time zones found.';
+
+  @override
+  String get calTzYourTime => 'your time';
+
+  @override
+  String get calTzSame => 'Same time';
+
+  @override
+  String get calTzDst => 'daylight saving time';
+
+  @override
+  String get calTzNextDay => 'next day';
+
+  @override
+  String get calTzPrevDay => 'previous day';
+
+  @override
+  String get calTzSameDay => 'same day';
+
+  @override
+  String get calTzLocked => 'You can see the time zone but not edit it.';
+
+  @override
+  String get calEventLocation => 'Location';
+
+  @override
+  String get calEventAttendees => 'Attendees';
+
+  @override
+  String get calEventTimeZone => 'Time zone';
+
+  @override
+  String get calNoneYet => 'None yet';
+
+  @override
+  String get calNoInvitees => 'No one invited';
+
+  @override
+  String get calReminderTitle => 'Reminders';
+
+  @override
+  String get calReminderBefore => 'Remind me before';
+
+  @override
+  String get calReminderAdd => 'Add';
+
+  @override
+  String get calReminderUnitMin => 'min';
+
+  @override
+  String get calReminderUnitHour => 'hr';
+
+  @override
+  String get calReminderUnitDay => 'days';
+
+  @override
+  String get calReminderRemove => 'Remove';
+
+  @override
+  String get calReminderPreview => 'Will remind at';
+
+  @override
+  String get calReminderPast => 'Past';
+
+  @override
+  String get calReminderLimit => 'Up to 5 reminders per event.';
+
+  @override
+  String get calReminderLocked => 'You can see reminders but not edit them.';
+
+  @override
+  String get calReminderFoot =>
+      'If the event time changes, reminders move with it. If it’s cancelled, reminders are cancelled too.';
+
+  @override
+  String get calEventReminders => 'Reminders';
+
+  @override
+  String get calNoReminders => 'No reminder';
+
+  @override
+  String get calRemindersUnavailable => 'Not available yet';
+
+  @override
+  String get calCreateNote => 'Create meeting note';
+
+  @override
+  String get calNoteCreating => 'Creating…';
+
+  @override
+  String get calOpenOccurrenceNote => 'Open this session’s note';
+
+  @override
+  String get calCreateOccurrenceNote => 'Create this session’s note';
+
+  @override
+  String get calOpenPreviousNote => 'Open previous session’s note';
+
+  @override
+  String get calOpenSeriesNote => 'Open series note';
+
+  @override
+  String get calCreateSeriesNote => 'Create series note';
+
+  @override
+  String get calNoteCreateFailed =>
+      'Couldn’t create the note. Check your connection and try again.';
+
+  @override
+  String calShownUpTo(String date) {
+    return 'Showing up to $date';
+  }
+
+  @override
+  String calEventLabel(String title, String time) {
+    return '$title, $time';
+  }
+
+  @override
+  String calTimeRange(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String get calQuickSavedOffline =>
+      'Saved on this device — will sync when you’re online';
+
+  @override
+  String calQuickCreated(String title) {
+    return 'Created “$title”';
+  }
+
+  @override
+  String calStartsIn(String d) {
+    return 'Starts in $d';
+  }
+
+  @override
+  String calRemaining(String d) {
+    return 'Happening now · $d left';
+  }
+
+  @override
+  String get calDeleteTitle => 'Delete event?';
+
+  @override
+  String calDeleted(String title) {
+    return 'Deleted “$title”';
+  }
+
+  @override
+  String calDeleteNotifies(int n) {
+    return '$n attendees will be notified of the cancellation.';
+  }
+
+  @override
+  String calConflictText(String remoteTitle) {
+    return 'The new version is named “$remoteTitle”. Which one do you want to keep?';
+  }
+
+  @override
+  String calDeleteConflict(String remoteTitle) {
+    return 'The event was just edited elsewhere (“$remoteTitle”). Do you still want to delete this newer version?';
+  }
+
+  @override
+  String calRepeatOnWeekday(String dow) {
+    return 'On $dow';
+  }
+
+  @override
+  String calRepeatOnDay(int day) {
+    return 'On day $day of every month';
+  }
+
+  @override
+  String calInviteeRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String calPeopleCount(int n) {
+    return '$n people';
+  }
+
+  @override
+  String get colorSheetTitle => 'Event color';
+
+  @override
+  String get colorSheetGroup => 'Color';
+
+  @override
+  String get colorSheetLocked => 'You can see the color but not change it.';
+
+  @override
+  String get colorSheetHint =>
+      'Each color comes with its own name and shape, so you can tell them apart even if you can’t see color well.';
+
+  @override
+  String colorSheetPreview(String range, String name) {
+    return '$range · $name';
+  }
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayPrevDay => 'Previous day';
+
+  @override
+  String get dayNextDay => 'Next day';
+
+  @override
+  String get dayMore => 'More';
+
+  @override
+  String get dayMonthView => 'Month view';
+
+  @override
+  String get dayListView => 'List view';
+
+  @override
+  String get dayBack => 'Back';
+
+  @override
+  String get dayAddToDay => 'Add to this day';
+
+  @override
+  String get dayNewEvent => 'New event';
+
+  @override
+  String get dayNewTask => 'Task with due date';
+
+  @override
+  String get dayDailyNote => 'Daily note';
+
+  @override
+  String get dayShared => 'shared';
+
+  @override
+  String get dayDailySoon => 'Daily notes come in a later step';
+
+  @override
+  String get dayTasksDue => 'Tasks due';
+
+  @override
+  String get dayOverdue => 'Overdue';
+
+  @override
+  String get dayNoTasks => 'No tasks due on this day.';
+
+  @override
+  String get dayEvents => 'Events';
+
+  @override
+  String get dayAllDay => 'All day';
+
+  @override
+  String get dayNoEvents => 'No events on this day yet.';
+
+  @override
+  String get dayLive => 'Happening now';
+
+  @override
+  String get daySetTime => 'Set time';
+
+  @override
+  String get daySetTimeTitle => 'Set a time for the task';
+
+  @override
+  String get dayRemoveTime => 'Remove time (keep only the due date)';
+
+  @override
+  String get dayOfflineBanner =>
+      'Offline — showing downloaded data; changes sync later';
+
+  @override
+  String get dayAddTaskTitle => 'Add task with due date';
+
+  @override
+  String get dayTaskHint => 'For example: Send the quote';
+
+  @override
+  String get dayAdd => 'Add';
+
+  @override
+  String get dayTasksFailedTitle => 'Couldn’t load the task list';
+
+  @override
+  String get dayRetry => 'Retry';
+
+  @override
+  String get daySaving => 'Saving';
+
+  @override
+  String dayDailyNone(String dm) {
+    return 'None yet — tap to write a note for $dm';
+  }
+
+  @override
+  String dayOverdueMore(int n) {
+    return 'and $n more overdue tasks';
+  }
+
+  @override
+  String daySummary(int events, int open, int total) {
+    return '$events events · $open/$total tasks left';
+  }
+
+  @override
+  String dayAddTaskFor(String day) {
+    return 'Due: $day';
+  }
+
+  @override
+  String dayTaskDone(String title) {
+    return 'Completed: $title';
+  }
+
+  @override
+  String dayTaskOpen(String title) {
+    return 'Not done: $title';
+  }
+
+  @override
+  String get meetFindTitle => 'Search meeting notes';
+
+  @override
+  String get meetFindBack => 'Back';
+
+  @override
+  String get meetFindOffline =>
+      'Offline — searching only notes downloaded on this device';
+
+  @override
+  String get meetFindHint => 'Search meeting content, e.g. budget';
+
+  @override
+  String get meetFindField => 'Search meeting notes';
+
+  @override
+  String get meetFindClear => 'Clear search';
+
+  @override
+  String get meetFindRecent => 'Recent searches';
+
+  @override
+  String get meetFindAll => 'All meeting notes, newest first';
+
+  @override
+  String get meetFindEmptyTitle => 'No meetings found';
+
+  @override
+  String get meetFindEmptyText =>
+      'Try another keyword or loosen the filters. Only meetings that have notes are searched.';
+
+  @override
+  String get meetFindNoNotesTitle => 'No meeting notes yet';
+
+  @override
+  String get meetFindNoNotesText =>
+      'Notes attached to meetings can be found here.';
+
+  @override
+  String get meetFindClearFilters => 'Clear filters';
+
+  @override
+  String get meetFindErrorTitle => 'Couldn’t load meeting notes';
+
+  @override
+  String get meetFindRetry => 'Retry';
+
+  @override
+  String get meetFindFilters => 'Filters';
+
+  @override
+  String get meetFindFiltersGroup => 'Active filters';
+
+  @override
+  String get meetFindSheetDate => 'Time';
+
+  @override
+  String get meetFindSheetPeople => 'Attendees';
+
+  @override
+  String get meetFindSheetTags => 'Tag / project';
+
+  @override
+  String get meetFindSheetType => 'Meeting type';
+
+  @override
+  String get meetFindRecurringOnly => 'Recurring only';
+
+  @override
+  String get meetFindRecurring => 'Recurring';
+
+  @override
+  String get meetFindClearSheet => 'Clear filter';
+
+  @override
+  String get meetFindAnyTime => 'Any time';
+
+  @override
+  String get meetFindDays7 => '7 days';
+
+  @override
+  String get meetFindDays30 => '30 days';
+
+  @override
+  String get meetFindLastWeek => 'Last week';
+
+  @override
+  String get meetFindNoPeople =>
+      'No attendees are recorded in these meetings yet.';
+
+  @override
+  String get meetFindNoTags => 'No tags on meeting notes yet.';
+
+  @override
+  String meetFindFiltersWithCount(int n) {
+    return 'Filters · $n';
+  }
+
+  @override
+  String meetFindSummary(int n) {
+    return '$n meetings with matching notes';
+  }
+
+  @override
+  String meetFindShow(int n) {
+    return 'View $n meetings';
+  }
+
+  @override
+  String meetFindRemoveFilter(String what) {
+    return 'Clear filter $what';
+  }
+
+  @override
+  String meetFindResultLabel(String title, String when) {
+    return '$title, $when';
+  }
+
+  @override
+  String get meetingTitle => 'Meetings and notes';
+
+  @override
+  String get meetingBack => 'Back';
+
+  @override
+  String get meetingOffline => 'Offline — showing only downloaded notes';
+
+  @override
+  String get meetingWeekGroup => 'This week';
+
+  @override
+  String get meetingFilterGroup => 'Filter by notes';
+
+  @override
+  String get meetingPreview => 'Preview';
+
+  @override
+  String get meetingToday => 'Today';
+
+  @override
+  String get meetingYesterday => 'Yesterday';
+
+  @override
+  String get meetingTomorrow => 'Tomorrow';
+
+  @override
+  String get meetingNote => 'Note';
+
+  @override
+  String get meetingNoNote => 'Not written';
+
+  @override
+  String get meetingQuick => 'Quick note';
+
+  @override
+  String get meetingLegendHas => 'Has note';
+
+  @override
+  String get meetingLegendMissed => 'Met, no note';
+
+  @override
+  String get meetingLegendUpcoming => 'Upcoming';
+
+  @override
+  String get meetingEmptyTitle => 'No meetings';
+
+  @override
+  String get meetingNoMatch => 'No matching meetings';
+
+  @override
+  String get meetingNoMeetingThatDay => 'No meetings on this day';
+
+  @override
+  String get meetingErrorTitle => 'Couldn’t load the calendar';
+
+  @override
+  String get meetingRetry => 'Retry';
+
+  @override
+  String get meetingQuickTitle => 'Quick note for the meeting';
+
+  @override
+  String get meetingQuickHint => 'Decisions, to-dos, key points…';
+
+  @override
+  String get meetingQuickField => 'Quick note text';
+
+  @override
+  String get meetingLater => 'Later';
+
+  @override
+  String get meetingSave => 'Save to meeting';
+
+  @override
+  String get meetingSaving => 'Saving…';
+
+  @override
+  String get meetingFindEntry => 'Search meeting notes';
+
+  @override
+  String get meetingTasksEntry => 'Tasks from meetings';
+
+  @override
+  String meetingAll(int n) {
+    return 'All $n';
+  }
+
+  @override
+  String meetingWithNote(int n) {
+    return 'With notes $n';
+  }
+
+  @override
+  String meetingWithoutNote(int n) {
+    return 'Without notes $n';
+  }
+
+  @override
+  String meetingOpenTasks(int n) {
+    return '$n open tasks';
+  }
+
+  @override
+  String meetingSaved(String title) {
+    return 'Saved the note for “$title”';
+  }
+
+  @override
+  String meetingQuickLabel(String title) {
+    return 'Quick note for $title';
+  }
+
+  @override
+  String get meetTasksTitle => 'Tasks from meetings';
+
+  @override
+  String get meetTasksBack => 'Back';
+
+  @override
+  String get meetTasksOffline =>
+      'Offline — changes are saved on this device and sync when you’re online';
+
+  @override
+  String get meetTasksByMeeting => 'By meeting';
+
+  @override
+  String get meetTasksByDue => 'By due date';
+
+  @override
+  String get meetTasksEveryone => 'Everyone';
+
+  @override
+  String get meetTasksMine => 'Mine';
+
+  @override
+  String get meetTasksShowDone => 'Show completed tasks';
+
+  @override
+  String get meetTasksGroupLabel => 'Group tasks by';
+
+  @override
+  String get meetTasksWhoLabel => 'Filter by assignee';
+
+  @override
+  String get meetTasksEmptyTitle => 'No tasks left from meetings';
+
+  @override
+  String get meetTasksEmptyText => 'All tasks from meetings are done.';
+
+  @override
+  String get meetTasksNoneTitle => 'No tasks from meetings yet';
+
+  @override
+  String get meetTasksNoneText => 'Tasks in meeting notes will show here.';
+
+  @override
+  String get meetTasksErrorTitle => 'Couldn’t load tasks';
+
+  @override
+  String get meetTasksRetry => 'Retry';
+
+  @override
+  String get meetTasksUndo => 'Undo';
+
+  @override
+  String get meetTasksToday => 'Today';
+
+  @override
+  String get meetTasksTomorrow => 'Tomorrow';
+
+  @override
+  String get meetTasksOverdue => 'Overdue';
+
+  @override
+  String get meetTasksWeek => 'This week';
+
+  @override
+  String get meetTasksLater => 'Later';
+
+  @override
+  String get meetTasksDone => 'Done';
+
+  @override
+  String get meetTasksReopened => 'Task reopened';
+
+  @override
+  String get meetTasksViewOnly =>
+      'You have view-only access, so you can’t change a task’s status';
+
+  @override
+  String meetTasksProgress(int done, int total) {
+    return '$done/$total tasks done';
+  }
+
+  @override
+  String meetTasksOverdueDays(int n) {
+    return 'Overdue by $n days';
+  }
+
+  @override
+  String meetTasksGroupCount(String label, int n) {
+    return '$label · $n';
+  }
+
+  @override
+  String meetTasksDoneToast(String title) {
+    return 'Done · the meeting note “$title” updates when you open it';
+  }
+
+  @override
+  String meetTasksOpenMeeting(String title) {
+    return 'Open meeting note $title';
+  }
+
+  @override
+  String get calOfflineTitle => 'Calendar offline';
+
+  @override
+  String get calOfflineBack => 'Back';
+
+  @override
+  String get calOfflineQueue => 'Sync queue';
+
+  @override
+  String get calOfflineDeletedFallback => 'Deleted event';
+
+  @override
+  String get calOfflineOfflineHint =>
+      'Shows on your calendar right away and is sent when you’re online.';
+
+  @override
+  String get calOfflineSyncingHint => 'Keep using the calendar as usual.';
+
+  @override
+  String get calOfflineOkHint => 'All calendar changes have been sent.';
+
+  @override
+  String get calOfflineEmpty => 'No calendar changes are waiting.';
+
+  @override
+  String get calOfflineCreate => 'Create event (offline)';
+
+  @override
+  String get calOfflineWaitNetwork => 'Waiting for connection';
+
+  @override
+  String get calOfflineSending => 'Sending…';
+
+  @override
+  String get calOfflineSyncNow => 'Sync now';
+
+  @override
+  String get calOfflineViewOnly =>
+      'You have view-only access, so you can’t create events while offline.';
+
+  @override
+  String get calOfflineFoot =>
+      'Changes are stored on this device and survive closing and reopening the app. If someone else deleted an event you edited, the app tells you and keeps your content.';
+
+  @override
+  String get calOfflineSyncing => 'Syncing…';
+
+  @override
+  String get calOfflineAllSynced => 'Sync complete';
+
+  @override
+  String calOfflineOfflinePill(int n) {
+    return 'Offline · $n changes waiting to sync';
+  }
+
+  @override
+  String calOfflinePendingPill(int n) {
+    return '$n changes waiting to sync';
+  }
+
+  @override
+  String get timeSheetTitle => 'Pick a time';
+
+  @override
+  String get timeSheetStep => '15-minute steps';
+
+  @override
+  String get timeSheetHourGroup => 'Hours and minutes';
+
+  @override
+  String get timeSheetHour => 'Hour';
+
+  @override
+  String get timeSheetMinute => 'Minute';
+
+  @override
+  String get timeSheetEndsAfter => 'Ends after';
+
+  @override
+  String timeSheetDstGap(String picked, String actual) {
+    return '$picked doesn’t exist on this day (clocks jump), so it will be saved as $actual.';
+  }
+
+  @override
+  String get taskDoneTitle => 'Complete tasks';
+
+  @override
+  String get taskDoneOffline =>
+      'Offline — marks apply on this device and sync later';
+
+  @override
+  String get taskDoneLead =>
+      'One task, two places: tick it in the calendar or in the note and the other updates right away.';
+
+  @override
+  String get taskDoneCalHead => 'On the calendar · Tasks due';
+
+  @override
+  String get taskDoneNoteHead => 'In the event note';
+
+  @override
+  String get taskDoneNoteTitle => 'To-dos';
+
+  @override
+  String get taskDoneTaskTitle => 'Send the quote to Kuma';
+
+  @override
+  String get taskDoneTaskSub => '09:30 · Q4 planning meeting';
+
+  @override
+  String get taskDoneOpen => 'Not done yet';
+
+  @override
+  String get taskDoneAssignee =>
+      'Assignee: Linh Trần · anyone who can edit may tick';
+
+  @override
+  String get taskDoneViewer =>
+      'You have view or comment access only, so the checkbox is locked. People with edit access can tick it, even if they’re not the assignee.';
+
+  @override
+  String get taskDoneSaving => 'Saving';
+
+  @override
+  String get taskDoneError =>
+      'Couldn’t save — undone. Check your connection and try again.';
+
+  @override
+  String get taskDoneUndo => 'Undo';
+
+  @override
+  String get taskDoneHistHead => 'Recent history';
+
+  @override
+  String get taskDoneHistEmpty => 'No history yet — try ticking.';
+
+  @override
+  String get taskDoneLabHead => 'Playground';
+
+  @override
+  String get taskDoneRemote => 'Hà ticks on another device';
+
+  @override
+  String get taskDoneFailNext => 'Next save will fail';
+
+  @override
+  String get taskDoneReset => 'Reset task';
+
+  @override
+  String get taskDoneMe => 'You';
+
+  @override
+  String get taskDoneHa => 'Hà';
+
+  @override
+  String taskDoneDone(String by, String at) {
+    return '$by completed at $at';
+  }
+
+  @override
+  String taskDoneHistDone(String n, String at) {
+    return '$n completed at $at';
+  }
+
+  @override
+  String taskDoneHistUndone(String n, String at) {
+    return '$n unchecked at $at';
+  }
+
+  @override
+  String calTzDiffHours(String sign, int hours, String minutes) {
+    return '$sign$hours$minutes h';
+  }
+
+  @override
+  String get calColor0 => 'Teal';
+
+  @override
+  String get calColor1 => 'Blue';
+
+  @override
+  String get calColor2 => 'Purple';
+
+  @override
+  String get calColor3 => 'Pink';
+
+  @override
+  String get calColor4 => 'Orange';
+
+  @override
+  String get calColor5 => 'Yellow';
+
+  @override
+  String get calColor6 => 'Green';
+
+  @override
+  String get calColor7 => 'Gray';
+
+  @override
+  String get dayCheckedOn => 'Unmark as done';
+
+  @override
+  String get dayCheckedOff => 'Mark as done';
+
+  @override
+  String meetTasksReopenLabel(String task) {
+    return 'Reopen task $task';
+  }
+
+  @override
+  String meetTasksTickLabel(String task) {
+    return 'Mark task $task as done';
+  }
+
+  @override
+  String calOfflineCacheSameYear(int m1, int m2, int year) {
+    return 'Data downloaded on this device: month $m1 – month $m2/$year. Outside this range it shows “no data yet”.';
+  }
+
+  @override
+  String calOfflineCacheDiffYear(int m1, int y1, int m2, int y2) {
+    return 'Data downloaded on this device: month $m1/$y1 – month $m2/$y2. Outside this range it shows “no data yet”.';
+  }
+
+  @override
+  String get calOfflineKindCreate => 'Created';
+
+  @override
+  String get calOfflineKindUpdate => 'Edited';
+
+  @override
+  String get calOfflineKindDelete => 'Deleted';
+
+  @override
+  String get calOfflineStateWaiting => 'Waiting to sync';
+
+  @override
+  String get calOfflineStateConflict => 'Needs merging';
+
+  @override
+  String get calOfflineStateRejected => 'Rejected';
+
+  @override
+  String calOfflineRejectedWith(String error) {
+    return 'Couldn’t apply: $error. What you entered is kept so you can view or copy it.';
+  }
+
+  @override
+  String get calOfflineRejectedWithout =>
+      'Couldn’t apply. What you entered is kept so you can view or copy it.';
+
+  @override
+  String timeSheetMinutes(int m) {
+    return '$m min';
+  }
+
+  @override
+  String timeSheetHours(int h) {
+    return '$h h';
+  }
+
+  @override
+  String timeSheetHoursMinutes(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String timeSheetSummary(String from, String to, String duration) {
+    return 'From $from to $to · $duration';
+  }
+
+  @override
+  String get calDayNotLoaded =>
+      'This day hasn’t been downloaded to this device. You need a connection to view it.';
+
+  @override
+  String get calDayEmptyHint =>
+      'This day is empty — tap a time slot or the + button to create an event.';
+
+  @override
+  String get calMonthHint =>
+      'Swipe sideways to change month · tap a day to preview';
+
+  @override
+  String calWeekNumber(int n) {
+    return 'Week $n';
+  }
+
+  @override
+  String get calRangeNotLoaded =>
+      'This period hasn’t been downloaded to this device. You need a connection to view it.';
+
+  @override
+  String get calNoEventsLabel => 'no events';
+
+  @override
+  String calEventsCount(int n) {
+    return '$n events';
+  }
+
+  @override
+  String get calNoEvents => 'No events';
+
+  @override
+  String get calOpenDay => 'Open day';
+
+  @override
+  String get calAddEvent => 'Add event';
+
+  @override
+  String get calNoDataDay => 'No data for this day on this device yet.';
+
+  @override
+  String get calEmptyAdd =>
+      'The calendar is empty — tap “Add” to create the first event.';
+
+  @override
+  String get calDayEmptyShort => 'No events on this day yet.';
+
+  @override
+  String get calWeekNotLoaded =>
+      'This week hasn’t been downloaded to this device. You need a connection to view it.';
+
+  @override
+  String get calWeekEmpty => 'No events this week — tap + to create one.';
+
+  @override
+  String get calViewOnlyBadge => 'View only';
+
+  @override
+  String get calSearch => 'Search events';
+
+  @override
+  String get calOfflineViewable => 'Offline — downloaded events are viewable';
+
+  @override
+  String get calDetails => 'Details';
+
+  @override
+  String get calPrevMonth => 'Previous month';
+
+  @override
+  String get calNextMonth => 'Next month';
+
+  @override
+  String get calViewDay => 'Day';
+
+  @override
+  String get calViewWeek => 'Week';
+
+  @override
+  String get calViewMonth => 'Month';
+
+  @override
+  String get calViewList => 'List';
+
+  @override
+  String get calWidget => 'Calendar widget';
+
+  @override
+  String get calGoogle => 'Google Calendar';
+
+  @override
+  String get calOfflineView => 'View offline';
+
+  @override
+  String calConflictUpdated(String message) {
+    return '$message. Updated to the new version.';
+  }
+
+  @override
+  String get calDuplicate => 'Duplicate';
+
+  @override
+  String get taskDoneDocTitle => 'Q4 planning meeting';
 }

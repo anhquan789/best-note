@@ -465,5 +465,885 @@
         "type": "String"
       }
     }
-  }
+  },
+  "calSearchSoon": "Tìm sự kiện sẽ có ở bước sau",
+  "calMoreSoon": "Màn này sẽ có ở bước sau",
+  "calOfflineDetailsSoon": "Màn xem khi ngoại tuyến sẽ có ở bước sau",
+  "calNoAccessTitle": "Bạn chưa có quyền xem lịch",
+  "calNoAccessText": "Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.",
+  "calErrorTitle": "Chưa tải được lịch",
+  "calErrorFallback": "Thử lại khi có mạng.",
+  "calRetry": "Thử lại",
+  "calEmptyTitle": "Chưa có sự kiện nào",
+  "calEmptyText": "Tạo cuộc họp đầu tiên — cả team sẽ thấy trên lịch.",
+  "calCreateEvent": "Tạo sự kiện",
+  "calLoadEarlier": "Tải các ngày trước",
+  "calBackToToday": "Về hôm nay",
+  "calAllDay": "Cả ngày",
+  "calOfflineTail": "Chỉ hiện sự kiện đã tải trên máy · ",
+  "calQuickTitle": "Sự kiện mới",
+  "calQuickOffline": "Ngoại tuyến — sự kiện lưu trên máy, đồng bộ khi có mạng",
+  "calQuickLocked": "Bạn chỉ có quyền xem lịch nên chưa thể tạo sự kiện.",
+  "calQuickField": "Gõ tự nhiên — app tự hiểu giờ và ngày",
+  "calQuickHint": "Họp 3pm mai",
+  "calQuickTry": "Thử:",
+  "calQuickExample1": "Họp 3pm mai",
+  "calQuickExample2": "明日15時 会議",
+  "calQuickEndsAfter": "Kết thúc sau",
+  "calQuickMore": "Thêm chi tiết",
+  "calQuickSave": "Lưu",
+  "calQuickDetailSoon": "Màn chi tiết sự kiện (lặp, mời, địa điểm…) sẽ có ở bước sau",
+  "calQuickTimeSoon": "Chọn giờ và múi giờ chi tiết sẽ có ở bước sau",
+  "calEventTitle": "Sự kiện",
+  "calEventOpenError": "Chưa mở được sự kiện",
+  "calEventNotFound": "Sự kiện này không còn nữa hoặc chưa tải về máy.",
+  "calBack": "Quay lại",
+  "calEdit": "Sửa",
+  "calDelete": "Xóa",
+  "calShare": "Chia sẻ sự kiện",
+  "calShareSoon": "Chia sẻ sự kiện sẽ có ở bước sau",
+  "calMore": "Thêm",
+  "calDuplicateSoon": "Nhân bản sự kiện sẽ có ở bước sau",
+  "calDeleteEvent": "Xóa sự kiện",
+  "calOfflineViewing": "Ngoại tuyến — đang xem bản đã tải",
+  "calViewOnlyEvent": "Bạn chỉ xem được sự kiện này — không có lệnh Sửa hoặc Xóa.",
+  "calNoNote": "Sự kiện này chưa có ghi chú.",
+  "calOpenNote": "Mở ghi chú sự kiện",
+  "calNoteSoon": "Ghi chú sự kiện sẽ có ở bước sau",
+  "calYourTime": "Giờ theo múi giờ của bạn · ",
+  "calOriginalZone": "Múi giờ gốc: ",
+  "calOngoing": "Đang diễn ra",
+  "calEnded": "Đã kết thúc",
+  "calDeleteViewOnly": "Bạn chỉ có quyền xem nên không xóa được sự kiện.",
+  "calCancel": "Hủy",
+  "calUndo": "Hoàn tác",
+  "calEditTitle": "Sửa sự kiện",
+  "calClose": "Đóng",
+  "calEventName": "Tên sự kiện",
+  "calAllDayLabel": "Cả ngày",
+  "calDate": "Ngày",
+  "calStarts": "Bắt đầu",
+  "calEnds": "Kết thúc",
+  "calEndAfterStart": "Giờ kết thúc phải sau giờ bắt đầu.",
+  "calColor": "Màu",
+  "calDeleteKeepsNote": "Ghi chú của sự kiện vẫn được giữ lại.",
+  "calNoTitle": "(Chưa đặt tên)",
+  "calSaveEvent": "Lưu sự kiện",
+  "calSavedChanges": "Đã lưu thay đổi",
+  "calEditLocked": "Bạn chỉ có quyền xem lịch nên các ô bên dưới bị khóa.",
+  "calDiscardTitle": "Bỏ thay đổi?",
+  "calDiscardText": "Các thay đổi chưa lưu sẽ mất.",
+  "calKeepEditing": "Tiếp tục sửa",
+  "calDiscard": "Bỏ thay đổi",
+  "calConflictTitle": "Sự kiện đã được sửa ở nơi khác",
+  "calKeepMine": "Giữ bản của tôi",
+  "calUseRemote": "Dùng bản mới",
+  "calLater": "Để sau",
+  "calDeleteAnyway": "Vẫn xóa",
+  "calRepeatTitle": "Lặp lại",
+  "calRepeatNone": "Không lặp",
+  "calRepeatDaily": "Hằng ngày",
+  "calRepeatWeekly": "Hằng tuần",
+  "calRepeatMonthly": "Hằng tháng",
+  "calRepeatCustom": "Tùy chỉnh",
+  "calRepeatCustomHint": "Mỗi 2 tuần, thứ Hai và thứ Tư…",
+  "calRepeatEvery": "Mỗi",
+  "calRepeatUnitDay": "Ngày",
+  "calRepeatUnitWeek": "Tuần",
+  "calRepeatUnitMonth": "Tháng",
+  "calRepeatDecrease": "Giảm",
+  "calRepeatIncrease": "Tăng",
+  "calRepeatEnds": "Kết thúc",
+  "calRepeatEndNever": "Không bao giờ",
+  "calRepeatEndDate": "Đến ngày",
+  "calRepeatEndCount": "Sau số lần",
+  "calRepeatEndDateField": "Ngày kết thúc",
+  "calRepeatPlus1Month": "+1 tháng",
+  "calRepeatPlus3Months": "+3 tháng",
+  "calRepeatYearEnd": "Hết năm",
+  "calRepeatTimes": "lần",
+  "calRepeatNext": "Các lần kế tiếp",
+  "calRepeatDone": "Xong",
+  "calRepeatLocked": "Bạn chỉ có quyền xem nên không đổi được kiểu lặp.",
+  "calRepeatRawKept": "Luật lặp này được giữ nguyên. Chọn một kiểu bên dưới để thay thế.",
+  "calScopeEditTitle": "Áp dụng thay đổi cho…",
+  "calScopeThis": "Chỉ sự kiện này",
+  "calScopeFuture": "Sự kiện này và các lần sau",
+  "calScopeAll": "Tất cả các lần",
+  "calScopeSave": "Lưu",
+  "calDeleteRepeatTitle": "Xóa sự kiện lặp lại?",
+  "calDeletedNoUndo": "Đã xóa",
+  "calLocationTitle": "Địa điểm",
+  "calLocationHint": "Phòng họp, địa chỉ hoặc liên kết họp",
+  "calLocationLocked": "Bạn xem được địa điểm nhưng không sửa.",
+  "calLocationNote": "Địa điểm chỉ là chữ (chưa có bản đồ). Liên kết web sẽ hỏi xác nhận trước khi mở.",
+  "calLocationLink": "Liên kết họp trực tuyến",
+  "calClear": "Xóa",
+  "calInviteesTitle": "Người tham gia",
+  "calInviteesSearch": "Tìm thành viên",
+  "calInviteesAll": "Chọn tất cả",
+  "calInviteesNone": "Bỏ chọn tất cả",
+  "calInviteesEmpty": "Không tìm thấy thành viên nào.",
+  "calInviteesOrganizer": "Người tổ chức",
+  "calInviteesLocked": "Bạn xem được danh sách người tham gia nhưng không sửa.",
+  "calTzTitle": "Múi giờ",
+  "calTzSearch": "Tìm thành phố (Tokyo, 東京, Hà Nội…)",
+  "calTzEmpty": "Không tìm thấy múi giờ nào.",
+  "calTzYourTime": "giờ của bạn",
+  "calTzSame": "Cùng giờ",
+  "calTzDst": "giờ mùa hè/đổi giờ",
+  "calTzNextDay": "hôm sau",
+  "calTzPrevDay": "hôm trước",
+  "calTzSameDay": "cùng ngày",
+  "calTzLocked": "Bạn xem được múi giờ nhưng không sửa.",
+  "calEventLocation": "Địa điểm",
+  "calEventAttendees": "Người tham gia",
+  "calEventTimeZone": "Múi giờ",
+  "calNoneYet": "Chưa có",
+  "calNoInvitees": "Chưa mời ai",
+  "calReminderTitle": "Lời nhắc",
+  "calReminderBefore": "Nhắc tôi trước",
+  "calReminderAdd": "Thêm",
+  "calReminderUnitMin": "phút",
+  "calReminderUnitHour": "giờ",
+  "calReminderUnitDay": "ngày",
+  "calReminderRemove": "Bỏ",
+  "calReminderPreview": "Sẽ nhắc lúc",
+  "calReminderPast": "Đã qua",
+  "calReminderLimit": "Tối đa 5 lời nhắc cho mỗi sự kiện.",
+  "calReminderLocked": "Bạn xem được lời nhắc nhưng không sửa.",
+  "calReminderFoot": "Nếu sự kiện đổi giờ, lời nhắc dời theo. Nếu bị hủy, lời nhắc tự hủy.",
+  "calEventReminders": "Lời nhắc",
+  "calNoReminders": "Không nhắc",
+  "calRemindersUnavailable": "Chưa khả dụng",
+  "calCreateNote": "Tạo ghi chú họp",
+  "calNoteCreating": "Đang tạo…",
+  "calOpenOccurrenceNote": "Mở ghi chú buổi này",
+  "calCreateOccurrenceNote": "Tạo ghi chú buổi này",
+  "calOpenPreviousNote": "Mở ghi chú buổi trước",
+  "calOpenSeriesNote": "Mở ghi chú cả chuỗi",
+  "calCreateSeriesNote": "Tạo ghi chú cả chuỗi",
+  "calNoteCreateFailed": "Không tạo được ghi chú. Kiểm tra mạng rồi thử lại.",
+  "calShownUpTo": "Đã hiện đến {date}",
+  "@calShownUpTo": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "calEventLabel": "{title}, {time}",
+  "@calEventLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calTimeRange": "{start} đến {end}",
+  "@calTimeRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "calQuickSavedOffline": "Đã lưu trên máy — sẽ đồng bộ khi có mạng",
+  "calQuickCreated": "Đã tạo “{title}”",
+  "@calQuickCreated": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calStartsIn": "Bắt đầu sau {d}",
+  "@calStartsIn": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "calRemaining": "Đang diễn ra · còn {d}",
+  "@calRemaining": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "calDeleteTitle": "Xóa sự kiện?",
+  "calDeleted": "Đã xóa “{title}”",
+  "@calDeleted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calDeleteNotifies": "{n} người tham gia sẽ nhận thông báo hủy.",
+  "@calDeleteNotifies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calConflictText": "Bản mới có tên “{remoteTitle}”. Bạn muốn giữ bản nào?",
+  "@calConflictText": {
+    "placeholders": {
+      "remoteTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "calDeleteConflict": "Sự kiện vừa được sửa ở nơi khác (“{remoteTitle}”). Bạn vẫn muốn xóa bản mới này?",
+  "@calDeleteConflict": {
+    "placeholders": {
+      "remoteTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "calRepeatOnWeekday": "Vào {dow}",
+  "@calRepeatOnWeekday": {
+    "placeholders": {
+      "dow": {
+        "type": "String"
+      }
+    }
+  },
+  "calRepeatOnDay": "Vào ngày {day} mỗi tháng",
+  "@calRepeatOnDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "calInviteeRemove": "Bỏ {name}",
+  "@calInviteeRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calPeopleCount": "{n} người",
+  "@calPeopleCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "colorSheetTitle": "Màu sự kiện",
+  "colorSheetGroup": "Màu",
+  "colorSheetLocked": "Bạn thấy màu nhưng không đổi được.",
+  "colorSheetHint": "Mỗi màu có kèm tên và hình riêng, nên vẫn phân biệt được khi không nhìn rõ màu.",
+  "colorSheetPreview": "{range} · {name}",
+  "@colorSheetPreview": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayToday": "Hôm nay",
+  "dayPrevDay": "Ngày trước",
+  "dayNextDay": "Ngày sau",
+  "dayMore": "Thêm",
+  "dayMonthView": "Xem theo tháng",
+  "dayListView": "Dạng danh sách",
+  "dayBack": "Quay lại",
+  "dayAddToDay": "Thêm vào ngày này",
+  "dayNewEvent": "Sự kiện mới",
+  "dayNewTask": "Việc có hạn",
+  "dayDailyNote": "Ghi chú hằng ngày",
+  "dayShared": "chung",
+  "dayDailySoon": "Ghi chú hằng ngày sẽ có ở bước sau",
+  "dayTasksDue": "Việc đến hạn",
+  "dayOverdue": "Quá hạn",
+  "dayNoTasks": "Không có công việc nào đến hạn ngày này.",
+  "dayEvents": "Sự kiện",
+  "dayAllDay": "Cả ngày",
+  "dayNoEvents": "Chưa có sự kiện nào trong ngày này.",
+  "dayLive": "Đang diễn ra",
+  "daySetTime": "Đặt giờ",
+  "daySetTimeTitle": "Đặt giờ cho công việc",
+  "dayRemoveTime": "Bỏ giờ (chỉ giữ ngày hạn)",
+  "dayOfflineBanner": "Ngoại tuyến — hiện dữ liệu đã tải; thay đổi sẽ đồng bộ sau",
+  "dayAddTaskTitle": "Thêm việc có hạn",
+  "dayTaskHint": "Ví dụ: Gửi báo giá",
+  "dayAdd": "Thêm",
+  "dayTasksFailedTitle": "Chưa tải được danh sách việc",
+  "dayRetry": "Thử lại",
+  "daySaving": "Đang lưu",
+  "dayDailyNone": "Chưa có — chạm để viết ghi chú cho {dm}",
+  "@dayDailyNone": {
+    "placeholders": {
+      "dm": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOverdueMore": "và {n} việc quá hạn khác",
+  "@dayOverdueMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daySummary": "{events} sự kiện · {open}/{total} việc còn lại",
+  "@daySummary": {
+    "placeholders": {
+      "events": {
+        "type": "int"
+      },
+      "open": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dayAddTaskFor": "Hạn: {day}",
+  "@dayAddTaskFor": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayTaskDone": "Hoàn thành: {title}",
+  "@dayTaskDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "dayTaskOpen": "Chưa xong: {title}",
+  "@dayTaskOpen": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "meetFindTitle": "Tìm trong ghi chú họp",
+  "meetFindBack": "Quay lại",
+  "meetFindOffline": "Ngoại tuyến — chỉ tìm trong ghi chú đã tải trên máy",
+  "meetFindHint": "Tìm nội dung họp, ví dụ: ngân sách",
+  "meetFindField": "Tìm trong ghi chú họp",
+  "meetFindClear": "Xóa từ khóa",
+  "meetFindRecent": "Tìm gần đây",
+  "meetFindAll": "Tất cả ghi chú họp, mới nhất trước",
+  "meetFindEmptyTitle": "Không thấy cuộc họp nào",
+  "meetFindEmptyText": "Thử từ khóa khác hoặc nới bộ lọc. Chỉ tìm trong những cuộc họp đã có ghi chú.",
+  "meetFindNoNotesTitle": "Chưa có ghi chú họp nào",
+  "meetFindNoNotesText": "Ghi chú gắn vào cuộc họp sẽ tìm được ở đây.",
+  "meetFindClearFilters": "Xóa bộ lọc",
+  "meetFindErrorTitle": "Chưa tải được ghi chú họp",
+  "meetFindRetry": "Thử lại",
+  "meetFindFilters": "Bộ lọc",
+  "meetFindFiltersGroup": "Bộ lọc đang bật",
+  "meetFindSheetDate": "Thời gian",
+  "meetFindSheetPeople": "Người tham dự",
+  "meetFindSheetTags": "Thẻ / dự án",
+  "meetFindSheetType": "Loại họp",
+  "meetFindRecurringOnly": "Chỉ họp lặp",
+  "meetFindRecurring": "Họp lặp",
+  "meetFindClearSheet": "Xóa lọc",
+  "meetFindAnyTime": "Mọi lúc",
+  "meetFindDays7": "7 ngày",
+  "meetFindDays30": "30 ngày",
+  "meetFindLastWeek": "Tuần trước",
+  "meetFindNoPeople": "Chưa có người tham dự nào được ghi trong các cuộc họp này.",
+  "meetFindNoTags": "Chưa có thẻ nào ở các ghi chú họp.",
+  "meetFindFiltersWithCount": "Bộ lọc · {n}",
+  "@meetFindFiltersWithCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "meetFindSummary": "{n} cuộc họp có ghi chú khớp",
+  "@meetFindSummary": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "meetFindShow": "Xem {n} cuộc họp",
+  "@meetFindShow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "meetFindRemoveFilter": "Bỏ lọc {what}",
+  "@meetFindRemoveFilter": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meetFindResultLabel": "{title}, {when}",
+  "@meetFindResultLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingTitle": "Họp và ghi chú",
+  "meetingBack": "Quay lại",
+  "meetingOffline": "Ngoại tuyến — chỉ hiện ghi chú đã tải",
+  "meetingWeekGroup": "Tuần này",
+  "meetingFilterGroup": "Lọc theo ghi chú",
+  "meetingPreview": "Xem trước",
+  "meetingToday": "Hôm nay",
+  "meetingYesterday": "Hôm qua",
+  "meetingTomorrow": "Ngày mai",
+  "meetingNote": "Ghi chú",
+  "meetingNoNote": "Chưa ghi",
+  "meetingQuick": "Ghi nhanh",
+  "meetingLegendHas": "Có ghi chú",
+  "meetingLegendMissed": "Đã họp, chưa ghi",
+  "meetingLegendUpcoming": "Sắp tới",
+  "meetingEmptyTitle": "Không có cuộc họp nào",
+  "meetingNoMatch": "Không có cuộc họp nào khớp",
+  "meetingNoMeetingThatDay": "Ngày này chưa có cuộc họp",
+  "meetingErrorTitle": "Chưa tải được lịch",
+  "meetingRetry": "Thử lại",
+  "meetingQuickTitle": "Ghi nhanh cho cuộc họp",
+  "meetingQuickHint": "Quyết định, việc cần làm, ý chính…",
+  "meetingQuickField": "Nội dung ghi nhanh",
+  "meetingLater": "Để sau",
+  "meetingSave": "Lưu vào cuộc họp",
+  "meetingSaving": "Đang lưu…",
+  "meetingFindEntry": "Tìm trong ghi chú họp",
+  "meetingTasksEntry": "Việc từ cuộc họp",
+  "meetingAll": "Tất cả {n}",
+  "@meetingAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingWithNote": "Có ghi chú {n}",
+  "@meetingWithNote": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingWithoutNote": "Chưa có ghi chú {n}",
+  "@meetingWithoutNote": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingOpenTasks": "{n} việc mở",
+  "@meetingOpenTasks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingSaved": "Đã lưu ghi chú cho “{title}”",
+  "@meetingSaved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingQuickLabel": "Ghi nhanh cho {title}",
+  "@meetingQuickLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "meetTasksTitle": "Việc từ cuộc họp",
+  "meetTasksBack": "Quay lại",
+  "meetTasksOffline": "Ngoại tuyến — thay đổi lưu trên máy, đồng bộ khi có mạng",
+  "meetTasksByMeeting": "Theo cuộc họp",
+  "meetTasksByDue": "Theo hạn",
+  "meetTasksEveryone": "Tất cả",
+  "meetTasksMine": "Của tôi",
+  "meetTasksShowDone": "Hiện việc đã xong",
+  "meetTasksGroupLabel": "Cách nhóm việc",
+  "meetTasksWhoLabel": "Lọc theo người nhận",
+  "meetTasksEmptyTitle": "Không còn việc từ họp",
+  "meetTasksEmptyText": "Mọi việc phát sinh từ cuộc họp đã xong.",
+  "meetTasksNoneTitle": "Chưa có việc nào từ họp",
+  "meetTasksNoneText": "Việc trong ghi chú họp sẽ hiện ở đây.",
+  "meetTasksErrorTitle": "Chưa tải được việc",
+  "meetTasksRetry": "Thử lại",
+  "meetTasksUndo": "Hoàn tác",
+  "meetTasksToday": "Hôm nay",
+  "meetTasksTomorrow": "Ngày mai",
+  "meetTasksOverdue": "Quá hạn",
+  "meetTasksWeek": "Trong tuần",
+  "meetTasksLater": "Sau đó",
+  "meetTasksDone": "Đã xong",
+  "meetTasksReopened": "Đã mở lại việc",
+  "meetTasksViewOnly": "Bạn chỉ có quyền xem nên không đổi được trạng thái việc",
+  "meetTasksProgress": "{done}/{total} việc xong",
+  "@meetTasksProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "meetTasksOverdueDays": "Quá hạn {n} ngày",
+  "@meetTasksOverdueDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "meetTasksGroupCount": "{label} · {n}",
+  "@meetTasksGroupCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "meetTasksDoneToast": "Đã xong · ghi chú họp “{title}” sẽ cập nhật khi bạn mở",
+  "@meetTasksDoneToast": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "meetTasksOpenMeeting": "Mở ghi chú họp {title}",
+  "@meetTasksOpenMeeting": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calOfflineTitle": "Lịch khi ngoại tuyến",
+  "calOfflineBack": "Quay lại",
+  "calOfflineQueue": "Hàng đợi đồng bộ",
+  "calOfflineDeletedFallback": "Sự kiện đã xóa",
+  "calOfflineOfflineHint": "Hiện ngay trên lịch của bạn, gửi lên khi có mạng.",
+  "calOfflineSyncingHint": "Bạn cứ dùng lịch bình thường.",
+  "calOfflineOkHint": "Mọi thay đổi lịch đã được gửi.",
+  "calOfflineEmpty": "Không có thay đổi lịch nào đang chờ.",
+  "calOfflineCreate": "Tạo sự kiện (ngoại tuyến)",
+  "calOfflineWaitNetwork": "Chờ có mạng",
+  "calOfflineSending": "Đang gửi…",
+  "calOfflineSyncNow": "Đồng bộ ngay",
+  "calOfflineViewOnly": "Bạn chỉ có quyền xem nên không tạo được sự kiện khi ngoại tuyến.",
+  "calOfflineFoot": "Thay đổi lưu trên máy, không mất khi tắt và mở lại app. Nếu người khác đã xóa sự kiện bạn sửa, app báo rõ và giữ nội dung của bạn.",
+  "calOfflineSyncing": "Đang đồng bộ…",
+  "calOfflineAllSynced": "Đã đồng bộ xong",
+  "calOfflineOfflinePill": "Ngoại tuyến · {n} thay đổi chờ đồng bộ",
+  "@calOfflineOfflinePill": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calOfflinePendingPill": "{n} thay đổi chờ đồng bộ",
+  "@calOfflinePendingPill": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timeSheetTitle": "Chọn giờ",
+  "timeSheetStep": "Bước 15 phút",
+  "timeSheetHourGroup": "Giờ và phút",
+  "timeSheetHour": "Giờ",
+  "timeSheetMinute": "Phút",
+  "timeSheetEndsAfter": "Kết thúc sau",
+  "timeSheetDstGap": "Giờ {picked} không có vào ngày này (đồng hồ nhảy giờ), sẽ lưu thành {actual}.",
+  "@timeSheetDstGap": {
+    "placeholders": {
+      "picked": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDoneTitle": "Hoàn thành công việc",
+  "taskDoneOffline": "Ngoại tuyến — đánh dấu áp dụng trên máy, đồng bộ sau",
+  "taskDoneLead": "Một công việc, hai nơi: tick ở lịch hoặc ở ghi chú đều được, nơi kia cập nhật ngay.",
+  "taskDoneCalHead": "Trên lịch · Việc đến hạn",
+  "taskDoneNoteHead": "Trong ghi chú sự kiện",
+  "taskDoneNoteTitle": "Việc cần làm",
+  "taskDoneTaskTitle": "Gửi báo giá cho Kuma",
+  "taskDoneTaskSub": "09:30 · Họp kế hoạch quý 4",
+  "taskDoneOpen": "Chưa hoàn thành",
+  "taskDoneAssignee": "Người được giao: Linh Trần · mọi người có quyền sửa đều tick được",
+  "taskDoneViewer": "Bạn chỉ có quyền xem hoặc bình luận nên ô hoàn thành bị khóa. Người có quyền chỉnh sửa tick được, kể cả khi không phải người được giao.",
+  "taskDoneSaving": "Đang lưu",
+  "taskDoneError": "Không lưu được, đã hoàn tác. Kiểm tra mạng rồi thử lại.",
+  "taskDoneUndo": "Hoàn tác",
+  "taskDoneHistHead": "Lịch sử gần đây",
+  "taskDoneHistEmpty": "Chưa có lịch sử — thử tick.",
+  "taskDoneLabHead": "Phòng thử",
+  "taskDoneRemote": "Hà tick ở máy khác",
+  "taskDoneFailNext": "Lần lưu tới sẽ lỗi",
+  "taskDoneReset": "Đặt lại công việc",
+  "taskDoneMe": "Bạn",
+  "taskDoneHa": "Hà",
+  "taskDoneDone": "{by} hoàn thành lúc {at}",
+  "@taskDoneDone": {
+    "placeholders": {
+      "by": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDoneHistDone": "{n} hoàn thành lúc {at}",
+  "@taskDoneHistDone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDoneHistUndone": "{n} bỏ dấu lúc {at}",
+  "@taskDoneHistUndone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "calTzDiffHours": "{sign}{hours}{minutes} giờ",
+  "@calTzDiffHours": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "calColor0": "Xanh ngọc",
+  "calColor1": "Xanh dương",
+  "calColor2": "Tím",
+  "calColor3": "Hồng",
+  "calColor4": "Cam",
+  "calColor5": "Vàng",
+  "calColor6": "Xanh lá",
+  "calColor7": "Xám",
+  "dayCheckedOn": "Bỏ đánh dấu hoàn thành",
+  "dayCheckedOff": "Đánh dấu hoàn thành",
+  "meetTasksReopenLabel": "Mở lại việc {task}",
+  "@meetTasksReopenLabel": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "meetTasksTickLabel": "Đánh dấu xong việc {task}",
+  "@meetTasksTickLabel": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "calOfflineCacheSameYear": "Dữ liệu đã tải trên máy: tháng {m1} – tháng {m2}/{year}. Ngoài khoảng này báo “chưa có dữ liệu”.",
+  "@calOfflineCacheSameYear": {
+    "placeholders": {
+      "m1": {
+        "type": "int"
+      },
+      "m2": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "calOfflineCacheDiffYear": "Dữ liệu đã tải trên máy: tháng {m1}/{y1} – tháng {m2}/{y2}. Ngoài khoảng này báo “chưa có dữ liệu”.",
+  "@calOfflineCacheDiffYear": {
+    "placeholders": {
+      "m1": {
+        "type": "int"
+      },
+      "y1": {
+        "type": "int"
+      },
+      "m2": {
+        "type": "int"
+      },
+      "y2": {
+        "type": "int"
+      }
+    }
+  },
+  "calOfflineKindCreate": "Tạo mới",
+  "calOfflineKindUpdate": "Đã sửa",
+  "calOfflineKindDelete": "Đã xóa",
+  "calOfflineStateWaiting": "Chờ đồng bộ",
+  "calOfflineStateConflict": "Cần gộp",
+  "calOfflineStateRejected": "Bị từ chối",
+  "calOfflineRejectedWith": "Không áp dụng được: {error}. Nội dung bạn nhập vẫn được giữ để xem hoặc sao chép.",
+  "@calOfflineRejectedWith": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "calOfflineRejectedWithout": "Không áp dụng được. Nội dung bạn nhập vẫn được giữ để xem hoặc sao chép.",
+  "timeSheetMinutes": "{m} phút",
+  "@timeSheetMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "timeSheetHours": "{h} giờ",
+  "@timeSheetHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "timeSheetHoursMinutes": "{h} giờ {m} phút",
+  "@timeSheetHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "timeSheetSummary": "Từ {from} đến {to} · {duration}",
+  "@timeSheetSummary": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "calDayNotLoaded": "Ngày này chưa được tải về máy. Cần mạng để xem.",
+  "calDayEmptyHint": "Ngày này còn trống — chạm một khung giờ hoặc nút + để tạo sự kiện.",
+  "calMonthHint": "Vuốt ngang để đổi tháng · chạm ngày để xem trước",
+  "calWeekNumber": "Tuần {n}",
+  "@calWeekNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calRangeNotLoaded": "Khoảng thời gian này chưa được tải về máy. Cần mạng để xem.",
+  "calNoEventsLabel": "không có sự kiện",
+  "calEventsCount": "{n} sự kiện",
+  "@calEventsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calNoEvents": "Không có sự kiện",
+  "calOpenDay": "Mở ngày",
+  "calAddEvent": "Thêm sự kiện",
+  "calNoDataDay": "Chưa có dữ liệu ngày này trên máy.",
+  "calEmptyAdd": "Lịch còn trống — chạm “Thêm” để tạo sự kiện đầu tiên.",
+  "calDayEmptyShort": "Ngày này chưa có sự kiện.",
+  "calWeekNotLoaded": "Tuần này chưa được tải về máy. Cần mạng để xem.",
+  "calWeekEmpty": "Tuần này chưa có sự kiện — chạm nút + để tạo.",
+  "calViewOnlyBadge": "Chỉ xem",
+  "calSearch": "Tìm sự kiện",
+  "calOfflineViewable": "Ngoại tuyến — xem được sự kiện đã tải",
+  "calDetails": "Chi tiết",
+  "calPrevMonth": "Tháng trước",
+  "calNextMonth": "Tháng sau",
+  "calViewDay": "Ngày",
+  "calViewWeek": "Tuần",
+  "calViewMonth": "Tháng",
+  "calViewList": "Danh sách",
+  "calWidget": "Widget lịch",
+  "calGoogle": "Lịch Google",
+  "calOfflineView": "Xem khi ngoại tuyến",
+  "calConflictUpdated": "{message}. Đã cập nhật theo bản mới.",
+  "@calConflictUpdated": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "calDuplicate": "Nhân bản",
+  "taskDoneDocTitle": "Họp kế hoạch quý 4"
 }

@@ -4,7 +4,8 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
-import 'calendar_strings.dart';
+import '../../l10n/l10n.dart';
+import 'calendar_l10n.dart';
 
 /// SCR-CAL-COLOR (Gói WP-08) — bảng chọn màu sự kiện: tám màu, mỗi màu kèm tên và hình riêng (không chỉ dựa vào màu), xem trước.
 /// Chỉ xem: thấy màu nhưng không đổi được. Trả về chỉ số màu (0..7); null khi hủy.
@@ -22,26 +23,26 @@ class ColorSheet extends StatefulWidget {
 }
 
 class _ColorSheetState extends State<ColorSheet> {
-  late int _c = widget.current % CalendarStrings.colorNames.length;
+  late int _c = widget.current % context.l10n.calColorNames.length;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final palette = t.eventColors;
     return SheetFrame(
-      title: ColorSheetStrings.title,
+      title: context.l10n.colorSheetTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (!widget.canEdit) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(icon: 'lock', text: ColorSheetStrings.locked)),
+        if (!widget.canEdit) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(icon: 'lock', text: context.l10n.colorSheetLocked)),
         Semantics(
           container: true,
-          label: ColorSheetStrings.group,
+          label: context.l10n.colorSheetGroup,
           child: Wrap(spacing: AppTokens.s3, runSpacing: AppTokens.s3, children: [
-            for (var i = 0; i < CalendarStrings.colorNames.length; i++)
+            for (var i = 0; i < context.l10n.calColorNames.length; i++)
               _Swatch(
                 k: 'color-$i',
                 color: palette[i % palette.length],
-                name: CalendarStrings.colorNames[i],
-                glyph: CalendarStrings.colorGlyphs[i],
+                name: context.l10n.calColorNames[i],
+                glyph: calendarColorGlyphs[i],
                 on: i == _c,
                 enabled: widget.canEdit,
                 onTap: () => setState(() => _c = i),
@@ -49,7 +50,7 @@ class _ColorSheetState extends State<ColorSheet> {
           ]),
         ),
         const SizedBox(height: AppTokens.s3),
-        Text(ColorSheetStrings.hint, style: ts(t.ink3, 12, h: 1.45)),
+        Text(context.l10n.colorSheetHint, style: ts(t.ink3, 12, h: 1.45)),
         const SizedBox(height: AppTokens.s4),
         Semantics(
           liveRegion: true,
@@ -62,7 +63,7 @@ class _ColorSheetState extends State<ColorSheet> {
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(widget.title, style: ts(t.ink, 16, w: FontWeight.w700)),
-              Text(ColorSheetStrings.preview(widget.rangeText, CalendarStrings.colorNames[_c]), style: ts(t.ink2, 14)),
+              Text(context.l10n.colorSheetPreview(widget.rangeText, context.l10n.calColorNames[_c]), style: ts(t.ink2, 14)),
             ]),
           ),
         ),

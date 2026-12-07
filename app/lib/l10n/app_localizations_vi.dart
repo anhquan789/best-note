@@ -898,4 +898,1421 @@ class AppLocalizationsVi extends AppLocalizations {
   String notesClearFilter(String label) {
     return 'Bỏ lọc #$label';
   }
+
+  @override
+  String get calSearchSoon => 'Tìm sự kiện sẽ có ở bước sau';
+
+  @override
+  String get calMoreSoon => 'Màn này sẽ có ở bước sau';
+
+  @override
+  String get calOfflineDetailsSoon =>
+      'Màn xem khi ngoại tuyến sẽ có ở bước sau';
+
+  @override
+  String get calNoAccessTitle => 'Bạn chưa có quyền xem lịch';
+
+  @override
+  String get calNoAccessText =>
+      'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.';
+
+  @override
+  String get calErrorTitle => 'Chưa tải được lịch';
+
+  @override
+  String get calErrorFallback => 'Thử lại khi có mạng.';
+
+  @override
+  String get calRetry => 'Thử lại';
+
+  @override
+  String get calEmptyTitle => 'Chưa có sự kiện nào';
+
+  @override
+  String get calEmptyText =>
+      'Tạo cuộc họp đầu tiên — cả team sẽ thấy trên lịch.';
+
+  @override
+  String get calCreateEvent => 'Tạo sự kiện';
+
+  @override
+  String get calLoadEarlier => 'Tải các ngày trước';
+
+  @override
+  String get calBackToToday => 'Về hôm nay';
+
+  @override
+  String get calAllDay => 'Cả ngày';
+
+  @override
+  String get calOfflineTail => 'Chỉ hiện sự kiện đã tải trên máy · ';
+
+  @override
+  String get calQuickTitle => 'Sự kiện mới';
+
+  @override
+  String get calQuickOffline =>
+      'Ngoại tuyến — sự kiện lưu trên máy, đồng bộ khi có mạng';
+
+  @override
+  String get calQuickLocked =>
+      'Bạn chỉ có quyền xem lịch nên chưa thể tạo sự kiện.';
+
+  @override
+  String get calQuickField => 'Gõ tự nhiên — app tự hiểu giờ và ngày';
+
+  @override
+  String get calQuickHint => 'Họp 3pm mai';
+
+  @override
+  String get calQuickTry => 'Thử:';
+
+  @override
+  String get calQuickExample1 => 'Họp 3pm mai';
+
+  @override
+  String get calQuickExample2 => '明日15時 会議';
+
+  @override
+  String get calQuickEndsAfter => 'Kết thúc sau';
+
+  @override
+  String get calQuickMore => 'Thêm chi tiết';
+
+  @override
+  String get calQuickSave => 'Lưu';
+
+  @override
+  String get calQuickDetailSoon =>
+      'Màn chi tiết sự kiện (lặp, mời, địa điểm…) sẽ có ở bước sau';
+
+  @override
+  String get calQuickTimeSoon =>
+      'Chọn giờ và múi giờ chi tiết sẽ có ở bước sau';
+
+  @override
+  String get calEventTitle => 'Sự kiện';
+
+  @override
+  String get calEventOpenError => 'Chưa mở được sự kiện';
+
+  @override
+  String get calEventNotFound =>
+      'Sự kiện này không còn nữa hoặc chưa tải về máy.';
+
+  @override
+  String get calBack => 'Quay lại';
+
+  @override
+  String get calEdit => 'Sửa';
+
+  @override
+  String get calDelete => 'Xóa';
+
+  @override
+  String get calShare => 'Chia sẻ sự kiện';
+
+  @override
+  String get calShareSoon => 'Chia sẻ sự kiện sẽ có ở bước sau';
+
+  @override
+  String get calMore => 'Thêm';
+
+  @override
+  String get calDuplicateSoon => 'Nhân bản sự kiện sẽ có ở bước sau';
+
+  @override
+  String get calDeleteEvent => 'Xóa sự kiện';
+
+  @override
+  String get calOfflineViewing => 'Ngoại tuyến — đang xem bản đã tải';
+
+  @override
+  String get calViewOnlyEvent =>
+      'Bạn chỉ xem được sự kiện này — không có lệnh Sửa hoặc Xóa.';
+
+  @override
+  String get calNoNote => 'Sự kiện này chưa có ghi chú.';
+
+  @override
+  String get calOpenNote => 'Mở ghi chú sự kiện';
+
+  @override
+  String get calNoteSoon => 'Ghi chú sự kiện sẽ có ở bước sau';
+
+  @override
+  String get calYourTime => 'Giờ theo múi giờ của bạn · ';
+
+  @override
+  String get calOriginalZone => 'Múi giờ gốc: ';
+
+  @override
+  String get calOngoing => 'Đang diễn ra';
+
+  @override
+  String get calEnded => 'Đã kết thúc';
+
+  @override
+  String get calDeleteViewOnly =>
+      'Bạn chỉ có quyền xem nên không xóa được sự kiện.';
+
+  @override
+  String get calCancel => 'Hủy';
+
+  @override
+  String get calUndo => 'Hoàn tác';
+
+  @override
+  String get calEditTitle => 'Sửa sự kiện';
+
+  @override
+  String get calClose => 'Đóng';
+
+  @override
+  String get calEventName => 'Tên sự kiện';
+
+  @override
+  String get calAllDayLabel => 'Cả ngày';
+
+  @override
+  String get calDate => 'Ngày';
+
+  @override
+  String get calStarts => 'Bắt đầu';
+
+  @override
+  String get calEnds => 'Kết thúc';
+
+  @override
+  String get calEndAfterStart => 'Giờ kết thúc phải sau giờ bắt đầu.';
+
+  @override
+  String get calColor => 'Màu';
+
+  @override
+  String get calDeleteKeepsNote => 'Ghi chú của sự kiện vẫn được giữ lại.';
+
+  @override
+  String get calNoTitle => '(Chưa đặt tên)';
+
+  @override
+  String get calSaveEvent => 'Lưu sự kiện';
+
+  @override
+  String get calSavedChanges => 'Đã lưu thay đổi';
+
+  @override
+  String get calEditLocked =>
+      'Bạn chỉ có quyền xem lịch nên các ô bên dưới bị khóa.';
+
+  @override
+  String get calDiscardTitle => 'Bỏ thay đổi?';
+
+  @override
+  String get calDiscardText => 'Các thay đổi chưa lưu sẽ mất.';
+
+  @override
+  String get calKeepEditing => 'Tiếp tục sửa';
+
+  @override
+  String get calDiscard => 'Bỏ thay đổi';
+
+  @override
+  String get calConflictTitle => 'Sự kiện đã được sửa ở nơi khác';
+
+  @override
+  String get calKeepMine => 'Giữ bản của tôi';
+
+  @override
+  String get calUseRemote => 'Dùng bản mới';
+
+  @override
+  String get calLater => 'Để sau';
+
+  @override
+  String get calDeleteAnyway => 'Vẫn xóa';
+
+  @override
+  String get calRepeatTitle => 'Lặp lại';
+
+  @override
+  String get calRepeatNone => 'Không lặp';
+
+  @override
+  String get calRepeatDaily => 'Hằng ngày';
+
+  @override
+  String get calRepeatWeekly => 'Hằng tuần';
+
+  @override
+  String get calRepeatMonthly => 'Hằng tháng';
+
+  @override
+  String get calRepeatCustom => 'Tùy chỉnh';
+
+  @override
+  String get calRepeatCustomHint => 'Mỗi 2 tuần, thứ Hai và thứ Tư…';
+
+  @override
+  String get calRepeatEvery => 'Mỗi';
+
+  @override
+  String get calRepeatUnitDay => 'Ngày';
+
+  @override
+  String get calRepeatUnitWeek => 'Tuần';
+
+  @override
+  String get calRepeatUnitMonth => 'Tháng';
+
+  @override
+  String get calRepeatDecrease => 'Giảm';
+
+  @override
+  String get calRepeatIncrease => 'Tăng';
+
+  @override
+  String get calRepeatEnds => 'Kết thúc';
+
+  @override
+  String get calRepeatEndNever => 'Không bao giờ';
+
+  @override
+  String get calRepeatEndDate => 'Đến ngày';
+
+  @override
+  String get calRepeatEndCount => 'Sau số lần';
+
+  @override
+  String get calRepeatEndDateField => 'Ngày kết thúc';
+
+  @override
+  String get calRepeatPlus1Month => '+1 tháng';
+
+  @override
+  String get calRepeatPlus3Months => '+3 tháng';
+
+  @override
+  String get calRepeatYearEnd => 'Hết năm';
+
+  @override
+  String get calRepeatTimes => 'lần';
+
+  @override
+  String get calRepeatNext => 'Các lần kế tiếp';
+
+  @override
+  String get calRepeatDone => 'Xong';
+
+  @override
+  String get calRepeatLocked =>
+      'Bạn chỉ có quyền xem nên không đổi được kiểu lặp.';
+
+  @override
+  String get calRepeatRawKept =>
+      'Luật lặp này được giữ nguyên. Chọn một kiểu bên dưới để thay thế.';
+
+  @override
+  String get calScopeEditTitle => 'Áp dụng thay đổi cho…';
+
+  @override
+  String get calScopeThis => 'Chỉ sự kiện này';
+
+  @override
+  String get calScopeFuture => 'Sự kiện này và các lần sau';
+
+  @override
+  String get calScopeAll => 'Tất cả các lần';
+
+  @override
+  String get calScopeSave => 'Lưu';
+
+  @override
+  String get calDeleteRepeatTitle => 'Xóa sự kiện lặp lại?';
+
+  @override
+  String get calDeletedNoUndo => 'Đã xóa';
+
+  @override
+  String get calLocationTitle => 'Địa điểm';
+
+  @override
+  String get calLocationHint => 'Phòng họp, địa chỉ hoặc liên kết họp';
+
+  @override
+  String get calLocationLocked => 'Bạn xem được địa điểm nhưng không sửa.';
+
+  @override
+  String get calLocationNote =>
+      'Địa điểm chỉ là chữ (chưa có bản đồ). Liên kết web sẽ hỏi xác nhận trước khi mở.';
+
+  @override
+  String get calLocationLink => 'Liên kết họp trực tuyến';
+
+  @override
+  String get calClear => 'Xóa';
+
+  @override
+  String get calInviteesTitle => 'Người tham gia';
+
+  @override
+  String get calInviteesSearch => 'Tìm thành viên';
+
+  @override
+  String get calInviteesAll => 'Chọn tất cả';
+
+  @override
+  String get calInviteesNone => 'Bỏ chọn tất cả';
+
+  @override
+  String get calInviteesEmpty => 'Không tìm thấy thành viên nào.';
+
+  @override
+  String get calInviteesOrganizer => 'Người tổ chức';
+
+  @override
+  String get calInviteesLocked =>
+      'Bạn xem được danh sách người tham gia nhưng không sửa.';
+
+  @override
+  String get calTzTitle => 'Múi giờ';
+
+  @override
+  String get calTzSearch => 'Tìm thành phố (Tokyo, 東京, Hà Nội…)';
+
+  @override
+  String get calTzEmpty => 'Không tìm thấy múi giờ nào.';
+
+  @override
+  String get calTzYourTime => 'giờ của bạn';
+
+  @override
+  String get calTzSame => 'Cùng giờ';
+
+  @override
+  String get calTzDst => 'giờ mùa hè/đổi giờ';
+
+  @override
+  String get calTzNextDay => 'hôm sau';
+
+  @override
+  String get calTzPrevDay => 'hôm trước';
+
+  @override
+  String get calTzSameDay => 'cùng ngày';
+
+  @override
+  String get calTzLocked => 'Bạn xem được múi giờ nhưng không sửa.';
+
+  @override
+  String get calEventLocation => 'Địa điểm';
+
+  @override
+  String get calEventAttendees => 'Người tham gia';
+
+  @override
+  String get calEventTimeZone => 'Múi giờ';
+
+  @override
+  String get calNoneYet => 'Chưa có';
+
+  @override
+  String get calNoInvitees => 'Chưa mời ai';
+
+  @override
+  String get calReminderTitle => 'Lời nhắc';
+
+  @override
+  String get calReminderBefore => 'Nhắc tôi trước';
+
+  @override
+  String get calReminderAdd => 'Thêm';
+
+  @override
+  String get calReminderUnitMin => 'phút';
+
+  @override
+  String get calReminderUnitHour => 'giờ';
+
+  @override
+  String get calReminderUnitDay => 'ngày';
+
+  @override
+  String get calReminderRemove => 'Bỏ';
+
+  @override
+  String get calReminderPreview => 'Sẽ nhắc lúc';
+
+  @override
+  String get calReminderPast => 'Đã qua';
+
+  @override
+  String get calReminderLimit => 'Tối đa 5 lời nhắc cho mỗi sự kiện.';
+
+  @override
+  String get calReminderLocked => 'Bạn xem được lời nhắc nhưng không sửa.';
+
+  @override
+  String get calReminderFoot =>
+      'Nếu sự kiện đổi giờ, lời nhắc dời theo. Nếu bị hủy, lời nhắc tự hủy.';
+
+  @override
+  String get calEventReminders => 'Lời nhắc';
+
+  @override
+  String get calNoReminders => 'Không nhắc';
+
+  @override
+  String get calRemindersUnavailable => 'Chưa khả dụng';
+
+  @override
+  String get calCreateNote => 'Tạo ghi chú họp';
+
+  @override
+  String get calNoteCreating => 'Đang tạo…';
+
+  @override
+  String get calOpenOccurrenceNote => 'Mở ghi chú buổi này';
+
+  @override
+  String get calCreateOccurrenceNote => 'Tạo ghi chú buổi này';
+
+  @override
+  String get calOpenPreviousNote => 'Mở ghi chú buổi trước';
+
+  @override
+  String get calOpenSeriesNote => 'Mở ghi chú cả chuỗi';
+
+  @override
+  String get calCreateSeriesNote => 'Tạo ghi chú cả chuỗi';
+
+  @override
+  String get calNoteCreateFailed =>
+      'Không tạo được ghi chú. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String calShownUpTo(String date) {
+    return 'Đã hiện đến $date';
+  }
+
+  @override
+  String calEventLabel(String title, String time) {
+    return '$title, $time';
+  }
+
+  @override
+  String calTimeRange(String start, String end) {
+    return '$start đến $end';
+  }
+
+  @override
+  String get calQuickSavedOffline => 'Đã lưu trên máy — sẽ đồng bộ khi có mạng';
+
+  @override
+  String calQuickCreated(String title) {
+    return 'Đã tạo “$title”';
+  }
+
+  @override
+  String calStartsIn(String d) {
+    return 'Bắt đầu sau $d';
+  }
+
+  @override
+  String calRemaining(String d) {
+    return 'Đang diễn ra · còn $d';
+  }
+
+  @override
+  String get calDeleteTitle => 'Xóa sự kiện?';
+
+  @override
+  String calDeleted(String title) {
+    return 'Đã xóa “$title”';
+  }
+
+  @override
+  String calDeleteNotifies(int n) {
+    return '$n người tham gia sẽ nhận thông báo hủy.';
+  }
+
+  @override
+  String calConflictText(String remoteTitle) {
+    return 'Bản mới có tên “$remoteTitle”. Bạn muốn giữ bản nào?';
+  }
+
+  @override
+  String calDeleteConflict(String remoteTitle) {
+    return 'Sự kiện vừa được sửa ở nơi khác (“$remoteTitle”). Bạn vẫn muốn xóa bản mới này?';
+  }
+
+  @override
+  String calRepeatOnWeekday(String dow) {
+    return 'Vào $dow';
+  }
+
+  @override
+  String calRepeatOnDay(int day) {
+    return 'Vào ngày $day mỗi tháng';
+  }
+
+  @override
+  String calInviteeRemove(String name) {
+    return 'Bỏ $name';
+  }
+
+  @override
+  String calPeopleCount(int n) {
+    return '$n người';
+  }
+
+  @override
+  String get colorSheetTitle => 'Màu sự kiện';
+
+  @override
+  String get colorSheetGroup => 'Màu';
+
+  @override
+  String get colorSheetLocked => 'Bạn thấy màu nhưng không đổi được.';
+
+  @override
+  String get colorSheetHint =>
+      'Mỗi màu có kèm tên và hình riêng, nên vẫn phân biệt được khi không nhìn rõ màu.';
+
+  @override
+  String colorSheetPreview(String range, String name) {
+    return '$range · $name';
+  }
+
+  @override
+  String get dayToday => 'Hôm nay';
+
+  @override
+  String get dayPrevDay => 'Ngày trước';
+
+  @override
+  String get dayNextDay => 'Ngày sau';
+
+  @override
+  String get dayMore => 'Thêm';
+
+  @override
+  String get dayMonthView => 'Xem theo tháng';
+
+  @override
+  String get dayListView => 'Dạng danh sách';
+
+  @override
+  String get dayBack => 'Quay lại';
+
+  @override
+  String get dayAddToDay => 'Thêm vào ngày này';
+
+  @override
+  String get dayNewEvent => 'Sự kiện mới';
+
+  @override
+  String get dayNewTask => 'Việc có hạn';
+
+  @override
+  String get dayDailyNote => 'Ghi chú hằng ngày';
+
+  @override
+  String get dayShared => 'chung';
+
+  @override
+  String get dayDailySoon => 'Ghi chú hằng ngày sẽ có ở bước sau';
+
+  @override
+  String get dayTasksDue => 'Việc đến hạn';
+
+  @override
+  String get dayOverdue => 'Quá hạn';
+
+  @override
+  String get dayNoTasks => 'Không có công việc nào đến hạn ngày này.';
+
+  @override
+  String get dayEvents => 'Sự kiện';
+
+  @override
+  String get dayAllDay => 'Cả ngày';
+
+  @override
+  String get dayNoEvents => 'Chưa có sự kiện nào trong ngày này.';
+
+  @override
+  String get dayLive => 'Đang diễn ra';
+
+  @override
+  String get daySetTime => 'Đặt giờ';
+
+  @override
+  String get daySetTimeTitle => 'Đặt giờ cho công việc';
+
+  @override
+  String get dayRemoveTime => 'Bỏ giờ (chỉ giữ ngày hạn)';
+
+  @override
+  String get dayOfflineBanner =>
+      'Ngoại tuyến — hiện dữ liệu đã tải; thay đổi sẽ đồng bộ sau';
+
+  @override
+  String get dayAddTaskTitle => 'Thêm việc có hạn';
+
+  @override
+  String get dayTaskHint => 'Ví dụ: Gửi báo giá';
+
+  @override
+  String get dayAdd => 'Thêm';
+
+  @override
+  String get dayTasksFailedTitle => 'Chưa tải được danh sách việc';
+
+  @override
+  String get dayRetry => 'Thử lại';
+
+  @override
+  String get daySaving => 'Đang lưu';
+
+  @override
+  String dayDailyNone(String dm) {
+    return 'Chưa có — chạm để viết ghi chú cho $dm';
+  }
+
+  @override
+  String dayOverdueMore(int n) {
+    return 'và $n việc quá hạn khác';
+  }
+
+  @override
+  String daySummary(int events, int open, int total) {
+    return '$events sự kiện · $open/$total việc còn lại';
+  }
+
+  @override
+  String dayAddTaskFor(String day) {
+    return 'Hạn: $day';
+  }
+
+  @override
+  String dayTaskDone(String title) {
+    return 'Hoàn thành: $title';
+  }
+
+  @override
+  String dayTaskOpen(String title) {
+    return 'Chưa xong: $title';
+  }
+
+  @override
+  String get meetFindTitle => 'Tìm trong ghi chú họp';
+
+  @override
+  String get meetFindBack => 'Quay lại';
+
+  @override
+  String get meetFindOffline =>
+      'Ngoại tuyến — chỉ tìm trong ghi chú đã tải trên máy';
+
+  @override
+  String get meetFindHint => 'Tìm nội dung họp, ví dụ: ngân sách';
+
+  @override
+  String get meetFindField => 'Tìm trong ghi chú họp';
+
+  @override
+  String get meetFindClear => 'Xóa từ khóa';
+
+  @override
+  String get meetFindRecent => 'Tìm gần đây';
+
+  @override
+  String get meetFindAll => 'Tất cả ghi chú họp, mới nhất trước';
+
+  @override
+  String get meetFindEmptyTitle => 'Không thấy cuộc họp nào';
+
+  @override
+  String get meetFindEmptyText =>
+      'Thử từ khóa khác hoặc nới bộ lọc. Chỉ tìm trong những cuộc họp đã có ghi chú.';
+
+  @override
+  String get meetFindNoNotesTitle => 'Chưa có ghi chú họp nào';
+
+  @override
+  String get meetFindNoNotesText =>
+      'Ghi chú gắn vào cuộc họp sẽ tìm được ở đây.';
+
+  @override
+  String get meetFindClearFilters => 'Xóa bộ lọc';
+
+  @override
+  String get meetFindErrorTitle => 'Chưa tải được ghi chú họp';
+
+  @override
+  String get meetFindRetry => 'Thử lại';
+
+  @override
+  String get meetFindFilters => 'Bộ lọc';
+
+  @override
+  String get meetFindFiltersGroup => 'Bộ lọc đang bật';
+
+  @override
+  String get meetFindSheetDate => 'Thời gian';
+
+  @override
+  String get meetFindSheetPeople => 'Người tham dự';
+
+  @override
+  String get meetFindSheetTags => 'Thẻ / dự án';
+
+  @override
+  String get meetFindSheetType => 'Loại họp';
+
+  @override
+  String get meetFindRecurringOnly => 'Chỉ họp lặp';
+
+  @override
+  String get meetFindRecurring => 'Họp lặp';
+
+  @override
+  String get meetFindClearSheet => 'Xóa lọc';
+
+  @override
+  String get meetFindAnyTime => 'Mọi lúc';
+
+  @override
+  String get meetFindDays7 => '7 ngày';
+
+  @override
+  String get meetFindDays30 => '30 ngày';
+
+  @override
+  String get meetFindLastWeek => 'Tuần trước';
+
+  @override
+  String get meetFindNoPeople =>
+      'Chưa có người tham dự nào được ghi trong các cuộc họp này.';
+
+  @override
+  String get meetFindNoTags => 'Chưa có thẻ nào ở các ghi chú họp.';
+
+  @override
+  String meetFindFiltersWithCount(int n) {
+    return 'Bộ lọc · $n';
+  }
+
+  @override
+  String meetFindSummary(int n) {
+    return '$n cuộc họp có ghi chú khớp';
+  }
+
+  @override
+  String meetFindShow(int n) {
+    return 'Xem $n cuộc họp';
+  }
+
+  @override
+  String meetFindRemoveFilter(String what) {
+    return 'Bỏ lọc $what';
+  }
+
+  @override
+  String meetFindResultLabel(String title, String when) {
+    return '$title, $when';
+  }
+
+  @override
+  String get meetingTitle => 'Họp và ghi chú';
+
+  @override
+  String get meetingBack => 'Quay lại';
+
+  @override
+  String get meetingOffline => 'Ngoại tuyến — chỉ hiện ghi chú đã tải';
+
+  @override
+  String get meetingWeekGroup => 'Tuần này';
+
+  @override
+  String get meetingFilterGroup => 'Lọc theo ghi chú';
+
+  @override
+  String get meetingPreview => 'Xem trước';
+
+  @override
+  String get meetingToday => 'Hôm nay';
+
+  @override
+  String get meetingYesterday => 'Hôm qua';
+
+  @override
+  String get meetingTomorrow => 'Ngày mai';
+
+  @override
+  String get meetingNote => 'Ghi chú';
+
+  @override
+  String get meetingNoNote => 'Chưa ghi';
+
+  @override
+  String get meetingQuick => 'Ghi nhanh';
+
+  @override
+  String get meetingLegendHas => 'Có ghi chú';
+
+  @override
+  String get meetingLegendMissed => 'Đã họp, chưa ghi';
+
+  @override
+  String get meetingLegendUpcoming => 'Sắp tới';
+
+  @override
+  String get meetingEmptyTitle => 'Không có cuộc họp nào';
+
+  @override
+  String get meetingNoMatch => 'Không có cuộc họp nào khớp';
+
+  @override
+  String get meetingNoMeetingThatDay => 'Ngày này chưa có cuộc họp';
+
+  @override
+  String get meetingErrorTitle => 'Chưa tải được lịch';
+
+  @override
+  String get meetingRetry => 'Thử lại';
+
+  @override
+  String get meetingQuickTitle => 'Ghi nhanh cho cuộc họp';
+
+  @override
+  String get meetingQuickHint => 'Quyết định, việc cần làm, ý chính…';
+
+  @override
+  String get meetingQuickField => 'Nội dung ghi nhanh';
+
+  @override
+  String get meetingLater => 'Để sau';
+
+  @override
+  String get meetingSave => 'Lưu vào cuộc họp';
+
+  @override
+  String get meetingSaving => 'Đang lưu…';
+
+  @override
+  String get meetingFindEntry => 'Tìm trong ghi chú họp';
+
+  @override
+  String get meetingTasksEntry => 'Việc từ cuộc họp';
+
+  @override
+  String meetingAll(int n) {
+    return 'Tất cả $n';
+  }
+
+  @override
+  String meetingWithNote(int n) {
+    return 'Có ghi chú $n';
+  }
+
+  @override
+  String meetingWithoutNote(int n) {
+    return 'Chưa có ghi chú $n';
+  }
+
+  @override
+  String meetingOpenTasks(int n) {
+    return '$n việc mở';
+  }
+
+  @override
+  String meetingSaved(String title) {
+    return 'Đã lưu ghi chú cho “$title”';
+  }
+
+  @override
+  String meetingQuickLabel(String title) {
+    return 'Ghi nhanh cho $title';
+  }
+
+  @override
+  String get meetTasksTitle => 'Việc từ cuộc họp';
+
+  @override
+  String get meetTasksBack => 'Quay lại';
+
+  @override
+  String get meetTasksOffline =>
+      'Ngoại tuyến — thay đổi lưu trên máy, đồng bộ khi có mạng';
+
+  @override
+  String get meetTasksByMeeting => 'Theo cuộc họp';
+
+  @override
+  String get meetTasksByDue => 'Theo hạn';
+
+  @override
+  String get meetTasksEveryone => 'Tất cả';
+
+  @override
+  String get meetTasksMine => 'Của tôi';
+
+  @override
+  String get meetTasksShowDone => 'Hiện việc đã xong';
+
+  @override
+  String get meetTasksGroupLabel => 'Cách nhóm việc';
+
+  @override
+  String get meetTasksWhoLabel => 'Lọc theo người nhận';
+
+  @override
+  String get meetTasksEmptyTitle => 'Không còn việc từ họp';
+
+  @override
+  String get meetTasksEmptyText => 'Mọi việc phát sinh từ cuộc họp đã xong.';
+
+  @override
+  String get meetTasksNoneTitle => 'Chưa có việc nào từ họp';
+
+  @override
+  String get meetTasksNoneText => 'Việc trong ghi chú họp sẽ hiện ở đây.';
+
+  @override
+  String get meetTasksErrorTitle => 'Chưa tải được việc';
+
+  @override
+  String get meetTasksRetry => 'Thử lại';
+
+  @override
+  String get meetTasksUndo => 'Hoàn tác';
+
+  @override
+  String get meetTasksToday => 'Hôm nay';
+
+  @override
+  String get meetTasksTomorrow => 'Ngày mai';
+
+  @override
+  String get meetTasksOverdue => 'Quá hạn';
+
+  @override
+  String get meetTasksWeek => 'Trong tuần';
+
+  @override
+  String get meetTasksLater => 'Sau đó';
+
+  @override
+  String get meetTasksDone => 'Đã xong';
+
+  @override
+  String get meetTasksReopened => 'Đã mở lại việc';
+
+  @override
+  String get meetTasksViewOnly =>
+      'Bạn chỉ có quyền xem nên không đổi được trạng thái việc';
+
+  @override
+  String meetTasksProgress(int done, int total) {
+    return '$done/$total việc xong';
+  }
+
+  @override
+  String meetTasksOverdueDays(int n) {
+    return 'Quá hạn $n ngày';
+  }
+
+  @override
+  String meetTasksGroupCount(String label, int n) {
+    return '$label · $n';
+  }
+
+  @override
+  String meetTasksDoneToast(String title) {
+    return 'Đã xong · ghi chú họp “$title” sẽ cập nhật khi bạn mở';
+  }
+
+  @override
+  String meetTasksOpenMeeting(String title) {
+    return 'Mở ghi chú họp $title';
+  }
+
+  @override
+  String get calOfflineTitle => 'Lịch khi ngoại tuyến';
+
+  @override
+  String get calOfflineBack => 'Quay lại';
+
+  @override
+  String get calOfflineQueue => 'Hàng đợi đồng bộ';
+
+  @override
+  String get calOfflineDeletedFallback => 'Sự kiện đã xóa';
+
+  @override
+  String get calOfflineOfflineHint =>
+      'Hiện ngay trên lịch của bạn, gửi lên khi có mạng.';
+
+  @override
+  String get calOfflineSyncingHint => 'Bạn cứ dùng lịch bình thường.';
+
+  @override
+  String get calOfflineOkHint => 'Mọi thay đổi lịch đã được gửi.';
+
+  @override
+  String get calOfflineEmpty => 'Không có thay đổi lịch nào đang chờ.';
+
+  @override
+  String get calOfflineCreate => 'Tạo sự kiện (ngoại tuyến)';
+
+  @override
+  String get calOfflineWaitNetwork => 'Chờ có mạng';
+
+  @override
+  String get calOfflineSending => 'Đang gửi…';
+
+  @override
+  String get calOfflineSyncNow => 'Đồng bộ ngay';
+
+  @override
+  String get calOfflineViewOnly =>
+      'Bạn chỉ có quyền xem nên không tạo được sự kiện khi ngoại tuyến.';
+
+  @override
+  String get calOfflineFoot =>
+      'Thay đổi lưu trên máy, không mất khi tắt và mở lại app. Nếu người khác đã xóa sự kiện bạn sửa, app báo rõ và giữ nội dung của bạn.';
+
+  @override
+  String get calOfflineSyncing => 'Đang đồng bộ…';
+
+  @override
+  String get calOfflineAllSynced => 'Đã đồng bộ xong';
+
+  @override
+  String calOfflineOfflinePill(int n) {
+    return 'Ngoại tuyến · $n thay đổi chờ đồng bộ';
+  }
+
+  @override
+  String calOfflinePendingPill(int n) {
+    return '$n thay đổi chờ đồng bộ';
+  }
+
+  @override
+  String get timeSheetTitle => 'Chọn giờ';
+
+  @override
+  String get timeSheetStep => 'Bước 15 phút';
+
+  @override
+  String get timeSheetHourGroup => 'Giờ và phút';
+
+  @override
+  String get timeSheetHour => 'Giờ';
+
+  @override
+  String get timeSheetMinute => 'Phút';
+
+  @override
+  String get timeSheetEndsAfter => 'Kết thúc sau';
+
+  @override
+  String timeSheetDstGap(String picked, String actual) {
+    return 'Giờ $picked không có vào ngày này (đồng hồ nhảy giờ), sẽ lưu thành $actual.';
+  }
+
+  @override
+  String get taskDoneTitle => 'Hoàn thành công việc';
+
+  @override
+  String get taskDoneOffline =>
+      'Ngoại tuyến — đánh dấu áp dụng trên máy, đồng bộ sau';
+
+  @override
+  String get taskDoneLead =>
+      'Một công việc, hai nơi: tick ở lịch hoặc ở ghi chú đều được, nơi kia cập nhật ngay.';
+
+  @override
+  String get taskDoneCalHead => 'Trên lịch · Việc đến hạn';
+
+  @override
+  String get taskDoneNoteHead => 'Trong ghi chú sự kiện';
+
+  @override
+  String get taskDoneNoteTitle => 'Việc cần làm';
+
+  @override
+  String get taskDoneTaskTitle => 'Gửi báo giá cho Kuma';
+
+  @override
+  String get taskDoneTaskSub => '09:30 · Họp kế hoạch quý 4';
+
+  @override
+  String get taskDoneOpen => 'Chưa hoàn thành';
+
+  @override
+  String get taskDoneAssignee =>
+      'Người được giao: Linh Trần · mọi người có quyền sửa đều tick được';
+
+  @override
+  String get taskDoneViewer =>
+      'Bạn chỉ có quyền xem hoặc bình luận nên ô hoàn thành bị khóa. Người có quyền chỉnh sửa tick được, kể cả khi không phải người được giao.';
+
+  @override
+  String get taskDoneSaving => 'Đang lưu';
+
+  @override
+  String get taskDoneError =>
+      'Không lưu được, đã hoàn tác. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get taskDoneUndo => 'Hoàn tác';
+
+  @override
+  String get taskDoneHistHead => 'Lịch sử gần đây';
+
+  @override
+  String get taskDoneHistEmpty => 'Chưa có lịch sử — thử tick.';
+
+  @override
+  String get taskDoneLabHead => 'Phòng thử';
+
+  @override
+  String get taskDoneRemote => 'Hà tick ở máy khác';
+
+  @override
+  String get taskDoneFailNext => 'Lần lưu tới sẽ lỗi';
+
+  @override
+  String get taskDoneReset => 'Đặt lại công việc';
+
+  @override
+  String get taskDoneMe => 'Bạn';
+
+  @override
+  String get taskDoneHa => 'Hà';
+
+  @override
+  String taskDoneDone(String by, String at) {
+    return '$by hoàn thành lúc $at';
+  }
+
+  @override
+  String taskDoneHistDone(String n, String at) {
+    return '$n hoàn thành lúc $at';
+  }
+
+  @override
+  String taskDoneHistUndone(String n, String at) {
+    return '$n bỏ dấu lúc $at';
+  }
+
+  @override
+  String calTzDiffHours(String sign, int hours, String minutes) {
+    return '$sign$hours$minutes giờ';
+  }
+
+  @override
+  String get calColor0 => 'Xanh ngọc';
+
+  @override
+  String get calColor1 => 'Xanh dương';
+
+  @override
+  String get calColor2 => 'Tím';
+
+  @override
+  String get calColor3 => 'Hồng';
+
+  @override
+  String get calColor4 => 'Cam';
+
+  @override
+  String get calColor5 => 'Vàng';
+
+  @override
+  String get calColor6 => 'Xanh lá';
+
+  @override
+  String get calColor7 => 'Xám';
+
+  @override
+  String get dayCheckedOn => 'Bỏ đánh dấu hoàn thành';
+
+  @override
+  String get dayCheckedOff => 'Đánh dấu hoàn thành';
+
+  @override
+  String meetTasksReopenLabel(String task) {
+    return 'Mở lại việc $task';
+  }
+
+  @override
+  String meetTasksTickLabel(String task) {
+    return 'Đánh dấu xong việc $task';
+  }
+
+  @override
+  String calOfflineCacheSameYear(int m1, int m2, int year) {
+    return 'Dữ liệu đã tải trên máy: tháng $m1 – tháng $m2/$year. Ngoài khoảng này báo “chưa có dữ liệu”.';
+  }
+
+  @override
+  String calOfflineCacheDiffYear(int m1, int y1, int m2, int y2) {
+    return 'Dữ liệu đã tải trên máy: tháng $m1/$y1 – tháng $m2/$y2. Ngoài khoảng này báo “chưa có dữ liệu”.';
+  }
+
+  @override
+  String get calOfflineKindCreate => 'Tạo mới';
+
+  @override
+  String get calOfflineKindUpdate => 'Đã sửa';
+
+  @override
+  String get calOfflineKindDelete => 'Đã xóa';
+
+  @override
+  String get calOfflineStateWaiting => 'Chờ đồng bộ';
+
+  @override
+  String get calOfflineStateConflict => 'Cần gộp';
+
+  @override
+  String get calOfflineStateRejected => 'Bị từ chối';
+
+  @override
+  String calOfflineRejectedWith(String error) {
+    return 'Không áp dụng được: $error. Nội dung bạn nhập vẫn được giữ để xem hoặc sao chép.';
+  }
+
+  @override
+  String get calOfflineRejectedWithout =>
+      'Không áp dụng được. Nội dung bạn nhập vẫn được giữ để xem hoặc sao chép.';
+
+  @override
+  String timeSheetMinutes(int m) {
+    return '$m phút';
+  }
+
+  @override
+  String timeSheetHours(int h) {
+    return '$h giờ';
+  }
+
+  @override
+  String timeSheetHoursMinutes(int h, int m) {
+    return '$h giờ $m phút';
+  }
+
+  @override
+  String timeSheetSummary(String from, String to, String duration) {
+    return 'Từ $from đến $to · $duration';
+  }
+
+  @override
+  String get calDayNotLoaded =>
+      'Ngày này chưa được tải về máy. Cần mạng để xem.';
+
+  @override
+  String get calDayEmptyHint =>
+      'Ngày này còn trống — chạm một khung giờ hoặc nút + để tạo sự kiện.';
+
+  @override
+  String get calMonthHint => 'Vuốt ngang để đổi tháng · chạm ngày để xem trước';
+
+  @override
+  String calWeekNumber(int n) {
+    return 'Tuần $n';
+  }
+
+  @override
+  String get calRangeNotLoaded =>
+      'Khoảng thời gian này chưa được tải về máy. Cần mạng để xem.';
+
+  @override
+  String get calNoEventsLabel => 'không có sự kiện';
+
+  @override
+  String calEventsCount(int n) {
+    return '$n sự kiện';
+  }
+
+  @override
+  String get calNoEvents => 'Không có sự kiện';
+
+  @override
+  String get calOpenDay => 'Mở ngày';
+
+  @override
+  String get calAddEvent => 'Thêm sự kiện';
+
+  @override
+  String get calNoDataDay => 'Chưa có dữ liệu ngày này trên máy.';
+
+  @override
+  String get calEmptyAdd =>
+      'Lịch còn trống — chạm “Thêm” để tạo sự kiện đầu tiên.';
+
+  @override
+  String get calDayEmptyShort => 'Ngày này chưa có sự kiện.';
+
+  @override
+  String get calWeekNotLoaded =>
+      'Tuần này chưa được tải về máy. Cần mạng để xem.';
+
+  @override
+  String get calWeekEmpty => 'Tuần này chưa có sự kiện — chạm nút + để tạo.';
+
+  @override
+  String get calViewOnlyBadge => 'Chỉ xem';
+
+  @override
+  String get calSearch => 'Tìm sự kiện';
+
+  @override
+  String get calOfflineViewable => 'Ngoại tuyến — xem được sự kiện đã tải';
+
+  @override
+  String get calDetails => 'Chi tiết';
+
+  @override
+  String get calPrevMonth => 'Tháng trước';
+
+  @override
+  String get calNextMonth => 'Tháng sau';
+
+  @override
+  String get calViewDay => 'Ngày';
+
+  @override
+  String get calViewWeek => 'Tuần';
+
+  @override
+  String get calViewMonth => 'Tháng';
+
+  @override
+  String get calViewList => 'Danh sách';
+
+  @override
+  String get calWidget => 'Widget lịch';
+
+  @override
+  String get calGoogle => 'Lịch Google';
+
+  @override
+  String get calOfflineView => 'Xem khi ngoại tuyến';
+
+  @override
+  String calConflictUpdated(String message) {
+    return '$message. Đã cập nhật theo bản mới.';
+  }
+
+  @override
+  String get calDuplicate => 'Nhân bản';
+
+  @override
+  String get taskDoneDocTitle => 'Họp kế hoạch quý 4';
 }

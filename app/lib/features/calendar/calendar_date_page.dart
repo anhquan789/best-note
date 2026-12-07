@@ -19,12 +19,11 @@ import '../../data/providers/calendar_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
 import '../../data/repositories/tasks_repository.dart';
-import 'calendar_strings.dart';
 import 'event_paths.dart';
-import 'day_page_strings.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'widgets/day_tasks.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-DAY-CANVAS — một ngày: dải tuần (chấm sự kiện/việc), tóm tắt, ghi chú hằng ngày, việc đến hạn (quá hạn, đặt giờ, đánh dấu xong)
 /// và sự kiện theo dòng thời gian (việc có giờ xen vào, đường "bây giờ", sự kiện đã qua mờ đi, nhãn "Đang diễn ra").
@@ -71,9 +70,9 @@ class _DateViewState extends ConsumerState<_DateView> {
     final choice = await showMenu<String>(
       context: context,
       color: t.surface,
-      position: const RelativeRect.fromLTRB(100, 110, 8, 0),
+      position: RelativeRect.fromLTRB(100, 110, 8, 0),
       items: [
-        for (final (id, icon, label) in const [('month', 'grid', DayPageStrings.monthView), ('list', 'list', DayPageStrings.listView)])
+        for (final (id, icon, label) in [('month', 'grid', context.l10n.dayMonthView), ('list', 'list', context.l10n.dayListView)])
           PopupMenuItem<String>(value: id, height: AppTokens.touch, child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: ts(t.ink, 16, w: FontWeight.w600))])),
       ],
     );
@@ -86,9 +85,9 @@ class _DateViewState extends ConsumerState<_DateView> {
     final choice = await showMenu<String>(
       context: context,
       color: t.surface,
-      position: const RelativeRect.fromLTRB(100, 560, 16, 0),
+      position: RelativeRect.fromLTRB(100, 560, 16, 0),
       items: [
-        for (final (id, icon, label) in const [('event', 'calendar', DayPageStrings.newEvent), ('daily', 'note', DayPageStrings.dailyNote), ('task', 'user_plus', DayPageStrings.newTask)])
+        for (final (id, icon, label) in [('event', 'calendar', context.l10n.dayNewEvent), ('daily', 'note', context.l10n.dayDailyNote), ('task', 'user_plus', context.l10n.dayNewTask)])
           PopupMenuItem<String>(value: id, height: AppTokens.touch, child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: ts(t.ink, 16, w: FontWeight.w600))])),
       ],
     );
@@ -97,7 +96,7 @@ class _DateViewState extends ConsumerState<_DateView> {
       case 'event':
         await showQuickEvent(context, day: _day);
       case 'daily':
-        _toast(DayPageStrings.dailySoon);
+        _toast(context.l10n.dayDailySoon);
       case 'task':
         await showAddTask(context, _day);
     }
@@ -123,12 +122,12 @@ class _DateViewState extends ConsumerState<_DateView> {
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
-          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: CalendarStrings.noAccessTitle, text: CalendarStrings.noAccessText)
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: context.l10n.calNoAccessTitle, text: context.l10n.calNoAccessText)
           : StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: CalendarStrings.errorTitle,
-              text: e is CalendarException ? e.message : CalendarStrings.errorFallback,
-              actions: [PillButton(label: CalendarStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+              title: context.l10n.calErrorTitle,
+              text: e is CalendarException ? e.message : context.l10n.calErrorFallback,
+              actions: [PillButton(label: context.l10n.calRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             );
     }
 
@@ -149,33 +148,33 @@ class _DateViewState extends ConsumerState<_DateView> {
               constraints: const BoxConstraints(minHeight: 56),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
               child: Row(children: [
-                if (context.canPop()) _IconButton(icon: 'arrow_left', label: DayPageStrings.back, onTap: () => context.pop()),
+                if (context.canPop()) _IconButton(icon: 'arrow_left', label: context.l10n.dayBack, onTap: () => context.pop()),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
-                    child: Semantics(header: true, child: Text('${labels.dayLabel(_day)}${isToday ? ' · ${DayPageStrings.today}' : ''}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.2))),
+                    child: Semantics(header: true, child: Text('${labels.dayLabel(_day)}${isToday ? ' · ${context.l10n.dayToday}' : ''}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.2))),
                   ),
                 ),
-                _IconButton(icon: 'chevron_l', label: DayPageStrings.prevDay, onTap: () => _shift(-1)),
-                _IconButton(icon: 'chevron_r', label: DayPageStrings.nextDay, onTap: () => _shift(1)),
-                _IconButton(icon: 'more_v', label: DayPageStrings.more, onTap: _more),
+                _IconButton(icon: 'chevron_l', label: context.l10n.dayPrevDay, onTap: () => _shift(-1)),
+                _IconButton(icon: 'chevron_r', label: context.l10n.dayNextDay, onTap: () => _shift(1)),
+                _IconButton(icon: 'more_v', label: context.l10n.dayMore, onTap: _more),
               ]),
             ),
-            if (offline) CalendarOfflineBanner(onDetails: () => _toast(CalendarStrings.offlineDetailsSoon)),
+            if (offline) CalendarOfflineBanner(onDetails: () => _toast(context.l10n.calOfflineDetailsSoon)),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               _Week(day: _day, today: today, firstDay: firstDay, labels: labels, index: index, taskIndex: taskIndex, onSelect: (d) => setState(() => _day = d)),
               Padding(
                 padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s2, AppTokens.s1),
                 child: Row(children: [
-                  Expanded(child: Text(DayPageStrings.summary(events.length, open, dayTasks.length), style: ts(t.ink2, 14, w: FontWeight.w600))),
-                  if (!isToday) PillButton(label: DayPageStrings.today, kind: BtnKind.tonal, leading: 'calendar', expand: false, onTap: () => setState(() => _day = today)),
+                  Expanded(child: Text(context.l10n.daySummary(events.length, open, dayTasks.length), style: ts(t.ink2, 14, w: FontWeight.w600))),
+                  if (!isToday) PillButton(label: context.l10n.dayToday, kind: BtnKind.tonal, leading: 'calendar', expand: false, onTap: () => setState(() => _day = today)),
                 ]),
               ),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.d96),
-                  child: _Main(day: _day, today: today, nowMinutes: now.hour * 60 + now.minute, labels: labels, events: events, tasks: tasks, dayTasks: dayTasks, overdue: overdue, overdueTotal: overdueTotal, canEdit: canEdit, onDaily: () => _toast(DayPageStrings.dailySoon)),
+                  child: _Main(day: _day, today: today, nowMinutes: now.hour * 60 + now.minute, labels: labels, events: events, tasks: tasks, dayTasks: dayTasks, overdue: overdue, overdueTotal: overdueTotal, canEdit: canEdit, onDaily: () => _toast(context.l10n.dayDailySoon)),
                 ),
               ),
             ],
@@ -186,7 +185,7 @@ class _DateViewState extends ConsumerState<_DateView> {
               bottom: AppTokens.s4,
               child: Semantics(
                 button: true,
-                label: DayPageStrings.addToDay,
+                label: context.l10n.dayAddToDay,
                 child: GestureDetector(
                   onTap: _add,
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
@@ -360,17 +359,17 @@ class _Main extends ConsumerWidget {
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _SectionHeader(
-        title: DayPageStrings.dailyNote,
+        title: context.l10n.dayDailyNote,
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('users', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(DayPageStrings.shared, style: ts(t.ink2, 12, w: FontWeight.w700))]),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('users', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(context.l10n.dayShared, style: ts(t.ink2, 12, w: FontWeight.w700))]),
         ),
       ),
       // TODO(M4): ghi chú hằng ngày thật; hiện luôn là trạng thái "chưa có".
       Semantics(
         button: true,
-        label: DayPageStrings.dailyNone(labels.dayMonth(day)),
+        label: context.l10n.dayDailyNone(labels.dayMonth(day)),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: canEdit ? onDaily : null,
@@ -378,32 +377,32 @@ class _Main extends ConsumerWidget {
             constraints: const BoxConstraints(minHeight: 64),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: 1.5)),
-            child: Row(children: [AppIcon('plus', color: t.ink3), const SizedBox(width: AppTokens.s3), Expanded(child: Text(DayPageStrings.dailyNone(labels.dayMonth(day)), style: ts(t.ink3, 16, w: FontWeight.w700)))]),
+            child: Row(children: [AppIcon('plus', color: t.ink3), const SizedBox(width: AppTokens.s3), Expanded(child: Text(context.l10n.dayDailyNone(labels.dayMonth(day)), style: ts(t.ink3, 16, w: FontWeight.w700)))]),
           ),
         ),
       ),
-      _SectionHeader(title: DayPageStrings.tasksDue, trailing: Text('$doneCount/${dayTasks.length}', style: ts(t.ink3, 14, w: FontWeight.w700))),
+      _SectionHeader(title: context.l10n.dayTasksDue, trailing: Text('$doneCount/${dayTasks.length}', style: ts(t.ink3, 14, w: FontWeight.w700))),
       if (tasks.hasError && !tasks.hasValue)
         StateBlock(
           art: const ToneArt(icon: 'alert', tone: NoteTone.danger, size: 72),
-          title: DayPageStrings.tasksFailedTitle,
-          text: tasks.error is TaskException ? (tasks.error! as TaskException).message : CalendarStrings.errorFallback,
-          actions: [PillButton(label: DayPageStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tasksProvider))],
+          title: context.l10n.dayTasksFailedTitle,
+          text: tasks.error is TaskException ? (tasks.error! as TaskException).message : context.l10n.calErrorFallback,
+          actions: [PillButton(label: context.l10n.dayRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tasksProvider))],
         )
       else if (tasks.isLoading && !tasks.hasValue)
         const NotesSkeleton()
       else
         paper([
           if (overdue.isNotEmpty) ...[
-            Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(DayPageStrings.overdue.toUpperCase(), style: ts(t.danger, 12, w: FontWeight.w800))),
+            Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.dayOverdue.toUpperCase(), style: ts(t.danger, 12, w: FontWeight.w800))),
             for (final x in overdue) TaskLine(task: x, labels: labels, canEdit: canEdit, overdue: true),
-            if (overdueTotal > overdue.length) Padding(padding: const EdgeInsets.only(left: AppTokens.s3, bottom: AppTokens.s2), child: Text(DayPageStrings.overdueMore(overdueTotal - overdue.length), style: ts(t.danger, 12))),
+            if (overdueTotal > overdue.length) Padding(padding: const EdgeInsets.only(left: AppTokens.s3, bottom: AppTokens.s2), child: Text(context.l10n.dayOverdueMore(overdueTotal - overdue.length), style: ts(t.danger, 12))),
           ],
           if (dayTasks.isEmpty && overdue.isEmpty)
-            Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Column(children: [AppIcon('check', size: 32, color: t.ink3), const SizedBox(height: AppTokens.s2), Text(DayPageStrings.noTasks, textAlign: TextAlign.center, style: ts(t.ink3, 14))])),
+            Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Column(children: [AppIcon('check', size: 32, color: t.ink3), const SizedBox(height: AppTokens.s2), Text(context.l10n.dayNoTasks, textAlign: TextAlign.center, style: ts(t.ink3, 14))])),
           for (final x in untimed) TaskLine(task: x, labels: labels, canEdit: canEdit),
         ]),
-      _SectionHeader(title: DayPageStrings.events),
+      _SectionHeader(title: context.l10n.dayEvents),
       if (allDay.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: AppTokens.s2),
@@ -411,7 +410,7 @@ class _Main extends ConsumerWidget {
             for (final e in allDay)
               Semantics(
                 button: true,
-                label: '${e.title}, ${DayPageStrings.allDay.toLowerCase()}',
+                label: '${e.title}, ${context.l10n.dayAllDay.toLowerCase()}',
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.push(eventPathOf(e)),
@@ -419,14 +418,14 @@ class _Main extends ConsumerWidget {
                     constraints: const BoxConstraints(minHeight: 44),
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                     decoration: BoxDecoration(color: Color.alphaBlend(palette[e.colorIndex % palette.length].withValues(alpha: .22), t.surface), borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [Text('${DayPageStrings.allDay} · ', style: ts(t.ink3, 12, w: FontWeight.w700)), Flexible(child: Text(e.title, style: ts(t.ink, 14, w: FontWeight.w700)))]),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [Text('${context.l10n.dayAllDay} · ', style: ts(t.ink3, 12, w: FontWeight.w700)), Flexible(child: Text(e.title, style: ts(t.ink, 14, w: FontWeight.w700)))]),
                   ),
                 ),
               ),
           ]),
         ),
       if (events.isEmpty && timed.isEmpty)
-        Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(DayPageStrings.noEvents, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
+        Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(context.l10n.dayNoEvents, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
       else
         ...rows,
     ]);
@@ -459,7 +458,7 @@ class _TimelineEvent extends StatelessWidget {
       opacity: past ? .62 : 1,
       child: Semantics(
         button: true,
-        label: '${e.title}, $range${live ? ', ${DayPageStrings.live.toLowerCase()}' : ''}',
+        label: '${e.title}, $range${live ? ', ${context.l10n.dayLive.toLowerCase()}' : ''}',
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => context.push(eventPathOf(e)),
@@ -481,7 +480,7 @@ class _TimelineEvent extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
                           decoration: BoxDecoration(color: t.danger, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                          child: Text(DayPageStrings.live, style: ts(t.onColor, 12, w: FontWeight.w800)),
+                          child: Text(context.l10n.dayLive, style: ts(t.onColor, 12, w: FontWeight.w800)),
                         ),
                     ]),
                   ]),

@@ -14,7 +14,8 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
-import 'calendar_strings.dart';
+import '../../l10n/l10n.dart';
+import 'calendar_l10n.dart';
 
 /// SCR-CAL-QUICK — sheet tạo sự kiện nhanh: gõ tự nhiên ("Họp 3pm mai"), app hiểu ngày và giờ, chọn thời lượng rồi Lưu.
 /// [day] là ngày đang xem (mặc định khi câu gõ không nói ngày). Người chỉ xem thấy thông báo không có quyền.
@@ -103,6 +104,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   }
 
   Future<void> _save() async {
+    final l10n = context.l10n;
     final p = _parsed;
     final err = validateEventTitle(p.title);
     if (err != null) {
@@ -122,7 +124,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       ref.read(hapticsProvider).success();
       widget.messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? CalendarStrings.quickSavedOffline() : CalendarStrings.quickCreated(saved.title))));
+        ..showSnackBar(SnackBar(content: Text(offline ? l10n.calQuickSavedOffline : l10n.calQuickCreated(saved.title))));
       if (mounted) Navigator.of(context).pop();
     } on CalendarException catch (e) {
       if (mounted) {
@@ -171,17 +173,17 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
           const SizedBox(height: AppTokens.s3),
-          Text(CalendarStrings.quickTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
+          Text(context.l10n.calQuickTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s3),
-          if (offline) ...[NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.quickOffline), const SizedBox(height: AppTokens.s3)],
+          if (offline) ...[NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.calQuickOffline), const SizedBox(height: AppTokens.s3)],
           if (!canEdit)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s3), Expanded(child: Text(CalendarStrings.quickLocked, style: ts(t.ink2, 14, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s3), Expanded(child: Text(context.l10n.calQuickLocked, style: ts(t.ink2, 14, h: 1.4)))]),
             )
           else ...[
-            Text(CalendarStrings.quickField, style: ts(t.ink2, 14, w: FontWeight.w600)),
+            Text(context.l10n.calQuickField, style: ts(t.ink2, 14, w: FontWeight.w600)),
             const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: 52),
@@ -195,14 +197,14 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _save(),
                 style: ts(t.ink, 16),
-                decoration: InputDecoration.collapsed(hintText: CalendarStrings.quickHint, hintStyle: ts(t.ink3, 16)),
+                decoration: InputDecoration.collapsed(hintText: context.l10n.calQuickHint, hintStyle: ts(t.ink3, 16)),
               ),
             ),
             if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, 12))),
-            const SizedBox(height: AppTokens.s2),
+            SizedBox(height: AppTokens.s2),
             Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text(CalendarStrings.quickTry, style: ts(t.ink3, 12)),
-              for (final ex in const [CalendarStrings.quickExample1, CalendarStrings.quickExample2])
+              Text(context.l10n.calQuickTry, style: ts(t.ink3, 12)),
+              for (final ex in [context.l10n.calQuickExample1, context.l10n.calQuickExample2])
                 Semantics(
                   button: true,
                   label: ex,
@@ -216,12 +218,12 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
             const SizedBox(height: AppTokens.s1),
             Wrap(spacing: 8, runSpacing: 8, children: [
               chip(p.hasDay && !_dayOverride ? 'sparkle' : 'calendar', '${labels.dayLabel(date)}${rel.isEmpty ? '' : ' · $rel'}', _cycleDay, parsed: p.hasDay && !_dayOverride, label: labels.dayLabel(date)),
-              chip(p.hasTime ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', () => setState(() => _note = CalendarStrings.quickTimeSoon), parsed: p.hasTime),
-              chip('globe', ref.watch(viewerTzProvider), () => setState(() => _note = CalendarStrings.quickTimeSoon)),
+              chip(p.hasTime ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', () => setState(() => _note = context.l10n.calQuickTimeSoon), parsed: p.hasTime),
+              chip('globe', ref.watch(viewerTzProvider), () => setState(() => _note = context.l10n.calQuickTimeSoon)),
             ]),
             if (_note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(_note!, style: ts(t.ink3, 12))),
             const SizedBox(height: AppTokens.s4),
-            Text(CalendarStrings.quickEndsAfter, style: ts(t.ink2, 14, w: FontWeight.w600)),
+            Text(context.l10n.calQuickEndsAfter, style: ts(t.ink2, 14, w: FontWeight.w600)),
             const SizedBox(height: AppTokens.s2),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final m in _durations)
@@ -237,7 +239,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                       decoration: BoxDecoration(color: _duration == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: _duration == m ? Border.all(color: t.primary) : null),
                       // widthFactor: 1 giữ chip ôm sát chữ (Container có alignment sẽ giãn hết bề ngang trong Wrap).
-                      child: Center(widthFactor: 1, child: Text(CalendarStrings.durationLabel(m), style: ts(_duration == m ? t.primary : t.ink, 14, w: FontWeight.w600))),
+                      child: Center(widthFactor: 1, child: Text(calendarDurationLabel(m), style: ts(_duration == m ? t.primary : t.ink, 14, w: FontWeight.w600))),
                     ),
                   ),
                 ),
@@ -245,8 +247,8 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
           ],
           const SizedBox(height: AppTokens.s5),
           Row(children: [
-            Expanded(child: PillButton(label: CalendarStrings.quickMore, kind: BtnKind.outline, onTap: canEdit && !_busy ? () => setState(() => _note = CalendarStrings.quickDetailSoon) : null)),
-            if (canEdit) ...[const SizedBox(width: AppTokens.s3), Expanded(child: PillButton(label: _busy ? '…' : CalendarStrings.quickSave, leading: _busy ? null : 'check', onTap: _busy ? null : _save))],
+            Expanded(child: PillButton(label: context.l10n.calQuickMore, kind: BtnKind.outline, onTap: canEdit && !_busy ? () => setState(() => _note = context.l10n.calQuickDetailSoon) : null)),
+            if (canEdit) ...[const SizedBox(width: AppTokens.s3), Expanded(child: PillButton(label: _busy ? '…' : context.l10n.calQuickSave, leading: _busy ? null : 'check', onTap: _busy ? null : _save))],
           ]),
         ]),
       ),

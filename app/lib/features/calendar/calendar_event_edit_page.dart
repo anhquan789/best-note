@@ -24,7 +24,6 @@ import '../../data/reminders/reminder.dart';
 import '../../data/providers/reminder_providers.dart';
 import '../../data/calendar/repeat_draft.dart';
 import '../../data/calendar/time_steps.dart';
-import 'calendar_strings.dart';
 import 'color_sheet.dart';
 import 'time_sheet.dart';
 import 'invitees_sheet.dart';
@@ -35,6 +34,8 @@ import 'repeat_sheet.dart';
 import 'timezone_sheet.dart';
 import 'scope_chooser.dart';
 import 'repeat_text.dart';
+import '../../l10n/l10n.dart';
+import 'calendar_l10n.dart';
 
 /// SCR-CAL-EDIT — sửa sự kiện: tên, cả ngày, ngày, giờ bắt đầu/kết thúc (theo múi giờ của bạn), màu. Hỏi trước khi bỏ thay đổi.
 /// TODO(M4): múi giờ của sự kiện, lặp (và hộp thoại phạm vi), người tham gia, địa điểm, lời nhắc, tạo ghi chú sự kiện.
@@ -58,9 +59,9 @@ class CalendarEventEditPage extends ConsumerWidget {
             ? const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton())
             : StateBlock(
                 art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-                title: CalendarStrings.eventOpenError,
-                text: CalendarStrings.eventNotFound,
-                actions: [PillButton(label: CalendarStrings.back, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
+                title: context.l10n.calEventOpenError,
+                text: context.l10n.calEventNotFound,
+                actions: [PillButton(label: context.l10n.calBack, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
               ),
       ),
     );
@@ -199,7 +200,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   /// SCR-CAL-COLOR: bảng chọn màu có tên và hình.
   Future<void> _pickColor() async {
     final labels = ref.read(calendarLabelsProvider);
-    final c = await showColorSheet(context, current: _color, canEdit: true, title: _title.text.trim().isEmpty ? CalendarStrings.noTitle : _title.text.trim(), rangeText: _allDay ? CalendarStrings.allDayLabel : '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, _end ~/ 60, _end % 60))}');
+    final c = await showColorSheet(context, current: _color, canEdit: true, title: _title.text.trim().isEmpty ? context.l10n.calNoTitle : _title.text.trim(), rangeText: _allDay ? context.l10n.calAllDayLabel : '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, _end ~/ 60, _end % 60))}');
     if (c != null && mounted) setState(() => _color = c);
   }
 
@@ -241,6 +242,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   }
 
   Future<void> _commit() async {
+    final l10n = context.l10n;
     final container = ProviderScope.containerOf(context);
     final messenger = ScaffoldMessenger.of(context);
     final offline = ref.read(offlineProvider);
@@ -258,7 +260,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
       container.read(hapticsProvider).success();
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? CalendarStrings.quickSavedOffline() : CalendarStrings.savedChanges)));
+        ..showSnackBar(SnackBar(content: Text(offline ? l10n.calQuickSavedOffline : l10n.calSavedChanges)));
       if (mounted) {
         _snapshotSaved = true;
         context.pop();
@@ -284,15 +286,15 @@ class _EditFormState extends ConsumerState<_EditForm> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Semantics(header: true, child: Text(CalendarStrings.conflictTitle, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(ctx.l10n.calConflictTitle, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s2),
-            Text(CalendarStrings.conflictText(remote.title), style: ts(t.ink2, 16, h: 1.5)),
+            Text(ctx.l10n.calConflictText(remote.title), style: ts(t.ink2, 16, h: 1.5)),
             const SizedBox(height: AppTokens.s5),
-            PillButton(label: CalendarStrings.keepMine, onTap: () => Navigator.of(ctx).pop(true)),
+            PillButton(label: ctx.l10n.calKeepMine, onTap: () => Navigator.of(ctx).pop(true)),
             const SizedBox(height: AppTokens.s2),
-            PillButton(label: CalendarStrings.useRemote, kind: BtnKind.tonal, onTap: () => Navigator.of(ctx).pop(false)),
+            PillButton(label: ctx.l10n.calUseRemote, kind: BtnKind.tonal, onTap: () => Navigator.of(ctx).pop(false)),
             const SizedBox(height: AppTokens.s2),
-            PillButton(label: CalendarStrings.later, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop()),
+            PillButton(label: ctx.l10n.calLater, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop()),
           ]),
         ),
       ),
@@ -330,13 +332,13 @@ class _EditFormState extends ConsumerState<_EditForm> {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Semantics(header: true, child: Text(CalendarStrings.discardTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(ctx.l10n.calDiscardTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s2),
-            Text(CalendarStrings.discardText, style: ts(t.ink2, 16, h: 1.5)),
+            Text(ctx.l10n.calDiscardText, style: ts(t.ink2, 16, h: 1.5)),
             const SizedBox(height: AppTokens.s5),
-            PillButton(label: CalendarStrings.keepEditing, onTap: () => Navigator.of(ctx).pop(false)),
+            PillButton(label: ctx.l10n.calKeepEditing, onTap: () => Navigator.of(ctx).pop(false)),
             const SizedBox(height: AppTokens.s2),
-            PillButton(label: CalendarStrings.discard, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(ctx).pop(true)),
+            PillButton(label: ctx.l10n.calDiscard, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(ctx).pop(true)),
           ]),
         ),
       ),
@@ -397,17 +399,17 @@ class _EditFormState extends ConsumerState<_EditForm> {
               constraints: const BoxConstraints(minHeight: 56),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
               child: Row(children: [
-                Semantics(button: true, label: CalendarStrings.close, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => Navigator.of(context).maybePop(), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink))))),
-                Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(CalendarStrings.editTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
-                if (canEdit) PillButton(label: CalendarStrings.quickSave, kind: BtnKind.text, expand: false, onTap: _busy ? null : _save),
+                Semantics(button: true, label: context.l10n.calClose, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => Navigator.of(context).maybePop(), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink))))),
+                Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.calEditTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
+                if (canEdit) PillButton(label: context.l10n.calQuickSave, kind: BtnKind.text, expand: false, onTap: _busy ? null : _save),
               ]),
             ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.quickOffline)),
-                  if (!canEdit) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(icon: 'lock', text: CalendarStrings.editLocked)),
+                  if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.calQuickOffline)),
+                  if (!canEdit) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(icon: 'lock', text: context.l10n.calEditLocked)),
                   if (_failure != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!)),
                   Container(
                     constraints: const BoxConstraints(minHeight: 52),
@@ -419,7 +421,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                       enabled: canEdit && !_busy,
                       textInputAction: TextInputAction.done,
                       style: ts(t.ink, 18, w: FontWeight.w600),
-                      decoration: InputDecoration.collapsed(hintText: CalendarStrings.eventName, hintStyle: ts(t.ink3, 18)),
+                      decoration: InputDecoration.collapsed(hintText: context.l10n.calEventName, hintStyle: ts(t.ink3, 18)),
                     ),
                   ),
                   if (_titleError != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_titleError!, style: ts(t.danger, 12))),
@@ -431,7 +433,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                         Semantics(
                           toggled: _allDay,
-                          label: CalendarStrings.allDayLabel,
+                          label: context.l10n.calAllDayLabel,
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: canEdit && !_busy ? () => setState(() => _allDay = !_allDay) : null,
@@ -441,17 +443,17 @@ class _EditFormState extends ConsumerState<_EditForm> {
                               child: Row(children: [
                                 AppIcon('calendar', color: t.ink3),
                                 const SizedBox(width: AppTokens.s3),
-                                Expanded(child: Text(CalendarStrings.allDayLabel, style: ts(t.ink, 16, w: FontWeight.w700))),
+                                Expanded(child: Text(context.l10n.calAllDayLabel, style: ts(t.ink, 16, w: FontWeight.w700))),
                                 ExcludeSemantics(child: IgnorePointer(child: Switch(value: _allDay, onChanged: (_) {}))),
                               ]),
                             ),
                           ),
                         ),
-                        row(label: CalendarStrings.date, trailing: chip(labels.dayLabel(_date)), onTap: canEdit && !_busy ? _pickDate : null),
+                        row(label: context.l10n.calDate, trailing: chip(labels.dayLabel(_date)), onTap: canEdit && !_busy ? _pickDate : null),
                         if (!_allDay) ...[
-                          row(label: CalendarStrings.starts, trailing: chip(hm(_start)), onTap: canEdit && !_busy ? () => _pickTime(start: true) : null),
+                          row(label: context.l10n.calStarts, trailing: chip(hm(_start)), onTap: canEdit && !_busy ? () => _pickTime(start: true) : null),
                           row(
-                            label: CalendarStrings.ends,
+                            label: context.l10n.calEnds,
                             trailing: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, children: [
                               chip(hm(_end), err: _rangeBad),
                               if (_endDayOffset > 0) Text('+$_endDayOffset', style: ts(t.ink3, 14, w: FontWeight.w700)),
@@ -459,16 +461,16 @@ class _EditFormState extends ConsumerState<_EditForm> {
                             ]),
                             onTap: canEdit && !_busy ? () => _pickTime(start: false) : null,
                           ),
-                          if (_rangeBad) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3), child: Text(CalendarStrings.endAfterStart, style: ts(t.danger, 12))),
+                          if (_rangeBad) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3), child: Text(context.l10n.calEndAfterStart, style: ts(t.danger, 12))),
                         ],
                         if (!_allDay && !widget.event.isRecurring)
                           row(
-                            label: CalendarStrings.eventTimeZone,
+                            label: context.l10n.calEventTimeZone,
                             trailing: Text(_tzName(_eventTz), key: const Key('edit-tz-summary'), style: ts(t.ink, 16, w: FontWeight.w600)),
                             onTap: _busy ? null : _pickTz,
                           ),
                         row(
-                          label: CalendarStrings.repeatTitle,
+                          label: context.l10n.calRepeatTitle,
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             AppIcon.sm('repeat', color: t.ink3),
                             const SizedBox(width: AppTokens.s2),
@@ -477,33 +479,33 @@ class _EditFormState extends ConsumerState<_EditForm> {
                           onTap: _busy ? null : _pickRepeat,
                         ),
                         row(
-                          label: CalendarStrings.eventReminders,
+                          label: context.l10n.calEventReminders,
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             AppIcon.sm('bell', color: t.ink3),
                             const SizedBox(width: AppTokens.s2),
-                            Flexible(child: Text(!remindersAvailable ? CalendarStrings.remindersUnavailable : (_reminders.isEmpty ? CalendarStrings.noReminders : _reminders.map(reminderLabel).join(', ')), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty || !remindersAvailable ? t.ink3 : t.ink, 16, w: FontWeight.w600))),
+                            Flexible(child: Text(!remindersAvailable ? context.l10n.calRemindersUnavailable : (_reminders.isEmpty ? context.l10n.calNoReminders : _reminders.map(reminderLabel).join(', ')), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty || !remindersAvailable ? t.ink3 : t.ink, 16, w: FontWeight.w600))),
                           ]),
                           onTap: _busy ? null : _pickReminders,
                         ),
                         row(
-                          label: CalendarStrings.eventLocation,
-                          trailing: Text(_location.trim().isEmpty ? CalendarStrings.noneYet : _location.trim(), key: const Key('edit-location-summary'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(_location.trim().isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
+                          label: context.l10n.calEventLocation,
+                          trailing: Text(_location.trim().isEmpty ? context.l10n.calNoneYet : _location.trim(), key: const Key('edit-location-summary'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(_location.trim().isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
                           onTap: _busy ? null : _pickLocation,
                         ),
                         row(
-                          label: CalendarStrings.eventAttendees,
-                          trailing: Text(_attendees.isEmpty ? CalendarStrings.noInvitees : CalendarStrings.peopleCount(_attendees.length), key: const Key('edit-attendees-summary'), style: ts(_attendees.isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
+                          label: context.l10n.calEventAttendees,
+                          trailing: Text(_attendees.isEmpty ? context.l10n.calNoInvitees : context.l10n.calPeopleCount(_attendees.length), key: const Key('edit-attendees-summary'), style: ts(_attendees.isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
                           onTap: _busy ? null : _pickAttendees,
                         ),
                       ]),
                     ),
                   ),
                   const SizedBox(height: AppTokens.s4),
-                  Text(CalendarStrings.color, style: ts(t.ink2, 14, w: FontWeight.w600)),
+                  Text(context.l10n.calColor, style: ts(t.ink2, 14, w: FontWeight.w600)),
                   const SizedBox(height: AppTokens.s2),
                   Semantics(
                     button: true,
-                    label: '${CalendarStrings.color}: ${CalendarStrings.colorNames[_color % CalendarStrings.colorNames.length]}',
+                    label: '${context.l10n.calColor}: ${context.l10n.calColorNames[_color % context.l10n.calColorNames.length]}',
                     excludeSemantics: true,
                     child: GestureDetector(
                       key: const Key('edit-color-row'),
@@ -514,9 +516,9 @@ class _EditFormState extends ConsumerState<_EditForm> {
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
                         child: Row(children: [
-                          Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[_color % palette.length], shape: BoxShape.circle), child: Text(CalendarStrings.colorGlyphs[_color % CalendarStrings.colorGlyphs.length], style: ts(t.onColor, 14, w: FontWeight.w800))),
+                          Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[_color % palette.length], shape: BoxShape.circle), child: Text(calendarColorGlyphs[_color % calendarColorGlyphs.length], style: ts(t.onColor, 14, w: FontWeight.w800))),
                           const SizedBox(width: AppTokens.s3),
-                          Expanded(child: Text(CalendarStrings.colorNames[_color % CalendarStrings.colorNames.length], key: const Key('edit-color-summary'), style: ts(t.ink, 16, w: FontWeight.w600))),
+                          Expanded(child: Text(context.l10n.calColorNames[_color % context.l10n.calColorNames.length], key: const Key('edit-color-summary'), style: ts(t.ink, 16, w: FontWeight.w600))),
                           AppIcon.sm('chevron_r', color: t.ink3),
                         ]),
                       ),
@@ -529,7 +531,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
               Container(
                 padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3 + MediaQuery.paddingOf(context).bottom),
                 decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
-                child: PillButton(label: _busy ? '…' : CalendarStrings.saveEvent, leading: _busy ? null : 'check', onTap: _busy || _rangeBad ? null : _save),
+                child: PillButton(label: _busy ? '…' : context.l10n.calSaveEvent, leading: _busy ? null : 'check', onTap: _busy || _rangeBad ? null : _save),
               ),
           ]),
         ),

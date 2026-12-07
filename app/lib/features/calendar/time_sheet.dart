@@ -6,8 +6,8 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
 import '../../data/calendar/time_steps.dart';
-import 'calendar_strings.dart';
-import 'time_sheet_strings.dart';
+import '../../l10n/l10n.dart';
+import 'calendar_l10n.dart';
 
 String _hm(int minutes) => '${(minutes ~/ 60).toString().padLeft(2, '0')}:${(minutes % 60).toString().padLeft(2, '0')}';
 
@@ -54,46 +54,46 @@ class _TimeSheetState extends State<TimeSheet> {
     for (final v in [_r.start, _r.end]) {
       final eff = effectiveWallMinutes(widget.day, v, widget.zone);
       if (eff != v) {
-        dst = TimeSheetStrings.dstGap(_hm(v), _hm(eff));
+        dst = context.l10n.timeSheetDstGap(_hm(v), _hm(eff));
         break;
       }
     }
     return SheetFrame(
-      title: TimeSheetStrings.title,
+      title: context.l10n.timeSheetTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
           padding: const EdgeInsets.only(bottom: AppTokens.s3),
-          child: Row(children: [AppIcon.sm('clock', color: t.ink3), const SizedBox(width: AppTokens.s2), Text(TimeSheetStrings.step, style: ts(t.ink3, 12, w: FontWeight.w700))]),
+          child: Row(children: [AppIcon.sm('clock', color: t.ink3), const SizedBox(width: AppTokens.s2), Text(context.l10n.timeSheetStep, style: ts(t.ink3, 12, w: FontWeight.w700))]),
         ),
         Row(children: [
-          Expanded(child: _Which(k: 'time-which-start', label: CalendarStrings.starts, value: _hm(_r.start), on: !_end, onTap: () => setState(() => _end = false))),
+          Expanded(child: _Which(k: 'time-which-start', label: context.l10n.calStarts, value: _hm(_r.start), on: !_end, onTap: () => setState(() => _end = false))),
           const SizedBox(width: AppTokens.s2),
-          Expanded(child: _Which(k: 'time-which-end', label: CalendarStrings.ends, value: _hm(_r.end), on: _end, onTap: () => setState(() => _end = true))),
+          Expanded(child: _Which(k: 'time-which-end', label: context.l10n.calEnds, value: _hm(_r.end), on: _end, onTap: () => setState(() => _end = true))),
         ]),
         const SizedBox(height: AppTokens.s3),
         Semantics(
           container: true,
-          label: TimeSheetStrings.hourGroup,
+          label: context.l10n.timeSheetHourGroup,
           child: Row(children: [
-            Expanded(child: _Wheel(label: TimeSheetStrings.hour, prefix: 'hour', items: [for (var i = 0; i < 24; i++) i.toString().padLeft(2, '0')], selected: h, enabled: widget.canEdit, onPick: (i) => _set(i * 60 + m))),
+            Expanded(child: _Wheel(label: context.l10n.timeSheetHour, prefix: 'hour', items: [for (var i = 0; i < 24; i++) i.toString().padLeft(2, '0')], selected: h, enabled: widget.canEdit, onPick: (i) => _set(i * 60 + m))),
             Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(':', style: ts(t.ink, 22, w: FontWeight.w800))),
-            Expanded(child: _Wheel(label: TimeSheetStrings.minute, prefix: 'min', items: const ['00', '15', '30', '45'], selected: (m / timeStepMinutes).round().clamp(0, 3), enabled: widget.canEdit, onPick: (i) => _set(h * 60 + i * timeStepMinutes))),
+            Expanded(child: _Wheel(label: context.l10n.timeSheetMinute, prefix: 'min', items: const ['00', '15', '30', '45'], selected: (m / timeStepMinutes).round().clamp(0, 3), enabled: widget.canEdit, onPick: (i) => _set(h * 60 + i * timeStepMinutes))),
           ]),
         ),
         if (_end && widget.canEdit) ...[
           const SizedBox(height: AppTokens.s3),
-          Text(TimeSheetStrings.endsAfter, style: ts(t.ink3, 12, w: FontWeight.w700)),
+          Text(context.l10n.timeSheetEndsAfter, style: ts(t.ink3, 12, w: FontWeight.w700)),
           const SizedBox(height: AppTokens.s2),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            for (final d in TimeSheetStrings.durations)
-              _Chip(k: 'dur-$d', label: TimeSheetStrings.duration(d), on: _r.duration == d, onTap: () => setState(() => _r = DayRange(_r.start, (_r.start + d).clamp(0, 1440)))),
+            for (final d in timeSheetDurations)
+              _Chip(k: 'dur-$d', label: context.l10n.timeDuration(d), on: _r.duration == d, onTap: () => setState(() => _r = DayRange(_r.start, (_r.start + d).clamp(0, 1440)))),
           ]),
         ],
         const SizedBox(height: AppTokens.s3),
         Semantics(
           liveRegion: true,
           child: Text(
-            _r.valid ? TimeSheetStrings.summary(_hm(_r.start), _hm(_r.end), _r.duration) : CalendarStrings.endAfterStart,
+            _r.valid ? context.l10n.timeSummary(_hm(_r.start), _hm(_r.end), _r.duration) : context.l10n.calEndAfterStart,
             style: ts(_r.valid ? t.ink2 : t.danger, 14, w: FontWeight.w600, h: 1.4),
           ),
         ),

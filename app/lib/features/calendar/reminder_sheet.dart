@@ -6,8 +6,8 @@ import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/reminders/event_reminders.dart';
-import 'calendar_strings.dart';
 import '../../core/widgets/sheet_parts.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-NOTIF-REMINDER — sheet chọn các lời nhắc "trước N phút" của sự kiện. Trả về danh sách chuẩn hóa (tăng dần); null khi hủy/đóng.
 /// [startUtc]: giờ bắt đầu của lần xảy ra dùng để xem trước giờ nhắc; [now] để đánh dấu lần đã qua.
@@ -148,7 +148,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
             if (edit)
               Semantics(
                 button: true,
-                label: '${CalendarStrings.reminderRemove} ${reminderLabel(m)}',
+                label: '${context.l10n.calReminderRemove} ${reminderLabel(m)}',
                 child: GestureDetector(
                   key: Key('rm-rm-$m'),
                   behavior: HitTestBehavior.opaque,
@@ -168,16 +168,16 @@ class _ReminderSheetState extends State<ReminderSheet> {
           AppIcon.sm('bell', color: past ? t.ink3 : t.primary),
           const SizedBox(width: AppTokens.s3),
           Expanded(child: Text('${reminderLabel(m)} · ${_fire(m)}', style: ts(past ? t.ink3 : t.ink, 14))),
-          if (past) Text(CalendarStrings.reminderPast, style: ts(t.ink3, 12, w: FontWeight.w700)),
+          if (past) Text(context.l10n.calReminderPast, style: ts(t.ink3, 12, w: FontWeight.w700)),
         ]),
       );
     }
 
     return SheetFrame(
-      title: CalendarStrings.reminderTitle,
+      title: context.l10n.calReminderTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (!edit) ...[const NoteBox(icon: 'lock', text: CalendarStrings.reminderLocked), const SizedBox(height: AppTokens.s3)],
-        Text(CalendarStrings.reminderBefore, style: ts(t.ink2, 14, w: FontWeight.w600)),
+        if (!edit) ...[NoteBox(icon: 'lock', text: context.l10n.calReminderLocked), const SizedBox(height: AppTokens.s3)],
+        Text(context.l10n.calReminderBefore, style: ts(t.ink2, 14, w: FontWeight.w600)),
         const SizedBox(height: AppTokens.s2),
         Wrap(spacing: 8, runSpacing: 8, children: [for (final m in _presets) chip('rm-chip-$m', reminderLabel(m), _sel.contains(m), () => _toggle(m), check: true, m: m)]),
         if (edit) ...[
@@ -187,37 +187,37 @@ class _ReminderSheetState extends State<ReminderSheet> {
             decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
-                stepBtn('rm-custom-minus', 'minus', () => setState(() => _n = (_n - 1).clamp(1, _maxN)), CalendarStrings.repeatDecrease),
+                stepBtn('rm-custom-minus', 'minus', () => setState(() => _n = (_n - 1).clamp(1, _maxN)), context.l10n.calRepeatDecrease),
                 ConstrainedBox(constraints: const BoxConstraints(minWidth: AppTokens.touch), child: Center(child: Text('$_n', key: const Key('rm-custom-value'), style: ts(t.ink, 22, w: FontWeight.w800)))),
-                stepBtn('rm-custom-plus', 'plus', () => setState(() => _n = (_n + 1).clamp(1, _maxN)), CalendarStrings.repeatIncrease),
+                stepBtn('rm-custom-plus', 'plus', () => setState(() => _n = (_n + 1).clamp(1, _maxN)), context.l10n.calRepeatIncrease),
                 const Spacer(),
                 SizedBox(
                   width: AppTokens.d96,
-                  child: KeyedSubtree(key: const Key('rm-add'), child: PillButton(label: CalendarStrings.reminderAdd, kind: BtnKind.tonal, small: true, onTap: _full ? null : _add)),
+                  child: KeyedSubtree(key: const Key('rm-add'), child: PillButton(label: context.l10n.calReminderAdd, kind: BtnKind.tonal, small: true, onTap: _full ? null : _add)),
                 ),
               ]),
               const SizedBox(height: AppTokens.s2),
               Row(children: [
-                unitBtn('rm-unit-min', CalendarStrings.reminderUnitMin, 1),
+                unitBtn('rm-unit-min', context.l10n.calReminderUnitMin, 1),
                 const SizedBox(width: AppTokens.s2),
-                unitBtn('rm-unit-hour', CalendarStrings.reminderUnitHour, 60),
+                unitBtn('rm-unit-hour', context.l10n.calReminderUnitHour, 60),
                 const SizedBox(width: AppTokens.s2),
-                unitBtn('rm-unit-day', CalendarStrings.reminderUnitDay, 1440),
+                unitBtn('rm-unit-day', context.l10n.calReminderUnitDay, 1440),
               ]),
             ]),
           ),
         ],
-        if (_full) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(CalendarStrings.reminderLimit, key: const Key('rm-limit'), style: ts(t.ink3, 12))),
+        if (_full) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.calReminderLimit, key: const Key('rm-limit'), style: ts(t.ink3, 12))),
         if (_sel.isNotEmpty) ...[
           const SizedBox(height: AppTokens.s3),
           Wrap(spacing: 8, runSpacing: 8, children: [for (final m in _sel) pill(m)]),
           const SizedBox(height: AppTokens.s3),
-          Text(CalendarStrings.reminderPreview, style: ts(t.ink2, 14, w: FontWeight.w600)),
+          Text(context.l10n.calReminderPreview, style: ts(t.ink2, 14, w: FontWeight.w600)),
           const SizedBox(height: AppTokens.s1),
           for (final m in _sel) fireRow(m),
         ],
         const SizedBox(height: AppTokens.s3),
-        Text(CalendarStrings.reminderFoot, style: ts(t.ink3, 12)),
+        Text(context.l10n.calReminderFoot, style: ts(t.ink3, 12)),
       ]),
       actions: SheetActions(prefix: 'rm', canEdit: edit, onDone: () => Navigator.of(context).pop(List<int>.of(_sel))),
     );

@@ -28,9 +28,10 @@ import '../../data/providers/members_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../data/repositories/calendar_repository.dart';
 import '../../data/calendar/recurrence_edit.dart';
-import 'calendar_strings.dart';
 import 'event_paths.dart';
 import 'scope_chooser.dart';
+import '../../l10n/l10n.dart';
+import 'calendar_l10n.dart';
 
 /// SCR-CAL-EVENT — chi tiết sự kiện: tiêu đề + màu, đếm ngược trong ngày, ngày giờ (kèm múi giờ gốc nếu khác), dải ngày, ghi chú,
 /// thanh Sửa/Xóa (editor+), xóa có Hoàn tác. Trạng thái: loading, không tìm thấy, ngoại tuyến, chỉ xem.
@@ -61,12 +62,12 @@ class CalendarEventPage extends ConsumerWidget {
           constraints: const BoxConstraints(minHeight: 56),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
           child: Row(children: [
-            _IconBtn(icon: 'arrow_left', label: CalendarStrings.back, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
-            Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(CalendarStrings.eventTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
+            _IconBtn(icon: 'arrow_left', label: context.l10n.calBack, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
+            Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.calEventTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
             if (event != null) ...[
-              if (ref.watch(shareAvailableProvider)) _IconBtn(icon: 'link', label: CalendarStrings.share, onTap: () => showShareEventSheet(context, eventId: event.id, eventTitle: event.title, occurrenceUtc: at, recurring: event.isOccurrence)),
-              if (canEdit) _IconBtn(icon: 'edit', label: CalendarStrings.editTitle, onTap: () => context.push(eventPath(eventId, at: at, edit: true))),
-              _MoreMenu(canEdit: canEdit, onDuplicate: () => toast(CalendarStrings.duplicateSoon), onDelete: () => _confirmDelete(context, ref, event, tz, labels, at)),
+              if (ref.watch(shareAvailableProvider)) _IconBtn(icon: 'link', label: context.l10n.calShare, onTap: () => showShareEventSheet(context, eventId: event.id, eventTitle: event.title, occurrenceUtc: at, recurring: event.isOccurrence)),
+              if (canEdit) _IconBtn(icon: 'edit', label: context.l10n.calEditTitle, onTap: () => context.push(eventPath(eventId, at: at, edit: true))),
+              _MoreMenu(canEdit: canEdit, onDuplicate: () => toast(context.l10n.calDuplicateSoon), onDelete: () => _confirmDelete(context, ref, event, tz, labels, at)),
             ],
           ]),
         );
@@ -77,9 +78,9 @@ class CalendarEventPage extends ConsumerWidget {
     } else if (event == null) {
       body = StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: CalendarStrings.eventOpenError,
-        text: CalendarStrings.eventNotFound,
-        actions: [PillButton(label: CalendarStrings.back, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
+        title: context.l10n.calEventOpenError,
+        text: context.l10n.calEventNotFound,
+        actions: [PillButton(label: context.l10n.calBack, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
       );
     } else {
       body = _Body(event: view!, tz: tz, labels: labels, canEdit: canEdit, occurrence: event.isRecurring ? at : null);
@@ -91,16 +92,16 @@ class CalendarEventPage extends ConsumerWidget {
         bottom: false,
         child: Column(children: [
           header(),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.offlineViewing)),
+          if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.calOfflineViewing)),
           Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4), child: body)),
           if (event != null && canEdit)
             Container(
               padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3 + MediaQuery.paddingOf(context).bottom),
               decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
               child: Row(children: [
-                Expanded(child: PillButton(label: CalendarStrings.edit, leading: 'edit', onTap: () => context.push(eventPath(eventId, at: at, edit: true)))),
+                Expanded(child: PillButton(label: context.l10n.calEdit, leading: 'edit', onTap: () => context.push(eventPath(eventId, at: at, edit: true)))),
                 const SizedBox(width: AppTokens.s3),
-                Expanded(child: PillButton(label: CalendarStrings.delete, leading: 'trash', kind: BtnKind.dangerSoft, onTap: () => _confirmDelete(context, ref, event, tz, labels, at))),
+                Expanded(child: PillButton(label: context.l10n.calDelete, leading: 'trash', kind: BtnKind.dangerSoft, onTap: () => _confirmDelete(context, ref, event, tz, labels, at))),
               ]),
             ),
         ]),
@@ -110,6 +111,7 @@ class CalendarEventPage extends ConsumerWidget {
 }
 
 Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent event, String tz, CalendarLabels labels, DateTime? at) async {
+  final l10n = context.l10n;
   final container = ProviderScope.containerOf(context);
   final messenger = ScaffoldMessenger.of(context);
   final router = GoRouter.of(context);
@@ -130,16 +132,16 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
-      content: Text(CalendarStrings.deleted(removed.title)),
+      content: Text(l10n.calDeleted(removed.title)),
       duration: AppMotion.toastWithAction,
       action: SnackBarAction(
-        label: CalendarStrings.undo,
+        label: l10n.calUndo,
         onPressed: () {
           container.read(hapticsProvider).tap();
           final n = container.read(calendarProvider.notifier);
           final undo = result.change == null ? n.restore(removed) : n.restoreScoped(removed, result.change!);
           undo.catchError((Object e) {
-            messenger.showSnackBar(SnackBar(content: Text(e is CalendarException ? e.message : CalendarStrings.errorFallback)));
+            messenger.showSnackBar(SnackBar(content: Text(e is CalendarException ? e.message : l10n.calErrorFallback)));
           });
         },
       ),
@@ -209,24 +211,24 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
       child: Padding(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Semantics(header: true, child: Text(widget.event.isRecurring ? CalendarStrings.deleteRepeatTitle : CalendarStrings.deleteTitle(), style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+          Semantics(header: true, child: Text(widget.event.isRecurring ? context.l10n.calDeleteRepeatTitle : context.l10n.calDeleteTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s2),
           Text(widget.subtitle, style: ts(t.ink, 16, w: FontWeight.w700)),
-          if (!canEdit) ...[const SizedBox(height: AppTokens.s3), NoteBox(icon: 'lock', text: CalendarStrings.deleteViewOnly)],
+          if (!canEdit) ...[const SizedBox(height: AppTokens.s3), NoteBox(icon: 'lock', text: context.l10n.calDeleteViewOnly)],
           if (widget.event.isRecurring && canEdit) ...[
             const SizedBox(height: AppTokens.s3),
             ScopeChooser(value: _scope, enabled: !_busy, onChanged: (s) => setState(() => _scope = s)),
             const SizedBox(height: AppTokens.s2),
             _Strip(event: widget.event, occurrence: widget.occurrence!, scope: _scope, tz: widget.tz, labels: widget.labels),
           ],
-          if (canEdit && widget.event.attendees.isNotEmpty) ...[const SizedBox(height: AppTokens.s3), _Impact(icon: 'bell_off', text: CalendarStrings.deleteNotifies(widget.event.attendees.length))],
-          if (canEdit && widget.event.noteId.isNotEmpty) ...[const SizedBox(height: AppTokens.s2), _Impact(icon: 'note', text: CalendarStrings.deleteKeepsNote)],
+          if (canEdit && widget.event.attendees.isNotEmpty) ...[const SizedBox(height: AppTokens.s3), _Impact(icon: 'bell_off', text: context.l10n.calDeleteNotifies(widget.event.attendees.length))],
+          if (canEdit && widget.event.noteId.isNotEmpty) ...[const SizedBox(height: AppTokens.s2), _Impact(icon: 'note', text: context.l10n.calDeleteKeepsNote)],
           if (_error != null) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.danger, icon: 'alert', text: _error!)],
-          if (_conflict != null) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.warn, icon: 'alert', text: CalendarStrings.deleteConflict(_conflict!.title))],
+          if (_conflict != null) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.calDeleteConflict(_conflict!.title))],
           const SizedBox(height: AppTokens.s5),
           Row(children: [
-            Expanded(child: PillButton(label: CalendarStrings.cancel, kind: BtnKind.text, onTap: _busy ? null : () => Navigator.of(context).pop())),
-            if (canEdit) ...[const SizedBox(width: AppTokens.s2), Expanded(child: PillButton(label: _busy ? '…' : (_conflict != null ? CalendarStrings.deleteAnyway : CalendarStrings.delete), leading: _busy ? null : 'trash', kind: BtnKind.danger, onTap: _busy ? null : _delete))],
+            Expanded(child: PillButton(label: context.l10n.calCancel, kind: BtnKind.text, onTap: _busy ? null : () => Navigator.of(context).pop())),
+            if (canEdit) ...[const SizedBox(width: AppTokens.s2), Expanded(child: PillButton(label: _busy ? '…' : (_conflict != null ? context.l10n.calDeleteAnyway : context.l10n.calDelete), leading: _busy ? null : 'trash', kind: BtnKind.danger, onTap: _busy ? null : _delete))],
           ]),
         ]),
       ),
@@ -275,14 +277,14 @@ class _MoreMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return PopupMenuButton<String>(
-      tooltip: CalendarStrings.more,
+      tooltip: context.l10n.calMore,
       color: t.surface,
       onSelected: (v) => v == 'dup' ? onDuplicate() : onDelete(),
       itemBuilder: (_) => [
-        if (canEdit) PopupMenuItem(value: 'dup', height: AppTokens.touch, child: Row(children: [AppIcon('copy', color: t.ink), const SizedBox(width: AppTokens.s3), Text('Nhân bản', style: ts(t.ink, 16, w: FontWeight.w600))])),
-        if (canEdit) PopupMenuItem(value: 'del', height: AppTokens.touch, child: Row(children: [AppIcon('trash', color: t.danger), const SizedBox(width: AppTokens.s3), Text(CalendarStrings.deleteEvent, style: ts(t.danger, 16, w: FontWeight.w600))])),
+        if (canEdit) PopupMenuItem(value: 'dup', height: AppTokens.touch, child: Row(children: [AppIcon('copy', color: t.ink), const SizedBox(width: AppTokens.s3), Text(context.l10n.calDuplicate, style: ts(t.ink, 16, w: FontWeight.w600))])),
+        if (canEdit) PopupMenuItem(value: 'del', height: AppTokens.touch, child: Row(children: [AppIcon('trash', color: t.danger), const SizedBox(width: AppTokens.s3), Text(context.l10n.calDeleteEvent, style: ts(t.danger, 16, w: FontWeight.w600))])),
       ],
-      child: Semantics(label: CalendarStrings.more, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('more_v', color: t.ink)))),
+      child: Semantics(label: context.l10n.calMore, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('more_v', color: t.ink)))),
     );
   }
 }
@@ -330,13 +332,13 @@ class _Body extends ConsumerWidget {
         String text;
         if (nowInst.isBefore(start)) {
           p = 0;
-          text = CalendarStrings.startsIn(labels.duration(start.difference(nowInst).inMinutes.clamp(1, 1 << 30)));
+          text = context.l10n.calStartsIn(labels.duration(start.difference(nowInst).inMinutes.clamp(1, 1 << 30)));
         } else if (nowInst.isBefore(end)) {
           p = nowInst.difference(start).inSeconds / end.difference(start).inSeconds;
-          text = CalendarStrings.remaining(labels.duration(end.difference(nowInst).inMinutes.clamp(1, 1 << 30)));
+          text = context.l10n.calRemaining(labels.duration(end.difference(nowInst).inMinutes.clamp(1, 1 << 30)));
         } else {
           p = 1;
-          text = CalendarStrings.ended;
+          text = context.l10n.calEnded;
         }
         countdown = Container(
           margin: const EdgeInsets.only(top: AppTokens.s4),
@@ -368,8 +370,8 @@ class _Body extends ConsumerWidget {
                 Semantics(header: true, child: Text(event.title, style: ts(t.ink, 26, w: FontWeight.w800, h: 1.15))),
                 const SizedBox(height: AppTokens.s3),
                 Wrap(spacing: 8, runSpacing: 8, children: [
-                  if (event.allDay) _Badge(text: CalendarStrings.allDayLabel),
-                  _Badge(text: CalendarStrings.colorNames[event.colorIndex % CalendarStrings.colorNames.length], dot: color),
+                  if (event.allDay) _Badge(text: context.l10n.calAllDayLabel),
+                  _Badge(text: context.l10n.calColorNames[event.colorIndex % context.l10n.calColorNames.length], dot: color),
                 ]),
               ]),
             ),
@@ -387,7 +389,7 @@ class _Body extends ConsumerWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(dateText, style: ts(t.ink, 16, w: FontWeight.w600)),
                 if (range != null) Text.rich(TextSpan(children: [TextSpan(text: range, style: ts(t.ink, 16, w: FontWeight.w600)), TextSpan(text: ' ($duration)', style: ts(t.ink3, 14))])),
-                if (!event.allDay) Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: Text('${CalendarStrings.yourTime}$tz', style: ts(t.ink3, 14))),
+                if (!event.allDay) Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: Text('${context.l10n.calYourTime}$tz', style: ts(t.ink3, 14))),
                 if (differentZone)
                   Container(
                     margin: const EdgeInsets.only(top: AppTokens.s2),
@@ -396,7 +398,7 @@ class _Body extends ConsumerWidget {
                     child: Row(children: [
                       AppIcon.sm('globe', color: t.info),
                       const SizedBox(width: AppTokens.s2),
-                      Expanded(child: Text('${CalendarStrings.originalZone}${event.tz} · ${labels.hm(wallTime(event.startUtc!, event.tz!))} – ${labels.hm(wallTime(event.endUtc!, event.tz!))}', style: ts(t.info, 14, w: FontWeight.w600))),
+                      Expanded(child: Text('${context.l10n.calOriginalZone}${event.tz} · ${labels.hm(wallTime(event.startUtc!, event.tz!))} – ${labels.hm(wallTime(event.endUtc!, event.tz!))}', style: ts(t.info, 14, w: FontWeight.w600))),
                     ]),
                   ),
                 if (!event.allDay && dayEvents.isNotEmpty)
@@ -410,7 +412,7 @@ class _Body extends ConsumerWidget {
         ),
       ]),
       _NoteSection(eventId: event.id, hasNote: event.noteId.isNotEmpty, noteId: event.noteId, canEdit: canEdit, occurrence: occurrence),
-      if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s4), child: NoteBox(icon: 'lock', text: CalendarStrings.viewOnlyEvent)),
+      if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s4), child: NoteBox(icon: 'lock', text: context.l10n.calViewOnlyEvent)),
     ]);
   }
 }
@@ -566,7 +568,7 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
     } on CalendarException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.message)));
     } catch (_) {
-      messenger.showSnackBar(const SnackBar(content: Text(CalendarStrings.noteCreateFailed)));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.calNoteCreateFailed)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -601,31 +603,31 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
       final prevId = previousOccurrenceNote(links, widget.eventId, occ);
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (occId != null)
-          card('event-note-open-occ', CalendarStrings.openOccurrenceNote, 'note', () => context.push('/notes/edit/$occId'))
+          card('event-note-open-occ', context.l10n.calOpenOccurrenceNote, 'note', () => context.push('/notes/edit/$occId'))
         else if (widget.canEdit)
-          card('event-note-create-occ', _busy ? CalendarStrings.noteCreating : CalendarStrings.createOccurrenceNote, 'plus', _busy ? null : () => _create(occurrence: occ)),
-        if (prevId != null) card('event-note-open-prev', CalendarStrings.openPreviousNote, 'note', () => context.push('/notes/edit/$prevId')),
+          card('event-note-create-occ', _busy ? context.l10n.calNoteCreating : context.l10n.calCreateOccurrenceNote, 'plus', _busy ? null : () => _create(occurrence: occ)),
+        if (prevId != null) card('event-note-open-prev', context.l10n.calOpenPreviousNote, 'note', () => context.push('/notes/edit/$prevId')),
         if (seriesId != null)
-          card('event-note-open-series', CalendarStrings.openSeriesNote, 'note', () => context.push('/notes/edit/$seriesId'))
+          card('event-note-open-series', context.l10n.calOpenSeriesNote, 'note', () => context.push('/notes/edit/$seriesId'))
         else if (widget.canEdit)
-          card('event-note-create-series', _busy ? CalendarStrings.noteCreating : CalendarStrings.createSeriesNote, 'plus', _busy ? null : _create),
+          card('event-note-create-series', _busy ? context.l10n.calNoteCreating : context.l10n.calCreateSeriesNote, 'plus', _busy ? null : _create),
         card('event-series-timeline', SeriesStrings.meetTitle, 'repeat', () => context.push('/calendar/meetings/series/${widget.eventId}')),
         if (occId == null && seriesId == null && prevId == null && !widget.canEdit)
           Container(
             margin: const EdgeInsets.only(top: AppTokens.s4),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
-            child: Text(CalendarStrings.noNote, style: ts(t.ink3, 14)),
+            child: Text(context.l10n.calNoNote, style: ts(t.ink3, 14)),
           ),
       ]);
     }
-    if (widget.hasNote) return card('event-note-open', CalendarStrings.openNote, 'note', () => context.push('/notes/edit/${widget.noteId}'));
-    if (widget.canEdit) return card('event-note-create', _busy ? CalendarStrings.noteCreating : CalendarStrings.createNote, 'plus', _busy ? null : _create);
+    if (widget.hasNote) return card('event-note-open', context.l10n.calOpenNote, 'note', () => context.push('/notes/edit/${widget.noteId}'));
+    if (widget.canEdit) return card('event-note-create', _busy ? context.l10n.calNoteCreating : context.l10n.calCreateNote, 'plus', _busy ? null : _create);
     return Container(
       margin: const EdgeInsets.only(top: AppTokens.s4),
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
-      child: Text(CalendarStrings.noNote, style: ts(t.ink3, 14)),
+      child: Text(context.l10n.calNoNote, style: ts(t.ink3, 14)),
     );
   }
 }

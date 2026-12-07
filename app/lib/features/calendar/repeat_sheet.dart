@@ -5,8 +5,8 @@ import '../../core/utils/calendar_labels.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/repeat_draft.dart';
-import 'calendar_strings.dart';
 import 'repeat_text.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-CAL-REPEAT — sheet chọn kiểu lặp. Trả về bản nháp mới khi bấm Xong, null khi hủy hoặc đóng.
 /// Người chỉ xem ([canEdit] false) thấy mọi lựa chọn bị khóa và chỉ có nút Đóng.
@@ -70,9 +70,9 @@ class _RepeatSheetState extends State<RepeatSheet> {
             ),
           );
       return Row(mainAxisSize: MainAxisSize.min, children: [
-        btn(minusKey, 'minus', onMinus, CalendarStrings.repeatDecrease),
+        btn(minusKey, 'minus', onMinus, context.l10n.calRepeatDecrease),
         ConstrainedBox(constraints: const BoxConstraints(minWidth: AppTokens.touch), child: Center(child: value)),
-        btn(plusKey, 'plus', onPlus, CalendarStrings.repeatIncrease),
+        btn(plusKey, 'plus', onPlus, context.l10n.calRepeatIncrease),
         if (tail != null) ...[const SizedBox(width: AppTokens.s2), tail],
       ]);
     }
@@ -130,7 +130,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
           ),
         );
 
-    final unitLabels = {RepeatUnit.daily: CalendarStrings.repeatUnitDay, RepeatUnit.weekly: CalendarStrings.repeatUnitWeek, RepeatUnit.monthly: CalendarStrings.repeatUnitMonth};
+    final unitLabels = {RepeatUnit.daily: context.l10n.calRepeatUnitDay, RepeatUnit.weekly: context.l10n.calRepeatUnitWeek, RepeatUnit.monthly: context.l10n.calRepeatUnitMonth};
     final occ = raw ? const <DateTime>[] : _d.nextOccurrences();
 
     return SafeArea(
@@ -142,7 +142,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
             const SizedBox(height: AppTokens.s3),
-            Semantics(header: true, child: Text(CalendarStrings.repeatTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(context.l10n.calRepeatTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s3),
             Flexible(
               child: SingleChildScrollView(
@@ -157,14 +157,14 @@ class _RepeatSheetState extends State<RepeatSheet> {
                       Expanded(child: Semantics(liveRegion: true, child: Text(repeatSentence(_d, labels), style: ts(t.primary, 16, w: FontWeight.w700)))),
                     ]),
                   ),
-                  if (!edit) ...[const SizedBox(height: AppTokens.s3), const NoteBox(icon: 'lock', text: CalendarStrings.repeatLocked)],
-                  if (raw) ...[const SizedBox(height: AppTokens.s3), const NoteBox(icon: 'info', text: CalendarStrings.repeatRawKept)],
+                  if (!edit) ...[const SizedBox(height: AppTokens.s3), NoteBox(icon: 'lock', text: context.l10n.calRepeatLocked)],
+                  if (raw) ...[const SizedBox(height: AppTokens.s3), NoteBox(icon: 'info', text: context.l10n.calRepeatRawKept)],
                   const SizedBox(height: AppTokens.s2),
-                  option(RepeatOption.none, 'none', CalendarStrings.repeatNone),
-                  option(RepeatOption.daily, 'daily', CalendarStrings.repeatDaily),
-                  option(RepeatOption.weekly, 'weekly', CalendarStrings.repeatWeekly, CalendarStrings.repeatOnWeekday(labels.dowLong(_d.startDay.weekday))),
-                  option(RepeatOption.monthly, 'monthly', CalendarStrings.repeatMonthly, CalendarStrings.repeatOnDay(_d.startDay.day)),
-                  option(RepeatOption.custom, 'custom', CalendarStrings.repeatCustom, CalendarStrings.repeatCustomHint),
+                  option(RepeatOption.none, 'none', context.l10n.calRepeatNone),
+                  option(RepeatOption.daily, 'daily', context.l10n.calRepeatDaily),
+                  option(RepeatOption.weekly, 'weekly', context.l10n.calRepeatWeekly, context.l10n.calRepeatOnWeekday(labels.dowLong(_d.startDay.weekday))),
+                  option(RepeatOption.monthly, 'monthly', context.l10n.calRepeatMonthly, context.l10n.calRepeatOnDay(_d.startDay.day)),
+                  option(RepeatOption.custom, 'custom', context.l10n.calRepeatCustom, context.l10n.calRepeatCustomHint),
                   if (custom)
                     Container(
                       key: const Key('repeat-custom-panel'),
@@ -173,7 +173,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
                       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Row(children: [
-                          Text(CalendarStrings.repeatEvery, style: ts(t.ink, 16, w: FontWeight.w700)),
+                          Text(context.l10n.calRepeatEvery, style: ts(t.ink, 16, w: FontWeight.w700)),
                           const SizedBox(width: AppTokens.s2),
                           stepper(
                             minusKey: 'repeat-interval-minus',
@@ -200,19 +200,19 @@ class _RepeatSheetState extends State<RepeatSheet> {
                     ),
                   if (!raw) ...[
                     const SizedBox(height: AppTokens.s4),
-                    Text(CalendarStrings.repeatEnds, style: ts(t.ink2, 14, w: FontWeight.w600)),
+                    Text(context.l10n.calRepeatEnds, style: ts(t.ink2, 14, w: FontWeight.w600)),
                     const SizedBox(height: AppTokens.s2),
                     Wrap(spacing: 8, runSpacing: 8, children: [
-                      chip('repeat-end-never', CalendarStrings.repeatEndNever, _d.end == RepeatEnd.never, () => _set(_d.withEnd(RepeatEnd.never))),
-                      chip('repeat-end-date', CalendarStrings.repeatEndDate, _d.end == RepeatEnd.date, () => _set(_d.withEnd(RepeatEnd.date))),
-                      chip('repeat-end-count', CalendarStrings.repeatEndCount, _d.end == RepeatEnd.count, () => _set(_d.withEnd(RepeatEnd.count))),
+                      chip('repeat-end-never', context.l10n.calRepeatEndNever, _d.end == RepeatEnd.never, () => _set(_d.withEnd(RepeatEnd.never))),
+                      chip('repeat-end-date', context.l10n.calRepeatEndDate, _d.end == RepeatEnd.date, () => _set(_d.withEnd(RepeatEnd.date))),
+                      chip('repeat-end-count', context.l10n.calRepeatEndCount, _d.end == RepeatEnd.count, () => _set(_d.withEnd(RepeatEnd.count))),
                     ]),
                     if (!none && _d.end == RepeatEnd.date) ...[
                       const SizedBox(height: AppTokens.s2),
                       Semantics(
                         button: true,
                         enabled: edit,
-                        label: CalendarStrings.repeatEndDateField,
+                        label: context.l10n.calRepeatEndDateField,
                         child: GestureDetector(
                           key: const Key('repeat-end-date-pick'),
                           behavior: HitTestBehavior.opaque,
@@ -228,9 +228,9 @@ class _RepeatSheetState extends State<RepeatSheet> {
                       ),
                       const SizedBox(height: AppTokens.s2),
                       Wrap(spacing: 8, runSpacing: 8, children: [
-                        chip('repeat-quick-month1', CalendarStrings.repeatPlus1Month, false, () => _set(_d.withEndQuick(EndQuick.month1))),
-                        chip('repeat-quick-month3', CalendarStrings.repeatPlus3Months, false, () => _set(_d.withEndQuick(EndQuick.month3))),
-                        chip('repeat-quick-yearEnd', CalendarStrings.repeatYearEnd, false, () => _set(_d.withEndQuick(EndQuick.yearEnd))),
+                        chip('repeat-quick-month1', context.l10n.calRepeatPlus1Month, false, () => _set(_d.withEndQuick(EndQuick.month1))),
+                        chip('repeat-quick-month3', context.l10n.calRepeatPlus3Months, false, () => _set(_d.withEndQuick(EndQuick.month3))),
+                        chip('repeat-quick-yearEnd', context.l10n.calRepeatYearEnd, false, () => _set(_d.withEndQuick(EndQuick.yearEnd))),
                       ]),
                     ],
                     if (!none && _d.end == RepeatEnd.count) ...[
@@ -244,12 +244,12 @@ class _RepeatSheetState extends State<RepeatSheet> {
                           value: Text('${_d.count}', key: const Key('repeat-count-value'), style: ts(t.ink, 22, w: FontWeight.w800)),
                           onMinus: () => _set(_d.withCount(_d.count - 1)),
                           onPlus: () => _set(_d.withCount(_d.count + 1)),
-                          tail: Flexible(child: Text(CalendarStrings.repeatTimes, style: ts(t.ink3, 14))),
+                          tail: Flexible(child: Text(context.l10n.calRepeatTimes, style: ts(t.ink3, 14))),
                         ),
                       ),
                     ],
                     const SizedBox(height: AppTokens.s4),
-                    Text(CalendarStrings.repeatNext, style: ts(t.ink2, 14, w: FontWeight.w600)),
+                    Text(context.l10n.calRepeatNext, style: ts(t.ink2, 14, w: FontWeight.w600)),
                     const SizedBox(height: AppTokens.s2),
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
@@ -275,12 +275,12 @@ class _RepeatSheetState extends State<RepeatSheet> {
             const SizedBox(height: AppTokens.s4),
             if (edit)
               Row(children: [
-                Expanded(child: KeyedSubtree(key: const Key('repeat-cancel'), child: PillButton(label: CalendarStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
+                Expanded(child: KeyedSubtree(key: const Key('repeat-cancel'), child: PillButton(label: context.l10n.calCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
                 const SizedBox(width: AppTokens.s2),
-                Expanded(child: KeyedSubtree(key: const Key('repeat-done'), child: PillButton(label: CalendarStrings.repeatDone, leading: 'check', onTap: () => Navigator.of(context).pop(_d)))),
+                Expanded(child: KeyedSubtree(key: const Key('repeat-done'), child: PillButton(label: context.l10n.calRepeatDone, leading: 'check', onTap: () => Navigator.of(context).pop(_d)))),
               ])
             else
-              KeyedSubtree(key: const Key('repeat-close'), child: PillButton(label: CalendarStrings.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop())),
+              KeyedSubtree(key: const Key('repeat-close'), child: PillButton(label: context.l10n.calClose, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop())),
           ]),
         ),
       ),
