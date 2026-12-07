@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart' show viLocalizations;
 import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/features/settings/release_notes.dart';
@@ -40,7 +41,7 @@ void main() {
       expect(releaseNotes[i - 1].date.isAfter(releaseNotes[i].date), isTrue, reason: 'bản ${releaseNotes[i - 1].version} phải mới hơn ${releaseNotes[i].version}');
     }
     for (final r in releaseNotes) {
-      expect(r.items, isNotEmpty);
+      expect(r.items(viLocalizations()), isNotEmpty);
     }
   });
 
@@ -49,7 +50,7 @@ void main() {
     for (final r in releaseNotes) {
       await tester.scrollUntilVisible(find.byKey(Key('whatsnew-${r.version}')), 200, scrollable: find.byType(Scrollable).first);
       expect(find.byKey(Key('whatsnew-${r.version}')), findsOneWidget);
-      expect(find.text(r.items.first), findsOneWidget);
+      expect(find.text(r.items(viLocalizations()).first), findsOneWidget);
     }
   });
 

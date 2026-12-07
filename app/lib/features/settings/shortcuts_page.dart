@@ -7,8 +7,9 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/settings/shortcuts.dart';
 import 'settings_more_widgets.dart';
-import 'settings_prefs_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-SHORTCUTS (Gói WP-15, lát 4): danh sách phím tắt iPad + ô thử phím tắt (bàn phím thật hoặc phím ảo). Chạy được ngoại tuyến.
 class ShortcutsPage extends ConsumerStatefulWidget {
@@ -28,16 +29,16 @@ class _ShortcutsPageState extends ConsumerState<ShortcutsPage> {
     final d = matchShortcut(key: key, meta: meta, shift: shift);
     setState(() {
       if (!meta) {
-        _result = PrefsStrings.keysNeedMeta;
+        _result = context.l10n.settingsPrefsKeysNeedMeta;
         _ok = false;
       } else if (d == null) {
-        _result = PrefsStrings.keysNone;
+        _result = context.l10n.settingsPrefsKeysNone;
         _ok = false;
       } else if (!canRunShortcut(d, role)) {
-        _result = PrefsStrings.keysNoPerm;
+        _result = context.l10n.settingsPrefsKeysNoPerm;
         _ok = false;
       } else {
-        _result = PrefsStrings.keysRan(PrefsStrings.shortcutName(d.id), PrefsStrings.shortcutResult(d.id));
+        _result = settingsKeysRan(context.l10n.settingsPrefsShortcutName(d.id), context.l10n.settingsPrefsShortcutResult(d.id));
         _ok = true;
       }
     });
@@ -61,13 +62,13 @@ class _ShortcutsPageState extends ConsumerState<ShortcutsPage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: PrefsStrings.keysTitle,
+        title: context.l10n.settingsPrefsKeysTitle,
         children: [
           if (offline)
-            const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('keys-offline'), tone: NoteTone.info, icon: 'cloud_off', text: PrefsStrings.keysOffline)),
-          Text(PrefsStrings.keysLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+            Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('keys-offline'), tone: NoteTone.info, icon: 'cloud_off', text: context.l10n.settingsPrefsKeysOffline)),
+          Text(context.l10n.settingsPrefsKeysLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           for (final g in shortcutGroups()) ...[
-            SmHead(PrefsStrings.group(g.group)),
+            SmHead(context.l10n.settingsPrefsGroupName(g.group)),
             SmCard(children: [
               for (final d in g.items)
                 Container(
@@ -75,7 +76,7 @@ class _ShortcutsPageState extends ConsumerState<ShortcutsPage> {
                   constraints: const BoxConstraints(minHeight: AppTokens.touch),
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                   child: Row(children: [
-                    Expanded(child: Text(PrefsStrings.shortcutName(d.id), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
+                    Expanded(child: Text(context.l10n.settingsPrefsShortcutName(d.id), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
                     Semantics(
                       label: shortcutLabel(d),
                       excludeSemantics: true,
@@ -89,12 +90,12 @@ class _ShortcutsPageState extends ConsumerState<ShortcutsPage> {
                 ),
             ]),
           ],
-          const SmHead(PrefsStrings.keysTryHead),
+          SmHead(context.l10n.settingsPrefsKeysTryHead),
           Focus(
             autofocus: true,
             onKeyEvent: _onKey,
             child: SmCard(padding: const EdgeInsets.all(AppTokens.s4), children: [
-              Text(PrefsStrings.keysTryHint, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+              Text(context.l10n.settingsPrefsKeysTryHint, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
               const SizedBox(height: AppTokens.s3),
               Semantics(
                 liveRegion: true,

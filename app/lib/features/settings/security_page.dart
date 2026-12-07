@@ -8,8 +8,9 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/app_lock_providers.dart';
 import '../../data/security/app_lock.dart';
 import 'settings_more_widgets.dart';
-import 'settings_security_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-SECURITY — một chỗ xem tình trạng bảo vệ: khóa ứng dụng (bật/tắt ở màn Khóa ứng dụng), thời gian khóa lại, thiết bị đã đăng nhập.
 /// "Đăng nhập trên máy mới" luôn bật và không tắt được.
@@ -71,16 +72,16 @@ class SecurityPage extends ConsumerWidget {
     return Material(
       type: MaterialType.transparency,
       child: SettingsSubpage(
-        title: SecurityStrings.securityTitle,
+        title: context.l10n.settingsSecSecurityTitle,
         children: [
           if (!s.available)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: AppTokens.s3),
               child: NoteBox(
                 key: Key('security-unavailable'),
                 tone: NoteTone.warn,
                 icon: 'lock',
-                text: SecurityStrings.lockUnavailable,
+                text: context.l10n.settingsSecLockUnavailable,
               ),
             ),
           Container(
@@ -103,14 +104,14 @@ class SecurityPage extends ConsumerWidget {
                       children: [
                         Text(
                           s.enabled
-                              ? SecurityStrings.heroOnTitle
-                              : SecurityStrings.heroOffTitle,
+                              ? context.l10n.settingsSecHeroOnTitle
+                              : context.l10n.settingsSecHeroOffTitle,
                           style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800),
                         ),
                         Text(
                           s.enabled
-                              ? SecurityStrings.heroOnText
-                              : SecurityStrings.heroOffText,
+                              ? context.l10n.settingsSecHeroOnText
+                              : context.l10n.settingsSecHeroOffText,
                           style: ts(t.ink2, AppTokens.tSm, h: 1.4),
                         ),
                       ],
@@ -120,23 +121,23 @@ class SecurityPage extends ConsumerWidget {
               ],
             ),
           ),
-          const SmHead(SecurityStrings.lockHead),
+          SmHead(context.l10n.settingsSecLockHead),
           SmCard(
             children: [
               _navRow(
                 context,
                 key: const Key('security-lock-row'),
                 icon: 'lock',
-                title: SecurityStrings.lockRow,
+                title: context.l10n.settingsSecLockRow,
                 sub: s.enabled
-                    ? SecurityStrings.lockRowOn
-                    : SecurityStrings.lockRowOff,
+                    ? context.l10n.settingsSecLockRowOn
+                    : context.l10n.settingsSecLockRowOff,
                 route: '/settings/applock',
               ),
             ],
           ),
           if (s.enabled) ...[
-            const SmHead(SecurityStrings.lockWhen),
+            SmHead(context.l10n.settingsSecLockWhen),
             Wrap(
               spacing: AppTokens.s2,
               runSpacing: AppTokens.s2,
@@ -144,7 +145,7 @@ class SecurityPage extends ConsumerWidget {
                 for (final o in LockTimeout.values)
                   SmChoice(
                     key: Key('security-timeout-${o.name}'),
-                    label: o.label,
+                    label: context.l10n.settingsLockTimeoutName(o),
                     selected: s.timeout == o,
                     onTap: () => n.setTimeout(o),
                   ),
@@ -152,21 +153,21 @@ class SecurityPage extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: AppTokens.s3),
-          const NoteBox(
+          NoteBox(
             key: Key('security-limits'),
             tone: NoteTone.warn,
             icon: 'info',
-            text: SecurityStrings.limits,
+            text: context.l10n.settingsSecLimits,
           ),
-          const SmHead(SecurityStrings.accountHead),
+          SmHead(context.l10n.settingsSecAccountHead),
           SmCard(
             children: [
               _navRow(
                 context,
                 key: const Key('security-devices'),
                 icon: 'user',
-                title: SecurityStrings.devicesRow,
-                sub: SecurityStrings.devicesRowSub,
+                title: context.l10n.settingsSecDevicesRow,
+                sub: context.l10n.settingsSecDevicesRowSub,
                 route: '/settings/devices',
               ),
               Container(
@@ -179,7 +180,7 @@ class SecurityPage extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            SecurityStrings.newDeviceTitle,
+                            context.l10n.settingsSecNewDeviceTitle,
                             style: ts(
                               t.ink,
                               AppTokens.tBody,
@@ -188,7 +189,7 @@ class SecurityPage extends ConsumerWidget {
                           ),
                         ),
                         Text(
-                          SecurityStrings.newDeviceBadge,
+                          context.l10n.settingsSecNewDeviceBadge,
                           style: ts(
                             t.success,
                             AppTokens.tSm,
@@ -199,12 +200,12 @@ class SecurityPage extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppTokens.s1),
                     Text(
-                      SecurityStrings.newDeviceText,
+                      context.l10n.settingsSecNewDeviceText,
                       style: ts(t.ink2, AppTokens.tSm, h: 1.45),
                     ),
                     const SizedBox(height: AppTokens.s1),
                     Text(
-                      SecurityStrings.newDeviceFixed,
+                      context.l10n.settingsSecNewDeviceFixed,
                       style: ts(t.ink3, AppTokens.tXs, h: 1.4),
                     ),
                   ],

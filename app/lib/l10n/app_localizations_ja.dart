@@ -4186,4 +4186,1009 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsMoreValueSystem => '端末に合わせる';
+
+  @override
+  String get settingsM2LogTitle => '設定ログ';
+
+  @override
+  String get settingsM2LogOffline =>
+      'オフライン — 「この端末」の設定は元に戻せます。「アカウント」と「ワークスペース」の変更はオンラインになると同期されます';
+
+  @override
+  String get settingsM2LogEmptyTitle => '変更はまだありません';
+
+  @override
+  String get settingsM2LogEmptyText =>
+      '設定を変更すると、ここに表示されます。何が、いつ、どの値から変わったかを確認でき、元に戻せます。';
+
+  @override
+  String get settingsM2LogLead => 'これまでの設定変更を新しい順に表示します。行をタップすると、その時点に戻ります。';
+
+  @override
+  String get settingsM2LogPrivacy =>
+      'ログに保存されるのは、設定名、時刻、安全な設定の旧値と新値のみです。ノートの内容は含まれません。';
+
+  @override
+  String get settingsM2LogHidden => '値は記録されていません';
+
+  @override
+  String get settingsM2LogRevert => 'この時点に戻す';
+
+  @override
+  String get settingsM2LogRevertNo => 'この行は値を保存していないため、元に戻せません';
+
+  @override
+  String get settingsM2LogRevertNet => 'この設定を元に戻すにはネットワーク接続が必要です';
+
+  @override
+  String get settingsM2LogClose => '閉じる';
+
+  @override
+  String get settingsM2LogReset => '既定に戻す';
+
+  @override
+  String get settingsM2LogResetSub => '2段階の確認があり、直後なら元に戻せます。データには手を付けません。';
+
+  @override
+  String get settingsM2LogResetNot => 'リセットされないもの';
+
+  @override
+  String get settingsM2LogResetContinue => '続ける';
+
+  @override
+  String get settingsM2LogResetStep2 => '最後のステップです。リセット後も、下のボタンですぐに元に戻せます。';
+
+  @override
+  String get settingsM2LogResetNow => '今すぐリセット';
+
+  @override
+  String get settingsM2Cancel => 'キャンセル';
+
+  @override
+  String get settingsM2LogResetDone => 'すべての設定を既定に戻しました';
+
+  @override
+  String get settingsM2Undo => '元に戻す';
+
+  @override
+  String get settingsM2QuickTitle => 'クイック設定';
+
+  @override
+  String get settingsM2QuickLead =>
+      'タップで切り替え · タイルを長押しで詳細ページを開く。色付きの点 = 既定と異なる。この端末のみに適用されます。';
+
+  @override
+  String get settingsM2QuickProposal => '提案 CS-14 — G1（GQ-33）でオーナーの承認待ち';
+
+  @override
+  String get settingsM2QuickReset => '既定に戻す';
+
+  @override
+  String get settingsM2QuickTheme => 'ダークテーマ';
+
+  @override
+  String get settingsM2QuickLowData => 'データ節約';
+
+  @override
+  String get settingsM2QuickBigText => '大きい文字';
+
+  @override
+  String get settingsM2QuickHaptics => '触覚フィードバック';
+
+  @override
+  String get settingsM2On => 'オン';
+
+  @override
+  String get settingsM2Off => 'オフ';
+
+  @override
+  String get settingsM2QuickBigTextOn => 'オン · 130%';
+
+  @override
+  String get settingsM2QuickBigTextOff => 'システムに合わせる';
+
+  @override
+  String get settingsM2QuickDetail => '詳細ページを開く';
+
+  @override
+  String get settingsM2QuickChanged => '既定と異なる';
+
+  @override
+  String get settingsM2SetupTitle => '初回セットアップ';
+
+  @override
+  String get settingsM2SetupProposal => '提案 CS-14 — G1（GQ-33）でオーナーの承認待ち';
+
+  @override
+  String get settingsM2SetupSkipAll => 'すべてスキップ';
+
+  @override
+  String get settingsM2SetupSkipStep => 'このステップをスキップ';
+
+  @override
+  String get settingsM2SetupBack => '戻る';
+
+  @override
+  String get settingsM2SetupNext => '続ける';
+
+  @override
+  String get settingsM2SetupFinish => '概要を見る';
+
+  @override
+  String get settingsM2SetupDone => '完了';
+
+  @override
+  String get settingsM2SetupRestart => '最初からやり直す';
+
+  @override
+  String get settingsM2SetupSummaryTitle => '準備が整いました';
+
+  @override
+  String get settingsM2SetupSummaryText => '設定からいつでも変更できます。';
+
+  @override
+  String get settingsM2ThemeSystem => 'システムに合わせる';
+
+  @override
+  String get settingsM2ThemeLight => 'ライト';
+
+  @override
+  String get settingsM2ThemeDark => 'ダーク';
+
+  @override
+  String get settingsM2TextSystem => 'システムに合わせる';
+
+  @override
+  String get settingsM2StudioTitle => '外観スタジオ';
+
+  @override
+  String get settingsM2StudioProposal =>
+      '提案 CS-02 · CS-03 — G1（GQ-33）でオーナーの承認待ち';
+
+  @override
+  String get settingsM2StudioOffline =>
+      'オフライン — アクセントカラーはオンラインになると他の端末に同期されます。それ以外はこの端末のみなので変更できます';
+
+  @override
+  String get settingsM2StudioPreview => 'ライブプレビュー';
+
+  @override
+  String get settingsM2StudioPreviewTitle => '第4四半期の計画会議';
+
+  @override
+  String get settingsM2StudioPreviewText => '目標: 12/15までにベータ版をリリース。';
+
+  @override
+  String get settingsM2StudioPresets => 'プリセットテーマ';
+
+  @override
+  String get settingsM2StudioPresetsHint =>
+      'ワンタップでアクセントカラー、密度、角の丸みをまとめて変更します。気に入らなければ元に戻せます。';
+
+  @override
+  String get settingsM2StudioAccent => 'アクセントカラー';
+
+  @override
+  String get settingsM2StudioAccentDefault => '既定';
+
+  @override
+  String get settingsM2StudioAccentNote => 'アプリのパレットからのみ選べます。任意の色は入力できません。';
+
+  @override
+  String get settingsM2StudioDensity => '密度';
+
+  @override
+  String get settingsM2StudioRadius => '角の丸み';
+
+  @override
+  String get settingsM2StudioTouch => '最小タップ領域';
+
+  @override
+  String get settingsM2StudioHand => '片手操作';
+
+  @override
+  String get settingsM2StudioLeftHand => '利き手 — ＋ボタンを同じ側に配置';
+
+  @override
+  String get settingsM2StudioLeftHandHint => '左利きの場合はオンにしてください。';
+
+  @override
+  String get settingsM2StudioScope =>
+      'アクセントカラーはアカウントに従い、それ以外はこの端末のみです。すべての変更は設定ログに記録されます。';
+
+  @override
+  String get settingsM2StudioApplyNote =>
+      '現在はプレビューのみです。アプリ全体への適用は次のステップで行われます。';
+
+  @override
+  String get settingsM2StudioReset => 'スタジオをリセット';
+
+  @override
+  String get settingsSecBack => '戻る';
+
+  @override
+  String get settingsSecDevicesTitle => 'サインイン済みの端末';
+
+  @override
+  String get settingsSecDevicesLead =>
+      'あなたのアカウントにサインインしている端末です。見覚えのない端末は今すぐサインアウトしてください。アカウントの通知はその端末に送られなくなります。';
+
+  @override
+  String get settingsSecDevicesOffline =>
+      'オフライン — 保存済みの一覧を表示中です。他の端末のサインアウトにはネットワーク接続が必要です。';
+
+  @override
+  String get settingsSecDevicesUnavailable => 'このバージョンでは端末の一覧は利用できません。';
+
+  @override
+  String get settingsSecDevicesFailed => '端末の一覧を読み込めませんでした。後でもう一度お試しください。';
+
+  @override
+  String get settingsSecDevicesRetry => '再試行';
+
+  @override
+  String get settingsSecThisDevice => 'この端末';
+
+  @override
+  String get settingsSecOtherDevices => '他の端末';
+
+  @override
+  String get settingsSecCurrentBadge => '使用中';
+
+  @override
+  String get settingsSecNoOthers => 'サインインしている他の端末はありません。';
+
+  @override
+  String get settingsSecNoOthersSub => 'あなたのアカウントはこの端末でのみ使用されています。';
+
+  @override
+  String get settingsSecSignOut => 'サインアウト';
+
+  @override
+  String get settingsSecSignOutAll => '他のすべての端末をサインアウト';
+
+  @override
+  String get settingsSecConfirmNo => 'キャンセル';
+
+  @override
+  String get settingsSecConfirmYes => 'サインアウト';
+
+  @override
+  String get settingsSecConfirmOneText =>
+      'その端末は通知を受け取らなくなり、あなたのノートやカレンダーを開けなくなります。データはサーバー上で安全に保たれます。その端末で再度サインインすれば使えます。';
+
+  @override
+  String get settingsSecConfirmAllTitle => '他のすべての端末をサインアウトしますか？';
+
+  @override
+  String get settingsSecConfirmAllText =>
+      '他のすべての端末がサインアウトされます。それらの端末の未同期の変更は送信できない場合があります。';
+
+  @override
+  String get settingsSecSignedOutOne => 'その端末をサインアウトしました。';
+
+  @override
+  String get settingsSecSignedOutAll => '他の端末をサインアウトしました。';
+
+  @override
+  String get settingsSecNeedsNetwork => '他の端末をサインアウトするにはネットワーク接続が必要です。';
+
+  @override
+  String get settingsSecSignOutFailed => 'サインアウトできませんでした。もう一度お試しください。';
+
+  @override
+  String get settingsSecWhyHead => 'リモートでサインアウトするとどうなるか';
+
+  @override
+  String get settingsSecPlaceNote => '場所はネットワークアドレスからの推定で、正確な位置ではありません。';
+
+  @override
+  String get settingsSecSecurityTitle => 'セキュリティ';
+
+  @override
+  String get settingsSecHeroOnTitle => 'アプリはロックされています';
+
+  @override
+  String get settingsSecHeroOnText => 'ロック解除済みのスマートフォンを持った人も、ノートを読むには認証が必要です。';
+
+  @override
+  String get settingsSecHeroOffTitle => 'アプリにロックはありません';
+
+  @override
+  String get settingsSecHeroOffText => 'ロック解除済みのスマートフォンを持った人は、アプリを開いてノートを読めます。';
+
+  @override
+  String get settingsSecLockUnavailable => 'このバージョンではアプリロックは利用できません。';
+
+  @override
+  String get settingsSecLockHead => 'アプリロック';
+
+  @override
+  String get settingsSecLockRow => 'アプリロック';
+
+  @override
+  String get settingsSecLockRowOn => 'オン';
+
+  @override
+  String get settingsSecLockRowOff => 'オフ';
+
+  @override
+  String get settingsSecLockWhen => '再ロックまでの時間';
+
+  @override
+  String get settingsSecLimits =>
+      'ロックはこの端末でアプリを隠すだけです。データは暗号化されず、スマートフォンの画面ロックの代わりにもなりません。';
+
+  @override
+  String get settingsSecAccountHead => 'アカウント';
+
+  @override
+  String get settingsSecNewDeviceTitle => '新しい端末でのサインイン';
+
+  @override
+  String get settingsSecNewDeviceBadge => '常にオン';
+
+  @override
+  String get settingsSecNewDeviceText =>
+      '一度もサインインしたことのない端末は、GoogleまたはAppleで確認する必要があります。端末の一覧に表示され、リモートでサインアウトできます。';
+
+  @override
+  String get settingsSecNewDeviceFixed => 'オフにできません — アカウントのセキュリティの土台です。';
+
+  @override
+  String get settingsSecDevicesRow => 'サインイン済みの端末';
+
+  @override
+  String get settingsSecDevicesRowSub => '見覚えのない端末を確認してサインアウト';
+
+  @override
+  String get settingsSecReportTitle => '不正なコンテンツを報告';
+
+  @override
+  String get settingsSecReportOffline => 'オフライン — 報告の送信にはネットワーク接続が必要です。';
+
+  @override
+  String get settingsSecReportUnavailable => 'このバージョンでは報告機能は利用できません。';
+
+  @override
+  String get settingsSecReportError =>
+      '報告を送信できませんでした。入力した内容は残っています。もう一度お試しください。';
+
+  @override
+  String get settingsSecReportLead =>
+      'どのコンテンツまたはユーザーが問題かをサポートに伝えてください。添付されるのはコンテンツIDとワークスペースIDのみで、タイトルや内容は含まれません。';
+
+  @override
+  String get settingsSecKindNote => 'ノート';
+
+  @override
+  String get settingsSecKindComment => 'コメント';
+
+  @override
+  String get settingsSecKindMember => 'メンバー';
+
+  @override
+  String get settingsSecCodeLabel => 'コンテンツID';
+
+  @override
+  String get settingsSecCodeHint => '報告するコンテンツのIDを貼り付け';
+
+  @override
+  String get settingsSecContextHead => '報告対象のコンテンツ';
+
+  @override
+  String get settingsSecReasonHead => '理由';
+
+  @override
+  String get settingsSecNoteLabel => '補足（任意、「その他」の場合は必須）';
+
+  @override
+  String get settingsSecNoteHint => '何が起きていますか？';
+
+  @override
+  String get settingsSecAnonymous => '報告された人には、誰が送ったかは伝わりません。';
+
+  @override
+  String get settingsSecSend => 'サポートに送信';
+
+  @override
+  String get settingsSecSending => 'サポートに送信中…';
+
+  @override
+  String get settingsSecDoneTitle => 'サポートに送信しました';
+
+  @override
+  String get settingsSecDoneText => '報告を受け付けました。サポートが確認して対応します。これ以上の操作は不要です。';
+
+  @override
+  String get settingsSecDoneCode => '報告ID';
+
+  @override
+  String get settingsSecDoneButton => '完了';
+
+  @override
+  String get settingsSecAnother => '別の報告を送る';
+
+  @override
+  String get settingsM2LogResetKeep1 => 'ノート、予定、コメント、添付ファイル';
+
+  @override
+  String get settingsM2LogResetKeep2 => 'サインインアカウント、プロフィール、サインイン済みの端末';
+
+  @override
+  String get settingsM2LogResetKeep3 => 'メンバー、ロール、サブスクリプションプラン';
+
+  @override
+  String get settingsM2LogResetKeep4 => '通知の許可とOSの設定';
+
+  @override
+  String get settingsM2LogScopeDevice => 'この端末';
+
+  @override
+  String get settingsM2LogScopeAccount => 'アカウント';
+
+  @override
+  String get settingsM2LogScopeWorkspace => 'ワークスペース';
+
+  @override
+  String get settingsM2StepLanguage => '言語を選ぶ';
+
+  @override
+  String get settingsM2StepTheme => '外観を選ぶ';
+
+  @override
+  String get settingsM2StepTextSize => '文字サイズを選ぶ';
+
+  @override
+  String settingsM2SetupStepOf(int i, int n) {
+    return 'ステップ $i/$n';
+  }
+
+  @override
+  String get settingsM2PresetFocus => '集中';
+
+  @override
+  String get settingsM2PresetAiry => 'ゆったり';
+
+  @override
+  String get settingsM2PresetDefault => '既定';
+
+  @override
+  String settingsM2AccentName(int n) {
+    return '色$n';
+  }
+
+  @override
+  String get settingsM2DensityCompact => 'コンパクト';
+
+  @override
+  String get settingsM2DensityComfortable => '標準';
+
+  @override
+  String get settingsM2DensitySpacious => 'ゆったり';
+
+  @override
+  String get settingsM2CornersSharp => '角張った';
+
+  @override
+  String get settingsM2CornersSoft => 'やわらか';
+
+  @override
+  String get settingsM2CornersRound => '丸い';
+
+  @override
+  String settingsSecSignOutLabel(String name) {
+    return '$nameをサインアウト';
+  }
+
+  @override
+  String get settingsSecLastActiveNow => 'たった今使用';
+
+  @override
+  String settingsSecLastActiveMinutes(int n) {
+    return '$n分前に使用';
+  }
+
+  @override
+  String settingsSecLastActiveHours(int n) {
+    return '$n時間前に使用';
+  }
+
+  @override
+  String settingsSecLastActiveDays(int n) {
+    return '$n日前に使用';
+  }
+
+  @override
+  String get settingsSecPlatformApple => 'iPhone/iPad';
+
+  @override
+  String get settingsSecPlatformAndroid => 'Android';
+
+  @override
+  String get settingsSecPlatformWeb => 'ブラウザ';
+
+  @override
+  String settingsSecConfirmOneTitle(String name) {
+    return '$nameをサインアウトしますか？';
+  }
+
+  @override
+  String get settingsSecWhy1 => 'その端末はあなたのアカウントの通知を受け取らなくなります。';
+
+  @override
+  String get settingsSecWhy2 => 'その端末ではノートとカレンダーを開けなくなります。データはサーバー上で安全に保たれます。';
+
+  @override
+  String get settingsSecWhy3 => 'その端末の未同期の変更は送信できない場合があります。';
+
+  @override
+  String get settingsSecWhy4 => '誤ってサインアウトしても問題ありません。その端末で再度サインインしてください。';
+
+  @override
+  String get settingsSecReason1Title => 'スパムまたは広告';
+
+  @override
+  String get settingsSecReason1Desc => '詐欺リンク、繰り返される迷惑メッセージ';
+
+  @override
+  String get settingsSecReason2Title => '嫌がらせまたは中傷';
+
+  @override
+  String get settingsSecReason2Desc => '個人やグループへの脅迫・侮辱';
+
+  @override
+  String get settingsSecReason3Title => '不適切なコンテンツ';
+
+  @override
+  String get settingsSecReason3Desc => '暴力的・性的・有害な内容';
+
+  @override
+  String get settingsSecReason4Title => '個人情報の漏えい';
+
+  @override
+  String get settingsSecReason4Desc => '他人の電話番号、住所、書類';
+
+  @override
+  String get settingsSecReason5Title => 'その他の理由';
+
+  @override
+  String get settingsSecReason5Desc => '下のメモ欄に簡単に説明してください';
+
+  @override
+  String get settingsPrefsReset => 'このグループをリセット';
+
+  @override
+  String get settingsPrefsNotesTitle => 'ノート';
+
+  @override
+  String get settingsPrefsNotesLead =>
+      'エディタの動作を設定します。アカウントごとに保存され、オフラインでも変更できます。';
+
+  @override
+  String get settingsPrefsNotesTryHead => '今すぐ試す';
+
+  @override
+  String get settingsPrefsNotesTryHint => '行頭に [] または [x] と入力して試してください';
+
+  @override
+  String get settingsPrefsNotesTryFallback => '[] 見積もりを送る\n[x] 会議室を予約\n通常のノート';
+
+  @override
+  String get settingsPrefsNotesSizeHead => 'エディタの文字サイズ';
+
+  @override
+  String get settingsPrefsNotesSizeNote =>
+      'ノート内の文字だけが変わります。アプリ全体の文字サイズは「文字サイズとアクセシビリティ」で設定します。';
+
+  @override
+  String get settingsPrefsNotesLineHead => '行間';
+
+  @override
+  String get settingsPrefsNotesAutoChecklist => '[] と入力するとチェックリストに';
+
+  @override
+  String get settingsPrefsNotesAutoChecklistHint =>
+      '[] または [x] で始まる行がToDoになります。';
+
+  @override
+  String get settingsPrefsNotesSpell => 'スペルチェック';
+
+  @override
+  String get settingsPrefsNotesSpellHint => '入力中に誤った単語に下線を引きます。';
+
+  @override
+  String get settingsPrefsNotesOpenLast => '編集中のノートを再度開く';
+
+  @override
+  String get settingsPrefsNotesOpenLastHint => 'アプリを開いたとき、編集中だったノートに戻ります。';
+
+  @override
+  String get settingsPrefsNotesFolderHead => '新しいノートの既定のフォルダ';
+
+  @override
+  String get settingsPrefsNotesFolderNone => 'なし';
+
+  @override
+  String get settingsPrefsNotesTextSizeLink => 'アプリ全体の文字サイズ';
+
+  @override
+  String get settingsPrefsGestTitle => 'ジェスチャーとフィードバック';
+
+  @override
+  String get settingsPrefsGestLead =>
+      'ジェスチャーは補助的な選択肢であり、唯一の方法ではありません。すべての操作はメニューからも行えます。この端末にのみ保存されます。';
+
+  @override
+  String get settingsPrefsGestViewerNote =>
+      'あなたは閲覧者またはコメント可のため、共有ノートの「削除」と「フォルダへ移動」のジェスチャーはロックされています。ピン留めは使え、あなただけに保存されます。';
+
+  @override
+  String get settingsPrefsGestSwipeLeft => 'ノートを左にスワイプ';
+
+  @override
+  String get settingsPrefsGestSwipeRight => 'ノートを右にスワイプ';
+
+  @override
+  String get settingsPrefsGestLong => 'ノートを長押し';
+
+  @override
+  String get settingsPrefsGestFab => '＋ボタンを1回タップ';
+
+  @override
+  String get settingsPrefsGestUndo => '削除には常に「元に戻す」があり、オフにできません。';
+
+  @override
+  String get settingsPrefsGestFeedbackHead => '触覚とサウンド';
+
+  @override
+  String get settingsPrefsGestHaptics => '触覚フィードバック';
+
+  @override
+  String get settingsPrefsGestHapticsHint =>
+      'スワイプがしきい値に達したとき、タスク完了時、削除時に軽く振動します。';
+
+  @override
+  String get settingsPrefsGestHapticsTry => '振動を試す';
+
+  @override
+  String get settingsPrefsGestSounds => '操作音';
+
+  @override
+  String get settingsPrefsGestSoundsHint =>
+      'スワイプ、完了、削除時にごく小さな「カチッ」という音が鳴ります。端末のサイレントモードに従います。';
+
+  @override
+  String get settingsPrefsGestLocked => 'ロールによりロック';
+
+  @override
+  String get settingsPrefsGestReset => 'ジェスチャーを既定に戻す';
+
+  @override
+  String get settingsPrefsGestSwapped =>
+      '左右を同じにはできません。もう一方は、こちらの以前の選択に切り替わりました。';
+
+  @override
+  String get settingsPrefsKeysTitle => 'iPadのショートカット';
+
+  @override
+  String get settingsPrefsKeysLead =>
+      '外付けキーボード付きのiPad向けです。アプリで⌘キーを長押しすると、OSが選択した言語でこの一覧を表示します。';
+
+  @override
+  String get settingsPrefsKeysTryHead => 'ショートカットを試す';
+
+  @override
+  String get settingsPrefsKeysTryHint =>
+      'キーボードでキーの組み合わせ（⌘またはCtrl）を押すか、下の画面上のキーボードをタップしてください。';
+
+  @override
+  String get settingsPrefsKeysNeedMeta => 'このキーには⌘も同時に押す必要があります';
+
+  @override
+  String get settingsPrefsKeysNone => 'このショートカットはありません';
+
+  @override
+  String get settingsPrefsKeysNoPerm => '何も実行されません。閲覧またはコメントのみの権限です';
+
+  @override
+  String get settingsPrefsKeysMetaLabel => 'コマンドキー ⌘';
+
+  @override
+  String get settingsPrefsKeysShiftLabel => '⇧ Shiftキー';
+
+  @override
+  String get settingsPrefsKeysOffline =>
+      'オフライン — オフライン対応の操作では、ショートカットが引き続き動作します';
+
+  @override
+  String get settingsPrefsExportTitle => 'データをエクスポート';
+
+  @override
+  String get settingsPrefsExportNoPermTitle => 'データをエクスポートできるのはオーナーだけです';
+
+  @override
+  String get settingsPrefsExportBack => '設定に戻る';
+
+  @override
+  String get settingsPrefsExportIncludeHead => '含まれるもの';
+
+  @override
+  String get settingsPrefsExportNotes => 'ノート';
+
+  @override
+  String get settingsPrefsExportEvents => '予定';
+
+  @override
+  String get settingsPrefsExportAttach => 'コメントと添付ファイルはこのエクスポートにまだ含まれません';
+
+  @override
+  String get settingsPrefsExportFormatHead => '形式';
+
+  @override
+  String get settingsPrefsExportReadable => '読みやすい形式（おすすめ）';
+
+  @override
+  String get settingsPrefsExportReadableHint =>
+      'ノートはMarkdown、カレンダーは.ics — どのアプリでも開けます。';
+
+  @override
+  String get settingsPrefsExportJson => '生データ（JSON）';
+
+  @override
+  String get settingsPrefsExportJsonHint => '別のサービスへ移行したい人向けです。';
+
+  @override
+  String get settingsPrefsExportBoth => '両方';
+
+  @override
+  String get settingsPrefsExportBothHint => 'ファイルが大きくなります。';
+
+  @override
+  String get settingsPrefsExportLocked =>
+      'ロックされ、プレビューが非表示のノートは、内容がファイルに含まれません。';
+
+  @override
+  String get settingsPrefsExportLog => '受け取れるのは、あなたがオーナーのワークスペースのデータだけです。';
+
+  @override
+  String get settingsPrefsExportCreate => 'エクスポートファイルを作成';
+
+  @override
+  String get settingsPrefsExportOffline =>
+      'オフライン — エクスポートファイルの作成にはネットワーク接続が必要です';
+
+  @override
+  String get settingsPrefsExportRunning => 'ファイルを作成中…';
+
+  @override
+  String get settingsPrefsExportDoneTitle => 'エクスポートファイルの準備ができました';
+
+  @override
+  String get settingsPrefsExportShare => '保存または共有';
+
+  @override
+  String get settingsPrefsExportAgain => 'もう一度エクスポート';
+
+  @override
+  String get settingsPrefsExportKeep =>
+      'ファイルはあなたの端末にのみ保存されます。安全な場所に保管してください。チーム全体の内容が含まれています。';
+
+  @override
+  String get settingsPrefsExportError =>
+      'ファイルの作成が中断されました。データは変更されていません。もう一度お試しください。';
+
+  @override
+  String get settingsPrefsExportRetry => '再試行';
+
+  @override
+  String get settingsPrefsExportShared => 'ファイルを保存または共有しました';
+
+  @override
+  String get settingsPrefsExportNotShared => 'ファイルは保存されていません';
+
+  @override
+  String get settingsPrefsExportUnavailable => 'このバージョンではファイルの共有は利用できません。';
+
+  @override
+  String get settingsPrefsExportNothing => 'エクスポートする項目を1つ以上選んでください';
+
+  @override
+  String get settingsPrefsLineCompact => 'コンパクト';
+
+  @override
+  String get settingsPrefsLineComfortable => '標準';
+
+  @override
+  String get settingsPrefsLineSpacious => 'ゆったり';
+
+  @override
+  String get settingsPrefsSwipeTrash => '削除';
+
+  @override
+  String get settingsPrefsSwipePin => 'ピン留め / 解除';
+
+  @override
+  String get settingsPrefsSwipeMove => 'フォルダへ移動';
+
+  @override
+  String get settingsPrefsSwipeNone => '何もしない';
+
+  @override
+  String get settingsPrefsLongSelect => '複数選択';
+
+  @override
+  String get settingsPrefsLongMenu => 'メニューを開く';
+
+  @override
+  String get settingsPrefsLongPreview => 'クイックルック';
+
+  @override
+  String get settingsPrefsFabNote => '新規ノート';
+
+  @override
+  String get settingsPrefsFabChecklist => 'チェックリスト';
+
+  @override
+  String get settingsPrefsFabEvent => '新規予定';
+
+  @override
+  String get settingsPrefsFabQuick => 'クイックメモ';
+
+  @override
+  String get settingsPrefsGroupNotes => 'ノート';
+
+  @override
+  String get settingsPrefsGroupCalendar => 'カレンダー';
+
+  @override
+  String get settingsPrefsGroupEditing => 'ノート編集中';
+
+  @override
+  String get settingsPrefsGroupGeneral => '一般';
+
+  @override
+  String get settingsPrefsShortcutNameNew => 'ノートを作成';
+
+  @override
+  String get settingsPrefsShortcutResultNew => '新しいノートを作成しました';
+
+  @override
+  String get settingsPrefsShortcutNameQuick => 'クイックメモ';
+
+  @override
+  String get settingsPrefsShortcutResultQuick => 'クイックメモを開きました';
+
+  @override
+  String get settingsPrefsShortcutNameSearch => '検索';
+
+  @override
+  String get settingsPrefsShortcutResultSearch => '検索を開きました';
+
+  @override
+  String get settingsPrefsShortcutNameToday => '今日へ移動';
+
+  @override
+  String get settingsPrefsShortcutResultToday => '今日に戻りました';
+
+  @override
+  String get settingsPrefsShortcutNamePrev => '前の日または週';
+
+  @override
+  String get settingsPrefsShortcutResultPrev => '1日または1週間戻りました';
+
+  @override
+  String get settingsPrefsShortcutNameNext => '次の日または週';
+
+  @override
+  String get settingsPrefsShortcutResultNext => '1日または1週間進みました';
+
+  @override
+  String get settingsPrefsShortcutNameViewDay => '日表示';
+
+  @override
+  String get settingsPrefsShortcutResultViewDay => '日表示に切り替えました';
+
+  @override
+  String get settingsPrefsShortcutNameViewWeek => '週表示';
+
+  @override
+  String get settingsPrefsShortcutResultViewWeek => '週表示に切り替えました';
+
+  @override
+  String get settingsPrefsShortcutNameViewMonth => '月表示';
+
+  @override
+  String get settingsPrefsShortcutResultViewMonth => '月表示に切り替えました';
+
+  @override
+  String get settingsPrefsShortcutNameNewEvent => '予定を作成';
+
+  @override
+  String get settingsPrefsShortcutResultNewEvent => '新規予定を開きました';
+
+  @override
+  String get settingsPrefsShortcutNameBold => '太字';
+
+  @override
+  String get settingsPrefsShortcutResultBold => '太字をオンにしました';
+
+  @override
+  String get settingsPrefsShortcutNameItalic => '斜体';
+
+  @override
+  String get settingsPrefsShortcutResultItalic => '斜体をオンにしました';
+
+  @override
+  String get settingsPrefsShortcutNameUnderline => '下線';
+
+  @override
+  String get settingsPrefsShortcutResultUnderline => '下線をオンにしました';
+
+  @override
+  String get settingsPrefsShortcutNameUndo => '元に戻す';
+
+  @override
+  String get settingsPrefsShortcutResultUndo => '元に戻しました';
+
+  @override
+  String get settingsPrefsShortcutNameRedo => 'やり直し';
+
+  @override
+  String get settingsPrefsShortcutResultRedo => 'やり直しました';
+
+  @override
+  String get settingsPrefsShortcutNameSettings => '設定を開く';
+
+  @override
+  String get settingsPrefsShortcutResultSettings => '設定を開きました';
+
+  @override
+  String get settingsPrefsShortcutNameBack => '戻る';
+
+  @override
+  String get settingsPrefsShortcutResultBack => '前の画面に戻りました';
+
+  @override
+  String settingsPrefsExportNoPermText(String ws) {
+    return 'あなたは$wsのオーナーではないため、「データをエクスポート」は使えません。';
+  }
+
+  @override
+  String settingsPrefsExportLead(String ws) {
+    return '$wsのすべてのデータを読める形式でダウンロードします。自分用のコピーとして、または必要なときに移行するために使えます。';
+  }
+
+  @override
+  String settingsPrefsExportEstimate(String size) {
+    return '推定サイズ: $size';
+  }
+
+  @override
+  String get settingsPrefsExportWorkspaceFallback => 'ワークスペース';
+
+  @override
+  String get releaseNote010Item1 =>
+      '月・週・日・リストのカレンダー。週の開始日、12/24時間表示、週番号の表示を選べます。';
+
+  @override
+  String get releaseNote010Item2 => '既定の長さを選んで、予定をすばやく作成できます。';
+
+  @override
+  String get releaseNote010Item3 => 'ノート、フォルダ、タグ、ゴミ箱、検索。';
+
+  @override
+  String get releaseNote010Item4 => '大きい文字サイズとライト/ダークの外観。';
+
+  @override
+  String get settingsLockTimeoutImmediately => 'すぐに';
+
+  @override
+  String get settingsLockTimeoutOneMinute => '1分後';
+
+  @override
+  String get settingsLockTimeoutFiveMinutes => '5分後';
+
+  @override
+  String get settingsLockTimeoutFifteenMinutes => '15分後';
 }

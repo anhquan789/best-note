@@ -9,8 +9,9 @@ import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/settings/notes_prefs.dart';
 import 'prefs_widgets.dart';
 import 'settings_more_widgets.dart';
-import 'settings_prefs_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-NOTES (Gói WP-15, lát 4): cài đặt trình soạn thảo, theo tài khoản. Ngoại tuyến vẫn đổi được.
 class NotesPrefsPage extends ConsumerStatefulWidget {
@@ -21,7 +22,18 @@ class NotesPrefsPage extends ConsumerStatefulWidget {
 }
 
 class _NotesPrefsPageState extends ConsumerState<NotesPrefsPage> {
-  final _try = TextEditingController(text: PrefsStrings.notesTryFallback);
+  final _try = TextEditingController();
+  var _seeded = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Chữ mẫu theo ngôn ngữ: gán một lần khi đã có ngữ cảnh (không ghi đè chữ người dùng gõ).
+    if (!_seeded) {
+      _seeded = true;
+      _try.text = context.l10n.settingsPrefsNotesTryFallback;
+    }
+  }
 
   @override
   void dispose() {
@@ -39,10 +51,10 @@ class _NotesPrefsPageState extends ConsumerState<NotesPrefsPage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: PrefsStrings.notesTitle,
+        title: context.l10n.settingsPrefsNotesTitle,
         children: [
-          Text(PrefsStrings.notesLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
-          const SmHead(PrefsStrings.notesTryHead),
+          Text(context.l10n.settingsPrefsNotesLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+          SmHead(context.l10n.settingsPrefsNotesTryHead),
           SmCard(
             padding: const EdgeInsets.all(AppTokens.s4),
             children: [
@@ -53,7 +65,7 @@ class _NotesPrefsPageState extends ConsumerState<NotesPrefsPage> {
                 maxLines: 5,
                 onChanged: (_) => setState(() {}),
                 style: ts(t.ink, AppTokens.tBody),
-                decoration: const InputDecoration(hintText: PrefsStrings.notesTryHint),
+                decoration: InputDecoration(hintText: context.l10n.settingsPrefsNotesTryHint),
                 spellCheckConfiguration: p.spell && WidgetsBinding.instance.platformDispatcher.nativeSpellCheckServiceDefined ? const SpellCheckConfiguration() : const SpellCheckConfiguration.disabled(),
               ),
               const SizedBox(height: AppTokens.s3),
@@ -84,29 +96,29 @@ class _NotesPrefsPageState extends ConsumerState<NotesPrefsPage> {
               ),
             ],
           ),
-          const SmHead(PrefsStrings.notesSizeHead),
+          SmHead(context.l10n.settingsPrefsNotesSizeHead),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            for (final v in notesFontScaleChoices) SmChoice(key: Key('notes-size-$v'), label: PrefsStrings.percent(v), selected: p.fontScale == v, onTap: () => n.set(defNotesFontScale, v)),
+            for (final v in notesFontScaleChoices) SmChoice(key: Key('notes-size-$v'), label: settingsTextPercent(v), selected: p.fontScale == v, onTap: () => n.set(defNotesFontScale, v)),
           ]),
           const SizedBox(height: AppTokens.s2),
-          Text(PrefsStrings.notesSizeNote, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-          const SmHead(PrefsStrings.notesLineHead),
+          Text(context.l10n.settingsPrefsNotesSizeNote, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          SmHead(context.l10n.settingsPrefsNotesLineHead),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            for (final v in notesLineHeightChoices) SmChoice(key: Key('notes-line-$v'), label: PrefsStrings.lineHeight(v), selected: p.lineHeight == v, onTap: () => n.set(defNotesLineHeight, v)),
+            for (final v in notesLineHeightChoices) SmChoice(key: Key('notes-line-$v'), label: context.l10n.settingsPrefsLineHeightName(v), selected: p.lineHeight == v, onTap: () => n.set(defNotesLineHeight, v)),
           ]),
           const SizedBox(height: AppTokens.s6),
           SmCard(children: [
-            SmSwitchRow(id: 'notes-auto', title: PrefsStrings.notesAutoChecklist, hint: PrefsStrings.notesAutoChecklistHint, value: p.autoChecklist, onChanged: (v) => n.set(defNotesAutoChecklist, v)),
-            SmSwitchRow(id: 'notes-spell', title: PrefsStrings.notesSpell, hint: PrefsStrings.notesSpellHint, value: p.spell, onChanged: (v) => n.set(defNotesSpell, v)),
-            SmSwitchRow(id: 'notes-last', title: PrefsStrings.notesOpenLast, hint: PrefsStrings.notesOpenLastHint, value: p.openLast, onChanged: (v) => n.set(defNotesOpenLast, v)),
+            SmSwitchRow(id: 'notes-auto', title: context.l10n.settingsPrefsNotesAutoChecklist, hint: context.l10n.settingsPrefsNotesAutoChecklistHint, value: p.autoChecklist, onChanged: (v) => n.set(defNotesAutoChecklist, v)),
+            SmSwitchRow(id: 'notes-spell', title: context.l10n.settingsPrefsNotesSpell, hint: context.l10n.settingsPrefsNotesSpellHint, value: p.spell, onChanged: (v) => n.set(defNotesSpell, v)),
+            SmSwitchRow(id: 'notes-last', title: context.l10n.settingsPrefsNotesOpenLast, hint: context.l10n.settingsPrefsNotesOpenLastHint, value: p.openLast, onChanged: (v) => n.set(defNotesOpenLast, v)),
           ]),
-          const SmHead(PrefsStrings.notesFolderHead),
+          SmHead(context.l10n.settingsPrefsNotesFolderHead),
           SmCard(children: [
-            PrefOption(key: const Key('notes-folder-none'), title: PrefsStrings.notesFolderNone, selected: p.folderId.isEmpty, onTap: () => n.set(defNotesFolder, '')),
+            PrefOption(key: const Key('notes-folder-none'), title: context.l10n.settingsPrefsNotesFolderNone, selected: p.folderId.isEmpty, onTap: () => n.set(defNotesFolder, '')),
             for (final f in folders ?? const []) PrefOption(key: Key('notes-folder-${f.id}'), title: f.name, selected: p.folderId == f.id, onTap: () => n.set(defNotesFolder, f.id)),
           ]),
           const SizedBox(height: AppTokens.s6),
-          PillButton(key: const Key('notes-reset'), label: PrefsStrings.reset, kind: BtnKind.outline, onTap: () => n.resetNotes()),
+          PillButton(key: const Key('notes-reset'), label: context.l10n.settingsPrefsReset, kind: BtnKind.outline, onTap: () => n.resetNotes()),
         ],
       ),
     );

@@ -7,10 +7,10 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/settings/setup_flow.dart';
 import 'prefs_widgets.dart';
-import 'settings_more2_strings.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 const _textChoices = [100, 115, 130, 150];
 
@@ -41,7 +41,7 @@ class _SetupPageState extends ConsumerState<SetupPage> {
     final step = _step;
 
     String langName(LanguageChoice c) => switch (c) { LanguageChoice.system => context.l10n.settingsSystemLanguage, LanguageChoice.vi => 'Tiếng Việt', LanguageChoice.en => 'English', LanguageChoice.ja => '日本語' };
-    String themeName(ThemeMode m) => switch (m) { ThemeMode.system => More2Strings.themeSystem, ThemeMode.light => More2Strings.themeLight, ThemeMode.dark => More2Strings.themeDark };
+    String themeName(ThemeMode m) => switch (m) { ThemeMode.system => context.l10n.settingsM2ThemeSystem, ThemeMode.light => context.l10n.settingsM2ThemeLight, ThemeMode.dark => context.l10n.settingsM2ThemeDark };
 
     Widget stepBody(SetupStep s) => switch (s) {
           SetupStep.language => SmCard(children: [
@@ -51,45 +51,45 @@ class _SetupPageState extends ConsumerState<SetupPage> {
               for (final m in ThemeMode.values) PrefOption(key: Key('setup-theme-${m.name}'), title: themeName(m), selected: theme == m, onTap: () => ref.read(themeModeProvider.notifier).set(m)),
             ]),
           SetupStep.textSize => SmCard(children: [
-              PrefOption(key: const Key('setup-text-system'), title: More2Strings.textSystem, selected: text == null, onTap: () => ref.read(textScaleProvider.notifier).useSystem()),
-              for (final p in _textChoices) PrefOption(key: Key('setup-text-$p'), title: More2Strings.textPercent(p), selected: text == p, onTap: () => ref.read(textScaleProvider.notifier).set(p)),
+              PrefOption(key: const Key('setup-text-system'), title: context.l10n.settingsM2TextSystem, selected: text == null, onTap: () => ref.read(textScaleProvider.notifier).useSystem()),
+              for (final p in _textChoices) PrefOption(key: Key('setup-text-$p'), title: settingsTextPercent(p), selected: text == p, onTap: () => ref.read(textScaleProvider.notifier).set(p)),
             ]),
         };
 
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: More2Strings.setupTitle,
+        title: context.l10n.settingsM2SetupTitle,
         children: [
-          Text(More2Strings.setupProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          Text(context.l10n.settingsM2SetupProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           const SizedBox(height: AppTokens.s3),
           if (step != null) ...[
-            Semantics(liveRegion: true, child: Text(More2Strings.stepOf(step.index + 1, SetupStep.values.length), key: const Key('setup-progress'), style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700))),
+            Semantics(liveRegion: true, child: Text(context.l10n.settingsM2SetupStepOf(step.index + 1, SetupStep.values.length), key: const Key('setup-progress'), style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700))),
             const SizedBox(height: AppTokens.s1),
-            Semantics(header: true, child: Text(More2Strings.stepTitle(step), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(context.l10n.settingsSetupStepTitle(step), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s4),
             stepBody(step),
             const SizedBox(height: AppTokens.s5),
-            PillButton(key: const Key('setup-next'), label: nextStep(step) == null ? More2Strings.setupFinish : More2Strings.setupNext, onTap: () => nextStep(step) == null ? _finish() : setState(() => _step = nextStep(step))),
+            PillButton(key: const Key('setup-next'), label: nextStep(step) == null ? context.l10n.settingsM2SetupFinish : context.l10n.settingsM2SetupNext, onTap: () => nextStep(step) == null ? _finish() : setState(() => _step = nextStep(step))),
             const SizedBox(height: AppTokens.s2),
-            if (prevStep(step) != null) PillButton(key: const Key('setup-back'), label: More2Strings.setupBack, kind: BtnKind.tonal, onTap: () => setState(() => _step = prevStep(step))),
+            if (prevStep(step) != null) PillButton(key: const Key('setup-back'), label: context.l10n.settingsM2SetupBack, kind: BtnKind.tonal, onTap: () => setState(() => _step = prevStep(step))),
             if (prevStep(step) != null) const SizedBox(height: AppTokens.s2),
-            PillButton(key: const Key('setup-skip-step'), label: More2Strings.setupSkipStep, kind: BtnKind.text, onTap: () => nextStep(step) == null ? _finish() : setState(() => _step = nextStep(step))),
-            PillButton(key: const Key('setup-skip-all'), label: More2Strings.setupSkipAll, kind: BtnKind.text, onTap: _finish),
+            PillButton(key: const Key('setup-skip-step'), label: context.l10n.settingsM2SetupSkipStep, kind: BtnKind.text, onTap: () => nextStep(step) == null ? _finish() : setState(() => _step = nextStep(step))),
+            PillButton(key: const Key('setup-skip-all'), label: context.l10n.settingsM2SetupSkipAll, kind: BtnKind.text, onTap: _finish),
           ] else ...[
-            Semantics(header: true, child: Text(More2Strings.setupSummaryTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(context.l10n.settingsM2SetupSummaryTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s2),
-            Text(More2Strings.setupSummaryText, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+            Text(context.l10n.settingsM2SetupSummaryText, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.s4),
             SmCard(key: const Key('setup-summary'), children: [
-              _row(context, More2Strings.stepTitle(SetupStep.language), langName(lang)),
-              _row(context, More2Strings.stepTitle(SetupStep.theme), themeName(theme)),
-              _row(context, More2Strings.stepTitle(SetupStep.textSize), text == null ? More2Strings.textSystem : More2Strings.textPercent(text)),
+              _row(context, context.l10n.settingsSetupStepTitle(SetupStep.language), langName(lang)),
+              _row(context, context.l10n.settingsSetupStepTitle(SetupStep.theme), themeName(theme)),
+              _row(context, context.l10n.settingsSetupStepTitle(SetupStep.textSize), text == null ? context.l10n.settingsM2TextSystem : settingsTextPercent(text)),
             ]),
             const SizedBox(height: AppTokens.s5),
-            PillButton(key: const Key('setup-done'), label: More2Strings.setupDone, onTap: () => Navigator.of(context).maybePop()),
+            PillButton(key: const Key('setup-done'), label: context.l10n.settingsM2SetupDone, onTap: () => Navigator.of(context).maybePop()),
             const SizedBox(height: AppTokens.s2),
-            PillButton(key: const Key('setup-restart'), label: More2Strings.setupRestart, kind: BtnKind.outline, onTap: () {
+            PillButton(key: const Key('setup-restart'), label: context.l10n.settingsM2SetupRestart, kind: BtnKind.outline, onTap: () {
               n.restartSetup();
               setState(() => _step = SetupStep.language);
             }),

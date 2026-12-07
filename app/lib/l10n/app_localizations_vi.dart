@@ -4346,4 +4346,1048 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsMoreValueSystem => 'Theo máy';
+
+  @override
+  String get settingsM2LogTitle => 'Nhật ký cài đặt';
+
+  @override
+  String get settingsM2LogOffline =>
+      'Ngoại tuyến — hoàn tác cài đặt Máy này dùng được; thay đổi Tài khoản và Không gian sẽ đồng bộ khi có mạng';
+
+  @override
+  String get settingsM2LogEmptyTitle => 'Chưa có thay đổi nào';
+
+  @override
+  String get settingsM2LogEmptyText =>
+      'Khi bạn đổi một cài đặt, nó hiện ở đây: đã đổi gì, lúc nào, từ giá trị nào — và bạn hoàn tác được.';
+
+  @override
+  String get settingsM2LogLead =>
+      'Mọi thay đổi cài đặt của bạn, mới nhất ở trên. Chạm một dòng để quay về mốc đó.';
+
+  @override
+  String get settingsM2LogPrivacy =>
+      'Nhật ký chỉ lưu tên cài đặt, giờ và giá trị cũ/mới của cài đặt an toàn — không có nội dung ghi chú.';
+
+  @override
+  String get settingsM2LogHidden => 'Giá trị không được ghi';
+
+  @override
+  String get settingsM2LogRevert => 'Quay về mốc này';
+
+  @override
+  String get settingsM2LogRevertNo =>
+      'Dòng này không lưu giá trị nên không hoàn tác được';
+
+  @override
+  String get settingsM2LogRevertNet => 'Cần có mạng để hoàn tác cài đặt này';
+
+  @override
+  String get settingsM2LogClose => 'Đóng';
+
+  @override
+  String get settingsM2LogReset => 'Đặt lại về mặc định';
+
+  @override
+  String get settingsM2LogResetSub =>
+      'Xác nhận hai bước, hoàn tác được ngay sau đó. Dữ liệu của bạn không bị đụng tới.';
+
+  @override
+  String get settingsM2LogResetNot => 'KHÔNG bị đặt lại';
+
+  @override
+  String get settingsM2LogResetContinue => 'Tiếp tục';
+
+  @override
+  String get settingsM2LogResetStep2 =>
+      'Bước cuối. Sau khi đặt lại, bạn vẫn hoàn tác được ngay bằng nút ở dưới.';
+
+  @override
+  String get settingsM2LogResetNow => 'Đặt lại ngay';
+
+  @override
+  String get settingsM2Cancel => 'Hủy';
+
+  @override
+  String get settingsM2LogResetDone => 'Đã đặt lại mọi cài đặt về mặc định';
+
+  @override
+  String get settingsM2Undo => 'Hoàn tác';
+
+  @override
+  String get settingsM2QuickTitle => 'Cài đặt nhanh';
+
+  @override
+  String get settingsM2QuickLead =>
+      'Chạm để bật/tắt · nhấn giữ một ô để mở trang chi tiết. Chấm màu = khác mặc định. Chỉ áp dụng cho máy này.';
+
+  @override
+  String get settingsM2QuickProposal =>
+      'Đề xuất CS-14 — chờ chủ dự án duyệt ở G1 (GQ-33)';
+
+  @override
+  String get settingsM2QuickReset => 'Đặt lại về mặc định';
+
+  @override
+  String get settingsM2QuickTheme => 'Giao diện tối';
+
+  @override
+  String get settingsM2QuickLowData => 'Tiết kiệm dữ liệu';
+
+  @override
+  String get settingsM2QuickBigText => 'Chữ lớn';
+
+  @override
+  String get settingsM2QuickHaptics => 'Rung phản hồi';
+
+  @override
+  String get settingsM2On => 'Bật';
+
+  @override
+  String get settingsM2Off => 'Tắt';
+
+  @override
+  String get settingsM2QuickBigTextOn => 'Bật · 130%';
+
+  @override
+  String get settingsM2QuickBigTextOff => 'Theo hệ thống';
+
+  @override
+  String get settingsM2QuickDetail => 'Mở trang chi tiết';
+
+  @override
+  String get settingsM2QuickChanged => 'khác mặc định';
+
+  @override
+  String get settingsM2SetupTitle => 'Tùy chỉnh lần đầu';
+
+  @override
+  String get settingsM2SetupProposal =>
+      'Đề xuất CS-14 — chờ chủ dự án duyệt ở G1 (GQ-33)';
+
+  @override
+  String get settingsM2SetupSkipAll => 'Bỏ qua tất cả';
+
+  @override
+  String get settingsM2SetupSkipStep => 'Bỏ qua bước này';
+
+  @override
+  String get settingsM2SetupBack => 'Quay lại';
+
+  @override
+  String get settingsM2SetupNext => 'Tiếp tục';
+
+  @override
+  String get settingsM2SetupFinish => 'Xem tóm tắt';
+
+  @override
+  String get settingsM2SetupDone => 'Xong';
+
+  @override
+  String get settingsM2SetupRestart => 'Làm lại từ đầu';
+
+  @override
+  String get settingsM2SetupSummaryTitle => 'Mọi thứ đã sẵn sàng';
+
+  @override
+  String get settingsM2SetupSummaryText =>
+      'Bạn đổi lại được bất cứ lúc nào trong Cài đặt.';
+
+  @override
+  String get settingsM2ThemeSystem => 'Theo hệ thống';
+
+  @override
+  String get settingsM2ThemeLight => 'Sáng';
+
+  @override
+  String get settingsM2ThemeDark => 'Tối';
+
+  @override
+  String get settingsM2TextSystem => 'Theo hệ thống';
+
+  @override
+  String get settingsM2StudioTitle => 'Studio giao diện';
+
+  @override
+  String get settingsM2StudioProposal =>
+      'Đề xuất CS-02 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33)';
+
+  @override
+  String get settingsM2StudioOffline =>
+      'Ngoại tuyến — màu nhấn sẽ đồng bộ sang máy khác khi có mạng; phần còn lại chỉ ở máy này nên vẫn đổi được';
+
+  @override
+  String get settingsM2StudioPreview => 'Xem trước sống';
+
+  @override
+  String get settingsM2StudioPreviewTitle => 'Họp kế hoạch quý 4';
+
+  @override
+  String get settingsM2StudioPreviewText =>
+      'Mục tiêu: ra bản beta trước 15/12.';
+
+  @override
+  String get settingsM2StudioPresets => 'Bộ chủ đề đặt sẵn';
+
+  @override
+  String get settingsM2StudioPresetsHint =>
+      'Một chạm đổi cả bộ: màu nhấn, mật độ, bo góc. Chưa ưng thì Hoàn tác.';
+
+  @override
+  String get settingsM2StudioAccent => 'Màu nhấn';
+
+  @override
+  String get settingsM2StudioAccentDefault => 'Mặc định';
+
+  @override
+  String get settingsM2StudioAccentNote =>
+      'Chỉ chọn trong bảng màu của app, không nhập màu tùy ý.';
+
+  @override
+  String get settingsM2StudioDensity => 'Mật độ';
+
+  @override
+  String get settingsM2StudioRadius => 'Độ bo góc';
+
+  @override
+  String get settingsM2StudioTouch => 'Vùng chạm tối thiểu';
+
+  @override
+  String get settingsM2StudioHand => 'Cầm một tay';
+
+  @override
+  String get settingsM2StudioLeftHand => 'Tay thuận — nút + nằm cùng bên';
+
+  @override
+  String get settingsM2StudioLeftHandHint => 'Bật nếu bạn thuận tay trái.';
+
+  @override
+  String get settingsM2StudioScope =>
+      'Màu nhấn theo tài khoản; các mục còn lại chỉ ở máy này. Mọi thay đổi có trong Nhật ký cài đặt.';
+
+  @override
+  String get settingsM2StudioApplyNote =>
+      'Hiện chỉ xem trước; áp dụng cho cả app ở bước sau.';
+
+  @override
+  String get settingsM2StudioReset => 'Đặt lại Studio';
+
+  @override
+  String get settingsSecBack => 'Quay lại';
+
+  @override
+  String get settingsSecDevicesTitle => 'Thiết bị đã đăng nhập';
+
+  @override
+  String get settingsSecDevicesLead =>
+      'Những máy đang đăng nhập tài khoản của bạn. Không nhận ra máy nào? Đăng xuất nó ngay — thông báo của tài khoản sẽ ngừng gửi tới máy đó.';
+
+  @override
+  String get settingsSecDevicesOffline =>
+      'Ngoại tuyến — đang xem danh sách đã lưu. Đăng xuất máy khác cần mạng.';
+
+  @override
+  String get settingsSecDevicesUnavailable =>
+      'Danh sách thiết bị chưa khả dụng ở bản này.';
+
+  @override
+  String get settingsSecDevicesFailed =>
+      'Chưa tải được danh sách thiết bị. Thử lại sau.';
+
+  @override
+  String get settingsSecDevicesRetry => 'Thử lại';
+
+  @override
+  String get settingsSecThisDevice => 'Máy này';
+
+  @override
+  String get settingsSecOtherDevices => 'Máy khác';
+
+  @override
+  String get settingsSecCurrentBadge => 'Đang dùng';
+
+  @override
+  String get settingsSecNoOthers => 'Không có máy nào khác đang đăng nhập.';
+
+  @override
+  String get settingsSecNoOthersSub =>
+      'Tài khoản của bạn chỉ đang dùng trên máy này.';
+
+  @override
+  String get settingsSecSignOut => 'Đăng xuất';
+
+  @override
+  String get settingsSecSignOutAll => 'Đăng xuất tất cả máy khác';
+
+  @override
+  String get settingsSecConfirmNo => 'Hủy';
+
+  @override
+  String get settingsSecConfirmYes => 'Đăng xuất';
+
+  @override
+  String get settingsSecConfirmOneText =>
+      'Máy đó sẽ ngừng nhận thông báo và không mở được ghi chú, lịch của bạn. Dữ liệu vẫn an toàn trên máy chủ. Đăng nhập lại trên máy đó là dùng được.';
+
+  @override
+  String get settingsSecConfirmAllTitle => 'Đăng xuất tất cả máy khác?';
+
+  @override
+  String get settingsSecConfirmAllText =>
+      'Mọi máy khác sẽ bị đăng xuất. Thay đổi chưa đồng bộ trên các máy đó có thể không gửi được.';
+
+  @override
+  String get settingsSecSignedOutOne => 'Đã đăng xuất máy đó.';
+
+  @override
+  String get settingsSecSignedOutAll => 'Đã đăng xuất các máy khác.';
+
+  @override
+  String get settingsSecNeedsNetwork => 'Cần có mạng để đăng xuất máy khác.';
+
+  @override
+  String get settingsSecSignOutFailed => 'Chưa đăng xuất được. Thử lại nhé.';
+
+  @override
+  String get settingsSecWhyHead => 'Điều gì xảy ra khi đăng xuất từ xa';
+
+  @override
+  String get settingsSecPlaceNote =>
+      'Địa điểm chỉ là ước tính từ địa chỉ mạng, không phải vị trí chính xác.';
+
+  @override
+  String get settingsSecSecurityTitle => 'Bảo mật';
+
+  @override
+  String get settingsSecHeroOnTitle => 'Ứng dụng đang được khóa';
+
+  @override
+  String get settingsSecHeroOnText =>
+      'Ai cầm máy mở khóa của bạn cũng phải xác thực mới đọc được ghi chú.';
+
+  @override
+  String get settingsSecHeroOffTitle => 'Ứng dụng chưa có khóa';
+
+  @override
+  String get settingsSecHeroOffText =>
+      'Ai cầm máy đang mở khóa của bạn đều mở được app và đọc ghi chú.';
+
+  @override
+  String get settingsSecLockUnavailable =>
+      'Khóa ứng dụng chưa khả dụng ở bản này.';
+
+  @override
+  String get settingsSecLockHead => 'Khóa ứng dụng';
+
+  @override
+  String get settingsSecLockRow => 'Khóa ứng dụng';
+
+  @override
+  String get settingsSecLockRowOn => 'Đang bật';
+
+  @override
+  String get settingsSecLockRowOff => 'Đang tắt';
+
+  @override
+  String get settingsSecLockWhen => 'Khóa lại sau';
+
+  @override
+  String get settingsSecLimits =>
+      'Khóa chỉ che app trên máy này. Nó không mã hóa dữ liệu và không thay khóa màn hình của điện thoại.';
+
+  @override
+  String get settingsSecAccountHead => 'Tài khoản';
+
+  @override
+  String get settingsSecNewDeviceTitle => 'Đăng nhập trên máy mới';
+
+  @override
+  String get settingsSecNewDeviceBadge => 'Luôn bật';
+
+  @override
+  String get settingsSecNewDeviceText =>
+      'Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple. Bạn sẽ thấy nó trong danh sách thiết bị và có thể đăng xuất từ xa.';
+
+  @override
+  String get settingsSecNewDeviceFixed =>
+      'Không tắt được — đây là nền tảng của bảo mật tài khoản.';
+
+  @override
+  String get settingsSecDevicesRow => 'Thiết bị đã đăng nhập';
+
+  @override
+  String get settingsSecDevicesRowSub => 'Xem và đăng xuất máy lạ';
+
+  @override
+  String get settingsSecReportTitle => 'Báo cáo nội dung lạm dụng';
+
+  @override
+  String get settingsSecReportOffline =>
+      'Ngoại tuyến — cần có mạng để gửi báo cáo.';
+
+  @override
+  String get settingsSecReportUnavailable => 'Báo cáo chưa khả dụng ở bản này.';
+
+  @override
+  String get settingsSecReportError =>
+      'Chưa gửi được báo cáo. Nội dung bạn nhập vẫn còn, thử lại nhé.';
+
+  @override
+  String get settingsSecReportLead =>
+      'Cho hỗ trợ biết nội dung hoặc người dùng nào đang gây hại. Chỉ mã nội dung và mã không gian được đính kèm — không kèm tiêu đề hay nội dung.';
+
+  @override
+  String get settingsSecKindNote => 'Ghi chú';
+
+  @override
+  String get settingsSecKindComment => 'Bình luận';
+
+  @override
+  String get settingsSecKindMember => 'Thành viên';
+
+  @override
+  String get settingsSecCodeLabel => 'Mã nội dung';
+
+  @override
+  String get settingsSecCodeHint => 'Dán mã nội dung cần báo cáo';
+
+  @override
+  String get settingsSecContextHead => 'Nội dung được báo cáo';
+
+  @override
+  String get settingsSecReasonHead => 'Lý do';
+
+  @override
+  String get settingsSecNoteLabel =>
+      'Ghi chú thêm (không bắt buộc, bắt buộc với \"Lý do khác\")';
+
+  @override
+  String get settingsSecNoteHint => 'Điều gì đang xảy ra?';
+
+  @override
+  String get settingsSecAnonymous => 'Người bị báo cáo không biết ai đã gửi.';
+
+  @override
+  String get settingsSecSend => 'Gửi tới hỗ trợ';
+
+  @override
+  String get settingsSecSending => 'Đang gửi tới hỗ trợ…';
+
+  @override
+  String get settingsSecDoneTitle => 'Đã gửi tới hỗ trợ';
+
+  @override
+  String get settingsSecDoneText =>
+      'Chúng tôi đã nhận báo cáo của bạn. Hỗ trợ sẽ xem xét và xử lý; bạn không cần làm gì thêm.';
+
+  @override
+  String get settingsSecDoneCode => 'Mã báo cáo';
+
+  @override
+  String get settingsSecDoneButton => 'Xong';
+
+  @override
+  String get settingsSecAnother => 'Gửi báo cáo khác';
+
+  @override
+  String get settingsM2LogResetKeep1 =>
+      'Ghi chú, sự kiện, bình luận và tệp đính kèm của bạn';
+
+  @override
+  String get settingsM2LogResetKeep2 =>
+      'Tài khoản đăng nhập, hồ sơ và các máy đã đăng nhập';
+
+  @override
+  String get settingsM2LogResetKeep3 => 'Thành viên, vai trò và gói đăng ký';
+
+  @override
+  String get settingsM2LogResetKeep4 =>
+      'Quyền thông báo và cài đặt của hệ điều hành';
+
+  @override
+  String get settingsM2LogScopeDevice => 'Máy này';
+
+  @override
+  String get settingsM2LogScopeAccount => 'Tài khoản';
+
+  @override
+  String get settingsM2LogScopeWorkspace => 'Không gian';
+
+  @override
+  String get settingsM2StepLanguage => 'Chọn ngôn ngữ';
+
+  @override
+  String get settingsM2StepTheme => 'Chọn giao diện';
+
+  @override
+  String get settingsM2StepTextSize => 'Chọn cỡ chữ';
+
+  @override
+  String settingsM2SetupStepOf(int i, int n) {
+    return 'Bước $i/$n';
+  }
+
+  @override
+  String get settingsM2PresetFocus => 'Tập trung';
+
+  @override
+  String get settingsM2PresetAiry => 'Thoáng';
+
+  @override
+  String get settingsM2PresetDefault => 'Mặc định';
+
+  @override
+  String settingsM2AccentName(int n) {
+    return 'Màu $n';
+  }
+
+  @override
+  String get settingsM2DensityCompact => 'Gọn';
+
+  @override
+  String get settingsM2DensityComfortable => 'Vừa';
+
+  @override
+  String get settingsM2DensitySpacious => 'Thoáng';
+
+  @override
+  String get settingsM2CornersSharp => 'Vuông';
+
+  @override
+  String get settingsM2CornersSoft => 'Mềm';
+
+  @override
+  String get settingsM2CornersRound => 'Tròn';
+
+  @override
+  String settingsSecSignOutLabel(String name) {
+    return 'Đăng xuất $name';
+  }
+
+  @override
+  String get settingsSecLastActiveNow => 'Vừa dùng';
+
+  @override
+  String settingsSecLastActiveMinutes(int n) {
+    return 'Dùng $n phút trước';
+  }
+
+  @override
+  String settingsSecLastActiveHours(int n) {
+    return 'Dùng $n giờ trước';
+  }
+
+  @override
+  String settingsSecLastActiveDays(int n) {
+    return 'Dùng $n ngày trước';
+  }
+
+  @override
+  String get settingsSecPlatformApple => 'iPhone/iPad';
+
+  @override
+  String get settingsSecPlatformAndroid => 'Android';
+
+  @override
+  String get settingsSecPlatformWeb => 'Trình duyệt';
+
+  @override
+  String settingsSecConfirmOneTitle(String name) {
+    return 'Đăng xuất $name?';
+  }
+
+  @override
+  String get settingsSecWhy1 =>
+      'Máy đó ngừng nhận thông báo của tài khoản bạn.';
+
+  @override
+  String get settingsSecWhy2 =>
+      'Ghi chú và lịch của bạn không còn mở được trên máy đó. Dữ liệu vẫn an toàn trên máy chủ.';
+
+  @override
+  String get settingsSecWhy3 =>
+      'Thay đổi chưa đồng bộ trên máy đó có thể không gửi được.';
+
+  @override
+  String get settingsSecWhy4 =>
+      'Đăng xuất nhầm cũng không sao: đăng nhập lại trên máy đó là được.';
+
+  @override
+  String get settingsSecReason1Title => 'Spam hoặc quảng cáo';
+
+  @override
+  String get settingsSecReason1Desc => 'Liên kết lừa đảo, tin rác lặp lại';
+
+  @override
+  String get settingsSecReason2Title => 'Quấy rối hoặc lăng mạ';
+
+  @override
+  String get settingsSecReason2Desc => 'Đe dọa, xúc phạm một người hoặc nhóm';
+
+  @override
+  String get settingsSecReason3Title => 'Nội dung không phù hợp';
+
+  @override
+  String get settingsSecReason3Desc => 'Bạo lực, khiêu dâm, nội dung gây hại';
+
+  @override
+  String get settingsSecReason4Title => 'Lộ thông tin cá nhân';
+
+  @override
+  String get settingsSecReason4Desc =>
+      'Số điện thoại, địa chỉ, giấy tờ của người khác';
+
+  @override
+  String get settingsSecReason5Title => 'Lý do khác';
+
+  @override
+  String get settingsSecReason5Desc => 'Mô tả ngắn ở ô ghi chú bên dưới';
+
+  @override
+  String get settingsPrefsReset => 'Đặt lại nhóm này';
+
+  @override
+  String get settingsPrefsNotesTitle => 'Ghi chú';
+
+  @override
+  String get settingsPrefsNotesLead =>
+      'Cách trình soạn thảo hoạt động. Lưu theo tài khoản, đổi ngoại tuyến vẫn được.';
+
+  @override
+  String get settingsPrefsNotesTryHead => 'Thử ngay';
+
+  @override
+  String get settingsPrefsNotesTryHint => 'Gõ [] hoặc [x] ở đầu dòng để thử';
+
+  @override
+  String get settingsPrefsNotesTryFallback =>
+      '[] Gửi báo giá\n[x] Đặt phòng họp\nGhi chú thường';
+
+  @override
+  String get settingsPrefsNotesSizeHead => 'Cỡ chữ trong trình soạn thảo';
+
+  @override
+  String get settingsPrefsNotesSizeNote =>
+      'Chỉ đổi chữ trong ghi chú. Cỡ chữ cả app chỉnh ở Cỡ chữ và trợ năng.';
+
+  @override
+  String get settingsPrefsNotesLineHead => 'Giãn dòng';
+
+  @override
+  String get settingsPrefsNotesAutoChecklist => 'Gõ [] tự thành checklist';
+
+  @override
+  String get settingsPrefsNotesAutoChecklistHint =>
+      'Dòng bắt đầu bằng [] hoặc [x] thành việc cần làm.';
+
+  @override
+  String get settingsPrefsNotesSpell => 'Kiểm tra chính tả';
+
+  @override
+  String get settingsPrefsNotesSpellHint => 'Gạch chân từ sai khi bạn gõ.';
+
+  @override
+  String get settingsPrefsNotesOpenLast => 'Mở lại ghi chú đang sửa dở';
+
+  @override
+  String get settingsPrefsNotesOpenLastHint =>
+      'Khi vào app, quay lại đúng ghi chú bạn đang sửa.';
+
+  @override
+  String get settingsPrefsNotesFolderHead => 'Thư mục mặc định cho ghi chú mới';
+
+  @override
+  String get settingsPrefsNotesFolderNone => 'Không có';
+
+  @override
+  String get settingsPrefsNotesTextSizeLink => 'Cỡ chữ cả app';
+
+  @override
+  String get settingsPrefsGestTitle => 'Cử chỉ và phản hồi';
+
+  @override
+  String get settingsPrefsGestLead =>
+      'Cử chỉ là tùy chọn trợ giúp, không phải cách duy nhất: mọi việc vẫn làm được bằng menu. Chỉ lưu trên máy này.';
+
+  @override
+  String get settingsPrefsGestViewerNote =>
+      'Bạn đang là Người xem hoặc Người bình luận: cử chỉ Xóa và Chuyển thư mục bị khóa vì đây là ghi chú chung. Ghim vẫn dùng được và chỉ lưu riêng cho bạn.';
+
+  @override
+  String get settingsPrefsGestSwipeLeft => 'Vuốt trái trên ghi chú';
+
+  @override
+  String get settingsPrefsGestSwipeRight => 'Vuốt phải trên ghi chú';
+
+  @override
+  String get settingsPrefsGestLong => 'Nhấn giữ một ghi chú';
+
+  @override
+  String get settingsPrefsGestFab => 'Nút + chạm một lần';
+
+  @override
+  String get settingsPrefsGestUndo => 'Xóa luôn có Hoàn tác — không tắt được.';
+
+  @override
+  String get settingsPrefsGestFeedbackHead => 'Rung và âm thanh';
+
+  @override
+  String get settingsPrefsGestHaptics => 'Rung phản hồi';
+
+  @override
+  String get settingsPrefsGestHapticsHint =>
+      'Rung nhẹ khi vuốt chạm ngưỡng, khi xong việc và khi xóa.';
+
+  @override
+  String get settingsPrefsGestHapticsTry => 'Thử rung';
+
+  @override
+  String get settingsPrefsGestSounds => 'Âm thanh thao tác';
+
+  @override
+  String get settingsPrefsGestSoundsHint =>
+      'Tiếng “tích” rất nhỏ khi vuốt, xong và xóa. Tôn trọng chế độ im lặng của máy.';
+
+  @override
+  String get settingsPrefsGestLocked => 'Bị khóa theo vai trò';
+
+  @override
+  String get settingsPrefsGestReset => 'Đặt lại cử chỉ về mặc định';
+
+  @override
+  String get settingsPrefsGestSwapped =>
+      'Hai bên không thể giống nhau: bên kia đã đổi sang lựa chọn cũ của bên này.';
+
+  @override
+  String get settingsPrefsKeysTitle => 'Phím tắt iPad';
+
+  @override
+  String get settingsPrefsKeysLead =>
+      'Dành cho iPad có bàn phím rời. Giữ phím ⌘ trong app để hệ điều hành hiện danh sách này bằng ngôn ngữ đang chọn.';
+
+  @override
+  String get settingsPrefsKeysTryHead => 'Thử phím tắt';
+
+  @override
+  String get settingsPrefsKeysTryHint =>
+      'Nhấn tổ hợp phím trên bàn phím (⌘ hoặc Ctrl), hoặc chạm bàn phím ảo bên dưới.';
+
+  @override
+  String get settingsPrefsKeysNeedMeta => 'Cần giữ ⌘ cùng phím này';
+
+  @override
+  String get settingsPrefsKeysNone => 'Chưa có phím tắt này';
+
+  @override
+  String get settingsPrefsKeysNoPerm =>
+      'Không có gì chạy: bạn chỉ có quyền xem hoặc bình luận';
+
+  @override
+  String get settingsPrefsKeysMetaLabel => 'Phím lệnh ⌘';
+
+  @override
+  String get settingsPrefsKeysShiftLabel => 'Phím ⇧ Shift';
+
+  @override
+  String get settingsPrefsKeysOffline =>
+      'Ngoại tuyến — phím tắt vẫn chạy với mọi thao tác hỗ trợ ngoại tuyến';
+
+  @override
+  String get settingsPrefsExportTitle => 'Xuất dữ liệu';
+
+  @override
+  String get settingsPrefsExportNoPermTitle =>
+      'Chỉ Chủ sở hữu mới xuất được dữ liệu';
+
+  @override
+  String get settingsPrefsExportBack => 'Quay lại Cài đặt';
+
+  @override
+  String get settingsPrefsExportIncludeHead => 'Bao gồm';
+
+  @override
+  String get settingsPrefsExportNotes => 'Ghi chú';
+
+  @override
+  String get settingsPrefsExportEvents => 'Sự kiện';
+
+  @override
+  String get settingsPrefsExportAttach =>
+      'Bình luận và tệp đính kèm chưa đưa vào bản xuất này';
+
+  @override
+  String get settingsPrefsExportFormatHead => 'Định dạng';
+
+  @override
+  String get settingsPrefsExportReadable => 'Dễ đọc (khuyên dùng)';
+
+  @override
+  String get settingsPrefsExportReadableHint =>
+      'Ghi chú dạng Markdown, lịch dạng .ics — mở được bằng mọi app.';
+
+  @override
+  String get settingsPrefsExportJson => 'Dữ liệu thô (JSON)';
+
+  @override
+  String get settingsPrefsExportJsonHint =>
+      'Dành cho người muốn chuyển sang dịch vụ khác.';
+
+  @override
+  String get settingsPrefsExportBoth => 'Cả hai';
+
+  @override
+  String get settingsPrefsExportBothHint => 'Tệp lớn hơn.';
+
+  @override
+  String get settingsPrefsExportLocked =>
+      'Ghi chú đang khóa và ẩn xem trước sẽ không được đưa nội dung vào tệp.';
+
+  @override
+  String get settingsPrefsExportLog =>
+      'Bạn chỉ nhận dữ liệu của không gian bạn làm chủ.';
+
+  @override
+  String get settingsPrefsExportCreate => 'Tạo tệp xuất';
+
+  @override
+  String get settingsPrefsExportOffline =>
+      'Ngoại tuyến — cần có mạng để tạo tệp xuất';
+
+  @override
+  String get settingsPrefsExportRunning => 'Đang tạo tệp…';
+
+  @override
+  String get settingsPrefsExportDoneTitle => 'Tệp xuất đã sẵn sàng';
+
+  @override
+  String get settingsPrefsExportShare => 'Lưu hoặc chia sẻ';
+
+  @override
+  String get settingsPrefsExportAgain => 'Xuất lại';
+
+  @override
+  String get settingsPrefsExportKeep =>
+      'Tệp chỉ nằm trên máy bạn. Hãy cất ở nơi an toàn: trong đó có nội dung của cả team.';
+
+  @override
+  String get settingsPrefsExportError =>
+      'Tạo tệp bị gián đoạn. Chưa có dữ liệu nào bị đổi, hãy thử lại.';
+
+  @override
+  String get settingsPrefsExportRetry => 'Thử lại';
+
+  @override
+  String get settingsPrefsExportShared => 'Đã lưu hoặc chia sẻ tệp';
+
+  @override
+  String get settingsPrefsExportNotShared => 'Chưa lưu tệp';
+
+  @override
+  String get settingsPrefsExportUnavailable =>
+      'Chưa chia sẻ được tệp ở bản này.';
+
+  @override
+  String get settingsPrefsExportNothing => 'Hãy chọn ít nhất một mục để xuất';
+
+  @override
+  String get settingsPrefsLineCompact => 'Gọn';
+
+  @override
+  String get settingsPrefsLineComfortable => 'Vừa';
+
+  @override
+  String get settingsPrefsLineSpacious => 'Thoáng';
+
+  @override
+  String get settingsPrefsSwipeTrash => 'Xóa';
+
+  @override
+  String get settingsPrefsSwipePin => 'Ghim / bỏ ghim';
+
+  @override
+  String get settingsPrefsSwipeMove => 'Chuyển thư mục';
+
+  @override
+  String get settingsPrefsSwipeNone => 'Giữ nguyên';
+
+  @override
+  String get settingsPrefsLongSelect => 'Chọn nhiều';
+
+  @override
+  String get settingsPrefsLongMenu => 'Mở menu';
+
+  @override
+  String get settingsPrefsLongPreview => 'Xem nhanh';
+
+  @override
+  String get settingsPrefsFabNote => 'Ghi chú mới';
+
+  @override
+  String get settingsPrefsFabChecklist => 'Danh sách việc';
+
+  @override
+  String get settingsPrefsFabEvent => 'Sự kiện mới';
+
+  @override
+  String get settingsPrefsFabQuick => 'Ghi nhanh';
+
+  @override
+  String get settingsPrefsGroupNotes => 'Ghi chú';
+
+  @override
+  String get settingsPrefsGroupCalendar => 'Lịch';
+
+  @override
+  String get settingsPrefsGroupEditing => 'Khi soạn ghi chú';
+
+  @override
+  String get settingsPrefsGroupGeneral => 'Chung';
+
+  @override
+  String get settingsPrefsShortcutNameNew => 'Tạo ghi chú';
+
+  @override
+  String get settingsPrefsShortcutResultNew => 'Đã tạo ghi chú mới';
+
+  @override
+  String get settingsPrefsShortcutNameQuick => 'Ghi chú nhanh';
+
+  @override
+  String get settingsPrefsShortcutResultQuick => 'Mở ghi chú nhanh';
+
+  @override
+  String get settingsPrefsShortcutNameSearch => 'Tìm kiếm';
+
+  @override
+  String get settingsPrefsShortcutResultSearch => 'Mở tìm kiếm';
+
+  @override
+  String get settingsPrefsShortcutNameToday => 'Tới hôm nay';
+
+  @override
+  String get settingsPrefsShortcutResultToday => 'Về hôm nay';
+
+  @override
+  String get settingsPrefsShortcutNamePrev => 'Ngày hoặc tuần trước';
+
+  @override
+  String get settingsPrefsShortcutResultPrev => 'Lùi một ngày hoặc tuần';
+
+  @override
+  String get settingsPrefsShortcutNameNext => 'Ngày hoặc tuần sau';
+
+  @override
+  String get settingsPrefsShortcutResultNext => 'Tiến một ngày hoặc tuần';
+
+  @override
+  String get settingsPrefsShortcutNameViewDay => 'Xem theo ngày';
+
+  @override
+  String get settingsPrefsShortcutResultViewDay => 'Chuyển sang xem theo ngày';
+
+  @override
+  String get settingsPrefsShortcutNameViewWeek => 'Xem theo tuần';
+
+  @override
+  String get settingsPrefsShortcutResultViewWeek => 'Chuyển sang xem theo tuần';
+
+  @override
+  String get settingsPrefsShortcutNameViewMonth => 'Xem theo tháng';
+
+  @override
+  String get settingsPrefsShortcutResultViewMonth =>
+      'Chuyển sang xem theo tháng';
+
+  @override
+  String get settingsPrefsShortcutNameNewEvent => 'Tạo sự kiện';
+
+  @override
+  String get settingsPrefsShortcutResultNewEvent => 'Mở tạo sự kiện';
+
+  @override
+  String get settingsPrefsShortcutNameBold => 'Chữ đậm';
+
+  @override
+  String get settingsPrefsShortcutResultBold => 'Đã bật chữ đậm';
+
+  @override
+  String get settingsPrefsShortcutNameItalic => 'Chữ nghiêng';
+
+  @override
+  String get settingsPrefsShortcutResultItalic => 'Đã bật chữ nghiêng';
+
+  @override
+  String get settingsPrefsShortcutNameUnderline => 'Gạch chân';
+
+  @override
+  String get settingsPrefsShortcutResultUnderline => 'Đã bật gạch chân';
+
+  @override
+  String get settingsPrefsShortcutNameUndo => 'Hoàn tác';
+
+  @override
+  String get settingsPrefsShortcutResultUndo => 'Đã hoàn tác';
+
+  @override
+  String get settingsPrefsShortcutNameRedo => 'Làm lại';
+
+  @override
+  String get settingsPrefsShortcutResultRedo => 'Đã làm lại';
+
+  @override
+  String get settingsPrefsShortcutNameSettings => 'Mở Cài đặt';
+
+  @override
+  String get settingsPrefsShortcutResultSettings => 'Mở Cài đặt';
+
+  @override
+  String get settingsPrefsShortcutNameBack => 'Quay lại';
+
+  @override
+  String get settingsPrefsShortcutResultBack => 'Quay lại màn trước';
+
+  @override
+  String settingsPrefsExportNoPermText(String ws) {
+    return 'Bạn không phải Chủ sở hữu của $ws nên không có lệnh Xuất dữ liệu.';
+  }
+
+  @override
+  String settingsPrefsExportLead(String ws) {
+    return 'Tải về toàn bộ dữ liệu của $ws ở dạng đọc được, để có bản của riêng bạn hoặc để rời đi khi cần.';
+  }
+
+  @override
+  String settingsPrefsExportEstimate(String size) {
+    return 'Dung lượng ước tính: $size';
+  }
+
+  @override
+  String get settingsPrefsExportWorkspaceFallback => 'Không gian';
+
+  @override
+  String get releaseNote010Item1 =>
+      'Lịch tháng, tuần, ngày và danh sách; chọn ngày đầu tuần, giờ 12/24 và hiện số tuần.';
+
+  @override
+  String get releaseNote010Item2 =>
+      'Tạo nhanh sự kiện với thời lượng mặc định tùy chọn.';
+
+  @override
+  String get releaseNote010Item3 =>
+      'Ghi chú, thư mục, thẻ, thùng rác và tìm kiếm.';
+
+  @override
+  String get releaseNote010Item4 => 'Cỡ chữ lớn hơn và giao diện sáng/tối.';
+
+  @override
+  String get settingsLockTimeoutImmediately => 'Ngay lập tức';
+
+  @override
+  String get settingsLockTimeoutOneMinute => 'Sau 1 phút';
+
+  @override
+  String get settingsLockTimeoutFiveMinutes => 'Sau 5 phút';
+
+  @override
+  String get settingsLockTimeoutFifteenMinutes => 'Sau 15 phút';
 }

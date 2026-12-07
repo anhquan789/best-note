@@ -4,6 +4,7 @@ import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
+import 'package:best_note/data/security/app_lock.dart' show LockTimeout;
 import 'package:best_note/data/settings/reach.dart';
 import 'package:best_note/data/settings/setting_scopes.dart';
 import 'package:best_note/features/settings/settings_catalog.dart';
@@ -80,6 +81,25 @@ void main() {
     expect(en.settingsMoreOfflineSummary(1, 1), 'Keeping 1 workspace ready · 1 calendar month');
   });
 
+  test('hàm chọn chuỗi của lát cuối đúng ở ba ngôn ngữ', () {
+    final vi = lookupAppLocalizations(const Locale('vi')), en = lookupAppLocalizations(const Locale('en')), ja = lookupAppLocalizations(const Locale('ja'));
+    final now = DateTime.utc(2026, 12, 7, 12);
+    expect((vi.settingsSecLastActiveText(now, now), en.settingsSecLastActiveText(now, now.subtract(const Duration(minutes: 5))), ja.settingsSecLastActiveText(now, now.subtract(const Duration(hours: 3)))), ('Vừa dùng', 'Used 5 minutes ago', '3時間前に使用'));
+    expect(en.settingsSecLastActiveText(now, now.subtract(const Duration(days: 1))), 'Used 1 day ago');
+    expect((vi.settingsSecPlatformName(2), en.settingsSecPlatformName(2), ja.settingsSecPlatformName(2)), ('Trình duyệt', 'Browser', 'ブラウザ'));
+    expect(en.settingsSecReasons.length, 5);
+    expect(ja.settingsSecReasons.first.$1, isNot(vi.settingsSecReasons.first.$1));
+    expect((vi.settingsPrefsShortcutName('bold'), en.settingsPrefsShortcutName('bold'), ja.settingsPrefsShortcutResult('undo')), ('Chữ đậm', 'Bold', '元に戻しました'));
+    expect((vi.settingsPrefsShortcutName('xyz'), en.settingsPrefsShortcutResult('xyz')), ('Quay lại', 'Went back to the previous screen'));
+    expect((vi.settingsPrefsLineHeightName(165), en.settingsPrefsLineHeightName(140), ja.settingsPrefsLineHeightName(200)), ('Vừa', 'Compact', 'ゆったり'));
+    expect((vi.settingsM2SetupStepOf(1, 3), en.settingsM2SetupStepOf(2, 3)), ('Bước 1/3', 'Step 2/3'));
+    expect((vi.settingsLogScopeName('device'), en.settingsLogScopeName('account'), ja.settingsLogScopeName('ws')), ('Máy này', 'Account', 'ワークスペース'));
+    expect(en.settingsPrefsExportLead('Kuma'), contains('Kuma'));
+    expect(en.releaseNote010Item1, isNot(vi.releaseNote010Item1));
+    expect(settingsKeysRan('A', 'B'), 'A — B');
+    expect((vi.settingsLockTimeoutName(LockTimeout.oneMinute), en.settingsLockTimeoutName(LockTimeout.immediately), ja.settingsLockTimeoutName(LockTimeout.fifteenMinutes)), ('Sau 1 phút', 'Immediately', '15分後'));
+  });
+
   testWidgets('Cài đặt bằng tiếng Nhật', (tester) async {
     await open(tester, '/settings', 'ja');
     expect(find.text('クイック設定'), findsWidgets);
@@ -92,7 +112,7 @@ void main() {
     expect(find.text('Quick settings'), findsWidgets);
   });
 
-  for (final route in ['/settings', '/settings/appearance', '/settings/text', '/settings/usage', '/settings/about', '/settings/account', '/settings/setup', '/settings/reach', '/settings/ime', '/settings/merge-lab', '/settings/storage', '/settings/calendar', '/settings/whatsnew', '/settings/notif', '/settings/region', '/settings/sync', '/settings/applock', '/settings/language', '/settings/layout', '/settings/offline', '/settings/scopes']) {
+  for (final route in ['/settings', '/settings/appearance', '/settings/text', '/settings/usage', '/settings/about', '/settings/account', '/settings/setup', '/settings/reach', '/settings/ime', '/settings/merge-lab', '/settings/storage', '/settings/calendar', '/settings/whatsnew', '/settings/notif', '/settings/region', '/settings/sync', '/settings/applock', '/settings/language', '/settings/layout', '/settings/offline', '/settings/scopes', '/settings/devices', '/settings/notes', '/settings/gestures', '/settings/shortcuts', '/settings/export', '/settings/log', '/settings/quick', '/settings/studio', '/settings/security', '/settings/report']) {
     testWidgets('ja ở $route: không tràn ở chữ 200% và giao diện tối', (tester) async {
       await open(tester, route, 'ja', scale: 2, dark: true);
       expect(tester.takeException(), isNull);

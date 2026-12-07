@@ -9,8 +9,9 @@ import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/settings/gesture_prefs.dart';
 import 'prefs_widgets.dart';
 import 'settings_more_widgets.dart';
-import 'settings_prefs_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-GESTURES (Gói WP-15, lát 4): cử chỉ vuốt/nhấn giữ/nút + và phản hồi rung, âm thanh. Chỉ lưu trên máy này.
 /// Cử chỉ chỉ là tùy chọn trợ giúp; Xóa luôn có Hoàn tác. Hai bên vuốt không bao giờ trùng nhau.
@@ -29,45 +30,45 @@ class GesturesPage extends ConsumerWidget {
           SmHead(head),
           SmCard(children: [
             for (final a in SwipeAction.values)
-              PrefOption(key: Key('$keyPrefix-${a.name}'), title: PrefsStrings.swipe(a), hint: swipeAllowed(a, role) ? null : PrefsStrings.gestLocked, selected: current == a, locked: !swipeAllowed(a, role), onTap: () => set(a)),
+              PrefOption(key: Key('$keyPrefix-${a.name}'), title: context.l10n.settingsPrefsSwipeName(a), hint: swipeAllowed(a, role) ? null : context.l10n.settingsPrefsGestLocked, selected: current == a, locked: !swipeAllowed(a, role), onTap: () => set(a)),
           ]),
         ]);
 
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: PrefsStrings.gestTitle,
+        title: context.l10n.settingsPrefsGestTitle,
         children: [
-          Text(PrefsStrings.gestLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+          Text(context.l10n.settingsPrefsGestLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           if (lockedAny)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: AppTokens.s3),
-              child: KeyedSubtree(key: Key('gest-viewer-note'), child: NoteBox(tone: NoteTone.info, icon: 'lock', text: PrefsStrings.gestViewerNote)),
+              child: KeyedSubtree(key: Key('gest-viewer-note'), child: NoteBox(tone: NoteTone.info, icon: 'lock', text: context.l10n.settingsPrefsGestViewerNote)),
             ),
-          swipeGroup(PrefsStrings.gestSwipeLeft, 'gest-l', g.swipeLeft, (a) => n.swipe(left: a)),
-          swipeGroup(PrefsStrings.gestSwipeRight, 'gest-r', g.swipeRight, (a) => n.swipe(right: a)),
+          swipeGroup(context.l10n.settingsPrefsGestSwipeLeft, 'gest-l', g.swipeLeft, (a) => n.swipe(left: a)),
+          swipeGroup(context.l10n.settingsPrefsGestSwipeRight, 'gest-r', g.swipeRight, (a) => n.swipe(right: a)),
           const SizedBox(height: AppTokens.s2),
-          Text(PrefsStrings.gestUndo, key: const Key('gest-undo'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-          const SmHead(PrefsStrings.gestLong),
+          Text(context.l10n.settingsPrefsGestUndo, key: const Key('gest-undo'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          SmHead(context.l10n.settingsPrefsGestLong),
           SmCard(children: [
-            for (final a in LongPressAction.values) PrefOption(key: Key('gest-long-${a.name}'), title: PrefsStrings.longPress(a), selected: g.longPress == a, onTap: () => n.set(defGestLong, a.name)),
+            for (final a in LongPressAction.values) PrefOption(key: Key('gest-long-${a.name}'), title: context.l10n.settingsPrefsLongPressName(a), selected: g.longPress == a, onTap: () => n.set(defGestLong, a.name)),
           ]),
-          const SmHead(PrefsStrings.gestFab),
+          SmHead(context.l10n.settingsPrefsGestFab),
           SmCard(children: [
-            for (final a in FabAction.values) PrefOption(key: Key('gest-fab-${a.name}'), title: PrefsStrings.fab(a), selected: g.fab == a, onTap: () => n.set(defGestFab, a.name)),
+            for (final a in FabAction.values) PrefOption(key: Key('gest-fab-${a.name}'), title: context.l10n.settingsPrefsFabName(a), selected: g.fab == a, onTap: () => n.set(defGestFab, a.name)),
           ]),
-          const SmHead(PrefsStrings.gestFeedbackHead),
+          SmHead(context.l10n.settingsPrefsGestFeedbackHead),
           SmCard(children: [
-            SmSwitchRow(id: 'gest-haptics', title: PrefsStrings.gestHaptics, hint: PrefsStrings.gestHapticsHint, value: g.haptics, onChanged: (v) => n.set(defHaptics, v)),
-            SmSwitchRow(id: 'gest-sounds', title: PrefsStrings.gestSounds, hint: PrefsStrings.gestSoundsHint, value: g.sounds, onChanged: (v) => n.set(defSounds, v)),
+            SmSwitchRow(id: 'gest-haptics', title: context.l10n.settingsPrefsGestHaptics, hint: context.l10n.settingsPrefsGestHapticsHint, value: g.haptics, onChanged: (v) => n.set(defHaptics, v)),
+            SmSwitchRow(id: 'gest-sounds', title: context.l10n.settingsPrefsGestSounds, hint: context.l10n.settingsPrefsGestSoundsHint, value: g.sounds, onChanged: (v) => n.set(defSounds, v)),
           ]),
           if (g.haptics)
             Padding(
               padding: const EdgeInsets.only(top: AppTokens.s3),
-              child: PillButton(key: const Key('gest-haptics-try'), label: PrefsStrings.gestHapticsTry, kind: BtnKind.tonal, onTap: () => HapticFeedback.lightImpact()),
+              child: PillButton(key: const Key('gest-haptics-try'), label: context.l10n.settingsPrefsGestHapticsTry, kind: BtnKind.tonal, onTap: () => HapticFeedback.lightImpact()),
             ),
           const SizedBox(height: AppTokens.s6),
-          PillButton(key: const Key('gest-reset'), label: PrefsStrings.gestReset, kind: BtnKind.outline, onTap: n.resetGestures),
+          PillButton(key: const Key('gest-reset'), label: context.l10n.settingsPrefsGestReset, kind: BtnKind.outline, onTap: n.resetGestures),
         ],
       ),
     );
