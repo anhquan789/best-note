@@ -19,7 +19,6 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q42 | `chore/a11y-contrast` | WP-19 (lát 1): bảng tương phản của mọi cặp token chữ/nền sáng và tối ≥ 4.5:1 (chữ thường) / 3:1 (chữ lớn, biểu tượng) có test; cặp không đạt thì chỉnh token ở cả CSS và Flutter | Test tính tỷ lệ tương phản từ `tokens.dart`; `tokens.css` khớp; ghi cặp nào đã chỉnh trong mô tả PR; không đổi giao diện ngoài cặp bị lỗi |
 | Q43 | `feat/settings-more-2` | WP-15 (lát 5): `SCR-SET-LOG` (nhật ký cài đặt, không ghi giá trị nhạy cảm), `SCR-SET-QUICK` (bảng cài đặt nhanh), `SCR-SET-SETUP` (tùy chỉnh lần đầu), `SCR-SET-PERSONALIZE` (studio giao diện, chỉ chọn trong token có sẵn) | Test nhật ký chỉ ghi tên cài đặt + giờ, không ghi nội dung; tùy chỉnh lần đầu bỏ qua được và đặt lại được; studio giao diện không cho giá trị ngoài token (không màu tùy ý); ảnh sáng/tối đủ cặp |
 | Q44 | `feat/i18n-foundation` | WP-18 (lát 1): hạ tầng `intl` + ARB (`app/lib/l10n/`), nguồn tiếng Việt, bản `en` và `ja` đầy đủ cho nhóm Giới thiệu/Trợ giúp/Cài đặt cơ bản; chọn ngôn ngữ ở Cài đặt có hiệu lực ngay và lưu lại; khóa thiếu thì rơi về tiếng Việt, không sập | Test mọi khóa có đủ vi/en/ja (không rỗng, cùng tham số); đổi ngôn ngữ làm màn hình đổi chữ; định dạng ngày/số theo ngôn ngữ; ảnh sáng/tối cho ít nhất `ja` ở một màn; chưa di chuyển các feature khác (làm dần ở các lát sau) |
 | Q45 | `chore/a11y-semantics` | WP-19 (lát 2): kiểm tra `Semantics` cho các màn chính (Ghi chú, Lịch, Soạn thảo, Cài đặt): mọi nút/biểu tượng chạm được có nhãn, vùng chạm ≥ `AppTokens.touchMin`, thứ tự đọc hợp lý; thêm công tắc giảm chuyển động và chữ đậm nếu chưa có | Test duyệt cây Semantics cho các màn trên (không nút nào thiếu nhãn, không vùng chạm nhỏ hơn token); công tắc giảm chuyển động tắt hoạt ảnh thật; ảnh sáng/tối đủ cặp |
@@ -57,7 +56,7 @@ Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu
 
 ### Pha E — Hoàn thiện
 - [ ] **WP-18** i18n vi/en/ja bằng `intl` và ARB; test không còn chuỗi cứng trong `app/lib/features/**`
-- [ ] **WP-19** Trợ năng và hiệu năng: bảng tương phản token ≥4.5:1 có test, `Semantics` cho mọi màn, công tắc giảm chuyển động/tương phản cao/chữ đậm, đo khởi động nguội; `chore/spacing-tokens` (số cứng → `AppTokens.s*`)
+- [ ] **WP-19** Trợ năng và hiệu năng: bảng tương phản token ≥4.5:1 có test (xong lát 1, #180: thêm ≥3:1 cho biểu tượng/hình và test tokens.css khớp tokens.dart), `Semantics` cho mọi màn, công tắc giảm chuyển động/tương phản cao/chữ đậm, đo khởi động nguội; `chore/spacing-tokens` (số cứng → `AppTokens.s*`)
 - [ ] **WP-20** Widget màn hình chính: `SCR-NOTE-WIDGET`, `SCR-CAL-WIDGET` (cần mã native; làm khi chủ dự án đồng ý)
 
 ### Ngoài phạm vi hiện tại
