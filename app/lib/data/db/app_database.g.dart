@@ -4536,6 +4536,17 @@ class $OutboxRowsTable extends OutboxRows
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _baseDocMeta = const VerificationMeta(
+    'baseDoc',
+  );
+  @override
+  late final GeneratedColumn<String> baseDoc = GeneratedColumn<String>(
+    'base_doc',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     seq,
@@ -4551,6 +4562,7 @@ class $OutboxRowsTable extends OutboxRows
     nextAttemptAt,
     lastError,
     remote,
+    baseDoc,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4662,6 +4674,12 @@ class $OutboxRowsTable extends OutboxRows
         remote.isAcceptableOrUnknown(data['remote']!, _remoteMeta),
       );
     }
+    if (data.containsKey('base_doc')) {
+      context.handle(
+        _baseDocMeta,
+        baseDoc.isAcceptableOrUnknown(data['base_doc']!, _baseDocMeta),
+      );
+    }
     return context;
   }
 
@@ -4723,6 +4741,10 @@ class $OutboxRowsTable extends OutboxRows
         DriftSqlType.string,
         data['${effectivePrefix}remote'],
       ),
+      baseDoc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}base_doc'],
+      ),
     );
   }
 
@@ -4750,6 +4772,9 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
   final DateTime? nextAttemptAt;
   final String? lastError;
   final String? remote;
+
+  /// Bản gốc chung của ghi chú (JSON như `payload`): bản người dùng đã thấy NGAY TRƯỚC lần sửa chưa đồng bộ đầu tiên. Dùng để gộp ba bên khi xung đột; rỗng ở thao tác cũ hoặc không phải ghi chú.
+  final String? baseDoc;
   const OutboxRow({
     required this.seq,
     required this.opId,
@@ -4764,6 +4789,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     this.nextAttemptAt,
     this.lastError,
     this.remote,
+    this.baseDoc,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4786,6 +4812,9 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     }
     if (!nullToAbsent || remote != null) {
       map['remote'] = Variable<String>(remote);
+    }
+    if (!nullToAbsent || baseDoc != null) {
+      map['base_doc'] = Variable<String>(baseDoc);
     }
     return map;
   }
@@ -4811,6 +4840,9 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       remote: remote == null && nullToAbsent
           ? const Value.absent()
           : Value(remote),
+      baseDoc: baseDoc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(baseDoc),
     );
   }
 
@@ -4833,6 +4865,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       nextAttemptAt: serializer.fromJson<DateTime?>(json['nextAttemptAt']),
       lastError: serializer.fromJson<String?>(json['lastError']),
       remote: serializer.fromJson<String?>(json['remote']),
+      baseDoc: serializer.fromJson<String?>(json['baseDoc']),
     );
   }
   @override
@@ -4852,6 +4885,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       'nextAttemptAt': serializer.toJson<DateTime?>(nextAttemptAt),
       'lastError': serializer.toJson<String?>(lastError),
       'remote': serializer.toJson<String?>(remote),
+      'baseDoc': serializer.toJson<String?>(baseDoc),
     };
   }
 
@@ -4869,6 +4903,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     Value<DateTime?> nextAttemptAt = const Value.absent(),
     Value<String?> lastError = const Value.absent(),
     Value<String?> remote = const Value.absent(),
+    Value<String?> baseDoc = const Value.absent(),
   }) => OutboxRow(
     seq: seq ?? this.seq,
     opId: opId ?? this.opId,
@@ -4885,6 +4920,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
         : this.nextAttemptAt,
     lastError: lastError.present ? lastError.value : this.lastError,
     remote: remote.present ? remote.value : this.remote,
+    baseDoc: baseDoc.present ? baseDoc.value : this.baseDoc,
   );
   OutboxRow copyWithCompanion(OutboxRowsCompanion data) {
     return OutboxRow(
@@ -4905,6 +4941,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           : this.nextAttemptAt,
       lastError: data.lastError.present ? data.lastError.value : this.lastError,
       remote: data.remote.present ? data.remote.value : this.remote,
+      baseDoc: data.baseDoc.present ? data.baseDoc.value : this.baseDoc,
     );
   }
 
@@ -4923,7 +4960,8 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           ..write('attempts: $attempts, ')
           ..write('nextAttemptAt: $nextAttemptAt, ')
           ..write('lastError: $lastError, ')
-          ..write('remote: $remote')
+          ..write('remote: $remote, ')
+          ..write('baseDoc: $baseDoc')
           ..write(')'))
         .toString();
   }
@@ -4943,6 +4981,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     nextAttemptAt,
     lastError,
     remote,
+    baseDoc,
   );
   @override
   bool operator ==(Object other) =>
@@ -4960,7 +4999,8 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           other.attempts == this.attempts &&
           other.nextAttemptAt == this.nextAttemptAt &&
           other.lastError == this.lastError &&
-          other.remote == this.remote);
+          other.remote == this.remote &&
+          other.baseDoc == this.baseDoc);
 }
 
 class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
@@ -4977,6 +5017,7 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
   final Value<DateTime?> nextAttemptAt;
   final Value<String?> lastError;
   final Value<String?> remote;
+  final Value<String?> baseDoc;
   const OutboxRowsCompanion({
     this.seq = const Value.absent(),
     this.opId = const Value.absent(),
@@ -4991,6 +5032,7 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     this.nextAttemptAt = const Value.absent(),
     this.lastError = const Value.absent(),
     this.remote = const Value.absent(),
+    this.baseDoc = const Value.absent(),
   });
   OutboxRowsCompanion.insert({
     this.seq = const Value.absent(),
@@ -5006,6 +5048,7 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     this.nextAttemptAt = const Value.absent(),
     this.lastError = const Value.absent(),
     this.remote = const Value.absent(),
+    this.baseDoc = const Value.absent(),
   }) : opId = Value(opId),
        entity = Value(entity),
        entityId = Value(entityId),
@@ -5027,6 +5070,7 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     Expression<DateTime>? nextAttemptAt,
     Expression<String>? lastError,
     Expression<String>? remote,
+    Expression<String>? baseDoc,
   }) {
     return RawValuesInsertable({
       if (seq != null) 'seq': seq,
@@ -5042,6 +5086,7 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
       if (nextAttemptAt != null) 'next_attempt_at': nextAttemptAt,
       if (lastError != null) 'last_error': lastError,
       if (remote != null) 'remote': remote,
+      if (baseDoc != null) 'base_doc': baseDoc,
     });
   }
 
@@ -5059,6 +5104,7 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     Value<DateTime?>? nextAttemptAt,
     Value<String?>? lastError,
     Value<String?>? remote,
+    Value<String?>? baseDoc,
   }) {
     return OutboxRowsCompanion(
       seq: seq ?? this.seq,
@@ -5074,6 +5120,7 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
       nextAttemptAt: nextAttemptAt ?? this.nextAttemptAt,
       lastError: lastError ?? this.lastError,
       remote: remote ?? this.remote,
+      baseDoc: baseDoc ?? this.baseDoc,
     );
   }
 
@@ -5119,6 +5166,9 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     if (remote.present) {
       map['remote'] = Variable<String>(remote.value);
     }
+    if (baseDoc.present) {
+      map['base_doc'] = Variable<String>(baseDoc.value);
+    }
     return map;
   }
 
@@ -5137,7 +5187,8 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
           ..write('attempts: $attempts, ')
           ..write('nextAttemptAt: $nextAttemptAt, ')
           ..write('lastError: $lastError, ')
-          ..write('remote: $remote')
+          ..write('remote: $remote, ')
+          ..write('baseDoc: $baseDoc')
           ..write(')'))
         .toString();
   }
@@ -9258,6 +9309,7 @@ typedef $$OutboxRowsTableCreateCompanionBuilder = OutboxRowsCompanion Function({
   Value<DateTime?> nextAttemptAt,
   Value<String?> lastError,
   Value<String?> remote,
+  Value<String?> baseDoc,
 });
 typedef $$OutboxRowsTableUpdateCompanionBuilder = OutboxRowsCompanion Function({
   Value<int> seq,
@@ -9273,6 +9325,7 @@ typedef $$OutboxRowsTableUpdateCompanionBuilder = OutboxRowsCompanion Function({
   Value<DateTime?> nextAttemptAt,
   Value<String?> lastError,
   Value<String?> remote,
+  Value<String?> baseDoc,
 });
 
 class $$OutboxRowsTableFilterComposer
@@ -9346,6 +9399,11 @@ class $$OutboxRowsTableFilterComposer
 
   ColumnFilters<String> get remote => $composableBuilder(
     column: $table.remote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get baseDoc => $composableBuilder(
+    column: $table.baseDoc,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -9423,6 +9481,11 @@ class $$OutboxRowsTableOrderingComposer
     column: $table.remote,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get baseDoc => $composableBuilder(
+    column: $table.baseDoc,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$OutboxRowsTableAnnotationComposer
@@ -9476,6 +9539,9 @@ class $$OutboxRowsTableAnnotationComposer
 
   GeneratedColumn<String> get remote =>
       $composableBuilder(column: $table.remote, builder: (column) => column);
+
+  GeneratedColumn<String> get baseDoc =>
+      $composableBuilder(column: $table.baseDoc, builder: (column) => column);
 }
 
 class $$OutboxRowsTableTableManager
@@ -9522,6 +9588,7 @@ class $$OutboxRowsTableTableManager
                 Value<DateTime?> nextAttemptAt = const Value.absent(),
                 Value<String?> lastError = const Value.absent(),
                 Value<String?> remote = const Value.absent(),
+                Value<String?> baseDoc = const Value.absent(),
               }) => OutboxRowsCompanion(
                 seq: seq,
                 opId: opId,
@@ -9536,6 +9603,7 @@ class $$OutboxRowsTableTableManager
                 nextAttemptAt: nextAttemptAt,
                 lastError: lastError,
                 remote: remote,
+                baseDoc: baseDoc,
               ),
           createCompanionCallback:
               ({
@@ -9552,6 +9620,7 @@ class $$OutboxRowsTableTableManager
                 Value<DateTime?> nextAttemptAt = const Value.absent(),
                 Value<String?> lastError = const Value.absent(),
                 Value<String?> remote = const Value.absent(),
+                Value<String?> baseDoc = const Value.absent(),
               }) => OutboxRowsCompanion.insert(
                 seq: seq,
                 opId: opId,
@@ -9566,6 +9635,7 @@ class $$OutboxRowsTableTableManager
                 nextAttemptAt: nextAttemptAt,
                 lastError: lastError,
                 remote: remote,
+                baseDoc: baseDoc,
               ),
           withReferenceMapper: (p0) => p0
               .map(

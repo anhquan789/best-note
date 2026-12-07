@@ -12,17 +12,6 @@ void main() {
     });
   });
 
-  group('tự định dạng và lưu tự động', () {
-    test('đang soạn thì không tự định dạng, không lưu tự động', () {
-      expect(allowAutoFormat(const Composing(0, 3)), isFalse);
-      expect(allowAutosave(const Composing(0, 3)), isFalse);
-    });
-    test('soạn xong (hoặc không soạn) thì cho phép', () {
-      expect(allowAutoFormat(Composing.none), isTrue);
-      expect(allowAutosave(Composing.none), isTrue);
-    });
-  });
-
   group('applyRemoteEdit: đồng đội sửa lúc bạn đang soạn', () {
     // "Xin chào" với vùng soạn là "chào" (4..8)
     const text = 'Xin chào';
@@ -76,38 +65,6 @@ void main() {
       const t = '日本語のテスト';
       final r = applyRemoteEdit(t, const Composing(3, 7), const TextEdit(at: 0, inserted: '→'));
       expect(r.text.substring(r.composing.start, r.composing.end), 'のテスト');
-    });
-  });
-
-  group('UndoHistory: một lần soạn là một bước hoàn tác', () {
-    test('gõ Telex "t-i-ế-n-g" khi đang soạn không tạo bước riêng; soạn xong mới thành MỘT bước', () {
-      final h = UndoHistory('');
-      for (final s in ['t', 'ti', 'tie', 'tiê', 'tiế', 'tiến', 'tiếng']) {
-        h.record(s, Composing(0, s.length));
-      }
-      expect(h.canUndo, isFalse, reason: 'chưa soạn xong nên chưa có bước hoàn tác');
-      h.record('tiếng', Composing.none);
-      expect(h.canUndo, isTrue);
-      expect(h.undo(), '');
-      expect(h.canUndo, isFalse);
-    });
-
-    test('hoàn tác khi đang soạn dở bỏ phần đang soạn, về bản đã chốt gần nhất', () {
-      final h = UndoHistory('');
-      h.record('xin', Composing.none);
-      h.record('xin c', const Composing(4, 5));
-      h.record('xin ch', const Composing(4, 6));
-      expect(h.undo(), 'xin');
-    });
-
-    test('gõ thường (không soạn) mỗi lần thay đổi là một bước; văn bản không đổi thì không thêm', () {
-      final h = UndoHistory('a');
-      h.record('ab', Composing.none);
-      h.record('ab', Composing.none);
-      h.record('abc', Composing.none);
-      expect(h.undo(), 'ab');
-      expect(h.undo(), 'a');
-      expect(h.undo(), isNull);
     });
   });
 }

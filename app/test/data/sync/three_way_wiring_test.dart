@@ -48,8 +48,6 @@ void main() {
     expect(g.revisionOf('note', 'n1'), 1);
   });
 
-  Map<String, Object?> payloadOf(List<DocBlock> blocks) => documentPayload(NoteDocument(id: 'n1', title: 'Họp', blocks: blocks, revision: 1));
-
   group('lưu bản gốc trong outbox', () {
     test('thao tác tạo không có bản gốc; thao tác sửa mang bản ngay trước lần sửa; sửa tiếp giữ bản gốc đầu tiên', () async {
       await editLocal([b('a', 'A1'), b('b', 'B0'), b('c', 'C0')]);

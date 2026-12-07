@@ -121,7 +121,7 @@ void main() {
 class _FailOnLinks extends OutboxRecorder {
   _FailOnLinks(super.db) : super(now: () => DateTime.utc(2026, 11, 1), newOpId: () => 'bad-${DateTime.now().microsecondsSinceEpoch}');
   @override
-  Future<void> record({required String entity, required String entityId, required kind, required Map<String, Object?> payload, required int baseRevision}) {
+  Future<void> record({required String entity, required String entityId, required kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) {
     if (entity == 'event_note') throw StateError('hỏng giữa chừng');
     return super.record(entity: entity, entityId: entityId, kind: kind, payload: payload, baseRevision: baseRevision);
   }

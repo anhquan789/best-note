@@ -56,11 +56,11 @@ final syncJitterProvider = Provider<double Function()>((ref) {
 
 /// Bộ điều phối đồng bộ: nghe ghi cục bộ (qua `OutboxRecorder.onRecorded`), trạng thái mạng của app và vòng đời app.
 /// Được tạo lười ở lần ghi đầu tiên hoặc khi một màn hình đọc trạng thái.
-final syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
+final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
   final db = ref.watch(appDatabaseProvider);
   DateTime now() => DateTime.now().toUtc();
   final coordinator = SyncCoordinator(
-    engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider)),
+    engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider), autoMerge: (opId) => ref.read(conflictResolverProvider).tryAutoMerge(opId)),
     db: db,
     now: now,
     scheduler: ref.watch(syncSchedulerProvider),
@@ -113,7 +113,7 @@ final syncNowActionProvider = Provider<Future<void> Function()>((ref) => () asyn
       await ref.read(syncCoordinatorProvider).syncNow();
     });
 
-final conflictResolverProvider = Provider<ConflictResolver>(
+final Provider<ConflictResolver> conflictResolverProvider = Provider<ConflictResolver>(
   (ref) => ConflictResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc()),
 );
 

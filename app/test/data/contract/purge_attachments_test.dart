@@ -27,7 +27,7 @@ class _Files {
 class _FailOnAttachment extends OutboxRecorder {
   _FailOnAttachment(super.db) : super(now: () => t0, newOpId: () => 'bad-${DateTime.now().microsecondsSinceEpoch}');
   @override
-  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision}) {
+  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) {
     if (entity == 'attachment') throw StateError('hỏng giữa chừng');
     return super.record(entity: entity, entityId: entityId, kind: kind, payload: payload, baseRevision: baseRevision);
   }
