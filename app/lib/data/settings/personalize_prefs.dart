@@ -1,4 +1,3 @@
-import '../../core/theme/tokens.dart';
 import 'setting_scopes.dart';
 
 /// SCR-SET-PERSONALIZE: studio giao diện. Chỉ chọn trong những gì token có sẵn: màu nhấn là một trong 8 màu sự kiện,
