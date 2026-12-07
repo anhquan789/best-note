@@ -39,7 +39,8 @@ Future<void> settle(WidgetTester tester) async {
 }
 
 Future<void> openSheet(WidgetTester tester, String title) async {
-  await tester.ensureVisible(find.text(title));
+  // Danh sách dựng lười: dòng ngoài màn hình chỉ có trong cây sau khi cuộn tới.
+  await tester.scrollUntilVisible(find.text(title), 200, scrollable: find.byType(Scrollable).first);
   await tester.pump();
   await tester.longPress(find.text(title));
   await settle(tester);

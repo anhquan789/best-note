@@ -115,7 +115,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
     final pins = items.where((n) => n.pinned).toList();
     final rest = items.where((n) => !n.pinned).toList();
 
-    final Widget body = notes.when(
+    // Trạng thái không phải danh sách (đang tải, lỗi, trống, không có kết quả) là một khối; còn lại là danh sách dựng lười.
+    final Widget? stateBody = notes.when(
       skipLoadingOnRefresh: false,
       loading: () => const AppOpenSkeleton(), // lần đầu (chưa có dữ liệu trên máy): khung xương, chờ lâu thì giải thích
       error: (e, _) => StateBlock(
@@ -156,10 +157,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
             child: Text(context.l10n.notesNoneInFilter, textAlign: TextAlign.center, style: ts(t.ink3, 14)),
           );
         }
-        return Column(children: [
-          if (pins.isNotEmpty) ...[SectionHeader(context.l10n.pinnedPinned), NoteList(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
-          if (filter != 'pin' && rest.isNotEmpty) ...[SectionHeader(context.l10n.notesTitle), NoteList(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
-        ]);
+        return null;
       },
     );
 
@@ -179,15 +177,29 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                 ),
                 ConnectivityBanner(kind: bannerKind(offline: offline, syncing: syncing), onDetails: () => context.push('/notes/sync')),
                 Expanded(
-                  child: ListView(
-                    padding: EdgeInsets.zero,
-                    children: [
-                      LargeTitle(context.l10n.notesTitle),
-                      if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
-                      if (hasData) _PinnedLink(onTap: () => context.push('/notes/pinned')),
-                      if (hasData) FilterChips(selected: filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
-                      body,
-                      const SizedBox(height: AppTokens.d96),
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverList(
+                        delegate: SliverChildListDelegate([
+                          LargeTitle(context.l10n.notesTitle),
+                          if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
+                          if (hasData) _PinnedLink(onTap: () => context.push('/notes/pinned')),
+                          if (hasData) FilterChips(selected: filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
+                        ]),
+                      ),
+                      if (stateBody != null)
+                        SliverToBoxAdapter(child: stateBody)
+                      else ...[
+                        if (pins.isNotEmpty) ...[
+                          SliverToBoxAdapter(child: SectionHeader(context.l10n.pinnedPinned)),
+                          NoteListSliver(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n)),
+                        ],
+                        if (filter != 'pin' && rest.isNotEmpty) ...[
+                          SliverToBoxAdapter(child: SectionHeader(context.l10n.notesTitle)),
+                          NoteListSliver(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n)),
+                        ],
+                      ],
+                      const SliverToBoxAdapter(child: SizedBox(height: AppTokens.d96)),
                     ],
                   ),
                 ),
