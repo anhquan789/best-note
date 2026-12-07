@@ -22,13 +22,14 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
   Future<void> _go(BuildContext context, WidgetRef ref, WorkspaceSummary w) async {
     final nav = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n; // lấy trước await: không dùng BuildContext sau khoảng trống bất đồng bộ
     try {
       await ref.read(workspacesProvider.notifier).switchTo(w.id);
       nav.pop();
     } on WorkspaceAdminException catch (e) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(context.l10n.wsAdminErrorText(e.error))));
+        ..showSnackBar(SnackBar(content: Text(l10n.wsAdminErrorText(e.error))));
     }
   }
 
