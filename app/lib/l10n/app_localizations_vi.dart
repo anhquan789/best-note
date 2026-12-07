@@ -2983,4 +2983,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String reminderLeadWeeks(int n) {
     return '$n tuần';
   }
+
+  @override
+  String get roleNameOwner => 'Chủ sở hữu';
+
+  @override
+  String get roleNameAdmin => 'Quản trị viên';
+
+  @override
+  String get roleNameEditor => 'Người chỉnh sửa';
+
+  @override
+  String get roleNameCommenter => 'Người bình luận';
+
+  @override
+  String get roleNameViewer => 'Người xem';
 }

@@ -43,7 +43,7 @@ class NotificationsPage extends ConsumerWidget {
     if (e.hidden) {
       await showEventSheet<void>(context, (ctx) {
         final t = ctx.tokens;
-        final d = displayText(e);
+        final d = displayText(e, ctx.l10n);
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(AppTokens.s5),
@@ -166,7 +166,7 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final d = displayText(item);
+    final d = displayText(item, context.l10n);
     final row = Semantics(
       button: true,
       label: '${d.title}. ${d.body}. $time${item.read ? '' : '. ${context.l10n.notifUnreadLabel}'}',

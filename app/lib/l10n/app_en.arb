@@ -890,5 +890,10 @@
   "reminderLeadMinutes": "{n} min",
   "reminderLeadHours": "{n, plural, =1{1 hour} other{{n} hours}}",
   "reminderLeadDays": "{n, plural, =1{1 day} other{{n} days}}",
-  "reminderLeadWeeks": "{n, plural, =1{1 week} other{{n} weeks}}"
+  "reminderLeadWeeks": "{n, plural, =1{1 week} other{{n} weeks}}",
+  "roleNameOwner": "Owner",
+  "roleNameAdmin": "Admin",
+  "roleNameEditor": "Editor",
+  "roleNameCommenter": "Commenter",
+  "roleNameViewer": "Viewer"
 }

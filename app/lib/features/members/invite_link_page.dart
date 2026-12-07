@@ -1,3 +1,4 @@
+import '../../l10n/role_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -96,7 +97,7 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
         Text(context.l10n.linkShareRoleLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-          for (final r in inviteLinkRoles) KeyedSubtree(key: Key('role-${r.name}'), child: RoleFilterChip(label: r.label, selected: _role == r, onTap: () => setState(() => _role = r))),
+          for (final r in inviteLinkRoles) KeyedSubtree(key: Key('role-${r.name}'), child: RoleFilterChip(label: context.l10n.roleName(r), selected: _role == r, onTap: () => setState(() => _role = r))),
         ]),
         const SizedBox(height: AppTokens.s2),
         Text(context.l10n.linkShareRoleNoAdmin, key: const Key('no-admin-note'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
@@ -166,7 +167,7 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
               constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
               child: Row(children: [
-                Expanded(child: Text('${r.role?.label ?? ''} · …${r.tokenHash.substring(0, 4)}', style: ts(t.ink, AppTokens.tSm, w: FontWeight.w600))),
+                Expanded(child: Text('${r.role == null ? '' : context.l10n.roleName(r.role!)} · …${r.tokenHash.substring(0, 4)}', style: ts(t.ink, AppTokens.tSm, w: FontWeight.w600))),
                 if (r.revokedAtUtc != null)
                   Text(context.l10n.linkShareRevoked, key: Key('revoked-${r.id}'), style: ts(t.ink3, AppTokens.tSm))
                 else

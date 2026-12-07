@@ -5445,6 +5445,36 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{n} tuần'**
   String reminderLeadWeeks(int n);
+
+  /// No description provided for @roleNameOwner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chủ sở hữu'**
+  String get roleNameOwner;
+
+  /// No description provided for @roleNameAdmin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên'**
+  String get roleNameAdmin;
+
+  /// No description provided for @roleNameEditor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người chỉnh sửa'**
+  String get roleNameEditor;
+
+  /// No description provided for @roleNameCommenter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người bình luận'**
+  String get roleNameCommenter;
+
+  /// No description provided for @roleNameViewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người xem'**
+  String get roleNameViewer;
 }
 
 class _AppLocalizationsDelegate

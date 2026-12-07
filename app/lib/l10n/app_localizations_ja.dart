@@ -2886,4 +2886,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String reminderLeadWeeks(int n) {
     return '$n週間';
   }
+
+  @override
+  String get roleNameOwner => 'オーナー';
+
+  @override
+  String get roleNameAdmin => '管理者';
+
+  @override
+  String get roleNameEditor => '編集者';
+
+  @override
+  String get roleNameCommenter => 'コメント可';
+
+  @override
+  String get roleNameViewer => '閲覧者';
 }

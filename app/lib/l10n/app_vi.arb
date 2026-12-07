@@ -1609,5 +1609,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "roleNameOwner": "Chủ sở hữu",
+  "roleNameAdmin": "Quản trị viên",
+  "roleNameEditor": "Người chỉnh sửa",
+  "roleNameCommenter": "Người bình luận",
+  "roleNameViewer": "Người xem"
 }

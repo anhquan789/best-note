@@ -890,5 +890,10 @@
   "reminderLeadMinutes": "{n}分",
   "reminderLeadHours": "{n}時間",
   "reminderLeadDays": "{n}日",
-  "reminderLeadWeeks": "{n}週間"
+  "reminderLeadWeeks": "{n}週間",
+  "roleNameOwner": "オーナー",
+  "roleNameAdmin": "管理者",
+  "roleNameEditor": "編集者",
+  "roleNameCommenter": "コメント可",
+  "roleNameViewer": "閲覧者"
 }

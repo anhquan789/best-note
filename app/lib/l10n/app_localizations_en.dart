@@ -3026,4 +3026,19 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get roleNameOwner => 'Owner';
+
+  @override
+  String get roleNameAdmin => 'Admin';
+
+  @override
+  String get roleNameEditor => 'Editor';
+
+  @override
+  String get roleNameCommenter => 'Commenter';
+
+  @override
+  String get roleNameViewer => 'Viewer';
 }
