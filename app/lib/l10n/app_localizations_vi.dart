@@ -5390,4 +5390,467 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsLockTimeoutFifteenMinutes => 'Sau 15 phút';
+
+  @override
+  String get wsAdminBack => 'Quay lại';
+
+  @override
+  String get wsAdminSoon => 'Màn này sẽ có ở bước sau';
+
+  @override
+  String get wsAdminNeedNet => 'Cần có mạng để thực hiện thao tác này';
+
+  @override
+  String get wsAdminUnavailable => 'Tính năng này chưa khả dụng ở bản này';
+
+  @override
+  String get wsAdminRetry => 'Thử lại';
+
+  @override
+  String get wsAdminCancel => 'Hủy';
+
+  @override
+  String get wsAdminSettingsTitle => 'Cài đặt không gian làm việc';
+
+  @override
+  String get wsAdminOfflineSettings => 'Ngoại tuyến — chưa thể đổi tên hay màu';
+
+  @override
+  String get wsAdminNameLabel => 'Tên không gian làm việc';
+
+  @override
+  String get wsAdminColorLabel => 'Màu';
+
+  @override
+  String get wsAdminOnlyAdminEdits =>
+      'Chỉ Chủ sở hữu và Quản trị viên đổi được tên và màu.';
+
+  @override
+  String get wsAdminSave => 'Lưu thay đổi';
+
+  @override
+  String get wsAdminSaved => 'Đã lưu';
+
+  @override
+  String get wsAdminPeople => 'Mọi người';
+
+  @override
+  String get wsAdminMembers => 'Thành viên';
+
+  @override
+  String get wsAdminInviteLinks => 'Liên kết mời';
+
+  @override
+  String get wsAdminInviteLinksSub => 'Hạn dùng, thu hồi';
+
+  @override
+  String get wsAdminRolesRow => 'Vai trò và quyền';
+
+  @override
+  String get wsAdminRolesSub => 'Ai làm được gì';
+
+  @override
+  String get wsAdminData => 'Dữ liệu';
+
+  @override
+  String get wsAdminExport => 'Xuất dữ liệu';
+
+  @override
+  String get wsAdminExportSub => 'Tải bản sao ghi chú';
+
+  @override
+  String get wsAdminLeaveMemberSub => 'Rời khỏi không gian này';
+
+  @override
+  String get wsAdminOwnership => 'Quyền sở hữu';
+
+  @override
+  String get wsAdminTransfer => 'Chuyển quyền chủ sở hữu';
+
+  @override
+  String get wsAdminTransferSub => 'Bạn trở thành Quản trị viên';
+
+  @override
+  String get wsAdminLeave => 'Rời khỏi';
+
+  @override
+  String get wsAdminLeaveSub => 'Cần chuyển quyền trước';
+
+  @override
+  String get wsAdminDeleteWs => 'Xóa không gian làm việc';
+
+  @override
+  String get wsAdminDeleteSub => 'Cần gõ tên để xác nhận';
+
+  @override
+  String get wsAdminNoOwnerRows =>
+      'Bạn không có mục chuyển quyền hay xóa vì chỉ Chủ sở hữu mới có.';
+
+  @override
+  String get wsAdminNoOwnerTitle => 'Không gian này đang gặp lỗi quyền sở hữu';
+
+  @override
+  String get wsAdminNoOwnerText =>
+      'Không tìm thấy chủ sở hữu của không gian này. Đây là lỗi bất thường, không phải trạng thái bình thường của app. Bạn vẫn xem được nội dung theo quyền hiện có. Hãy liên hệ hỗ trợ để được khôi phục; app không cho phép tự nhận quyền chủ sở hữu.';
+
+  @override
+  String get wsAdminContactSupport => 'Liên hệ hỗ trợ';
+
+  @override
+  String get wsAdminViewMembersReadOnly => 'Xem thành viên (chỉ đọc)';
+
+  @override
+  String get wsAdminSwitchWs => 'Chuyển không gian làm việc';
+
+  @override
+  String get wsAdminLoadErrorTitle => 'Chưa tải được không gian';
+
+  @override
+  String get wsAdminRolesTitle => 'Vai trò và quyền';
+
+  @override
+  String get wsAdminRolesIntro =>
+      'Chạm một vai trò để xem họ làm được gì. Vai trò cao có đủ quyền của vai trò thấp.';
+
+  @override
+  String get wsAdminMyRole => 'Về vai trò của tôi';
+
+  @override
+  String get wsAdminYes => 'Có';
+
+  @override
+  String get wsAdminConditional => 'Có điều kiện';
+
+  @override
+  String get wsAdminNo => 'Không';
+
+  @override
+  String get wsAdminLegend => 'Có · Có điều kiện (chạm dòng để xem) · Không';
+
+  @override
+  String get wsAdminMemberTitle => 'Thành viên';
+
+  @override
+  String get wsAdminRoleSection => 'Vai trò';
+
+  @override
+  String get wsAdminChangeRole => 'Đổi vai trò';
+
+  @override
+  String get wsAdminWillBeAbleTo => 'Họ sẽ làm được';
+
+  @override
+  String get wsAdminDangerZone => 'Vùng cần cẩn thận';
+
+  @override
+  String get wsAdminKeepNotes => 'Ghi chú họ đã tạo vẫn ở lại cho team.';
+
+  @override
+  String get wsAdminRemoveMember => 'Xóa thành viên';
+
+  @override
+  String get wsAdminMine => 'Của bạn';
+
+  @override
+  String get wsAdminUndo => 'Hoàn tác';
+
+  @override
+  String get wsAdminOfflineMember =>
+      'Cần có mạng — đổi vai trò và xóa là thay đổi quyền';
+
+  @override
+  String get wsAdminMemberGone =>
+      'Thành viên này không còn trong không gian làm việc';
+
+  @override
+  String get wsAdminLastOwnerCannot =>
+      'Chủ sở hữu không xóa được qua đây. Dùng “Chuyển quyền chủ sở hữu”.';
+
+  @override
+  String get wsAdminYouCannotChangeSelf =>
+      'Bạn không thể đổi vai trò của chính mình';
+
+  @override
+  String get wsAdminSwitcherTitle => 'Chuyển không gian làm việc';
+
+  @override
+  String get wsAdminSwitcherOffline =>
+      'Ngoại tuyến — chỉ mở được mục đã tải trước';
+
+  @override
+  String get wsAdminSingle =>
+      'Bạn mới ở một nơi. Tạo thêm hoặc tham gia bằng lời mời.';
+
+  @override
+  String get wsAdminCreate => 'Tạo mới';
+
+  @override
+  String get wsAdminHaveInvite => 'Có lời mời';
+
+  @override
+  String get wsAdminCurrent => 'Đang mở';
+
+  @override
+  String get membersPageTitle => 'Thành viên';
+
+  @override
+  String get membersPageBack => 'Quay lại';
+
+  @override
+  String get membersPageRolesTooltip => 'Vai trò và quyền';
+
+  @override
+  String get membersPageOfflineBanner =>
+      'Ngoại tuyến — đây là bản đã tải gần nhất, có thể đã cũ';
+
+  @override
+  String get membersPageSearchHint => 'Tìm tên hoặc email';
+
+  @override
+  String get membersPageSearchHintName => 'Tìm tên';
+
+  @override
+  String get membersPageAll => 'Tất cả';
+
+  @override
+  String get membersPagePending => 'Đang chờ phản hồi';
+
+  @override
+  String get membersPageMe => 'Bạn';
+
+  @override
+  String get membersPageInvite => 'Mời';
+
+  @override
+  String get membersPageOnline => 'đang online';
+
+  @override
+  String get membersPageSoon => 'Màn này sẽ có ở bước sau';
+
+  @override
+  String get membersPageNeedNet => 'Cần có mạng để thực hiện thao tác này';
+
+  @override
+  String get membersPageNoResultTitle => 'Không tìm thấy ai';
+
+  @override
+  String get membersPageNoResultText => 'Thử tên khác hoặc bỏ lọc vai trò.';
+
+  @override
+  String get membersPageAloneTitle => 'Mới có mình bạn';
+
+  @override
+  String get membersPageAloneText => 'Mời đồng đội để cùng xem và sửa ghi chú.';
+
+  @override
+  String get membersPageErrorTitle => 'Chưa tải được thành viên';
+
+  @override
+  String get membersPageRetry => 'Thử lại';
+
+  @override
+  String get membersPageLoading => 'Đang tải thành viên';
+
+  @override
+  String get membersPageCancel => 'Hủy';
+
+  @override
+  String get membersPageSaveRole => 'Lưu vai trò';
+
+  @override
+  String get membersPageUndo => 'Hoàn tác';
+
+  @override
+  String get membersPageLockOwner =>
+      'Chỉ chuyển được bằng “Chuyển quyền chủ sở hữu”';
+
+  @override
+  String get membersPageLockAdmin => 'Chỉ Chủ sở hữu mới cấp Quản trị viên';
+
+  @override
+  String get membersPageCapView => 'Xem';
+
+  @override
+  String get membersPageCapComment => 'Bình luận';
+
+  @override
+  String get membersPageCapEdit => 'Sửa nội dung';
+
+  @override
+  String get membersPageCapManage => 'Quản lý thành viên';
+
+  @override
+  String get sheetCancel => 'Hủy';
+
+  @override
+  String get sheetClose => 'Đóng';
+
+  @override
+  String get sheetDone => 'Xong';
+
+  @override
+  String get sheetAssignTitle => 'Giao việc';
+
+  @override
+  String get sheetAssignTo => 'Giao cho';
+
+  @override
+  String get sheetAssignNone => 'Chưa giao';
+
+  @override
+  String get sheetAssignDue => 'Hạn (hiện trên lịch)';
+
+  @override
+  String get sheetAssignToday => 'Hôm nay';
+
+  @override
+  String get sheetAssignTomorrow => 'Ngày mai';
+
+  @override
+  String get sheetAssignNextWeek => 'Tuần sau';
+
+  @override
+  String get sheetAssignTime => 'Đặt giờ';
+
+  @override
+  String get sheetRemindTitle => 'Nhắc việc';
+
+  @override
+  String get sheetRemindNone => 'Không nhắc';
+
+  @override
+  String get sheetRemindAtDue => 'Đúng hạn';
+
+  @override
+  String get sheetRemind15 => 'Trước 15 phút';
+
+  @override
+  String get sheetRemind60 => 'Trước 1 giờ';
+
+  @override
+  String get sheetRemindNote =>
+      'Việc có hạn tự hiện trong Việc đến hạn của Lịch. Việc chỉ có ngày nhắc lúc 09:00.';
+
+  @override
+  String get sheetAssignLocked =>
+      'Bạn chỉ có quyền xem hoặc bình luận nên không đổi được người được giao, hạn hay trạng thái.';
+
+  @override
+  String wsAdminRemoveTitle(String name) {
+    return 'Xóa $name khỏi không gian?';
+  }
+
+  @override
+  String wsAdminRemoveText(String name) {
+    return '$name sẽ không còn xem được không gian này. Ghi chú họ đã tạo vẫn ở lại cho team.';
+  }
+
+  @override
+  String wsAdminRemoved(String name) {
+    return 'Đã xóa $name';
+  }
+
+  @override
+  String wsAdminUnread(int n) {
+    return '$n chưa đọc';
+  }
+
+  @override
+  String get wsAdminUnreadMore => '99+ chưa đọc';
+
+  @override
+  String wsAdminRemovedFrom(String name) {
+    return 'Bạn đã bị gỡ khỏi “$name”';
+  }
+
+  @override
+  String wsAdminRoleOf(String name) {
+    return 'Vai trò của $name';
+  }
+
+  @override
+  String get wsAdminErrForbidden => 'Bạn không có quyền thực hiện thao tác này';
+
+  @override
+  String get wsAdminErrEmptyName => 'Hãy nhập tên không gian';
+
+  @override
+  String wsAdminErrNameTooLong(int max) {
+    return 'Tên dài quá $max ký tự';
+  }
+
+  @override
+  String get wsAdminErrNotFound => 'Không tìm thấy không gian này';
+
+  @override
+  String get wsAdminErrRemoved => 'Bạn đã bị gỡ khỏi không gian này';
+
+  @override
+  String get wsAdminErrOwnerMustTransfer =>
+      'Hãy chuyển quyền Chủ sở hữu cho người khác trước khi rời';
+
+  @override
+  String get wsAdminErrOnlyMember =>
+      'Bạn là thành viên duy nhất. Muốn bỏ không gian này, hãy xóa nó';
+
+  @override
+  String get wsAdminErrNotMember =>
+      'Bạn không còn là thành viên của không gian này';
+
+  @override
+  String get wsAdminErrNameMismatch =>
+      'Tên bạn gõ chưa khớp với tên không gian';
+
+  @override
+  String get wsAdminErrInvalidTarget =>
+      'Người nhận phải đang là thành viên khác của không gian này';
+
+  @override
+  String get wsAdminErrUndoExpired => 'Đã quá hạn hoàn tác';
+
+  @override
+  String membersPageCount(int n) {
+    return 'Thành viên · $n';
+  }
+
+  @override
+  String membersPageRoleFor(String name) {
+    return 'Vai trò của $name';
+  }
+
+  @override
+  String membersPageChangeRoleOf(String name) {
+    return 'Đổi vai trò của $name';
+  }
+
+  @override
+  String membersPageRoleChanged(String name, String role) {
+    return 'Đã đổi $name thành $role';
+  }
+
+  @override
+  String membersPageViewerWarn(String name) {
+    return 'Nếu đang mở ghi chú, $name sẽ chuyển sang chỉ đọc nhưng không mất chữ đã gõ.';
+  }
+
+  @override
+  String get membersPageSentNow => 'Gửi vừa xong';
+
+  @override
+  String membersPageSentMinutes(int n) {
+    return 'Gửi $n phút trước';
+  }
+
+  @override
+  String membersPageSentHours(int n) {
+    return 'Gửi $n giờ trước';
+  }
+
+  @override
+  String get membersPageSentYesterday => 'Gửi hôm qua';
+
+  @override
+  String membersPageSentDays(int n) {
+    return 'Gửi $n ngày trước';
+  }
 }

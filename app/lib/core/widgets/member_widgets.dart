@@ -5,7 +5,8 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/models/member.dart';
-import 'members_strings.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/admin_l10n.dart';
 
 /// Màu nền/chữ/nền thanh của từng vai trò (ws-rchip, mb-bar).
 ({Color bg, Color fg, Color bar}) roleColors(AppTokens t, WorkspaceRole r) => switch (r) {
@@ -167,14 +168,14 @@ class MemberRow extends StatelessWidget {
                 margin: const EdgeInsets.only(left: 6),
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
                 decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(999)),
-                child: Text(MembersStrings.me, style: ts(t.primary, 12, w: FontWeight.w700)),
+                child: Text(context.l10n.membersPageMe, style: ts(t.primary, 12, w: FontWeight.w700)),
               ),
             ]),
             if (member.email != null) Text(member.email!, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.3)),
           ]),
         ),
         const SizedBox(width: 8),
-        RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: MembersStrings.changeRoleOf(member.name)),
+        RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: context.l10n.membersPageChangeRoleOf(member.name)),
       ]),),
     );
   }
@@ -205,7 +206,7 @@ class PendingList extends StatelessWidget {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(items[i].email, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
-                    Text(MembersStrings.sent(now.difference(items[i].sentAt)), style: ts(t.ink3, 12, h: 1.3)),
+                    Text(context.l10n.membersPageSentText(now.difference(items[i].sentAt)), style: ts(t.ink3, 12, h: 1.3)),
                   ]),
                 ),
                 const SizedBox(width: 8),
@@ -229,7 +230,7 @@ class MembersSkeleton extends StatelessWidget {
     Widget bar(double w, double h) => Container(width: w, height: h, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(6)));
     return Semantics(
       container: true,
-      label: MembersStrings.loading,
+      label: context.l10n.membersPageLoading,
       child: Container(
         margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),

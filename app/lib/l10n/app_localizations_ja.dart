@@ -5191,4 +5191,451 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsLockTimeoutFifteenMinutes => '15分後';
+
+  @override
+  String get wsAdminBack => '戻る';
+
+  @override
+  String get wsAdminSoon => 'この画面は次のステップで追加されます';
+
+  @override
+  String get wsAdminNeedNet => 'この操作にはネットワーク接続が必要です';
+
+  @override
+  String get wsAdminUnavailable => 'この機能はこのバージョンでは利用できません';
+
+  @override
+  String get wsAdminRetry => '再試行';
+
+  @override
+  String get wsAdminCancel => 'キャンセル';
+
+  @override
+  String get wsAdminSettingsTitle => 'ワークスペースの設定';
+
+  @override
+  String get wsAdminOfflineSettings => 'オフライン — 名前と色はまだ変更できません';
+
+  @override
+  String get wsAdminNameLabel => 'ワークスペース名';
+
+  @override
+  String get wsAdminColorLabel => '色';
+
+  @override
+  String get wsAdminOnlyAdminEdits => '名前と色を変更できるのは、オーナーと管理者だけです。';
+
+  @override
+  String get wsAdminSave => '変更を保存';
+
+  @override
+  String get wsAdminSaved => '保存しました';
+
+  @override
+  String get wsAdminPeople => 'メンバー関連';
+
+  @override
+  String get wsAdminMembers => 'メンバー';
+
+  @override
+  String get wsAdminInviteLinks => '招待リンク';
+
+  @override
+  String get wsAdminInviteLinksSub => '有効期限、取り消し';
+
+  @override
+  String get wsAdminRolesRow => 'ロールと権限';
+
+  @override
+  String get wsAdminRolesSub => '誰が何をできるか';
+
+  @override
+  String get wsAdminData => 'データ';
+
+  @override
+  String get wsAdminExport => 'データをエクスポート';
+
+  @override
+  String get wsAdminExportSub => 'ノートのコピーをダウンロード';
+
+  @override
+  String get wsAdminLeaveMemberSub => 'このワークスペースから退出';
+
+  @override
+  String get wsAdminOwnership => 'オーナー権限';
+
+  @override
+  String get wsAdminTransfer => 'オーナー権限を移譲';
+
+  @override
+  String get wsAdminTransferSub => 'あなたは管理者になります';
+
+  @override
+  String get wsAdminLeave => '退出';
+
+  @override
+  String get wsAdminLeaveSub => '先にオーナー権限を移譲してください';
+
+  @override
+  String get wsAdminDeleteWs => 'ワークスペースを削除';
+
+  @override
+  String get wsAdminDeleteSub => '確認のため名前を入力';
+
+  @override
+  String get wsAdminNoOwnerRows => '移譲と削除の項目はオーナーだけが持つため、表示されません。';
+
+  @override
+  String get wsAdminNoOwnerTitle => 'このワークスペースにはオーナー権限のエラーがあります';
+
+  @override
+  String get wsAdminNoOwnerText =>
+      'このワークスペースのオーナーが見つかりません。これは通常の状態ではなく、異常なエラーです。現在の権限で内容は引き続き閲覧できます。復旧にはサポートに連絡してください。アプリでは自分でオーナー権限を取得することはできません。';
+
+  @override
+  String get wsAdminContactSupport => 'サポートに連絡';
+
+  @override
+  String get wsAdminViewMembersReadOnly => 'メンバーを見る（閲覧のみ）';
+
+  @override
+  String get wsAdminSwitchWs => 'ワークスペースを切り替え';
+
+  @override
+  String get wsAdminLoadErrorTitle => 'ワークスペースを読み込めませんでした';
+
+  @override
+  String get wsAdminRolesTitle => 'ロールと権限';
+
+  @override
+  String get wsAdminRolesIntro =>
+      'ロールをタップすると、できることを確認できます。上位のロールは下位のロールの権限をすべて持ちます。';
+
+  @override
+  String get wsAdminMyRole => '自分のロールについて';
+
+  @override
+  String get wsAdminYes => 'あり';
+
+  @override
+  String get wsAdminConditional => '条件付き';
+
+  @override
+  String get wsAdminNo => 'なし';
+
+  @override
+  String get wsAdminLegend => 'あり · 条件付き（行をタップして確認） · なし';
+
+  @override
+  String get wsAdminMemberTitle => 'メンバー';
+
+  @override
+  String get wsAdminRoleSection => 'ロール';
+
+  @override
+  String get wsAdminChangeRole => 'ロールを変更';
+
+  @override
+  String get wsAdminWillBeAbleTo => 'できること';
+
+  @override
+  String get wsAdminDangerZone => '注意が必要な操作';
+
+  @override
+  String get wsAdminKeepNotes => '作成したノートはチームに残ります。';
+
+  @override
+  String get wsAdminRemoveMember => 'メンバーを削除';
+
+  @override
+  String get wsAdminMine => 'あなたの';
+
+  @override
+  String get wsAdminUndo => '元に戻す';
+
+  @override
+  String get wsAdminOfflineMember => 'ネットワーク接続が必要です — ロールの変更と削除は権限の変更です';
+
+  @override
+  String get wsAdminMemberGone => 'このメンバーはもうワークスペースにいません';
+
+  @override
+  String get wsAdminLastOwnerCannot => 'オーナーはここでは削除できません。「オーナー権限を移譲」を使ってください。';
+
+  @override
+  String get wsAdminYouCannotChangeSelf => '自分のロールは変更できません';
+
+  @override
+  String get wsAdminSwitcherTitle => 'ワークスペースを切り替え';
+
+  @override
+  String get wsAdminSwitcherOffline => 'オフライン — 事前に読み込んだ項目のみ開けます';
+
+  @override
+  String get wsAdminSingle => '参加しているのは1か所だけです。新しく作成するか、招待で参加してください。';
+
+  @override
+  String get wsAdminCreate => '新規作成';
+
+  @override
+  String get wsAdminHaveInvite => '招待を持っている';
+
+  @override
+  String get wsAdminCurrent => '開いています';
+
+  @override
+  String get membersPageTitle => 'メンバー';
+
+  @override
+  String get membersPageBack => '戻る';
+
+  @override
+  String get membersPageRolesTooltip => 'ロールと権限';
+
+  @override
+  String get membersPageOfflineBanner => 'オフライン — 最後に読み込んだ内容で、古い可能性があります';
+
+  @override
+  String get membersPageSearchHint => '名前またはメールで検索';
+
+  @override
+  String get membersPageSearchHintName => '名前で検索';
+
+  @override
+  String get membersPageAll => 'すべて';
+
+  @override
+  String get membersPagePending => '返信待ち';
+
+  @override
+  String get membersPageMe => 'あなた';
+
+  @override
+  String get membersPageInvite => '招待';
+
+  @override
+  String get membersPageOnline => 'オンライン';
+
+  @override
+  String get membersPageSoon => 'この画面は次のステップで追加されます';
+
+  @override
+  String get membersPageNeedNet => 'この操作にはネットワーク接続が必要です';
+
+  @override
+  String get membersPageNoResultTitle => '該当する人がいません';
+
+  @override
+  String get membersPageNoResultText => '別の名前を試すか、ロールの絞り込みを解除してください。';
+
+  @override
+  String get membersPageAloneTitle => 'まだあなただけです';
+
+  @override
+  String get membersPageAloneText => 'チームメイトを招待して、一緒にノートを閲覧・編集しましょう。';
+
+  @override
+  String get membersPageErrorTitle => 'メンバーを読み込めませんでした';
+
+  @override
+  String get membersPageRetry => '再試行';
+
+  @override
+  String get membersPageLoading => 'メンバーを読み込み中';
+
+  @override
+  String get membersPageCancel => 'キャンセル';
+
+  @override
+  String get membersPageSaveRole => 'ロールを保存';
+
+  @override
+  String get membersPageUndo => '元に戻す';
+
+  @override
+  String get membersPageLockOwner => '「オーナー権限を移譲」でのみ移譲できます';
+
+  @override
+  String get membersPageLockAdmin => '管理者を付与できるのはオーナーだけです';
+
+  @override
+  String get membersPageCapView => '閲覧';
+
+  @override
+  String get membersPageCapComment => 'コメント';
+
+  @override
+  String get membersPageCapEdit => '内容を編集';
+
+  @override
+  String get membersPageCapManage => 'メンバーを管理';
+
+  @override
+  String get sheetCancel => 'キャンセル';
+
+  @override
+  String get sheetClose => '閉じる';
+
+  @override
+  String get sheetDone => '完了';
+
+  @override
+  String get sheetAssignTitle => 'タスクを割り当て';
+
+  @override
+  String get sheetAssignTo => '担当者';
+
+  @override
+  String get sheetAssignNone => '未割り当て';
+
+  @override
+  String get sheetAssignDue => '期限（カレンダーに表示）';
+
+  @override
+  String get sheetAssignToday => '今日';
+
+  @override
+  String get sheetAssignTomorrow => '明日';
+
+  @override
+  String get sheetAssignNextWeek => '来週';
+
+  @override
+  String get sheetAssignTime => '時刻を設定';
+
+  @override
+  String get sheetRemindTitle => 'リマインダー';
+
+  @override
+  String get sheetRemindNone => 'リマインドなし';
+
+  @override
+  String get sheetRemindAtDue => '期限時';
+
+  @override
+  String get sheetRemind15 => '15分前';
+
+  @override
+  String get sheetRemind60 => '1時間前';
+
+  @override
+  String get sheetRemindNote =>
+      '期限時刻のあるタスクは、カレンダーの「期限のタスク」に自動で表示されます。日付のみのタスクは9:00にリマインドします。';
+
+  @override
+  String get sheetAssignLocked => '閲覧またはコメントのみの権限のため、担当者、期限、状態は変更できません。';
+
+  @override
+  String wsAdminRemoveTitle(String name) {
+    return '$nameをワークスペースから削除しますか？';
+  }
+
+  @override
+  String wsAdminRemoveText(String name) {
+    return '$nameはこのワークスペースを閲覧できなくなります。作成したノートはチームに残ります。';
+  }
+
+  @override
+  String wsAdminRemoved(String name) {
+    return '$nameを削除しました';
+  }
+
+  @override
+  String wsAdminUnread(int n) {
+    return '未読$n件';
+  }
+
+  @override
+  String get wsAdminUnreadMore => '未読99件以上';
+
+  @override
+  String wsAdminRemovedFrom(String name) {
+    return '「$name」から削除されました';
+  }
+
+  @override
+  String wsAdminRoleOf(String name) {
+    return '$nameのロール';
+  }
+
+  @override
+  String get wsAdminErrForbidden => 'この操作を行う権限がありません';
+
+  @override
+  String get wsAdminErrEmptyName => 'ワークスペース名を入力してください';
+
+  @override
+  String wsAdminErrNameTooLong(int max) {
+    return '名前が$max文字を超えています';
+  }
+
+  @override
+  String get wsAdminErrNotFound => 'このワークスペースが見つかりません';
+
+  @override
+  String get wsAdminErrRemoved => 'このワークスペースから削除されました';
+
+  @override
+  String get wsAdminErrOwnerMustTransfer => '退出する前に、オーナー権限を他の人に移譲してください';
+
+  @override
+  String get wsAdminErrOnlyMember => 'あなたが唯一のメンバーです。このワークスペースをなくすには削除してください';
+
+  @override
+  String get wsAdminErrNotMember => 'あなたはもうこのワークスペースのメンバーではありません';
+
+  @override
+  String get wsAdminErrNameMismatch => '入力した名前がワークスペース名と一致しません';
+
+  @override
+  String get wsAdminErrInvalidTarget => '受け取る人は、このワークスペースの別のメンバーである必要があります';
+
+  @override
+  String get wsAdminErrUndoExpired => '元に戻せる期限が過ぎました';
+
+  @override
+  String membersPageCount(int n) {
+    return 'メンバー · $n';
+  }
+
+  @override
+  String membersPageRoleFor(String name) {
+    return '$nameのロール';
+  }
+
+  @override
+  String membersPageChangeRoleOf(String name) {
+    return '$nameのロールを変更';
+  }
+
+  @override
+  String membersPageRoleChanged(String name, String role) {
+    return '$nameを$roleに変更しました';
+  }
+
+  @override
+  String membersPageViewerWarn(String name) {
+    return 'ノートを開いている場合、$nameは閲覧のみに切り替わりますが、入力済みの文字は失われません。';
+  }
+
+  @override
+  String get membersPageSentNow => 'たった今送信';
+
+  @override
+  String membersPageSentMinutes(int n) {
+    return '$n分前に送信';
+  }
+
+  @override
+  String membersPageSentHours(int n) {
+    return '$n時間前に送信';
+  }
+
+  @override
+  String get membersPageSentYesterday => '昨日送信';
+
+  @override
+  String membersPageSentDays(int n) {
+    return '$n日前に送信';
+  }
 }

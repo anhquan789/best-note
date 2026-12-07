@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
-import 'sheet_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// Phần dùng chung của các sheet (Địa điểm, Người tham gia, Múi giờ, Lời nhắc, Giao việc…): khung sheet, thanh kéo, tiêu đề và hàng nút.
 Future<T?> showEventSheet<T>(BuildContext context, WidgetBuilder builder) => showModalBottomSheet<T>(
@@ -57,12 +57,12 @@ class SheetActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!canEdit) {
-      return KeyedSubtree(key: Key('$prefix-close'), child: PillButton(label: SheetStrings.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()));
+      return KeyedSubtree(key: Key('$prefix-close'), child: PillButton(label: context.l10n.sheetClose, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()));
     }
     return Row(children: [
-      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: SheetStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
+      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: context.l10n.sheetCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
       const SizedBox(width: 8),
-      Expanded(child: KeyedSubtree(key: Key('$prefix-done'), child: PillButton(label: SheetStrings.done, leading: 'check', onTap: doneEnabled ? onDone : null))),
+      Expanded(child: KeyedSubtree(key: Key('$prefix-done'), child: PillButton(label: context.l10n.sheetDone, leading: 'check', onTap: doneEnabled ? onDone : null))),
     ]);
   }
 }

@@ -7,7 +7,6 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_scaffold.dart';
-import '../../core/widgets/ws_admin_strings.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
 import '../../data/repositories/workspace_admin_repository.dart';
@@ -16,6 +15,8 @@ import '../../data/workspace/danger_policy.dart';
 import '../../data/workspace/workspace_policy.dart';
 import 'ws_danger_strings.dart';
 import 'ws_danger_widgets.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/admin_l10n.dart';
 
 /// SCR-WS-DELETE (Gói WP-13) — xóa không gian: chỉ Chủ sở hữu, phải gõ lại đúng tên, cần mạng, còn hoàn tác trong 7 ngày.
 class WsDeletePage extends ConsumerStatefulWidget {
@@ -87,7 +88,7 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
         key: const Key('delete-done'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (offline) const DangerNote(noteKey: 'danger-offline', text: WsDangerStrings.offline, icon: 'cloud_off'),
-          if (_error != null) DangerNote(noteKey: 'danger-error', text: WsAdminStrings.error(_error!), tone: NoteTone.danger),
+          if (_error != null) DangerNote(noteKey: 'danger-error', text: context.l10n.wsAdminErrorText(_error!), tone: NoteTone.danger),
           StateBlock(
             art: const ToneArt(icon: 'trash', tone: NoteTone.danger),
             title: WsDangerStrings.deletedTitle(w.name),
@@ -102,7 +103,7 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
     } else {
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (offline) const DangerNote(noteKey: 'danger-offline', text: WsDangerStrings.offline, icon: 'cloud_off'),
-        if (_error != null) DangerNote(noteKey: 'danger-error', text: WsAdminStrings.error(_error!), tone: NoteTone.danger),
+        if (_error != null) DangerNote(noteKey: 'danger-error', text: context.l10n.wsAdminErrorText(_error!), tone: NoteTone.danger),
         Semantics(header: true, child: Text(w.name, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         if (members != null) Text(WsDangerStrings.membersCount(members.length), style: ts(t.ink2, AppTokens.tBody)),
         const SizedBox(height: AppTokens.s4),
@@ -123,7 +124,7 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
         const SizedBox(height: AppTokens.s4),
         KeyedSubtree(key: const Key('delete-confirm'), child: PillButton(label: WsDangerStrings.deleteForever, kind: BtnKind.danger, leading: 'trash', onTap: matches && !offline && !_busy ? _delete : null)),
         const SizedBox(height: AppTokens.s2),
-        PillButton(label: WsAdminStrings.cancel, kind: BtnKind.text, onTap: () => context.canPop() ? context.pop() : context.go('/settings/workspace')),
+        PillButton(label: context.l10n.wsAdminCancel, kind: BtnKind.text, onTap: () => context.canPop() ? context.pop() : context.go('/settings/workspace')),
       ]);
     }
     return Scaffold(

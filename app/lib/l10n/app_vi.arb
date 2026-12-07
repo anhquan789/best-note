@@ -2537,5 +2537,251 @@
   "settingsLockTimeoutImmediately": "Ngay lập tức",
   "settingsLockTimeoutOneMinute": "Sau 1 phút",
   "settingsLockTimeoutFiveMinutes": "Sau 5 phút",
-  "settingsLockTimeoutFifteenMinutes": "Sau 15 phút"
+  "settingsLockTimeoutFifteenMinutes": "Sau 15 phút",
+  "wsAdminBack": "Quay lại",
+  "wsAdminSoon": "Màn này sẽ có ở bước sau",
+  "wsAdminNeedNet": "Cần có mạng để thực hiện thao tác này",
+  "wsAdminUnavailable": "Tính năng này chưa khả dụng ở bản này",
+  "wsAdminRetry": "Thử lại",
+  "wsAdminCancel": "Hủy",
+  "wsAdminSettingsTitle": "Cài đặt không gian làm việc",
+  "wsAdminOfflineSettings": "Ngoại tuyến — chưa thể đổi tên hay màu",
+  "wsAdminNameLabel": "Tên không gian làm việc",
+  "wsAdminColorLabel": "Màu",
+  "wsAdminOnlyAdminEdits": "Chỉ Chủ sở hữu và Quản trị viên đổi được tên và màu.",
+  "wsAdminSave": "Lưu thay đổi",
+  "wsAdminSaved": "Đã lưu",
+  "wsAdminPeople": "Mọi người",
+  "wsAdminMembers": "Thành viên",
+  "wsAdminInviteLinks": "Liên kết mời",
+  "wsAdminInviteLinksSub": "Hạn dùng, thu hồi",
+  "wsAdminRolesRow": "Vai trò và quyền",
+  "wsAdminRolesSub": "Ai làm được gì",
+  "wsAdminData": "Dữ liệu",
+  "wsAdminExport": "Xuất dữ liệu",
+  "wsAdminExportSub": "Tải bản sao ghi chú",
+  "wsAdminLeaveMemberSub": "Rời khỏi không gian này",
+  "wsAdminOwnership": "Quyền sở hữu",
+  "wsAdminTransfer": "Chuyển quyền chủ sở hữu",
+  "wsAdminTransferSub": "Bạn trở thành Quản trị viên",
+  "wsAdminLeave": "Rời khỏi",
+  "wsAdminLeaveSub": "Cần chuyển quyền trước",
+  "wsAdminDeleteWs": "Xóa không gian làm việc",
+  "wsAdminDeleteSub": "Cần gõ tên để xác nhận",
+  "wsAdminNoOwnerRows": "Bạn không có mục chuyển quyền hay xóa vì chỉ Chủ sở hữu mới có.",
+  "wsAdminNoOwnerTitle": "Không gian này đang gặp lỗi quyền sở hữu",
+  "wsAdminNoOwnerText": "Không tìm thấy chủ sở hữu của không gian này. Đây là lỗi bất thường, không phải trạng thái bình thường của app. Bạn vẫn xem được nội dung theo quyền hiện có. Hãy liên hệ hỗ trợ để được khôi phục; app không cho phép tự nhận quyền chủ sở hữu.",
+  "wsAdminContactSupport": "Liên hệ hỗ trợ",
+  "wsAdminViewMembersReadOnly": "Xem thành viên (chỉ đọc)",
+  "wsAdminSwitchWs": "Chuyển không gian làm việc",
+  "wsAdminLoadErrorTitle": "Chưa tải được không gian",
+  "wsAdminRolesTitle": "Vai trò và quyền",
+  "wsAdminRolesIntro": "Chạm một vai trò để xem họ làm được gì. Vai trò cao có đủ quyền của vai trò thấp.",
+  "wsAdminMyRole": "Về vai trò của tôi",
+  "wsAdminYes": "Có",
+  "wsAdminConditional": "Có điều kiện",
+  "wsAdminNo": "Không",
+  "wsAdminLegend": "Có · Có điều kiện (chạm dòng để xem) · Không",
+  "wsAdminMemberTitle": "Thành viên",
+  "wsAdminRoleSection": "Vai trò",
+  "wsAdminChangeRole": "Đổi vai trò",
+  "wsAdminWillBeAbleTo": "Họ sẽ làm được",
+  "wsAdminDangerZone": "Vùng cần cẩn thận",
+  "wsAdminKeepNotes": "Ghi chú họ đã tạo vẫn ở lại cho team.",
+  "wsAdminRemoveMember": "Xóa thành viên",
+  "wsAdminMine": "Của bạn",
+  "wsAdminUndo": "Hoàn tác",
+  "wsAdminOfflineMember": "Cần có mạng — đổi vai trò và xóa là thay đổi quyền",
+  "wsAdminMemberGone": "Thành viên này không còn trong không gian làm việc",
+  "wsAdminLastOwnerCannot": "Chủ sở hữu không xóa được qua đây. Dùng “Chuyển quyền chủ sở hữu”.",
+  "wsAdminYouCannotChangeSelf": "Bạn không thể đổi vai trò của chính mình",
+  "wsAdminSwitcherTitle": "Chuyển không gian làm việc",
+  "wsAdminSwitcherOffline": "Ngoại tuyến — chỉ mở được mục đã tải trước",
+  "wsAdminSingle": "Bạn mới ở một nơi. Tạo thêm hoặc tham gia bằng lời mời.",
+  "wsAdminCreate": "Tạo mới",
+  "wsAdminHaveInvite": "Có lời mời",
+  "wsAdminCurrent": "Đang mở",
+  "membersPageTitle": "Thành viên",
+  "membersPageBack": "Quay lại",
+  "membersPageRolesTooltip": "Vai trò và quyền",
+  "membersPageOfflineBanner": "Ngoại tuyến — đây là bản đã tải gần nhất, có thể đã cũ",
+  "membersPageSearchHint": "Tìm tên hoặc email",
+  "membersPageSearchHintName": "Tìm tên",
+  "membersPageAll": "Tất cả",
+  "membersPagePending": "Đang chờ phản hồi",
+  "membersPageMe": "Bạn",
+  "membersPageInvite": "Mời",
+  "membersPageOnline": "đang online",
+  "membersPageSoon": "Màn này sẽ có ở bước sau",
+  "membersPageNeedNet": "Cần có mạng để thực hiện thao tác này",
+  "membersPageNoResultTitle": "Không tìm thấy ai",
+  "membersPageNoResultText": "Thử tên khác hoặc bỏ lọc vai trò.",
+  "membersPageAloneTitle": "Mới có mình bạn",
+  "membersPageAloneText": "Mời đồng đội để cùng xem và sửa ghi chú.",
+  "membersPageErrorTitle": "Chưa tải được thành viên",
+  "membersPageRetry": "Thử lại",
+  "membersPageLoading": "Đang tải thành viên",
+  "membersPageCancel": "Hủy",
+  "membersPageSaveRole": "Lưu vai trò",
+  "membersPageUndo": "Hoàn tác",
+  "membersPageLockOwner": "Chỉ chuyển được bằng “Chuyển quyền chủ sở hữu”",
+  "membersPageLockAdmin": "Chỉ Chủ sở hữu mới cấp Quản trị viên",
+  "membersPageCapView": "Xem",
+  "membersPageCapComment": "Bình luận",
+  "membersPageCapEdit": "Sửa nội dung",
+  "membersPageCapManage": "Quản lý thành viên",
+  "sheetCancel": "Hủy",
+  "sheetClose": "Đóng",
+  "sheetDone": "Xong",
+  "sheetAssignTitle": "Giao việc",
+  "sheetAssignTo": "Giao cho",
+  "sheetAssignNone": "Chưa giao",
+  "sheetAssignDue": "Hạn (hiện trên lịch)",
+  "sheetAssignToday": "Hôm nay",
+  "sheetAssignTomorrow": "Ngày mai",
+  "sheetAssignNextWeek": "Tuần sau",
+  "sheetAssignTime": "Đặt giờ",
+  "sheetRemindTitle": "Nhắc việc",
+  "sheetRemindNone": "Không nhắc",
+  "sheetRemindAtDue": "Đúng hạn",
+  "sheetRemind15": "Trước 15 phút",
+  "sheetRemind60": "Trước 1 giờ",
+  "sheetRemindNote": "Việc có hạn tự hiện trong Việc đến hạn của Lịch. Việc chỉ có ngày nhắc lúc 09:00.",
+  "sheetAssignLocked": "Bạn chỉ có quyền xem hoặc bình luận nên không đổi được người được giao, hạn hay trạng thái.",
+  "wsAdminRemoveTitle": "Xóa {name} khỏi không gian?",
+  "@wsAdminRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsAdminRemoveText": "{name} sẽ không còn xem được không gian này. Ghi chú họ đã tạo vẫn ở lại cho team.",
+  "@wsAdminRemoveText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsAdminRemoved": "Đã xóa {name}",
+  "@wsAdminRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsAdminUnread": "{n} chưa đọc",
+  "@wsAdminUnread": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wsAdminUnreadMore": "99+ chưa đọc",
+  "wsAdminRemovedFrom": "Bạn đã bị gỡ khỏi “{name}”",
+  "@wsAdminRemovedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsAdminRoleOf": "Vai trò của {name}",
+  "@wsAdminRoleOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsAdminErrForbidden": "Bạn không có quyền thực hiện thao tác này",
+  "wsAdminErrEmptyName": "Hãy nhập tên không gian",
+  "wsAdminErrNameTooLong": "Tên dài quá {max} ký tự",
+  "@wsAdminErrNameTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wsAdminErrNotFound": "Không tìm thấy không gian này",
+  "wsAdminErrRemoved": "Bạn đã bị gỡ khỏi không gian này",
+  "wsAdminErrOwnerMustTransfer": "Hãy chuyển quyền Chủ sở hữu cho người khác trước khi rời",
+  "wsAdminErrOnlyMember": "Bạn là thành viên duy nhất. Muốn bỏ không gian này, hãy xóa nó",
+  "wsAdminErrNotMember": "Bạn không còn là thành viên của không gian này",
+  "wsAdminErrNameMismatch": "Tên bạn gõ chưa khớp với tên không gian",
+  "wsAdminErrInvalidTarget": "Người nhận phải đang là thành viên khác của không gian này",
+  "wsAdminErrUndoExpired": "Đã quá hạn hoàn tác",
+  "membersPageCount": "Thành viên · {n}",
+  "@membersPageCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "membersPageRoleFor": "Vai trò của {name}",
+  "@membersPageRoleFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersPageChangeRoleOf": "Đổi vai trò của {name}",
+  "@membersPageChangeRoleOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersPageRoleChanged": "Đã đổi {name} thành {role}",
+  "@membersPageRoleChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "membersPageViewerWarn": "Nếu đang mở ghi chú, {name} sẽ chuyển sang chỉ đọc nhưng không mất chữ đã gõ.",
+  "@membersPageViewerWarn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersPageSentNow": "Gửi vừa xong",
+  "membersPageSentMinutes": "Gửi {n} phút trước",
+  "@membersPageSentMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "membersPageSentHours": "Gửi {n} giờ trước",
+  "@membersPageSentHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "membersPageSentYesterday": "Gửi hôm qua",
+  "membersPageSentDays": "Gửi {n} ngày trước",
+  "@membersPageSentDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

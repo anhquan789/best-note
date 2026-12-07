@@ -10,7 +10,8 @@ import '../../data/providers/workspace_admin_providers.dart';
 import '../../data/repositories/workspace_admin_repository.dart';
 import '../../data/workspace/workspace_policy.dart';
 import '../../core/models/workspace_role.dart';
-import 'ws_admin_strings.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/admin_l10n.dart';
 
 /// SCR-WS-SWITCHER — bảng chuyển nhanh không gian làm việc. Chuyển được cả khi ngoại tuyến (chỉ mở mục đã tải trước).
 Future<void> showWorkspaceSwitcher(BuildContext context) => showEventSheet<void>(context, (_) => const WorkspaceSwitcherBody());
@@ -21,19 +22,20 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
   Future<void> _go(BuildContext context, WidgetRef ref, WorkspaceSummary w) async {
     final nav = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n; // lấy trước await: không dùng BuildContext sau khoảng trống bất đồng bộ
     try {
       await ref.read(workspacesProvider.notifier).switchTo(w.id);
       nav.pop();
     } on WorkspaceAdminException catch (e) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(WsAdminStrings.error(e.error))));
+        ..showSnackBar(SnackBar(content: Text(l10n.wsAdminErrorText(e.error))));
     }
   }
 
   void _soon(BuildContext context) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(const SnackBar(content: Text(WsAdminStrings.soon)));
+    ..showSnackBar(SnackBar(content: Text(context.l10n.wsAdminSoon)));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -45,25 +47,25 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Semantics(header: true, child: Text(WsAdminStrings.switcherTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+          Semantics(header: true, child: Text(context.l10n.wsAdminSwitcherTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s3),
-          if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: WsAdminStrings.switcherOffline)),
+          if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.wsAdminSwitcherOffline)),
           if (all.hasError && !all.hasValue)
-            NoteBox(tone: NoteTone.warn, icon: 'alert', text: all.error is WorkspaceAdminException ? WsAdminStrings.error((all.error! as WorkspaceAdminException).error) : WsAdminStrings.loadErrorTitle)
+            NoteBox(tone: NoteTone.warn, icon: 'alert', text: all.error is WorkspaceAdminException ? context.l10n.wsAdminErrorText((all.error! as WorkspaceAdminException).error) : context.l10n.wsAdminLoadErrorTitle)
           else if (all.isLoading && !all.hasValue)
             const Padding(padding: EdgeInsets.all(AppTokens.s5), child: Center(child: CircularProgressIndicator()))
           else ...[
             for (final w in removedFrom(all.requireValue))
-              Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: NoteBox(key: Key('removed-${w.id}'), tone: NoteTone.warn, icon: 'alert', text: WsAdminStrings.removedFrom(w.name))),
+              Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: NoteBox(key: Key('removed-${w.id}'), tone: NoteTone.warn, icon: 'alert', text: context.l10n.wsAdminRemovedFrom(w.name))),
             for (final w in switchable(all.requireValue)) _WsRow(w: w, current: w.id == currentId, onTap: () => w.id == currentId ? Navigator.of(context).pop() : _go(context, ref, w)),
             if (switcherState(all.requireValue) == SwitcherState.single)
-              Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2), child: Text(WsAdminStrings.single, key: const Key('switcher-single'), style: ts(t.ink2, AppTokens.tSm, h: 1.45))),
+              Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2), child: Text(context.l10n.wsAdminSingle, key: const Key('switcher-single'), style: ts(t.ink2, AppTokens.tSm, h: 1.45))),
           ],
           const SizedBox(height: AppTokens.s2),
           Row(children: [
-            Expanded(child: PillButton(label: WsAdminStrings.haveInvite, kind: BtnKind.tonal, leading: 'link', onTap: () => _soon(context))),
+            Expanded(child: PillButton(label: context.l10n.wsAdminHaveInvite, kind: BtnKind.tonal, leading: 'link', onTap: () => _soon(context))),
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: PillButton(label: WsAdminStrings.create, leading: 'plus', onTap: () => _soon(context))),
+            Expanded(child: PillButton(label: context.l10n.wsAdminCreate, leading: 'plus', onTap: () => _soon(context))),
           ]),
         ]),
       ),
@@ -84,7 +86,7 @@ class _WsRow extends StatelessWidget {
     return Semantics(
       button: true,
       selected: current,
-      label: '${w.name}, ${w.role.label}${w.unread > 0 ? ', ${WsAdminStrings.unread(w.unread)}' : ''}${current ? ', ${WsAdminStrings.current}' : ''}',
+      label: '${w.name}, ${w.role.label}${w.unread > 0 ? ', ${context.l10n.wsAdminUnreadText(w.unread)}' : ''}${current ? ', ${context.l10n.wsAdminCurrent}' : ''}',
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('ws-${w.id}'),
@@ -115,7 +117,7 @@ class _WsRow extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
                 decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                child: Text(WsAdminStrings.unread(w.unread), style: ts(t.primaryInk, AppTokens.tXs, w: FontWeight.w700)),
+                child: Text(context.l10n.wsAdminUnreadText(w.unread), style: ts(t.primaryInk, AppTokens.tXs, w: FontWeight.w700)),
               ),
             if (current) AppIcon('check', color: t.primary),
           ]),

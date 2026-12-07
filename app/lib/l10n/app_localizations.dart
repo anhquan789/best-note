@@ -9830,6 +9830,834 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Sau 15 phút'**
   String get settingsLockTimeoutFifteenMinutes;
+
+  /// No description provided for @wsAdminBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get wsAdminBack;
+
+  /// No description provided for @wsAdminSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màn này sẽ có ở bước sau'**
+  String get wsAdminSoon;
+
+  /// No description provided for @wsAdminNeedNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần có mạng để thực hiện thao tác này'**
+  String get wsAdminNeedNet;
+
+  /// No description provided for @wsAdminUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính năng này chưa khả dụng ở bản này'**
+  String get wsAdminUnavailable;
+
+  /// No description provided for @wsAdminRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get wsAdminRetry;
+
+  /// No description provided for @wsAdminCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get wsAdminCancel;
+
+  /// No description provided for @wsAdminSettingsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt không gian làm việc'**
+  String get wsAdminSettingsTitle;
+
+  /// No description provided for @wsAdminOfflineSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — chưa thể đổi tên hay màu'**
+  String get wsAdminOfflineSettings;
+
+  /// No description provided for @wsAdminNameLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên không gian làm việc'**
+  String get wsAdminNameLabel;
+
+  /// No description provided for @wsAdminColorLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màu'**
+  String get wsAdminColorLabel;
+
+  /// No description provided for @wsAdminOnlyAdminEdits.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu và Quản trị viên đổi được tên và màu.'**
+  String get wsAdminOnlyAdminEdits;
+
+  /// No description provided for @wsAdminSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu thay đổi'**
+  String get wsAdminSave;
+
+  /// No description provided for @wsAdminSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu'**
+  String get wsAdminSaved;
+
+  /// No description provided for @wsAdminPeople.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi người'**
+  String get wsAdminPeople;
+
+  /// No description provided for @wsAdminMembers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên'**
+  String get wsAdminMembers;
+
+  /// No description provided for @wsAdminInviteLinks.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết mời'**
+  String get wsAdminInviteLinks;
+
+  /// No description provided for @wsAdminInviteLinksSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn dùng, thu hồi'**
+  String get wsAdminInviteLinksSub;
+
+  /// No description provided for @wsAdminRolesRow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò và quyền'**
+  String get wsAdminRolesRow;
+
+  /// No description provided for @wsAdminRolesSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ai làm được gì'**
+  String get wsAdminRolesSub;
+
+  /// No description provided for @wsAdminData.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu'**
+  String get wsAdminData;
+
+  /// No description provided for @wsAdminExport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất dữ liệu'**
+  String get wsAdminExport;
+
+  /// No description provided for @wsAdminExportSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải bản sao ghi chú'**
+  String get wsAdminExportSub;
+
+  /// No description provided for @wsAdminLeaveMemberSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rời khỏi không gian này'**
+  String get wsAdminLeaveMemberSub;
+
+  /// No description provided for @wsAdminOwnership.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền sở hữu'**
+  String get wsAdminOwnership;
+
+  /// No description provided for @wsAdminTransfer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển quyền chủ sở hữu'**
+  String get wsAdminTransfer;
+
+  /// No description provided for @wsAdminTransferSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn trở thành Quản trị viên'**
+  String get wsAdminTransferSub;
+
+  /// No description provided for @wsAdminLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rời khỏi'**
+  String get wsAdminLeave;
+
+  /// No description provided for @wsAdminLeaveSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần chuyển quyền trước'**
+  String get wsAdminLeaveSub;
+
+  /// No description provided for @wsAdminDeleteWs.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa không gian làm việc'**
+  String get wsAdminDeleteWs;
+
+  /// No description provided for @wsAdminDeleteSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần gõ tên để xác nhận'**
+  String get wsAdminDeleteSub;
+
+  /// No description provided for @wsAdminNoOwnerRows.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có mục chuyển quyền hay xóa vì chỉ Chủ sở hữu mới có.'**
+  String get wsAdminNoOwnerRows;
+
+  /// No description provided for @wsAdminNoOwnerTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian này đang gặp lỗi quyền sở hữu'**
+  String get wsAdminNoOwnerTitle;
+
+  /// No description provided for @wsAdminNoOwnerText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy chủ sở hữu của không gian này. Đây là lỗi bất thường, không phải trạng thái bình thường của app. Bạn vẫn xem được nội dung theo quyền hiện có. Hãy liên hệ hỗ trợ để được khôi phục; app không cho phép tự nhận quyền chủ sở hữu.'**
+  String get wsAdminNoOwnerText;
+
+  /// No description provided for @wsAdminContactSupport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên hệ hỗ trợ'**
+  String get wsAdminContactSupport;
+
+  /// No description provided for @wsAdminViewMembersReadOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem thành viên (chỉ đọc)'**
+  String get wsAdminViewMembersReadOnly;
+
+  /// No description provided for @wsAdminSwitchWs.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển không gian làm việc'**
+  String get wsAdminSwitchWs;
+
+  /// No description provided for @wsAdminLoadErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được không gian'**
+  String get wsAdminLoadErrorTitle;
+
+  /// No description provided for @wsAdminRolesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò và quyền'**
+  String get wsAdminRolesTitle;
+
+  /// No description provided for @wsAdminRolesIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm một vai trò để xem họ làm được gì. Vai trò cao có đủ quyền của vai trò thấp.'**
+  String get wsAdminRolesIntro;
+
+  /// No description provided for @wsAdminMyRole.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về vai trò của tôi'**
+  String get wsAdminMyRole;
+
+  /// No description provided for @wsAdminYes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có'**
+  String get wsAdminYes;
+
+  /// No description provided for @wsAdminConditional.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có điều kiện'**
+  String get wsAdminConditional;
+
+  /// No description provided for @wsAdminNo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không'**
+  String get wsAdminNo;
+
+  /// No description provided for @wsAdminLegend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có · Có điều kiện (chạm dòng để xem) · Không'**
+  String get wsAdminLegend;
+
+  /// No description provided for @wsAdminMemberTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên'**
+  String get wsAdminMemberTitle;
+
+  /// No description provided for @wsAdminRoleSection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò'**
+  String get wsAdminRoleSection;
+
+  /// No description provided for @wsAdminChangeRole.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi vai trò'**
+  String get wsAdminChangeRole;
+
+  /// No description provided for @wsAdminWillBeAbleTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họ sẽ làm được'**
+  String get wsAdminWillBeAbleTo;
+
+  /// No description provided for @wsAdminDangerZone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vùng cần cẩn thận'**
+  String get wsAdminDangerZone;
+
+  /// No description provided for @wsAdminKeepNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú họ đã tạo vẫn ở lại cho team.'**
+  String get wsAdminKeepNotes;
+
+  /// No description provided for @wsAdminRemoveMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa thành viên'**
+  String get wsAdminRemoveMember;
+
+  /// No description provided for @wsAdminMine.
+  ///
+  /// In vi, this message translates to:
+  /// **'Của bạn'**
+  String get wsAdminMine;
+
+  /// No description provided for @wsAdminUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get wsAdminUndo;
+
+  /// No description provided for @wsAdminOfflineMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần có mạng — đổi vai trò và xóa là thay đổi quyền'**
+  String get wsAdminOfflineMember;
+
+  /// No description provided for @wsAdminMemberGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên này không còn trong không gian làm việc'**
+  String get wsAdminMemberGone;
+
+  /// No description provided for @wsAdminLastOwnerCannot.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chủ sở hữu không xóa được qua đây. Dùng “Chuyển quyền chủ sở hữu”.'**
+  String get wsAdminLastOwnerCannot;
+
+  /// No description provided for @wsAdminYouCannotChangeSelf.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không thể đổi vai trò của chính mình'**
+  String get wsAdminYouCannotChangeSelf;
+
+  /// No description provided for @wsAdminSwitcherTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển không gian làm việc'**
+  String get wsAdminSwitcherTitle;
+
+  /// No description provided for @wsAdminSwitcherOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — chỉ mở được mục đã tải trước'**
+  String get wsAdminSwitcherOffline;
+
+  /// No description provided for @wsAdminSingle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn mới ở một nơi. Tạo thêm hoặc tham gia bằng lời mời.'**
+  String get wsAdminSingle;
+
+  /// No description provided for @wsAdminCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo mới'**
+  String get wsAdminCreate;
+
+  /// No description provided for @wsAdminHaveInvite.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có lời mời'**
+  String get wsAdminHaveInvite;
+
+  /// No description provided for @wsAdminCurrent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang mở'**
+  String get wsAdminCurrent;
+
+  /// No description provided for @membersPageTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên'**
+  String get membersPageTitle;
+
+  /// No description provided for @membersPageBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get membersPageBack;
+
+  /// No description provided for @membersPageRolesTooltip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò và quyền'**
+  String get membersPageRolesTooltip;
+
+  /// No description provided for @membersPageOfflineBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — đây là bản đã tải gần nhất, có thể đã cũ'**
+  String get membersPageOfflineBanner;
+
+  /// No description provided for @membersPageSearchHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm tên hoặc email'**
+  String get membersPageSearchHint;
+
+  /// No description provided for @membersPageSearchHintName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm tên'**
+  String get membersPageSearchHintName;
+
+  /// No description provided for @membersPageAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả'**
+  String get membersPageAll;
+
+  /// No description provided for @membersPagePending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chờ phản hồi'**
+  String get membersPagePending;
+
+  /// No description provided for @membersPageMe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn'**
+  String get membersPageMe;
+
+  /// No description provided for @membersPageInvite.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời'**
+  String get membersPageInvite;
+
+  /// No description provided for @membersPageOnline.
+  ///
+  /// In vi, this message translates to:
+  /// **'đang online'**
+  String get membersPageOnline;
+
+  /// No description provided for @membersPageSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màn này sẽ có ở bước sau'**
+  String get membersPageSoon;
+
+  /// No description provided for @membersPageNeedNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần có mạng để thực hiện thao tác này'**
+  String get membersPageNeedNet;
+
+  /// No description provided for @membersPageNoResultTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy ai'**
+  String get membersPageNoResultTitle;
+
+  /// No description provided for @membersPageNoResultText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử tên khác hoặc bỏ lọc vai trò.'**
+  String get membersPageNoResultText;
+
+  /// No description provided for @membersPageAloneTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mới có mình bạn'**
+  String get membersPageAloneTitle;
+
+  /// No description provided for @membersPageAloneText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời đồng đội để cùng xem và sửa ghi chú.'**
+  String get membersPageAloneText;
+
+  /// No description provided for @membersPageErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được thành viên'**
+  String get membersPageErrorTitle;
+
+  /// No description provided for @membersPageRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get membersPageRetry;
+
+  /// No description provided for @membersPageLoading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải thành viên'**
+  String get membersPageLoading;
+
+  /// No description provided for @membersPageCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get membersPageCancel;
+
+  /// No description provided for @membersPageSaveRole.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu vai trò'**
+  String get membersPageSaveRole;
+
+  /// No description provided for @membersPageUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get membersPageUndo;
+
+  /// No description provided for @membersPageLockOwner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ chuyển được bằng “Chuyển quyền chủ sở hữu”'**
+  String get membersPageLockOwner;
+
+  /// No description provided for @membersPageLockAdmin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu mới cấp Quản trị viên'**
+  String get membersPageLockAdmin;
+
+  /// No description provided for @membersPageCapView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem'**
+  String get membersPageCapView;
+
+  /// No description provided for @membersPageCapComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get membersPageCapComment;
+
+  /// No description provided for @membersPageCapEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa nội dung'**
+  String get membersPageCapEdit;
+
+  /// No description provided for @membersPageCapManage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản lý thành viên'**
+  String get membersPageCapManage;
+
+  /// No description provided for @sheetCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get sheetCancel;
+
+  /// No description provided for @sheetClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get sheetClose;
+
+  /// No description provided for @sheetDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong'**
+  String get sheetDone;
+
+  /// No description provided for @sheetAssignTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao việc'**
+  String get sheetAssignTitle;
+
+  /// No description provided for @sheetAssignTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao cho'**
+  String get sheetAssignTo;
+
+  /// No description provided for @sheetAssignNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa giao'**
+  String get sheetAssignNone;
+
+  /// No description provided for @sheetAssignDue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn (hiện trên lịch)'**
+  String get sheetAssignDue;
+
+  /// No description provided for @sheetAssignToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay'**
+  String get sheetAssignToday;
+
+  /// No description provided for @sheetAssignTomorrow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày mai'**
+  String get sheetAssignTomorrow;
+
+  /// No description provided for @sheetAssignNextWeek.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuần sau'**
+  String get sheetAssignNextWeek;
+
+  /// No description provided for @sheetAssignTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt giờ'**
+  String get sheetAssignTime;
+
+  /// No description provided for @sheetRemindTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắc việc'**
+  String get sheetRemindTitle;
+
+  /// No description provided for @sheetRemindNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không nhắc'**
+  String get sheetRemindNone;
+
+  /// No description provided for @sheetRemindAtDue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đúng hạn'**
+  String get sheetRemindAtDue;
+
+  /// No description provided for @sheetRemind15.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trước 15 phút'**
+  String get sheetRemind15;
+
+  /// No description provided for @sheetRemind60.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trước 1 giờ'**
+  String get sheetRemind60;
+
+  /// No description provided for @sheetRemindNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc có hạn tự hiện trong Việc đến hạn của Lịch. Việc chỉ có ngày nhắc lúc 09:00.'**
+  String get sheetRemindNote;
+
+  /// No description provided for @sheetAssignLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem hoặc bình luận nên không đổi được người được giao, hạn hay trạng thái.'**
+  String get sheetAssignLocked;
+
+  /// No description provided for @wsAdminRemoveTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa {name} khỏi không gian?'**
+  String wsAdminRemoveTitle(String name);
+
+  /// No description provided for @wsAdminRemoveText.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} sẽ không còn xem được không gian này. Ghi chú họ đã tạo vẫn ở lại cho team.'**
+  String wsAdminRemoveText(String name);
+
+  /// No description provided for @wsAdminRemoved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa {name}'**
+  String wsAdminRemoved(String name);
+
+  /// No description provided for @wsAdminUnread.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} chưa đọc'**
+  String wsAdminUnread(int n);
+
+  /// No description provided for @wsAdminUnreadMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'99+ chưa đọc'**
+  String get wsAdminUnreadMore;
+
+  /// No description provided for @wsAdminRemovedFrom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã bị gỡ khỏi “{name}”'**
+  String wsAdminRemovedFrom(String name);
+
+  /// No description provided for @wsAdminRoleOf.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò của {name}'**
+  String wsAdminRoleOf(String name);
+
+  /// No description provided for @wsAdminErrForbidden.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền thực hiện thao tác này'**
+  String get wsAdminErrForbidden;
+
+  /// No description provided for @wsAdminErrEmptyName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy nhập tên không gian'**
+  String get wsAdminErrEmptyName;
+
+  /// No description provided for @wsAdminErrNameTooLong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên dài quá {max} ký tự'**
+  String wsAdminErrNameTooLong(int max);
+
+  /// No description provided for @wsAdminErrNotFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy không gian này'**
+  String get wsAdminErrNotFound;
+
+  /// No description provided for @wsAdminErrRemoved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã bị gỡ khỏi không gian này'**
+  String get wsAdminErrRemoved;
+
+  /// No description provided for @wsAdminErrOwnerMustTransfer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy chuyển quyền Chủ sở hữu cho người khác trước khi rời'**
+  String get wsAdminErrOwnerMustTransfer;
+
+  /// No description provided for @wsAdminErrOnlyMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn là thành viên duy nhất. Muốn bỏ không gian này, hãy xóa nó'**
+  String get wsAdminErrOnlyMember;
+
+  /// No description provided for @wsAdminErrNotMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn là thành viên của không gian này'**
+  String get wsAdminErrNotMember;
+
+  /// No description provided for @wsAdminErrNameMismatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên bạn gõ chưa khớp với tên không gian'**
+  String get wsAdminErrNameMismatch;
+
+  /// No description provided for @wsAdminErrInvalidTarget.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người nhận phải đang là thành viên khác của không gian này'**
+  String get wsAdminErrInvalidTarget;
+
+  /// No description provided for @wsAdminErrUndoExpired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã quá hạn hoàn tác'**
+  String get wsAdminErrUndoExpired;
+
+  /// No description provided for @membersPageCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên · {n}'**
+  String membersPageCount(int n);
+
+  /// No description provided for @membersPageRoleFor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò của {name}'**
+  String membersPageRoleFor(String name);
+
+  /// No description provided for @membersPageChangeRoleOf.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi vai trò của {name}'**
+  String membersPageChangeRoleOf(String name);
+
+  /// No description provided for @membersPageRoleChanged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đổi {name} thành {role}'**
+  String membersPageRoleChanged(String name, String role);
+
+  /// No description provided for @membersPageViewerWarn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu đang mở ghi chú, {name} sẽ chuyển sang chỉ đọc nhưng không mất chữ đã gõ.'**
+  String membersPageViewerWarn(String name);
+
+  /// No description provided for @membersPageSentNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi vừa xong'**
+  String get membersPageSentNow;
+
+  /// No description provided for @membersPageSentMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi {n} phút trước'**
+  String membersPageSentMinutes(int n);
+
+  /// No description provided for @membersPageSentHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi {n} giờ trước'**
+  String membersPageSentHours(int n);
+
+  /// No description provided for @membersPageSentYesterday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi hôm qua'**
+  String get membersPageSentYesterday;
+
+  /// No description provided for @membersPageSentDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi {n} ngày trước'**
+  String membersPageSentDays(int n);
 }
 
 class _AppLocalizationsDelegate
