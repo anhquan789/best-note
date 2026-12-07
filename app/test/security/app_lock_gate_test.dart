@@ -2,7 +2,6 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/app_lock_gate.dart';
-import 'package:best_note/core/widgets/app_lock_strings.dart';
 import 'package:best_note/data/fake/fake_app_lock_service.dart';
 import 'package:best_note/data/providers/app_lock_providers.dart';
 import 'package:best_note/data/security/app_lock.dart';
@@ -12,6 +11,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/test_fonts.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 var clock = DateTime.utc(2026, 12, 3, 10);
 
@@ -102,16 +104,16 @@ void main() {
 
   testWidgets('chữ trên lớp khóa lấy từ AppLockStrings (không viết cứng trong widget)', (tester) async {
     final (_, svc) = await open(tester);
-    expect(find.text(AppLockStrings.lockedTitle), findsOneWidget);
-    expect(find.text(AppLockStrings.lockedSub), findsOneWidget);
-    expect(find.text(AppLockStrings.unlock), findsOneWidget);
-    expect(AppLockStrings.lockedTitle, 'Ứng dụng đã khóa');
-    expect(AppLockStrings.unlock, 'Mở khóa');
+    expect(find.text(vi.appLockLockedTitle), findsOneWidget);
+    expect(find.text(vi.appLockLockedSub), findsOneWidget);
+    expect(find.text(vi.appLockUnlock), findsOneWidget);
+    expect(vi.appLockLockedTitle, 'Ứng dụng đã khóa');
+    expect(vi.appLockUnlock, 'Mở khóa');
     svc.results = [AuthOutcome.failed];
     await tester.tap(find.byKey(const Key('app-lock-unlock')));
     await tester.pump();
     await tester.pump();
-    expect(find.text(AppLockStrings.failed), findsOneWidget);
+    expect(find.text(vi.appLockFailed), findsOneWidget);
   });
 
   testWidgets('chữ trên lớp che không bị gạch chân vàng (phải có DefaultTextStyle/Material, vì lớp nằm ngoài Scaffold)', (tester) async {
