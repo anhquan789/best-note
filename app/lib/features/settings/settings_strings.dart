@@ -1,10 +1,7 @@
 /// Chuỗi hiển thị của màn Cài đặt, Giao diện, Ngôn ngữ, gom một chỗ để bước i18n thay một lần.
 /// TODO(i18n): chuyển sang ARB; không thêm chuỗi mới ở nơi khác trong màn hình.
 abstract final class SettingsStrings {
-  static const title = 'Cài đặt';
-  static const back = 'Quay lại';
   static const offlineBanner = 'Ngoại tuyến — cài đặt trên máy vẫn dùng được, mục cần mạng sẽ báo rõ';
-  static const searchHint = 'Tìm cài đặt';
   static const clearSearch = 'Xóa tìm kiếm';
   static const signedOutTitle = 'Bạn chưa đăng nhập';
   static const signedOutText = 'Chỉ có Ngôn ngữ, Giao diện, Chính sách và Hỗ trợ. Đăng nhập để dùng đủ cài đặt.';
@@ -64,28 +61,10 @@ abstract final class SettingsStrings {
   static const usagePolicy = 'Chính sách quyền riêng tư';
   static const usageFoot = 'Lựa chọn này áp dụng cho thiết bị, không cần đăng nhập. Ngoại tuyến vẫn đổi được và có hiệu lực ngay.';
   static String usageHistoryLine(String when, bool share, bool crash) => '$when · chia sẻ ${share ? 'bật' : 'tắt'} · báo lỗi ${crash ? 'bật' : 'tắt'}';
-  static const aboutTitle = 'Trợ giúp và phiên bản';
   static const aboutName = 'Team Calendar Notes';
   static const aboutVersion = 'Phiên bản';
-  static const aboutBuild = 'Bản dựng';
-  static const aboutPlatform = 'Nền tảng';
-  static const aboutOffline = 'Ngoại tuyến — liên kết web (trang hỗ trợ, chính sách) chưa mở được';
-  static const aboutSupport = 'Hỗ trợ';
-  static const aboutMail = 'Gửi email cho hỗ trợ';
-  static const aboutCopiedMail = 'Đã sao chép địa chỉ email hỗ trợ';
-  static const aboutLangs = 'Hỗ trợ bằng';
-  static const aboutLangsSub = 'Tiếng Việt · 日本語 · English';
-  static const aboutInfoTitle = 'Thông tin để kèm khi báo lỗi';
-  static const aboutCopyInfo = 'Sao chép thông tin';
-  static const aboutCopiedInfo = 'Đã sao chép thông tin phiên bản';
-  static const aboutLegal = 'Pháp lý';
-  static const aboutPrivacy = 'Chính sách quyền riêng tư';
-  static const aboutTerms = 'Điều khoản sử dụng';
-  static const helpTitle = 'Trợ giúp';
-  static const helpFaq = 'Câu hỏi thường gặp';
   static const whatsNewTitle = 'Có gì mới';
   static const whatsNewCurrent = 'Bạn đang dùng';
-  static const aboutCopyright = '© 2026 Team Calendar Notes';
   static const notifTitle = 'Thông báo';
   static const notifEvents = 'Sự kiện';
   static const notifCollab = 'Cộng tác';
@@ -197,12 +176,5 @@ abstract final class SettingsStrings {
   static const statusSyncing = 'Đang đồng bộ';
   static const statusNote = 'Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).';
 
-  static const languageTitle = 'Ngôn ngữ';
-  static const languageLead = 'Chọn ngôn ngữ ưu tiên. Đổi ngay, không cần cài lại hay đăng nhập lại.';
-  static const languageOffline = 'Ngoại tuyến — đổi ngôn ngữ vẫn áp dụng ngay (chuỗi nằm sẵn trong app)';
   static const systemLanguage = 'Theo ngôn ngữ của máy';
-  static const preview = 'Xem trước';
-  static const previewKept = 'Nội dung bạn viết giữ nguyên, không bị dịch';
-  static const languageScope = 'Hiện chỉ áp dụng cho lịch (ngày, tháng, thứ), các màn khác sẽ có sau';
-  static const languageTodo = 'Chữ còn lại của app giữ tiếng Việt cho đến bước i18n; lựa chọn của bạn được lưu sẵn.';
 }

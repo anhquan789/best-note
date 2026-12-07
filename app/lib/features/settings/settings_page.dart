@@ -13,6 +13,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/logout_sheet.dart';
 import 'settings_catalog.dart';
+import '../../l10n/l10n.dart';
 import 'settings_strings.dart';
 
 /// SCR-SET-HOME — Cài đặt: tìm kiếm, cài đặt nhanh (Tối, Chữ lớn, Gói, Xuất dữ liệu), trạng thái đồng bộ, 9 nhóm có thể mở rộng
@@ -123,7 +124,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             constraints: const BoxConstraints(minHeight: 56),
             padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s2, 0),
             alignment: Alignment.centerLeft,
-            child: Semantics(header: true, child: Text(SettingsStrings.title, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2))),
+            child: Semantics(header: true, child: Text(context.l10n.settingsTitle, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2))),
           ),
           if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s1), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.offlineBanner)),
           Expanded(
@@ -152,7 +153,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   child: Row(children: [
                     AppIcon.sm('search', color: t.ink3),
                     const SizedBox(width: AppTokens.s2),
-                    Expanded(child: TextField(controller: _search, textInputAction: TextInputAction.search, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: SettingsStrings.searchHint, hintStyle: ts(t.ink3, AppTokens.tBody)))),
+                    Expanded(child: TextField(controller: _search, textInputAction: TextInputAction.search, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: context.l10n.settingsSearchHint, hintStyle: ts(t.ink3, AppTokens.tBody)))),
                     if (_search.text.isNotEmpty)
                       Semantics(button: true, label: SettingsStrings.clearSearch, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _search.clear, child: SizedBox(width: AppTokens.touchMin, height: AppTokens.touchMin, child: Center(child: AppIcon.sm('x', color: t.ink2))))),
                   ]),

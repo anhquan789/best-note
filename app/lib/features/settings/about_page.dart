@@ -8,6 +8,7 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../l10n/l10n.dart';
 import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
 
@@ -19,6 +20,7 @@ class AboutPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
+    final l = context.l10n;
     final info = ref.watch(appInfoProvider);
     final supportEmail = ref.watch(appEnvProvider).supportEmail;
     const name = SettingsStrings.aboutName;
@@ -63,43 +65,43 @@ class AboutPage extends ConsumerWidget {
     final report = '$name ${info.label}\nBản dựng: ${info.build}\nNền tảng: ${info.platform}';
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.aboutTitle, children: [
-        if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('about-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.aboutOffline)),
+      child: SettingsSubpage(title: l.aboutTitle, children: [
+        if (offline) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: const Key('about-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: l.aboutOffline)),
         Center(
           child: Column(children: [
             Container(width: 72, height: 72, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rXl)), child: AppIcon('calendar', size: 36, color: t.primary)),
             const SizedBox(height: AppTokens.s3),
             Text(name, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s1),
-            Text('${SettingsStrings.aboutVersion} ${info.label}', textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+            Text('${l.aboutVersion} ${info.label}', textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
           ]),
         ),
-        head(SettingsStrings.aboutSupport),
+        head(l.aboutSupport),
         card([
-          if (supportEmail != null) row(id: 'mail', icon: 'mail', title: SettingsStrings.aboutMail, sub: supportEmail, onTap: () => copy(supportEmail, SettingsStrings.aboutCopiedMail), trailIcon: 'copy'),
-          row(id: 'langs', icon: 'globe', title: SettingsStrings.aboutLangs, sub: SettingsStrings.aboutLangsSub),
+          if (supportEmail != null) row(id: 'mail', icon: 'mail', title: l.aboutMail, sub: supportEmail, onTap: () => copy(supportEmail, l.aboutCopiedMail), trailIcon: 'copy'),
+          row(id: 'langs', icon: 'globe', title: l.aboutLangs, sub: l.aboutLangsSub),
         ]),
-        head(SettingsStrings.aboutInfoTitle),
+        head(l.aboutInfoTitle),
         Container(
           padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            for (final (k, v) in [(SettingsStrings.aboutVersion, info.version), (SettingsStrings.aboutBuild, info.build), (SettingsStrings.aboutPlatform, info.platform)])
+            for (final (k, v) in [(l.aboutVersion, info.version), (l.aboutBuild, info.build), (l.aboutPlatform, info.platform)])
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
                 child: Row(children: [Expanded(child: Text(k, style: ts(t.ink3, AppTokens.tSm))), Text(v, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700))]),
               ),
             const SizedBox(height: AppTokens.s3),
-            PillButton(key: const Key('about-copy-info'), label: SettingsStrings.aboutCopyInfo, kind: BtnKind.tonal, leading: 'copy', onTap: () => copy(report, SettingsStrings.aboutCopiedInfo)),
+            PillButton(key: const Key('about-copy-info'), label: l.aboutCopyInfo, kind: BtnKind.tonal, leading: 'copy', onTap: () => copy(report, l.aboutCopiedInfo)),
           ]),
         ),
-        head(SettingsStrings.aboutLegal),
+        head(l.aboutLegal),
         card([
-          row(id: 'privacy', icon: 'shield', title: SettingsStrings.aboutPrivacy, onTap: () => context.push('/legal?tab=privacy')),
-          row(id: 'terms', icon: 'file', title: SettingsStrings.aboutTerms, onTap: () => context.push('/legal?tab=terms')),
+          row(id: 'privacy', icon: 'shield', title: l.aboutPrivacy, onTap: () => context.push('/legal?tab=privacy')),
+          row(id: 'terms', icon: 'file', title: l.aboutTerms, onTap: () => context.push('/legal?tab=terms')),
         ]),
         const SizedBox(height: AppTokens.s4),
-        Center(child: Text(SettingsStrings.aboutCopyright, style: ts(t.ink3, AppTokens.tXs))),
+        Center(child: Text(l.aboutCopyright, style: ts(t.ink3, AppTokens.tXs))),
       ]),
     );
   }

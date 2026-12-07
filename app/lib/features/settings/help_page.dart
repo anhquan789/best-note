@@ -7,7 +7,7 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart' show ts;
 import 'help_faq.dart';
-import 'settings_strings.dart';
+import '../../l10n/l10n.dart';
 import 'subpage_scaffold.dart';
 
 /// SCR-SET-HELP — câu hỏi thường gặp (mở một câu mỗi lần) và liên hệ hỗ trợ.
@@ -24,15 +24,18 @@ class _HelpPageState extends ConsumerState<HelpPage> {
 
   Future<void> _copyMail(String email) async {
     final messenger = ScaffoldMessenger.of(context);
+    final done = context.l10n.aboutCopiedMail;
     await Clipboard.setData(ClipboardData(text: email));
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text(SettingsStrings.aboutCopiedMail)));
+      ..showSnackBar(SnackBar(content: Text(done)));
   }
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l = context.l10n;
+    final faq = helpFaqFor(l);
     final email = ref.watch(appEnvProvider).supportEmail;
     Widget head(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(s, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))));
     Widget question(int i, FaqItem f) {
@@ -69,15 +72,15 @@ class _HelpPageState extends ConsumerState<HelpPage> {
 
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.helpTitle, children: [
-        head(SettingsStrings.helpFaq),
-        card([for (var i = 0; i < helpFaq.length; i++) question(i, helpFaq[i])]),
+      child: SettingsSubpage(title: l.helpTitle, children: [
+        head(l.helpFaq),
+        card([for (var i = 0; i < faq.length; i++) question(i, faq[i])]),
         if (email != null) ...[
-        head(SettingsStrings.aboutSupport),
+        head(l.aboutSupport),
         card([
           Semantics(
             button: true,
-            label: SettingsStrings.aboutMail,
+            label: l.aboutMail,
             excludeSemantics: true,
             child: GestureDetector(
               key: const Key('help-mail'),
@@ -90,7 +93,7 @@ class _HelpPageState extends ConsumerState<HelpPage> {
                   AppIcon('mail', color: t.ink2),
                   const SizedBox(width: AppTokens.s3),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(SettingsStrings.aboutMail, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                    Text(l.aboutMail, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                     Text(email, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
                   ])),
                   AppIcon('copy', color: t.ink3),
