@@ -22,7 +22,7 @@ class NotesAppBar extends StatelessWidget {
     final t = context.tokens;
     return Container(
       constraints: const BoxConstraints(minHeight: 56),
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
       color: t.bg,
       child: Row(
         children: [
@@ -38,8 +38,8 @@ class NotesAppBar extends StatelessWidget {
                 onTap: onWorkspaceTap,
                 child: Container(
                 constraints: const BoxConstraints(minHeight: 44),
-                padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
-                decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+                padding: const EdgeInsets.fromLTRB(AppTokens.s1h, AppTokens.s1h, AppTokens.s3, AppTokens.s1h),
+                decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -47,17 +47,17 @@ class NotesAppBar extends StatelessWidget {
                       width: 32,
                       height: 32,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: workspaceColor, borderRadius: BorderRadius.circular(10)),
+                      decoration: BoxDecoration(color: workspaceColor, borderRadius: BorderRadius.circular(AppTokens.d10)),
                       child: Text(workspaceInitial, style: TextStyle(color: t.onColor, fontSize: 14, fontWeight: FontWeight.w800, height: _lh)),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppTokens.s2),
                     Flexible(
                       child: Text(workspaceName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600, height: _lh)),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppTokens.s2),
                     AppIcon.sm('chevron_d', color: t.ink),
                   ],
                 ),
@@ -66,11 +66,11 @@ class NotesAppBar extends StatelessWidget {
             ),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppTokens.s2),
           _IconBtn('search', 'Tìm kiếm', t.ink, onTap: () => context.push('/notes/search')),
-          const SizedBox(width: 4),
+          const SizedBox(width: AppTokens.s1),
           _IconBtn('bell', 'Thông báo', t.ink, onTap: () => context.push('/notifications')),
-          const SizedBox(width: 4),
+          const SizedBox(width: AppTokens.s1),
           _IconBtn('more_v', 'Thêm', t.ink, onTap: () => _openMore(context)),
         ],
       ),
@@ -94,7 +94,7 @@ Future<void> _openMore(BuildContext context) async {
         PopupMenuItem<String>(
           value: id,
           height: AppTokens.touch,
-          child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: 12), Text(label, style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600))]),
+          child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600))]),
         ),
     ],
   );
@@ -131,7 +131,7 @@ class LargeTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
         child: Text(text, style: TextStyle(color: context.tokens.ink, fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.56, height: 1.1)),
       );
 }
@@ -146,33 +146,33 @@ class SyncRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
       child: Row(
         children: [
           Container(
             height: 32,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(color: offline ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(999)),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
+            decoration: BoxDecoration(color: offline ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(width: 8, height: 8, decoration: BoxDecoration(color: offline ? t.warn : t.success, shape: BoxShape.circle)),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppTokens.s1h),
                 Text(offline ? 'Ngoại tuyến' : 'Đã đồng bộ', style: TextStyle(color: offline ? t.warn : t.success, fontSize: 12, fontWeight: FontWeight.w700, height: _lh)),
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppTokens.s2),
           Text('$noteCount ghi chú', style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
           const Spacer(),
           Container(
             width: 96,
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+            padding: const EdgeInsets.all(AppTokens.d3),
+            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
             child: Row(
               children: [
                 _SegBtn('list', 'Dạng danh sách', on: true, t: t),
-                const SizedBox(width: 2),
+                const SizedBox(width: AppTokens.sHalf),
                 _SegBtn('grid', 'Dạng lưới', on: false, t: t, onTap: () => context.push('/notes/gallery')),
               ],
             ),
@@ -204,7 +204,7 @@ class _SegBtn extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: on ? t.surface : Colors.transparent,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppTokens.rPill),
             boxShadow: on ? t.elev1 : null,
           ),
           child: AppIcon.sm(icon, color: on ? t.ink : t.ink2),
@@ -256,12 +256,12 @@ class FilterChips extends StatelessWidget {
         ),
     ];
     return SizedBox(
-      height: 56,
+      height: AppTokens.touchLg,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
         itemCount: chips.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: AppTokens.s2),
         itemBuilder: (_, i) => chips[i],
       ),
     );
@@ -290,16 +290,16 @@ class _Chip extends StatelessWidget {
         onTap: onTap,
         child: Container(
           height: 44,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
           decoration: BoxDecoration(
             color: sel ? t.primarySoft : t.surface2,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppTokens.rPill),
             border: Border.all(color: sel ? t.primary : Colors.transparent),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[AppIcon.sm(icon!, color: sel ? t.primary : iconColor), const SizedBox(width: 6)],
+              if (icon != null) ...[AppIcon.sm(icon!, color: sel ? t.primary : iconColor), const SizedBox(width: AppTokens.s1h)],
               if (tag) Text('#', style: TextStyle(color: fg.withValues(alpha: .6), fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
               Text(label, style: TextStyle(color: fg, fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
               if (onClear != null)
@@ -309,7 +309,7 @@ class _Chip extends StatelessWidget {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: onClear,
-                    child: SizedBox(width: 36, height: 44, child: Center(child: AppIcon.sm('x', color: fg))),
+                    child: SizedBox(width: AppTokens.d36, height: AppTokens.touchMin, child: Center(child: AppIcon.sm('x', color: fg))),
                   ),
                 ),
             ],
@@ -327,7 +327,7 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s5, AppTokens.s4, AppTokens.s2),
         child: Text(text.toUpperCase(),
             style: TextStyle(color: context.tokens.ink3, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: .72, height: _lh)),
       );

@@ -28,7 +28,7 @@ class ScopeChooser extends StatelessWidget {
           onTap: enabled ? () => onChanged(s) : null,
           child: Container(
             constraints: const BoxConstraints(minHeight: AppTokens.touch),
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
             child: Row(children: [
               Container(
                 key: on ? const Key('scope-radio-on') : null,
@@ -37,7 +37,7 @@ class ScopeChooser extends StatelessWidget {
                 decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: on ? t.primary : t.ink3, width: 2)),
                 child: on ? Center(child: Container(width: 10, height: 10, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle))) : null,
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Expanded(child: Text(label, style: ts(t.ink, 16, w: FontWeight.w600))),
             ]),
           ),
@@ -74,15 +74,15 @@ class _EditScopeDialogState extends State<_EditScopeDialog> {
       backgroundColor: t.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Semantics(header: true, child: Text(CalendarStrings.scopeEditTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           ScopeChooser(value: _scope, onChanged: (s) => setState(() => _scope = s)),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.s5),
           Row(children: [
             Expanded(child: KeyedSubtree(key: const Key('scope-cancel'), child: PillButton(label: CalendarStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppTokens.s2),
             Expanded(child: KeyedSubtree(key: const Key('scope-save'), child: PillButton(label: CalendarStrings.scopeSave, onTap: () => Navigator.of(context).pop(_scope)))),
           ]),
         ]),

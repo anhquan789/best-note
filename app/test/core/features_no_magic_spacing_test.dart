@@ -7,7 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 /// Hợp lệ: token (`AppTokens.*`), số 0, biểu thức có token (`AppTokens.s2 * 1.5`).
 List<String> magicSpacing(String src) {
   final hits = <String>[];
-  final number = RegExp(r'^-?\d+(\.\d+)?$');
 
   List<String> args(int open) {
     var depth = 0, start = open + 1;
@@ -31,23 +30,27 @@ List<String> magicSpacing(String src) {
   }
 
   String around(int i) => src.substring(i, (i + 60).clamp(0, src.length)).replaceAll('\n', ' ');
-  bool bad(String v) => number.hasMatch(v) && double.parse(v) != 0;
+  // Số cứng đứng riêng trong một biểu thức (ví dụ `cond ? 4 : 16`); bỏ qua số 0, số trong tên token và hệ số nhân/chia (`AppTokens.s2 * 1.5`).
+  final loose = RegExp(r'(?<![\w.*/]\s{0,3})(?<![\w.])(\d+(?:\.\d+)?)(?![\w.])');
+  bool anyBad(String arg) {
+    final v = arg.replaceFirst(RegExp(r'^\w+:\s*'), '');
+    return loose.allMatches(v).any((m) => double.parse(m.group(1)!) != 0);
+  }
 
   for (final m in RegExp(r'SizedBox\(').allMatches(src)) {
     for (final a in args(m.end - 1)) {
       final kv = RegExp(r'^(width|height):\s*(.+)$', dotAll: true).firstMatch(a);
-      if (kv != null && bad(kv.group(2)!)) hits.add('SizedBox ${around(m.start)}');
+      if (kv != null && anyBad(kv.group(2)!)) hits.add('SizedBox ${around(m.start)}');
     }
   }
   for (final m in RegExp(r'EdgeInsets(?:Directional)?\.(all|symmetric|only|fromLTRB|fromSTEB)\(').allMatches(src)) {
     for (final a in args(m.end - 1)) {
-      final v = a.contains(':') ? a.split(':').last.trim() : a;
-      if (bad(v)) hits.add('EdgeInsets ${around(m.start)}');
+      if (anyBad(a)) hits.add('EdgeInsets ${around(m.start)}');
     }
   }
   for (final m in RegExp(r'Radius\.circular\(').allMatches(src)) {
     for (final a in args(m.end - 1)) {
-      if (bad(a)) hits.add('Radius ${around(m.start)}');
+      if (anyBad(a)) hits.add('Radius ${around(m.start)}');
     }
   }
   return hits;
@@ -62,8 +65,10 @@ void main() {
       const EdgeInsets.all(1.5);
       BorderRadius.circular(14);
       Radius.circular(0.5);
+      EdgeInsets.only(right: ok ? 0 : 12);
+      EdgeInsets.fromLTRB(a ? 6 : 3, 0, 0, 0);
     ''';
-    expect(magicSpacing(bad).length, 6);
+    expect(magicSpacing(bad).length, 8);
     const good = '''
       const SizedBox(height: AppTokens.s3);
       const SizedBox(width: 0);
@@ -71,6 +76,8 @@ void main() {
       const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2);
       BorderRadius.circular(AppTokens.rMd);
       BorderRadius.circular(AppTokens.rLg * rf);
+      EdgeInsets.all(AppTokens.s2 * 1.5);
+      EdgeInsets.only(right: ok ? 0 : AppTokens.s3);
       Container(width: 72, height: 1);
       SizedBox(child: Text('a'), width: AppTokens.s4);
     ''';

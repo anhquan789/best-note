@@ -54,13 +54,13 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
       title: 'Xác nhận xóa',
       bottom: PillButton(label: 'Hủy, giữ tài khoản', kind: BtnKind.tonal, onTap: () => context.go('/settings/profile')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s5),
         children: [
           _Stepper(verified: _verified),
-          const SizedBox(height: 14),
+          const SizedBox(height: AppTokens.d14),
           Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: t.line)),
+            padding: const EdgeInsets.all(AppTokens.s4),
+            decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.d20), border: Border.all(color: t.line)),
             child: Column(children: [
               Row(children: [
                 Container(
@@ -70,7 +70,7 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
                   decoration: BoxDecoration(color: _verified ? t.success : t.surface3, shape: BoxShape.circle),
                   child: _verified ? AppIcon('check', color: t.onColor) : AppIcon.sm('shield', color: t.ink2),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppTokens.s3),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(_verified ? 'Đã xác minh là bạn' : 'Xác minh đây là bạn', style: ts(t.ink, 17, w: FontWeight.w800)),
@@ -79,43 +79,43 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
                 ),
               ]),
               if (!_verified) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: AppTokens.s3),
                 ReauthGoogleButton(onTap: () => setState(() => _verified = true)),
               ],
             ]),
           ),
-          const SizedBox(height: 30),
+          const SizedBox(height: AppTokens.d30),
           Opacity(
             opacity: _verified ? 1 : .4,
             child: Column(children: [
               _HoldButton(controller: _hold, enabled: _verified),
-              const SizedBox(height: 18),
+              const SizedBox(height: AppTokens.d18),
               Text('Giữ nút để xóa tài khoản', style: ts(_verified ? t.ink : t.ink2, 17, w: FontWeight.w800)),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppTokens.s1),
               Text('Giữ khoảng 2 giây; thả sớm sẽ hủy', style: ts(t.ink3, 12)),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppTokens.d14),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: _verified ? () => setState(() => _typing = !_typing) : null,
                 child: SizedBox(
-                  height: 44,
+                  height: AppTokens.touchMin,
                   child: Center(child: Text('Không giữ được? Gõ xác nhận thay thế', style: ts(t.primary, 15, w: FontWeight.w700))),
                 ),
               ),
             ]),
           ),
           if (_verified && _typing) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AppTokens.s3),
             Text('Gõ “XÓA” để xác nhận', style: ts(t.ink, 15, w: FontWeight.w800)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Container(
               height: 48,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: t.line, width: 1.5)),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.d14), border: Border.all(color: t.line, width: 1.5)),
               alignment: Alignment.centerLeft,
               child: TextField(controller: _typed, textCapitalization: TextCapitalization.characters, style: ts(t.ink, 16), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppTokens.s3),
             PillButton(label: 'Xóa tài khoản vĩnh viễn', kind: BtnKind.danger, onTap: _typed.text.trim().toUpperCase() == 'XÓA' ? _finish : null),
           ],
         ],
@@ -140,13 +140,13 @@ class ReauthGoogleButton extends StatelessWidget {
           height: 48,
           decoration: BoxDecoration(
             color: t.surface,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppTokens.rLg),
             border: Border.all(color: t.line, width: 1.5),
             boxShadow: t.elev1,
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             ProviderButton.mark(),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Text('Đăng nhập lại bằng Google', style: ts(t.ink, 16, w: FontWeight.w700)),
           ]),
         ),
@@ -171,13 +171,13 @@ class _Stepper extends StatelessWidget {
         );
     return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
       dot('1', verified, !verified),
-      const SizedBox(width: 8),
+      const SizedBox(width: AppTokens.s2),
       Text('Xác minh', style: ts(t.ink, 14, w: FontWeight.w800)),
-      const SizedBox(width: 12),
-      SizedBox(width: 56, child: Divider(color: t.line, thickness: 1.5, height: 1)),
-      const SizedBox(width: 12),
+      const SizedBox(width: AppTokens.s3),
+      SizedBox(width: AppTokens.touchLg, child: Divider(color: t.line, thickness: 1.5, height: 1)),
+      const SizedBox(width: AppTokens.s3),
       dot('2', false, verified),
-      const SizedBox(width: 8),
+      const SizedBox(width: AppTokens.s2),
       Text('Giữ để xóa', style: ts(verified ? t.ink : t.ink3, 14, w: FontWeight.w800)),
     ]);
   }
@@ -202,13 +202,13 @@ class _HoldButton extends StatelessWidget {
         child: AnimatedBuilder(
           animation: controller,
           builder: (_, _) => SizedBox(
-            width: 124,
-            height: 124,
+            width: AppTokens.d124,
+            height: AppTokens.d124,
             child: Stack(alignment: Alignment.center, children: [
               Container(width: 124, height: 124, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: t.surface3, width: 8))),
               SizedBox(
-                width: 116,
-                height: 116,
+                width: AppTokens.d116,
+                height: AppTokens.d116,
                 child: CircularProgressIndicator(value: controller.value, strokeWidth: 8, color: t.danger, backgroundColor: Colors.transparent),
               ),
               Container(

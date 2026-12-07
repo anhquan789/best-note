@@ -109,7 +109,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             child: Container(
               constraints: const BoxConstraints(minHeight: 44),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-              decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: on ? Border.all(color: t.primary) : null),
+              decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: on ? Border.all(color: t.primary) : null),
               child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: on ? t.primary : t.ink2), const SizedBox(width: AppTokens.s1h), Flexible(child: Text(label, style: ts(on ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600)))]),
             ),
           ),
@@ -149,7 +149,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 Container(
                   constraints: const BoxConstraints(minHeight: 48),
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-                  decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: t.line, width: 1.5)),
+                  decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: t.line, width: 1.5)),
                   child: Row(children: [
                     AppIcon.sm('search', color: t.ink3),
                     const SizedBox(width: AppTokens.s2),
@@ -247,7 +247,7 @@ class _Card extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+        borderRadius: BorderRadius.circular(AppTokens.rLg - AppTokens.stroke),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (var i = 0; i < children.length; i++) ...[if (i > 0) Divider(height: 1, thickness: 1, color: t.line), children[i]],
         ]),
@@ -273,7 +273,7 @@ class _GroupCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+        borderRadius: BorderRadius.circular(AppTokens.rLg - AppTokens.stroke),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Semantics(
             button: true,

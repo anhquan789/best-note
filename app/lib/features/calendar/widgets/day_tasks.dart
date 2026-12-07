@@ -38,7 +38,7 @@ class TaskLine extends ConsumerWidget {
     final time = task.minutesIn(tz);
     return Container(
       constraints: const BoxConstraints(minHeight: AppTokens.touch),
-      padding: EdgeInsets.only(right: compact ? 8 : 0),
+      padding: EdgeInsets.only(right: compact ? AppTokens.s2 : 0),
       child: Row(children: [
         Semantics(
           button: true,
@@ -69,7 +69,7 @@ class TaskLine extends ConsumerWidget {
         ),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(task.title, style: ts(task.done ? t.ink3 : t.ink, 16, w: FontWeight.w600, h: 1.3).copyWith(decoration: task.done ? TextDecoration.lineThrough : null)),
               if (overdue) Text(labels.dayLabel(task.dayIn(tz)), style: ts(t.danger, 12)),
@@ -86,10 +86,10 @@ class TaskLine extends ConsumerWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     AppIcon.sm('clock', color: t.primary),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppTokens.s1),
                     Text(time != null ? labels.hm(DateTime(2000, 1, 1, time ~/ 60, time % 60)) : DayPageStrings.setTime, style: ts(t.primary, 12, w: FontWeight.w700)),
                   ]),
                 ),
@@ -136,14 +136,14 @@ class _TimeSheet extends ConsumerWidget {
     final cur = task.minutesIn(ref.watch(viewerTzProvider));
     final slots = [for (var m = 6 * 60; m <= 21 * 60 + 30; m += 30) m];
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         Semantics(header: true, child: Text(DayPageStrings.setTimeTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppTokens.s1),
         Text(task.title, style: ts(t.ink3, 14)),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final m in slots)
             Semantics(
@@ -155,14 +155,14 @@ class _TimeSheet extends ConsumerWidget {
                 onTap: () => _pick(context, ref, m),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 48, minWidth: 76),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                   decoration: BoxDecoration(color: cur == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: cur == m ? Border.all(color: t.primary, width: 2) : null),
                   child: Center(widthFactor: 1, child: Text(labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)), style: ts(cur == m ? t.primary : t.ink, 16, w: FontWeight.w700))),
                 ),
               ),
             ),
         ]),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         PillButton(label: DayPageStrings.removeTime, kind: BtnKind.text, onTap: () => _pick(context, ref, null)),
       ]),
     );
@@ -239,17 +239,17 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           Semantics(header: true, child: Text(DayPageStrings.addTaskTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppTokens.s1),
           Text(DayPageStrings.addTaskFor(labels.dayLabel(widget.day)), style: ts(t.ink3, 14)),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           Container(
             constraints: const BoxConstraints(minHeight: 52),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: _error == null ? t.line : t.danger, width: 1.5)),
             alignment: Alignment.centerLeft,
             child: TextField(
@@ -261,8 +261,8 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
               decoration: InputDecoration.collapsed(hintText: DayPageStrings.taskHint, hintStyle: ts(t.ink3, 16)),
             ),
           ),
-          if (_error != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(_error!, style: ts(t.danger, 12))),
-          const SizedBox(height: 16),
+          if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, 12))),
+          const SizedBox(height: AppTokens.s4),
           PillButton(label: _busy ? '…' : DayPageStrings.add, leading: _busy ? null : 'plus', onTap: _busy ? null : _submit),
         ]),
       ),

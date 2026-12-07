@@ -40,7 +40,7 @@ class LoginPage extends ConsumerWidget {
           behavior: HitTestBehavior.opaque,
           onTap: () => context.push('/legal?tab=$tab'),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1),
             child: Text(s, style: ts(t.primary, 14, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
           ),
         );
@@ -48,21 +48,21 @@ class LoginPage extends ConsumerWidget {
       backgroundColor: t.bg,
       body: AuthStage(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 32, 20, 16),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s8, AppTokens.s5, AppTokens.s4),
           child: Column(
             children: [
               const AppLogo(),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppTokens.s5),
               Text('Chào mừng bạn', textAlign: TextAlign.center, style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
               Text('Đăng nhập để cả team cùng xem lịch và ghi chú.', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5, ls: -0.1)),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppTokens.s5),
               ProviderButton(google: true, onTap: () => signIn(AuthProviderKind.google)),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppTokens.s3),
               ProviderButton(google: false, onTap: () => signIn(AuthProviderKind.apple)),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppTokens.s3),
               Text('Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.',
                   textAlign: TextAlign.center, style: ts(t.ink3, 12)),
-              const SizedBox(height: 28),
+              const SizedBox(height: AppTokens.d28),
               Wrap(
                 alignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,

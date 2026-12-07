@@ -205,7 +205,7 @@ class _Card extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onToggle,
-              child: SizedBox(width: AppTokens.touch - 4, height: AppTokens.touch - 4, child: Center(child: AppIcon.sm('pin', color: note.pinned ? t.accent : t.ink3))),
+              child: SizedBox(width: AppTokens.touch - AppTokens.s1, height: AppTokens.touch - AppTokens.s1, child: Center(child: AppIcon.sm('pin', color: note.pinned ? t.accent : t.ink3))),
             ),
           ),
         ),

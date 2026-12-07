@@ -19,37 +19,37 @@ class WelcomePage extends StatelessWidget {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+                padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s6, AppTokens.s5, AppTokens.s4),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const AppLogo(size: 44),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppTokens.s4),
                     Text('Chào mừng đến Team Calendar Notes', style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppTokens.s2),
                     Text('Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc.', style: ts(t.ink2, 16, h: 1.5)),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AppTokens.s5),
                     const Center(child: _PhonePreview()),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppTokens.s3),
                     Center(
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           AppIcon.sm('clock', color: t.ink2),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: AppTokens.s1h),
                           Flexible(child: Text('Thứ Tư, 21/10/2026 · 14:30', style: ts(t.ink2, 14), overflow: TextOverflow.ellipsis)),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: AppTokens.d18),
                     Container(
                       height: 56,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(999)),
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5),
+                      decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                       child: Row(
                         children: [
                           AppIcon('globe', color: t.primary),
-                          const SizedBox(width: 12),
+                          const SizedBox(width: AppTokens.s3),
                           Expanded(
                             child: Text.rich(
                               TextSpan(children: [
@@ -60,18 +60,18 @@ class WelcomePage extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: AppTokens.s2),
                           Text('Đổi ngôn ngữ', style: ts(t.primary, 16, w: FontWeight.w700)),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AppTokens.d14),
                     const NoteBox(
                       tone: NoteTone.info,
                       icon: 'globe',
                       text: 'Đã chọn sẵn theo ngôn ngữ của máy. Chạm ngôn ngữ khác để xem thử ngay.',
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppTokens.s3),
                     Text('Ghi chú bạn viết giữ nguyên, không bị dịch. Đổi lại được trong Cài đặt.', style: ts(t.ink3, 12)),
                   ],
                 ),
@@ -93,11 +93,11 @@ class _PhonePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     Widget row(String title, String sub, Color bar) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
           decoration: BoxDecoration(border: Border(top: BorderSide(color: t.line))),
           child: Row(children: [
-            Container(width: 4, height: 36, decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(2))),
-            const SizedBox(width: 10),
+            Container(width: 4, height: 36, decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+            const SizedBox(width: AppTokens.s2h),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(title, style: ts(t.ink, 14, w: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -110,51 +110,51 @@ class _PhonePreview extends StatelessWidget {
       width: 300,
       decoration: BoxDecoration(
         color: t.surface,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(AppTokens.d26),
         border: Border.all(color: t.line),
         boxShadow: t.elev2,
       ),
       child: Stack(
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: 12, bottom: 56),
+            padding: const EdgeInsets.only(top: AppTokens.s3, bottom: AppTokens.touchLg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 2, 12, 8),
+                  padding: const EdgeInsets.fromLTRB(AppTokens.s3, AppTokens.sHalf, AppTokens.s3, AppTokens.s2),
                   child: Row(children: [
                     Container(
                       width: 26,
                       height: 26,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: t.eventColors[0], borderRadius: BorderRadius.circular(8)),
+                      decoration: BoxDecoration(color: t.eventColors[0], borderRadius: BorderRadius.circular(AppTokens.rSm)),
                       child: Text('H', style: ts(t.onColor, 12, w: FontWeight.w800)),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppTokens.s2),
                     Expanded(child: Text('Studio Hoa Mai', style: ts(t.ink, 16, w: FontWeight.w700))),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                      decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(999)),
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.d3),
+                      decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                       child: Text('Hôm nay', style: ts(t.primary, 12, w: FontWeight.w700)),
                     ),
                   ]),
                 ),
-                Padding(padding: const EdgeInsets.fromLTRB(12, 0, 12, 6), child: Text('Ghi chú', style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.4))),
+                Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s3, 0, AppTokens.s3, AppTokens.s1h), child: Text('Ghi chú', style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.4))),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+                  padding: const EdgeInsets.fromLTRB(AppTokens.s3, 0, AppTokens.s3, AppTokens.s2h),
                   child: Row(children: [
                     Container(
                       height: 32,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      decoration: BoxDecoration(color: t.successSoft, borderRadius: BorderRadius.circular(999)),
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
+                      decoration: BoxDecoration(color: t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: AppTokens.s1h),
                         Text('Đã đồng bộ', style: ts(t.success, 12, w: FontWeight.w700)),
                       ]),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppTokens.s2),
                     Text('3 ghi chú', style: ts(t.ink3, 12)),
                   ]),
                 ),
@@ -167,15 +167,15 @@ class _PhonePreview extends StatelessWidget {
             right: 12,
             bottom: 12,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s2h),
               decoration: BoxDecoration(
                 color: t.primary,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppTokens.rLg),
                 boxShadow: t.elev2,
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm('plus', color: t.primaryInk),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppTokens.s1h),
                 Text('Tạo ghi chú', style: ts(t.primaryInk, 14, w: FontWeight.w700)),
               ]),
             ),

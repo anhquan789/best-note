@@ -59,10 +59,10 @@ class CalendarEventPage extends ConsumerWidget {
 
     Widget header() => Container(
           constraints: const BoxConstraints(minHeight: 56),
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
           child: Row(children: [
             _IconBtn(icon: 'arrow_left', label: CalendarStrings.back, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
-            Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(CalendarStrings.eventTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
+            Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(CalendarStrings.eventTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
             if (event != null) ...[
               if (ref.watch(shareAvailableProvider)) _IconBtn(icon: 'link', label: CalendarStrings.share, onTap: () => showShareEventSheet(context, eventId: event.id, eventTitle: event.title, occurrenceUtc: at, recurring: event.isOccurrence)),
               if (canEdit) _IconBtn(icon: 'edit', label: CalendarStrings.editTitle, onTap: () => context.push(eventPath(eventId, at: at, edit: true))),
@@ -73,7 +73,7 @@ class CalendarEventPage extends ConsumerWidget {
 
     Widget body;
     if (data.isLoading && !data.hasValue) {
-      body = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+      body = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (event == null) {
       body = StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
@@ -91,15 +91,15 @@ class CalendarEventPage extends ConsumerWidget {
         bottom: false,
         child: Column(children: [
           header(),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 8), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.offlineViewing)),
-          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), child: body)),
+          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.offlineViewing)),
+          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4), child: body)),
           if (event != null && canEdit)
             Container(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.paddingOf(context).bottom),
+              padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3 + MediaQuery.paddingOf(context).bottom),
               decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
               child: Row(children: [
                 Expanded(child: PillButton(label: CalendarStrings.edit, leading: 'edit', onTap: () => context.push(eventPath(eventId, at: at, edit: true)))),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppTokens.s3),
                 Expanded(child: PillButton(label: CalendarStrings.delete, leading: 'trash', kind: BtnKind.dangerSoft, onTap: () => _confirmDelete(context, ref, event, tz, labels, at))),
               ]),
             ),
@@ -207,26 +207,26 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
       backgroundColor: t.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Semantics(header: true, child: Text(widget.event.isRecurring ? CalendarStrings.deleteRepeatTitle : CalendarStrings.deleteTitle(), style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           Text(widget.subtitle, style: ts(t.ink, 16, w: FontWeight.w700)),
-          if (!canEdit) ...[const SizedBox(height: 12), NoteBox(icon: 'lock', text: CalendarStrings.deleteViewOnly)],
+          if (!canEdit) ...[const SizedBox(height: AppTokens.s3), NoteBox(icon: 'lock', text: CalendarStrings.deleteViewOnly)],
           if (widget.event.isRecurring && canEdit) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AppTokens.s3),
             ScopeChooser(value: _scope, enabled: !_busy, onChanged: (s) => setState(() => _scope = s)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             _Strip(event: widget.event, occurrence: widget.occurrence!, scope: _scope, tz: widget.tz, labels: widget.labels),
           ],
-          if (canEdit && widget.event.attendees.isNotEmpty) ...[const SizedBox(height: 12), _Impact(icon: 'bell_off', text: CalendarStrings.deleteNotifies(widget.event.attendees.length))],
-          if (canEdit && widget.event.noteId.isNotEmpty) ...[const SizedBox(height: 8), _Impact(icon: 'note', text: CalendarStrings.deleteKeepsNote)],
-          if (_error != null) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.danger, icon: 'alert', text: _error!)],
-          if (_conflict != null) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.warn, icon: 'alert', text: CalendarStrings.deleteConflict(_conflict!.title))],
-          const SizedBox(height: 20),
+          if (canEdit && widget.event.attendees.isNotEmpty) ...[const SizedBox(height: AppTokens.s3), _Impact(icon: 'bell_off', text: CalendarStrings.deleteNotifies(widget.event.attendees.length))],
+          if (canEdit && widget.event.noteId.isNotEmpty) ...[const SizedBox(height: AppTokens.s2), _Impact(icon: 'note', text: CalendarStrings.deleteKeepsNote)],
+          if (_error != null) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.danger, icon: 'alert', text: _error!)],
+          if (_conflict != null) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.warn, icon: 'alert', text: CalendarStrings.deleteConflict(_conflict!.title))],
+          const SizedBox(height: AppTokens.s5),
           Row(children: [
             Expanded(child: PillButton(label: CalendarStrings.cancel, kind: BtnKind.text, onTap: _busy ? null : () => Navigator.of(context).pop())),
-            if (canEdit) ...[const SizedBox(width: 8), Expanded(child: PillButton(label: _busy ? '…' : (_conflict != null ? CalendarStrings.deleteAnyway : CalendarStrings.delete), leading: _busy ? null : 'trash', kind: BtnKind.danger, onTap: _busy ? null : _delete))],
+            if (canEdit) ...[const SizedBox(width: AppTokens.s2), Expanded(child: PillButton(label: _busy ? '…' : (_conflict != null ? CalendarStrings.deleteAnyway : CalendarStrings.delete), leading: _busy ? null : 'trash', kind: BtnKind.danger, onTap: _busy ? null : _delete))],
           ]),
         ]),
       ),
@@ -244,7 +244,7 @@ class _Impact extends StatelessWidget {
     final t = context.tokens;
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       AppIcon.sm(icon, color: t.ink3),
-      const SizedBox(width: 8),
+      const SizedBox(width: AppTokens.s2),
       Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4))),
     ]);
   }
@@ -279,8 +279,8 @@ class _MoreMenu extends StatelessWidget {
       color: t.surface,
       onSelected: (v) => v == 'dup' ? onDuplicate() : onDelete(),
       itemBuilder: (_) => [
-        if (canEdit) PopupMenuItem(value: 'dup', height: AppTokens.touch, child: Row(children: [AppIcon('copy', color: t.ink), const SizedBox(width: 12), Text('Nhân bản', style: ts(t.ink, 16, w: FontWeight.w600))])),
-        if (canEdit) PopupMenuItem(value: 'del', height: AppTokens.touch, child: Row(children: [AppIcon('trash', color: t.danger), const SizedBox(width: 12), Text(CalendarStrings.deleteEvent, style: ts(t.danger, 16, w: FontWeight.w600))])),
+        if (canEdit) PopupMenuItem(value: 'dup', height: AppTokens.touch, child: Row(children: [AppIcon('copy', color: t.ink), const SizedBox(width: AppTokens.s3), Text('Nhân bản', style: ts(t.ink, 16, w: FontWeight.w600))])),
+        if (canEdit) PopupMenuItem(value: 'del', height: AppTokens.touch, child: Row(children: [AppIcon('trash', color: t.danger), const SizedBox(width: AppTokens.s3), Text(CalendarStrings.deleteEvent, style: ts(t.danger, 16, w: FontWeight.w600))])),
       ],
       child: Semantics(label: CalendarStrings.more, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('more_v', color: t.ink)))),
     );
@@ -306,9 +306,9 @@ class _Body extends ConsumerWidget {
     final soft = Color.alphaBlend(color.withValues(alpha: .16), t.surface);
 
     Widget section(List<Widget> rows) => Container(
-          margin: const EdgeInsets.only(top: 16),
+          margin: const EdgeInsets.only(top: AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
-          child: ClipRRect(borderRadius: BorderRadius.circular(AppTokens.rLg - 1), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows)),
+          child: ClipRRect(borderRadius: BorderRadius.circular(AppTokens.rLg - AppTokens.stroke), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows)),
         );
 
     final dateText = multiDay ? '${labels.fullDate(first)} – ${labels.fullDate(last)}' : '${labels.dayLabel(first)} · ${labels.fullDate(first)}';
@@ -339,12 +339,12 @@ class _Body extends ConsumerWidget {
           text = CalendarStrings.ended;
         }
         countdown = Container(
-          margin: const EdgeInsets.only(top: 16),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          margin: const EdgeInsets.only(top: AppTokens.s4),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), boxShadow: t.elev1),
           child: Row(children: [
-            SizedBox(width: 44, height: 44, child: CircularProgressIndicator(value: p, strokeWidth: 5, color: color, backgroundColor: t.surface3)),
-            const SizedBox(width: 12),
+            SizedBox(width: AppTokens.touchMin, height: AppTokens.touchMin, child: CircularProgressIndicator(value: p, strokeWidth: 5, color: color, backgroundColor: t.surface3)),
+            const SizedBox(width: AppTokens.s3),
             Expanded(child: Text(text, style: ts(t.ink, 16, w: FontWeight.w700))),
           ]),
         );
@@ -357,16 +357,16 @@ class _Body extends ConsumerWidget {
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         decoration: BoxDecoration(color: soft, borderRadius: BorderRadius.circular(AppTokens.rXl), border: Border.all(color: color.withValues(alpha: .3))),
         child: IntrinsicHeight(
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Container(width: 6, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3))),
-            const SizedBox(width: 14),
+            Container(width: 6, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppTokens.d3))),
+            const SizedBox(width: AppTokens.d14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Semantics(header: true, child: Text(event.title, style: ts(t.ink, 26, w: FontWeight.w800, h: 1.15))),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppTokens.s3),
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   if (event.allDay) _Badge(text: CalendarStrings.allDayLabel),
                   _Badge(text: CalendarStrings.colorNames[event.colorIndex % CalendarStrings.colorNames.length], dot: color),
@@ -379,29 +379,29 @@ class _Body extends ConsumerWidget {
       ?countdown,
       section([
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Padding(padding: const EdgeInsets.only(top: 2), child: AppIcon('clock', color: t.ink3)),
-            const SizedBox(width: 12),
+            Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: AppIcon('clock', color: t.ink3)),
+            const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(dateText, style: ts(t.ink, 16, w: FontWeight.w600)),
                 if (range != null) Text.rich(TextSpan(children: [TextSpan(text: range, style: ts(t.ink, 16, w: FontWeight.w600)), TextSpan(text: ' ($duration)', style: ts(t.ink3, 14))])),
-                if (!event.allDay) Padding(padding: const EdgeInsets.only(top: 2), child: Text('${CalendarStrings.yourTime}$tz', style: ts(t.ink3, 14))),
+                if (!event.allDay) Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: Text('${CalendarStrings.yourTime}$tz', style: ts(t.ink3, 14))),
                 if (differentZone)
                   Container(
-                    margin: const EdgeInsets.only(top: 8),
-                    padding: const EdgeInsets.all(12),
+                    margin: const EdgeInsets.only(top: AppTokens.s2),
+                    padding: const EdgeInsets.all(AppTokens.s3),
                     decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
                     child: Row(children: [
                       AppIcon.sm('globe', color: t.info),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppTokens.s2),
                       Expanded(child: Text('${CalendarStrings.originalZone}${event.tz} · ${labels.hm(wallTime(event.startUtc!, event.tz!))} – ${labels.hm(wallTime(event.endUtc!, event.tz!))}', style: ts(t.info, 14, w: FontWeight.w600))),
                     ]),
                   ),
                 if (!event.allDay && dayEvents.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.only(top: 12),
+                    padding: const EdgeInsets.only(top: AppTokens.s3),
                     child: _DayBar(events: dayEvents, current: event, tz: tz, day: first, color: color),
                   ),
               ]),
@@ -410,7 +410,7 @@ class _Body extends ConsumerWidget {
         ),
       ]),
       _NoteSection(eventId: event.id, hasNote: event.noteId.isNotEmpty, noteId: event.noteId, canEdit: canEdit, occurrence: occurrence),
-      if (!canEdit) Padding(padding: const EdgeInsets.only(top: 16), child: NoteBox(icon: 'lock', text: CalendarStrings.viewOnlyEvent)),
+      if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s4), child: NoteBox(icon: 'lock', text: CalendarStrings.viewOnlyEvent)),
     ]);
   }
 }
@@ -425,10 +425,10 @@ class _Badge extends StatelessWidget {
     final t = context.tokens;
     return Container(
       constraints: const BoxConstraints(minHeight: 28),
-      padding: const EdgeInsets.symmetric(horizontal: 10),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (dot != null) ...[Container(width: 8, height: 8, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)), const SizedBox(width: 6)],
+        if (dot != null) ...[Container(width: 8, height: 8, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)), const SizedBox(width: AppTokens.s1h)],
         Text(text, style: ts(t.ink2, 12, w: FontWeight.w700)),
       ]),
     );
@@ -453,7 +453,7 @@ class _DayBar extends StatelessWidget {
         final w = c.maxWidth;
         return Container(
           height: 10,
-          decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(5)),
+          decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.d5)),
           child: Stack(children: [
             for (final e in events)
               Positioned(
@@ -461,7 +461,7 @@ class _DayBar extends StatelessWidget {
                 width: ((minutes(e.endIn(tz)) - minutes(e.startIn(tz))) / 1440 * w).clamp(3.0, w),
                 top: 0,
                 bottom: 0,
-                child: DecoratedBox(decoration: BoxDecoration(color: e.id == current.id ? color : t.ink3.withValues(alpha: .4), borderRadius: BorderRadius.circular(3))),
+                child: DecoratedBox(decoration: BoxDecoration(color: e.id == current.id ? color : t.ink3.withValues(alpha: .4), borderRadius: BorderRadius.circular(AppTokens.d3))),
               ),
           ]),
         );
@@ -495,8 +495,8 @@ class _Strip extends StatelessWidget {
             final style = ts(gone ? t.danger : t.ink, 12, w: FontWeight.w700, h: 1.2).copyWith(decoration: gone ? TextDecoration.lineThrough : null);
             return Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
-              margin: const EdgeInsets.only(right: 6),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              margin: const EdgeInsets.only(right: AppTokens.s1h),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.s1),
               decoration: BoxDecoration(color: gone ? t.dangerSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Text(labels.dowShort(day.weekday), style: style), Text(labels.dayMonth(day), style: style)]),
             );
@@ -586,10 +586,10 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
             onTap: onTap,
             child: Container(
               constraints: const BoxConstraints(minHeight: 64),
-              margin: const EdgeInsets.only(top: 16),
-              padding: const EdgeInsets.all(16),
+              margin: const EdgeInsets.only(top: AppTokens.s4),
+              padding: const EdgeInsets.all(AppTokens.s4),
               decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
-              child: Row(children: [AppIcon(icon, color: t.primary), const SizedBox(width: 12), Expanded(child: Text(label, style: ts(t.primary, 16, w: FontWeight.w700)))]),
+              child: Row(children: [AppIcon(icon, color: t.primary), const SizedBox(width: AppTokens.s3), Expanded(child: Text(label, style: ts(t.primary, 16, w: FontWeight.w700)))]),
             ),
           ),
         );
@@ -612,8 +612,8 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
         card('event-series-timeline', SeriesStrings.meetTitle, 'repeat', () => context.push('/calendar/meetings/series/${widget.eventId}')),
         if (occId == null && seriesId == null && prevId == null && !widget.canEdit)
           Container(
-            margin: const EdgeInsets.only(top: 16),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            margin: const EdgeInsets.only(top: AppTokens.s4),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
             child: Text(CalendarStrings.noNote, style: ts(t.ink3, 14)),
           ),
@@ -622,8 +622,8 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
     if (widget.hasNote) return card('event-note-open', CalendarStrings.openNote, 'note', () => context.push('/notes/edit/${widget.noteId}'));
     if (widget.canEdit) return card('event-note-create', _busy ? CalendarStrings.noteCreating : CalendarStrings.createNote, 'plus', _busy ? null : _create);
     return Container(
-      margin: const EdgeInsets.only(top: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      margin: const EdgeInsets.only(top: AppTokens.s4),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
       child: Text(CalendarStrings.noNote, style: ts(t.ink3, 14)),
     );

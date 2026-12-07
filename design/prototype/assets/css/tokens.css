@@ -17,6 +17,8 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
   --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:999px; --r-grab:2px;
   --touch-min: 44px; --touch-lg: 56px;             /* vùng chạm tối thiểu iOS / nút lớn (nút quay lại) */
+  /* kích thước lẻ ngoài thang s*/r*/touch, giữ nguyên giá trị đang dùng (tên theo dp); gom dần về thang chuẩn */
+  --d-px:1px; --d1-5:1.5px; --d3:3px; --d4:4px; --d5:5px; --d6:6px; --d7:7px; --d10:10px; --d14:14px; --d18:18px; --d20:20px; --d22:22px; --d25:25px; --d26:26px; --d28:28px; --d30:30px; --d32:32px; --d36:36px; --d46:46px; --d52:52px; --d60:60px; --d72:72px; --d80:80px; --d96:96px; --d104:104px; --d116:116px; --d124:124px; --d132:132px; --d176:176px; --d360:360px;
   --stroke: 1px; --stroke-strong: 2px;             /* độ dày viền: đường kẻ / viền chọn, viền ô nhập */
   --nav-rail: 96px;                                /* bề rộng thanh điều hướng bên (cửa sổ ≥ 600dp) */
   --touch: 48px;                                   /* NFR-020: ≥ 44pt iOS / 48dp Android */

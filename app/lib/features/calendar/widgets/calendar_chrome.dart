@@ -20,20 +20,20 @@ class CalendarHeader extends StatelessWidget {
         );
     return Container(
       constraints: const BoxConstraints(minHeight: 56),
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
       child: Row(children: [
         Flexible(
           child: Align(
             alignment: Alignment.centerLeft,
             child: Container(
               constraints: const BoxConstraints(minHeight: 44),
-              padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
+              padding: const EdgeInsets.fromLTRB(AppTokens.s1h, AppTokens.s1h, AppTokens.s3, AppTokens.s1h),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[0], borderRadius: BorderRadius.circular(10)), child: Text('H', style: ts(t.onColor, 14, w: FontWeight.w800, h: 1))),
-                const SizedBox(width: 8),
+                Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[0], borderRadius: BorderRadius.circular(AppTokens.d10)), child: Text('H', style: ts(t.onColor, 14, w: FontWeight.w800, h: 1))),
+                const SizedBox(width: AppTokens.s2),
                 Flexible(child: Text('Studio Hoa Mai', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600))),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppTokens.s2),
                 AppIcon.sm('chevron_d', color: t.ink),
               ]),
             ),
@@ -41,12 +41,12 @@ class CalendarHeader extends StatelessWidget {
         ),
         if (!canEdit)
           Container(
-            margin: const EdgeInsets.only(left: 8),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            margin: const EdgeInsets.only(left: AppTokens.s2),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
             decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('info', color: t.ink2), const SizedBox(width: 4), Text('Chỉ xem', style: ts(t.ink2, 12, w: FontWeight.w700))]),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('info', color: t.ink2), const SizedBox(width: AppTokens.s1), Text('Chỉ xem', style: ts(t.ink2, 12, w: FontWeight.w700))]),
           ),
-        const SizedBox(width: 4),
+        const SizedBox(width: AppTokens.s1),
         icon('search', 'Tìm sự kiện', onSearch),
         icon('more_v', 'Thêm', onMore),
       ]),
@@ -62,12 +62,12 @@ class CalendarOfflineBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-      padding: const EdgeInsets.only(left: 16),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s1),
+      padding: const EdgeInsets.only(left: AppTokens.s4),
       decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Row(children: [
         AppIcon.sm('cloud_off', color: t.warn),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppTokens.s2),
         Expanded(child: Text('Ngoại tuyến — xem được sự kiện đã tải', style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
         Semantics(
           button: true,
@@ -75,7 +75,7 @@ class CalendarOfflineBanner extends StatelessWidget {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onDetails,
-            child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44, minWidth: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Center(child: Text('Chi tiết', style: ts(t.warn, 14, w: FontWeight.w800))))),
+            child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44, minWidth: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3), child: Center(child: Text('Chi tiết', style: ts(t.warn, 14, w: FontWeight.w800))))),
           ),
         ),
       ]),
@@ -111,7 +111,7 @@ class CalendarTitleRow extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: AppTokens.touch),
           child: Center(
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
               decoration: BoxDecoration(color: calm ? t.surface2 : t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Text('Hôm nay', style: ts(calm ? t.ink3 : t.primary, 14, w: FontWeight.w700)),
             ),
@@ -122,7 +122,7 @@ class CalendarTitleRow extends StatelessWidget {
     final nav = Row(mainAxisSize: MainAxisSize.min, children: [if (showArrows) ...[navBtn('chevron_l', 'Tháng trước', onPrev), navBtn('chevron_r', 'Tháng sau', onNext)], today]);
     final titleText = Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: titleStyle);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s2, 0),
       // Như prototype (flex-wrap): tiêu đề dài thì nút điều hướng xuống dòng dưới thay vì cắt chữ.
       child: LayoutBuilder(builder: (context, c) {
         final scaler = MediaQuery.textScalerOf(context);
@@ -156,7 +156,7 @@ class CalendarSwitch extends StatelessWidget {
       maxScaleFactor: 1.3,
       child: Container(
       margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
-      padding: const EdgeInsets.all(3),
+      padding: const EdgeInsets.all(AppTokens.d3),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(children: [
         for (var i = 0; i < labels.length; i++)
@@ -171,7 +171,7 @@ class CalendarSwitch extends StatelessWidget {
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44),
                   alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.sHalf),
                   decoration: i == active ? BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), boxShadow: t.elev1) : null,
                   child: Text(labels[i], textAlign: TextAlign.center, style: ts(i == active ? t.ink : t.ink2, 14, w: FontWeight.w600, h: 1.15)),
                 ),

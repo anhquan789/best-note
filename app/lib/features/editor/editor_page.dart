@@ -830,7 +830,7 @@ class _SavePill extends StatelessWidget {
     };
     final pill = Container(
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.s1h),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
     );
     if (status != SaveStatus.failed && status != SaveStatus.conflict) return Semantics(label: 'Trạng thái lưu: $label', child: pill);
@@ -884,7 +884,7 @@ class _Progress extends StatelessWidget {
         const SizedBox(width: AppTokens.s2),
         Expanded(
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppTokens.rPill),
             child: LinearProgressIndicator(value: total == 0 ? 0 : done / total, minHeight: 6, backgroundColor: t.surface3, color: t.success),
           ),
         ),
@@ -940,7 +940,7 @@ class _BlockRow extends StatelessWidget {
     // Tô sáng cả khối (token theo sáng/tối); khối mono có nền riêng khi không tô.
     final fill = t.highlightFill(block.highlight) ?? (block.kind == DocBlockKind.mono ? t.surface2 : null);
     return Padding(
-      padding: EdgeInsets.only(top: block.isHeadingLike ? 12 : 0),
+      padding: EdgeInsets.only(top: block.isHeadingLike ? AppTokens.s3 : 0),
       child: Container(
         key: Key('block-${block.id}'),
         decoration: fill == null ? null : BoxDecoration(color: fill, borderRadius: BorderRadius.circular(AppTokens.rSm)),
@@ -963,7 +963,7 @@ class _BlockRow extends StatelessWidget {
                     child: Container(
                       width: 24,
                       height: 24,
-                      decoration: BoxDecoration(color: block.done ? t.success : Colors.transparent, borderRadius: BorderRadius.circular(7), border: Border.all(color: block.done ? t.success : t.ink3, width: AppTokens.strokeStrong)),
+                      decoration: BoxDecoration(color: block.done ? t.success : Colors.transparent, borderRadius: BorderRadius.circular(AppTokens.d7), border: Border.all(color: block.done ? t.success : t.ink3, width: AppTokens.strokeStrong)),
                       child: block.done ? AppIcon('check', size: 16, color: t.onColor) : null,
                     ),
                   ),

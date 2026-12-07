@@ -62,14 +62,14 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
         backgroundColor: t.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Bỏ nội dung này?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Text('Nội dung bạn đã nhập sẽ bị xóa khỏi máy này và không khôi phục được.', style: ts(t.ink2, 16, h: 1.5)),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppTokens.s5),
             PillButton(label: 'Bỏ', kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)),
           ]),
         ),
@@ -109,38 +109,38 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
       }
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, 0),
+          padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.dangerSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
           child: Semantics(
             liveRegion: true,
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               AppIcon('lock', color: t.danger),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('Thay đổi “${c.title}” không được áp dụng', style: ts(t.danger, 16, w: FontWeight.w800, h: 1.3)),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppTokens.s1),
                   Text(c.reason.isEmpty ? 'Máy chủ không nhận thay đổi này.' : c.reason, style: ts(t.ink, 14, h: 1.45)),
                 ]),
               ),
             ]),
           ),
         ),
-        const Padding(padding: EdgeInsets.fromLTRB(16, 12, 16, 0), child: NoteBox(tone: NoteTone.ok, icon: 'check', text: 'Các thay đổi khác của bạn vẫn đồng bộ bình thường.')),
-        if (_failed) const Padding(padding: EdgeInsets.fromLTRB(16, 12, 16, 0), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: 'Chưa thực hiện được. Nội dung của bạn vẫn an toàn trên máy. Thử lại nhé.')),
-        Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 8), child: Text('NỘI DUNG BẠN ĐÃ NHẬP', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72))),
+        const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.ok, icon: 'check', text: 'Các thay đổi khác của bạn vẫn đồng bộ bình thường.')),
+        if (_failed) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: 'Chưa thực hiện được. Nội dung của bạn vẫn an toàn trên máy. Thử lại nhé.')),
+        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s5, AppTokens.s5, AppTokens.s2), child: Text('NỘI DUNG BẠN ĐÃ NHẬP', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72))),
         Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16),
-          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+          padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(c.title, style: ts(t.ink, 18, w: FontWeight.w800, h: 1.3)),
-            const SizedBox(height: 8),
-            if (c.lines.isEmpty) Text('Không có nội dung văn bản để hiển thị.', style: ts(t.ink3, 14)) else for (final l in c.lines) Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Text(l, style: ts(t.ink, 15, h: 1.5))),
+            const SizedBox(height: AppTokens.s2),
+            if (c.lines.isEmpty) Text('Không có nội dung văn bản để hiển thị.', style: ts(t.ink3, 14)) else for (final l in c.lines) Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s1), child: Text(l, style: ts(t.ink, 15, h: 1.5))),
           ]),
         ),
-        Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), child: Text('Chúng tôi không xóa chữ nào bạn đã gõ. Hãy chọn nơi giữ nội dung này.', style: ts(t.ink3, 12))),
+        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), child: Text('Chúng tôi không xóa chữ nào bạn đã gõ. Hãy chọn nơi giữ nội dung này.', style: ts(t.ink3, 12))),
       ]);
     }
 
@@ -150,7 +150,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
         bottom: false,
         child: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s3, AppTokens.s1),
             child: Row(children: [
               Semantics(
                 button: true,
@@ -179,7 +179,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
           ),
           if (showBar)
             Container(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+              padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3),
               decoration: BoxDecoration(color: t.bg, border: Border(top: BorderSide(color: t.line))),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 if (loaded.canKeepAsNote)
@@ -198,7 +198,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
                             })
                         : null,
                   ),
-                if (loaded.canKeepAsNote) const SizedBox(height: 8),
+                if (loaded.canKeepAsNote) const SizedBox(height: AppTokens.s2),
                 Row(children: [
                   Expanded(
                     child: PillButton(
@@ -217,7 +217,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
                             },
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppTokens.s3),
                   Expanded(
                     child: PillButton(
                       label: 'Bỏ',

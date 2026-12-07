@@ -73,7 +73,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
         btn(minusKey, 'minus', onMinus, CalendarStrings.repeatDecrease),
         ConstrainedBox(constraints: const BoxConstraints(minWidth: AppTokens.touch), child: Center(child: value)),
         btn(plusKey, 'plus', onPlus, CalendarStrings.repeatIncrease),
-        if (tail != null) ...[const SizedBox(width: 8), tail],
+        if (tail != null) ...[const SizedBox(width: AppTokens.s2), tail],
       ]);
     }
 
@@ -90,7 +90,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
           onTap: edit ? () => _set(_d.withOption(o)) : null,
           child: Container(
             constraints: const BoxConstraints(minHeight: AppTokens.touch),
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
             child: Row(children: [
               Container(
                 key: on ? const Key('repeat-radio-on') : null,
@@ -99,7 +99,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
                 decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: on ? t.primary : t.ink3, width: 2)),
                 child: on ? Center(child: Container(width: 10, height: 10, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle))) : null,
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(title, style: ts(t.ink, 16, w: FontWeight.w600)),
@@ -123,7 +123,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
             onTap: edit ? f : null,
             child: Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               decoration: BoxDecoration(color: on ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Center(widthFactor: 1, child: Text(label, style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
             ),
@@ -138,28 +138,28 @@ class _RepeatSheetState extends State<RepeatSheet> {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .92),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + bottom),
+          padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + bottom),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppTokens.s3),
             Semantics(header: true, child: Text(CalendarStrings.repeatTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppTokens.s3),
             Flexible(
               child: SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   Container(
                     key: const Key('repeat-sentence'),
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
                     decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
                     child: Row(children: [
                       AppIcon.sm('repeat', color: t.primary),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: AppTokens.s3),
                       Expanded(child: Semantics(liveRegion: true, child: Text(repeatSentence(_d, labels), style: ts(t.primary, 16, w: FontWeight.w700)))),
                     ]),
                   ),
-                  if (!edit) ...[const SizedBox(height: 12), const NoteBox(icon: 'lock', text: CalendarStrings.repeatLocked)],
-                  if (raw) ...[const SizedBox(height: 12), const NoteBox(icon: 'info', text: CalendarStrings.repeatRawKept)],
-                  const SizedBox(height: 8),
+                  if (!edit) ...[const SizedBox(height: AppTokens.s3), const NoteBox(icon: 'lock', text: CalendarStrings.repeatLocked)],
+                  if (raw) ...[const SizedBox(height: AppTokens.s3), const NoteBox(icon: 'info', text: CalendarStrings.repeatRawKept)],
+                  const SizedBox(height: AppTokens.s2),
                   option(RepeatOption.none, 'none', CalendarStrings.repeatNone),
                   option(RepeatOption.daily, 'daily', CalendarStrings.repeatDaily),
                   option(RepeatOption.weekly, 'weekly', CalendarStrings.repeatWeekly, CalendarStrings.repeatOnWeekday(labels.dowLong(_d.startDay.weekday))),
@@ -168,13 +168,13 @@ class _RepeatSheetState extends State<RepeatSheet> {
                   if (custom)
                     Container(
                       key: const Key('repeat-custom-panel'),
-                      margin: const EdgeInsets.only(top: 8),
-                      padding: const EdgeInsets.all(16),
+                      margin: const EdgeInsets.only(top: AppTokens.s2),
+                      padding: const EdgeInsets.all(AppTokens.s4),
                       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Row(children: [
                           Text(CalendarStrings.repeatEvery, style: ts(t.ink, 16, w: FontWeight.w700)),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: AppTokens.s2),
                           stepper(
                             minusKey: 'repeat-interval-minus',
                             plusKey: 'repeat-interval-plus',
@@ -183,15 +183,15 @@ class _RepeatSheetState extends State<RepeatSheet> {
                             onPlus: () => _set(_d.withInterval(_d.interval + 1)),
                           ),
                         ]),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: AppTokens.s2),
                         Row(children: [
                           for (final u in RepeatUnit.values) ...[
-                            if (u != RepeatUnit.daily) const SizedBox(width: 8),
+                            if (u != RepeatUnit.daily) const SizedBox(width: AppTokens.s2),
                             Expanded(child: _Seg(key: Key('repeat-unit-${u.name}'), label: unitLabels[u]!, on: _d.unit == u, enabled: edit, onTap: () => _set(_d.withUnit(u)))),
                           ],
                         ]),
                         if (_d.unit == RepeatUnit.weekly) ...[
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AppTokens.s3),
                           Wrap(spacing: 8, runSpacing: 8, children: [
                             for (var w = 1; w <= 7; w++) chip('repeat-day-$w', labels.dowShort(w), _d.days.contains(w), () => _set(_d.toggleDay(w))),
                           ]),
@@ -199,16 +199,16 @@ class _RepeatSheetState extends State<RepeatSheet> {
                       ]),
                     ),
                   if (!raw) ...[
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppTokens.s4),
                     Text(CalendarStrings.repeatEnds, style: ts(t.ink2, 14, w: FontWeight.w600)),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppTokens.s2),
                     Wrap(spacing: 8, runSpacing: 8, children: [
                       chip('repeat-end-never', CalendarStrings.repeatEndNever, _d.end == RepeatEnd.never, () => _set(_d.withEnd(RepeatEnd.never))),
                       chip('repeat-end-date', CalendarStrings.repeatEndDate, _d.end == RepeatEnd.date, () => _set(_d.withEnd(RepeatEnd.date))),
                       chip('repeat-end-count', CalendarStrings.repeatEndCount, _d.end == RepeatEnd.count, () => _set(_d.withEnd(RepeatEnd.count))),
                     ]),
                     if (!none && _d.end == RepeatEnd.date) ...[
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppTokens.s2),
                       Semantics(
                         button: true,
                         enabled: edit,
@@ -219,14 +219,14 @@ class _RepeatSheetState extends State<RepeatSheet> {
                           onTap: edit ? _pickEndDate : null,
                           child: Container(
                             constraints: const BoxConstraints(minHeight: AppTokens.touch),
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                             alignment: Alignment.centerLeft,
                             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
                             child: Text(labels.fullDate(_d.endDate), style: ts(t.ink, 16, w: FontWeight.w600)),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppTokens.s2),
                       Wrap(spacing: 8, runSpacing: 8, children: [
                         chip('repeat-quick-month1', CalendarStrings.repeatPlus1Month, false, () => _set(_d.withEndQuick(EndQuick.month1))),
                         chip('repeat-quick-month3', CalendarStrings.repeatPlus3Months, false, () => _set(_d.withEndQuick(EndQuick.month3))),
@@ -234,9 +234,9 @@ class _RepeatSheetState extends State<RepeatSheet> {
                       ]),
                     ],
                     if (!none && _d.end == RepeatEnd.count) ...[
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppTokens.s2),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s1),
                         decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
                         child: stepper(
                           minusKey: 'repeat-count-minus',
@@ -248,9 +248,9 @@ class _RepeatSheetState extends State<RepeatSheet> {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppTokens.s4),
                     Text(CalendarStrings.repeatNext, style: ts(t.ink2, 14, w: FontWeight.w600)),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppTokens.s2),
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(children: [
@@ -258,8 +258,8 @@ class _RepeatSheetState extends State<RepeatSheet> {
                           Container(
                             key: Key('repeat-preview-$i'),
                             constraints: const BoxConstraints(minHeight: AppTokens.touch),
-                            margin: const EdgeInsets.only(right: 8),
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                            margin: const EdgeInsets.only(right: AppTokens.s2),
+                            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s1),
                             decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
                             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                               Text(labels.dowShort(x.weekday), style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
@@ -272,11 +272,11 @@ class _RepeatSheetState extends State<RepeatSheet> {
                 ]),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppTokens.s4),
             if (edit)
               Row(children: [
                 Expanded(child: KeyedSubtree(key: const Key('repeat-cancel'), child: PillButton(label: CalendarStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppTokens.s2),
                 Expanded(child: KeyedSubtree(key: const Key('repeat-done'), child: PillButton(label: CalendarStrings.repeatDone, leading: 'check', onTap: () => Navigator.of(context).pop(_d)))),
               ])
             else

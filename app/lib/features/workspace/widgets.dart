@@ -43,7 +43,7 @@ class WsAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s4, AppTokens.s1),
       decoration: BoxDecoration(color: t.bg, border: Border(bottom: BorderSide(color: t.line))),
       child: Row(children: [
         Semantics(
@@ -55,7 +55,7 @@ class WsAppBar extends StatelessWidget {
             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: t.ink))),
           ),
         ),
-        const SizedBox(width: 4),
+        const SizedBox(width: AppTokens.s1),
         Expanded(child: Text(title, style: ts(t.ink, 17, w: FontWeight.w700), maxLines: 2, overflow: TextOverflow.ellipsis)),
       ]),
     );

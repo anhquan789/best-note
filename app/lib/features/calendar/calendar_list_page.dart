@@ -204,7 +204,7 @@ class _ListViewState extends ConsumerState<_ListView> {
 
     Widget? state;
     if (data.isLoading && !data.hasValue) {
-      state = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+      state = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
@@ -292,7 +292,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                             itemCount: after.length + 1,
                             itemBuilder: (_, i) => i < after.length
                                 ? group(after[i])
-                                : Column(children: [_Tail(offline: offline, upTo: addDays(_to, -1), labels: labels), const SizedBox(height: 96)]),
+                                : Column(children: [_Tail(offline: offline, upTo: addDays(_to, -1), labels: labels), const SizedBox(height: AppTokens.d96)]),
                           ),
                         ],
                       ),
@@ -317,7 +317,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                       decoration: BoxDecoration(color: t.accent, borderRadius: BorderRadius.circular(AppTokens.rPill), boxShadow: t.elev2),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         RotatedBox(quarterTurns: _todayAbove ? 0 : 2, child: AppIcon.sm('arrow_up', color: t.ink)),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppTokens.s2),
                         Text(labels.relativeDay(0), style: ts(t.ink, 14, w: FontWeight.w700)),
                       ]),
                     ),
@@ -334,7 +334,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                 label: CalendarStrings.createEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),
@@ -361,7 +361,7 @@ class _Group extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+        borderRadius: BorderRadius.circular(AppTokens.rLg - AppTokens.stroke),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Semantics(
             header: true,
@@ -371,12 +371,12 @@ class _Group extends StatelessWidget {
               color: isToday ? t.accentSoft : t.surface2,
               child: Row(children: [
                 Container(width: 34, height: 34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : t.surface, shape: BoxShape.circle), child: Text('${day.day}', style: ts(t.ink, 16, w: FontWeight.w700, h: 1))),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppTokens.s3),
                 Expanded(child: Text(labels.agendaDay(day), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(isToday ? t.ink : t.ink2, 14, w: FontWeight.w700))),
                 if (rel.isNotEmpty)
                   Container(
-                    margin: const EdgeInsets.only(left: 8),
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                    margin: const EdgeInsets.only(left: AppTokens.s2),
+                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.sHalf),
                     decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                     child: Text(rel, style: ts(t.ink3, 12)),
                   ),
@@ -420,14 +420,14 @@ class _Row extends StatelessWidget {
         child: IntrinsicHeight(
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             SizedBox(
-              width: 56,
+              width: AppTokens.touchLg,
               child: e.allDay
                   ? Align(alignment: Alignment.centerLeft, child: Text(CalendarStrings.allDay, style: ts(t.ink3, 12, w: FontWeight.w700, h: 1.2)))
                   : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text(start!, style: ts(t.ink, 14, w: FontWeight.w700, h: 1.3)), Text(end!, style: ts(t.ink3, 12, h: 1.3))]),
             ),
-            const SizedBox(width: 12),
-            Container(width: 4, margin: const EdgeInsets.symmetric(vertical: 2), decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
+            Container(width: 4, margin: const EdgeInsets.symmetric(vertical: AppTokens.sHalf), decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+            const SizedBox(width: AppTokens.s3),
             Expanded(child: Align(alignment: Alignment.centerLeft, child: Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600)))),
           ]),
         ),

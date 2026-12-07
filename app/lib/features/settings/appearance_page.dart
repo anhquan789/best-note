@@ -43,9 +43,9 @@ class AppearancePage extends ConsumerWidget {
                 padding: const EdgeInsets.all(AppTokens.s2),
                 decoration: BoxDecoration(color: pt.bg, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: pt.line)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Container(height: 6, width: 40, decoration: BoxDecoration(color: pt.ink, borderRadius: BorderRadius.circular(3))),
+                  Container(height: 6, width: 40, decoration: BoxDecoration(color: pt.ink, borderRadius: BorderRadius.circular(AppTokens.d3))),
                   const SizedBox(height: AppTokens.s1),
-                  Container(height: 6, width: 28, decoration: BoxDecoration(color: pt.primary, borderRadius: BorderRadius.circular(3))),
+                  Container(height: 6, width: 28, decoration: BoxDecoration(color: pt.primary, borderRadius: BorderRadius.circular(AppTokens.d3))),
                 ]),
               ),
               const SizedBox(width: AppTokens.s3),
@@ -92,7 +92,7 @@ class _Status extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         constraints: const BoxConstraints(minHeight: 32),
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: fg), const SizedBox(width: AppTokens.s1h), Text(label, style: ts(fg, AppTokens.tSm, w: FontWeight.w700))]),
       );
 }

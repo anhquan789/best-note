@@ -87,7 +87,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
           onTap: widget.canEdit ? () => setState(() => _tz = z.id) : null,
           child: Container(
             constraints: const BoxConstraints(minHeight: 60),
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+            padding: const EdgeInsets.symmetric(vertical: AppTokens.s2, horizontal: AppTokens.s2),
             decoration: BoxDecoration(color: on ? t.primarySoft : null, borderRadius: BorderRadius.circular(AppTokens.rMd)),
             child: Row(children: [
               Container(
@@ -97,7 +97,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
                 decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: on ? t.primary : t.ink3, width: 2)),
                 child: on ? Center(child: Container(width: 10, height: 10, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle))) : null,
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 6, children: [
@@ -105,7 +105,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
                     if (observesDst(z.id, widget.atUtc.year))
                       Container(
                         key: Key('tz-dst-${z.id}'),
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
                         decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                         child: Text(CalendarStrings.tzDst, style: ts(t.warn, 12, w: FontWeight.w700)),
                       ),
@@ -126,31 +126,31 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
     return SheetFrame(
       title: CalendarStrings.tzTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (!widget.canEdit) ...[const NoteBox(icon: 'lock', text: CalendarStrings.tzLocked), const SizedBox(height: 12)],
+        if (!widget.canEdit) ...[const NoteBox(icon: 'lock', text: CalendarStrings.tzLocked), const SizedBox(height: AppTokens.s3)],
         Container(
           key: const Key('tz-card'),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
           child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             side('${me == null ? widget.viewerTz : _name(me)} · ${CalendarStrings.tzYourTime}', _hm(widget.viewerTz)),
             Container(
-              margin: const EdgeInsets.symmetric(horizontal: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              margin: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s1),
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm('globe', color: t.info),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppTokens.s1h),
                 Text(CalendarStrings.tzDiff(diff), style: ts(t.info, 14, w: FontWeight.w700)),
               ]),
             ),
             side('${cur == null ? _tz : _name(cur)} · ${cur?.abbr ?? ''}', _hm(_tz), end: true),
           ]),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         SheetField(fieldKey: const Key('tz-search'), controller: _q, hint: CalendarStrings.tzSearch, icon: 'search', label: CalendarStrings.tzTitle, onChanged: (_) => setState(() {})),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppTokens.s2),
         if (list.isEmpty)
-          Padding(padding: const EdgeInsets.symmetric(vertical: 24), child: Text(CalendarStrings.tzEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
+          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(CalendarStrings.tzEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
         else
           for (final z in list) row(z),
       ]),

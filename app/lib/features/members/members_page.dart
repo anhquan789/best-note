@@ -99,11 +99,11 @@ class _MembersPageState extends ConsumerState<MembersPage> {
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         RoleBar(counts: counts, filter: _filter),
         SizedBox(
-          height: 52,
-          child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4), children: [
+          height: AppTokens.d52,
+          child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s1), children: [
             RoleFilterChip(label: '${MembersStrings.all} · ${all.length}', selected: _filter == null, onTap: () => setState(() => _filter = null)),
             for (final r in WorkspaceRole.values)
-              if (counts[r]! > 0) ...[const SizedBox(width: 8), RoleFilterChip(label: '${r.label} · ${counts[r]}', selected: _filter == r, onTap: () => setState(() => _filter = r))],
+              if (counts[r]! > 0) ...[const SizedBox(width: AppTokens.s2), RoleFilterChip(label: '${r.label} · ${counts[r]}', selected: _filter == r, onTap: () => setState(() => _filter = r))],
           ]),
         ),
         if (pending.isNotEmpty && !alone) ...[
@@ -113,10 +113,10 @@ class _MembersPageState extends ConsumerState<MembersPage> {
         SectionHeader(MembersStrings.count(shown.length)),
         if (shown.isNotEmpty)
           Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16),
+            margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+              borderRadius: BorderRadius.circular(AppTokens.rLg - AppTokens.stroke),
               child: Column(children: [
                 for (var i = 0; i < shown.length; i++) ...[
                   if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
@@ -142,7 +142,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
             text: MembersStrings.aloneText,
             actions: [if (role.canAdmin) PillButton(label: MembersStrings.invite, leading: 'user_plus', expand: false, onTap: () => context.push('/settings/members/invite'))],
           ),
-        const SizedBox(height: 104),
+        const SizedBox(height: AppTokens.d104),
       ]);
     }
 
@@ -156,11 +156,11 @@ class _MembersPageState extends ConsumerState<MembersPage> {
                 onTap: () => context.push('/settings/members/invite'),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 56),
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5),
                   decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.rLg), boxShadow: t.elev2),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     AppIcon('user_plus', color: t.primaryInk),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppTokens.s2),
                     Text(MembersStrings.invite, style: ts(t.primaryInk, 16, w: FontWeight.w700)),
                   ]),
                 ),
@@ -171,7 +171,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
         bottom: false,
         child: Column(children: [
           SizedBox(
-            height: 56,
+            height: AppTokens.touchLg,
             child: Row(children: [
               Semantics(
                 button: true,
@@ -179,7 +179,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/settings'),
-                  child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                  child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
               Expanded(child: Semantics(header: true, child: Text(MembersStrings.title, style: ts(t.ink, 18, w: FontWeight.w800)))),
@@ -189,21 +189,21 @@ class _MembersPageState extends ConsumerState<MembersPage> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.push('/settings/members/roles'),
-                  child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('shield', color: t.ink))),
+                  child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('shield', color: t.ink))),
                 ),
               ),
             ]),
           ),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 8), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: MembersStrings.offlineBanner)),
+          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: MembersStrings.offlineBanner)),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
             child: Container(
               constraints: const BoxConstraints(minHeight: 48),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: t.line, width: 1.5)),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: t.line, width: 1.5)),
               child: Row(children: [
                 AppIcon.sm('search', color: t.ink3),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppTokens.s2),
                 Expanded(child: TextField(controller: _q, style: ts(t.ink, 16), decoration: InputDecoration.collapsed(hintText: role.canAdmin ? MembersStrings.searchHint : MembersStrings.searchHintName, hintStyle: ts(t.ink3, 16)))),
               ]),
             ),
