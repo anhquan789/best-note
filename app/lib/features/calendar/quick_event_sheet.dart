@@ -157,7 +157,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
               decoration: BoxDecoration(color: parsed ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: parsed ? Border.all(color: t.primary) : null),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm(icon, color: parsed ? t.primary : t.ink2),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppTokens.s1h),
                 Flexible(child: Text(text, style: ts(parsed ? t.primary : t.ink, 14, w: FontWeight.w600))),
               ]),
             ),
@@ -167,25 +167,25 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           Text(CalendarStrings.quickTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
-          const SizedBox(height: 12),
-          if (offline) ...[NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.quickOffline), const SizedBox(height: 12)],
+          const SizedBox(height: AppTokens.s3),
+          if (offline) ...[NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.quickOffline), const SizedBox(height: AppTokens.s3)],
           if (!canEdit)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: 12), Expanded(child: Text(CalendarStrings.quickLocked, style: ts(t.ink2, 14, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s3), Expanded(child: Text(CalendarStrings.quickLocked, style: ts(t.ink2, 14, h: 1.4)))]),
             )
           else ...[
             Text(CalendarStrings.quickField, style: ts(t.ink2, 14, w: FontWeight.w600)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: 52),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: _error == null ? t.line : t.danger, width: 1.5)),
               alignment: Alignment.centerLeft,
               child: TextField(
@@ -198,8 +198,8 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                 decoration: InputDecoration.collapsed(hintText: CalendarStrings.quickHint, hintStyle: ts(t.ink3, 16)),
               ),
             ),
-            if (_error != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(_error!, style: ts(t.danger, 12))),
-            const SizedBox(height: 8),
+            if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, 12))),
+            const SizedBox(height: AppTokens.s2),
             Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
               Text(CalendarStrings.quickTry, style: ts(t.ink3, 12)),
               for (final ex in const [CalendarStrings.quickExample1, CalendarStrings.quickExample2])
@@ -209,20 +209,20 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => _ctrl.text = ex,
-                    child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: Center(widthFactor: 1, child: Text(ex, style: ts(t.primary, 12, w: FontWeight.w700))))),
+                    child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1h), child: Center(widthFactor: 1, child: Text(ex, style: ts(t.primary, 12, w: FontWeight.w700))))),
                   ),
                 ),
             ]),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppTokens.s1),
             Wrap(spacing: 8, runSpacing: 8, children: [
               chip(p.hasDay && !_dayOverride ? 'sparkle' : 'calendar', '${labels.dayLabel(date)}${rel.isEmpty ? '' : ' · $rel'}', _cycleDay, parsed: p.hasDay && !_dayOverride, label: labels.dayLabel(date)),
               chip(p.hasTime ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', () => setState(() => _note = CalendarStrings.quickTimeSoon), parsed: p.hasTime),
               chip('globe', ref.watch(viewerTzProvider), () => setState(() => _note = CalendarStrings.quickTimeSoon)),
             ]),
-            if (_note != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_note!, style: ts(t.ink3, 12))),
-            const SizedBox(height: 16),
+            if (_note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(_note!, style: ts(t.ink3, 12))),
+            const SizedBox(height: AppTokens.s4),
             Text(CalendarStrings.quickEndsAfter, style: ts(t.ink2, 14, w: FontWeight.w600)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final m in _durations)
                 Semantics(
@@ -243,10 +243,10 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                 ),
             ]),
           ],
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.s5),
           Row(children: [
             Expanded(child: PillButton(label: CalendarStrings.quickMore, kind: BtnKind.outline, onTap: canEdit && !_busy ? () => setState(() => _note = CalendarStrings.quickDetailSoon) : null)),
-            if (canEdit) ...[const SizedBox(width: 12), Expanded(child: PillButton(label: _busy ? '…' : CalendarStrings.quickSave, leading: _busy ? null : 'check', onTap: _busy ? null : _save))],
+            if (canEdit) ...[const SizedBox(width: AppTokens.s3), Expanded(child: PillButton(label: _busy ? '…' : CalendarStrings.quickSave, leading: _busy ? null : 'check', onTap: _busy ? null : _save))],
           ]),
         ]),
       ),

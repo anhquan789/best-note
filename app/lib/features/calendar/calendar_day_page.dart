@@ -125,7 +125,7 @@ class _DayViewState extends ConsumerState<_DayView> {
 
     Widget? state;
     if (data.isLoading && !data.hasValue) {
-      state = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+      state = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
@@ -178,7 +178,7 @@ class _DayViewState extends ConsumerState<_DayView> {
                 label: 'Tạo sự kiện',
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),
@@ -218,10 +218,10 @@ class _Strip extends StatelessWidget {
                   onTap: () => onSelect(d),
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 56),
-                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(labels.dowShort(d.weekday), style: ts(t.ink3, 12, w: FontWeight.w600)),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: AppTokens.sHalf),
                       Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, 14, w: FontWeight.w600, h: 1))),
                     ]),
                   ),
@@ -250,7 +250,7 @@ class _Summary extends StatelessWidget {
           margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: 8), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
+          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
         );
     if (!loaded) return note('cloud_off', 'Ngày này chưa được tải về máy. Cần mạng để xem.');
     if (isEmpty) return note('calendar', 'Ngày này còn trống — chạm một khung giờ hoặc nút + để tạo sự kiện.');
@@ -279,9 +279,9 @@ class _Summary extends StatelessWidget {
             decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
             child: Row(children: [
               Container(width: 10, height: 10, decoration: BoxDecoration(color: t.accent, shape: BoxShape.circle)),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Expanded(child: Text(next.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 14, w: FontWeight.w600))),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppTokens.s2),
               Text(labels.startsIn(mins), style: ts(t.ink, 14, w: FontWeight.w600)),
             ]),
           );

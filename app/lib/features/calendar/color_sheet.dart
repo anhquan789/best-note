@@ -93,11 +93,11 @@ class _Swatch extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: enabled ? onTap : null,
         child: SizedBox(
-          width: 72,
+          width: AppTokens.d72,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             SizedBox(
-              width: 60,
-              height: 56,
+              width: AppTokens.d60,
+              height: AppTokens.touchLg,
               child: Stack(alignment: Alignment.center, children: [
                 Container(
                   width: 52,

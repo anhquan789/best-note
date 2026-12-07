@@ -86,7 +86,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           _SearchField(controller: _ctrl, onSubmit: (v) => ref.read(recentSearchesProvider.notifier).add(v)),
           if (offline) const _OfflineHint(),
           if (tabsVisible) _Tabs(events: _events, onChanged: (v) => setState(() => _events = v)),
-          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.only(bottom: 32), child: body)),
+          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.only(bottom: AppTokens.s8), child: body)),
         ]),
       ),
     );
@@ -122,11 +122,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         )
       else ...[
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s2),
           child: Text(q.trim().isEmpty ? 'TẤT CẢ GHI CHÚ' : '${hits.length} KẾT QUẢ', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)),
         ),
         Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16),
+          margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           clipBehavior: Clip.antiAlias,
           child: Column(children: [
@@ -149,7 +149,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s4, AppTokens.s1),
       child: Row(children: [
         Semantics(
           button: true,
@@ -175,13 +175,13 @@ class _SearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
       constraints: const BoxConstraints(minHeight: AppTokens.touch),
-      padding: const EdgeInsets.only(left: 16),
-      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+      padding: const EdgeInsets.only(left: AppTokens.s4),
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(children: [
         AppIcon.sm('search', color: t.ink3),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppTokens.s2),
         Expanded(
           child: TextField(
             controller: controller,
@@ -203,7 +203,7 @@ class _SearchField extends StatelessWidget {
             ),
           )
         else
-          const SizedBox(width: 16),
+          const SizedBox(width: AppTokens.s4),
       ]),
     );
   }
@@ -216,12 +216,12 @@ class _OfflineHint extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
+      padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm('cloud_off', color: t.warn),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppTokens.s2),
         Expanded(child: Text('Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)', style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
       ]),
     );
@@ -278,14 +278,14 @@ class _Filters extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
               alignment: Alignment.center,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s2),
                 decoration: BoxDecoration(
                   color: on ? t.primarySoft : t.surface2,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(AppTokens.rPill),
                   border: on ? Border.all(color: t.primary, width: 1.5) : null,
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  if (icon != null) ...[AppIcon.sm(icon, color: on ? t.primary : t.ink2), const SizedBox(width: 6)],
+                  if (icon != null) ...[AppIcon.sm(icon, color: on ? t.primary : t.ink2), const SizedBox(width: AppTokens.s1h)],
                   Text(label, style: ts(on ? t.primary : t.ink, 14, w: FontWeight.w600)),
                 ]),
               ),
@@ -294,10 +294,10 @@ class _Filters extends StatelessWidget {
         );
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
       child: Row(children: [
-        for (final f in folders) ...[chip(f.name, folder == f.id, () => onFolder(f.id), icon: 'folder'), const SizedBox(width: 8)],
-        for (final g in tags) ...[chip('#${g.name}', tag == g.id, () => onTag(g.id)), const SizedBox(width: 8)],
+        for (final f in folders) ...[chip(f.name, folder == f.id, () => onFolder(f.id), icon: 'folder'), const SizedBox(width: AppTokens.s2)],
+        for (final g in tags) ...[chip('#${g.name}', tag == g.id, () => onTag(g.id)), const SizedBox(width: AppTokens.s2)],
       ]),
     );
   }
@@ -313,7 +313,7 @@ class _Recents extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(child: Text('TÌM GẦN ĐÂY', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7))),
@@ -341,7 +341,7 @@ class _Recents extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: AppTokens.touch),
                 child: Row(children: [
                   AppIcon.sm('clock', color: t.ink3),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppTokens.s3),
                   Expanded(child: Text(s, style: ts(t.ink, 16))),
                 ]),
               ),
@@ -384,12 +384,12 @@ class _HitRow extends StatelessWidget {
         child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: AppTokens.touch),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppTokens.s4),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text.rich(_marked(n.title, hit.titleRanges, ts(t.ink, 16, w: FontWeight.w700), t)),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppTokens.s1),
             Text.rich(_marked(snip.text, snip.ranges, ts(t.ink2, 14, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppTokens.s1),
             Text([if (folderName.isNotEmpty) folderName, n.time].join(' · ') + (hit.foldedMatch ? ' · đã bỏ dấu' : ''), style: ts(t.ink3, 12)),
           ]),
         ),

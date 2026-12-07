@@ -40,41 +40,41 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
       title: 'Xóa tài khoản',
       bottom: Row(children: [
         Expanded(child: PillButton(label: 'Giữ tài khoản', kind: BtnKind.tonal, onTap: () => context.canPop() ? context.pop() : context.go('/settings/profile'))),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppTokens.s3),
         Expanded(child: PillButton(label: 'Tiếp tục xóa', kind: BtnKind.danger, onTap: () => context.push('/delete/owner'))),
       ]),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s5),
         children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
               width: 54,
               height: 54,
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: t.dangerSoft, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(color: t.dangerSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
               child: AppIcon('alert', size: 26, color: t.danger),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: AppTokens.d14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Trước khi xóa, bạn nên biết', style: ts(t.ink, 21, w: FontWeight.w800, h: 1.2, ls: -0.4)),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppTokens.s1h),
                 Text('Việc này không hoàn tác được. Chạm từng mục để xem chi tiết.', style: ts(t.ink2, 14)),
               ]),
             ),
           ]),
-          const SizedBox(height: 18),
+          const SizedBox(height: AppTokens.d18),
           Row(children: [
             Expanded(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppTokens.rPill),
                 child: LinearProgressIndicator(value: _seen.length / 5, minHeight: 8, backgroundColor: t.surface3, color: t.primary),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Text('${_seen.length}/5', style: ts(t.ink3, 12)),
           ]),
-          const SizedBox(height: 14),
+          const SizedBox(height: AppTokens.d14),
           Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
@@ -89,20 +89,20 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
               ],
             ]),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: AppTokens.d18),
           Container(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s2),
             decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 AppIcon.sm('download', color: t.info),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppTokens.s3),
                 Text('Muốn giữ bản sao dữ liệu?', style: ts(t.info, 14)),
               ]),
               Padding(
-                padding: const EdgeInsets.only(left: 30, top: 4),
+                padding: const EdgeInsets.only(left: AppTokens.d30, top: AppTokens.s1),
                 child: SizedBox(
-                  height: 44,
+                  height: AppTokens.touchMin,
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text('Xuất dữ liệu trước',
@@ -112,7 +112,7 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
               ),
             ]),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AppTokens.d14),
           Text('Bạn đang xóa tài khoản đăng nhập bằng Google (quan@example.com).', style: ts(t.ink3, 12)),
         ],
       ),
@@ -133,13 +133,13 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
           if (!open) _seen.add(i);
         }),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               IconTile(icon: icon, bg: bg, fg: fg, ring: _seen.contains(i) ? t.success : null),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Expanded(child: Text(title, style: ts(t.ink, 15, w: FontWeight.w700))),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppTokens.s2),
               AnimatedRotation(turns: open ? .5 : 0, duration: context.motion.base, curve: AppMotion.standard, child: AppIcon.sm('chevron_d', color: t.ink2)),
             ]),
             AnimatedSize(
@@ -147,7 +147,7 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
               curve: AppMotion.standard,
               alignment: Alignment.topCenter,
               child: open
-                  ? Padding(padding: const EdgeInsets.only(left: 52, top: 10, right: 4), child: Text(desc, style: ts(t.ink2, 14)))
+                  ? Padding(padding: const EdgeInsets.only(left: AppTokens.d52, top: AppTokens.s2h, right: AppTokens.s1), child: Text(desc, style: ts(t.ink2, 14)))
                   : const SizedBox(width: double.infinity),
             ),
           ]),

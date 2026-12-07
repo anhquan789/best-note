@@ -152,7 +152,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
         }
         if (items.isEmpty) {
           return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
+            padding: const EdgeInsets.symmetric(vertical: AppTokens.s8, horizontal: AppTokens.s6),
             child: Text('Không có ghi chú nào trong mục này.', textAlign: TextAlign.center, style: ts(t.ink3, 14)),
           );
         }
@@ -187,7 +187,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                       if (hasData) _PinnedLink(onTap: () => context.push('/notes/pinned')),
                       if (hasData) FilterChips(selected: filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
                       body,
-                      const SizedBox(height: 96),
+                      const SizedBox(height: AppTokens.d96),
                     ],
                   ),
                 ),
@@ -257,7 +257,7 @@ class _Fab extends StatelessWidget {
           height: 56,
           decoration: BoxDecoration(
             color: t.primary,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AppTokens.d18),
             boxShadow: t.elev2,
           ),
           alignment: Alignment.center,

@@ -42,7 +42,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
     final palette = t.eventColors;
 
     Widget header() => Padding(
-          padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s4, AppTokens.s1),
           child: Row(children: [
             Semantics(
               button: true,
@@ -70,7 +70,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
       );
     } else {
       body = Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const _Label('Lưu vào'),
           Wrap(spacing: 8, runSpacing: 0, children: [
@@ -80,25 +80,25 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
           const _Label('Bắt đầu từ'),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: _StartCard(title: 'Ghi chú trống', sub: 'Con trỏ nằm sẵn ở tiêu đề', icon: 'note', onTap: () => _start(kind: 'blank'))),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Expanded(child: _StartCard(title: 'Checklist', sub: 'Tích khi xong từng mục', icon: 'checklist', onTap: () => _start(kind: 'checklist'))),
           ]),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           _WideCard(
             title: 'Ghi chú nhanh',
             sub: 'Gõ ngay, một chạm để lưu',
             icon: 'sparkle',
             onTap: () => context.push('/notes/quick'),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.s5),
           Row(children: [
             const Expanded(child: _Label('Từ mẫu', top: 0)),
-            Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2), decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(999)), child: Text('Mẫu', style: ts(t.info, 12, w: FontWeight.w700))),
+            Container(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf), decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text('Mẫu', style: ts(t.info, 12, w: FontWeight.w700))),
           ]),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           templates.when(
             skipLoadingOnRefresh: false,
-            loading: () => Semantics(label: 'Đang tải mẫu', child: Wrap(spacing: 8, runSpacing: 8, children: [for (var i = 0; i < 4; i++) Container(width: 110, height: AppTokens.touch, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(999)))])),
+            loading: () => Semantics(label: 'Đang tải mẫu', child: Wrap(spacing: 8, runSpacing: 8, children: [for (var i = 0; i < 4; i++) Container(width: 110, height: AppTokens.touch, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)))])),
             error: (e, _) => Row(children: [
               Expanded(child: Text('Chưa tải được mẫu.', style: ts(t.ink3, 14))),
               PillButton(label: 'Thử lại', kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: () => ref.invalidate(templatesProvider)),
@@ -108,10 +108,10 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
               _TplChip(label: 'Xem tất cả mẫu', icon: 'template', onTap: () => context.push('/notes/templates')),
             ]),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.s5),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             AppIcon.sm('info', color: t.ink3),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppTokens.s2),
             Expanded(child: Text('Thoát khi chưa gõ gì thì ghi chú trống không được lưu.', style: ts(t.ink3, 12, h: 1.5))),
           ]),
         ]),
@@ -126,12 +126,12 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
           header(),
           if (offline)
             Container(
-              margin: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, 0),
+              padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 AppIcon.sm('cloud_off', color: t.warn),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppTokens.s2),
                 Expanded(child: Text('Ngoại tuyến — ghi chú lưu trên máy, đồng bộ khi có mạng', style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
               ]),
             ),
@@ -148,7 +148,7 @@ class _Label extends StatelessWidget {
   final double top;
 
   @override
-  Widget build(BuildContext context) => Padding(padding: EdgeInsets.only(top: top, bottom: 8), child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, 12, w: FontWeight.w700, ls: .7)));
+  Widget build(BuildContext context) => Padding(padding: EdgeInsets.only(top: top, bottom: AppTokens.s2), child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, 12, w: FontWeight.w700, ls: .7)));
 }
 
 class _Pick extends StatelessWidget {
@@ -173,11 +173,11 @@ class _Pick extends StatelessWidget {
           child: Center(
             widthFactor: 1,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: selected ? Border.all(color: t.primary, width: 1.5) : null),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s2),
+              decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: selected ? Border.all(color: t.primary, width: 1.5) : null),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm(icon, color: selected ? t.primary : (iconColor ?? t.ink2)),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppTokens.s1h),
                 Flexible(child: Text(label, style: ts(selected ? t.primary : t.ink, 14, w: FontWeight.w600))),
               ]),
             ),
@@ -204,13 +204,13 @@ class _StartCard extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 140),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(12)), child: AppIcon(icon, color: t.primary)),
-            const SizedBox(height: 12),
+            Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: t.primary)),
+            const SizedBox(height: AppTokens.s3),
             Text(title, style: ts(t.ink, 16, w: FontWeight.w700)),
-            const SizedBox(height: 2),
+            const SizedBox(height: AppTokens.sHalf),
             Text(sub, style: ts(t.ink3, 12, h: 1.4)),
           ]),
         ),
@@ -235,11 +235,11 @@ class _WideCard extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 64),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
           child: Row(children: [
-            Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(12)), child: AppIcon(icon, color: t.warn)),
-            const SizedBox(width: 12),
+            Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: t.warn)),
+            const SizedBox(width: AppTokens.s3),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, 16, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, 12))])),
             AppIcon('chevron_r', color: t.ink3),
           ]),
@@ -271,14 +271,14 @@ class _TplChip extends StatelessWidget {
           child: Center(
             widthFactor: 1,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(color: template == null ? t.primarySoft : t.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: template == null ? t.primary : t.line)),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
+              decoration: BoxDecoration(color: template == null ? t.primarySoft : t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: template == null ? t.primary : t.line)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 if (template != null)
                   Container(width: 24, height: 24, alignment: Alignment.center, decoration: BoxDecoration(color: color, shape: BoxShape.circle), child: AppIcon.sm(template!.icon, color: t.onColor))
                 else
                   AppIcon.sm(icon ?? 'template', color: t.primary),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppTokens.s2),
                 Flexible(child: Text(text, style: ts(template == null ? t.primary : t.ink, 14, w: FontWeight.w600))),
               ]),
             ),

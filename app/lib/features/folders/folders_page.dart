@@ -135,15 +135,15 @@ class FoldersPage extends ConsumerWidget {
           ]),
         if (canEdit && items.length > 1)
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, 0),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               AppIcon.sm('drag', color: t.ink3),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppTokens.s2),
               Expanded(child: Text('Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.', style: ts(t.ink3, 12, h: 1.5))),
             ]),
           ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, 0),
           child: Text('Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian.', style: ts(t.ink3, 12, h: 1.5)),
         ),
       ]),
@@ -155,7 +155,7 @@ class FoldersPage extends ConsumerWidget {
         bottom: false,
         child: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s1, AppTokens.s1),
             child: Row(children: [
               _IconBtn(icon: 'arrow_left', label: 'Quay lại', onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
               Expanded(child: Text('Thư mục', style: ts(t.ink, 17, w: FontWeight.w700))),
@@ -165,7 +165,7 @@ class FoldersPage extends ConsumerWidget {
           if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — thay đổi thư mục sẽ đồng bộ khi có mạng', warn: true),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: 32),
+              padding: const EdgeInsets.only(bottom: AppTokens.s8),
               child: Column(children: [
                 if (!canEdit) const _Banner(icon: 'info', text: 'Bạn chỉ có quyền xem thư mục.'),
                 body,
@@ -205,12 +205,12 @@ class _Banner extends StatelessWidget {
     final t = context.tokens;
     final bg = warn ? t.warnSoft : t.infoSoft, fg = warn ? t.warn : t.info;
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
+      padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm(icon, color: fg),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppTokens.s2),
         Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
       ]),
     );
@@ -223,7 +223,7 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s5, AppTokens.s5, AppTokens.s2),
         child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, 12, w: FontWeight.w700, ls: .7)),
       );
 }
@@ -236,7 +236,7 @@ class _Group extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
       child: Column(children: [
@@ -258,16 +258,16 @@ class _FixedRow extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
         child: Row(children: [
           Container(
             width: 40,
             height: 40,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: primary ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: primary ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
             child: AppIcon(icon, color: primary ? t.primary : t.ink2),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppTokens.s3),
           Expanded(child: Text(title, style: ts(t.ink, 17, w: FontWeight.w700))),
           Text('$count', style: ts(t.ink3, 14)),
         ]),
@@ -289,16 +289,16 @@ class _FolderRow extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
-        padding: EdgeInsets.fromLTRB(16, 8, canEdit ? 4 : 16, 8),
+        padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, canEdit ? AppTokens.s1 : AppTokens.s4, AppTokens.s2),
         child: Row(children: [
           Container(
             width: 40,
             height: 40,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
             child: AppIcon('folder', color: palette[folder.colorIndex % palette.length]),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppTokens.s3),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(folder.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700)),
@@ -340,7 +340,7 @@ class _ActionsSheet extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
               child: Row(children: [
                 AppIcon(icon, color: danger ? t.danger : t.ink),
-                const SizedBox(width: 16),
+                const SizedBox(width: AppTokens.s4),
                 Expanded(child: Text(label, style: ts(danger ? t.danger : t.ink, 16, w: FontWeight.w600))),
               ]),
             ),
@@ -348,12 +348,12 @@ class _ActionsSheet extends StatelessWidget {
         );
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s3),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
-          const SizedBox(height: 12),
+          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+          const SizedBox(height: AppTokens.s3),
           Text(folder.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w800)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           item('edit', 'edit', 'Đổi tên và màu'),
           item('up', 'arrow_up', 'Đưa lên'),
           item('down', 'arrow_down', 'Đưa xuống'),
@@ -408,17 +408,17 @@ class _FolderFormState extends State<_FolderForm> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
-            const SizedBox(height: 12),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+            const SizedBox(height: AppTokens.s3),
             Text(widget.folder == null ? 'Thư mục mới' : 'Sửa thư mục', style: ts(t.ink, 22, w: FontWeight.w800)),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppTokens.s4),
             Text('Tên thư mục', style: ts(t.ink2, 14, w: FontWeight.w700)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               alignment: Alignment.centerLeft,
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: 1.5)),
               child: TextField(
@@ -430,10 +430,10 @@ class _FolderFormState extends State<_FolderForm> {
                 decoration: InputDecoration.collapsed(hintText: 'Ví dụ: Khách hàng Nhật', hintStyle: ts(t.ink3, 16)),
               ),
             ),
-            if (err != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(err, style: ts(t.danger, 12))),
-            const SizedBox(height: 16),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, 12))),
+            const SizedBox(height: AppTokens.s4),
             Text('Màu', style: ts(t.ink2, 14, w: FontWeight.w700)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (var i = 0; i < palette.length; i++)
                 Semantics(
@@ -449,7 +449,7 @@ class _FolderFormState extends State<_FolderForm> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: palette[i],
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppTokens.d14),
                         boxShadow: i == _color ? [BoxShadow(color: t.surface, spreadRadius: 3), BoxShadow(color: t.ink, spreadRadius: 5)] : null,
                       ),
                       child: i == _color ? AppIcon('check', color: t.onColor) : null,
@@ -457,10 +457,10 @@ class _FolderFormState extends State<_FolderForm> {
                   ),
                 ),
             ]),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppTokens.s5),
             Row(children: [
               Expanded(child: PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop())),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppTokens.s2),
               Expanded(child: PillButton(label: 'Lưu', onTap: _save)),
             ]),
           ]),
@@ -493,9 +493,9 @@ class _DeleteDialogState extends State<_DeleteDialog> {
             behavior: HitTestBehavior.opaque,
             onTap: () => setState(() => _toTrash = value),
             child: Container(
-              margin: const EdgeInsets.only(top: 8),
+              margin: const EdgeInsets.only(top: AppTokens.s2),
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(
                 color: _toTrash == value ? t.primarySoft : t.surface2,
                 borderRadius: BorderRadius.circular(AppTokens.rMd),
@@ -512,16 +512,16 @@ class _DeleteDialogState extends State<_DeleteDialog> {
       backgroundColor: t.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Xóa thư mục “${widget.folder.name}”?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           Text('Thư mục có ${widget.folder.count} ghi chú. Bạn muốn xử lý ghi chú bên trong thế nào?', style: ts(t.ink2, 16, h: 1.5)),
           opt(false, 'Chuyển ra ngoài', 'Ghi chú vẫn còn, ở mục “Không thư mục”.'),
           opt(true, 'Chuyển vào thùng rác', 'Giữ 30 ngày rồi tự xóa hẳn.'),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppTokens.s4),
           PillButton(label: 'Xóa thư mục', kind: BtnKind.danger, onTap: () => Navigator.of(context).pop(_toTrash)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
         ]),
       ),

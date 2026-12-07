@@ -118,6 +118,11 @@ class AppTokens extends ThemeExtension<AppTokens> {
   /// Bề rộng thanh điều hướng bên (cửa sổ Medium/Expanded).
   static const double navRail = 96;
 
+
+  // Kích thước lẻ nằm ngoài thang s*/r*/touch, giữ NGUYÊN giá trị đang dùng để không đổi giao diện (tên theo dp: d14 = 14dp).
+  // Dùng cho khoảng cách, bo góc và khung minh hoạ. Gom dần về thang chuẩn khi thiết kế cho phép (CSS: `--d14`).
+  static const double dPx = 1, d1p5 = 1.5, d3 = 3, d4 = 4, d5 = 5, d6 = 6, d7 = 7, d10 = 10, d14 = 14, d18 = 18, d20 = 20, d22 = 22, d25 = 25, d26 = 26, d28 = 28, d30 = 30, d32 = 32, d36 = 36, d46 = 46, d52 = 52, d60 = 60, d72 = 72, d80 = 80, d96 = 96, d104 = 104, d116 = 116, d124 = 124, d132 = 132, d176 = 176, d360 = 360;
+
   // Độ dày viền (--stroke, --stroke-strong).
   static const double stroke = 1, strokeStrong = 2;
 

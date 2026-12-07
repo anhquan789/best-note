@@ -58,14 +58,14 @@ class TrashPage extends ConsumerWidget {
         backgroundColor: t.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Text(text, style: ts(t.ink2, 16, h: 1.5)),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppTokens.s5),
             PillButton(label: 'Xóa vĩnh viễn', kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)),
           ]),
         ),
@@ -161,7 +161,7 @@ class TrashPage extends ConsumerWidget {
                   child: Center(
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       AppIcon.sm('trash', color: t.danger),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppTokens.s2),
                       Text('Dọn thùng rác (${list.length})', style: ts(offline ? t.ink3 : t.danger, 16, w: FontWeight.w700)),
                     ]),
                   ),
@@ -178,7 +178,7 @@ class TrashPage extends ConsumerWidget {
         bottom: false,
         child: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s2, AppTokens.s1),
             child: Row(children: [
               Semantics(
                 button: true,
@@ -208,11 +208,11 @@ class TrashPage extends ConsumerWidget {
           if (offline) _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — khôi phục được; xóa vĩnh viễn cần mạng', tone: NoteTone.warn),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: 32),
+              padding: const EdgeInsets.only(bottom: AppTokens.s8),
               child: Column(children: [
                 _Banner(icon: 'trash', text: 'Ghi chú ở đây được giữ 30 ngày rồi tự xóa hẳn.', tone: NoteTone.info),
                 if (!role.canEdit) _Banner(icon: 'info', text: 'Bạn chỉ có quyền xem: đọc được nhưng không khôi phục hay xóa.', tone: NoteTone.neutral),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppTokens.s2),
                 body,
               ]),
             ),
@@ -237,12 +237,12 @@ class _Banner extends StatelessWidget {
       _ => (t.infoSoft, t.info),
     };
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
+      padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm(icon, color: fg),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppTokens.s2),
         Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
       ]),
     );
@@ -267,25 +267,25 @@ class _TrashCard extends StatelessWidget {
     final remain = urgent ? 'Hết hạn ngày mai' : 'Còn $l ngày';
     final metaColor = urgent ? t.danger : (soon ? t.warn : t.ink3);
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0),
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
       child: Column(children: [
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppTokens.s4),
           child: Row(children: [
             SizedBox(
-              width: 48,
-              height: 48,
+              width: AppTokens.touch,
+              height: AppTokens.touch,
               child: Stack(alignment: Alignment.center, children: [
                 CircularProgressIndicator(value: (l / TrashedNote.retentionDays).clamp(0, 1), strokeWidth: 4, color: ringColor, backgroundColor: t.surface3),
                 Text('$l', style: ts(t.ink, 14, w: FontWeight.w800, h: 1)),
               ]),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700)),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppTokens.sHalf),
                 Text('${note.deletedBy} đã xóa · ${note.daysAgo(now) == 0 ? 'hôm nay' : '${note.daysAgo(now)} ngày trước'}', style: ts(t.ink3, 12)),
                 Text('$remain${folderGone ? ' · Thư mục cũ (đã xóa)' : (folderName.isNotEmpty ? ' · $folderName' : '')}', style: ts(metaColor, 12, w: soon ? FontWeight.w700 : FontWeight.w400)),
               ]),
@@ -294,7 +294,7 @@ class _TrashCard extends StatelessWidget {
         ),
         if (canRestore || canPurge)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s4),
             child: SizedBox(
               width: double.infinity,
               child: Wrap(spacing: 8, runSpacing: 8, children: [

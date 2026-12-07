@@ -105,13 +105,13 @@ class ProviderButton extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 54),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(16), border: border, boxShadow: shadow),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s1h),
+          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rLg), border: border, boxShadow: shadow),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SvgPicture.string(google ? BrandPalette.googleMarkSvg : _apple(hex), width: 20, height: 20),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Flexible(child: Text(label, textAlign: TextAlign.center, style: ts(fg, 16, w: FontWeight.w700))),
             ],
           ),

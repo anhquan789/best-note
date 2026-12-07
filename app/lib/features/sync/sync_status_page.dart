@@ -63,7 +63,7 @@ class SyncStatusPage extends ConsumerWidget {
         bottom: false,
         child: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s2, AppTokens.s1),
             child: Row(children: [
               Semantics(
                 button: true,
@@ -113,18 +113,18 @@ class _Content extends StatelessWidget {
       SyncMode.error => PillButton(label: 'Thử lại', leading: 'refresh', onTap: onSync),
     };
     return Column(children: [
-      const SizedBox(height: 16),
+      const SizedBox(height: AppTokens.s4),
       Semantics(
         liveRegion: true,
         container: true,
         child: Column(children: [
           _Ring(color: modeColor, track: t.surface3, progress: progress, icon: icon, spin: mode == SyncMode.syncing),
-          const SizedBox(height: 16),
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(head.title, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-          Padding(padding: const EdgeInsets.fromLTRB(20, 4, 20, 0), child: Text(head.text, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.45))),
+          const SizedBox(height: AppTokens.s4),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: Text(head.title, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+          Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s1, AppTokens.s5, 0), child: Text(head.text, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.45))),
         ]),
       ),
-      Padding(padding: const EdgeInsets.all(16), child: action),
+      Padding(padding: const EdgeInsets.all(AppTokens.s4), child: action),
       SyncSectionHeader('Thay đổi đang chờ'),
       SyncGroup(children: [
         if (queue.isEmpty)
@@ -143,7 +143,7 @@ class _Content extends StatelessWidget {
         SyncRow(icon: 'cloud', tone: NoteTone.ok, title: 'Xem được khi ngoại tuyến', subtitle: 'Ghi chú và lịch đã lưu trên máy', trailing: null),
         SyncRow(icon: 'cloud_off', tone: NoteTone.neutral, title: 'Thao tác cần mạng', subtitle: 'Biết trước việc nào làm được ngay', trailing: null),
       ]),
-      Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 32), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(status.lastSyncedAt, now, tz), style: ts(t.ink3, 12)))),
+      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s8), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(status.lastSyncedAt, now, tz), style: ts(t.ink3, 12)))),
     ]);
   }
 }
@@ -193,8 +193,8 @@ class _RingState extends State<_Ring> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final icon = AppIcon(widget.icon, size: 44, color: widget.color);
     return SizedBox(
-      width: 176,
-      height: 176,
+      width: AppTokens.d176,
+      height: AppTokens.d176,
       child: Stack(alignment: Alignment.center, children: [
         CustomPaint(size: const Size(176, 176), painter: _RingPainter(widget.color, widget.track, widget.progress)),
         widget.spin && !_reduced ? RotationTransition(turns: _c, child: icon) : icon,

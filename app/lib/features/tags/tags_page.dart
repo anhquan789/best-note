@@ -142,7 +142,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
         bottom: false,
         child: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s4, AppTokens.s1),
             child: Row(children: [
               Semantics(
                 button: true,
@@ -159,16 +159,16 @@ class _TagsPageState extends ConsumerState<TagsPage> {
           if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — thay đổi thẻ sẽ đồng bộ khi có mạng', warn: true),
           if (tags.hasValue)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s2),
               child: Row(children: [
                 Expanded(
                   child: Container(
                     constraints: const BoxConstraints(minHeight: AppTokens.touch),
-                    padding: const EdgeInsets.only(left: 16, right: 12),
-                    decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+                    padding: const EdgeInsets.only(left: AppTokens.s4, right: AppTokens.s3),
+                    decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                     child: Row(children: [
                       AppIcon.sm('tag', color: t.ink3),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppTokens.s2),
                       Expanded(
                         child: TextField(
                           controller: _q,
@@ -182,18 +182,18 @@ class _TagsPageState extends ConsumerState<TagsPage> {
                     ]),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppTokens.s2),
                 _Seg(cloud: _cloud, onChanged: (v) => setState(() => _cloud = v)),
               ]),
             ),
           if (canCreate && tags.hasValue)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
               child: PillButton(label: 'Tạo thẻ #$q', kind: BtnKind.tonal, leading: 'plus', onTap: () => _create(_q.text)),
             ),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: 32),
+              padding: const EdgeInsets.only(bottom: AppTokens.s8),
               child: Column(children: [
                 body,
                 if (!canEdit && tags.hasValue) const _Banner(icon: 'info', text: 'Bạn xem và lọc theo thẻ được, nhưng không thêm hay bỏ thẻ.'),
@@ -219,12 +219,12 @@ class _Banner extends StatelessWidget {
     final t = context.tokens;
     final bg = warn ? t.warnSoft : t.infoSoft, fg = warn ? t.warn : t.info;
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
+      padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm(icon, color: fg),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppTokens.s2),
         Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
       ]),
     );
@@ -256,8 +256,8 @@ class _Seg extends StatelessWidget {
           ),
         );
     return Container(
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+      padding: const EdgeInsets.all(AppTokens.sHalf),
+      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(children: [btn('list', 'Dạng danh sách', !cloud, () => onChanged(false)), btn('sparkle', 'Dạng đám mây', cloud, () => onChanged(true))]),
     );
   }
@@ -277,7 +277,7 @@ class _ListView extends StatelessWidget {
     final t = context.tokens;
     final palette = t.eventColors;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
       child: Column(children: [
@@ -324,17 +324,17 @@ class _TagRow extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 56),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                  padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s2, AppTokens.s2),
                   child: Row(children: [
                     Container(width: 16, height: 16, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AppTokens.s3),
                     Expanded(child: Text('#${tag.name}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
+                      decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                       child: Text('${tag.count}', style: ts(t.ink2, 12, w: FontWeight.w700)),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppTokens.s2),
                     AnimatedRotation(turns: open ? .25 : 0, duration: context.motion.base, curve: AppMotion.standard, child: AppIcon.sm('chevron_r', color: t.ink3)),
                   ]),
                 ),
@@ -353,7 +353,7 @@ class _TagRow extends StatelessWidget {
             ),
           )
         else
-          const SizedBox(width: 8),
+          const SizedBox(width: AppTokens.s2),
       ]),
       AnimatedSize(
         duration: context.motion.base,
@@ -361,16 +361,16 @@ class _TagRow extends StatelessWidget {
         child: !open
             ? const SizedBox(width: double.infinity)
             : Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   for (final n in notes.take(3))
                     ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: AppTokens.touch),
                       child: Row(children: [
-                        Container(width: 4, height: 20, decoration: BoxDecoration(color: palette[n.colorIndex % palette.length], borderRadius: BorderRadius.circular(2))),
-                        const SizedBox(width: 12),
+                        Container(width: 4, height: 20, decoration: BoxDecoration(color: palette[n.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+                        const SizedBox(width: AppTokens.s3),
                         Expanded(child: Text(n.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16))),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppTokens.s2),
                         Text(n.time, style: ts(t.ink3, 12)),
                       ]),
                     ),
@@ -386,7 +386,7 @@ class _TagRow extends StatelessWidget {
                         constraints: const BoxConstraints(minHeight: AppTokens.touch),
                         child: Row(children: [
                           AppIcon.sm('filter', color: t.primary),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: AppTokens.s2),
                           Expanded(child: Text('Lọc danh sách theo #${tag.name}', style: ts(t.primary, 16, w: FontWeight.w700))),
                         ]),
                       ),
@@ -409,7 +409,7 @@ class _CloudView extends StatelessWidget {
     final palette = t.eventColors;
     final mx = tags.fold<int>(1, (m, g) => g.count > m ? g.count : m);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
       child: Column(children: [
         Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
           for (final g in tags)
@@ -423,8 +423,8 @@ class _CloudView extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: AppTokens.touch),
                   child: Center(
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                      decoration: BoxDecoration(color: palette[g.colorIndex % palette.length], borderRadius: BorderRadius.circular(999)),
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s2),
+                      decoration: BoxDecoration(color: palette[g.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rPill)),
                       child: Text('#${g.name} ${g.count}', style: ts(t.onColor, 14 * (.9 + .55 * g.count / mx), w: FontWeight.w700)),
                     ),
                   ),
@@ -432,7 +432,7 @@ class _CloudView extends StatelessWidget {
               ),
             ),
         ]),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppTokens.s4),
         Text('Thẻ càng dùng nhiều càng lớn. Chạm để lọc danh sách.', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
       ]),
     );
@@ -481,24 +481,24 @@ class _TagFormState extends State<_TagForm> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
-            const SizedBox(height: 12),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+            const SizedBox(height: AppTokens.s3),
             Text('Sửa thẻ', style: ts(t.ink, 22, w: FontWeight.w800)),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppTokens.s4),
             Text('Tên thẻ', style: ts(t.ink2, 14, w: FontWeight.w700)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               alignment: Alignment.centerLeft,
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: 1.5)),
               child: TextField(controller: _ctrl, autocorrect: false, onChanged: (_) => setState(() {}), style: ts(t.ink, 16), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
-            if (err != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(err, style: ts(t.danger, 12))),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, 12))),
             if (_conflict != null) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppTokens.s2),
               PillButton(
                 label: 'Gộp #${widget.tag.name} vào #${_conflict!.name}',
                 kind: BtnKind.tonal,
@@ -506,9 +506,9 @@ class _TagFormState extends State<_TagForm> {
                 onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: false, mergeInto: _conflict!.id)),
               ),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: AppTokens.s4),
             Text('Màu', style: ts(t.ink2, 14, w: FontWeight.w700)),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (var i = 0; i < palette.length; i++)
                 Semantics(
@@ -524,7 +524,7 @@ class _TagFormState extends State<_TagForm> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: palette[i],
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppTokens.d14),
                         boxShadow: i == _color ? [BoxShadow(color: t.surface, spreadRadius: 3), BoxShadow(color: t.ink, spreadRadius: 5)] : null,
                       ),
                       child: i == _color ? AppIcon('check', color: t.onColor) : null,
@@ -532,24 +532,24 @@ class _TagFormState extends State<_TagForm> {
                   ),
                 ),
             ]),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppTokens.s4),
             Row(children: [
               Text('Xem trước', style: ts(t.ink3, 12)),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Flexible(
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 36),
                   alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                  decoration: BoxDecoration(color: palette[_color], borderRadius: BorderRadius.circular(999)),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s1h),
+                  decoration: BoxDecoration(color: palette[_color], borderRadius: BorderRadius.circular(AppTokens.rPill)),
                   child: Text(name.isEmpty ? '…' : '#$name', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.onColor, 14, w: FontWeight.w700)),
                 ),
               ),
             ]),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppTokens.s5),
             Row(children: [
               Expanded(child: PillButton(label: 'Xóa thẻ', kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: true, mergeInto: null)))),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppTokens.s2),
               Expanded(child: PillButton(label: 'Lưu', onTap: err == null ? () => Navigator.of(context).pop((name: _ctrl.text, color: _color, delete: false, mergeInto: null)) : null)),
             ]),
           ]),
@@ -570,14 +570,14 @@ class _ConfirmMerge extends StatelessWidget {
       backgroundColor: t.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Gộp #${from.name} vào #${into.name}?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           Text('${from.count} ghi chú của #${from.name} sẽ chuyển sang #${into.name}, rồi thẻ #${from.name} bị xóa.', style: ts(t.ink2, 16, h: 1.5)),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.s5),
           PillButton(label: 'Gộp thẻ', onTap: () => Navigator.of(context).pop(true)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false)),
         ]),
       ),
@@ -596,14 +596,14 @@ class _ConfirmDelete extends StatelessWidget {
       backgroundColor: t.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Xóa thẻ #${tag.name}?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           Text('Thẻ sẽ được gỡ khỏi ${tag.count} ghi chú. Ghi chú vẫn còn nguyên.', style: ts(t.ink2, 16, h: 1.5)),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.s5),
           PillButton(label: 'Xóa thẻ', kind: BtnKind.danger, onTap: () => Navigator.of(context).pop(true)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false)),
         ]),
       ),

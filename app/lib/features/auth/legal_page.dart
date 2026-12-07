@@ -128,7 +128,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
       body: SafeArea(
         child: Column(children: [
           SizedBox(
-            height: 56,
+            height: AppTokens.touchLg,
             child: Row(children: [
               Semantics(
                 button: true,
@@ -136,7 +136,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/login'),
-                  child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                  child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
               Expanded(child: Text('Pháp lý và hỗ trợ', style: ts(t.ink, 17, w: FontWeight.w800))),
@@ -146,20 +146,20 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => _toast('Mở bản web trong trình duyệt (giả lập)'),
-                  child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('globe', color: t.ink))),
+                  child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('globe', color: t.ink))),
                 ),
               ),
             ]),
           ),
-          SizedBox(height: 3, child: Align(alignment: Alignment.centerLeft, child: Container(color: t.surface3, width: double.infinity, alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: _progress, child: Container(color: t.primary))))),
+          SizedBox(height: AppTokens.d3, child: Align(alignment: Alignment.centerLeft, child: Container(color: t.surface3, width: double.infinity, alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: _progress, child: Container(color: t.primary))))),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s2),
             child: Container(
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+              padding: const EdgeInsets.all(AppTokens.d3),
+              decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Row(children: [
                 for (final (k, label) in _tabs) ...[
-                  if (k != _tabs.first.$1) const SizedBox(width: 2),
+                  if (k != _tabs.first.$1) const SizedBox(width: AppTokens.sHalf),
                   Expanded(
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -169,7 +169,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: k == _tab ? t.surface : Colors.transparent,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(AppTokens.rPill),
                           boxShadow: k == _tab ? t.elev1 : null,
                         ),
                         child: Text(label, style: ts(k == _tab ? t.ink : t.ink2, 14, w: FontWeight.w700)),
@@ -186,11 +186,11 @@ class _LegalPageState extends ConsumerState<LegalPage> {
             child: ListView(
               controller: _tocScroll,
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
               children: [
                 for (final s in list)
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsets.only(right: AppTokens.s2),
                     child: GestureDetector(
                       key: _chipKeys[s.id],
                       onTap: () {
@@ -199,11 +199,11 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                       },
                       child: Container(
                         height: 44,
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: s.id == cur ? t.primarySoft : t.surface2,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(AppTokens.rPill),
                           border: s.id == cur ? Border.all(color: t.primary) : null,
                         ),
                         child: Text(s.title, style: ts(s.id == cur ? t.primary : t.ink2, 14, w: FontWeight.w700)),
@@ -217,7 +217,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
             child: SingleChildScrollView(
               key: _viewport,
               controller: _scroll,
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppTokens.s4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const NoteBox(
                   tone: NoteTone.info,
@@ -226,15 +226,15 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                 for (final s in list)
                   Padding(
                     key: _keys[s.id],
-                    padding: const EdgeInsets.only(top: 20),
+                    padding: const EdgeInsets.only(top: AppTokens.s5),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(s.title, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.3)),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppTokens.s2),
                       Text(s.body, style: ts(t.ink2, 16, h: 1.65)),
-                      if (s.id == 's1') ...[const SizedBox(height: 12), _contact(t, ref.watch(appEnvProvider).supportEmail)],
+                      if (s.id == 's1') ...[const SizedBox(height: AppTokens.s3), _contact(t, ref.watch(appEnvProvider).supportEmail)],
                     ]),
                   ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppTokens.s6),
                 Text('Cập nhật lần cuối: 25/10/2026 (bản nháp)', style: ts(t.ink3, 12)),
                 SizedBox(height: MediaQuery.sizeOf(context).height * .4),
               ]),
@@ -247,7 +247,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
 
   Widget _contact(AppTokens t, String? email) => Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppTokens.s4),
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (email != null) ...[
@@ -256,10 +256,10 @@ class _LegalPageState extends ConsumerState<LegalPage> {
               width: 40,
               height: 40,
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
               child: AppIcon('mail', color: t.primary),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(email, style: ts(t.ink, 16, w: FontWeight.w800)),
@@ -267,7 +267,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
               ]),
             ),
           ]),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppTokens.s4),
           ],
           Wrap(spacing: 8, runSpacing: 8, children: [
             if (email != null) PillButton(label: 'Gửi email', leading: 'mail', small: true, height: 44, expand: false, onTap: () => _toast('Mở ứng dụng email (giả lập)')),

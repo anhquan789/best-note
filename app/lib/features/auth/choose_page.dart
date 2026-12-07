@@ -45,7 +45,7 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
       backgroundColor: t.bg,
       body: AuthStage(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s4, AppTokens.s5, AppTokens.s6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -57,21 +57,21 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
                   decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
                   child: Text('Q', style: ts(t.primaryInk, 24, w: FontWeight.w800)),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: AppTokens.d14),
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('Đăng nhập thành công', style: ts(t.ink3, 14)),
                   Text('Quân Phạm', style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.3)),
                 ]),
               ]),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppTokens.s5),
               Text('Bắt đầu thế nào?', style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppTokens.s2),
               Text('Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.', style: ts(t.ink2, 16, h: 1.5)),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppTokens.s5),
               _CreateCard(onTap: () => context.push('/workspace/create')),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppTokens.d14),
               _JoinCard(controller: _link, onOpen: _openInvite),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppTokens.s6),
               Center(
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -80,12 +80,12 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
                     context.go('/notes');
                   },
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                    padding: const EdgeInsets.symmetric(vertical: AppTokens.s3, horizontal: AppTokens.s3),
                     child: Text('Để sau — vào app trước', style: ts(t.primary, 16, w: FontWeight.w700)),
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppTokens.s2),
               Center(
                 child: Text(
                   'Chưa tham gia không gian nào thì bạn sẽ thấy màn hình trống có hướng dẫn, không xem được dữ liệu của người khác.',
@@ -111,25 +111,25 @@ class _CreateCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppTokens.s4),
         decoration: cardDecoration(t),
         child: Row(children: [
           Container(
             width: 48,
             height: 48,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d14)),
             child: AppIcon('plus', color: t.primaryInk),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppTokens.s3),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Tạo không gian làm việc', style: ts(t.ink, 17, w: FontWeight.w700)),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppTokens.s1),
               Text('Dành cho team mới: đặt tên, chọn màu, mời mọi người.', style: ts(t.ink3, 14, h: 1.7)),
             ]),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppTokens.s2),
           AppIcon('chevron_r', color: t.ink),
         ]),
       ),
@@ -147,7 +147,7 @@ class _JoinCard extends StatelessWidget {
     final t = context.tokens;
     final empty = controller.text.trim().isEmpty;
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppTokens.s4),
       decoration: cardDecoration(t),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,27 +157,27 @@ class _JoinCard extends StatelessWidget {
               width: 48,
               height: 48,
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.d14)),
               child: AppIcon('link', color: t.warn),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Tôi có lời mời', style: ts(t.ink, 17, w: FontWeight.w700)),
-                const SizedBox(height: 4),
+                const SizedBox(height: AppTokens.s1),
                 Text('Dán liên kết mời mà đồng đội gửi cho bạn.', style: ts(t.ink3, 14, h: 1.7)),
               ]),
             ),
           ]),
-          const SizedBox(height: 14),
+          const SizedBox(height: AppTokens.d14),
           Row(children: [
             Expanded(
               child: Container(
                 height: 48,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                 decoration: BoxDecoration(
                   color: t.surface,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(AppTokens.rPill),
                   border: Border.all(color: t.line, width: 1.5),
                 ),
                 alignment: Alignment.centerLeft,
@@ -188,7 +188,7 @@ class _JoinCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppTokens.s2),
             Container(
               width: 48,
               height: 48,
@@ -197,7 +197,7 @@ class _JoinCard extends StatelessWidget {
               child: AppIcon.sm('copy', color: t.primary),
             ),
           ]),
-          const SizedBox(height: 14),
+          const SizedBox(height: AppTokens.d14),
           PillButton(label: 'Xem lời mời', height: 48, onTap: empty ? null : onOpen),
         ],
       ),

@@ -23,7 +23,7 @@ class SyncSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s5, AppTokens.s5, AppTokens.s2),
       child: Align(
         alignment: Alignment.centerLeft,
         child: Text(
@@ -42,7 +42,7 @@ class SyncGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: t.surface,
@@ -86,7 +86,7 @@ class SyncRow extends StatelessWidget {
       key: rowKey == null ? null : ValueKey('sync-row-$rowKey'),
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
         child: Row(
           children: [
             Container(
@@ -99,7 +99,7 @@ class SyncRow extends StatelessWidget {
               ),
               child: AppIcon(icon, color: fg),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,9 +120,9 @@ class SyncRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+            if (trailing != null) ...[const SizedBox(width: AppTokens.s2), trailing!],
             if (onTap != null) ...[
-              const SizedBox(width: 4),
+              const SizedBox(width: AppTokens.s1),
               AppIcon('chevron_r', color: t.ink3),
             ],
           ],
@@ -149,7 +149,7 @@ class SyncCount extends StatelessWidget {
     final (bg, fg) = n == 0 ? (t.surface2, t.ink2) : syncToneColors(t, tone);
     return Container(
       constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-      padding: const EdgeInsets.symmetric(horizontal: 7),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.d7),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: bg,
@@ -184,7 +184,7 @@ class SyncQueueRow extends StatelessWidget {
       title: d.title,
       subtitle: subtitleSuffixAttempts ? pendingItemSubtitle(d.subtitle, op.attempts) : d.subtitle,
       trailing: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(AppTokens.rPill),
@@ -193,7 +193,7 @@ class SyncQueueRow extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             AppIcon.sm(chipIcon, color: fg),
-            const SizedBox(width: 4),
+            const SizedBox(width: AppTokens.s1),
             Text(label, style: ts(fg, 12, w: FontWeight.w700, h: 1.3)),
           ],
         ),

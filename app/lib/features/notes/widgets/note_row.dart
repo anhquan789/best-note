@@ -25,7 +25,7 @@ class NoteList extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
       clipBehavior: Clip.antiAlias,
       foregroundDecoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppTokens.rLg),
@@ -62,7 +62,7 @@ class NoteRow extends StatelessWidget {
         onLongPress: onActions,
         child: Container(
         constraints: const BoxConstraints(minHeight: 72),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
         color: t.surface,
         child: IntrinsicHeight(
           child: Row(
@@ -71,9 +71,9 @@ class NoteRow extends StatelessWidget {
               Container(
                 width: 4,
                 constraints: const BoxConstraints(minHeight: 44),
-                decoration: BoxDecoration(color: t.eventColors[note.colorIndex], borderRadius: BorderRadius.circular(2)),
+                decoration: BoxDecoration(color: t.eventColors[note.colorIndex], borderRadius: BorderRadius.circular(AppTokens.rGrab)),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               if (note.icon.isNotEmpty) ...[
                 Align(
                   alignment: Alignment.topCenter,
@@ -99,8 +99,8 @@ class NoteRow extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600, height: _lh)),
                         ),
-                        if (note.pinned) ...[const SizedBox(width: 6), AppIcon.sm('pin', color: t.ink)],
-                        const SizedBox(width: 6),
+                        if (note.pinned) ...[const SizedBox(width: AppTokens.s1h), AppIcon.sm('pin', color: t.ink)],
+                        const SizedBox(width: AppTokens.s1h),
                         Text(note.time, style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
                         if (onActions != null) _MoreButton(label: NoteActionStrings.semanticsMore(note.title), onTap: onActions!),
                       ],
@@ -149,13 +149,13 @@ class _Meta extends StatelessWidget {
           decoration: BoxDecoration(color: palette[note.by.colorIndex % palette.length], shape: BoxShape.circle),
           child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: 9, fontWeight: FontWeight.w800, height: _lh)),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: AppTokens.s1h),
         Text(note.by.displayName, style: style),
-        if (folderName.isNotEmpty) ...[const SizedBox(width: 6), Flexible(child: Text('· $folderName', maxLines: 1, overflow: TextOverflow.ellipsis, style: style))],
+        if (folderName.isNotEmpty) ...[const SizedBox(width: AppTokens.s1h), Flexible(child: Text('· $folderName', maxLines: 1, overflow: TextOverflow.ellipsis, style: style))],
         if (note.collab > 0) ...[
-          const SizedBox(width: 6),
+          const SizedBox(width: AppTokens.s1h),
           Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
-          const SizedBox(width: 6),
+          const SizedBox(width: AppTokens.s1h),
           Text('${note.collab}', style: TextStyle(color: t.success, fontSize: 12, height: _lh)),
         ],
       ],
@@ -180,7 +180,7 @@ class _MoreButton extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: SizedBox(width: AppTokens.touch - 4, height: AppTokens.touch - 4, child: Center(child: AppIcon.sm('more_v', color: t.ink3))),
+        child: SizedBox(width: AppTokens.touch - AppTokens.s1, height: AppTokens.touch - AppTokens.s1, child: Center(child: AppIcon.sm('more_v', color: t.ink3))),
       ),
     );
   }

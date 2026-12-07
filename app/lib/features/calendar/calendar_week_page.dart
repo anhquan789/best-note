@@ -122,7 +122,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
 
     Widget? state;
     if (data.isLoading && !data.hasValue) {
-      state = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+      state = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
@@ -146,7 +146,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
           margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: 8), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
+          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
         );
 
     return ColoredBox(
@@ -213,7 +213,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                 label: 'Tạo sự kiện',
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),

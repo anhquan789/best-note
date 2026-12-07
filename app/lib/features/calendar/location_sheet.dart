@@ -40,7 +40,7 @@ class _LocationSheetState extends State<LocationSheet> {
     return SheetFrame(
       title: CalendarStrings.locationTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (!widget.canEdit) ...[const NoteBox(icon: 'lock', text: CalendarStrings.locationLocked), const SizedBox(height: 12)],
+        if (!widget.canEdit) ...[const NoteBox(icon: 'lock', text: CalendarStrings.locationLocked), const SizedBox(height: AppTokens.s3)],
         SheetField(
           fieldKey: const Key('loc-field'),
           controller: _ctrl,
@@ -63,20 +63,20 @@ class _LocationSheetState extends State<LocationSheet> {
                   ),
                 ),
         ),
-        if (error != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(error, key: const Key('loc-error'), style: ts(t.danger, 12))),
+        if (error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(error, key: const Key('loc-error'), style: ts(t.danger, 12))),
         if (looksLikeLink(text))
           Container(
             key: const Key('loc-link-preview'),
-            margin: const EdgeInsets.only(top: 12),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            margin: const EdgeInsets.only(top: AppTokens.s3),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
             decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
             child: Row(children: [
               AppIcon.sm('video', color: t.info),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Expanded(child: Text(CalendarStrings.locationLink, style: ts(t.info, 14, w: FontWeight.w600))),
             ]),
           ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         Text(CalendarStrings.locationNote, style: ts(t.ink3, 12)),
       ]),
       actions: SheetActions(prefix: 'loc', canEdit: widget.canEdit, doneEnabled: error == null, onDone: () => Navigator.of(context).pop(_ctrl.text.trim())),

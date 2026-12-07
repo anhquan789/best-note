@@ -21,7 +21,7 @@ class DeleteScaffold extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(
-              height: 56,
+              height: AppTokens.touchLg,
               child: Row(children: [
                 Semantics(
                   button: true,
@@ -29,7 +29,7 @@ class DeleteScaffold extends StatelessWidget {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => context.canPop() ? context.pop() : context.go('/settings/profile'),
-                    child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                    child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                   ),
                 ),
                 Text(title, style: ts(t.ink, 17, w: FontWeight.w800)),
@@ -59,7 +59,7 @@ class IconTile extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppTokens.rMd),
           border: ring == null ? null : Border.all(color: ring!, width: 2),
         ),
         child: AppIcon(icon, color: fg),
