@@ -9,6 +9,9 @@ enum Corners { sharp, soft, round }
 
 const touchChoices = [48, 56, 64];
 
+/// Số màu nhấn chọn được = số màu sự kiện trong token.
+const accentCount = 8;
+
 /// Màu nhấn theo tài khoản: -1 = mặc định, 0–7 = chỉ số trong `AppTokens.eventColors`.
 const defLookAccent = SettingDef('look_accent', SettingScope.account, -1);
 const defLookDensity = SettingDef('look_density', SettingScope.device, 'comfortable');
@@ -38,7 +41,7 @@ Personalize readPersonalize(ScopedValues v) {
   final a = v.valueOf(defLookAccent);
   final t = v.valueOf(defLookTouch);
   return Personalize(
-    accent: a is int && a >= 0 && a < AppTokens.light.eventColors.length ? a : null,
+    accent: a is int && a >= 0 && a < accentCount ? a : null,
     density: _byName(Density.values, v.valueOf(defLookDensity), Density.comfortable),
     radius: _byName(Corners.values, v.valueOf(defLookRadius), Corners.soft),
     touch: t is int && touchChoices.contains(t) ? t : 48,

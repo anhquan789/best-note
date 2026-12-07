@@ -32,7 +32,8 @@ class _StudioPageState extends ConsumerState<StudioPage> {
     final offline = ref.watch(offlineProvider);
     final n = ref.read(scopedSettingsProvider.notifier);
     final cur = currentPreset(values);
-    final accent = p.accent == null ? t.primary : t.eventColors[p.accent!];
+    final swatches = t.eventColors;
+    final accent = p.accent == null ? t.primary : swatches[p.accent!];
     final df = densityFactor(p.density), rf = radiusFactor(p.radius);
 
     void withUndo(VoidCallback change) {
@@ -95,7 +96,7 @@ class _StudioPageState extends ConsumerState<StudioPage> {
           const SmHead(More2Strings.studioAccent),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
             SmChoice(key: const Key('studio-accent-default'), label: More2Strings.studioAccentDefault, selected: p.accent == null, onTap: () => withUndo(() => n.set(defLookAccent, -1))),
-            for (var i = 0; i < t.eventColors.length; i++)
+            for (var i = 0; i < swatches.length; i++)
               Semantics(
                 button: true,
                 selected: p.accent == i,
@@ -112,7 +113,7 @@ class _StudioPageState extends ConsumerState<StudioPage> {
                     child: Container(
                       width: AppTokens.s8,
                       height: AppTokens.s8,
-                      decoration: BoxDecoration(color: t.eventColors[i], shape: BoxShape.circle, border: Border.all(color: p.accent == i ? t.ink : t.line, width: p.accent == i ? AppTokens.strokeStrong : AppTokens.stroke)),
+                      decoration: BoxDecoration(color: swatches[i], shape: BoxShape.circle, border: Border.all(color: p.accent == i ? t.ink : t.line, width: p.accent == i ? AppTokens.strokeStrong : AppTokens.stroke)),
                       child: p.accent == i ? AppIcon('check', size: AppTokens.s4, color: t.onColor) : null,
                     ),
                   ),

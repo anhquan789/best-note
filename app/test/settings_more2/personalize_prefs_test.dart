@@ -76,4 +76,6 @@ void main() {
     }
     expect(settingDefs, containsAll([defLookAccent, defLookDensity, defLookRadius, defLookTouch, defLookHand]));
   });
+
+  test('số màu nhấn khớp số màu sự kiện trong token', () => expect(accentCount, AppTokens.light.eventColors.length));
 }
