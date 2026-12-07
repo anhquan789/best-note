@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/prefs.dart';
+import '../settings/gesture_prefs.dart';
 import '../settings/layout_class.dart';
+import '../settings/notes_prefs.dart';
 import '../settings/offline_prefs.dart';
 import '../settings/setting_scopes.dart';
 
@@ -45,6 +47,10 @@ class ScopedSettingsNotifier extends Notifier<ScopedValues> {
     _commit(writeOfflinePrefs(state, OfflinePrefs(workspaceIds: p.workspaceIds, months: months)));
   }
 
+  void resetNotes() => _commit(resetNotesPrefs(state));
+  void resetGestures() => _commit(resetGesturePrefs(state));
+  void swipe({SwipeAction? left, SwipeAction? right}) => _commit(setSwipe(state, left: left, right: right));
+
   void setNavItems(int count) => _commit(state.set(defNavItems, normalizeNavItems(count)));
 }
 
@@ -54,3 +60,7 @@ final offlinePrefsProvider = Provider<OfflinePrefs>((ref) => readOfflinePrefs(re
 
 /// Số mục thanh điều hướng (3 hoặc 4).
 final navItemCountProvider = Provider<int>((ref) => normalizeNavItems(ref.watch(scopedSettingsProvider).valueOf(defNavItems)));
+
+final notesPrefsProvider = Provider<NotesPrefs>((ref) => readNotesPrefs(ref.watch(scopedSettingsProvider)));
+
+final gesturePrefsProvider = Provider<GesturePrefs>((ref) => readGesturePrefs(ref.watch(scopedSettingsProvider)));

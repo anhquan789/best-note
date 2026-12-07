@@ -18,6 +18,7 @@ class SmCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: padding,
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: t.surface,
         borderRadius: BorderRadius.circular(AppTokens.rLg),
