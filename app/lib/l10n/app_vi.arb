@@ -2783,5 +2783,387 @@
         "type": "int"
       }
     }
-  }
+  },
+  "trashPurge": "Xóa vĩnh viễn",
+  "trashCancel": "Hủy",
+  "trashUndo": "Hoàn tác",
+  "trashPurgeTitle": "Xóa vĩnh viễn “{title}”?",
+  "@trashPurgeTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "trashPurgeText": "Không thể khôi phục sau khi xóa.",
+  "trashEmptyConfirmTitle": "Dọn thùng rác ({n})?",
+  "@trashEmptyConfirmTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trashEmptyConfirmText": "Toàn bộ ghi chú trong thùng rác sẽ bị xóa vĩnh viễn, không thể khôi phục.",
+  "trashErrorTitle": "Chưa tải được thùng rác",
+  "trashErrorText": "Thử lại khi có mạng.",
+  "trashRetry": "Thử lại",
+  "trashEmptyTitle": "Thùng rác trống",
+  "trashEmptyText": "Ghi chú bạn xóa sẽ nằm ở đây 30 ngày trước khi mất hẳn.",
+  "trashEmptyAction": "Về danh sách ghi chú",
+  "trashEmptyAll": "Dọn thùng rác",
+  "trashEmptyAllCount": "Dọn thùng rác ({n})",
+  "@trashEmptyAllCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trashBack": "Quay lại",
+  "trashTitle": "Thùng rác",
+  "trashRestoreAll": "Khôi phục tất cả",
+  "trashOffline": "Ngoại tuyến — khôi phục được; xóa vĩnh viễn cần mạng",
+  "trashRetention": "Ghi chú ở đây được giữ 30 ngày rồi tự xóa hẳn.",
+  "trashViewOnly": "Bạn chỉ có quyền xem: đọc được nhưng không khôi phục hay xóa.",
+  "trashExpiresTomorrow": "Hết hạn ngày mai",
+  "trashDaysLeft": "Còn {n} ngày",
+  "@trashDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trashDeletedBy": "{name} đã xóa · {when}",
+  "@trashDeletedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "trashToday": "hôm nay",
+  "trashDaysAgo": "{n} ngày trước",
+  "@trashDaysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trashFolderGone": " · Thư mục cũ (đã xóa)",
+  "trashRestore": "Khôi phục",
+  "trashRestoredMany": "Đã khôi phục {n} ghi chú",
+  "@trashRestoredMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trashRestoredOne": "Đã khôi phục về {where}{gone} cùng lịch sử phiên bản",
+  "@trashRestoredOne": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "gone": {
+        "type": "String"
+      }
+    }
+  },
+  "trashRestoredMain": "danh sách chính",
+  "trashRestoredGone": " (thư mục cũ đã mất)",
+  "searchNoPermTitle": "Bạn chưa có quyền tìm kiếm",
+  "searchNoPermText": "Quản trị viên chưa cho phép vai trò của bạn tìm trong không gian này.",
+  "searchErrorTitle": "Chưa tìm được lúc này",
+  "searchErrorText": "Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.",
+  "searchRetry": "Thử lại",
+  "searchEventsSoonTitle": "Chưa tìm được sự kiện",
+  "searchEventsSoonText": "Tìm sự kiện sẽ dùng được khi tab Lịch hoàn thiện.",
+  "searchNoResultTitle": "Không có kết quả cho “{q}”",
+  "@searchNoResultTitle": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "searchEmptyAllTitle": "Chưa có ghi chú nào",
+  "searchEmptyAllText": "Thử bỏ bộ lọc thư mục hoặc thẻ.",
+  "searchNoResultText": "Thử từ khóa khác, bỏ dấu hoặc bỏ bớt bộ lọc.",
+  "searchAllNotes": "TẤT CẢ GHI CHÚ",
+  "searchResultCount": "{n} KẾT QUẢ",
+  "@searchResultCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "searchBack": "Quay lại",
+  "searchTitle": "Tìm kiếm",
+  "searchHint": "Tìm ghi chú và sự kiện…",
+  "searchClearQuery": "Xóa từ khóa",
+  "searchOffline": "Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)",
+  "searchTabNotes": "Ghi chú",
+  "searchTabEvents": "Sự kiện",
+  "searchRecent": "TÌM GẦN ĐÂY",
+  "searchClearHistory": "Xóa lịch sử tìm",
+  "searchClear": "Xóa",
+  "searchFoldedMatch": " · đã bỏ dấu",
+  "tagsCreated": "Đã tạo thẻ #{name}",
+  "@tagsCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsPickColor": "Chọn màu",
+  "tagsMerged": "Đã gộp #{from} vào #{into}",
+  "@tagsMerged": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "into": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsDeleted": "Đã xóa thẻ #{name}",
+  "@tagsDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsSaved": "Đã lưu thẻ",
+  "tagsErrorTitle": "Chưa tải được thẻ",
+  "tagsErrorText": "Thử lại khi có mạng.",
+  "tagsRetry": "Thử lại",
+  "tagsEmptyTitle": "Chưa có thẻ nào",
+  "tagsEmptyText": "Gõ tên vào ô phía trên để tạo thẻ đầu tiên, rồi gắn vào ghi chú.",
+  "tagsNoMatchTitle": "Không có thẻ khớp",
+  "tagsNoMatchCreate": "Chạm nút phía trên để tạo thẻ mới.",
+  "tagsNoMatchOther": "Thử từ khóa khác.",
+  "tagsBack": "Quay lại",
+  "tagsTitle": "Thẻ",
+  "tagsOffline": "Ngoại tuyến — thay đổi thẻ sẽ đồng bộ khi có mạng",
+  "tagsSearchHint": "Tìm hoặc tạo thẻ…",
+  "tagsCreateTag": "Tạo thẻ #{q}",
+  "@tagsCreateTag": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsViewOnlyNote": "Bạn xem và lọc theo thẻ được, nhưng không thêm hay bỏ thẻ.",
+  "tagsViewList": "Dạng danh sách",
+  "tagsViewCloud": "Dạng đám mây",
+  "tagsCountLabel": "#{name}, {count} ghi chú",
+  "@tagsCountLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tagsEditLabel": "Sửa thẻ #{name}",
+  "@tagsEditLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsMore": "… và {n} ghi chú khác",
+  "@tagsMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tagsFilterBy": "Lọc danh sách theo #{name}",
+  "@tagsFilterBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsCloudHint": "Thẻ càng dùng nhiều càng lớn. Chạm để lọc danh sách.",
+  "tagsEditTitle": "Sửa thẻ",
+  "tagsNameLabel": "Tên thẻ",
+  "tagsMergeInto": "Gộp #{from} vào #{into}",
+  "@tagsMergeInto": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "into": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsColorLabel": "Màu",
+  "tagsColorN": "Màu {n}",
+  "@tagsColorN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tagsPreview": "Xem trước",
+  "tagsDeleteTag": "Xóa thẻ",
+  "tagsSave": "Lưu",
+  "tagsMergeTitle": "Gộp #{from} vào #{into}?",
+  "@tagsMergeTitle": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "into": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsMergeText": "{count} ghi chú của #{from} sẽ chuyển sang #{into}, rồi thẻ #{from} bị xóa.",
+  "@tagsMergeText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "into": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsMergeAction": "Gộp thẻ",
+  "tagsCancel": "Hủy",
+  "tagsDeleteTitle": "Xóa thẻ #{name}?",
+  "@tagsDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsDeleteText": "Thẻ sẽ được gỡ khỏi {count} ghi chú. Ghi chú vẫn còn nguyên.",
+  "@tagsDeleteText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foldersCreated": "Đã tạo thư mục “{name}”",
+  "@foldersCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "foldersSaved": "Đã lưu thư mục",
+  "foldersAtTop": "Đã ở vị trí đầu",
+  "foldersAtBottom": "Đã ở vị trí cuối",
+  "foldersReordered": "Đã đổi thứ tự thư mục",
+  "foldersUndo": "Hoàn tác",
+  "foldersDeleted": "Đã xóa thư mục “{name}”",
+  "@foldersDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "foldersErrorTitle": "Chưa tải được thư mục",
+  "foldersErrorText": "Thử lại khi có mạng.",
+  "foldersRetry": "Thử lại",
+  "foldersSectionDefault": "Mặc định",
+  "foldersAllNotes": "Tất cả ghi chú",
+  "foldersNoFolder": "Không thư mục",
+  "foldersSectionWorkspace": "Thư mục của không gian",
+  "foldersEmptyTitle": "Chưa có thư mục nào",
+  "foldersEmptyText": "Gom ghi chú theo chủ đề hoặc khách hàng để cả team dễ tìm.",
+  "foldersCreateFirst": "Tạo thư mục đầu tiên",
+  "foldersEmptyViewOnly": "Bạn chỉ có quyền xem nên chưa thể tạo thư mục.",
+  "foldersReorderHint": "Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.",
+  "foldersPermNote": "Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian.",
+  "foldersBack": "Quay lại",
+  "foldersTitle": "Thư mục",
+  "foldersCreateLabel": "Tạo thư mục",
+  "foldersOffline": "Ngoại tuyến — thay đổi thư mục sẽ đồng bộ khi có mạng",
+  "foldersViewOnlyNote": "Bạn chỉ có quyền xem thư mục.",
+  "foldersNoteCount": "{count} ghi chú",
+  "@foldersNoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foldersActionsLabel": "Thao tác thư mục {name}",
+  "@foldersActionsLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "foldersActRename": "Đổi tên và màu",
+  "foldersActUp": "Đưa lên",
+  "foldersActDown": "Đưa xuống",
+  "foldersActDelete": "Xóa thư mục",
+  "foldersFormNew": "Thư mục mới",
+  "foldersFormEdit": "Sửa thư mục",
+  "foldersNameLabel": "Tên thư mục",
+  "foldersNameHint": "Ví dụ: Khách hàng Nhật",
+  "foldersColorLabel": "Màu",
+  "foldersColorN": "Màu {n}",
+  "@foldersColorN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "foldersCancel": "Hủy",
+  "foldersSave": "Lưu",
+  "foldersDeleteTitle": "Xóa thư mục “{name}”?",
+  "@foldersDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "foldersDeleteText": "Thư mục có {count} ghi chú. Bạn muốn xử lý ghi chú bên trong thế nào?",
+  "@foldersDeleteText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foldersOptMoveOut": "Chuyển ra ngoài",
+  "foldersOptMoveOutSub": "Ghi chú vẫn còn, ở mục “Không thư mục”.",
+  "foldersOptTrash": "Chuyển vào thùng rác",
+  "foldersOptTrashSub": "Giữ 30 ngày rồi tự xóa hẳn."
 }

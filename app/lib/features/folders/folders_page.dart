@@ -11,6 +11,7 @@ import '../../data/models/folder.dart';
 import '../../data/repositories/folders_repository.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../core/widgets/skeleton.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-NOTE-FOLDERS — thư mục một cấp: tạo, đổi tên/màu, đưa lên/xuống (kèm Hoàn tác), xóa (chuyển ghi chú ra ngoài hoặc vào thùng rác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (vẫn sửa được, đồng bộ sau), chỉ xem.
@@ -58,16 +59,16 @@ class FoldersPage extends ConsumerWidget {
       );
       if (result == null || !context.mounted) return;
       final ok = await _run(context, () => folder == null ? notifier.create(result.name, result.color) : notifier.edit(folder.id, result.name, result.color));
-      if (ok && context.mounted) _toast(context, folder == null ? 'Đã tạo thư mục “${result.name.trim()}”' : 'Đã lưu thư mục');
+      if (ok && context.mounted) _toast(context, folder == null ? context.l10n.foldersCreated(result.name.trim()) : context.l10n.foldersSaved);
     }
 
     Future<void> move(Folder f, int delta) async {
       final before = list.map((x) => x.id).toList();
       final moved = await _run(context, () async {
         final done = await notifier.move(f.id, delta);
-        if (!done && context.mounted) _toast(context, 'Đã ở vị trí ${delta < 0 ? 'đầu' : 'cuối'}');
+        if (!done && context.mounted) _toast(context, (delta < 0 ? context.l10n.foldersAtTop : context.l10n.foldersAtBottom));
         if (done && context.mounted) {
-          _toast(context, 'Đã đổi thứ tự thư mục', action: SnackBarAction(label: 'Hoàn tác', onPressed: () => _run(context, () => notifier.restoreOrder(before))));
+          _toast(context, context.l10n.foldersReordered, action: SnackBarAction(label: context.l10n.foldersUndo, onPressed: () => _run(context, () => notifier.restoreOrder(before))));
         }
       });
       if (!moved) return;
@@ -77,7 +78,7 @@ class FoldersPage extends ConsumerWidget {
       final choice = await showDialog<bool?>(context: context, builder: (_) => _DeleteDialog(folder: f));
       if (choice == null || !context.mounted) return;
       final ok = await _run(context, () => notifier.delete(f.id, notesToTrash: choice));
-      if (ok && context.mounted) _toast(context, 'Đã xóa thư mục “${f.name}”');
+      if (ok && context.mounted) _toast(context, context.l10n.foldersDeleted(f.name));
     }
 
     Future<void> openActions(Folder f) async {
@@ -106,27 +107,27 @@ class FoldersPage extends ConsumerWidget {
       loading: () => const NotesSkeleton(),
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: 'Chưa tải được thư mục',
-        text: e is FolderException ? e.message : 'Thử lại khi có mạng.',
-        actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(foldersProvider))],
+        title: context.l10n.foldersErrorTitle,
+        text: e is FolderException ? e.message : context.l10n.foldersErrorText,
+        actions: [PillButton(label: context.l10n.foldersRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(foldersProvider))],
       ),
       data: (items) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const _Section('Mặc định'),
+        _Section(context.l10n.foldersSectionDefault),
         _Group(children: [
-          _FixedRow(icon: 'notes', title: 'Tất cả ghi chú', count: items.fold<int>(_noFolderCount, (a, f) => a + f.count), primary: true),
-          const _FixedRow(icon: 'note', title: 'Không thư mục', count: _noFolderCount),
+          _FixedRow(icon: 'notes', title: context.l10n.foldersAllNotes, count: items.fold<int>(_noFolderCount, (a, f) => a + f.count), primary: true),
+          _FixedRow(icon: 'note', title: context.l10n.foldersNoFolder, count: _noFolderCount),
         ]),
-        const _Section('Thư mục của không gian'),
+        _Section(context.l10n.foldersSectionWorkspace),
         if (items.isEmpty)
           StateBlock(
             art: const ToneArt(icon: 'folder', tone: NoteTone.neutral),
-            title: 'Chưa có thư mục nào',
-            text: 'Gom ghi chú theo chủ đề hoặc khách hàng để cả team dễ tìm.',
+            title: context.l10n.foldersEmptyTitle,
+            text: context.l10n.foldersEmptyText,
             actions: [
               if (canEdit)
-                PillButton(label: 'Tạo thư mục đầu tiên', leading: 'plus', expand: false, onTap: () => openForm())
+                PillButton(label: context.l10n.foldersCreateFirst, leading: 'plus', expand: false, onTap: () => openForm())
               else
-                Text('Bạn chỉ có quyền xem nên chưa thể tạo thư mục.', textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+                Text(context.l10n.foldersEmptyViewOnly, textAlign: TextAlign.center, style: ts(t.ink3, 14)),
             ],
           )
         else
@@ -139,12 +140,12 @@ class FoldersPage extends ConsumerWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               AppIcon.sm('drag', color: t.ink3),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: Text('Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.', style: ts(t.ink3, 12, h: 1.5))),
+              Expanded(child: Text(context.l10n.foldersReorderHint, style: ts(t.ink3, 12, h: 1.5))),
             ]),
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, 0),
-          child: Text('Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian.', style: ts(t.ink3, 12, h: 1.5)),
+          child: Text(context.l10n.foldersPermNote, style: ts(t.ink3, 12, h: 1.5)),
         ),
       ]),
     );
@@ -157,17 +158,17 @@ class FoldersPage extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s1, AppTokens.s1),
             child: Row(children: [
-              _IconBtn(icon: 'arrow_left', label: 'Quay lại', onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
-              Expanded(child: Text('Thư mục', style: ts(t.ink, 17, w: FontWeight.w700))),
-              if (canEdit && folders.hasValue) _IconBtn(icon: 'plus', label: 'Tạo thư mục', onTap: () => openForm()),
+              _IconBtn(icon: 'arrow_left', label: context.l10n.foldersBack, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
+              Expanded(child: Text(context.l10n.foldersTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              if (canEdit && folders.hasValue) _IconBtn(icon: 'plus', label: context.l10n.foldersCreateLabel, onTap: () => openForm()),
             ]),
           ),
-          if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — thay đổi thư mục sẽ đồng bộ khi có mạng', warn: true),
+          if (offline) _Banner(icon: 'cloud_off', text: context.l10n.foldersOffline, warn: true),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.only(bottom: AppTokens.s8),
               child: Column(children: [
-                if (!canEdit) const _Banner(icon: 'info', text: 'Bạn chỉ có quyền xem thư mục.'),
+                if (!canEdit) _Banner(icon: 'info', text: context.l10n.foldersViewOnlyNote),
                 body,
               ]),
             ),
@@ -302,13 +303,13 @@ class _FolderRow extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(folder.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700)),
-              Text('${folder.count} ghi chú', style: ts(t.ink3, 12)),
+              Text(context.l10n.foldersNoteCount(folder.count), style: ts(t.ink3, 12)),
             ]),
           ),
           if (canEdit)
             Semantics(
               button: true,
-              label: 'Thao tác thư mục ${folder.name}',
+              label: context.l10n.foldersActionsLabel(folder.name),
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: onMore,
@@ -354,10 +355,10 @@ class _ActionsSheet extends StatelessWidget {
           const SizedBox(height: AppTokens.s3),
           Text(folder.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s2),
-          item('edit', 'edit', 'Đổi tên và màu'),
-          item('up', 'arrow_up', 'Đưa lên'),
-          item('down', 'arrow_down', 'Đưa xuống'),
-          item('delete', 'trash', 'Xóa thư mục', danger: true),
+          item('edit', 'edit', context.l10n.foldersActRename),
+          item('up', 'arrow_up', context.l10n.foldersActUp),
+          item('down', 'arrow_down', context.l10n.foldersActDown),
+          item('delete', 'trash', context.l10n.foldersActDelete, danger: true),
         ]),
       ),
     );
@@ -412,9 +413,9 @@ class _FolderFormState extends State<_FolderForm> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
             const SizedBox(height: AppTokens.s3),
-            Text(widget.folder == null ? 'Thư mục mới' : 'Sửa thư mục', style: ts(t.ink, 22, w: FontWeight.w800)),
+            Text(widget.folder == null ? context.l10n.foldersFormNew : context.l10n.foldersFormEdit, style: ts(t.ink, 22, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s4),
-            Text('Tên thư mục', style: ts(t.ink2, 14, w: FontWeight.w700)),
+            Text(context.l10n.foldersNameLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
@@ -427,19 +428,19 @@ class _FolderFormState extends State<_FolderForm> {
                 onChanged: (_) => setState(() {}),
                 onSubmitted: (_) => _save(),
                 style: ts(t.ink, 16),
-                decoration: InputDecoration.collapsed(hintText: 'Ví dụ: Khách hàng Nhật', hintStyle: ts(t.ink3, 16)),
+                decoration: InputDecoration.collapsed(hintText: context.l10n.foldersNameHint, hintStyle: ts(t.ink3, 16)),
               ),
             ),
             if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, 12))),
             const SizedBox(height: AppTokens.s4),
-            Text('Màu', style: ts(t.ink2, 14, w: FontWeight.w700)),
+            Text(context.l10n.foldersColorLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (var i = 0; i < palette.length; i++)
                 Semantics(
                   button: true,
                   selected: i == _color,
-                  label: 'Màu ${i + 1}',
+                  label: context.l10n.foldersColorN(i + 1),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => setState(() => _color = i),
@@ -459,9 +460,9 @@ class _FolderFormState extends State<_FolderForm> {
             ]),
             const SizedBox(height: AppTokens.s5),
             Row(children: [
-              Expanded(child: PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop())),
+              Expanded(child: PillButton(label: context.l10n.foldersCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop())),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: PillButton(label: 'Lưu', onTap: _save)),
+              Expanded(child: PillButton(label: context.l10n.foldersSave, onTap: _save)),
             ]),
           ]),
         ),
@@ -514,15 +515,15 @@ class _DeleteDialogState extends State<_DeleteDialog> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Xóa thư mục “${widget.folder.name}”?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          Text(context.l10n.foldersDeleteTitle(widget.folder.name), style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s2),
-          Text('Thư mục có ${widget.folder.count} ghi chú. Bạn muốn xử lý ghi chú bên trong thế nào?', style: ts(t.ink2, 16, h: 1.5)),
-          opt(false, 'Chuyển ra ngoài', 'Ghi chú vẫn còn, ở mục “Không thư mục”.'),
-          opt(true, 'Chuyển vào thùng rác', 'Giữ 30 ngày rồi tự xóa hẳn.'),
+          Text(context.l10n.foldersDeleteText(widget.folder.count), style: ts(t.ink2, 16, h: 1.5)),
+          opt(false, context.l10n.foldersOptMoveOut, context.l10n.foldersOptMoveOutSub),
+          opt(true, context.l10n.foldersOptTrash, context.l10n.foldersOptTrashSub),
           const SizedBox(height: AppTokens.s4),
-          PillButton(label: 'Xóa thư mục', kind: BtnKind.danger, onTap: () => Navigator.of(context).pop(_toTrash)),
+          PillButton(label: context.l10n.foldersActDelete, kind: BtnKind.danger, onTap: () => Navigator.of(context).pop(_toTrash)),
           const SizedBox(height: AppTokens.s2),
-          PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
+          PillButton(label: context.l10n.foldersCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
         ]),
       ),
     );

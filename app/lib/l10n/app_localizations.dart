@@ -10658,6 +10658,852 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Gửi {n} ngày trước'**
   String membersPageSentDays(int n);
+
+  /// No description provided for @trashPurge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa vĩnh viễn'**
+  String get trashPurge;
+
+  /// No description provided for @trashCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get trashCancel;
+
+  /// No description provided for @trashUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get trashUndo;
+
+  /// No description provided for @trashPurgeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa vĩnh viễn “{title}”?'**
+  String trashPurgeTitle(String title);
+
+  /// No description provided for @trashPurgeText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể khôi phục sau khi xóa.'**
+  String get trashPurgeText;
+
+  /// No description provided for @trashEmptyConfirmTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dọn thùng rác ({n})?'**
+  String trashEmptyConfirmTitle(int n);
+
+  /// No description provided for @trashEmptyConfirmText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Toàn bộ ghi chú trong thùng rác sẽ bị xóa vĩnh viễn, không thể khôi phục.'**
+  String get trashEmptyConfirmText;
+
+  /// No description provided for @trashErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được thùng rác'**
+  String get trashErrorTitle;
+
+  /// No description provided for @trashErrorText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại khi có mạng.'**
+  String get trashErrorText;
+
+  /// No description provided for @trashRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get trashRetry;
+
+  /// No description provided for @trashEmptyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thùng rác trống'**
+  String get trashEmptyTitle;
+
+  /// No description provided for @trashEmptyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú bạn xóa sẽ nằm ở đây 30 ngày trước khi mất hẳn.'**
+  String get trashEmptyText;
+
+  /// No description provided for @trashEmptyAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về danh sách ghi chú'**
+  String get trashEmptyAction;
+
+  /// No description provided for @trashEmptyAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dọn thùng rác'**
+  String get trashEmptyAll;
+
+  /// No description provided for @trashEmptyAllCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dọn thùng rác ({n})'**
+  String trashEmptyAllCount(int n);
+
+  /// No description provided for @trashBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get trashBack;
+
+  /// No description provided for @trashTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thùng rác'**
+  String get trashTitle;
+
+  /// No description provided for @trashRestoreAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục tất cả'**
+  String get trashRestoreAll;
+
+  /// No description provided for @trashOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — khôi phục được; xóa vĩnh viễn cần mạng'**
+  String get trashOffline;
+
+  /// No description provided for @trashRetention.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú ở đây được giữ 30 ngày rồi tự xóa hẳn.'**
+  String get trashRetention;
+
+  /// No description provided for @trashViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem: đọc được nhưng không khôi phục hay xóa.'**
+  String get trashViewOnly;
+
+  /// No description provided for @trashExpiresTomorrow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết hạn ngày mai'**
+  String get trashExpiresTomorrow;
+
+  /// No description provided for @trashDaysLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {n} ngày'**
+  String trashDaysLeft(int n);
+
+  /// No description provided for @trashDeletedBy.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} đã xóa · {when}'**
+  String trashDeletedBy(String name, String when);
+
+  /// No description provided for @trashToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'hôm nay'**
+  String get trashToday;
+
+  /// No description provided for @trashDaysAgo.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ngày trước'**
+  String trashDaysAgo(int n);
+
+  /// No description provided for @trashFolderGone.
+  ///
+  /// In vi, this message translates to:
+  /// **' · Thư mục cũ (đã xóa)'**
+  String get trashFolderGone;
+
+  /// No description provided for @trashRestore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục'**
+  String get trashRestore;
+
+  /// No description provided for @trashRestoredMany.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã khôi phục {n} ghi chú'**
+  String trashRestoredMany(int n);
+
+  /// No description provided for @trashRestoredOne.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã khôi phục về {where}{gone} cùng lịch sử phiên bản'**
+  String trashRestoredOne(String where, String gone);
+
+  /// No description provided for @trashRestoredMain.
+  ///
+  /// In vi, this message translates to:
+  /// **'danh sách chính'**
+  String get trashRestoredMain;
+
+  /// No description provided for @trashRestoredGone.
+  ///
+  /// In vi, this message translates to:
+  /// **' (thư mục cũ đã mất)'**
+  String get trashRestoredGone;
+
+  /// No description provided for @searchNoPermTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chưa có quyền tìm kiếm'**
+  String get searchNoPermTitle;
+
+  /// No description provided for @searchNoPermText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên chưa cho phép vai trò của bạn tìm trong không gian này.'**
+  String get searchNoPermText;
+
+  /// No description provided for @searchErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tìm được lúc này'**
+  String get searchErrorTitle;
+
+  /// No description provided for @searchErrorText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.'**
+  String get searchErrorText;
+
+  /// No description provided for @searchRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get searchRetry;
+
+  /// No description provided for @searchEventsSoonTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tìm được sự kiện'**
+  String get searchEventsSoonTitle;
+
+  /// No description provided for @searchEventsSoonText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm sự kiện sẽ dùng được khi tab Lịch hoàn thiện.'**
+  String get searchEventsSoonText;
+
+  /// No description provided for @searchNoResultTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có kết quả cho “{q}”'**
+  String searchNoResultTitle(String q);
+
+  /// No description provided for @searchEmptyAllTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có ghi chú nào'**
+  String get searchEmptyAllTitle;
+
+  /// No description provided for @searchEmptyAllText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử bỏ bộ lọc thư mục hoặc thẻ.'**
+  String get searchEmptyAllText;
+
+  /// No description provided for @searchNoResultText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử từ khóa khác, bỏ dấu hoặc bỏ bớt bộ lọc.'**
+  String get searchNoResultText;
+
+  /// No description provided for @searchAllNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'TẤT CẢ GHI CHÚ'**
+  String get searchAllNotes;
+
+  /// No description provided for @searchResultCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} KẾT QUẢ'**
+  String searchResultCount(int n);
+
+  /// No description provided for @searchBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get searchBack;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm kiếm'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm ghi chú và sự kiện…'**
+  String get searchHint;
+
+  /// No description provided for @searchClearQuery.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa từ khóa'**
+  String get searchClearQuery;
+
+  /// No description provided for @searchOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)'**
+  String get searchOffline;
+
+  /// No description provided for @searchTabNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get searchTabNotes;
+
+  /// No description provided for @searchTabEvents.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện'**
+  String get searchTabEvents;
+
+  /// No description provided for @searchRecent.
+  ///
+  /// In vi, this message translates to:
+  /// **'TÌM GẦN ĐÂY'**
+  String get searchRecent;
+
+  /// No description provided for @searchClearHistory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa lịch sử tìm'**
+  String get searchClearHistory;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa'**
+  String get searchClear;
+
+  /// No description provided for @searchFoldedMatch.
+  ///
+  /// In vi, this message translates to:
+  /// **' · đã bỏ dấu'**
+  String get searchFoldedMatch;
+
+  /// No description provided for @tagsCreated.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã tạo thẻ #{name}'**
+  String tagsCreated(String name);
+
+  /// No description provided for @tagsPickColor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn màu'**
+  String get tagsPickColor;
+
+  /// No description provided for @tagsMerged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gộp #{from} vào #{into}'**
+  String tagsMerged(String from, String into);
+
+  /// No description provided for @tagsDeleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa thẻ #{name}'**
+  String tagsDeleted(String name);
+
+  /// No description provided for @tagsSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu thẻ'**
+  String get tagsSaved;
+
+  /// No description provided for @tagsErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được thẻ'**
+  String get tagsErrorTitle;
+
+  /// No description provided for @tagsErrorText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại khi có mạng.'**
+  String get tagsErrorText;
+
+  /// No description provided for @tagsRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get tagsRetry;
+
+  /// No description provided for @tagsEmptyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có thẻ nào'**
+  String get tagsEmptyTitle;
+
+  /// No description provided for @tagsEmptyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ tên vào ô phía trên để tạo thẻ đầu tiên, rồi gắn vào ghi chú.'**
+  String get tagsEmptyText;
+
+  /// No description provided for @tagsNoMatchTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có thẻ khớp'**
+  String get tagsNoMatchTitle;
+
+  /// No description provided for @tagsNoMatchCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm nút phía trên để tạo thẻ mới.'**
+  String get tagsNoMatchCreate;
+
+  /// No description provided for @tagsNoMatchOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử từ khóa khác.'**
+  String get tagsNoMatchOther;
+
+  /// No description provided for @tagsBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get tagsBack;
+
+  /// No description provided for @tagsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thẻ'**
+  String get tagsTitle;
+
+  /// No description provided for @tagsOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — thay đổi thẻ sẽ đồng bộ khi có mạng'**
+  String get tagsOffline;
+
+  /// No description provided for @tagsSearchHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm hoặc tạo thẻ…'**
+  String get tagsSearchHint;
+
+  /// No description provided for @tagsCreateTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo thẻ #{q}'**
+  String tagsCreateTag(String q);
+
+  /// No description provided for @tagsViewOnlyNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn xem và lọc theo thẻ được, nhưng không thêm hay bỏ thẻ.'**
+  String get tagsViewOnlyNote;
+
+  /// No description provided for @tagsViewList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dạng danh sách'**
+  String get tagsViewList;
+
+  /// No description provided for @tagsViewCloud.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dạng đám mây'**
+  String get tagsViewCloud;
+
+  /// No description provided for @tagsCountLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'#{name}, {count} ghi chú'**
+  String tagsCountLabel(String name, int count);
+
+  /// No description provided for @tagsEditLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa thẻ #{name}'**
+  String tagsEditLabel(String name);
+
+  /// No description provided for @tagsMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'… và {n} ghi chú khác'**
+  String tagsMore(int n);
+
+  /// No description provided for @tagsFilterBy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lọc danh sách theo #{name}'**
+  String tagsFilterBy(String name);
+
+  /// No description provided for @tagsCloudHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thẻ càng dùng nhiều càng lớn. Chạm để lọc danh sách.'**
+  String get tagsCloudHint;
+
+  /// No description provided for @tagsEditTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa thẻ'**
+  String get tagsEditTitle;
+
+  /// No description provided for @tagsNameLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên thẻ'**
+  String get tagsNameLabel;
+
+  /// No description provided for @tagsMergeInto.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp #{from} vào #{into}'**
+  String tagsMergeInto(String from, String into);
+
+  /// No description provided for @tagsColorLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màu'**
+  String get tagsColorLabel;
+
+  /// No description provided for @tagsColorN.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màu {n}'**
+  String tagsColorN(int n);
+
+  /// No description provided for @tagsPreview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trước'**
+  String get tagsPreview;
+
+  /// No description provided for @tagsDeleteTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa thẻ'**
+  String get tagsDeleteTag;
+
+  /// No description provided for @tagsSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu'**
+  String get tagsSave;
+
+  /// No description provided for @tagsMergeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp #{from} vào #{into}?'**
+  String tagsMergeTitle(String from, String into);
+
+  /// No description provided for @tagsMergeText.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} ghi chú của #{from} sẽ chuyển sang #{into}, rồi thẻ #{from} bị xóa.'**
+  String tagsMergeText(int count, String from, String into);
+
+  /// No description provided for @tagsMergeAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp thẻ'**
+  String get tagsMergeAction;
+
+  /// No description provided for @tagsCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get tagsCancel;
+
+  /// No description provided for @tagsDeleteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa thẻ #{name}?'**
+  String tagsDeleteTitle(String name);
+
+  /// No description provided for @tagsDeleteText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thẻ sẽ được gỡ khỏi {count} ghi chú. Ghi chú vẫn còn nguyên.'**
+  String tagsDeleteText(int count);
+
+  /// No description provided for @foldersCreated.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã tạo thư mục “{name}”'**
+  String foldersCreated(String name);
+
+  /// No description provided for @foldersSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu thư mục'**
+  String get foldersSaved;
+
+  /// No description provided for @foldersAtTop.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ở vị trí đầu'**
+  String get foldersAtTop;
+
+  /// No description provided for @foldersAtBottom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ở vị trí cuối'**
+  String get foldersAtBottom;
+
+  /// No description provided for @foldersReordered.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đổi thứ tự thư mục'**
+  String get foldersReordered;
+
+  /// No description provided for @foldersUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get foldersUndo;
+
+  /// No description provided for @foldersDeleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa thư mục “{name}”'**
+  String foldersDeleted(String name);
+
+  /// No description provided for @foldersErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được thư mục'**
+  String get foldersErrorTitle;
+
+  /// No description provided for @foldersErrorText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại khi có mạng.'**
+  String get foldersErrorText;
+
+  /// No description provided for @foldersRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get foldersRetry;
+
+  /// No description provided for @foldersSectionDefault.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mặc định'**
+  String get foldersSectionDefault;
+
+  /// No description provided for @foldersAllNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả ghi chú'**
+  String get foldersAllNotes;
+
+  /// No description provided for @foldersNoFolder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thư mục'**
+  String get foldersNoFolder;
+
+  /// No description provided for @foldersSectionWorkspace.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư mục của không gian'**
+  String get foldersSectionWorkspace;
+
+  /// No description provided for @foldersEmptyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có thư mục nào'**
+  String get foldersEmptyTitle;
+
+  /// No description provided for @foldersEmptyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gom ghi chú theo chủ đề hoặc khách hàng để cả team dễ tìm.'**
+  String get foldersEmptyText;
+
+  /// No description provided for @foldersCreateFirst.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo thư mục đầu tiên'**
+  String get foldersCreateFirst;
+
+  /// No description provided for @foldersEmptyViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem nên chưa thể tạo thư mục.'**
+  String get foldersEmptyViewOnly;
+
+  /// No description provided for @foldersReorderHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.'**
+  String get foldersReorderHint;
+
+  /// No description provided for @foldersPermNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian.'**
+  String get foldersPermNote;
+
+  /// No description provided for @foldersBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get foldersBack;
+
+  /// No description provided for @foldersTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư mục'**
+  String get foldersTitle;
+
+  /// No description provided for @foldersCreateLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo thư mục'**
+  String get foldersCreateLabel;
+
+  /// No description provided for @foldersOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — thay đổi thư mục sẽ đồng bộ khi có mạng'**
+  String get foldersOffline;
+
+  /// No description provided for @foldersViewOnlyNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem thư mục.'**
+  String get foldersViewOnlyNote;
+
+  /// No description provided for @foldersNoteCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} ghi chú'**
+  String foldersNoteCount(int count);
+
+  /// No description provided for @foldersActionsLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thao tác thư mục {name}'**
+  String foldersActionsLabel(String name);
+
+  /// No description provided for @foldersActRename.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi tên và màu'**
+  String get foldersActRename;
+
+  /// No description provided for @foldersActUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa lên'**
+  String get foldersActUp;
+
+  /// No description provided for @foldersActDown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa xuống'**
+  String get foldersActDown;
+
+  /// No description provided for @foldersActDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa thư mục'**
+  String get foldersActDelete;
+
+  /// No description provided for @foldersFormNew.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư mục mới'**
+  String get foldersFormNew;
+
+  /// No description provided for @foldersFormEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa thư mục'**
+  String get foldersFormEdit;
+
+  /// No description provided for @foldersNameLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên thư mục'**
+  String get foldersNameLabel;
+
+  /// No description provided for @foldersNameHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ: Khách hàng Nhật'**
+  String get foldersNameHint;
+
+  /// No description provided for @foldersColorLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màu'**
+  String get foldersColorLabel;
+
+  /// No description provided for @foldersColorN.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màu {n}'**
+  String foldersColorN(int n);
+
+  /// No description provided for @foldersCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get foldersCancel;
+
+  /// No description provided for @foldersSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu'**
+  String get foldersSave;
+
+  /// No description provided for @foldersDeleteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa thư mục “{name}”?'**
+  String foldersDeleteTitle(String name);
+
+  /// No description provided for @foldersDeleteText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư mục có {count} ghi chú. Bạn muốn xử lý ghi chú bên trong thế nào?'**
+  String foldersDeleteText(int count);
+
+  /// No description provided for @foldersOptMoveOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển ra ngoài'**
+  String get foldersOptMoveOut;
+
+  /// No description provided for @foldersOptMoveOutSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú vẫn còn, ở mục “Không thư mục”.'**
+  String get foldersOptMoveOutSub;
+
+  /// No description provided for @foldersOptTrash.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển vào thùng rác'**
+  String get foldersOptTrash;
+
+  /// No description provided for @foldersOptTrashSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ 30 ngày rồi tự xóa hẳn.'**
+  String get foldersOptTrashSub;
 }
 
 class _AppLocalizationsDelegate

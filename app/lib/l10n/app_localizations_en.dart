@@ -5978,4 +5978,562 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Sent $_temp0 ago';
   }
+
+  @override
+  String get trashPurge => 'Delete permanently';
+
+  @override
+  String get trashCancel => 'Cancel';
+
+  @override
+  String get trashUndo => 'Undo';
+
+  @override
+  String trashPurgeTitle(String title) {
+    return 'Delete “$title” permanently?';
+  }
+
+  @override
+  String get trashPurgeText => 'This can\'t be undone after deleting.';
+
+  @override
+  String trashEmptyConfirmTitle(int n) {
+    return 'Empty the trash ($n)?';
+  }
+
+  @override
+  String get trashEmptyConfirmText =>
+      'Every note in the trash will be deleted permanently and cannot be restored.';
+
+  @override
+  String get trashErrorTitle => 'Couldn\'t load the trash';
+
+  @override
+  String get trashErrorText => 'Try again when you\'re online.';
+
+  @override
+  String get trashRetry => 'Try again';
+
+  @override
+  String get trashEmptyTitle => 'The trash is empty';
+
+  @override
+  String get trashEmptyText =>
+      'Notes you delete stay here for 30 days before they are gone for good.';
+
+  @override
+  String get trashEmptyAction => 'Back to notes';
+
+  @override
+  String get trashEmptyAll => 'Empty trash';
+
+  @override
+  String trashEmptyAllCount(int n) {
+    return 'Empty trash ($n)';
+  }
+
+  @override
+  String get trashBack => 'Back';
+
+  @override
+  String get trashTitle => 'Trash';
+
+  @override
+  String get trashRestoreAll => 'Restore all';
+
+  @override
+  String get trashOffline =>
+      'Offline — restoring works; deleting permanently needs a connection';
+
+  @override
+  String get trashRetention =>
+      'Notes here are kept for 30 days and then deleted for good.';
+
+  @override
+  String get trashViewOnly =>
+      'You can only view: you can read but not restore or delete.';
+
+  @override
+  String get trashExpiresTomorrow => 'Expires tomorrow';
+
+  @override
+  String trashDaysLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trashDeletedBy(String name, String when) {
+    return '$name deleted · $when';
+  }
+
+  @override
+  String get trashToday => 'today';
+
+  @override
+  String trashDaysAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trashFolderGone => ' · Old folder (deleted)';
+
+  @override
+  String get trashRestore => 'Restore';
+
+  @override
+  String trashRestoredMany(int n) {
+    return 'Restored $n notes';
+  }
+
+  @override
+  String trashRestoredOne(String where, String gone) {
+    return 'Restored to $where$gone with its version history';
+  }
+
+  @override
+  String get trashRestoredMain => 'the main list';
+
+  @override
+  String get trashRestoredGone => ' (the old folder is gone)';
+
+  @override
+  String get searchNoPermTitle => 'You don\'t have permission to search';
+
+  @override
+  String get searchNoPermText =>
+      'An admin has not allowed your role to search in this workspace.';
+
+  @override
+  String get searchErrorTitle => 'Can\'t search right now';
+
+  @override
+  String get searchErrorText =>
+      'Data saved on this device still works. Try again when you\'re online.';
+
+  @override
+  String get searchRetry => 'Try again';
+
+  @override
+  String get searchEventsSoonTitle => 'Can\'t search events yet';
+
+  @override
+  String get searchEventsSoonText =>
+      'Event search will work once the Calendar tab is finished.';
+
+  @override
+  String searchNoResultTitle(String q) {
+    return 'No results for “$q”';
+  }
+
+  @override
+  String get searchEmptyAllTitle => 'No notes yet';
+
+  @override
+  String get searchEmptyAllText => 'Try clearing the folder or tag filter.';
+
+  @override
+  String get searchNoResultText =>
+      'Try another keyword, drop accents or remove some filters.';
+
+  @override
+  String get searchAllNotes => 'ALL NOTES';
+
+  @override
+  String searchResultCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n RESULTS',
+      one: '1 RESULT',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchBack => 'Back';
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchHint => 'Search notes and events…';
+
+  @override
+  String get searchClearQuery => 'Clear search text';
+
+  @override
+  String get searchOffline =>
+      'Offline — searching only notes and events loaded on this device (events about ±2 months)';
+
+  @override
+  String get searchTabNotes => 'Notes';
+
+  @override
+  String get searchTabEvents => 'Events';
+
+  @override
+  String get searchRecent => 'RECENT SEARCHES';
+
+  @override
+  String get searchClearHistory => 'Clear search history';
+
+  @override
+  String get searchClear => 'Clear';
+
+  @override
+  String get searchFoldedMatch => ' · accents ignored';
+
+  @override
+  String tagsCreated(String name) {
+    return 'Created tag #$name';
+  }
+
+  @override
+  String get tagsPickColor => 'Pick a color';
+
+  @override
+  String tagsMerged(String from, String into) {
+    return 'Merged #$from into #$into';
+  }
+
+  @override
+  String tagsDeleted(String name) {
+    return 'Deleted tag #$name';
+  }
+
+  @override
+  String get tagsSaved => 'Tag saved';
+
+  @override
+  String get tagsErrorTitle => 'Couldn\'t load tags';
+
+  @override
+  String get tagsErrorText => 'Try again when you\'re online.';
+
+  @override
+  String get tagsRetry => 'Try again';
+
+  @override
+  String get tagsEmptyTitle => 'No tags yet';
+
+  @override
+  String get tagsEmptyText =>
+      'Type a name in the box above to create your first tag, then attach it to a note.';
+
+  @override
+  String get tagsNoMatchTitle => 'No matching tags';
+
+  @override
+  String get tagsNoMatchCreate => 'Tap the button above to create a new tag.';
+
+  @override
+  String get tagsNoMatchOther => 'Try another keyword.';
+
+  @override
+  String get tagsBack => 'Back';
+
+  @override
+  String get tagsTitle => 'Tags';
+
+  @override
+  String get tagsOffline =>
+      'Offline — tag changes will sync when you\'re online';
+
+  @override
+  String get tagsSearchHint => 'Search or create a tag…';
+
+  @override
+  String tagsCreateTag(String q) {
+    return 'Create tag #$q';
+  }
+
+  @override
+  String get tagsViewOnlyNote =>
+      'You can view and filter by tag, but not add or remove tags.';
+
+  @override
+  String get tagsViewList => 'List view';
+
+  @override
+  String get tagsViewCloud => 'Cloud view';
+
+  @override
+  String tagsCountLabel(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return '#$name, $_temp0';
+  }
+
+  @override
+  String tagsEditLabel(String name) {
+    return 'Edit tag #$name';
+  }
+
+  @override
+  String tagsMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more notes',
+      one: '1 more note',
+    );
+    return '… and $_temp0';
+  }
+
+  @override
+  String tagsFilterBy(String name) {
+    return 'Filter the list by #$name';
+  }
+
+  @override
+  String get tagsCloudHint =>
+      'The more a tag is used, the bigger it is. Tap to filter the list.';
+
+  @override
+  String get tagsEditTitle => 'Edit tag';
+
+  @override
+  String get tagsNameLabel => 'Tag name';
+
+  @override
+  String tagsMergeInto(String from, String into) {
+    return 'Merge #$from into #$into';
+  }
+
+  @override
+  String get tagsColorLabel => 'Color';
+
+  @override
+  String tagsColorN(int n) {
+    return 'Color $n';
+  }
+
+  @override
+  String get tagsPreview => 'Preview';
+
+  @override
+  String get tagsDeleteTag => 'Delete tag';
+
+  @override
+  String get tagsSave => 'Save';
+
+  @override
+  String tagsMergeTitle(String from, String into) {
+    return 'Merge #$from into #$into?';
+  }
+
+  @override
+  String tagsMergeText(int count, String from, String into) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return '$_temp0 tagged #$from will move to #$into, then tag #$from is deleted.';
+  }
+
+  @override
+  String get tagsMergeAction => 'Merge tags';
+
+  @override
+  String get tagsCancel => 'Cancel';
+
+  @override
+  String tagsDeleteTitle(String name) {
+    return 'Delete tag #$name?';
+  }
+
+  @override
+  String tagsDeleteText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return 'The tag will be removed from $_temp0. The notes themselves stay intact.';
+  }
+
+  @override
+  String foldersCreated(String name) {
+    return 'Created folder “$name”';
+  }
+
+  @override
+  String get foldersSaved => 'Folder saved';
+
+  @override
+  String get foldersAtTop => 'Already at the top';
+
+  @override
+  String get foldersAtBottom => 'Already at the bottom';
+
+  @override
+  String get foldersReordered => 'Folder order changed';
+
+  @override
+  String get foldersUndo => 'Undo';
+
+  @override
+  String foldersDeleted(String name) {
+    return 'Deleted folder “$name”';
+  }
+
+  @override
+  String get foldersErrorTitle => 'Couldn\'t load folders';
+
+  @override
+  String get foldersErrorText => 'Try again when you\'re online.';
+
+  @override
+  String get foldersRetry => 'Try again';
+
+  @override
+  String get foldersSectionDefault => 'Default';
+
+  @override
+  String get foldersAllNotes => 'All notes';
+
+  @override
+  String get foldersNoFolder => 'No folder';
+
+  @override
+  String get foldersSectionWorkspace => 'Workspace folders';
+
+  @override
+  String get foldersEmptyTitle => 'No folders yet';
+
+  @override
+  String get foldersEmptyText =>
+      'Group notes by topic or client so the whole team can find them.';
+
+  @override
+  String get foldersCreateFirst => 'Create your first folder';
+
+  @override
+  String get foldersEmptyViewOnly =>
+      'You can only view, so you can\'t create folders yet.';
+
+  @override
+  String get foldersReorderHint =>
+      'Open ⋮ and choose “Move up” or “Move down” to reorder.';
+
+  @override
+  String get foldersPermNote =>
+      'One folder level. Folders have no permissions of their own: access follows your role in the workspace.';
+
+  @override
+  String get foldersBack => 'Back';
+
+  @override
+  String get foldersTitle => 'Folders';
+
+  @override
+  String get foldersCreateLabel => 'Create folder';
+
+  @override
+  String get foldersOffline =>
+      'Offline — folder changes will sync when you\'re online';
+
+  @override
+  String get foldersViewOnlyNote => 'You can only view folders.';
+
+  @override
+  String foldersNoteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foldersActionsLabel(String name) {
+    return 'Folder actions for $name';
+  }
+
+  @override
+  String get foldersActRename => 'Rename and recolor';
+
+  @override
+  String get foldersActUp => 'Move up';
+
+  @override
+  String get foldersActDown => 'Move down';
+
+  @override
+  String get foldersActDelete => 'Delete folder';
+
+  @override
+  String get foldersFormNew => 'New folder';
+
+  @override
+  String get foldersFormEdit => 'Edit folder';
+
+  @override
+  String get foldersNameLabel => 'Folder name';
+
+  @override
+  String get foldersNameHint => 'e.g. Japanese clients';
+
+  @override
+  String get foldersColorLabel => 'Color';
+
+  @override
+  String foldersColorN(int n) {
+    return 'Color $n';
+  }
+
+  @override
+  String get foldersCancel => 'Cancel';
+
+  @override
+  String get foldersSave => 'Save';
+
+  @override
+  String foldersDeleteTitle(String name) {
+    return 'Delete folder “$name”?';
+  }
+
+  @override
+  String foldersDeleteText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return 'The folder has $_temp0. What do you want to do with the notes inside?';
+  }
+
+  @override
+  String get foldersOptMoveOut => 'Move out';
+
+  @override
+  String get foldersOptMoveOutSub => 'The notes stay, under “No folder”.';
+
+  @override
+  String get foldersOptTrash => 'Move to trash';
+
+  @override
+  String get foldersOptTrashSub => 'Kept for 30 days, then deleted for good.';
 }
