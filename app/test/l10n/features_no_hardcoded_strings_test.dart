@@ -24,6 +24,7 @@ List<String> hardcodedStrings(String src) {
 /// Ngoại lệ có chủ đích: dữ liệu mặc định được tạo ra (không phải chữ giao diện). Mỗi mục kèm lý do.
 const _allowed = {
   'quick_note_logic.dart': 'tên mặc định của ghi chú nhanh được LƯU vào dữ liệu (không phải chữ giao diện)',
+  'repeat_text.dart': 'câu mô tả luật lặp đã có đủ vi/en/ja qua pick() theo ngôn ngữ của CalendarLabels (không có BuildContext); gộp vào ARB ở lát sau',
 };
 
 void main() {
@@ -32,8 +33,8 @@ void main() {
     expect(hardcodedStrings("// Ghi chú ở chú thích\nfinal a = 'abc'; // Ghi chú cuối dòng\nText(context.l10n.x)"), isEmpty);
   });
 
-  // WP-18 lát 2: nhóm Ghi chú không còn chuỗi cứng, mọi chữ nằm trong ARB.
-  for (final dir in ['lib/features/notes']) {
+  // WP-18 lát 2: nhóm Ghi chú và Lịch không còn chuỗi cứng, mọi chữ nằm trong ARB.
+  for (final dir in ['lib/features/notes', 'lib/features/calendar']) {
     final files = [for (final f in Directory(dir).listSync(recursive: true)) if (f is File && f.path.endsWith('.dart')) f];
     test('có tệp để kiểm ở $dir', () => expect(files, isNotEmpty));
     for (final f in files) {
