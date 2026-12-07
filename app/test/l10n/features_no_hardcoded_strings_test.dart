@@ -12,6 +12,7 @@ List<String> hardcodedStrings(String src) {
   for (var i = 0; i < lines.length; i++) {
     final t = lines[i].trimLeft();
     if (t.startsWith('//')) continue;
+    if (lines[i].contains("replaceAll('đ', 'd')")) continue; // chuẩn hóa để so khớp không dấu, không phải chữ giao diện
     // bỏ phần chú thích cuối dòng nếu nằm ngoài chuỗi (xấp xỉ: tìm " // " sau khi đã đóng hết dấu nháy)
     var code = lines[i];
     final idx = code.indexOf(' // ');
@@ -39,12 +40,13 @@ void main() {
     expect(hardcodedStrings("Text('Ghi chú')\nText('日本語')").length, 2);
     expect(hardcodedStrings('Text("Ghi chú")'), hasLength(1), reason: 'bắt cả chuỗi nháy kép');
     expect(hardcodedStrings('final a = "abc";'), isEmpty);
+    expect(hardcodedStrings("s.toLowerCase().replaceAll('đ', 'd');"), isEmpty, reason: 'chuẩn hóa không dấu không phải chữ giao diện');
     expect(hardcodedStrings("// Ghi chú ở chú thích\nfinal a = 'abc'; // Ghi chú cuối dòng\nText(context.l10n.x)"), isEmpty);
   });
 
   // WP-18 lát 2 + lát 3 (phần Gói, Thông báo, Chia sẻ): các nhóm này không còn chuỗi cứng, mọi chữ nằm trong ARB.
   // Cài đặt còn lại và Quyền riêng tư/Đồng bộ chuyển ở lát sau, nên chưa quét ở đây.
-  for (final dir in ['lib/features/notes', 'lib/features/calendar', 'lib/features/plans', 'lib/features/notifications', 'lib/features/links', 'lib/features/settings']) {
+  for (final dir in ['lib/features/notes', 'lib/features/calendar', 'lib/features/plans', 'lib/features/notifications', 'lib/features/links', 'lib/features/settings', 'lib/features/search', 'lib/features/trash', 'lib/features/tags', 'lib/features/folders']) {
     final files = [for (final f in Directory(dir).listSync(recursive: true)) if (f is File && f.path.endsWith('.dart')) f];
     test('có tệp để kiểm ở $dir', () => expect(files, isNotEmpty));
     for (final f in files) {
