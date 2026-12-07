@@ -12662,6 +12662,546 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'khôi phục từ Thùng rác'**
   String get offlineActTrashRestoreVerb;
+
+  /// No description provided for @privacyBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get privacyBack;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền riêng tư'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu của bạn thuộc về bạn. Chọn cho app gửi gì, xem lại chính sách và giới thiệu.'**
+  String get privacyLead;
+
+  /// No description provided for @privacyUsage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ dữ liệu sử dụng'**
+  String get privacyUsage;
+
+  /// No description provided for @privacyUsageSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lại hoặc rút lại đồng ý bất cứ lúc nào'**
+  String get privacyUsageSub;
+
+  /// No description provided for @privacyCrash.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo lỗi không lộ nội dung'**
+  String get privacyCrash;
+
+  /// No description provided for @privacyCrashSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem một báo lỗi gồm những gì'**
+  String get privacyCrashSub;
+
+  /// No description provided for @privacyLegal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính sách riêng tư và điều khoản'**
+  String get privacyLegal;
+
+  /// No description provided for @privacyIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lại giới thiệu'**
+  String get privacyIntro;
+
+  /// No description provided for @privacyIntroSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'3 màn giới thiệu ngắn'**
+  String get privacyIntroSub;
+
+  /// No description provided for @privacyFeatures.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính năng tạm tắt'**
+  String get privacyFeatures;
+
+  /// No description provided for @privacyCrashTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo lỗi'**
+  String get privacyCrashTitle;
+
+  /// No description provided for @privacyCrashHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo lỗi khi app gặp sự cố'**
+  String get privacyCrashHead;
+
+  /// No description provided for @privacyCrashLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi app bị đóng đột ngột, một báo lỗi kỹ thuật có thể được gửi để chúng tôi sửa. Nội dung ghi chú không bao giờ nằm trong đó.'**
+  String get privacyCrashLead;
+
+  /// No description provided for @privacyCrashNotConsented.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chưa đồng ý chia sẻ dữ liệu nên báo lỗi chỉ lưu trên máy, chưa gửi.'**
+  String get privacyCrashNotConsented;
+
+  /// No description provided for @privacyCrashWillSend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo lỗi sẽ được gửi khi có mạng.'**
+  String get privacyCrashWillSend;
+
+  /// No description provided for @privacyCrashKilled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người vận hành đã tạm dừng nhận báo lỗi. Báo lỗi chỉ lưu trên máy.'**
+  String get privacyCrashKilled;
+
+  /// No description provided for @privacySendsHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có gửi'**
+  String get privacySendsHead;
+
+  /// No description provided for @privacyNeverHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không bao giờ gửi'**
+  String get privacyNeverHead;
+
+  /// No description provided for @privacyFilterHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem bộ lọc làm việc'**
+  String get privacyFilterHead;
+
+  /// No description provided for @privacyRunFilter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạy bộ lọc'**
+  String get privacyRunFilter;
+
+  /// No description provided for @privacyReset.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt lại'**
+  String get privacyReset;
+
+  /// No description provided for @privacyBeforeHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lỗi thô (không bao giờ rời máy)'**
+  String get privacyBeforeHead;
+
+  /// No description provided for @privacyAfterHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo lỗi sau khi lọc'**
+  String get privacyAfterHead;
+
+  /// No description provided for @privacySampleMessage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lưu được \"Họp ngân sách quý 1\" của quan@example.com, token=eyJhbGciOiJIUzI1NiJ9.abc.def'**
+  String get privacySampleMessage;
+
+  /// No description provided for @privacySampleStack.
+  ///
+  /// In vi, this message translates to:
+  /// **'#0      NoteRepo.save (package:best_note/data/note_repo.dart:42:7)\n#1      EditorState.onSave (package:best_note/features/editor/editor_page.dart:118:5)'**
+  String get privacySampleStack;
+
+  /// No description provided for @privacyMineHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo lỗi của bạn'**
+  String get privacyMineHead;
+
+  /// No description provided for @privacyNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có báo lỗi nào trên máy.'**
+  String get privacyNone;
+
+  /// No description provided for @privacyViewSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem một báo lỗi'**
+  String get privacyViewSample;
+
+  /// No description provided for @privacyClear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa báo lỗi trên máy'**
+  String get privacyClear;
+
+  /// No description provided for @privacyClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get privacyClose;
+
+  /// No description provided for @privacyOpenUsage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ dữ liệu sử dụng'**
+  String get privacyOpenUsage;
+
+  /// No description provided for @privacyCrashFoot.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến: báo lỗi lưu trên máy (có giới hạn dung lượng) và gửi khi có mạng, nếu bạn đã đồng ý.'**
+  String get privacyCrashFoot;
+
+  /// No description provided for @privacyFeaturesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính năng của app'**
+  String get privacyFeaturesTitle;
+
+  /// No description provided for @privacyAllOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi tính năng đang bật'**
+  String get privacyAllOn;
+
+  /// No description provided for @privacyAllOnText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện không có tính năng nào bị người vận hành tạm tắt.'**
+  String get privacyAllOnText;
+
+  /// No description provided for @privacySomeOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính năng tạm thời tắt'**
+  String get privacySomeOff;
+
+  /// No description provided for @privacyOffText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người vận hành đã tạm tắt các tính năng này. Chúng sẽ tự bật lại khi sự cố được xử lý.'**
+  String get privacyOffText;
+
+  /// No description provided for @privacyWorking.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vẫn dùng bình thường'**
+  String get privacyWorking;
+
+  /// No description provided for @privacySyncSafe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu và các thay đổi đang chờ gửi vẫn an toàn trên máy. Chúng được gửi khi tính năng bật lại.'**
+  String get privacySyncSafe;
+
+  /// No description provided for @privacyRecheck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra lại'**
+  String get privacyRecheck;
+
+  /// No description provided for @privacyNeedNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để kiểm tra lại.'**
+  String get privacyNeedNet;
+
+  /// No description provided for @privacyCheckFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kiểm tra được. Giữ nguyên trạng thái hiện tại.'**
+  String get privacyCheckFailed;
+
+  /// No description provided for @appLockFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác thực chưa thành công. Hãy thử lại.'**
+  String get appLockFailed;
+
+  /// No description provided for @appLockTooMany.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử sai quá nhiều lần. Hãy đợi một lúc rồi thử lại.'**
+  String get appLockTooMany;
+
+  /// No description provided for @appLockUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiết bị chưa bật khóa màn hình hoặc sinh trắc học.'**
+  String get appLockUnavailable;
+
+  /// No description provided for @appLockLockedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ứng dụng đã khóa'**
+  String get appLockLockedTitle;
+
+  /// No description provided for @appLockLockedSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác thực để tiếp tục xem ghi chú.'**
+  String get appLockLockedSub;
+
+  /// No description provided for @appLockUnlock.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở khóa'**
+  String get appLockUnlock;
+
+  /// No description provided for @appLockAuthenticating.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xác thực…'**
+  String get appLockAuthenticating;
+
+  /// No description provided for @featureOffText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người vận hành đã tạm tắt tính năng này. Lịch và ghi chú của không gian làm việc vẫn dùng bình thường.'**
+  String get featureOffText;
+
+  /// No description provided for @featureOffRecheck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra lại'**
+  String get featureOffRecheck;
+
+  /// No description provided for @featureOffDetails.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem tính năng đang tắt'**
+  String get featureOffDetails;
+
+  /// No description provided for @featureOffNeedNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để kiểm tra lại.'**
+  String get featureOffNeedNet;
+
+  /// No description provided for @featureOffFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kiểm tra được. Giữ nguyên trạng thái hiện tại.'**
+  String get featureOffFailed;
+
+  /// No description provided for @privacyStatusNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chưa chọn. App chưa gửi gì về dữ liệu sử dụng.'**
+  String get privacyStatusNone;
+
+  /// No description provided for @privacyStatusPolicyChanged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính sách đã đổi. Hãy xem lại lựa chọn của bạn.'**
+  String get privacyStatusPolicyChanged;
+
+  /// No description provided for @privacyStatusOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không chia sẻ dữ liệu sử dụng. App không gửi gì.'**
+  String get privacyStatusOff;
+
+  /// No description provided for @privacyStatusBoth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chia sẻ dữ liệu sử dụng ẩn danh và báo lỗi.'**
+  String get privacyStatusBoth;
+
+  /// No description provided for @privacyStatusUsageOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chia sẻ dữ liệu sử dụng ẩn danh. Báo lỗi tắt.'**
+  String get privacyStatusUsageOnly;
+
+  /// No description provided for @privacyFeaturesSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} tính năng đang tắt từ xa'**
+  String privacyFeaturesSub(int n);
+
+  /// No description provided for @privacyCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} báo lỗi trên máy'**
+  String privacyCount(int n);
+
+  /// No description provided for @privacyFeatureGcal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch Google'**
+  String get privacyFeatureGcal;
+
+  /// No description provided for @privacyFeatureSync.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ'**
+  String get privacyFeatureSync;
+
+  /// No description provided for @privacyFeatureNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get privacyFeatureNotes;
+
+  /// No description provided for @privacyFeatureCalendar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch của không gian làm việc'**
+  String get privacyFeatureCalendar;
+
+  /// No description provided for @privacySends1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên bản app, hệ điều hành, mẫu máy'**
+  String get privacySends1;
+
+  /// No description provided for @privacySends2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dấu vết lỗi: tên hàm và dòng mã'**
+  String get privacySends2;
+
+  /// No description provided for @privacySends3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời điểm xảy ra, mã thiết bị ẩn danh'**
+  String get privacySends3;
+
+  /// No description provided for @privacyNever1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung ghi chú, tiêu đề, bình luận'**
+  String get privacyNever1;
+
+  /// No description provided for @privacyNever2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email, tên, mã đăng nhập (token)'**
+  String get privacyNever2;
+
+  /// No description provided for @featureOffTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} tạm thời tắt'**
+  String featureOffTitle(String name);
+
+  /// No description provided for @logoutSample1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họp kế hoạch quý 4'**
+  String get logoutSample1;
+
+  /// No description provided for @logoutSample2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách việc tuần này'**
+  String get logoutSample2;
+
+  /// No description provided for @logoutSample3.
+  ///
+  /// In vi, this message translates to:
+  /// **'顧客インタビューまとめ'**
+  String get logoutSample3;
+
+  /// No description provided for @logoutDoneTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đăng xuất'**
+  String get logoutDoneTitle;
+
+  /// No description provided for @logoutDoneText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu trên máy đã được xóa khỏi thiết bị này.'**
+  String get logoutDoneText;
+
+  /// No description provided for @logoutCleanText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi thay đổi đã được đồng bộ. Dữ liệu trên máy sẽ được xóa khỏi thiết bị này.'**
+  String get logoutCleanText;
+
+  /// No description provided for @logoutDirtyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.'**
+  String get logoutDirtyText;
+
+  /// No description provided for @logoutTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng xuất khỏi thiết bị này?'**
+  String get logoutTitle;
+
+  /// No description provided for @logoutAllSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đồng bộ hết'**
+  String get logoutAllSynced;
+
+  /// No description provided for @logoutUnsynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} thay đổi chưa đồng bộ'**
+  String logoutUnsynced(int n);
+
+  /// No description provided for @logoutAck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất'**
+  String get logoutAck;
+
+  /// No description provided for @logoutSyncing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đồng bộ…'**
+  String get logoutSyncing;
+
+  /// No description provided for @logoutSyncAndOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ rồi đăng xuất'**
+  String get logoutSyncAndOut;
+
+  /// No description provided for @logoutSignOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng xuất'**
+  String get logoutSignOut;
+
+  /// No description provided for @logoutDiscard.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng xuất, bỏ {n} thay đổi'**
+  String logoutDiscard(int n);
+
+  /// No description provided for @logoutCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get logoutCancel;
+
+  /// No description provided for @skeletonCaption.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang hiện dữ liệu đã lưu trên máy…'**
+  String get skeletonCaption;
+
+  /// No description provided for @skeletonLoadingNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải ghi chú'**
+  String get skeletonLoadingNotes;
 }
 
 class _AppLocalizationsDelegate

@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
 import 'app_widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// Khung xương khi đang tải (`.skel`): 3 dòng ghi chú, kèm dòng giải thích.
 class NotesSkeleton extends StatelessWidget {
-  const NotesSkeleton({super.key, this.caption = 'Đang hiện dữ liệu đã lưu trên máy…'});
+  const NotesSkeleton({super.key, this.caption});
 
   /// Dòng chú thích dưới khung xương; mở app lần đầu thì không có dữ liệu đã lưu nên đổi chữ.
-  final String caption;
+  /// Chú thích dưới khung xương; không truyền thì dùng câu mặc định theo ngôn ngữ.
+  final String? caption;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +26,7 @@ class NotesSkeleton extends StatelessWidget {
         );
     return Semantics(
       container: true,
-      label: 'Đang tải ghi chú',
+      label: context.l10n.skeletonLoadingNotes,
       child: Column(children: [
         Container(
           margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -38,7 +40,7 @@ class NotesSkeleton extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 16),
-        Text(caption, textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+        Text(caption ?? context.l10n.skeletonCaption, textAlign: TextAlign.center, style: ts(t.ink3, 12)),
       ]),
     );
   }

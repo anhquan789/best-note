@@ -5,8 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../data/providers/privacy_center_providers.dart';
 import '../state/app_state.dart';
 import 'app_widgets.dart';
-import 'feature_off_strings.dart';
 import 'state_block.dart';
+import '../../l10n/l10n.dart';
 
 /// Thông báo "tính năng tạm thời tắt" (công tắc từ xa). Dùng thay nội dung của màn thuộc tính năng đó; không sập, không mất dữ liệu.
 /// [extra] là nút thêm của màn đó (ví dụ "Ngắt kết nối" để vẫn xóa được dữ liệu).
@@ -44,25 +44,25 @@ class _FeatureOffNoticeState extends ConsumerState<FeatureOffNotice> {
     return StateBlock(
       key: const Key('feature-off'),
       art: const ToneArt(icon: 'info', tone: NoteTone.warn),
-      title: FeatureOffStrings.title(widget.featureName),
-      text: FeatureOffStrings.text,
+      title: context.l10n.featureOffTitle(widget.featureName),
+      text: context.l10n.featureOffText,
       actions: [
         if (offline)
-          const NoteBox(
+          NoteBox(
             tone: NoteTone.warn,
             icon: 'cloud_off',
-            text: FeatureOffStrings.needNet,
+            text: context.l10n.featureOffNeedNet,
           ),
         if (_failed && !offline)
-          const NoteBox(
+          NoteBox(
             tone: NoteTone.danger,
             icon: 'alert',
-            text: FeatureOffStrings.failed,
+            text: context.l10n.featureOffFailed,
           ),
         KeyedSubtree(
           key: const Key('feature-off-recheck'),
           child: PillButton(
-            label: FeatureOffStrings.recheck,
+            label: context.l10n.featureOffRecheck,
             leading: 'refresh',
             onTap: offline || _busy ? null : _recheck,
           ),
@@ -70,7 +70,7 @@ class _FeatureOffNoticeState extends ConsumerState<FeatureOffNotice> {
         KeyedSubtree(
           key: const Key('feature-off-details'),
           child: PillButton(
-            label: FeatureOffStrings.details,
+            label: context.l10n.featureOffDetails,
             kind: BtnKind.tonal,
             onTap: () => context.push('/settings/privacy/features'),
           ),

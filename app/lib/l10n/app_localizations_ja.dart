@@ -6739,4 +6739,290 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get offlineActTrashRestoreVerb => 'ゴミ箱から復元する';
+
+  @override
+  String get privacyBack => '戻る';
+
+  @override
+  String get privacyTitle => 'プライバシー';
+
+  @override
+  String get privacyLead => 'データはあなたのものです。アプリが送信する内容を選び、ポリシーと紹介を見直せます。';
+
+  @override
+  String get privacyUsage => '利用データを共有';
+
+  @override
+  String get privacyUsageSub => '同意はいつでも確認・撤回できます';
+
+  @override
+  String get privacyCrash => '内容を含まないクラッシュ報告';
+
+  @override
+  String get privacyCrashSub => 'クラッシュ報告に含まれる内容を見る';
+
+  @override
+  String get privacyLegal => 'プライバシーポリシーと利用規約';
+
+  @override
+  String get privacyIntro => '紹介をもう一度見る';
+
+  @override
+  String get privacyIntroSub => '短い紹介画面が3枚';
+
+  @override
+  String get privacyFeatures => '一時的にオフの機能';
+
+  @override
+  String get privacyCrashTitle => 'クラッシュ報告';
+
+  @override
+  String get privacyCrashHead => 'クラッシュを報告';
+
+  @override
+  String get privacyCrashLead =>
+      'アプリが突然終了したときに、修正のための技術的なクラッシュ報告が送信されることがあります。ノートの内容は決して含まれません。';
+
+  @override
+  String get privacyCrashNotConsented =>
+      'データ共有に同意していないため、クラッシュ報告は端末にのみ保存され、送信されません。';
+
+  @override
+  String get privacyCrashWillSend => 'クラッシュ報告はオンラインになると送信されます。';
+
+  @override
+  String get privacyCrashKilled => '運営者がクラッシュ報告の受付を一時停止しています。報告は端末にのみ保存されます。';
+
+  @override
+  String get privacySendsHead => '送信される内容';
+
+  @override
+  String get privacyNeverHead => '決して送信されない内容';
+
+  @override
+  String get privacyFilterHead => 'フィルターの動作を見る';
+
+  @override
+  String get privacyRunFilter => 'フィルターを実行';
+
+  @override
+  String get privacyReset => 'リセット';
+
+  @override
+  String get privacyBeforeHead => '生のエラー（端末の外には出ません）';
+
+  @override
+  String get privacyAfterHead => 'フィルター後のクラッシュ報告';
+
+  @override
+  String get privacySampleMessage =>
+      'quan@example.com の「第1四半期の予算会議」を保存できませんでした。token=eyJhbGciOiJIUzI1NiJ9.abc.def';
+
+  @override
+  String get privacySampleStack =>
+      '#0      NoteRepo.save (package:best_note/data/note_repo.dart:42:7)\n#1      EditorState.onSave (package:best_note/features/editor/editor_page.dart:118:5)';
+
+  @override
+  String get privacyMineHead => 'あなたのクラッシュ報告';
+
+  @override
+  String get privacyNone => 'この端末にクラッシュ報告はありません。';
+
+  @override
+  String get privacyViewSample => 'クラッシュ報告を見る';
+
+  @override
+  String get privacyClear => 'この端末のクラッシュ報告を削除';
+
+  @override
+  String get privacyClose => '閉じる';
+
+  @override
+  String get privacyOpenUsage => '利用データを共有';
+
+  @override
+  String get privacyCrashFoot =>
+      'オフライン時: クラッシュ報告は端末に保存され（容量に上限あり）、同意済みであればオンラインになると送信されます。';
+
+  @override
+  String get privacyFeaturesTitle => 'アプリの機能';
+
+  @override
+  String get privacyAllOn => 'すべての機能がオンです';
+
+  @override
+  String get privacyAllOnText => '現在、運営者が一時停止している機能はありません。';
+
+  @override
+  String get privacySomeOff => '一時的にオフの機能';
+
+  @override
+  String get privacyOffText => '運営者がこれらの機能を一時停止しています。問題が解決すると自動的にオンに戻ります。';
+
+  @override
+  String get privacyWorking => '通常どおり利用できるもの';
+
+  @override
+  String get privacySyncSafe => 'データと送信待ちの変更は端末上で安全に保持されます。機能がオンに戻ると送信されます。';
+
+  @override
+  String get privacyRecheck => 'もう一度確認';
+
+  @override
+  String get privacyNeedNet => '再確認にはネットワーク接続が必要です。';
+
+  @override
+  String get privacyCheckFailed => '確認できませんでした。現在の状態は変わりません。';
+
+  @override
+  String get appLockFailed => '認証に失敗しました。もう一度お試しください。';
+
+  @override
+  String get appLockTooMany => '失敗が多すぎます。しばらく待ってからもう一度お試しください。';
+
+  @override
+  String get appLockUnavailable => 'この端末では画面ロックまたは生体認証がオンになっていません。';
+
+  @override
+  String get appLockLockedTitle => 'アプリはロックされています';
+
+  @override
+  String get appLockLockedSub => 'ノートを見続けるには認証してください。';
+
+  @override
+  String get appLockUnlock => 'ロック解除';
+
+  @override
+  String get appLockAuthenticating => '認証中…';
+
+  @override
+  String get featureOffText =>
+      '運営者がこの機能を一時停止しています。ワークスペースのカレンダーとノートは通常どおり使えます。';
+
+  @override
+  String get featureOffRecheck => 'もう一度確認';
+
+  @override
+  String get featureOffDetails => 'オフの機能を見る';
+
+  @override
+  String get featureOffNeedNet => '再確認にはネットワーク接続が必要です。';
+
+  @override
+  String get featureOffFailed => '確認できませんでした。現在の状態は変わりません。';
+
+  @override
+  String get privacyStatusNone => 'まだ選択していません。アプリは利用データを何も送信していません。';
+
+  @override
+  String get privacyStatusPolicyChanged => 'ポリシーが変更されました。選択内容を見直してください。';
+
+  @override
+  String get privacyStatusOff => '利用データを共有していません。アプリは何も送信しません。';
+
+  @override
+  String get privacyStatusBoth => '匿名の利用データとクラッシュ報告を共有中です。';
+
+  @override
+  String get privacyStatusUsageOnly => '匿名の利用データを共有中です。クラッシュ報告はオフです。';
+
+  @override
+  String privacyFeaturesSub(int n) {
+    return '$n件の機能がリモートでオフになっています';
+  }
+
+  @override
+  String privacyCount(int n) {
+    return 'この端末に$n件のクラッシュ報告';
+  }
+
+  @override
+  String get privacyFeatureGcal => 'Googleカレンダー';
+
+  @override
+  String get privacyFeatureSync => '同期';
+
+  @override
+  String get privacyFeatureNotes => 'ノート';
+
+  @override
+  String get privacyFeatureCalendar => 'ワークスペースのカレンダー';
+
+  @override
+  String get privacySends1 => 'アプリのバージョン、OS、端末モデル';
+
+  @override
+  String get privacySends2 => 'エラーの記録: 関数名とコードの行';
+
+  @override
+  String get privacySends3 => '発生時刻、匿名の端末ID';
+
+  @override
+  String get privacyNever1 => 'ノートの内容、タイトル、コメント';
+
+  @override
+  String get privacyNever2 => 'メール、名前、サインイン用トークン';
+
+  @override
+  String featureOffTitle(String name) {
+    return '$nameは一時的にオフです';
+  }
+
+  @override
+  String get logoutSample1 => '第4四半期の計画会議';
+
+  @override
+  String get logoutSample2 => '今週のタスクリスト';
+
+  @override
+  String get logoutSample3 => '顧客インタビューまとめ';
+
+  @override
+  String get logoutDoneTitle => 'サインアウトしました';
+
+  @override
+  String get logoutDoneText => 'この端末のデータを削除しました。';
+
+  @override
+  String get logoutCleanText => 'すべての変更が同期済みです。この端末のデータは削除されます。';
+
+  @override
+  String get logoutDirtyText => 'サーバーに送信されていない変更があります。失われないよう、先に同期してください。';
+
+  @override
+  String get logoutTitle => 'この端末からサインアウトしますか？';
+
+  @override
+  String get logoutAllSynced => 'すべて同期済み';
+
+  @override
+  String logoutUnsynced(int n) {
+    return '未同期の変更が$n件';
+  }
+
+  @override
+  String get logoutAck => '未送信の変更はサインアウトすると失われることを理解しました';
+
+  @override
+  String get logoutSyncing => '同期中…';
+
+  @override
+  String get logoutSyncAndOut => '同期してからサインアウト';
+
+  @override
+  String get logoutSignOut => 'サインアウト';
+
+  @override
+  String logoutDiscard(int n) {
+    return 'サインアウトして$n件の変更を破棄';
+  }
+
+  @override
+  String get logoutCancel => 'キャンセル';
+
+  @override
+  String get skeletonCaption => '端末に保存されたデータを表示中…';
+
+  @override
+  String get skeletonLoadingNotes => 'ノートを読み込み中';
 }
