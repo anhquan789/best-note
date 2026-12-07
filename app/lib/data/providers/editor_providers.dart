@@ -60,6 +60,9 @@ class EditorState {
 
 const autosaveDelay = Duration(milliseconds: 600);
 
+/// Đang soạn dấu/âm (IME) thì chưa lưu; nếu bộ gõ không báo kết thúc thì vẫn lưu sau ngưỡng này để không mất chữ.
+const composeMaxDefer = Duration(seconds: 3);
+
 /// Bộ điều khiển trình soạn thảo cho một ghi chú. Mọi thao tác sửa kiểm quyền (editor+) tại đây;
 /// nội dung tự lưu sau [autosaveDelay] kể từ lần sửa cuối; ghi chú mới chỉ được tạo khi đã gõ gì đó.
 /// Lỗi lưu giữ nguyên nội dung trên màn hình và đặt trạng thái `failed` (không mất chữ), thử lại bằng [retrySave].
@@ -112,12 +115,12 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     if (!ref.read(currentRoleProvider).canEdit) throw const DocumentException('Bạn không có quyền sửa ghi chú này');
   }
 
-  void _change(NoteDocument doc) {
+  void _change(NoteDocument doc, {bool defer = false}) {
     _requireEdit();
     state = AsyncData(_s.copyWith(doc: doc, save: SaveStatus.saving));
     _version++;
     _timer?.cancel();
-    _timer = Timer(autosaveDelay, _saveNow);
+    _timer = Timer(defer ? composeMaxDefer : autosaveDelay, _saveNow);
   }
 
   /// Đẩy trạng thái XONG của các việc đã giao từ ghi chú này (trên lịch) vào khối việc tương ứng; trả số khối đã đổi.
@@ -142,7 +145,8 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
 
   void setTitle(String v) => _change(_s.doc.copyWith(title: v));
 
-  void setText(String blockId, String v) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v) : b]));
+  /// [composing]: bộ gõ đang soạn dở (có gạch chân) nên hoãn lưu tự động tới khi soạn xong (hoặc quá [composeMaxDefer]).
+  void setText(String blockId, String v, {bool composing = false}) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v) : b]), defer: composing);
 
   /// Đổi kiểu khối chữ. Bảng chỉ tạo bằng [insertTable] và không đổi sang kiểu khác (sẽ mất ô), nên bỏ qua.
   void setKind(String blockId, DocBlockKind k) => _editBlock(blockId, (b) => b.isTable || k == DocBlockKind.table ? b : b.copyWith(kind: k, done: k == DocBlockKind.task ? b.done : false));

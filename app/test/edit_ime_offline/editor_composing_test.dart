@@ -1,7 +1,7 @@
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../editor/editor_notifier_test.dart' show Repo, existing, open, wait;
+import '../editor/editor_notifier_test.dart' show existing, open, wait;
 
 /// SCR-EDIT-IME: lúc đang soạn dấu/âm, bộ soạn thảo không lưu tự động (không chen vào vùng soạn).
 void main() {

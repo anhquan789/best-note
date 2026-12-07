@@ -465,7 +465,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       controller: _ctrlFor(b),
       node: _nodeFor(b.id),
       canEdit: canEdit,
-      onChanged: (v) => notifier.setText(b.id, v),
+      onChanged: (v) => notifier.setText(b.id, v, composing: _ctrlFor(b).value.composing.isValid && !_ctrlFor(b).value.composing.isCollapsed),
       onToggle: () {
         ref.read(hapticsProvider).select();
         notifier.toggleDone(b.id);

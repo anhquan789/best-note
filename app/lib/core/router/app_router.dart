@@ -72,6 +72,8 @@ import '../../features/settings/text_size_page.dart';
 import '../../features/settings/usage_page.dart';
 import '../../features/settings/about_page.dart';
 import '../../features/settings/account_page.dart';
+import '../../features/editor/ime_lab_page.dart';
+import '../../features/editor/merge_lab_page.dart';
 import '../../features/settings/export_page.dart';
 import '../../features/settings/gestures_page.dart';
 import '../../features/settings/notes_prefs_page.dart';
@@ -298,6 +300,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'setup', builder: (_, _) => const SetupPage()),
                 appRoute(path: 'studio', builder: (_, _) => const StudioPage()),
                 appRoute(path: 'reach', builder: (_, _) => const ReachPage()),
+                appRoute(path: 'ime', builder: (_, _) => const ImeLabPage()),
+                appRoute(path: 'merge-lab', builder: (_, _) => const MergeLabPage()),
                 appRoute(path: 'security', builder: (_, _) => const SecurityPage()),
                 appRoute(path: 'report', builder: (_, st) => ReportPage(kind: ReportKind.values.firstWhere((k) => k.name == st.uri.queryParameters['kind'], orElse: () => ReportKind.note), contentId: st.uri.queryParameters['id'] ?? '', workspaceId: st.uri.queryParameters['ws'])),
                 appRoute(path: 'storage', builder: (_, _) => const StoragePage()),
