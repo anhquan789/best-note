@@ -1,4 +1,4 @@
-import 'package:best_note/features/editor/merge_lab_page.dart';
+import 'package:best_note/features/settings/merge_lab_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

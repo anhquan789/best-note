@@ -1,6 +1,6 @@
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/widgets/app_widgets.dart';
-import 'package:best_note/features/editor/ime_lab_page.dart';
+import 'package:best_note/features/settings/ime_lab_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

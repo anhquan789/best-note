@@ -7,8 +7,8 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/models/note_document.dart';
 import '../../data/sync/note_merge.dart';
 import '../../data/sync/three_way_merge.dart';
-import '../settings/settings_more_widgets.dart';
-import '../settings/subpage_scaffold.dart';
+import 'settings_more_widgets.dart';
+import 'subpage_scaffold.dart';
 import 'edit_sim_strings.dart';
 
 DocBlock _p(String id, String text) => DocBlock(id: id, kind: DocBlockKind.paragraph, text: text);

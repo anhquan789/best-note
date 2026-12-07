@@ -5,8 +5,8 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/editing/composing.dart';
-import '../settings/settings_more_widgets.dart';
-import '../settings/subpage_scaffold.dart';
+import 'settings_more_widgets.dart';
+import 'subpage_scaffold.dart';
 import 'edit_sim_strings.dart';
 
 const _logMax = 30;
