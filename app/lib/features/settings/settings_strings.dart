@@ -1,10 +1,7 @@
 /// Chuỗi hiển thị của màn Cài đặt, Giao diện, Ngôn ngữ, gom một chỗ để bước i18n thay một lần.
 /// TODO(i18n): chuyển sang ARB; không thêm chuỗi mới ở nơi khác trong màn hình.
 abstract final class SettingsStrings {
-  static const title = 'Cài đặt';
-  static const back = 'Quay lại';
   static const offlineBanner = 'Ngoại tuyến — cài đặt trên máy vẫn dùng được, mục cần mạng sẽ báo rõ';
-  static const searchHint = 'Tìm cài đặt';
   static const clearSearch = 'Xóa tìm kiếm';
   static const signedOutTitle = 'Bạn chưa đăng nhập';
   static const signedOutText = 'Chỉ có Ngôn ngữ, Giao diện, Chính sách và Hỗ trợ. Đăng nhập để dùng đủ cài đặt.';
