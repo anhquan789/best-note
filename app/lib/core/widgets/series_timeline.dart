@@ -148,7 +148,7 @@ class _Pill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-      child: Text(text, style: ts(strong ? t.accent : t.ink2, AppTokens.tMicro, w: FontWeight.w700)),
+      child: Text(text, style: ts(strong ? t.warn : t.ink2, AppTokens.tMicro, w: FontWeight.w700)),
     );
   }
 }
