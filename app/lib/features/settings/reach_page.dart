@@ -7,8 +7,9 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/settings/reach.dart';
 import 'settings_more_widgets.dart';
-import 'settings_reach_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-REACH (Gói WP-15, lát 6): hiệu chỉnh vùng với tới của ngón cái. Chạm 3–5 điểm xa nhất trên khung điện thoại vẽ đúng tỉ lệ;
 /// app tính tầm với, tô vùng xanh/vàng/đỏ quanh các điều khiển chính và gợi ý. Chỉ lưu trên máy này; dùng được ngoại tuyến.
@@ -40,25 +41,25 @@ class _ReachPageState extends ConsumerState<ReachPage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: ReachStrings.title,
+        title: context.l10n.settingsReachTitle,
         children: [
-          Text(ReachStrings.proposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-          const SmHead(ReachStrings.handHead),
-          Text(ReachStrings.handLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+          Text(context.l10n.settingsReachProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          SmHead(context.l10n.settingsReachHandHead),
+          Text(context.l10n.settingsReachHandLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
           const SizedBox(height: AppTokens.s3),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            SmChoice(key: const Key('reach-hand-R'), label: ReachStrings.right, selected: !p.leftHand, onTap: () {
+            SmChoice(key: const Key('reach-hand-R'), label: context.l10n.settingsReachRight, selected: !p.leftHand, onTap: () {
               n.changeReachHand('R');
               setState(() => _taps = []);
             }),
-            SmChoice(key: const Key('reach-hand-L'), label: ReachStrings.left, selected: p.leftHand, onTap: () {
+            SmChoice(key: const Key('reach-hand-L'), label: context.l10n.settingsReachLeft, selected: p.leftHand, onTap: () {
               n.changeReachHand('L');
               setState(() => _taps = []);
             }),
           ]),
-          const SmHead(ReachStrings.tapHead),
+          SmHead(context.l10n.settingsReachTapHead),
           Semantics(
-            label: ReachStrings.canvasLabel,
+            label: context.l10n.settingsReachCanvasLabel,
             child: LayoutBuilder(builder: (context, c) {
               final w = c.maxWidth.clamp(0.0, refW * 1.0);
               final s = w / refW;
@@ -94,59 +95,59 @@ class _ReachPageState extends ConsumerState<ReachPage> {
           ),
           const SizedBox(height: AppTokens.s3),
           Row(children: [
-            Semantics(liveRegion: true, child: Text(ReachStrings.count(_taps.length), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800))),
+            Semantics(liveRegion: true, child: Text(reachCount(_taps.length), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800))),
             const Spacer(),
           ]),
           const SizedBox(height: AppTokens.s2),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            PillButton(key: const Key('reach-undo'), label: ReachStrings.undo, kind: BtnKind.tonal, expand: false, onTap: _taps.isEmpty ? null : () => setState(() => _taps = _taps.sublist(0, _taps.length - 1))),
-            PillButton(key: const Key('reach-redo'), label: ReachStrings.redo, kind: BtnKind.outline, expand: false, onTap: _taps.isEmpty ? null : () => setState(() => _taps = [])),
+            PillButton(key: const Key('reach-undo'), label: context.l10n.settingsReachUndo, kind: BtnKind.tonal, expand: false, onTap: _taps.isEmpty ? null : () => setState(() => _taps = _taps.sublist(0, _taps.length - 1))),
+            PillButton(key: const Key('reach-redo'), label: context.l10n.settingsReachRedo, kind: BtnKind.outline, expand: false, onTap: _taps.isEmpty ? null : () => setState(() => _taps = [])),
           ]),
           const SizedBox(height: AppTokens.s3),
-          PillButton(key: const Key('reach-save'), label: ReachStrings.save, onTap: measured == null ? null : () => n.saveReachResult(hand: hand, thumbDp: measured)),
+          PillButton(key: const Key('reach-save'), label: context.l10n.settingsReachSave, onTap: measured == null ? null : () => n.saveReachResult(hand: hand, thumbDp: measured)),
           const SizedBox(height: AppTokens.s2),
-          PillButton(key: const Key('reach-sample'), label: ReachStrings.sample, kind: BtnKind.text, onTap: () => setState(() => _taps = averageHandTaps(hand))),
+          PillButton(key: const Key('reach-sample'), label: context.l10n.settingsReachSample, kind: BtnKind.text, onTap: () => setState(() => _taps = averageHandTaps(hand))),
           const SizedBox(height: AppTokens.s2),
-          Text(ReachStrings.privacy, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          Text(context.l10n.settingsReachPrivacy, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           if (thumb == null) ...[
             const SizedBox(height: AppTokens.s4),
             SmCard(key: const Key('reach-hint'), padding: const EdgeInsets.all(AppTokens.s4), children: [
-              Text(ReachStrings.hintTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
+              Text(context.l10n.settingsReachHintTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
               const SizedBox(height: AppTokens.s1),
-              Text(ReachStrings.hintText, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+              Text(context.l10n.settingsReachHintText, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
             ]),
           ] else ...[
-            const SmHead(ReachStrings.resultHead),
+            SmHead(context.l10n.settingsReachResultHead),
             SmCard(key: const Key('reach-result'), padding: const EdgeInsets.all(AppTokens.s4), children: [
-              Semantics(liveRegion: true, child: Text(ReachStrings.reach(thumb), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800))),
-              if (measured == null) Text(ReachStrings.savedHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+              Semantics(liveRegion: true, child: Text(context.l10n.settingsReachText(thumb), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800))),
+              if (measured == null) Text(context.l10n.settingsReachSavedHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
               const SizedBox(height: AppTokens.s3),
-              Text(ReachStrings.zoneHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+              Text(context.l10n.settingsReachZoneHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
               const SizedBox(height: AppTokens.s1),
-              for (final (label, z) in [(ReachStrings.toolbar, zone(lo.toolbar)), (ReachStrings.fab, zone([lo.fab])), (ReachStrings.nav, zone(lo.nav))])
+              for (final (label, z) in [(context.l10n.settingsReachToolbar, zone(lo.toolbar)), (context.l10n.settingsReachFab, zone([lo.fab])), (context.l10n.settingsReachNav, zone(lo.nav))])
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppTokens.s1),
                   child: Row(children: [
                     Container(width: AppTokens.s3, height: AppTokens.s3, decoration: BoxDecoration(color: zoneColor(z), shape: BoxShape.circle)),
                     const SizedBox(width: AppTokens.s2),
-                    Expanded(child: Text('$label: ${ReachStrings.zone(z)}', style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
+                    Expanded(child: Text('$label: ${context.l10n.settingsReachZoneText(z)}', style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
                   ]),
                 ),
               const SizedBox(height: AppTokens.s3),
-              Text(ReachStrings.suggestHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+              Text(context.l10n.settingsReachSuggestHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
               const SizedBox(height: AppTokens.s1),
-              if (sugg.isEmpty) Text(ReachStrings.noSuggest, key: const Key('reach-nosugg'), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
-              for (final sg in sugg) Text('• ${ReachStrings.suggestOneHand}', key: Key('reach-sugg-${sg.name}'), style: ts(t.ink, AppTokens.tSm, h: 1.4)),
+              if (sugg.isEmpty) Text(context.l10n.settingsReachNoSuggest, key: const Key('reach-nosugg'), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+              for (final sg in sugg) Text('• ${context.l10n.settingsReachSuggestOneHand}', key: Key('reach-sugg-${sg.name}'), style: ts(t.ink, AppTokens.tSm, h: 1.4)),
               if (sugg.isNotEmpty) ...[
                 const SizedBox(height: AppTokens.s3),
-                PillButton(key: const Key('reach-apply-all'), label: ReachStrings.applyAll, onTap: () => n.applyReachSuggestions(sugg, hand: hand)),
+                PillButton(key: const Key('reach-apply-all'), label: context.l10n.settingsReachApplyAll, onTap: () => n.applyReachSuggestions(sugg, hand: hand)),
               ],
               const SizedBox(height: AppTokens.s2),
-              PillButton(key: const Key('reach-studio'), label: ReachStrings.studio, kind: BtnKind.text, onTap: () => context.push('/settings/studio')),
+              PillButton(key: const Key('reach-studio'), label: context.l10n.settingsReachStudio, kind: BtnKind.text, onTap: () => context.push('/settings/studio')),
             ]),
           ],
           const SizedBox(height: AppTokens.s5),
-          PillButton(key: const Key('reach-reset'), label: ReachStrings.reset, kind: BtnKind.outline, onTap: () {
+          PillButton(key: const Key('reach-reset'), label: context.l10n.settingsReachReset, kind: BtnKind.outline, onTap: () {
             n.resetReachAll();
             setState(() => _taps = []);
           }),

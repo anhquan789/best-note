@@ -2901,4 +2901,811 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get roleNameViewer => '閲覧者';
+
+  @override
+  String get settingsOfflineBanner =>
+      'オフライン — 端末内の設定は引き続き使えます。接続が必要な項目はその旨が表示されます';
+
+  @override
+  String get settingsClearSearch => '検索をクリア';
+
+  @override
+  String get settingsSignedOutTitle => 'サインインしていません';
+
+  @override
+  String get settingsSignedOutText =>
+      '言語、外観、ポリシー、サポートのみ利用できます。すべての設定を使うにはサインインしてください。';
+
+  @override
+  String get settingsSignIn => 'サインイン';
+
+  @override
+  String get settingsQuick => 'クイック設定';
+
+  @override
+  String get settingsQuickLargeText => '大きい文字';
+
+  @override
+  String get settingsQuickDark => 'ダーク';
+
+  @override
+  String get settingsQuickPlan => 'プラン';
+
+  @override
+  String get settingsQuickExport => 'データをエクスポート';
+
+  @override
+  String get settingsAllSettings => 'すべての設定';
+
+  @override
+  String get settingsSyncTitle => '同期';
+
+  @override
+  String get settingsSynced => '同期済み 14:32';
+
+  @override
+  String get settingsSyncOffline => 'オフライン · 3件保留';
+
+  @override
+  String get settingsYourAccount => 'あなたのアカウント';
+
+  @override
+  String get settingsSignOut => 'サインアウト';
+
+  @override
+  String get settingsDeleteAccount => 'アカウントを削除';
+
+  @override
+  String get settingsSoon => 'この画面は次のステップで追加されます';
+
+  @override
+  String get settingsNoResultTitle => '一致する設定がありません';
+
+  @override
+  String get settingsNoResultText => '別の言葉をお試しください。例:「言語」「プラン」「ダーク」。';
+
+  @override
+  String get settingsOpenHelp => 'ヘルプを開く';
+
+  @override
+  String get settingsThemeSystem => 'システムに合わせる';
+
+  @override
+  String get settingsThemeLight => 'ライト';
+
+  @override
+  String get settingsThemeDark => 'ダーク';
+
+  @override
+  String get settingsVersion => '1.0.0';
+
+  @override
+  String get settingsA11yHead => 'アクセシビリティ';
+
+  @override
+  String get settingsA11yMotion => 'モーションを減らす';
+
+  @override
+  String get settingsA11yMotionHint => '画面遷移とエフェクトをオフにします。端末の設定に加えて適用されます。';
+
+  @override
+  String get settingsA11yBold => '太字';
+
+  @override
+  String get settingsA11yBoldHint => '文字を太くして読みやすくします。端末の設定に加えて適用されます。';
+
+  @override
+  String get settingsTextTitle => '文字サイズとアクセシビリティ';
+
+  @override
+  String get settingsTextLead =>
+      'ドラッグしてプレビューし、離すとアプリ全体に適用されます。この設定は端末に保存され、オフラインでも使えます。';
+
+  @override
+  String get settingsTextLabel => '文字サイズ';
+
+  @override
+  String get settingsTextUseSystem => 'システムに合わせる';
+
+  @override
+  String get settingsTextDefault => '標準';
+
+  @override
+  String get settingsTextMax => '最大200%';
+
+  @override
+  String get settingsTextSliderLabel => '文字サイズ（パーセント）';
+
+  @override
+  String get settingsTextPreviewTitle => 'ノートのプレビュー';
+
+  @override
+  String get settingsTextTierSmall => '標準より小さい — 文字が小さく、多くの内容が表示されます。';
+
+  @override
+  String get settingsTextTierNormal => 'アプリの標準サイズに近いです。';
+
+  @override
+  String get settingsTextTierLarge => '大 — 読みやすく、一部の行は折り返されます。';
+
+  @override
+  String get settingsTextTierHuge => '特大 — 多くの画面で折り返しが増え、スクロールが長くなります。';
+
+  @override
+  String get settingsTextOffline => 'オフライン — ここにある設定はすべて端末内のもので、引き続き使えます';
+
+  @override
+  String get settingsTextPreviewNoteTitle => '第4四半期の計画会議';
+
+  @override
+  String get settingsTextPreviewBody =>
+      '目標: 12/15までにベータ版をリリース。田中さん：オフラインでも使えることが最重要。';
+
+  @override
+  String get settingsTextPreviewTask => 'Linhとベータ版の範囲を確定する';
+
+  @override
+  String get settingsTextPreviewTagA => '計画';
+
+  @override
+  String get settingsTextPreviewTagB => '設計';
+
+  @override
+  String get settingsTextPreviewSave => '下書きを保存';
+
+  @override
+  String get settingsTextPreviewShare => '共有';
+
+  @override
+  String get settingsUsageTitle => 'プライバシー';
+
+  @override
+  String get settingsUsageShare => '匿名の利用データを共有';
+
+  @override
+  String get settingsUsageShareOn => 'オン: 開いた画面、タップしたボタン、端末モデル、匿名IDのみ送信されます。';
+
+  @override
+  String get settingsUsageShareOff => 'オフ: アプリは何も送信しません。';
+
+  @override
+  String get settingsUsageCrash => 'クラッシュを報告';
+
+  @override
+  String get settingsUsageCrashSub => 'ノートの内容は含まれません。利用データの共有をオンにする必要があります。';
+
+  @override
+  String get settingsUsageHistory => '選択の履歴';
+
+  @override
+  String get settingsUsageHistoryEmpty => 'まだ選択していません。';
+
+  @override
+  String get settingsUsageMore => '詳しく見る';
+
+  @override
+  String get settingsUsagePolicy => 'プライバシーポリシー';
+
+  @override
+  String get settingsUsageFoot =>
+      'この選択は端末に適用され、サインインは不要です。オフラインでも変更でき、すぐに反映されます。';
+
+  @override
+  String get settingsAboutName => 'Team Calendar Notes';
+
+  @override
+  String get settingsAboutVersion => 'バージョン';
+
+  @override
+  String get settingsWhatsNewTitle => '新機能';
+
+  @override
+  String get settingsWhatsNewCurrent => '使用中';
+
+  @override
+  String get settingsNotifTitle => '通知';
+
+  @override
+  String get settingsNotifEvents => '予定';
+
+  @override
+  String get settingsNotifCollab => 'コラボレーション';
+
+  @override
+  String get settingsNotifQuiet => 'おやすみ時間';
+
+  @override
+  String get settingsNotifInvited => '予定への招待';
+
+  @override
+  String get settingsNotifInvitedSub => '予定名、あなたのタイムゾーンでの時刻、招待した人';
+
+  @override
+  String get settingsNotifChanged => '予定の時間変更またはキャンセル';
+
+  @override
+  String get settingsNotifChangedSub => '旧時刻 → 新時刻、またはキャンセルのお知らせ';
+
+  @override
+  String get settingsNotifReminder => '予定前のリマインダー';
+
+  @override
+  String get settingsNotifReminderSub => '選んだタイミングでお知らせします。オフラインでも動作します';
+
+  @override
+  String get settingsNotifMention => '@メンションされたとき';
+
+  @override
+  String get settingsNotifMentionSub => 'コメントに直接移動します';
+
+  @override
+  String get settingsNotifTask => 'タスクの割り当て';
+
+  @override
+  String get settingsNotifTaskSub => '割り当てた人、内容、期限';
+
+  @override
+  String get settingsNotifReply => 'あなたのコメントへの返信';
+
+  @override
+  String get settingsNotifReplySub => 'まとめて通知し、邪魔にならないようにします';
+
+  @override
+  String get settingsNotifQuietTitle => '音もバイブレーションもなし';
+
+  @override
+  String get settingsNotifQuietSub => '通知は引き続きリストに入ります';
+
+  @override
+  String get settingsNotifQuietFrom => '開始';
+
+  @override
+  String get settingsNotifQuietTo => '終了';
+
+  @override
+  String get settingsNotifFoot =>
+      'この選択はこの端末に保存されます。アカウントを接続すると、設定はすべての端末に適用されます。';
+
+  @override
+  String get settingsNotifPermOn => 'この端末ではオン';
+
+  @override
+  String get settingsNotifPermOnSub => '下で種類ごとに管理できます。';
+
+  @override
+  String get settingsNotifPermOff => 'この端末では通知がオフです';
+
+  @override
+  String get settingsNotifPermOffSub => 'アプリは通知を画面に表示できません。リストでは引き続き確認できます。';
+
+  @override
+  String get settingsNotifPermUnknown => '通知の許可がありません';
+
+  @override
+  String get settingsNotifPermHow => 'オンに戻す方法を見る';
+
+  @override
+  String get settingsNotifPermEnable => '通知をオンにする';
+
+  @override
+  String get settingsNotifPermGuide => '3ステップのガイド';
+
+  @override
+  String get settingsNotifPermUnavailable =>
+      'このバージョンではシステム通知は利用できません。リマインダーはアプリ内に記録されます。';
+
+  @override
+  String get settingsSyncLead =>
+      'アプリが変更を送受信するタイミングを決めます。どれを選んでも、変更は送信できるまで端末に保持され、失われることはありません。';
+
+  @override
+  String get settingsSyncWhen => '同期するタイミング';
+
+  @override
+  String get settingsSyncWifiOnly => 'Wi-Fiでのみ同期';
+
+  @override
+  String get settingsSyncWifiOnlySub => 'モバイルデータ通信では、すべての変更を保持してWi-Fiを待ちます。';
+
+  @override
+  String get settingsSyncLowData => 'モバイルデータを節約';
+
+  @override
+  String get settingsSyncLowDataSub => 'テキストはすぐに送信し、写真や大きなファイルはWi-Fiを待ちます。';
+
+  @override
+  String get settingsSyncPause => '1時間一時停止';
+
+  @override
+  String get settingsSyncPauseHint => 'しばらく静かにしたいとき（通話中など）に。変更は保持されます。';
+
+  @override
+  String get settingsSyncPausedTitle => '同期は一時停止中です';
+
+  @override
+  String get settingsSyncPausedSub => '変更は端末に保持され、再開時に送信されます。';
+
+  @override
+  String get settingsSyncResume => '今すぐ再開';
+
+  @override
+  String get settingsSyncRules => '適用中のルール';
+
+  @override
+  String get settingsSyncNetWifi => 'Wi-Fi';
+
+  @override
+  String get settingsSyncNetCellular => 'モバイルデータ';
+
+  @override
+  String get settingsSyncNetNone => '接続なし';
+
+  @override
+  String get settingsSyncRuleWifi => 'すべてをすぐに送受信します。';
+
+  @override
+  String get settingsSyncRuleCellularNormal => '通常どおり送受信します（モバイルデータを使用）。';
+
+  @override
+  String get settingsSyncRuleCellularLow =>
+      'データ節約: テキストはすぐに送信し、写真や大きなファイルはWi-Fiを待ちます。';
+
+  @override
+  String get settingsSyncRuleCellularWifiOnly =>
+      'Wi-Fiのみがオン: すべての変更を保持してWi-Fiを待ちます。';
+
+  @override
+  String get settingsSyncRuleNone => '端末に保持し、接続されたら自動的に送信します。';
+
+  @override
+  String get settingsSyncRelated => '関連';
+
+  @override
+  String get settingsSyncCenter => '同期センター';
+
+  @override
+  String get settingsCalTitle => 'カレンダー設定';
+
+  @override
+  String get settingsCalNewEvents => '新しい予定';
+
+  @override
+  String get settingsCalDuration => '既定の長さ';
+
+  @override
+  String get settingsCalDurationHint => '終了時刻を選ばずに予定をすばやく作成するときに使われます。';
+
+  @override
+  String get settingsCalDisplay => '表示';
+
+  @override
+  String get settingsCalWeekNum => '週番号を表示';
+
+  @override
+  String get settingsCalWeekNumHint => '月カレンダーの左にISO週番号の列を追加します。';
+
+  @override
+  String get settingsStorageTitle => '端末のストレージ';
+
+  @override
+  String get settingsStorageTotal => 'この端末のデータベース';
+
+  @override
+  String get settingsStorageKinds => 'データの種類';
+
+  @override
+  String get settingsStorageNotes => 'ノート';
+
+  @override
+  String get settingsStorageTrashed => 'ゴミ箱のノート';
+
+  @override
+  String get settingsStorageEvents => '予定';
+
+  @override
+  String get settingsStorageTasks => 'タスク';
+
+  @override
+  String get settingsStoragePending => '未同期の変更';
+
+  @override
+  String get settingsStorageNoCache =>
+      'このバージョンには写真、添付ファイル、キャッシュがまだないため、削除するものはありません。';
+
+  @override
+  String get settingsStorageError => 'ストレージ使用量を読み取れませんでした。後でもう一度お試しください。';
+
+  @override
+  String get settingsStorageRetry => '再試行';
+
+  @override
+  String get settingsAccountTitle => 'アカウントとサインイン';
+
+  @override
+  String get settingsAccountSignedOut => 'サインインしていません。';
+
+  @override
+  String get settingsAccountViaGoogle => 'Googleでサインイン中';
+
+  @override
+  String get settingsAccountViaApple => 'Appleでサインイン中';
+
+  @override
+  String get settingsAccountNoPassword =>
+      'GoogleまたはAppleでサインインしているため、変更できる別のパスワードはありません。';
+
+  @override
+  String get settingsRegionTitle => '言語と地域';
+
+  @override
+  String get settingsRegionLanguage => '表示言語';
+
+  @override
+  String get settingsRegionFirstDay => '週の開始日';
+
+  @override
+  String get settingsRegionAuto => '言語に合わせる';
+
+  @override
+  String get settingsRegionMonday => '月曜日';
+
+  @override
+  String get settingsRegionSunday => '日曜日';
+
+  @override
+  String get settingsRegionSaturday => '土曜日';
+
+  @override
+  String get settingsRegionTimeFormat => '時刻の形式';
+
+  @override
+  String get settingsRegionTime24 => '24時間';
+
+  @override
+  String get settingsRegionTime12 => '12時間';
+
+  @override
+  String get settingsRegionExample => '例:';
+
+  @override
+  String get settingsRegionNote =>
+      'すべてのカレンダー画面（月・週・日）に適用されます。予定は元のタイムゾーンで保存され、この設定を変えても予定の時刻は変わりません。';
+
+  @override
+  String get settingsLockTitle => 'アプリロック';
+
+  @override
+  String get settingsLockSwitch => 'アプリロック';
+
+  @override
+  String get settingsLockSwitchSub => 'アプリを開くときにFace ID、指紋、または端末のパスコードを求めます。';
+
+  @override
+  String get settingsLockWhen => '再ロックまでの時間';
+
+  @override
+  String get settingsLockAuthFailed => '認証に失敗しました。アプリロックは変更されていません。';
+
+  @override
+  String get settingsLockUnavailable => 'このバージョンではアプリロックは利用できません。';
+
+  @override
+  String get settingsLockLimitsTitle => '制限を知っておきましょう';
+
+  @override
+  String get settingsAppearanceTitle => '外観';
+
+  @override
+  String get settingsAppearanceLead =>
+      'カードをタップするとすぐに変更されます。選択はアプリを再起動しても保持されます。';
+
+  @override
+  String get settingsAppearanceOffline => 'オフライン — 外観の変更はすぐに反映されます';
+
+  @override
+  String get settingsStatusTitle => '情報は色だけで伝えません';
+
+  @override
+  String get settingsStatusSynced => '同期済み';
+
+  @override
+  String get settingsStatusOffline => 'オフライン';
+
+  @override
+  String get settingsStatusError => '同期エラー';
+
+  @override
+  String get settingsStatusSyncing => '同期中';
+
+  @override
+  String get settingsStatusNote =>
+      'ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします（NFR-020）。状態には常にアイコンと文字が付きます（NFR-022）。';
+
+  @override
+  String get settingsSystemLanguage => '端末の言語に合わせる';
+
+  @override
+  String get settingsReachTitle => '親指の届く範囲';
+
+  @override
+  String get settingsReachProposal => '提案 CS-04 · CS-03 — G1（GQ-33）でオーナーの承認待ち';
+
+  @override
+  String get settingsReachHandHead => '1 · どちらの手で持ちますか？';
+
+  @override
+  String get settingsReachHandLead =>
+      'いつもどおりに持ち、親指だけを使ってください。手を変えると最初から測り直します。';
+
+  @override
+  String get settingsReachRight => '右手';
+
+  @override
+  String get settingsReachLeft => '左手';
+
+  @override
+  String get settingsReachTapHead => '2 · いちばん遠い点をタップ';
+
+  @override
+  String get settingsReachCanvasLabel => 'いちばん遠い点をタップするための、実寸比のスマートフォン枠';
+
+  @override
+  String get settingsReachUndo => '最後のタップを取り消す';
+
+  @override
+  String get settingsReachRedo => 'やり直す';
+
+  @override
+  String get settingsReachSave => '完了して結果を保存';
+
+  @override
+  String get settingsReachSample => '測りたくない場合は平均的な手のサイズを使う';
+
+  @override
+  String get settingsReachPrivacy => '結果はこの端末にのみ保存され、送信も他の端末への同期もされません。';
+
+  @override
+  String get settingsReachHintTitle => '提案を見るには3か所以上タップしてください';
+
+  @override
+  String get settingsReachHintText => '端の近く、中央、上の方など、いろいろな方向をタップしてください。';
+
+  @override
+  String get settingsReachResultHead => '3 · 結果と提案';
+
+  @override
+  String get settingsReachSaved => 'この端末の測定結果を保存しました。';
+
+  @override
+  String get settingsReachSavedHint => '保存した結果を使用中です。もう一度タップすると測り直します。';
+
+  @override
+  String get settingsReachZoneHead => 'アプリの主な操作部';
+
+  @override
+  String get settingsReachToolbar => 'ツールバー';
+
+  @override
+  String get settingsReachFab => '＋ボタン';
+
+  @override
+  String get settingsReachNav => 'ナビゲーションバー';
+
+  @override
+  String get settingsReachSuggestHead => 'あなたの手への提案';
+
+  @override
+  String get settingsReachSuggestOneHand => 'ツールバーを下に移動（片手モード）';
+
+  @override
+  String get settingsReachNoSuggest => '主な操作部はすべて届く範囲にあり、変更の必要はありません。';
+
+  @override
+  String get settingsReachApplyAll => 'すべての提案を適用';
+
+  @override
+  String get settingsReachStudio => 'スタジオで微調整';
+
+  @override
+  String get settingsReachReset => '既定を使う（測定結果を削除）';
+
+  @override
+  String get settingsReachResetDone => '測定結果を削除しました。';
+
+  @override
+  String get editSimImeTitle => 'ベトナム語と日本語の入力を試す';
+
+  @override
+  String get editSimImeOffline => 'オフライン — 入力はオンラインのときと同じように動作します';
+
+  @override
+  String get editSimImeLead =>
+      'キーボードでTelex/VNIまたは日本語を有効にし、欄をタップしていつもどおり入力してください。変換中の文字には下線が付き、下のログに入力方式による変更が記録されます。';
+
+  @override
+  String get editSimImeFieldLabel => '入力テスト欄';
+
+  @override
+  String get editSimImeHint => 'ここに入力して試す';
+
+  @override
+  String get editSimImeViewerOnly => '閲覧のみの権限のため、この欄ではキーボードが開きません（ノートと同じです）。';
+
+  @override
+  String get editSimImeInsert => 'Linhが前に割り込んで入力';
+
+  @override
+  String get editSimImeInsertText => 'Linh: ';
+
+  @override
+  String get editSimImeClear => 'ログを消去';
+
+  @override
+  String get editSimImeLogHead => '入力方式のログ';
+
+  @override
+  String get editSimImeLogEmpty => 'まだイベントはありません。入力して確認してください。';
+
+  @override
+  String get editSimImeDone => '変換が完了し、文字が確定しました';
+
+  @override
+  String get editSimImeDeferred => 'Linhの編集は変換中の範囲に触れるため保留されました';
+
+  @override
+  String get editSimImeApplied => 'Linhが前に文字を挿入しました。変換中の範囲は変わりません';
+
+  @override
+  String get editSimImeNote =>
+      'チームメイトが変換中の部分の直前または直後を編集しても、下線部分は位置が変わらず、切れたり挿入と混ざったりしません。変換中は、アプリは自動整形、自動保存、元に戻す操作の分割を行いません。';
+
+  @override
+  String get editSimMergeTitle => 'オフライン編集とマージを試す';
+
+  @override
+  String get editSimMergeOffline => 'オフライン — 変更は端末に保存され、オンラインになるとマージされます';
+
+  @override
+  String get editSimMergeLead =>
+      'シナリオを選んでください: あなたとLinhがオフライン中に同じノートを編集し、再接続するとアプリがブロックごとにマージします。どちらの文字も失われません。';
+
+  @override
+  String get editSimMergeBaseHead => 'オフラインになったときの元の内容';
+
+  @override
+  String get editSimMergeScenarioDiff => '異なる2つのブロックを編集';
+
+  @override
+  String get editSimMergeScenarioSame => '同じブロックを編集';
+
+  @override
+  String get editSimMergeMineHead => 'あなたの端末';
+
+  @override
+  String get editSimMergeTheirsHead => 'Linhの端末';
+
+  @override
+  String get editSimMergeQueue => 'キュー: マージ待ちの変更が1件';
+
+  @override
+  String get editSimMergeOnline => 'オンライン — マージ';
+
+  @override
+  String get editSimMergeConflictHead => '両方が同じ箇所を編集しました';
+
+  @override
+  String get editSimMergeConflictText =>
+      'このブロックで残す版を選んでください。「両方残す」を選ぶと何も失われません。';
+
+  @override
+  String get editSimMergeKeepMine => '自分の版を残す';
+
+  @override
+  String get editSimMergeKeepTheirs => 'Linhの版を残す';
+
+  @override
+  String get editSimMergeKeepBoth => '両方残す';
+
+  @override
+  String get editSimMergeApply => 'マージを完了';
+
+  @override
+  String get editSimMergedHead => 'マージ済みの版 — 失われた文字はありません';
+
+  @override
+  String get editSimMergeAgain => '最初からやり直す';
+
+  @override
+  String get editSimMergeIdle => '上のシナリオを選んで開始してください。';
+
+  @override
+  String get editSimBlockMine => 'あなたの';
+
+  @override
+  String get editSimBlockTheirs => 'Linhの';
+
+  @override
+  String settingsTextSourceSystem(int p) {
+    return '端末の文字サイズに従っています（$p%）。';
+  }
+
+  @override
+  String settingsTextSourceCustom(int p) {
+    return '独自のサイズで、端末の文字サイズを上書きしています（端末は$p%）。';
+  }
+
+  @override
+  String get settingsUsageOn => 'オン';
+
+  @override
+  String get settingsUsageOff => 'オフ';
+
+  @override
+  String settingsUsageHistoryLine(String when, String share, String crash) {
+    return '$when · 共有 $share · クラッシュ報告 $crash';
+  }
+
+  @override
+  String settingsCalMinutes(int m) {
+    return '$m分';
+  }
+
+  @override
+  String settingsCalHours(int h) {
+    return '$h時間';
+  }
+
+  @override
+  String settingsCalHoursMinutes(int h, int m) {
+    return '$h時間$m分';
+  }
+
+  @override
+  String get settingsLockLimit1 => 'この端末でアプリを隠すだけで、データは暗号化されません。';
+
+  @override
+  String get settingsLockLimit2 => 'スマートフォンの画面ロックの代わりにはなりません。両方を使ってください。';
+
+  @override
+  String get settingsLockLimit3 => '設定は端末ごとに独立しており、他の端末には影響しません。';
+
+  @override
+  String get settingsLockLimit4 => 'アプリスイッチャーでは内容が隠されます。';
+
+  @override
+  String settingsReachReach(int dp, String cm) {
+    return 'あなたの届く範囲: 約$dp dp（≈ $cm cm）';
+  }
+
+  @override
+  String get settingsReachZoneGreen => '緑（簡単）';
+
+  @override
+  String get settingsReachZoneYellow => '黄（やや伸ばす）';
+
+  @override
+  String get settingsReachZoneRed => '赤（難しい）';
+
+  @override
+  String editSimImeComposing(int a, int b) {
+    return '変換中 [$a–$b]';
+  }
+
+  @override
+  String get editSimMergedAutoNone => '自動マージは不要です。';
+
+  @override
+  String editSimMergedAuto(int n) {
+    return '片方だけが編集した$nブロックを自動で統合しました。';
+  }
+
+  @override
+  String settingsAboutReport(
+    String name,
+    String label,
+    String build,
+    String platform,
+  ) {
+    return '$name $label\nビルド: $build\nプラットフォーム: $platform';
+  }
 }

@@ -9,8 +9,8 @@ import '../../data/settings/setup_flow.dart';
 import 'prefs_widgets.dart';
 import 'settings_more2_strings.dart';
 import 'settings_more_widgets.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 const _textChoices = [100, 115, 130, 150];
 
@@ -40,7 +40,7 @@ class _SetupPageState extends ConsumerState<SetupPage> {
     final n = ref.read(scopedSettingsProvider.notifier);
     final step = _step;
 
-    String langName(LanguageChoice c) => switch (c) { LanguageChoice.system => SettingsStrings.systemLanguage, LanguageChoice.vi => 'Tiếng Việt', LanguageChoice.en => 'English', LanguageChoice.ja => '日本語' };
+    String langName(LanguageChoice c) => switch (c) { LanguageChoice.system => context.l10n.settingsSystemLanguage, LanguageChoice.vi => 'Tiếng Việt', LanguageChoice.en => 'English', LanguageChoice.ja => '日本語' };
     String themeName(ThemeMode m) => switch (m) { ThemeMode.system => More2Strings.themeSystem, ThemeMode.light => More2Strings.themeLight, ThemeMode.dark => More2Strings.themeDark };
 
     Widget stepBody(SetupStep s) => switch (s) {

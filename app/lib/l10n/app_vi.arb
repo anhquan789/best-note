@@ -1614,5 +1614,353 @@
   "roleNameAdmin": "Quản trị viên",
   "roleNameEditor": "Người chỉnh sửa",
   "roleNameCommenter": "Người bình luận",
-  "roleNameViewer": "Người xem"
+  "roleNameViewer": "Người xem",
+  "settingsOfflineBanner": "Ngoại tuyến — cài đặt trên máy vẫn dùng được, mục cần mạng sẽ báo rõ",
+  "settingsClearSearch": "Xóa tìm kiếm",
+  "settingsSignedOutTitle": "Bạn chưa đăng nhập",
+  "settingsSignedOutText": "Chỉ có Ngôn ngữ, Giao diện, Chính sách và Hỗ trợ. Đăng nhập để dùng đủ cài đặt.",
+  "settingsSignIn": "Đăng nhập",
+  "settingsQuick": "Cài đặt nhanh",
+  "settingsQuickLargeText": "Chữ lớn",
+  "settingsQuickDark": "Tối",
+  "settingsQuickPlan": "Gói",
+  "settingsQuickExport": "Xuất dữ liệu",
+  "settingsAllSettings": "Mọi cài đặt",
+  "settingsSyncTitle": "Đồng bộ",
+  "settingsSynced": "Đã đồng bộ 14:32",
+  "settingsSyncOffline": "Ngoại tuyến · 3 chờ",
+  "settingsYourAccount": "Tài khoản của bạn",
+  "settingsSignOut": "Đăng xuất",
+  "settingsDeleteAccount": "Xóa tài khoản",
+  "settingsSoon": "Màn này sẽ có ở bước sau",
+  "settingsNoResultTitle": "Không thấy cài đặt phù hợp",
+  "settingsNoResultText": "Thử từ khác, ví dụ “ngôn ngữ”, “gói”, “tối”.",
+  "settingsOpenHelp": "Mở Trợ giúp",
+  "settingsThemeSystem": "Theo hệ thống",
+  "settingsThemeLight": "Sáng",
+  "settingsThemeDark": "Tối",
+  "settingsVersion": "1.0.0",
+  "settingsA11yHead": "Trợ năng",
+  "settingsA11yMotion": "Giảm chuyển động",
+  "settingsA11yMotionHint": "Tắt hoạt ảnh chuyển màn hình và hiệu ứng. Cộng với cài đặt của máy.",
+  "settingsA11yBold": "Chữ đậm",
+  "settingsA11yBoldHint": "Làm đậm chữ cho dễ đọc. Cộng với cài đặt của máy.",
+  "settingsTextTitle": "Cỡ chữ và trợ năng",
+  "settingsTextLead": "Kéo để xem trước, nhả tay để áp dụng cho cả app. Cài đặt này nằm trên máy, dùng được cả khi ngoại tuyến.",
+  "settingsTextLabel": "Cỡ chữ",
+  "settingsTextUseSystem": "Theo hệ thống",
+  "settingsTextDefault": "Chuẩn",
+  "settingsTextMax": "Tối đa 200%",
+  "settingsTextSliderLabel": "Cỡ chữ, phần trăm",
+  "settingsTextPreviewTitle": "Xem trước một ghi chú",
+  "settingsTextTierSmall": "Nhỏ hơn chuẩn — chữ gọn hơn, hiện được nhiều nội dung hơn.",
+  "settingsTextTierNormal": "Gần cỡ chuẩn của app.",
+  "settingsTextTierLarge": "Lớn — dễ đọc hơn, một số dòng sẽ xuống dòng.",
+  "settingsTextTierHuge": "Rất lớn — nhiều màn sẽ xuống dòng và cuộn dài hơn.",
+  "settingsTextOffline": "Ngoại tuyến — mọi cài đặt ở đây là cục bộ, vẫn dùng được",
+  "settingsTextPreviewNoteTitle": "Họp kế hoạch quý 4",
+  "settingsTextPreviewBody": "Mục tiêu: ra bản beta trước 15/12. 田中さん：オフラインでも使えることが最重要。",
+  "settingsTextPreviewTask": "Chốt phạm vi bản beta cùng Linh",
+  "settingsTextPreviewTagA": "kế-hoạch",
+  "settingsTextPreviewTagB": "設計",
+  "settingsTextPreviewSave": "Lưu nháp",
+  "settingsTextPreviewShare": "Chia sẻ",
+  "settingsUsageTitle": "Quyền riêng tư",
+  "settingsUsageShare": "Chia sẻ dữ liệu sử dụng ẩn danh",
+  "settingsUsageShareOn": "Đang bật: chỉ gửi màn hình bạn mở, nút bạn chạm, mẫu máy và mã ẩn danh.",
+  "settingsUsageShareOff": "Đang tắt: app không gửi gì cả.",
+  "settingsUsageCrash": "Báo lỗi khi app gặp sự cố",
+  "settingsUsageCrashSub": "Không chứa nội dung ghi chú. Cần bật chia sẻ dữ liệu.",
+  "settingsUsageHistory": "Lịch sử lựa chọn",
+  "settingsUsageHistoryEmpty": "Bạn chưa chọn lần nào.",
+  "settingsUsageMore": "Tìm hiểu thêm",
+  "settingsUsagePolicy": "Chính sách quyền riêng tư",
+  "settingsUsageFoot": "Lựa chọn này áp dụng cho thiết bị, không cần đăng nhập. Ngoại tuyến vẫn đổi được và có hiệu lực ngay.",
+  "settingsAboutName": "Team Calendar Notes",
+  "settingsAboutVersion": "Phiên bản",
+  "settingsWhatsNewTitle": "Có gì mới",
+  "settingsWhatsNewCurrent": "Bạn đang dùng",
+  "settingsNotifTitle": "Thông báo",
+  "settingsNotifEvents": "Sự kiện",
+  "settingsNotifCollab": "Cộng tác",
+  "settingsNotifQuiet": "Giờ yên lặng",
+  "settingsNotifInvited": "Được mời vào sự kiện",
+  "settingsNotifInvitedSub": "Tên sự kiện, giờ theo múi giờ của bạn, người mời",
+  "settingsNotifChanged": "Sự kiện đổi giờ hoặc bị hủy",
+  "settingsNotifChangedSub": "Giờ cũ → giờ mới, hoặc báo hủy",
+  "settingsNotifReminder": "Lời nhắc trước sự kiện",
+  "settingsNotifReminderSub": "Nhắc theo mốc bạn chọn, cả khi ngoại tuyến",
+  "settingsNotifMention": "Được @nhắc đến",
+  "settingsNotifMentionSub": "Mở thẳng đúng bình luận",
+  "settingsNotifTask": "Được giao công việc",
+  "settingsNotifTaskSub": "Người giao, nội dung và hạn",
+  "settingsNotifReply": "Trả lời bình luận của bạn",
+  "settingsNotifReplySub": "Gộp lại để không bị làm phiền",
+  "settingsNotifQuietTitle": "Không âm thanh, không rung",
+  "settingsNotifQuietSub": "Thông báo vẫn vào danh sách",
+  "settingsNotifQuietFrom": "Từ",
+  "settingsNotifQuietTo": "Đến",
+  "settingsNotifFoot": "Lựa chọn lưu trên máy này. Khi nối tài khoản, cài đặt sẽ áp dụng cho mọi thiết bị của bạn.",
+  "settingsNotifPermOn": "Đang bật trên máy này",
+  "settingsNotifPermOnSub": "Bạn quản lý từng loại bên dưới.",
+  "settingsNotifPermOff": "Thông báo đang tắt trên máy này",
+  "settingsNotifPermOffSub": "App chưa đẩy được thông báo lên màn hình. Bạn vẫn thấy chúng trong danh sách.",
+  "settingsNotifPermUnknown": "Chưa cấp quyền thông báo",
+  "settingsNotifPermHow": "Xem cách bật lại",
+  "settingsNotifPermEnable": "Bật thông báo",
+  "settingsNotifPermGuide": "Hướng dẫn 3 bước",
+  "settingsNotifPermUnavailable": "Thông báo hệ điều hành chưa khả dụng ở bản này. Lời nhắc vẫn được ghi trong app.",
+  "settingsSyncLead": "Quyết định khi nào app gửi và nhận thay đổi. Dù chọn gì, thay đổi của bạn luôn được giữ trên máy cho tới khi gửi được: không bao giờ mất.",
+  "settingsSyncWhen": "Khi nào đồng bộ",
+  "settingsSyncWifiOnly": "Chỉ đồng bộ qua Wi-Fi",
+  "settingsSyncWifiOnlySub": "Trên mạng di động, giữ lại mọi thay đổi và chờ Wi-Fi.",
+  "settingsSyncLowData": "Tiết kiệm dữ liệu di động",
+  "settingsSyncLowDataSub": "Gửi chữ ngay; ảnh và tệp lớn chờ Wi-Fi.",
+  "settingsSyncPause": "Tạm dừng 1 giờ",
+  "settingsSyncPauseHint": "Cần yên tĩnh một lúc, ví dụ đang họp qua điện thoại? Thay đổi vẫn được giữ.",
+  "settingsSyncPausedTitle": "Đang tạm dừng đồng bộ",
+  "settingsSyncPausedSub": "Thay đổi vẫn được giữ trên máy và sẽ gửi khi tiếp tục.",
+  "settingsSyncResume": "Tiếp tục ngay",
+  "settingsSyncRules": "Quy tắc đang áp dụng",
+  "settingsSyncNetWifi": "Wi-Fi",
+  "settingsSyncNetCellular": "Mạng di động",
+  "settingsSyncNetNone": "Không có mạng",
+  "settingsSyncRuleWifi": "Gửi và nhận mọi thứ ngay.",
+  "settingsSyncRuleCellularNormal": "Gửi và nhận bình thường (tốn dữ liệu di động).",
+  "settingsSyncRuleCellularLow": "Tiết kiệm dữ liệu: gửi chữ ngay; ảnh và tệp lớn chờ Wi-Fi.",
+  "settingsSyncRuleCellularWifiOnly": "Chỉ Wi-Fi đang bật: giữ lại mọi thay đổi, chờ Wi-Fi.",
+  "settingsSyncRuleNone": "Giữ lại trên máy, tự gửi khi có mạng.",
+  "settingsSyncRelated": "Liên quan",
+  "settingsSyncCenter": "Trung tâm đồng bộ",
+  "settingsCalTitle": "Cài đặt lịch",
+  "settingsCalNewEvents": "Sự kiện mới",
+  "settingsCalDuration": "Thời lượng mặc định",
+  "settingsCalDurationHint": "Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.",
+  "settingsCalDisplay": "Hiển thị",
+  "settingsCalWeekNum": "Hiện số tuần",
+  "settingsCalWeekNumHint": "Thêm cột số tuần (theo ISO) bên trái lịch tháng.",
+  "settingsStorageTitle": "Dung lượng trên máy",
+  "settingsStorageTotal": "Cơ sở dữ liệu trên máy này",
+  "settingsStorageKinds": "Loại dữ liệu",
+  "settingsStorageNotes": "Ghi chú",
+  "settingsStorageTrashed": "Ghi chú trong thùng rác",
+  "settingsStorageEvents": "Sự kiện",
+  "settingsStorageTasks": "Việc",
+  "settingsStoragePending": "Thay đổi chưa đồng bộ",
+  "settingsStorageNoCache": "Ảnh, tệp đính kèm và bộ nhớ đệm chưa có ở bản này nên chưa có gì để xóa.",
+  "settingsStorageError": "Chưa đọc được dung lượng. Thử lại sau.",
+  "settingsStorageRetry": "Thử lại",
+  "settingsAccountTitle": "Tài khoản và đăng nhập",
+  "settingsAccountSignedOut": "Bạn chưa đăng nhập.",
+  "settingsAccountViaGoogle": "Đăng nhập bằng Google",
+  "settingsAccountViaApple": "Đăng nhập bằng Apple",
+  "settingsAccountNoPassword": "Tài khoản đăng nhập qua Google hoặc Apple nên không có mật khẩu riêng để đổi.",
+  "settingsRegionTitle": "Ngôn ngữ và khu vực",
+  "settingsRegionLanguage": "Ngôn ngữ giao diện",
+  "settingsRegionFirstDay": "Tuần bắt đầu từ",
+  "settingsRegionAuto": "Theo ngôn ngữ",
+  "settingsRegionMonday": "Thứ Hai",
+  "settingsRegionSunday": "Chủ Nhật",
+  "settingsRegionSaturday": "Thứ Bảy",
+  "settingsRegionTimeFormat": "Định dạng giờ",
+  "settingsRegionTime24": "24 giờ",
+  "settingsRegionTime12": "12 giờ",
+  "settingsRegionExample": "Ví dụ:",
+  "settingsRegionNote": "Áp dụng cho mọi màn lịch (tháng, tuần, ngày). Sự kiện vẫn lưu theo múi giờ gốc; đổi cài đặt này không đổi giờ của sự kiện nào.",
+  "settingsLockTitle": "Khóa ứng dụng",
+  "settingsLockSwitch": "Khóa ứng dụng",
+  "settingsLockSwitchSub": "Hỏi Face ID, vân tay hoặc mật mã máy khi mở app.",
+  "settingsLockWhen": "Khóa lại sau",
+  "settingsLockAuthFailed": "Xác thực chưa thành công. Khóa ứng dụng chưa được đổi.",
+  "settingsLockUnavailable": "Khóa ứng dụng chưa khả dụng trên bản này.",
+  "settingsLockLimitsTitle": "Hãy biết giới hạn",
+  "settingsAppearanceTitle": "Giao diện",
+  "settingsAppearanceLead": "Chạm một thẻ để đổi ngay. Lựa chọn được giữ khi mở lại app.",
+  "settingsAppearanceOffline": "Ngoại tuyến — đổi giao diện vẫn áp dụng ngay",
+  "settingsStatusTitle": "Thông tin không chỉ dựa vào màu",
+  "settingsStatusSynced": "Đã đồng bộ",
+  "settingsStatusOffline": "Ngoại tuyến",
+  "settingsStatusError": "Lỗi đồng bộ",
+  "settingsStatusSyncing": "Đang đồng bộ",
+  "settingsStatusNote": "Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).",
+  "settingsSystemLanguage": "Theo ngôn ngữ của máy",
+  "settingsReachTitle": "Vùng với tới của ngón cái",
+  "settingsReachProposal": "Đề xuất CS-04 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33)",
+  "settingsReachHandHead": "1 · Bạn cầm máy bằng tay nào?",
+  "settingsReachHandLead": "Cầm máy như lúc bạn dùng bình thường, chỉ dùng ngón cái. Đổi tay sẽ đo lại từ đầu.",
+  "settingsReachRight": "Tay phải",
+  "settingsReachLeft": "Tay trái",
+  "settingsReachTapHead": "2 · Chạm các điểm xa nhất",
+  "settingsReachCanvasLabel": "Khung điện thoại vẽ đúng tỉ lệ để chạm các điểm xa nhất",
+  "settingsReachUndo": "Bỏ chạm cuối",
+  "settingsReachRedo": "Làm lại",
+  "settingsReachSave": "Xong, lưu kết quả",
+  "settingsReachSample": "Không muốn đo? Dùng cỡ tay trung bình",
+  "settingsReachPrivacy": "Kết quả đo chỉ lưu trên máy này, không gửi đi và không đồng bộ sang máy khác.",
+  "settingsReachHintTitle": "Chạm ít nhất 3 điểm để xem gợi ý",
+  "settingsReachHintText": "Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên.",
+  "settingsReachResultHead": "3 · Kết quả và gợi ý",
+  "settingsReachSaved": "Đã lưu kết quả đo cho máy này.",
+  "settingsReachSavedHint": "Đang dùng kết quả đã lưu. Chạm lại để đo mới.",
+  "settingsReachZoneHead": "Điều khiển chính của app",
+  "settingsReachToolbar": "Thanh công cụ",
+  "settingsReachFab": "Nút +",
+  "settingsReachNav": "Thanh điều hướng",
+  "settingsReachSuggestHead": "Gợi ý cho bàn tay bạn",
+  "settingsReachSuggestOneHand": "Đưa thanh công cụ xuống dưới (chế độ một tay)",
+  "settingsReachNoSuggest": "Mọi điều khiển chính đã trong tầm với, không cần đổi gì.",
+  "settingsReachApplyAll": "Áp dụng tất cả gợi ý",
+  "settingsReachStudio": "Tinh chỉnh trong Studio",
+  "settingsReachReset": "Dùng mặc định (xóa kết quả đo)",
+  "settingsReachResetDone": "Đã xóa kết quả đo.",
+  "editSimImeTitle": "Thử gõ tiếng Việt và tiếng Nhật",
+  "editSimImeOffline": "Ngoại tuyến — gõ vẫn đúng như khi có mạng",
+  "editSimImeLead": "Bật Telex/VNI hoặc 日本語 trên bàn phím máy, chạm vào ô và gõ như bình thường. Chữ đang soạn có gạch chân; nhật ký bên dưới ghi lại từng thay đổi của bộ gõ.",
+  "editSimImeFieldLabel": "Ô thử gõ",
+  "editSimImeHint": "Gõ thử ở đây",
+  "editSimImeViewerOnly": "Bạn chỉ có quyền xem nên ô này không mở bàn phím, giống như trong ghi chú.",
+  "editSimImeInsert": "Linh gõ chen vào trước",
+  "editSimImeInsertText": "Linh: ",
+  "editSimImeClear": "Xóa nhật ký",
+  "editSimImeLogHead": "Nhật ký bộ gõ",
+  "editSimImeLogEmpty": "Chưa có sự kiện nào. Gõ thử để xem.",
+  "editSimImeDone": "Soạn xong, chữ đã chốt",
+  "editSimImeDeferred": "Hoãn sửa của Linh vì đụng vào vùng đang soạn",
+  "editSimImeApplied": "Linh chèn chữ phía trước, vùng đang soạn giữ nguyên",
+  "editSimImeNote": "Khi đồng đội sửa ngay trước hoặc sau đoạn bạn đang soạn, đoạn gạch chân vẫn nguyên vị trí và không bị cắt hay chèn lẫn. Khi đang soạn, app không tự định dạng, không lưu tự động và không tách bước hoàn tác.",
+  "editSimMergeTitle": "Thử sửa ngoại tuyến rồi gộp",
+  "editSimMergeOffline": "Ngoại tuyến — thay đổi lưu trên máy, gộp khi có mạng",
+  "editSimMergeLead": "Chọn một tình huống: bạn và Linh cùng sửa ghi chú khi mất mạng, rồi có mạng lại và app gộp theo từng khối, không mất chữ của bên nào.",
+  "editSimMergeBaseHead": "Bản gốc lúc mất mạng",
+  "editSimMergeScenarioDiff": "Sửa hai khối khác nhau",
+  "editSimMergeScenarioSame": "Sửa cùng một khối",
+  "editSimMergeMineHead": "Máy của bạn",
+  "editSimMergeTheirsHead": "Máy của Linh",
+  "editSimMergeQueue": "Hàng đợi: 1 thay đổi chờ gộp",
+  "editSimMergeOnline": "Có mạng — gộp",
+  "editSimMergeConflictHead": "Cả hai sửa cùng một chỗ",
+  "editSimMergeConflictText": "Chọn giữ bản nào cho khối này; chọn \"Giữ cả hai\" thì không mất chữ nào.",
+  "editSimMergeKeepMine": "Giữ của tôi",
+  "editSimMergeKeepTheirs": "Giữ của Linh",
+  "editSimMergeKeepBoth": "Giữ cả hai",
+  "editSimMergeApply": "Hoàn tất gộp",
+  "editSimMergedHead": "Bản đã gộp — không mất chữ nào",
+  "editSimMergeAgain": "Thử lại từ đầu",
+  "editSimMergeIdle": "Chọn một tình huống ở trên để bắt đầu.",
+  "editSimBlockMine": "Của bạn",
+  "editSimBlockTheirs": "Của Linh",
+  "settingsTextSourceSystem": "Đang theo cỡ chữ của máy ({p}%).",
+  "@settingsTextSourceSystem": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTextSourceCustom": "Cỡ riêng, thay cỡ chữ của máy (máy đang đặt {p}%).",
+  "@settingsTextSourceCustom": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsUsageOn": "bật",
+  "settingsUsageOff": "tắt",
+  "settingsUsageHistoryLine": "{when} · chia sẻ {share} · báo lỗi {crash}",
+  "@settingsUsageHistoryLine": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      },
+      "crash": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCalMinutes": "{m} phút",
+  "@settingsCalMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsCalHours": "{h} giờ",
+  "@settingsCalHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsCalHoursMinutes": "{h} giờ {m} phút",
+  "@settingsCalHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLockLimit1": "Chỉ che app trên máy này, không mã hóa dữ liệu.",
+  "settingsLockLimit2": "Không thay cho khóa màn hình của điện thoại — hãy giữ cả hai.",
+  "settingsLockLimit3": "Mỗi máy có lựa chọn riêng; máy khác của bạn không bị ảnh hưởng.",
+  "settingsLockLimit4": "Vào màn hình đa nhiệm, nội dung được che.",
+  "settingsReachReach": "Tầm với của bạn: khoảng {dp} dp (≈ {cm} cm)",
+  "@settingsReachReach": {
+    "placeholders": {
+      "dp": {
+        "type": "int"
+      },
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsReachZoneGreen": "xanh (dễ)",
+  "settingsReachZoneYellow": "vàng (hơi vươn)",
+  "settingsReachZoneRed": "đỏ (khó)",
+  "editSimImeComposing": "Đang soạn [{a}–{b}]",
+  "@editSimImeComposing": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "editSimMergedAutoNone": "Không cần gộp tự động.",
+  "editSimMergedAuto": "Đã tự gộp {n} khối chỉ một bên sửa.",
+  "@editSimMergedAuto": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsAboutReport": "{name} {label}\nBản dựng: {build}\nNền tảng: {platform}",
+  "@settingsAboutReport": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -9,7 +9,8 @@ import '../../data/sync/note_merge.dart';
 import '../../data/sync/three_way_merge.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
-import 'edit_sim_strings.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 DocBlock _p(String id, String text) => DocBlock(id: id, kind: DocBlockKind.paragraph, text: text);
 
@@ -106,60 +107,60 @@ class _MergeLabPageState extends ConsumerState<MergeLabPage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: EditSimStrings.mergeTitle,
+        title: context.l10n.editSimMergeTitle,
         children: [
-          if (offline || _phase == _Phase.offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('merge-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: EditSimStrings.mergeOffline)),
-          Text(EditSimStrings.mergeLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+          if (offline || _phase == _Phase.offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('merge-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.editSimMergeOffline)),
+          Text(context.l10n.editSimMergeLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
           const SizedBox(height: AppTokens.s3),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            SmChoice(key: const Key('merge-sc-different'), label: EditSimStrings.mergeScenarioDiff, selected: _sc == _Scenario.different, onTap: () => _pick(_Scenario.different)),
-            SmChoice(key: const Key('merge-sc-same'), label: EditSimStrings.mergeScenarioSame, selected: _sc == _Scenario.same, onTap: () => _pick(_Scenario.same)),
+            SmChoice(key: const Key('merge-sc-different'), label: context.l10n.editSimMergeScenarioDiff, selected: _sc == _Scenario.different, onTap: () => _pick(_Scenario.different)),
+            SmChoice(key: const Key('merge-sc-same'), label: context.l10n.editSimMergeScenarioSame, selected: _sc == _Scenario.same, onTap: () => _pick(_Scenario.same)),
           ]),
-          const SmHead(EditSimStrings.mergeBaseHead),
-          docCard(EditSimStrings.mergeBaseHead, _base, key: const Key('merge-base')),
+          SmHead(context.l10n.editSimMergeBaseHead),
+          docCard(context.l10n.editSimMergeBaseHead, _base, key: const Key('merge-base')),
           if (_phase == _Phase.idle) ...[
             const SizedBox(height: AppTokens.s3),
-            Text(EditSimStrings.mergeIdle, key: const Key('merge-idle'), style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
+            Text(context.l10n.editSimMergeIdle, key: const Key('merge-idle'), style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
           ] else ...[
             const SizedBox(height: AppTokens.s3),
-            docCard(EditSimStrings.mergeMineHead, _mine, against: _base, key: const Key('merge-mine')),
+            docCard(context.l10n.editSimMergeMineHead, _mine, against: _base, key: const Key('merge-mine')),
             const SizedBox(height: AppTokens.s3),
-            docCard(EditSimStrings.mergeTheirsHead, _theirs, against: _base, key: const Key('merge-theirs')),
+            docCard(context.l10n.editSimMergeTheirsHead, _theirs, against: _base, key: const Key('merge-theirs')),
           ],
           if (_phase == _Phase.offline) ...[
             const SizedBox(height: AppTokens.s3),
-            Text(EditSimStrings.mergeQueue, key: const Key('merge-queue'), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+            Text(context.l10n.editSimMergeQueue, key: const Key('merge-queue'), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s3),
-            PillButton(key: const Key('merge-go'), label: EditSimStrings.mergeOnline, leading: 'cloud_sync', onTap: _goOnline),
+            PillButton(key: const Key('merge-go'), label: context.l10n.editSimMergeOnline, leading: 'cloud_sync', onTap: _goOnline),
           ],
           if (_phase == _Phase.conflict) ...[
-            const SmHead(EditSimStrings.mergeConflictHead),
-            Text(EditSimStrings.mergeConflictText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+            SmHead(context.l10n.editSimMergeConflictHead),
+            Text(context.l10n.editSimMergeConflictText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             const SizedBox(height: AppTokens.s3),
             for (final c in _result!.segments.whereType<ConflictBlock>()) ...[
               SmCard(key: Key('merge-conflict-${c.blockId}'), padding: const EdgeInsets.all(AppTokens.s4), children: [
-                block(c.mine, tag: EditSimStrings.blockMine),
-                block(c.theirs, tag: EditSimStrings.blockTheirs),
+                block(c.mine, tag: context.l10n.editSimBlockMine),
+                block(c.theirs, tag: context.l10n.editSimBlockTheirs),
                 const SizedBox(height: AppTokens.s2),
                 Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-                  SmChoice(key: Key('merge-mine-${c.blockId}'), label: EditSimStrings.mergeKeepMine, selected: _choices[c.blockId] == MergeChoice.mine, onTap: () => setState(() => _choices[c.blockId] = MergeChoice.mine)),
-                  SmChoice(key: Key('merge-theirs-${c.blockId}'), label: EditSimStrings.mergeKeepTheirs, selected: _choices[c.blockId] == MergeChoice.theirs, onTap: () => setState(() => _choices[c.blockId] = MergeChoice.theirs)),
-                  SmChoice(key: Key('merge-both-${c.blockId}'), label: EditSimStrings.mergeKeepBoth, selected: (_choices[c.blockId] ?? MergeChoice.both) == MergeChoice.both, onTap: () => setState(() => _choices[c.blockId] = MergeChoice.both)),
+                  SmChoice(key: Key('merge-mine-${c.blockId}'), label: context.l10n.editSimMergeKeepMine, selected: _choices[c.blockId] == MergeChoice.mine, onTap: () => setState(() => _choices[c.blockId] = MergeChoice.mine)),
+                  SmChoice(key: Key('merge-theirs-${c.blockId}'), label: context.l10n.editSimMergeKeepTheirs, selected: _choices[c.blockId] == MergeChoice.theirs, onTap: () => setState(() => _choices[c.blockId] = MergeChoice.theirs)),
+                  SmChoice(key: Key('merge-both-${c.blockId}'), label: context.l10n.editSimMergeKeepBoth, selected: (_choices[c.blockId] ?? MergeChoice.both) == MergeChoice.both, onTap: () => setState(() => _choices[c.blockId] = MergeChoice.both)),
                 ]),
               ]),
               const SizedBox(height: AppTokens.s3),
             ],
-            PillButton(key: const Key('merge-apply'), label: EditSimStrings.mergeApply, onTap: _apply),
+            PillButton(key: const Key('merge-apply'), label: context.l10n.editSimMergeApply, onTap: _apply),
           ],
           if (_phase == _Phase.merged && _merged != null) ...[
-            const SmHead(EditSimStrings.mergedHead),
-            Text(EditSimStrings.mergedAuto(_result!.autoMerged), key: const Key('merge-auto'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+            SmHead(context.l10n.editSimMergedHead),
+            Text(context.l10n.editSimMergedAutoText(_result!.autoMerged), key: const Key('merge-auto'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
             const SizedBox(height: AppTokens.s2),
-            Semantics(liveRegion: true, child: docCard(EditSimStrings.mergedHead, _merged!, key: const Key('merge-result'))),
+            Semantics(liveRegion: true, child: docCard(context.l10n.editSimMergedHead, _merged!, key: const Key('merge-result'))),
           ],
           if (_phase != _Phase.idle) ...[
             const SizedBox(height: AppTokens.s4),
-            PillButton(key: const Key('merge-reset'), label: EditSimStrings.mergeAgain, kind: BtnKind.outline, onTap: _reset),
+            PillButton(key: const Key('merge-reset'), label: context.l10n.editSimMergeAgain, kind: BtnKind.outline, onTap: _reset),
           ],
         ],
       ),

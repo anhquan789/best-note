@@ -2998,4 +2998,848 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get roleNameViewer => 'Người xem';
+
+  @override
+  String get settingsOfflineBanner =>
+      'Ngoại tuyến — cài đặt trên máy vẫn dùng được, mục cần mạng sẽ báo rõ';
+
+  @override
+  String get settingsClearSearch => 'Xóa tìm kiếm';
+
+  @override
+  String get settingsSignedOutTitle => 'Bạn chưa đăng nhập';
+
+  @override
+  String get settingsSignedOutText =>
+      'Chỉ có Ngôn ngữ, Giao diện, Chính sách và Hỗ trợ. Đăng nhập để dùng đủ cài đặt.';
+
+  @override
+  String get settingsSignIn => 'Đăng nhập';
+
+  @override
+  String get settingsQuick => 'Cài đặt nhanh';
+
+  @override
+  String get settingsQuickLargeText => 'Chữ lớn';
+
+  @override
+  String get settingsQuickDark => 'Tối';
+
+  @override
+  String get settingsQuickPlan => 'Gói';
+
+  @override
+  String get settingsQuickExport => 'Xuất dữ liệu';
+
+  @override
+  String get settingsAllSettings => 'Mọi cài đặt';
+
+  @override
+  String get settingsSyncTitle => 'Đồng bộ';
+
+  @override
+  String get settingsSynced => 'Đã đồng bộ 14:32';
+
+  @override
+  String get settingsSyncOffline => 'Ngoại tuyến · 3 chờ';
+
+  @override
+  String get settingsYourAccount => 'Tài khoản của bạn';
+
+  @override
+  String get settingsSignOut => 'Đăng xuất';
+
+  @override
+  String get settingsDeleteAccount => 'Xóa tài khoản';
+
+  @override
+  String get settingsSoon => 'Màn này sẽ có ở bước sau';
+
+  @override
+  String get settingsNoResultTitle => 'Không thấy cài đặt phù hợp';
+
+  @override
+  String get settingsNoResultText =>
+      'Thử từ khác, ví dụ “ngôn ngữ”, “gói”, “tối”.';
+
+  @override
+  String get settingsOpenHelp => 'Mở Trợ giúp';
+
+  @override
+  String get settingsThemeSystem => 'Theo hệ thống';
+
+  @override
+  String get settingsThemeLight => 'Sáng';
+
+  @override
+  String get settingsThemeDark => 'Tối';
+
+  @override
+  String get settingsVersion => '1.0.0';
+
+  @override
+  String get settingsA11yHead => 'Trợ năng';
+
+  @override
+  String get settingsA11yMotion => 'Giảm chuyển động';
+
+  @override
+  String get settingsA11yMotionHint =>
+      'Tắt hoạt ảnh chuyển màn hình và hiệu ứng. Cộng với cài đặt của máy.';
+
+  @override
+  String get settingsA11yBold => 'Chữ đậm';
+
+  @override
+  String get settingsA11yBoldHint =>
+      'Làm đậm chữ cho dễ đọc. Cộng với cài đặt của máy.';
+
+  @override
+  String get settingsTextTitle => 'Cỡ chữ và trợ năng';
+
+  @override
+  String get settingsTextLead =>
+      'Kéo để xem trước, nhả tay để áp dụng cho cả app. Cài đặt này nằm trên máy, dùng được cả khi ngoại tuyến.';
+
+  @override
+  String get settingsTextLabel => 'Cỡ chữ';
+
+  @override
+  String get settingsTextUseSystem => 'Theo hệ thống';
+
+  @override
+  String get settingsTextDefault => 'Chuẩn';
+
+  @override
+  String get settingsTextMax => 'Tối đa 200%';
+
+  @override
+  String get settingsTextSliderLabel => 'Cỡ chữ, phần trăm';
+
+  @override
+  String get settingsTextPreviewTitle => 'Xem trước một ghi chú';
+
+  @override
+  String get settingsTextTierSmall =>
+      'Nhỏ hơn chuẩn — chữ gọn hơn, hiện được nhiều nội dung hơn.';
+
+  @override
+  String get settingsTextTierNormal => 'Gần cỡ chuẩn của app.';
+
+  @override
+  String get settingsTextTierLarge =>
+      'Lớn — dễ đọc hơn, một số dòng sẽ xuống dòng.';
+
+  @override
+  String get settingsTextTierHuge =>
+      'Rất lớn — nhiều màn sẽ xuống dòng và cuộn dài hơn.';
+
+  @override
+  String get settingsTextOffline =>
+      'Ngoại tuyến — mọi cài đặt ở đây là cục bộ, vẫn dùng được';
+
+  @override
+  String get settingsTextPreviewNoteTitle => 'Họp kế hoạch quý 4';
+
+  @override
+  String get settingsTextPreviewBody =>
+      'Mục tiêu: ra bản beta trước 15/12. 田中さん：オフラインでも使えることが最重要。';
+
+  @override
+  String get settingsTextPreviewTask => 'Chốt phạm vi bản beta cùng Linh';
+
+  @override
+  String get settingsTextPreviewTagA => 'kế-hoạch';
+
+  @override
+  String get settingsTextPreviewTagB => '設計';
+
+  @override
+  String get settingsTextPreviewSave => 'Lưu nháp';
+
+  @override
+  String get settingsTextPreviewShare => 'Chia sẻ';
+
+  @override
+  String get settingsUsageTitle => 'Quyền riêng tư';
+
+  @override
+  String get settingsUsageShare => 'Chia sẻ dữ liệu sử dụng ẩn danh';
+
+  @override
+  String get settingsUsageShareOn =>
+      'Đang bật: chỉ gửi màn hình bạn mở, nút bạn chạm, mẫu máy và mã ẩn danh.';
+
+  @override
+  String get settingsUsageShareOff => 'Đang tắt: app không gửi gì cả.';
+
+  @override
+  String get settingsUsageCrash => 'Báo lỗi khi app gặp sự cố';
+
+  @override
+  String get settingsUsageCrashSub =>
+      'Không chứa nội dung ghi chú. Cần bật chia sẻ dữ liệu.';
+
+  @override
+  String get settingsUsageHistory => 'Lịch sử lựa chọn';
+
+  @override
+  String get settingsUsageHistoryEmpty => 'Bạn chưa chọn lần nào.';
+
+  @override
+  String get settingsUsageMore => 'Tìm hiểu thêm';
+
+  @override
+  String get settingsUsagePolicy => 'Chính sách quyền riêng tư';
+
+  @override
+  String get settingsUsageFoot =>
+      'Lựa chọn này áp dụng cho thiết bị, không cần đăng nhập. Ngoại tuyến vẫn đổi được và có hiệu lực ngay.';
+
+  @override
+  String get settingsAboutName => 'Team Calendar Notes';
+
+  @override
+  String get settingsAboutVersion => 'Phiên bản';
+
+  @override
+  String get settingsWhatsNewTitle => 'Có gì mới';
+
+  @override
+  String get settingsWhatsNewCurrent => 'Bạn đang dùng';
+
+  @override
+  String get settingsNotifTitle => 'Thông báo';
+
+  @override
+  String get settingsNotifEvents => 'Sự kiện';
+
+  @override
+  String get settingsNotifCollab => 'Cộng tác';
+
+  @override
+  String get settingsNotifQuiet => 'Giờ yên lặng';
+
+  @override
+  String get settingsNotifInvited => 'Được mời vào sự kiện';
+
+  @override
+  String get settingsNotifInvitedSub =>
+      'Tên sự kiện, giờ theo múi giờ của bạn, người mời';
+
+  @override
+  String get settingsNotifChanged => 'Sự kiện đổi giờ hoặc bị hủy';
+
+  @override
+  String get settingsNotifChangedSub => 'Giờ cũ → giờ mới, hoặc báo hủy';
+
+  @override
+  String get settingsNotifReminder => 'Lời nhắc trước sự kiện';
+
+  @override
+  String get settingsNotifReminderSub =>
+      'Nhắc theo mốc bạn chọn, cả khi ngoại tuyến';
+
+  @override
+  String get settingsNotifMention => 'Được @nhắc đến';
+
+  @override
+  String get settingsNotifMentionSub => 'Mở thẳng đúng bình luận';
+
+  @override
+  String get settingsNotifTask => 'Được giao công việc';
+
+  @override
+  String get settingsNotifTaskSub => 'Người giao, nội dung và hạn';
+
+  @override
+  String get settingsNotifReply => 'Trả lời bình luận của bạn';
+
+  @override
+  String get settingsNotifReplySub => 'Gộp lại để không bị làm phiền';
+
+  @override
+  String get settingsNotifQuietTitle => 'Không âm thanh, không rung';
+
+  @override
+  String get settingsNotifQuietSub => 'Thông báo vẫn vào danh sách';
+
+  @override
+  String get settingsNotifQuietFrom => 'Từ';
+
+  @override
+  String get settingsNotifQuietTo => 'Đến';
+
+  @override
+  String get settingsNotifFoot =>
+      'Lựa chọn lưu trên máy này. Khi nối tài khoản, cài đặt sẽ áp dụng cho mọi thiết bị của bạn.';
+
+  @override
+  String get settingsNotifPermOn => 'Đang bật trên máy này';
+
+  @override
+  String get settingsNotifPermOnSub => 'Bạn quản lý từng loại bên dưới.';
+
+  @override
+  String get settingsNotifPermOff => 'Thông báo đang tắt trên máy này';
+
+  @override
+  String get settingsNotifPermOffSub =>
+      'App chưa đẩy được thông báo lên màn hình. Bạn vẫn thấy chúng trong danh sách.';
+
+  @override
+  String get settingsNotifPermUnknown => 'Chưa cấp quyền thông báo';
+
+  @override
+  String get settingsNotifPermHow => 'Xem cách bật lại';
+
+  @override
+  String get settingsNotifPermEnable => 'Bật thông báo';
+
+  @override
+  String get settingsNotifPermGuide => 'Hướng dẫn 3 bước';
+
+  @override
+  String get settingsNotifPermUnavailable =>
+      'Thông báo hệ điều hành chưa khả dụng ở bản này. Lời nhắc vẫn được ghi trong app.';
+
+  @override
+  String get settingsSyncLead =>
+      'Quyết định khi nào app gửi và nhận thay đổi. Dù chọn gì, thay đổi của bạn luôn được giữ trên máy cho tới khi gửi được: không bao giờ mất.';
+
+  @override
+  String get settingsSyncWhen => 'Khi nào đồng bộ';
+
+  @override
+  String get settingsSyncWifiOnly => 'Chỉ đồng bộ qua Wi-Fi';
+
+  @override
+  String get settingsSyncWifiOnlySub =>
+      'Trên mạng di động, giữ lại mọi thay đổi và chờ Wi-Fi.';
+
+  @override
+  String get settingsSyncLowData => 'Tiết kiệm dữ liệu di động';
+
+  @override
+  String get settingsSyncLowDataSub =>
+      'Gửi chữ ngay; ảnh và tệp lớn chờ Wi-Fi.';
+
+  @override
+  String get settingsSyncPause => 'Tạm dừng 1 giờ';
+
+  @override
+  String get settingsSyncPauseHint =>
+      'Cần yên tĩnh một lúc, ví dụ đang họp qua điện thoại? Thay đổi vẫn được giữ.';
+
+  @override
+  String get settingsSyncPausedTitle => 'Đang tạm dừng đồng bộ';
+
+  @override
+  String get settingsSyncPausedSub =>
+      'Thay đổi vẫn được giữ trên máy và sẽ gửi khi tiếp tục.';
+
+  @override
+  String get settingsSyncResume => 'Tiếp tục ngay';
+
+  @override
+  String get settingsSyncRules => 'Quy tắc đang áp dụng';
+
+  @override
+  String get settingsSyncNetWifi => 'Wi-Fi';
+
+  @override
+  String get settingsSyncNetCellular => 'Mạng di động';
+
+  @override
+  String get settingsSyncNetNone => 'Không có mạng';
+
+  @override
+  String get settingsSyncRuleWifi => 'Gửi và nhận mọi thứ ngay.';
+
+  @override
+  String get settingsSyncRuleCellularNormal =>
+      'Gửi và nhận bình thường (tốn dữ liệu di động).';
+
+  @override
+  String get settingsSyncRuleCellularLow =>
+      'Tiết kiệm dữ liệu: gửi chữ ngay; ảnh và tệp lớn chờ Wi-Fi.';
+
+  @override
+  String get settingsSyncRuleCellularWifiOnly =>
+      'Chỉ Wi-Fi đang bật: giữ lại mọi thay đổi, chờ Wi-Fi.';
+
+  @override
+  String get settingsSyncRuleNone => 'Giữ lại trên máy, tự gửi khi có mạng.';
+
+  @override
+  String get settingsSyncRelated => 'Liên quan';
+
+  @override
+  String get settingsSyncCenter => 'Trung tâm đồng bộ';
+
+  @override
+  String get settingsCalTitle => 'Cài đặt lịch';
+
+  @override
+  String get settingsCalNewEvents => 'Sự kiện mới';
+
+  @override
+  String get settingsCalDuration => 'Thời lượng mặc định';
+
+  @override
+  String get settingsCalDurationHint =>
+      'Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.';
+
+  @override
+  String get settingsCalDisplay => 'Hiển thị';
+
+  @override
+  String get settingsCalWeekNum => 'Hiện số tuần';
+
+  @override
+  String get settingsCalWeekNumHint =>
+      'Thêm cột số tuần (theo ISO) bên trái lịch tháng.';
+
+  @override
+  String get settingsStorageTitle => 'Dung lượng trên máy';
+
+  @override
+  String get settingsStorageTotal => 'Cơ sở dữ liệu trên máy này';
+
+  @override
+  String get settingsStorageKinds => 'Loại dữ liệu';
+
+  @override
+  String get settingsStorageNotes => 'Ghi chú';
+
+  @override
+  String get settingsStorageTrashed => 'Ghi chú trong thùng rác';
+
+  @override
+  String get settingsStorageEvents => 'Sự kiện';
+
+  @override
+  String get settingsStorageTasks => 'Việc';
+
+  @override
+  String get settingsStoragePending => 'Thay đổi chưa đồng bộ';
+
+  @override
+  String get settingsStorageNoCache =>
+      'Ảnh, tệp đính kèm và bộ nhớ đệm chưa có ở bản này nên chưa có gì để xóa.';
+
+  @override
+  String get settingsStorageError => 'Chưa đọc được dung lượng. Thử lại sau.';
+
+  @override
+  String get settingsStorageRetry => 'Thử lại';
+
+  @override
+  String get settingsAccountTitle => 'Tài khoản và đăng nhập';
+
+  @override
+  String get settingsAccountSignedOut => 'Bạn chưa đăng nhập.';
+
+  @override
+  String get settingsAccountViaGoogle => 'Đăng nhập bằng Google';
+
+  @override
+  String get settingsAccountViaApple => 'Đăng nhập bằng Apple';
+
+  @override
+  String get settingsAccountNoPassword =>
+      'Tài khoản đăng nhập qua Google hoặc Apple nên không có mật khẩu riêng để đổi.';
+
+  @override
+  String get settingsRegionTitle => 'Ngôn ngữ và khu vực';
+
+  @override
+  String get settingsRegionLanguage => 'Ngôn ngữ giao diện';
+
+  @override
+  String get settingsRegionFirstDay => 'Tuần bắt đầu từ';
+
+  @override
+  String get settingsRegionAuto => 'Theo ngôn ngữ';
+
+  @override
+  String get settingsRegionMonday => 'Thứ Hai';
+
+  @override
+  String get settingsRegionSunday => 'Chủ Nhật';
+
+  @override
+  String get settingsRegionSaturday => 'Thứ Bảy';
+
+  @override
+  String get settingsRegionTimeFormat => 'Định dạng giờ';
+
+  @override
+  String get settingsRegionTime24 => '24 giờ';
+
+  @override
+  String get settingsRegionTime12 => '12 giờ';
+
+  @override
+  String get settingsRegionExample => 'Ví dụ:';
+
+  @override
+  String get settingsRegionNote =>
+      'Áp dụng cho mọi màn lịch (tháng, tuần, ngày). Sự kiện vẫn lưu theo múi giờ gốc; đổi cài đặt này không đổi giờ của sự kiện nào.';
+
+  @override
+  String get settingsLockTitle => 'Khóa ứng dụng';
+
+  @override
+  String get settingsLockSwitch => 'Khóa ứng dụng';
+
+  @override
+  String get settingsLockSwitchSub =>
+      'Hỏi Face ID, vân tay hoặc mật mã máy khi mở app.';
+
+  @override
+  String get settingsLockWhen => 'Khóa lại sau';
+
+  @override
+  String get settingsLockAuthFailed =>
+      'Xác thực chưa thành công. Khóa ứng dụng chưa được đổi.';
+
+  @override
+  String get settingsLockUnavailable =>
+      'Khóa ứng dụng chưa khả dụng trên bản này.';
+
+  @override
+  String get settingsLockLimitsTitle => 'Hãy biết giới hạn';
+
+  @override
+  String get settingsAppearanceTitle => 'Giao diện';
+
+  @override
+  String get settingsAppearanceLead =>
+      'Chạm một thẻ để đổi ngay. Lựa chọn được giữ khi mở lại app.';
+
+  @override
+  String get settingsAppearanceOffline =>
+      'Ngoại tuyến — đổi giao diện vẫn áp dụng ngay';
+
+  @override
+  String get settingsStatusTitle => 'Thông tin không chỉ dựa vào màu';
+
+  @override
+  String get settingsStatusSynced => 'Đã đồng bộ';
+
+  @override
+  String get settingsStatusOffline => 'Ngoại tuyến';
+
+  @override
+  String get settingsStatusError => 'Lỗi đồng bộ';
+
+  @override
+  String get settingsStatusSyncing => 'Đang đồng bộ';
+
+  @override
+  String get settingsStatusNote =>
+      'Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).';
+
+  @override
+  String get settingsSystemLanguage => 'Theo ngôn ngữ của máy';
+
+  @override
+  String get settingsReachTitle => 'Vùng với tới của ngón cái';
+
+  @override
+  String get settingsReachProposal =>
+      'Đề xuất CS-04 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33)';
+
+  @override
+  String get settingsReachHandHead => '1 · Bạn cầm máy bằng tay nào?';
+
+  @override
+  String get settingsReachHandLead =>
+      'Cầm máy như lúc bạn dùng bình thường, chỉ dùng ngón cái. Đổi tay sẽ đo lại từ đầu.';
+
+  @override
+  String get settingsReachRight => 'Tay phải';
+
+  @override
+  String get settingsReachLeft => 'Tay trái';
+
+  @override
+  String get settingsReachTapHead => '2 · Chạm các điểm xa nhất';
+
+  @override
+  String get settingsReachCanvasLabel =>
+      'Khung điện thoại vẽ đúng tỉ lệ để chạm các điểm xa nhất';
+
+  @override
+  String get settingsReachUndo => 'Bỏ chạm cuối';
+
+  @override
+  String get settingsReachRedo => 'Làm lại';
+
+  @override
+  String get settingsReachSave => 'Xong, lưu kết quả';
+
+  @override
+  String get settingsReachSample => 'Không muốn đo? Dùng cỡ tay trung bình';
+
+  @override
+  String get settingsReachPrivacy =>
+      'Kết quả đo chỉ lưu trên máy này, không gửi đi và không đồng bộ sang máy khác.';
+
+  @override
+  String get settingsReachHintTitle => 'Chạm ít nhất 3 điểm để xem gợi ý';
+
+  @override
+  String get settingsReachHintText =>
+      'Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên.';
+
+  @override
+  String get settingsReachResultHead => '3 · Kết quả và gợi ý';
+
+  @override
+  String get settingsReachSaved => 'Đã lưu kết quả đo cho máy này.';
+
+  @override
+  String get settingsReachSavedHint =>
+      'Đang dùng kết quả đã lưu. Chạm lại để đo mới.';
+
+  @override
+  String get settingsReachZoneHead => 'Điều khiển chính của app';
+
+  @override
+  String get settingsReachToolbar => 'Thanh công cụ';
+
+  @override
+  String get settingsReachFab => 'Nút +';
+
+  @override
+  String get settingsReachNav => 'Thanh điều hướng';
+
+  @override
+  String get settingsReachSuggestHead => 'Gợi ý cho bàn tay bạn';
+
+  @override
+  String get settingsReachSuggestOneHand =>
+      'Đưa thanh công cụ xuống dưới (chế độ một tay)';
+
+  @override
+  String get settingsReachNoSuggest =>
+      'Mọi điều khiển chính đã trong tầm với, không cần đổi gì.';
+
+  @override
+  String get settingsReachApplyAll => 'Áp dụng tất cả gợi ý';
+
+  @override
+  String get settingsReachStudio => 'Tinh chỉnh trong Studio';
+
+  @override
+  String get settingsReachReset => 'Dùng mặc định (xóa kết quả đo)';
+
+  @override
+  String get settingsReachResetDone => 'Đã xóa kết quả đo.';
+
+  @override
+  String get editSimImeTitle => 'Thử gõ tiếng Việt và tiếng Nhật';
+
+  @override
+  String get editSimImeOffline => 'Ngoại tuyến — gõ vẫn đúng như khi có mạng';
+
+  @override
+  String get editSimImeLead =>
+      'Bật Telex/VNI hoặc 日本語 trên bàn phím máy, chạm vào ô và gõ như bình thường. Chữ đang soạn có gạch chân; nhật ký bên dưới ghi lại từng thay đổi của bộ gõ.';
+
+  @override
+  String get editSimImeFieldLabel => 'Ô thử gõ';
+
+  @override
+  String get editSimImeHint => 'Gõ thử ở đây';
+
+  @override
+  String get editSimImeViewerOnly =>
+      'Bạn chỉ có quyền xem nên ô này không mở bàn phím, giống như trong ghi chú.';
+
+  @override
+  String get editSimImeInsert => 'Linh gõ chen vào trước';
+
+  @override
+  String get editSimImeInsertText => 'Linh: ';
+
+  @override
+  String get editSimImeClear => 'Xóa nhật ký';
+
+  @override
+  String get editSimImeLogHead => 'Nhật ký bộ gõ';
+
+  @override
+  String get editSimImeLogEmpty => 'Chưa có sự kiện nào. Gõ thử để xem.';
+
+  @override
+  String get editSimImeDone => 'Soạn xong, chữ đã chốt';
+
+  @override
+  String get editSimImeDeferred =>
+      'Hoãn sửa của Linh vì đụng vào vùng đang soạn';
+
+  @override
+  String get editSimImeApplied =>
+      'Linh chèn chữ phía trước, vùng đang soạn giữ nguyên';
+
+  @override
+  String get editSimImeNote =>
+      'Khi đồng đội sửa ngay trước hoặc sau đoạn bạn đang soạn, đoạn gạch chân vẫn nguyên vị trí và không bị cắt hay chèn lẫn. Khi đang soạn, app không tự định dạng, không lưu tự động và không tách bước hoàn tác.';
+
+  @override
+  String get editSimMergeTitle => 'Thử sửa ngoại tuyến rồi gộp';
+
+  @override
+  String get editSimMergeOffline =>
+      'Ngoại tuyến — thay đổi lưu trên máy, gộp khi có mạng';
+
+  @override
+  String get editSimMergeLead =>
+      'Chọn một tình huống: bạn và Linh cùng sửa ghi chú khi mất mạng, rồi có mạng lại và app gộp theo từng khối, không mất chữ của bên nào.';
+
+  @override
+  String get editSimMergeBaseHead => 'Bản gốc lúc mất mạng';
+
+  @override
+  String get editSimMergeScenarioDiff => 'Sửa hai khối khác nhau';
+
+  @override
+  String get editSimMergeScenarioSame => 'Sửa cùng một khối';
+
+  @override
+  String get editSimMergeMineHead => 'Máy của bạn';
+
+  @override
+  String get editSimMergeTheirsHead => 'Máy của Linh';
+
+  @override
+  String get editSimMergeQueue => 'Hàng đợi: 1 thay đổi chờ gộp';
+
+  @override
+  String get editSimMergeOnline => 'Có mạng — gộp';
+
+  @override
+  String get editSimMergeConflictHead => 'Cả hai sửa cùng một chỗ';
+
+  @override
+  String get editSimMergeConflictText =>
+      'Chọn giữ bản nào cho khối này; chọn \"Giữ cả hai\" thì không mất chữ nào.';
+
+  @override
+  String get editSimMergeKeepMine => 'Giữ của tôi';
+
+  @override
+  String get editSimMergeKeepTheirs => 'Giữ của Linh';
+
+  @override
+  String get editSimMergeKeepBoth => 'Giữ cả hai';
+
+  @override
+  String get editSimMergeApply => 'Hoàn tất gộp';
+
+  @override
+  String get editSimMergedHead => 'Bản đã gộp — không mất chữ nào';
+
+  @override
+  String get editSimMergeAgain => 'Thử lại từ đầu';
+
+  @override
+  String get editSimMergeIdle => 'Chọn một tình huống ở trên để bắt đầu.';
+
+  @override
+  String get editSimBlockMine => 'Của bạn';
+
+  @override
+  String get editSimBlockTheirs => 'Của Linh';
+
+  @override
+  String settingsTextSourceSystem(int p) {
+    return 'Đang theo cỡ chữ của máy ($p%).';
+  }
+
+  @override
+  String settingsTextSourceCustom(int p) {
+    return 'Cỡ riêng, thay cỡ chữ của máy (máy đang đặt $p%).';
+  }
+
+  @override
+  String get settingsUsageOn => 'bật';
+
+  @override
+  String get settingsUsageOff => 'tắt';
+
+  @override
+  String settingsUsageHistoryLine(String when, String share, String crash) {
+    return '$when · chia sẻ $share · báo lỗi $crash';
+  }
+
+  @override
+  String settingsCalMinutes(int m) {
+    return '$m phút';
+  }
+
+  @override
+  String settingsCalHours(int h) {
+    return '$h giờ';
+  }
+
+  @override
+  String settingsCalHoursMinutes(int h, int m) {
+    return '$h giờ $m phút';
+  }
+
+  @override
+  String get settingsLockLimit1 =>
+      'Chỉ che app trên máy này, không mã hóa dữ liệu.';
+
+  @override
+  String get settingsLockLimit2 =>
+      'Không thay cho khóa màn hình của điện thoại — hãy giữ cả hai.';
+
+  @override
+  String get settingsLockLimit3 =>
+      'Mỗi máy có lựa chọn riêng; máy khác của bạn không bị ảnh hưởng.';
+
+  @override
+  String get settingsLockLimit4 => 'Vào màn hình đa nhiệm, nội dung được che.';
+
+  @override
+  String settingsReachReach(int dp, String cm) {
+    return 'Tầm với của bạn: khoảng $dp dp (≈ $cm cm)';
+  }
+
+  @override
+  String get settingsReachZoneGreen => 'xanh (dễ)';
+
+  @override
+  String get settingsReachZoneYellow => 'vàng (hơi vươn)';
+
+  @override
+  String get settingsReachZoneRed => 'đỏ (khó)';
+
+  @override
+  String editSimImeComposing(int a, int b) {
+    return 'Đang soạn [$a–$b]';
+  }
+
+  @override
+  String get editSimMergedAutoNone => 'Không cần gộp tự động.';
+
+  @override
+  String editSimMergedAuto(int n) {
+    return 'Đã tự gộp $n khối chỉ một bên sửa.';
+  }
+
+  @override
+  String settingsAboutReport(
+    String name,
+    String label,
+    String build,
+    String platform,
+  ) {
+    return '$name $label\nBản dựng: $build\nNền tảng: $platform';
+  }
 }
