@@ -3165,5 +3165,285 @@
   "foldersOptMoveOut": "Chuyển ra ngoài",
   "foldersOptMoveOutSub": "Ghi chú vẫn còn, ở mục “Không thư mục”.",
   "foldersOptTrash": "Chuyển vào thùng rác",
-  "foldersOptTrashSub": "Giữ 30 ngày rồi tự xóa hẳn."
+  "foldersOptTrashSub": "Giữ 30 ngày rồi tự xóa hẳn.",
+  "seriesTitle": "Các lần họp",
+  "seriesMeetTitle": "Các lần họp của chuỗi",
+  "seriesBack": "Quay lại",
+  "seriesOfflineBanner": "Ngoại tuyến — tạo ghi chú cho một lần vẫn được, sẽ đồng bộ sau",
+  "seriesLoadError": "Chưa tải được chuỗi họp",
+  "seriesRetry": "Thử lại",
+  "seriesEmpty": "Chuỗi này chưa có lần họp nào",
+  "seriesNotInEvent": "Ghi chú này không thuộc sự kiện nào",
+  "seriesRule": "Mỗi lần họp một ghi chú riêng",
+  "seriesRuleText": "Việc chưa xong của lần trước được mang sang khi tạo ghi chú cho lần sau.",
+  "seriesHeld": "Đã họp",
+  "seriesUpcoming": "Sắp tới",
+  "seriesLive": "Đang họp",
+  "seriesThisNote": "Ghi chú này",
+  "seriesOpenNote": "Mở ghi chú",
+  "seriesCreateNote": "Tạo ghi chú",
+  "seriesPrepareNote": "Chuẩn bị tờ họp",
+  "seriesNoNote": "Chưa có ghi chú",
+  "seriesCreating": "Đang tạo…",
+  "seriesCreateFailed": "Chưa tạo được ghi chú. Thử lại sau.",
+  "seriesAllDay": "Cả ngày",
+  "seriesPrevTitle": "So với lần họp trước",
+  "seriesPrevBack": "Quay lại ghi chú",
+  "seriesTabThis": "Lần này",
+  "seriesTabPrev": "Lần trước",
+  "seriesPrevNoOccurrence": "Ghi chú này không thuộc một lần họp cụ thể nên không có lần trước để so.",
+  "seriesPrevNone": "Chưa có ghi chú của lần họp trước",
+  "seriesPrevNoneText": "Khi lần trước có ghi chú, bạn sẽ thấy nó ở đây và mang được việc chưa xong sang.",
+  "seriesPrevOffline": "Cần mạng để tải ghi chú lần trước",
+  "seriesPrevOfflineText": "Ghi chú lần trước chưa có trên máy. Kết nối mạng rồi thử lại.",
+  "seriesPrevError": "Chưa mở được ghi chú lần trước",
+  "seriesPrevEmptyNote": "Ghi chú này còn trống",
+  "seriesCarryNothing": "Không có việc chưa xong để mang sang",
+  "seriesViewOnly": "Bạn chỉ có quyền xem nên chưa mang việc sang được.",
+  "seriesAllSeries": "Các lần họp",
+  "seriesDeletedTitle": "Sự kiện đã bị xóa — ghi chú vẫn còn",
+  "seriesDeletedText": "Ghi chú này không mất. Gắn lại vào một sự kiện khác hoặc giữ làm ghi chú độc lập.",
+  "seriesAttach": "Gắn vào sự kiện khác",
+  "seriesKeep": "Giữ làm ghi chú độc lập",
+  "seriesDeletedViewOnly": "Bạn chỉ có quyền xem nên chưa thể gắn lại hay đổi ghi chú.",
+  "seriesPickTitle": "Chọn sự kiện",
+  "seriesPickEmpty": "Không có sự kiện nào chưa có ghi chú.",
+  "seriesKept": "Đã chuyển thành ghi chú độc lập",
+  "seriesAttached": "Đã gắn ghi chú vào sự kiện",
+  "seriesActionFailed": "Chưa thực hiện được. Thử lại sau.",
+  "notifFlowClose": "Đóng",
+  "notifFlowPrimerTitle": "Để bạn không lỡ cuộc họp",
+  "notifFlowPrimerLead": "Team Notes chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào.",
+  "notifFlowPrimerBadge1": "Chỉ 3 loại",
+  "notifFlowPrimerBadge2": "Không quảng cáo",
+  "notifFlowPrimerBadge3": "Tắt từng loại",
+  "notifFlowPrimerFoot": "Từ chối cũng không sao — mọi tính năng vẫn dùng được, bạn bật lại ở Cài đặt.",
+  "notifFlowPrimerYes": "Bật thông báo",
+  "notifFlowPrimerLater": "Để sau",
+  "notifFlowDeniedTitle": "Thông báo đang tắt",
+  "notifFlowDeniedSub": "Bật lại trong 3 bước",
+  "notifFlowDeniedLead": "Bạn vẫn dùng đủ mọi tính năng. Lời nhắc vẫn được ghi trong app, chỉ là máy sẽ không đẩy lên màn hình.",
+  "notifFlowDeniedStep1": "Mở Cài đặt của máy",
+  "notifFlowDeniedStep2": "Chọn Team Notes › Thông báo",
+  "notifFlowDeniedStep3": "Bật \"Cho phép thông báo\"",
+  "notifFlowDeniedNote": "Tên các mục có thể khác chút tùy phiên bản hệ điều hành.",
+  "notifFlowDeniedOpen": "Mở Cài đặt",
+  "notifFlowDeniedStillOff": "Thông báo vẫn đang tắt. Hãy bật rồi quay lại app.",
+  "notifFlowPreviewHint": "Chạm một dòng để xem thử thông báo trông thế nào",
+  "notifFlowPreviewEvent": "Lời nhắc sự kiện",
+  "notifFlowPreviewTask": "Việc được giao",
+  "notifFlowPreviewComment": "Bình luận mới",
+  "notifFlowPreviewEventTitle": "Họp tuần sản phẩm bắt đầu sau 10 phút",
+  "notifFlowPreviewEventBody": "Phòng Hà Nội · 09:00",
+  "notifFlowPreviewTaskTitle": "Linh giao cho bạn: Gửi báo giá cho Kuma",
+  "notifFlowPreviewTaskBody": "Hạn thứ Sáu",
+  "notifFlowPreviewCommentTitle": "Minh nhắc đến bạn trong \"Họp ngân sách\"",
+  "notifFlowPreviewCommentBody": "\"Bạn xem giúp mục chi phí quảng cáo nhé\"",
+  "notifFlowPreviewApp": "Team Notes · bây giờ",
+  "notifFlowOsTitle": "\"Team Notes\" muốn gửi thông báo cho bạn",
+  "notifFlowOsBody": "Thông báo có thể gồm cảnh báo, âm thanh và nhãn biểu tượng. Bạn chỉnh được trong Cài đặt.",
+  "notifFlowOsAllow": "Cho phép",
+  "notifFlowOsDeny": "Không cho phép",
+  "notifFlowOsNote": "Đây là hộp thoại của hệ điều hành mô phỏng — bản thật do máy hiển thị, app không sửa được chữ.",
+  "connectivityOfflineBanner": "Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng",
+  "connectivityUpdatingBanner": "Đã có mạng — đang cập nhật…",
+  "connectivityDetails": "Chi tiết",
+  "connectivityNeedText": "Bạn đang ngoại tuyến nên thao tác này chưa được thực hiện và chưa được ghi nhận. Kết nối mạng rồi thử lại.",
+  "connectivityUnderstood": "Đã hiểu",
+  "connectivityRetry": "Thử lại",
+  "connectivityNoDataTitle": "Chưa có dữ liệu trên máy, cần mạng",
+  "connectivityNoDataText": "Phần này chưa từng được tải về máy. Trang trống ở đây không có nghĩa là không có gì.",
+  "connectivityNoDataAction": "Thử khi có mạng",
+  "connectivityFirstLaunchTitle": "Lần đầu mở: chưa có dữ liệu trên máy",
+  "connectivityFirstLaunchCaption": "Đang tải dữ liệu lần đầu…",
+  "connectivityFirstLaunchText": "Cần tải về một lần. Lần sau dữ liệu đã lưu hiện ngay, mạng cập nhật sau.",
+  "connectivityHelpTitle": "Cần mạng hay không?",
+  "connectivityHelpIntro": "Chạm thử từng dòng để xem app báo gì. Thao tác cần mạng sẽ không bị ghi nhận như đã làm.",
+  "connectivityHelpOnline": "Có mạng — mọi thao tác chạy bình thường",
+  "connectivityHelpOffline": "Ngoại tuyến — chạm thử các thao tác",
+  "connectivityNeedNet": "Cần mạng",
+  "connectivityDoNow": "Làm được ngay, đồng bộ sau",
+  "connectivityBadgeNeed": "Cần mạng",
+  "connectivityBadgeNow": "Ngay lập tức",
+  "connectivityPermFirst": "Nếu bạn thiếu quyền, app báo về quyền trước, không báo về mạng.",
+  "connectivityResultNow": "Làm được ngay. Thay đổi lưu trên máy và đồng bộ khi có mạng.",
+  "connectivityResultOnline": "Có mạng nên thao tác này chạy bình thường.",
+  "connectivityBack": "Quay lại",
+  "wsDangerBack": "Quay lại",
+  "wsDangerOffline": "Cần có mạng — chưa có gì thay đổi, mọi thứ giữ nguyên.",
+  "wsDangerForbidden": "Chỉ Chủ sở hữu mới dùng được mục này.",
+  "wsDangerErrorGeneric": "Chưa làm được. Chưa có gì thay đổi, hãy thử lại khi có mạng.",
+  "wsDangerTransferTitle": "Chuyển quyền chủ sở hữu",
+  "wsDangerTransferLead": "Chọn thành viên sẽ trở thành Chủ sở hữu mới. Bạn sẽ trở thành Quản trị viên.",
+  "wsDangerTransferEmpty": "Chưa có thành viên nào khác",
+  "wsDangerTransferEmptyText": "Hãy mời ai đó vào không gian trước khi chuyển quyền.",
+  "wsDangerInviteCta": "Mời thành viên",
+  "wsDangerConfirmTitle": "Xác nhận chuyển quyền",
+  "wsDangerChangesHead": "Điều gì sẽ thay đổi",
+  "wsDangerYouBecomeAdmin": "Bạn trở thành Quản trị viên",
+  "wsDangerIrreversible": "Sau khi chuyển, bạn không tự lấy lại được. Chỉ Chủ sở hữu mới có thể chuyển quyền lại.",
+  "wsDangerHold": "Giữ để chuyển quyền",
+  "wsDangerHolding": "Tiếp tục giữ…",
+  "wsDangerHoldHint": "Giữ khoảng 1,5 giây (hoặc giữ phím Enter). Thả sớm sẽ hủy.",
+  "wsDangerPickOther": "Chọn người khác",
+  "wsDangerToSettings": "Về cài đặt",
+  "wsDangerInvalidTarget": "Người này không còn là thành viên khác của không gian. Hãy chọn người khác.",
+  "wsDangerDeleteTitle": "Xóa không gian làm việc",
+  "wsDangerWhatHappens": "Điều gì sẽ xảy ra",
+  "wsDangerJustLeave": "Chỉ muốn rời đi?",
+  "wsDangerJustLeaveText": "Chuyển quyền chủ sở hữu để team vẫn còn dữ liệu.",
+  "wsDangerTransferCta": "Chuyển quyền",
+  "wsDangerTypeName": "Gõ đúng tên để xác nhận",
+  "wsDangerTypeNameHint": "Phân biệt hoa thường.",
+  "wsDangerDeleteForever": "Xóa không gian",
+  "wsDangerUndo": "Hoàn tác",
+  "wsDangerSwitchOther": "Chọn không gian khác",
+  "wsDangerUndone": "Đã hoàn tác. Không gian vẫn còn nguyên.",
+  "wsDangerLeaveTitle": "Rời không gian làm việc",
+  "wsDangerBlockedTitle": "Chủ sở hữu chưa thể rời ngay",
+  "wsDangerBlockedTransfer": "Chuyển quyền cho thành viên khác",
+  "wsDangerBlockedTransferSub": "Khuyên dùng — team vẫn giữ dữ liệu, bạn trở thành Quản trị viên rồi rời.",
+  "wsDangerBlockedDelete": "Xóa không gian làm việc",
+  "wsDangerBlockedDeleteSub": "Toàn bộ ghi chú, lịch, thành viên bị xóa.",
+  "wsDangerBlockedOnly": "Bạn là thành viên duy nhất nên chỉ có thể xóa không gian này.",
+  "wsDangerWhenLeave": "Khi bạn rời",
+  "wsDangerWipeLocal": "Xóa dữ liệu đã tải trên máy này",
+  "wsDangerWipeLocalSub": "Thay đổi chưa đồng bộ cũng sẽ mất.",
+  "wsDangerUnderstand": "Tôi hiểu và muốn rời",
+  "wsDangerStay": "Ở lại",
+  "wsDangerLeave": "Rời khỏi",
+  "wsDangerLeft": "Đã rời không gian",
+  "wsDangerNotMember": "Bạn không còn là thành viên của không gian này.",
+  "seriesSummary": "{held} lần đã họp · {upcoming} lần sắp tới",
+  "@seriesSummary": {
+    "placeholders": {
+      "held": {
+        "type": "int"
+      },
+      "upcoming": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesOrdinal": "Lần {n}",
+  "@seriesOrdinal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesCarry": "Mang {n} việc chưa xong sang lần này",
+  "@seriesCarry": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesCarried": "Đã mang {n} việc sang lần này",
+  "@seriesCarried": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "connectivityNeedTitle": "Cần mạng để {verb}",
+  "@connectivityNeedTitle": {
+    "placeholders": {
+      "verb": {
+        "type": "String"
+      }
+    }
+  },
+  "connectivityNeedRole": "Cần quyền {role} trở lên",
+  "@connectivityNeedRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "wsDangerBecomesOwner": "{name} trở thành Chủ sở hữu",
+  "@wsDangerBecomesOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsDangerTransferred": "Đã chuyển quyền cho {name}",
+  "@wsDangerTransferred": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsDangerMembersCount": "{n} thành viên",
+  "@wsDangerMembersCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wsDangerDeletedTitle": "Đã xóa “{name}”",
+  "@wsDangerDeletedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsDangerUndoLeft": "Hoàn tác được trong thời hạn: {label}.",
+  "@wsDangerUndoLeft": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wsDangerLeaveHead": "Rời khỏi “{name}”?",
+  "@wsDangerLeaveHead": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsDangerDeleteEffect1": "Toàn bộ ghi chú, lịch và thành viên bị xóa theo chính sách giữ dữ liệu.",
+  "wsDangerDeleteEffect2": "Các thành viên khác sẽ nhận được thông báo; mục này biến khỏi danh sách của họ.",
+  "wsDangerDeleteEffect3": "Bạn còn hoàn tác được trong 7 ngày kể từ lúc xóa.",
+  "wsDangerLeaveEffect1Title": "Không còn thấy dữ liệu của team",
+  "wsDangerLeaveEffect1Text": "Mục này biến khỏi danh sách của bạn.",
+  "wsDangerLeaveEffect2Title": "Ghi chú bạn đã viết vẫn ở lại",
+  "wsDangerLeaveEffect2Text": "Team vẫn đọc và sửa được.",
+  "wsDangerLeaveEffect3Title": "Muốn quay lại phải được mời lại",
+  "wsDangerLeaveEffect3Text": "Liên kết mời cũ không còn dùng cho bạn.",
+  "offlineActWsCreateLabel": "Tạo không gian làm việc",
+  "offlineActWsCreateVerb": "tạo không gian làm việc",
+  "offlineActWsDeleteLabel": "Xóa không gian làm việc",
+  "offlineActWsDeleteVerb": "xóa không gian làm việc",
+  "offlineActInviteLabel": "Mời thành viên",
+  "offlineActInviteVerb": "mời thành viên",
+  "offlineActInviteLinkLabel": "Tạo hoặc thu hồi liên kết mời",
+  "offlineActInviteLinkVerb": "tạo hoặc thu hồi liên kết mời",
+  "offlineActSearchRemoteLabel": "Tìm trong dữ liệu chưa tải",
+  "offlineActSearchRemoteVerb": "tìm trong dữ liệu chưa tải",
+  "offlineActGcalLabel": "Kết nối Lịch Google",
+  "offlineActGcalVerb": "kết nối Lịch Google",
+  "offlineActDeleteAccountLabel": "Xóa tài khoản",
+  "offlineActDeleteAccountVerb": "xóa tài khoản",
+  "offlineActReadLabel": "Đọc ghi chú và lịch đã tải",
+  "offlineActReadVerb": "đọc ghi chú và lịch đã tải",
+  "offlineActEditLabel": "Sửa ghi chú",
+  "offlineActEditVerb": "sửa ghi chú",
+  "offlineActEventLabel": "Tạo và sửa sự kiện",
+  "offlineActEventVerb": "tạo và sửa sự kiện",
+  "offlineActCommentLabel": "Thêm bình luận",
+  "offlineActCommentVerb": "thêm bình luận",
+  "offlineActTrashRestoreLabel": "Khôi phục từ Thùng rác",
+  "offlineActTrashRestoreVerb": "khôi phục từ Thùng rác"
 }

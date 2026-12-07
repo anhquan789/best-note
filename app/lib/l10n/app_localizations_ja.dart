@@ -6124,4 +6124,619 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get foldersOptTrashSub => '30日間保持され、その後完全に削除されます。';
+
+  @override
+  String get seriesTitle => '会議の一覧';
+
+  @override
+  String get seriesMeetTitle => 'シリーズの会議';
+
+  @override
+  String get seriesBack => '戻る';
+
+  @override
+  String get seriesOfflineBanner => 'オフライン — 1回の会議のノートは作成でき、後で同期されます';
+
+  @override
+  String get seriesLoadError => '会議シリーズを読み込めませんでした';
+
+  @override
+  String get seriesRetry => '再試行';
+
+  @override
+  String get seriesEmpty => 'このシリーズにはまだ会議がありません';
+
+  @override
+  String get seriesNotInEvent => 'このノートはどの予定にも属していません';
+
+  @override
+  String get seriesRule => '会議ごとに1つのノート';
+
+  @override
+  String get seriesRuleText => '前回の未完了のタスクは、次回のノートを作成するときに引き継がれます。';
+
+  @override
+  String get seriesHeld => '開催済み';
+
+  @override
+  String get seriesUpcoming => '今後';
+
+  @override
+  String get seriesLive => '開催中';
+
+  @override
+  String get seriesThisNote => 'このノート';
+
+  @override
+  String get seriesOpenNote => 'ノートを開く';
+
+  @override
+  String get seriesCreateNote => 'ノートを作成';
+
+  @override
+  String get seriesPrepareNote => '会議シートを準備';
+
+  @override
+  String get seriesNoNote => 'ノートはまだありません';
+
+  @override
+  String get seriesCreating => '作成中…';
+
+  @override
+  String get seriesCreateFailed => 'ノートを作成できませんでした。後でもう一度お試しください。';
+
+  @override
+  String get seriesAllDay => '終日';
+
+  @override
+  String get seriesPrevTitle => '前回の会議との比較';
+
+  @override
+  String get seriesPrevBack => 'ノートに戻る';
+
+  @override
+  String get seriesTabThis => '今回';
+
+  @override
+  String get seriesTabPrev => '前回';
+
+  @override
+  String get seriesPrevNoOccurrence => 'このノートは特定の会議に紐づいていないため、比較できる前回はありません。';
+
+  @override
+  String get seriesPrevNone => '前回の会議のノートはありません';
+
+  @override
+  String get seriesPrevNoneText => '前回の会議にノートがあると、ここに表示され、未完了のタスクを引き継げます。';
+
+  @override
+  String get seriesPrevOffline => '前回のノートの読み込みにはネットワーク接続が必要です';
+
+  @override
+  String get seriesPrevOfflineText => '前回のノートはこの端末にありません。接続してもう一度お試しください。';
+
+  @override
+  String get seriesPrevError => '前回のノートを開けませんでした';
+
+  @override
+  String get seriesPrevEmptyNote => 'このノートは空です';
+
+  @override
+  String get seriesCarryNothing => '引き継ぐ未完了のタスクはありません';
+
+  @override
+  String get seriesViewOnly => '閲覧のみの権限のため、まだタスクを引き継げません。';
+
+  @override
+  String get seriesAllSeries => '会議の一覧';
+
+  @override
+  String get seriesDeletedTitle => '予定は削除されました — ノートは残っています';
+
+  @override
+  String get seriesDeletedText => 'このノートは失われていません。別の予定に紐づけるか、単独のノートとして残せます。';
+
+  @override
+  String get seriesAttach => '別の予定に紐づける';
+
+  @override
+  String get seriesKeep => '単独のノートとして残す';
+
+  @override
+  String get seriesDeletedViewOnly => '閲覧のみの権限のため、まだ紐づけ直しやノートの変更はできません。';
+
+  @override
+  String get seriesPickTitle => '予定を選択';
+
+  @override
+  String get seriesPickEmpty => 'ノートのない予定はありません。';
+
+  @override
+  String get seriesKept => '単独のノートにしました';
+
+  @override
+  String get seriesAttached => 'ノートを予定に紐づけました';
+
+  @override
+  String get seriesActionFailed => '実行できませんでした。後でもう一度お試しください。';
+
+  @override
+  String get notifFlowClose => '閉じる';
+
+  @override
+  String get notifFlowPrimerTitle => '会議を見逃さないために';
+
+  @override
+  String get notifFlowPrimerLead =>
+      'Team Notesは、本当に必要なときだけ通知します: 予定のリマインダー、割り当てられたタスク、あなたへのメンションです。いつでもオフにできます。';
+
+  @override
+  String get notifFlowPrimerBadge1 => '3種類だけ';
+
+  @override
+  String get notifFlowPrimerBadge2 => '広告なし';
+
+  @override
+  String get notifFlowPrimerBadge3 => '種類ごとにオフ';
+
+  @override
+  String get notifFlowPrimerFoot => '許可しなくても問題ありません。すべての機能は使え、あとで設定からオンにできます。';
+
+  @override
+  String get notifFlowPrimerYes => '通知をオンにする';
+
+  @override
+  String get notifFlowPrimerLater => 'あとで';
+
+  @override
+  String get notifFlowDeniedTitle => '通知はオフです';
+
+  @override
+  String get notifFlowDeniedSub => '3ステップでオンに戻す';
+
+  @override
+  String get notifFlowDeniedLead =>
+      'すべての機能は引き続き使えます。リマインダーはアプリ内に記録されますが、端末が画面に通知を表示しません。';
+
+  @override
+  String get notifFlowDeniedStep1 => '端末の設定を開く';
+
+  @override
+  String get notifFlowDeniedStep2 => 'Team Notes › 通知 を選ぶ';
+
+  @override
+  String get notifFlowDeniedStep3 => '「通知を許可」をオンにする';
+
+  @override
+  String get notifFlowDeniedNote => '項目名はOSのバージョンによって少し異なる場合があります。';
+
+  @override
+  String get notifFlowDeniedOpen => '設定を開く';
+
+  @override
+  String get notifFlowDeniedStillOff => '通知はまだオフです。オンにしてからアプリに戻ってください。';
+
+  @override
+  String get notifFlowPreviewHint => '行をタップして通知の見た目をプレビュー';
+
+  @override
+  String get notifFlowPreviewEvent => '予定のリマインダー';
+
+  @override
+  String get notifFlowPreviewTask => '割り当てられたタスク';
+
+  @override
+  String get notifFlowPreviewComment => '新しいコメント';
+
+  @override
+  String get notifFlowPreviewEventTitle => 'プロダクト週次会議が10分後に始まります';
+
+  @override
+  String get notifFlowPreviewEventBody => 'ハノイの会議室 · 09:00';
+
+  @override
+  String get notifFlowPreviewTaskTitle => 'Linhからの割り当て: Kumaに見積もりを送る';
+
+  @override
+  String get notifFlowPreviewTaskBody => '期限は金曜日';
+
+  @override
+  String get notifFlowPreviewCommentTitle => 'Minhが「予算会議」であなたをメンションしました';
+
+  @override
+  String get notifFlowPreviewCommentBody => '「広告費の項目を確認してもらえますか？」';
+
+  @override
+  String get notifFlowPreviewApp => 'Team Notes · 今';
+
+  @override
+  String get notifFlowOsTitle => '「Team Notes」は通知を送信します。よろしいですか？';
+
+  @override
+  String get notifFlowOsBody => '通知にはアラート、サウンド、アイコンバッジが含まれる場合があります。設定で変更できます。';
+
+  @override
+  String get notifFlowOsAllow => '許可';
+
+  @override
+  String get notifFlowOsDeny => '許可しない';
+
+  @override
+  String get notifFlowOsNote => 'これは模擬のOSダイアログです。本物は端末が表示し、アプリは文言を変更できません。';
+
+  @override
+  String get connectivityOfflineBanner => 'オフライン — 変更はオンラインになると同期されます';
+
+  @override
+  String get connectivityUpdatingBanner => 'オンラインに復帰 — 更新中…';
+
+  @override
+  String get connectivityDetails => '詳細';
+
+  @override
+  String get connectivityNeedText =>
+      'オフラインのため、この操作は実行されず、記録もされていません。接続してもう一度お試しください。';
+
+  @override
+  String get connectivityUnderstood => '了解';
+
+  @override
+  String get connectivityRetry => '再試行';
+
+  @override
+  String get connectivityNoDataTitle => '端末にまだデータがなく、ネットワーク接続が必要です';
+
+  @override
+  String get connectivityNoDataText =>
+      'この部分は一度も端末にダウンロードされていません。ここが空でも、何もないという意味ではありません。';
+
+  @override
+  String get connectivityNoDataAction => 'オンラインのときに試す';
+
+  @override
+  String get connectivityFirstLaunchTitle => '初回起動: 端末にまだデータがありません';
+
+  @override
+  String get connectivityFirstLaunchCaption => '初回のデータを読み込み中…';
+
+  @override
+  String get connectivityFirstLaunchText =>
+      '一度ダウンロードが必要です。次回からは保存済みのデータがすぐに表示され、ネットワークで後から更新されます。';
+
+  @override
+  String get connectivityHelpTitle => '接続は必要？';
+
+  @override
+  String get connectivityHelpIntro =>
+      '各行をタップすると、アプリの表示を確認できます。接続が必要な操作は、実行されたものとして記録されません。';
+
+  @override
+  String get connectivityHelpOnline => 'オンライン — すべての操作が通常どおり動作します';
+
+  @override
+  String get connectivityHelpOffline => 'オフライン — 操作を試す';
+
+  @override
+  String get connectivityNeedNet => '接続が必要';
+
+  @override
+  String get connectivityDoNow => 'すぐにできて、後で同期';
+
+  @override
+  String get connectivityBadgeNeed => '接続が必要';
+
+  @override
+  String get connectivityBadgeNow => '即時';
+
+  @override
+  String get connectivityPermFirst => '権限が足りない場合、アプリは接続より先に権限について知らせます。';
+
+  @override
+  String get connectivityResultNow => 'すぐにできます。変更は端末に保存され、オンラインになると同期されます。';
+
+  @override
+  String get connectivityResultOnline => 'オンラインのため、この操作は通常どおり動作します。';
+
+  @override
+  String get connectivityBack => '戻る';
+
+  @override
+  String get wsDangerBack => '戻る';
+
+  @override
+  String get wsDangerOffline => 'ネットワーク接続が必要です — 何も変更されておらず、すべてそのままです。';
+
+  @override
+  String get wsDangerForbidden => 'これを使えるのはオーナーだけです。';
+
+  @override
+  String get wsDangerErrorGeneric =>
+      '実行できませんでした。何も変更されていません。オンラインのときにもう一度お試しください。';
+
+  @override
+  String get wsDangerTransferTitle => 'オーナー権限を移譲';
+
+  @override
+  String get wsDangerTransferLead => '新しいオーナーになるメンバーを選んでください。あなたは管理者になります。';
+
+  @override
+  String get wsDangerTransferEmpty => '他のメンバーはまだいません';
+
+  @override
+  String get wsDangerTransferEmptyText => 'オーナー権限を移譲する前に、ワークスペースに誰かを招待してください。';
+
+  @override
+  String get wsDangerInviteCta => 'メンバーを招待';
+
+  @override
+  String get wsDangerConfirmTitle => '移譲の確認';
+
+  @override
+  String get wsDangerChangesHead => '変更される内容';
+
+  @override
+  String get wsDangerYouBecomeAdmin => 'あなたは管理者になります';
+
+  @override
+  String get wsDangerIrreversible =>
+      '移譲後は、自分で取り戻すことはできません。再度オーナー権限を移譲できるのはオーナーだけです。';
+
+  @override
+  String get wsDangerHold => '長押しして移譲';
+
+  @override
+  String get wsDangerHolding => 'そのまま長押し…';
+
+  @override
+  String get wsDangerHoldHint =>
+      '約1.5秒間押し続けてください（またはEnterキーを押し続けます）。早く離すとキャンセルされます。';
+
+  @override
+  String get wsDangerPickOther => '別の人を選ぶ';
+
+  @override
+  String get wsDangerToSettings => '設定に戻る';
+
+  @override
+  String get wsDangerInvalidTarget =>
+      'この人はもうワークスペースの別のメンバーではありません。別の人を選んでください。';
+
+  @override
+  String get wsDangerDeleteTitle => 'ワークスペースを削除';
+
+  @override
+  String get wsDangerWhatHappens => '何が起こるか';
+
+  @override
+  String get wsDangerJustLeave => '退出だけしたい？';
+
+  @override
+  String get wsDangerJustLeaveText => 'チームのデータを残すために、オーナー権限を移譲してください。';
+
+  @override
+  String get wsDangerTransferCta => 'オーナー権限を移譲';
+
+  @override
+  String get wsDangerTypeName => '確認のため正確な名前を入力';
+
+  @override
+  String get wsDangerTypeNameHint => '大文字と小文字を区別します。';
+
+  @override
+  String get wsDangerDeleteForever => 'ワークスペースを削除';
+
+  @override
+  String get wsDangerUndo => '元に戻す';
+
+  @override
+  String get wsDangerSwitchOther => '別のワークスペースを選ぶ';
+
+  @override
+  String get wsDangerUndone => '元に戻しました。ワークスペースはそのままです。';
+
+  @override
+  String get wsDangerLeaveTitle => 'ワークスペースから退出';
+
+  @override
+  String get wsDangerBlockedTitle => 'オーナーはまだ退出できません';
+
+  @override
+  String get wsDangerBlockedTransfer => '別のメンバーにオーナー権限を移譲';
+
+  @override
+  String get wsDangerBlockedTransferSub =>
+      'おすすめ — チームはデータを保持し、あなたは管理者になってから退出します。';
+
+  @override
+  String get wsDangerBlockedDelete => 'ワークスペースを削除';
+
+  @override
+  String get wsDangerBlockedDeleteSub => 'すべてのノート、カレンダー、メンバーが削除されます。';
+
+  @override
+  String get wsDangerBlockedOnly => 'あなたが唯一のメンバーなので、このワークスペースは削除のみ可能です。';
+
+  @override
+  String get wsDangerWhenLeave => '退出すると';
+
+  @override
+  String get wsDangerWipeLocal => 'この端末にダウンロードしたデータを削除';
+
+  @override
+  String get wsDangerWipeLocalSub => '未同期の変更も失われます。';
+
+  @override
+  String get wsDangerUnderstand => '理解したうえで退出する';
+
+  @override
+  String get wsDangerStay => 'とどまる';
+
+  @override
+  String get wsDangerLeave => '退出';
+
+  @override
+  String get wsDangerLeft => 'ワークスペースから退出しました';
+
+  @override
+  String get wsDangerNotMember => 'あなたはもうこのワークスペースのメンバーではありません。';
+
+  @override
+  String seriesSummary(int held, int upcoming) {
+    return '開催済み$held回 · 今後$upcoming回';
+  }
+
+  @override
+  String seriesOrdinal(int n) {
+    return '第$n回';
+  }
+
+  @override
+  String seriesCarry(int n) {
+    return '未完了の$n件のタスクを今回に引き継ぐ';
+  }
+
+  @override
+  String seriesCarried(int n) {
+    return '$n件のタスクを今回に引き継ぎました';
+  }
+
+  @override
+  String connectivityNeedTitle(String verb) {
+    return '$verbにはネットワーク接続が必要です';
+  }
+
+  @override
+  String connectivityNeedRole(String role) {
+    return '$role以上の権限が必要です';
+  }
+
+  @override
+  String wsDangerBecomesOwner(String name) {
+    return '$nameが新しいオーナーになります';
+  }
+
+  @override
+  String wsDangerTransferred(String name) {
+    return '$nameにオーナー権限を移譲しました';
+  }
+
+  @override
+  String wsDangerMembersCount(int n) {
+    return '$n人のメンバー';
+  }
+
+  @override
+  String wsDangerDeletedTitle(String name) {
+    return '「$name」を削除しました';
+  }
+
+  @override
+  String wsDangerUndoLeft(String label) {
+    return '元に戻せる期限: $label';
+  }
+
+  @override
+  String wsDangerLeaveHead(String name) {
+    return '「$name」から退出しますか？';
+  }
+
+  @override
+  String get wsDangerDeleteEffect1 =>
+      'すべてのノート、カレンダー、メンバーが、データ保持ポリシーに従って削除されます。';
+
+  @override
+  String get wsDangerDeleteEffect2 => '他のメンバーに通知され、この項目は彼らの一覧から消えます。';
+
+  @override
+  String get wsDangerDeleteEffect3 => '削除から7日以内なら元に戻せます。';
+
+  @override
+  String get wsDangerLeaveEffect1Title => 'チームのデータが見えなくなります';
+
+  @override
+  String get wsDangerLeaveEffect1Text => 'この項目はあなたの一覧から消えます。';
+
+  @override
+  String get wsDangerLeaveEffect2Title => 'あなたが書いたノートは残ります';
+
+  @override
+  String get wsDangerLeaveEffect2Text => 'チームは引き続き読み書きできます。';
+
+  @override
+  String get wsDangerLeaveEffect3Title => '戻るには再度招待される必要があります';
+
+  @override
+  String get wsDangerLeaveEffect3Text => '以前の招待リンクはあなたには使えなくなります。';
+
+  @override
+  String get offlineActWsCreateLabel => 'ワークスペースを作成';
+
+  @override
+  String get offlineActWsCreateVerb => 'ワークスペースを作成する';
+
+  @override
+  String get offlineActWsDeleteLabel => 'ワークスペースを削除';
+
+  @override
+  String get offlineActWsDeleteVerb => 'ワークスペースを削除する';
+
+  @override
+  String get offlineActInviteLabel => 'メンバーを招待';
+
+  @override
+  String get offlineActInviteVerb => 'メンバーを招待する';
+
+  @override
+  String get offlineActInviteLinkLabel => '招待リンクの作成または取り消し';
+
+  @override
+  String get offlineActInviteLinkVerb => '招待リンクを作成または取り消す';
+
+  @override
+  String get offlineActSearchRemoteLabel => '未ダウンロードのデータを検索';
+
+  @override
+  String get offlineActSearchRemoteVerb => '未ダウンロードのデータを検索する';
+
+  @override
+  String get offlineActGcalLabel => 'Googleカレンダーを接続';
+
+  @override
+  String get offlineActGcalVerb => 'Googleカレンダーを接続する';
+
+  @override
+  String get offlineActDeleteAccountLabel => 'アカウントを削除';
+
+  @override
+  String get offlineActDeleteAccountVerb => 'アカウントを削除する';
+
+  @override
+  String get offlineActReadLabel => 'ダウンロード済みのノートとカレンダーを読む';
+
+  @override
+  String get offlineActReadVerb => 'ダウンロード済みのノートとカレンダーを読む';
+
+  @override
+  String get offlineActEditLabel => 'ノートを編集';
+
+  @override
+  String get offlineActEditVerb => 'ノートを編集する';
+
+  @override
+  String get offlineActEventLabel => '予定の作成と編集';
+
+  @override
+  String get offlineActEventVerb => '予定を作成・編集する';
+
+  @override
+  String get offlineActCommentLabel => 'コメントを追加';
+
+  @override
+  String get offlineActCommentVerb => 'コメントを追加する';
+
+  @override
+  String get offlineActTrashRestoreLabel => 'ゴミ箱から復元';
+
+  @override
+  String get offlineActTrashRestoreVerb => 'ゴミ箱から復元する';
 }

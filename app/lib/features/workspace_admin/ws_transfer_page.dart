@@ -10,8 +10,8 @@ import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_scaffold.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/workspace/danger_policy.dart';
-import 'ws_danger_strings.dart';
 import 'ws_danger_widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-WS-TRANSFER (Gói WP-13) — chọn thành viên sẽ nhận quyền chủ sở hữu. Chỉ Chủ sở hữu; người nhận phải là thành viên khác.
 class WsTransferPage extends ConsumerWidget {
@@ -28,24 +28,24 @@ class WsTransferPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
-        title: WsDangerStrings.transferTitle,
-        backLabel: WsDangerStrings.back,
+        title: context.l10n.wsDangerTransferTitle,
+        backLabel: context.l10n.wsDangerBack,
         fallbackRoute: '/settings/workspace',
         children: [
           if (!canUseDanger(role))
-            const DangerNote(noteKey: 'danger-forbidden', text: WsDangerStrings.forbidden)
+            DangerNote(noteKey: 'danger-forbidden', text: context.l10n.wsDangerForbidden)
           else ...[
-            if (offline) const DangerNote(noteKey: 'danger-offline', text: WsDangerStrings.offline, icon: 'cloud_off'),
-            Text(WsDangerStrings.transferLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+            if (offline) DangerNote(noteKey: 'danger-offline', text: context.l10n.wsDangerOffline, icon: 'cloud_off'),
+            Text(context.l10n.wsDangerTransferLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.s4),
             if (members.hasValue && cands.isEmpty)
               KeyedSubtree(
                 key: const Key('transfer-empty'),
                 child: StateBlock(
                   art: const ToneArt(icon: 'users', tone: NoteTone.neutral),
-                  title: WsDangerStrings.transferEmpty,
-                  text: WsDangerStrings.transferEmptyText,
-                  actions: [PillButton(label: WsDangerStrings.inviteCta, kind: BtnKind.tonal, onTap: () => context.push('/settings/members'))],
+                  title: context.l10n.wsDangerTransferEmpty,
+                  text: context.l10n.wsDangerTransferEmptyText,
+                  actions: [PillButton(label: context.l10n.wsDangerInviteCta, kind: BtnKind.tonal, onTap: () => context.push('/settings/members'))],
                 ),
               )
             else

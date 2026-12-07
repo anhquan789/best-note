@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import '../../data/sync/connectivity_states.dart';
 import '../theme/tokens.dart';
 import 'app_widgets.dart';
-import 'connectivity_strings.dart';
 import 'skeleton.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SYNC-LOADING — khung chờ khi mở app. Chỉ dùng cho [LoadPhase.firstLaunch] (chưa có dữ liệu trên máy): khung xương, và nếu chờ lâu hơn [explainAfter]
 /// thì thêm lời giải thích "Lần đầu mở…". Khi đã có dữ liệu đã lưu thì KHÔNG dùng khung này: dữ liệu hiện ngay, mạng cập nhật sau.
@@ -38,7 +38,7 @@ class _AppOpenSkeletonState extends State<AppOpenSkeleton> {
 
   @override
   Widget build(BuildContext context) => Column(children: [
-        const NotesSkeleton(caption: ConnectivityStrings.firstLaunchCaption),
-        if (_slow) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(key: Key('first-launch-note'), icon: 'cloud_sync', tone: NoteTone.info, text: '${ConnectivityStrings.firstLaunchTitle}. ${ConnectivityStrings.firstLaunchText}')),
+        NotesSkeleton(caption: context.l10n.connectivityFirstLaunchCaption),
+        if (_slow) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(key: Key('first-launch-note'), icon: 'cloud_sync', tone: NoteTone.info, text: '${context.l10n.connectivityFirstLaunchTitle}. ${context.l10n.connectivityFirstLaunchText}')),
       ]);
 }

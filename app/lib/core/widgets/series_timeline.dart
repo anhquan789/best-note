@@ -11,9 +11,9 @@ import '../utils/calendar_labels.dart';
 import '../utils/zoned_time.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
-import 'series_strings.dart';
 import 'skeleton.dart';
 import 'state_block.dart';
+import '../../l10n/l10n.dart';
 
 /// Dòng thời gian các lần họp của một chuỗi (SCR-EVN-SERIES, SCR-MEET-SERIES): mỗi lần một thẻ với trạng thái, ghi chú (mở/tạo) và đánh dấu ghi chú đang xem.
 class SeriesTimelineView extends ConsumerStatefulWidget {
@@ -33,13 +33,14 @@ class _SeriesTimelineViewState extends ConsumerState<SeriesTimelineView> {
     if (_busy != null) return;
     setState(() => _busy = start);
     final messenger = ScaffoldMessenger.of(context);
+    final failedText = context.l10n.seriesCreateFailed;
     try {
       final id = await ref.read(createSessionNoteProvider)(widget.eventId, start);
       if (mounted) widget.onOpenNote(id);
     } on CalendarException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.message)));
     } catch (_) {
-      messenger.showSnackBar(const SnackBar(content: Text(SeriesStrings.createFailed)));
+      messenger.showSnackBar(SnackBar(content: Text(failedText)));
     } finally {
       if (mounted) setState(() => _busy = null);
     }
@@ -54,14 +55,14 @@ class _SeriesTimelineViewState extends ConsumerState<SeriesTimelineView> {
     if (cal.hasError && event == null) {
       return StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: SeriesStrings.loadError,
+        title: context.l10n.seriesLoadError,
         text: '',
-        actions: [PillButton(label: SeriesStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(calendarProvider))],
+        actions: [PillButton(label: context.l10n.seriesRetry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(calendarProvider))],
       );
     }
     if (cal.isLoading && event == null) return const SingleChildScrollView(child: NotesSkeleton());
-    if (sessions == null || event == null) return const StateBlock(art: SizedBox.shrink(), title: SeriesStrings.empty, text: '');
-    if (sessions.isEmpty) return const StateBlock(art: SizedBox.shrink(), title: SeriesStrings.empty, text: '');
+    if (sessions == null || event == null) return StateBlock(art: SizedBox.shrink(), title: context.l10n.seriesEmpty, text: '');
+    if (sessions.isEmpty) return StateBlock(art: SizedBox.shrink(), title: context.l10n.seriesEmpty, text: '');
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final labels = ref.watch(calendarLabelsProvider);
     final tz = ref.watch(viewerTzProvider);
@@ -73,15 +74,15 @@ class _SeriesTimelineViewState extends ConsumerState<SeriesTimelineView> {
       children: [
         Text(event.title, key: const Key('series-title'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
         const SizedBox(height: AppTokens.s1),
-        Text(SeriesStrings.summary(held, sessions.length - held), key: const Key('series-summary'), style: ts(t.ink2, AppTokens.tSm)),
+        Text(context.l10n.seriesSummary(held, sessions.length - held), key: const Key('series-summary'), style: ts(t.ink2, AppTokens.tSm)),
         const SizedBox(height: AppTokens.s3),
-        const NoteBox(icon: 'info', text: '${SeriesStrings.rule}. ${SeriesStrings.ruleText}'),
+        NoteBox(icon: 'info', text: '${context.l10n.seriesRule}. ${context.l10n.seriesRuleText}'),
         const SizedBox(height: AppTokens.s3),
         for (final s in sessions)
           _SessionCard(
             key: Key('series-row-${s.ordinal}'),
             session: s,
-            when: event.allDay ? '${labels.dayLabel(s.startUtc)} · ${SeriesStrings.allDay}' : _when(labels, wallTime(s.startUtc, tz), wallTime(s.startUtc.add(dur!), tz)),
+            when: event.allDay ? '${labels.dayLabel(s.startUtc)} · ${context.l10n.seriesAllDay}' : _when(labels, wallTime(s.startUtc, tz), wallTime(s.startUtc.add(dur!), tz)),
             live: !event.allDay && !s.startUtc.isAfter(nowUtc) && s.state == SessionState.upcoming,
             current: widget.currentNoteId != null && s.noteId == widget.currentNoteId,
             canEdit: canEdit,
@@ -107,25 +108,25 @@ class _SessionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final upcoming = session.state == SessionState.upcoming;
-    final status = live ? SeriesStrings.live : (upcoming ? SeriesStrings.upcoming : SeriesStrings.held);
+    final status = live ? context.l10n.seriesLive : (upcoming ? context.l10n.seriesUpcoming : context.l10n.seriesHeld);
     final action = onOpen != null
-        ? PillButton(key: Key('series-open-${session.ordinal}'), label: SeriesStrings.openNote, kind: BtnKind.tonal, leading: 'note', expand: false, small: true, onTap: onOpen)
+        ? PillButton(key: Key('series-open-${session.ordinal}'), label: context.l10n.seriesOpenNote, kind: BtnKind.tonal, leading: 'note', expand: false, small: true, onTap: onOpen)
         : onCreate != null
-            ? PillButton(key: Key('series-create-${session.ordinal}'), label: busy ? SeriesStrings.creating : (upcoming ? SeriesStrings.prepareNote : SeriesStrings.createNote), kind: BtnKind.outline, leading: 'plus', expand: false, small: true, onTap: busy ? null : onCreate)
-            : Text(SeriesStrings.noNote, key: Key('series-none-${session.ordinal}'), style: ts(t.ink3, AppTokens.tSm));
+            ? PillButton(key: Key('series-create-${session.ordinal}'), label: busy ? context.l10n.seriesCreating : (upcoming ? context.l10n.seriesPrepareNote : context.l10n.seriesCreateNote), kind: BtnKind.outline, leading: 'plus', expand: false, small: true, onTap: busy ? null : onCreate)
+            : Text(context.l10n.seriesNoNote, key: Key('series-none-${session.ordinal}'), style: ts(t.ink3, AppTokens.tSm));
     return Semantics(
       container: true,
-      label: '${SeriesStrings.ordinal(session.ordinal)}, $when, $status',
+      label: '${context.l10n.seriesOrdinal(session.ordinal)}, $when, $status',
       child: Container(
         margin: const EdgeInsets.only(bottom: AppTokens.s2),
         padding: const EdgeInsets.all(AppTokens.s3),
         decoration: BoxDecoration(color: current ? t.surface2 : t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: current ? t.accent : t.line, width: current ? AppTokens.strokeStrong : AppTokens.stroke)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text(SeriesStrings.ordinal(session.ordinal), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+            Text(context.l10n.seriesOrdinal(session.ordinal), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
             const SizedBox(width: AppTokens.s2),
             _Pill(status, strong: live || upcoming),
-            if (current) ...[const SizedBox(width: AppTokens.s2), _Pill(SeriesStrings.thisNote, strong: true)],
+            if (current) ...[const SizedBox(width: AppTokens.s2), _Pill(context.l10n.seriesThisNote, strong: true)],
           ]),
           const SizedBox(height: AppTokens.s1),
           Text(when, style: ts(t.ink2, AppTokens.tSm)),

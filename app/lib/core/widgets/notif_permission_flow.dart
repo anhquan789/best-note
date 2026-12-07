@@ -6,7 +6,8 @@ import '../../data/reminders/reminder_permission.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
-import 'notif_flow_strings.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
 
 /// Luồng xin quyền thông báo: đã cấp → true; chưa hỏi → màn giải thích (SCR-NOTIF-PRIMER, có xem thử thông báo) rồi hộp thoại hệ điều hành
 /// (bản debug có hộp thoại MÔ PHỎNG, SCR-NOTIF-OSPROMPT); đã từ chối vĩnh viễn → màn "Thông báo đang tắt" (SCR-NOTIF-DENIED).
@@ -54,7 +55,7 @@ class _Frame extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Semantics(
               button: true,
-              label: NotifFlowStrings.close,
+              label: context.l10n.notifFlowClose,
               child: GestureDetector(
                 key: const Key('notif-close'),
                 behavior: HitTestBehavior.opaque,
@@ -97,10 +98,10 @@ class NotifPrimerPage extends StatefulWidget {
 class _NotifPrimerPageState extends State<NotifPrimerPage> {
   String? _shown;
 
-  static const _samples = {
-    'event': ('bell', NotifFlowStrings.previewEvent, NotifFlowStrings.previewEventTitle, NotifFlowStrings.previewEventBody),
-    'task': ('checklist', NotifFlowStrings.previewTask, NotifFlowStrings.previewTaskTitle, NotifFlowStrings.previewTaskBody),
-    'comment': ('note', NotifFlowStrings.previewComment, NotifFlowStrings.previewCommentTitle, NotifFlowStrings.previewCommentBody),
+  static Map<String, (String, String, String, String)> _samples(AppLocalizations l) => {
+    'event': ('bell', l.notifFlowPreviewEvent, l.notifFlowPreviewEventTitle, l.notifFlowPreviewEventBody),
+    'task': ('checklist', l.notifFlowPreviewTask, l.notifFlowPreviewTaskTitle, l.notifFlowPreviewTaskBody),
+    'comment': ('note', l.notifFlowPreviewComment, l.notifFlowPreviewCommentTitle, l.notifFlowPreviewCommentBody),
   };
 
   @override
@@ -133,17 +134,17 @@ class _NotifPrimerPageState extends State<NotifPrimerPage> {
       );
     }
 
-    final sample = _shown == null ? null : _samples[_shown]!;
+    final sample = _shown == null ? null : _samples(context.l10n)[_shown]!;
     return _Frame(
       key: const Key('notif-primer'),
-      title: NotifFlowStrings.primerTitle,
-      lead: NotifFlowStrings.primerLead,
+      title: context.l10n.notifFlowPrimerTitle,
+      lead: context.l10n.notifFlowPrimerLead,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [badge(NotifFlowStrings.primerBadge1), badge(NotifFlowStrings.primerBadge2), badge(NotifFlowStrings.primerBadge3)]),
+        Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [badge(context.l10n.notifFlowPrimerBadge1), badge(context.l10n.notifFlowPrimerBadge2), badge(context.l10n.notifFlowPrimerBadge3)]),
         const SizedBox(height: AppTokens.s4),
-        Text(NotifFlowStrings.previewHint, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
+        Text(context.l10n.notifFlowPreviewHint, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
         const SizedBox(height: AppTokens.s2),
-        for (final e in _samples.entries) row(e.key, e.value),
+        for (final e in _samples(context.l10n).entries) row(e.key, e.value),
         if (sample != null)
           Container(
             key: const Key('notif-preview-card'),
@@ -151,19 +152,19 @@ class _NotifPrimerPageState extends State<NotifPrimerPage> {
             padding: const EdgeInsets.all(AppTokens.s3),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(NotifFlowStrings.previewApp, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+              Text(context.l10n.notifFlowPreviewApp, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
               const SizedBox(height: AppTokens.s1),
               Text(sample.$3, key: const Key('notif-preview-title'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
               Text(sample.$4, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
             ]),
           ),
         const SizedBox(height: AppTokens.s4),
-        Text(NotifFlowStrings.primerFoot, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
+        Text(context.l10n.notifFlowPrimerFoot, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
       ]),
       bar: Column(mainAxisSize: MainAxisSize.min, children: [
-        KeyedSubtree(key: const Key('notif-primer-yes'), child: PillButton(label: NotifFlowStrings.primerYes, leading: 'bell', onTap: () => Navigator.of(context).pop(true))),
+        KeyedSubtree(key: const Key('notif-primer-yes'), child: PillButton(label: context.l10n.notifFlowPrimerYes, leading: 'bell', onTap: () => Navigator.of(context).pop(true))),
         const SizedBox(height: AppTokens.s2),
-        KeyedSubtree(key: const Key('notif-primer-later'), child: PillButton(label: NotifFlowStrings.primerLater, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false))),
+        KeyedSubtree(key: const Key('notif-primer-later'), child: PillButton(label: context.l10n.notifFlowPrimerLater, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false))),
       ]),
     );
   }
@@ -188,17 +189,17 @@ class NotifOsPromptPage extends StatelessWidget {
                 padding: const EdgeInsets.all(AppTokens.s5),
                 decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rXl), border: Border.all(color: t.line), boxShadow: t.elev1),
                 child: Column(children: [
-                  Semantics(header: true, child: Text(NotifFlowStrings.osTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w700, h: 1.3))),
+                  Semantics(header: true, child: Text(context.l10n.notifFlowOsTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w700, h: 1.3))),
                   const SizedBox(height: AppTokens.s2),
-                  Text(NotifFlowStrings.osBody, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+                  Text(context.l10n.notifFlowOsBody, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
                   const SizedBox(height: AppTokens.s4),
-                  KeyedSubtree(key: const Key('osprompt-allow'), child: PillButton(label: NotifFlowStrings.osAllow, onTap: () => Navigator.of(context).pop(true))),
+                  KeyedSubtree(key: const Key('osprompt-allow'), child: PillButton(label: context.l10n.notifFlowOsAllow, onTap: () => Navigator.of(context).pop(true))),
                   const SizedBox(height: AppTokens.s2),
-                  KeyedSubtree(key: const Key('osprompt-deny'), child: PillButton(label: NotifFlowStrings.osDeny, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop(false))),
+                  KeyedSubtree(key: const Key('osprompt-deny'), child: PillButton(label: context.l10n.notifFlowOsDeny, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop(false))),
                 ]),
               ),
               const SizedBox(height: AppTokens.s3),
-              Text(NotifFlowStrings.osNote, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+              Text(context.l10n.notifFlowOsNote, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
             ]),
           ),
         ),
@@ -245,22 +246,22 @@ class _NotifDeniedPageState extends ConsumerState<NotifDeniedPage> {
         );
     return _Frame(
       key: const Key('notif-denied'),
-      title: NotifFlowStrings.deniedTitle,
-      lead: NotifFlowStrings.deniedLead,
+      title: context.l10n.notifFlowDeniedTitle,
+      lead: context.l10n.notifFlowDeniedLead,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(NotifFlowStrings.deniedSub, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
+        Text(context.l10n.notifFlowDeniedSub, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
         const SizedBox(height: AppTokens.s1),
-        step(1, NotifFlowStrings.deniedStep1),
-        step(2, NotifFlowStrings.deniedStep2),
-        step(3, NotifFlowStrings.deniedStep3),
+        step(1, context.l10n.notifFlowDeniedStep1),
+        step(2, context.l10n.notifFlowDeniedStep2),
+        step(3, context.l10n.notifFlowDeniedStep3),
         const SizedBox(height: AppTokens.s2),
-        Text(NotifFlowStrings.deniedNote, style: ts(t.ink3, AppTokens.tXs)),
-        if (_stillOff) ...[const SizedBox(height: AppTokens.s4), const NoteBox(key: Key('notif-denied-still-off'), tone: NoteTone.warn, icon: 'bell_off', text: NotifFlowStrings.deniedStillOff)],
+        Text(context.l10n.notifFlowDeniedNote, style: ts(t.ink3, AppTokens.tXs)),
+        if (_stillOff) ...[const SizedBox(height: AppTokens.s4), NoteBox(key: Key('notif-denied-still-off'), tone: NoteTone.warn, icon: 'bell_off', text: context.l10n.notifFlowDeniedStillOff)],
       ]),
       bar: Column(mainAxisSize: MainAxisSize.min, children: [
-        KeyedSubtree(key: const Key('notif-denied-open'), child: PillButton(label: NotifFlowStrings.deniedOpen, leading: 'settings', onTap: _busy ? null : _open)),
+        KeyedSubtree(key: const Key('notif-denied-open'), child: PillButton(label: context.l10n.notifFlowDeniedOpen, leading: 'settings', onTap: _busy ? null : _open)),
         const SizedBox(height: AppTokens.s2),
-        KeyedSubtree(key: const Key('notif-denied-later'), child: PillButton(label: NotifFlowStrings.primerLater, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false))),
+        KeyedSubtree(key: const Key('notif-denied-later'), child: PillButton(label: context.l10n.notifFlowPrimerLater, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false))),
       ]),
     );
   }

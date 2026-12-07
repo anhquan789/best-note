@@ -13,10 +13,10 @@ import '../../data/repositories/workspace_admin_repository.dart';
 import '../../data/rules/workspace_rules.dart';
 import '../../data/workspace/danger_policy.dart';
 import '../../data/workspace/workspace_policy.dart';
-import 'ws_danger_strings.dart';
 import 'ws_danger_widgets.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/admin_l10n.dart';
+import '../../l10n/flows_l10n.dart';
 
 /// SCR-WS-DELETE (Gói WP-13) — xóa không gian: chỉ Chủ sở hữu, phải gõ lại đúng tên, cần mạng, còn hoàn tác trong 7 ngày.
 class WsDeletePage extends ConsumerStatefulWidget {
@@ -57,7 +57,7 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
   Future<void> _undo() => _run(() async {
         await ref.read(workspacesProvider.notifier).undoDelete();
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text(WsDangerStrings.undone)));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.wsDangerUndone)));
       });
 
   void _switchOther() {
@@ -79,7 +79,7 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
     final matches = w != null && checkDeleteWorkspace(role: role, workspaceName: w.name, typedName: _name.text) is RuleOk;
     final Widget body;
     if (!allowed) {
-      body = const DangerNote(noteKey: 'danger-forbidden', text: WsDangerStrings.forbidden);
+      body = DangerNote(noteKey: 'danger-forbidden', text: context.l10n.wsDangerForbidden);
     } else if (w == null) {
       body = const SizedBox.shrink();
     } else if (w.pendingDeletion) {
@@ -87,49 +87,49 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
       body = KeyedSubtree(
         key: const Key('delete-done'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (offline) const DangerNote(noteKey: 'danger-offline', text: WsDangerStrings.offline, icon: 'cloud_off'),
+          if (offline) DangerNote(noteKey: 'danger-offline', text: context.l10n.wsDangerOffline, icon: 'cloud_off'),
           if (_error != null) DangerNote(noteKey: 'danger-error', text: context.l10n.wsAdminErrorText(_error!), tone: NoteTone.danger),
           StateBlock(
             art: const ToneArt(icon: 'trash', tone: NoteTone.danger),
-            title: WsDangerStrings.deletedTitle(w.name),
-            text: WsDangerStrings.undoLeft(undoRemainingLabel(left)),
+            title: context.l10n.wsDangerDeletedTitle(w.name),
+            text: context.l10n.wsDangerUndoLeft(undoRemainingLabel(left)),
             actions: [
-              KeyedSubtree(key: const Key('delete-undo'), child: PillButton(label: WsDangerStrings.undo, leading: 'undo', onTap: offline || _busy ? null : _undo)),
-              KeyedSubtree(key: const Key('delete-switch'), child: PillButton(label: WsDangerStrings.switchOther, kind: BtnKind.tonal, onTap: _switchOther)),
+              KeyedSubtree(key: const Key('delete-undo'), child: PillButton(label: context.l10n.wsDangerUndo, leading: 'undo', onTap: offline || _busy ? null : _undo)),
+              KeyedSubtree(key: const Key('delete-switch'), child: PillButton(label: context.l10n.wsDangerSwitchOther, kind: BtnKind.tonal, onTap: _switchOther)),
             ],
           ),
         ]),
       );
     } else {
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (offline) const DangerNote(noteKey: 'danger-offline', text: WsDangerStrings.offline, icon: 'cloud_off'),
+        if (offline) DangerNote(noteKey: 'danger-offline', text: context.l10n.wsDangerOffline, icon: 'cloud_off'),
         if (_error != null) DangerNote(noteKey: 'danger-error', text: context.l10n.wsAdminErrorText(_error!), tone: NoteTone.danger),
         Semantics(header: true, child: Text(w.name, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
-        if (members != null) Text(WsDangerStrings.membersCount(members.length), style: ts(t.ink2, AppTokens.tBody)),
+        if (members != null) Text(context.l10n.wsDangerMembersCount(members.length), style: ts(t.ink2, AppTokens.tBody)),
         const SizedBox(height: AppTokens.s4),
-        Semantics(header: true, child: Text(WsDangerStrings.whatHappens, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+        Semantics(header: true, child: Text(context.l10n.wsDangerWhatHappens, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
         const SizedBox(height: AppTokens.s2),
-        DangerCard(children: [for (final e in WsDangerStrings.deleteEffects) DangerPoint(e, icon: 'alert')]),
+        DangerCard(children: [for (final e in context.l10n.wsDangerDeleteEffects) DangerPoint(e, icon: 'alert')]),
         const SizedBox(height: AppTokens.s3),
         DangerCard(children: [
-          Text(WsDangerStrings.justLeave, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
-          Text(WsDangerStrings.justLeaveText, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+          Text(context.l10n.wsDangerJustLeave, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
+          Text(context.l10n.wsDangerJustLeaveText, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
           const SizedBox(height: AppTokens.s3),
-          KeyedSubtree(key: const Key('delete-open-transfer'), child: PillButton(label: WsDangerStrings.transferCta, kind: BtnKind.tonal, leading: 'crown', onTap: () => context.push('/settings/workspace/transfer'))),
+          KeyedSubtree(key: const Key('delete-open-transfer'), child: PillButton(label: context.l10n.wsDangerTransferCta, kind: BtnKind.tonal, leading: 'crown', onTap: () => context.push('/settings/workspace/transfer'))),
         ]),
         const SizedBox(height: AppTokens.s5),
-        Text(WsDangerStrings.typeName, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+        Text(context.l10n.wsDangerTypeName, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s1),
-        TextField(key: const Key('delete-name-field'), controller: _name, enabled: !offline, onChanged: (_) => setState(() {}), decoration: InputDecoration(hintText: w.name, helperText: WsDangerStrings.typeNameHint)),
+        TextField(key: const Key('delete-name-field'), controller: _name, enabled: !offline, onChanged: (_) => setState(() {}), decoration: InputDecoration(hintText: w.name, helperText: context.l10n.wsDangerTypeNameHint)),
         const SizedBox(height: AppTokens.s4),
-        KeyedSubtree(key: const Key('delete-confirm'), child: PillButton(label: WsDangerStrings.deleteForever, kind: BtnKind.danger, leading: 'trash', onTap: matches && !offline && !_busy ? _delete : null)),
+        KeyedSubtree(key: const Key('delete-confirm'), child: PillButton(label: context.l10n.wsDangerDeleteForever, kind: BtnKind.danger, leading: 'trash', onTap: matches && !offline && !_busy ? _delete : null)),
         const SizedBox(height: AppTokens.s2),
         PillButton(label: context.l10n.wsAdminCancel, kind: BtnKind.text, onTap: () => context.canPop() ? context.pop() : context.go('/settings/workspace')),
       ]);
     }
     return Scaffold(
       backgroundColor: t.bg,
-      body: SubpageScaffold(title: WsDangerStrings.deleteTitle, backLabel: WsDangerStrings.back, fallbackRoute: '/settings/workspace', children: [body]),
+      body: SubpageScaffold(title: context.l10n.wsDangerDeleteTitle, backLabel: context.l10n.wsDangerBack, fallbackRoute: '/settings/workspace', children: [body]),
     );
   }
 }

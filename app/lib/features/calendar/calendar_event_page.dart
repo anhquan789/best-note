@@ -12,7 +12,6 @@ import '../../core/utils/calendar_labels.dart';
 import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
-import '../../core/widgets/series_strings.dart';
 import '../../core/widgets/share_event_sheet.dart';
 import '../../data/providers/share_providers.dart';
 import '../../core/widgets/skeleton.dart';
@@ -611,7 +610,7 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
           card('event-note-open-series', context.l10n.calOpenSeriesNote, 'note', () => context.push('/notes/edit/$seriesId'))
         else if (widget.canEdit)
           card('event-note-create-series', _busy ? context.l10n.calNoteCreating : context.l10n.calCreateSeriesNote, 'plus', _busy ? null : _create),
-        card('event-series-timeline', SeriesStrings.meetTitle, 'repeat', () => context.push('/calendar/meetings/series/${widget.eventId}')),
+        card('event-series-timeline', context.l10n.seriesMeetTitle, 'repeat', () => context.push('/calendar/meetings/series/${widget.eventId}')),
         if (occId == null && seriesId == null && prevId == null && !widget.canEdit)
           Container(
             margin: const EdgeInsets.only(top: AppTokens.s4),
