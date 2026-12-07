@@ -93,6 +93,7 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'help', icon: 'info', title: 'Trợ giúp', desc: 'Câu hỏi thường gặp, liên hệ hỗ trợ', keywords: 'tro giup help faq cau hoi lien he ho tro support contact', route: '/settings/help'),
     SettingsItem(id: 'ime-lab', icon: 'file', title: 'Thử gõ tiếng Việt và tiếng Nhật', desc: 'Kiểm tra bộ gõ khi soạn ghi chú', keywords: 'thu go tieng viet nhat telex vni ime ban phim bo go soan', route: '/settings/ime'),
     SettingsItem(id: 'merge-lab', icon: 'refresh', title: 'Thử sửa ngoại tuyến rồi gộp', desc: 'Hai người sửa khi mất mạng, gộp khi có mạng', keywords: 'sua ngoai tuyen gop merge xung dot offline conflict', route: '/settings/merge-lab'),
+    SettingsItem(id: 'day-done', icon: 'check', title: 'Thử hoàn thành công việc', desc: 'Tick ở lịch và ghi chú, nơi kia theo ngay', keywords: 'hoan thanh cong viec tick lich ghi chu dong bo viec den han done', route: '/calendar/day-done'),
     SettingsItem(id: 'about', icon: 'info', title: 'Về ứng dụng và phiên bản', keywords: 'phien ban version lien he contact email giay phep license ve ung dung about', route: '/settings/about'),
     SettingsItem(id: 'whatsnew', icon: 'star', title: 'Có gì mới', desc: 'Ghi chú phát hành', keywords: 'co gi moi whats new release notes ban phat hanh cap nhat update', route: '/settings/whatsnew'),
     SettingsItem(id: 'report', icon: 'flag', title: 'Báo cáo nội dung lạm dụng', keywords: 'bao cao lam dung report abuse spam quay roi harassment', route: '/settings/report', needsAuth: true),

@@ -35,6 +35,7 @@ abstract final class DayPageStrings {
   static const tasksFailedTitle = 'Chưa tải được danh sách việc';
   static const retry = 'Thử lại';
   static String taskDone(String title) => 'Hoàn thành: $title';
+  static const saving = 'Đang lưu';
   static String taskOpen(String title) => 'Chưa xong: $title';
   static String checked(bool done) => done ? 'Bỏ đánh dấu hoàn thành' : 'Đánh dấu hoàn thành';
 }

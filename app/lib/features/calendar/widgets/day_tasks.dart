@@ -36,18 +36,20 @@ class TaskLine extends ConsumerWidget {
     final notifier = ref.read(tasksProvider.notifier);
     final tz = ref.watch(viewerTzProvider);
     final time = task.minutesIn(tz);
+    final saving = ref.watch(taskSavingProvider.select((s) => s.contains(task.id)));
     return Container(
       constraints: const BoxConstraints(minHeight: AppTokens.touch),
       padding: EdgeInsets.only(right: compact ? AppTokens.s2 : 0),
       child: Row(children: [
         Semantics(
+          key: Key('task-check-${task.id}'),
           button: true,
           checked: task.done,
-          enabled: canEdit,
-          label: '${task.done ? DayPageStrings.taskDone(task.title) : DayPageStrings.taskOpen(task.title)}. ${DayPageStrings.checked(task.done)}',
+          enabled: canEdit && !saving,
+          label: '${task.done ? DayPageStrings.taskDone(task.title) : DayPageStrings.taskOpen(task.title)}. ${DayPageStrings.checked(task.done)}${saving ? '. ${DayPageStrings.saving}' : ''}',
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: canEdit
+            onTap: canEdit && !saving
                 ? () {
                     ref.read(hapticsProvider).select();
                     _run(context, ref, () => notifier.toggleDone(task.id));
@@ -57,12 +59,14 @@ class TaskLine extends ConsumerWidget {
               width: AppTokens.touch,
               height: AppTokens.touch,
               child: Center(
-                child: Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(color: task.done ? t.primary : null, shape: BoxShape.circle, border: Border.all(color: task.done ? t.primary : t.ink3, width: 2)),
-                  child: task.done ? AppIcon('check', size: 16, color: t.primaryInk) : null,
-                ),
+                child: saving
+                    ? SizedBox(key: Key('task-saving-${task.id}'), width: AppTokens.s6, height: AppTokens.s6, child: Padding(padding: const EdgeInsets.all(AppTokens.s1), child: CircularProgressIndicator(strokeWidth: AppTokens.strokeStrong, color: t.primary)))
+                    : Container(
+                        width: 24,
+                        height: 24,
+                        decoration: BoxDecoration(color: task.done ? t.primary : null, shape: BoxShape.circle, border: Border.all(color: task.done ? t.primary : t.ink3, width: 2)),
+                        child: task.done ? AppIcon('check', size: 16, color: t.primaryInk) : null,
+                      ),
               ),
             ),
           ),
