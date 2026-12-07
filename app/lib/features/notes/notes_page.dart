@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../data/providers/scoped_settings_providers.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
@@ -192,10 +194,12 @@ class _NotesPageState extends ConsumerState<_NotesView> {
               ],
             ),
             if (hasData && canEdit)
+              // Nút chính nằm cùng bên tay cầm đã lưu ở SCR-SET-REACH / Studio (trong tầm ngón cái).
               Positioned(
-                right: AppTokens.s4,
+                left: ref.watch(personalizeProvider).leftHand ? AppTokens.s4 : null,
+                right: ref.watch(personalizeProvider).leftHand ? null : AppTokens.s4,
                 bottom: AppTokens.s4,
-                child: _Fab(onTap: () => context.push('/notes/new')),
+                child: _Fab(key: const Key('notes-fab'), onTap: () => context.push('/notes/new')),
               ),
           ],
         ),
@@ -237,7 +241,7 @@ class _PinnedLink extends StatelessWidget {
 }
 
 class _Fab extends StatelessWidget {
-  const _Fab({required this.onTap});
+  const _Fab({super.key, required this.onTap});
   final VoidCallback onTap;
 
   @override

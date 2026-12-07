@@ -76,6 +76,7 @@ import '../../features/settings/export_page.dart';
 import '../../features/settings/gestures_page.dart';
 import '../../features/settings/notes_prefs_page.dart';
 import '../../features/settings/quick_settings_page.dart';
+import '../../features/settings/reach_page.dart';
 import '../../features/settings/settings_log_page.dart';
 import '../../features/settings/setup_page.dart';
 import '../../features/settings/shortcuts_page.dart';
@@ -296,6 +297,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'quick', builder: (_, _) => const QuickSettingsPage()),
                 appRoute(path: 'setup', builder: (_, _) => const SetupPage()),
                 appRoute(path: 'studio', builder: (_, _) => const StudioPage()),
+                appRoute(path: 'reach', builder: (_, _) => const ReachPage()),
                 appRoute(path: 'security', builder: (_, _) => const SecurityPage()),
                 appRoute(path: 'report', builder: (_, st) => ReportPage(kind: ReportKind.values.firstWhere((k) => k.name == st.uri.queryParameters['kind'], orElse: () => ReportKind.note), contentId: st.uri.queryParameters['id'] ?? '', workspaceId: st.uri.queryParameters['ws'])),
                 appRoute(path: 'storage', builder: (_, _) => const StoragePage()),
