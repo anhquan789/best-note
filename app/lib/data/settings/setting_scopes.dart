@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'gesture_prefs.dart';
+import 'notes_prefs.dart';
+
 /// Mỗi cài đặt chỉ có hiệu lực ở MỘT phạm vi.
 enum SettingScope { device, account, workspace }
 
@@ -30,6 +33,8 @@ const settingDefs = [
   defNavItems,
   defOfflineMonths,
   defOfflineWorkspaces,
+  ...notesDefs,
+  ...gestureDefs,
 ];
 
 String _key(SettingDef d, String? ws) {
