@@ -5638,4 +5638,490 @@ class AppLocalizationsJa extends AppLocalizations {
   String membersPageSentDays(int n) {
     return '$n日前に送信';
   }
+
+  @override
+  String get trashPurge => '完全に削除';
+
+  @override
+  String get trashCancel => 'キャンセル';
+
+  @override
+  String get trashUndo => '元に戻す';
+
+  @override
+  String trashPurgeTitle(String title) {
+    return '「$title」を完全に削除しますか？';
+  }
+
+  @override
+  String get trashPurgeText => '削除後は復元できません。';
+
+  @override
+  String trashEmptyConfirmTitle(int n) {
+    return 'ゴミ箱を空にしますか？（$n件）';
+  }
+
+  @override
+  String get trashEmptyConfirmText => 'ゴミ箱内のすべてのノートが完全に削除され、復元できません。';
+
+  @override
+  String get trashErrorTitle => 'ゴミ箱を読み込めませんでした';
+
+  @override
+  String get trashErrorText => 'オンラインのときにもう一度お試しください。';
+
+  @override
+  String get trashRetry => '再試行';
+
+  @override
+  String get trashEmptyTitle => 'ゴミ箱は空です';
+
+  @override
+  String get trashEmptyText => '削除したノートは、完全に消えるまで30日間ここに残ります。';
+
+  @override
+  String get trashEmptyAction => 'ノート一覧に戻る';
+
+  @override
+  String get trashEmptyAll => 'ゴミ箱を空にする';
+
+  @override
+  String trashEmptyAllCount(int n) {
+    return 'ゴミ箱を空にする（$n）';
+  }
+
+  @override
+  String get trashBack => '戻る';
+
+  @override
+  String get trashTitle => 'ゴミ箱';
+
+  @override
+  String get trashRestoreAll => 'すべて復元';
+
+  @override
+  String get trashOffline => 'オフライン — 復元はできます。完全に削除するにはネットワーク接続が必要です';
+
+  @override
+  String get trashRetention => 'ここのノートは30日間保持され、その後自動的に完全に削除されます。';
+
+  @override
+  String get trashViewOnly => '閲覧のみの権限です。読むことはできますが、復元や削除はできません。';
+
+  @override
+  String get trashExpiresTomorrow => '明日期限切れ';
+
+  @override
+  String trashDaysLeft(int n) {
+    return '残り$n日';
+  }
+
+  @override
+  String trashDeletedBy(String name, String when) {
+    return '$nameが削除 · $when';
+  }
+
+  @override
+  String get trashToday => '今日';
+
+  @override
+  String trashDaysAgo(int n) {
+    return '$n日前';
+  }
+
+  @override
+  String get trashFolderGone => ' · 元のフォルダ（削除済み）';
+
+  @override
+  String get trashRestore => '復元';
+
+  @override
+  String trashRestoredMany(int n) {
+    return '$n件のノートを復元しました';
+  }
+
+  @override
+  String trashRestoredOne(String where, String gone) {
+    return '$where$goneに版の履歴ごと復元しました';
+  }
+
+  @override
+  String get trashRestoredMain => 'メインの一覧';
+
+  @override
+  String get trashRestoredGone => '（元のフォルダは削除されています）';
+
+  @override
+  String get searchNoPermTitle => '検索する権限がありません';
+
+  @override
+  String get searchNoPermText => '管理者がこのワークスペースでの検索をあなたのロールに許可していません。';
+
+  @override
+  String get searchErrorTitle => '今は検索できません';
+
+  @override
+  String get searchErrorText => '端末に保存されたデータは引き続き使えます。オンラインのときにもう一度お試しください。';
+
+  @override
+  String get searchRetry => '再試行';
+
+  @override
+  String get searchEventsSoonTitle => 'まだ予定を検索できません';
+
+  @override
+  String get searchEventsSoonText => '予定の検索は、カレンダータブが完成すると使えるようになります。';
+
+  @override
+  String searchNoResultTitle(String q) {
+    return '「$q」の結果はありません';
+  }
+
+  @override
+  String get searchEmptyAllTitle => 'ノートはまだありません';
+
+  @override
+  String get searchEmptyAllText => 'フォルダまたはタグの絞り込みを解除してみてください。';
+
+  @override
+  String get searchNoResultText => '別のキーワードを試すか、発音記号を外すか、絞り込みを減らしてください。';
+
+  @override
+  String get searchAllNotes => 'すべてのノート';
+
+  @override
+  String searchResultCount(int n) {
+    return '$n件の結果';
+  }
+
+  @override
+  String get searchBack => '戻る';
+
+  @override
+  String get searchTitle => '検索';
+
+  @override
+  String get searchHint => 'ノートと予定を検索…';
+
+  @override
+  String get searchClearQuery => '検索語を消去';
+
+  @override
+  String get searchOffline => 'オフライン — 端末に読み込み済みのノートと予定のみ検索します（予定は前後約2か月）';
+
+  @override
+  String get searchTabNotes => 'ノート';
+
+  @override
+  String get searchTabEvents => '予定';
+
+  @override
+  String get searchRecent => '最近の検索';
+
+  @override
+  String get searchClearHistory => '検索履歴を消去';
+
+  @override
+  String get searchClear => '消去';
+
+  @override
+  String get searchFoldedMatch => ' · 発音記号を無視';
+
+  @override
+  String tagsCreated(String name) {
+    return 'タグ #$name を作成しました';
+  }
+
+  @override
+  String get tagsPickColor => '色を選ぶ';
+
+  @override
+  String tagsMerged(String from, String into) {
+    return '#$from を #$into に統合しました';
+  }
+
+  @override
+  String tagsDeleted(String name) {
+    return 'タグ #$name を削除しました';
+  }
+
+  @override
+  String get tagsSaved => 'タグを保存しました';
+
+  @override
+  String get tagsErrorTitle => 'タグを読み込めませんでした';
+
+  @override
+  String get tagsErrorText => 'オンラインのときにもう一度お試しください。';
+
+  @override
+  String get tagsRetry => '再試行';
+
+  @override
+  String get tagsEmptyTitle => 'タグはまだありません';
+
+  @override
+  String get tagsEmptyText => '上の欄に名前を入力して最初のタグを作成し、ノートに付けましょう。';
+
+  @override
+  String get tagsNoMatchTitle => '一致するタグはありません';
+
+  @override
+  String get tagsNoMatchCreate => '上のボタンをタップして新しいタグを作成します。';
+
+  @override
+  String get tagsNoMatchOther => '別のキーワードを試してください。';
+
+  @override
+  String get tagsBack => '戻る';
+
+  @override
+  String get tagsTitle => 'タグ';
+
+  @override
+  String get tagsOffline => 'オフライン — タグの変更はオンラインになると同期されます';
+
+  @override
+  String get tagsSearchHint => 'タグを検索または作成…';
+
+  @override
+  String tagsCreateTag(String q) {
+    return 'タグ #$q を作成';
+  }
+
+  @override
+  String get tagsViewOnlyNote => 'タグの閲覧と絞り込みはできますが、タグの追加や削除はできません。';
+
+  @override
+  String get tagsViewList => 'リスト表示';
+
+  @override
+  String get tagsViewCloud => 'クラウド表示';
+
+  @override
+  String tagsCountLabel(String name, int count) {
+    return '#$name、$count件のノート';
+  }
+
+  @override
+  String tagsEditLabel(String name) {
+    return 'タグ #$name を編集';
+  }
+
+  @override
+  String tagsMore(int n) {
+    return '…ほか$n件のノート';
+  }
+
+  @override
+  String tagsFilterBy(String name) {
+    return '#$name で一覧を絞り込む';
+  }
+
+  @override
+  String get tagsCloudHint => 'よく使うタグほど大きく表示されます。タップすると一覧を絞り込めます。';
+
+  @override
+  String get tagsEditTitle => 'タグを編集';
+
+  @override
+  String get tagsNameLabel => 'タグ名';
+
+  @override
+  String tagsMergeInto(String from, String into) {
+    return '#$from を #$into に統合';
+  }
+
+  @override
+  String get tagsColorLabel => '色';
+
+  @override
+  String tagsColorN(int n) {
+    return '色$n';
+  }
+
+  @override
+  String get tagsPreview => 'プレビュー';
+
+  @override
+  String get tagsDeleteTag => 'タグを削除';
+
+  @override
+  String get tagsSave => '保存';
+
+  @override
+  String tagsMergeTitle(String from, String into) {
+    return '#$from を #$into に統合しますか？';
+  }
+
+  @override
+  String tagsMergeText(int count, String from, String into) {
+    return '#$from の$count件のノートが #$into に移り、タグ #$from は削除されます。';
+  }
+
+  @override
+  String get tagsMergeAction => 'タグを統合';
+
+  @override
+  String get tagsCancel => 'キャンセル';
+
+  @override
+  String tagsDeleteTitle(String name) {
+    return 'タグ #$name を削除しますか？';
+  }
+
+  @override
+  String tagsDeleteText(int count) {
+    return 'このタグは$count件のノートから外されます。ノート自体はそのまま残ります。';
+  }
+
+  @override
+  String foldersCreated(String name) {
+    return 'フォルダ「$name」を作成しました';
+  }
+
+  @override
+  String get foldersSaved => 'フォルダを保存しました';
+
+  @override
+  String get foldersAtTop => 'すでに先頭です';
+
+  @override
+  String get foldersAtBottom => 'すでに末尾です';
+
+  @override
+  String get foldersReordered => 'フォルダの順序を変更しました';
+
+  @override
+  String get foldersUndo => '元に戻す';
+
+  @override
+  String foldersDeleted(String name) {
+    return 'フォルダ「$name」を削除しました';
+  }
+
+  @override
+  String get foldersErrorTitle => 'フォルダを読み込めませんでした';
+
+  @override
+  String get foldersErrorText => 'オンラインのときにもう一度お試しください。';
+
+  @override
+  String get foldersRetry => '再試行';
+
+  @override
+  String get foldersSectionDefault => '既定';
+
+  @override
+  String get foldersAllNotes => 'すべてのノート';
+
+  @override
+  String get foldersNoFolder => 'フォルダなし';
+
+  @override
+  String get foldersSectionWorkspace => 'ワークスペースのフォルダ';
+
+  @override
+  String get foldersEmptyTitle => 'フォルダはまだありません';
+
+  @override
+  String get foldersEmptyText => 'トピックや顧客ごとにノートをまとめて、チーム全員が見つけやすくしましょう。';
+
+  @override
+  String get foldersCreateFirst => '最初のフォルダを作成';
+
+  @override
+  String get foldersEmptyViewOnly => '閲覧のみの権限のため、まだフォルダを作成できません。';
+
+  @override
+  String get foldersReorderHint => '⋮を開き、「上へ移動」または「下へ移動」を選んで並べ替えます。';
+
+  @override
+  String get foldersPermNote =>
+      'フォルダは1階層です。フォルダ独自の権限はなく、ワークスペースでのあなたのロールに従います。';
+
+  @override
+  String get foldersBack => '戻る';
+
+  @override
+  String get foldersTitle => 'フォルダ';
+
+  @override
+  String get foldersCreateLabel => 'フォルダを作成';
+
+  @override
+  String get foldersOffline => 'オフライン — フォルダの変更はオンラインになると同期されます';
+
+  @override
+  String get foldersViewOnlyNote => 'フォルダの閲覧のみ可能です。';
+
+  @override
+  String foldersNoteCount(int count) {
+    return '$count件のノート';
+  }
+
+  @override
+  String foldersActionsLabel(String name) {
+    return 'フォルダ$nameの操作';
+  }
+
+  @override
+  String get foldersActRename => '名前と色を変更';
+
+  @override
+  String get foldersActUp => '上へ移動';
+
+  @override
+  String get foldersActDown => '下へ移動';
+
+  @override
+  String get foldersActDelete => 'フォルダを削除';
+
+  @override
+  String get foldersFormNew => '新しいフォルダ';
+
+  @override
+  String get foldersFormEdit => 'フォルダを編集';
+
+  @override
+  String get foldersNameLabel => 'フォルダ名';
+
+  @override
+  String get foldersNameHint => '例: 日本のお客様';
+
+  @override
+  String get foldersColorLabel => '色';
+
+  @override
+  String foldersColorN(int n) {
+    return '色$n';
+  }
+
+  @override
+  String get foldersCancel => 'キャンセル';
+
+  @override
+  String get foldersSave => '保存';
+
+  @override
+  String foldersDeleteTitle(String name) {
+    return 'フォルダ「$name」を削除しますか？';
+  }
+
+  @override
+  String foldersDeleteText(int count) {
+    return 'このフォルダには$count件のノートがあります。中のノートをどうしますか？';
+  }
+
+  @override
+  String get foldersOptMoveOut => 'フォルダの外へ移動';
+
+  @override
+  String get foldersOptMoveOutSub => 'ノートは残り、「フォルダなし」に入ります。';
+
+  @override
+  String get foldersOptTrash => 'ゴミ箱へ移動';
+
+  @override
+  String get foldersOptTrashSub => '30日間保持され、その後完全に削除されます。';
 }

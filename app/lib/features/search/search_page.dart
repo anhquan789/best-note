@@ -17,6 +17,7 @@ import '../../data/providers/notes_providers.dart';
 import 'search_logic.dart';
 import 'search_providers.dart';
 import '../../core/widgets/skeleton.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SRCH-HOME — tìm chung, hai tab Ghi chú / Sự kiện. Trạng thái: default, loading, empty (không kết quả),
 /// error, noaccess, ngoại tuyến. [noAccess] chỉ để thử trạng thái (prototype `?state=noaccess`).
@@ -57,10 +58,10 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
     Widget body;
     if (widget.noAccess) {
-      body = const StateBlock(
+      body = StateBlock(
         art: ToneArt(icon: 'lock', tone: NoteTone.danger),
-        title: 'Bạn chưa có quyền tìm kiếm',
-        text: 'Quản trị viên chưa cho phép vai trò của bạn tìm trong không gian này.',
+        title: context.l10n.searchNoPermTitle,
+        text: context.l10n.searchNoPermText,
       );
     } else {
       body = notes.when(
@@ -68,9 +69,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         loading: () => const NotesSkeleton(),
         error: (e, _) => StateBlock(
           art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-          title: 'Chưa tìm được lúc này',
-          text: e is NotesLoadException ? e.message : 'Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.',
-          actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
+          title: context.l10n.searchErrorTitle,
+          text: e is NotesLoadException ? e.message : context.l10n.searchErrorText,
+          actions: [PillButton(label: context.l10n.searchRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
         ),
         data: (snap) => _events ? _eventsTab() : _notesTab(t, snap, q),
       );
@@ -92,10 +93,10 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     );
   }
 
-  Widget _eventsTab() => const StateBlock(
+  Widget _eventsTab() => StateBlock(
         art: ToneArt(icon: 'calendar', tone: NoteTone.info),
-        title: 'Chưa tìm được sự kiện',
-        text: 'Tìm sự kiện sẽ dùng được khi tab Lịch hoàn thiện.',
+        title: context.l10n.searchEventsSoonTitle,
+        text: context.l10n.searchEventsSoonText,
       );
 
   Widget _notesTab(AppTokens t, NotesSnapshot snap, String q) {
@@ -117,13 +118,13 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       if (hits.isEmpty)
         StateBlock(
           art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
-          title: q.trim().isEmpty ? 'Chưa có ghi chú nào' : 'Không có kết quả cho “${q.trim()}”',
-          text: q.trim().isEmpty ? 'Thử bỏ bộ lọc thư mục hoặc thẻ.' : 'Thử từ khóa khác, bỏ dấu hoặc bỏ bớt bộ lọc.',
+          title: q.trim().isEmpty ? context.l10n.searchEmptyAllTitle : context.l10n.searchNoResultTitle(q.trim()),
+          text: q.trim().isEmpty ? context.l10n.searchEmptyAllText : context.l10n.searchNoResultText,
         )
       else ...[
         Padding(
           padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s2),
-          child: Text(q.trim().isEmpty ? 'TẤT CẢ GHI CHÚ' : '${hits.length} KẾT QUẢ', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)),
+          child: Text(q.trim().isEmpty ? context.l10n.searchAllNotes : context.l10n.searchResultCount(hits.length), style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)),
         ),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
@@ -153,14 +154,14 @@ class _Header extends StatelessWidget {
       child: Row(children: [
         Semantics(
           button: true,
-          label: 'Quay lại',
+          label: context.l10n.searchBack,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onBack,
             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
           ),
         ),
-        Expanded(child: Text('Tìm kiếm', style: ts(t.ink, 17, w: FontWeight.w700))),
+        Expanded(child: Text(context.l10n.searchTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
       ]),
     );
   }
@@ -189,13 +190,13 @@ class _SearchField extends StatelessWidget {
             onSubmitted: onSubmit,
             autocorrect: false,
             style: ts(t.ink, 16),
-            decoration: InputDecoration.collapsed(hintText: 'Tìm ghi chú và sự kiện…', hintStyle: ts(t.ink3, 16)),
+            decoration: InputDecoration.collapsed(hintText: context.l10n.searchHint, hintStyle: ts(t.ink3, 16)),
           ),
         ),
         if (controller.text.isNotEmpty)
           Semantics(
             button: true,
-            label: 'Xóa từ khóa',
+            label: context.l10n.searchClearQuery,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: controller.clear,
@@ -222,7 +223,7 @@ class _OfflineHint extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm('cloud_off', color: t.warn),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text('Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)', style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+        Expanded(child: Text(context.l10n.searchOffline, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -253,7 +254,7 @@ class _Tabs extends StatelessWidget {
             ),
           ),
         );
-    return Row(children: [tab('Ghi chú', !events, () => onChanged(false)), tab('Sự kiện', events, () => onChanged(true))]);
+    return Row(children: [tab(context.l10n.searchTabNotes, !events, () => onChanged(false)), tab(context.l10n.searchTabEvents, events, () => onChanged(true))]);
   }
 }
 
@@ -316,16 +317,16 @@ class _Recents extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Expanded(child: Text('TÌM GẦN ĐÂY', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7))),
+          Expanded(child: Text(context.l10n.searchRecent, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7))),
           Semantics(
             button: true,
-            label: 'Xóa lịch sử tìm',
+            label: context.l10n.searchClearHistory,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onClear,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
-                child: Center(child: Text('Xóa', style: ts(t.primary, 14, w: FontWeight.w700))),
+                child: Center(child: Text(context.l10n.searchClear, style: ts(t.primary, 14, w: FontWeight.w700))),
               ),
             ),
           ),
@@ -390,7 +391,7 @@ class _HitRow extends StatelessWidget {
             const SizedBox(height: AppTokens.s1),
             Text.rich(_marked(snip.text, snip.ranges, ts(t.ink2, 14, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
             const SizedBox(height: AppTokens.s1),
-            Text([if (folderName.isNotEmpty) folderName, n.time].join(' · ') + (hit.foldedMatch ? ' · đã bỏ dấu' : ''), style: ts(t.ink3, 12)),
+            Text([if (folderName.isNotEmpty) folderName, n.time].join(' · ') + (hit.foldedMatch ? context.l10n.searchFoldedMatch : ''), style: ts(t.ink3, 12)),
           ]),
         ),
       ),

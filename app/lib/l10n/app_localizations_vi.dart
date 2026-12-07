@@ -5853,4 +5853,506 @@ class AppLocalizationsVi extends AppLocalizations {
   String membersPageSentDays(int n) {
     return 'Gửi $n ngày trước';
   }
+
+  @override
+  String get trashPurge => 'Xóa vĩnh viễn';
+
+  @override
+  String get trashCancel => 'Hủy';
+
+  @override
+  String get trashUndo => 'Hoàn tác';
+
+  @override
+  String trashPurgeTitle(String title) {
+    return 'Xóa vĩnh viễn “$title”?';
+  }
+
+  @override
+  String get trashPurgeText => 'Không thể khôi phục sau khi xóa.';
+
+  @override
+  String trashEmptyConfirmTitle(int n) {
+    return 'Dọn thùng rác ($n)?';
+  }
+
+  @override
+  String get trashEmptyConfirmText =>
+      'Toàn bộ ghi chú trong thùng rác sẽ bị xóa vĩnh viễn, không thể khôi phục.';
+
+  @override
+  String get trashErrorTitle => 'Chưa tải được thùng rác';
+
+  @override
+  String get trashErrorText => 'Thử lại khi có mạng.';
+
+  @override
+  String get trashRetry => 'Thử lại';
+
+  @override
+  String get trashEmptyTitle => 'Thùng rác trống';
+
+  @override
+  String get trashEmptyText =>
+      'Ghi chú bạn xóa sẽ nằm ở đây 30 ngày trước khi mất hẳn.';
+
+  @override
+  String get trashEmptyAction => 'Về danh sách ghi chú';
+
+  @override
+  String get trashEmptyAll => 'Dọn thùng rác';
+
+  @override
+  String trashEmptyAllCount(int n) {
+    return 'Dọn thùng rác ($n)';
+  }
+
+  @override
+  String get trashBack => 'Quay lại';
+
+  @override
+  String get trashTitle => 'Thùng rác';
+
+  @override
+  String get trashRestoreAll => 'Khôi phục tất cả';
+
+  @override
+  String get trashOffline =>
+      'Ngoại tuyến — khôi phục được; xóa vĩnh viễn cần mạng';
+
+  @override
+  String get trashRetention => 'Ghi chú ở đây được giữ 30 ngày rồi tự xóa hẳn.';
+
+  @override
+  String get trashViewOnly =>
+      'Bạn chỉ có quyền xem: đọc được nhưng không khôi phục hay xóa.';
+
+  @override
+  String get trashExpiresTomorrow => 'Hết hạn ngày mai';
+
+  @override
+  String trashDaysLeft(int n) {
+    return 'Còn $n ngày';
+  }
+
+  @override
+  String trashDeletedBy(String name, String when) {
+    return '$name đã xóa · $when';
+  }
+
+  @override
+  String get trashToday => 'hôm nay';
+
+  @override
+  String trashDaysAgo(int n) {
+    return '$n ngày trước';
+  }
+
+  @override
+  String get trashFolderGone => ' · Thư mục cũ (đã xóa)';
+
+  @override
+  String get trashRestore => 'Khôi phục';
+
+  @override
+  String trashRestoredMany(int n) {
+    return 'Đã khôi phục $n ghi chú';
+  }
+
+  @override
+  String trashRestoredOne(String where, String gone) {
+    return 'Đã khôi phục về $where$gone cùng lịch sử phiên bản';
+  }
+
+  @override
+  String get trashRestoredMain => 'danh sách chính';
+
+  @override
+  String get trashRestoredGone => ' (thư mục cũ đã mất)';
+
+  @override
+  String get searchNoPermTitle => 'Bạn chưa có quyền tìm kiếm';
+
+  @override
+  String get searchNoPermText =>
+      'Quản trị viên chưa cho phép vai trò của bạn tìm trong không gian này.';
+
+  @override
+  String get searchErrorTitle => 'Chưa tìm được lúc này';
+
+  @override
+  String get searchErrorText =>
+      'Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.';
+
+  @override
+  String get searchRetry => 'Thử lại';
+
+  @override
+  String get searchEventsSoonTitle => 'Chưa tìm được sự kiện';
+
+  @override
+  String get searchEventsSoonText =>
+      'Tìm sự kiện sẽ dùng được khi tab Lịch hoàn thiện.';
+
+  @override
+  String searchNoResultTitle(String q) {
+    return 'Không có kết quả cho “$q”';
+  }
+
+  @override
+  String get searchEmptyAllTitle => 'Chưa có ghi chú nào';
+
+  @override
+  String get searchEmptyAllText => 'Thử bỏ bộ lọc thư mục hoặc thẻ.';
+
+  @override
+  String get searchNoResultText =>
+      'Thử từ khóa khác, bỏ dấu hoặc bỏ bớt bộ lọc.';
+
+  @override
+  String get searchAllNotes => 'TẤT CẢ GHI CHÚ';
+
+  @override
+  String searchResultCount(int n) {
+    return '$n KẾT QUẢ';
+  }
+
+  @override
+  String get searchBack => 'Quay lại';
+
+  @override
+  String get searchTitle => 'Tìm kiếm';
+
+  @override
+  String get searchHint => 'Tìm ghi chú và sự kiện…';
+
+  @override
+  String get searchClearQuery => 'Xóa từ khóa';
+
+  @override
+  String get searchOffline =>
+      'Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)';
+
+  @override
+  String get searchTabNotes => 'Ghi chú';
+
+  @override
+  String get searchTabEvents => 'Sự kiện';
+
+  @override
+  String get searchRecent => 'TÌM GẦN ĐÂY';
+
+  @override
+  String get searchClearHistory => 'Xóa lịch sử tìm';
+
+  @override
+  String get searchClear => 'Xóa';
+
+  @override
+  String get searchFoldedMatch => ' · đã bỏ dấu';
+
+  @override
+  String tagsCreated(String name) {
+    return 'Đã tạo thẻ #$name';
+  }
+
+  @override
+  String get tagsPickColor => 'Chọn màu';
+
+  @override
+  String tagsMerged(String from, String into) {
+    return 'Đã gộp #$from vào #$into';
+  }
+
+  @override
+  String tagsDeleted(String name) {
+    return 'Đã xóa thẻ #$name';
+  }
+
+  @override
+  String get tagsSaved => 'Đã lưu thẻ';
+
+  @override
+  String get tagsErrorTitle => 'Chưa tải được thẻ';
+
+  @override
+  String get tagsErrorText => 'Thử lại khi có mạng.';
+
+  @override
+  String get tagsRetry => 'Thử lại';
+
+  @override
+  String get tagsEmptyTitle => 'Chưa có thẻ nào';
+
+  @override
+  String get tagsEmptyText =>
+      'Gõ tên vào ô phía trên để tạo thẻ đầu tiên, rồi gắn vào ghi chú.';
+
+  @override
+  String get tagsNoMatchTitle => 'Không có thẻ khớp';
+
+  @override
+  String get tagsNoMatchCreate => 'Chạm nút phía trên để tạo thẻ mới.';
+
+  @override
+  String get tagsNoMatchOther => 'Thử từ khóa khác.';
+
+  @override
+  String get tagsBack => 'Quay lại';
+
+  @override
+  String get tagsTitle => 'Thẻ';
+
+  @override
+  String get tagsOffline => 'Ngoại tuyến — thay đổi thẻ sẽ đồng bộ khi có mạng';
+
+  @override
+  String get tagsSearchHint => 'Tìm hoặc tạo thẻ…';
+
+  @override
+  String tagsCreateTag(String q) {
+    return 'Tạo thẻ #$q';
+  }
+
+  @override
+  String get tagsViewOnlyNote =>
+      'Bạn xem và lọc theo thẻ được, nhưng không thêm hay bỏ thẻ.';
+
+  @override
+  String get tagsViewList => 'Dạng danh sách';
+
+  @override
+  String get tagsViewCloud => 'Dạng đám mây';
+
+  @override
+  String tagsCountLabel(String name, int count) {
+    return '#$name, $count ghi chú';
+  }
+
+  @override
+  String tagsEditLabel(String name) {
+    return 'Sửa thẻ #$name';
+  }
+
+  @override
+  String tagsMore(int n) {
+    return '… và $n ghi chú khác';
+  }
+
+  @override
+  String tagsFilterBy(String name) {
+    return 'Lọc danh sách theo #$name';
+  }
+
+  @override
+  String get tagsCloudHint =>
+      'Thẻ càng dùng nhiều càng lớn. Chạm để lọc danh sách.';
+
+  @override
+  String get tagsEditTitle => 'Sửa thẻ';
+
+  @override
+  String get tagsNameLabel => 'Tên thẻ';
+
+  @override
+  String tagsMergeInto(String from, String into) {
+    return 'Gộp #$from vào #$into';
+  }
+
+  @override
+  String get tagsColorLabel => 'Màu';
+
+  @override
+  String tagsColorN(int n) {
+    return 'Màu $n';
+  }
+
+  @override
+  String get tagsPreview => 'Xem trước';
+
+  @override
+  String get tagsDeleteTag => 'Xóa thẻ';
+
+  @override
+  String get tagsSave => 'Lưu';
+
+  @override
+  String tagsMergeTitle(String from, String into) {
+    return 'Gộp #$from vào #$into?';
+  }
+
+  @override
+  String tagsMergeText(int count, String from, String into) {
+    return '$count ghi chú của #$from sẽ chuyển sang #$into, rồi thẻ #$from bị xóa.';
+  }
+
+  @override
+  String get tagsMergeAction => 'Gộp thẻ';
+
+  @override
+  String get tagsCancel => 'Hủy';
+
+  @override
+  String tagsDeleteTitle(String name) {
+    return 'Xóa thẻ #$name?';
+  }
+
+  @override
+  String tagsDeleteText(int count) {
+    return 'Thẻ sẽ được gỡ khỏi $count ghi chú. Ghi chú vẫn còn nguyên.';
+  }
+
+  @override
+  String foldersCreated(String name) {
+    return 'Đã tạo thư mục “$name”';
+  }
+
+  @override
+  String get foldersSaved => 'Đã lưu thư mục';
+
+  @override
+  String get foldersAtTop => 'Đã ở vị trí đầu';
+
+  @override
+  String get foldersAtBottom => 'Đã ở vị trí cuối';
+
+  @override
+  String get foldersReordered => 'Đã đổi thứ tự thư mục';
+
+  @override
+  String get foldersUndo => 'Hoàn tác';
+
+  @override
+  String foldersDeleted(String name) {
+    return 'Đã xóa thư mục “$name”';
+  }
+
+  @override
+  String get foldersErrorTitle => 'Chưa tải được thư mục';
+
+  @override
+  String get foldersErrorText => 'Thử lại khi có mạng.';
+
+  @override
+  String get foldersRetry => 'Thử lại';
+
+  @override
+  String get foldersSectionDefault => 'Mặc định';
+
+  @override
+  String get foldersAllNotes => 'Tất cả ghi chú';
+
+  @override
+  String get foldersNoFolder => 'Không thư mục';
+
+  @override
+  String get foldersSectionWorkspace => 'Thư mục của không gian';
+
+  @override
+  String get foldersEmptyTitle => 'Chưa có thư mục nào';
+
+  @override
+  String get foldersEmptyText =>
+      'Gom ghi chú theo chủ đề hoặc khách hàng để cả team dễ tìm.';
+
+  @override
+  String get foldersCreateFirst => 'Tạo thư mục đầu tiên';
+
+  @override
+  String get foldersEmptyViewOnly =>
+      'Bạn chỉ có quyền xem nên chưa thể tạo thư mục.';
+
+  @override
+  String get foldersReorderHint =>
+      'Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.';
+
+  @override
+  String get foldersPermNote =>
+      'Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian.';
+
+  @override
+  String get foldersBack => 'Quay lại';
+
+  @override
+  String get foldersTitle => 'Thư mục';
+
+  @override
+  String get foldersCreateLabel => 'Tạo thư mục';
+
+  @override
+  String get foldersOffline =>
+      'Ngoại tuyến — thay đổi thư mục sẽ đồng bộ khi có mạng';
+
+  @override
+  String get foldersViewOnlyNote => 'Bạn chỉ có quyền xem thư mục.';
+
+  @override
+  String foldersNoteCount(int count) {
+    return '$count ghi chú';
+  }
+
+  @override
+  String foldersActionsLabel(String name) {
+    return 'Thao tác thư mục $name';
+  }
+
+  @override
+  String get foldersActRename => 'Đổi tên và màu';
+
+  @override
+  String get foldersActUp => 'Đưa lên';
+
+  @override
+  String get foldersActDown => 'Đưa xuống';
+
+  @override
+  String get foldersActDelete => 'Xóa thư mục';
+
+  @override
+  String get foldersFormNew => 'Thư mục mới';
+
+  @override
+  String get foldersFormEdit => 'Sửa thư mục';
+
+  @override
+  String get foldersNameLabel => 'Tên thư mục';
+
+  @override
+  String get foldersNameHint => 'Ví dụ: Khách hàng Nhật';
+
+  @override
+  String get foldersColorLabel => 'Màu';
+
+  @override
+  String foldersColorN(int n) {
+    return 'Màu $n';
+  }
+
+  @override
+  String get foldersCancel => 'Hủy';
+
+  @override
+  String get foldersSave => 'Lưu';
+
+  @override
+  String foldersDeleteTitle(String name) {
+    return 'Xóa thư mục “$name”?';
+  }
+
+  @override
+  String foldersDeleteText(int count) {
+    return 'Thư mục có $count ghi chú. Bạn muốn xử lý ghi chú bên trong thế nào?';
+  }
+
+  @override
+  String get foldersOptMoveOut => 'Chuyển ra ngoài';
+
+  @override
+  String get foldersOptMoveOutSub => 'Ghi chú vẫn còn, ở mục “Không thư mục”.';
+
+  @override
+  String get foldersOptTrash => 'Chuyển vào thùng rác';
+
+  @override
+  String get foldersOptTrashSub => 'Giữ 30 ngày rồi tự xóa hẳn.';
 }

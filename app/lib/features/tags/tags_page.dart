@@ -14,6 +14,7 @@ import '../../data/providers/notes_providers.dart';
 import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/tags_repository.dart';
 import '../../core/theme/app_motion.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-NOTE-TAGS — tìm hoặc tạo thẻ, danh sách (mở rộng xem ghi chú) hoặc đám mây, sửa màu/tên, xóa.
 /// Trạng thái: default, empty, không khớp, loading, error, ngoại tuyến (vẫn sửa được), chỉ xem.
@@ -64,7 +65,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
     if (!ok || !mounted || created == null) return;
     _q.clear();
     final tag = created!;
-    _toast('Đã tạo thẻ #${tag.name}', action: SnackBarAction(label: 'Chọn màu', onPressed: () => _edit(tag)));
+    _toast(context.l10n.tagsCreated(tag.name), action: SnackBarAction(label: context.l10n.tagsPickColor, onPressed: () => _edit(tag)));
   }
 
   Future<void> _edit(Tag tag) async {
@@ -84,16 +85,16 @@ class _TagsPageState extends ConsumerState<TagsPage> {
     if (target != null) {
       final sure = await showDialog<bool>(context: context, builder: (_) => _ConfirmMerge(from: tag, into: target));
       if (sure != true || !mounted) return;
-      if (await _run(() => notifier.merge(tag.id, target.id)) && mounted) _toast('Đã gộp #${tag.name} vào #${target.name}');
+      if (await _run(() => notifier.merge(tag.id, target.id)) && mounted) _toast(context.l10n.tagsMerged(tag.name, target.name));
       return;
     }
     if (result.delete) {
       final sure = await showDialog<bool>(context: context, builder: (_) => _ConfirmDelete(tag: tag));
       if (sure != true || !mounted) return;
-      if (await _run(() => notifier.delete(tag.id)) && mounted) _toast('Đã xóa thẻ #${tag.name}');
+      if (await _run(() => notifier.delete(tag.id)) && mounted) _toast(context.l10n.tagsDeleted(tag.name));
       return;
     }
-    if (await _run(() => notifier.edit(tag.id, result.name ?? tag.name, result.color)) && mounted) _toast('Đã lưu thẻ');
+    if (await _run(() => notifier.edit(tag.id, result.name ?? tag.name, result.color)) && mounted) _toast(context.l10n.tagsSaved);
   }
 
   @override
@@ -113,23 +114,23 @@ class _TagsPageState extends ConsumerState<TagsPage> {
       loading: () => const NotesSkeleton(),
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: 'Chưa tải được thẻ',
-        text: e is TagException ? e.message : 'Thử lại khi có mạng.',
-        actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tagsProvider))],
+        title: context.l10n.tagsErrorTitle,
+        text: e is TagException ? e.message : context.l10n.tagsErrorText,
+        actions: [PillButton(label: context.l10n.tagsRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tagsProvider))],
       ),
       data: (_) {
         if (all.isEmpty) {
-          return const StateBlock(
+          return StateBlock(
             art: ToneArt(icon: 'tag', tone: NoteTone.neutral),
-            title: 'Chưa có thẻ nào',
-            text: 'Gõ tên vào ô phía trên để tạo thẻ đầu tiên, rồi gắn vào ghi chú.',
+            title: context.l10n.tagsEmptyTitle,
+            text: context.l10n.tagsEmptyText,
           );
         }
         if (shown.isEmpty) {
           return StateBlock(
             art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
-            title: 'Không có thẻ khớp',
-            text: canEdit ? 'Chạm nút phía trên để tạo thẻ mới.' : 'Thử từ khóa khác.',
+            title: context.l10n.tagsNoMatchTitle,
+            text: canEdit ? context.l10n.tagsNoMatchCreate : context.l10n.tagsNoMatchOther,
           );
         }
         return _cloud ? _CloudView(tags: shown) : _ListView(tags: shown, notes: notes, open: _open, canEdit: canEdit, onToggle: (id) => setState(() => _open = _open == id ? '' : id), onEdit: _edit);
@@ -146,17 +147,17 @@ class _TagsPageState extends ConsumerState<TagsPage> {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: 'Quay lại',
+                label: context.l10n.tagsBack,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text('Thẻ', style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.tagsTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
             ]),
           ),
-          if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — thay đổi thẻ sẽ đồng bộ khi có mạng', warn: true),
+          if (offline) _Banner(icon: 'cloud_off', text: context.l10n.tagsOffline, warn: true),
           if (tags.hasValue)
             Padding(
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s2),
@@ -176,7 +177,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
                           textInputAction: TextInputAction.done,
                           onSubmitted: (_) => canCreate ? _create(_q.text) : null,
                           style: ts(t.ink, 16),
-                          decoration: InputDecoration.collapsed(hintText: 'Tìm hoặc tạo thẻ…', hintStyle: ts(t.ink3, 16)),
+                          decoration: InputDecoration.collapsed(hintText: context.l10n.tagsSearchHint, hintStyle: ts(t.ink3, 16)),
                         ),
                       ),
                     ]),
@@ -189,14 +190,14 @@ class _TagsPageState extends ConsumerState<TagsPage> {
           if (canCreate && tags.hasValue)
             Padding(
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
-              child: PillButton(label: 'Tạo thẻ #$q', kind: BtnKind.tonal, leading: 'plus', onTap: () => _create(_q.text)),
+              child: PillButton(label: context.l10n.tagsCreateTag(q), kind: BtnKind.tonal, leading: 'plus', onTap: () => _create(_q.text)),
             ),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.only(bottom: AppTokens.s8),
               child: Column(children: [
                 body,
-                if (!canEdit && tags.hasValue) const _Banner(icon: 'info', text: 'Bạn xem và lọc theo thẻ được, nhưng không thêm hay bỏ thẻ.'),
+                if (!canEdit && tags.hasValue) _Banner(icon: 'info', text: context.l10n.tagsViewOnlyNote),
               ]),
             ),
           ),
@@ -258,7 +259,7 @@ class _Seg extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppTokens.sHalf),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-      child: Row(children: [btn('list', 'Dạng danh sách', !cloud, () => onChanged(false)), btn('sparkle', 'Dạng đám mây', cloud, () => onChanged(true))]),
+      child: Row(children: [btn('list', context.l10n.tagsViewList, !cloud, () => onChanged(false)), btn('sparkle', context.l10n.tagsViewCloud, cloud, () => onChanged(true))]),
     );
   }
 }
@@ -317,7 +318,7 @@ class _TagRow extends StatelessWidget {
           child: Semantics(
             button: true,
             expanded: open,
-            label: '#${tag.name}, ${tag.count} ghi chú',
+            label: context.l10n.tagsCountLabel(tag.name, tag.count),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onToggle,
@@ -345,7 +346,7 @@ class _TagRow extends StatelessWidget {
         if (canEdit)
           Semantics(
             button: true,
-            label: 'Sửa thẻ #${tag.name}',
+            label: context.l10n.tagsEditLabel(tag.name),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onEdit,
@@ -375,10 +376,10 @@ class _TagRow extends StatelessWidget {
                       ]),
                     ),
                   if (more > 0)
-                    ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch), child: Align(alignment: Alignment.centerLeft, child: Text('… và $more ghi chú khác', style: ts(t.ink3, 12)))),
+                    ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch), child: Align(alignment: Alignment.centerLeft, child: Text(context.l10n.tagsMore(more), style: ts(t.ink3, 12)))),
                   Semantics(
                     button: true,
-                    label: 'Lọc danh sách theo #${tag.name}',
+                    label: context.l10n.tagsFilterBy(tag.name),
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => context.go('/notes?filter=${Uri.encodeQueryComponent('t:${tag.id}')}'),
@@ -387,7 +388,7 @@ class _TagRow extends StatelessWidget {
                         child: Row(children: [
                           AppIcon.sm('filter', color: t.primary),
                           const SizedBox(width: AppTokens.s2),
-                          Expanded(child: Text('Lọc danh sách theo #${tag.name}', style: ts(t.primary, 16, w: FontWeight.w700))),
+                          Expanded(child: Text(context.l10n.tagsFilterBy(tag.name), style: ts(t.primary, 16, w: FontWeight.w700))),
                         ]),
                       ),
                     ),
@@ -415,7 +416,7 @@ class _CloudView extends StatelessWidget {
           for (final g in tags)
             Semantics(
               button: true,
-              label: '#${g.name}, ${g.count} ghi chú',
+              label: context.l10n.tagsCountLabel(g.name, g.count),
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => context.go('/notes?filter=${Uri.encodeQueryComponent('t:${g.id}')}'),
@@ -433,7 +434,7 @@ class _CloudView extends StatelessWidget {
             ),
         ]),
         const SizedBox(height: AppTokens.s4),
-        Text('Thẻ càng dùng nhiều càng lớn. Chạm để lọc danh sách.', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+        Text(context.l10n.tagsCloudHint, textAlign: TextAlign.center, style: ts(t.ink3, 12)),
       ]),
     );
   }
@@ -485,9 +486,9 @@ class _TagFormState extends State<_TagForm> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
             const SizedBox(height: AppTokens.s3),
-            Text('Sửa thẻ', style: ts(t.ink, 22, w: FontWeight.w800)),
+            Text(context.l10n.tagsEditTitle, style: ts(t.ink, 22, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s4),
-            Text('Tên thẻ', style: ts(t.ink2, 14, w: FontWeight.w700)),
+            Text(context.l10n.tagsNameLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
@@ -500,21 +501,21 @@ class _TagFormState extends State<_TagForm> {
             if (_conflict != null) ...[
               const SizedBox(height: AppTokens.s2),
               PillButton(
-                label: 'Gộp #${widget.tag.name} vào #${_conflict!.name}',
+                label: context.l10n.tagsMergeInto(widget.tag.name, _conflict!.name),
                 kind: BtnKind.tonal,
                 leading: 'link',
                 onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: false, mergeInto: _conflict!.id)),
               ),
             ],
             const SizedBox(height: AppTokens.s4),
-            Text('Màu', style: ts(t.ink2, 14, w: FontWeight.w700)),
+            Text(context.l10n.tagsColorLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (var i = 0; i < palette.length; i++)
                 Semantics(
                   button: true,
                   selected: i == _color,
-                  label: 'Màu ${i + 1}',
+                  label: context.l10n.tagsColorN(i + 1),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => setState(() => _color = i),
@@ -534,7 +535,7 @@ class _TagFormState extends State<_TagForm> {
             ]),
             const SizedBox(height: AppTokens.s4),
             Row(children: [
-              Text('Xem trước', style: ts(t.ink3, 12)),
+              Text(context.l10n.tagsPreview, style: ts(t.ink3, 12)),
               const SizedBox(width: AppTokens.s3),
               Flexible(
                 child: Container(
@@ -548,9 +549,9 @@ class _TagFormState extends State<_TagForm> {
             ]),
             const SizedBox(height: AppTokens.s5),
             Row(children: [
-              Expanded(child: PillButton(label: 'Xóa thẻ', kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: true, mergeInto: null)))),
+              Expanded(child: PillButton(label: context.l10n.tagsDeleteTag, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: true, mergeInto: null)))),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: PillButton(label: 'Lưu', onTap: err == null ? () => Navigator.of(context).pop((name: _ctrl.text, color: _color, delete: false, mergeInto: null)) : null)),
+              Expanded(child: PillButton(label: context.l10n.tagsSave, onTap: err == null ? () => Navigator.of(context).pop((name: _ctrl.text, color: _color, delete: false, mergeInto: null)) : null)),
             ]),
           ]),
         ),
@@ -572,13 +573,13 @@ class _ConfirmMerge extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Gộp #${from.name} vào #${into.name}?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          Text(context.l10n.tagsMergeTitle(from.name, into.name), style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s2),
-          Text('${from.count} ghi chú của #${from.name} sẽ chuyển sang #${into.name}, rồi thẻ #${from.name} bị xóa.', style: ts(t.ink2, 16, h: 1.5)),
+          Text(context.l10n.tagsMergeText(from.count, from.name, into.name), style: ts(t.ink2, 16, h: 1.5)),
           const SizedBox(height: AppTokens.s5),
-          PillButton(label: 'Gộp thẻ', onTap: () => Navigator.of(context).pop(true)),
+          PillButton(label: context.l10n.tagsMergeAction, onTap: () => Navigator.of(context).pop(true)),
           const SizedBox(height: AppTokens.s2),
-          PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false)),
+          PillButton(label: context.l10n.tagsCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false)),
         ]),
       ),
     );
@@ -598,13 +599,13 @@ class _ConfirmDelete extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Xóa thẻ #${tag.name}?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          Text(context.l10n.tagsDeleteTitle(tag.name), style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s2),
-          Text('Thẻ sẽ được gỡ khỏi ${tag.count} ghi chú. Ghi chú vẫn còn nguyên.', style: ts(t.ink2, 16, h: 1.5)),
+          Text(context.l10n.tagsDeleteText(tag.count), style: ts(t.ink2, 16, h: 1.5)),
           const SizedBox(height: AppTokens.s5),
-          PillButton(label: 'Xóa thẻ', kind: BtnKind.danger, onTap: () => Navigator.of(context).pop(true)),
+          PillButton(label: context.l10n.tagsDeleteTag, kind: BtnKind.danger, onTap: () => Navigator.of(context).pop(true)),
           const SizedBox(height: AppTokens.s2),
-          PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false)),
+          PillButton(label: context.l10n.tagsCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop(false)),
         ]),
       ),
     );
