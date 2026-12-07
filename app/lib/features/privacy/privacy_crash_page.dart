@@ -11,8 +11,9 @@ import '../../data/privacy/crash_report.dart';
 import '../../data/privacy/privacy_state.dart';
 import '../../data/providers/privacy_center_providers.dart';
 import '../../data/providers/privacy_providers.dart';
-import 'privacy_strings.dart';
 import 'privacy_widgets.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/privacy_l10n.dart';
 
 /// SCR-PRIV-CRASH (Gói WP-15) — báo lỗi không lộ nội dung: gửi gì, không bao giờ gửi gì, chạy thử bộ lọc, xem/xóa báo lỗi trên máy.
 class PrivacyCrashPage extends ConsumerStatefulWidget {
@@ -30,8 +31,8 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
     setState(
       () => _demo = buildCrashReport(
         id: 'demo',
-        error: StateError(PrivacyStrings.sampleMessage),
-        stack: PrivacyStrings.sampleStack,
+        error: StateError(context.l10n.privacySampleMessage),
+        stack: context.l10n.privacySampleStack,
         appVersion: env.appVersion,
         os: env.os,
         device: env.device,
@@ -54,7 +55,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
               Semantics(
                 header: true,
                 child: Text(
-                  PrivacyStrings.viewSample,
+                  context.l10n.privacyViewSample,
                   style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800),
                 ),
               ),
@@ -68,7 +69,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
               KeyedSubtree(
                 key: const Key('crash-sample-close'),
                 child: PillButton(
-                  label: PrivacyStrings.close,
+                  label: context.l10n.privacyClose,
                   kind: BtnKind.tonal,
                   onTap: () => Navigator.of(ctx).pop(),
                 ),
@@ -89,15 +90,15 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
     final version = ref.watch(privacyPolicyVersionProvider);
     final can = canSendCrashReports(s, currentVersion: version, flags: flags);
     final (status, tone, icon) = flags.crashReportsKilled
-        ? (PrivacyStrings.crashKilled, NoteTone.warn, 'alert')
+        ? (context.l10n.privacyCrashKilled, NoteTone.warn, 'alert')
         : can
-        ? (PrivacyStrings.crashWillSend, NoteTone.ok, 'check')
-        : (PrivacyStrings.crashNotConsented, NoteTone.info, 'info');
+        ? (context.l10n.privacyCrashWillSend, NoteTone.ok, 'check')
+        : (context.l10n.privacyCrashNotConsented, NoteTone.info, 'info');
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
-        title: PrivacyStrings.crashTitle,
-        backLabel: PrivacyStrings.back,
+        title: context.l10n.privacyCrashTitle,
+        backLabel: context.l10n.privacyBack,
         fallbackRoute: '/settings/privacy',
         children: [
           KeyedSubtree(
@@ -108,7 +109,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                 Semantics(
                   header: true,
                   child: Text(
-                    PrivacyStrings.crashHead,
+                    context.l10n.privacyCrashHead,
                     style: ts(
                       t.ink,
                       AppTokens.tTitle,
@@ -119,7 +120,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                 ),
                 const SizedBox(height: AppTokens.s2),
                 Text(
-                  PrivacyStrings.crashLead,
+                  context.l10n.privacyCrashLead,
                   style: ts(t.ink2, AppTokens.tBody, h: 1.5),
                 ),
                 const SizedBox(height: AppTokens.s4),
@@ -127,32 +128,32 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                   key: const Key('crash-status'),
                   child: NoteBox(tone: tone, icon: icon, text: status),
                 ),
-                const PrivacyHead(PrivacyStrings.sendsHead),
+                PrivacyHead(context.l10n.privacySendsHead),
                 PrivacyCard(
                   children: [
                     PrivacyBullets(
-                      items: PrivacyStrings.sends,
+                      items: context.l10n.privacySends,
                       icon: 'check',
                       color: t.success,
                     ),
                   ],
                 ),
-                const PrivacyHead(PrivacyStrings.neverHead),
+                PrivacyHead(context.l10n.privacyNeverHead),
                 PrivacyCard(
                   children: [
                     PrivacyBullets(
-                      items: PrivacyStrings.never,
+                      items: context.l10n.privacyNever,
                       icon: 'x',
                       color: t.danger,
                     ),
                   ],
                 ),
-                const PrivacyHead(PrivacyStrings.filterHead),
+                PrivacyHead(context.l10n.privacyFilterHead),
                 if (_demo == null)
                   KeyedSubtree(
                     key: const Key('crash-run-filter'),
                     child: PillButton(
-                      label: PrivacyStrings.runFilter,
+                      label: context.l10n.privacyRunFilter,
                       kind: BtnKind.tonal,
                       leading: 'refresh',
                       onTap: _runFilter,
@@ -167,7 +168,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              PrivacyStrings.beforeHead,
+                              context.l10n.privacyBeforeHead,
                               style: ts(
                                 t.ink3,
                                 AppTokens.tXs,
@@ -176,7 +177,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                             ),
                             const SizedBox(height: AppTokens.s1),
                             Text(
-                              PrivacyStrings.sampleMessage,
+                              context.l10n.privacySampleMessage,
                               key: const Key('crash-filter-before'),
                               style: ts(t.danger, AppTokens.tSm, h: 1.4),
                             ),
@@ -189,7 +190,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              PrivacyStrings.afterHead,
+                              context.l10n.privacyAfterHead,
                               style: ts(
                                 t.ink3,
                                 AppTokens.tXs,
@@ -211,18 +212,18 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                   KeyedSubtree(
                     key: const Key('crash-filter-reset'),
                     child: PillButton(
-                      label: PrivacyStrings.reset,
+                      label: context.l10n.privacyReset,
                       kind: BtnKind.text,
                       onTap: () => setState(() => _demo = null),
                     ),
                   ),
                 ],
-                const PrivacyHead(PrivacyStrings.mineHead),
+                PrivacyHead(context.l10n.privacyMineHead),
                 if (queue.isEmpty)
-                  Text(PrivacyStrings.none, style: ts(t.ink3, AppTokens.tBody))
+                  Text(context.l10n.privacyNone, style: ts(t.ink3, AppTokens.tBody))
                 else ...[
                   Text(
-                    PrivacyStrings.count(queue.length),
+                    context.l10n.privacyCount(queue.length),
                     key: const Key('crash-count'),
                     style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700),
                   ),
@@ -230,7 +231,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                   KeyedSubtree(
                     key: const Key('crash-view-sample'),
                     child: PillButton(
-                      label: PrivacyStrings.viewSample,
+                      label: context.l10n.privacyViewSample,
                       kind: BtnKind.tonal,
                       onTap: () => _viewSample(queue.last),
                     ),
@@ -239,7 +240,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                   KeyedSubtree(
                     key: const Key('crash-clear'),
                     child: PillButton(
-                      label: PrivacyStrings.clear,
+                      label: context.l10n.privacyClear,
                       kind: BtnKind.dangerSoft,
                       onTap: () =>
                           ref.read(crashReportsProvider.notifier).clear(),
@@ -253,7 +254,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                       key: const Key('crash-open-usage'),
                       child: PrivacyRow(
                         icon: 'shield',
-                        title: PrivacyStrings.openUsage,
+                        title: context.l10n.privacyOpenUsage,
                         onTap: () => context.push('/settings/usage'),
                       ),
                     ),
@@ -261,7 +262,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
                 ),
                 const SizedBox(height: AppTokens.s3),
                 Text(
-                  PrivacyStrings.crashFoot,
+                  context.l10n.privacyCrashFoot,
                   style: ts(t.ink3, AppTokens.tXs, h: 1.5),
                 ),
               ],

@@ -7210,4 +7210,332 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineActTrashRestoreVerb => 'restore from Trash';
+
+  @override
+  String get privacyBack => 'Back';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privacyLead =>
+      'Your data belongs to you. Choose what the app sends, and review the policy and the intro.';
+
+  @override
+  String get privacyUsage => 'Share usage data';
+
+  @override
+  String get privacyUsageSub => 'Review or withdraw your consent any time';
+
+  @override
+  String get privacyCrash => 'Crash reports without content';
+
+  @override
+  String get privacyCrashSub => 'See what a crash report contains';
+
+  @override
+  String get privacyLegal => 'Privacy policy and terms';
+
+  @override
+  String get privacyIntro => 'Review the intro';
+
+  @override
+  String get privacyIntroSub => '3 short intro screens';
+
+  @override
+  String get privacyFeatures => 'Features temporarily off';
+
+  @override
+  String get privacyCrashTitle => 'Crash reports';
+
+  @override
+  String get privacyCrashHead => 'Report crashes';
+
+  @override
+  String get privacyCrashLead =>
+      'When the app closes unexpectedly, a technical crash report can be sent so we can fix it. Note content is never part of it.';
+
+  @override
+  String get privacyCrashNotConsented =>
+      'You haven\'t agreed to share data, so crash reports are only kept on the device and not sent.';
+
+  @override
+  String get privacyCrashWillSend =>
+      'Crash reports will be sent when you\'re online.';
+
+  @override
+  String get privacyCrashKilled =>
+      'The operator has paused receiving crash reports. Reports are only kept on the device.';
+
+  @override
+  String get privacySendsHead => 'What is sent';
+
+  @override
+  String get privacyNeverHead => 'What is never sent';
+
+  @override
+  String get privacyFilterHead => 'See the filter at work';
+
+  @override
+  String get privacyRunFilter => 'Run the filter';
+
+  @override
+  String get privacyReset => 'Reset';
+
+  @override
+  String get privacyBeforeHead => 'Raw error (never leaves the device)';
+
+  @override
+  String get privacyAfterHead => 'Crash report after filtering';
+
+  @override
+  String get privacySampleMessage =>
+      'Couldn\'t save \"Q1 budget meeting\" for quan@example.com, token=eyJhbGciOiJIUzI1NiJ9.abc.def';
+
+  @override
+  String get privacySampleStack =>
+      '#0      NoteRepo.save (package:best_note/data/note_repo.dart:42:7)\n#1      EditorState.onSave (package:best_note/features/editor/editor_page.dart:118:5)';
+
+  @override
+  String get privacyMineHead => 'Your crash reports';
+
+  @override
+  String get privacyNone => 'No crash reports on this device.';
+
+  @override
+  String get privacyViewSample => 'See a crash report';
+
+  @override
+  String get privacyClear => 'Delete crash reports on this device';
+
+  @override
+  String get privacyClose => 'Close';
+
+  @override
+  String get privacyOpenUsage => 'Share usage data';
+
+  @override
+  String get privacyCrashFoot =>
+      'Offline: crash reports are kept on the device (with a size limit) and sent when you\'re online, if you\'ve agreed.';
+
+  @override
+  String get privacyFeaturesTitle => 'App features';
+
+  @override
+  String get privacyAllOn => 'All features are on';
+
+  @override
+  String get privacyAllOnText =>
+      'No feature is currently paused by the operator.';
+
+  @override
+  String get privacySomeOff => 'Features temporarily off';
+
+  @override
+  String get privacyOffText =>
+      'The operator has paused these features. They turn back on automatically once the issue is fixed.';
+
+  @override
+  String get privacyWorking => 'Still working normally';
+
+  @override
+  String get privacySyncSafe =>
+      'Your data and changes waiting to be sent are safe on the device. They are sent when the feature turns back on.';
+
+  @override
+  String get privacyRecheck => 'Check again';
+
+  @override
+  String get privacyNeedNet => 'You need a connection to check again.';
+
+  @override
+  String get privacyCheckFailed =>
+      'Couldn\'t check. The current state is unchanged.';
+
+  @override
+  String get appLockFailed => 'Authentication failed. Please try again.';
+
+  @override
+  String get appLockTooMany =>
+      'Too many wrong attempts. Wait a moment and try again.';
+
+  @override
+  String get appLockUnavailable =>
+      'This device has no screen lock or biometrics turned on.';
+
+  @override
+  String get appLockLockedTitle => 'The app is locked';
+
+  @override
+  String get appLockLockedSub => 'Authenticate to keep viewing your notes.';
+
+  @override
+  String get appLockUnlock => 'Unlock';
+
+  @override
+  String get appLockAuthenticating => 'Authenticating…';
+
+  @override
+  String get featureOffText =>
+      'The operator has paused this feature. The workspace\'s calendar and notes keep working normally.';
+
+  @override
+  String get featureOffRecheck => 'Check again';
+
+  @override
+  String get featureOffDetails => 'See features that are off';
+
+  @override
+  String get featureOffNeedNet => 'You need a connection to check again.';
+
+  @override
+  String get featureOffFailed =>
+      'Couldn\'t check. The current state is unchanged.';
+
+  @override
+  String get privacyStatusNone =>
+      'You haven\'t chosen yet. The app hasn\'t sent any usage data.';
+
+  @override
+  String get privacyStatusPolicyChanged =>
+      'The policy has changed. Please review your choice.';
+
+  @override
+  String get privacyStatusOff =>
+      'Not sharing usage data. The app sends nothing.';
+
+  @override
+  String get privacyStatusBoth =>
+      'Sharing anonymous usage data and crash reports.';
+
+  @override
+  String get privacyStatusUsageOnly =>
+      'Sharing anonymous usage data. Crash reports are off.';
+
+  @override
+  String privacyFeaturesSub(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n features are',
+      one: '1 feature is',
+    );
+    return '$_temp0 turned off remotely';
+  }
+
+  @override
+  String privacyCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n crash reports',
+      one: '1 crash report',
+    );
+    return '$_temp0 on this device';
+  }
+
+  @override
+  String get privacyFeatureGcal => 'Google Calendar';
+
+  @override
+  String get privacyFeatureSync => 'Sync';
+
+  @override
+  String get privacyFeatureNotes => 'Notes';
+
+  @override
+  String get privacyFeatureCalendar => 'Workspace calendar';
+
+  @override
+  String get privacySends1 => 'App version, operating system, device model';
+
+  @override
+  String get privacySends2 => 'Error trace: function names and lines of code';
+
+  @override
+  String get privacySends3 => 'When it happened, an anonymous device ID';
+
+  @override
+  String get privacyNever1 => 'Note content, titles, comments';
+
+  @override
+  String get privacyNever2 => 'Email, name, sign-in token';
+
+  @override
+  String featureOffTitle(String name) {
+    return '$name is temporarily off';
+  }
+
+  @override
+  String get logoutSample1 => 'Q4 planning meeting';
+
+  @override
+  String get logoutSample2 => 'This week\'s to-do list';
+
+  @override
+  String get logoutSample3 => 'Customer interview summary';
+
+  @override
+  String get logoutDoneTitle => 'Signed out';
+
+  @override
+  String get logoutDoneText => 'The data on this device has been removed.';
+
+  @override
+  String get logoutCleanText =>
+      'All changes are synced. The data on this device will be removed.';
+
+  @override
+  String get logoutDirtyText =>
+      'Some changes haven\'t been sent to the server. Sync first so nothing is lost.';
+
+  @override
+  String get logoutTitle => 'Sign out of this device?';
+
+  @override
+  String get logoutAllSynced => 'Everything is synced';
+
+  @override
+  String logoutUnsynced(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n unsynced changes',
+      one: '1 unsynced change',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logoutAck =>
+      'I understand unsent changes will be lost when I sign out';
+
+  @override
+  String get logoutSyncing => 'Syncing…';
+
+  @override
+  String get logoutSyncAndOut => 'Sync, then sign out';
+
+  @override
+  String get logoutSignOut => 'Sign out';
+
+  @override
+  String logoutDiscard(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n changes',
+      one: '1 change',
+    );
+    return 'Sign out, discard $_temp0';
+  }
+
+  @override
+  String get logoutCancel => 'Cancel';
+
+  @override
+  String get skeletonCaption => 'Showing the data saved on this device…';
+
+  @override
+  String get skeletonLoadingNotes => 'Loading notes';
 }

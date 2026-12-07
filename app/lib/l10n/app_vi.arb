@@ -3445,5 +3445,130 @@
   "offlineActCommentLabel": "Thêm bình luận",
   "offlineActCommentVerb": "thêm bình luận",
   "offlineActTrashRestoreLabel": "Khôi phục từ Thùng rác",
-  "offlineActTrashRestoreVerb": "khôi phục từ Thùng rác"
+  "offlineActTrashRestoreVerb": "khôi phục từ Thùng rác",
+  "privacyBack": "Quay lại",
+  "privacyTitle": "Quyền riêng tư",
+  "privacyLead": "Dữ liệu của bạn thuộc về bạn. Chọn cho app gửi gì, xem lại chính sách và giới thiệu.",
+  "privacyUsage": "Chia sẻ dữ liệu sử dụng",
+  "privacyUsageSub": "Xem lại hoặc rút lại đồng ý bất cứ lúc nào",
+  "privacyCrash": "Báo lỗi không lộ nội dung",
+  "privacyCrashSub": "Xem một báo lỗi gồm những gì",
+  "privacyLegal": "Chính sách riêng tư và điều khoản",
+  "privacyIntro": "Xem lại giới thiệu",
+  "privacyIntroSub": "3 màn giới thiệu ngắn",
+  "privacyFeatures": "Tính năng tạm tắt",
+  "privacyCrashTitle": "Báo lỗi",
+  "privacyCrashHead": "Báo lỗi khi app gặp sự cố",
+  "privacyCrashLead": "Khi app bị đóng đột ngột, một báo lỗi kỹ thuật có thể được gửi để chúng tôi sửa. Nội dung ghi chú không bao giờ nằm trong đó.",
+  "privacyCrashNotConsented": "Bạn chưa đồng ý chia sẻ dữ liệu nên báo lỗi chỉ lưu trên máy, chưa gửi.",
+  "privacyCrashWillSend": "Báo lỗi sẽ được gửi khi có mạng.",
+  "privacyCrashKilled": "Người vận hành đã tạm dừng nhận báo lỗi. Báo lỗi chỉ lưu trên máy.",
+  "privacySendsHead": "Có gửi",
+  "privacyNeverHead": "Không bao giờ gửi",
+  "privacyFilterHead": "Xem bộ lọc làm việc",
+  "privacyRunFilter": "Chạy bộ lọc",
+  "privacyReset": "Đặt lại",
+  "privacyBeforeHead": "Lỗi thô (không bao giờ rời máy)",
+  "privacyAfterHead": "Báo lỗi sau khi lọc",
+  "privacySampleMessage": "Không lưu được \"Họp ngân sách quý 1\" của quan@example.com, token=eyJhbGciOiJIUzI1NiJ9.abc.def",
+  "privacySampleStack": "#0      NoteRepo.save (package:best_note/data/note_repo.dart:42:7)\n#1      EditorState.onSave (package:best_note/features/editor/editor_page.dart:118:5)",
+  "privacyMineHead": "Báo lỗi của bạn",
+  "privacyNone": "Chưa có báo lỗi nào trên máy.",
+  "privacyViewSample": "Xem một báo lỗi",
+  "privacyClear": "Xóa báo lỗi trên máy",
+  "privacyClose": "Đóng",
+  "privacyOpenUsage": "Chia sẻ dữ liệu sử dụng",
+  "privacyCrashFoot": "Ngoại tuyến: báo lỗi lưu trên máy (có giới hạn dung lượng) và gửi khi có mạng, nếu bạn đã đồng ý.",
+  "privacyFeaturesTitle": "Tính năng của app",
+  "privacyAllOn": "Mọi tính năng đang bật",
+  "privacyAllOnText": "Hiện không có tính năng nào bị người vận hành tạm tắt.",
+  "privacySomeOff": "Tính năng tạm thời tắt",
+  "privacyOffText": "Người vận hành đã tạm tắt các tính năng này. Chúng sẽ tự bật lại khi sự cố được xử lý.",
+  "privacyWorking": "Vẫn dùng bình thường",
+  "privacySyncSafe": "Dữ liệu và các thay đổi đang chờ gửi vẫn an toàn trên máy. Chúng được gửi khi tính năng bật lại.",
+  "privacyRecheck": "Kiểm tra lại",
+  "privacyNeedNet": "Cần mạng để kiểm tra lại.",
+  "privacyCheckFailed": "Chưa kiểm tra được. Giữ nguyên trạng thái hiện tại.",
+  "appLockFailed": "Xác thực chưa thành công. Hãy thử lại.",
+  "appLockTooMany": "Thử sai quá nhiều lần. Hãy đợi một lúc rồi thử lại.",
+  "appLockUnavailable": "Thiết bị chưa bật khóa màn hình hoặc sinh trắc học.",
+  "appLockLockedTitle": "Ứng dụng đã khóa",
+  "appLockLockedSub": "Xác thực để tiếp tục xem ghi chú.",
+  "appLockUnlock": "Mở khóa",
+  "appLockAuthenticating": "Đang xác thực…",
+  "featureOffText": "Người vận hành đã tạm tắt tính năng này. Lịch và ghi chú của không gian làm việc vẫn dùng bình thường.",
+  "featureOffRecheck": "Kiểm tra lại",
+  "featureOffDetails": "Xem tính năng đang tắt",
+  "featureOffNeedNet": "Cần mạng để kiểm tra lại.",
+  "featureOffFailed": "Chưa kiểm tra được. Giữ nguyên trạng thái hiện tại.",
+  "privacyStatusNone": "Bạn chưa chọn. App chưa gửi gì về dữ liệu sử dụng.",
+  "privacyStatusPolicyChanged": "Chính sách đã đổi. Hãy xem lại lựa chọn của bạn.",
+  "privacyStatusOff": "Không chia sẻ dữ liệu sử dụng. App không gửi gì.",
+  "privacyStatusBoth": "Đang chia sẻ dữ liệu sử dụng ẩn danh và báo lỗi.",
+  "privacyStatusUsageOnly": "Đang chia sẻ dữ liệu sử dụng ẩn danh. Báo lỗi tắt.",
+  "privacyFeaturesSub": "{n} tính năng đang tắt từ xa",
+  "@privacyFeaturesSub": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyCount": "{n} báo lỗi trên máy",
+  "@privacyCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyFeatureGcal": "Lịch Google",
+  "privacyFeatureSync": "Đồng bộ",
+  "privacyFeatureNotes": "Ghi chú",
+  "privacyFeatureCalendar": "Lịch của không gian làm việc",
+  "privacySends1": "Phiên bản app, hệ điều hành, mẫu máy",
+  "privacySends2": "Dấu vết lỗi: tên hàm và dòng mã",
+  "privacySends3": "Thời điểm xảy ra, mã thiết bị ẩn danh",
+  "privacyNever1": "Nội dung ghi chú, tiêu đề, bình luận",
+  "privacyNever2": "Email, tên, mã đăng nhập (token)",
+  "featureOffTitle": "{name} tạm thời tắt",
+  "@featureOffTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logoutSample1": "Họp kế hoạch quý 4",
+  "logoutSample2": "Danh sách việc tuần này",
+  "logoutSample3": "顧客インタビューまとめ",
+  "logoutDoneTitle": "Đã đăng xuất",
+  "logoutDoneText": "Dữ liệu trên máy đã được xóa khỏi thiết bị này.",
+  "logoutCleanText": "Mọi thay đổi đã được đồng bộ. Dữ liệu trên máy sẽ được xóa khỏi thiết bị này.",
+  "logoutDirtyText": "Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.",
+  "logoutTitle": "Đăng xuất khỏi thiết bị này?",
+  "logoutAllSynced": "Đã đồng bộ hết",
+  "logoutUnsynced": "{n} thay đổi chưa đồng bộ",
+  "@logoutUnsynced": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "logoutAck": "Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất",
+  "logoutSyncing": "Đang đồng bộ…",
+  "logoutSyncAndOut": "Đồng bộ rồi đăng xuất",
+  "logoutSignOut": "Đăng xuất",
+  "logoutDiscard": "Đăng xuất, bỏ {n} thay đổi",
+  "@logoutDiscard": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "logoutCancel": "Hủy",
+  "skeletonCaption": "Đang hiện dữ liệu đã lưu trên máy…",
+  "skeletonLoadingNotes": "Đang tải ghi chú"
 }

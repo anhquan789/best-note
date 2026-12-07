@@ -10,6 +10,7 @@ import 'app_icon.dart';
 import 'app_widgets.dart';
 import '../theme/app_motion.dart';
 import '../state/haptics.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-AUTH-LOGOUT — bottom sheet: cảnh báo thay đổi chưa đồng bộ, đồng bộ rồi đăng xuất hoặc bỏ.
 /// TODO(M1): đọc số thay đổi chưa gửi từ hàng đợi Drift; đăng xuất thật bằng Firebase Auth và xóa dữ liệu cục bộ.
@@ -42,14 +43,12 @@ class _LogoutSheet extends StatefulWidget {
 }
 
 class _LogoutSheetState extends State<_LogoutSheet> {
-  static const _items = [
-    ('note', 'Họp kế hoạch quý 4'),
-    ('checklist', 'Danh sách việc tuần này'),
-    ('note', '顧客インタビューまとめ'),
-  ];
-  late int _n = widget.clean ? 0 : _items.length;
+  /// Ba mục minh họa dữ liệu trên máy (biểu tượng, nhãn mẫu theo ngôn ngữ); nhãn lấy lúc dựng.
+  static const _icons = ['note', 'checklist', 'note'];
+  static const _count = 3;
+  late int _n = widget.clean ? 0 : _count;
   bool _ack = false, _busy = false, _done = false;
-  int get _total => widget.clean ? 0 : _items.length;
+  int get _total => widget.clean ? 0 : _count;
 
   void _finish() {
     ProviderScope.containerOf(context).read(hapticsProvider).success();
@@ -114,10 +113,10 @@ class _LogoutSheetState extends State<_LogoutSheet> {
             child: AppIcon('check', size: 32, color: t.onColor),
           ),
           const SizedBox(height: 16),
-          Text('Đã đăng xuất', style: ts(t.ink, 22, w: FontWeight.w800)),
+          Text(context.l10n.logoutDoneTitle, style: ts(t.ink, 22, w: FontWeight.w800)),
           const SizedBox(height: 8),
           Text(
-            'Dữ liệu trên máy đã được xóa khỏi thiết bị này.',
+            context.l10n.logoutDoneText,
             style: ts(t.ink3, 14),
           ),
         ],
@@ -130,8 +129,8 @@ class _LogoutSheetState extends State<_LogoutSheet> {
     final pending = _n > 0;
     final cleared = _n == 0;
     final lead = clean
-        ? 'Mọi thay đổi đã được đồng bộ. Dữ liệu trên máy sẽ được xóa khỏi thiết bị này.'
-        : 'Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.';
+        ? context.l10n.logoutCleanText
+        : context.l10n.logoutDirtyText;
     final canOut = !_busy && (clean || !pending || _ack);
     return [
       Row(
@@ -153,7 +152,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Đăng xuất khỏi thiết bị này?',
+                  context.l10n.logoutTitle,
                   style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25),
                 ),
                 const SizedBox(height: 8),
@@ -192,7 +191,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      cleared ? 'Đã đồng bộ hết' : '$_n thay đổi chưa đồng bộ',
+                      cleared ? context.l10n.logoutAllSynced : context.l10n.logoutUnsynced(_n),
                       style: ts(
                         cleared ? t.success : t.warn,
                         16,
@@ -216,7 +215,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
           ),
         ),
         const SizedBox(height: 12),
-        for (var i = 0; i < _items.length; i++)
+        for (var i = 0; i < _count; i++)
           AnimatedOpacity(
             duration: context.motion.slow,
             opacity: i < _n ? 1 : 0,
@@ -233,12 +232,12 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                             color: t.surface2,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: AppIcon.sm(_items[i].$1, color: t.ink2),
+                          child: AppIcon.sm(_icons[i], color: t.ink2),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            _items[i].$2,
+                            [context.l10n.logoutSample1, context.l10n.logoutSample2, context.l10n.logoutSample3][i],
                             overflow: TextOverflow.ellipsis,
                             style: ts(t.ink, 14),
                           ),
@@ -274,7 +273,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất',
+                      context.l10n.logoutAck,
                       style: ts(t.ink, 14),
                     ),
                   ),
@@ -286,14 +285,14 @@ class _LogoutSheetState extends State<_LogoutSheet> {
       const SizedBox(height: 16),
       if (!clean) ...[
         PillButton(
-          label: _busy ? 'Đang đồng bộ…' : 'Đồng bộ rồi đăng xuất',
+          label: _busy ? context.l10n.logoutSyncing : context.l10n.logoutSyncAndOut,
           leading: _busy ? null : 'cloud_sync',
           onTap: _busy ? null : _sync,
         ),
         const SizedBox(height: 8),
       ],
       PillButton(
-        label: clean ? 'Đăng xuất' : 'Đăng xuất, bỏ $_n thay đổi',
+        label: clean ? context.l10n.logoutSignOut : context.l10n.logoutDiscard(_n),
         kind: clean ? BtnKind.primary : BtnKind.dangerSoft,
         leading: 'logout',
         onTap: canOut
@@ -305,7 +304,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
       ),
       const SizedBox(height: 8),
       PillButton(
-        label: 'Hủy',
+        label: context.l10n.logoutCancel,
         kind: BtnKind.text,
         onTap: _busy ? null : () => Navigator.of(context).pop(),
       ),

@@ -7004,4 +7004,307 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get offlineActTrashRestoreVerb => 'khôi phục từ Thùng rác';
+
+  @override
+  String get privacyBack => 'Quay lại';
+
+  @override
+  String get privacyTitle => 'Quyền riêng tư';
+
+  @override
+  String get privacyLead =>
+      'Dữ liệu của bạn thuộc về bạn. Chọn cho app gửi gì, xem lại chính sách và giới thiệu.';
+
+  @override
+  String get privacyUsage => 'Chia sẻ dữ liệu sử dụng';
+
+  @override
+  String get privacyUsageSub => 'Xem lại hoặc rút lại đồng ý bất cứ lúc nào';
+
+  @override
+  String get privacyCrash => 'Báo lỗi không lộ nội dung';
+
+  @override
+  String get privacyCrashSub => 'Xem một báo lỗi gồm những gì';
+
+  @override
+  String get privacyLegal => 'Chính sách riêng tư và điều khoản';
+
+  @override
+  String get privacyIntro => 'Xem lại giới thiệu';
+
+  @override
+  String get privacyIntroSub => '3 màn giới thiệu ngắn';
+
+  @override
+  String get privacyFeatures => 'Tính năng tạm tắt';
+
+  @override
+  String get privacyCrashTitle => 'Báo lỗi';
+
+  @override
+  String get privacyCrashHead => 'Báo lỗi khi app gặp sự cố';
+
+  @override
+  String get privacyCrashLead =>
+      'Khi app bị đóng đột ngột, một báo lỗi kỹ thuật có thể được gửi để chúng tôi sửa. Nội dung ghi chú không bao giờ nằm trong đó.';
+
+  @override
+  String get privacyCrashNotConsented =>
+      'Bạn chưa đồng ý chia sẻ dữ liệu nên báo lỗi chỉ lưu trên máy, chưa gửi.';
+
+  @override
+  String get privacyCrashWillSend => 'Báo lỗi sẽ được gửi khi có mạng.';
+
+  @override
+  String get privacyCrashKilled =>
+      'Người vận hành đã tạm dừng nhận báo lỗi. Báo lỗi chỉ lưu trên máy.';
+
+  @override
+  String get privacySendsHead => 'Có gửi';
+
+  @override
+  String get privacyNeverHead => 'Không bao giờ gửi';
+
+  @override
+  String get privacyFilterHead => 'Xem bộ lọc làm việc';
+
+  @override
+  String get privacyRunFilter => 'Chạy bộ lọc';
+
+  @override
+  String get privacyReset => 'Đặt lại';
+
+  @override
+  String get privacyBeforeHead => 'Lỗi thô (không bao giờ rời máy)';
+
+  @override
+  String get privacyAfterHead => 'Báo lỗi sau khi lọc';
+
+  @override
+  String get privacySampleMessage =>
+      'Không lưu được \"Họp ngân sách quý 1\" của quan@example.com, token=eyJhbGciOiJIUzI1NiJ9.abc.def';
+
+  @override
+  String get privacySampleStack =>
+      '#0      NoteRepo.save (package:best_note/data/note_repo.dart:42:7)\n#1      EditorState.onSave (package:best_note/features/editor/editor_page.dart:118:5)';
+
+  @override
+  String get privacyMineHead => 'Báo lỗi của bạn';
+
+  @override
+  String get privacyNone => 'Chưa có báo lỗi nào trên máy.';
+
+  @override
+  String get privacyViewSample => 'Xem một báo lỗi';
+
+  @override
+  String get privacyClear => 'Xóa báo lỗi trên máy';
+
+  @override
+  String get privacyClose => 'Đóng';
+
+  @override
+  String get privacyOpenUsage => 'Chia sẻ dữ liệu sử dụng';
+
+  @override
+  String get privacyCrashFoot =>
+      'Ngoại tuyến: báo lỗi lưu trên máy (có giới hạn dung lượng) và gửi khi có mạng, nếu bạn đã đồng ý.';
+
+  @override
+  String get privacyFeaturesTitle => 'Tính năng của app';
+
+  @override
+  String get privacyAllOn => 'Mọi tính năng đang bật';
+
+  @override
+  String get privacyAllOnText =>
+      'Hiện không có tính năng nào bị người vận hành tạm tắt.';
+
+  @override
+  String get privacySomeOff => 'Tính năng tạm thời tắt';
+
+  @override
+  String get privacyOffText =>
+      'Người vận hành đã tạm tắt các tính năng này. Chúng sẽ tự bật lại khi sự cố được xử lý.';
+
+  @override
+  String get privacyWorking => 'Vẫn dùng bình thường';
+
+  @override
+  String get privacySyncSafe =>
+      'Dữ liệu và các thay đổi đang chờ gửi vẫn an toàn trên máy. Chúng được gửi khi tính năng bật lại.';
+
+  @override
+  String get privacyRecheck => 'Kiểm tra lại';
+
+  @override
+  String get privacyNeedNet => 'Cần mạng để kiểm tra lại.';
+
+  @override
+  String get privacyCheckFailed =>
+      'Chưa kiểm tra được. Giữ nguyên trạng thái hiện tại.';
+
+  @override
+  String get appLockFailed => 'Xác thực chưa thành công. Hãy thử lại.';
+
+  @override
+  String get appLockTooMany =>
+      'Thử sai quá nhiều lần. Hãy đợi một lúc rồi thử lại.';
+
+  @override
+  String get appLockUnavailable =>
+      'Thiết bị chưa bật khóa màn hình hoặc sinh trắc học.';
+
+  @override
+  String get appLockLockedTitle => 'Ứng dụng đã khóa';
+
+  @override
+  String get appLockLockedSub => 'Xác thực để tiếp tục xem ghi chú.';
+
+  @override
+  String get appLockUnlock => 'Mở khóa';
+
+  @override
+  String get appLockAuthenticating => 'Đang xác thực…';
+
+  @override
+  String get featureOffText =>
+      'Người vận hành đã tạm tắt tính năng này. Lịch và ghi chú của không gian làm việc vẫn dùng bình thường.';
+
+  @override
+  String get featureOffRecheck => 'Kiểm tra lại';
+
+  @override
+  String get featureOffDetails => 'Xem tính năng đang tắt';
+
+  @override
+  String get featureOffNeedNet => 'Cần mạng để kiểm tra lại.';
+
+  @override
+  String get featureOffFailed =>
+      'Chưa kiểm tra được. Giữ nguyên trạng thái hiện tại.';
+
+  @override
+  String get privacyStatusNone =>
+      'Bạn chưa chọn. App chưa gửi gì về dữ liệu sử dụng.';
+
+  @override
+  String get privacyStatusPolicyChanged =>
+      'Chính sách đã đổi. Hãy xem lại lựa chọn của bạn.';
+
+  @override
+  String get privacyStatusOff =>
+      'Không chia sẻ dữ liệu sử dụng. App không gửi gì.';
+
+  @override
+  String get privacyStatusBoth =>
+      'Đang chia sẻ dữ liệu sử dụng ẩn danh và báo lỗi.';
+
+  @override
+  String get privacyStatusUsageOnly =>
+      'Đang chia sẻ dữ liệu sử dụng ẩn danh. Báo lỗi tắt.';
+
+  @override
+  String privacyFeaturesSub(int n) {
+    return '$n tính năng đang tắt từ xa';
+  }
+
+  @override
+  String privacyCount(int n) {
+    return '$n báo lỗi trên máy';
+  }
+
+  @override
+  String get privacyFeatureGcal => 'Lịch Google';
+
+  @override
+  String get privacyFeatureSync => 'Đồng bộ';
+
+  @override
+  String get privacyFeatureNotes => 'Ghi chú';
+
+  @override
+  String get privacyFeatureCalendar => 'Lịch của không gian làm việc';
+
+  @override
+  String get privacySends1 => 'Phiên bản app, hệ điều hành, mẫu máy';
+
+  @override
+  String get privacySends2 => 'Dấu vết lỗi: tên hàm và dòng mã';
+
+  @override
+  String get privacySends3 => 'Thời điểm xảy ra, mã thiết bị ẩn danh';
+
+  @override
+  String get privacyNever1 => 'Nội dung ghi chú, tiêu đề, bình luận';
+
+  @override
+  String get privacyNever2 => 'Email, tên, mã đăng nhập (token)';
+
+  @override
+  String featureOffTitle(String name) {
+    return '$name tạm thời tắt';
+  }
+
+  @override
+  String get logoutSample1 => 'Họp kế hoạch quý 4';
+
+  @override
+  String get logoutSample2 => 'Danh sách việc tuần này';
+
+  @override
+  String get logoutSample3 => '顧客インタビューまとめ';
+
+  @override
+  String get logoutDoneTitle => 'Đã đăng xuất';
+
+  @override
+  String get logoutDoneText =>
+      'Dữ liệu trên máy đã được xóa khỏi thiết bị này.';
+
+  @override
+  String get logoutCleanText =>
+      'Mọi thay đổi đã được đồng bộ. Dữ liệu trên máy sẽ được xóa khỏi thiết bị này.';
+
+  @override
+  String get logoutDirtyText =>
+      'Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.';
+
+  @override
+  String get logoutTitle => 'Đăng xuất khỏi thiết bị này?';
+
+  @override
+  String get logoutAllSynced => 'Đã đồng bộ hết';
+
+  @override
+  String logoutUnsynced(int n) {
+    return '$n thay đổi chưa đồng bộ';
+  }
+
+  @override
+  String get logoutAck => 'Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất';
+
+  @override
+  String get logoutSyncing => 'Đang đồng bộ…';
+
+  @override
+  String get logoutSyncAndOut => 'Đồng bộ rồi đăng xuất';
+
+  @override
+  String get logoutSignOut => 'Đăng xuất';
+
+  @override
+  String logoutDiscard(int n) {
+    return 'Đăng xuất, bỏ $n thay đổi';
+  }
+
+  @override
+  String get logoutCancel => 'Hủy';
+
+  @override
+  String get skeletonCaption => 'Đang hiện dữ liệu đã lưu trên máy…';
+
+  @override
+  String get skeletonLoadingNotes => 'Đang tải ghi chú';
 }

@@ -10,8 +10,9 @@ import '../../data/privacy/privacy_state.dart';
 import '../../data/privacy/remote_flags.dart';
 import '../../data/providers/privacy_center_providers.dart';
 import '../../data/providers/privacy_providers.dart';
-import 'privacy_strings.dart';
 import 'privacy_widgets.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/privacy_l10n.dart';
 
 /// SCR-SET-PRIVACY (Gói WP-15) — trung tâm quyền riêng tư: trạng thái đồng ý, chia sẻ dữ liệu, báo lỗi, chính sách, xem lại giới thiệu.
 /// Lựa chọn của THIẾT BỊ: không cần đăng nhập, ngoại tuyến vẫn đọc và đổi được. Phần "Dữ liệu của tôi" (xuất/xóa) là đề xuất sau 1.0, chưa làm.
@@ -28,10 +29,10 @@ class PrivacyPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
-        title: PrivacyStrings.title,
-        backLabel: PrivacyStrings.back,
+        title: context.l10n.privacyTitle,
+        backLabel: context.l10n.privacyBack,
         children: [
-          Text(PrivacyStrings.lead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+          Text(context.l10n.privacyLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           const SizedBox(height: AppTokens.s4),
           Container(
             key: const Key('privacy-status'),
@@ -49,7 +50,7 @@ class PrivacyPage extends ConsumerWidget {
                   child: Semantics(
                     liveRegion: true,
                     child: Text(
-                      PrivacyStrings.status(s, needsChoice: needs),
+                      context.l10n.privacyStatusText(s, needsChoice: needs),
                       style: ts(
                         needs ? t.warn : t.info,
                         AppTokens.tSm,
@@ -69,8 +70,8 @@ class PrivacyPage extends ConsumerWidget {
                 key: const Key('privacy-row-usage'),
                 child: PrivacyRow(
                   icon: 'shield',
-                  title: PrivacyStrings.usage,
-                  sub: PrivacyStrings.usageSub,
+                  title: context.l10n.privacyUsage,
+                  sub: context.l10n.privacyUsageSub,
                   onTap: () => context.push('/settings/usage'),
                 ),
               ),
@@ -78,8 +79,8 @@ class PrivacyPage extends ConsumerWidget {
                 key: const Key('privacy-row-crash'),
                 child: PrivacyRow(
                   icon: 'alert',
-                  title: PrivacyStrings.crash,
-                  sub: PrivacyStrings.crashSub,
+                  title: context.l10n.privacyCrash,
+                  sub: context.l10n.privacyCrashSub,
                   onTap: () => context.push('/settings/privacy/crash'),
                 ),
               ),
@@ -88,8 +89,8 @@ class PrivacyPage extends ConsumerWidget {
                   key: const Key('privacy-row-features'),
                   child: PrivacyRow(
                     icon: 'info',
-                    title: PrivacyStrings.features,
-                    sub: PrivacyStrings.featuresSub(off.length),
+                    title: context.l10n.privacyFeatures,
+                    sub: context.l10n.privacyFeaturesSub(off.length),
                     onTap: () => context.push('/settings/privacy/features'),
                   ),
                 ),
@@ -102,7 +103,7 @@ class PrivacyPage extends ConsumerWidget {
                 key: const Key('privacy-row-legal'),
                 child: PrivacyRow(
                   icon: 'file',
-                  title: PrivacyStrings.legal,
+                  title: context.l10n.privacyLegal,
                   onTap: () => context.push('/legal?tab=privacy'),
                 ),
               ),
@@ -110,8 +111,8 @@ class PrivacyPage extends ConsumerWidget {
                 key: const Key('privacy-row-intro'),
                 child: PrivacyRow(
                   icon: 'eye',
-                  title: PrivacyStrings.intro,
-                  sub: PrivacyStrings.introSub,
+                  title: context.l10n.privacyIntro,
+                  sub: context.l10n.privacyIntroSub,
                   onTap: () => context.push('/intro'),
                 ),
               ),
