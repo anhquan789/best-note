@@ -14,8 +14,6 @@ import 'settings_more2_strings.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
 
-String _fmtValue(Object? v) => v is bool ? (v ? More2Strings.on : More2Strings.off) : '$v';
-
 String _fmtTime(DateTime t) {
   final l = t.toLocal();
   String two(int n) => n.toString().padLeft(2, '0');
@@ -44,7 +42,7 @@ class _SettingsLogPageState extends ConsumerState<SettingsLogPage> {
     final n = ref.read(scopedSettingsProvider.notifier);
 
     Widget row(int i, SettingsLogEntry e) {
-      final sub = e.redacted ? More2Strings.logHidden : More2Strings.logChange(_fmtValue(e.from), _fmtValue(e.to));
+      final sub = e.redacted ? More2Strings.logHidden : More2Strings.logChange(settingValueLabel(e.settingId, e.from), settingValueLabel(e.settingId, e.to));
       return InkWell(
         key: Key('log-row-$i'),
         onTap: () => setState(() => _open = _open == i ? null : i),

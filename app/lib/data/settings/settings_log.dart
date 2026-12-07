@@ -133,3 +133,40 @@ String settingLabel(String id) => switch (id) {
       'setup_done' => 'Tùy chỉnh lần đầu',
       _ => id,
     };
+
+/// Giá trị cài đặt dễ đọc cho nhật ký (bool → Bật/Tắt, mã → tên tiếng Việt). Giá trị lạ hiện nguyên văn.
+String settingValueLabel(String id, Object? v) {
+  if (v is bool) return v ? 'Bật' : 'Tắt';
+  final s = '$v';
+  return switch ((id, s)) {
+    ('look_accent', '-1') => 'Mặc định',
+    ('look_accent', _) when v is int => 'Màu ${v + 1}',
+    ('look_density', 'compact') => 'Gọn',
+    ('look_density', 'comfortable') => 'Vừa',
+    ('look_density', 'spacious') => 'Thoáng',
+    ('look_radius', 'sharp') => 'Vuông',
+    ('look_radius', 'soft') => 'Mềm',
+    ('look_radius', 'round') => 'Tròn',
+    ('look_touch', _) => '${s}dp',
+    ('look_hand', 'R') => 'Tay phải',
+    ('look_hand', 'L') => 'Tay trái',
+    ('gest_swipe_l' || 'gest_swipe_r', 'trash') => 'Xóa',
+    ('gest_swipe_l' || 'gest_swipe_r', 'pin') => 'Ghim / bỏ ghim',
+    ('gest_swipe_l' || 'gest_swipe_r', 'move') => 'Chuyển thư mục',
+    ('gest_swipe_l' || 'gest_swipe_r', 'none') => 'Giữ nguyên',
+    ('gest_long', 'select') => 'Chọn nhiều',
+    ('gest_long', 'menu') => 'Mở menu',
+    ('gest_long', 'preview') => 'Xem nhanh',
+    ('gest_fab', 'note') => 'Ghi chú mới',
+    ('gest_fab', 'checklist') => 'Danh sách việc',
+    ('gest_fab', 'event') => 'Sự kiện mới',
+    ('gest_fab', 'quick') => 'Ghi nhanh',
+    ('language', 'vi') => 'Tiếng Việt',
+    ('language', 'en') => 'English',
+    ('language', 'ja') => '日本語',
+    ('notes_font_scale', _) => '$s%',
+    ('trash_days', _) => '$s ngày',
+    ('offline_months', _) => '$s tháng',
+    _ => s,
+  };
+}

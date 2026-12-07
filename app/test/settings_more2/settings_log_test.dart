@@ -105,4 +105,14 @@ void main() {
       expect(settingLabel(d.id), isNot(d.id), reason: 'thiếu nhãn cho ${d.id}');
     }
   });
+
+  test('giá trị hiển thị dễ đọc: Bật/Tắt, tên mức, màu nhấn; lạ thì nguyên văn', () {
+    expect(settingValueLabel('fb_haptics', true), 'Bật');
+    expect(settingValueLabel('look_accent', -1), 'Mặc định');
+    expect(settingValueLabel('look_accent', 2), 'Màu 3');
+    expect(settingValueLabel('look_density', 'spacious'), 'Thoáng');
+    expect(settingValueLabel('look_touch', 56), '56dp');
+    expect(settingValueLabel('gest_fab', 'quick'), 'Ghi nhanh');
+    expect(settingValueLabel('khong_co', 'x'), 'x');
+  });
 }
