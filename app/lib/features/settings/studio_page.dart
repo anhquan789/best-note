@@ -8,9 +8,10 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/settings/personalize_prefs.dart';
 import '../../data/settings/setting_scopes.dart';
-import 'settings_more2_strings.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-PERSONALIZE (Gói WP-15, lát 5): studio giao diện. Chỉ chọn trong những gì token có sẵn (8 màu của app, các mức cố định) — không nhận màu tùy ý.
 /// Lát này lưu và xem trước sống; áp dụng cho cả app ở bước sau.
@@ -52,11 +53,11 @@ class _StudioPageState extends ConsumerState<StudioPage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: More2Strings.studioTitle,
+        title: context.l10n.settingsM2StudioTitle,
         children: [
-          Text(More2Strings.studioProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-          if (offline) const Padding(padding: EdgeInsets.only(top: AppTokens.s3), child: NoteBox(key: Key('studio-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: More2Strings.studioOffline)),
-          const SmHead(More2Strings.studioPreview),
+          Text(context.l10n.settingsM2StudioProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          if (offline) Padding(padding: EdgeInsets.only(top: AppTokens.s3), child: NoteBox(key: Key('studio-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.settingsM2StudioOffline)),
+          SmHead(context.l10n.settingsM2StudioPreview),
           Container(
             key: const Key('studio-preview'),
             width: double.infinity,
@@ -66,10 +67,10 @@ class _StudioPageState extends ConsumerState<StudioPage> {
               Row(children: [
                 Container(width: AppTokens.s1, height: AppTokens.s8, decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(AppTokens.rGrab))),
                 SizedBox(width: AppTokens.s3 * df),
-                Expanded(child: Text(More2Strings.studioPreviewTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800))),
+                Expanded(child: Text(context.l10n.settingsM2StudioPreviewTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800))),
               ]),
               SizedBox(height: AppTokens.s2 * df),
-              Text(More2Strings.studioPreviewText, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+              Text(context.l10n.settingsM2StudioPreviewText, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
               SizedBox(height: AppTokens.s3 * df),
               SizedBox(
                 width: double.infinity,
@@ -86,21 +87,21 @@ class _StudioPageState extends ConsumerState<StudioPage> {
             ]),
           ),
           const SizedBox(height: AppTokens.s2),
-          Text(More2Strings.studioApplyNote, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-          const SmHead(More2Strings.studioPresets),
-          Text(More2Strings.studioPresetsHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          Text(context.l10n.settingsM2StudioApplyNote, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          SmHead(context.l10n.settingsM2StudioPresets),
+          Text(context.l10n.settingsM2StudioPresetsHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           const SizedBox(height: AppTokens.s2),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            for (final pr in themePresets) SmChoice(key: Key('studio-preset-${pr.id}'), label: More2Strings.presetName(pr.id), selected: cur?.id == pr.id, onTap: () => withUndo(() => n.applyPresetTheme(pr))),
+            for (final pr in themePresets) SmChoice(key: Key('studio-preset-${pr.id}'), label: context.l10n.settingsPresetName(pr.id), selected: cur?.id == pr.id, onTap: () => withUndo(() => n.applyPresetTheme(pr))),
           ]),
-          const SmHead(More2Strings.studioAccent),
+          SmHead(context.l10n.settingsM2StudioAccent),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            SmChoice(key: const Key('studio-accent-default'), label: More2Strings.studioAccentDefault, selected: p.accent == null, onTap: () => withUndo(() => n.set(defLookAccent, -1))),
+            SmChoice(key: const Key('studio-accent-default'), label: context.l10n.settingsM2StudioAccentDefault, selected: p.accent == null, onTap: () => withUndo(() => n.set(defLookAccent, -1))),
             for (var i = 0; i < swatches.length; i++)
               Semantics(
                 button: true,
                 selected: p.accent == i,
-                label: More2Strings.accentName(i),
+                label: context.l10n.settingsM2AccentName(i),
                 excludeSemantics: true,
                 child: InkWell(
                   key: Key('studio-accent-$i'),
@@ -121,21 +122,21 @@ class _StudioPageState extends ConsumerState<StudioPage> {
               ),
           ]),
           const SizedBox(height: AppTokens.s2),
-          Text(More2Strings.studioAccentNote, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-          choices<Density>(More2Strings.studioDensity, 'studio-density', Density.values, p.density, More2Strings.density, (d) => d.name, (d) => n.set(defLookDensity, d.name)),
-          choices<Corners>(More2Strings.studioRadius, 'studio-radius', Corners.values, p.radius, More2Strings.corners, (d) => d.name, (d) => n.set(defLookRadius, d.name)),
-          choices<int>(More2Strings.studioTouch, 'studio-touch', touchChoices, p.touch, More2Strings.dp, (d) => '$d', (d) => n.set(defLookTouch, d)),
-          const SmHead(More2Strings.studioHand),
+          Text(context.l10n.settingsM2StudioAccentNote, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          choices<Density>(context.l10n.settingsM2StudioDensity, 'studio-density', Density.values, p.density, context.l10n.settingsDensityName, (d) => d.name, (d) => n.set(defLookDensity, d.name)),
+          choices<Corners>(context.l10n.settingsM2StudioRadius, 'studio-radius', Corners.values, p.radius, context.l10n.settingsCornersName, (d) => d.name, (d) => n.set(defLookRadius, d.name)),
+          choices<int>(context.l10n.settingsM2StudioTouch, 'studio-touch', touchChoices, p.touch, settingsDp, (d) => '$d', (d) => n.set(defLookTouch, d)),
+          SmHead(context.l10n.settingsM2StudioHand),
           SmCard(children: [
-            SmSwitchRow(id: 'studio-hand', title: More2Strings.studioLeftHand, hint: More2Strings.studioLeftHandHint, value: p.leftHand, onChanged: (v) => withUndo(() => n.set(defLookHand, v ? 'L' : 'R'))),
+            SmSwitchRow(id: 'studio-hand', title: context.l10n.settingsM2StudioLeftHand, hint: context.l10n.settingsM2StudioLeftHandHint, value: p.leftHand, onChanged: (v) => withUndo(() => n.set(defLookHand, v ? 'L' : 'R'))),
           ]),
           const SizedBox(height: AppTokens.s3),
-          Text(More2Strings.studioScope, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          Text(context.l10n.settingsM2StudioScope, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           const SizedBox(height: AppTokens.s5),
-          PillButton(key: const Key('studio-reset'), label: More2Strings.studioReset, kind: BtnKind.outline, onTap: () => withUndo(n.resetStudio)),
+          PillButton(key: const Key('studio-reset'), label: context.l10n.settingsM2StudioReset, kind: BtnKind.outline, onTap: () => withUndo(n.resetStudio)),
           if (_undo != null) ...[
             const SizedBox(height: AppTokens.s2),
-            PillButton(key: const Key('studio-undo'), label: More2Strings.undo, kind: BtnKind.tonal, onTap: () {
+            PillButton(key: const Key('studio-undo'), label: context.l10n.settingsM2Undo, kind: BtnKind.tonal, onTap: () {
               n.restore(_undo!);
               setState(() => _undo = null);
             }),

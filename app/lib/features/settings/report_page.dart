@@ -9,8 +9,9 @@ import '../../data/providers/report_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
 import '../../data/security/abuse_report.dart';
 import 'settings_more_widgets.dart';
-import 'settings_security_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-REPORT — báo cáo nội dung lạm dụng. Chỉ gửi mã nội dung, mã không gian, loại, lý do và ghi chú do người báo gõ.
 /// Không bao giờ gửi tiêu đề hay nội dung. Cần mạng; cổng thật chờ M4 (release báo "chưa khả dụng").
@@ -71,7 +72,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
         m
           ..hideCurrentSnackBar()
           ..showSnackBar(
-            const SnackBar(content: Text(SecurityStrings.reportOffline)),
+            SnackBar(content: Text(context.l10n.settingsSecReportOffline)),
           );
       }
     } finally {
@@ -80,9 +81,9 @@ class _ReportPageState extends ConsumerState<ReportPage> {
   }
 
   String _kindLabel(ReportKind k) => switch (k) {
-    ReportKind.note => SecurityStrings.kindNote,
-    ReportKind.comment => SecurityStrings.kindComment,
-    ReportKind.member => SecurityStrings.kindMember,
+    ReportKind.note => context.l10n.settingsSecKindNote,
+    ReportKind.comment => context.l10n.settingsSecKindComment,
+    ReportKind.member => context.l10n.settingsSecKindMember,
   };
 
   @override
@@ -95,14 +96,14 @@ class _ReportPageState extends ConsumerState<ReportPage> {
     return Material(
       type: MaterialType.transparency,
       child: SettingsSubpage(
-        title: SecurityStrings.reportTitle,
+        title: context.l10n.settingsSecReportTitle,
         children: [
           if (!available)
-            const NoteBox(
+            NoteBox(
               key: Key('report-unavailable'),
               tone: NoteTone.warn,
               icon: 'info',
-              text: SecurityStrings.reportUnavailable,
+              text: context.l10n.settingsSecReportUnavailable,
             )
           else if (_doneCode != null)
             Column(
@@ -110,20 +111,20 @@ class _ReportPageState extends ConsumerState<ReportPage> {
               children: [
                 StateBlock(
                   art: const ToneArt(icon: 'check', tone: NoteTone.ok),
-                  title: SecurityStrings.doneTitle,
-                  text: SecurityStrings.doneText,
+                  title: context.l10n.settingsSecDoneTitle,
+                  text: context.l10n.settingsSecDoneText,
                   actions: [
                     Text(
                       _doneCode!,
                       style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800),
                     ),
                     Text(
-                      SecurityStrings.doneCode,
+                      context.l10n.settingsSecDoneCode,
                       style: ts(t.ink3, AppTokens.tSm),
                     ),
                     PillButton(
                       key: const Key('report-another'),
-                      label: SecurityStrings.another,
+                      label: context.l10n.settingsSecAnother,
                       kind: BtnKind.tonal,
                       onTap: () => setState(() {
                         _doneCode = null;
@@ -137,32 +138,32 @@ class _ReportPageState extends ConsumerState<ReportPage> {
             )
           else ...[
             if (offline)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(bottom: AppTokens.s3),
                 child: NoteBox(
                   key: Key('report-offline'),
                   tone: NoteTone.warn,
                   icon: 'cloud_off',
-                  text: SecurityStrings.reportOffline,
+                  text: context.l10n.settingsSecReportOffline,
                 ),
               ),
             if (_failed)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(bottom: AppTokens.s3),
                 child: NoteBox(
                   key: Key('report-error'),
                   tone: NoteTone.danger,
                   icon: 'alert',
-                  text: SecurityStrings.reportError,
+                  text: context.l10n.settingsSecReportError,
                 ),
               ),
             Text(
-              SecurityStrings.reportLead,
+              context.l10n.settingsSecReportLead,
               style: ts(t.ink2, AppTokens.tBody, h: 1.5),
             ),
             const SizedBox(height: AppTokens.s4),
             if (hasContext) ...[
-              const SmHead(SecurityStrings.contextHead),
+              SmHead(context.l10n.settingsSecContextHead),
               SmCard(
                 padding: const EdgeInsets.all(AppTokens.s4),
                 children: [
@@ -196,13 +197,13 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                 key: const Key('report-code'),
                 controller: _code,
                 onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(
-                  labelText: SecurityStrings.codeLabel,
-                  hintText: SecurityStrings.codeHint,
+                decoration: InputDecoration(
+                  labelText: context.l10n.settingsSecCodeLabel,
+                  hintText: context.l10n.settingsSecCodeHint,
                 ),
               ),
             ],
-            const SmHead(SecurityStrings.reasonHead),
+            SmHead(context.l10n.settingsSecReasonHead),
             SmCard(
               children: [
                 for (final r in ReportReason.values)
@@ -227,7 +228,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    SecurityStrings.reasons[r.index].$1,
+                                    context.l10n.settingsSecReasons[r.index].$1,
                                     style: ts(
                                       t.ink,
                                       AppTokens.tBody,
@@ -235,7 +236,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                                     ),
                                   ),
                                   Text(
-                                    SecurityStrings.reasons[r.index].$2,
+                                    context.l10n.settingsSecReasons[r.index].$2,
                                     style: ts(t.ink3, AppTokens.tSm, h: 1.4),
                                   ),
                                 ],
@@ -262,19 +263,19 @@ class _ReportPageState extends ConsumerState<ReportPage> {
               maxLines: 4,
               minLines: 3,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                labelText: SecurityStrings.noteLabel,
-                hintText: SecurityStrings.noteHint,
+              decoration: InputDecoration(
+                labelText: context.l10n.settingsSecNoteLabel,
+                hintText: context.l10n.settingsSecNoteHint,
               ),
             ),
             Text(
-              SecurityStrings.anonymous,
+              context.l10n.settingsSecAnonymous,
               style: ts(t.ink3, AppTokens.tXs, h: 1.4),
             ),
             const SizedBox(height: AppTokens.s4),
             PillButton(
               key: const Key('report-send'),
-              label: _sending ? SecurityStrings.sending : SecurityStrings.send,
+              label: _sending ? context.l10n.settingsSecSending : context.l10n.settingsSecSend,
               onTap: ok ? _send : null,
             ),
           ],

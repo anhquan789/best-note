@@ -33,7 +33,7 @@ class WhatsNewPage extends ConsumerWidget {
             ]),
             Text('${r.date.day}/${r.date.month}/${r.date.year}', style: ts(t.ink3, AppTokens.tXs)),
             const SizedBox(height: AppTokens.s2),
-            for (final item in r.items)
+            for (final item in r.items(context.l10n))
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

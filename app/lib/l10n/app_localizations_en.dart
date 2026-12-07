@@ -4425,4 +4425,1062 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsMoreValueSystem => 'Match device';
+
+  @override
+  String get settingsM2LogTitle => 'Settings log';
+
+  @override
+  String get settingsM2LogOffline =>
+      'Offline — undoing This-device settings works; Account and Workspace changes sync when you\'re online';
+
+  @override
+  String get settingsM2LogEmptyTitle => 'No changes yet';
+
+  @override
+  String get settingsM2LogEmptyText =>
+      'When you change a setting it shows up here: what changed, when, from which value — and you can undo it.';
+
+  @override
+  String get settingsM2LogLead =>
+      'All your setting changes, newest on top. Tap a row to go back to that point.';
+
+  @override
+  String get settingsM2LogPrivacy =>
+      'The log stores only the setting name, time and the old/new value of safe settings — no note content.';
+
+  @override
+  String get settingsM2LogHidden => 'Value not recorded';
+
+  @override
+  String get settingsM2LogRevert => 'Go back to this point';
+
+  @override
+  String get settingsM2LogRevertNo =>
+      'This row doesn\'t store a value, so it can\'t be undone';
+
+  @override
+  String get settingsM2LogRevertNet =>
+      'You need a connection to undo this setting';
+
+  @override
+  String get settingsM2LogClose => 'Close';
+
+  @override
+  String get settingsM2LogReset => 'Reset to defaults';
+
+  @override
+  String get settingsM2LogResetSub =>
+      'Two-step confirmation, undoable right after. Your data isn\'t touched.';
+
+  @override
+  String get settingsM2LogResetNot => 'NOT reset';
+
+  @override
+  String get settingsM2LogResetContinue => 'Continue';
+
+  @override
+  String get settingsM2LogResetStep2 =>
+      'Last step. After resetting, you can still undo right away with the button below.';
+
+  @override
+  String get settingsM2LogResetNow => 'Reset now';
+
+  @override
+  String get settingsM2Cancel => 'Cancel';
+
+  @override
+  String get settingsM2LogResetDone => 'All settings reset to defaults';
+
+  @override
+  String get settingsM2Undo => 'Undo';
+
+  @override
+  String get settingsM2QuickTitle => 'Quick settings';
+
+  @override
+  String get settingsM2QuickLead =>
+      'Tap to toggle · long-press a tile to open its detail page. A colored dot = differs from default. Applies to this device only.';
+
+  @override
+  String get settingsM2QuickProposal =>
+      'Proposal CS-14 — awaiting owner approval at G1 (GQ-33)';
+
+  @override
+  String get settingsM2QuickReset => 'Reset to defaults';
+
+  @override
+  String get settingsM2QuickTheme => 'Dark appearance';
+
+  @override
+  String get settingsM2QuickLowData => 'Data saver';
+
+  @override
+  String get settingsM2QuickBigText => 'Large text';
+
+  @override
+  String get settingsM2QuickHaptics => 'Haptic feedback';
+
+  @override
+  String get settingsM2On => 'On';
+
+  @override
+  String get settingsM2Off => 'Off';
+
+  @override
+  String get settingsM2QuickBigTextOn => 'On · 130%';
+
+  @override
+  String get settingsM2QuickBigTextOff => 'Match system';
+
+  @override
+  String get settingsM2QuickDetail => 'Open detail page';
+
+  @override
+  String get settingsM2QuickChanged => 'differs from default';
+
+  @override
+  String get settingsM2SetupTitle => 'First-time setup';
+
+  @override
+  String get settingsM2SetupProposal =>
+      'Proposal CS-14 — awaiting owner approval at G1 (GQ-33)';
+
+  @override
+  String get settingsM2SetupSkipAll => 'Skip all';
+
+  @override
+  String get settingsM2SetupSkipStep => 'Skip this step';
+
+  @override
+  String get settingsM2SetupBack => 'Back';
+
+  @override
+  String get settingsM2SetupNext => 'Continue';
+
+  @override
+  String get settingsM2SetupFinish => 'See summary';
+
+  @override
+  String get settingsM2SetupDone => 'Done';
+
+  @override
+  String get settingsM2SetupRestart => 'Start over';
+
+  @override
+  String get settingsM2SetupSummaryTitle => 'You\'re all set';
+
+  @override
+  String get settingsM2SetupSummaryText =>
+      'You can change this any time in Settings.';
+
+  @override
+  String get settingsM2ThemeSystem => 'Match system';
+
+  @override
+  String get settingsM2ThemeLight => 'Light';
+
+  @override
+  String get settingsM2ThemeDark => 'Dark';
+
+  @override
+  String get settingsM2TextSystem => 'Match system';
+
+  @override
+  String get settingsM2StudioTitle => 'Appearance studio';
+
+  @override
+  String get settingsM2StudioProposal =>
+      'Proposal CS-02 · CS-03 — awaiting owner approval at G1 (GQ-33)';
+
+  @override
+  String get settingsM2StudioOffline =>
+      'Offline — the accent color will sync to other devices when you\'re online; the rest is only on this device so it can still be changed';
+
+  @override
+  String get settingsM2StudioPreview => 'Live preview';
+
+  @override
+  String get settingsM2StudioPreviewTitle => 'Q4 planning meeting';
+
+  @override
+  String get settingsM2StudioPreviewText => 'Goal: ship the beta before 12/15.';
+
+  @override
+  String get settingsM2StudioPresets => 'Preset themes';
+
+  @override
+  String get settingsM2StudioPresetsHint =>
+      'One tap changes the whole set: accent color, density, corner radius. Not happy? Undo.';
+
+  @override
+  String get settingsM2StudioAccent => 'Accent color';
+
+  @override
+  String get settingsM2StudioAccentDefault => 'Default';
+
+  @override
+  String get settingsM2StudioAccentNote =>
+      'Choose only from the app\'s palette; custom colors can\'t be entered.';
+
+  @override
+  String get settingsM2StudioDensity => 'Density';
+
+  @override
+  String get settingsM2StudioRadius => 'Corner radius';
+
+  @override
+  String get settingsM2StudioTouch => 'Minimum touch target';
+
+  @override
+  String get settingsM2StudioHand => 'One-handed use';
+
+  @override
+  String get settingsM2StudioLeftHand =>
+      'Dominant hand — the + button sits on the same side';
+
+  @override
+  String get settingsM2StudioLeftHandHint => 'Turn on if you\'re left-handed.';
+
+  @override
+  String get settingsM2StudioScope =>
+      'The accent color follows your account; everything else is only on this device. Every change appears in the settings log.';
+
+  @override
+  String get settingsM2StudioApplyNote =>
+      'Preview only for now; it will apply to the whole app in a later step.';
+
+  @override
+  String get settingsM2StudioReset => 'Reset Studio';
+
+  @override
+  String get settingsSecBack => 'Back';
+
+  @override
+  String get settingsSecDevicesTitle => 'Signed-in devices';
+
+  @override
+  String get settingsSecDevicesLead =>
+      'Devices currently signed in to your account. Don\'t recognize one? Sign it out right away — account notifications will stop going to it.';
+
+  @override
+  String get settingsSecDevicesOffline =>
+      'Offline — showing the saved list. Signing out other devices needs a connection.';
+
+  @override
+  String get settingsSecDevicesUnavailable =>
+      'The device list isn\'t available in this version.';
+
+  @override
+  String get settingsSecDevicesFailed =>
+      'Couldn\'t load the device list. Try again later.';
+
+  @override
+  String get settingsSecDevicesRetry => 'Try again';
+
+  @override
+  String get settingsSecThisDevice => 'This device';
+
+  @override
+  String get settingsSecOtherDevices => 'Other devices';
+
+  @override
+  String get settingsSecCurrentBadge => 'In use';
+
+  @override
+  String get settingsSecNoOthers => 'No other devices are signed in.';
+
+  @override
+  String get settingsSecNoOthersSub =>
+      'Your account is only in use on this device.';
+
+  @override
+  String get settingsSecSignOut => 'Sign out';
+
+  @override
+  String get settingsSecSignOutAll => 'Sign out all other devices';
+
+  @override
+  String get settingsSecConfirmNo => 'Cancel';
+
+  @override
+  String get settingsSecConfirmYes => 'Sign out';
+
+  @override
+  String get settingsSecConfirmOneText =>
+      'That device will stop receiving notifications and won\'t be able to open your notes or calendar. Your data stays safe on the server. Signing in again on that device works.';
+
+  @override
+  String get settingsSecConfirmAllTitle => 'Sign out all other devices?';
+
+  @override
+  String get settingsSecConfirmAllText =>
+      'Every other device will be signed out. Unsynced changes on those devices may not be sent.';
+
+  @override
+  String get settingsSecSignedOutOne => 'That device was signed out.';
+
+  @override
+  String get settingsSecSignedOutAll => 'The other devices were signed out.';
+
+  @override
+  String get settingsSecNeedsNetwork =>
+      'You need a connection to sign out other devices.';
+
+  @override
+  String get settingsSecSignOutFailed =>
+      'Couldn\'t sign out. Please try again.';
+
+  @override
+  String get settingsSecWhyHead => 'What happens when you sign out remotely';
+
+  @override
+  String get settingsSecPlaceNote =>
+      'The location is only an estimate from the network address, not an exact position.';
+
+  @override
+  String get settingsSecSecurityTitle => 'Security';
+
+  @override
+  String get settingsSecHeroOnTitle => 'The app is locked';
+
+  @override
+  String get settingsSecHeroOnText =>
+      'Anyone who holds your unlocked phone must authenticate to read your notes.';
+
+  @override
+  String get settingsSecHeroOffTitle => 'The app has no lock';
+
+  @override
+  String get settingsSecHeroOffText =>
+      'Anyone who holds your unlocked phone can open the app and read your notes.';
+
+  @override
+  String get settingsSecLockUnavailable =>
+      'App lock isn\'t available in this version.';
+
+  @override
+  String get settingsSecLockHead => 'App lock';
+
+  @override
+  String get settingsSecLockRow => 'App lock';
+
+  @override
+  String get settingsSecLockRowOn => 'On';
+
+  @override
+  String get settingsSecLockRowOff => 'Off';
+
+  @override
+  String get settingsSecLockWhen => 'Lock again after';
+
+  @override
+  String get settingsSecLimits =>
+      'The lock only hides the app on this device. It doesn\'t encrypt data and doesn\'t replace your phone\'s screen lock.';
+
+  @override
+  String get settingsSecAccountHead => 'Account';
+
+  @override
+  String get settingsSecNewDeviceTitle => 'Signing in on a new device';
+
+  @override
+  String get settingsSecNewDeviceBadge => 'Always on';
+
+  @override
+  String get settingsSecNewDeviceText =>
+      'A device that has never signed in must verify via Google or Apple. You\'ll see it in the device list and can sign it out remotely.';
+
+  @override
+  String get settingsSecNewDeviceFixed =>
+      'Can\'t be turned off — this is the foundation of account security.';
+
+  @override
+  String get settingsSecDevicesRow => 'Signed-in devices';
+
+  @override
+  String get settingsSecDevicesRowSub => 'View and sign out unfamiliar devices';
+
+  @override
+  String get settingsSecReportTitle => 'Report abusive content';
+
+  @override
+  String get settingsSecReportOffline =>
+      'Offline — you need a connection to send a report.';
+
+  @override
+  String get settingsSecReportUnavailable =>
+      'Reporting isn\'t available in this version.';
+
+  @override
+  String get settingsSecReportError =>
+      'Couldn\'t send the report. What you typed is still here, please try again.';
+
+  @override
+  String get settingsSecReportLead =>
+      'Tell support which content or user is causing harm. Only the content ID and workspace ID are attached — no title or content.';
+
+  @override
+  String get settingsSecKindNote => 'Note';
+
+  @override
+  String get settingsSecKindComment => 'Comment';
+
+  @override
+  String get settingsSecKindMember => 'Member';
+
+  @override
+  String get settingsSecCodeLabel => 'Content ID';
+
+  @override
+  String get settingsSecCodeHint => 'Paste the ID of the content to report';
+
+  @override
+  String get settingsSecContextHead => 'Reported content';
+
+  @override
+  String get settingsSecReasonHead => 'Reason';
+
+  @override
+  String get settingsSecNoteLabel =>
+      'Additional note (optional, required for \"Other\")';
+
+  @override
+  String get settingsSecNoteHint => 'What\'s happening?';
+
+  @override
+  String get settingsSecAnonymous =>
+      'The person reported doesn\'t know who sent it.';
+
+  @override
+  String get settingsSecSend => 'Send to support';
+
+  @override
+  String get settingsSecSending => 'Sending to support…';
+
+  @override
+  String get settingsSecDoneTitle => 'Sent to support';
+
+  @override
+  String get settingsSecDoneText =>
+      'We received your report. Support will review and handle it; you don\'t need to do anything else.';
+
+  @override
+  String get settingsSecDoneCode => 'Report ID';
+
+  @override
+  String get settingsSecDoneButton => 'Done';
+
+  @override
+  String get settingsSecAnother => 'Send another report';
+
+  @override
+  String get settingsM2LogResetKeep1 =>
+      'Your notes, events, comments and attachments';
+
+  @override
+  String get settingsM2LogResetKeep2 =>
+      'Your sign-in account, profile and signed-in devices';
+
+  @override
+  String get settingsM2LogResetKeep3 => 'Members, roles and subscription plan';
+
+  @override
+  String get settingsM2LogResetKeep4 =>
+      'Notification permission and operating system settings';
+
+  @override
+  String get settingsM2LogScopeDevice => 'This device';
+
+  @override
+  String get settingsM2LogScopeAccount => 'Account';
+
+  @override
+  String get settingsM2LogScopeWorkspace => 'Workspace';
+
+  @override
+  String get settingsM2StepLanguage => 'Choose a language';
+
+  @override
+  String get settingsM2StepTheme => 'Choose an appearance';
+
+  @override
+  String get settingsM2StepTextSize => 'Choose a text size';
+
+  @override
+  String settingsM2SetupStepOf(int i, int n) {
+    return 'Step $i/$n';
+  }
+
+  @override
+  String get settingsM2PresetFocus => 'Focus';
+
+  @override
+  String get settingsM2PresetAiry => 'Airy';
+
+  @override
+  String get settingsM2PresetDefault => 'Default';
+
+  @override
+  String settingsM2AccentName(int n) {
+    return 'Color $n';
+  }
+
+  @override
+  String get settingsM2DensityCompact => 'Compact';
+
+  @override
+  String get settingsM2DensityComfortable => 'Comfortable';
+
+  @override
+  String get settingsM2DensitySpacious => 'Spacious';
+
+  @override
+  String get settingsM2CornersSharp => 'Sharp';
+
+  @override
+  String get settingsM2CornersSoft => 'Soft';
+
+  @override
+  String get settingsM2CornersRound => 'Round';
+
+  @override
+  String settingsSecSignOutLabel(String name) {
+    return 'Sign out $name';
+  }
+
+  @override
+  String get settingsSecLastActiveNow => 'Just used';
+
+  @override
+  String settingsSecLastActiveMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes',
+      one: '1 minute',
+    );
+    return 'Used $_temp0 ago';
+  }
+
+  @override
+  String settingsSecLastActiveHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours',
+      one: '1 hour',
+    );
+    return 'Used $_temp0 ago';
+  }
+
+  @override
+  String settingsSecLastActiveDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'Used $_temp0 ago';
+  }
+
+  @override
+  String get settingsSecPlatformApple => 'iPhone/iPad';
+
+  @override
+  String get settingsSecPlatformAndroid => 'Android';
+
+  @override
+  String get settingsSecPlatformWeb => 'Browser';
+
+  @override
+  String settingsSecConfirmOneTitle(String name) {
+    return 'Sign out $name?';
+  }
+
+  @override
+  String get settingsSecWhy1 =>
+      'That device stops receiving your account notifications.';
+
+  @override
+  String get settingsSecWhy2 =>
+      'Your notes and calendar can no longer be opened on that device. Your data stays safe on the server.';
+
+  @override
+  String get settingsSecWhy3 =>
+      'Unsynced changes on that device may not be sent.';
+
+  @override
+  String get settingsSecWhy4 =>
+      'Signed out by mistake? No problem: just sign in again on that device.';
+
+  @override
+  String get settingsSecReason1Title => 'Spam or advertising';
+
+  @override
+  String get settingsSecReason1Desc => 'Scam links, repeated junk messages';
+
+  @override
+  String get settingsSecReason2Title => 'Harassment or abuse';
+
+  @override
+  String get settingsSecReason2Desc =>
+      'Threatening or insulting a person or group';
+
+  @override
+  String get settingsSecReason3Title => 'Inappropriate content';
+
+  @override
+  String get settingsSecReason3Desc => 'Violence, sexual or harmful content';
+
+  @override
+  String get settingsSecReason4Title => 'Exposed personal information';
+
+  @override
+  String get settingsSecReason4Desc =>
+      'Someone else\'s phone number, address or documents';
+
+  @override
+  String get settingsSecReason5Title => 'Other reason';
+
+  @override
+  String get settingsSecReason5Desc => 'Describe briefly in the note box below';
+
+  @override
+  String get settingsPrefsReset => 'Reset this group';
+
+  @override
+  String get settingsPrefsNotesTitle => 'Notes';
+
+  @override
+  String get settingsPrefsNotesLead =>
+      'How the editor works. Saved per account; changing it offline still works.';
+
+  @override
+  String get settingsPrefsNotesTryHead => 'Try it now';
+
+  @override
+  String get settingsPrefsNotesTryHint =>
+      'Type [] or [x] at the start of a line to try';
+
+  @override
+  String get settingsPrefsNotesTryFallback =>
+      '[] Send the quote\n[x] Book the meeting room\nA regular note';
+
+  @override
+  String get settingsPrefsNotesSizeHead => 'Text size in the editor';
+
+  @override
+  String get settingsPrefsNotesSizeNote =>
+      'Only changes text inside notes. The app-wide text size is set in Text size and accessibility.';
+
+  @override
+  String get settingsPrefsNotesLineHead => 'Line spacing';
+
+  @override
+  String get settingsPrefsNotesAutoChecklist => 'Typing [] becomes a checklist';
+
+  @override
+  String get settingsPrefsNotesAutoChecklistHint =>
+      'A line that starts with [] or [x] becomes a to-do.';
+
+  @override
+  String get settingsPrefsNotesSpell => 'Spell check';
+
+  @override
+  String get settingsPrefsNotesSpellHint =>
+      'Underlines misspelled words as you type.';
+
+  @override
+  String get settingsPrefsNotesOpenLast => 'Reopen the note you were editing';
+
+  @override
+  String get settingsPrefsNotesOpenLastHint =>
+      'When you open the app, go back to the note you were editing.';
+
+  @override
+  String get settingsPrefsNotesFolderHead => 'Default folder for new notes';
+
+  @override
+  String get settingsPrefsNotesFolderNone => 'None';
+
+  @override
+  String get settingsPrefsNotesTextSizeLink => 'App-wide text size';
+
+  @override
+  String get settingsPrefsGestTitle => 'Gestures and feedback';
+
+  @override
+  String get settingsPrefsGestLead =>
+      'Gestures are an optional help, not the only way: everything can still be done from the menu. Saved on this device only.';
+
+  @override
+  String get settingsPrefsGestViewerNote =>
+      'You are a Viewer or Commenter: the Delete and Move to folder gestures are locked because this is a shared note. Pin still works and is saved just for you.';
+
+  @override
+  String get settingsPrefsGestSwipeLeft => 'Swipe left on a note';
+
+  @override
+  String get settingsPrefsGestSwipeRight => 'Swipe right on a note';
+
+  @override
+  String get settingsPrefsGestLong => 'Long-press a note';
+
+  @override
+  String get settingsPrefsGestFab => 'Tap the + button once';
+
+  @override
+  String get settingsPrefsGestUndo =>
+      'Delete always has Undo — it can\'t be turned off.';
+
+  @override
+  String get settingsPrefsGestFeedbackHead => 'Haptics and sound';
+
+  @override
+  String get settingsPrefsGestHaptics => 'Haptic feedback';
+
+  @override
+  String get settingsPrefsGestHapticsHint =>
+      'A light tap when a swipe hits its threshold, when a task is done and when deleting.';
+
+  @override
+  String get settingsPrefsGestHapticsTry => 'Try haptics';
+
+  @override
+  String get settingsPrefsGestSounds => 'Action sounds';
+
+  @override
+  String get settingsPrefsGestSoundsHint =>
+      'A very quiet “tick” on swipe, done and delete. Respects the device\'s silent mode.';
+
+  @override
+  String get settingsPrefsGestLocked => 'Locked by role';
+
+  @override
+  String get settingsPrefsGestReset => 'Reset gestures to defaults';
+
+  @override
+  String get settingsPrefsGestSwapped =>
+      'The two sides can\'t be the same: the other side switched to this side\'s previous choice.';
+
+  @override
+  String get settingsPrefsKeysTitle => 'iPad shortcuts';
+
+  @override
+  String get settingsPrefsKeysLead =>
+      'For iPads with an external keyboard. Hold the ⌘ key in the app and the system shows this list in the selected language.';
+
+  @override
+  String get settingsPrefsKeysTryHead => 'Try shortcuts';
+
+  @override
+  String get settingsPrefsKeysTryHint =>
+      'Press a key combination on the keyboard (⌘ or Ctrl), or tap the on-screen keyboard below.';
+
+  @override
+  String get settingsPrefsKeysNeedMeta => 'You need to hold ⌘ with this key';
+
+  @override
+  String get settingsPrefsKeysNone => 'This shortcut doesn\'t exist';
+
+  @override
+  String get settingsPrefsKeysNoPerm =>
+      'Nothing runs: you can only view or comment';
+
+  @override
+  String get settingsPrefsKeysMetaLabel => 'Command key ⌘';
+
+  @override
+  String get settingsPrefsKeysShiftLabel => '⇧ Shift key';
+
+  @override
+  String get settingsPrefsKeysOffline =>
+      'Offline — shortcuts still run for every action that supports offline';
+
+  @override
+  String get settingsPrefsExportTitle => 'Export data';
+
+  @override
+  String get settingsPrefsExportNoPermTitle => 'Only the Owner can export data';
+
+  @override
+  String get settingsPrefsExportBack => 'Back to Settings';
+
+  @override
+  String get settingsPrefsExportIncludeHead => 'Includes';
+
+  @override
+  String get settingsPrefsExportNotes => 'Notes';
+
+  @override
+  String get settingsPrefsExportEvents => 'Events';
+
+  @override
+  String get settingsPrefsExportAttach =>
+      'Comments and attachments aren\'t in this export yet';
+
+  @override
+  String get settingsPrefsExportFormatHead => 'Format';
+
+  @override
+  String get settingsPrefsExportReadable => 'Easy to read (recommended)';
+
+  @override
+  String get settingsPrefsExportReadableHint =>
+      'Notes as Markdown, calendar as .ics — opens in any app.';
+
+  @override
+  String get settingsPrefsExportJson => 'Raw data (JSON)';
+
+  @override
+  String get settingsPrefsExportJsonHint =>
+      'For people who want to move to another service.';
+
+  @override
+  String get settingsPrefsExportBoth => 'Both';
+
+  @override
+  String get settingsPrefsExportBothHint => 'Larger file.';
+
+  @override
+  String get settingsPrefsExportLocked =>
+      'Locked notes with hidden previews won\'t have their content put in the file.';
+
+  @override
+  String get settingsPrefsExportLog =>
+      'You only receive data from workspaces you own.';
+
+  @override
+  String get settingsPrefsExportCreate => 'Create export file';
+
+  @override
+  String get settingsPrefsExportOffline =>
+      'Offline — you need a connection to create the export file';
+
+  @override
+  String get settingsPrefsExportRunning => 'Creating the file…';
+
+  @override
+  String get settingsPrefsExportDoneTitle => 'Your export file is ready';
+
+  @override
+  String get settingsPrefsExportShare => 'Save or share';
+
+  @override
+  String get settingsPrefsExportAgain => 'Export again';
+
+  @override
+  String get settingsPrefsExportKeep =>
+      'The file only lives on your device. Keep it somewhere safe: it contains the whole team\'s content.';
+
+  @override
+  String get settingsPrefsExportError =>
+      'Creating the file was interrupted. No data was changed, please try again.';
+
+  @override
+  String get settingsPrefsExportRetry => 'Try again';
+
+  @override
+  String get settingsPrefsExportShared => 'File saved or shared';
+
+  @override
+  String get settingsPrefsExportNotShared => 'File not saved';
+
+  @override
+  String get settingsPrefsExportUnavailable =>
+      'Sharing the file isn\'t available in this version.';
+
+  @override
+  String get settingsPrefsExportNothing => 'Choose at least one item to export';
+
+  @override
+  String get settingsPrefsLineCompact => 'Compact';
+
+  @override
+  String get settingsPrefsLineComfortable => 'Comfortable';
+
+  @override
+  String get settingsPrefsLineSpacious => 'Spacious';
+
+  @override
+  String get settingsPrefsSwipeTrash => 'Delete';
+
+  @override
+  String get settingsPrefsSwipePin => 'Pin / unpin';
+
+  @override
+  String get settingsPrefsSwipeMove => 'Move to folder';
+
+  @override
+  String get settingsPrefsSwipeNone => 'Do nothing';
+
+  @override
+  String get settingsPrefsLongSelect => 'Select multiple';
+
+  @override
+  String get settingsPrefsLongMenu => 'Open menu';
+
+  @override
+  String get settingsPrefsLongPreview => 'Quick look';
+
+  @override
+  String get settingsPrefsFabNote => 'New note';
+
+  @override
+  String get settingsPrefsFabChecklist => 'Checklist';
+
+  @override
+  String get settingsPrefsFabEvent => 'New event';
+
+  @override
+  String get settingsPrefsFabQuick => 'Quick note';
+
+  @override
+  String get settingsPrefsGroupNotes => 'Notes';
+
+  @override
+  String get settingsPrefsGroupCalendar => 'Calendar';
+
+  @override
+  String get settingsPrefsGroupEditing => 'While writing a note';
+
+  @override
+  String get settingsPrefsGroupGeneral => 'General';
+
+  @override
+  String get settingsPrefsShortcutNameNew => 'Create note';
+
+  @override
+  String get settingsPrefsShortcutResultNew => 'New note created';
+
+  @override
+  String get settingsPrefsShortcutNameQuick => 'Quick note';
+
+  @override
+  String get settingsPrefsShortcutResultQuick => 'Opened quick note';
+
+  @override
+  String get settingsPrefsShortcutNameSearch => 'Search';
+
+  @override
+  String get settingsPrefsShortcutResultSearch => 'Opened search';
+
+  @override
+  String get settingsPrefsShortcutNameToday => 'Go to today';
+
+  @override
+  String get settingsPrefsShortcutResultToday => 'Back to today';
+
+  @override
+  String get settingsPrefsShortcutNamePrev => 'Previous day or week';
+
+  @override
+  String get settingsPrefsShortcutResultPrev => 'Moved back a day or week';
+
+  @override
+  String get settingsPrefsShortcutNameNext => 'Next day or week';
+
+  @override
+  String get settingsPrefsShortcutResultNext => 'Moved forward a day or week';
+
+  @override
+  String get settingsPrefsShortcutNameViewDay => 'Day view';
+
+  @override
+  String get settingsPrefsShortcutResultViewDay => 'Switched to day view';
+
+  @override
+  String get settingsPrefsShortcutNameViewWeek => 'Week view';
+
+  @override
+  String get settingsPrefsShortcutResultViewWeek => 'Switched to week view';
+
+  @override
+  String get settingsPrefsShortcutNameViewMonth => 'Month view';
+
+  @override
+  String get settingsPrefsShortcutResultViewMonth => 'Switched to month view';
+
+  @override
+  String get settingsPrefsShortcutNameNewEvent => 'Create event';
+
+  @override
+  String get settingsPrefsShortcutResultNewEvent => 'Opened new event';
+
+  @override
+  String get settingsPrefsShortcutNameBold => 'Bold';
+
+  @override
+  String get settingsPrefsShortcutResultBold => 'Bold turned on';
+
+  @override
+  String get settingsPrefsShortcutNameItalic => 'Italic';
+
+  @override
+  String get settingsPrefsShortcutResultItalic => 'Italic turned on';
+
+  @override
+  String get settingsPrefsShortcutNameUnderline => 'Underline';
+
+  @override
+  String get settingsPrefsShortcutResultUnderline => 'Underline turned on';
+
+  @override
+  String get settingsPrefsShortcutNameUndo => 'Undo';
+
+  @override
+  String get settingsPrefsShortcutResultUndo => 'Undone';
+
+  @override
+  String get settingsPrefsShortcutNameRedo => 'Redo';
+
+  @override
+  String get settingsPrefsShortcutResultRedo => 'Redone';
+
+  @override
+  String get settingsPrefsShortcutNameSettings => 'Open Settings';
+
+  @override
+  String get settingsPrefsShortcutResultSettings => 'Opened Settings';
+
+  @override
+  String get settingsPrefsShortcutNameBack => 'Back';
+
+  @override
+  String get settingsPrefsShortcutResultBack =>
+      'Went back to the previous screen';
+
+  @override
+  String settingsPrefsExportNoPermText(String ws) {
+    return 'You aren\'t the Owner of $ws, so there\'s no Export data command.';
+  }
+
+  @override
+  String settingsPrefsExportLead(String ws) {
+    return 'Download all of $ws data in a readable form, to have your own copy or to leave when you need to.';
+  }
+
+  @override
+  String settingsPrefsExportEstimate(String size) {
+    return 'Estimated size: $size';
+  }
+
+  @override
+  String get settingsPrefsExportWorkspaceFallback => 'Workspace';
+
+  @override
+  String get releaseNote010Item1 =>
+      'Month, week, day and list calendars; choose the first day of the week, 12/24-hour time and show week numbers.';
+
+  @override
+  String get releaseNote010Item2 =>
+      'Quickly create events with an optional default duration.';
+
+  @override
+  String get releaseNote010Item3 => 'Notes, folders, tags, trash and search.';
+
+  @override
+  String get releaseNote010Item4 =>
+      'Larger text sizes and light/dark appearance.';
 }
