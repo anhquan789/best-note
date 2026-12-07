@@ -22,8 +22,8 @@ const lots = [
 
 FakePresenceGateway gw(List<PresenceEntry> e) => FakePresenceGateway()..set('n1', e);
 
-Future<void> open(WidgetTester tester, FakePresenceGateway? g, {bool offline = false, double scale = 1, Brightness b = Brightness.light}) async {
-  await openPage(tester, const PresencePage(noteId: 'n1'), offline: offline, scale: scale, b: b, overrides: [presenceGatewayProvider.overrideWithValue(g)]);
+Future<void> open(WidgetTester tester, FakePresenceGateway? g, {bool offline = false, double scale = 1, Brightness b = Brightness.light, Map<String, Object> prefs = const {}}) async {
+  await openPage(tester, const PresencePage(noteId: 'n1'), offline: offline, scale: scale, b: b, prefs: prefs, overrides: [presenceGatewayProvider.overrideWithValue(g)]);
   await tester.pump(const Duration(milliseconds: 200));
 }
 
@@ -63,7 +63,8 @@ void main() {
     await open(tester, gw(lots), offline: true);
     expect(find.byKey(const Key('presence-offline')), findsOneWidget);
     expect(find.byKey(const Key('presence-row-u2')), findsNothing);
-    expect(find.textContaining('lỗi'), findsNothing);
+    expect(find.byKey(const Key('presence-unavailable')), findsNothing, reason: 'ngoại tuyến không bị coi là lỗi/chưa khả dụng');
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('bản release chưa có cổng thật: báo chưa khả dụng, không giả âm thầm', (tester) async {
@@ -81,6 +82,14 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const Key('presence-row-u3')), findsNothing);
     expect(find.text('Đang xem · 2'), findsOneWidget);
+  });
+
+  testWidgets('ghi chú khóa ẩn xem trước (chưa mở khóa): không lộ tên ai, kể cả tên trong tiêu đề', (tester) async {
+    await open(tester, gw(lots), prefs: {'pref.noteLocks': '{"n1":{"enabled":true,"hidePreview":true,"relock":"oneMinute"}}'});
+    expect(find.byKey(const Key('presence-locked')), findsOneWidget);
+    expect(find.byKey(const Key('presence-row-u2')), findsNothing);
+    expect(find.textContaining('Linh'), findsNothing);
+    expect(find.text('Đang xem'), findsOneWidget, reason: 'tiêu đề không nêu số người khi đang khóa');
   });
 
   testWidgets('không tràn ở chữ 200% và giao diện tối', (tester) async {
