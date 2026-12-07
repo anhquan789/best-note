@@ -4,7 +4,8 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart' show ts;
 import '../../data/plans/plans.dart';
-import 'plan_strings.dart';
+import '../../l10n/l10n.dart';
+import 'plans_l10n.dart';
 
 /// "0,72" / "1" / "20": số GB gọn, dấu phẩy thập phân kiểu Việt, tối đa 2 chữ số lẻ.
 String formatGb(int bytes) {
@@ -27,11 +28,11 @@ class LimitMeter extends StatelessWidget {
     final level = levelFor(used, limit);
     final fraction = limit <= 0 ? 1.0 : (used / limit).clamp(0.0, 1.0);
     final (fg, bg, icon, text) = switch (level) {
-      LimitLevel.ok => (t.success, t.successSoft, 'check', PlanStrings.meterOk),
-      LimitLevel.near => (t.warn, t.warnSoft, 'info', PlanStrings.meterNear),
-      LimitLevel.full || LimitLevel.over => (t.danger, t.dangerSoft, 'alert', PlanStrings.meterFull),
+      LimitLevel.ok => (t.success, t.successSoft, 'check', context.l10n.planMeterOk),
+      LimitLevel.near => (t.warn, t.warnSoft, 'info', context.l10n.planMeterNear),
+      LimitLevel.full || LimitLevel.over => (t.danger, t.dangerSoft, 'alert', context.l10n.planMeterFull),
     };
-    final name = PlanStrings.kindName(kind);
+    final name = context.l10n.planKindName(kind);
     final value = usageText(kind, used, limit);
     return Semantics(
       container: true,

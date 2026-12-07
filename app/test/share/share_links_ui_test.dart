@@ -2,7 +2,6 @@ import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
-import 'package:best_note/core/widgets/link_share_strings.dart';
 import 'package:best_note/core/widgets/share_event_sheet.dart';
 import 'package:best_note/data/fake/fake_share_link_gateway.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
@@ -10,6 +9,7 @@ import 'package:best_note/data/providers/share_link_providers.dart';
 import 'package:best_note/data/share/share_links.dart';
 import 'package:best_note/features/links/link_open_page.dart';
 import 'package:best_note/features/members/invite_link_page.dart';
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +17,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../support/test_fonts.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 class _Role extends CurrentRoleNotifier {
   _Role(this.r);
@@ -182,7 +184,7 @@ void main() {
       await pumpApp(tester, boot(role: WorkspaceRole.editor), const InviteLinkPage());
       expect(find.byKey(const Key('only-admin')), findsOneWidget);
       expect(find.byKey(const Key('invite-create')), findsNothing);
-      await tester.tap(find.text(LinkShareStrings.viewMembers));
+      await tester.tap(find.text(vi.linkShareViewMembers));
       await settle(tester);
       expect(find.text('MEMBERS'), findsOneWidget);
     });
@@ -217,14 +219,14 @@ void main() {
       await tester.pump();
       await tapKey(tester, 'invite-create');
       expect(find.byKey(const Key('invite-error')), findsOneWidget);
-      expect(find.text(LinkShareStrings.messageLeaks), findsOneWidget);
+      expect(find.text(vi.linkShareMessageLeaks), findsOneWidget);
       expect(find.byKey(const Key('invite-url')), findsNothing);
       expect(c.read(inviteLinksProvider).requireValue, isEmpty);
     });
     testWidgets('ngoại tuyến: báo cần mạng', (tester) async {
       await pumpApp(tester, boot(offline: true), const InviteLinkPage());
       await tapKey(tester, 'invite-create');
-      expect(find.text(LinkShareStrings.needNet), findsOneWidget);
+      expect(find.text(vi.linkShareNeedNet), findsOneWidget);
     });
     testWidgets('quản lý: liên kết đã tạo hiện trong danh sách, thu hồi thì đổi thành "Đã thu hồi"', (tester) async {
       final c = boot();
@@ -304,24 +306,24 @@ void main() {
       await pumpApp(tester, boot(offline: true), opener());
       await tester.tap(find.text('mở'));
       await settle(tester);
-      expect(find.text(LinkShareStrings.needNet), findsOneWidget);
-      expect(find.text(LinkShareStrings.retry), findsOneWidget);
+      expect(find.text(vi.linkShareNeedNet), findsOneWidget);
+      expect(find.text(vi.linkShareRetry), findsOneWidget);
     });
     testWidgets('release chưa khả dụng: không có Thử lại', (tester) async {
       await pumpApp(tester, boot(release: true), opener());
       await tester.tap(find.text('mở'));
       await settle(tester);
-      expect(find.text(LinkShareStrings.unavailable), findsOneWidget);
-      expect(find.text(LinkShareStrings.retry), findsNothing);
+      expect(find.text(vi.linkShareUnavailable), findsOneWidget);
+      expect(find.text(vi.linkShareRetry), findsNothing);
     });
     testWidgets('lỗi cổng rồi Thử lại cũng lỗi: vẫn báo lỗi, không sập', (tester) async {
       await pumpApp(tester, boot(gateway: _FailIssue()), opener());
       await tester.tap(find.text('mở'));
       await settle(tester);
-      expect(find.text(LinkShareStrings.failed), findsOneWidget);
-      await tester.tap(find.text(LinkShareStrings.retry));
+      expect(find.text(vi.linkShareFailed), findsOneWidget);
+      await tester.tap(find.text(vi.linkShareRetry));
       await settle(tester);
-      expect(find.text(LinkShareStrings.failed), findsOneWidget);
+      expect(find.text(vi.linkShareFailed), findsOneWidget);
     });
     testWidgets('"Xem thẻ" mở xem trước chung', (tester) async {
       await pumpApp(tester, boot(), opener());
@@ -356,7 +358,7 @@ void main() {
       final gw = FakeShareLinkGateway(now: () => t0);
       final token = await issue(tester, gw, LinkKind.event);
       await pumpApp(tester, boot(gateway: gw), LinkOpenPage(kind: LinkKind.event, code: token));
-      expect(find.text(LinkShareStrings.validTitleEvent), findsOneWidget);
+      expect(find.text(vi.linkShareValidTitleEvent), findsOneWidget);
       await tester.tap(find.byKey(const Key('link-continue')));
       await settle(tester);
       expect(find.text('CALENDAR'), findsOneWidget);
@@ -384,13 +386,13 @@ void main() {
     });
     testWidgets('release chưa khả dụng: báo chưa khả dụng; lỗi cổng có Thử lại', (tester) async {
       await pumpApp(tester, boot(release: true), const LinkOpenPage(kind: LinkKind.event, code: 'abcdefghijklmnopqrstuv'));
-      expect(find.text(LinkShareStrings.unavailable), findsOneWidget);
-      expect(find.text(LinkShareStrings.retry), findsNothing);
+      expect(find.text(vi.linkShareUnavailable), findsOneWidget);
+      expect(find.text(vi.linkShareRetry), findsNothing);
     });
     testWidgets('quay lại về Ghi chú khi không có trang trước; chữ 200% tối không tràn', (tester) async {
       await pumpApp(tester, boot(), const LinkOpenPage(kind: LinkKind.event, code: 'khongcotokennaoca1234567'), scale: 2, dark: true);
       expect(tester.takeException(), isNull);
-      await tester.tap(find.byTooltip(LinkShareStrings.back));
+      await tester.tap(find.byTooltip(vi.linkShareBack));
       await settle(tester);
       expect(find.text('NOTES'), findsOneWidget);
     });

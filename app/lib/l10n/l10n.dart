@@ -6,3 +6,6 @@ import 'app_localizations.dart';
 extension L10nX on BuildContext {
   AppLocalizations get l10n => Localizations.of<AppLocalizations>(this, AppLocalizations) ?? lookupAppLocalizations(const Locale('vi'));
 }
+
+/// Bản tiếng Việt cho nơi không có BuildContext (lớp dữ liệu, thông báo hệ thống) khi chưa biết ngôn ngữ đang chọn.
+AppLocalizations viLocalizations() => lookupAppLocalizations(const Locale('vi'));

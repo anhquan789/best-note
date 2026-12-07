@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart' show viLocalizations;
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_notification_inbox_repository.dart';
 import 'package:best_note/data/models/calendar_event.dart';
@@ -122,9 +123,9 @@ void main() {
     test('việc thuộc ghi chú bị ẩn: nội dung nhắc là tiêu đề chung, tuyệt đối không có tiêu đề việc', () {
       final p = planAllReminders(const [], [task('t1', secretTitle, 'secret')], now: now, viewerTz: vn, hiddenNoteIds: {'secret'});
       expect(p, hasLength(1));
-      expect(p.single.title, lockedReminderTitle);
+      expect(p.single.title, viLocalizations().reminderLockedTitle);
       expect(p.single.title, isNot(contains('Lương')));
-      expect(lockedReminderTitle, 'Nhắc việc trong ghi chú đã khóa');
+      expect(viLocalizations().reminderLockedTitle, 'Nhắc việc trong ghi chú đã khóa');
     });
     test('giờ nhắc không đổi (chỉ che nội dung)', () {
       final open = planAllReminders(const [], [task('t1', 'Việc', 'n')], now: now, viewerTz: vn);
@@ -134,7 +135,7 @@ void main() {
     test('việc ở ghi chú khác, việc không gắn ghi chú, hoặc không có ghi chú nào bị ẩn: giữ tiêu đề', () {
       final tasks = [task('t1', 'Việc A', 'open'), task('t2', 'Việc B', ''), task('t3', secretTitle, 'secret')];
       final p = planAllReminders(const [], tasks, now: now, viewerTz: vn, hiddenNoteIds: {'secret'});
-      expect(p.map((r) => r.title).toSet(), {'Việc A', 'Việc B', lockedReminderTitle});
+      expect(p.map((r) => r.title).toSet(), {'Việc A', 'Việc B', viLocalizations().reminderLockedTitle});
       final none = planAllReminders(const [], tasks, now: now, viewerTz: vn);
       expect(none.map((r) => r.title), containsAll(['Việc A', 'Việc B', secretTitle]));
     });

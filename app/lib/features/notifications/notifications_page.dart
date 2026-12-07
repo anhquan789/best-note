@@ -16,7 +16,7 @@ import '../../data/providers/inbox_providers.dart';
 import '../../data/providers/notification_prefs_providers.dart';
 import '../../data/reminders/reminder_permission.dart';
 import '../../data/repositories/notification_inbox_repository.dart';
-import 'notifications_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-NOTIF-LIST — hộp thông báo: nhóm theo ngày, chấm chưa đọc (chạm hoặc vuốt phải để đánh dấu đã đọc), biểu ngữ ngoại tuyến và "thông báo đẩy đang tắt",
 /// mục đã mất quyền xem chỉ hiện câu bảo vệ (không lộ nội dung).
@@ -43,7 +43,7 @@ class NotificationsPage extends ConsumerWidget {
     if (e.hidden) {
       await showEventSheet<void>(context, (ctx) {
         final t = ctx.tokens;
-        final d = displayText(e);
+        final d = displayText(e, ctx.l10n);
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(AppTokens.s5),
@@ -52,7 +52,7 @@ class NotificationsPage extends ConsumerWidget {
               const SizedBox(height: AppTokens.s2),
               Text(d.body, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
               const SizedBox(height: AppTokens.s4),
-              PillButton(label: NotificationsStrings.understood, onTap: () => Navigator.of(ctx).pop()),
+              PillButton(label: context.l10n.notifUnderstood, onTap: () => Navigator.of(ctx).pop()),
             ]),
           ),
         );
@@ -75,20 +75,20 @@ class NotificationsPage extends ConsumerWidget {
 
     Widget body;
     if (inbox.isLoading && !inbox.hasValue) {
-      body = Semantics(label: NotificationsStrings.loading, container: true, child: const Padding(padding: EdgeInsets.all(AppTokens.s5), child: Center(child: CircularProgressIndicator())));
+      body = Semantics(label: context.l10n.notifLoading, container: true, child: const Padding(padding: EdgeInsets.all(AppTokens.s5), child: Center(child: CircularProgressIndicator())));
     } else if (inbox.hasError && !inbox.hasValue) {
       final unavailable = inbox.error is InboxException && (inbox.error! as InboxException).error == InboxError.unavailable;
       body = StateBlock(
         art: const ToneArt(icon: 'cloud_off', tone: NoteTone.warn),
-        title: unavailable ? NotificationsStrings.title : NotificationsStrings.errorTitle,
-        text: unavailable ? NotificationsStrings.unavailable : NotificationsStrings.errorText,
-        actions: [if (!unavailable) PillButton(label: NotificationsStrings.retry, expand: false, onTap: () => ref.invalidate(inboxProvider))],
+        title: unavailable ? context.l10n.notifTitle : context.l10n.notifErrorTitle,
+        text: unavailable ? context.l10n.notifUnavailable : context.l10n.notifErrorText,
+        actions: [if (!unavailable) PillButton(label: context.l10n.notifRetry, expand: false, onTap: () => ref.invalidate(inboxProvider))],
       );
     } else if (items!.isEmpty) {
-      body = const StateBlock(art: ToneArt(icon: 'bell', tone: NoteTone.neutral), title: NotificationsStrings.emptyTitle, text: NotificationsStrings.emptyText);
+      body = StateBlock(art: ToneArt(icon: 'bell', tone: NoteTone.neutral), title: context.l10n.notifEmptyTitle, text: context.l10n.notifEmptyText);
     } else {
       final groups = groupInbox(items, nowUtc: now, viewerTz: tz);
-      final labels = {InboxDay.today: NotificationsStrings.today, InboxDay.yesterday: NotificationsStrings.yesterday, InboxDay.earlier: NotificationsStrings.earlier};
+      final labels = {InboxDay.today: context.l10n.notifToday, InboxDay.yesterday: context.l10n.notifYesterday, InboxDay.earlier: context.l10n.notifEarlier};
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         for (final day in InboxDay.values)
           if (groups[day] != null) ...[
@@ -102,7 +102,7 @@ class NotificationsPage extends ConsumerWidget {
                 onMarkRead: () => ref.read(inboxProvider.notifier).markRead(e.id),
               ),
           ],
-        Padding(padding: const EdgeInsets.all(AppTokens.s5), child: Text(NotificationsStrings.hint, style: ts(t.ink3, AppTokens.tXs, h: 1.4))),
+        Padding(padding: const EdgeInsets.all(AppTokens.s5), child: Text(context.l10n.notifHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4))),
       ]);
     }
 
@@ -116,14 +116,14 @@ class NotificationsPage extends ConsumerWidget {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: NotificationsStrings.back,
+                label: context.l10n.notifBack,
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/notes'), child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
               ),
-              Expanded(child: Semantics(header: true, child: Text(NotificationsStrings.title, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.notifTitle, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800)))),
               if (unread > 0)
                 Semantics(
                   button: true,
-                  label: NotificationsStrings.markAll,
+                  label: context.l10n.notifMarkAll,
                   child: GestureDetector(
                     key: const Key('mark-all'),
                     behavior: HitTestBehavior.opaque,
@@ -135,14 +135,14 @@ class NotificationsPage extends ConsumerWidget {
           ),
           Expanded(
             child: ListView(padding: const EdgeInsets.only(bottom: AppTokens.s6), children: [
-              if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2), child: NoteBox(key: Key('offline-note'), tone: NoteTone.warn, icon: 'cloud_off', text: NotificationsStrings.offline)),
+              if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2), child: NoteBox(key: Key('offline-note'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.notifOffline)),
               if (pushOff)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const NoteBox(key: Key('push-off-note'), tone: NoteTone.info, icon: 'bell_off', text: NotificationsStrings.pushOff),
+                    NoteBox(key: Key('push-off-note'), tone: NoteTone.info, icon: 'bell_off', text: context.l10n.notifPushOff),
                     const SizedBox(height: AppTokens.s1),
-                    PillButton(key: const Key('how-to-enable'), label: NotificationsStrings.howToEnable, kind: BtnKind.tonal, expand: false, onTap: () async {
+                    PillButton(key: const Key('how-to-enable'), label: context.l10n.notifHowToEnable, kind: BtnKind.tonal, expand: false, onTap: () async {
                       await ensureReminderPermission(context, ref);
                       ref.invalidate(notificationPermissionProvider);
                     }),
@@ -166,10 +166,10 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final d = displayText(item);
+    final d = displayText(item, context.l10n);
     final row = Semantics(
       button: true,
-      label: '${d.title}. ${d.body}. $time${item.read ? '' : '. ${NotificationsStrings.unreadLabel}'}',
+      label: '${d.title}. ${d.body}. $time${item.read ? '' : '. ${context.l10n.notifUnreadLabel}'}',
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('inbox-${item.id}'),

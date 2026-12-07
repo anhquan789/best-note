@@ -2315,4 +2315,687 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get taskDoneDocTitle => 'Họp kế hoạch quý 4';
+
+  @override
+  String get planBack => 'Quay lại';
+
+  @override
+  String get planSoon => 'Màn này sẽ có ở bước sau';
+
+  @override
+  String get planFree => 'Miễn phí';
+
+  @override
+  String get planTeam => 'Team';
+
+  @override
+  String get planG1 =>
+      'Chờ G1 — Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí';
+
+  @override
+  String get planCurrentTitle => 'Gói';
+
+  @override
+  String get planCurrentPlan => 'Gói hiện tại';
+
+  @override
+  String get planPlanLimits => 'Giới hạn gói';
+
+  @override
+  String get planOffline =>
+      'Ngoại tuyến — đang hiện thông tin gói đã tải lần gần nhất, có thể chưa mới';
+
+  @override
+  String get planOverBanner =>
+      'Team đang vượt giới hạn của gói Miễn phí (do hạ gói). Dữ liệu vẫn nguyên và đọc được; chỉ việc thêm mới bị chặn.';
+
+  @override
+  String get planNoUsage =>
+      'Bạn chỉ xem được tên gói của team. Mức đang dùng chỉ Chủ sở hữu và Quản trị viên thấy. Cần biết thêm thì hỏi họ.';
+
+  @override
+  String get planOwnerOnly =>
+      'Chỉ Chủ sở hữu mới mua hoặc quản lý gói. Bạn xem được giới hạn và mức dùng.';
+
+  @override
+  String get planUpgrade => 'Nâng cấp';
+
+  @override
+  String get planManage => 'Quản lý đăng ký';
+
+  @override
+  String get planRestore => 'Khôi phục giao dịch mua';
+
+  @override
+  String get planErrorTitle => 'Chưa tải được thông tin gói';
+
+  @override
+  String get planErrorText =>
+      'Dữ liệu trong app vẫn an toàn. Thử lại khi có mạng.';
+
+  @override
+  String get planRetry => 'Thử lại';
+
+  @override
+  String get planUnavailableTitle => 'Gói chưa khả dụng';
+
+  @override
+  String get planUnavailableText =>
+      'Gói và thanh toán chưa khả dụng ở bản này. Dữ liệu của bạn không bị giới hạn.';
+
+  @override
+  String get planTryInvite => 'Mời thêm một thành viên';
+
+  @override
+  String get planTryInviteHint =>
+      'Thanh giới hạn đầy dần; chạm giới hạn thì app chặn và giải thích.';
+
+  @override
+  String get planRoomLeft => 'Còn chỗ để mời thêm';
+
+  @override
+  String get planMeterOk => 'Còn thoải mái';
+
+  @override
+  String get planMeterNear => 'Sắp đạt giới hạn';
+
+  @override
+  String get planMeterFull => 'Đã đạt giới hạn — chặn thêm mới';
+
+  @override
+  String get planMembers => 'Thành viên';
+
+  @override
+  String get planWorkspaces => 'Không gian làm việc';
+
+  @override
+  String get planStorage => 'Dung lượng';
+
+  @override
+  String get planHistory => 'Lịch sử phiên bản';
+
+  @override
+  String get planUpgradeTitle => 'Nâng cấp gói';
+
+  @override
+  String get planUpgradeOffline => 'Ngoại tuyến — cần có mạng để nâng cấp';
+
+  @override
+  String get planUpgradeOwnerOnly =>
+      'Chỉ Chủ sở hữu mới nâng cấp được. Hãy nhờ Chủ sở hữu nâng cấp gói giúp team.';
+
+  @override
+  String get planBackToSettings => 'Quay lại Cài đặt';
+
+  @override
+  String get planUpgradeUnavailable =>
+      'Thanh toán chưa khả dụng ở bản này. Gói và giá sẽ có khi có quyết định G1.';
+
+  @override
+  String get planUpgradeIntro =>
+      'Một gói trả phí cho cả team. Giới hạn cao hơn; dữ liệu đã có không bao giờ bị khóa.';
+
+  @override
+  String get planCompare => 'Bảng so sánh';
+
+  @override
+  String get planAlwaysFree => 'Đọc, xuất và khôi phục luôn miễn phí';
+
+  @override
+  String get planRecommended => 'Khuyên dùng';
+
+  @override
+  String get planChooseTeam => 'Chọn gói Team';
+
+  @override
+  String get planSwitched => 'Đã chuyển sang gói Team';
+
+  @override
+  String get planPriceTbd => 'Giá chưa công bố';
+
+  @override
+  String get planLimitOffline =>
+      'Ngoại tuyến — nội dung bạn tạo vẫn được giữ trên máy và đồng bộ khi có mạng';
+
+  @override
+  String get planYourData => 'Dữ liệu của bạn';
+
+  @override
+  String get planNoLoss => 'Không mất gì cả.';
+
+  @override
+  String get planStillThere => 'Mọi ghi chú, sự kiện, bình luận vẫn nguyên.';
+
+  @override
+  String get planStillWorks =>
+      'Vẫn đọc, sửa, bình luận và xuất dữ liệu như bình thường.';
+
+  @override
+  String get planYouCan => 'Bạn có thể';
+
+  @override
+  String get planUpgradeTeam => 'Nâng cấp gói Team';
+
+  @override
+  String get planCleanup => 'Dọn bớt để có chỗ';
+
+  @override
+  String get planAskOwner => 'Hãy nhờ Chủ sở hữu hoặc Quản trị viên';
+
+  @override
+  String get planCopyMessage => 'Sao chép lời nhắn';
+
+  @override
+  String get planCopied => 'Đã sao chép lời nhắn';
+
+  @override
+  String get planOwnerMessage =>
+      'Team mình đã chạm giới hạn gói. Nhờ Chủ sở hữu nâng cấp gói giúp mình nhé.';
+
+  @override
+  String get planLimitOwnerOnly =>
+      'Chỉ Chủ sở hữu mới nâng cấp được. Bạn có thể dọn bớt hoặc nhờ Chủ sở hữu.';
+
+  @override
+  String get notifTitle => 'Thông báo';
+
+  @override
+  String get notifBack => 'Quay lại';
+
+  @override
+  String get notifMarkAll => 'Đánh dấu tất cả đã đọc';
+
+  @override
+  String get notifOffline =>
+      'Đang xem thông báo đã tải. Thông báo mới sẽ đến khi có mạng.';
+
+  @override
+  String get notifPushOff =>
+      'Thông báo đẩy đang tắt trên máy — bạn vẫn thấy chúng ở đây.';
+
+  @override
+  String get notifHowToEnable => 'Cách bật';
+
+  @override
+  String get notifErrorTitle => 'Chưa tải được thông báo';
+
+  @override
+  String get notifErrorText =>
+      'Các thông báo đã tải vẫn xem được. Thử lại khi có mạng.';
+
+  @override
+  String get notifUnavailable => 'Hộp thông báo chưa khả dụng ở bản này.';
+
+  @override
+  String get notifRetry => 'Thử lại';
+
+  @override
+  String get notifEmptyTitle => 'Chưa có thông báo nào';
+
+  @override
+  String get notifEmptyText =>
+      'Lời mời họp, đổi giờ, @nhắc đến và công việc được giao sẽ hiện ở đây.';
+
+  @override
+  String get notifHint =>
+      'Vuốt sang phải để đánh dấu đã đọc, hoặc chạm chấm xanh.';
+
+  @override
+  String get notifUnderstood => 'Đã hiểu';
+
+  @override
+  String get notifLoading => 'Đang tải thông báo';
+
+  @override
+  String get notifToday => 'Hôm nay';
+
+  @override
+  String get notifYesterday => 'Hôm qua';
+
+  @override
+  String get notifEarlier => 'Trước đó';
+
+  @override
+  String get notifUnreadLabel => 'chưa đọc';
+
+  @override
+  String get shareShare => 'Chia sẻ';
+
+  @override
+  String get shareSheetTitle => 'Chia sẻ ghi chú';
+
+  @override
+  String get shareWhoCanOpen => 'Ai có thể mở';
+
+  @override
+  String get shareLink => 'Liên kết';
+
+  @override
+  String get sharePublicOn => 'Liên kết công khai đang bật';
+
+  @override
+  String get sharePublicOnText =>
+      'Chỉ xem, không bình luận, không cần tài khoản. Tắt là ngừng dùng ngay.';
+
+  @override
+  String get sharePublicOption => 'Bất kỳ ai có liên kết';
+
+  @override
+  String get sharePublicOptionText => 'Chỉ xem, không cần tài khoản';
+
+  @override
+  String get shareAdminOnly => 'Quản trị viên trở lên';
+
+  @override
+  String get shareWarnTitle => 'Ai có liên kết đều xem được';
+
+  @override
+  String get shareWarnText =>
+      'Kể cả người ngoài team và người không có tài khoản. Bạn tắt được bất cứ lúc nào, liên kết ngừng dùng ngay.';
+
+  @override
+  String get shareWarnYes => 'Bật liên kết công khai';
+
+  @override
+  String get shareCancel => 'Hủy';
+
+  @override
+  String get shareNoExtra => 'Liên kết không cấp thêm quyền';
+
+  @override
+  String get shareCapView => 'Xem';
+
+  @override
+  String get shareCapComment => 'Bình luận';
+
+  @override
+  String get shareCapEdit => 'Sửa';
+
+  @override
+  String get shareRoleViewer => 'Người xem';
+
+  @override
+  String get shareRoleCommenter => 'Bình luận';
+
+  @override
+  String get shareRoleEditor => 'Chỉnh sửa';
+
+  @override
+  String get shareChangeRoles => 'Đổi vai trò ở Thành viên';
+
+  @override
+  String get shareAnatomy =>
+      'Tên miền của app + mã ngẫu nhiên. Liên kết không chứa tiêu đề hay nội dung ghi chú.';
+
+  @override
+  String get shareCopy => 'Sao chép liên kết';
+
+  @override
+  String get shareCopied => 'Đã sao chép';
+
+  @override
+  String get shareCopiedToast => 'Đã sao chép liên kết';
+
+  @override
+  String get shareSend => 'Gửi…';
+
+  @override
+  String get shareSoon => 'Bảng chia sẻ của hệ điều hành sẽ có ở bước sau';
+
+  @override
+  String get shareNoLinkYet => 'Chưa có liên kết — cần mạng để tạo';
+
+  @override
+  String get shareUnavailableText =>
+      'Chia sẻ bằng liên kết chưa khả dụng ở bản này.';
+
+  @override
+  String get shareOfflineNoLink =>
+      'Ngoại tuyến — cần mạng để tạo liên kết cho ghi chú này.';
+
+  @override
+  String get shareOfflineHasLink =>
+      'Ngoại tuyến — liên kết đã tạo sẵn vẫn chia sẻ được.';
+
+  @override
+  String get shareNeedNetPublic => 'Cần mạng để bật liên kết công khai';
+
+  @override
+  String get shareTrashTitle => 'Ghi chú đang trong thùng rác';
+
+  @override
+  String get shareTrashText => 'Khôi phục ghi chú trước khi chia sẻ.';
+
+  @override
+  String get shareNoAccessTitle => 'Bạn không có quyền xem ghi chú này';
+
+  @override
+  String get shareNoAccessText =>
+      'Chỉ người xem được ghi chú mới chia sẻ được liên kết.';
+
+  @override
+  String get shareClose => 'Đóng';
+
+  @override
+  String get shareRetry => 'Thử lại';
+
+  @override
+  String get shareLoading => 'Đang tải trạng thái chia sẻ';
+
+  @override
+  String get shareMembersText => 'Mỗi người mở với đúng vai trò của mình';
+
+  @override
+  String get linkShareCopy => 'Sao chép';
+
+  @override
+  String get linkShareCopied => 'Đã sao chép liên kết';
+
+  @override
+  String get linkShareSend => 'Gửi…';
+
+  @override
+  String get linkShareSendLink => 'Gửi liên kết…';
+
+  @override
+  String get linkShareCancel => 'Hủy';
+
+  @override
+  String get linkShareRetry => 'Thử lại';
+
+  @override
+  String get linkShareBack => 'Quay lại';
+
+  @override
+  String get linkShareUnavailable =>
+      'Chia sẻ bằng liên kết chưa khả dụng ở bản này';
+
+  @override
+  String get linkShareNeedNet => 'Cần mạng để tạo liên kết';
+
+  @override
+  String get linkShareFailed =>
+      'Không tạo được liên kết. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get linkShareLink => 'Liên kết';
+
+  @override
+  String get linkSharePreviewTitle => 'Xem trước trong chat';
+
+  @override
+  String get linkSharePreviewShow => 'Xem thẻ';
+
+  @override
+  String get linkSharePreviewNote =>
+      'Trong chat chỉ hiện thẻ chung, không lộ giờ hay địa điểm.';
+
+  @override
+  String get linkSharePreviewWhatShows => 'Cái gì hiện, cái gì không';
+
+  @override
+  String get linkSharePreviewExplain =>
+      'Nhóm chat có thể có người ngoài team. Thẻ chỉ mang thông tin chung — như nhau cho ghi chú, sự kiện và lời mời.';
+
+  @override
+  String get linkShareShows => 'Hiện: tên app và tên miền';
+
+  @override
+  String get linkShareHides =>
+      'Không hiện: tiêu đề, giờ, địa điểm, tên không gian, nội dung';
+
+  @override
+  String get linkShareZalo => 'Zalo';
+
+  @override
+  String get linkShareLine => 'LINE';
+
+  @override
+  String get linkShareEventTitle => 'Chia sẻ sự kiện';
+
+  @override
+  String get linkShareEventOpensThis => 'Liên kết mở đúng lần họp này';
+
+  @override
+  String get linkShareEventSeries =>
+      'Chuỗi lặp hằng tuần — người nhận thấy đúng ngày được chia sẻ, không phải cả chuỗi.';
+
+  @override
+  String get linkShareRecipientSees => 'Người nhận sẽ thấy';
+
+  @override
+  String get linkShareOwnTimezone => 'Giờ theo múi giờ của từng người';
+
+  @override
+  String get linkShareNeedLogin =>
+      'Cần đăng nhập và là thành viên. Từ sự kiện, họ vào được ghi chú sự kiện theo quyền của mình.';
+
+  @override
+  String get linkShareCreating => 'Đang tạo liên kết…';
+
+  @override
+  String get linkShareInviteTitle => 'Gửi liên kết mời';
+
+  @override
+  String get linkShareOnlyAdmin =>
+      'Chỉ Chủ sở hữu và Quản trị viên mới gửi được liên kết mời';
+
+  @override
+  String get linkShareOnlyAdminHint =>
+      'Bạn có thể nhờ họ mời đồng đội, hoặc xem ai đang ở trong không gian.';
+
+  @override
+  String get linkShareViewMembers => 'Xem thành viên';
+
+  @override
+  String get linkShareInviteHeadline => 'Mời đồng đội vào bằng một liên kết';
+
+  @override
+  String get linkShareRoleLabel => 'Vai trò khi vào';
+
+  @override
+  String get linkShareRoleNoAdmin =>
+      'Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp.';
+
+  @override
+  String get linkShareTtlLabel => 'Hạn dùng';
+
+  @override
+  String get linkShareTtlDay => '24 giờ';
+
+  @override
+  String get linkShareTtlWeek => '7 ngày';
+
+  @override
+  String get linkShareTtlMonth => '30 ngày';
+
+  @override
+  String get linkShareMessageLabel => 'Lời nhắn gửi kèm';
+
+  @override
+  String get linkShareMessageHint => 'Ví dụ: Vào nhóm mình nhé';
+
+  @override
+  String get linkShareMessageNoName =>
+      'Lời nhắn không nêu tên không gian — thẻ xem trước trong chat cũng không lộ.';
+
+  @override
+  String get linkShareMessageLeaks =>
+      'Lời nhắn đang nêu tên không gian. Hãy bỏ tên đi.';
+
+  @override
+  String get linkShareForwardedHint =>
+      'Nếu liên kết bị chuyển tiếp, hạn dùng và thu hồi giúp bạn kiểm soát.';
+
+  @override
+  String get linkShareManage => 'Quản lý và thu hồi liên kết';
+
+  @override
+  String get linkShareNoLinks => 'Chưa có liên kết nào';
+
+  @override
+  String get linkShareRevoke => 'Thu hồi';
+
+  @override
+  String get linkShareRevoked => 'Đã thu hồi';
+
+  @override
+  String get linkShareWhatNonUsersSee => 'Người chưa cài app sẽ thấy gì?';
+
+  @override
+  String get linkShareCreateLink => 'Tạo liên kết';
+
+  @override
+  String get linkShareShownOnce =>
+      'Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.';
+
+  @override
+  String get linkShareForbidden => 'Bạn không có quyền thực hiện thao tác này';
+
+  @override
+  String get linkShareOpenTitle => 'Mở liên kết';
+
+  @override
+  String get linkShareOpenEvent => 'Mở sự kiện';
+
+  @override
+  String get linkShareViewInvite => 'Xem lời mời';
+
+  @override
+  String get linkShareExpiredTitle => 'Liên kết đã hết hạn';
+
+  @override
+  String get linkShareExpiredText => 'Nhờ người gửi cho bạn một liên kết mới.';
+
+  @override
+  String get linkShareRevokedTitle => 'Liên kết đã bị thu hồi';
+
+  @override
+  String get linkShareRevokedText =>
+      'Người gửi đã thu hồi liên kết này. Nhờ họ gửi liên kết mới.';
+
+  @override
+  String get linkShareExhaustedTitle => 'Liên kết đã hết lượt dùng';
+
+  @override
+  String get linkShareExhaustedText =>
+      'Liên kết này chỉ dùng được một số lần nhất định. Nhờ người gửi tạo liên kết mới.';
+
+  @override
+  String get linkShareNotFoundTitle => 'Không tìm thấy liên kết';
+
+  @override
+  String get linkShareNotFoundText =>
+      'Liên kết có thể đã bị gõ sai. Kiểm tra lại với người gửi.';
+
+  @override
+  String get linkShareValidTitleEvent => 'Bạn được chia sẻ một sự kiện';
+
+  @override
+  String get linkShareValidTitleInvite => 'Bạn được mời vào một không gian';
+
+  @override
+  String get linkShareValidText =>
+      'Đăng nhập bằng tài khoản của bạn để xem. Nội dung chỉ hiện khi bạn là thành viên.';
+
+  @override
+  String get linkShareLoading => 'Đang mở liên kết';
+
+  @override
+  String get linkShareUnsupported => 'App chưa mở được loại liên kết này';
+
+  @override
+  String get planLimitTitleMembers => 'Đã đạt giới hạn thành viên';
+
+  @override
+  String get planLimitTitleWorkspaces => 'Đã đạt giới hạn không gian';
+
+  @override
+  String get planLimitTitleStorage => 'Đã đạt giới hạn dung lượng';
+
+  @override
+  String planOverflow(int n) {
+    return '$n mục bạn tạo khi ngoại tuyến vượt giới hạn lúc đồng bộ. Chúng không mất: app giữ lại cho bạn. Dọn bớt hoặc nâng cấp rồi đồng bộ lại.';
+  }
+
+  @override
+  String planHistoryYears(int n) {
+    return 'giữ $n năm gần nhất';
+  }
+
+  @override
+  String planHistoryDays(int n) {
+    return 'giữ $n ngày gần nhất';
+  }
+
+  @override
+  String shareMembers(String ws) {
+    return 'Thành viên của $ws';
+  }
+
+  @override
+  String shareRoleHelp(String ws) {
+    return 'Mỗi người mở với đúng vai trò của mình trong $ws. Thử xem từng vai trò thấy gì:';
+  }
+
+  @override
+  String get planInviteMore => 'Mời thêm';
+
+  @override
+  String get planLimitPageTitle => 'Chạm giới hạn gói';
+
+  @override
+  String get inboxLockedNoteTitle => 'Ghi chú này đang khóa';
+
+  @override
+  String get inboxLockedNoteBody =>
+      'Nội dung được ẩn khỏi thông báo để bảo vệ ghi chú. Mở khóa ghi chú để xem.';
+
+  @override
+  String get inboxNoAccessTitle => 'Bạn không còn quyền xem mục này';
+
+  @override
+  String get inboxNoAccessBody =>
+      'Nội dung đã được ẩn để bảo vệ không gian làm việc. Liên hệ quản trị viên nếu bạn cần xem lại.';
+
+  @override
+  String get reminderLockedTitle => 'Nhắc việc trong ghi chú đã khóa';
+
+  @override
+  String get reminderLeadStart => 'Khi bắt đầu';
+
+  @override
+  String reminderLeadMinutes(int n) {
+    return '$n phút';
+  }
+
+  @override
+  String reminderLeadHours(int n) {
+    return '$n giờ';
+  }
+
+  @override
+  String reminderLeadDays(int n) {
+    return '$n ngày';
+  }
+
+  @override
+  String reminderLeadWeeks(int n) {
+    return '$n tuần';
+  }
+
+  @override
+  String get roleNameOwner => 'Chủ sở hữu';
+
+  @override
+  String get roleNameAdmin => 'Quản trị viên';
+
+  @override
+  String get roleNameEditor => 'Người chỉnh sửa';
+
+  @override
+  String get roleNameCommenter => 'Người bình luận';
+
+  @override
+  String get roleNameViewer => 'Người xem';
 }
