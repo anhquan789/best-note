@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('mặc định khớp prototype', () {
     final p = readPersonalize(const ScopedValues());
-    expect((p.accent, p.density, p.radius, p.touch, p.leftHand), (null, Density.comfortable, Radius.soft, 48, false));
+    expect((p.accent, p.density, p.radius, p.touch, p.leftHand), (null, Density.comfortable, Corners.soft, 48, false));
   });
 
   test('chỉ nhận màu nhấn là một trong 8 màu token; số lạ về mặc định', () {
@@ -21,7 +21,7 @@ void main() {
 
   test('mật độ, bo góc, vùng chạm: giá trị ngoài danh sách về mặc định', () {
     final p = readPersonalize(const ScopedValues({'device:look_density': 'khổng lồ', 'device:look_radius': '#ff00ff', 'device:look_touch': 51}));
-    expect((p.density, p.radius, p.touch), (Density.comfortable, Radius.soft, 48));
+    expect((p.density, p.radius, p.touch), (Density.comfortable, Corners.soft, 48));
   });
 
   test('vùng chạm chỉ 48/56/64 và không bao giờ nhỏ hơn mức tối thiểu của app', () {
@@ -31,13 +31,13 @@ void main() {
 
   test('hệ số xem trước tăng dần theo mức chọn', () {
     expect(Density.values.map(densityFactor).toList(), [0.85, 1.0, 1.2]);
-    expect(Radius.values.map(radiusFactor).toList(), [0.5, 1.0, 1.5]);
+    expect(Corners.values.map(radiusFactor).toList(), [0.5, 1.0, 1.5]);
   });
 
   test('đặt từng phần rồi đọc lại', () {
     var v = const ScopedValues().set(defLookAccent, 2).set(defLookDensity, 'compact').set(defLookRadius, 'round').set(defLookTouch, 64).set(defLookHand, 'L');
     final p = readPersonalize(v);
-    expect((p.accent, p.density, p.radius, p.touch, p.leftHand), (2, Density.compact, Radius.round, 64, true));
+    expect((p.accent, p.density, p.radius, p.touch, p.leftHand), (2, Density.compact, Corners.round, 64, true));
     v = resetPersonalize(v);
     expect(readPersonalize(v).accent, isNull);
     expect(v.raw, isEmpty);

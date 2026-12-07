@@ -1,5 +1,6 @@
 import '../../data/settings/layout_class.dart';
 import '../../data/settings/setting_scopes.dart';
+import '../../data/settings/settings_log.dart' show settingLabel;
 
 /// Chuỗi của ba màn: Tải sẵn ngoại tuyến, Bố cục và xoay màn hình, Phạm vi cài đặt.
 class SettingsMoreStrings {
@@ -87,7 +88,7 @@ class SettingsMoreStrings {
     'nav_items' => 'Số mục thanh điều hướng',
     'offline_months' => 'Tháng lịch giữ sẵn',
     'offline_workspaces' => 'Không gian giữ sẵn',
-    _ => id,
+    _ => settingLabel(id),
   };
   static const changedHead = 'Mọi cài đặt đã đổi khác mặc định';
   static const changedNone = 'Chưa có gì đổi khác mặc định';

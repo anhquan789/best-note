@@ -2,17 +2,22 @@ import 'dart:convert';
 
 import 'gesture_prefs.dart';
 import 'notes_prefs.dart';
+import 'personalize_prefs.dart';
+import 'setup_flow.dart';
 
 /// Mỗi cài đặt chỉ có hiệu lực ở MỘT phạm vi.
 enum SettingScope { device, account, workspace }
 
 class SettingDef {
-  const SettingDef(this.id, this.scope, this.defaultValue);
+  const SettingDef(this.id, this.scope, this.defaultValue, {this.sensitive = false});
   final String id;
   final SettingScope scope;
 
   /// int, bool, String hoặc danh sách chuỗi. Kiểu của mặc định là kiểu duy nhất được lưu.
   final Object defaultValue;
+
+  /// Giá trị là mã/định danh riêng tư: nhật ký cài đặt chỉ ghi tên và giờ, không ghi giá trị.
+  final bool sensitive;
 }
 
 const defLanguage = SettingDef('language', SettingScope.account, 'vi');
@@ -35,6 +40,8 @@ const settingDefs = [
   defOfflineWorkspaces,
   ...notesDefs,
   ...gestureDefs,
+  ...personalizeDefs,
+  defSetupDone,
 ];
 
 String _key(SettingDef d, String? ws) {

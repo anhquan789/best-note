@@ -1,7 +1,7 @@
 import 'setting_scopes.dart';
 
 /// SCR-SET-NOTES: cài đặt trình soạn thảo, theo tài khoản.
-const defNotesFolder = SettingDef('notes_folder', SettingScope.account, '');
+const defNotesFolder = SettingDef('notes_folder', SettingScope.account, '', sensitive: true);
 const defNotesFontScale = SettingDef('notes_font_scale', SettingScope.account, 100);
 const defNotesLineHeight = SettingDef('notes_line_height', SettingScope.account, 165);
 const defNotesAutoChecklist = SettingDef('notes_auto_checklist', SettingScope.account, true);
