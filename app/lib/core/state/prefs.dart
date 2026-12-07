@@ -238,3 +238,42 @@ class ShowWeekNumbersNotifier extends Notifier<bool> {
 }
 
 final showWeekNumbersProvider = NotifierProvider<ShowWeekNumbersNotifier, bool>(ShowWeekNumbersNotifier.new);
+
+const _reduceMotionKey = 'pref.reduceMotion';
+const _boldTextKey = 'pref.boldText';
+
+/// Công tắc bool lưu cục bộ cho trợ năng (mặc định tắt). Hỏng/không đọc được thì tắt.
+class _BoolPref extends Notifier<bool> {
+  _BoolPref(this._key);
+  final String _key;
+  @override
+  bool build() {
+    try {
+      return ref.read(sharedPreferencesProvider)?.getBool(_key) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void set(bool v) {
+    state = v;
+    () async {
+      try {
+        await ref.read(sharedPreferencesProvider)?.setBool(_key, v);
+      } catch (_) {}
+    }();
+  }
+}
+
+/// "Giảm chuyển động" trong app (SCR-SET-TEXT): cộng với cài đặt của hệ thống, bật một trong hai là tắt hoạt ảnh.
+class ReduceMotionNotifier extends _BoolPref {
+  ReduceMotionNotifier() : super(_reduceMotionKey);
+}
+
+/// "Chữ đậm" trong app: cộng với cài đặt của hệ thống.
+class BoldTextNotifier extends _BoolPref {
+  BoldTextNotifier() : super(_boldTextKey);
+}
+
+final reduceMotionProvider = NotifierProvider<ReduceMotionNotifier, bool>(ReduceMotionNotifier.new);
+final boldTextProvider = NotifierProvider<BoldTextNotifier, bool>(BoldTextNotifier.new);
