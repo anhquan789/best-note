@@ -6,7 +6,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/members_providers.dart';
-import 'members_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// Sheet đổi vai trò: chọn một vai trò (vai trò bị khóa báo lý do), xem trước quyền, cảnh báo khi hạ xuống Người xem.
 /// Trả về vai trò đã lưu, hoặc null nếu hủy.
@@ -34,8 +34,8 @@ class _RoleSheetState extends State<_RoleSheet> {
   late WorkspaceRole _pick = widget.member.role;
 
   String? _lockWhy(WorkspaceRole r) {
-    if (r == WorkspaceRole.owner) return MembersStrings.lockOwner;
-    if (!canAssign(widget.actor, widget.member.role, r) && r != widget.member.role) return MembersStrings.lockAdmin;
+    if (r == WorkspaceRole.owner) return context.l10n.membersPageLockOwner;
+    if (!canAssign(widget.actor, widget.member.role, r) && r != widget.member.role) return context.l10n.membersPageLockAdmin;
     return null;
   }
 
@@ -48,7 +48,7 @@ class _RoleSheetState extends State<_RoleSheet> {
     final t = context.tokens;
     final m = widget.member;
     final level = WorkspaceRole.values.length - 1 - _pick.index; // viewer=0 … owner=4
-    final caps = [(MembersStrings.capView, 0), (MembersStrings.capComment, 1), (MembersStrings.capEdit, 2), (MembersStrings.capManage, 3)];
+    final caps = [(context.l10n.membersPageCapView, 0), (context.l10n.membersPageCapComment, 1), (context.l10n.membersPageCapEdit, 2), (context.l10n.membersPageCapManage, 3)];
     final warn = _pick == WorkspaceRole.viewer && m.role != WorkspaceRole.viewer;
     final canSave = _pick != m.role;
     return SingleChildScrollView(
@@ -56,7 +56,7 @@ class _RoleSheetState extends State<_RoleSheet> {
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
         const SizedBox(height: 12),
-        Semantics(header: true, child: Text(MembersStrings.roleFor(m.name), style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+        Semantics(header: true, child: Text(context.l10n.membersPageRoleFor(m.name), style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: 12),
         for (final r in WorkspaceRole.values) ...[
           _Option(
@@ -83,12 +83,12 @@ class _RoleSheetState extends State<_RoleSheet> {
               );
             }),
         ]),
-        if (warn) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.warn, icon: 'alert', text: MembersStrings.viewerWarn(m.name))],
+        if (warn) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.membersPageViewerWarn(m.name))],
         const SizedBox(height: 16),
         Row(children: [
-          Expanded(child: PillButton(label: MembersStrings.cancel, kind: BtnKind.outline, onTap: () => Navigator.of(context).pop())),
+          Expanded(child: PillButton(label: context.l10n.membersPageCancel, kind: BtnKind.outline, onTap: () => Navigator.of(context).pop())),
           const SizedBox(width: 12),
-          Expanded(child: PillButton(label: MembersStrings.saveRole, onTap: canSave ? () => Navigator.of(context).pop(_pick) : null)),
+          Expanded(child: PillButton(label: context.l10n.membersPageSaveRole, onTap: canSave ? () => Navigator.of(context).pop(_pick) : null)),
         ]),
       ]),
     );

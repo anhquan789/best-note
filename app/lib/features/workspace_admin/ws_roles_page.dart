@@ -9,7 +9,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/workspace/workspace_policy.dart';
 import '../../core/widgets/member_widgets.dart';
 import '../../core/widgets/subpage_scaffold.dart';
-import '../../core/widgets/ws_admin_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-WS-ROLES — ma trận quyền tương tác: chọn một vai trò, mỗi dòng cho biết Có / Có điều kiện / Không.
 /// Dữ liệu từ [permRows], được test đối chiếu với `firebase/permissions.json`.
@@ -31,14 +31,14 @@ class _WsRolesPageState extends ConsumerState<WsRolesPage> {
     final role = _picked ?? mine;
     return Material(
       type: MaterialType.transparency,
-      child: SubpageScaffold(backLabel: WsAdminStrings.back, fallbackRoute: '/settings/workspace', title: WsAdminStrings.rolesTitle, children: [
-        Text(WsAdminStrings.rolesIntro, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+      child: SubpageScaffold(backLabel: context.l10n.wsAdminBack, fallbackRoute: '/settings/workspace', title: context.l10n.wsAdminRolesTitle, children: [
+        Text(context.l10n.wsAdminRolesIntro, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
         const SizedBox(height: AppTokens.s3),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
           for (final r in WorkspaceRole.values)
             KeyedSubtree(
               key: Key('role-${r.name}'),
-              child: RoleFilterChip(label: r == mine ? '${r.label} · ${WsAdminStrings.mine}' : r.label, selected: r == role, onTap: () => setState(() {
+              child: RoleFilterChip(label: r == mine ? '${r.label} · ${context.l10n.wsAdminMine}' : r.label, selected: r == role, onTap: () => setState(() {
                     _picked = r;
                     _openNote = null;
                   })),
@@ -49,7 +49,7 @@ class _WsRolesPageState extends ConsumerState<WsRolesPage> {
         const SizedBox(height: AppTokens.s3),
         for (final row in permRows) _Row(row: row, role: role, open: _openNote == row.id, onTap: () => setState(() => _openNote = _openNote == row.id ? null : row.id)),
         const SizedBox(height: AppTokens.s2),
-        Text(WsAdminStrings.legend, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+        Text(context.l10n.wsAdminLegend, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
       ]),
     );
   }
@@ -67,9 +67,9 @@ class _Row extends StatelessWidget {
     final t = context.tokens;
     final cell = permCell(row, role);
     final (icon, color, bg, text) = switch (cell) {
-      PermCell.yes => ('check', t.success, t.successSoft, WsAdminStrings.yes),
-      PermCell.conditional => ('info', t.warn, t.warnSoft, WsAdminStrings.conditional),
-      PermCell.no => ('x', t.ink3, t.surface2, WsAdminStrings.no),
+      PermCell.yes => ('check', t.success, t.successSoft, context.l10n.wsAdminYes),
+      PermCell.conditional => ('info', t.warn, t.warnSoft, context.l10n.wsAdminConditional),
+      PermCell.no => ('x', t.ink3, t.surface2, context.l10n.wsAdminNo),
     };
     final tappable = cell == PermCell.conditional && row.note != null;
     return Semantics(

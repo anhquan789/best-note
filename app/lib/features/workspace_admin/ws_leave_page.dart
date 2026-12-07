@@ -6,7 +6,6 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/subpage_scaffold.dart';
-import '../../core/widgets/ws_admin_strings.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
@@ -14,6 +13,8 @@ import '../../data/repositories/workspace_admin_repository.dart';
 import '../../data/workspace/danger_policy.dart';
 import 'ws_danger_strings.dart';
 import 'ws_danger_widgets.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/admin_l10n.dart';
 
 /// SCR-WS-LEAVE (Gói WP-13) — rời không gian. Chủ sở hữu phải chuyển quyền trước (hoặc xóa nếu là người duy nhất). Cần mạng.
 class WsLeavePage extends ConsumerStatefulWidget {
@@ -103,7 +104,7 @@ class _WsLeavePageState extends ConsumerState<WsLeavePage> {
     } else {
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (offline) const DangerNote(noteKey: 'danger-offline', text: WsDangerStrings.offline, icon: 'cloud_off'),
-        if (_error != null) DangerNote(noteKey: 'danger-error', text: WsAdminStrings.error(_error!), tone: NoteTone.danger),
+        if (_error != null) DangerNote(noteKey: 'danger-error', text: context.l10n.wsAdminErrorText(_error!), tone: NoteTone.danger),
         Semantics(header: true, child: Text(WsDangerStrings.leaveHead(w?.name ?? ''), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: AppTokens.s4),
         Semantics(header: true, child: Text(WsDangerStrings.whenLeave, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),

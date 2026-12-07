@@ -5495,4 +5495,487 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLockTimeoutFifteenMinutes => 'After 15 minutes';
+
+  @override
+  String get wsAdminBack => 'Back';
+
+  @override
+  String get wsAdminSoon => 'This screen is coming in a later step';
+
+  @override
+  String get wsAdminNeedNet => 'You need a connection to do this';
+
+  @override
+  String get wsAdminUnavailable =>
+      'This feature isn\'t available in this version';
+
+  @override
+  String get wsAdminRetry => 'Try again';
+
+  @override
+  String get wsAdminCancel => 'Cancel';
+
+  @override
+  String get wsAdminSettingsTitle => 'Workspace settings';
+
+  @override
+  String get wsAdminOfflineSettings =>
+      'Offline — the name and color can\'t be changed yet';
+
+  @override
+  String get wsAdminNameLabel => 'Workspace name';
+
+  @override
+  String get wsAdminColorLabel => 'Color';
+
+  @override
+  String get wsAdminOnlyAdminEdits =>
+      'Only the Owner and Admins can change the name and color.';
+
+  @override
+  String get wsAdminSave => 'Save changes';
+
+  @override
+  String get wsAdminSaved => 'Saved';
+
+  @override
+  String get wsAdminPeople => 'People';
+
+  @override
+  String get wsAdminMembers => 'Members';
+
+  @override
+  String get wsAdminInviteLinks => 'Invite links';
+
+  @override
+  String get wsAdminInviteLinksSub => 'Expiry, revoking';
+
+  @override
+  String get wsAdminRolesRow => 'Roles and permissions';
+
+  @override
+  String get wsAdminRolesSub => 'Who can do what';
+
+  @override
+  String get wsAdminData => 'Data';
+
+  @override
+  String get wsAdminExport => 'Export data';
+
+  @override
+  String get wsAdminExportSub => 'Download a copy of the notes';
+
+  @override
+  String get wsAdminLeaveMemberSub => 'Leave this workspace';
+
+  @override
+  String get wsAdminOwnership => 'Ownership';
+
+  @override
+  String get wsAdminTransfer => 'Transfer ownership';
+
+  @override
+  String get wsAdminTransferSub => 'You become an Admin';
+
+  @override
+  String get wsAdminLeave => 'Leave';
+
+  @override
+  String get wsAdminLeaveSub => 'Transfer ownership first';
+
+  @override
+  String get wsAdminDeleteWs => 'Delete workspace';
+
+  @override
+  String get wsAdminDeleteSub => 'Type the name to confirm';
+
+  @override
+  String get wsAdminNoOwnerRows =>
+      'You don\'t see the transfer or delete options because only the Owner has them.';
+
+  @override
+  String get wsAdminNoOwnerTitle => 'This workspace has an ownership error';
+
+  @override
+  String get wsAdminNoOwnerText =>
+      'We couldn\'t find an owner for this workspace. This is an unusual error, not a normal state of the app. You can still view the content with your current permissions. Contact support to have it restored; the app doesn\'t allow claiming ownership yourself.';
+
+  @override
+  String get wsAdminContactSupport => 'Contact support';
+
+  @override
+  String get wsAdminViewMembersReadOnly => 'View members (read-only)';
+
+  @override
+  String get wsAdminSwitchWs => 'Switch workspace';
+
+  @override
+  String get wsAdminLoadErrorTitle => 'Couldn\'t load the workspace';
+
+  @override
+  String get wsAdminRolesTitle => 'Roles and permissions';
+
+  @override
+  String get wsAdminRolesIntro =>
+      'Tap a role to see what they can do. Higher roles have all the permissions of lower roles.';
+
+  @override
+  String get wsAdminMyRole => 'About my role';
+
+  @override
+  String get wsAdminYes => 'Yes';
+
+  @override
+  String get wsAdminConditional => 'Conditional';
+
+  @override
+  String get wsAdminNo => 'No';
+
+  @override
+  String get wsAdminLegend => 'Yes · Conditional (tap the row to see) · No';
+
+  @override
+  String get wsAdminMemberTitle => 'Member';
+
+  @override
+  String get wsAdminRoleSection => 'Role';
+
+  @override
+  String get wsAdminChangeRole => 'Change role';
+
+  @override
+  String get wsAdminWillBeAbleTo => 'They will be able to';
+
+  @override
+  String get wsAdminDangerZone => 'Be careful';
+
+  @override
+  String get wsAdminKeepNotes => 'The notes they created stay with the team.';
+
+  @override
+  String get wsAdminRemoveMember => 'Remove member';
+
+  @override
+  String get wsAdminMine => 'Yours';
+
+  @override
+  String get wsAdminUndo => 'Undo';
+
+  @override
+  String get wsAdminOfflineMember =>
+      'You need a connection — changing a role or removing someone changes permissions';
+
+  @override
+  String get wsAdminMemberGone => 'This member is no longer in the workspace';
+
+  @override
+  String get wsAdminLastOwnerCannot =>
+      'The Owner can\'t be removed here. Use “Transfer ownership”.';
+
+  @override
+  String get wsAdminYouCannotChangeSelf => 'You can\'t change your own role';
+
+  @override
+  String get wsAdminSwitcherTitle => 'Switch workspace';
+
+  @override
+  String get wsAdminSwitcherOffline =>
+      'Offline — only items loaded earlier can be opened';
+
+  @override
+  String get wsAdminSingle =>
+      'You\'re in just one place. Create another or join with an invite.';
+
+  @override
+  String get wsAdminCreate => 'Create new';
+
+  @override
+  String get wsAdminHaveInvite => 'I have an invite';
+
+  @override
+  String get wsAdminCurrent => 'Open';
+
+  @override
+  String get membersPageTitle => 'Members';
+
+  @override
+  String get membersPageBack => 'Back';
+
+  @override
+  String get membersPageRolesTooltip => 'Roles and permissions';
+
+  @override
+  String get membersPageOfflineBanner =>
+      'Offline — this is the last loaded copy and may be out of date';
+
+  @override
+  String get membersPageSearchHint => 'Search by name or email';
+
+  @override
+  String get membersPageSearchHintName => 'Search by name';
+
+  @override
+  String get membersPageAll => 'All';
+
+  @override
+  String get membersPagePending => 'Awaiting response';
+
+  @override
+  String get membersPageMe => 'You';
+
+  @override
+  String get membersPageInvite => 'Invite';
+
+  @override
+  String get membersPageOnline => 'online';
+
+  @override
+  String get membersPageSoon => 'This screen is coming in a later step';
+
+  @override
+  String get membersPageNeedNet => 'You need a connection to do this';
+
+  @override
+  String get membersPageNoResultTitle => 'No one found';
+
+  @override
+  String get membersPageNoResultText =>
+      'Try another name or clear the role filter.';
+
+  @override
+  String get membersPageAloneTitle => 'It\'s just you so far';
+
+  @override
+  String get membersPageAloneText =>
+      'Invite teammates to view and edit notes together.';
+
+  @override
+  String get membersPageErrorTitle => 'Couldn\'t load members';
+
+  @override
+  String get membersPageRetry => 'Try again';
+
+  @override
+  String get membersPageLoading => 'Loading members';
+
+  @override
+  String get membersPageCancel => 'Cancel';
+
+  @override
+  String get membersPageSaveRole => 'Save role';
+
+  @override
+  String get membersPageUndo => 'Undo';
+
+  @override
+  String get membersPageLockOwner =>
+      'Can only be transferred with “Transfer ownership”';
+
+  @override
+  String get membersPageLockAdmin => 'Only the Owner can grant Admin';
+
+  @override
+  String get membersPageCapView => 'View';
+
+  @override
+  String get membersPageCapComment => 'Comment';
+
+  @override
+  String get membersPageCapEdit => 'Edit content';
+
+  @override
+  String get membersPageCapManage => 'Manage members';
+
+  @override
+  String get sheetCancel => 'Cancel';
+
+  @override
+  String get sheetClose => 'Close';
+
+  @override
+  String get sheetDone => 'Done';
+
+  @override
+  String get sheetAssignTitle => 'Assign task';
+
+  @override
+  String get sheetAssignTo => 'Assign to';
+
+  @override
+  String get sheetAssignNone => 'Unassigned';
+
+  @override
+  String get sheetAssignDue => 'Due (shown on the calendar)';
+
+  @override
+  String get sheetAssignToday => 'Today';
+
+  @override
+  String get sheetAssignTomorrow => 'Tomorrow';
+
+  @override
+  String get sheetAssignNextWeek => 'Next week';
+
+  @override
+  String get sheetAssignTime => 'Set time';
+
+  @override
+  String get sheetRemindTitle => 'Reminder';
+
+  @override
+  String get sheetRemindNone => 'No reminder';
+
+  @override
+  String get sheetRemindAtDue => 'At due time';
+
+  @override
+  String get sheetRemind15 => '15 minutes before';
+
+  @override
+  String get sheetRemind60 => '1 hour before';
+
+  @override
+  String get sheetRemindNote =>
+      'Tasks with a due time appear in the calendar\'s Due tasks. Tasks with only a date remind at 09:00.';
+
+  @override
+  String get sheetAssignLocked =>
+      'You can only view or comment, so you can\'t change the assignee, due date or status.';
+
+  @override
+  String wsAdminRemoveTitle(String name) {
+    return 'Remove $name from the workspace?';
+  }
+
+  @override
+  String wsAdminRemoveText(String name) {
+    return '$name will no longer be able to view this workspace. The notes they created stay with the team.';
+  }
+
+  @override
+  String wsAdminRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String wsAdminUnread(int n) {
+    return '$n unread';
+  }
+
+  @override
+  String get wsAdminUnreadMore => '99+ unread';
+
+  @override
+  String wsAdminRemovedFrom(String name) {
+    return 'You were removed from “$name”';
+  }
+
+  @override
+  String wsAdminRoleOf(String name) {
+    return '$name\'s role';
+  }
+
+  @override
+  String get wsAdminErrForbidden => 'You don\'t have permission to do this';
+
+  @override
+  String get wsAdminErrEmptyName => 'Enter a workspace name';
+
+  @override
+  String wsAdminErrNameTooLong(int max) {
+    return 'The name is longer than $max characters';
+  }
+
+  @override
+  String get wsAdminErrNotFound => 'This workspace wasn\'t found';
+
+  @override
+  String get wsAdminErrRemoved => 'You were removed from this workspace';
+
+  @override
+  String get wsAdminErrOwnerMustTransfer =>
+      'Transfer ownership to someone else before leaving';
+
+  @override
+  String get wsAdminErrOnlyMember =>
+      'You\'re the only member. To get rid of this workspace, delete it';
+
+  @override
+  String get wsAdminErrNotMember =>
+      'You\'re no longer a member of this workspace';
+
+  @override
+  String get wsAdminErrNameMismatch =>
+      'The name you typed doesn\'t match the workspace name';
+
+  @override
+  String get wsAdminErrInvalidTarget =>
+      'The recipient must be another member of this workspace';
+
+  @override
+  String get wsAdminErrUndoExpired => 'The undo window has passed';
+
+  @override
+  String membersPageCount(int n) {
+    return 'Members · $n';
+  }
+
+  @override
+  String membersPageRoleFor(String name) {
+    return '$name\'s role';
+  }
+
+  @override
+  String membersPageChangeRoleOf(String name) {
+    return 'Change $name\'s role';
+  }
+
+  @override
+  String membersPageRoleChanged(String name, String role) {
+    return 'Changed $name to $role';
+  }
+
+  @override
+  String membersPageViewerWarn(String name) {
+    return 'If they have a note open, $name will switch to read-only but won\'t lose what they typed.';
+  }
+
+  @override
+  String get membersPageSentNow => 'Sent just now';
+
+  @override
+  String membersPageSentMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes',
+      one: '1 minute',
+    );
+    return 'Sent $_temp0 ago';
+  }
+
+  @override
+  String membersPageSentHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours',
+      one: '1 hour',
+    );
+    return 'Sent $_temp0 ago';
+  }
+
+  @override
+  String get membersPageSentYesterday => 'Sent yesterday';
+
+  @override
+  String membersPageSentDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'Sent $_temp0 ago';
+  }
 }

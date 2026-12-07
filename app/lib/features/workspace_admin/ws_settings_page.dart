@@ -14,8 +14,9 @@ import '../../data/repositories/workspace_admin_repository.dart';
 import '../../data/sync/connectivity_states.dart';
 import '../../data/workspace/workspace_policy.dart';
 import '../../core/widgets/subpage_scaffold.dart';
-import '../../core/widgets/ws_admin_strings.dart';
 import '../../core/widgets/workspace_switcher_sheet.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/admin_l10n.dart';
 
 /// SCR-WS-SETTINGS — tên và màu không gian (chỉ Chủ sở hữu/Quản trị viên sửa), lối vào Thành viên / Vai trò và quyền,
 /// khu "Quyền sở hữu" (chuyển quyền, rời, xóa: chỉ Chủ sở hữu, sẽ làm ở bước sau) và trạng thái lỗi "không có chủ sở hữu".
@@ -53,9 +54,9 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
     try {
       await ref.read(workspacesProvider.notifier).updateInfo(name: _name.text, colorIndex: _color ?? w.colorIndex);
       if (!mounted) return;
-      _toast(WsAdminStrings.saved);
+      _toast(context.l10n.wsAdminSaved);
     } on WorkspaceAdminException catch (e) {
-      if (mounted) _toast(WsAdminStrings.error(e.error));
+      if (mounted) _toast(context.l10n.wsAdminErrorText(e.error));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -92,7 +93,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
           child: GestureDetector(
             key: Key('row-$id'),
             behavior: HitTestBehavior.opaque,
-            onTap: disabled ? () => _toast(WsAdminStrings.soon) : onTap,
+            onTap: disabled ? () => _toast(context.l10n.wsAdminSoon) : onTap,
             child: Opacity(
               opacity: disabled ? .6 : 1,
               child: Container(
@@ -121,12 +122,12 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
     if (ws.isLoading && !ws.hasValue) {
       header = const Padding(padding: EdgeInsets.all(AppTokens.s5), child: Center(child: CircularProgressIndicator()));
     } else if (w == null) {
-      header = NoteBox(key: const Key('ws-error'), tone: NoteTone.warn, icon: 'alert', text: ws.error is WorkspaceAdminException ? WsAdminStrings.error((ws.error! as WorkspaceAdminException).error) : WsAdminStrings.loadErrorTitle);
+      header = NoteBox(key: const Key('ws-error'), tone: NoteTone.warn, icon: 'alert', text: ws.error is WorkspaceAdminException ? context.l10n.wsAdminErrorText((ws.error! as WorkspaceAdminException).error) : context.l10n.wsAdminLoadErrorTitle);
     } else {
       header = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Semantics(
           button: true,
-          label: WsAdminStrings.switchWs,
+          label: context.l10n.wsAdminSwitchWs,
           child: GestureDetector(
             key: const Key('open-switcher'),
             behavior: HitTestBehavior.opaque,
@@ -145,24 +146,24 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
           ),
         ),
         const SizedBox(height: AppTokens.s4),
-        Text(WsAdminStrings.nameLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+        Text(context.l10n.wsAdminNameLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s1),
         Container(
           constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
           alignment: Alignment.centerLeft,
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
           decoration: BoxDecoration(color: canEdit ? t.surface : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line, width: AppTokens.strokeStrong)),
-          child: TextField(key: const Key('ws-name'), controller: _name, enabled: canEdit && !_busy, style: ts(t.ink, AppTokens.tBody), decoration: const InputDecoration.collapsed(hintText: WsAdminStrings.nameLabel)),
+          child: TextField(key: const Key('ws-name'), controller: _name, enabled: canEdit && !_busy, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: context.l10n.wsAdminNameLabel)),
         ),
         const SizedBox(height: AppTokens.s3),
-        Text(WsAdminStrings.colorLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+        Text(context.l10n.wsAdminColorLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
           for (var i = 0; i < palette.length; i++)
             Semantics(
               button: true,
               selected: (_color ?? w.colorIndex) == i,
-              label: '${WsAdminStrings.colorLabel} ${i + 1}',
+              label: '${context.l10n.wsAdminColorLabel} ${i + 1}',
               excludeSemantics: true,
               child: GestureDetector(
                 key: Key('color-$i'),
@@ -180,54 +181,54 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
         ]),
         const SizedBox(height: AppTokens.s3),
         if (!canEdit)
-          const NoteBox(key: Key('read-only'), icon: 'lock', text: WsAdminStrings.onlyAdminEdits)
+          NoteBox(key: Key('read-only'), icon: 'lock', text: context.l10n.wsAdminOnlyAdminEdits)
         else
           Row(children: [
-            Expanded(child: PillButton(label: WsAdminStrings.cancel, kind: BtnKind.tonal, onTap: dirty && !_busy ? () => setState(() {
+            Expanded(child: PillButton(label: context.l10n.wsAdminCancel, kind: BtnKind.tonal, onTap: dirty && !_busy ? () => setState(() {
                       _name.text = w.name;
                       _color = w.colorIndex;
                     }) : null)),
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: KeyedSubtree(key: const Key('ws-save'), child: PillButton(label: WsAdminStrings.save, onTap: dirty && !_busy ? () => _save(w) : null))),
+            Expanded(child: KeyedSubtree(key: const Key('ws-save'), child: PillButton(label: context.l10n.wsAdminSave, onTap: dirty && !_busy ? () => _save(w) : null))),
           ]),
       ]);
     }
 
     return Material(
       type: MaterialType.transparency,
-      child: SubpageScaffold(backLabel: WsAdminStrings.back, fallbackRoute: '/settings/workspace', title: WsAdminStrings.settingsTitle, children: [
-        if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: ConnectivityBanner(kind: BannerKind.offline, message: WsAdminStrings.offlineSettings, margin: EdgeInsets.zero)),
+      child: SubpageScaffold(backLabel: context.l10n.wsAdminBack, fallbackRoute: '/settings/workspace', title: context.l10n.wsAdminSettingsTitle, children: [
+        if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: ConnectivityBanner(kind: BannerKind.offline, message: context.l10n.wsAdminOfflineSettings, margin: EdgeInsets.zero)),
         if (noOwner) ...[
           Container(
             key: const Key('no-owner'),
             padding: const EdgeInsets.all(AppTokens.s4),
             decoration: BoxDecoration(color: t.dangerSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [AppIcon('alert', color: t.danger), const SizedBox(width: AppTokens.s2), Expanded(child: Text(WsAdminStrings.noOwnerTitle, style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3)))]),
+              Row(children: [AppIcon('alert', color: t.danger), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.wsAdminNoOwnerTitle, style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3)))]),
               const SizedBox(height: AppTokens.s2),
-              Text(WsAdminStrings.noOwnerText, style: ts(t.ink, AppTokens.tSm, h: 1.45)),
+              Text(context.l10n.wsAdminNoOwnerText, style: ts(t.ink, AppTokens.tSm, h: 1.45)),
               const SizedBox(height: AppTokens.s3),
-              PillButton(label: WsAdminStrings.contactSupport, kind: BtnKind.danger, onTap: () => _toast(WsAdminStrings.soon)),
+              PillButton(label: context.l10n.wsAdminContactSupport, kind: BtnKind.danger, onTap: () => _toast(context.l10n.wsAdminSoon)),
               const SizedBox(height: AppTokens.s2),
-              PillButton(label: WsAdminStrings.viewMembersReadOnly, kind: BtnKind.tonal, onTap: () => context.push('/settings/members')),
+              PillButton(label: context.l10n.wsAdminViewMembersReadOnly, kind: BtnKind.tonal, onTap: () => context.push('/settings/members')),
             ]),
           ),
           const SizedBox(height: AppTokens.s3),
         ],
         header,
-        group(WsAdminStrings.people, [
-          row('members', 'users', WsAdminStrings.members, '${members.length}', onTap: () => context.push('/settings/members')),
-          if (canEdit) row('invite-links', 'link', WsAdminStrings.inviteLinks, WsAdminStrings.inviteLinksSub, disabled: true),
-          row('roles', 'shield', WsAdminStrings.rolesRow, WsAdminStrings.rolesSub, onTap: () => context.push('/settings/members/roles')),
+        group(context.l10n.wsAdminPeople, [
+          row('members', 'users', context.l10n.wsAdminMembers, '${members.length}', onTap: () => context.push('/settings/members')),
+          if (canEdit) row('invite-links', 'link', context.l10n.wsAdminInviteLinks, context.l10n.wsAdminInviteLinksSub, disabled: true),
+          row('roles', 'shield', context.l10n.wsAdminRolesRow, context.l10n.wsAdminRolesSub, onTap: () => context.push('/settings/members/roles')),
         ]),
-        group(WsAdminStrings.data, [row('export', 'download', WsAdminStrings.export, WsAdminStrings.exportSub, disabled: true)]),
-        group(WsAdminStrings.ownership, [
+        group(context.l10n.wsAdminData, [row('export', 'download', context.l10n.wsAdminExport, context.l10n.wsAdminExportSub, disabled: true)]),
+        group(context.l10n.wsAdminOwnership, [
           if (canTransferOwnership(role)) ...[
-            row('transfer', 'crown', WsAdminStrings.transfer, WsAdminStrings.transferSub, onTap: () => context.push('/settings/workspace/transfer')),
-            row('delete', 'trash', WsAdminStrings.deleteWs, WsAdminStrings.deleteSub, danger: true, onTap: () => context.push('/settings/workspace/delete')),
+            row('transfer', 'crown', context.l10n.wsAdminTransfer, context.l10n.wsAdminTransferSub, onTap: () => context.push('/settings/workspace/transfer')),
+            row('delete', 'trash', context.l10n.wsAdminDeleteWs, context.l10n.wsAdminDeleteSub, danger: true, onTap: () => context.push('/settings/workspace/delete')),
           ] else
-            Text(WsAdminStrings.noOwnerRows, key: const Key('owner-only-note'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
-          row('leave', 'logout', WsAdminStrings.leave, canTransferOwnership(role) ? WsAdminStrings.leaveSub : WsAdminStrings.leaveMemberSub, danger: true, onTap: () => context.push('/settings/workspace/leave')),
+            Text(context.l10n.wsAdminNoOwnerRows, key: const Key('owner-only-note'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+          row('leave', 'logout', context.l10n.wsAdminLeave, canTransferOwnership(role) ? context.l10n.wsAdminLeaveSub : context.l10n.wsAdminLeaveMemberSub, danger: true, onTap: () => context.push('/settings/workspace/leave')),
         ]),
       ]),
     );
