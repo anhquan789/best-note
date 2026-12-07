@@ -15,7 +15,7 @@ import '../db/db_helper.dart';
 class _BrokenRecorder extends OutboxRecorder {
   _BrokenRecorder(super.db) : super(now: () => t0, newOpId: () => 'x');
   @override
-  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision}) async =>
+  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) async =>
       throw StateError('không xếp hàng được');
 }
 

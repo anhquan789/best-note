@@ -107,6 +107,7 @@ void main() {
       await first.close();
       raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight');
       raw.execute('ALTER TABLE notes DROP COLUMN icon'); // cột của v10: DB giả lập cũ chưa có
+      raw.execute('ALTER TABLE outbox DROP COLUMN base_doc'); // cột của v11: DB giả lập cũ chưa có
       raw.execute('ALTER TABLE tasks DROP COLUMN remind_minutes');
       raw.execute('PRAGMA user_version = 8');
       final db = AppDatabase(NativeDatabase.opened(raw));

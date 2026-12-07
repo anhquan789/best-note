@@ -12,10 +12,10 @@ import 'db_helper.dart';
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
-  test('schemaVersion hiện tại là 10', () {
+  test('schemaVersion không thấp hơn 10 (bản hiện tại được kiểm ở migration_v11_test)', () {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 10);
+    expect(db.schemaVersion, greaterThanOrEqualTo(10));
   });
 
   test('DB tạo mới: notes.icon mặc định rỗng không null; tasks.remind_minutes cho phép null', () async {
@@ -61,6 +61,7 @@ void main() {
     await first.tasks.upsert(DayTask.dated(id: 'k1', title: 'Việc cũ', dueDate: DateTime.utc(2026, 12, 5)));
     await first.close();
     raw.execute('ALTER TABLE notes DROP COLUMN icon');
+    raw.execute('ALTER TABLE outbox DROP COLUMN base_doc'); // cột của v11: DB giả lập cũ chưa có
     raw.execute('ALTER TABLE tasks DROP COLUMN remind_minutes');
     raw.execute('PRAGMA user_version = 9');
     final db = AppDatabase(NativeDatabase.opened(raw));

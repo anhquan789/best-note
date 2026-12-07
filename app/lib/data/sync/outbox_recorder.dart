@@ -14,7 +14,7 @@ class OutboxRecorder {
   /// Gọi sau mỗi lần xếp hàng (báo bộ điều phối đồng bộ có việc mới). Chạy TRƯỚC khi giao dịch cam kết nên bộ điều phối chỉ hẹn giờ, không gửi ngay.
   final void Function()? onRecorded;
 
-  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision}) async {
+  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) async {
     await db.outbox.enqueue(OutboxOp(
       opId: newOpId(),
       entity: entity,
@@ -23,6 +23,7 @@ class OutboxRecorder {
       payload: jsonEncode(payload),
       baseRevision: baseRevision,
       createdAt: now().toUtc(),
+      baseDoc: baseDoc == null ? null : jsonEncode(baseDoc),
     ));
     onRecorded?.call();
   }

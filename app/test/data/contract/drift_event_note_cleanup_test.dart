@@ -26,7 +26,7 @@ class _FailOnLinks extends OutboxRecorder {
   static var _n = 0;
   static String _id() => 'op-${_n++}';
   @override
-  Future<void> record({required String entity, required String entityId, required kind, required Map<String, Object?> payload, required int baseRevision}) {
+  Future<void> record({required String entity, required String entityId, required kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) {
     if (entity == 'event_note') throw StateError('hỏng giữa chừng');
     return super.record(entity: entity, entityId: entityId, kind: kind, payload: payload, baseRevision: baseRevision);
   }

@@ -1,7 +1,7 @@
 /// SCR-EDIT-IME: bảo vệ vùng đang soạn của bộ gõ (Telex/VNI, ローマ字…). Logic thuần, không phụ thuộc Flutter.
 ///
-/// Vùng đang soạn (composing) là đoạn có gạch chân mà bộ gõ còn sửa tiếp. Quy tắc: lúc đang soạn thì KHÔNG tự định dạng, KHÔNG lưu tự động,
-/// KHÔNG tách bước hoàn tác, và sửa từ xa chỉ được áp dụng khi không đụng vào vùng đó.
+/// Vùng đang soạn (composing) là đoạn có gạch chân mà bộ gõ còn sửa tiếp. Quy tắc: sửa từ xa chỉ được áp dụng khi không đụng vào vùng đó.
+/// (Tự định dạng, lưu tự động và bước hoàn tác lúc đang soạn do trình soạn thảo thật xử lý qua `EditorNotifier.setText(composing:)`.)
 class Composing {
   const Composing(this.start, this.end);
   static const none = Composing(-1, -1);
@@ -31,12 +31,6 @@ class RemoteApply {
   final bool applied;
 }
 
-/// Tự định dạng (ví dụ `[]` → việc, thay thế thông minh) chỉ khi không đang soạn.
-bool allowAutoFormat(Composing c) => !c.isActive;
-
-/// Lưu tự động chỉ khi không đang soạn.
-bool allowAutosave(Composing c) => !c.isActive;
-
 /// Áp dụng sửa từ xa [e] lên [text] mà không làm hỏng vùng soạn [c]: sửa nằm TRƯỚC vùng thì áp dụng và dời vùng, SAU vùng thì áp dụng và giữ vùng,
 /// còn cắt ngang hoặc nằm trong vùng thì hoãn. Vị trí ngoài biên được chặn lại.
 RemoteApply applyRemoteEdit(String text, Composing c, TextEdit e) {
@@ -51,34 +45,4 @@ RemoteApply applyRemoteEdit(String text, Composing c, TextEdit e) {
   }
   if (at >= c.end) return RemoteApply(text: apply(), composing: c, applied: true);
   return RemoteApply(text: text, composing: c, applied: false);
-}
-
-/// Lịch sử hoàn tác nhận biết vùng soạn: cả một lần soạn (nhiều lần bộ gõ đổi chữ) chỉ là MỘT bước, chốt khi soạn xong.
-class UndoHistory {
-  UndoHistory(String initial) : _stack = [initial], _live = initial;
-  final List<String> _stack;
-  String _live;
-
-  String get current => _live;
-
-  /// Có bước đã chốt để hoàn tác (phần đang soạn dở chưa tính).
-  bool get canUndo => _stack.length > 1;
-
-  void record(String text, Composing c) {
-    _live = text;
-    if (c.isActive) return;
-    if (text != _stack.last) _stack.add(text);
-  }
-
-  /// Hoàn tác: đang soạn dở thì bỏ phần soạn, về bản đã chốt gần nhất; ngược lại lùi một bước. null khi hết.
-  String? undo() {
-    if (_live != _stack.last) {
-      _live = _stack.last;
-      return _live;
-    }
-    if (_stack.length <= 1) return null;
-    _stack.removeLast();
-    _live = _stack.last;
-    return _live;
-  }
 }

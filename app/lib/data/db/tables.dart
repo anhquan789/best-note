@@ -238,4 +238,7 @@ class OutboxRows extends Table {
   DateTimeColumn get nextAttemptAt => dateTime().nullable()();
   TextColumn get lastError => text().nullable()();
   TextColumn get remote => text().nullable()();
+
+  /// Bản gốc chung của ghi chú (JSON như `payload`): bản người dùng đã thấy NGAY TRƯỚC lần sửa chưa đồng bộ đầu tiên. Dùng để gộp ba bên khi xung đột; rỗng ở thao tác cũ hoặc không phải ghi chú.
+  TextColumn get baseDoc => text().nullable()();
 }

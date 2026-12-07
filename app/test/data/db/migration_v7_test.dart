@@ -36,6 +36,7 @@ void main() {
     raw.execute('DROP TABLE note_attachments'); // bảng của v8: DB giả lập v6 chưa có
     raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight'); // cột của v9: DB giả lập v6 chưa có
     raw.execute('ALTER TABLE notes DROP COLUMN icon'); // cột của v10: DB giả lập cũ chưa có
+    raw.execute('ALTER TABLE outbox DROP COLUMN base_doc'); // cột của v11: DB giả lập cũ chưa có
     raw.execute('ALTER TABLE tasks DROP COLUMN remind_minutes');
     raw.execute('DROP TABLE event_notes');
     raw.execute('PRAGMA user_version = 6');

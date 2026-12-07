@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../db/app_database.dart';
 import 'attachment_cleanup.dart';
 import '../db/outbox_op.dart';
@@ -46,7 +48,13 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
         if (cur.doc.revision != doc.revision) throw DocumentException.conflict(cur.doc);
         final saved = doc.copyWith(revision: cur.doc.revision + 1);
         await db.notes.upsert(cur.copyWith(doc: saved, updatedAt: now().toUtc()));
-        await outbox?.record(entity: 'note', entityId: saved.id, kind: OutboxKind.update, payload: documentPayload(saved), baseRevision: doc.revision);
+        // Bản gốc chung để gộp ba bên: bản ngay trước lần sửa chưa đồng bộ đầu tiên (sửa tiếp thì giữ bản gốc đã lưu ở thao tác chờ trước đó).
+        Map<String, Object?>? base;
+        if (outbox != null) {
+          final prior = await db.outbox.pendingBaseDoc('note', saved.id);
+          base = prior == null ? documentPayload(cur.doc) : jsonDecode(prior) as Map<String, Object?>;
+        }
+        await outbox?.record(entity: 'note', entityId: saved.id, kind: OutboxKind.update, payload: documentPayload(saved), baseRevision: doc.revision, baseDoc: base);
         return saved;
       });
 
