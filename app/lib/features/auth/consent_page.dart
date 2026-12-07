@@ -81,7 +81,7 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
   }
 
   Widget _code(AppTokens t) {
-    TextStyle m(Color c) => TextStyle(fontFamily: 'Menlo', fontSize: 12.5, height: 1.7, color: c);
+    TextStyle m(Color c) => TextStyle(fontFamily: 'Menlo', fontSize: AppTokens.tCode, height: 1.7, color: c);
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(top: AppTokens.s3),

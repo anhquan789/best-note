@@ -128,7 +128,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
           PopupMenuItem<String>(
             value: id,
             height: AppTokens.touch,
-            child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600))]),
+            child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: TextStyle(color: t.ink, fontSize: AppTokens.tBody, fontWeight: FontWeight.w600))]),
           ),
       ],
     );

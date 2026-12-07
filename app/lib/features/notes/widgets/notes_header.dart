@@ -49,14 +49,14 @@ class NotesAppBar extends StatelessWidget {
                       height: 32,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: workspaceColor, borderRadius: BorderRadius.circular(AppTokens.d10)),
-                      child: Text(workspaceInitial, style: TextStyle(color: t.onColor, fontSize: 14, fontWeight: FontWeight.w800, height: _lh)),
+                      child: Text(workspaceInitial, style: TextStyle(color: t.onColor, fontSize: AppTokens.tSm, fontWeight: FontWeight.w800, height: _lh)),
                     ),
                     const SizedBox(width: AppTokens.s2),
                     Flexible(
                       child: Text(workspaceName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600, height: _lh)),
+                          style: TextStyle(color: t.ink, fontSize: AppTokens.tBody, fontWeight: FontWeight.w600, height: _lh)),
                     ),
                     const SizedBox(width: AppTokens.s2),
                     AppIcon.sm('chevron_d', color: t.ink),
@@ -95,7 +95,7 @@ Future<void> _openMore(BuildContext context) async {
         PopupMenuItem<String>(
           value: id,
           height: AppTokens.touch,
-          child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600))]),
+          child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: TextStyle(color: t.ink, fontSize: AppTokens.tBody, fontWeight: FontWeight.w600))]),
         ),
     ],
   );
@@ -133,7 +133,7 @@ class LargeTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
-        child: Text(text, style: TextStyle(color: context.tokens.ink, fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.56, height: 1.1)),
+        child: Text(text, style: TextStyle(color: context.tokens.ink, fontSize: AppTokens.tDisplay, fontWeight: FontWeight.w800, letterSpacing: -0.56, height: 1.1)),
       );
 }
 
@@ -159,12 +159,12 @@ class SyncRow extends StatelessWidget {
               children: [
                 Container(width: 8, height: 8, decoration: BoxDecoration(color: offline ? t.warn : t.success, shape: BoxShape.circle)),
                 const SizedBox(width: AppTokens.s1h),
-                Text(offline ? context.l10n.notesOffline : context.l10n.notesSynced, style: TextStyle(color: offline ? t.warn : t.success, fontSize: 12, fontWeight: FontWeight.w700, height: _lh)),
+                Text(offline ? context.l10n.notesOffline : context.l10n.notesSynced, style: TextStyle(color: offline ? t.warn : t.success, fontSize: AppTokens.tXs, fontWeight: FontWeight.w700, height: _lh)),
               ],
             ),
           ),
           const SizedBox(width: AppTokens.s2),
-          Text(context.l10n.notesCount(noteCount), style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
+          Text(context.l10n.notesCount(noteCount), style: TextStyle(color: t.ink3, fontSize: AppTokens.tXs, height: _lh)),
           const Spacer(),
           Container(
             width: 96,
@@ -301,8 +301,8 @@ class _Chip extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[AppIcon.sm(icon!, color: sel ? t.primary : iconColor), const SizedBox(width: AppTokens.s1h)],
-              if (tag) Text('#', style: TextStyle(color: fg.withValues(alpha: .6), fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
-              Text(label, style: TextStyle(color: fg, fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
+              if (tag) Text('#', style: TextStyle(color: fg.withValues(alpha: .6), fontSize: AppTokens.tSm, fontWeight: FontWeight.w600, height: _lh)),
+              Text(label, style: TextStyle(color: fg, fontSize: AppTokens.tSm, fontWeight: FontWeight.w600, height: _lh)),
               if (onClear != null)
                 Semantics(
                   button: true,
@@ -330,6 +330,6 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s5, AppTokens.s4, AppTokens.s2),
         child: Text(text.toUpperCase(),
-            style: TextStyle(color: context.tokens.ink3, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: .72, height: _lh)),
+            style: TextStyle(color: context.tokens.ink3, fontSize: AppTokens.tXs, fontWeight: FontWeight.w700, letterSpacing: .72, height: _lh)),
       );
 }
