@@ -58,12 +58,12 @@ void main() {
   }
 
   // WP-18 lát 3 (phần Cài đặt, đợt 1): các màn đã chuyển và ba lớp chuỗi cũ đã bỏ. Phần còn lại của Cài đặt chuyển ở PR sau.
-  const settingsDone = ['about_page', 'account_page', 'app_lock_page', 'appearance_page', 'calendar_settings_page', 'ime_lab_page', 'merge_lab_page', 'notification_settings_page', 'reach_page', 'region_page', 'setup_page', 'settings_page', 'storage_page', 'sync_settings_page', 'text_size_page', 'usage_page', 'whats_new_page', 'language_page'];
+  const settingsDone = ['about_page', 'account_page', 'app_lock_page', 'appearance_page', 'calendar_settings_page', 'ime_lab_page', 'merge_lab_page', 'notification_settings_page', 'reach_page', 'region_page', 'setup_page', 'settings_page', 'storage_page', 'sync_settings_page', 'text_size_page', 'usage_page', 'whats_new_page', 'language_page', 'layout_page', 'offline_prefs_page', 'scopes_page', 'settings_catalog'];
   for (final name in settingsDone) {
     if (_allowed.containsKey('$name.dart')) continue;
     test('lib/features/settings/$name.dart không còn chuỗi cứng', () => expect(hardcodedStrings(File('lib/features/settings/$name.dart').readAsStringSync()), isEmpty));
   }
-  for (final gone in ['settings_strings', 'settings_reach_strings', 'edit_sim_strings']) {
+  for (final gone in ['settings_strings', 'settings_reach_strings', 'edit_sim_strings', 'settings_more_strings']) {
     test('lớp chuỗi cũ settings/$gone.dart đã bỏ', () => expect(File('lib/features/settings/$gone.dart').existsSync(), isFalse));
   }
 }

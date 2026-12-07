@@ -5,6 +5,8 @@ import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/data/settings/reach.dart';
+import 'package:best_note/data/settings/setting_scopes.dart';
+import 'package:best_note/features/settings/settings_catalog.dart';
 import 'package:best_note/features/settings/settings_l10n.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -58,9 +60,30 @@ void main() {
     expect(vi.editSimImeComposing(2, 5), 'Đang soạn [2–5]');
   });
 
+  test('danh mục cài đặt: mọi nhóm và mục đều có tên đủ ba ngôn ngữ, mục có mô tả thì mô tả không rỗng', () {
+    for (final code in ['vi', 'en', 'ja']) {
+      final l = lookupAppLocalizations(Locale(code));
+      for (final g in settingsGroups) {
+        expect(l.settingsGroupTitle(g), isNot(g.id), reason: '$code nhóm ${g.id}');
+        expect(l.settingsGroupDesc(g), isNotEmpty, reason: '$code nhóm ${g.id}');
+        for (final i in g.items) {
+          expect(l.settingsItemTitle(i), allOf(isNotEmpty, isNot(i.id)), reason: '$code mục ${i.id}');
+          expect(l.settingsItemDesc(i) != null, i.hasDesc, reason: '$code mục ${i.id}');
+        }
+      }
+    }
+    final en = lookupAppLocalizations(const Locale('en')), ja = lookupAppLocalizations(const Locale('ja'));
+    expect((en.settingsGroupTitle(settingsGroups.first), ja.settingsGroupTitle(settingsGroups.first)), ('Account', 'アカウント'));
+    expect((en.settingsMoreScopeTitle(SettingScope.workspace, workspaceName: 'Kuma'), ja.settingsMoreScopeSub(SettingScope.device)), ('Workspace: Kuma', '手元の端末のみ'));
+    expect((en.settingsMoreLabel('dark_theme'), en.settingsMoreOnOff(true), ja.settingsMoreOnOff(false)), ('Dark appearance', 'On', 'オフ'));
+    expect(en.settingsMoreOfflineSummary(2, 6), 'Keeping 2 workspaces ready · 6 calendar months');
+    expect(en.settingsMoreOfflineSummary(1, 1), 'Keeping 1 workspace ready · 1 calendar month');
+  });
+
   testWidgets('Cài đặt bằng tiếng Nhật', (tester) async {
     await open(tester, '/settings', 'ja');
     expect(find.text('クイック設定'), findsWidgets);
+    expect(find.text('アカウント'), findsWidgets, reason: 'tên nhóm trong danh mục theo ngôn ngữ');
     expect(tester.takeException(), isNull);
   });
 
@@ -69,7 +92,7 @@ void main() {
     expect(find.text('Quick settings'), findsWidgets);
   });
 
-  for (final route in ['/settings', '/settings/appearance', '/settings/text', '/settings/usage', '/settings/about', '/settings/account', '/settings/setup', '/settings/reach', '/settings/ime', '/settings/merge-lab', '/settings/storage', '/settings/calendar', '/settings/whatsnew', '/settings/notif', '/settings/region', '/settings/sync', '/settings/applock', '/settings/language']) {
+  for (final route in ['/settings', '/settings/appearance', '/settings/text', '/settings/usage', '/settings/about', '/settings/account', '/settings/setup', '/settings/reach', '/settings/ime', '/settings/merge-lab', '/settings/storage', '/settings/calendar', '/settings/whatsnew', '/settings/notif', '/settings/region', '/settings/sync', '/settings/applock', '/settings/language', '/settings/layout', '/settings/offline', '/settings/scopes']) {
     testWidgets('ja ở $route: không tràn ở chữ 200% và giao diện tối', (tester) async {
       await open(tester, route, 'ja', scale: 2, dark: true);
       expect(tester.takeException(), isNull);
