@@ -13,7 +13,8 @@ import '../../core/widgets/subpage_bar.dart';
 import '../../data/models/note.dart';
 import '../../data/providers/notes_providers.dart';
 import '../../data/repositories/note_actions_repository.dart';
-import 'note_style_strings.dart';
+import '../../l10n/l10n.dart';
+import 'notes_l10n.dart';
 
 /// SCR-NOTE-STYLE (Gói WP-04, lát 2) — chọn màu (8 màu theo token) và biểu tượng (12) cho một ghi chú, xem trước ngay; "Đặt lại" về giá trị đang lưu,
 /// "Áp dụng" lưu (tăng revision, xếp outbox). Người xem/bình luận mở được nhưng không đổi được.
@@ -34,6 +35,7 @@ class _NoteStylePageState extends ConsumerState<NoteStylePage> {
   NoteStyle _initial(NoteItem n) => normalizeNoteStyle(n.colorIndex, n.icon);
 
   Future<void> _apply(NoteItem n) async {
+    final l10n = context.l10n;
     final s = normalizeNoteStyle(_color ?? n.colorIndex, _icon ?? n.icon);
     if (s == _initial(n) && n.icon.isNotEmpty) return _close();
     setState(() => _saving = true);
@@ -43,13 +45,13 @@ class _NoteStylePageState extends ConsumerState<NoteStylePage> {
       ref.invalidate(notesProvider);
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text(NoteStyleStrings.applied)));
+        ..showSnackBar(SnackBar(content: Text(l10n.noteStyleApplied)));
       if (mounted) _close();
     } on NoteActionException {
-      messenger.showSnackBar(const SnackBar(content: Text(NoteStyleStrings.failed)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.noteStyleFailed)));
       if (mounted) setState(() => _saving = false);
     } catch (_) {
-      messenger.showSnackBar(const SnackBar(content: Text(NoteStyleStrings.failed)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.noteStyleFailed)));
       if (mounted) setState(() => _saving = false);
     }
   }
@@ -66,18 +68,18 @@ class _NoteStylePageState extends ConsumerState<NoteStylePage> {
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteStyleStrings.loadError,
+        title: context.l10n.noteStyleLoadError,
         text: '',
-        actions: [PillButton(label: NoteStyleStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(notesProvider))],
+        actions: [PillButton(label: context.l10n.noteStyleRetry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(notesProvider))],
       ),
       data: (snap) {
         final n = snap.notes.where((x) => x.id == widget.noteId).firstOrNull;
         if (n == null) {
           return StateBlock(
             art: AppIcon('note', size: AppTokens.s10, color: t.ink3),
-            title: NoteStyleStrings.notFoundTitle,
-            text: NoteStyleStrings.notFoundText,
-            actions: [PillButton(label: NoteStyleStrings.back, kind: BtnKind.tonal, expand: false, onTap: _close)],
+            title: context.l10n.noteStyleNotFoundTitle,
+            text: context.l10n.noteStyleNotFoundText,
+            actions: [PillButton(label: context.l10n.noteStyleBack, kind: BtnKind.tonal, expand: false, onTap: _close)],
           );
         }
         return _Body(
@@ -101,7 +103,7 @@ class _NoteStylePageState extends ConsumerState<NoteStylePage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: NoteStyleStrings.title, backLabel: NoteStyleStrings.back, onBack: _close),
+          SubpageBar(title: context.l10n.noteStyleTitle, backLabel: context.l10n.noteStyleBack, onBack: _close),
           Expanded(child: body),
         ]),
       ),
@@ -126,7 +128,7 @@ class _Body extends StatelessWidget {
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s6),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (!canEdit) ...[const NoteBox(icon: 'lock', text: NoteStyleStrings.noPermission), const SizedBox(height: AppTokens.s4)],
+        if (!canEdit) ...[NoteBox(icon: 'lock', text: context.l10n.noteStyleNoPermission), const SizedBox(height: AppTokens.s4)],
         Container(
           key: const Key('st-preview'),
           padding: const EdgeInsets.all(AppTokens.s4),
@@ -149,7 +151,7 @@ class _Body extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: AppTokens.s5),
-        Text(NoteStyleStrings.colorSection, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+        Text(context.l10n.noteStyleColorSection, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
           for (var i = 0; i < noteColorCount; i++)
@@ -157,7 +159,7 @@ class _Body extends StatelessWidget {
               button: true,
               selected: i == color,
               enabled: canEdit,
-              label: NoteStyleStrings.colorLabel(i),
+              label: context.l10n.styleColorLabel(i),
               excludeSemantics: true,
               child: GestureDetector(
                 key: Key('st-c-$i'),
@@ -177,7 +179,7 @@ class _Body extends StatelessWidget {
             ),
         ]),
         const SizedBox(height: AppTokens.s5),
-        Text(NoteStyleStrings.iconSection, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+        Text(context.l10n.noteStyleIconSection, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
           for (final name in noteIcons)
@@ -185,7 +187,7 @@ class _Body extends StatelessWidget {
               button: true,
               selected: name == icon,
               enabled: canEdit,
-              label: NoteStyleStrings.iconLabel(name),
+              label: context.l10n.styleIconLabel(name),
               excludeSemantics: true,
               child: GestureDetector(
                 key: Key('st-i-$name'),
@@ -205,12 +207,12 @@ class _Body extends StatelessWidget {
             ),
         ]),
         const SizedBox(height: AppTokens.s5),
-        Text(NoteStyleStrings.hint, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+        Text(context.l10n.noteStyleHint, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
         const SizedBox(height: AppTokens.s4),
         Row(children: [
-          Expanded(child: PillButton(key: const Key('st-reset'), label: NoteStyleStrings.reset, kind: BtnKind.tonal, onTap: canEdit && !saving ? onReset : null)),
+          Expanded(child: PillButton(key: const Key('st-reset'), label: context.l10n.noteStyleReset, kind: BtnKind.tonal, onTap: canEdit && !saving ? onReset : null)),
           const SizedBox(width: AppTokens.s3),
-          Expanded(child: PillButton(key: const Key('st-apply'), label: NoteStyleStrings.apply, onTap: canEdit && !saving ? onApply : null)),
+          Expanded(child: PillButton(key: const Key('st-apply'), label: context.l10n.noteStyleApply, onTap: canEdit && !saving ? onApply : null)),
         ]),
       ]),
     );

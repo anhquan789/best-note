@@ -14,7 +14,8 @@ import '../../data/notes/note_views.dart';
 import '../../data/providers/note_views_providers.dart';
 import '../../data/providers/notes_providers.dart';
 import '../../data/providers/tags_providers.dart';
-import 'note_views_strings.dart';
+import '../../l10n/l10n.dart';
+import 'notes_l10n.dart';
 
 /// SCR-NOTE-SMART (Gói WP-05) — thư mục thông minh: tự gom ghi chú theo điều kiện (thẻ, ghim, có việc, ngày sửa), chỉ để xem.
 /// Tạo/xóa cần quyền sửa. Ghi chú khóa ẩn nội dung không khớp điều kiện suy từ nội dung. TODO: điều kiện "có đính kèm" khi danh sách có số đính kèm.
@@ -28,13 +29,13 @@ class SmartFoldersPage extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Semantics(header: true, child: Text(NoteViewsStrings.deleteTitle(f.name), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(context.l10n.noteViewsDeleteTitle(f.name), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s2),
-            Text(NoteViewsStrings.deleteText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+            Text(context.l10n.noteViewsDeleteText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             const SizedBox(height: AppTokens.s4),
-            KeyedSubtree(key: const Key('smart-del-confirm'), child: PillButton(label: NoteViewsStrings.delete, kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true))),
+            KeyedSubtree(key: const Key('smart-del-confirm'), child: PillButton(label: context.l10n.noteViewsDelete, kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true))),
             const SizedBox(height: AppTokens.s2),
-            KeyedSubtree(key: const Key('smart-del-cancel'), child: PillButton(label: NoteViewsStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false))),
+            KeyedSubtree(key: const Key('smart-del-cancel'), child: PillButton(label: context.l10n.noteViewsCancel, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false))),
           ]),
         ),
       );
@@ -52,23 +53,23 @@ class SmartFoldersPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
-        title: NoteViewsStrings.smartTitle,
-        backLabel: NoteViewsStrings.back,
+        title: context.l10n.noteViewsSmartTitle,
+        backLabel: context.l10n.noteViewsBack,
         fallbackRoute: '/notes',
         children: [
-          Text(NoteViewsStrings.smartLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+          Text(context.l10n.noteViewsSmartLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
           const SizedBox(height: AppTokens.s3),
-          if (canEdit) KeyedSubtree(key: const Key('smart-new'), child: PillButton(label: NoteViewsStrings.smartNew, leading: 'plus', kind: BtnKind.tonal, onTap: () => showSmartFolderSheet(context))),
+          if (canEdit) KeyedSubtree(key: const Key('smart-new'), child: PillButton(label: context.l10n.noteViewsSmartNew, leading: 'plus', kind: BtnKind.tonal, onTap: () => showSmartFolderSheet(context))),
           const SizedBox(height: AppTokens.s3),
           if (folders.isEmpty)
-            const KeyedSubtree(key: Key('smart-empty'), child: StateBlock(art: ToneArt(icon: 'filter', tone: NoteTone.neutral), title: NoteViewsStrings.smartEmptyTitle, text: NoteViewsStrings.smartEmptyText))
+            KeyedSubtree(key: Key('smart-empty'), child: StateBlock(art: ToneArt(icon: 'filter', tone: NoteTone.neutral), title: context.l10n.noteViewsSmartEmptyTitle, text: context.l10n.noteViewsSmartEmptyText))
           else
             Container(
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
               child: Column(children: [
                 for (var i = 0; i < folders.length; i++) ...[
                   if (i > 0) Divider(height: 1, color: t.line),
-                  _FolderRow(folder: folders[i], summary: [for (final r in folders[i].rules) NoteViewsStrings.ruleLabel(r, tagName: tagName(r))].join(folders[i].matchAll ? ' + ' : ' / '), canEdit: canEdit, onDelete: () => _confirmDelete(context, ref, folders[i])),
+                  _FolderRow(folder: folders[i], summary: [for (final r in folders[i].rules) context.l10n.smartRuleLabel(r, tagName: tagName(r))].join(folders[i].matchAll ? ' + ' : ' / '), canEdit: canEdit, onDelete: () => _confirmDelete(context, ref, folders[i])),
                 ],
               ]),
             ),
@@ -116,7 +117,7 @@ class _FolderRow extends ConsumerWidget {
       if (canEdit)
         Semantics(
           button: true,
-          label: NoteViewsStrings.deleteLabel(folder.name),
+          label: context.l10n.noteViewsDeleteLabel(folder.name),
           child: GestureDetector(
             key: Key('smart-del-${folder.id}'),
             behavior: HitTestBehavior.opaque,
@@ -158,7 +159,7 @@ class _SmartFolderSheetState extends ConsumerState<_SmartFolderSheet> {
       final f = ref.read(smartFoldersProvider.notifier).add(name: _name.text, rules: _rules, matchAll: _all);
       final messenger = ScaffoldMessenger.of(context);
       Navigator.of(context).pop();
-      messenger.showSnackBar(SnackBar(content: Text(NoteViewsStrings.created(f.name))));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.noteViewsCreated(f.name))));
     } on SmartFolderException {
       setState(() => _failed = true);
     }
@@ -172,11 +173,11 @@ class _SmartFolderSheetState extends ConsumerState<_SmartFolderSheet> {
     final preview = SmartFolder(id: 'draft', name: '', rules: _rules, matchAll: _all);
     final hits = runSmartFolder(notes, preview, nowUtc: ref.read(clockProvider)().toUtc(), tz: ref.watch(viewerTzProvider));
     final choices = <(String, SmartRule, String)>[
-      ('pinned', const PinnedRule(), NoteViewsStrings.ruleLabel(const PinnedRule())),
-      ('checklist', const ChecklistRule(), NoteViewsStrings.ruleLabel(const ChecklistRule())),
-      ('within7', const EditedWithinRule(7), NoteViewsStrings.ruleLabel(const EditedWithinRule(7))),
-      ('within30', const EditedWithinRule(30), NoteViewsStrings.ruleLabel(const EditedWithinRule(30))),
-      for (final tag in tags.take(8)) ('tag-${tag.id}', TagRule(tag.id), NoteViewsStrings.ruleLabel(TagRule(tag.id), tagName: tag.name)),
+      ('pinned', const PinnedRule(), context.l10n.smartRuleLabel(const PinnedRule())),
+      ('checklist', const ChecklistRule(), context.l10n.smartRuleLabel(const ChecklistRule())),
+      ('within7', const EditedWithinRule(7), context.l10n.smartRuleLabel(const EditedWithinRule(7))),
+      ('within30', const EditedWithinRule(30), context.l10n.smartRuleLabel(const EditedWithinRule(30))),
+      for (final tag in tags.take(8)) ('tag-${tag.id}', TagRule(tag.id), context.l10n.smartRuleLabel(TagRule(tag.id), tagName: tag.name)),
     ];
     Widget seg(String id, String label, bool on, VoidCallback tap) => Expanded(
           child: GestureDetector(
@@ -197,27 +198,27 @@ class _SmartFolderSheetState extends ConsumerState<_SmartFolderSheet> {
         padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s4, AppTokens.s5, MediaQuery.viewInsetsOf(context).bottom + AppTokens.s4),
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Semantics(header: true, child: Text(NoteViewsStrings.sheetTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
+            Semantics(header: true, child: Text(context.l10n.noteViewsSheetTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s3),
-            TextField(key: const Key('smart-name'), controller: _name, decoration: const InputDecoration(labelText: NoteViewsStrings.nameLabel, hintText: NoteViewsStrings.nameHint)),
+            TextField(key: const Key('smart-name'), controller: _name, decoration: InputDecoration(labelText: context.l10n.noteViewsNameLabel, hintText: context.l10n.noteViewsNameHint)),
             const SizedBox(height: AppTokens.s4),
-            Text(NoteViewsStrings.gatherHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+            Text(context.l10n.noteViewsGatherHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s2),
-            Row(children: [seg('all', NoteViewsStrings.modeAll, _all, () => setState(() => _all = true)), const SizedBox(width: AppTokens.s2), seg('any', NoteViewsStrings.modeAny, !_all, () => setState(() => _all = false))]),
+            Row(children: [seg('all', context.l10n.noteViewsModeAll, _all, () => setState(() => _all = true)), const SizedBox(width: AppTokens.s2), seg('any', context.l10n.noteViewsModeAny, !_all, () => setState(() => _all = false))]),
             const SizedBox(height: AppTokens.s4),
-            Text(NoteViewsStrings.rulesHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+            Text(context.l10n.noteViewsRulesHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s2),
             Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
               for (final (id, rule, label) in choices) _RuleChip(keyName: 'smart-rule-$id', label: label, on: _rules.contains(rule), onTap: () => _toggle(rule)),
             ]),
             const SizedBox(height: AppTokens.s3),
-            Semantics(liveRegion: true, child: Text(_rules.isEmpty ? NoteViewsStrings.pickRule : NoteViewsStrings.matches(hits.length), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700))),
+            Semantics(liveRegion: true, child: Text(_rules.isEmpty ? context.l10n.noteViewsPickRule : context.l10n.noteViewsMatches(hits.length), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700))),
             for (final h in hits.take(3)) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(h.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tSm))),
-            if (_failed) const Padding(padding: EdgeInsets.only(top: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: NoteViewsStrings.createFailed)),
+            if (_failed) Padding(padding: EdgeInsets.only(top: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: context.l10n.noteViewsCreateFailed)),
             const SizedBox(height: AppTokens.s4),
-            KeyedSubtree(key: const Key('smart-create'), child: PillButton(label: NoteViewsStrings.create, onTap: _rules.isEmpty ? null : _create)),
+            KeyedSubtree(key: const Key('smart-create'), child: PillButton(label: context.l10n.noteViewsCreate, onTap: _rules.isEmpty ? null : _create)),
             const SizedBox(height: AppTokens.s2),
-            PillButton(label: NoteViewsStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
+            PillButton(label: context.l10n.noteViewsCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
           ]),
         ),
       ),

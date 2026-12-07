@@ -26,9 +26,9 @@ import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
 import '../../data/providers/notes_providers.dart';
 import 'note_actions_sheet.dart';
-import 'note_actions_strings.dart';
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-NOTE-LIST (prototype: screens/03-notes/note-list.html).
 /// Trạng thái: default, loading (khung xương), empty (theo vai trò), error (thử lại), ngoại tuyến.
@@ -120,16 +120,16 @@ class _NotesPageState extends ConsumerState<_NotesView> {
       loading: () => const AppOpenSkeleton(), // lần đầu (chưa có dữ liệu trên máy): khung xương, chờ lâu thì giải thích
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: 'Chưa tải được ghi chú',
-        text: e is NotesLoadException ? e.message : 'Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.',
+        title: context.l10n.noteViewsErrorTitle,
+        text: e is NotesLoadException ? e.message : context.l10n.notesLoadErrorText,
         actions: [
           PillButton(
-            label: 'Thử lại',
+            label: context.l10n.noteViewsRetry,
             kind: BtnKind.tonal,
             leading: 'refresh',
             expand: false,
             onTap: () {
-              _toast('Đang thử lại…');
+              _toast(context.l10n.notesRetrying);
               ref.invalidate(notesProvider);
             },
           ),
@@ -140,25 +140,25 @@ class _NotesPageState extends ConsumerState<_NotesView> {
         if (all.isEmpty) {
           return StateBlock(
             art: const ToneArt(icon: 'notes', tone: NoteTone.neutral),
-            title: 'Chưa có ghi chú nào',
-            text: 'Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa.',
+            title: context.l10n.noteViewsEmptyTitle,
+            text: context.l10n.notesEmptyText,
             actions: [
               if (canEdit)
-                PillButton(label: 'Tạo ghi chú', leading: 'plus', expand: false, onTap: () => context.push('/notes/new'))
+                PillButton(label: context.l10n.notesCreate, leading: 'plus', expand: false, onTap: () => context.push('/notes/new'))
               else
-                Text('Bạn chỉ có quyền xem nên chưa thể tạo ghi chú.', textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+                Text(context.l10n.notesViewOnlyCreate, textAlign: TextAlign.center, style: ts(t.ink3, 14)),
             ],
           );
         }
         if (items.isEmpty) {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: AppTokens.s8, horizontal: AppTokens.s6),
-            child: Text('Không có ghi chú nào trong mục này.', textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+            child: Text(context.l10n.notesNoneInFilter, textAlign: TextAlign.center, style: ts(t.ink3, 14)),
           );
         }
         return Column(children: [
-          if (pins.isNotEmpty) ...[const SectionHeader('Đã ghim'), NoteList(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
-          if (filter != 'pin' && rest.isNotEmpty) ...[const SectionHeader('Ghi chú'), NoteList(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
+          if (pins.isNotEmpty) ...[SectionHeader(context.l10n.pinnedPinned), NoteList(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
+          if (filter != 'pin' && rest.isNotEmpty) ...[SectionHeader(context.l10n.notesTitle), NoteList(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n))],
         ]);
       },
     );
@@ -182,7 +182,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                   child: ListView(
                     padding: EdgeInsets.zero,
                     children: [
-                      const LargeTitle('Ghi chú'),
+                      LargeTitle(context.l10n.notesTitle),
                       if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
                       if (hasData) _PinnedLink(onTap: () => context.push('/notes/pinned')),
                       if (hasData) FilterChips(selected: filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
@@ -218,7 +218,7 @@ class _PinnedLink extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: PinnedStrings.title,
+      label: context.l10n.pinnedTitle,
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -230,7 +230,7 @@ class _PinnedLink extends StatelessWidget {
             child: Row(children: [
               AppIcon.sm('pin', color: t.accent),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: Text(PinnedStrings.title, style: ts(t.ink2, 14, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.pinnedTitle, style: ts(t.ink2, 14, w: FontWeight.w700))),
               AppIcon.sm('chevron_r', color: t.ink3),
             ]),
           ),
@@ -249,7 +249,7 @@ class _Fab extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: 'Tạo ghi chú',
+      label: context.l10n.notesCreate,
       child: GestureDetector(
         onTap: onTap,
         child: Container(

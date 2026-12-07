@@ -11,6 +11,7 @@ import '../../data/models/folder.dart';
 import '../../data/models/note_template.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/providers/templates_providers.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-NOTE-NEW — chọn nơi lưu và cách bắt đầu: ghi chú trống, checklist, ghi chú nhanh hoặc từ mẫu.
 /// Trạng thái: default, không có quyền (chỉ xem), ngoại tuyến (lưu trên máy), mẫu đang tải / lỗi / rỗng.
@@ -46,14 +47,14 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
           child: Row(children: [
             Semantics(
               button: true,
-              label: 'Đóng',
+              label: context.l10n.quickClose,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: _close,
                 child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink))),
               ),
             ),
-            Expanded(child: Text('Ghi chú mới', style: ts(t.ink, 17, w: FontWeight.w700))),
+            Expanded(child: Text(context.l10n.newNoteTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
           ]),
         );
 
@@ -61,58 +62,58 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
     if (!canEdit) {
       body = StateBlock(
         art: const ToneArt(icon: 'lock', tone: NoteTone.neutral),
-        title: 'Bạn chỉ có quyền xem',
-        text: 'Vai trò hiện tại của bạn ở Studio Hoa Mai chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.',
+        title: context.l10n.newNoteViewOnlyTitle,
+        text: context.l10n.newNoteViewOnlyText,
         actions: [
-          PillButton(label: 'Chuyển không gian làm việc', kind: BtnKind.tonal, leading: 'users', expand: false, onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Màn chuyển không gian sẽ có ở bước sau')))),
-          PillButton(label: 'Về danh sách', kind: BtnKind.text, expand: false, onTap: _close),
+          PillButton(label: context.l10n.notesSwitchWorkspace, kind: BtnKind.tonal, leading: 'users', expand: false, onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.notesSwitchSoon)))),
+          PillButton(label: context.l10n.quickBackToList, kind: BtnKind.text, expand: false, onTap: _close),
         ],
       );
     } else {
       body = Padding(
-        padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
+        padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const _Label('Lưu vào'),
+          _Label(context.l10n.newNoteSaveIn),
           Wrap(spacing: 8, runSpacing: 0, children: [
-            _Pick(label: 'Không thư mục', icon: 'notes', selected: _folder.isEmpty, onTap: () => setState(() => _folder = '')),
+            _Pick(label: context.l10n.noteActNoFolder, icon: 'notes', selected: _folder.isEmpty, onTap: () => setState(() => _folder = '')),
             for (final f in folders) _Pick(label: f.name, icon: 'folder', iconColor: palette[f.colorIndex % palette.length], selected: _folder == f.id, onTap: () => setState(() => _folder = f.id)),
           ]),
-          const _Label('Bắt đầu từ'),
+          _Label(context.l10n.newNoteStartFrom),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(child: _StartCard(title: 'Ghi chú trống', sub: 'Con trỏ nằm sẵn ở tiêu đề', icon: 'note', onTap: () => _start(kind: 'blank'))),
+            Expanded(child: _StartCard(title: context.l10n.newNoteBlank, sub: context.l10n.newNoteBlankSub, icon: 'note', onTap: () => _start(kind: 'blank'))),
             const SizedBox(width: AppTokens.s3),
-            Expanded(child: _StartCard(title: 'Checklist', sub: 'Tích khi xong từng mục', icon: 'checklist', onTap: () => _start(kind: 'checklist'))),
+            Expanded(child: _StartCard(title: context.l10n.newNoteChecklist, sub: context.l10n.newNoteChecklistSub, icon: 'checklist', onTap: () => _start(kind: 'checklist'))),
           ]),
           const SizedBox(height: AppTokens.s3),
           _WideCard(
-            title: 'Ghi chú nhanh',
-            sub: 'Gõ ngay, một chạm để lưu',
+            title: context.l10n.quickTitle,
+            sub: context.l10n.newNoteQuickSub,
             icon: 'sparkle',
             onTap: () => context.push('/notes/quick'),
           ),
           const SizedBox(height: AppTokens.s5),
           Row(children: [
-            const Expanded(child: _Label('Từ mẫu', top: 0)),
-            Container(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf), decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text('Mẫu', style: ts(t.info, 12, w: FontWeight.w700))),
+            Expanded(child: _Label(context.l10n.newNoteFromTemplate, top: 0)),
+            Container(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf), decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text(context.l10n.newNoteTemplateBadge, style: ts(t.info, 12, w: FontWeight.w700))),
           ]),
           const SizedBox(height: AppTokens.s2),
           templates.when(
             skipLoadingOnRefresh: false,
-            loading: () => Semantics(label: 'Đang tải mẫu', child: Wrap(spacing: 8, runSpacing: 8, children: [for (var i = 0; i < 4; i++) Container(width: 110, height: AppTokens.touch, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)))])),
+            loading: () => Semantics(label: context.l10n.newNoteTemplatesLoading, child: Wrap(spacing: 8, runSpacing: 8, children: [for (var i = 0; i < 4; i++) Container(width: 110, height: AppTokens.touch, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)))])),
             error: (e, _) => Row(children: [
-              Expanded(child: Text('Chưa tải được mẫu.', style: ts(t.ink3, 14))),
-              PillButton(label: 'Thử lại', kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: () => ref.invalidate(templatesProvider)),
+              Expanded(child: Text(context.l10n.newNoteTemplatesError, style: ts(t.ink3, 14))),
+              PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: () => ref.invalidate(templatesProvider)),
             ]),
             data: (list) => Wrap(spacing: 8, runSpacing: 8, children: [
               for (final tp in list.where((x) => !x.custom).take(4)) _TplChip(template: tp, color: palette[tp.colorIndex % palette.length], onTap: () => _start(kind: 'template', template: tp.id)),
-              _TplChip(label: 'Xem tất cả mẫu', icon: 'template', onTap: () => context.push('/notes/templates')),
+              _TplChip(label: context.l10n.newNoteSeeAll, icon: 'template', onTap: () => context.push('/notes/templates')),
             ]),
           ),
           const SizedBox(height: AppTokens.s5),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             AppIcon.sm('info', color: t.ink3),
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: Text('Thoát khi chưa gõ gì thì ghi chú trống không được lưu.', style: ts(t.ink3, 12, h: 1.5))),
+            Expanded(child: Text(context.l10n.newNoteExitHint, style: ts(t.ink3, 12, h: 1.5))),
           ]),
         ]),
       );
@@ -132,7 +133,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 AppIcon.sm('cloud_off', color: t.warn),
                 const SizedBox(width: AppTokens.s2),
-                Expanded(child: Text('Ngoại tuyến — ghi chú lưu trên máy, đồng bộ khi có mạng', style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+                Expanded(child: Text(context.l10n.newNoteOffline, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
               ]),
             ),
           Expanded(child: SingleChildScrollView(child: body)),

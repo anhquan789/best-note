@@ -8,8 +8,8 @@ import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_scaffold.dart';
 import '../../data/providers/note_views_providers.dart';
-import 'note_views_strings.dart';
 import 'widgets/note_row.dart';
+import '../../l10n/l10n.dart';
 
 /// Kết quả của một thư mục thông minh (SCR-NOTE-SMART): các ghi chú khớp, mới sửa trước. Ghi chú khóa vẫn che xem trước như ở danh sách.
 class SmartFolderResultPage extends ConsumerWidget {
@@ -26,22 +26,22 @@ class SmartFolderResultPage extends ConsumerWidget {
       body = StateBlock(
         key: const Key('smart-result-missing'),
         art: const ToneArt(icon: 'filter', tone: NoteTone.neutral),
-        title: NoteViewsStrings.missingTitle,
-        text: NoteViewsStrings.missingText,
-        actions: [PillButton(label: NoteViewsStrings.backToList, kind: BtnKind.tonal, expand: false, onTap: () => context.go('/notes/smart'))],
+        title: context.l10n.noteViewsMissingTitle,
+        text: context.l10n.noteViewsMissingText,
+        actions: [PillButton(label: context.l10n.noteViewsBackToList, kind: BtnKind.tonal, expand: false, onTap: () => context.go('/notes/smart'))],
       );
     } else {
       body = result.when(
         loading: () => const NotesSkeleton(),
-        error: (_, _) => StateBlock(art: const ToneArt(icon: 'alert', tone: NoteTone.danger), title: NoteViewsStrings.errorTitle, text: '', actions: [PillButton(label: NoteViewsStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(smartFolderNotesProvider(folderId)))]),
+        error: (_, _) => StateBlock(art: const ToneArt(icon: 'alert', tone: NoteTone.danger), title: context.l10n.noteViewsErrorTitle, text: '', actions: [PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(smartFolderNotesProvider(folderId)))]),
         data: (notes) => notes.isEmpty
-            ? const KeyedSubtree(key: Key('smart-result-empty'), child: StateBlock(art: ToneArt(icon: 'notes', tone: NoteTone.neutral), title: NoteViewsStrings.resultEmptyTitle, text: NoteViewsStrings.resultEmptyText))
+            ? KeyedSubtree(key: Key('smart-result-empty'), child: StateBlock(art: ToneArt(icon: 'notes', tone: NoteTone.neutral), title: context.l10n.noteViewsResultEmptyTitle, text: context.l10n.noteViewsResultEmptyText))
             : NoteList(notes: notes, onOpen: (n) => context.push('/notes/edit/${n.id}')),
       );
     }
     return Scaffold(
       backgroundColor: t.bg,
-      body: SubpageScaffold(title: folder?.name ?? NoteViewsStrings.smartTitle, backLabel: NoteViewsStrings.back, fallbackRoute: '/notes/smart', children: [body]),
+      body: SubpageScaffold(title: folder?.name ?? context.l10n.noteViewsSmartTitle, backLabel: context.l10n.noteViewsBack, fallbackRoute: '/notes/smart', children: [body]),
     );
   }
 }

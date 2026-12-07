@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../data/models/note.dart';
-import '../note_actions_strings.dart';
+import '../../../l10n/l10n.dart';
 
 const _lh = 1.45;
 
@@ -55,7 +55,7 @@ class NoteRow extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: note.locked ? NoteActionStrings.lockedLabel(note.title) : note.title,
+      label: note.locked ? context.l10n.noteActLockedLabel(note.title) : note.title,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -102,14 +102,14 @@ class NoteRow extends StatelessWidget {
                         if (note.pinned) ...[const SizedBox(width: AppTokens.s1h), AppIcon.sm('pin', color: t.ink)],
                         const SizedBox(width: AppTokens.s1h),
                         Text(note.time, style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
-                        if (onActions != null) _MoreButton(label: NoteActionStrings.semanticsMore(note.title), onTap: onActions!),
+                        if (onActions != null) _MoreButton(label: context.l10n.noteActSemanticsMore(note.title), onTap: onActions!),
                       ],
                     ),
                     if (note.locked && note.preview.isEmpty)
                       Row(key: Key('note-locked-${note.id}'), children: [
                         AppIcon.sm('lock', color: t.ink3),
                         const SizedBox(width: AppTokens.s1),
-                        Text(NoteActionStrings.lockedPreview, style: TextStyle(color: t.ink3, fontSize: 14, height: _lh)),
+                        Text(context.l10n.noteActLockedPreview, style: TextStyle(color: t.ink3, fontSize: 14, height: _lh)),
                       ])
                     else
                       Text(note.preview,

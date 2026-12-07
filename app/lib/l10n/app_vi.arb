@@ -60,5 +60,410 @@
         "type": "String"
       }
     }
+  },
+  "noteActPin": "Ghim",
+  "noteActUnpin": "Bỏ ghim",
+  "noteActPinSub": "Chỉ bạn thấy ghim này",
+  "noteActMoveFolder": "Di chuyển vào thư mục",
+  "noteActNoFolder": "Không thư mục",
+  "noteActAddTags": "Gắn thẻ",
+  "noteActNoTags": "Chưa có thẻ",
+  "noteActLockedPreview": "Ghi chú đã khóa",
+  "noteActStyle": "Màu và biểu tượng",
+  "noteActStyleSub": "Hiện ở danh sách và thẻ ghi chú",
+  "noteActDuplicate": "Nhân đôi",
+  "noteActDuplicateSub": "Tạo bản sao để sửa riêng",
+  "noteActDelete": "Xóa",
+  "noteActDeleteSub": "Vào thùng rác, hoàn tác được",
+  "noteActLockedHint": "Bạn chỉ có quyền xem nên Di chuyển, Gắn thẻ, Nhân đôi và Xóa bị khóa. Ghim vẫn dùng được.",
+  "noteActTagsTitle": "Gắn thẻ",
+  "noteActFolderTitle": "Di chuyển vào thư mục",
+  "noteActDone": "Xong",
+  "noteActUndo": "Hoàn tác",
+  "noteActToastPinned": "Đã ghim — chỉ bạn thấy",
+  "noteActToastUnpinned": "Đã bỏ ghim",
+  "noteActToastPinLimit": "Đã ghim đủ 5 ghi chú. Bỏ ghim một ghi chú để ghim thêm.",
+  "noteActToastOutOfFolder": "Đã chuyển ra ngoài thư mục",
+  "noteActToastTags": "Đã cập nhật thẻ",
+  "noteActToastDuplicated": "Đã nhân đôi ghi chú",
+  "noteActToastTrashed": "Đã chuyển vào thùng rác",
+  "noteActToastFailed": "Chưa thực hiện được. Thử lại sau.",
+  "noteActLockedLabel": "{title}, đã khóa",
+  "@noteActLockedLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noteActToastMoved": "Đã chuyển vào “{folder}”",
+  "@noteActToastMoved": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "noteActSemanticsMore": "Thao tác ghi chú: {title}",
+  "@noteActSemanticsMore": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noteActSemanticsLocked": "{label} (bị khóa vì chỉ có quyền xem)",
+  "@noteActSemanticsLocked": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "pinnedTitle": "Ghim và Gần đây",
+  "pinnedBack": "Quay lại",
+  "pinnedPinned": "Đã ghim",
+  "pinnedRecent": "Mở gần đây",
+  "pinnedAll": "Tất cả ghi chú",
+  "pinnedNonePinned": "Chưa ghim ghi chú nào.",
+  "pinnedHint": "Chạm biểu tượng ghim trên thẻ để ghim hoặc bỏ ghim. Ghim tối đa 5 ghi chú.",
+  "pinnedEmptyTitle": "Chưa có ghi chú nào gần đây",
+  "pinnedEmptyText": "Các ghi chú bạn mở sẽ hiện ở đây để quay lại nhanh.",
+  "pinnedEmptyAction": "Về danh sách",
+  "pinnedToastPinned": "Đã ghim",
+  "pinnedErrorTitle": "Chưa tải được ghi chú",
+  "pinnedRetry": "Thử lại",
+  "pinnedOpenLabel": "Mở ghi chú {title}",
+  "@pinnedOpenLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "quickTitle": "Ghi chú nhanh",
+  "quickClose": "Đóng",
+  "quickCloseKept": "Đã giữ nội dung cho lần sau",
+  "quickExpand": "Mở rộng",
+  "quickOffline": "Ngoại tuyến — lưu trên máy, đồng bộ khi có mạng",
+  "quickHint": "Gõ ý tưởng, địa chỉ, lời nhắc…",
+  "quickField": "Nội dung ghi chú nhanh",
+  "quickFolderChip": "Ghi chú nhanh",
+  "quickSaving": "Đang lưu…",
+  "quickSaved": "Đã lưu tự động",
+  "quickTask": "☐ Công việc",
+  "quickTime": "Giờ",
+  "quickDate": "Ngày",
+  "quickBullet": "• Gạch đầu dòng",
+  "quickClear": "Xóa nội dung",
+  "quickCleared": "Đã xóa nội dung",
+  "quickSave": "Lưu",
+  "quickSaveFailed": "Chưa lưu được. Nội dung vẫn được giữ.",
+  "quickDoneTitle": "Đã lưu",
+  "quickDoneToast": "Đã lưu ghi chú nhanh",
+  "quickSyncLater": "Sẽ đồng bộ khi có mạng.",
+  "quickAgain": "Ghi thêm",
+  "quickOpenNote": "Mở ghi chú để sửa tiếp",
+  "quickFinish": "Xong",
+  "quickBlockedTitle": "Không gian này chỉ cho xem",
+  "quickBlockedText": "Bạn chỉ có quyền xem nên chưa thể ghi nhanh. Hãy nhờ quản trị viên cấp quyền sửa.",
+  "quickBackToList": "Về danh sách",
+  "quickStats": "{chars} ký tự · {words} từ",
+  "@quickStats": {
+    "placeholders": {
+      "chars": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "quickSavedIn": "“{first}”",
+  "@quickSavedIn": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      }
+    }
+  },
+  "noteStyleTitle": "Màu và biểu tượng",
+  "noteStyleBack": "Quay lại",
+  "noteStyleColorSection": "Màu",
+  "noteStyleIconSection": "Biểu tượng",
+  "noteStyleReset": "Đặt lại",
+  "noteStyleApply": "Áp dụng",
+  "noteStyleHint": "Màu và biểu tượng hiện ở danh sách và thẻ ghi chú. Màu hiển thị đúng ở giao diện sáng và tối.",
+  "noteStyleApplied": "Đã cập nhật màu và biểu tượng",
+  "noteStyleFailed": "Không lưu được. Thử lại sau.",
+  "noteStyleNotFoundTitle": "Không tìm thấy ghi chú",
+  "noteStyleNotFoundText": "Ghi chú có thể đã bị xóa hoặc chuyển vào thùng rác.",
+  "noteStyleLoadError": "Không mở được ghi chú",
+  "noteStyleRetry": "Thử lại",
+  "noteStyleNoPermission": "Chỉ người chỉnh sửa trở lên mới đổi được màu và biểu tượng.",
+  "noteViewsBack": "Quay lại",
+  "noteViewsRetry": "Thử lại",
+  "noteViewsErrorTitle": "Chưa tải được ghi chú",
+  "noteViewsLocked": "Ghi chú đã khóa",
+  "noteViewsGalleryTitle": "Chế độ thư viện",
+  "noteViewsListView": "Dạng danh sách",
+  "noteViewsGalleryView": "Dạng thư viện",
+  "noteViewsSortLabel": "Sắp xếp",
+  "noteViewsEmptyTitle": "Chưa có ghi chú nào",
+  "noteViewsEmptyText": "Ghi chú bạn tạo sẽ hiện ở đây dưới dạng thẻ.",
+  "noteViewsSmartTitle": "Thư mục thông minh",
+  "noteViewsSmartLead": "Thư mục thông minh tự cập nhật theo điều kiện. Ghi chú không bị chuyển đi, chỉ được gom để xem.",
+  "noteViewsSmartNew": "Tạo thư mục thông minh",
+  "noteViewsSmartEmptyTitle": "Chưa có thư mục thông minh",
+  "noteViewsSmartEmptyText": "Tạo thư mục để gom ghi chú theo thẻ, việc cần làm, ngày sửa…",
+  "noteViewsSheetTitle": "Thư mục thông minh mới",
+  "noteViewsNameLabel": "Tên",
+  "noteViewsNameHint": "Ví dụ: Việc cần làm",
+  "noteViewsGatherHead": "Gom các ghi chú thỏa",
+  "noteViewsModeAll": "Tất cả điều kiện",
+  "noteViewsModeAny": "Một trong các điều kiện",
+  "noteViewsRulesHead": "Điều kiện",
+  "noteViewsPickRule": "Chọn ít nhất một điều kiện",
+  "noteViewsCancel": "Hủy",
+  "noteViewsCreate": "Tạo thư mục",
+  "noteViewsDeleteText": "Chỉ xóa thư mục thông minh. Ghi chú vẫn còn nguyên.",
+  "noteViewsDelete": "Xóa",
+  "noteViewsResultEmptyTitle": "Chưa có ghi chú nào khớp",
+  "noteViewsResultEmptyText": "Khi có ghi chú thỏa điều kiện, chúng sẽ hiện ở đây.",
+  "noteViewsMissingTitle": "Không tìm thấy thư mục này",
+  "noteViewsMissingText": "Thư mục thông minh có thể đã bị xóa.",
+  "noteViewsBackToList": "Về danh sách",
+  "noteViewsCreateFailed": "Chưa tạo được thư mục. Hãy kiểm tra lại tên và điều kiện.",
+  "noteViewsPinned": "{title}, đã ghim",
+  "@noteViewsPinned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noteViewsMatches": "{n} ghi chú khớp",
+  "@noteViewsMatches": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "noteViewsCreated": "Đã tạo “{name}”",
+  "@noteViewsCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noteViewsDeleteTitle": "Xóa “{name}”?",
+  "@noteViewsDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noteViewsDeleteLabel": "Xóa thư mục {name}",
+  "@noteViewsDeleteLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pinnedPinLabel": "Ghim {title}",
+  "@pinnedPinLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pinnedUnpinLabel": "Bỏ ghim {title}",
+  "@pinnedUnpinLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noteStyleColor0": "Xanh dương",
+  "noteStyleColor1": "Xanh lá",
+  "noteStyleColor2": "Cam",
+  "noteStyleColor3": "Hồng",
+  "noteStyleColor4": "Tím",
+  "noteStyleColor5": "Vàng",
+  "noteStyleColor6": "Đỏ",
+  "noteStyleColor7": "Xám",
+  "noteStyleColorLabel": "Màu {name}",
+  "@noteStyleColorLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noteStyleIconNote": "Ghi chú",
+  "noteStyleIconStar": "Ngôi sao",
+  "noteStyleIconFolder": "Thư mục",
+  "noteStyleIconTag": "Thẻ",
+  "noteStyleIconSparkle": "Lấp lánh",
+  "noteStyleIconCalendar": "Lịch",
+  "noteStyleIconChecklist": "Danh sách việc",
+  "noteStyleIconFlag": "Cờ",
+  "noteStyleIconMapPin": "Địa điểm",
+  "noteStyleIconMail": "Thư",
+  "noteStyleIconImage": "Ảnh",
+  "noteStyleIconGlobe": "Địa cầu",
+  "noteStyleIconLabel": "Biểu tượng {name}",
+  "@noteStyleIconLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noteViewsSortedBy": "Sắp theo: {name}",
+  "@noteViewsSortedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noteViewsSortEdited": "Ngày sửa",
+  "noteViewsSortName": "Tên (A–Z)",
+  "noteViewsGroupToday": "Hôm nay",
+  "noteViewsGroupWeek": "7 ngày qua",
+  "noteViewsGroupOlder": "Cũ hơn",
+  "noteViewsGroupAll": "Tất cả",
+  "noteViewsRuleTag": "Thẻ",
+  "noteViewsRulePinned": "Đã ghim",
+  "noteViewsRuleChecklist": "Có checklist",
+  "noteViewsRuleEditedWithin": "Sửa trong {days} ngày",
+  "@noteViewsRuleEditedWithin": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "noteViewsRuleEditedBetween": "Sửa từ {from} đến {to}",
+  "@noteViewsRuleEditedBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "notesLoadErrorText": "Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.",
+  "notesRetrying": "Đang thử lại…",
+  "notesEmptyText": "Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa.",
+  "notesCreate": "Tạo ghi chú",
+  "notesViewOnlyCreate": "Bạn chỉ có quyền xem nên chưa thể tạo ghi chú.",
+  "notesNoneInFilter": "Không có ghi chú nào trong mục này.",
+  "notesTitle": "Ghi chú",
+  "newNoteTitle": "Ghi chú mới",
+  "newNoteViewOnlyTitle": "Bạn chỉ có quyền xem",
+  "newNoteViewOnlyText": "Vai trò hiện tại của bạn ở Studio Hoa Mai chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.",
+  "notesSwitchWorkspace": "Chuyển không gian làm việc",
+  "notesSwitchSoon": "Màn chuyển không gian sẽ có ở bước sau",
+  "newNoteSaveIn": "Lưu vào",
+  "newNoteStartFrom": "Bắt đầu từ",
+  "newNoteBlank": "Ghi chú trống",
+  "newNoteBlankSub": "Con trỏ nằm sẵn ở tiêu đề",
+  "newNoteChecklist": "Checklist",
+  "newNoteChecklistSub": "Tích khi xong từng mục",
+  "newNoteQuickSub": "Gõ ngay, một chạm để lưu",
+  "newNoteFromTemplate": "Từ mẫu",
+  "newNoteTemplateBadge": "Mẫu",
+  "newNoteTemplatesLoading": "Đang tải mẫu",
+  "newNoteTemplatesError": "Chưa tải được mẫu.",
+  "newNoteSeeAll": "Xem tất cả mẫu",
+  "newNoteExitHint": "Thoát khi chưa gõ gì thì ghi chú trống không được lưu.",
+  "newNoteOffline": "Ngoại tuyến — ghi chú lưu trên máy, đồng bộ khi có mạng",
+  "tplSaveAs": "Lưu thành mẫu",
+  "tplNameHint": "Ví dụ: Họp 1-1 với khách",
+  "tplRenameTitle": "Đổi tên mẫu",
+  "tplRenamed": "Đã đổi tên mẫu",
+  "tplLoadError": "Chưa tải được mẫu",
+  "tplLoadErrorText": "Thử lại khi có mạng.",
+  "tplEmptyTitle": "Chưa có mẫu nào",
+  "tplEmptyText": "Lưu một ghi chú hay dùng thành mẫu để cả không gian làm việc dùng lại.",
+  "tplHint": "Vuốt ngang để xem trước. Mẫu sinh ra ghi chú mới, bạn sửa tự do.",
+  "tplPrev": "Mẫu trước",
+  "tplNext": "Mẫu sau",
+  "tplTitle": "Mẫu ghi chú",
+  "tplOffline": "Ngoại tuyến — dùng được các mẫu đã tải",
+  "tplUse": "Dùng mẫu này",
+  "tplTeam": "Mẫu của team",
+  "tplBuiltin": "Mẫu có sẵn",
+  "tplRename": "Đổi tên",
+  "tplDelete": "Xóa mẫu",
+  "tplNameLabel": "Tên mẫu",
+  "tplSave": "Lưu mẫu",
+  "notesSearch": "Tìm kiếm",
+  "notesNotifications": "Thông báo",
+  "notesMore": "Thêm",
+  "notesMenuFolders": "Thư mục",
+  "notesMenuTrash": "Thùng rác",
+  "notesMenuMembers": "Thành viên",
+  "notesSoon": "Màn này sẽ có ở bước sau",
+  "notesOffline": "Ngoại tuyến",
+  "notesSynced": "Đã đồng bộ",
+  "notesGridView": "Dạng lưới",
+  "tplSaveNote": "Mẫu mới lấy nội dung của mẫu “{name}” và dùng chung cho cả không gian làm việc.",
+  "@tplSaveNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tplSaved": "Đã lưu mẫu “{name}”",
+  "@tplSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tplDeleted": "Đã xóa mẫu “{name}”",
+  "@tplDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tplActions": "Thao tác mẫu {name}",
+  "@tplActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notesCount": "{n} ghi chú",
+  "@notesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notesClearFilter": "Bỏ lọc #{label}",
+  "@notesClearFilter": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   }
 }
