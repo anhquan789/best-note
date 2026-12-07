@@ -24,6 +24,10 @@ List<String> hardcodedStrings(String src) {
 /// Ngoại lệ có chủ đích: dữ liệu mặc định được tạo ra (không phải chữ giao diện). Mỗi mục kèm lý do.
 const _allowed = {
   'quick_note_logic.dart': 'tên mặc định của ghi chú nhanh được LƯU vào dữ liệu (không phải chữ giao diện)',
+  'merge_lab_page.dart': 'nội dung ghi chú mẫu của màn thử gộp là dữ liệu minh họa, không phải chữ giao diện',
+  'settings_page.dart': 'tên ngôn ngữ viết bằng chính ngôn ngữ đó (Tiếng Việt, English, 日本語) để người dùng nhận ra khi đang lạc ngôn ngữ',
+  'language_page.dart': 'tên ngôn ngữ viết bằng chính ngôn ngữ đó, như trên',
+  'setup_page.dart': 'tên ngôn ngữ viết bằng chính ngôn ngữ đó, như trên',
   'repeat_text.dart': 'câu mô tả luật lặp đã có đủ vi/en/ja qua pick() theo ngôn ngữ của CalendarLabels (không có BuildContext); gộp vào ARB ở lát sau',
 };
 
@@ -51,5 +55,15 @@ void main() {
   }
   for (final gone in ['lib/core/widgets/share_strings.dart', 'lib/core/widgets/link_share_strings.dart', 'lib/features/plans/plan_strings.dart', 'lib/features/notifications/notifications_strings.dart']) {
     test('lớp chuỗi cũ $gone đã bỏ (chữ nằm trong ARB)', () => expect(File(gone).existsSync(), isFalse));
+  }
+
+  // WP-18 lát 3 (phần Cài đặt, đợt 1): các màn đã chuyển và ba lớp chuỗi cũ đã bỏ. Phần còn lại của Cài đặt chuyển ở PR sau.
+  const settingsDone = ['about_page', 'account_page', 'app_lock_page', 'appearance_page', 'calendar_settings_page', 'ime_lab_page', 'merge_lab_page', 'notification_settings_page', 'reach_page', 'region_page', 'setup_page', 'settings_page', 'storage_page', 'sync_settings_page', 'text_size_page', 'usage_page', 'whats_new_page', 'language_page'];
+  for (final name in settingsDone) {
+    if (_allowed.containsKey('$name.dart')) continue;
+    test('lib/features/settings/$name.dart không còn chuỗi cứng', () => expect(hardcodedStrings(File('lib/features/settings/$name.dart').readAsStringSync()), isEmpty));
+  }
+  for (final gone in ['settings_strings', 'settings_reach_strings', 'edit_sim_strings']) {
+    test('lớp chuỗi cũ settings/$gone.dart đã bỏ', () => expect(File('lib/features/settings/$gone.dart').existsSync(), isFalse));
   }
 }
