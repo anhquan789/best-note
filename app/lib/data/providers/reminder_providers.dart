@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/state/app_state.dart';
 import '../fake/fake_reminder_permission_service.dart';
 import '../fake/fake_reminder_scheduler.dart';
+import '../../l10n/app_localizations.dart';
 import '../models/calendar_event.dart';
 import '../reminders/reminder_coordinator.dart';
 import '../reminders/reminder_permission.dart';
@@ -48,11 +49,12 @@ final reminderAutoSyncProvider = Provider<void>((ref) {
     final data = v.asData?.value, coordinator = ref.read(reminderCoordinatorProvider);
     if (data == null || coordinator == null) return;
     // Lỗi của bộ lập lịch không được làm hỏng lịch: coordinator đã gom lỗi từng lần nhắc, đây chặn thêm lỗi bất ngờ.
-    unawaited(coordinator.sync(data.events, tasks: tasks, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider), prefs: ref.read(notificationPrefsProvider), hiddenNoteIds: _hiddenNoteIds(ref.read(noteLockSettingsProvider))).then<void>((_) {}, onError: (Object _) {}));
+    unawaited(coordinator.sync(data.events, tasks: tasks, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider), prefs: ref.read(notificationPrefsProvider), hiddenNoteIds: _hiddenNoteIds(ref.read(noteLockSettingsProvider)), l10n: lookupAppLocalizations(ref.read(localeProvider))).then<void>((_) {}, onError: (Object _) {}));
   }
 
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.
   ref.watch(noteLockSettingsProvider); // khóa/mở khóa ghi chú thì lập lịch lại để che/hiện nội dung nhắc
+  ref.watch(localeProvider); // đổi ngôn ngữ thì lập lịch lại để nội dung thông báo theo ngôn ngữ mới
   ref.watch(notificationPrefsProvider); // đổi giờ yên lặng/loại nhắc thì lập lịch lại
   run(ref.watch(calendarProvider), ref.watch(tasksProvider).asData?.value.tasks ?? const []);
 }, dependencies: [calendarProvider, tasksProvider]);

@@ -1,3 +1,5 @@
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
 // Hộp thông báo (SCR-NOTIF-LIST, Gói WP-11 lát 2). Logic thuần.
 import '../../core/utils/zoned_time.dart';
 import 'notification_prefs.dart';
@@ -59,8 +61,10 @@ Map<InboxDay, List<InboxItem>> groupInbox(List<InboxItem> items, {required DateT
 List<InboxItem> visibleFor(List<InboxItem> items, NotificationPrefs prefs) => [for (final e in items) if (prefs.isOn(e.kind)) e];
 
 /// Nội dung được phép hiển thị: mục bị ẩn chỉ trả câu bảo vệ, không trả nội dung gốc.
-({String title, String body}) displayText(InboxItem item) {
+/// Câu bảo vệ theo ngôn ngữ [l10n] (không truyền thì tiếng Việt, như mọi nơi không có delegate).
+({String title, String body}) displayText(InboxItem item, [AppLocalizations? l10n]) {
   if (!item.hidden) return (title: item.title, body: item.body);
-  if (item.lockedNote) return (title: 'Ghi chú này đang khóa', body: 'Nội dung được ẩn khỏi thông báo để bảo vệ ghi chú. Mở khóa ghi chú để xem.');
-  return (title: 'Bạn không còn quyền xem mục này', body: 'Nội dung đã được ẩn để bảo vệ không gian làm việc. Liên hệ quản trị viên nếu bạn cần xem lại.');
+  final l = l10n ?? viLocalizations();
+  if (item.lockedNote) return (title: l.inboxLockedNoteTitle, body: l.inboxLockedNoteBody);
+  return (title: l.inboxNoAccessTitle, body: l.inboxNoAccessBody);
 }

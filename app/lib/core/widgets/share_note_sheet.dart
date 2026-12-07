@@ -13,7 +13,7 @@ import 'state_block.dart';
 import '../../data/models/share_link.dart';
 import '../../data/providers/share_providers.dart';
 import '../../data/repositories/share_repository.dart';
-import 'share_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SHARE-NOTE — sheet chia sẻ ghi chú: liên kết thành viên (mở theo vai trò của từng người, không cấp thêm quyền)
 /// hoặc liên kết công khai (chỉ chủ/quản trị viên bật, có xác nhận). Sao chép liên kết; "Gửi…" chờ bảng chia sẻ của hệ điều hành.
@@ -72,7 +72,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     await Clipboard.setData(ClipboardData(text: link.url(host)));
     if (!mounted) return;
     setState(() => _copied = true);
-    _toast(ShareStrings.copiedToast);
+    _toast(context.l10n.shareCopiedToast);
     _copyTimer?.cancel();
     _copyTimer = Timer(const Duration(seconds: 2), () {
       if (mounted) setState(() => _copied = false);
@@ -103,19 +103,19 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
         key: const Key('share-unavailable'),
         child: StateBlock(
           art: const ToneArt(icon: 'link', tone: NoteTone.neutral),
-          title: ShareStrings.sheetTitle,
-          text: ShareStrings.unavailableText,
-          actions: [PillButton(label: ShareStrings.close, kind: BtnKind.tonal, expand: false, onTap: () => Navigator.of(context).pop())],
+          title: context.l10n.shareSheetTitle,
+          text: context.l10n.shareUnavailableText,
+          actions: [PillButton(label: context.l10n.shareClose, kind: BtnKind.tonal, expand: false, onTap: () => Navigator.of(context).pop())],
         ),
       );
     } else if (share.isLoading && !share.hasValue) {
-      body = Semantics(label: ShareStrings.loading, child: const Padding(padding: EdgeInsets.symmetric(vertical: 24), child: Center(child: CircularProgressIndicator())));
+      body = Semantics(label: context.l10n.shareLoading, child: const Padding(padding: EdgeInsets.symmetric(vertical: 24), child: Center(child: CircularProgressIndicator())));
     } else if (share.hasError && !share.hasValue) {
       body = StateBlock(
         art: const ToneArt(icon: 'cloud_off', tone: NoteTone.warn),
-        title: ShareStrings.sheetTitle,
+        title: context.l10n.shareSheetTitle,
         text: '${share.error}',
-        actions: [PillButton(label: ShareStrings.retry, expand: false, onTap: () => ref.invalidate(shareProvider(widget.noteId)))],
+        actions: [PillButton(label: context.l10n.shareRetry, expand: false, onTap: () => ref.invalidate(shareProvider(widget.noteId)))],
       );
     } else {
       final s = share.requireValue;
@@ -123,9 +123,9 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
         final trash = s.blocked == ShareBlock.trash;
         body = StateBlock(
           art: ToneArt(icon: trash ? 'trash' : 'lock', tone: NoteTone.neutral),
-          title: trash ? ShareStrings.trashTitle : ShareStrings.noAccessTitle,
-          text: trash ? ShareStrings.trashText : ShareStrings.noAccessText,
-          actions: [PillButton(label: ShareStrings.close, kind: BtnKind.tonal, expand: false, onTap: () => Navigator.of(context).pop())],
+          title: trash ? context.l10n.shareTrashTitle : context.l10n.shareNoAccessTitle,
+          text: trash ? context.l10n.shareTrashText : context.l10n.shareNoAccessText,
+          actions: [PillButton(label: context.l10n.shareClose, kind: BtnKind.tonal, expand: false, onTap: () => Navigator.of(context).pop())],
         );
       } else {
         final noLink = s.member == null && offline;
@@ -134,14 +134,14 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
         final canPublic = role.canAdmin;
         body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _ObjectCard(title: widget.title),
-          if (noLink) const NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: ShareStrings.offlineNoLink) else if (offline) const NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: ShareStrings.offlineHasLink),
+          if (noLink) NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.shareOfflineNoLink) else if (offline) NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.shareOfflineHasLink),
           if (offline) const SizedBox(height: 12),
-          _Section(ShareStrings.whoCanOpen),
+          _Section(context.l10n.shareWhoCanOpen),
           _Option(
             selected: !isPub,
             icon: 'users',
-            title: ShareStrings.members(workspace),
-            text: ShareStrings.membersText,
+            title: context.l10n.shareMembers(workspace),
+            text: context.l10n.shareMembersText,
             onTap: () {
               if (isPub && !_busy) _run(ref.read(shareProvider(widget.noteId).notifier).disablePublic);
               setState(() => _warn = false);
@@ -152,11 +152,11 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
             locked: !canPublic,
             disabled: offline,
             icon: 'globe',
-            title: ShareStrings.publicOption,
-            text: canPublic ? ShareStrings.publicOptionText : ShareStrings.adminOnly,
+            title: context.l10n.sharePublicOption,
+            text: canPublic ? context.l10n.sharePublicOptionText : context.l10n.shareAdminOnly,
             onTap: () {
-              if (!canPublic) return _toast(ShareStrings.adminOnly);
-              if (offline) return _toast(ShareStrings.needNetPublic);
+              if (!canPublic) return _toast(context.l10n.shareAdminOnly);
+              if (offline) return _toast(context.l10n.shareNeedNetPublic);
               if (!isPub) setState(() => _warn = true);
             },
           ),
@@ -166,14 +166,14 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Semantics(liveRegion: true, child: Text(ShareStrings.warnTitle, style: ts(t.warn, 16, w: FontWeight.w800))),
+                Semantics(liveRegion: true, child: Text(context.l10n.shareWarnTitle, style: ts(t.warn, 16, w: FontWeight.w800))),
                 const SizedBox(height: 8),
-                Text(ShareStrings.warnText, style: ts(t.ink, 14, h: 1.4)),
+                Text(context.l10n.shareWarnText, style: ts(t.ink, 14, h: 1.4)),
                 const SizedBox(height: 12),
                 Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 8, children: [
-                  PillButton(label: ShareStrings.cancel, kind: BtnKind.text, expand: false, onTap: () => setState(() => _warn = false)),
+                  PillButton(label: context.l10n.shareCancel, kind: BtnKind.text, expand: false, onTap: () => setState(() => _warn = false)),
                   PillButton(
-                    label: ShareStrings.warnYes,
+                    label: context.l10n.shareWarnYes,
                     expand: false,
                     small: true,
                     onTap: _busy
@@ -188,20 +188,20 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
             ),
           const SizedBox(height: 12),
           if (!isPub) _MemberPerm(preview: _preview, workspace: workspace, onPick: (r) => setState(() => _preview = r)) else _PublicPerm(onOff: _busy ? null : () => _run(ref.read(shareProvider(widget.noteId).notifier).disablePublic)),
-          _Section(ShareStrings.link),
+          _Section(context.l10n.shareLink),
           _LinkBox(link: active, host: host, noLink: noLink, flash: _copied),
           if (!noLink) ...[
             const SizedBox(height: 8),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               AppIcon.sm('lock', color: t.ink3),
               const SizedBox(width: 8),
-              Expanded(child: Text(ShareStrings.anatomy, style: ts(t.ink3, 12, h: 1.4))),
+              Expanded(child: Text(context.l10n.shareAnatomy, style: ts(t.ink3, 12, h: 1.4))),
             ]),
           ],
           const SizedBox(height: 12),
-          PillButton(label: _copied ? ShareStrings.copied : ShareStrings.copy, kind: BtnKind.tonal, leading: _copied ? 'check' : 'copy', onTap: noLink || active == null ? null : () => _copy(active)),
+          PillButton(label: _copied ? context.l10n.shareCopied : context.l10n.shareCopy, kind: BtnKind.tonal, leading: _copied ? 'check' : 'copy', onTap: noLink || active == null ? null : () => _copy(active)),
           const SizedBox(height: 8),
-          PillButton(label: ShareStrings.send, leading: 'share_ios', onTap: noLink || active == null ? null : () => _toast(ShareStrings.soon)),
+          PillButton(label: context.l10n.shareSend, leading: 'share_ios', onTap: noLink || active == null ? null : () => _toast(context.l10n.shareSoon)),
         ]);
       }
     }
@@ -211,7 +211,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
         const SizedBox(height: 12),
-        Semantics(header: true, child: Text(ShareStrings.sheetTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+        Semantics(header: true, child: Text(context.l10n.shareSheetTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: 12),
         body,
       ]),
@@ -300,16 +300,16 @@ class _MemberPerm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    const roles = [(WorkspaceRole.viewer, ShareStrings.roleViewer), (WorkspaceRole.commenter, ShareStrings.roleCommenter), (WorkspaceRole.editor, ShareStrings.roleEditor)];
-    final caps = [(ShareStrings.capView, 0), (ShareStrings.capComment, 1), (ShareStrings.capEdit, 2)];
+    final roles = [(WorkspaceRole.viewer, context.l10n.shareRoleViewer), (WorkspaceRole.commenter, context.l10n.shareRoleCommenter), (WorkspaceRole.editor, context.l10n.shareRoleEditor)];
+    final caps = [(context.l10n.shareCapView, 0), (context.l10n.shareCapComment, 1), (context.l10n.shareCapEdit, 2)];
     final level = switch (preview) { WorkspaceRole.viewer => 0, WorkspaceRole.commenter => 1, _ => 2 };
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(ShareStrings.noExtra, style: ts(t.ink, 14, w: FontWeight.w800)),
+        Text(context.l10n.shareNoExtra, style: ts(t.ink, 14, w: FontWeight.w800)),
         const SizedBox(height: 4),
-        Text(ShareStrings.roleHelp(workspace), style: ts(t.ink3, 14, h: 1.4)),
+        Text(context.l10n.shareRoleHelp(workspace), style: ts(t.ink3, 14, h: 1.4)),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(4),
@@ -366,15 +366,15 @@ class _PublicPerm extends StatelessWidget {
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(ShareStrings.publicOn, style: ts(t.ink, 14, w: FontWeight.w800)),
+            Text(context.l10n.sharePublicOn, style: ts(t.ink, 14, w: FontWeight.w800)),
             const SizedBox(height: 4),
-            Text(ShareStrings.publicOnText, style: ts(t.ink3, 14, h: 1.4)),
+            Text(context.l10n.sharePublicOnText, style: ts(t.ink3, 14, h: 1.4)),
           ]),
         ),
         const SizedBox(width: 12),
         Semantics(
           toggled: true,
-          label: ShareStrings.publicOn,
+          label: context.l10n.sharePublicOn,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onOff,
@@ -414,7 +414,7 @@ class _LinkBox extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(color: flash ? t.successSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg), border: flash ? Border.all(color: t.success, width: 2) : null),
       child: noLink
-          ? Text(ShareStrings.noLinkYet, style: ts(t.ink3, 14))
+          ? Text(context.l10n.shareNoLinkYet, style: ts(t.ink3, 14))
           : link == null
               ? Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [Text('$host/n/', style: mono), Container(width: 80, height: 18, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(6)))])
               : Semantics(

@@ -1345,5 +1345,269 @@
     }
   },
   "calDuplicate": "Nhân bản",
-  "taskDoneDocTitle": "Họp kế hoạch quý 4"
+  "taskDoneDocTitle": "Họp kế hoạch quý 4",
+  "planBack": "Quay lại",
+  "planSoon": "Màn này sẽ có ở bước sau",
+  "planFree": "Miễn phí",
+  "planTeam": "Team",
+  "planG1": "Chờ G1 — Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí",
+  "planCurrentTitle": "Gói",
+  "planCurrentPlan": "Gói hiện tại",
+  "planPlanLimits": "Giới hạn gói",
+  "planOffline": "Ngoại tuyến — đang hiện thông tin gói đã tải lần gần nhất, có thể chưa mới",
+  "planOverBanner": "Team đang vượt giới hạn của gói Miễn phí (do hạ gói). Dữ liệu vẫn nguyên và đọc được; chỉ việc thêm mới bị chặn.",
+  "planNoUsage": "Bạn chỉ xem được tên gói của team. Mức đang dùng chỉ Chủ sở hữu và Quản trị viên thấy. Cần biết thêm thì hỏi họ.",
+  "planOwnerOnly": "Chỉ Chủ sở hữu mới mua hoặc quản lý gói. Bạn xem được giới hạn và mức dùng.",
+  "planUpgrade": "Nâng cấp",
+  "planManage": "Quản lý đăng ký",
+  "planRestore": "Khôi phục giao dịch mua",
+  "planErrorTitle": "Chưa tải được thông tin gói",
+  "planErrorText": "Dữ liệu trong app vẫn an toàn. Thử lại khi có mạng.",
+  "planRetry": "Thử lại",
+  "planUnavailableTitle": "Gói chưa khả dụng",
+  "planUnavailableText": "Gói và thanh toán chưa khả dụng ở bản này. Dữ liệu của bạn không bị giới hạn.",
+  "planTryInvite": "Mời thêm một thành viên",
+  "planTryInviteHint": "Thanh giới hạn đầy dần; chạm giới hạn thì app chặn và giải thích.",
+  "planRoomLeft": "Còn chỗ để mời thêm",
+  "planMeterOk": "Còn thoải mái",
+  "planMeterNear": "Sắp đạt giới hạn",
+  "planMeterFull": "Đã đạt giới hạn — chặn thêm mới",
+  "planMembers": "Thành viên",
+  "planWorkspaces": "Không gian làm việc",
+  "planStorage": "Dung lượng",
+  "planHistory": "Lịch sử phiên bản",
+  "planUpgradeTitle": "Nâng cấp gói",
+  "planUpgradeOffline": "Ngoại tuyến — cần có mạng để nâng cấp",
+  "planUpgradeOwnerOnly": "Chỉ Chủ sở hữu mới nâng cấp được. Hãy nhờ Chủ sở hữu nâng cấp gói giúp team.",
+  "planBackToSettings": "Quay lại Cài đặt",
+  "planUpgradeUnavailable": "Thanh toán chưa khả dụng ở bản này. Gói và giá sẽ có khi có quyết định G1.",
+  "planUpgradeIntro": "Một gói trả phí cho cả team. Giới hạn cao hơn; dữ liệu đã có không bao giờ bị khóa.",
+  "planCompare": "Bảng so sánh",
+  "planAlwaysFree": "Đọc, xuất và khôi phục luôn miễn phí",
+  "planRecommended": "Khuyên dùng",
+  "planChooseTeam": "Chọn gói Team",
+  "planSwitched": "Đã chuyển sang gói Team",
+  "planPriceTbd": "Giá chưa công bố",
+  "planLimitOffline": "Ngoại tuyến — nội dung bạn tạo vẫn được giữ trên máy và đồng bộ khi có mạng",
+  "planYourData": "Dữ liệu của bạn",
+  "planNoLoss": "Không mất gì cả.",
+  "planStillThere": "Mọi ghi chú, sự kiện, bình luận vẫn nguyên.",
+  "planStillWorks": "Vẫn đọc, sửa, bình luận và xuất dữ liệu như bình thường.",
+  "planYouCan": "Bạn có thể",
+  "planUpgradeTeam": "Nâng cấp gói Team",
+  "planCleanup": "Dọn bớt để có chỗ",
+  "planAskOwner": "Hãy nhờ Chủ sở hữu hoặc Quản trị viên",
+  "planCopyMessage": "Sao chép lời nhắn",
+  "planCopied": "Đã sao chép lời nhắn",
+  "planOwnerMessage": "Team mình đã chạm giới hạn gói. Nhờ Chủ sở hữu nâng cấp gói giúp mình nhé.",
+  "planLimitOwnerOnly": "Chỉ Chủ sở hữu mới nâng cấp được. Bạn có thể dọn bớt hoặc nhờ Chủ sở hữu.",
+  "notifTitle": "Thông báo",
+  "notifBack": "Quay lại",
+  "notifMarkAll": "Đánh dấu tất cả đã đọc",
+  "notifOffline": "Đang xem thông báo đã tải. Thông báo mới sẽ đến khi có mạng.",
+  "notifPushOff": "Thông báo đẩy đang tắt trên máy — bạn vẫn thấy chúng ở đây.",
+  "notifHowToEnable": "Cách bật",
+  "notifErrorTitle": "Chưa tải được thông báo",
+  "notifErrorText": "Các thông báo đã tải vẫn xem được. Thử lại khi có mạng.",
+  "notifUnavailable": "Hộp thông báo chưa khả dụng ở bản này.",
+  "notifRetry": "Thử lại",
+  "notifEmptyTitle": "Chưa có thông báo nào",
+  "notifEmptyText": "Lời mời họp, đổi giờ, @nhắc đến và công việc được giao sẽ hiện ở đây.",
+  "notifHint": "Vuốt sang phải để đánh dấu đã đọc, hoặc chạm chấm xanh.",
+  "notifUnderstood": "Đã hiểu",
+  "notifLoading": "Đang tải thông báo",
+  "notifToday": "Hôm nay",
+  "notifYesterday": "Hôm qua",
+  "notifEarlier": "Trước đó",
+  "notifUnreadLabel": "chưa đọc",
+  "shareShare": "Chia sẻ",
+  "shareSheetTitle": "Chia sẻ ghi chú",
+  "shareWhoCanOpen": "Ai có thể mở",
+  "shareLink": "Liên kết",
+  "sharePublicOn": "Liên kết công khai đang bật",
+  "sharePublicOnText": "Chỉ xem, không bình luận, không cần tài khoản. Tắt là ngừng dùng ngay.",
+  "sharePublicOption": "Bất kỳ ai có liên kết",
+  "sharePublicOptionText": "Chỉ xem, không cần tài khoản",
+  "shareAdminOnly": "Quản trị viên trở lên",
+  "shareWarnTitle": "Ai có liên kết đều xem được",
+  "shareWarnText": "Kể cả người ngoài team và người không có tài khoản. Bạn tắt được bất cứ lúc nào, liên kết ngừng dùng ngay.",
+  "shareWarnYes": "Bật liên kết công khai",
+  "shareCancel": "Hủy",
+  "shareNoExtra": "Liên kết không cấp thêm quyền",
+  "shareCapView": "Xem",
+  "shareCapComment": "Bình luận",
+  "shareCapEdit": "Sửa",
+  "shareRoleViewer": "Người xem",
+  "shareRoleCommenter": "Bình luận",
+  "shareRoleEditor": "Chỉnh sửa",
+  "shareChangeRoles": "Đổi vai trò ở Thành viên",
+  "shareAnatomy": "Tên miền của app + mã ngẫu nhiên. Liên kết không chứa tiêu đề hay nội dung ghi chú.",
+  "shareCopy": "Sao chép liên kết",
+  "shareCopied": "Đã sao chép",
+  "shareCopiedToast": "Đã sao chép liên kết",
+  "shareSend": "Gửi…",
+  "shareSoon": "Bảng chia sẻ của hệ điều hành sẽ có ở bước sau",
+  "shareNoLinkYet": "Chưa có liên kết — cần mạng để tạo",
+  "shareUnavailableText": "Chia sẻ bằng liên kết chưa khả dụng ở bản này.",
+  "shareOfflineNoLink": "Ngoại tuyến — cần mạng để tạo liên kết cho ghi chú này.",
+  "shareOfflineHasLink": "Ngoại tuyến — liên kết đã tạo sẵn vẫn chia sẻ được.",
+  "shareNeedNetPublic": "Cần mạng để bật liên kết công khai",
+  "shareTrashTitle": "Ghi chú đang trong thùng rác",
+  "shareTrashText": "Khôi phục ghi chú trước khi chia sẻ.",
+  "shareNoAccessTitle": "Bạn không có quyền xem ghi chú này",
+  "shareNoAccessText": "Chỉ người xem được ghi chú mới chia sẻ được liên kết.",
+  "shareClose": "Đóng",
+  "shareRetry": "Thử lại",
+  "shareLoading": "Đang tải trạng thái chia sẻ",
+  "shareMembersText": "Mỗi người mở với đúng vai trò của mình",
+  "linkShareCopy": "Sao chép",
+  "linkShareCopied": "Đã sao chép liên kết",
+  "linkShareSend": "Gửi…",
+  "linkShareSendLink": "Gửi liên kết…",
+  "linkShareCancel": "Hủy",
+  "linkShareRetry": "Thử lại",
+  "linkShareBack": "Quay lại",
+  "linkShareUnavailable": "Chia sẻ bằng liên kết chưa khả dụng ở bản này",
+  "linkShareNeedNet": "Cần mạng để tạo liên kết",
+  "linkShareFailed": "Không tạo được liên kết. Kiểm tra mạng rồi thử lại.",
+  "linkShareLink": "Liên kết",
+  "linkSharePreviewTitle": "Xem trước trong chat",
+  "linkSharePreviewShow": "Xem thẻ",
+  "linkSharePreviewNote": "Trong chat chỉ hiện thẻ chung, không lộ giờ hay địa điểm.",
+  "linkSharePreviewWhatShows": "Cái gì hiện, cái gì không",
+  "linkSharePreviewExplain": "Nhóm chat có thể có người ngoài team. Thẻ chỉ mang thông tin chung — như nhau cho ghi chú, sự kiện và lời mời.",
+  "linkShareShows": "Hiện: tên app và tên miền",
+  "linkShareHides": "Không hiện: tiêu đề, giờ, địa điểm, tên không gian, nội dung",
+  "linkShareZalo": "Zalo",
+  "linkShareLine": "LINE",
+  "linkShareEventTitle": "Chia sẻ sự kiện",
+  "linkShareEventOpensThis": "Liên kết mở đúng lần họp này",
+  "linkShareEventSeries": "Chuỗi lặp hằng tuần — người nhận thấy đúng ngày được chia sẻ, không phải cả chuỗi.",
+  "linkShareRecipientSees": "Người nhận sẽ thấy",
+  "linkShareOwnTimezone": "Giờ theo múi giờ của từng người",
+  "linkShareNeedLogin": "Cần đăng nhập và là thành viên. Từ sự kiện, họ vào được ghi chú sự kiện theo quyền của mình.",
+  "linkShareCreating": "Đang tạo liên kết…",
+  "linkShareInviteTitle": "Gửi liên kết mời",
+  "linkShareOnlyAdmin": "Chỉ Chủ sở hữu và Quản trị viên mới gửi được liên kết mời",
+  "linkShareOnlyAdminHint": "Bạn có thể nhờ họ mời đồng đội, hoặc xem ai đang ở trong không gian.",
+  "linkShareViewMembers": "Xem thành viên",
+  "linkShareInviteHeadline": "Mời đồng đội vào bằng một liên kết",
+  "linkShareRoleLabel": "Vai trò khi vào",
+  "linkShareRoleNoAdmin": "Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp.",
+  "linkShareTtlLabel": "Hạn dùng",
+  "linkShareTtlDay": "24 giờ",
+  "linkShareTtlWeek": "7 ngày",
+  "linkShareTtlMonth": "30 ngày",
+  "linkShareMessageLabel": "Lời nhắn gửi kèm",
+  "linkShareMessageHint": "Ví dụ: Vào nhóm mình nhé",
+  "linkShareMessageNoName": "Lời nhắn không nêu tên không gian — thẻ xem trước trong chat cũng không lộ.",
+  "linkShareMessageLeaks": "Lời nhắn đang nêu tên không gian. Hãy bỏ tên đi.",
+  "linkShareForwardedHint": "Nếu liên kết bị chuyển tiếp, hạn dùng và thu hồi giúp bạn kiểm soát.",
+  "linkShareManage": "Quản lý và thu hồi liên kết",
+  "linkShareNoLinks": "Chưa có liên kết nào",
+  "linkShareRevoke": "Thu hồi",
+  "linkShareRevoked": "Đã thu hồi",
+  "linkShareWhatNonUsersSee": "Người chưa cài app sẽ thấy gì?",
+  "linkShareCreateLink": "Tạo liên kết",
+  "linkShareShownOnce": "Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.",
+  "linkShareForbidden": "Bạn không có quyền thực hiện thao tác này",
+  "linkShareOpenTitle": "Mở liên kết",
+  "linkShareOpenEvent": "Mở sự kiện",
+  "linkShareViewInvite": "Xem lời mời",
+  "linkShareExpiredTitle": "Liên kết đã hết hạn",
+  "linkShareExpiredText": "Nhờ người gửi cho bạn một liên kết mới.",
+  "linkShareRevokedTitle": "Liên kết đã bị thu hồi",
+  "linkShareRevokedText": "Người gửi đã thu hồi liên kết này. Nhờ họ gửi liên kết mới.",
+  "linkShareExhaustedTitle": "Liên kết đã hết lượt dùng",
+  "linkShareExhaustedText": "Liên kết này chỉ dùng được một số lần nhất định. Nhờ người gửi tạo liên kết mới.",
+  "linkShareNotFoundTitle": "Không tìm thấy liên kết",
+  "linkShareNotFoundText": "Liên kết có thể đã bị gõ sai. Kiểm tra lại với người gửi.",
+  "linkShareValidTitleEvent": "Bạn được chia sẻ một sự kiện",
+  "linkShareValidTitleInvite": "Bạn được mời vào một không gian",
+  "linkShareValidText": "Đăng nhập bằng tài khoản của bạn để xem. Nội dung chỉ hiện khi bạn là thành viên.",
+  "linkShareLoading": "Đang mở liên kết",
+  "linkShareUnsupported": "App chưa mở được loại liên kết này",
+  "planLimitTitleMembers": "Đã đạt giới hạn thành viên",
+  "planLimitTitleWorkspaces": "Đã đạt giới hạn không gian",
+  "planLimitTitleStorage": "Đã đạt giới hạn dung lượng",
+  "planOverflow": "{n} mục bạn tạo khi ngoại tuyến vượt giới hạn lúc đồng bộ. Chúng không mất: app giữ lại cho bạn. Dọn bớt hoặc nâng cấp rồi đồng bộ lại.",
+  "@planOverflow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planHistoryYears": "giữ {n} năm gần nhất",
+  "@planHistoryYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planHistoryDays": "giữ {n} ngày gần nhất",
+  "@planHistoryDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shareMembers": "Thành viên của {ws}",
+  "@shareMembers": {
+    "placeholders": {
+      "ws": {
+        "type": "String"
+      }
+    }
+  },
+  "shareRoleHelp": "Mỗi người mở với đúng vai trò của mình trong {ws}. Thử xem từng vai trò thấy gì:",
+  "@shareRoleHelp": {
+    "placeholders": {
+      "ws": {
+        "type": "String"
+      }
+    }
+  },
+  "planInviteMore": "Mời thêm",
+  "planLimitPageTitle": "Chạm giới hạn gói",
+  "inboxLockedNoteTitle": "Ghi chú này đang khóa",
+  "inboxLockedNoteBody": "Nội dung được ẩn khỏi thông báo để bảo vệ ghi chú. Mở khóa ghi chú để xem.",
+  "inboxNoAccessTitle": "Bạn không còn quyền xem mục này",
+  "inboxNoAccessBody": "Nội dung đã được ẩn để bảo vệ không gian làm việc. Liên hệ quản trị viên nếu bạn cần xem lại.",
+  "reminderLockedTitle": "Nhắc việc trong ghi chú đã khóa",
+  "reminderLeadStart": "Khi bắt đầu",
+  "reminderLeadMinutes": "{n} phút",
+  "@reminderLeadMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderLeadHours": "{n} giờ",
+  "@reminderLeadHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderLeadDays": "{n} ngày",
+  "@reminderLeadDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderLeadWeeks": "{n} tuần",
+  "@reminderLeadWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

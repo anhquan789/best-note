@@ -9,12 +9,14 @@ import 'package:best_note/data/providers/reminder_providers.dart' show releaseMo
 import 'package:best_note/data/reminders/reminder_permission.dart';
 import 'package:best_note/data/repositories/notification_inbox_repository.dart';
 import 'package:best_note/features/notifications/notifications_page.dart';
-import 'package:best_note/features/notifications/notifications_strings.dart';
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/test_fonts.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 class _Offline extends OfflineNotifier {
   _Offline(this.v);
@@ -137,9 +139,9 @@ void main() {
   group('SCR-NOTIF-LIST', () {
     testWidgets('nhóm Hôm nay / Hôm qua / Trước đó, mục chưa đọc có chấm', (tester) async {
       await pump(tester);
-      expect(find.text(NotificationsStrings.today.toUpperCase()), findsOneWidget);
-      expect(find.text(NotificationsStrings.yesterday.toUpperCase()), findsOneWidget);
-      expect(find.text(NotificationsStrings.earlier.toUpperCase()), findsOneWidget);
+      expect(find.text(vi.notifToday.toUpperCase()), findsOneWidget);
+      expect(find.text(vi.notifYesterday.toUpperCase()), findsOneWidget);
+      expect(find.text(vi.notifEarlier.toUpperCase()), findsOneWidget);
       expect(find.byKey(const Key('dot-n1')), findsOneWidget);
       expect(find.byKey(const Key('dot-n3')), findsNothing, reason: 'n3 đã đọc');
       expect(find.text('Từ 15:00 sang 16:00 hôm nay'), findsOneWidget);
@@ -180,7 +182,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const Key('hidden-title')), findsOneWidget);
-      await tester.tap(find.text(NotificationsStrings.understood));
+      await tester.tap(find.text(vi.notifUnderstood));
       await tester.pump(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const Key('hidden-title')), findsNothing);
@@ -199,13 +201,13 @@ void main() {
     });
     testWidgets('rỗng: báo chưa có thông báo, không có nút đánh dấu', (tester) async {
       await pump(tester, s: FakeInboxScenario.empty);
-      expect(find.text(NotificationsStrings.emptyTitle), findsOneWidget);
+      expect(find.text(vi.notifEmptyTitle), findsOneWidget);
       expect(find.byKey(const Key('mark-all')), findsNothing);
     });
     testWidgets('lỗi tải: báo lỗi và Thử lại', (tester) async {
       await pump(tester, s: FakeInboxScenario.error);
-      expect(find.text(NotificationsStrings.errorTitle), findsOneWidget);
-      expect(find.text(NotificationsStrings.retry), findsOneWidget);
+      expect(find.text(vi.notifErrorTitle), findsOneWidget);
+      expect(find.text(vi.notifRetry), findsOneWidget);
     });
     testWidgets('đang tải: có nhãn trợ năng', (tester) async {
       final h = tester.ensureSemantics();
@@ -216,13 +218,13 @@ void main() {
         child: MaterialApp(theme: buildTheme(Brightness.light), home: const NotificationsPage()),
       ));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.bySemanticsLabel(NotificationsStrings.loading), findsOneWidget);
+      expect(find.bySemanticsLabel(vi.notifLoading), findsOneWidget);
       h.dispose();
     });
     testWidgets('release chưa có cổng: báo chưa khả dụng, không có Thử lại', (tester) async {
       await pump(tester, release: true);
-      expect(find.text(NotificationsStrings.unavailable), findsOneWidget);
-      expect(find.text(NotificationsStrings.retry), findsNothing);
+      expect(find.text(vi.notifUnavailable), findsOneWidget);
+      expect(find.text(vi.notifRetry), findsNothing);
     });
     testWidgets('chữ 200%, giao diện tối không tràn', (tester) async {
       await pump(tester, scale: 2, dark: true);

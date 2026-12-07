@@ -2318,4 +2318,712 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskDoneDocTitle => 'Q4 planning meeting';
+
+  @override
+  String get planBack => 'Back';
+
+  @override
+  String get planSoon => 'This screen is coming in a later step';
+
+  @override
+  String get planFree => 'Free';
+
+  @override
+  String get planTeam => 'Team';
+
+  @override
+  String get planG1 =>
+      'Pending G1 — illustrative figures, prices not final · only applies if G1 decides on a 1.0 release with a paid plan';
+
+  @override
+  String get planCurrentTitle => 'Plan';
+
+  @override
+  String get planCurrentPlan => 'Current plan';
+
+  @override
+  String get planPlanLimits => 'Plan limits';
+
+  @override
+  String get planOffline =>
+      'Offline — showing plan info from the last load, it may be out of date';
+
+  @override
+  String get planOverBanner =>
+      'Team is over the Free plan limits (after a downgrade). Your data is intact and readable; only adding new items is blocked.';
+
+  @override
+  String get planNoUsage =>
+      'You can only see the team\'s plan name. Usage is visible to the Owner and Admins only. Ask them if you need to know more.';
+
+  @override
+  String get planOwnerOnly =>
+      'Only the Owner can buy or manage the plan. You can see the limits and usage.';
+
+  @override
+  String get planUpgrade => 'Upgrade';
+
+  @override
+  String get planManage => 'Manage subscription';
+
+  @override
+  String get planRestore => 'Restore purchases';
+
+  @override
+  String get planErrorTitle => 'Couldn\'t load plan info';
+
+  @override
+  String get planErrorText =>
+      'Your data in the app is safe. Try again when you\'re online.';
+
+  @override
+  String get planRetry => 'Try again';
+
+  @override
+  String get planUnavailableTitle => 'Plans unavailable';
+
+  @override
+  String get planUnavailableText =>
+      'Plans and billing aren\'t available in this version. Your data isn\'t limited.';
+
+  @override
+  String get planTryInvite => 'Invite one more member';
+
+  @override
+  String get planTryInviteHint =>
+      'The limit bar fills up; at the limit the app blocks and explains.';
+
+  @override
+  String get planRoomLeft => 'Room to invite more';
+
+  @override
+  String get planMeterOk => 'Plenty left';
+
+  @override
+  String get planMeterNear => 'Close to the limit';
+
+  @override
+  String get planMeterFull => 'Limit reached — new items blocked';
+
+  @override
+  String get planMembers => 'Members';
+
+  @override
+  String get planWorkspaces => 'Workspaces';
+
+  @override
+  String get planStorage => 'Storage';
+
+  @override
+  String get planHistory => 'Version history';
+
+  @override
+  String get planUpgradeTitle => 'Upgrade plan';
+
+  @override
+  String get planUpgradeOffline => 'Offline — you need a connection to upgrade';
+
+  @override
+  String get planUpgradeOwnerOnly =>
+      'Only the Owner can upgrade. Ask the Owner to upgrade the plan for the team.';
+
+  @override
+  String get planBackToSettings => 'Back to Settings';
+
+  @override
+  String get planUpgradeUnavailable =>
+      'Billing isn\'t available in this version. Plans and prices will arrive once G1 is decided.';
+
+  @override
+  String get planUpgradeIntro =>
+      'One paid plan for the whole team. Higher limits; existing data is never locked.';
+
+  @override
+  String get planCompare => 'Comparison';
+
+  @override
+  String get planAlwaysFree =>
+      'Reading, exporting and restoring are always free';
+
+  @override
+  String get planRecommended => 'Recommended';
+
+  @override
+  String get planChooseTeam => 'Choose the Team plan';
+
+  @override
+  String get planSwitched => 'Switched to the Team plan';
+
+  @override
+  String get planPriceTbd => 'Price not announced';
+
+  @override
+  String get planLimitOffline =>
+      'Offline — what you create stays on this device and syncs when you\'re online';
+
+  @override
+  String get planYourData => 'Your data';
+
+  @override
+  String get planNoLoss => 'Nothing is lost.';
+
+  @override
+  String get planStillThere => 'All notes, events and comments are intact.';
+
+  @override
+  String get planStillWorks =>
+      'You can still read, edit, comment and export as usual.';
+
+  @override
+  String get planYouCan => 'You can';
+
+  @override
+  String get planUpgradeTeam => 'Upgrade to Team';
+
+  @override
+  String get planCleanup => 'Free up some space';
+
+  @override
+  String get planAskOwner => 'Ask the Owner or an Admin';
+
+  @override
+  String get planCopyMessage => 'Copy message';
+
+  @override
+  String get planCopied => 'Message copied';
+
+  @override
+  String get planOwnerMessage =>
+      'Our team hit the plan limit. Could you upgrade the plan for us?';
+
+  @override
+  String get planLimitOwnerOnly =>
+      'Only the Owner can upgrade. You can free up space or ask the Owner.';
+
+  @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String get notifBack => 'Back';
+
+  @override
+  String get notifMarkAll => 'Mark all as read';
+
+  @override
+  String get notifOffline =>
+      'Showing loaded notifications. New ones will arrive when you\'re online.';
+
+  @override
+  String get notifPushOff =>
+      'Push notifications are off on this device — you still see them here.';
+
+  @override
+  String get notifHowToEnable => 'How to turn on';
+
+  @override
+  String get notifErrorTitle => 'Couldn\'t load notifications';
+
+  @override
+  String get notifErrorText =>
+      'Notifications already loaded are still viewable. Try again when you\'re online.';
+
+  @override
+  String get notifUnavailable =>
+      'The notification inbox isn\'t available in this version.';
+
+  @override
+  String get notifRetry => 'Try again';
+
+  @override
+  String get notifEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notifEmptyText =>
+      'Meeting invites, time changes, @mentions and assigned tasks will show up here.';
+
+  @override
+  String get notifHint => 'Swipe right to mark as read, or tap the blue dot.';
+
+  @override
+  String get notifUnderstood => 'Got it';
+
+  @override
+  String get notifLoading => 'Loading notifications';
+
+  @override
+  String get notifToday => 'Today';
+
+  @override
+  String get notifYesterday => 'Yesterday';
+
+  @override
+  String get notifEarlier => 'Earlier';
+
+  @override
+  String get notifUnreadLabel => 'unread';
+
+  @override
+  String get shareShare => 'Share';
+
+  @override
+  String get shareSheetTitle => 'Share note';
+
+  @override
+  String get shareWhoCanOpen => 'Who can open';
+
+  @override
+  String get shareLink => 'Link';
+
+  @override
+  String get sharePublicOn => 'Public link is on';
+
+  @override
+  String get sharePublicOnText =>
+      'View only, no comments, no account needed. Turn it off to stop it working right away.';
+
+  @override
+  String get sharePublicOption => 'Anyone with the link';
+
+  @override
+  String get sharePublicOptionText => 'View only, no account needed';
+
+  @override
+  String get shareAdminOnly => 'Admins and above';
+
+  @override
+  String get shareWarnTitle => 'Anyone with the link can view';
+
+  @override
+  String get shareWarnText =>
+      'Including people outside the team and people without an account. You can turn it off any time and the link stops working right away.';
+
+  @override
+  String get shareWarnYes => 'Turn on public link';
+
+  @override
+  String get shareCancel => 'Cancel';
+
+  @override
+  String get shareNoExtra => 'The link grants no extra permissions';
+
+  @override
+  String get shareCapView => 'View';
+
+  @override
+  String get shareCapComment => 'Comment';
+
+  @override
+  String get shareCapEdit => 'Edit';
+
+  @override
+  String get shareRoleViewer => 'Viewer';
+
+  @override
+  String get shareRoleCommenter => 'Commenter';
+
+  @override
+  String get shareRoleEditor => 'Editor';
+
+  @override
+  String get shareChangeRoles => 'Change roles in Members';
+
+  @override
+  String get shareAnatomy =>
+      'The app\'s domain plus a random code. The link doesn\'t contain the note\'s title or content.';
+
+  @override
+  String get shareCopy => 'Copy link';
+
+  @override
+  String get shareCopied => 'Copied';
+
+  @override
+  String get shareCopiedToast => 'Link copied';
+
+  @override
+  String get shareSend => 'Send…';
+
+  @override
+  String get shareSoon => 'The system share sheet is coming in a later step';
+
+  @override
+  String get shareNoLinkYet =>
+      'No link yet — you need a connection to create one';
+
+  @override
+  String get shareUnavailableText =>
+      'Sharing by link isn\'t available in this version.';
+
+  @override
+  String get shareOfflineNoLink =>
+      'Offline — you need a connection to create a link for this note.';
+
+  @override
+  String get shareOfflineHasLink =>
+      'Offline — an already created link can still be shared.';
+
+  @override
+  String get shareNeedNetPublic =>
+      'You need a connection to turn on the public link';
+
+  @override
+  String get shareTrashTitle => 'This note is in the trash';
+
+  @override
+  String get shareTrashText => 'Restore the note before sharing it.';
+
+  @override
+  String get shareNoAccessTitle => 'You don\'t have access to this note';
+
+  @override
+  String get shareNoAccessText =>
+      'Only people who can view the note can share its link.';
+
+  @override
+  String get shareClose => 'Close';
+
+  @override
+  String get shareRetry => 'Try again';
+
+  @override
+  String get shareLoading => 'Loading sharing status';
+
+  @override
+  String get shareMembersText => 'Everyone opens it with their own role';
+
+  @override
+  String get linkShareCopy => 'Copy';
+
+  @override
+  String get linkShareCopied => 'Link copied';
+
+  @override
+  String get linkShareSend => 'Send…';
+
+  @override
+  String get linkShareSendLink => 'Send link…';
+
+  @override
+  String get linkShareCancel => 'Cancel';
+
+  @override
+  String get linkShareRetry => 'Try again';
+
+  @override
+  String get linkShareBack => 'Back';
+
+  @override
+  String get linkShareUnavailable =>
+      'Sharing by link isn\'t available in this version';
+
+  @override
+  String get linkShareNeedNet => 'You need a connection to create a link';
+
+  @override
+  String get linkShareFailed =>
+      'Couldn\'t create the link. Check your connection and try again.';
+
+  @override
+  String get linkShareLink => 'Link';
+
+  @override
+  String get linkSharePreviewTitle => 'Preview in chat';
+
+  @override
+  String get linkSharePreviewShow => 'Show card';
+
+  @override
+  String get linkSharePreviewNote =>
+      'In chat only a generic card shows, without time or place.';
+
+  @override
+  String get linkSharePreviewWhatShows => 'What shows and what doesn\'t';
+
+  @override
+  String get linkSharePreviewExplain =>
+      'A chat group may include people outside the team. The card carries only generic information — the same for notes, events and invites.';
+
+  @override
+  String get linkShareShows => 'Shown: app name and domain';
+
+  @override
+  String get linkShareHides =>
+      'Not shown: title, time, place, workspace name, content';
+
+  @override
+  String get linkShareZalo => 'Zalo';
+
+  @override
+  String get linkShareLine => 'LINE';
+
+  @override
+  String get linkShareEventTitle => 'Share event';
+
+  @override
+  String get linkShareEventOpensThis => 'The link opens exactly this meeting';
+
+  @override
+  String get linkShareEventSeries =>
+      'Weekly recurring series — the recipient sees exactly the shared day, not the whole series.';
+
+  @override
+  String get linkShareRecipientSees => 'The recipient will see';
+
+  @override
+  String get linkShareOwnTimezone => 'Time in each person\'s own time zone';
+
+  @override
+  String get linkShareNeedLogin =>
+      'Sign-in and membership required. From the event they reach the event note according to their own permissions.';
+
+  @override
+  String get linkShareCreating => 'Creating link…';
+
+  @override
+  String get linkShareInviteTitle => 'Send invite link';
+
+  @override
+  String get linkShareOnlyAdmin =>
+      'Only the Owner and Admins can send invite links';
+
+  @override
+  String get linkShareOnlyAdminHint =>
+      'You can ask them to invite teammates, or see who is in the workspace.';
+
+  @override
+  String get linkShareViewMembers => 'View members';
+
+  @override
+  String get linkShareInviteHeadline => 'Invite teammates with a single link';
+
+  @override
+  String get linkShareRoleLabel => 'Role on joining';
+
+  @override
+  String get linkShareRoleNoAdmin =>
+      'Admin is only granted via an email invite or a role change — not through a link, because links can be forwarded.';
+
+  @override
+  String get linkShareTtlLabel => 'Expires after';
+
+  @override
+  String get linkShareTtlDay => '24 hours';
+
+  @override
+  String get linkShareTtlWeek => '7 days';
+
+  @override
+  String get linkShareTtlMonth => '30 days';
+
+  @override
+  String get linkShareMessageLabel => 'Attached message';
+
+  @override
+  String get linkShareMessageHint => 'e.g. Join our group';
+
+  @override
+  String get linkShareMessageNoName =>
+      'The message doesn\'t name the workspace — the chat preview card doesn\'t reveal it either.';
+
+  @override
+  String get linkShareMessageLeaks =>
+      'The message names the workspace. Please remove the name.';
+
+  @override
+  String get linkShareForwardedHint =>
+      'If the link is forwarded, expiry and revoking keep you in control.';
+
+  @override
+  String get linkShareManage => 'Manage and revoke links';
+
+  @override
+  String get linkShareNoLinks => 'No links yet';
+
+  @override
+  String get linkShareRevoke => 'Revoke';
+
+  @override
+  String get linkShareRevoked => 'Revoked';
+
+  @override
+  String get linkShareWhatNonUsersSee => 'What do people without the app see?';
+
+  @override
+  String get linkShareCreateLink => 'Create link';
+
+  @override
+  String get linkShareShownOnce =>
+      'The link is shown only once. Copy or send it now.';
+
+  @override
+  String get linkShareForbidden => 'You don\'t have permission to do this';
+
+  @override
+  String get linkShareOpenTitle => 'Open link';
+
+  @override
+  String get linkShareOpenEvent => 'Open event';
+
+  @override
+  String get linkShareViewInvite => 'View invite';
+
+  @override
+  String get linkShareExpiredTitle => 'This link has expired';
+
+  @override
+  String get linkShareExpiredText => 'Ask the sender for a new link.';
+
+  @override
+  String get linkShareRevokedTitle => 'This link was revoked';
+
+  @override
+  String get linkShareRevokedText =>
+      'The sender revoked this link. Ask them to send a new one.';
+
+  @override
+  String get linkShareExhaustedTitle => 'This link has no uses left';
+
+  @override
+  String get linkShareExhaustedText =>
+      'This link can only be used a limited number of times. Ask the sender to create a new link.';
+
+  @override
+  String get linkShareNotFoundTitle => 'Link not found';
+
+  @override
+  String get linkShareNotFoundText =>
+      'The link may have been mistyped. Check with the sender.';
+
+  @override
+  String get linkShareValidTitleEvent => 'An event was shared with you';
+
+  @override
+  String get linkShareValidTitleInvite => 'You were invited to a workspace';
+
+  @override
+  String get linkShareValidText =>
+      'Sign in with your account to view. Content shows only when you are a member.';
+
+  @override
+  String get linkShareLoading => 'Opening link';
+
+  @override
+  String get linkShareUnsupported =>
+      'The app can\'t open this type of link yet';
+
+  @override
+  String get planLimitTitleMembers => 'Member limit reached';
+
+  @override
+  String get planLimitTitleWorkspaces => 'Workspace limit reached';
+
+  @override
+  String get planLimitTitleStorage => 'Storage limit reached';
+
+  @override
+  String planOverflow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items',
+      one: '1 item',
+    );
+    return '$_temp0 you created while offline went over the limit during sync. Nothing is lost: the app is keeping them for you. Free up space or upgrade, then sync again.';
+  }
+
+  @override
+  String planHistoryYears(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'keeps the last $n years',
+      one: 'keeps the last year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planHistoryDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'keeps the last $n days',
+      one: 'keeps the last day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareMembers(String ws) {
+    return 'Members of $ws';
+  }
+
+  @override
+  String shareRoleHelp(String ws) {
+    return 'Everyone opens it with their own role in $ws. See what each role can see:';
+  }
+
+  @override
+  String get planInviteMore => 'Invite more';
+
+  @override
+  String get planLimitPageTitle => 'Plan limit reached';
+
+  @override
+  String get inboxLockedNoteTitle => 'This note is locked';
+
+  @override
+  String get inboxLockedNoteBody =>
+      'The content is hidden from notifications to protect the note. Unlock the note to view it.';
+
+  @override
+  String get inboxNoAccessTitle => 'You no longer have access to this item';
+
+  @override
+  String get inboxNoAccessBody =>
+      'The content has been hidden to protect the workspace. Contact an admin if you need to see it again.';
+
+  @override
+  String get reminderLockedTitle => 'Reminder in a locked note';
+
+  @override
+  String get reminderLeadStart => 'At start';
+
+  @override
+  String reminderLeadMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String reminderLeadHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderLeadDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderLeadWeeks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
+  }
 }

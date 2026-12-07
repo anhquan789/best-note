@@ -2252,4 +2252,638 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get taskDoneDocTitle => '第4四半期の計画会議';
+
+  @override
+  String get planBack => '戻る';
+
+  @override
+  String get planSoon => 'この画面は次のステップで追加されます';
+
+  @override
+  String get planFree => '無料';
+
+  @override
+  String get planTeam => 'Team';
+
+  @override
+  String get planG1 => 'G1待ち — 数値は仮のもので価格は未確定 · G1が有料プラン付きの1.0リリースを選んだ場合のみ有効';
+
+  @override
+  String get planCurrentTitle => 'プラン';
+
+  @override
+  String get planCurrentPlan => '現在のプラン';
+
+  @override
+  String get planPlanLimits => 'プランの上限';
+
+  @override
+  String get planOffline => 'オフライン — 前回取得したプラン情報を表示中です。最新でない可能性があります';
+
+  @override
+  String get planOverBanner =>
+      'チームは無料プランの上限を超えています（ダウングレードのため）。データはそのまま読めます。新規追加のみブロックされます。';
+
+  @override
+  String get planNoUsage =>
+      'チームのプラン名のみ表示されます。使用量はオーナーと管理者だけが確認できます。詳しくは彼らに尋ねてください。';
+
+  @override
+  String get planOwnerOnly => 'プランの購入と管理ができるのはオーナーだけです。上限と使用量は確認できます。';
+
+  @override
+  String get planUpgrade => 'アップグレード';
+
+  @override
+  String get planManage => 'サブスクリプションを管理';
+
+  @override
+  String get planRestore => '購入を復元';
+
+  @override
+  String get planErrorTitle => 'プラン情報を読み込めませんでした';
+
+  @override
+  String get planErrorText => 'アプリ内のデータは安全です。オンラインのときにもう一度お試しください。';
+
+  @override
+  String get planRetry => '再試行';
+
+  @override
+  String get planUnavailableTitle => 'プランは利用できません';
+
+  @override
+  String get planUnavailableText => 'このバージョンではプランと課金は利用できません。データは制限されません。';
+
+  @override
+  String get planTryInvite => 'メンバーをもう1人招待';
+
+  @override
+  String get planTryInviteHint => '上限バーが少しずつ埋まり、上限に達するとアプリがブロックして理由を説明します。';
+
+  @override
+  String get planRoomLeft => 'まだ招待できます';
+
+  @override
+  String get planMeterOk => '余裕あり';
+
+  @override
+  String get planMeterNear => '上限に近づいています';
+
+  @override
+  String get planMeterFull => '上限に達しました — 新規追加はブロックされます';
+
+  @override
+  String get planMembers => 'メンバー';
+
+  @override
+  String get planWorkspaces => 'ワークスペース';
+
+  @override
+  String get planStorage => 'ストレージ';
+
+  @override
+  String get planHistory => 'バージョン履歴';
+
+  @override
+  String get planUpgradeTitle => 'プランをアップグレード';
+
+  @override
+  String get planUpgradeOffline => 'オフライン — アップグレードにはネットワーク接続が必要です';
+
+  @override
+  String get planUpgradeOwnerOnly =>
+      'アップグレードできるのはオーナーだけです。オーナーにチームのプランのアップグレードを依頼してください。';
+
+  @override
+  String get planBackToSettings => '設定に戻る';
+
+  @override
+  String get planUpgradeUnavailable =>
+      'このバージョンでは課金は利用できません。プランと価格はG1の決定後に提供されます。';
+
+  @override
+  String get planUpgradeIntro => 'チーム全体で1つの有料プラン。上限が上がり、既存のデータがロックされることはありません。';
+
+  @override
+  String get planCompare => '比較表';
+
+  @override
+  String get planAlwaysFree => '閲覧・エクスポート・復元は常に無料';
+
+  @override
+  String get planRecommended => 'おすすめ';
+
+  @override
+  String get planChooseTeam => 'Teamプランを選ぶ';
+
+  @override
+  String get planSwitched => 'Teamプランに切り替えました';
+
+  @override
+  String get planPriceTbd => '価格は未発表';
+
+  @override
+  String get planLimitOffline => 'オフライン — 作成した内容はこの端末に保存され、オンラインになると同期されます';
+
+  @override
+  String get planYourData => 'あなたのデータ';
+
+  @override
+  String get planNoLoss => '失われるものはありません。';
+
+  @override
+  String get planStillThere => 'すべてのノート、予定、コメントはそのままです。';
+
+  @override
+  String get planStillWorks => '閲覧、編集、コメント、エクスポートはこれまでどおりできます。';
+
+  @override
+  String get planYouCan => 'できること';
+
+  @override
+  String get planUpgradeTeam => 'Teamにアップグレード';
+
+  @override
+  String get planCleanup => '整理して空きを作る';
+
+  @override
+  String get planAskOwner => 'オーナーまたは管理者に依頼';
+
+  @override
+  String get planCopyMessage => 'メッセージをコピー';
+
+  @override
+  String get planCopied => 'メッセージをコピーしました';
+
+  @override
+  String get planOwnerMessage => 'チームがプランの上限に達しました。プランのアップグレードをお願いできますか？';
+
+  @override
+  String get planLimitOwnerOnly => 'アップグレードできるのはオーナーだけです。整理するか、オーナーに依頼してください。';
+
+  @override
+  String get notifTitle => '通知';
+
+  @override
+  String get notifBack => '戻る';
+
+  @override
+  String get notifMarkAll => 'すべて既読にする';
+
+  @override
+  String get notifOffline => '読み込み済みの通知を表示中です。新しい通知はオンラインになると届きます。';
+
+  @override
+  String get notifPushOff => 'この端末ではプッシュ通知がオフです — 通知はここで確認できます。';
+
+  @override
+  String get notifHowToEnable => 'オンにする方法';
+
+  @override
+  String get notifErrorTitle => '通知を読み込めませんでした';
+
+  @override
+  String get notifErrorText => '読み込み済みの通知は引き続き表示できます。オンラインのときにもう一度お試しください。';
+
+  @override
+  String get notifUnavailable => 'このバージョンでは通知ボックスは利用できません。';
+
+  @override
+  String get notifRetry => '再試行';
+
+  @override
+  String get notifEmptyTitle => '通知はまだありません';
+
+  @override
+  String get notifEmptyText => '会議の招待、時間の変更、@メンション、割り当てられたタスクがここに表示されます。';
+
+  @override
+  String get notifHint => '右にスワイプして既読にするか、青い点をタップします。';
+
+  @override
+  String get notifUnderstood => '了解';
+
+  @override
+  String get notifLoading => '通知を読み込み中';
+
+  @override
+  String get notifToday => '今日';
+
+  @override
+  String get notifYesterday => '昨日';
+
+  @override
+  String get notifEarlier => 'それ以前';
+
+  @override
+  String get notifUnreadLabel => '未読';
+
+  @override
+  String get shareShare => '共有';
+
+  @override
+  String get shareSheetTitle => 'ノートを共有';
+
+  @override
+  String get shareWhoCanOpen => '開ける人';
+
+  @override
+  String get shareLink => 'リンク';
+
+  @override
+  String get sharePublicOn => '公開リンクはオンです';
+
+  @override
+  String get sharePublicOnText => '閲覧のみ、コメント不可、アカウント不要。オフにするとすぐに使えなくなります。';
+
+  @override
+  String get sharePublicOption => 'リンクを知っている全員';
+
+  @override
+  String get sharePublicOptionText => '閲覧のみ、アカウント不要';
+
+  @override
+  String get shareAdminOnly => '管理者以上';
+
+  @override
+  String get shareWarnTitle => 'リンクを知っている人は誰でも閲覧できます';
+
+  @override
+  String get shareWarnText =>
+      'チーム外の人やアカウントを持たない人も含みます。いつでもオフにでき、リンクはすぐに使えなくなります。';
+
+  @override
+  String get shareWarnYes => '公開リンクをオンにする';
+
+  @override
+  String get shareCancel => 'キャンセル';
+
+  @override
+  String get shareNoExtra => 'リンクで追加の権限は付与されません';
+
+  @override
+  String get shareCapView => '閲覧';
+
+  @override
+  String get shareCapComment => 'コメント';
+
+  @override
+  String get shareCapEdit => '編集';
+
+  @override
+  String get shareRoleViewer => '閲覧者';
+
+  @override
+  String get shareRoleCommenter => 'コメント可';
+
+  @override
+  String get shareRoleEditor => '編集者';
+
+  @override
+  String get shareChangeRoles => 'メンバーでロールを変更';
+
+  @override
+  String get shareAnatomy => 'アプリのドメインとランダムなコードで構成されます。リンクにノートのタイトルや内容は含まれません。';
+
+  @override
+  String get shareCopy => 'リンクをコピー';
+
+  @override
+  String get shareCopied => 'コピーしました';
+
+  @override
+  String get shareCopiedToast => 'リンクをコピーしました';
+
+  @override
+  String get shareSend => '送信…';
+
+  @override
+  String get shareSoon => 'OSの共有シートは次のステップで追加されます';
+
+  @override
+  String get shareNoLinkYet => 'リンクはまだありません — 作成にはネットワーク接続が必要です';
+
+  @override
+  String get shareUnavailableText => 'このバージョンではリンクでの共有は利用できません。';
+
+  @override
+  String get shareOfflineNoLink => 'オフライン — このノートのリンクを作成するにはネットワーク接続が必要です。';
+
+  @override
+  String get shareOfflineHasLink => 'オフライン — 作成済みのリンクは引き続き共有できます。';
+
+  @override
+  String get shareNeedNetPublic => '公開リンクをオンにするにはネットワーク接続が必要です';
+
+  @override
+  String get shareTrashTitle => 'このノートはゴミ箱にあります';
+
+  @override
+  String get shareTrashText => '共有する前にノートを復元してください。';
+
+  @override
+  String get shareNoAccessTitle => 'このノートを閲覧する権限がありません';
+
+  @override
+  String get shareNoAccessText => 'リンクを共有できるのは、ノートを閲覧できる人だけです。';
+
+  @override
+  String get shareClose => '閉じる';
+
+  @override
+  String get shareRetry => '再試行';
+
+  @override
+  String get shareLoading => '共有状況を読み込み中';
+
+  @override
+  String get shareMembersText => 'それぞれ自分のロールで開きます';
+
+  @override
+  String get linkShareCopy => 'コピー';
+
+  @override
+  String get linkShareCopied => 'リンクをコピーしました';
+
+  @override
+  String get linkShareSend => '送信…';
+
+  @override
+  String get linkShareSendLink => 'リンクを送信…';
+
+  @override
+  String get linkShareCancel => 'キャンセル';
+
+  @override
+  String get linkShareRetry => '再試行';
+
+  @override
+  String get linkShareBack => '戻る';
+
+  @override
+  String get linkShareUnavailable => 'このバージョンではリンクでの共有は利用できません';
+
+  @override
+  String get linkShareNeedNet => 'リンクの作成にはネットワーク接続が必要です';
+
+  @override
+  String get linkShareFailed => 'リンクを作成できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get linkShareLink => 'リンク';
+
+  @override
+  String get linkSharePreviewTitle => 'チャットでのプレビュー';
+
+  @override
+  String get linkSharePreviewShow => 'カードを表示';
+
+  @override
+  String get linkSharePreviewNote => 'チャットには汎用カードのみ表示され、時間や場所は表示されません。';
+
+  @override
+  String get linkSharePreviewWhatShows => '表示される内容とされない内容';
+
+  @override
+  String get linkSharePreviewExplain =>
+      'チャットグループにはチーム外の人がいる場合があります。カードには汎用的な情報のみが載ります — ノート、予定、招待で共通です。';
+
+  @override
+  String get linkShareShows => '表示: アプリ名とドメイン';
+
+  @override
+  String get linkShareHides => '非表示: タイトル、時間、場所、ワークスペース名、内容';
+
+  @override
+  String get linkShareZalo => 'Zalo';
+
+  @override
+  String get linkShareLine => 'LINE';
+
+  @override
+  String get linkShareEventTitle => '予定を共有';
+
+  @override
+  String get linkShareEventOpensThis => 'リンクはこの会議をそのまま開きます';
+
+  @override
+  String get linkShareEventSeries =>
+      '毎週の繰り返し — 受け取った人には共有した日だけが表示され、シリーズ全体は表示されません。';
+
+  @override
+  String get linkShareRecipientSees => '受け取った人に表示される内容';
+
+  @override
+  String get linkShareOwnTimezone => '各自のタイムゾーンでの時刻';
+
+  @override
+  String get linkShareNeedLogin =>
+      'サインインとメンバーであることが必要です。予定から、自分の権限に応じて予定のノートに入れます。';
+
+  @override
+  String get linkShareCreating => 'リンクを作成中…';
+
+  @override
+  String get linkShareInviteTitle => '招待リンクを送信';
+
+  @override
+  String get linkShareOnlyAdmin => '招待リンクを送れるのはオーナーと管理者だけです';
+
+  @override
+  String get linkShareOnlyAdminHint => '彼らにチームメイトの招待を依頼するか、ワークスペースにいる人を確認できます。';
+
+  @override
+  String get linkShareViewMembers => 'メンバーを見る';
+
+  @override
+  String get linkShareInviteHeadline => 'リンク1つでチームメイトを招待';
+
+  @override
+  String get linkShareRoleLabel => '参加時のロール';
+
+  @override
+  String get linkShareRoleNoAdmin =>
+      '管理者はメール招待またはロール変更でのみ付与されます — リンクは転送される可能性があるため、リンクでは付与されません。';
+
+  @override
+  String get linkShareTtlLabel => '有効期限';
+
+  @override
+  String get linkShareTtlDay => '24時間';
+
+  @override
+  String get linkShareTtlWeek => '7日間';
+
+  @override
+  String get linkShareTtlMonth => '30日間';
+
+  @override
+  String get linkShareMessageLabel => '添えるメッセージ';
+
+  @override
+  String get linkShareMessageHint => '例: 私たちのグループに参加してね';
+
+  @override
+  String get linkShareMessageNoName =>
+      'メッセージにワークスペース名は含まれません — チャットのプレビューカードにも表示されません。';
+
+  @override
+  String get linkShareMessageLeaks => 'メッセージにワークスペース名が含まれています。名前を削除してください。';
+
+  @override
+  String get linkShareForwardedHint => 'リンクが転送されても、有効期限と取り消しで管理できます。';
+
+  @override
+  String get linkShareManage => 'リンクの管理と取り消し';
+
+  @override
+  String get linkShareNoLinks => 'リンクはまだありません';
+
+  @override
+  String get linkShareRevoke => '取り消す';
+
+  @override
+  String get linkShareRevoked => '取り消し済み';
+
+  @override
+  String get linkShareWhatNonUsersSee => 'アプリを入れていない人には何が見える？';
+
+  @override
+  String get linkShareCreateLink => 'リンクを作成';
+
+  @override
+  String get linkShareShownOnce => 'リンクが表示されるのは1回だけです。今すぐコピーまたは送信してください。';
+
+  @override
+  String get linkShareForbidden => 'この操作を行う権限がありません';
+
+  @override
+  String get linkShareOpenTitle => 'リンクを開く';
+
+  @override
+  String get linkShareOpenEvent => '予定を開く';
+
+  @override
+  String get linkShareViewInvite => '招待を見る';
+
+  @override
+  String get linkShareExpiredTitle => 'このリンクは期限切れです';
+
+  @override
+  String get linkShareExpiredText => '送信者に新しいリンクを依頼してください。';
+
+  @override
+  String get linkShareRevokedTitle => 'このリンクは取り消されました';
+
+  @override
+  String get linkShareRevokedText => '送信者がこのリンクを取り消しました。新しいリンクを送ってもらってください。';
+
+  @override
+  String get linkShareExhaustedTitle => 'このリンクは使用回数の上限に達しました';
+
+  @override
+  String get linkShareExhaustedText =>
+      'このリンクは使用できる回数が限られています。送信者に新しいリンクの作成を依頼してください。';
+
+  @override
+  String get linkShareNotFoundTitle => 'リンクが見つかりません';
+
+  @override
+  String get linkShareNotFoundText => 'リンクが誤って入力された可能性があります。送信者に確認してください。';
+
+  @override
+  String get linkShareValidTitleEvent => '予定が共有されました';
+
+  @override
+  String get linkShareValidTitleInvite => 'ワークスペースに招待されました';
+
+  @override
+  String get linkShareValidText => 'アカウントでサインインして表示します。内容はメンバーの場合のみ表示されます。';
+
+  @override
+  String get linkShareLoading => 'リンクを開いています';
+
+  @override
+  String get linkShareUnsupported => 'このタイプのリンクはまだ開けません';
+
+  @override
+  String get planLimitTitleMembers => 'メンバー数の上限に達しました';
+
+  @override
+  String get planLimitTitleWorkspaces => 'ワークスペース数の上限に達しました';
+
+  @override
+  String get planLimitTitleStorage => 'ストレージの上限に達しました';
+
+  @override
+  String planOverflow(int n) {
+    return 'オフライン中に作成した$n件が同期時に上限を超えました。失われてはいません。アプリが保管しています。整理するかアップグレードしてから、もう一度同期してください。';
+  }
+
+  @override
+  String planHistoryYears(int n) {
+    return '直近$n年分を保持';
+  }
+
+  @override
+  String planHistoryDays(int n) {
+    return '直近$n日分を保持';
+  }
+
+  @override
+  String shareMembers(String ws) {
+    return '$wsのメンバー';
+  }
+
+  @override
+  String shareRoleHelp(String ws) {
+    return '$wsでのそれぞれのロールで開きます。ロールごとに見える内容を確認できます:';
+  }
+
+  @override
+  String get planInviteMore => 'さらに招待';
+
+  @override
+  String get planLimitPageTitle => 'プランの上限に達しました';
+
+  @override
+  String get inboxLockedNoteTitle => 'このノートはロックされています';
+
+  @override
+  String get inboxLockedNoteBody =>
+      '通知の内容は、ノートを保護するために非表示になっています。ロックを解除すると表示できます。';
+
+  @override
+  String get inboxNoAccessTitle => 'この項目を閲覧する権限がなくなりました';
+
+  @override
+  String get inboxNoAccessBody =>
+      '内容はワークスペースを保護するため非表示になっています。再度確認が必要な場合は管理者に連絡してください。';
+
+  @override
+  String get reminderLockedTitle => 'ロックされたノート内のリマインダー';
+
+  @override
+  String get reminderLeadStart => '開始時';
+
+  @override
+  String reminderLeadMinutes(int n) {
+    return '$n分';
+  }
+
+  @override
+  String reminderLeadHours(int n) {
+    return '$n時間';
+  }
+
+  @override
+  String reminderLeadDays(int n) {
+    return '$n日';
+  }
+
+  @override
+  String reminderLeadWeeks(int n) {
+    return '$n週間';
+  }
 }

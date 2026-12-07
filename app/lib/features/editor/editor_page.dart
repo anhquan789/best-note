@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/widgets/share_note_sheet.dart';
-import '../../core/widgets/share_strings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -58,6 +57,7 @@ import '../../data/tasks/note_tasks.dart';
 import '../../core/widgets/assign_task_sheet.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../core/state/haptics.dart';
+import '../../l10n/l10n.dart';
 
 /// Điểm vào từ router: làm sạch tham số URL (không đáng tin) rồi mở [EditorPage].
 /// `start` ngoài {blank, checklist, template} thành `blank`; `folder` không tồn tại thì bỏ qua.
@@ -636,7 +636,7 @@ class _Header extends StatelessWidget {
         if (onShare != null)
           Semantics(
             button: true,
-            label: ShareStrings.share,
+            label: context.l10n.shareShare,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onShare,

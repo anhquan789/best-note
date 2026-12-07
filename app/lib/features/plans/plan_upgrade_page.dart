@@ -11,8 +11,9 @@ import '../../data/plans/plans.dart';
 import '../../data/providers/plan_providers.dart';
 import '../../data/repositories/plan_gateway.dart';
 import '../../data/sync/connectivity_states.dart';
-import 'plan_strings.dart';
 import 'plan_widgets.dart';
+import '../../l10n/l10n.dart';
+import 'plans_l10n.dart';
 
 /// SCR-PLAN-UPGRADE — so sánh gói và chọn gói. Chỉ Chủ sở hữu chọn được; cần mạng; chưa có thanh toán (release) thì báo chưa khả dụng.
 /// Không có giá (chưa chốt, chờ G1); đọc, xuất và khôi phục luôn miễn phí.
@@ -34,14 +35,14 @@ class _PlanUpgradePageState extends ConsumerState<PlanUpgradePage> {
     setState(() => _busy = true);
     try {
       await ref.read(planProvider.notifier).change(PlanId.team);
-      if (mounted) _toast(PlanStrings.switched);
+      if (mounted) _toast(context.l10n.planSwitched);
     } on PlanException catch (e) {
       if (mounted) {
         _toast(switch (e.error) {
-          PlanError.needsNetwork => PlanStrings.upgradeOffline,
-          PlanError.forbidden => PlanStrings.upgradeOwnerOnly,
-          PlanError.unavailable => PlanStrings.upgradeUnavailable,
-          PlanError.failed => PlanStrings.errorText,
+          PlanError.needsNetwork => context.l10n.planUpgradeOffline,
+          PlanError.forbidden => context.l10n.planUpgradeOwnerOnly,
+          PlanError.unavailable => context.l10n.planUpgradeUnavailable,
+          PlanError.failed => context.l10n.planErrorText,
         });
       }
     } finally {
@@ -60,19 +61,19 @@ class _PlanUpgradePageState extends ConsumerState<PlanUpgradePage> {
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: recommended ? t.primary : t.line, width: recommended ? AppTokens.strokeStrong : AppTokens.stroke)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          Expanded(child: Text(PlanStrings.planName(id), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
-          if (recommended && !current) Text(PlanStrings.recommended, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700)),
-          if (current) Text(PlanStrings.currentPlan, key: Key('current-$key'), style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700)),
+          Expanded(child: Text(context.l10n.planName(id), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
+          if (recommended && !current) Text(context.l10n.planRecommended, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700)),
+          if (current) Text(context.l10n.planCurrentPlan, key: Key('current-$key'), style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700)),
         ]),
         const SizedBox(height: AppTokens.s2),
         for (final line in [
-          '${l.workspaces} ${PlanStrings.workspaces.toLowerCase()}',
-          '${l.members} ${PlanStrings.members.toLowerCase()}',
-          '${formatGb(l.storageBytes)} GB ${PlanStrings.storage.toLowerCase()}',
-          '${PlanStrings.history}: ${PlanStrings.historyDays(l.historyDays)}',
+          '${l.workspaces} ${context.l10n.planWorkspaces.toLowerCase()}',
+          '${l.members} ${context.l10n.planMembers.toLowerCase()}',
+          '${formatGb(l.storageBytes)} GB ${context.l10n.planStorage.toLowerCase()}',
+          '${context.l10n.planHistory}: ${context.l10n.planHistoryText(l.historyDays)}',
         ])
           Padding(padding: const EdgeInsets.only(bottom: AppTokens.s1), child: Text(line, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
-        if (id == PlanId.team) Text(PlanStrings.priceTbd, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+        if (id == PlanId.team) Text(context.l10n.planPriceTbd, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
       ]),
     );
   }
@@ -88,29 +89,29 @@ class _PlanUpgradePageState extends ConsumerState<PlanUpgradePage> {
     final List<Widget> body;
     if (!canManagePlan(role)) {
       body = [
-        const NoteBox(key: Key('upgrade-owner-only'), icon: 'lock', text: PlanStrings.upgradeOwnerOnly),
+        NoteBox(key: Key('upgrade-owner-only'), icon: 'lock', text: context.l10n.planUpgradeOwnerOnly),
         const SizedBox(height: AppTokens.s3),
-        KeyedSubtree(key: const Key('upgrade-back'), child: PillButton(label: PlanStrings.backToSettings, kind: BtnKind.tonal, onTap: () => context.go('/settings'))),
+        KeyedSubtree(key: const Key('upgrade-back'), child: PillButton(label: context.l10n.planBackToSettings, kind: BtnKind.tonal, onTap: () => context.go('/settings'))),
       ];
     } else if (unavailable) {
-      body = [const NoteBox(key: Key('upgrade-unavailable'), tone: NoteTone.warn, icon: 'cloud_off', text: PlanStrings.upgradeUnavailable)];
+      body = [NoteBox(key: Key('upgrade-unavailable'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.planUpgradeUnavailable)];
     } else {
       final current = snap?.plan ?? PlanId.free;
       body = [
-        if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: ConnectivityBanner(key: Key('upgrade-offline'), kind: BannerKind.offline, message: PlanStrings.upgradeOffline, margin: EdgeInsets.zero)),
-        const NoteBox(key: Key('plan-banner-g1'), tone: NoteTone.info, icon: 'info', text: PlanStrings.g1),
+        if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: ConnectivityBanner(key: Key('upgrade-offline'), kind: BannerKind.offline, message: context.l10n.planUpgradeOffline, margin: EdgeInsets.zero)),
+        NoteBox(key: Key('plan-banner-g1'), tone: NoteTone.info, icon: 'info', text: context.l10n.planG1),
         const SizedBox(height: AppTokens.s3),
-        Text(PlanStrings.upgradeIntro, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+        Text(context.l10n.planUpgradeIntro, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
         const SizedBox(height: AppTokens.s3),
-        Semantics(header: true, child: Text(PlanStrings.compare, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800))),
+        Semantics(header: true, child: Text(context.l10n.planCompare, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800))),
         const SizedBox(height: AppTokens.s2),
         _card(context, PlanId.free, current: current == PlanId.free, recommended: false),
         _card(context, PlanId.team, current: current == PlanId.team, recommended: true),
-        Text(PlanStrings.alwaysFree, style: ts(t.success, AppTokens.tSm, w: FontWeight.w700, h: 1.4)),
+        Text(context.l10n.planAlwaysFree, style: ts(t.success, AppTokens.tSm, w: FontWeight.w700, h: 1.4)),
         const SizedBox(height: AppTokens.s3),
-        if (current != PlanId.team) KeyedSubtree(key: const Key('choose-team'), child: PillButton(label: PlanStrings.chooseTeam, onTap: offline || _busy || snap == null ? null : _choose)),
+        if (current != PlanId.team) KeyedSubtree(key: const Key('choose-team'), child: PillButton(label: context.l10n.planChooseTeam, onTap: offline || _busy || snap == null ? null : _choose)),
       ];
     }
-    return Scaffold(backgroundColor: t.bg, body: SubpageScaffold(title: PlanStrings.upgradeTitle, backLabel: PlanStrings.back, fallbackRoute: '/settings/plan', children: body));
+    return Scaffold(backgroundColor: t.bg, body: SubpageScaffold(title: context.l10n.planUpgradeTitle, backLabel: context.l10n.planBack, fallbackRoute: '/settings/plan', children: body));
   }
 }

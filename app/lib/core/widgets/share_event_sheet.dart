@@ -9,8 +9,8 @@ import '../state/app_state.dart';
 import '../theme/tokens.dart';
 import 'app_widgets.dart';
 import 'link_preview.dart';
-import 'link_share_strings.dart';
 import 'sheet_parts.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SHARE-EVENT — chia sẻ sự kiện bằng liên kết mở đúng lần họp ([occurrenceUtc] khi là sự kiện lặp). Liên kết chỉ mang mã ngẫu nhiên,
 /// KHÔNG chứa tiêu đề/giờ/địa điểm; người nhận phải đăng nhập và là thành viên. Cần mạng; chưa có cổng (release, chưa có tên miền) thì báo chưa khả dụng.
@@ -62,11 +62,11 @@ class _ShareEventBodyState extends ConsumerState<ShareEventBody> {
     if (_error != null) {
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         NoteBox(key: const Key('share-error'), tone: NoteTone.warn, icon: 'cloud_off', text: switch (_error!) {
-          ShareLinkError.unavailable => LinkShareStrings.unavailable,
-          ShareLinkError.needsNetwork => LinkShareStrings.needNet,
-          _ => LinkShareStrings.failed,
+          ShareLinkError.unavailable => context.l10n.linkShareUnavailable,
+          ShareLinkError.needsNetwork => context.l10n.linkShareNeedNet,
+          _ => context.l10n.linkShareFailed,
         }),
-        if (_error != ShareLinkError.unavailable) ...[const SizedBox(height: AppTokens.s3), PillButton(label: LinkShareStrings.retry, kind: BtnKind.tonal, onTap: _create)],
+        if (_error != ShareLinkError.unavailable) ...[const SizedBox(height: AppTokens.s3), PillButton(label: context.l10n.linkShareRetry, kind: BtnKind.tonal, onTap: _create)],
       ]);
     } else if (_url == null) {
       body = const Padding(padding: EdgeInsets.all(AppTokens.s5), child: Center(child: CircularProgressIndicator()));
@@ -83,43 +83,43 @@ class _ShareEventBodyState extends ConsumerState<ShareEventBody> {
             child: KeyedSubtree(
               key: const Key('share-copy'),
               child: PillButton(
-                label: LinkShareStrings.copy,
+                label: context.l10n.linkShareCopy,
                 kind: BtnKind.tonal,
                 leading: 'copy',
                 onTap: () async {
                   await Clipboard.setData(ClipboardData(text: _url!));
-                  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text(LinkShareStrings.copied)));
+                  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.linkShareCopied)));
                 },
               ),
             ),
           ),
           if (port != null) ...[
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: KeyedSubtree(key: const Key('share-send'), child: PillButton(label: LinkShareStrings.send, leading: 'share', onTap: () => port.shareText(_url!)))),
+            Expanded(child: KeyedSubtree(key: const Key('share-send'), child: PillButton(label: context.l10n.linkShareSend, leading: 'share', onTap: () => port.shareText(_url!)))),
           ],
         ]),
         const SizedBox(height: AppTokens.s3),
-        Text(LinkShareStrings.previewNote, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
-        if (host != null) PillButton(key: const Key('share-preview'), label: LinkShareStrings.previewShow, kind: BtnKind.text, expand: false, onTap: () => showLinkPreviewSheet(context, host: host)),
+        Text(context.l10n.linkSharePreviewNote, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
+        if (host != null) PillButton(key: const Key('share-preview'), label: context.l10n.linkSharePreviewShow, kind: BtnKind.text, expand: false, onTap: () => showLinkPreviewSheet(context, host: host)),
       ]);
     }
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Semantics(header: true, child: Text(LinkShareStrings.eventTitle, key: const Key('share-event-title'), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+          Semantics(header: true, child: Text(context.l10n.linkShareEventTitle, key: const Key('share-event-title'), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s3),
           Text(widget.eventTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
-          Text(LinkShareStrings.eventOpensThis, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
-          if (widget.recurring) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(LinkShareStrings.eventSeries, key: const Key('share-series-note'), style: ts(t.ink3, AppTokens.tSm, h: 1.4))),
+          Text(context.l10n.linkShareEventOpensThis, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+          if (widget.recurring) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.linkShareEventSeries, key: const Key('share-series-note'), style: ts(t.ink3, AppTokens.tSm, h: 1.4))),
           const SizedBox(height: AppTokens.s3),
-          Text(LinkShareStrings.recipientSees.toUpperCase(), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6)),
+          Text(context.l10n.linkShareRecipientSees.toUpperCase(), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6)),
           const SizedBox(height: AppTokens.s1),
-          Text(LinkShareStrings.ownTimezone, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+          Text(context.l10n.linkShareOwnTimezone, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
           const SizedBox(height: AppTokens.s1),
-          const NoteBox(icon: 'lock', text: LinkShareStrings.needLogin),
+          NoteBox(icon: 'lock', text: context.l10n.linkShareNeedLogin),
           const SizedBox(height: AppTokens.s4),
-          Text(LinkShareStrings.link.toUpperCase(), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6)),
+          Text(context.l10n.linkShareLink.toUpperCase(), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6)),
           const SizedBox(height: AppTokens.s2),
           body,
         ]),

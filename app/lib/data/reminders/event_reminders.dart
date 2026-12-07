@@ -1,3 +1,5 @@
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
 import 'dart:math';
 
 import '../models/calendar_event.dart';
@@ -14,12 +16,14 @@ List<int> normalizeReminders(List<int> minutes) {
 }
 
 /// "Khi bắt đầu", "10 phút", "2 giờ", "1 ngày", "2 tuần"; số không tròn đơn vị lớn thì giữ phút ("90 phút").
-String reminderLabel(int minutes) {
-  if (minutes <= 0) return 'Khi bắt đầu';
-  if (minutes % 10080 == 0) return '${minutes ~/ 10080} tuần';
-  if (minutes % 1440 == 0) return '${minutes ~/ 1440} ngày';
-  if (minutes % 60 == 0) return '${minutes ~/ 60} giờ';
-  return '$minutes phút';
+/// Theo ngôn ngữ [l10n] (không truyền thì tiếng Việt).
+String reminderLabel(int minutes, [AppLocalizations? l10n]) {
+  final l = l10n ?? viLocalizations();
+  if (minutes <= 0) return l.reminderLeadStart;
+  if (minutes % 10080 == 0) return l.reminderLeadWeeks(minutes ~/ 10080);
+  if (minutes % 1440 == 0) return l.reminderLeadDays(minutes ~/ 1440);
+  if (minutes % 60 == 0) return l.reminderLeadHours(minutes ~/ 60);
+  return l.reminderLeadMinutes(minutes);
 }
 
 /// Kế hoạch nhắc cho nhiều sự kiện theo danh sách lời nhắc RIÊNG của từng sự kiện (`CalendarEvent.reminders`): sắp theo giờ nhắc (hòa thì theo id), chỉ [limit] lần gần nhất.

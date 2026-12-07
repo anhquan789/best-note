@@ -1,3 +1,4 @@
+import 'package:best_note/data/notifications/notification_prefs.dart';
 import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/notifications/inbox.dart';
 import 'package:best_note/data/reminders/event_reminders.dart';
@@ -23,8 +24,8 @@ void main() {
   });
 
   test('tiêu đề nhắc việc của ghi chú khóa theo ngôn ngữ', () {
-    DayTask task() => DayTask.timed(id: 't1', title: 'Bí mật', noteId: 'secret', dueUtc: DateTime.utc(2026, 10, 3, 3), tz: 'Asia/Ho_Chi_Minh', remindMinutes: 10);
-    final now = DateTime.utc(2026, 10, 1);
+    DayTask task() => DayTask.timed(id: 't1', title: 'Bí mật', noteId: 'secret', dueUtc: DateTime.utc(2026, 12, 10, 3), tz: 'Asia/Ho_Chi_Minh', remindMinutes: 15);
+    final now = DateTime.utc(2026, 12, 9, 5);
     String title(AppLocalizations? x) => planAllReminders(const [], [task()], now: now, viewerTz: 'Asia/Ho_Chi_Minh', hiddenNoteIds: {'secret'}, l10n: x).single.title;
     expect(title(null), 'Nhắc việc trong ghi chú đã khóa');
     expect(title(l('en')), 'Reminder in a locked note');

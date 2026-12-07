@@ -4239,6 +4239,1212 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Họp kế hoạch quý 4'**
   String get taskDoneDocTitle;
+
+  /// No description provided for @planBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get planBack;
+
+  /// No description provided for @planSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màn này sẽ có ở bước sau'**
+  String get planSoon;
+
+  /// No description provided for @planFree.
+  ///
+  /// In vi, this message translates to:
+  /// **'Miễn phí'**
+  String get planFree;
+
+  /// No description provided for @planTeam.
+  ///
+  /// In vi, this message translates to:
+  /// **'Team'**
+  String get planTeam;
+
+  /// No description provided for @planG1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ G1 — Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí'**
+  String get planG1;
+
+  /// No description provided for @planCurrentTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói'**
+  String get planCurrentTitle;
+
+  /// No description provided for @planCurrentPlan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói hiện tại'**
+  String get planCurrentPlan;
+
+  /// No description provided for @planPlanLimits.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giới hạn gói'**
+  String get planPlanLimits;
+
+  /// No description provided for @planOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — đang hiện thông tin gói đã tải lần gần nhất, có thể chưa mới'**
+  String get planOffline;
+
+  /// No description provided for @planOverBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Team đang vượt giới hạn của gói Miễn phí (do hạ gói). Dữ liệu vẫn nguyên và đọc được; chỉ việc thêm mới bị chặn.'**
+  String get planOverBanner;
+
+  /// No description provided for @planNoUsage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ xem được tên gói của team. Mức đang dùng chỉ Chủ sở hữu và Quản trị viên thấy. Cần biết thêm thì hỏi họ.'**
+  String get planNoUsage;
+
+  /// No description provided for @planOwnerOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu mới mua hoặc quản lý gói. Bạn xem được giới hạn và mức dùng.'**
+  String get planOwnerOnly;
+
+  /// No description provided for @planUpgrade.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nâng cấp'**
+  String get planUpgrade;
+
+  /// No description provided for @planManage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản lý đăng ký'**
+  String get planManage;
+
+  /// No description provided for @planRestore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục giao dịch mua'**
+  String get planRestore;
+
+  /// No description provided for @planErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được thông tin gói'**
+  String get planErrorTitle;
+
+  /// No description provided for @planErrorText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu trong app vẫn an toàn. Thử lại khi có mạng.'**
+  String get planErrorText;
+
+  /// No description provided for @planRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get planRetry;
+
+  /// No description provided for @planUnavailableTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói chưa khả dụng'**
+  String get planUnavailableTitle;
+
+  /// No description provided for @planUnavailableText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói và thanh toán chưa khả dụng ở bản này. Dữ liệu của bạn không bị giới hạn.'**
+  String get planUnavailableText;
+
+  /// No description provided for @planTryInvite.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời thêm một thành viên'**
+  String get planTryInvite;
+
+  /// No description provided for @planTryInviteHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh giới hạn đầy dần; chạm giới hạn thì app chặn và giải thích.'**
+  String get planTryInviteHint;
+
+  /// No description provided for @planRoomLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn chỗ để mời thêm'**
+  String get planRoomLeft;
+
+  /// No description provided for @planMeterOk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn thoải mái'**
+  String get planMeterOk;
+
+  /// No description provided for @planMeterNear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp đạt giới hạn'**
+  String get planMeterNear;
+
+  /// No description provided for @planMeterFull.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đạt giới hạn — chặn thêm mới'**
+  String get planMeterFull;
+
+  /// No description provided for @planMembers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên'**
+  String get planMembers;
+
+  /// No description provided for @planWorkspaces.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian làm việc'**
+  String get planWorkspaces;
+
+  /// No description provided for @planStorage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dung lượng'**
+  String get planStorage;
+
+  /// No description provided for @planHistory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch sử phiên bản'**
+  String get planHistory;
+
+  /// No description provided for @planUpgradeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nâng cấp gói'**
+  String get planUpgradeTitle;
+
+  /// No description provided for @planUpgradeOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — cần có mạng để nâng cấp'**
+  String get planUpgradeOffline;
+
+  /// No description provided for @planUpgradeOwnerOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu mới nâng cấp được. Hãy nhờ Chủ sở hữu nâng cấp gói giúp team.'**
+  String get planUpgradeOwnerOnly;
+
+  /// No description provided for @planBackToSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại Cài đặt'**
+  String get planBackToSettings;
+
+  /// No description provided for @planUpgradeUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh toán chưa khả dụng ở bản này. Gói và giá sẽ có khi có quyết định G1.'**
+  String get planUpgradeUnavailable;
+
+  /// No description provided for @planUpgradeIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một gói trả phí cho cả team. Giới hạn cao hơn; dữ liệu đã có không bao giờ bị khóa.'**
+  String get planUpgradeIntro;
+
+  /// No description provided for @planCompare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng so sánh'**
+  String get planCompare;
+
+  /// No description provided for @planAlwaysFree.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc, xuất và khôi phục luôn miễn phí'**
+  String get planAlwaysFree;
+
+  /// No description provided for @planRecommended.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khuyên dùng'**
+  String get planRecommended;
+
+  /// No description provided for @planChooseTeam.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn gói Team'**
+  String get planChooseTeam;
+
+  /// No description provided for @planSwitched.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chuyển sang gói Team'**
+  String get planSwitched;
+
+  /// No description provided for @planPriceTbd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giá chưa công bố'**
+  String get planPriceTbd;
+
+  /// No description provided for @planLimitOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — nội dung bạn tạo vẫn được giữ trên máy và đồng bộ khi có mạng'**
+  String get planLimitOffline;
+
+  /// No description provided for @planYourData.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu của bạn'**
+  String get planYourData;
+
+  /// No description provided for @planNoLoss.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mất gì cả.'**
+  String get planNoLoss;
+
+  /// No description provided for @planStillThere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi ghi chú, sự kiện, bình luận vẫn nguyên.'**
+  String get planStillThere;
+
+  /// No description provided for @planStillWorks.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vẫn đọc, sửa, bình luận và xuất dữ liệu như bình thường.'**
+  String get planStillWorks;
+
+  /// No description provided for @planYouCan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có thể'**
+  String get planYouCan;
+
+  /// No description provided for @planUpgradeTeam.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nâng cấp gói Team'**
+  String get planUpgradeTeam;
+
+  /// No description provided for @planCleanup.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dọn bớt để có chỗ'**
+  String get planCleanup;
+
+  /// No description provided for @planAskOwner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy nhờ Chủ sở hữu hoặc Quản trị viên'**
+  String get planAskOwner;
+
+  /// No description provided for @planCopyMessage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép lời nhắn'**
+  String get planCopyMessage;
+
+  /// No description provided for @planCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép lời nhắn'**
+  String get planCopied;
+
+  /// No description provided for @planOwnerMessage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Team mình đã chạm giới hạn gói. Nhờ Chủ sở hữu nâng cấp gói giúp mình nhé.'**
+  String get planOwnerMessage;
+
+  /// No description provided for @planLimitOwnerOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu mới nâng cấp được. Bạn có thể dọn bớt hoặc nhờ Chủ sở hữu.'**
+  String get planLimitOwnerOnly;
+
+  /// No description provided for @notifTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo'**
+  String get notifTitle;
+
+  /// No description provided for @notifBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get notifBack;
+
+  /// No description provided for @notifMarkAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đánh dấu tất cả đã đọc'**
+  String get notifMarkAll;
+
+  /// No description provided for @notifOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xem thông báo đã tải. Thông báo mới sẽ đến khi có mạng.'**
+  String get notifOffline;
+
+  /// No description provided for @notifPushOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo đẩy đang tắt trên máy — bạn vẫn thấy chúng ở đây.'**
+  String get notifPushOff;
+
+  /// No description provided for @notifHowToEnable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách bật'**
+  String get notifHowToEnable;
+
+  /// No description provided for @notifErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được thông báo'**
+  String get notifErrorTitle;
+
+  /// No description provided for @notifErrorText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các thông báo đã tải vẫn xem được. Thử lại khi có mạng.'**
+  String get notifErrorText;
+
+  /// No description provided for @notifUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hộp thông báo chưa khả dụng ở bản này.'**
+  String get notifUnavailable;
+
+  /// No description provided for @notifRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get notifRetry;
+
+  /// No description provided for @notifEmptyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có thông báo nào'**
+  String get notifEmptyTitle;
+
+  /// No description provided for @notifEmptyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời mời họp, đổi giờ, @nhắc đến và công việc được giao sẽ hiện ở đây.'**
+  String get notifEmptyText;
+
+  /// No description provided for @notifHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vuốt sang phải để đánh dấu đã đọc, hoặc chạm chấm xanh.'**
+  String get notifHint;
+
+  /// No description provided for @notifUnderstood.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hiểu'**
+  String get notifUnderstood;
+
+  /// No description provided for @notifLoading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải thông báo'**
+  String get notifLoading;
+
+  /// No description provided for @notifToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay'**
+  String get notifToday;
+
+  /// No description provided for @notifYesterday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm qua'**
+  String get notifYesterday;
+
+  /// No description provided for @notifEarlier.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trước đó'**
+  String get notifEarlier;
+
+  /// No description provided for @notifUnreadLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'chưa đọc'**
+  String get notifUnreadLabel;
+
+  /// No description provided for @shareShare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ'**
+  String get shareShare;
+
+  /// No description provided for @shareSheetTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ ghi chú'**
+  String get shareSheetTitle;
+
+  /// No description provided for @shareWhoCanOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ai có thể mở'**
+  String get shareWhoCanOpen;
+
+  /// No description provided for @shareLink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết'**
+  String get shareLink;
+
+  /// No description provided for @sharePublicOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết công khai đang bật'**
+  String get sharePublicOn;
+
+  /// No description provided for @sharePublicOnText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ xem, không bình luận, không cần tài khoản. Tắt là ngừng dùng ngay.'**
+  String get sharePublicOnText;
+
+  /// No description provided for @sharePublicOption.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bất kỳ ai có liên kết'**
+  String get sharePublicOption;
+
+  /// No description provided for @sharePublicOptionText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ xem, không cần tài khoản'**
+  String get sharePublicOptionText;
+
+  /// No description provided for @shareAdminOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên trở lên'**
+  String get shareAdminOnly;
+
+  /// No description provided for @shareWarnTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ai có liên kết đều xem được'**
+  String get shareWarnTitle;
+
+  /// No description provided for @shareWarnText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kể cả người ngoài team và người không có tài khoản. Bạn tắt được bất cứ lúc nào, liên kết ngừng dùng ngay.'**
+  String get shareWarnText;
+
+  /// No description provided for @shareWarnYes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật liên kết công khai'**
+  String get shareWarnYes;
+
+  /// No description provided for @shareCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get shareCancel;
+
+  /// No description provided for @shareNoExtra.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết không cấp thêm quyền'**
+  String get shareNoExtra;
+
+  /// No description provided for @shareCapView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem'**
+  String get shareCapView;
+
+  /// No description provided for @shareCapComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get shareCapComment;
+
+  /// No description provided for @shareCapEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa'**
+  String get shareCapEdit;
+
+  /// No description provided for @shareRoleViewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người xem'**
+  String get shareRoleViewer;
+
+  /// No description provided for @shareRoleCommenter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get shareRoleCommenter;
+
+  /// No description provided for @shareRoleEditor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉnh sửa'**
+  String get shareRoleEditor;
+
+  /// No description provided for @shareChangeRoles.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi vai trò ở Thành viên'**
+  String get shareChangeRoles;
+
+  /// No description provided for @shareAnatomy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên miền của app + mã ngẫu nhiên. Liên kết không chứa tiêu đề hay nội dung ghi chú.'**
+  String get shareAnatomy;
+
+  /// No description provided for @shareCopy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép liên kết'**
+  String get shareCopy;
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép'**
+  String get shareCopied;
+
+  /// No description provided for @shareCopiedToast.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép liên kết'**
+  String get shareCopiedToast;
+
+  /// No description provided for @shareSend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi…'**
+  String get shareSend;
+
+  /// No description provided for @shareSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng chia sẻ của hệ điều hành sẽ có ở bước sau'**
+  String get shareSoon;
+
+  /// No description provided for @shareNoLinkYet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có liên kết — cần mạng để tạo'**
+  String get shareNoLinkYet;
+
+  /// No description provided for @shareUnavailableText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ bằng liên kết chưa khả dụng ở bản này.'**
+  String get shareUnavailableText;
+
+  /// No description provided for @shareOfflineNoLink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — cần mạng để tạo liên kết cho ghi chú này.'**
+  String get shareOfflineNoLink;
+
+  /// No description provided for @shareOfflineHasLink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — liên kết đã tạo sẵn vẫn chia sẻ được.'**
+  String get shareOfflineHasLink;
+
+  /// No description provided for @shareNeedNetPublic.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để bật liên kết công khai'**
+  String get shareNeedNetPublic;
+
+  /// No description provided for @shareTrashTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú đang trong thùng rác'**
+  String get shareTrashTitle;
+
+  /// No description provided for @shareTrashText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục ghi chú trước khi chia sẻ.'**
+  String get shareTrashText;
+
+  /// No description provided for @shareNoAccessTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền xem ghi chú này'**
+  String get shareNoAccessTitle;
+
+  /// No description provided for @shareNoAccessText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ người xem được ghi chú mới chia sẻ được liên kết.'**
+  String get shareNoAccessText;
+
+  /// No description provided for @shareClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get shareClose;
+
+  /// No description provided for @shareRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get shareRetry;
+
+  /// No description provided for @shareLoading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải trạng thái chia sẻ'**
+  String get shareLoading;
+
+  /// No description provided for @shareMembersText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi người mở với đúng vai trò của mình'**
+  String get shareMembersText;
+
+  /// No description provided for @linkShareCopy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép'**
+  String get linkShareCopy;
+
+  /// No description provided for @linkShareCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép liên kết'**
+  String get linkShareCopied;
+
+  /// No description provided for @linkShareSend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi…'**
+  String get linkShareSend;
+
+  /// No description provided for @linkShareSendLink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi liên kết…'**
+  String get linkShareSendLink;
+
+  /// No description provided for @linkShareCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get linkShareCancel;
+
+  /// No description provided for @linkShareRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get linkShareRetry;
+
+  /// No description provided for @linkShareBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get linkShareBack;
+
+  /// No description provided for @linkShareUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ bằng liên kết chưa khả dụng ở bản này'**
+  String get linkShareUnavailable;
+
+  /// No description provided for @linkShareNeedNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để tạo liên kết'**
+  String get linkShareNeedNet;
+
+  /// No description provided for @linkShareFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tạo được liên kết. Kiểm tra mạng rồi thử lại.'**
+  String get linkShareFailed;
+
+  /// No description provided for @linkShareLink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết'**
+  String get linkShareLink;
+
+  /// No description provided for @linkSharePreviewTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trước trong chat'**
+  String get linkSharePreviewTitle;
+
+  /// No description provided for @linkSharePreviewShow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem thẻ'**
+  String get linkSharePreviewShow;
+
+  /// No description provided for @linkSharePreviewNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trong chat chỉ hiện thẻ chung, không lộ giờ hay địa điểm.'**
+  String get linkSharePreviewNote;
+
+  /// No description provided for @linkSharePreviewWhatShows.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cái gì hiện, cái gì không'**
+  String get linkSharePreviewWhatShows;
+
+  /// No description provided for @linkSharePreviewExplain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhóm chat có thể có người ngoài team. Thẻ chỉ mang thông tin chung — như nhau cho ghi chú, sự kiện và lời mời.'**
+  String get linkSharePreviewExplain;
+
+  /// No description provided for @linkShareShows.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện: tên app và tên miền'**
+  String get linkShareShows;
+
+  /// No description provided for @linkShareHides.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không hiện: tiêu đề, giờ, địa điểm, tên không gian, nội dung'**
+  String get linkShareHides;
+
+  /// No description provided for @linkShareZalo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Zalo'**
+  String get linkShareZalo;
+
+  /// No description provided for @linkShareLine.
+  ///
+  /// In vi, this message translates to:
+  /// **'LINE'**
+  String get linkShareLine;
+
+  /// No description provided for @linkShareEventTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ sự kiện'**
+  String get linkShareEventTitle;
+
+  /// No description provided for @linkShareEventOpensThis.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết mở đúng lần họp này'**
+  String get linkShareEventOpensThis;
+
+  /// No description provided for @linkShareEventSeries.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuỗi lặp hằng tuần — người nhận thấy đúng ngày được chia sẻ, không phải cả chuỗi.'**
+  String get linkShareEventSeries;
+
+  /// No description provided for @linkShareRecipientSees.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người nhận sẽ thấy'**
+  String get linkShareRecipientSees;
+
+  /// No description provided for @linkShareOwnTimezone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ theo múi giờ của từng người'**
+  String get linkShareOwnTimezone;
+
+  /// No description provided for @linkShareNeedLogin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần đăng nhập và là thành viên. Từ sự kiện, họ vào được ghi chú sự kiện theo quyền của mình.'**
+  String get linkShareNeedLogin;
+
+  /// No description provided for @linkShareCreating.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tạo liên kết…'**
+  String get linkShareCreating;
+
+  /// No description provided for @linkShareInviteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi liên kết mời'**
+  String get linkShareInviteTitle;
+
+  /// No description provided for @linkShareOnlyAdmin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu và Quản trị viên mới gửi được liên kết mời'**
+  String get linkShareOnlyAdmin;
+
+  /// No description provided for @linkShareOnlyAdminHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có thể nhờ họ mời đồng đội, hoặc xem ai đang ở trong không gian.'**
+  String get linkShareOnlyAdminHint;
+
+  /// No description provided for @linkShareViewMembers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem thành viên'**
+  String get linkShareViewMembers;
+
+  /// No description provided for @linkShareInviteHeadline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời đồng đội vào bằng một liên kết'**
+  String get linkShareInviteHeadline;
+
+  /// No description provided for @linkShareRoleLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò khi vào'**
+  String get linkShareRoleLabel;
+
+  /// No description provided for @linkShareRoleNoAdmin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp.'**
+  String get linkShareRoleNoAdmin;
+
+  /// No description provided for @linkShareTtlLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn dùng'**
+  String get linkShareTtlLabel;
+
+  /// No description provided for @linkShareTtlDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'24 giờ'**
+  String get linkShareTtlDay;
+
+  /// No description provided for @linkShareTtlWeek.
+  ///
+  /// In vi, this message translates to:
+  /// **'7 ngày'**
+  String get linkShareTtlWeek;
+
+  /// No description provided for @linkShareTtlMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'30 ngày'**
+  String get linkShareTtlMonth;
+
+  /// No description provided for @linkShareMessageLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắn gửi kèm'**
+  String get linkShareMessageLabel;
+
+  /// No description provided for @linkShareMessageHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ: Vào nhóm mình nhé'**
+  String get linkShareMessageHint;
+
+  /// No description provided for @linkShareMessageNoName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắn không nêu tên không gian — thẻ xem trước trong chat cũng không lộ.'**
+  String get linkShareMessageNoName;
+
+  /// No description provided for @linkShareMessageLeaks.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắn đang nêu tên không gian. Hãy bỏ tên đi.'**
+  String get linkShareMessageLeaks;
+
+  /// No description provided for @linkShareForwardedHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu liên kết bị chuyển tiếp, hạn dùng và thu hồi giúp bạn kiểm soát.'**
+  String get linkShareForwardedHint;
+
+  /// No description provided for @linkShareManage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản lý và thu hồi liên kết'**
+  String get linkShareManage;
+
+  /// No description provided for @linkShareNoLinks.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có liên kết nào'**
+  String get linkShareNoLinks;
+
+  /// No description provided for @linkShareRevoke.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thu hồi'**
+  String get linkShareRevoke;
+
+  /// No description provided for @linkShareRevoked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thu hồi'**
+  String get linkShareRevoked;
+
+  /// No description provided for @linkShareWhatNonUsersSee.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người chưa cài app sẽ thấy gì?'**
+  String get linkShareWhatNonUsersSee;
+
+  /// No description provided for @linkShareCreateLink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo liên kết'**
+  String get linkShareCreateLink;
+
+  /// No description provided for @linkShareShownOnce.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.'**
+  String get linkShareShownOnce;
+
+  /// No description provided for @linkShareForbidden.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền thực hiện thao tác này'**
+  String get linkShareForbidden;
+
+  /// No description provided for @linkShareOpenTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở liên kết'**
+  String get linkShareOpenTitle;
+
+  /// No description provided for @linkShareOpenEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở sự kiện'**
+  String get linkShareOpenEvent;
+
+  /// No description provided for @linkShareViewInvite.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lời mời'**
+  String get linkShareViewInvite;
+
+  /// No description provided for @linkShareExpiredTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết đã hết hạn'**
+  String get linkShareExpiredTitle;
+
+  /// No description provided for @linkShareExpiredText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhờ người gửi cho bạn một liên kết mới.'**
+  String get linkShareExpiredText;
+
+  /// No description provided for @linkShareRevokedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết đã bị thu hồi'**
+  String get linkShareRevokedTitle;
+
+  /// No description provided for @linkShareRevokedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người gửi đã thu hồi liên kết này. Nhờ họ gửi liên kết mới.'**
+  String get linkShareRevokedText;
+
+  /// No description provided for @linkShareExhaustedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết đã hết lượt dùng'**
+  String get linkShareExhaustedTitle;
+
+  /// No description provided for @linkShareExhaustedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết này chỉ dùng được một số lần nhất định. Nhờ người gửi tạo liên kết mới.'**
+  String get linkShareExhaustedText;
+
+  /// No description provided for @linkShareNotFoundTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy liên kết'**
+  String get linkShareNotFoundTitle;
+
+  /// No description provided for @linkShareNotFoundText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết có thể đã bị gõ sai. Kiểm tra lại với người gửi.'**
+  String get linkShareNotFoundText;
+
+  /// No description provided for @linkShareValidTitleEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn được chia sẻ một sự kiện'**
+  String get linkShareValidTitleEvent;
+
+  /// No description provided for @linkShareValidTitleInvite.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn được mời vào một không gian'**
+  String get linkShareValidTitleInvite;
+
+  /// No description provided for @linkShareValidText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập bằng tài khoản của bạn để xem. Nội dung chỉ hiện khi bạn là thành viên.'**
+  String get linkShareValidText;
+
+  /// No description provided for @linkShareLoading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang mở liên kết'**
+  String get linkShareLoading;
+
+  /// No description provided for @linkShareUnsupported.
+  ///
+  /// In vi, this message translates to:
+  /// **'App chưa mở được loại liên kết này'**
+  String get linkShareUnsupported;
+
+  /// No description provided for @planLimitTitleMembers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đạt giới hạn thành viên'**
+  String get planLimitTitleMembers;
+
+  /// No description provided for @planLimitTitleWorkspaces.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đạt giới hạn không gian'**
+  String get planLimitTitleWorkspaces;
+
+  /// No description provided for @planLimitTitleStorage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đạt giới hạn dung lượng'**
+  String get planLimitTitleStorage;
+
+  /// No description provided for @planOverflow.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} mục bạn tạo khi ngoại tuyến vượt giới hạn lúc đồng bộ. Chúng không mất: app giữ lại cho bạn. Dọn bớt hoặc nâng cấp rồi đồng bộ lại.'**
+  String planOverflow(int n);
+
+  /// No description provided for @planHistoryYears.
+  ///
+  /// In vi, this message translates to:
+  /// **'giữ {n} năm gần nhất'**
+  String planHistoryYears(int n);
+
+  /// No description provided for @planHistoryDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'giữ {n} ngày gần nhất'**
+  String planHistoryDays(int n);
+
+  /// No description provided for @shareMembers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên của {ws}'**
+  String shareMembers(String ws);
+
+  /// No description provided for @shareRoleHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi người mở với đúng vai trò của mình trong {ws}. Thử xem từng vai trò thấy gì:'**
+  String shareRoleHelp(String ws);
+
+  /// No description provided for @planInviteMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời thêm'**
+  String get planInviteMore;
+
+  /// No description provided for @planLimitPageTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm giới hạn gói'**
+  String get planLimitPageTitle;
+
+  /// No description provided for @inboxLockedNoteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này đang khóa'**
+  String get inboxLockedNoteTitle;
+
+  /// No description provided for @inboxLockedNoteBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung được ẩn khỏi thông báo để bảo vệ ghi chú. Mở khóa ghi chú để xem.'**
+  String get inboxLockedNoteBody;
+
+  /// No description provided for @inboxNoAccessTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn quyền xem mục này'**
+  String get inboxNoAccessTitle;
+
+  /// No description provided for @inboxNoAccessBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung đã được ẩn để bảo vệ không gian làm việc. Liên hệ quản trị viên nếu bạn cần xem lại.'**
+  String get inboxNoAccessBody;
+
+  /// No description provided for @reminderLockedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắc việc trong ghi chú đã khóa'**
+  String get reminderLockedTitle;
+
+  /// No description provided for @reminderLeadStart.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi bắt đầu'**
+  String get reminderLeadStart;
+
+  /// No description provided for @reminderLeadMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} phút'**
+  String reminderLeadMinutes(int n);
+
+  /// No description provided for @reminderLeadHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} giờ'**
+  String reminderLeadHours(int n);
+
+  /// No description provided for @reminderLeadDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ngày'**
+  String reminderLeadDays(int n);
+
+  /// No description provided for @reminderLeadWeeks.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} tuần'**
+  String reminderLeadWeeks(int n);
 }
 
 class _AppLocalizationsDelegate

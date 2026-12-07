@@ -4,8 +4,8 @@ import '../../data/share/share_links.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
-import 'link_share_strings.dart';
 import 'sheet_parts.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-LINK-PREVIEW — thẻ xem trước trong chat (Zalo/LINE): luôn là thẻ chung của app, như nhau cho ghi chú, sự kiện và lời mời.
 class LinkPreviewCard extends StatelessWidget {
@@ -46,23 +46,23 @@ Future<void> showLinkPreviewSheet(BuildContext context, {required String host}) 
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Semantics(header: true, child: Text(LinkShareStrings.previewTitle, key: const Key('preview-title'), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(context.l10n.linkSharePreviewTitle, key: const Key('preview-title'), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s3),
-            for (final app in [LinkShareStrings.zalo, LinkShareStrings.line]) ...[
+            for (final app in [context.l10n.linkShareZalo, context.l10n.linkShareLine]) ...[
               Text(app, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6)),
               const SizedBox(height: AppTokens.s1),
               LinkPreviewCard(host: host),
               const SizedBox(height: AppTokens.s3),
             ],
-            Text(LinkShareStrings.previewWhatShows, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+            Text(context.l10n.linkSharePreviewWhatShows, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s1),
-            Text(LinkShareStrings.previewExplain, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+            Text(context.l10n.linkSharePreviewExplain, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             const SizedBox(height: AppTokens.s2),
-            const NoteBox(tone: NoteTone.ok, icon: 'check', text: LinkShareStrings.shows),
+            NoteBox(tone: NoteTone.ok, icon: 'check', text: context.l10n.linkShareShows),
             const SizedBox(height: AppTokens.s2),
-            const NoteBox(tone: NoteTone.warn, icon: 'lock', text: LinkShareStrings.hides),
+            NoteBox(tone: NoteTone.warn, icon: 'lock', text: context.l10n.linkShareHides),
             const SizedBox(height: AppTokens.s4),
-            PillButton(label: LinkShareStrings.back, kind: BtnKind.tonal, onTap: () => Navigator.of(ctx).pop()),
+            PillButton(label: context.l10n.linkShareBack, kind: BtnKind.tonal, onTap: () => Navigator.of(ctx).pop()),
           ]),
         ),
       );
