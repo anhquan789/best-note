@@ -67,9 +67,16 @@ void main() {
     expect(find.text('Plan'), findsWidgets);
   });
 
+  testWidgets('Mời qua liên kết bằng tiếng Nhật: tên vai trò cũng theo ngôn ngữ', (tester) async {
+    await open(tester, '/settings/members/invite', 'ja');
+    expect(find.text('編集者'), findsOneWidget);
+    expect(find.text('Người chỉnh sửa'), findsNothing);
+  });
+
   testWidgets('Thông báo bằng tiếng Nhật', (tester) async {
     await open(tester, '/notifications', 'ja');
     expect(find.text('通知'), findsWidgets);
+    expect(find.text('この項目を閲覧する権限がなくなりました'), findsWidgets, reason: 'câu bảo vệ của mục bị ẩn theo ngôn ngữ đang chọn');
     expect(tester.takeException(), isNull);
   });
 
