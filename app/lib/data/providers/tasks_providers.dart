@@ -23,6 +23,16 @@ final taskIdProvider = Provider<String Function()>((ref) => newUuid);
 
 const maxTaskTitle = 200;
 
+/// Các việc đang được lưu (để giao diện hiện trạng thái đang lưu và bỏ qua chạm lặp). Hết khi lưu xong, kể cả khi lỗi và đã hoàn tác.
+class TaskSavingNotifier extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+  void begin(String id) => state = {...state, id};
+  void end(String id) => state = {...state}..remove(id);
+}
+
+final taskSavingProvider = NotifierProvider<TaskSavingNotifier, Set<String>>(TaskSavingNotifier.new);
+
 /// Kiểm tên việc đã cắt khoảng trắng: không rỗng, tối đa [maxTaskTitle] ký tự (đếm theo ký tự). null = hợp lệ.
 String? validateTaskTitle(String raw) {
   final t = raw.trim();
@@ -165,6 +175,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     if (before == null) throw const TaskException('Không tìm thấy việc (có thể đã bị xóa).');
     final next = change(before);
     _set([for (final t in _items) t.id == id ? next : t]);
+    final saving = ref.read(taskSavingProvider.notifier)..begin(id);
     try {
       final saved = await _repo.update(next);
       _swap(next, saved);
@@ -176,6 +187,8 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     } catch (_) {
       _swap(next, before);
       throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
+    } finally {
+      saving.end(id);
     }
   }
 
