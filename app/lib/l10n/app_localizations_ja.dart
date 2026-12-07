@@ -871,4 +871,1385 @@ class AppLocalizationsJa extends AppLocalizations {
   String notesClearFilter(String label) {
     return 'フィルター #$label を解除';
   }
+
+  @override
+  String get calSearchSoon => '予定の検索は後のステップで追加されます';
+
+  @override
+  String get calMoreSoon => 'この画面は後のステップで追加されます';
+
+  @override
+  String get calOfflineDetailsSoon => 'オフライン表示は後のステップで追加されます';
+
+  @override
+  String get calNoAccessTitle => 'カレンダーを見る権限がありません';
+
+  @override
+  String get calNoAccessText => 'ワークスペースのオーナーまたは管理者に権限を依頼してください。';
+
+  @override
+  String get calErrorTitle => 'カレンダーを読み込めませんでした';
+
+  @override
+  String get calErrorFallback => '接続後にもう一度お試しください。';
+
+  @override
+  String get calRetry => '再試行';
+
+  @override
+  String get calEmptyTitle => '予定はまだありません';
+
+  @override
+  String get calEmptyText => '最初の会議を作成 — チーム全員のカレンダーに表示されます。';
+
+  @override
+  String get calCreateEvent => '予定を作成';
+
+  @override
+  String get calLoadEarlier => '前の日を読み込む';
+
+  @override
+  String get calBackToToday => '今日に戻る';
+
+  @override
+  String get calAllDay => '終日';
+
+  @override
+  String get calOfflineTail => '端末に読み込み済みの予定のみ表示 · ';
+
+  @override
+  String get calQuickTitle => '新しい予定';
+
+  @override
+  String get calQuickOffline => 'オフライン — 予定は端末に保存され、接続後に同期します';
+
+  @override
+  String get calQuickLocked => 'カレンダーは閲覧のみの権限のため、予定は作成できません。';
+
+  @override
+  String get calQuickField => '自然に入力 — 日時はアプリが読み取ります';
+
+  @override
+  String get calQuickHint => '明日15時に会議';
+
+  @override
+  String get calQuickTry => '例：';
+
+  @override
+  String get calQuickExample1 => '明日15時に会議';
+
+  @override
+  String get calQuickExample2 => '明日15時 会議';
+
+  @override
+  String get calQuickEndsAfter => '終了まで';
+
+  @override
+  String get calQuickMore => '詳細を追加';
+
+  @override
+  String get calQuickSave => '保存';
+
+  @override
+  String get calQuickDetailSoon => '予定の詳細（繰り返し、招待、場所など）は後のステップで追加されます';
+
+  @override
+  String get calQuickTimeSoon => '時刻とタイムゾーンの詳細選択は後のステップで追加されます';
+
+  @override
+  String get calEventTitle => '予定';
+
+  @override
+  String get calEventOpenError => '予定を開けませんでした';
+
+  @override
+  String get calEventNotFound => 'この予定は存在しないか、まだ端末に読み込まれていません。';
+
+  @override
+  String get calBack => '戻る';
+
+  @override
+  String get calEdit => '編集';
+
+  @override
+  String get calDelete => '削除';
+
+  @override
+  String get calShare => '予定を共有';
+
+  @override
+  String get calShareSoon => '予定の共有は後のステップで追加されます';
+
+  @override
+  String get calMore => 'その他';
+
+  @override
+  String get calDuplicateSoon => '予定の複製は後のステップで追加されます';
+
+  @override
+  String get calDeleteEvent => '予定を削除';
+
+  @override
+  String get calOfflineViewing => 'オフライン — 読み込み済みのコピーを表示中';
+
+  @override
+  String get calViewOnlyEvent => 'この予定は閲覧のみです — 編集・削除はできません。';
+
+  @override
+  String get calNoNote => 'この予定にはまだノートがありません。';
+
+  @override
+  String get calOpenNote => '予定のノートを開く';
+
+  @override
+  String get calNoteSoon => '予定のノートは後のステップで追加されます';
+
+  @override
+  String get calYourTime => 'あなたのタイムゾーンでの時刻 · ';
+
+  @override
+  String get calOriginalZone => '元のタイムゾーン：';
+
+  @override
+  String get calOngoing => '進行中';
+
+  @override
+  String get calEnded => '終了';
+
+  @override
+  String get calDeleteViewOnly => '閲覧のみの権限のため、予定は削除できません。';
+
+  @override
+  String get calCancel => 'キャンセル';
+
+  @override
+  String get calUndo => '元に戻す';
+
+  @override
+  String get calEditTitle => '予定を編集';
+
+  @override
+  String get calClose => '閉じる';
+
+  @override
+  String get calEventName => '予定の名前';
+
+  @override
+  String get calAllDayLabel => '終日';
+
+  @override
+  String get calDate => '日付';
+
+  @override
+  String get calStarts => '開始';
+
+  @override
+  String get calEnds => '終了';
+
+  @override
+  String get calEndAfterStart => '終了時刻は開始時刻より後にしてください。';
+
+  @override
+  String get calColor => '色';
+
+  @override
+  String get calDeleteKeepsNote => '予定のノートは残ります。';
+
+  @override
+  String get calNoTitle => '（名前なし）';
+
+  @override
+  String get calSaveEvent => '予定を保存';
+
+  @override
+  String get calSavedChanges => '変更を保存しました';
+
+  @override
+  String get calEditLocked => '閲覧のみの権限のため、以下の項目はロックされています。';
+
+  @override
+  String get calDiscardTitle => '変更を破棄しますか？';
+
+  @override
+  String get calDiscardText => '保存していない変更は失われます。';
+
+  @override
+  String get calKeepEditing => '編集を続ける';
+
+  @override
+  String get calDiscard => '変更を破棄';
+
+  @override
+  String get calConflictTitle => '予定は別の場所で編集されました';
+
+  @override
+  String get calKeepMine => '自分の版を残す';
+
+  @override
+  String get calUseRemote => '新しい版を使う';
+
+  @override
+  String get calLater => '後で';
+
+  @override
+  String get calDeleteAnyway => '削除する';
+
+  @override
+  String get calRepeatTitle => '繰り返し';
+
+  @override
+  String get calRepeatNone => '繰り返さない';
+
+  @override
+  String get calRepeatDaily => '毎日';
+
+  @override
+  String get calRepeatWeekly => '毎週';
+
+  @override
+  String get calRepeatMonthly => '毎月';
+
+  @override
+  String get calRepeatCustom => 'カスタム';
+
+  @override
+  String get calRepeatCustomHint => '2週間ごと、月曜と水曜…';
+
+  @override
+  String get calRepeatEvery => '毎';
+
+  @override
+  String get calRepeatUnitDay => '日';
+
+  @override
+  String get calRepeatUnitWeek => '週';
+
+  @override
+  String get calRepeatUnitMonth => '月';
+
+  @override
+  String get calRepeatDecrease => '減らす';
+
+  @override
+  String get calRepeatIncrease => '増やす';
+
+  @override
+  String get calRepeatEnds => '終了';
+
+  @override
+  String get calRepeatEndNever => 'なし';
+
+  @override
+  String get calRepeatEndDate => '指定日まで';
+
+  @override
+  String get calRepeatEndCount => '回数で';
+
+  @override
+  String get calRepeatEndDateField => '終了日';
+
+  @override
+  String get calRepeatPlus1Month => '+1か月';
+
+  @override
+  String get calRepeatPlus3Months => '+3か月';
+
+  @override
+  String get calRepeatYearEnd => '年末';
+
+  @override
+  String get calRepeatTimes => '回';
+
+  @override
+  String get calRepeatNext => '今後の予定';
+
+  @override
+  String get calRepeatDone => '完了';
+
+  @override
+  String get calRepeatLocked => '閲覧のみの権限のため、繰り返しは変更できません。';
+
+  @override
+  String get calRepeatRawKept => 'この繰り返しルールはそのまま保持されます。置き換えるには下から選んでください。';
+
+  @override
+  String get calScopeEditTitle => '変更の適用範囲…';
+
+  @override
+  String get calScopeThis => 'この予定のみ';
+
+  @override
+  String get calScopeFuture => 'この予定以降すべて';
+
+  @override
+  String get calScopeAll => 'すべての予定';
+
+  @override
+  String get calScopeSave => '保存';
+
+  @override
+  String get calDeleteRepeatTitle => '繰り返しの予定を削除しますか？';
+
+  @override
+  String get calDeletedNoUndo => '削除しました';
+
+  @override
+  String get calLocationTitle => '場所';
+
+  @override
+  String get calLocationHint => '会議室、住所、または会議リンク';
+
+  @override
+  String get calLocationLocked => '場所は閲覧のみで、編集はできません。';
+
+  @override
+  String get calLocationNote => '場所はテキストのみです（地図は未対応）。Webリンクは開く前に確認します。';
+
+  @override
+  String get calLocationLink => 'オンライン会議のリンク';
+
+  @override
+  String get calClear => '消去';
+
+  @override
+  String get calInviteesTitle => '参加者';
+
+  @override
+  String get calInviteesSearch => 'メンバーを検索';
+
+  @override
+  String get calInviteesAll => 'すべて選択';
+
+  @override
+  String get calInviteesNone => 'すべて選択解除';
+
+  @override
+  String get calInviteesEmpty => 'メンバーが見つかりません。';
+
+  @override
+  String get calInviteesOrganizer => '主催者';
+
+  @override
+  String get calInviteesLocked => '参加者リストは閲覧のみで、編集はできません。';
+
+  @override
+  String get calTzTitle => 'タイムゾーン';
+
+  @override
+  String get calTzSearch => '都市を検索（Tokyo、東京、Hà Nội…）';
+
+  @override
+  String get calTzEmpty => 'タイムゾーンが見つかりません。';
+
+  @override
+  String get calTzYourTime => 'あなたの時刻';
+
+  @override
+  String get calTzSame => '同じ時刻';
+
+  @override
+  String get calTzDst => '夏時間';
+
+  @override
+  String get calTzNextDay => '翌日';
+
+  @override
+  String get calTzPrevDay => '前日';
+
+  @override
+  String get calTzSameDay => '同じ日';
+
+  @override
+  String get calTzLocked => 'タイムゾーンは閲覧のみで、編集はできません。';
+
+  @override
+  String get calEventLocation => '場所';
+
+  @override
+  String get calEventAttendees => '参加者';
+
+  @override
+  String get calEventTimeZone => 'タイムゾーン';
+
+  @override
+  String get calNoneYet => 'まだありません';
+
+  @override
+  String get calNoInvitees => 'まだ誰も招待していません';
+
+  @override
+  String get calReminderTitle => 'リマインダー';
+
+  @override
+  String get calReminderBefore => '事前に通知';
+
+  @override
+  String get calReminderAdd => '追加';
+
+  @override
+  String get calReminderUnitMin => '分';
+
+  @override
+  String get calReminderUnitHour => '時間';
+
+  @override
+  String get calReminderUnitDay => '日';
+
+  @override
+  String get calReminderRemove => '削除';
+
+  @override
+  String get calReminderPreview => '通知する時刻';
+
+  @override
+  String get calReminderPast => '過去';
+
+  @override
+  String get calReminderLimit => '1つの予定につきリマインダーは最大5件です。';
+
+  @override
+  String get calReminderLocked => 'リマインダーは閲覧のみで、編集はできません。';
+
+  @override
+  String get calReminderFoot => '予定の時刻が変わるとリマインダーも移動し、予定が中止されると自動的に取り消されます。';
+
+  @override
+  String get calEventReminders => 'リマインダー';
+
+  @override
+  String get calNoReminders => '通知なし';
+
+  @override
+  String get calRemindersUnavailable => 'まだ利用できません';
+
+  @override
+  String get calCreateNote => '会議ノートを作成';
+
+  @override
+  String get calNoteCreating => '作成中…';
+
+  @override
+  String get calOpenOccurrenceNote => 'この回のノートを開く';
+
+  @override
+  String get calCreateOccurrenceNote => 'この回のノートを作成';
+
+  @override
+  String get calOpenPreviousNote => '前回のノートを開く';
+
+  @override
+  String get calOpenSeriesNote => 'シリーズのノートを開く';
+
+  @override
+  String get calCreateSeriesNote => 'シリーズのノートを作成';
+
+  @override
+  String get calNoteCreateFailed => 'ノートを作成できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String calShownUpTo(String date) {
+    return '$dateまで表示';
+  }
+
+  @override
+  String calEventLabel(String title, String time) {
+    return '$title、$time';
+  }
+
+  @override
+  String calTimeRange(String start, String end) {
+    return '$start〜$end';
+  }
+
+  @override
+  String get calQuickSavedOffline => '端末に保存しました — 接続後に同期します';
+
+  @override
+  String calQuickCreated(String title) {
+    return '「$title」を作成しました';
+  }
+
+  @override
+  String calStartsIn(String d) {
+    return '$d後に開始';
+  }
+
+  @override
+  String calRemaining(String d) {
+    return '進行中 · 残り$d';
+  }
+
+  @override
+  String get calDeleteTitle => '予定を削除しますか？';
+
+  @override
+  String calDeleted(String title) {
+    return '「$title」を削除しました';
+  }
+
+  @override
+  String calDeleteNotifies(int n) {
+    return '参加者$n人にキャンセルが通知されます。';
+  }
+
+  @override
+  String calConflictText(String remoteTitle) {
+    return '新しい版の名前は「$remoteTitle」です。どちらを残しますか？';
+  }
+
+  @override
+  String calDeleteConflict(String remoteTitle) {
+    return '予定が別の場所で編集されました（「$remoteTitle」）。この新しい版を削除しますか？';
+  }
+
+  @override
+  String calRepeatOnWeekday(String dow) {
+    return '$dow';
+  }
+
+  @override
+  String calRepeatOnDay(int day) {
+    return '毎月$day日';
+  }
+
+  @override
+  String calInviteeRemove(String name) {
+    return '$nameを外す';
+  }
+
+  @override
+  String calPeopleCount(int n) {
+    return '$n人';
+  }
+
+  @override
+  String get colorSheetTitle => '予定の色';
+
+  @override
+  String get colorSheetGroup => '色';
+
+  @override
+  String get colorSheetLocked => '色は閲覧のみで、変更はできません。';
+
+  @override
+  String get colorSheetHint => '各色には名前と形が付いているため、色が見分けにくくても区別できます。';
+
+  @override
+  String colorSheetPreview(String range, String name) {
+    return '$range · $name';
+  }
+
+  @override
+  String get dayToday => '今日';
+
+  @override
+  String get dayPrevDay => '前の日';
+
+  @override
+  String get dayNextDay => '次の日';
+
+  @override
+  String get dayMore => 'その他';
+
+  @override
+  String get dayMonthView => '月表示';
+
+  @override
+  String get dayListView => 'リスト表示';
+
+  @override
+  String get dayBack => '戻る';
+
+  @override
+  String get dayAddToDay => 'この日に追加';
+
+  @override
+  String get dayNewEvent => '新しい予定';
+
+  @override
+  String get dayNewTask => '期限付きタスク';
+
+  @override
+  String get dayDailyNote => 'デイリーノート';
+
+  @override
+  String get dayShared => '共有';
+
+  @override
+  String get dayDailySoon => 'デイリーノートは後のステップで追加されます';
+
+  @override
+  String get dayTasksDue => '期限のタスク';
+
+  @override
+  String get dayOverdue => '期限切れ';
+
+  @override
+  String get dayNoTasks => 'この日が期限のタスクはありません。';
+
+  @override
+  String get dayEvents => '予定';
+
+  @override
+  String get dayAllDay => '終日';
+
+  @override
+  String get dayNoEvents => 'この日の予定はまだありません。';
+
+  @override
+  String get dayLive => '進行中';
+
+  @override
+  String get daySetTime => '時刻を設定';
+
+  @override
+  String get daySetTimeTitle => 'タスクの時刻を設定';
+
+  @override
+  String get dayRemoveTime => '時刻を外す（期限日のみ残す）';
+
+  @override
+  String get dayOfflineBanner => 'オフライン — 読み込み済みのデータを表示中。変更は後で同期します';
+
+  @override
+  String get dayAddTaskTitle => '期限付きタスクを追加';
+
+  @override
+  String get dayTaskHint => '例：見積書を送る';
+
+  @override
+  String get dayAdd => '追加';
+
+  @override
+  String get dayTasksFailedTitle => 'タスク一覧を読み込めませんでした';
+
+  @override
+  String get dayRetry => '再試行';
+
+  @override
+  String get daySaving => '保存中';
+
+  @override
+  String dayDailyNone(String dm) {
+    return 'まだありません — タップして$dmのノートを書く';
+  }
+
+  @override
+  String dayOverdueMore(int n) {
+    return 'ほか$n件の期限切れタスク';
+  }
+
+  @override
+  String daySummary(int events, int open, int total) {
+    return '予定$events件 · タスク残り$open/$total';
+  }
+
+  @override
+  String dayAddTaskFor(String day) {
+    return '期限：$day';
+  }
+
+  @override
+  String dayTaskDone(String title) {
+    return '完了：$title';
+  }
+
+  @override
+  String dayTaskOpen(String title) {
+    return '未完了：$title';
+  }
+
+  @override
+  String get meetFindTitle => '会議ノートを検索';
+
+  @override
+  String get meetFindBack => '戻る';
+
+  @override
+  String get meetFindOffline => 'オフライン — 端末に読み込み済みのノートのみ検索します';
+
+  @override
+  String get meetFindHint => '会議の内容を検索（例：予算）';
+
+  @override
+  String get meetFindField => '会議ノートを検索';
+
+  @override
+  String get meetFindClear => 'キーワードを消去';
+
+  @override
+  String get meetFindRecent => '最近の検索';
+
+  @override
+  String get meetFindAll => 'すべての会議ノート（新しい順）';
+
+  @override
+  String get meetFindEmptyTitle => '会議が見つかりません';
+
+  @override
+  String get meetFindEmptyText => '別のキーワードを試すか、フィルターを緩めてください。ノートのある会議のみ検索されます。';
+
+  @override
+  String get meetFindNoNotesTitle => '会議ノートはまだありません';
+
+  @override
+  String get meetFindNoNotesText => '会議に付けたノートはここで検索できます。';
+
+  @override
+  String get meetFindClearFilters => 'フィルターを解除';
+
+  @override
+  String get meetFindErrorTitle => '会議ノートを読み込めませんでした';
+
+  @override
+  String get meetFindRetry => '再試行';
+
+  @override
+  String get meetFindFilters => 'フィルター';
+
+  @override
+  String get meetFindFiltersGroup => '適用中のフィルター';
+
+  @override
+  String get meetFindSheetDate => '期間';
+
+  @override
+  String get meetFindSheetPeople => '出席者';
+
+  @override
+  String get meetFindSheetTags => 'タグ／プロジェクト';
+
+  @override
+  String get meetFindSheetType => '会議の種類';
+
+  @override
+  String get meetFindRecurringOnly => '繰り返しのみ';
+
+  @override
+  String get meetFindRecurring => '繰り返し';
+
+  @override
+  String get meetFindClearSheet => '解除';
+
+  @override
+  String get meetFindAnyTime => 'いつでも';
+
+  @override
+  String get meetFindDays7 => '7日間';
+
+  @override
+  String get meetFindDays30 => '30日間';
+
+  @override
+  String get meetFindLastWeek => '先週';
+
+  @override
+  String get meetFindNoPeople => 'これらの会議には出席者の記録がまだありません。';
+
+  @override
+  String get meetFindNoTags => '会議ノートにタグはまだありません。';
+
+  @override
+  String meetFindFiltersWithCount(int n) {
+    return 'フィルター · $n';
+  }
+
+  @override
+  String meetFindSummary(int n) {
+    return '一致するノートのある会議：$n件';
+  }
+
+  @override
+  String meetFindShow(int n) {
+    return '$n件の会議を見る';
+  }
+
+  @override
+  String meetFindRemoveFilter(String what) {
+    return 'フィルター「$what」を解除';
+  }
+
+  @override
+  String meetFindResultLabel(String title, String when) {
+    return '$title、$when';
+  }
+
+  @override
+  String get meetingTitle => '会議とノート';
+
+  @override
+  String get meetingBack => '戻る';
+
+  @override
+  String get meetingOffline => 'オフライン — 読み込み済みのノートのみ表示';
+
+  @override
+  String get meetingWeekGroup => '今週';
+
+  @override
+  String get meetingFilterGroup => 'ノートで絞り込み';
+
+  @override
+  String get meetingPreview => 'プレビュー';
+
+  @override
+  String get meetingToday => '今日';
+
+  @override
+  String get meetingYesterday => '昨日';
+
+  @override
+  String get meetingTomorrow => '明日';
+
+  @override
+  String get meetingNote => 'ノート';
+
+  @override
+  String get meetingNoNote => '未記入';
+
+  @override
+  String get meetingQuick => 'クイックメモ';
+
+  @override
+  String get meetingLegendHas => 'ノートあり';
+
+  @override
+  String get meetingLegendMissed => '開催済み・ノートなし';
+
+  @override
+  String get meetingLegendUpcoming => '今後';
+
+  @override
+  String get meetingEmptyTitle => '会議はありません';
+
+  @override
+  String get meetingNoMatch => '一致する会議はありません';
+
+  @override
+  String get meetingNoMeetingThatDay => 'この日に会議はありません';
+
+  @override
+  String get meetingErrorTitle => 'カレンダーを読み込めませんでした';
+
+  @override
+  String get meetingRetry => '再試行';
+
+  @override
+  String get meetingQuickTitle => '会議のクイックメモ';
+
+  @override
+  String get meetingQuickHint => '決定事項、やること、要点…';
+
+  @override
+  String get meetingQuickField => 'クイックメモの内容';
+
+  @override
+  String get meetingLater => '後で';
+
+  @override
+  String get meetingSave => '会議に保存';
+
+  @override
+  String get meetingSaving => '保存中…';
+
+  @override
+  String get meetingFindEntry => '会議ノートを検索';
+
+  @override
+  String get meetingTasksEntry => '会議からのタスク';
+
+  @override
+  String meetingAll(int n) {
+    return 'すべて $n';
+  }
+
+  @override
+  String meetingWithNote(int n) {
+    return 'ノートあり $n';
+  }
+
+  @override
+  String meetingWithoutNote(int n) {
+    return 'ノートなし $n';
+  }
+
+  @override
+  String meetingOpenTasks(int n) {
+    return '未完了のタスク$n件';
+  }
+
+  @override
+  String meetingSaved(String title) {
+    return '「$title」のノートを保存しました';
+  }
+
+  @override
+  String meetingQuickLabel(String title) {
+    return '$titleのクイックメモ';
+  }
+
+  @override
+  String get meetTasksTitle => '会議からのタスク';
+
+  @override
+  String get meetTasksBack => '戻る';
+
+  @override
+  String get meetTasksOffline => 'オフライン — 変更は端末に保存され、接続後に同期します';
+
+  @override
+  String get meetTasksByMeeting => '会議別';
+
+  @override
+  String get meetTasksByDue => '期限別';
+
+  @override
+  String get meetTasksEveryone => '全員';
+
+  @override
+  String get meetTasksMine => '自分の';
+
+  @override
+  String get meetTasksShowDone => '完了したタスクを表示';
+
+  @override
+  String get meetTasksGroupLabel => 'タスクのグループ化';
+
+  @override
+  String get meetTasksWhoLabel => '担当者で絞り込み';
+
+  @override
+  String get meetTasksEmptyTitle => '会議からのタスクは残っていません';
+
+  @override
+  String get meetTasksEmptyText => '会議から生じたタスクはすべて完了しました。';
+
+  @override
+  String get meetTasksNoneTitle => '会議からのタスクはまだありません';
+
+  @override
+  String get meetTasksNoneText => '会議ノート内のタスクがここに表示されます。';
+
+  @override
+  String get meetTasksErrorTitle => 'タスクを読み込めませんでした';
+
+  @override
+  String get meetTasksRetry => '再試行';
+
+  @override
+  String get meetTasksUndo => '元に戻す';
+
+  @override
+  String get meetTasksToday => '今日';
+
+  @override
+  String get meetTasksTomorrow => '明日';
+
+  @override
+  String get meetTasksOverdue => '期限切れ';
+
+  @override
+  String get meetTasksWeek => '今週中';
+
+  @override
+  String get meetTasksLater => 'それ以降';
+
+  @override
+  String get meetTasksDone => '完了';
+
+  @override
+  String get meetTasksReopened => 'タスクを再開しました';
+
+  @override
+  String get meetTasksViewOnly => '閲覧のみの権限のため、タスクの状態は変更できません';
+
+  @override
+  String meetTasksProgress(int done, int total) {
+    return '$done/$total件のタスクが完了';
+  }
+
+  @override
+  String meetTasksOverdueDays(int n) {
+    return '$n日超過';
+  }
+
+  @override
+  String meetTasksGroupCount(String label, int n) {
+    return '$label · $n';
+  }
+
+  @override
+  String meetTasksDoneToast(String title) {
+    return '完了 · 会議ノート「$title」は開いたときに更新されます';
+  }
+
+  @override
+  String meetTasksOpenMeeting(String title) {
+    return '会議ノート「$title」を開く';
+  }
+
+  @override
+  String get calOfflineTitle => 'オフライン時のカレンダー';
+
+  @override
+  String get calOfflineBack => '戻る';
+
+  @override
+  String get calOfflineQueue => '同期キュー';
+
+  @override
+  String get calOfflineDeletedFallback => '削除された予定';
+
+  @override
+  String get calOfflineOfflineHint => 'カレンダーにすぐ表示され、接続後に送信されます。';
+
+  @override
+  String get calOfflineSyncingHint => 'いつもどおりカレンダーをお使いください。';
+
+  @override
+  String get calOfflineOkHint => 'カレンダーの変更はすべて送信されました。';
+
+  @override
+  String get calOfflineEmpty => '待機中のカレンダーの変更はありません。';
+
+  @override
+  String get calOfflineCreate => '予定を作成（オフライン）';
+
+  @override
+  String get calOfflineWaitNetwork => '接続待ち';
+
+  @override
+  String get calOfflineSending => '送信中…';
+
+  @override
+  String get calOfflineSyncNow => '今すぐ同期';
+
+  @override
+  String get calOfflineViewOnly => '閲覧のみの権限のため、オフライン中は予定を作成できません。';
+
+  @override
+  String get calOfflineFoot =>
+      '変更は端末に保存され、アプリを閉じて開き直しても失われません。他の人が編集中の予定を削除した場合は、アプリが知らせてあなたの内容を保持します。';
+
+  @override
+  String get calOfflineSyncing => '同期中…';
+
+  @override
+  String get calOfflineAllSynced => '同期が完了しました';
+
+  @override
+  String calOfflineOfflinePill(int n) {
+    return 'オフライン · 同期待ちの変更$n件';
+  }
+
+  @override
+  String calOfflinePendingPill(int n) {
+    return '同期待ちの変更$n件';
+  }
+
+  @override
+  String get timeSheetTitle => '時刻を選択';
+
+  @override
+  String get timeSheetStep => '15分刻み';
+
+  @override
+  String get timeSheetHourGroup => '時と分';
+
+  @override
+  String get timeSheetHour => '時';
+
+  @override
+  String get timeSheetMinute => '分';
+
+  @override
+  String get timeSheetEndsAfter => '終了まで';
+
+  @override
+  String timeSheetDstGap(String picked, String actual) {
+    return 'この日は$pickedが存在しない（時計が進む）ため、$actualとして保存されます。';
+  }
+
+  @override
+  String get taskDoneTitle => 'タスクの完了';
+
+  @override
+  String get taskDoneOffline => 'オフライン — 完了マークは端末に反映され、後で同期します';
+
+  @override
+  String get taskDoneLead => '1つのタスクを2か所で：カレンダーでもノートでもチェックでき、もう一方にすぐ反映されます。';
+
+  @override
+  String get taskDoneCalHead => 'カレンダー · 期限のタスク';
+
+  @override
+  String get taskDoneNoteHead => '予定のノート内';
+
+  @override
+  String get taskDoneNoteTitle => 'やること';
+
+  @override
+  String get taskDoneTaskTitle => 'Kumaに見積書を送る';
+
+  @override
+  String get taskDoneTaskSub => '09:30 · 第4四半期の計画会議';
+
+  @override
+  String get taskDoneOpen => '未完了';
+
+  @override
+  String get taskDoneAssignee => '担当者：Linh Trần · 編集権限のある人なら誰でも完了にできます';
+
+  @override
+  String get taskDoneViewer =>
+      '閲覧またはコメントのみの権限のため、完了チェックはロックされています。編集権限のある人は、担当者でなくてもチェックできます。';
+
+  @override
+  String get taskDoneSaving => '保存中';
+
+  @override
+  String get taskDoneError => '保存できなかったため元に戻しました。接続を確認してもう一度お試しください。';
+
+  @override
+  String get taskDoneUndo => '元に戻す';
+
+  @override
+  String get taskDoneHistHead => '最近の履歴';
+
+  @override
+  String get taskDoneHistEmpty => '履歴はまだありません — チェックしてみましょう。';
+
+  @override
+  String get taskDoneLabHead => 'お試し';
+
+  @override
+  String get taskDoneRemote => 'Hàが別の端末でチェック';
+
+  @override
+  String get taskDoneFailNext => '次の保存を失敗にする';
+
+  @override
+  String get taskDoneReset => 'タスクをリセット';
+
+  @override
+  String get taskDoneMe => 'あなた';
+
+  @override
+  String get taskDoneHa => 'Hà';
+
+  @override
+  String taskDoneDone(String by, String at) {
+    return '$byが$atに完了';
+  }
+
+  @override
+  String taskDoneHistDone(String n, String at) {
+    return '$nが$atに完了';
+  }
+
+  @override
+  String taskDoneHistUndone(String n, String at) {
+    return '$nが$atに解除';
+  }
+
+  @override
+  String calTzDiffHours(String sign, int hours, String minutes) {
+    return '$sign$hours$minutes時間';
+  }
+
+  @override
+  String get calColor0 => 'ティール';
+
+  @override
+  String get calColor1 => '青';
+
+  @override
+  String get calColor2 => '紫';
+
+  @override
+  String get calColor3 => 'ピンク';
+
+  @override
+  String get calColor4 => 'オレンジ';
+
+  @override
+  String get calColor5 => '黄';
+
+  @override
+  String get calColor6 => '緑';
+
+  @override
+  String get calColor7 => 'グレー';
+
+  @override
+  String get dayCheckedOn => '完了を解除';
+
+  @override
+  String get dayCheckedOff => '完了にする';
+
+  @override
+  String meetTasksReopenLabel(String task) {
+    return 'タスク「$task」を再開';
+  }
+
+  @override
+  String meetTasksTickLabel(String task) {
+    return 'タスク「$task」を完了にする';
+  }
+
+  @override
+  String calOfflineCacheSameYear(int m1, int m2, int year) {
+    return '端末に読み込み済みのデータ：$year年$m1月〜$m2月。この範囲外は「データなし」と表示されます。';
+  }
+
+  @override
+  String calOfflineCacheDiffYear(int m1, int y1, int m2, int y2) {
+    return '端末に読み込み済みのデータ：$y1年$m1月〜$y2年$m2月。この範囲外は「データなし」と表示されます。';
+  }
+
+  @override
+  String get calOfflineKindCreate => '作成';
+
+  @override
+  String get calOfflineKindUpdate => '編集';
+
+  @override
+  String get calOfflineKindDelete => '削除';
+
+  @override
+  String get calOfflineStateWaiting => '同期待ち';
+
+  @override
+  String get calOfflineStateConflict => '統合が必要';
+
+  @override
+  String get calOfflineStateRejected => '拒否されました';
+
+  @override
+  String calOfflineRejectedWith(String error) {
+    return '適用できませんでした：$error。入力した内容は、確認やコピーのために保持されています。';
+  }
+
+  @override
+  String get calOfflineRejectedWithout =>
+      '適用できませんでした。入力した内容は、確認やコピーのために保持されています。';
+
+  @override
+  String timeSheetMinutes(int m) {
+    return '$m分';
+  }
+
+  @override
+  String timeSheetHours(int h) {
+    return '$h時間';
+  }
+
+  @override
+  String timeSheetHoursMinutes(int h, int m) {
+    return '$h時間$m分';
+  }
+
+  @override
+  String timeSheetSummary(String from, String to, String duration) {
+    return '$from〜$to · $duration';
+  }
+
+  @override
+  String get calDayNotLoaded => 'この日はまだ端末に読み込まれていません。表示には接続が必要です。';
+
+  @override
+  String get calDayEmptyHint => 'この日は空いています — 時間枠か＋ボタンをタップして予定を作成します。';
+
+  @override
+  String get calMonthHint => '横にスワイプで月を切り替え · 日をタップでプレビュー';
+
+  @override
+  String calWeekNumber(int n) {
+    return '第$n週';
+  }
+
+  @override
+  String get calRangeNotLoaded => 'この期間はまだ端末に読み込まれていません。表示には接続が必要です。';
+
+  @override
+  String get calNoEventsLabel => '予定なし';
+
+  @override
+  String calEventsCount(int n) {
+    return '予定$n件';
+  }
+
+  @override
+  String get calNoEvents => '予定なし';
+
+  @override
+  String get calOpenDay => '日を開く';
+
+  @override
+  String get calAddEvent => '予定を追加';
+
+  @override
+  String get calNoDataDay => 'この日のデータはまだ端末にありません。';
+
+  @override
+  String get calEmptyAdd => 'カレンダーは空です — 「追加」をタップして最初の予定を作成します。';
+
+  @override
+  String get calDayEmptyShort => 'この日の予定はまだありません。';
+
+  @override
+  String get calWeekNotLoaded => '今週はまだ端末に読み込まれていません。表示には接続が必要です。';
+
+  @override
+  String get calWeekEmpty => '今週の予定はまだありません — ＋をタップして作成します。';
+
+  @override
+  String get calViewOnlyBadge => '閲覧のみ';
+
+  @override
+  String get calSearch => '予定を検索';
+
+  @override
+  String get calOfflineViewable => 'オフライン — 読み込み済みの予定を表示できます';
+
+  @override
+  String get calDetails => '詳細';
+
+  @override
+  String get calPrevMonth => '前の月';
+
+  @override
+  String get calNextMonth => '次の月';
+
+  @override
+  String get calViewDay => '日';
+
+  @override
+  String get calViewWeek => '週';
+
+  @override
+  String get calViewMonth => '月';
+
+  @override
+  String get calViewList => 'リスト';
+
+  @override
+  String get calWidget => 'カレンダーウィジェット';
+
+  @override
+  String get calGoogle => 'Googleカレンダー';
+
+  @override
+  String get calOfflineView => 'オフライン表示';
+
+  @override
+  String calConflictUpdated(String message) {
+    return '$message。新しい版に更新しました。';
+  }
+
+  @override
+  String get calDuplicate => '複製';
+
+  @override
+  String get taskDoneDocTitle => '第4四半期の計画会議';
 }

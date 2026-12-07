@@ -1,7 +1,8 @@
 import 'dart:ui' show Tristate;
 
 import 'package:best_note/core/theme/app_theme.dart';
-import 'package:best_note/features/calendar/calendar_strings.dart';
+import 'package:best_note/features/calendar/calendar_l10n.dart';
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:best_note/features/calendar/color_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -58,8 +59,8 @@ void main() {
   setUpAll(loadTestFonts);
 
   test('tám màu có tám hình khác nhau (không chỉ dựa vào màu)', () {
-    expect(CalendarStrings.colorGlyphs.toSet().length, 8);
-    expect(CalendarStrings.colorGlyphs.length, CalendarStrings.colorNames.length);
+    expect(calendarColorGlyphs.toSet().length, 8);
+    expect(calendarColorGlyphs.length, lookupAppLocalizations(const Locale('vi')).calColorNames.length);
   });
 
   testWidgets('hiện tiêu đề, đủ tám màu kèm tên và hình, xem trước', (tester) async {
@@ -67,8 +68,8 @@ void main() {
     expect(find.text('Màu sự kiện'), findsOneWidget);
     for (var i = 0; i < 8; i++) {
       expect(find.byKey(Key('color-$i')), findsOneWidget, reason: '$i');
-      expect(find.text(CalendarStrings.colorNames[i]), findsWidgets);
-      expect(find.text(CalendarStrings.colorGlyphs[i]), findsOneWidget);
+      expect(find.text(lookupAppLocalizations(const Locale('vi')).calColorNames[i]), findsWidgets);
+      expect(find.text(calendarColorGlyphs[i]), findsOneWidget);
     }
     expect(find.text('Họp kế hoạch quý 4'), findsOneWidget);
     expect(find.text('09:00 – 10:00 · Xanh dương'), findsOneWidget);

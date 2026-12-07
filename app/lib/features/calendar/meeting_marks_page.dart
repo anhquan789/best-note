@@ -16,7 +16,7 @@ import '../../data/providers/calendar_providers.dart';
 import '../../data/providers/meeting_providers.dart';
 import '../../data/repositories/calendar_repository.dart' show CalendarException;
 import 'event_paths.dart';
-import 'meeting_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-MEET-MARKS (Gói WP-10, lát 1) — Họp và ghi chú: dải tuần với dấu ghi chú, bộ lọc Tất cả / Có ghi chú / Chưa có ghi chú,
 /// xem trước ghi chú, danh sách theo ngày (±14 ngày), ghi nhanh cho cuộc họp đã qua (editor+).
@@ -61,9 +61,9 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
       body = async.hasError
           ? StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: MeetingStrings.errorTitle,
+              title: context.l10n.meetingErrorTitle,
               text: '',
-              actions: [PillButton(label: MeetingStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+              actions: [PillButton(label: context.l10n.meetingRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             )
           : const NotesSkeleton();
     } else {
@@ -89,7 +89,7 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Semantics(
           container: true,
-          label: MeetingStrings.weekGroup,
+          label: context.l10n.meetingWeekGroup,
           child: Row(children: [
             for (var i = 0; i < 7; i++)
               Expanded(
@@ -103,7 +103,7 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
                   onTap: () {
                     final k = _dayKeys[_dayId(DateTime(today.year, today.month, today.day + i))]?.currentContext;
                     if (k == null || !byDay.containsKey(DateTime(today.year, today.month, today.day + i))) {
-                      _toast(MeetingStrings.noMeetingThatDay);
+                      _toast(context.l10n.meetingNoMeetingThatDay);
                     } else {
                       Scrollable.ensureVisible(k, duration: context.motion.slow, curve: AppMotion.standard);
                     }
@@ -115,31 +115,31 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
         const SizedBox(height: AppTokens.s3),
         Semantics(
           container: true,
-          label: MeetingStrings.filterGroup,
+          label: context.l10n.meetingFilterGroup,
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(children: [
-              chip('mk-f-all', MeetingStrings.all(counts.all), MeetingFilter.all),
+              chip('mk-f-all', context.l10n.meetingAll(counts.all), MeetingFilter.all),
               const SizedBox(width: AppTokens.s2),
-              chip('mk-f-has', MeetingStrings.withNote(counts.withNote), MeetingFilter.withNote),
+              chip('mk-f-has', context.l10n.meetingWithNote(counts.withNote), MeetingFilter.withNote),
               const SizedBox(width: AppTokens.s2),
-              chip('mk-f-miss', MeetingStrings.withoutNote(counts.withoutNote), MeetingFilter.withoutNote),
+              chip('mk-f-miss', context.l10n.meetingWithoutNote(counts.withoutNote), MeetingFilter.withoutNote),
               const SizedBox(width: AppTokens.s2),
               Semantics(
                 button: true,
                 toggled: _preview,
-                label: MeetingStrings.preview,
+                label: context.l10n.meetingPreview,
                 excludeSemantics: true,
-                child: GestureDetector(key: const Key('mk-preview'), behavior: HitTestBehavior.opaque, onTap: () => setState(() => _preview = !_preview), child: _Chip(label: MeetingStrings.preview, on: _preview, check: true)),
+                child: GestureDetector(key: const Key('mk-preview'), behavior: HitTestBehavior.opaque, onTap: () => setState(() => _preview = !_preview), child: _Chip(label: context.l10n.meetingPreview, on: _preview, check: true)),
               ),
             ]),
           ),
         ),
         const SizedBox(height: AppTokens.s3),
         if (all.isEmpty)
-          StateBlock(art: const ToneArt(icon: 'calendar', tone: NoteTone.neutral), title: MeetingStrings.emptyTitle, text: '', actions: const [])
+          StateBlock(art: const ToneArt(icon: 'calendar', tone: NoteTone.neutral), title: context.l10n.meetingEmptyTitle, text: '', actions: const [])
         else if (shown.isEmpty)
-          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s8), child: Text(MeetingStrings.noMatch, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tBody)))
+          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s8), child: Text(context.l10n.meetingNoMatch, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tBody)))
         else ...[
           for (final d in days)
             Container(
@@ -154,7 +154,7 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
                   color: d == today ? t.accentSoft : t.surface2,
                   child: Row(children: [
                     Expanded(child: Semantics(header: true, child: Text(labels.dayLabel(d), style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)))),
-                    Text(d == today ? MeetingStrings.today : d == DateTime(today.year, today.month, today.day - 1) ? MeetingStrings.yesterday : d == DateTime(today.year, today.month, today.day + 1) ? MeetingStrings.tomorrow : '', style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+                    Text(d == today ? context.l10n.meetingToday : d == DateTime(today.year, today.month, today.day - 1) ? context.l10n.meetingYesterday : d == DateTime(today.year, today.month, today.day + 1) ? context.l10n.meetingTomorrow : '', style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
                   ]),
                 ),
                 for (var i = 0; i < byDay[d]!.length; i++) ...[
@@ -174,9 +174,9 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
           Padding(
             padding: const EdgeInsets.only(top: AppTokens.s2),
             child: Wrap(spacing: AppTokens.s4, runSpacing: AppTokens.s2, children: [
-              _Legend(mark: MeetingMark.hasNote, label: MeetingStrings.legendHas),
-              _Legend(mark: MeetingMark.missed, label: MeetingStrings.legendMissed),
-              _Legend(mark: MeetingMark.upcoming, label: MeetingStrings.legendUpcoming),
+              _Legend(mark: MeetingMark.hasNote, label: context.l10n.meetingLegendHas),
+              _Legend(mark: MeetingMark.missed, label: context.l10n.meetingLegendMissed),
+              _Legend(mark: MeetingMark.upcoming, label: context.l10n.meetingLegendUpcoming),
             ]),
           ),
         ],
@@ -193,20 +193,20 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: MeetingStrings.back,
+                label: context.l10n.meetingBack,
                 excludeSemantics: true,
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
               ),
-              Expanded(child: Semantics(header: true, child: Text(MeetingStrings.title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.meetingTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
               Semantics(
                 button: true,
-                label: MeetingStrings.findEntry,
+                label: context.l10n.meetingFindEntry,
                 excludeSemantics: true,
                 child: GestureDetector(key: const Key('mk-find'), behavior: HitTestBehavior.opaque, onTap: () => context.push('/calendar/meetings/find'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('search', color: t.ink)))),
               ),
               Semantics(
                 button: true,
-                label: MeetingStrings.tasksEntry,
+                label: context.l10n.meetingTasksEntry,
                 excludeSemantics: true,
                 child: GestureDetector(key: const Key('mk-tasks'), behavior: HitTestBehavior.opaque, onTap: () => context.push('/calendar/meetings/tasks'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('checklist', color: t.ink)))),
               ),
@@ -217,7 +217,7 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
               margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
               padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(MeetingStrings.offline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.meetingOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [body])),
         ]),
@@ -345,15 +345,15 @@ class _Row extends StatelessWidget {
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOpen, child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touchMin), child: Align(alignment: Alignment.centerLeft, child: Text(e.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.35))))),
               ),
               Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, children: [
-                if (entry.mark == MeetingMark.hasNote) pill('note', MeetingStrings.note, t.primary, t.primarySoft),
-                if (entry.mark == MeetingMark.hasNote && entry.openTasks > 0) pill('checklist', MeetingStrings.openTasks(entry.openTasks), t.warn, t.warnSoft),
-                if (entry.mark == MeetingMark.missed) pill('note', MeetingStrings.noNote, t.ink2, t.surface3),
+                if (entry.mark == MeetingMark.hasNote) pill('note', context.l10n.meetingNote, t.primary, t.primarySoft),
+                if (entry.mark == MeetingMark.hasNote && entry.openTasks > 0) pill('checklist', context.l10n.meetingOpenTasks(entry.openTasks), t.warn, t.warnSoft),
+                if (entry.mark == MeetingMark.missed) pill('note', context.l10n.meetingNoNote, t.ink2, t.surface3),
               ]),
               if (preview && entry.preview.isNotEmpty) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(entry.preview, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
               if (canQuick && entry.mark == MeetingMark.missed)
                 Padding(
                   padding: const EdgeInsets.only(top: AppTokens.s2),
-                  child: KeyedSubtree(key: ValueKey('mk-quick-${e.id}-${e.startUtc!.millisecondsSinceEpoch}'), child: PillButton(label: MeetingStrings.quick, kind: BtnKind.tonal, leading: 'edit', expand: false, small: true, height: AppTokens.touch, onTap: onQuick)),
+                  child: KeyedSubtree(key: ValueKey('mk-quick-${e.id}-${e.startUtc!.millisecondsSinceEpoch}'), child: PillButton(label: context.l10n.meetingQuick, kind: BtnKind.tonal, leading: 'edit', expand: false, small: true, height: AppTokens.touch, onTap: onQuick)),
                 ),
             ]),
           ),
@@ -391,7 +391,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
       Navigator.of(context).pop();
       widget.messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(MeetingStrings.saved(widget.entry.event.title))));
+        ..showSnackBar(SnackBar(content: Text(context.l10n.meetingSaved(widget.entry.event.title))));
     } on CalendarException catch (e) {
       if (mounted) setState(() => _busy = false);
       widget.messenger
@@ -408,12 +408,12 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
     final e = widget.entry.event;
     final s = wallTime(e.startUtc!, tz);
     return SheetFrame(
-      title: MeetingStrings.quickTitle,
+      title: context.l10n.meetingQuickTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text('${e.title} · ${labels.dayLabel(s)} ${labels.hm(s)}', style: ts(t.ink2, AppTokens.tSm)),
         const SizedBox(height: AppTokens.s3),
         Semantics(
-          label: MeetingStrings.quickField,
+          label: context.l10n.meetingQuickField,
           textField: true,
           child: TextField(
             key: const Key('mk-quick-text'),
@@ -423,7 +423,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
             maxLines: 8,
             style: ts(t.ink, AppTokens.tBody, h: 1.5),
             decoration: InputDecoration(
-              hintText: MeetingStrings.quickHint,
+              hintText: context.l10n.meetingQuickHint,
               hintStyle: ts(t.ink3, AppTokens.tBody),
               filled: true,
               fillColor: t.surface2,
@@ -433,9 +433,9 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
         ),
       ]),
       actions: Row(children: [
-        Expanded(child: PillButton(label: MeetingStrings.later, kind: BtnKind.outline, onTap: _busy ? null : () => Navigator.of(context).pop())),
+        Expanded(child: PillButton(label: context.l10n.meetingLater, kind: BtnKind.outline, onTap: _busy ? null : () => Navigator.of(context).pop())),
         const SizedBox(width: AppTokens.s2),
-        Expanded(flex: 2, child: KeyedSubtree(key: const Key('mk-quick-save'), child: PillButton(label: _busy ? MeetingStrings.saving : MeetingStrings.save, onTap: _busy ? null : _save))),
+        Expanded(flex: 2, child: KeyedSubtree(key: const Key('mk-quick-save'), child: PillButton(label: _busy ? context.l10n.meetingSaving : context.l10n.meetingSave, onTap: _busy ? null : _save))),
       ]),
     );
   }

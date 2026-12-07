@@ -16,7 +16,8 @@ import '../../data/providers/meeting_providers.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/tasks_repository.dart' show TaskException;
-import 'meeting_tasks_strings.dart';
+import '../../l10n/l10n.dart';
+import 'calendar_l10n.dart';
 
 /// SCR-MEET-TODO (Gói WP-10, lát 2) — Việc từ cuộc họp: gom theo cuộc họp hoặc theo hạn (quá hạn, hôm nay, trong tuần, sau đó, đã xong),
 /// lọc Tất cả / Của tôi, hiện/ẩn việc đã xong, tiến độ, đánh dấu xong ngay trong danh sách (editor+, có Hoàn tác).
@@ -37,14 +38,15 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
   Future<void> _toggle(MeetingTask t) async {
     final messenger = ScaffoldMessenger.of(context);
     final notifier = ref.read(tasksProvider.notifier);
+    final l10n = context.l10n;
     void say(String m, {VoidCallback? undo}) => messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(m), action: undo == null ? null : SnackBarAction(label: MeetingTasksStrings.undo, onPressed: undo)));
-    if (!ref.read(currentRoleProvider).canEdit) return say(MeetingTasksStrings.viewOnly);
+      ..showSnackBar(SnackBar(content: Text(m), action: undo == null ? null : SnackBarAction(label: l10n.meetTasksUndo, onPressed: undo)));
+    if (!ref.read(currentRoleProvider).canEdit) return say(l10n.meetTasksViewOnly);
     ref.read(hapticsProvider).select();
     try {
       final saved = await notifier.toggleDone(t.task.id);
-      say(saved.done ? MeetingTasksStrings.doneToast(t.source.title) : MeetingTasksStrings.reopened, undo: () async {
+      say(saved.done ? l10n.meetTasksDoneToast(t.source.title) : l10n.meetTasksReopened, undo: () async {
         try {
           await notifier.toggleDone(t.task.id);
         } on TaskException catch (e) {
@@ -120,15 +122,15 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
       body = async.hasError
           ? StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: MeetingTasksStrings.errorTitle,
+              title: context.l10n.meetTasksErrorTitle,
               text: '',
-              actions: [PillButton(label: MeetingTasksStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tasksProvider))],
+              actions: [PillButton(label: context.l10n.meetTasksRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tasksProvider))],
             )
           : const NotesSkeleton();
     } else if (all.isEmpty) {
-      body = StateBlock(art: const ToneArt(icon: 'checklist', tone: NoteTone.neutral), title: MeetingTasksStrings.noneTitle, text: MeetingTasksStrings.noneText);
+      body = StateBlock(art: const ToneArt(icon: 'checklist', tone: NoteTone.neutral), title: context.l10n.meetTasksNoneTitle, text: context.l10n.meetTasksNoneText);
     } else if (groups.isEmpty) {
-      body = StateBlock(art: const ToneArt(icon: 'check', tone: NoteTone.ok), title: MeetingTasksStrings.emptyTitle, text: MeetingTasksStrings.emptyText);
+      body = StateBlock(art: const ToneArt(icon: 'check', tone: NoteTone.ok), title: context.l10n.meetTasksEmptyTitle, text: context.l10n.meetTasksEmptyText);
     } else {
       body = Column(children: [
         for (final g in groups)
@@ -158,11 +160,11 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: MeetingTasksStrings.back,
+                label: context.l10n.meetTasksBack,
                 excludeSemantics: true,
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/calendar/meetings'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
               ),
-              Expanded(child: Semantics(header: true, child: Text(MeetingTasksStrings.title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.meetTasksTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
             ]),
           ),
           if (offline)
@@ -170,27 +172,27 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
               margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
               padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(MeetingTasksStrings.offline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.meetTasksOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Expanded(
             child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
               Semantics(
                 container: true,
-                label: MeetingTasksStrings.groupLabel,
+                label: context.l10n.meetTasksGroupLabel,
                 child: Container(
                   padding: const EdgeInsets.all(AppTokens.sHalf),
                   decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Row(children: [segment(const Key('mt-by-meeting'), MeetingTasksStrings.byMeeting, MeetingTaskGrouping.byMeeting), segment(const Key('mt-by-due'), MeetingTasksStrings.byDue, MeetingTaskGrouping.byDue)]),
+                  child: Row(children: [segment(const Key('mt-by-meeting'), context.l10n.meetTasksByMeeting, MeetingTaskGrouping.byMeeting), segment(const Key('mt-by-due'), context.l10n.meetTasksByDue, MeetingTaskGrouping.byDue)]),
                 ),
               ),
               const SizedBox(height: AppTokens.s3),
               Semantics(
                 container: true,
-                label: MeetingTasksStrings.whoLabel,
+                label: context.l10n.meetTasksWhoLabel,
                 child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-                  toggle(const Key('mt-all'), MeetingTasksStrings.everyone, !_mine, () => setState(() => _mine = false)),
-                  toggle(const Key('mt-mine'), MeetingTasksStrings.mine, _mine, () => setState(() => _mine = true)),
-                  toggle(const Key('mt-show-done'), MeetingTasksStrings.showDone, _showDone, () => setState(() => _showDone = !_showDone), check: true),
+                  toggle(const Key('mt-all'), context.l10n.meetTasksEveryone, !_mine, () => setState(() => _mine = false)),
+                  toggle(const Key('mt-mine'), context.l10n.meetTasksMine, _mine, () => setState(() => _mine = true)),
+                  toggle(const Key('mt-show-done'), context.l10n.meetTasksShowDone, _showDone, () => setState(() => _showDone = !_showDone), check: true),
                 ]),
               ),
               const SizedBox(height: AppTokens.s3),
@@ -198,7 +200,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppTokens.s3),
                   child: Row(children: [
-                    Text(key: const Key('mt-progress'), MeetingTasksStrings.progress(progress.done, progress.total), style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
+                    Text(key: const Key('mt-progress'), context.l10n.meetTasksProgress(progress.done, progress.total), style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
                     const SizedBox(width: AppTokens.s3),
                     Expanded(
                       child: ClipRRect(
@@ -222,12 +224,12 @@ class _GroupHeader extends StatelessWidget {
   final MeetingTaskGroup group;
   final VoidCallback? onOpen;
 
-  static String _bucket(MeetingDueBucket b) => switch (b) {
-        MeetingDueBucket.overdue => MeetingTasksStrings.overdue,
-        MeetingDueBucket.today => MeetingTasksStrings.today,
-        MeetingDueBucket.week => MeetingTasksStrings.week,
-        MeetingDueBucket.later => MeetingTasksStrings.later,
-        MeetingDueBucket.done => MeetingTasksStrings.done,
+  static String _bucket(BuildContext context, MeetingDueBucket b) => switch (b) {
+        MeetingDueBucket.overdue => context.l10n.meetTasksOverdue,
+        MeetingDueBucket.today => context.l10n.meetTasksToday,
+        MeetingDueBucket.week => context.l10n.meetTasksWeek,
+        MeetingDueBucket.later => context.l10n.meetTasksLater,
+        MeetingDueBucket.done => context.l10n.meetTasksDone,
       };
 
   @override
@@ -235,7 +237,7 @@ class _GroupHeader extends StatelessWidget {
     final t = context.tokens;
     final s = group.source;
     final overdue = group.bucket == MeetingDueBucket.overdue;
-    final label = s != null ? MeetingTasksStrings.sourceLine(s.title, s.day) : MeetingTasksStrings.groupCount(_bucket(group.bucket!), group.tasks.length);
+    final label = s != null ? context.l10n.sourceLine(s.title, s.day) : context.l10n.meetTasksGroupCount(_bucket(context, group.bucket!), group.tasks.length);
     final row = Container(
       constraints: const BoxConstraints(minHeight: AppTokens.touch),
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
@@ -246,7 +248,7 @@ class _GroupHeader extends StatelessWidget {
       ]),
     );
     if (onOpen == null) return row;
-    return Semantics(button: true, label: MeetingTasksStrings.openMeeting(s!.title), excludeSemantics: true, child: GestureDetector(key: Key('mt-open-${s.eventId}'), behavior: HitTestBehavior.opaque, onTap: onOpen, child: row));
+    return Semantics(button: true, label: context.l10n.meetTasksOpenMeeting(s!.title), excludeSemantics: true, child: GestureDetector(key: Key('mt-open-${s.eventId}'), behavior: HitTestBehavior.opaque, onTap: onOpen, child: row));
   }
 }
 
@@ -264,7 +266,7 @@ class _TaskRow extends StatelessWidget {
     final done = task.done;
     final d = task.dueDays;
     final due = DateTime(today.year, today.month, today.day + d);
-    final label = d < 0 ? MeetingTasksStrings.overdueDays(-d) : d == 0 ? MeetingTasksStrings.today : d == 1 ? MeetingTasksStrings.tomorrow : MeetingTasksStrings.dueDate(due);
+    final label = d < 0 ? context.l10n.meetTasksOverdueDays(-d) : d == 0 ? context.l10n.meetTasksToday : d == 1 ? context.l10n.meetTasksTomorrow : context.l10n.dueDate(due);
     final (bg, fg) = done ? (t.surface2, t.ink3) : d < 0 ? (t.dangerSoft, t.danger) : d == 0 ? (t.primarySoft, t.primary) : (t.surface2, t.ink2);
     return Container(
       key: Key('mt-task-${task.task.id}'),
@@ -274,7 +276,7 @@ class _TaskRow extends StatelessWidget {
         Semantics(
           button: true,
           checked: done,
-          label: MeetingTasksStrings.tickLabel(task.task.title, done),
+          label: context.l10n.tickLabel(task.task.title, done),
           excludeSemantics: true,
           child: GestureDetector(
             key: Key('mt-tick-${task.task.id}'),
@@ -299,7 +301,7 @@ class _TaskRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(task.task.title, style: ts(done ? t.ink3 : t.ink, AppTokens.tBody, h: 1.4).copyWith(decoration: done ? TextDecoration.lineThrough : null)),
-              if (showSource) Text(MeetingTasksStrings.sourceLine(task.source.title, task.source.day), style: ts(t.ink3, AppTokens.tXs)),
+              if (showSource) Text(context.l10n.sourceLine(task.source.title, task.source.day), style: ts(t.ink3, AppTokens.tXs)),
             ]),
           ),
         ),

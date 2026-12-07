@@ -6,8 +6,8 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/event_fields.dart';
 import '../../data/models/member.dart';
-import 'calendar_strings.dart';
 import '../../core/widgets/sheet_parts.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-CAL-INVITEES — chọn người tham gia, chỉ trong [members]. Trả về mã theo thứ tự chọn (người tổ chức [meId] luôn đứng đầu); null khi hủy.
 /// Chưa có kiểm tra lịch bận của prototype (cần lịch của từng người).
@@ -87,7 +87,7 @@ class _InviteesSheetState extends State<InviteesSheet> {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(m.name, style: ts(t.ink, 16, w: FontWeight.w600)),
-                  if (me) Text(CalendarStrings.inviteesOrganizer, style: ts(t.ink3, 12)),
+                  if (me) Text(context.l10n.calInviteesOrganizer, style: ts(t.ink3, 12)),
                 ]),
               ),
               if (on)
@@ -121,7 +121,7 @@ class _InviteesSheetState extends State<InviteesSheet> {
           if (removable)
             Semantics(
               button: true,
-              label: CalendarStrings.inviteeRemove(m.name),
+              label: context.l10n.calInviteeRemove(m.name),
               child: GestureDetector(
                 key: Key('inv-rm-$id'),
                 behavior: HitTestBehavior.opaque,
@@ -134,14 +134,14 @@ class _InviteesSheetState extends State<InviteesSheet> {
     }
 
     return SheetFrame(
-      title: CalendarStrings.inviteesTitle,
+      title: context.l10n.calInviteesTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (!widget.canEdit) ...[const NoteBox(icon: 'lock', text: CalendarStrings.inviteesLocked), const SizedBox(height: AppTokens.s3)],
+        if (!widget.canEdit) ...[NoteBox(icon: 'lock', text: context.l10n.calInviteesLocked), const SizedBox(height: AppTokens.s3)],
         if (_sel.isNotEmpty) ...[
           Wrap(spacing: 8, runSpacing: 8, children: [for (final id in _sel) pill(id)]),
           const SizedBox(height: AppTokens.s3),
         ],
-        SheetField(fieldKey: const Key('inv-search'), controller: _q, hint: CalendarStrings.inviteesSearch, icon: 'search', label: CalendarStrings.inviteesSearch, onChanged: (_) => setState(() {})),
+        SheetField(fieldKey: const Key('inv-search'), controller: _q, hint: context.l10n.calInviteesSearch, icon: 'search', label: context.l10n.calInviteesSearch, onChanged: (_) => setState(() {})),
         if (widget.canEdit)
           Align(
             alignment: Alignment.centerRight,
@@ -155,13 +155,13 @@ class _InviteesSheetState extends State<InviteesSheet> {
                   constraints: const BoxConstraints(minHeight: AppTokens.touch),
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
-                  child: Text(allOn ? CalendarStrings.inviteesNone : CalendarStrings.inviteesAll, style: ts(t.primary, 14, w: FontWeight.w700)),
+                  child: Text(allOn ? context.l10n.calInviteesNone : context.l10n.calInviteesAll, style: ts(t.primary, 14, w: FontWeight.w700)),
                 ),
               ),
             ),
           ),
         if (shown.isEmpty)
-          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(CalendarStrings.inviteesEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
+          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(context.l10n.calInviteesEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
         else
           for (final m in shown) row(m),
       ]),

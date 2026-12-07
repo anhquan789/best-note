@@ -7,6 +7,7 @@ import '../../../core/utils/calendar_labels.dart';
 import '../../../data/models/calendar_event.dart';
 import '../../../core/utils/drag_time.dart';
 import '../day_layout.dart';
+import '../../../l10n/l10n.dart';
 
 /// Lưới giờ dùng chung cho lịch ngày (1 cột, có giờ trong khối) và lịch tuần (7 cột, chỉ tiêu đề).
 /// Gồm: hàng tiêu đề ngày (tuỳ chọn), hàng "Cả ngày", phần cuộn có các vạch giờ, khối sự kiện chia cột khi chồng nhau
@@ -158,7 +159,7 @@ class _HourGridState extends State<HourGrid> {
           padding: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
           decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.line))),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: gw, child: Padding(padding: const EdgeInsets.fromLTRB(0, AppTokens.s1h, AppTokens.s1h, 0), child: Text('Cả ngày', textAlign: TextAlign.right, style: ts(t.ink3, 12, h: 1.2)))),
+            SizedBox(width: gw, child: Padding(padding: const EdgeInsets.fromLTRB(0, AppTokens.s1h, AppTokens.s1h, 0), child: Text(context.l10n.calAllDay, textAlign: TextAlign.right, style: ts(t.ink3, 12, h: 1.2)))),
             for (var i = 0; i < n; i++)
               Expanded(
                 child: Padding(
@@ -166,7 +167,7 @@ class _HourGridState extends State<HourGrid> {
                   child: Column(children: [
                     for (final e in events[i].where((e) => e.allDay))
                       Semantics(
-                        label: '${e.title}, cả ngày',
+                        label: context.l10n.calEventLabel(e.title, context.l10n.calAllDay),
                         child: Container(
                           width: double.infinity,
                           constraints: const BoxConstraints(minHeight: 26),

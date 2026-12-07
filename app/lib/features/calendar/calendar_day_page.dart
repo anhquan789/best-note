@@ -22,6 +22,7 @@ import 'widgets/hour_grid.dart';
 import '../../core/widgets/swipe_navigator.dart';
 import 'event_change.dart';
 import 'event_paths.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-CAL-DAY — lịch ngày: dải tuần, tóm tắt, lưới giờ có đường "bây giờ", sự kiện cả ngày ở trên cùng.
 /// Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, ngày chưa tải về máy.
@@ -129,12 +130,12 @@ class _DayViewState extends ConsumerState<_DayView> {
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
-          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: 'Bạn chưa có quyền xem lịch', text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.')
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: context.l10n.calNoAccessTitle, text: context.l10n.calNoAccessText)
           : StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: 'Chưa tải được lịch',
-              text: e is CalendarException ? e.message : 'Thử lại khi có mạng.',
-              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+              title: context.l10n.calErrorTitle,
+              text: e is CalendarException ? e.message : context.l10n.calErrorFallback,
+              actions: [PillButton(label: context.l10n.calRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             );
     }
 
@@ -148,7 +149,7 @@ class _DayViewState extends ConsumerState<_DayView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: () => _toast('Màn này sẽ có ở bước sau')),
+            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(context.l10n.calSearchSoon), onMore: () => _toast(context.l10n.calMoreSoon)),
             if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
@@ -175,7 +176,7 @@ class _DayViewState extends ConsumerState<_DayView> {
               bottom: AppTokens.s4,
               child: Semantics(
                 button: true,
-                label: 'Tạo sự kiện',
+                label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
@@ -252,8 +253,8 @@ class _Summary extends StatelessWidget {
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
           child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
         );
-    if (!loaded) return note('cloud_off', 'Ngày này chưa được tải về máy. Cần mạng để xem.');
-    if (isEmpty) return note('calendar', 'Ngày này còn trống — chạm một khung giờ hoặc nút + để tạo sự kiện.');
+    if (!loaded) return note('cloud_off', context.l10n.calDayNotLoaded);
+    if (isEmpty) return note('calendar', context.l10n.calDayEmptyHint);
 
     CalendarEvent? next;
     if (sameDay(day, today)) {

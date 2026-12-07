@@ -21,6 +21,7 @@ import '../../core/theme/app_motion.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'event_paths.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-CAL-MONTH — lịch tháng: vuốt ngang đổi tháng, chạm ngày để xem trước, nút Hôm nay.
 /// Trạng thái: default, empty, loading, error (thử lại), noaccess, ngoại tuyến, chỉ xem, tháng chưa tải về máy.
@@ -123,7 +124,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
       color: t.surface,
       position: RelativeRect.fromLTRB(origin.dx - 220, origin.dy + 96, overlay.size.width - origin.dx, 0),
       items: [
-        for (final (id, icon, label) in const [('search', 'search', 'Tìm sự kiện'), ('widget', 'calendar', 'Widget lịch'), ('google', 'link', 'Lịch Google'), ('meetings', 'note', 'Họp và ghi chú'), ('offline', 'cloud_off', 'Xem khi ngoại tuyến')])
+        for (final (id, icon, label) in [('search', 'search', context.l10n.calSearch), ('widget', 'calendar', context.l10n.calWidget), ('google', 'link', context.l10n.calGoogle), ('meetings', 'note', context.l10n.meetingTitle), ('offline', 'cloud_off', context.l10n.calOfflineView)])
           PopupMenuItem<String>(
             value: id,
             height: AppTokens.touch,
@@ -138,7 +139,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
     } else if (choice == 'google' && mounted) {
       context.push('/calendar/google');
     } else if (choice != null && mounted) {
-      _toast('Màn này sẽ có ở bước sau');
+      _toast(context.l10n.calMoreSoon);
     }
   }
 
@@ -159,12 +160,12 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
-          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: 'Bạn chưa có quyền xem lịch', text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.')
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: context.l10n.calNoAccessTitle, text: context.l10n.calNoAccessText)
           : StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: 'Chưa tải được lịch',
-              text: e is CalendarException ? e.message : 'Thử lại khi có mạng.',
-              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+              title: context.l10n.calErrorTitle,
+              text: e is CalendarException ? e.message : context.l10n.calErrorFallback,
+              actions: [PillButton(label: context.l10n.calRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             );
     }
 
@@ -174,7 +175,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: _more),
+            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(context.l10n.calSearchSoon), onMore: _more),
             if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
@@ -188,7 +189,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(AppTokens.s5, 0, AppTokens.s5, AppTokens.s1),
-                child: Text('Vuốt ngang để đổi tháng · chạm ngày để xem trước', style: ts(t.ink3, 12)),
+                child: Text(context.l10n.calMonthHint, style: ts(t.ink3, 12)),
               ),
               Expanded(
                 child: PageView.builder(
@@ -206,7 +207,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
               bottom: 232,
               child: Semantics(
                 button: true,
-                label: 'Tạo sự kiện',
+                label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
@@ -267,7 +268,7 @@ class _MonthPage extends StatelessWidget {
                         child: Center(
                           // Số tuần ISO tính theo ngày Thứ Năm của hàng nên đúng cả khi tuần bắt đầu từ Chủ Nhật/Thứ Bảy.
                           child: Semantics(
-                            label: 'Tuần ${isoWeekNumber(_thursdayOfRow(days, r, firstDay))}',
+                            label: context.l10n.calWeekNumber(isoWeekNumber(_thursdayOfRow(days, r, firstDay))),
                             excludeSemantics: true,
                             child: Text('${isoWeekNumber(_thursdayOfRow(days, r, firstDay))}', key: Key('month-weeknum-$r'), style: ts(t.ink3, 10, w: FontWeight.w700)),
                           ),
@@ -297,7 +298,7 @@ class _MonthPage extends StatelessWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               AppIcon.sm('cloud_off', color: t.ink3),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: Text('Khoảng thời gian này chưa được tải về máy. Cần mạng để xem.', style: ts(t.ink3, 12, h: 1.4))),
+              Expanded(child: Text(context.l10n.calRangeNotLoaded, style: ts(t.ink3, 12, h: 1.4))),
             ]),
           ),
       ]),
@@ -323,7 +324,7 @@ class _DayCell extends StatelessWidget {
     final out = day.month != month.month;
     final isToday = sameDay(day, today), isSel = sameDay(day, selected);
     final n = events.length;
-    final label = '${labels.dayLabel(day)}, ${n == 0 ? 'không có sự kiện' : '$n sự kiện'}';
+    final label = '${labels.dayLabel(day)}, ${n == 0 ? context.l10n.calNoEventsLabel : context.l10n.calEventsCount(n)}';
     return Semantics(
       button: true,
       selected: isSel,
@@ -376,7 +377,7 @@ class _Drawer extends StatelessWidget {
     final palette = t.eventColors;
     final loaded = calendar.loaded(day);
     final events = loaded ? calendar.on(day, tz: tz) : const <CalendarEvent>[];
-    final count = events.isEmpty ? 'Không có sự kiện' : '${events.length} sự kiện';
+    final count = events.isEmpty ? context.l10n.calNoEvents : context.l10n.calEventsCount(events.length);
     final calendarEmpty = calendar.events.isEmpty;
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .34),
@@ -389,13 +390,13 @@ class _Drawer extends StatelessWidget {
             Expanded(child: Text('${labels.dayLabel(day)} · $count', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3))),
             Semantics(
               button: true,
-              label: 'Mở ngày',
-              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOpenDay, child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Text('Mở ngày', style: ts(t.primary, 14, w: FontWeight.w700))))),
+              label: context.l10n.calOpenDay,
+              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOpenDay, child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Text(context.l10n.calOpenDay, style: ts(t.primary, 14, w: FontWeight.w700))))),
             ),
             if (canEdit)
               Semantics(
                 button: true,
-                label: 'Thêm sự kiện',
+                label: context.l10n.calAddEvent,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: onAdd,
@@ -405,7 +406,7 @@ class _Drawer extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
                         decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('plus', color: t.primary), const SizedBox(width: AppTokens.s1), Text('Thêm', style: ts(t.primary, 14, w: FontWeight.w700))]),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('plus', color: t.primary), const SizedBox(width: AppTokens.s1), Text(context.l10n.dayAdd, style: ts(t.primary, 14, w: FontWeight.w700))]),
                       ),
                     ),
                   ),
@@ -417,17 +418,17 @@ class _Drawer extends StatelessWidget {
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s3),
             child: !loaded
-                ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [AppIcon.sm('cloud_off', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text('Chưa có dữ liệu ngày này trên máy.', style: ts(t.ink3, 14, h: 1.4)))])
+                ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [AppIcon.sm('cloud_off', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.calNoDataDay, style: ts(t.ink3, 14, h: 1.4)))])
                 : events.isEmpty
                     ? Padding(
                         padding: const EdgeInsets.symmetric(vertical: AppTokens.s3),
-                        child: Text(calendarEmpty ? 'Lịch còn trống — chạm “Thêm” để tạo sự kiện đầu tiên.' : 'Ngày này chưa có sự kiện.', textAlign: TextAlign.center, style: ts(t.ink3, 14, h: 1.4)),
+                        child: Text(calendarEmpty ? context.l10n.calEmptyAdd : context.l10n.calDayEmptyShort, textAlign: TextAlign.center, style: ts(t.ink3, 14, h: 1.4)),
                       )
                     : Column(children: [
                         for (final e in events)
                           Semantics(
                             button: true,
-                            label: '${e.title}, ${e.allDay ? 'cả ngày' : '${labels.hm(e.startIn(tz))} đến ${labels.hm(e.endIn(tz))}'}',
+                            label: context.l10n.calEventLabel(e.title, e.allDay ? context.l10n.calAllDay : context.l10n.calTimeRange(labels.hm(e.startIn(tz)), labels.hm(e.endIn(tz)))),
                             child: GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: () => onOpenEvent(e),
@@ -441,7 +442,7 @@ class _Drawer extends StatelessWidget {
                                     Expanded(
                                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                         Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.3)),
-                                        Text(e.allDay ? 'Cả ngày' : '${labels.hm(e.startIn(tz))} – ${labels.hm(e.endIn(tz))}', style: ts(t.ink3, 12)),
+                                        Text(e.allDay ? context.l10n.calAllDay : '${labels.hm(e.startIn(tz))} – ${labels.hm(e.endIn(tz))}', style: ts(t.ink3, 12)),
                                       ]),
                                     ),
                                   ]),

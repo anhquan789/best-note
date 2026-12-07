@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/recurrence_edit.dart';
-import 'calendar_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// Ba lựa chọn phạm vi (chỉ lần này / từ lần này trở đi / tất cả) dùng cho hộp thoại sửa và xóa sự kiện lặp (`cal-opt` trong prototype).
 class ScopeChooser extends StatelessWidget {
@@ -46,9 +46,9 @@ class ScopeChooser extends StatelessWidget {
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      option(EditScope.thisOnly, 'scope-this', CalendarStrings.scopeThis),
-      option(EditScope.thisAndFollowing, 'scope-future', CalendarStrings.scopeFuture),
-      option(EditScope.all, 'scope-all', CalendarStrings.scopeAll),
+      option(EditScope.thisOnly, 'scope-this', context.l10n.calScopeThis),
+      option(EditScope.thisAndFollowing, 'scope-future', context.l10n.calScopeFuture),
+      option(EditScope.all, 'scope-all', context.l10n.calScopeAll),
     ]);
   }
 }
@@ -76,14 +76,14 @@ class _EditScopeDialogState extends State<_EditScopeDialog> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Semantics(header: true, child: Text(CalendarStrings.scopeEditTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+          Semantics(header: true, child: Text(context.l10n.calScopeEditTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s3),
           ScopeChooser(value: _scope, onChanged: (s) => setState(() => _scope = s)),
           const SizedBox(height: AppTokens.s5),
           Row(children: [
-            Expanded(child: KeyedSubtree(key: const Key('scope-cancel'), child: PillButton(label: CalendarStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
+            Expanded(child: KeyedSubtree(key: const Key('scope-cancel'), child: PillButton(label: context.l10n.calCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: KeyedSubtree(key: const Key('scope-save'), child: PillButton(label: CalendarStrings.scopeSave, onTap: () => Navigator.of(context).pop(_scope)))),
+            Expanded(child: KeyedSubtree(key: const Key('scope-save'), child: PillButton(label: context.l10n.calScopeSave, onTap: () => Navigator.of(context).pop(_scope)))),
           ]),
         ]),
       ),

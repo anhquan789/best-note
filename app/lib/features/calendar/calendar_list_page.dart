@@ -17,10 +17,10 @@ import '../../data/fake/fake_calendar_repository.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
-import 'calendar_strings.dart';
 import 'event_paths.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-CAL-AGENDA — lịch dạng danh sách: nhóm theo ngày (chỉ ngày có sự kiện, hôm nay luôn hiện), cuộn vô hạn xuống tối đa 150 ngày,
 /// "Tải các ngày trước", nút nhảy về hôm nay, tiêu đề tháng đổi theo nhóm đang ở đầu.
@@ -208,12 +208,12 @@ class _ListViewState extends ConsumerState<_ListView> {
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
-          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: CalendarStrings.noAccessTitle, text: CalendarStrings.noAccessText)
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: context.l10n.calNoAccessTitle, text: context.l10n.calNoAccessText)
           : StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: CalendarStrings.errorTitle,
-              text: e is CalendarException ? e.message : CalendarStrings.errorFallback,
-              actions: [PillButton(label: CalendarStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+              title: context.l10n.calErrorTitle,
+              text: e is CalendarException ? e.message : context.l10n.calErrorFallback,
+              actions: [PillButton(label: context.l10n.calRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             );
     }
     final isEmpty = calendar != null && calendar.events.isEmpty;
@@ -247,8 +247,8 @@ class _ListViewState extends ConsumerState<_ListView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(CalendarStrings.searchSoon), onMore: () => _toast(CalendarStrings.moreSoon)),
-            if (offline) CalendarOfflineBanner(onDetails: () => _toast(CalendarStrings.offlineDetailsSoon)),
+            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(context.l10n.calSearchSoon), onMore: () => _toast(context.l10n.calMoreSoon)),
+            if (offline) CalendarOfflineBanner(onDetails: () => _toast(context.l10n.calOfflineDetailsSoon)),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               CalendarSwitch(active: 3, onSelect: _onSwitch),
@@ -268,9 +268,9 @@ class _ListViewState extends ConsumerState<_ListView> {
                     ? SingleChildScrollView(
                         child: StateBlock(
                           art: const ToneArt(icon: 'calendar', tone: NoteTone.info),
-                          title: CalendarStrings.emptyTitle,
-                          text: CalendarStrings.emptyText,
-                          actions: [if (canEdit) PillButton(label: CalendarStrings.createEvent, leading: 'plus', expand: false, onTap: () => showQuickEvent(context, day: _selected))],
+                          title: context.l10n.calEmptyTitle,
+                          text: context.l10n.calEmptyText,
+                          actions: [if (canEdit) PillButton(label: context.l10n.calCreateEvent, leading: 'plus', expand: false, onTap: () => showQuickEvent(context, day: _selected))],
                         ),
                       )
                     : CustomScrollView(
@@ -284,7 +284,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                                 ? group(before[i])
                                 : Padding(
                                     padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
-                                    child: Center(child: PillButton(label: CalendarStrings.loadEarlier, kind: BtnKind.tonal, leading: 'chevron_u', expand: false, onTap: _loadEarlier)),
+                                    child: Center(child: PillButton(label: context.l10n.calLoadEarlier, kind: BtnKind.tonal, leading: 'chevron_u', expand: false, onTap: _loadEarlier)),
                                   ),
                           ),
                           SliverList.builder(
@@ -307,7 +307,7 @@ class _ListViewState extends ConsumerState<_ListView> {
               child: Center(
                 child: Semantics(
                   button: true,
-                  label: CalendarStrings.backToToday,
+                  label: context.l10n.calBackToToday,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => _toDay(today, animate: true),
@@ -331,7 +331,7 @@ class _ListViewState extends ConsumerState<_ListView> {
               bottom: AppTokens.s4,
               child: Semantics(
                 button: true,
-                label: CalendarStrings.createEvent,
+                label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
                   child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
@@ -409,7 +409,7 @@ class _Row extends StatelessWidget {
     final start = e.allDay ? null : labels.hm(e.startIn(tz)), end = e.allDay ? null : labels.hm(e.endIn(tz));
     return Semantics(
       button: true,
-      label: CalendarStrings.eventLabel(e.title, e.allDay ? CalendarStrings.allDay.toLowerCase() : CalendarStrings.timeRange(start!, end!)),
+      label: context.l10n.calEventLabel(e.title, e.allDay ? context.l10n.calAllDay.toLowerCase() : context.l10n.calTimeRange(start!, end!)),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -422,7 +422,7 @@ class _Row extends StatelessWidget {
             SizedBox(
               width: AppTokens.touchLg,
               child: e.allDay
-                  ? Align(alignment: Alignment.centerLeft, child: Text(CalendarStrings.allDay, style: ts(t.ink3, 12, w: FontWeight.w700, h: 1.2)))
+                  ? Align(alignment: Alignment.centerLeft, child: Text(context.l10n.calAllDay, style: ts(t.ink3, 12, w: FontWeight.w700, h: 1.2)))
                   : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text(start!, style: ts(t.ink, 14, w: FontWeight.w700, h: 1.3)), Text(end!, style: ts(t.ink3, 12, h: 1.3))]),
             ),
             const SizedBox(width: AppTokens.s3),
@@ -448,7 +448,7 @@ class _Tail extends StatelessWidget {
     final t = context.tokens;
     return Padding(
       padding: const EdgeInsets.all(AppTokens.s4),
-      child: Text('${offline ? CalendarStrings.offlineTail : ''}${CalendarStrings.shownUpTo(labels.fullDate(upTo))}', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+      child: Text('${offline ? context.l10n.calOfflineTail : ''}${context.l10n.calShownUpTo(labels.fullDate(upTo))}', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
     );
   }
 }

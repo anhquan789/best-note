@@ -11,8 +11,9 @@ import '../../data/db/outbox_op.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/sync_coordinator.dart';
-import 'calendar_offline_strings.dart';
 import 'quick_event_sheet.dart';
+import '../../l10n/l10n.dart';
+import 'calendar_l10n.dart';
 
 /// SCR-CAL-OFFLINE (Gói WP-08) — Lịch khi ngoại tuyến: trạng thái đồng bộ, phạm vi dữ liệu đã tải, các thay đổi lịch đang chờ gửi
 /// (chờ / cần gộp / bị từ chối), tạo sự kiện khi ngoại tuyến (editor+), đồng bộ ngay khi có mạng. Dữ liệu từ hàng đợi gửi thật.
@@ -27,7 +28,7 @@ class CalendarOfflinePage extends ConsumerWidget {
     final status = ref.watch(syncStatusProvider).asData?.value;
     final calendar = ref.watch(calendarProvider).asData?.value;
     final queue = ref.watch(syncQueueProvider).asData?.value ?? const <OutboxOp>[];
-    final items = offlineItems(queue, titleOf: (id) => calendar?.eventById(id)?.title ?? '', fallbackTitle: CalendarOfflineStrings.deletedFallback);
+    final items = offlineItems(queue, titleOf: (id) => calendar?.eventById(id)?.title ?? '', fallbackTitle: context.l10n.calOfflineDeletedFallback);
     final waiting = items.where((i) => i.state == OfflineItemState.waiting).length;
     final rejected = items.where((i) => i.state == OfflineItemState.rejected).firstOrNull;
     final syncing = status?.mode == SyncMode.syncing;
@@ -36,19 +37,19 @@ class CalendarOfflinePage extends ConsumerWidget {
     final String icon;
     final Color fg, bg;
     if (syncing) {
-      (pill, hint, icon, fg, bg) = (CalendarOfflineStrings.syncing, CalendarOfflineStrings.syncingHint, 'refresh', t.info, t.infoSoft);
+      (pill, hint, icon, fg, bg) = (context.l10n.calOfflineSyncing, context.l10n.calOfflineSyncingHint, 'refresh', t.info, t.infoSoft);
     } else if (offline) {
-      (pill, hint, icon, fg, bg) = (CalendarOfflineStrings.offlinePill(waiting), CalendarOfflineStrings.offlineHint, 'cloud_off', t.warn, t.warnSoft);
+      (pill, hint, icon, fg, bg) = (context.l10n.calOfflineOfflinePill(waiting), context.l10n.calOfflineOfflineHint, 'cloud_off', t.warn, t.warnSoft);
     } else if (waiting > 0) {
-      (pill, hint, icon, fg, bg) = (CalendarOfflineStrings.pendingPill(waiting), CalendarOfflineStrings.syncingHint, 'cloud_sync', t.warn, t.warnSoft);
+      (pill, hint, icon, fg, bg) = (context.l10n.calOfflinePendingPill(waiting), context.l10n.calOfflineSyncingHint, 'cloud_sync', t.warn, t.warnSoft);
     } else {
-      (pill, hint, icon, fg, bg) = (CalendarOfflineStrings.allSynced, CalendarOfflineStrings.okHint, 'check', t.success, t.successSoft);
+      (pill, hint, icon, fg, bg) = (context.l10n.calOfflineAllSynced, context.l10n.calOfflineOkHint, 'check', t.success, t.successSoft);
     }
 
     Widget syncButton() {
-      if (syncing) return const PillButton(label: CalendarOfflineStrings.sending, kind: BtnKind.outline);
-      if (offline) return const PillButton(label: CalendarOfflineStrings.waitNetwork, kind: BtnKind.outline, leading: 'cloud_off');
-      return PillButton(label: CalendarOfflineStrings.syncNow, leading: 'refresh', onTap: () => ref.read(syncNowActionProvider)());
+      if (syncing) return PillButton(label: context.l10n.calOfflineSending, kind: BtnKind.outline);
+      if (offline) return PillButton(label: context.l10n.calOfflineWaitNetwork, kind: BtnKind.outline, leading: 'cloud_off');
+      return PillButton(label: context.l10n.calOfflineSyncNow, leading: 'refresh', onTap: () => ref.read(syncNowActionProvider)());
     }
 
     return Scaffold(
@@ -59,9 +60,9 @@ class CalendarOfflinePage extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
-              _IconBtn(icon: 'arrow_left', label: CalendarOfflineStrings.back, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
-              Expanded(child: Semantics(header: true, child: Text(CalendarOfflineStrings.title, style: ts(t.ink, 20, w: FontWeight.w800)))),
-              _IconBtn(icon: 'cloud_sync', label: CalendarOfflineStrings.queue, onTap: () => context.push('/notes/sync/pending')),
+              _IconBtn(icon: 'arrow_left', label: context.l10n.calOfflineBack, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.calOfflineTitle, style: ts(t.ink, 20, w: FontWeight.w800)))),
+              _IconBtn(icon: 'cloud_sync', label: context.l10n.calOfflineQueue, onTap: () => context.push('/notes/sync/pending')),
             ]),
           ),
           Expanded(
@@ -89,12 +90,12 @@ class CalendarOfflinePage extends ConsumerWidget {
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   AppIcon.sm('info', color: t.ink3),
                   const SizedBox(width: AppTokens.s2),
-                  Expanded(child: Text(CalendarOfflineStrings.cache(calendar.from, calendar.to), style: ts(t.ink3, 12, h: 1.45))),
+                  Expanded(child: Text(context.l10n.offlineCache(calendar.from, calendar.to), style: ts(t.ink3, 12, h: 1.45))),
                 ]),
               ],
               const SizedBox(height: AppTokens.s3),
               if (items.isEmpty)
-                Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s4), child: Text(CalendarOfflineStrings.empty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
+                Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s4), child: Text(context.l10n.calOfflineEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
               else
                 Container(
                   clipBehavior: Clip.antiAlias,
@@ -108,16 +109,16 @@ class CalendarOfflinePage extends ConsumerWidget {
                 ),
               if (rejected != null) ...[
                 const SizedBox(height: AppTokens.s3),
-                NoteBox(tone: NoteTone.danger, icon: 'alert', text: '${rejected.title}\n${CalendarOfflineStrings.rejected(rejected.error)}'),
+                NoteBox(tone: NoteTone.danger, icon: 'alert', text: '${rejected.title}\n${context.l10n.offlineRejected(rejected.error)}'),
               ],
               const SizedBox(height: AppTokens.s4),
               if (canEdit) ...[
-                PillButton(label: CalendarOfflineStrings.create, kind: BtnKind.tonal, leading: 'plus', onTap: () => showQuickEvent(context, day: DateUtils.dateOnly(ref.read(clockProvider)()))),
+                PillButton(label: context.l10n.calOfflineCreate, kind: BtnKind.tonal, leading: 'plus', onTap: () => showQuickEvent(context, day: DateUtils.dateOnly(ref.read(clockProvider)()))),
                 const SizedBox(height: AppTokens.s3),
               ],
               syncButton(),
-              if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(CalendarOfflineStrings.viewOnly, style: ts(t.ink3, 12, h: 1.45))),
-              Padding(padding: const EdgeInsets.only(top: AppTokens.s4), child: Text(CalendarOfflineStrings.foot, style: ts(t.ink3, 12, h: 1.45))),
+              if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(context.l10n.calOfflineViewOnly, style: ts(t.ink3, 12, h: 1.45))),
+              Padding(padding: const EdgeInsets.only(top: AppTokens.s4), child: Text(context.l10n.calOfflineFoot, style: ts(t.ink3, 12, h: 1.45))),
             ]),
           ),
         ]),
@@ -151,7 +152,7 @@ class _Row extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
               Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.4)),
-              Text(CalendarOfflineStrings.kind(item.kind, hm), style: ts(t.ink3, 14, h: 1.4)),
+              Text(context.l10n.offlineKind(item.kind, hm), style: ts(t.ink3, 14, h: 1.4)),
             ]),
           ),
           const SizedBox(width: AppTokens.s2),
@@ -159,7 +160,7 @@ class _Row extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
               decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-              child: Text(CalendarOfflineStrings.state(item.state), style: ts(fg, 12, w: FontWeight.w700)),
+              child: Text(context.l10n.offlineState(item.state), style: ts(fg, 12, w: FontWeight.w700)),
             ),
           ),
         ]),

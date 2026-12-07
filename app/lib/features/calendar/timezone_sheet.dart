@@ -6,8 +6,9 @@ import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/event_time.dart';
-import 'calendar_strings.dart';
 import '../../core/widgets/sheet_parts.dart';
+import '../../l10n/l10n.dart';
+import 'calendar_l10n.dart';
 
 /// SCR-CAL-TZ — chọn múi giờ của sự kiện; thẻ quy đổi giờ của [atUtc] giữa múi giờ người xem [viewerTz] và múi giờ đang chọn. Trả về mã IANA; null khi hủy.
 /// Chưa có thanh kéo quy đổi giờ của prototype (hiện quy đổi đúng thời điểm của sự kiện).
@@ -56,7 +57,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
   String _dayNote(String tz) {
     final a = wallTime(widget.atUtc, widget.viewerTz), b = wallTime(widget.atUtc, tz);
     final d = DateTime.utc(b.year, b.month, b.day).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
-    return d > 0 ? CalendarStrings.tzNextDay : (d < 0 ? CalendarStrings.tzPrevDay : CalendarStrings.tzSameDay);
+    return d > 0 ? context.l10n.calTzNextDay : (d < 0 ? context.l10n.calTzPrevDay : context.l10n.calTzSameDay);
   }
 
   @override
@@ -107,7 +108,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
                         key: Key('tz-dst-${z.id}'),
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
                         decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                        child: Text(CalendarStrings.tzDst, style: ts(t.warn, 12, w: FontWeight.w700)),
+                        child: Text(context.l10n.calTzDst, style: ts(t.warn, 12, w: FontWeight.w700)),
                       ),
                   ]),
                   Text('${z.abbr} · ${utcOffsetLabel(z.id, widget.atUtc)}', style: ts(t.ink3, 12)),
@@ -124,15 +125,15 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
     }
 
     return SheetFrame(
-      title: CalendarStrings.tzTitle,
+      title: context.l10n.calTzTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (!widget.canEdit) ...[const NoteBox(icon: 'lock', text: CalendarStrings.tzLocked), const SizedBox(height: AppTokens.s3)],
+        if (!widget.canEdit) ...[NoteBox(icon: 'lock', text: context.l10n.calTzLocked), const SizedBox(height: AppTokens.s3)],
         Container(
           key: const Key('tz-card'),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
           child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-            side('${me == null ? widget.viewerTz : _name(me)} · ${CalendarStrings.tzYourTime}', _hm(widget.viewerTz)),
+            side('${me == null ? widget.viewerTz : _name(me)} · ${context.l10n.calTzYourTime}', _hm(widget.viewerTz)),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s1),
@@ -140,17 +141,17 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm('globe', color: t.info),
                 const SizedBox(width: AppTokens.s1h),
-                Text(CalendarStrings.tzDiff(diff), style: ts(t.info, 14, w: FontWeight.w700)),
+                Text(context.l10n.tzDiff(diff), style: ts(t.info, 14, w: FontWeight.w700)),
               ]),
             ),
             side('${cur == null ? _tz : _name(cur)} · ${cur?.abbr ?? ''}', _hm(_tz), end: true),
           ]),
         ),
         const SizedBox(height: AppTokens.s3),
-        SheetField(fieldKey: const Key('tz-search'), controller: _q, hint: CalendarStrings.tzSearch, icon: 'search', label: CalendarStrings.tzTitle, onChanged: (_) => setState(() {})),
+        SheetField(fieldKey: const Key('tz-search'), controller: _q, hint: context.l10n.calTzSearch, icon: 'search', label: context.l10n.calTzTitle, onChanged: (_) => setState(() {})),
         const SizedBox(height: AppTokens.s2),
         if (list.isEmpty)
-          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(CalendarStrings.tzEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
+          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(context.l10n.calTzEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
         else
           for (final z in list) row(z),
       ]),

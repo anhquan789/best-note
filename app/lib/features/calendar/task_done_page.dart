@@ -12,7 +12,6 @@ import '../../data/models/day_task.dart';
 import '../../data/models/note_document.dart';
 import '../../data/tasks/note_tasks.dart';
 import '../../l10n/l10n.dart';
-import 'task_done_strings.dart';
 
 /// Độ trễ lưu của mô phỏng (đủ để thấy trạng thái loading).
 const doneSaveLatency = Duration(milliseconds: 400);
@@ -35,8 +34,8 @@ class TaskDonePage extends ConsumerStatefulWidget {
   ConsumerState<TaskDonePage> createState() => _TaskDonePageState();
 }
 
-NoteDocument _initialDoc() => const NoteDocument(id: 'demo', title: 'Họp kế hoạch quý 4', blocks: [DocBlock(id: 'k', kind: DocBlockKind.task, text: TaskDoneStrings.taskTitle)]);
-DayTask _initialTask() => DayTask.dated(id: 'dt', title: TaskDoneStrings.taskTitle, dueDate: DateTime(2026, 12, 7), noteId: 'demo', blockId: 'k', revision: 1);
+NoteDocument _initialDoc() => const NoteDocument(id: 'demo', title: 'demo', blocks: [DocBlock(id: 'k', kind: DocBlockKind.task, text: 'task')]);
+DayTask _initialTask() => DayTask.dated(id: 'dt', title: 'task', dueDate: DateTime(2026, 12, 7), noteId: 'demo', blockId: 'k', revision: 1);
 
 class _TaskDonePageState extends ConsumerState<TaskDonePage> {
   var _task = _initialTask();
@@ -67,7 +66,7 @@ class _TaskDonePageState extends ConsumerState<TaskDonePage> {
         _error = true; // không đổi gì: hoàn tác ở cả hai nơi
         return;
       }
-      _apply(side, TaskDoneStrings.me);
+      _apply(side, context.l10n.taskDoneMe);
     });
   }
 
@@ -103,7 +102,7 @@ class _TaskDonePageState extends ConsumerState<TaskDonePage> {
       button: true,
       checked: done,
       enabled: canEdit && _pending == null,
-      label: '${TaskDoneStrings.taskTitle}${loading ? '. ${TaskDoneStrings.saving}' : ''}',
+      label: '${context.l10n.taskDoneTaskTitle}${loading ? '. ${context.l10n.taskDoneSaving}' : ''}',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: canEdit && _pending == null ? () => _tick(side) : null,
@@ -139,8 +138,8 @@ class _TaskDonePageState extends ConsumerState<TaskDonePage> {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(TaskDoneStrings.taskTitle, style: ts(done ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3).copyWith(decoration: done ? TextDecoration.lineThrough : null)),
-              if (side == _Side.calendar) Text(TaskDoneStrings.taskSub, style: ts(t.ink3, AppTokens.tXs)),
+              Text(context.l10n.taskDoneTaskTitle, style: ts(done ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3).copyWith(decoration: done ? TextDecoration.lineThrough : null)),
+              if (side == _Side.calendar) Text(context.l10n.taskDoneTaskSub, style: ts(t.ink3, AppTokens.tXs)),
             ]),
           ),
         ),
@@ -160,25 +159,25 @@ class _TaskDonePageState extends ConsumerState<TaskDonePage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
-        title: TaskDoneStrings.title,
+        title: context.l10n.taskDoneTitle,
         backLabel: context.l10n.commonBack,
         fallbackRoute: '/calendar',
         children: [
-          if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('dn-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: TaskDoneStrings.offline)),
-          Text(TaskDoneStrings.lead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
-          if (!canEdit) const Padding(padding: EdgeInsets.only(top: AppTokens.s3), child: NoteBox(key: Key('dn-viewer'), tone: NoteTone.info, icon: 'lock', text: TaskDoneStrings.viewer)),
+          if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('dn-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.taskDoneOffline)),
+          Text(context.l10n.taskDoneLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+          if (!canEdit) Padding(padding: EdgeInsets.only(top: AppTokens.s3), child: NoteBox(key: Key('dn-viewer'), tone: NoteTone.info, icon: 'lock', text: context.l10n.taskDoneViewer)),
           const SizedBox(height: AppTokens.s4),
-          Text(TaskDoneStrings.calHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+          Text(context.l10n.taskDoneCalHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s2),
           _row(context, side: _Side.calendar, done: done, canEdit: canEdit),
           const SizedBox(height: AppTokens.s4),
-          Text(TaskDoneStrings.noteHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+          Text(context.l10n.taskDoneNoteHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s1),
-          Text(TaskDoneStrings.noteTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
+          Text(context.l10n.taskDoneNoteTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s2),
           _row(context, side: _Side.note, done: noteDone, canEdit: canEdit),
           const SizedBox(height: AppTokens.s4),
-          if (_error) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('dn-error'), tone: NoteTone.danger, icon: 'alert', text: TaskDoneStrings.error)),
+          if (_error) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('dn-error'), tone: NoteTone.danger, icon: 'alert', text: context.l10n.taskDoneError)),
           Container(
             key: Key(done ? 'dn-status-done' : 'dn-status-open'),
             padding: const EdgeInsets.all(AppTokens.s4),
@@ -190,36 +189,36 @@ class _TaskDonePageState extends ConsumerState<TaskDonePage> {
                 child: Semantics(
                   liveRegion: true,
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(done && last != null ? TaskDoneStrings.done(last.by, last.at) : (done ? TaskDoneStrings.done(TaskDoneStrings.ha, '09:30') : TaskDoneStrings.open), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
-                    Text(TaskDoneStrings.assignee, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+                    Text(done && last != null ? context.l10n.taskDoneDone(last.by, last.at) : (done ? context.l10n.taskDoneDone(context.l10n.taskDoneHa, '09:30') : context.l10n.taskDoneOpen), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
+                    Text(context.l10n.taskDoneAssignee, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
                   ]),
                 ),
               ),
             ]),
           ),
           const SizedBox(height: AppTokens.s3),
-          PillButton(key: const Key('dn-undo'), label: TaskDoneStrings.undo, kind: BtnKind.tonal, leading: 'undo', onTap: canEdit && _hist.isNotEmpty && _pending == null ? () => _tick(_Side.calendar) : null),
+          PillButton(key: const Key('dn-undo'), label: context.l10n.taskDoneUndo, kind: BtnKind.tonal, leading: 'undo', onTap: canEdit && _hist.isNotEmpty && _pending == null ? () => _tick(_Side.calendar) : null),
           const SizedBox(height: AppTokens.s4),
-          Text(TaskDoneStrings.histHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+          Text(context.l10n.taskDoneHistHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s2),
           if (_hist.isEmpty)
-            Text(TaskDoneStrings.histEmpty, style: ts(t.ink3, AppTokens.tSm))
+            Text(context.l10n.taskDoneHistEmpty, style: ts(t.ink3, AppTokens.tSm))
           else
             for (var i = 0; i < _hist.length && i < 4; i++)
               Padding(
                 key: Key('dn-hist-$i'),
                 padding: const EdgeInsets.only(bottom: AppTokens.s1),
-                child: Text(_hist[_hist.length - 1 - i].done ? TaskDoneStrings.histDone(_hist[_hist.length - 1 - i].by, _hist[_hist.length - 1 - i].at) : TaskDoneStrings.histUndone(_hist[_hist.length - 1 - i].by, _hist[_hist.length - 1 - i].at), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+                child: Text(_hist[_hist.length - 1 - i].done ? context.l10n.taskDoneHistDone(_hist[_hist.length - 1 - i].by, _hist[_hist.length - 1 - i].at) : context.l10n.taskDoneHistUndone(_hist[_hist.length - 1 - i].by, _hist[_hist.length - 1 - i].at), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
               ),
           const SizedBox(height: AppTokens.s5),
-          Text(TaskDoneStrings.labHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+          Text(context.l10n.taskDoneLabHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s2),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            _Chip(key: const Key('dn-remote'), label: TaskDoneStrings.remote, selected: false, onTap: () => setState(() => _apply(_Side.calendar, TaskDoneStrings.ha))),
-            _Chip(key: const Key('dn-fail'), label: TaskDoneStrings.failNext, selected: _failNext, onTap: () => setState(() => _failNext = !_failNext)),
+            _Chip(key: const Key('dn-remote'), label: context.l10n.taskDoneRemote, selected: false, onTap: () => setState(() => _apply(_Side.calendar, context.l10n.taskDoneHa))),
+            _Chip(key: const Key('dn-fail'), label: context.l10n.taskDoneFailNext, selected: _failNext, onTap: () => setState(() => _failNext = !_failNext)),
           ]),
           const SizedBox(height: AppTokens.s3),
-          PillButton(key: const Key('dn-reset'), label: TaskDoneStrings.reset, kind: BtnKind.outline, onTap: _reset),
+          PillButton(key: const Key('dn-reset'), label: context.l10n.taskDoneReset, kind: BtnKind.outline, onTap: _reset),
         ],
       ),
     );
