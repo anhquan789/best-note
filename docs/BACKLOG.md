@@ -19,11 +19,12 @@ Mục tiêu: hoàn thiện **mọi chức năng đã thiết kế trong `design/
 ## 3. Hàng đợi hiện tại (làm từ trên xuống)
 | # | Nhánh | Nội dung | Nghiệm thu |
 |---|---|---|---|
-| Q44 | `feat/i18n-foundation` | WP-18 (lát 1): hạ tầng `intl` + ARB (`app/lib/l10n/`), nguồn tiếng Việt, bản `en` và `ja` đầy đủ cho nhóm Giới thiệu/Trợ giúp/Cài đặt cơ bản; chọn ngôn ngữ ở Cài đặt có hiệu lực ngay và lưu lại; khóa thiếu thì rơi về tiếng Việt, không sập | Test mọi khóa có đủ vi/en/ja (không rỗng, cùng tham số); đổi ngôn ngữ làm màn hình đổi chữ; định dạng ngày/số theo ngôn ngữ; ảnh sáng/tối cho ít nhất `ja` ở một màn; chưa di chuyển các feature khác (làm dần ở các lát sau) |
 | Q45 | `chore/a11y-semantics` | WP-19 (lát 2): kiểm tra `Semantics` cho các màn chính (Ghi chú, Lịch, Soạn thảo, Cài đặt): mọi nút/biểu tượng chạm được có nhãn, vùng chạm ≥ `AppTokens.touchMin`, thứ tự đọc hợp lý; thêm công tắc giảm chuyển động và chữ đậm nếu chưa có | Test duyệt cây Semantics cho các màn trên (không nút nào thiếu nhãn, không vùng chạm nhỏ hơn token); công tắc giảm chuyển động tắt hoạt ảnh thật; ảnh sáng/tối đủ cặp |
 | Q46 | `feat/settings-reach` | WP-15 (lát 6): `SCR-SET-REACH` (hiệu chỉnh vùng với tới của ngón cái; lưu lệch tay trái/phải và vùng với tới, dùng để đặt nút chính trong tầm tay) | Test hiệu chỉnh lưu/đặt lại được, giá trị ngoài biên bị chặn; chỉ dùng token khoảng cách/vùng chạm có sẵn (thiếu thì thêm token cả CSS và Flutter); có đường thoát về mặc định; ảnh sáng/tối đủ cặp |
 | Q47 | `chore/spacing-tokens` | WP-19 (lát 3): thay số khoảng cách/bo góc cứng còn sót trong `app/lib/features/**` bằng `AppTokens.*` (thiếu giá trị thì thêm token cả CSS và Flutter, không tạo hằng cục bộ) | Test quét `app/lib/features/**` không còn `EdgeInsets`/`SizedBox`/`BorderRadius` với số thập phân hay số cứng ngoài token; không đổi giao diện (ảnh chụp cũ vẫn khớp); nêu số chỗ đã thay trong mô tả PR |
 | Q48 | `feat/i18n-notes-calendar` | WP-18 (lát 2, sau Q44): chuyển chuỗi của nhóm Ghi chú và Lịch từ lớp `*Strings` sang ARB vi/en/ja; không đổi hành vi | Test mọi khóa mới đủ vi/en/ja cùng tham số; không còn chuỗi cứng trong `app/lib/features/notes/**` và `calendar/**` (test quét); chạy `ja` không overflow ở cỡ chữ 200%; ảnh sáng/tối cho `ja` ở màn Ghi chú và Lịch |
+| Q49 | `feat/i18n-settings-share` | WP-18 (lát 3, sau Q48): chuyển chuỗi của Cài đặt còn lại, Chia sẻ, Gói và Thông báo từ lớp `*Strings` sang ARB vi/en/ja; thông báo hệ thống (nhắc việc, đồng bộ) cũng theo ngôn ngữ đang chọn | Test mọi khóa mới đủ vi/en/ja cùng tham số; test quét không còn chuỗi cứng trong `features/settings/**`, `share/**`, `plans/**`; nội dung thông báo đổi theo ngôn ngữ; ảnh sáng/tối cho `ja` ở một màn Cài đặt và một màn Chia sẻ |
+| Q50 | `chore/perf-startup` | WP-19 (lát 4): đo và giữ ngân sách hiệu năng: khởi động nguội tới khung đầu tiên, mở danh sách 5.000 ghi chú, gõ trong ghi chú dài 20.000 ký tự; danh sách dùng dựng theo nhu cầu (lazy) | Test hiệu năng có ngưỡng ghi trong mô tả PR và chạy được trên CI (dựng dữ liệu giả 5.000 ghi chú); danh sách không dựng toàn bộ phần tử (test đếm số widget được dựng); ghi số đo trước/sau; không đổi giao diện |
 
 ## 4. Gói công việc (thứ tự ưu tiên; Tech Lead đưa dần vào mục 3)
 Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu sau khi merge). Mã `SCR-*` lấy từ `design/prototype/assets/js/manifest.js`.
@@ -55,7 +56,7 @@ Trạng thái: `[ ]` chưa, `[~]` đang làm, `[x]` xong (Tech Lead đánh dấu
 - [x] **WP-17** Lịch Google (cổng trừu tượng, chỉ đọc): `SCR-GCAL-CONNECT`, `SCR-GCAL-DISCONNECT`, `SCR-GCAL-ERROR`, `SCR-GCAL-OVERLAY`
 
 ### Pha E — Hoàn thiện
-- [ ] **WP-18** i18n vi/en/ja bằng `intl` và ARB; test không còn chuỗi cứng trong `app/lib/features/**`
+- [ ] **WP-18** i18n vi/en/ja bằng `intl` và ARB (xong lát 1, #184: hạ tầng + Giới thiệu/Trợ giúp/Ngôn ngữ); test không còn chuỗi cứng trong `app/lib/features/**`
 - [ ] **WP-19** Trợ năng và hiệu năng: bảng tương phản token ≥4.5:1 có test (xong lát 1, #180: thêm ≥3:1 cho biểu tượng/hình và test tokens.css khớp tokens.dart), `Semantics` cho mọi màn, công tắc giảm chuyển động/tương phản cao/chữ đậm, đo khởi động nguội; `chore/spacing-tokens` (số cứng → `AppTokens.s*`)
 - [ ] **WP-20** Widget màn hình chính: `SCR-NOTE-WIDGET`, `SCR-CAL-WIDGET` (cần mã native; làm khi chủ dự án đồng ý)
 
