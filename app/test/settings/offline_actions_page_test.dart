@@ -3,13 +3,15 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/services/connectivity_service.dart';
 import 'package:best_note/core/services/fake_connectivity_service.dart';
 import 'package:best_note/core/theme/app_theme.dart';
-import 'package:best_note/core/widgets/connectivity_strings.dart';
 import 'package:best_note/features/settings/offline_actions_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/test_fonts.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 Future<ProviderContainer> pump(WidgetTester tester, {required WorkspaceRole role, required bool offline}) async {
   await tester.binding.setSurfaceSize(const Size(402, 1800));
@@ -51,20 +53,20 @@ void main() {
     await tester.tap(find.byKey(const Key('action-invite')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('neednet-title')), findsNothing);
-    expect(find.text(ConnectivityStrings.needRole(WorkspaceRole.admin.label)), findsWidgets);
+    expect(find.text(vi.connectivityNeedRole(WorkspaceRole.admin.label)), findsWidgets);
   });
   testWidgets('có mạng: thao tác cần mạng được phép', (tester) async {
     await pump(tester, role: WorkspaceRole.owner, offline: false);
     await tester.tap(find.byKey(const Key('action-ws-create')));
     await tester.pump();
-    expect(find.text(ConnectivityStrings.resultOnline), findsOneWidget);
+    expect(find.text(vi.connectivityResultOnline), findsOneWidget);
     expect(find.byKey(const Key('neednet-title')), findsNothing);
   });
   testWidgets('ngoại tuyến: thao tác làm ngay vẫn được (đọc, sửa)', (tester) async {
     await pump(tester, role: WorkspaceRole.editor, offline: true);
     await tester.tap(find.byKey(const Key('action-edit')));
     await tester.pump();
-    expect(find.text(ConnectivityStrings.resultNow), findsOneWidget);
+    expect(find.text(vi.connectivityResultNow), findsOneWidget);
     expect(find.byKey(const Key('neednet-title')), findsNothing);
   });
 }

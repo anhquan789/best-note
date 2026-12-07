@@ -4,7 +4,6 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/providers/folders_providers.dart';
 import 'package:best_note/features/notes/notes_page.dart';
 import 'package:best_note/features/notes/widgets/notes_header.dart';
-import 'package:best_note/core/widgets/connectivity_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -104,7 +103,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await pump(tester, scenario: 'loading');
     expect(skeleton, findsOneWidget);
-    expect(find.text(ConnectivityStrings.firstLaunchCaption), findsOneWidget, reason: 'chưa có dữ liệu đã lưu nên không nói "đang hiện dữ liệu đã lưu"');
+    expect(find.text(vi.connectivityFirstLaunchCaption), findsOneWidget, reason: 'chưa có dữ liệu đã lưu nên không nói "đang hiện dữ liệu đã lưu"');
     expect(find.text('Họp kế hoạch quý 4'), findsNothing);
     handle.dispose();
   });
