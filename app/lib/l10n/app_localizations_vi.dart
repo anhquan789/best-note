@@ -3842,4 +3842,508 @@ class AppLocalizationsVi extends AppLocalizations {
   ) {
     return '$name $label\nBản dựng: $build\nNền tảng: $platform';
   }
+
+  @override
+  String get settingsMoreBack => 'Quay lại';
+
+  @override
+  String get settingsMoreOfflineTitle => 'Dùng khi không có mạng';
+
+  @override
+  String get settingsMoreOfflineLead =>
+      'Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp.';
+
+  @override
+  String get settingsMoreOfflineWait =>
+      'Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng.';
+
+  @override
+  String get settingsMoreOfflineNone => 'Chưa giữ sẵn không gian nào';
+
+  @override
+  String get settingsMoreOfflineWorkspacesHead => 'Không gian giữ sẵn';
+
+  @override
+  String get settingsMoreOfflineMonthsHead => 'Số tháng lịch giữ sẵn';
+
+  @override
+  String get settingsMoreOfflineNoList => 'Chưa có danh sách không gian';
+
+  @override
+  String get settingsMoreOfflineNoListText =>
+      'Danh sách không gian chưa khả dụng ở bản này. Số tháng lịch vẫn chỉnh được.';
+
+  @override
+  String get settingsMoreOfflineReset => 'Đặt lại nhóm Dữ liệu';
+
+  @override
+  String get settingsMoreOfflineStorage => 'Xem dữ liệu đã tải';
+
+  @override
+  String get settingsMoreOfflineStorageSub =>
+      'Dung lượng và số bản ghi trên máy';
+
+  @override
+  String get settingsMoreLayoutTitle => 'Bố cục và xoay màn hình';
+
+  @override
+  String get settingsMoreLayoutLead =>
+      'App tự đổi bố cục theo bề rộng cửa sổ (đơn vị dp), không theo loại máy.';
+
+  @override
+  String get settingsMoreLayoutNow => 'Cửa sổ thật của bạn lúc này';
+
+  @override
+  String get settingsMoreLayoutSizesHead => 'Ba cỡ bố cục';
+
+  @override
+  String get settingsMoreRotateHead => 'Xoay màn hình không mất việc đang làm';
+
+  @override
+  String get settingsMoreDemoField => 'Gõ thử rồi xoay máy';
+
+  @override
+  String get settingsMoreDemoDialog => 'Mở hộp thoại';
+
+  @override
+  String get settingsMoreDemoDialogTitle => 'Hộp thoại thử';
+
+  @override
+  String get settingsMoreDemoDialogText =>
+      'Hộp thoại này vẫn ở đây sau khi bạn xoay màn hình.';
+
+  @override
+  String get settingsMoreClose => 'Đóng';
+
+  @override
+  String get settingsMoreNavHead => 'Thanh điều hướng';
+
+  @override
+  String get settingsMoreNavLead =>
+      'Chọn 3 hay 4 mục ở thanh dưới (thanh bên trên máy bảng).';
+
+  @override
+  String get settingsMoreNavHint =>
+      '4 mục thêm Thông báo cạnh Ghi chú, Lịch, Cài đặt.';
+
+  @override
+  String get settingsMoreScopesTitle => 'Phạm vi cài đặt';
+
+  @override
+  String get settingsMoreScopesLead =>
+      'Mỗi cài đặt chỉ có hiệu lực ở một phạm vi: Tài khoản, Máy này hoặc Không gian làm việc.';
+
+  @override
+  String get settingsMoreScopesOffline =>
+      'Ngoại tuyến — cài đặt Máy này đổi được; cài đặt Tài khoản và Không gian sẽ đồng bộ khi có mạng.';
+
+  @override
+  String get settingsMoreChangedHead => 'Mọi cài đặt đã đổi khác mặc định';
+
+  @override
+  String get settingsMoreChangedNone => 'Chưa có gì đổi khác mặc định';
+
+  @override
+  String get settingsMoreChangedNoneSub =>
+      'Mặc định đã được chọn để hợp với đa số người dùng.';
+
+  @override
+  String get settingsMoreResetDevice => 'Đặt lại cài đặt Máy này';
+
+  @override
+  String get settingsMorePrecedence =>
+      'Khi quy tắc của không gian và cài đặt của bạn xung đột (ví dụ ghi chú hằng ngày), quy tắc của không gian được ưu tiên và có chú thích.';
+
+  @override
+  String settingsMoreOfflineSummary(int n, int months) {
+    return 'Giữ sẵn $n không gian · $months tháng lịch';
+  }
+
+  @override
+  String settingsMoreMonths(int n) {
+    return '$n tháng';
+  }
+
+  @override
+  String get settingsMoreRangeCompact => 'dưới 600dp';
+
+  @override
+  String get settingsMoreRangeMedium => '600–839dp';
+
+  @override
+  String get settingsMoreRangeExpanded => '≥ 840dp';
+
+  @override
+  String get settingsMoreRotatePoint1 =>
+      'Hộp thoại đang mở vẫn ở đó sau khi xoay.';
+
+  @override
+  String get settingsMoreRotatePoint2 =>
+      'Vị trí con trỏ và chữ đang gõ được giữ nguyên.';
+
+  @override
+  String get settingsMoreRotatePoint3 =>
+      'Chữ đang soạn bằng bộ gõ tiếng Việt/Nhật không mất, không lặp.';
+
+  @override
+  String get settingsMoreRotatePoint4 =>
+      'Vị trí cuộn được giữ nguyên. Máy khóa xoay thì app theo hệ điều hành.';
+
+  @override
+  String settingsMoreNavChoice(int n) {
+    return '$n mục';
+  }
+
+  @override
+  String get settingsMoreScopeAccount => 'Tài khoản của bạn';
+
+  @override
+  String get settingsMoreScopeDevice => 'Máy này';
+
+  @override
+  String get settingsMoreScopeWorkspaceOpen => 'Không gian đang mở';
+
+  @override
+  String settingsMoreScopeWorkspaceNamed(String name) {
+    return 'Không gian: $name';
+  }
+
+  @override
+  String get settingsMoreScopeSubAccount => 'Theo bạn trên mọi máy';
+
+  @override
+  String get settingsMoreScopeSubDevice => 'Chỉ trên máy đang cầm';
+
+  @override
+  String get settingsMoreScopeSubWorkspace =>
+      'Cho mọi thành viên của không gian này';
+
+  @override
+  String get settingsMoreLabelLanguage => 'Ngôn ngữ';
+
+  @override
+  String get settingsMoreLabelDarkTheme => 'Giao diện tối';
+
+  @override
+  String get settingsMoreLabelTrashDays => 'Giữ thùng rác (ngày)';
+
+  @override
+  String get settingsMoreLabelNavItems => 'Số mục thanh điều hướng';
+
+  @override
+  String get settingsMoreLabelOfflineMonths => 'Tháng lịch giữ sẵn';
+
+  @override
+  String get settingsMoreLabelOfflineWorkspaces => 'Không gian giữ sẵn';
+
+  @override
+  String get settingsMoreOn => 'Bật';
+
+  @override
+  String get settingsMoreOff => 'Tắt';
+
+  @override
+  String get settingsCatGroupAccountTitle => 'Tài khoản';
+
+  @override
+  String get settingsCatGroupAccountDesc =>
+      'Hồ sơ, đăng nhập, thiết bị đã đăng nhập';
+
+  @override
+  String get settingsCatItemProfileTitle => 'Hồ sơ';
+
+  @override
+  String get settingsCatItemProfileDesc => 'Tên, ảnh đại diện, ngôn ngữ';
+
+  @override
+  String get settingsCatItemAccountTitle => 'Tài khoản và đăng nhập';
+
+  @override
+  String get settingsCatItemAccountDesc =>
+      'Đăng nhập đã liên kết, bảo mật tài khoản';
+
+  @override
+  String get settingsCatItemApplockTitle => 'Khóa ứng dụng';
+
+  @override
+  String get settingsCatItemApplockDesc => 'Hỏi xác thực khi mở app';
+
+  @override
+  String get settingsCatItemDevicesTitle => 'Thiết bị đã đăng nhập';
+
+  @override
+  String get settingsCatItemDevicesDesc => 'Đăng xuất từ xa, máy lạ';
+
+  @override
+  String get settingsCatItemSecurityTitle => 'Bảo mật';
+
+  @override
+  String get settingsCatItemSecurityDesc => 'Khóa ứng dụng, đăng nhập máy mới';
+
+  @override
+  String get settingsCatGroupWsTitle => 'Không gian làm việc';
+
+  @override
+  String get settingsCatGroupWsDesc =>
+      'Quản trị, thành viên, vai trò, xuất dữ liệu';
+
+  @override
+  String get settingsCatItemWsSettingsTitle => 'Cài đặt của không gian';
+
+  @override
+  String get settingsCatItemWsSettingsDesc => 'Tên, màu, chuyển quyền';
+
+  @override
+  String get settingsCatItemWsAdminTitle => 'Quản trị không gian';
+
+  @override
+  String get settingsCatItemWsAdminDesc =>
+      'Vai trò mặc định, liên kết công khai, thùng rác';
+
+  @override
+  String get settingsCatItemMembersTitle => 'Thành viên';
+
+  @override
+  String get settingsCatItemExportTitle => 'Xuất dữ liệu';
+
+  @override
+  String get settingsCatItemExportDesc => 'Chỉ Chủ sở hữu';
+
+  @override
+  String get settingsCatItemWsLeaveTitle => 'Rời không gian';
+
+  @override
+  String get settingsCatItemWsDeleteTitle => 'Xóa không gian';
+
+  @override
+  String get settingsCatGroupNotifTitle => 'Thông báo';
+
+  @override
+  String get settingsCatGroupNotifDesc => 'Theo từng loại, lời nhắc';
+
+  @override
+  String get settingsCatItemNotifTitle => 'Thông báo';
+
+  @override
+  String get settingsCatItemNotifDesc => 'Theo từng loại, lời nhắc';
+
+  @override
+  String get settingsCatGroupLookTitle => 'Giao diện và ngôn ngữ';
+
+  @override
+  String get settingsCatGroupLookDesc =>
+      'Ngôn ngữ, sáng/tối, cỡ chữ, định dạng ngày giờ';
+
+  @override
+  String get settingsCatItemLangTitle => 'Ngôn ngữ';
+
+  @override
+  String get settingsCatItemThemeTitle => 'Giao diện';
+
+  @override
+  String get settingsCatItemTextTitle => 'Cỡ chữ và trợ năng';
+
+  @override
+  String get settingsCatItemNotesTitle => 'Ghi chú';
+
+  @override
+  String get settingsCatItemNotesDesc =>
+      'Cỡ chữ soạn thảo, checklist, chính tả';
+
+  @override
+  String get settingsCatItemGesturesTitle => 'Cử chỉ và phản hồi';
+
+  @override
+  String get settingsCatItemGesturesDesc => 'Vuốt, nhấn giữ, rung, âm thanh';
+
+  @override
+  String get settingsCatItemShortcutsTitle => 'Phím tắt iPad';
+
+  @override
+  String get settingsCatItemShortcutsDesc => 'Dành cho bàn phím rời';
+
+  @override
+  String get settingsCatItemStudioTitle => 'Studio giao diện';
+
+  @override
+  String get settingsCatItemStudioDesc => 'Màu nhấn, mật độ, bo góc, vùng chạm';
+
+  @override
+  String get settingsCatItemReachTitle => 'Vùng với tới của ngón cái';
+
+  @override
+  String get settingsCatItemReachDesc => 'Đo bàn tay để đặt nút trong tầm với';
+
+  @override
+  String get settingsCatItemQuickTitle => 'Cài đặt nhanh';
+
+  @override
+  String get settingsCatItemQuickDesc => 'Bật/tắt nhanh các mục hay dùng';
+
+  @override
+  String get settingsCatItemSetupTitle => 'Tùy chỉnh lần đầu';
+
+  @override
+  String get settingsCatItemSetupDesc => 'Ngôn ngữ, giao diện, cỡ chữ';
+
+  @override
+  String get settingsCatItemRegionTitle => 'Ngôn ngữ và khu vực';
+
+  @override
+  String get settingsCatItemLayoutTitle => 'Bố cục và xoay màn hình';
+
+  @override
+  String get settingsCatItemLayoutDesc =>
+      'Cỡ cửa sổ, thanh điều hướng 3 hay 4 mục';
+
+  @override
+  String get settingsCatItemScopesTitle => 'Phạm vi cài đặt';
+
+  @override
+  String get settingsCatItemScopesDesc => 'Tài khoản, Máy này hay Không gian';
+
+  @override
+  String get settingsCatGroupCalendarTitle => 'Lịch';
+
+  @override
+  String get settingsCatGroupCalendarDesc =>
+      'Kiểu xem, thời lượng, lời nhắc, lịch Google';
+
+  @override
+  String get settingsCatItemCalTitle => 'Cài đặt lịch';
+
+  @override
+  String get settingsCatItemCalDesc =>
+      'Kiểu xem, thời lượng, lời nhắc, giờ làm việc';
+
+  @override
+  String get settingsCatItemGcalTitle => 'Lịch Google';
+
+  @override
+  String get settingsCatItemGcalDesc => 'Chỉ mình bạn thấy';
+
+  @override
+  String get settingsCatGroupDataTitle => 'Dữ liệu và ngoại tuyến';
+
+  @override
+  String get settingsCatGroupDataDesc =>
+      'Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ';
+
+  @override
+  String get settingsCatItemStorageTitle => 'Dung lượng trên máy';
+
+  @override
+  String get settingsCatItemStorageDesc => 'Dữ liệu đã lưu trên máy';
+
+  @override
+  String get settingsCatItemOfflineTitle => 'Tải sẵn để dùng ngoại tuyến';
+
+  @override
+  String get settingsCatItemOfflineDesc => 'Chọn không gian và số tháng lịch';
+
+  @override
+  String get settingsCatItemSyncTitle => 'Đồng bộ và tiết kiệm dữ liệu';
+
+  @override
+  String get settingsCatItemSyncDesc => 'Chỉ Wi-Fi, tiết kiệm dữ liệu di động';
+
+  @override
+  String get settingsCatItemOfflineActionsTitle => 'Cần mạng hay không?';
+
+  @override
+  String get settingsCatItemOfflineActionsDesc =>
+      'Thao tác nào làm được khi ngoại tuyến';
+
+  @override
+  String get settingsCatItemLogTitle => 'Nhật ký cài đặt';
+
+  @override
+  String get settingsCatItemLogDesc => 'Đã đổi gì, lúc nào, hoàn tác';
+
+  @override
+  String get settingsCatItemSyncStatusTitle => 'Trạng thái đồng bộ';
+
+  @override
+  String get settingsCatItemSyncStatusDesc => 'Hàng đợi, xung đột';
+
+  @override
+  String get settingsCatGroupPlanTitle => 'Gói';
+
+  @override
+  String get settingsCatGroupPlanDesc =>
+      'Gói hiện tại, giới hạn, nâng cấp, khôi phục';
+
+  @override
+  String get settingsCatItemPlanTitle => 'Gói';
+
+  @override
+  String get settingsCatItemPlanDesc => 'Miễn phí · chờ G1';
+
+  @override
+  String get settingsCatGroupPrivacyTitle => 'Quyền riêng tư';
+
+  @override
+  String get settingsCatGroupPrivacyDesc =>
+      'Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi';
+
+  @override
+  String get settingsCatItemPrivacyTitle => 'Quyền riêng tư và dữ liệu của tôi';
+
+  @override
+  String get settingsCatItemPrivacyDesc =>
+      'Xem, tải về hoặc xóa dữ liệu của bạn';
+
+  @override
+  String get settingsCatItemUsageTitle => 'Chia sẻ dữ liệu sử dụng';
+
+  @override
+  String get settingsCatItemLegalTitle => 'Chính sách và điều khoản';
+
+  @override
+  String get settingsCatGroupHelpTitle => 'Hỗ trợ';
+
+  @override
+  String get settingsCatGroupHelpDesc =>
+      'Liên hệ, phiên bản app, điều khoản, có gì mới, báo cáo lạm dụng';
+
+  @override
+  String get settingsCatItemHelpTitle => 'Trợ giúp';
+
+  @override
+  String get settingsCatItemHelpDesc => 'Câu hỏi thường gặp, liên hệ hỗ trợ';
+
+  @override
+  String get settingsCatItemImeLabTitle => 'Thử gõ tiếng Việt và tiếng Nhật';
+
+  @override
+  String get settingsCatItemImeLabDesc => 'Kiểm tra bộ gõ khi soạn ghi chú';
+
+  @override
+  String get settingsCatItemMergeLabTitle => 'Thử sửa ngoại tuyến rồi gộp';
+
+  @override
+  String get settingsCatItemMergeLabDesc =>
+      'Hai người sửa khi mất mạng, gộp khi có mạng';
+
+  @override
+  String get settingsCatItemDayDoneTitle => 'Thử hoàn thành công việc';
+
+  @override
+  String get settingsCatItemDayDoneDesc =>
+      'Tick ở lịch và ghi chú, nơi kia theo ngay';
+
+  @override
+  String get settingsCatItemAboutTitle => 'Về ứng dụng và phiên bản';
+
+  @override
+  String get settingsCatItemWhatsnewTitle => 'Có gì mới';
+
+  @override
+  String get settingsCatItemWhatsnewDesc => 'Ghi chú phát hành';
+
+  @override
+  String get settingsCatItemReportTitle => 'Báo cáo nội dung lạm dụng';
+
+  @override
+  String get settingsMoreValueSystem => 'Theo máy';
 }

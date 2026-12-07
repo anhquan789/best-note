@@ -5,9 +5,10 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/settings/layout_class.dart';
-import 'settings_more_strings.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-LAYOUT (Gói WP-15) — bố cục theo bề rộng cửa sổ (Compact/Medium/Expanded), xoay màn hình không mất việc đang làm,
 /// và chọn 3 hay 4 mục thanh điều hướng (áp dụng thật cho thanh dưới/thanh bên).
@@ -32,13 +33,13 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
       context: context,
       builder: (ctx) => AlertDialog(
         key: const Key('layout-demo-dialog-open'),
-        title: const Text(SettingsMoreStrings.demoDialogTitle),
-        content: const Text(SettingsMoreStrings.demoDialogText),
+        title: Text(context.l10n.settingsMoreDemoDialogTitle),
+        content: Text(context.l10n.settingsMoreDemoDialogText),
         actions: [
           TextButton(
             key: const Key('layout-demo-dialog-close'),
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text(SettingsMoreStrings.close),
+            child: Text(context.l10n.settingsMoreClose),
           ),
         ],
       ),
@@ -55,13 +56,13 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: SettingsMoreStrings.layoutTitle,
+        title: context.l10n.settingsMoreLayoutTitle,
         children: [
           Text(
-            SettingsMoreStrings.layoutLead,
+            context.l10n.settingsMoreLayoutLead,
             style: ts(t.ink2, AppTokens.tBody, h: 1.5),
           ),
-          const SmHead(SettingsMoreStrings.layoutNow),
+          SmHead(context.l10n.settingsMoreLayoutNow),
           Container(
             key: const Key('layout-current'),
             width: double.infinity,
@@ -76,7 +77,7 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
                 children: [
                   Expanded(
                     child: Text(
-                      SettingsMoreStrings.layoutName(cls),
+                      context.l10n.settingsMoreLayoutName(cls),
                       style: ts(
                         t.primary,
                         AppTokens.tTitle,
@@ -85,14 +86,14 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
                     ),
                   ),
                   Text(
-                    SettingsMoreStrings.width(width),
+                    settingsMoreWidth(width),
                     style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700),
                   ),
                 ],
               ),
             ),
           ),
-          const SmHead(SettingsMoreStrings.layoutSizesHead),
+          SmHead(context.l10n.settingsMoreLayoutSizesHead),
           SmCard(
             children: [
               for (final c in LayoutClass.values)
@@ -106,7 +107,7 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
                     children: [
                       Expanded(
                         child: Text(
-                          '${SettingsMoreStrings.layoutName(c)} · ${SettingsMoreStrings.layoutRange(c)}',
+                          '${context.l10n.settingsMoreLayoutName(c)} · ${context.l10n.settingsMoreLayoutRange(c)}',
                           style: ts(
                             c == cls ? t.primary : t.ink,
                             AppTokens.tBody,
@@ -119,11 +120,11 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
                 ),
             ],
           ),
-          const SmHead(SettingsMoreStrings.rotateHead),
+          SmHead(context.l10n.settingsMoreRotateHead),
           SmCard(
             padding: const EdgeInsets.all(AppTokens.s4),
             children: [
-              for (final p in SettingsMoreStrings.rotatePoints)
+              for (final p in context.l10n.settingsMoreRotatePoints)
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppTokens.s2),
                   child: Text(p, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
@@ -132,24 +133,24 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
               TextField(
                 key: const Key('layout-demo-field'),
                 controller: _field,
-                decoration: const InputDecoration(
-                  labelText: SettingsMoreStrings.demoField,
+                decoration: InputDecoration(
+                  labelText: context.l10n.settingsMoreDemoField,
                 ),
               ),
               const SizedBox(height: AppTokens.s3),
               KeyedSubtree(
                 key: const Key('layout-demo-dialog'),
                 child: PillButton(
-                  label: SettingsMoreStrings.demoDialog,
+                  label: context.l10n.settingsMoreDemoDialog,
                   kind: BtnKind.tonal,
                   onTap: _dialog,
                 ),
               ),
             ],
           ),
-          const SmHead(SettingsMoreStrings.navHead),
+          SmHead(context.l10n.settingsMoreNavHead),
           Text(
-            SettingsMoreStrings.navLead,
+            context.l10n.settingsMoreNavLead,
             style: ts(t.ink2, AppTokens.tSm, h: 1.45),
           ),
           const SizedBox(height: AppTokens.s3),
@@ -161,7 +162,7 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
                 KeyedSubtree(
                   key: Key('layout-nav-$c'),
                   child: SmChoice(
-                    label: SettingsMoreStrings.navChoice(c),
+                    label: context.l10n.settingsMoreNavChoice(c),
                     selected: nav == c,
                     onTap: () => n.setNavItems(c),
                   ),
@@ -170,7 +171,7 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
           ),
           const SizedBox(height: AppTokens.s2),
           Text(
-            SettingsMoreStrings.navHint,
+            context.l10n.settingsMoreNavHint,
             style: ts(t.ink3, AppTokens.tXs, h: 1.4),
           ),
         ],
