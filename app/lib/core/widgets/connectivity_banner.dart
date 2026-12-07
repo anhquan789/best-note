@@ -4,7 +4,7 @@ import '../../data/sync/connectivity_states.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
-import 'connectivity_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SYNC-OFFLINE — biểu ngữ kết nối dùng chung cho mọi màn: "Ngoại tuyến — …" (cam) hoặc "Đã có mạng — đang cập nhật…" (xanh dương);
 /// không hiện gì khi [kind] là [BannerKind.none]. [onDetails] (nếu có) thêm nút "Chi tiết" cao ≥ 44. [message] thay chữ mặc định của riêng màn đó.
@@ -21,7 +21,7 @@ class ConnectivityBanner extends StatelessWidget {
     final t = context.tokens;
     final offline = kind == BannerKind.offline;
     final bg = offline ? t.warnSoft : t.infoSoft, fg = offline ? t.warn : t.info;
-    final text = message ?? (offline ? ConnectivityStrings.offlineBanner : ConnectivityStrings.updatingBanner);
+    final text = message ?? (offline ? context.l10n.connectivityOfflineBanner : context.l10n.connectivityUpdatingBanner);
     return Semantics(
       container: true,
       liveRegion: true,
@@ -38,14 +38,14 @@ class ConnectivityBanner extends StatelessWidget {
           if (onDetails != null)
             Semantics(
               button: true,
-              label: ConnectivityStrings.details,
+              label: context.l10n.connectivityDetails,
               child: GestureDetector(
                 key: const Key('connectivity-details'),
                 behavior: HitTestBehavior.opaque,
                 onTap: onDetails,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: AppTokens.touchMin, minWidth: AppTokens.touchMin),
-                  child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3), child: Center(child: Text(ConnectivityStrings.details, style: ts(fg, AppTokens.tSm, w: FontWeight.w800)))),
+                  child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3), child: Center(child: Text(context.l10n.connectivityDetails, style: ts(fg, AppTokens.tSm, w: FontWeight.w800)))),
                 ),
               ),
             ),

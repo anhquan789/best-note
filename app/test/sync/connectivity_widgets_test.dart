@@ -1,7 +1,6 @@
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/app_open_skeleton.dart';
 import 'package:best_note/core/widgets/connectivity_banner.dart';
-import 'package:best_note/core/widgets/connectivity_strings.dart';
 import 'package:best_note/core/widgets/need_network_sheet.dart';
 import 'package:best_note/core/widgets/offline_no_data.dart';
 import 'package:best_note/data/sync/connectivity_states.dart';
@@ -9,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/test_fonts.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 Future<void> host(WidgetTester tester, Widget child) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
@@ -28,13 +30,13 @@ void main() {
     testWidgets('offline: chữ ngoại tuyến, không có nút Chi tiết khi không có onDetails', (tester) async {
       await host(tester, const ConnectivityBanner(kind: BannerKind.offline));
       expect(find.byKey(const Key('connectivity-offline')), findsOneWidget);
-      expect(find.text(ConnectivityStrings.offlineBanner), findsOneWidget);
+      expect(find.text(vi.connectivityOfflineBanner), findsOneWidget);
       expect(find.byKey(const Key('connectivity-details')), findsNothing);
     });
     testWidgets('updating: chữ đang cập nhật; Chi tiết bấm được và đủ 44 cao', (tester) async {
       var taps = 0;
       await host(tester, ConnectivityBanner(kind: BannerKind.updating, onDetails: () => taps++));
-      expect(find.text(ConnectivityStrings.updatingBanner), findsOneWidget);
+      expect(find.text(vi.connectivityUpdatingBanner), findsOneWidget);
       expect(tester.getSize(find.byKey(const Key('connectivity-details'))).height, greaterThanOrEqualTo(44));
       await tester.tap(find.byKey(const Key('connectivity-details')));
       expect(taps, 1);
@@ -42,7 +44,7 @@ void main() {
     testWidgets('message thay chữ mặc định', (tester) async {
       await host(tester, const ConnectivityBanner(kind: BannerKind.offline, message: 'Riêng màn này'));
       expect(find.text('Riêng màn này'), findsOneWidget);
-      expect(find.text(ConnectivityStrings.offlineBanner), findsNothing);
+      expect(find.text(vi.connectivityOfflineBanner), findsNothing);
     });
   });
 
@@ -57,7 +59,7 @@ void main() {
       var retried = 0;
       final r = <bool>[];
       await open(tester, onRetry: () => retried++, result: r);
-      expect(find.text(ConnectivityStrings.needTitle('tạo không gian')), findsOneWidget);
+      expect(find.text(vi.connectivityNeedTitle('tạo không gian')), findsOneWidget);
       await tester.tap(find.byKey(const Key('neednet-ok')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('neednet-title')), findsNothing);
@@ -83,7 +85,7 @@ void main() {
     testWidgets('nói rõ chưa có dữ liệu; nút thử lại gọi onRetry', (tester) async {
       var n = 0;
       await host(tester, OfflineNoData(onRetry: () => n++));
-      expect(find.text(ConnectivityStrings.noDataTitle), findsOneWidget);
+      expect(find.text(vi.connectivityNoDataTitle), findsOneWidget);
       await tester.tap(find.byKey(const Key('offline-no-data-retry')));
       expect(n, 1);
     });

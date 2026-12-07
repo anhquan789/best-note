@@ -6355,4 +6355,653 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get foldersOptTrashSub => 'Giữ 30 ngày rồi tự xóa hẳn.';
+
+  @override
+  String get seriesTitle => 'Các lần họp';
+
+  @override
+  String get seriesMeetTitle => 'Các lần họp của chuỗi';
+
+  @override
+  String get seriesBack => 'Quay lại';
+
+  @override
+  String get seriesOfflineBanner =>
+      'Ngoại tuyến — tạo ghi chú cho một lần vẫn được, sẽ đồng bộ sau';
+
+  @override
+  String get seriesLoadError => 'Chưa tải được chuỗi họp';
+
+  @override
+  String get seriesRetry => 'Thử lại';
+
+  @override
+  String get seriesEmpty => 'Chuỗi này chưa có lần họp nào';
+
+  @override
+  String get seriesNotInEvent => 'Ghi chú này không thuộc sự kiện nào';
+
+  @override
+  String get seriesRule => 'Mỗi lần họp một ghi chú riêng';
+
+  @override
+  String get seriesRuleText =>
+      'Việc chưa xong của lần trước được mang sang khi tạo ghi chú cho lần sau.';
+
+  @override
+  String get seriesHeld => 'Đã họp';
+
+  @override
+  String get seriesUpcoming => 'Sắp tới';
+
+  @override
+  String get seriesLive => 'Đang họp';
+
+  @override
+  String get seriesThisNote => 'Ghi chú này';
+
+  @override
+  String get seriesOpenNote => 'Mở ghi chú';
+
+  @override
+  String get seriesCreateNote => 'Tạo ghi chú';
+
+  @override
+  String get seriesPrepareNote => 'Chuẩn bị tờ họp';
+
+  @override
+  String get seriesNoNote => 'Chưa có ghi chú';
+
+  @override
+  String get seriesCreating => 'Đang tạo…';
+
+  @override
+  String get seriesCreateFailed => 'Chưa tạo được ghi chú. Thử lại sau.';
+
+  @override
+  String get seriesAllDay => 'Cả ngày';
+
+  @override
+  String get seriesPrevTitle => 'So với lần họp trước';
+
+  @override
+  String get seriesPrevBack => 'Quay lại ghi chú';
+
+  @override
+  String get seriesTabThis => 'Lần này';
+
+  @override
+  String get seriesTabPrev => 'Lần trước';
+
+  @override
+  String get seriesPrevNoOccurrence =>
+      'Ghi chú này không thuộc một lần họp cụ thể nên không có lần trước để so.';
+
+  @override
+  String get seriesPrevNone => 'Chưa có ghi chú của lần họp trước';
+
+  @override
+  String get seriesPrevNoneText =>
+      'Khi lần trước có ghi chú, bạn sẽ thấy nó ở đây và mang được việc chưa xong sang.';
+
+  @override
+  String get seriesPrevOffline => 'Cần mạng để tải ghi chú lần trước';
+
+  @override
+  String get seriesPrevOfflineText =>
+      'Ghi chú lần trước chưa có trên máy. Kết nối mạng rồi thử lại.';
+
+  @override
+  String get seriesPrevError => 'Chưa mở được ghi chú lần trước';
+
+  @override
+  String get seriesPrevEmptyNote => 'Ghi chú này còn trống';
+
+  @override
+  String get seriesCarryNothing => 'Không có việc chưa xong để mang sang';
+
+  @override
+  String get seriesViewOnly =>
+      'Bạn chỉ có quyền xem nên chưa mang việc sang được.';
+
+  @override
+  String get seriesAllSeries => 'Các lần họp';
+
+  @override
+  String get seriesDeletedTitle => 'Sự kiện đã bị xóa — ghi chú vẫn còn';
+
+  @override
+  String get seriesDeletedText =>
+      'Ghi chú này không mất. Gắn lại vào một sự kiện khác hoặc giữ làm ghi chú độc lập.';
+
+  @override
+  String get seriesAttach => 'Gắn vào sự kiện khác';
+
+  @override
+  String get seriesKeep => 'Giữ làm ghi chú độc lập';
+
+  @override
+  String get seriesDeletedViewOnly =>
+      'Bạn chỉ có quyền xem nên chưa thể gắn lại hay đổi ghi chú.';
+
+  @override
+  String get seriesPickTitle => 'Chọn sự kiện';
+
+  @override
+  String get seriesPickEmpty => 'Không có sự kiện nào chưa có ghi chú.';
+
+  @override
+  String get seriesKept => 'Đã chuyển thành ghi chú độc lập';
+
+  @override
+  String get seriesAttached => 'Đã gắn ghi chú vào sự kiện';
+
+  @override
+  String get seriesActionFailed => 'Chưa thực hiện được. Thử lại sau.';
+
+  @override
+  String get notifFlowClose => 'Đóng';
+
+  @override
+  String get notifFlowPrimerTitle => 'Để bạn không lỡ cuộc họp';
+
+  @override
+  String get notifFlowPrimerLead =>
+      'Team Notes chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào.';
+
+  @override
+  String get notifFlowPrimerBadge1 => 'Chỉ 3 loại';
+
+  @override
+  String get notifFlowPrimerBadge2 => 'Không quảng cáo';
+
+  @override
+  String get notifFlowPrimerBadge3 => 'Tắt từng loại';
+
+  @override
+  String get notifFlowPrimerFoot =>
+      'Từ chối cũng không sao — mọi tính năng vẫn dùng được, bạn bật lại ở Cài đặt.';
+
+  @override
+  String get notifFlowPrimerYes => 'Bật thông báo';
+
+  @override
+  String get notifFlowPrimerLater => 'Để sau';
+
+  @override
+  String get notifFlowDeniedTitle => 'Thông báo đang tắt';
+
+  @override
+  String get notifFlowDeniedSub => 'Bật lại trong 3 bước';
+
+  @override
+  String get notifFlowDeniedLead =>
+      'Bạn vẫn dùng đủ mọi tính năng. Lời nhắc vẫn được ghi trong app, chỉ là máy sẽ không đẩy lên màn hình.';
+
+  @override
+  String get notifFlowDeniedStep1 => 'Mở Cài đặt của máy';
+
+  @override
+  String get notifFlowDeniedStep2 => 'Chọn Team Notes › Thông báo';
+
+  @override
+  String get notifFlowDeniedStep3 => 'Bật \"Cho phép thông báo\"';
+
+  @override
+  String get notifFlowDeniedNote =>
+      'Tên các mục có thể khác chút tùy phiên bản hệ điều hành.';
+
+  @override
+  String get notifFlowDeniedOpen => 'Mở Cài đặt';
+
+  @override
+  String get notifFlowDeniedStillOff =>
+      'Thông báo vẫn đang tắt. Hãy bật rồi quay lại app.';
+
+  @override
+  String get notifFlowPreviewHint =>
+      'Chạm một dòng để xem thử thông báo trông thế nào';
+
+  @override
+  String get notifFlowPreviewEvent => 'Lời nhắc sự kiện';
+
+  @override
+  String get notifFlowPreviewTask => 'Việc được giao';
+
+  @override
+  String get notifFlowPreviewComment => 'Bình luận mới';
+
+  @override
+  String get notifFlowPreviewEventTitle =>
+      'Họp tuần sản phẩm bắt đầu sau 10 phút';
+
+  @override
+  String get notifFlowPreviewEventBody => 'Phòng Hà Nội · 09:00';
+
+  @override
+  String get notifFlowPreviewTaskTitle =>
+      'Linh giao cho bạn: Gửi báo giá cho Kuma';
+
+  @override
+  String get notifFlowPreviewTaskBody => 'Hạn thứ Sáu';
+
+  @override
+  String get notifFlowPreviewCommentTitle =>
+      'Minh nhắc đến bạn trong \"Họp ngân sách\"';
+
+  @override
+  String get notifFlowPreviewCommentBody =>
+      '\"Bạn xem giúp mục chi phí quảng cáo nhé\"';
+
+  @override
+  String get notifFlowPreviewApp => 'Team Notes · bây giờ';
+
+  @override
+  String get notifFlowOsTitle => '\"Team Notes\" muốn gửi thông báo cho bạn';
+
+  @override
+  String get notifFlowOsBody =>
+      'Thông báo có thể gồm cảnh báo, âm thanh và nhãn biểu tượng. Bạn chỉnh được trong Cài đặt.';
+
+  @override
+  String get notifFlowOsAllow => 'Cho phép';
+
+  @override
+  String get notifFlowOsDeny => 'Không cho phép';
+
+  @override
+  String get notifFlowOsNote =>
+      'Đây là hộp thoại của hệ điều hành mô phỏng — bản thật do máy hiển thị, app không sửa được chữ.';
+
+  @override
+  String get connectivityOfflineBanner =>
+      'Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng';
+
+  @override
+  String get connectivityUpdatingBanner => 'Đã có mạng — đang cập nhật…';
+
+  @override
+  String get connectivityDetails => 'Chi tiết';
+
+  @override
+  String get connectivityNeedText =>
+      'Bạn đang ngoại tuyến nên thao tác này chưa được thực hiện và chưa được ghi nhận. Kết nối mạng rồi thử lại.';
+
+  @override
+  String get connectivityUnderstood => 'Đã hiểu';
+
+  @override
+  String get connectivityRetry => 'Thử lại';
+
+  @override
+  String get connectivityNoDataTitle => 'Chưa có dữ liệu trên máy, cần mạng';
+
+  @override
+  String get connectivityNoDataText =>
+      'Phần này chưa từng được tải về máy. Trang trống ở đây không có nghĩa là không có gì.';
+
+  @override
+  String get connectivityNoDataAction => 'Thử khi có mạng';
+
+  @override
+  String get connectivityFirstLaunchTitle =>
+      'Lần đầu mở: chưa có dữ liệu trên máy';
+
+  @override
+  String get connectivityFirstLaunchCaption => 'Đang tải dữ liệu lần đầu…';
+
+  @override
+  String get connectivityFirstLaunchText =>
+      'Cần tải về một lần. Lần sau dữ liệu đã lưu hiện ngay, mạng cập nhật sau.';
+
+  @override
+  String get connectivityHelpTitle => 'Cần mạng hay không?';
+
+  @override
+  String get connectivityHelpIntro =>
+      'Chạm thử từng dòng để xem app báo gì. Thao tác cần mạng sẽ không bị ghi nhận như đã làm.';
+
+  @override
+  String get connectivityHelpOnline =>
+      'Có mạng — mọi thao tác chạy bình thường';
+
+  @override
+  String get connectivityHelpOffline => 'Ngoại tuyến — chạm thử các thao tác';
+
+  @override
+  String get connectivityNeedNet => 'Cần mạng';
+
+  @override
+  String get connectivityDoNow => 'Làm được ngay, đồng bộ sau';
+
+  @override
+  String get connectivityBadgeNeed => 'Cần mạng';
+
+  @override
+  String get connectivityBadgeNow => 'Ngay lập tức';
+
+  @override
+  String get connectivityPermFirst =>
+      'Nếu bạn thiếu quyền, app báo về quyền trước, không báo về mạng.';
+
+  @override
+  String get connectivityResultNow =>
+      'Làm được ngay. Thay đổi lưu trên máy và đồng bộ khi có mạng.';
+
+  @override
+  String get connectivityResultOnline =>
+      'Có mạng nên thao tác này chạy bình thường.';
+
+  @override
+  String get connectivityBack => 'Quay lại';
+
+  @override
+  String get wsDangerBack => 'Quay lại';
+
+  @override
+  String get wsDangerOffline =>
+      'Cần có mạng — chưa có gì thay đổi, mọi thứ giữ nguyên.';
+
+  @override
+  String get wsDangerForbidden => 'Chỉ Chủ sở hữu mới dùng được mục này.';
+
+  @override
+  String get wsDangerErrorGeneric =>
+      'Chưa làm được. Chưa có gì thay đổi, hãy thử lại khi có mạng.';
+
+  @override
+  String get wsDangerTransferTitle => 'Chuyển quyền chủ sở hữu';
+
+  @override
+  String get wsDangerTransferLead =>
+      'Chọn thành viên sẽ trở thành Chủ sở hữu mới. Bạn sẽ trở thành Quản trị viên.';
+
+  @override
+  String get wsDangerTransferEmpty => 'Chưa có thành viên nào khác';
+
+  @override
+  String get wsDangerTransferEmptyText =>
+      'Hãy mời ai đó vào không gian trước khi chuyển quyền.';
+
+  @override
+  String get wsDangerInviteCta => 'Mời thành viên';
+
+  @override
+  String get wsDangerConfirmTitle => 'Xác nhận chuyển quyền';
+
+  @override
+  String get wsDangerChangesHead => 'Điều gì sẽ thay đổi';
+
+  @override
+  String get wsDangerYouBecomeAdmin => 'Bạn trở thành Quản trị viên';
+
+  @override
+  String get wsDangerIrreversible =>
+      'Sau khi chuyển, bạn không tự lấy lại được. Chỉ Chủ sở hữu mới có thể chuyển quyền lại.';
+
+  @override
+  String get wsDangerHold => 'Giữ để chuyển quyền';
+
+  @override
+  String get wsDangerHolding => 'Tiếp tục giữ…';
+
+  @override
+  String get wsDangerHoldHint =>
+      'Giữ khoảng 1,5 giây (hoặc giữ phím Enter). Thả sớm sẽ hủy.';
+
+  @override
+  String get wsDangerPickOther => 'Chọn người khác';
+
+  @override
+  String get wsDangerToSettings => 'Về cài đặt';
+
+  @override
+  String get wsDangerInvalidTarget =>
+      'Người này không còn là thành viên khác của không gian. Hãy chọn người khác.';
+
+  @override
+  String get wsDangerDeleteTitle => 'Xóa không gian làm việc';
+
+  @override
+  String get wsDangerWhatHappens => 'Điều gì sẽ xảy ra';
+
+  @override
+  String get wsDangerJustLeave => 'Chỉ muốn rời đi?';
+
+  @override
+  String get wsDangerJustLeaveText =>
+      'Chuyển quyền chủ sở hữu để team vẫn còn dữ liệu.';
+
+  @override
+  String get wsDangerTransferCta => 'Chuyển quyền';
+
+  @override
+  String get wsDangerTypeName => 'Gõ đúng tên để xác nhận';
+
+  @override
+  String get wsDangerTypeNameHint => 'Phân biệt hoa thường.';
+
+  @override
+  String get wsDangerDeleteForever => 'Xóa không gian';
+
+  @override
+  String get wsDangerUndo => 'Hoàn tác';
+
+  @override
+  String get wsDangerSwitchOther => 'Chọn không gian khác';
+
+  @override
+  String get wsDangerUndone => 'Đã hoàn tác. Không gian vẫn còn nguyên.';
+
+  @override
+  String get wsDangerLeaveTitle => 'Rời không gian làm việc';
+
+  @override
+  String get wsDangerBlockedTitle => 'Chủ sở hữu chưa thể rời ngay';
+
+  @override
+  String get wsDangerBlockedTransfer => 'Chuyển quyền cho thành viên khác';
+
+  @override
+  String get wsDangerBlockedTransferSub =>
+      'Khuyên dùng — team vẫn giữ dữ liệu, bạn trở thành Quản trị viên rồi rời.';
+
+  @override
+  String get wsDangerBlockedDelete => 'Xóa không gian làm việc';
+
+  @override
+  String get wsDangerBlockedDeleteSub =>
+      'Toàn bộ ghi chú, lịch, thành viên bị xóa.';
+
+  @override
+  String get wsDangerBlockedOnly =>
+      'Bạn là thành viên duy nhất nên chỉ có thể xóa không gian này.';
+
+  @override
+  String get wsDangerWhenLeave => 'Khi bạn rời';
+
+  @override
+  String get wsDangerWipeLocal => 'Xóa dữ liệu đã tải trên máy này';
+
+  @override
+  String get wsDangerWipeLocalSub => 'Thay đổi chưa đồng bộ cũng sẽ mất.';
+
+  @override
+  String get wsDangerUnderstand => 'Tôi hiểu và muốn rời';
+
+  @override
+  String get wsDangerStay => 'Ở lại';
+
+  @override
+  String get wsDangerLeave => 'Rời khỏi';
+
+  @override
+  String get wsDangerLeft => 'Đã rời không gian';
+
+  @override
+  String get wsDangerNotMember =>
+      'Bạn không còn là thành viên của không gian này.';
+
+  @override
+  String seriesSummary(int held, int upcoming) {
+    return '$held lần đã họp · $upcoming lần sắp tới';
+  }
+
+  @override
+  String seriesOrdinal(int n) {
+    return 'Lần $n';
+  }
+
+  @override
+  String seriesCarry(int n) {
+    return 'Mang $n việc chưa xong sang lần này';
+  }
+
+  @override
+  String seriesCarried(int n) {
+    return 'Đã mang $n việc sang lần này';
+  }
+
+  @override
+  String connectivityNeedTitle(String verb) {
+    return 'Cần mạng để $verb';
+  }
+
+  @override
+  String connectivityNeedRole(String role) {
+    return 'Cần quyền $role trở lên';
+  }
+
+  @override
+  String wsDangerBecomesOwner(String name) {
+    return '$name trở thành Chủ sở hữu';
+  }
+
+  @override
+  String wsDangerTransferred(String name) {
+    return 'Đã chuyển quyền cho $name';
+  }
+
+  @override
+  String wsDangerMembersCount(int n) {
+    return '$n thành viên';
+  }
+
+  @override
+  String wsDangerDeletedTitle(String name) {
+    return 'Đã xóa “$name”';
+  }
+
+  @override
+  String wsDangerUndoLeft(String label) {
+    return 'Hoàn tác được trong thời hạn: $label.';
+  }
+
+  @override
+  String wsDangerLeaveHead(String name) {
+    return 'Rời khỏi “$name”?';
+  }
+
+  @override
+  String get wsDangerDeleteEffect1 =>
+      'Toàn bộ ghi chú, lịch và thành viên bị xóa theo chính sách giữ dữ liệu.';
+
+  @override
+  String get wsDangerDeleteEffect2 =>
+      'Các thành viên khác sẽ nhận được thông báo; mục này biến khỏi danh sách của họ.';
+
+  @override
+  String get wsDangerDeleteEffect3 =>
+      'Bạn còn hoàn tác được trong 7 ngày kể từ lúc xóa.';
+
+  @override
+  String get wsDangerLeaveEffect1Title => 'Không còn thấy dữ liệu của team';
+
+  @override
+  String get wsDangerLeaveEffect1Text => 'Mục này biến khỏi danh sách của bạn.';
+
+  @override
+  String get wsDangerLeaveEffect2Title => 'Ghi chú bạn đã viết vẫn ở lại';
+
+  @override
+  String get wsDangerLeaveEffect2Text => 'Team vẫn đọc và sửa được.';
+
+  @override
+  String get wsDangerLeaveEffect3Title => 'Muốn quay lại phải được mời lại';
+
+  @override
+  String get wsDangerLeaveEffect3Text =>
+      'Liên kết mời cũ không còn dùng cho bạn.';
+
+  @override
+  String get offlineActWsCreateLabel => 'Tạo không gian làm việc';
+
+  @override
+  String get offlineActWsCreateVerb => 'tạo không gian làm việc';
+
+  @override
+  String get offlineActWsDeleteLabel => 'Xóa không gian làm việc';
+
+  @override
+  String get offlineActWsDeleteVerb => 'xóa không gian làm việc';
+
+  @override
+  String get offlineActInviteLabel => 'Mời thành viên';
+
+  @override
+  String get offlineActInviteVerb => 'mời thành viên';
+
+  @override
+  String get offlineActInviteLinkLabel => 'Tạo hoặc thu hồi liên kết mời';
+
+  @override
+  String get offlineActInviteLinkVerb => 'tạo hoặc thu hồi liên kết mời';
+
+  @override
+  String get offlineActSearchRemoteLabel => 'Tìm trong dữ liệu chưa tải';
+
+  @override
+  String get offlineActSearchRemoteVerb => 'tìm trong dữ liệu chưa tải';
+
+  @override
+  String get offlineActGcalLabel => 'Kết nối Lịch Google';
+
+  @override
+  String get offlineActGcalVerb => 'kết nối Lịch Google';
+
+  @override
+  String get offlineActDeleteAccountLabel => 'Xóa tài khoản';
+
+  @override
+  String get offlineActDeleteAccountVerb => 'xóa tài khoản';
+
+  @override
+  String get offlineActReadLabel => 'Đọc ghi chú và lịch đã tải';
+
+  @override
+  String get offlineActReadVerb => 'đọc ghi chú và lịch đã tải';
+
+  @override
+  String get offlineActEditLabel => 'Sửa ghi chú';
+
+  @override
+  String get offlineActEditVerb => 'sửa ghi chú';
+
+  @override
+  String get offlineActEventLabel => 'Tạo và sửa sự kiện';
+
+  @override
+  String get offlineActEventVerb => 'tạo và sửa sự kiện';
+
+  @override
+  String get offlineActCommentLabel => 'Thêm bình luận';
+
+  @override
+  String get offlineActCommentVerb => 'thêm bình luận';
+
+  @override
+  String get offlineActTrashRestoreLabel => 'Khôi phục từ Thùng rác';
+
+  @override
+  String get offlineActTrashRestoreVerb => 'khôi phục từ Thùng rác';
 }

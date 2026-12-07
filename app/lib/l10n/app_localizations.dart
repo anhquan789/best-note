@@ -11504,6 +11504,1164 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Giữ 30 ngày rồi tự xóa hẳn.'**
   String get foldersOptTrashSub;
+
+  /// No description provided for @seriesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các lần họp'**
+  String get seriesTitle;
+
+  /// No description provided for @seriesMeetTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các lần họp của chuỗi'**
+  String get seriesMeetTitle;
+
+  /// No description provided for @seriesBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get seriesBack;
+
+  /// No description provided for @seriesOfflineBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — tạo ghi chú cho một lần vẫn được, sẽ đồng bộ sau'**
+  String get seriesOfflineBanner;
+
+  /// No description provided for @seriesLoadError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được chuỗi họp'**
+  String get seriesLoadError;
+
+  /// No description provided for @seriesRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get seriesRetry;
+
+  /// No description provided for @seriesEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuỗi này chưa có lần họp nào'**
+  String get seriesEmpty;
+
+  /// No description provided for @seriesNotInEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này không thuộc sự kiện nào'**
+  String get seriesNotInEvent;
+
+  /// No description provided for @seriesRule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi lần họp một ghi chú riêng'**
+  String get seriesRule;
+
+  /// No description provided for @seriesRuleText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc chưa xong của lần trước được mang sang khi tạo ghi chú cho lần sau.'**
+  String get seriesRuleText;
+
+  /// No description provided for @seriesHeld.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã họp'**
+  String get seriesHeld;
+
+  /// No description provided for @seriesUpcoming.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp tới'**
+  String get seriesUpcoming;
+
+  /// No description provided for @seriesLive.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang họp'**
+  String get seriesLive;
+
+  /// No description provided for @seriesThisNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này'**
+  String get seriesThisNote;
+
+  /// No description provided for @seriesOpenNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở ghi chú'**
+  String get seriesOpenNote;
+
+  /// No description provided for @seriesCreateNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo ghi chú'**
+  String get seriesCreateNote;
+
+  /// No description provided for @seriesPrepareNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuẩn bị tờ họp'**
+  String get seriesPrepareNote;
+
+  /// No description provided for @seriesNoNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có ghi chú'**
+  String get seriesNoNote;
+
+  /// No description provided for @seriesCreating.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tạo…'**
+  String get seriesCreating;
+
+  /// No description provided for @seriesCreateFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tạo được ghi chú. Thử lại sau.'**
+  String get seriesCreateFailed;
+
+  /// No description provided for @seriesAllDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cả ngày'**
+  String get seriesAllDay;
+
+  /// No description provided for @seriesPrevTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'So với lần họp trước'**
+  String get seriesPrevTitle;
+
+  /// No description provided for @seriesPrevBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại ghi chú'**
+  String get seriesPrevBack;
+
+  /// No description provided for @seriesTabThis.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần này'**
+  String get seriesTabThis;
+
+  /// No description provided for @seriesTabPrev.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần trước'**
+  String get seriesTabPrev;
+
+  /// No description provided for @seriesPrevNoOccurrence.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này không thuộc một lần họp cụ thể nên không có lần trước để so.'**
+  String get seriesPrevNoOccurrence;
+
+  /// No description provided for @seriesPrevNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có ghi chú của lần họp trước'**
+  String get seriesPrevNone;
+
+  /// No description provided for @seriesPrevNoneText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi lần trước có ghi chú, bạn sẽ thấy nó ở đây và mang được việc chưa xong sang.'**
+  String get seriesPrevNoneText;
+
+  /// No description provided for @seriesPrevOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để tải ghi chú lần trước'**
+  String get seriesPrevOffline;
+
+  /// No description provided for @seriesPrevOfflineText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú lần trước chưa có trên máy. Kết nối mạng rồi thử lại.'**
+  String get seriesPrevOfflineText;
+
+  /// No description provided for @seriesPrevError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở được ghi chú lần trước'**
+  String get seriesPrevError;
+
+  /// No description provided for @seriesPrevEmptyNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này còn trống'**
+  String get seriesPrevEmptyNote;
+
+  /// No description provided for @seriesCarryNothing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có việc chưa xong để mang sang'**
+  String get seriesCarryNothing;
+
+  /// No description provided for @seriesViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem nên chưa mang việc sang được.'**
+  String get seriesViewOnly;
+
+  /// No description provided for @seriesAllSeries.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các lần họp'**
+  String get seriesAllSeries;
+
+  /// No description provided for @seriesDeletedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện đã bị xóa — ghi chú vẫn còn'**
+  String get seriesDeletedTitle;
+
+  /// No description provided for @seriesDeletedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này không mất. Gắn lại vào một sự kiện khác hoặc giữ làm ghi chú độc lập.'**
+  String get seriesDeletedText;
+
+  /// No description provided for @seriesAttach.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gắn vào sự kiện khác'**
+  String get seriesAttach;
+
+  /// No description provided for @seriesKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ làm ghi chú độc lập'**
+  String get seriesKeep;
+
+  /// No description provided for @seriesDeletedViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem nên chưa thể gắn lại hay đổi ghi chú.'**
+  String get seriesDeletedViewOnly;
+
+  /// No description provided for @seriesPickTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn sự kiện'**
+  String get seriesPickTitle;
+
+  /// No description provided for @seriesPickEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có sự kiện nào chưa có ghi chú.'**
+  String get seriesPickEmpty;
+
+  /// No description provided for @seriesKept.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chuyển thành ghi chú độc lập'**
+  String get seriesKept;
+
+  /// No description provided for @seriesAttached.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gắn ghi chú vào sự kiện'**
+  String get seriesAttached;
+
+  /// No description provided for @seriesActionFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa thực hiện được. Thử lại sau.'**
+  String get seriesActionFailed;
+
+  /// No description provided for @notifFlowClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get notifFlowClose;
+
+  /// No description provided for @notifFlowPrimerTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để bạn không lỡ cuộc họp'**
+  String get notifFlowPrimerTitle;
+
+  /// No description provided for @notifFlowPrimerLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Team Notes chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào.'**
+  String get notifFlowPrimerLead;
+
+  /// No description provided for @notifFlowPrimerBadge1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ 3 loại'**
+  String get notifFlowPrimerBadge1;
+
+  /// No description provided for @notifFlowPrimerBadge2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không quảng cáo'**
+  String get notifFlowPrimerBadge2;
+
+  /// No description provided for @notifFlowPrimerBadge3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tắt từng loại'**
+  String get notifFlowPrimerBadge3;
+
+  /// No description provided for @notifFlowPrimerFoot.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ chối cũng không sao — mọi tính năng vẫn dùng được, bạn bật lại ở Cài đặt.'**
+  String get notifFlowPrimerFoot;
+
+  /// No description provided for @notifFlowPrimerYes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật thông báo'**
+  String get notifFlowPrimerYes;
+
+  /// No description provided for @notifFlowPrimerLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get notifFlowPrimerLater;
+
+  /// No description provided for @notifFlowDeniedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo đang tắt'**
+  String get notifFlowDeniedTitle;
+
+  /// No description provided for @notifFlowDeniedSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật lại trong 3 bước'**
+  String get notifFlowDeniedSub;
+
+  /// No description provided for @notifFlowDeniedLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn vẫn dùng đủ mọi tính năng. Lời nhắc vẫn được ghi trong app, chỉ là máy sẽ không đẩy lên màn hình.'**
+  String get notifFlowDeniedLead;
+
+  /// No description provided for @notifFlowDeniedStep1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở Cài đặt của máy'**
+  String get notifFlowDeniedStep1;
+
+  /// No description provided for @notifFlowDeniedStep2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn Team Notes › Thông báo'**
+  String get notifFlowDeniedStep2;
+
+  /// No description provided for @notifFlowDeniedStep3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật \"Cho phép thông báo\"'**
+  String get notifFlowDeniedStep3;
+
+  /// No description provided for @notifFlowDeniedNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên các mục có thể khác chút tùy phiên bản hệ điều hành.'**
+  String get notifFlowDeniedNote;
+
+  /// No description provided for @notifFlowDeniedOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở Cài đặt'**
+  String get notifFlowDeniedOpen;
+
+  /// No description provided for @notifFlowDeniedStillOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo vẫn đang tắt. Hãy bật rồi quay lại app.'**
+  String get notifFlowDeniedStillOff;
+
+  /// No description provided for @notifFlowPreviewHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm một dòng để xem thử thông báo trông thế nào'**
+  String get notifFlowPreviewHint;
+
+  /// No description provided for @notifFlowPreviewEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắc sự kiện'**
+  String get notifFlowPreviewEvent;
+
+  /// No description provided for @notifFlowPreviewTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc được giao'**
+  String get notifFlowPreviewTask;
+
+  /// No description provided for @notifFlowPreviewComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận mới'**
+  String get notifFlowPreviewComment;
+
+  /// No description provided for @notifFlowPreviewEventTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họp tuần sản phẩm bắt đầu sau 10 phút'**
+  String get notifFlowPreviewEventTitle;
+
+  /// No description provided for @notifFlowPreviewEventBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phòng Hà Nội · 09:00'**
+  String get notifFlowPreviewEventBody;
+
+  /// No description provided for @notifFlowPreviewTaskTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Linh giao cho bạn: Gửi báo giá cho Kuma'**
+  String get notifFlowPreviewTaskTitle;
+
+  /// No description provided for @notifFlowPreviewTaskBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn thứ Sáu'**
+  String get notifFlowPreviewTaskBody;
+
+  /// No description provided for @notifFlowPreviewCommentTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Minh nhắc đến bạn trong \"Họp ngân sách\"'**
+  String get notifFlowPreviewCommentTitle;
+
+  /// No description provided for @notifFlowPreviewCommentBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'\"Bạn xem giúp mục chi phí quảng cáo nhé\"'**
+  String get notifFlowPreviewCommentBody;
+
+  /// No description provided for @notifFlowPreviewApp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Team Notes · bây giờ'**
+  String get notifFlowPreviewApp;
+
+  /// No description provided for @notifFlowOsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'\"Team Notes\" muốn gửi thông báo cho bạn'**
+  String get notifFlowOsTitle;
+
+  /// No description provided for @notifFlowOsBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo có thể gồm cảnh báo, âm thanh và nhãn biểu tượng. Bạn chỉnh được trong Cài đặt.'**
+  String get notifFlowOsBody;
+
+  /// No description provided for @notifFlowOsAllow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho phép'**
+  String get notifFlowOsAllow;
+
+  /// No description provided for @notifFlowOsDeny.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không cho phép'**
+  String get notifFlowOsDeny;
+
+  /// No description provided for @notifFlowOsNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây là hộp thoại của hệ điều hành mô phỏng — bản thật do máy hiển thị, app không sửa được chữ.'**
+  String get notifFlowOsNote;
+
+  /// No description provided for @connectivityOfflineBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng'**
+  String get connectivityOfflineBanner;
+
+  /// No description provided for @connectivityUpdatingBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã có mạng — đang cập nhật…'**
+  String get connectivityUpdatingBanner;
+
+  /// No description provided for @connectivityDetails.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi tiết'**
+  String get connectivityDetails;
+
+  /// No description provided for @connectivityNeedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đang ngoại tuyến nên thao tác này chưa được thực hiện và chưa được ghi nhận. Kết nối mạng rồi thử lại.'**
+  String get connectivityNeedText;
+
+  /// No description provided for @connectivityUnderstood.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hiểu'**
+  String get connectivityUnderstood;
+
+  /// No description provided for @connectivityRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get connectivityRetry;
+
+  /// No description provided for @connectivityNoDataTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có dữ liệu trên máy, cần mạng'**
+  String get connectivityNoDataTitle;
+
+  /// No description provided for @connectivityNoDataText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phần này chưa từng được tải về máy. Trang trống ở đây không có nghĩa là không có gì.'**
+  String get connectivityNoDataText;
+
+  /// No description provided for @connectivityNoDataAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử khi có mạng'**
+  String get connectivityNoDataAction;
+
+  /// No description provided for @connectivityFirstLaunchTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần đầu mở: chưa có dữ liệu trên máy'**
+  String get connectivityFirstLaunchTitle;
+
+  /// No description provided for @connectivityFirstLaunchCaption.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải dữ liệu lần đầu…'**
+  String get connectivityFirstLaunchCaption;
+
+  /// No description provided for @connectivityFirstLaunchText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần tải về một lần. Lần sau dữ liệu đã lưu hiện ngay, mạng cập nhật sau.'**
+  String get connectivityFirstLaunchText;
+
+  /// No description provided for @connectivityHelpTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng hay không?'**
+  String get connectivityHelpTitle;
+
+  /// No description provided for @connectivityHelpIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm thử từng dòng để xem app báo gì. Thao tác cần mạng sẽ không bị ghi nhận như đã làm.'**
+  String get connectivityHelpIntro;
+
+  /// No description provided for @connectivityHelpOnline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có mạng — mọi thao tác chạy bình thường'**
+  String get connectivityHelpOnline;
+
+  /// No description provided for @connectivityHelpOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — chạm thử các thao tác'**
+  String get connectivityHelpOffline;
+
+  /// No description provided for @connectivityNeedNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng'**
+  String get connectivityNeedNet;
+
+  /// No description provided for @connectivityDoNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm được ngay, đồng bộ sau'**
+  String get connectivityDoNow;
+
+  /// No description provided for @connectivityBadgeNeed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng'**
+  String get connectivityBadgeNeed;
+
+  /// No description provided for @connectivityBadgeNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngay lập tức'**
+  String get connectivityBadgeNow;
+
+  /// No description provided for @connectivityPermFirst.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu bạn thiếu quyền, app báo về quyền trước, không báo về mạng.'**
+  String get connectivityPermFirst;
+
+  /// No description provided for @connectivityResultNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm được ngay. Thay đổi lưu trên máy và đồng bộ khi có mạng.'**
+  String get connectivityResultNow;
+
+  /// No description provided for @connectivityResultOnline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có mạng nên thao tác này chạy bình thường.'**
+  String get connectivityResultOnline;
+
+  /// No description provided for @connectivityBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get connectivityBack;
+
+  /// No description provided for @wsDangerBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get wsDangerBack;
+
+  /// No description provided for @wsDangerOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần có mạng — chưa có gì thay đổi, mọi thứ giữ nguyên.'**
+  String get wsDangerOffline;
+
+  /// No description provided for @wsDangerForbidden.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu mới dùng được mục này.'**
+  String get wsDangerForbidden;
+
+  /// No description provided for @wsDangerErrorGeneric.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa làm được. Chưa có gì thay đổi, hãy thử lại khi có mạng.'**
+  String get wsDangerErrorGeneric;
+
+  /// No description provided for @wsDangerTransferTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển quyền chủ sở hữu'**
+  String get wsDangerTransferTitle;
+
+  /// No description provided for @wsDangerTransferLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn thành viên sẽ trở thành Chủ sở hữu mới. Bạn sẽ trở thành Quản trị viên.'**
+  String get wsDangerTransferLead;
+
+  /// No description provided for @wsDangerTransferEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có thành viên nào khác'**
+  String get wsDangerTransferEmpty;
+
+  /// No description provided for @wsDangerTransferEmptyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy mời ai đó vào không gian trước khi chuyển quyền.'**
+  String get wsDangerTransferEmptyText;
+
+  /// No description provided for @wsDangerInviteCta.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời thành viên'**
+  String get wsDangerInviteCta;
+
+  /// No description provided for @wsDangerConfirmTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận chuyển quyền'**
+  String get wsDangerConfirmTitle;
+
+  /// No description provided for @wsDangerChangesHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điều gì sẽ thay đổi'**
+  String get wsDangerChangesHead;
+
+  /// No description provided for @wsDangerYouBecomeAdmin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn trở thành Quản trị viên'**
+  String get wsDangerYouBecomeAdmin;
+
+  /// No description provided for @wsDangerIrreversible.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau khi chuyển, bạn không tự lấy lại được. Chỉ Chủ sở hữu mới có thể chuyển quyền lại.'**
+  String get wsDangerIrreversible;
+
+  /// No description provided for @wsDangerHold.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ để chuyển quyền'**
+  String get wsDangerHold;
+
+  /// No description provided for @wsDangerHolding.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục giữ…'**
+  String get wsDangerHolding;
+
+  /// No description provided for @wsDangerHoldHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ khoảng 1,5 giây (hoặc giữ phím Enter). Thả sớm sẽ hủy.'**
+  String get wsDangerHoldHint;
+
+  /// No description provided for @wsDangerPickOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn người khác'**
+  String get wsDangerPickOther;
+
+  /// No description provided for @wsDangerToSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về cài đặt'**
+  String get wsDangerToSettings;
+
+  /// No description provided for @wsDangerInvalidTarget.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người này không còn là thành viên khác của không gian. Hãy chọn người khác.'**
+  String get wsDangerInvalidTarget;
+
+  /// No description provided for @wsDangerDeleteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa không gian làm việc'**
+  String get wsDangerDeleteTitle;
+
+  /// No description provided for @wsDangerWhatHappens.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điều gì sẽ xảy ra'**
+  String get wsDangerWhatHappens;
+
+  /// No description provided for @wsDangerJustLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ muốn rời đi?'**
+  String get wsDangerJustLeave;
+
+  /// No description provided for @wsDangerJustLeaveText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển quyền chủ sở hữu để team vẫn còn dữ liệu.'**
+  String get wsDangerJustLeaveText;
+
+  /// No description provided for @wsDangerTransferCta.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển quyền'**
+  String get wsDangerTransferCta;
+
+  /// No description provided for @wsDangerTypeName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ đúng tên để xác nhận'**
+  String get wsDangerTypeName;
+
+  /// No description provided for @wsDangerTypeNameHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phân biệt hoa thường.'**
+  String get wsDangerTypeNameHint;
+
+  /// No description provided for @wsDangerDeleteForever.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa không gian'**
+  String get wsDangerDeleteForever;
+
+  /// No description provided for @wsDangerUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get wsDangerUndo;
+
+  /// No description provided for @wsDangerSwitchOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn không gian khác'**
+  String get wsDangerSwitchOther;
+
+  /// No description provided for @wsDangerUndone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hoàn tác. Không gian vẫn còn nguyên.'**
+  String get wsDangerUndone;
+
+  /// No description provided for @wsDangerLeaveTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rời không gian làm việc'**
+  String get wsDangerLeaveTitle;
+
+  /// No description provided for @wsDangerBlockedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chủ sở hữu chưa thể rời ngay'**
+  String get wsDangerBlockedTitle;
+
+  /// No description provided for @wsDangerBlockedTransfer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển quyền cho thành viên khác'**
+  String get wsDangerBlockedTransfer;
+
+  /// No description provided for @wsDangerBlockedTransferSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khuyên dùng — team vẫn giữ dữ liệu, bạn trở thành Quản trị viên rồi rời.'**
+  String get wsDangerBlockedTransferSub;
+
+  /// No description provided for @wsDangerBlockedDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa không gian làm việc'**
+  String get wsDangerBlockedDelete;
+
+  /// No description provided for @wsDangerBlockedDeleteSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Toàn bộ ghi chú, lịch, thành viên bị xóa.'**
+  String get wsDangerBlockedDeleteSub;
+
+  /// No description provided for @wsDangerBlockedOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn là thành viên duy nhất nên chỉ có thể xóa không gian này.'**
+  String get wsDangerBlockedOnly;
+
+  /// No description provided for @wsDangerWhenLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi bạn rời'**
+  String get wsDangerWhenLeave;
+
+  /// No description provided for @wsDangerWipeLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa dữ liệu đã tải trên máy này'**
+  String get wsDangerWipeLocal;
+
+  /// No description provided for @wsDangerWipeLocalSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi chưa đồng bộ cũng sẽ mất.'**
+  String get wsDangerWipeLocalSub;
+
+  /// No description provided for @wsDangerUnderstand.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi hiểu và muốn rời'**
+  String get wsDangerUnderstand;
+
+  /// No description provided for @wsDangerStay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ở lại'**
+  String get wsDangerStay;
+
+  /// No description provided for @wsDangerLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rời khỏi'**
+  String get wsDangerLeave;
+
+  /// No description provided for @wsDangerLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã rời không gian'**
+  String get wsDangerLeft;
+
+  /// No description provided for @wsDangerNotMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn là thành viên của không gian này.'**
+  String get wsDangerNotMember;
+
+  /// No description provided for @seriesSummary.
+  ///
+  /// In vi, this message translates to:
+  /// **'{held} lần đã họp · {upcoming} lần sắp tới'**
+  String seriesSummary(int held, int upcoming);
+
+  /// No description provided for @seriesOrdinal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần {n}'**
+  String seriesOrdinal(int n);
+
+  /// No description provided for @seriesCarry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mang {n} việc chưa xong sang lần này'**
+  String seriesCarry(int n);
+
+  /// No description provided for @seriesCarried.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã mang {n} việc sang lần này'**
+  String seriesCarried(int n);
+
+  /// No description provided for @connectivityNeedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để {verb}'**
+  String connectivityNeedTitle(String verb);
+
+  /// No description provided for @connectivityNeedRole.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần quyền {role} trở lên'**
+  String connectivityNeedRole(String role);
+
+  /// No description provided for @wsDangerBecomesOwner.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} trở thành Chủ sở hữu'**
+  String wsDangerBecomesOwner(String name);
+
+  /// No description provided for @wsDangerTransferred.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chuyển quyền cho {name}'**
+  String wsDangerTransferred(String name);
+
+  /// No description provided for @wsDangerMembersCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} thành viên'**
+  String wsDangerMembersCount(int n);
+
+  /// No description provided for @wsDangerDeletedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa “{name}”'**
+  String wsDangerDeletedTitle(String name);
+
+  /// No description provided for @wsDangerUndoLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác được trong thời hạn: {label}.'**
+  String wsDangerUndoLeft(String label);
+
+  /// No description provided for @wsDangerLeaveHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rời khỏi “{name}”?'**
+  String wsDangerLeaveHead(String name);
+
+  /// No description provided for @wsDangerDeleteEffect1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Toàn bộ ghi chú, lịch và thành viên bị xóa theo chính sách giữ dữ liệu.'**
+  String get wsDangerDeleteEffect1;
+
+  /// No description provided for @wsDangerDeleteEffect2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các thành viên khác sẽ nhận được thông báo; mục này biến khỏi danh sách của họ.'**
+  String get wsDangerDeleteEffect2;
+
+  /// No description provided for @wsDangerDeleteEffect3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn còn hoàn tác được trong 7 ngày kể từ lúc xóa.'**
+  String get wsDangerDeleteEffect3;
+
+  /// No description provided for @wsDangerLeaveEffect1Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không còn thấy dữ liệu của team'**
+  String get wsDangerLeaveEffect1Title;
+
+  /// No description provided for @wsDangerLeaveEffect1Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục này biến khỏi danh sách của bạn.'**
+  String get wsDangerLeaveEffect1Text;
+
+  /// No description provided for @wsDangerLeaveEffect2Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú bạn đã viết vẫn ở lại'**
+  String get wsDangerLeaveEffect2Title;
+
+  /// No description provided for @wsDangerLeaveEffect2Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Team vẫn đọc và sửa được.'**
+  String get wsDangerLeaveEffect2Text;
+
+  /// No description provided for @wsDangerLeaveEffect3Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Muốn quay lại phải được mời lại'**
+  String get wsDangerLeaveEffect3Title;
+
+  /// No description provided for @wsDangerLeaveEffect3Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết mời cũ không còn dùng cho bạn.'**
+  String get wsDangerLeaveEffect3Text;
+
+  /// No description provided for @offlineActWsCreateLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo không gian làm việc'**
+  String get offlineActWsCreateLabel;
+
+  /// No description provided for @offlineActWsCreateVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'tạo không gian làm việc'**
+  String get offlineActWsCreateVerb;
+
+  /// No description provided for @offlineActWsDeleteLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa không gian làm việc'**
+  String get offlineActWsDeleteLabel;
+
+  /// No description provided for @offlineActWsDeleteVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'xóa không gian làm việc'**
+  String get offlineActWsDeleteVerb;
+
+  /// No description provided for @offlineActInviteLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời thành viên'**
+  String get offlineActInviteLabel;
+
+  /// No description provided for @offlineActInviteVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'mời thành viên'**
+  String get offlineActInviteVerb;
+
+  /// No description provided for @offlineActInviteLinkLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo hoặc thu hồi liên kết mời'**
+  String get offlineActInviteLinkLabel;
+
+  /// No description provided for @offlineActInviteLinkVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'tạo hoặc thu hồi liên kết mời'**
+  String get offlineActInviteLinkVerb;
+
+  /// No description provided for @offlineActSearchRemoteLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm trong dữ liệu chưa tải'**
+  String get offlineActSearchRemoteLabel;
+
+  /// No description provided for @offlineActSearchRemoteVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'tìm trong dữ liệu chưa tải'**
+  String get offlineActSearchRemoteVerb;
+
+  /// No description provided for @offlineActGcalLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối Lịch Google'**
+  String get offlineActGcalLabel;
+
+  /// No description provided for @offlineActGcalVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'kết nối Lịch Google'**
+  String get offlineActGcalVerb;
+
+  /// No description provided for @offlineActDeleteAccountLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa tài khoản'**
+  String get offlineActDeleteAccountLabel;
+
+  /// No description provided for @offlineActDeleteAccountVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'xóa tài khoản'**
+  String get offlineActDeleteAccountVerb;
+
+  /// No description provided for @offlineActReadLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc ghi chú và lịch đã tải'**
+  String get offlineActReadLabel;
+
+  /// No description provided for @offlineActReadVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'đọc ghi chú và lịch đã tải'**
+  String get offlineActReadVerb;
+
+  /// No description provided for @offlineActEditLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa ghi chú'**
+  String get offlineActEditLabel;
+
+  /// No description provided for @offlineActEditVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'sửa ghi chú'**
+  String get offlineActEditVerb;
+
+  /// No description provided for @offlineActEventLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo và sửa sự kiện'**
+  String get offlineActEventLabel;
+
+  /// No description provided for @offlineActEventVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'tạo và sửa sự kiện'**
+  String get offlineActEventVerb;
+
+  /// No description provided for @offlineActCommentLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm bình luận'**
+  String get offlineActCommentLabel;
+
+  /// No description provided for @offlineActCommentVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'thêm bình luận'**
+  String get offlineActCommentVerb;
+
+  /// No description provided for @offlineActTrashRestoreLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục từ Thùng rác'**
+  String get offlineActTrashRestoreLabel;
+
+  /// No description provided for @offlineActTrashRestoreVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'khôi phục từ Thùng rác'**
+  String get offlineActTrashRestoreVerb;
 }
 
 class _AppLocalizationsDelegate

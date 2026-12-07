@@ -8,10 +8,10 @@ import '../../core/utils/event_route.dart';
 import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
-import '../../core/widgets/series_strings.dart';
 import '../../data/providers/event_note_source_providers.dart';
 import 'event_note_strings.dart';
 import 'meeting_mode_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-EVN-NOTE: thẻ đầu ghi chú thuộc sự kiện — tên, giờ (múi giờ người xem), nơi, số người được mời, lần thứ mấy của chuỗi, lối mở sự kiện và xem ai xem/sửa được.
 /// Không hiện gì với ghi chú thường.
@@ -61,8 +61,8 @@ class EventNoteHeader extends ConsumerWidget {
           const SizedBox(height: AppTokens.s3),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
             PillButton(key: const Key('event-note-open'), label: EventNoteStrings.openEvent, kind: BtnKind.tonal, leading: 'calendar', expand: false, small: true, onTap: () => context.push(eventPath(e.id, at: occ))),
-            if (e.isRecurring) PillButton(key: const Key('event-note-series'), label: SeriesStrings.title, kind: BtnKind.outline, leading: 'repeat', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/series')),
-            if (e.isRecurring && occ != null && (source.ordinal ?? 0) > 1) PillButton(key: const Key('event-note-previous'), label: SeriesStrings.prevTitle, kind: BtnKind.outline, leading: 'compare', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/previous')),
+            if (e.isRecurring) PillButton(key: const Key('event-note-series'), label: context.l10n.seriesTitle, kind: BtnKind.outline, leading: 'repeat', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/series')),
+            if (e.isRecurring && occ != null && (source.ordinal ?? 0) > 1) PillButton(key: const Key('event-note-previous'), label: context.l10n.seriesPrevTitle, kind: BtnKind.outline, leading: 'compare', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/previous')),
             PillButton(key: const Key('event-note-meeting'), label: MeetingModeStrings.title, kind: BtnKind.tonal, leading: 'clock', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/meeting')),
             PillButton(key: const Key('event-note-access'), label: EventNoteStrings.whoCanView, kind: BtnKind.outline, leading: 'users', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/access')),
           ]),

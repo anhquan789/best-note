@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
-import '../../core/widgets/series_strings.dart';
 import '../../core/widgets/series_timeline.dart';
 import '../../core/widgets/subpage_bar.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-MEET-SERIES (Gói WP-09, lát 2) — dòng thời gian các lần họp của một chuỗi họp lặp, mở từ sự kiện.
 class MeetingSeriesPage extends ConsumerWidget {
@@ -23,8 +23,8 @@ class MeetingSeriesPage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: SeriesStrings.meetTitle, backLabel: SeriesStrings.back, onBack: () => context.canPop() ? context.pop() : context.go('/calendar')),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(icon: 'cloud_off', tone: NoteTone.warn, text: SeriesStrings.offlineBanner)),
+          SubpageBar(title: context.l10n.seriesMeetTitle, backLabel: context.l10n.seriesBack, onBack: () => context.canPop() ? context.pop() : context.go('/calendar')),
+          if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(icon: 'cloud_off', tone: NoteTone.warn, text: context.l10n.seriesOfflineBanner)),
           Expanded(child: SeriesTimelineView(eventId: eventId, onOpenNote: (id) => context.push('/notes/edit/$id'))),
         ]),
       ),

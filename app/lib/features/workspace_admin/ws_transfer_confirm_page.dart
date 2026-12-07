@@ -11,7 +11,6 @@ import '../../data/providers/members_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
 import '../../data/repositories/workspace_admin_repository.dart';
 import '../../data/workspace/danger_policy.dart';
-import 'ws_danger_strings.dart';
 import 'ws_danger_widgets.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/admin_l10n.dart';
@@ -40,7 +39,7 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
       context.go('/settings/workspace');
-      messenger.showSnackBar(SnackBar(content: Text(WsDangerStrings.transferred(name))));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.wsDangerTransferred(name))));
     } on WorkspaceAdminException catch (e) {
       if (mounted) setState(() => _error = e.error);
     } finally {
@@ -62,36 +61,36 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
-        title: WsDangerStrings.confirmTitle,
-        backLabel: WsDangerStrings.back,
+        title: context.l10n.wsDangerConfirmTitle,
+        backLabel: context.l10n.wsDangerBack,
         fallbackRoute: '/settings/workspace/transfer',
         children: [
           if (!allowed)
-            const DangerNote(noteKey: 'danger-forbidden', text: WsDangerStrings.forbidden)
+            DangerNote(noteKey: 'danger-forbidden', text: context.l10n.wsDangerForbidden)
           else if (members.hasValue && !valid) ...[
-            const DangerNote(noteKey: 'transfer-invalid', text: WsDangerStrings.invalidTarget),
-            KeyedSubtree(key: const Key('transfer-pick-other'), child: PillButton(label: WsDangerStrings.pickOther, onTap: () => context.go('/settings/workspace/transfer'))),
+            DangerNote(noteKey: 'transfer-invalid', text: context.l10n.wsDangerInvalidTarget),
+            KeyedSubtree(key: const Key('transfer-pick-other'), child: PillButton(label: context.l10n.wsDangerPickOther, onTap: () => context.go('/settings/workspace/transfer'))),
           ] else ...[
-            if (offline) const DangerNote(noteKey: 'danger-offline', text: WsDangerStrings.offline, icon: 'cloud_off'),
+            if (offline) DangerNote(noteKey: 'danger-offline', text: context.l10n.wsDangerOffline, icon: 'cloud_off'),
             if (_error != null) DangerNote(noteKey: 'danger-error', text: context.l10n.wsAdminErrorText(_error!), tone: NoteTone.danger),
-            Semantics(header: true, child: Text(WsDangerStrings.changesHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+            Semantics(header: true, child: Text(context.l10n.wsDangerChangesHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s2),
             DangerCard(children: [
-              DangerPoint(WsDangerStrings.becomesOwner(target?.name ?? ''), icon: 'crown'),
-              const DangerPoint(WsDangerStrings.youBecomeAdmin, icon: 'shield'),
-              const DangerPoint(WsDangerStrings.irreversible, icon: 'alert'),
+              DangerPoint(context.l10n.wsDangerBecomesOwner(target?.name ?? ''), icon: 'crown'),
+              DangerPoint(context.l10n.wsDangerYouBecomeAdmin, icon: 'shield'),
+              DangerPoint(context.l10n.wsDangerIrreversible, icon: 'alert'),
             ]),
             const SizedBox(height: AppTokens.s5),
             KeyedSubtree(
               key: const Key('transfer-hold'),
-              child: HoldToConfirmButton(label: WsDangerStrings.hold, holdingLabel: WsDangerStrings.holding, enabled: !offline && !_busy && valid, onConfirmed: () => _go(target?.name ?? '')),
+              child: HoldToConfirmButton(label: context.l10n.wsDangerHold, holdingLabel: context.l10n.wsDangerHolding, enabled: !offline && !_busy && valid, onConfirmed: () => _go(target?.name ?? '')),
             ),
             const SizedBox(height: AppTokens.s2),
-            Text(WsDangerStrings.holdHint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+            Text(context.l10n.wsDangerHoldHint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
             const SizedBox(height: AppTokens.s4),
-            KeyedSubtree(key: const Key('transfer-pick-other'), child: PillButton(label: WsDangerStrings.pickOther, kind: BtnKind.tonal, onTap: () => context.go('/settings/workspace/transfer'))),
+            KeyedSubtree(key: const Key('transfer-pick-other'), child: PillButton(label: context.l10n.wsDangerPickOther, kind: BtnKind.tonal, onTap: () => context.go('/settings/workspace/transfer'))),
             const SizedBox(height: AppTokens.s2),
-            PillButton(label: WsDangerStrings.toSettings, kind: BtnKind.text, onTap: () => context.go('/settings/workspace')),
+            PillButton(label: context.l10n.wsDangerToSettings, kind: BtnKind.text, onTap: () => context.go('/settings/workspace')),
           ],
         ],
       ),

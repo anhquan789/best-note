@@ -6536,4 +6536,678 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foldersOptTrashSub => 'Kept for 30 days, then deleted for good.';
+
+  @override
+  String get seriesTitle => 'Meetings';
+
+  @override
+  String get seriesMeetTitle => 'Meetings in the series';
+
+  @override
+  String get seriesBack => 'Back';
+
+  @override
+  String get seriesOfflineBanner =>
+      'Offline — you can still create a note for one meeting; it will sync later';
+
+  @override
+  String get seriesLoadError => 'Couldn\'t load the meeting series';
+
+  @override
+  String get seriesRetry => 'Try again';
+
+  @override
+  String get seriesEmpty => 'This series has no meetings yet';
+
+  @override
+  String get seriesNotInEvent => 'This note doesn\'t belong to any event';
+
+  @override
+  String get seriesRule => 'One note per meeting';
+
+  @override
+  String get seriesRuleText =>
+      'Unfinished tasks from the previous meeting are carried over when you create the note for the next one.';
+
+  @override
+  String get seriesHeld => 'Held';
+
+  @override
+  String get seriesUpcoming => 'Upcoming';
+
+  @override
+  String get seriesLive => 'In progress';
+
+  @override
+  String get seriesThisNote => 'This note';
+
+  @override
+  String get seriesOpenNote => 'Open note';
+
+  @override
+  String get seriesCreateNote => 'Create note';
+
+  @override
+  String get seriesPrepareNote => 'Prepare the meeting sheet';
+
+  @override
+  String get seriesNoNote => 'No note yet';
+
+  @override
+  String get seriesCreating => 'Creating…';
+
+  @override
+  String get seriesCreateFailed =>
+      'Couldn\'t create the note. Try again later.';
+
+  @override
+  String get seriesAllDay => 'All day';
+
+  @override
+  String get seriesPrevTitle => 'Compared with the previous meeting';
+
+  @override
+  String get seriesPrevBack => 'Back to note';
+
+  @override
+  String get seriesTabThis => 'This time';
+
+  @override
+  String get seriesTabPrev => 'Last time';
+
+  @override
+  String get seriesPrevNoOccurrence =>
+      'This note isn\'t tied to a specific meeting, so there\'s no previous one to compare.';
+
+  @override
+  String get seriesPrevNone => 'No note from the previous meeting';
+
+  @override
+  String get seriesPrevNoneText =>
+      'When the previous meeting has a note, you\'ll see it here and can carry over unfinished tasks.';
+
+  @override
+  String get seriesPrevOffline =>
+      'You need a connection to load the previous note';
+
+  @override
+  String get seriesPrevOfflineText =>
+      'The previous note isn\'t on this device. Connect and try again.';
+
+  @override
+  String get seriesPrevError => 'Couldn\'t open the previous note';
+
+  @override
+  String get seriesPrevEmptyNote => 'This note is empty';
+
+  @override
+  String get seriesCarryNothing => 'No unfinished tasks to carry over';
+
+  @override
+  String get seriesViewOnly =>
+      'You can only view, so you can\'t carry tasks over yet.';
+
+  @override
+  String get seriesAllSeries => 'Meetings';
+
+  @override
+  String get seriesDeletedTitle =>
+      'The event was deleted — the note is still here';
+
+  @override
+  String get seriesDeletedText =>
+      'This note isn\'t lost. Attach it to another event or keep it as a standalone note.';
+
+  @override
+  String get seriesAttach => 'Attach to another event';
+
+  @override
+  String get seriesKeep => 'Keep as a standalone note';
+
+  @override
+  String get seriesDeletedViewOnly =>
+      'You can only view, so you can\'t reattach or change the note yet.';
+
+  @override
+  String get seriesPickTitle => 'Choose an event';
+
+  @override
+  String get seriesPickEmpty => 'There are no events without a note.';
+
+  @override
+  String get seriesKept => 'Turned into a standalone note';
+
+  @override
+  String get seriesAttached => 'Note attached to the event';
+
+  @override
+  String get seriesActionFailed => 'Couldn\'t do that. Try again later.';
+
+  @override
+  String get notifFlowClose => 'Close';
+
+  @override
+  String get notifFlowPrimerTitle => 'So you don\'t miss a meeting';
+
+  @override
+  String get notifFlowPrimerLead =>
+      'Team Notes only notifies you when something really needs you: event reminders, tasks assigned to you and comments that mention you. You can turn it off any time.';
+
+  @override
+  String get notifFlowPrimerBadge1 => 'Only 3 kinds';
+
+  @override
+  String get notifFlowPrimerBadge2 => 'No ads';
+
+  @override
+  String get notifFlowPrimerBadge3 => 'Turn off each kind';
+
+  @override
+  String get notifFlowPrimerFoot =>
+      'Declining is fine too — every feature still works, and you can turn it on later in Settings.';
+
+  @override
+  String get notifFlowPrimerYes => 'Turn on notifications';
+
+  @override
+  String get notifFlowPrimerLater => 'Later';
+
+  @override
+  String get notifFlowDeniedTitle => 'Notifications are off';
+
+  @override
+  String get notifFlowDeniedSub => 'Turn back on in 3 steps';
+
+  @override
+  String get notifFlowDeniedLead =>
+      'You can still use every feature. Reminders are still recorded in the app; the device just won\'t push them to the screen.';
+
+  @override
+  String get notifFlowDeniedStep1 => 'Open the device\'s Settings';
+
+  @override
+  String get notifFlowDeniedStep2 => 'Choose Team Notes › Notifications';
+
+  @override
+  String get notifFlowDeniedStep3 => 'Turn on \"Allow Notifications\"';
+
+  @override
+  String get notifFlowDeniedNote =>
+      'Item names may differ slightly depending on the OS version.';
+
+  @override
+  String get notifFlowDeniedOpen => 'Open Settings';
+
+  @override
+  String get notifFlowDeniedStillOff =>
+      'Notifications are still off. Turn them on, then come back to the app.';
+
+  @override
+  String get notifFlowPreviewHint =>
+      'Tap a row to preview how the notification looks';
+
+  @override
+  String get notifFlowPreviewEvent => 'Event reminder';
+
+  @override
+  String get notifFlowPreviewTask => 'Assigned task';
+
+  @override
+  String get notifFlowPreviewComment => 'New comment';
+
+  @override
+  String get notifFlowPreviewEventTitle =>
+      'Product weekly starts in 10 minutes';
+
+  @override
+  String get notifFlowPreviewEventBody => 'Hanoi room · 09:00';
+
+  @override
+  String get notifFlowPreviewTaskTitle =>
+      'Linh assigned you: Send the quote to Kuma';
+
+  @override
+  String get notifFlowPreviewTaskBody => 'Due Friday';
+
+  @override
+  String get notifFlowPreviewCommentTitle =>
+      'Minh mentioned you in \"Budget meeting\"';
+
+  @override
+  String get notifFlowPreviewCommentBody =>
+      '\"Could you check the ad spend section?\"';
+
+  @override
+  String get notifFlowPreviewApp => 'Team Notes · now';
+
+  @override
+  String get notifFlowOsTitle =>
+      '\"Team Notes\" Would Like to Send You Notifications';
+
+  @override
+  String get notifFlowOsBody =>
+      'Notifications may include alerts, sounds and icon badges. You can adjust these in Settings.';
+
+  @override
+  String get notifFlowOsAllow => 'Allow';
+
+  @override
+  String get notifFlowOsDeny => 'Don\'t Allow';
+
+  @override
+  String get notifFlowOsNote =>
+      'This is a simulated OS dialog — the real one is shown by the device and the app can\'t change its text.';
+
+  @override
+  String get connectivityOfflineBanner =>
+      'Offline — changes will sync when you\'re online';
+
+  @override
+  String get connectivityUpdatingBanner => 'Back online — updating…';
+
+  @override
+  String get connectivityDetails => 'Details';
+
+  @override
+  String get connectivityNeedText =>
+      'You\'re offline, so this action wasn\'t carried out and wasn\'t recorded. Connect and try again.';
+
+  @override
+  String get connectivityUnderstood => 'Got it';
+
+  @override
+  String get connectivityRetry => 'Try again';
+
+  @override
+  String get connectivityNoDataTitle =>
+      'Nothing on this device yet, a connection is needed';
+
+  @override
+  String get connectivityNoDataText =>
+      'This part has never been downloaded to the device. An empty page here doesn\'t mean there\'s nothing.';
+
+  @override
+  String get connectivityNoDataAction => 'Try when you\'re online';
+
+  @override
+  String get connectivityFirstLaunchTitle =>
+      'First launch: no data on this device yet';
+
+  @override
+  String get connectivityFirstLaunchCaption =>
+      'Loading data for the first time…';
+
+  @override
+  String get connectivityFirstLaunchText =>
+      'It needs to download once. Next time, saved data shows right away and the network updates it later.';
+
+  @override
+  String get connectivityHelpTitle => 'Needs a connection?';
+
+  @override
+  String get connectivityHelpIntro =>
+      'Tap each row to see what the app says. Actions that need a connection are not recorded as done.';
+
+  @override
+  String get connectivityHelpOnline => 'Online — everything works normally';
+
+  @override
+  String get connectivityHelpOffline => 'Offline — try the actions';
+
+  @override
+  String get connectivityNeedNet => 'Needs a connection';
+
+  @override
+  String get connectivityDoNow => 'Works right away, syncs later';
+
+  @override
+  String get connectivityBadgeNeed => 'Needs a connection';
+
+  @override
+  String get connectivityBadgeNow => 'Immediate';
+
+  @override
+  String get connectivityPermFirst =>
+      'If you lack permission, the app tells you about permission first, not the connection.';
+
+  @override
+  String get connectivityResultNow =>
+      'Works right away. The change is saved on the device and syncs when you\'re online.';
+
+  @override
+  String get connectivityResultOnline =>
+      'You\'re online, so this action works normally.';
+
+  @override
+  String get connectivityBack => 'Back';
+
+  @override
+  String get wsDangerBack => 'Back';
+
+  @override
+  String get wsDangerOffline =>
+      'You need a connection — nothing has changed, everything stays as it was.';
+
+  @override
+  String get wsDangerForbidden => 'Only the Owner can use this.';
+
+  @override
+  String get wsDangerErrorGeneric =>
+      'Couldn\'t do that. Nothing has changed; try again when you\'re online.';
+
+  @override
+  String get wsDangerTransferTitle => 'Transfer ownership';
+
+  @override
+  String get wsDangerTransferLead =>
+      'Choose the member who becomes the new Owner. You will become an Admin.';
+
+  @override
+  String get wsDangerTransferEmpty => 'No other members yet';
+
+  @override
+  String get wsDangerTransferEmptyText =>
+      'Invite someone to the workspace before transferring ownership.';
+
+  @override
+  String get wsDangerInviteCta => 'Invite a member';
+
+  @override
+  String get wsDangerConfirmTitle => 'Confirm the transfer';
+
+  @override
+  String get wsDangerChangesHead => 'What will change';
+
+  @override
+  String get wsDangerYouBecomeAdmin => 'You become an Admin';
+
+  @override
+  String get wsDangerIrreversible =>
+      'After transferring, you can\'t take it back yourself. Only the Owner can transfer ownership again.';
+
+  @override
+  String get wsDangerHold => 'Hold to transfer';
+
+  @override
+  String get wsDangerHolding => 'Keep holding…';
+
+  @override
+  String get wsDangerHoldHint =>
+      'Hold for about 1.5 seconds (or hold the Enter key). Releasing early cancels.';
+
+  @override
+  String get wsDangerPickOther => 'Choose someone else';
+
+  @override
+  String get wsDangerToSettings => 'Back to settings';
+
+  @override
+  String get wsDangerInvalidTarget =>
+      'This person is no longer another member of the workspace. Please choose someone else.';
+
+  @override
+  String get wsDangerDeleteTitle => 'Delete workspace';
+
+  @override
+  String get wsDangerWhatHappens => 'What will happen';
+
+  @override
+  String get wsDangerJustLeave => 'Just want to leave?';
+
+  @override
+  String get wsDangerJustLeaveText =>
+      'Transfer ownership so the team keeps its data.';
+
+  @override
+  String get wsDangerTransferCta => 'Transfer ownership';
+
+  @override
+  String get wsDangerTypeName => 'Type the exact name to confirm';
+
+  @override
+  String get wsDangerTypeNameHint => 'Case-sensitive.';
+
+  @override
+  String get wsDangerDeleteForever => 'Delete workspace';
+
+  @override
+  String get wsDangerUndo => 'Undo';
+
+  @override
+  String get wsDangerSwitchOther => 'Choose another workspace';
+
+  @override
+  String get wsDangerUndone => 'Undone. The workspace is intact.';
+
+  @override
+  String get wsDangerLeaveTitle => 'Leave workspace';
+
+  @override
+  String get wsDangerBlockedTitle => 'The Owner can\'t leave just yet';
+
+  @override
+  String get wsDangerBlockedTransfer => 'Transfer ownership to another member';
+
+  @override
+  String get wsDangerBlockedTransferSub =>
+      'Recommended — the team keeps its data; you become an Admin and then leave.';
+
+  @override
+  String get wsDangerBlockedDelete => 'Delete workspace';
+
+  @override
+  String get wsDangerBlockedDeleteSub =>
+      'All notes, calendar and members are deleted.';
+
+  @override
+  String get wsDangerBlockedOnly =>
+      'You\'re the only member, so you can only delete this workspace.';
+
+  @override
+  String get wsDangerWhenLeave => 'When you leave';
+
+  @override
+  String get wsDangerWipeLocal => 'Delete data downloaded to this device';
+
+  @override
+  String get wsDangerWipeLocalSub => 'Unsynced changes will be lost too.';
+
+  @override
+  String get wsDangerUnderstand => 'I understand and want to leave';
+
+  @override
+  String get wsDangerStay => 'Stay';
+
+  @override
+  String get wsDangerLeave => 'Leave';
+
+  @override
+  String get wsDangerLeft => 'You left the workspace';
+
+  @override
+  String get wsDangerNotMember =>
+      'You\'re no longer a member of this workspace.';
+
+  @override
+  String seriesSummary(int held, int upcoming) {
+    return '$held held · $upcoming upcoming';
+  }
+
+  @override
+  String seriesOrdinal(int n) {
+    return 'Meeting $n';
+  }
+
+  @override
+  String seriesCarry(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n unfinished tasks',
+      one: '1 unfinished task',
+    );
+    return 'Carry $_temp0 to this meeting';
+  }
+
+  @override
+  String seriesCarried(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tasks',
+      one: '1 task',
+    );
+    return 'Carried $_temp0 over to this meeting';
+  }
+
+  @override
+  String connectivityNeedTitle(String verb) {
+    return 'You need a connection to $verb';
+  }
+
+  @override
+  String connectivityNeedRole(String role) {
+    return '$role permission or higher is required';
+  }
+
+  @override
+  String wsDangerBecomesOwner(String name) {
+    return '$name becomes the Owner';
+  }
+
+  @override
+  String wsDangerTransferred(String name) {
+    return 'Ownership transferred to $name';
+  }
+
+  @override
+  String wsDangerMembersCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wsDangerDeletedTitle(String name) {
+    return 'Deleted “$name”';
+  }
+
+  @override
+  String wsDangerUndoLeft(String label) {
+    return 'You can undo within: $label.';
+  }
+
+  @override
+  String wsDangerLeaveHead(String name) {
+    return 'Leave “$name”?';
+  }
+
+  @override
+  String get wsDangerDeleteEffect1 =>
+      'All notes, calendar and members are deleted according to the data retention policy.';
+
+  @override
+  String get wsDangerDeleteEffect2 =>
+      'Other members will be notified; this item disappears from their list.';
+
+  @override
+  String get wsDangerDeleteEffect3 =>
+      'You can still undo within 7 days of deleting.';
+
+  @override
+  String get wsDangerLeaveEffect1Title => 'You no longer see the team\'s data';
+
+  @override
+  String get wsDangerLeaveEffect1Text => 'This item disappears from your list.';
+
+  @override
+  String get wsDangerLeaveEffect2Title => 'Notes you wrote stay';
+
+  @override
+  String get wsDangerLeaveEffect2Text =>
+      'The team can still read and edit them.';
+
+  @override
+  String get wsDangerLeaveEffect3Title =>
+      'To come back you must be invited again';
+
+  @override
+  String get wsDangerLeaveEffect3Text =>
+      'Old invite links no longer work for you.';
+
+  @override
+  String get offlineActWsCreateLabel => 'Create a workspace';
+
+  @override
+  String get offlineActWsCreateVerb => 'create a workspace';
+
+  @override
+  String get offlineActWsDeleteLabel => 'Delete a workspace';
+
+  @override
+  String get offlineActWsDeleteVerb => 'delete a workspace';
+
+  @override
+  String get offlineActInviteLabel => 'Invite a member';
+
+  @override
+  String get offlineActInviteVerb => 'invite a member';
+
+  @override
+  String get offlineActInviteLinkLabel => 'Create or revoke an invite link';
+
+  @override
+  String get offlineActInviteLinkVerb => 'create or revoke an invite link';
+
+  @override
+  String get offlineActSearchRemoteLabel => 'Search data not yet downloaded';
+
+  @override
+  String get offlineActSearchRemoteVerb => 'search data not yet downloaded';
+
+  @override
+  String get offlineActGcalLabel => 'Connect Google Calendar';
+
+  @override
+  String get offlineActGcalVerb => 'connect Google Calendar';
+
+  @override
+  String get offlineActDeleteAccountLabel => 'Delete account';
+
+  @override
+  String get offlineActDeleteAccountVerb => 'delete your account';
+
+  @override
+  String get offlineActReadLabel => 'Read downloaded notes and calendar';
+
+  @override
+  String get offlineActReadVerb => 'read downloaded notes and calendar';
+
+  @override
+  String get offlineActEditLabel => 'Edit notes';
+
+  @override
+  String get offlineActEditVerb => 'edit notes';
+
+  @override
+  String get offlineActEventLabel => 'Create and edit events';
+
+  @override
+  String get offlineActEventVerb => 'create and edit events';
+
+  @override
+  String get offlineActCommentLabel => 'Add comments';
+
+  @override
+  String get offlineActCommentVerb => 'add comments';
+
+  @override
+  String get offlineActTrashRestoreLabel => 'Restore from Trash';
+
+  @override
+  String get offlineActTrashRestoreVerb => 'restore from Trash';
 }

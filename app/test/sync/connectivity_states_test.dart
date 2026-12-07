@@ -1,6 +1,11 @@
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/data/sync/connectivity_states.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart';
+import 'package:best_note/l10n/flows_l10n.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 OfflineAction act(String id) => offlineActions.firstWhere((a) => a.id == id);
 
@@ -18,8 +23,8 @@ void main() {
     });
     test('mỗi thao tác có nhãn và động từ để ghép câu "Cần mạng để …"', () {
       for (final a in offlineActions) {
-        expect(a.label, isNotEmpty);
-        expect(a.verb, isNotEmpty);
+        expect(vi.offlineActionLabel(a), isNotEmpty);
+        expect(vi.offlineActionVerb(a), isNotEmpty);
       }
     });
     test('quyền tối thiểu: xóa không gian = chủ sở hữu; mời = quản trị viên; sửa = người chỉnh sửa; bình luận = người bình luận', () {
