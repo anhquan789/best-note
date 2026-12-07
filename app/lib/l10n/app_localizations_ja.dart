@@ -3708,4 +3708,482 @@ class AppLocalizationsJa extends AppLocalizations {
   ) {
     return '$name $label\nビルド: $build\nプラットフォーム: $platform';
   }
+
+  @override
+  String get settingsMoreBack => '戻る';
+
+  @override
+  String get settingsMoreOfflineTitle => 'ネットワークなしで使う';
+
+  @override
+  String get settingsMoreOfflineLead =>
+      '電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。再接続すると、すべての変更が自動的にマージされます。';
+
+  @override
+  String get settingsMoreOfflineWait => 'オフライン — ダウンロードはオンラインになるまで待機します。';
+
+  @override
+  String get settingsMoreOfflineNone => '事前読み込みしたワークスペースはありません';
+
+  @override
+  String get settingsMoreOfflineWorkspacesHead => '事前読み込みするワークスペース';
+
+  @override
+  String get settingsMoreOfflineMonthsHead => '事前読み込みするカレンダーの月数';
+
+  @override
+  String get settingsMoreOfflineNoList => 'ワークスペースの一覧はまだありません';
+
+  @override
+  String get settingsMoreOfflineNoListText =>
+      'このバージョンではワークスペースの一覧は利用できません。カレンダーの月数は調整できます。';
+
+  @override
+  String get settingsMoreOfflineReset => '「データ」グループをリセット';
+
+  @override
+  String get settingsMoreOfflineStorage => 'ダウンロード済みのデータを見る';
+
+  @override
+  String get settingsMoreOfflineStorageSub => '端末内のストレージとレコード数';
+
+  @override
+  String get settingsMoreLayoutTitle => 'レイアウトと画面の回転';
+
+  @override
+  String get settingsMoreLayoutLead =>
+      'アプリはデバイスの種類ではなく、ウィンドウの幅（dp）に応じてレイアウトを切り替えます。';
+
+  @override
+  String get settingsMoreLayoutNow => '現在の実際のウィンドウ';
+
+  @override
+  String get settingsMoreLayoutSizesHead => '3つのレイアウトサイズ';
+
+  @override
+  String get settingsMoreRotateHead => '画面を回転しても作業内容は失われません';
+
+  @override
+  String get settingsMoreDemoField => '入力してから回転してみる';
+
+  @override
+  String get settingsMoreDemoDialog => 'ダイアログを開く';
+
+  @override
+  String get settingsMoreDemoDialogTitle => 'テスト用ダイアログ';
+
+  @override
+  String get settingsMoreDemoDialogText => 'このダイアログは画面を回転してもそのまま残ります。';
+
+  @override
+  String get settingsMoreClose => '閉じる';
+
+  @override
+  String get settingsMoreNavHead => 'ナビゲーションバー';
+
+  @override
+  String get settingsMoreNavLead => '下部バー（タブレットでは側面バー）に表示する項目を3つか4つ選びます。';
+
+  @override
+  String get settingsMoreNavHint => '4つにすると、ノート、カレンダー、設定に加えて通知が表示されます。';
+
+  @override
+  String get settingsMoreScopesTitle => '設定の範囲';
+
+  @override
+  String get settingsMoreScopesLead =>
+      '各設定は1つの範囲でのみ有効です: アカウント、この端末、またはワークスペース。';
+
+  @override
+  String get settingsMoreScopesOffline =>
+      'オフライン — 「この端末」の設定は変更できます。「アカウント」と「ワークスペース」の設定はオンラインになると同期されます。';
+
+  @override
+  String get settingsMoreChangedHead => '既定から変更された設定';
+
+  @override
+  String get settingsMoreChangedNone => '既定から変更された設定はありません';
+
+  @override
+  String get settingsMoreChangedNoneSub => '既定値はほとんどの人に合うように選ばれています。';
+
+  @override
+  String get settingsMoreResetDevice => '「この端末」の設定をリセット';
+
+  @override
+  String get settingsMorePrecedence =>
+      'ワークスペースのルールとあなたの設定が競合する場合（デイリーノートなど）は、ワークスペースのルールが優先され、その旨が表示されます。';
+
+  @override
+  String settingsMoreOfflineSummary(int n, int months) {
+    return '$n件のワークスペースを事前読み込み · カレンダー$monthsか月分';
+  }
+
+  @override
+  String settingsMoreMonths(int n) {
+    return '$nか月';
+  }
+
+  @override
+  String get settingsMoreRangeCompact => '600dp未満';
+
+  @override
+  String get settingsMoreRangeMedium => '600–839dp';
+
+  @override
+  String get settingsMoreRangeExpanded => '≥ 840dp';
+
+  @override
+  String get settingsMoreRotatePoint1 => '開いているダイアログは回転後もそのまま残ります。';
+
+  @override
+  String get settingsMoreRotatePoint2 => 'カーソルの位置と入力中の文字は保持されます。';
+
+  @override
+  String get settingsMoreRotatePoint3 =>
+      'ベトナム語・日本語の入力方式で変換中の文字は、失われたり重複したりしません。';
+
+  @override
+  String get settingsMoreRotatePoint4 =>
+      'スクロール位置は保持されます。端末の回転ロックがオンの場合、アプリはOSに従います。';
+
+  @override
+  String settingsMoreNavChoice(int n) {
+    return '$n項目';
+  }
+
+  @override
+  String get settingsMoreScopeAccount => 'あなたのアカウント';
+
+  @override
+  String get settingsMoreScopeDevice => 'この端末';
+
+  @override
+  String get settingsMoreScopeWorkspaceOpen => '開いているワークスペース';
+
+  @override
+  String settingsMoreScopeWorkspaceNamed(String name) {
+    return 'ワークスペース: $name';
+  }
+
+  @override
+  String get settingsMoreScopeSubAccount => 'すべての端末であなたに追従';
+
+  @override
+  String get settingsMoreScopeSubDevice => '手元の端末のみ';
+
+  @override
+  String get settingsMoreScopeSubWorkspace => 'このワークスペースの全メンバー向け';
+
+  @override
+  String get settingsMoreLabelLanguage => '言語';
+
+  @override
+  String get settingsMoreLabelDarkTheme => 'ダークテーマ';
+
+  @override
+  String get settingsMoreLabelTrashDays => 'ゴミ箱の保持（日数）';
+
+  @override
+  String get settingsMoreLabelNavItems => 'ナビゲーション項目数';
+
+  @override
+  String get settingsMoreLabelOfflineMonths => '事前読み込みする月数';
+
+  @override
+  String get settingsMoreLabelOfflineWorkspaces => '事前読み込みするワークスペース';
+
+  @override
+  String get settingsMoreOn => 'オン';
+
+  @override
+  String get settingsMoreOff => 'オフ';
+
+  @override
+  String get settingsCatGroupAccountTitle => 'アカウント';
+
+  @override
+  String get settingsCatGroupAccountDesc => 'プロフィール、サインイン、サインイン済みの端末';
+
+  @override
+  String get settingsCatItemProfileTitle => 'プロフィール';
+
+  @override
+  String get settingsCatItemProfileDesc => '名前、アバター、言語';
+
+  @override
+  String get settingsCatItemAccountTitle => 'アカウントとサインイン';
+
+  @override
+  String get settingsCatItemAccountDesc => '連携済みのサインイン、アカウントのセキュリティ';
+
+  @override
+  String get settingsCatItemApplockTitle => 'アプリロック';
+
+  @override
+  String get settingsCatItemApplockDesc => 'アプリを開くときに認証を求める';
+
+  @override
+  String get settingsCatItemDevicesTitle => 'サインイン済みの端末';
+
+  @override
+  String get settingsCatItemDevicesDesc => 'リモートサインアウト、見覚えのない端末';
+
+  @override
+  String get settingsCatItemSecurityTitle => 'セキュリティ';
+
+  @override
+  String get settingsCatItemSecurityDesc => 'アプリロック、新しい端末でのサインイン';
+
+  @override
+  String get settingsCatGroupWsTitle => 'ワークスペース';
+
+  @override
+  String get settingsCatGroupWsDesc => '管理、メンバー、ロール、データのエクスポート';
+
+  @override
+  String get settingsCatItemWsSettingsTitle => 'ワークスペースの設定';
+
+  @override
+  String get settingsCatItemWsSettingsDesc => '名前、色、オーナー権限の移譲';
+
+  @override
+  String get settingsCatItemWsAdminTitle => 'ワークスペースの管理';
+
+  @override
+  String get settingsCatItemWsAdminDesc => '既定のロール、公開リンク、ゴミ箱';
+
+  @override
+  String get settingsCatItemMembersTitle => 'メンバー';
+
+  @override
+  String get settingsCatItemExportTitle => 'データをエクスポート';
+
+  @override
+  String get settingsCatItemExportDesc => 'オーナーのみ';
+
+  @override
+  String get settingsCatItemWsLeaveTitle => 'ワークスペースから退出';
+
+  @override
+  String get settingsCatItemWsDeleteTitle => 'ワークスペースを削除';
+
+  @override
+  String get settingsCatGroupNotifTitle => '通知';
+
+  @override
+  String get settingsCatGroupNotifDesc => '種類別、リマインダー';
+
+  @override
+  String get settingsCatItemNotifTitle => '通知';
+
+  @override
+  String get settingsCatItemNotifDesc => '種類別、リマインダー';
+
+  @override
+  String get settingsCatGroupLookTitle => '外観と言語';
+
+  @override
+  String get settingsCatGroupLookDesc => '言語、ライト/ダーク、文字サイズ、日付と時刻の形式';
+
+  @override
+  String get settingsCatItemLangTitle => '言語';
+
+  @override
+  String get settingsCatItemThemeTitle => '外観';
+
+  @override
+  String get settingsCatItemTextTitle => '文字サイズとアクセシビリティ';
+
+  @override
+  String get settingsCatItemNotesTitle => 'ノート';
+
+  @override
+  String get settingsCatItemNotesDesc => 'エディタの文字サイズ、チェックリスト、スペルチェック';
+
+  @override
+  String get settingsCatItemGesturesTitle => 'ジェスチャーとフィードバック';
+
+  @override
+  String get settingsCatItemGesturesDesc => 'スワイプ、長押し、触覚、サウンド';
+
+  @override
+  String get settingsCatItemShortcutsTitle => 'iPadのショートカット';
+
+  @override
+  String get settingsCatItemShortcutsDesc => '外付けキーボード用';
+
+  @override
+  String get settingsCatItemStudioTitle => '外観スタジオ';
+
+  @override
+  String get settingsCatItemStudioDesc => 'アクセントカラー、密度、角の丸み、タップ領域';
+
+  @override
+  String get settingsCatItemReachTitle => '親指の届く範囲';
+
+  @override
+  String get settingsCatItemReachDesc => '手を測って、届く範囲にボタンを配置';
+
+  @override
+  String get settingsCatItemQuickTitle => 'クイック設定';
+
+  @override
+  String get settingsCatItemQuickDesc => 'よく使う項目をすばやく切り替え';
+
+  @override
+  String get settingsCatItemSetupTitle => '初回セットアップ';
+
+  @override
+  String get settingsCatItemSetupDesc => '言語、外観、文字サイズ';
+
+  @override
+  String get settingsCatItemRegionTitle => '言語と地域';
+
+  @override
+  String get settingsCatItemLayoutTitle => 'レイアウトと画面の回転';
+
+  @override
+  String get settingsCatItemLayoutDesc => 'ウィンドウサイズ、ナビゲーション項目の数（3または4）';
+
+  @override
+  String get settingsCatItemScopesTitle => '設定の範囲';
+
+  @override
+  String get settingsCatItemScopesDesc => 'アカウント、この端末、またはワークスペース';
+
+  @override
+  String get settingsCatGroupCalendarTitle => 'カレンダー';
+
+  @override
+  String get settingsCatGroupCalendarDesc => '表示形式、長さ、リマインダー、Googleカレンダー';
+
+  @override
+  String get settingsCatItemCalTitle => 'カレンダー設定';
+
+  @override
+  String get settingsCatItemCalDesc => '表示形式、長さ、リマインダー、勤務時間';
+
+  @override
+  String get settingsCatItemGcalTitle => 'Googleカレンダー';
+
+  @override
+  String get settingsCatItemGcalDesc => '自分だけが見られます';
+
+  @override
+  String get settingsCatGroupDataTitle => 'データとオフライン';
+
+  @override
+  String get settingsCatGroupDataDesc => 'ストレージ、事前読み込み、Wi-Fiのみ、同期状況';
+
+  @override
+  String get settingsCatItemStorageTitle => '端末のストレージ';
+
+  @override
+  String get settingsCatItemStorageDesc => 'この端末に保存されたデータ';
+
+  @override
+  String get settingsCatItemOfflineTitle => 'オフライン用に事前読み込み';
+
+  @override
+  String get settingsCatItemOfflineDesc => 'ワークスペースとカレンダーの月数を選択';
+
+  @override
+  String get settingsCatItemSyncTitle => '同期とデータ節約';
+
+  @override
+  String get settingsCatItemSyncDesc => 'Wi-Fiのみ、モバイルデータの節約';
+
+  @override
+  String get settingsCatItemOfflineActionsTitle => '接続は必要？';
+
+  @override
+  String get settingsCatItemOfflineActionsDesc => 'オフラインでできる操作';
+
+  @override
+  String get settingsCatItemLogTitle => '設定ログ';
+
+  @override
+  String get settingsCatItemLogDesc => '何がいつ変わったか、元に戻す';
+
+  @override
+  String get settingsCatItemSyncStatusTitle => '同期状況';
+
+  @override
+  String get settingsCatItemSyncStatusDesc => 'キュー、競合';
+
+  @override
+  String get settingsCatGroupPlanTitle => 'プラン';
+
+  @override
+  String get settingsCatGroupPlanDesc => '現在のプラン、上限、アップグレード、復元';
+
+  @override
+  String get settingsCatItemPlanTitle => 'プラン';
+
+  @override
+  String get settingsCatItemPlanDesc => '無料 · G1待ち';
+
+  @override
+  String get settingsCatGroupPrivacyTitle => 'プライバシー';
+
+  @override
+  String get settingsCatGroupPrivacyDesc => '分析への同意、ポリシー、紹介の再表示、自分のデータ';
+
+  @override
+  String get settingsCatItemPrivacyTitle => 'プライバシーと自分のデータ';
+
+  @override
+  String get settingsCatItemPrivacyDesc => 'データの表示、ダウンロード、削除';
+
+  @override
+  String get settingsCatItemUsageTitle => '利用データを共有';
+
+  @override
+  String get settingsCatItemLegalTitle => 'ポリシーと利用規約';
+
+  @override
+  String get settingsCatGroupHelpTitle => 'サポート';
+
+  @override
+  String get settingsCatGroupHelpDesc => '問い合わせ、アプリのバージョン、利用規約、新機能、不正の報告';
+
+  @override
+  String get settingsCatItemHelpTitle => 'ヘルプ';
+
+  @override
+  String get settingsCatItemHelpDesc => 'よくある質問、サポートへの連絡';
+
+  @override
+  String get settingsCatItemImeLabTitle => 'ベトナム語と日本語の入力を試す';
+
+  @override
+  String get settingsCatItemImeLabDesc => 'ノート作成時の入力方式をテスト';
+
+  @override
+  String get settingsCatItemMergeLabTitle => 'オフライン編集とマージを試す';
+
+  @override
+  String get settingsCatItemMergeLabDesc => '2人がオフライン中に編集し、オンラインでマージ';
+
+  @override
+  String get settingsCatItemDayDoneTitle => 'タスクの完了を試す';
+
+  @override
+  String get settingsCatItemDayDoneDesc => 'カレンダーとノートでチェックすると、もう一方もすぐに反映';
+
+  @override
+  String get settingsCatItemAboutTitle => 'アプリについてとバージョン';
+
+  @override
+  String get settingsCatItemWhatsnewTitle => '新機能';
+
+  @override
+  String get settingsCatItemWhatsnewDesc => 'リリースノート';
+
+  @override
+  String get settingsCatItemReportTitle => '不正なコンテンツを報告';
+
+  @override
+  String get settingsMoreValueSystem => '端末に合わせる';
 }

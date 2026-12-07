@@ -8,9 +8,11 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
 import '../../data/settings/setting_scopes.dart';
-import 'settings_more_strings.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-SCOPES (Gói WP-15) — mỗi cài đặt chỉ có hiệu lực ở một phạm vi: Tài khoản, Máy này, Không gian đang mở.
 /// Cho thấy giá trị hiện tại, cái gì đã khác mặc định và đặt lại phạm vi Máy này. Cài đặt không gian không rò sang không gian khác.
@@ -19,25 +21,26 @@ class ScopesPage extends ConsumerWidget {
   const ScopesPage({super.key});
 
   static String _value(
+    AppLocalizations l,
     SettingDef d,
     Object v, {
     required LanguageChoice lang,
     required ThemeMode theme,
   }) => switch (d.id) {
     'language' => switch (lang) {
-      LanguageChoice.system => 'Theo máy',
-      LanguageChoice.vi => 'Tiếng Việt',
-      LanguageChoice.en => 'English',
-      LanguageChoice.ja => '日本語',
+      LanguageChoice.system => l.settingsMoreValueSystem,
+      LanguageChoice.vi => l.languageNameVi,
+      LanguageChoice.en => l.languageNameEn,
+      LanguageChoice.ja => l.languageNameJa,
     },
     'dark_theme' => switch (theme) {
-      ThemeMode.dark => 'Tối',
-      ThemeMode.light => 'Sáng',
-      ThemeMode.system => 'Theo máy',
+      ThemeMode.dark => l.settingsThemeDark,
+      ThemeMode.light => l.settingsThemeLight,
+      ThemeMode.system => l.settingsMoreValueSystem,
     },
     _ =>
       v is bool
-          ? SettingsMoreStrings.onOff(v)
+          ? l.settingsMoreOnOff(v)
           : (v is List ? '${v.length}' : '$v'),
   };
 
@@ -79,13 +82,13 @@ class ScopesPage extends ConsumerWidget {
           children: [
             Expanded(
               child: Text(
-                SettingsMoreStrings.label(d.id),
+                context.l10n.settingsMoreLabel(d.id),
                 style: ts(t.ink, AppTokens.tBody, h: 1.3),
               ),
             ),
             const SizedBox(width: AppTokens.s2),
             Text(
-              _value(d, v, lang: lang, theme: theme),
+              _value(context.l10n, d, v, lang: lang, theme: theme),
               style: ts(t.ink2, AppTokens.tBody, w: FontWeight.w700),
             ),
           ],
@@ -105,12 +108,12 @@ class ScopesPage extends ConsumerWidget {
                 Semantics(
                   header: true,
                   child: Text(
-                    SettingsMoreStrings.scopeTitle(s, workspaceName: wsName),
+                    context.l10n.settingsMoreScopeTitle(s, workspaceName: wsName),
                     style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800, h: 1.3),
                   ),
                 ),
                 Text(
-                  SettingsMoreStrings.scopeSub(s),
+                  context.l10n.settingsMoreScopeSub(s),
                   style: ts(t.ink3, AppTokens.tSm, h: 1.4),
                 ),
               ],
@@ -124,21 +127,21 @@ class ScopesPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: SettingsMoreStrings.scopesTitle,
+        title: context.l10n.settingsMoreScopesTitle,
         children: [
           Text(
-            SettingsMoreStrings.scopesLead,
+            context.l10n.settingsMoreScopesLead,
             style: ts(t.ink2, AppTokens.tBody, h: 1.5),
           ),
           if (offline)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: AppTokens.s3),
               child: KeyedSubtree(
                 key: Key('scopes-offline-note'),
                 child: NoteBox(
                   tone: NoteTone.warn,
                   icon: 'cloud_off',
-                  text: SettingsMoreStrings.scopesOffline,
+                  text: context.l10n.settingsMoreScopesOffline,
                 ),
               ),
             ),
@@ -147,14 +150,14 @@ class ScopesPage extends ConsumerWidget {
             card(s),
             const SizedBox(height: AppTokens.s3),
           ],
-          const SmHead(SettingsMoreStrings.changedHead),
+          SmHead(context.l10n.settingsMoreChangedHead),
           if (changed.isEmpty) ...[
             Text(
-              SettingsMoreStrings.changedNone,
+              context.l10n.settingsMoreChangedNone,
               style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700),
             ),
             Text(
-              SettingsMoreStrings.changedNoneSub,
+              context.l10n.settingsMoreChangedNoneSub,
               style: ts(t.ink3, AppTokens.tSm, h: 1.4),
             ),
           ] else
@@ -172,7 +175,7 @@ class ScopesPage extends ConsumerWidget {
             KeyedSubtree(
               key: const Key('scope-reset-device'),
               child: PillButton(
-                label: SettingsMoreStrings.resetDevice,
+                label: context.l10n.settingsMoreResetDevice,
                 kind: BtnKind.dangerSoft,
                 onTap: () => ref
                     .read(scopedSettingsProvider.notifier)
@@ -182,7 +185,7 @@ class ScopesPage extends ConsumerWidget {
           ],
           const SizedBox(height: AppTokens.s4),
           Text(
-            SettingsMoreStrings.precedence,
+            context.l10n.settingsMorePrecedence,
             style: ts(t.ink3, AppTokens.tXs, h: 1.5),
           ),
         ],

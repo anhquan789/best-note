@@ -7004,6 +7004,930 @@ abstract class AppLocalizations {
     String build,
     String platform,
   );
+
+  /// No description provided for @settingsMoreBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get settingsMoreBack;
+
+  /// No description provided for @settingsMoreOfflineTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng khi không có mạng'**
+  String get settingsMoreOfflineTitle;
+
+  /// No description provided for @settingsMoreOfflineLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp.'**
+  String get settingsMoreOfflineLead;
+
+  /// No description provided for @settingsMoreOfflineWait.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng.'**
+  String get settingsMoreOfflineWait;
+
+  /// No description provided for @settingsMoreOfflineNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa giữ sẵn không gian nào'**
+  String get settingsMoreOfflineNone;
+
+  /// No description provided for @settingsMoreOfflineWorkspacesHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian giữ sẵn'**
+  String get settingsMoreOfflineWorkspacesHead;
+
+  /// No description provided for @settingsMoreOfflineMonthsHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số tháng lịch giữ sẵn'**
+  String get settingsMoreOfflineMonthsHead;
+
+  /// No description provided for @settingsMoreOfflineNoList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có danh sách không gian'**
+  String get settingsMoreOfflineNoList;
+
+  /// No description provided for @settingsMoreOfflineNoListText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách không gian chưa khả dụng ở bản này. Số tháng lịch vẫn chỉnh được.'**
+  String get settingsMoreOfflineNoListText;
+
+  /// No description provided for @settingsMoreOfflineReset.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt lại nhóm Dữ liệu'**
+  String get settingsMoreOfflineReset;
+
+  /// No description provided for @settingsMoreOfflineStorage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem dữ liệu đã tải'**
+  String get settingsMoreOfflineStorage;
+
+  /// No description provided for @settingsMoreOfflineStorageSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dung lượng và số bản ghi trên máy'**
+  String get settingsMoreOfflineStorageSub;
+
+  /// No description provided for @settingsMoreLayoutTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bố cục và xoay màn hình'**
+  String get settingsMoreLayoutTitle;
+
+  /// No description provided for @settingsMoreLayoutLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'App tự đổi bố cục theo bề rộng cửa sổ (đơn vị dp), không theo loại máy.'**
+  String get settingsMoreLayoutLead;
+
+  /// No description provided for @settingsMoreLayoutNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cửa sổ thật của bạn lúc này'**
+  String get settingsMoreLayoutNow;
+
+  /// No description provided for @settingsMoreLayoutSizesHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ba cỡ bố cục'**
+  String get settingsMoreLayoutSizesHead;
+
+  /// No description provided for @settingsMoreRotateHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoay màn hình không mất việc đang làm'**
+  String get settingsMoreRotateHead;
+
+  /// No description provided for @settingsMoreDemoField.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ thử rồi xoay máy'**
+  String get settingsMoreDemoField;
+
+  /// No description provided for @settingsMoreDemoDialog.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở hộp thoại'**
+  String get settingsMoreDemoDialog;
+
+  /// No description provided for @settingsMoreDemoDialogTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hộp thoại thử'**
+  String get settingsMoreDemoDialogTitle;
+
+  /// No description provided for @settingsMoreDemoDialogText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hộp thoại này vẫn ở đây sau khi bạn xoay màn hình.'**
+  String get settingsMoreDemoDialogText;
+
+  /// No description provided for @settingsMoreClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get settingsMoreClose;
+
+  /// No description provided for @settingsMoreNavHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh điều hướng'**
+  String get settingsMoreNavHead;
+
+  /// No description provided for @settingsMoreNavLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn 3 hay 4 mục ở thanh dưới (thanh bên trên máy bảng).'**
+  String get settingsMoreNavLead;
+
+  /// No description provided for @settingsMoreNavHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'4 mục thêm Thông báo cạnh Ghi chú, Lịch, Cài đặt.'**
+  String get settingsMoreNavHint;
+
+  /// No description provided for @settingsMoreScopesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phạm vi cài đặt'**
+  String get settingsMoreScopesTitle;
+
+  /// No description provided for @settingsMoreScopesLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi cài đặt chỉ có hiệu lực ở một phạm vi: Tài khoản, Máy này hoặc Không gian làm việc.'**
+  String get settingsMoreScopesLead;
+
+  /// No description provided for @settingsMoreScopesOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — cài đặt Máy này đổi được; cài đặt Tài khoản và Không gian sẽ đồng bộ khi có mạng.'**
+  String get settingsMoreScopesOffline;
+
+  /// No description provided for @settingsMoreChangedHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi cài đặt đã đổi khác mặc định'**
+  String get settingsMoreChangedHead;
+
+  /// No description provided for @settingsMoreChangedNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có gì đổi khác mặc định'**
+  String get settingsMoreChangedNone;
+
+  /// No description provided for @settingsMoreChangedNoneSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mặc định đã được chọn để hợp với đa số người dùng.'**
+  String get settingsMoreChangedNoneSub;
+
+  /// No description provided for @settingsMoreResetDevice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt lại cài đặt Máy này'**
+  String get settingsMoreResetDevice;
+
+  /// No description provided for @settingsMorePrecedence.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi quy tắc của không gian và cài đặt của bạn xung đột (ví dụ ghi chú hằng ngày), quy tắc của không gian được ưu tiên và có chú thích.'**
+  String get settingsMorePrecedence;
+
+  /// No description provided for @settingsMoreOfflineSummary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ sẵn {n} không gian · {months} tháng lịch'**
+  String settingsMoreOfflineSummary(int n, int months);
+
+  /// No description provided for @settingsMoreMonths.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} tháng'**
+  String settingsMoreMonths(int n);
+
+  /// No description provided for @settingsMoreRangeCompact.
+  ///
+  /// In vi, this message translates to:
+  /// **'dưới 600dp'**
+  String get settingsMoreRangeCompact;
+
+  /// No description provided for @settingsMoreRangeMedium.
+  ///
+  /// In vi, this message translates to:
+  /// **'600–839dp'**
+  String get settingsMoreRangeMedium;
+
+  /// No description provided for @settingsMoreRangeExpanded.
+  ///
+  /// In vi, this message translates to:
+  /// **'≥ 840dp'**
+  String get settingsMoreRangeExpanded;
+
+  /// No description provided for @settingsMoreRotatePoint1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hộp thoại đang mở vẫn ở đó sau khi xoay.'**
+  String get settingsMoreRotatePoint1;
+
+  /// No description provided for @settingsMoreRotatePoint2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vị trí con trỏ và chữ đang gõ được giữ nguyên.'**
+  String get settingsMoreRotatePoint2;
+
+  /// No description provided for @settingsMoreRotatePoint3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ đang soạn bằng bộ gõ tiếng Việt/Nhật không mất, không lặp.'**
+  String get settingsMoreRotatePoint3;
+
+  /// No description provided for @settingsMoreRotatePoint4.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vị trí cuộn được giữ nguyên. Máy khóa xoay thì app theo hệ điều hành.'**
+  String get settingsMoreRotatePoint4;
+
+  /// No description provided for @settingsMoreNavChoice.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} mục'**
+  String settingsMoreNavChoice(int n);
+
+  /// No description provided for @settingsMoreScopeAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản của bạn'**
+  String get settingsMoreScopeAccount;
+
+  /// No description provided for @settingsMoreScopeDevice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy này'**
+  String get settingsMoreScopeDevice;
+
+  /// No description provided for @settingsMoreScopeWorkspaceOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian đang mở'**
+  String get settingsMoreScopeWorkspaceOpen;
+
+  /// No description provided for @settingsMoreScopeWorkspaceNamed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian: {name}'**
+  String settingsMoreScopeWorkspaceNamed(String name);
+
+  /// No description provided for @settingsMoreScopeSubAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo bạn trên mọi máy'**
+  String get settingsMoreScopeSubAccount;
+
+  /// No description provided for @settingsMoreScopeSubDevice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ trên máy đang cầm'**
+  String get settingsMoreScopeSubDevice;
+
+  /// No description provided for @settingsMoreScopeSubWorkspace.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho mọi thành viên của không gian này'**
+  String get settingsMoreScopeSubWorkspace;
+
+  /// No description provided for @settingsMoreLabelLanguage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ'**
+  String get settingsMoreLabelLanguage;
+
+  /// No description provided for @settingsMoreLabelDarkTheme.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao diện tối'**
+  String get settingsMoreLabelDarkTheme;
+
+  /// No description provided for @settingsMoreLabelTrashDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ thùng rác (ngày)'**
+  String get settingsMoreLabelTrashDays;
+
+  /// No description provided for @settingsMoreLabelNavItems.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số mục thanh điều hướng'**
+  String get settingsMoreLabelNavItems;
+
+  /// No description provided for @settingsMoreLabelOfflineMonths.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng lịch giữ sẵn'**
+  String get settingsMoreLabelOfflineMonths;
+
+  /// No description provided for @settingsMoreLabelOfflineWorkspaces.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian giữ sẵn'**
+  String get settingsMoreLabelOfflineWorkspaces;
+
+  /// No description provided for @settingsMoreOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật'**
+  String get settingsMoreOn;
+
+  /// No description provided for @settingsMoreOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tắt'**
+  String get settingsMoreOff;
+
+  /// No description provided for @settingsCatGroupAccountTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản'**
+  String get settingsCatGroupAccountTitle;
+
+  /// No description provided for @settingsCatGroupAccountDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hồ sơ, đăng nhập, thiết bị đã đăng nhập'**
+  String get settingsCatGroupAccountDesc;
+
+  /// No description provided for @settingsCatItemProfileTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hồ sơ'**
+  String get settingsCatItemProfileTitle;
+
+  /// No description provided for @settingsCatItemProfileDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên, ảnh đại diện, ngôn ngữ'**
+  String get settingsCatItemProfileDesc;
+
+  /// No description provided for @settingsCatItemAccountTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản và đăng nhập'**
+  String get settingsCatItemAccountTitle;
+
+  /// No description provided for @settingsCatItemAccountDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập đã liên kết, bảo mật tài khoản'**
+  String get settingsCatItemAccountDesc;
+
+  /// No description provided for @settingsCatItemApplockTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ứng dụng'**
+  String get settingsCatItemApplockTitle;
+
+  /// No description provided for @settingsCatItemApplockDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hỏi xác thực khi mở app'**
+  String get settingsCatItemApplockDesc;
+
+  /// No description provided for @settingsCatItemDevicesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiết bị đã đăng nhập'**
+  String get settingsCatItemDevicesTitle;
+
+  /// No description provided for @settingsCatItemDevicesDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng xuất từ xa, máy lạ'**
+  String get settingsCatItemDevicesDesc;
+
+  /// No description provided for @settingsCatItemSecurityTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảo mật'**
+  String get settingsCatItemSecurityTitle;
+
+  /// No description provided for @settingsCatItemSecurityDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ứng dụng, đăng nhập máy mới'**
+  String get settingsCatItemSecurityDesc;
+
+  /// No description provided for @settingsCatGroupWsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian làm việc'**
+  String get settingsCatGroupWsTitle;
+
+  /// No description provided for @settingsCatGroupWsDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị, thành viên, vai trò, xuất dữ liệu'**
+  String get settingsCatGroupWsDesc;
+
+  /// No description provided for @settingsCatItemWsSettingsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt của không gian'**
+  String get settingsCatItemWsSettingsTitle;
+
+  /// No description provided for @settingsCatItemWsSettingsDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên, màu, chuyển quyền'**
+  String get settingsCatItemWsSettingsDesc;
+
+  /// No description provided for @settingsCatItemWsAdminTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị không gian'**
+  String get settingsCatItemWsAdminTitle;
+
+  /// No description provided for @settingsCatItemWsAdminDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò mặc định, liên kết công khai, thùng rác'**
+  String get settingsCatItemWsAdminDesc;
+
+  /// No description provided for @settingsCatItemMembersTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên'**
+  String get settingsCatItemMembersTitle;
+
+  /// No description provided for @settingsCatItemExportTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất dữ liệu'**
+  String get settingsCatItemExportTitle;
+
+  /// No description provided for @settingsCatItemExportDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu'**
+  String get settingsCatItemExportDesc;
+
+  /// No description provided for @settingsCatItemWsLeaveTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rời không gian'**
+  String get settingsCatItemWsLeaveTitle;
+
+  /// No description provided for @settingsCatItemWsDeleteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa không gian'**
+  String get settingsCatItemWsDeleteTitle;
+
+  /// No description provided for @settingsCatGroupNotifTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo'**
+  String get settingsCatGroupNotifTitle;
+
+  /// No description provided for @settingsCatGroupNotifDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo từng loại, lời nhắc'**
+  String get settingsCatGroupNotifDesc;
+
+  /// No description provided for @settingsCatItemNotifTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo'**
+  String get settingsCatItemNotifTitle;
+
+  /// No description provided for @settingsCatItemNotifDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo từng loại, lời nhắc'**
+  String get settingsCatItemNotifDesc;
+
+  /// No description provided for @settingsCatGroupLookTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao diện và ngôn ngữ'**
+  String get settingsCatGroupLookTitle;
+
+  /// No description provided for @settingsCatGroupLookDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ, sáng/tối, cỡ chữ, định dạng ngày giờ'**
+  String get settingsCatGroupLookDesc;
+
+  /// No description provided for @settingsCatItemLangTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ'**
+  String get settingsCatItemLangTitle;
+
+  /// No description provided for @settingsCatItemThemeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao diện'**
+  String get settingsCatItemThemeTitle;
+
+  /// No description provided for @settingsCatItemTextTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ và trợ năng'**
+  String get settingsCatItemTextTitle;
+
+  /// No description provided for @settingsCatItemNotesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get settingsCatItemNotesTitle;
+
+  /// No description provided for @settingsCatItemNotesDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ soạn thảo, checklist, chính tả'**
+  String get settingsCatItemNotesDesc;
+
+  /// No description provided for @settingsCatItemGesturesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cử chỉ và phản hồi'**
+  String get settingsCatItemGesturesTitle;
+
+  /// No description provided for @settingsCatItemGesturesDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vuốt, nhấn giữ, rung, âm thanh'**
+  String get settingsCatItemGesturesDesc;
+
+  /// No description provided for @settingsCatItemShortcutsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phím tắt iPad'**
+  String get settingsCatItemShortcutsTitle;
+
+  /// No description provided for @settingsCatItemShortcutsDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dành cho bàn phím rời'**
+  String get settingsCatItemShortcutsDesc;
+
+  /// No description provided for @settingsCatItemStudioTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Studio giao diện'**
+  String get settingsCatItemStudioTitle;
+
+  /// No description provided for @settingsCatItemStudioDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màu nhấn, mật độ, bo góc, vùng chạm'**
+  String get settingsCatItemStudioDesc;
+
+  /// No description provided for @settingsCatItemReachTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vùng với tới của ngón cái'**
+  String get settingsCatItemReachTitle;
+
+  /// No description provided for @settingsCatItemReachDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đo bàn tay để đặt nút trong tầm với'**
+  String get settingsCatItemReachDesc;
+
+  /// No description provided for @settingsCatItemQuickTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt nhanh'**
+  String get settingsCatItemQuickTitle;
+
+  /// No description provided for @settingsCatItemQuickDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật/tắt nhanh các mục hay dùng'**
+  String get settingsCatItemQuickDesc;
+
+  /// No description provided for @settingsCatItemSetupTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tùy chỉnh lần đầu'**
+  String get settingsCatItemSetupTitle;
+
+  /// No description provided for @settingsCatItemSetupDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ, giao diện, cỡ chữ'**
+  String get settingsCatItemSetupDesc;
+
+  /// No description provided for @settingsCatItemRegionTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ và khu vực'**
+  String get settingsCatItemRegionTitle;
+
+  /// No description provided for @settingsCatItemLayoutTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bố cục và xoay màn hình'**
+  String get settingsCatItemLayoutTitle;
+
+  /// No description provided for @settingsCatItemLayoutDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ cửa sổ, thanh điều hướng 3 hay 4 mục'**
+  String get settingsCatItemLayoutDesc;
+
+  /// No description provided for @settingsCatItemScopesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phạm vi cài đặt'**
+  String get settingsCatItemScopesTitle;
+
+  /// No description provided for @settingsCatItemScopesDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản, Máy này hay Không gian'**
+  String get settingsCatItemScopesDesc;
+
+  /// No description provided for @settingsCatGroupCalendarTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch'**
+  String get settingsCatGroupCalendarTitle;
+
+  /// No description provided for @settingsCatGroupCalendarDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểu xem, thời lượng, lời nhắc, lịch Google'**
+  String get settingsCatGroupCalendarDesc;
+
+  /// No description provided for @settingsCatItemCalTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt lịch'**
+  String get settingsCatItemCalTitle;
+
+  /// No description provided for @settingsCatItemCalDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểu xem, thời lượng, lời nhắc, giờ làm việc'**
+  String get settingsCatItemCalDesc;
+
+  /// No description provided for @settingsCatItemGcalTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch Google'**
+  String get settingsCatItemGcalTitle;
+
+  /// No description provided for @settingsCatItemGcalDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ mình bạn thấy'**
+  String get settingsCatItemGcalDesc;
+
+  /// No description provided for @settingsCatGroupDataTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu và ngoại tuyến'**
+  String get settingsCatGroupDataTitle;
+
+  /// No description provided for @settingsCatGroupDataDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ'**
+  String get settingsCatGroupDataDesc;
+
+  /// No description provided for @settingsCatItemStorageTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dung lượng trên máy'**
+  String get settingsCatItemStorageTitle;
+
+  /// No description provided for @settingsCatItemStorageDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu đã lưu trên máy'**
+  String get settingsCatItemStorageDesc;
+
+  /// No description provided for @settingsCatItemOfflineTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải sẵn để dùng ngoại tuyến'**
+  String get settingsCatItemOfflineTitle;
+
+  /// No description provided for @settingsCatItemOfflineDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn không gian và số tháng lịch'**
+  String get settingsCatItemOfflineDesc;
+
+  /// No description provided for @settingsCatItemSyncTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ và tiết kiệm dữ liệu'**
+  String get settingsCatItemSyncTitle;
+
+  /// No description provided for @settingsCatItemSyncDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Wi-Fi, tiết kiệm dữ liệu di động'**
+  String get settingsCatItemSyncDesc;
+
+  /// No description provided for @settingsCatItemOfflineActionsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng hay không?'**
+  String get settingsCatItemOfflineActionsTitle;
+
+  /// No description provided for @settingsCatItemOfflineActionsDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thao tác nào làm được khi ngoại tuyến'**
+  String get settingsCatItemOfflineActionsDesc;
+
+  /// No description provided for @settingsCatItemLogTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhật ký cài đặt'**
+  String get settingsCatItemLogTitle;
+
+  /// No description provided for @settingsCatItemLogDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đổi gì, lúc nào, hoàn tác'**
+  String get settingsCatItemLogDesc;
+
+  /// No description provided for @settingsCatItemSyncStatusTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạng thái đồng bộ'**
+  String get settingsCatItemSyncStatusTitle;
+
+  /// No description provided for @settingsCatItemSyncStatusDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hàng đợi, xung đột'**
+  String get settingsCatItemSyncStatusDesc;
+
+  /// No description provided for @settingsCatGroupPlanTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói'**
+  String get settingsCatGroupPlanTitle;
+
+  /// No description provided for @settingsCatGroupPlanDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói hiện tại, giới hạn, nâng cấp, khôi phục'**
+  String get settingsCatGroupPlanDesc;
+
+  /// No description provided for @settingsCatItemPlanTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói'**
+  String get settingsCatItemPlanTitle;
+
+  /// No description provided for @settingsCatItemPlanDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Miễn phí · chờ G1'**
+  String get settingsCatItemPlanDesc;
+
+  /// No description provided for @settingsCatGroupPrivacyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền riêng tư'**
+  String get settingsCatGroupPrivacyTitle;
+
+  /// No description provided for @settingsCatGroupPrivacyDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi'**
+  String get settingsCatGroupPrivacyDesc;
+
+  /// No description provided for @settingsCatItemPrivacyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền riêng tư và dữ liệu của tôi'**
+  String get settingsCatItemPrivacyTitle;
+
+  /// No description provided for @settingsCatItemPrivacyDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem, tải về hoặc xóa dữ liệu của bạn'**
+  String get settingsCatItemPrivacyDesc;
+
+  /// No description provided for @settingsCatItemUsageTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ dữ liệu sử dụng'**
+  String get settingsCatItemUsageTitle;
+
+  /// No description provided for @settingsCatItemLegalTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính sách và điều khoản'**
+  String get settingsCatItemLegalTitle;
+
+  /// No description provided for @settingsCatGroupHelpTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hỗ trợ'**
+  String get settingsCatGroupHelpTitle;
+
+  /// No description provided for @settingsCatGroupHelpDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên hệ, phiên bản app, điều khoản, có gì mới, báo cáo lạm dụng'**
+  String get settingsCatGroupHelpDesc;
+
+  /// No description provided for @settingsCatItemHelpTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trợ giúp'**
+  String get settingsCatItemHelpTitle;
+
+  /// No description provided for @settingsCatItemHelpDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu hỏi thường gặp, liên hệ hỗ trợ'**
+  String get settingsCatItemHelpDesc;
+
+  /// No description provided for @settingsCatItemImeLabTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử gõ tiếng Việt và tiếng Nhật'**
+  String get settingsCatItemImeLabTitle;
+
+  /// No description provided for @settingsCatItemImeLabDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra bộ gõ khi soạn ghi chú'**
+  String get settingsCatItemImeLabDesc;
+
+  /// No description provided for @settingsCatItemMergeLabTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử sửa ngoại tuyến rồi gộp'**
+  String get settingsCatItemMergeLabTitle;
+
+  /// No description provided for @settingsCatItemMergeLabDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hai người sửa khi mất mạng, gộp khi có mạng'**
+  String get settingsCatItemMergeLabDesc;
+
+  /// No description provided for @settingsCatItemDayDoneTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử hoàn thành công việc'**
+  String get settingsCatItemDayDoneTitle;
+
+  /// No description provided for @settingsCatItemDayDoneDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tick ở lịch và ghi chú, nơi kia theo ngay'**
+  String get settingsCatItemDayDoneDesc;
+
+  /// No description provided for @settingsCatItemAboutTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về ứng dụng và phiên bản'**
+  String get settingsCatItemAboutTitle;
+
+  /// No description provided for @settingsCatItemWhatsnewTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có gì mới'**
+  String get settingsCatItemWhatsnewTitle;
+
+  /// No description provided for @settingsCatItemWhatsnewDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú phát hành'**
+  String get settingsCatItemWhatsnewDesc;
+
+  /// No description provided for @settingsCatItemReportTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo cáo nội dung lạm dụng'**
+  String get settingsCatItemReportTitle;
+
+  /// No description provided for @settingsMoreValueSystem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo máy'**
+  String get settingsMoreValueSystem;
 }
 
 class _AppLocalizationsDelegate

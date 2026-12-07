@@ -3901,4 +3901,528 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$name $label\nBuild: $build\nPlatform: $platform';
   }
+
+  @override
+  String get settingsMoreBack => 'Back';
+
+  @override
+  String get settingsMoreOfflineTitle => 'Use without a connection';
+
+  @override
+  String get settingsMoreOfflineLead =>
+      'Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops. When you\'re back online, all changes merge automatically.';
+
+  @override
+  String get settingsMoreOfflineWait =>
+      'Offline — downloads will wait until you\'re online.';
+
+  @override
+  String get settingsMoreOfflineNone => 'No workspace kept ready';
+
+  @override
+  String get settingsMoreOfflineWorkspacesHead => 'Workspaces kept ready';
+
+  @override
+  String get settingsMoreOfflineMonthsHead => 'Calendar months kept ready';
+
+  @override
+  String get settingsMoreOfflineNoList => 'No workspace list yet';
+
+  @override
+  String get settingsMoreOfflineNoListText =>
+      'The workspace list isn\'t available in this version. You can still adjust the calendar months.';
+
+  @override
+  String get settingsMoreOfflineReset => 'Reset the Data group';
+
+  @override
+  String get settingsMoreOfflineStorage => 'View downloaded data';
+
+  @override
+  String get settingsMoreOfflineStorageSub =>
+      'Storage and number of records on the device';
+
+  @override
+  String get settingsMoreLayoutTitle => 'Layout and rotation';
+
+  @override
+  String get settingsMoreLayoutLead =>
+      'The app changes its layout by window width (in dp), not by device type.';
+
+  @override
+  String get settingsMoreLayoutNow => 'Your actual window right now';
+
+  @override
+  String get settingsMoreLayoutSizesHead => 'Three layout sizes';
+
+  @override
+  String get settingsMoreRotateHead =>
+      'Rotating the screen doesn\'t lose what you\'re doing';
+
+  @override
+  String get settingsMoreDemoField => 'Type something, then rotate';
+
+  @override
+  String get settingsMoreDemoDialog => 'Open dialog';
+
+  @override
+  String get settingsMoreDemoDialogTitle => 'Test dialog';
+
+  @override
+  String get settingsMoreDemoDialogText =>
+      'This dialog is still here after you rotate the screen.';
+
+  @override
+  String get settingsMoreClose => 'Close';
+
+  @override
+  String get settingsMoreNavHead => 'Navigation bar';
+
+  @override
+  String get settingsMoreNavLead =>
+      'Choose 3 or 4 items in the bottom bar (a side bar on tablets).';
+
+  @override
+  String get settingsMoreNavHint =>
+      '4 items adds Notifications next to Notes, Calendar and Settings.';
+
+  @override
+  String get settingsMoreScopesTitle => 'Setting scopes';
+
+  @override
+  String get settingsMoreScopesLead =>
+      'Each setting takes effect in one scope only: Account, This device or Workspace.';
+
+  @override
+  String get settingsMoreScopesOffline =>
+      'Offline — This-device settings can be changed; Account and Workspace settings sync when you\'re online.';
+
+  @override
+  String get settingsMoreChangedHead => 'All settings changed from the default';
+
+  @override
+  String get settingsMoreChangedNone => 'Nothing changed from the default';
+
+  @override
+  String get settingsMoreChangedNoneSub =>
+      'Defaults were chosen to suit most people.';
+
+  @override
+  String get settingsMoreResetDevice => 'Reset This-device settings';
+
+  @override
+  String get settingsMorePrecedence =>
+      'When a workspace rule conflicts with your setting (e.g. the daily note), the workspace rule wins and is labeled.';
+
+  @override
+  String settingsMoreOfflineSummary(int n, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n workspaces',
+      one: '1 workspace',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months calendar months',
+      one: '1 calendar month',
+    );
+    return 'Keeping $_temp0 ready · $_temp1';
+  }
+
+  @override
+  String settingsMoreMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsMoreRangeCompact => 'under 600dp';
+
+  @override
+  String get settingsMoreRangeMedium => '600–839dp';
+
+  @override
+  String get settingsMoreRangeExpanded => '≥ 840dp';
+
+  @override
+  String get settingsMoreRotatePoint1 =>
+      'An open dialog is still there after rotating.';
+
+  @override
+  String get settingsMoreRotatePoint2 =>
+      'The cursor position and the text you are typing are kept.';
+
+  @override
+  String get settingsMoreRotatePoint3 =>
+      'Text being composed with a Vietnamese/Japanese input method is neither lost nor duplicated.';
+
+  @override
+  String get settingsMoreRotatePoint4 =>
+      'The scroll position is kept. If the device has rotation lock on, the app follows the operating system.';
+
+  @override
+  String settingsMoreNavChoice(int n) {
+    return '$n items';
+  }
+
+  @override
+  String get settingsMoreScopeAccount => 'Your account';
+
+  @override
+  String get settingsMoreScopeDevice => 'This device';
+
+  @override
+  String get settingsMoreScopeWorkspaceOpen => 'Open workspace';
+
+  @override
+  String settingsMoreScopeWorkspaceNamed(String name) {
+    return 'Workspace: $name';
+  }
+
+  @override
+  String get settingsMoreScopeSubAccount => 'Follows you on every device';
+
+  @override
+  String get settingsMoreScopeSubDevice => 'Only on the device in your hand';
+
+  @override
+  String get settingsMoreScopeSubWorkspace =>
+      'For every member of this workspace';
+
+  @override
+  String get settingsMoreLabelLanguage => 'Language';
+
+  @override
+  String get settingsMoreLabelDarkTheme => 'Dark appearance';
+
+  @override
+  String get settingsMoreLabelTrashDays => 'Keep trash (days)';
+
+  @override
+  String get settingsMoreLabelNavItems => 'Navigation bar items';
+
+  @override
+  String get settingsMoreLabelOfflineMonths => 'Calendar months kept ready';
+
+  @override
+  String get settingsMoreLabelOfflineWorkspaces => 'Workspaces kept ready';
+
+  @override
+  String get settingsMoreOn => 'On';
+
+  @override
+  String get settingsMoreOff => 'Off';
+
+  @override
+  String get settingsCatGroupAccountTitle => 'Account';
+
+  @override
+  String get settingsCatGroupAccountDesc =>
+      'Profile, sign-in, signed-in devices';
+
+  @override
+  String get settingsCatItemProfileTitle => 'Profile';
+
+  @override
+  String get settingsCatItemProfileDesc => 'Name, avatar, language';
+
+  @override
+  String get settingsCatItemAccountTitle => 'Account and sign-in';
+
+  @override
+  String get settingsCatItemAccountDesc => 'Linked sign-ins, account security';
+
+  @override
+  String get settingsCatItemApplockTitle => 'App lock';
+
+  @override
+  String get settingsCatItemApplockDesc =>
+      'Ask for authentication when opening the app';
+
+  @override
+  String get settingsCatItemDevicesTitle => 'Signed-in devices';
+
+  @override
+  String get settingsCatItemDevicesDesc => 'Remote sign-out, unknown devices';
+
+  @override
+  String get settingsCatItemSecurityTitle => 'Security';
+
+  @override
+  String get settingsCatItemSecurityDesc => 'App lock, sign-in on a new device';
+
+  @override
+  String get settingsCatGroupWsTitle => 'Workspace';
+
+  @override
+  String get settingsCatGroupWsDesc =>
+      'Administration, members, roles, data export';
+
+  @override
+  String get settingsCatItemWsSettingsTitle => 'Workspace settings';
+
+  @override
+  String get settingsCatItemWsSettingsDesc => 'Name, color, transfer ownership';
+
+  @override
+  String get settingsCatItemWsAdminTitle => 'Workspace administration';
+
+  @override
+  String get settingsCatItemWsAdminDesc => 'Default role, public links, trash';
+
+  @override
+  String get settingsCatItemMembersTitle => 'Members';
+
+  @override
+  String get settingsCatItemExportTitle => 'Export data';
+
+  @override
+  String get settingsCatItemExportDesc => 'Owner only';
+
+  @override
+  String get settingsCatItemWsLeaveTitle => 'Leave workspace';
+
+  @override
+  String get settingsCatItemWsDeleteTitle => 'Delete workspace';
+
+  @override
+  String get settingsCatGroupNotifTitle => 'Notifications';
+
+  @override
+  String get settingsCatGroupNotifDesc => 'By type, reminders';
+
+  @override
+  String get settingsCatItemNotifTitle => 'Notifications';
+
+  @override
+  String get settingsCatItemNotifDesc => 'By type, reminders';
+
+  @override
+  String get settingsCatGroupLookTitle => 'Appearance and language';
+
+  @override
+  String get settingsCatGroupLookDesc =>
+      'Language, light/dark, text size, date and time format';
+
+  @override
+  String get settingsCatItemLangTitle => 'Language';
+
+  @override
+  String get settingsCatItemThemeTitle => 'Appearance';
+
+  @override
+  String get settingsCatItemTextTitle => 'Text size and accessibility';
+
+  @override
+  String get settingsCatItemNotesTitle => 'Notes';
+
+  @override
+  String get settingsCatItemNotesDesc =>
+      'Editor text size, checklists, spelling';
+
+  @override
+  String get settingsCatItemGesturesTitle => 'Gestures and feedback';
+
+  @override
+  String get settingsCatItemGesturesDesc => 'Swipe, long-press, haptics, sound';
+
+  @override
+  String get settingsCatItemShortcutsTitle => 'iPad shortcuts';
+
+  @override
+  String get settingsCatItemShortcutsDesc => 'For external keyboards';
+
+  @override
+  String get settingsCatItemStudioTitle => 'Appearance studio';
+
+  @override
+  String get settingsCatItemStudioDesc =>
+      'Accent color, density, corner radius, touch targets';
+
+  @override
+  String get settingsCatItemReachTitle => 'Thumb reach zone';
+
+  @override
+  String get settingsCatItemReachDesc =>
+      'Measure your hand to place buttons within reach';
+
+  @override
+  String get settingsCatItemQuickTitle => 'Quick settings';
+
+  @override
+  String get settingsCatItemQuickDesc => 'Quickly toggle frequently used items';
+
+  @override
+  String get settingsCatItemSetupTitle => 'First-time setup';
+
+  @override
+  String get settingsCatItemSetupDesc => 'Language, appearance, text size';
+
+  @override
+  String get settingsCatItemRegionTitle => 'Language and region';
+
+  @override
+  String get settingsCatItemLayoutTitle => 'Layout and rotation';
+
+  @override
+  String get settingsCatItemLayoutDesc =>
+      'Window size, 3 or 4 navigation items';
+
+  @override
+  String get settingsCatItemScopesTitle => 'Setting scopes';
+
+  @override
+  String get settingsCatItemScopesDesc => 'Account, this device or workspace';
+
+  @override
+  String get settingsCatGroupCalendarTitle => 'Calendar';
+
+  @override
+  String get settingsCatGroupCalendarDesc =>
+      'View style, duration, reminders, Google Calendar';
+
+  @override
+  String get settingsCatItemCalTitle => 'Calendar settings';
+
+  @override
+  String get settingsCatItemCalDesc =>
+      'View style, duration, reminders, working hours';
+
+  @override
+  String get settingsCatItemGcalTitle => 'Google Calendar';
+
+  @override
+  String get settingsCatItemGcalDesc => 'Only you can see it';
+
+  @override
+  String get settingsCatGroupDataTitle => 'Data and offline';
+
+  @override
+  String get settingsCatGroupDataDesc =>
+      'Storage, preload, Wi-Fi only, sync status';
+
+  @override
+  String get settingsCatItemStorageTitle => 'Storage on device';
+
+  @override
+  String get settingsCatItemStorageDesc => 'Data saved on this device';
+
+  @override
+  String get settingsCatItemOfflineTitle => 'Preload for offline use';
+
+  @override
+  String get settingsCatItemOfflineDesc =>
+      'Choose workspaces and calendar months';
+
+  @override
+  String get settingsCatItemSyncTitle => 'Sync and data saver';
+
+  @override
+  String get settingsCatItemSyncDesc => 'Wi-Fi only, mobile data saver';
+
+  @override
+  String get settingsCatItemOfflineActionsTitle => 'Needs a connection?';
+
+  @override
+  String get settingsCatItemOfflineActionsDesc => 'Which actions work offline';
+
+  @override
+  String get settingsCatItemLogTitle => 'Settings log';
+
+  @override
+  String get settingsCatItemLogDesc => 'What changed, when, undo';
+
+  @override
+  String get settingsCatItemSyncStatusTitle => 'Sync status';
+
+  @override
+  String get settingsCatItemSyncStatusDesc => 'Queue, conflicts';
+
+  @override
+  String get settingsCatGroupPlanTitle => 'Plan';
+
+  @override
+  String get settingsCatGroupPlanDesc =>
+      'Current plan, limits, upgrade, restore';
+
+  @override
+  String get settingsCatItemPlanTitle => 'Plan';
+
+  @override
+  String get settingsCatItemPlanDesc => 'Free · pending G1';
+
+  @override
+  String get settingsCatGroupPrivacyTitle => 'Privacy';
+
+  @override
+  String get settingsCatGroupPrivacyDesc =>
+      'Analytics consent, policy, review the intro, my data';
+
+  @override
+  String get settingsCatItemPrivacyTitle => 'Privacy and my data';
+
+  @override
+  String get settingsCatItemPrivacyDesc => 'View, download or delete your data';
+
+  @override
+  String get settingsCatItemUsageTitle => 'Share usage data';
+
+  @override
+  String get settingsCatItemLegalTitle => 'Policies and terms';
+
+  @override
+  String get settingsCatGroupHelpTitle => 'Support';
+
+  @override
+  String get settingsCatGroupHelpDesc =>
+      'Contact, app version, terms, what\'s new, report abuse';
+
+  @override
+  String get settingsCatItemHelpTitle => 'Help';
+
+  @override
+  String get settingsCatItemHelpDesc => 'FAQ, contact support';
+
+  @override
+  String get settingsCatItemImeLabTitle => 'Try typing Vietnamese and Japanese';
+
+  @override
+  String get settingsCatItemImeLabDesc =>
+      'Test the input method when writing notes';
+
+  @override
+  String get settingsCatItemMergeLabTitle => 'Try offline edits and merging';
+
+  @override
+  String get settingsCatItemMergeLabDesc =>
+      'Two people edit while offline, merge when online';
+
+  @override
+  String get settingsCatItemDayDoneTitle => 'Try completing a task';
+
+  @override
+  String get settingsCatItemDayDoneDesc =>
+      'Tick in the calendar and in a note; the other follows right away';
+
+  @override
+  String get settingsCatItemAboutTitle => 'About the app and version';
+
+  @override
+  String get settingsCatItemWhatsnewTitle => 'What\'s new';
+
+  @override
+  String get settingsCatItemWhatsnewDesc => 'Release notes';
+
+  @override
+  String get settingsCatItemReportTitle => 'Report abusive content';
+
+  @override
+  String get settingsMoreValueSystem => 'Match device';
 }

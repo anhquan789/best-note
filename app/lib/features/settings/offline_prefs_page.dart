@@ -11,9 +11,9 @@ import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
 import '../../data/settings/offline_prefs.dart';
 import '../../data/settings/setting_scopes.dart';
-import 'settings_more_strings.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SET-OFFLINE (Gói WP-15) — "Dùng khi không có mạng": chọn không gian giữ sẵn trên máy và số tháng lịch. Cài đặt của MÁY này.
 /// Ngoại tuyến vẫn chọn được; việc tải xuống chờ có mạng. TODO(M1): tải thật theo lựa chọn này.
@@ -33,21 +33,21 @@ class OfflinePrefsPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: SettingsMoreStrings.offlineTitle,
+        title: context.l10n.settingsMoreOfflineTitle,
         children: [
           Text(
-            SettingsMoreStrings.offlineLead,
+            context.l10n.settingsMoreOfflineLead,
             style: ts(t.ink2, AppTokens.tBody, h: 1.5),
           ),
           if (offline)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: AppTokens.s3),
               child: KeyedSubtree(
                 key: Key('offline-wait-note'),
                 child: NoteBox(
                   tone: NoteTone.warn,
                   icon: 'cloud_off',
-                  text: SettingsMoreStrings.offlineWait,
+                  text: context.l10n.settingsMoreOfflineWait,
                 ),
               ),
             ),
@@ -56,12 +56,12 @@ class OfflinePrefsPage extends ConsumerWidget {
             liveRegion: true,
             child: Text(
               chosen == 0
-                  ? SettingsMoreStrings.offlineNone
-                  : SettingsMoreStrings.offlineSummary(chosen, prefs.months),
+                  ? context.l10n.settingsMoreOfflineNone
+                  : context.l10n.settingsMoreOfflineSummary(chosen, prefs.months),
               style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800),
             ),
           ),
-          const SmHead(SettingsMoreStrings.offlineWorkspacesHead),
+          SmHead(context.l10n.settingsMoreOfflineWorkspacesHead),
           if (all != null)
             SmCard(
               children: [
@@ -78,15 +78,15 @@ class OfflinePrefsPage extends ConsumerWidget {
           else if (list.isLoading)
             const SizedBox.shrink()
           else
-            const KeyedSubtree(
+            KeyedSubtree(
               key: Key('offline-no-workspaces'),
               child: StateBlock(
                 art: ToneArt(icon: 'cloud_off', tone: NoteTone.neutral),
-                title: SettingsMoreStrings.offlineNoList,
-                text: SettingsMoreStrings.offlineNoListText,
+                title: context.l10n.settingsMoreOfflineNoList,
+                text: context.l10n.settingsMoreOfflineNoListText,
               ),
             ),
-          const SmHead(SettingsMoreStrings.offlineMonthsHead),
+          SmHead(context.l10n.settingsMoreOfflineMonthsHead),
           Wrap(
             spacing: AppTokens.s2,
             runSpacing: AppTokens.s2,
@@ -95,7 +95,7 @@ class OfflinePrefsPage extends ConsumerWidget {
                 KeyedSubtree(
                   key: Key('offline-months-$m'),
                   child: SmChoice(
-                    label: SettingsMoreStrings.months(m),
+                    label: context.l10n.settingsMoreMonths(m),
                     selected: prefs.months == m,
                     onTap: () => n.setOfflineMonths(m),
                   ),
@@ -126,7 +126,7 @@ class OfflinePrefsPage extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                SettingsMoreStrings.offlineStorage,
+                                context.l10n.settingsMoreOfflineStorage,
                                 style: ts(
                                   t.ink,
                                   AppTokens.tBody,
@@ -134,7 +134,7 @@ class OfflinePrefsPage extends ConsumerWidget {
                                 ),
                               ),
                               Text(
-                                SettingsMoreStrings.offlineStorageSub,
+                                context.l10n.settingsMoreOfflineStorageSub,
                                 style: ts(t.ink3, AppTokens.tSm),
                               ),
                             ],
@@ -152,7 +152,7 @@ class OfflinePrefsPage extends ConsumerWidget {
           KeyedSubtree(
             key: const Key('offline-reset'),
             child: PillButton(
-              label: SettingsMoreStrings.offlineReset,
+              label: context.l10n.settingsMoreOfflineReset,
               kind: BtnKind.dangerSoft,
               onTap: () {
                 n.reset(defOfflineMonths);

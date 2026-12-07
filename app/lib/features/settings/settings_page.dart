@@ -14,6 +14,7 @@ import '../../core/widgets/state_block.dart';
 import '../../core/widgets/logout_sheet.dart';
 import 'settings_catalog.dart';
 import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-HOME — Cài đặt: tìm kiếm, cài đặt nhanh (Tối, Chữ lớn, Gói, Xuất dữ liệu), trạng thái đồng bộ, 9 nhóm có thể mở rộng
 /// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa có màn báo "sẽ có ở bước sau".
@@ -77,6 +78,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l = context.l10n;
     final role = ref.watch(currentRoleProvider);
     final signedIn = ref.watch(sessionProvider).signedIn;
     final offline = ref.watch(offlineProvider);
@@ -95,7 +97,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         : [
             for (final (g, items) in groups)
               for (final i in items)
-                if (foldText('${i.title} ${i.desc ?? ''} ${i.keywords} ${g.title}').text.contains(query)) (g, i),
+                if (foldText('${l.settingsItemTitle(i)} ${l.settingsItemDesc(i) ?? ''} ${i.keywords} ${l.settingsGroupTitle(g)}').text.contains(query)) (g, i),
           ];
 
     Widget chip(String label, String icon, VoidCallback onTap, {bool on = false}) => Semantics(
@@ -170,7 +172,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       ],
                     )
                   else
-                    _Card(children: [for (final (g, i) in results) _ItemRow(item: i, value: _value(i), path: g.title, onTap: () => _go(i))]),
+                    _Card(children: [for (final (g, i) in results) _ItemRow(item: i, value: _value(i), path: l.settingsGroupTitle(g), onTap: () => _go(i))]),
                 ] else ...[
                   const SizedBox(height: AppTokens.s4),
                   Semantics(header: true, child: Text(context.l10n.settingsQuick, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
@@ -222,8 +224,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     Semantics(header: true, child: Text(context.l10n.settingsYourAccount, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
                     const SizedBox(height: AppTokens.s2),
                     _Card(children: [
-                      _ItemRow(item: SettingsItem(id: 'signout', icon: 'logout', title: context.l10n.settingsSignOut, danger: true), onTap: () => showLogoutSheet(context)),
-                      _ItemRow(item: SettingsItem(id: 'delete-account', icon: 'trash', title: context.l10n.settingsDeleteAccount, danger: true), onTap: () => context.push('/delete/info')),
+                      _ItemRow(item: SettingsItem(id: 'signout', icon: 'logout', danger: true), title: context.l10n.settingsSignOut, onTap: () => showLogoutSheet(context)),
+                      _ItemRow(item: SettingsItem(id: 'delete-account', icon: 'trash', danger: true), title: context.l10n.settingsDeleteAccount, onTap: () => context.push('/delete/info')),
                     ]),
                   ],
                 ],
@@ -277,7 +279,7 @@ class _GroupCard extends StatelessWidget {
           Semantics(
             button: true,
             expanded: open,
-            label: '${group.title}. ${group.desc}',
+            label: '${context.l10n.settingsGroupTitle(group)}. ${context.l10n.settingsGroupDesc(group)}',
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onToggle,
@@ -289,8 +291,8 @@ class _GroupCard extends StatelessWidget {
                   const SizedBox(width: AppTokens.s3),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(group.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
-                      Text(group.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
+                      Text(context.l10n.settingsGroupTitle(group), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
+                      Text(context.l10n.settingsGroupDesc(group), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
                     ]),
                   ),
                   const SizedBox(width: AppTokens.s2),
@@ -309,18 +311,23 @@ class _GroupCard extends StatelessWidget {
 }
 
 class _ItemRow extends StatelessWidget {
-  const _ItemRow({required this.item, required this.onTap, this.value, this.path});
+  const _ItemRow({required this.item, required this.onTap, this.value, this.path, this.title});
   final SettingsItem item;
   final String? value, path;
+
+  /// Tên hiển thị cho dòng không thuộc danh mục (Đăng xuất, Xóa tài khoản); dòng của danh mục lấy tên từ ARB.
+  final String? title;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l = context.l10n;
+    final name = title ?? l.settingsItemTitle(item), desc = l.settingsItemDesc(item);
     final fg = item.danger ? t.danger : t.ink;
     return Semantics(
       button: true,
-      label: [item.title, ?value, ?item.desc].join('. '),
+      label: [name, ?value, ?desc].join('. '),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -333,8 +340,8 @@ class _ItemRow extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 if (path != null) Text(path!, style: ts(t.ink3, AppTokens.tXs, h: 1.2)),
-                Text(item.title, style: ts(fg, AppTokens.tBody, w: FontWeight.w600, h: 1.3)),
-                if (item.desc != null && path == null) Text(item.desc!, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
+                Text(name, style: ts(fg, AppTokens.tBody, w: FontWeight.w600, h: 1.3)),
+                if (desc != null && path == null) Text(desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
               ]),
             ),
             if (value != null) Padding(padding: const EdgeInsets.only(left: AppTokens.s2), child: Text(value!, style: ts(t.ink2, AppTokens.tSm))),
