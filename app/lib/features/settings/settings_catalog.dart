@@ -61,6 +61,9 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'notes', icon: 'file', title: 'Ghi chú', desc: 'Cỡ chữ soạn thảo, checklist, chính tả', keywords: 'ghi chu notes soan thao editor co chu giãn dong checklist chinh ta spell thu muc mac dinh', route: '/settings/notes'),
     SettingsItem(id: 'gestures', icon: 'sparkle', title: 'Cử chỉ và phản hồi', desc: 'Vuốt, nhấn giữ, rung, âm thanh', keywords: 'cu chi gesture vuot swipe nhan giu long press rung haptic am thanh sound nut fab', route: '/settings/gestures'),
     SettingsItem(id: 'shortcuts', icon: 'settings', title: 'Phím tắt iPad', desc: 'Dành cho bàn phím rời', keywords: 'phim tat shortcut ban phim keyboard ipad command', route: '/settings/shortcuts'),
+    SettingsItem(id: 'studio', icon: 'sparkle', title: 'Studio giao diện', desc: 'Màu nhấn, mật độ, bo góc, vùng chạm', keywords: 'studio giao dien personalize ca nhan hoa mau nhan accent mat do density bo goc radius vung cham touch tay thuan', route: '/settings/studio'),
+    SettingsItem(id: 'quick', icon: 'settings', title: 'Cài đặt nhanh', desc: 'Bật/tắt nhanh các mục hay dùng', keywords: 'cai dat nhanh quick toi dark chu lon tiet kiem du lieu rung', route: '/settings/quick'),
+    SettingsItem(id: 'setup', icon: 'check', title: 'Tùy chỉnh lần đầu', desc: 'Ngôn ngữ, giao diện, cỡ chữ', keywords: 'tuy chinh lan dau setup onboarding thiet lap ban dau', route: '/settings/setup'),
     SettingsItem(id: 'region', icon: 'clock', title: 'Ngôn ngữ và khu vực', keywords: 'khu vuc region dinh dang ngay date format 24 gio 12 gio ngay dau tuan thu hai chu nhat mui gio time zone', route: '/settings/region'),
     SettingsItem(id: 'layout', icon: 'grid', title: 'Bố cục và xoay màn hình', desc: 'Cỡ cửa sổ, thanh điều hướng 3 hay 4 mục', keywords: 'bo cuc layout xoay man hinh rotate landscape ngang thanh dieu huong navigation tablet may bang compact medium expanded', route: '/settings/layout'),
     SettingsItem(id: 'scopes', icon: 'settings', title: 'Phạm vi cài đặt', desc: 'Tài khoản, Máy này hay Không gian', keywords: 'pham vi cai dat scope may nay tai khoan khong gian dat lai reset mac dinh', route: '/settings/scopes'),
@@ -74,6 +77,7 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(id: 'offline', icon: 'cloud', title: 'Tải sẵn để dùng ngoại tuyến', desc: 'Chọn không gian và số tháng lịch', keywords: 'ngoai tuyen offline tai truoc download preload', route: '/settings/offline'),
     SettingsItem(id: 'sync', icon: 'cloud_sync', title: 'Đồng bộ và tiết kiệm dữ liệu', desc: 'Chỉ Wi-Fi, tiết kiệm dữ liệu di động', keywords: 'dong bo sync wifi tiet kiem du lieu low data', route: '/settings/sync'),
     SettingsItem(id: 'offline-actions', icon: 'cloud_off', title: 'Cần mạng hay không?', desc: 'Thao tác nào làm được khi ngoại tuyến', keywords: 'can mang ngoai tuyen offline thao tac network khong co mang', route: '/settings/offline-actions'),
+    SettingsItem(id: 'log', icon: 'refresh', title: 'Nhật ký cài đặt', desc: 'Đã đổi gì, lúc nào, hoàn tác', keywords: 'nhat ky cai dat log lich su thay doi hoan tac dat lai mac dinh reset', route: '/settings/log'),
     SettingsItem(id: 'sync-status', icon: 'refresh', title: 'Trạng thái đồng bộ', desc: 'Hàng đợi, xung đột', keywords: 'dong bo sync trang thai status trung tam hang doi queue pending', route: '/notes/sync'),
   ]),
   SettingsGroup(id: 'plan', icon: 'star', colorIndex: 5, needsAuth: true, title: 'Gói', desc: 'Gói hiện tại, giới hạn, nâng cấp, khôi phục', items: [

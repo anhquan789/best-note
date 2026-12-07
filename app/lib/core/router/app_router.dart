@@ -75,7 +75,11 @@ import '../../features/settings/account_page.dart';
 import '../../features/settings/export_page.dart';
 import '../../features/settings/gestures_page.dart';
 import '../../features/settings/notes_prefs_page.dart';
+import '../../features/settings/quick_settings_page.dart';
+import '../../features/settings/settings_log_page.dart';
+import '../../features/settings/setup_page.dart';
 import '../../features/settings/shortcuts_page.dart';
+import '../../features/settings/studio_page.dart';
 import '../../features/settings/devices_page.dart';
 import '../../features/settings/security_page.dart';
 import '../../features/settings/report_page.dart';
@@ -288,6 +292,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'gestures', builder: (_, _) => const GesturesPage()),
                 appRoute(path: 'shortcuts', builder: (_, _) => const ShortcutsPage()),
                 appRoute(path: 'export', builder: (_, _) => const ExportPage()),
+                appRoute(path: 'log', builder: (_, _) => const SettingsLogPage()),
+                appRoute(path: 'quick', builder: (_, _) => const QuickSettingsPage()),
+                appRoute(path: 'setup', builder: (_, _) => const SetupPage()),
+                appRoute(path: 'studio', builder: (_, _) => const StudioPage()),
                 appRoute(path: 'security', builder: (_, _) => const SecurityPage()),
                 appRoute(path: 'report', builder: (_, st) => ReportPage(kind: ReportKind.values.firstWhere((k) => k.name == st.uri.queryParameters['kind'], orElse: () => ReportKind.note), contentId: st.uri.queryParameters['id'] ?? '', workspaceId: st.uri.queryParameters['ws'])),
                 appRoute(path: 'storage', builder: (_, _) => const StoragePage()),

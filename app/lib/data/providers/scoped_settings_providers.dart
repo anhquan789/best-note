@@ -3,7 +3,12 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/prefs.dart';
+import '../../core/state/app_state.dart' show clockProvider;
 import '../settings/gesture_prefs.dart';
+import '../settings/personalize_prefs.dart';
+import '../settings/settings_log.dart';
+import '../settings/setup_flow.dart';
+import 'settings_log_providers.dart';
 import '../settings/layout_class.dart';
 import '../settings/notes_prefs.dart';
 import '../settings/offline_prefs.dart';
@@ -24,6 +29,7 @@ class ScopedSettingsNotifier extends Notifier<ScopedValues> {
   }
 
   void _commit(ScopedValues v) {
+    ref.read(settingsLogProvider.notifier).add(diffScoped(state, v, ref.read(clockProvider)().toUtc()));
     state = v;
     final p = ref.read(sharedPreferencesProvider);
     if (p == null) return;
@@ -47,6 +53,17 @@ class ScopedSettingsNotifier extends Notifier<ScopedValues> {
     _commit(writeOfflinePrefs(state, OfflinePrefs(workspaceIds: p.workspaceIds, months: months)));
   }
 
+  /// Quay một dòng nhật ký về giá trị cũ (dòng che giá trị thì không đổi gì).
+  void revert(SettingsLogEntry e) => _commit(revertEntry(state, e));
+
+  /// Khôi phục lại toàn bộ giá trị (dùng cho "Hoàn tác" sau khi đặt lại).
+  void restore(ScopedValues v) => _commit(v);
+
+  void applyPresetTheme(ThemePreset p) => _commit(applyPreset(state, p));
+  void resetStudio() => _commit(resetPersonalize(state));
+  void finishSetup() => _commit(markSetupDone(state));
+  void restartSetup() => _commit(resetSetup(state));
+
   void resetNotes() => _commit(resetNotesPrefs(state));
   void resetGestures() => _commit(resetGesturePrefs(state));
   void swipe({SwipeAction? left, SwipeAction? right}) => _commit(setSwipe(state, left: left, right: right));
@@ -64,3 +81,7 @@ final navItemCountProvider = Provider<int>((ref) => normalizeNavItems(ref.watch(
 final notesPrefsProvider = Provider<NotesPrefs>((ref) => readNotesPrefs(ref.watch(scopedSettingsProvider)));
 
 final gesturePrefsProvider = Provider<GesturePrefs>((ref) => readGesturePrefs(ref.watch(scopedSettingsProvider)));
+
+final personalizeProvider = Provider<Personalize>((ref) => readPersonalize(ref.watch(scopedSettingsProvider)));
+
+final setupDoneProvider = Provider<bool>((ref) => setupDone(ref.watch(scopedSettingsProvider)));

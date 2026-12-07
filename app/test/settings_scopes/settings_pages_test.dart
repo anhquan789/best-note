@@ -38,7 +38,7 @@ Future<ProviderContainer> boot({bool offline = false, bool release = false}) asy
   return c;
 }
 
-Future<void> pumpApp(WidgetTester tester, ProviderContainer c, Widget home, {double scale = 1, bool dark = false, Size size = const Size(402, 1400)}) async {
+Future<void> pumpApp(WidgetTester tester, ProviderContainer c, Widget home, {double scale = 1, bool dark = false, Size size = const Size(402, 3200)}) async {
   win(tester, size);
   addTearDown(tester.view.reset);
   final router = GoRouter(initialLocation: '/x', routes: [
