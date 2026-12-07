@@ -4,6 +4,7 @@ import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
+import 'package:best_note/data/security/app_lock.dart' show LockTimeout;
 import 'package:best_note/data/settings/reach.dart';
 import 'package:best_note/data/settings/setting_scopes.dart';
 import 'package:best_note/features/settings/settings_catalog.dart';
@@ -96,6 +97,7 @@ void main() {
     expect(en.settingsPrefsExportLead('Kuma'), contains('Kuma'));
     expect(en.releaseNote010Item1, isNot(vi.releaseNote010Item1));
     expect(settingsKeysRan('A', 'B'), 'A — B');
+    expect((vi.settingsLockTimeoutName(LockTimeout.oneMinute), en.settingsLockTimeoutName(LockTimeout.immediately), ja.settingsLockTimeoutName(LockTimeout.fifteenMinutes)), ('Sau 1 phút', 'Immediately', '15分後'));
   });
 
   testWidgets('Cài đặt bằng tiếng Nhật', (tester) async {
