@@ -12,8 +12,8 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/providers/editor_providers.dart';
-import 'note_actions_strings.dart';
 import 'quick_note_logic.dart';
+import '../../l10n/l10n.dart';
 
 const _draftKey = 'quick.draft';
 
@@ -89,7 +89,7 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> {
   void _close() {
     _debounce?.cancel();
     _store(_ctl.text);
-    _toast(QuickStrings.closeKept);
+    _toast(context.l10n.quickCloseKept);
     _leave();
   }
 
@@ -109,19 +109,20 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> {
         _lastText = text;
         _lastId = doc.id;
       });
-      _toast(QuickStrings.doneToast, action: SnackBarAction(label: NoteActionStrings.undo, onPressed: _undoSave));
+      _toast(context.l10n.quickDoneToast, action: SnackBarAction(label: context.l10n.noteActUndo, onPressed: _undoSave));
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
-      _toast(QuickStrings.saveFailed);
+      _toast(context.l10n.quickSaveFailed);
     }
   }
 
   Future<void> _undoSave() async {
+    final l10n = context.l10n;
     try {
       await ref.read(noteDocumentsRepositoryProvider).discard(_lastId);
     } catch (_) {
-      _toast(QuickStrings.saveFailed);
+      _toast(l10n.quickSaveFailed);
       return;
     }
     if (!mounted) return;
@@ -132,7 +133,7 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> {
   void _clear() {
     final old = _ctl.text;
     _setText('');
-    _toast(QuickStrings.cleared, action: SnackBarAction(label: NoteActionStrings.undo, onPressed: () => _setText(old)));
+    _toast(context.l10n.quickCleared, action: SnackBarAction(label: context.l10n.noteActUndo, onPressed: () => _setText(old)));
   }
 
   @override
@@ -154,9 +155,9 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> {
             child: !canEdit
                 ? StateBlock(
                     art: const ToneArt(icon: 'lock', tone: NoteTone.neutral),
-                    title: QuickStrings.blockedTitle,
-                    text: QuickStrings.blockedText,
-                    actions: [PillButton(label: QuickStrings.backToList, kind: BtnKind.tonal, expand: false, onTap: _leave)],
+                    title: context.l10n.quickBlockedTitle,
+                    text: context.l10n.quickBlockedText,
+                    actions: [PillButton(label: context.l10n.quickBackToList, kind: BtnKind.tonal, expand: false, onTap: _leave)],
                   )
                 : _done
                     ? _Done(
@@ -190,20 +191,20 @@ class _Bar extends StatelessWidget {
       child: Row(children: [
         Semantics(
           button: true,
-          label: QuickStrings.close,
+          label: context.l10n.quickClose,
           excludeSemantics: true,
           child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onClose, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink)))),
         ),
-        Expanded(child: Semantics(header: true, child: Text(QuickStrings.title, style: ts(t.ink, 20, w: FontWeight.w800)))),
+        Expanded(child: Semantics(header: true, child: Text(context.l10n.quickTitle, style: ts(t.ink, 20, w: FontWeight.w800)))),
         if (onExpand != null)
           Semantics(
             button: true,
-            label: QuickStrings.expand,
+            label: context.l10n.quickExpand,
             excludeSemantics: true,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onExpand,
-              child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(QuickStrings.expand, style: ts(t.primary, 16, w: FontWeight.w700))))),
+              child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.quickExpand, style: ts(t.primary, 16, w: FontWeight.w700))))),
             ),
           ),
       ]),
@@ -222,7 +223,7 @@ class _OfflineBanner extends StatelessWidget {
       child: Row(children: [
         AppIcon.sm('cloud_off', color: t.warn),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(QuickStrings.offline, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+        Expanded(child: Text(context.l10n.quickOffline, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -257,7 +258,7 @@ class _Editor extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
                       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: t.line)),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('folder', color: t.ink2), const SizedBox(width: AppTokens.s2), Text(QuickStrings.folderChip, style: ts(t.ink2, 14, w: FontWeight.w600))]),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('folder', color: t.ink2), const SizedBox(width: AppTokens.s2), Text(context.l10n.quickFolderChip, style: ts(t.ink2, 14, w: FontWeight.w600))]),
                     ),
                   ),
                 ),
@@ -269,7 +270,7 @@ class _Editor extends StatelessWidget {
                     child: Column(children: [
                       Expanded(
                         child: Semantics(
-                          label: QuickStrings.field,
+                          label: context.l10n.quickField,
                           textField: true,
                           child: TextField(
                             key: const Key('quick-text'),
@@ -282,17 +283,17 @@ class _Editor extends StatelessWidget {
                             keyboardType: TextInputType.multiline,
                             cursorColor: t.primary,
                             style: ts(t.ink, 18, h: 1.5),
-                            decoration: InputDecoration.collapsed(hintText: QuickStrings.hint, hintStyle: ts(t.ink3, 18, h: 1.5)),
+                            decoration: InputDecoration.collapsed(hintText: context.l10n.quickHint, hintStyle: ts(t.ink3, 18, h: 1.5)),
                             onChanged: (_) => onChanged(),
                           ),
                         ),
                       ),
                       const SizedBox(height: AppTokens.s2),
                       Row(children: [
-                        Expanded(child: Text(QuickStrings.stats(s.chars, s.words), style: ts(t.ink3, 12))),
+                        Expanded(child: Text(context.l10n.quickStats(s.chars, s.words), style: ts(t.ink3, 12))),
                         Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: saved ? t.success : t.info, shape: BoxShape.circle)),
                         const SizedBox(width: AppTokens.s2),
-                        Text(saved ? QuickStrings.saved : QuickStrings.saving, style: ts(t.ink3, 12, w: FontWeight.w700)),
+                        Text(saved ? context.l10n.quickSaved : context.l10n.quickSaving, style: ts(t.ink3, 12, w: FontWeight.w700)),
                       ]),
                     ]),
                   ),
@@ -301,25 +302,25 @@ class _Editor extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(vertical: AppTokens.s3),
                   child: Row(children: [
-                    _Chip(label: QuickStrings.task, onTap: () => onInsert(QuickToken.task)),
+                    _Chip(label: context.l10n.quickTask, onTap: () => onInsert(QuickToken.task)),
                     const SizedBox(width: AppTokens.s2),
-                    _Chip(label: QuickStrings.time, icon: 'clock', onTap: () => onInsert(QuickToken.time)),
+                    _Chip(label: context.l10n.quickTime, icon: 'clock', onTap: () => onInsert(QuickToken.time)),
                     const SizedBox(width: AppTokens.s2),
-                    _Chip(label: QuickStrings.date, icon: 'calendar', onTap: () => onInsert(QuickToken.date)),
+                    _Chip(label: context.l10n.quickDate, icon: 'calendar', onTap: () => onInsert(QuickToken.date)),
                     const SizedBox(width: AppTokens.s2),
-                    _Chip(label: QuickStrings.bullet, onTap: () => onInsert(QuickToken.bullet)),
+                    _Chip(label: context.l10n.quickBullet, onTap: () => onInsert(QuickToken.bullet)),
                   ]),
                 ),
                 Row(children: [
                   Semantics(
                     button: true,
-                    label: QuickStrings.clear,
+                    label: context.l10n.quickClear,
                     excludeSemantics: true,
                     enabled: text.isNotEmpty,
                     child: PillButton(label: '', kind: BtnKind.outline, leading: 'trash', expand: false, onTap: text.isEmpty ? null : onClear),
                   ),
                   const SizedBox(width: AppTokens.s3),
-                  Expanded(child: KeyedSubtree(key: const Key('quick-save'), child: PillButton(label: QuickStrings.save, leading: 'check', height: 56, onTap: canSave ? onSave : null))),
+                  Expanded(child: KeyedSubtree(key: const Key('quick-save'), child: PillButton(label: context.l10n.quickSave, leading: 'check', height: 56, onTap: canSave ? onSave : null))),
                 ]),
               ]),
             ),
@@ -370,21 +371,21 @@ class _Done extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Container(width: 96, height: 96, decoration: BoxDecoration(color: t.successSoft, shape: BoxShape.circle), child: Center(child: AppIcon('check', size: 48, color: t.success))),
           const SizedBox(height: AppTokens.s3),
-          Semantics(header: true, child: Text(QuickStrings.doneTitle, style: ts(t.ink, 22, w: FontWeight.w800))),
+          Semantics(header: true, child: Text(context.l10n.quickDoneTitle, style: ts(t.ink, 22, w: FontWeight.w800))),
           const SizedBox(height: AppTokens.s2),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 320),
-            child: Text('${QuickStrings.savedIn(first)}${offline ? ' ${QuickStrings.syncLater}' : ''}', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+            child: Text('${context.l10n.quickSavedIn(first)}${offline ? ' ${context.l10n.quickSyncLater}' : ''}', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
           ),
           const SizedBox(height: AppTokens.s4),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 320),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              PillButton(label: QuickStrings.again, leading: 'plus', onTap: onAgain),
+              PillButton(label: context.l10n.quickAgain, leading: 'plus', onTap: onAgain),
               const SizedBox(height: AppTokens.s3),
-              PillButton(label: QuickStrings.openNote, kind: BtnKind.tonal, leading: 'edit', onTap: onOpen),
+              PillButton(label: context.l10n.quickOpenNote, kind: BtnKind.tonal, leading: 'edit', onTap: onOpen),
               const SizedBox(height: AppTokens.s3),
-              PillButton(label: QuickStrings.finish, kind: BtnKind.text, onTap: onFinish),
+              PillButton(label: context.l10n.quickFinish, kind: BtnKind.text, onTap: onFinish),
             ]),
           ),
         ]),

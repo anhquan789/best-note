@@ -5,6 +5,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../data/models/folder.dart';
 import '../../../data/models/tag.dart';
+import '../../../l10n/l10n.dart';
 
 const _lh = 1.45; // line-height 23.2/16 trong prototype
 
@@ -31,7 +32,7 @@ class NotesAppBar extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Semantics(
               button: true,
-              label: 'Chuyển không gian làm việc',
+              label: context.l10n.notesSwitchWorkspace,
               child: GestureDetector(
                 key: const Key('workspace-chip'),
                 behavior: HitTestBehavior.opaque,
@@ -67,11 +68,11 @@ class NotesAppBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppTokens.s2),
-          _IconBtn('search', 'Tìm kiếm', t.ink, onTap: () => context.push('/notes/search')),
+          _IconBtn('search', context.l10n.notesSearch, t.ink, onTap: () => context.push('/notes/search')),
           const SizedBox(width: AppTokens.s1),
-          _IconBtn('bell', 'Thông báo', t.ink, onTap: () => context.push('/notifications')),
+          _IconBtn('bell', context.l10n.notesNotifications, t.ink, onTap: () => context.push('/notifications')),
           const SizedBox(width: AppTokens.s1),
-          _IconBtn('more_v', 'Thêm', t.ink, onTap: () => _openMore(context)),
+          _IconBtn('more_v', context.l10n.notesMore, t.ink, onTap: () => _openMore(context)),
         ],
       ),
     );
@@ -90,7 +91,7 @@ Future<void> _openMore(BuildContext context) async {
     color: t.surface,
     position: RelativeRect.fromLTRB(origin.dx - 200, origin.dy, overlay.size.width - origin.dx, 0),
     items: [
-      for (final (id, icon, label) in const [('folders', 'folder', 'Thư mục'), ('tags', 'tag', 'Thẻ'), ('smart', 'filter', 'Thư mục thông minh'), ('trash', 'trash', 'Thùng rác'), ('members', 'users', 'Thành viên')])
+      for (final (id, icon, label) in [('folders', 'folder', context.l10n.notesMenuFolders), ('tags', 'tag', context.l10n.noteViewsRuleTag), ('smart', 'filter', context.l10n.noteViewsSmartTitle), ('trash', 'trash', context.l10n.notesMenuTrash), ('members', 'users', context.l10n.notesMenuMembers)])
         PopupMenuItem<String>(
           value: id,
           height: AppTokens.touch,
@@ -102,7 +103,7 @@ Future<void> _openMore(BuildContext context) async {
   if (choice == 'trash' || choice == 'folders' || choice == 'tags' || choice == 'smart') {
     context.push('/notes/$choice');
   } else {
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Màn này sẽ có ở bước sau')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.notesSoon)));
   }
 }
 
@@ -158,12 +159,12 @@ class SyncRow extends StatelessWidget {
               children: [
                 Container(width: 8, height: 8, decoration: BoxDecoration(color: offline ? t.warn : t.success, shape: BoxShape.circle)),
                 const SizedBox(width: AppTokens.s1h),
-                Text(offline ? 'Ngoại tuyến' : 'Đã đồng bộ', style: TextStyle(color: offline ? t.warn : t.success, fontSize: 12, fontWeight: FontWeight.w700, height: _lh)),
+                Text(offline ? context.l10n.notesOffline : context.l10n.notesSynced, style: TextStyle(color: offline ? t.warn : t.success, fontSize: 12, fontWeight: FontWeight.w700, height: _lh)),
               ],
             ),
           ),
           const SizedBox(width: AppTokens.s2),
-          Text('$noteCount ghi chú', style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
+          Text(context.l10n.notesCount(noteCount), style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
           const Spacer(),
           Container(
             width: 96,
@@ -171,9 +172,9 @@ class SyncRow extends StatelessWidget {
             decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
             child: Row(
               children: [
-                _SegBtn('list', 'Dạng danh sách', on: true, t: t),
+                _SegBtn('list', context.l10n.noteViewsListView, on: true, t: t),
                 const SizedBox(width: AppTokens.sHalf),
-                _SegBtn('grid', 'Dạng lưới', on: false, t: t, onTap: () => context.push('/notes/gallery')),
+                _SegBtn('grid', context.l10n.notesGridView, on: false, t: t, onTap: () => context.push('/notes/gallery')),
               ],
             ),
           ),
@@ -235,8 +236,8 @@ class FilterChips extends StatelessWidget {
       if (extraTag != null) shownTags.add(extraTag);
     }
     final chips = <Widget>[
-      _Chip(label: 'Tất cả', sel: selected == 'all', onTap: () => onSelected('all')),
-      _Chip(label: 'Đã ghim', icon: 'pin', iconColor: t.ink, sel: selected == 'pin', onTap: () => onSelected('pin')),
+      _Chip(label: context.l10n.noteViewsGroupAll, sel: selected == 'all', onTap: () => onSelected('all')),
+      _Chip(label: context.l10n.pinnedPinned, icon: 'pin', iconColor: t.ink, sel: selected == 'pin', onTap: () => onSelected('pin')),
       for (final f in folders)
         _Chip(
           label: f.name,
@@ -305,7 +306,7 @@ class _Chip extends StatelessWidget {
               if (onClear != null)
                 Semantics(
                   button: true,
-                  label: 'Bỏ lọc #$label',
+                  label: context.l10n.notesClearFilter(label),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: onClear,

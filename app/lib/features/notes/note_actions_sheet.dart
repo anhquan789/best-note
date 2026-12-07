@@ -15,13 +15,14 @@ import '../../data/providers/notes_providers.dart';
 import '../../data/providers/tags_providers.dart';
 import '../../data/providers/trash_providers.dart';
 import '../../data/repositories/note_actions_repository.dart';
-import 'note_actions_strings.dart';
+import '../../l10n/l10n.dart';
 
 enum _Act { pin, folder, tag, style, duplicate, delete }
 
 /// SCR-NOTE-ACTIONS (Gói WP-01) — bảng thao tác một ghi chú: ghim (riêng bạn, tối đa 5), chuyển thư mục, gắn thẻ, nhân đôi, xóa vào thùng rác.
 /// Quyền: ghim ai cũng dùng được; phần còn lại cần quyền sửa (bị khóa kèm giải thích cho người xem/bình luận).
 Future<void> showNoteActionsSheet(BuildContext context, WidgetRef ref, NoteItem note) async {
+  final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   final perms = NoteActionPermissions(ref.read(currentRoleProvider));
   final folders = ref.read(foldersProvider).asData?.value ?? const <Folder>[];
@@ -39,42 +40,43 @@ Future<void> showNoteActionsSheet(BuildContext context, WidgetRef ref, NoteItem 
       ref.invalidate(notesProvider);
       toast(ok, action: action);
     } on NoteActionException catch (e) {
-      toast(e.error == NoteActionError.pinLimit ? NoteActionStrings.toastPinLimit : NoteActionStrings.toastFailed);
+      toast(e.error == NoteActionError.pinLimit ? l10n.noteActToastPinLimit : l10n.noteActToastFailed);
     } catch (_) {
-      toast(NoteActionStrings.toastFailed);
+      toast(l10n.noteActToastFailed);
     }
   }
 
   switch (act) {
     case _Act.pin:
-      await run(() => note.pinned ? repo.unpin(note.id) : repo.pin(note.id), note.pinned ? NoteActionStrings.toastUnpinned : NoteActionStrings.toastPinned);
+      await run(() => note.pinned ? repo.unpin(note.id) : repo.pin(note.id), note.pinned ? l10n.noteActToastUnpinned : l10n.noteActToastPinned);
     case _Act.folder:
       final picked = await showEventSheet<String>(context, (_) => _FolderPicker(folders: folders, current: note.folderId));
       if (picked == null || picked == note.folderId) return;
       final name = folders.where((f) => f.id == picked).firstOrNull?.name ?? '';
-      await run(() => repo.moveToFolder(note.id, picked), picked.isEmpty ? NoteActionStrings.toastOutOfFolder : NoteActionStrings.toastMoved(name));
+      await run(() => repo.moveToFolder(note.id, picked), picked.isEmpty ? l10n.noteActToastOutOfFolder : l10n.noteActToastMoved(name));
     case _Act.tag:
       if (!context.mounted) return;
       final picked = await showEventSheet<List<String>>(context, (_) => _TagPicker(tags: tags, selected: note.tagIds));
       if (picked == null) return;
-      await run(() => repo.setTags(note.id, picked), NoteActionStrings.toastTags);
+      await run(() => repo.setTags(note.id, picked), l10n.noteActToastTags);
     case _Act.style:
       context.push('/notes/style/${note.id}');
     case _Act.duplicate:
-      await run(() => repo.duplicate(note.id), NoteActionStrings.toastDuplicated);
+      await run(() => repo.duplicate(note.id), context.l10n.noteActToastDuplicated);
     case _Act.delete:
       await run(
         () => repo.trash(note.id),
-        NoteActionStrings.toastTrashed,
+        context.l10n.noteActToastTrashed,
         action: SnackBarAction(
-          label: NoteActionStrings.undo,
+          label: context.l10n.noteActUndo,
           onPressed: () async {
+            final l10n = context.l10n;
             try {
               await ref.read(trashRepositoryProvider).restore(note.id);
               ref.invalidate(notesProvider);
               ref.invalidate(trashProvider);
             } catch (_) {
-              messenger.showSnackBar(const SnackBar(content: Text(NoteActionStrings.toastFailed)));
+              messenger.showSnackBar(SnackBar(content: Text(l10n.noteActToastFailed)));
             }
           },
         ),
@@ -95,13 +97,13 @@ class _ActionsSheet extends StatelessWidget {
     return SheetFrame(
       title: note.title,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _Item(k: 'act-pin', icon: 'pin', title: note.pinned ? NoteActionStrings.unpin : NoteActionStrings.pin, sub: NoteActionStrings.pinSub, enabled: perms.canPin, onTap: () => Navigator.of(context).pop(_Act.pin)),
-        _Item(k: 'act-folder', icon: 'folder', title: NoteActionStrings.moveFolder, sub: folderName.isEmpty ? NoteActionStrings.noFolder : folderName, enabled: perms.canMove, chevron: true, onTap: () => Navigator.of(context).pop(_Act.folder)),
-        _Item(k: 'act-tag', icon: 'tag', title: NoteActionStrings.addTags, sub: tagNames.isEmpty ? NoteActionStrings.noTags : tagNames.map((n) => '#$n').join(' '), enabled: perms.canTag, chevron: true, onTap: () => Navigator.of(context).pop(_Act.tag)),
-        _Item(k: 'act-style', icon: 'sparkle', title: NoteActionStrings.style, sub: NoteActionStrings.styleSub, enabled: perms.canStyle, chevron: true, onTap: () => Navigator.of(context).pop(_Act.style)),
-        _Item(k: 'act-dup', icon: 'copy', title: NoteActionStrings.duplicate, sub: NoteActionStrings.duplicateSub, enabled: perms.canDuplicate, onTap: () => Navigator.of(context).pop(_Act.duplicate)),
-        _Item(k: 'act-del', icon: 'trash', title: NoteActionStrings.delete, sub: NoteActionStrings.deleteSub, enabled: perms.canDelete, danger: true, onTap: () => Navigator.of(context).pop(_Act.delete)),
-        if (!perms.canDelete) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(NoteActionStrings.lockedHint, style: ts(t.ink3, 12, h: 1.45))),
+        _Item(k: 'act-pin', icon: 'pin', title: note.pinned ? context.l10n.noteActUnpin : context.l10n.noteActPin, sub: context.l10n.noteActPinSub, enabled: perms.canPin, onTap: () => Navigator.of(context).pop(_Act.pin)),
+        _Item(k: 'act-folder', icon: 'folder', title: context.l10n.noteActMoveFolder, sub: folderName.isEmpty ? context.l10n.noteActNoFolder : folderName, enabled: perms.canMove, chevron: true, onTap: () => Navigator.of(context).pop(_Act.folder)),
+        _Item(k: 'act-tag', icon: 'tag', title: context.l10n.noteActAddTags, sub: tagNames.isEmpty ? context.l10n.noteActNoTags : tagNames.map((n) => '#$n').join(' '), enabled: perms.canTag, chevron: true, onTap: () => Navigator.of(context).pop(_Act.tag)),
+        _Item(k: 'act-style', icon: 'sparkle', title: context.l10n.noteActStyle, sub: context.l10n.noteActStyleSub, enabled: perms.canStyle, chevron: true, onTap: () => Navigator.of(context).pop(_Act.style)),
+        _Item(k: 'act-dup', icon: 'copy', title: context.l10n.noteActDuplicate, sub: context.l10n.noteActDuplicateSub, enabled: perms.canDuplicate, onTap: () => Navigator.of(context).pop(_Act.duplicate)),
+        _Item(k: 'act-del', icon: 'trash', title: context.l10n.noteActDelete, sub: context.l10n.noteActDeleteSub, enabled: perms.canDelete, danger: true, onTap: () => Navigator.of(context).pop(_Act.delete)),
+        if (!perms.canDelete) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(context.l10n.noteActLockedHint, style: ts(t.ink3, 12, h: 1.45))),
       ]),
       actions: const SizedBox.shrink(),
     );
@@ -121,7 +123,7 @@ class _Item extends StatelessWidget {
     return Semantics(
       button: true,
       enabled: enabled,
-      label: enabled ? title : NoteActionStrings.semanticsLocked(title),
+      label: enabled ? title : context.l10n.noteActSemanticsLocked(title),
       excludeSemantics: true,
       child: GestureDetector(
         key: Key(k),
@@ -178,8 +180,8 @@ class _FolderPicker extends StatelessWidget {
           ),
         );
     return SheetFrame(
-      title: NoteActionStrings.folderTitle,
-      body: Column(children: [row('folder-none', NoteActionStrings.noFolder, ''), for (final f in folders) row('folder-${f.id}', f.name, f.id)]),
+      title: context.l10n.noteActFolderTitle,
+      body: Column(children: [row('folder-none', context.l10n.noteActNoFolder, ''), for (final f in folders) row('folder-${f.id}', f.name, f.id)]),
       actions: const SizedBox.shrink(),
     );
   }
@@ -201,7 +203,7 @@ class _TagPickerState extends State<_TagPicker> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return SheetFrame(
-      title: NoteActionStrings.tagsTitle,
+      title: context.l10n.noteActTagsTitle,
       body: Column(children: [
         for (final g in widget.tags)
           Semantics(
@@ -225,7 +227,7 @@ class _TagPickerState extends State<_TagPicker> {
             ),
           ),
       ]),
-      actions: KeyedSubtree(key: const Key('tags-done'), child: PillButton(label: NoteActionStrings.done, leading: 'check', onTap: () => Navigator.of(context).pop(_sel.toList()))),
+      actions: KeyedSubtree(key: const Key('tags-done'), child: PillButton(label: context.l10n.noteActDone, leading: 'check', onTap: () => Navigator.of(context).pop(_sel.toList()))),
     );
   }
 }

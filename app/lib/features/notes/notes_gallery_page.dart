@@ -14,7 +14,8 @@ import '../../data/notes/note_views.dart';
 import '../../data/providers/note_views_providers.dart';
 import '../../data/providers/notes_providers.dart';
 import '../../data/repositories/notes_repository.dart';
-import 'note_views_strings.dart';
+import '../../l10n/l10n.dart';
+import 'notes_l10n.dart';
 
 /// SCR-NOTE-GALLERY (Gói WP-05) — chế độ thư viện: ghi chú dạng thẻ, gom theo thời gian sửa (hoặc một danh sách khi sắp theo tên).
 /// Ghi chú khóa ẩn xem trước chỉ hiện tiêu đề và "Ghi chú đã khóa". TODO: "Ngày tạo" khi dữ liệu có ngày tạo; ảnh bìa khi có ảnh đính kèm.
@@ -29,7 +30,7 @@ class NotesGalleryPage extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Semantics(header: true, child: Text(NoteViewsStrings.sortLabel, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
+            Semantics(header: true, child: Text(context.l10n.noteViewsSortLabel, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s2),
             for (final s in GallerySort.values)
               InkWell(
@@ -42,7 +43,7 @@ class NotesGalleryPage extends ConsumerWidget {
                   constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
                   alignment: Alignment.centerLeft,
                   child: Row(children: [
-                    Expanded(child: Text(NoteViewsStrings.sortName(s), style: ts(t.ink, AppTokens.tBody, w: s == cur ? FontWeight.w800 : FontWeight.w600))),
+                    Expanded(child: Text(context.l10n.gallerySortName(s), style: ts(t.ink, AppTokens.tBody, w: s == cur ? FontWeight.w800 : FontWeight.w600))),
                     if (s == cur) AppIcon('check', color: t.primary),
                   ]),
                 ),
@@ -70,17 +71,17 @@ class NotesGalleryPage extends ConsumerWidget {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: NoteViewsStrings.back,
+                label: context.l10n.noteViewsBack,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
                   child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Semantics(header: true, child: Text(NoteViewsStrings.galleryTitle, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.noteViewsGalleryTitle, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800)))),
               Semantics(
                 button: true,
-                label: NoteViewsStrings.sortLabel,
+                label: context.l10n.noteViewsSortLabel,
                 child: GestureDetector(
                   key: const Key('gallery-sort'),
                   behavior: HitTestBehavior.opaque,
@@ -91,13 +92,13 @@ class NotesGalleryPage extends ConsumerWidget {
             ]),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
+            padding: EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
             child: Row(children: [
-              _Seg(keyName: 'gallery-view-list', icon: 'list', label: NoteViewsStrings.listView, on: false, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
-              const SizedBox(width: AppTokens.s1),
-              const _Seg(keyName: 'gallery-view-gallery', icon: 'grid', label: NoteViewsStrings.galleryView, on: true),
+              _Seg(keyName: 'gallery-view-list', icon: 'list', label: context.l10n.noteViewsListView, on: false, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
+              SizedBox(width: AppTokens.s1),
+              _Seg(keyName: 'gallery-view-gallery', icon: 'grid', label: context.l10n.noteViewsGalleryView, on: true),
               const SizedBox(width: AppTokens.s3),
-              Expanded(child: Text(NoteViewsStrings.sortedBy(sort), style: ts(t.ink3, AppTokens.tXs))),
+              Expanded(child: Text(context.l10n.gallerySortedBy(sort), style: ts(t.ink3, AppTokens.tXs))),
             ]),
           ),
           Expanded(
@@ -108,19 +109,19 @@ class NotesGalleryPage extends ConsumerWidget {
                 key: const Key('gallery-error'),
                 child: StateBlock(
                   art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-                  title: NoteViewsStrings.errorTitle,
+                  title: context.l10n.noteViewsErrorTitle,
                   text: e is NotesLoadException ? e.message : '',
-                  actions: [PillButton(label: NoteViewsStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
+                  actions: [PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
                 ),
               ),
               data: (snap) {
                 if (snap.notes.isEmpty) {
-                  return const KeyedSubtree(key: Key('gallery-empty'), child: StateBlock(art: ToneArt(icon: 'image', tone: NoteTone.neutral), title: NoteViewsStrings.emptyTitle, text: NoteViewsStrings.emptyText));
+                  return KeyedSubtree(key: Key('gallery-empty'), child: StateBlock(art: ToneArt(icon: 'image', tone: NoteTone.neutral), title: context.l10n.noteViewsEmptyTitle, text: context.l10n.noteViewsEmptyText));
                 }
                 final groups = galleryGroups(snap.notes, sort: sort, nowUtc: now, tz: tz);
                 return ListView(padding: const EdgeInsets.only(bottom: AppTokens.s8), children: [
                   for (final g in groups) ...[
-                    if (g.key != GalleryGroupKey.all) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s2), child: Semantics(header: true, child: Text(NoteViewsStrings.groupName(g.key), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)))),
+                    if (g.key != GalleryGroupKey.all) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s2), child: Semantics(header: true, child: Text(context.l10n.galleryGroupName(g.key), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)))),
                     _Grid(notes: g.notes),
                   ],
                 ]);
@@ -188,7 +189,7 @@ class _Card extends StatelessWidget {
     final hidden = cardHidesContent(note);
     return Semantics(
       button: true,
-      label: note.pinned ? NoteViewsStrings.pinned(note.title) : note.title,
+      label: note.pinned ? context.l10n.noteViewsPinned(note.title) : note.title,
       child: GestureDetector(
         key: Key('gallery-card-${note.id}'),
         behavior: HitTestBehavior.opaque,
@@ -203,7 +204,7 @@ class _Card extends StatelessWidget {
               padding: const EdgeInsets.all(AppTokens.s3),
               color: t.surface2,
               child: hidden
-                  ? Row(children: [AppIcon.sm('lock', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text(NoteViewsStrings.locked, style: ts(t.ink3, AppTokens.tXs, h: 1.4)))])
+                  ? Row(children: [AppIcon.sm('lock', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.noteViewsLocked, style: ts(t.ink3, AppTokens.tXs, h: 1.4)))])
                   : Text(note.preview, maxLines: 4, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
             ),
             Padding(

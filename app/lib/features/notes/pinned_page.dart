@@ -11,7 +11,8 @@ import '../../data/models/note.dart';
 import '../../data/providers/notes_providers.dart';
 import '../../data/repositories/note_actions_repository.dart';
 import '../../data/repositories/notes_repository.dart';
-import 'note_actions_strings.dart';
+import '../../l10n/l10n.dart';
+import 'notes_l10n.dart';
 
 /// SCR-NOTE-PINNED (Gói WP-01) — Ghim và Gần đây: dải ghim (tối đa 5, riêng của bạn), dải mở gần đây, tất cả ghi chú.
 /// Trạng thái: default, empty (chưa có ghi chú), loading, error. Ghim dùng được ở mọi vai trò.
@@ -35,16 +36,16 @@ class PinnedPage extends ConsumerWidget {
               loading: () => const SingleChildScrollView(child: NotesSkeleton()),
               error: (e, _) => StateBlock(
                 art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-                title: PinnedStrings.errorTitle,
+                title: context.l10n.pinnedErrorTitle,
                 text: e is NotesLoadException ? e.message : '',
-                actions: [PillButton(label: PinnedStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
+                actions: [PillButton(label: context.l10n.pinnedRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
               ),
               data: (snap) => snap.notes.isEmpty
                   ? StateBlock(
                       art: const ToneArt(icon: 'clock', tone: NoteTone.neutral),
-                      title: PinnedStrings.emptyTitle,
-                      text: PinnedStrings.emptyText,
-                      actions: [PillButton(label: PinnedStrings.emptyAction, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/notes'))],
+                      title: context.l10n.pinnedEmptyTitle,
+                      text: context.l10n.pinnedEmptyText,
+                      actions: [PillButton(label: context.l10n.pinnedEmptyAction, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/notes'))],
                     )
                   : _Body(notes: snap.notes),
             ),
@@ -67,7 +68,7 @@ class _Bar extends StatelessWidget {
       child: Row(children: [
         Semantics(
           button: true,
-          label: PinnedStrings.back,
+          label: context.l10n.pinnedBack,
           excludeSemantics: true,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -75,7 +76,7 @@ class _Bar extends StatelessWidget {
             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
           ),
         ),
-        Expanded(child: Semantics(header: true, child: Text(PinnedStrings.title, style: ts(t.ink, 20, w: FontWeight.w800)))),
+        Expanded(child: Semantics(header: true, child: Text(context.l10n.pinnedTitle, style: ts(t.ink, 20, w: FontWeight.w800)))),
       ]),
     );
   }
@@ -91,6 +92,7 @@ class _Body extends ConsumerWidget {
     void toast(String m, {SnackBarAction? action}) => messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(m), action: action));
+    final l10n = context.l10n;
     Future<void> apply(bool pin) async {
       await (pin ? repo.pin(n.id) : repo.unpin(n.id));
       ref.invalidate(notesProvider);
@@ -99,11 +101,11 @@ class _Body extends ConsumerWidget {
     final pin = !n.pinned;
     try {
       await apply(pin);
-      toast(pin ? PinnedStrings.toastPinned : NoteActionStrings.toastUnpinned, action: SnackBarAction(label: NoteActionStrings.undo, onPressed: () => apply(!pin)));
+      toast(pin ? l10n.pinnedToastPinned : l10n.noteActToastUnpinned, action: SnackBarAction(label: l10n.noteActUndo, onPressed: () => apply(!pin)));
     } on NoteActionException catch (e) {
-      toast(e.error == NoteActionError.pinLimit ? NoteActionStrings.toastPinLimit : NoteActionStrings.toastFailed);
+      toast(e.error == NoteActionError.pinLimit ? l10n.noteActToastPinLimit : l10n.noteActToastFailed);
     } catch (_) {
-      toast(NoteActionStrings.toastFailed);
+      toast(l10n.noteActToastFailed);
     }
   }
 
@@ -136,12 +138,12 @@ class _Body extends ConsumerWidget {
           ),
         );
     return ListView(padding: EdgeInsets.zero, children: [
-      head('pin', t.accent, PinnedStrings.pinned, cap: '${pins.length}/${NoteActionsRepository.maxPinned}', warn: full),
-      if (pins.isEmpty) Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3), child: Text(PinnedStrings.nonePinned, style: ts(t.ink3, 14))) else rail(pins, keyPrefix: 'pin'),
-      head('clock', t.ink3, PinnedStrings.recent),
+      head('pin', t.accent, context.l10n.pinnedPinned, cap: '${pins.length}/${NoteActionsRepository.maxPinned}', warn: full),
+      if (pins.isEmpty) Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3), child: Text(context.l10n.pinnedNonePinned, style: ts(t.ink3, 14))) else rail(pins, keyPrefix: 'pin'),
+      head('clock', t.ink3, context.l10n.pinnedRecent),
       rail(recent, keyPrefix: 'rec'),
-      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: Text(PinnedStrings.hint, style: ts(t.ink3, 12, h: 1.45))),
-      head('notes', t.ink3, PinnedStrings.all),
+      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: Text(context.l10n.pinnedHint, style: ts(t.ink3, 12, h: 1.45))),
+      head('notes', t.ink3, context.l10n.pinnedAll),
       Container(
         margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
         clipBehavior: Clip.antiAlias,
@@ -179,7 +181,7 @@ class _Card extends StatelessWidget {
             const SizedBox(height: AppTokens.s2),
             Semantics(
               button: true,
-              label: PinnedStrings.openLabel(note.title),
+              label: context.l10n.pinnedOpenLabel(note.title),
               excludeSemantics: true,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -200,7 +202,7 @@ class _Card extends StatelessWidget {
           child: Semantics(
             button: true,
             toggled: note.pinned,
-            label: PinnedStrings.pinLabel(note.pinned, note.title),
+            label: context.l10n.pinLabel(note.pinned, note.title),
             excludeSemantics: true,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
