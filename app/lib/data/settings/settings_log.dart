@@ -130,6 +130,8 @@ String settingLabel(String id) => switch (id) {
       'look_radius' => 'Độ bo góc',
       'look_touch' => 'Vùng chạm tối thiểu',
       'look_hand' => 'Tay thuận',
+      'look_reach' => 'Tầm với của ngón cái',
+      'look_onehand' => 'Chế độ một tay',
       'setup_done' => 'Tùy chỉnh lần đầu',
       _ => id,
     };
@@ -148,6 +150,7 @@ String settingValueLabel(String id, Object? v) {
     ('look_radius', 'soft') => 'Mềm',
     ('look_radius', 'round') => 'Tròn',
     ('look_touch', _) => '${s}dp',
+    ('look_reach', _) => '${s}dp',
     ('look_hand', 'R') => 'Tay phải',
     ('look_hand', 'L') => 'Tay trái',
     ('gest_swipe_l' || 'gest_swipe_r', 'trash') => 'Xóa',

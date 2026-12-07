@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' show Offset;
 
 import 'package:best_note/data/settings/personalize_prefs.dart';
 import 'package:best_note/data/settings/reach.dart';
@@ -80,11 +79,13 @@ void main() {
       expect(reachLayout(hand: 'R', touch: 48, oneHand: true).toolbarY, greaterThan(reachLayout(hand: 'R', touch: 48, oneHand: false).toolbarY));
     });
 
-    test('tầm với ngắn: gợi ý đưa thanh công cụ xuống; tầm với dài: không cần gợi ý', () {
-      final short = reachSuggestions(thumbDp: 300, hand: 'R', touch: 48, oneHand: false);
-      expect(short, contains(ReachSuggestion.oneHand));
-      final long = reachSuggestions(thumbDp: maxThumb, hand: 'R', touch: 48, oneHand: false);
-      expect(long, isEmpty);
+    test('thanh công cụ ở trên xa tầm với: gợi ý đưa xuống, kể cả tầm với dài nhất', () {
+      expect(reachSuggestions(thumbDp: 300, hand: 'R', touch: 48, oneHand: false), contains(ReachSuggestion.oneHand));
+      expect(reachSuggestions(thumbDp: maxThumb, hand: 'R', touch: 48, oneHand: false), contains(ReachSuggestion.oneHand));
+    });
+
+    test('đã đưa thanh công cụ xuống và tầm với đủ dài: không còn gợi ý', () {
+      expect(reachSuggestions(thumbDp: maxThumb, hand: 'R', touch: 48, oneHand: true), isEmpty);
     });
 
     test('đã bật chế độ một tay thì không gợi ý lại', () {

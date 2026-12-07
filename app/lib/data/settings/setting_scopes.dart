@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'gesture_prefs.dart';
 import 'notes_prefs.dart';
 import 'personalize_prefs.dart';
+import 'reach.dart';
 import 'setup_flow.dart';
 
 /// Mỗi cài đặt chỉ có hiệu lực ở MỘT phạm vi.
@@ -42,6 +43,7 @@ const settingDefs = [
   ...gestureDefs,
   ...personalizeDefs,
   defSetupDone,
+  ...reachDefs,
 ];
 
 String _key(SettingDef d, String? ws) {

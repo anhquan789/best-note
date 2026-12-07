@@ -6,6 +6,7 @@ import '../../core/state/prefs.dart';
 import '../../core/state/app_state.dart' show clockProvider;
 import '../settings/gesture_prefs.dart';
 import '../settings/personalize_prefs.dart';
+import '../settings/reach.dart';
 import '../settings/settings_log.dart';
 import '../settings/setup_flow.dart';
 import 'settings_log_providers.dart';
@@ -59,6 +60,12 @@ class ScopedSettingsNotifier extends Notifier<ScopedValues> {
   /// Khôi phục lại toàn bộ giá trị (dùng cho "Hoàn tác" sau khi đặt lại).
   void restore(ScopedValues v) => _commit(v);
 
+  void setOneHand(bool v) => _commit(state.set(defLookOneHand, v));
+  void saveReachResult({required String hand, required int thumbDp}) => _commit(saveReach(state, hand: hand, thumbDp: thumbDp));
+  void changeReachHand(String hand) => _commit(changeHand(state, hand));
+  void applyReachSuggestions(List<ReachSuggestion> s, {required String hand}) => _commit(applySuggestions(state, s, hand: hand));
+  void resetReachAll() => _commit(resetReach(state));
+
   void applyPresetTheme(ThemePreset p) => _commit(applyPreset(state, p));
   void resetStudio() => _commit(resetPersonalize(state));
   void finishSetup() => _commit(markSetupDone(state));
@@ -85,3 +92,5 @@ final gesturePrefsProvider = Provider<GesturePrefs>((ref) => readGesturePrefs(re
 final personalizeProvider = Provider<Personalize>((ref) => readPersonalize(ref.watch(scopedSettingsProvider)));
 
 final setupDoneProvider = Provider<bool>((ref) => setupDone(ref.watch(scopedSettingsProvider)));
+
+final reachProvider = Provider<ReachPrefs>((ref) => readReach(ref.watch(scopedSettingsProvider)));

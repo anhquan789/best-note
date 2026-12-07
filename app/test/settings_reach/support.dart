@@ -24,7 +24,7 @@ class TestRole extends CurrentRoleNotifier {
 }
 
 Future<ProviderContainer> openPage(WidgetTester tester, Widget page, {WorkspaceRole role = WorkspaceRole.owner, bool offline = false, double scale = 1, Brightness b = Brightness.light, List<Override> overrides = const [], Map<String, Object> prefs = const {}}) async {
-  tester.view.physicalSize = const Size(402, 1400);
+  tester.view.physicalSize = const Size(402, 3200);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues(prefs);
