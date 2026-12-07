@@ -16,8 +16,9 @@ import '../../data/providers/event_note_series_providers.dart' show noteDocument
 import '../../data/providers/members_providers.dart';
 import '../../data/repositories/comments_repository.dart';
 import '../../data/repositories/note_documents_repository.dart';
-import 'comments_strings.dart';
 import 'comments_widgets.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/collab_l10n.dart';
 
 /// SCR-CMT-LIST (Gói WP-07, lát 1) — bình luận của ghi chú gom theo đoạn (đúng thứ tự trong ghi chú), luồng mồ côi của đoạn đã xóa gom riêng.
 /// Lọc đang mở/đã xử lý/tất cả. Người bình luận trở lên thêm được; người xem chỉ đọc.
@@ -50,16 +51,16 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
     if (threads.isLoading && !threads.hasValue || doc.isLoading && !doc.hasValue) {
       state = const SingleChildScrollView(child: NotesSkeleton());
     } else if (err is DocumentException && err.noAccess) {
-      state = StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: CommentsStrings.noAccessTitle, text: CommentsStrings.noAccessText, actions: [PillButton(label: CommentsStrings.toNotes, kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))]);
+      state = StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: context.l10n.commentsNoAccessTitle, text: context.l10n.commentsNoAccessText, actions: [PillButton(label: context.l10n.commentsToNotes, kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))]);
     } else if (err is CommentException && err.error == CommentError.unavailable) {
-      state = StateBlock(key: const Key('cmt-unavailable'), art: AppIcon('note', size: AppTokens.s10, color: t.ink3), title: CommentsStrings.unavailableTitle, text: CommentsStrings.unavailableText);
+      state = StateBlock(key: const Key('cmt-unavailable'), art: AppIcon('note', size: AppTokens.s10, color: t.ink3), title: context.l10n.commentsUnavailableTitle, text: context.l10n.commentsUnavailableText);
     } else if (err != null) {
       state = StateBlock(
         key: const Key('cmt-error'),
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: CommentsStrings.loadError,
-        text: CommentsStrings.loadErrorText,
-        actions: [PillButton(label: CommentsStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () {
+        title: context.l10n.commentsLoadError,
+        text: context.l10n.commentsLoadErrorText,
+        actions: [PillButton(label: context.l10n.commentsRetry, kind: BtnKind.tonal, expand: false, onTap: () {
           ref.invalidate(commentThreadsProvider(widget.noteId));
           ref.invalidate(noteDocumentProvider(widget.noteId));
         })],
@@ -75,11 +76,11 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
         children: [
           Row(children: [
-            _Filter(key: const Key('cmt-filter-open'), label: CommentsStrings.filterOpen, on: _resolved == false, onTap: () => setState(() => _resolved = false)),
+            _Filter(key: const Key('cmt-filter-open'), label: context.l10n.commentsFilterOpen, on: _resolved == false, onTap: () => setState(() => _resolved = false)),
             const SizedBox(width: AppTokens.s2),
-            _Filter(key: const Key('cmt-filter-resolved'), label: CommentsStrings.filterResolved, on: _resolved == true, onTap: () => setState(() => _resolved = true)),
+            _Filter(key: const Key('cmt-filter-resolved'), label: context.l10n.commentsFilterResolved, on: _resolved == true, onTap: () => setState(() => _resolved = true)),
             const SizedBox(width: AppTokens.s2),
-            _Filter(key: const Key('cmt-filter-all'), label: CommentsStrings.filterAll, on: _resolved == null, onTap: () => setState(() => _resolved = null)),
+            _Filter(key: const Key('cmt-filter-all'), label: context.l10n.commentsFilterAll, on: _resolved == null, onTap: () => setState(() => _resolved = null)),
           ]),
           const SizedBox(height: AppTokens.s3),
           if (groups.total == 0)
@@ -88,8 +89,8 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
               child: Column(children: [
                 AppIcon('note', size: AppTokens.s10, color: t.ink3),
                 const SizedBox(height: AppTokens.s2),
-                Text(_resolved == true ? CommentsStrings.emptyResolved : CommentsStrings.emptyTitle, key: const Key('cmt-empty'), style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
-                if (_resolved != true) Text(CommentsStrings.emptyText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+                Text(_resolved == true ? context.l10n.commentsEmptyResolved : context.l10n.commentsEmptyTitle, key: const Key('cmt-empty'), style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
+                if (_resolved != true) Text(context.l10n.commentsEmptyText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
               ]),
             ),
           for (final g in groups.blocks) ...[
@@ -98,9 +99,9 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
             const SizedBox(height: AppTokens.s3),
           ],
           if (groups.orphans.isNotEmpty) ...[
-            Semantics(header: true, child: Text(CommentsStrings.orphans, key: const Key('cmt-orphans'), style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
+            Semantics(header: true, child: Text(context.l10n.commentsOrphans, key: const Key('cmt-orphans'), style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
             const SizedBox(height: AppTokens.s1),
-            Text(CommentsStrings.orphansHint, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
+            Text(context.l10n.commentsOrphansHint, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
             const SizedBox(height: AppTokens.s2),
             for (final th in groups.orphans) ...[
               QuoteCard(text: th.quote, orphan: true),
@@ -117,16 +118,16 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: CommentsStrings.title, backLabel: CommentsStrings.back, onBack: _back),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(icon: 'cloud_off', tone: NoteTone.warn, text: CommentsStrings.offline)),
+          SubpageBar(title: context.l10n.commentsTitle, backLabel: context.l10n.commentsBack, onBack: _back),
+          if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(icon: 'cloud_off', tone: NoteTone.warn, text: context.l10n.commentsOffline)),
           Expanded(child: body),
           if (state == null)
             Container(
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3),
               decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
               child: canAddComment(role)
-                  ? PillButton(key: const Key('cmt-new-open'), label: CommentsStrings.newComment, leading: 'plus', onTap: () => context.push('/notes/edit/${widget.noteId}/comments/new'))
-                  : Text(CommentsStrings.viewerHint, key: const Key('cmt-viewer-hint'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+                  ? PillButton(key: const Key('cmt-new-open'), label: context.l10n.commentsNewComment, leading: 'plus', onTap: () => context.push('/notes/edit/${widget.noteId}/comments/new'))
+                  : Text(context.l10n.commentsViewerHint, key: const Key('cmt-viewer-hint'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
             ),
         ]),
       ),
@@ -175,10 +176,10 @@ class _ThreadCard extends StatelessWidget {
     final t = context.tokens;
     final first = thread.comments.firstWhere((c) => !c.deleted, orElse: () => thread.comments.first);
     final replies = thread.comments.where((c) => !c.deleted).length - 1;
-    final author = authorName(members, first.authorId, me);
+    final author = authorName(context.l10n, members, first.authorId, me);
     return Semantics(
       button: true,
-      label: '$author, ${first.body}, ${CommentsStrings.replies(replies < 0 ? 0 : replies)}${thread.resolved ? ', ${CommentsStrings.resolvedBadge}' : ''}',
+      label: '$author, ${first.body}, ${context.l10n.commentsRepliesText(replies < 0 ? 0 : replies)}${thread.resolved ? ', ${context.l10n.commentsResolvedBadge}' : ''}',
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('cmt-thread-${thread.id}'),
@@ -196,15 +197,15 @@ class _ThreadCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
                   decoration: BoxDecoration(color: t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Text(CommentsStrings.resolvedBadge, style: ts(t.success, AppTokens.tXs, w: FontWeight.w700)),
+                  child: Text(context.l10n.commentsResolvedBadge, style: ts(t.success, AppTokens.tXs, w: FontWeight.w700)),
                 ),
               const SizedBox(width: AppTokens.s2),
               Text(commentWhen(first.createdAt, now, tz), style: ts(t.ink3, AppTokens.tXs)),
             ]),
             const SizedBox(height: AppTokens.s1),
-            Text(first.deleted ? CommentsStrings.deletedComment : first.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(first.deleted ? t.ink3 : t.ink, AppTokens.tBody, h: 1.4)),
+            Text(first.deleted ? context.l10n.commentsDeletedComment : first.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(first.deleted ? t.ink3 : t.ink, AppTokens.tBody, h: 1.4)),
             const SizedBox(height: AppTokens.s1),
-            Text(CommentsStrings.replies(replies < 0 ? 0 : replies), style: ts(t.ink3, AppTokens.tXs)),
+            Text(context.l10n.commentsRepliesText(replies < 0 ? 0 : replies), style: ts(t.ink3, AppTokens.tXs)),
           ]),
         ),
       ),

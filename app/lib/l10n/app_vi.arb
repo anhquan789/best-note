@@ -3570,5 +3570,194 @@
   },
   "logoutCancel": "Hủy",
   "skeletonCaption": "Đang hiện dữ liệu đã lưu trên máy…",
-  "skeletonLoadingNotes": "Đang tải ghi chú"
+  "skeletonLoadingNotes": "Đang tải ghi chú",
+  "commentsTitle": "Bình luận",
+  "commentsBack": "Quay lại ghi chú",
+  "commentsBackToList": "Quay lại danh sách bình luận",
+  "commentsRetry": "Thử lại",
+  "commentsOffline": "Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng",
+  "commentsUnavailableTitle": "Bình luận chưa khả dụng ở bản này",
+  "commentsUnavailableText": "Ghi chú vẫn dùng bình thường. Bình luận sẽ có khi kết nối máy chủ.",
+  "commentsLoadError": "Không tải được bình luận",
+  "commentsLoadErrorText": "Kiểm tra kết nối rồi thử lại.",
+  "commentsNoAccessTitle": "Không có quyền truy cập",
+  "commentsNoAccessText": "Bạn không có quyền xem ghi chú này nên bình luận không được hiển thị.",
+  "commentsToNotes": "Về danh sách ghi chú",
+  "commentsFilterOpen": "Đang mở",
+  "commentsFilterResolved": "Đã xử lý",
+  "commentsFilterAll": "Tất cả",
+  "commentsEmptyTitle": "Chưa có bình luận",
+  "commentsEmptyText": "Thêm bình luận vào một đoạn để góp ý đúng chỗ.",
+  "commentsEmptyResolved": "Chưa có bình luận nào đã xử lý.",
+  "commentsOrphans": "Bình luận của đoạn đã xóa",
+  "commentsOrphansHint": "Đoạn gốc đã bị xóa nhưng bình luận không mất: vẫn đọc, trả lời và xử lý được.",
+  "commentsNewComment": "Thêm bình luận",
+  "commentsViewerHint": "Bạn chỉ xem được bình luận. Người bình luận trở lên mới thêm và trả lời được.",
+  "commentsResolvedBadge": "Đã xử lý",
+  "commentsDeletedComment": "Bình luận đã xóa",
+  "commentsUnknownAuthor": "Thành viên cũ",
+  "commentsMe": "Bạn",
+  "commentsEdited": "đã sửa",
+  "commentsNewTitle": "Thêm bình luận",
+  "commentsPickBlock": "Chọn đoạn để bình luận",
+  "commentsChangeBlock": "Gắn vào đoạn khác",
+  "commentsNoBlocks": "Ghi chú chưa có đoạn nào để bình luận.",
+  "commentsEmptyBlock": "(đoạn trống)",
+  "commentsBodyHint": "Viết bình luận…",
+  "commentsSend": "Gửi bình luận",
+  "commentsSending": "Đang gửi…",
+  "commentsInvalid": "Hãy viết nội dung bình luận.",
+  "commentsFailed": "Chưa gửi được. Thử lại sau.",
+  "commentsForbidden": "Bạn không có quyền bình luận.",
+  "commentsThreadTitle": "Bình luận",
+  "commentsThreadNotFound": "Không tìm thấy luồng bình luận",
+  "commentsThreadNotFoundText": "Luồng này không còn trong ghi chú.",
+  "commentsOrphanBanner": "Đoạn gốc đã bị xóa — bình luận vẫn còn",
+  "commentsAttach": "Gắn vào đoạn khác",
+  "commentsResolve": "Đánh dấu đã xử lý",
+  "commentsReopen": "Mở lại",
+  "commentsReply": "Gửi trả lời",
+  "commentsReplyHint": "Trả lời…",
+  "commentsEdit": "Sửa",
+  "commentsDelete": "Xóa",
+  "commentsSave": "Lưu",
+  "commentsCancel": "Hủy",
+  "commentsEditTitle": "Sửa bình luận",
+  "commentsDeleteTitle": "Xóa bình luận này?",
+  "commentsDeleteText": "Bình luận được thay bằng \"Bình luận đã xóa\"; các trả lời khác vẫn còn.",
+  "attachmentTitle": "Tệp đính kèm",
+  "attachmentBack": "Quay lại",
+  "attachmentAdd": "Thêm tệp",
+  "attachmentOffline": "Ngoại tuyến — tệp mới xếp hàng, tự tải lên khi có mạng",
+  "attachmentLimits": "Tối đa 25 MB mỗi tệp · PDF, Word, Excel, PowerPoint, ảnh, văn bản.",
+  "attachmentViewOnly": "Bạn chỉ có quyền xem: xem được tệp, không thêm hay gỡ.",
+  "attachmentEmptyTitle": "Chưa có tệp đính kèm",
+  "attachmentEmptyText": "Đính kèm PDF, Word, Excel, ảnh… để cả team cùng xem (tối đa 25 MB mỗi tệp).",
+  "attachmentEmptyViewOnly": "Ghi chú này chưa có tệp đính kèm.",
+  "attachmentErrorTitle": "Chưa tải được tệp đính kèm",
+  "attachmentRetry": "Thử lại",
+  "attachmentWaiting": "Chờ mạng để tải lên",
+  "attachmentFailed": "Tải lên thất bại — ghi chú không bị ảnh hưởng",
+  "attachmentRemove": "Gỡ tệp",
+  "attachmentPickerUnavailable": "Chọn tệp chưa khả dụng trên bản này.",
+  "attachmentNoteFallback": "Ghi chú",
+  "imageTitle": "Ảnh trong ghi chú",
+  "imageLibrary": "Thư viện",
+  "imageCamera": "Chụp ảnh",
+  "imageOffline": "Ngoại tuyến — ảnh hiện trên máy bạn, người khác thấy sau khi tải lên",
+  "imageHint": "Chạm ảnh để xem toàn màn hình · nhấn đúp hoặc chụm hai ngón để phóng.",
+  "imageViewOnly": "Bạn chỉ có quyền xem: xem được ảnh nhưng không thêm hay xóa.",
+  "imageEmptyTitle": "Chưa có ảnh nào",
+  "imageEmptyText": "Thêm ảnh từ thư viện hoặc chụp mới để cả team cùng xem (tối đa 25 MB mỗi ảnh).",
+  "imageEmptyViewOnly": "Ghi chú này chưa có ảnh.",
+  "imageErrorTitle": "Chưa tải được ảnh",
+  "imagePermTitle": "Cần quyền truy cập máy ảnh và ảnh",
+  "imagePermText": "Team Notes chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên.",
+  "imageLater": "Để sau",
+  "imageOpenSettings": "Mở Cài đặt",
+  "imageSettingsHint": "Hãy bật quyền máy ảnh và ảnh trong Cài đặt hệ thống.",
+  "imagePickerUnavailable": "Chọn ảnh chưa khả dụng trên bản này.",
+  "imageDeleted": "Đã xóa ảnh khỏi ghi chú",
+  "imageClose": "Đóng",
+  "imagePrev": "Ảnh trước",
+  "imageNext": "Ảnh sau",
+  "imageZoomIn": "Phóng to",
+  "imageZoomOut": "Thu nhỏ",
+  "imageDelete": "Xóa ảnh khỏi ghi chú",
+  "commentsRepliesNone": "Chưa có trả lời",
+  "commentsReplies": "{n} trả lời",
+  "@commentsReplies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commentsResolvedBy": "Đã xử lý bởi {name}",
+  "@commentsResolvedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentCountNone": "Chưa có tệp",
+  "attachmentCount": "{n} tệp · {size}",
+  "@attachmentCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentRemoveLabel": "Gỡ tệp {name}",
+  "@attachmentRemoveLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentRetryLabel": "Thử lại tải lên {name}",
+  "@attachmentRetryLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentProblemTooLarge": "Tệp “{name}” quá lớn: tối đa 25 MB mỗi tệp.",
+  "@attachmentProblemTooLarge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentProblemTypeNotAllowed": "Loại tệp “{name}” chưa được hỗ trợ. Hãy chọn PDF, Word, Excel, PowerPoint, ảnh hoặc văn bản.",
+  "@attachmentProblemTypeNotAllowed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentProblemEmpty": "Tệp “{name}” đang trống (0 byte).",
+  "@attachmentProblemEmpty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentProblemBadName": "Tên tệp không hợp lệ. Đổi tên rồi thử lại.",
+  "imageCount": "{n} ảnh",
+  "@imageCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "imageOpen": "Xem ảnh {name}",
+  "@imageOpen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "imageNotImage": "Chỉ thêm được ảnh ở đây: “{name}” không phải ảnh.",
+  "@imageNotImage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentActionFailed": "Chưa thực hiện được. Thử lại sau.",
+  "imageDeleteFailed": "Chưa xóa được ảnh. Thử lại sau."
 }

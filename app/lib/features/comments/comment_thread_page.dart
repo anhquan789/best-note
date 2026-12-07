@@ -16,8 +16,8 @@ import '../../data/providers/comments_providers.dart';
 import '../../data/providers/event_note_series_providers.dart' show noteDocumentProvider;
 import '../../data/providers/members_providers.dart';
 import '../../data/repositories/comments_repository.dart';
-import 'comments_strings.dart';
 import 'comments_widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-CMT-THREAD (Gói WP-07, lát 1) — một luồng: đoạn được bình luận, các bình luận theo thời gian, trả lời, đánh dấu đã xử lý/mở lại, sửa/xóa bình luận của mình.
 /// Luồng mồ côi (đoạn đã xóa) vẫn đọc, trả lời, xử lý và gắn lại được. Người xem chỉ đọc.
@@ -51,7 +51,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
       await action();
       ok?.call();
     } on CommentException catch (e) {
-      if (mounted) _toast(e.error == CommentError.forbidden ? CommentsStrings.forbidden : (e.error == CommentError.invalid ? CommentsStrings.invalid : CommentsStrings.failed));
+      if (mounted) _toast(e.error == CommentError.forbidden ? context.l10n.commentsForbidden : (e.error == CommentError.invalid ? context.l10n.commentsInvalid : context.l10n.commentsFailed));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -71,14 +71,14 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Semantics(header: true, child: Text(CommentsStrings.deleteTitle, style: ts(ctx.tokens.ink, AppTokens.tXl, w: FontWeight.w800))),
+            Semantics(header: true, child: Text(context.l10n.commentsDeleteTitle, style: ts(ctx.tokens.ink, AppTokens.tXl, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s2),
-            Text(CommentsStrings.deleteText, style: ts(ctx.tokens.ink2, AppTokens.tSm, h: 1.45)),
+            Text(context.l10n.commentsDeleteText, style: ts(ctx.tokens.ink2, AppTokens.tSm, h: 1.45)),
             const SizedBox(height: AppTokens.s3),
             Row(children: [
-              Expanded(child: KeyedSubtree(key: const Key('cmt-delete-cancel'), child: PillButton(label: CommentsStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)))),
+              Expanded(child: KeyedSubtree(key: const Key('cmt-delete-cancel'), child: PillButton(label: context.l10n.commentsCancel, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)))),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: KeyedSubtree(key: const Key('cmt-delete-confirm'), child: PillButton(label: CommentsStrings.delete, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(ctx).pop(true)))),
+              Expanded(child: KeyedSubtree(key: const Key('cmt-delete-confirm'), child: PillButton(label: context.l10n.commentsDelete, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(ctx).pop(true)))),
             ]),
           ]),
         ),
@@ -103,12 +103,12 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
     if ((threads.isLoading && !threads.hasValue) || (doc.isLoading && !doc.hasValue)) {
       body = const SingleChildScrollView(child: NotesSkeleton());
     } else if (threads.hasError || doc.hasError) {
-      body = StateBlock(art: AppIcon('alert', size: AppTokens.s10, color: t.danger), title: CommentsStrings.loadError, text: CommentsStrings.loadErrorText, actions: [PillButton(label: CommentsStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () {
+      body = StateBlock(art: AppIcon('alert', size: AppTokens.s10, color: t.danger), title: context.l10n.commentsLoadError, text: context.l10n.commentsLoadErrorText, actions: [PillButton(label: context.l10n.commentsRetry, kind: BtnKind.tonal, expand: false, onTap: () {
         ref.invalidate(commentThreadsProvider(widget.noteId));
         ref.invalidate(noteDocumentProvider(widget.noteId));
       })]);
     } else if (th == null || blocks == null) {
-      body = StateBlock(key: const Key('cmt-thread-missing'), art: AppIcon('note', size: AppTokens.s10, color: t.ink3), title: CommentsStrings.threadNotFound, text: CommentsStrings.threadNotFoundText, actions: [PillButton(label: CommentsStrings.backToList, kind: BtnKind.tonal, expand: false, onTap: _back)]);
+      body = StateBlock(key: const Key('cmt-thread-missing'), art: AppIcon('note', size: AppTokens.s10, color: t.ink3), title: context.l10n.commentsThreadNotFound, text: context.l10n.commentsThreadNotFoundText, actions: [PillButton(label: context.l10n.commentsBackToList, kind: BtnKind.tonal, expand: false, onTap: _back)]);
     } else {
       final orphan = anchorOf(th, blocks) == AnchorState.orphan;
       final block = blocks.where((b) => b.id == th.blockId).firstOrNull;
@@ -116,23 +116,23 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4),
         children: [
           if (orphan) ...[
-            const NoteBox(key: Key('cmt-orphan-banner'), icon: 'trash', tone: NoteTone.warn, text: CommentsStrings.orphanBanner),
+            NoteBox(key: Key('cmt-orphan-banner'), icon: 'trash', tone: NoteTone.warn, text: context.l10n.commentsOrphanBanner),
             const SizedBox(height: AppTokens.s2),
           ],
           QuoteCard(text: block == null ? th.quote : quoteOf(block), orphan: orphan),
           if (orphan && canAddComment(role)) ...[
             const SizedBox(height: AppTokens.s2),
-            Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('cmt-attach'), label: CommentsStrings.attach, kind: BtnKind.tonal, leading: 'link', small: true, height: AppTokens.touchMin, expand: false, onTap: _busy ? null : () async {
+            Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('cmt-attach'), label: context.l10n.commentsAttach, kind: BtnKind.tonal, leading: 'link', small: true, height: AppTokens.touchMin, expand: false, onTap: _busy ? null : () async {
               final b = await pickBlock(context, blocks);
               if (b != null && mounted) await _run(() => _n.moveTo(th.id, b));
             })),
           ],
           const SizedBox(height: AppTokens.s3),
-          for (final c in th.comments) _Message(key: Key('cmt-msg-${c.id}'), comment: c, author: authorName(members, c.authorId, me), when: commentWhen(c.createdAt, now, tz), canEdit: canEditComment(role, c, me), onEdit: () => _edit(th, c), onDelete: () => _delete(th, c)),
-          if (th.resolved) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Row(children: [AppIcon.sm('check', color: t.success), const SizedBox(width: AppTokens.s2), Expanded(child: Text(CommentsStrings.resolvedBy(authorName(members, th.resolvedBy ?? '', me)), key: const Key('cmt-resolved-by'), style: ts(t.success, AppTokens.tSm, w: FontWeight.w700)))])),
+          for (final c in th.comments) _Message(key: Key('cmt-msg-${c.id}'), comment: c, author: authorName(context.l10n, members, c.authorId, me), when: commentWhen(c.createdAt, now, tz), canEdit: canEditComment(role, c, me), onEdit: () => _edit(th, c), onDelete: () => _delete(th, c)),
+          if (th.resolved) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Row(children: [AppIcon.sm('check', color: t.success), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.commentsResolvedBy(authorName(context.l10n, members, th.resolvedBy ?? '', me)), key: const Key('cmt-resolved-by'), style: ts(t.success, AppTokens.tSm, w: FontWeight.w700)))])),
           if (canResolveThread(role)) ...[
             const SizedBox(height: AppTokens.s3),
-            Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('cmt-resolve'), label: th.resolved ? CommentsStrings.reopen : CommentsStrings.resolve, kind: th.resolved ? BtnKind.outline : BtnKind.tonal, leading: th.resolved ? 'refresh' : 'check', small: true, height: AppTokens.touchMin, expand: false, onTap: _busy ? null : () => _run(() => _n.setThreadResolved(th.id, !th.resolved)))),
+            Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('cmt-resolve'), label: th.resolved ? context.l10n.commentsReopen : context.l10n.commentsResolve, kind: th.resolved ? BtnKind.outline : BtnKind.tonal, leading: th.resolved ? 'refresh' : 'check', small: true, height: AppTokens.touchMin, expand: false, onTap: _busy ? null : () => _run(() => _n.setThreadResolved(th.id, !th.resolved)))),
           ],
         ],
       );
@@ -144,8 +144,8 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: CommentsStrings.threadTitle, backLabel: CommentsStrings.backToList, onBack: _back),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(icon: 'cloud_off', tone: NoteTone.warn, text: CommentsStrings.offline)),
+          SubpageBar(title: context.l10n.commentsThreadTitle, backLabel: context.l10n.commentsBackToList, onBack: _back),
+          if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(icon: 'cloud_off', tone: NoteTone.warn, text: context.l10n.commentsOffline)),
           Expanded(child: body),
           if (th != null)
             Container(
@@ -153,11 +153,11 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
               decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
               child: canReply
                   ? Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Expanded(child: CommentField(fieldKey: const Key('cmt-reply-field'), controller: _reply, hint: CommentsStrings.replyHint, enabled: !_busy, maxLines: 4, onChanged: (_) => setState(() {}))),
+                      Expanded(child: CommentField(fieldKey: const Key('cmt-reply-field'), controller: _reply, hint: context.l10n.commentsReplyHint, enabled: !_busy, maxLines: 4, onChanged: (_) => setState(() {}))),
                       const SizedBox(width: AppTokens.s2),
                       Semantics(
                         button: true,
-                        label: CommentsStrings.reply,
+                        label: context.l10n.commentsReply,
                         excludeSemantics: true,
                         child: GestureDetector(
                           key: const Key('cmt-reply-send'),
@@ -167,7 +167,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
                         ),
                       ),
                     ])
-                  : Text(CommentsStrings.viewerHint, key: const Key('cmt-thread-viewer-hint'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+                  : Text(context.l10n.commentsViewerHint, key: const Key('cmt-thread-viewer-hint'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
             ),
         ]),
       ),
@@ -196,15 +196,15 @@ class _Message extends StatelessWidget {
             Wrap(spacing: AppTokens.s2, crossAxisAlignment: WrapCrossAlignment.center, children: [
               Text(author, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
               Text(when, style: ts(t.ink3, AppTokens.tXs)),
-              if (comment.editedAt != null && !comment.deleted) Text('· ${CommentsStrings.edited}', style: ts(t.ink3, AppTokens.tXs)),
+              if (comment.editedAt != null && !comment.deleted) Text('· ${context.l10n.commentsEdited}', style: ts(t.ink3, AppTokens.tXs)),
             ]),
             const SizedBox(height: AppTokens.sHalf),
-            Text(comment.deleted ? CommentsStrings.deletedComment : comment.body, key: Key('cmt-body-$id'), style: ts(comment.deleted ? t.ink3 : t.ink, AppTokens.tBody, h: 1.45).copyWith(fontStyle: comment.deleted ? FontStyle.italic : null)),
+            Text(comment.deleted ? context.l10n.commentsDeletedComment : comment.body, key: Key('cmt-body-$id'), style: ts(comment.deleted ? t.ink3 : t.ink, AppTokens.tBody, h: 1.45).copyWith(fontStyle: comment.deleted ? FontStyle.italic : null)),
             if (canEdit)
               Row(children: [
-                _Link(key: Key('cmt-edit-$id'), label: CommentsStrings.edit, onTap: onEdit),
+                _Link(key: Key('cmt-edit-$id'), label: context.l10n.commentsEdit, onTap: onEdit),
                 const SizedBox(width: AppTokens.s3),
-                _Link(key: Key('cmt-delete-$id'), label: CommentsStrings.delete, onTap: onDelete),
+                _Link(key: Key('cmt-delete-$id'), label: context.l10n.commentsDelete, onTap: onDelete),
               ]),
           ]),
         ),
@@ -258,14 +258,14 @@ class _EditSheetState extends State<_EditSheet> {
         child: Padding(
           padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Semantics(header: true, child: Text(CommentsStrings.editTitle, style: ts(context.tokens.ink, AppTokens.tXl, w: FontWeight.w800))),
+            Semantics(header: true, child: Text(context.l10n.commentsEditTitle, style: ts(context.tokens.ink, AppTokens.tXl, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s3),
-            CommentField(fieldKey: const Key('cmt-edit-field'), controller: _ctrl, hint: CommentsStrings.bodyHint),
+            CommentField(fieldKey: const Key('cmt-edit-field'), controller: _ctrl, hint: context.l10n.commentsBodyHint),
             const SizedBox(height: AppTokens.s3),
             Row(children: [
-              Expanded(child: KeyedSubtree(key: const Key('cmt-edit-cancel'), child: PillButton(label: CommentsStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
+              Expanded(child: KeyedSubtree(key: const Key('cmt-edit-cancel'), child: PillButton(label: context.l10n.commentsCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: KeyedSubtree(key: const Key('cmt-edit-save'), child: PillButton(label: CommentsStrings.save, leading: 'check', onTap: () => Navigator.of(context).pop(_ctrl.text)))),
+              Expanded(child: KeyedSubtree(key: const Key('cmt-edit-save'), child: PillButton(label: context.l10n.commentsSave, leading: 'check', onTap: () => Navigator.of(context).pop(_ctrl.text)))),
             ]),
           ]),
         ),

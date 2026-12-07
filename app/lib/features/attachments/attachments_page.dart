@@ -14,7 +14,8 @@ import '../../data/models/note_attachment.dart';
 import '../../data/providers/attachments_providers.dart';
 import '../../data/providers/notes_providers.dart';
 import '../../data/repositories/attachments_repository.dart';
-import 'attachments_strings.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/collab_l10n.dart';
 
 /// SCR-NOTE-ATTACH (Gói WP-02, lát 1) — Tệp đính kèm của một ghi chú: lưu cục bộ, chờ tải lên khi có mạng (chưa nối Storage).
 /// Kiểm cỡ/loại/tên khi thêm; tệp thất bại giữ lại để thử lại. Thêm/gỡ/thử lại từ editor; mọi vai trò xem được danh sách.
@@ -37,7 +38,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
   Future<void> _add() async {
     final picker = ref.read(filePickerProvider);
     if (picker == null) {
-      _toast(AttachmentStrings.pickerUnavailable);
+      _toast(context.l10n.attachmentPickerUnavailable);
       return;
     }
     final f = await picker.pickFile();
@@ -46,7 +47,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
       await ref.read(attachmentsProvider(widget.noteId).notifier).add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
       if (mounted) setState(() => _problem = null);
     } on AttachmentException catch (e) {
-      if (mounted) setState(() => _problem = AttachmentStrings.problem(e.problem, f.name));
+      if (mounted) setState(() => _problem = context.l10n.attachmentProblemText(e.problem, f.name));
     } on AttachmentDeniedException catch (e) {
       if (mounted) _toast(e.message);
     }
@@ -58,7 +59,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
     } on AttachmentDeniedException catch (e) {
       if (mounted) _toast(e.message);
     } catch (_) {
-      if (mounted) _toast('Chưa thực hiện được. Thử lại sau.');
+      if (mounted) _toast(context.l10n.attachmentActionFailed);
     }
   }
 
@@ -68,7 +69,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final att = ref.watch(attachmentsProvider(widget.noteId));
-    final title = ref.watch(notesProvider).asData?.value.notes.where((n) => n.id == widget.noteId).firstOrNull?.title ?? AttachmentStrings.noteFallback;
+    final title = ref.watch(notesProvider).asData?.value.notes.where((n) => n.id == widget.noteId).firstOrNull?.title ?? context.l10n.attachmentNoteFallback;
     final notifier = ref.read(attachmentsProvider(widget.noteId).notifier);
 
     Widget body = att.when(
@@ -76,17 +77,17 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
       loading: () => const NotesSkeleton(),
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: AttachmentStrings.errorTitle,
+        title: context.l10n.attachmentErrorTitle,
         text: '',
-        actions: [PillButton(label: AttachmentStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(attachmentsProvider(widget.noteId)))],
+        actions: [PillButton(label: context.l10n.attachmentRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(attachmentsProvider(widget.noteId)))],
       ),
       data: (list) {
         if (list.isEmpty) {
           return StateBlock(
             art: const ToneArt(icon: 'file', tone: NoteTone.neutral),
-            title: AttachmentStrings.emptyTitle,
-            text: canEdit ? AttachmentStrings.emptyText : AttachmentStrings.emptyViewOnly,
-            actions: [if (canEdit) KeyedSubtree(key: const Key('att-empty-add'), child: PillButton(label: AttachmentStrings.add, leading: 'plus', expand: false, onTap: _add))],
+            title: context.l10n.attachmentEmptyTitle,
+            text: canEdit ? context.l10n.attachmentEmptyText : context.l10n.attachmentEmptyViewOnly,
+            actions: [if (canEdit) KeyedSubtree(key: const Key('att-empty-add'), child: PillButton(label: context.l10n.attachmentAdd, leading: 'plus', expand: false, onTap: _add))],
           );
         }
         return Container(
@@ -117,9 +118,9 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
-              _IconBtn(icon: 'arrow_left', label: AttachmentStrings.back, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
-              Expanded(child: Semantics(header: true, child: Text(AttachmentStrings.title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
-              if (canEdit) KeyedSubtree(key: const Key('att-add'), child: _IconBtn(icon: 'paperclip', label: AttachmentStrings.add, onTap: _add)),
+              _IconBtn(icon: 'arrow_left', label: context.l10n.attachmentBack, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.attachmentTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+              if (canEdit) KeyedSubtree(key: const Key('att-add'), child: _IconBtn(icon: 'paperclip', label: context.l10n.attachmentAdd, onTap: _add)),
             ]),
           ),
           if (offline)
@@ -127,7 +128,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
               margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
               padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(AttachmentStrings.offline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.attachmentOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Expanded(
             child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
@@ -140,7 +141,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
-                      if (list != null) Text(AttachmentStrings.count(list.length, formatBytes(total)), style: ts(t.ink3, AppTokens.tXs)),
+                      if (list != null) Text(context.l10n.attachmentCountText(list.length, formatBytes(total)), style: ts(t.ink3, AppTokens.tXs)),
                     ]),
                   ),
                 ]),
@@ -148,10 +149,10 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
               if (_problem != null) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.warn, icon: 'alert', text: _problem!)],
               const SizedBox(height: AppTokens.s3),
               body,
-              if (canEdit && (list?.isNotEmpty ?? false)) ...[const SizedBox(height: AppTokens.s4), PillButton(label: AttachmentStrings.add, leading: 'plus', onTap: _add)],
+              if (canEdit && (list?.isNotEmpty ?? false)) ...[const SizedBox(height: AppTokens.s4), PillButton(label: context.l10n.attachmentAdd, leading: 'plus', onTap: _add)],
               const SizedBox(height: AppTokens.s4),
-              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [AppIcon.sm('info', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text(AttachmentStrings.limits, style: ts(t.ink3, AppTokens.tXs, h: 1.45)))]),
-              if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(AttachmentStrings.viewOnly, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [AppIcon.sm('info', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.attachmentLimits, style: ts(t.ink3, AppTokens.tXs, h: 1.45)))]),
+              if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.attachmentViewOnly, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
             ]),
           ),
         ]),
@@ -181,8 +182,8 @@ class _Row extends StatelessWidget {
     final size = formatBytes(a.sizeBytes);
     final (String meta, Color metaColor) = switch (a.status) {
       AttachmentStatus.uploaded => ('$size · ${a.addedBy} · ${a.addedAt.toLocal().day}/${a.addedAt.toLocal().month}', t.ink3),
-      AttachmentStatus.local => ('$size · ${AttachmentStrings.waiting}', t.warn),
-      AttachmentStatus.failed => (AttachmentStrings.failed, t.danger),
+      AttachmentStatus.local => ('$size · ${context.l10n.attachmentWaiting}', t.warn),
+      AttachmentStatus.failed => (context.l10n.attachmentFailed, t.danger),
     };
     return Container(
       key: Key('att-${a.id}'),
@@ -200,7 +201,7 @@ class _Row extends StatelessWidget {
         if (canEdit && a.status == AttachmentStatus.failed)
           Semantics(
             button: true,
-            label: AttachmentStrings.retryLabel(a.name),
+            label: context.l10n.attachmentRetryLabel(a.name),
             excludeSemantics: true,
             child: GestureDetector(
               key: Key('att-retry-${a.id}'),
@@ -212,7 +213,7 @@ class _Row extends StatelessWidget {
         if (canEdit)
           Semantics(
             button: true,
-            label: AttachmentStrings.removeLabel(a.name),
+            label: context.l10n.attachmentRemoveLabel(a.name),
             excludeSemantics: true,
             child: GestureDetector(
               key: Key('att-rm-${a.id}'),

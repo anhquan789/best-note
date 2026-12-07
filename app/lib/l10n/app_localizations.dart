@@ -13202,6 +13202,660 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đang tải ghi chú'**
   String get skeletonLoadingNotes;
+
+  /// No description provided for @commentsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get commentsTitle;
+
+  /// No description provided for @commentsBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại ghi chú'**
+  String get commentsBack;
+
+  /// No description provided for @commentsBackToList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại danh sách bình luận'**
+  String get commentsBackToList;
+
+  /// No description provided for @commentsRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get commentsRetry;
+
+  /// No description provided for @commentsOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng'**
+  String get commentsOffline;
+
+  /// No description provided for @commentsUnavailableTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận chưa khả dụng ở bản này'**
+  String get commentsUnavailableTitle;
+
+  /// No description provided for @commentsUnavailableText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú vẫn dùng bình thường. Bình luận sẽ có khi kết nối máy chủ.'**
+  String get commentsUnavailableText;
+
+  /// No description provided for @commentsLoadError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được bình luận'**
+  String get commentsLoadError;
+
+  /// No description provided for @commentsLoadErrorText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra kết nối rồi thử lại.'**
+  String get commentsLoadErrorText;
+
+  /// No description provided for @commentsNoAccessTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có quyền truy cập'**
+  String get commentsNoAccessTitle;
+
+  /// No description provided for @commentsNoAccessText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền xem ghi chú này nên bình luận không được hiển thị.'**
+  String get commentsNoAccessText;
+
+  /// No description provided for @commentsToNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về danh sách ghi chú'**
+  String get commentsToNotes;
+
+  /// No description provided for @commentsFilterOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang mở'**
+  String get commentsFilterOpen;
+
+  /// No description provided for @commentsFilterResolved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xử lý'**
+  String get commentsFilterResolved;
+
+  /// No description provided for @commentsFilterAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả'**
+  String get commentsFilterAll;
+
+  /// No description provided for @commentsEmptyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bình luận'**
+  String get commentsEmptyTitle;
+
+  /// No description provided for @commentsEmptyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm bình luận vào một đoạn để góp ý đúng chỗ.'**
+  String get commentsEmptyText;
+
+  /// No description provided for @commentsEmptyResolved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bình luận nào đã xử lý.'**
+  String get commentsEmptyResolved;
+
+  /// No description provided for @commentsOrphans.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận của đoạn đã xóa'**
+  String get commentsOrphans;
+
+  /// No description provided for @commentsOrphansHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đoạn gốc đã bị xóa nhưng bình luận không mất: vẫn đọc, trả lời và xử lý được.'**
+  String get commentsOrphansHint;
+
+  /// No description provided for @commentsNewComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm bình luận'**
+  String get commentsNewComment;
+
+  /// No description provided for @commentsViewerHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ xem được bình luận. Người bình luận trở lên mới thêm và trả lời được.'**
+  String get commentsViewerHint;
+
+  /// No description provided for @commentsResolvedBadge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xử lý'**
+  String get commentsResolvedBadge;
+
+  /// No description provided for @commentsDeletedComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận đã xóa'**
+  String get commentsDeletedComment;
+
+  /// No description provided for @commentsUnknownAuthor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên cũ'**
+  String get commentsUnknownAuthor;
+
+  /// No description provided for @commentsMe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn'**
+  String get commentsMe;
+
+  /// No description provided for @commentsEdited.
+  ///
+  /// In vi, this message translates to:
+  /// **'đã sửa'**
+  String get commentsEdited;
+
+  /// No description provided for @commentsNewTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm bình luận'**
+  String get commentsNewTitle;
+
+  /// No description provided for @commentsPickBlock.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn đoạn để bình luận'**
+  String get commentsPickBlock;
+
+  /// No description provided for @commentsChangeBlock.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gắn vào đoạn khác'**
+  String get commentsChangeBlock;
+
+  /// No description provided for @commentsNoBlocks.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú chưa có đoạn nào để bình luận.'**
+  String get commentsNoBlocks;
+
+  /// No description provided for @commentsEmptyBlock.
+  ///
+  /// In vi, this message translates to:
+  /// **'(đoạn trống)'**
+  String get commentsEmptyBlock;
+
+  /// No description provided for @commentsBodyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết bình luận…'**
+  String get commentsBodyHint;
+
+  /// No description provided for @commentsSend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi bình luận'**
+  String get commentsSend;
+
+  /// No description provided for @commentsSending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang gửi…'**
+  String get commentsSending;
+
+  /// No description provided for @commentsInvalid.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy viết nội dung bình luận.'**
+  String get commentsInvalid;
+
+  /// No description provided for @commentsFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa gửi được. Thử lại sau.'**
+  String get commentsFailed;
+
+  /// No description provided for @commentsForbidden.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền bình luận.'**
+  String get commentsForbidden;
+
+  /// No description provided for @commentsThreadTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get commentsThreadTitle;
+
+  /// No description provided for @commentsThreadNotFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy luồng bình luận'**
+  String get commentsThreadNotFound;
+
+  /// No description provided for @commentsThreadNotFoundText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Luồng này không còn trong ghi chú.'**
+  String get commentsThreadNotFoundText;
+
+  /// No description provided for @commentsOrphanBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đoạn gốc đã bị xóa — bình luận vẫn còn'**
+  String get commentsOrphanBanner;
+
+  /// No description provided for @commentsAttach.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gắn vào đoạn khác'**
+  String get commentsAttach;
+
+  /// No description provided for @commentsResolve.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đánh dấu đã xử lý'**
+  String get commentsResolve;
+
+  /// No description provided for @commentsReopen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở lại'**
+  String get commentsReopen;
+
+  /// No description provided for @commentsReply.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi trả lời'**
+  String get commentsReply;
+
+  /// No description provided for @commentsReplyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trả lời…'**
+  String get commentsReplyHint;
+
+  /// No description provided for @commentsEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa'**
+  String get commentsEdit;
+
+  /// No description provided for @commentsDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa'**
+  String get commentsDelete;
+
+  /// No description provided for @commentsSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu'**
+  String get commentsSave;
+
+  /// No description provided for @commentsCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get commentsCancel;
+
+  /// No description provided for @commentsEditTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa bình luận'**
+  String get commentsEditTitle;
+
+  /// No description provided for @commentsDeleteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa bình luận này?'**
+  String get commentsDeleteTitle;
+
+  /// No description provided for @commentsDeleteText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận được thay bằng \"Bình luận đã xóa\"; các trả lời khác vẫn còn.'**
+  String get commentsDeleteText;
+
+  /// No description provided for @attachmentTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp đính kèm'**
+  String get attachmentTitle;
+
+  /// No description provided for @attachmentBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get attachmentBack;
+
+  /// No description provided for @attachmentAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm tệp'**
+  String get attachmentAdd;
+
+  /// No description provided for @attachmentOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — tệp mới xếp hàng, tự tải lên khi có mạng'**
+  String get attachmentOffline;
+
+  /// No description provided for @attachmentLimits.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tối đa 25 MB mỗi tệp · PDF, Word, Excel, PowerPoint, ảnh, văn bản.'**
+  String get attachmentLimits;
+
+  /// No description provided for @attachmentViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem: xem được tệp, không thêm hay gỡ.'**
+  String get attachmentViewOnly;
+
+  /// No description provided for @attachmentEmptyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có tệp đính kèm'**
+  String get attachmentEmptyTitle;
+
+  /// No description provided for @attachmentEmptyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đính kèm PDF, Word, Excel, ảnh… để cả team cùng xem (tối đa 25 MB mỗi tệp).'**
+  String get attachmentEmptyText;
+
+  /// No description provided for @attachmentEmptyViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này chưa có tệp đính kèm.'**
+  String get attachmentEmptyViewOnly;
+
+  /// No description provided for @attachmentErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được tệp đính kèm'**
+  String get attachmentErrorTitle;
+
+  /// No description provided for @attachmentRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get attachmentRetry;
+
+  /// No description provided for @attachmentWaiting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ mạng để tải lên'**
+  String get attachmentWaiting;
+
+  /// No description provided for @attachmentFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải lên thất bại — ghi chú không bị ảnh hưởng'**
+  String get attachmentFailed;
+
+  /// No description provided for @attachmentRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gỡ tệp'**
+  String get attachmentRemove;
+
+  /// No description provided for @attachmentPickerUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn tệp chưa khả dụng trên bản này.'**
+  String get attachmentPickerUnavailable;
+
+  /// No description provided for @attachmentNoteFallback.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get attachmentNoteFallback;
+
+  /// No description provided for @imageTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh trong ghi chú'**
+  String get imageTitle;
+
+  /// No description provided for @imageLibrary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư viện'**
+  String get imageLibrary;
+
+  /// No description provided for @imageCamera.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chụp ảnh'**
+  String get imageCamera;
+
+  /// No description provided for @imageOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — ảnh hiện trên máy bạn, người khác thấy sau khi tải lên'**
+  String get imageOffline;
+
+  /// No description provided for @imageHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm ảnh để xem toàn màn hình · nhấn đúp hoặc chụm hai ngón để phóng.'**
+  String get imageHint;
+
+  /// No description provided for @imageViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem: xem được ảnh nhưng không thêm hay xóa.'**
+  String get imageViewOnly;
+
+  /// No description provided for @imageEmptyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có ảnh nào'**
+  String get imageEmptyTitle;
+
+  /// No description provided for @imageEmptyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm ảnh từ thư viện hoặc chụp mới để cả team cùng xem (tối đa 25 MB mỗi ảnh).'**
+  String get imageEmptyText;
+
+  /// No description provided for @imageEmptyViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này chưa có ảnh.'**
+  String get imageEmptyViewOnly;
+
+  /// No description provided for @imageErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được ảnh'**
+  String get imageErrorTitle;
+
+  /// No description provided for @imagePermTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần quyền truy cập máy ảnh và ảnh'**
+  String get imagePermTitle;
+
+  /// No description provided for @imagePermText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Team Notes chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên.'**
+  String get imagePermText;
+
+  /// No description provided for @imageLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get imageLater;
+
+  /// No description provided for @imageOpenSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở Cài đặt'**
+  String get imageOpenSettings;
+
+  /// No description provided for @imageSettingsHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy bật quyền máy ảnh và ảnh trong Cài đặt hệ thống.'**
+  String get imageSettingsHint;
+
+  /// No description provided for @imagePickerUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ảnh chưa khả dụng trên bản này.'**
+  String get imagePickerUnavailable;
+
+  /// No description provided for @imageDeleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa ảnh khỏi ghi chú'**
+  String get imageDeleted;
+
+  /// No description provided for @imageClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get imageClose;
+
+  /// No description provided for @imagePrev.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh trước'**
+  String get imagePrev;
+
+  /// No description provided for @imageNext.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh sau'**
+  String get imageNext;
+
+  /// No description provided for @imageZoomIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phóng to'**
+  String get imageZoomIn;
+
+  /// No description provided for @imageZoomOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thu nhỏ'**
+  String get imageZoomOut;
+
+  /// No description provided for @imageDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa ảnh khỏi ghi chú'**
+  String get imageDelete;
+
+  /// No description provided for @commentsRepliesNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có trả lời'**
+  String get commentsRepliesNone;
+
+  /// No description provided for @commentsReplies.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} trả lời'**
+  String commentsReplies(int n);
+
+  /// No description provided for @commentsResolvedBy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xử lý bởi {name}'**
+  String commentsResolvedBy(String name);
+
+  /// No description provided for @attachmentCountNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có tệp'**
+  String get attachmentCountNone;
+
+  /// No description provided for @attachmentCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} tệp · {size}'**
+  String attachmentCount(int n, String size);
+
+  /// No description provided for @attachmentRemoveLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gỡ tệp {name}'**
+  String attachmentRemoveLabel(String name);
+
+  /// No description provided for @attachmentRetryLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại tải lên {name}'**
+  String attachmentRetryLabel(String name);
+
+  /// No description provided for @attachmentProblemTooLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp “{name}” quá lớn: tối đa 25 MB mỗi tệp.'**
+  String attachmentProblemTooLarge(String name);
+
+  /// No description provided for @attachmentProblemTypeNotAllowed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Loại tệp “{name}” chưa được hỗ trợ. Hãy chọn PDF, Word, Excel, PowerPoint, ảnh hoặc văn bản.'**
+  String attachmentProblemTypeNotAllowed(String name);
+
+  /// No description provided for @attachmentProblemEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp “{name}” đang trống (0 byte).'**
+  String attachmentProblemEmpty(String name);
+
+  /// No description provided for @attachmentProblemBadName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên tệp không hợp lệ. Đổi tên rồi thử lại.'**
+  String get attachmentProblemBadName;
+
+  /// No description provided for @imageCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ảnh'**
+  String imageCount(int n);
+
+  /// No description provided for @imageOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem ảnh {name}'**
+  String imageOpen(String name);
+
+  /// No description provided for @imageNotImage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ thêm được ảnh ở đây: “{name}” không phải ảnh.'**
+  String imageNotImage(String name);
+
+  /// No description provided for @attachmentActionFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa thực hiện được. Thử lại sau.'**
+  String get attachmentActionFailed;
+
+  /// No description provided for @imageDeleteFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xóa được ảnh. Thử lại sau.'**
+  String get imageDeleteFailed;
 }
 
 class _AppLocalizationsDelegate
