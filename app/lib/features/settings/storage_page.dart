@@ -7,8 +7,8 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/storage_providers.dart';
 import '../../data/storage/local_storage_usage.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SET-STORAGE — dung lượng DB trên máy và số bản ghi theo loại.
 /// Chưa có ảnh, tệp đính kèm, bộ nhớ đệm nên chưa có nút xóa hay tự dọn.
@@ -45,40 +45,40 @@ class StoragePage extends ConsumerWidget {
             padding: const EdgeInsets.all(AppTokens.s4),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(SettingsStrings.storageTotal, style: ts(t.ink3, AppTokens.tSm)),
+              Text(context.l10n.settingsStorageTotal, style: ts(t.ink3, AppTokens.tSm)),
               const SizedBox(height: AppTokens.s1),
               Text(formatBytes(u.dbBytes), key: const Key('storage-total'), style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800)),
             ]),
           ),
-          head(SettingsStrings.storageKinds),
+          head(context.l10n.settingsStorageKinds),
           Container(
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
             child: Column(children: [
-              row('notes', 'note', SettingsStrings.storageNotes, u.notes),
+              row('notes', 'note', context.l10n.settingsStorageNotes, u.notes),
               Divider(height: 1, color: t.line),
-              row('trashed', 'trash', SettingsStrings.storageTrashed, u.trashedNotes),
+              row('trashed', 'trash', context.l10n.settingsStorageTrashed, u.trashedNotes),
               Divider(height: 1, color: t.line),
-              row('events', 'calendar', SettingsStrings.storageEvents, u.events),
+              row('events', 'calendar', context.l10n.settingsStorageEvents, u.events),
               Divider(height: 1, color: t.line),
-              row('tasks', 'checklist', SettingsStrings.storageTasks, u.tasks),
+              row('tasks', 'checklist', context.l10n.settingsStorageTasks, u.tasks),
               Divider(height: 1, color: t.line),
-              row('pending', 'cloud_sync', SettingsStrings.storagePending, u.pendingChanges),
+              row('pending', 'cloud_sync', context.l10n.settingsStoragePending, u.pendingChanges),
             ]),
           ),
           const SizedBox(height: AppTokens.s4),
-          const NoteBox(key: Key('storage-note-no-cache'), icon: 'info', text: SettingsStrings.storageNoCache),
+          NoteBox(key: Key('storage-note-no-cache'), icon: 'info', text: context.l10n.settingsStorageNoCache),
         ]);
 
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.storageTitle, children: [
+      child: SettingsSubpage(title: context.l10n.settingsStorageTitle, children: [
         usage.when(
           data: body,
           loading: () => const Padding(padding: EdgeInsets.symmetric(vertical: AppTokens.s8), child: Center(child: CircularProgressIndicator(key: Key('storage-loading')))),
           error: (_, _) => Column(children: [
-            const NoteBox(key: Key('storage-error'), tone: NoteTone.danger, icon: 'cloud_off', text: SettingsStrings.storageError),
+            NoteBox(key: Key('storage-error'), tone: NoteTone.danger, icon: 'cloud_off', text: context.l10n.settingsStorageError),
             const SizedBox(height: AppTokens.s3),
-            PillButton(key: const Key('storage-retry'), label: SettingsStrings.storageRetry, kind: BtnKind.tonal, onTap: () => ref.invalidate(localStorageUsageProvider)),
+            PillButton(key: const Key('storage-retry'), label: context.l10n.settingsStorageRetry, kind: BtnKind.tonal, onTap: () => ref.invalidate(localStorageUsageProvider)),
           ]),
         ),
       ]),

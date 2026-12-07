@@ -3041,4 +3041,864 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleNameViewer => 'Viewer';
+
+  @override
+  String get settingsOfflineBanner =>
+      'Offline — on-device settings still work; items that need a connection will say so';
+
+  @override
+  String get settingsClearSearch => 'Clear search';
+
+  @override
+  String get settingsSignedOutTitle => 'You\'re not signed in';
+
+  @override
+  String get settingsSignedOutText =>
+      'Only Language, Appearance, Policy and Support are available. Sign in to use all settings.';
+
+  @override
+  String get settingsSignIn => 'Sign in';
+
+  @override
+  String get settingsQuick => 'Quick settings';
+
+  @override
+  String get settingsQuickLargeText => 'Large text';
+
+  @override
+  String get settingsQuickDark => 'Dark';
+
+  @override
+  String get settingsQuickPlan => 'Plan';
+
+  @override
+  String get settingsQuickExport => 'Export data';
+
+  @override
+  String get settingsAllSettings => 'All settings';
+
+  @override
+  String get settingsSyncTitle => 'Sync';
+
+  @override
+  String get settingsSynced => 'Synced 14:32';
+
+  @override
+  String get settingsSyncOffline => 'Offline · 3 pending';
+
+  @override
+  String get settingsYourAccount => 'Your account';
+
+  @override
+  String get settingsSignOut => 'Sign out';
+
+  @override
+  String get settingsDeleteAccount => 'Delete account';
+
+  @override
+  String get settingsSoon => 'This screen is coming in a later step';
+
+  @override
+  String get settingsNoResultTitle => 'No matching settings';
+
+  @override
+  String get settingsNoResultText =>
+      'Try other words, e.g. “language”, “plan”, “dark”.';
+
+  @override
+  String get settingsOpenHelp => 'Open Help';
+
+  @override
+  String get settingsThemeSystem => 'Match system';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsVersion => '1.0.0';
+
+  @override
+  String get settingsA11yHead => 'Accessibility';
+
+  @override
+  String get settingsA11yMotion => 'Reduce motion';
+
+  @override
+  String get settingsA11yMotionHint =>
+      'Turns off screen transitions and effects. Added to the device setting.';
+
+  @override
+  String get settingsA11yBold => 'Bold text';
+
+  @override
+  String get settingsA11yBoldHint =>
+      'Makes text bolder for easier reading. Added to the device setting.';
+
+  @override
+  String get settingsTextTitle => 'Text size and accessibility';
+
+  @override
+  String get settingsTextLead =>
+      'Drag to preview, release to apply across the app. This setting lives on the device and works offline.';
+
+  @override
+  String get settingsTextLabel => 'Text size';
+
+  @override
+  String get settingsTextUseSystem => 'Match system';
+
+  @override
+  String get settingsTextDefault => 'Standard';
+
+  @override
+  String get settingsTextMax => 'Max 200%';
+
+  @override
+  String get settingsTextSliderLabel => 'Text size, percent';
+
+  @override
+  String get settingsTextPreviewTitle => 'Preview a note';
+
+  @override
+  String get settingsTextTierSmall =>
+      'Smaller than standard — tighter text, more content fits.';
+
+  @override
+  String get settingsTextTierNormal => 'Close to the app\'s standard size.';
+
+  @override
+  String get settingsTextTierLarge =>
+      'Large — easier to read, some lines will wrap.';
+
+  @override
+  String get settingsTextTierHuge =>
+      'Very large — many screens will wrap and scroll longer.';
+
+  @override
+  String get settingsTextOffline =>
+      'Offline — every setting here is local and still works';
+
+  @override
+  String get settingsTextPreviewNoteTitle => 'Q4 planning meeting';
+
+  @override
+  String get settingsTextPreviewBody =>
+      'Goal: ship the beta before 12/15. 田中さん：オフラインでも使えることが最重要。';
+
+  @override
+  String get settingsTextPreviewTask => 'Finalize the beta scope with Linh';
+
+  @override
+  String get settingsTextPreviewTagA => 'planning';
+
+  @override
+  String get settingsTextPreviewTagB => '設計';
+
+  @override
+  String get settingsTextPreviewSave => 'Save draft';
+
+  @override
+  String get settingsTextPreviewShare => 'Share';
+
+  @override
+  String get settingsUsageTitle => 'Privacy';
+
+  @override
+  String get settingsUsageShare => 'Share anonymous usage data';
+
+  @override
+  String get settingsUsageShareOn =>
+      'On: only the screens you open, buttons you tap, device model and an anonymous ID are sent.';
+
+  @override
+  String get settingsUsageShareOff => 'Off: the app sends nothing.';
+
+  @override
+  String get settingsUsageCrash => 'Report crashes';
+
+  @override
+  String get settingsUsageCrashSub =>
+      'Contains no note content. Requires usage data sharing to be on.';
+
+  @override
+  String get settingsUsageHistory => 'Choice history';
+
+  @override
+  String get settingsUsageHistoryEmpty => 'You haven\'t made any choice yet.';
+
+  @override
+  String get settingsUsageMore => 'Learn more';
+
+  @override
+  String get settingsUsagePolicy => 'Privacy policy';
+
+  @override
+  String get settingsUsageFoot =>
+      'This choice applies to the device and needs no sign-in. You can change it offline and it takes effect right away.';
+
+  @override
+  String get settingsAboutName => 'Team Calendar Notes';
+
+  @override
+  String get settingsAboutVersion => 'Version';
+
+  @override
+  String get settingsWhatsNewTitle => 'What\'s new';
+
+  @override
+  String get settingsWhatsNewCurrent => 'You\'re using';
+
+  @override
+  String get settingsNotifTitle => 'Notifications';
+
+  @override
+  String get settingsNotifEvents => 'Events';
+
+  @override
+  String get settingsNotifCollab => 'Collaboration';
+
+  @override
+  String get settingsNotifQuiet => 'Quiet hours';
+
+  @override
+  String get settingsNotifInvited => 'Invited to an event';
+
+  @override
+  String get settingsNotifInvitedSub =>
+      'Event name, time in your time zone, who invited you';
+
+  @override
+  String get settingsNotifChanged => 'Event rescheduled or canceled';
+
+  @override
+  String get settingsNotifChangedSub =>
+      'Old time → new time, or a cancellation notice';
+
+  @override
+  String get settingsNotifReminder => 'Reminders before events';
+
+  @override
+  String get settingsNotifReminderSub =>
+      'Reminds you at the times you choose, even offline';
+
+  @override
+  String get settingsNotifMention => '@mentioned';
+
+  @override
+  String get settingsNotifMentionSub => 'Opens straight to the comment';
+
+  @override
+  String get settingsNotifTask => 'Assigned a task';
+
+  @override
+  String get settingsNotifTaskSub =>
+      'Who assigned it, the content and the due date';
+
+  @override
+  String get settingsNotifReply => 'Replies to your comments';
+
+  @override
+  String get settingsNotifReplySub => 'Grouped so you aren\'t disturbed';
+
+  @override
+  String get settingsNotifQuietTitle => 'No sound, no vibration';
+
+  @override
+  String get settingsNotifQuietSub => 'Notifications still go to the list';
+
+  @override
+  String get settingsNotifQuietFrom => 'From';
+
+  @override
+  String get settingsNotifQuietTo => 'To';
+
+  @override
+  String get settingsNotifFoot =>
+      'This choice is saved on this device. Once an account is connected, settings will apply to all your devices.';
+
+  @override
+  String get settingsNotifPermOn => 'On for this device';
+
+  @override
+  String get settingsNotifPermOnSub => 'You manage each type below.';
+
+  @override
+  String get settingsNotifPermOff => 'Notifications are off on this device';
+
+  @override
+  String get settingsNotifPermOffSub =>
+      'The app can\'t push notifications to the screen. You still see them in the list.';
+
+  @override
+  String get settingsNotifPermUnknown => 'Notification permission not granted';
+
+  @override
+  String get settingsNotifPermHow => 'See how to turn back on';
+
+  @override
+  String get settingsNotifPermEnable => 'Turn on notifications';
+
+  @override
+  String get settingsNotifPermGuide => '3-step guide';
+
+  @override
+  String get settingsNotifPermUnavailable =>
+      'System notifications aren\'t available in this version. Reminders are still recorded in the app.';
+
+  @override
+  String get settingsSyncLead =>
+      'Decide when the app sends and receives changes. Whatever you choose, your changes stay on the device until they can be sent: never lost.';
+
+  @override
+  String get settingsSyncWhen => 'When to sync';
+
+  @override
+  String get settingsSyncWifiOnly => 'Sync over Wi-Fi only';
+
+  @override
+  String get settingsSyncWifiOnlySub =>
+      'On mobile data, keep all changes and wait for Wi-Fi.';
+
+  @override
+  String get settingsSyncLowData => 'Save mobile data';
+
+  @override
+  String get settingsSyncLowDataSub =>
+      'Send text right away; photos and large files wait for Wi-Fi.';
+
+  @override
+  String get settingsSyncPause => 'Pause for 1 hour';
+
+  @override
+  String get settingsSyncPauseHint =>
+      'Need quiet for a while, e.g. on a phone call? Changes are still kept.';
+
+  @override
+  String get settingsSyncPausedTitle => 'Sync is paused';
+
+  @override
+  String get settingsSyncPausedSub =>
+      'Changes stay on the device and are sent when you resume.';
+
+  @override
+  String get settingsSyncResume => 'Resume now';
+
+  @override
+  String get settingsSyncRules => 'Rules in effect';
+
+  @override
+  String get settingsSyncNetWifi => 'Wi-Fi';
+
+  @override
+  String get settingsSyncNetCellular => 'Mobile data';
+
+  @override
+  String get settingsSyncNetNone => 'No connection';
+
+  @override
+  String get settingsSyncRuleWifi => 'Send and receive everything right away.';
+
+  @override
+  String get settingsSyncRuleCellularNormal =>
+      'Send and receive normally (uses mobile data).';
+
+  @override
+  String get settingsSyncRuleCellularLow =>
+      'Data saver: send text right away; photos and large files wait for Wi-Fi.';
+
+  @override
+  String get settingsSyncRuleCellularWifiOnly =>
+      'Wi-Fi only is on: keep all changes and wait for Wi-Fi.';
+
+  @override
+  String get settingsSyncRuleNone =>
+      'Keep on the device and send automatically when online.';
+
+  @override
+  String get settingsSyncRelated => 'Related';
+
+  @override
+  String get settingsSyncCenter => 'Sync center';
+
+  @override
+  String get settingsCalTitle => 'Calendar settings';
+
+  @override
+  String get settingsCalNewEvents => 'New events';
+
+  @override
+  String get settingsCalDuration => 'Default duration';
+
+  @override
+  String get settingsCalDurationHint =>
+      'Used when you quickly create an event without choosing an end time.';
+
+  @override
+  String get settingsCalDisplay => 'Display';
+
+  @override
+  String get settingsCalWeekNum => 'Show week numbers';
+
+  @override
+  String get settingsCalWeekNumHint =>
+      'Adds an ISO week-number column to the left of the month calendar.';
+
+  @override
+  String get settingsStorageTitle => 'Storage on device';
+
+  @override
+  String get settingsStorageTotal => 'Database on this device';
+
+  @override
+  String get settingsStorageKinds => 'Data types';
+
+  @override
+  String get settingsStorageNotes => 'Notes';
+
+  @override
+  String get settingsStorageTrashed => 'Notes in trash';
+
+  @override
+  String get settingsStorageEvents => 'Events';
+
+  @override
+  String get settingsStorageTasks => 'Tasks';
+
+  @override
+  String get settingsStoragePending => 'Unsynced changes';
+
+  @override
+  String get settingsStorageNoCache =>
+      'Photos, attachments and cache aren\'t in this version yet, so there\'s nothing to clear.';
+
+  @override
+  String get settingsStorageError =>
+      'Couldn\'t read storage usage. Try again later.';
+
+  @override
+  String get settingsStorageRetry => 'Try again';
+
+  @override
+  String get settingsAccountTitle => 'Account and sign-in';
+
+  @override
+  String get settingsAccountSignedOut => 'You\'re not signed in.';
+
+  @override
+  String get settingsAccountViaGoogle => 'Signed in with Google';
+
+  @override
+  String get settingsAccountViaApple => 'Signed in with Apple';
+
+  @override
+  String get settingsAccountNoPassword =>
+      'You signed in with Google or Apple, so there\'s no separate password to change.';
+
+  @override
+  String get settingsRegionTitle => 'Language and region';
+
+  @override
+  String get settingsRegionLanguage => 'Interface language';
+
+  @override
+  String get settingsRegionFirstDay => 'Week starts on';
+
+  @override
+  String get settingsRegionAuto => 'Match language';
+
+  @override
+  String get settingsRegionMonday => 'Monday';
+
+  @override
+  String get settingsRegionSunday => 'Sunday';
+
+  @override
+  String get settingsRegionSaturday => 'Saturday';
+
+  @override
+  String get settingsRegionTimeFormat => 'Time format';
+
+  @override
+  String get settingsRegionTime24 => '24-hour';
+
+  @override
+  String get settingsRegionTime12 => '12-hour';
+
+  @override
+  String get settingsRegionExample => 'Example:';
+
+  @override
+  String get settingsRegionNote =>
+      'Applies to every calendar screen (month, week, day). Events are still stored in their original time zone; changing this doesn\'t change any event\'s time.';
+
+  @override
+  String get settingsLockTitle => 'App lock';
+
+  @override
+  String get settingsLockSwitch => 'App lock';
+
+  @override
+  String get settingsLockSwitchSub =>
+      'Ask for Face ID, fingerprint or device passcode when opening the app.';
+
+  @override
+  String get settingsLockWhen => 'Lock again after';
+
+  @override
+  String get settingsLockAuthFailed =>
+      'Authentication failed. App lock wasn\'t changed.';
+
+  @override
+  String get settingsLockUnavailable =>
+      'App lock isn\'t available in this version.';
+
+  @override
+  String get settingsLockLimitsTitle => 'Know the limits';
+
+  @override
+  String get settingsAppearanceTitle => 'Appearance';
+
+  @override
+  String get settingsAppearanceLead =>
+      'Tap a card to change right away. Your choice is kept when you reopen the app.';
+
+  @override
+  String get settingsAppearanceOffline =>
+      'Offline — changing the appearance still applies right away';
+
+  @override
+  String get settingsStatusTitle =>
+      'Information isn\'t conveyed by color alone';
+
+  @override
+  String get settingsStatusSynced => 'Synced';
+
+  @override
+  String get settingsStatusOffline => 'Offline';
+
+  @override
+  String get settingsStatusError => 'Sync error';
+
+  @override
+  String get settingsStatusSyncing => 'Syncing';
+
+  @override
+  String get settingsStatusNote =>
+      'Both light and dark appearances meet a text contrast of ≥ 4.5:1 (NFR-020); statuses always come with an icon and text (NFR-022).';
+
+  @override
+  String get settingsSystemLanguage => 'Match device language';
+
+  @override
+  String get settingsReachTitle => 'Thumb reach zone';
+
+  @override
+  String get settingsReachProposal =>
+      'Proposal CS-04 · CS-03 — awaiting owner approval at G1 (GQ-33)';
+
+  @override
+  String get settingsReachHandHead =>
+      '1 · Which hand do you hold the phone with?';
+
+  @override
+  String get settingsReachHandLead =>
+      'Hold the phone as you normally do, using only your thumb. Switching hands measures again from the start.';
+
+  @override
+  String get settingsReachRight => 'Right hand';
+
+  @override
+  String get settingsReachLeft => 'Left hand';
+
+  @override
+  String get settingsReachTapHead => '2 · Tap the farthest points';
+
+  @override
+  String get settingsReachCanvasLabel =>
+      'Phone frame drawn to scale for tapping the farthest points';
+
+  @override
+  String get settingsReachUndo => 'Undo last tap';
+
+  @override
+  String get settingsReachRedo => 'Redo';
+
+  @override
+  String get settingsReachSave => 'Done, save result';
+
+  @override
+  String get settingsReachSample =>
+      'Don\'t want to measure? Use an average hand size';
+
+  @override
+  String get settingsReachPrivacy =>
+      'The result is saved only on this device. It isn\'t sent anywhere or synced to other devices.';
+
+  @override
+  String get settingsReachHintTitle =>
+      'Tap at least 3 points to see suggestions';
+
+  @override
+  String get settingsReachHintText =>
+      'Tap in different directions: near the edge, in the middle, and far up.';
+
+  @override
+  String get settingsReachResultHead => '3 · Result and suggestions';
+
+  @override
+  String get settingsReachSaved => 'Measurement saved for this device.';
+
+  @override
+  String get settingsReachSavedHint =>
+      'Using the saved result. Tap again to measure anew.';
+
+  @override
+  String get settingsReachZoneHead => 'The app\'s main controls';
+
+  @override
+  String get settingsReachToolbar => 'Toolbar';
+
+  @override
+  String get settingsReachFab => '+ button';
+
+  @override
+  String get settingsReachNav => 'Navigation bar';
+
+  @override
+  String get settingsReachSuggestHead => 'Suggestions for your hand';
+
+  @override
+  String get settingsReachSuggestOneHand =>
+      'Move the toolbar to the bottom (one-handed mode)';
+
+  @override
+  String get settingsReachNoSuggest =>
+      'All main controls are already within reach; nothing to change.';
+
+  @override
+  String get settingsReachApplyAll => 'Apply all suggestions';
+
+  @override
+  String get settingsReachStudio => 'Fine-tune in Studio';
+
+  @override
+  String get settingsReachReset => 'Use defaults (clear measurement)';
+
+  @override
+  String get settingsReachResetDone => 'Measurement cleared.';
+
+  @override
+  String get editSimImeTitle => 'Try typing Vietnamese and Japanese';
+
+  @override
+  String get editSimImeOffline =>
+      'Offline — typing works just as it does online';
+
+  @override
+  String get editSimImeLead =>
+      'Turn on Telex/VNI or 日本語 on your keyboard, tap the field and type as usual. Text being composed is underlined; the log below records each change from the input method.';
+
+  @override
+  String get editSimImeFieldLabel => 'Typing test field';
+
+  @override
+  String get editSimImeHint => 'Type here to test';
+
+  @override
+  String get editSimImeViewerOnly =>
+      'You can only view, so this field doesn\'t open the keyboard, just like in a note.';
+
+  @override
+  String get editSimImeInsert => 'Linh types in before';
+
+  @override
+  String get editSimImeInsertText => 'Linh: ';
+
+  @override
+  String get editSimImeClear => 'Clear log';
+
+  @override
+  String get editSimImeLogHead => 'Input method log';
+
+  @override
+  String get editSimImeLogEmpty => 'No events yet. Type to see.';
+
+  @override
+  String get editSimImeDone => 'Composition finished, text committed';
+
+  @override
+  String get editSimImeDeferred =>
+      'Linh\'s edit deferred because it touches the composing region';
+
+  @override
+  String get editSimImeApplied =>
+      'Linh inserted text before; the composing region is unchanged';
+
+  @override
+  String get editSimImeNote =>
+      'When a teammate edits right before or after the part you\'re composing, the underlined part stays in place and isn\'t cut or mixed with the insertion. While composing, the app doesn\'t auto-format, auto-save or split the undo step.';
+
+  @override
+  String get editSimMergeTitle => 'Try offline edits and merging';
+
+  @override
+  String get editSimMergeOffline =>
+      'Offline — changes are saved on the device and merged when you\'re online';
+
+  @override
+  String get editSimMergeLead =>
+      'Pick a scenario: you and Linh both edit a note while offline, then reconnect and the app merges block by block, losing nobody\'s text.';
+
+  @override
+  String get editSimMergeBaseHead => 'Original when you went offline';
+
+  @override
+  String get editSimMergeScenarioDiff => 'Edit two different blocks';
+
+  @override
+  String get editSimMergeScenarioSame => 'Edit the same block';
+
+  @override
+  String get editSimMergeMineHead => 'Your device';
+
+  @override
+  String get editSimMergeTheirsHead => 'Linh\'s device';
+
+  @override
+  String get editSimMergeQueue => 'Queue: 1 change waiting to merge';
+
+  @override
+  String get editSimMergeOnline => 'Online — merge';
+
+  @override
+  String get editSimMergeConflictHead => 'Both edited the same spot';
+
+  @override
+  String get editSimMergeConflictText =>
+      'Choose which version to keep for this block; choose \"Keep both\" and nothing is lost.';
+
+  @override
+  String get editSimMergeKeepMine => 'Keep mine';
+
+  @override
+  String get editSimMergeKeepTheirs => 'Keep Linh\'s';
+
+  @override
+  String get editSimMergeKeepBoth => 'Keep both';
+
+  @override
+  String get editSimMergeApply => 'Finish merge';
+
+  @override
+  String get editSimMergedHead => 'Merged version — nothing lost';
+
+  @override
+  String get editSimMergeAgain => 'Start over';
+
+  @override
+  String get editSimMergeIdle => 'Pick a scenario above to start.';
+
+  @override
+  String get editSimBlockMine => 'Yours';
+
+  @override
+  String get editSimBlockTheirs => 'Linh\'s';
+
+  @override
+  String settingsTextSourceSystem(int p) {
+    return 'Following the device text size ($p%).';
+  }
+
+  @override
+  String settingsTextSourceCustom(int p) {
+    return 'Custom size, overriding the device text size (device is set to $p%).';
+  }
+
+  @override
+  String get settingsUsageOn => 'on';
+
+  @override
+  String get settingsUsageOff => 'off';
+
+  @override
+  String settingsUsageHistoryLine(String when, String share, String crash) {
+    return '$when · sharing $share · crash reports $crash';
+  }
+
+  @override
+  String settingsCalMinutes(int m) {
+    return '$m min';
+  }
+
+  @override
+  String settingsCalHours(int h) {
+    return '$h h';
+  }
+
+  @override
+  String settingsCalHoursMinutes(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String get settingsLockLimit1 =>
+      'Only hides the app on this device; it does not encrypt data.';
+
+  @override
+  String get settingsLockLimit2 =>
+      'It doesn\'t replace your phone\'s screen lock — keep both.';
+
+  @override
+  String get settingsLockLimit3 =>
+      'Each device has its own choice; your other devices are not affected.';
+
+  @override
+  String get settingsLockLimit4 =>
+      'In the app switcher, the content is hidden.';
+
+  @override
+  String settingsReachReach(int dp, String cm) {
+    return 'Your reach: about $dp dp (≈ $cm cm)';
+  }
+
+  @override
+  String get settingsReachZoneGreen => 'green (easy)';
+
+  @override
+  String get settingsReachZoneYellow => 'yellow (a slight stretch)';
+
+  @override
+  String get settingsReachZoneRed => 'red (hard)';
+
+  @override
+  String editSimImeComposing(int a, int b) {
+    return 'Composing [$a–$b]';
+  }
+
+  @override
+  String get editSimMergedAutoNone => 'No automatic merge needed.';
+
+  @override
+  String editSimMergedAuto(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n blocks',
+      one: '1 block',
+    );
+    return 'Auto-merged $_temp0 that only one side edited.';
+  }
+
+  @override
+  String settingsAboutReport(
+    String name,
+    String label,
+    String build,
+    String platform,
+  ) {
+    return '$name $label\nBuild: $build\nPlatform: $platform';
+  }
 }

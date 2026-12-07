@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,25 +9,25 @@ import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart' show ts;
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SET-REGION — ngôn ngữ (đi tới màn Ngôn ngữ) và "Tuần bắt đầu từ" (theo ngôn ngữ / Thứ Hai / Chủ Nhật / Thứ Bảy) kèm xem trước.
 /// Chọn là áp dụng ngay cho mọi màn lịch. TODO: định dạng giờ 12/24, định dạng ngày, múi giờ, giờ làm việc của prototype.
 class RegionPage extends ConsumerWidget {
   const RegionPage({super.key});
 
-  static const _labels = {
-    FirstDayChoice.auto: SettingsStrings.regionAuto,
-    FirstDayChoice.monday: SettingsStrings.regionMonday,
-    FirstDayChoice.sunday: SettingsStrings.regionSunday,
-    FirstDayChoice.saturday: SettingsStrings.regionSaturday,
+  static Map<FirstDayChoice, String> _labels(AppLocalizations l) => {
+    FirstDayChoice.auto: l.settingsRegionAuto,
+    FirstDayChoice.monday: l.settingsRegionMonday,
+    FirstDayChoice.sunday: l.settingsRegionSunday,
+    FirstDayChoice.saturday: l.settingsRegionSaturday,
   };
 
-  static const _timeLabels = {
-    TimeFormatChoice.auto: SettingsStrings.regionAuto,
-    TimeFormatChoice.h24: SettingsStrings.regionTime24,
-    TimeFormatChoice.h12: SettingsStrings.regionTime12,
+  static Map<TimeFormatChoice, String> _timeLabels(AppLocalizations l) => {
+    TimeFormatChoice.auto: l.settingsRegionAuto,
+    TimeFormatChoice.h24: l.settingsRegionTime24,
+    TimeFormatChoice.h12: l.settingsRegionTime12,
   };
 
   @override
@@ -41,12 +42,12 @@ class RegionPage extends ConsumerWidget {
 
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.regionTitle, children: [
+      child: SettingsSubpage(title: context.l10n.settingsRegionTitle, children: [
         Container(
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Semantics(
             button: true,
-            label: SettingsStrings.regionLanguage,
+            label: context.l10n.settingsRegionLanguage,
             excludeSemantics: true,
             child: GestureDetector(
               key: const Key('region-language'),
@@ -58,20 +59,20 @@ class RegionPage extends ConsumerWidget {
                 child: Row(children: [
                   AppIcon('globe', color: t.ink2),
                   const SizedBox(width: AppTokens.s3),
-                  Expanded(child: Text(SettingsStrings.regionLanguage, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
+                  Expanded(child: Text(context.l10n.settingsRegionLanguage, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
                   AppIcon('chevron_r', color: t.ink3),
                 ]),
               ),
             ),
           ),
         ),
-        head(SettingsStrings.regionFirstDay),
+        head(context.l10n.settingsRegionFirstDay),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final o in FirstDayChoice.values)
             Semantics(
               button: true,
               selected: choice == o,
-              label: _labels[o],
+              label: _labels(context.l10n)[o],
               excludeSemantics: true,
               child: GestureDetector(
                 key: Key('region-firstday-${o.name}'),
@@ -81,7 +82,7 @@ class RegionPage extends ConsumerWidget {
                   constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                   decoration: BoxDecoration(color: choice == o ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Center(widthFactor: 1, child: Text(_labels[o]!, style: ts(choice == o ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
+                  child: Center(widthFactor: 1, child: Text(_labels(context.l10n)[o]!, style: ts(choice == o ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
                 ),
               ),
             ),
@@ -95,13 +96,13 @@ class RegionPage extends ConsumerWidget {
               Expanded(child: Text(labels.dowShort(weekdayOfColumn(i, firstDay: first)), key: Key('region-dow-$i'), textAlign: TextAlign.center, style: ts(i == 0 ? t.primary : t.ink2, AppTokens.tSm, w: FontWeight.w700))),
           ]),
         ),
-        head(SettingsStrings.regionTimeFormat),
+        head(context.l10n.settingsRegionTimeFormat),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final o in TimeFormatChoice.values)
             Semantics(
               button: true,
               selected: timeChoice == o,
-              label: _timeLabels[o],
+              label: _timeLabels(context.l10n)[o],
               excludeSemantics: true,
               child: GestureDetector(
                 key: Key('region-time-${o.name}'),
@@ -111,15 +112,15 @@ class RegionPage extends ConsumerWidget {
                   constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                   decoration: BoxDecoration(color: timeChoice == o ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Center(widthFactor: 1, child: Text(_timeLabels[o]!, style: ts(timeChoice == o ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
+                  child: Center(widthFactor: 1, child: Text(_timeLabels(context.l10n)[o]!, style: ts(timeChoice == o ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
                 ),
               ),
             ),
         ]),
         const SizedBox(height: AppTokens.s2),
-        Text('${SettingsStrings.regionExample} ${labels.hm(DateTime(2026, 12, 3, 14, 30))}', key: const Key('region-time-example'), style: ts(t.ink2, AppTokens.tSm)),
+        Text('${context.l10n.settingsRegionExample} ${labels.hm(DateTime(2026, 12, 3, 14, 30))}', key: const Key('region-time-example'), style: ts(t.ink2, AppTokens.tSm)),
         const SizedBox(height: AppTokens.s3),
-        Text(SettingsStrings.regionNote, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
+        Text(context.l10n.settingsRegionNote, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
       ]),
     );
   }

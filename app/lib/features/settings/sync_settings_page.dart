@@ -7,8 +7,8 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/sync_settings_providers.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SET-SYNC — khi nào app gửi/nhận: "Chỉ Wi-Fi", "Tiết kiệm dữ liệu", tạm dừng 1 giờ, quy tắc đang áp dụng theo từng loại mạng.
 /// Dù chọn gì, thay đổi luôn được giữ trên máy tới khi gửi được. TODO: nhật ký cài đặt, đặt lại nhóm, mô phỏng mạng của prototype.
@@ -65,12 +65,12 @@ class SyncSettingsPage extends ConsumerWidget {
           ]),
         );
 
-    final cellular = s.wifiOnly ? SettingsStrings.syncRuleCellularWifiOnly : (s.lowData ? SettingsStrings.syncRuleCellularLow : SettingsStrings.syncRuleCellularNormal);
+    final cellular = s.wifiOnly ? context.l10n.settingsSyncRuleCellularWifiOnly : (s.lowData ? context.l10n.settingsSyncRuleCellularLow : context.l10n.settingsSyncRuleCellularNormal);
 
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.syncTitle, children: [
-        Text(SettingsStrings.syncLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+      child: SettingsSubpage(title: context.l10n.settingsSyncTitle, children: [
+        Text(context.l10n.settingsSyncLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
         if (paused) ...[
           const SizedBox(height: AppTokens.s4),
           Container(
@@ -78,36 +78,36 @@ class SyncSettingsPage extends ConsumerWidget {
             padding: const EdgeInsets.all(AppTokens.s4),
             decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(SettingsStrings.syncPausedTitle, style: ts(t.warn, AppTokens.tBody, w: FontWeight.w800)),
+              Text(context.l10n.settingsSyncPausedTitle, style: ts(t.warn, AppTokens.tBody, w: FontWeight.w800)),
               const SizedBox(height: AppTokens.s1),
-              Text(SettingsStrings.syncPausedSub, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+              Text(context.l10n.settingsSyncPausedSub, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
               const SizedBox(height: AppTokens.s3),
-              PillButton(key: const Key('sync-resume-btn'), label: SettingsStrings.syncResume, kind: BtnKind.tonal, onTap: n.resume),
+              PillButton(key: const Key('sync-resume-btn'), label: context.l10n.settingsSyncResume, kind: BtnKind.tonal, onTap: n.resume),
             ]),
           ),
         ],
-        head(SettingsStrings.syncWhen),
+        head(context.l10n.settingsSyncWhen),
         card([
-          toggleRow('sync-wifi', 'cloud_sync', SettingsStrings.syncWifiOnly, SettingsStrings.syncWifiOnlySub, s.wifiOnly, () => n.setWifiOnly(!s.wifiOnly)),
-          toggleRow('sync-low', 'cloud', SettingsStrings.syncLowData, SettingsStrings.syncLowDataSub, s.lowData, () => n.setLowData(!s.lowData)),
+          toggleRow('sync-wifi', 'cloud_sync', context.l10n.settingsSyncWifiOnly, context.l10n.settingsSyncWifiOnlySub, s.wifiOnly, () => n.setWifiOnly(!s.wifiOnly)),
+          toggleRow('sync-low', 'cloud', context.l10n.settingsSyncLowData, context.l10n.settingsSyncLowDataSub, s.lowData, () => n.setLowData(!s.lowData)),
         ]),
         if (!paused) ...[
           const SizedBox(height: AppTokens.s3),
-          PillButton(key: const Key('sync-pause-btn'), label: SettingsStrings.syncPause, kind: BtnKind.tonal, leading: 'clock', onTap: n.pauseForOneHour),
+          PillButton(key: const Key('sync-pause-btn'), label: context.l10n.settingsSyncPause, kind: BtnKind.tonal, leading: 'clock', onTap: n.pauseForOneHour),
           const SizedBox(height: AppTokens.s1),
-          Text(SettingsStrings.syncPauseHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          Text(context.l10n.settingsSyncPauseHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
         ],
-        head(SettingsStrings.syncRules),
+        head(context.l10n.settingsSyncRules),
         card([
-          ruleRow('cloud_sync', SettingsStrings.syncNetWifi, null, SettingsStrings.syncRuleWifi),
-          ruleRow('cloud', SettingsStrings.syncNetCellular, 'sync-rule-cellular', cellular),
-          ruleRow('cloud_off', SettingsStrings.syncNetNone, null, SettingsStrings.syncRuleNone),
+          ruleRow('cloud_sync', context.l10n.settingsSyncNetWifi, null, context.l10n.settingsSyncRuleWifi),
+          ruleRow('cloud', context.l10n.settingsSyncNetCellular, 'sync-rule-cellular', cellular),
+          ruleRow('cloud_off', context.l10n.settingsSyncNetNone, null, context.l10n.settingsSyncRuleNone),
         ]),
-        head(SettingsStrings.syncRelated),
+        head(context.l10n.settingsSyncRelated),
         card([
           Semantics(
             button: true,
-            label: SettingsStrings.syncCenter,
+            label: context.l10n.settingsSyncCenter,
             excludeSemantics: true,
             child: GestureDetector(
               key: const Key('sync-center-link'),
@@ -119,7 +119,7 @@ class SyncSettingsPage extends ConsumerWidget {
                 child: Row(children: [
                   AppIcon('cloud_sync', color: t.ink2),
                   const SizedBox(width: AppTokens.s3),
-                  Expanded(child: Text(SettingsStrings.syncCenter, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
+                  Expanded(child: Text(context.l10n.settingsSyncCenter, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
                   AppIcon('chevron_r', color: t.ink3),
                 ]),
               ),

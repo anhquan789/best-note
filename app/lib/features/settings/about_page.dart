@@ -9,7 +9,6 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../l10n/l10n.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
 
 /// SCR-SET-ABOUT — tên app, phiên bản, hỗ trợ, thông tin kèm khi báo lỗi (sao chép), pháp lý.
@@ -23,7 +22,7 @@ class AboutPage extends ConsumerWidget {
     final l = context.l10n;
     final info = ref.watch(appInfoProvider);
     final supportEmail = ref.watch(appEnvProvider).supportEmail;
-    const name = SettingsStrings.aboutName;
+    final name = l.settingsAboutName;
     final offline = ref.watch(offlineProvider);
     final messenger = ScaffoldMessenger.of(context);
 
@@ -62,7 +61,7 @@ class AboutPage extends ConsumerWidget {
 
     Widget head(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(s, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))));
 
-    final report = '$name ${info.label}\nBản dựng: ${info.build}\nNền tảng: ${info.platform}';
+    final report = l.settingsAboutReport(name, info.label, info.build, info.platform);
     return Material(
       type: MaterialType.transparency,
       child: SettingsSubpage(title: l.aboutTitle, children: [

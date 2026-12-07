@@ -14,7 +14,6 @@ import '../../core/widgets/state_block.dart';
 import '../../core/widgets/logout_sheet.dart';
 import 'settings_catalog.dart';
 import '../../l10n/l10n.dart';
-import 'settings_strings.dart';
 
 /// SCR-SET-HOME — Cài đặt: tìm kiếm, cài đặt nhanh (Tối, Chữ lớn, Gói, Xuất dữ liệu), trạng thái đồng bộ, 9 nhóm có thể mở rộng
 /// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa có màn báo "sẽ có ở bước sau".
@@ -50,7 +49,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     if (it.route.isNotEmpty) {
       context.push(it.route);
     } else {
-      _toast(SettingsStrings.soon);
+      _toast(context.l10n.settingsSoon);
     }
   }
 
@@ -58,19 +57,19 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     switch (it.id) {
       case 'lang':
         return switch (ref.watch(languageChoiceProvider)) {
-          LanguageChoice.system => SettingsStrings.themeSystem,
+          LanguageChoice.system => context.l10n.settingsThemeSystem,
           LanguageChoice.vi => 'Tiếng Việt',
           LanguageChoice.en => 'English',
           LanguageChoice.ja => '日本語',
         };
       case 'theme':
         return switch (ref.watch(themeModeProvider)) {
-          ThemeMode.system => SettingsStrings.themeSystem,
-          ThemeMode.light => SettingsStrings.themeLight,
-          ThemeMode.dark => SettingsStrings.themeDark,
+          ThemeMode.system => context.l10n.settingsThemeSystem,
+          ThemeMode.light => context.l10n.settingsThemeLight,
+          ThemeMode.dark => context.l10n.settingsThemeDark,
         };
       case 'about':
-        return SettingsStrings.version;
+        return context.l10n.settingsVersion;
     }
     return null;
   }
@@ -126,7 +125,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             alignment: Alignment.centerLeft,
             child: Semantics(header: true, child: Text(context.l10n.settingsTitle, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2))),
           ),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s1), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.offlineBanner)),
+          if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s1), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.settingsOfflineBanner)),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
@@ -138,11 +137,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       padding: const EdgeInsets.all(AppTokens.s4),
                       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(SettingsStrings.signedOutTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                        Text(context.l10n.settingsSignedOutTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                         const SizedBox(height: AppTokens.s1),
-                        Text(SettingsStrings.signedOutText, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+                        Text(context.l10n.settingsSignedOutText, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
                         const SizedBox(height: AppTokens.s3),
-                        PillButton(label: SettingsStrings.signIn, expand: false, onTap: () => context.go('/login')),
+                        PillButton(label: context.l10n.settingsSignIn, expand: false, onTap: () => context.go('/login')),
                       ]),
                     ),
                   ),
@@ -155,7 +154,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     const SizedBox(width: AppTokens.s2),
                     Expanded(child: TextField(controller: _search, textInputAction: TextInputAction.search, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: context.l10n.settingsSearchHint, hintStyle: ts(t.ink3, AppTokens.tBody)))),
                     if (_search.text.isNotEmpty)
-                      Semantics(button: true, label: SettingsStrings.clearSearch, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _search.clear, child: SizedBox(width: AppTokens.touchMin, height: AppTokens.touchMin, child: Center(child: AppIcon.sm('x', color: t.ink2))))),
+                      Semantics(button: true, label: context.l10n.settingsClearSearch, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _search.clear, child: SizedBox(width: AppTokens.touchMin, height: AppTokens.touchMin, child: Center(child: AppIcon.sm('x', color: t.ink2))))),
                   ]),
                 ),
                 if (query.isNotEmpty) ...[
@@ -163,33 +162,33 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   if (results.isEmpty)
                     StateBlock(
                       art: const ToneArt(icon: 'search', tone: NoteTone.neutral, size: 88),
-                      title: SettingsStrings.noResultTitle,
-                      text: SettingsStrings.noResultText,
+                      title: context.l10n.settingsNoResultTitle,
+                      text: context.l10n.settingsNoResultText,
                       actions: [
-                        PillButton(label: SettingsStrings.clearSearch, kind: BtnKind.tonal, expand: false, onTap: _search.clear),
-                        PillButton(label: SettingsStrings.openHelp, kind: BtnKind.text, expand: false, onTap: () => _toast(SettingsStrings.soon)),
+                        PillButton(label: context.l10n.settingsClearSearch, kind: BtnKind.tonal, expand: false, onTap: _search.clear),
+                        PillButton(label: context.l10n.settingsOpenHelp, kind: BtnKind.text, expand: false, onTap: () => _toast(context.l10n.settingsSoon)),
                       ],
                     )
                   else
                     _Card(children: [for (final (g, i) in results) _ItemRow(item: i, value: _value(i), path: g.title, onTap: () => _go(i))]),
                 ] else ...[
                   const SizedBox(height: AppTokens.s4),
-                  Semantics(header: true, child: Text(SettingsStrings.quick, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+                  Semantics(header: true, child: Text(context.l10n.settingsQuick, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
                   const SizedBox(height: AppTokens.s2),
                   Wrap(spacing: 8, runSpacing: 8, children: [
-                    chip(SettingsStrings.quickDark, 'moon', () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark), on: dark),
-                    if (signedIn) chip(SettingsStrings.quickLargeText, 'info', () => large ? ref.read(textScaleProvider.notifier).useSystem() : ref.read(textScaleProvider.notifier).set(130), on: large),
-                    if (signedIn) chip(SettingsStrings.quickPlan, 'star', () => _toast(SettingsStrings.soon)),
-                    if (signedIn && role == WorkspaceRole.owner) chip(SettingsStrings.quickExport, 'download', () => _toast(SettingsStrings.soon)),
+                    chip(context.l10n.settingsQuickDark, 'moon', () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark), on: dark),
+                    if (signedIn) chip(context.l10n.settingsQuickLargeText, 'info', () => large ? ref.read(textScaleProvider.notifier).useSystem() : ref.read(textScaleProvider.notifier).set(130), on: large),
+                    if (signedIn) chip(context.l10n.settingsQuickPlan, 'star', () => _toast(context.l10n.settingsSoon)),
+                    if (signedIn && role == WorkspaceRole.owner) chip(context.l10n.settingsQuickExport, 'download', () => _toast(context.l10n.settingsSoon)),
                   ]),
                   if (signedIn) ...[
                     const SizedBox(height: AppTokens.s4),
                     Semantics(
                       button: true,
-                      label: '${SettingsStrings.syncTitle}: ${offline ? SettingsStrings.syncOffline : SettingsStrings.synced}',
+                      label: '${context.l10n.settingsSyncTitle}: ${offline ? context.l10n.settingsSyncOffline : context.l10n.settingsSynced}',
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
-                        onTap: () => _toast(SettingsStrings.soon),
+                        onTap: () => _toast(context.l10n.settingsSoon),
                         child: Container(
                           constraints: const BoxConstraints(minHeight: 56),
                           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
@@ -197,15 +196,15 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                           child: Row(children: [
                             AppIcon(offline ? 'cloud_off' : 'cloud_sync', color: offline ? t.warn : t.success),
                             const SizedBox(width: AppTokens.s3),
-                            Expanded(child: Text(SettingsStrings.syncTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
-                            Text(offline ? SettingsStrings.syncOffline : SettingsStrings.synced, style: ts(offline ? t.warn : t.success, AppTokens.tSm, w: FontWeight.w700)),
+                            Expanded(child: Text(context.l10n.settingsSyncTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
+                            Text(offline ? context.l10n.settingsSyncOffline : context.l10n.settingsSynced, style: ts(offline ? t.warn : t.success, AppTokens.tSm, w: FontWeight.w700)),
                           ]),
                         ),
                       ),
                     ),
                   ],
                   const SizedBox(height: AppTokens.s4),
-                  Semantics(header: true, child: Text(SettingsStrings.allSettings, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+                  Semantics(header: true, child: Text(context.l10n.settingsAllSettings, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
                   const SizedBox(height: AppTokens.s2),
                   for (final (g, items) in groups) ...[
                     _GroupCard(
@@ -220,11 +219,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   ],
                   if (signedIn) ...[
                     const SizedBox(height: AppTokens.s2),
-                    Semantics(header: true, child: Text(SettingsStrings.yourAccount, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+                    Semantics(header: true, child: Text(context.l10n.settingsYourAccount, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
                     const SizedBox(height: AppTokens.s2),
                     _Card(children: [
-                      _ItemRow(item: const SettingsItem(id: 'signout', icon: 'logout', title: SettingsStrings.signOut, danger: true), onTap: () => showLogoutSheet(context)),
-                      _ItemRow(item: const SettingsItem(id: 'delete-account', icon: 'trash', title: SettingsStrings.deleteAccount, danger: true), onTap: () => context.push('/delete/info')),
+                      _ItemRow(item: SettingsItem(id: 'signout', icon: 'logout', title: context.l10n.settingsSignOut, danger: true), onTap: () => showLogoutSheet(context)),
+                      _ItemRow(item: SettingsItem(id: 'delete-account', icon: 'trash', title: context.l10n.settingsDeleteAccount, danger: true), onTap: () => context.push('/delete/info')),
                     ]),
                   ],
                 ],

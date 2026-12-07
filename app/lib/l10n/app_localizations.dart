@@ -5475,6 +5475,1535 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Người xem'**
   String get roleNameViewer;
+
+  /// No description provided for @settingsOfflineBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — cài đặt trên máy vẫn dùng được, mục cần mạng sẽ báo rõ'**
+  String get settingsOfflineBanner;
+
+  /// No description provided for @settingsClearSearch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa tìm kiếm'**
+  String get settingsClearSearch;
+
+  /// No description provided for @settingsSignedOutTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chưa đăng nhập'**
+  String get settingsSignedOutTitle;
+
+  /// No description provided for @settingsSignedOutText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ có Ngôn ngữ, Giao diện, Chính sách và Hỗ trợ. Đăng nhập để dùng đủ cài đặt.'**
+  String get settingsSignedOutText;
+
+  /// No description provided for @settingsSignIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập'**
+  String get settingsSignIn;
+
+  /// No description provided for @settingsQuick.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt nhanh'**
+  String get settingsQuick;
+
+  /// No description provided for @settingsQuickLargeText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ lớn'**
+  String get settingsQuickLargeText;
+
+  /// No description provided for @settingsQuickDark.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tối'**
+  String get settingsQuickDark;
+
+  /// No description provided for @settingsQuickPlan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói'**
+  String get settingsQuickPlan;
+
+  /// No description provided for @settingsQuickExport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất dữ liệu'**
+  String get settingsQuickExport;
+
+  /// No description provided for @settingsAllSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi cài đặt'**
+  String get settingsAllSettings;
+
+  /// No description provided for @settingsSyncTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ'**
+  String get settingsSyncTitle;
+
+  /// No description provided for @settingsSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đồng bộ 14:32'**
+  String get settingsSynced;
+
+  /// No description provided for @settingsSyncOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến · 3 chờ'**
+  String get settingsSyncOffline;
+
+  /// No description provided for @settingsYourAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản của bạn'**
+  String get settingsYourAccount;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng xuất'**
+  String get settingsSignOut;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa tài khoản'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màn này sẽ có ở bước sau'**
+  String get settingsSoon;
+
+  /// No description provided for @settingsNoResultTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thấy cài đặt phù hợp'**
+  String get settingsNoResultTitle;
+
+  /// No description provided for @settingsNoResultText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử từ khác, ví dụ “ngôn ngữ”, “gói”, “tối”.'**
+  String get settingsNoResultText;
+
+  /// No description provided for @settingsOpenHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở Trợ giúp'**
+  String get settingsOpenHelp;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo hệ thống'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sáng'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tối'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In vi, this message translates to:
+  /// **'1.0.0'**
+  String get settingsVersion;
+
+  /// No description provided for @settingsA11yHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trợ năng'**
+  String get settingsA11yHead;
+
+  /// No description provided for @settingsA11yMotion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giảm chuyển động'**
+  String get settingsA11yMotion;
+
+  /// No description provided for @settingsA11yMotionHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tắt hoạt ảnh chuyển màn hình và hiệu ứng. Cộng với cài đặt của máy.'**
+  String get settingsA11yMotionHint;
+
+  /// No description provided for @settingsA11yBold.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ đậm'**
+  String get settingsA11yBold;
+
+  /// No description provided for @settingsA11yBoldHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm đậm chữ cho dễ đọc. Cộng với cài đặt của máy.'**
+  String get settingsA11yBoldHint;
+
+  /// No description provided for @settingsTextTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ và trợ năng'**
+  String get settingsTextTitle;
+
+  /// No description provided for @settingsTextLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kéo để xem trước, nhả tay để áp dụng cho cả app. Cài đặt này nằm trên máy, dùng được cả khi ngoại tuyến.'**
+  String get settingsTextLead;
+
+  /// No description provided for @settingsTextLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ'**
+  String get settingsTextLabel;
+
+  /// No description provided for @settingsTextUseSystem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo hệ thống'**
+  String get settingsTextUseSystem;
+
+  /// No description provided for @settingsTextDefault.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuẩn'**
+  String get settingsTextDefault;
+
+  /// No description provided for @settingsTextMax.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tối đa 200%'**
+  String get settingsTextMax;
+
+  /// No description provided for @settingsTextSliderLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ, phần trăm'**
+  String get settingsTextSliderLabel;
+
+  /// No description provided for @settingsTextPreviewTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trước một ghi chú'**
+  String get settingsTextPreviewTitle;
+
+  /// No description provided for @settingsTextTierSmall.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhỏ hơn chuẩn — chữ gọn hơn, hiện được nhiều nội dung hơn.'**
+  String get settingsTextTierSmall;
+
+  /// No description provided for @settingsTextTierNormal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gần cỡ chuẩn của app.'**
+  String get settingsTextTierNormal;
+
+  /// No description provided for @settingsTextTierLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lớn — dễ đọc hơn, một số dòng sẽ xuống dòng.'**
+  String get settingsTextTierLarge;
+
+  /// No description provided for @settingsTextTierHuge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rất lớn — nhiều màn sẽ xuống dòng và cuộn dài hơn.'**
+  String get settingsTextTierHuge;
+
+  /// No description provided for @settingsTextOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — mọi cài đặt ở đây là cục bộ, vẫn dùng được'**
+  String get settingsTextOffline;
+
+  /// No description provided for @settingsTextPreviewNoteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họp kế hoạch quý 4'**
+  String get settingsTextPreviewNoteTitle;
+
+  /// No description provided for @settingsTextPreviewBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục tiêu: ra bản beta trước 15/12. 田中さん：オフラインでも使えることが最重要。'**
+  String get settingsTextPreviewBody;
+
+  /// No description provided for @settingsTextPreviewTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chốt phạm vi bản beta cùng Linh'**
+  String get settingsTextPreviewTask;
+
+  /// No description provided for @settingsTextPreviewTagA.
+  ///
+  /// In vi, this message translates to:
+  /// **'kế-hoạch'**
+  String get settingsTextPreviewTagA;
+
+  /// No description provided for @settingsTextPreviewTagB.
+  ///
+  /// In vi, this message translates to:
+  /// **'設計'**
+  String get settingsTextPreviewTagB;
+
+  /// No description provided for @settingsTextPreviewSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu nháp'**
+  String get settingsTextPreviewSave;
+
+  /// No description provided for @settingsTextPreviewShare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ'**
+  String get settingsTextPreviewShare;
+
+  /// No description provided for @settingsUsageTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền riêng tư'**
+  String get settingsUsageTitle;
+
+  /// No description provided for @settingsUsageShare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ dữ liệu sử dụng ẩn danh'**
+  String get settingsUsageShare;
+
+  /// No description provided for @settingsUsageShareOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang bật: chỉ gửi màn hình bạn mở, nút bạn chạm, mẫu máy và mã ẩn danh.'**
+  String get settingsUsageShareOn;
+
+  /// No description provided for @settingsUsageShareOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tắt: app không gửi gì cả.'**
+  String get settingsUsageShareOff;
+
+  /// No description provided for @settingsUsageCrash.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo lỗi khi app gặp sự cố'**
+  String get settingsUsageCrash;
+
+  /// No description provided for @settingsUsageCrashSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không chứa nội dung ghi chú. Cần bật chia sẻ dữ liệu.'**
+  String get settingsUsageCrashSub;
+
+  /// No description provided for @settingsUsageHistory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch sử lựa chọn'**
+  String get settingsUsageHistory;
+
+  /// No description provided for @settingsUsageHistoryEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chưa chọn lần nào.'**
+  String get settingsUsageHistoryEmpty;
+
+  /// No description provided for @settingsUsageMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm hiểu thêm'**
+  String get settingsUsageMore;
+
+  /// No description provided for @settingsUsagePolicy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính sách quyền riêng tư'**
+  String get settingsUsagePolicy;
+
+  /// No description provided for @settingsUsageFoot.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lựa chọn này áp dụng cho thiết bị, không cần đăng nhập. Ngoại tuyến vẫn đổi được và có hiệu lực ngay.'**
+  String get settingsUsageFoot;
+
+  /// No description provided for @settingsAboutName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Team Calendar Notes'**
+  String get settingsAboutName;
+
+  /// No description provided for @settingsAboutVersion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên bản'**
+  String get settingsAboutVersion;
+
+  /// No description provided for @settingsWhatsNewTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có gì mới'**
+  String get settingsWhatsNewTitle;
+
+  /// No description provided for @settingsWhatsNewCurrent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đang dùng'**
+  String get settingsWhatsNewCurrent;
+
+  /// No description provided for @settingsNotifTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo'**
+  String get settingsNotifTitle;
+
+  /// No description provided for @settingsNotifEvents.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện'**
+  String get settingsNotifEvents;
+
+  /// No description provided for @settingsNotifCollab.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cộng tác'**
+  String get settingsNotifCollab;
+
+  /// No description provided for @settingsNotifQuiet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ yên lặng'**
+  String get settingsNotifQuiet;
+
+  /// No description provided for @settingsNotifInvited.
+  ///
+  /// In vi, this message translates to:
+  /// **'Được mời vào sự kiện'**
+  String get settingsNotifInvited;
+
+  /// No description provided for @settingsNotifInvitedSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên sự kiện, giờ theo múi giờ của bạn, người mời'**
+  String get settingsNotifInvitedSub;
+
+  /// No description provided for @settingsNotifChanged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện đổi giờ hoặc bị hủy'**
+  String get settingsNotifChanged;
+
+  /// No description provided for @settingsNotifChangedSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ cũ → giờ mới, hoặc báo hủy'**
+  String get settingsNotifChangedSub;
+
+  /// No description provided for @settingsNotifReminder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắc trước sự kiện'**
+  String get settingsNotifReminder;
+
+  /// No description provided for @settingsNotifReminderSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắc theo mốc bạn chọn, cả khi ngoại tuyến'**
+  String get settingsNotifReminderSub;
+
+  /// No description provided for @settingsNotifMention.
+  ///
+  /// In vi, this message translates to:
+  /// **'Được @nhắc đến'**
+  String get settingsNotifMention;
+
+  /// No description provided for @settingsNotifMentionSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở thẳng đúng bình luận'**
+  String get settingsNotifMentionSub;
+
+  /// No description provided for @settingsNotifTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Được giao công việc'**
+  String get settingsNotifTask;
+
+  /// No description provided for @settingsNotifTaskSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người giao, nội dung và hạn'**
+  String get settingsNotifTaskSub;
+
+  /// No description provided for @settingsNotifReply.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trả lời bình luận của bạn'**
+  String get settingsNotifReply;
+
+  /// No description provided for @settingsNotifReplySub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp lại để không bị làm phiền'**
+  String get settingsNotifReplySub;
+
+  /// No description provided for @settingsNotifQuietTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không âm thanh, không rung'**
+  String get settingsNotifQuietTitle;
+
+  /// No description provided for @settingsNotifQuietSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo vẫn vào danh sách'**
+  String get settingsNotifQuietSub;
+
+  /// No description provided for @settingsNotifQuietFrom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ'**
+  String get settingsNotifQuietFrom;
+
+  /// No description provided for @settingsNotifQuietTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến'**
+  String get settingsNotifQuietTo;
+
+  /// No description provided for @settingsNotifFoot.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lựa chọn lưu trên máy này. Khi nối tài khoản, cài đặt sẽ áp dụng cho mọi thiết bị của bạn.'**
+  String get settingsNotifFoot;
+
+  /// No description provided for @settingsNotifPermOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang bật trên máy này'**
+  String get settingsNotifPermOn;
+
+  /// No description provided for @settingsNotifPermOnSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn quản lý từng loại bên dưới.'**
+  String get settingsNotifPermOnSub;
+
+  /// No description provided for @settingsNotifPermOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo đang tắt trên máy này'**
+  String get settingsNotifPermOff;
+
+  /// No description provided for @settingsNotifPermOffSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'App chưa đẩy được thông báo lên màn hình. Bạn vẫn thấy chúng trong danh sách.'**
+  String get settingsNotifPermOffSub;
+
+  /// No description provided for @settingsNotifPermUnknown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa cấp quyền thông báo'**
+  String get settingsNotifPermUnknown;
+
+  /// No description provided for @settingsNotifPermHow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem cách bật lại'**
+  String get settingsNotifPermHow;
+
+  /// No description provided for @settingsNotifPermEnable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật thông báo'**
+  String get settingsNotifPermEnable;
+
+  /// No description provided for @settingsNotifPermGuide.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hướng dẫn 3 bước'**
+  String get settingsNotifPermGuide;
+
+  /// No description provided for @settingsNotifPermUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo hệ điều hành chưa khả dụng ở bản này. Lời nhắc vẫn được ghi trong app.'**
+  String get settingsNotifPermUnavailable;
+
+  /// No description provided for @settingsSyncLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyết định khi nào app gửi và nhận thay đổi. Dù chọn gì, thay đổi của bạn luôn được giữ trên máy cho tới khi gửi được: không bao giờ mất.'**
+  String get settingsSyncLead;
+
+  /// No description provided for @settingsSyncWhen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi nào đồng bộ'**
+  String get settingsSyncWhen;
+
+  /// No description provided for @settingsSyncWifiOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ đồng bộ qua Wi-Fi'**
+  String get settingsSyncWifiOnly;
+
+  /// No description provided for @settingsSyncWifiOnlySub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trên mạng di động, giữ lại mọi thay đổi và chờ Wi-Fi.'**
+  String get settingsSyncWifiOnlySub;
+
+  /// No description provided for @settingsSyncLowData.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiết kiệm dữ liệu di động'**
+  String get settingsSyncLowData;
+
+  /// No description provided for @settingsSyncLowDataSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi chữ ngay; ảnh và tệp lớn chờ Wi-Fi.'**
+  String get settingsSyncLowDataSub;
+
+  /// No description provided for @settingsSyncPause.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạm dừng 1 giờ'**
+  String get settingsSyncPause;
+
+  /// No description provided for @settingsSyncPauseHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần yên tĩnh một lúc, ví dụ đang họp qua điện thoại? Thay đổi vẫn được giữ.'**
+  String get settingsSyncPauseHint;
+
+  /// No description provided for @settingsSyncPausedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tạm dừng đồng bộ'**
+  String get settingsSyncPausedTitle;
+
+  /// No description provided for @settingsSyncPausedSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi vẫn được giữ trên máy và sẽ gửi khi tiếp tục.'**
+  String get settingsSyncPausedSub;
+
+  /// No description provided for @settingsSyncResume.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục ngay'**
+  String get settingsSyncResume;
+
+  /// No description provided for @settingsSyncRules.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quy tắc đang áp dụng'**
+  String get settingsSyncRules;
+
+  /// No description provided for @settingsSyncNetWifi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Wi-Fi'**
+  String get settingsSyncNetWifi;
+
+  /// No description provided for @settingsSyncNetCellular.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mạng di động'**
+  String get settingsSyncNetCellular;
+
+  /// No description provided for @settingsSyncNetNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có mạng'**
+  String get settingsSyncNetNone;
+
+  /// No description provided for @settingsSyncRuleWifi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi và nhận mọi thứ ngay.'**
+  String get settingsSyncRuleWifi;
+
+  /// No description provided for @settingsSyncRuleCellularNormal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi và nhận bình thường (tốn dữ liệu di động).'**
+  String get settingsSyncRuleCellularNormal;
+
+  /// No description provided for @settingsSyncRuleCellularLow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiết kiệm dữ liệu: gửi chữ ngay; ảnh và tệp lớn chờ Wi-Fi.'**
+  String get settingsSyncRuleCellularLow;
+
+  /// No description provided for @settingsSyncRuleCellularWifiOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Wi-Fi đang bật: giữ lại mọi thay đổi, chờ Wi-Fi.'**
+  String get settingsSyncRuleCellularWifiOnly;
+
+  /// No description provided for @settingsSyncRuleNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại trên máy, tự gửi khi có mạng.'**
+  String get settingsSyncRuleNone;
+
+  /// No description provided for @settingsSyncRelated.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên quan'**
+  String get settingsSyncRelated;
+
+  /// No description provided for @settingsSyncCenter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trung tâm đồng bộ'**
+  String get settingsSyncCenter;
+
+  /// No description provided for @settingsCalTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt lịch'**
+  String get settingsCalTitle;
+
+  /// No description provided for @settingsCalNewEvents.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện mới'**
+  String get settingsCalNewEvents;
+
+  /// No description provided for @settingsCalDuration.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời lượng mặc định'**
+  String get settingsCalDuration;
+
+  /// No description provided for @settingsCalDurationHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.'**
+  String get settingsCalDurationHint;
+
+  /// No description provided for @settingsCalDisplay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiển thị'**
+  String get settingsCalDisplay;
+
+  /// No description provided for @settingsCalWeekNum.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện số tuần'**
+  String get settingsCalWeekNum;
+
+  /// No description provided for @settingsCalWeekNumHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm cột số tuần (theo ISO) bên trái lịch tháng.'**
+  String get settingsCalWeekNumHint;
+
+  /// No description provided for @settingsStorageTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dung lượng trên máy'**
+  String get settingsStorageTitle;
+
+  /// No description provided for @settingsStorageTotal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cơ sở dữ liệu trên máy này'**
+  String get settingsStorageTotal;
+
+  /// No description provided for @settingsStorageKinds.
+  ///
+  /// In vi, this message translates to:
+  /// **'Loại dữ liệu'**
+  String get settingsStorageKinds;
+
+  /// No description provided for @settingsStorageNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get settingsStorageNotes;
+
+  /// No description provided for @settingsStorageTrashed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú trong thùng rác'**
+  String get settingsStorageTrashed;
+
+  /// No description provided for @settingsStorageEvents.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện'**
+  String get settingsStorageEvents;
+
+  /// No description provided for @settingsStorageTasks.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc'**
+  String get settingsStorageTasks;
+
+  /// No description provided for @settingsStoragePending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi chưa đồng bộ'**
+  String get settingsStoragePending;
+
+  /// No description provided for @settingsStorageNoCache.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh, tệp đính kèm và bộ nhớ đệm chưa có ở bản này nên chưa có gì để xóa.'**
+  String get settingsStorageNoCache;
+
+  /// No description provided for @settingsStorageError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đọc được dung lượng. Thử lại sau.'**
+  String get settingsStorageError;
+
+  /// No description provided for @settingsStorageRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get settingsStorageRetry;
+
+  /// No description provided for @settingsAccountTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản và đăng nhập'**
+  String get settingsAccountTitle;
+
+  /// No description provided for @settingsAccountSignedOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chưa đăng nhập.'**
+  String get settingsAccountSignedOut;
+
+  /// No description provided for @settingsAccountViaGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập bằng Google'**
+  String get settingsAccountViaGoogle;
+
+  /// No description provided for @settingsAccountViaApple.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập bằng Apple'**
+  String get settingsAccountViaApple;
+
+  /// No description provided for @settingsAccountNoPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản đăng nhập qua Google hoặc Apple nên không có mật khẩu riêng để đổi.'**
+  String get settingsAccountNoPassword;
+
+  /// No description provided for @settingsRegionTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ và khu vực'**
+  String get settingsRegionTitle;
+
+  /// No description provided for @settingsRegionLanguage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ giao diện'**
+  String get settingsRegionLanguage;
+
+  /// No description provided for @settingsRegionFirstDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuần bắt đầu từ'**
+  String get settingsRegionFirstDay;
+
+  /// No description provided for @settingsRegionAuto.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo ngôn ngữ'**
+  String get settingsRegionAuto;
+
+  /// No description provided for @settingsRegionMonday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ Hai'**
+  String get settingsRegionMonday;
+
+  /// No description provided for @settingsRegionSunday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chủ Nhật'**
+  String get settingsRegionSunday;
+
+  /// No description provided for @settingsRegionSaturday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ Bảy'**
+  String get settingsRegionSaturday;
+
+  /// No description provided for @settingsRegionTimeFormat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Định dạng giờ'**
+  String get settingsRegionTimeFormat;
+
+  /// No description provided for @settingsRegionTime24.
+  ///
+  /// In vi, this message translates to:
+  /// **'24 giờ'**
+  String get settingsRegionTime24;
+
+  /// No description provided for @settingsRegionTime12.
+  ///
+  /// In vi, this message translates to:
+  /// **'12 giờ'**
+  String get settingsRegionTime12;
+
+  /// No description provided for @settingsRegionExample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ:'**
+  String get settingsRegionExample;
+
+  /// No description provided for @settingsRegionNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Áp dụng cho mọi màn lịch (tháng, tuần, ngày). Sự kiện vẫn lưu theo múi giờ gốc; đổi cài đặt này không đổi giờ của sự kiện nào.'**
+  String get settingsRegionNote;
+
+  /// No description provided for @settingsLockTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ứng dụng'**
+  String get settingsLockTitle;
+
+  /// No description provided for @settingsLockSwitch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ứng dụng'**
+  String get settingsLockSwitch;
+
+  /// No description provided for @settingsLockSwitchSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hỏi Face ID, vân tay hoặc mật mã máy khi mở app.'**
+  String get settingsLockSwitchSub;
+
+  /// No description provided for @settingsLockWhen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa lại sau'**
+  String get settingsLockWhen;
+
+  /// No description provided for @settingsLockAuthFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác thực chưa thành công. Khóa ứng dụng chưa được đổi.'**
+  String get settingsLockAuthFailed;
+
+  /// No description provided for @settingsLockUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ứng dụng chưa khả dụng trên bản này.'**
+  String get settingsLockUnavailable;
+
+  /// No description provided for @settingsLockLimitsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy biết giới hạn'**
+  String get settingsLockLimitsTitle;
+
+  /// No description provided for @settingsAppearanceTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao diện'**
+  String get settingsAppearanceTitle;
+
+  /// No description provided for @settingsAppearanceLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm một thẻ để đổi ngay. Lựa chọn được giữ khi mở lại app.'**
+  String get settingsAppearanceLead;
+
+  /// No description provided for @settingsAppearanceOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — đổi giao diện vẫn áp dụng ngay'**
+  String get settingsAppearanceOffline;
+
+  /// No description provided for @settingsStatusTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông tin không chỉ dựa vào màu'**
+  String get settingsStatusTitle;
+
+  /// No description provided for @settingsStatusSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đồng bộ'**
+  String get settingsStatusSynced;
+
+  /// No description provided for @settingsStatusOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến'**
+  String get settingsStatusOffline;
+
+  /// No description provided for @settingsStatusError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lỗi đồng bộ'**
+  String get settingsStatusError;
+
+  /// No description provided for @settingsStatusSyncing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đồng bộ'**
+  String get settingsStatusSyncing;
+
+  /// No description provided for @settingsStatusNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).'**
+  String get settingsStatusNote;
+
+  /// No description provided for @settingsSystemLanguage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo ngôn ngữ của máy'**
+  String get settingsSystemLanguage;
+
+  /// No description provided for @settingsReachTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vùng với tới của ngón cái'**
+  String get settingsReachTitle;
+
+  /// No description provided for @settingsReachProposal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đề xuất CS-04 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33)'**
+  String get settingsReachProposal;
+
+  /// No description provided for @settingsReachHandHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'1 · Bạn cầm máy bằng tay nào?'**
+  String get settingsReachHandHead;
+
+  /// No description provided for @settingsReachHandLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cầm máy như lúc bạn dùng bình thường, chỉ dùng ngón cái. Đổi tay sẽ đo lại từ đầu.'**
+  String get settingsReachHandLead;
+
+  /// No description provided for @settingsReachRight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tay phải'**
+  String get settingsReachRight;
+
+  /// No description provided for @settingsReachLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tay trái'**
+  String get settingsReachLeft;
+
+  /// No description provided for @settingsReachTapHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'2 · Chạm các điểm xa nhất'**
+  String get settingsReachTapHead;
+
+  /// No description provided for @settingsReachCanvasLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khung điện thoại vẽ đúng tỉ lệ để chạm các điểm xa nhất'**
+  String get settingsReachCanvasLabel;
+
+  /// No description provided for @settingsReachUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ chạm cuối'**
+  String get settingsReachUndo;
+
+  /// No description provided for @settingsReachRedo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm lại'**
+  String get settingsReachRedo;
+
+  /// No description provided for @settingsReachSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong, lưu kết quả'**
+  String get settingsReachSave;
+
+  /// No description provided for @settingsReachSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không muốn đo? Dùng cỡ tay trung bình'**
+  String get settingsReachSample;
+
+  /// No description provided for @settingsReachPrivacy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả đo chỉ lưu trên máy này, không gửi đi và không đồng bộ sang máy khác.'**
+  String get settingsReachPrivacy;
+
+  /// No description provided for @settingsReachHintTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm ít nhất 3 điểm để xem gợi ý'**
+  String get settingsReachHintTitle;
+
+  /// No description provided for @settingsReachHintText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên.'**
+  String get settingsReachHintText;
+
+  /// No description provided for @settingsReachResultHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'3 · Kết quả và gợi ý'**
+  String get settingsReachResultHead;
+
+  /// No description provided for @settingsReachSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu kết quả đo cho máy này.'**
+  String get settingsReachSaved;
+
+  /// No description provided for @settingsReachSavedHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang dùng kết quả đã lưu. Chạm lại để đo mới.'**
+  String get settingsReachSavedHint;
+
+  /// No description provided for @settingsReachZoneHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điều khiển chính của app'**
+  String get settingsReachZoneHead;
+
+  /// No description provided for @settingsReachToolbar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh công cụ'**
+  String get settingsReachToolbar;
+
+  /// No description provided for @settingsReachFab.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nút +'**
+  String get settingsReachFab;
+
+  /// No description provided for @settingsReachNav.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh điều hướng'**
+  String get settingsReachNav;
+
+  /// No description provided for @settingsReachSuggestHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý cho bàn tay bạn'**
+  String get settingsReachSuggestHead;
+
+  /// No description provided for @settingsReachSuggestOneHand.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa thanh công cụ xuống dưới (chế độ một tay)'**
+  String get settingsReachSuggestOneHand;
+
+  /// No description provided for @settingsReachNoSuggest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi điều khiển chính đã trong tầm với, không cần đổi gì.'**
+  String get settingsReachNoSuggest;
+
+  /// No description provided for @settingsReachApplyAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Áp dụng tất cả gợi ý'**
+  String get settingsReachApplyAll;
+
+  /// No description provided for @settingsReachStudio.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tinh chỉnh trong Studio'**
+  String get settingsReachStudio;
+
+  /// No description provided for @settingsReachReset.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng mặc định (xóa kết quả đo)'**
+  String get settingsReachReset;
+
+  /// No description provided for @settingsReachResetDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa kết quả đo.'**
+  String get settingsReachResetDone;
+
+  /// No description provided for @editSimImeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử gõ tiếng Việt và tiếng Nhật'**
+  String get editSimImeTitle;
+
+  /// No description provided for @editSimImeOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — gõ vẫn đúng như khi có mạng'**
+  String get editSimImeOffline;
+
+  /// No description provided for @editSimImeLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật Telex/VNI hoặc 日本語 trên bàn phím máy, chạm vào ô và gõ như bình thường. Chữ đang soạn có gạch chân; nhật ký bên dưới ghi lại từng thay đổi của bộ gõ.'**
+  String get editSimImeLead;
+
+  /// No description provided for @editSimImeFieldLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ô thử gõ'**
+  String get editSimImeFieldLabel;
+
+  /// No description provided for @editSimImeHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ thử ở đây'**
+  String get editSimImeHint;
+
+  /// No description provided for @editSimImeViewerOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem nên ô này không mở bàn phím, giống như trong ghi chú.'**
+  String get editSimImeViewerOnly;
+
+  /// No description provided for @editSimImeInsert.
+  ///
+  /// In vi, this message translates to:
+  /// **'Linh gõ chen vào trước'**
+  String get editSimImeInsert;
+
+  /// No description provided for @editSimImeInsertText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Linh: '**
+  String get editSimImeInsertText;
+
+  /// No description provided for @editSimImeClear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa nhật ký'**
+  String get editSimImeClear;
+
+  /// No description provided for @editSimImeLogHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhật ký bộ gõ'**
+  String get editSimImeLogHead;
+
+  /// No description provided for @editSimImeLogEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có sự kiện nào. Gõ thử để xem.'**
+  String get editSimImeLogEmpty;
+
+  /// No description provided for @editSimImeDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Soạn xong, chữ đã chốt'**
+  String get editSimImeDone;
+
+  /// No description provided for @editSimImeDeferred.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoãn sửa của Linh vì đụng vào vùng đang soạn'**
+  String get editSimImeDeferred;
+
+  /// No description provided for @editSimImeApplied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Linh chèn chữ phía trước, vùng đang soạn giữ nguyên'**
+  String get editSimImeApplied;
+
+  /// No description provided for @editSimImeNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi đồng đội sửa ngay trước hoặc sau đoạn bạn đang soạn, đoạn gạch chân vẫn nguyên vị trí và không bị cắt hay chèn lẫn. Khi đang soạn, app không tự định dạng, không lưu tự động và không tách bước hoàn tác.'**
+  String get editSimImeNote;
+
+  /// No description provided for @editSimMergeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử sửa ngoại tuyến rồi gộp'**
+  String get editSimMergeTitle;
+
+  /// No description provided for @editSimMergeOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — thay đổi lưu trên máy, gộp khi có mạng'**
+  String get editSimMergeOffline;
+
+  /// No description provided for @editSimMergeLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một tình huống: bạn và Linh cùng sửa ghi chú khi mất mạng, rồi có mạng lại và app gộp theo từng khối, không mất chữ của bên nào.'**
+  String get editSimMergeLead;
+
+  /// No description provided for @editSimMergeBaseHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản gốc lúc mất mạng'**
+  String get editSimMergeBaseHead;
+
+  /// No description provided for @editSimMergeScenarioDiff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa hai khối khác nhau'**
+  String get editSimMergeScenarioDiff;
+
+  /// No description provided for @editSimMergeScenarioSame.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa cùng một khối'**
+  String get editSimMergeScenarioSame;
+
+  /// No description provided for @editSimMergeMineHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy của bạn'**
+  String get editSimMergeMineHead;
+
+  /// No description provided for @editSimMergeTheirsHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy của Linh'**
+  String get editSimMergeTheirsHead;
+
+  /// No description provided for @editSimMergeQueue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hàng đợi: 1 thay đổi chờ gộp'**
+  String get editSimMergeQueue;
+
+  /// No description provided for @editSimMergeOnline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có mạng — gộp'**
+  String get editSimMergeOnline;
+
+  /// No description provided for @editSimMergeConflictHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cả hai sửa cùng một chỗ'**
+  String get editSimMergeConflictHead;
+
+  /// No description provided for @editSimMergeConflictText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn giữ bản nào cho khối này; chọn \"Giữ cả hai\" thì không mất chữ nào.'**
+  String get editSimMergeConflictText;
+
+  /// No description provided for @editSimMergeKeepMine.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ của tôi'**
+  String get editSimMergeKeepMine;
+
+  /// No description provided for @editSimMergeKeepTheirs.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ của Linh'**
+  String get editSimMergeKeepTheirs;
+
+  /// No description provided for @editSimMergeKeepBoth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ cả hai'**
+  String get editSimMergeKeepBoth;
+
+  /// No description provided for @editSimMergeApply.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tất gộp'**
+  String get editSimMergeApply;
+
+  /// No description provided for @editSimMergedHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản đã gộp — không mất chữ nào'**
+  String get editSimMergedHead;
+
+  /// No description provided for @editSimMergeAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại từ đầu'**
+  String get editSimMergeAgain;
+
+  /// No description provided for @editSimMergeIdle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một tình huống ở trên để bắt đầu.'**
+  String get editSimMergeIdle;
+
+  /// No description provided for @editSimBlockMine.
+  ///
+  /// In vi, this message translates to:
+  /// **'Của bạn'**
+  String get editSimBlockMine;
+
+  /// No description provided for @editSimBlockTheirs.
+  ///
+  /// In vi, this message translates to:
+  /// **'Của Linh'**
+  String get editSimBlockTheirs;
+
+  /// No description provided for @settingsTextSourceSystem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang theo cỡ chữ của máy ({p}%).'**
+  String settingsTextSourceSystem(int p);
+
+  /// No description provided for @settingsTextSourceCustom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ riêng, thay cỡ chữ của máy (máy đang đặt {p}%).'**
+  String settingsTextSourceCustom(int p);
+
+  /// No description provided for @settingsUsageOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'bật'**
+  String get settingsUsageOn;
+
+  /// No description provided for @settingsUsageOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'tắt'**
+  String get settingsUsageOff;
+
+  /// No description provided for @settingsUsageHistoryLine.
+  ///
+  /// In vi, this message translates to:
+  /// **'{when} · chia sẻ {share} · báo lỗi {crash}'**
+  String settingsUsageHistoryLine(String when, String share, String crash);
+
+  /// No description provided for @settingsCalMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'{m} phút'**
+  String settingsCalMinutes(int m);
+
+  /// No description provided for @settingsCalHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'{h} giờ'**
+  String settingsCalHours(int h);
+
+  /// No description provided for @settingsCalHoursMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'{h} giờ {m} phút'**
+  String settingsCalHoursMinutes(int h, int m);
+
+  /// No description provided for @settingsLockLimit1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ che app trên máy này, không mã hóa dữ liệu.'**
+  String get settingsLockLimit1;
+
+  /// No description provided for @settingsLockLimit2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thay cho khóa màn hình của điện thoại — hãy giữ cả hai.'**
+  String get settingsLockLimit2;
+
+  /// No description provided for @settingsLockLimit3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi máy có lựa chọn riêng; máy khác của bạn không bị ảnh hưởng.'**
+  String get settingsLockLimit3;
+
+  /// No description provided for @settingsLockLimit4.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vào màn hình đa nhiệm, nội dung được che.'**
+  String get settingsLockLimit4;
+
+  /// No description provided for @settingsReachReach.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tầm với của bạn: khoảng {dp} dp (≈ {cm} cm)'**
+  String settingsReachReach(int dp, String cm);
+
+  /// No description provided for @settingsReachZoneGreen.
+  ///
+  /// In vi, this message translates to:
+  /// **'xanh (dễ)'**
+  String get settingsReachZoneGreen;
+
+  /// No description provided for @settingsReachZoneYellow.
+  ///
+  /// In vi, this message translates to:
+  /// **'vàng (hơi vươn)'**
+  String get settingsReachZoneYellow;
+
+  /// No description provided for @settingsReachZoneRed.
+  ///
+  /// In vi, this message translates to:
+  /// **'đỏ (khó)'**
+  String get settingsReachZoneRed;
+
+  /// No description provided for @editSimImeComposing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang soạn [{a}–{b}]'**
+  String editSimImeComposing(int a, int b);
+
+  /// No description provided for @editSimMergedAutoNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không cần gộp tự động.'**
+  String get editSimMergedAutoNone;
+
+  /// No description provided for @editSimMergedAuto.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã tự gộp {n} khối chỉ một bên sửa.'**
+  String editSimMergedAuto(int n);
+
+  /// No description provided for @settingsAboutReport.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} {label}\nBản dựng: {build}\nNền tảng: {platform}'**
+  String settingsAboutReport(
+    String name,
+    String label,
+    String build,
+    String platform,
+  );
 }
 
 class _AppLocalizationsDelegate

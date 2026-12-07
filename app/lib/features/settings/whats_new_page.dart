@@ -5,8 +5,8 @@ import '../../core/env/app_env.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import 'release_notes.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SET-WHATSNEW — ghi chú phát hành, mới nhất trước; bản đang chạy có nhãn.
 class WhatsNewPage extends ConsumerWidget {
@@ -23,12 +23,12 @@ class WhatsNewPage extends ConsumerWidget {
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text('${SettingsStrings.aboutVersion} ${r.version}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
+              Text('${context.l10n.settingsAboutVersion} ${r.version}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
               if (r.version == current)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
                   decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
-                  child: Text(SettingsStrings.whatsNewCurrent, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w800)),
+                  child: Text(context.l10n.settingsWhatsNewCurrent, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w800)),
                 ),
             ]),
             Text('${r.date.day}/${r.date.month}/${r.date.year}', style: ts(t.ink3, AppTokens.tXs)),
@@ -45,7 +45,7 @@ class WhatsNewPage extends ConsumerWidget {
         );
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.whatsNewTitle, children: [for (final r in releaseNotes) release(r)]),
+      child: SettingsSubpage(title: context.l10n.settingsWhatsNewTitle, children: [for (final r in releaseNotes) release(r)]),
     );
   }
 }

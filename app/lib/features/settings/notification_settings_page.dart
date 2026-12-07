@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,8 +10,8 @@ import '../../data/notifications/notification_prefs.dart';
 import '../../data/providers/notification_prefs_providers.dart';
 import '../../data/providers/reminder_providers.dart';
 import '../../data/reminders/reminder_permission.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SET-NOTIF — thông báo theo loại, giờ yên lặng, quyền hệ điều hành.
 /// TODO: "Lời nhắc mặc định" và "Gửi thử một thông báo" của prototype chưa làm (cần plugin thông báo thật).
@@ -22,19 +23,21 @@ class NotificationSettingsPage extends ConsumerWidget {
     return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
   }
 
-  static const _events = [
-    (NotifyKind.invited, 'user_plus', SettingsStrings.notifInvited, SettingsStrings.notifInvitedSub),
-    (NotifyKind.changed, 'clock', SettingsStrings.notifChanged, SettingsStrings.notifChangedSub),
-    (NotifyKind.reminder, 'bell', SettingsStrings.notifReminder, SettingsStrings.notifReminderSub),
+  static List<(NotifyKind, String, String, String)> _events(AppLocalizations l) => [
+    (NotifyKind.invited, 'user_plus', l.settingsNotifInvited, l.settingsNotifInvitedSub),
+    (NotifyKind.changed, 'clock', l.settingsNotifChanged, l.settingsNotifChangedSub),
+    (NotifyKind.reminder, 'bell', l.settingsNotifReminder, l.settingsNotifReminderSub),
   ];
-  static const _collab = [
-    (NotifyKind.mention, 'user', SettingsStrings.notifMention, SettingsStrings.notifMentionSub),
-    (NotifyKind.task, 'checklist', SettingsStrings.notifTask, SettingsStrings.notifTaskSub),
-    (NotifyKind.reply, 'note', SettingsStrings.notifReply, SettingsStrings.notifReplySub),
+
+  static List<(NotifyKind, String, String, String)> _collab(AppLocalizations l) => [
+    (NotifyKind.mention, 'user', l.settingsNotifMention, l.settingsNotifMentionSub),
+    (NotifyKind.task, 'checklist', l.settingsNotifTask, l.settingsNotifTaskSub),
+    (NotifyKind.reply, 'note', l.settingsNotifReply, l.settingsNotifReplySub),
   ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final t = context.tokens;
     final p = ref.watch(notificationPrefsProvider);
     final n = ref.read(notificationPrefsProvider.notifier);
@@ -99,19 +102,19 @@ class NotificationSettingsPage extends ConsumerWidget {
           const SizedBox(width: AppTokens.s3),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(denied ? SettingsStrings.notifPermOff : (granted ? SettingsStrings.notifPermOn : SettingsStrings.notifPermUnknown), style: ts(fg, AppTokens.tBody, w: FontWeight.w800)),
+              Text(denied ? l.settingsNotifPermOff : (granted ? l.settingsNotifPermOn : l.settingsNotifPermUnknown), style: ts(fg, AppTokens.tBody, w: FontWeight.w800)),
               const SizedBox(height: AppTokens.s1),
-              Text(!available ? SettingsStrings.notifPermUnavailable : (denied ? SettingsStrings.notifPermOffSub : SettingsStrings.notifPermOnSub), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+              Text(!available ? l.settingsNotifPermUnavailable : (denied ? l.settingsNotifPermOffSub : l.settingsNotifPermOnSub), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
               if (denied && available) ...[
                 const SizedBox(height: AppTokens.s2),
                 Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-                  PillButton(key: const Key('notif-perm-open-settings'), label: SettingsStrings.notifPermHow, kind: BtnKind.tonal, small: true, height: AppTokens.touchMin, expand: false, onTap: () => ref.read(reminderPermissionServiceProvider)?.openSettings()),
-                  PillButton(key: const Key('notif-perm-guide'), label: SettingsStrings.notifPermGuide, kind: BtnKind.outline, small: true, height: AppTokens.touchMin, expand: false, onTap: showGuide),
+                  PillButton(key: const Key('notif-perm-open-settings'), label: l.settingsNotifPermHow, kind: BtnKind.tonal, small: true, height: AppTokens.touchMin, expand: false, onTap: () => ref.read(reminderPermissionServiceProvider)?.openSettings()),
+                  PillButton(key: const Key('notif-perm-guide'), label: context.l10n.settingsNotifPermGuide, kind: BtnKind.outline, small: true, height: AppTokens.touchMin, expand: false, onTap: showGuide),
                 ]),
               ],
               if (!denied && !granted && available) ...[
                 const SizedBox(height: AppTokens.s2),
-                PillButton(key: const Key('notif-perm-enable'), label: SettingsStrings.notifPermEnable, leading: 'bell', small: true, height: AppTokens.touchMin, expand: false, onTap: runFlow),
+                PillButton(key: const Key('notif-perm-enable'), label: context.l10n.settingsNotifPermEnable, leading: 'bell', small: true, height: AppTokens.touchMin, expand: false, onTap: runFlow),
               ],
             ]),
           ),
@@ -129,22 +132,22 @@ class NotificationSettingsPage extends ConsumerWidget {
 
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.notifTitle, children: [
+      child: SettingsSubpage(title: context.l10n.settingsNotifTitle, children: [
         permCard(),
-        head(SettingsStrings.notifEvents),
-        kinds(_events),
-        head(SettingsStrings.notifCollab),
-        kinds(_collab),
-        head(SettingsStrings.notifQuiet),
+        head(context.l10n.settingsNotifEvents),
+        kinds(_events(context.l10n)),
+        head(context.l10n.settingsNotifCollab),
+        kinds(_collab(context.l10n)),
+        head(context.l10n.settingsNotifQuiet),
         card([
-          toggleRow('notif-quiet', 'moon', SettingsStrings.notifQuietTitle, SettingsStrings.notifQuietSub, p.quiet.enabled, () => n.setQuiet(QuietHours(enabled: !p.quiet.enabled, start: p.quiet.start, end: p.quiet.end))),
+          toggleRow('notif-quiet', 'moon', context.l10n.settingsNotifQuietTitle, context.l10n.settingsNotifQuietSub, p.quiet.enabled, () => n.setQuiet(QuietHours(enabled: !p.quiet.enabled, start: p.quiet.start, end: p.quiet.end))),
           if (p.quiet.enabled) ...[
-            slider('notif-quiet-start', SettingsStrings.notifQuietFrom, p.quiet.start, (v) => n.setQuiet(QuietHours(enabled: true, start: v, end: p.quiet.end))),
-            slider('notif-quiet-end', SettingsStrings.notifQuietTo, p.quiet.end, (v) => n.setQuiet(QuietHours(enabled: true, start: p.quiet.start, end: v))),
+            slider('notif-quiet-start', context.l10n.settingsNotifQuietFrom, p.quiet.start, (v) => n.setQuiet(QuietHours(enabled: true, start: v, end: p.quiet.end))),
+            slider('notif-quiet-end', context.l10n.settingsNotifQuietTo, p.quiet.end, (v) => n.setQuiet(QuietHours(enabled: true, start: p.quiet.start, end: v))),
           ],
         ]),
         const SizedBox(height: AppTokens.s3),
-        Text(SettingsStrings.notifFoot, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
+        Text(context.l10n.settingsNotifFoot, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
       ]),
     );
   }

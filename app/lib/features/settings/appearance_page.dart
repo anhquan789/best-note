@@ -7,8 +7,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SET-APPEARANCE — ba thẻ xem trước Sáng / Tối / Theo hệ thống; chạm là áp dụng ngay.
 class AppearancePage extends ConsumerWidget {
@@ -59,26 +59,26 @@ class AppearancePage extends ConsumerWidget {
       );
     }
 
-    return SettingsSubpage(title: SettingsStrings.appearanceTitle, children: [
-      if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.appearanceOffline)),
-      Text(SettingsStrings.appearanceLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+    return SettingsSubpage(title: context.l10n.settingsAppearanceTitle, children: [
+      if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.settingsAppearanceOffline)),
+      Text(context.l10n.settingsAppearanceLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
       const SizedBox(height: AppTokens.s4),
-      card(ThemeMode.light, SettingsStrings.themeLight, 'sun', Brightness.light),
+      card(ThemeMode.light, context.l10n.settingsThemeLight, 'sun', Brightness.light),
       const SizedBox(height: AppTokens.s3),
-      card(ThemeMode.dark, SettingsStrings.themeDark, 'moon', Brightness.dark),
+      card(ThemeMode.dark, context.l10n.settingsThemeDark, 'moon', Brightness.dark),
       const SizedBox(height: AppTokens.s3),
-      card(ThemeMode.system, SettingsStrings.themeSystem, 'settings', null),
+      card(ThemeMode.system, context.l10n.settingsThemeSystem, 'settings', null),
       const SizedBox(height: AppTokens.s6),
-      Semantics(header: true, child: Text(SettingsStrings.statusTitle, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+      Semantics(header: true, child: Text(context.l10n.settingsStatusTitle, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
       const SizedBox(height: AppTokens.s2),
       Wrap(spacing: 8, runSpacing: 8, children: [
-        _Status(SettingsStrings.statusSynced, 'check', t.success, t.successSoft),
-        _Status(SettingsStrings.statusOffline, 'cloud_off', t.warn, t.warnSoft),
-        _Status(SettingsStrings.statusError, 'info', t.danger, t.dangerSoft),
-        _Status(SettingsStrings.statusSyncing, 'cloud_sync', t.primary, t.primarySoft),
+        _Status(context.l10n.settingsStatusSynced, 'check', t.success, t.successSoft),
+        _Status(context.l10n.settingsStatusOffline, 'cloud_off', t.warn, t.warnSoft),
+        _Status(context.l10n.settingsStatusError, 'info', t.danger, t.dangerSoft),
+        _Status(context.l10n.settingsStatusSyncing, 'cloud_sync', t.primary, t.primarySoft),
       ]),
       const SizedBox(height: AppTokens.s3),
-      Text(SettingsStrings.statusNote, style: ts(t.ink3, AppTokens.tXs, h: 1.45)),
+      Text(context.l10n.settingsStatusNote, style: ts(t.ink3, AppTokens.tXs, h: 1.45)),
     ]);
   }
 }

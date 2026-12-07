@@ -5,8 +5,8 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/auth_providers.dart';
 import '../../data/repositories/auth_repository.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-SET-ACCOUNT — người dùng đang đăng nhập và nhà cung cấp (Google/Apple). Tài khoản không có mật khẩu riêng.
 /// TODO: sức khỏe tài khoản, phiên đăng nhập, liên kết thêm nhà cung cấp, xóa tài khoản (cần Firebase Auth thật).
@@ -19,9 +19,9 @@ class AccountPage extends ConsumerWidget {
     final user = ref.watch(currentAccountProvider);
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.accountTitle, children: [
+      child: SettingsSubpage(title: context.l10n.settingsAccountTitle, children: [
         if (user == null)
-          const NoteBox(key: Key('account-signed-out'), icon: 'user', text: SettingsStrings.accountSignedOut)
+          NoteBox(key: Key('account-signed-out'), icon: 'user', text: context.l10n.settingsAccountSignedOut)
         else ...[
           Container(
             width: double.infinity,
@@ -43,12 +43,12 @@ class AccountPage extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s1h),
                 decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                child: Text(user.provider == AuthProviderKind.google ? SettingsStrings.accountViaGoogle : SettingsStrings.accountViaApple, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
+                child: Text(user.provider == AuthProviderKind.google ? context.l10n.settingsAccountViaGoogle : context.l10n.settingsAccountViaApple, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
               ),
             ]),
           ),
           const SizedBox(height: AppTokens.s4),
-          const NoteBox(key: Key('account-no-password'), icon: 'shield', text: SettingsStrings.accountNoPassword),
+          NoteBox(key: Key('account-no-password'), icon: 'shield', text: context.l10n.settingsAccountNoPassword),
         ],
       ]),
     );

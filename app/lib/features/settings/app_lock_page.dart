@@ -6,8 +6,9 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/app_lock_providers.dart';
 import '../../data/security/app_lock.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-APPLOCK — bật/tắt khóa ứng dụng bằng xác thực của hệ điều hành (sinh trắc học hoặc mật mã thiết bị) và chọn thời gian chờ.
 /// Khác prototype: prototype dùng mã 6 số riêng của app; bản này dùng `AppLockService` (local_auth) theo TASKS-TDD E5, nên không có bước tạo/đổi mã.
@@ -21,28 +22,29 @@ class AppLockPage extends ConsumerWidget {
     final n = ref.read(appLockProvider.notifier);
     final messenger = ScaffoldMessenger.of(context);
 
+    final authFailed = context.l10n.settingsLockAuthFailed;
     Future<void> toggle() async {
       final ok = s.enabled ? await n.disable() : await n.enable();
       if (!ok) {
         messenger
           ..hideCurrentSnackBar()
-          ..showSnackBar(const SnackBar(content: Text(SettingsStrings.lockAuthFailed)));
+          ..showSnackBar(SnackBar(content: Text(authFailed)));
       }
     }
 
     final canToggle = s.available;
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.lockTitle, children: [
-        if (!s.available) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('applock-unavailable'), tone: NoteTone.warn, icon: 'lock', text: SettingsStrings.lockUnavailable)),
+      child: SettingsSubpage(title: context.l10n.settingsLockTitle, children: [
+        if (!s.available) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('applock-unavailable'), tone: NoteTone.warn, icon: 'lock', text: context.l10n.settingsLockUnavailable)),
         Container(
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Semantics(
             container: true,
             toggled: s.enabled,
             enabled: canToggle,
-            label: SettingsStrings.lockSwitch,
-            hint: SettingsStrings.lockSwitchSub,
+            label: context.l10n.settingsLockSwitch,
+            hint: context.l10n.settingsLockSwitchSub,
             excludeSemantics: true,
             onTap: canToggle ? toggle : null,
             child: GestureDetector(
@@ -57,7 +59,7 @@ class AppLockPage extends ConsumerWidget {
                   child: Row(children: [
                     AppIcon('lock', color: t.ink2),
                     const SizedBox(width: AppTokens.s3),
-                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(SettingsStrings.lockSwitch, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)), Text(SettingsStrings.lockSwitchSub, style: ts(t.ink3, AppTokens.tSm, h: 1.4))])),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(context.l10n.settingsLockSwitch, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)), Text(context.l10n.settingsLockSwitchSub, style: ts(t.ink3, AppTokens.tSm, h: 1.4))])),
                     const SizedBox(width: AppTokens.s3),
                     Switch(key: const Key('applock-switch'), value: s.enabled, onChanged: canToggle ? (_) => toggle() : null, activeTrackColor: t.primary, activeThumbColor: t.primaryInk, inactiveTrackColor: t.surface3, inactiveThumbColor: t.ink3),
                   ]),
@@ -67,7 +69,7 @@ class AppLockPage extends ConsumerWidget {
           ),
         ),
         if (s.enabled) ...[
-          Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(SettingsStrings.lockWhen, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)))),
+          Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(context.l10n.settingsLockWhen, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)))),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final o in LockTimeout.values)
               Semantics(
@@ -95,9 +97,9 @@ class AppLockPage extends ConsumerWidget {
           padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [AppIcon.sm('info', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(SettingsStrings.lockLimitsTitle, style: ts(t.warn, AppTokens.tBody, w: FontWeight.w800)))]),
+            Row(children: [AppIcon.sm('info', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.settingsLockLimitsTitle, style: ts(t.warn, AppTokens.tBody, w: FontWeight.w800)))]),
             const SizedBox(height: AppTokens.s2),
-            for (final l in SettingsStrings.lockLimits)
+            for (final l in context.l10n.settingsLockLimits)
               Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text('• $l', style: ts(t.ink2, AppTokens.tSm, h: 1.45))),
           ]),
         ),

@@ -7,7 +7,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/editing/composing.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
-import 'edit_sim_strings.dart';
+import '../../l10n/l10n.dart';
 
 const _logMax = 30;
 
@@ -46,13 +46,13 @@ class _ImeLabPageState extends ConsumerState<ImeLabPage> {
   void _onValue() {
     final r = _c.value.composing;
     final active = r.isValid && !r.isCollapsed;
-    final sig = active ? EditSimStrings.imeComposing(r.start, r.end) : '';
+    final sig = active ? context.l10n.editSimImeComposing(r.start, r.end) : '';
     if (active && sig != _lastRange) {
       _lastRange = sig;
       setState(() => _add(sig));
     } else if (!active && _wasComposing) {
       _lastRange = '';
-      setState(() => _add(EditSimStrings.imeDone));
+      setState(() => _add(context.l10n.editSimImeDone));
     }
     _wasComposing = active;
   }
@@ -64,9 +64,9 @@ class _ImeLabPageState extends ConsumerState<ImeLabPage> {
 
   void _linhInserts() {
     final v = _c.value;
-    final res = applyRemoteEdit(v.text, _composing, const TextEdit(at: 0, inserted: EditSimStrings.imeInsertText));
+    final res = applyRemoteEdit(v.text, _composing, TextEdit(at: 0, inserted: context.l10n.editSimImeInsertText));
     if (!res.applied) {
-      setState(() => _add(EditSimStrings.imeDeferred));
+      setState(() => _add(context.l10n.editSimImeDeferred));
       return;
     }
     final d = res.text.length - v.text.length;
@@ -76,7 +76,7 @@ class _ImeLabPageState extends ConsumerState<ImeLabPage> {
       selection: sel.isValid ? TextSelection(baseOffset: sel.baseOffset + d, extentOffset: sel.extentOffset + d) : TextSelection.collapsed(offset: res.text.length),
       composing: res.composing.isActive ? TextRange(start: res.composing.start, end: res.composing.end) : TextRange.empty,
     );
-    setState(() => _add(EditSimStrings.imeApplied));
+    setState(() => _add(context.l10n.editSimImeApplied));
   }
 
   @override
@@ -87,14 +87,14 @@ class _ImeLabPageState extends ConsumerState<ImeLabPage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SettingsSubpage(
-        title: EditSimStrings.imeTitle,
+        title: context.l10n.editSimImeTitle,
         children: [
-          if (offline) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('ime-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: EditSimStrings.imeOffline)),
-          Text(EditSimStrings.imeLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+          if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('ime-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.editSimImeOffline)),
+          Text(context.l10n.editSimImeLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
           const SizedBox(height: AppTokens.s4),
-          if (!canEdit) const Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('ime-viewer'), tone: NoteTone.info, icon: 'lock', text: EditSimStrings.imeViewerOnly)),
+          if (!canEdit) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('ime-viewer'), tone: NoteTone.info, icon: 'lock', text: context.l10n.editSimImeViewerOnly)),
           Semantics(
-            label: EditSimStrings.imeFieldLabel,
+            label: context.l10n.editSimImeFieldLabel,
             textField: true,
             child: TextField(
               key: const Key('ime-field'),
@@ -103,17 +103,17 @@ class _ImeLabPageState extends ConsumerState<ImeLabPage> {
               minLines: 3,
               maxLines: 6,
               style: ts(t.ink, AppTokens.tBody, h: 1.5),
-              decoration: InputDecoration(hintText: EditSimStrings.imeHint, filled: true, fillColor: t.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppTokens.rLg), borderSide: BorderSide(color: t.line))),
+              decoration: InputDecoration(hintText: context.l10n.editSimImeHint, filled: true, fillColor: t.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppTokens.rLg), borderSide: BorderSide(color: t.line))),
             ),
           ),
           const SizedBox(height: AppTokens.s3),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            PillButton(key: const Key('ime-insert'), label: EditSimStrings.imeInsert, kind: BtnKind.tonal, expand: false, onTap: canEdit ? _linhInserts : null),
-            PillButton(key: const Key('ime-clear'), label: EditSimStrings.imeClear, kind: BtnKind.outline, expand: false, onTap: _log.isEmpty ? null : () => setState(_log.clear)),
+            PillButton(key: const Key('ime-insert'), label: context.l10n.editSimImeInsert, kind: BtnKind.tonal, expand: false, onTap: canEdit ? _linhInserts : null),
+            PillButton(key: const Key('ime-clear'), label: context.l10n.editSimImeClear, kind: BtnKind.outline, expand: false, onTap: _log.isEmpty ? null : () => setState(_log.clear)),
           ]),
-          const SmHead(EditSimStrings.imeLogHead),
+          SmHead(context.l10n.editSimImeLogHead),
           if (_log.isEmpty)
-            Text(EditSimStrings.imeLogEmpty, key: const Key('ime-log-empty'), style: ts(t.ink3, AppTokens.tSm, h: 1.4))
+            Text(context.l10n.editSimImeLogEmpty, key: const Key('ime-log-empty'), style: ts(t.ink3, AppTokens.tSm, h: 1.4))
           else
             SmCard(children: [
               for (var i = 0; i < _log.length; i++)
@@ -126,7 +126,7 @@ class _ImeLabPageState extends ConsumerState<ImeLabPage> {
                 ),
             ]),
           const SizedBox(height: AppTokens.s4),
-          Text(EditSimStrings.imeNote, style: ts(t.ink3, AppTokens.tXs, h: 1.45)),
+          Text(context.l10n.editSimImeNote, style: ts(t.ink3, AppTokens.tXs, h: 1.45)),
         ],
       ),
     );
