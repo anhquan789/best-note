@@ -7,6 +7,7 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/text_scale_scope.dart';
+import 'settings_more_widgets.dart';
 import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
 
@@ -169,6 +170,11 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
           ]),
         ),
       ),
+      const SmHead(SettingsStrings.a11yHead),
+      SmCard(children: [
+        SmSwitchRow(id: 'a11y-motion', title: SettingsStrings.a11yMotion, hint: SettingsStrings.a11yMotionHint, value: ref.watch(reduceMotionProvider), onChanged: ref.read(reduceMotionProvider.notifier).set),
+        SmSwitchRow(id: 'a11y-bold', title: SettingsStrings.a11yBold, hint: SettingsStrings.a11yBoldHint, value: ref.watch(boldTextProvider), onChanged: ref.read(boldTextProvider.notifier).set),
+      ]),
     ]));
   }
 }

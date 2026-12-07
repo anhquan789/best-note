@@ -27,6 +27,11 @@ abstract final class SettingsStrings {
   static const themeDark = 'Tối';
   static const version = '1.0.0';
 
+  static const a11yHead = 'Trợ năng';
+  static const a11yMotion = 'Giảm chuyển động';
+  static const a11yMotionHint = 'Tắt hoạt ảnh chuyển màn hình và hiệu ứng. Cộng với cài đặt của máy.';
+  static const a11yBold = 'Chữ đậm';
+  static const a11yBoldHint = 'Làm đậm chữ cho dễ đọc. Cộng với cài đặt của máy.';
   static const textTitle = 'Cỡ chữ và trợ năng';
   static const textLead = 'Kéo để xem trước, nhả tay để áp dụng cho cả app. Cài đặt này nằm trên máy, dùng được cả khi ngoại tuyến.';
   static const textLabel = 'Cỡ chữ';

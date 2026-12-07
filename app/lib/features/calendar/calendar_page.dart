@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -252,12 +253,14 @@ class _MonthPage extends StatelessWidget {
         ]),
         Expanded(
           child: LayoutBuilder(builder: (context, c) {
-            final rowH = c.maxHeight / 6;
-            return Column(children: [
+            // Mỗi ô ngày là vùng chạm: không thấp hơn touchMin (NFR-020). Màn thấp thì lưới cuộn được thay vì co ô.
+            final rowH = math.max(c.maxHeight / 6, AppTokens.touchMin + 2 * _cellGap);
+            return SingleChildScrollView(child: Column(children: [
               for (var r = 0; r < 6; r++)
                 SizedBox(
                   height: rowH,
-                  child: Row(children: [
+                  // stretch: ô ngày lấp đầy cả hàng nên vùng chạm bằng đúng vùng tô sáng khi chọn.
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     if (showWeekNumbers)
                       SizedBox(
                         width: AppTokens.s6,
@@ -285,7 +288,7 @@ class _MonthPage extends StatelessWidget {
                       ),
                   ]),
                 ),
-            ]);
+            ]));
           }),
         ),
         if (far)
@@ -301,6 +304,9 @@ class _MonthPage extends StatelessWidget {
     );
   }
 }
+
+/// Khoảng hở quanh mỗi ô ngày trong lưới tháng; chiều cao hàng = vùng chạm + hai khoảng hở.
+const _cellGap = 1.5;
 
 class _DayCell extends StatelessWidget {
   const _DayCell({required this.labels, required this.day, required this.month, required this.today, required this.selected, required this.events, required this.far, required this.onTap});
@@ -326,7 +332,7 @@ class _DayCell extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          margin: const EdgeInsets.all(1.5),
+          margin: const EdgeInsets.all(_cellGap),
           padding: const EdgeInsets.fromLTRB(2, 4, 2, 2),
           decoration: BoxDecoration(
             color: isSel ? t.primarySoft : (n > 0 ? t.surface : Colors.transparent),
