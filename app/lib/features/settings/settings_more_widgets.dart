@@ -72,44 +72,47 @@ class SmSwitchRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    return InkWell(
-      onTap: () => onChanged(!value),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppTokens.s4,
-          vertical: AppTokens.s2,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: ts(
-                      t.ink,
-                      AppTokens.tBody,
-                      w: FontWeight.w700,
-                      h: 1.3,
+    // Gộp hàng và công tắc thành MỘT nút cho trình đọc màn hình (nhãn + bật/tắt), thay vì hai nút trùng nhau.
+    return MergeSemantics(
+      child: InkWell(
+        onTap: () => onChanged(!value),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppTokens.s4,
+            vertical: AppTokens.s2,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: ts(
+                        t.ink,
+                        AppTokens.tBody,
+                        w: FontWeight.w700,
+                        h: 1.3,
+                      ),
                     ),
-                  ),
-                  if (hint != null)
-                    Text(hint!, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-                ],
+                    if (hint != null)
+                      Text(hint!, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+                  ],
+                ),
               ),
-            ),
-            Switch(
-              key: Key('$id-switch'),
-              value: value,
-              onChanged: onChanged,
-              activeTrackColor: t.primary,
-              activeThumbColor: t.primaryInk,
-              inactiveTrackColor: t.surface3,
-              inactiveThumbColor: t.ink3,
-            ),
-          ],
+              Switch(
+                key: Key('$id-switch'),
+                value: value,
+                onChanged: onChanged,
+                activeTrackColor: t.primary,
+                activeThumbColor: t.primaryInk,
+                inactiveTrackColor: t.surface3,
+                inactiveThumbColor: t.ink3,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -144,7 +147,10 @@ class SmChoice extends StatelessWidget {
             minHeight: AppTokens.touch,
             minWidth: AppTokens.touchLg,
           ),
-          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppTokens.s4,
+            vertical: AppTokens.s3,
+          ),
           decoration: BoxDecoration(
             color: selected ? t.primarySoft : t.surface2,
             borderRadius: BorderRadius.circular(AppTokens.rLg),
