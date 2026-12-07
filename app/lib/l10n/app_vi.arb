@@ -1,0 +1,64 @@
+{
+  "@@locale": "vi",
+  "settingsTitle": "Cài đặt",
+  "commonBack": "Quay lại",
+  "settingsSearchHint": "Tìm cài đặt",
+  "aboutTitle": "Trợ giúp và phiên bản",
+  "aboutVersion": "Phiên bản",
+  "aboutVersionLine": "Phiên bản {version}",
+  "@aboutVersionLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBuild": "Bản dựng",
+  "aboutPlatform": "Nền tảng",
+  "aboutOffline": "Ngoại tuyến — liên kết web (trang hỗ trợ, chính sách) chưa mở được",
+  "aboutSupport": "Hỗ trợ",
+  "aboutMail": "Gửi email cho hỗ trợ",
+  "aboutCopiedMail": "Đã sao chép địa chỉ email hỗ trợ",
+  "aboutLangs": "Hỗ trợ bằng",
+  "aboutLangsSub": "Tiếng Việt · 日本語 · English",
+  "aboutInfoTitle": "Thông tin để kèm khi báo lỗi",
+  "aboutCopyInfo": "Sao chép thông tin",
+  "aboutCopiedInfo": "Đã sao chép thông tin phiên bản",
+  "aboutLegal": "Pháp lý",
+  "aboutPrivacy": "Chính sách quyền riêng tư",
+  "aboutTerms": "Điều khoản sử dụng",
+  "aboutCopyright": "© 2026 Team Calendar Notes",
+  "helpTitle": "Trợ giúp",
+  "helpFaq": "Câu hỏi thường gặp",
+  "faq1Q": "App có dùng được khi không có mạng không?",
+  "faq1A": "Có. Ghi chú và lịch được lưu ngay trên máy nên bạn xem và sửa được mà không cần mạng.",
+  "faq2Q": "Ghi chú đã xóa có lấy lại được không?",
+  "faq2A": "Có. Ghi chú nằm trong thùng rác một thời gian trước khi bị xóa hẳn; bạn khôi phục từ đó.",
+  "faq3Q": "Tuần của tôi bắt đầu từ Chủ Nhật, đổi thế nào?",
+  "faq3A": "Vào Cài đặt › Ngôn ngữ và khu vực › Tuần bắt đầu từ, rồi chọn ngày bạn muốn.",
+  "faq4Q": "Chữ trong app quá nhỏ, làm sao phóng to?",
+  "faq4A": "Vào Cài đặt › Cỡ chữ và trợ năng, rồi chọn cỡ chữ bạn muốn hoặc để app theo cỡ chữ của máy.",
+  "faq5Q": "Làm sao đổi giữa giao diện sáng và tối?",
+  "faq5A": "Vào Cài đặt › Giao diện, rồi chọn Sáng, Tối hoặc Theo hệ thống.",
+  "languageTitle": "Ngôn ngữ",
+  "languageLead": "Chọn ngôn ngữ ưu tiên. Đổi ngay, không cần cài lại hay đăng nhập lại.",
+  "languageOffline": "Ngoại tuyến — đổi ngôn ngữ vẫn áp dụng ngay (chuỗi nằm sẵn trong app)",
+  "languageSystem": "Theo ngôn ngữ của máy",
+  "languageNameVi": "Tiếng Việt",
+  "languageNameEn": "English",
+  "languageNameJa": "日本語",
+  "languagePreview": "Xem trước",
+  "languagePreviewKept": "Nội dung bạn viết giữ nguyên, không bị dịch",
+  "languageScope": "Áp dụng ngay cho Giới thiệu, Trợ giúp, Ngôn ngữ và lịch; các màn khác sẽ được dịch dần ở các bước sau.",
+  "languageFormatLine": "Ngày: {date} · Số: {number}",
+  "@languageFormatLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  }
+}

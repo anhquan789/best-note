@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/app_localizations.dart';
 import 'dart:ui' show Tristate;
 
 import 'package:best_note/core/env/app_env.dart';
@@ -33,6 +34,8 @@ Future<List<String>> open(WidgetTester tester, {double scale = 1, AppEnv? env}) 
   return copied;
 }
 
+final faqVi = helpFaqFor(lookupAppLocalizations(const Locale('vi')));
+
 void main() {
   setUpAll(loadTestFonts);
 
@@ -43,17 +46,17 @@ void main() {
   });
 
   test('câu hỏi thường gặp: đủ số lượng, có nội dung, câu hỏi không trùng', () {
-    expect(helpFaq.length, greaterThanOrEqualTo(5));
-    for (final f in helpFaq) {
+    expect(faqVi.length, greaterThanOrEqualTo(5));
+    for (final f in faqVi) {
       expect(f.question.trim(), isNotEmpty);
       expect(f.answer.trim(), isNotEmpty);
     }
-    expect({for (final f in helpFaq) f.question}.length, helpFaq.length);
+    expect({for (final f in faqVi) f.question}.length, faqVi.length);
   });
 
   test('trợ giúp không nhắc tính năng chưa chạy ở bản release (sinh trắc học, đồng bộ máy chủ, mời bằng liên kết)', () {
     const chuaCo = ['Face ID', 'vân tay', 'sinh trắc', 'máy chủ', 'Wi-Fi', 'liên kết mời', 'đồng bộ'];
-    for (final f in helpFaq) {
+    for (final f in faqVi) {
       for (final tu in chuaCo) {
         expect(f.question.contains(tu) || f.answer.contains(tu), isFalse, reason: '"$tu" trong "${f.question}"');
       }
@@ -62,28 +65,28 @@ void main() {
 
   testWidgets('bản prod chưa có email hỗ trợ thật thì ẩn dòng email', (tester) async {
     await open(tester, env: AppEnv.prod);
-    await tester.scrollUntilVisible(find.text(helpFaq.last.question), 200, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(find.text(faqVi.last.question), 200, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('help-mail')), findsNothing);
   });
 
   testWidgets('mở đầu chỉ hiện câu hỏi, chưa hiện câu trả lời', (tester) async {
     await open(tester);
-    expect(find.text(helpFaq.first.question), findsOneWidget);
-    expect(find.text(helpFaq.first.answer), findsNothing);
+    expect(find.text(faqVi.first.question), findsOneWidget);
+    expect(find.text(faqVi.first.answer), findsNothing);
   });
 
   testWidgets('chạm câu hỏi mở câu trả lời; mở câu khác thì đóng câu cũ; chạm lại thì đóng', (tester) async {
     await open(tester);
     await tester.tap(find.byKey(const Key('help-q-0')));
     await tester.pump();
-    expect(find.text(helpFaq[0].answer), findsOneWidget);
+    expect(find.text(faqVi[0].answer), findsOneWidget);
     await tester.tap(find.byKey(const Key('help-q-1')));
     await tester.pump();
-    expect(find.text(helpFaq[0].answer), findsNothing);
-    expect(find.text(helpFaq[1].answer), findsOneWidget);
+    expect(find.text(faqVi[0].answer), findsNothing);
+    expect(find.text(faqVi[1].answer), findsOneWidget);
     await tester.tap(find.byKey(const Key('help-q-1')));
     await tester.pump();
-    expect(find.text(helpFaq[1].answer), findsNothing);
+    expect(find.text(faqVi[1].answer), findsNothing);
   });
 
   testWidgets('câu hỏi báo trạng thái mở/đóng cho trình đọc màn hình', (tester) async {

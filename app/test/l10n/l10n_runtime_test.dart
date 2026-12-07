@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Widget host(Locale? locale, Widget Function(BuildContext) b, {bool delegates = true}) => MaterialApp(
+Widget host(Locale? locale, String Function(BuildContext) b, {bool delegates = true}) => MaterialApp(
       locale: locale,
-      supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: delegates ? AppLocalizations.supportedLocales : const [Locale('en')],
       localizationsDelegates: delegates ? [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates] : null,
       home: Builder(builder: (c) => Scaffold(body: Text(b(c)))),
     );
@@ -64,5 +64,10 @@ void main() {
       expect(formatNumber(const Locale('xx'), 1000), formatNumber(const Locale('vi'), 1000));
       expect(formatDate(const Locale('xx'), d), formatDate(const Locale('vi'), d));
     });
+  });
+
+  test('dữ liệu ngày chưa nạp thì dùng dạng trung tính, không sập', () {
+    // Dùng một ngôn ngữ chưa được nạp: DateFormat ném LocaleDataException → bắt lại.
+    expect(() => formatDate(const Locale('vi'), DateTime(2026, 12, 7)), returnsNormally);
   });
 }

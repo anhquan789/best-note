@@ -13,6 +13,8 @@ import 'core/router/app_router.dart';
 import 'core/state/app_state.dart';
 import 'core/state/prefs.dart';
 import 'core/theme/app_theme.dart';
+import 'l10n/app_localizations.dart';
+import 'l10n/formats.dart';
 
 /// Điểm vào chung của mọi flavor (`main.dart`, `main_dev.dart`, `main_staging.dart`, `main_prod.dart`).
 Future<void> bootstrap(AppEnv env) async {
@@ -20,6 +22,7 @@ Future<void> bootstrap(AppEnv env) async {
   // TODO(M0): Firebase.initializeApp(options theo env) sau khi chủ dự án gửi firebase_options.
   // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
   final prefs = await SharedPreferences.getInstance();
+  await initFormats();
   runApp(ProviderScope(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
@@ -49,10 +52,10 @@ class BestNoteApp extends ConsumerWidget {
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: ref.watch(themeModeProvider),
-      // Chỉ áp dụng cho widget của Flutter (lịch chọn ngày, tooltip…) và nhãn lịch; chuỗi của app chờ bước i18n (ARB).
+      // Chuỗi của app nằm trong ARB (lib/l10n); các nhóm chưa di chuyển vẫn là tiếng Việt cho tới các lát i18n sau.
       locale: ref.watch(effectiveLocaleProvider),
-      supportedLocales: [for (final c in supportedLanguageCodes) Locale(c)],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       builder: (context, child) => TextScaleScope(child: AppLockGate(child: child ?? const SizedBox.shrink())),
       routerConfig: ref.watch(routerProvider),
     );
