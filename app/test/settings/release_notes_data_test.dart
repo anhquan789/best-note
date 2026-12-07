@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart' show viLocalizations;
 import 'package:best_note/features/settings/release_notes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,7 +14,7 @@ void main() {
   test('không khoe chức năng chưa chạy ở bản release (sinh trắc học, đồng bộ lên máy chủ, mời bằng liên kết)', () {
     const chuaCo = ['sinh trắc', 'Face ID', 'vân tay', 'máy chủ', 'đồng bộ', 'liên kết mời', 'Wi-Fi'];
     for (final r in releaseNotes) {
-      for (final item in r.items) {
+      for (final item in r.items(viLocalizations())) {
         for (final tu in chuaCo) {
           expect(item.contains(tu), isFalse, reason: '"$tu" trong "$item"');
         }
