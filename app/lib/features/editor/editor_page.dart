@@ -30,6 +30,7 @@ import '../../data/providers/comments_providers.dart';
 import 'editor_strings.dart';
 import 'event_deleted_card.dart';
 import 'event_note_header.dart';
+import 'presence_bar.dart';
 import 'event_note_strings.dart';
 import '../../data/notes/editor_failure.dart';
 import 'note_versions_strings.dart';
@@ -477,6 +478,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     }
 
     List<Widget> headOf(NoteDocument doc) => [
+        if (state?.persisted ?? false) PresenceBar(noteId: widget.args.noteId),
         if (state?.persisted ?? false) EventNoteHeader(noteId: widget.args.noteId),
         if (state?.persisted ?? false) EventDeletedCard(noteId: widget.args.noteId),
         if (stats != null) _ReadBadges(stats: stats),

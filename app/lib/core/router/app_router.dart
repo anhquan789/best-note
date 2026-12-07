@@ -74,6 +74,7 @@ import '../../features/settings/about_page.dart';
 import '../../features/settings/account_page.dart';
 import '../../features/settings/ime_lab_page.dart';
 import '../../features/settings/merge_lab_page.dart';
+import '../../features/editor/presence_page.dart';
 import '../../features/settings/export_page.dart';
 import '../../features/settings/gestures_page.dart';
 import '../../features/settings/notes_prefs_page.dart';
@@ -190,6 +191,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ]),
                 appRoute(path: 'style/:id', builder: (_, state) => NoteStylePage(noteId: state.pathParameters['id'] ?? '')),
                 appRoute(path: 'quick', builder: (_, _) => const QuickNotePage()),
+                appRoute(path: 'presence/:id', builder: (_, state) => PresencePage(noteId: state.pathParameters['id'] ?? '')),
                 appRoute(
                   path: 'editor',
                   // Chặn cả liên kết sâu: người không có quyền sửa không vào được trình soạn thảo "ghi chú mới".
