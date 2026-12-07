@@ -10,6 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/test_fonts.dart';
 
+/// Ghim đồng hồ để kết quả không đổi theo ngày chạy (tuần hiển thị, cột của sự kiện).
+final _fixedNow = DateTime(2026, 10, 26, 12);
+
 class _Session extends SessionNotifier {
   @override
   SessionState build() => const SessionState(signedIn: true, consented: true, workspaceChosen: true);
@@ -80,9 +83,13 @@ List<Target> tooSmall(List<Target> ts, {Size screen = const Size(402, 874)}) {
 }
 
 /// Nút nằm cao hơn nút đứng trước nó trong thứ tự đọc quá [tolerance] px (đọc nhảy ngược lên): dấu hiệu thứ tự đọc sai.
-List<String> readingJumps(List<Target> ts, {double tolerance = 40}) {
+///
+/// [byColumn] cho lưới đọc theo CỘT (lưới tuần: hết cột ngày này sang cột kế): chỉ so các nút liên tiếp nằm cùng một cột (cách nhau < 20px theo chiều ngang);
+/// nhảy ngược theo chiều dọc giữa hai cột là đúng thiết kế.
+List<String> readingJumps(List<Target> ts, {double tolerance = 40, bool byColumn = false}) {
   final out = <String>[];
   for (var i = 1; i < ts.length; i++) {
+    if (byColumn && (ts[i].rect.left - ts[i - 1].rect.left).abs() >= 20) continue;
     if (ts[i].rect.top < ts[i - 1].rect.top - tolerance && ts[i].rect.top < ts[i - 1].rect.bottom - tolerance) out.add('${ts[i - 1]} → ${ts[i]}');
   }
   return out;
@@ -105,7 +112,7 @@ Future<List<Target>> open(WidgetTester tester, String route) async {
   tester.view.physicalSize = const Size(402, 874);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(ProviderScope(overrides: [sessionProvider.overrideWith(_Session.new), currentRoleProvider.overrideWith(_Owner.new)], child: const BestNoteApp()));
+  await tester.pumpWidget(ProviderScope(overrides: [sessionProvider.overrideWith(_Session.new), currentRoleProvider.overrideWith(_Owner.new), clockProvider.overrideWithValue(() => _fixedNow)], child: const BestNoteApp()));
   await settle(tester);
   ProviderScope.containerOf(tester.element(find.byType(BestNoteApp))).read(routerProvider).go(route);
   await settle(tester);
@@ -131,7 +138,8 @@ void main() {
         final ts = await open(tester, route);
         expect(ts, isNotEmpty, reason: 'không đọc được nút nào ở $route');
         expect(tooSmall(ts), isEmpty, reason: 'vùng chạm nhỏ hơn ${AppTokens.touchMin} ở $route');
-        expect(readingJumps(ts), isEmpty, reason: 'thứ tự đọc nhảy ngược ở $route');
+        // Lưới tuần đọc theo từng cột ngày nên chỉ so trong cùng cột.
+        expect(readingJumps(ts, byColumn: route == '/calendar/week'), isEmpty, reason: 'thứ tự đọc nhảy ngược ở $route');
       });
     }
   }
