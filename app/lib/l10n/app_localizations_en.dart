@@ -5483,4 +5483,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get releaseNote010Item4 =>
       'Larger text sizes and light/dark appearance.';
+
+  @override
+  String get settingsLockTimeoutImmediately => 'Immediately';
+
+  @override
+  String get settingsLockTimeoutOneMinute => 'After 1 minute';
+
+  @override
+  String get settingsLockTimeoutFiveMinutes => 'After 5 minutes';
+
+  @override
+  String get settingsLockTimeoutFifteenMinutes => 'After 15 minutes';
 }

@@ -10,6 +10,7 @@ import '../../data/security/app_lock.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-SET-SECURITY — một chỗ xem tình trạng bảo vệ: khóa ứng dụng (bật/tắt ở màn Khóa ứng dụng), thời gian khóa lại, thiết bị đã đăng nhập.
 /// "Đăng nhập trên máy mới" luôn bật và không tắt được.
@@ -144,7 +145,7 @@ class SecurityPage extends ConsumerWidget {
                 for (final o in LockTimeout.values)
                   SmChoice(
                     key: Key('security-timeout-${o.name}'),
-                    label: o.label,
+                    label: context.l10n.settingsLockTimeoutName(o),
                     selected: s.timeout == o,
                     onTap: () => n.setTimeout(o),
                   ),

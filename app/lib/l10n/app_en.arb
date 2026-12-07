@@ -1616,5 +1616,9 @@
   "releaseNote010Item1": "Month, week, day and list calendars; choose the first day of the week, 12/24-hour time and show week numbers.",
   "releaseNote010Item2": "Quickly create events with an optional default duration.",
   "releaseNote010Item3": "Notes, folders, tags, trash and search.",
-  "releaseNote010Item4": "Larger text sizes and light/dark appearance."
+  "releaseNote010Item4": "Larger text sizes and light/dark appearance.",
+  "settingsLockTimeoutImmediately": "Immediately",
+  "settingsLockTimeoutOneMinute": "After 1 minute",
+  "settingsLockTimeoutFiveMinutes": "After 5 minutes",
+  "settingsLockTimeoutFifteenMinutes": "After 15 minutes"
 }

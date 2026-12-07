@@ -75,7 +75,7 @@ class AppLockPage extends ConsumerWidget {
               Semantics(
                 button: true,
                 selected: s.timeout == o,
-                label: o.label,
+                label: context.l10n.settingsLockTimeoutName(o),
                 excludeSemantics: true,
                 child: GestureDetector(
                   key: Key('applock-timeout-${o.name}'),
@@ -85,7 +85,7 @@ class AppLockPage extends ConsumerWidget {
                     constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                     decoration: BoxDecoration(color: s.timeout == o ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                    child: Center(widthFactor: 1, child: Text(o.label, style: ts(s.timeout == o ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
+                    child: Center(widthFactor: 1, child: Text(context.l10n.settingsLockTimeoutName(o), style: ts(s.timeout == o ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
                   ),
                 ),
               ),

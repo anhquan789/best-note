@@ -1,3 +1,4 @@
+import '../../data/security/app_lock.dart' show LockTimeout;
 import '../../data/settings/gesture_prefs.dart';
 import '../../data/settings/layout_class.dart';
 import '../../data/settings/personalize_prefs.dart';
@@ -164,6 +165,9 @@ extension SettingsL10n on AppLocalizations {
         _ => settingLabel(id),
       };
   String settingsMoreOnOff(bool v) => v ? settingsMoreOn : settingsMoreOff;
+
+  /// Nhãn "Sau 5 phút"... theo ngôn ngữ (thay cho `LockTimeout.label` của lớp dữ liệu, chỉ có tiếng Việt).
+  String settingsLockTimeoutName(LockTimeout o) => switch (o) { LockTimeout.immediately => settingsLockTimeoutImmediately, LockTimeout.oneMinute => settingsLockTimeoutOneMinute, LockTimeout.fiveMinutes => settingsLockTimeoutFiveMinutes, LockTimeout.fifteenMinutes => settingsLockTimeoutFifteenMinutes };
 
   List<String> get settingsM2LogResetKeepList => [settingsM2LogResetKeep1, settingsM2LogResetKeep2, settingsM2LogResetKeep3, settingsM2LogResetKeep4];
 

@@ -5378,4 +5378,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get releaseNote010Item4 => 'Cỡ chữ lớn hơn và giao diện sáng/tối.';
+
+  @override
+  String get settingsLockTimeoutImmediately => 'Ngay lập tức';
+
+  @override
+  String get settingsLockTimeoutOneMinute => 'Sau 1 phút';
+
+  @override
+  String get settingsLockTimeoutFiveMinutes => 'Sau 5 phút';
+
+  @override
+  String get settingsLockTimeoutFifteenMinutes => 'Sau 15 phút';
 }

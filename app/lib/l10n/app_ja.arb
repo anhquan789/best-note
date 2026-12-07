@@ -1616,5 +1616,9 @@
   "releaseNote010Item1": "月・週・日・リストのカレンダー。週の開始日、12/24時間表示、週番号の表示を選べます。",
   "releaseNote010Item2": "既定の長さを選んで、予定をすばやく作成できます。",
   "releaseNote010Item3": "ノート、フォルダ、タグ、ゴミ箱、検索。",
-  "releaseNote010Item4": "大きい文字サイズとライト/ダークの外観。"
+  "releaseNote010Item4": "大きい文字サイズとライト/ダークの外観。",
+  "settingsLockTimeoutImmediately": "すぐに",
+  "settingsLockTimeoutOneMinute": "1分後",
+  "settingsLockTimeoutFiveMinutes": "5分後",
+  "settingsLockTimeoutFifteenMinutes": "15分後"
 }

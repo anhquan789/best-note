@@ -9806,6 +9806,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Cỡ chữ lớn hơn và giao diện sáng/tối.'**
   String get releaseNote010Item4;
+
+  /// No description provided for @settingsLockTimeoutImmediately.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngay lập tức'**
+  String get settingsLockTimeoutImmediately;
+
+  /// No description provided for @settingsLockTimeoutOneMinute.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau 1 phút'**
+  String get settingsLockTimeoutOneMinute;
+
+  /// No description provided for @settingsLockTimeoutFiveMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau 5 phút'**
+  String get settingsLockTimeoutFiveMinutes;
+
+  /// No description provided for @settingsLockTimeoutFifteenMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau 15 phút'**
+  String get settingsLockTimeoutFifteenMinutes;
 }
 
 class _AppLocalizationsDelegate

@@ -2533,5 +2533,9 @@
   "releaseNote010Item1": "Lịch tháng, tuần, ngày và danh sách; chọn ngày đầu tuần, giờ 12/24 và hiện số tuần.",
   "releaseNote010Item2": "Tạo nhanh sự kiện với thời lượng mặc định tùy chọn.",
   "releaseNote010Item3": "Ghi chú, thư mục, thẻ, thùng rác và tìm kiếm.",
-  "releaseNote010Item4": "Cỡ chữ lớn hơn và giao diện sáng/tối."
+  "releaseNote010Item4": "Cỡ chữ lớn hơn và giao diện sáng/tối.",
+  "settingsLockTimeoutImmediately": "Ngay lập tức",
+  "settingsLockTimeoutOneMinute": "Sau 1 phút",
+  "settingsLockTimeoutFiveMinutes": "Sau 5 phút",
+  "settingsLockTimeoutFifteenMinutes": "Sau 15 phút"
 }

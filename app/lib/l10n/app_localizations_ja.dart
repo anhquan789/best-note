@@ -5179,4 +5179,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get releaseNote010Item4 => '大きい文字サイズとライト/ダークの外観。';
+
+  @override
+  String get settingsLockTimeoutImmediately => 'すぐに';
+
+  @override
+  String get settingsLockTimeoutOneMinute => '1分後';
+
+  @override
+  String get settingsLockTimeoutFiveMinutes => '5分後';
+
+  @override
+  String get settingsLockTimeoutFifteenMinutes => '15分後';
 }
