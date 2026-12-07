@@ -194,11 +194,11 @@ class NoteRow extends StatelessWidget {
                           child: Text(note.title,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600, height: _lh)),
+                              style: TextStyle(color: t.ink, fontSize: AppTokens.tBody, fontWeight: FontWeight.w600, height: _lh)),
                         ),
                         if (note.pinned) ...[const SizedBox(width: AppTokens.s1h), AppIcon.sm('pin', color: t.ink)],
                         const SizedBox(width: AppTokens.s1h),
-                        Text(note.time, style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
+                        Text(note.time, style: TextStyle(color: t.ink3, fontSize: AppTokens.tXs, height: _lh)),
                         if (onActions != null) _MoreButton(label: context.l10n.noteActSemanticsMore(note.title), onTap: onActions!),
                       ],
                     ),
@@ -206,13 +206,13 @@ class NoteRow extends StatelessWidget {
                       Row(key: Key('note-locked-${note.id}'), children: [
                         AppIcon.sm('lock', color: t.ink3),
                         const SizedBox(width: AppTokens.s1),
-                        Text(context.l10n.noteActLockedPreview, style: TextStyle(color: t.ink3, fontSize: 14, height: _lh)),
+                        Text(context.l10n.noteActLockedPreview, style: TextStyle(color: t.ink3, fontSize: AppTokens.tSm, height: _lh)),
                       ])
                     else
                       Text(note.preview,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: t.ink3, fontSize: 14, height: _lh)),
+                          style: TextStyle(color: t.ink3, fontSize: AppTokens.tSm, height: _lh)),
                     const SizedBox(height: AppTokens.s2),
                     _Meta(note: note, folderName: folderName),
                   ],
@@ -235,7 +235,7 @@ class _Meta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final style = TextStyle(color: t.ink3, fontSize: 12, height: _lh);
+    final style = TextStyle(color: t.ink3, fontSize: AppTokens.tXs, height: _lh);
     final palette = t.eventColors;
     return Row(
       children: [
@@ -244,7 +244,7 @@ class _Meta extends StatelessWidget {
           height: 22,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: palette[note.by.colorIndex % palette.length], shape: BoxShape.circle),
-          child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: 9, fontWeight: FontWeight.w800, height: _lh)),
+          child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: AppTokens.tNano, fontWeight: FontWeight.w800, height: _lh)),
         ),
         const SizedBox(width: AppTokens.s1h),
         Text(note.by.displayName, style: style),
@@ -253,7 +253,7 @@ class _Meta extends StatelessWidget {
           const SizedBox(width: AppTokens.s1h),
           Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
           const SizedBox(width: AppTokens.s1h),
-          Text('${note.collab}', style: TextStyle(color: t.success, fontSize: 12, height: _lh)),
+          Text('${note.collab}', style: TextStyle(color: t.success, fontSize: AppTokens.tXs, height: _lh)),
         ],
       ],
     );

@@ -127,7 +127,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double stroke = 1, strokeStrong = 2;
 
   // Cỡ chữ (--t-*, chưa nhân hệ số cỡ chữ: `ts()` lo việc đó).
-  static const double tMicro = 11, tXs = 12, tSm = 14, tBody = 16, tH = 17, tLg = 18, tXl = 20, tTitle = 22, tDisplay = 28;
+  static const double tNano = 9, tMicro = 11, tXs = 12, tCode = 12.5, tSm = 14, tBody = 16, tH = 17, tLg = 18, tXl = 20, tTitle = 22, tDisplay = 28;
+  // tNano: chữ cái đầu trong huy hiệu avatar nhỏ ở dòng ghi chú; tCode: chữ đơn cách (Menlo) của văn bản điều khoản/đồng ý.
 
   /// --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace (mã liên kết, mã mời).
   static const String fontMono = 'Menlo';
