@@ -3,7 +3,6 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/role_sheet.dart';
 import 'package:best_note/core/widgets/workspace_switcher_sheet.dart';
-import 'package:best_note/core/widgets/ws_admin_strings.dart';
 import 'package:best_note/data/fake/fake_members_repository.dart';
 import 'package:best_note/data/fake/fake_workspace_admin_repository.dart';
 import 'package:best_note/data/models/member.dart';
@@ -21,6 +20,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../support/test_fonts.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:best_note/l10n/admin_l10n.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 class _Role extends CurrentRoleNotifier {
   _Role(this.r);
@@ -117,15 +120,15 @@ void main() {
   group('SCR-WS-SETTINGS', () {
     testWidgets('chủ sở hữu: nút lưu tắt tới khi sửa; lưu xong tên đổi ở khắp nơi', (tester) async {
       final c = await pump(tester, start: '/settings/workspace');
-      expect(find.text(WsAdminStrings.settingsTitle), findsOneWidget);
+      expect(find.text(vi.wsAdminSettingsTitle), findsOneWidget);
       expect(tester.widget<TextField>(find.byKey(const Key('ws-name'))).controller!.text, 'Studio Hoa Mai');
       await tapKey(tester, 'ws-save');
-      expect(find.text(WsAdminStrings.saved), findsNothing, reason: 'chưa sửa gì nên nút lưu tắt');
+      expect(find.text(vi.wsAdminSaved), findsNothing, reason: 'chưa sửa gì nên nút lưu tắt');
       await tester.enterText(find.byKey(const Key('ws-name')), '  Studio Mới ');
       await tester.pump();
       await tapKey(tester, 'color-3');
       await tapKey(tester, 'ws-save');
-      expect(find.text(WsAdminStrings.saved), findsOneWidget);
+      expect(find.text(vi.wsAdminSaved), findsOneWidget);
       final w = c.read(currentWorkspaceProvider)!;
       expect((w.name, w.colorIndex), ('Studio Mới', 3));
     });
@@ -152,11 +155,11 @@ void main() {
     });
     testWidgets('ngoại tuyến: có biểu ngữ; lưu báo cần mạng và giữ tên cũ', (tester) async {
       final c = await pump(tester, start: '/settings/workspace', offline: true);
-      expect(find.text(WsAdminStrings.offlineSettings), findsOneWidget);
+      expect(find.text(vi.wsAdminOfflineSettings), findsOneWidget);
       await tester.enterText(find.byKey(const Key('ws-name')), 'Tên khác');
       await tester.pump();
       await tapKey(tester, 'ws-save');
-      expect(find.text(WsAdminStrings.needNet), findsOneWidget);
+      expect(find.text(vi.wsAdminNeedNet), findsOneWidget);
       expect(c.read(currentWorkspaceProvider)!.name, 'Studio Hoa Mai');
     });
     testWidgets('tên rỗng: báo lỗi, không lưu', (tester) async {
@@ -164,26 +167,26 @@ void main() {
       await tester.enterText(find.byKey(const Key('ws-name')), '   ');
       await tester.pump();
       await tapKey(tester, 'ws-save');
-      expect(find.text(WsAdminStrings.error(WorkspaceAdminError.emptyName)), findsOneWidget);
+      expect(find.text(vi.wsAdminErrorText(WorkspaceAdminError.emptyName)), findsOneWidget);
       expect(c.read(currentWorkspaceProvider)!.name, 'Studio Hoa Mai');
     });
     testWidgets('Hủy trả tên và màu về như cũ', (tester) async {
       await pump(tester, start: '/settings/workspace');
       await tester.enterText(find.byKey(const Key('ws-name')), 'Đang sửa');
       await tester.pump();
-      await tester.tap(find.text(WsAdminStrings.cancel));
+      await tester.tap(find.text(vi.wsAdminCancel));
       await tester.pump();
       expect(tester.widget<TextField>(find.byKey(const Key('ws-name'))).controller!.text, 'Studio Hoa Mai');
     });
     testWidgets('release chưa có cổng: báo chưa khả dụng thay vì sập', (tester) async {
       await pump(tester, start: '/settings/workspace', release: true);
       expect(find.byKey(const Key('ws-error')), findsOneWidget);
-      expect(find.text(WsAdminStrings.unavailable), findsOneWidget);
+      expect(find.text(vi.wsAdminUnavailable), findsOneWidget);
     });
     testWidgets('không có chủ sở hữu: hiện lỗi bất thường, không cho tự nhận quyền', (tester) async {
       await pump(tester, start: '/settings/workspace', role: WorkspaceRole.admin, members: _NoOwnerMembers());
       expect(find.byKey(const Key('no-owner')), findsOneWidget);
-      expect(find.text(WsAdminStrings.noOwnerTitle), findsOneWidget);
+      expect(find.text(vi.wsAdminNoOwnerTitle), findsOneWidget);
       expect(find.byKey(const Key('row-transfer')), findsNothing);
     });
     testWidgets('có chủ sở hữu thì không hiện lỗi', (tester) async {
@@ -193,13 +196,13 @@ void main() {
     testWidgets('lối vào Vai trò và quyền và Thành viên', (tester) async {
       await pump(tester, start: '/settings/workspace');
       await tapKey(tester, 'row-roles');
-      expect(find.text(WsAdminStrings.rolesTitle), findsWidgets);
+      expect(find.text(vi.wsAdminRolesTitle), findsWidgets);
       expect(find.byKey(const Key('role-owner')), findsOneWidget);
     });
     testWidgets('chạm tên không gian mở bảng chuyển nhanh', (tester) async {
       await pump(tester, start: '/settings/workspace');
       await tapKey(tester, 'open-switcher');
-      expect(find.text(WsAdminStrings.switcherTitle), findsOneWidget);
+      expect(find.text(vi.wsAdminSwitcherTitle), findsOneWidget);
     });
     testWidgets('chữ 200% không tràn bố cục', (tester) async {
       await pump(tester, start: '/settings/workspace', scale: 2);
@@ -211,17 +214,17 @@ void main() {
     testWidgets('mặc định chọn vai trò của mình; chọn vai trò khác đổi ô Có/Không', (tester) async {
       await pump(tester, start: '/settings/members/roles', role: WorkspaceRole.viewer);
       expect(find.text(WorkspaceRole.viewer.description), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('perm-edit')), matching: find.text(WsAdminStrings.no)), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('perm-edit')), matching: find.text(vi.wsAdminNo)), findsOneWidget);
       await tester.tap(find.byKey(const Key('role-editor')));
       await tester.pump();
-      expect(find.descendant(of: find.byKey(const Key('perm-edit')), matching: find.text(WsAdminStrings.yes)), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('perm-edit')), matching: find.text(vi.wsAdminYes)), findsOneWidget);
       expect(find.text(WorkspaceRole.editor.description), findsOneWidget);
     });
     testWidgets('quản trị viên: dòng quản lý thành viên "có điều kiện", chạm để xem điều kiện', (tester) async {
       await pump(tester, start: '/settings/members/roles');
       await tester.tap(find.byKey(const Key('role-admin')));
       await tester.pump();
-      expect(find.descendant(of: find.byKey(const Key('perm-manage')), matching: find.text(WsAdminStrings.conditional)), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('perm-manage')), matching: find.text(vi.wsAdminConditional)), findsOneWidget);
       expect(find.byKey(const Key('note-manage')), findsNothing);
       await tester.tap(find.byKey(const Key('perm-manage')));
       await tester.pump();
@@ -234,11 +237,11 @@ void main() {
       await pump(tester, start: '/settings/members/roles');
       await tester.tap(find.byKey(const Key('role-admin')));
       await tester.pump();
-      expect(find.descendant(of: find.byKey(const Key('perm-transfer')), matching: find.text(WsAdminStrings.no)), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('perm-transfer')), matching: find.text(vi.wsAdminNo)), findsOneWidget);
       await tester.tap(find.byKey(const Key('role-owner')));
       await tester.pump();
-      expect(find.descendant(of: find.byKey(const Key('perm-transfer')), matching: find.text(WsAdminStrings.yes)), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('perm-delete')), matching: find.text(WsAdminStrings.yes)), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('perm-transfer')), matching: find.text(vi.wsAdminYes)), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('perm-delete')), matching: find.text(vi.wsAdminYes)), findsOneWidget);
     });
     testWidgets('mọi dòng của ma trận hiện ra (khớp danh sách permRows)', (tester) async {
       await pump(tester, start: '/settings/members/roles');
@@ -265,7 +268,7 @@ void main() {
     });
     testWidgets('xem chính mình: báo không đổi được vai trò, không có nút xóa', (tester) async {
       await pump(tester, start: '/settings/members/u1');
-      expect(find.text(WsAdminStrings.youCannotChangeSelf), findsOneWidget);
+      expect(find.text(vi.wsAdminYouCannotChangeSelf), findsOneWidget);
       expect(find.byKey(const Key('remove-member')), findsNothing);
     });
     testWidgets('quản trị viên xem quản trị viên khác: không đổi, không xóa', (tester) async {
@@ -275,7 +278,7 @@ void main() {
     });
     testWidgets('xem chủ sở hữu (không phải mình): báo dùng "Chuyển quyền chủ sở hữu"', (tester) async {
       await pump(tester, start: '/settings/members/u1', role: WorkspaceRole.admin, meId: 'u2');
-      expect(find.text(WsAdminStrings.lastOwnerCannot), findsOneWidget);
+      expect(find.text(vi.wsAdminLastOwnerCannot), findsOneWidget);
       expect(find.byKey(const Key('remove-member')), findsNothing);
     });
     testWidgets('thành viên không còn: báo rõ', (tester) async {
@@ -286,7 +289,7 @@ void main() {
       final c = await pump(tester, start: '/settings/members/u3');
       await tapKey(tester, 'remove-member');
       expect(find.byKey(const Key('remove-title')), findsOneWidget);
-      await tester.tap(find.text(WsAdminStrings.cancel));
+      await tester.tap(find.text(vi.wsAdminCancel));
       await settle(tester);
       expect(c.read(membersProvider).requireValue.map((m) => m.id), contains('u3'));
       await tapKey(tester, 'remove-member');
@@ -296,9 +299,9 @@ void main() {
     });
     testWidgets('ngoại tuyến: có biểu ngữ; xóa báo cần mạng, không hỏi xác nhận', (tester) async {
       final c = await pump(tester, start: '/settings/members/u3', offline: true);
-      expect(find.text(WsAdminStrings.offlineMember), findsOneWidget);
+      expect(find.text(vi.wsAdminOfflineMember), findsOneWidget);
       await tapKey(tester, 'remove-member');
-      expect(find.text(WsAdminStrings.needNet), findsOneWidget);
+      expect(find.text(vi.wsAdminNeedNet), findsOneWidget);
       expect(find.byKey(const Key('remove-title')), findsNothing);
       expect(c.read(membersProvider).requireValue.map((m) => m.id), contains('u3'));
     });
@@ -312,7 +315,7 @@ void main() {
       await pump(tester, start: '/settings/members/u3', offline: true);
       await tapKey(tester, 'change-role');
       expect(find.byType(BottomSheet), findsNothing);
-      expect(find.text(WsAdminStrings.needNet), findsOneWidget);
+      expect(find.text(vi.wsAdminNeedNet), findsOneWidget);
     });
     testWidgets('đổi vai trò xong có thể hoàn tác', (tester) async {
       final c = await pump(tester, start: '/settings/members/u3');
@@ -323,7 +326,7 @@ void main() {
       await settle(tester);
       expect(c.read(membersProvider).requireValue.firstWhere((m) => m.id == 'u3').role, WorkspaceRole.viewer);
       await settle(tester);
-      await tester.tap(find.text(WsAdminStrings.undo));
+      await tester.tap(find.text(vi.wsAdminUndo));
       await settle(tester);
       expect(c.read(membersProvider).requireValue.firstWhere((m) => m.id == 'u3').role, WorkspaceRole.editor);
     });
@@ -337,7 +340,7 @@ void main() {
       expect(find.byKey(const Key('ws-w1')), findsOneWidget);
       expect(find.byKey(const Key('ws-w2')), findsOneWidget);
       expect(find.byKey(const Key('ws-w3')), findsOneWidget);
-      expect(find.text(WsAdminStrings.unread(3)), findsOneWidget);
+      expect(find.text(vi.wsAdminUnreadText(3)), findsOneWidget);
     });
     testWidgets('chạm một không gian khác: chuyển và đóng bảng', (tester) async {
       final c = await pump(tester, start: '/switcher');
@@ -374,7 +377,7 @@ void main() {
       final c = await pump(tester, start: '/switcher', offline: true);
       await tester.tap(find.text('mở'));
       await settle(tester);
-      expect(find.text(WsAdminStrings.switcherOffline), findsOneWidget);
+      expect(find.text(vi.wsAdminSwitcherOffline), findsOneWidget);
       await tester.tap(find.byKey(const Key('ws-w3')));
       await settle(tester);
       expect(c.read(currentWorkspaceIdProvider), 'w3');
@@ -383,15 +386,15 @@ void main() {
       await pump(tester, start: '/switcher', release: true);
       await tester.tap(find.text('mở'));
       await settle(tester);
-      expect(find.text(WsAdminStrings.unavailable), findsOneWidget);
+      expect(find.text(vi.wsAdminUnavailable), findsOneWidget);
     });
     testWidgets('Tạo mới và Có lời mời báo "sẽ có ở bước sau"', (tester) async {
       await pump(tester, start: '/switcher');
       await tester.tap(find.text('mở'));
       await settle(tester);
-      await tester.tap(find.text(WsAdminStrings.create));
+      await tester.tap(find.text(vi.wsAdminCreate));
       await tester.pump();
-      expect(find.text(WsAdminStrings.soon), findsOneWidget);
+      expect(find.text(vi.wsAdminSoon), findsOneWidget);
     });
   });
 

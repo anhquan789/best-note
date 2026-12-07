@@ -55,10 +55,10 @@ void main() {
   }
 
   // Chia sẻ: các tệp dùng chung nằm ngoài thư mục feature.
-  for (final path in ['lib/core/widgets/share_note_sheet.dart', 'lib/core/widgets/share_event_sheet.dart', 'lib/core/widgets/link_preview.dart', 'lib/features/members/invite_link_page.dart', 'lib/data/notifications/inbox.dart', 'lib/data/reminders/event_reminders.dart', 'lib/data/reminders/reminder_coordinator.dart']) {
+  for (final path in ['lib/core/widgets/share_note_sheet.dart', 'lib/core/widgets/share_event_sheet.dart', 'lib/core/widgets/link_preview.dart', 'lib/features/members/invite_link_page.dart', 'lib/data/notifications/inbox.dart', 'lib/core/widgets/role_sheet.dart', 'lib/core/widgets/workspace_switcher_sheet.dart', 'lib/core/widgets/member_widgets.dart', 'lib/core/widgets/sheet_parts.dart', 'lib/core/widgets/assign_task_sheet.dart', 'lib/features/members/members_page.dart', 'lib/features/workspace_admin/ws_roles_page.dart', 'lib/features/workspace_admin/ws_settings_page.dart', 'lib/features/workspace_admin/ws_member_detail_page.dart', 'lib/data/reminders/event_reminders.dart', 'lib/data/reminders/reminder_coordinator.dart']) {
     test('$path không còn chuỗi cứng', () => expect(hardcodedStrings(File(path).readAsStringSync()), isEmpty));
   }
-  for (final gone in ['lib/core/widgets/share_strings.dart', 'lib/core/widgets/link_share_strings.dart', 'lib/features/plans/plan_strings.dart', 'lib/features/notifications/notifications_strings.dart']) {
+  for (final gone in ['lib/core/widgets/ws_admin_strings.dart', 'lib/core/widgets/members_strings.dart', 'lib/core/widgets/sheet_strings.dart', 'lib/core/widgets/share_strings.dart', 'lib/core/widgets/link_share_strings.dart', 'lib/features/plans/plan_strings.dart', 'lib/features/notifications/notifications_strings.dart']) {
     test('lớp chuỗi cũ $gone đã bỏ (chữ nằm trong ARB)', () => expect(File(gone).existsSync(), isFalse));
   }
 

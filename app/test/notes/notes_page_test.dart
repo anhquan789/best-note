@@ -5,13 +5,15 @@ import 'package:best_note/data/providers/folders_providers.dart';
 import 'package:best_note/features/notes/notes_page.dart';
 import 'package:best_note/features/notes/widgets/notes_header.dart';
 import 'package:best_note/core/widgets/connectivity_strings.dart';
-import 'package:best_note/core/widgets/ws_admin_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 class _Offline extends OfflineNotifier {
   _Offline(this.v);
@@ -145,7 +147,7 @@ void main() {
     await tester.tap(find.byKey(const Key('workspace-chip')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.text(WsAdminStrings.switcherTitle), findsOneWidget);
+    expect(find.text(vi.wsAdminSwitcherTitle), findsOneWidget);
     expect(find.byKey(const Key('ws-w2')), findsOneWidget);
   });
 
