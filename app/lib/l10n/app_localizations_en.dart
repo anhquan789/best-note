@@ -11686,4 +11686,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String errRoleChangedElsewhere(String name, String role) {
     return '$name\'s role was just changed to $role';
   }
+
+  @override
+  String get repCustom => 'Custom repeat rule';
+
+  @override
+  String get repNone => 'Does not repeat';
+
+  @override
+  String repEveryNDays(int n) {
+    return 'Every $n days';
+  }
+
+  @override
+  String get repEveryDay => 'Every day';
+
+  @override
+  String get repWeekdays => 'Every weekday';
+
+  @override
+  String repEveryNWeeks(int n, String names) {
+    return 'Every $n weeks on $names';
+  }
+
+  @override
+  String repEveryWeek(String names) {
+    return 'Every $names';
+  }
+
+  @override
+  String repEveryNMonths(int n, int day) {
+    return 'Every $n months on day $day';
+  }
+
+  @override
+  String repEveryMonth(int day) {
+    return 'Every month on day $day';
+  }
+
+  @override
+  String repUntil(String date) {
+    return ', until $date';
+  }
+
+  @override
+  String repCount(int n) {
+    return ', $n times';
+  }
+
+  @override
+  String get repListSep => ', ';
+
+  @override
+  String get wsfDangerHoldHint => 'Hold to confirm';
 }

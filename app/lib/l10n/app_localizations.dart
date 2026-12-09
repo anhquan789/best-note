@@ -20311,6 +20311,84 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Vai trò của {name} vừa được đổi thành {role}'**
   String errRoleChangedElsewhere(String name, String role);
+
+  /// No description provided for @repCustom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lặp theo luật tùy chỉnh'**
+  String get repCustom;
+
+  /// No description provided for @repNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lặp'**
+  String get repNone;
+
+  /// No description provided for @repEveryNDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi {n} ngày'**
+  String repEveryNDays(int n);
+
+  /// No description provided for @repEveryDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi ngày'**
+  String get repEveryDay;
+
+  /// No description provided for @repWeekdays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các ngày trong tuần'**
+  String get repWeekdays;
+
+  /// No description provided for @repEveryNWeeks.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi {n} tuần vào {names}'**
+  String repEveryNWeeks(int n, String names);
+
+  /// No description provided for @repEveryWeek.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi {names}'**
+  String repEveryWeek(String names);
+
+  /// No description provided for @repEveryNMonths.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi {n} tháng vào ngày {day}'**
+  String repEveryNMonths(int n, int day);
+
+  /// No description provided for @repEveryMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi tháng vào ngày {day}'**
+  String repEveryMonth(int day);
+
+  /// No description provided for @repUntil.
+  ///
+  /// In vi, this message translates to:
+  /// **', đến {date}'**
+  String repUntil(String date);
+
+  /// No description provided for @repCount.
+  ///
+  /// In vi, this message translates to:
+  /// **', {n} lần'**
+  String repCount(int n);
+
+  /// No description provided for @repListSep.
+  ///
+  /// In vi, this message translates to:
+  /// **', '**
+  String get repListSep;
+
+  /// No description provided for @wsfDangerHoldHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ để xác nhận'**
+  String get wsfDangerHoldHint;
 }
 
 class _AppLocalizationsDelegate
