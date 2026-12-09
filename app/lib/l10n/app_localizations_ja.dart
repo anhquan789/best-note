@@ -7025,4 +7025,360 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get skeletonLoadingNotes => 'ノートを読み込み中';
+
+  @override
+  String get commentsTitle => 'コメント';
+
+  @override
+  String get commentsBack => 'ノートに戻る';
+
+  @override
+  String get commentsBackToList => 'コメント一覧に戻る';
+
+  @override
+  String get commentsRetry => '再試行';
+
+  @override
+  String get commentsOffline => 'オフライン — コメントは端末に保持され、オンラインになると送信されます';
+
+  @override
+  String get commentsUnavailableTitle => 'このバージョンではコメントは利用できません';
+
+  @override
+  String get commentsUnavailableText =>
+      'ノートは通常どおり使えます。サーバーに接続するとコメントが使えるようになります。';
+
+  @override
+  String get commentsLoadError => 'コメントを読み込めませんでした';
+
+  @override
+  String get commentsLoadErrorText => '接続を確認してもう一度お試しください。';
+
+  @override
+  String get commentsNoAccessTitle => 'アクセス権がありません';
+
+  @override
+  String get commentsNoAccessText => 'このノートを閲覧する権限がないため、コメントは表示されません。';
+
+  @override
+  String get commentsToNotes => 'ノート一覧に戻る';
+
+  @override
+  String get commentsFilterOpen => '未解決';
+
+  @override
+  String get commentsFilterResolved => '解決済み';
+
+  @override
+  String get commentsFilterAll => 'すべて';
+
+  @override
+  String get commentsEmptyTitle => 'コメントはまだありません';
+
+  @override
+  String get commentsEmptyText => '段落にコメントを追加して、該当箇所に直接意見を伝えましょう。';
+
+  @override
+  String get commentsEmptyResolved => '解決済みのコメントはまだありません。';
+
+  @override
+  String get commentsOrphans => '削除された段落へのコメント';
+
+  @override
+  String get commentsOrphansHint =>
+      '元の段落は削除されましたが、コメントは失われていません。引き続き読み、返信し、解決できます。';
+
+  @override
+  String get commentsNewComment => 'コメントを追加';
+
+  @override
+  String get commentsViewerHint => 'コメントの閲覧のみ可能です。コメント可以上のロールが追加・返信できます。';
+
+  @override
+  String get commentsResolvedBadge => '解決済み';
+
+  @override
+  String get commentsDeletedComment => 'コメントは削除されました';
+
+  @override
+  String get commentsUnknownAuthor => '元メンバー';
+
+  @override
+  String get commentsMe => 'あなた';
+
+  @override
+  String get commentsEdited => '編集済み';
+
+  @override
+  String get commentsNewTitle => 'コメントを追加';
+
+  @override
+  String get commentsPickBlock => 'コメントする段落を選択';
+
+  @override
+  String get commentsChangeBlock => '別の段落に紐づける';
+
+  @override
+  String get commentsNoBlocks => 'コメントできる段落がまだありません。';
+
+  @override
+  String get commentsEmptyBlock => '（空の段落）';
+
+  @override
+  String get commentsBodyHint => 'コメントを書く…';
+
+  @override
+  String get commentsSend => 'コメントを送信';
+
+  @override
+  String get commentsSending => '送信中…';
+
+  @override
+  String get commentsInvalid => 'コメントの内容を入力してください。';
+
+  @override
+  String get commentsFailed => '送信できませんでした。後でもう一度お試しください。';
+
+  @override
+  String get commentsForbidden => 'コメントする権限がありません。';
+
+  @override
+  String get commentsThreadTitle => 'コメント';
+
+  @override
+  String get commentsThreadNotFound => 'コメントスレッドが見つかりません';
+
+  @override
+  String get commentsThreadNotFoundText => 'このスレッドはもうノートにありません。';
+
+  @override
+  String get commentsOrphanBanner => '元の段落は削除されました — コメントは残っています';
+
+  @override
+  String get commentsAttach => '別の段落に紐づける';
+
+  @override
+  String get commentsResolve => '解決済みにする';
+
+  @override
+  String get commentsReopen => '再度開く';
+
+  @override
+  String get commentsReply => '返信を送信';
+
+  @override
+  String get commentsReplyHint => '返信…';
+
+  @override
+  String get commentsEdit => '編集';
+
+  @override
+  String get commentsDelete => '削除';
+
+  @override
+  String get commentsSave => '保存';
+
+  @override
+  String get commentsCancel => 'キャンセル';
+
+  @override
+  String get commentsEditTitle => 'コメントを編集';
+
+  @override
+  String get commentsDeleteTitle => 'このコメントを削除しますか？';
+
+  @override
+  String get commentsDeleteText => 'コメントは「コメントは削除されました」に置き換わり、他の返信は残ります。';
+
+  @override
+  String get attachmentTitle => '添付ファイル';
+
+  @override
+  String get attachmentBack => '戻る';
+
+  @override
+  String get attachmentAdd => 'ファイルを追加';
+
+  @override
+  String get attachmentOffline =>
+      'オフライン — 新しいファイルはキューに入り、オンラインになると自動でアップロードされます';
+
+  @override
+  String get attachmentLimits =>
+      '1ファイル最大25 MB · PDF、Word、Excel、PowerPoint、画像、テキスト。';
+
+  @override
+  String get attachmentViewOnly => '閲覧のみの権限です。ファイルは開けますが、追加や削除はできません。';
+
+  @override
+  String get attachmentEmptyTitle => '添付ファイルはまだありません';
+
+  @override
+  String get attachmentEmptyText =>
+      'PDF、Word、Excel、画像などを添付して、チーム全員で共有しましょう（1ファイル最大25 MB）。';
+
+  @override
+  String get attachmentEmptyViewOnly => 'このノートには添付ファイルがまだありません。';
+
+  @override
+  String get attachmentErrorTitle => '添付ファイルを読み込めませんでした';
+
+  @override
+  String get attachmentRetry => '再試行';
+
+  @override
+  String get attachmentWaiting => 'アップロードのためネットワーク接続を待機中';
+
+  @override
+  String get attachmentFailed => 'アップロードに失敗しました — ノートには影響ありません';
+
+  @override
+  String get attachmentRemove => 'ファイルを削除';
+
+  @override
+  String get attachmentPickerUnavailable => 'このバージョンではファイルの選択は利用できません。';
+
+  @override
+  String get attachmentNoteFallback => 'ノート';
+
+  @override
+  String get imageTitle => 'ノート内の画像';
+
+  @override
+  String get imageLibrary => 'ライブラリ';
+
+  @override
+  String get imageCamera => '写真を撮る';
+
+  @override
+  String get imageOffline => 'オフライン — 画像はあなたの端末に表示され、アップロード後に他の人にも表示されます';
+
+  @override
+  String get imageHint => '画像をタップで全画面表示 · ダブルタップまたはピンチで拡大。';
+
+  @override
+  String get imageViewOnly => '閲覧のみの権限です。画像は見られますが、追加や削除はできません。';
+
+  @override
+  String get imageEmptyTitle => '画像はまだありません';
+
+  @override
+  String get imageEmptyText =>
+      'ライブラリから画像を追加するか新しく撮影して、チーム全員で共有しましょう（1枚最大25 MB）。';
+
+  @override
+  String get imageEmptyViewOnly => 'このノートには画像がまだありません。';
+
+  @override
+  String get imageErrorTitle => '画像を読み込めませんでした';
+
+  @override
+  String get imagePermTitle => 'カメラと写真へのアクセスが必要です';
+
+  @override
+  String get imagePermText =>
+      'Team Notesは、ノートに画像を挿入するときだけカメラとライブラリを使います。挿入しない限りアップロードされません。システム設定でアクセスをオンにしてから戻ってください — ノートはそのままです。';
+
+  @override
+  String get imageLater => 'あとで';
+
+  @override
+  String get imageOpenSettings => '設定を開く';
+
+  @override
+  String get imageSettingsHint => 'システム設定でカメラと写真へのアクセスをオンにしてください。';
+
+  @override
+  String get imagePickerUnavailable => 'このバージョンでは画像の選択は利用できません。';
+
+  @override
+  String get imageDeleted => 'ノートから画像を削除しました';
+
+  @override
+  String get imageClose => '閉じる';
+
+  @override
+  String get imagePrev => '前の画像';
+
+  @override
+  String get imageNext => '次の画像';
+
+  @override
+  String get imageZoomIn => '拡大';
+
+  @override
+  String get imageZoomOut => '縮小';
+
+  @override
+  String get imageDelete => 'ノートから画像を削除';
+
+  @override
+  String get commentsRepliesNone => '返信はまだありません';
+
+  @override
+  String commentsReplies(int n) {
+    return '返信$n件';
+  }
+
+  @override
+  String commentsResolvedBy(String name) {
+    return '$nameが解決しました';
+  }
+
+  @override
+  String get attachmentCountNone => 'ファイルなし';
+
+  @override
+  String attachmentCount(int n, String size) {
+    return '$n件のファイル · $size';
+  }
+
+  @override
+  String attachmentRemoveLabel(String name) {
+    return 'ファイル$nameを削除';
+  }
+
+  @override
+  String attachmentRetryLabel(String name) {
+    return '$nameのアップロードを再試行';
+  }
+
+  @override
+  String attachmentProblemTooLarge(String name) {
+    return 'ファイル「$name」は大きすぎます。1ファイル最大25 MBです。';
+  }
+
+  @override
+  String attachmentProblemTypeNotAllowed(String name) {
+    return '「$name」の種類にはまだ対応していません。PDF、Word、Excel、PowerPoint、画像、テキストを選んでください。';
+  }
+
+  @override
+  String attachmentProblemEmpty(String name) {
+    return 'ファイル「$name」は空です（0バイト）。';
+  }
+
+  @override
+  String get attachmentProblemBadName => 'ファイル名が無効です。名前を変更してもう一度お試しください。';
+
+  @override
+  String imageCount(int n) {
+    return '画像$n枚';
+  }
+
+  @override
+  String imageOpen(String name) {
+    return '画像$nameを表示';
+  }
+
+  @override
+  String imageNotImage(String name) {
+    return 'ここには画像のみ追加できます。「$name」は画像ではありません。';
+  }
+
+  @override
+  String get attachmentActionFailed => '実行できませんでした。後でもう一度お試しください。';
+
+  @override
+  String get imageDeleteFailed => '画像を削除できませんでした。後でもう一度お試しください。';
 }

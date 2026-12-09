@@ -15,8 +15,9 @@ import '../../data/models/note_attachment.dart';
 import '../../data/providers/attachments_providers.dart';
 import '../../data/repositories/attachments_repository.dart';
 import '../../data/repositories/file_picker_service.dart';
-import 'attachments_strings.dart';
 import 'image_viewer_page.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/collab_l10n.dart';
 
 /// SCR-NOTE-IMAGE (Gói WP-02, lát 1) — Ảnh trong ghi chú: lưới ảnh đính kèm, thêm từ thư viện/máy ảnh (editor+), xem toàn màn hình.
 /// Ảnh lưu cục bộ như tệp đính kèm (cùng luật cỡ/loại/tên). Trạng thái: default, rỗng, lỗi, từ chối quyền, ngoại tuyến, chỉ xem.
@@ -45,19 +46,19 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
             child: Padding(
               padding: const EdgeInsets.all(AppTokens.s5),
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Semantics(header: true, child: Text(ImageStrings.permTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+                Semantics(header: true, child: Text(context.l10n.imagePermTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
                 const SizedBox(height: AppTokens.s2),
-                Text(ImageStrings.permText, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+                Text(context.l10n.imagePermText, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
                 const SizedBox(height: AppTokens.s5),
                 Row(children: [
-                  Expanded(child: PillButton(label: ImageStrings.later, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop())),
+                  Expanded(child: PillButton(label: context.l10n.imageLater, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop())),
                   const SizedBox(width: AppTokens.s2),
                   Expanded(
                     child: PillButton(
-                      label: ImageStrings.openSettings,
+                      label: context.l10n.imageOpenSettings,
                       onTap: () {
                         Navigator.of(ctx).pop();
-                        _toast(ImageStrings.settingsHint);
+                        _toast(context.l10n.imageSettingsHint);
                       },
                     ),
                   ),
@@ -71,7 +72,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
   Future<void> _addFrom(Future<List<PickedFile>> Function(FilePickerService p) pick) async {
     final picker = ref.read(filePickerProvider);
     if (picker == null) {
-      _toast(ImageStrings.pickerUnavailable);
+      _toast(context.l10n.imagePickerUnavailable);
       return;
     }
     final List<PickedFile> files;
@@ -82,16 +83,17 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
       return;
     }
     if (!mounted || files.isEmpty) return;
+    final l10n = context.l10n; // lấy trước các await bên dưới
     String? problem;
     for (final f in files) {
       if (!isImageName(cleanAttachmentName(f.name))) {
-        problem = ImageStrings.notImage(f.name);
+        problem = l10n.imageNotImage(f.name);
         continue;
       }
       try {
         await ref.read(attachmentsProvider(widget.noteId).notifier).add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
       } on AttachmentException catch (e) {
-        problem = AttachmentStrings.problem(e.problem, f.name);
+        problem = l10n.attachmentProblemText(e.problem, f.name);
       } on AttachmentDeniedException catch (e) {
         if (mounted) _toast(e.message);
         return;
@@ -109,13 +111,13 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
     final images = [for (final a in att.asData?.value ?? const <NoteAttachment>[]) if (isImageName(a.name)) a];
 
     final addButtons = Row(children: [
-      Expanded(child: KeyedSubtree(key: const Key('img-lib'), child: PillButton(label: ImageStrings.library, kind: BtnKind.tonal, leading: 'image', onTap: () => _addFrom((p) => p.pickImages())))),
+      Expanded(child: KeyedSubtree(key: const Key('img-lib'), child: PillButton(label: context.l10n.imageLibrary, kind: BtnKind.tonal, leading: 'image', onTap: () => _addFrom((p) => p.pickImages())))),
       const SizedBox(width: AppTokens.s3),
       Expanded(
         child: KeyedSubtree(
           key: const Key('img-cam'),
           child: PillButton(
-            label: ImageStrings.camera,
+            label: context.l10n.imageCamera,
             kind: BtnKind.tonal,
             leading: 'camera',
             onTap: () => _addFrom((p) async {
@@ -132,15 +134,15 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
       loading: () => const NotesSkeleton(),
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: ImageStrings.errorTitle,
+        title: context.l10n.imageErrorTitle,
         text: '',
-        actions: [PillButton(label: AttachmentStrings.retry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(attachmentsProvider(widget.noteId)))],
+        actions: [PillButton(label: context.l10n.attachmentRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(attachmentsProvider(widget.noteId)))],
       ),
       data: (_) => images.isEmpty
           ? StateBlock(
               art: const ToneArt(icon: 'image', tone: NoteTone.neutral),
-              title: ImageStrings.emptyTitle,
-              text: canEdit ? ImageStrings.emptyText : ImageStrings.emptyViewOnly,
+              title: context.l10n.imageEmptyTitle,
+              text: canEdit ? context.l10n.imageEmptyText : context.l10n.imageEmptyViewOnly,
               actions: const [],
             )
           : LayoutBuilder(builder: (context, c) {
@@ -169,7 +171,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: AttachmentStrings.back,
+                label: context.l10n.attachmentBack,
                 excludeSemantics: true,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -177,7 +179,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Semantics(header: true, child: Text(ImageStrings.title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.imageTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
             ]),
           ),
           if (offline)
@@ -185,16 +187,16 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
               margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
               padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(ImageStrings.offline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.imageOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Expanded(
             child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
-              if (att.hasValue) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: Text(ImageStrings.count(images.length), style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700))),
+              if (att.hasValue) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: Text(context.l10n.imageCount(images.length), style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700))),
               if (_problem != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'alert', text: _problem!)),
               body,
               if (canEdit) ...[const SizedBox(height: AppTokens.s4), addButtons],
-              if (images.isNotEmpty) Padding(padding: const EdgeInsets.only(top: AppTokens.s4), child: Text(ImageStrings.hint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
-              if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(ImageStrings.viewOnly, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
+              if (images.isNotEmpty) Padding(padding: const EdgeInsets.only(top: AppTokens.s4), child: Text(context.l10n.imageHint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
+              if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(context.l10n.imageViewOnly, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
             ]),
           ),
         ]),
@@ -214,7 +216,7 @@ class _Tile extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: ImageStrings.open(a.name),
+      label: context.l10n.imageOpen(a.name),
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('img-${a.id}'),

@@ -8,9 +8,10 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../data/comments/comments.dart';
 import '../../data/models/member.dart';
 import '../../data/models/note_document.dart';
-import 'comments_strings.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
 
-String authorName(Map<String, Member> members, String id, String meId) => id == meId ? CommentsStrings.me : (members[id]?.name ?? CommentsStrings.unknownAuthor);
+String authorName(AppLocalizations l10n, Map<String, Member> members, String id, String meId) => id == meId ? l10n.commentsMe : (members[id]?.name ?? l10n.commentsUnknownAuthor);
 
 String commentWhen(DateTime at, DateTime now, String tz) => formatNoteTime(at, now.toUtc(), tz);
 
@@ -27,7 +28,7 @@ class QuoteCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border(left: BorderSide(color: orphan ? t.warn : t.primary, width: AppTokens.strokeStrong * 2))),
-      child: Text(text.isEmpty ? CommentsStrings.emptyBlock : text, maxLines: 3, overflow: TextOverflow.ellipsis, style: ts(orphan ? t.ink3 : t.ink2, AppTokens.tSm, h: 1.45)),
+      child: Text(text.isEmpty ? context.l10n.commentsEmptyBlock : text, maxLines: 3, overflow: TextOverflow.ellipsis, style: ts(orphan ? t.ink3 : t.ink2, AppTokens.tSm, h: 1.45)),
     );
   }
 }
@@ -77,9 +78,9 @@ Future<DocBlock?> pickBlock(BuildContext context, List<DocBlock> blocks, {String
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Semantics(header: true, child: Text(CommentsStrings.pickBlock, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
+            Semantics(header: true, child: Text(context.l10n.commentsPickBlock, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s2),
-            if (usable.isEmpty) Text(CommentsStrings.noBlocks, key: const Key('cmt-pick-empty'), style: ts(t.ink3, AppTokens.tSm)),
+            if (usable.isEmpty) Text(context.l10n.commentsNoBlocks, key: const Key('cmt-pick-empty'), style: ts(t.ink3, AppTokens.tSm)),
             Flexible(
               child: ListView(shrinkWrap: true, children: [
                 for (final b in usable)

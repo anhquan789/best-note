@@ -14,8 +14,9 @@ import '../../data/models/note_document.dart';
 import '../../data/providers/comments_providers.dart';
 import '../../data/providers/event_note_series_providers.dart' show noteDocumentProvider;
 import '../../data/repositories/comments_repository.dart';
-import 'comments_strings.dart';
 import 'comments_widgets.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/collab_l10n.dart';
 
 /// SCR-CMT-NEW (Gói WP-07, lát 1) — bình luận mới vào một đoạn: chọn/đổi đoạn, viết nội dung (≤ 2000 ký tự), gửi. Ngoại tuyến vẫn gửi được (giữ trên máy).
 /// Chỉ người bình luận trở lên; người xem thấy giải thích, không có ô nhập.
@@ -55,9 +56,9 @@ class _CommentNewPageState extends ConsumerState<CommentNewPage> {
         setState(() {
           _busy = false;
           _error = switch (e.error) {
-            CommentError.invalid => CommentsStrings.invalid,
-            CommentError.forbidden => CommentsStrings.forbidden,
-            _ => CommentsStrings.failed,
+            CommentError.invalid => context.l10n.commentsInvalid,
+            CommentError.forbidden => context.l10n.commentsForbidden,
+            _ => context.l10n.commentsFailed,
           };
         });
       }
@@ -80,9 +81,9 @@ class _CommentNewPageState extends ConsumerState<CommentNewPage> {
     if (doc.isLoading && !doc.hasValue) {
       body = const SingleChildScrollView(child: NotesSkeleton());
     } else if (doc.hasError) {
-      body = StateBlock(art: AppIcon('alert', size: AppTokens.s10, color: t.danger), title: CommentsStrings.loadError, text: CommentsStrings.loadErrorText, actions: [PillButton(label: CommentsStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteDocumentProvider(widget.noteId)))]);
+      body = StateBlock(art: AppIcon('alert', size: AppTokens.s10, color: t.danger), title: context.l10n.commentsLoadError, text: context.l10n.commentsLoadErrorText, actions: [PillButton(label: context.l10n.commentsRetry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteDocumentProvider(widget.noteId)))]);
     } else if (!canAddComment(role)) {
-      body = ListView(padding: const EdgeInsets.all(AppTokens.s4), children: const [NoteBox(key: Key('cmt-new-forbidden'), icon: 'lock', text: CommentsStrings.viewerHint)]);
+      body = ListView(padding: const EdgeInsets.all(AppTokens.s4), children: [NoteBox(key: Key('cmt-new-forbidden'), icon: 'lock', text: context.l10n.commentsViewerHint)]);
     } else {
       final blocks = doc.value!.blocks;
       final id = _blockId ?? widget.blockId;
@@ -94,15 +95,15 @@ class _CommentNewPageState extends ConsumerState<CommentNewPage> {
           if (block != null) ...[
             QuoteCard(text: quoteOf(block)),
             const SizedBox(height: AppTokens.s2),
-            Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('cmt-change-block'), label: CommentsStrings.changeBlock, kind: BtnKind.outline, leading: 'link', small: true, height: AppTokens.touchMin, expand: false, onTap: _busy ? null : () => _pick(blocks, current: block.id))),
+            Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('cmt-change-block'), label: context.l10n.commentsChangeBlock, kind: BtnKind.outline, leading: 'link', small: true, height: AppTokens.touchMin, expand: false, onTap: _busy ? null : () => _pick(blocks, current: block.id))),
           ] else
-            PillButton(key: const Key('cmt-choose-block'), label: CommentsStrings.pickBlock, kind: BtnKind.tonal, leading: 'note', onTap: _busy ? null : () => _pick(blocks)),
+            PillButton(key: const Key('cmt-choose-block'), label: context.l10n.commentsPickBlock, kind: BtnKind.tonal, leading: 'note', onTap: _busy ? null : () => _pick(blocks)),
           const SizedBox(height: AppTokens.s3),
-          CommentField(fieldKey: const Key('cmt-new-field'), controller: _c, hint: CommentsStrings.bodyHint, enabled: !_busy, onChanged: (_) => setState(() {})),
-          Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Align(alignment: Alignment.centerRight, child: Text(CommentsStrings.counter(len > commentBodyMax ? commentBodyMax : len, commentBodyMax), key: const Key('cmt-new-counter'), style: ts(t.ink3, AppTokens.tXs)))),
+          CommentField(fieldKey: const Key('cmt-new-field'), controller: _c, hint: context.l10n.commentsBodyHint, enabled: !_busy, onChanged: (_) => setState(() {})),
+          Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Align(alignment: Alignment.centerRight, child: Text(commentsCounter(len > commentBodyMax ? commentBodyMax : len, commentBodyMax), key: const Key('cmt-new-counter'), style: ts(t.ink3, AppTokens.tXs)))),
           if (_error != null) ...[const SizedBox(height: AppTokens.s2), NoteBox(key: const Key('cmt-new-error'), icon: 'alert', tone: NoteTone.warn, text: _error!)],
           const SizedBox(height: AppTokens.s3),
-          PillButton(key: const Key('cmt-send'), label: _busy ? CommentsStrings.sending : CommentsStrings.send, leading: 'check', onTap: _busy || block == null || normalizeCommentBody(_c.text) == null ? null : () => _send(block)),
+          PillButton(key: const Key('cmt-send'), label: _busy ? context.l10n.commentsSending : context.l10n.commentsSend, leading: 'check', onTap: _busy || block == null || normalizeCommentBody(_c.text) == null ? null : () => _send(block)),
         ],
       );
     }
@@ -111,8 +112,8 @@ class _CommentNewPageState extends ConsumerState<CommentNewPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: CommentsStrings.newTitle, backLabel: CommentsStrings.backToList, onBack: _back),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(icon: 'cloud_off', tone: NoteTone.warn, text: CommentsStrings.offline)),
+          SubpageBar(title: context.l10n.commentsNewTitle, backLabel: context.l10n.commentsBackToList, onBack: _back),
+          if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(icon: 'cloud_off', tone: NoteTone.warn, text: context.l10n.commentsOffline)),
           Expanded(child: body),
         ]),
       ),

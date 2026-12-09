@@ -8,8 +8,9 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/models/note_attachment.dart';
 import '../../data/providers/attachments_providers.dart';
-import 'attachments_strings.dart';
 import 'note_images_page.dart' show AttachmentImage;
+import '../../l10n/l10n.dart';
+import '../../l10n/collab_l10n.dart';
 
 /// Các bậc phóng của nút +/− (chụm hai ngón vẫn dùng được).
 const imageZoomSteps = [1.0, 1.5, 2.0, 3.0];
@@ -55,10 +56,11 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
     final i = list.indexWhere((a) => a.id == _id);
     if (i < 0) return;
     final messenger = ScaffoldMessenger.of(context);
+    final failedText = context.l10n.imageDeleteFailed;
     try {
       await ref.read(attachmentsProvider(widget.noteId).notifier).remove(_id);
     } catch (_) {
-      messenger.showSnackBar(const SnackBar(content: Text('Chưa xóa được ảnh. Thử lại sau.')));
+      messenger.showSnackBar(SnackBar(content: Text(failedText)));
       return;
     }
     if (!mounted) return;
@@ -71,7 +73,7 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
     }
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text(ImageStrings.deleted)));
+      ..showSnackBar(SnackBar(content: Text(context.l10n.imageDeleted)));
   }
 
   @override
@@ -101,14 +103,14 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
       body: SafeArea(
         child: Column(children: [
           Row(children: [
-            btn('iv-close', 'x', ImageStrings.close, () => Navigator.of(context).pop()),
+            btn('iv-close', 'x', context.l10n.imageClose, () => Navigator.of(context).pop()),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(a.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(AppTokens.white, AppTokens.tBody, w: FontWeight.w700)),
-                Text(ImageStrings.position(i + 1, list.length), style: ts(AppTokens.white.withValues(alpha: .75), AppTokens.tXs)),
+                Text(imagePosition(i + 1, list.length), style: ts(AppTokens.white.withValues(alpha: .75), AppTokens.tXs)),
               ]),
             ),
-            if (canEdit) btn('iv-del', 'trash', ImageStrings.delete, _delete),
+            if (canEdit) btn('iv-del', 'trash', context.l10n.imageDelete, _delete),
           ]),
           Expanded(
             child: InteractiveViewer(
@@ -119,11 +121,11 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
             ),
           ),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            btn('iv-prev', 'chevron_l', ImageStrings.prev, i > 0 ? () => _go(i - 1) : null),
-            btn('iv-zout', 'minus', ImageStrings.zoomOut, _zoom > 0 ? () => _setZoom(_zoom - 1) : null),
-            SizedBox(width: AppTokens.touchLg, child: Text(ImageStrings.zoom(imageZoomSteps[_zoom]), key: const Key('iv-zoom'), textAlign: TextAlign.center, style: ts(AppTokens.white, AppTokens.tSm, w: FontWeight.w700))),
-            btn('iv-zin', 'plus', ImageStrings.zoomIn, _zoom < imageZoomSteps.length - 1 ? () => _setZoom(_zoom + 1) : null),
-            btn('iv-next', 'chevron_r', ImageStrings.next, i < list.length - 1 ? () => _go(i + 1) : null),
+            btn('iv-prev', 'chevron_l', context.l10n.imagePrev, i > 0 ? () => _go(i - 1) : null),
+            btn('iv-zout', 'minus', context.l10n.imageZoomOut, _zoom > 0 ? () => _setZoom(_zoom - 1) : null),
+            SizedBox(width: AppTokens.touchLg, child: Text(imageZoom(imageZoomSteps[_zoom]), key: const Key('iv-zoom'), textAlign: TextAlign.center, style: ts(AppTokens.white, AppTokens.tSm, w: FontWeight.w700))),
+            btn('iv-zin', 'plus', context.l10n.imageZoomIn, _zoom < imageZoomSteps.length - 1 ? () => _setZoom(_zoom + 1) : null),
+            btn('iv-next', 'chevron_r', context.l10n.imageNext, i < list.length - 1 ? () => _go(i + 1) : null),
           ]),
           const SizedBox(height: AppTokens.s2),
         ]),

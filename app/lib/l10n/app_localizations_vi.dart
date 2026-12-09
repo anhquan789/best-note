@@ -7307,4 +7307,373 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get skeletonLoadingNotes => 'Đang tải ghi chú';
+
+  @override
+  String get commentsTitle => 'Bình luận';
+
+  @override
+  String get commentsBack => 'Quay lại ghi chú';
+
+  @override
+  String get commentsBackToList => 'Quay lại danh sách bình luận';
+
+  @override
+  String get commentsRetry => 'Thử lại';
+
+  @override
+  String get commentsOffline =>
+      'Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng';
+
+  @override
+  String get commentsUnavailableTitle => 'Bình luận chưa khả dụng ở bản này';
+
+  @override
+  String get commentsUnavailableText =>
+      'Ghi chú vẫn dùng bình thường. Bình luận sẽ có khi kết nối máy chủ.';
+
+  @override
+  String get commentsLoadError => 'Không tải được bình luận';
+
+  @override
+  String get commentsLoadErrorText => 'Kiểm tra kết nối rồi thử lại.';
+
+  @override
+  String get commentsNoAccessTitle => 'Không có quyền truy cập';
+
+  @override
+  String get commentsNoAccessText =>
+      'Bạn không có quyền xem ghi chú này nên bình luận không được hiển thị.';
+
+  @override
+  String get commentsToNotes => 'Về danh sách ghi chú';
+
+  @override
+  String get commentsFilterOpen => 'Đang mở';
+
+  @override
+  String get commentsFilterResolved => 'Đã xử lý';
+
+  @override
+  String get commentsFilterAll => 'Tất cả';
+
+  @override
+  String get commentsEmptyTitle => 'Chưa có bình luận';
+
+  @override
+  String get commentsEmptyText =>
+      'Thêm bình luận vào một đoạn để góp ý đúng chỗ.';
+
+  @override
+  String get commentsEmptyResolved => 'Chưa có bình luận nào đã xử lý.';
+
+  @override
+  String get commentsOrphans => 'Bình luận của đoạn đã xóa';
+
+  @override
+  String get commentsOrphansHint =>
+      'Đoạn gốc đã bị xóa nhưng bình luận không mất: vẫn đọc, trả lời và xử lý được.';
+
+  @override
+  String get commentsNewComment => 'Thêm bình luận';
+
+  @override
+  String get commentsViewerHint =>
+      'Bạn chỉ xem được bình luận. Người bình luận trở lên mới thêm và trả lời được.';
+
+  @override
+  String get commentsResolvedBadge => 'Đã xử lý';
+
+  @override
+  String get commentsDeletedComment => 'Bình luận đã xóa';
+
+  @override
+  String get commentsUnknownAuthor => 'Thành viên cũ';
+
+  @override
+  String get commentsMe => 'Bạn';
+
+  @override
+  String get commentsEdited => 'đã sửa';
+
+  @override
+  String get commentsNewTitle => 'Thêm bình luận';
+
+  @override
+  String get commentsPickBlock => 'Chọn đoạn để bình luận';
+
+  @override
+  String get commentsChangeBlock => 'Gắn vào đoạn khác';
+
+  @override
+  String get commentsNoBlocks => 'Ghi chú chưa có đoạn nào để bình luận.';
+
+  @override
+  String get commentsEmptyBlock => '(đoạn trống)';
+
+  @override
+  String get commentsBodyHint => 'Viết bình luận…';
+
+  @override
+  String get commentsSend => 'Gửi bình luận';
+
+  @override
+  String get commentsSending => 'Đang gửi…';
+
+  @override
+  String get commentsInvalid => 'Hãy viết nội dung bình luận.';
+
+  @override
+  String get commentsFailed => 'Chưa gửi được. Thử lại sau.';
+
+  @override
+  String get commentsForbidden => 'Bạn không có quyền bình luận.';
+
+  @override
+  String get commentsThreadTitle => 'Bình luận';
+
+  @override
+  String get commentsThreadNotFound => 'Không tìm thấy luồng bình luận';
+
+  @override
+  String get commentsThreadNotFoundText => 'Luồng này không còn trong ghi chú.';
+
+  @override
+  String get commentsOrphanBanner => 'Đoạn gốc đã bị xóa — bình luận vẫn còn';
+
+  @override
+  String get commentsAttach => 'Gắn vào đoạn khác';
+
+  @override
+  String get commentsResolve => 'Đánh dấu đã xử lý';
+
+  @override
+  String get commentsReopen => 'Mở lại';
+
+  @override
+  String get commentsReply => 'Gửi trả lời';
+
+  @override
+  String get commentsReplyHint => 'Trả lời…';
+
+  @override
+  String get commentsEdit => 'Sửa';
+
+  @override
+  String get commentsDelete => 'Xóa';
+
+  @override
+  String get commentsSave => 'Lưu';
+
+  @override
+  String get commentsCancel => 'Hủy';
+
+  @override
+  String get commentsEditTitle => 'Sửa bình luận';
+
+  @override
+  String get commentsDeleteTitle => 'Xóa bình luận này?';
+
+  @override
+  String get commentsDeleteText =>
+      'Bình luận được thay bằng \"Bình luận đã xóa\"; các trả lời khác vẫn còn.';
+
+  @override
+  String get attachmentTitle => 'Tệp đính kèm';
+
+  @override
+  String get attachmentBack => 'Quay lại';
+
+  @override
+  String get attachmentAdd => 'Thêm tệp';
+
+  @override
+  String get attachmentOffline =>
+      'Ngoại tuyến — tệp mới xếp hàng, tự tải lên khi có mạng';
+
+  @override
+  String get attachmentLimits =>
+      'Tối đa 25 MB mỗi tệp · PDF, Word, Excel, PowerPoint, ảnh, văn bản.';
+
+  @override
+  String get attachmentViewOnly =>
+      'Bạn chỉ có quyền xem: xem được tệp, không thêm hay gỡ.';
+
+  @override
+  String get attachmentEmptyTitle => 'Chưa có tệp đính kèm';
+
+  @override
+  String get attachmentEmptyText =>
+      'Đính kèm PDF, Word, Excel, ảnh… để cả team cùng xem (tối đa 25 MB mỗi tệp).';
+
+  @override
+  String get attachmentEmptyViewOnly => 'Ghi chú này chưa có tệp đính kèm.';
+
+  @override
+  String get attachmentErrorTitle => 'Chưa tải được tệp đính kèm';
+
+  @override
+  String get attachmentRetry => 'Thử lại';
+
+  @override
+  String get attachmentWaiting => 'Chờ mạng để tải lên';
+
+  @override
+  String get attachmentFailed =>
+      'Tải lên thất bại — ghi chú không bị ảnh hưởng';
+
+  @override
+  String get attachmentRemove => 'Gỡ tệp';
+
+  @override
+  String get attachmentPickerUnavailable =>
+      'Chọn tệp chưa khả dụng trên bản này.';
+
+  @override
+  String get attachmentNoteFallback => 'Ghi chú';
+
+  @override
+  String get imageTitle => 'Ảnh trong ghi chú';
+
+  @override
+  String get imageLibrary => 'Thư viện';
+
+  @override
+  String get imageCamera => 'Chụp ảnh';
+
+  @override
+  String get imageOffline =>
+      'Ngoại tuyến — ảnh hiện trên máy bạn, người khác thấy sau khi tải lên';
+
+  @override
+  String get imageHint =>
+      'Chạm ảnh để xem toàn màn hình · nhấn đúp hoặc chụm hai ngón để phóng.';
+
+  @override
+  String get imageViewOnly =>
+      'Bạn chỉ có quyền xem: xem được ảnh nhưng không thêm hay xóa.';
+
+  @override
+  String get imageEmptyTitle => 'Chưa có ảnh nào';
+
+  @override
+  String get imageEmptyText =>
+      'Thêm ảnh từ thư viện hoặc chụp mới để cả team cùng xem (tối đa 25 MB mỗi ảnh).';
+
+  @override
+  String get imageEmptyViewOnly => 'Ghi chú này chưa có ảnh.';
+
+  @override
+  String get imageErrorTitle => 'Chưa tải được ảnh';
+
+  @override
+  String get imagePermTitle => 'Cần quyền truy cập máy ảnh và ảnh';
+
+  @override
+  String get imagePermText =>
+      'Team Notes chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên.';
+
+  @override
+  String get imageLater => 'Để sau';
+
+  @override
+  String get imageOpenSettings => 'Mở Cài đặt';
+
+  @override
+  String get imageSettingsHint =>
+      'Hãy bật quyền máy ảnh và ảnh trong Cài đặt hệ thống.';
+
+  @override
+  String get imagePickerUnavailable => 'Chọn ảnh chưa khả dụng trên bản này.';
+
+  @override
+  String get imageDeleted => 'Đã xóa ảnh khỏi ghi chú';
+
+  @override
+  String get imageClose => 'Đóng';
+
+  @override
+  String get imagePrev => 'Ảnh trước';
+
+  @override
+  String get imageNext => 'Ảnh sau';
+
+  @override
+  String get imageZoomIn => 'Phóng to';
+
+  @override
+  String get imageZoomOut => 'Thu nhỏ';
+
+  @override
+  String get imageDelete => 'Xóa ảnh khỏi ghi chú';
+
+  @override
+  String get commentsRepliesNone => 'Chưa có trả lời';
+
+  @override
+  String commentsReplies(int n) {
+    return '$n trả lời';
+  }
+
+  @override
+  String commentsResolvedBy(String name) {
+    return 'Đã xử lý bởi $name';
+  }
+
+  @override
+  String get attachmentCountNone => 'Chưa có tệp';
+
+  @override
+  String attachmentCount(int n, String size) {
+    return '$n tệp · $size';
+  }
+
+  @override
+  String attachmentRemoveLabel(String name) {
+    return 'Gỡ tệp $name';
+  }
+
+  @override
+  String attachmentRetryLabel(String name) {
+    return 'Thử lại tải lên $name';
+  }
+
+  @override
+  String attachmentProblemTooLarge(String name) {
+    return 'Tệp “$name” quá lớn: tối đa 25 MB mỗi tệp.';
+  }
+
+  @override
+  String attachmentProblemTypeNotAllowed(String name) {
+    return 'Loại tệp “$name” chưa được hỗ trợ. Hãy chọn PDF, Word, Excel, PowerPoint, ảnh hoặc văn bản.';
+  }
+
+  @override
+  String attachmentProblemEmpty(String name) {
+    return 'Tệp “$name” đang trống (0 byte).';
+  }
+
+  @override
+  String get attachmentProblemBadName =>
+      'Tên tệp không hợp lệ. Đổi tên rồi thử lại.';
+
+  @override
+  String imageCount(int n) {
+    return '$n ảnh';
+  }
+
+  @override
+  String imageOpen(String name) {
+    return 'Xem ảnh $name';
+  }
+
+  @override
+  String imageNotImage(String name) {
+    return 'Chỉ thêm được ảnh ở đây: “$name” không phải ảnh.';
+  }
+
+  @override
+  String get attachmentActionFailed => 'Chưa thực hiện được. Thử lại sau.';
+
+  @override
+  String get imageDeleteFailed => 'Chưa xóa được ảnh. Thử lại sau.';
 }

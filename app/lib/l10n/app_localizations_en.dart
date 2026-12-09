@@ -7538,4 +7538,395 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skeletonLoadingNotes => 'Loading notes';
+
+  @override
+  String get commentsTitle => 'Comments';
+
+  @override
+  String get commentsBack => 'Back to note';
+
+  @override
+  String get commentsBackToList => 'Back to the comment list';
+
+  @override
+  String get commentsRetry => 'Try again';
+
+  @override
+  String get commentsOffline =>
+      'Offline — comments are kept on the device and sent when you\'re online';
+
+  @override
+  String get commentsUnavailableTitle =>
+      'Comments aren\'t available in this version';
+
+  @override
+  String get commentsUnavailableText =>
+      'Notes work as usual. Comments will arrive once the server is connected.';
+
+  @override
+  String get commentsLoadError => 'Couldn\'t load comments';
+
+  @override
+  String get commentsLoadErrorText => 'Check your connection and try again.';
+
+  @override
+  String get commentsNoAccessTitle => 'No access';
+
+  @override
+  String get commentsNoAccessText =>
+      'You don\'t have permission to view this note, so its comments aren\'t shown.';
+
+  @override
+  String get commentsToNotes => 'Back to notes';
+
+  @override
+  String get commentsFilterOpen => 'Open';
+
+  @override
+  String get commentsFilterResolved => 'Resolved';
+
+  @override
+  String get commentsFilterAll => 'All';
+
+  @override
+  String get commentsEmptyTitle => 'No comments yet';
+
+  @override
+  String get commentsEmptyText =>
+      'Add a comment to a paragraph to give feedback right where it matters.';
+
+  @override
+  String get commentsEmptyResolved => 'No resolved comments yet.';
+
+  @override
+  String get commentsOrphans => 'Comments on deleted paragraphs';
+
+  @override
+  String get commentsOrphansHint =>
+      'The original paragraph was deleted but the comments aren\'t lost: you can still read, reply and resolve them.';
+
+  @override
+  String get commentsNewComment => 'Add comment';
+
+  @override
+  String get commentsViewerHint =>
+      'You can only view comments. Commenters and above can add and reply.';
+
+  @override
+  String get commentsResolvedBadge => 'Resolved';
+
+  @override
+  String get commentsDeletedComment => 'Comment deleted';
+
+  @override
+  String get commentsUnknownAuthor => 'Former member';
+
+  @override
+  String get commentsMe => 'You';
+
+  @override
+  String get commentsEdited => 'edited';
+
+  @override
+  String get commentsNewTitle => 'Add comment';
+
+  @override
+  String get commentsPickBlock => 'Choose a paragraph to comment on';
+
+  @override
+  String get commentsChangeBlock => 'Attach to another paragraph';
+
+  @override
+  String get commentsNoBlocks => 'The note has no paragraph to comment on yet.';
+
+  @override
+  String get commentsEmptyBlock => '(empty paragraph)';
+
+  @override
+  String get commentsBodyHint => 'Write a comment…';
+
+  @override
+  String get commentsSend => 'Send comment';
+
+  @override
+  String get commentsSending => 'Sending…';
+
+  @override
+  String get commentsInvalid => 'Please write the comment text.';
+
+  @override
+  String get commentsFailed => 'Couldn\'t send. Try again later.';
+
+  @override
+  String get commentsForbidden => 'You don\'t have permission to comment.';
+
+  @override
+  String get commentsThreadTitle => 'Comments';
+
+  @override
+  String get commentsThreadNotFound => 'Comment thread not found';
+
+  @override
+  String get commentsThreadNotFoundText =>
+      'This thread is no longer in the note.';
+
+  @override
+  String get commentsOrphanBanner =>
+      'The original paragraph was deleted — the comment is still here';
+
+  @override
+  String get commentsAttach => 'Attach to another paragraph';
+
+  @override
+  String get commentsResolve => 'Mark as resolved';
+
+  @override
+  String get commentsReopen => 'Reopen';
+
+  @override
+  String get commentsReply => 'Send reply';
+
+  @override
+  String get commentsReplyHint => 'Reply…';
+
+  @override
+  String get commentsEdit => 'Edit';
+
+  @override
+  String get commentsDelete => 'Delete';
+
+  @override
+  String get commentsSave => 'Save';
+
+  @override
+  String get commentsCancel => 'Cancel';
+
+  @override
+  String get commentsEditTitle => 'Edit comment';
+
+  @override
+  String get commentsDeleteTitle => 'Delete this comment?';
+
+  @override
+  String get commentsDeleteText =>
+      'The comment is replaced with \"Comment deleted\"; other replies stay.';
+
+  @override
+  String get attachmentTitle => 'Attachments';
+
+  @override
+  String get attachmentBack => 'Back';
+
+  @override
+  String get attachmentAdd => 'Add file';
+
+  @override
+  String get attachmentOffline =>
+      'Offline — new files are queued and upload automatically when you\'re online';
+
+  @override
+  String get attachmentLimits =>
+      'Up to 25 MB per file · PDF, Word, Excel, PowerPoint, images, text.';
+
+  @override
+  String get attachmentViewOnly =>
+      'You can only view: you can open files but not add or remove them.';
+
+  @override
+  String get attachmentEmptyTitle => 'No attachments yet';
+
+  @override
+  String get attachmentEmptyText =>
+      'Attach PDF, Word, Excel, images… so the whole team can see them (up to 25 MB per file).';
+
+  @override
+  String get attachmentEmptyViewOnly => 'This note has no attachments yet.';
+
+  @override
+  String get attachmentErrorTitle => 'Couldn\'t load attachments';
+
+  @override
+  String get attachmentRetry => 'Try again';
+
+  @override
+  String get attachmentWaiting => 'Waiting for a connection to upload';
+
+  @override
+  String get attachmentFailed => 'Upload failed — the note is not affected';
+
+  @override
+  String get attachmentRemove => 'Remove file';
+
+  @override
+  String get attachmentPickerUnavailable =>
+      'Picking files isn\'t available in this version.';
+
+  @override
+  String get attachmentNoteFallback => 'Note';
+
+  @override
+  String get imageTitle => 'Images in the note';
+
+  @override
+  String get imageLibrary => 'Library';
+
+  @override
+  String get imageCamera => 'Take photo';
+
+  @override
+  String get imageOffline =>
+      'Offline — the image shows on your device; others see it after it uploads';
+
+  @override
+  String get imageHint =>
+      'Tap an image for full screen · double-tap or pinch to zoom.';
+
+  @override
+  String get imageViewOnly =>
+      'You can only view: you can see images but not add or delete them.';
+
+  @override
+  String get imageEmptyTitle => 'No images yet';
+
+  @override
+  String get imageEmptyText =>
+      'Add an image from the library or take a new photo so the whole team can see it (up to 25 MB per image).';
+
+  @override
+  String get imageEmptyViewOnly => 'This note has no images yet.';
+
+  @override
+  String get imageErrorTitle => 'Couldn\'t load images';
+
+  @override
+  String get imagePermTitle => 'Camera and photos access needed';
+
+  @override
+  String get imagePermText =>
+      'Team Notes only uses the camera and library when you insert an image into a note. Nothing is uploaded unless you insert it. Turn on access in system Settings, then come back — your note is untouched.';
+
+  @override
+  String get imageLater => 'Later';
+
+  @override
+  String get imageOpenSettings => 'Open Settings';
+
+  @override
+  String get imageSettingsHint =>
+      'Please turn on camera and photos access in system Settings.';
+
+  @override
+  String get imagePickerUnavailable =>
+      'Picking images isn\'t available in this version.';
+
+  @override
+  String get imageDeleted => 'Image removed from the note';
+
+  @override
+  String get imageClose => 'Close';
+
+  @override
+  String get imagePrev => 'Previous image';
+
+  @override
+  String get imageNext => 'Next image';
+
+  @override
+  String get imageZoomIn => 'Zoom in';
+
+  @override
+  String get imageZoomOut => 'Zoom out';
+
+  @override
+  String get imageDelete => 'Remove image from the note';
+
+  @override
+  String get commentsRepliesNone => 'No replies yet';
+
+  @override
+  String commentsReplies(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n replies',
+      one: '1 reply',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commentsResolvedBy(String name) {
+    return 'Resolved by $name';
+  }
+
+  @override
+  String get attachmentCountNone => 'No files';
+
+  @override
+  String attachmentCount(int n, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n files',
+      one: '1 file',
+    );
+    return '$_temp0 · $size';
+  }
+
+  @override
+  String attachmentRemoveLabel(String name) {
+    return 'Remove file $name';
+  }
+
+  @override
+  String attachmentRetryLabel(String name) {
+    return 'Retry uploading $name';
+  }
+
+  @override
+  String attachmentProblemTooLarge(String name) {
+    return 'The file “$name” is too large: up to 25 MB per file.';
+  }
+
+  @override
+  String attachmentProblemTypeNotAllowed(String name) {
+    return 'The type of “$name” isn\'t supported yet. Choose PDF, Word, Excel, PowerPoint, an image or text.';
+  }
+
+  @override
+  String attachmentProblemEmpty(String name) {
+    return 'The file “$name” is empty (0 bytes).';
+  }
+
+  @override
+  String get attachmentProblemBadName =>
+      'The file name isn\'t valid. Rename it and try again.';
+
+  @override
+  String imageCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n images',
+      one: '1 image',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageOpen(String name) {
+    return 'View image $name';
+  }
+
+  @override
+  String imageNotImage(String name) {
+    return 'Only images can be added here: “$name” isn\'t an image.';
+  }
+
+  @override
+  String get attachmentActionFailed => 'Couldn\'t do that. Try again later.';
+
+  @override
+  String get imageDeleteFailed =>
+      'Couldn\'t remove the image. Try again later.';
 }
