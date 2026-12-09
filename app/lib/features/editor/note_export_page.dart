@@ -53,7 +53,7 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
     final f = _file, sink = ref.read(noteFileSinkProvider);
     if (f == null || sink == null) return;
     final ok = await sink.share(f);
-    if (mounted) _toast(ok ? NoteExportStrings.shared : NoteExportStrings.shareFailed);
+    if (mounted) _toast(ok ? context.edExp.shared : context.edExp.shareFailed);
   }
 
   void _back() => context.canPop() ? context.pop() : context.go('/notes/edit/${widget.noteId}');
@@ -92,9 +92,9 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteExportStrings.loadError,
+        title: context.edExp.loadError,
         text: '',
-        actions: [PillButton(label: NoteExportStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
+        actions: [PillButton(label: context.edExp.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
       ),
       data: (doc) {
         final f = _file;
@@ -103,11 +103,11 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
           return ListView(padding: const EdgeInsets.all(AppTokens.s4), children: [
             Center(child: Container(key: const Key('ex-ok'), width: AppTokens.s10 * 2, height: AppTokens.s10 * 2, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle), child: Center(child: AppIcon('check', size: AppTokens.s8, color: t.onColor)))),
             const SizedBox(height: AppTokens.s4),
-            Text(NoteExportStrings.done, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
+            Text(context.edExp.done, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s1),
-            Text(NoteExportStrings.fileInfo(f.fileName, f.size), key: const Key('ex-file'), textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
+            Text(context.edExp.fileInfo(f.fileName, f.size), key: const Key('ex-file'), textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
             const SizedBox(height: AppTokens.s4),
-            Text(NoteExportStrings.previewTitle, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+            Text(context.edExp.previewTitle, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s1),
             Container(
               key: const Key('ex-preview'),
@@ -116,29 +116,29 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
               child: Text(preview, maxLines: 8, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tSm, h: 1.5).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback)),
             ),
             const SizedBox(height: AppTokens.s4),
-            if (sink == null) const NoteBox(key: Key('ex-share-unavailable'), icon: 'info', text: NoteExportStrings.shareUnavailable) else PillButton(key: const Key('ex-share'), label: NoteExportStrings.share, leading: 'share', onTap: _share),
+            if (sink == null) NoteBox(key: Key('ex-share-unavailable'), icon: 'info', text: context.edExp.shareUnavailable) else PillButton(key: const Key('ex-share'), label: context.edExp.share, leading: 'share', onTap: _share),
             const SizedBox(height: AppTokens.s2),
-            PillButton(key: const Key('ex-again'), label: NoteExportStrings.again, kind: BtnKind.text, onTap: () => setState(() => _file = null)),
+            PillButton(key: const Key('ex-again'), label: context.edExp.again, kind: BtnKind.text, onTap: () => setState(() => _file = null)),
           ]);
         }
         return ListView(padding: const EdgeInsets.all(AppTokens.s4), children: [
-          Text(doc.title.trim().isEmpty ? NoteExportStrings.untitled : doc.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
+          Text(doc.title.trim().isEmpty ? context.edExp.untitled : doc.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s4),
-          Text(NoteExportStrings.format, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+          Text(context.edExp.format, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
           const SizedBox(height: AppTokens.s2),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            segment(NoteExportFormat.markdown, NoteExportStrings.markdown),
-            segment(NoteExportFormat.text, NoteExportStrings.text),
-            segment(NoteExportFormat.pdf, NoteExportStrings.pdf, enabled: false),
+            segment(NoteExportFormat.markdown, context.edExp.markdown),
+            segment(NoteExportFormat.text, context.edExp.text),
+            segment(NoteExportFormat.pdf, context.edExp.pdf, enabled: false),
           ]),
           const SizedBox(height: AppTokens.s2),
-          Text(NoteExportStrings.pdfUnavailable, key: const Key('ex-pdf-note'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          Text(context.edExp.pdfUnavailable, key: const Key('ex-pdf-note'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           const SizedBox(height: AppTokens.s4),
-          Text(NoteExportStrings.notIncluded, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+          Text(context.edExp.notIncluded, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
           const SizedBox(height: AppTokens.s2),
-          Text(NoteExportStrings.offlineOk, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+          Text(context.edExp.offlineOk, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
           const SizedBox(height: AppTokens.s5),
-          PillButton(key: const Key('ex-create'), label: _busy ? NoteExportStrings.creating : NoteExportStrings.create, leading: 'download', onTap: _busy ? null : () => _create(doc, tags)),
+          PillButton(key: const Key('ex-create'), label: _busy ? context.edExp.creating : context.edExp.create, leading: 'download', onTap: _busy ? null : () => _create(doc, tags)),
         ]);
       },
     );
@@ -147,7 +147,7 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: NoteExportStrings.title, backLabel: NoteExportStrings.back, onBack: _back),
+          SubpageBar(title: context.edExp.title, backLabel: context.edExp.back, onBack: _back),
           Expanded(child: body),
         ]),
       ),

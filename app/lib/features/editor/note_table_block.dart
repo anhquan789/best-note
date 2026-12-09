@@ -150,7 +150,7 @@ class _NoteTableBlockState extends State<NoteTableBlock> {
               padding: const EdgeInsets.all(AppTokens.s3),
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
               child: Semantics(
-                label: NoteFormatStrings.cellLabel(r + 1, c + 1),
+                label: context.edFmt.cellLabel(r + 1, c + 1),
                 textField: true,
                 child: TextField(
                   key: Key('cell-$r-$c'),
@@ -175,7 +175,7 @@ class _NoteTableBlockState extends State<NoteTableBlock> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Semantics(
           container: true,
-          label: NoteFormatStrings.tableLabel(_rows, _cols),
+          label: context.edFmt.tableLabel(_rows, _cols),
           child: Container(
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line), color: t.surface),
             clipBehavior: Clip.antiAlias,
@@ -190,22 +190,22 @@ class _NoteTableBlockState extends State<NoteTableBlock> {
           ),
         ),
         const SizedBox(height: AppTokens.s1),
-        Text(NoteFormatStrings.size(_rows, _cols), key: const Key('table-size'), style: ts(t.ink3, AppTokens.tXs)),
+        Text(context.edFmt.size(_rows, _cols), key: const Key('table-size'), style: ts(t.ink3, AppTokens.tXs)),
         if (widget.canEdit)
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(children: [
-              chip(const Key('table-add-row'), 'plus', NoteFormatStrings.addRow, NoteFormatStrings.addRowLabel, () => _run(widget.onAddRow, _r, NoteFormatStrings.maxRows, moveSelection: true, dr: 1)),
+              chip(const Key('table-add-row'), 'plus', context.edFmt.addRow, context.edFmt.addRowLabel, () => _run(widget.onAddRow, _r, context.edFmt.maxRows, moveSelection: true, dr: 1)),
               const SizedBox(width: AppTokens.s2),
-              chip(const Key('table-add-col'), 'plus', NoteFormatStrings.addCol, NoteFormatStrings.addColLabel, () => _run(widget.onAddCol, _c, NoteFormatStrings.maxCols, moveSelection: true, dc: 1)),
+              chip(const Key('table-add-col'), 'plus', context.edFmt.addCol, context.edFmt.addColLabel, () => _run(widget.onAddCol, _c, context.edFmt.maxCols, moveSelection: true, dc: 1)),
               const SizedBox(width: AppTokens.s2),
-              chip(const Key('table-del-row'), 'trash', NoteFormatStrings.delRow, NoteFormatStrings.delRow, () => _run(widget.onDeleteRow, _r, NoteFormatStrings.minRows), warn: true),
+              chip(const Key('table-del-row'), 'trash', context.edFmt.delRow, context.edFmt.delRow, () => _run(widget.onDeleteRow, _r, context.edFmt.minRows), warn: true),
               const SizedBox(width: AppTokens.s2),
-              chip(const Key('table-del-col'), 'trash', NoteFormatStrings.delCol, NoteFormatStrings.delCol, () => _run(widget.onDeleteCol, _c, NoteFormatStrings.minCols), warn: true),
+              chip(const Key('table-del-col'), 'trash', context.edFmt.delCol, context.edFmt.delCol, () => _run(widget.onDeleteCol, _c, context.edFmt.minCols), warn: true),
               const SizedBox(width: AppTokens.s2),
               Semantics(
                 button: true,
-                label: NoteFormatStrings.options,
+                label: context.edFmt.options,
                 excludeSemantics: true,
                 child: GestureDetector(
                   key: const Key('table-options'),
@@ -216,7 +216,7 @@ class _NoteTableBlockState extends State<NoteTableBlock> {
               ),
             ]),
           ),
-        if (widget.canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(NoteFormatStrings.tableHint, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
+        if (widget.canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.edFmt.tableHint, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
       ]),
     );
   }
@@ -239,12 +239,12 @@ class _TableOptionsSheetState extends State<_TableOptionsSheet> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return SheetFrame(
-      title: NoteFormatStrings.options,
+      title: context.edFmt.options,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
           child: Row(children: [
-            Expanded(child: Text(NoteFormatStrings.headerRow, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
+            Expanded(child: Text(context.edFmt.headerRow, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
             Switch(
               key: const Key('table-header-switch'),
               value: _header,
@@ -260,9 +260,9 @@ class _TableOptionsSheetState extends State<_TableOptionsSheet> {
           ]),
         ),
         const SizedBox(height: AppTokens.s3),
-        PillButton(key: const Key('table-delete'), label: NoteFormatStrings.deleteTable, kind: BtnKind.dangerSoft, leading: 'trash', onTap: widget.onDelete),
+        PillButton(key: const Key('table-delete'), label: context.edFmt.deleteTable, kind: BtnKind.dangerSoft, leading: 'trash', onTap: widget.onDelete),
       ]),
-      actions: PillButton(key: const Key('table-options-close'), label: NoteFormatStrings.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()),
+      actions: PillButton(key: const Key('table-options-close'), label: context.edFmt.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()),
     );
   }
 }

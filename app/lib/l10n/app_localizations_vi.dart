@@ -9504,4 +9504,663 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wsfAbilityEditNo1 => 'Mời hay xóa thành viên';
+
+  @override
+  String get edVerChip => 'Lịch sử';
+
+  @override
+  String get edVerBack => 'Quay lại';
+
+  @override
+  String get edVerRetry => 'Thử lại';
+
+  @override
+  String get edVerListTitle => 'Lịch sử phiên bản';
+
+  @override
+  String get edVerLoadError => 'Không tải được lịch sử phiên bản';
+
+  @override
+  String get edVerLoadErrorText =>
+      'Kiểm tra kết nối rồi thử lại. Ở bản này lịch sử có thể chưa khả dụng.';
+
+  @override
+  String get edVerCurrent => 'Bản hiện tại';
+
+  @override
+  String get edVerFirst => 'Bản đầu tiên';
+
+  @override
+  String get edVerNoChange => 'Không đổi nội dung';
+
+  @override
+  String get edVerViewOnlyNote =>
+      'Người xem và người bình luận chỉ xem, so sánh được; không khôi phục.';
+
+  @override
+  String get edVerUnknownAuthor => 'Thành viên cũ';
+
+  @override
+  String get edVerViewTitle => 'Phiên bản';
+
+  @override
+  String get edVerTabContent => 'Nội dung';
+
+  @override
+  String get edVerTabDiff => 'So với hiện tại';
+
+  @override
+  String get edVerOldBanner =>
+      'Bạn đang xem bản cũ — chỉ đọc, ghi chú hiện tại không bị đổi.';
+
+  @override
+  String get edVerCurrentBanner => 'Đây là bản hiện tại của ghi chú.';
+
+  @override
+  String get edVerViewerNote =>
+      'Bạn chỉ xem được bản này, không có nút khôi phục.';
+
+  @override
+  String get edVerRestore => 'Khôi phục bản này';
+
+  @override
+  String get edVerNotFoundTitle => 'Không tìm thấy phiên bản';
+
+  @override
+  String get edVerNotFoundText => 'Phiên bản này không còn trong lịch sử.';
+
+  @override
+  String get edVerToHistory => 'Về lịch sử';
+
+  @override
+  String get edVerUntitled => 'Ghi chú không tên';
+
+  @override
+  String get edVerEmptyBlock => '(trống)';
+
+  @override
+  String get edVerTableBlock => 'Bảng';
+
+  @override
+  String get edVerDiffNone => 'Không khác bản hiện tại.';
+
+  @override
+  String get edVerDiffTitleChanged => 'Tiêu đề đã đổi';
+
+  @override
+  String get edVerKindChanged => 'đổi kiểu';
+
+  @override
+  String get edVerDoneChanged => 'đổi trạng thái';
+
+  @override
+  String get edVerReordered => 'Thứ tự khối đã đổi.';
+
+  @override
+  String get edVerRestoreTitle => 'Khôi phục phiên bản';
+
+  @override
+  String get edVerRestoreHeadline => 'Khôi phục = tạo một bản mới.';
+
+  @override
+  String get edVerRestoreSafe =>
+      'Bản hiện tại không bị xóa và lịch sử vẫn nguyên vẹn.';
+
+  @override
+  String get edVerCardCurrent => 'Bản hiện tại';
+
+  @override
+  String get edVerCardSource => 'Bản sẽ khôi phục';
+
+  @override
+  String get edVerCardNew => 'Bản mới · bạn khôi phục';
+
+  @override
+  String get edVerNeedsNetwork =>
+      'Cần mạng để khôi phục. Bạn đang ngoại tuyến nên nút bị khóa tạm thời.';
+
+  @override
+  String get edVerAlreadyCurrent =>
+      'Đây đã là bản hiện tại nên không cần khôi phục.';
+
+  @override
+  String get edVerForbidden =>
+      'Chỉ người chỉnh sửa trở lên mới khôi phục được. Bạn vẫn xem và so sánh được các bản.';
+
+  @override
+  String get edVerCancel => 'Hủy';
+
+  @override
+  String get edVerConfirm => 'Khôi phục';
+
+  @override
+  String get edVerBusy => 'Đang khôi phục…';
+
+  @override
+  String get edVerClose => 'Đóng';
+
+  @override
+  String get edVerFailed => 'Chưa khôi phục được. Thử lại sau.';
+
+  @override
+  String get edVerDoneTitle => 'Đã khôi phục';
+
+  @override
+  String get edVerToNote => 'Về ghi chú';
+
+  @override
+  String get edVerSeeHistory => 'Xem lịch sử';
+
+  @override
+  String get edVerCompareChip => 'So sánh';
+
+  @override
+  String get edVerScrubChip => 'Dòng thời gian';
+
+  @override
+  String get edVerNotNamed => 'Chưa đặt tên';
+
+  @override
+  String get edVerNameAdd => 'Đặt tên';
+
+  @override
+  String get edVerNameEdit => 'Sửa tên';
+
+  @override
+  String get edVerNameTitleNew => 'Đặt tên phiên bản';
+
+  @override
+  String get edVerNameTitleEdit => 'Sửa tên phiên bản';
+
+  @override
+  String get edVerNameTitleView => 'Tên phiên bản';
+
+  @override
+  String get edVerNameHint => 'Tên (tối đa 40 ký tự)';
+
+  @override
+  String get edVerNameSuggest => 'Gợi ý';
+
+  @override
+  String get edVerNameSave => 'Lưu tên';
+
+  @override
+  String get edVerNameBusy => 'Đang lưu…';
+
+  @override
+  String get edVerNameRemove => 'Xóa tên';
+
+  @override
+  String get edVerNameHelp => 'Đặt tên không đổi nội dung của phiên bản.';
+
+  @override
+  String get edVerNameViewerNote =>
+      'Bạn thấy được tên phiên bản nhưng chỉ người chỉnh sửa trở lên mới đặt, sửa hoặc xóa được.';
+
+  @override
+  String get edVerNameNeedsNetwork =>
+      'Cần mạng để đặt tên. Bạn đang ngoại tuyến.';
+
+  @override
+  String get edVerNameFailed => 'Chưa lưu được tên. Thử lại sau.';
+
+  @override
+  String get edVerNameForbidden =>
+      'Chỉ người chỉnh sửa trở lên mới đặt được tên.';
+
+  @override
+  String get edVerCompareTitle => 'So sánh hai phiên bản';
+
+  @override
+  String get edVerCompareModeUnified => 'Hợp nhất theo dòng';
+
+  @override
+  String get edVerCompareModeColumns => 'Hai cột';
+
+  @override
+  String get edVerCompareFrom => 'Từ (cũ)';
+
+  @override
+  String get edVerCompareTo => 'Đến (mới)';
+
+  @override
+  String get edVerComparePick => 'Chọn phiên bản';
+
+  @override
+  String get edVerCompareSame => 'Không có khác biệt';
+
+  @override
+  String get edVerCompareSameText => 'Hai phiên bản giống hệt nhau.';
+
+  @override
+  String get edVerCompareBefore => 'Trước';
+
+  @override
+  String get edVerCompareAfter => 'Sau';
+
+  @override
+  String get edVerCompareNeedTwo => 'Cần ít nhất hai phiên bản để so sánh.';
+
+  @override
+  String get edVerScrubTitle => 'Dòng thời gian';
+
+  @override
+  String get edVerScrubHint => 'Kéo để xem ghi chú ở từng thời điểm';
+
+  @override
+  String get edVerScrubOpen => 'Xem chi tiết bản này';
+
+  @override
+  String get edVerScrubSingle => 'Ghi chú mới có một phiên bản.';
+
+  @override
+  String get edVerScrubSliderLabel => 'Chọn phiên bản theo thời gian';
+
+  @override
+  String get edVerNameSuggestions1 => 'Bản gửi khách';
+
+  @override
+  String get edVerNameSuggestions2 => 'Trước khi họp';
+
+  @override
+  String get edVerNameSuggestions3 => 'Bản chốt';
+
+  @override
+  String get edVerNameSuggestions4 => '最終版';
+
+  @override
+  String get edVerNameSuggestions5 => '共有用';
+
+  @override
+  String edVerRestoredFrom(String when) {
+    return 'Khôi phục từ $when';
+  }
+
+  @override
+  String get edVerSummaryTitle => 'đổi tiêu đề';
+
+  @override
+  String edVerSummaryAdded(int n) {
+    return 'thêm $n';
+  }
+
+  @override
+  String edVerSummaryRemoved(int n) {
+    return 'xóa $n';
+  }
+
+  @override
+  String edVerSummaryChanged(int n) {
+    return 'sửa $n';
+  }
+
+  @override
+  String get edVerSummarySep => ', ';
+
+  @override
+  String edVerRowLabel(String when, String author, String summary) {
+    return '$when, $author, $summary';
+  }
+
+  @override
+  String edVerRowLabelCurrent(String when, String author, String summary) {
+    return 'Bản hiện tại, $when, $author, $summary';
+  }
+
+  @override
+  String edVerDiffSummary(int a, int r, int c) {
+    return 'So với bản hiện tại: thêm $a, xóa $r, sửa $c';
+  }
+
+  @override
+  String edVerBlockAdded(String text) {
+    return 'Thêm: $text';
+  }
+
+  @override
+  String edVerBlockRemoved(String text) {
+    return 'Xóa: $text';
+  }
+
+  @override
+  String edVerDoneHeadline(String when) {
+    return 'Đã tạo bản mới từ $when';
+  }
+
+  @override
+  String edVerDoneText(String when) {
+    return 'Bản trước khi khôi phục ($when) vẫn nằm trong lịch sử. Khôi phục nhầm? Mở lịch sử và khôi phục lại bản đó.';
+  }
+
+  @override
+  String edVerCompareSummary(int a, int r, int c) {
+    return '+$a thêm · −$r xóa · ~$c sửa';
+  }
+
+  @override
+  String edVerScrubPosition(int i, int n) {
+    return 'Bản $i/$n';
+  }
+
+  @override
+  String edVerScrubDeltaFirst(int d) {
+    return 'Bản đầu tiên · $d khối';
+  }
+
+  @override
+  String edVerScrubDelta(int d) {
+    return '$d khối thay đổi';
+  }
+
+  @override
+  String get edFmtTouchBlockFirst => 'Chạm vào một khối trước';
+
+  @override
+  String get edFmtStyleButton => 'Kiểu chữ và tô sáng';
+
+  @override
+  String get edFmtStyleTitle => 'Kiểu chữ và tô sáng';
+
+  @override
+  String get edFmtStyleHint =>
+      'Chọn kiểu và màu tô cho khối đang chọn (tô cả khối).';
+
+  @override
+  String get edFmtStyleSection => 'Kiểu chữ (áp dụng cho khối đang chọn)';
+
+  @override
+  String get edFmtHighlightSection => 'Màu tô sáng';
+
+  @override
+  String get edFmtStyleHeading => 'Tiêu đề';
+
+  @override
+  String get edFmtStyleSubheading => 'Tiêu đề phụ';
+
+  @override
+  String get edFmtStyleBody => 'Nội dung';
+
+  @override
+  String get edFmtStyleMono => 'Monospace';
+
+  @override
+  String get edFmtNoHighlight => 'Bỏ tô sáng';
+
+  @override
+  String get edFmtClose => 'Xong';
+
+  @override
+  String get edFmtTableButton => 'Chèn bảng';
+
+  @override
+  String get edFmtAddRow => 'Hàng';
+
+  @override
+  String get edFmtAddCol => 'Cột';
+
+  @override
+  String get edFmtDelRow => 'Xóa hàng';
+
+  @override
+  String get edFmtDelCol => 'Xóa cột';
+
+  @override
+  String get edFmtAddRowLabel => 'Thêm hàng sau hàng đang chọn';
+
+  @override
+  String get edFmtAddColLabel => 'Thêm cột sau cột đang chọn';
+
+  @override
+  String get edFmtOptions => 'Tùy chọn bảng';
+
+  @override
+  String get edFmtHeaderRow => 'Hàng đầu là tiêu đề';
+
+  @override
+  String get edFmtDeleteTable => 'Xóa bảng';
+
+  @override
+  String get edFmtTableHint =>
+      'Chạm một ô để sửa. Hàng và cột mới chèn sau ô đang chọn. Tối đa 6 cột và 20 hàng.';
+
+  @override
+  String get edFmtMaxRows => 'Tối đa 20 hàng';
+
+  @override
+  String get edFmtMaxCols => 'Tối đa 6 cột';
+
+  @override
+  String get edFmtMinRows => 'Bảng cần ít nhất 1 hàng';
+
+  @override
+  String get edFmtMinCols => 'Bảng cần ít nhất 1 cột';
+
+  @override
+  String get edFmtHighlightNames1 => 'Vàng';
+
+  @override
+  String get edFmtHighlightNames2 => 'Xanh lá';
+
+  @override
+  String get edFmtHighlightNames3 => 'Xanh dương';
+
+  @override
+  String get edFmtHighlightNames4 => 'Đỏ';
+
+  @override
+  String get edFmtHighlightNames5 => 'Cam';
+
+  @override
+  String edFmtHighlightLabel(String color) {
+    return 'Tô màu $color';
+  }
+
+  @override
+  String edFmtSize(int rows, int cols) {
+    return '$rows hàng × $cols cột';
+  }
+
+  @override
+  String edFmtCellLabel(int row, int col) {
+    return 'Hàng $row, cột $col';
+  }
+
+  @override
+  String edFmtTableLabel(int rows, int cols) {
+    return 'Bảng $rows hàng $cols cột';
+  }
+
+  @override
+  String get edDueTitle => 'Checklist có hạn';
+
+  @override
+  String get edDueBack => 'Quay lại ghi chú';
+
+  @override
+  String get edDueChip => 'Việc có hạn';
+
+  @override
+  String get edDueLoadError => 'Không mở được ghi chú';
+
+  @override
+  String get edDueRetry => 'Thử lại';
+
+  @override
+  String get edDueEmptyTitle => 'Chưa có việc cần làm';
+
+  @override
+  String get edDueEmptyText =>
+      'Thêm khối \"Việc cần làm\" trong ghi chú rồi quay lại đây để đặt hạn và nhắc.';
+
+  @override
+  String get edDueInfo =>
+      'Việc có hạn tự xuất hiện trong Việc đến hạn của Lịch và nhắc theo giờ bạn chọn.';
+
+  @override
+  String get edDueNoDue => 'Chưa đặt hạn';
+
+  @override
+  String get edDueUntitled => 'Việc chưa có nội dung';
+
+  @override
+  String get edDueViewOnly =>
+      'Bạn chỉ có quyền xem hoặc bình luận nên không đặt được hạn.';
+
+  @override
+  String get edDueViewOnlyToast =>
+      'Chỉ người chỉnh sửa trở lên mới đặt được hạn.';
+
+  @override
+  String get edDueFailed => 'Chưa đặt được hạn. Thử lại sau.';
+
+  @override
+  String get edDueSaved => 'Đã lưu hạn';
+
+  @override
+  String get edDueGateTitle => 'Chưa bật thông báo';
+
+  @override
+  String get edDueGateText =>
+      'Có việc đã đặt nhắc nhưng thông báo đang tắt nên lời nhắc chưa được gửi.';
+
+  @override
+  String get edDueGateAction => 'Bật thông báo';
+
+  @override
+  String get edDueRemindUnavailable =>
+      'Lời nhắc chưa khả dụng ở bản này. Hạn vẫn hiện trên Lịch.';
+
+  @override
+  String get edDueStateDone => 'đã xong';
+
+  @override
+  String get edDueStateOverdue => 'quá hạn';
+
+  @override
+  String get edDueStateToday => 'hôm nay';
+
+  @override
+  String get edDueStateUpcoming => 'sắp tới';
+
+  @override
+  String get edDueStateNone => 'chưa đặt hạn';
+
+  @override
+  String edDueChipCount(int n) {
+    return 'Việc có hạn · $n';
+  }
+
+  @override
+  String edDueTotal(int n) {
+    return '$n việc';
+  }
+
+  @override
+  String edDueToday(int n) {
+    return '$n hôm nay';
+  }
+
+  @override
+  String edDueOverdue(int n) {
+    return '$n quá hạn';
+  }
+
+  @override
+  String edDueDone(int n) {
+    return '$n đã xong';
+  }
+
+  @override
+  String get edDueRemindOnTime => 'nhắc đúng hạn';
+
+  @override
+  String get edDueRemindHour => 'nhắc trước 1 giờ';
+
+  @override
+  String edDueRemindMinutes(int m) {
+    return 'nhắc trước $m phút';
+  }
+
+  @override
+  String edDueRowLabel(String title, String due, String state) {
+    return '$title, hạn $due, $state';
+  }
+
+  @override
+  String edDueRowLabelRemind(
+    String title,
+    String due,
+    String state,
+    String remind,
+  ) {
+    return '$title, hạn $due, $state, $remind';
+  }
+
+  @override
+  String get edExpChip => 'Xuất';
+
+  @override
+  String get edExpBack => 'Quay lại';
+
+  @override
+  String get edExpTitle => 'Xuất ghi chú';
+
+  @override
+  String get edExpLoadError => 'Không mở được ghi chú';
+
+  @override
+  String get edExpRetry => 'Thử lại';
+
+  @override
+  String get edExpFormat => 'Định dạng';
+
+  @override
+  String get edExpMarkdown => 'Markdown';
+
+  @override
+  String get edExpText => 'Văn bản';
+
+  @override
+  String get edExpPdf => 'PDF';
+
+  @override
+  String get edExpPdfUnavailable =>
+      'PDF chưa khả dụng ở bản này (chưa có bộ tạo PDF). Dùng Markdown hoặc Văn bản.';
+
+  @override
+  String get edExpOfflineOk => 'Tạo ngay trên máy, dùng được khi ngoại tuyến.';
+
+  @override
+  String get edExpNotIncluded =>
+      'Bình luận và tệp đính kèm chưa được đưa vào tệp xuất.';
+
+  @override
+  String get edExpCreate => 'Tạo tệp';
+
+  @override
+  String get edExpCreating => 'Đang tạo tệp…';
+
+  @override
+  String get edExpDone => 'Đã tạo tệp';
+
+  @override
+  String get edExpShare => 'Chia sẻ';
+
+  @override
+  String get edExpShareUnavailable => 'Chia sẻ tệp chưa khả dụng ở bản này.';
+
+  @override
+  String get edExpShared => 'Đã chuyển tệp tới hộp thoại chia sẻ';
+
+  @override
+  String get edExpShareFailed => 'Chưa chia sẻ được tệp.';
+
+  @override
+  String get edExpAgain => 'Xuất lại với tùy chọn khác';
+
+  @override
+  String get edExpPreviewTitle => 'Xem trước';
+
+  @override
+  String get edExpUntitled => 'Ghi chú không tên';
 }

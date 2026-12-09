@@ -9831,4 +9831,669 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wsfAbilityEditNo1 => 'Invite or remove members';
+
+  @override
+  String get edVerChip => 'History';
+
+  @override
+  String get edVerBack => 'Back';
+
+  @override
+  String get edVerRetry => 'Try again';
+
+  @override
+  String get edVerListTitle => 'Version history';
+
+  @override
+  String get edVerLoadError => 'Couldn\'t load version history';
+
+  @override
+  String get edVerLoadErrorText =>
+      'Check your connection and try again. History may not be available in this version.';
+
+  @override
+  String get edVerCurrent => 'Current version';
+
+  @override
+  String get edVerFirst => 'First version';
+
+  @override
+  String get edVerNoChange => 'No content changes';
+
+  @override
+  String get edVerViewOnlyNote =>
+      'Viewers and commenters can view and compare, but can\'t restore.';
+
+  @override
+  String get edVerUnknownAuthor => 'Former member';
+
+  @override
+  String get edVerViewTitle => 'Version';
+
+  @override
+  String get edVerTabContent => 'Content';
+
+  @override
+  String get edVerTabDiff => 'Compared with current';
+
+  @override
+  String get edVerOldBanner =>
+      'You\'re viewing an old version — read-only, the current note isn\'t changed.';
+
+  @override
+  String get edVerCurrentBanner => 'This is the note\'s current version.';
+
+  @override
+  String get edVerViewerNote =>
+      'You can only view this version; there\'s no restore button.';
+
+  @override
+  String get edVerRestore => 'Restore this version';
+
+  @override
+  String get edVerNotFoundTitle => 'Version not found';
+
+  @override
+  String get edVerNotFoundText => 'This version is no longer in the history.';
+
+  @override
+  String get edVerToHistory => 'Back to history';
+
+  @override
+  String get edVerUntitled => 'Untitled note';
+
+  @override
+  String get edVerEmptyBlock => '(empty)';
+
+  @override
+  String get edVerTableBlock => 'Table';
+
+  @override
+  String get edVerDiffNone => 'No difference from the current version.';
+
+  @override
+  String get edVerDiffTitleChanged => 'Title changed';
+
+  @override
+  String get edVerKindChanged => 'type changed';
+
+  @override
+  String get edVerDoneChanged => 'status changed';
+
+  @override
+  String get edVerReordered => 'The order of blocks changed.';
+
+  @override
+  String get edVerRestoreTitle => 'Restore version';
+
+  @override
+  String get edVerRestoreHeadline => 'Restoring creates a new version.';
+
+  @override
+  String get edVerRestoreSafe =>
+      'The current version isn\'t deleted and the history stays intact.';
+
+  @override
+  String get edVerCardCurrent => 'Current version';
+
+  @override
+  String get edVerCardSource => 'Version to restore';
+
+  @override
+  String get edVerCardNew => 'New version · restored by you';
+
+  @override
+  String get edVerNeedsNetwork =>
+      'You need a network connection to restore. You\'re offline, so the button is temporarily locked.';
+
+  @override
+  String get edVerAlreadyCurrent =>
+      'This is already the current version, so there\'s nothing to restore.';
+
+  @override
+  String get edVerForbidden =>
+      'Only editors and above can restore. You can still view and compare versions.';
+
+  @override
+  String get edVerCancel => 'Cancel';
+
+  @override
+  String get edVerConfirm => 'Restore';
+
+  @override
+  String get edVerBusy => 'Restoring…';
+
+  @override
+  String get edVerClose => 'Close';
+
+  @override
+  String get edVerFailed => 'Couldn\'t restore. Try again later.';
+
+  @override
+  String get edVerDoneTitle => 'Restored';
+
+  @override
+  String get edVerToNote => 'Back to note';
+
+  @override
+  String get edVerSeeHistory => 'View history';
+
+  @override
+  String get edVerCompareChip => 'Compare';
+
+  @override
+  String get edVerScrubChip => 'Timeline';
+
+  @override
+  String get edVerNotNamed => 'Unnamed';
+
+  @override
+  String get edVerNameAdd => 'Name it';
+
+  @override
+  String get edVerNameEdit => 'Rename';
+
+  @override
+  String get edVerNameTitleNew => 'Name this version';
+
+  @override
+  String get edVerNameTitleEdit => 'Rename version';
+
+  @override
+  String get edVerNameTitleView => 'Version name';
+
+  @override
+  String get edVerNameHint => 'Name (up to 40 characters)';
+
+  @override
+  String get edVerNameSuggest => 'Suggestions';
+
+  @override
+  String get edVerNameSave => 'Save name';
+
+  @override
+  String get edVerNameBusy => 'Saving…';
+
+  @override
+  String get edVerNameRemove => 'Remove name';
+
+  @override
+  String get edVerNameHelp => 'Naming a version doesn\'t change its content.';
+
+  @override
+  String get edVerNameViewerNote =>
+      'You can see version names, but only editors and above can add, edit or remove them.';
+
+  @override
+  String get edVerNameNeedsNetwork =>
+      'You need a network connection to name it. You\'re offline.';
+
+  @override
+  String get edVerNameFailed => 'Couldn\'t save the name. Try again later.';
+
+  @override
+  String get edVerNameForbidden => 'Only editors and above can name versions.';
+
+  @override
+  String get edVerCompareTitle => 'Compare two versions';
+
+  @override
+  String get edVerCompareModeUnified => 'Unified by line';
+
+  @override
+  String get edVerCompareModeColumns => 'Two columns';
+
+  @override
+  String get edVerCompareFrom => 'From (older)';
+
+  @override
+  String get edVerCompareTo => 'To (newer)';
+
+  @override
+  String get edVerComparePick => 'Choose a version';
+
+  @override
+  String get edVerCompareSame => 'No differences';
+
+  @override
+  String get edVerCompareSameText => 'The two versions are identical.';
+
+  @override
+  String get edVerCompareBefore => 'Before';
+
+  @override
+  String get edVerCompareAfter => 'After';
+
+  @override
+  String get edVerCompareNeedTwo =>
+      'You need at least two versions to compare.';
+
+  @override
+  String get edVerScrubTitle => 'Timeline';
+
+  @override
+  String get edVerScrubHint => 'Drag to see the note at each point in time';
+
+  @override
+  String get edVerScrubOpen => 'View details of this version';
+
+  @override
+  String get edVerScrubSingle => 'This note has only one version.';
+
+  @override
+  String get edVerScrubSliderLabel => 'Choose a version by time';
+
+  @override
+  String get edVerNameSuggestions1 => 'Sent to client';
+
+  @override
+  String get edVerNameSuggestions2 => 'Before the meeting';
+
+  @override
+  String get edVerNameSuggestions3 => 'Finalized';
+
+  @override
+  String get edVerNameSuggestions4 => 'Final version';
+
+  @override
+  String get edVerNameSuggestions5 => 'For sharing';
+
+  @override
+  String edVerRestoredFrom(String when) {
+    return 'Restored from $when';
+  }
+
+  @override
+  String get edVerSummaryTitle => 'title changed';
+
+  @override
+  String edVerSummaryAdded(int n) {
+    return '$n added';
+  }
+
+  @override
+  String edVerSummaryRemoved(int n) {
+    return '$n removed';
+  }
+
+  @override
+  String edVerSummaryChanged(int n) {
+    return '$n edited';
+  }
+
+  @override
+  String get edVerSummarySep => ', ';
+
+  @override
+  String edVerRowLabel(String when, String author, String summary) {
+    return '$when, $author, $summary';
+  }
+
+  @override
+  String edVerRowLabelCurrent(String when, String author, String summary) {
+    return 'Current version, $when, $author, $summary';
+  }
+
+  @override
+  String edVerDiffSummary(int a, int r, int c) {
+    return 'Compared with current: $a added, $r removed, $c edited';
+  }
+
+  @override
+  String edVerBlockAdded(String text) {
+    return 'Added: $text';
+  }
+
+  @override
+  String edVerBlockRemoved(String text) {
+    return 'Removed: $text';
+  }
+
+  @override
+  String edVerDoneHeadline(String when) {
+    return 'New version created from $when';
+  }
+
+  @override
+  String edVerDoneText(String when) {
+    return 'The version before restoring ($when) is still in the history. Restored by mistake? Open the history and restore that version again.';
+  }
+
+  @override
+  String edVerCompareSummary(int a, int r, int c) {
+    return '+$a added · −$r removed · ~$c edited';
+  }
+
+  @override
+  String edVerScrubPosition(int i, int n) {
+    return 'Version $i/$n';
+  }
+
+  @override
+  String edVerScrubDeltaFirst(int d) {
+    return 'First version · $d blocks';
+  }
+
+  @override
+  String edVerScrubDelta(int d) {
+    return '$d blocks changed';
+  }
+
+  @override
+  String get edFmtTouchBlockFirst => 'Tap a block first';
+
+  @override
+  String get edFmtStyleButton => 'Text style and highlight';
+
+  @override
+  String get edFmtStyleTitle => 'Text style and highlight';
+
+  @override
+  String get edFmtStyleHint =>
+      'Choose a style and highlight color for the selected block (the whole block is highlighted).';
+
+  @override
+  String get edFmtStyleSection => 'Text style (applies to the selected block)';
+
+  @override
+  String get edFmtHighlightSection => 'Highlight color';
+
+  @override
+  String get edFmtStyleHeading => 'Heading';
+
+  @override
+  String get edFmtStyleSubheading => 'Subheading';
+
+  @override
+  String get edFmtStyleBody => 'Body';
+
+  @override
+  String get edFmtStyleMono => 'Monospace';
+
+  @override
+  String get edFmtNoHighlight => 'No highlight';
+
+  @override
+  String get edFmtClose => 'Done';
+
+  @override
+  String get edFmtTableButton => 'Insert table';
+
+  @override
+  String get edFmtAddRow => 'Row';
+
+  @override
+  String get edFmtAddCol => 'Column';
+
+  @override
+  String get edFmtDelRow => 'Delete row';
+
+  @override
+  String get edFmtDelCol => 'Delete column';
+
+  @override
+  String get edFmtAddRowLabel => 'Add a row after the selected row';
+
+  @override
+  String get edFmtAddColLabel => 'Add a column after the selected column';
+
+  @override
+  String get edFmtOptions => 'Table options';
+
+  @override
+  String get edFmtHeaderRow => 'First row is a header';
+
+  @override
+  String get edFmtDeleteTable => 'Delete table';
+
+  @override
+  String get edFmtTableHint =>
+      'Tap a cell to edit. New rows and columns are inserted after the selected cell. Up to 6 columns and 20 rows.';
+
+  @override
+  String get edFmtMaxRows => 'Up to 20 rows';
+
+  @override
+  String get edFmtMaxCols => 'Up to 6 columns';
+
+  @override
+  String get edFmtMinRows => 'A table needs at least 1 row';
+
+  @override
+  String get edFmtMinCols => 'A table needs at least 1 column';
+
+  @override
+  String get edFmtHighlightNames1 => 'Yellow';
+
+  @override
+  String get edFmtHighlightNames2 => 'Green';
+
+  @override
+  String get edFmtHighlightNames3 => 'Blue';
+
+  @override
+  String get edFmtHighlightNames4 => 'Red';
+
+  @override
+  String get edFmtHighlightNames5 => 'Orange';
+
+  @override
+  String edFmtHighlightLabel(String color) {
+    return 'Highlight $color';
+  }
+
+  @override
+  String edFmtSize(int rows, int cols) {
+    return '$rows rows × $cols columns';
+  }
+
+  @override
+  String edFmtCellLabel(int row, int col) {
+    return 'Row $row, column $col';
+  }
+
+  @override
+  String edFmtTableLabel(int rows, int cols) {
+    return 'Table with $rows rows and $cols columns';
+  }
+
+  @override
+  String get edDueTitle => 'Checklist with due dates';
+
+  @override
+  String get edDueBack => 'Back to note';
+
+  @override
+  String get edDueChip => 'Due tasks';
+
+  @override
+  String get edDueLoadError => 'Couldn\'t open the note';
+
+  @override
+  String get edDueRetry => 'Try again';
+
+  @override
+  String get edDueEmptyTitle => 'No tasks yet';
+
+  @override
+  String get edDueEmptyText =>
+      'Add a \"To-do\" block in the note, then come back here to set due dates and reminders.';
+
+  @override
+  String get edDueInfo =>
+      'Tasks with due dates appear in the Calendar\'s due tasks and remind you at the time you choose.';
+
+  @override
+  String get edDueNoDue => 'No due date';
+
+  @override
+  String get edDueUntitled => 'Task without text';
+
+  @override
+  String get edDueViewOnly =>
+      'You can only view or comment, so you can\'t set due dates.';
+
+  @override
+  String get edDueViewOnlyToast => 'Only editors and above can set due dates.';
+
+  @override
+  String get edDueFailed => 'Couldn\'t set the due date. Try again later.';
+
+  @override
+  String get edDueSaved => 'Due date saved';
+
+  @override
+  String get edDueGateTitle => 'Notifications are off';
+
+  @override
+  String get edDueGateText =>
+      'Some tasks have reminders but notifications are off, so reminders aren\'t being sent.';
+
+  @override
+  String get edDueGateAction => 'Turn on notifications';
+
+  @override
+  String get edDueRemindUnavailable =>
+      'Reminders aren\'t available in this version. Due dates still show on the Calendar.';
+
+  @override
+  String get edDueStateDone => 'done';
+
+  @override
+  String get edDueStateOverdue => 'overdue';
+
+  @override
+  String get edDueStateToday => 'today';
+
+  @override
+  String get edDueStateUpcoming => 'upcoming';
+
+  @override
+  String get edDueStateNone => 'no due date';
+
+  @override
+  String edDueChipCount(int n) {
+    return 'Due tasks · $n';
+  }
+
+  @override
+  String edDueTotal(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String edDueToday(int n) {
+    return '$n today';
+  }
+
+  @override
+  String edDueOverdue(int n) {
+    return '$n overdue';
+  }
+
+  @override
+  String edDueDone(int n) {
+    return '$n done';
+  }
+
+  @override
+  String get edDueRemindOnTime => 'remind at the due time';
+
+  @override
+  String get edDueRemindHour => 'remind 1 hour before';
+
+  @override
+  String edDueRemindMinutes(int m) {
+    return 'remind $m minutes before';
+  }
+
+  @override
+  String edDueRowLabel(String title, String due, String state) {
+    return '$title, due $due, $state';
+  }
+
+  @override
+  String edDueRowLabelRemind(
+    String title,
+    String due,
+    String state,
+    String remind,
+  ) {
+    return '$title, due $due, $state, $remind';
+  }
+
+  @override
+  String get edExpChip => 'Export';
+
+  @override
+  String get edExpBack => 'Back';
+
+  @override
+  String get edExpTitle => 'Export note';
+
+  @override
+  String get edExpLoadError => 'Couldn\'t open the note';
+
+  @override
+  String get edExpRetry => 'Try again';
+
+  @override
+  String get edExpFormat => 'Format';
+
+  @override
+  String get edExpMarkdown => 'Markdown';
+
+  @override
+  String get edExpText => 'Text';
+
+  @override
+  String get edExpPdf => 'PDF';
+
+  @override
+  String get edExpPdfUnavailable =>
+      'PDF isn\'t available in this version (no PDF generator yet). Use Markdown or Text.';
+
+  @override
+  String get edExpOfflineOk => 'Created right on this device, works offline.';
+
+  @override
+  String get edExpNotIncluded =>
+      'Comments and attachments aren\'t included in the exported file.';
+
+  @override
+  String get edExpCreate => 'Create file';
+
+  @override
+  String get edExpCreating => 'Creating file…';
+
+  @override
+  String get edExpDone => 'File created';
+
+  @override
+  String get edExpShare => 'Share';
+
+  @override
+  String get edExpShareUnavailable =>
+      'File sharing isn\'t available in this version.';
+
+  @override
+  String get edExpShared => 'File sent to the share dialog';
+
+  @override
+  String get edExpShareFailed => 'Couldn\'t share the file.';
+
+  @override
+  String get edExpAgain => 'Export again with other options';
+
+  @override
+  String get edExpPreviewTitle => 'Preview';
+
+  @override
+  String get edExpUntitled => 'Untitled note';
 }

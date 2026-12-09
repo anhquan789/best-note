@@ -48,7 +48,7 @@ class _NoteVersionRestorePageState extends ConsumerState<NoteVersionRestorePage>
       setState(() => _busy = false);
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(e.error == VersionError.needsNetwork ? NoteVersionsStrings.needsNetwork : NoteVersionsStrings.failed)));
+        ..showSnackBar(SnackBar(content: Text(e.error == VersionError.needsNetwork ? context.edVer.needsNetwork : context.edVer.failed)));
     }
   }
 
@@ -66,9 +66,9 @@ class _NoteVersionRestorePageState extends ConsumerState<NoteVersionRestorePage>
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteVersionsStrings.loadError,
-        text: NoteVersionsStrings.loadErrorText,
-        actions: [PillButton(label: NoteVersionsStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(widget.noteId)))],
+        title: context.edVer.loadError,
+        text: context.edVer.loadErrorText,
+        actions: [PillButton(label: context.edVer.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(widget.noteId)))],
       ),
       data: (list) {
         if (done != null) {
@@ -78,14 +78,14 @@ class _NoteVersionRestorePageState extends ConsumerState<NoteVersionRestorePage>
             content: [
               Center(child: Container(key: const Key('rs-ok'), width: AppTokens.s10 * 2, height: AppTokens.s10 * 2, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle), child: Center(child: AppIcon('check', size: AppTokens.s8, color: t.onColor)))),
               const SizedBox(height: AppTokens.s4),
-              Text(NoteVersionsStrings.doneHeadline(src == null ? '' : versionWhen(src.createdAt, tz, labels)), textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800, h: 1.3)),
+              Text(context.edVer.doneHeadline(src == null ? '' : versionWhen(src.createdAt, tz, labels)), textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800, h: 1.3)),
               const SizedBox(height: AppTokens.s2),
-              Text(NoteVersionsStrings.doneText(prev), textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+              Text(context.edVer.doneText(prev), textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             ],
             actions: [
-              Expanded(child: PillButton(key: const Key('rs-note'), label: NoteVersionsStrings.toNote, kind: BtnKind.tonal, onTap: () => context.go('/notes/edit/${widget.noteId}'))),
+              Expanded(child: PillButton(key: const Key('rs-note'), label: context.edVer.toNote, kind: BtnKind.tonal, onTap: () => context.go('/notes/edit/${widget.noteId}'))),
               const SizedBox(width: AppTokens.s3),
-              Expanded(child: PillButton(key: const Key('rs-history'), label: NoteVersionsStrings.seeHistory, onTap: () => context.go('/notes/edit/${widget.noteId}/versions'))),
+              Expanded(child: PillButton(key: const Key('rs-history'), label: context.edVer.seeHistory, onTap: () => context.go('/notes/edit/${widget.noteId}/versions'))),
             ],
           );
         }
@@ -93,16 +93,16 @@ class _NoteVersionRestorePageState extends ConsumerState<NoteVersionRestorePage>
         if (src == null) {
           return StateBlock(
             art: AppIcon('clock', size: AppTokens.s10, color: t.ink3),
-            title: NoteVersionsStrings.notFoundTitle,
-            text: NoteVersionsStrings.notFoundText,
-            actions: [PillButton(label: NoteVersionsStrings.toHistory, kind: BtnKind.tonal, expand: false, onTap: _back)],
+            title: context.edVer.notFoundTitle,
+            text: context.edVer.notFoundText,
+            actions: [PillButton(label: context.edVer.toHistory, kind: BtnKind.tonal, expand: false, onTap: _back)],
           );
         }
         final current = latestVersion(list)!;
         if (src.id == current.id || !canEdit) {
           return _Layout(
-            content: [NoteBox(key: Key(src.id == current.id ? 'rs-current' : 'rs-forbidden'), icon: src.id == current.id ? 'info' : 'lock', text: src.id == current.id ? NoteVersionsStrings.alreadyCurrent : NoteVersionsStrings.forbidden)],
-            actions: [Expanded(child: PillButton(key: const Key('rs-close'), label: NoteVersionsStrings.close, kind: BtnKind.tonal, onTap: _back))],
+            content: [NoteBox(key: Key(src.id == current.id ? 'rs-current' : 'rs-forbidden'), icon: src.id == current.id ? 'info' : 'lock', text: src.id == current.id ? context.edVer.alreadyCurrent : context.edVer.forbidden)],
+            actions: [Expanded(child: PillButton(key: const Key('rs-close'), label: context.edVer.close, kind: BtnKind.tonal, onTap: _back))],
           );
         }
         Widget card(String key, String tag, String when, {required Color bg, required Color line}) => Container(
@@ -116,19 +116,19 @@ class _NoteVersionRestorePageState extends ConsumerState<NoteVersionRestorePage>
             );
         return _Layout(
           content: [
-            const NoteBox(tone: NoteTone.ok, icon: 'shield', text: '${NoteVersionsStrings.restoreHeadline} ${NoteVersionsStrings.restoreSafe}'),
+            NoteBox(tone: NoteTone.ok, icon: 'shield', text: '${context.edVer.restoreHeadline} ${context.edVer.restoreSafe}'),
             const SizedBox(height: AppTokens.s4),
-            card('rs-card-current', NoteVersionsStrings.cardCurrent, versionWhen(current.createdAt, tz, labels), bg: t.surface, line: t.line),
+            card('rs-card-current', context.edVer.cardCurrent, versionWhen(current.createdAt, tz, labels), bg: t.surface, line: t.line),
             const SizedBox(height: AppTokens.s2),
-            card('rs-card-source', NoteVersionsStrings.cardSource, versionWhen(src.createdAt, tz, labels), bg: t.accentSoft, line: t.accent),
+            card('rs-card-source', context.edVer.cardSource, versionWhen(src.createdAt, tz, labels), bg: t.accentSoft, line: t.accent),
             const SizedBox(height: AppTokens.s2),
-            card('rs-card-new', NoteVersionsStrings.cardNew, versionWhen(src.createdAt, tz, labels), bg: t.successSoft, line: t.success),
-            if (offline) ...[const SizedBox(height: AppTokens.s4), const NoteBox(key: Key('rs-offline'), icon: 'cloud_off', text: NoteVersionsStrings.needsNetwork)],
+            card('rs-card-new', context.edVer.cardNew, versionWhen(src.createdAt, tz, labels), bg: t.successSoft, line: t.success),
+            if (offline) ...[const SizedBox(height: AppTokens.s4), NoteBox(key: Key('rs-offline'), icon: 'cloud_off', text: context.edVer.needsNetwork)],
           ],
           actions: [
-            Expanded(child: PillButton(key: const Key('rs-cancel'), label: NoteVersionsStrings.cancel, kind: BtnKind.text, onTap: _busy ? null : _back)),
+            Expanded(child: PillButton(key: const Key('rs-cancel'), label: context.edVer.cancel, kind: BtnKind.text, onTap: _busy ? null : _back)),
             const SizedBox(width: AppTokens.s3),
-            Expanded(child: PillButton(key: const Key('rs-confirm'), label: _busy ? NoteVersionsStrings.busy : NoteVersionsStrings.confirm, leading: 'refresh', onTap: _busy || offline ? null : () => _restore(current.createdAt))),
+            Expanded(child: PillButton(key: const Key('rs-confirm'), label: _busy ? context.edVer.busy : context.edVer.confirm, leading: 'refresh', onTap: _busy || offline ? null : () => _restore(current.createdAt))),
           ],
         );
       },
@@ -138,7 +138,7 @@ class _NoteVersionRestorePageState extends ConsumerState<NoteVersionRestorePage>
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: done == null ? NoteVersionsStrings.restoreTitle : NoteVersionsStrings.doneTitle, backLabel: NoteVersionsStrings.back, onBack: _back),
+          SubpageBar(title: done == null ? context.edVer.restoreTitle : context.edVer.doneTitle, backLabel: context.edVer.back, onBack: _back),
           Expanded(child: body),
         ]),
       ),

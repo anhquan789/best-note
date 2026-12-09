@@ -44,23 +44,23 @@ class _NoteVersionScrubPageState extends ConsumerState<NoteVersionScrubPage> {
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteVersionsStrings.loadError,
-        text: NoteVersionsStrings.loadErrorText,
-        actions: [PillButton(label: NoteVersionsStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(widget.noteId)))],
+        title: context.edVer.loadError,
+        text: context.edVer.loadErrorText,
+        actions: [PillButton(label: context.edVer.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(widget.noteId)))],
       ),
       data: (list) {
         final points = scrubPoints(list, tz: tz);
-        if (points.isEmpty) return StateBlock(art: AppIcon('clock', size: AppTokens.s10, color: t.ink3), title: NoteVersionsStrings.scrubSingle, text: '');
+        if (points.isEmpty) return StateBlock(art: AppIcon('clock', size: AppTokens.s10, color: t.ink3), title: context.edVer.scrubSingle, text: '');
         final start = widget.startAt == null ? -1 : points.indexWhere((p) => p.version.id == widget.startAt);
         final i = (_index ?? (start >= 0 ? start : points.length - 1)).clamp(0, points.length - 1);
         final p = points[i], v = p.version;
         final maxDelta = points.map((x) => x.delta).fold<int>(1, (a, b) => b > a ? b : a);
-        final author = members[v.authorId]?.name ?? NoteVersionsStrings.unknownAuthor;
+        final author = members[v.authorId]?.name ?? context.edVer.unknownAuthor;
         return Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
             child: Column(children: [
-              Align(alignment: Alignment.centerLeft, child: Text(NoteVersionsStrings.scrubHint, style: ts(t.ink3, AppTokens.tSm))),
+              Align(alignment: Alignment.centerLeft, child: Text(context.edVer.scrubHint, style: ts(t.ink3, AppTokens.tSm))),
               const SizedBox(height: AppTokens.s2),
               SizedBox(
                 height: AppTokens.s10 + AppTokens.s4,
@@ -80,12 +80,12 @@ class _NoteVersionScrubPageState extends ConsumerState<NoteVersionScrubPage> {
               ),
               if (points.length > 1)
                 Semantics(
-                  label: NoteVersionsStrings.scrubSliderLabel,
-                  value: NoteVersionsStrings.scrubPosition(i + 1, points.length),
+                  label: context.edVer.scrubSliderLabel,
+                  value: context.edVer.scrubPosition(i + 1, points.length),
                   child: Slider(key: const Key('scrub-slider'), min: 0, max: (points.length - 1).toDouble(), divisions: points.length - 1, value: i.toDouble(), activeColor: t.primary, inactiveColor: t.surface3, onChanged: (x) => setState(() => _index = x.round())),
                 )
               else
-                Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s3), child: Text(NoteVersionsStrings.scrubSingle, key: const Key('scrub-single'), style: ts(t.ink2, AppTokens.tSm))),
+                Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s3), child: Text(context.edVer.scrubSingle, key: const Key('scrub-single'), style: ts(t.ink2, AppTokens.tSm))),
             ]),
           ),
           Expanded(
@@ -93,9 +93,9 @@ class _NoteVersionScrubPageState extends ConsumerState<NoteVersionScrubPage> {
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4),
               children: [
                 Column(key: const Key('scrub-meta'), crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(NoteVersionsStrings.scrubPosition(i + 1, points.length), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+                  Text(context.edVer.scrubPosition(i + 1, points.length), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
                   Text(versionWhen(v.createdAt, tz, labels), style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
-                  Text('$author · ${NoteVersionsStrings.scrubDelta(p.delta, i == 0)}', style: ts(t.ink2, AppTokens.tSm)),
+                  Text('$author · ${context.edVer.scrubDelta(p.delta, i == 0)}', style: ts(t.ink2, AppTokens.tSm)),
                   if (versionNameChip(context, v, key: const Key('scrub-name')) case final chip?) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: chip),
                 ]),
                 const SizedBox(height: AppTokens.s3),
@@ -110,7 +110,7 @@ class _NoteVersionScrubPageState extends ConsumerState<NoteVersionScrubPage> {
           Container(
             padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3),
             decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
-            child: PillButton(key: const Key('scrub-open'), label: NoteVersionsStrings.scrubOpen, kind: BtnKind.tonal, leading: 'clock', onTap: () => context.push('/notes/edit/${widget.noteId}/versions/${v.id}')),
+            child: PillButton(key: const Key('scrub-open'), label: context.edVer.scrubOpen, kind: BtnKind.tonal, leading: 'clock', onTap: () => context.push('/notes/edit/${widget.noteId}/versions/${v.id}')),
           ),
         ]);
       },
@@ -120,7 +120,7 @@ class _NoteVersionScrubPageState extends ConsumerState<NoteVersionScrubPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: NoteVersionsStrings.scrubTitle, backLabel: NoteVersionsStrings.toHistory, onBack: _back),
+          SubpageBar(title: context.edVer.scrubTitle, backLabel: context.edVer.toHistory, onBack: _back),
           Expanded(child: body),
         ]),
       ),

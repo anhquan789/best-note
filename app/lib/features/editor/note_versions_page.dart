@@ -37,9 +37,9 @@ class NoteVersionsPage extends ConsumerWidget {
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteVersionsStrings.loadError,
-        text: NoteVersionsStrings.loadErrorText,
-        actions: [PillButton(label: NoteVersionsStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(noteId)))],
+        title: context.edVer.loadError,
+        text: context.edVer.loadErrorText,
+        actions: [PillButton(label: context.edVer.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(noteId)))],
       ),
       data: (list) {
         final asc = [...list]..sort((a, b) {
@@ -49,20 +49,20 @@ class NoteVersionsPage extends ConsumerWidget {
         final whenOf = {for (final v in list) v.id: versionWhen(v.createdAt, tz, labels)};
         String summaryOf(DocVersion v) {
           final i = asc.indexWhere((x) => x.id == v.id);
-          if (i <= 0) return NoteVersionsStrings.first;
+          if (i <= 0) return context.edVer.first;
           final d = compareVersions(asc, asc[i - 1].id, v.id)!;
-          return NoteVersionsStrings.summary(added: d.added, removed: d.removed, changed: d.changed, title: d.titleChanged);
+          return context.edVer.summary(added: d.added, removed: d.removed, changed: d.changed, title: d.titleChanged);
         }
 
         return ListView(
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
           children: [
-            if (!canEdit) ...[const NoteBox(icon: 'lock', text: NoteVersionsStrings.viewOnlyNote), const SizedBox(height: AppTokens.s3)],
+            if (!canEdit) ...[NoteBox(icon: 'lock', text: context.edVer.viewOnlyNote), const SizedBox(height: AppTokens.s3)],
             if (list.length > 1) ...[
               Row(children: [
-                Expanded(child: PillButton(key: const Key('ver-compare-open'), label: NoteVersionsStrings.compareChip, kind: BtnKind.tonal, leading: 'compare', small: true, height: AppTokens.touchMin, onTap: () => context.push('/notes/edit/$noteId/versions/compare'))),
+                Expanded(child: PillButton(key: const Key('ver-compare-open'), label: context.edVer.compareChip, kind: BtnKind.tonal, leading: 'compare', small: true, height: AppTokens.touchMin, onTap: () => context.push('/notes/edit/$noteId/versions/compare'))),
                 const SizedBox(width: AppTokens.s2),
-                Expanded(child: PillButton(key: const Key('ver-scrub-open'), label: NoteVersionsStrings.scrubChip, kind: BtnKind.tonal, leading: 'clock', small: true, height: AppTokens.touchMin, onTap: () => context.push('/notes/edit/$noteId/versions/scrub'))),
+                Expanded(child: PillButton(key: const Key('ver-scrub-open'), label: context.edVer.scrubChip, kind: BtnKind.tonal, leading: 'clock', small: true, height: AppTokens.touchMin, onTap: () => context.push('/notes/edit/$noteId/versions/scrub'))),
               ]),
               const SizedBox(height: AppTokens.s3),
             ],
@@ -75,7 +75,7 @@ class NoteVersionsPage extends ConsumerWidget {
                     version: list[i],
                     isCurrent: i == 0,
                     when: whenOf[list[i].id]!,
-                    author: members[list[i].authorId]?.name ?? NoteVersionsStrings.unknownAuthor,
+                    author: members[list[i].authorId]?.name ?? context.edVer.unknownAuthor,
                     restoredFrom: list[i].restoredFromId == null ? null : whenOf[list[i].restoredFromId],
                     summary: summaryOf(list[i]),
                     onTap: () => context.push('/notes/edit/$noteId/versions/${list[i].id}'),
@@ -92,7 +92,7 @@ class NoteVersionsPage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: NoteVersionsStrings.listTitle, backLabel: NoteVersionsStrings.back, onBack: back),
+          SubpageBar(title: context.edVer.listTitle, backLabel: context.edVer.back, onBack: back),
           Expanded(child: body),
         ]),
       ),
@@ -113,7 +113,7 @@ class _Row extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: NoteVersionsStrings.rowLabel(when: when, author: author, current: isCurrent, summary: summary),
+      label: context.edVer.rowLabel(when: when, author: author, current: isCurrent, summary: summary),
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('ver-row-${version.id}'),
@@ -135,12 +135,12 @@ class _Row extends StatelessWidget {
                         key: const Key('ver-current-badge'),
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
                         decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                        child: Text(NoteVersionsStrings.current, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700)),
+                        child: Text(context.edVer.current, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700)),
                       ),
                   ]),
                   if (versionNameChip(context, version, key: Key('ver-name-${version.id}')) case final chip?) Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: chip),
                   Text(author, style: ts(t.ink2, AppTokens.tSm)),
-                  if (restoredFrom != null) Text(NoteVersionsStrings.restoredFrom(restoredFrom!), style: ts(t.accent, AppTokens.tSm, w: FontWeight.w600)),
+                  if (restoredFrom != null) Text(context.edVer.restoredFrom(restoredFrom!), style: ts(t.accent, AppTokens.tSm, w: FontWeight.w600)),
                   Text(summary, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
                 ]),
               ),

@@ -1,27 +1,38 @@
-/// Chuỗi của Xuất ghi chú (SCR-NOTE-EXPORT). TODO(i18n): chuyển sang ARB cùng bước i18n.
-abstract final class NoteExportStrings {
-  static const chip = 'Xuất';
-  static const back = 'Quay lại';
-  static const title = 'Xuất ghi chú';
-  static const loadError = 'Không mở được ghi chú';
-  static const retry = 'Thử lại';
-  static const format = 'Định dạng';
-  static const markdown = 'Markdown';
-  static const text = 'Văn bản';
-  static const pdf = 'PDF';
-  static const pdfUnavailable = 'PDF chưa khả dụng ở bản này (chưa có bộ tạo PDF). Dùng Markdown hoặc Văn bản.';
-  static const offlineOk = 'Tạo ngay trên máy, dùng được khi ngoại tuyến.';
-  static const notIncluded = 'Bình luận và tệp đính kèm chưa được đưa vào tệp xuất.';
-  static const create = 'Tạo tệp';
-  static const creating = 'Đang tạo tệp…';
-  static const done = 'Đã tạo tệp';
-  static const share = 'Chia sẻ';
-  static const shareUnavailable = 'Chia sẻ tệp chưa khả dụng ở bản này.';
-  static const shared = 'Đã chuyển tệp tới hộp thoại chia sẻ';
-  static const shareFailed = 'Chưa chia sẻ được tệp.';
-  static const again = 'Xuất lại với tùy chọn khác';
-  static const previewTitle = 'Xem trước';
-  static const untitled = 'Ghi chú không tên';
-  static String size(int bytes) => bytes < 1024 ? '$bytes B' : '${(bytes / 1024).toStringAsFixed(1)} KB';
-  static String fileInfo(String name, int bytes) => '$name · ${size(bytes)}';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
+import 'package:flutter/widgets.dart';
+
+/// Chuỗi của Xuất ghi chú (SCR-NOTE-EXPORT) theo ngôn ngữ đang chọn.
+class NoteExportStrings {
+  const NoteExportStrings(this.l);
+  final AppLocalizations l;
+
+  String get chip => l.edExpChip;
+  String get back => l.edExpBack;
+  String get title => l.edExpTitle;
+  String get loadError => l.edExpLoadError;
+  String get retry => l.edExpRetry;
+  String get format => l.edExpFormat;
+  String get markdown => l.edExpMarkdown;
+  String get text => l.edExpText;
+  String get pdf => l.edExpPdf;
+  String get pdfUnavailable => l.edExpPdfUnavailable;
+  String get offlineOk => l.edExpOfflineOk;
+  String get notIncluded => l.edExpNotIncluded;
+  String get create => l.edExpCreate;
+  String get creating => l.edExpCreating;
+  String get done => l.edExpDone;
+  String get share => l.edExpShare;
+  String get shareUnavailable => l.edExpShareUnavailable;
+  String get shared => l.edExpShared;
+  String get shareFailed => l.edExpShareFailed;
+  String get again => l.edExpAgain;
+  String get previewTitle => l.edExpPreviewTitle;
+  String get untitled => l.edExpUntitled;
+  String size(int bytes) => bytes < 1024 ? '$bytes B' : '${(bytes / 1024).toStringAsFixed(1)} KB';
+  String fileInfo(String name, int bytes) => '$name · ${size(bytes)}';
+}
+
+extension NoteExportStringsContext on BuildContext {
+  NoteExportStrings get edExp => NoteExportStrings(l10n);
 }

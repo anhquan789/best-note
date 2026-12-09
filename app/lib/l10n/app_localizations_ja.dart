@@ -9139,4 +9139,645 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsfAbilityEditNo1 => 'メンバーの招待・削除';
+
+  @override
+  String get edVerChip => '履歴';
+
+  @override
+  String get edVerBack => '戻る';
+
+  @override
+  String get edVerRetry => 'もう一度試す';
+
+  @override
+  String get edVerListTitle => 'バージョン履歴';
+
+  @override
+  String get edVerLoadError => 'バージョン履歴を読み込めませんでした';
+
+  @override
+  String get edVerLoadErrorText =>
+      '接続を確認してもう一度お試しください。このバージョンでは履歴を利用できない場合があります。';
+
+  @override
+  String get edVerCurrent => '現在のバージョン';
+
+  @override
+  String get edVerFirst => '最初のバージョン';
+
+  @override
+  String get edVerNoChange => '内容の変更なし';
+
+  @override
+  String get edVerViewOnlyNote => '閲覧者とコメント担当は閲覧と比較のみ可能で、復元はできません。';
+
+  @override
+  String get edVerUnknownAuthor => '元メンバー';
+
+  @override
+  String get edVerViewTitle => 'バージョン';
+
+  @override
+  String get edVerTabContent => '内容';
+
+  @override
+  String get edVerTabDiff => '現在との比較';
+
+  @override
+  String get edVerOldBanner => '古いバージョンを表示中です。読み取り専用で、現在のノートは変更されません。';
+
+  @override
+  String get edVerCurrentBanner => 'これはノートの現在のバージョンです。';
+
+  @override
+  String get edVerViewerNote => 'このバージョンは閲覧のみ可能で、復元ボタンはありません。';
+
+  @override
+  String get edVerRestore => 'このバージョンを復元';
+
+  @override
+  String get edVerNotFoundTitle => 'バージョンが見つかりません';
+
+  @override
+  String get edVerNotFoundText => 'このバージョンは履歴にありません。';
+
+  @override
+  String get edVerToHistory => '履歴に戻る';
+
+  @override
+  String get edVerUntitled => '無題のノート';
+
+  @override
+  String get edVerEmptyBlock => '（空）';
+
+  @override
+  String get edVerTableBlock => '表';
+
+  @override
+  String get edVerDiffNone => '現在のバージョンとの違いはありません。';
+
+  @override
+  String get edVerDiffTitleChanged => 'タイトルを変更';
+
+  @override
+  String get edVerKindChanged => '種類を変更';
+
+  @override
+  String get edVerDoneChanged => '状態を変更';
+
+  @override
+  String get edVerReordered => 'ブロックの順序が変わりました。';
+
+  @override
+  String get edVerRestoreTitle => 'バージョンを復元';
+
+  @override
+  String get edVerRestoreHeadline => '復元すると新しいバージョンが作成されます。';
+
+  @override
+  String get edVerRestoreSafe => '現在のバージョンは削除されず、履歴もそのまま残ります。';
+
+  @override
+  String get edVerCardCurrent => '現在のバージョン';
+
+  @override
+  String get edVerCardSource => '復元するバージョン';
+
+  @override
+  String get edVerCardNew => '新しいバージョン · あなたが復元';
+
+  @override
+  String get edVerNeedsNetwork => '復元にはネットワークが必要です。オフラインのため、ボタンは一時的にロックされています。';
+
+  @override
+  String get edVerAlreadyCurrent => 'これはすでに現在のバージョンのため、復元は不要です。';
+
+  @override
+  String get edVerForbidden => '復元できるのは編集者以上のみです。バージョンの閲覧と比較は引き続きできます。';
+
+  @override
+  String get edVerCancel => 'キャンセル';
+
+  @override
+  String get edVerConfirm => '復元';
+
+  @override
+  String get edVerBusy => '復元中…';
+
+  @override
+  String get edVerClose => '閉じる';
+
+  @override
+  String get edVerFailed => '復元できませんでした。後でもう一度お試しください。';
+
+  @override
+  String get edVerDoneTitle => '復元しました';
+
+  @override
+  String get edVerToNote => 'ノートに戻る';
+
+  @override
+  String get edVerSeeHistory => '履歴を見る';
+
+  @override
+  String get edVerCompareChip => '比較';
+
+  @override
+  String get edVerScrubChip => 'タイムライン';
+
+  @override
+  String get edVerNotNamed => '名前なし';
+
+  @override
+  String get edVerNameAdd => '名前を付ける';
+
+  @override
+  String get edVerNameEdit => '名前を変更';
+
+  @override
+  String get edVerNameTitleNew => 'バージョンに名前を付ける';
+
+  @override
+  String get edVerNameTitleEdit => 'バージョン名を変更';
+
+  @override
+  String get edVerNameTitleView => 'バージョン名';
+
+  @override
+  String get edVerNameHint => '名前（最大40文字）';
+
+  @override
+  String get edVerNameSuggest => '候補';
+
+  @override
+  String get edVerNameSave => '名前を保存';
+
+  @override
+  String get edVerNameBusy => '保存中…';
+
+  @override
+  String get edVerNameRemove => '名前を削除';
+
+  @override
+  String get edVerNameHelp => '名前を付けてもバージョンの内容は変わりません。';
+
+  @override
+  String get edVerNameViewerNote => 'バージョン名は閲覧できますが、追加・編集・削除ができるのは編集者以上のみです。';
+
+  @override
+  String get edVerNameNeedsNetwork => '名前を付けるにはネットワークが必要です。現在オフラインです。';
+
+  @override
+  String get edVerNameFailed => '名前を保存できませんでした。後でもう一度お試しください。';
+
+  @override
+  String get edVerNameForbidden => 'バージョンに名前を付けられるのは編集者以上のみです。';
+
+  @override
+  String get edVerCompareTitle => '2つのバージョンを比較';
+
+  @override
+  String get edVerCompareModeUnified => '行ごとに統合';
+
+  @override
+  String get edVerCompareModeColumns => '2列';
+
+  @override
+  String get edVerCompareFrom => '比較元（古い）';
+
+  @override
+  String get edVerCompareTo => '比較先（新しい）';
+
+  @override
+  String get edVerComparePick => 'バージョンを選択';
+
+  @override
+  String get edVerCompareSame => '違いはありません';
+
+  @override
+  String get edVerCompareSameText => '2つのバージョンは同一です。';
+
+  @override
+  String get edVerCompareBefore => '前';
+
+  @override
+  String get edVerCompareAfter => '後';
+
+  @override
+  String get edVerCompareNeedTwo => '比較には2つ以上のバージョンが必要です。';
+
+  @override
+  String get edVerScrubTitle => 'タイムライン';
+
+  @override
+  String get edVerScrubHint => 'ドラッグして各時点のノートを表示';
+
+  @override
+  String get edVerScrubOpen => 'このバージョンの詳細を見る';
+
+  @override
+  String get edVerScrubSingle => 'このノートにはバージョンが1つしかありません。';
+
+  @override
+  String get edVerScrubSliderLabel => '時間でバージョンを選択';
+
+  @override
+  String get edVerNameSuggestions1 => '顧客提出版';
+
+  @override
+  String get edVerNameSuggestions2 => '会議前';
+
+  @override
+  String get edVerNameSuggestions3 => '確定版';
+
+  @override
+  String get edVerNameSuggestions4 => '最終版';
+
+  @override
+  String get edVerNameSuggestions5 => '共有用';
+
+  @override
+  String edVerRestoredFrom(String when) {
+    return '$whenから復元';
+  }
+
+  @override
+  String get edVerSummaryTitle => 'タイトルを変更';
+
+  @override
+  String edVerSummaryAdded(int n) {
+    return '$n件追加';
+  }
+
+  @override
+  String edVerSummaryRemoved(int n) {
+    return '$n件削除';
+  }
+
+  @override
+  String edVerSummaryChanged(int n) {
+    return '$n件編集';
+  }
+
+  @override
+  String get edVerSummarySep => '、';
+
+  @override
+  String edVerRowLabel(String when, String author, String summary) {
+    return '$when、$author、$summary';
+  }
+
+  @override
+  String edVerRowLabelCurrent(String when, String author, String summary) {
+    return '現在のバージョン、$when、$author、$summary';
+  }
+
+  @override
+  String edVerDiffSummary(int a, int r, int c) {
+    return '現在との比較：追加$a、削除$r、編集$c';
+  }
+
+  @override
+  String edVerBlockAdded(String text) {
+    return '追加：$text';
+  }
+
+  @override
+  String edVerBlockRemoved(String text) {
+    return '削除：$text';
+  }
+
+  @override
+  String edVerDoneHeadline(String when) {
+    return '$whenから新しいバージョンを作成しました';
+  }
+
+  @override
+  String edVerDoneText(String when) {
+    return '復元前のバージョン（$when）は履歴に残っています。間違えて復元しましたか？履歴を開いて、そのバージョンをもう一度復元してください。';
+  }
+
+  @override
+  String edVerCompareSummary(int a, int r, int c) {
+    return '+$a追加 · −$r削除 · ~$c編集';
+  }
+
+  @override
+  String edVerScrubPosition(int i, int n) {
+    return 'バージョン $i/$n';
+  }
+
+  @override
+  String edVerScrubDeltaFirst(int d) {
+    return '最初のバージョン · $dブロック';
+  }
+
+  @override
+  String edVerScrubDelta(int d) {
+    return '$dブロック変更';
+  }
+
+  @override
+  String get edFmtTouchBlockFirst => '先にブロックをタップしてください';
+
+  @override
+  String get edFmtStyleButton => '文字スタイルとハイライト';
+
+  @override
+  String get edFmtStyleTitle => '文字スタイルとハイライト';
+
+  @override
+  String get edFmtStyleHint => '選択中のブロックのスタイルとハイライト色を選びます（ブロック全体に適用）。';
+
+  @override
+  String get edFmtStyleSection => '文字スタイル（選択中のブロックに適用）';
+
+  @override
+  String get edFmtHighlightSection => 'ハイライト色';
+
+  @override
+  String get edFmtStyleHeading => '見出し';
+
+  @override
+  String get edFmtStyleSubheading => '小見出し';
+
+  @override
+  String get edFmtStyleBody => '本文';
+
+  @override
+  String get edFmtStyleMono => '等幅';
+
+  @override
+  String get edFmtNoHighlight => 'ハイライトなし';
+
+  @override
+  String get edFmtClose => '完了';
+
+  @override
+  String get edFmtTableButton => '表を挿入';
+
+  @override
+  String get edFmtAddRow => '行';
+
+  @override
+  String get edFmtAddCol => '列';
+
+  @override
+  String get edFmtDelRow => '行を削除';
+
+  @override
+  String get edFmtDelCol => '列を削除';
+
+  @override
+  String get edFmtAddRowLabel => '選択中の行の後に行を追加';
+
+  @override
+  String get edFmtAddColLabel => '選択中の列の後に列を追加';
+
+  @override
+  String get edFmtOptions => '表のオプション';
+
+  @override
+  String get edFmtHeaderRow => '1行目を見出しにする';
+
+  @override
+  String get edFmtDeleteTable => '表を削除';
+
+  @override
+  String get edFmtTableHint => 'セルをタップして編集します。新しい行と列は選択中のセルの後に挿入されます。最大6列・20行。';
+
+  @override
+  String get edFmtMaxRows => '最大20行';
+
+  @override
+  String get edFmtMaxCols => '最大6列';
+
+  @override
+  String get edFmtMinRows => '表には1行以上が必要です';
+
+  @override
+  String get edFmtMinCols => '表には1列以上が必要です';
+
+  @override
+  String get edFmtHighlightNames1 => '黄色';
+
+  @override
+  String get edFmtHighlightNames2 => '緑';
+
+  @override
+  String get edFmtHighlightNames3 => '青';
+
+  @override
+  String get edFmtHighlightNames4 => '赤';
+
+  @override
+  String get edFmtHighlightNames5 => 'オレンジ';
+
+  @override
+  String edFmtHighlightLabel(String color) {
+    return '$colorでハイライト';
+  }
+
+  @override
+  String edFmtSize(int rows, int cols) {
+    return '$rows行 × $cols列';
+  }
+
+  @override
+  String edFmtCellLabel(int row, int col) {
+    return '$row行目、$col列目';
+  }
+
+  @override
+  String edFmtTableLabel(int rows, int cols) {
+    return '$rows行$cols列の表';
+  }
+
+  @override
+  String get edDueTitle => '期限付きチェックリスト';
+
+  @override
+  String get edDueBack => 'ノートに戻る';
+
+  @override
+  String get edDueChip => '期限付きタスク';
+
+  @override
+  String get edDueLoadError => 'ノートを開けませんでした';
+
+  @override
+  String get edDueRetry => 'もう一度試す';
+
+  @override
+  String get edDueEmptyTitle => 'タスクはまだありません';
+
+  @override
+  String get edDueEmptyText => 'ノートに「タスク」ブロックを追加してから、ここで期限とリマインダーを設定してください。';
+
+  @override
+  String get edDueInfo => '期限付きタスクはカレンダーの期限タスクに自動表示され、選んだ時間にリマインドされます。';
+
+  @override
+  String get edDueNoDue => '期限なし';
+
+  @override
+  String get edDueUntitled => '内容のないタスク';
+
+  @override
+  String get edDueViewOnly => '閲覧またはコメントのみの権限のため、期限は設定できません。';
+
+  @override
+  String get edDueViewOnlyToast => '期限を設定できるのは編集者以上のみです。';
+
+  @override
+  String get edDueFailed => '期限を設定できませんでした。後でもう一度お試しください。';
+
+  @override
+  String get edDueSaved => '期限を保存しました';
+
+  @override
+  String get edDueGateTitle => '通知がオフです';
+
+  @override
+  String get edDueGateText => 'リマインダーを設定したタスクがありますが、通知がオフのため送信されていません。';
+
+  @override
+  String get edDueGateAction => '通知をオンにする';
+
+  @override
+  String get edDueRemindUnavailable =>
+      'このバージョンではリマインダーは利用できません。期限はカレンダーに引き続き表示されます。';
+
+  @override
+  String get edDueStateDone => '完了';
+
+  @override
+  String get edDueStateOverdue => '期限切れ';
+
+  @override
+  String get edDueStateToday => '今日';
+
+  @override
+  String get edDueStateUpcoming => '予定';
+
+  @override
+  String get edDueStateNone => '期限なし';
+
+  @override
+  String edDueChipCount(int n) {
+    return '期限付きタスク · $n';
+  }
+
+  @override
+  String edDueTotal(int n) {
+    return '$n件';
+  }
+
+  @override
+  String edDueToday(int n) {
+    return '今日$n件';
+  }
+
+  @override
+  String edDueOverdue(int n) {
+    return '期限切れ$n件';
+  }
+
+  @override
+  String edDueDone(int n) {
+    return '完了$n件';
+  }
+
+  @override
+  String get edDueRemindOnTime => '期限時刻にリマインド';
+
+  @override
+  String get edDueRemindHour => '1時間前にリマインド';
+
+  @override
+  String edDueRemindMinutes(int m) {
+    return '$m分前にリマインド';
+  }
+
+  @override
+  String edDueRowLabel(String title, String due, String state) {
+    return '$title、期限$due、$state';
+  }
+
+  @override
+  String edDueRowLabelRemind(
+    String title,
+    String due,
+    String state,
+    String remind,
+  ) {
+    return '$title、期限$due、$state、$remind';
+  }
+
+  @override
+  String get edExpChip => 'エクスポート';
+
+  @override
+  String get edExpBack => '戻る';
+
+  @override
+  String get edExpTitle => 'ノートをエクスポート';
+
+  @override
+  String get edExpLoadError => 'ノートを開けませんでした';
+
+  @override
+  String get edExpRetry => 'もう一度試す';
+
+  @override
+  String get edExpFormat => '形式';
+
+  @override
+  String get edExpMarkdown => 'Markdown';
+
+  @override
+  String get edExpText => 'テキスト';
+
+  @override
+  String get edExpPdf => 'PDF';
+
+  @override
+  String get edExpPdfUnavailable =>
+      'このバージョンではPDFは利用できません（PDF生成機能がまだありません）。Markdownまたはテキストをご利用ください。';
+
+  @override
+  String get edExpOfflineOk => 'この端末上で作成され、オフラインでも使えます。';
+
+  @override
+  String get edExpNotIncluded => 'コメントと添付ファイルはエクスポートされるファイルに含まれません。';
+
+  @override
+  String get edExpCreate => 'ファイルを作成';
+
+  @override
+  String get edExpCreating => 'ファイルを作成中…';
+
+  @override
+  String get edExpDone => 'ファイルを作成しました';
+
+  @override
+  String get edExpShare => '共有';
+
+  @override
+  String get edExpShareUnavailable => 'このバージョンではファイル共有は利用できません。';
+
+  @override
+  String get edExpShared => 'ファイルを共有ダイアログに渡しました';
+
+  @override
+  String get edExpShareFailed => 'ファイルを共有できませんでした。';
+
+  @override
+  String get edExpAgain => '別のオプションで再エクスポート';
+
+  @override
+  String get edExpPreviewTitle => 'プレビュー';
+
+  @override
+  String get edExpUntitled => '無題のノート';
 }
