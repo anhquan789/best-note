@@ -10,7 +10,9 @@ import 'package:best_note/data/providers/trash_providers.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/data/repositories/notes_repository.dart';
 import 'package:best_note/data/repositories/trash_repository.dart';
+import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/features/calendar/calendar_list_page.dart';
+import 'package:best_note/features/calendar/meeting_tasks_page.dart';
 import 'package:best_note/features/notes/smart_folder_result_page.dart';
 import 'package:best_note/features/notes/widgets/note_row.dart';
 import 'package:best_note/features/search/search_page.dart';
@@ -20,6 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/meeting_page_fixtures.dart';
 import '../support/test_fonts.dart';
 
 /// WP-19 (Q58): các danh sách dài còn lại phải dựng lười. Mỗi màn có một bài đo với 5.000 mục: số dòng dựng ra và thời gian mở
@@ -253,6 +256,59 @@ void main() {
         lessThan(_openBudget),
         reason: 'mở mất ${sw.elapsedMilliseconds}ms',
       );
+    },
+  );
+
+  testWidgets(
+    'Việc từ cuộc họp: 5.000 việc trong một cuộc họp chỉ dựng các dòng gần màn hình, mở trong ngân sách, cuộn tới được',
+    (tester) async {
+      final tasks = [
+        for (var i = 0; i < _n; i++)
+          DayTask.dated(
+            id: 'p$i',
+            title: 'Việc $i',
+            dueDate: DateTime.utc(2026, 12, 5 + i % 20),
+            noteId: 'n1',
+            assigneeId: 'u1',
+          ),
+      ];
+      final sw = Stopwatch()..start();
+      await pumpMeetingPage(
+        tester,
+        path: '/calendar/meetings/tasks',
+        page: const MeetingTasksPage(),
+        tasks: tasks,
+      );
+      sw.stop();
+      int built() => find
+          .byWidgetPredicate(
+            (w) =>
+                w.key is ValueKey<String> &&
+                (w.key! as ValueKey<String>).value.startsWith('mt-task-'),
+          )
+          .evaluate()
+          .length;
+      // ignore: avoid_print
+      print(
+        'PERF meeting-tasks-5000-open ${sw.elapsedMilliseconds}ms, dòng việc dựng: ${built()}',
+      );
+      expect(built(), greaterThan(0));
+      expect(built(), lessThan(_maxRows), reason: 'dựng ${built()} dòng việc');
+      expect(
+        sw.elapsed,
+        lessThan(_openBudget),
+        reason: 'mở mất ${sw.elapsedMilliseconds}ms',
+      );
+      // Bước cuộn nhỏ hơn chiều cao màn hình để không nhảy qua dòng cần tìm (mục 4999 không nằm cuối danh sách).
+      await tester.scrollUntilVisible(
+        find.text('Việc 4999'),
+        800,
+        maxScrolls: 600,
+        scrollable: _mainScrollable,
+      );
+      expect(find.text('Việc 4999'), findsOneWidget);
+      expect(built(), lessThan(_maxRows));
+      await unmountMeeting(tester);
     },
   );
 }
