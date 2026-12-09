@@ -52,7 +52,7 @@ class _SettingsLogPageState extends ConsumerState<SettingsLogPage> {
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Expanded(child: Text(settingLabel(e.settingId), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3))),
+              Expanded(child: Text(context.l10n.settingsMoreLabel(e.settingId), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3))),
               Text(_fmtTime(e.at), style: ts(t.ink3, AppTokens.tXs)),
             ]),
             Text('${context.l10n.settingsLogScopeName(e.scope.name)} · $sub', style: ts(t.ink2, AppTokens.tSm, h: 1.4)),

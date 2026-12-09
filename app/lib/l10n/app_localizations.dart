@@ -20389,6 +20389,180 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Giữ để xác nhận'**
   String get wsfDangerHoldHint;
+
+  /// No description provided for @settingsMoreLabelNotesFolder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư mục mặc định cho ghi chú mới'**
+  String get settingsMoreLabelNotesFolder;
+
+  /// No description provided for @settingsMoreLabelNotesFontScale.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ trình soạn thảo'**
+  String get settingsMoreLabelNotesFontScale;
+
+  /// No description provided for @settingsMoreLabelNotesLineHeight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giãn dòng'**
+  String get settingsMoreLabelNotesLineHeight;
+
+  /// No description provided for @settingsMoreLabelNotesAutoChecklist.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ [] thành checklist'**
+  String get settingsMoreLabelNotesAutoChecklist;
+
+  /// No description provided for @settingsMoreLabelNotesSpell.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra chính tả'**
+  String get settingsMoreLabelNotesSpell;
+
+  /// No description provided for @settingsMoreLabelNotesOpenLast.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở lại ghi chú đang sửa dở'**
+  String get settingsMoreLabelNotesOpenLast;
+
+  /// No description provided for @settingsMoreLabelGestSwipeL.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vuốt trái trên ghi chú'**
+  String get settingsMoreLabelGestSwipeL;
+
+  /// No description provided for @settingsMoreLabelGestSwipeR.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vuốt phải trên ghi chú'**
+  String get settingsMoreLabelGestSwipeR;
+
+  /// No description provided for @settingsMoreLabelGestLong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhấn giữ một ghi chú'**
+  String get settingsMoreLabelGestLong;
+
+  /// No description provided for @settingsMoreLabelGestFab.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nút + chạm một lần'**
+  String get settingsMoreLabelGestFab;
+
+  /// No description provided for @settingsMoreLabelFbHaptics.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rung phản hồi'**
+  String get settingsMoreLabelFbHaptics;
+
+  /// No description provided for @settingsMoreLabelFbSounds.
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm thanh thao tác'**
+  String get settingsMoreLabelFbSounds;
+
+  /// No description provided for @settingsMoreLabelLookAccent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màu nhấn'**
+  String get settingsMoreLabelLookAccent;
+
+  /// No description provided for @settingsMoreLabelLookDensity.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật độ'**
+  String get settingsMoreLabelLookDensity;
+
+  /// No description provided for @settingsMoreLabelLookRadius.
+  ///
+  /// In vi, this message translates to:
+  /// **'Độ bo góc'**
+  String get settingsMoreLabelLookRadius;
+
+  /// No description provided for @settingsMoreLabelLookTouch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vùng chạm tối thiểu'**
+  String get settingsMoreLabelLookTouch;
+
+  /// No description provided for @settingsMoreLabelLookHand.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tay thuận'**
+  String get settingsMoreLabelLookHand;
+
+  /// No description provided for @settingsMoreLabelLookReach.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tầm với của ngón cái'**
+  String get settingsMoreLabelLookReach;
+
+  /// No description provided for @settingsMoreLabelLookOnehand.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chế độ một tay'**
+  String get settingsMoreLabelLookOnehand;
+
+  /// No description provided for @settingsMoreLabelSetupDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tùy chỉnh lần đầu'**
+  String get settingsMoreLabelSetupDone;
+
+  /// No description provided for @smartDefaultTodo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc cần làm'**
+  String get smartDefaultTodo;
+
+  /// No description provided for @smartDefaultWeek.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mới sửa tuần này'**
+  String get smartDefaultWeek;
+
+  /// No description provided for @noteTimeWd1.
+  ///
+  /// In vi, this message translates to:
+  /// **'T2'**
+  String get noteTimeWd1;
+
+  /// No description provided for @noteTimeWd2.
+  ///
+  /// In vi, this message translates to:
+  /// **'T3'**
+  String get noteTimeWd2;
+
+  /// No description provided for @noteTimeWd3.
+  ///
+  /// In vi, this message translates to:
+  /// **'T4'**
+  String get noteTimeWd3;
+
+  /// No description provided for @noteTimeWd4.
+  ///
+  /// In vi, this message translates to:
+  /// **'T5'**
+  String get noteTimeWd4;
+
+  /// No description provided for @noteTimeWd5.
+  ///
+  /// In vi, this message translates to:
+  /// **'T6'**
+  String get noteTimeWd5;
+
+  /// No description provided for @noteTimeWd6.
+  ///
+  /// In vi, this message translates to:
+  /// **'T7'**
+  String get noteTimeWd6;
+
+  /// No description provided for @noteTimeWd7.
+  ///
+  /// In vi, this message translates to:
+  /// **'CN'**
+  String get noteTimeWd7;
 }
 
 class _AppLocalizationsDelegate

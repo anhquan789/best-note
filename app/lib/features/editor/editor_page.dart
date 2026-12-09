@@ -717,7 +717,7 @@ class _AttachChips extends ConsumerWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                 decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Text(text, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))]),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Flexible(child: Text(text, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)))]),
               ),
             ),
           ),

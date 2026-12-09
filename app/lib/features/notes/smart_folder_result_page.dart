@@ -1,3 +1,4 @@
+import '../../l10n/note_text_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -41,7 +42,7 @@ class SmartFolderResultPage extends ConsumerWidget {
     }
     return Scaffold(
       backgroundColor: t.bg,
-      body: SubpageScaffold(title: folder?.name ?? context.l10n.noteViewsSmartTitle, backLabel: context.l10n.noteViewsBack, fallbackRoute: '/notes/smart', children: [body]),
+      body: SubpageScaffold(title: (folder == null ? null : context.l10n.smartFolderName(folder)) ?? context.l10n.noteViewsSmartTitle, backLabel: context.l10n.noteViewsBack, fallbackRoute: '/notes/smart', children: [body]),
     );
   }
 }

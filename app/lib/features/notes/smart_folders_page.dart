@@ -1,3 +1,4 @@
+import '../../l10n/note_text_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -29,7 +30,7 @@ class SmartFoldersPage extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Semantics(header: true, child: Text(context.l10n.noteViewsDeleteTitle(f.name), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(context.l10n.noteViewsDeleteTitle(context.l10n.smartFolderName(f)), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s2),
             Text(context.l10n.noteViewsDeleteText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             const SizedBox(height: AppTokens.s4),
@@ -103,7 +104,7 @@ class _FolderRow extends ConsumerWidget {
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(folder.name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
+                  Text(context.l10n.smartFolderName(folder), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
                   Text(summary, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
                 ]),
               ),
@@ -117,7 +118,7 @@ class _FolderRow extends ConsumerWidget {
       if (canEdit)
         Semantics(
           button: true,
-          label: context.l10n.noteViewsDeleteLabel(folder.name),
+          label: context.l10n.noteViewsDeleteLabel(context.l10n.smartFolderName(folder)),
           child: GestureDetector(
             key: Key('smart-del-${folder.id}'),
             behavior: HitTestBehavior.opaque,

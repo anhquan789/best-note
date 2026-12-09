@@ -1,3 +1,4 @@
+import '../../l10n/note_text_l10n.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -215,7 +216,7 @@ class _Card extends StatelessWidget {
                 const SizedBox(height: AppTokens.s1),
                 Row(children: [
                   if (note.pinned) Padding(key: Key('gallery-pin-${note.id}'), padding: const EdgeInsets.only(right: AppTokens.s1), child: AppIcon.sm('pin', color: t.accent)),
-                  Expanded(child: Text(note.time, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs))),
+                  Expanded(child: Text(context.l10n.noteTimeText(note.time), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs))),
                 ]),
               ]),
             ),

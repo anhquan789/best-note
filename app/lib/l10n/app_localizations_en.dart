@@ -11739,4 +11739,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wsfDangerHoldHint => 'Hold to confirm';
+
+  @override
+  String get settingsMoreLabelNotesFolder => 'Default folder for new notes';
+
+  @override
+  String get settingsMoreLabelNotesFontScale => 'Editor font size';
+
+  @override
+  String get settingsMoreLabelNotesLineHeight => 'Line spacing';
+
+  @override
+  String get settingsMoreLabelNotesAutoChecklist => 'Turn [] into a checklist';
+
+  @override
+  String get settingsMoreLabelNotesSpell => 'Spell check';
+
+  @override
+  String get settingsMoreLabelNotesOpenLast =>
+      'Reopen the note you were editing';
+
+  @override
+  String get settingsMoreLabelGestSwipeL => 'Swipe left on a note';
+
+  @override
+  String get settingsMoreLabelGestSwipeR => 'Swipe right on a note';
+
+  @override
+  String get settingsMoreLabelGestLong => 'Press and hold a note';
+
+  @override
+  String get settingsMoreLabelGestFab => 'Tap the + button once';
+
+  @override
+  String get settingsMoreLabelFbHaptics => 'Haptic feedback';
+
+  @override
+  String get settingsMoreLabelFbSounds => 'Action sounds';
+
+  @override
+  String get settingsMoreLabelLookAccent => 'Accent color';
+
+  @override
+  String get settingsMoreLabelLookDensity => 'Density';
+
+  @override
+  String get settingsMoreLabelLookRadius => 'Corner radius';
+
+  @override
+  String get settingsMoreLabelLookTouch => 'Minimum touch area';
+
+  @override
+  String get settingsMoreLabelLookHand => 'Dominant hand';
+
+  @override
+  String get settingsMoreLabelLookReach => 'Thumb reach';
+
+  @override
+  String get settingsMoreLabelLookOnehand => 'One-handed mode';
+
+  @override
+  String get settingsMoreLabelSetupDone => 'First-time setup';
+
+  @override
+  String get smartDefaultTodo => 'Tasks to do';
+
+  @override
+  String get smartDefaultWeek => 'Edited this week';
+
+  @override
+  String get noteTimeWd1 => 'Mon';
+
+  @override
+  String get noteTimeWd2 => 'Tue';
+
+  @override
+  String get noteTimeWd3 => 'Wed';
+
+  @override
+  String get noteTimeWd4 => 'Thu';
+
+  @override
+  String get noteTimeWd5 => 'Fri';
+
+  @override
+  String get noteTimeWd6 => 'Sat';
+
+  @override
+  String get noteTimeWd7 => 'Sun';
 }

@@ -10913,4 +10913,91 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsfDangerHoldHint => '長押しで確定';
+
+  @override
+  String get settingsMoreLabelNotesFolder => '新規ノートの既定フォルダ';
+
+  @override
+  String get settingsMoreLabelNotesFontScale => 'エディタの文字サイズ';
+
+  @override
+  String get settingsMoreLabelNotesLineHeight => '行間';
+
+  @override
+  String get settingsMoreLabelNotesAutoChecklist => '[]をチェックリストに変換';
+
+  @override
+  String get settingsMoreLabelNotesSpell => 'スペルチェック';
+
+  @override
+  String get settingsMoreLabelNotesOpenLast => '編集中のノートを再度開く';
+
+  @override
+  String get settingsMoreLabelGestSwipeL => 'ノートを左にスワイプ';
+
+  @override
+  String get settingsMoreLabelGestSwipeR => 'ノートを右にスワイプ';
+
+  @override
+  String get settingsMoreLabelGestLong => 'ノートを長押し';
+
+  @override
+  String get settingsMoreLabelGestFab => '＋ボタンを1回タップ';
+
+  @override
+  String get settingsMoreLabelFbHaptics => '触覚フィードバック';
+
+  @override
+  String get settingsMoreLabelFbSounds => '操作音';
+
+  @override
+  String get settingsMoreLabelLookAccent => 'アクセントカラー';
+
+  @override
+  String get settingsMoreLabelLookDensity => '密度';
+
+  @override
+  String get settingsMoreLabelLookRadius => '角の丸み';
+
+  @override
+  String get settingsMoreLabelLookTouch => '最小タッチ領域';
+
+  @override
+  String get settingsMoreLabelLookHand => '利き手';
+
+  @override
+  String get settingsMoreLabelLookReach => '親指の届く範囲';
+
+  @override
+  String get settingsMoreLabelLookOnehand => '片手モード';
+
+  @override
+  String get settingsMoreLabelSetupDone => '初回セットアップ';
+
+  @override
+  String get smartDefaultTodo => 'やること';
+
+  @override
+  String get smartDefaultWeek => '今週編集';
+
+  @override
+  String get noteTimeWd1 => '月';
+
+  @override
+  String get noteTimeWd2 => '火';
+
+  @override
+  String get noteTimeWd3 => '水';
+
+  @override
+  String get noteTimeWd4 => '木';
+
+  @override
+  String get noteTimeWd5 => '金';
+
+  @override
+  String get noteTimeWd6 => '土';
+
+  @override
+  String get noteTimeWd7 => '日';
 }

@@ -33,7 +33,7 @@ class DeleteScaffold extends StatelessWidget {
                     child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                   ),
                 ),
-                Text(title, style: ts(t.ink, 17, w: FontWeight.w800)),
+                Expanded(child: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w800))),
               ]),
             ),
             Expanded(child: body),

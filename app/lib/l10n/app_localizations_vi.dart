@@ -11350,4 +11350,91 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wsfDangerHoldHint => 'Giữ để xác nhận';
+
+  @override
+  String get settingsMoreLabelNotesFolder => 'Thư mục mặc định cho ghi chú mới';
+
+  @override
+  String get settingsMoreLabelNotesFontScale => 'Cỡ chữ trình soạn thảo';
+
+  @override
+  String get settingsMoreLabelNotesLineHeight => 'Giãn dòng';
+
+  @override
+  String get settingsMoreLabelNotesAutoChecklist => 'Gõ [] thành checklist';
+
+  @override
+  String get settingsMoreLabelNotesSpell => 'Kiểm tra chính tả';
+
+  @override
+  String get settingsMoreLabelNotesOpenLast => 'Mở lại ghi chú đang sửa dở';
+
+  @override
+  String get settingsMoreLabelGestSwipeL => 'Vuốt trái trên ghi chú';
+
+  @override
+  String get settingsMoreLabelGestSwipeR => 'Vuốt phải trên ghi chú';
+
+  @override
+  String get settingsMoreLabelGestLong => 'Nhấn giữ một ghi chú';
+
+  @override
+  String get settingsMoreLabelGestFab => 'Nút + chạm một lần';
+
+  @override
+  String get settingsMoreLabelFbHaptics => 'Rung phản hồi';
+
+  @override
+  String get settingsMoreLabelFbSounds => 'Âm thanh thao tác';
+
+  @override
+  String get settingsMoreLabelLookAccent => 'Màu nhấn';
+
+  @override
+  String get settingsMoreLabelLookDensity => 'Mật độ';
+
+  @override
+  String get settingsMoreLabelLookRadius => 'Độ bo góc';
+
+  @override
+  String get settingsMoreLabelLookTouch => 'Vùng chạm tối thiểu';
+
+  @override
+  String get settingsMoreLabelLookHand => 'Tay thuận';
+
+  @override
+  String get settingsMoreLabelLookReach => 'Tầm với của ngón cái';
+
+  @override
+  String get settingsMoreLabelLookOnehand => 'Chế độ một tay';
+
+  @override
+  String get settingsMoreLabelSetupDone => 'Tùy chỉnh lần đầu';
+
+  @override
+  String get smartDefaultTodo => 'Việc cần làm';
+
+  @override
+  String get smartDefaultWeek => 'Mới sửa tuần này';
+
+  @override
+  String get noteTimeWd1 => 'T2';
+
+  @override
+  String get noteTimeWd2 => 'T3';
+
+  @override
+  String get noteTimeWd3 => 'T4';
+
+  @override
+  String get noteTimeWd4 => 'T5';
+
+  @override
+  String get noteTimeWd5 => 'T6';
+
+  @override
+  String get noteTimeWd6 => 'T7';
+
+  @override
+  String get noteTimeWd7 => 'CN';
 }

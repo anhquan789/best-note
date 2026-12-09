@@ -1,3 +1,4 @@
+import '../../l10n/note_text_l10n.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -373,7 +374,7 @@ class _TagRow extends StatelessWidget {
                         const SizedBox(width: AppTokens.s3),
                         Expanded(child: Text(n.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16))),
                         const SizedBox(width: AppTokens.s2),
-                        Text(n.time, style: ts(t.ink3, 12)),
+                        Text(context.l10n.noteTimeText(n.time), style: ts(t.ink3, 12)),
                       ]),
                     ),
                   if (more > 0)
