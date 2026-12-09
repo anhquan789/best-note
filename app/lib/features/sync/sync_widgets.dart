@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -171,18 +172,18 @@ class SyncQueueRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final d = describeOp(op);
+    final d = describeOp(context.l10n, op);
     final (label, tone, chipIcon) = switch (mode) {
-      SyncMode.syncing => ('Đang gửi', NoteTone.info, 'refresh'),
-      SyncMode.error => ('Lỗi · sẽ thử lại', NoteTone.danger, 'alert'),
-      _ => ('Chờ gửi', NoteTone.warn, 'clock'),
+      SyncMode.syncing => (context.l10n.syncChipSending, NoteTone.info, 'refresh'),
+      SyncMode.error => (context.l10n.syncChipError, NoteTone.danger, 'alert'),
+      _ => (context.l10n.syncChipWaiting, NoteTone.warn, 'clock'),
     };
     final (bg, fg) = syncToneColors(t, tone);
     return SyncRow(
       icon: d.icon,
       tone: d.tone,
       title: d.title,
-      subtitle: subtitleSuffixAttempts ? pendingItemSubtitle(d.subtitle, op.attempts) : d.subtitle,
+      subtitle: subtitleSuffixAttempts ? pendingItemSubtitle(context.l10n, d.subtitle, op.attempts) : d.subtitle,
       trailing: Container(
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
         decoration: BoxDecoration(

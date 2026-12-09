@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -64,13 +65,13 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Bỏ nội dung này?', style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+            Text(context.l10n.syncDiscardTitle, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
             const SizedBox(height: AppTokens.s2),
-            Text('Nội dung bạn đã nhập sẽ bị xóa khỏi máy này và không khôi phục được.', style: ts(t.ink2, 16, h: 1.5)),
+            Text(context.l10n.syncDiscardBody, style: ts(t.ink2, 16, h: 1.5)),
             const SizedBox(height: AppTokens.s5),
-            PillButton(label: 'Bỏ', kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)),
+            PillButton(label: context.l10n.syncDiscard, kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)),
             const SizedBox(height: AppTokens.s2),
-            PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)),
+            PillButton(label: context.l10n.syncCancel, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)),
           ]),
         ),
       ),
@@ -91,20 +92,20 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
       if (_done != _Done.none) {
         return StateBlock(
           art: const ToneArt(icon: 'check', tone: NoteTone.ok),
-          title: _done == _Done.kept ? 'Đã tạo ghi chú mới' : 'Đã bỏ thay đổi',
-          text: _done == _Done.kept ? 'Nội dung của bạn được giữ thành ghi chú mới và sẽ được gửi lên máy chủ khi có mạng.' : 'Nội dung đã được xóa khỏi máy này.',
+          title: _done == _Done.kept ? context.l10n.syncRejKeptTitle : context.l10n.syncRejDiscardedTitle,
+          text: _done == _Done.kept ? context.l10n.syncRejKeptBody : context.l10n.syncRejDiscardedBody,
           actions: [
-            if (_done == _Done.kept && _newId != null) PillButton(label: 'Mở ghi chú mới', expand: false, onTap: () => context.push('/notes/edit/$_newId')),
-            PillButton(label: 'Về trung tâm đồng bộ', kind: BtnKind.tonal, expand: false, onTap: _back),
+            if (_done == _Done.kept && _newId != null) PillButton(label: context.l10n.syncOpenNewNote, expand: false, onTap: () => context.push('/notes/edit/$_newId')),
+            PillButton(label: context.l10n.syncBackToCenter, kind: BtnKind.tonal, expand: false, onTap: _back),
           ],
         );
       }
       if (c == null) {
         return StateBlock(
           art: const ToneArt(icon: 'check', tone: NoteTone.ok),
-          title: 'Thay đổi này đã được xử lý',
-          text: 'Không còn gì cần làm ở đây.',
-          actions: [PillButton(label: 'Quay lại', kind: BtnKind.tonal, expand: false, onTap: _back)],
+          title: context.l10n.syncRejDoneTitle,
+          text: context.l10n.syncRejDoneBody,
+          actions: [PillButton(label: context.l10n.syncBack, kind: BtnKind.tonal, expand: false, onTap: _back)],
         );
       }
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -119,17 +120,17 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Thay đổi “${c.title}” không được áp dụng', style: ts(t.danger, 16, w: FontWeight.w800, h: 1.3)),
+                  Text(context.l10n.syncRejTitle(c.title), style: ts(t.danger, 16, w: FontWeight.w800, h: 1.3)),
                   const SizedBox(height: AppTokens.s1),
-                  Text(c.reason.isEmpty ? 'Máy chủ không nhận thay đổi này.' : c.reason, style: ts(t.ink, 14, h: 1.45)),
+                  Text(c.reason.isEmpty ? context.l10n.syncRejDefaultReason : c.reason, style: ts(t.ink, 14, h: 1.45)),
                 ]),
               ),
             ]),
           ),
         ),
-        const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.ok, icon: 'check', text: 'Các thay đổi khác của bạn vẫn đồng bộ bình thường.')),
-        if (_failed) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: 'Chưa thực hiện được. Nội dung của bạn vẫn an toàn trên máy. Thử lại nhé.')),
-        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s5, AppTokens.s5, AppTokens.s2), child: Text('NỘI DUNG BẠN ĐÃ NHẬP', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72))),
+        Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.ok, icon: 'check', text: context.l10n.syncRejOthersOk)),
+        if (_failed) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: context.l10n.syncRejActionFail)),
+        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s5, AppTokens.s5, AppTokens.s2), child: Text(context.l10n.syncRejContentHeader, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72))),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
           padding: const EdgeInsets.all(AppTokens.s4),
@@ -137,10 +138,10 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(c.title, style: ts(t.ink, 18, w: FontWeight.w800, h: 1.3)),
             const SizedBox(height: AppTokens.s2),
-            if (c.lines.isEmpty) Text('Không có nội dung văn bản để hiển thị.', style: ts(t.ink3, 14)) else for (final l in c.lines) Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s1), child: Text(l, style: ts(t.ink, 15, h: 1.5))),
+            if (c.lines.isEmpty) Text(context.l10n.syncRejNoText, style: ts(t.ink3, 14)) else for (final l in c.lines) Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s1), child: Text(l, style: ts(t.ink, 15, h: 1.5))),
           ]),
         ),
-        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), child: Text('Chúng tôi không xóa chữ nào bạn đã gõ. Hãy chọn nơi giữ nội dung này.', style: ts(t.ink3, 12))),
+        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), child: Text(context.l10n.syncRejChoose, style: ts(t.ink3, 12))),
       ]);
     }
 
@@ -154,14 +155,14 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: 'Quay lại',
+                label: context.l10n.syncBack,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: _back,
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text('Thay đổi bị từ chối', style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.syncRejectedTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
             ]),
           ),
           Expanded(
@@ -170,9 +171,9 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
               loading: () => const KeyedSubtree(key: ValueKey('rj-loading'), child: NotesSkeleton()),
               error: (_, _) => StateBlock(
                 art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-                title: 'Chưa mở được thay đổi này',
-                text: 'Nội dung của bạn vẫn an toàn trên máy.',
-                actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(rejectedChangeProvider(widget.opId)))],
+                title: context.l10n.syncRejLoadFail,
+                text: context.l10n.syncRejLoadFailBody,
+                actions: [PillButton(label: context.l10n.syncRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(rejectedChangeProvider(widget.opId)))],
               ),
               data: (c) => SingleChildScrollView(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: body(c)))),
             ),
@@ -184,7 +185,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 if (loaded.canKeepAsNote)
                   PillButton(
-                    label: 'Giữ bản của tôi',
+                    label: context.l10n.syncKeepMine,
                     leading: 'note',
                     onTap: canEdit && !_busy
                         ? () => _run(() async {
@@ -202,7 +203,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
                 Row(children: [
                   Expanded(
                     child: PillButton(
-                      label: 'Sao chép',
+                      label: context.l10n.syncCopy,
                       kind: BtnKind.outline,
                       leading: 'copy',
                       onTap: _busy
@@ -212,7 +213,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
                               if (context.mounted) {
                                 ScaffoldMessenger.of(context)
                                   ..hideCurrentSnackBar()
-                                  ..showSnackBar(const SnackBar(content: Text('Đã sao chép nội dung')));
+                                  ..showSnackBar(SnackBar(content: Text(context.l10n.syncCopied)));
                               }
                             },
                     ),
@@ -220,7 +221,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
                   const SizedBox(width: AppTokens.s3),
                   Expanded(
                     child: PillButton(
-                      label: 'Bỏ',
+                      label: context.l10n.syncDiscard,
                       kind: BtnKind.dangerSoft,
                       leading: 'trash',
                       onTap: _busy

@@ -8033,4 +8033,486 @@ class AppLocalizationsJa extends AppLocalizations {
   String authConsentNotIncluded(String label) {
     return '$label：なし';
   }
+
+  @override
+  String get syncConflictDoneTitle => 'この競合は処理済みです';
+
+  @override
+  String get syncConflictDoneBody => 'ここでマージするものはありません。';
+
+  @override
+  String get syncBack => '戻る';
+
+  @override
+  String get syncMergeTitle => '変更をマージ';
+
+  @override
+  String get syncConflictLabel => '競合';
+
+  @override
+  String get syncConflictLoadFail => '競合を開けませんでした';
+
+  @override
+  String get syncYourChangesSafe => '変更はこの端末に安全に保存されています。';
+
+  @override
+  String get syncRetry => 'もう一度試す';
+
+  @override
+  String get syncLater => 'あとで';
+
+  @override
+  String get syncSaveMerge => 'マージ版を保存';
+
+  @override
+  String get syncMergedTitle => 'マージが完了しました';
+
+  @override
+  String get syncMergedBody => 'マージ版はこの端末に保存され、オンラインになるとサーバーへ送信されます。';
+
+  @override
+  String get syncMergeSaveFail => 'マージ版を保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get syncPillMine => 'あなたの分';
+
+  @override
+  String get syncPillTheirs => 'チームメイトの分';
+
+  @override
+  String get syncPillAuto => '自動マージ';
+
+  @override
+  String get syncPanelMineTitle => 'あなたの版';
+
+  @override
+  String get syncPanelMineSub => 'この端末での変更';
+
+  @override
+  String get syncPanelTheirsTitle => 'チームメイトの版';
+
+  @override
+  String get syncPanelTheirsSub => 'サーバー上の版';
+
+  @override
+  String get syncKeptAll => '件の編集がすべてマージ版に含まれています。失われた文字はありません';
+
+  @override
+  String get syncKeptSome => '件の編集がマージ版に含まれています。残りは含まれません。';
+
+  @override
+  String get syncReviewHint => '保存する前に、上のタブであなたの版とチームメイトの版を確認できます。';
+
+  @override
+  String get syncTabMerge => 'マージ版';
+
+  @override
+  String get syncTheirsInitial => 'チ';
+
+  @override
+  String get syncMineInitial => '私';
+
+  @override
+  String get syncOverlapChip => '重複';
+
+  @override
+  String get syncMergePanelTitle => 'マージ版（保存されます）';
+
+  @override
+  String get syncMergePanelSub => '重複部分のマージ方法を選択';
+
+  @override
+  String get syncKeepBoth => '両方を残す';
+
+  @override
+  String get syncPendingAllSentTitle => 'すべての変更を送信しました';
+
+  @override
+  String get syncBackToCenter => '同期センターへ戻る';
+
+  @override
+  String get syncWaitNetwork => 'ネットワーク待ち';
+
+  @override
+  String get syncSending => '送信中…';
+
+  @override
+  String get syncSyncNow => '今すぐ同期';
+
+  @override
+  String get syncPendingOfflineBanner => 'オフライン — 変更はキューにあります';
+
+  @override
+  String get syncPendingOnlineBanner => 'オンライン — 自動で同期します';
+
+  @override
+  String get syncQueueTitle => 'キュー';
+
+  @override
+  String get syncQueueLoadFail => 'キューを読み込めませんでした';
+
+  @override
+  String get syncQueueLoadFailBody => '変更はこの端末に安全に保存されています。数秒後にもう一度お試しください。';
+
+  @override
+  String get syncPendingTitle => '未同期の変更';
+
+  @override
+  String get syncPendingKeptNote =>
+      '変更はこの端末に保持されます。アプリを閉じても、電池が切れても、再起動しても失われません。';
+
+  @override
+  String get syncDiscardTitle => 'この内容を破棄しますか？';
+
+  @override
+  String get syncDiscardBody => '入力した内容はこの端末から削除され、元に戻せません。';
+
+  @override
+  String get syncDiscard => '破棄';
+
+  @override
+  String get syncCancel => 'キャンセル';
+
+  @override
+  String get syncRejKeptTitle => '新しいノートを作成しました';
+
+  @override
+  String get syncRejDiscardedTitle => '変更を破棄しました';
+
+  @override
+  String get syncRejKeptBody => '内容は新しいノートとして保持され、オンラインになるとサーバーへ送信されます。';
+
+  @override
+  String get syncRejDiscardedBody => '内容をこの端末から削除しました。';
+
+  @override
+  String get syncOpenNewNote => '新しいノートを開く';
+
+  @override
+  String get syncRejDoneTitle => 'この変更は処理済みです';
+
+  @override
+  String get syncRejDoneBody => 'ここで必要な操作はありません。';
+
+  @override
+  String syncRejTitle(String title) {
+    return '変更「$title」は適用されませんでした';
+  }
+
+  @override
+  String get syncRejDefaultReason => 'サーバーがこの変更を受け付けませんでした。';
+
+  @override
+  String get syncRejOthersOk => 'ほかの変更は通常どおり同期されます。';
+
+  @override
+  String get syncRejActionFail => '実行できませんでした。内容はこの端末に安全に保存されています。もう一度お試しください。';
+
+  @override
+  String get syncRejContentHeader => '入力した内容';
+
+  @override
+  String get syncRejNoText => '表示できるテキストがありません。';
+
+  @override
+  String get syncRejChoose => '入力した内容は削除していません。保存先を選んでください。';
+
+  @override
+  String get syncRejectedTitle => '拒否された変更';
+
+  @override
+  String get syncRejLoadFail => 'この変更を開けませんでした';
+
+  @override
+  String get syncRejLoadFailBody => '内容はこの端末に安全に保存されています。';
+
+  @override
+  String get syncKeepMine => '自分の版を残す';
+
+  @override
+  String get syncCopy => 'コピー';
+
+  @override
+  String get syncCopied => '内容をコピーしました';
+
+  @override
+  String get syncStatusLoadFail => '同期状況を読み込めませんでした';
+
+  @override
+  String get syncCenterTitle => '同期センター';
+
+  @override
+  String get syncSyncingBtn => '同期中…';
+
+  @override
+  String get syncRecheck => '再確認';
+
+  @override
+  String get syncWaitingSection => '待機中の変更';
+
+  @override
+  String get syncWaitingNone => '待機中の変更はありません';
+
+  @override
+  String get syncNeedsReviewSection => '要確認';
+
+  @override
+  String get syncUnsyncedQueueRow => '未同期のキュー';
+
+  @override
+  String get syncKeptSafeSub => 'この端末に安全に保持';
+
+  @override
+  String get syncConflictsRow => 'マージが必要な競合';
+
+  @override
+  String get syncConflictsRowSub => '何も失わないようマージ';
+
+  @override
+  String get syncRejectedRowSub => '多くは編集権限がなくなったため';
+
+  @override
+  String get syncOnDeviceSection => 'この端末のデータ';
+
+  @override
+  String get syncViewOfflineRow => 'オフラインで閲覧可能';
+
+  @override
+  String get syncViewOfflineSub => 'この端末に保存済みのノートとカレンダー';
+
+  @override
+  String get syncNeedsNetRow => 'ネットワークが必要な操作';
+
+  @override
+  String get syncNeedsNetSub => 'すぐできる操作を事前に確認';
+
+  @override
+  String get syncEntNoteLower => 'ノート';
+
+  @override
+  String get syncEntNote => 'ノート';
+
+  @override
+  String get syncEntEventLower => 'イベント';
+
+  @override
+  String get syncEntEvent => 'イベント';
+
+  @override
+  String get syncEntTaskLower => 'タスク';
+
+  @override
+  String get syncEntTask => 'タスク';
+
+  @override
+  String get syncEntFolderLower => 'フォルダ';
+
+  @override
+  String get syncEntFolder => 'フォルダ';
+
+  @override
+  String get syncEntFoldersLower => 'フォルダの順序';
+
+  @override
+  String get syncEntFolders => 'フォルダの順序';
+
+  @override
+  String get syncEntTagLower => 'タグ';
+
+  @override
+  String get syncEntTag => 'タグ';
+
+  @override
+  String get syncEntTemplateLower => 'テンプレート';
+
+  @override
+  String get syncEntTemplate => 'テンプレート';
+
+  @override
+  String get syncEntMemberLower => 'メンバー';
+
+  @override
+  String get syncEntMember => 'メンバー';
+
+  @override
+  String get syncOpChange => '変更';
+
+  @override
+  String get syncOpCreateNew => '新規作成';
+
+  @override
+  String get syncOpUpdate => '更新';
+
+  @override
+  String get syncOpDelete => '削除';
+
+  @override
+  String get syncOpRestore => 'ゴミ箱から復元';
+
+  @override
+  String get syncOpToTrash => 'ゴミ箱へ移動';
+
+  @override
+  String get syncOpDeleteForever => '完全に削除';
+
+  @override
+  String get syncOpReorder => '並べ替え';
+
+  @override
+  String get syncOpMergeTag => '別のタグに統合';
+
+  @override
+  String get syncOpRoleChange => 'ロールを変更';
+
+  @override
+  String syncOpRoleChangeTo(String role) {
+    return 'ロールを$roleに変更';
+  }
+
+  @override
+  String syncOpCreateNoun(String noun) {
+    return '$nounを作成';
+  }
+
+  @override
+  String syncOpEditNoun(String noun) {
+    return '$nounを編集';
+  }
+
+  @override
+  String syncOpDeleteNoun(String noun) {
+    return '$nounを削除';
+  }
+
+  @override
+  String syncHeadConflicts(int n) {
+    return '競合$n件';
+  }
+
+  @override
+  String syncHeadRejected(int n) {
+    return '拒否された変更$n件';
+  }
+
+  @override
+  String syncHeadBoth(String c, String r) {
+    return '$cと$rの対応をお待ちしています。';
+  }
+
+  @override
+  String syncHeadConflictsOnly(String c) {
+    return '$cの対応をお待ちしています。';
+  }
+
+  @override
+  String syncHeadRejectedOnly(String r) {
+    return '$rの確認をお待ちしています。';
+  }
+
+  @override
+  String get syncHeadNeedsReview => '確認が必要な変更があります';
+
+  @override
+  String syncHeadPending(int n) {
+    return '送信待ちの変更$n件';
+  }
+
+  @override
+  String get syncHeadPendingText => '接続が安定すると自動で送信されます。今すぐ送信することもできます。';
+
+  @override
+  String get syncHeadSyncingText => '変更を送受信中です。そのままアプリをお使いください。';
+
+  @override
+  String get syncHeadSynced => '同期済み';
+
+  @override
+  String get syncHeadSyncedText => 'すべての変更がサーバーに反映されました。安心してアプリを閉じられます。';
+
+  @override
+  String get syncHeadOffline => 'オフラインです';
+
+  @override
+  String syncHeadOfflineWaiting(int n) {
+    return 'オンラインになると変更が同期されます。待機中の変更：$n件。';
+  }
+
+  @override
+  String get syncHeadOfflineNone => 'オンラインになると変更が同期されます。現在、待機中の変更はありません。';
+
+  @override
+  String get syncHeadError => '同期できませんでした';
+
+  @override
+  String get syncHeadErrorText => 'サーバーに接続できませんでした。変更はこの端末に安全に保存されており、再試行されます。';
+
+  @override
+  String get syncLastNever => 'まだ同期していません';
+
+  @override
+  String get syncLastJustNow => '最終同期：たった今';
+
+  @override
+  String syncLastToday(String label) {
+    return '今日 $label';
+  }
+
+  @override
+  String get syncLastYesterday => '昨日';
+
+  @override
+  String syncLastSynced(String when) {
+    return '最終同期：$when';
+  }
+
+  @override
+  String get syncPHeadNone => '送信待ちの変更はありません';
+
+  @override
+  String get syncPHeadNoneReview => '一部の変更は同期センターでの確認が必要です。';
+
+  @override
+  String get syncPHeadAllSynced => 'すべて同期済み';
+
+  @override
+  String get syncPHeadAllSyncedText => '待機中の変更はありません。';
+
+  @override
+  String get syncPHeadSyncingText => '変更をサーバーへ送信中です。そのままアプリをお使いください。';
+
+  @override
+  String syncPHeadOffline(int n) {
+    return 'ネットワーク待ちの変更$n件';
+  }
+
+  @override
+  String get syncPHeadOfflineText => 'オフラインです。オンラインになると変更が同期されます。';
+
+  @override
+  String get syncPHeadError => '送信できませんでした';
+
+  @override
+  String get syncPHeadErrorText => '変更はこの端末に安全に保存されており、再試行されます。';
+
+  @override
+  String get syncPHeadPendingText => '接続が安定すると自動で送信されます。';
+
+  @override
+  String syncAttemptsSuffix(String subtitle, int n) {
+    return '$subtitle · $n回試行';
+  }
+
+  @override
+  String get syncChipSending => '送信中';
+
+  @override
+  String get syncChipError => 'エラー · 再試行します';
+
+  @override
+  String get syncChipWaiting => '送信待ち';
+
+  @override
+  String syncConflictIntro(String title, int n) {
+    return 'あなたとチームメイトが、どちらかがオフラインの間に「$title」を編集しました。失われた文字はありません。重複している$nか所のマージ方法を選ぶだけです。';
+  }
 }

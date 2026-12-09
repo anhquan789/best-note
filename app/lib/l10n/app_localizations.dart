@@ -15098,6 +15098,900 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{label}: không có'**
   String authConsentNotIncluded(String label);
+
+  /// No description provided for @syncConflictDoneTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xung đột này đã được xử lý'**
+  String get syncConflictDoneTitle;
+
+  /// No description provided for @syncConflictDoneBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không còn gì cần gộp ở đây.'**
+  String get syncConflictDoneBody;
+
+  /// No description provided for @syncBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get syncBack;
+
+  /// No description provided for @syncMergeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp thay đổi'**
+  String get syncMergeTitle;
+
+  /// No description provided for @syncConflictLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xung đột'**
+  String get syncConflictLabel;
+
+  /// No description provided for @syncConflictLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở được xung đột'**
+  String get syncConflictLoadFail;
+
+  /// No description provided for @syncYourChangesSafe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi của bạn vẫn an toàn trên máy.'**
+  String get syncYourChangesSafe;
+
+  /// No description provided for @syncRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get syncRetry;
+
+  /// No description provided for @syncLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get syncLater;
+
+  /// No description provided for @syncSaveMerge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu bản gộp'**
+  String get syncSaveMerge;
+
+  /// No description provided for @syncMergedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gộp xong'**
+  String get syncMergedTitle;
+
+  /// No description provided for @syncMergedBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản gộp đã lưu trên máy và sẽ được gửi lên máy chủ khi có mạng.'**
+  String get syncMergedBody;
+
+  /// No description provided for @syncMergeSaveFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa lưu được bản gộp. Thử lại nhé.'**
+  String get syncMergeSaveFail;
+
+  /// No description provided for @syncPillMine.
+  ///
+  /// In vi, this message translates to:
+  /// **'Của bạn'**
+  String get syncPillMine;
+
+  /// No description provided for @syncPillTheirs.
+  ///
+  /// In vi, this message translates to:
+  /// **'Của đồng đội'**
+  String get syncPillTheirs;
+
+  /// No description provided for @syncPillAuto.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự gộp'**
+  String get syncPillAuto;
+
+  /// No description provided for @syncPanelMineTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản của bạn'**
+  String get syncPanelMineTitle;
+
+  /// No description provided for @syncPanelMineSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi trên máy này'**
+  String get syncPanelMineSub;
+
+  /// No description provided for @syncPanelTheirsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản của đồng đội'**
+  String get syncPanelTheirsTitle;
+
+  /// No description provided for @syncPanelTheirsSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản đã có trên máy chủ'**
+  String get syncPanelTheirsSub;
+
+  /// No description provided for @syncKeptAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'chỉnh sửa đều có trong bản gộp — không mất chữ nào'**
+  String get syncKeptAll;
+
+  /// No description provided for @syncKeptSome.
+  ///
+  /// In vi, this message translates to:
+  /// **'chỉnh sửa trong bản gộp. Phần còn lại sẽ không có trong bản gộp.'**
+  String get syncKeptSome;
+
+  /// No description provided for @syncReviewHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có thể xem lại bản của bạn và bản của đồng đội ở các tab phía trên trước khi lưu.'**
+  String get syncReviewHint;
+
+  /// No description provided for @syncTabMerge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản gộp'**
+  String get syncTabMerge;
+
+  /// No description provided for @syncTheirsInitial.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đ'**
+  String get syncTheirsInitial;
+
+  /// No description provided for @syncMineInitial.
+  ///
+  /// In vi, this message translates to:
+  /// **'B'**
+  String get syncMineInitial;
+
+  /// No description provided for @syncOverlapChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trùng chỗ'**
+  String get syncOverlapChip;
+
+  /// No description provided for @syncMergePanelTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản gộp (sẽ lưu)'**
+  String get syncMergePanelTitle;
+
+  /// No description provided for @syncMergePanelSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn cách gộp ở các chỗ trùng'**
+  String get syncMergePanelSub;
+
+  /// No description provided for @syncKeepBoth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ cả hai'**
+  String get syncKeepBoth;
+
+  /// No description provided for @syncPendingAllSentTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi thay đổi đã được gửi'**
+  String get syncPendingAllSentTitle;
+
+  /// No description provided for @syncBackToCenter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về trung tâm đồng bộ'**
+  String get syncBackToCenter;
+
+  /// No description provided for @syncWaitNetwork.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ có mạng'**
+  String get syncWaitNetwork;
+
+  /// No description provided for @syncSending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang gửi…'**
+  String get syncSending;
+
+  /// No description provided for @syncSyncNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ ngay'**
+  String get syncSyncNow;
+
+  /// No description provided for @syncPendingOfflineBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — thay đổi nằm trong hàng đợi'**
+  String get syncPendingOfflineBanner;
+
+  /// No description provided for @syncPendingOnlineBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có mạng — tự đồng bộ'**
+  String get syncPendingOnlineBanner;
+
+  /// No description provided for @syncQueueTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hàng đợi'**
+  String get syncQueueTitle;
+
+  /// No description provided for @syncQueueLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đọc được hàng đợi'**
+  String get syncQueueLoadFail;
+
+  /// No description provided for @syncQueueLoadFailBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi của bạn vẫn an toàn trên máy. Hãy thử lại sau ít giây.'**
+  String get syncQueueLoadFailBody;
+
+  /// No description provided for @syncPendingTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi chưa đồng bộ'**
+  String get syncPendingTitle;
+
+  /// No description provided for @syncPendingKeptNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi được giữ trên máy: tắt app, hết pin hay khởi động lại máy cũng không mất.'**
+  String get syncPendingKeptNote;
+
+  /// No description provided for @syncDiscardTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ nội dung này?'**
+  String get syncDiscardTitle;
+
+  /// No description provided for @syncDiscardBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung bạn đã nhập sẽ bị xóa khỏi máy này và không khôi phục được.'**
+  String get syncDiscardBody;
+
+  /// No description provided for @syncDiscard.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ'**
+  String get syncDiscard;
+
+  /// No description provided for @syncCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get syncCancel;
+
+  /// No description provided for @syncRejKeptTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã tạo ghi chú mới'**
+  String get syncRejKeptTitle;
+
+  /// No description provided for @syncRejDiscardedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã bỏ thay đổi'**
+  String get syncRejDiscardedTitle;
+
+  /// No description provided for @syncRejKeptBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung của bạn được giữ thành ghi chú mới và sẽ được gửi lên máy chủ khi có mạng.'**
+  String get syncRejKeptBody;
+
+  /// No description provided for @syncRejDiscardedBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung đã được xóa khỏi máy này.'**
+  String get syncRejDiscardedBody;
+
+  /// No description provided for @syncOpenNewNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở ghi chú mới'**
+  String get syncOpenNewNote;
+
+  /// No description provided for @syncRejDoneTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi này đã được xử lý'**
+  String get syncRejDoneTitle;
+
+  /// No description provided for @syncRejDoneBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không còn gì cần làm ở đây.'**
+  String get syncRejDoneBody;
+
+  /// No description provided for @syncRejTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi “{title}” không được áp dụng'**
+  String syncRejTitle(String title);
+
+  /// No description provided for @syncRejDefaultReason.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chủ không nhận thay đổi này.'**
+  String get syncRejDefaultReason;
+
+  /// No description provided for @syncRejOthersOk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các thay đổi khác của bạn vẫn đồng bộ bình thường.'**
+  String get syncRejOthersOk;
+
+  /// No description provided for @syncRejActionFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa thực hiện được. Nội dung của bạn vẫn an toàn trên máy. Thử lại nhé.'**
+  String get syncRejActionFail;
+
+  /// No description provided for @syncRejContentHeader.
+  ///
+  /// In vi, this message translates to:
+  /// **'NỘI DUNG BẠN ĐÃ NHẬP'**
+  String get syncRejContentHeader;
+
+  /// No description provided for @syncRejNoText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có nội dung văn bản để hiển thị.'**
+  String get syncRejNoText;
+
+  /// No description provided for @syncRejChoose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chúng tôi không xóa chữ nào bạn đã gõ. Hãy chọn nơi giữ nội dung này.'**
+  String get syncRejChoose;
+
+  /// No description provided for @syncRejectedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi bị từ chối'**
+  String get syncRejectedTitle;
+
+  /// No description provided for @syncRejLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở được thay đổi này'**
+  String get syncRejLoadFail;
+
+  /// No description provided for @syncRejLoadFailBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung của bạn vẫn an toàn trên máy.'**
+  String get syncRejLoadFailBody;
+
+  /// No description provided for @syncKeepMine.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ bản của tôi'**
+  String get syncKeepMine;
+
+  /// No description provided for @syncCopy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép'**
+  String get syncCopy;
+
+  /// No description provided for @syncCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép nội dung'**
+  String get syncCopied;
+
+  /// No description provided for @syncStatusLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đọc được trạng thái đồng bộ'**
+  String get syncStatusLoadFail;
+
+  /// No description provided for @syncCenterTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trung tâm đồng bộ'**
+  String get syncCenterTitle;
+
+  /// No description provided for @syncSyncingBtn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đồng bộ…'**
+  String get syncSyncingBtn;
+
+  /// No description provided for @syncRecheck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra lại'**
+  String get syncRecheck;
+
+  /// No description provided for @syncWaitingSection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi đang chờ'**
+  String get syncWaitingSection;
+
+  /// No description provided for @syncWaitingNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có thay đổi nào đang chờ'**
+  String get syncWaitingNone;
+
+  /// No description provided for @syncNeedsReviewSection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần xem'**
+  String get syncNeedsReviewSection;
+
+  /// No description provided for @syncUnsyncedQueueRow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hàng đợi chưa đồng bộ'**
+  String get syncUnsyncedQueueRow;
+
+  /// No description provided for @syncKeptSafeSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ an toàn trên máy'**
+  String get syncKeptSafeSub;
+
+  /// No description provided for @syncConflictsRow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xung đột cần gộp'**
+  String get syncConflictsRow;
+
+  /// No description provided for @syncConflictsRowSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp để không mất chữ nào'**
+  String get syncConflictsRowSub;
+
+  /// No description provided for @syncRejectedRowSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thường do hết quyền sửa'**
+  String get syncRejectedRowSub;
+
+  /// No description provided for @syncOnDeviceSection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu trên máy'**
+  String get syncOnDeviceSection;
+
+  /// No description provided for @syncViewOfflineRow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem được khi ngoại tuyến'**
+  String get syncViewOfflineRow;
+
+  /// No description provided for @syncViewOfflineSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú và lịch đã lưu trên máy'**
+  String get syncViewOfflineSub;
+
+  /// No description provided for @syncNeedsNetRow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thao tác cần mạng'**
+  String get syncNeedsNetRow;
+
+  /// No description provided for @syncNeedsNetSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Biết trước việc nào làm được ngay'**
+  String get syncNeedsNetSub;
+
+  /// No description provided for @syncEntNoteLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'ghi chú'**
+  String get syncEntNoteLower;
+
+  /// No description provided for @syncEntNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get syncEntNote;
+
+  /// No description provided for @syncEntEventLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'sự kiện'**
+  String get syncEntEventLower;
+
+  /// No description provided for @syncEntEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện'**
+  String get syncEntEvent;
+
+  /// No description provided for @syncEntTaskLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'việc'**
+  String get syncEntTaskLower;
+
+  /// No description provided for @syncEntTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc'**
+  String get syncEntTask;
+
+  /// No description provided for @syncEntFolderLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'thư mục'**
+  String get syncEntFolderLower;
+
+  /// No description provided for @syncEntFolder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư mục'**
+  String get syncEntFolder;
+
+  /// No description provided for @syncEntFoldersLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'thứ tự thư mục'**
+  String get syncEntFoldersLower;
+
+  /// No description provided for @syncEntFolders.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ tự thư mục'**
+  String get syncEntFolders;
+
+  /// No description provided for @syncEntTagLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'thẻ'**
+  String get syncEntTagLower;
+
+  /// No description provided for @syncEntTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thẻ'**
+  String get syncEntTag;
+
+  /// No description provided for @syncEntTemplateLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'mẫu'**
+  String get syncEntTemplateLower;
+
+  /// No description provided for @syncEntTemplate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu'**
+  String get syncEntTemplate;
+
+  /// No description provided for @syncEntMemberLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'thành viên'**
+  String get syncEntMemberLower;
+
+  /// No description provided for @syncEntMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên'**
+  String get syncEntMember;
+
+  /// No description provided for @syncOpChange.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi'**
+  String get syncOpChange;
+
+  /// No description provided for @syncOpCreateNew.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo mới'**
+  String get syncOpCreateNew;
+
+  /// No description provided for @syncOpUpdate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cập nhật'**
+  String get syncOpUpdate;
+
+  /// No description provided for @syncOpDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa'**
+  String get syncOpDelete;
+
+  /// No description provided for @syncOpRestore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục từ thùng rác'**
+  String get syncOpRestore;
+
+  /// No description provided for @syncOpToTrash.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển vào thùng rác'**
+  String get syncOpToTrash;
+
+  /// No description provided for @syncOpDeleteForever.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa vĩnh viễn'**
+  String get syncOpDeleteForever;
+
+  /// No description provided for @syncOpReorder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp xếp lại'**
+  String get syncOpReorder;
+
+  /// No description provided for @syncOpMergeTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp vào thẻ khác'**
+  String get syncOpMergeTag;
+
+  /// No description provided for @syncOpRoleChange.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi vai trò'**
+  String get syncOpRoleChange;
+
+  /// No description provided for @syncOpRoleChangeTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi vai trò thành {role}'**
+  String syncOpRoleChangeTo(String role);
+
+  /// No description provided for @syncOpCreateNoun.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo {noun}'**
+  String syncOpCreateNoun(String noun);
+
+  /// No description provided for @syncOpEditNoun.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa {noun}'**
+  String syncOpEditNoun(String noun);
+
+  /// No description provided for @syncOpDeleteNoun.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa {noun}'**
+  String syncOpDeleteNoun(String noun);
+
+  /// No description provided for @syncHeadConflicts.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} xung đột'**
+  String syncHeadConflicts(int n);
+
+  /// No description provided for @syncHeadRejected.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} thay đổi bị từ chối'**
+  String syncHeadRejected(int n);
+
+  /// No description provided for @syncHeadBoth.
+  ///
+  /// In vi, this message translates to:
+  /// **'{c} và {r} đang chờ bạn xử lý.'**
+  String syncHeadBoth(String c, String r);
+
+  /// No description provided for @syncHeadConflictsOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'{c} đang chờ bạn xử lý.'**
+  String syncHeadConflictsOnly(String c);
+
+  /// No description provided for @syncHeadRejectedOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'{r} đang chờ bạn xem.'**
+  String syncHeadRejectedOnly(String r);
+
+  /// No description provided for @syncHeadNeedsReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có thay đổi cần xem'**
+  String get syncHeadNeedsReview;
+
+  /// No description provided for @syncHeadPending.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} thay đổi chờ gửi'**
+  String syncHeadPending(int n);
+
+  /// No description provided for @syncHeadPendingText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sẽ tự gửi khi mạng ổn. Bạn cũng có thể gửi ngay.'**
+  String get syncHeadPendingText;
+
+  /// No description provided for @syncHeadSyncingText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang gửi và nhận thay đổi. Bạn cứ dùng app bình thường.'**
+  String get syncHeadSyncingText;
+
+  /// No description provided for @syncHeadSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đồng bộ'**
+  String get syncHeadSynced;
+
+  /// No description provided for @syncHeadSyncedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi thay đổi đã lên máy chủ. Có thể tắt app yên tâm.'**
+  String get syncHeadSyncedText;
+
+  /// No description provided for @syncHeadOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đang ngoại tuyến'**
+  String get syncHeadOffline;
+
+  /// No description provided for @syncHeadOfflineWaiting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi sẽ được đồng bộ khi có mạng. Đang chờ {n} thay đổi.'**
+  String syncHeadOfflineWaiting(int n);
+
+  /// No description provided for @syncHeadOfflineNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi sẽ được đồng bộ khi có mạng. Hiện không có thay đổi nào đang chờ.'**
+  String get syncHeadOfflineNone;
+
+  /// No description provided for @syncHeadError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đồng bộ được'**
+  String get syncHeadError;
+
+  /// No description provided for @syncHeadErrorText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối được máy chủ. Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.'**
+  String get syncHeadErrorText;
+
+  /// No description provided for @syncLastNever.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đồng bộ lần nào'**
+  String get syncLastNever;
+
+  /// No description provided for @syncLastJustNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ lần cuối: vừa xong'**
+  String get syncLastJustNow;
+
+  /// No description provided for @syncLastToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'{label} hôm nay'**
+  String syncLastToday(String label);
+
+  /// No description provided for @syncLastYesterday.
+  ///
+  /// In vi, this message translates to:
+  /// **'hôm qua'**
+  String get syncLastYesterday;
+
+  /// No description provided for @syncLastSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ lần cuối: {when}'**
+  String syncLastSynced(String when);
+
+  /// No description provided for @syncPHeadNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có thay đổi chờ gửi'**
+  String get syncPHeadNone;
+
+  /// No description provided for @syncPHeadNoneReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một số thay đổi cần bạn xem ở trung tâm đồng bộ.'**
+  String get syncPHeadNoneReview;
+
+  /// No description provided for @syncPHeadAllSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đồng bộ tất cả'**
+  String get syncPHeadAllSynced;
+
+  /// No description provided for @syncPHeadAllSyncedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có thay đổi nào đang chờ.'**
+  String get syncPHeadAllSyncedText;
+
+  /// No description provided for @syncPHeadSyncingText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang gửi thay đổi lên máy chủ. Bạn cứ dùng app bình thường.'**
+  String get syncPHeadSyncingText;
+
+  /// No description provided for @syncPHeadOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} thay đổi đang chờ mạng'**
+  String syncPHeadOffline(int n);
+
+  /// No description provided for @syncPHeadOfflineText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đang ngoại tuyến. Thay đổi sẽ được đồng bộ khi có mạng.'**
+  String get syncPHeadOfflineText;
+
+  /// No description provided for @syncPHeadError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa gửi được'**
+  String get syncPHeadError;
+
+  /// No description provided for @syncPHeadErrorText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.'**
+  String get syncPHeadErrorText;
+
+  /// No description provided for @syncPHeadPendingText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sẽ tự gửi khi có mạng ổn định.'**
+  String get syncPHeadPendingText;
+
+  /// No description provided for @syncAttemptsSuffix.
+  ///
+  /// In vi, this message translates to:
+  /// **'{subtitle} · đã thử {n} lần'**
+  String syncAttemptsSuffix(String subtitle, int n);
+
+  /// No description provided for @syncChipSending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang gửi'**
+  String get syncChipSending;
+
+  /// No description provided for @syncChipError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lỗi · sẽ thử lại'**
+  String get syncChipError;
+
+  /// No description provided for @syncChipWaiting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ gửi'**
+  String get syncChipWaiting;
+
+  /// No description provided for @syncConflictIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn và đồng đội cùng sửa “{title}” khi một người ngoại tuyến. Không chữ nào bị mất — chỉ cần chọn cách gộp ở {n} chỗ trùng.'**
+  String syncConflictIntro(String title, int n);
 }
 
 class _AppLocalizationsDelegate

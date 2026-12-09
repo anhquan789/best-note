@@ -46,7 +46,7 @@ void main() {
 
   // WP-18 lát 2 + lát 3 (phần Gói, Thông báo, Chia sẻ): các nhóm này không còn chuỗi cứng, mọi chữ nằm trong ARB.
   // Cài đặt còn lại và Quyền riêng tư/Đồng bộ chuyển ở lát sau, nên chưa quét ở đây.
-  for (final dir in ['lib/features/notes', 'lib/features/calendar', 'lib/features/plans', 'lib/features/notifications', 'lib/features/links', 'lib/features/settings', 'lib/features/search', 'lib/features/trash', 'lib/features/tags', 'lib/features/folders', 'lib/features/privacy', 'lib/features/comments', 'lib/features/attachments', 'lib/features/auth']) {
+  for (final dir in ['lib/features/notes', 'lib/features/calendar', 'lib/features/plans', 'lib/features/notifications', 'lib/features/links', 'lib/features/settings', 'lib/features/search', 'lib/features/trash', 'lib/features/tags', 'lib/features/folders', 'lib/features/privacy', 'lib/features/comments', 'lib/features/attachments', 'lib/features/auth', 'lib/features/sync']) {
     final files = [for (final f in Directory(dir).listSync(recursive: true)) if (f is File && f.path.endsWith('.dart')) f];
     test('có tệp để kiểm ở $dir', () => expect(files, isNotEmpty));
     for (final f in files) {

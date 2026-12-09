@@ -8355,4 +8355,506 @@ class AppLocalizationsVi extends AppLocalizations {
   String authConsentNotIncluded(String label) {
     return '$label: không có';
   }
+
+  @override
+  String get syncConflictDoneTitle => 'Xung đột này đã được xử lý';
+
+  @override
+  String get syncConflictDoneBody => 'Không còn gì cần gộp ở đây.';
+
+  @override
+  String get syncBack => 'Quay lại';
+
+  @override
+  String get syncMergeTitle => 'Gộp thay đổi';
+
+  @override
+  String get syncConflictLabel => 'Xung đột';
+
+  @override
+  String get syncConflictLoadFail => 'Chưa mở được xung đột';
+
+  @override
+  String get syncYourChangesSafe => 'Thay đổi của bạn vẫn an toàn trên máy.';
+
+  @override
+  String get syncRetry => 'Thử lại';
+
+  @override
+  String get syncLater => 'Để sau';
+
+  @override
+  String get syncSaveMerge => 'Lưu bản gộp';
+
+  @override
+  String get syncMergedTitle => 'Đã gộp xong';
+
+  @override
+  String get syncMergedBody =>
+      'Bản gộp đã lưu trên máy và sẽ được gửi lên máy chủ khi có mạng.';
+
+  @override
+  String get syncMergeSaveFail => 'Chưa lưu được bản gộp. Thử lại nhé.';
+
+  @override
+  String get syncPillMine => 'Của bạn';
+
+  @override
+  String get syncPillTheirs => 'Của đồng đội';
+
+  @override
+  String get syncPillAuto => 'Tự gộp';
+
+  @override
+  String get syncPanelMineTitle => 'Bản của bạn';
+
+  @override
+  String get syncPanelMineSub => 'Thay đổi trên máy này';
+
+  @override
+  String get syncPanelTheirsTitle => 'Bản của đồng đội';
+
+  @override
+  String get syncPanelTheirsSub => 'Bản đã có trên máy chủ';
+
+  @override
+  String get syncKeptAll =>
+      'chỉnh sửa đều có trong bản gộp — không mất chữ nào';
+
+  @override
+  String get syncKeptSome =>
+      'chỉnh sửa trong bản gộp. Phần còn lại sẽ không có trong bản gộp.';
+
+  @override
+  String get syncReviewHint =>
+      'Bạn có thể xem lại bản của bạn và bản của đồng đội ở các tab phía trên trước khi lưu.';
+
+  @override
+  String get syncTabMerge => 'Bản gộp';
+
+  @override
+  String get syncTheirsInitial => 'Đ';
+
+  @override
+  String get syncMineInitial => 'B';
+
+  @override
+  String get syncOverlapChip => 'Trùng chỗ';
+
+  @override
+  String get syncMergePanelTitle => 'Bản gộp (sẽ lưu)';
+
+  @override
+  String get syncMergePanelSub => 'Chọn cách gộp ở các chỗ trùng';
+
+  @override
+  String get syncKeepBoth => 'Giữ cả hai';
+
+  @override
+  String get syncPendingAllSentTitle => 'Mọi thay đổi đã được gửi';
+
+  @override
+  String get syncBackToCenter => 'Về trung tâm đồng bộ';
+
+  @override
+  String get syncWaitNetwork => 'Chờ có mạng';
+
+  @override
+  String get syncSending => 'Đang gửi…';
+
+  @override
+  String get syncSyncNow => 'Đồng bộ ngay';
+
+  @override
+  String get syncPendingOfflineBanner =>
+      'Ngoại tuyến — thay đổi nằm trong hàng đợi';
+
+  @override
+  String get syncPendingOnlineBanner => 'Có mạng — tự đồng bộ';
+
+  @override
+  String get syncQueueTitle => 'Hàng đợi';
+
+  @override
+  String get syncQueueLoadFail => 'Chưa đọc được hàng đợi';
+
+  @override
+  String get syncQueueLoadFailBody =>
+      'Thay đổi của bạn vẫn an toàn trên máy. Hãy thử lại sau ít giây.';
+
+  @override
+  String get syncPendingTitle => 'Thay đổi chưa đồng bộ';
+
+  @override
+  String get syncPendingKeptNote =>
+      'Thay đổi được giữ trên máy: tắt app, hết pin hay khởi động lại máy cũng không mất.';
+
+  @override
+  String get syncDiscardTitle => 'Bỏ nội dung này?';
+
+  @override
+  String get syncDiscardBody =>
+      'Nội dung bạn đã nhập sẽ bị xóa khỏi máy này và không khôi phục được.';
+
+  @override
+  String get syncDiscard => 'Bỏ';
+
+  @override
+  String get syncCancel => 'Hủy';
+
+  @override
+  String get syncRejKeptTitle => 'Đã tạo ghi chú mới';
+
+  @override
+  String get syncRejDiscardedTitle => 'Đã bỏ thay đổi';
+
+  @override
+  String get syncRejKeptBody =>
+      'Nội dung của bạn được giữ thành ghi chú mới và sẽ được gửi lên máy chủ khi có mạng.';
+
+  @override
+  String get syncRejDiscardedBody => 'Nội dung đã được xóa khỏi máy này.';
+
+  @override
+  String get syncOpenNewNote => 'Mở ghi chú mới';
+
+  @override
+  String get syncRejDoneTitle => 'Thay đổi này đã được xử lý';
+
+  @override
+  String get syncRejDoneBody => 'Không còn gì cần làm ở đây.';
+
+  @override
+  String syncRejTitle(String title) {
+    return 'Thay đổi “$title” không được áp dụng';
+  }
+
+  @override
+  String get syncRejDefaultReason => 'Máy chủ không nhận thay đổi này.';
+
+  @override
+  String get syncRejOthersOk =>
+      'Các thay đổi khác của bạn vẫn đồng bộ bình thường.';
+
+  @override
+  String get syncRejActionFail =>
+      'Chưa thực hiện được. Nội dung của bạn vẫn an toàn trên máy. Thử lại nhé.';
+
+  @override
+  String get syncRejContentHeader => 'NỘI DUNG BẠN ĐÃ NHẬP';
+
+  @override
+  String get syncRejNoText => 'Không có nội dung văn bản để hiển thị.';
+
+  @override
+  String get syncRejChoose =>
+      'Chúng tôi không xóa chữ nào bạn đã gõ. Hãy chọn nơi giữ nội dung này.';
+
+  @override
+  String get syncRejectedTitle => 'Thay đổi bị từ chối';
+
+  @override
+  String get syncRejLoadFail => 'Chưa mở được thay đổi này';
+
+  @override
+  String get syncRejLoadFailBody => 'Nội dung của bạn vẫn an toàn trên máy.';
+
+  @override
+  String get syncKeepMine => 'Giữ bản của tôi';
+
+  @override
+  String get syncCopy => 'Sao chép';
+
+  @override
+  String get syncCopied => 'Đã sao chép nội dung';
+
+  @override
+  String get syncStatusLoadFail => 'Chưa đọc được trạng thái đồng bộ';
+
+  @override
+  String get syncCenterTitle => 'Trung tâm đồng bộ';
+
+  @override
+  String get syncSyncingBtn => 'Đang đồng bộ…';
+
+  @override
+  String get syncRecheck => 'Kiểm tra lại';
+
+  @override
+  String get syncWaitingSection => 'Thay đổi đang chờ';
+
+  @override
+  String get syncWaitingNone => 'Không có thay đổi nào đang chờ';
+
+  @override
+  String get syncNeedsReviewSection => 'Cần xem';
+
+  @override
+  String get syncUnsyncedQueueRow => 'Hàng đợi chưa đồng bộ';
+
+  @override
+  String get syncKeptSafeSub => 'Giữ an toàn trên máy';
+
+  @override
+  String get syncConflictsRow => 'Xung đột cần gộp';
+
+  @override
+  String get syncConflictsRowSub => 'Gộp để không mất chữ nào';
+
+  @override
+  String get syncRejectedRowSub => 'Thường do hết quyền sửa';
+
+  @override
+  String get syncOnDeviceSection => 'Dữ liệu trên máy';
+
+  @override
+  String get syncViewOfflineRow => 'Xem được khi ngoại tuyến';
+
+  @override
+  String get syncViewOfflineSub => 'Ghi chú và lịch đã lưu trên máy';
+
+  @override
+  String get syncNeedsNetRow => 'Thao tác cần mạng';
+
+  @override
+  String get syncNeedsNetSub => 'Biết trước việc nào làm được ngay';
+
+  @override
+  String get syncEntNoteLower => 'ghi chú';
+
+  @override
+  String get syncEntNote => 'Ghi chú';
+
+  @override
+  String get syncEntEventLower => 'sự kiện';
+
+  @override
+  String get syncEntEvent => 'Sự kiện';
+
+  @override
+  String get syncEntTaskLower => 'việc';
+
+  @override
+  String get syncEntTask => 'Việc';
+
+  @override
+  String get syncEntFolderLower => 'thư mục';
+
+  @override
+  String get syncEntFolder => 'Thư mục';
+
+  @override
+  String get syncEntFoldersLower => 'thứ tự thư mục';
+
+  @override
+  String get syncEntFolders => 'Thứ tự thư mục';
+
+  @override
+  String get syncEntTagLower => 'thẻ';
+
+  @override
+  String get syncEntTag => 'Thẻ';
+
+  @override
+  String get syncEntTemplateLower => 'mẫu';
+
+  @override
+  String get syncEntTemplate => 'Mẫu';
+
+  @override
+  String get syncEntMemberLower => 'thành viên';
+
+  @override
+  String get syncEntMember => 'Thành viên';
+
+  @override
+  String get syncOpChange => 'Thay đổi';
+
+  @override
+  String get syncOpCreateNew => 'Tạo mới';
+
+  @override
+  String get syncOpUpdate => 'Cập nhật';
+
+  @override
+  String get syncOpDelete => 'Xóa';
+
+  @override
+  String get syncOpRestore => 'Khôi phục từ thùng rác';
+
+  @override
+  String get syncOpToTrash => 'Chuyển vào thùng rác';
+
+  @override
+  String get syncOpDeleteForever => 'Xóa vĩnh viễn';
+
+  @override
+  String get syncOpReorder => 'Sắp xếp lại';
+
+  @override
+  String get syncOpMergeTag => 'Gộp vào thẻ khác';
+
+  @override
+  String get syncOpRoleChange => 'Đổi vai trò';
+
+  @override
+  String syncOpRoleChangeTo(String role) {
+    return 'Đổi vai trò thành $role';
+  }
+
+  @override
+  String syncOpCreateNoun(String noun) {
+    return 'Tạo $noun';
+  }
+
+  @override
+  String syncOpEditNoun(String noun) {
+    return 'Sửa $noun';
+  }
+
+  @override
+  String syncOpDeleteNoun(String noun) {
+    return 'Xóa $noun';
+  }
+
+  @override
+  String syncHeadConflicts(int n) {
+    return '$n xung đột';
+  }
+
+  @override
+  String syncHeadRejected(int n) {
+    return '$n thay đổi bị từ chối';
+  }
+
+  @override
+  String syncHeadBoth(String c, String r) {
+    return '$c và $r đang chờ bạn xử lý.';
+  }
+
+  @override
+  String syncHeadConflictsOnly(String c) {
+    return '$c đang chờ bạn xử lý.';
+  }
+
+  @override
+  String syncHeadRejectedOnly(String r) {
+    return '$r đang chờ bạn xem.';
+  }
+
+  @override
+  String get syncHeadNeedsReview => 'Có thay đổi cần xem';
+
+  @override
+  String syncHeadPending(int n) {
+    return '$n thay đổi chờ gửi';
+  }
+
+  @override
+  String get syncHeadPendingText =>
+      'Sẽ tự gửi khi mạng ổn. Bạn cũng có thể gửi ngay.';
+
+  @override
+  String get syncHeadSyncingText =>
+      'Đang gửi và nhận thay đổi. Bạn cứ dùng app bình thường.';
+
+  @override
+  String get syncHeadSynced => 'Đã đồng bộ';
+
+  @override
+  String get syncHeadSyncedText =>
+      'Mọi thay đổi đã lên máy chủ. Có thể tắt app yên tâm.';
+
+  @override
+  String get syncHeadOffline => 'Bạn đang ngoại tuyến';
+
+  @override
+  String syncHeadOfflineWaiting(int n) {
+    return 'Thay đổi sẽ được đồng bộ khi có mạng. Đang chờ $n thay đổi.';
+  }
+
+  @override
+  String get syncHeadOfflineNone =>
+      'Thay đổi sẽ được đồng bộ khi có mạng. Hiện không có thay đổi nào đang chờ.';
+
+  @override
+  String get syncHeadError => 'Chưa đồng bộ được';
+
+  @override
+  String get syncHeadErrorText =>
+      'Chưa kết nối được máy chủ. Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.';
+
+  @override
+  String get syncLastNever => 'Chưa đồng bộ lần nào';
+
+  @override
+  String get syncLastJustNow => 'Đồng bộ lần cuối: vừa xong';
+
+  @override
+  String syncLastToday(String label) {
+    return '$label hôm nay';
+  }
+
+  @override
+  String get syncLastYesterday => 'hôm qua';
+
+  @override
+  String syncLastSynced(String when) {
+    return 'Đồng bộ lần cuối: $when';
+  }
+
+  @override
+  String get syncPHeadNone => 'Không có thay đổi chờ gửi';
+
+  @override
+  String get syncPHeadNoneReview =>
+      'Một số thay đổi cần bạn xem ở trung tâm đồng bộ.';
+
+  @override
+  String get syncPHeadAllSynced => 'Đã đồng bộ tất cả';
+
+  @override
+  String get syncPHeadAllSyncedText => 'Không có thay đổi nào đang chờ.';
+
+  @override
+  String get syncPHeadSyncingText =>
+      'Đang gửi thay đổi lên máy chủ. Bạn cứ dùng app bình thường.';
+
+  @override
+  String syncPHeadOffline(int n) {
+    return '$n thay đổi đang chờ mạng';
+  }
+
+  @override
+  String get syncPHeadOfflineText =>
+      'Bạn đang ngoại tuyến. Thay đổi sẽ được đồng bộ khi có mạng.';
+
+  @override
+  String get syncPHeadError => 'Chưa gửi được';
+
+  @override
+  String get syncPHeadErrorText =>
+      'Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.';
+
+  @override
+  String get syncPHeadPendingText => 'Sẽ tự gửi khi có mạng ổn định.';
+
+  @override
+  String syncAttemptsSuffix(String subtitle, int n) {
+    return '$subtitle · đã thử $n lần';
+  }
+
+  @override
+  String get syncChipSending => 'Đang gửi';
+
+  @override
+  String get syncChipError => 'Lỗi · sẽ thử lại';
+
+  @override
+  String get syncChipWaiting => 'Chờ gửi';
+
+  @override
+  String syncConflictIntro(String title, int n) {
+    return 'Bạn và đồng đội cùng sửa “$title” khi một người ngoại tuyến. Không chữ nào bị mất — chỉ cần chọn cách gộp ở $n chỗ trùng.';
+  }
 }
