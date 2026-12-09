@@ -277,8 +277,14 @@ void main() {
       await settle(tester);
       final url = tester.widget<Text>(find.byKey(const Key('share-url'))).data!;
       expect(url, startsWith('https://$host/e/'));
-      expect(url.toLowerCase(), isNot(contains('hop')));
-      expect(url, isNot(contains('e1')));
+      // Mã là chuỗi ngẫu nhiên nên so chuỗi con ('e1', 'hop') thỉnh thoảng trùng ngẫu nhiên; kiểm theo cấu trúc:
+      // đường dẫn đúng hai đoạn /e/<mã>, mã không phải id sự kiện, không có truy vấn hay mảnh mang tiêu đề.
+      final uri = Uri.parse(url);
+      expect(uri.pathSegments.length, 2);
+      expect(uri.pathSegments[1], isNot('e1'));
+      expect(uri.pathSegments[1], matches(RegExp(r'^[A-Za-z0-9_-]{22,}$')), reason: 'mã là chuỗi ngẫu nhiên đủ dài, không phải tiêu đề hay id');
+      expect(uri.hasQuery || uri.hasFragment, isFalse);
+      expect(Uri.decodeFull(url).toLowerCase(), isNot(contains('họp')));
       await tester.tap(find.byKey(const Key('share-copy')));
       await tester.pump();
       expect(lastCopied, url);
