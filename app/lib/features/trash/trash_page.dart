@@ -120,40 +120,46 @@ class TrashPage extends ConsumerWidget {
       if (ok && context.mounted) await _run(context, notifier.purgeAll);
     }
 
-    final Widget body = trash.when(
+    final List<Widget> body = trash.when(
       skipLoadingOnRefresh: false,
-      loading: () => const NotesSkeleton(),
-      error: (e, _) => StateBlock(
+      loading: () => const [SliverToBoxAdapter(child: NotesSkeleton())],
+      error: (e, _) => [SliverToBoxAdapter(child: StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: context.l10n.trashErrorTitle,
         text: e is TrashException ? context.l10n.errMsg(e.message) : context.l10n.trashErrorText,
         actions: [PillButton(label: context.l10n.trashRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(trashProvider))],
-      ),
+      ))],
       data: (all) {
         final list = all.where((n) => !n.isExpired(now)).toList();
         if (list.isEmpty) {
-          return StateBlock(
+          return [SliverToBoxAdapter(child: StateBlock(
             art: const ToneArt(icon: 'trash', tone: NoteTone.neutral),
             title: context.l10n.trashEmptyTitle,
             text: context.l10n.trashEmptyText,
             actions: [PillButton(label: context.l10n.trashEmptyAction, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/notes'))],
-          );
+          ))];
         }
-        return Column(children: [
-          for (final n in list)
-            _TrashCard(
-              note: n,
-              folderName: folderNames[n.folderId] ?? '',
-              folderGone: folderGone(n.folderId, folderNames),
-              now: now,
-              canRestore: role.canEdit,
-              canPurge: role.canAdmin,
-              offline: offline,
-              onRestore: () => restore([n]),
-              onPurge: () => purge(n),
-            ),
+        return [
+          SliverList.builder(
+            itemCount: list.length,
+            itemBuilder: (context, i) {
+              final n = list[i];
+              return _TrashCard(
+                note: n,
+                folderName: folderNames[n.folderId] ?? '',
+                folderGone: folderGone(n.folderId, folderNames),
+                now: now,
+                canRestore: role.canEdit,
+                canPurge: role.canAdmin,
+                offline: offline,
+                onRestore: () => restore([n]),
+                onPurge: () => purge(n),
+              );
+            },
+          ),
           if (role.canAdmin)
-            Semantics(
+            SliverToBoxAdapter(
+              child: Semantics(
               button: true,
               label: context.l10n.trashEmptyAll,
               child: GestureDetector(
@@ -170,8 +176,8 @@ class TrashPage extends ConsumerWidget {
                   ),
                 ),
               ),
-            ),
-        ]);
+            )),
+        ];
       },
     );
 
@@ -210,15 +216,17 @@ class TrashPage extends ConsumerWidget {
           ),
           if (offline) _Banner(icon: 'cloud_off', text: context.l10n.trashOffline, tone: NoteTone.warn),
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: AppTokens.s8),
-              child: Column(children: [
-                _Banner(icon: 'trash', text: context.l10n.trashRetention, tone: NoteTone.info),
-                if (!role.canEdit) _Banner(icon: 'info', text: context.l10n.trashViewOnly, tone: NoteTone.neutral),
-                const SizedBox(height: AppTokens.s2),
-                body,
-              ]),
-            ),
+            child: CustomScrollView(slivers: [
+              SliverToBoxAdapter(
+                child: Column(children: [
+                  _Banner(icon: 'trash', text: context.l10n.trashRetention, tone: NoteTone.info),
+                  if (!role.canEdit) _Banner(icon: 'info', text: context.l10n.trashViewOnly, tone: NoteTone.neutral),
+                  const SizedBox(height: AppTokens.s2),
+                ]),
+              ),
+              ...body,
+              const SliverToBoxAdapter(child: SizedBox(height: AppTokens.s8)),
+            ]),
           ),
         ]),
       ),

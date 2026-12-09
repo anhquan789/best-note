@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/widgets/card_segment.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
@@ -58,24 +59,24 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final notes = ref.watch(notesProvider);
     final q = _ctrl.text;
 
-    Widget body;
+    List<Widget> body;
     if (widget.noAccess) {
-      body = StateBlock(
+      body = [SliverToBoxAdapter(child: StateBlock(
         art: ToneArt(icon: 'lock', tone: NoteTone.danger),
         title: context.l10n.searchNoPermTitle,
         text: context.l10n.searchNoPermText,
-      );
+      ))];
     } else {
       body = notes.when(
         skipLoadingOnRefresh: false,
-        loading: () => const NotesSkeleton(),
-        error: (e, _) => StateBlock(
+        loading: () => const [SliverToBoxAdapter(child: NotesSkeleton())],
+        error: (e, _) => [SliverToBoxAdapter(child: StateBlock(
           art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
           title: context.l10n.searchErrorTitle,
           text: e is NotesLoadException ? context.l10n.errMsg(e.message) : context.l10n.searchErrorText,
           actions: [PillButton(label: context.l10n.searchRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
-        ),
-        data: (snap) => _events ? _eventsTab() : _notesTab(t, snap, q),
+        ))],
+        data: (snap) => _events ? [SliverToBoxAdapter(child: _eventsTab())] : _notesTab(t, snap, q),
       );
     }
 
@@ -89,7 +90,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           _SearchField(controller: _ctrl, onSubmit: (v) => ref.read(recentSearchesProvider.notifier).add(v)),
           if (offline) const _OfflineHint(),
           if (tabsVisible) _Tabs(events: _events, onChanged: (v) => setState(() => _events = v)),
-          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.only(bottom: AppTokens.s8), child: body)),
+          Expanded(child: CustomScrollView(slivers: [...body, const SliverToBoxAdapter(child: SizedBox(height: AppTokens.s8))])),
         ]),
       ),
     );
@@ -101,46 +102,51 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         text: context.l10n.searchEventsSoonText,
       );
 
-  Widget _notesTab(AppTokens t, NotesSnapshot snap, String q) {
+  /// Kết quả dựng lười (5.000 ghi chú vẫn mở nhanh): phần đầu là một ô, danh sách là SliverList.builder.
+  List<Widget> _notesTab(AppTokens t, NotesSnapshot snap, String q) {
     final tags = ref.watch(tagsProvider).asData?.value ?? const <Tag>[];
     final hits = searchNotes(snap.notes, q, folder: _folder, tag: _tag, tagNames: {for (final t in tags) t.id: t.name});
     final recents = ref.watch(recentSearchesProvider);
     final folders = ref.watch(foldersProvider).asData?.value ?? const <Folder>[];
     final folderNames = {for (final f in folders) f.id: f.name};
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _Filters(
-        folders: folders,
-        tags: tags,
-        folder: _folder,
-        tag: _tag,
-        onFolder: (id) => setState(() => _folder = _folder == id ? '' : id),
-        onTag: (id) => setState(() => _tag = _tag == id ? '' : id),
+    return [
+      SliverToBoxAdapter(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _Filters(
+            folders: folders,
+            tags: tags,
+            folder: _folder,
+            tag: _tag,
+            onFolder: (id) => setState(() => _folder = _folder == id ? '' : id),
+            onTag: (id) => setState(() => _tag = _tag == id ? '' : id),
+          ),
+          if (q.trim().isEmpty && recents.isNotEmpty) _Recents(items: recents, onPick: (s) => _ctrl.text = s, onClear: () => ref.read(recentSearchesProvider.notifier).clear()),
+          if (hits.isEmpty)
+            StateBlock(
+              art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
+              title: q.trim().isEmpty ? context.l10n.searchEmptyAllTitle : context.l10n.searchNoResultTitle(q.trim()),
+              text: q.trim().isEmpty ? context.l10n.searchEmptyAllText : context.l10n.searchNoResultText,
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s2),
+              child: Text(q.trim().isEmpty ? context.l10n.searchAllNotes : context.l10n.searchResultCount(hits.length), style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)),
+            ),
+        ]),
       ),
-      if (q.trim().isEmpty && recents.isNotEmpty) _Recents(items: recents, onPick: (s) => _ctrl.text = s, onClear: () => ref.read(recentSearchesProvider.notifier).clear()),
-      if (hits.isEmpty)
-        StateBlock(
-          art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
-          title: q.trim().isEmpty ? context.l10n.searchEmptyAllTitle : context.l10n.searchNoResultTitle(q.trim()),
-          text: q.trim().isEmpty ? context.l10n.searchEmptyAllText : context.l10n.searchNoResultText,
-        )
-      else ...[
-        Padding(
-          padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s2),
-          child: Text(q.trim().isEmpty ? context.l10n.searchAllNotes : context.l10n.searchResultCount(hits.length), style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)),
-        ),
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-          decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
-          clipBehavior: Clip.antiAlias,
-          child: Column(children: [
-            for (var i = 0; i < hits.length; i++) ...[
+      if (hits.isNotEmpty)
+        SliverList.builder(
+          itemCount: hits.length,
+          itemBuilder: (context, i) => CardSegment(
+            first: i == 0,
+            last: i == hits.length - 1,
+            child: Column(children: [
               if (i > 0) Divider(height: 1, color: t.line),
               _HitRow(hit: hits[i], folderName: folderNames[hits[i].note.folderId] ?? '', onTap: () => context.push('/notes/edit/${hits[i].note.id}')),
-            ],
-          ]),
+            ]),
+          ),
         ),
-      ],
-    ]);
+    ];
   }
 }
 
