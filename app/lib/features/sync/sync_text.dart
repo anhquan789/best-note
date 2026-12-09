@@ -5,6 +5,8 @@ import '../../core/utils/note_time.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/db/outbox_op.dart';
 import '../../data/sync/sync_coordinator.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/role_l10n.dart';
 
 /// Một thao tác chờ gửi, mô tả cho người dùng (không lộ id hay JSON).
 class SyncItem {
@@ -23,22 +25,22 @@ Map<String, Object?> _body(String payload) {
 }
 
 // (biểu tượng, sắc thái, danh từ thường, tên chung)
-const _entities = <String, (String, NoteTone, String, String)>{
-  'note': ('note', NoteTone.info, 'ghi chú', 'Ghi chú'),
-  'event': ('calendar', NoteTone.warn, 'sự kiện', 'Sự kiện'),
-  'task': ('checklist', NoteTone.ok, 'việc', 'Việc'),
-  'folder': ('folder', NoteTone.neutral, 'thư mục', 'Thư mục'),
-  'folders': ('folder', NoteTone.neutral, 'thứ tự thư mục', 'Thứ tự thư mục'),
-  'tag': ('tag', NoteTone.neutral, 'thẻ', 'Thẻ'),
-  'template': ('star', NoteTone.neutral, 'mẫu', 'Mẫu'),
-  'member': ('users', NoteTone.info, 'thành viên', 'Thành viên'),
-};
+Map<String, (String, NoteTone, String, String)> _entities(AppLocalizations l) => {
+      'note': ('note', NoteTone.info, l.syncEntNoteLower, l.syncEntNote),
+      'event': ('calendar', NoteTone.warn, l.syncEntEventLower, l.syncEntEvent),
+      'task': ('checklist', NoteTone.ok, l.syncEntTaskLower, l.syncEntTask),
+      'folder': ('folder', NoteTone.neutral, l.syncEntFolderLower, l.syncEntFolder),
+      'folders': ('folder', NoteTone.neutral, l.syncEntFoldersLower, l.syncEntFolders),
+      'tag': ('tag', NoteTone.neutral, l.syncEntTagLower, l.syncEntTag),
+      'template': ('star', NoteTone.neutral, l.syncEntTemplateLower, l.syncEntTemplate),
+      'member': ('users', NoteTone.info, l.syncEntMemberLower, l.syncEntMember),
+    };
 
-SyncItem describeOp(OutboxOp op) {
+SyncItem describeOp(AppLocalizations l, OutboxOp op) {
   final body = _body(op.payload);
-  final known = _entities[op.entity];
+  final known = _entities(l)[op.entity];
   if (known == null) {
-    return SyncItem(icon: 'info', tone: NoteTone.neutral, title: 'Thay đổi', subtitle: switch (op.kind) { OutboxKind.create => 'Tạo mới', OutboxKind.update => 'Cập nhật', OutboxKind.delete => 'Xóa' });
+    return SyncItem(icon: 'info', tone: NoteTone.neutral, title: l.syncOpChange, subtitle: switch (op.kind) { OutboxKind.create => l.syncOpCreateNew, OutboxKind.update => l.syncOpUpdate, OutboxKind.delete => l.syncOpDelete });
   }
   final (icon, tone, noun, general) = known;
   final raw = body['title'] ?? body['name'];
@@ -49,20 +51,20 @@ SyncItem describeOp(OutboxOp op) {
   var outIcon = icon;
   var outTone = tone;
   if (op.entity == 'note' && op.kind == OutboxKind.update && body.containsKey('deletedAt')) {
-    subtitle = body['deletedAt'] == null ? 'Khôi phục từ thùng rác' : 'Chuyển vào thùng rác';
+    subtitle = body['deletedAt'] == null ? l.syncOpRestore : l.syncOpToTrash;
   } else if (op.entity == 'note' && op.kind == OutboxKind.delete) {
-    subtitle = 'Xóa vĩnh viễn';
+    subtitle = l.syncOpDeleteForever;
     outIcon = 'trash';
     outTone = NoteTone.neutral;
   } else if (op.entity == 'folders') {
-    subtitle = 'Sắp xếp lại';
+    subtitle = l.syncOpReorder;
   } else if (op.entity == 'tag' && op.kind == OutboxKind.delete && body.containsKey('mergeInto')) {
-    subtitle = 'Gộp vào thẻ khác';
+    subtitle = l.syncOpMergeTag;
   } else if (op.entity == 'member') {
     final role = WorkspaceRole.values.where((r) => r.name == body['role']).firstOrNull;
-    subtitle = role == null ? 'Đổi vai trò' : 'Đổi vai trò thành ${role.label}';
+    subtitle = role == null ? l.syncOpRoleChange : l.syncOpRoleChangeTo(l.roleName(role));
   } else {
-    subtitle = switch (op.kind) { OutboxKind.create => 'Tạo $noun', OutboxKind.update => 'Sửa $noun', OutboxKind.delete => 'Xóa $noun' };
+    subtitle = switch (op.kind) { OutboxKind.create => l.syncOpCreateNoun(noun), OutboxKind.update => l.syncOpEditNoun(noun), OutboxKind.delete => l.syncOpDeleteNoun(noun) };
   }
   return SyncItem(icon: outIcon, tone: outTone, title: title, subtitle: subtitle);
 }
@@ -73,49 +75,49 @@ class SyncHeadline {
 }
 
 /// Tiêu đề và lời giải thích của trung tâm đồng bộ theo trạng thái.
-SyncHeadline syncHeadline(SyncStatus s) {
+SyncHeadline syncHeadline(AppLocalizations l, SyncStatus s) {
   switch (s.mode) {
     case SyncMode.pending:
       if (s.pending == 0 && (s.conflicts > 0 || s.rejected > 0)) {
-        final c = '${s.conflicts} xung đột', r = '${s.rejected} thay đổi bị từ chối';
-        final text = s.conflicts > 0 && s.rejected > 0 ? '$c và $r đang chờ bạn xử lý.' : (s.conflicts > 0 ? '$c đang chờ bạn xử lý.' : '$r đang chờ bạn xem.');
-        return SyncHeadline('Có thay đổi cần xem', text);
+        final c = l.syncHeadConflicts(s.conflicts), r = l.syncHeadRejected(s.rejected);
+        final text = s.conflicts > 0 && s.rejected > 0 ? l.syncHeadBoth(c, r) : (s.conflicts > 0 ? l.syncHeadConflictsOnly(c) : l.syncHeadRejectedOnly(r));
+        return SyncHeadline(l.syncHeadNeedsReview, text);
       }
-      return SyncHeadline('${s.pending} thay đổi chờ gửi', 'Sẽ tự gửi khi mạng ổn. Bạn cũng có thể gửi ngay.');
+      return SyncHeadline(l.syncHeadPending(s.pending), l.syncHeadPendingText);
     case SyncMode.syncing:
-      return const SyncHeadline('Đang đồng bộ…', 'Đang gửi và nhận thay đổi. Bạn cứ dùng app bình thường.');
+      return SyncHeadline(l.syncSyncingBtn, l.syncHeadSyncingText);
     case SyncMode.synced:
-      return const SyncHeadline('Đã đồng bộ', 'Mọi thay đổi đã lên máy chủ. Có thể tắt app yên tâm.');
+      return SyncHeadline(l.syncHeadSynced, l.syncHeadSyncedText);
     case SyncMode.offline:
-      return SyncHeadline('Bạn đang ngoại tuyến', 'Thay đổi sẽ được đồng bộ khi có mạng. ${s.pending > 0 ? 'Đang chờ ${s.pending} thay đổi.' : 'Hiện không có thay đổi nào đang chờ.'}');
+      return SyncHeadline(l.syncHeadOffline, s.pending > 0 ? l.syncHeadOfflineWaiting(s.pending) : l.syncHeadOfflineNone);
     case SyncMode.error:
-      return const SyncHeadline('Chưa đồng bộ được', 'Chưa kết nối được máy chủ. Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.');
+      return SyncHeadline(l.syncHeadError, l.syncHeadErrorText);
   }
 }
 
 /// "Đồng bộ lần cuối: ..." theo giờ của người xem.
-String formatLastSynced(DateTime? at, DateTime now, String tz) {
-  if (at == null) return 'Chưa đồng bộ lần nào';
-  if (now.difference(at) < const Duration(minutes: 1)) return 'Đồng bộ lần cuối: vừa xong';
+String formatLastSynced(AppLocalizations l, DateTime? at, DateTime now, String tz) {
+  if (at == null) return l.syncLastNever;
+  if (now.difference(at) < const Duration(minutes: 1)) return l.syncLastJustNow;
   final label = formatNoteTime(at, now, tz);
-  final text = RegExp(r'^\d\d:\d\d$').hasMatch(label) ? '$label hôm nay' : (label == 'Hôm qua' ? 'hôm qua' : label);
-  return 'Đồng bộ lần cuối: $text';
+  final text = RegExp(r'^\d\d:\d\d$').hasMatch(label) ? l.syncLastToday(label) : (label == noteTimeYesterday ? l.syncLastYesterday : label);
+  return l.syncLastSynced(text);
 }
 
 /// Tiêu đề và lời giải thích của màn "Thay đổi chưa đồng bộ" (chi tiết hàng đợi).
-SyncHeadline pendingHeadline(SyncStatus s) {
+SyncHeadline pendingHeadline(AppLocalizations l, SyncStatus s) {
   if (s.pending == 0) {
     return s.conflicts + s.rejected > 0
-        ? const SyncHeadline('Không có thay đổi chờ gửi', 'Một số thay đổi cần bạn xem ở trung tâm đồng bộ.')
-        : const SyncHeadline('Đã đồng bộ tất cả', 'Không có thay đổi nào đang chờ.');
+        ? SyncHeadline(l.syncPHeadNone, l.syncPHeadNoneReview)
+        : SyncHeadline(l.syncPHeadAllSynced, l.syncPHeadAllSyncedText);
   }
   return switch (s.mode) {
-    SyncMode.syncing => const SyncHeadline('Đang gửi…', 'Đang gửi thay đổi lên máy chủ. Bạn cứ dùng app bình thường.'),
-    SyncMode.offline => SyncHeadline('${s.pending} thay đổi đang chờ mạng', 'Bạn đang ngoại tuyến. Thay đổi sẽ được đồng bộ khi có mạng.'),
-    SyncMode.error => const SyncHeadline('Chưa gửi được', 'Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.'),
-    _ => SyncHeadline('${s.pending} thay đổi chờ gửi', 'Sẽ tự gửi khi có mạng ổn định.'),
+    SyncMode.syncing => SyncHeadline(l.syncSending, l.syncPHeadSyncingText),
+    SyncMode.offline => SyncHeadline(l.syncPHeadOffline(s.pending), l.syncPHeadOfflineText),
+    SyncMode.error => SyncHeadline(l.syncPHeadError, l.syncPHeadErrorText),
+    _ => SyncHeadline(l.syncHeadPending(s.pending), l.syncPHeadPendingText),
   };
 }
 
 /// Mô tả thao tác kèm số lần đã thử gửi (nếu có).
-String pendingItemSubtitle(String subtitle, int attempts) => attempts > 0 ? '$subtitle · đã thử $attempts lần' : subtitle;
+String pendingItemSubtitle(AppLocalizations l, String subtitle, int attempts) => attempts > 0 ? l.syncAttemptsSuffix(subtitle, attempts) : subtitle;

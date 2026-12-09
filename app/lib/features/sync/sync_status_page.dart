@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/tokens.dart';
@@ -36,9 +37,9 @@ class SyncStatusPage extends ConsumerWidget {
       loading: () => const KeyedSubtree(key: ValueKey('sync-loading'), child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: 'Chưa đọc được trạng thái đồng bộ',
-        text: 'Thay đổi của bạn vẫn an toàn trên máy. Hãy thử lại sau ít giây.',
-        actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(syncStatusProvider))],
+        title: context.l10n.syncStatusLoadFail,
+        text: context.l10n.syncQueueLoadFailBody,
+        actions: [PillButton(label: context.l10n.syncRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(syncStatusProvider))],
       ),
       data: (s) => _Content(
         status: s,
@@ -67,14 +68,14 @@ class SyncStatusPage extends ConsumerWidget {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: 'Quay lại',
+                label: context.l10n.syncBack,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text('Trung tâm đồng bộ', style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.syncCenterTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
             ]),
           ),
           Expanded(child: SingleChildScrollView(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: body)))),
@@ -97,7 +98,7 @@ class _Content extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final mode = status.mode;
-    final head = syncHeadline(status);
+    final head = syncHeadline(context.l10n, status);
     final (modeColor, icon, progress) = switch (mode) {
       SyncMode.pending => (t.warn, 'cloud', .25),
       SyncMode.syncing => (t.info, 'cloud_sync', .5),
@@ -106,11 +107,11 @@ class _Content extends StatelessWidget {
       SyncMode.error => (t.danger, 'alert', 1.0),
     };
     final action = switch (mode) {
-      SyncMode.pending => PillButton(label: 'Đồng bộ ngay', leading: 'refresh', onTap: onSync),
-      SyncMode.syncing => const PillButton(label: 'Đang đồng bộ…', kind: BtnKind.outline),
-      SyncMode.synced => PillButton(label: 'Kiểm tra lại', kind: BtnKind.tonal, leading: 'refresh', onTap: onSync),
-      SyncMode.offline => const PillButton(label: 'Chờ có mạng', kind: BtnKind.outline, leading: 'cloud_off'),
-      SyncMode.error => PillButton(label: 'Thử lại', leading: 'refresh', onTap: onSync),
+      SyncMode.pending => PillButton(label: context.l10n.syncSyncNow, leading: 'refresh', onTap: onSync),
+      SyncMode.syncing => PillButton(label: context.l10n.syncSyncingBtn, kind: BtnKind.outline),
+      SyncMode.synced => PillButton(label: context.l10n.syncRecheck, kind: BtnKind.tonal, leading: 'refresh', onTap: onSync),
+      SyncMode.offline => PillButton(label: context.l10n.syncWaitNetwork, kind: BtnKind.outline, leading: 'cloud_off'),
+      SyncMode.error => PillButton(label: context.l10n.syncRetry, leading: 'refresh', onTap: onSync),
     };
     return Column(children: [
       const SizedBox(height: AppTokens.s4),
@@ -125,25 +126,25 @@ class _Content extends StatelessWidget {
         ]),
       ),
       Padding(padding: const EdgeInsets.all(AppTokens.s4), child: action),
-      SyncSectionHeader('Thay đổi đang chờ'),
+      SyncSectionHeader(context.l10n.syncWaitingSection),
       SyncGroup(children: [
         if (queue.isEmpty)
-          SyncRow(icon: 'check', tone: NoteTone.ok, title: 'Không có thay đổi nào đang chờ', subtitle: '', trailing: null)
+          SyncRow(icon: 'check', tone: NoteTone.ok, title: context.l10n.syncWaitingNone, subtitle: '', trailing: null)
         else
           for (final op in queue) SyncQueueRow(op: op, mode: mode),
       ]),
-      SyncSectionHeader('Cần xem'),
+      SyncSectionHeader(context.l10n.syncNeedsReviewSection),
       SyncGroup(children: [
-        SyncRow(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: 'Hàng đợi chưa đồng bộ', subtitle: 'Giữ an toàn trên máy', trailing: SyncCount(status.pending, NoteTone.warn), onTap: () => context.push('/notes/sync/pending')),
-        SyncRow(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: 'Xung đột cần gộp', subtitle: 'Gộp để không mất chữ nào', trailing: SyncCount(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
-        SyncRow(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: 'Thay đổi bị từ chối', subtitle: 'Thường do hết quyền sửa', trailing: SyncCount(status.rejected, NoteTone.danger), onTap: status.rejected > 0 ? onOpenRejected : null),
+        SyncRow(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: context.l10n.syncUnsyncedQueueRow, subtitle: context.l10n.syncKeptSafeSub, trailing: SyncCount(status.pending, NoteTone.warn), onTap: () => context.push('/notes/sync/pending')),
+        SyncRow(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: context.l10n.syncConflictsRow, subtitle: context.l10n.syncConflictsRowSub, trailing: SyncCount(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
+        SyncRow(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: context.l10n.syncRejectedTitle, subtitle: context.l10n.syncRejectedRowSub, trailing: SyncCount(status.rejected, NoteTone.danger), onTap: status.rejected > 0 ? onOpenRejected : null),
       ]),
-      SyncSectionHeader('Dữ liệu trên máy'),
-      const SyncGroup(children: [
-        SyncRow(icon: 'cloud', tone: NoteTone.ok, title: 'Xem được khi ngoại tuyến', subtitle: 'Ghi chú và lịch đã lưu trên máy', trailing: null),
-        SyncRow(icon: 'cloud_off', tone: NoteTone.neutral, title: 'Thao tác cần mạng', subtitle: 'Biết trước việc nào làm được ngay', trailing: null),
+      SyncSectionHeader(context.l10n.syncOnDeviceSection),
+      SyncGroup(children: [
+        SyncRow(icon: 'cloud', tone: NoteTone.ok, title: context.l10n.syncViewOfflineRow, subtitle: context.l10n.syncViewOfflineSub, trailing: null),
+        SyncRow(icon: 'cloud_off', tone: NoteTone.neutral, title: context.l10n.syncNeedsNetRow, subtitle: context.l10n.syncNeedsNetSub, trailing: null),
       ]),
-      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s8), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(status.lastSyncedAt, now, tz), style: ts(t.ink3, 12)))),
+      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s8), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(context.l10n, status.lastSyncedAt, now, tz), style: ts(t.ink3, 12)))),
     ]);
   }
 }

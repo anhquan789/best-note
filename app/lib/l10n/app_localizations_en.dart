@@ -8621,4 +8621,552 @@ class AppLocalizationsEn extends AppLocalizations {
   String authConsentNotIncluded(String label) {
     return '$label: not included';
   }
+
+  @override
+  String get syncConflictDoneTitle => 'This conflict has been handled';
+
+  @override
+  String get syncConflictDoneBody => 'Nothing left to merge here.';
+
+  @override
+  String get syncBack => 'Back';
+
+  @override
+  String get syncMergeTitle => 'Merge changes';
+
+  @override
+  String get syncConflictLabel => 'Conflict';
+
+  @override
+  String get syncConflictLoadFail => 'Couldn\'t open this conflict';
+
+  @override
+  String get syncYourChangesSafe =>
+      'Your changes are still safe on this device.';
+
+  @override
+  String get syncRetry => 'Try again';
+
+  @override
+  String get syncLater => 'Later';
+
+  @override
+  String get syncSaveMerge => 'Save merged version';
+
+  @override
+  String get syncMergedTitle => 'Merge complete';
+
+  @override
+  String get syncMergedBody =>
+      'The merged version is saved on this device and will be sent to the server when you\'re online.';
+
+  @override
+  String get syncMergeSaveFail =>
+      'Couldn\'t save the merged version. Please try again.';
+
+  @override
+  String get syncPillMine => 'Yours';
+
+  @override
+  String get syncPillTheirs => 'Teammate\'s';
+
+  @override
+  String get syncPillAuto => 'Auto-merged';
+
+  @override
+  String get syncPanelMineTitle => 'Your version';
+
+  @override
+  String get syncPanelMineSub => 'Changes on this device';
+
+  @override
+  String get syncPanelTheirsTitle => 'Teammate\'s version';
+
+  @override
+  String get syncPanelTheirsSub => 'Version already on the server';
+
+  @override
+  String get syncKeptAll =>
+      'edits are all in the merged version — nothing lost';
+
+  @override
+  String get syncKeptSome =>
+      'edits in the merged version. The rest won\'t be in it.';
+
+  @override
+  String get syncReviewHint =>
+      'You can review your version and your teammate\'s in the tabs above before saving.';
+
+  @override
+  String get syncTabMerge => 'Merged';
+
+  @override
+  String get syncTheirsInitial => 'T';
+
+  @override
+  String get syncMineInitial => 'Y';
+
+  @override
+  String get syncOverlapChip => 'Overlap';
+
+  @override
+  String get syncMergePanelTitle => 'Merged version (will be saved)';
+
+  @override
+  String get syncMergePanelSub => 'Choose how to merge the overlaps';
+
+  @override
+  String get syncKeepBoth => 'Keep both';
+
+  @override
+  String get syncPendingAllSentTitle => 'All changes have been sent';
+
+  @override
+  String get syncBackToCenter => 'Back to sync center';
+
+  @override
+  String get syncWaitNetwork => 'Waiting for network';
+
+  @override
+  String get syncSending => 'Sending…';
+
+  @override
+  String get syncSyncNow => 'Sync now';
+
+  @override
+  String get syncPendingOfflineBanner => 'Offline — changes are in the queue';
+
+  @override
+  String get syncPendingOnlineBanner => 'Online — syncing automatically';
+
+  @override
+  String get syncQueueTitle => 'Queue';
+
+  @override
+  String get syncQueueLoadFail => 'Couldn\'t read the queue';
+
+  @override
+  String get syncQueueLoadFailBody =>
+      'Your changes are still safe on this device. Try again in a few seconds.';
+
+  @override
+  String get syncPendingTitle => 'Unsynced changes';
+
+  @override
+  String get syncPendingKeptNote =>
+      'Changes are kept on this device: they survive closing the app, a dead battery or a restart.';
+
+  @override
+  String get syncDiscardTitle => 'Discard this content?';
+
+  @override
+  String get syncDiscardBody =>
+      'What you typed will be removed from this device and can\'t be recovered.';
+
+  @override
+  String get syncDiscard => 'Discard';
+
+  @override
+  String get syncCancel => 'Cancel';
+
+  @override
+  String get syncRejKeptTitle => 'New note created';
+
+  @override
+  String get syncRejDiscardedTitle => 'Change discarded';
+
+  @override
+  String get syncRejKeptBody =>
+      'Your content was kept as a new note and will be sent to the server when you\'re online.';
+
+  @override
+  String get syncRejDiscardedBody =>
+      'The content was removed from this device.';
+
+  @override
+  String get syncOpenNewNote => 'Open new note';
+
+  @override
+  String get syncRejDoneTitle => 'This change has been handled';
+
+  @override
+  String get syncRejDoneBody => 'Nothing left to do here.';
+
+  @override
+  String syncRejTitle(String title) {
+    return 'The change “$title” wasn\'t applied';
+  }
+
+  @override
+  String get syncRejDefaultReason => 'The server didn\'t accept this change.';
+
+  @override
+  String get syncRejOthersOk =>
+      'Your other changes are still syncing normally.';
+
+  @override
+  String get syncRejActionFail =>
+      'Couldn\'t do that. Your content is still safe on this device. Please try again.';
+
+  @override
+  String get syncRejContentHeader => 'WHAT YOU TYPED';
+
+  @override
+  String get syncRejNoText => 'There\'s no text to show.';
+
+  @override
+  String get syncRejChoose =>
+      'We haven\'t deleted anything you typed. Choose where to keep this content.';
+
+  @override
+  String get syncRejectedTitle => 'Rejected changes';
+
+  @override
+  String get syncRejLoadFail => 'Couldn\'t open this change';
+
+  @override
+  String get syncRejLoadFailBody =>
+      'Your content is still safe on this device.';
+
+  @override
+  String get syncKeepMine => 'Keep my version';
+
+  @override
+  String get syncCopy => 'Copy';
+
+  @override
+  String get syncCopied => 'Content copied';
+
+  @override
+  String get syncStatusLoadFail => 'Couldn\'t read the sync status';
+
+  @override
+  String get syncCenterTitle => 'Sync center';
+
+  @override
+  String get syncSyncingBtn => 'Syncing…';
+
+  @override
+  String get syncRecheck => 'Check again';
+
+  @override
+  String get syncWaitingSection => 'Waiting changes';
+
+  @override
+  String get syncWaitingNone => 'No changes waiting';
+
+  @override
+  String get syncNeedsReviewSection => 'Needs review';
+
+  @override
+  String get syncUnsyncedQueueRow => 'Unsynced queue';
+
+  @override
+  String get syncKeptSafeSub => 'Kept safe on this device';
+
+  @override
+  String get syncConflictsRow => 'Conflicts to merge';
+
+  @override
+  String get syncConflictsRowSub => 'Merge so nothing is lost';
+
+  @override
+  String get syncRejectedRowSub => 'Usually because edit access was lost';
+
+  @override
+  String get syncOnDeviceSection => 'On this device';
+
+  @override
+  String get syncViewOfflineRow => 'Viewable offline';
+
+  @override
+  String get syncViewOfflineSub => 'Notes and calendar saved on this device';
+
+  @override
+  String get syncNeedsNetRow => 'Actions that need a network';
+
+  @override
+  String get syncNeedsNetSub => 'Know in advance what works right away';
+
+  @override
+  String get syncEntNoteLower => 'note';
+
+  @override
+  String get syncEntNote => 'Note';
+
+  @override
+  String get syncEntEventLower => 'event';
+
+  @override
+  String get syncEntEvent => 'Event';
+
+  @override
+  String get syncEntTaskLower => 'task';
+
+  @override
+  String get syncEntTask => 'Task';
+
+  @override
+  String get syncEntFolderLower => 'folder';
+
+  @override
+  String get syncEntFolder => 'Folder';
+
+  @override
+  String get syncEntFoldersLower => 'folder order';
+
+  @override
+  String get syncEntFolders => 'Folder order';
+
+  @override
+  String get syncEntTagLower => 'tag';
+
+  @override
+  String get syncEntTag => 'Tag';
+
+  @override
+  String get syncEntTemplateLower => 'template';
+
+  @override
+  String get syncEntTemplate => 'Template';
+
+  @override
+  String get syncEntMemberLower => 'member';
+
+  @override
+  String get syncEntMember => 'Member';
+
+  @override
+  String get syncOpChange => 'Change';
+
+  @override
+  String get syncOpCreateNew => 'Create';
+
+  @override
+  String get syncOpUpdate => 'Update';
+
+  @override
+  String get syncOpDelete => 'Delete';
+
+  @override
+  String get syncOpRestore => 'Restore from trash';
+
+  @override
+  String get syncOpToTrash => 'Move to trash';
+
+  @override
+  String get syncOpDeleteForever => 'Delete permanently';
+
+  @override
+  String get syncOpReorder => 'Reorder';
+
+  @override
+  String get syncOpMergeTag => 'Merge into another tag';
+
+  @override
+  String get syncOpRoleChange => 'Change role';
+
+  @override
+  String syncOpRoleChangeTo(String role) {
+    return 'Change role to $role';
+  }
+
+  @override
+  String syncOpCreateNoun(String noun) {
+    return 'Create $noun';
+  }
+
+  @override
+  String syncOpEditNoun(String noun) {
+    return 'Edit $noun';
+  }
+
+  @override
+  String syncOpDeleteNoun(String noun) {
+    return 'Delete $noun';
+  }
+
+  @override
+  String syncHeadConflicts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n conflicts',
+      one: '1 conflict',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncHeadRejected(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n changes rejected',
+      one: '1 change rejected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncHeadBoth(String c, String r) {
+    return '$c and $r are waiting for you to handle.';
+  }
+
+  @override
+  String syncHeadConflictsOnly(String c) {
+    return '$c waiting for you to handle.';
+  }
+
+  @override
+  String syncHeadRejectedOnly(String r) {
+    return '$r waiting for you to review.';
+  }
+
+  @override
+  String get syncHeadNeedsReview => 'Changes need your attention';
+
+  @override
+  String syncHeadPending(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n changes waiting to send',
+      one: '1 change waiting to send',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncHeadPendingText =>
+      'Will send automatically when the connection is good. You can also send now.';
+
+  @override
+  String get syncHeadSyncingText =>
+      'Sending and receiving changes. Keep using the app as usual.';
+
+  @override
+  String get syncHeadSynced => 'Synced';
+
+  @override
+  String get syncHeadSyncedText =>
+      'All changes are on the server. You can safely close the app.';
+
+  @override
+  String get syncHeadOffline => 'You\'re offline';
+
+  @override
+  String syncHeadOfflineWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n changes are waiting.',
+      one: '1 change is waiting.',
+    );
+    return 'Changes will sync when you\'re online. $_temp0';
+  }
+
+  @override
+  String get syncHeadOfflineNone =>
+      'Changes will sync when you\'re online. No changes are waiting right now.';
+
+  @override
+  String get syncHeadError => 'Couldn\'t sync';
+
+  @override
+  String get syncHeadErrorText =>
+      'Couldn\'t reach the server. Your changes are still safe on this device and will be retried.';
+
+  @override
+  String get syncLastNever => 'Never synced';
+
+  @override
+  String get syncLastJustNow => 'Last synced: just now';
+
+  @override
+  String syncLastToday(String label) {
+    return '$label today';
+  }
+
+  @override
+  String get syncLastYesterday => 'yesterday';
+
+  @override
+  String syncLastSynced(String when) {
+    return 'Last synced: $when';
+  }
+
+  @override
+  String get syncPHeadNone => 'No changes waiting to send';
+
+  @override
+  String get syncPHeadNoneReview =>
+      'Some changes need your attention in the sync center.';
+
+  @override
+  String get syncPHeadAllSynced => 'Everything is synced';
+
+  @override
+  String get syncPHeadAllSyncedText => 'No changes are waiting.';
+
+  @override
+  String get syncPHeadSyncingText =>
+      'Sending changes to the server. Keep using the app as usual.';
+
+  @override
+  String syncPHeadOffline(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n changes waiting for network',
+      one: '1 change waiting for network',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncPHeadOfflineText =>
+      'You\'re offline. Changes will sync when you\'re online.';
+
+  @override
+  String get syncPHeadError => 'Couldn\'t send';
+
+  @override
+  String get syncPHeadErrorText =>
+      'Your changes are still safe on this device and will be retried.';
+
+  @override
+  String get syncPHeadPendingText =>
+      'Will send automatically on a stable connection.';
+
+  @override
+  String syncAttemptsSuffix(String subtitle, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: '1 time',
+    );
+    return '$subtitle · tried $_temp0';
+  }
+
+  @override
+  String get syncChipSending => 'Sending';
+
+  @override
+  String get syncChipError => 'Error · will retry';
+
+  @override
+  String get syncChipWaiting => 'Waiting to send';
+
+  @override
+  String syncConflictIntro(String title, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n overlaps',
+      one: '1 overlap',
+    );
+    return 'You and a teammate both edited “$title” while one of you was offline. Nothing is lost — just choose how to merge the $_temp0.';
+  }
 }

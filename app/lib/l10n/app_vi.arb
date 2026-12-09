@@ -3987,5 +3987,282 @@
         "type": "String"
       }
     }
+  },
+  "syncConflictDoneTitle": "Xung đột này đã được xử lý",
+  "syncConflictDoneBody": "Không còn gì cần gộp ở đây.",
+  "syncBack": "Quay lại",
+  "syncMergeTitle": "Gộp thay đổi",
+  "syncConflictLabel": "Xung đột",
+  "syncConflictLoadFail": "Chưa mở được xung đột",
+  "syncYourChangesSafe": "Thay đổi của bạn vẫn an toàn trên máy.",
+  "syncRetry": "Thử lại",
+  "syncLater": "Để sau",
+  "syncSaveMerge": "Lưu bản gộp",
+  "syncMergedTitle": "Đã gộp xong",
+  "syncMergedBody": "Bản gộp đã lưu trên máy và sẽ được gửi lên máy chủ khi có mạng.",
+  "syncMergeSaveFail": "Chưa lưu được bản gộp. Thử lại nhé.",
+  "syncPillMine": "Của bạn",
+  "syncPillTheirs": "Của đồng đội",
+  "syncPillAuto": "Tự gộp",
+  "syncPanelMineTitle": "Bản của bạn",
+  "syncPanelMineSub": "Thay đổi trên máy này",
+  "syncPanelTheirsTitle": "Bản của đồng đội",
+  "syncPanelTheirsSub": "Bản đã có trên máy chủ",
+  "syncKeptAll": "chỉnh sửa đều có trong bản gộp — không mất chữ nào",
+  "syncKeptSome": "chỉnh sửa trong bản gộp. Phần còn lại sẽ không có trong bản gộp.",
+  "syncReviewHint": "Bạn có thể xem lại bản của bạn và bản của đồng đội ở các tab phía trên trước khi lưu.",
+  "syncTabMerge": "Bản gộp",
+  "syncTheirsInitial": "Đ",
+  "syncMineInitial": "B",
+  "syncOverlapChip": "Trùng chỗ",
+  "syncMergePanelTitle": "Bản gộp (sẽ lưu)",
+  "syncMergePanelSub": "Chọn cách gộp ở các chỗ trùng",
+  "syncKeepBoth": "Giữ cả hai",
+  "syncPendingAllSentTitle": "Mọi thay đổi đã được gửi",
+  "syncBackToCenter": "Về trung tâm đồng bộ",
+  "syncWaitNetwork": "Chờ có mạng",
+  "syncSending": "Đang gửi…",
+  "syncSyncNow": "Đồng bộ ngay",
+  "syncPendingOfflineBanner": "Ngoại tuyến — thay đổi nằm trong hàng đợi",
+  "syncPendingOnlineBanner": "Có mạng — tự đồng bộ",
+  "syncQueueTitle": "Hàng đợi",
+  "syncQueueLoadFail": "Chưa đọc được hàng đợi",
+  "syncQueueLoadFailBody": "Thay đổi của bạn vẫn an toàn trên máy. Hãy thử lại sau ít giây.",
+  "syncPendingTitle": "Thay đổi chưa đồng bộ",
+  "syncPendingKeptNote": "Thay đổi được giữ trên máy: tắt app, hết pin hay khởi động lại máy cũng không mất.",
+  "syncDiscardTitle": "Bỏ nội dung này?",
+  "syncDiscardBody": "Nội dung bạn đã nhập sẽ bị xóa khỏi máy này và không khôi phục được.",
+  "syncDiscard": "Bỏ",
+  "syncCancel": "Hủy",
+  "syncRejKeptTitle": "Đã tạo ghi chú mới",
+  "syncRejDiscardedTitle": "Đã bỏ thay đổi",
+  "syncRejKeptBody": "Nội dung của bạn được giữ thành ghi chú mới và sẽ được gửi lên máy chủ khi có mạng.",
+  "syncRejDiscardedBody": "Nội dung đã được xóa khỏi máy này.",
+  "syncOpenNewNote": "Mở ghi chú mới",
+  "syncRejDoneTitle": "Thay đổi này đã được xử lý",
+  "syncRejDoneBody": "Không còn gì cần làm ở đây.",
+  "syncRejTitle": "Thay đổi “{title}” không được áp dụng",
+  "@syncRejTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRejDefaultReason": "Máy chủ không nhận thay đổi này.",
+  "syncRejOthersOk": "Các thay đổi khác của bạn vẫn đồng bộ bình thường.",
+  "syncRejActionFail": "Chưa thực hiện được. Nội dung của bạn vẫn an toàn trên máy. Thử lại nhé.",
+  "syncRejContentHeader": "NỘI DUNG BẠN ĐÃ NHẬP",
+  "syncRejNoText": "Không có nội dung văn bản để hiển thị.",
+  "syncRejChoose": "Chúng tôi không xóa chữ nào bạn đã gõ. Hãy chọn nơi giữ nội dung này.",
+  "syncRejectedTitle": "Thay đổi bị từ chối",
+  "syncRejLoadFail": "Chưa mở được thay đổi này",
+  "syncRejLoadFailBody": "Nội dung của bạn vẫn an toàn trên máy.",
+  "syncKeepMine": "Giữ bản của tôi",
+  "syncCopy": "Sao chép",
+  "syncCopied": "Đã sao chép nội dung",
+  "syncStatusLoadFail": "Chưa đọc được trạng thái đồng bộ",
+  "syncCenterTitle": "Trung tâm đồng bộ",
+  "syncSyncingBtn": "Đang đồng bộ…",
+  "syncRecheck": "Kiểm tra lại",
+  "syncWaitingSection": "Thay đổi đang chờ",
+  "syncWaitingNone": "Không có thay đổi nào đang chờ",
+  "syncNeedsReviewSection": "Cần xem",
+  "syncUnsyncedQueueRow": "Hàng đợi chưa đồng bộ",
+  "syncKeptSafeSub": "Giữ an toàn trên máy",
+  "syncConflictsRow": "Xung đột cần gộp",
+  "syncConflictsRowSub": "Gộp để không mất chữ nào",
+  "syncRejectedRowSub": "Thường do hết quyền sửa",
+  "syncOnDeviceSection": "Dữ liệu trên máy",
+  "syncViewOfflineRow": "Xem được khi ngoại tuyến",
+  "syncViewOfflineSub": "Ghi chú và lịch đã lưu trên máy",
+  "syncNeedsNetRow": "Thao tác cần mạng",
+  "syncNeedsNetSub": "Biết trước việc nào làm được ngay",
+  "syncEntNoteLower": "ghi chú",
+  "syncEntNote": "Ghi chú",
+  "syncEntEventLower": "sự kiện",
+  "syncEntEvent": "Sự kiện",
+  "syncEntTaskLower": "việc",
+  "syncEntTask": "Việc",
+  "syncEntFolderLower": "thư mục",
+  "syncEntFolder": "Thư mục",
+  "syncEntFoldersLower": "thứ tự thư mục",
+  "syncEntFolders": "Thứ tự thư mục",
+  "syncEntTagLower": "thẻ",
+  "syncEntTag": "Thẻ",
+  "syncEntTemplateLower": "mẫu",
+  "syncEntTemplate": "Mẫu",
+  "syncEntMemberLower": "thành viên",
+  "syncEntMember": "Thành viên",
+  "syncOpChange": "Thay đổi",
+  "syncOpCreateNew": "Tạo mới",
+  "syncOpUpdate": "Cập nhật",
+  "syncOpDelete": "Xóa",
+  "syncOpRestore": "Khôi phục từ thùng rác",
+  "syncOpToTrash": "Chuyển vào thùng rác",
+  "syncOpDeleteForever": "Xóa vĩnh viễn",
+  "syncOpReorder": "Sắp xếp lại",
+  "syncOpMergeTag": "Gộp vào thẻ khác",
+  "syncOpRoleChange": "Đổi vai trò",
+  "syncOpRoleChangeTo": "Đổi vai trò thành {role}",
+  "@syncOpRoleChangeTo": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOpCreateNoun": "Tạo {noun}",
+  "@syncOpCreateNoun": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOpEditNoun": "Sửa {noun}",
+  "@syncOpEditNoun": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOpDeleteNoun": "Xóa {noun}",
+  "@syncOpDeleteNoun": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "syncHeadConflicts": "{n} xung đột",
+  "@syncHeadConflicts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncHeadRejected": "{n} thay đổi bị từ chối",
+  "@syncHeadRejected": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncHeadBoth": "{c} và {r} đang chờ bạn xử lý.",
+  "@syncHeadBoth": {
+    "placeholders": {
+      "c": {
+        "type": "String"
+      },
+      "r": {
+        "type": "String"
+      }
+    }
+  },
+  "syncHeadConflictsOnly": "{c} đang chờ bạn xử lý.",
+  "@syncHeadConflictsOnly": {
+    "placeholders": {
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "syncHeadRejectedOnly": "{r} đang chờ bạn xem.",
+  "@syncHeadRejectedOnly": {
+    "placeholders": {
+      "r": {
+        "type": "String"
+      }
+    }
+  },
+  "syncHeadNeedsReview": "Có thay đổi cần xem",
+  "syncHeadPending": "{n} thay đổi chờ gửi",
+  "@syncHeadPending": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncHeadPendingText": "Sẽ tự gửi khi mạng ổn. Bạn cũng có thể gửi ngay.",
+  "syncHeadSyncingText": "Đang gửi và nhận thay đổi. Bạn cứ dùng app bình thường.",
+  "syncHeadSynced": "Đã đồng bộ",
+  "syncHeadSyncedText": "Mọi thay đổi đã lên máy chủ. Có thể tắt app yên tâm.",
+  "syncHeadOffline": "Bạn đang ngoại tuyến",
+  "syncHeadOfflineWaiting": "Thay đổi sẽ được đồng bộ khi có mạng. Đang chờ {n} thay đổi.",
+  "@syncHeadOfflineWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncHeadOfflineNone": "Thay đổi sẽ được đồng bộ khi có mạng. Hiện không có thay đổi nào đang chờ.",
+  "syncHeadError": "Chưa đồng bộ được",
+  "syncHeadErrorText": "Chưa kết nối được máy chủ. Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.",
+  "syncLastNever": "Chưa đồng bộ lần nào",
+  "syncLastJustNow": "Đồng bộ lần cuối: vừa xong",
+  "syncLastToday": "{label} hôm nay",
+  "@syncLastToday": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "syncLastYesterday": "hôm qua",
+  "syncLastSynced": "Đồng bộ lần cuối: {when}",
+  "@syncLastSynced": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "syncPHeadNone": "Không có thay đổi chờ gửi",
+  "syncPHeadNoneReview": "Một số thay đổi cần bạn xem ở trung tâm đồng bộ.",
+  "syncPHeadAllSynced": "Đã đồng bộ tất cả",
+  "syncPHeadAllSyncedText": "Không có thay đổi nào đang chờ.",
+  "syncPHeadSyncingText": "Đang gửi thay đổi lên máy chủ. Bạn cứ dùng app bình thường.",
+  "syncPHeadOffline": "{n} thay đổi đang chờ mạng",
+  "@syncPHeadOffline": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncPHeadOfflineText": "Bạn đang ngoại tuyến. Thay đổi sẽ được đồng bộ khi có mạng.",
+  "syncPHeadError": "Chưa gửi được",
+  "syncPHeadErrorText": "Thay đổi của bạn vẫn an toàn trên máy và sẽ được thử lại.",
+  "syncPHeadPendingText": "Sẽ tự gửi khi có mạng ổn định.",
+  "syncAttemptsSuffix": "{subtitle} · đã thử {n} lần",
+  "@syncAttemptsSuffix": {
+    "placeholders": {
+      "subtitle": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncChipSending": "Đang gửi",
+  "syncChipError": "Lỗi · sẽ thử lại",
+  "syncChipWaiting": "Chờ gửi",
+  "syncConflictIntro": "Bạn và đồng đội cùng sửa “{title}” khi một người ngoại tuyến. Không chữ nào bị mất — chỉ cần chọn cách gộp ở {n} chỗ trùng.",
+  "@syncConflictIntro": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

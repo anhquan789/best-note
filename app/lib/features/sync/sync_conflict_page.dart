@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -67,9 +68,9 @@ class _SyncConflictPageState extends ConsumerState<SyncConflictPage> {
       if (c == null) {
         return StateBlock(
           art: const ToneArt(icon: 'check', tone: NoteTone.ok),
-          title: 'Xung đột này đã được xử lý',
-          text: 'Không còn gì cần gộp ở đây.',
-          actions: [PillButton(label: 'Quay lại', kind: BtnKind.tonal, expand: false, onTap: _back)],
+          title: context.l10n.syncConflictDoneTitle,
+          text: context.l10n.syncConflictDoneBody,
+          actions: [PillButton(label: context.l10n.syncBack, kind: BtnKind.tonal, expand: false, onTap: _back)],
         );
       }
       return _MergeView(
@@ -96,15 +97,15 @@ class _SyncConflictPageState extends ConsumerState<SyncConflictPage> {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: 'Quay lại',
+                label: context.l10n.syncBack,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: _back,
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text('Gộp thay đổi', style: ts(t.ink, 17, w: FontWeight.w700))),
-              if (!_done && loaded != null) _Pill(icon: 'repeat', label: 'Xung đột', bg: t.warnSoft, fg: t.warn),
+              Expanded(child: Text(context.l10n.syncMergeTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              if (!_done && loaded != null) _Pill(icon: 'repeat', label: context.l10n.syncConflictLabel, bg: t.warnSoft, fg: t.warn),
             ]),
           ),
           Expanded(
@@ -113,9 +114,9 @@ class _SyncConflictPageState extends ConsumerState<SyncConflictPage> {
               loading: () => const KeyedSubtree(key: ValueKey('cf-loading'), child: NotesSkeleton()),
               error: (_, _) => StateBlock(
                 art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-                title: 'Chưa mở được xung đột',
-                text: 'Thay đổi của bạn vẫn an toàn trên máy.',
-                actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(noteConflictProvider(widget.opId)))],
+                title: context.l10n.syncConflictLoadFail,
+                text: context.l10n.syncYourChangesSafe,
+                actions: [PillButton(label: context.l10n.syncRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(noteConflictProvider(widget.opId)))],
               ),
               data: (c) => SingleChildScrollView(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: bodyFor(c)))),
             ),
@@ -123,9 +124,9 @@ class _SyncConflictPageState extends ConsumerState<SyncConflictPage> {
           if (showBar)
             BottomBar(
               child: Row(children: [
-                Expanded(child: PillButton(label: 'Để sau', kind: BtnKind.outline, onTap: _back)),
+                Expanded(child: PillButton(label: context.l10n.syncLater, kind: BtnKind.outline, onTap: _back)),
                 const SizedBox(width: AppTokens.s3),
-                Expanded(child: PillButton(label: 'Lưu bản gộp', leading: 'check', onTap: canEdit && !_saving ? () => _save(loaded) : null)),
+                Expanded(child: PillButton(label: context.l10n.syncSaveMerge, leading: 'check', onTap: canEdit && !_saving ? () => _save(loaded) : null)),
               ]),
             ),
         ]),
@@ -152,8 +153,8 @@ class _DoneView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => StateBlock(
         art: const ToneArt(icon: 'check', tone: NoteTone.ok),
-        title: 'Đã gộp xong',
-        text: 'Bản gộp đã lưu trên máy và sẽ được gửi lên máy chủ khi có mạng.',
+        title: context.l10n.syncMergedTitle,
+        text: context.l10n.syncMergedBody,
         actions: [PillButton(label: 'Xong', expand: false, onTap: onDone)],
       );
 }
@@ -195,24 +196,24 @@ class _MergeView extends StatelessWidget {
         child: NoteBox(
           tone: NoteTone.info,
           icon: 'info',
-          text: 'Bạn và đồng đội cùng sửa “${r.theirsDoc.title.isEmpty ? r.mineDoc.title : r.theirsDoc.title}” khi một người ngoại tuyến. Không chữ nào bị mất — chỉ cần chọn cách gộp ở ${r.conflictCount} chỗ trùng.',
+          text: context.l10n.syncConflictIntro(r.theirsDoc.title.isEmpty ? r.mineDoc.title : r.theirsDoc.title, r.conflictCount),
         ),
       ),
-      if (failed) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: const NoteBox(tone: NoteTone.danger, icon: 'alert', text: 'Chưa lưu được bản gộp. Thử lại nhé.')),
+      if (failed) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: context.l10n.syncMergeSaveFail)),
       Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0),
         child: Wrap(spacing: 8, runSpacing: 8, children: [
-          _Pill(icon: 'user', label: 'Của bạn', bg: t.primarySoft, fg: t.primary),
-          _Pill(icon: 'user', label: 'Của đồng đội', bg: _theirsBg(t), fg: t.ink),
-          _Pill(icon: 'check', label: 'Tự gộp', bg: t.successSoft, fg: t.success),
+          _Pill(icon: 'user', label: context.l10n.syncPillMine, bg: t.primarySoft, fg: t.primary),
+          _Pill(icon: 'user', label: context.l10n.syncPillTheirs, bg: _theirsBg(t), fg: t.ink),
+          _Pill(icon: 'check', label: context.l10n.syncPillAuto, bg: t.successSoft, fg: t.success),
         ]),
       ),
       Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: _Tabs(tab: tab, onTab: onTab)),
       Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0),
         child: switch (tab) {
-          _Tab.mine => _DocPanel(title: 'Bản của bạn', subtitle: 'Thay đổi trên máy này', doc: r.mineDoc, tone: _Who.mine),
-          _Tab.theirs => _DocPanel(title: 'Bản của đồng đội', subtitle: 'Bản đã có trên máy chủ', doc: r.theirsDoc, tone: _Who.theirs),
+          _Tab.mine => _DocPanel(title: context.l10n.syncPanelMineTitle, subtitle: context.l10n.syncPanelMineSub, doc: r.mineDoc, tone: _Who.mine),
+          _Tab.theirs => _DocPanel(title: context.l10n.syncPanelTheirsTitle, subtitle: context.l10n.syncPanelTheirsSub, doc: r.theirsDoc, tone: _Who.theirs),
           _Tab.merge => _MergePanel(result: r, choices: choices, titleChoice: titleChoice, onPick: onPick, onTitle: onTitle),
         },
       ),
@@ -223,12 +224,12 @@ class _MergeView extends StatelessWidget {
           child: Text.rich(
             TextSpan(children: [
               TextSpan(text: '$kept/$total ', style: ts(all ? t.success : t.warn, 16, w: FontWeight.w800)),
-              TextSpan(text: all ? 'chỉnh sửa đều có trong bản gộp — không mất chữ nào' : 'chỉnh sửa trong bản gộp. Phần còn lại sẽ không có trong bản gộp.', style: ts(all ? t.success : t.warn, 14, w: FontWeight.w600)),
+              TextSpan(text: all ? context.l10n.syncKeptAll : context.l10n.syncKeptSome, style: ts(all ? t.success : t.warn, 14, w: FontWeight.w600)),
             ]),
           ),
         ),
       ),
-      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), child: Text('Bạn có thể xem lại bản của bạn và bản của đồng đội ở các tab phía trên trước khi lưu.', style: ts(t.ink3, 12))),
+      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), child: Text(context.l10n.syncReviewHint, style: ts(t.ink3, 12))),
     ]);
   }
 }
@@ -266,7 +267,7 @@ class _Tabs extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppTokens.s1),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
-      child: Row(children: [one(_Tab.mine, 'Của bạn'), one(_Tab.merge, 'Bản gộp'), one(_Tab.theirs, 'Của đồng đội')]),
+      child: Row(children: [one(_Tab.mine, context.l10n.syncPillMine), one(_Tab.merge, context.l10n.syncTabMerge), one(_Tab.theirs, context.l10n.syncPillTheirs)]),
     );
   }
 }
@@ -302,7 +303,7 @@ class _DocPanel extends StatelessWidget {
       t,
       title: title,
       subtitle: subtitle,
-      icon: _dot(t, tone == _Who.mine ? t.primary : palette[4 % palette.length], tone == _Who.mine ? 'B' : 'Đ'),
+      icon: _dot(t, tone == _Who.mine ? t.primary : palette[4 % palette.length], tone == _Who.mine ? context.l10n.syncMineInitial : context.l10n.syncTheirsInitial),
       body: [
         Text(doc.title, style: ts(t.ink, 18, w: FontWeight.w800, h: 1.3)),
         const SizedBox(height: AppTokens.s2),
@@ -350,7 +351,7 @@ class _MergePanel extends StatelessWidget {
           padding: const EdgeInsets.all(AppTokens.s3),
           decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [AppIcon.sm('repeat', color: t.warn), const SizedBox(width: AppTokens.s1), Text('Trùng chỗ', style: ts(t.warn, 12, w: FontWeight.w700))]),
+            Row(children: [AppIcon.sm('repeat', color: t.warn), const SizedBox(width: AppTokens.s1), Text(context.l10n.syncOverlapChip, style: ts(t.warn, 12, w: FontWeight.w700))]),
             const SizedBox(height: AppTokens.s1),
             ...lines,
             const SizedBox(height: AppTokens.s2),
@@ -370,8 +371,8 @@ class _MergePanel extends StatelessWidget {
     return _panelFrame(
       t,
       final_: true,
-      title: 'Bản gộp (sẽ lưu)',
-      subtitle: 'Chọn cách gộp ở các chỗ trùng',
+      title: context.l10n.syncMergePanelTitle,
+      subtitle: context.l10n.syncMergePanelSub,
       icon: Container(width: 28, height: 28, decoration: BoxDecoration(color: t.successSoft, shape: BoxShape.circle), child: Center(child: AppIcon.sm('repeat', color: t.success))),
       body: [
         if (result.titleConflict)
@@ -382,7 +383,7 @@ class _MergePanel extends StatelessWidget {
         for (final s in result.segments)
           switch (s) {
             AutoBlock(:final block, :final fromOneSide) => fromOneSide
-                ? tinted(t.successSoft, Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: _Line(text: block.plainText, kind: block.kind, done: block.done)), const SizedBox(width: AppTokens.s2), _Pill(icon: 'check', label: 'Tự gộp', bg: t.surface, fg: t.success)]))
+                ? tinted(t.successSoft, Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: _Line(text: block.plainText, kind: block.kind, done: block.done)), const SizedBox(width: AppTokens.s2), _Pill(icon: 'check', label: context.l10n.syncPillAuto, bg: t.surface, fg: t.success)]))
                 : _Line(text: block.plainText, kind: block.kind, done: block.done),
             ConflictBlock(:final blockId, :final mine, :final theirs) => conflictBox(
                 key: blockId,
@@ -432,6 +433,6 @@ class _Pick extends StatelessWidget {
       );
     }
 
-    return Row(children: [one(MergeChoice.both, 'Giữ cả hai'), const SizedBox(width: AppTokens.s1h), one(MergeChoice.mine, 'Của bạn'), const SizedBox(width: AppTokens.s1h), one(MergeChoice.theirs, 'Của đồng đội')]);
+    return Row(children: [one(MergeChoice.both, context.l10n.syncKeepBoth), const SizedBox(width: AppTokens.s1h), one(MergeChoice.mine, context.l10n.syncPillMine), const SizedBox(width: AppTokens.s1h), one(MergeChoice.theirs, context.l10n.syncPillTheirs)]);
   }
 }
