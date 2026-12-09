@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -45,7 +46,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
       await op();
       return true;
     } on TemplateException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
       return false;
     }
   }
@@ -115,7 +116,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: context.l10n.tplLoadError,
-        text: e is TemplateException ? e.message : context.l10n.tplLoadErrorText,
+        text: e is TemplateException ? context.l10n.errMsg(e.message) : context.l10n.tplLoadErrorText,
         actions: [PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(templatesProvider))],
       ),
       data: (_) => list.isEmpty

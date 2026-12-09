@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -70,7 +71,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         error: (e, _) => StateBlock(
           art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
           title: context.l10n.searchErrorTitle,
-          text: e is NotesLoadException ? e.message : context.l10n.searchErrorText,
+          text: e is NotesLoadException ? context.l10n.errMsg(e.message) : context.l10n.searchErrorText,
           actions: [PillButton(label: context.l10n.searchRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
         ),
         data: (snap) => _events ? _eventsTab() : _notesTab(t, snap, q),

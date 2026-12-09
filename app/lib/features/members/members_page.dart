@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -56,7 +57,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
       if (!mounted) return;
       _toast(context.l10n.membersPageRoleChanged(m.name, picked.label), action: SnackBarAction(label: context.l10n.membersPageUndo, onPressed: () => _undo(m.id, old, picked)));
     } on MemberException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
     }
   }
 
@@ -65,7 +66,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
     try {
       await ref.read(membersProvider.notifier).setRole(id, old, expected: applied);
     } on MemberException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
     }
   }
 

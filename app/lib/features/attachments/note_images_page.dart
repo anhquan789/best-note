@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -95,7 +96,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
       } on AttachmentException catch (e) {
         problem = l10n.attachmentProblemText(e.problem, f.name);
       } on AttachmentDeniedException catch (e) {
-        if (mounted) _toast(e.message);
+        if (mounted) _toast(context.l10n.errMsg(e.message));
         return;
       }
     }

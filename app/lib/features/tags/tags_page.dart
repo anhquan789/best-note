@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -53,7 +54,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
       await op();
       return true;
     } on TagException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
       return false;
     }
   }
@@ -115,7 +116,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: context.l10n.tagsErrorTitle,
-        text: e is TagException ? e.message : context.l10n.tagsErrorText,
+        text: e is TagException ? context.l10n.errMsg(e.message) : context.l10n.tagsErrorText,
         actions: [PillButton(label: context.l10n.tagsRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tagsProvider))],
       ),
       data: (_) {

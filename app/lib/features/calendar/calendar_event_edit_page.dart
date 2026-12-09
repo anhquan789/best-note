@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -269,7 +270,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _failure = e.isConflict ? null : e.message;
+        _failure = e.isConflict ? null : context.l10n.errMsg(e.message);
       });
       if (e.isConflict) await _resolveConflict(e.remote!);
     }

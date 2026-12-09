@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/state/app_state.dart';
@@ -28,7 +29,7 @@ class TaskLine extends ConsumerWidget {
     } on TaskException catch (e) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(e.isConflict ? l10n.calConflictUpdated(e.message) : e.message)));
+        ..showSnackBar(SnackBar(content: Text(e.isConflict ? l10n.calConflictUpdated(l10n.errMsg(e.message)) : l10n.errMsg(e.message))));
     }
   }
 
@@ -126,12 +127,13 @@ class _TimeSheet extends ConsumerWidget {
 
   Future<void> _pick(BuildContext context, WidgetRef ref, int? minutes) async {
     Navigator.of(context).pop();
+    final l10n = context.l10n;
     try {
       await ref.read(tasksProvider.notifier).setTime(task.id, minutes);
     } on TaskException catch (e) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(e.message)));
+        ..showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
     }
   }
 
@@ -232,7 +234,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _error = e.message;
+          _error = context.l10n.errMsg(e.message);
         });
       }
     }

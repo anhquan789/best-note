@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -131,7 +132,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
           : StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
               title: context.l10n.calErrorTitle,
-              text: e is CalendarException ? e.message : context.l10n.calErrorFallback,
+              text: e is CalendarException ? context.l10n.errMsg(e.message) : context.l10n.calErrorFallback,
               actions: [PillButton(label: context.l10n.calRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             );
     }

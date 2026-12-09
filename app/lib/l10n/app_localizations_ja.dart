@@ -10607,4 +10607,257 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get wsfPermManageNote =>
       '管理者が変更できるのは編集者・コメント可・閲覧者のロールのみです。オーナーや他の管理者は変更できません。';
+
+  @override
+  String get errTaskBlockMissing => 'ノート内にタスクブロックが見つかりません。';
+
+  @override
+  String get errTaskBlockOnly => 'タスクを割り当てられるのは「やること」ブロックのみです。';
+
+  @override
+  String get errTaskNeedsText => '割り当てる前にタスクの内容を入力してください。';
+
+  @override
+  String get errAssigneeGone => '担当者はもうワークスペースにいません。';
+
+  @override
+  String get errOnePeriodType => '期限の種類は1つだけ選んでください。';
+
+  @override
+  String get errDueNeedsTz => '時刻付きの期限にはタイムゾーンが必要です。';
+
+  @override
+  String get errPickDue => 'タスクの期限を選んでください。';
+
+  @override
+  String get errNoPermMeetingNote => 'ミーティングのノートを作成する権限がありません';
+
+  @override
+  String get errEventNotFoundDeleted => '予定が見つかりません（削除された可能性があります）。';
+
+  @override
+  String get errOccurrenceHasNote => 'このミーティングにはすでにノートがあります。';
+
+  @override
+  String get errNoteSaveRetryOnline => 'ノートを保存できませんでした。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errNoteLinkFailed => 'ノートをミーティングに添付できませんでした。';
+
+  @override
+  String get errNoPermAttachNote => 'ノートを添付する権限がありません';
+
+  @override
+  String get errNoPermDetachNote => 'ノートを外す権限がありません';
+
+  @override
+  String get errEventNotFound => '予定が見つかりません。';
+
+  @override
+  String get errEventHasNote => 'この予定にはすでにノートがあります。';
+
+  @override
+  String get errNoPermCreateEvent => '予定を作成する権限がありません';
+
+  @override
+  String get errNoPermEditEvent => '予定を編集する権限がありません';
+
+  @override
+  String get errNoPermDeleteEvent => '予定を削除する権限がありません';
+
+  @override
+  String get errNoPermRestoreEvent => '予定を復元する権限がありません';
+
+  @override
+  String get errEndAfterStart => '終了時刻は開始時刻より後にしてください。';
+
+  @override
+  String get errCalendarNotLoaded => 'カレンダーの読み込みが完了していません。しばらくしてからもう一度お試しください。';
+
+  @override
+  String get errEventSaveFailed => '予定を保存できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errEventDeleteFailed => '予定を削除できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errEventRestoreFailed => '予定を復元できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errNoPermMeetingNotes => 'ミーティングのメモを取る権限がありません';
+
+  @override
+  String get errWriteOneLine => '少なくとも1行は書いてください';
+
+  @override
+  String get errNoPermEditNote => 'このノートを編集する権限がありません';
+
+  @override
+  String get errNoPermEditTemplate => 'テンプレートを編集する権限がありません';
+
+  @override
+  String get errOnlyTeamTemplates => '編集できるのはチームのテンプレートのみです';
+
+  @override
+  String get errActionFailed => '実行できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errCannotShareNote => 'このノートは共有できません';
+
+  @override
+  String get errPublicLinkOnPerm => '公開リンクをオンにできるのはオーナーまたは管理者のみです';
+
+  @override
+  String get errPublicLinkOnNet => '公開リンクをオンにするにはネットワークが必要です';
+
+  @override
+  String get errPublicLinkOffPerm => '公開リンクをオフにできるのはオーナーまたは管理者のみです';
+
+  @override
+  String get errLinkCreateNet => 'リンクを作成するにはネットワークが必要です';
+
+  @override
+  String get errPublicLinkOffNet => '公開リンクをオフにするにはネットワークが必要です';
+
+  @override
+  String get errNoPermEditFolder => 'フォルダを編集する権限がありません';
+
+  @override
+  String get errNoPermEditTag => 'タグを編集する権限がありません';
+
+  @override
+  String get errTagMergeFailed => 'このタグを統合できませんでした';
+
+  @override
+  String get errNoPermEditTask => 'タスクを編集する権限がありません';
+
+  @override
+  String get errTasksNotLoaded => 'タスク一覧の読み込みが完了していません。しばらくしてからもう一度お試しください。';
+
+  @override
+  String get errTaskSaveFailed => 'タスクを保存できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errNoPermAssignTask => 'タスクを割り当てる権限がありません';
+
+  @override
+  String get errTaskNotFoundDeleted => 'タスクが見つかりません（削除された可能性があります）。';
+
+  @override
+  String get errNoPermWriteMeeting => 'ミーティングのノートに書き込む権限がありません';
+
+  @override
+  String get errNoteEditedElsewhereRetry => 'ノートが別の場所で編集されました。もう一度お試しください。';
+
+  @override
+  String get errSaveRetryOnline => '保存できませんでした。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errDeleteForeverNet => '完全に削除するにはネットワークが必要です';
+
+  @override
+  String get errUndoFailed => '元に戻せませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errMemberGone => 'このメンバーはもうワークスペースにいません';
+
+  @override
+  String get errCannotChangeOwnRole => '自分のロールは変更できません';
+
+  @override
+  String get errNoPermSetRole => 'このロールを設定する権限がありません';
+
+  @override
+  String get errRoleChangeFailed => 'ロールを変更できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errNoPermRemoveMember => 'このメンバーを削除する権限がありません';
+
+  @override
+  String get errMemberRemoveFailed => 'メンバーを削除できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errAttachViewOnly => '閲覧権限のみのため、ファイルの追加・削除はできません';
+
+  @override
+  String get errTaskEditedElsewhere => 'タスクは別の場所で編集されました';
+
+  @override
+  String get errNoteEditedElsewhere => 'ノートは別の場所で編集されました';
+
+  @override
+  String get errEventEditedElsewhere => '予定は別の場所で編集されました';
+
+  @override
+  String get errEventNotFoundElsewhere => '予定が見つかりません（別の場所で削除された可能性があります）。';
+
+  @override
+  String get errNoteNotFoundDeleted => 'ノートが見つかりません（削除された可能性があります）。';
+
+  @override
+  String get errNoteNotFoundElsewhere => 'ノートが見つかりません（別の場所で削除された可能性があります）。';
+
+  @override
+  String get errTaskNotFoundElsewhere => 'タスクが見つかりません（別の場所で削除された可能性があります）。';
+
+  @override
+  String get errAgendaNeedsItem => 'ミーティングのアジェンダには項目が1つ以上必要です';
+
+  @override
+  String get errConflictNoLonger => 'この競合はもう対応不要です。';
+
+  @override
+  String get errServerUnreachable => 'サーバーに接続できません';
+
+  @override
+  String get errNotRejectedAnymore => 'この変更はもう拒否されていません。';
+
+  @override
+  String get errCalendarLoadFail => 'カレンダーを読み込めませんでした。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errNoPermViewCalendar => 'このワークスペースのカレンダーを閲覧する権限がありません';
+
+  @override
+  String get errTemplatesLoadFail =>
+      'テンプレートを読み込めませんでした。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errTagsLoadFail => 'タグを読み込めませんでした。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errMembersLoadFail => 'メンバー一覧を読み込めませんでした。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errTrashLoadFail => 'ゴミ箱を読み込めませんでした。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errFoldersLoadFail => 'フォルダを読み込めませんでした。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errInviteLoadFail => '招待を読み込めませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errWorkspaceCreateFail => 'ワークスペースを作成できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get errLocalDataOk => 'この端末に保存済みのデータは引き続き使えます。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errWeakNetLocalSafe =>
+      '接続が弱い可能性があります。この端末に保存済みの内容は失われていません。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get errNoPermViewNote => 'このノートを閲覧する権限がありません';
+
+  @override
+  String get errSaveFailed => '保存できませんでした';
+
+  @override
+  String get errShareStateLoadFail => '共有状態を読み込めませんでした。オンラインになってからもう一度お試しください。';
+
+  @override
+  String errRoleChangedElsewhere(String name, String role) {
+    return '$nameのロールが$roleに変更されました';
+  }
 }

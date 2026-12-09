@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,7 +61,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     try {
       await op();
     } on ShareException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

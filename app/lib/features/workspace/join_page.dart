@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -44,7 +45,7 @@ class JoinPage extends ConsumerWidget {
         body: StateBlock(
           art: const ToneArt(icon: 'cloud_off', tone: NoteTone.warn),
           title: context.l10n.wsfInviteLoadFail,
-          text: e is WorkspaceException ? e.message : context.l10n.wsfGenericError,
+          text: e is WorkspaceException ? context.l10n.errMsg(e.message) : context.l10n.wsfGenericError,
           actions: [
             PillButton(label: context.l10n.wsfRetry, onTap: () => ref.invalidate(inviteProvider(token))),
             PillButton(label: context.l10n.wsfBackToMyList, kind: BtnKind.text, onTap: toList),
@@ -166,7 +167,7 @@ class _JoinViewState extends State<JoinView> {
       await widget.onJoin();
       if (mounted) setState(() => _joined = true);
     } on WorkspaceException catch (e) {
-      if (mounted) setState(() => _failure = e.message);
+      if (mounted) setState(() => _failure = context.l10n.errMsg(e.message));
     } finally {
       if (mounted) setState(() => _joining = false);
     }

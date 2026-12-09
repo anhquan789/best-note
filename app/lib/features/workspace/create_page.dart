@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -86,7 +87,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _failure = e.message;
+          _failure = context.l10n.errMsg(e.message);
         });
       }
     }

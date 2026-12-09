@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,7 +34,7 @@ class FoldersPage extends ConsumerWidget {
       await op();
       return true;
     } on FolderException catch (e) {
-      if (context.mounted) _toast(context, e.message);
+      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
       return false;
     }
   }
@@ -108,7 +109,7 @@ class FoldersPage extends ConsumerWidget {
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: context.l10n.foldersErrorTitle,
-        text: e is FolderException ? e.message : context.l10n.foldersErrorText,
+        text: e is FolderException ? context.l10n.errMsg(e.message) : context.l10n.foldersErrorText,
         actions: [PillButton(label: context.l10n.foldersRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(foldersProvider))],
       ),
       data: (items) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

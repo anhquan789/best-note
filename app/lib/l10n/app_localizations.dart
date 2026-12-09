@@ -19813,6 +19813,504 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Quản trị viên chỉ đổi được vai trò Người chỉnh sửa, Người bình luận, Người xem; không đụng tới Chủ sở hữu hay Quản trị viên khác.'**
   String get wsfPermManageNote;
+
+  /// No description provided for @errTaskBlockMissing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy khối việc trong ghi chú.'**
+  String get errTaskBlockMissing;
+
+  /// No description provided for @errTaskBlockOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ giao việc cho khối việc cần làm.'**
+  String get errTaskBlockOnly;
+
+  /// No description provided for @errTaskNeedsText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy nhập nội dung việc trước khi giao.'**
+  String get errTaskNeedsText;
+
+  /// No description provided for @errAssigneeGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người được giao không còn trong không gian làm việc.'**
+  String get errAssigneeGone;
+
+  /// No description provided for @errOnePeriodType.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ chọn một kiểu hạn.'**
+  String get errOnePeriodType;
+
+  /// No description provided for @errDueNeedsTz.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn có giờ cần múi giờ.'**
+  String get errDueNeedsTz;
+
+  /// No description provided for @errPickDue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy chọn hạn cho việc.'**
+  String get errPickDue;
+
+  /// No description provided for @errNoPermMeetingNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền tạo ghi chú cho cuộc họp'**
+  String get errNoPermMeetingNote;
+
+  /// No description provided for @errEventNotFoundDeleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy sự kiện (có thể đã bị xóa).'**
+  String get errEventNotFoundDeleted;
+
+  /// No description provided for @errOccurrenceHasNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần họp này đã có ghi chú.'**
+  String get errOccurrenceHasNote;
+
+  /// No description provided for @errNoteSaveRetryOnline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lưu được ghi chú. Thử lại khi có mạng.'**
+  String get errNoteSaveRetryOnline;
+
+  /// No description provided for @errNoteLinkFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gắn được ghi chú vào cuộc họp.'**
+  String get errNoteLinkFailed;
+
+  /// No description provided for @errNoPermAttachNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền gắn ghi chú'**
+  String get errNoPermAttachNote;
+
+  /// No description provided for @errNoPermDetachNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền gỡ ghi chú'**
+  String get errNoPermDetachNote;
+
+  /// No description provided for @errEventNotFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy sự kiện.'**
+  String get errEventNotFound;
+
+  /// No description provided for @errEventHasNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện này đã có ghi chú.'**
+  String get errEventHasNote;
+
+  /// No description provided for @errNoPermCreateEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền tạo sự kiện'**
+  String get errNoPermCreateEvent;
+
+  /// No description provided for @errNoPermEditEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền sửa sự kiện'**
+  String get errNoPermEditEvent;
+
+  /// No description provided for @errNoPermDeleteEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền xóa sự kiện'**
+  String get errNoPermDeleteEvent;
+
+  /// No description provided for @errNoPermRestoreEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền khôi phục sự kiện'**
+  String get errNoPermRestoreEvent;
+
+  /// No description provided for @errEndAfterStart.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ kết thúc phải sau giờ bắt đầu.'**
+  String get errEndAfterStart;
+
+  /// No description provided for @errCalendarNotLoaded.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch chưa tải xong, thử lại sau giây lát.'**
+  String get errCalendarNotLoaded;
+
+  /// No description provided for @errEventSaveFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.'**
+  String get errEventSaveFailed;
+
+  /// No description provided for @errEventDeleteFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.'**
+  String get errEventDeleteFailed;
+
+  /// No description provided for @errEventRestoreFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không khôi phục được sự kiện. Kiểm tra mạng rồi thử lại.'**
+  String get errEventRestoreFailed;
+
+  /// No description provided for @errNoPermMeetingNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền ghi chú cho cuộc họp'**
+  String get errNoPermMeetingNotes;
+
+  /// No description provided for @errWriteOneLine.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy ghi ít nhất một dòng'**
+  String get errWriteOneLine;
+
+  /// No description provided for @errNoPermEditNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền sửa ghi chú này'**
+  String get errNoPermEditNote;
+
+  /// No description provided for @errNoPermEditTemplate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền sửa mẫu'**
+  String get errNoPermEditTemplate;
+
+  /// No description provided for @errOnlyTeamTemplates.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ sửa được mẫu của team'**
+  String get errOnlyTeamTemplates;
+
+  /// No description provided for @errActionFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thực hiện được. Kiểm tra mạng rồi thử lại.'**
+  String get errActionFailed;
+
+  /// No description provided for @errCannotShareNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không chia sẻ được ghi chú này'**
+  String get errCannotShareNote;
+
+  /// No description provided for @errPublicLinkOnPerm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu hoặc Quản trị viên mới bật được liên kết công khai'**
+  String get errPublicLinkOnPerm;
+
+  /// No description provided for @errPublicLinkOnNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để bật liên kết công khai'**
+  String get errPublicLinkOnNet;
+
+  /// No description provided for @errPublicLinkOffPerm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu hoặc Quản trị viên mới tắt được liên kết công khai'**
+  String get errPublicLinkOffPerm;
+
+  /// No description provided for @errLinkCreateNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để tạo liên kết'**
+  String get errLinkCreateNet;
+
+  /// No description provided for @errPublicLinkOffNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để tắt liên kết công khai'**
+  String get errPublicLinkOffNet;
+
+  /// No description provided for @errNoPermEditFolder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền sửa thư mục'**
+  String get errNoPermEditFolder;
+
+  /// No description provided for @errNoPermEditTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền sửa thẻ'**
+  String get errNoPermEditTag;
+
+  /// No description provided for @errTagMergeFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gộp được thẻ này'**
+  String get errTagMergeFailed;
+
+  /// No description provided for @errNoPermEditTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền sửa việc'**
+  String get errNoPermEditTask;
+
+  /// No description provided for @errTasksNotLoaded.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách việc chưa tải xong, thử lại sau giây lát.'**
+  String get errTasksNotLoaded;
+
+  /// No description provided for @errTaskSaveFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lưu được việc. Kiểm tra mạng rồi thử lại.'**
+  String get errTaskSaveFailed;
+
+  /// No description provided for @errNoPermAssignTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền giao việc'**
+  String get errNoPermAssignTask;
+
+  /// No description provided for @errTaskNotFoundDeleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy việc (có thể đã bị xóa).'**
+  String get errTaskNotFoundDeleted;
+
+  /// No description provided for @errNoPermWriteMeeting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền ghi vào ghi chú họp'**
+  String get errNoPermWriteMeeting;
+
+  /// No description provided for @errNoteEditedElsewhereRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú vừa được sửa ở nơi khác. Hãy thử lại.'**
+  String get errNoteEditedElsewhereRetry;
+
+  /// No description provided for @errSaveRetryOnline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lưu được. Thử lại khi có mạng.'**
+  String get errSaveRetryOnline;
+
+  /// No description provided for @errDeleteForeverNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần có mạng để xóa vĩnh viễn'**
+  String get errDeleteForeverNet;
+
+  /// No description provided for @errUndoFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không hoàn tác được. Kiểm tra mạng rồi thử lại.'**
+  String get errUndoFailed;
+
+  /// No description provided for @errMemberGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên này không còn trong không gian làm việc'**
+  String get errMemberGone;
+
+  /// No description provided for @errCannotChangeOwnRole.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không thể đổi vai trò của chính mình'**
+  String get errCannotChangeOwnRole;
+
+  /// No description provided for @errNoPermSetRole.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền đặt vai trò này'**
+  String get errNoPermSetRole;
+
+  /// No description provided for @errRoleChangeFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đổi được vai trò. Kiểm tra mạng rồi thử lại.'**
+  String get errRoleChangeFailed;
+
+  /// No description provided for @errNoPermRemoveMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền xóa thành viên này'**
+  String get errNoPermRemoveMember;
+
+  /// No description provided for @errMemberRemoveFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không xóa được thành viên. Kiểm tra mạng rồi thử lại.'**
+  String get errMemberRemoveFailed;
+
+  /// No description provided for @errAttachViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem nên không thêm hay gỡ tệp được'**
+  String get errAttachViewOnly;
+
+  /// No description provided for @errTaskEditedElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc đã được sửa ở nơi khác'**
+  String get errTaskEditedElsewhere;
+
+  /// No description provided for @errNoteEditedElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú đã được sửa ở nơi khác'**
+  String get errNoteEditedElsewhere;
+
+  /// No description provided for @errEventEditedElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện đã được sửa ở nơi khác'**
+  String get errEventEditedElsewhere;
+
+  /// No description provided for @errEventNotFoundElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).'**
+  String get errEventNotFoundElsewhere;
+
+  /// No description provided for @errNoteNotFoundDeleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy ghi chú (có thể đã bị xóa).'**
+  String get errNoteNotFoundDeleted;
+
+  /// No description provided for @errNoteNotFoundElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy ghi chú (có thể đã bị xóa ở nơi khác).'**
+  String get errNoteNotFoundElsewhere;
+
+  /// No description provided for @errTaskNotFoundElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy việc (có thể đã bị xóa ở nơi khác).'**
+  String get errTaskNotFoundElsewhere;
+
+  /// No description provided for @errAgendaNeedsItem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chương trình họp cần ít nhất một mục'**
+  String get errAgendaNeedsItem;
+
+  /// No description provided for @errConflictNoLonger.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xung đột này không còn cần xử lý.'**
+  String get errConflictNoLonger;
+
+  /// No description provided for @errServerUnreachable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không kết nối được máy chủ'**
+  String get errServerUnreachable;
+
+  /// No description provided for @errNotRejectedAnymore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi này không còn bị từ chối.'**
+  String get errNotRejectedAnymore;
+
+  /// No description provided for @errCalendarLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được lịch. Thử lại khi có mạng.'**
+  String get errCalendarLoadFail;
+
+  /// No description provided for @errNoPermViewCalendar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chưa có quyền xem lịch của không gian này'**
+  String get errNoPermViewCalendar;
+
+  /// No description provided for @errTemplatesLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được mẫu. Thử lại khi có mạng.'**
+  String get errTemplatesLoadFail;
+
+  /// No description provided for @errTagsLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được thẻ. Thử lại khi có mạng.'**
+  String get errTagsLoadFail;
+
+  /// No description provided for @errMembersLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được danh sách thành viên. Thử lại khi có mạng.'**
+  String get errMembersLoadFail;
+
+  /// No description provided for @errTrashLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được thùng rác. Thử lại khi có mạng.'**
+  String get errTrashLoadFail;
+
+  /// No description provided for @errFoldersLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được thư mục. Thử lại khi có mạng.'**
+  String get errFoldersLoadFail;
+
+  /// No description provided for @errInviteLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được lời mời. Kiểm tra mạng rồi thử lại.'**
+  String get errInviteLoadFail;
+
+  /// No description provided for @errWorkspaceCreateFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tạo được không gian. Kiểm tra mạng rồi thử lại.'**
+  String get errWorkspaceCreateFail;
+
+  /// No description provided for @errLocalDataOk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.'**
+  String get errLocalDataOk;
+
+  /// No description provided for @errWeakNetLocalSafe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.'**
+  String get errWeakNetLocalSafe;
+
+  /// No description provided for @errNoPermViewNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền xem ghi chú này'**
+  String get errNoPermViewNote;
+
+  /// No description provided for @errSaveFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lưu được'**
+  String get errSaveFailed;
+
+  /// No description provided for @errShareStateLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được trạng thái chia sẻ. Thử lại khi có mạng.'**
+  String get errShareStateLoadFail;
+
+  /// No description provided for @errRoleChangedElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò của {name} vừa được đổi thành {role}'**
+  String errRoleChangedElsewhere(String name, String role);
 }
 
 class _AppLocalizationsDelegate

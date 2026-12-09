@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/meeting/event_note_series.dart';
@@ -33,12 +34,13 @@ class _SeriesTimelineViewState extends ConsumerState<SeriesTimelineView> {
     if (_busy != null) return;
     setState(() => _busy = start);
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     final failedText = context.l10n.seriesCreateFailed;
     try {
       final id = await ref.read(createSessionNoteProvider)(widget.eventId, start);
       if (mounted) widget.onOpenNote(id);
     } on CalendarException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(failedText)));
     } finally {

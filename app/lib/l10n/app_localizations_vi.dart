@@ -11013,4 +11013,288 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wsfPermManageNote =>
       'Quản trị viên chỉ đổi được vai trò Người chỉnh sửa, Người bình luận, Người xem; không đụng tới Chủ sở hữu hay Quản trị viên khác.';
+
+  @override
+  String get errTaskBlockMissing => 'Không tìm thấy khối việc trong ghi chú.';
+
+  @override
+  String get errTaskBlockOnly => 'Chỉ giao việc cho khối việc cần làm.';
+
+  @override
+  String get errTaskNeedsText => 'Hãy nhập nội dung việc trước khi giao.';
+
+  @override
+  String get errAssigneeGone =>
+      'Người được giao không còn trong không gian làm việc.';
+
+  @override
+  String get errOnePeriodType => 'Chỉ chọn một kiểu hạn.';
+
+  @override
+  String get errDueNeedsTz => 'Hạn có giờ cần múi giờ.';
+
+  @override
+  String get errPickDue => 'Hãy chọn hạn cho việc.';
+
+  @override
+  String get errNoPermMeetingNote =>
+      'Bạn không có quyền tạo ghi chú cho cuộc họp';
+
+  @override
+  String get errEventNotFoundDeleted =>
+      'Không tìm thấy sự kiện (có thể đã bị xóa).';
+
+  @override
+  String get errOccurrenceHasNote => 'Lần họp này đã có ghi chú.';
+
+  @override
+  String get errNoteSaveRetryOnline =>
+      'Không lưu được ghi chú. Thử lại khi có mạng.';
+
+  @override
+  String get errNoteLinkFailed => 'Không gắn được ghi chú vào cuộc họp.';
+
+  @override
+  String get errNoPermAttachNote => 'Bạn không có quyền gắn ghi chú';
+
+  @override
+  String get errNoPermDetachNote => 'Bạn không có quyền gỡ ghi chú';
+
+  @override
+  String get errEventNotFound => 'Không tìm thấy sự kiện.';
+
+  @override
+  String get errEventHasNote => 'Sự kiện này đã có ghi chú.';
+
+  @override
+  String get errNoPermCreateEvent => 'Bạn không có quyền tạo sự kiện';
+
+  @override
+  String get errNoPermEditEvent => 'Bạn không có quyền sửa sự kiện';
+
+  @override
+  String get errNoPermDeleteEvent => 'Bạn không có quyền xóa sự kiện';
+
+  @override
+  String get errNoPermRestoreEvent => 'Bạn không có quyền khôi phục sự kiện';
+
+  @override
+  String get errEndAfterStart => 'Giờ kết thúc phải sau giờ bắt đầu.';
+
+  @override
+  String get errCalendarNotLoaded =>
+      'Lịch chưa tải xong, thử lại sau giây lát.';
+
+  @override
+  String get errEventSaveFailed =>
+      'Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errEventDeleteFailed =>
+      'Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errEventRestoreFailed =>
+      'Không khôi phục được sự kiện. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errNoPermMeetingNotes => 'Bạn không có quyền ghi chú cho cuộc họp';
+
+  @override
+  String get errWriteOneLine => 'Hãy ghi ít nhất một dòng';
+
+  @override
+  String get errNoPermEditNote => 'Bạn không có quyền sửa ghi chú này';
+
+  @override
+  String get errNoPermEditTemplate => 'Bạn không có quyền sửa mẫu';
+
+  @override
+  String get errOnlyTeamTemplates => 'Chỉ sửa được mẫu của team';
+
+  @override
+  String get errActionFailed =>
+      'Không thực hiện được. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errCannotShareNote => 'Không chia sẻ được ghi chú này';
+
+  @override
+  String get errPublicLinkOnPerm =>
+      'Chỉ Chủ sở hữu hoặc Quản trị viên mới bật được liên kết công khai';
+
+  @override
+  String get errPublicLinkOnNet => 'Cần mạng để bật liên kết công khai';
+
+  @override
+  String get errPublicLinkOffPerm =>
+      'Chỉ Chủ sở hữu hoặc Quản trị viên mới tắt được liên kết công khai';
+
+  @override
+  String get errLinkCreateNet => 'Cần mạng để tạo liên kết';
+
+  @override
+  String get errPublicLinkOffNet => 'Cần mạng để tắt liên kết công khai';
+
+  @override
+  String get errNoPermEditFolder => 'Bạn không có quyền sửa thư mục';
+
+  @override
+  String get errNoPermEditTag => 'Bạn không có quyền sửa thẻ';
+
+  @override
+  String get errTagMergeFailed => 'Không gộp được thẻ này';
+
+  @override
+  String get errNoPermEditTask => 'Bạn không có quyền sửa việc';
+
+  @override
+  String get errTasksNotLoaded =>
+      'Danh sách việc chưa tải xong, thử lại sau giây lát.';
+
+  @override
+  String get errTaskSaveFailed =>
+      'Không lưu được việc. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errNoPermAssignTask => 'Bạn không có quyền giao việc';
+
+  @override
+  String get errTaskNotFoundDeleted =>
+      'Không tìm thấy việc (có thể đã bị xóa).';
+
+  @override
+  String get errNoPermWriteMeeting => 'Bạn không có quyền ghi vào ghi chú họp';
+
+  @override
+  String get errNoteEditedElsewhereRetry =>
+      'Ghi chú vừa được sửa ở nơi khác. Hãy thử lại.';
+
+  @override
+  String get errSaveRetryOnline => 'Không lưu được. Thử lại khi có mạng.';
+
+  @override
+  String get errDeleteForeverNet => 'Cần có mạng để xóa vĩnh viễn';
+
+  @override
+  String get errUndoFailed => 'Không hoàn tác được. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errMemberGone =>
+      'Thành viên này không còn trong không gian làm việc';
+
+  @override
+  String get errCannotChangeOwnRole =>
+      'Bạn không thể đổi vai trò của chính mình';
+
+  @override
+  String get errNoPermSetRole => 'Bạn không có quyền đặt vai trò này';
+
+  @override
+  String get errRoleChangeFailed =>
+      'Không đổi được vai trò. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errNoPermRemoveMember => 'Bạn không có quyền xóa thành viên này';
+
+  @override
+  String get errMemberRemoveFailed =>
+      'Không xóa được thành viên. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errAttachViewOnly =>
+      'Bạn chỉ có quyền xem nên không thêm hay gỡ tệp được';
+
+  @override
+  String get errTaskEditedElsewhere => 'Việc đã được sửa ở nơi khác';
+
+  @override
+  String get errNoteEditedElsewhere => 'Ghi chú đã được sửa ở nơi khác';
+
+  @override
+  String get errEventEditedElsewhere => 'Sự kiện đã được sửa ở nơi khác';
+
+  @override
+  String get errEventNotFoundElsewhere =>
+      'Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).';
+
+  @override
+  String get errNoteNotFoundDeleted =>
+      'Không tìm thấy ghi chú (có thể đã bị xóa).';
+
+  @override
+  String get errNoteNotFoundElsewhere =>
+      'Không tìm thấy ghi chú (có thể đã bị xóa ở nơi khác).';
+
+  @override
+  String get errTaskNotFoundElsewhere =>
+      'Không tìm thấy việc (có thể đã bị xóa ở nơi khác).';
+
+  @override
+  String get errAgendaNeedsItem => 'Chương trình họp cần ít nhất một mục';
+
+  @override
+  String get errConflictNoLonger => 'Xung đột này không còn cần xử lý.';
+
+  @override
+  String get errServerUnreachable => 'Không kết nối được máy chủ';
+
+  @override
+  String get errNotRejectedAnymore => 'Thay đổi này không còn bị từ chối.';
+
+  @override
+  String get errCalendarLoadFail => 'Chưa tải được lịch. Thử lại khi có mạng.';
+
+  @override
+  String get errNoPermViewCalendar =>
+      'Bạn chưa có quyền xem lịch của không gian này';
+
+  @override
+  String get errTemplatesLoadFail => 'Chưa tải được mẫu. Thử lại khi có mạng.';
+
+  @override
+  String get errTagsLoadFail => 'Chưa tải được thẻ. Thử lại khi có mạng.';
+
+  @override
+  String get errMembersLoadFail =>
+      'Chưa tải được danh sách thành viên. Thử lại khi có mạng.';
+
+  @override
+  String get errTrashLoadFail =>
+      'Chưa tải được thùng rác. Thử lại khi có mạng.';
+
+  @override
+  String get errFoldersLoadFail =>
+      'Chưa tải được thư mục. Thử lại khi có mạng.';
+
+  @override
+  String get errInviteLoadFail =>
+      'Không tải được lời mời. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errWorkspaceCreateFail =>
+      'Không tạo được không gian. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get errLocalDataOk =>
+      'Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.';
+
+  @override
+  String get errWeakNetLocalSafe =>
+      'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.';
+
+  @override
+  String get errNoPermViewNote => 'Bạn không có quyền xem ghi chú này';
+
+  @override
+  String get errSaveFailed => 'Không lưu được';
+
+  @override
+  String get errShareStateLoadFail =>
+      'Chưa tải được trạng thái chia sẻ. Thử lại khi có mạng.';
+
+  @override
+  String errRoleChangedElsewhere(String name, String role) {
+    return 'Vai trò của $name vừa được đổi thành $role';
+  }
 }

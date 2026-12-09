@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../../l10n/error_l10n.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -82,7 +84,7 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
       if (mounted) setState(() => _doc = saved);
       return true;
     } on MeetingModeException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
       return false;
     }
   }
