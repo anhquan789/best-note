@@ -141,9 +141,8 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
             else ...[
               Text(context.edVer.compareSummary(diff.added, diff.removed, diff.changed), key: const Key('cmp-summary'), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
               const SizedBox(height: AppTokens.s2),
-              Row(children: [
+              Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
                 _Mode(key: const Key('cmp-mode-unified'), label: context.edVer.compareModeUnified, on: !_columns, onTap: () => setState(() => _columns = false)),
-                const SizedBox(width: AppTokens.s2),
                 _Mode(key: const Key('cmp-mode-columns'), label: context.edVer.compareModeColumns, on: _columns, onTap: () => setState(() => _columns = true)),
               ]),
               const SizedBox(height: AppTokens.s3),

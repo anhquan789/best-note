@@ -138,7 +138,7 @@ class ReauthGoogleButton extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 48,
+          constraints: const BoxConstraints(minHeight: 48),
           decoration: BoxDecoration(
             color: t.surface,
             borderRadius: BorderRadius.circular(AppTokens.rLg),
@@ -148,7 +148,7 @@ class ReauthGoogleButton extends StatelessWidget {
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             ProviderButton.mark(),
             const SizedBox(width: AppTokens.s3),
-            Text(context.l10n.authDelConfirmReauth, style: ts(t.ink, 16, w: FontWeight.w700)),
+            Flexible(child: Text(context.l10n.authDelConfirmReauth, textAlign: TextAlign.center, style: ts(t.ink, 16, w: FontWeight.w700))),
           ]),
         ),
       ),
@@ -170,7 +170,7 @@ class _Stepper extends StatelessWidget {
           decoration: BoxDecoration(color: done ? t.success : t.surface3, shape: BoxShape.circle),
           child: done ? AppIcon('check', size: 16, color: t.onColor) : Text(n, style: ts(active ? t.ink : t.ink3, 13, w: FontWeight.w800)),
         );
-    return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+    return Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, runSpacing: AppTokens.s2, children: [
       dot('1', verified, !verified),
       const SizedBox(width: AppTokens.s2),
       Text(context.l10n.authDelStepVerify, style: ts(t.ink, 14, w: FontWeight.w800)),

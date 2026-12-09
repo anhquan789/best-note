@@ -1,3 +1,4 @@
+import '../../l10n/note_text_l10n.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -392,7 +393,7 @@ class _HitRow extends StatelessWidget {
             const SizedBox(height: AppTokens.s1),
             Text.rich(_marked(snip.text, snip.ranges, ts(t.ink2, 14, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
             const SizedBox(height: AppTokens.s1),
-            Text([if (folderName.isNotEmpty) folderName, n.time].join(' · ') + (hit.foldedMatch ? context.l10n.searchFoldedMatch : ''), style: ts(t.ink3, 12)),
+            Text([if (folderName.isNotEmpty) folderName, context.l10n.noteTimeText(n.time)].join(' · ') + (hit.foldedMatch ? context.l10n.searchFoldedMatch : ''), style: ts(t.ink3, 12)),
           ]),
         ),
       ),

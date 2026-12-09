@@ -74,9 +74,8 @@ class _NoteVersionViewPageState extends ConsumerState<NoteVersionViewPage> {
                 ]),
                 const SizedBox(height: AppTokens.s3),
                 if (!isCurrent) ...[
-                  Row(children: [
+                  Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
                     _Tab(key: const Key('vv-tab-content'), label: context.edVer.tabContent, on: !_diff, onTap: () => setState(() => _diff = false)),
-                    const SizedBox(width: AppTokens.s2),
                     _Tab(key: const Key('vv-tab-diff'), label: context.edVer.tabDiff, on: _diff, onTap: () => setState(() => _diff = true)),
                   ]),
                   const SizedBox(height: AppTokens.s3),
