@@ -9780,4 +9780,794 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get edExpUntitled => '無題のノート';
+
+  @override
+  String get edMeetTitle => 'ミーティングモード';
+
+  @override
+  String get edMeetBack => '戻る';
+
+  @override
+  String get edMeetFinish => '終了';
+
+  @override
+  String get edMeetOffline => 'オフライン — クイックメモはこの端末に保存されます';
+
+  @override
+  String get edMeetViewerNotice => 'ミーティングのタイマーは閲覧できます。決定事項やタスクの記録には編集権限が必要です。';
+
+  @override
+  String get edMeetDecision => '決定事項を記録';
+
+  @override
+  String get edMeetAddTask => 'タスクを追加';
+
+  @override
+  String get edMeetNext => '次の項目';
+
+  @override
+  String get edMeetFinishMeeting => 'ミーティングを終了';
+
+  @override
+  String get edMeetPause => '一時停止';
+
+  @override
+  String get edMeetResume => '再開';
+
+  @override
+  String get edMeetPaused => '一時停止中';
+
+  @override
+  String get edMeetDecisionTitle => '決定事項を記録';
+
+  @override
+  String get edMeetDecisionHint => '何が決まりましたか？';
+
+  @override
+  String get edMeetDecisionField => '決定事項の内容';
+
+  @override
+  String get edMeetRecord => '記録';
+
+  @override
+  String get edMeetCancel => 'キャンセル';
+
+  @override
+  String get edMeetTaskTitle => 'タスクを追加';
+
+  @override
+  String get edMeetTaskHint => 'やること';
+
+  @override
+  String get edMeetTaskField => 'タスクの内容';
+
+  @override
+  String get edMeetAssignTo => '担当者';
+
+  @override
+  String get edMeetNobody => '未割り当て';
+
+  @override
+  String get edMeetDue => '期限';
+
+  @override
+  String get edMeetNoDue => '期限なし';
+
+  @override
+  String get edMeetToday => '今日';
+
+  @override
+  String get edMeetTomorrow => '明日';
+
+  @override
+  String get edMeetInAWeek => '7日後';
+
+  @override
+  String get edMeetSummaryTitle => 'ミーティングの要約';
+
+  @override
+  String get edMeetShare => '共有';
+
+  @override
+  String get edMeetSaveToNote => 'ノートに保存';
+
+  @override
+  String get edMeetSavedToNote => 'ノートに保存しました';
+
+  @override
+  String get edMeetDone => '完了';
+
+  @override
+  String get edMeetExitTitle => 'ミーティングモードを終了しますか？';
+
+  @override
+  String get edMeetExitBody => '記録した決定事項とタスクはノートに残ります。';
+
+  @override
+  String get edMeetStay => '残る';
+
+  @override
+  String get edMeetLeave => '終了する';
+
+  @override
+  String get edMeetLoadError => 'ミーティングのノートを開けませんでした';
+
+  @override
+  String get edMeetRetry => 'もう一度試す';
+
+  @override
+  String get edMeetCopied => '要約をコピーしました';
+
+  @override
+  String get edMeetDecisionSaved => '決定事項を記録しました';
+
+  @override
+  String get edMeetTaskSaved => 'タスクを追加しました';
+
+  @override
+  String get edMeetAgenda => 'アジェンダ';
+
+  @override
+  String get edMeetToEventTitle => 'テキストから予定へ';
+
+  @override
+  String get edMeetToEventOffline => 'オフライン — 予定はこの端末に保存され、オンラインになると同期されます';
+
+  @override
+  String get edMeetToEventHint =>
+      '点線の付いたフレーズをタップして予定を作成します。解析はあなたの端末内でのみ行われます。';
+
+  @override
+  String get edMeetToEventViewer => '予定を作成できるのは編集権限のある人のみです。';
+
+  @override
+  String get edMeetNoMatch => 'このノートに日時が見つかりません。';
+
+  @override
+  String get edMeetFound => '見つかった日時';
+
+  @override
+  String get edMeetSheetTitle => 'ノートから予定を作成しますか？';
+
+  @override
+  String get edMeetEventName => '予定名';
+
+  @override
+  String get edMeetDuration => '所要時間';
+
+  @override
+  String get edMeetColor => '色';
+
+  @override
+  String get edMeetSkip => 'スキップ';
+
+  @override
+  String get edMeetCreate => '予定を作成';
+
+  @override
+  String get edMeetAskTime => '何時ですか？';
+
+  @override
+  String get edMeetNoTimeNote => 'テキストに時刻がないため09:00に設定しました。あとで変更できます。';
+
+  @override
+  String get edMeetView => '表示';
+
+  @override
+  String get edMeetSavedOffline => 'この端末に保存しました。オンラインになると同期されます';
+
+  @override
+  String get edMeetEmptyName => '予定に名前を付けてください';
+
+  @override
+  String edMeetItemOf(int i, int n) {
+    return '項目 $i/$n';
+  }
+
+  @override
+  String edMeetPlanned(int minutes) {
+    return '予定 $minutes分';
+  }
+
+  @override
+  String edMeetOver(String clock) {
+    return '超過 $clock';
+  }
+
+  @override
+  String edMeetCounts(int d, int t) {
+    return '決定事項$d件 · タスク$t件を記録';
+  }
+
+  @override
+  String edMeetAssigneeChip(String name) {
+    return '$nameに割り当て';
+  }
+
+  @override
+  String edMeetCreatedEvent(String title) {
+    return '予定「$title」を作成しました';
+  }
+
+  @override
+  String edMeetHitLabel(String text) {
+    return '「$text」から予定を作成';
+  }
+
+  @override
+  String get edMeetMinutes1h => '1時間';
+
+  @override
+  String edMeetMinutesHours(int h) {
+    return '$h時間';
+  }
+
+  @override
+  String edMeetMinutesMin(int m) {
+    return '$m分';
+  }
+
+  @override
+  String get edEvnBadge => '予定から · 自動更新';
+
+  @override
+  String get edEvnOpenEvent => '予定を開く';
+
+  @override
+  String get edEvnWhoCanView => '閲覧・編集できる人';
+
+  @override
+  String get edEvnSeries => 'シリーズ全体の共有ノート';
+
+  @override
+  String get edEvnAccessTitle => '閲覧・編集できる人';
+
+  @override
+  String get edEvnAccessBack => 'ノートに戻る';
+
+  @override
+  String get edEvnAccessIntro => '閲覧・編集の権限はワークスペースでのロールに従い、予定の招待者リストには従いません。';
+
+  @override
+  String get edEvnAccessNote => '予定に招待された人は通知を受け取るだけで、招待によってこのノートへの権限は変わりません。';
+
+  @override
+  String get edEvnAccessNotMember => 'ワークスペース外の人は、予定に招待されていてもこのノートを見られません。';
+
+  @override
+  String get edEvnMe => 'あなた';
+
+  @override
+  String get edEvnInEvent => '予定に参加';
+
+  @override
+  String get edEvnCanView => '閲覧';
+
+  @override
+  String get edEvnCanComment => 'コメント';
+
+  @override
+  String get edEvnCanEdit => '編集';
+
+  @override
+  String get edEvnLoadError => 'メンバー一覧を読み込めませんでした';
+
+  @override
+  String get edEvnRetry => 'もう一度試す';
+
+  @override
+  String get edEvnNoMembers => 'メンバーはまだいません。';
+
+  @override
+  String get edEvnNone => '権限なし';
+
+  @override
+  String get edEvnOfflineTitle => 'このノートのデータはまだありません';
+
+  @override
+  String get edEvnOfflineText =>
+      'このノートはこの端末にまだダウンロードされておらず、オフラインのため開けません。空のノートではありません。内容はサーバーに安全に保存されています。';
+
+  @override
+  String get edEvnOfflineAction => 'もう一度読み込む';
+
+  @override
+  String get edEvnOfflineBack => 'ノート一覧に戻る';
+
+  @override
+  String edEvnOrdinal(int n) {
+    return 'シリーズの$n回目';
+  }
+
+  @override
+  String get edEvnAttendeesNone => '招待者なし';
+
+  @override
+  String edEvnAttendees(int n) {
+    return '$n人を招待';
+  }
+
+  @override
+  String edEvnRowLabel(String name, String role, String perms) {
+    return '$name、$role：$perms';
+  }
+
+  @override
+  String get edLockChip => 'ロック';
+
+  @override
+  String get edLockChipOn => 'ロック中';
+
+  @override
+  String get edLockBack => '戻る';
+
+  @override
+  String get edLockTitle => 'ノートをロック';
+
+  @override
+  String get edLockSwitchLabel => 'このノートをロック';
+
+  @override
+  String get edLockSwitchSub => 'このノートのみ。ほかのノートには影響しません';
+
+  @override
+  String get edLockHideLabel => '一覧でプレビューを隠す';
+
+  @override
+  String get edLockHideSub => '検索結果でも隠します（タイトルは表示されます）';
+
+  @override
+  String get edLockRelockLabel => '再ロックまでの時間';
+
+  @override
+  String get edLockInfoOff => 'オンにすると、このノートを開くたびに認証が必要になります。';
+
+  @override
+  String get edLockInfoOn =>
+      'Face ID／指紋または端末のパスコードで開きます。アプリがバックグラウンドに移るとノートの内容は隠されるため、アプリ切り替え画面にも表示されません。この設定はこの端末のみに適用されます。';
+
+  @override
+  String get edLockUnavailable => 'このバージョンではノートのロックは利用できません（端末の認証が未接続です）。';
+
+  @override
+  String get edLockOffTitle => 'このノートのロックをオフにしますか？';
+
+  @override
+  String get edLockOffText => 'ノートのプレビューが一覧と検索に再び表示されます。';
+
+  @override
+  String get edLockKeep => 'ロックを維持';
+
+  @override
+  String get edLockTurnOff => 'ロックをオフ';
+
+  @override
+  String get edLockLockedTitle => 'ノートはロックされています';
+
+  @override
+  String get edLockLockedText => '認証して内容を表示します。';
+
+  @override
+  String get edLockUnlock => '生体認証で開く';
+
+  @override
+  String get edLockAuthenticating => '認証中…';
+
+  @override
+  String get edLockFailed => '認識できませんでした。もう一度お試しください。';
+
+  @override
+  String get edLockTooMany => '3回以上失敗しました。30秒後にもう一度お試しください。';
+
+  @override
+  String get edLockUnavailableAuth => '端末の認証が設定されていないため、このノートを開けません。';
+
+  @override
+  String get edViewBack => 'ノートに戻る';
+
+  @override
+  String get edViewLoadError => 'ノートを開けませんでした';
+
+  @override
+  String get edViewRetry => 'もう一度試す';
+
+  @override
+  String get edViewFindChip => 'ノート内を検索';
+
+  @override
+  String get edViewFindHint => 'ノート内を検索';
+
+  @override
+  String get edViewNone => 'なし';
+
+  @override
+  String get edViewPrev => '前の結果';
+
+  @override
+  String get edViewNext => '次の結果';
+
+  @override
+  String get edViewMatchCase => '大文字と小文字を区別';
+
+  @override
+  String get edViewClear => '検索語を消去';
+
+  @override
+  String get edViewFindEmptyDoc => 'このノートには検索できる内容がまだありません。';
+
+  @override
+  String get edViewCollapseChip => 'セクションの折りたたみ／展開';
+
+  @override
+  String get edViewCollapseTitle => 'セクションの折りたたみ／展開';
+
+  @override
+  String get edViewExpandAll => 'すべて展開';
+
+  @override
+  String get edViewCollapseAll => 'すべて折りたたむ';
+
+  @override
+  String get edViewCollapseNote => '折りたたみ状態はあなたの端末にのみ保存され、共有ノートの他の人には影響しません。';
+
+  @override
+  String get edViewNoSectionsTitle => '折りたためるセクションはまだありません';
+
+  @override
+  String get edViewNoSectionsText => 'ノートにセクション見出しを追加すると、各部分を折りたたみ／展開できます。';
+
+  @override
+  String edViewCountLabel(int i, int total) {
+    return '$total件中$i件目';
+  }
+
+  @override
+  String edViewHidden(int n) {
+    return '$n行を非表示';
+  }
+
+  @override
+  String edViewCollapseSection(String title) {
+    return 'セクション「$title」を折りたたむ';
+  }
+
+  @override
+  String edViewExpandSection(String title) {
+    return 'セクション「$title」を展開';
+  }
+
+  @override
+  String get edLinksTitle => 'ノート間のリンク';
+
+  @override
+  String get edLinksChip => 'リンク';
+
+  @override
+  String get edLinksBack => 'ノートに戻る';
+
+  @override
+  String get edLinksLoadError => 'リンクを読み込めませんでした';
+
+  @override
+  String get edLinksRetry => 'もう一度試す';
+
+  @override
+  String get edLinksOutTitle => 'このノートのリンク';
+
+  @override
+  String get edLinksOutEmpty =>
+      'このノートはまだどのノートにもリンクしていません。下のボタンで追加するか、[[ノート名]]と入力してください。';
+
+  @override
+  String get edLinksGone => 'ノートは存在しません（削除または名前変更）';
+
+  @override
+  String get edLinksAdd => 'リンクを追加';
+
+  @override
+  String get edLinksPickTitle => 'リンクするノートを選択';
+
+  @override
+  String get edLinksPickEmpty => 'リンクできるほかのノートはまだありません。';
+
+  @override
+  String get edLinksAdded => 'ノートの末尾にリンクを追加しました';
+
+  @override
+  String get edLinksAddFailed => 'リンクを追加できませんでした。後でもう一度お試しください。';
+
+  @override
+  String get edLinksViewOnly => '閲覧またはコメントのみの権限のため、リンクは追加できません。';
+
+  @override
+  String get edLinksHint =>
+      'ノート内に[[ノート名]]と入力するとリンクできます。言及されたノートには「言及元」が表示されます。';
+
+  @override
+  String get edLinksBackEmpty => 'このノートに言及しているノートはまだありません。';
+
+  @override
+  String edLinksBackTitle(int n) {
+    return '言及元 $n';
+  }
+
+  @override
+  String edLinksOpen(String title) {
+    return 'ノート「$title」を開く';
+  }
+
+  @override
+  String edLinksGoneLabel(String title) {
+    return '$titleへのリンク：ノートは存在しません';
+  }
+
+  @override
+  String edLinksBackLabel(String title, String snippet) {
+    return '$titleで言及：$snippet';
+  }
+
+  @override
+  String get edPresMe => 'あなた';
+
+  @override
+  String get edPresTyping => '入力中';
+
+  @override
+  String get edPresViewing => '閲覧中';
+
+  @override
+  String get edPresBarFew => 'アバターはノートの上部に表示され、相手が退出すると消えます。';
+
+  @override
+  String get edPresOffline =>
+      'オフラインのため、閲覧中の人は表示されず、エラーも出ません。通常どおり閲覧・編集でき、すべての変更はオンラインになると統合されます。';
+
+  @override
+  String get edPresUnavailableTitle => 'ノートを開いている人を表示できません';
+
+  @override
+  String get edPresUnavailableText =>
+      'この機能はこのバージョンでは利用できません。ノートは通常どおり閲覧・編集できます。';
+
+  @override
+  String get edPresLockedTitle => 'ノートはロックされています';
+
+  @override
+  String get edPresLockedText => 'ノートのロックを解除すると、開いている人を確認できます。';
+
+  @override
+  String get edPresBarHint => 'タップして全員の名前を表示';
+
+  @override
+  String edPresTitle(int total) {
+    return '閲覧中 · $total';
+  }
+
+  @override
+  String edPresBarMany(int n) {
+    return 'ノートのバーにはアバターが数個しか入らないため、「+$n」は残りの人数です。下の一覧にすべての名前が表示されます。';
+  }
+
+  @override
+  String get edEdChipViewer => '閲覧のみ';
+
+  @override
+  String get edEdChipCommenter => 'コメントのみ';
+
+  @override
+  String get edEdBannerViewer => '閲覧のみ：内容はリアルタイムで更新されますが、入力はできません。';
+
+  @override
+  String get edEdBannerCommenter => '閲覧とコメントはできますが、内容の編集はまだできません。';
+
+  @override
+  String get edEdCheckBlocked => '閲覧権限のみのため、このチェックは変更できません';
+
+  @override
+  String get edEdRejectedTitle => '変更が拒否されました';
+
+  @override
+  String get edEdRejectedText =>
+      'オフライン中に権限が引き下げられました。下書きはこの端末に保持されているので、コピーできます。';
+
+  @override
+  String get edEdDraftCaption => 'この端末の下書き';
+
+  @override
+  String get edEdCopyDraft => '下書きをコピー';
+
+  @override
+  String get edEdDraftCopied => '下書きをコピーしました';
+
+  @override
+  String get edEdRejectedDetails => '拒否の詳細';
+
+  @override
+  String get edEdOutline => '目次';
+
+  @override
+  String get edEdOutlineClose => '閉じる';
+
+  @override
+  String get edEdToTop => 'ノートの先頭へ';
+
+  @override
+  String get edEdToBottom => 'ノートの末尾へ';
+
+  @override
+  String edEdSectionNow(String title) {
+    return '現在のセクション：$title';
+  }
+
+  @override
+  String edEdWords(int n) {
+    return '$n語';
+  }
+
+  @override
+  String edEdReadMinutes(int m) {
+    return '読了目安 約$m分';
+  }
+
+  @override
+  String edEdOutlineItem(String title) {
+    return 'セクション「$title」へ移動';
+  }
+
+  @override
+  String edEdAttachmentsChip(int n) {
+    return '添付ファイル · $n';
+  }
+
+  @override
+  String edEdImagesChip(int n) {
+    return '写真 · $n';
+  }
+
+  @override
+  String get edEdCommentsChipEmpty => 'コメント';
+
+  @override
+  String edEdCommentsChip(int n) {
+    return 'コメント · $n';
+  }
+
+  @override
+  String get edPageSaveBeforeAssign => 'タスクを割り当てる前にノートを保存してください。';
+
+  @override
+  String get edPageTodo => 'やること';
+
+  @override
+  String get edPageNoAccessTitle => 'このノートを閲覧する権限がありません';
+
+  @override
+  String get edPageNoAccessText => 'ワークスペースのオーナーまたは管理者に招待を依頼してください。';
+
+  @override
+  String get edPageToNotesList => 'ノート一覧に戻る';
+
+  @override
+  String get edPageOpenFailTitle => 'ノートを開けませんでした';
+
+  @override
+  String get edPageOpenFailText =>
+      '接続が弱い可能性があります。この端末に保存済みの内容は失われていません。オンラインになってからもう一度お試しください。';
+
+  @override
+  String get edPageRetry => 'もう一度試す';
+
+  @override
+  String get edPageTitleHint => 'タイトル';
+
+  @override
+  String get edPageNewNote => '新しいノート';
+
+  @override
+  String get edPageOfflineBanner => 'オフライン — 編集は引き続きでき、変更はオンラインになると統合されます';
+
+  @override
+  String get edPageTapBlockFirst => '先にブロックをタップしてください';
+
+  @override
+  String get edPageBackToList => 'ノート一覧に戻る';
+
+  @override
+  String get edPageSaved => '保存済み';
+
+  @override
+  String get edPageSaving => '保存中…';
+
+  @override
+  String get edPageSavedLocal => 'この端末に保存済み';
+
+  @override
+  String get edPageSaveFailed => '保存できません · 再試行';
+
+  @override
+  String get edPageNewVersionPick => '新しい版あり · 選択';
+
+  @override
+  String edPageSaveStatus(String label) {
+    return '保存状態：$label';
+  }
+
+  @override
+  String get edPageRetrySave => '保存を再試行';
+
+  @override
+  String get edPagePickVersionToKeep => '残す版を選択';
+
+  @override
+  String edPageTasksProgress(int done, int total) {
+    return 'タスク $done/$total';
+  }
+
+  @override
+  String get edPageHeadingHint => 'セクション見出し';
+
+  @override
+  String get edPageSubheadingHint => '小見出し';
+
+  @override
+  String get edPageMonoHint => 'コードまたは等幅テキスト';
+
+  @override
+  String get edPageBodyHint => '何か書いてみましょう…';
+
+  @override
+  String get edPageUncheckTask => 'タスクのチェックを外す';
+
+  @override
+  String get edPageCheckTask => 'タスクを完了にする';
+
+  @override
+  String get edPageAssignTask => 'タスクを割り当て';
+
+  @override
+  String get edPageParagraph => '段落';
+
+  @override
+  String get edPageAddBlock => 'ブロックを追加';
+
+  @override
+  String get edPageMoveUp => 'ブロックを上へ';
+
+  @override
+  String get edPageMoveDown => 'ブロックを下へ';
+
+  @override
+  String get edPageDeleteBlock => 'ブロックを削除';
+
+  @override
+  String get edPageEditedElsewhere => 'ノートは別の場所で編集されました';
+
+  @override
+  String get edPageNotSaved => '保存できませんでした';
+
+  @override
+  String get edPageLeaveConflictText => '変更は保存されていません。今退出すると破棄されます。';
+
+  @override
+  String get edPageLeaveFailText => '直近の変更を保存できませんでした。今退出すると未保存の部分が失われます。';
+
+  @override
+  String get edPageStay => '残る';
+
+  @override
+  String get edPageLeaveDiscard => '退出して破棄';
+
+  @override
+  String edPageRemoteTitleAsk(String remoteTitle) {
+    return '新しい版のタイトルは「$remoteTitle」です。どちらを残しますか？';
+  }
+
+  @override
+  String get edPageKeepMine => '自分の版を残す';
+
+  @override
+  String get edPageUseNew => '新しい版を使う';
+
+  @override
+  String get edPageLater => 'あとで';
 }

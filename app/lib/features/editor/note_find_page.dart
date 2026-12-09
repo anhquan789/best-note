@@ -73,9 +73,9 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
       loading: () => const NotesSkeleton(),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteViewStrings.loadError,
+        title: context.edView.loadError,
         text: '',
-        actions: [PillButton(label: NoteViewStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
+        actions: [PillButton(label: context.edView.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
       ),
       data: (d) => _Doc(doc: d, matches: matches, current: index, keys: _keys),
     );
@@ -87,8 +87,8 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
-              _IconBtn(icon: 'arrow_left', label: NoteViewStrings.back, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
-              Expanded(child: Semantics(header: true, child: Text(doc?.title.trim().isNotEmpty ?? false ? doc!.title : NoteViewStrings.findChip, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)))),
+              _IconBtn(icon: 'arrow_left', label: context.edView.back, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
+              Expanded(child: Semantics(header: true, child: Text(doc?.title.trim().isNotEmpty ?? false ? doc!.title : context.edView.findChip, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)))),
             ]),
           ),
           Expanded(child: body),
@@ -115,13 +115,13 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
                           onChanged: (_) => doc == null ? setState(() => _index = 0) : _changed(doc),
                           onSubmitted: (_) => _step(matches, 1),
                           style: ts(t.ink, AppTokens.tBody),
-                          decoration: InputDecoration.collapsed(hintText: NoteViewStrings.findHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
+                          decoration: InputDecoration.collapsed(hintText: context.edView.findHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
                         ),
                       ),
                       if (hasQuery)
                         Semantics(
                           button: true,
-                          label: NoteViewStrings.clear,
+                          label: context.edView.clear,
                           excludeSemantics: true,
                           child: GestureDetector(
                             key: const Key('find-clear'),
@@ -144,23 +144,23 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
                   constraints: const BoxConstraints(minWidth: AppTokens.touchLg),
                   child: Semantics(
                     liveRegion: true,
-                    label: !hasQuery ? null : (matches.isEmpty ? NoteViewStrings.none : NoteViewStrings.countLabel(index, matches.length)),
+                    label: !hasQuery ? null : (matches.isEmpty ? context.edView.none : context.edView.countLabel(index, matches.length)),
                     excludeSemantics: true,
                     child: Text(
                       key: const Key('find-count'),
-                      !hasQuery ? '' : (matches.isEmpty ? NoteViewStrings.none : NoteViewStrings.count(index, matches.length)),
+                      !hasQuery ? '' : (matches.isEmpty ? context.edView.none : context.edView.count(index, matches.length)),
                       textAlign: TextAlign.center,
                       style: ts(hasQuery && matches.isEmpty ? t.danger : t.ink2, AppTokens.tSm, w: FontWeight.w700),
                     ),
                   ),
                   ),
                 ),
-                _IconBtn(key: const Key('find-prev'), icon: 'chevron_u', label: NoteViewStrings.prev, enabled: matches.isNotEmpty, onTap: () => _step(matches, -1)),
-                _IconBtn(key: const Key('find-next'), icon: 'chevron_d', label: NoteViewStrings.next, enabled: matches.isNotEmpty, onTap: () => _step(matches, 1)),
+                _IconBtn(key: const Key('find-prev'), icon: 'chevron_u', label: context.edView.prev, enabled: matches.isNotEmpty, onTap: () => _step(matches, -1)),
+                _IconBtn(key: const Key('find-next'), icon: 'chevron_d', label: context.edView.next, enabled: matches.isNotEmpty, onTap: () => _step(matches, 1)),
               ]),
               Semantics(
                 checked: _matchCase,
-                label: NoteViewStrings.matchCase,
+                label: context.edView.matchCase,
                 excludeSemantics: true,
                 child: GestureDetector(
                   key: const Key('find-case'),
@@ -182,7 +182,7 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
                         child: _matchCase ? Center(child: AppIcon.sm('check', color: t.primaryInk)) : null,
                       ),
                       const SizedBox(width: AppTokens.s2),
-                      Text(NoteViewStrings.matchCase, style: ts(t.ink2, AppTokens.tSm)),
+                      Text(context.edView.matchCase, style: ts(t.ink2, AppTokens.tSm)),
                     ]),
                   ),
                 ),
@@ -206,7 +206,7 @@ class _Doc extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     if (doc.blocks.every((b) => b.plainText.trim().isEmpty)) {
-      return Center(child: Padding(padding: const EdgeInsets.all(AppTokens.s6), child: Text(NoteViewStrings.findEmptyDoc, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tBody))));
+      return Center(child: Padding(padding: const EdgeInsets.all(AppTokens.s6), child: Text(context.edView.findEmptyDoc, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tBody))));
     }
     return ListView(
       padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),

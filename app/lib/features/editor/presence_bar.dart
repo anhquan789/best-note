@@ -27,8 +27,8 @@ class PresenceBar extends ConsumerWidget {
     return Semantics(
       key: const Key('presence-bar'),
       button: true,
-      label: presenceLabel(s, meLabel: PresenceStrings.me),
-      hint: PresenceStrings.barHint,
+      label: presenceLabel(s, meLabel: context.edPres.me),
+      hint: context.edPres.barHint,
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -47,7 +47,7 @@ class PresenceBar extends ConsumerWidget {
                   child: MemberAvatar(member: s.avatars[i].member, size: AppTokens.s6),
                 ),
               ),
-            if (s.extra > 0) Padding(padding: const EdgeInsets.only(left: AppTokens.s2), child: Text(PresenceStrings.more(s.extra), key: const Key('presence-more'), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w800))),
+            if (s.extra > 0) Padding(padding: const EdgeInsets.only(left: AppTokens.s2), child: Text(context.edPres.more(s.extra), key: const Key('presence-more'), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w800))),
           ]),
         ),
       ),

@@ -1,17 +1,28 @@
-/// Chuỗi của SCR-EDIT-PRESENCE. TODO(i18n): chuyển sang ARB cùng lát i18n của Ghi chú.
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
+import 'package:flutter/widgets.dart';
+
+/// Chuỗi của SCR-EDIT-PRESENCE theo ngôn ngữ đang chọn.
 class PresenceStrings {
-  static String title(int total) => 'Đang xem · $total';
-  static const me = 'Bạn';
-  static const typing = 'Đang gõ';
-  static const viewing = 'Đang xem';
-  static String more(int n) => '+$n';
-  static const barFew = 'Ảnh của họ hiện ở đầu ghi chú. Khi họ thoát, ảnh tự biến mất.';
-  static String barMany(int n) => 'Thanh ghi chú chỉ đủ chỗ cho vài ảnh — số “+$n” là người còn lại. Danh sách dưới đây có đủ tên.';
-  static const offline = 'Bạn đang ngoại tuyến nên app không hiện người đang xem và cũng không báo lỗi. Bạn vẫn đọc và sửa bình thường; mọi thay đổi gộp khi có mạng.';
-  static const unavailableTitle = 'Chưa xem được người đang mở ghi chú';
-  static const unavailableText = 'Tính năng này chưa khả dụng ở bản này. Bạn vẫn đọc và sửa ghi chú bình thường.';
-  static const lockedTitle = 'Ghi chú đang khóa';
-  static const lockedText = 'Mở khóa ghi chú để xem ai đang mở nó.';
-  static String row(String name, String role, String state) => '$name, $role, $state';
-  static const barHint = 'Chạm để xem đủ tên';
+  const PresenceStrings(this.l);
+  final AppLocalizations l;
+
+  String get me => l.edPresMe;
+  String get typing => l.edPresTyping;
+  String get viewing => l.edPresViewing;
+  String get barFew => l.edPresBarFew;
+  String get offline => l.edPresOffline;
+  String get unavailableTitle => l.edPresUnavailableTitle;
+  String get unavailableText => l.edPresUnavailableText;
+  String get lockedTitle => l.edPresLockedTitle;
+  String get lockedText => l.edPresLockedText;
+  String get barHint => l.edPresBarHint;
+  String title(int total) => l.edPresTitle(total);
+  String more(int n) => '+$n';
+  String barMany(int n) => l.edPresBarMany(n);
+  String row(String name, String role, String state) => '$name, $role, $state';
+}
+
+extension PresenceStringsContext on BuildContext {
+  PresenceStrings get edPres => PresenceStrings(l10n);
 }

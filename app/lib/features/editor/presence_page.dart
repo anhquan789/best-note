@@ -31,17 +31,17 @@ class PresencePage extends ConsumerWidget {
     final viewers = ref.watch(presenceViewersProvider(noteId)).asData?.value ?? const <PresenceViewer>[];
     final show = presenceVisible(offline: offline, locked: locked);
     final s = summarize(viewers);
-    final title = show && gateway != null && viewers.isNotEmpty ? PresenceStrings.title(viewers.length) : 'Đang xem';
+    final title = show && gateway != null && viewers.isNotEmpty ? context.edPres.title(viewers.length) : context.edPres.viewing;
 
     Widget body() {
-      if (locked) return StateBlock(key: const Key('presence-locked'), art: AppIcon('lock', size: AppTokens.s8, color: t.ink3), title: PresenceStrings.lockedTitle, text: PresenceStrings.lockedText);
+      if (locked) return StateBlock(key: const Key('presence-locked'), art: AppIcon('lock', size: AppTokens.s8, color: t.ink3), title: context.edPres.lockedTitle, text: context.edPres.lockedText);
       if (offline) {
         return Column(children: [
-          const NoteBox(key: Key('presence-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: PresenceStrings.offline),
+          NoteBox(key: Key('presence-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: context.edPres.offline),
           Padding(padding: const EdgeInsets.all(AppTokens.s8), child: AppIcon('cloud_off', size: AppTokens.s8, color: t.ink3)),
         ]);
       }
-      if (gateway == null) return StateBlock(key: const Key('presence-unavailable'), art: AppIcon('info', size: AppTokens.s8, color: t.ink3), title: PresenceStrings.unavailableTitle, text: PresenceStrings.unavailableText);
+      if (gateway == null) return StateBlock(key: const Key('presence-unavailable'), art: AppIcon('info', size: AppTokens.s8, color: t.ink3), title: context.edPres.unavailableTitle, text: context.edPres.unavailableText);
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(
           key: const Key('presence-summary'),
@@ -57,9 +57,9 @@ class PresencePage extends ConsumerWidget {
                   child: MemberAvatar(member: s.avatars[i].member, size: AppTokens.s8),
                 ),
               ),
-            if (s.extra > 0) Padding(padding: const EdgeInsets.only(left: AppTokens.s2), child: Text(PresenceStrings.more(s.extra), key: const Key('presence-more'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800))),
+            if (s.extra > 0) Padding(padding: const EdgeInsets.only(left: AppTokens.s2), child: Text(context.edPres.more(s.extra), key: const Key('presence-more'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800))),
             const SizedBox(width: AppTokens.s3),
-            Expanded(child: Text(s.extra > 0 ? PresenceStrings.barMany(s.extra) : PresenceStrings.barFew, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
+            Expanded(child: Text(s.extra > 0 ? context.edPres.barMany(s.extra) : context.edPres.barFew, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
           ]),
         ),
         const SizedBox(height: AppTokens.s3),
@@ -91,11 +91,11 @@ class _Row extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final typing = viewer.activity == PresenceActivity.typing;
-    final state = typing ? PresenceStrings.typing : PresenceStrings.viewing;
-    final name = viewer.isMe ? '${viewer.member.name} (${PresenceStrings.me})' : viewer.member.name;
+    final state = typing ? context.edPres.typing : context.edPres.viewing;
+    final name = viewer.isMe ? '${viewer.member.name} (${context.edPres.me})' : viewer.member.name;
     return Semantics(
       key: Key('presence-row-${viewer.member.id}'),
-      label: PresenceStrings.row(name, viewer.member.role.label, state),
+      label: context.edPres.row(name, viewer.member.role.label, state),
       excludeSemantics: true,
       child: Container(
         constraints: const BoxConstraints(minHeight: AppTokens.touchLg + AppTokens.s2),

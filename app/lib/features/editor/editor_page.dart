@@ -176,7 +176,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   Future<void> _assign(NoteDocument doc, DocBlock b, DayTask? existing, {required bool persisted}) async {
     // Ghi chú mới có mã ngay từ đầu nhưng chưa được lưu: việc gắn vào một ghi chú chưa tồn tại sẽ mồ côi nếu lưu thất bại.
     if (!persisted) {
-      _toast('Hãy lưu ghi chú trước khi giao việc.');
+      _toast(context.l10n.edPageSaveBeforeAssign);
       return;
     }
     final members = await ref.read(membersProvider.future);
@@ -185,7 +185,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     final today = ref.read(clockProvider)();
     final r = await showAssignTaskSheet(
       context,
-      taskTitle: b.text.trim().isEmpty ? 'Việc cần làm' : b.text.trim(),
+      taskTitle: b.text.trim().isEmpty ? context.l10n.edPageTodo : b.text.trim(),
       members: members,
       initialAssignee: existing?.assigneeId ?? '',
       initialDue: existing?.dayIn(tz) ?? DateTime(today.year, today.month, today.day),
@@ -304,7 +304,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
               : Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: Semantics(
-                    label: EditorStrings.sectionNow(title),
+                    label: context.edEd.sectionNow(title),
                     excludeSemantics: true,
                     child: Container(
                       key: const Key('lg-section'),
@@ -325,9 +325,9 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         left: AppTokens.s4,
         bottom: AppTokens.s4,
         child: Row(children: [
-          _JumpButton(keyName: 'lg-top', label: EditorStrings.toTop, icon: 'arrow_up', onTap: _toTop),
+          _JumpButton(keyName: 'lg-top', label: context.edEd.toTop, icon: 'arrow_up', onTap: _toTop),
           const SizedBox(width: AppTokens.s2),
-          _JumpButton(keyName: 'lg-bottom', label: EditorStrings.toBottom, icon: 'arrow_down', onTap: _toBottom),
+          _JumpButton(keyName: 'lg-bottom', label: context.edEd.toBottom, icon: 'arrow_down', onTap: _toBottom),
         ]),
       ),
     ]);
@@ -359,7 +359,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
   Future<void> _copyDraft(RejectedChange c) async {
     await Clipboard.setData(ClipboardData(text: c.lines.join('\n')));
-    if (mounted) _toast(EditorStrings.draftCopied);
+    if (mounted) _toast(context.edEd.draftCopied);
   }
 
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
@@ -402,25 +402,25 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       body = switch (failure) {
         EditorFailure.noAccess => StateBlock(
             art: const ToneArt(icon: 'lock', tone: NoteTone.warn),
-            title: 'Bạn không có quyền xem ghi chú này',
-            text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.',
-            actions: [PillButton(label: 'Về danh sách ghi chú', kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))],
+            title: context.l10n.edPageNoAccessTitle,
+            text: context.l10n.edPageNoAccessText,
+            actions: [PillButton(label: context.l10n.edPageToNotesList, kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))],
           ),
         EditorFailure.notDownloaded => StateBlock(
             key: const Key('editor-not-downloaded'),
             art: const ToneArt(icon: 'cloud_off', tone: NoteTone.warn),
-            title: EventNoteStrings.offlineTitle,
-            text: EventNoteStrings.offlineText,
+            title: context.edEvn.offlineTitle,
+            text: context.edEvn.offlineText,
             actions: [
-              PillButton(label: EventNoteStrings.offlineAction, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args))),
-              PillButton(label: EventNoteStrings.offlineBack, kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes')),
+              PillButton(label: context.edEvn.offlineAction, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args))),
+              PillButton(label: context.edEvn.offlineBack, kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes')),
             ],
           ),
         EditorFailure.generic => StateBlock(
             art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-            title: 'Chưa mở được ghi chú',
-            text: e is DocumentException ? e.message : 'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.',
-            actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args)))],
+            title: context.l10n.edPageOpenFailTitle,
+            text: e is DocumentException ? e.message : context.l10n.edPageOpenFailText,
+            actions: [PillButton(label: context.l10n.edPageRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args)))],
           ),
       };
     }
@@ -472,7 +472,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         notifier.toggleDone(b.id);
       },
       onEnter: () => _focusLater(notifier.insertAfter(b.id, DocBlockKind.task)),
-      onBlocked: () => _toast(EditorStrings.checkBlocked),
+      onBlocked: () => _toast(context.edEd.checkBlocked),
     ),
     );
     }
@@ -491,7 +491,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
           textCapitalization: TextCapitalization.sentences,
           onChanged: notifier.setTitle,
           style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2, ls: -.4),
-          decoration: InputDecoration.collapsed(hintText: 'Tiêu đề', hintStyle: ts(t.ink3, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2, ls: -.4)),
+          decoration: InputDecoration.collapsed(hintText: context.l10n.edPageTitleHint, hintStyle: ts(t.ink3, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2, ls: -.4)),
         ),
         const SizedBox(height: AppTokens.s3),
     ];
@@ -508,9 +508,9 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         child: SafeArea(
           bottom: false,
           child: Column(children: [
-            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : 'Ghi chú mới', onOutline: outline.isEmpty ? null : () => _openOutline(outline), roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? EditorStrings.chipCommenter : EditorStrings.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : 'Ghi chú không tên')),
-            if (offline) const _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng', warn: true),
-            if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? EditorStrings.bannerCommenter : EditorStrings.bannerViewer),
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : context.l10n.edPageNewNote, onOutline: outline.isEmpty ? null : () => _openOutline(outline), roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? context.edEd.chipCommenter : context.edEd.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : context.edVer.untitled)),
+            if (offline) _Banner(icon: 'cloud_off', text: context.l10n.edPageOfflineBanner, warn: true),
+            if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? context.edEd.bannerCommenter : context.edEd.bannerViewer),
             Expanded(
               child: body != null
                   ? SingleChildScrollView(child: body)
@@ -554,9 +554,9 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                   _scrollTo(id);
                 },
                 onAdd: () => _focusLater(notifier.insertAfter(_focused, DocBlockKind.paragraph)),
-                onUp: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.move(_focused!, -1),
-                onDown: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.move(_focused!, 1),
-                onDelete: () => _focused == null ? _toast('Chạm vào một khối trước') : notifier.remove(_focused!),
+                onUp: () => _focused == null ? _toast(context.l10n.edPageTapBlockFirst) : notifier.move(_focused!, -1),
+                onDown: () => _focused == null ? _toast(context.l10n.edPageTapBlockFirst) : notifier.move(_focused!, 1),
+                onDelete: () => _focused == null ? _toast(context.l10n.edPageTapBlockFirst) : notifier.remove(_focused!),
               ),
           ]),
         ),
@@ -616,7 +616,7 @@ class _Header extends StatelessWidget {
       child: Row(children: [
         Semantics(
           button: true,
-          label: 'Quay lại danh sách ghi chú',
+          label: context.l10n.edPageBackToList,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onBack,
@@ -627,7 +627,7 @@ class _Header extends StatelessWidget {
         if (onOutline != null)
           Semantics(
             button: true,
-            label: EditorStrings.outline,
+            label: context.edEd.outline,
             excludeSemantics: true,
             child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOutline, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('list', color: t.ink)))),
           ),
@@ -668,19 +668,19 @@ class _RejectedCard extends StatelessWidget {
           const SizedBox(width: AppTokens.s2),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Semantics(header: true, child: Text(EditorStrings.rejectedTitle, style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3))),
-              Text(EditorStrings.rejectedText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+              Semantics(header: true, child: Text(context.edEd.rejectedTitle, style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3))),
+              Text(context.edEd.rejectedText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             ]),
           ),
         ]),
         const SizedBox(height: AppTokens.s3),
-        Text(EditorStrings.draftCaption, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+        Text(context.edEd.draftCaption, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s1),
         for (final l in change.lines) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s1), child: Text(l, style: ts(t.ink, AppTokens.tSm, h: 1.45))),
         const SizedBox(height: AppTokens.s2),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-          PillButton(label: EditorStrings.copyDraft, kind: BtnKind.tonal, leading: 'copy', expand: false, small: true, height: AppTokens.touch, onTap: onCopy),
-          PillButton(label: EditorStrings.rejectedDetails, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: onDetails),
+          PillButton(label: context.edEd.copyDraft, kind: BtnKind.tonal, leading: 'copy', expand: false, small: true, height: AppTokens.touch, onTap: onCopy),
+          PillButton(label: context.edEd.rejectedDetails, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: onDetails),
         ]),
       ]),
     );
@@ -724,17 +724,17 @@ class _AttachChips extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTokens.s3),
       child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-        chip(const Key('chip-attachments'), 'paperclip', EditorStrings.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
-        chip(const Key('chip-images'), 'image', EditorStrings.imagesChip(images), '/notes/edit/$noteId/images'),
+        chip(const Key('chip-attachments'), 'paperclip', context.edEd.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
+        chip(const Key('chip-images'), 'image', context.edEd.imagesChip(images), '/notes/edit/$noteId/images'),
         chip(const Key('chip-versions'), 'clock', context.edVer.chip, '/notes/edit/$noteId/versions'),
         if (hasTasks) chip(const Key('chip-checkdue'), 'checklist', context.edDue.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
-        chip(const Key('chip-comments'), 'note', EditorStrings.commentsChip(ref.watch(openCommentCountProvider(noteId))), '/notes/edit/$noteId/comments'),
-        chip(const Key('chip-links'), 'link', NoteLinksStrings.chip, '/notes/edit/$noteId/links'),
+        chip(const Key('chip-comments'), 'note', context.edEd.commentsChip(ref.watch(openCommentCountProvider(noteId))), '/notes/edit/$noteId/comments'),
+        chip(const Key('chip-links'), 'link', context.edLinks.chip, '/notes/edit/$noteId/links'),
         chip(const Key('chip-export'), 'download', context.edExp.chip, '/notes/edit/$noteId/export'),
-        chip(const Key('chip-lock'), 'lock', locked ? NoteLockStrings.chipOn : NoteLockStrings.chip, '/notes/edit/$noteId/lock'),
-        chip(const Key('chip-find'), 'search', NoteViewStrings.findChip, '/notes/edit/$noteId/find'),
-        chip(const Key('chip-toevent'), 'calendar', MeetingModeStrings.toEventTitle, '/notes/edit/$noteId/toevent'),
-        chip(const Key('chip-collapse'), 'chevron_d', NoteViewStrings.collapseChip, '/notes/edit/$noteId/collapse'),
+        chip(const Key('chip-lock'), 'lock', locked ? context.edLock.chipOn : context.edLock.chip, '/notes/edit/$noteId/lock'),
+        chip(const Key('chip-find'), 'search', context.edView.findChip, '/notes/edit/$noteId/find'),
+        chip(const Key('chip-toevent'), 'calendar', context.edMeet.toEventTitle, '/notes/edit/$noteId/toevent'),
+        chip(const Key('chip-collapse'), 'chevron_d', context.edView.collapseChip, '/notes/edit/$noteId/collapse'),
       ]),
     );
   }
@@ -756,8 +756,8 @@ class _ReadBadges extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTokens.s3),
       child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-        badge(const Key('ol-words'), EditorStrings.words(stats.words), t.surface2, t.ink2),
-        if (stats.minutes > 0) badge(const Key('ol-read'), EditorStrings.readMinutes(stats.minutes), t.primarySoft, t.primary),
+        badge(const Key('ol-words'), context.edEd.words(stats.words), t.surface2, t.ink2),
+        if (stats.minutes > 0) badge(const Key('ol-read'), context.edEd.readMinutes(stats.minutes), t.primarySoft, t.primary),
       ]),
     );
   }
@@ -772,12 +772,12 @@ class _OutlineSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return SheetFrame(
-      title: EditorStrings.outline,
+      title: context.edEd.outline,
       body: Column(children: [
         for (final e in entries)
           Semantics(
             button: true,
-            label: EditorStrings.outlineItem(e.title),
+            label: context.edEd.outlineItem(e.title),
             excludeSemantics: true,
             child: GestureDetector(
               key: Key('ol-item-${e.blockId}'),
@@ -824,21 +824,21 @@ class _SavePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final (label, bg, fg) = switch (status) {
-      SaveStatus.saved => ('Đã lưu', t.successSoft, t.success),
-      SaveStatus.saving => ('Đang lưu…', t.surface2, t.ink2),
-      SaveStatus.pending => ('Đã lưu trên máy', t.warnSoft, t.warn),
-      SaveStatus.failed => ('Chưa lưu được · Thử lại', t.dangerSoft, t.danger),
-      SaveStatus.conflict => ('Có bản mới · Chọn', t.warnSoft, t.warn),
+      SaveStatus.saved => (context.l10n.edPageSaved, t.successSoft, t.success),
+      SaveStatus.saving => (context.l10n.edPageSaving, t.surface2, t.ink2),
+      SaveStatus.pending => (context.l10n.edPageSavedLocal, t.warnSoft, t.warn),
+      SaveStatus.failed => (context.l10n.edPageSaveFailed, t.dangerSoft, t.danger),
+      SaveStatus.conflict => (context.l10n.edPageNewVersionPick, t.warnSoft, t.warn),
     };
     final pill = Container(
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.s1h),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
     );
-    if (status != SaveStatus.failed && status != SaveStatus.conflict) return Semantics(label: 'Trạng thái lưu: $label', child: pill);
+    if (status != SaveStatus.failed && status != SaveStatus.conflict) return Semantics(label: context.l10n.edPageSaveStatus(label), child: pill);
     return Semantics(
       button: true,
-      label: status == SaveStatus.failed ? 'Thử lưu lại' : 'Chọn bản giữ lại',
+      label: status == SaveStatus.failed ? context.l10n.edPageRetrySave : context.l10n.edPagePickVersionToKeep,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: status == SaveStatus.failed ? onRetry : onConflict,
@@ -882,7 +882,7 @@ class _Progress extends StatelessWidget {
       child: Row(children: [
         AppIcon.sm('checklist', color: t.success),
         const SizedBox(width: AppTokens.s2),
-        Text('$done/$total việc', style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700)),
+        Text(context.l10n.edPageTasksProgress(done, total), style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700)),
         const SizedBox(width: AppTokens.s2),
         Expanded(
           child: ClipRRect(
@@ -935,7 +935,7 @@ class _BlockRow extends StatelessWidget {
       onChanged: onChanged,
       style: style,
       decoration: InputDecoration.collapsed(
-        hintText: switch (block.kind) { DocBlockKind.heading => 'Tiêu đề mục', DocBlockKind.subheading => 'Tiêu đề phụ', DocBlockKind.mono => 'Mã hoặc chữ đơn cách', DocBlockKind.task => 'Việc cần làm', DocBlockKind.paragraph || DocBlockKind.table => 'Viết gì đó…' },
+        hintText: switch (block.kind) { DocBlockKind.heading => context.l10n.edPageHeadingHint, DocBlockKind.subheading => context.l10n.edPageSubheadingHint, DocBlockKind.mono => context.l10n.edPageMonoHint, DocBlockKind.task => context.l10n.edPageTodo, DocBlockKind.paragraph || DocBlockKind.table => context.l10n.edPageBodyHint },
         hintStyle: style.copyWith(color: t.ink3, decoration: null),
       ),
     );
@@ -954,7 +954,7 @@ class _BlockRow extends StatelessWidget {
               button: true,
               checked: block.done,
               enabled: canEdit,
-              label: block.done ? 'Bỏ tích việc' : 'Tích hoàn thành việc',
+              label: block.done ? context.l10n.edPageUncheckTask : context.l10n.edPageCheckTask,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: canEdit ? onToggle : onBlocked,
@@ -977,7 +977,7 @@ class _BlockRow extends StatelessWidget {
           if (onAssign != null)
             Semantics(
               button: true,
-              label: 'Giao việc',
+              label: context.l10n.edPageAssignTask,
               child: GestureDetector(
                 key: Key('assign-${block.id}'),
                 behavior: HitTestBehavior.opaque,
@@ -1015,16 +1015,16 @@ class _Toolbar extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
         child: Row(children: [
-          btn('heading', 'Tiêu đề mục', () => onKind(DocBlockKind.heading)),
-          btn('note', 'Đoạn văn', () => onKind(DocBlockKind.paragraph)),
-          btn('checklist', 'Việc cần làm', () => onKind(DocBlockKind.task)),
+          btn('heading', context.l10n.edPageHeadingHint, () => onKind(DocBlockKind.heading)),
+          btn('note', context.l10n.edPageParagraph, () => onKind(DocBlockKind.paragraph)),
+          btn('checklist', context.l10n.edPageTodo, () => onKind(DocBlockKind.task)),
           KeyedSubtree(key: const Key('tb-style'), child: btn('type', context.edFmt.styleButton, onStyle)),
           KeyedSubtree(key: const Key('tb-table'), child: btn('grid', context.edFmt.tableButton, onTable)),
           Container(width: AppTokens.stroke, height: AppTokens.s6, margin: const EdgeInsets.symmetric(horizontal: AppTokens.s1), color: t.line),
-          btn('plus', 'Thêm khối', onAdd),
-          btn('arrow_up', 'Đưa khối lên', onUp),
-          btn('arrow_down', 'Đưa khối xuống', onDown),
-          btn('trash', 'Xóa khối', onDelete, danger: true),
+          btn('plus', context.l10n.edPageAddBlock, onAdd),
+          btn('arrow_up', context.l10n.edPageMoveUp, onUp),
+          btn('arrow_down', context.l10n.edPageMoveDown, onDown),
+          btn('trash', context.l10n.edPageDeleteBlock, onDelete, danger: true),
         ]),
       ),
     );
@@ -1044,16 +1044,16 @@ class _LeaveDialog extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(conflict ? 'Ghi chú đã được sửa ở nơi khác' : 'Chưa lưu được', style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
+          Text(conflict ? context.l10n.edPageEditedElsewhere : context.l10n.edPageNotSaved, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s2),
           Text(
-            conflict ? 'Thay đổi của bạn chưa được lưu. Thoát bây giờ sẽ bỏ chúng.' : 'Thay đổi gần nhất chưa lưu được. Thoát bây giờ sẽ mất phần chưa lưu.',
+            conflict ? context.l10n.edPageLeaveConflictText : context.l10n.edPageLeaveFailText,
             style: ts(t.ink2, AppTokens.tBody, h: 1.5),
           ),
           const SizedBox(height: AppTokens.s5),
-          PillButton(label: 'Ở lại', onTap: () => Navigator.of(context).pop(false)),
+          PillButton(label: context.l10n.edPageStay, onTap: () => Navigator.of(context).pop(false)),
           const SizedBox(height: AppTokens.s2),
-          PillButton(label: 'Thoát và bỏ', kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop(true)),
+          PillButton(label: context.l10n.edPageLeaveDiscard, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop(true)),
         ]),
       ),
     );
@@ -1073,15 +1073,15 @@ class _ConflictDialog extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Ghi chú đã được sửa ở nơi khác', style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
+          Text(context.l10n.edPageEditedElsewhere, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s2),
-          Text('Bản mới có tiêu đề “$remoteTitle”. Bạn muốn giữ bản nào?', style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+          Text(context.l10n.edPageRemoteTitleAsk(remoteTitle), style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           const SizedBox(height: AppTokens.s5),
-          PillButton(label: 'Giữ bản của tôi', onTap: () => Navigator.of(context).pop(true)),
+          PillButton(label: context.l10n.edPageKeepMine, onTap: () => Navigator.of(context).pop(true)),
           const SizedBox(height: AppTokens.s2),
-          PillButton(label: 'Dùng bản mới', kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop(false)),
+          PillButton(label: context.l10n.edPageUseNew, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop(false)),
           const SizedBox(height: AppTokens.s2),
-          PillButton(label: 'Để sau', kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
+          PillButton(label: context.l10n.edPageLater, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()),
         ]),
       ),
     );

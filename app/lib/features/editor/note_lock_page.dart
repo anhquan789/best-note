@@ -20,11 +20,11 @@ class NoteLockPage extends ConsumerWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text(NoteLockStrings.offTitle),
-        content: const Text(NoteLockStrings.offText),
+        title: Text(context.edLock.offTitle),
+        content: Text(context.edLock.offText),
         actions: [
-          TextButton(key: const Key('nl-off-keep'), onPressed: () => Navigator.of(c).pop(false), child: const Text(NoteLockStrings.keep)),
-          TextButton(key: const Key('nl-off-confirm'), onPressed: () => Navigator.of(c).pop(true), child: const Text(NoteLockStrings.turnOff)),
+          TextButton(key: const Key('nl-off-keep'), onPressed: () => Navigator.of(c).pop(false), child: Text(context.edLock.keep)),
+          TextButton(key: const Key('nl-off-confirm'), onPressed: () => Navigator.of(c).pop(true), child: Text(context.edLock.turnOff)),
         ],
       ),
     );
@@ -66,17 +66,17 @@ class NoteLockPage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: NoteLockStrings.title, backLabel: NoteLockStrings.back, onBack: () => context.canPop() ? context.pop() : context.go('/notes/edit/$noteId')),
+          SubpageBar(title: context.edLock.title, backLabel: context.edLock.back, onBack: () => context.canPop() ? context.pop() : context.go('/notes/edit/$noteId')),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
               children: [
-                if (!available) ...[const NoteBox(key: Key('nl-unavailable'), icon: 'lock', text: NoteLockStrings.unavailable), const SizedBox(height: AppTokens.s3)],
+                if (!available) ...[NoteBox(key: Key('nl-unavailable'), icon: 'lock', text: context.edLock.unavailable), const SizedBox(height: AppTokens.s3)],
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                   decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
                   child: Column(children: [
-                    switchRow('nl-switch', NoteLockStrings.switchLabel, NoteLockStrings.switchSub, s.enabled, available || s.enabled ? (v) {
+                    switchRow('nl-switch', context.edLock.switchLabel, context.edLock.switchSub, s.enabled, available || s.enabled ? (v) {
                       if (!v) {
                         _turnOff(context, ref);
                         return;
@@ -86,12 +86,12 @@ class NoteLockPage extends ConsumerWidget {
                     } : null),
                     if (s.enabled) ...[
                       Divider(height: AppTokens.stroke, thickness: AppTokens.stroke, color: t.line),
-                      switchRow('nl-hide', NoteLockStrings.hideLabel, NoteLockStrings.hideSub, s.hidePreview, (v) => set(s.copyWith(hidePreview: v))),
+                      switchRow('nl-hide', context.edLock.hideLabel, context.edLock.hideSub, s.hidePreview, (v) => set(s.copyWith(hidePreview: v))),
                       Divider(height: AppTokens.stroke, thickness: AppTokens.stroke, color: t.line),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: AppTokens.s3),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(NoteLockStrings.relockLabel, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                          Text(context.edLock.relockLabel, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                           const SizedBox(height: AppTokens.s2),
                           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
                             for (final r in NoteRelock.values)
@@ -119,7 +119,7 @@ class NoteLockPage extends ConsumerWidget {
                   ]),
                 ),
                 const SizedBox(height: AppTokens.s4),
-                Text(s.enabled ? NoteLockStrings.infoOn : NoteLockStrings.infoOff, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+                Text(s.enabled ? context.edLock.infoOn : context.edLock.infoOff, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
               ],
             ),
           ),

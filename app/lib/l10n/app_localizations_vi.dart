@@ -10163,4 +10163,817 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get edExpUntitled => 'Ghi chú không tên';
+
+  @override
+  String get edMeetTitle => 'Chế độ họp';
+
+  @override
+  String get edMeetBack => 'Quay lại';
+
+  @override
+  String get edMeetFinish => 'Kết thúc';
+
+  @override
+  String get edMeetOffline => 'Ngoại tuyến — ghi nhanh vẫn lưu trên máy';
+
+  @override
+  String get edMeetViewerNotice =>
+      'Bạn xem được đồng hồ họp; ghi quyết định và việc cần quyền chỉnh sửa.';
+
+  @override
+  String get edMeetDecision => 'Ghi quyết định';
+
+  @override
+  String get edMeetAddTask => 'Thêm việc';
+
+  @override
+  String get edMeetNext => 'Mục tiếp theo';
+
+  @override
+  String get edMeetFinishMeeting => 'Kết thúc buổi họp';
+
+  @override
+  String get edMeetPause => 'Tạm dừng';
+
+  @override
+  String get edMeetResume => 'Tiếp tục';
+
+  @override
+  String get edMeetPaused => 'Đang tạm dừng';
+
+  @override
+  String get edMeetDecisionTitle => 'Ghi quyết định';
+
+  @override
+  String get edMeetDecisionHint => 'Quyết định là gì?';
+
+  @override
+  String get edMeetDecisionField => 'Nội dung quyết định';
+
+  @override
+  String get edMeetRecord => 'Ghi lại';
+
+  @override
+  String get edMeetCancel => 'Hủy';
+
+  @override
+  String get edMeetTaskTitle => 'Thêm việc';
+
+  @override
+  String get edMeetTaskHint => 'Việc cần làm';
+
+  @override
+  String get edMeetTaskField => 'Nội dung việc';
+
+  @override
+  String get edMeetAssignTo => 'Giao cho';
+
+  @override
+  String get edMeetNobody => 'Chưa giao';
+
+  @override
+  String get edMeetDue => 'Hạn';
+
+  @override
+  String get edMeetNoDue => 'Không hạn';
+
+  @override
+  String get edMeetToday => 'Hôm nay';
+
+  @override
+  String get edMeetTomorrow => 'Ngày mai';
+
+  @override
+  String get edMeetInAWeek => '7 ngày nữa';
+
+  @override
+  String get edMeetSummaryTitle => 'Tóm tắt buổi họp';
+
+  @override
+  String get edMeetShare => 'Chia sẻ';
+
+  @override
+  String get edMeetSaveToNote => 'Lưu vào ghi chú';
+
+  @override
+  String get edMeetSavedToNote => 'Đã lưu vào ghi chú';
+
+  @override
+  String get edMeetDone => 'Xong';
+
+  @override
+  String get edMeetExitTitle => 'Thoát chế độ họp?';
+
+  @override
+  String get edMeetExitBody =>
+      'Quyết định và việc đã ghi vẫn nằm trong ghi chú.';
+
+  @override
+  String get edMeetStay => 'Ở lại';
+
+  @override
+  String get edMeetLeave => 'Thoát';
+
+  @override
+  String get edMeetLoadError => 'Không mở được ghi chú họp';
+
+  @override
+  String get edMeetRetry => 'Thử lại';
+
+  @override
+  String get edMeetCopied => 'Đã sao chép tóm tắt';
+
+  @override
+  String get edMeetDecisionSaved => 'Đã ghi quyết định';
+
+  @override
+  String get edMeetTaskSaved => 'Đã thêm việc';
+
+  @override
+  String get edMeetAgenda => 'Chương trình';
+
+  @override
+  String get edMeetToEventTitle => 'Chữ thành sự kiện';
+
+  @override
+  String get edMeetToEventOffline =>
+      'Ngoại tuyến — sự kiện lưu trên máy, đồng bộ khi có mạng';
+
+  @override
+  String get edMeetToEventHint =>
+      'Chạm vào cụm được gạch chấm để tạo sự kiện. Chỉ phân tích trên máy bạn.';
+
+  @override
+  String get edMeetToEventViewer =>
+      'Chỉ người có quyền chỉnh sửa mới tạo được sự kiện.';
+
+  @override
+  String get edMeetNoMatch => 'Không thấy ngày giờ nào trong ghi chú này.';
+
+  @override
+  String get edMeetFound => 'Ngày giờ tìm thấy';
+
+  @override
+  String get edMeetSheetTitle => 'Tạo sự kiện từ ghi chú?';
+
+  @override
+  String get edMeetEventName => 'Tên sự kiện';
+
+  @override
+  String get edMeetDuration => 'Thời lượng';
+
+  @override
+  String get edMeetColor => 'Màu';
+
+  @override
+  String get edMeetSkip => 'Bỏ qua';
+
+  @override
+  String get edMeetCreate => 'Tạo sự kiện';
+
+  @override
+  String get edMeetAskTime => 'Giờ nào?';
+
+  @override
+  String get edMeetNoTimeNote =>
+      'Chưa có giờ trong chữ nên đặt 09:00; bạn sửa được sau.';
+
+  @override
+  String get edMeetView => 'Xem';
+
+  @override
+  String get edMeetSavedOffline => 'Đã lưu trên máy, sẽ đồng bộ khi có mạng';
+
+  @override
+  String get edMeetEmptyName => 'Hãy đặt tên cho sự kiện';
+
+  @override
+  String edMeetItemOf(int i, int n) {
+    return 'Mục $i/$n';
+  }
+
+  @override
+  String edMeetPlanned(int minutes) {
+    return 'Kế hoạch $minutes phút';
+  }
+
+  @override
+  String edMeetOver(String clock) {
+    return 'Quá giờ $clock';
+  }
+
+  @override
+  String edMeetCounts(int d, int t) {
+    return 'Đã ghi $d quyết định · $t việc';
+  }
+
+  @override
+  String edMeetAssigneeChip(String name) {
+    return 'Giao cho $name';
+  }
+
+  @override
+  String edMeetCreatedEvent(String title) {
+    return 'Đã tạo sự kiện “$title”';
+  }
+
+  @override
+  String edMeetHitLabel(String text) {
+    return 'Tạo sự kiện từ “$text”';
+  }
+
+  @override
+  String get edMeetMinutes1h => '1 giờ';
+
+  @override
+  String edMeetMinutesHours(int h) {
+    return '$h giờ';
+  }
+
+  @override
+  String edMeetMinutesMin(int m) {
+    return '$m phút';
+  }
+
+  @override
+  String get edEvnBadge => 'Từ sự kiện · tự cập nhật';
+
+  @override
+  String get edEvnOpenEvent => 'Mở sự kiện';
+
+  @override
+  String get edEvnWhoCanView => 'Ai xem và sửa';
+
+  @override
+  String get edEvnSeries => 'Ghi chú chung của cả chuỗi';
+
+  @override
+  String get edEvnAccessTitle => 'Ai xem và sửa';
+
+  @override
+  String get edEvnAccessBack => 'Quay lại ghi chú';
+
+  @override
+  String get edEvnAccessIntro =>
+      'Quyền xem và sửa theo vai trò trong không gian làm việc, không theo danh sách người được mời vào sự kiện.';
+
+  @override
+  String get edEvnAccessNote =>
+      'Người được mời vào sự kiện chỉ nhận thông báo; việc mời không đổi quyền của họ với ghi chú này.';
+
+  @override
+  String get edEvnAccessNotMember =>
+      'Người ngoài không gian làm việc không xem được ghi chú này, dù được mời vào sự kiện.';
+
+  @override
+  String get edEvnMe => 'Bạn';
+
+  @override
+  String get edEvnInEvent => 'Có trong sự kiện';
+
+  @override
+  String get edEvnCanView => 'Xem';
+
+  @override
+  String get edEvnCanComment => 'Bình luận';
+
+  @override
+  String get edEvnCanEdit => 'Sửa';
+
+  @override
+  String get edEvnLoadError => 'Không tải được danh sách thành viên';
+
+  @override
+  String get edEvnRetry => 'Thử lại';
+
+  @override
+  String get edEvnNoMembers => 'Chưa có thành viên nào.';
+
+  @override
+  String get edEvnNone => 'Không có quyền nào';
+
+  @override
+  String get edEvnOfflineTitle => 'Chưa có dữ liệu của ghi chú này';
+
+  @override
+  String get edEvnOfflineText =>
+      'Ghi chú này chưa được tải về máy và đang ngoại tuyến nên chưa mở được. Đây không phải ghi chú trống — nội dung vẫn an toàn trên máy chủ.';
+
+  @override
+  String get edEvnOfflineAction => 'Thử tải lại';
+
+  @override
+  String get edEvnOfflineBack => 'Về danh sách ghi chú';
+
+  @override
+  String edEvnOrdinal(int n) {
+    return 'Lần $n của chuỗi';
+  }
+
+  @override
+  String get edEvnAttendeesNone => 'Chưa mời ai';
+
+  @override
+  String edEvnAttendees(int n) {
+    return '$n người được mời';
+  }
+
+  @override
+  String edEvnRowLabel(String name, String role, String perms) {
+    return '$name, $role: $perms';
+  }
+
+  @override
+  String get edLockChip => 'Khóa';
+
+  @override
+  String get edLockChipOn => 'Đã khóa';
+
+  @override
+  String get edLockBack => 'Quay lại';
+
+  @override
+  String get edLockTitle => 'Khóa ghi chú';
+
+  @override
+  String get edLockSwitchLabel => 'Khóa ghi chú này';
+
+  @override
+  String get edLockSwitchSub => 'Chỉ ghi chú này, không ảnh hưởng ghi chú khác';
+
+  @override
+  String get edLockHideLabel => 'Ẩn xem trước ở danh sách';
+
+  @override
+  String get edLockHideSub =>
+      'Cũng ẩn khỏi kết quả tìm kiếm (tiêu đề vẫn hiện)';
+
+  @override
+  String get edLockRelockLabel => 'Khóa lại sau';
+
+  @override
+  String get edLockInfoOff => 'Bật để yêu cầu xác thực mỗi khi mở ghi chú này.';
+
+  @override
+  String get edLockInfoOn =>
+      'Mở bằng Face ID/vân tay hoặc mã của thiết bị. Nội dung được che khi app vào nền, nên màn hình đa nhiệm không lộ ghi chú. Cài đặt chỉ áp dụng trên máy này.';
+
+  @override
+  String get edLockUnavailable =>
+      'Khóa ghi chú chưa khả dụng ở bản này (chưa nối xác thực của thiết bị).';
+
+  @override
+  String get edLockOffTitle => 'Tắt khóa ghi chú này?';
+
+  @override
+  String get edLockOffText =>
+      'Ghi chú sẽ lại hiện xem trước trong danh sách và tìm kiếm.';
+
+  @override
+  String get edLockKeep => 'Giữ khóa';
+
+  @override
+  String get edLockTurnOff => 'Tắt khóa';
+
+  @override
+  String get edLockLockedTitle => 'Ghi chú đã khóa';
+
+  @override
+  String get edLockLockedText => 'Xác thực để xem nội dung.';
+
+  @override
+  String get edLockUnlock => 'Mở bằng sinh trắc học';
+
+  @override
+  String get edLockAuthenticating => 'Đang xác thực…';
+
+  @override
+  String get edLockFailed => 'Chưa nhận ra. Hãy thử lại.';
+
+  @override
+  String get edLockTooMany => 'Sai quá 3 lần. Thử lại sau 30 giây.';
+
+  @override
+  String get edLockUnavailableAuth =>
+      'Thiết bị chưa bật xác thực nên chưa mở được ghi chú này.';
+
+  @override
+  String get edViewBack => 'Quay lại ghi chú';
+
+  @override
+  String get edViewLoadError => 'Không mở được ghi chú';
+
+  @override
+  String get edViewRetry => 'Thử lại';
+
+  @override
+  String get edViewFindChip => 'Tìm trong ghi chú';
+
+  @override
+  String get edViewFindHint => 'Tìm trong ghi chú';
+
+  @override
+  String get edViewNone => 'Không có';
+
+  @override
+  String get edViewPrev => 'Kết quả trước';
+
+  @override
+  String get edViewNext => 'Kết quả sau';
+
+  @override
+  String get edViewMatchCase => 'Phân biệt hoa/thường';
+
+  @override
+  String get edViewClear => 'Xóa từ khóa';
+
+  @override
+  String get edViewFindEmptyDoc => 'Ghi chú này chưa có nội dung để tìm.';
+
+  @override
+  String get edViewCollapseChip => 'Gập/mở mục';
+
+  @override
+  String get edViewCollapseTitle => 'Gập/mở mục';
+
+  @override
+  String get edViewExpandAll => 'Mở tất cả';
+
+  @override
+  String get edViewCollapseAll => 'Gập tất cả';
+
+  @override
+  String get edViewCollapseNote =>
+      'Trạng thái gập được nhớ riêng trên máy bạn, không ảnh hưởng người khác trong ghi chú chung.';
+
+  @override
+  String get edViewNoSectionsTitle => 'Chưa có mục nào để gập';
+
+  @override
+  String get edViewNoSectionsText =>
+      'Thêm tiêu đề mục trong ghi chú để gập/mở từng phần.';
+
+  @override
+  String edViewCountLabel(int i, int total) {
+    return 'Kết quả $i trên $total';
+  }
+
+  @override
+  String edViewHidden(int n) {
+    return '$n dòng ẩn';
+  }
+
+  @override
+  String edViewCollapseSection(String title) {
+    return 'Gập mục $title';
+  }
+
+  @override
+  String edViewExpandSection(String title) {
+    return 'Mở mục $title';
+  }
+
+  @override
+  String get edLinksTitle => 'Liên kết giữa ghi chú';
+
+  @override
+  String get edLinksChip => 'Liên kết';
+
+  @override
+  String get edLinksBack => 'Quay lại ghi chú';
+
+  @override
+  String get edLinksLoadError => 'Không tải được liên kết';
+
+  @override
+  String get edLinksRetry => 'Thử lại';
+
+  @override
+  String get edLinksOutTitle => 'Liên kết trong ghi chú này';
+
+  @override
+  String get edLinksOutEmpty =>
+      'Ghi chú này chưa liên kết tới ghi chú nào. Thêm bằng nút bên dưới hoặc gõ [[Tên ghi chú]].';
+
+  @override
+  String get edLinksGone => 'Ghi chú không còn (đã xóa hoặc đổi tên)';
+
+  @override
+  String get edLinksAdd => 'Thêm liên kết';
+
+  @override
+  String get edLinksPickTitle => 'Chọn ghi chú để liên kết';
+
+  @override
+  String get edLinksPickEmpty => 'Chưa có ghi chú nào khác để liên kết.';
+
+  @override
+  String get edLinksAdded => 'Đã thêm liên kết vào cuối ghi chú';
+
+  @override
+  String get edLinksAddFailed => 'Chưa thêm được liên kết. Thử lại sau.';
+
+  @override
+  String get edLinksViewOnly =>
+      'Bạn chỉ có quyền xem hoặc bình luận nên không thêm được liên kết.';
+
+  @override
+  String get edLinksHint =>
+      'Gõ [[Tên ghi chú]] trong ghi chú để liên kết. Ghi chú được nhắc sẽ hiện mục \"Được nhắc ở\".';
+
+  @override
+  String get edLinksBackEmpty => 'Chưa có ghi chú nào nhắc tới ghi chú này.';
+
+  @override
+  String edLinksBackTitle(int n) {
+    return 'Được nhắc ở $n';
+  }
+
+  @override
+  String edLinksOpen(String title) {
+    return 'Mở ghi chú $title';
+  }
+
+  @override
+  String edLinksGoneLabel(String title) {
+    return 'Liên kết tới $title: ghi chú không còn';
+  }
+
+  @override
+  String edLinksBackLabel(String title, String snippet) {
+    return 'Được nhắc ở $title: $snippet';
+  }
+
+  @override
+  String get edPresMe => 'Bạn';
+
+  @override
+  String get edPresTyping => 'Đang gõ';
+
+  @override
+  String get edPresViewing => 'Đang xem';
+
+  @override
+  String get edPresBarFew =>
+      'Ảnh của họ hiện ở đầu ghi chú. Khi họ thoát, ảnh tự biến mất.';
+
+  @override
+  String get edPresOffline =>
+      'Bạn đang ngoại tuyến nên app không hiện người đang xem và cũng không báo lỗi. Bạn vẫn đọc và sửa bình thường; mọi thay đổi gộp khi có mạng.';
+
+  @override
+  String get edPresUnavailableTitle => 'Chưa xem được người đang mở ghi chú';
+
+  @override
+  String get edPresUnavailableText =>
+      'Tính năng này chưa khả dụng ở bản này. Bạn vẫn đọc và sửa ghi chú bình thường.';
+
+  @override
+  String get edPresLockedTitle => 'Ghi chú đang khóa';
+
+  @override
+  String get edPresLockedText => 'Mở khóa ghi chú để xem ai đang mở nó.';
+
+  @override
+  String get edPresBarHint => 'Chạm để xem đủ tên';
+
+  @override
+  String edPresTitle(int total) {
+    return 'Đang xem · $total';
+  }
+
+  @override
+  String edPresBarMany(int n) {
+    return 'Thanh ghi chú chỉ đủ chỗ cho vài ảnh — số “+$n” là người còn lại. Danh sách dưới đây có đủ tên.';
+  }
+
+  @override
+  String get edEdChipViewer => 'Chỉ xem';
+
+  @override
+  String get edEdChipCommenter => 'Chỉ bình luận';
+
+  @override
+  String get edEdBannerViewer =>
+      'Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.';
+
+  @override
+  String get edEdBannerCommenter =>
+      'Bạn đọc và bình luận được, chưa sửa được nội dung.';
+
+  @override
+  String get edEdCheckBlocked =>
+      'Bạn chỉ có quyền xem nên không đổi được ô này';
+
+  @override
+  String get edEdRejectedTitle => 'Thay đổi của bạn bị từ chối';
+
+  @override
+  String get edEdRejectedText =>
+      'Quyền của bạn bị hạ xuống lúc đang ngoại tuyến. Bản nháp vẫn giữ trên máy để bạn sao chép.';
+
+  @override
+  String get edEdDraftCaption => 'Bản nháp trên máy';
+
+  @override
+  String get edEdCopyDraft => 'Sao chép bản nháp';
+
+  @override
+  String get edEdDraftCopied => 'Đã sao chép bản nháp';
+
+  @override
+  String get edEdRejectedDetails => 'Chi tiết bị từ chối';
+
+  @override
+  String get edEdOutline => 'Mục lục';
+
+  @override
+  String get edEdOutlineClose => 'Đóng';
+
+  @override
+  String get edEdToTop => 'Lên đầu ghi chú';
+
+  @override
+  String get edEdToBottom => 'Xuống cuối ghi chú';
+
+  @override
+  String edEdSectionNow(String title) {
+    return 'Đang ở mục $title';
+  }
+
+  @override
+  String edEdWords(int n) {
+    return '$n từ';
+  }
+
+  @override
+  String edEdReadMinutes(int m) {
+    return '~$m phút đọc';
+  }
+
+  @override
+  String edEdOutlineItem(String title) {
+    return 'Đến mục $title';
+  }
+
+  @override
+  String edEdAttachmentsChip(int n) {
+    return 'Tệp đính kèm · $n';
+  }
+
+  @override
+  String edEdImagesChip(int n) {
+    return 'Ảnh · $n';
+  }
+
+  @override
+  String get edEdCommentsChipEmpty => 'Bình luận';
+
+  @override
+  String edEdCommentsChip(int n) {
+    return 'Bình luận · $n';
+  }
+
+  @override
+  String get edPageSaveBeforeAssign => 'Hãy lưu ghi chú trước khi giao việc.';
+
+  @override
+  String get edPageTodo => 'Việc cần làm';
+
+  @override
+  String get edPageNoAccessTitle => 'Bạn không có quyền xem ghi chú này';
+
+  @override
+  String get edPageNoAccessText =>
+      'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.';
+
+  @override
+  String get edPageToNotesList => 'Về danh sách ghi chú';
+
+  @override
+  String get edPageOpenFailTitle => 'Chưa mở được ghi chú';
+
+  @override
+  String get edPageOpenFailText =>
+      'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.';
+
+  @override
+  String get edPageRetry => 'Thử lại';
+
+  @override
+  String get edPageTitleHint => 'Tiêu đề';
+
+  @override
+  String get edPageNewNote => 'Ghi chú mới';
+
+  @override
+  String get edPageOfflineBanner =>
+      'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng';
+
+  @override
+  String get edPageTapBlockFirst => 'Chạm vào một khối trước';
+
+  @override
+  String get edPageBackToList => 'Quay lại danh sách ghi chú';
+
+  @override
+  String get edPageSaved => 'Đã lưu';
+
+  @override
+  String get edPageSaving => 'Đang lưu…';
+
+  @override
+  String get edPageSavedLocal => 'Đã lưu trên máy';
+
+  @override
+  String get edPageSaveFailed => 'Chưa lưu được · Thử lại';
+
+  @override
+  String get edPageNewVersionPick => 'Có bản mới · Chọn';
+
+  @override
+  String edPageSaveStatus(String label) {
+    return 'Trạng thái lưu: $label';
+  }
+
+  @override
+  String get edPageRetrySave => 'Thử lưu lại';
+
+  @override
+  String get edPagePickVersionToKeep => 'Chọn bản giữ lại';
+
+  @override
+  String edPageTasksProgress(int done, int total) {
+    return '$done/$total việc';
+  }
+
+  @override
+  String get edPageHeadingHint => 'Tiêu đề mục';
+
+  @override
+  String get edPageSubheadingHint => 'Tiêu đề phụ';
+
+  @override
+  String get edPageMonoHint => 'Mã hoặc chữ đơn cách';
+
+  @override
+  String get edPageBodyHint => 'Viết gì đó…';
+
+  @override
+  String get edPageUncheckTask => 'Bỏ tích việc';
+
+  @override
+  String get edPageCheckTask => 'Tích hoàn thành việc';
+
+  @override
+  String get edPageAssignTask => 'Giao việc';
+
+  @override
+  String get edPageParagraph => 'Đoạn văn';
+
+  @override
+  String get edPageAddBlock => 'Thêm khối';
+
+  @override
+  String get edPageMoveUp => 'Đưa khối lên';
+
+  @override
+  String get edPageMoveDown => 'Đưa khối xuống';
+
+  @override
+  String get edPageDeleteBlock => 'Xóa khối';
+
+  @override
+  String get edPageEditedElsewhere => 'Ghi chú đã được sửa ở nơi khác';
+
+  @override
+  String get edPageNotSaved => 'Chưa lưu được';
+
+  @override
+  String get edPageLeaveConflictText =>
+      'Thay đổi của bạn chưa được lưu. Thoát bây giờ sẽ bỏ chúng.';
+
+  @override
+  String get edPageLeaveFailText =>
+      'Thay đổi gần nhất chưa lưu được. Thoát bây giờ sẽ mất phần chưa lưu.';
+
+  @override
+  String get edPageStay => 'Ở lại';
+
+  @override
+  String get edPageLeaveDiscard => 'Thoát và bỏ';
+
+  @override
+  String edPageRemoteTitleAsk(String remoteTitle) {
+    return 'Bản mới có tiêu đề “$remoteTitle”. Bạn muốn giữ bản nào?';
+  }
+
+  @override
+  String get edPageKeepMine => 'Giữ bản của tôi';
+
+  @override
+  String get edPageUseNew => 'Dùng bản mới';
+
+  @override
+  String get edPageLater => 'Để sau';
 }

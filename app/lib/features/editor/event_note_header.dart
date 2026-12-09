@@ -37,9 +37,9 @@ class EventNoteHeader extends ConsumerWidget {
     }
     final meta = [
       ?when,
-      if (source.ordinal != null) EventNoteStrings.ordinal(source.ordinal!) else if (source.isSeriesNote && e.isRecurring) EventNoteStrings.series,
+      if (source.ordinal != null) context.edEvn.ordinal(source.ordinal!) else if (source.isSeriesNote && e.isRecurring) context.edEvn.series,
       if (e.location.isNotEmpty) e.location,
-      EventNoteStrings.attendees(e.attendees.length),
+      context.edEvn.attendees(e.attendees.length),
     ];
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTokens.s3),
@@ -52,7 +52,7 @@ class EventNoteHeader extends ConsumerWidget {
           Row(children: [
             AppIcon.sm('calendar', color: t.accent),
             const SizedBox(width: AppTokens.s2),
-            Flexible(child: Text(EventNoteStrings.badge, style: ts(t.accent, AppTokens.tSm, w: FontWeight.w700))),
+            Flexible(child: Text(context.edEvn.badge, style: ts(t.accent, AppTokens.tSm, w: FontWeight.w700))),
           ]),
           const SizedBox(height: AppTokens.s2),
           Semantics(header: true, child: Text(e.title, key: const Key('event-note-title'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700, h: 1.25))),
@@ -60,11 +60,11 @@ class EventNoteHeader extends ConsumerWidget {
           for (final line in meta) Text(line, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
           const SizedBox(height: AppTokens.s3),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            PillButton(key: const Key('event-note-open'), label: EventNoteStrings.openEvent, kind: BtnKind.tonal, leading: 'calendar', expand: false, small: true, onTap: () => context.push(eventPath(e.id, at: occ))),
+            PillButton(key: const Key('event-note-open'), label: context.edEvn.openEvent, kind: BtnKind.tonal, leading: 'calendar', expand: false, small: true, onTap: () => context.push(eventPath(e.id, at: occ))),
             if (e.isRecurring) PillButton(key: const Key('event-note-series'), label: context.l10n.seriesTitle, kind: BtnKind.outline, leading: 'repeat', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/series')),
             if (e.isRecurring && occ != null && (source.ordinal ?? 0) > 1) PillButton(key: const Key('event-note-previous'), label: context.l10n.seriesPrevTitle, kind: BtnKind.outline, leading: 'compare', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/previous')),
-            PillButton(key: const Key('event-note-meeting'), label: MeetingModeStrings.title, kind: BtnKind.tonal, leading: 'clock', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/meeting')),
-            PillButton(key: const Key('event-note-access'), label: EventNoteStrings.whoCanView, kind: BtnKind.outline, leading: 'users', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/access')),
+            PillButton(key: const Key('event-note-meeting'), label: context.edMeet.title, kind: BtnKind.tonal, leading: 'clock', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/meeting')),
+            PillButton(key: const Key('event-note-access'), label: context.edEvn.whoCanView, kind: BtnKind.outline, leading: 'users', expand: false, small: true, onTap: () => context.push('/notes/edit/$noteId/access')),
           ]),
         ]),
       ),

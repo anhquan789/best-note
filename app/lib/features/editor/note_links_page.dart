@@ -45,9 +45,9 @@ class _NoteLinksPageState extends ConsumerState<NoteLinksPage> {
       await ref.read(editorProvider(args).future);
       final id = ref.read(editorProvider(args).notifier).appendLink(picked.title);
       if (id != null) await ref.read(editorProvider(args).notifier).flush();
-      if (mounted) _toast(id == null ? NoteLinksStrings.addFailed : NoteLinksStrings.added);
+      if (mounted) _toast(id == null ? context.edLinks.addFailed : context.edLinks.added);
     } catch (_) {
-      if (mounted) _toast(NoteLinksStrings.addFailed);
+      if (mounted) _toast(context.edLinks.addFailed);
     } finally {
       hold.close();
     }
@@ -64,9 +64,9 @@ class _NoteLinksPageState extends ConsumerState<NoteLinksPage> {
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteLinksStrings.loadError,
+        title: context.edLinks.loadError,
         text: '',
-        actions: [PillButton(label: NoteLinksStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteLinkIndexProvider))],
+        actions: [PillButton(label: context.edLinks.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteLinkIndexProvider))],
       ),
       data: (index) => _Body(noteId: widget.noteId, index: index, canEdit: canEdit, onAdd: () => _add(index), onOpen: (id) => context.push('/notes/edit/$id')),
     );
@@ -75,7 +75,7 @@ class _NoteLinksPageState extends ConsumerState<NoteLinksPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: NoteLinksStrings.title, backLabel: NoteLinksStrings.back, onBack: _back),
+          SubpageBar(title: context.edLinks.title, backLabel: context.edLinks.back, onBack: _back),
           Expanded(child: body),
         ]),
       ),
@@ -104,19 +104,19 @@ class _Body extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
       children: [
         Text(index.titleOf(noteId) ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
-        if (!canEdit) ...[const SizedBox(height: AppTokens.s3), const NoteBox(icon: 'lock', text: NoteLinksStrings.viewOnly)],
-        section(NoteLinksStrings.outTitle),
-        if (out.isEmpty) Text(NoteLinksStrings.outEmpty, key: const Key('lk-out-empty'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+        if (!canEdit) ...[const SizedBox(height: AppTokens.s3), NoteBox(icon: 'lock', text: context.edLinks.viewOnly)],
+        section(context.edLinks.outTitle),
+        if (out.isEmpty) Text(context.edLinks.outEmpty, key: const Key('lk-out-empty'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
         for (var i = 0; i < out.length; i++)
           out[i].noteId == null
               ? _GoneRow(key: Key('lk-gone-$i'), title: out[i].title)
               : _LinkRow(key: Key('lk-out-${out[i].noteId}'), icon: 'note', title: out[i].title, onTap: () => onOpen(out[i].noteId!)),
-        if (canEdit) ...[const SizedBox(height: AppTokens.s3), PillButton(key: const Key('lk-add'), label: NoteLinksStrings.add, kind: BtnKind.tonal, leading: 'plus', onTap: onAdd)],
-        section(NoteLinksStrings.backTitle(back.length), key: const Key('lk-back-title')),
-        if (back.isEmpty) Text(NoteLinksStrings.backEmpty, key: const Key('lk-back-empty'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+        if (canEdit) ...[const SizedBox(height: AppTokens.s3), PillButton(key: const Key('lk-add'), label: context.edLinks.add, kind: BtnKind.tonal, leading: 'plus', onTap: onAdd)],
+        section(context.edLinks.backTitle(back.length), key: const Key('lk-back-title')),
+        if (back.isEmpty) Text(context.edLinks.backEmpty, key: const Key('lk-back-empty'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
         for (final b in back) _BackRow(key: Key('lk-back-${b.noteId}'), link: b, onTap: () => onOpen(b.noteId)),
         const SizedBox(height: AppTokens.s4),
-        Text(NoteLinksStrings.hint, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+        Text(context.edLinks.hint, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
       ],
     );
   }
@@ -132,7 +132,7 @@ class _LinkRow extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: NoteLinksStrings.open(title),
+      label: context.edLinks.open(title),
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -159,7 +159,7 @@ class _GoneRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Semantics(
-      label: NoteLinksStrings.goneLabel(title),
+      label: context.edLinks.goneLabel(title),
       excludeSemantics: true,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: AppTokens.touch),
@@ -169,7 +169,7 @@ class _GoneRow extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
               Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tBody, w: FontWeight.w600).copyWith(decoration: TextDecoration.lineThrough)),
-              Text(NoteLinksStrings.gone, style: ts(t.ink3, AppTokens.tXs)),
+              Text(context.edLinks.gone, style: ts(t.ink3, AppTokens.tXs)),
             ]),
           ),
         ]),
@@ -204,7 +204,7 @@ class _BackRow extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: NoteLinksStrings.backLabel(link.title, link.snippet),
+      label: context.edLinks.backLabel(link.title, link.snippet),
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -233,9 +233,9 @@ class _Picker extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return SheetFrame(
-      title: NoteLinksStrings.pickTitle,
+      title: context.edLinks.pickTitle,
       body: choices.isEmpty
-          ? Text(NoteLinksStrings.pickEmpty, style: ts(t.ink3, AppTokens.tSm, h: 1.45))
+          ? Text(context.edLinks.pickEmpty, style: ts(t.ink3, AppTokens.tSm, h: 1.45))
           : Column(children: [
               for (final c in choices)
                 Semantics(

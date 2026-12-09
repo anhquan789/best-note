@@ -1,53 +1,76 @@
-/// Chuỗi của chế độ họp (SCR-EVN-MEETING) và chữ thành sự kiện (SCR-NOTE-TOEVENT). TODO(i18n): chuyển sang ARB cùng bước i18n.
-abstract final class MeetingModeStrings {
-  static const title = 'Chế độ họp';
-  static const back = 'Quay lại';
-  static const finish = 'Kết thúc';
-  static const offline = 'Ngoại tuyến — ghi nhanh vẫn lưu trên máy';
-  static const viewerNotice = 'Bạn xem được đồng hồ họp; ghi quyết định và việc cần quyền chỉnh sửa.';
-  static const decision = 'Ghi quyết định';
-  static const addTask = 'Thêm việc';
-  static const next = 'Mục tiếp theo';
-  static const finishMeeting = 'Kết thúc buổi họp';
-  static const pause = 'Tạm dừng';
-  static const resume = 'Tiếp tục';
-  static const paused = 'Đang tạm dừng';
-  static const decisionTitle = 'Ghi quyết định';
-  static const decisionHint = 'Quyết định là gì?';
-  static const decisionField = 'Nội dung quyết định';
-  static const record = 'Ghi lại';
-  static const cancel = 'Hủy';
-  static const taskTitle = 'Thêm việc';
-  static const taskHint = 'Việc cần làm';
-  static const taskField = 'Nội dung việc';
-  static const assignTo = 'Giao cho';
-  static const nobody = 'Chưa giao';
-  static const due = 'Hạn';
-  static const noDue = 'Không hạn';
-  static const today = 'Hôm nay';
-  static const tomorrow = 'Ngày mai';
-  static const inAWeek = '7 ngày nữa';
-  static const summaryTitle = 'Tóm tắt buổi họp';
-  static const share = 'Chia sẻ';
-  static const saveToNote = 'Lưu vào ghi chú';
-  static const savedToNote = 'Đã lưu vào ghi chú';
-  static const done = 'Xong';
-  static const exitTitle = 'Thoát chế độ họp?';
-  static const exitBody = 'Quyết định và việc đã ghi vẫn nằm trong ghi chú.';
-  static const stay = 'Ở lại';
-  static const leave = 'Thoát';
-  static const loadError = 'Không mở được ghi chú họp';
-  static const retry = 'Thử lại';
-  static const copied = 'Đã sao chép tóm tắt';
-  static const decisionSaved = 'Đã ghi quyết định';
-  static const taskSaved = 'Đã thêm việc';
-  static const agenda = 'Chương trình';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
+import 'package:flutter/widgets.dart';
 
-  static String itemOf(int i, int n) => 'Mục $i/$n';
-  static String planned(int minutes) => 'Kế hoạch $minutes phút';
-  static String over(String clock) => 'Quá giờ $clock';
-  static String counts(int d, int t) => 'Đã ghi $d quyết định · $t việc';
-  static String assigneeChip(String name) => 'Giao cho $name';
+/// Chuỗi của chế độ họp (SCR-EVN-MEETING) và chữ thành sự kiện (SCR-NOTE-TOEVENT) theo ngôn ngữ đang chọn.
+class MeetingModeStrings {
+  const MeetingModeStrings(this.l);
+  final AppLocalizations l;
+
+  String get title => l.edMeetTitle;
+  String get back => l.edMeetBack;
+  String get finish => l.edMeetFinish;
+  String get offline => l.edMeetOffline;
+  String get viewerNotice => l.edMeetViewerNotice;
+  String get decision => l.edMeetDecision;
+  String get addTask => l.edMeetAddTask;
+  String get next => l.edMeetNext;
+  String get finishMeeting => l.edMeetFinishMeeting;
+  String get pause => l.edMeetPause;
+  String get resume => l.edMeetResume;
+  String get paused => l.edMeetPaused;
+  String get decisionTitle => l.edMeetDecisionTitle;
+  String get decisionHint => l.edMeetDecisionHint;
+  String get decisionField => l.edMeetDecisionField;
+  String get record => l.edMeetRecord;
+  String get cancel => l.edMeetCancel;
+  String get taskTitle => l.edMeetTaskTitle;
+  String get taskHint => l.edMeetTaskHint;
+  String get taskField => l.edMeetTaskField;
+  String get assignTo => l.edMeetAssignTo;
+  String get nobody => l.edMeetNobody;
+  String get due => l.edMeetDue;
+  String get noDue => l.edMeetNoDue;
+  String get today => l.edMeetToday;
+  String get tomorrow => l.edMeetTomorrow;
+  String get inAWeek => l.edMeetInAWeek;
+  String get summaryTitle => l.edMeetSummaryTitle;
+  String get share => l.edMeetShare;
+  String get saveToNote => l.edMeetSaveToNote;
+  String get savedToNote => l.edMeetSavedToNote;
+  String get done => l.edMeetDone;
+  String get exitTitle => l.edMeetExitTitle;
+  String get exitBody => l.edMeetExitBody;
+  String get stay => l.edMeetStay;
+  String get leave => l.edMeetLeave;
+  String get loadError => l.edMeetLoadError;
+  String get retry => l.edMeetRetry;
+  String get copied => l.edMeetCopied;
+  String get decisionSaved => l.edMeetDecisionSaved;
+  String get taskSaved => l.edMeetTaskSaved;
+  String get agenda => l.edMeetAgenda;
+  String get toEventTitle => l.edMeetToEventTitle;
+  String get toEventOffline => l.edMeetToEventOffline;
+  String get toEventHint => l.edMeetToEventHint;
+  String get toEventViewer => l.edMeetToEventViewer;
+  String get noMatch => l.edMeetNoMatch;
+  String get found => l.edMeetFound;
+  String get sheetTitle => l.edMeetSheetTitle;
+  String get eventName => l.edMeetEventName;
+  String get duration => l.edMeetDuration;
+  String get color => l.edMeetColor;
+  String get skip => l.edMeetSkip;
+  String get create => l.edMeetCreate;
+  String get askTime => l.edMeetAskTime;
+  String get noTimeNote => l.edMeetNoTimeNote;
+  String get view => l.edMeetView;
+  String get savedOffline => l.edMeetSavedOffline;
+  String get emptyName => l.edMeetEmptyName;
+  String itemOf(int i, int n) => l.edMeetItemOf(i, n);
+  String planned(int minutes) => l.edMeetPlanned(minutes);
+  String over(String clock) => l.edMeetOver(clock);
+  String counts(int d, int t) => l.edMeetCounts(d, t);
+  String assigneeChip(String name) => l.edMeetAssigneeChip(name);
 
   /// `m:ss` (phút có thể lớn hơn 59).
   static String clock(Duration d) {
@@ -55,25 +78,11 @@ abstract final class MeetingModeStrings {
     return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
   }
 
-  // Chữ thành sự kiện.
-  static const toEventTitle = 'Chữ thành sự kiện';
-  static const toEventOffline = 'Ngoại tuyến — sự kiện lưu trên máy, đồng bộ khi có mạng';
-  static const toEventHint = 'Chạm vào cụm được gạch chấm để tạo sự kiện. Chỉ phân tích trên máy bạn.';
-  static const toEventViewer = 'Chỉ người có quyền chỉnh sửa mới tạo được sự kiện.';
-  static const noMatch = 'Không thấy ngày giờ nào trong ghi chú này.';
-  static const found = 'Ngày giờ tìm thấy';
-  static const sheetTitle = 'Tạo sự kiện từ ghi chú?';
-  static const eventName = 'Tên sự kiện';
-  static const duration = 'Thời lượng';
-  static const color = 'Màu';
-  static const skip = 'Bỏ qua';
-  static const create = 'Tạo sự kiện';
-  static const askTime = 'Giờ nào?';
-  static const noTimeNote = 'Chưa có giờ trong chữ nên đặt 09:00; bạn sửa được sau.';
-  static const view = 'Xem';
-  static const savedOffline = 'Đã lưu trên máy, sẽ đồng bộ khi có mạng';
-  static const emptyName = 'Hãy đặt tên cho sự kiện';
-  static String createdEvent(String title) => 'Đã tạo sự kiện “$title”';
-  static String hitLabel(String text) => 'Tạo sự kiện từ “$text”';
-  static String minutes(int m) => m == 60 ? '1 giờ' : m % 60 == 0 ? '${m ~/ 60} giờ' : '$m phút';
+  String createdEvent(String title) => l.edMeetCreatedEvent(title);
+  String hitLabel(String text) => l.edMeetHitLabel(text);
+  String minutes(int m) => m == 60 ? l.edMeetMinutes1h : m % 60 == 0 ? l.edMeetMinutesHours(m ~/ 60) : l.edMeetMinutesMin(m);
+}
+
+extension MeetingModeStringsContext on BuildContext {
+  MeetingModeStrings get edMeet => MeetingModeStrings(l10n);
 }

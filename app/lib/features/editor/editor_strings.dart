@@ -1,29 +1,38 @@
-/// Chuỗi của trình soạn thảo ở chế độ chỉ đọc (SCR-EDIT-READONLY) và mục lục (SCR-NOTE-OUTLINE). TODO(i18n): chuyển sang ARB cùng bước i18n.
-abstract final class EditorStrings {
-  static const chipViewer = 'Chỉ xem';
-  static const chipCommenter = 'Chỉ bình luận';
-  static const bannerViewer = 'Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.';
-  static const bannerCommenter = 'Bạn đọc và bình luận được, chưa sửa được nội dung.';
-  static const checkBlocked = 'Bạn chỉ có quyền xem nên không đổi được ô này';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
+import 'package:flutter/widgets.dart';
 
-  static const rejectedTitle = 'Thay đổi của bạn bị từ chối';
-  static const rejectedText = 'Quyền của bạn bị hạ xuống lúc đang ngoại tuyến. Bản nháp vẫn giữ trên máy để bạn sao chép.';
-  static const draftCaption = 'Bản nháp trên máy';
-  static const copyDraft = 'Sao chép bản nháp';
-  static const draftCopied = 'Đã sao chép bản nháp';
-  static const rejectedDetails = 'Chi tiết bị từ chối';
+/// Chuỗi của trình soạn thảo ở chế độ chỉ đọc (SCR-EDIT-READONLY) và mục lục (SCR-NOTE-OUTLINE) theo ngôn ngữ đang chọn.
+class EditorStrings {
+  const EditorStrings(this.l);
+  final AppLocalizations l;
 
-  static const outline = 'Mục lục';
-  static const outlineClose = 'Đóng';
-  static const toTop = 'Lên đầu ghi chú';
-  static const toBottom = 'Xuống cuối ghi chú';
-  static String sectionNow(String title) => 'Đang ở mục $title';
-  static String words(int n) => '$n từ';
-  static String readMinutes(int m) => '~$m phút đọc';
-  static String outlineItem(String title) => 'Đến mục $title';
-  static String attachmentsChip(int n) => 'Tệp đính kèm · $n';
-  static String imagesChip(int n) => 'Ảnh · $n';
+  String get chipViewer => l.edEdChipViewer;
+  String get chipCommenter => l.edEdChipCommenter;
+  String get bannerViewer => l.edEdBannerViewer;
+  String get bannerCommenter => l.edEdBannerCommenter;
+  String get checkBlocked => l.edEdCheckBlocked;
+  String get rejectedTitle => l.edEdRejectedTitle;
+  String get rejectedText => l.edEdRejectedText;
+  String get draftCaption => l.edEdDraftCaption;
+  String get copyDraft => l.edEdCopyDraft;
+  String get draftCopied => l.edEdDraftCopied;
+  String get rejectedDetails => l.edEdRejectedDetails;
+  String get outline => l.edEdOutline;
+  String get outlineClose => l.edEdOutlineClose;
+  String get toTop => l.edEdToTop;
+  String get toBottom => l.edEdToBottom;
+  String sectionNow(String title) => l.edEdSectionNow(title);
+  String words(int n) => l.edEdWords(n);
+  String readMinutes(int m) => l.edEdReadMinutes(m);
+  String outlineItem(String title) => l.edEdOutlineItem(title);
+  String attachmentsChip(int n) => l.edEdAttachmentsChip(n);
+  String imagesChip(int n) => l.edEdImagesChip(n);
 
   /// Lối vào Bình luận (SCR-CMT-LIST) kèm số luồng đang mở.
-  static String commentsChip(int n) => n == 0 ? 'Bình luận' : 'Bình luận · $n';
+  String commentsChip(int n) => n == 0 ? l.edEdCommentsChipEmpty : l.edEdCommentsChip(n);
+}
+
+extension EditorStringsContext on BuildContext {
+  EditorStrings get edEd => EditorStrings(l10n);
 }
