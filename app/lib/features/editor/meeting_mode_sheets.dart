@@ -63,7 +63,7 @@ class SheetTextBox extends StatelessWidget {
 }
 
 Widget _actions(BuildContext context, {required String prefix, required String doneLabel, required VoidCallback? onDone}) => Row(children: [
-      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: MeetingModeStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
+      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: context.edMeet.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
       const SizedBox(width: AppTokens.s2),
       Expanded(child: KeyedSubtree(key: Key('$prefix-done'), child: PillButton(label: doneLabel, leading: 'check', onTap: onDone))),
     ]);
@@ -88,9 +88,9 @@ class _DecisionSheetState extends State<_DecisionSheet> {
 
   @override
   Widget build(BuildContext context) => SheetFrame(
-        title: MeetingModeStrings.decisionTitle,
-        body: SheetTextBox(fieldKey: const Key('meeting-decision-field'), controller: _c, hint: MeetingModeStrings.decisionHint, label: MeetingModeStrings.decisionField, onChanged: (_) => setState(() {})),
-        actions: _actions(context, prefix: 'meeting-decision', doneLabel: MeetingModeStrings.record, onDone: _c.text.trim().isEmpty ? null : () => Navigator.of(context).pop(_c.text.trim())),
+        title: context.edMeet.decisionTitle,
+        body: SheetTextBox(fieldKey: const Key('meeting-decision-field'), controller: _c, hint: context.edMeet.decisionHint, label: context.edMeet.decisionField, onChanged: (_) => setState(() {})),
+        actions: _actions(context, prefix: 'meeting-decision', doneLabel: context.edMeet.record, onDone: _c.text.trim().isEmpty ? null : () => Navigator.of(context).pop(_c.text.trim())),
       );
 }
 
@@ -126,24 +126,24 @@ class _TaskSheetState extends State<_TaskSheet> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     Widget label(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s4, bottom: AppTokens.s2), child: Text(s, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)));
-    final dues = [(null, MeetingModeStrings.noDue, 'none'), (0, MeetingModeStrings.today, 'today'), (1, MeetingModeStrings.tomorrow, 'tomorrow'), (7, MeetingModeStrings.inAWeek, 'week')];
+    final dues = [(null, context.edMeet.noDue, 'none'), (0, context.edMeet.today, 'today'), (1, context.edMeet.tomorrow, 'tomorrow'), (7, context.edMeet.inAWeek, 'week')];
     return SheetFrame(
-      title: MeetingModeStrings.taskTitle,
+      title: context.edMeet.taskTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SheetTextBox(fieldKey: const Key('meeting-task-field'), controller: _c, hint: MeetingModeStrings.taskHint, label: MeetingModeStrings.taskField, onChanged: (_) => setState(() {})),
-        label(MeetingModeStrings.assignTo),
+        SheetTextBox(fieldKey: const Key('meeting-task-field'), controller: _c, hint: context.edMeet.taskHint, label: context.edMeet.taskField, onChanged: (_) => setState(() {})),
+        label(context.edMeet.assignTo),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-          KeyedSubtree(key: const Key('meeting-assignee-none'), child: ChoiceChipBox(label: MeetingModeStrings.nobody, selected: _who == null, onTap: () => setState(() => _who = null))),
+          KeyedSubtree(key: const Key('meeting-assignee-none'), child: ChoiceChipBox(label: context.edMeet.nobody, selected: _who == null, onTap: () => setState(() => _who = null))),
           for (final m in widget.members) KeyedSubtree(key: Key('meeting-assignee-${m.id}'), child: ChoiceChipBox(label: m.name, selected: _who?.id == m.id, onTap: () => setState(() => _who = m))),
         ]),
-        label(MeetingModeStrings.due),
+        label(context.edMeet.due),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
           for (final (days, text, k) in dues) KeyedSubtree(key: Key('meeting-due-$k'), child: ChoiceChipBox(label: text, selected: _dueDays == days, onTap: () => setState(() => _dueDays = days))),
         ]),
       ]),
       actions: _actions(context,
           prefix: 'meeting-task',
-          doneLabel: MeetingModeStrings.addTask,
+          doneLabel: context.edMeet.addTask,
           onDone: _c.text.trim().isEmpty ? null : () => Navigator.of(context).pop(MeetingTaskInput(text: _c.text.trim(), assignee: _who?.name ?? '', due: _dueDays == null ? null : widget.today.add(Duration(days: _dueDays!))))),
     );
   }

@@ -5032,5 +5032,489 @@
   "edExpShareFailed": "Chưa chia sẻ được tệp.",
   "edExpAgain": "Xuất lại với tùy chọn khác",
   "edExpPreviewTitle": "Xem trước",
-  "edExpUntitled": "Ghi chú không tên"
+  "edExpUntitled": "Ghi chú không tên",
+  "edMeetTitle": "Chế độ họp",
+  "edMeetBack": "Quay lại",
+  "edMeetFinish": "Kết thúc",
+  "edMeetOffline": "Ngoại tuyến — ghi nhanh vẫn lưu trên máy",
+  "edMeetViewerNotice": "Bạn xem được đồng hồ họp; ghi quyết định và việc cần quyền chỉnh sửa.",
+  "edMeetDecision": "Ghi quyết định",
+  "edMeetAddTask": "Thêm việc",
+  "edMeetNext": "Mục tiếp theo",
+  "edMeetFinishMeeting": "Kết thúc buổi họp",
+  "edMeetPause": "Tạm dừng",
+  "edMeetResume": "Tiếp tục",
+  "edMeetPaused": "Đang tạm dừng",
+  "edMeetDecisionTitle": "Ghi quyết định",
+  "edMeetDecisionHint": "Quyết định là gì?",
+  "edMeetDecisionField": "Nội dung quyết định",
+  "edMeetRecord": "Ghi lại",
+  "edMeetCancel": "Hủy",
+  "edMeetTaskTitle": "Thêm việc",
+  "edMeetTaskHint": "Việc cần làm",
+  "edMeetTaskField": "Nội dung việc",
+  "edMeetAssignTo": "Giao cho",
+  "edMeetNobody": "Chưa giao",
+  "edMeetDue": "Hạn",
+  "edMeetNoDue": "Không hạn",
+  "edMeetToday": "Hôm nay",
+  "edMeetTomorrow": "Ngày mai",
+  "edMeetInAWeek": "7 ngày nữa",
+  "edMeetSummaryTitle": "Tóm tắt buổi họp",
+  "edMeetShare": "Chia sẻ",
+  "edMeetSaveToNote": "Lưu vào ghi chú",
+  "edMeetSavedToNote": "Đã lưu vào ghi chú",
+  "edMeetDone": "Xong",
+  "edMeetExitTitle": "Thoát chế độ họp?",
+  "edMeetExitBody": "Quyết định và việc đã ghi vẫn nằm trong ghi chú.",
+  "edMeetStay": "Ở lại",
+  "edMeetLeave": "Thoát",
+  "edMeetLoadError": "Không mở được ghi chú họp",
+  "edMeetRetry": "Thử lại",
+  "edMeetCopied": "Đã sao chép tóm tắt",
+  "edMeetDecisionSaved": "Đã ghi quyết định",
+  "edMeetTaskSaved": "Đã thêm việc",
+  "edMeetAgenda": "Chương trình",
+  "edMeetToEventTitle": "Chữ thành sự kiện",
+  "edMeetToEventOffline": "Ngoại tuyến — sự kiện lưu trên máy, đồng bộ khi có mạng",
+  "edMeetToEventHint": "Chạm vào cụm được gạch chấm để tạo sự kiện. Chỉ phân tích trên máy bạn.",
+  "edMeetToEventViewer": "Chỉ người có quyền chỉnh sửa mới tạo được sự kiện.",
+  "edMeetNoMatch": "Không thấy ngày giờ nào trong ghi chú này.",
+  "edMeetFound": "Ngày giờ tìm thấy",
+  "edMeetSheetTitle": "Tạo sự kiện từ ghi chú?",
+  "edMeetEventName": "Tên sự kiện",
+  "edMeetDuration": "Thời lượng",
+  "edMeetColor": "Màu",
+  "edMeetSkip": "Bỏ qua",
+  "edMeetCreate": "Tạo sự kiện",
+  "edMeetAskTime": "Giờ nào?",
+  "edMeetNoTimeNote": "Chưa có giờ trong chữ nên đặt 09:00; bạn sửa được sau.",
+  "edMeetView": "Xem",
+  "edMeetSavedOffline": "Đã lưu trên máy, sẽ đồng bộ khi có mạng",
+  "edMeetEmptyName": "Hãy đặt tên cho sự kiện",
+  "edMeetItemOf": "Mục {i}/{n}",
+  "@edMeetItemOf": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edMeetPlanned": "Kế hoạch {minutes} phút",
+  "@edMeetPlanned": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "edMeetOver": "Quá giờ {clock}",
+  "@edMeetOver": {
+    "placeholders": {
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
+  "edMeetCounts": "Đã ghi {d} quyết định · {t} việc",
+  "@edMeetCounts": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "t": {
+        "type": "int"
+      }
+    }
+  },
+  "edMeetAssigneeChip": "Giao cho {name}",
+  "@edMeetAssigneeChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "edMeetCreatedEvent": "Đã tạo sự kiện “{title}”",
+  "@edMeetCreatedEvent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "edMeetHitLabel": "Tạo sự kiện từ “{text}”",
+  "@edMeetHitLabel": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "edMeetMinutes1h": "1 giờ",
+  "edMeetMinutesHours": "{h} giờ",
+  "@edMeetMinutesHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "edMeetMinutesMin": "{m} phút",
+  "@edMeetMinutesMin": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "edEvnBadge": "Từ sự kiện · tự cập nhật",
+  "edEvnOpenEvent": "Mở sự kiện",
+  "edEvnWhoCanView": "Ai xem và sửa",
+  "edEvnSeries": "Ghi chú chung của cả chuỗi",
+  "edEvnAccessTitle": "Ai xem và sửa",
+  "edEvnAccessBack": "Quay lại ghi chú",
+  "edEvnAccessIntro": "Quyền xem và sửa theo vai trò trong không gian làm việc, không theo danh sách người được mời vào sự kiện.",
+  "edEvnAccessNote": "Người được mời vào sự kiện chỉ nhận thông báo; việc mời không đổi quyền của họ với ghi chú này.",
+  "edEvnAccessNotMember": "Người ngoài không gian làm việc không xem được ghi chú này, dù được mời vào sự kiện.",
+  "edEvnMe": "Bạn",
+  "edEvnInEvent": "Có trong sự kiện",
+  "edEvnCanView": "Xem",
+  "edEvnCanComment": "Bình luận",
+  "edEvnCanEdit": "Sửa",
+  "edEvnLoadError": "Không tải được danh sách thành viên",
+  "edEvnRetry": "Thử lại",
+  "edEvnNoMembers": "Chưa có thành viên nào.",
+  "edEvnNone": "Không có quyền nào",
+  "edEvnOfflineTitle": "Chưa có dữ liệu của ghi chú này",
+  "edEvnOfflineText": "Ghi chú này chưa được tải về máy và đang ngoại tuyến nên chưa mở được. Đây không phải ghi chú trống — nội dung vẫn an toàn trên máy chủ.",
+  "edEvnOfflineAction": "Thử tải lại",
+  "edEvnOfflineBack": "Về danh sách ghi chú",
+  "edEvnOrdinal": "Lần {n} của chuỗi",
+  "@edEvnOrdinal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edEvnAttendeesNone": "Chưa mời ai",
+  "edEvnAttendees": "{n} người được mời",
+  "@edEvnAttendees": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edEvnRowLabel": "{name}, {role}: {perms}",
+  "@edEvnRowLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      },
+      "perms": {
+        "type": "String"
+      }
+    }
+  },
+  "edLockChip": "Khóa",
+  "edLockChipOn": "Đã khóa",
+  "edLockBack": "Quay lại",
+  "edLockTitle": "Khóa ghi chú",
+  "edLockSwitchLabel": "Khóa ghi chú này",
+  "edLockSwitchSub": "Chỉ ghi chú này, không ảnh hưởng ghi chú khác",
+  "edLockHideLabel": "Ẩn xem trước ở danh sách",
+  "edLockHideSub": "Cũng ẩn khỏi kết quả tìm kiếm (tiêu đề vẫn hiện)",
+  "edLockRelockLabel": "Khóa lại sau",
+  "edLockInfoOff": "Bật để yêu cầu xác thực mỗi khi mở ghi chú này.",
+  "edLockInfoOn": "Mở bằng Face ID/vân tay hoặc mã của thiết bị. Nội dung được che khi app vào nền, nên màn hình đa nhiệm không lộ ghi chú. Cài đặt chỉ áp dụng trên máy này.",
+  "edLockUnavailable": "Khóa ghi chú chưa khả dụng ở bản này (chưa nối xác thực của thiết bị).",
+  "edLockOffTitle": "Tắt khóa ghi chú này?",
+  "edLockOffText": "Ghi chú sẽ lại hiện xem trước trong danh sách và tìm kiếm.",
+  "edLockKeep": "Giữ khóa",
+  "edLockTurnOff": "Tắt khóa",
+  "edLockLockedTitle": "Ghi chú đã khóa",
+  "edLockLockedText": "Xác thực để xem nội dung.",
+  "edLockUnlock": "Mở bằng sinh trắc học",
+  "edLockAuthenticating": "Đang xác thực…",
+  "edLockFailed": "Chưa nhận ra. Hãy thử lại.",
+  "edLockTooMany": "Sai quá 3 lần. Thử lại sau 30 giây.",
+  "edLockUnavailableAuth": "Thiết bị chưa bật xác thực nên chưa mở được ghi chú này.",
+  "edViewBack": "Quay lại ghi chú",
+  "edViewLoadError": "Không mở được ghi chú",
+  "edViewRetry": "Thử lại",
+  "edViewFindChip": "Tìm trong ghi chú",
+  "edViewFindHint": "Tìm trong ghi chú",
+  "edViewNone": "Không có",
+  "edViewPrev": "Kết quả trước",
+  "edViewNext": "Kết quả sau",
+  "edViewMatchCase": "Phân biệt hoa/thường",
+  "edViewClear": "Xóa từ khóa",
+  "edViewFindEmptyDoc": "Ghi chú này chưa có nội dung để tìm.",
+  "edViewCollapseChip": "Gập/mở mục",
+  "edViewCollapseTitle": "Gập/mở mục",
+  "edViewExpandAll": "Mở tất cả",
+  "edViewCollapseAll": "Gập tất cả",
+  "edViewCollapseNote": "Trạng thái gập được nhớ riêng trên máy bạn, không ảnh hưởng người khác trong ghi chú chung.",
+  "edViewNoSectionsTitle": "Chưa có mục nào để gập",
+  "edViewNoSectionsText": "Thêm tiêu đề mục trong ghi chú để gập/mở từng phần.",
+  "edViewCountLabel": "Kết quả {i} trên {total}",
+  "@edViewCountLabel": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "edViewHidden": "{n} dòng ẩn",
+  "@edViewHidden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edViewCollapseSection": "Gập mục {title}",
+  "@edViewCollapseSection": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "edViewExpandSection": "Mở mục {title}",
+  "@edViewExpandSection": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "edLinksTitle": "Liên kết giữa ghi chú",
+  "edLinksChip": "Liên kết",
+  "edLinksBack": "Quay lại ghi chú",
+  "edLinksLoadError": "Không tải được liên kết",
+  "edLinksRetry": "Thử lại",
+  "edLinksOutTitle": "Liên kết trong ghi chú này",
+  "edLinksOutEmpty": "Ghi chú này chưa liên kết tới ghi chú nào. Thêm bằng nút bên dưới hoặc gõ [[Tên ghi chú]].",
+  "edLinksGone": "Ghi chú không còn (đã xóa hoặc đổi tên)",
+  "edLinksAdd": "Thêm liên kết",
+  "edLinksPickTitle": "Chọn ghi chú để liên kết",
+  "edLinksPickEmpty": "Chưa có ghi chú nào khác để liên kết.",
+  "edLinksAdded": "Đã thêm liên kết vào cuối ghi chú",
+  "edLinksAddFailed": "Chưa thêm được liên kết. Thử lại sau.",
+  "edLinksViewOnly": "Bạn chỉ có quyền xem hoặc bình luận nên không thêm được liên kết.",
+  "edLinksHint": "Gõ [[Tên ghi chú]] trong ghi chú để liên kết. Ghi chú được nhắc sẽ hiện mục \"Được nhắc ở\".",
+  "edLinksBackEmpty": "Chưa có ghi chú nào nhắc tới ghi chú này.",
+  "edLinksBackTitle": "Được nhắc ở {n}",
+  "@edLinksBackTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edLinksOpen": "Mở ghi chú {title}",
+  "@edLinksOpen": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "edLinksGoneLabel": "Liên kết tới {title}: ghi chú không còn",
+  "@edLinksGoneLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "edLinksBackLabel": "Được nhắc ở {title}: {snippet}",
+  "@edLinksBackLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "snippet": {
+        "type": "String"
+      }
+    }
+  },
+  "edPresMe": "Bạn",
+  "edPresTyping": "Đang gõ",
+  "edPresViewing": "Đang xem",
+  "edPresBarFew": "Ảnh của họ hiện ở đầu ghi chú. Khi họ thoát, ảnh tự biến mất.",
+  "edPresOffline": "Bạn đang ngoại tuyến nên app không hiện người đang xem và cũng không báo lỗi. Bạn vẫn đọc và sửa bình thường; mọi thay đổi gộp khi có mạng.",
+  "edPresUnavailableTitle": "Chưa xem được người đang mở ghi chú",
+  "edPresUnavailableText": "Tính năng này chưa khả dụng ở bản này. Bạn vẫn đọc và sửa ghi chú bình thường.",
+  "edPresLockedTitle": "Ghi chú đang khóa",
+  "edPresLockedText": "Mở khóa ghi chú để xem ai đang mở nó.",
+  "edPresBarHint": "Chạm để xem đủ tên",
+  "edPresTitle": "Đang xem · {total}",
+  "@edPresTitle": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "edPresBarMany": "Thanh ghi chú chỉ đủ chỗ cho vài ảnh — số “+{n}” là người còn lại. Danh sách dưới đây có đủ tên.",
+  "@edPresBarMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edEdChipViewer": "Chỉ xem",
+  "edEdChipCommenter": "Chỉ bình luận",
+  "edEdBannerViewer": "Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.",
+  "edEdBannerCommenter": "Bạn đọc và bình luận được, chưa sửa được nội dung.",
+  "edEdCheckBlocked": "Bạn chỉ có quyền xem nên không đổi được ô này",
+  "edEdRejectedTitle": "Thay đổi của bạn bị từ chối",
+  "edEdRejectedText": "Quyền của bạn bị hạ xuống lúc đang ngoại tuyến. Bản nháp vẫn giữ trên máy để bạn sao chép.",
+  "edEdDraftCaption": "Bản nháp trên máy",
+  "edEdCopyDraft": "Sao chép bản nháp",
+  "edEdDraftCopied": "Đã sao chép bản nháp",
+  "edEdRejectedDetails": "Chi tiết bị từ chối",
+  "edEdOutline": "Mục lục",
+  "edEdOutlineClose": "Đóng",
+  "edEdToTop": "Lên đầu ghi chú",
+  "edEdToBottom": "Xuống cuối ghi chú",
+  "edEdSectionNow": "Đang ở mục {title}",
+  "@edEdSectionNow": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "edEdWords": "{n} từ",
+  "@edEdWords": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edEdReadMinutes": "~{m} phút đọc",
+  "@edEdReadMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "edEdOutlineItem": "Đến mục {title}",
+  "@edEdOutlineItem": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "edEdAttachmentsChip": "Tệp đính kèm · {n}",
+  "@edEdAttachmentsChip": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edEdImagesChip": "Ảnh · {n}",
+  "@edEdImagesChip": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edEdCommentsChipEmpty": "Bình luận",
+  "edEdCommentsChip": "Bình luận · {n}",
+  "@edEdCommentsChip": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edPageSaveBeforeAssign": "Hãy lưu ghi chú trước khi giao việc.",
+  "edPageTodo": "Việc cần làm",
+  "edPageNoAccessTitle": "Bạn không có quyền xem ghi chú này",
+  "edPageNoAccessText": "Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.",
+  "edPageToNotesList": "Về danh sách ghi chú",
+  "edPageOpenFailTitle": "Chưa mở được ghi chú",
+  "edPageOpenFailText": "Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.",
+  "edPageRetry": "Thử lại",
+  "edPageTitleHint": "Tiêu đề",
+  "edPageNewNote": "Ghi chú mới",
+  "edPageOfflineBanner": "Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng",
+  "edPageTapBlockFirst": "Chạm vào một khối trước",
+  "edPageBackToList": "Quay lại danh sách ghi chú",
+  "edPageSaved": "Đã lưu",
+  "edPageSaving": "Đang lưu…",
+  "edPageSavedLocal": "Đã lưu trên máy",
+  "edPageSaveFailed": "Chưa lưu được · Thử lại",
+  "edPageNewVersionPick": "Có bản mới · Chọn",
+  "edPageSaveStatus": "Trạng thái lưu: {label}",
+  "@edPageSaveStatus": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "edPageRetrySave": "Thử lưu lại",
+  "edPagePickVersionToKeep": "Chọn bản giữ lại",
+  "edPageTasksProgress": "{done}/{total} việc",
+  "@edPageTasksProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "edPageHeadingHint": "Tiêu đề mục",
+  "edPageSubheadingHint": "Tiêu đề phụ",
+  "edPageMonoHint": "Mã hoặc chữ đơn cách",
+  "edPageBodyHint": "Viết gì đó…",
+  "edPageUncheckTask": "Bỏ tích việc",
+  "edPageCheckTask": "Tích hoàn thành việc",
+  "edPageAssignTask": "Giao việc",
+  "edPageParagraph": "Đoạn văn",
+  "edPageAddBlock": "Thêm khối",
+  "edPageMoveUp": "Đưa khối lên",
+  "edPageMoveDown": "Đưa khối xuống",
+  "edPageDeleteBlock": "Xóa khối",
+  "edPageEditedElsewhere": "Ghi chú đã được sửa ở nơi khác",
+  "edPageNotSaved": "Chưa lưu được",
+  "edPageLeaveConflictText": "Thay đổi của bạn chưa được lưu. Thoát bây giờ sẽ bỏ chúng.",
+  "edPageLeaveFailText": "Thay đổi gần nhất chưa lưu được. Thoát bây giờ sẽ mất phần chưa lưu.",
+  "edPageStay": "Ở lại",
+  "edPageLeaveDiscard": "Thoát và bỏ",
+  "edPageRemoteTitleAsk": "Bản mới có tiêu đề “{remoteTitle}”. Bạn muốn giữ bản nào?",
+  "@edPageRemoteTitleAsk": {
+    "placeholders": {
+      "remoteTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "edPageKeepMine": "Giữ bản của tôi",
+  "edPageUseNew": "Dùng bản mới",
+  "edPageLater": "Để sau"
 }

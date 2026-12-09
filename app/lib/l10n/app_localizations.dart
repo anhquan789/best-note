@@ -18307,6 +18307,1440 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Ghi chú không tên'**
   String get edExpUntitled;
+
+  /// No description provided for @edMeetTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chế độ họp'**
+  String get edMeetTitle;
+
+  /// No description provided for @edMeetBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get edMeetBack;
+
+  /// No description provided for @edMeetFinish.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết thúc'**
+  String get edMeetFinish;
+
+  /// No description provided for @edMeetOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — ghi nhanh vẫn lưu trên máy'**
+  String get edMeetOffline;
+
+  /// No description provided for @edMeetViewerNotice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn xem được đồng hồ họp; ghi quyết định và việc cần quyền chỉnh sửa.'**
+  String get edMeetViewerNotice;
+
+  /// No description provided for @edMeetDecision.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi quyết định'**
+  String get edMeetDecision;
+
+  /// No description provided for @edMeetAddTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm việc'**
+  String get edMeetAddTask;
+
+  /// No description provided for @edMeetNext.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục tiếp theo'**
+  String get edMeetNext;
+
+  /// No description provided for @edMeetFinishMeeting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết thúc buổi họp'**
+  String get edMeetFinishMeeting;
+
+  /// No description provided for @edMeetPause.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạm dừng'**
+  String get edMeetPause;
+
+  /// No description provided for @edMeetResume.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục'**
+  String get edMeetResume;
+
+  /// No description provided for @edMeetPaused.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tạm dừng'**
+  String get edMeetPaused;
+
+  /// No description provided for @edMeetDecisionTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi quyết định'**
+  String get edMeetDecisionTitle;
+
+  /// No description provided for @edMeetDecisionHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyết định là gì?'**
+  String get edMeetDecisionHint;
+
+  /// No description provided for @edMeetDecisionField.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung quyết định'**
+  String get edMeetDecisionField;
+
+  /// No description provided for @edMeetRecord.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi lại'**
+  String get edMeetRecord;
+
+  /// No description provided for @edMeetCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get edMeetCancel;
+
+  /// No description provided for @edMeetTaskTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm việc'**
+  String get edMeetTaskTitle;
+
+  /// No description provided for @edMeetTaskHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc cần làm'**
+  String get edMeetTaskHint;
+
+  /// No description provided for @edMeetTaskField.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung việc'**
+  String get edMeetTaskField;
+
+  /// No description provided for @edMeetAssignTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao cho'**
+  String get edMeetAssignTo;
+
+  /// No description provided for @edMeetNobody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa giao'**
+  String get edMeetNobody;
+
+  /// No description provided for @edMeetDue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn'**
+  String get edMeetDue;
+
+  /// No description provided for @edMeetNoDue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không hạn'**
+  String get edMeetNoDue;
+
+  /// No description provided for @edMeetToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay'**
+  String get edMeetToday;
+
+  /// No description provided for @edMeetTomorrow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày mai'**
+  String get edMeetTomorrow;
+
+  /// No description provided for @edMeetInAWeek.
+  ///
+  /// In vi, this message translates to:
+  /// **'7 ngày nữa'**
+  String get edMeetInAWeek;
+
+  /// No description provided for @edMeetSummaryTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tóm tắt buổi họp'**
+  String get edMeetSummaryTitle;
+
+  /// No description provided for @edMeetShare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ'**
+  String get edMeetShare;
+
+  /// No description provided for @edMeetSaveToNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu vào ghi chú'**
+  String get edMeetSaveToNote;
+
+  /// No description provided for @edMeetSavedToNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu vào ghi chú'**
+  String get edMeetSavedToNote;
+
+  /// No description provided for @edMeetDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong'**
+  String get edMeetDone;
+
+  /// No description provided for @edMeetExitTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thoát chế độ họp?'**
+  String get edMeetExitTitle;
+
+  /// No description provided for @edMeetExitBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyết định và việc đã ghi vẫn nằm trong ghi chú.'**
+  String get edMeetExitBody;
+
+  /// No description provided for @edMeetStay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ở lại'**
+  String get edMeetStay;
+
+  /// No description provided for @edMeetLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thoát'**
+  String get edMeetLeave;
+
+  /// No description provided for @edMeetLoadError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được ghi chú họp'**
+  String get edMeetLoadError;
+
+  /// No description provided for @edMeetRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get edMeetRetry;
+
+  /// No description provided for @edMeetCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép tóm tắt'**
+  String get edMeetCopied;
+
+  /// No description provided for @edMeetDecisionSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ghi quyết định'**
+  String get edMeetDecisionSaved;
+
+  /// No description provided for @edMeetTaskSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thêm việc'**
+  String get edMeetTaskSaved;
+
+  /// No description provided for @edMeetAgenda.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chương trình'**
+  String get edMeetAgenda;
+
+  /// No description provided for @edMeetToEventTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ thành sự kiện'**
+  String get edMeetToEventTitle;
+
+  /// No description provided for @edMeetToEventOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — sự kiện lưu trên máy, đồng bộ khi có mạng'**
+  String get edMeetToEventOffline;
+
+  /// No description provided for @edMeetToEventHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào cụm được gạch chấm để tạo sự kiện. Chỉ phân tích trên máy bạn.'**
+  String get edMeetToEventHint;
+
+  /// No description provided for @edMeetToEventViewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ người có quyền chỉnh sửa mới tạo được sự kiện.'**
+  String get edMeetToEventViewer;
+
+  /// No description provided for @edMeetNoMatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thấy ngày giờ nào trong ghi chú này.'**
+  String get edMeetNoMatch;
+
+  /// No description provided for @edMeetFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày giờ tìm thấy'**
+  String get edMeetFound;
+
+  /// No description provided for @edMeetSheetTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo sự kiện từ ghi chú?'**
+  String get edMeetSheetTitle;
+
+  /// No description provided for @edMeetEventName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên sự kiện'**
+  String get edMeetEventName;
+
+  /// No description provided for @edMeetDuration.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời lượng'**
+  String get edMeetDuration;
+
+  /// No description provided for @edMeetColor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màu'**
+  String get edMeetColor;
+
+  /// No description provided for @edMeetSkip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ qua'**
+  String get edMeetSkip;
+
+  /// No description provided for @edMeetCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo sự kiện'**
+  String get edMeetCreate;
+
+  /// No description provided for @edMeetAskTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ nào?'**
+  String get edMeetAskTime;
+
+  /// No description provided for @edMeetNoTimeNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có giờ trong chữ nên đặt 09:00; bạn sửa được sau.'**
+  String get edMeetNoTimeNote;
+
+  /// No description provided for @edMeetView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem'**
+  String get edMeetView;
+
+  /// No description provided for @edMeetSavedOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu trên máy, sẽ đồng bộ khi có mạng'**
+  String get edMeetSavedOffline;
+
+  /// No description provided for @edMeetEmptyName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy đặt tên cho sự kiện'**
+  String get edMeetEmptyName;
+
+  /// No description provided for @edMeetItemOf.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục {i}/{n}'**
+  String edMeetItemOf(int i, int n);
+
+  /// No description provided for @edMeetPlanned.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kế hoạch {minutes} phút'**
+  String edMeetPlanned(int minutes);
+
+  /// No description provided for @edMeetOver.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quá giờ {clock}'**
+  String edMeetOver(String clock);
+
+  /// No description provided for @edMeetCounts.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ghi {d} quyết định · {t} việc'**
+  String edMeetCounts(int d, int t);
+
+  /// No description provided for @edMeetAssigneeChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao cho {name}'**
+  String edMeetAssigneeChip(String name);
+
+  /// No description provided for @edMeetCreatedEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã tạo sự kiện “{title}”'**
+  String edMeetCreatedEvent(String title);
+
+  /// No description provided for @edMeetHitLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo sự kiện từ “{text}”'**
+  String edMeetHitLabel(String text);
+
+  /// No description provided for @edMeetMinutes1h.
+  ///
+  /// In vi, this message translates to:
+  /// **'1 giờ'**
+  String get edMeetMinutes1h;
+
+  /// No description provided for @edMeetMinutesHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'{h} giờ'**
+  String edMeetMinutesHours(int h);
+
+  /// No description provided for @edMeetMinutesMin.
+  ///
+  /// In vi, this message translates to:
+  /// **'{m} phút'**
+  String edMeetMinutesMin(int m);
+
+  /// No description provided for @edEvnBadge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ sự kiện · tự cập nhật'**
+  String get edEvnBadge;
+
+  /// No description provided for @edEvnOpenEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở sự kiện'**
+  String get edEvnOpenEvent;
+
+  /// No description provided for @edEvnWhoCanView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ai xem và sửa'**
+  String get edEvnWhoCanView;
+
+  /// No description provided for @edEvnSeries.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú chung của cả chuỗi'**
+  String get edEvnSeries;
+
+  /// No description provided for @edEvnAccessTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ai xem và sửa'**
+  String get edEvnAccessTitle;
+
+  /// No description provided for @edEvnAccessBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại ghi chú'**
+  String get edEvnAccessBack;
+
+  /// No description provided for @edEvnAccessIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền xem và sửa theo vai trò trong không gian làm việc, không theo danh sách người được mời vào sự kiện.'**
+  String get edEvnAccessIntro;
+
+  /// No description provided for @edEvnAccessNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người được mời vào sự kiện chỉ nhận thông báo; việc mời không đổi quyền của họ với ghi chú này.'**
+  String get edEvnAccessNote;
+
+  /// No description provided for @edEvnAccessNotMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người ngoài không gian làm việc không xem được ghi chú này, dù được mời vào sự kiện.'**
+  String get edEvnAccessNotMember;
+
+  /// No description provided for @edEvnMe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn'**
+  String get edEvnMe;
+
+  /// No description provided for @edEvnInEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có trong sự kiện'**
+  String get edEvnInEvent;
+
+  /// No description provided for @edEvnCanView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem'**
+  String get edEvnCanView;
+
+  /// No description provided for @edEvnCanComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get edEvnCanComment;
+
+  /// No description provided for @edEvnCanEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa'**
+  String get edEvnCanEdit;
+
+  /// No description provided for @edEvnLoadError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được danh sách thành viên'**
+  String get edEvnLoadError;
+
+  /// No description provided for @edEvnRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get edEvnRetry;
+
+  /// No description provided for @edEvnNoMembers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có thành viên nào.'**
+  String get edEvnNoMembers;
+
+  /// No description provided for @edEvnNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có quyền nào'**
+  String get edEvnNone;
+
+  /// No description provided for @edEvnOfflineTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có dữ liệu của ghi chú này'**
+  String get edEvnOfflineTitle;
+
+  /// No description provided for @edEvnOfflineText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này chưa được tải về máy và đang ngoại tuyến nên chưa mở được. Đây không phải ghi chú trống — nội dung vẫn an toàn trên máy chủ.'**
+  String get edEvnOfflineText;
+
+  /// No description provided for @edEvnOfflineAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử tải lại'**
+  String get edEvnOfflineAction;
+
+  /// No description provided for @edEvnOfflineBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về danh sách ghi chú'**
+  String get edEvnOfflineBack;
+
+  /// No description provided for @edEvnOrdinal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần {n} của chuỗi'**
+  String edEvnOrdinal(int n);
+
+  /// No description provided for @edEvnAttendeesNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mời ai'**
+  String get edEvnAttendeesNone;
+
+  /// No description provided for @edEvnAttendees.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} người được mời'**
+  String edEvnAttendees(int n);
+
+  /// No description provided for @edEvnRowLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name}, {role}: {perms}'**
+  String edEvnRowLabel(String name, String role, String perms);
+
+  /// No description provided for @edLockChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa'**
+  String get edLockChip;
+
+  /// No description provided for @edLockChipOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã khóa'**
+  String get edLockChipOn;
+
+  /// No description provided for @edLockBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get edLockBack;
+
+  /// No description provided for @edLockTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ghi chú'**
+  String get edLockTitle;
+
+  /// No description provided for @edLockSwitchLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ghi chú này'**
+  String get edLockSwitchLabel;
+
+  /// No description provided for @edLockSwitchSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ ghi chú này, không ảnh hưởng ghi chú khác'**
+  String get edLockSwitchSub;
+
+  /// No description provided for @edLockHideLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ẩn xem trước ở danh sách'**
+  String get edLockHideLabel;
+
+  /// No description provided for @edLockHideSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cũng ẩn khỏi kết quả tìm kiếm (tiêu đề vẫn hiện)'**
+  String get edLockHideSub;
+
+  /// No description provided for @edLockRelockLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa lại sau'**
+  String get edLockRelockLabel;
+
+  /// No description provided for @edLockInfoOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật để yêu cầu xác thực mỗi khi mở ghi chú này.'**
+  String get edLockInfoOff;
+
+  /// No description provided for @edLockInfoOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở bằng Face ID/vân tay hoặc mã của thiết bị. Nội dung được che khi app vào nền, nên màn hình đa nhiệm không lộ ghi chú. Cài đặt chỉ áp dụng trên máy này.'**
+  String get edLockInfoOn;
+
+  /// No description provided for @edLockUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ghi chú chưa khả dụng ở bản này (chưa nối xác thực của thiết bị).'**
+  String get edLockUnavailable;
+
+  /// No description provided for @edLockOffTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tắt khóa ghi chú này?'**
+  String get edLockOffTitle;
+
+  /// No description provided for @edLockOffText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú sẽ lại hiện xem trước trong danh sách và tìm kiếm.'**
+  String get edLockOffText;
+
+  /// No description provided for @edLockKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ khóa'**
+  String get edLockKeep;
+
+  /// No description provided for @edLockTurnOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tắt khóa'**
+  String get edLockTurnOff;
+
+  /// No description provided for @edLockLockedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú đã khóa'**
+  String get edLockLockedTitle;
+
+  /// No description provided for @edLockLockedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác thực để xem nội dung.'**
+  String get edLockLockedText;
+
+  /// No description provided for @edLockUnlock.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở bằng sinh trắc học'**
+  String get edLockUnlock;
+
+  /// No description provided for @edLockAuthenticating.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xác thực…'**
+  String get edLockAuthenticating;
+
+  /// No description provided for @edLockFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa nhận ra. Hãy thử lại.'**
+  String get edLockFailed;
+
+  /// No description provided for @edLockTooMany.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sai quá 3 lần. Thử lại sau 30 giây.'**
+  String get edLockTooMany;
+
+  /// No description provided for @edLockUnavailableAuth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiết bị chưa bật xác thực nên chưa mở được ghi chú này.'**
+  String get edLockUnavailableAuth;
+
+  /// No description provided for @edViewBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại ghi chú'**
+  String get edViewBack;
+
+  /// No description provided for @edViewLoadError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được ghi chú'**
+  String get edViewLoadError;
+
+  /// No description provided for @edViewRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get edViewRetry;
+
+  /// No description provided for @edViewFindChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm trong ghi chú'**
+  String get edViewFindChip;
+
+  /// No description provided for @edViewFindHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm trong ghi chú'**
+  String get edViewFindHint;
+
+  /// No description provided for @edViewNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có'**
+  String get edViewNone;
+
+  /// No description provided for @edViewPrev.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả trước'**
+  String get edViewPrev;
+
+  /// No description provided for @edViewNext.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả sau'**
+  String get edViewNext;
+
+  /// No description provided for @edViewMatchCase.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phân biệt hoa/thường'**
+  String get edViewMatchCase;
+
+  /// No description provided for @edViewClear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa từ khóa'**
+  String get edViewClear;
+
+  /// No description provided for @edViewFindEmptyDoc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này chưa có nội dung để tìm.'**
+  String get edViewFindEmptyDoc;
+
+  /// No description provided for @edViewCollapseChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gập/mở mục'**
+  String get edViewCollapseChip;
+
+  /// No description provided for @edViewCollapseTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gập/mở mục'**
+  String get edViewCollapseTitle;
+
+  /// No description provided for @edViewExpandAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở tất cả'**
+  String get edViewExpandAll;
+
+  /// No description provided for @edViewCollapseAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gập tất cả'**
+  String get edViewCollapseAll;
+
+  /// No description provided for @edViewCollapseNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạng thái gập được nhớ riêng trên máy bạn, không ảnh hưởng người khác trong ghi chú chung.'**
+  String get edViewCollapseNote;
+
+  /// No description provided for @edViewNoSectionsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có mục nào để gập'**
+  String get edViewNoSectionsTitle;
+
+  /// No description provided for @edViewNoSectionsText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm tiêu đề mục trong ghi chú để gập/mở từng phần.'**
+  String get edViewNoSectionsText;
+
+  /// No description provided for @edViewCountLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả {i} trên {total}'**
+  String edViewCountLabel(int i, int total);
+
+  /// No description provided for @edViewHidden.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} dòng ẩn'**
+  String edViewHidden(int n);
+
+  /// No description provided for @edViewCollapseSection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gập mục {title}'**
+  String edViewCollapseSection(String title);
+
+  /// No description provided for @edViewExpandSection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở mục {title}'**
+  String edViewExpandSection(String title);
+
+  /// No description provided for @edLinksTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết giữa ghi chú'**
+  String get edLinksTitle;
+
+  /// No description provided for @edLinksChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết'**
+  String get edLinksChip;
+
+  /// No description provided for @edLinksBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại ghi chú'**
+  String get edLinksBack;
+
+  /// No description provided for @edLinksLoadError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được liên kết'**
+  String get edLinksLoadError;
+
+  /// No description provided for @edLinksRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get edLinksRetry;
+
+  /// No description provided for @edLinksOutTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết trong ghi chú này'**
+  String get edLinksOutTitle;
+
+  /// No description provided for @edLinksOutEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này chưa liên kết tới ghi chú nào. Thêm bằng nút bên dưới hoặc gõ [[Tên ghi chú]].'**
+  String get edLinksOutEmpty;
+
+  /// No description provided for @edLinksGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú không còn (đã xóa hoặc đổi tên)'**
+  String get edLinksGone;
+
+  /// No description provided for @edLinksAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm liên kết'**
+  String get edLinksAdd;
+
+  /// No description provided for @edLinksPickTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ghi chú để liên kết'**
+  String get edLinksPickTitle;
+
+  /// No description provided for @edLinksPickEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có ghi chú nào khác để liên kết.'**
+  String get edLinksPickEmpty;
+
+  /// No description provided for @edLinksAdded.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thêm liên kết vào cuối ghi chú'**
+  String get edLinksAdded;
+
+  /// No description provided for @edLinksAddFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa thêm được liên kết. Thử lại sau.'**
+  String get edLinksAddFailed;
+
+  /// No description provided for @edLinksViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem hoặc bình luận nên không thêm được liên kết.'**
+  String get edLinksViewOnly;
+
+  /// No description provided for @edLinksHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ [[Tên ghi chú]] trong ghi chú để liên kết. Ghi chú được nhắc sẽ hiện mục \"Được nhắc ở\".'**
+  String get edLinksHint;
+
+  /// No description provided for @edLinksBackEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có ghi chú nào nhắc tới ghi chú này.'**
+  String get edLinksBackEmpty;
+
+  /// No description provided for @edLinksBackTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Được nhắc ở {n}'**
+  String edLinksBackTitle(int n);
+
+  /// No description provided for @edLinksOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở ghi chú {title}'**
+  String edLinksOpen(String title);
+
+  /// No description provided for @edLinksGoneLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết tới {title}: ghi chú không còn'**
+  String edLinksGoneLabel(String title);
+
+  /// No description provided for @edLinksBackLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Được nhắc ở {title}: {snippet}'**
+  String edLinksBackLabel(String title, String snippet);
+
+  /// No description provided for @edPresMe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn'**
+  String get edPresMe;
+
+  /// No description provided for @edPresTyping.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang gõ'**
+  String get edPresTyping;
+
+  /// No description provided for @edPresViewing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xem'**
+  String get edPresViewing;
+
+  /// No description provided for @edPresBarFew.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh của họ hiện ở đầu ghi chú. Khi họ thoát, ảnh tự biến mất.'**
+  String get edPresBarFew;
+
+  /// No description provided for @edPresOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đang ngoại tuyến nên app không hiện người đang xem và cũng không báo lỗi. Bạn vẫn đọc và sửa bình thường; mọi thay đổi gộp khi có mạng.'**
+  String get edPresOffline;
+
+  /// No description provided for @edPresUnavailableTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xem được người đang mở ghi chú'**
+  String get edPresUnavailableTitle;
+
+  /// No description provided for @edPresUnavailableText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính năng này chưa khả dụng ở bản này. Bạn vẫn đọc và sửa ghi chú bình thường.'**
+  String get edPresUnavailableText;
+
+  /// No description provided for @edPresLockedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú đang khóa'**
+  String get edPresLockedTitle;
+
+  /// No description provided for @edPresLockedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở khóa ghi chú để xem ai đang mở nó.'**
+  String get edPresLockedText;
+
+  /// No description provided for @edPresBarHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm để xem đủ tên'**
+  String get edPresBarHint;
+
+  /// No description provided for @edPresTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xem · {total}'**
+  String edPresTitle(int total);
+
+  /// No description provided for @edPresBarMany.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh ghi chú chỉ đủ chỗ cho vài ảnh — số “+{n}” là người còn lại. Danh sách dưới đây có đủ tên.'**
+  String edPresBarMany(int n);
+
+  /// No description provided for @edEdChipViewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ xem'**
+  String get edEdChipViewer;
+
+  /// No description provided for @edEdChipCommenter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ bình luận'**
+  String get edEdChipCommenter;
+
+  /// No description provided for @edEdBannerViewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.'**
+  String get edEdBannerViewer;
+
+  /// No description provided for @edEdBannerCommenter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đọc và bình luận được, chưa sửa được nội dung.'**
+  String get edEdBannerCommenter;
+
+  /// No description provided for @edEdCheckBlocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem nên không đổi được ô này'**
+  String get edEdCheckBlocked;
+
+  /// No description provided for @edEdRejectedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi của bạn bị từ chối'**
+  String get edEdRejectedTitle;
+
+  /// No description provided for @edEdRejectedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền của bạn bị hạ xuống lúc đang ngoại tuyến. Bản nháp vẫn giữ trên máy để bạn sao chép.'**
+  String get edEdRejectedText;
+
+  /// No description provided for @edEdDraftCaption.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản nháp trên máy'**
+  String get edEdDraftCaption;
+
+  /// No description provided for @edEdCopyDraft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép bản nháp'**
+  String get edEdCopyDraft;
+
+  /// No description provided for @edEdDraftCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép bản nháp'**
+  String get edEdDraftCopied;
+
+  /// No description provided for @edEdRejectedDetails.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi tiết bị từ chối'**
+  String get edEdRejectedDetails;
+
+  /// No description provided for @edEdOutline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục lục'**
+  String get edEdOutline;
+
+  /// No description provided for @edEdOutlineClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get edEdOutlineClose;
+
+  /// No description provided for @edEdToTop.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lên đầu ghi chú'**
+  String get edEdToTop;
+
+  /// No description provided for @edEdToBottom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuống cuối ghi chú'**
+  String get edEdToBottom;
+
+  /// No description provided for @edEdSectionNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang ở mục {title}'**
+  String edEdSectionNow(String title);
+
+  /// No description provided for @edEdWords.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} từ'**
+  String edEdWords(int n);
+
+  /// No description provided for @edEdReadMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'~{m} phút đọc'**
+  String edEdReadMinutes(int m);
+
+  /// No description provided for @edEdOutlineItem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến mục {title}'**
+  String edEdOutlineItem(String title);
+
+  /// No description provided for @edEdAttachmentsChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp đính kèm · {n}'**
+  String edEdAttachmentsChip(int n);
+
+  /// No description provided for @edEdImagesChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh · {n}'**
+  String edEdImagesChip(int n);
+
+  /// No description provided for @edEdCommentsChipEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get edEdCommentsChipEmpty;
+
+  /// No description provided for @edEdCommentsChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận · {n}'**
+  String edEdCommentsChip(int n);
+
+  /// No description provided for @edPageSaveBeforeAssign.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy lưu ghi chú trước khi giao việc.'**
+  String get edPageSaveBeforeAssign;
+
+  /// No description provided for @edPageTodo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc cần làm'**
+  String get edPageTodo;
+
+  /// No description provided for @edPageNoAccessTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền xem ghi chú này'**
+  String get edPageNoAccessTitle;
+
+  /// No description provided for @edPageNoAccessText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc mời bạn vào.'**
+  String get edPageNoAccessText;
+
+  /// No description provided for @edPageToNotesList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về danh sách ghi chú'**
+  String get edPageToNotesList;
+
+  /// No description provided for @edPageOpenFailTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở được ghi chú'**
+  String get edPageOpenFailTitle;
+
+  /// No description provided for @edPageOpenFailText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.'**
+  String get edPageOpenFailText;
+
+  /// No description provided for @edPageRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get edPageRetry;
+
+  /// No description provided for @edPageTitleHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiêu đề'**
+  String get edPageTitleHint;
+
+  /// No description provided for @edPageNewNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú mới'**
+  String get edPageNewNote;
+
+  /// No description provided for @edPageOfflineBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — bạn vẫn sửa được, thay đổi gộp khi có mạng'**
+  String get edPageOfflineBanner;
+
+  /// No description provided for @edPageTapBlockFirst.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào một khối trước'**
+  String get edPageTapBlockFirst;
+
+  /// No description provided for @edPageBackToList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại danh sách ghi chú'**
+  String get edPageBackToList;
+
+  /// No description provided for @edPageSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu'**
+  String get edPageSaved;
+
+  /// No description provided for @edPageSaving.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang lưu…'**
+  String get edPageSaving;
+
+  /// No description provided for @edPageSavedLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu trên máy'**
+  String get edPageSavedLocal;
+
+  /// No description provided for @edPageSaveFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa lưu được · Thử lại'**
+  String get edPageSaveFailed;
+
+  /// No description provided for @edPageNewVersionPick.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có bản mới · Chọn'**
+  String get edPageNewVersionPick;
+
+  /// No description provided for @edPageSaveStatus.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạng thái lưu: {label}'**
+  String edPageSaveStatus(String label);
+
+  /// No description provided for @edPageRetrySave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lưu lại'**
+  String get edPageRetrySave;
+
+  /// No description provided for @edPagePickVersionToKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn bản giữ lại'**
+  String get edPagePickVersionToKeep;
+
+  /// No description provided for @edPageTasksProgress.
+  ///
+  /// In vi, this message translates to:
+  /// **'{done}/{total} việc'**
+  String edPageTasksProgress(int done, int total);
+
+  /// No description provided for @edPageHeadingHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiêu đề mục'**
+  String get edPageHeadingHint;
+
+  /// No description provided for @edPageSubheadingHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiêu đề phụ'**
+  String get edPageSubheadingHint;
+
+  /// No description provided for @edPageMonoHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã hoặc chữ đơn cách'**
+  String get edPageMonoHint;
+
+  /// No description provided for @edPageBodyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết gì đó…'**
+  String get edPageBodyHint;
+
+  /// No description provided for @edPageUncheckTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ tích việc'**
+  String get edPageUncheckTask;
+
+  /// No description provided for @edPageCheckTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tích hoàn thành việc'**
+  String get edPageCheckTask;
+
+  /// No description provided for @edPageAssignTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao việc'**
+  String get edPageAssignTask;
+
+  /// No description provided for @edPageParagraph.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đoạn văn'**
+  String get edPageParagraph;
+
+  /// No description provided for @edPageAddBlock.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm khối'**
+  String get edPageAddBlock;
+
+  /// No description provided for @edPageMoveUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa khối lên'**
+  String get edPageMoveUp;
+
+  /// No description provided for @edPageMoveDown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa khối xuống'**
+  String get edPageMoveDown;
+
+  /// No description provided for @edPageDeleteBlock.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa khối'**
+  String get edPageDeleteBlock;
+
+  /// No description provided for @edPageEditedElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú đã được sửa ở nơi khác'**
+  String get edPageEditedElsewhere;
+
+  /// No description provided for @edPageNotSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa lưu được'**
+  String get edPageNotSaved;
+
+  /// No description provided for @edPageLeaveConflictText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi của bạn chưa được lưu. Thoát bây giờ sẽ bỏ chúng.'**
+  String get edPageLeaveConflictText;
+
+  /// No description provided for @edPageLeaveFailText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi gần nhất chưa lưu được. Thoát bây giờ sẽ mất phần chưa lưu.'**
+  String get edPageLeaveFailText;
+
+  /// No description provided for @edPageStay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ở lại'**
+  String get edPageStay;
+
+  /// No description provided for @edPageLeaveDiscard.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thoát và bỏ'**
+  String get edPageLeaveDiscard;
+
+  /// No description provided for @edPageRemoteTitleAsk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản mới có tiêu đề “{remoteTitle}”. Bạn muốn giữ bản nào?'**
+  String edPageRemoteTitleAsk(String remoteTitle);
+
+  /// No description provided for @edPageKeepMine.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ bản của tôi'**
+  String get edPageKeepMine;
+
+  /// No description provided for @edPageUseNew.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng bản mới'**
+  String get edPageUseNew;
+
+  /// No description provided for @edPageLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get edPageLater;
 }
 
 class _AppLocalizationsDelegate

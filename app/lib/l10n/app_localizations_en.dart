@@ -10496,4 +10496,851 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get edExpUntitled => 'Untitled note';
+
+  @override
+  String get edMeetTitle => 'Meeting mode';
+
+  @override
+  String get edMeetBack => 'Back';
+
+  @override
+  String get edMeetFinish => 'End';
+
+  @override
+  String get edMeetOffline =>
+      'Offline — quick notes are still saved on this device';
+
+  @override
+  String get edMeetViewerNotice =>
+      'You can see the meeting timer; recording decisions and tasks needs edit access.';
+
+  @override
+  String get edMeetDecision => 'Record a decision';
+
+  @override
+  String get edMeetAddTask => 'Add a task';
+
+  @override
+  String get edMeetNext => 'Next item';
+
+  @override
+  String get edMeetFinishMeeting => 'End the meeting';
+
+  @override
+  String get edMeetPause => 'Pause';
+
+  @override
+  String get edMeetResume => 'Resume';
+
+  @override
+  String get edMeetPaused => 'Paused';
+
+  @override
+  String get edMeetDecisionTitle => 'Record a decision';
+
+  @override
+  String get edMeetDecisionHint => 'What was decided?';
+
+  @override
+  String get edMeetDecisionField => 'Decision text';
+
+  @override
+  String get edMeetRecord => 'Record';
+
+  @override
+  String get edMeetCancel => 'Cancel';
+
+  @override
+  String get edMeetTaskTitle => 'Add a task';
+
+  @override
+  String get edMeetTaskHint => 'Task to do';
+
+  @override
+  String get edMeetTaskField => 'Task text';
+
+  @override
+  String get edMeetAssignTo => 'Assign to';
+
+  @override
+  String get edMeetNobody => 'Unassigned';
+
+  @override
+  String get edMeetDue => 'Due';
+
+  @override
+  String get edMeetNoDue => 'No due date';
+
+  @override
+  String get edMeetToday => 'Today';
+
+  @override
+  String get edMeetTomorrow => 'Tomorrow';
+
+  @override
+  String get edMeetInAWeek => 'In 7 days';
+
+  @override
+  String get edMeetSummaryTitle => 'Meeting summary';
+
+  @override
+  String get edMeetShare => 'Share';
+
+  @override
+  String get edMeetSaveToNote => 'Save to note';
+
+  @override
+  String get edMeetSavedToNote => 'Saved to the note';
+
+  @override
+  String get edMeetDone => 'Done';
+
+  @override
+  String get edMeetExitTitle => 'Leave meeting mode?';
+
+  @override
+  String get edMeetExitBody =>
+      'Decisions and tasks you recorded stay in the note.';
+
+  @override
+  String get edMeetStay => 'Stay';
+
+  @override
+  String get edMeetLeave => 'Leave';
+
+  @override
+  String get edMeetLoadError => 'Couldn\'t open the meeting note';
+
+  @override
+  String get edMeetRetry => 'Try again';
+
+  @override
+  String get edMeetCopied => 'Summary copied';
+
+  @override
+  String get edMeetDecisionSaved => 'Decision recorded';
+
+  @override
+  String get edMeetTaskSaved => 'Task added';
+
+  @override
+  String get edMeetAgenda => 'Agenda';
+
+  @override
+  String get edMeetToEventTitle => 'Text to event';
+
+  @override
+  String get edMeetToEventOffline =>
+      'Offline — the event is saved on this device and syncs when you\'re online';
+
+  @override
+  String get edMeetToEventHint =>
+      'Tap a dotted-underline phrase to create an event. Analyzed only on your device.';
+
+  @override
+  String get edMeetToEventViewer =>
+      'Only people with edit access can create events.';
+
+  @override
+  String get edMeetNoMatch => 'No date or time found in this note.';
+
+  @override
+  String get edMeetFound => 'Dates and times found';
+
+  @override
+  String get edMeetSheetTitle => 'Create an event from the note?';
+
+  @override
+  String get edMeetEventName => 'Event name';
+
+  @override
+  String get edMeetDuration => 'Duration';
+
+  @override
+  String get edMeetColor => 'Color';
+
+  @override
+  String get edMeetSkip => 'Skip';
+
+  @override
+  String get edMeetCreate => 'Create event';
+
+  @override
+  String get edMeetAskTime => 'What time?';
+
+  @override
+  String get edMeetNoTimeNote =>
+      'The text has no time, so it\'s set to 09:00; you can change it later.';
+
+  @override
+  String get edMeetView => 'View';
+
+  @override
+  String get edMeetSavedOffline =>
+      'Saved on this device, will sync when you\'re online';
+
+  @override
+  String get edMeetEmptyName => 'Give the event a name';
+
+  @override
+  String edMeetItemOf(int i, int n) {
+    return 'Item $i/$n';
+  }
+
+  @override
+  String edMeetPlanned(int minutes) {
+    return 'Planned $minutes min';
+  }
+
+  @override
+  String edMeetOver(String clock) {
+    return 'Over time $clock';
+  }
+
+  @override
+  String edMeetCounts(int d, int t) {
+    String _temp0 = intl.Intl.pluralLogic(
+      d,
+      locale: localeName,
+      other: '$d decisions',
+      one: '1 decision',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      t,
+      locale: localeName,
+      other: '$t tasks',
+      one: '1 task',
+    );
+    return '$_temp0 · $_temp1 recorded';
+  }
+
+  @override
+  String edMeetAssigneeChip(String name) {
+    return 'Assign to $name';
+  }
+
+  @override
+  String edMeetCreatedEvent(String title) {
+    return 'Event “$title” created';
+  }
+
+  @override
+  String edMeetHitLabel(String text) {
+    return 'Create an event from “$text”';
+  }
+
+  @override
+  String get edMeetMinutes1h => '1 hour';
+
+  @override
+  String edMeetMinutesHours(int h) {
+    return '$h hours';
+  }
+
+  @override
+  String edMeetMinutesMin(int m) {
+    return '$m min';
+  }
+
+  @override
+  String get edEvnBadge => 'From an event · auto-updated';
+
+  @override
+  String get edEvnOpenEvent => 'Open event';
+
+  @override
+  String get edEvnWhoCanView => 'Who can view and edit';
+
+  @override
+  String get edEvnSeries => 'Shared note for the whole series';
+
+  @override
+  String get edEvnAccessTitle => 'Who can view and edit';
+
+  @override
+  String get edEvnAccessBack => 'Back to note';
+
+  @override
+  String get edEvnAccessIntro =>
+      'View and edit access follows each person\'s role in the workspace, not the event\'s invitee list.';
+
+  @override
+  String get edEvnAccessNote =>
+      'People invited to the event only get notifications; being invited doesn\'t change their access to this note.';
+
+  @override
+  String get edEvnAccessNotMember =>
+      'People outside the workspace can\'t see this note, even if invited to the event.';
+
+  @override
+  String get edEvnMe => 'You';
+
+  @override
+  String get edEvnInEvent => 'In the event';
+
+  @override
+  String get edEvnCanView => 'View';
+
+  @override
+  String get edEvnCanComment => 'Comment';
+
+  @override
+  String get edEvnCanEdit => 'Edit';
+
+  @override
+  String get edEvnLoadError => 'Couldn\'t load the member list';
+
+  @override
+  String get edEvnRetry => 'Try again';
+
+  @override
+  String get edEvnNoMembers => 'No members yet.';
+
+  @override
+  String get edEvnNone => 'No access';
+
+  @override
+  String get edEvnOfflineTitle => 'This note\'s data isn\'t here yet';
+
+  @override
+  String get edEvnOfflineText =>
+      'This note hasn\'t been downloaded to this device and you\'re offline, so it can\'t open. It isn\'t an empty note — the content is still safe on the server.';
+
+  @override
+  String get edEvnOfflineAction => 'Try loading again';
+
+  @override
+  String get edEvnOfflineBack => 'Back to the notes list';
+
+  @override
+  String edEvnOrdinal(int n) {
+    return 'Occurrence $n of the series';
+  }
+
+  @override
+  String get edEvnAttendeesNone => 'No one invited';
+
+  @override
+  String edEvnAttendees(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people invited',
+      one: '1 person invited',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String edEvnRowLabel(String name, String role, String perms) {
+    return '$name, $role: $perms';
+  }
+
+  @override
+  String get edLockChip => 'Lock';
+
+  @override
+  String get edLockChipOn => 'Locked';
+
+  @override
+  String get edLockBack => 'Back';
+
+  @override
+  String get edLockTitle => 'Lock note';
+
+  @override
+  String get edLockSwitchLabel => 'Lock this note';
+
+  @override
+  String get edLockSwitchSub => 'Only this note, other notes aren\'t affected';
+
+  @override
+  String get edLockHideLabel => 'Hide preview in the list';
+
+  @override
+  String get edLockHideSub =>
+      'Also hidden from search results (the title still shows)';
+
+  @override
+  String get edLockRelockLabel => 'Lock again after';
+
+  @override
+  String get edLockInfoOff =>
+      'Turn on to require authentication each time you open this note.';
+
+  @override
+  String get edLockInfoOn =>
+      'Open with Face ID/fingerprint or the device passcode. Content is hidden when the app goes to the background, so the app switcher doesn\'t reveal the note. This setting applies only on this device.';
+
+  @override
+  String get edLockUnavailable =>
+      'Note lock isn\'t available in this version (device authentication isn\'t connected yet).';
+
+  @override
+  String get edLockOffTitle => 'Turn off lock for this note?';
+
+  @override
+  String get edLockOffText =>
+      'The note will show its preview again in the list and in search.';
+
+  @override
+  String get edLockKeep => 'Keep lock';
+
+  @override
+  String get edLockTurnOff => 'Turn off lock';
+
+  @override
+  String get edLockLockedTitle => 'Note is locked';
+
+  @override
+  String get edLockLockedText => 'Authenticate to see the content.';
+
+  @override
+  String get edLockUnlock => 'Open with biometrics';
+
+  @override
+  String get edLockAuthenticating => 'Authenticating…';
+
+  @override
+  String get edLockFailed => 'Not recognized. Please try again.';
+
+  @override
+  String get edLockTooMany =>
+      'Wrong more than 3 times. Try again in 30 seconds.';
+
+  @override
+  String get edLockUnavailableAuth =>
+      'Device authentication isn\'t set up, so this note can\'t be opened.';
+
+  @override
+  String get edViewBack => 'Back to note';
+
+  @override
+  String get edViewLoadError => 'Couldn\'t open the note';
+
+  @override
+  String get edViewRetry => 'Try again';
+
+  @override
+  String get edViewFindChip => 'Find in note';
+
+  @override
+  String get edViewFindHint => 'Find in note';
+
+  @override
+  String get edViewNone => 'None';
+
+  @override
+  String get edViewPrev => 'Previous result';
+
+  @override
+  String get edViewNext => 'Next result';
+
+  @override
+  String get edViewMatchCase => 'Match case';
+
+  @override
+  String get edViewClear => 'Clear search';
+
+  @override
+  String get edViewFindEmptyDoc => 'This note has no content to search yet.';
+
+  @override
+  String get edViewCollapseChip => 'Collapse/expand sections';
+
+  @override
+  String get edViewCollapseTitle => 'Collapse/expand sections';
+
+  @override
+  String get edViewExpandAll => 'Expand all';
+
+  @override
+  String get edViewCollapseAll => 'Collapse all';
+
+  @override
+  String get edViewCollapseNote =>
+      'Collapsed state is remembered only on your device and doesn\'t affect others in a shared note.';
+
+  @override
+  String get edViewNoSectionsTitle => 'No sections to collapse yet';
+
+  @override
+  String get edViewNoSectionsText =>
+      'Add section headings in the note to collapse or expand each part.';
+
+  @override
+  String edViewCountLabel(int i, int total) {
+    return 'Result $i of $total';
+  }
+
+  @override
+  String edViewHidden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lines hidden',
+      one: '1 line hidden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String edViewCollapseSection(String title) {
+    return 'Collapse section $title';
+  }
+
+  @override
+  String edViewExpandSection(String title) {
+    return 'Expand section $title';
+  }
+
+  @override
+  String get edLinksTitle => 'Links between notes';
+
+  @override
+  String get edLinksChip => 'Links';
+
+  @override
+  String get edLinksBack => 'Back to note';
+
+  @override
+  String get edLinksLoadError => 'Couldn\'t load links';
+
+  @override
+  String get edLinksRetry => 'Try again';
+
+  @override
+  String get edLinksOutTitle => 'Links in this note';
+
+  @override
+  String get edLinksOutEmpty =>
+      'This note doesn\'t link to any note yet. Add one with the button below or type [[Note name]].';
+
+  @override
+  String get edLinksGone => 'Note no longer exists (deleted or renamed)';
+
+  @override
+  String get edLinksAdd => 'Add link';
+
+  @override
+  String get edLinksPickTitle => 'Choose a note to link';
+
+  @override
+  String get edLinksPickEmpty => 'There are no other notes to link yet.';
+
+  @override
+  String get edLinksAdded => 'Link added at the end of the note';
+
+  @override
+  String get edLinksAddFailed => 'Couldn\'t add the link. Try again later.';
+
+  @override
+  String get edLinksViewOnly =>
+      'You can only view or comment, so you can\'t add links.';
+
+  @override
+  String get edLinksHint =>
+      'Type [[Note name]] in a note to link it. The mentioned note will show a \"Mentioned in\" section.';
+
+  @override
+  String get edLinksBackEmpty => 'No note mentions this note yet.';
+
+  @override
+  String edLinksBackTitle(int n) {
+    return 'Mentioned in $n';
+  }
+
+  @override
+  String edLinksOpen(String title) {
+    return 'Open note $title';
+  }
+
+  @override
+  String edLinksGoneLabel(String title) {
+    return 'Link to $title: the note no longer exists';
+  }
+
+  @override
+  String edLinksBackLabel(String title, String snippet) {
+    return 'Mentioned in $title: $snippet';
+  }
+
+  @override
+  String get edPresMe => 'You';
+
+  @override
+  String get edPresTyping => 'Typing';
+
+  @override
+  String get edPresViewing => 'Viewing';
+
+  @override
+  String get edPresBarFew =>
+      'Their avatars show at the top of the note. When they leave, the avatars disappear.';
+
+  @override
+  String get edPresOffline =>
+      'You\'re offline, so the app doesn\'t show who\'s viewing and doesn\'t report an error. You can still read and edit as usual; all changes merge when you\'re online.';
+
+  @override
+  String get edPresUnavailableTitle => 'Can\'t see who has the note open';
+
+  @override
+  String get edPresUnavailableText =>
+      'This feature isn\'t available in this version. You can still read and edit the note as usual.';
+
+  @override
+  String get edPresLockedTitle => 'The note is locked';
+
+  @override
+  String get edPresLockedText => 'Unlock the note to see who has it open.';
+
+  @override
+  String get edPresBarHint => 'Tap to see all names';
+
+  @override
+  String edPresTitle(int total) {
+    return 'Viewing · $total';
+  }
+
+  @override
+  String edPresBarMany(int n) {
+    return 'The note bar only has room for a few avatars — “+$n” is everyone else. The list below shows every name.';
+  }
+
+  @override
+  String get edEdChipViewer => 'View only';
+
+  @override
+  String get edEdChipCommenter => 'Comment only';
+
+  @override
+  String get edEdBannerViewer =>
+      'View only: content updates in real time but you can\'t type.';
+
+  @override
+  String get edEdBannerCommenter =>
+      'You can read and comment, but can\'t edit the content yet.';
+
+  @override
+  String get edEdCheckBlocked =>
+      'You only have view access, so you can\'t change this box';
+
+  @override
+  String get edEdRejectedTitle => 'Your changes were rejected';
+
+  @override
+  String get edEdRejectedText =>
+      'Your access was lowered while you were offline. Your draft is still kept on this device so you can copy it.';
+
+  @override
+  String get edEdDraftCaption => 'Draft on this device';
+
+  @override
+  String get edEdCopyDraft => 'Copy draft';
+
+  @override
+  String get edEdDraftCopied => 'Draft copied';
+
+  @override
+  String get edEdRejectedDetails => 'Rejection details';
+
+  @override
+  String get edEdOutline => 'Outline';
+
+  @override
+  String get edEdOutlineClose => 'Close';
+
+  @override
+  String get edEdToTop => 'Go to top of note';
+
+  @override
+  String get edEdToBottom => 'Go to bottom of note';
+
+  @override
+  String edEdSectionNow(String title) {
+    return 'In section $title';
+  }
+
+  @override
+  String edEdWords(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String edEdReadMinutes(int m) {
+    return '~$m min read';
+  }
+
+  @override
+  String edEdOutlineItem(String title) {
+    return 'Go to section $title';
+  }
+
+  @override
+  String edEdAttachmentsChip(int n) {
+    return 'Attachments · $n';
+  }
+
+  @override
+  String edEdImagesChip(int n) {
+    return 'Photos · $n';
+  }
+
+  @override
+  String get edEdCommentsChipEmpty => 'Comments';
+
+  @override
+  String edEdCommentsChip(int n) {
+    return 'Comments · $n';
+  }
+
+  @override
+  String get edPageSaveBeforeAssign => 'Save the note before assigning a task.';
+
+  @override
+  String get edPageTodo => 'To-do';
+
+  @override
+  String get edPageNoAccessTitle => 'You don\'t have access to this note';
+
+  @override
+  String get edPageNoAccessText =>
+      'Ask the workspace owner or an admin to invite you.';
+
+  @override
+  String get edPageToNotesList => 'Back to the notes list';
+
+  @override
+  String get edPageOpenFailTitle => 'Couldn\'t open the note';
+
+  @override
+  String get edPageOpenFailText =>
+      'The connection may be weak. The copy saved on this device isn\'t lost. Try again when you\'re online.';
+
+  @override
+  String get edPageRetry => 'Try again';
+
+  @override
+  String get edPageTitleHint => 'Title';
+
+  @override
+  String get edPageNewNote => 'New note';
+
+  @override
+  String get edPageOfflineBanner =>
+      'Offline — you can still edit, changes merge when you\'re online';
+
+  @override
+  String get edPageTapBlockFirst => 'Tap a block first';
+
+  @override
+  String get edPageBackToList => 'Back to the notes list';
+
+  @override
+  String get edPageSaved => 'Saved';
+
+  @override
+  String get edPageSaving => 'Saving…';
+
+  @override
+  String get edPageSavedLocal => 'Saved on this device';
+
+  @override
+  String get edPageSaveFailed => 'Couldn\'t save · Try again';
+
+  @override
+  String get edPageNewVersionPick => 'New version · Choose';
+
+  @override
+  String edPageSaveStatus(String label) {
+    return 'Save status: $label';
+  }
+
+  @override
+  String get edPageRetrySave => 'Retry saving';
+
+  @override
+  String get edPagePickVersionToKeep => 'Choose which version to keep';
+
+  @override
+  String edPageTasksProgress(int done, int total) {
+    return '$done/$total tasks';
+  }
+
+  @override
+  String get edPageHeadingHint => 'Section heading';
+
+  @override
+  String get edPageSubheadingHint => 'Subheading';
+
+  @override
+  String get edPageMonoHint => 'Code or monospaced text';
+
+  @override
+  String get edPageBodyHint => 'Write something…';
+
+  @override
+  String get edPageUncheckTask => 'Uncheck task';
+
+  @override
+  String get edPageCheckTask => 'Mark task as done';
+
+  @override
+  String get edPageAssignTask => 'Assign task';
+
+  @override
+  String get edPageParagraph => 'Paragraph';
+
+  @override
+  String get edPageAddBlock => 'Add block';
+
+  @override
+  String get edPageMoveUp => 'Move block up';
+
+  @override
+  String get edPageMoveDown => 'Move block down';
+
+  @override
+  String get edPageDeleteBlock => 'Delete block';
+
+  @override
+  String get edPageEditedElsewhere => 'The note was edited elsewhere';
+
+  @override
+  String get edPageNotSaved => 'Couldn\'t save';
+
+  @override
+  String get edPageLeaveConflictText =>
+      'Your changes aren\'t saved. Leaving now will discard them.';
+
+  @override
+  String get edPageLeaveFailText =>
+      'Your latest changes couldn\'t be saved. Leaving now will lose the unsaved part.';
+
+  @override
+  String get edPageStay => 'Stay';
+
+  @override
+  String get edPageLeaveDiscard => 'Leave and discard';
+
+  @override
+  String edPageRemoteTitleAsk(String remoteTitle) {
+    return 'The new version is titled “$remoteTitle”. Which one do you want to keep?';
+  }
+
+  @override
+  String get edPageKeepMine => 'Keep my version';
+
+  @override
+  String get edPageUseNew => 'Use the new version';
+
+  @override
+  String get edPageLater => 'Later';
 }

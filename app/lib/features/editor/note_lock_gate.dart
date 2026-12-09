@@ -70,9 +70,9 @@ class _NoteLockGateState extends ConsumerState<NoteLockGate> with WidgetsBinding
   }
 
   String? _error() => switch (_last) {
-        UnlockResult.failed => NoteLockStrings.failed,
-        UnlockResult.tooManyAttempts => NoteLockStrings.tooMany,
-        UnlockResult.unavailable => NoteLockStrings.unavailableAuth,
+        UnlockResult.failed => context.edLock.failed,
+        UnlockResult.tooManyAttempts => context.edLock.tooMany,
+        UnlockResult.unavailable => context.edLock.unavailableAuth,
         _ => null,
       };
 
@@ -98,14 +98,14 @@ class _NoteLockGateState extends ConsumerState<NoteLockGate> with WidgetsBinding
                 ? Column(mainAxisSize: MainAxisSize.min, children: [
                     Container(width: AppTokens.s10 * 2, height: AppTokens.s10 * 2, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rXl)), child: AppIcon('lock', size: AppTokens.s8, color: t.primary)),
                     const SizedBox(height: AppTokens.s4),
-                    Semantics(header: true, child: Text(NoteLockStrings.lockedTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800))),
+                    Semantics(header: true, child: Text(context.edLock.lockedTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800))),
                     const SizedBox(height: AppTokens.s2),
-                    Text(NoteLockStrings.lockedText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+                    Text(context.edLock.lockedText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
                     if (err != null) ...[const SizedBox(height: AppTokens.s3), Text(err, key: const Key('note-lock-error'), textAlign: TextAlign.center, style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700))],
                     const SizedBox(height: AppTokens.s6),
-                    PillButton(key: const Key('note-lock-unlock'), label: _busy ? NoteLockStrings.authenticating : NoteLockStrings.unlock, leading: 'unlock', onTap: _busy ? null : _unlock),
+                    PillButton(key: const Key('note-lock-unlock'), label: _busy ? context.edLock.authenticating : context.edLock.unlock, leading: 'unlock', onTap: _busy ? null : _unlock),
                     const SizedBox(height: AppTokens.s2),
-                    PillButton(key: const Key('note-lock-back'), label: NoteLockStrings.back, kind: BtnKind.text, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
+                    PillButton(key: const Key('note-lock-back'), label: context.edLock.back, kind: BtnKind.text, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
                   ])
                 : const SizedBox.shrink(),
           ),

@@ -44,20 +44,20 @@ class NoteCollapsePage extends ConsumerWidget {
       loading: () => const NotesSkeleton(),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteViewStrings.loadError,
+        title: context.edView.loadError,
         text: '',
-        actions: [PillButton(label: NoteViewStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(noteId)))],
+        actions: [PillButton(label: context.edView.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(noteId)))],
       ),
       data: (_) {
         final m = model!;
         if (m.sections.isEmpty) {
-          return StateBlock(art: AppIcon('list', size: AppTokens.s10, color: t.ink3), title: NoteViewStrings.noSectionsTitle, text: NoteViewStrings.noSectionsText);
+          return StateBlock(art: AppIcon('list', size: AppTokens.s10, color: t.ink3), title: context.edView.noSectionsTitle, text: context.edView.noSectionsText);
         }
         return ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
           Row(children: [
-            Expanded(child: PillButton(key: const Key('collapse-expand-all'), label: NoteViewStrings.expandAll, kind: BtnKind.tonal, leading: 'chevron_d', onTap: notifier.expandEverything)),
+            Expanded(child: PillButton(key: const Key('collapse-expand-all'), label: context.edView.expandAll, kind: BtnKind.tonal, leading: 'chevron_d', onTap: notifier.expandEverything)),
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: PillButton(key: const Key('collapse-collapse-all'), label: NoteViewStrings.collapseAll, kind: BtnKind.tonal, leading: 'chevron_r', onTap: () => notifier.collapseEverything(m))),
+            Expanded(child: PillButton(key: const Key('collapse-collapse-all'), label: context.edView.collapseAll, kind: BtnKind.tonal, leading: 'chevron_r', onTap: () => notifier.collapseEverything(m))),
           ]),
           const SizedBox(height: AppTokens.s3),
           Container(
@@ -69,7 +69,7 @@ class NoteCollapsePage extends ConsumerWidget {
             ]),
           ),
           const SizedBox(height: AppTokens.s4),
-          Text(NoteViewStrings.collapseNote, style: ts(t.ink3, AppTokens.tXs, h: 1.45)),
+          Text(context.edView.collapseNote, style: ts(t.ink3, AppTokens.tXs, h: 1.45)),
         ]);
       },
     );
@@ -84,7 +84,7 @@ class NoteCollapsePage extends ConsumerWidget {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: NoteViewStrings.back,
+                label: context.edView.back,
                 excludeSemantics: true,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -92,7 +92,7 @@ class NoteCollapsePage extends ConsumerWidget {
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Semantics(header: true, child: Text(NoteViewStrings.collapseTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(context.edView.collapseTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
             ]),
           ),
           Expanded(child: body),
@@ -117,7 +117,7 @@ class _Section extends StatelessWidget {
       Semantics(
         button: true,
         expanded: open,
-        label: NoteViewStrings.sectionLabel(section.title, open),
+        label: context.edView.sectionLabel(section.title, open),
         excludeSemantics: true,
         child: GestureDetector(
           key: Key('section-${section.headingId}'),
@@ -137,7 +137,7 @@ class _Section extends StatelessWidget {
                   key: Key('hidden-${section.headingId}'),
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
                   decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Text(NoteViewStrings.hidden(hidden), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+                  child: Text(context.edView.hidden(hidden), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
                 ),
             ]),
           ),

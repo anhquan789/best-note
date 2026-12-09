@@ -55,7 +55,7 @@ class _ToEventSheetState extends State<_ToEventSheet> {
   void _create() {
     final name = _title.text.trim();
     if (name.isEmpty) {
-      setState(() => _error = MeetingModeStrings.emptyName);
+      setState(() => _error = context.edMeet.emptyName);
       return;
     }
     Navigator.of(context).pop(ToEventInput(title: name, minute: _minute!, length: Duration(minutes: _length), colorIndex: _color));
@@ -67,32 +67,32 @@ class _ToEventSheetState extends State<_ToEventSheet> {
     Widget label(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s4, bottom: AppTokens.s2), child: Text(s, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)));
     final hit = widget.hit;
     return SheetFrame(
-      title: MeetingModeStrings.sheetTitle,
+      title: context.edMeet.sheetTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SheetTextBox(fieldKey: const Key('toevent-title'), controller: _title, hint: MeetingModeStrings.eventName, label: MeetingModeStrings.eventName, error: _error, onChanged: (_) => setState(() => _error = null)),
+        SheetTextBox(fieldKey: const Key('toevent-title'), controller: _title, hint: context.edMeet.eventName, label: context.edMeet.eventName, error: _error, onChanged: (_) => setState(() => _error = null)),
         const SizedBox(height: AppTokens.s3),
         Text(widget.labels.dayLabel(hit.day), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
         if (hit.ambiguous) ...[
-          label(MeetingModeStrings.askTime),
+          label(context.edMeet.askTime),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
             for (final m in hit.askMinutes) KeyedSubtree(key: Key('toevent-time-$m'), child: ChoiceChipBox(label: _hm(m), selected: _minute == m, onTap: () => setState(() => _minute = m))),
           ]),
         ] else ...[
           const SizedBox(height: AppTokens.s1),
           Text(_hm(_minute!), style: ts(t.ink2, AppTokens.tBody)),
-          if (hit.minuteOfDay == null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(MeetingModeStrings.noTimeNote, style: ts(t.ink3, AppTokens.tXs))),
+          if (hit.minuteOfDay == null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.edMeet.noTimeNote, style: ts(t.ink3, AppTokens.tXs))),
         ],
-        label(MeetingModeStrings.duration),
+        label(context.edMeet.duration),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-          for (final m in toEventLengths) KeyedSubtree(key: Key('toevent-len-$m'), child: ChoiceChipBox(label: MeetingModeStrings.minutes(m), selected: _length == m, onTap: () => setState(() => _length = m))),
+          for (final m in toEventLengths) KeyedSubtree(key: Key('toevent-len-$m'), child: ChoiceChipBox(label: context.edMeet.minutes(m), selected: _length == m, onTap: () => setState(() => _length = m))),
         ]),
-        label(MeetingModeStrings.color),
+        label(context.edMeet.color),
         Wrap(children: [
           for (var i = 0; i < t.eventColors.length; i++)
             Semantics(
               button: true,
               selected: _color == i,
-              label: '${MeetingModeStrings.color} ${i + 1}',
+              label: '${context.edMeet.color} ${i + 1}',
               excludeSemantics: true,
               child: GestureDetector(
                 key: Key('toevent-color-$i'),
@@ -114,9 +114,9 @@ class _ToEventSheetState extends State<_ToEventSheet> {
         ]),
       ]),
       actions: Row(children: [
-        Expanded(child: KeyedSubtree(key: const Key('toevent-skip'), child: PillButton(label: MeetingModeStrings.skip, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
+        Expanded(child: KeyedSubtree(key: const Key('toevent-skip'), child: PillButton(label: context.edMeet.skip, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: KeyedSubtree(key: const Key('toevent-create'), child: PillButton(label: MeetingModeStrings.create, leading: 'check', onTap: _minute == null ? null : _create))),
+        Expanded(child: KeyedSubtree(key: const Key('toevent-create'), child: PillButton(label: context.edMeet.create, leading: 'check', onTap: _minute == null ? null : _create))),
       ]),
     );
   }

@@ -53,11 +53,12 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     final offline = ref.read(offlineProvider);
     final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
+    final strings = context.edMeet;
     try {
       final e = await ref.read(eventFromHitProvider)(title: input.title, hit: hit, minute: input.minute, length: input.length, colorIndex: input.colorIndex);
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? MeetingModeStrings.savedOffline : MeetingModeStrings.createdEvent(e.title)), action: SnackBarAction(label: MeetingModeStrings.view, onPressed: () => router.push(eventPath(e.id)))));
+        ..showSnackBar(SnackBar(content: Text(offline ? strings.savedOffline : strings.createdEvent(e.title)), action: SnackBarAction(label: strings.view, onPressed: () => router.push(eventPath(e.id)))));
     } on CalendarException catch (e) {
       messenger
         ..hideCurrentSnackBar()
@@ -75,7 +76,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: MeetingModeStrings.toEventTitle, backLabel: MeetingModeStrings.back, onBack: () => context.canPop() ? context.pop() : context.go('/notes/edit/${widget.noteId}')),
+          SubpageBar(title: context.edMeet.toEventTitle, backLabel: context.edMeet.back, onBack: () => context.canPop() ? context.pop() : context.go('/notes/edit/${widget.noteId}')),
           Expanded(child: _body(t, canEdit, offline)),
         ]),
       ),
@@ -86,9 +87,9 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     if (_failed) {
       return Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(MeetingModeStrings.loadError, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
+          Text(context.edMeet.loadError, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
           const SizedBox(height: AppTokens.s4),
-          PillButton(label: MeetingModeStrings.retry, kind: BtnKind.tonal, expand: false, onTap: _load),
+          PillButton(label: context.edMeet.retry, kind: BtnKind.tonal, expand: false, onTap: _load),
         ]),
       );
     }
@@ -112,7 +113,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
           baseline: TextBaseline.alphabetic,
           child: Semantics(
             button: canEdit,
-            label: MeetingModeStrings.hitLabel(h.text),
+            label: context.edMeet.hitLabel(h.text),
             excludeSemantics: true,
             child: GestureDetector(
               key: Key('toevent-hit-$idx'),
@@ -129,12 +130,12 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     return ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
       Semantics(header: true, child: Text(doc.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
       const SizedBox(height: AppTokens.s3),
-      if (offline) ...[const NoteBox(key: Key('toevent-offline'), icon: 'cloud_off', tone: NoteTone.warn, text: MeetingModeStrings.toEventOffline), const SizedBox(height: AppTokens.s3)],
-      if (!canEdit) ...[const NoteBox(key: Key('toevent-viewer'), icon: 'lock', text: MeetingModeStrings.toEventViewer), const SizedBox(height: AppTokens.s3)],
+      if (offline) ...[NoteBox(key: Key('toevent-offline'), icon: 'cloud_off', tone: NoteTone.warn, text: context.edMeet.toEventOffline), const SizedBox(height: AppTokens.s3)],
+      if (!canEdit) ...[NoteBox(key: Key('toevent-viewer'), icon: 'lock', text: context.edMeet.toEventViewer), const SizedBox(height: AppTokens.s3)],
       if (n == 0)
-        const NoteBox(key: Key('toevent-empty'), icon: 'calendar', text: MeetingModeStrings.noMatch)
+        NoteBox(key: Key('toevent-empty'), icon: 'calendar', text: context.edMeet.noMatch)
       else
-        const NoteBox(icon: 'calendar', text: MeetingModeStrings.toEventHint),
+        NoteBox(icon: 'calendar', text: context.edMeet.toEventHint),
       const SizedBox(height: AppTokens.s4),
       ...rows,
     ]);

@@ -30,23 +30,23 @@ class EventNoteAccessPage extends ConsumerWidget {
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: EventNoteStrings.loadError,
+        title: context.edEvn.loadError,
         text: '',
-        actions: [PillButton(label: EventNoteStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(membersProvider))],
+        actions: [PillButton(label: context.edEvn.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(membersProvider))],
       ),
       data: (list) {
         final rows = accessRows(list, attendeeIds: attendees, meId: me);
         return ListView(
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
           children: [
-            Text(EventNoteStrings.accessIntro, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+            Text(context.edEvn.accessIntro, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             const SizedBox(height: AppTokens.s3),
-            const NoteBox(icon: 'info', text: EventNoteStrings.accessNote),
+            NoteBox(icon: 'info', text: context.edEvn.accessNote),
             const SizedBox(height: AppTokens.s3),
-            if (rows.isEmpty) Text(EventNoteStrings.noMembers, key: const Key('access-empty'), style: ts(t.ink3, AppTokens.tSm)),
+            if (rows.isEmpty) Text(context.edEvn.noMembers, key: const Key('access-empty'), style: ts(t.ink3, AppTokens.tSm)),
             for (final r in rows) _Row(key: Key('access-${r.member.id}'), row: r),
             const SizedBox(height: AppTokens.s3),
-            Text(EventNoteStrings.accessNotMember, key: const Key('access-outsider'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+            Text(context.edEvn.accessNotMember, key: const Key('access-outsider'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
           ],
         );
       },
@@ -56,7 +56,7 @@ class EventNoteAccessPage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: EventNoteStrings.accessTitle, backLabel: EventNoteStrings.accessBack, onBack: () => context.canPop() ? context.pop() : context.go('/notes/edit/$noteId')),
+          SubpageBar(title: context.edEvn.accessTitle, backLabel: context.edEvn.accessBack, onBack: () => context.canPop() ? context.pop() : context.go('/notes/edit/$noteId')),
           Expanded(child: body),
         ]),
       ),
@@ -73,11 +73,11 @@ class _Row extends StatelessWidget {
     final t = context.tokens;
     final m = row.member;
     final a = row.access;
-    final perms = [if (a.view) EventNoteStrings.canView, if (a.comment) EventNoteStrings.canComment, if (a.edit) EventNoteStrings.canEdit];
+    final perms = [if (a.view) context.edEvn.canView, if (a.comment) context.edEvn.canComment, if (a.edit) context.edEvn.canEdit];
     final palette = t.eventColors;
     return Semantics(
       container: true,
-      label: EventNoteStrings.rowLabel(row.isMe ? '${m.name} (${EventNoteStrings.me})' : m.name, m.role.label, perms.isEmpty ? EventNoteStrings.none : perms.join(', ')),
+      label: context.edEvn.rowLabel(row.isMe ? '${m.name} (${context.edEvn.me})' : m.name, m.role.label, perms.isEmpty ? context.edEvn.none : perms.join(', ')),
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
@@ -92,8 +92,8 @@ class _Row extends StatelessWidget {
           const SizedBox(width: AppTokens.s3),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(row.isMe ? '${m.name} · ${EventNoteStrings.me}' : m.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
-              Text(m.role.label + (row.inEvent ? ' · ${EventNoteStrings.inEvent}' : ''), style: ts(t.ink3, AppTokens.tSm)),
+              Text(row.isMe ? '${m.name} · ${context.edEvn.me}' : m.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+              Text(m.role.label + (row.inEvent ? ' · ${context.edEvn.inEvent}' : ''), style: ts(t.ink3, AppTokens.tSm)),
             ]),
           ),
           Wrap(spacing: AppTokens.s1, children: [for (final p in perms) _Perm(p)]),

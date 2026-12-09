@@ -1,29 +1,36 @@
-/// Chuỗi của tìm trong ghi chú (SCR-NOTE-FIND) và gập/mở mục (SCR-NOTE-COLLAPSE). TODO(i18n): chuyển sang ARB cùng bước i18n.
-abstract final class NoteViewStrings {
-  static const back = 'Quay lại ghi chú';
-  static const loadError = 'Không mở được ghi chú';
-  static const retry = 'Thử lại';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
+import 'package:flutter/widgets.dart';
 
-  // Tìm
-  static const findChip = 'Tìm trong ghi chú';
-  static const findHint = 'Tìm trong ghi chú';
-  static const none = 'Không có';
-  static const prev = 'Kết quả trước';
-  static const next = 'Kết quả sau';
-  static const matchCase = 'Phân biệt hoa/thường';
-  static const clear = 'Xóa từ khóa';
-  static const findEmptyDoc = 'Ghi chú này chưa có nội dung để tìm.';
-  static String count(int index, int total) => '${index + 1}/$total';
-  static String countLabel(int index, int total) => 'Kết quả ${index + 1} trên $total';
+/// Chuỗi của tìm trong ghi chú (SCR-NOTE-FIND) và gập/mở mục (SCR-NOTE-COLLAPSE) theo ngôn ngữ đang chọn.
+class NoteViewStrings {
+  const NoteViewStrings(this.l);
+  final AppLocalizations l;
 
-  // Gập/mở
-  static const collapseChip = 'Gập/mở mục';
-  static const collapseTitle = 'Gập/mở mục';
-  static const expandAll = 'Mở tất cả';
-  static const collapseAll = 'Gập tất cả';
-  static const collapseNote = 'Trạng thái gập được nhớ riêng trên máy bạn, không ảnh hưởng người khác trong ghi chú chung.';
-  static const noSectionsTitle = 'Chưa có mục nào để gập';
-  static const noSectionsText = 'Thêm tiêu đề mục trong ghi chú để gập/mở từng phần.';
-  static String hidden(int n) => '$n dòng ẩn';
-  static String sectionLabel(String title, bool open) => open ? 'Gập mục $title' : 'Mở mục $title';
+  String get back => l.edViewBack;
+  String get loadError => l.edViewLoadError;
+  String get retry => l.edViewRetry;
+  String get findChip => l.edViewFindChip;
+  String get findHint => l.edViewFindHint;
+  String get none => l.edViewNone;
+  String get prev => l.edViewPrev;
+  String get next => l.edViewNext;
+  String get matchCase => l.edViewMatchCase;
+  String get clear => l.edViewClear;
+  String get findEmptyDoc => l.edViewFindEmptyDoc;
+  String get collapseChip => l.edViewCollapseChip;
+  String get collapseTitle => l.edViewCollapseTitle;
+  String get expandAll => l.edViewExpandAll;
+  String get collapseAll => l.edViewCollapseAll;
+  String get collapseNote => l.edViewCollapseNote;
+  String get noSectionsTitle => l.edViewNoSectionsTitle;
+  String get noSectionsText => l.edViewNoSectionsText;
+  String count(int index, int total) => '${index + 1}/$total';
+  String countLabel(int index, int total) => l.edViewCountLabel(index + 1, total);
+  String hidden(int n) => l.edViewHidden(n);
+  String sectionLabel(String title, bool open) => open ? l.edViewCollapseSection(title) : l.edViewExpandSection(title);
+}
+
+extension NoteViewStringsContext on BuildContext {
+  NoteViewStrings get edView => NoteViewStrings(l10n);
 }
