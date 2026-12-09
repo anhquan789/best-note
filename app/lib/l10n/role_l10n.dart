@@ -1,4 +1,5 @@
 import '../core/models/workspace_role.dart';
+import '../data/workspace/workspace_policy.dart';
 import 'app_localizations.dart';
 
 /// Tên vai trò theo ngôn ngữ đang chọn (thay cho `WorkspaceRole.label` chỉ có tiếng Việt ở nơi đã chuyển sang ARB).
@@ -25,4 +26,19 @@ extension RoleL10n on AppLocalizations {
         WorkspaceRole.viewer => ([wsfAbilityViewerYes1], [wsfAbilityViewerNo1]),
         _ => ([wsfAbilityEditYes1, wsfAbilityEditYes2], [wsfAbilityEditNo1]),
       };
+
+  /// Nhãn một dòng của ma trận quyền (SCR-WS-ROLES) theo ngôn ngữ.
+  String permLabel(PermRow r) => switch (r.id) {
+        'view' => wsfPermView,
+        'comment' => wsfPermComment,
+        'edit' => wsfPermEdit,
+        'info' => wsfPermInfo,
+        'manage' => wsfPermManage,
+        'transfer' => wsfPermTransfer,
+        'delete' => wsfPermDelete,
+        _ => r.label,
+      };
+
+  /// Ghi chú điều kiện của dòng quyền (null nếu dòng không có).
+  String? permNote(PermRow r) => r.note == null ? null : (r.id == 'manage' ? wsfPermManageNote : r.note);
 }

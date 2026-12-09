@@ -11343,4 +11343,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get edPageLater => 'Later';
+
+  @override
+  String get navNotes => 'Notes';
+
+  @override
+  String get navCalendar => 'Calendar';
+
+  @override
+  String get navNotifications => 'Notifications';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get wsfPermView => 'View notes, calendar and tasks';
+
+  @override
+  String get wsfPermComment => 'Comment';
+
+  @override
+  String get wsfPermEdit => 'Create, edit and delete notes, events and tasks';
+
+  @override
+  String get wsfPermInfo => 'Rename the workspace and change its color';
+
+  @override
+  String get wsfPermManage => 'Invite members and change their roles';
+
+  @override
+  String get wsfPermTransfer => 'Transfer ownership';
+
+  @override
+  String get wsfPermDelete => 'Delete the workspace';
+
+  @override
+  String get wsfPermManageNote =>
+      'Admins can only change the roles Editor, Commenter and Viewer; they can\'t touch the Owner or other Admins.';
 }

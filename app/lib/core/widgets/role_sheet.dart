@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/role_l10n.dart';
 import '../../core/models/workspace_role.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -108,7 +109,7 @@ class _Option extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       checked: selected,
       enabled: !locked,
-      label: '${role.label}. ${role.description}',
+      label: '${context.l10n.roleName(role)}. ${context.l10n.roleDescription(role)}',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -131,8 +132,8 @@ class _Option extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(role.label, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
-                  Text(role.description, style: ts(t.ink3, 12, h: 1.35)),
+                  Text(context.l10n.roleName(role), style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
+                  Text(context.l10n.roleDescription(role), style: ts(t.ink3, 12, h: 1.35)),
                 ]),
               ),
               if (locked) Padding(padding: const EdgeInsets.only(left: 8, top: 2), child: AppIcon.sm('lock', color: t.ink3)),

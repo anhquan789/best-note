@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/settings/layout_class.dart';
+import '../../l10n/l10n.dart';
 import '../theme/tokens.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/app_widgets.dart' show ts;
@@ -18,12 +19,15 @@ class AppShell extends ConsumerWidget {
   /// Ẩn thanh điều hướng cho các màn toàn trang đẩy lên trên một tab.
   final bool hideNav;
 
-  static const _labels = {
-    'notes': 'Ghi chú',
-    'calendar': 'Lịch',
-    'notifications': 'Thông báo',
-    'settings': 'Cài đặt',
-  };
+  static String _label(BuildContext context, String id) {
+    final l = context.l10n;
+    return switch (id) {
+      'notes' => l.navNotes,
+      'calendar' => l.navCalendar,
+      'notifications' => l.navNotifications,
+      _ => l.navSettings,
+    };
+  }
   static const _icons = {
     'notes': 'notes',
     'calendar': 'calendar',
@@ -46,7 +50,7 @@ class AppShell extends ConsumerWidget {
 
     Widget item(String id) => _NavItem(
       icon: _icons[id]!,
-      label: _labels[id]!,
+      label: _label(context, id),
       active: id == current,
       onTap: () {
         final branch = _branch[id];

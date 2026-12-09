@@ -3271,5 +3271,17 @@
   "edPageRemoteTitleAsk": "The new version is titled “{remoteTitle}”. Which one do you want to keep?",
   "edPageKeepMine": "Keep my version",
   "edPageUseNew": "Use the new version",
-  "edPageLater": "Later"
+  "edPageLater": "Later",
+  "navNotes": "Notes",
+  "navCalendar": "Calendar",
+  "navNotifications": "Notifications",
+  "navSettings": "Settings",
+  "wsfPermView": "View notes, calendar and tasks",
+  "wsfPermComment": "Comment",
+  "wsfPermEdit": "Create, edit and delete notes, events and tasks",
+  "wsfPermInfo": "Rename the workspace and change its color",
+  "wsfPermManage": "Invite members and change their roles",
+  "wsfPermTransfer": "Transfer ownership",
+  "wsfPermDelete": "Delete the workspace",
+  "wsfPermManageNote": "Admins can only change the roles Editor, Commenter and Viewer; they can't touch the Owner or other Admins."
 }
