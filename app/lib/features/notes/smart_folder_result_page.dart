@@ -23,6 +23,7 @@ class SmartFolderResultPage extends ConsumerWidget {
     final folder = ref.watch(smartFoldersProvider).where((f) => f.id == folderId).firstOrNull;
     final result = ref.watch(smartFolderNotesProvider(folderId));
     final Widget body;
+    List<Widget>? slivers;
     if (folder == null) {
       body = StateBlock(
         key: const Key('smart-result-missing'),
@@ -35,14 +36,17 @@ class SmartFolderResultPage extends ConsumerWidget {
       body = result.when(
         loading: () => const NotesSkeleton(),
         error: (_, _) => StateBlock(art: const ToneArt(icon: 'alert', tone: NoteTone.danger), title: context.l10n.noteViewsErrorTitle, text: '', actions: [PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(smartFolderNotesProvider(folderId)))]),
-        data: (notes) => notes.isEmpty
+        data: (notes) {
+          if (notes.isNotEmpty) slivers = [NoteListSliver(notes: notes, onOpen: (n) => context.push('/notes/edit/${n.id}'))];
+          return notes.isEmpty
             ? KeyedSubtree(key: Key('smart-result-empty'), child: StateBlock(art: ToneArt(icon: 'notes', tone: NoteTone.neutral), title: context.l10n.noteViewsResultEmptyTitle, text: context.l10n.noteViewsResultEmptyText))
-            : NoteList(notes: notes, onOpen: (n) => context.push('/notes/edit/${n.id}')),
+            : const SizedBox.shrink();
+        },
       );
     }
     return Scaffold(
       backgroundColor: t.bg,
-      body: SubpageScaffold(title: (folder == null ? null : context.l10n.smartFolderName(folder)) ?? context.l10n.noteViewsSmartTitle, backLabel: context.l10n.noteViewsBack, fallbackRoute: '/notes/smart', children: [body]),
+      body: SubpageScaffold(title: (folder == null ? null : context.l10n.smartFolderName(folder)) ?? context.l10n.noteViewsSmartTitle, backLabel: context.l10n.noteViewsBack, fallbackRoute: '/notes/smart', slivers: slivers, children: slivers == null ? [body] : const []),
     );
   }
 }
