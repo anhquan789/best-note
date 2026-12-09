@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,9 +26,9 @@ class WelcomePage extends StatelessWidget {
                   children: [
                     const AppLogo(size: 44),
                     const SizedBox(height: AppTokens.s4),
-                    Text('Chào mừng đến Team Calendar Notes', style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
+                    Text(context.l10n.authWelcomeTitle, style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
                     const SizedBox(height: AppTokens.s2),
-                    Text('Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc.', style: ts(t.ink2, 16, h: 1.5)),
+                    Text(context.l10n.authWelcomeLead, style: ts(t.ink2, 16, h: 1.5)),
                     const SizedBox(height: AppTokens.s5),
                     const Center(child: _PhonePreview()),
                     const SizedBox(height: AppTokens.s3),
@@ -37,7 +38,7 @@ class WelcomePage extends StatelessWidget {
                         children: [
                           AppIcon.sm('clock', color: t.ink2),
                           const SizedBox(width: AppTokens.s1h),
-                          Flexible(child: Text('Thứ Tư, 21/10/2026 · 14:30', style: ts(t.ink2, 14), overflow: TextOverflow.ellipsis)),
+                          Flexible(child: Text(context.l10n.authWelcomeDate, style: ts(t.ink2, 14), overflow: TextOverflow.ellipsis)),
                         ],
                       ),
                     ),
@@ -53,7 +54,7 @@ class WelcomePage extends StatelessWidget {
                           Expanded(
                             child: Text.rich(
                               TextSpan(children: [
-                                TextSpan(text: 'Ngôn ngữ: ', style: ts(t.primary, 16, w: FontWeight.w700)),
+                                TextSpan(text: context.l10n.authWelcomeLangLabel, style: ts(t.primary, 16, w: FontWeight.w700)),
                                 TextSpan(text: 'Tiếng Việt', style: ts(t.primary, 16, w: FontWeight.w800)),
                               ]),
                               maxLines: 1,
@@ -61,23 +62,23 @@ class WelcomePage extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: AppTokens.s2),
-                          Text('Đổi ngôn ngữ', style: ts(t.primary, 16, w: FontWeight.w700)),
+                          Text(context.l10n.authWelcomeChangeLang, style: ts(t.primary, 16, w: FontWeight.w700)),
                         ],
                       ),
                     ),
                     const SizedBox(height: AppTokens.d14),
-                    const NoteBox(
+                    NoteBox(
                       tone: NoteTone.info,
                       icon: 'globe',
-                      text: 'Đã chọn sẵn theo ngôn ngữ của máy. Chạm ngôn ngữ khác để xem thử ngay.',
+                      text: context.l10n.authWelcomeLangHint,
                     ),
                     const SizedBox(height: AppTokens.s3),
-                    Text('Ghi chú bạn viết giữ nguyên, không bị dịch. Đổi lại được trong Cài đặt.', style: ts(t.ink3, 12)),
+                    Text(context.l10n.authWelcomeLangNote, style: ts(t.ink3, 12)),
                   ],
                 ),
               ),
             ),
-            BottomBar(child: PillButton(label: 'Bắt đầu', onTap: () => context.go('/login'))),
+            BottomBar(child: PillButton(label: context.l10n.authIntroStart, onTap: () => context.go('/login'))),
           ],
         ),
       ),
@@ -136,11 +137,11 @@ class _PhonePreview extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.d3),
                       decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                      child: Text('Hôm nay', style: ts(t.primary, 12, w: FontWeight.w700)),
+                      child: Text(context.l10n.authWelcomeToday, style: ts(t.primary, 12, w: FontWeight.w700)),
                     ),
                   ]),
                 ),
-                Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s3, 0, AppTokens.s3, AppTokens.s1h), child: Text('Ghi chú', style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.4))),
+                Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s3, 0, AppTokens.s3, AppTokens.s1h), child: Text(context.l10n.authWelcomeNotes, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.4))),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(AppTokens.s3, 0, AppTokens.s3, AppTokens.s2h),
                   child: Row(children: [
@@ -151,15 +152,15 @@ class _PhonePreview extends StatelessWidget {
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
                         const SizedBox(width: AppTokens.s1h),
-                        Text('Đã đồng bộ', style: ts(t.success, 12, w: FontWeight.w700)),
+                        Text(context.l10n.authIntroSynced, style: ts(t.success, 12, w: FontWeight.w700)),
                       ]),
                     ),
                     const SizedBox(width: AppTokens.s2),
-                    Text('3 ghi chú', style: ts(t.ink3, 12)),
+                    Text(context.l10n.authWelcomeNotesCount, style: ts(t.ink3, 12)),
                   ]),
                 ),
-                row('Họp kế hoạch quý 4', 'Công việc: Gửi báo giá', t.eventColors[0]),
-                row('顧客インタビューまとめ', 'Người chỉnh sửa', t.eventColors[2]),
+                row(context.l10n.authDemoMeetingTitle, context.l10n.authWelcomeRow1Sub, t.eventColors[0]),
+                row(context.l10n.authDemoJaNote, context.l10n.authDelOwnerRoleEditor, t.eventColors[2]),
               ],
             ),
           ),
@@ -176,7 +177,7 @@ class _PhonePreview extends StatelessWidget {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm('plus', color: t.primaryInk),
                 const SizedBox(width: AppTokens.s1h),
-                Text('Tạo ghi chú', style: ts(t.primaryInk, 14, w: FontWeight.w700)),
+                Text(context.l10n.authWelcomeCreate, style: ts(t.primaryInk, 14, w: FontWeight.w700)),
               ]),
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -27,19 +28,19 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
     final t = context.tokens;
     final remain = 2 - _done;
     return DeleteScaffold(
-      title: 'Xử lý không gian của bạn',
+      title: context.l10n.authDelOwnerTitle,
       bottom: Row(children: [
-        Expanded(child: PillButton(label: 'Hủy', kind: BtnKind.tonal, onTap: () => context.go('/settings/profile'))),
+        Expanded(child: PillButton(label: context.l10n.authDelOwnerCancel, kind: BtnKind.tonal, onTap: () => context.go('/settings/profile'))),
         const SizedBox(width: AppTokens.s3),
-        Expanded(child: PillButton(label: 'Tiếp tục', kind: BtnKind.danger, onTap: remain == 0 ? () => context.push('/delete/confirm') : null)),
+        Expanded(child: PillButton(label: context.l10n.authDelOwnerContinue, kind: BtnKind.danger, onTap: remain == 0 ? () => context.push('/delete/confirm') : null)),
       ]),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s5),
         children: [
-          const NoteBox(
+          NoteBox(
             tone: NoteTone.warn,
             icon: 'lock',
-            text: 'Bạn là chủ sở hữu nên chưa xóa được tài khoản. Mỗi không gian cần một chủ sở hữu — hãy chuyển quyền hoặc xóa không gian.',
+            text: context.l10n.authDelOwnerBanner,
           ),
           const SizedBox(height: AppTokens.d18),
           Row(children: [
@@ -54,23 +55,23 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(remain == 0 ? 'Đã xử lý xong' : 'Còn $remain việc cần xử lý', style: ts(t.ink, 17, w: FontWeight.w800)),
-                Text('Mỗi không gian cần một chủ sở hữu hoặc bị xóa', style: ts(t.ink3, 12)),
+                Text(remain == 0 ? context.l10n.authDelOwnerAllDone : context.l10n.authDelOwnerRemain(remain), style: ts(t.ink, 17, w: FontWeight.w800)),
+                Text(context.l10n.authDelOwnerSub, style: ts(t.ink3, 12)),
               ]),
             ),
           ]),
           const SizedBox(height: AppTokens.d18),
-          Text('CẦN XỬ LÝ', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
+          Text(context.l10n.authDelOwnerTodoHead, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
           const SizedBox(height: AppTokens.s2h),
           _Card(
             t: t,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _WsHead(t: t, letter: 'H', color: t.eventColors[0], name: 'Studio Hoa Mai', sub: '6 thành viên · bạn là chủ sở hữu', done: _wsDone),
+              _WsHead(t: t, letter: 'H', color: t.eventColors[0], name: 'Studio Hoa Mai', sub: context.l10n.authDelOwnerWs1Sub, done: _wsDone),
               const SizedBox(height: AppTokens.d14),
               Row(children: [
-                Expanded(child: PillButton(label: 'Chuyển quyền', kind: BtnKind.tonal, leading: 'crown', small: true, height: 44, onTap: () => setState(() => _wsDone = true))),
+                Expanded(child: PillButton(label: context.l10n.authDelOwnerTransfer, kind: BtnKind.tonal, leading: 'crown', small: true, height: 44, onTap: () => setState(() => _wsDone = true))),
                 const SizedBox(width: AppTokens.s2),
-                Expanded(child: PillButton(label: 'Xóa không gian', kind: BtnKind.dangerSoft, leading: 'trash', small: true, height: 44, onTap: () => setState(() => _wsDone = true))),
+                Expanded(child: PillButton(label: context.l10n.authDelOwnerDelete, kind: BtnKind.dangerSoft, leading: 'trash', small: true, height: 44, onTap: () => setState(() => _wsDone = true))),
               ]),
             ]),
           ),
@@ -78,7 +79,7 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
           _Card(
             t: t,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _WsHead(t: t, letter: 'G', color: t.eventColors[5], name: 'Góc riêng của Quân', sub: 'Chỉ có mình bạn · sẽ bị xóa cùng tài khoản', done: _soloDone),
+              _WsHead(t: t, letter: 'G', color: t.eventColors[5], name: context.l10n.authDelOwnerSoloName, sub: context.l10n.authDelOwnerSoloSub, done: _soloDone),
               const SizedBox(height: AppTokens.s2h),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -98,23 +99,23 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
                       child: _soloDone ? AppIcon('check', size: 18, color: t.primaryInk) : null,
                     ),
                     const SizedBox(width: AppTokens.s3),
-                    Expanded(child: Text('Tôi hiểu không gian này và 12 ghi chú sẽ bị xóa', style: ts(t.ink, 14))),
+                    Expanded(child: Text(context.l10n.authDelOwnerSoloAck, style: ts(t.ink, 14))),
                   ]),
                 ),
               ),
             ]),
           ),
           const SizedBox(height: AppTokens.d22),
-          Text('BẠN CHỈ LÀ THÀNH VIÊN — KHÔNG CẦN LÀM GÌ', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
+          Text(context.l10n.authDelOwnerMemberHead, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
           const SizedBox(height: AppTokens.s2h),
           _Card(
             t: t,
-            child: _WsHead(t: t, letter: 'K', color: t.eventColors[2], name: 'Kuma 開発チーム', sub: 'Bạn bị loại; nội dung ở lại cho team', role: 'Người chỉnh sửa'),
+            child: _WsHead(t: t, letter: 'K', color: t.eventColors[2], name: context.l10n.authDemoWsKuma, sub: context.l10n.authDelOwnerMemberSub, role: context.l10n.authDelOwnerRoleEditor),
           ),
           const SizedBox(height: AppTokens.d14),
           _Card(
             t: t,
-            child: _WsHead(t: t, letter: 'G', color: t.eventColors[4], name: 'Gia đình', sub: 'Bạn bị loại; nội dung ở lại cho team', role: 'Quản trị viên'),
+            child: _WsHead(t: t, letter: 'G', color: t.eventColors[4], name: context.l10n.authDemoWsFamily, sub: context.l10n.authDelOwnerMemberSub, role: context.l10n.authDelOwnerRoleAdmin),
           ),
         ],
       ),
@@ -167,7 +168,7 @@ class _WsHead extends StatelessWidget {
         ]),
       ),
       const SizedBox(width: AppTokens.s2),
-      if (done != null) done! ? chip('Đã xử lý', t.successSoft, t.success) : chip('Chưa xử lý', t.warnSoft, t.warn),
+      if (done != null) done! ? chip(context.l10n.authDelOwnerHandled, t.successSoft, t.success) : chip(context.l10n.authDelOwnerPending, t.warnSoft, t.warn),
       if (role != null) chip(role!, t.primarySoft, t.primary),
     ]);
   }

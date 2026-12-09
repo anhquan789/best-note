@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -96,7 +97,7 @@ class ProviderButton extends StatelessWidget {
       bg = BrandPalette.appleBg(dark);
       fg = BrandPalette.appleFg(dark);
     }
-    final label = google ? 'Đăng nhập bằng Google' : 'Đăng nhập bằng Apple';
+    final label = google ? context.l10n.authSignInGoogle : context.l10n.authSignInApple;
     final hex = '#${(fg.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
     return Semantics(
       button: true,

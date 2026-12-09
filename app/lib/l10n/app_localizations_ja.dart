@@ -7381,4 +7381,656 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get imageDeleteFailed => '画像を削除できませんでした。後でもう一度お試しください。';
+
+  @override
+  String get authChooseSignedIn => 'ログインしました';
+
+  @override
+  String get authDemoUserName => 'Quân Phạm';
+
+  @override
+  String get authChooseTitle => 'どのように始めますか？';
+
+  @override
+  String get authChooseLead => 'チームでカレンダーとノートを共有するには、ワークスペースが必要です。';
+
+  @override
+  String get authChooseLater => 'あとで — まずアプリへ';
+
+  @override
+  String get authChooseLaterHint =>
+      'ワークスペースに参加するまでは、案内付きの空の画面が表示され、他の人のデータは見られません。';
+
+  @override
+  String get authChooseCreate => 'ワークスペースを作成';
+
+  @override
+  String get authChooseCreateHint => '新しいチーム向け：名前を付け、色を選び、メンバーを招待します。';
+
+  @override
+  String get authChooseJoin => '招待を受け取りました';
+
+  @override
+  String get authChooseJoinHint => 'チームメイトから届いた招待リンクを貼り付けてください。';
+
+  @override
+  String get authChooseJoinInput => '招待リンクを貼り付け…';
+
+  @override
+  String get authChooseJoinOpen => '招待を表示';
+
+  @override
+  String get authConsentUserIdSample => '\"a91f…c3e (匿名)\"';
+
+  @override
+  String get authConsentNoteTitle => 'ノートのタイトル';
+
+  @override
+  String get authConsentNoteBody => 'ノートの内容';
+
+  @override
+  String get authConsentComments => 'コメント';
+
+  @override
+  String get authConsentEmailName => 'メール、名前';
+
+  @override
+  String get authConsentAnonId => '匿名ID';
+
+  @override
+  String get authConsentTitle => 'Team Notes の改善にご協力いただけますか？';
+
+  @override
+  String get authConsentLead => 'どちらを選んでもすべての機能を使えます。選ぶまでは何も送信されません。';
+
+  @override
+  String get authConsentOnlyMeasure => '計測するのは次のものだけです';
+
+  @override
+  String get authConsentMeasure1 => '開いた画面とタップしたボタン（例：「ノート作成」）';
+
+  @override
+  String get authConsentMeasure2 => '端末の機種、OS、アプリのバージョン';
+
+  @override
+  String get authConsentMeasure3 => 'メールではなく匿名ID';
+
+  @override
+  String get authConsentNeverCollect => '収集しないもの';
+
+  @override
+  String get authConsentNever1 => 'ノートの内容とタイトル、コメント';
+
+  @override
+  String get authConsentNever2 => '人の名前、メール、ワークスペース名';
+
+  @override
+  String get authConsentNever3 => '位置情報、連絡先、写真';
+
+  @override
+  String get authConsentWhyTitle => '何のため？';
+
+  @override
+  String get authConsentWhyText =>
+      'よく使われる機能や途中でやめられる箇所を知り、使いやすく改善するためです。広告には使いません。';
+
+  @override
+  String get authConsentWhoTitle => 'データを受け取るのは？';
+
+  @override
+  String get authConsentReadPolicy => 'プライバシーポリシーを読む';
+
+  @override
+  String get authConsentHideSample => 'サンプルイベントを隠す';
+
+  @override
+  String get authConsentShowSample => 'サンプルイベントを見る';
+
+  @override
+  String get authConsentFooter =>
+      '端末でトラッキングが制限されている場合は、同意を選んでもその設定を常に尊重します。設定 › プライバシーでいつでも変更できます。';
+
+  @override
+  String get authConsentDecline => '同意しない';
+
+  @override
+  String get authConsentAgree => '同意する';
+
+  @override
+  String get authDelConfirmTitle => '削除の確認';
+
+  @override
+  String get authDelConfirmCancel => 'キャンセルしてアカウントを残す';
+
+  @override
+  String get authDelConfirmVerified => '本人確認済み';
+
+  @override
+  String get authDelConfirmVerify => '本人確認';
+
+  @override
+  String get authDelConfirmHoldTitle => 'ボタンを長押ししてアカウントを削除';
+
+  @override
+  String get authDelConfirmHoldHint => '約2秒間押し続けてください。途中で離すとキャンセルされます';
+
+  @override
+  String get authDelConfirmTypeInstead => '長押しできませんか？代わりに入力で確認';
+
+  @override
+  String get authDelConfirmTypePrompt => '「削除」と入力して確認';
+
+  @override
+  String get authDelConfirmWord => '削除';
+
+  @override
+  String get authDelConfirmFinal => 'アカウントを完全に削除';
+
+  @override
+  String get authDelConfirmReauth => 'Googleで再ログイン';
+
+  @override
+  String get authDelStepVerify => '確認';
+
+  @override
+  String get authDelStepHold => '長押しで削除';
+
+  @override
+  String get authDelHoldLabel => '長押ししてアカウントを削除';
+
+  @override
+  String get authDelDone1 => 'プロフィールと個人データをこの端末から削除しました';
+
+  @override
+  String get authDelDone2 => 'Googleログインの権限を取り消しました — アプリにあなたのトークンは残っていません';
+
+  @override
+  String get authDelDone3 => 'ワークスペースから退出しました。あなたが書いた内容はチームに残ります';
+
+  @override
+  String get authDelDone4 => 'サーバーでの完全な削除は、プライバシーポリシーに定める期間内に完了します';
+
+  @override
+  String get authDelDoneTitle => 'アカウントを削除しました';
+
+  @override
+  String get authDelDoneLead =>
+      'この端末からログアウトしました。Team Calendar Notes をご利用いただきありがとうございました。';
+
+  @override
+  String get authDelDoneNote => '気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。';
+
+  @override
+  String get authDelDoneBack => 'ログイン画面へ戻る';
+
+  @override
+  String get authDelInfo1Title => 'プロフィール、写真、メールが削除されます';
+
+  @override
+  String get authDelInfo1Text =>
+      '名前、アイコン、メール、個人設定がシステムから削除されます。このアカウントで再ログインすることはできません。';
+
+  @override
+  String get authDelInfo2Title => 'すべてのワークスペースから外されます';
+
+  @override
+  String get authDelInfo2Text =>
+      '3つのワークスペース（Studio Hoa Mai、Kuma 開発チーム、Gia đình）から退出します。オーナーの場合は、先に権限を移すかワークスペースを削除してください（次の手順）。';
+
+  @override
+  String get authDelInfo3Title => 'あなたが作成した内容はチームに残ります';
+
+  @override
+  String get authDelInfo3Text =>
+      '共有ワークスペースで書いたノートとコメントは、チームの作業が失われないよう残ります。あなたの名前は「削除されたユーザー」と表示されます（仮の仕様、確定待ち）。';
+
+  @override
+  String get authDelInfo4Title => 'ログイン連携が取り消されます';
+
+  @override
+  String get authDelInfo4Text =>
+      'アプリに付与したGoogle/Appleログインの権限は取り消され、Googleカレンダー（連携している場合）も切断されます。取り消しに失敗した場合は、後で再試行します。';
+
+  @override
+  String get authDelInfo5Title => 'この端末への通知が停止します';
+
+  @override
+  String get authDelInfo5Text =>
+      'ログアウトされ、端末内のデータが消去され、プッシュ通知も届かなくなります。サーバーでの完全削除はプライバシーポリシーに従います（日数は法務が確定）。';
+
+  @override
+  String get authDelInfoTitle => 'アカウントを削除';
+
+  @override
+  String get authDelInfoKeep => 'アカウントを残す';
+
+  @override
+  String get authDelInfoContinue => '削除を続ける';
+
+  @override
+  String get authDelInfoHeading => '削除する前にご確認ください';
+
+  @override
+  String get authDelInfoLead => 'この操作は元に戻せません。各項目をタップして詳細を確認してください。';
+
+  @override
+  String get authDelInfoExportAsk => 'データのコピーを残しますか？';
+
+  @override
+  String get authDelInfoExport => '先にデータをエクスポート';
+
+  @override
+  String get authDelInfoAccount =>
+      'Googleでログインしているアカウント（quan@example.com）を削除しようとしています。';
+
+  @override
+  String get authDelOwnerTitle => 'ワークスペースの対応';
+
+  @override
+  String get authDelOwnerCancel => 'キャンセル';
+
+  @override
+  String get authDelOwnerContinue => '続ける';
+
+  @override
+  String get authDelOwnerBanner =>
+      'オーナーのため、まだアカウントを削除できません。各ワークスペースにはオーナーが必要です。権限を移すか、ワークスペースを削除してください。';
+
+  @override
+  String get authDelOwnerAllDone => 'すべて完了';
+
+  @override
+  String get authDelOwnerSub => '各ワークスペースにはオーナーが必要です。または削除してください';
+
+  @override
+  String get authDelOwnerTodoHead => '要対応';
+
+  @override
+  String get authDelOwnerWs1Sub => 'メンバー6人 · あなたがオーナー';
+
+  @override
+  String get authDelOwnerTransfer => '権限を移す';
+
+  @override
+  String get authDelOwnerDelete => 'ワークスペースを削除';
+
+  @override
+  String get authDelOwnerSoloName => 'Quânの個人スペース';
+
+  @override
+  String get authDelOwnerSoloSub => 'あなただけ · アカウントと一緒に削除されます';
+
+  @override
+  String get authDelOwnerSoloAck => 'このワークスペースと12件のノートが削除されることを理解しました';
+
+  @override
+  String get authDelOwnerMemberHead => 'メンバーのみ — 対応は不要';
+
+  @override
+  String get authDemoWsKuma => 'Kuma 開発チーム';
+
+  @override
+  String get authDelOwnerMemberSub => 'あなたは外れ、内容はチームに残ります';
+
+  @override
+  String get authDelOwnerRoleEditor => '編集者';
+
+  @override
+  String get authDemoWsFamily => '家族';
+
+  @override
+  String get authDelOwnerRoleAdmin => '管理者';
+
+  @override
+  String get authDelOwnerHandled => '対応済み';
+
+  @override
+  String get authDelOwnerPending => '未対応';
+
+  @override
+  String get authAuthBack => '戻る';
+
+  @override
+  String get authIntroTitle1 => 'チーム全員で1つのノートを書く';
+
+  @override
+  String get authIntroTitle2 => 'カレンダーとノートが一体に';
+
+  @override
+  String get authIntroTitle3 => 'オフラインでも作業できる';
+
+  @override
+  String get authIntroText1 => '一緒に編集している人のカーソルと名前が見え、ファイルのやり取りは不要です。';
+
+  @override
+  String get authIntroText2 => 'すべてのイベントにノートページが付属：議題、決定事項、タスク。';
+
+  @override
+  String get authIntroText3 => 'そのまま書いて編集するだけ。オンラインに戻ると変更は自動で同期されます。';
+
+  @override
+  String get authIntroSkip => 'スキップ';
+
+  @override
+  String get authIntroStart => 'はじめる';
+
+  @override
+  String get authIntroNext => '次へ';
+
+  @override
+  String get authDemoAvatarJa => '田';
+
+  @override
+  String get authIntroViewing => '2人が閲覧中';
+
+  @override
+  String get authDemoMeetingTitle => 'Q4計画会議';
+
+  @override
+  String get authDemoMeetingGoal => '目標：12月15日までにベータ版をリリース';
+
+  @override
+  String get authDemoJaComment => '日本語UIの確認お願い';
+
+  @override
+  String get authIntroEventLine => '09:00  Q4計画会議';
+
+  @override
+  String get authDemoRoom => 'ロータスルーム · 3F';
+
+  @override
+  String get authIntroEventNotes => 'イベントのノート';
+
+  @override
+  String get authDemoTask1 => 'スコープを確定';
+
+  @override
+  String get authDemoTask2 => 'Kumaに見積もりを送る';
+
+  @override
+  String get authDemoJaTask => '議事録を共有する';
+
+  @override
+  String get authIntroSynced => '同期済み';
+
+  @override
+  String get authIntroOnline => 'オンライン';
+
+  @override
+  String get authIntroTryOffline => 'オフラインにしてみる';
+
+  @override
+  String get authLegalTabPrivacy => 'プライバシー';
+
+  @override
+  String get authLegalTabTerms => '利用規約';
+
+  @override
+  String get authLegalTabSupport => 'サポート';
+
+  @override
+  String get authLegalP1Title => '収集する情報';
+
+  @override
+  String get authLegalP1Text =>
+      '許可した場合のGoogle/Appleアカウントの名前・メール・写真、作成したノートと予定、同期に必要な端末情報。';
+
+  @override
+  String get authLegalP2Title => 'データの利用目的';
+
+  @override
+  String get authLegalP2Text =>
+      'アプリの運用（ログイン、同期、通知）のみに使用します。データを販売したり、ノートの内容を広告に使うことはありません。';
+
+  @override
+  String get authLegalP3Title => '共有先';
+
+  @override
+  String get authLegalP3Text =>
+      '同じワークスペースのメンバーは、ロールに応じて内容を閲覧できます。インフラ事業者は契約の範囲でのみデータを処理します。';
+
+  @override
+  String get authLegalP4Title => 'あなたの権利とデータの削除';
+
+  @override
+  String get authLegalP4Text =>
+      'データのエクスポートとアカウント削除は、アプリまたはWebサイトで行えます。削除完了までの期間はポリシーに従います（法務が確定）。';
+
+  @override
+  String get authLegalT1Title => '規約への同意';
+
+  @override
+  String get authLegalT1Text =>
+      'ログインしてアプリを利用すると、本規約に同意したものとみなされます。同意しない場合は、アプリを利用しないでください。';
+
+  @override
+  String get authLegalT2Title => 'アカウントとワークスペース';
+
+  @override
+  String get authLegalT2Text => 'アカウントの管理はご自身の責任です。オーナーがワークスペースのメンバーと権限を管理します。';
+
+  @override
+  String get authLegalT3Title => 'あなたのコンテンツ';
+
+  @override
+  String get authLegalT3Text =>
+      'コンテンツはあなたとチームのものです。違法な内容や他人への嫌がらせとなる内容を投稿しないでください。';
+
+  @override
+  String get authLegalT4Title => '終了と変更';
+
+  @override
+  String get authLegalT4Text =>
+      'アカウントはいつでも削除できます。規約に重要な変更がある場合は、事前にアプリでお知らせします。';
+
+  @override
+  String get authLegalS1Title => 'サポートへの連絡';
+
+  @override
+  String get authLegalS1Text =>
+      '下記のバージョン番号を添えてメールをお送りください。対応が早くなります。ベトナム語、英語、日本語に対応（営業時間内）。';
+
+  @override
+  String get authLegalS2Title => '不適切なコンテンツの報告';
+
+  @override
+  String get authLegalS2Text =>
+      '不適切なコンテンツやユーザーを見つけましたか？アプリの設定 › 報告からサポートに送信してください。';
+
+  @override
+  String get authLegalS3Text =>
+      'アプリ（プロフィール › アカウントを削除）で削除するか、端末がない場合はWebサイトから削除してください。';
+
+  @override
+  String get authLegalTitle => '法務とサポート';
+
+  @override
+  String get authLegalOpenWeb => 'Web版を開く';
+
+  @override
+  String get authLegalOpenWebToast => 'ブラウザでWeb版を開きます（シミュレーション）';
+
+  @override
+  String get authLegalDraftNote =>
+      'レイアウト確認用のイメージ草案です。正式な法的文書は法務部門が作成します（T701/T702）。ページはアプリの表示言語で開きます。';
+
+  @override
+  String get authLegalUpdated => '最終更新：2026年10月25日（草案）';
+
+  @override
+  String get authLegalAddressNote => 'テスト用アドレス — 本番ドメイン待ち（O-04）';
+
+  @override
+  String get authLegalSendEmail => 'メールを送る';
+
+  @override
+  String get authLegalSendEmailToast => 'メールアプリを開きます（シミュレーション）';
+
+  @override
+  String get authLegalCopyVersion => 'バージョンをコピー：v1.0.0 (100)';
+
+  @override
+  String get authLegalCopiedVersion => 'バージョン v1.0.0 (100) をコピーしました';
+
+  @override
+  String get authLoginErrNetwork => 'ネットワークに接続されていません。接続を確認してもう一度お試しください。';
+
+  @override
+  String get authLoginErrDeleted => 'このアカウントは削除されました。';
+
+  @override
+  String get authLoginErrExpired => 'セッションの有効期限が切れました。もう一度ログインしてください。';
+
+  @override
+  String get authLoginErrUnknown => 'ログインできませんでした。もう一度お試しください。';
+
+  @override
+  String get authLoginTitle => 'ようこそ';
+
+  @override
+  String get authLoginLead => 'ログインして、チーム全員でカレンダーとノートを見られるようにしましょう。';
+
+  @override
+  String get authLoginNoPassword => '新しいパスワードは不要です。許可した場合のみ、名前とメールを受け取ります。';
+
+  @override
+  String get authLoginAgreePre => '続行すると、';
+
+  @override
+  String get authLoginAnd => 'と';
+
+  @override
+  String get authLoginPrivacyLink => 'プライバシーポリシー';
+
+  @override
+  String get authProfileTzHanoi => 'ハノイ · Asia/Ho_Chi_Minh (UTC+7)';
+
+  @override
+  String get authProfileTzTokyo => '東京 · Asia/Tokyo (UTC+9)';
+
+  @override
+  String get authProfileTitle => 'プロフィール';
+
+  @override
+  String get authProfileOwnerBadge => 'オーナー';
+
+  @override
+  String get authProfileName => '表示名';
+
+  @override
+  String get authProfileEmailHelp => 'Googleアカウントから取得しており、ここでは編集できません。';
+
+  @override
+  String get authProfileLanguage => '言語';
+
+  @override
+  String get authProfileLanguageHelp => '設定 › 言語と同じ値です。';
+
+  @override
+  String get authProfileTz => 'タイムゾーン';
+
+  @override
+  String get authProfileAccountHead => 'アカウント';
+
+  @override
+  String get authProfileLogout => 'ログアウト';
+
+  @override
+  String get authProfileUndo => '元に戻す';
+
+  @override
+  String get authProfileSave => '保存';
+
+  @override
+  String get authExpiredDeletedTitle => 'アカウントは存在しません';
+
+  @override
+  String get authExpiredTitle => 'セッションの有効期限が切れました';
+
+  @override
+  String get authExpiredDeletedLead =>
+      'このアカウントは削除されたため続行できません。別のアカウントでログインできます。';
+
+  @override
+  String get authExpiredLead => '続けるには再度ログインしてください。数秒で完了します。';
+
+  @override
+  String get authExpiredKept => '端末内のデータは残っています。未同期の2件の変更は、再ログイン後に送信されます。';
+
+  @override
+  String get authExpiredSigningIn => 'ログイン中…';
+
+  @override
+  String get authExpiredContinueWith => '続ける：';
+
+  @override
+  String get authExpiredOther => '別の方法でログイン';
+
+  @override
+  String get authExpiredFooter =>
+      '14:02にセッションの有効期限が切れました · 安全のため、長時間使われないと再度確認します。';
+
+  @override
+  String get authWelcomeTitle => 'Team Calendar Notes へようこそ';
+
+  @override
+  String get authWelcomeLead =>
+      'チーム全員のためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。';
+
+  @override
+  String get authWelcomeDate => '2026年10月21日 水曜日 · 14:30';
+
+  @override
+  String get authWelcomeLangLabel => '言語：';
+
+  @override
+  String get authWelcomeChangeLang => '言語を変更';
+
+  @override
+  String get authWelcomeLangHint => '端末の言語に合わせて選択済みです。別の言語をタップすると、すぐに試せます。';
+
+  @override
+  String get authWelcomeLangNote => '書いたノートはそのまま保たれ、翻訳されません。設定で変更できます。';
+
+  @override
+  String get authWelcomeToday => '今日';
+
+  @override
+  String get authWelcomeNotes => 'ノート';
+
+  @override
+  String get authWelcomeNotesCount => 'ノート3件';
+
+  @override
+  String get authWelcomeRow1Sub => 'タスク：見積もりを送る';
+
+  @override
+  String get authDemoJaNote => '顧客インタビューまとめ';
+
+  @override
+  String get authWelcomeCreate => 'ノートを作成';
+
+  @override
+  String get authSignInGoogle => 'Googleでログイン';
+
+  @override
+  String get authSignInApple => 'Appleでログイン';
+
+  @override
+  String get authLoginAgreePost => 'に同意したことになります。';
+
+  @override
+  String authDelOwnerRemain(int n) {
+    return '対応が必要なもの：$n件';
+  }
+
+  @override
+  String authConsentIncluded(String label) {
+    return '$label：あり';
+  }
+
+  @override
+  String authConsentNotIncluded(String label) {
+    return '$label：なし';
+  }
 }

@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -16,25 +17,26 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  final _name = TextEditingController(text: 'Quân Phạm');
+  TextEditingController? _nameCtrl;
+  TextEditingController get _name => _nameCtrl!;
   int _lang = 0;
   int _tz = 0;
 
-  static const _tzs = ['Hà Nội · Asia/Ho_Chi_Minh (UTC+7)', '東京 · Asia/Tokyo (UTC+9)', 'Singapore (UTC+8)', 'UTC'];
+  List<String> get _tzs => [context.l10n.authProfileTzHanoi, context.l10n.authProfileTzTokyo, 'Singapore (UTC+8)', 'UTC'];
 
   @override
-  void initState() {
-    super.initState();
-    _name.addListener(() => setState(() {}));
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _nameCtrl ??= TextEditingController(text: context.l10n.authDemoUserName)..addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
-    _name.dispose();
+    _nameCtrl?.dispose();
     super.dispose();
   }
 
-  bool get _dirty => _name.text != 'Quân Phạm' || _lang != 0 || _tz != 0;
+  bool get _dirty => _name.text != context.l10n.authDemoUserName || _lang != 0 || _tz != 0;
 
   @override
   Widget build(BuildContext context) {
@@ -54,14 +56,14 @@ class _ProfilePageState extends State<ProfilePage> {
               child: Row(children: [
                 Semantics(
                   button: true,
-                  label: 'Quay lại',
+                  label: context.l10n.authAuthBack,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => context.canPop() ? context.pop() : context.go('/settings'),
                     child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                   ),
                 ),
-                Text('Hồ sơ', style: ts(t.ink, 18, w: FontWeight.w800)),
+                Text(context.l10n.authProfileTitle, style: ts(t.ink, 18, w: FontWeight.w800)),
               ]),
             ),
             Expanded(
@@ -99,17 +101,17 @@ class _ProfilePageState extends State<ProfilePage> {
                     const SizedBox(width: AppTokens.d18),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('Quân Phạm', style: ts(t.ink, 24, w: FontWeight.w800, h: 1.2, ls: -0.3)),
+                        Text(context.l10n.authDemoUserName, style: ts(t.ink, 24, w: FontWeight.w800, h: 1.2, ls: -0.3)),
                         const SizedBox(height: AppTokens.s2),
                         Wrap(spacing: 6, runSpacing: 6, children: [
-                          _Badge('Chủ sở hữu', t.warnSoft, t.warn),
+                          _Badge(context.l10n.authProfileOwnerBadge, t.warnSoft, t.warn),
                           _Badge('Google', t.successSoft, t.success, icon: 'check'),
                         ]),
                       ]),
                     ),
                   ]),
                   const SizedBox(height: AppTokens.d22),
-                  label('Tên hiển thị'),
+                  label(context.l10n.authProfileName),
                   Container(
                     height: 48,
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
@@ -136,9 +138,9 @@ class _ProfilePageState extends State<ProfilePage> {
                       AppIcon.sm('lock', color: t.ink3),
                     ]),
                   ),
-                  help('Lấy từ tài khoản Google, không sửa ở đây.'),
+                  help(context.l10n.authProfileEmailHelp),
                   const SizedBox(height: AppTokens.d14),
-                  label('Ngôn ngữ'),
+                  label(context.l10n.authProfileLanguage),
                   Container(
                     height: 50,
                     padding: const EdgeInsets.all(AppTokens.d3),
@@ -162,9 +164,9 @@ class _ProfilePageState extends State<ProfilePage> {
                         ),
                     ]),
                   ),
-                  help('Cùng một giá trị với Cài đặt › Ngôn ngữ.'),
+                  help(context.l10n.authProfileLanguageHelp),
                   const SizedBox(height: AppTokens.d14),
-                  label('Múi giờ'),
+                  label(context.l10n.authProfileTz),
                   GestureDetector(
                     onTap: () => setState(() => _tz = (_tz + 1) % _tzs.length),
                     child: Container(
@@ -178,11 +180,11 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                   ),
                   const SizedBox(height: AppTokens.d28),
-                  Text('TÀI KHOẢN', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
+                  Text(context.l10n.authProfileAccountHead, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
                   const SizedBox(height: AppTokens.s2h),
-                  PillButton(label: 'Đăng xuất', kind: BtnKind.outline, onTap: () => showLogoutSheet(context)),
+                  PillButton(label: context.l10n.authProfileLogout, kind: BtnKind.outline, onTap: () => showLogoutSheet(context)),
                   const SizedBox(height: AppTokens.s3),
-                  PillButton(label: 'Xóa tài khoản', kind: BtnKind.dangerSoft, onTap: () => context.push('/delete/info')),
+                  PillButton(label: context.l10n.authDelInfoTitle, kind: BtnKind.dangerSoft, onTap: () => context.push('/delete/info')),
                 ],
               ),
             ),
@@ -192,10 +194,10 @@ class _ProfilePageState extends State<ProfilePage> {
               child: Row(children: [
                 Expanded(
                   flex: 2,
-                  child: PillButton(label: 'Hoàn tác', kind: BtnKind.text, height: 48, onTap: _dirty ? () => setState(() { _name.text = 'Quân Phạm'; _lang = 0; _tz = 0; }) : null),
+                  child: PillButton(label: context.l10n.authProfileUndo, kind: BtnKind.text, height: 48, onTap: _dirty ? () => setState(() { _name.text = context.l10n.authDemoUserName; _lang = 0; _tz = 0; }) : null),
                 ),
                 const SizedBox(width: AppTokens.s3),
-                Expanded(flex: 3, child: PillButton(label: 'Lưu', height: 48, onTap: _dirty ? () {} : null)),
+                Expanded(flex: 3, child: PillButton(label: context.l10n.authProfileSave, height: 48, onTap: _dirty ? () {} : null)),
               ]),
             ),
           ],

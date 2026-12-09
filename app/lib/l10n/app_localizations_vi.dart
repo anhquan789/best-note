@@ -7676,4 +7676,683 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get imageDeleteFailed => 'Chưa xóa được ảnh. Thử lại sau.';
+
+  @override
+  String get authChooseSignedIn => 'Đăng nhập thành công';
+
+  @override
+  String get authDemoUserName => 'Quân Phạm';
+
+  @override
+  String get authChooseTitle => 'Bắt đầu thế nào?';
+
+  @override
+  String get authChooseLead =>
+      'Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.';
+
+  @override
+  String get authChooseLater => 'Để sau — vào app trước';
+
+  @override
+  String get authChooseLaterHint =>
+      'Chưa tham gia không gian nào thì bạn sẽ thấy màn hình trống có hướng dẫn, không xem được dữ liệu của người khác.';
+
+  @override
+  String get authChooseCreate => 'Tạo không gian làm việc';
+
+  @override
+  String get authChooseCreateHint =>
+      'Dành cho team mới: đặt tên, chọn màu, mời mọi người.';
+
+  @override
+  String get authChooseJoin => 'Tôi có lời mời';
+
+  @override
+  String get authChooseJoinHint => 'Dán liên kết mời mà đồng đội gửi cho bạn.';
+
+  @override
+  String get authChooseJoinInput => 'Dán liên kết mời…';
+
+  @override
+  String get authChooseJoinOpen => 'Xem lời mời';
+
+  @override
+  String get authConsentUserIdSample => '\"a91f…c3e (ẩn danh / anonymous)\"';
+
+  @override
+  String get authConsentNoteTitle => 'Tiêu đề ghi chú';
+
+  @override
+  String get authConsentNoteBody => 'Nội dung ghi chú';
+
+  @override
+  String get authConsentComments => 'Bình luận';
+
+  @override
+  String get authConsentEmailName => 'Email, tên';
+
+  @override
+  String get authConsentAnonId => 'Mã ẩn danh';
+
+  @override
+  String get authConsentTitle => 'Bạn có muốn giúp cải thiện Team Notes?';
+
+  @override
+  String get authConsentLead =>
+      'Chọn nào cũng được và mọi tính năng vẫn dùng đầy đủ. Chưa chọn thì app chưa gửi gì cả.';
+
+  @override
+  String get authConsentOnlyMeasure => 'Chúng tôi chỉ đo';
+
+  @override
+  String get authConsentMeasure1 =>
+      'Màn hình bạn mở, nút bạn chạm (ví dụ “tạo ghi chú”)';
+
+  @override
+  String get authConsentMeasure2 => 'Mẫu máy, hệ điều hành, phiên bản app';
+
+  @override
+  String get authConsentMeasure3 => 'Mã ẩn danh, không phải email';
+
+  @override
+  String get authConsentNeverCollect => 'Không bao giờ thu';
+
+  @override
+  String get authConsentNever1 => 'Nội dung và tiêu đề ghi chú, bình luận';
+
+  @override
+  String get authConsentNever2 => 'Tên người, email, tên không gian làm việc';
+
+  @override
+  String get authConsentNever3 => 'Vị trí, danh bạ, ảnh';
+
+  @override
+  String get authConsentWhyTitle => 'Để làm gì?';
+
+  @override
+  String get authConsentWhyText =>
+      'Biết tính năng nào hay dùng, chỗ nào hay bị bỏ dở, để sửa app cho dễ dùng hơn. Không dùng để quảng cáo.';
+
+  @override
+  String get authConsentWhoTitle => 'Ai nhận dữ liệu?';
+
+  @override
+  String get authConsentReadPolicy => 'Đọc chính sách quyền riêng tư';
+
+  @override
+  String get authConsentHideSample => 'Ẩn sự kiện mẫu';
+
+  @override
+  String get authConsentShowSample => 'Xem một sự kiện mẫu';
+
+  @override
+  String get authConsentFooter =>
+      'Nếu máy của bạn đang hạn chế theo dõi, app luôn tôn trọng cài đặt đó dù bạn chọn Đồng ý. Bạn đổi ý lúc nào cũng được ở Cài đặt › Quyền riêng tư.';
+
+  @override
+  String get authConsentDecline => 'Không đồng ý';
+
+  @override
+  String get authConsentAgree => 'Đồng ý';
+
+  @override
+  String get authDelConfirmTitle => 'Xác nhận xóa';
+
+  @override
+  String get authDelConfirmCancel => 'Hủy, giữ tài khoản';
+
+  @override
+  String get authDelConfirmVerified => 'Đã xác minh là bạn';
+
+  @override
+  String get authDelConfirmVerify => 'Xác minh đây là bạn';
+
+  @override
+  String get authDelConfirmHoldTitle => 'Giữ nút để xóa tài khoản';
+
+  @override
+  String get authDelConfirmHoldHint => 'Giữ khoảng 2 giây; thả sớm sẽ hủy';
+
+  @override
+  String get authDelConfirmTypeInstead =>
+      'Không giữ được? Gõ xác nhận thay thế';
+
+  @override
+  String get authDelConfirmTypePrompt => 'Gõ “XÓA” để xác nhận';
+
+  @override
+  String get authDelConfirmWord => 'XÓA';
+
+  @override
+  String get authDelConfirmFinal => 'Xóa tài khoản vĩnh viễn';
+
+  @override
+  String get authDelConfirmReauth => 'Đăng nhập lại bằng Google';
+
+  @override
+  String get authDelStepVerify => 'Xác minh';
+
+  @override
+  String get authDelStepHold => 'Giữ để xóa';
+
+  @override
+  String get authDelHoldLabel => 'Giữ để xóa tài khoản';
+
+  @override
+  String get authDelDone1 =>
+      'Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này';
+
+  @override
+  String get authDelDone2 =>
+      'Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn';
+
+  @override
+  String get authDelDone3 =>
+      'Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team';
+
+  @override
+  String get authDelDone4 =>
+      'Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư';
+
+  @override
+  String get authDelDoneTitle => 'Tài khoản đã được xóa';
+
+  @override
+  String get authDelDoneLead =>
+      'Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng Team Calendar Notes.';
+
+  @override
+  String get authDelDoneNote =>
+      'Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được.';
+
+  @override
+  String get authDelDoneBack => 'Về màn hình đăng nhập';
+
+  @override
+  String get authDelInfo1Title => 'Hồ sơ, ảnh và email của bạn bị xóa';
+
+  @override
+  String get authDelInfo1Text =>
+      'Tên, ảnh đại diện, email và cài đặt cá nhân bị xóa khỏi hệ thống. Bạn không đăng nhập lại được bằng tài khoản này.';
+
+  @override
+  String get authDelInfo2Title => 'Bạn bị loại khỏi mọi không gian làm việc';
+
+  @override
+  String get authDelInfo2Text =>
+      'Bạn rời 3 không gian: Studio Hoa Mai, Kuma 開発チーム, Gia đình. Nếu bạn là chủ sở hữu, bạn phải chuyển quyền hoặc xóa không gian trước (bước tiếp theo).';
+
+  @override
+  String get authDelInfo3Title => 'Nội dung bạn tạo ở lại cho team';
+
+  @override
+  String get authDelInfo3Text =>
+      'Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Người dùng đã xóa” (giả định, chờ chốt).';
+
+  @override
+  String get authDelInfo4Title => 'Liên kết đăng nhập bị thu hồi';
+
+  @override
+  String get authDelInfo4Text =>
+      'Quyền đăng nhập bằng Google/Apple đã cấp cho app bị thu hồi; Lịch Google (nếu có) cũng ngắt kết nối. Nếu thu hồi lỗi, app sẽ thử lại sau.';
+
+  @override
+  String get authDelInfo5Title => 'Thiết bị này ngừng nhận thông báo';
+
+  @override
+  String get authDelInfo5Text =>
+      'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư (số ngày do bộ phận pháp lý chốt).';
+
+  @override
+  String get authDelInfoTitle => 'Xóa tài khoản';
+
+  @override
+  String get authDelInfoKeep => 'Giữ tài khoản';
+
+  @override
+  String get authDelInfoContinue => 'Tiếp tục xóa';
+
+  @override
+  String get authDelInfoHeading => 'Trước khi xóa, bạn nên biết';
+
+  @override
+  String get authDelInfoLead =>
+      'Việc này không hoàn tác được. Chạm từng mục để xem chi tiết.';
+
+  @override
+  String get authDelInfoExportAsk => 'Muốn giữ bản sao dữ liệu?';
+
+  @override
+  String get authDelInfoExport => 'Xuất dữ liệu trước';
+
+  @override
+  String get authDelInfoAccount =>
+      'Bạn đang xóa tài khoản đăng nhập bằng Google (quan@example.com).';
+
+  @override
+  String get authDelOwnerTitle => 'Xử lý không gian của bạn';
+
+  @override
+  String get authDelOwnerCancel => 'Hủy';
+
+  @override
+  String get authDelOwnerContinue => 'Tiếp tục';
+
+  @override
+  String get authDelOwnerBanner =>
+      'Bạn là chủ sở hữu nên chưa xóa được tài khoản. Mỗi không gian cần một chủ sở hữu — hãy chuyển quyền hoặc xóa không gian.';
+
+  @override
+  String get authDelOwnerAllDone => 'Đã xử lý xong';
+
+  @override
+  String get authDelOwnerSub => 'Mỗi không gian cần một chủ sở hữu hoặc bị xóa';
+
+  @override
+  String get authDelOwnerTodoHead => 'CẦN XỬ LÝ';
+
+  @override
+  String get authDelOwnerWs1Sub => '6 thành viên · bạn là chủ sở hữu';
+
+  @override
+  String get authDelOwnerTransfer => 'Chuyển quyền';
+
+  @override
+  String get authDelOwnerDelete => 'Xóa không gian';
+
+  @override
+  String get authDelOwnerSoloName => 'Góc riêng của Quân';
+
+  @override
+  String get authDelOwnerSoloSub =>
+      'Chỉ có mình bạn · sẽ bị xóa cùng tài khoản';
+
+  @override
+  String get authDelOwnerSoloAck =>
+      'Tôi hiểu không gian này và 12 ghi chú sẽ bị xóa';
+
+  @override
+  String get authDelOwnerMemberHead =>
+      'BẠN CHỈ LÀ THÀNH VIÊN — KHÔNG CẦN LÀM GÌ';
+
+  @override
+  String get authDemoWsKuma => 'Kuma 開発チーム';
+
+  @override
+  String get authDelOwnerMemberSub => 'Bạn bị loại; nội dung ở lại cho team';
+
+  @override
+  String get authDelOwnerRoleEditor => 'Người chỉnh sửa';
+
+  @override
+  String get authDemoWsFamily => 'Gia đình';
+
+  @override
+  String get authDelOwnerRoleAdmin => 'Quản trị viên';
+
+  @override
+  String get authDelOwnerHandled => 'Đã xử lý';
+
+  @override
+  String get authDelOwnerPending => 'Chưa xử lý';
+
+  @override
+  String get authAuthBack => 'Quay lại';
+
+  @override
+  String get authIntroTitle1 => 'Cả team cùng viết một ghi chú';
+
+  @override
+  String get authIntroTitle2 => 'Lịch và ghi chú đi liền nhau';
+
+  @override
+  String get authIntroTitle3 => 'Mất mạng vẫn làm việc';
+
+  @override
+  String get authIntroText1 =>
+      'Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại.';
+
+  @override
+  String get authIntroText2 =>
+      'Mỗi sự kiện có sẵn một trang ghi chú: chương trình, quyết định, công việc.';
+
+  @override
+  String get authIntroText3 =>
+      'Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại.';
+
+  @override
+  String get authIntroSkip => 'Bỏ qua';
+
+  @override
+  String get authIntroStart => 'Bắt đầu';
+
+  @override
+  String get authIntroNext => 'Tiếp';
+
+  @override
+  String get authDemoAvatarJa => '田';
+
+  @override
+  String get authIntroViewing => '2 người đang xem';
+
+  @override
+  String get authDemoMeetingTitle => 'Họp kế hoạch quý 4';
+
+  @override
+  String get authDemoMeetingGoal => 'Mục tiêu: ra bản beta trước 15/12';
+
+  @override
+  String get authDemoJaComment => '日本語UIの確認お願い';
+
+  @override
+  String get authIntroEventLine => '09:00  Họp kế hoạch quý 4';
+
+  @override
+  String get authDemoRoom => 'Phòng Sen · 3F';
+
+  @override
+  String get authIntroEventNotes => 'Ghi chú của sự kiện';
+
+  @override
+  String get authDemoTask1 => 'Chốt phạm vi';
+
+  @override
+  String get authDemoTask2 => 'Gửi báo giá cho Kuma';
+
+  @override
+  String get authDemoJaTask => '議事録を共有する';
+
+  @override
+  String get authIntroSynced => 'Đã đồng bộ';
+
+  @override
+  String get authIntroOnline => 'Đang có mạng';
+
+  @override
+  String get authIntroTryOffline => 'Thử tắt mạng';
+
+  @override
+  String get authLegalTabPrivacy => 'Quyền riêng tư';
+
+  @override
+  String get authLegalTabTerms => 'Điều khoản';
+
+  @override
+  String get authLegalTabSupport => 'Hỗ trợ';
+
+  @override
+  String get authLegalP1Title => 'Chúng tôi thu thập gì';
+
+  @override
+  String get authLegalP1Text =>
+      'Tên, email và ảnh từ tài khoản Google/Apple khi bạn cho phép; nội dung ghi chú, lịch bạn tạo; thông tin thiết bị cần để đồng bộ.';
+
+  @override
+  String get authLegalP2Title => 'Dùng dữ liệu để làm gì';
+
+  @override
+  String get authLegalP2Text =>
+      'Chỉ để vận hành app: đăng nhập, đồng bộ, thông báo. Không bán dữ liệu và không dùng nội dung ghi chú để quảng cáo.';
+
+  @override
+  String get authLegalP3Title => 'Chia sẻ với ai';
+
+  @override
+  String get authLegalP3Text =>
+      'Thành viên cùng không gian làm việc thấy nội dung theo vai trò. Nhà cung cấp hạ tầng chỉ xử lý theo hợp đồng.';
+
+  @override
+  String get authLegalP4Title => 'Quyền của bạn và xóa dữ liệu';
+
+  @override
+  String get authLegalP4Text =>
+      'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất: theo chính sách (chốt bởi pháp lý).';
+
+  @override
+  String get authLegalT1Title => 'Chấp nhận điều khoản';
+
+  @override
+  String get authLegalT1Text =>
+      'Khi đăng nhập và dùng app, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không dùng app.';
+
+  @override
+  String get authLegalT2Title => 'Tài khoản và không gian';
+
+  @override
+  String get authLegalT2Text =>
+      'Bạn chịu trách nhiệm về tài khoản của mình. Chủ sở hữu quản lý thành viên và quyền trong không gian làm việc.';
+
+  @override
+  String get authLegalT3Title => 'Nội dung của bạn';
+
+  @override
+  String get authLegalT3Text =>
+      'Nội dung thuộc về bạn và team của bạn. Không đăng nội dung vi phạm pháp luật hoặc lạm dụng người khác.';
+
+  @override
+  String get authLegalT4Title => 'Chấm dứt và thay đổi';
+
+  @override
+  String get authLegalT4Text =>
+      'Bạn có thể xóa tài khoản bất cứ lúc nào. Khi điều khoản thay đổi quan trọng, app sẽ thông báo trước.';
+
+  @override
+  String get authLegalS1Title => 'Liên hệ hỗ trợ';
+
+  @override
+  String get authLegalS1Text =>
+      'Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc).';
+
+  @override
+  String get authLegalS2Title => 'Báo cáo nội dung lạm dụng';
+
+  @override
+  String get authLegalS2Text =>
+      'Gặp nội dung hoặc người dùng lạm dụng? Dùng Cài đặt › Báo cáo trong app để gửi cho hỗ trợ.';
+
+  @override
+  String get authLegalS3Text =>
+      'Xóa trong app (Hồ sơ › Xóa tài khoản) hoặc qua trang web nếu bạn không còn thiết bị.';
+
+  @override
+  String get authLegalTitle => 'Pháp lý và hỗ trợ';
+
+  @override
+  String get authLegalOpenWeb => 'Mở bản web';
+
+  @override
+  String get authLegalOpenWebToast => 'Mở bản web trong trình duyệt (giả lập)';
+
+  @override
+  String get authLegalDraftNote =>
+      'Bản nháp minh họa để thử bố cục. Nội dung pháp lý chính thức do bộ phận pháp lý soạn (T701/T702). Trang mở theo ngôn ngữ giao diện của bạn.';
+
+  @override
+  String get authLegalUpdated => 'Cập nhật lần cuối: 25/10/2026 (bản nháp)';
+
+  @override
+  String get authLegalAddressNote => 'Địa chỉ thử — chờ tên miền thật (O-04)';
+
+  @override
+  String get authLegalSendEmail => 'Gửi email';
+
+  @override
+  String get authLegalSendEmailToast => 'Mở ứng dụng email (giả lập)';
+
+  @override
+  String get authLegalCopyVersion => 'Sao chép phiên bản: v1.0.0 (100)';
+
+  @override
+  String get authLegalCopiedVersion => 'Đã sao chép phiên bản v1.0.0 (100)';
+
+  @override
+  String get authLoginErrNetwork =>
+      'Không có mạng. Kiểm tra kết nối rồi thử lại.';
+
+  @override
+  String get authLoginErrDeleted => 'Tài khoản này đã bị xóa.';
+
+  @override
+  String get authLoginErrExpired =>
+      'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.';
+
+  @override
+  String get authLoginErrUnknown => 'Đăng nhập chưa thành công. Hãy thử lại.';
+
+  @override
+  String get authLoginTitle => 'Chào mừng bạn';
+
+  @override
+  String get authLoginLead => 'Đăng nhập để cả team cùng xem lịch và ghi chú.';
+
+  @override
+  String get authLoginNoPassword =>
+      'Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.';
+
+  @override
+  String get authLoginAgreePre => 'Khi tiếp tục, bạn đồng ý với ';
+
+  @override
+  String get authLoginAnd => ' và ';
+
+  @override
+  String get authLoginPrivacyLink => 'Chính sách quyền riêng tư';
+
+  @override
+  String get authProfileTzHanoi => 'Hà Nội · Asia/Ho_Chi_Minh (UTC+7)';
+
+  @override
+  String get authProfileTzTokyo => '東京 · Asia/Tokyo (UTC+9)';
+
+  @override
+  String get authProfileTitle => 'Hồ sơ';
+
+  @override
+  String get authProfileOwnerBadge => 'Chủ sở hữu';
+
+  @override
+  String get authProfileName => 'Tên hiển thị';
+
+  @override
+  String get authProfileEmailHelp =>
+      'Lấy từ tài khoản Google, không sửa ở đây.';
+
+  @override
+  String get authProfileLanguage => 'Ngôn ngữ';
+
+  @override
+  String get authProfileLanguageHelp =>
+      'Cùng một giá trị với Cài đặt › Ngôn ngữ.';
+
+  @override
+  String get authProfileTz => 'Múi giờ';
+
+  @override
+  String get authProfileAccountHead => 'TÀI KHOẢN';
+
+  @override
+  String get authProfileLogout => 'Đăng xuất';
+
+  @override
+  String get authProfileUndo => 'Hoàn tác';
+
+  @override
+  String get authProfileSave => 'Lưu';
+
+  @override
+  String get authExpiredDeletedTitle => 'Tài khoản không còn tồn tại';
+
+  @override
+  String get authExpiredTitle => 'Phiên đăng nhập đã hết hạn';
+
+  @override
+  String get authExpiredDeletedLead =>
+      'Tài khoản này đã bị xóa nên không thể vào tiếp. Bạn có thể đăng nhập bằng tài khoản khác.';
+
+  @override
+  String get authExpiredLead =>
+      'Hãy đăng nhập lại để tiếp tục. Chỉ mất vài giây.';
+
+  @override
+  String get authExpiredKept =>
+      'Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại.';
+
+  @override
+  String get authExpiredSigningIn => 'Đang đăng nhập…';
+
+  @override
+  String get authExpiredContinueWith => 'Tiếp tục với';
+
+  @override
+  String get authExpiredOther => 'Dùng cách đăng nhập khác';
+
+  @override
+  String get authExpiredFooter =>
+      'Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.';
+
+  @override
+  String get authWelcomeTitle => 'Chào mừng đến Team Calendar Notes';
+
+  @override
+  String get authWelcomeLead =>
+      'Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc.';
+
+  @override
+  String get authWelcomeDate => 'Thứ Tư, 21/10/2026 · 14:30';
+
+  @override
+  String get authWelcomeLangLabel => 'Ngôn ngữ: ';
+
+  @override
+  String get authWelcomeChangeLang => 'Đổi ngôn ngữ';
+
+  @override
+  String get authWelcomeLangHint =>
+      'Đã chọn sẵn theo ngôn ngữ của máy. Chạm ngôn ngữ khác để xem thử ngay.';
+
+  @override
+  String get authWelcomeLangNote =>
+      'Ghi chú bạn viết giữ nguyên, không bị dịch. Đổi lại được trong Cài đặt.';
+
+  @override
+  String get authWelcomeToday => 'Hôm nay';
+
+  @override
+  String get authWelcomeNotes => 'Ghi chú';
+
+  @override
+  String get authWelcomeNotesCount => '3 ghi chú';
+
+  @override
+  String get authWelcomeRow1Sub => 'Công việc: Gửi báo giá';
+
+  @override
+  String get authDemoJaNote => '顧客インタビューまとめ';
+
+  @override
+  String get authWelcomeCreate => 'Tạo ghi chú';
+
+  @override
+  String get authSignInGoogle => 'Đăng nhập bằng Google';
+
+  @override
+  String get authSignInApple => 'Đăng nhập bằng Apple';
+
+  @override
+  String get authLoginAgreePost => '.';
+
+  @override
+  String authDelOwnerRemain(int n) {
+    return 'Còn $n việc cần xử lý';
+  }
+
+  @override
+  String authConsentIncluded(String label) {
+    return '$label: có';
+  }
+
+  @override
+  String authConsentNotIncluded(String label) {
+    return '$label: không có';
+  }
 }

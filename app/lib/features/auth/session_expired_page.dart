@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -120,8 +121,8 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
               const SizedBox(height: AppTokens.s5),
               Text(
                 d
-                    ? 'Tài khoản không còn tồn tại'
-                    : 'Phiên đăng nhập đã hết hạn',
+                    ? context.l10n.authExpiredDeletedTitle
+                    : context.l10n.authExpiredTitle,
                 textAlign: TextAlign.center,
                 style: ts(t.ink, 26, w: FontWeight.w800, h: 1.12, ls: -0.7),
               ),
@@ -130,18 +131,18 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                 constraints: const BoxConstraints(maxWidth: 300),
                 child: Text(
                   d
-                      ? 'Tài khoản này đã bị xóa nên không thể vào tiếp. Bạn có thể đăng nhập bằng tài khoản khác.'
-                      : 'Hãy đăng nhập lại để tiếp tục. Chỉ mất vài giây.',
+                      ? context.l10n.authExpiredDeletedLead
+                      : context.l10n.authExpiredLead,
                   textAlign: TextAlign.center,
                   style: ts(t.ink2, 16, h: 1.5),
                 ),
               ),
               const SizedBox(height: AppTokens.s5),
               if (!d) ...[
-                const NoteBox(
+                NoteBox(
                   tone: NoteTone.ok,
                   icon: 'shield',
-                  text: 'Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại.',
+                  text: context.l10n.authExpiredKept,
                 ),
                 const SizedBox(height: AppTokens.s5),
                 GestureDetector(
@@ -158,7 +159,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                           );
                         },
                   child: Container(
-                    height: 54,
+                    constraints: const BoxConstraints(minHeight: 54),
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5),
                     decoration: BoxDecoration(
                       color: BrandPalette.googleBg(dark),
@@ -185,7 +186,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                               ),
                               const SizedBox(width: AppTokens.s3),
                               Text(
-                                'Đang đăng nhập…',
+                                context.l10n.authExpiredSigningIn,
                                 style: ts(gFg, 16, w: FontWeight.w700),
                               ),
                             ],
@@ -200,7 +201,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Tiếp tục với',
+                                      context.l10n.authExpiredContinueWith,
                                       style: ts(
                                         gFg.withValues(alpha: .7),
                                         14,
@@ -227,7 +228,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                 const SizedBox(height: AppTokens.s3),
               ],
               PillButton(
-                label: d ? 'Về màn hình đăng nhập' : 'Dùng cách đăng nhập khác',
+                label: d ? context.l10n.authDelDoneBack : context.l10n.authExpiredOther,
                 kind: d ? BtnKind.primary : BtnKind.tonal,
                 onTap: () {
                   ProviderScope.containerOf(context).read(sessionProvider.notifier).signOut();
@@ -237,7 +238,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
               const SizedBox(height: AppTokens.s5),
               if (!d)
                 Text(
-                  'Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.',
+                  context.l10n.authExpiredFooter,
                   textAlign: TextAlign.center,
                   style: ts(t.ink3, 12),
                 ),

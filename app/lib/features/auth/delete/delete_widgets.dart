@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,7 +26,7 @@ class DeleteScaffold extends StatelessWidget {
               child: Row(children: [
                 Semantics(
                   button: true,
-                  label: 'Quay lại',
+                  label: context.l10n.authAuthBack,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => context.canPop() ? context.pop() : context.go('/settings/profile'),
