@@ -19741,6 +19741,78 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Để sau'**
   String get edPageLater;
+
+  /// No description provided for @navNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get navNotes;
+
+  /// No description provided for @navCalendar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch'**
+  String get navCalendar;
+
+  /// No description provided for @navNotifications.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo'**
+  String get navNotifications;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt'**
+  String get navSettings;
+
+  /// No description provided for @wsfPermView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem ghi chú, lịch và việc'**
+  String get wsfPermView;
+
+  /// No description provided for @wsfPermComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get wsfPermComment;
+
+  /// No description provided for @wsfPermEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo, sửa, xóa ghi chú, sự kiện và việc'**
+  String get wsfPermEdit;
+
+  /// No description provided for @wsfPermInfo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi tên và màu không gian'**
+  String get wsfPermInfo;
+
+  /// No description provided for @wsfPermManage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời và đổi vai trò thành viên'**
+  String get wsfPermManage;
+
+  /// No description provided for @wsfPermTransfer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển quyền chủ sở hữu'**
+  String get wsfPermTransfer;
+
+  /// No description provided for @wsfPermDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa không gian làm việc'**
+  String get wsfPermDelete;
+
+  /// No description provided for @wsfPermManageNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên chỉ đổi được vai trò Người chỉnh sửa, Người bình luận, Người xem; không đụng tới Chủ sở hữu hay Quản trị viên khác.'**
+  String get wsfPermManageNote;
 }
 
 class _AppLocalizationsDelegate

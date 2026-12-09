@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/role_l10n.dart';
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
@@ -38,14 +39,14 @@ class _WsRolesPageState extends ConsumerState<WsRolesPage> {
           for (final r in WorkspaceRole.values)
             KeyedSubtree(
               key: Key('role-${r.name}'),
-              child: RoleFilterChip(label: r == mine ? '${r.label} · ${context.l10n.wsAdminMine}' : r.label, selected: r == role, onTap: () => setState(() {
+              child: RoleFilterChip(label: r == mine ? '${context.l10n.roleName(r)} · ${context.l10n.wsAdminMine}' : context.l10n.roleName(r), selected: r == role, onTap: () => setState(() {
                     _picked = r;
                     _openNote = null;
                   })),
             ),
         ]),
         const SizedBox(height: AppTokens.s3),
-        Text(role.description, key: const Key('role-desc'), style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+        Text(context.l10n.roleDescription(role), key: const Key('role-desc'), style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
         const SizedBox(height: AppTokens.s3),
         for (final row in permRows) _Row(row: row, role: role, open: _openNote == row.id, onTap: () => setState(() => _openNote = _openNote == row.id ? null : row.id)),
         const SizedBox(height: AppTokens.s2),
@@ -74,7 +75,7 @@ class _Row extends StatelessWidget {
     final tappable = cell == PermCell.conditional && row.note != null;
     return Semantics(
       button: tappable,
-      label: '${row.label}: $text',
+      label: '${context.l10n.permLabel(row)}: $text',
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('perm-${row.id}'),
@@ -88,7 +89,7 @@ class _Row extends StatelessWidget {
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Expanded(child: Text(row.label, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3))),
+              Expanded(child: Text(context.l10n.permLabel(row), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3))),
               const SizedBox(width: AppTokens.s2),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
@@ -96,7 +97,7 @@ class _Row extends StatelessWidget {
                 child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: color), const SizedBox(width: AppTokens.s1), Text(text, style: ts(color, AppTokens.tXs, w: FontWeight.w700))]),
               ),
             ]),
-            if (open && row.note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(row.note!, key: Key('note-${row.id}'), style: ts(t.ink2, AppTokens.tSm, h: 1.45))),
+            if (open && row.note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.permNote(row)!, key: Key('note-${row.id}'), style: ts(t.ink2, AppTokens.tSm, h: 1.45))),
           ]),
         ),
       ),

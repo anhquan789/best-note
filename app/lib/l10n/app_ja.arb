@@ -3271,5 +3271,17 @@
   "edPageRemoteTitleAsk": "新しい版のタイトルは「{remoteTitle}」です。どちらを残しますか？",
   "edPageKeepMine": "自分の版を残す",
   "edPageUseNew": "新しい版を使う",
-  "edPageLater": "あとで"
+  "edPageLater": "あとで",
+  "navNotes": "ノート",
+  "navCalendar": "カレンダー",
+  "navNotifications": "通知",
+  "navSettings": "設定",
+  "wsfPermView": "ノート、カレンダー、タスクを閲覧",
+  "wsfPermComment": "コメント",
+  "wsfPermEdit": "ノート、予定、タスクの作成・編集・削除",
+  "wsfPermInfo": "ワークスペースの名前と色の変更",
+  "wsfPermManage": "メンバーの招待とロール変更",
+  "wsfPermTransfer": "オーナー権限の移譲",
+  "wsfPermDelete": "ワークスペースの削除",
+  "wsfPermManageNote": "管理者が変更できるのは編集者・コメント可・閲覧者のロールのみです。オーナーや他の管理者は変更できません。"
 }

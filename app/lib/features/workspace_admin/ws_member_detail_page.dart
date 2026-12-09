@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/role_l10n.dart';
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
@@ -118,7 +119,7 @@ class WsMemberDetailPage extends ConsumerWidget {
             if (m.id == meId) ...[const SizedBox(width: AppTokens.s2), Text(context.l10n.wsAdminMine, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))],
           ]),
           const SizedBox(height: AppTokens.s2),
-          Text(m.role.description, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+          Text(context.l10n.roleDescription(m.role), style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
           const SizedBox(height: AppTokens.s3),
           if (m.id == meId)
             NoteBox(icon: 'info', text: context.l10n.wsAdminYouCannotChangeSelf)

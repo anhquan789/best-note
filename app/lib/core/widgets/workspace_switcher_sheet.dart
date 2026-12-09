@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/role_l10n.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -9,7 +10,6 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../data/providers/workspace_admin_providers.dart';
 import '../../data/repositories/workspace_admin_repository.dart';
 import '../../data/workspace/workspace_policy.dart';
-import '../../core/models/workspace_role.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/admin_l10n.dart';
 
@@ -86,7 +86,7 @@ class _WsRow extends StatelessWidget {
     return Semantics(
       button: true,
       selected: current,
-      label: '${w.name}, ${w.role.label}${w.unread > 0 ? ', ${context.l10n.wsAdminUnreadText(w.unread)}' : ''}${current ? ', ${context.l10n.wsAdminCurrent}' : ''}',
+      label: '${w.name}, ${context.l10n.roleName(w.role)}${w.unread > 0 ? ', ${context.l10n.wsAdminUnreadText(w.unread)}' : ''}${current ? ', ${context.l10n.wsAdminCurrent}' : ''}',
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('ws-${w.id}'),
@@ -110,7 +110,7 @@ class _WsRow extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(w.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
-                Text(w.role.label, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
+                Text(context.l10n.roleName(w.role), style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
               ]),
             ),
             if (w.unread > 0 && !current)

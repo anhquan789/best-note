@@ -10976,4 +10976,41 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get edPageLater => 'Để sau';
+
+  @override
+  String get navNotes => 'Ghi chú';
+
+  @override
+  String get navCalendar => 'Lịch';
+
+  @override
+  String get navNotifications => 'Thông báo';
+
+  @override
+  String get navSettings => 'Cài đặt';
+
+  @override
+  String get wsfPermView => 'Xem ghi chú, lịch và việc';
+
+  @override
+  String get wsfPermComment => 'Bình luận';
+
+  @override
+  String get wsfPermEdit => 'Tạo, sửa, xóa ghi chú, sự kiện và việc';
+
+  @override
+  String get wsfPermInfo => 'Đổi tên và màu không gian';
+
+  @override
+  String get wsfPermManage => 'Mời và đổi vai trò thành viên';
+
+  @override
+  String get wsfPermTransfer => 'Chuyển quyền chủ sở hữu';
+
+  @override
+  String get wsfPermDelete => 'Xóa không gian làm việc';
+
+  @override
+  String get wsfPermManageNote =>
+      'Quản trị viên chỉ đổi được vai trò Người chỉnh sửa, Người bình luận, Người xem; không đụng tới Chủ sở hữu hay Quản trị viên khác.';
 }

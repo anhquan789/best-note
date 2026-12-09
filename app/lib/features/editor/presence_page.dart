@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/models/workspace_role.dart';
+import '../../l10n/role_l10n.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -95,7 +95,7 @@ class _Row extends StatelessWidget {
     final name = viewer.isMe ? '${viewer.member.name} (${context.edPres.me})' : viewer.member.name;
     return Semantics(
       key: Key('presence-row-${viewer.member.id}'),
-      label: context.edPres.row(name, viewer.member.role.label, state),
+      label: context.edPres.row(name, context.l10n.roleName(viewer.member.role), state),
       excludeSemantics: true,
       child: Container(
         constraints: const BoxConstraints(minHeight: AppTokens.touchLg + AppTokens.s2),
@@ -106,7 +106,7 @@ class _Row extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
-              Text('${viewer.member.role.label} · $state', style: ts(typing ? t.success : t.ink3, AppTokens.tSm, h: 1.4)),
+              Text('${context.l10n.roleName(viewer.member.role)} · $state', style: ts(typing ? t.success : t.ink3, AppTokens.tSm, h: 1.4)),
             ]),
           ),
         ]),

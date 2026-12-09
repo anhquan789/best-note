@@ -10570,4 +10570,41 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get edPageLater => 'あとで';
+
+  @override
+  String get navNotes => 'ノート';
+
+  @override
+  String get navCalendar => 'カレンダー';
+
+  @override
+  String get navNotifications => '通知';
+
+  @override
+  String get navSettings => '設定';
+
+  @override
+  String get wsfPermView => 'ノート、カレンダー、タスクを閲覧';
+
+  @override
+  String get wsfPermComment => 'コメント';
+
+  @override
+  String get wsfPermEdit => 'ノート、予定、タスクの作成・編集・削除';
+
+  @override
+  String get wsfPermInfo => 'ワークスペースの名前と色の変更';
+
+  @override
+  String get wsfPermManage => 'メンバーの招待とロール変更';
+
+  @override
+  String get wsfPermTransfer => 'オーナー権限の移譲';
+
+  @override
+  String get wsfPermDelete => 'ワークスペースの削除';
+
+  @override
+  String get wsfPermManageNote =>
+      '管理者が変更できるのは編集者・コメント可・閲覧者のロールのみです。オーナーや他の管理者は変更できません。';
 }

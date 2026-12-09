@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/role_l10n.dart';
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
@@ -103,7 +104,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
           child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s1), children: [
             RoleFilterChip(label: '${context.l10n.membersPageAll} · ${all.length}', selected: _filter == null, onTap: () => setState(() => _filter = null)),
             for (final r in WorkspaceRole.values)
-              if (counts[r]! > 0) ...[const SizedBox(width: AppTokens.s2), RoleFilterChip(label: '${r.label} · ${counts[r]}', selected: _filter == r, onTap: () => setState(() => _filter = r))],
+              if (counts[r]! > 0) ...[const SizedBox(width: AppTokens.s2), RoleFilterChip(label: '${context.l10n.roleName(r)} · ${counts[r]}', selected: _filter == r, onTap: () => setState(() => _filter = r))],
           ]),
         ),
         if (pending.isNotEmpty && !alone) ...[

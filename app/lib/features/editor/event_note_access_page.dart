@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/models/workspace_role.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/role_l10n.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -77,7 +78,7 @@ class _Row extends StatelessWidget {
     final palette = t.eventColors;
     return Semantics(
       container: true,
-      label: context.edEvn.rowLabel(row.isMe ? '${m.name} (${context.edEvn.me})' : m.name, m.role.label, perms.isEmpty ? context.edEvn.none : perms.join(', ')),
+      label: context.edEvn.rowLabel(row.isMe ? '${m.name} (${context.edEvn.me})' : m.name, context.l10n.roleName(m.role), perms.isEmpty ? context.edEvn.none : perms.join(', ')),
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
@@ -93,7 +94,7 @@ class _Row extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(row.isMe ? '${m.name} · ${context.edEvn.me}' : m.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
-              Text(m.role.label + (row.inEvent ? ' · ${context.edEvn.inEvent}' : ''), style: ts(t.ink3, AppTokens.tSm)),
+              Text(context.l10n.roleName(m.role) + (row.inEvent ? ' · ${context.edEvn.inEvent}' : ''), style: ts(t.ink3, AppTokens.tSm)),
             ]),
           ),
           Wrap(spacing: AppTokens.s1, children: [for (final p in perms) _Perm(p)]),

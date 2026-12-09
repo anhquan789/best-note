@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/role_l10n.dart';
 import '../../core/models/workspace_role.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -130,12 +131,12 @@ class RoleChip extends StatelessWidget {
       decoration: BoxDecoration(color: c.bg, borderRadius: BorderRadius.circular(999)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (role == WorkspaceRole.owner) ...[AppIcon.sm('crown', color: c.fg), const SizedBox(width: 4)],
-        Flexible(child: Text(role.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(c.fg, 14, w: FontWeight.w700))),
+        Flexible(child: Text(context.l10n.roleName(role), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(c.fg, 14, w: FontWeight.w700))),
         if (onTap != null) ...[const SizedBox(width: 4), AppIcon.sm('chevron_d', color: c.fg)],
       ]),
     );
     if (onTap == null) return chip;
-    return Semantics(button: true, label: semanticLabel ?? role.label, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: chip));
+    return Semantics(button: true, label: semanticLabel ?? context.l10n.roleName(role), child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: chip));
   }
 }
 
