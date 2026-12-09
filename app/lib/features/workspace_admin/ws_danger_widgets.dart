@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -111,7 +112,7 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
         button: true,
         enabled: on,
         label: widget.label,
-        hint: 'Giữ để xác nhận',
+        hint: context.l10n.wsfDangerHoldHint,
         excludeSemantics: true,
         child: Listener(
           onPointerDown: (_) => _start(),

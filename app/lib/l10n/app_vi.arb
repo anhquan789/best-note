@@ -5621,5 +5621,73 @@
         "type": "String"
       }
     }
-  }
+  },
+  "repCustom": "Lặp theo luật tùy chỉnh",
+  "repNone": "Không lặp",
+  "repEveryNDays": "Mỗi {n} ngày",
+  "@repEveryNDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repEveryDay": "Mỗi ngày",
+  "repWeekdays": "Các ngày trong tuần",
+  "repEveryNWeeks": "Mỗi {n} tuần vào {names}",
+  "@repEveryNWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "repEveryWeek": "Mỗi {names}",
+  "@repEveryWeek": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "repEveryNMonths": "Mỗi {n} tháng vào ngày {day}",
+  "@repEveryNMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "repEveryMonth": "Mỗi tháng vào ngày {day}",
+  "@repEveryMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "repUntil": ", đến {date}",
+  "@repUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repCount": ", {n} lần",
+  "@repCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repListSep": ", ",
+  "wsfDangerHoldHint": "Giữ để xác nhận"
 }

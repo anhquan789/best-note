@@ -10860,4 +10860,57 @@ class AppLocalizationsJa extends AppLocalizations {
   String errRoleChangedElsewhere(String name, String role) {
     return '$nameのロールが$roleに変更されました';
   }
+
+  @override
+  String get repCustom => 'カスタムの繰り返し';
+
+  @override
+  String get repNone => '繰り返しなし';
+
+  @override
+  String repEveryNDays(int n) {
+    return '$n日ごと';
+  }
+
+  @override
+  String get repEveryDay => '毎日';
+
+  @override
+  String get repWeekdays => '平日（月〜金）';
+
+  @override
+  String repEveryNWeeks(int n, String names) {
+    return '$n週間ごとの$names';
+  }
+
+  @override
+  String repEveryWeek(String names) {
+    return '毎週$names';
+  }
+
+  @override
+  String repEveryNMonths(int n, int day) {
+    return '$nか月ごと$day日';
+  }
+
+  @override
+  String repEveryMonth(int day) {
+    return '毎月$day日';
+  }
+
+  @override
+  String repUntil(String date) {
+    return '、$dateまで';
+  }
+
+  @override
+  String repCount(int n) {
+    return '、$n回';
+  }
+
+  @override
+  String get repListSep => '・';
+
+  @override
+  String get wsfDangerHoldHint => '長押しで確定';
 }

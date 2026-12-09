@@ -3366,5 +3366,18 @@
   "errNoPermViewNote": "このノートを閲覧する権限がありません",
   "errSaveFailed": "保存できませんでした",
   "errShareStateLoadFail": "共有状態を読み込めませんでした。オンラインになってからもう一度お試しください。",
-  "errRoleChangedElsewhere": "{name}のロールが{role}に変更されました"
+  "errRoleChangedElsewhere": "{name}のロールが{role}に変更されました",
+  "repCustom": "カスタムの繰り返し",
+  "repNone": "繰り返しなし",
+  "repEveryNDays": "{n}日ごと",
+  "repEveryDay": "毎日",
+  "repWeekdays": "平日（月〜金）",
+  "repEveryNWeeks": "{n}週間ごとの{names}",
+  "repEveryWeek": "毎週{names}",
+  "repEveryNMonths": "{n}か月ごと{day}日",
+  "repEveryMonth": "毎月{day}日",
+  "repUntil": "、{date}まで",
+  "repCount": "、{n}回",
+  "repListSep": "・",
+  "wsfDangerHoldHint": "長押しで確定"
 }

@@ -11297,4 +11297,57 @@ class AppLocalizationsVi extends AppLocalizations {
   String errRoleChangedElsewhere(String name, String role) {
     return 'Vai trò của $name vừa được đổi thành $role';
   }
+
+  @override
+  String get repCustom => 'Lặp theo luật tùy chỉnh';
+
+  @override
+  String get repNone => 'Không lặp';
+
+  @override
+  String repEveryNDays(int n) {
+    return 'Mỗi $n ngày';
+  }
+
+  @override
+  String get repEveryDay => 'Mỗi ngày';
+
+  @override
+  String get repWeekdays => 'Các ngày trong tuần';
+
+  @override
+  String repEveryNWeeks(int n, String names) {
+    return 'Mỗi $n tuần vào $names';
+  }
+
+  @override
+  String repEveryWeek(String names) {
+    return 'Mỗi $names';
+  }
+
+  @override
+  String repEveryNMonths(int n, int day) {
+    return 'Mỗi $n tháng vào ngày $day';
+  }
+
+  @override
+  String repEveryMonth(int day) {
+    return 'Mỗi tháng vào ngày $day';
+  }
+
+  @override
+  String repUntil(String date) {
+    return ', đến $date';
+  }
+
+  @override
+  String repCount(int n) {
+    return ', $n lần';
+  }
+
+  @override
+  String get repListSep => ', ';
+
+  @override
+  String get wsfDangerHoldHint => 'Giữ để xác nhận';
 }

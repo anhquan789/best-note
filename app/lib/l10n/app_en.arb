@@ -3366,5 +3366,18 @@
   "errNoPermViewNote": "You don't have permission to view this note",
   "errSaveFailed": "Couldn't save",
   "errShareStateLoadFail": "Couldn't load the sharing state. Try again when you're online.",
-  "errRoleChangedElsewhere": "{name}'s role was just changed to {role}"
+  "errRoleChangedElsewhere": "{name}'s role was just changed to {role}",
+  "repCustom": "Custom repeat rule",
+  "repNone": "Does not repeat",
+  "repEveryNDays": "Every {n} days",
+  "repEveryDay": "Every day",
+  "repWeekdays": "Every weekday",
+  "repEveryNWeeks": "Every {n} weeks on {names}",
+  "repEveryWeek": "Every {names}",
+  "repEveryNMonths": "Every {n} months on day {day}",
+  "repEveryMonth": "Every month on day {day}",
+  "repUntil": ", until {date}",
+  "repCount": ", {n} times",
+  "repListSep": ", ",
+  "wsfDangerHoldHint": "Hold to confirm"
 }
