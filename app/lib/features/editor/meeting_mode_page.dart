@@ -123,11 +123,11 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(context.edMeet.exitTitle),
-        content: Text(context.edMeet.exitBody),
+        title: Text(ctx.edMeet.exitTitle),
+        content: Text(ctx.edMeet.exitBody),
         actions: [
-          TextButton(key: const Key('meeting-exit-stay'), onPressed: () => Navigator.of(ctx).pop(false), child: Text(context.edMeet.stay)),
-          TextButton(key: const Key('meeting-exit-leave'), onPressed: () => Navigator.of(ctx).pop(true), child: Text(context.edMeet.leave)),
+          TextButton(key: const Key('meeting-exit-stay'), onPressed: () => Navigator.of(ctx).pop(false), child: Text(ctx.edMeet.stay)),
+          TextButton(key: const Key('meeting-exit-leave'), onPressed: () => Navigator.of(ctx).pop(true), child: Text(ctx.edMeet.leave)),
         ],
       ),
     );
