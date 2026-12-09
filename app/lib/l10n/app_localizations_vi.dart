@@ -8857,4 +8857,651 @@ class AppLocalizationsVi extends AppLocalizations {
   String syncConflictIntro(String title, int n) {
     return 'Bạn và đồng đội cùng sửa “$title” khi một người ngoại tuyến. Không chữ nào bị mất — chỉ cần chọn cách gộp ở $n chỗ trùng.';
   }
+
+  @override
+  String get gcalSettingsTitle => 'Lịch Google';
+
+  @override
+  String get gcalBack => 'Quay lại';
+
+  @override
+  String get gcalReadOnlyChip => 'Chỉ đọc';
+
+  @override
+  String get gcalUnavailableTitle => 'Lịch Google chưa khả dụng';
+
+  @override
+  String get gcalUnavailableText =>
+      'Tính năng này chưa khả dụng ở bản này. Lịch và ghi chú của không gian làm việc vẫn dùng bình thường.';
+
+  @override
+  String get gcalBack2 => 'Về Cài đặt';
+
+  @override
+  String get gcalIntroTitle => 'Xem Lịch Google ngay trong app';
+
+  @override
+  String get gcalIntroText =>
+      'Giữ lịch bạn đang dùng. Sự kiện Google hiện cạnh lịch của không gian làm việc, và chỉ mình bạn thấy.';
+
+  @override
+  String get gcalOneWay =>
+      'Một chiều: lịch đi từ Google sang app, không đi ngược lại.';
+
+  @override
+  String get gcalStepsHead => '3 bước, chạm 1 lần';
+
+  @override
+  String get gcalStep1Title => 'Đồng ý trên trang của Google';
+
+  @override
+  String get gcalStep1Text => 'Bạn thấy đúng quyền được xin: chỉ xem lịch.';
+
+  @override
+  String get gcalStep2Title => 'App chỉ đọc lịch của bạn';
+
+  @override
+  String get gcalStep2Text =>
+      'Không sửa, không xóa, không tạo sự kiện trên Google.';
+
+  @override
+  String get gcalStep3Title => 'Chọn lịch muốn hiển thị';
+
+  @override
+  String get gcalStep3Text =>
+      'Bật hoặc tắt lớp Google trên Lịch bất cứ lúc nào.';
+
+  @override
+  String get gcalWillHead => 'App sẽ';
+
+  @override
+  String get gcalWill1 => 'Xem tên, giờ, địa điểm sự kiện';
+
+  @override
+  String get gcalWill2 => 'Chỉ hiện cho riêng bạn';
+
+  @override
+  String get gcalWillNotHead => 'App sẽ không';
+
+  @override
+  String get gcalWillNot1 => 'Sửa, xóa hay tạo sự kiện Google';
+
+  @override
+  String get gcalWillNot2 => 'Cho đồng đội thấy lịch của bạn';
+
+  @override
+  String gcalScopeNote(String scope) {
+    return 'Quyền xin: chỉ đọc lịch · $scope';
+  }
+
+  @override
+  String get gcalContinueGoogle => 'Tiếp tục tới Google';
+
+  @override
+  String get gcalLater => 'Để sau';
+
+  @override
+  String get gcalNeedNetConnect => 'Cần mạng để kết nối.';
+
+  @override
+  String get gcalNeedNetReconnect => 'Cần mạng để kết nối lại.';
+
+  @override
+  String get gcalConnectFailed =>
+      'Chưa kết nối được. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get gcalCancelledTitle => 'Chưa kết nối Lịch Google';
+
+  @override
+  String get gcalCancelledText =>
+      'Bạn đã hủy ở màn hình của Google nên không có kết nối nào được tạo. Không có gì thay đổi trong lịch của bạn.';
+
+  @override
+  String get gcalRetry => 'Thử lại';
+
+  @override
+  String get gcalBlockedTitle => 'Tài khoản này không được phép kết nối';
+
+  @override
+  String get gcalBlockedText =>
+      'Quản trị viên Google của tổ chức bạn đã chặn ứng dụng này. Đây không phải lỗi của app hay của bạn.';
+
+  @override
+  String get gcalBlockedHint =>
+      'Thử một tài khoản Google cá nhân khác, hoặc nhờ quản trị viên của tổ chức cho phép app.';
+
+  @override
+  String get gcalOtherAccount => 'Dùng tài khoản khác';
+
+  @override
+  String get gcalConnectedTitle => 'Đã kết nối tài khoản Google';
+
+  @override
+  String get gcalPickHead => 'Chọn lịch muốn hiển thị';
+
+  @override
+  String get gcalPickHint => 'Bạn đổi lựa chọn này bất cứ lúc nào trong Lịch.';
+
+  @override
+  String get gcalOnlyMe =>
+      'Chỉ mình bạn thấy các lịch này — đồng đội và cả quản trị viên đều không thấy.';
+
+  @override
+  String get gcalViewOnCalendar => 'Xem trên Lịch';
+
+  @override
+  String get gcalDisconnectLink => 'Ngắt kết nối Lịch Google';
+
+  @override
+  String gcalSelectedCount(int n, int total) {
+    return 'Đang hiện $n/$total lịch';
+  }
+
+  @override
+  String get gcalErrorScreenTitle => 'Kết nối Lịch Google gặp sự cố';
+
+  @override
+  String get gcalErrorTitleExpired => 'Phiên kết nối đã hết hạn';
+
+  @override
+  String get gcalErrorTitleRevoked => 'Quyền truy cập đã bị thu hồi';
+
+  @override
+  String get gcalErrorTitleOther => 'Google đang gặp sự cố';
+
+  @override
+  String get gcalErrorTextExpired =>
+      'Google yêu cầu đồng ý lại. Sự kiện đã tải vẫn còn nhưng có thể đã cũ.';
+
+  @override
+  String get gcalErrorTextRevoked =>
+      'Bạn hoặc Google đã thu hồi quyền của app. Kết nối lại để xem tiếp lịch Google.';
+
+  @override
+  String get gcalErrorTextOther =>
+      'Chưa tải được Lịch Google lúc này. Sự kiện đã tải vẫn còn nhưng có thể đã cũ.';
+
+  @override
+  String get gcalWorkspaceOk =>
+      'Lịch và ghi chú của không gian làm việc vẫn dùng bình thường. Sự cố này chỉ ảnh hưởng lớp Lịch Google.';
+
+  @override
+  String get gcalHideStale => 'Ẩn sự kiện Google có thể đã cũ';
+
+  @override
+  String get gcalHideStaleHint => 'Hoặc để mờ như hiện tại, kèm dấu cảnh báo.';
+
+  @override
+  String get gcalToCalendar => 'Về Lịch';
+
+  @override
+  String get gcalReconnect => 'Kết nối lại';
+
+  @override
+  String get gcalReconnectHint =>
+      'Bạn sẽ chuyển sang Google để đồng ý lại quyền chỉ đọc lịch. Các lịch đã chọn được giữ nguyên.';
+
+  @override
+  String get gcalDropIt => 'Không dùng nữa — ngắt kết nối';
+
+  @override
+  String get gcalReconnectFailed =>
+      'Chưa kết nối lại được. Dữ liệu cũ vẫn còn.';
+
+  @override
+  String get gcalDisconnectTitle => 'Ngắt kết nối Lịch Google';
+
+  @override
+  String get gcalNotConnected => 'Chưa kết nối Lịch Google';
+
+  @override
+  String get gcalNotConnectedText =>
+      'Không có gì để ngắt. Bạn có thể kết nối lại bất cứ lúc nào trong Cài đặt.';
+
+  @override
+  String gcalConnectedSince(int d, int m, int y) {
+    return 'Kết nối từ $d/$m/$y · chỉ đọc';
+  }
+
+  @override
+  String get gcalWhenHead => 'Khi bạn ngắt kết nối';
+
+  @override
+  String get gcalCons1Title => 'App thu hồi quyền đã nhận từ Google';
+
+  @override
+  String get gcalCons1Text =>
+      'Token bị xóa; app không thể đọc lịch của bạn nữa.';
+
+  @override
+  String get gcalCons2Title => 'Xóa dữ liệu lịch Google đã lưu';
+
+  @override
+  String get gcalCons2Text => 'Trên máy này và trên máy chủ của app.';
+
+  @override
+  String get gcalCons3Title => 'Lớp Lịch Google biến khỏi Lịch';
+
+  @override
+  String get gcalCons3Text =>
+      'Sự kiện Google không còn hiện cạnh lịch của không gian.';
+
+  @override
+  String get gcalCons4Title => 'Không đổi: lịch trên Google và lịch của team';
+
+  @override
+  String get gcalCons4Text => 'Không sự kiện nào bị xóa.';
+
+  @override
+  String get gcalOfflineNote =>
+      'Ngoại tuyến — dữ liệu trên máy xóa ngay, thu hồi ở Google khi có mạng.';
+
+  @override
+  String get gcalKeep => 'Giữ kết nối';
+
+  @override
+  String get gcalConfirmTitle => 'Ngắt kết nối Lịch Google?';
+
+  @override
+  String get gcalConfirmText =>
+      'App sẽ thu hồi quyền, xóa dữ liệu lịch Google trên máy và máy chủ. Lịch trên Google của bạn không bị ảnh hưởng.';
+
+  @override
+  String get gcalCancel => 'Hủy';
+
+  @override
+  String get gcalConfirmDisconnect => 'Ngắt kết nối';
+
+  @override
+  String get gcalDisconnectedToast => 'Đã ngắt kết nối Lịch Google';
+
+  @override
+  String get gcalRevokePendingToast =>
+      'Đã xóa dữ liệu trên máy. Sẽ thu hồi quyền ở Google khi có mạng.';
+
+  @override
+  String get gcalOverlayTitle => 'Lịch có lớp Google';
+
+  @override
+  String get gcalWhoSees => 'Ai thấy lịch Google của bạn?';
+
+  @override
+  String get gcalWhoSeesText =>
+      'Chỉ mình bạn. Đồng đội và cả quản trị viên đều không thấy.';
+
+  @override
+  String get gcalLayerTitle => 'Hiện lớp Google trên Lịch';
+
+  @override
+  String get gcalLayerHint => 'Chỉ trên máy này, theo tài khoản của bạn';
+
+  @override
+  String get gcalLayerOff => 'Lớp Google đang tắt';
+
+  @override
+  String get gcalLayerOffText =>
+      'Bật lại ở trên để xem sự kiện Google cạnh lịch của không gian.';
+
+  @override
+  String get gcalRefresh => 'Làm mới';
+
+  @override
+  String get gcalRefreshVerb => 'làm mới Lịch Google';
+
+  @override
+  String get gcalManage => 'Quản lý kết nối';
+
+  @override
+  String get gcalEmptyEvents => 'Không có sự kiện Google trong thời gian tới';
+
+  @override
+  String get gcalStaleBanner =>
+      'Sự kiện Google có thể đã cũ. Chạm để xem sự cố.';
+
+  @override
+  String get gcalStaleHidden => 'Đang ẩn sự kiện Google có thể đã cũ.';
+
+  @override
+  String get gcalOverlayConnectTitle => 'Chưa kết nối Lịch Google';
+
+  @override
+  String get gcalOverlayConnectText =>
+      'Kết nối để xem sự kiện Google cạnh lịch của không gian. Chỉ đọc và chỉ mình bạn thấy.';
+
+  @override
+  String get gcalConnect => 'Kết nối Lịch Google';
+
+  @override
+  String get gcalDetailReadOnly =>
+      'Chỉ đọc — sự kiện này thuộc Lịch Google, không sửa hay xóa được ở đây.';
+
+  @override
+  String get gcalClose => 'Đóng';
+
+  @override
+  String get gcalAllDay => 'Cả ngày';
+
+  @override
+  String get gcalWd1 => 'Thứ hai';
+
+  @override
+  String get gcalWd2 => 'Thứ ba';
+
+  @override
+  String get gcalWd3 => 'Thứ tư';
+
+  @override
+  String get gcalWd4 => 'Thứ năm';
+
+  @override
+  String get gcalWd5 => 'Thứ sáu';
+
+  @override
+  String get gcalWd6 => 'Thứ bảy';
+
+  @override
+  String get gcalWd7 => 'Chủ nhật';
+
+  @override
+  String gcalDayLabel(String wd, int d, int m) {
+    return '$wd, $d/$m';
+  }
+
+  @override
+  String get wsfColorTeal => 'Xanh ngọc';
+
+  @override
+  String get wsfColorBlue => 'Xanh dương';
+
+  @override
+  String get wsfColorPurple => 'Tím';
+
+  @override
+  String get wsfColorPink => 'Hồng';
+
+  @override
+  String get wsfColorOrange => 'Cam';
+
+  @override
+  String get wsfColorYellow => 'Vàng';
+
+  @override
+  String get wsfColorGreen => 'Xanh lá';
+
+  @override
+  String get wsfColorGray => 'Xám';
+
+  @override
+  String get wsfIconInitial => 'Chữ cái đầu';
+
+  @override
+  String get wsfIconGroup => 'Nhóm';
+
+  @override
+  String get wsfIconNotes => 'Ghi chú';
+
+  @override
+  String get wsfIconCalendar => 'Lịch';
+
+  @override
+  String get wsfIconStar => 'Ngôi sao';
+
+  @override
+  String get wsfIconFolder => 'Thư mục';
+
+  @override
+  String get wsfIconGlobe => 'Địa cầu';
+
+  @override
+  String get wsfIconSparkle => 'Lấp lánh';
+
+  @override
+  String get wsfIconFlag => 'Cờ';
+
+  @override
+  String wsfNameTooLong(int max, int over) {
+    return 'Tên tối đa $max ký tự, đang dư $over';
+  }
+
+  @override
+  String get wsfNameRequired => 'Hãy nhập tên không gian làm việc';
+
+  @override
+  String get wsfNeedNetAction => 'Cần có mạng để thực hiện thao tác này';
+
+  @override
+  String get wsfPlanLimitReached => 'Đã đủ số lượng của gói hiện tại';
+
+  @override
+  String get wsfCreateTitle => 'Tạo không gian làm việc';
+
+  @override
+  String get wsfCreateNeedNet => 'Cần có mạng để tạo không gian làm việc mới';
+
+  @override
+  String get wsfCreateLimitText =>
+      'Gói hiện tại đã đủ số lượng. Nâng cấp để tạo thêm.';
+
+  @override
+  String get wsfCreating => 'Đang tạo…';
+
+  @override
+  String get wsfPreview => 'Xem trước';
+
+  @override
+  String get wsfPreviewDefaultName => 'Tên team của bạn';
+
+  @override
+  String get wsfPreviewHint =>
+      'Thanh trên cùng của danh sách ghi chú sẽ trông như thế này';
+
+  @override
+  String get wsfNameLabel => 'Tên không gian làm việc';
+
+  @override
+  String get wsfNameHint => 'Ví dụ: Studio Hoa Mai';
+
+  @override
+  String get wsfRetry => 'Thử lại';
+
+  @override
+  String get wsfColorLabel => 'Màu';
+
+  @override
+  String get wsfIconLabel => 'Biểu tượng';
+
+  @override
+  String get wsfOwnerNote =>
+      'Bạn sẽ là Chủ sở hữu. Có thể đổi tên, màu bất cứ lúc nào trong Cài đặt.';
+
+  @override
+  String get wsfReadyText => 'Không gian trống và sẵn sàng. Bạn là Chủ sở hữu.';
+
+  @override
+  String get wsfInviteFirst => 'Mời người đầu tiên';
+
+  @override
+  String get wsfInviteFirstText =>
+      'Gửi liên kết qua Zalo hoặc LINE chỉ mất vài giây.';
+
+  @override
+  String get wsfInviteMembers => 'Mời thành viên';
+
+  @override
+  String get wsfSkipToNotes => 'Để sau, vào ghi chú';
+
+  @override
+  String get wsfInviteLoadFail => 'Không tải được lời mời';
+
+  @override
+  String get wsfGenericError => 'Đã có lỗi xảy ra. Thử lại sau.';
+
+  @override
+  String get wsfBackToMyList => 'Về danh sách của tôi';
+
+  @override
+  String get wsfJoinTitle => 'Lời mời tham gia';
+
+  @override
+  String get wsfJoinNeedNet => 'Cần có mạng để tham gia';
+
+  @override
+  String get wsfInviteLoading => 'Đang tải lời mời';
+
+  @override
+  String wsfAskedName(String name) {
+    return 'Đã nhắn $name';
+  }
+
+  @override
+  String get wsfInviteNotFound => 'Không tìm thấy lời mời';
+
+  @override
+  String get wsfInviteNotFoundText =>
+      'Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.';
+
+  @override
+  String get wsfInviteExpired => 'Liên kết đã hết hạn';
+
+  @override
+  String wsfInviteExpiredText(String name) {
+    return 'Liên kết mời này hết hạn cách đây 2 ngày. Hãy xin $name một liên kết mới.';
+  }
+
+  @override
+  String wsfAskNewLink(String name) {
+    return 'Nhắn $name xin liên kết mới';
+  }
+
+  @override
+  String get wsfInviteRevoked => 'Liên kết không còn hiệu lực';
+
+  @override
+  String get wsfInviteRevokedText =>
+      'Quản trị viên đã thu hồi liên kết này. Bạn chưa thể tham gia bằng nó.';
+
+  @override
+  String wsfAskNewInvite(String name) {
+    return 'Nhắn $name xin lời mời mới';
+  }
+
+  @override
+  String wsfAlreadyMember(String name) {
+    return 'Bạn đã ở trong $name';
+  }
+
+  @override
+  String wsfAlreadyMemberText(String role) {
+    return 'Vai trò hiện tại của bạn: $role. Không cần dùng lời mời này nữa.';
+  }
+
+  @override
+  String get wsfOpenNotes => 'Mở ghi chú';
+
+  @override
+  String get wsfWrongAccount => 'Lời mời này dành cho tài khoản khác';
+
+  @override
+  String wsfWrongAccountText(String sent, String current) {
+    return 'Lời mời gửi tới $sent, còn bạn đang đăng nhập bằng $current. Hãy đăng nhập đúng tài khoản.';
+  }
+
+  @override
+  String get wsfSwitchAccount => 'Đổi tài khoản';
+
+  @override
+  String get wsfContinueGoogle => 'Tiếp tục với Google';
+
+  @override
+  String get wsfContinueApple => 'Tiếp tục với Apple';
+
+  @override
+  String get wsfAfterLogin => 'Đăng nhập xong, bạn quay lại đúng lời mời này.';
+
+  @override
+  String wsfSlideToJoinName(String name) {
+    return 'Trượt để tham gia $name';
+  }
+
+  @override
+  String get wsfSlideAltHint => 'Có thể chạm vào nút tròn thay vì trượt.';
+
+  @override
+  String get wsfStepSignIn => '1 · Đăng nhập';
+
+  @override
+  String wsfWelcomeTo(String name) {
+    return 'Chào mừng đến $name!';
+  }
+
+  @override
+  String wsfJoinedText(String role, String inviter) {
+    return 'Bạn là $role. $inviter đã được báo là bạn vào.';
+  }
+
+  @override
+  String wsfInvitedYou(String inviter) {
+    return '$inviter đã mời bạn';
+  }
+
+  @override
+  String wsfMemberCount(int n) {
+    return '$n thành viên';
+  }
+
+  @override
+  String get wsfJoinAsRole => 'BẠN SẼ THAM GIA VỚI VAI TRÒ';
+
+  @override
+  String get wsfLinkValid6 => 'Liên kết còn hiệu lực 6 ngày';
+
+  @override
+  String get wsfSlideOrTap => 'Trượt hoặc chạm để tham gia';
+
+  @override
+  String get wsfClose => 'Đóng';
+
+  @override
+  String get wsfBack => 'Quay lại';
+
+  @override
+  String get wsfRoleDescOwner =>
+      'Quản lý mọi thứ: thành viên, gói, xóa không gian làm việc, chuyển quyền.';
+
+  @override
+  String get wsfRoleDescAdmin =>
+      'Quản lý thành viên và cài đặt chung; không xóa được không gian làm việc.';
+
+  @override
+  String get wsfRoleDescEditor =>
+      'Tạo, sửa, xóa ghi chú, sự kiện và công việc.';
+
+  @override
+  String get wsfRoleDescCommenter =>
+      'Đọc mọi thứ và bình luận; không sửa nội dung.';
+
+  @override
+  String get wsfRoleDescViewer => 'Chỉ đọc.';
+
+  @override
+  String get wsfAbilityCommenterYes1 => 'Đọc mọi thứ và bình luận';
+
+  @override
+  String get wsfAbilityCommenterNo1 => 'Sửa nội dung';
+
+  @override
+  String get wsfAbilityViewerYes1 => 'Đọc ghi chú và lịch';
+
+  @override
+  String get wsfAbilityViewerNo1 => 'Bình luận hoặc sửa';
+
+  @override
+  String get wsfAbilityEditYes1 => 'Xem và sửa mọi ghi chú';
+
+  @override
+  String get wsfAbilityEditYes2 => 'Tạo sự kiện lịch, giao việc';
+
+  @override
+  String get wsfAbilityEditNo1 => 'Mời hay xóa thành viên';
 }

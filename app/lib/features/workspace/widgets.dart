@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -48,7 +49,7 @@ class WsAppBar extends StatelessWidget {
       child: Row(children: [
         Semantics(
           button: true,
-          label: icon == 'x' ? 'Đóng' : 'Quay lại',
+          label: icon == 'x' ? context.l10n.wsfClose : context.l10n.wsfBack,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onBack,

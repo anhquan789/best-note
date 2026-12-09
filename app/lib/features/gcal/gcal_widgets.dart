@@ -14,7 +14,7 @@ class GBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Semantics(
-      label: GcalStrings.gBadge,
+      label: context.gs.gBadge,
       excludeSemantics: true,
       child: Container(
         width: size,

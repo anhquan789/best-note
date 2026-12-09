@@ -10,4 +10,19 @@ extension RoleL10n on AppLocalizations {
         WorkspaceRole.commenter => roleNameCommenter,
         WorkspaceRole.viewer => roleNameViewer,
       };
+
+  String roleDescription(WorkspaceRole r) => switch (r) {
+        WorkspaceRole.owner => wsfRoleDescOwner,
+        WorkspaceRole.admin => wsfRoleDescAdmin,
+        WorkspaceRole.editor => wsfRoleDescEditor,
+        WorkspaceRole.commenter => wsfRoleDescCommenter,
+        WorkspaceRole.viewer => wsfRoleDescViewer,
+      };
+
+  /// (được làm, không được làm) — hiện trong thẻ lời mời.
+  (List<String>, List<String>) roleAbilities(WorkspaceRole r) => switch (r) {
+        WorkspaceRole.commenter => ([wsfAbilityCommenterYes1], [wsfAbilityCommenterNo1]),
+        WorkspaceRole.viewer => ([wsfAbilityViewerYes1], [wsfAbilityViewerNo1]),
+        _ => ([wsfAbilityEditYes1, wsfAbilityEditYes2], [wsfAbilityEditNo1]),
+      };
 }

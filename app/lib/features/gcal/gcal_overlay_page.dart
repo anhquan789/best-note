@@ -24,14 +24,14 @@ class GcalOverlayPage extends ConsumerWidget {
 
   Future<void> _refresh(BuildContext context, WidgetRef ref) async {
     if (ref.read(offlineProvider)) {
-      await showNeedNetworkSheet(context, verb: GcalStrings.refreshVerb);
+      await showNeedNetworkSheet(context, verb: context.gs.refreshVerb);
       return;
     }
     try {
       await ref.read(gcalProvider.notifier).refresh();
     } on GcalActionException {
       if (context.mounted) {
-        await showNeedNetworkSheet(context, verb: GcalStrings.refreshVerb);
+        await showNeedNetworkSheet(context, verb: context.gs.refreshVerb);
       }
     }
   }
@@ -73,19 +73,19 @@ class GcalOverlayPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: AppTokens.s3),
-              Text(_when(e, tz), style: ts(t.ink2, AppTokens.tBody)),
+              Text(_when(context, e, tz), style: ts(t.ink2, AppTokens.tBody)),
               if (e.location.isNotEmpty)
                 Text(e.location, style: ts(t.ink2, AppTokens.tBody)),
               if (cal != null) Text(cal.name, style: ts(t.ink3, AppTokens.tSm)),
               const SizedBox(height: AppTokens.s3),
-              const NoteBox(
+              NoteBox(
                 tone: NoteTone.info,
                 icon: 'lock',
-                text: GcalStrings.detailReadOnly,
+                text: context.gs.detailReadOnly,
               ),
               const SizedBox(height: AppTokens.s4),
               PillButton(
-                label: GcalStrings.close,
+                label: context.gs.close,
                 kind: BtnKind.tonal,
                 onTap: () => Navigator.of(ctx).pop(),
               ),
@@ -96,12 +96,12 @@ class GcalOverlayPage extends ConsumerWidget {
     });
   }
 
-  static String _when(ExternalEvent e, String tz) {
+  static String _when(BuildContext context, ExternalEvent e, String tz) {
     if (e.allDay) {
-      return '${GcalStrings.dayLabel(e.startUtc)} · ${GcalStrings.allDay}';
+      return '${context.gs.dayLabel(e.startUtc)} · ${context.gs.allDay}';
     }
     final a = wallTime(e.startUtc, tz), b = wallTime(e.endUtc, tz);
-    return '${GcalStrings.dayLabel(a)} · ${GcalStrings.hm(a)}–${GcalStrings.hm(b)}';
+    return '${context.gs.dayLabel(a)} · ${GcalStrings.hm(a)}–${GcalStrings.hm(b)}';
   }
 
   @override
@@ -122,7 +122,7 @@ class GcalOverlayPage extends ConsumerWidget {
     final days = <String, List<ExternalEvent>>{};
     for (final e in events) {
       final d = e.allDay ? e.startUtc : wallTime(e.startUtc, tz);
-      days.putIfAbsent(GcalStrings.dayLabel(d), () => []).add(e);
+      days.putIfAbsent(context.gs.dayLabel(d), () => []).add(e);
     }
 
     final List<Widget> body;
@@ -132,13 +132,13 @@ class GcalOverlayPage extends ConsumerWidget {
       body = [
         StateBlock(
           art: const ToneArt(icon: 'calendar', tone: NoteTone.neutral),
-          title: GcalStrings.overlayConnectTitle,
-          text: GcalStrings.overlayConnectText,
+          title: context.gs.overlayConnectTitle,
+          text: context.gs.overlayConnectText,
           actions: [
             KeyedSubtree(
               key: const Key('gcal-overlay-connect'),
               child: PillButton(
-                label: GcalStrings.connect,
+                label: context.gs.connect,
                 onTap: () => context.push('/settings/gcal'),
               ),
             ),
@@ -169,7 +169,7 @@ class GcalOverlayPage extends ConsumerWidget {
                       const SizedBox(width: AppTokens.s3),
                       Expanded(
                         child: Text(
-                          GcalStrings.staleBanner,
+                          context.gs.staleBanner,
                           style: ts(
                             t.warn,
                             AppTokens.tSm,
@@ -195,11 +195,11 @@ class GcalOverlayPage extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      GcalStrings.whoSees,
+                      context.gs.whoSees,
                       style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800),
                     ),
                     Text(
-                      GcalStrings.whoSeesText,
+                      context.gs.whoSeesText,
                       style: ts(t.ink2, AppTokens.tSm, h: 1.4),
                     ),
                   ],
@@ -216,30 +216,30 @@ class GcalOverlayPage extends ConsumerWidget {
           ),
           child: GcalSwitchRow(
             id: 'gcal-layer',
-            title: GcalStrings.layerTitle,
-            hint: GcalStrings.layerHint,
+            title: context.gs.layerTitle,
+            hint: context.gs.layerHint,
             value: s.layerVisible,
             onChanged: n.setLayerVisible,
           ),
         ),
         const SizedBox(height: AppTokens.s3),
         if (!s.layerVisible)
-          const NoteBox(
+          NoteBox(
             tone: NoteTone.neutral,
             icon: 'eye',
-            text: '${GcalStrings.layerOff}\n${GcalStrings.layerOffText}',
+            text: '${context.gs.layerOff}\n${context.gs.layerOffText}',
           )
         else if (isStale(s) && s.hideStale)
-          const NoteBox(
+          NoteBox(
             tone: NoteTone.neutral,
             icon: 'eye',
-            text: GcalStrings.staleHidden,
+            text: context.gs.staleHidden,
           )
         else if (events.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppTokens.s4),
             child: Text(
-              GcalStrings.emptyEvents,
+              context.gs.emptyEvents,
               textAlign: TextAlign.center,
               style: ts(t.ink3, AppTokens.tBody),
             ),
@@ -274,7 +274,7 @@ class GcalOverlayPage extends ConsumerWidget {
         KeyedSubtree(
           key: const Key('gcal-refresh'),
           child: PillButton(
-            label: GcalStrings.refresh,
+            label: context.gs.refresh,
             kind: BtnKind.tonal,
             leading: 'refresh',
             onTap: () => _refresh(context, ref),
@@ -284,7 +284,7 @@ class GcalOverlayPage extends ConsumerWidget {
         KeyedSubtree(
           key: const Key('gcal-manage'),
           child: PillButton(
-            label: GcalStrings.manage,
+            label: context.gs.manage,
             kind: BtnKind.text,
             onTap: () => context.push('/settings/gcal'),
           ),
@@ -294,8 +294,8 @@ class GcalOverlayPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
-        title: GcalStrings.overlayTitle,
-        backLabel: GcalStrings.back,
+        title: context.gs.overlayTitle,
+        backLabel: context.gs.back,
         fallbackRoute: '/calendar',
         children: [
           KeyedSubtree(
@@ -365,7 +365,7 @@ class _EventRow extends StatelessWidget {
                         h: 1.3,
                       ),
                     ),
-                    Text(_sub(), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+                    Text(_sub(context), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
                   ],
                 ),
               ),
@@ -378,9 +378,9 @@ class _EventRow extends StatelessWidget {
     );
   }
 
-  String _sub() {
+  String _sub(BuildContext context) {
     final when = event.allDay
-        ? GcalStrings.allDay
+        ? context.gs.allDay
         : '${GcalStrings.hm(wallTime(event.startUtc, tz))}–${GcalStrings.hm(wallTime(event.endUtc, tz))}';
     return calendar == null ? when : '$when · ${calendar!.name}';
   }

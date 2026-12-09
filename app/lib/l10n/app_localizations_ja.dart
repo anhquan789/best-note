@@ -8515,4 +8515,628 @@ class AppLocalizationsJa extends AppLocalizations {
   String syncConflictIntro(String title, int n) {
     return 'あなたとチームメイトが、どちらかがオフラインの間に「$title」を編集しました。失われた文字はありません。重複している$nか所のマージ方法を選ぶだけです。';
   }
+
+  @override
+  String get gcalSettingsTitle => 'Googleカレンダー';
+
+  @override
+  String get gcalBack => '戻る';
+
+  @override
+  String get gcalReadOnlyChip => '読み取り専用';
+
+  @override
+  String get gcalUnavailableTitle => 'Googleカレンダーはまだ利用できません';
+
+  @override
+  String get gcalUnavailableText =>
+      'この機能はこのバージョンではまだ利用できません。ワークスペースのカレンダーとノートは通常どおり使えます。';
+
+  @override
+  String get gcalBack2 => '設定に戻る';
+
+  @override
+  String get gcalIntroTitle => 'アプリ内でGoogleカレンダーを表示';
+
+  @override
+  String get gcalIntroText =>
+      '今お使いのカレンダーはそのまま。Googleの予定はワークスペースのカレンダーの隣に表示され、あなただけが見られます。';
+
+  @override
+  String get gcalOneWay => '一方向：予定はGoogleからアプリへ流れ、逆には流れません。';
+
+  @override
+  String get gcalStepsHead => '3ステップ、タップは1回';
+
+  @override
+  String get gcalStep1Title => 'Googleのページで同意';
+
+  @override
+  String get gcalStep1Text => '求められる権限が正確に表示されます：カレンダーの閲覧のみ。';
+
+  @override
+  String get gcalStep2Title => 'アプリはカレンダーを読み取るだけ';
+
+  @override
+  String get gcalStep2Text => 'Google上の予定を編集・削除・作成することはありません。';
+
+  @override
+  String get gcalStep3Title => '表示するカレンダーを選択';
+
+  @override
+  String get gcalStep3Text => 'カレンダー上のGoogleレイヤーはいつでもオン・オフできます。';
+
+  @override
+  String get gcalWillHead => 'アプリができること';
+
+  @override
+  String get gcalWill1 => '予定の名前・時間・場所を表示';
+
+  @override
+  String get gcalWill2 => 'あなただけに表示';
+
+  @override
+  String get gcalWillNotHead => 'アプリがしないこと';
+
+  @override
+  String get gcalWillNot1 => 'Googleの予定の編集・削除・作成';
+
+  @override
+  String get gcalWillNot2 => 'チームメイトにカレンダーを見せる';
+
+  @override
+  String gcalScopeNote(String scope) {
+    return '要求する権限：カレンダーの読み取りのみ · $scope';
+  }
+
+  @override
+  String get gcalContinueGoogle => 'Googleへ進む';
+
+  @override
+  String get gcalLater => 'あとで';
+
+  @override
+  String get gcalNeedNetConnect => '接続するにはネットワークが必要です。';
+
+  @override
+  String get gcalNeedNetReconnect => '再接続するにはネットワークが必要です。';
+
+  @override
+  String get gcalConnectFailed => '接続できませんでした。ネットワークを確認してもう一度お試しください。';
+
+  @override
+  String get gcalCancelledTitle => 'Googleカレンダーは未接続です';
+
+  @override
+  String get gcalCancelledText =>
+      'Googleの画面でキャンセルしたため、接続は作成されていません。カレンダーに変更はありません。';
+
+  @override
+  String get gcalRetry => 'もう一度試す';
+
+  @override
+  String get gcalBlockedTitle => 'このアカウントは接続できません';
+
+  @override
+  String get gcalBlockedText =>
+      '組織のGoogle管理者がこのアプリをブロックしています。アプリやあなたの問題ではありません。';
+
+  @override
+  String get gcalBlockedHint => '別の個人用Googleアカウントを試すか、組織の管理者にアプリの許可を依頼してください。';
+
+  @override
+  String get gcalOtherAccount => '別のアカウントを使う';
+
+  @override
+  String get gcalConnectedTitle => 'Googleアカウントを接続しました';
+
+  @override
+  String get gcalPickHead => '表示するカレンダーを選択';
+
+  @override
+  String get gcalPickHint => 'この選択はカレンダーでいつでも変更できます。';
+
+  @override
+  String get gcalOnlyMe => 'これらのカレンダーはあなただけが見られます。チームメイトも管理者も見られません。';
+
+  @override
+  String get gcalViewOnCalendar => 'カレンダーで見る';
+
+  @override
+  String get gcalDisconnectLink => 'Googleカレンダーの接続を解除';
+
+  @override
+  String gcalSelectedCount(int n, int total) {
+    return '$n/$total件のカレンダーを表示中';
+  }
+
+  @override
+  String get gcalErrorScreenTitle => 'Googleカレンダーの接続に問題があります';
+
+  @override
+  String get gcalErrorTitleExpired => '接続の有効期限が切れました';
+
+  @override
+  String get gcalErrorTitleRevoked => 'アクセス権が取り消されました';
+
+  @override
+  String get gcalErrorTitleOther => 'Googleで問題が発生しています';
+
+  @override
+  String get gcalErrorTextExpired =>
+      'Googleが再度の同意を求めています。読み込み済みの予定は残っていますが、古い可能性があります。';
+
+  @override
+  String get gcalErrorTextRevoked =>
+      'あなたまたはGoogleがアプリの権限を取り消しました。再接続するとGoogleカレンダーを引き続き表示できます。';
+
+  @override
+  String get gcalErrorTextOther =>
+      '今はGoogleカレンダーを読み込めません。読み込み済みの予定は残っていますが、古い可能性があります。';
+
+  @override
+  String get gcalWorkspaceOk =>
+      'ワークスペースのカレンダーとノートは通常どおり使えます。この問題はGoogleカレンダーのレイヤーにのみ影響します。';
+
+  @override
+  String get gcalHideStale => '古い可能性のあるGoogleの予定を隠す';
+
+  @override
+  String get gcalHideStaleHint => 'または今のように薄く表示し、警告マークを付けます。';
+
+  @override
+  String get gcalToCalendar => 'カレンダーに戻る';
+
+  @override
+  String get gcalReconnect => '再接続';
+
+  @override
+  String get gcalReconnectHint =>
+      'Googleに移動して、カレンダー読み取り権限に再度同意します。選択済みのカレンダーはそのままです。';
+
+  @override
+  String get gcalDropIt => '使わない — 接続を解除';
+
+  @override
+  String get gcalReconnectFailed => '再接続できませんでした。以前のデータは残っています。';
+
+  @override
+  String get gcalDisconnectTitle => 'Googleカレンダーの接続を解除';
+
+  @override
+  String get gcalNotConnected => 'Googleカレンダーは未接続です';
+
+  @override
+  String get gcalNotConnectedText => '解除するものはありません。設定からいつでも再接続できます。';
+
+  @override
+  String gcalConnectedSince(int d, int m, int y) {
+    return '$y/$m/$dから接続 · 読み取り専用';
+  }
+
+  @override
+  String get gcalWhenHead => '接続を解除すると';
+
+  @override
+  String get gcalCons1Title => 'アプリがGoogleから得た権限を返上します';
+
+  @override
+  String get gcalCons1Text => 'トークンが削除され、アプリはカレンダーを読み取れなくなります。';
+
+  @override
+  String get gcalCons2Title => '保存済みのGoogleカレンダーのデータを削除します';
+
+  @override
+  String get gcalCons2Text => 'この端末とアプリのサーバーから削除されます。';
+
+  @override
+  String get gcalCons3Title => 'Googleカレンダーのレイヤーがカレンダーからなくなります';
+
+  @override
+  String get gcalCons3Text => 'Googleの予定はワークスペースのカレンダーの隣に表示されなくなります。';
+
+  @override
+  String get gcalCons4Title => '変わらないもの：Google上のカレンダーとチームのカレンダー';
+
+  @override
+  String get gcalCons4Text => '削除される予定はありません。';
+
+  @override
+  String get gcalOfflineNote =>
+      'オフライン — この端末のデータはすぐ削除され、Google側の権限取り消しはオンライン時に行われます。';
+
+  @override
+  String get gcalKeep => '接続を維持';
+
+  @override
+  String get gcalConfirmTitle => 'Googleカレンダーの接続を解除しますか？';
+
+  @override
+  String get gcalConfirmText =>
+      'アプリは権限を返上し、この端末とサーバーのGoogleカレンダーのデータを削除します。Google上のカレンダーには影響しません。';
+
+  @override
+  String get gcalCancel => 'キャンセル';
+
+  @override
+  String get gcalConfirmDisconnect => '接続を解除';
+
+  @override
+  String get gcalDisconnectedToast => 'Googleカレンダーの接続を解除しました';
+
+  @override
+  String get gcalRevokePendingToast =>
+      'この端末のデータを削除しました。Google側の権限取り消しはオンライン時に行われます。';
+
+  @override
+  String get gcalOverlayTitle => 'Googleレイヤー付きカレンダー';
+
+  @override
+  String get gcalWhoSees => 'あなたのGoogleカレンダーを見られるのは誰？';
+
+  @override
+  String get gcalWhoSeesText => 'あなただけです。チームメイトも管理者も見られません。';
+
+  @override
+  String get gcalLayerTitle => 'カレンダーにGoogleレイヤーを表示';
+
+  @override
+  String get gcalLayerHint => 'この端末のみ、あなたのアカウント用';
+
+  @override
+  String get gcalLayerOff => 'Googleレイヤーはオフです';
+
+  @override
+  String get gcalLayerOffText => '上でオンに戻すと、ワークスペースのカレンダーの隣にGoogleの予定が表示されます。';
+
+  @override
+  String get gcalRefresh => '更新';
+
+  @override
+  String get gcalRefreshVerb => 'Googleカレンダーを更新';
+
+  @override
+  String get gcalManage => '接続を管理';
+
+  @override
+  String get gcalEmptyEvents => '今後のGoogleの予定はありません';
+
+  @override
+  String get gcalStaleBanner => 'Googleの予定は古い可能性があります。タップして問題を確認。';
+
+  @override
+  String get gcalStaleHidden => '古い可能性のあるGoogleの予定を隠しています。';
+
+  @override
+  String get gcalOverlayConnectTitle => 'Googleカレンダーは未接続です';
+
+  @override
+  String get gcalOverlayConnectText =>
+      '接続すると、ワークスペースのカレンダーの隣にGoogleの予定が表示されます。読み取り専用で、あなただけが見られます。';
+
+  @override
+  String get gcalConnect => 'Googleカレンダーを接続';
+
+  @override
+  String get gcalDetailReadOnly =>
+      '読み取り専用 — この予定はGoogleカレンダーのもので、ここでは編集・削除できません。';
+
+  @override
+  String get gcalClose => '閉じる';
+
+  @override
+  String get gcalAllDay => '終日';
+
+  @override
+  String get gcalWd1 => '月曜日';
+
+  @override
+  String get gcalWd2 => '火曜日';
+
+  @override
+  String get gcalWd3 => '水曜日';
+
+  @override
+  String get gcalWd4 => '木曜日';
+
+  @override
+  String get gcalWd5 => '金曜日';
+
+  @override
+  String get gcalWd6 => '土曜日';
+
+  @override
+  String get gcalWd7 => '日曜日';
+
+  @override
+  String gcalDayLabel(String wd, int d, int m) {
+    return '$m/$d（$wd）';
+  }
+
+  @override
+  String get wsfColorTeal => 'ティール';
+
+  @override
+  String get wsfColorBlue => 'ブルー';
+
+  @override
+  String get wsfColorPurple => 'パープル';
+
+  @override
+  String get wsfColorPink => 'ピンク';
+
+  @override
+  String get wsfColorOrange => 'オレンジ';
+
+  @override
+  String get wsfColorYellow => 'イエロー';
+
+  @override
+  String get wsfColorGreen => 'グリーン';
+
+  @override
+  String get wsfColorGray => 'グレー';
+
+  @override
+  String get wsfIconInitial => 'イニシャル';
+
+  @override
+  String get wsfIconGroup => 'グループ';
+
+  @override
+  String get wsfIconNotes => 'ノート';
+
+  @override
+  String get wsfIconCalendar => 'カレンダー';
+
+  @override
+  String get wsfIconStar => 'スター';
+
+  @override
+  String get wsfIconFolder => 'フォルダ';
+
+  @override
+  String get wsfIconGlobe => '地球';
+
+  @override
+  String get wsfIconSparkle => 'きらきら';
+
+  @override
+  String get wsfIconFlag => '旗';
+
+  @override
+  String wsfNameTooLong(int max, int over) {
+    return '名前は最大$max文字です（$over文字超過）';
+  }
+
+  @override
+  String get wsfNameRequired => 'ワークスペース名を入力してください';
+
+  @override
+  String get wsfNeedNetAction => 'この操作にはネットワークが必要です';
+
+  @override
+  String get wsfPlanLimitReached => '現在のプランの上限に達しました';
+
+  @override
+  String get wsfCreateTitle => 'ワークスペースを作成';
+
+  @override
+  String get wsfCreateNeedNet => '新しいワークスペースを作成するにはネットワークが必要です';
+
+  @override
+  String get wsfCreateLimitText => '現在のプランの上限に達しました。アップグレードすると追加で作成できます。';
+
+  @override
+  String get wsfCreating => '作成中…';
+
+  @override
+  String get wsfPreview => 'プレビュー';
+
+  @override
+  String get wsfPreviewDefaultName => 'チーム名';
+
+  @override
+  String get wsfPreviewHint => 'ノート一覧の上部バーはこのように表示されます';
+
+  @override
+  String get wsfNameLabel => 'ワークスペース名';
+
+  @override
+  String get wsfNameHint => '例：花梅スタジオ';
+
+  @override
+  String get wsfRetry => 'もう一度試す';
+
+  @override
+  String get wsfColorLabel => '色';
+
+  @override
+  String get wsfIconLabel => 'アイコン';
+
+  @override
+  String get wsfOwnerNote => 'あなたがオーナーになります。名前と色は設定でいつでも変更できます。';
+
+  @override
+  String get wsfReadyText => 'ワークスペースは空で準備完了です。あなたがオーナーです。';
+
+  @override
+  String get wsfInviteFirst => '最初のメンバーを招待';
+
+  @override
+  String get wsfInviteFirstText => 'ZaloやLINEでリンクを送るのは数秒で済みます。';
+
+  @override
+  String get wsfInviteMembers => 'メンバーを招待';
+
+  @override
+  String get wsfSkipToNotes => 'あとでノートへ';
+
+  @override
+  String get wsfInviteLoadFail => '招待を読み込めませんでした';
+
+  @override
+  String get wsfGenericError => 'エラーが発生しました。後でもう一度お試しください。';
+
+  @override
+  String get wsfBackToMyList => '自分のリストに戻る';
+
+  @override
+  String get wsfJoinTitle => '参加の招待';
+
+  @override
+  String get wsfJoinNeedNet => '参加するにはネットワークが必要です';
+
+  @override
+  String get wsfInviteLoading => '招待を読み込み中';
+
+  @override
+  String wsfAskedName(String name) {
+    return '$nameにメッセージを送りました';
+  }
+
+  @override
+  String get wsfInviteNotFound => '招待が見つかりません';
+
+  @override
+  String get wsfInviteNotFoundText => 'このリンクは正しくないか削除されています。送ってくれた人に確認してください。';
+
+  @override
+  String get wsfInviteExpired => 'リンクの有効期限が切れました';
+
+  @override
+  String wsfInviteExpiredText(String name) {
+    return 'この招待リンクは2日前に期限切れになりました。$nameに新しいリンクを依頼してください。';
+  }
+
+  @override
+  String wsfAskNewLink(String name) {
+    return '$nameに新しいリンクを依頼';
+  }
+
+  @override
+  String get wsfInviteRevoked => 'リンクは無効になりました';
+
+  @override
+  String get wsfInviteRevokedText => '管理者がこのリンクを取り消しました。これでは参加できません。';
+
+  @override
+  String wsfAskNewInvite(String name) {
+    return '$nameに新しい招待を依頼';
+  }
+
+  @override
+  String wsfAlreadyMember(String name) {
+    return 'すでに$nameのメンバーです';
+  }
+
+  @override
+  String wsfAlreadyMemberText(String role) {
+    return '現在のロール：$role。この招待はもう必要ありません。';
+  }
+
+  @override
+  String get wsfOpenNotes => 'ノートを開く';
+
+  @override
+  String get wsfWrongAccount => 'この招待は別のアカウント宛てです';
+
+  @override
+  String wsfWrongAccountText(String sent, String current) {
+    return '招待は$sent宛てですが、現在は$currentでログインしています。正しいアカウントでログインしてください。';
+  }
+
+  @override
+  String get wsfSwitchAccount => 'アカウントを切り替え';
+
+  @override
+  String get wsfContinueGoogle => 'Googleで続行';
+
+  @override
+  String get wsfContinueApple => 'Appleで続行';
+
+  @override
+  String get wsfAfterLogin => 'ログイン後、この招待に戻ります。';
+
+  @override
+  String wsfSlideToJoinName(String name) {
+    return 'スライドして$nameに参加';
+  }
+
+  @override
+  String get wsfSlideAltHint => 'スライドの代わりに丸いボタンをタップすることもできます。';
+
+  @override
+  String get wsfStepSignIn => '1 · ログイン';
+
+  @override
+  String wsfWelcomeTo(String name) {
+    return '$nameへようこそ！';
+  }
+
+  @override
+  String wsfJoinedText(String role, String inviter) {
+    return 'あなたは$roleです。$inviterに参加を通知しました。';
+  }
+
+  @override
+  String wsfInvitedYou(String inviter) {
+    return '$inviterがあなたを招待しました';
+  }
+
+  @override
+  String wsfMemberCount(int n) {
+    return 'メンバー$n人';
+  }
+
+  @override
+  String get wsfJoinAsRole => '参加時のロール';
+
+  @override
+  String get wsfLinkValid6 => 'リンクはあと6日間有効です';
+
+  @override
+  String get wsfSlideOrTap => 'スライドまたはタップして参加';
+
+  @override
+  String get wsfClose => '閉じる';
+
+  @override
+  String get wsfBack => '戻る';
+
+  @override
+  String get wsfRoleDescOwner => 'すべてを管理：メンバー、プラン、ワークスペースの削除、オーナー権限の移譲。';
+
+  @override
+  String get wsfRoleDescAdmin => 'メンバーと共通設定を管理。ワークスペースは削除できません。';
+
+  @override
+  String get wsfRoleDescEditor => 'ノート、予定、タスクを作成・編集・削除できます。';
+
+  @override
+  String get wsfRoleDescCommenter => 'すべて閲覧しコメントできます。内容は編集できません。';
+
+  @override
+  String get wsfRoleDescViewer => '閲覧のみ。';
+
+  @override
+  String get wsfAbilityCommenterYes1 => 'すべて閲覧しコメント';
+
+  @override
+  String get wsfAbilityCommenterNo1 => '内容の編集';
+
+  @override
+  String get wsfAbilityViewerYes1 => 'ノートとカレンダーを閲覧';
+
+  @override
+  String get wsfAbilityViewerNo1 => 'コメントや編集';
+
+  @override
+  String get wsfAbilityEditYes1 => 'すべてのノートを閲覧・編集';
+
+  @override
+  String get wsfAbilityEditYes2 => '予定の作成、タスクの割り当て';
+
+  @override
+  String get wsfAbilityEditNo1 => 'メンバーの招待・削除';
 }
