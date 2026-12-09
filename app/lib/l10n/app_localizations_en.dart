@@ -9169,4 +9169,666 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'You and a teammate both edited “$title” while one of you was offline. Nothing is lost — just choose how to merge the $_temp0.';
   }
+
+  @override
+  String get gcalSettingsTitle => 'Google Calendar';
+
+  @override
+  String get gcalBack => 'Back';
+
+  @override
+  String get gcalReadOnlyChip => 'Read-only';
+
+  @override
+  String get gcalUnavailableTitle => 'Google Calendar isn\'t available yet';
+
+  @override
+  String get gcalUnavailableText =>
+      'This feature isn\'t available in this version. Your workspace calendar and notes work as usual.';
+
+  @override
+  String get gcalBack2 => 'Back to Settings';
+
+  @override
+  String get gcalIntroTitle => 'See Google Calendar right in the app';
+
+  @override
+  String get gcalIntroText =>
+      'Keep the calendar you already use. Google events appear next to your workspace calendar, and only you can see them.';
+
+  @override
+  String get gcalOneWay =>
+      'One way: events flow from Google to the app, never back.';
+
+  @override
+  String get gcalStepsHead => '3 steps, one tap';
+
+  @override
+  String get gcalStep1Title => 'Agree on Google\'s page';
+
+  @override
+  String get gcalStep1Text =>
+      'You\'ll see exactly what\'s requested: view-only access to your calendar.';
+
+  @override
+  String get gcalStep2Title => 'The app only reads your calendar';
+
+  @override
+  String get gcalStep2Text =>
+      'It never edits, deletes or creates events on Google.';
+
+  @override
+  String get gcalStep3Title => 'Choose which calendars to show';
+
+  @override
+  String get gcalStep3Text =>
+      'Turn the Google layer on or off in Calendar any time.';
+
+  @override
+  String get gcalWillHead => 'The app will';
+
+  @override
+  String get gcalWill1 => 'See event names, times and places';
+
+  @override
+  String get gcalWill2 => 'Show them only to you';
+
+  @override
+  String get gcalWillNotHead => 'The app won\'t';
+
+  @override
+  String get gcalWillNot1 => 'Edit, delete or create Google events';
+
+  @override
+  String get gcalWillNot2 => 'Show your calendar to teammates';
+
+  @override
+  String gcalScopeNote(String scope) {
+    return 'Permission requested: read-only calendar access · $scope';
+  }
+
+  @override
+  String get gcalContinueGoogle => 'Continue to Google';
+
+  @override
+  String get gcalLater => 'Later';
+
+  @override
+  String get gcalNeedNetConnect => 'You need a network connection to connect.';
+
+  @override
+  String get gcalNeedNetReconnect =>
+      'You need a network connection to reconnect.';
+
+  @override
+  String get gcalConnectFailed =>
+      'Couldn\'t connect. Check your network and try again.';
+
+  @override
+  String get gcalCancelledTitle => 'Google Calendar isn\'t connected';
+
+  @override
+  String get gcalCancelledText =>
+      'You cancelled on Google\'s screen, so no connection was made. Nothing changed in your calendar.';
+
+  @override
+  String get gcalRetry => 'Try again';
+
+  @override
+  String get gcalBlockedTitle => 'This account isn\'t allowed to connect';
+
+  @override
+  String get gcalBlockedText =>
+      'Your organization\'s Google admin has blocked this app. It\'s not a fault of the app or of you.';
+
+  @override
+  String get gcalBlockedHint =>
+      'Try another personal Google account, or ask your organization\'s admin to allow the app.';
+
+  @override
+  String get gcalOtherAccount => 'Use another account';
+
+  @override
+  String get gcalConnectedTitle => 'Google account connected';
+
+  @override
+  String get gcalPickHead => 'Choose which calendars to show';
+
+  @override
+  String get gcalPickHint => 'You can change this any time in Calendar.';
+
+  @override
+  String get gcalOnlyMe =>
+      'Only you can see these calendars — not your teammates, not even admins.';
+
+  @override
+  String get gcalViewOnCalendar => 'View in Calendar';
+
+  @override
+  String get gcalDisconnectLink => 'Disconnect Google Calendar';
+
+  @override
+  String gcalSelectedCount(int n, int total) {
+    return 'Showing $n/$total calendars';
+  }
+
+  @override
+  String get gcalErrorScreenTitle => 'Google Calendar connection problem';
+
+  @override
+  String get gcalErrorTitleExpired => 'The connection has expired';
+
+  @override
+  String get gcalErrorTitleRevoked => 'Access has been revoked';
+
+  @override
+  String get gcalErrorTitleOther => 'Google is having a problem';
+
+  @override
+  String get gcalErrorTextExpired =>
+      'Google needs you to agree again. Events already loaded are still here but may be out of date.';
+
+  @override
+  String get gcalErrorTextRevoked =>
+      'You or Google revoked the app\'s access. Reconnect to keep seeing Google Calendar.';
+
+  @override
+  String get gcalErrorTextOther =>
+      'Couldn\'t load Google Calendar right now. Events already loaded are still here but may be out of date.';
+
+  @override
+  String get gcalWorkspaceOk =>
+      'Your workspace calendar and notes work as usual. This problem only affects the Google Calendar layer.';
+
+  @override
+  String get gcalHideStale => 'Hide Google events that may be out of date';
+
+  @override
+  String get gcalHideStaleHint =>
+      'Or leave them dimmed as now, with a warning mark.';
+
+  @override
+  String get gcalToCalendar => 'Back to Calendar';
+
+  @override
+  String get gcalReconnect => 'Reconnect';
+
+  @override
+  String get gcalReconnectHint =>
+      'You\'ll go to Google to agree again to read-only calendar access. Your selected calendars are kept.';
+
+  @override
+  String get gcalDropIt => 'Stop using it — disconnect';
+
+  @override
+  String get gcalReconnectFailed =>
+      'Couldn\'t reconnect. Your earlier data is still here.';
+
+  @override
+  String get gcalDisconnectTitle => 'Disconnect Google Calendar';
+
+  @override
+  String get gcalNotConnected => 'Google Calendar isn\'t connected';
+
+  @override
+  String get gcalNotConnectedText =>
+      'Nothing to disconnect. You can connect again any time in Settings.';
+
+  @override
+  String gcalConnectedSince(int d, int m, int y) {
+    return 'Connected since $d/$m/$y · read-only';
+  }
+
+  @override
+  String get gcalWhenHead => 'When you disconnect';
+
+  @override
+  String get gcalCons1Title =>
+      'The app gives back the access it got from Google';
+
+  @override
+  String get gcalCons1Text =>
+      'The token is deleted; the app can no longer read your calendar.';
+
+  @override
+  String get gcalCons2Title => 'Saved Google Calendar data is deleted';
+
+  @override
+  String get gcalCons2Text => 'On this device and on the app\'s server.';
+
+  @override
+  String get gcalCons3Title =>
+      'The Google Calendar layer disappears from Calendar';
+
+  @override
+  String get gcalCons3Text =>
+      'Google events no longer show next to the workspace calendar.';
+
+  @override
+  String get gcalCons4Title =>
+      'Unchanged: your calendar on Google and your team\'s calendar';
+
+  @override
+  String get gcalCons4Text => 'No events are deleted.';
+
+  @override
+  String get gcalOfflineNote =>
+      'Offline — data on this device is deleted now, access is revoked at Google when you\'re online.';
+
+  @override
+  String get gcalKeep => 'Keep connected';
+
+  @override
+  String get gcalConfirmTitle => 'Disconnect Google Calendar?';
+
+  @override
+  String get gcalConfirmText =>
+      'The app will give back its access and delete Google Calendar data on this device and the server. Your calendar on Google isn\'t affected.';
+
+  @override
+  String get gcalCancel => 'Cancel';
+
+  @override
+  String get gcalConfirmDisconnect => 'Disconnect';
+
+  @override
+  String get gcalDisconnectedToast => 'Google Calendar disconnected';
+
+  @override
+  String get gcalRevokePendingToast =>
+      'Data on this device deleted. Access will be revoked at Google when you\'re online.';
+
+  @override
+  String get gcalOverlayTitle => 'Calendar with Google layer';
+
+  @override
+  String get gcalWhoSees => 'Who can see your Google calendar?';
+
+  @override
+  String get gcalWhoSeesText => 'Only you. Teammates and admins can\'t see it.';
+
+  @override
+  String get gcalLayerTitle => 'Show Google layer on Calendar';
+
+  @override
+  String get gcalLayerHint => 'Only on this device, for your account';
+
+  @override
+  String get gcalLayerOff => 'The Google layer is off';
+
+  @override
+  String get gcalLayerOffText =>
+      'Turn it back on above to see Google events next to the workspace calendar.';
+
+  @override
+  String get gcalRefresh => 'Refresh';
+
+  @override
+  String get gcalRefreshVerb => 'refresh Google Calendar';
+
+  @override
+  String get gcalManage => 'Manage connection';
+
+  @override
+  String get gcalEmptyEvents => 'No upcoming Google events';
+
+  @override
+  String get gcalStaleBanner =>
+      'Google events may be out of date. Tap to see the problem.';
+
+  @override
+  String get gcalStaleHidden => 'Hiding Google events that may be out of date.';
+
+  @override
+  String get gcalOverlayConnectTitle => 'Google Calendar isn\'t connected';
+
+  @override
+  String get gcalOverlayConnectText =>
+      'Connect to see Google events next to your workspace calendar. Read-only, and only you see them.';
+
+  @override
+  String get gcalConnect => 'Connect Google Calendar';
+
+  @override
+  String get gcalDetailReadOnly =>
+      'Read-only — this event belongs to Google Calendar and can\'t be edited or deleted here.';
+
+  @override
+  String get gcalClose => 'Close';
+
+  @override
+  String get gcalAllDay => 'All day';
+
+  @override
+  String get gcalWd1 => 'Monday';
+
+  @override
+  String get gcalWd2 => 'Tuesday';
+
+  @override
+  String get gcalWd3 => 'Wednesday';
+
+  @override
+  String get gcalWd4 => 'Thursday';
+
+  @override
+  String get gcalWd5 => 'Friday';
+
+  @override
+  String get gcalWd6 => 'Saturday';
+
+  @override
+  String get gcalWd7 => 'Sunday';
+
+  @override
+  String gcalDayLabel(String wd, int d, int m) {
+    return '$wd, $d/$m';
+  }
+
+  @override
+  String get wsfColorTeal => 'Teal';
+
+  @override
+  String get wsfColorBlue => 'Blue';
+
+  @override
+  String get wsfColorPurple => 'Purple';
+
+  @override
+  String get wsfColorPink => 'Pink';
+
+  @override
+  String get wsfColorOrange => 'Orange';
+
+  @override
+  String get wsfColorYellow => 'Yellow';
+
+  @override
+  String get wsfColorGreen => 'Green';
+
+  @override
+  String get wsfColorGray => 'Gray';
+
+  @override
+  String get wsfIconInitial => 'Initial';
+
+  @override
+  String get wsfIconGroup => 'Group';
+
+  @override
+  String get wsfIconNotes => 'Notes';
+
+  @override
+  String get wsfIconCalendar => 'Calendar';
+
+  @override
+  String get wsfIconStar => 'Star';
+
+  @override
+  String get wsfIconFolder => 'Folder';
+
+  @override
+  String get wsfIconGlobe => 'Globe';
+
+  @override
+  String get wsfIconSparkle => 'Sparkle';
+
+  @override
+  String get wsfIconFlag => 'Flag';
+
+  @override
+  String wsfNameTooLong(int max, int over) {
+    return 'Name can be at most $max characters, $over over';
+  }
+
+  @override
+  String get wsfNameRequired => 'Enter a workspace name';
+
+  @override
+  String get wsfNeedNetAction => 'You need a network connection to do this';
+
+  @override
+  String get wsfPlanLimitReached => 'You\'ve reached your plan\'s limit';
+
+  @override
+  String get wsfCreateTitle => 'Create workspace';
+
+  @override
+  String get wsfCreateNeedNet =>
+      'You need a network connection to create a new workspace';
+
+  @override
+  String get wsfCreateLimitText =>
+      'Your plan\'s limit is reached. Upgrade to create more.';
+
+  @override
+  String get wsfCreating => 'Creating…';
+
+  @override
+  String get wsfPreview => 'Preview';
+
+  @override
+  String get wsfPreviewDefaultName => 'Your team name';
+
+  @override
+  String get wsfPreviewHint =>
+      'The top bar of the note list will look like this';
+
+  @override
+  String get wsfNameLabel => 'Workspace name';
+
+  @override
+  String get wsfNameHint => 'e.g. Hoa Mai Studio';
+
+  @override
+  String get wsfRetry => 'Try again';
+
+  @override
+  String get wsfColorLabel => 'Color';
+
+  @override
+  String get wsfIconLabel => 'Icon';
+
+  @override
+  String get wsfOwnerNote =>
+      'You\'ll be the Owner. You can change the name and color any time in Settings.';
+
+  @override
+  String get wsfReadyText =>
+      'Your workspace is empty and ready. You\'re the Owner.';
+
+  @override
+  String get wsfInviteFirst => 'Invite your first person';
+
+  @override
+  String get wsfInviteFirstText =>
+      'Sending a link by Zalo or LINE takes a few seconds.';
+
+  @override
+  String get wsfInviteMembers => 'Invite members';
+
+  @override
+  String get wsfSkipToNotes => 'Later, go to notes';
+
+  @override
+  String get wsfInviteLoadFail => 'Couldn\'t load the invitation';
+
+  @override
+  String get wsfGenericError => 'Something went wrong. Try again later.';
+
+  @override
+  String get wsfBackToMyList => 'Back to my list';
+
+  @override
+  String get wsfJoinTitle => 'Invitation to join';
+
+  @override
+  String get wsfJoinNeedNet => 'You need a network connection to join';
+
+  @override
+  String get wsfInviteLoading => 'Loading the invitation';
+
+  @override
+  String wsfAskedName(String name) {
+    return 'Messaged $name';
+  }
+
+  @override
+  String get wsfInviteNotFound => 'Invitation not found';
+
+  @override
+  String get wsfInviteNotFoundText =>
+      'This link is wrong or was deleted. Check with the person who sent it to you.';
+
+  @override
+  String get wsfInviteExpired => 'The link has expired';
+
+  @override
+  String wsfInviteExpiredText(String name) {
+    return 'This invite link expired 2 days ago. Ask $name for a new link.';
+  }
+
+  @override
+  String wsfAskNewLink(String name) {
+    return 'Message $name for a new link';
+  }
+
+  @override
+  String get wsfInviteRevoked => 'The link is no longer valid';
+
+  @override
+  String get wsfInviteRevokedText =>
+      'An admin revoked this link. You can\'t join with it.';
+
+  @override
+  String wsfAskNewInvite(String name) {
+    return 'Message $name for a new invitation';
+  }
+
+  @override
+  String wsfAlreadyMember(String name) {
+    return 'You\'re already in $name';
+  }
+
+  @override
+  String wsfAlreadyMemberText(String role) {
+    return 'Your current role: $role. You don\'t need this invitation anymore.';
+  }
+
+  @override
+  String get wsfOpenNotes => 'Open notes';
+
+  @override
+  String get wsfWrongAccount => 'This invitation is for another account';
+
+  @override
+  String wsfWrongAccountText(String sent, String current) {
+    return 'The invitation was sent to $sent, but you\'re signed in as $current. Sign in with the right account.';
+  }
+
+  @override
+  String get wsfSwitchAccount => 'Switch account';
+
+  @override
+  String get wsfContinueGoogle => 'Continue with Google';
+
+  @override
+  String get wsfContinueApple => 'Continue with Apple';
+
+  @override
+  String get wsfAfterLogin =>
+      'After signing in, you\'ll come right back to this invitation.';
+
+  @override
+  String wsfSlideToJoinName(String name) {
+    return 'Slide to join $name';
+  }
+
+  @override
+  String get wsfSlideAltHint =>
+      'You can tap the round button instead of sliding.';
+
+  @override
+  String get wsfStepSignIn => '1 · Sign in';
+
+  @override
+  String wsfWelcomeTo(String name) {
+    return 'Welcome to $name!';
+  }
+
+  @override
+  String wsfJoinedText(String role, String inviter) {
+    return 'You\'re $role. $inviter has been told you joined.';
+  }
+
+  @override
+  String wsfInvitedYou(String inviter) {
+    return '$inviter invited you';
+  }
+
+  @override
+  String wsfMemberCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wsfJoinAsRole => 'YOU\'LL JOIN AS';
+
+  @override
+  String get wsfLinkValid6 => 'The link is valid for 6 more days';
+
+  @override
+  String get wsfSlideOrTap => 'Slide or tap to join';
+
+  @override
+  String get wsfClose => 'Close';
+
+  @override
+  String get wsfBack => 'Back';
+
+  @override
+  String get wsfRoleDescOwner =>
+      'Manages everything: members, plan, deleting the workspace, transferring ownership.';
+
+  @override
+  String get wsfRoleDescAdmin =>
+      'Manages members and shared settings; can\'t delete the workspace.';
+
+  @override
+  String get wsfRoleDescEditor =>
+      'Creates, edits and deletes notes, events and tasks.';
+
+  @override
+  String get wsfRoleDescCommenter =>
+      'Reads everything and comments; can\'t edit content.';
+
+  @override
+  String get wsfRoleDescViewer => 'Read-only.';
+
+  @override
+  String get wsfAbilityCommenterYes1 => 'Read everything and comment';
+
+  @override
+  String get wsfAbilityCommenterNo1 => 'Edit content';
+
+  @override
+  String get wsfAbilityViewerYes1 => 'Read notes and calendar';
+
+  @override
+  String get wsfAbilityViewerNo1 => 'Comment or edit';
+
+  @override
+  String get wsfAbilityEditYes1 => 'View and edit every note';
+
+  @override
+  String get wsfAbilityEditYes2 => 'Create calendar events, assign tasks';
+
+  @override
+  String get wsfAbilityEditNo1 => 'Invite or remove members';
 }

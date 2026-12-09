@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -26,8 +28,9 @@ class CreatePage extends ConsumerStatefulWidget {
 class _CreatePageState extends ConsumerState<CreatePage> {
   static const maxName = 40;
   static const _icons = ['', 'users', 'notes', 'calendar', 'star', 'folder', 'globe', 'sparkle', 'flag'];
-  static const _colorNames = ['Xanh ngọc', 'Xanh dương', 'Tím', 'Hồng', 'Cam', 'Vàng', 'Xanh lá', 'Xám'];
-  static const _iconNames = ['Chữ cái đầu', 'Nhóm', 'Ghi chú', 'Lịch', 'Ngôi sao', 'Thư mục', 'Địa cầu', 'Lấp lánh', 'Cờ'];
+  AppLocalizations get l => context.l10n;
+  List<String> get _colorNames => [l.wsfColorTeal, l.wsfColorBlue, l.wsfColorPurple, l.wsfColorPink, l.wsfColorOrange, l.wsfColorYellow, l.wsfColorGreen, l.wsfColorGray];
+  List<String> get _iconNames => [l.wsfIconInitial, l.wsfIconGroup, l.wsfIconNotes, l.wsfIconCalendar, l.wsfIconStar, l.wsfIconFolder, l.wsfIconGlobe, l.wsfIconSparkle, l.wsfIconFlag];
 
   final _ctrl = TextEditingController();
   int _color = 0;
@@ -50,19 +53,19 @@ class _CreatePageState extends ConsumerState<CreatePage> {
   int get _len => _ctrl.text.trim().runes.length;
 
   String? get _error {
-    if (_len > maxName) return 'Tên tối đa $maxName ký tự, đang dư ${_len - maxName}';
-    if (_submitted && _len == 0) return 'Hãy nhập tên không gian làm việc';
+    if (_len > maxName) return context.l10n.wsfNameTooLong(maxName, _len - maxName);
+    if (_submitted && _len == 0) return context.l10n.wsfNameRequired;
     return null;
   }
 
   Future<void> _create() async {
     if (_busy) return;
     if (ref.read(offlineProvider)) {
-      _toast('Cần có mạng để thực hiện thao tác này');
+      _toast(context.l10n.wsfNeedNetAction);
       return;
     }
     if (widget.limit) {
-      _toast('Đã đủ số lượng của gói hiện tại');
+      _toast(context.l10n.wsfPlanLimitReached);
       return;
     }
     setState(() {
@@ -109,12 +112,12 @@ class _CreatePageState extends ConsumerState<CreatePage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          WsAppBar(title: 'Tạo không gian làm việc', icon: 'arrow_left', onBack: _back),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: 'Cần có mạng để tạo không gian làm việc mới')),
+          WsAppBar(title: context.l10n.wsfCreateTitle, icon: 'arrow_left', onBack: _back),
+          if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.wsfCreateNeedNet)),
           if (widget.limit)
             Padding(
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
-              child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: 'Gói hiện tại đã đủ số lượng. Nâng cấp để tạo thêm.'),
+              child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: context.l10n.wsfCreateLimitText),
             ),
           Expanded(
             child: SingleChildScrollView(
@@ -132,7 +135,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
               child: SafeArea(
                 top: false,
                 child: PillButton(
-                  label: _busy ? 'Đang tạo…' : 'Tạo không gian làm việc',
+                  label: _busy ? context.l10n.wsfCreating : context.l10n.wsfCreateTitle,
                   leading: _busy ? null : 'plus',
                   onTap: _busy || offline ? null : _create,
                 ),
@@ -155,12 +158,12 @@ class _CreatePageState extends ConsumerState<CreatePage> {
           gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [t.primarySoft, t.accentSoft]),
         ),
         child: Column(children: [
-          Text('Xem trước', style: ts(t.ink3, 12, w: FontWeight.w700)),
+          Text(context.l10n.wsfPreview, style: ts(t.ink3, 12, w: FontWeight.w700)),
           const SizedBox(height: AppTokens.s3),
           WorkspaceTile(name: name, colorIndex: _color, icon: _icon, size: 80),
           const SizedBox(height: AppTokens.s3),
           Text(
-            name.isEmpty ? 'Tên team của bạn' : name,
+            name.isEmpty ? context.l10n.wsfPreviewDefaultName : name,
             textAlign: TextAlign.center,
             style: ts(name.isEmpty ? t.ink3 : t.ink, 22, w: name.isEmpty ? FontWeight.w600 : FontWeight.w800, h: 1.3),
           ),
@@ -177,11 +180,11 @@ class _CreatePageState extends ConsumerState<CreatePage> {
             ]),
           ),
           const SizedBox(height: AppTokens.s3),
-          Text('Thanh trên cùng của danh sách ghi chú sẽ trông như thế này', textAlign: TextAlign.center, style: ts(t.ink2, 12)),
+          Text(context.l10n.wsfPreviewHint, textAlign: TextAlign.center, style: ts(t.ink2, 12)),
         ]),
       ),
       const SizedBox(height: AppTokens.s4),
-      Text('Tên không gian làm việc', style: ts(t.ink2, 14, w: FontWeight.w700)),
+      Text(context.l10n.wsfNameLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
       const SizedBox(height: AppTokens.s2),
       Container(
         constraints: const BoxConstraints(minHeight: AppTokens.touch),
@@ -195,7 +198,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
         child: TextField(
           controller: _ctrl,
           style: ts(t.ink, 16),
-          decoration: InputDecoration.collapsed(hintText: 'Ví dụ: Studio Hoa Mai', hintStyle: ts(t.ink3, 16)),
+          decoration: InputDecoration.collapsed(hintText: context.l10n.wsfNameHint, hintStyle: ts(t.ink3, 16)),
         ),
       ),
       const SizedBox(height: AppTokens.s1),
@@ -207,22 +210,22 @@ class _CreatePageState extends ConsumerState<CreatePage> {
         const SizedBox(height: AppTokens.s3),
         NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!),
         const SizedBox(height: AppTokens.s2),
-        PillButton(label: 'Thử lại', kind: BtnKind.tonal, onTap: _create),
+        PillButton(label: context.l10n.wsfRetry, kind: BtnKind.tonal, onTap: _create),
       ],
       const SizedBox(height: AppTokens.s5),
-      _section('Màu'),
+      _section(context.l10n.wsfColorLabel),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (var i = 0; i < palette.length; i++)
           _Swatch(color: palette[i], label: _colorNames[i], selected: i == _color, onTap: () => setState(() => _color = i)),
       ]),
       const SizedBox(height: AppTokens.s5),
-      _section('Biểu tượng'),
+      _section(context.l10n.wsfIconLabel),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (var i = 0; i < _icons.length; i++)
           _IconChoice(icon: _icons[i], label: _iconNames[i], selected: _icons[i] == _icon, onTap: () => setState(() => _icon = _icons[i])),
       ]),
       const SizedBox(height: AppTokens.s4),
-      Text('Bạn sẽ là Chủ sở hữu. Có thể đổi tên, màu bất cứ lúc nào trong Cài đặt.', style: ts(t.ink3, 12, h: 1.5)),
+      Text(context.l10n.wsfOwnerNote, style: ts(t.ink3, 12, h: 1.5)),
     ]);
   }
 
@@ -244,7 +247,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
             const SizedBox(height: AppTokens.s3),
             Text(name, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.3)),
             const SizedBox(height: AppTokens.s2),
-            Text('Không gian trống và sẵn sàng. Bạn là Chủ sở hữu.', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+            Text(context.l10n.wsfReadyText, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
           ]),
         ),
         const SizedBox(height: AppTokens.s4),
@@ -256,17 +259,17 @@ class _CreatePageState extends ConsumerState<CreatePage> {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Mời người đầu tiên', style: ts(t.ink, 16, w: FontWeight.w700)),
-                Text('Gửi liên kết qua Zalo hoặc LINE chỉ mất vài giây.', style: ts(t.ink2, 14)),
+                Text(context.l10n.wsfInviteFirst, style: ts(t.ink, 16, w: FontWeight.w700)),
+                Text(context.l10n.wsfInviteFirstText, style: ts(t.ink2, 14)),
               ]),
             ),
           ]),
         ),
         const SizedBox(height: AppTokens.s4),
         // TODO(M1-C): màn mời thành viên (SCR-WS-INVITE) chưa dựng; tạm dẫn vào ghi chú.
-        PillButton(label: 'Mời thành viên', leading: 'user_plus', onTap: _enterApp),
+        PillButton(label: context.l10n.wsfInviteMembers, leading: 'user_plus', onTap: _enterApp),
         const SizedBox(height: AppTokens.s2),
-        PillButton(label: 'Để sau, vào ghi chú', kind: BtnKind.text, onTap: _enterApp),
+        PillButton(label: context.l10n.wsfSkipToNotes, kind: BtnKind.text, onTap: _enterApp),
       ]);
 }
 

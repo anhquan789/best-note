@@ -15992,6 +15992,1158 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn và đồng đội cùng sửa “{title}” khi một người ngoại tuyến. Không chữ nào bị mất — chỉ cần chọn cách gộp ở {n} chỗ trùng.'**
   String syncConflictIntro(String title, int n);
+
+  /// No description provided for @gcalSettingsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch Google'**
+  String get gcalSettingsTitle;
+
+  /// No description provided for @gcalBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get gcalBack;
+
+  /// No description provided for @gcalReadOnlyChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ đọc'**
+  String get gcalReadOnlyChip;
+
+  /// No description provided for @gcalUnavailableTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch Google chưa khả dụng'**
+  String get gcalUnavailableTitle;
+
+  /// No description provided for @gcalUnavailableText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính năng này chưa khả dụng ở bản này. Lịch và ghi chú của không gian làm việc vẫn dùng bình thường.'**
+  String get gcalUnavailableText;
+
+  /// No description provided for @gcalBack2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về Cài đặt'**
+  String get gcalBack2;
+
+  /// No description provided for @gcalIntroTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem Lịch Google ngay trong app'**
+  String get gcalIntroTitle;
+
+  /// No description provided for @gcalIntroText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lịch bạn đang dùng. Sự kiện Google hiện cạnh lịch của không gian làm việc, và chỉ mình bạn thấy.'**
+  String get gcalIntroText;
+
+  /// No description provided for @gcalOneWay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một chiều: lịch đi từ Google sang app, không đi ngược lại.'**
+  String get gcalOneWay;
+
+  /// No description provided for @gcalStepsHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'3 bước, chạm 1 lần'**
+  String get gcalStepsHead;
+
+  /// No description provided for @gcalStep1Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng ý trên trang của Google'**
+  String get gcalStep1Title;
+
+  /// No description provided for @gcalStep1Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn thấy đúng quyền được xin: chỉ xem lịch.'**
+  String get gcalStep1Text;
+
+  /// No description provided for @gcalStep2Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'App chỉ đọc lịch của bạn'**
+  String get gcalStep2Title;
+
+  /// No description provided for @gcalStep2Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không sửa, không xóa, không tạo sự kiện trên Google.'**
+  String get gcalStep2Text;
+
+  /// No description provided for @gcalStep3Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn lịch muốn hiển thị'**
+  String get gcalStep3Title;
+
+  /// No description provided for @gcalStep3Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật hoặc tắt lớp Google trên Lịch bất cứ lúc nào.'**
+  String get gcalStep3Text;
+
+  /// No description provided for @gcalWillHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'App sẽ'**
+  String get gcalWillHead;
+
+  /// No description provided for @gcalWill1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem tên, giờ, địa điểm sự kiện'**
+  String get gcalWill1;
+
+  /// No description provided for @gcalWill2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ hiện cho riêng bạn'**
+  String get gcalWill2;
+
+  /// No description provided for @gcalWillNotHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'App sẽ không'**
+  String get gcalWillNotHead;
+
+  /// No description provided for @gcalWillNot1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa, xóa hay tạo sự kiện Google'**
+  String get gcalWillNot1;
+
+  /// No description provided for @gcalWillNot2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho đồng đội thấy lịch của bạn'**
+  String get gcalWillNot2;
+
+  /// No description provided for @gcalScopeNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền xin: chỉ đọc lịch · {scope}'**
+  String gcalScopeNote(String scope);
+
+  /// No description provided for @gcalContinueGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục tới Google'**
+  String get gcalContinueGoogle;
+
+  /// No description provided for @gcalLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get gcalLater;
+
+  /// No description provided for @gcalNeedNetConnect.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để kết nối.'**
+  String get gcalNeedNetConnect;
+
+  /// No description provided for @gcalNeedNetReconnect.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mạng để kết nối lại.'**
+  String get gcalNeedNetReconnect;
+
+  /// No description provided for @gcalConnectFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối được. Kiểm tra mạng rồi thử lại.'**
+  String get gcalConnectFailed;
+
+  /// No description provided for @gcalCancelledTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối Lịch Google'**
+  String get gcalCancelledTitle;
+
+  /// No description provided for @gcalCancelledText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã hủy ở màn hình của Google nên không có kết nối nào được tạo. Không có gì thay đổi trong lịch của bạn.'**
+  String get gcalCancelledText;
+
+  /// No description provided for @gcalRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get gcalRetry;
+
+  /// No description provided for @gcalBlockedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản này không được phép kết nối'**
+  String get gcalBlockedTitle;
+
+  /// No description provided for @gcalBlockedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên Google của tổ chức bạn đã chặn ứng dụng này. Đây không phải lỗi của app hay của bạn.'**
+  String get gcalBlockedText;
+
+  /// No description provided for @gcalBlockedHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử một tài khoản Google cá nhân khác, hoặc nhờ quản trị viên của tổ chức cho phép app.'**
+  String get gcalBlockedHint;
+
+  /// No description provided for @gcalOtherAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng tài khoản khác'**
+  String get gcalOtherAccount;
+
+  /// No description provided for @gcalConnectedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã kết nối tài khoản Google'**
+  String get gcalConnectedTitle;
+
+  /// No description provided for @gcalPickHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn lịch muốn hiển thị'**
+  String get gcalPickHead;
+
+  /// No description provided for @gcalPickHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đổi lựa chọn này bất cứ lúc nào trong Lịch.'**
+  String get gcalPickHint;
+
+  /// No description provided for @gcalOnlyMe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ mình bạn thấy các lịch này — đồng đội và cả quản trị viên đều không thấy.'**
+  String get gcalOnlyMe;
+
+  /// No description provided for @gcalViewOnCalendar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trên Lịch'**
+  String get gcalViewOnCalendar;
+
+  /// No description provided for @gcalDisconnectLink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngắt kết nối Lịch Google'**
+  String get gcalDisconnectLink;
+
+  /// No description provided for @gcalSelectedCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang hiện {n}/{total} lịch'**
+  String gcalSelectedCount(int n, int total);
+
+  /// No description provided for @gcalErrorScreenTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối Lịch Google gặp sự cố'**
+  String get gcalErrorScreenTitle;
+
+  /// No description provided for @gcalErrorTitleExpired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên kết nối đã hết hạn'**
+  String get gcalErrorTitleExpired;
+
+  /// No description provided for @gcalErrorTitleRevoked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền truy cập đã bị thu hồi'**
+  String get gcalErrorTitleRevoked;
+
+  /// No description provided for @gcalErrorTitleOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Google đang gặp sự cố'**
+  String get gcalErrorTitleOther;
+
+  /// No description provided for @gcalErrorTextExpired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Google yêu cầu đồng ý lại. Sự kiện đã tải vẫn còn nhưng có thể đã cũ.'**
+  String get gcalErrorTextExpired;
+
+  /// No description provided for @gcalErrorTextRevoked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn hoặc Google đã thu hồi quyền của app. Kết nối lại để xem tiếp lịch Google.'**
+  String get gcalErrorTextRevoked;
+
+  /// No description provided for @gcalErrorTextOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được Lịch Google lúc này. Sự kiện đã tải vẫn còn nhưng có thể đã cũ.'**
+  String get gcalErrorTextOther;
+
+  /// No description provided for @gcalWorkspaceOk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch và ghi chú của không gian làm việc vẫn dùng bình thường. Sự cố này chỉ ảnh hưởng lớp Lịch Google.'**
+  String get gcalWorkspaceOk;
+
+  /// No description provided for @gcalHideStale.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ẩn sự kiện Google có thể đã cũ'**
+  String get gcalHideStale;
+
+  /// No description provided for @gcalHideStaleHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoặc để mờ như hiện tại, kèm dấu cảnh báo.'**
+  String get gcalHideStaleHint;
+
+  /// No description provided for @gcalToCalendar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về Lịch'**
+  String get gcalToCalendar;
+
+  /// No description provided for @gcalReconnect.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối lại'**
+  String get gcalReconnect;
+
+  /// No description provided for @gcalReconnectHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn sẽ chuyển sang Google để đồng ý lại quyền chỉ đọc lịch. Các lịch đã chọn được giữ nguyên.'**
+  String get gcalReconnectHint;
+
+  /// No description provided for @gcalDropIt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không dùng nữa — ngắt kết nối'**
+  String get gcalDropIt;
+
+  /// No description provided for @gcalReconnectFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối lại được. Dữ liệu cũ vẫn còn.'**
+  String get gcalReconnectFailed;
+
+  /// No description provided for @gcalDisconnectTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngắt kết nối Lịch Google'**
+  String get gcalDisconnectTitle;
+
+  /// No description provided for @gcalNotConnected.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối Lịch Google'**
+  String get gcalNotConnected;
+
+  /// No description provided for @gcalNotConnectedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có gì để ngắt. Bạn có thể kết nối lại bất cứ lúc nào trong Cài đặt.'**
+  String get gcalNotConnectedText;
+
+  /// No description provided for @gcalConnectedSince.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối từ {d}/{m}/{y} · chỉ đọc'**
+  String gcalConnectedSince(int d, int m, int y);
+
+  /// No description provided for @gcalWhenHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi bạn ngắt kết nối'**
+  String get gcalWhenHead;
+
+  /// No description provided for @gcalCons1Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'App thu hồi quyền đã nhận từ Google'**
+  String get gcalCons1Title;
+
+  /// No description provided for @gcalCons1Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Token bị xóa; app không thể đọc lịch của bạn nữa.'**
+  String get gcalCons1Text;
+
+  /// No description provided for @gcalCons2Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa dữ liệu lịch Google đã lưu'**
+  String get gcalCons2Title;
+
+  /// No description provided for @gcalCons2Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trên máy này và trên máy chủ của app.'**
+  String get gcalCons2Text;
+
+  /// No description provided for @gcalCons3Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lớp Lịch Google biến khỏi Lịch'**
+  String get gcalCons3Title;
+
+  /// No description provided for @gcalCons3Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện Google không còn hiện cạnh lịch của không gian.'**
+  String get gcalCons3Text;
+
+  /// No description provided for @gcalCons4Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đổi: lịch trên Google và lịch của team'**
+  String get gcalCons4Title;
+
+  /// No description provided for @gcalCons4Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không sự kiện nào bị xóa.'**
+  String get gcalCons4Text;
+
+  /// No description provided for @gcalOfflineNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — dữ liệu trên máy xóa ngay, thu hồi ở Google khi có mạng.'**
+  String get gcalOfflineNote;
+
+  /// No description provided for @gcalKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ kết nối'**
+  String get gcalKeep;
+
+  /// No description provided for @gcalConfirmTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngắt kết nối Lịch Google?'**
+  String get gcalConfirmTitle;
+
+  /// No description provided for @gcalConfirmText.
+  ///
+  /// In vi, this message translates to:
+  /// **'App sẽ thu hồi quyền, xóa dữ liệu lịch Google trên máy và máy chủ. Lịch trên Google của bạn không bị ảnh hưởng.'**
+  String get gcalConfirmText;
+
+  /// No description provided for @gcalCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get gcalCancel;
+
+  /// No description provided for @gcalConfirmDisconnect.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngắt kết nối'**
+  String get gcalConfirmDisconnect;
+
+  /// No description provided for @gcalDisconnectedToast.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ngắt kết nối Lịch Google'**
+  String get gcalDisconnectedToast;
+
+  /// No description provided for @gcalRevokePendingToast.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa dữ liệu trên máy. Sẽ thu hồi quyền ở Google khi có mạng.'**
+  String get gcalRevokePendingToast;
+
+  /// No description provided for @gcalOverlayTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch có lớp Google'**
+  String get gcalOverlayTitle;
+
+  /// No description provided for @gcalWhoSees.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ai thấy lịch Google của bạn?'**
+  String get gcalWhoSees;
+
+  /// No description provided for @gcalWhoSeesText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ mình bạn. Đồng đội và cả quản trị viên đều không thấy.'**
+  String get gcalWhoSeesText;
+
+  /// No description provided for @gcalLayerTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện lớp Google trên Lịch'**
+  String get gcalLayerTitle;
+
+  /// No description provided for @gcalLayerHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ trên máy này, theo tài khoản của bạn'**
+  String get gcalLayerHint;
+
+  /// No description provided for @gcalLayerOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lớp Google đang tắt'**
+  String get gcalLayerOff;
+
+  /// No description provided for @gcalLayerOffText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật lại ở trên để xem sự kiện Google cạnh lịch của không gian.'**
+  String get gcalLayerOffText;
+
+  /// No description provided for @gcalRefresh.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm mới'**
+  String get gcalRefresh;
+
+  /// No description provided for @gcalRefreshVerb.
+  ///
+  /// In vi, this message translates to:
+  /// **'làm mới Lịch Google'**
+  String get gcalRefreshVerb;
+
+  /// No description provided for @gcalManage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản lý kết nối'**
+  String get gcalManage;
+
+  /// No description provided for @gcalEmptyEvents.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có sự kiện Google trong thời gian tới'**
+  String get gcalEmptyEvents;
+
+  /// No description provided for @gcalStaleBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện Google có thể đã cũ. Chạm để xem sự cố.'**
+  String get gcalStaleBanner;
+
+  /// No description provided for @gcalStaleHidden.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang ẩn sự kiện Google có thể đã cũ.'**
+  String get gcalStaleHidden;
+
+  /// No description provided for @gcalOverlayConnectTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối Lịch Google'**
+  String get gcalOverlayConnectTitle;
+
+  /// No description provided for @gcalOverlayConnectText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối để xem sự kiện Google cạnh lịch của không gian. Chỉ đọc và chỉ mình bạn thấy.'**
+  String get gcalOverlayConnectText;
+
+  /// No description provided for @gcalConnect.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối Lịch Google'**
+  String get gcalConnect;
+
+  /// No description provided for @gcalDetailReadOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ đọc — sự kiện này thuộc Lịch Google, không sửa hay xóa được ở đây.'**
+  String get gcalDetailReadOnly;
+
+  /// No description provided for @gcalClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get gcalClose;
+
+  /// No description provided for @gcalAllDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cả ngày'**
+  String get gcalAllDay;
+
+  /// No description provided for @gcalWd1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ hai'**
+  String get gcalWd1;
+
+  /// No description provided for @gcalWd2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ ba'**
+  String get gcalWd2;
+
+  /// No description provided for @gcalWd3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ tư'**
+  String get gcalWd3;
+
+  /// No description provided for @gcalWd4.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ năm'**
+  String get gcalWd4;
+
+  /// No description provided for @gcalWd5.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ sáu'**
+  String get gcalWd5;
+
+  /// No description provided for @gcalWd6.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ bảy'**
+  String get gcalWd6;
+
+  /// No description provided for @gcalWd7.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chủ nhật'**
+  String get gcalWd7;
+
+  /// No description provided for @gcalDayLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'{wd}, {d}/{m}'**
+  String gcalDayLabel(String wd, int d, int m);
+
+  /// No description provided for @wsfColorTeal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xanh ngọc'**
+  String get wsfColorTeal;
+
+  /// No description provided for @wsfColorBlue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xanh dương'**
+  String get wsfColorBlue;
+
+  /// No description provided for @wsfColorPurple.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tím'**
+  String get wsfColorPurple;
+
+  /// No description provided for @wsfColorPink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hồng'**
+  String get wsfColorPink;
+
+  /// No description provided for @wsfColorOrange.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cam'**
+  String get wsfColorOrange;
+
+  /// No description provided for @wsfColorYellow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vàng'**
+  String get wsfColorYellow;
+
+  /// No description provided for @wsfColorGreen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xanh lá'**
+  String get wsfColorGreen;
+
+  /// No description provided for @wsfColorGray.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xám'**
+  String get wsfColorGray;
+
+  /// No description provided for @wsfIconInitial.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ cái đầu'**
+  String get wsfIconInitial;
+
+  /// No description provided for @wsfIconGroup.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhóm'**
+  String get wsfIconGroup;
+
+  /// No description provided for @wsfIconNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get wsfIconNotes;
+
+  /// No description provided for @wsfIconCalendar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch'**
+  String get wsfIconCalendar;
+
+  /// No description provided for @wsfIconStar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôi sao'**
+  String get wsfIconStar;
+
+  /// No description provided for @wsfIconFolder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư mục'**
+  String get wsfIconFolder;
+
+  /// No description provided for @wsfIconGlobe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Địa cầu'**
+  String get wsfIconGlobe;
+
+  /// No description provided for @wsfIconSparkle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lấp lánh'**
+  String get wsfIconSparkle;
+
+  /// No description provided for @wsfIconFlag.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cờ'**
+  String get wsfIconFlag;
+
+  /// No description provided for @wsfNameTooLong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên tối đa {max} ký tự, đang dư {over}'**
+  String wsfNameTooLong(int max, int over);
+
+  /// No description provided for @wsfNameRequired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy nhập tên không gian làm việc'**
+  String get wsfNameRequired;
+
+  /// No description provided for @wsfNeedNetAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần có mạng để thực hiện thao tác này'**
+  String get wsfNeedNetAction;
+
+  /// No description provided for @wsfPlanLimitReached.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đủ số lượng của gói hiện tại'**
+  String get wsfPlanLimitReached;
+
+  /// No description provided for @wsfCreateTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo không gian làm việc'**
+  String get wsfCreateTitle;
+
+  /// No description provided for @wsfCreateNeedNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần có mạng để tạo không gian làm việc mới'**
+  String get wsfCreateNeedNet;
+
+  /// No description provided for @wsfCreateLimitText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói hiện tại đã đủ số lượng. Nâng cấp để tạo thêm.'**
+  String get wsfCreateLimitText;
+
+  /// No description provided for @wsfCreating.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tạo…'**
+  String get wsfCreating;
+
+  /// No description provided for @wsfPreview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trước'**
+  String get wsfPreview;
+
+  /// No description provided for @wsfPreviewDefaultName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên team của bạn'**
+  String get wsfPreviewDefaultName;
+
+  /// No description provided for @wsfPreviewHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh trên cùng của danh sách ghi chú sẽ trông như thế này'**
+  String get wsfPreviewHint;
+
+  /// No description provided for @wsfNameLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên không gian làm việc'**
+  String get wsfNameLabel;
+
+  /// No description provided for @wsfNameHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ: Studio Hoa Mai'**
+  String get wsfNameHint;
+
+  /// No description provided for @wsfRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get wsfRetry;
+
+  /// No description provided for @wsfColorLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màu'**
+  String get wsfColorLabel;
+
+  /// No description provided for @wsfIconLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Biểu tượng'**
+  String get wsfIconLabel;
+
+  /// No description provided for @wsfOwnerNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn sẽ là Chủ sở hữu. Có thể đổi tên, màu bất cứ lúc nào trong Cài đặt.'**
+  String get wsfOwnerNote;
+
+  /// No description provided for @wsfReadyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian trống và sẵn sàng. Bạn là Chủ sở hữu.'**
+  String get wsfReadyText;
+
+  /// No description provided for @wsfInviteFirst.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời người đầu tiên'**
+  String get wsfInviteFirst;
+
+  /// No description provided for @wsfInviteFirstText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi liên kết qua Zalo hoặc LINE chỉ mất vài giây.'**
+  String get wsfInviteFirstText;
+
+  /// No description provided for @wsfInviteMembers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời thành viên'**
+  String get wsfInviteMembers;
+
+  /// No description provided for @wsfSkipToNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau, vào ghi chú'**
+  String get wsfSkipToNotes;
+
+  /// No description provided for @wsfInviteLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được lời mời'**
+  String get wsfInviteLoadFail;
+
+  /// No description provided for @wsfGenericError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã có lỗi xảy ra. Thử lại sau.'**
+  String get wsfGenericError;
+
+  /// No description provided for @wsfBackToMyList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về danh sách của tôi'**
+  String get wsfBackToMyList;
+
+  /// No description provided for @wsfJoinTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời mời tham gia'**
+  String get wsfJoinTitle;
+
+  /// No description provided for @wsfJoinNeedNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần có mạng để tham gia'**
+  String get wsfJoinNeedNet;
+
+  /// No description provided for @wsfInviteLoading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải lời mời'**
+  String get wsfInviteLoading;
+
+  /// No description provided for @wsfAskedName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhắn {name}'**
+  String wsfAskedName(String name);
+
+  /// No description provided for @wsfInviteNotFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy lời mời'**
+  String get wsfInviteNotFound;
+
+  /// No description provided for @wsfInviteNotFoundText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.'**
+  String get wsfInviteNotFoundText;
+
+  /// No description provided for @wsfInviteExpired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết đã hết hạn'**
+  String get wsfInviteExpired;
+
+  /// No description provided for @wsfInviteExpiredText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết mời này hết hạn cách đây 2 ngày. Hãy xin {name} một liên kết mới.'**
+  String wsfInviteExpiredText(String name);
+
+  /// No description provided for @wsfAskNewLink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắn {name} xin liên kết mới'**
+  String wsfAskNewLink(String name);
+
+  /// No description provided for @wsfInviteRevoked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết không còn hiệu lực'**
+  String get wsfInviteRevoked;
+
+  /// No description provided for @wsfInviteRevokedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên đã thu hồi liên kết này. Bạn chưa thể tham gia bằng nó.'**
+  String get wsfInviteRevokedText;
+
+  /// No description provided for @wsfAskNewInvite.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắn {name} xin lời mời mới'**
+  String wsfAskNewInvite(String name);
+
+  /// No description provided for @wsfAlreadyMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã ở trong {name}'**
+  String wsfAlreadyMember(String name);
+
+  /// No description provided for @wsfAlreadyMemberText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vai trò hiện tại của bạn: {role}. Không cần dùng lời mời này nữa.'**
+  String wsfAlreadyMemberText(String role);
+
+  /// No description provided for @wsfOpenNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở ghi chú'**
+  String get wsfOpenNotes;
+
+  /// No description provided for @wsfWrongAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời mời này dành cho tài khoản khác'**
+  String get wsfWrongAccount;
+
+  /// No description provided for @wsfWrongAccountText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời mời gửi tới {sent}, còn bạn đang đăng nhập bằng {current}. Hãy đăng nhập đúng tài khoản.'**
+  String wsfWrongAccountText(String sent, String current);
+
+  /// No description provided for @wsfSwitchAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi tài khoản'**
+  String get wsfSwitchAccount;
+
+  /// No description provided for @wsfContinueGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục với Google'**
+  String get wsfContinueGoogle;
+
+  /// No description provided for @wsfContinueApple.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục với Apple'**
+  String get wsfContinueApple;
+
+  /// No description provided for @wsfAfterLogin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập xong, bạn quay lại đúng lời mời này.'**
+  String get wsfAfterLogin;
+
+  /// No description provided for @wsfSlideToJoinName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trượt để tham gia {name}'**
+  String wsfSlideToJoinName(String name);
+
+  /// No description provided for @wsfSlideAltHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có thể chạm vào nút tròn thay vì trượt.'**
+  String get wsfSlideAltHint;
+
+  /// No description provided for @wsfStepSignIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'1 · Đăng nhập'**
+  String get wsfStepSignIn;
+
+  /// No description provided for @wsfWelcomeTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào mừng đến {name}!'**
+  String wsfWelcomeTo(String name);
+
+  /// No description provided for @wsfJoinedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn là {role}. {inviter} đã được báo là bạn vào.'**
+  String wsfJoinedText(String role, String inviter);
+
+  /// No description provided for @wsfInvitedYou.
+  ///
+  /// In vi, this message translates to:
+  /// **'{inviter} đã mời bạn'**
+  String wsfInvitedYou(String inviter);
+
+  /// No description provided for @wsfMemberCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} thành viên'**
+  String wsfMemberCount(int n);
+
+  /// No description provided for @wsfJoinAsRole.
+  ///
+  /// In vi, this message translates to:
+  /// **'BẠN SẼ THAM GIA VỚI VAI TRÒ'**
+  String get wsfJoinAsRole;
+
+  /// No description provided for @wsfLinkValid6.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết còn hiệu lực 6 ngày'**
+  String get wsfLinkValid6;
+
+  /// No description provided for @wsfSlideOrTap.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trượt hoặc chạm để tham gia'**
+  String get wsfSlideOrTap;
+
+  /// No description provided for @wsfClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get wsfClose;
+
+  /// No description provided for @wsfBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get wsfBack;
+
+  /// No description provided for @wsfRoleDescOwner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản lý mọi thứ: thành viên, gói, xóa không gian làm việc, chuyển quyền.'**
+  String get wsfRoleDescOwner;
+
+  /// No description provided for @wsfRoleDescAdmin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản lý thành viên và cài đặt chung; không xóa được không gian làm việc.'**
+  String get wsfRoleDescAdmin;
+
+  /// No description provided for @wsfRoleDescEditor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo, sửa, xóa ghi chú, sự kiện và công việc.'**
+  String get wsfRoleDescEditor;
+
+  /// No description provided for @wsfRoleDescCommenter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc mọi thứ và bình luận; không sửa nội dung.'**
+  String get wsfRoleDescCommenter;
+
+  /// No description provided for @wsfRoleDescViewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ đọc.'**
+  String get wsfRoleDescViewer;
+
+  /// No description provided for @wsfAbilityCommenterYes1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc mọi thứ và bình luận'**
+  String get wsfAbilityCommenterYes1;
+
+  /// No description provided for @wsfAbilityCommenterNo1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa nội dung'**
+  String get wsfAbilityCommenterNo1;
+
+  /// No description provided for @wsfAbilityViewerYes1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc ghi chú và lịch'**
+  String get wsfAbilityViewerYes1;
+
+  /// No description provided for @wsfAbilityViewerNo1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận hoặc sửa'**
+  String get wsfAbilityViewerNo1;
+
+  /// No description provided for @wsfAbilityEditYes1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem và sửa mọi ghi chú'**
+  String get wsfAbilityEditYes1;
+
+  /// No description provided for @wsfAbilityEditYes2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo sự kiện lịch, giao việc'**
+  String get wsfAbilityEditYes2;
+
+  /// No description provided for @wsfAbilityEditNo1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời hay xóa thành viên'**
+  String get wsfAbilityEditNo1;
 }
 
 class _AppLocalizationsDelegate

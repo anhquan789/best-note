@@ -4264,5 +4264,340 @@
         "type": "int"
       }
     }
-  }
+  },
+  "gcalSettingsTitle": "Lịch Google",
+  "gcalBack": "Quay lại",
+  "gcalReadOnlyChip": "Chỉ đọc",
+  "gcalUnavailableTitle": "Lịch Google chưa khả dụng",
+  "gcalUnavailableText": "Tính năng này chưa khả dụng ở bản này. Lịch và ghi chú của không gian làm việc vẫn dùng bình thường.",
+  "gcalBack2": "Về Cài đặt",
+  "gcalIntroTitle": "Xem Lịch Google ngay trong app",
+  "gcalIntroText": "Giữ lịch bạn đang dùng. Sự kiện Google hiện cạnh lịch của không gian làm việc, và chỉ mình bạn thấy.",
+  "gcalOneWay": "Một chiều: lịch đi từ Google sang app, không đi ngược lại.",
+  "gcalStepsHead": "3 bước, chạm 1 lần",
+  "gcalStep1Title": "Đồng ý trên trang của Google",
+  "gcalStep1Text": "Bạn thấy đúng quyền được xin: chỉ xem lịch.",
+  "gcalStep2Title": "App chỉ đọc lịch của bạn",
+  "gcalStep2Text": "Không sửa, không xóa, không tạo sự kiện trên Google.",
+  "gcalStep3Title": "Chọn lịch muốn hiển thị",
+  "gcalStep3Text": "Bật hoặc tắt lớp Google trên Lịch bất cứ lúc nào.",
+  "gcalWillHead": "App sẽ",
+  "gcalWill1": "Xem tên, giờ, địa điểm sự kiện",
+  "gcalWill2": "Chỉ hiện cho riêng bạn",
+  "gcalWillNotHead": "App sẽ không",
+  "gcalWillNot1": "Sửa, xóa hay tạo sự kiện Google",
+  "gcalWillNot2": "Cho đồng đội thấy lịch của bạn",
+  "gcalScopeNote": "Quyền xin: chỉ đọc lịch · {scope}",
+  "@gcalScopeNote": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "gcalContinueGoogle": "Tiếp tục tới Google",
+  "gcalLater": "Để sau",
+  "gcalNeedNetConnect": "Cần mạng để kết nối.",
+  "gcalNeedNetReconnect": "Cần mạng để kết nối lại.",
+  "gcalConnectFailed": "Chưa kết nối được. Kiểm tra mạng rồi thử lại.",
+  "gcalCancelledTitle": "Chưa kết nối Lịch Google",
+  "gcalCancelledText": "Bạn đã hủy ở màn hình của Google nên không có kết nối nào được tạo. Không có gì thay đổi trong lịch của bạn.",
+  "gcalRetry": "Thử lại",
+  "gcalBlockedTitle": "Tài khoản này không được phép kết nối",
+  "gcalBlockedText": "Quản trị viên Google của tổ chức bạn đã chặn ứng dụng này. Đây không phải lỗi của app hay của bạn.",
+  "gcalBlockedHint": "Thử một tài khoản Google cá nhân khác, hoặc nhờ quản trị viên của tổ chức cho phép app.",
+  "gcalOtherAccount": "Dùng tài khoản khác",
+  "gcalConnectedTitle": "Đã kết nối tài khoản Google",
+  "gcalPickHead": "Chọn lịch muốn hiển thị",
+  "gcalPickHint": "Bạn đổi lựa chọn này bất cứ lúc nào trong Lịch.",
+  "gcalOnlyMe": "Chỉ mình bạn thấy các lịch này — đồng đội và cả quản trị viên đều không thấy.",
+  "gcalViewOnCalendar": "Xem trên Lịch",
+  "gcalDisconnectLink": "Ngắt kết nối Lịch Google",
+  "gcalSelectedCount": "Đang hiện {n}/{total} lịch",
+  "@gcalSelectedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gcalErrorScreenTitle": "Kết nối Lịch Google gặp sự cố",
+  "gcalErrorTitleExpired": "Phiên kết nối đã hết hạn",
+  "gcalErrorTitleRevoked": "Quyền truy cập đã bị thu hồi",
+  "gcalErrorTitleOther": "Google đang gặp sự cố",
+  "gcalErrorTextExpired": "Google yêu cầu đồng ý lại. Sự kiện đã tải vẫn còn nhưng có thể đã cũ.",
+  "gcalErrorTextRevoked": "Bạn hoặc Google đã thu hồi quyền của app. Kết nối lại để xem tiếp lịch Google.",
+  "gcalErrorTextOther": "Chưa tải được Lịch Google lúc này. Sự kiện đã tải vẫn còn nhưng có thể đã cũ.",
+  "gcalWorkspaceOk": "Lịch và ghi chú của không gian làm việc vẫn dùng bình thường. Sự cố này chỉ ảnh hưởng lớp Lịch Google.",
+  "gcalHideStale": "Ẩn sự kiện Google có thể đã cũ",
+  "gcalHideStaleHint": "Hoặc để mờ như hiện tại, kèm dấu cảnh báo.",
+  "gcalToCalendar": "Về Lịch",
+  "gcalReconnect": "Kết nối lại",
+  "gcalReconnectHint": "Bạn sẽ chuyển sang Google để đồng ý lại quyền chỉ đọc lịch. Các lịch đã chọn được giữ nguyên.",
+  "gcalDropIt": "Không dùng nữa — ngắt kết nối",
+  "gcalReconnectFailed": "Chưa kết nối lại được. Dữ liệu cũ vẫn còn.",
+  "gcalDisconnectTitle": "Ngắt kết nối Lịch Google",
+  "gcalNotConnected": "Chưa kết nối Lịch Google",
+  "gcalNotConnectedText": "Không có gì để ngắt. Bạn có thể kết nối lại bất cứ lúc nào trong Cài đặt.",
+  "gcalConnectedSince": "Kết nối từ {d}/{m}/{y} · chỉ đọc",
+  "@gcalConnectedSince": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      },
+      "y": {
+        "type": "int"
+      }
+    }
+  },
+  "gcalWhenHead": "Khi bạn ngắt kết nối",
+  "gcalCons1Title": "App thu hồi quyền đã nhận từ Google",
+  "gcalCons1Text": "Token bị xóa; app không thể đọc lịch của bạn nữa.",
+  "gcalCons2Title": "Xóa dữ liệu lịch Google đã lưu",
+  "gcalCons2Text": "Trên máy này và trên máy chủ của app.",
+  "gcalCons3Title": "Lớp Lịch Google biến khỏi Lịch",
+  "gcalCons3Text": "Sự kiện Google không còn hiện cạnh lịch của không gian.",
+  "gcalCons4Title": "Không đổi: lịch trên Google và lịch của team",
+  "gcalCons4Text": "Không sự kiện nào bị xóa.",
+  "gcalOfflineNote": "Ngoại tuyến — dữ liệu trên máy xóa ngay, thu hồi ở Google khi có mạng.",
+  "gcalKeep": "Giữ kết nối",
+  "gcalConfirmTitle": "Ngắt kết nối Lịch Google?",
+  "gcalConfirmText": "App sẽ thu hồi quyền, xóa dữ liệu lịch Google trên máy và máy chủ. Lịch trên Google của bạn không bị ảnh hưởng.",
+  "gcalCancel": "Hủy",
+  "gcalConfirmDisconnect": "Ngắt kết nối",
+  "gcalDisconnectedToast": "Đã ngắt kết nối Lịch Google",
+  "gcalRevokePendingToast": "Đã xóa dữ liệu trên máy. Sẽ thu hồi quyền ở Google khi có mạng.",
+  "gcalOverlayTitle": "Lịch có lớp Google",
+  "gcalWhoSees": "Ai thấy lịch Google của bạn?",
+  "gcalWhoSeesText": "Chỉ mình bạn. Đồng đội và cả quản trị viên đều không thấy.",
+  "gcalLayerTitle": "Hiện lớp Google trên Lịch",
+  "gcalLayerHint": "Chỉ trên máy này, theo tài khoản của bạn",
+  "gcalLayerOff": "Lớp Google đang tắt",
+  "gcalLayerOffText": "Bật lại ở trên để xem sự kiện Google cạnh lịch của không gian.",
+  "gcalRefresh": "Làm mới",
+  "gcalRefreshVerb": "làm mới Lịch Google",
+  "gcalManage": "Quản lý kết nối",
+  "gcalEmptyEvents": "Không có sự kiện Google trong thời gian tới",
+  "gcalStaleBanner": "Sự kiện Google có thể đã cũ. Chạm để xem sự cố.",
+  "gcalStaleHidden": "Đang ẩn sự kiện Google có thể đã cũ.",
+  "gcalOverlayConnectTitle": "Chưa kết nối Lịch Google",
+  "gcalOverlayConnectText": "Kết nối để xem sự kiện Google cạnh lịch của không gian. Chỉ đọc và chỉ mình bạn thấy.",
+  "gcalConnect": "Kết nối Lịch Google",
+  "gcalDetailReadOnly": "Chỉ đọc — sự kiện này thuộc Lịch Google, không sửa hay xóa được ở đây.",
+  "gcalClose": "Đóng",
+  "gcalAllDay": "Cả ngày",
+  "gcalWd1": "Thứ hai",
+  "gcalWd2": "Thứ ba",
+  "gcalWd3": "Thứ tư",
+  "gcalWd4": "Thứ năm",
+  "gcalWd5": "Thứ sáu",
+  "gcalWd6": "Thứ bảy",
+  "gcalWd7": "Chủ nhật",
+  "gcalDayLabel": "{wd}, {d}/{m}",
+  "@gcalDayLabel": {
+    "placeholders": {
+      "wd": {
+        "type": "String"
+      },
+      "d": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "wsfColorTeal": "Xanh ngọc",
+  "wsfColorBlue": "Xanh dương",
+  "wsfColorPurple": "Tím",
+  "wsfColorPink": "Hồng",
+  "wsfColorOrange": "Cam",
+  "wsfColorYellow": "Vàng",
+  "wsfColorGreen": "Xanh lá",
+  "wsfColorGray": "Xám",
+  "wsfIconInitial": "Chữ cái đầu",
+  "wsfIconGroup": "Nhóm",
+  "wsfIconNotes": "Ghi chú",
+  "wsfIconCalendar": "Lịch",
+  "wsfIconStar": "Ngôi sao",
+  "wsfIconFolder": "Thư mục",
+  "wsfIconGlobe": "Địa cầu",
+  "wsfIconSparkle": "Lấp lánh",
+  "wsfIconFlag": "Cờ",
+  "wsfNameTooLong": "Tên tối đa {max} ký tự, đang dư {over}",
+  "@wsfNameTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "over": {
+        "type": "int"
+      }
+    }
+  },
+  "wsfNameRequired": "Hãy nhập tên không gian làm việc",
+  "wsfNeedNetAction": "Cần có mạng để thực hiện thao tác này",
+  "wsfPlanLimitReached": "Đã đủ số lượng của gói hiện tại",
+  "wsfCreateTitle": "Tạo không gian làm việc",
+  "wsfCreateNeedNet": "Cần có mạng để tạo không gian làm việc mới",
+  "wsfCreateLimitText": "Gói hiện tại đã đủ số lượng. Nâng cấp để tạo thêm.",
+  "wsfCreating": "Đang tạo…",
+  "wsfPreview": "Xem trước",
+  "wsfPreviewDefaultName": "Tên team của bạn",
+  "wsfPreviewHint": "Thanh trên cùng của danh sách ghi chú sẽ trông như thế này",
+  "wsfNameLabel": "Tên không gian làm việc",
+  "wsfNameHint": "Ví dụ: Studio Hoa Mai",
+  "wsfRetry": "Thử lại",
+  "wsfColorLabel": "Màu",
+  "wsfIconLabel": "Biểu tượng",
+  "wsfOwnerNote": "Bạn sẽ là Chủ sở hữu. Có thể đổi tên, màu bất cứ lúc nào trong Cài đặt.",
+  "wsfReadyText": "Không gian trống và sẵn sàng. Bạn là Chủ sở hữu.",
+  "wsfInviteFirst": "Mời người đầu tiên",
+  "wsfInviteFirstText": "Gửi liên kết qua Zalo hoặc LINE chỉ mất vài giây.",
+  "wsfInviteMembers": "Mời thành viên",
+  "wsfSkipToNotes": "Để sau, vào ghi chú",
+  "wsfInviteLoadFail": "Không tải được lời mời",
+  "wsfGenericError": "Đã có lỗi xảy ra. Thử lại sau.",
+  "wsfBackToMyList": "Về danh sách của tôi",
+  "wsfJoinTitle": "Lời mời tham gia",
+  "wsfJoinNeedNet": "Cần có mạng để tham gia",
+  "wsfInviteLoading": "Đang tải lời mời",
+  "wsfAskedName": "Đã nhắn {name}",
+  "@wsfAskedName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfInviteNotFound": "Không tìm thấy lời mời",
+  "wsfInviteNotFoundText": "Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.",
+  "wsfInviteExpired": "Liên kết đã hết hạn",
+  "wsfInviteExpiredText": "Liên kết mời này hết hạn cách đây 2 ngày. Hãy xin {name} một liên kết mới.",
+  "@wsfInviteExpiredText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfAskNewLink": "Nhắn {name} xin liên kết mới",
+  "@wsfAskNewLink": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfInviteRevoked": "Liên kết không còn hiệu lực",
+  "wsfInviteRevokedText": "Quản trị viên đã thu hồi liên kết này. Bạn chưa thể tham gia bằng nó.",
+  "wsfAskNewInvite": "Nhắn {name} xin lời mời mới",
+  "@wsfAskNewInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfAlreadyMember": "Bạn đã ở trong {name}",
+  "@wsfAlreadyMember": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfAlreadyMemberText": "Vai trò hiện tại của bạn: {role}. Không cần dùng lời mời này nữa.",
+  "@wsfAlreadyMemberText": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfOpenNotes": "Mở ghi chú",
+  "wsfWrongAccount": "Lời mời này dành cho tài khoản khác",
+  "wsfWrongAccountText": "Lời mời gửi tới {sent}, còn bạn đang đăng nhập bằng {current}. Hãy đăng nhập đúng tài khoản.",
+  "@wsfWrongAccountText": {
+    "placeholders": {
+      "sent": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfSwitchAccount": "Đổi tài khoản",
+  "wsfContinueGoogle": "Tiếp tục với Google",
+  "wsfContinueApple": "Tiếp tục với Apple",
+  "wsfAfterLogin": "Đăng nhập xong, bạn quay lại đúng lời mời này.",
+  "wsfSlideToJoinName": "Trượt để tham gia {name}",
+  "@wsfSlideToJoinName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfSlideAltHint": "Có thể chạm vào nút tròn thay vì trượt.",
+  "wsfStepSignIn": "1 · Đăng nhập",
+  "wsfWelcomeTo": "Chào mừng đến {name}!",
+  "@wsfWelcomeTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfJoinedText": "Bạn là {role}. {inviter} đã được báo là bạn vào.",
+  "@wsfJoinedText": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "inviter": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfInvitedYou": "{inviter} đã mời bạn",
+  "@wsfInvitedYou": {
+    "placeholders": {
+      "inviter": {
+        "type": "String"
+      }
+    }
+  },
+  "wsfMemberCount": "{n} thành viên",
+  "@wsfMemberCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wsfJoinAsRole": "BẠN SẼ THAM GIA VỚI VAI TRÒ",
+  "wsfLinkValid6": "Liên kết còn hiệu lực 6 ngày",
+  "wsfSlideOrTap": "Trượt hoặc chạm để tham gia",
+  "wsfClose": "Đóng",
+  "wsfBack": "Quay lại",
+  "wsfRoleDescOwner": "Quản lý mọi thứ: thành viên, gói, xóa không gian làm việc, chuyển quyền.",
+  "wsfRoleDescAdmin": "Quản lý thành viên và cài đặt chung; không xóa được không gian làm việc.",
+  "wsfRoleDescEditor": "Tạo, sửa, xóa ghi chú, sự kiện và công việc.",
+  "wsfRoleDescCommenter": "Đọc mọi thứ và bình luận; không sửa nội dung.",
+  "wsfRoleDescViewer": "Chỉ đọc.",
+  "wsfAbilityCommenterYes1": "Đọc mọi thứ và bình luận",
+  "wsfAbilityCommenterNo1": "Sửa nội dung",
+  "wsfAbilityViewerYes1": "Đọc ghi chú và lịch",
+  "wsfAbilityViewerNo1": "Bình luận hoặc sửa",
+  "wsfAbilityEditYes1": "Xem và sửa mọi ghi chú",
+  "wsfAbilityEditYes2": "Tạo sự kiện lịch, giao việc",
+  "wsfAbilityEditNo1": "Mời hay xóa thành viên"
 }

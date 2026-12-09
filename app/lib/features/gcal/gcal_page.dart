@@ -67,13 +67,13 @@ class _GcalPageState extends ConsumerState<GcalPage> {
         !available ||
             s.status == GcalStatus.disconnected ||
             s.status == GcalStatus.connected
-        ? GcalStrings.settingsTitle
-        : GcalStrings.errorScreenTitle;
+        ? context.gs.settingsTitle
+        : context.gs.errorScreenTitle;
     return Scaffold(
       backgroundColor: context.tokens.bg,
       body: SubpageScaffold(
         title: title,
-        backLabel: GcalStrings.back,
+        backLabel: context.gs.back,
         children: body,
       ),
     );
@@ -97,7 +97,7 @@ class _GcalPageState extends ConsumerState<GcalPage> {
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Text(
-                  GcalStrings.oneWay,
+                  context.gs.oneWay,
                   style: ts(t.ink2, AppTokens.tSm, h: 1.4),
                 ),
               ),
@@ -107,69 +107,69 @@ class _GcalPageState extends ConsumerState<GcalPage> {
           Semantics(
             header: true,
             child: Text(
-              GcalStrings.introTitle,
+              context.gs.introTitle,
               style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25),
             ),
           ),
           const SizedBox(height: AppTokens.s2),
           Text(
-            GcalStrings.introText,
+            context.gs.introText,
             style: ts(t.ink2, AppTokens.tBody, h: 1.5),
           ),
-          const GcalHead(GcalStrings.stepsHead),
+          GcalHead(context.gs.stepsHead),
           GcalCard(
             child: Column(
               children: [
-                for (var i = 0; i < GcalStrings.steps.length; i++)
+                for (var i = 0; i < context.gs.steps.length; i++)
                   GcalPoint(
                     leadingText: '${i + 1}',
-                    title: GcalStrings.steps[i].$1,
-                    text: GcalStrings.steps[i].$2,
+                    title: context.gs.steps[i].$1,
+                    text: context.gs.steps[i].$2,
                   ),
               ],
             ),
           ),
-          const GcalHead(GcalStrings.willHead),
+          GcalHead(context.gs.willHead),
           GcalCard(
             child: Column(
-              children: [for (final w in GcalStrings.will) GcalPoint(title: w)],
+              children: [for (final w in context.gs.will) GcalPoint(title: w)],
             ),
           ),
-          const GcalHead(GcalStrings.willNotHead),
+          GcalHead(context.gs.willNotHead),
           GcalCard(
             child: Column(
               children: [
-                for (final w in GcalStrings.willNot)
+                for (final w in context.gs.willNot)
                   GcalPoint(title: w, icon: 'x'),
               ],
             ),
           ),
           const SizedBox(height: AppTokens.s3),
-          Text(GcalStrings.scopeNote, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          Text(context.gs.scopeNote, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           const SizedBox(height: AppTokens.s4),
           if (offline)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: AppTokens.s3),
               child: NoteBox(
                 tone: NoteTone.warn,
                 icon: 'cloud_off',
-                text: GcalStrings.needNetConnect,
+                text: context.gs.needNetConnect,
               ),
             ),
           if (failed)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: AppTokens.s3),
               child: NoteBox(
                 key: Key('gcal-connect-failed'),
                 tone: NoteTone.danger,
                 icon: 'alert',
-                text: GcalStrings.connectFailed,
+                text: context.gs.connectFailed,
               ),
             ),
           KeyedSubtree(
             key: const Key('gcal-connect'),
             child: PillButton(
-              label: GcalStrings.continueGoogle,
+              label: context.gs.continueGoogle,
               onTap: offline || _busy ? null : onConnect,
             ),
           ),
@@ -177,7 +177,7 @@ class _GcalPageState extends ConsumerState<GcalPage> {
           KeyedSubtree(
             key: const Key('gcal-later'),
             child: PillButton(
-              label: GcalStrings.later,
+              label: context.gs.later,
               kind: BtnKind.text,
               onTap: () => context.go('/settings'),
             ),
@@ -191,20 +191,20 @@ class _GcalPageState extends ConsumerState<GcalPage> {
     StateBlock(
       key: const Key('gcal-cancelled'),
       art: const ToneArt(icon: 'calendar', tone: NoteTone.neutral),
-      title: GcalStrings.cancelledTitle,
-      text: GcalStrings.cancelledText,
+      title: context.gs.cancelledTitle,
+      text: context.gs.cancelledText,
       actions: [
         KeyedSubtree(
           key: const Key('gcal-retry'),
           child: PillButton(
-            label: GcalStrings.retry,
+            label: context.gs.retry,
             onTap: _busy ? null : onRetry,
           ),
         ),
         KeyedSubtree(
           key: const Key('gcal-later'),
           child: PillButton(
-            label: GcalStrings.later,
+            label: context.gs.later,
             kind: BtnKind.text,
             onTap: () => context.go('/settings'),
           ),
@@ -219,13 +219,13 @@ class _GcalPageState extends ConsumerState<GcalPage> {
       StateBlock(
         key: const Key('gcal-blocked'),
         art: const ToneArt(icon: 'lock', tone: NoteTone.warn),
-        title: GcalStrings.blockedTitle,
-        text: GcalStrings.blockedText,
+        title: context.gs.blockedTitle,
+        text: context.gs.blockedText,
         actions: [
           Padding(
             padding: const EdgeInsets.only(bottom: AppTokens.s2),
             child: Text(
-              GcalStrings.blockedHint,
+              context.gs.blockedHint,
               textAlign: TextAlign.center,
               style: ts(t.ink3, AppTokens.tSm, h: 1.4),
             ),
@@ -233,14 +233,14 @@ class _GcalPageState extends ConsumerState<GcalPage> {
           KeyedSubtree(
             key: const Key('gcal-retry'),
             child: PillButton(
-              label: GcalStrings.otherAccount,
+              label: context.gs.otherAccount,
               onTap: _busy ? null : onRetry,
             ),
           ),
           KeyedSubtree(
             key: const Key('gcal-later'),
             child: PillButton(
-              label: GcalStrings.later,
+              label: context.gs.later,
               kind: BtnKind.text,
               onTap: () => context.go('/settings'),
             ),
@@ -268,7 +268,7 @@ class _GcalPageState extends ConsumerState<GcalPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        GcalStrings.connectedTitle,
+                        context.gs.connectedTitle,
                         style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700),
                       ),
                       Text(
@@ -281,7 +281,7 @@ class _GcalPageState extends ConsumerState<GcalPage> {
               ],
             ),
           ),
-          const GcalHead(GcalStrings.pickHead),
+          GcalHead(context.gs.pickHead),
           GcalCard(
             padding: const EdgeInsets.symmetric(
               horizontal: AppTokens.s4,
@@ -312,18 +312,18 @@ class _GcalPageState extends ConsumerState<GcalPage> {
             ),
           ),
           const SizedBox(height: AppTokens.s2),
-          Text(GcalStrings.pickHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          Text(context.gs.pickHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           const SizedBox(height: AppTokens.s3),
-          const NoteBox(
+          NoteBox(
             tone: NoteTone.info,
             icon: 'lock',
-            text: GcalStrings.onlyMe,
+            text: context.gs.onlyMe,
           ),
           const SizedBox(height: AppTokens.s4),
           KeyedSubtree(
             key: const Key('gcal-open-calendar'),
             child: PillButton(
-              label: GcalStrings.viewOnCalendar,
+              label: context.gs.viewOnCalendar,
               leading: 'calendar',
               onTap: () => context.push('/calendar/google'),
             ),
@@ -332,7 +332,7 @@ class _GcalPageState extends ConsumerState<GcalPage> {
           KeyedSubtree(
             key: const Key('gcal-manage-disconnect'),
             child: PillButton(
-              label: GcalStrings.disconnectLink,
+              label: context.gs.disconnectLink,
               kind: BtnKind.dangerSoft,
               onTap: () => context.push('/settings/gcal/disconnect'),
             ),
@@ -364,7 +364,7 @@ class _GcalPageState extends ConsumerState<GcalPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          GcalStrings.errorTitle(s.status),
+                          context.gs.errorTitle(s.status),
                           style: ts(
                             t.warn,
                             AppTokens.tBody,
@@ -373,7 +373,7 @@ class _GcalPageState extends ConsumerState<GcalPage> {
                           ),
                         ),
                         Text(
-                          GcalStrings.errorText(s.status),
+                          context.gs.errorText(s.status),
                           style: ts(t.warn, AppTokens.tSm, h: 1.4),
                         ),
                       ],
@@ -384,10 +384,10 @@ class _GcalPageState extends ConsumerState<GcalPage> {
             ),
           ),
           const SizedBox(height: AppTokens.s3),
-          const NoteBox(
+          NoteBox(
             tone: NoteTone.ok,
             icon: 'check',
-            text: GcalStrings.workspaceOk,
+            text: context.gs.workspaceOk,
           ),
           const SizedBox(height: AppTokens.s3),
           GcalCard(
@@ -397,8 +397,8 @@ class _GcalPageState extends ConsumerState<GcalPage> {
             ),
             child: GcalSwitchRow(
               id: 'gcal-hide-stale',
-              title: GcalStrings.hideStale,
-              hint: GcalStrings.hideStaleHint,
+              title: context.gs.hideStale,
+              hint: context.gs.hideStaleHint,
               value: s.hideStale,
               onChanged: n.setHideStale,
             ),
@@ -407,30 +407,30 @@ class _GcalPageState extends ConsumerState<GcalPage> {
           if (_err != null && _err != GcalActionError.needsNetwork)
             Padding(
               padding: const EdgeInsets.only(bottom: AppTokens.s3),
-              child: const NoteBox(
+              child: NoteBox(
                 tone: NoteTone.danger,
                 icon: 'alert',
-                text: GcalStrings.reconnectFailed,
+                text: context.gs.reconnectFailed,
               ),
             ),
           Text(
-            GcalStrings.reconnectHint,
+            context.gs.reconnectHint,
             style: ts(t.ink2, AppTokens.tSm, h: 1.45),
           ),
           const SizedBox(height: AppTokens.s3),
           if (offline)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: AppTokens.s3),
               child: NoteBox(
                 tone: NoteTone.warn,
                 icon: 'cloud_off',
-                text: GcalStrings.needNetReconnect,
+                text: context.gs.needNetReconnect,
               ),
             ),
           KeyedSubtree(
             key: const Key('gcal-reconnect'),
             child: PillButton(
-              label: GcalStrings.reconnect,
+              label: context.gs.reconnect,
               leading: 'refresh',
               onTap: offline || _busy ? null : () => _run(n.reconnect),
             ),
@@ -439,7 +439,7 @@ class _GcalPageState extends ConsumerState<GcalPage> {
           KeyedSubtree(
             key: const Key('gcal-to-calendar'),
             child: PillButton(
-              label: GcalStrings.toCalendar,
+              label: context.gs.toCalendar,
               kind: BtnKind.tonal,
               onTap: () => context.go('/calendar'),
             ),
@@ -448,7 +448,7 @@ class _GcalPageState extends ConsumerState<GcalPage> {
           KeyedSubtree(
             key: const Key('gcal-disconnect-link'),
             child: PillButton(
-              label: GcalStrings.dropIt,
+              label: context.gs.dropIt,
               kind: BtnKind.dangerSoft,
               onTap: () => context.push('/settings/gcal/disconnect'),
             ),
@@ -461,11 +461,11 @@ class _GcalPageState extends ConsumerState<GcalPage> {
 
 class _Unavailable extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => const StateBlock(
+  Widget build(BuildContext context) => StateBlock(
     key: Key('gcal-unavailable'),
     art: ToneArt(icon: 'cloud_off', tone: NoteTone.neutral),
-    title: GcalStrings.unavailableTitle,
-    text: GcalStrings.unavailableText,
+    title: context.gs.unavailableTitle,
+    text: context.gs.unavailableText,
   );
 }
 

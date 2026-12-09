@@ -31,20 +31,20 @@ class GcalDisconnectPage extends ConsumerWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  GcalStrings.confirmTitle,
+                  context.gs.confirmTitle,
                   style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25),
                 ),
               ),
               const SizedBox(height: AppTokens.s2),
               Text(
-                GcalStrings.confirmText,
+                context.gs.confirmText,
                 style: ts(t.ink2, AppTokens.tSm, h: 1.45),
               ),
               const SizedBox(height: AppTokens.s4),
               KeyedSubtree(
                 key: const Key('gcal-confirm-disconnect'),
                 child: PillButton(
-                  label: GcalStrings.confirmDisconnect,
+                  label: context.gs.confirmDisconnect,
                   kind: BtnKind.danger,
                   onTap: () => Navigator.of(ctx).pop(true),
                 ),
@@ -53,7 +53,7 @@ class GcalDisconnectPage extends ConsumerWidget {
               KeyedSubtree(
                 key: const Key('gcal-cancel'),
                 child: PillButton(
-                  label: GcalStrings.cancel,
+                  label: context.gs.cancel,
                   kind: BtnKind.text,
                   onTap: () => Navigator.of(ctx).pop(false),
                 ),
@@ -73,8 +73,8 @@ class GcalDisconnectPage extends ConsumerWidget {
       SnackBar(
         content: Text(
           pending
-              ? GcalStrings.revokePendingToast
-              : GcalStrings.disconnectedToast,
+              ? context.gs.revokePendingToast
+              : context.gs.disconnectedToast,
         ),
       ),
     );
@@ -89,28 +89,28 @@ class GcalDisconnectPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
-        title: GcalStrings.disconnectTitle,
-        backLabel: GcalStrings.back,
+        title: context.gs.disconnectTitle,
+        backLabel: context.gs.back,
         fallbackRoute: '/settings/gcal',
         children: [
           KeyedSubtree(
             key: const Key('gcal-disconnect-page'),
             child: !connected
-                ? const StateBlock(
+                ? StateBlock(
                     art: ToneArt(icon: 'calendar', tone: NoteTone.neutral),
-                    title: GcalStrings.notConnected,
-                    text: GcalStrings.notConnectedText,
+                    title: context.gs.notConnected,
+                    text: context.gs.notConnectedText,
                   )
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (offline)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.only(bottom: AppTokens.s3),
                           child: NoteBox(
                             tone: NoteTone.warn,
                             icon: 'cloud_off',
-                            text: GcalStrings.offlineNote,
+                            text: context.gs.offlineNote,
                           ),
                         ),
                       GcalCard(
@@ -132,7 +132,7 @@ class GcalDisconnectPage extends ConsumerWidget {
                                   ),
                                   if (s.account != null)
                                     Text(
-                                      GcalStrings.connectedSince(
+                                      context.gs.connectedSince(
                                         s.account!.connectedAtUtc,
                                       ),
                                       style: ts(t.ink3, AppTokens.tXs),
@@ -143,11 +143,11 @@ class GcalDisconnectPage extends ConsumerWidget {
                           ],
                         ),
                       ),
-                      const GcalHead(GcalStrings.whenHead),
+                      GcalHead(context.gs.whenHead),
                       GcalCard(
                         child: Column(
                           children: [
-                            for (final c in GcalStrings.consequences)
+                            for (final c in context.gs.consequences)
                               GcalPoint(title: c.$1, text: c.$2),
                           ],
                         ),
@@ -156,7 +156,7 @@ class GcalDisconnectPage extends ConsumerWidget {
                       KeyedSubtree(
                         key: const Key('gcal-disconnect'),
                         child: PillButton(
-                          label: GcalStrings.disconnectTitle,
+                          label: context.gs.disconnectTitle,
                           kind: BtnKind.danger,
                           onTap: () => _confirm(context, ref),
                         ),
@@ -165,7 +165,7 @@ class GcalDisconnectPage extends ConsumerWidget {
                       KeyedSubtree(
                         key: const Key('gcal-keep'),
                         child: PillButton(
-                          label: GcalStrings.keep,
+                          label: context.gs.keep,
                           kind: BtnKind.tonal,
                           onTap: () => context.canPop()
                               ? context.pop()
