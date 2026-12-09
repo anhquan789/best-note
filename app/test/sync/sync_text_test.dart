@@ -3,7 +3,11 @@ import 'package:best_note/core/widgets/app_widgets.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/sync/sync_coordinator.dart';
 import 'package:best_note/features/sync/sync_text.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final l = lookupAppLocalizations(const Locale('vi'));
 
 OutboxOp op(String entity, OutboxKind kind, String payload, {String id = 'x'}) => OutboxOp(opId: 'o', entity: entity, entityId: id, kind: kind, payload: payload, baseRevision: 0, createdAt: DateTime.utc(2026, 11, 20));
 
@@ -30,27 +34,27 @@ void main() {
     ];
     for (final (entity, kind, payload, icon, tone, title, subtitle) in cases) {
       test('$entity/${kind.name} $payload → "$title" · $subtitle', () {
-        final d = describeOp(op(entity, kind, payload));
+        final d = describeOp(l, op(entity, kind, payload));
         expect((d.icon, d.tone, d.title, d.subtitle), (icon, tone, title, subtitle));
       });
     }
 
     test('payload hỏng hoặc thiếu trường: không sập, dùng tên chung', () {
-      expect(describeOp(op('note', OutboxKind.update, 'không phải json')).title, 'Ghi chú');
-      expect(describeOp(op('note', OutboxKind.update, '[1,2]')).title, 'Ghi chú');
-      expect(describeOp(op('note', OutboxKind.update, '{"title":""}')).title, 'Ghi chú');
-      expect(describeOp(op('member', OutboxKind.update, '{"role":"khong-co"}')).subtitle, 'Đổi vai trò');
+      expect(describeOp(l, op('note', OutboxKind.update, 'không phải json')).title, 'Ghi chú');
+      expect(describeOp(l, op('note', OutboxKind.update, '[1,2]')).title, 'Ghi chú');
+      expect(describeOp(l, op('note', OutboxKind.update, '{"title":""}')).title, 'Ghi chú');
+      expect(describeOp(l, op('member', OutboxKind.update, '{"role":"khong-co"}')).subtitle, 'Đổi vai trò');
     });
 
     test('thực thể lạ (phiên bản app mới hơn): vẫn mô tả được', () {
-      final d = describeOp(op('something', OutboxKind.create, '{}'));
+      final d = describeOp(l, op('something', OutboxKind.create, '{}'));
       expect((d.icon, d.title, d.subtitle), ('info', 'Thay đổi', 'Tạo mới'));
     });
 
     test('biểu tượng luôn là tên có trong bộ biểu tượng (tránh lỗi null khi dựng)', () {
       for (final e in ['note', 'event', 'task', 'folder', 'folders', 'tag', 'template', 'member', 'lạ']) {
         for (final k in OutboxKind.values) {
-          expect(AppIcon.names, contains(describeOp(op(e, k, '{}')).icon));
+          expect(AppIcon.names, contains(describeOp(l, op(e, k, '{}')).icon));
         }
       }
     });
@@ -73,7 +77,7 @@ void main() {
     ];
     for (final (st, title, text) in cases) {
       test('${st.mode.name} p${st.pending} c${st.conflicts} r${st.rejected}', () {
-        final h = syncHeadline(st);
+        final h = syncHeadline(l, st);
         expect((h.title, h.text), (title, text));
       });
     }
@@ -92,7 +96,7 @@ void main() {
       (DateTime.utc(2026, 11, 20, 9), 'Đồng bộ lần cuối: vừa xong'),
     ];
     for (final (at, want) in cases) {
-      test('$at → $want', () => expect(formatLastSynced(at, now, tz), want));
+      test('$at → $want', () => expect(formatLastSynced(l, at, now, tz), want));
     }
   });
 }
@@ -112,7 +116,7 @@ void pendingTextTests() {
     ];
     for (final (st, title, text) in cases) {
       test('${st.mode.name} p${st.pending} c${st.conflicts} r${st.rejected}', () {
-        final h = pendingHeadline(st);
+        final h = pendingHeadline(l, st);
         expect((h.title, h.text), (title, text));
       });
     }
@@ -120,9 +124,9 @@ void pendingTextTests() {
 
   group('pendingItemSubtitle', () {
     test('chưa thử lần nào: giữ nguyên mô tả; đã thử thì thêm số lần', () {
-      expect(pendingItemSubtitle('Sửa ghi chú', 0), 'Sửa ghi chú');
-      expect(pendingItemSubtitle('Sửa ghi chú', 1), 'Sửa ghi chú · đã thử 1 lần');
-      expect(pendingItemSubtitle('Sửa ghi chú', 12), 'Sửa ghi chú · đã thử 12 lần');
+      expect(pendingItemSubtitle(l, 'Sửa ghi chú', 0), 'Sửa ghi chú');
+      expect(pendingItemSubtitle(l, 'Sửa ghi chú', 1), 'Sửa ghi chú · đã thử 1 lần');
+      expect(pendingItemSubtitle(l, 'Sửa ghi chú', 12), 'Sửa ghi chú · đã thử 12 lần');
     });
   });
 }
