@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -51,8 +52,8 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
   Widget build(BuildContext context) {
     final t = context.tokens;
     return DeleteScaffold(
-      title: 'Xác nhận xóa',
-      bottom: PillButton(label: 'Hủy, giữ tài khoản', kind: BtnKind.tonal, onTap: () => context.go('/settings/profile')),
+      title: context.l10n.authDelConfirmTitle,
+      bottom: PillButton(label: context.l10n.authDelConfirmCancel, kind: BtnKind.tonal, onTap: () => context.go('/settings/profile')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s5),
         children: [
@@ -73,7 +74,7 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
                 const SizedBox(width: AppTokens.s3),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(_verified ? 'Đã xác minh là bạn' : 'Xác minh đây là bạn', style: ts(t.ink, 17, w: FontWeight.w800)),
+                    Text(_verified ? context.l10n.authDelConfirmVerified : context.l10n.authDelConfirmVerify, style: ts(t.ink, 17, w: FontWeight.w800)),
                     Text('quan@example.com', style: ts(t.ink3, 14)),
                   ]),
                 ),
@@ -90,23 +91,23 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
             child: Column(children: [
               _HoldButton(controller: _hold, enabled: _verified),
               const SizedBox(height: AppTokens.d18),
-              Text('Giữ nút để xóa tài khoản', style: ts(_verified ? t.ink : t.ink2, 17, w: FontWeight.w800)),
+              Text(context.l10n.authDelConfirmHoldTitle, style: ts(_verified ? t.ink : t.ink2, 17, w: FontWeight.w800)),
               const SizedBox(height: AppTokens.s1),
-              Text('Giữ khoảng 2 giây; thả sớm sẽ hủy', style: ts(t.ink3, 12)),
+              Text(context.l10n.authDelConfirmHoldHint, style: ts(t.ink3, 12)),
               const SizedBox(height: AppTokens.d14),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: _verified ? () => setState(() => _typing = !_typing) : null,
                 child: SizedBox(
                   height: AppTokens.touchMin,
-                  child: Center(child: Text('Không giữ được? Gõ xác nhận thay thế', style: ts(t.primary, 15, w: FontWeight.w700))),
+                  child: Center(child: Text(context.l10n.authDelConfirmTypeInstead, style: ts(t.primary, 15, w: FontWeight.w700))),
                 ),
               ),
             ]),
           ),
           if (_verified && _typing) ...[
             const SizedBox(height: AppTokens.s3),
-            Text('Gõ “XÓA” để xác nhận', style: ts(t.ink, 15, w: FontWeight.w800)),
+            Text(context.l10n.authDelConfirmTypePrompt, style: ts(t.ink, 15, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s2),
             Container(
               height: 48,
@@ -116,7 +117,7 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
               child: TextField(controller: _typed, textCapitalization: TextCapitalization.characters, style: ts(t.ink, 16), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
             const SizedBox(height: AppTokens.s3),
-            PillButton(label: 'Xóa tài khoản vĩnh viễn', kind: BtnKind.danger, onTap: _typed.text.trim().toUpperCase() == 'XÓA' ? _finish : null),
+            PillButton(label: context.l10n.authDelConfirmFinal, kind: BtnKind.danger, onTap: _typed.text.trim().toUpperCase() == context.l10n.authDelConfirmWord ? _finish : null),
           ],
         ],
       ),
@@ -133,7 +134,7 @@ class ReauthGoogleButton extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: 'Đăng nhập lại bằng Google',
+      label: context.l10n.authDelConfirmReauth,
       child: GestureDetector(
         onTap: onTap,
         child: Container(
@@ -147,7 +148,7 @@ class ReauthGoogleButton extends StatelessWidget {
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             ProviderButton.mark(),
             const SizedBox(width: AppTokens.s3),
-            Text('Đăng nhập lại bằng Google', style: ts(t.ink, 16, w: FontWeight.w700)),
+            Text(context.l10n.authDelConfirmReauth, style: ts(t.ink, 16, w: FontWeight.w700)),
           ]),
         ),
       ),
@@ -172,13 +173,13 @@ class _Stepper extends StatelessWidget {
     return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
       dot('1', verified, !verified),
       const SizedBox(width: AppTokens.s2),
-      Text('Xác minh', style: ts(t.ink, 14, w: FontWeight.w800)),
+      Text(context.l10n.authDelStepVerify, style: ts(t.ink, 14, w: FontWeight.w800)),
       const SizedBox(width: AppTokens.s3),
       SizedBox(width: AppTokens.touchLg, child: Divider(color: t.line, thickness: 1.5, height: 1)),
       const SizedBox(width: AppTokens.s3),
       dot('2', false, verified),
       const SizedBox(width: AppTokens.s2),
-      Text('Giữ để xóa', style: ts(verified ? t.ink : t.ink3, 14, w: FontWeight.w800)),
+      Text(context.l10n.authDelStepHold, style: ts(verified ? t.ink : t.ink3, 14, w: FontWeight.w800)),
     ]);
   }
 }
@@ -194,7 +195,7 @@ class _HoldButton extends StatelessWidget {
     final t = context.tokens;
     return Semantics(
       button: true,
-      label: 'Giữ để xóa tài khoản',
+      label: context.l10n.authDelHoldLabel,
       child: GestureDetector(
         onTapDown: enabled ? (_) => controller.forward() : null,
         onTapUp: enabled ? (_) => controller.reverse() : null,

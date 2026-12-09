@@ -13856,6 +13856,1248 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa xóa được ảnh. Thử lại sau.'**
   String get imageDeleteFailed;
+
+  /// No description provided for @authChooseSignedIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập thành công'**
+  String get authChooseSignedIn;
+
+  /// No description provided for @authDemoUserName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quân Phạm'**
+  String get authDemoUserName;
+
+  /// No description provided for @authChooseTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu thế nào?'**
+  String get authChooseTitle;
+
+  /// No description provided for @authChooseLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.'**
+  String get authChooseLead;
+
+  /// No description provided for @authChooseLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau — vào app trước'**
+  String get authChooseLater;
+
+  /// No description provided for @authChooseLaterHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tham gia không gian nào thì bạn sẽ thấy màn hình trống có hướng dẫn, không xem được dữ liệu của người khác.'**
+  String get authChooseLaterHint;
+
+  /// No description provided for @authChooseCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo không gian làm việc'**
+  String get authChooseCreate;
+
+  /// No description provided for @authChooseCreateHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dành cho team mới: đặt tên, chọn màu, mời mọi người.'**
+  String get authChooseCreateHint;
+
+  /// No description provided for @authChooseJoin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi có lời mời'**
+  String get authChooseJoin;
+
+  /// No description provided for @authChooseJoinHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán liên kết mời mà đồng đội gửi cho bạn.'**
+  String get authChooseJoinHint;
+
+  /// No description provided for @authChooseJoinInput.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán liên kết mời…'**
+  String get authChooseJoinInput;
+
+  /// No description provided for @authChooseJoinOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lời mời'**
+  String get authChooseJoinOpen;
+
+  /// No description provided for @authConsentUserIdSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'\"a91f…c3e (ẩn danh / anonymous)\"'**
+  String get authConsentUserIdSample;
+
+  /// No description provided for @authConsentNoteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiêu đề ghi chú'**
+  String get authConsentNoteTitle;
+
+  /// No description provided for @authConsentNoteBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung ghi chú'**
+  String get authConsentNoteBody;
+
+  /// No description provided for @authConsentComments.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get authConsentComments;
+
+  /// No description provided for @authConsentEmailName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email, tên'**
+  String get authConsentEmailName;
+
+  /// No description provided for @authConsentAnonId.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã ẩn danh'**
+  String get authConsentAnonId;
+
+  /// No description provided for @authConsentTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có muốn giúp cải thiện Team Notes?'**
+  String get authConsentTitle;
+
+  /// No description provided for @authConsentLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn nào cũng được và mọi tính năng vẫn dùng đầy đủ. Chưa chọn thì app chưa gửi gì cả.'**
+  String get authConsentLead;
+
+  /// No description provided for @authConsentOnlyMeasure.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chúng tôi chỉ đo'**
+  String get authConsentOnlyMeasure;
+
+  /// No description provided for @authConsentMeasure1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màn hình bạn mở, nút bạn chạm (ví dụ “tạo ghi chú”)'**
+  String get authConsentMeasure1;
+
+  /// No description provided for @authConsentMeasure2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu máy, hệ điều hành, phiên bản app'**
+  String get authConsentMeasure2;
+
+  /// No description provided for @authConsentMeasure3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã ẩn danh, không phải email'**
+  String get authConsentMeasure3;
+
+  /// No description provided for @authConsentNeverCollect.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không bao giờ thu'**
+  String get authConsentNeverCollect;
+
+  /// No description provided for @authConsentNever1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung và tiêu đề ghi chú, bình luận'**
+  String get authConsentNever1;
+
+  /// No description provided for @authConsentNever2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên người, email, tên không gian làm việc'**
+  String get authConsentNever2;
+
+  /// No description provided for @authConsentNever3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vị trí, danh bạ, ảnh'**
+  String get authConsentNever3;
+
+  /// No description provided for @authConsentWhyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để làm gì?'**
+  String get authConsentWhyTitle;
+
+  /// No description provided for @authConsentWhyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Biết tính năng nào hay dùng, chỗ nào hay bị bỏ dở, để sửa app cho dễ dùng hơn. Không dùng để quảng cáo.'**
+  String get authConsentWhyText;
+
+  /// No description provided for @authConsentWhoTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ai nhận dữ liệu?'**
+  String get authConsentWhoTitle;
+
+  /// No description provided for @authConsentReadPolicy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc chính sách quyền riêng tư'**
+  String get authConsentReadPolicy;
+
+  /// No description provided for @authConsentHideSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ẩn sự kiện mẫu'**
+  String get authConsentHideSample;
+
+  /// No description provided for @authConsentShowSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem một sự kiện mẫu'**
+  String get authConsentShowSample;
+
+  /// No description provided for @authConsentFooter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu máy của bạn đang hạn chế theo dõi, app luôn tôn trọng cài đặt đó dù bạn chọn Đồng ý. Bạn đổi ý lúc nào cũng được ở Cài đặt › Quyền riêng tư.'**
+  String get authConsentFooter;
+
+  /// No description provided for @authConsentDecline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đồng ý'**
+  String get authConsentDecline;
+
+  /// No description provided for @authConsentAgree.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng ý'**
+  String get authConsentAgree;
+
+  /// No description provided for @authDelConfirmTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận xóa'**
+  String get authDelConfirmTitle;
+
+  /// No description provided for @authDelConfirmCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy, giữ tài khoản'**
+  String get authDelConfirmCancel;
+
+  /// No description provided for @authDelConfirmVerified.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xác minh là bạn'**
+  String get authDelConfirmVerified;
+
+  /// No description provided for @authDelConfirmVerify.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh đây là bạn'**
+  String get authDelConfirmVerify;
+
+  /// No description provided for @authDelConfirmHoldTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ nút để xóa tài khoản'**
+  String get authDelConfirmHoldTitle;
+
+  /// No description provided for @authDelConfirmHoldHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ khoảng 2 giây; thả sớm sẽ hủy'**
+  String get authDelConfirmHoldHint;
+
+  /// No description provided for @authDelConfirmTypeInstead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không giữ được? Gõ xác nhận thay thế'**
+  String get authDelConfirmTypeInstead;
+
+  /// No description provided for @authDelConfirmTypePrompt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ “XÓA” để xác nhận'**
+  String get authDelConfirmTypePrompt;
+
+  /// No description provided for @authDelConfirmWord.
+  ///
+  /// In vi, this message translates to:
+  /// **'XÓA'**
+  String get authDelConfirmWord;
+
+  /// No description provided for @authDelConfirmFinal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa tài khoản vĩnh viễn'**
+  String get authDelConfirmFinal;
+
+  /// No description provided for @authDelConfirmReauth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập lại bằng Google'**
+  String get authDelConfirmReauth;
+
+  /// No description provided for @authDelStepVerify.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh'**
+  String get authDelStepVerify;
+
+  /// No description provided for @authDelStepHold.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ để xóa'**
+  String get authDelStepHold;
+
+  /// No description provided for @authDelHoldLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ để xóa tài khoản'**
+  String get authDelHoldLabel;
+
+  /// No description provided for @authDelDone1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này'**
+  String get authDelDone1;
+
+  /// No description provided for @authDelDone2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn'**
+  String get authDelDone2;
+
+  /// No description provided for @authDelDone3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team'**
+  String get authDelDone3;
+
+  /// No description provided for @authDelDone4.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư'**
+  String get authDelDone4;
+
+  /// No description provided for @authDelDoneTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản đã được xóa'**
+  String get authDelDoneTitle;
+
+  /// No description provided for @authDelDoneLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng Team Calendar Notes.'**
+  String get authDelDoneLead;
+
+  /// No description provided for @authDelDoneNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được.'**
+  String get authDelDoneNote;
+
+  /// No description provided for @authDelDoneBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về màn hình đăng nhập'**
+  String get authDelDoneBack;
+
+  /// No description provided for @authDelInfo1Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hồ sơ, ảnh và email của bạn bị xóa'**
+  String get authDelInfo1Title;
+
+  /// No description provided for @authDelInfo1Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên, ảnh đại diện, email và cài đặt cá nhân bị xóa khỏi hệ thống. Bạn không đăng nhập lại được bằng tài khoản này.'**
+  String get authDelInfo1Text;
+
+  /// No description provided for @authDelInfo2Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn bị loại khỏi mọi không gian làm việc'**
+  String get authDelInfo2Title;
+
+  /// No description provided for @authDelInfo2Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn rời 3 không gian: Studio Hoa Mai, Kuma 開発チーム, Gia đình. Nếu bạn là chủ sở hữu, bạn phải chuyển quyền hoặc xóa không gian trước (bước tiếp theo).'**
+  String get authDelInfo2Text;
+
+  /// No description provided for @authDelInfo3Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung bạn tạo ở lại cho team'**
+  String get authDelInfo3Title;
+
+  /// No description provided for @authDelInfo3Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Người dùng đã xóa” (giả định, chờ chốt).'**
+  String get authDelInfo3Text;
+
+  /// No description provided for @authDelInfo4Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết đăng nhập bị thu hồi'**
+  String get authDelInfo4Title;
+
+  /// No description provided for @authDelInfo4Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền đăng nhập bằng Google/Apple đã cấp cho app bị thu hồi; Lịch Google (nếu có) cũng ngắt kết nối. Nếu thu hồi lỗi, app sẽ thử lại sau.'**
+  String get authDelInfo4Text;
+
+  /// No description provided for @authDelInfo5Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiết bị này ngừng nhận thông báo'**
+  String get authDelInfo5Title;
+
+  /// No description provided for @authDelInfo5Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư (số ngày do bộ phận pháp lý chốt).'**
+  String get authDelInfo5Text;
+
+  /// No description provided for @authDelInfoTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa tài khoản'**
+  String get authDelInfoTitle;
+
+  /// No description provided for @authDelInfoKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ tài khoản'**
+  String get authDelInfoKeep;
+
+  /// No description provided for @authDelInfoContinue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục xóa'**
+  String get authDelInfoContinue;
+
+  /// No description provided for @authDelInfoHeading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trước khi xóa, bạn nên biết'**
+  String get authDelInfoHeading;
+
+  /// No description provided for @authDelInfoLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc này không hoàn tác được. Chạm từng mục để xem chi tiết.'**
+  String get authDelInfoLead;
+
+  /// No description provided for @authDelInfoExportAsk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Muốn giữ bản sao dữ liệu?'**
+  String get authDelInfoExportAsk;
+
+  /// No description provided for @authDelInfoExport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất dữ liệu trước'**
+  String get authDelInfoExport;
+
+  /// No description provided for @authDelInfoAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đang xóa tài khoản đăng nhập bằng Google (quan@example.com).'**
+  String get authDelInfoAccount;
+
+  /// No description provided for @authDelOwnerTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xử lý không gian của bạn'**
+  String get authDelOwnerTitle;
+
+  /// No description provided for @authDelOwnerCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get authDelOwnerCancel;
+
+  /// No description provided for @authDelOwnerContinue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục'**
+  String get authDelOwnerContinue;
+
+  /// No description provided for @authDelOwnerBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn là chủ sở hữu nên chưa xóa được tài khoản. Mỗi không gian cần một chủ sở hữu — hãy chuyển quyền hoặc xóa không gian.'**
+  String get authDelOwnerBanner;
+
+  /// No description provided for @authDelOwnerAllDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xử lý xong'**
+  String get authDelOwnerAllDone;
+
+  /// No description provided for @authDelOwnerSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi không gian cần một chủ sở hữu hoặc bị xóa'**
+  String get authDelOwnerSub;
+
+  /// No description provided for @authDelOwnerTodoHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'CẦN XỬ LÝ'**
+  String get authDelOwnerTodoHead;
+
+  /// No description provided for @authDelOwnerWs1Sub.
+  ///
+  /// In vi, this message translates to:
+  /// **'6 thành viên · bạn là chủ sở hữu'**
+  String get authDelOwnerWs1Sub;
+
+  /// No description provided for @authDelOwnerTransfer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển quyền'**
+  String get authDelOwnerTransfer;
+
+  /// No description provided for @authDelOwnerDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa không gian'**
+  String get authDelOwnerDelete;
+
+  /// No description provided for @authDelOwnerSoloName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Góc riêng của Quân'**
+  String get authDelOwnerSoloName;
+
+  /// No description provided for @authDelOwnerSoloSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ có mình bạn · sẽ bị xóa cùng tài khoản'**
+  String get authDelOwnerSoloSub;
+
+  /// No description provided for @authDelOwnerSoloAck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi hiểu không gian này và 12 ghi chú sẽ bị xóa'**
+  String get authDelOwnerSoloAck;
+
+  /// No description provided for @authDelOwnerMemberHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'BẠN CHỈ LÀ THÀNH VIÊN — KHÔNG CẦN LÀM GÌ'**
+  String get authDelOwnerMemberHead;
+
+  /// No description provided for @authDemoWsKuma.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kuma 開発チーム'**
+  String get authDemoWsKuma;
+
+  /// No description provided for @authDelOwnerMemberSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn bị loại; nội dung ở lại cho team'**
+  String get authDelOwnerMemberSub;
+
+  /// No description provided for @authDelOwnerRoleEditor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người chỉnh sửa'**
+  String get authDelOwnerRoleEditor;
+
+  /// No description provided for @authDemoWsFamily.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gia đình'**
+  String get authDemoWsFamily;
+
+  /// No description provided for @authDelOwnerRoleAdmin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên'**
+  String get authDelOwnerRoleAdmin;
+
+  /// No description provided for @authDelOwnerHandled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xử lý'**
+  String get authDelOwnerHandled;
+
+  /// No description provided for @authDelOwnerPending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xử lý'**
+  String get authDelOwnerPending;
+
+  /// No description provided for @authAuthBack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get authAuthBack;
+
+  /// No description provided for @authIntroTitle1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cả team cùng viết một ghi chú'**
+  String get authIntroTitle1;
+
+  /// No description provided for @authIntroTitle2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch và ghi chú đi liền nhau'**
+  String get authIntroTitle2;
+
+  /// No description provided for @authIntroTitle3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mất mạng vẫn làm việc'**
+  String get authIntroTitle3;
+
+  /// No description provided for @authIntroText1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại.'**
+  String get authIntroText1;
+
+  /// No description provided for @authIntroText2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi sự kiện có sẵn một trang ghi chú: chương trình, quyết định, công việc.'**
+  String get authIntroText2;
+
+  /// No description provided for @authIntroText3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại.'**
+  String get authIntroText3;
+
+  /// No description provided for @authIntroSkip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ qua'**
+  String get authIntroSkip;
+
+  /// No description provided for @authIntroStart.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu'**
+  String get authIntroStart;
+
+  /// No description provided for @authIntroNext.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp'**
+  String get authIntroNext;
+
+  /// No description provided for @authDemoAvatarJa.
+  ///
+  /// In vi, this message translates to:
+  /// **'田'**
+  String get authDemoAvatarJa;
+
+  /// No description provided for @authIntroViewing.
+  ///
+  /// In vi, this message translates to:
+  /// **'2 người đang xem'**
+  String get authIntroViewing;
+
+  /// No description provided for @authDemoMeetingTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họp kế hoạch quý 4'**
+  String get authDemoMeetingTitle;
+
+  /// No description provided for @authDemoMeetingGoal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục tiêu: ra bản beta trước 15/12'**
+  String get authDemoMeetingGoal;
+
+  /// No description provided for @authDemoJaComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'日本語UIの確認お願い'**
+  String get authDemoJaComment;
+
+  /// No description provided for @authIntroEventLine.
+  ///
+  /// In vi, this message translates to:
+  /// **'09:00  Họp kế hoạch quý 4'**
+  String get authIntroEventLine;
+
+  /// No description provided for @authDemoRoom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phòng Sen · 3F'**
+  String get authDemoRoom;
+
+  /// No description provided for @authIntroEventNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú của sự kiện'**
+  String get authIntroEventNotes;
+
+  /// No description provided for @authDemoTask1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chốt phạm vi'**
+  String get authDemoTask1;
+
+  /// No description provided for @authDemoTask2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi báo giá cho Kuma'**
+  String get authDemoTask2;
+
+  /// No description provided for @authDemoJaTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'議事録を共有する'**
+  String get authDemoJaTask;
+
+  /// No description provided for @authIntroSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đồng bộ'**
+  String get authIntroSynced;
+
+  /// No description provided for @authIntroOnline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang có mạng'**
+  String get authIntroOnline;
+
+  /// No description provided for @authIntroTryOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử tắt mạng'**
+  String get authIntroTryOffline;
+
+  /// No description provided for @authLegalTabPrivacy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền riêng tư'**
+  String get authLegalTabPrivacy;
+
+  /// No description provided for @authLegalTabTerms.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điều khoản'**
+  String get authLegalTabTerms;
+
+  /// No description provided for @authLegalTabSupport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hỗ trợ'**
+  String get authLegalTabSupport;
+
+  /// No description provided for @authLegalP1Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chúng tôi thu thập gì'**
+  String get authLegalP1Title;
+
+  /// No description provided for @authLegalP1Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên, email và ảnh từ tài khoản Google/Apple khi bạn cho phép; nội dung ghi chú, lịch bạn tạo; thông tin thiết bị cần để đồng bộ.'**
+  String get authLegalP1Text;
+
+  /// No description provided for @authLegalP2Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng dữ liệu để làm gì'**
+  String get authLegalP2Title;
+
+  /// No description provided for @authLegalP2Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ để vận hành app: đăng nhập, đồng bộ, thông báo. Không bán dữ liệu và không dùng nội dung ghi chú để quảng cáo.'**
+  String get authLegalP2Text;
+
+  /// No description provided for @authLegalP3Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ với ai'**
+  String get authLegalP3Title;
+
+  /// No description provided for @authLegalP3Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành viên cùng không gian làm việc thấy nội dung theo vai trò. Nhà cung cấp hạ tầng chỉ xử lý theo hợp đồng.'**
+  String get authLegalP3Text;
+
+  /// No description provided for @authLegalP4Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền của bạn và xóa dữ liệu'**
+  String get authLegalP4Title;
+
+  /// No description provided for @authLegalP4Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất: theo chính sách (chốt bởi pháp lý).'**
+  String get authLegalP4Text;
+
+  /// No description provided for @authLegalT1Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chấp nhận điều khoản'**
+  String get authLegalT1Title;
+
+  /// No description provided for @authLegalT1Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi đăng nhập và dùng app, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không dùng app.'**
+  String get authLegalT1Text;
+
+  /// No description provided for @authLegalT2Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản và không gian'**
+  String get authLegalT2Title;
+
+  /// No description provided for @authLegalT2Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chịu trách nhiệm về tài khoản của mình. Chủ sở hữu quản lý thành viên và quyền trong không gian làm việc.'**
+  String get authLegalT2Text;
+
+  /// No description provided for @authLegalT3Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung của bạn'**
+  String get authLegalT3Title;
+
+  /// No description provided for @authLegalT3Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung thuộc về bạn và team của bạn. Không đăng nội dung vi phạm pháp luật hoặc lạm dụng người khác.'**
+  String get authLegalT3Text;
+
+  /// No description provided for @authLegalT4Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chấm dứt và thay đổi'**
+  String get authLegalT4Title;
+
+  /// No description provided for @authLegalT4Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có thể xóa tài khoản bất cứ lúc nào. Khi điều khoản thay đổi quan trọng, app sẽ thông báo trước.'**
+  String get authLegalT4Text;
+
+  /// No description provided for @authLegalS1Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên hệ hỗ trợ'**
+  String get authLegalS1Title;
+
+  /// No description provided for @authLegalS1Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc).'**
+  String get authLegalS1Text;
+
+  /// No description provided for @authLegalS2Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo cáo nội dung lạm dụng'**
+  String get authLegalS2Title;
+
+  /// No description provided for @authLegalS2Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gặp nội dung hoặc người dùng lạm dụng? Dùng Cài đặt › Báo cáo trong app để gửi cho hỗ trợ.'**
+  String get authLegalS2Text;
+
+  /// No description provided for @authLegalS3Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa trong app (Hồ sơ › Xóa tài khoản) hoặc qua trang web nếu bạn không còn thiết bị.'**
+  String get authLegalS3Text;
+
+  /// No description provided for @authLegalTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Pháp lý và hỗ trợ'**
+  String get authLegalTitle;
+
+  /// No description provided for @authLegalOpenWeb.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở bản web'**
+  String get authLegalOpenWeb;
+
+  /// No description provided for @authLegalOpenWebToast.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở bản web trong trình duyệt (giả lập)'**
+  String get authLegalOpenWebToast;
+
+  /// No description provided for @authLegalDraftNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản nháp minh họa để thử bố cục. Nội dung pháp lý chính thức do bộ phận pháp lý soạn (T701/T702). Trang mở theo ngôn ngữ giao diện của bạn.'**
+  String get authLegalDraftNote;
+
+  /// No description provided for @authLegalUpdated.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cập nhật lần cuối: 25/10/2026 (bản nháp)'**
+  String get authLegalUpdated;
+
+  /// No description provided for @authLegalAddressNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Địa chỉ thử — chờ tên miền thật (O-04)'**
+  String get authLegalAddressNote;
+
+  /// No description provided for @authLegalSendEmail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi email'**
+  String get authLegalSendEmail;
+
+  /// No description provided for @authLegalSendEmailToast.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở ứng dụng email (giả lập)'**
+  String get authLegalSendEmailToast;
+
+  /// No description provided for @authLegalCopyVersion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép phiên bản: v1.0.0 (100)'**
+  String get authLegalCopyVersion;
+
+  /// No description provided for @authLegalCopiedVersion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép phiên bản v1.0.0 (100)'**
+  String get authLegalCopiedVersion;
+
+  /// No description provided for @authLoginErrNetwork.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có mạng. Kiểm tra kết nối rồi thử lại.'**
+  String get authLoginErrNetwork;
+
+  /// No description provided for @authLoginErrDeleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản này đã bị xóa.'**
+  String get authLoginErrDeleted;
+
+  /// No description provided for @authLoginErrExpired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.'**
+  String get authLoginErrExpired;
+
+  /// No description provided for @authLoginErrUnknown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập chưa thành công. Hãy thử lại.'**
+  String get authLoginErrUnknown;
+
+  /// No description provided for @authLoginTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào mừng bạn'**
+  String get authLoginTitle;
+
+  /// No description provided for @authLoginLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập để cả team cùng xem lịch và ghi chú.'**
+  String get authLoginLead;
+
+  /// No description provided for @authLoginNoPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.'**
+  String get authLoginNoPassword;
+
+  /// No description provided for @authLoginAgreePre.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi tiếp tục, bạn đồng ý với '**
+  String get authLoginAgreePre;
+
+  /// No description provided for @authLoginAnd.
+  ///
+  /// In vi, this message translates to:
+  /// **' và '**
+  String get authLoginAnd;
+
+  /// No description provided for @authLoginPrivacyLink.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính sách quyền riêng tư'**
+  String get authLoginPrivacyLink;
+
+  /// No description provided for @authProfileTzHanoi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hà Nội · Asia/Ho_Chi_Minh (UTC+7)'**
+  String get authProfileTzHanoi;
+
+  /// No description provided for @authProfileTzTokyo.
+  ///
+  /// In vi, this message translates to:
+  /// **'東京 · Asia/Tokyo (UTC+9)'**
+  String get authProfileTzTokyo;
+
+  /// No description provided for @authProfileTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hồ sơ'**
+  String get authProfileTitle;
+
+  /// No description provided for @authProfileOwnerBadge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chủ sở hữu'**
+  String get authProfileOwnerBadge;
+
+  /// No description provided for @authProfileName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên hiển thị'**
+  String get authProfileName;
+
+  /// No description provided for @authProfileEmailHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lấy từ tài khoản Google, không sửa ở đây.'**
+  String get authProfileEmailHelp;
+
+  /// No description provided for @authProfileLanguage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ'**
+  String get authProfileLanguage;
+
+  /// No description provided for @authProfileLanguageHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cùng một giá trị với Cài đặt › Ngôn ngữ.'**
+  String get authProfileLanguageHelp;
+
+  /// No description provided for @authProfileTz.
+  ///
+  /// In vi, this message translates to:
+  /// **'Múi giờ'**
+  String get authProfileTz;
+
+  /// No description provided for @authProfileAccountHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'TÀI KHOẢN'**
+  String get authProfileAccountHead;
+
+  /// No description provided for @authProfileLogout.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng xuất'**
+  String get authProfileLogout;
+
+  /// No description provided for @authProfileUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get authProfileUndo;
+
+  /// No description provided for @authProfileSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu'**
+  String get authProfileSave;
+
+  /// No description provided for @authExpiredDeletedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản không còn tồn tại'**
+  String get authExpiredDeletedTitle;
+
+  /// No description provided for @authExpiredTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên đăng nhập đã hết hạn'**
+  String get authExpiredTitle;
+
+  /// No description provided for @authExpiredDeletedLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản này đã bị xóa nên không thể vào tiếp. Bạn có thể đăng nhập bằng tài khoản khác.'**
+  String get authExpiredDeletedLead;
+
+  /// No description provided for @authExpiredLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy đăng nhập lại để tiếp tục. Chỉ mất vài giây.'**
+  String get authExpiredLead;
+
+  /// No description provided for @authExpiredKept.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại.'**
+  String get authExpiredKept;
+
+  /// No description provided for @authExpiredSigningIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đăng nhập…'**
+  String get authExpiredSigningIn;
+
+  /// No description provided for @authExpiredContinueWith.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục với'**
+  String get authExpiredContinueWith;
+
+  /// No description provided for @authExpiredOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng cách đăng nhập khác'**
+  String get authExpiredOther;
+
+  /// No description provided for @authExpiredFooter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.'**
+  String get authExpiredFooter;
+
+  /// No description provided for @authWelcomeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào mừng đến Team Calendar Notes'**
+  String get authWelcomeTitle;
+
+  /// No description provided for @authWelcomeLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc.'**
+  String get authWelcomeLead;
+
+  /// No description provided for @authWelcomeDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ Tư, 21/10/2026 · 14:30'**
+  String get authWelcomeDate;
+
+  /// No description provided for @authWelcomeLangLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ: '**
+  String get authWelcomeLangLabel;
+
+  /// No description provided for @authWelcomeChangeLang.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi ngôn ngữ'**
+  String get authWelcomeChangeLang;
+
+  /// No description provided for @authWelcomeLangHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chọn sẵn theo ngôn ngữ của máy. Chạm ngôn ngữ khác để xem thử ngay.'**
+  String get authWelcomeLangHint;
+
+  /// No description provided for @authWelcomeLangNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú bạn viết giữ nguyên, không bị dịch. Đổi lại được trong Cài đặt.'**
+  String get authWelcomeLangNote;
+
+  /// No description provided for @authWelcomeToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay'**
+  String get authWelcomeToday;
+
+  /// No description provided for @authWelcomeNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get authWelcomeNotes;
+
+  /// No description provided for @authWelcomeNotesCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'3 ghi chú'**
+  String get authWelcomeNotesCount;
+
+  /// No description provided for @authWelcomeRow1Sub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Công việc: Gửi báo giá'**
+  String get authWelcomeRow1Sub;
+
+  /// No description provided for @authDemoJaNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'顧客インタビューまとめ'**
+  String get authDemoJaNote;
+
+  /// No description provided for @authWelcomeCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo ghi chú'**
+  String get authWelcomeCreate;
+
+  /// No description provided for @authSignInGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập bằng Google'**
+  String get authSignInGoogle;
+
+  /// No description provided for @authSignInApple.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập bằng Apple'**
+  String get authSignInApple;
+
+  /// No description provided for @authLoginAgreePost.
+  ///
+  /// In vi, this message translates to:
+  /// **'.'**
+  String get authLoginAgreePost;
+
+  /// No description provided for @authDelOwnerRemain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {n} việc cần xử lý'**
+  String authDelOwnerRemain(int n);
+
+  /// No description provided for @authConsentIncluded.
+  ///
+  /// In vi, this message translates to:
+  /// **'{label}: có'**
+  String authConsentIncluded(String label);
+
+  /// No description provided for @authConsentNotIncluded.
+  ///
+  /// In vi, this message translates to:
+  /// **'{label}: không có'**
+  String authConsentNotIncluded(String label);
 }
 
 class _AppLocalizationsDelegate

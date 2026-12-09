@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,11 +12,11 @@ import '../widgets/auth_widgets.dart';
 class DeleteDonePage extends StatelessWidget {
   const DeleteDonePage({super.key});
 
-  static const _lines = [
-    'Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này',
-    'Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn',
-    'Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team',
-    'Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư',
+  static List<String> _lines(BuildContext context) => [
+    context.l10n.authDelDone1,
+    context.l10n.authDelDone2,
+    context.l10n.authDelDone3,
+    context.l10n.authDelDone4,
   ];
 
   @override
@@ -39,11 +40,11 @@ class DeleteDonePage extends StatelessWidget {
               child: AppIcon('check', size: 36, color: t.onColor),
             ),
             const SizedBox(height: AppTokens.d22),
-            Text('Tài khoản đã được xóa', textAlign: TextAlign.center, style: ts(t.ink, 26, w: FontWeight.w800, h: 1.15, ls: -0.6)),
+            Text(context.l10n.authDelDoneTitle, textAlign: TextAlign.center, style: ts(t.ink, 26, w: FontWeight.w800, h: 1.15, ls: -0.6)),
             const SizedBox(height: AppTokens.s2),
-            Text('Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng Team Calendar Notes.', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+            Text(context.l10n.authDelDoneLead, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
             const SizedBox(height: AppTokens.d22),
-            for (final s in _lines) ...[
+            for (final s in _lines(context)) ...[
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s3),
@@ -63,13 +64,13 @@ class DeleteDonePage extends StatelessWidget {
               const SizedBox(height: AppTokens.s2h),
             ],
             const SizedBox(height: AppTokens.s2),
-            const NoteBox(
+            NoteBox(
               tone: NoteTone.info,
               icon: 'info',
-              text: 'Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được.',
+              text: context.l10n.authDelDoneNote,
             ),
             const SizedBox(height: AppTokens.d18),
-            PillButton(label: 'Về màn hình đăng nhập', onTap: () {
+            PillButton(label: context.l10n.authDelDoneBack, onTap: () {
               ProviderScope.containerOf(context).read(sessionProvider.notifier).signOut();
               context.go('/login');
             }),

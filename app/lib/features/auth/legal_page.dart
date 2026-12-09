@@ -1,4 +1,6 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,34 +26,38 @@ class _Sec {
   final String id, title, body;
 }
 
-const _tabs = [('privacy', 'Quyền riêng tư'), ('terms', 'Điều khoản'), ('support', 'Hỗ trợ')];
+const _tabIds = ['privacy', 'terms', 'support'];
 
-const _secs = <String, List<_Sec>>{
+List<(String, String)> _tabs(AppLocalizations l) => [('privacy', l.authLegalTabPrivacy), ('terms', l.authLegalTabTerms), ('support', l.authLegalTabSupport)];
+
+const _secIds = <String, List<String>>{'privacy': ['p1', 'p2', 'p3', 'p4'], 'terms': ['t1', 't2', 't3', 't4'], 'support': ['s1', 's2', 's3']};
+
+Map<String, List<_Sec>> _secs(AppLocalizations l) => {
   'privacy': [
-    _Sec('p1', 'Chúng tôi thu thập gì', 'Tên, email và ảnh từ tài khoản Google/Apple khi bạn cho phép; nội dung ghi chú, lịch bạn tạo; thông tin thiết bị cần để đồng bộ.'),
-    _Sec('p2', 'Dùng dữ liệu để làm gì', 'Chỉ để vận hành app: đăng nhập, đồng bộ, thông báo. Không bán dữ liệu và không dùng nội dung ghi chú để quảng cáo.'),
-    _Sec('p3', 'Chia sẻ với ai', 'Thành viên cùng không gian làm việc thấy nội dung theo vai trò. Nhà cung cấp hạ tầng chỉ xử lý theo hợp đồng.'),
-    _Sec('p4', 'Quyền của bạn và xóa dữ liệu', 'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất: theo chính sách (chốt bởi pháp lý).'),
+    _Sec('p1', l.authLegalP1Title, l.authLegalP1Text),
+    _Sec('p2', l.authLegalP2Title, l.authLegalP2Text),
+    _Sec('p3', l.authLegalP3Title, l.authLegalP3Text),
+    _Sec('p4', l.authLegalP4Title, l.authLegalP4Text),
   ],
   'terms': [
-    _Sec('t1', 'Chấp nhận điều khoản', 'Khi đăng nhập và dùng app, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không dùng app.'),
-    _Sec('t2', 'Tài khoản và không gian', 'Bạn chịu trách nhiệm về tài khoản của mình. Chủ sở hữu quản lý thành viên và quyền trong không gian làm việc.'),
-    _Sec('t3', 'Nội dung của bạn', 'Nội dung thuộc về bạn và team của bạn. Không đăng nội dung vi phạm pháp luật hoặc lạm dụng người khác.'),
-    _Sec('t4', 'Chấm dứt và thay đổi', 'Bạn có thể xóa tài khoản bất cứ lúc nào. Khi điều khoản thay đổi quan trọng, app sẽ thông báo trước.'),
+    _Sec('t1', l.authLegalT1Title, l.authLegalT1Text),
+    _Sec('t2', l.authLegalT2Title, l.authLegalT2Text),
+    _Sec('t3', l.authLegalT3Title, l.authLegalT3Text),
+    _Sec('t4', l.authLegalT4Title, l.authLegalT4Text),
   ],
   'support': [
-    _Sec('s1', 'Liên hệ hỗ trợ', 'Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc).'),
-    _Sec('s2', 'Báo cáo nội dung lạm dụng', 'Gặp nội dung hoặc người dùng lạm dụng? Dùng Cài đặt › Báo cáo trong app để gửi cho hỗ trợ.'),
-    _Sec('s3', 'Xóa tài khoản', 'Xóa trong app (Hồ sơ › Xóa tài khoản) hoặc qua trang web nếu bạn không còn thiết bị.'),
+    _Sec('s1', l.authLegalS1Title, l.authLegalS1Text),
+    _Sec('s2', l.authLegalS2Title, l.authLegalS2Text),
+    _Sec('s3', l.authDelInfoTitle, l.authLegalS3Text),
   ],
 };
 
 class _LegalPageState extends ConsumerState<LegalPage> {
-  late String _tab = _tabs.any((e) => e.$1 == widget.initialTab) ? widget.initialTab : 'privacy';
+  late String _tab = _tabIds.contains(widget.initialTab) ? widget.initialTab : 'privacy';
   final _scroll = ScrollController();
   final _tocScroll = ScrollController();
-  final _keys = <String, GlobalKey>{for (final l in _secs.values) for (final s in l) s.id: GlobalKey()};
-  final _chipKeys = <String, GlobalKey>{for (final l in _secs.values) for (final s in l) s.id: GlobalKey()};
+  final _keys = <String, GlobalKey>{for (final l in _secIds.values) for (final id in l) id: GlobalKey()};
+  final _chipKeys = <String, GlobalKey>{for (final l in _secIds.values) for (final id in l) id: GlobalKey()};
   final _viewport = GlobalKey();
   double _progress = 0;
   String? _current;
@@ -81,7 +87,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
 
   void _spy() {
     if (!_scroll.hasClients) return;
-    final list = _secs[_tab]!;
+    final list = _secs(context.l10n)[_tab]!;
     final vp = _viewport.currentContext?.findRenderObject() as RenderBox?;
     if (vp == null) return;
     final top = vp.localToGlobal(Offset.zero).dy + 24;
@@ -118,7 +124,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final list = _secs[_tab]!;
+    final list = _secs(context.l10n)[_tab]!;
     final cur = _current ?? list.first.id;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_current == null) _spy();
@@ -132,20 +138,20 @@ class _LegalPageState extends ConsumerState<LegalPage> {
             child: Row(children: [
               Semantics(
                 button: true,
-                label: 'Quay lại',
+                label: context.l10n.authAuthBack,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/login'),
                   child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text('Pháp lý và hỗ trợ', style: ts(t.ink, 17, w: FontWeight.w800))),
+              Expanded(child: Text(context.l10n.authLegalTitle, style: ts(t.ink, 17, w: FontWeight.w800))),
               Semantics(
                 button: true,
-                label: 'Mở bản web',
+                label: context.l10n.authLegalOpenWeb,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => _toast('Mở bản web trong trình duyệt (giả lập)'),
+                  onTap: () => _toast(context.l10n.authLegalOpenWebToast),
                   child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('globe', color: t.ink))),
                 ),
               ),
@@ -158,8 +164,8 @@ class _LegalPageState extends ConsumerState<LegalPage> {
               padding: const EdgeInsets.all(AppTokens.d3),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Row(children: [
-                for (final (k, label) in _tabs) ...[
-                  if (k != _tabs.first.$1) const SizedBox(width: AppTokens.sHalf),
+                for (final (k, label) in _tabs(context.l10n)) ...[
+                  if (k != _tabIds.first) const SizedBox(width: AppTokens.sHalf),
                   Expanded(
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -219,9 +225,9 @@ class _LegalPageState extends ConsumerState<LegalPage> {
               controller: _scroll,
               padding: const EdgeInsets.all(AppTokens.s4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const NoteBox(
+                NoteBox(
                   tone: NoteTone.info,
-                  text: 'Bản nháp minh họa để thử bố cục. Nội dung pháp lý chính thức do bộ phận pháp lý soạn (T701/T702). Trang mở theo ngôn ngữ giao diện của bạn.',
+                  text: context.l10n.authLegalDraftNote,
                 ),
                 for (final s in list)
                   Padding(
@@ -235,7 +241,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                     ]),
                   ),
                 const SizedBox(height: AppTokens.s6),
-                Text('Cập nhật lần cuối: 25/10/2026 (bản nháp)', style: ts(t.ink3, 12)),
+                Text(context.l10n.authLegalUpdated, style: ts(t.ink3, 12)),
                 SizedBox(height: MediaQuery.sizeOf(context).height * .4),
               ]),
             ),
@@ -263,16 +269,16 @@ class _LegalPageState extends ConsumerState<LegalPage> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(email, style: ts(t.ink, 16, w: FontWeight.w800)),
-                Text('Địa chỉ thử — chờ tên miền thật (O-04)', style: ts(t.ink3, 12)),
+                Text(context.l10n.authLegalAddressNote, style: ts(t.ink3, 12)),
               ]),
             ),
           ]),
           const SizedBox(height: AppTokens.s4),
           ],
           Wrap(spacing: 8, runSpacing: 8, children: [
-            if (email != null) PillButton(label: 'Gửi email', leading: 'mail', small: true, height: 44, expand: false, onTap: () => _toast('Mở ứng dụng email (giả lập)')),
+            if (email != null) PillButton(label: context.l10n.authLegalSendEmail, leading: 'mail', small: true, height: 44, expand: false, onTap: () => _toast(context.l10n.authLegalSendEmailToast)),
             PillButton(
-              label: 'Sao chép phiên bản: v1.0.0 (100)',
+              label: context.l10n.authLegalCopyVersion,
               kind: BtnKind.tonal,
               leading: 'copy',
               small: true,
@@ -280,7 +286,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
               expand: false,
               onTap: () {
                 Clipboard.setData(const ClipboardData(text: 'v1.0.0 (100)'));
-                _toast('Đã sao chép phiên bản v1.0.0 (100)');
+                _toast(context.l10n.authLegalCopiedVersion);
               },
             ),
           ]),

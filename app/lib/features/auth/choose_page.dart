@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -59,14 +60,14 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
                 ),
                 const SizedBox(width: AppTokens.d14),
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Đăng nhập thành công', style: ts(t.ink3, 14)),
-                  Text('Quân Phạm', style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.3)),
+                  Text(context.l10n.authChooseSignedIn, style: ts(t.ink3, 14)),
+                  Text(context.l10n.authDemoUserName, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.2, ls: -0.3)),
                 ]),
               ]),
               const SizedBox(height: AppTokens.s5),
-              Text('Bắt đầu thế nào?', style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
+              Text(context.l10n.authChooseTitle, style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
               const SizedBox(height: AppTokens.s2),
-              Text('Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.', style: ts(t.ink2, 16, h: 1.5)),
+              Text(context.l10n.authChooseLead, style: ts(t.ink2, 16, h: 1.5)),
               const SizedBox(height: AppTokens.s5),
               _CreateCard(onTap: () => context.push('/workspace/create')),
               const SizedBox(height: AppTokens.d14),
@@ -81,14 +82,14 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: AppTokens.s3, horizontal: AppTokens.s3),
-                    child: Text('Để sau — vào app trước', style: ts(t.primary, 16, w: FontWeight.w700)),
+                    child: Text(context.l10n.authChooseLater, style: ts(t.primary, 16, w: FontWeight.w700)),
                   ),
                 ),
               ),
               const SizedBox(height: AppTokens.s2),
               Center(
                 child: Text(
-                  'Chưa tham gia không gian nào thì bạn sẽ thấy màn hình trống có hướng dẫn, không xem được dữ liệu của người khác.',
+                  context.l10n.authChooseLaterHint,
                   textAlign: TextAlign.center,
                   style: ts(t.ink3, 12),
                 ),
@@ -124,9 +125,9 @@ class _CreateCard extends StatelessWidget {
           const SizedBox(width: AppTokens.s3),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Tạo không gian làm việc', style: ts(t.ink, 17, w: FontWeight.w700)),
+              Text(context.l10n.authChooseCreate, style: ts(t.ink, 17, w: FontWeight.w700)),
               const SizedBox(height: AppTokens.s1),
-              Text('Dành cho team mới: đặt tên, chọn màu, mời mọi người.', style: ts(t.ink3, 14, h: 1.7)),
+              Text(context.l10n.authChooseCreateHint, style: ts(t.ink3, 14, h: 1.7)),
             ]),
           ),
           const SizedBox(width: AppTokens.s2),
@@ -163,9 +164,9 @@ class _JoinCard extends StatelessWidget {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Tôi có lời mời', style: ts(t.ink, 17, w: FontWeight.w700)),
+                Text(context.l10n.authChooseJoin, style: ts(t.ink, 17, w: FontWeight.w700)),
                 const SizedBox(height: AppTokens.s1),
-                Text('Dán liên kết mời mà đồng đội gửi cho bạn.', style: ts(t.ink3, 14, h: 1.7)),
+                Text(context.l10n.authChooseJoinHint, style: ts(t.ink3, 14, h: 1.7)),
               ]),
             ),
           ]),
@@ -184,7 +185,7 @@ class _JoinCard extends StatelessWidget {
                 child: TextField(
                   controller: controller,
                   style: ts(t.ink, 16),
-                  decoration: InputDecoration.collapsed(hintText: 'Dán liên kết mời…', hintStyle: ts(t.ink3, 16)),
+                  decoration: InputDecoration.collapsed(hintText: context.l10n.authChooseJoinInput, hintStyle: ts(t.ink3, 16)),
                 ),
               ),
             ),
@@ -198,7 +199,7 @@ class _JoinCard extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: AppTokens.d14),
-          PillButton(label: 'Xem lời mời', height: 48, onTap: empty ? null : onOpen),
+          PillButton(label: context.l10n.authChooseJoinOpen, height: 48, onTap: empty ? null : onOpen),
         ],
       ),
     );

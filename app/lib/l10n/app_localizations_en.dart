@@ -7929,4 +7929,696 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get imageDeleteFailed =>
       'Couldn\'t remove the image. Try again later.';
+
+  @override
+  String get authChooseSignedIn => 'Signed in';
+
+  @override
+  String get authDemoUserName => 'Quân Phạm';
+
+  @override
+  String get authChooseTitle => 'How do you want to start?';
+
+  @override
+  String get authChooseLead =>
+      'You need a workspace to keep calendars and notes together with your team.';
+
+  @override
+  String get authChooseLater => 'Later — go to the app first';
+
+  @override
+  String get authChooseLaterHint =>
+      'Until you join a workspace you\'ll see an empty screen with guidance and can\'t see anyone else\'s data.';
+
+  @override
+  String get authChooseCreate => 'Create a workspace';
+
+  @override
+  String get authChooseCreateHint =>
+      'For new teams: name it, pick a color, invite people.';
+
+  @override
+  String get authChooseJoin => 'I have an invitation';
+
+  @override
+  String get authChooseJoinHint =>
+      'Paste the invite link your teammate sent you.';
+
+  @override
+  String get authChooseJoinInput => 'Paste invite link…';
+
+  @override
+  String get authChooseJoinOpen => 'View invitation';
+
+  @override
+  String get authConsentUserIdSample => '\"a91f…c3e (anonymous)\"';
+
+  @override
+  String get authConsentNoteTitle => 'Note titles';
+
+  @override
+  String get authConsentNoteBody => 'Note content';
+
+  @override
+  String get authConsentComments => 'Comments';
+
+  @override
+  String get authConsentEmailName => 'Email, name';
+
+  @override
+  String get authConsentAnonId => 'Anonymous ID';
+
+  @override
+  String get authConsentTitle => 'Would you like to help improve Team Notes?';
+
+  @override
+  String get authConsentLead =>
+      'Either choice is fine and every feature keeps working. Until you choose, the app sends nothing.';
+
+  @override
+  String get authConsentOnlyMeasure => 'We only measure';
+
+  @override
+  String get authConsentMeasure1 =>
+      'Screens you open and buttons you tap (for example “create note”)';
+
+  @override
+  String get authConsentMeasure2 =>
+      'Device model, operating system, app version';
+
+  @override
+  String get authConsentMeasure3 => 'An anonymous ID, not your email';
+
+  @override
+  String get authConsentNeverCollect => 'We never collect';
+
+  @override
+  String get authConsentNever1 => 'Note content and titles, comments';
+
+  @override
+  String get authConsentNever2 => 'People\'s names, emails, workspace names';
+
+  @override
+  String get authConsentNever3 => 'Location, contacts, photos';
+
+  @override
+  String get authConsentWhyTitle => 'What for?';
+
+  @override
+  String get authConsentWhyText =>
+      'To see which features are used and where people give up, so we can make the app easier to use. Never used for advertising.';
+
+  @override
+  String get authConsentWhoTitle => 'Who receives the data?';
+
+  @override
+  String get authConsentReadPolicy => 'Read the privacy policy';
+
+  @override
+  String get authConsentHideSample => 'Hide sample event';
+
+  @override
+  String get authConsentShowSample => 'See a sample event';
+
+  @override
+  String get authConsentFooter =>
+      'If your device restricts tracking, the app always respects that setting even if you choose Agree. You can change your mind any time in Settings › Privacy.';
+
+  @override
+  String get authConsentDecline => 'Don\'t agree';
+
+  @override
+  String get authConsentAgree => 'Agree';
+
+  @override
+  String get authDelConfirmTitle => 'Confirm deletion';
+
+  @override
+  String get authDelConfirmCancel => 'Cancel, keep my account';
+
+  @override
+  String get authDelConfirmVerified => 'Verified it\'s you';
+
+  @override
+  String get authDelConfirmVerify => 'Verify it\'s you';
+
+  @override
+  String get authDelConfirmHoldTitle =>
+      'Hold the button to delete your account';
+
+  @override
+  String get authDelConfirmHoldHint =>
+      'Hold for about 2 seconds; releasing early cancels';
+
+  @override
+  String get authDelConfirmTypeInstead =>
+      'Can\'t hold? Type to confirm instead';
+
+  @override
+  String get authDelConfirmTypePrompt => 'Type “DELETE” to confirm';
+
+  @override
+  String get authDelConfirmWord => 'DELETE';
+
+  @override
+  String get authDelConfirmFinal => 'Permanently delete account';
+
+  @override
+  String get authDelConfirmReauth => 'Sign in again with Google';
+
+  @override
+  String get authDelStepVerify => 'Verify';
+
+  @override
+  String get authDelStepHold => 'Hold to delete';
+
+  @override
+  String get authDelHoldLabel => 'Hold to delete account';
+
+  @override
+  String get authDelDone1 =>
+      'Your profile and personal data were removed from this device';
+
+  @override
+  String get authDelDone2 =>
+      'Google sign-in access was revoked — the app no longer holds any of your tokens';
+
+  @override
+  String get authDelDone3 =>
+      'You were removed from the workspaces; what you wrote stays for your team';
+
+  @override
+  String get authDelDone4 =>
+      'Complete deletion on the server finishes within the period set in the Privacy Policy';
+
+  @override
+  String get authDelDoneTitle => 'Your account was deleted';
+
+  @override
+  String get authDelDoneLead =>
+      'You were signed out of this device. Thanks for using Team Calendar Notes.';
+
+  @override
+  String get authDelDoneNote =>
+      'If you change your mind you can sign up again — but it will be a new account and the old data can\'t be restored.';
+
+  @override
+  String get authDelDoneBack => 'Back to sign in';
+
+  @override
+  String get authDelInfo1Title => 'Your profile, photo and email are deleted';
+
+  @override
+  String get authDelInfo1Text =>
+      'Your name, avatar, email and personal settings are removed from the system. You can\'t sign in with this account again.';
+
+  @override
+  String get authDelInfo2Title => 'You\'re removed from every workspace';
+
+  @override
+  String get authDelInfo2Text =>
+      'You leave 3 workspaces: Studio Hoa Mai, Kuma 開発チーム, Gia đình. If you own one, you must transfer ownership or delete it first (next step).';
+
+  @override
+  String get authDelInfo3Title => 'What you created stays for your team';
+
+  @override
+  String get authDelInfo3Text =>
+      'Notes and comments you wrote in shared workspaces stay so your team doesn\'t lose work. Your name shows as “Deleted user” (assumption, pending confirmation).';
+
+  @override
+  String get authDelInfo4Title => 'Sign-in links are revoked';
+
+  @override
+  String get authDelInfo4Text =>
+      'The Google/Apple sign-in access you granted the app is revoked; Google Calendar (if connected) is disconnected too. If revoking fails, the app retries later.';
+
+  @override
+  String get authDelInfo5Title => 'This device stops getting notifications';
+
+  @override
+  String get authDelInfo5Text =>
+      'You\'re signed out, data on the device is erased and the device stops receiving push notifications. Complete deletion on the server follows the Privacy Policy (the number of days is set by legal).';
+
+  @override
+  String get authDelInfoTitle => 'Delete account';
+
+  @override
+  String get authDelInfoKeep => 'Keep my account';
+
+  @override
+  String get authDelInfoContinue => 'Continue deleting';
+
+  @override
+  String get authDelInfoHeading => 'Before you delete, know this';
+
+  @override
+  String get authDelInfoLead =>
+      'This can\'t be undone. Tap each item for details.';
+
+  @override
+  String get authDelInfoExportAsk => 'Want to keep a copy of your data?';
+
+  @override
+  String get authDelInfoExport => 'Export data first';
+
+  @override
+  String get authDelInfoAccount =>
+      'You\'re deleting the account signed in with Google (quan@example.com).';
+
+  @override
+  String get authDelOwnerTitle => 'Take care of your workspaces';
+
+  @override
+  String get authDelOwnerCancel => 'Cancel';
+
+  @override
+  String get authDelOwnerContinue => 'Continue';
+
+  @override
+  String get authDelOwnerBanner =>
+      'You own workspaces, so the account can\'t be deleted yet. Each workspace needs an owner — transfer ownership or delete the workspace.';
+
+  @override
+  String get authDelOwnerAllDone => 'All done';
+
+  @override
+  String get authDelOwnerSub =>
+      'Each workspace needs an owner or must be deleted';
+
+  @override
+  String get authDelOwnerTodoHead => 'TO HANDLE';
+
+  @override
+  String get authDelOwnerWs1Sub => '6 members · you are the owner';
+
+  @override
+  String get authDelOwnerTransfer => 'Transfer ownership';
+
+  @override
+  String get authDelOwnerDelete => 'Delete workspace';
+
+  @override
+  String get authDelOwnerSoloName => 'Quân\'s own corner';
+
+  @override
+  String get authDelOwnerSoloSub =>
+      'Only you · will be deleted with the account';
+
+  @override
+  String get authDelOwnerSoloAck =>
+      'I understand this workspace and its 12 notes will be deleted';
+
+  @override
+  String get authDelOwnerMemberHead => 'YOU\'RE ONLY A MEMBER — NOTHING TO DO';
+
+  @override
+  String get authDemoWsKuma => 'Kuma 開発チーム';
+
+  @override
+  String get authDelOwnerMemberSub =>
+      'You\'re removed; content stays for your team';
+
+  @override
+  String get authDelOwnerRoleEditor => 'Editor';
+
+  @override
+  String get authDemoWsFamily => 'Family';
+
+  @override
+  String get authDelOwnerRoleAdmin => 'Admin';
+
+  @override
+  String get authDelOwnerHandled => 'Handled';
+
+  @override
+  String get authDelOwnerPending => 'Not handled';
+
+  @override
+  String get authAuthBack => 'Back';
+
+  @override
+  String get authIntroTitle1 => 'The whole team writes one note';
+
+  @override
+  String get authIntroTitle2 => 'Calendar and notes go together';
+
+  @override
+  String get authIntroTitle3 => 'Keep working offline';
+
+  @override
+  String get authIntroText1 =>
+      'See cursors and names of people editing with you — no more sending files back and forth.';
+
+  @override
+  String get authIntroText2 =>
+      'Every event comes with a note page: agenda, decisions, tasks.';
+
+  @override
+  String get authIntroText3 =>
+      'Just write and edit; every change syncs automatically when you\'re back online.';
+
+  @override
+  String get authIntroSkip => 'Skip';
+
+  @override
+  String get authIntroStart => 'Get started';
+
+  @override
+  String get authIntroNext => 'Next';
+
+  @override
+  String get authDemoAvatarJa => '田';
+
+  @override
+  String get authIntroViewing => '2 people viewing';
+
+  @override
+  String get authDemoMeetingTitle => 'Q4 planning meeting';
+
+  @override
+  String get authDemoMeetingGoal => 'Goal: ship the beta before 15/12';
+
+  @override
+  String get authDemoJaComment => '日本語UIの確認お願い';
+
+  @override
+  String get authIntroEventLine => '09:00  Q4 planning meeting';
+
+  @override
+  String get authDemoRoom => 'Lotus Room · 3F';
+
+  @override
+  String get authIntroEventNotes => 'Event notes';
+
+  @override
+  String get authDemoTask1 => 'Lock the scope';
+
+  @override
+  String get authDemoTask2 => 'Send Kuma the quote';
+
+  @override
+  String get authDemoJaTask => '議事録を共有する';
+
+  @override
+  String get authIntroSynced => 'Synced';
+
+  @override
+  String get authIntroOnline => 'Online';
+
+  @override
+  String get authIntroTryOffline => 'Try going offline';
+
+  @override
+  String get authLegalTabPrivacy => 'Privacy';
+
+  @override
+  String get authLegalTabTerms => 'Terms';
+
+  @override
+  String get authLegalTabSupport => 'Support';
+
+  @override
+  String get authLegalP1Title => 'What we collect';
+
+  @override
+  String get authLegalP1Text =>
+      'Name, email and photo from your Google/Apple account when you allow it; the notes and events you create; device information needed for sync.';
+
+  @override
+  String get authLegalP2Title => 'How we use data';
+
+  @override
+  String get authLegalP2Text =>
+      'Only to run the app: sign-in, sync, notifications. We don\'t sell data or use note content for advertising.';
+
+  @override
+  String get authLegalP3Title => 'Who we share with';
+
+  @override
+  String get authLegalP3Text =>
+      'Members of the same workspace see content according to their role. Infrastructure providers process data only under contract.';
+
+  @override
+  String get authLegalP4Title => 'Your rights and deleting data';
+
+  @override
+  String get authLegalP4Text =>
+      'You can export your data and delete your account in the app or on the website. The deletion period follows the policy (set by legal).';
+
+  @override
+  String get authLegalT1Title => 'Accepting the terms';
+
+  @override
+  String get authLegalT1Text =>
+      'By signing in and using the app you agree to these terms. If you don\'t agree, please don\'t use the app.';
+
+  @override
+  String get authLegalT2Title => 'Accounts and workspaces';
+
+  @override
+  String get authLegalT2Text =>
+      'You\'re responsible for your account. Owners manage members and permissions in a workspace.';
+
+  @override
+  String get authLegalT3Title => 'Your content';
+
+  @override
+  String get authLegalT3Text =>
+      'Content belongs to you and your team. Don\'t post anything unlawful or abusive toward others.';
+
+  @override
+  String get authLegalT4Title => 'Ending and changes';
+
+  @override
+  String get authLegalT4Text =>
+      'You can delete your account at any time. When the terms change significantly, the app tells you in advance.';
+
+  @override
+  String get authLegalS1Title => 'Contact support';
+
+  @override
+  String get authLegalS1Text =>
+      'Email us and include the version number below so we can help faster. Support in Tiếng Việt, English and 日本語 (business hours).';
+
+  @override
+  String get authLegalS2Title => 'Report abusive content';
+
+  @override
+  String get authLegalS2Text =>
+      'Seen abusive content or users? Use Settings › Report in the app to send it to support.';
+
+  @override
+  String get authLegalS3Text =>
+      'Delete in the app (Profile › Delete account) or on the website if you no longer have the device.';
+
+  @override
+  String get authLegalTitle => 'Legal and support';
+
+  @override
+  String get authLegalOpenWeb => 'Open web version';
+
+  @override
+  String get authLegalOpenWebToast =>
+      'Opening the web version in the browser (simulated)';
+
+  @override
+  String get authLegalDraftNote =>
+      'An illustrative draft for testing the layout. The official legal text is written by the legal team (T701/T702). The page opens in your interface language.';
+
+  @override
+  String get authLegalUpdated => 'Last updated: 25/10/2026 (draft)';
+
+  @override
+  String get authLegalAddressNote =>
+      'Test address — waiting for the real domain (O-04)';
+
+  @override
+  String get authLegalSendEmail => 'Send email';
+
+  @override
+  String get authLegalSendEmailToast => 'Opening the email app (simulated)';
+
+  @override
+  String get authLegalCopyVersion => 'Copy version: v1.0.0 (100)';
+
+  @override
+  String get authLegalCopiedVersion => 'Copied version v1.0.0 (100)';
+
+  @override
+  String get authLoginErrNetwork =>
+      'No connection. Check your network and try again.';
+
+  @override
+  String get authLoginErrDeleted => 'This account was deleted.';
+
+  @override
+  String get authLoginErrExpired =>
+      'Your session expired. Please sign in again.';
+
+  @override
+  String get authLoginErrUnknown => 'Couldn\'t sign in. Please try again.';
+
+  @override
+  String get authLoginTitle => 'Welcome';
+
+  @override
+  String get authLoginLead =>
+      'Sign in so your whole team can see calendars and notes.';
+
+  @override
+  String get authLoginNoPassword =>
+      'No new password needed. We only receive your name and email when you allow it.';
+
+  @override
+  String get authLoginAgreePre => 'By continuing, you agree to the ';
+
+  @override
+  String get authLoginAnd => ' and ';
+
+  @override
+  String get authLoginPrivacyLink => 'Privacy Policy';
+
+  @override
+  String get authProfileTzHanoi => 'Hanoi · Asia/Ho_Chi_Minh (UTC+7)';
+
+  @override
+  String get authProfileTzTokyo => 'Tokyo · Asia/Tokyo (UTC+9)';
+
+  @override
+  String get authProfileTitle => 'Profile';
+
+  @override
+  String get authProfileOwnerBadge => 'Owner';
+
+  @override
+  String get authProfileName => 'Display name';
+
+  @override
+  String get authProfileEmailHelp =>
+      'Taken from your Google account; not editable here.';
+
+  @override
+  String get authProfileLanguage => 'Language';
+
+  @override
+  String get authProfileLanguageHelp => 'Same value as Settings › Language.';
+
+  @override
+  String get authProfileTz => 'Time zone';
+
+  @override
+  String get authProfileAccountHead => 'ACCOUNT';
+
+  @override
+  String get authProfileLogout => 'Sign out';
+
+  @override
+  String get authProfileUndo => 'Undo';
+
+  @override
+  String get authProfileSave => 'Save';
+
+  @override
+  String get authExpiredDeletedTitle => 'This account no longer exists';
+
+  @override
+  String get authExpiredTitle => 'Your session expired';
+
+  @override
+  String get authExpiredDeletedLead =>
+      'This account was deleted so you can\'t continue. You can sign in with another account.';
+
+  @override
+  String get authExpiredLead =>
+      'Sign in again to continue. It only takes a few seconds.';
+
+  @override
+  String get authExpiredKept =>
+      'Your data on this device is still here. 2 unsynced changes will be sent after you sign in again.';
+
+  @override
+  String get authExpiredSigningIn => 'Signing in…';
+
+  @override
+  String get authExpiredContinueWith => 'Continue with';
+
+  @override
+  String get authExpiredOther => 'Use another way to sign in';
+
+  @override
+  String get authExpiredFooter =>
+      'Session expired at 14:02 · for safety, the app asks again after a long time unused.';
+
+  @override
+  String get authWelcomeTitle => 'Welcome to Team Calendar Notes';
+
+  @override
+  String get authWelcomeLead =>
+      'Calendar and notes for the whole team — write together, schedule together, keep working offline.';
+
+  @override
+  String get authWelcomeDate => 'Wednesday, 21/10/2026 · 14:30';
+
+  @override
+  String get authWelcomeLangLabel => 'Language: ';
+
+  @override
+  String get authWelcomeChangeLang => 'Change language';
+
+  @override
+  String get authWelcomeLangHint =>
+      'Preselected from your device language. Tap another language to preview it right away.';
+
+  @override
+  String get authWelcomeLangNote =>
+      'The notes you write stay as they are, never translated. You can change this in Settings.';
+
+  @override
+  String get authWelcomeToday => 'Today';
+
+  @override
+  String get authWelcomeNotes => 'Notes';
+
+  @override
+  String get authWelcomeNotesCount => '3 notes';
+
+  @override
+  String get authWelcomeRow1Sub => 'Task: Send the quote';
+
+  @override
+  String get authDemoJaNote => '顧客インタビューまとめ';
+
+  @override
+  String get authWelcomeCreate => 'Create note';
+
+  @override
+  String get authSignInGoogle => 'Sign in with Google';
+
+  @override
+  String get authSignInApple => 'Sign in with Apple';
+
+  @override
+  String get authLoginAgreePost => '.';
+
+  @override
+  String authDelOwnerRemain(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tasks left to handle',
+      one: '1 task left to handle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String authConsentIncluded(String label) {
+    return '$label: included';
+  }
+
+  @override
+  String authConsentNotIncluded(String label) {
+    return '$label: not included';
+  }
 }

@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,11 +8,11 @@ import '../../data/repositories/auth_repository.dart';
 import '../../core/theme/tokens.dart';
 import 'widgets/auth_widgets.dart';
 
-String _message(AuthErrorCode code) => switch (code) {
-      AuthErrorCode.network => 'Không có mạng. Kiểm tra kết nối rồi thử lại.',
-      AuthErrorCode.accountDeleted => 'Tài khoản này đã bị xóa.',
-      AuthErrorCode.sessionExpired => 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.',
-      AuthErrorCode.cancelled || AuthErrorCode.unknown => 'Đăng nhập chưa thành công. Hãy thử lại.',
+String _message(BuildContext context, AuthErrorCode code) => switch (code) {
+      AuthErrorCode.network => context.l10n.authLoginErrNetwork,
+      AuthErrorCode.accountDeleted => context.l10n.authLoginErrDeleted,
+      AuthErrorCode.sessionExpired => context.l10n.authLoginErrExpired,
+      AuthErrorCode.cancelled || AuthErrorCode.unknown => context.l10n.authLoginErrUnknown,
     };
 
 /// SCR-AUTH-LOGIN — Google/Apple qua [AuthController] (bản giả ở dev; Firebase Auth thật ở M1). Hủy không báo lỗi; lỗi mạng và lỗi lạ có thông báo.
@@ -33,7 +34,7 @@ class LoginPage extends ConsumerWidget {
       if (code != null) {
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(_message(code))));
+          ..showSnackBar(SnackBar(content: Text(_message(context, code))));
       }
     }
     Widget link(String s, String tab) => GestureDetector(
@@ -53,24 +54,25 @@ class LoginPage extends ConsumerWidget {
             children: [
               const AppLogo(),
               const SizedBox(height: AppTokens.s5),
-              Text('Chào mừng bạn', textAlign: TextAlign.center, style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
-              Text('Đăng nhập để cả team cùng xem lịch và ghi chú.', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5, ls: -0.1)),
+              Text(context.l10n.authLoginTitle, textAlign: TextAlign.center, style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
+              Text(context.l10n.authLoginLead, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5, ls: -0.1)),
               const SizedBox(height: AppTokens.s5),
               ProviderButton(google: true, onTap: () => signIn(AuthProviderKind.google)),
               const SizedBox(height: AppTokens.s3),
               ProviderButton(google: false, onTap: () => signIn(AuthProviderKind.apple)),
               const SizedBox(height: AppTokens.s3),
-              Text('Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.',
+              Text(context.l10n.authLoginNoPassword,
                   textAlign: TextAlign.center, style: ts(t.ink3, 12)),
               const SizedBox(height: AppTokens.d28),
               Wrap(
                 alignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text('Khi tiếp tục, bạn đồng ý với ', style: ts(t.ink3, 14)),
-                  link('Điều khoản', 'terms'),
-                  Text(' và ', style: ts(t.ink3, 14)),
-                  link('Chính sách quyền riêng tư', 'privacy'),
+                  Text(context.l10n.authLoginAgreePre, style: ts(t.ink3, 14)),
+                  link(context.l10n.authLegalTabTerms, 'terms'),
+                  Text(context.l10n.authLoginAnd, style: ts(t.ink3, 14)),
+                  link(context.l10n.authLoginPrivacyLink, 'privacy'),
+                  Text(context.l10n.authLoginAgreePost, style: ts(t.ink3, 14)),
                 ],
               ),
             ],

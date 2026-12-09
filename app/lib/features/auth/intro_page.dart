@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -19,11 +20,11 @@ class _IntroPageState extends State<IntroPage> {
   final _ctrl = PageController();
   int _i = 0;
 
-  static const _titles = ['Cả team cùng viết một ghi chú', 'Lịch và ghi chú đi liền nhau', 'Mất mạng vẫn làm việc'];
-  static const _subs = [
-    'Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại.',
-    'Mỗi sự kiện có sẵn một trang ghi chú: chương trình, quyết định, công việc.',
-    'Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại.',
+  List<String> get _titles => [context.l10n.authIntroTitle1, context.l10n.authIntroTitle2, context.l10n.authIntroTitle3];
+  List<String> get _subs => [
+    context.l10n.authIntroText1,
+    context.l10n.authIntroText2,
+    context.l10n.authIntroText3,
   ];
 
   void _done() => context.go('/choose');
@@ -54,7 +55,7 @@ class _IntroPageState extends State<IntroPage> {
                 onTap: _done,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.d14, AppTokens.s5, AppTokens.d14),
-                  child: Text('Bỏ qua', style: ts(t.primary, 16, w: FontWeight.w700)),
+                  child: Text(context.l10n.authIntroSkip, style: ts(t.primary, 16, w: FontWeight.w700)),
                 ),
               ),
             ),
@@ -86,7 +87,7 @@ class _IntroPageState extends State<IntroPage> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(AppTokens.s5, 0, AppTokens.s5, AppTokens.s3),
-              child: PillButton(label: _i == 2 ? 'Bắt đầu' : 'Tiếp', trailing: 'arrow_right', onTap: _next),
+              child: PillButton(label: _i == 2 ? context.l10n.authIntroStart : context.l10n.authIntroNext, trailing: 'arrow_right', onTap: _next),
             ),
           ],
         ),
@@ -166,7 +167,7 @@ class _ArtCollab extends StatelessWidget {
               height: AppTokens.d28,
               child: Stack(children: [
                 Positioned(left: 0, child: _avatar(t, 'L', t.eventColors[3])),
-                Positioned(left: 18, child: _avatar(t, '田', t.eventColors[1])),
+                Positioned(left: 18, child: _avatar(t, context.l10n.authDemoAvatarJa, t.eventColors[1])),
               ]),
             ),
             const SizedBox(width: AppTokens.s1h),
@@ -176,15 +177,15 @@ class _ArtCollab extends StatelessWidget {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success.withValues(alpha: .6), shape: BoxShape.circle)),
                 const SizedBox(width: AppTokens.s1h),
-                Text('2 người đang xem', style: ts(t.success, 12, w: FontWeight.w700)),
+                Text(context.l10n.authIntroViewing, style: ts(t.success, 12, w: FontWeight.w700)),
               ]),
             ),
           ]),
           const SizedBox(height: AppTokens.s2h),
-          Text('Họp kế hoạch quý 4', style: ts(t.ink, 16, w: FontWeight.w800)),
+          Text(context.l10n.authDemoMeetingTitle, style: ts(t.ink, 16, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s1),
-          Text('Mục tiêu: ra bản beta trước 15/12', style: ts(t.ink2, 14)),
-          Text('日本語UIの確認お願い', style: ts(t.ink, 14)),
+          Text(context.l10n.authDemoMeetingGoal, style: ts(t.ink2, 14)),
+          Text(context.l10n.authDemoJaComment, style: ts(t.ink, 14)),
         ],
       ),
     );
@@ -227,16 +228,16 @@ class _ArtEvent extends StatelessWidget {
             const SizedBox(width: AppTokens.s2h),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('09:00  Họp kế hoạch quý 4', style: ts(t.ink, 14, w: FontWeight.w700)),
-                Text('Phòng Sen · 3F', style: ts(t.ink3, 12)),
+                Text(context.l10n.authIntroEventLine, style: ts(t.ink, 14, w: FontWeight.w700)),
+                Text(context.l10n.authDemoRoom, style: ts(t.ink3, 12)),
               ]),
             ),
           ]),
           const SizedBox(height: AppTokens.s2h),
-          Text('Ghi chú của sự kiện', style: ts(t.ink3, 11, w: FontWeight.w700, ls: .6)),
-          task('Chốt phạm vi', true),
-          task('Gửi báo giá cho Kuma', false),
-          task('議事録を共有する', false),
+          Text(context.l10n.authIntroEventNotes, style: ts(t.ink3, 11, w: FontWeight.w700, ls: .6)),
+          task(context.l10n.authDemoTask1, true),
+          task(context.l10n.authDemoTask2, false),
+          task(context.l10n.authDemoJaTask, false),
         ],
       ),
     );
@@ -263,20 +264,20 @@ class _ArtOffline extends StatelessWidget {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
               const SizedBox(width: AppTokens.s1h),
-              Text('Đã đồng bộ', style: ts(t.success, 12, w: FontWeight.w700)),
+              Text(context.l10n.authIntroSynced, style: ts(t.success, 12, w: FontWeight.w700)),
               const SizedBox(width: AppTokens.s2),
-              Text('Đang có mạng', style: ts(t.success, 12)),
+              Text(context.l10n.authIntroOnline, style: ts(t.success, 12)),
             ]),
           ),
           const SizedBox(height: AppTokens.s3),
-          Text('Họp kế hoạch quý 4', style: ts(t.ink, 16, w: FontWeight.w800)),
+          Text(context.l10n.authDemoMeetingTitle, style: ts(t.ink, 16, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s1),
-          Text('Mục tiêu: ra bản beta trước 15/12', style: ts(t.ink2, 14)),
+          Text(context.l10n.authDemoMeetingGoal, style: ts(t.ink2, 14)),
           const SizedBox(height: AppTokens.s3),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s2),
             decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-            child: Text('Thử tắt mạng', style: ts(t.primary, 14, w: FontWeight.w700)),
+            child: Text(context.l10n.authIntroTryOffline, style: ts(t.primary, 14, w: FontWeight.w700)),
           ),
         ],
       ),
