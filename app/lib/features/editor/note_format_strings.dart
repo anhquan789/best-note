@@ -1,39 +1,46 @@
-/// Chuỗi của kiểu chữ/tô sáng (SCR-NOTE-TEXTSTYLE) và bảng trong ghi chú (SCR-NOTE-TABLE). TODO(i18n): chuyển sang ARB cùng bước i18n.
-abstract final class NoteFormatStrings {
-  static const touchBlockFirst = 'Chạm vào một khối trước';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
+import 'package:flutter/widgets.dart';
 
-  // Kiểu chữ
-  static const styleButton = 'Kiểu chữ và tô sáng';
-  static const styleTitle = 'Kiểu chữ và tô sáng';
-  static const styleHint = 'Chọn kiểu và màu tô cho khối đang chọn (tô cả khối).';
-  static const styleSection = 'Kiểu chữ (áp dụng cho khối đang chọn)';
-  static const highlightSection = 'Màu tô sáng';
-  static const styleHeading = 'Tiêu đề';
-  static const styleSubheading = 'Tiêu đề phụ';
-  static const styleBody = 'Nội dung';
-  static const styleMono = 'Monospace';
-  static const noHighlight = 'Bỏ tô sáng';
-  static const highlightNames = ['Vàng', 'Xanh lá', 'Xanh dương', 'Đỏ', 'Cam'];
-  static String highlightLabel(int n) => 'Tô màu ${highlightNames[n - 1]}';
-  static const close = 'Xong';
+/// Chuỗi của kiểu chữ/tô sáng (SCR-NOTE-TEXTSTYLE) và bảng trong ghi chú (SCR-NOTE-TABLE) theo ngôn ngữ đang chọn.
+class NoteFormatStrings {
+  const NoteFormatStrings(this.l);
+  final AppLocalizations l;
 
-  // Bảng
-  static const tableButton = 'Chèn bảng';
-  static const addRow = 'Hàng';
-  static const addCol = 'Cột';
-  static const delRow = 'Xóa hàng';
-  static const delCol = 'Xóa cột';
-  static const addRowLabel = 'Thêm hàng sau hàng đang chọn';
-  static const addColLabel = 'Thêm cột sau cột đang chọn';
-  static const options = 'Tùy chọn bảng';
-  static const headerRow = 'Hàng đầu là tiêu đề';
-  static const deleteTable = 'Xóa bảng';
-  static const tableHint = 'Chạm một ô để sửa. Hàng và cột mới chèn sau ô đang chọn. Tối đa 6 cột và 20 hàng.';
-  static const maxRows = 'Tối đa 20 hàng';
-  static const maxCols = 'Tối đa 6 cột';
-  static const minRows = 'Bảng cần ít nhất 1 hàng';
-  static const minCols = 'Bảng cần ít nhất 1 cột';
-  static String size(int rows, int cols) => '$rows hàng × $cols cột';
-  static String cellLabel(int row, int col) => 'Hàng $row, cột $col';
-  static String tableLabel(int rows, int cols) => 'Bảng $rows hàng $cols cột';
+  String get touchBlockFirst => l.edFmtTouchBlockFirst;
+  String get styleButton => l.edFmtStyleButton;
+  String get styleTitle => l.edFmtStyleTitle;
+  String get styleHint => l.edFmtStyleHint;
+  String get styleSection => l.edFmtStyleSection;
+  String get highlightSection => l.edFmtHighlightSection;
+  String get styleHeading => l.edFmtStyleHeading;
+  String get styleSubheading => l.edFmtStyleSubheading;
+  String get styleBody => l.edFmtStyleBody;
+  String get styleMono => l.edFmtStyleMono;
+  String get noHighlight => l.edFmtNoHighlight;
+  String get close => l.edFmtClose;
+  String get tableButton => l.edFmtTableButton;
+  String get addRow => l.edFmtAddRow;
+  String get addCol => l.edFmtAddCol;
+  String get delRow => l.edFmtDelRow;
+  String get delCol => l.edFmtDelCol;
+  String get addRowLabel => l.edFmtAddRowLabel;
+  String get addColLabel => l.edFmtAddColLabel;
+  String get options => l.edFmtOptions;
+  String get headerRow => l.edFmtHeaderRow;
+  String get deleteTable => l.edFmtDeleteTable;
+  String get tableHint => l.edFmtTableHint;
+  String get maxRows => l.edFmtMaxRows;
+  String get maxCols => l.edFmtMaxCols;
+  String get minRows => l.edFmtMinRows;
+  String get minCols => l.edFmtMinCols;
+  List<String> get highlightNames => [l.edFmtHighlightNames1, l.edFmtHighlightNames2, l.edFmtHighlightNames3, l.edFmtHighlightNames4, l.edFmtHighlightNames5];
+  String highlightLabel(int n) => l.edFmtHighlightLabel(highlightNames[n - 1]);
+  String size(int rows, int cols) => l.edFmtSize(rows, cols);
+  String cellLabel(int row, int col) => l.edFmtCellLabel(row, col);
+  String tableLabel(int rows, int cols) => l.edFmtTableLabel(rows, cols);
+}
+
+extension NoteFormatStringsContext on BuildContext {
+  NoteFormatStrings get edFmt => NoteFormatStrings(l10n);
 }

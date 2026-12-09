@@ -1,117 +1,116 @@
-/// Chuỗi của Lịch sử phiên bản (SCR-VER-LIST), Xem phiên bản (SCR-VER-VIEW) và Khôi phục (SCR-VER-RESTORE). TODO(i18n): chuyển sang ARB cùng bước i18n.
-abstract final class NoteVersionsStrings {
-  static const chip = 'Lịch sử';
-  static const back = 'Quay lại';
-  static const retry = 'Thử lại';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n.dart';
+import 'package:flutter/widgets.dart';
 
-  // Danh sách
-  static const listTitle = 'Lịch sử phiên bản';
-  static const loadError = 'Không tải được lịch sử phiên bản';
-  static const loadErrorText = 'Kiểm tra kết nối rồi thử lại. Ở bản này lịch sử có thể chưa khả dụng.';
-  static const current = 'Bản hiện tại';
-  static const first = 'Bản đầu tiên';
-  static const noChange = 'Không đổi nội dung';
-  static const viewOnlyNote = 'Người xem và người bình luận chỉ xem, so sánh được; không khôi phục.';
-  static const unknownAuthor = 'Thành viên cũ';
-  static String restoredFrom(String when) => 'Khôi phục từ $when';
-  static String summary({required int added, required int removed, required int changed, required bool title}) {
+/// Chuỗi của Lịch sử phiên bản (SCR-VER-LIST), Xem phiên bản (SCR-VER-VIEW), Khôi phục, Đặt tên, So sánh và Dòng thời gian theo ngôn ngữ đang chọn.
+class NoteVersionsStrings {
+  const NoteVersionsStrings(this.l);
+  final AppLocalizations l;
+
+  String get chip => l.edVerChip;
+  String get back => l.edVerBack;
+  String get retry => l.edVerRetry;
+  String get listTitle => l.edVerListTitle;
+  String get loadError => l.edVerLoadError;
+  String get loadErrorText => l.edVerLoadErrorText;
+  String get current => l.edVerCurrent;
+  String get first => l.edVerFirst;
+  String get noChange => l.edVerNoChange;
+  String get viewOnlyNote => l.edVerViewOnlyNote;
+  String get unknownAuthor => l.edVerUnknownAuthor;
+  String get viewTitle => l.edVerViewTitle;
+  String get tabContent => l.edVerTabContent;
+  String get tabDiff => l.edVerTabDiff;
+  String get oldBanner => l.edVerOldBanner;
+  String get currentBanner => l.edVerCurrentBanner;
+  String get viewerNote => l.edVerViewerNote;
+  String get restore => l.edVerRestore;
+  String get notFoundTitle => l.edVerNotFoundTitle;
+  String get notFoundText => l.edVerNotFoundText;
+  String get toHistory => l.edVerToHistory;
+  String get untitled => l.edVerUntitled;
+  String get emptyBlock => l.edVerEmptyBlock;
+  String get tableBlock => l.edVerTableBlock;
+  String get diffNone => l.edVerDiffNone;
+  String get diffTitleChanged => l.edVerDiffTitleChanged;
+  String get kindChanged => l.edVerKindChanged;
+  String get doneChanged => l.edVerDoneChanged;
+  String get reordered => l.edVerReordered;
+  String get restoreTitle => l.edVerRestoreTitle;
+  String get restoreHeadline => l.edVerRestoreHeadline;
+  String get restoreSafe => l.edVerRestoreSafe;
+  String get cardCurrent => l.edVerCardCurrent;
+  String get cardSource => l.edVerCardSource;
+  String get cardNew => l.edVerCardNew;
+  String get needsNetwork => l.edVerNeedsNetwork;
+  String get alreadyCurrent => l.edVerAlreadyCurrent;
+  String get forbidden => l.edVerForbidden;
+  String get cancel => l.edVerCancel;
+  String get confirm => l.edVerConfirm;
+  String get busy => l.edVerBusy;
+  String get close => l.edVerClose;
+  String get failed => l.edVerFailed;
+  String get doneTitle => l.edVerDoneTitle;
+  String get toNote => l.edVerToNote;
+  String get seeHistory => l.edVerSeeHistory;
+  String get compareChip => l.edVerCompareChip;
+  String get scrubChip => l.edVerScrubChip;
+  String get notNamed => l.edVerNotNamed;
+  String get nameAdd => l.edVerNameAdd;
+  String get nameEdit => l.edVerNameEdit;
+  String get nameTitleNew => l.edVerNameTitleNew;
+  String get nameTitleEdit => l.edVerNameTitleEdit;
+  String get nameTitleView => l.edVerNameTitleView;
+  String get nameHint => l.edVerNameHint;
+  String get nameSuggest => l.edVerNameSuggest;
+  String get nameSave => l.edVerNameSave;
+  String get nameBusy => l.edVerNameBusy;
+  String get nameRemove => l.edVerNameRemove;
+  String get nameHelp => l.edVerNameHelp;
+  String get nameViewerNote => l.edVerNameViewerNote;
+  String get nameNeedsNetwork => l.edVerNameNeedsNetwork;
+  String get nameFailed => l.edVerNameFailed;
+  String get nameForbidden => l.edVerNameForbidden;
+  String get compareTitle => l.edVerCompareTitle;
+  String get compareModeUnified => l.edVerCompareModeUnified;
+  String get compareModeColumns => l.edVerCompareModeColumns;
+  String get compareFrom => l.edVerCompareFrom;
+  String get compareTo => l.edVerCompareTo;
+  String get comparePick => l.edVerComparePick;
+  String get compareSame => l.edVerCompareSame;
+  String get compareSameText => l.edVerCompareSameText;
+  String get compareBefore => l.edVerCompareBefore;
+  String get compareAfter => l.edVerCompareAfter;
+  String get compareNeedTwo => l.edVerCompareNeedTwo;
+  String get scrubTitle => l.edVerScrubTitle;
+  String get scrubHint => l.edVerScrubHint;
+  String get scrubOpen => l.edVerScrubOpen;
+  String get scrubSingle => l.edVerScrubSingle;
+  String get scrubSliderLabel => l.edVerScrubSliderLabel;
+  List<String> get nameSuggestions => [l.edVerNameSuggestions1, l.edVerNameSuggestions2, l.edVerNameSuggestions3, l.edVerNameSuggestions4, l.edVerNameSuggestions5];
+  String restoredFrom(String when) => l.edVerRestoredFrom(when);
+  String summary({required int added, required int removed, required int changed, required bool title}) {
     final parts = [
-      if (title) 'đổi tiêu đề',
-      if (added > 0) 'thêm $added',
-      if (removed > 0) 'xóa $removed',
-      if (changed > 0) 'sửa $changed',
+      if (title) l.edVerSummaryTitle,
+      if (added > 0) l.edVerSummaryAdded(added),
+      if (removed > 0) l.edVerSummaryRemoved(removed),
+      if (changed > 0) l.edVerSummaryChanged(changed),
     ];
-    return parts.isEmpty ? noChange : parts.join(', ');
+    return parts.isEmpty ? noChange : parts.join(l.edVerSummarySep);
   }
 
-  static String rowLabel({required String when, required String author, required bool current, required String summary}) => '${current ? 'Bản hiện tại, ' : ''}$when, $author, $summary';
+  String rowLabel({required String when, required String author, required bool current, required String summary}) => current ? l.edVerRowLabelCurrent(when, author, summary) : l.edVerRowLabel(when, author, summary);
+  String diffSummary(int added, int removed, int changed) => l.edVerDiffSummary(added, removed, changed);
+  String blockAdded(String text) => l.edVerBlockAdded(text);
+  String blockRemoved(String text) => l.edVerBlockRemoved(text);
+  String doneHeadline(String when) => l.edVerDoneHeadline(when);
+  String doneText(String when) => l.edVerDoneText(when);
+  String counter(int n) => '$n/40';
+  String compareSummary(int added, int removed, int changed) => l.edVerCompareSummary(added, removed, changed);
+  String scrubPosition(int i, int n) => l.edVerScrubPosition(i, n);
+  String scrubDelta(int d, bool first) => first ? l.edVerScrubDeltaFirst(d) : l.edVerScrubDelta(d);
+}
 
-  // Xem
-  static const viewTitle = 'Phiên bản';
-  static const tabContent = 'Nội dung';
-  static const tabDiff = 'So với hiện tại';
-  static const oldBanner = 'Bạn đang xem bản cũ — chỉ đọc, ghi chú hiện tại không bị đổi.';
-  static const currentBanner = 'Đây là bản hiện tại của ghi chú.';
-  static const viewerNote = 'Bạn chỉ xem được bản này, không có nút khôi phục.';
-  static const restore = 'Khôi phục bản này';
-  static const notFoundTitle = 'Không tìm thấy phiên bản';
-  static const notFoundText = 'Phiên bản này không còn trong lịch sử.';
-  static const toHistory = 'Về lịch sử';
-  static const untitled = 'Ghi chú không tên';
-  static const emptyBlock = '(trống)';
-  static const tableBlock = 'Bảng';
-  static const diffNone = 'Không khác bản hiện tại.';
-  static const diffTitleChanged = 'Tiêu đề đã đổi';
-  static const kindChanged = 'đổi kiểu';
-  static const doneChanged = 'đổi trạng thái';
-  static const reordered = 'Thứ tự khối đã đổi.';
-  static String diffSummary(int added, int removed, int changed) => 'So với bản hiện tại: thêm $added, xóa $removed, sửa $changed';
-  static String blockAdded(String text) => 'Thêm: $text';
-  static String blockRemoved(String text) => 'Xóa: $text';
-
-  // Khôi phục
-  static const restoreTitle = 'Khôi phục phiên bản';
-  static const restoreHeadline = 'Khôi phục = tạo một bản mới.';
-  static const restoreSafe = 'Bản hiện tại không bị xóa và lịch sử vẫn nguyên vẹn.';
-  static const cardCurrent = 'Bản hiện tại';
-  static const cardSource = 'Bản sẽ khôi phục';
-  static const cardNew = 'Bản mới · bạn khôi phục';
-  static const needsNetwork = 'Cần mạng để khôi phục. Bạn đang ngoại tuyến nên nút bị khóa tạm thời.';
-  static const alreadyCurrent = 'Đây đã là bản hiện tại nên không cần khôi phục.';
-  static const forbidden = 'Chỉ người chỉnh sửa trở lên mới khôi phục được. Bạn vẫn xem và so sánh được các bản.';
-  static const cancel = 'Hủy';
-  static const confirm = 'Khôi phục';
-  static const busy = 'Đang khôi phục…';
-  static const close = 'Đóng';
-  static const failed = 'Chưa khôi phục được. Thử lại sau.';
-  static const doneTitle = 'Đã khôi phục';
-  static String doneHeadline(String when) => 'Đã tạo bản mới từ $when';
-  static String doneText(String when) => 'Bản trước khi khôi phục ($when) vẫn nằm trong lịch sử. Khôi phục nhầm? Mở lịch sử và khôi phục lại bản đó.';
-  static const toNote = 'Về ghi chú';
-  static const seeHistory = 'Xem lịch sử';
-
-  // Đặt tên phiên bản (SCR-VER-NAME)
-  static const compareChip = 'So sánh';
-  static const scrubChip = 'Dòng thời gian';
-  static const notNamed = 'Chưa đặt tên';
-  static const nameAdd = 'Đặt tên';
-  static const nameEdit = 'Sửa tên';
-  static const nameTitleNew = 'Đặt tên phiên bản';
-  static const nameTitleEdit = 'Sửa tên phiên bản';
-  static const nameTitleView = 'Tên phiên bản';
-  static const nameHint = 'Tên (tối đa 40 ký tự)';
-  static const nameSuggest = 'Gợi ý';
-  static const nameSuggestions = ['Bản gửi khách', 'Trước khi họp', 'Bản chốt', '最終版', '共有用'];
-  static const nameSave = 'Lưu tên';
-  static const nameBusy = 'Đang lưu…';
-  static const nameRemove = 'Xóa tên';
-  static const nameHelp = 'Đặt tên không đổi nội dung của phiên bản.';
-  static const nameViewerNote = 'Bạn thấy được tên phiên bản nhưng chỉ người chỉnh sửa trở lên mới đặt, sửa hoặc xóa được.';
-  static const nameNeedsNetwork = 'Cần mạng để đặt tên. Bạn đang ngoại tuyến.';
-  static const nameFailed = 'Chưa lưu được tên. Thử lại sau.';
-  static const nameForbidden = 'Chỉ người chỉnh sửa trở lên mới đặt được tên.';
-  static String counter(int n) => '$n/40';
-
-  // So sánh hai phiên bản (SCR-VER-COMPARE)
-  static const compareTitle = 'So sánh hai phiên bản';
-  static const compareModeUnified = 'Hợp nhất theo dòng';
-  static const compareModeColumns = 'Hai cột';
-  static const compareFrom = 'Từ (cũ)';
-  static const compareTo = 'Đến (mới)';
-  static const comparePick = 'Chọn phiên bản';
-  static const compareSame = 'Không có khác biệt';
-  static const compareSameText = 'Hai phiên bản giống hệt nhau.';
-  static const compareBefore = 'Trước';
-  static const compareAfter = 'Sau';
-  static const compareNeedTwo = 'Cần ít nhất hai phiên bản để so sánh.';
-  static String compareSummary(int added, int removed, int changed) => '+$added thêm · −$removed xóa · ~$changed sửa';
-
-  // Dòng thời gian (SCR-VER-SCRUB)
-  static const scrubTitle = 'Dòng thời gian';
-  static const scrubHint = 'Kéo để xem ghi chú ở từng thời điểm';
-  static const scrubOpen = 'Xem chi tiết bản này';
-  static const scrubSingle = 'Ghi chú mới có một phiên bản.';
-  static String scrubPosition(int i, int n) => 'Bản $i/$n';
-  static String scrubDelta(int d, bool first) => first ? 'Bản đầu tiên · $d khối' : '$d khối thay đổi';
-  static const scrubSliderLabel = 'Chọn phiên bản theo thời gian';
+extension NoteVersionsStringsContext on BuildContext {
+  NoteVersionsStrings get edVer => NoteVersionsStrings(l10n);
 }

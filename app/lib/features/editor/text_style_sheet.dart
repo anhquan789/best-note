@@ -20,11 +20,11 @@ class TextStyleSheet extends ConsumerWidget {
   final EditorArgs args;
   final String blockId;
 
-  static const _styles = [
-    (DocBlockKind.heading, NoteFormatStrings.styleHeading),
-    (DocBlockKind.subheading, NoteFormatStrings.styleSubheading),
-    (DocBlockKind.paragraph, NoteFormatStrings.styleBody),
-    (DocBlockKind.mono, NoteFormatStrings.styleMono),
+  static List<(DocBlockKind, String)> _styles(BuildContext context) => [
+    (DocBlockKind.heading, context.edFmt.styleHeading),
+    (DocBlockKind.subheading, context.edFmt.styleSubheading),
+    (DocBlockKind.paragraph, context.edFmt.styleBody),
+    (DocBlockKind.mono, context.edFmt.styleMono),
   ];
 
   @override
@@ -69,7 +69,7 @@ class TextStyleSheet extends ConsumerWidget {
         button: true,
         inMutuallyExclusiveGroup: true,
         checked: on,
-        label: n == 0 ? NoteFormatStrings.noHighlight : NoteFormatStrings.highlightLabel(n),
+        label: n == 0 ? context.edFmt.noHighlight : context.edFmt.highlightLabel(n),
         excludeSemantics: true,
         child: GestureDetector(
           key: Key('hl-$n'),
@@ -88,15 +88,15 @@ class TextStyleSheet extends ConsumerWidget {
     }
 
     return SheetFrame(
-      title: NoteFormatStrings.styleTitle,
+      title: context.edFmt.styleTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(
           padding: const EdgeInsets.all(AppTokens.s3),
           decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-          child: Row(children: [AppIcon.sm('info', color: t.info), const SizedBox(width: AppTokens.s2), Expanded(child: Text(NoteFormatStrings.styleHint, style: ts(t.info, AppTokens.tSm, h: 1.4)))]),
+          child: Row(children: [AppIcon.sm('info', color: t.info), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.edFmt.styleHint, style: ts(t.info, AppTokens.tSm, h: 1.4)))]),
         ),
         const SizedBox(height: AppTokens.s3),
-        Text(NoteFormatStrings.styleSection, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+        Text(context.edFmt.styleSection, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
         GridView.count(
           crossAxisCount: 2,
@@ -105,14 +105,14 @@ class TextStyleSheet extends ConsumerWidget {
           childAspectRatio: 3,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          children: [for (final (k, label) in _styles) option(k, label)],
+          children: [for (final (k, label) in _styles(context)) option(k, label)],
         ),
         const SizedBox(height: AppTokens.s3),
-        Text(NoteFormatStrings.highlightSection, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+        Text(context.edFmt.highlightSection, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [for (var n = 0; n <= highlightColors; n++) dot(n)]),
       ]),
-      actions: PillButton(key: const Key('style-close'), label: NoteFormatStrings.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()),
+      actions: PillButton(key: const Key('style-close'), label: context.edFmt.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()),
     );
   }
 }

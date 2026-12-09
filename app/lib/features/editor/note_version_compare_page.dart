@@ -40,7 +40,7 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Semantics(header: true, child: Text(NoteVersionsStrings.comparePick, style: ts(context.tokens.ink, AppTokens.tXl, w: FontWeight.w800))),
+            Semantics(header: true, child: Text(context.edVer.comparePick, style: ts(context.tokens.ink, AppTokens.tXl, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s2),
             Flexible(
               child: ListView(shrinkWrap: true, children: [
@@ -85,12 +85,12 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteVersionsStrings.loadError,
-        text: NoteVersionsStrings.loadErrorText,
-        actions: [PillButton(label: NoteVersionsStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(widget.noteId)))],
+        title: context.edVer.loadError,
+        text: context.edVer.loadErrorText,
+        actions: [PillButton(label: context.edVer.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(widget.noteId)))],
       ),
       data: (list) {
-        if (list.length < 2) return StateBlock(art: AppIcon('compare', size: AppTokens.s10, color: t.ink3), title: NoteVersionsStrings.compareNeedTwo, text: '');
+        if (list.length < 2) return StateBlock(art: AppIcon('compare', size: AppTokens.s10, color: t.ink3), title: context.edVer.compareNeedTwo, text: '');
         final desc = newestFirst(list);
         final aId = _a ?? widget.a ?? desc[1].id, bId = _b ?? widget.b ?? desc[0].id;
         final va = list.where((v) => v.id == aId).firstOrNull ?? desc[1], vb = list.where((v) => v.id == bId).firstOrNull ?? desc[0];
@@ -122,9 +122,9 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
           children: [
             IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              card('cmp-pick-a', NoteVersionsStrings.compareFrom, older, true),
+              card('cmp-pick-a', context.edVer.compareFrom, older, true),
               const SizedBox(width: AppTokens.s2),
-              card('cmp-pick-b', NoteVersionsStrings.compareTo, newer, false),
+              card('cmp-pick-b', context.edVer.compareTo, newer, false),
             ])),
             const SizedBox(height: AppTokens.s3),
             if (diff.isEmpty)
@@ -134,17 +134,17 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
                 child: Column(children: [
                   AppIcon('check', size: AppTokens.s10, color: t.success),
                   const SizedBox(height: AppTokens.s2),
-                  Text(NoteVersionsStrings.compareSame, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
-                  Text(NoteVersionsStrings.compareSameText, style: ts(t.ink2, AppTokens.tSm)),
+                  Text(context.edVer.compareSame, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
+                  Text(context.edVer.compareSameText, style: ts(t.ink2, AppTokens.tSm)),
                 ]),
               )
             else ...[
-              Text(NoteVersionsStrings.compareSummary(diff.added, diff.removed, diff.changed), key: const Key('cmp-summary'), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+              Text(context.edVer.compareSummary(diff.added, diff.removed, diff.changed), key: const Key('cmp-summary'), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
               const SizedBox(height: AppTokens.s2),
               Row(children: [
-                _Mode(key: const Key('cmp-mode-unified'), label: NoteVersionsStrings.compareModeUnified, on: !_columns, onTap: () => setState(() => _columns = false)),
+                _Mode(key: const Key('cmp-mode-unified'), label: context.edVer.compareModeUnified, on: !_columns, onTap: () => setState(() => _columns = false)),
                 const SizedBox(width: AppTokens.s2),
-                _Mode(key: const Key('cmp-mode-columns'), label: NoteVersionsStrings.compareModeColumns, on: _columns, onTap: () => setState(() => _columns = true)),
+                _Mode(key: const Key('cmp-mode-columns'), label: context.edVer.compareModeColumns, on: _columns, onTap: () => setState(() => _columns = true)),
               ]),
               const SizedBox(height: AppTokens.s3),
               Container(
@@ -162,7 +162,7 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: NoteVersionsStrings.compareTitle, backLabel: NoteVersionsStrings.toHistory, onBack: _back),
+          SubpageBar(title: context.edVer.compareTitle, backLabel: context.edVer.toHistory, onBack: _back),
           Expanded(child: body),
         ]),
       ),

@@ -4599,5 +4599,438 @@
   "wsfAbilityViewerNo1": "Bình luận hoặc sửa",
   "wsfAbilityEditYes1": "Xem và sửa mọi ghi chú",
   "wsfAbilityEditYes2": "Tạo sự kiện lịch, giao việc",
-  "wsfAbilityEditNo1": "Mời hay xóa thành viên"
+  "wsfAbilityEditNo1": "Mời hay xóa thành viên",
+  "edVerChip": "Lịch sử",
+  "edVerBack": "Quay lại",
+  "edVerRetry": "Thử lại",
+  "edVerListTitle": "Lịch sử phiên bản",
+  "edVerLoadError": "Không tải được lịch sử phiên bản",
+  "edVerLoadErrorText": "Kiểm tra kết nối rồi thử lại. Ở bản này lịch sử có thể chưa khả dụng.",
+  "edVerCurrent": "Bản hiện tại",
+  "edVerFirst": "Bản đầu tiên",
+  "edVerNoChange": "Không đổi nội dung",
+  "edVerViewOnlyNote": "Người xem và người bình luận chỉ xem, so sánh được; không khôi phục.",
+  "edVerUnknownAuthor": "Thành viên cũ",
+  "edVerViewTitle": "Phiên bản",
+  "edVerTabContent": "Nội dung",
+  "edVerTabDiff": "So với hiện tại",
+  "edVerOldBanner": "Bạn đang xem bản cũ — chỉ đọc, ghi chú hiện tại không bị đổi.",
+  "edVerCurrentBanner": "Đây là bản hiện tại của ghi chú.",
+  "edVerViewerNote": "Bạn chỉ xem được bản này, không có nút khôi phục.",
+  "edVerRestore": "Khôi phục bản này",
+  "edVerNotFoundTitle": "Không tìm thấy phiên bản",
+  "edVerNotFoundText": "Phiên bản này không còn trong lịch sử.",
+  "edVerToHistory": "Về lịch sử",
+  "edVerUntitled": "Ghi chú không tên",
+  "edVerEmptyBlock": "(trống)",
+  "edVerTableBlock": "Bảng",
+  "edVerDiffNone": "Không khác bản hiện tại.",
+  "edVerDiffTitleChanged": "Tiêu đề đã đổi",
+  "edVerKindChanged": "đổi kiểu",
+  "edVerDoneChanged": "đổi trạng thái",
+  "edVerReordered": "Thứ tự khối đã đổi.",
+  "edVerRestoreTitle": "Khôi phục phiên bản",
+  "edVerRestoreHeadline": "Khôi phục = tạo một bản mới.",
+  "edVerRestoreSafe": "Bản hiện tại không bị xóa và lịch sử vẫn nguyên vẹn.",
+  "edVerCardCurrent": "Bản hiện tại",
+  "edVerCardSource": "Bản sẽ khôi phục",
+  "edVerCardNew": "Bản mới · bạn khôi phục",
+  "edVerNeedsNetwork": "Cần mạng để khôi phục. Bạn đang ngoại tuyến nên nút bị khóa tạm thời.",
+  "edVerAlreadyCurrent": "Đây đã là bản hiện tại nên không cần khôi phục.",
+  "edVerForbidden": "Chỉ người chỉnh sửa trở lên mới khôi phục được. Bạn vẫn xem và so sánh được các bản.",
+  "edVerCancel": "Hủy",
+  "edVerConfirm": "Khôi phục",
+  "edVerBusy": "Đang khôi phục…",
+  "edVerClose": "Đóng",
+  "edVerFailed": "Chưa khôi phục được. Thử lại sau.",
+  "edVerDoneTitle": "Đã khôi phục",
+  "edVerToNote": "Về ghi chú",
+  "edVerSeeHistory": "Xem lịch sử",
+  "edVerCompareChip": "So sánh",
+  "edVerScrubChip": "Dòng thời gian",
+  "edVerNotNamed": "Chưa đặt tên",
+  "edVerNameAdd": "Đặt tên",
+  "edVerNameEdit": "Sửa tên",
+  "edVerNameTitleNew": "Đặt tên phiên bản",
+  "edVerNameTitleEdit": "Sửa tên phiên bản",
+  "edVerNameTitleView": "Tên phiên bản",
+  "edVerNameHint": "Tên (tối đa 40 ký tự)",
+  "edVerNameSuggest": "Gợi ý",
+  "edVerNameSave": "Lưu tên",
+  "edVerNameBusy": "Đang lưu…",
+  "edVerNameRemove": "Xóa tên",
+  "edVerNameHelp": "Đặt tên không đổi nội dung của phiên bản.",
+  "edVerNameViewerNote": "Bạn thấy được tên phiên bản nhưng chỉ người chỉnh sửa trở lên mới đặt, sửa hoặc xóa được.",
+  "edVerNameNeedsNetwork": "Cần mạng để đặt tên. Bạn đang ngoại tuyến.",
+  "edVerNameFailed": "Chưa lưu được tên. Thử lại sau.",
+  "edVerNameForbidden": "Chỉ người chỉnh sửa trở lên mới đặt được tên.",
+  "edVerCompareTitle": "So sánh hai phiên bản",
+  "edVerCompareModeUnified": "Hợp nhất theo dòng",
+  "edVerCompareModeColumns": "Hai cột",
+  "edVerCompareFrom": "Từ (cũ)",
+  "edVerCompareTo": "Đến (mới)",
+  "edVerComparePick": "Chọn phiên bản",
+  "edVerCompareSame": "Không có khác biệt",
+  "edVerCompareSameText": "Hai phiên bản giống hệt nhau.",
+  "edVerCompareBefore": "Trước",
+  "edVerCompareAfter": "Sau",
+  "edVerCompareNeedTwo": "Cần ít nhất hai phiên bản để so sánh.",
+  "edVerScrubTitle": "Dòng thời gian",
+  "edVerScrubHint": "Kéo để xem ghi chú ở từng thời điểm",
+  "edVerScrubOpen": "Xem chi tiết bản này",
+  "edVerScrubSingle": "Ghi chú mới có một phiên bản.",
+  "edVerScrubSliderLabel": "Chọn phiên bản theo thời gian",
+  "edVerNameSuggestions1": "Bản gửi khách",
+  "edVerNameSuggestions2": "Trước khi họp",
+  "edVerNameSuggestions3": "Bản chốt",
+  "edVerNameSuggestions4": "最終版",
+  "edVerNameSuggestions5": "共有用",
+  "edVerRestoredFrom": "Khôi phục từ {when}",
+  "@edVerRestoredFrom": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "edVerSummaryTitle": "đổi tiêu đề",
+  "edVerSummaryAdded": "thêm {n}",
+  "@edVerSummaryAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edVerSummaryRemoved": "xóa {n}",
+  "@edVerSummaryRemoved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edVerSummaryChanged": "sửa {n}",
+  "@edVerSummaryChanged": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edVerSummarySep": ", ",
+  "edVerRowLabel": "{when}, {author}, {summary}",
+  "@edVerRowLabel": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "edVerRowLabelCurrent": "Bản hiện tại, {when}, {author}, {summary}",
+  "@edVerRowLabelCurrent": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "edVerDiffSummary": "So với bản hiện tại: thêm {a}, xóa {r}, sửa {c}",
+  "@edVerDiffSummary": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "r": {
+        "type": "int"
+      },
+      "c": {
+        "type": "int"
+      }
+    }
+  },
+  "edVerBlockAdded": "Thêm: {text}",
+  "@edVerBlockAdded": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "edVerBlockRemoved": "Xóa: {text}",
+  "@edVerBlockRemoved": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "edVerDoneHeadline": "Đã tạo bản mới từ {when}",
+  "@edVerDoneHeadline": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "edVerDoneText": "Bản trước khi khôi phục ({when}) vẫn nằm trong lịch sử. Khôi phục nhầm? Mở lịch sử và khôi phục lại bản đó.",
+  "@edVerDoneText": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "edVerCompareSummary": "+{a} thêm · −{r} xóa · ~{c} sửa",
+  "@edVerCompareSummary": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "r": {
+        "type": "int"
+      },
+      "c": {
+        "type": "int"
+      }
+    }
+  },
+  "edVerScrubPosition": "Bản {i}/{n}",
+  "@edVerScrubPosition": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edVerScrubDeltaFirst": "Bản đầu tiên · {d} khối",
+  "@edVerScrubDeltaFirst": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "edVerScrubDelta": "{d} khối thay đổi",
+  "@edVerScrubDelta": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "edFmtTouchBlockFirst": "Chạm vào một khối trước",
+  "edFmtStyleButton": "Kiểu chữ và tô sáng",
+  "edFmtStyleTitle": "Kiểu chữ và tô sáng",
+  "edFmtStyleHint": "Chọn kiểu và màu tô cho khối đang chọn (tô cả khối).",
+  "edFmtStyleSection": "Kiểu chữ (áp dụng cho khối đang chọn)",
+  "edFmtHighlightSection": "Màu tô sáng",
+  "edFmtStyleHeading": "Tiêu đề",
+  "edFmtStyleSubheading": "Tiêu đề phụ",
+  "edFmtStyleBody": "Nội dung",
+  "edFmtStyleMono": "Monospace",
+  "edFmtNoHighlight": "Bỏ tô sáng",
+  "edFmtClose": "Xong",
+  "edFmtTableButton": "Chèn bảng",
+  "edFmtAddRow": "Hàng",
+  "edFmtAddCol": "Cột",
+  "edFmtDelRow": "Xóa hàng",
+  "edFmtDelCol": "Xóa cột",
+  "edFmtAddRowLabel": "Thêm hàng sau hàng đang chọn",
+  "edFmtAddColLabel": "Thêm cột sau cột đang chọn",
+  "edFmtOptions": "Tùy chọn bảng",
+  "edFmtHeaderRow": "Hàng đầu là tiêu đề",
+  "edFmtDeleteTable": "Xóa bảng",
+  "edFmtTableHint": "Chạm một ô để sửa. Hàng và cột mới chèn sau ô đang chọn. Tối đa 6 cột và 20 hàng.",
+  "edFmtMaxRows": "Tối đa 20 hàng",
+  "edFmtMaxCols": "Tối đa 6 cột",
+  "edFmtMinRows": "Bảng cần ít nhất 1 hàng",
+  "edFmtMinCols": "Bảng cần ít nhất 1 cột",
+  "edFmtHighlightNames1": "Vàng",
+  "edFmtHighlightNames2": "Xanh lá",
+  "edFmtHighlightNames3": "Xanh dương",
+  "edFmtHighlightNames4": "Đỏ",
+  "edFmtHighlightNames5": "Cam",
+  "edFmtHighlightLabel": "Tô màu {color}",
+  "@edFmtHighlightLabel": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "edFmtSize": "{rows} hàng × {cols} cột",
+  "@edFmtSize": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      }
+    }
+  },
+  "edFmtCellLabel": "Hàng {row}, cột {col}",
+  "@edFmtCellLabel": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "col": {
+        "type": "int"
+      }
+    }
+  },
+  "edFmtTableLabel": "Bảng {rows} hàng {cols} cột",
+  "@edFmtTableLabel": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "cols": {
+        "type": "int"
+      }
+    }
+  },
+  "edDueTitle": "Checklist có hạn",
+  "edDueBack": "Quay lại ghi chú",
+  "edDueChip": "Việc có hạn",
+  "edDueLoadError": "Không mở được ghi chú",
+  "edDueRetry": "Thử lại",
+  "edDueEmptyTitle": "Chưa có việc cần làm",
+  "edDueEmptyText": "Thêm khối \"Việc cần làm\" trong ghi chú rồi quay lại đây để đặt hạn và nhắc.",
+  "edDueInfo": "Việc có hạn tự xuất hiện trong Việc đến hạn của Lịch và nhắc theo giờ bạn chọn.",
+  "edDueNoDue": "Chưa đặt hạn",
+  "edDueUntitled": "Việc chưa có nội dung",
+  "edDueViewOnly": "Bạn chỉ có quyền xem hoặc bình luận nên không đặt được hạn.",
+  "edDueViewOnlyToast": "Chỉ người chỉnh sửa trở lên mới đặt được hạn.",
+  "edDueFailed": "Chưa đặt được hạn. Thử lại sau.",
+  "edDueSaved": "Đã lưu hạn",
+  "edDueGateTitle": "Chưa bật thông báo",
+  "edDueGateText": "Có việc đã đặt nhắc nhưng thông báo đang tắt nên lời nhắc chưa được gửi.",
+  "edDueGateAction": "Bật thông báo",
+  "edDueRemindUnavailable": "Lời nhắc chưa khả dụng ở bản này. Hạn vẫn hiện trên Lịch.",
+  "edDueStateDone": "đã xong",
+  "edDueStateOverdue": "quá hạn",
+  "edDueStateToday": "hôm nay",
+  "edDueStateUpcoming": "sắp tới",
+  "edDueStateNone": "chưa đặt hạn",
+  "edDueChipCount": "Việc có hạn · {n}",
+  "@edDueChipCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edDueTotal": "{n} việc",
+  "@edDueTotal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edDueToday": "{n} hôm nay",
+  "@edDueToday": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edDueOverdue": "{n} quá hạn",
+  "@edDueOverdue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edDueDone": "{n} đã xong",
+  "@edDueDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edDueRemindOnTime": "nhắc đúng hạn",
+  "edDueRemindHour": "nhắc trước 1 giờ",
+  "edDueRemindMinutes": "nhắc trước {m} phút",
+  "@edDueRemindMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "edDueRowLabel": "{title}, hạn {due}, {state}",
+  "@edDueRowLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "edDueRowLabelRemind": "{title}, hạn {due}, {state}, {remind}",
+  "@edDueRowLabelRemind": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      },
+      "remind": {
+        "type": "String"
+      }
+    }
+  },
+  "edExpChip": "Xuất",
+  "edExpBack": "Quay lại",
+  "edExpTitle": "Xuất ghi chú",
+  "edExpLoadError": "Không mở được ghi chú",
+  "edExpRetry": "Thử lại",
+  "edExpFormat": "Định dạng",
+  "edExpMarkdown": "Markdown",
+  "edExpText": "Văn bản",
+  "edExpPdf": "PDF",
+  "edExpPdfUnavailable": "PDF chưa khả dụng ở bản này (chưa có bộ tạo PDF). Dùng Markdown hoặc Văn bản.",
+  "edExpOfflineOk": "Tạo ngay trên máy, dùng được khi ngoại tuyến.",
+  "edExpNotIncluded": "Bình luận và tệp đính kèm chưa được đưa vào tệp xuất.",
+  "edExpCreate": "Tạo tệp",
+  "edExpCreating": "Đang tạo tệp…",
+  "edExpDone": "Đã tạo tệp",
+  "edExpShare": "Chia sẻ",
+  "edExpShareUnavailable": "Chia sẻ tệp chưa khả dụng ở bản này.",
+  "edExpShared": "Đã chuyển tệp tới hộp thoại chia sẻ",
+  "edExpShareFailed": "Chưa chia sẻ được tệp.",
+  "edExpAgain": "Xuất lại với tùy chọn khác",
+  "edExpPreviewTitle": "Xem trước",
+  "edExpUntitled": "Ghi chú không tên"
 }

@@ -43,7 +43,7 @@ class _NoteCheckDuePageState extends ConsumerState<NoteCheckDuePage> {
 
   Future<void> _edit(NoteDocument doc, DocBlock b, DayTask? existing) async {
     final role = ref.read(currentRoleProvider);
-    if (!canAssignTasks(role)) return _toast(NoteCheckDueStrings.viewOnlyToast);
+    if (!canAssignTasks(role)) return _toast(context.edDue.viewOnlyToast);
     final members = await ref.read(membersProvider.future);
     if (!mounted) return;
     final tz = ref.read(viewerTzProvider);
@@ -51,7 +51,7 @@ class _NoteCheckDuePageState extends ConsumerState<NoteCheckDuePage> {
     final available = ref.read(remindersAvailableProvider);
     final r = await showAssignTaskSheet(
       context,
-      taskTitle: b.text.trim().isEmpty ? NoteCheckDueStrings.untitled : b.text.trim(),
+      taskTitle: b.text.trim().isEmpty ? context.edDue.untitled : b.text.trim(),
       members: members,
       initialAssignee: existing?.assigneeId ?? '',
       initialDue: existing?.dayIn(tz) ?? DateTime(today.year, today.month, today.day),
@@ -65,7 +65,7 @@ class _NoteCheckDuePageState extends ConsumerState<NoteCheckDuePage> {
     if (r == null || !mounted) return;
     try {
       await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id}, remindMinutes: r.remindMinutes, setRemind: r.remindChosen);
-      if (mounted) _toast(NoteCheckDueStrings.saved);
+      if (mounted) _toast(context.edDue.saved);
     } on TaskException catch (e) {
       if (mounted) _toast(e.message);
     } on NoteTaskException catch (e) {
@@ -90,18 +90,18 @@ class _NoteCheckDuePageState extends ConsumerState<NoteCheckDuePage> {
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteCheckDueStrings.loadError,
+        title: context.edDue.loadError,
         text: '',
-        actions: [PillButton(label: NoteCheckDueStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
+        actions: [PillButton(label: context.edDue.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
       ),
       data: (doc) {
         final blocks = [for (final b in doc.blocks) if (b.kind == DocBlockKind.task) b];
         if (blocks.isEmpty) {
           return StateBlock(
             art: AppIcon('checklist', size: AppTokens.s10, color: t.ink3),
-            title: NoteCheckDueStrings.emptyTitle,
-            text: NoteCheckDueStrings.emptyText,
-            actions: [PillButton(label: NoteCheckDueStrings.back, kind: BtnKind.tonal, expand: false, onTap: _back)],
+            title: context.edDue.emptyTitle,
+            text: context.edDue.emptyText,
+            actions: [PillButton(label: context.edDue.back, kind: BtnKind.tonal, expand: false, onTap: _back)],
           );
         }
         final byBlock = {for (final x in tasksOfNote(tasks, doc.id)) x.blockId: x};
@@ -113,7 +113,7 @@ class _NoteCheckDuePageState extends ConsumerState<NoteCheckDuePage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: NoteCheckDueStrings.title, backLabel: NoteCheckDueStrings.back, onBack: _back),
+          SubpageBar(title: context.edDue.title, backLabel: context.edDue.back, onBack: _back),
           Expanded(child: body),
         ]),
       ),
@@ -162,28 +162,28 @@ class _List extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
       children: [
-        Text(doc.title.trim().isEmpty ? NoteCheckDueStrings.untitled : doc.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2)),
+        Text(doc.title.trim().isEmpty ? context.edDue.untitled : doc.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2)),
         const SizedBox(height: AppTokens.s3),
         Wrap(key: const Key('cd-summary'), spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-          pill(NoteCheckDueStrings.total(blocks.length)),
-          if (dueToday > 0) pill(NoteCheckDueStrings.today(dueToday), bg: t.primarySoft, fg: t.primary),
-          if (overdue > 0) pill(NoteCheckDueStrings.overdue(overdue), bg: t.dangerSoft, fg: t.danger),
-          if (done > 0) pill(NoteCheckDueStrings.done(done), bg: t.successSoft, fg: t.success),
+          pill(context.edDue.total(blocks.length)),
+          if (dueToday > 0) pill(context.edDue.today(dueToday), bg: t.primarySoft, fg: t.primary),
+          if (overdue > 0) pill(context.edDue.overdue(overdue), bg: t.dangerSoft, fg: t.danger),
+          if (done > 0) pill(context.edDue.done(done), bg: t.successSoft, fg: t.success),
         ]),
         const SizedBox(height: AppTokens.s3),
-        if (!canEdit) ...[const NoteBox(icon: 'lock', text: NoteCheckDueStrings.viewOnly), const SizedBox(height: AppTokens.s3)],
-        if (!available) ...[const NoteBox(icon: 'bell', text: NoteCheckDueStrings.remindUnavailable), const SizedBox(height: AppTokens.s3)],
+        if (!canEdit) ...[NoteBox(icon: 'lock', text: context.edDue.viewOnly), const SizedBox(height: AppTokens.s3)],
+        if (!available) ...[NoteBox(icon: 'bell', text: context.edDue.remindUnavailable), const SizedBox(height: AppTokens.s3)],
         if (available && hasRemind && gate != null && gate != GateOutcome.granted) ...[
           Container(
             key: const Key('cd-gate'),
             padding: const EdgeInsets.all(AppTokens.s4),
             decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(NoteCheckDueStrings.gateTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+              Text(context.edDue.gateTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
               const SizedBox(height: AppTokens.s1),
-              Text(NoteCheckDueStrings.gateText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+              Text(context.edDue.gateText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
               const SizedBox(height: AppTokens.s3),
-              PillButton(key: const Key('cd-gate-enable'), label: NoteCheckDueStrings.gateAction, kind: BtnKind.tonal, expand: false, onTap: onEnable),
+              PillButton(key: const Key('cd-gate-enable'), label: context.edDue.gateAction, kind: BtnKind.tonal, expand: false, onTap: onEnable),
             ]),
           ),
           const SizedBox(height: AppTokens.s3),
@@ -198,7 +198,7 @@ class _List extends ConsumerWidget {
           ]),
         ),
         const SizedBox(height: AppTokens.s4),
-        Text(NoteCheckDueStrings.info, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+        Text(context.edDue.info, style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
       ],
     );
   }
@@ -214,9 +214,9 @@ class _Row extends StatelessWidget {
   final bool canEdit;
   final VoidCallback onTap;
 
-  String _dueText() {
+  String _dueText(BuildContext context) {
     final x = task;
-    if (x == null) return NoteCheckDueStrings.noDue;
+    if (x == null) return context.edDue.noDue;
     final day = labels.dayLabel(x.dayIn(tz));
     final m = x.minutesIn(tz);
     if (m == null) return day;
@@ -234,18 +234,18 @@ class _Row extends StatelessWidget {
       _ => (t.surface2, t.ink2, false),
     };
     final remind = task != null && !task!.done ? normalizeTaskRemind(task!.remindMinutes) : null;
-    final title = block.text.trim().isEmpty ? NoteCheckDueStrings.untitled : block.text.trim();
+    final title = block.text.trim().isEmpty ? context.edDue.untitled : block.text.trim();
     final stateText = switch (state) {
-      TaskDueState.done => NoteCheckDueStrings.stateDone,
-      TaskDueState.overdue => NoteCheckDueStrings.stateOverdue,
-      TaskDueState.today => NoteCheckDueStrings.stateToday,
-      TaskDueState.upcoming => NoteCheckDueStrings.stateUpcoming,
-      TaskDueState.none => NoteCheckDueStrings.stateNone,
+      TaskDueState.done => context.edDue.stateDone,
+      TaskDueState.overdue => context.edDue.stateOverdue,
+      TaskDueState.today => context.edDue.stateToday,
+      TaskDueState.upcoming => context.edDue.stateUpcoming,
+      TaskDueState.none => context.edDue.stateNone,
     };
     return Semantics(
       button: true,
       enabled: canEdit,
-      label: NoteCheckDueStrings.rowLabel(title: title, due: _dueText(), state: stateText, remind: remind == null ? null : NoteCheckDueStrings.remindLabel(remind)),
+      label: context.edDue.rowLabel(title: title, due: _dueText(context), state: stateText, remind: remind == null ? null : context.edDue.remindLabel(remind)),
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('cd-row-${block.id}'),
@@ -267,7 +267,7 @@ class _Row extends StatelessWidget {
                 decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill), border: outline ? Border.all(color: t.line) : null),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   if (remind != null) ...[AppIcon.sm('bell', color: fg), const SizedBox(width: AppTokens.s1)],
-                  Text(_dueText(), style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
+                  Text(_dueText(context), style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
                 ]),
               ),
             ]),

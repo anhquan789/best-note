@@ -545,7 +545,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                 onStyle: () {
                   final id = _focused;
                   final b = doc.blocks.where((x) => x.id == id).firstOrNull;
-                  if (b == null || b.isTable) return _toast(NoteFormatStrings.touchBlockFirst);
+                  if (b == null || b.isTable) return _toast(context.edFmt.touchBlockFirst);
                   showTextStyleSheet(context, args: widget.args, blockId: b.id);
                 },
                 onTable: () {
@@ -726,11 +726,11 @@ class _AttachChips extends ConsumerWidget {
       child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
         chip(const Key('chip-attachments'), 'paperclip', EditorStrings.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
         chip(const Key('chip-images'), 'image', EditorStrings.imagesChip(images), '/notes/edit/$noteId/images'),
-        chip(const Key('chip-versions'), 'clock', NoteVersionsStrings.chip, '/notes/edit/$noteId/versions'),
-        if (hasTasks) chip(const Key('chip-checkdue'), 'checklist', NoteCheckDueStrings.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
+        chip(const Key('chip-versions'), 'clock', context.edVer.chip, '/notes/edit/$noteId/versions'),
+        if (hasTasks) chip(const Key('chip-checkdue'), 'checklist', context.edDue.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
         chip(const Key('chip-comments'), 'note', EditorStrings.commentsChip(ref.watch(openCommentCountProvider(noteId))), '/notes/edit/$noteId/comments'),
         chip(const Key('chip-links'), 'link', NoteLinksStrings.chip, '/notes/edit/$noteId/links'),
-        chip(const Key('chip-export'), 'download', NoteExportStrings.chip, '/notes/edit/$noteId/export'),
+        chip(const Key('chip-export'), 'download', context.edExp.chip, '/notes/edit/$noteId/export'),
         chip(const Key('chip-lock'), 'lock', locked ? NoteLockStrings.chipOn : NoteLockStrings.chip, '/notes/edit/$noteId/lock'),
         chip(const Key('chip-find'), 'search', NoteViewStrings.findChip, '/notes/edit/$noteId/find'),
         chip(const Key('chip-toevent'), 'calendar', MeetingModeStrings.toEventTitle, '/notes/edit/$noteId/toevent'),
@@ -1018,8 +1018,8 @@ class _Toolbar extends StatelessWidget {
           btn('heading', 'Tiêu đề mục', () => onKind(DocBlockKind.heading)),
           btn('note', 'Đoạn văn', () => onKind(DocBlockKind.paragraph)),
           btn('checklist', 'Việc cần làm', () => onKind(DocBlockKind.task)),
-          KeyedSubtree(key: const Key('tb-style'), child: btn('type', NoteFormatStrings.styleButton, onStyle)),
-          KeyedSubtree(key: const Key('tb-table'), child: btn('grid', NoteFormatStrings.tableButton, onTable)),
+          KeyedSubtree(key: const Key('tb-style'), child: btn('type', context.edFmt.styleButton, onStyle)),
+          KeyedSubtree(key: const Key('tb-table'), child: btn('grid', context.edFmt.tableButton, onTable)),
           Container(width: AppTokens.stroke, height: AppTokens.s6, margin: const EdgeInsets.symmetric(horizontal: AppTokens.s1), color: t.line),
           btn('plus', 'Thêm khối', onAdd),
           btn('arrow_up', 'Đưa khối lên', onUp),

@@ -36,7 +36,7 @@ class VersionDocView extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(doc.title.trim().isEmpty ? NoteVersionsStrings.untitled : doc.title, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
+      Text(doc.title.trim().isEmpty ? context.edVer.untitled : doc.title, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
       const SizedBox(height: AppTokens.s3),
       for (final b in doc.blocks) _BlockLine(block: b),
     ]);
@@ -50,12 +50,12 @@ class _BlockLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final text = block.isTable ? '${NoteVersionsStrings.tableBlock} ${block.cells.length}×${block.cells.isEmpty ? 0 : block.cells.first.length}' : block.text;
+    final text = block.isTable ? '${context.edVer.tableBlock} ${block.cells.length}×${block.cells.isEmpty ? 0 : block.cells.first.length}' : block.text;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (block.kind == DocBlockKind.task) ...[Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: AppIcon.sm(block.done ? 'check' : 'checklist', color: block.done ? t.success : t.ink3)), const SizedBox(width: AppTokens.s2)],
-        Expanded(child: Text(text.isEmpty ? NoteVersionsStrings.emptyBlock : text, style: _blockStyle(context, block.kind, done: block.done).copyWith(color: text.isEmpty ? t.ink3 : null))),
+        Expanded(child: Text(text.isEmpty ? context.edVer.emptyBlock : text, style: _blockStyle(context, block.kind, done: block.done).copyWith(color: text.isEmpty ? t.ink3 : null))),
       ]),
     );
   }
@@ -78,14 +78,14 @@ class VersionDiffView extends StatelessWidget {
         key: const Key('vv-diff-summary'),
         padding: const EdgeInsets.all(AppTokens.s3),
         decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-        child: Text(diff.isEmpty ? NoteVersionsStrings.diffNone : NoteVersionsStrings.diffSummary(diff.added, diff.removed, diff.changed), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+        child: Text(diff.isEmpty ? context.edVer.diffNone : context.edVer.diffSummary(diff.added, diff.removed, diff.changed), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
       ),
       if (diff.titleChanged) ...[
         if (showSummary) const SizedBox(height: AppTokens.s3),
-        Text(NoteVersionsStrings.diffTitleChanged, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+        Text(context.edVer.diffTitleChanged, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         _Spans(key: const Key('vv-diff-title'), spans: diff.titleSpans, base: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
       ],
-      if (diff.reordered) ...[const SizedBox(height: AppTokens.s2), Text(NoteVersionsStrings.reordered, style: ts(t.ink3, AppTokens.tXs))],
+      if (diff.reordered) ...[const SizedBox(height: AppTokens.s2), Text(context.edVer.reordered, style: ts(t.ink3, AppTokens.tXs))],
       const SizedBox(height: AppTokens.s3),
       for (final b in diff.blocks) _DiffLine(diff: b),
     ]);
@@ -123,10 +123,10 @@ class _DiffLine extends StatelessWidget {
     final t = context.tokens;
     final block = diff.after ?? diff.before!;
     final base = _blockStyle(context, block.kind, done: block.done);
-    final tags = [if (diff.kindChanged) NoteVersionsStrings.kindChanged, if (diff.doneChanged) NoteVersionsStrings.doneChanged];
+    final tags = [if (diff.kindChanged) context.edVer.kindChanged, if (diff.doneChanged) context.edVer.doneChanged];
     final label = switch (diff.change) {
-      BlockChange.added => NoteVersionsStrings.blockAdded(block.text),
-      BlockChange.removed => NoteVersionsStrings.blockRemoved(block.text),
+      BlockChange.added => context.edVer.blockAdded(block.text),
+      BlockChange.removed => context.edVer.blockRemoved(block.text),
       _ => block.text,
     };
     return Semantics(
@@ -136,7 +136,7 @@ class _DiffLine extends StatelessWidget {
         key: Key('vv-diff-${diff.blockId}'),
         padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          if (diff.spans.isEmpty) Text(NoteVersionsStrings.emptyBlock, style: base.copyWith(color: t.ink3)) else _Spans(spans: diff.spans, base: base),
+          if (diff.spans.isEmpty) Text(context.edVer.emptyBlock, style: base.copyWith(color: t.ink3)) else _Spans(spans: diff.spans, base: base),
           if (tags.isNotEmpty) Text(tags.join(' · '), style: ts(t.accent, AppTokens.tXs, w: FontWeight.w700)),
         ]),
       ),
@@ -164,19 +164,19 @@ class VersionColumnsView extends StatelessWidget {
       final block = (before ? b.before : b.after) ?? (b.after ?? b.before)!;
       final spans = [for (final s in b.spans) if (before ? s.op != DiffOp.insert : s.op != DiffOp.delete) s];
       final base = _blockStyle(context, block.kind, done: block.done);
-      return spans.isEmpty ? Text(NoteVersionsStrings.emptyBlock, style: base.copyWith(color: t.ink3)) : _Spans(spans: spans, base: base);
+      return spans.isEmpty ? Text(context.edVer.emptyBlock, style: base.copyWith(color: t.ink3)) : _Spans(spans: spans, base: base);
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (diff.titleChanged) ...[
-        Text(NoteVersionsStrings.diffTitleChanged, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+        Text(context.edVer.diffTitleChanged, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         _Spans(key: const Key('cmp-col-title'), spans: diff.titleSpans, base: ts(t.ink, AppTokens.tH, w: FontWeight.w800, h: 1.25)),
         const SizedBox(height: AppTokens.s3),
       ],
       Row(children: [
-        Expanded(child: Text(NoteVersionsStrings.compareBefore, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+        Expanded(child: Text(context.edVer.compareBefore, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(NoteVersionsStrings.compareAfter, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+        Expanded(child: Text(context.edVer.compareAfter, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
       ]),
       const SizedBox(height: AppTokens.s1),
       for (final b in diff.blocks)

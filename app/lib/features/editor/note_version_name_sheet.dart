@@ -48,9 +48,9 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
         setState(() {
           _busy = false;
           _error = switch (e.error) {
-            VersionError.needsNetwork => NoteVersionsStrings.nameNeedsNetwork,
-            VersionError.forbidden => NoteVersionsStrings.nameForbidden,
-            _ => NoteVersionsStrings.nameFailed,
+            VersionError.needsNetwork => context.edVer.nameNeedsNetwork,
+            VersionError.forbidden => context.edVer.nameForbidden,
+            _ => context.edVer.nameFailed,
           };
         });
       }
@@ -68,48 +68,48 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
         padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Semantics(header: true, child: Text(!canEdit ? NoteVersionsStrings.nameTitleView : (had ? NoteVersionsStrings.nameTitleEdit : NoteVersionsStrings.nameTitleNew), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
+            Semantics(header: true, child: Text(!canEdit ? context.edVer.nameTitleView : (had ? context.edVer.nameTitleEdit : context.edVer.nameTitleNew), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s3),
             if (!canEdit) ...[
-              Row(children: [AppIcon.sm('star', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(widget.version.name ?? NoteVersionsStrings.notNamed, key: const Key('vname-current'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)))]),
+              Row(children: [AppIcon.sm('star', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(widget.version.name ?? context.edVer.notNamed, key: const Key('vname-current'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)))]),
               const SizedBox(height: AppTokens.s3),
-              const NoteBox(key: Key('vname-viewer-note'), icon: 'lock', text: NoteVersionsStrings.nameViewerNote),
+              NoteBox(key: Key('vname-viewer-note'), icon: 'lock', text: context.edVer.nameViewerNote),
               const SizedBox(height: AppTokens.s3),
-              KeyedSubtree(key: const Key('vname-close'), child: PillButton(label: NoteVersionsStrings.back, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop())),
+              KeyedSubtree(key: const Key('vname-close'), child: PillButton(label: context.edVer.back, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop())),
             ] else ...[
-              SheetField(fieldKey: const Key('vname-field'), controller: _c, hint: NoteVersionsStrings.nameHint, icon: 'star', label: NoteVersionsStrings.nameHint, enabled: !_busy, onChanged: (_) => setState(() {})),
+              SheetField(fieldKey: const Key('vname-field'), controller: _c, hint: context.edVer.nameHint, icon: 'star', label: context.edVer.nameHint, enabled: !_busy, onChanged: (_) => setState(() {})),
               Padding(
                 padding: const EdgeInsets.only(top: AppTokens.s1),
-                child: Align(alignment: Alignment.centerRight, child: Text(NoteVersionsStrings.counter(len > versionNameMax ? versionNameMax : len), key: const Key('vname-counter'), style: ts(t.ink3, AppTokens.tXs))),
+                child: Align(alignment: Alignment.centerRight, child: Text(context.edVer.counter(len > versionNameMax ? versionNameMax : len), key: const Key('vname-counter'), style: ts(t.ink3, AppTokens.tXs))),
               ),
               const SizedBox(height: AppTokens.s2),
-              Text(NoteVersionsStrings.nameSuggest, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+              Text(context.edVer.nameSuggest, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
               const SizedBox(height: AppTokens.s1),
               Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-                for (var i = 0; i < NoteVersionsStrings.nameSuggestions.length; i++)
+                for (var i = 0; i < context.edVer.nameSuggestions.length; i++)
                   Semantics(
                     button: true,
-                    label: NoteVersionsStrings.nameSuggestions[i],
+                    label: context.edVer.nameSuggestions[i],
                     excludeSemantics: true,
                     child: GestureDetector(
                       key: Key('vname-suggest-$i'),
                       behavior: HitTestBehavior.opaque,
-                      onTap: _busy ? null : () => setState(() => _c.text = NoteVersionsStrings.nameSuggestions[i]),
+                      onTap: _busy ? null : () => setState(() => _c.text = context.edVer.nameSuggestions[i]),
                       child: Container(
                         constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                         decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                        child: Center(widthFactor: 1, child: Text(NoteVersionsStrings.nameSuggestions[i], style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))),
+                        child: Center(widthFactor: 1, child: Text(context.edVer.nameSuggestions[i], style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))),
                       ),
                     ),
                   ),
               ]),
               const SizedBox(height: AppTokens.s3),
-              Text(NoteVersionsStrings.nameHelp, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
+              Text(context.edVer.nameHelp, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
               if (_error != null) ...[const SizedBox(height: AppTokens.s3), NoteBox(key: const Key('vname-error'), icon: 'alert', tone: NoteTone.warn, text: _error!)],
               const SizedBox(height: AppTokens.s3),
-              KeyedSubtree(key: const Key('vname-save'), child: PillButton(label: _busy ? NoteVersionsStrings.nameBusy : NoteVersionsStrings.nameSave, leading: 'check', onTap: _busy ? null : () => _save(_c.text))),
-              if (had) ...[const SizedBox(height: AppTokens.s2), KeyedSubtree(key: const Key('vname-remove'), child: PillButton(label: NoteVersionsStrings.nameRemove, kind: BtnKind.dangerSoft, onTap: _busy ? null : () => _save(null)))],
+              KeyedSubtree(key: const Key('vname-save'), child: PillButton(label: _busy ? context.edVer.nameBusy : context.edVer.nameSave, leading: 'check', onTap: _busy ? null : () => _save(_c.text))),
+              if (had) ...[const SizedBox(height: AppTokens.s2), KeyedSubtree(key: const Key('vname-remove'), child: PillButton(label: context.edVer.nameRemove, kind: BtnKind.dangerSoft, onTap: _busy ? null : () => _save(null)))],
             ],
           ]),
         ),

@@ -43,18 +43,18 @@ class _NoteVersionViewPageState extends ConsumerState<NoteVersionViewPage> {
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
-        title: NoteVersionsStrings.loadError,
-        text: NoteVersionsStrings.loadErrorText,
-        actions: [PillButton(label: NoteVersionsStrings.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(widget.noteId)))],
+        title: context.edVer.loadError,
+        text: context.edVer.loadErrorText,
+        actions: [PillButton(label: context.edVer.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(versionHistoryProvider(widget.noteId)))],
       ),
       data: (list) {
         final v = list.where((x) => x.id == widget.versionId).firstOrNull;
         if (v == null) {
           return StateBlock(
             art: AppIcon('clock', size: AppTokens.s10, color: t.ink3),
-            title: NoteVersionsStrings.notFoundTitle,
-            text: NoteVersionsStrings.notFoundText,
-            actions: [PillButton(label: NoteVersionsStrings.toHistory, kind: BtnKind.tonal, expand: false, onTap: _back)],
+            title: context.edVer.notFoundTitle,
+            text: context.edVer.notFoundText,
+            actions: [PillButton(label: context.edVer.toHistory, kind: BtnKind.tonal, expand: false, onTap: _back)],
           );
         }
         final current = latestVersion(list)!;
@@ -65,19 +65,19 @@ class _NoteVersionViewPageState extends ConsumerState<NoteVersionViewPage> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4),
               children: [
-                NoteBox(icon: isCurrent ? 'info' : 'lock', text: isCurrent ? NoteVersionsStrings.currentBanner : NoteVersionsStrings.oldBanner),
+                NoteBox(icon: isCurrent ? 'info' : 'lock', text: isCurrent ? context.edVer.currentBanner : context.edVer.oldBanner),
                 const SizedBox(height: AppTokens.s3),
                 Row(children: [
                   Expanded(child: versionNameChip(context, v, key: const Key('vv-name')) ?? const SizedBox.shrink()),
                   if (canEdit || v.name != null)
-                    PillButton(key: const Key('vv-name-edit'), label: !canEdit ? NoteVersionsStrings.nameTitleView : (v.name == null ? NoteVersionsStrings.nameAdd : NoteVersionsStrings.nameEdit), kind: BtnKind.outline, leading: 'star', small: true, height: AppTokens.touchMin, expand: false, onTap: () => showVersionNameSheet(context, noteId: widget.noteId, version: v)),
+                    PillButton(key: const Key('vv-name-edit'), label: !canEdit ? context.edVer.nameTitleView : (v.name == null ? context.edVer.nameAdd : context.edVer.nameEdit), kind: BtnKind.outline, leading: 'star', small: true, height: AppTokens.touchMin, expand: false, onTap: () => showVersionNameSheet(context, noteId: widget.noteId, version: v)),
                 ]),
                 const SizedBox(height: AppTokens.s3),
                 if (!isCurrent) ...[
                   Row(children: [
-                    _Tab(key: const Key('vv-tab-content'), label: NoteVersionsStrings.tabContent, on: !_diff, onTap: () => setState(() => _diff = false)),
+                    _Tab(key: const Key('vv-tab-content'), label: context.edVer.tabContent, on: !_diff, onTap: () => setState(() => _diff = false)),
                     const SizedBox(width: AppTokens.s2),
-                    _Tab(key: const Key('vv-tab-diff'), label: NoteVersionsStrings.tabDiff, on: _diff, onTap: () => setState(() => _diff = true)),
+                    _Tab(key: const Key('vv-tab-diff'), label: context.edVer.tabDiff, on: _diff, onTap: () => setState(() => _diff = true)),
                   ]),
                   const SizedBox(height: AppTokens.s3),
                 ],
@@ -95,8 +95,8 @@ class _NoteVersionViewPageState extends ConsumerState<NoteVersionViewPage> {
             child: isCurrent
                 ? const SizedBox.shrink()
                 : canEdit
-                    ? PillButton(key: const Key('vv-restore'), label: NoteVersionsStrings.restore, leading: 'refresh', onTap: () => context.push('/notes/edit/${widget.noteId}/versions/${v.id}/restore'))
-                    : Text(NoteVersionsStrings.viewerNote, key: const Key('vv-viewer-note'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+                    ? PillButton(key: const Key('vv-restore'), label: context.edVer.restore, leading: 'refresh', onTap: () => context.push('/notes/edit/${widget.noteId}/versions/${v.id}/restore'))
+                    : Text(context.edVer.viewerNote, key: const Key('vv-viewer-note'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
           ),
         ]);
       },
@@ -107,7 +107,7 @@ class _NoteVersionViewPageState extends ConsumerState<NoteVersionViewPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SubpageBar(title: title == null ? NoteVersionsStrings.viewTitle : versionWhen(title.createdAt, tz, labels), backLabel: NoteVersionsStrings.toHistory, onBack: _back),
+          SubpageBar(title: title == null ? context.edVer.viewTitle : versionWhen(title.createdAt, tz, labels), backLabel: context.edVer.toHistory, onBack: _back),
           Expanded(child: body),
         ]),
       ),
