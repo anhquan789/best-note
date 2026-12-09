@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -37,7 +38,7 @@ class PinnedPage extends ConsumerWidget {
               error: (e, _) => StateBlock(
                 art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
                 title: context.l10n.pinnedErrorTitle,
-                text: e is NotesLoadException ? e.message : '',
+                text: e is NotesLoadException ? context.l10n.errMsg(e.message) : '',
                 actions: [PillButton(label: context.l10n.pinnedRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
               ),
               data: (snap) => snap.notes.isEmpty

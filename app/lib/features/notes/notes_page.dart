@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -122,7 +123,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: context.l10n.noteViewsErrorTitle,
-        text: e is NotesLoadException ? e.message : context.l10n.notesLoadErrorText,
+        text: e is NotesLoadException ? context.l10n.errMsg(e.message) : context.l10n.notesLoadErrorText,
         actions: [
           PillButton(
             label: context.l10n.noteViewsRetry,

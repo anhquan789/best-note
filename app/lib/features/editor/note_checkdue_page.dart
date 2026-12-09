@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -67,9 +69,9 @@ class _NoteCheckDuePageState extends ConsumerState<NoteCheckDuePage> {
       await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id}, remindMinutes: r.remindMinutes, setRemind: r.remindChosen);
       if (mounted) _toast(context.edDue.saved);
     } on TaskException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
     } on NoteTaskException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
     }
   }
 

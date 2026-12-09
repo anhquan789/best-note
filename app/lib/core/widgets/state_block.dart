@@ -15,7 +15,7 @@ class StateBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 24),
+      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: AppTokens.s4),
       child: Column(children: [
         art,
         const SizedBox(height: 16),

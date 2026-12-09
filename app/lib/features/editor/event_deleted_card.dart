@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -23,12 +24,13 @@ class EventDeletedCard extends ConsumerWidget {
 
   Future<void> _run(BuildContext context, Future<void> Function() action, String done) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     final failedText = context.l10n.seriesActionFailed;
     try {
       await action();
       messenger.showSnackBar(SnackBar(content: Text(done)));
     } on CalendarException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(failedText)));
     }

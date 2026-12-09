@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -140,7 +141,7 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
           final n = container.read(calendarProvider.notifier);
           final undo = result.change == null ? n.restore(removed) : n.restoreScoped(removed, result.change!);
           undo.catchError((Object e) {
-            messenger.showSnackBar(SnackBar(content: Text(e is CalendarException ? e.message : l10n.calErrorFallback)));
+            messenger.showSnackBar(SnackBar(content: Text(e is CalendarException ? l10n.errMsg(e.message) : l10n.calErrorFallback)));
           });
         },
       ),
@@ -194,7 +195,7 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
         setState(() {
           _busy = false;
           _conflict = e.remote;
-          _error = e.isConflict ? null : e.message;
+          _error = e.isConflict ? null : context.l10n.errMsg(e.message);
         });
       }
     }
@@ -563,9 +564,9 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
       if (!mounted) return;
       router.push('/notes/edit/${saved.id}');
     } on DocumentException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e.message))));
     } on CalendarException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e.message))));
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(context.l10n.calNoteCreateFailed)));
     } finally {

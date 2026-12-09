@@ -11380,4 +11380,310 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wsfPermManageNote =>
       'Admins can only change the roles Editor, Commenter and Viewer; they can\'t touch the Owner or other Admins.';
+
+  @override
+  String get errTaskBlockMissing =>
+      'Couldn\'t find the task block in the note.';
+
+  @override
+  String get errTaskBlockOnly =>
+      'Tasks can only be assigned from a to-do block.';
+
+  @override
+  String get errTaskNeedsText => 'Enter the task text before assigning it.';
+
+  @override
+  String get errAssigneeGone => 'The assignee is no longer in the workspace.';
+
+  @override
+  String get errOnePeriodType => 'Choose only one type of due date.';
+
+  @override
+  String get errDueNeedsTz => 'A due time needs a time zone.';
+
+  @override
+  String get errPickDue => 'Choose a due date for the task.';
+
+  @override
+  String get errNoPermMeetingNote =>
+      'You don\'t have permission to create a note for the meeting';
+
+  @override
+  String get errEventNotFoundDeleted =>
+      'Couldn\'t find the event (it may have been deleted).';
+
+  @override
+  String get errOccurrenceHasNote => 'This meeting already has a note.';
+
+  @override
+  String get errNoteSaveRetryOnline =>
+      'Couldn\'t save the note. Try again when you\'re online.';
+
+  @override
+  String get errNoteLinkFailed => 'Couldn\'t attach the note to the meeting.';
+
+  @override
+  String get errNoPermAttachNote =>
+      'You don\'t have permission to attach notes';
+
+  @override
+  String get errNoPermDetachNote =>
+      'You don\'t have permission to detach notes';
+
+  @override
+  String get errEventNotFound => 'Couldn\'t find the event.';
+
+  @override
+  String get errEventHasNote => 'This event already has a note.';
+
+  @override
+  String get errNoPermCreateEvent =>
+      'You don\'t have permission to create events';
+
+  @override
+  String get errNoPermEditEvent => 'You don\'t have permission to edit events';
+
+  @override
+  String get errNoPermDeleteEvent =>
+      'You don\'t have permission to delete events';
+
+  @override
+  String get errNoPermRestoreEvent =>
+      'You don\'t have permission to restore events';
+
+  @override
+  String get errEndAfterStart => 'The end time must be after the start time.';
+
+  @override
+  String get errCalendarNotLoaded =>
+      'The calendar hasn\'t finished loading, try again in a moment.';
+
+  @override
+  String get errEventSaveFailed =>
+      'Couldn\'t save the event. Check your connection and try again.';
+
+  @override
+  String get errEventDeleteFailed =>
+      'Couldn\'t delete the event. Check your connection and try again.';
+
+  @override
+  String get errEventRestoreFailed =>
+      'Couldn\'t restore the event. Check your connection and try again.';
+
+  @override
+  String get errNoPermMeetingNotes =>
+      'You don\'t have permission to take notes for the meeting';
+
+  @override
+  String get errWriteOneLine => 'Write at least one line';
+
+  @override
+  String get errNoPermEditNote =>
+      'You don\'t have permission to edit this note';
+
+  @override
+  String get errNoPermEditTemplate =>
+      'You don\'t have permission to edit templates';
+
+  @override
+  String get errOnlyTeamTemplates =>
+      'Only your team\'s templates can be edited';
+
+  @override
+  String get errActionFailed =>
+      'Couldn\'t do that. Check your connection and try again.';
+
+  @override
+  String get errCannotShareNote => 'This note can\'t be shared';
+
+  @override
+  String get errPublicLinkOnPerm =>
+      'Only the Owner or an Admin can turn on the public link';
+
+  @override
+  String get errPublicLinkOnNet =>
+      'You need a network connection to turn on the public link';
+
+  @override
+  String get errPublicLinkOffPerm =>
+      'Only the Owner or an Admin can turn off the public link';
+
+  @override
+  String get errLinkCreateNet =>
+      'You need a network connection to create a link';
+
+  @override
+  String get errPublicLinkOffNet =>
+      'You need a network connection to turn off the public link';
+
+  @override
+  String get errNoPermEditFolder =>
+      'You don\'t have permission to edit folders';
+
+  @override
+  String get errNoPermEditTag => 'You don\'t have permission to edit tags';
+
+  @override
+  String get errTagMergeFailed => 'Couldn\'t merge this tag';
+
+  @override
+  String get errNoPermEditTask => 'You don\'t have permission to edit tasks';
+
+  @override
+  String get errTasksNotLoaded =>
+      'The task list hasn\'t finished loading, try again in a moment.';
+
+  @override
+  String get errTaskSaveFailed =>
+      'Couldn\'t save the task. Check your connection and try again.';
+
+  @override
+  String get errNoPermAssignTask =>
+      'You don\'t have permission to assign tasks';
+
+  @override
+  String get errTaskNotFoundDeleted =>
+      'Couldn\'t find the task (it may have been deleted).';
+
+  @override
+  String get errNoPermWriteMeeting =>
+      'You don\'t have permission to write to the meeting note';
+
+  @override
+  String get errNoteEditedElsewhereRetry =>
+      'The note was just edited elsewhere. Please try again.';
+
+  @override
+  String get errSaveRetryOnline =>
+      'Couldn\'t save. Try again when you\'re online.';
+
+  @override
+  String get errDeleteForeverNet =>
+      'You need a network connection to delete permanently';
+
+  @override
+  String get errUndoFailed =>
+      'Couldn\'t undo. Check your connection and try again.';
+
+  @override
+  String get errMemberGone => 'This member is no longer in the workspace';
+
+  @override
+  String get errCannotChangeOwnRole => 'You can\'t change your own role';
+
+  @override
+  String get errNoPermSetRole => 'You don\'t have permission to set this role';
+
+  @override
+  String get errRoleChangeFailed =>
+      'Couldn\'t change the role. Check your connection and try again.';
+
+  @override
+  String get errNoPermRemoveMember =>
+      'You don\'t have permission to remove this member';
+
+  @override
+  String get errMemberRemoveFailed =>
+      'Couldn\'t remove the member. Check your connection and try again.';
+
+  @override
+  String get errAttachViewOnly =>
+      'You only have view access, so you can\'t add or remove files';
+
+  @override
+  String get errTaskEditedElsewhere => 'The task was edited elsewhere';
+
+  @override
+  String get errNoteEditedElsewhere => 'The note was edited elsewhere';
+
+  @override
+  String get errEventEditedElsewhere => 'The event was edited elsewhere';
+
+  @override
+  String get errEventNotFoundElsewhere =>
+      'Couldn\'t find the event (it may have been deleted elsewhere).';
+
+  @override
+  String get errNoteNotFoundDeleted =>
+      'Couldn\'t find the note (it may have been deleted).';
+
+  @override
+  String get errNoteNotFoundElsewhere =>
+      'Couldn\'t find the note (it may have been deleted elsewhere).';
+
+  @override
+  String get errTaskNotFoundElsewhere =>
+      'Couldn\'t find the task (it may have been deleted elsewhere).';
+
+  @override
+  String get errAgendaNeedsItem => 'The meeting agenda needs at least one item';
+
+  @override
+  String get errConflictNoLonger => 'This conflict no longer needs handling.';
+
+  @override
+  String get errServerUnreachable => 'Couldn\'t reach the server';
+
+  @override
+  String get errNotRejectedAnymore => 'This change is no longer rejected.';
+
+  @override
+  String get errCalendarLoadFail =>
+      'Couldn\'t load the calendar. Try again when you\'re online.';
+
+  @override
+  String get errNoPermViewCalendar =>
+      'You don\'t have permission to view this workspace\'s calendar';
+
+  @override
+  String get errTemplatesLoadFail =>
+      'Couldn\'t load templates. Try again when you\'re online.';
+
+  @override
+  String get errTagsLoadFail =>
+      'Couldn\'t load tags. Try again when you\'re online.';
+
+  @override
+  String get errMembersLoadFail =>
+      'Couldn\'t load the member list. Try again when you\'re online.';
+
+  @override
+  String get errTrashLoadFail =>
+      'Couldn\'t load the trash. Try again when you\'re online.';
+
+  @override
+  String get errFoldersLoadFail =>
+      'Couldn\'t load folders. Try again when you\'re online.';
+
+  @override
+  String get errInviteLoadFail =>
+      'Couldn\'t load the invitation. Check your connection and try again.';
+
+  @override
+  String get errWorkspaceCreateFail =>
+      'Couldn\'t create the workspace. Check your connection and try again.';
+
+  @override
+  String get errLocalDataOk =>
+      'Data saved on this device still works. Try again when you\'re online.';
+
+  @override
+  String get errWeakNetLocalSafe =>
+      'The connection may be weak. The copy saved on this device isn\'t lost. Try again when you\'re online.';
+
+  @override
+  String get errNoPermViewNote =>
+      'You don\'t have permission to view this note';
+
+  @override
+  String get errSaveFailed => 'Couldn\'t save';
+
+  @override
+  String get errShareStateLoadFail =>
+      'Couldn\'t load the sharing state. Try again when you\'re online.';
+
+  @override
+  String errRoleChangedElsewhere(String name, String role) {
+    return '$name\'s role was just changed to $role';
+  }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -49,7 +50,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
     } on AttachmentException catch (e) {
       if (mounted) setState(() => _problem = context.l10n.attachmentProblemText(e.problem, f.name));
     } on AttachmentDeniedException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
     }
   }
 
@@ -57,7 +58,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
     try {
       await op();
     } on AttachmentDeniedException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
     } catch (_) {
       if (mounted) _toast(context.l10n.attachmentActionFailed);
     }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -54,6 +56,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     final strings = context.edMeet;
+    final l10n = context.l10n;
     try {
       final e = await ref.read(eventFromHitProvider)(title: input.title, hit: hit, minute: input.minute, length: input.length, colorIndex: input.colorIndex);
       messenger
@@ -62,7 +65,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     } on CalendarException catch (e) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(e.message)));
+        ..showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
     }
   }
 

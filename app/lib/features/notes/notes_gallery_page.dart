@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -110,7 +111,7 @@ class NotesGalleryPage extends ConsumerWidget {
                 child: StateBlock(
                   art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
                   title: context.l10n.noteViewsErrorTitle,
-                  text: e is NotesLoadException ? e.message : '',
+                  text: e is NotesLoadException ? context.l10n.errMsg(e.message) : '',
                   actions: [PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
                 ),
               ),

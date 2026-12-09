@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/widgets/share_note_sheet.dart';
@@ -200,7 +201,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     try {
       await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id}, remindMinutes: r.remindMinutes, setRemind: r.remindChosen);
     } on TaskException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
     }
   }
 
@@ -419,7 +420,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         EditorFailure.generic => StateBlock(
             art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
             title: context.l10n.edPageOpenFailTitle,
-            text: e is DocumentException ? e.message : context.l10n.edPageOpenFailText,
+            text: e is DocumentException ? context.l10n.errMsg(e.message) : context.l10n.edPageOpenFailText,
             actions: [PillButton(label: context.l10n.edPageRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(editorProvider(widget.args)))],
           ),
       };

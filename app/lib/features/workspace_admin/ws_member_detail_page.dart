@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -38,7 +39,7 @@ class WsMemberDetailPage extends ConsumerWidget {
       if (!context.mounted) return;
       _toast(context, '${context.l10n.wsAdminRoleOf(m.name)}: ${picked.label}', action: SnackBarAction(label: context.l10n.wsAdminUndo, onPressed: () => _undo(context, ref, m.id, old, picked)));
     } on MemberException catch (e) {
-      if (context.mounted) _toast(context, e.message);
+      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
     }
   }
 
@@ -47,7 +48,7 @@ class WsMemberDetailPage extends ConsumerWidget {
     try {
       await ref.read(membersProvider.notifier).setRole(id, old, expected: applied);
     } on MemberException catch (e) {
-      if (context.mounted) _toast(context, e.message);
+      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
     }
   }
 
@@ -79,7 +80,7 @@ class WsMemberDetailPage extends ConsumerWidget {
       _toast(context, context.l10n.wsAdminRemoved(m.name));
       context.canPop() ? context.pop() : context.go('/settings/members');
     } on MemberException catch (e) {
-      if (context.mounted) _toast(context, e.message);
+      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
     }
   }
 

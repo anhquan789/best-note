@@ -1,4 +1,5 @@
 import '../../l10n/app_localizations.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -36,7 +37,7 @@ class TrashPage extends ConsumerWidget {
       await op();
       return true;
     } on TrashException catch (e) {
-      if (context.mounted) _toast(context, e.message);
+      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
       return false;
     }
   }
@@ -125,7 +126,7 @@ class TrashPage extends ConsumerWidget {
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: context.l10n.trashErrorTitle,
-        text: e is TrashException ? e.message : context.l10n.trashErrorText,
+        text: e is TrashException ? context.l10n.errMsg(e.message) : context.l10n.trashErrorText,
         actions: [PillButton(label: context.l10n.trashRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(trashProvider))],
       ),
       data: (all) {

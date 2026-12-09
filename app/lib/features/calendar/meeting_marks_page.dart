@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -396,7 +397,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
       if (mounted) setState(() => _busy = false);
       widget.messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(e.message)));
+        ..showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e.message))));
     }
   }
 

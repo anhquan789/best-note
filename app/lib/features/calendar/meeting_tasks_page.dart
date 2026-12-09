@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -50,11 +51,11 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
         try {
           await notifier.toggleDone(t.task.id);
         } on TaskException catch (e) {
-          say(e.message);
+          say(l10n.errMsg(e.message));
         }
       });
     } on TaskException catch (e) {
-      say(e.message);
+      say(l10n.errMsg(e.message));
     }
   }
 
