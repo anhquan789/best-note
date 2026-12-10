@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import '../models/note.dart';
 import '../repositories/event_notes_repository.dart';
 import '../repositories/trash_repository.dart';
@@ -20,7 +21,7 @@ class FakeTrashRepository implements TrashRepository {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     switch (scenario) {
       case FakeTrashScenario.error:
-        throw const TrashException('Chưa tải được thùng rác. Thử lại khi có mạng.');
+        throw TrashException(ErrCode.trashLoadFail.msg);
       case FakeTrashScenario.empty:
         return const [];
       default:

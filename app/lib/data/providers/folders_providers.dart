@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../errors/err_code.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_folders_repository.dart';
 import 'database_providers.dart';
@@ -41,7 +42,7 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
   FoldersRepository get _repo => ref.read(foldersRepositoryProvider);
 
   void _requireEdit() {
-    if (!ref.read(currentRoleProvider).canEdit) throw const FolderException('Bạn không có quyền sửa thư mục');
+    if (!ref.read(currentRoleProvider).canEdit) throw FolderException(ErrCode.noPermEditFolder.msg);
   }
 
   Future<T> _guard<T>(List<Folder> rollback, Future<T> Function() op) async {
@@ -52,7 +53,7 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
       rethrow;
     } catch (_) {
       state = AsyncData(rollback);
-      throw const FolderException('Không thực hiện được. Kiểm tra mạng rồi thử lại.');
+      throw FolderException(ErrCode.actionFailed.msg);
     }
   }
 

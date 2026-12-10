@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/workspace_role.dart';
@@ -54,10 +55,10 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
   Future<WorkspaceRole> setRole(String id, WorkspaceRole to, {WorkspaceRole? expected}) async {
     final actor = ref.read(currentRoleProvider);
     final target = _items.where((m) => m.id == id).firstOrNull;
-    if (target == null) throw const MemberException('Thành viên này không còn trong không gian làm việc');
-    if (id == ref.read(meIdProvider)) throw const MemberException('Bạn không thể đổi vai trò của chính mình');
+    if (target == null) throw MemberException(ErrCode.memberGone.msg);
+    if (id == ref.read(meIdProvider)) throw MemberException(ErrCode.cannotChangeOwnRole.msg);
     final seen = expected ?? target.role;
-    if (!canAssign(actor, seen, to)) throw const MemberException('Bạn không có quyền đặt vai trò này');
+    if (!canAssign(actor, seen, to)) throw MemberException(ErrCode.noPermSetRole.msg);
     final optimistic = target.copyWith(role: to);
     _swap(target, optimistic);
     try {
@@ -67,7 +68,7 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
       rethrow;
     } catch (_) {
       _swap(optimistic, target);
-      throw const MemberException('Không đổi được vai trò. Kiểm tra mạng rồi thử lại.');
+      throw MemberException(ErrCode.roleChangeFailed.msg);
     }
     return seen;
   }
@@ -77,8 +78,8 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
     final actor = ref.read(currentRoleProvider);
     final all = _items;
     final target = all.where((m) => m.id == id).firstOrNull;
-    if (target == null) throw const MemberException('Thành viên này không còn trong không gian làm việc');
-    if (!canRemoveMember(actor, ref.read(meIdProvider), target, all)) throw const MemberException('Bạn không có quyền xóa thành viên này');
+    if (target == null) throw MemberException(ErrCode.memberGone.msg);
+    if (!canRemoveMember(actor, ref.read(meIdProvider), target, all)) throw MemberException(ErrCode.noPermRemoveMember.msg);
     state = AsyncData([for (final m in all) if (m.id != id) m]);
     try {
       await ref.read(membersRepositoryProvider).remove(id);
@@ -87,7 +88,7 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
       rethrow;
     } catch (_) {
       _restore(target, all);
-      throw const MemberException('Không xóa được thành viên. Kiểm tra mạng rồi thử lại.');
+      throw MemberException(ErrCode.memberRemoveFailed.msg);
     }
     return target;
   }

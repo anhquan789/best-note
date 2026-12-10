@@ -1,4 +1,5 @@
 import '../db/app_database.dart';
+import '../errors/err_code.dart';
 import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
@@ -34,7 +35,7 @@ class DriftTasksRepository implements TasksRepository {
   @override
   Future<DayTask> update(DayTask task) => db.transaction(() async {
         final cur = await db.tasks.byId(task.id);
-        if (cur == null) throw const TaskException('Không tìm thấy việc (có thể đã bị xóa ở nơi khác).');
+        if (cur == null) throw TaskException(ErrCode.taskNotFoundElsewhere.msg);
         if (cur.revision != task.revision) throw TaskException.conflict(cur);
         final saved = task.copyWith(revision: cur.revision + 1);
         await db.tasks.upsert(saved);

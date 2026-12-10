@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../errors/err_code.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_attachments_repository.dart';
 import '../fake/fake_attachments_repository.dart';
@@ -43,7 +44,7 @@ class AttachmentsNotifier extends AsyncNotifier<List<NoteAttachment>> {
   List<NoteAttachment> get _items => state.asData?.value ?? const [];
 
   void _requireEdit() {
-    if (!ref.read(currentRoleProvider).canEdit) throw const AttachmentDeniedException('Bạn chỉ có quyền xem nên không thêm hay gỡ tệp được');
+    if (!ref.read(currentRoleProvider).canEdit) throw AttachmentDeniedException(ErrCode.attachViewOnly.msg);
   }
 
   /// Ném [AttachmentException] khi tệp không hợp lệ, [AttachmentDeniedException] khi không có quyền.

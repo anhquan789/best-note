@@ -1,4 +1,5 @@
 import '../../core/models/workspace_role.dart';
+import '../errors/err_code.dart';
 import '../models/day_task.dart';
 import '../models/note_document.dart';
 import '../reminders/task_reminders.dart' show normalizeTaskRemind;
@@ -25,17 +26,17 @@ DocBlock? _block(NoteDocument doc, String blockId) {
 /// Đúng MỘT trong [dueDate] (chỉ có ngày) hoặc [dueUtc]+[tz] (có giờ). Lỗi → [NoteTaskException].
 DayTask taskFromBlock(NoteDocument doc, String blockId, {required String id, String assigneeId = '', required Set<String> members, DateTime? dueDate, DateTime? dueUtc, String? tz, int? remindMinutes}) {
   final b = _block(doc, blockId);
-  if (b == null) throw const NoteTaskException('Không tìm thấy khối việc trong ghi chú.');
-  if (b.kind != DocBlockKind.task) throw const NoteTaskException('Chỉ giao việc cho khối việc cần làm.');
+  if (b == null) throw NoteTaskException(ErrCode.taskBlockMissing.msg);
+  if (b.kind != DocBlockKind.task) throw NoteTaskException(ErrCode.taskBlockOnly.msg);
   final title = b.text.trim();
-  if (title.isEmpty) throw const NoteTaskException('Hãy nhập nội dung việc trước khi giao.');
-  if (assigneeId.isNotEmpty && !members.contains(assigneeId)) throw const NoteTaskException('Người được giao không còn trong không gian làm việc.');
+  if (title.isEmpty) throw NoteTaskException(ErrCode.taskNeedsText.msg);
+  if (assigneeId.isNotEmpty && !members.contains(assigneeId)) throw NoteTaskException(ErrCode.assigneeGone.msg);
   if (dueUtc != null) {
-    if (dueDate != null) throw const NoteTaskException('Chỉ chọn một kiểu hạn.');
-    if (tz == null || tz.isEmpty) throw const NoteTaskException('Hạn có giờ cần múi giờ.');
+    if (dueDate != null) throw NoteTaskException(ErrCode.onePeriodType.msg);
+    if (tz == null || tz.isEmpty) throw NoteTaskException(ErrCode.dueNeedsTz.msg);
     return DayTask.timed(id: id, title: title, dueUtc: dueUtc, tz: tz, done: b.done, assigneeId: assigneeId, noteId: doc.id, blockId: b.id, remindMinutes: normalizeTaskRemind(remindMinutes));
   }
-  if (dueDate == null) throw const NoteTaskException('Hãy chọn hạn cho việc.');
+  if (dueDate == null) throw NoteTaskException(ErrCode.pickDue.msg);
   return DayTask.dated(id: id, title: title, dueDate: dueDate, done: b.done, assigneeId: assigneeId, noteId: doc.id, blockId: b.id, remindMinutes: normalizeTaskRemind(remindMinutes));
 }
 

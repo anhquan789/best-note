@@ -1,3 +1,4 @@
+import '../errors/err_code.dart';
 // Bấm giờ chương trình họp (SCR-EVN-MEETING). Logic thuần: thời gian đến từ tham số `now`, không dùng Timer.
 class AgendaItem {
   const AgendaItem({required this.id, required this.title, required this.planned});
@@ -24,7 +25,7 @@ class MeetingTimer {
   final DateTime? runningSince;
 
   factory MeetingTimer.start(List<AgendaItem> items, DateTime now) {
-    if (items.isEmpty) throw ArgumentError('Chương trình họp cần ít nhất một mục');
+    if (items.isEmpty) throw ArgumentError(ErrCode.agendaNeedsItem.msg);
     return MeetingTimer._(List.unmodifiable(items), 0, TimerStatus.running, List.filled(items.length, Duration.zero), now);
   }
 

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../errors/err_code.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
 
@@ -106,7 +107,7 @@ class RejectedResolver {
   /// Bỏ thay đổi: xóa mọi thao tác chờ của bản ghi (kể cả các thao tác bị chặn phía sau) và, với ghi chú, xóa bản cục bộ.
   Future<void> discard(String opId) async {
     final op = await _op(opId);
-    if (op == null) throw StateError('Thay đổi này không còn bị từ chối.');
+    if (op == null) throw StateError(ErrCode.notRejectedAnymore.msg);
     final files = await db.transaction(() async {
       final dropped = op.entity == 'note' ? await AttachmentCleanup(db, recorder).dropForNote(op.entityId) : const <String>[];
       await db.outbox.removeForEntity(op.entity, op.entityId);

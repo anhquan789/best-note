@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import '../../core/utils/zoned_time.dart';
 import '../calendar/recurrence_edit.dart';
 import '../models/calendar_event.dart';
@@ -23,8 +24,8 @@ class FakeCalendarRepository implements CalendarRepository {
   Future<CalendarData> load(DateTime around) async {
     if (scenario == FakeCalendarScenario.loading) return Completer<CalendarData>().future;
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    if (scenario == FakeCalendarScenario.error) throw const CalendarException('Chưa tải được lịch. Thử lại khi có mạng.');
-    if (scenario == FakeCalendarScenario.noAccess) throw const CalendarException('Bạn chưa có quyền xem lịch của không gian này', noAccess: true);
+    if (scenario == FakeCalendarScenario.error) throw CalendarException(ErrCode.calendarLoadFail.msg);
+    if (scenario == FakeCalendarScenario.noAccess) throw CalendarException(ErrCode.noPermViewCalendar.msg, noAccess: true);
     final today = DateTime(around.year, around.month, around.day);
     final from = DateTime(today.year, today.month - 2, 1), to = DateTime(today.year, today.month + 3, 0);
     if (scenario == FakeCalendarScenario.empty) return CalendarData(events: List.of(_created), from: from, to: to);
@@ -76,7 +77,7 @@ class FakeCalendarRepository implements CalendarRepository {
   @override
   Future<CalendarEvent> createEvent(CalendarEvent draft) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
-    if (failSave) throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+    if (failSave) throw CalendarException(ErrCode.eventSaveFailed.msg);
     // Idempotent thật sự: id đã có thì không ghi đè, trả về bản đang lưu.
     final cur = _current(draft.id);
     if (cur != null) return cur;
@@ -88,9 +89,9 @@ class FakeCalendarRepository implements CalendarRepository {
   @override
   Future<CalendarEvent> updateEvent(CalendarEvent event) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
-    if (failSave) throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+    if (failSave) throw CalendarException(ErrCode.eventSaveFailed.msg);
     final cur = _current(event.id);
-    if (cur == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+    if (cur == null) throw CalendarException(ErrCode.eventNotFoundElsewhere.msg);
     if (cur.revision != event.revision) throw CalendarException.conflict(cur);
     final saved = event.copyWith(revision: cur.revision + 1);
     _put(saved);
@@ -100,7 +101,7 @@ class FakeCalendarRepository implements CalendarRepository {
   @override
   Future<void> deleteEvent(String id, {required int revision}) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
-    if (failSave) throw const CalendarException('Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.');
+    if (failSave) throw CalendarException(ErrCode.eventDeleteFailed.msg);
     final cur = _current(id);
     if (cur == null) return;
     if (cur.revision != revision) throw CalendarException.conflict(cur);
@@ -123,14 +124,14 @@ class FakeCalendarRepository implements CalendarRepository {
   // TODO: bản giả (debug) chưa dọn/chuyển liên kết sự kiện ⇄ ghi chú theo `change.linkOps` như bản Drift; release dùng Drift nên chưa ảnh hưởng.
   Future<List<CalendarEvent>> applyScoped(ScopedChange change) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
-    if (failSave) throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+    if (failSave) throw CalendarException(ErrCode.eventSaveFailed.msg);
     final sid = change.seriesId;
     final cur = sid == null ? null : _current(sid);
     final touchesSeries = sid != null && (change.upserts.any((e) => e.id == sid) || change.deletes.contains(sid));
     // Kiểm tra TRƯỚC khi ghi để lệnh nguyên tử: lỗi thì không ghi gì.
     if (touchesSeries) {
       if (cur == null) {
-        if (change.upserts.any((e) => e.id == sid)) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+        if (change.upserts.any((e) => e.id == sid)) throw CalendarException(ErrCode.eventNotFoundElsewhere.msg);
       } else if (cur.revision != change.seriesBaseRevision) {
         throw CalendarException.conflict(cur);
       }
