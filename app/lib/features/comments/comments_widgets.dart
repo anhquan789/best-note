@@ -13,7 +13,7 @@ import '../../l10n/l10n.dart';
 
 String authorName(AppLocalizations l10n, Map<String, Member> members, String id, String meId) => id == meId ? l10n.commentsMe : (members[id]?.name ?? l10n.commentsUnknownAuthor);
 
-String commentWhen(DateTime at, DateTime now, String tz) => formatNoteTime(at, now.toUtc(), tz);
+NoteTime commentWhen(DateTime at, DateTime now, String tz) => noteTimeOf(at, now.toUtc(), tz);
 
 /// Khung trích dẫn đoạn được bình luận.
 class QuoteCard extends StatelessWidget {

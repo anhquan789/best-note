@@ -1,3 +1,4 @@
+import '../../l10n/note_text_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -200,7 +201,7 @@ class _ThreadCard extends StatelessWidget {
                   child: Text(context.l10n.commentsResolvedBadge, style: ts(t.success, AppTokens.tXs, w: FontWeight.w700)),
                 ),
               const SizedBox(width: AppTokens.s2),
-              Text(commentWhen(first.createdAt, now, tz), style: ts(t.ink3, AppTokens.tXs)),
+              Text(context.l10n.noteTimeText(commentWhen(first.createdAt, now, tz)), style: ts(t.ink3, AppTokens.tXs)),
             ]),
             const SizedBox(height: AppTokens.s1),
             Text(first.deleted ? context.l10n.commentsDeletedComment : first.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(first.deleted ? t.ink3 : t.ink, AppTokens.tBody, h: 1.4)),

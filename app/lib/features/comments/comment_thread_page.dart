@@ -1,3 +1,4 @@
+import '../../l10n/note_text_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -128,7 +129,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
             })),
           ],
           const SizedBox(height: AppTokens.s3),
-          for (final c in th.comments) _Message(key: Key('cmt-msg-${c.id}'), comment: c, author: authorName(context.l10n, members, c.authorId, me), when: commentWhen(c.createdAt, now, tz), canEdit: canEditComment(role, c, me), onEdit: () => _edit(th, c), onDelete: () => _delete(th, c)),
+          for (final c in th.comments) _Message(key: Key('cmt-msg-${c.id}'), comment: c, author: authorName(context.l10n, members, c.authorId, me), when: context.l10n.noteTimeText(commentWhen(c.createdAt, now, tz)), canEdit: canEditComment(role, c, me), onEdit: () => _edit(th, c), onDelete: () => _delete(th, c)),
           if (th.resolved) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Row(children: [AppIcon.sm('check', color: t.success), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.commentsResolvedBy(authorName(context.l10n, members, th.resolvedBy ?? '', me)), key: const Key('cmt-resolved-by'), style: ts(t.success, AppTokens.tSm, w: FontWeight.w700)))])),
           if (canResolveThread(role)) ...[
             const SizedBox(height: AppTokens.s3),
