@@ -9,31 +9,50 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/env/app_env.dart';
+import 'core/error/global_errors.dart';
 import 'core/models/workspace_role.dart';
 import 'core/router/app_router.dart';
 import 'core/state/app_state.dart';
 import 'core/state/prefs.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
+import 'data/errors/crash_reporter.dart';
+import 'data/errors/error_log.dart';
+import 'data/providers/error_providers.dart';
 import 'l10n/formats.dart';
 
 /// Điểm vào chung của mọi flavor (`main.dart`, `main_dev.dart`, `main_staging.dart`, `main_prod.dart`).
 Future<void> bootstrap(AppEnv env) async {
-  WidgetsFlutterBinding.ensureInitialized();
-  // TODO(M0): Firebase.initializeApp(options theo env) sau khi chủ dự án gửi firebase_options.
-  // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
-  final prefs = await SharedPreferences.getInstance();
-  await initFormats();
-  runApp(ProviderScope(
-    overrides: [
+  // Mọi thứ chạy trong một vùng bảo vệ: lỗi chưa bắt vào nhật ký cục bộ (không nội dung người dùng) thay vì làm sập app.
+  CrashReporter reporter = LocalCrashReporter(log: ErrorLog(), now: DateTime.now);
+  await runGuarded(reporter, () async {
+    WidgetsFlutterBinding.ensureInitialized();
+    // TODO(M0): Firebase.initializeApp(options theo env) sau khi chủ dự án gửi firebase_options.
+    // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
+    final prefs = await SharedPreferences.getInstance();
+    await initFormats();
+    final log = ErrorLog.fromJson(prefs.getString(_errorLogKey));
+    late final ProviderContainer container;
+    reporter = LocalCrashReporter(
+      log: log,
+      now: DateTime.now,
+      currentScreen: () => container.read(routerProvider).routerDelegate.currentConfiguration.uri.toString(),
+      onChanged: (l) => prefs.setString(_errorLogKey, l.toJson()),
+    );
+    installGlobalErrorHandling(reporter);
+    container = ProviderContainer(overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       appEnvProvider.overrideWithValue(env),
+      errorLogProvider.overrideWithValue(log),
+      crashReporterProvider.overrideWithValue(reporter),
       // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).
       if (kDebugMode) currentRoleProvider.overrideWith(_DebugOwner.new),
-    ],
-    child: const BestNoteApp(),
-  ));
+    ]);
+    runApp(UncontrolledProviderScope(container: container, child: const BestNoteApp()));
+  });
 }
+
+const _errorLogKey = 'pref.errorLog';
 
 class _DebugOwner extends CurrentRoleNotifier {
   @override

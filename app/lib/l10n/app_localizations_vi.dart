@@ -11631,4 +11631,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get storedSmartFolderFallback => 'Thư mục thông minh';
+
+  @override
+  String get crashBlockTitle => 'Có lỗi xảy ra';
+
+  @override
+  String get crashBlockText =>
+      'Màn này gặp sự cố nên không hiển thị được. Hãy thử lại, hoặc quay về Ghi chú.';
+
+  @override
+  String get crashBlockRetry => 'Thử lại';
+
+  @override
+  String get crashBlockHome => 'Về Ghi chú';
 }

@@ -12051,4 +12051,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storedSmartFolderFallback => 'Smart folder';
+
+  @override
+  String get crashBlockTitle => 'Something went wrong';
+
+  @override
+  String get crashBlockText =>
+      'This screen ran into a problem and cannot be shown. Try again, or go back to Notes.';
+
+  @override
+  String get crashBlockRetry => 'Try again';
+
+  @override
+  String get crashBlockHome => 'Back to Notes';
 }

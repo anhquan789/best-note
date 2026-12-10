@@ -3466,5 +3466,9 @@
   "calQuickRepeatYearly": "毎年繰り返し",
   "storedCopyWord": "コピー",
   "storedTeamTemplateDesc": "チームのテンプレート。",
-  "storedSmartFolderFallback": "スマートフォルダ"
+  "storedSmartFolderFallback": "スマートフォルダ",
+  "crashBlockTitle": "問題が発生しました",
+  "crashBlockText": "この画面で問題が発生したため表示できません。もう一度試すか、ノートに戻ってください。",
+  "crashBlockRetry": "もう一度試す",
+  "crashBlockHome": "ノートに戻る"
 }

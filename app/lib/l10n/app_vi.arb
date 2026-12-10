@@ -5776,5 +5776,9 @@
   "calQuickRepeatYearly": "Lặp lại hằng năm",
   "storedCopyWord": "bản sao",
   "storedTeamTemplateDesc": "Mẫu của team.",
-  "storedSmartFolderFallback": "Thư mục thông minh"
+  "storedSmartFolderFallback": "Thư mục thông minh",
+  "crashBlockTitle": "Có lỗi xảy ra",
+  "crashBlockText": "Màn này gặp sự cố nên không hiển thị được. Hãy thử lại, hoặc quay về Ghi chú.",
+  "crashBlockRetry": "Thử lại",
+  "crashBlockHome": "Về Ghi chú"
 }

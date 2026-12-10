@@ -20911,6 +20911,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thư mục thông minh'**
   String get storedSmartFolderFallback;
+
+  /// No description provided for @crashBlockTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có lỗi xảy ra'**
+  String get crashBlockTitle;
+
+  /// No description provided for @crashBlockText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Màn này gặp sự cố nên không hiển thị được. Hãy thử lại, hoặc quay về Ghi chú.'**
+  String get crashBlockText;
+
+  /// No description provided for @crashBlockRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get crashBlockRetry;
+
+  /// No description provided for @crashBlockHome.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về Ghi chú'**
+  String get crashBlockHome;
 }
 
 class _AppLocalizationsDelegate
