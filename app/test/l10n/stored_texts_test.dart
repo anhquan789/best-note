@@ -4,7 +4,6 @@ import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/models/note.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/models/stored_texts.dart';
-import 'package:best_note/data/notes/attachment_policy.dart';
 import 'package:best_note/data/notes/note_actions.dart';
 import 'package:best_note/data/notes/note_views.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -21,7 +20,6 @@ void main() {
 
   test('bộ chữ lưu theo ngôn ngữ', () {
     expect((tvi.copyWord, ten.copyWord, tja.copyWord), ('bản sao', 'copy', 'コピー'));
-    expect((tvi.fileFallback, ten.fileFallback, tja.fileFallback), ('tệp', 'file', 'ファイル'));
     expect((tvi.smartFolderFallback, ten.smartFolderFallback, tja.smartFolderFallback), ('Thư mục thông minh', 'Smart folder', 'スマートフォルダ'));
     expect(tvi.teamTemplateDescription, 'Mẫu của team.');
     expect(ten.teamTemplateDescription, isNot(tvi.teamTemplateDescription));
@@ -40,10 +38,7 @@ void main() {
     expect(copy('Plan (bản sao)', ten), 'Plan (bản sao) (copy)', reason: 'đổi ngôn ngữ không sửa dữ liệu đã lưu; hậu tố ngôn ngữ khác coi như một phần tên');
   });
 
-  test('tên tệp dự phòng và tên thư mục thông minh dự phòng theo ngôn ngữ', () {
-    expect(sanitizeFileName('', fallback: ten.fileFallback), 'file');
-    expect(sanitizeFileName('...', fallback: tja.fileFallback), 'ファイル');
-    expect(sanitizeFileName('', fallback: tvi.fileFallback), 'tệp');
+  test('tên thư mục thông minh dự phòng theo ngôn ngữ', () {
     expect(smartFolderName('  ', fallback: ten.smartFolderFallback), 'Smart folder');
     expect(smartFolderName(' Khách  hàng ', fallback: ten.smartFolderFallback), 'Khách hàng');
   });

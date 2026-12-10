@@ -1,58 +1,43 @@
-# Ngoại lệ của tool/dead_code_scan.py: mỗi dòng `tên  # lý do`. Chỉ thêm khi cố ý giữ; thiếu lý do hoặc tên không còn tồn tại thì công cụ báo lỗi.
+# Ngoại lệ của tool/dead_code_scan.py: mỗi dòng `tên  # WP-nn (màn): lý do / điều kiện mở khóa`. Kiểm bằng `--require-wp`; thiếu WP hoặc tên không còn tồn tại thì công cụ báo lỗi.
 
-# --- Lớp giả dùng ở debug/test (chỉ test tham chiếu)
-FakeConnectivityService  # Lớp giả dùng ở debug/test (chỉ test tham chiếu)
-FakeRemoteGateway  # Lớp giả dùng ở debug/test (chỉ test tham chiếu)
-
-# --- Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
-icsToEvents  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
-importJson  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
-markdownToNote  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
-unzipStore  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
-estimateArchiveBytes  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
-uniqueFileName  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
-AttachmentPolicy  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
-parseShareLink  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
-
-# --- Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-changeEventTimeZone  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-snapOutOfGap  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-gcalRequestedScopes  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-canModifyExternal  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-canConnectGcal  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-removeLinksForEvent  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-removeLinksForNote  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-duplicateNote  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-availableNoteActions  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-planFiguresFinal  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-offlineOverflow  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-canSendAnalytics  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-planReminders  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-findOwnershipIssue  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-applyLeave  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-checkRemoveMember  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-effectiveSwipe  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-shouldOfferSetup  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-shortcutFor  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-loadPhase  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-tasksAssignedTo  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-purgeDue  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-holdProgress  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-holdCompleted  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-canDeleteWorkspace  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-totalUnreadElsewhere  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
-
-# --- Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
-OfflineNoData  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
-inboxUnreadProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
-featureAvailableProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
-reminderAutoSyncProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
-notesPrefsProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
-setupDoneProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
-NoteSearchIndex  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
-
-# --- Hàm tĩnh dành cho test đối chiếu bảng thông báo
-knownMessages  # Hàm tĩnh dành cho test đối chiếu bảng thông báo
-
-# --- Khóa mẫu của test l10n runtime (ctx.l10n.aboutVersionLine)
-aboutVersionLine  # Khóa mẫu của test l10n runtime (ctx.l10n.aboutVersionLine)
+FakeConnectivityService  # WP-12 SCR-SYNC-OFFLINE: lớp giả cho test/debug; giữ tới khi có máy thật/CI cần giả mạng khác
+FakeRemoteGateway  # WP-07 (đồng bộ): cổng giả cho test/debug; mở khóa: khi có cổng Firebase thật thì test chuyển sang hợp đồng chung
+icsToEvents  # WP-15 SCR-SET-EXPORT: đọc .iCalendar; mở khóa: màn Nhập lịch
+importJson  # WP-15 SCR-SET-EXPORT: đọc gói JSON; mở khóa: màn Nhập gói xuất
+markdownToNote  # WP-15 SCR-NOTE-EXPORT: đọc Markdown; mở khóa: nhập ghi chú từ Markdown
+estimateArchiveBytes  # WP-15 SCR-SET-EXPORT: prototype có dòng ước tính dung lượng; mở khóa: thêm dòng ước tính vào màn Xuất (lát nhỏ, cần ảnh sáng/tối)
+parseShareLink  # WP-14 SCR-LINK-OPEN: phân tích liên kết https; mở khóa: khi có domain chia sẻ thật và màn mở liên kết
+changeEventTimeZone  # WP-08 SCR-CAL-TZ: đổi múi giờ giữ thời điểm; mở khóa: lựa chọn đổi múi giờ sự kiện ở màn sửa
+snapOutOfGap  # WP-08 SCR-CAL-TIME: đẩy giờ ra khỏi khoảng nhảy giờ mùa hè khi kéo giờ; mở khóa: kéo-thả giờ trên lưới ngày
+gcalRequestedScopes  # WP-17 SCR-GCAL-CONNECT: phạm vi OAuth chỉ đọc; mở khóa: cổng Google Calendar thật
+canModifyExternal  # WP-17 SCR-GCAL-OVERLAY: quy tắc chỉ-đọc cho sự kiện Google; mở khóa: cổng Google Calendar thật
+canConnectGcal  # WP-17 SCR-GCAL-CONNECT: kết nối cần mạng; mở khóa: cổng Google Calendar thật
+removeLinksForEvent  # WP-09 SCR-EVN-DELETED: tính liên kết bị gỡ khi xóa sự kiện; mở khóa: kho liên kết thật xử lý xóa sự kiện trong một giao dịch
+removeLinksForNote  # WP-09 SCR-EVN-DELETED: tính liên kết bị gỡ khi xóa ghi chú; mở khóa: như trên
+availableNoteActions  # WP-01 SCR-NOTE-ACTIONS: lọc hành động theo vai trò/thùng rác; mở khóa: sheet hành động lọc theo vai trò (đổi giao diện, cần ảnh)
+planFiguresFinal  # WP-16 SCR-PLAN-CURRENT: cờ số liệu gói đã chốt; mở khóa: chủ dự án chốt số liệu gói
+offlineOverflow  # WP-16 SCR-PLAN-LIMIT: mục vượt giới hạn tạo ngoại tuyến; mở khóa: đồng bộ thật áp giới hạn
+canSendAnalytics  # WP-15 SCR-PRIV-CONSENT: điều kiện gửi đo lường; mở khóa: bộ gửi đo lường thật
+planReminders  # WP-11 SCR-NOTIF-REMINDER: kế hoạch nhắc nhiều sự kiện, cắt theo giới hạn hệ điều hành; mở khóa: bộ hẹn nhắc nối nhiều sự kiện
+findOwnershipIssue  # WP-13 SCR-WS-TRANSFER-CONFIRM: bất biến một chủ sở hữu; mở khóa: kho thành viên thật kiểm bất biến
+applyLeave  # WP-13 SCR-WS-LEAVE: áp dụng rời không gian; mở khóa: kho thành viên thật
+checkRemoveMember  # WP-13 SCR-WS-MEMBER-DETAIL: quyền xóa thành viên; mở khóa: nối nút Xóa thành viên vào kiểm tra này
+effectiveSwipe  # WP-15 SCR-SET-GESTURES: hành động vuốt thực tế; mở khóa: danh sách ghi chú đọc cài đặt vuốt
+shouldOfferSetup  # WP-15 SCR-SET-SETUP: gợi ý thiết lập lần đầu; mở khóa: luồng sau đăng nhập gọi gợi ý
+shortcutFor  # WP-15 SCR-SET-SHORTCUTS: tra phím tắt; mở khóa: bàn phím ngoài / iPad
+loadPhase  # WP-12 SCR-SYNC-LOADING: pha tải của màn mở app; mở khóa: màn mở app đọc pha thật
+tasksAssignedTo  # WP-10 SCR-MEET-TODO: việc giao cho một người; mở khóa: lọc việc theo người trên Lịch
+purgeDue  # WP-13 SCR-WS-DELETE: đến hạn xóa thật; mở khóa: máy chủ/tác vụ xóa không gian thật
+holdProgress  # WP-13 SCR-WS-DELETE: tiến độ giữ nút; mở khóa: nút giữ để xóa dùng tiến độ này
+holdCompleted  # WP-13 SCR-WS-DELETE: hoàn tất giữ nút; mở khóa: như trên
+canDeleteWorkspace  # WP-13 SCR-WS-DELETE: quyền xóa không gian; mở khóa: nút xóa ở Cài đặt không gian kiểm theo hàm này
+totalUnreadElsewhere  # WP-13 SCR-WS-SWITCHER: tổng chưa đọc ở không gian khác; mở khóa: huy hiệu ở bộ chuyển không gian
+OfflineNoData  # WP-12 SCR-SYNC-OFFLINE: trang 'chưa có dữ liệu, cần mạng'; mở khóa: màn dùng nó khi ngoại tuyến lần đầu
+inboxUnreadProvider  # WP-11 SCR-NOTIF-LIST: số chưa đọc; mở khóa: huy hiệu chuông ở đầu trang
+featureAvailableProvider  # WP-15 SCR-PRIV-KILLSWITCH: cờ tắt tính năng từ xa; mở khóa: cờ từ xa thật
+reminderAutoSyncProvider  # WP-11 SCR-NOTIF-REMINDER: tự đồng bộ lịch nhắc khi sự kiện đổi; mở khóa: bộ hẹn nhắc thật khả dụng
+notesPrefsProvider  # WP-15 SCR-SET-NOTES: tùy chọn ghi chú theo phạm vi; mở khóa: màn danh sách đọc tùy chọn này
+setupDoneProvider  # WP-15 SCR-SET-SETUP: đã thiết lập lần đầu; mở khóa: luồng sau đăng nhập
+NoteSearchIndex  # WP-19 (Tìm kiếm): chỉ mục tìm kiếm bất biến trong bộ nhớ; mở khóa: tìm kiếm trên >5.000 ghi chú cần chỉ mục thay cho quét tuần tự
+knownMessages  # WP-18 (test): móc cho test đối chiếu bảng thông báo; giữ
+aboutVersionLine  # WP-18 (test): khóa mẫu của test l10n runtime; giữ

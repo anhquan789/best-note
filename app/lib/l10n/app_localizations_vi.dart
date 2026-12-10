@@ -11631,7 +11631,4 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get storedSmartFolderFallback => 'Thư mục thông minh';
-
-  @override
-  String get storedFileFallback => 'tệp';
 }

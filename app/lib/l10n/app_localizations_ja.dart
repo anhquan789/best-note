@@ -11184,7 +11184,4 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get storedSmartFolderFallback => 'スマートフォルダ';
-
-  @override
-  String get storedFileFallback => 'ファイル';
 }

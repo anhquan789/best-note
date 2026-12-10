@@ -1,3 +1,4 @@
+import '../notes/note_actions.dart' show duplicateNote;
 import '../models/stored_texts.dart';
 import 'package:drift/drift.dart';
 
@@ -5,7 +6,6 @@ import '../db/app_database.dart';
 import '../../core/utils/note_style.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
-import '../models/note_document.dart';
 import '../repositories/note_actions_repository.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
@@ -75,17 +75,10 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
   @override
   Future<String> duplicate(String id) => db.transaction(() async {
         final n = await _active(id);
-        final newNoteId = newId();
-        final doc = NoteDocument(
-          id: newNoteId,
-          title: '${n.doc.title} (${texts().copyWord})',
-          folderId: n.doc.folderId,
-          revision: 1,
-          blocks: [for (final b in n.doc.blocks) b.withId(newId())],
-        );
-        await db.notes.insert(NoteRecord(doc: doc, updatedAt: now().toUtc(), colorIndex: n.colorIndex, icon: n.icon, authorId: actorId(), tagIds: n.tagIds));
-        await outbox?.record(entity: 'note', entityId: newNoteId, kind: OutboxKind.create, payload: documentPayload(doc), baseRevision: 0);
-        return newNoteId;
+        final copy = duplicateNote(n, newId: newId, now: now(), actorId: actorId(), texts: texts());
+        await db.notes.insert(copy);
+        await outbox?.record(entity: 'note', entityId: copy.doc.id, kind: OutboxKind.create, payload: documentPayload(copy.doc), baseRevision: 0);
+        return copy.doc.id;
       });
 
   @override

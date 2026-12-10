@@ -20911,12 +20911,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thư mục thông minh'**
   String get storedSmartFolderFallback;
-
-  /// No description provided for @storedFileFallback.
-  ///
-  /// In vi, this message translates to:
-  /// **'tệp'**
-  String get storedFileFallback;
 }
 
 class _AppLocalizationsDelegate

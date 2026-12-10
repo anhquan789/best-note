@@ -10,6 +10,8 @@ import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/models/tag.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/zip_reader.dart';
+
 NoteRecord note(String id, String title, String body, {List<String> tags = const [], DateTime? trashed}) => NoteRecord(
       doc: NoteDocument(id: id, title: title, blocks: [DocBlock(id: '$id-b', kind: DocBlockKind.paragraph, text: body)]),
       updatedAt: DateTime.utc(2026, 12, 1),
