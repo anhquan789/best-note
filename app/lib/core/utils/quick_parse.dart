@@ -10,7 +10,7 @@ enum QuickLang {
 
 /// Kết quả hiểu câu gõ tự nhiên khi tạo sự kiện nhanh ("Họp 3pm mai", "明日15時 会議").
 class QuickParse {
-  const QuickParse({required this.title, this.dayOffset, this.weekday, this.startMinutes, this.durationMinutes, this.rrule});
+  const QuickParse({required this.title, this.dayOffset, this.weekday, this.startMinutes, this.durationMinutes, this.rrule, this.weekOffset = 0});
 
   /// Phần còn lại sau khi bỏ cụm ngày/giờ.
   final String title;
@@ -29,6 +29,9 @@ class QuickParse {
 
   /// Luật lặp RRULE khi nói "hàng tuần", "every Monday", "毎週月曜日" ...; null nếu không lặp.
   final String? rrule;
+
+  /// 1 khi người dùng nói "tuần sau / next week / 来週" kèm một thứ trong tuần (thứ đó của tuần sau); 0 nếu không.
+  final int weekOffset;
 
   bool get hasDay => dayOffset != null || weekday != null;
   bool get hasTime => startMinutes != null;
@@ -105,14 +108,43 @@ final _timeRe = RegExp(
 // Buổi trong ngày đứng ngay sau giờ ("3 giờ chiều", "9h sáng"); đứng trước hoặc xa giờ thì là một phần của tên ("Ăn trưa").
 final _periodRe = RegExp(r'^\s*(sáng|trưa|chiều|tối|đêm)(?![\p{L}])', caseSensitive: false, unicode: true);
 
-/// TODO(M4): chưa hiểu ngày cụ thể ("15/12", "12月5日", "Dec 5"), "tuần sau", "next Monday", khoảng giờ ("2-3pm");
-/// ngày chỉ qua chip, "hôm nay/mai/mốt" hoặc thứ trong tuần.
+const _monthNames = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12};
+const _monthRe = r'(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+final _enMonthDay = RegExp('\\b$_monthRe\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b', caseSensitive: false);
+final _enDayMonth = RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+$_monthRe\\b', caseSensitive: false);
+final _viDayMonth = RegExp(r'(?:ngày\s+)?(?<![\d/])(\d{1,2})\s+tháng\s+(\d{1,2})(?![\p{L}\d])', caseSensitive: false, unicode: true);
+final _jaMonthDay = RegExp(r'(\d{1,2})月(\d{1,2})日');
+final _numDate = RegExp(r'(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])');
+
+/// Số ngày từ [today] tới ngày [d]/[m] (năm nay, đã qua thì năm sau); null nếu ngày không tồn tại.
+int? _daysTo(DateTime today, int m, int d) {
+  DateTime? at(int y) {
+    final x = DateTime(y, m, d);
+    return x.month == m && x.day == d ? x : null;
+  }
+  var x = at(today.year);
+  if (x != null && x.isBefore(DateTime(today.year, today.month, today.day))) x = at(today.year + 1);
+  return x?.difference(DateTime(today.year, today.month, today.day)).inDays;
+}
+
+// Tuần sau: "tuần sau/tới", "next week", "next Monday", "来週".
+final _nextWeek = <(QuickLang, RegExp)>[
+  (QuickLang.vi, RegExp(r'tuần\s+(?:sau|tới)(?![\p{L}])', caseSensitive: false, unicode: true)),
+  (QuickLang.en, RegExp(r'\bnext\s+week\b|\bnext\s+(?=(?:mon|tues|wednes|thurs|fri|satur|sun)day\b)', caseSensitive: false)),
+  (QuickLang.ja, RegExp('来週')),
+];
+
+// Khoảng giờ cần dấu hiệu giờ (am/pm, h, giờ, 時 hoặc dấu hai chấm): "2-3pm", "14-15h", "9h-10h30", "14:00-15:30", "14時-15時30分".
+const _half = r'(\d{1,2})(?::(\d{2}))?\s*(?:(am(?!\p{L})|pm(?!\p{L}))|(h(?!\p{L})|giờ|時)(?:\s*(\d{2})(?!\d)\s*分?)?)?';
+final _rangeRe = RegExp('(?<![\\d/:])$_half\\s*[-–—~〜]\\s*$_half(?![\\d/:])', caseSensitive: false, unicode: true);
+
 /// Hiểu câu gõ tự nhiên: tách ngày, giờ, phần tên còn lại. Không hiểu thì để nguyên toàn bộ làm tên.
 /// [lang] là ngôn ngữ ứng dụng; chỉ từ khóa của ngôn ngữ đó được hiểu (null = cả ba). Từ khóa không thuộc ngôn ngữ đó ở lại trong tên để người dùng tự xử lý.
-QuickParse parseQuick(String input, {QuickLang? lang}) {
+QuickParse parseQuick(String input, {QuickLang? lang, DateTime? today}) {
   var text = input;
-  int? dayOffset, weekday, start, duration;
+  int? dayOffset, weekday, start, duration, rangeDuration;
   String? rrule;
+  var nextWeek = false, weekOffset = 0;
 
   // Lặp lại trước (có thể mang theo thứ): "mỗi thứ sáu", "every Monday", "hàng tuần", "daily", "毎日".
   for (final (l, re, wdOf) in _repeatWeekday) {
@@ -135,6 +167,24 @@ QuickParse parseQuick(String input, {QuickLang? lang}) {
     }
   }
 
+  // Khoảng giờ ("2-3pm", "14-15h"): giờ bắt đầu và thời lượng suy ra; làm trước giờ đơn để không bị đọc rời.
+  for (final m in _rangeRe.allMatches(text)) {
+    if (m[2] == null && m[3] == null && m[4] == null && m[7] == null && m[8] == null && m[9] == null) continue;
+    final ap = (m[8] ?? m[3])?.toLowerCase();
+    final ha = int.parse(m[1]!), hb = int.parse(m[6]!);
+    final ma = int.parse(m[2] ?? m[5] ?? '0'), mb = int.parse(m[7] ?? m[10] ?? '0');
+    if (ha > 24 || hb > 24 || ma > 59 || mb > 59) continue;
+    int h24(int h) => ap == 'pm' && h < 12 ? h + 12 : (ap == 'am' && h == 12 ? 0 : h);
+    final end = h24(hb) * 60 + mb;
+    var begin = h24(ha) * 60 + ma;
+    if (begin >= end && ap == 'pm') begin = ha * 60 + ma; // "11-1pm": 11 là buổi sáng
+    if (begin >= end || end > 24 * 60) continue;
+    start = begin;
+    rangeDuration = end - begin;
+    text = text.replaceRange(m.start, m.end, ' ');
+    break;
+  }
+
   // Thời lượng trước giờ để "2時間" không bị đọc là giờ.
   for (final (l, re) in _durations) {
     if (!_on(lang, l)) continue;
@@ -148,7 +198,61 @@ QuickParse parseQuick(String input, {QuickLang? lang}) {
     break;
   }
 
-  for (final (re, off, wd) in _dayWords(lang)) {
+  // Ngày cụ thể ("15/12", "5 tháng 12", "Dec 5", "12月5日"): cần [today] để biết năm; ngày không tồn tại hoặc nhập nhằng thì không đoán.
+  if (today != null) {
+    int? found;
+    void take(Match m, int month, int day) {
+      final n = _daysTo(today, month, day);
+      if (n == null) return;
+      found = n;
+      text = text.replaceRange(m.start, m.end, ' ');
+    }
+    if (_on(lang, QuickLang.vi)) {
+      final m = _viDayMonth.firstMatch(text);
+      if (m != null) take(m, int.parse(m[2]!), int.parse(m[1]!));
+    }
+    if (found == null && _on(lang, QuickLang.en)) {
+      final a = _enMonthDay.firstMatch(text);
+      if (a != null) {
+        take(a, _monthNames[a[1]!.toLowerCase().substring(0, 3)]!, int.parse(a[2]!));
+      } else {
+        final b = _enDayMonth.firstMatch(text);
+        if (b != null) take(b, _monthNames[b[2]!.toLowerCase().substring(0, 3)]!, int.parse(b[1]!));
+      }
+    }
+    if (found == null && _on(lang, QuickLang.ja)) {
+      final m = _jaMonthDay.firstMatch(text);
+      if (m != null) take(m, int.parse(m[1]!), int.parse(m[2]!));
+    }
+    if (found == null) {
+      final m = _numDate.firstMatch(text);
+      if (m != null) {
+        final a = int.parse(m[1]!), b = int.parse(m[2]!);
+        // vi: ngày/tháng; en và ja: tháng/ngày; chưa biết ngôn ngữ: chỉ khi một vế > 12 mới rõ.
+        if (lang == QuickLang.vi) {
+          take(m, b, a);
+        } else if (lang == QuickLang.en || lang == QuickLang.ja) {
+          take(m, a, b);
+        } else if (a > 12 && b <= 12) {
+          take(m, b, a);
+        } else if (b > 12 && a <= 12) {
+          take(m, a, b);
+        }
+      }
+    }
+    dayOffset = found;
+  }
+
+  for (final (l, re) in _nextWeek) {
+    if (!_on(lang, l)) continue;
+    final m = re.firstMatch(text);
+    if (m == null) continue;
+    nextWeek = true;
+    text = text.replaceRange(m.start, m.end, ' ');
+    break;
+  }
+
+  for (final (re, off, wd) in dayOffset != null ? const <(RegExp, int?, int?)>[] : _dayWords(lang)) {
     final m = re.firstMatch(text);
     if (m == null) continue;
     dayOffset = off;
@@ -157,7 +261,7 @@ QuickParse parseQuick(String input, {QuickLang? lang}) {
     break;
   }
 
-  final m = _timeRe.firstMatch(text);
+  final m = start != null ? null : _timeRe.firstMatch(text);
   if (m != null) {
     var h = int.parse(m[1]!);
     final min = m[2] == null ? 0 : int.parse(m[2]!);
@@ -185,6 +289,13 @@ QuickParse parseQuick(String input, {QuickLang? lang}) {
       .replaceAllMapped(RegExp(r'\s+([.,;:])'), (m) => m[1]!)
       .replaceAll(RegExp(r'^[\s,;:.\-–—]+|[\s,;:.\-–—]+$'), '')
       .trim();
+  if (nextWeek) {
+    if (weekday != null) {
+      weekOffset = 1;
+    } else {
+      dayOffset ??= 7;
+    }
+  }
   if (rrule == 'FREQ=WEEKLY' && weekday != null) rrule = 'FREQ=WEEKLY;BYDAY=${_wdCode[weekday]}';
-  return QuickParse(title: title, dayOffset: dayOffset, weekday: weekday, startMinutes: start, durationMinutes: duration, rrule: rrule);
+  return QuickParse(title: title, dayOffset: dayOffset, weekday: weekday, startMinutes: start, durationMinutes: duration ?? rangeDuration, rrule: rrule, weekOffset: weekOffset);
 }
