@@ -20,7 +20,6 @@ const _allowed = <String, String>{
   'data/export/markdown.dart': 'nhãn "thẻ:" nằm trong NỘI DUNG tệp xuất, phải đọc lại được (định dạng tệp cố định)',
   'data/export/note_export.dart': 'nội dung tệp xuất ghi chú, định dạng cố định',
   'data/export/workspace_archive.dart': 'nội dung tệp README trong gói xuất, ngôn ngữ cố định',
-  'data/export/zip_store.dart': 'FormatException cho lập trình viên khi đọc zip',
   'data/meeting/meeting_agenda.dart': 'tiêu đề khối LƯU trong ghi chú họp và bộ nhận diện thời lượng; đa ngôn ngữ hóa ở Q62',
   'data/meeting/meeting_capture.dart': 'tiêu đề khối LƯU trong ghi chú họp; đa ngôn ngữ hóa ở Q62',
   'data/meeting/meeting_notes.dart': 'tiêu đề khối LƯU trong ghi chú họp; đa ngôn ngữ hóa ở Q62',

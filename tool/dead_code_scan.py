@@ -7,7 +7,7 @@ Phân loại (chú thích // bị bỏ qua khi đếm nên nhắc tên trong ch�
   test_only      chỉ test tham chiếu -> mã chết thật nếu test chỉ kiểm chính nó (xóa cả hai) hoặc giữ có lý do
   file_internal  chỉ dùng trong chính tệp định nghĩa -> có thể đổi sang private (thông tin, không báo lỗi)
 Bỏ qua: extension có tên (dùng ngầm qua lời gọi phương thức, không đếm được bằng tên), tên bắt đầu bằng '_', `main`, mã sinh (*.g.dart, app_localizations*.dart), khai báo có @visibleForTesting/@override.
-Ngoại lệ cố ý giữ (API công khai của lớp trừu tượng cổng, mã nối với bên ngoài...) ghi ở tool/dead_code_allow.txt: mỗi dòng
+Ngoại lệ cố ý giữ (mã đã có test nhưng chưa nối vào màn; mỗi dòng ghi gói WP và điều kiện mở khóa, kiểm bằng --require-wp) ghi ở tool/dead_code_allow.txt: mỗi dòng
 `tên  # lý do`; thiếu lý do là lỗi; tên không còn tồn tại là "cũ" và cũng báo.
 
 Chạy: python3 tool/dead_code_scan.py            # in báo cáo
@@ -255,6 +255,7 @@ def main(argv=None):
     ap.add_argument("--root", default=here)
     ap.add_argument("--allow", default=None, help="mặc định <root>/tool/dead_code_allow.txt nếu có")
     ap.add_argument("--check", action="store_true", help="exit 1 nếu còn unused/unused_arb hoặc ngoại lệ cũ")
+    ap.add_argument("--require-wp", action="store_true", help="mỗi ngoại lệ phải ghi gói WP (WP-nn) trong lý do; thiếu thì exit 1")
     args = ap.parse_args(argv)
     if not os.path.isdir(os.path.join(args.root, "app", "lib")):
         print(f"dead-code-scan: không thấy {os.path.join(args.root, 'app', 'lib')}", file=sys.stderr)
@@ -267,6 +268,11 @@ def main(argv=None):
         return 2
     res = scan(args.root, allow)
     print(render(res))
+    if args.require_wp:
+        missing = sorted(n for n, r in allow.items() if not re.search(r"\bWP-\d{2}\b", r))
+        if missing:
+            print("dead-code-scan: ngoại lệ thiếu gói WP trong lý do: " + ", ".join(missing), file=sys.stderr)
+            return 1
     if args.check and (res["unused"] or res["unused_arb"] or res["stale_allow"]):
         return 1
     return 0

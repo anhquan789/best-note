@@ -11,5 +11,5 @@ python3 i18n_review_sheet_test.py || rc=1
 echo "== dead_code_scan_test.py"
 python3 dead_code_scan_test.py || rc=1
 echo "== dead_code_scan --check (mã chết thật trong app/lib)"
-python3 ../dead_code_scan.py --check > /dev/null || { python3 ../dead_code_scan.py --check | head -40; rc=1; }
+python3 ../dead_code_scan.py --check --require-wp > /dev/null || { python3 ../dead_code_scan.py --check --require-wp | head -40; rc=1; }
 exit $rc

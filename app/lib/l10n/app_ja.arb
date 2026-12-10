@@ -3466,6 +3466,5 @@
   "calQuickRepeatYearly": "毎年繰り返し",
   "storedCopyWord": "コピー",
   "storedTeamTemplateDesc": "チームのテンプレート。",
-  "storedSmartFolderFallback": "スマートフォルダ",
-  "storedFileFallback": "ファイル"
+  "storedSmartFolderFallback": "スマートフォルダ"
 }

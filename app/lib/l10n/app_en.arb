@@ -3466,6 +3466,5 @@
   "calQuickRepeatYearly": "Repeats yearly",
   "storedCopyWord": "copy",
   "storedTeamTemplateDesc": "Team template.",
-  "storedSmartFolderFallback": "Smart folder",
-  "storedFileFallback": "file"
+  "storedSmartFolderFallback": "Smart folder"
 }
