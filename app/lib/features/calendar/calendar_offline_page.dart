@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -136,7 +137,7 @@ class _Row extends StatelessWidget {
     final t = context.tokens;
     final palette = t.eventColors;
     final local = item.at.toLocal();
-    final hm = '${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
+    final hm = formatClock(context.l10n.localeName, local.hour, local.minute);
     final (Color fg, Color bg) = switch (item.state) {
       OfflineItemState.waiting => (t.warn, t.warnSoft),
       OfflineItemState.conflict => (t.info, t.infoSoft),

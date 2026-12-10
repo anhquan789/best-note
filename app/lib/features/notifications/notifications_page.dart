@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -32,11 +33,10 @@ class NotificationsPage extends ConsumerWidget {
         NotifyKind.reply => 'note',
       };
 
-  String _time(InboxItem e, DateTime now, String tz, InboxDay day) {
+  String _time(String lang, InboxItem e, DateTime now, String tz, InboxDay day) {
     final w = wallTime(e.atUtc, tz);
-    String two(int n) => n.toString().padLeft(2, '0');
-    if (day == InboxDay.earlier) return '${two(w.day)}/${two(w.month)}';
-    return '${two(w.hour)}:${two(w.minute)}';
+    if (day == InboxDay.earlier) return formatMonthDay(lang, w);
+    return formatClock(lang, w.hour, w.minute);
   }
 
   Future<void> _open(BuildContext context, WidgetRef ref, InboxItem e) async {
@@ -97,7 +97,7 @@ class NotificationsPage extends ConsumerWidget {
               _Row(
                 item: e,
                 icon: _icon(e.kind),
-                time: _time(e, now, tz, day),
+                time: _time(context.l10n.localeName, e, now, tz, day),
                 onOpen: () => _open(context, ref, e),
                 onMarkRead: () => ref.read(inboxProvider.notifier).markRead(e.id),
               ),

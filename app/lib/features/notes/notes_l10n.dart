@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import '../../data/notes/note_views.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -50,6 +51,6 @@ extension NotesL10n on AppLocalizations {
         PinnedRule() => noteViewsRulePinned,
         ChecklistRule() => noteViewsRuleChecklist,
         EditedWithinRule(:final days) => noteViewsRuleEditedWithin(days),
-        EditedBetweenRule(:final fromDay, :final toDay) => noteViewsRuleEditedBetween('${fromDay.day}/${fromDay.month}', '${toDay.day}/${toDay.month}'),
+        EditedBetweenRule(:final fromDay, :final toDay) => noteViewsRuleEditedBetween(formatMonthDay(localeName, fromDay), formatMonthDay(localeName, toDay)),
       };
 }

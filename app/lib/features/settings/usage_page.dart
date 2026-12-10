@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,10 +16,9 @@ import 'settings_l10n.dart';
 class UsagePage extends ConsumerWidget {
   const UsagePage({super.key});
 
-  static String _when(DateTime at) {
+  static String _when(String lang, DateTime at) {
     final l = at.toLocal();
-    String two(int n) => n.toString().padLeft(2, '0');
-    return '${two(l.day)}/${two(l.month)}/${l.year} ${two(l.hour)}:${two(l.minute)}';
+    return '${formatNumericDate(lang, l)} ${formatClock(lang, l.hour, l.minute)}';
   }
 
   @override
@@ -108,7 +108,7 @@ class UsagePage extends ConsumerWidget {
                 constraints: const BoxConstraints(minHeight: 48),
                 alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
-                child: Text(context.l10n.settingsUsageHistoryText(_when(history[i].at), history[i].shareUsage, history[i].crashReports), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+                child: Text(context.l10n.settingsUsageHistoryText(_when(context.l10n.localeName, history[i].at), history[i].shareUsage, history[i].crashReports), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
               ),
             ],
           ]),

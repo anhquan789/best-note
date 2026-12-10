@@ -13,7 +13,7 @@ import 'note_versions_strings.dart';
 /// "Thứ Sáu, 4/12 · 09:00" theo múi giờ người xem.
 String versionWhen(DateTime utc, String tz, CalendarLabels labels) {
   final w = wallTime(utc, tz);
-  return '${labels.dayLabel(DateTime(w.year, w.month, w.day))} · ${w.hour.toString().padLeft(2, '0')}:${w.minute.toString().padLeft(2, '0')}';
+  return '${labels.dayLabel(DateTime(w.year, w.month, w.day))} · ${labels.hm(w)}';
 }
 
 TextStyle _blockStyle(BuildContext context, DocBlockKind k, {bool done = false}) {

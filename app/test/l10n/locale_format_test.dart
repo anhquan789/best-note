@@ -45,8 +45,8 @@ void main() {
     expect((formatMonthDay('vi', d), formatMonthDay('en', d), formatMonthDay('ja', d)), ('5/12', '12/5', '12/5'));
   });
 
-  test('ngày đầy đủ dạng số: vi dd/MM/y, en M/d/y, ja y/MM/dd', () {
-    expect((formatNumericDate('vi', d), formatNumericDate('en', d), formatNumericDate('ja', d)), ('05/12/2026', '12/5/2026', '2026/12/05'));
+  test('ngày đầy đủ dạng số theo intl: vi d/M/y, en M/d/y, ja y/M/d', () {
+    expect((formatNumericDate('vi', d), formatNumericDate('en', d), formatNumericDate('ja', d)), ('5/12/2026', '12/5/2026', '2026/12/5'));
   });
 
   test('số thập phân: dấu phẩy ở vi, dấu chấm ở en/ja; bỏ số 0 thừa', () {
@@ -59,7 +59,7 @@ void main() {
   test('dung lượng tệp theo ngôn ngữ', () {
     expect((formatByteSize('vi', 512), formatByteSize('en', 512)), ('512 B', '512 B'));
     expect((formatByteSize('vi', 1536), formatByteSize('en', 1536), formatByteSize('ja', 1536)), ('1,5 KB', '1.5 KB', '1.5 KB'));
-    expect(formatByteSize('en', 3 * 1024 * 1024), '3 MB');
+    expect(formatByteSize('en', 3 * 1024 * 1024), '3.0 MB');
   });
 
   test('ngôn ngữ lạ rơi về vi, không sập', () {

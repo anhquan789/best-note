@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_motion.dart';
@@ -9,7 +10,7 @@ import '../../data/calendar/time_steps.dart';
 import '../../l10n/l10n.dart';
 import 'calendar_l10n.dart';
 
-String _hm(int minutes) => '${(minutes ~/ 60).toString().padLeft(2, '0')}:${(minutes % 60).toString().padLeft(2, '0')}';
+String _hm(String lang, int minutes) => formatClock(lang, minutes ~/ 60, minutes % 60);
 
 /// SCR-CAL-TIME (Gói WP-08) — bảng chọn giờ bước 15 phút: chọn giờ và phút (00/15/30/45) cho Bắt đầu hoặc Kết thúc,
 /// độ dài nhanh khi đặt giờ kết thúc, báo khi giờ rơi vào khoảng nhảy của giờ mùa hè. Chỉ xem: không đổi được.
@@ -54,7 +55,7 @@ class _TimeSheetState extends State<TimeSheet> {
     for (final v in [_r.start, _r.end]) {
       final eff = effectiveWallMinutes(widget.day, v, widget.zone);
       if (eff != v) {
-        dst = context.l10n.timeSheetDstGap(_hm(v), _hm(eff));
+        dst = context.l10n.timeSheetDstGap(_hm(context.l10n.localeName, v), _hm(context.l10n.localeName, eff));
         break;
       }
     }
@@ -66,9 +67,9 @@ class _TimeSheetState extends State<TimeSheet> {
           child: Row(children: [AppIcon.sm('clock', color: t.ink3), const SizedBox(width: AppTokens.s2), Text(context.l10n.timeSheetStep, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700))]),
         ),
         Row(children: [
-          Expanded(child: _Which(k: 'time-which-start', label: context.l10n.calStarts, value: _hm(_r.start), on: !_end, onTap: () => setState(() => _end = false))),
+          Expanded(child: _Which(k: 'time-which-start', label: context.l10n.calStarts, value: _hm(context.l10n.localeName, _r.start), on: !_end, onTap: () => setState(() => _end = false))),
           const SizedBox(width: AppTokens.s2),
-          Expanded(child: _Which(k: 'time-which-end', label: context.l10n.calEnds, value: _hm(_r.end), on: _end, onTap: () => setState(() => _end = true))),
+          Expanded(child: _Which(k: 'time-which-end', label: context.l10n.calEnds, value: _hm(context.l10n.localeName, _r.end), on: _end, onTap: () => setState(() => _end = true))),
         ]),
         const SizedBox(height: AppTokens.s3),
         Semantics(
@@ -93,7 +94,7 @@ class _TimeSheetState extends State<TimeSheet> {
         Semantics(
           liveRegion: true,
           child: Text(
-            _r.valid ? context.l10n.timeSummary(_hm(_r.start), _hm(_r.end), _r.duration) : context.l10n.calEndAfterStart,
+            _r.valid ? context.l10n.timeSummary(_hm(context.l10n.localeName, _r.start), _hm(context.l10n.localeName, _r.end), _r.duration) : context.l10n.calEndAfterStart,
             style: ts(_r.valid ? t.ink2 : t.danger, AppTokens.tSm, w: FontWeight.w600, h: 1.4),
           ),
         ),

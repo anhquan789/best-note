@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.dart';
@@ -8,13 +9,9 @@ import '../../l10n/l10n.dart';
 import 'plans_l10n.dart';
 
 /// "0,72" / "1" / "20": số GB gọn, dấu phẩy thập phân kiểu Việt, tối đa 2 chữ số lẻ.
-String formatGb(int bytes) {
-  final v = bytes / bytesPerGb;
-  final s = v == v.roundToDouble() ? v.round().toString() : v.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
-  return s.replaceAll('.', ',');
-}
+String formatGb(String lang, int bytes) => formatDecimal(lang, bytes / bytesPerGb, digits: 2);
 
-String usageText(LimitKind k, int used, int limit) => k == LimitKind.storage ? '${formatGb(used)} / ${formatGb(limit)} GB' : '$used / $limit';
+String usageText(String lang, LimitKind k, int used, int limit) => k == LimitKind.storage ? '${formatGb(lang, used)} / ${formatGb(lang, limit)} GB' : '$used / $limit';
 
 /// Thanh giới hạn (`.sx-meter2`): đầy dần theo mức dùng, đổi màu theo ngưỡng, có chữ mô tả mức độ (không chỉ màu).
 class LimitMeter extends StatelessWidget {
@@ -33,7 +30,7 @@ class LimitMeter extends StatelessWidget {
       LimitLevel.full || LimitLevel.over => (t.danger, t.dangerSoft, 'alert', context.l10n.planMeterFull),
     };
     final name = context.l10n.planKindName(kind);
-    final value = usageText(kind, used, limit);
+    final value = usageText(context.l10n.localeName, kind, used, limit);
     return Semantics(
       container: true,
       label: '$name, $value, $text',

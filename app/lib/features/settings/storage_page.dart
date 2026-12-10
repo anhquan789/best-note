@@ -47,7 +47,7 @@ class StoragePage extends ConsumerWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(context.l10n.settingsStorageTotal, style: ts(t.ink3, AppTokens.tSm)),
               const SizedBox(height: AppTokens.s1),
-              Text(formatBytes(u.dbBytes), key: const Key('storage-total'), style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800)),
+              Text(formatBytes(u.dbBytes, lang: context.l10n.localeName), key: const Key('storage-total'), style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800)),
             ]),
           ),
           head(context.l10n.settingsStorageKinds),

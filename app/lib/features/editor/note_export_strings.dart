@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n.dart';
 import 'package:flutter/widgets.dart';
@@ -29,7 +30,7 @@ class NoteExportStrings {
   String get again => l.edExpAgain;
   String get previewTitle => l.edExpPreviewTitle;
   String get untitled => l.edExpUntitled;
-  String size(int bytes) => bytes < 1024 ? '$bytes B' : '${(bytes / 1024).toStringAsFixed(1)} KB';
+  String size(int bytes) => formatByteSize(l.localeName, bytes);
   String fileInfo(String name, int bytes) => '$name · ${size(bytes)}';
 }
 

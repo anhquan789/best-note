@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,10 +16,9 @@ import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
 
-String _fmtTime(DateTime t) {
+String _fmtTime(String lang, DateTime t) {
   final l = t.toLocal();
-  String two(int n) => n.toString().padLeft(2, '0');
-  return '${two(l.hour)}:${two(l.minute)} ${two(l.day)}/${two(l.month)}';
+  return '${formatClock(lang, l.hour, l.minute)} ${formatMonthDay(lang, l)}';
 }
 
 /// SCR-SET-LOG (Gói WP-15, lát 5): nhật ký thay đổi cài đặt, quay về một mốc và đặt lại về mặc định (xác nhận hai bước, hoàn tác được).
@@ -53,7 +53,7 @@ class _SettingsLogPageState extends ConsumerState<SettingsLogPage> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(child: Text(context.l10n.settingsMoreLabel(e.settingId), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3))),
-              Text(_fmtTime(e.at), style: ts(t.ink3, AppTokens.tXs)),
+              Text(_fmtTime(context.l10n.localeName, e.at), style: ts(t.ink3, AppTokens.tXs)),
             ]),
             Text('${context.l10n.settingsLogScopeName(e.scope.name)} · $sub', style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
             if (_open == i) ...[

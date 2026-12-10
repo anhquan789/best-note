@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../data/gcal/gcal.dart';
@@ -99,7 +100,7 @@ class GcalStrings {
   String connectedSince(DateTime d) => l.gcalConnectedSince(d.day, d.month, d.year);
   List<String> get weekdays => [l.gcalWd1, l.gcalWd2, l.gcalWd3, l.gcalWd4, l.gcalWd5, l.gcalWd6, l.gcalWd7];
   String dayLabel(DateTime d) => l.gcalDayLabel(weekdays[d.weekday - 1], d.day, d.month);
-  static String hm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+  String hm(DateTime d) => formatClock(l.localeName, d.hour, d.minute);
 }
 
 extension GcalContext on BuildContext {

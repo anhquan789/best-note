@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/models/member.dart';
@@ -172,7 +173,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
       );
     }
 
-    final hm = _time == null ? '' : '${(_time! ~/ 60).toString().padLeft(2, '0')}:${(_time! % 60).toString().padLeft(2, '0')}';
+    final hm = _time == null ? '' : formatClock(context.l10n.localeName, _time! ~/ 60, _time! % 60);
     return SheetFrame(
       title: context.l10n.sheetAssignTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

@@ -142,7 +142,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
-                      if (list != null) Text(context.l10n.attachmentCountText(list.length, formatBytes(total)), style: ts(t.ink3, AppTokens.tXs)),
+                      if (list != null) Text(context.l10n.attachmentCountText(list.length, formatBytes(total, lang: context.l10n.localeName)), style: ts(t.ink3, AppTokens.tXs)),
                     ]),
                   ),
                 ]),
@@ -180,7 +180,7 @@ class _Row extends StatelessWidget {
       AttachmentKind.image => ('IMG', t.primary, t.primarySoft),
       _ => ('TXT', t.ink2, t.surface3),
     };
-    final size = formatBytes(a.sizeBytes);
+    final size = formatBytes(a.sizeBytes, lang: context.l10n.localeName);
     final (String meta, Color metaColor) = switch (a.status) {
       AttachmentStatus.uploaded => ('$size · ${a.addedBy} · ${a.addedAt.toLocal().day}/${a.addedAt.toLocal().month}', t.ink3),
       AttachmentStatus.local => ('$size · ${context.l10n.attachmentWaiting}', t.warn),

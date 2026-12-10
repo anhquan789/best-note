@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import '../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,9 +19,9 @@ import '../../l10n/l10n.dart';
 class NotificationSettingsPage extends ConsumerWidget {
   const NotificationSettingsPage({super.key});
 
-  static String _hm(double v) {
+  static String _hm(String lang, double v) {
     final h = v.floor(), m = ((v - h) * 60).round();
-    return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
+    return formatClock(lang, h, m);
   }
 
   static List<(NotifyKind, String, String, String)> _events(AppLocalizations l) => [
@@ -125,8 +126,8 @@ class NotificationSettingsPage extends ConsumerWidget {
     Widget slider(String id, String label, double v, void Function(double) onChanged) => Padding(
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
           child: Column(children: [
-            Row(children: [Expanded(child: Text(label, style: ts(t.ink2, AppTokens.tSm))), Text(_hm(v), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800))]),
-            Slider(key: Key(id), min: 0, max: 23.5, divisions: 47, value: v, label: _hm(v), activeColor: t.primary, inactiveColor: t.surface3, onChanged: onChanged),
+            Row(children: [Expanded(child: Text(label, style: ts(t.ink2, AppTokens.tSm))), Text(_hm(context.l10n.localeName, v), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800))]),
+            Slider(key: Key(id), min: 0, max: 23.5, divisions: 47, value: v, label: _hm(context.l10n.localeName, v), activeColor: t.primary, inactiveColor: t.surface3, onChanged: onChanged),
           ]),
         );
 
