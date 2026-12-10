@@ -170,7 +170,7 @@ void fallbackTests() {
     expect((a.title, a.canKeepAsNote), ('Chỉ còn trong hàng đợi', true));
     expect(a.lines, ['nội dung']);
     final b = (await resolver.load('b'))!;
-    expect((b.title, b.canKeepAsNote), ('Thay đổi', false));
+    expect((b.title, b.canKeepAsNote), ('', false));
     expect((await resolver.load('c'))!.title, 'Họp');
     expect(await resolver.keepAsNewNote('a'), 'moi');
     expect((await db.notes.byId('moi'))!.doc.title, 'Chỉ còn trong hàng đợi');
