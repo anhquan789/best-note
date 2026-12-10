@@ -62,4 +62,12 @@ void main() {
     expect(NoteTime.none.kind, NoteTimeKind.none);
     expect(const NoteTime(NoteTimeKind.clock, text: '08:05').hashCode, const NoteTime(NoteTimeKind.clock, text: '08:05').hashCode);
   });
+
+  test('so sánh theo giá trị và có mô tả để gỡ lỗi', () {
+    const a = NoteTime(NoteTimeKind.clock, text: '08:05');
+    expect(a == const NoteTime(NoteTimeKind.clock, text: '08:06'), isFalse);
+    expect(a == const NoteTime(NoteTimeKind.date, text: '08:05'), isFalse);
+    expect(a == Object(), isFalse);
+    expect(a.toString(), contains('08:05'));
+  });
 }
