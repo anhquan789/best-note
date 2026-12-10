@@ -120,6 +120,16 @@ void main() { usedFn(); useSelf(); print(usedConst); const UsedClass(); UsedClas
         self.assertEqual(scan.main(["--root", self.root, "--check", "--allow", allow]), 0)
         self.assertEqual(scan.main(["--root", os.path.join(self.root, "none")]), 2)
 
+    def test_require_wp_rejects_reasons_without_work_package(self):
+        allow = os.path.join(self.root, "allow.txt")
+        names = self.names("unused") + self.names("unused_arb")
+        with open(allow, "w", encoding="utf-8") as f:
+            f.write("".join(f"{n}  # cố ý giữ cho thử nghiệm\n" for n in names))
+        self.assertEqual(scan.main(["--root", self.root, "--check", "--allow", allow, "--require-wp"]), 1)
+        with open(allow, "w", encoding="utf-8") as f:
+            f.write("".join(f"{n}  # WP-12: chờ nối màn SCR-X\n" for n in names))
+        self.assertEqual(scan.main(["--root", self.root, "--check", "--allow", allow, "--require-wp"]), 0)
+
     def test_report_lists_file_and_line(self):
         text = scan.render(self.result)
         self.assertIn("unusedFn", text)

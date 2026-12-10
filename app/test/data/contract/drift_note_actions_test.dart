@@ -109,6 +109,14 @@ void main() {
     expect(orig.pinned, isTrue);
   });
 
+  test('nhân đôi một bản sao: đếm tiếp "(bản sao 2)", "(bản sao 3)" (dùng hàm thuần duplicateNote)', () async {
+    await db.notes.insert(note('n1', title: 'Họp (bản sao)'));
+    final a = await repo.duplicate('n1');
+    expect((await db.notes.byId(a))!.doc.title, 'Họp (bản sao 2)');
+    final b = await repo.duplicate(a);
+    expect((await db.notes.byId(b))!.doc.title, 'Họp (bản sao 3)');
+  });
+
   test('nhân đôi hai lần ra hai id khác nhau', () async {
     await db.notes.insert(note('n1'));
     expect(await repo.duplicate('n1'), isNot(await repo.duplicate('n1')));
