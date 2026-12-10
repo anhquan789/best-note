@@ -39,7 +39,7 @@ void main() {
     log = ErrorLog();
     reporter = LocalCrashReporter(log: log, now: () => t0, currentScreen: () => '/notes');
   });
-  tearDown(() => restore());
+  tearDown(() => restore());  // restore có thể gọi hai lần: an toàn vì chỉ gán lại giá trị cũ
 
   testWidgets('lỗi trong build: ghi nhật ký, hiện khối lỗi thay màn đỏ, app không sập', (tester) async {
     restore = installGlobalErrorHandling(reporter);
@@ -50,6 +50,7 @@ void main() {
     expect(log.entries.where((e) => e.source == ErrorSource.flutter).length, greaterThanOrEqualTo(1));
     expect(log.entries.first.type, 'StateError');
     expect(log.toJson().contains('BÍ-MẬT-123'), isFalse);
+    restore(); // khung kiểm thử đòi ErrorWidget.builder được trả lại ngay trong thân test
   });
 
   testWidgets('lỗi trong callback (nhấn nút ném lỗi): vào nhật ký, app vẫn chạy', (tester) async {
@@ -61,6 +62,7 @@ void main() {
     expect(log.entries.single.type, 'ArgumentError');
     expect(find.text('bấm'), findsOneWidget);
     expect(log.toJson().contains('BÍ-MẬT-123'), isFalse);
+    restore();
   });
 
   test('lỗi nền tảng (PlatformDispatcher.onError): ghi nhật ký và báo đã xử lý', () {
@@ -101,16 +103,16 @@ void main() {
         await tester.pumpWidget(MediaQuery(data: const MediaQueryData(size: Size(320, 560), textScaler: TextScaler.linear(2)), child: _host(const AppErrorBlock(), lang: lang, dark: dark)));
         await tester.pump();
         final l = lookupAppLocalizations(Locale(lang));
-        expect(find.text(l.errorBlockTitle), findsOneWidget);
-        expect(find.text(l.errorBlockText), findsOneWidget);
+        expect(find.text(l.crashBlockTitle), findsOneWidget);
+        expect(find.text(l.crashBlockText), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }
   }
 
   test('lời nhắn khối lỗi có ở cả ba ngôn ngữ và khác nhau', () {
-    final t = {for (final c in ['vi', 'en', 'ja']) lookupAppLocalizations(Locale(c)).errorBlockTitle};
+    final t = {for (final c in ['vi', 'en', 'ja']) lookupAppLocalizations(Locale(c)).crashBlockTitle};
     expect(t, hasLength(3));
-    expect(lookupAppLocalizations(const Locale('vi')).errorBlockTitle, 'Có lỗi xảy ra');
+    expect(lookupAppLocalizations(const Locale('vi')).crashBlockTitle, 'Có lỗi xảy ra');
   });
 }

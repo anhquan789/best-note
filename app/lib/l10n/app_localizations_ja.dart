@@ -11184,4 +11184,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get storedSmartFolderFallback => 'スマートフォルダ';
+
+  @override
+  String get crashBlockTitle => '問題が発生しました';
+
+  @override
+  String get crashBlockText => 'この画面で問題が発生したため表示できません。もう一度試すか、ノートに戻ってください。';
+
+  @override
+  String get crashBlockRetry => 'もう一度試す';
+
+  @override
+  String get crashBlockHome => 'ノートに戻る';
 }

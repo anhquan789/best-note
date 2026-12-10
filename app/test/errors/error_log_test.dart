@@ -52,7 +52,7 @@ void main() {
     final r = LocalCrashReporter(log: log, now: () => t0, currentScreen: () => '/notes/edit/BÍ-MẬT-123', onChanged: (l) => saved.add(l.toJson()));
     r.record(ErrorSource.flutter, _SecretError('BÍ-MẬT-123'), StackTrace.fromString('#0 BÍ-MẬT-123 (package:x/y.dart:1:1)'));
     final e = log.entries.single;
-    expect((e.source, e.type, e.atUtc, e.screen), (ErrorSource.flutter, '_SecretError', t0, '/:id'.isEmpty ? '' : screenOf('/notes/edit/BÍ-MẬT-123')));
+    expect((e.source, e.type, e.atUtc, e.screen), (ErrorSource.flutter, '_SecretError', t0, '/notes/edit/:id'));
     final everything = jsonEncode([log.toJson(), saved]);
     for (final s in ['BÍ-MẬT-123', 'a@b.com', 'abc123', 'ghi chú']) {
       expect(everything.toLowerCase().contains(s.toLowerCase()), isFalse, reason: 'nhật ký không được chứa "$s"');

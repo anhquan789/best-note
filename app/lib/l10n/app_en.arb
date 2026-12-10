@@ -3466,5 +3466,9 @@
   "calQuickRepeatYearly": "Repeats yearly",
   "storedCopyWord": "copy",
   "storedTeamTemplateDesc": "Team template.",
-  "storedSmartFolderFallback": "Smart folder"
+  "storedSmartFolderFallback": "Smart folder",
+  "crashBlockTitle": "Something went wrong",
+  "crashBlockText": "This screen ran into a problem and cannot be shown. Try again, or go back to Notes.",
+  "crashBlockRetry": "Try again",
+  "crashBlockHome": "Back to Notes"
 }
