@@ -55,7 +55,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
     try {
       final old = await ref.read(membersProvider.notifier).setRole(m.id, picked);
       if (!mounted) return;
-      _toast(context.l10n.membersPageRoleChanged(m.name, picked.label), action: SnackBarAction(label: context.l10n.membersPageUndo, onPressed: () => _undo(m.id, old, picked)));
+      _toast(context.l10n.membersPageRoleChanged(m.name, context.l10n.roleName(picked)), action: SnackBarAction(label: context.l10n.membersPageUndo, onPressed: () => _undo(m.id, old, picked)));
     } on MemberException catch (e) {
       if (mounted) _toast(context.l10n.errMsg(e.message));
     }

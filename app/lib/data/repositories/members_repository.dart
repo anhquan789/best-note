@@ -1,4 +1,8 @@
+import 'dart:ui' show Locale;
+
 import '../../core/models/workspace_role.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/role_l10n.dart';
 import '../models/member.dart';
 
 /// Thành viên của không gian hiện tại. M1: bản thật đọc `workspaces/{wid}/members`.
@@ -20,7 +24,13 @@ class MemberException implements Exception {
   const MemberException(this.message) : remote = null;
 
   /// Vai trò đã bị đổi ở nơi khác; [remote] là thành viên ở bản mới nhất.
-  MemberException.conflict(Member this.remote) : message = 'Vai trò của ${remote.name} vừa được đổi thành ${remote.role.label}';
+  MemberException.conflict(Member this.remote) : message = _conflictMessage(remote);
+
+  /// Thông báo tiếng Việt từ ARB; `errMsg` nhận ra mẫu câu này và dịch cả tên vai trò sang ngôn ngữ đang chọn.
+  static String _conflictMessage(Member m) {
+    final vi = lookupAppLocalizations(const Locale('vi'));
+    return vi.errRoleChangedElsewhere(m.name, vi.roleName(m.role));
+  }
   final String message;
   final Member? remote;
 

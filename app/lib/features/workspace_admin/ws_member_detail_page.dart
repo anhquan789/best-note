@@ -37,7 +37,7 @@ class WsMemberDetailPage extends ConsumerWidget {
     try {
       final old = await ref.read(membersProvider.notifier).setRole(m.id, picked);
       if (!context.mounted) return;
-      _toast(context, '${context.l10n.wsAdminRoleOf(m.name)}: ${picked.label}', action: SnackBarAction(label: context.l10n.wsAdminUndo, onPressed: () => _undo(context, ref, m.id, old, picked)));
+      _toast(context, '${context.l10n.wsAdminRoleOf(m.name)}: ${context.l10n.roleName(picked)}', action: SnackBarAction(label: context.l10n.wsAdminUndo, onPressed: () => _undo(context, ref, m.id, old, picked)));
     } on MemberException catch (e) {
       if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
     }

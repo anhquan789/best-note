@@ -11965,4 +11965,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tplMinNextBody => '[日付]';
+
+  @override
+  String get lockRelockImmediately => 'Immediately';
+
+  @override
+  String get lockRelockOneMinute => '1 minute';
+
+  @override
+  String get lockRelockFiveMinutes => '5 minutes';
 }

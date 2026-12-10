@@ -6,13 +6,12 @@ import 'app_lock.dart';
 
 /// Khóa lại sau bao lâu kể từ lúc mở khóa: ngay (khi rời ghi chú hoặc app vào nền), 1 phút, 5 phút.
 enum NoteRelock {
-  immediately(Duration.zero, 'Ngay'),
-  oneMinute(Duration(minutes: 1), '1 phút'),
-  fiveMinutes(Duration(minutes: 5), '5 phút');
+  immediately(Duration.zero),
+  oneMinute(Duration(minutes: 1)),
+  fiveMinutes(Duration(minutes: 5));
 
-  const NoteRelock(this.duration, this.label);
+  const NoteRelock(this.duration);
   final Duration duration;
-  final String label;
 }
 
 class NoteLockSettings {

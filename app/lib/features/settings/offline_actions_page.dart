@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/role_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/workspace_role.dart';
@@ -46,7 +47,7 @@ class _OfflineActionsPageState extends ConsumerState<OfflineActionsPage> {
       final res = _resultId == a.id ? _result : null;
       return Semantics(
         button: true,
-        label: '${context.l10n.offlineActionLabel(a)}, ${need ? context.l10n.connectivityBadgeNeed : context.l10n.connectivityBadgeNow}${noPerm ? ', ${context.l10n.connectivityNeedRole(a.minRole.label)}' : ''}',
+        label: '${context.l10n.offlineActionLabel(a)}, ${need ? context.l10n.connectivityBadgeNeed : context.l10n.connectivityBadgeNow}${noPerm ? ', ${context.l10n.connectivityNeedRole(context.l10n.roleName(a.minRole))}' : ''}',
         excludeSemantics: true,
         child: GestureDetector(
           key: Key('action-${a.id}'),
@@ -64,13 +65,13 @@ class _OfflineActionsPageState extends ConsumerState<OfflineActionsPage> {
                 Expanded(child: Text(context.l10n.offlineActionLabel(a), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3))),
                 _Badge(text: need ? context.l10n.connectivityBadgeNeed : context.l10n.connectivityBadgeNow, icon: need ? 'cloud_off' : 'check', warn: need),
               ]),
-              if (noPerm) Padding(padding: const EdgeInsets.only(top: AppTokens.s1, left: AppTokens.s8), child: Row(children: [AppIcon.sm('lock', color: t.ink3), const SizedBox(width: AppTokens.s1), Expanded(child: Text(context.l10n.connectivityNeedRole(a.minRole.label), key: Key('perm-${a.id}'), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)))])),
+              if (noPerm) Padding(padding: const EdgeInsets.only(top: AppTokens.s1, left: AppTokens.s8), child: Row(children: [AppIcon.sm('lock', color: t.ink3), const SizedBox(width: AppTokens.s1), Expanded(child: Text(context.l10n.connectivityNeedRole(context.l10n.roleName(a.minRole)), key: Key('perm-${a.id}'), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)))])),
               if (res != null)
                 Padding(
                   padding: const EdgeInsets.only(top: AppTokens.s2, left: AppTokens.s8),
                   child: Text(
                     switch (res) {
-                      GateReason.noPermission => context.l10n.connectivityNeedRole(a.minRole.label),
+                      GateReason.noPermission => context.l10n.connectivityNeedRole(context.l10n.roleName(a.minRole)),
                       GateReason.needsNetwork => context.l10n.connectivityNeedTitle(context.l10n.offlineActionVerb(a)),
                       GateReason.allowed => need ? context.l10n.connectivityResultOnline : context.l10n.connectivityResultNow,
                     },

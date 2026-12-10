@@ -5768,5 +5768,8 @@
   "tplMinNum": "1. ",
   "tplMinDecisions": "決定事項 · Quyết định",
   "tplMinNext": "次回 · Lần họp sau",
-  "tplMinNextBody": "[日付]"
+  "tplMinNextBody": "[日付]",
+  "lockRelockImmediately": "Ngay",
+  "lockRelockOneMinute": "1 phút",
+  "lockRelockFiveMinutes": "5 phút"
 }

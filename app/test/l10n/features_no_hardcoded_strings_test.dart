@@ -56,6 +56,10 @@ void main() {
   }
 
   // Q61 (lát 1): tầng dữ liệu của Cài đặt không còn chữ hiển thị (nhãn và giá trị nhật ký nằm ở ARB). Ngoại lệ có lý do: thông báo cho lập trình viên.
+  // Q61 lát 4: vai trò, khóa lại sau của khóa ghi chú và thông báo xung đột vai trò không còn chữ ở mô hình/tầng dữ liệu.
+  for (final path in ['lib/core/models/workspace_role.dart', 'lib/data/security/note_lock.dart', 'lib/data/repositories/members_repository.dart']) {
+    test('$path không còn chuỗi cứng', () => expect(hardcodedStrings(File(path).readAsStringSync()), isEmpty));
+  }
   // Q61 lát 2: mẫu ghi chú có sẵn lấy chữ từ ARB.
   test('lib/data/models/builtin_templates.dart không còn chuỗi cứng', () => expect(hardcodedStrings(File('lib/data/models/builtin_templates.dart').readAsStringSync()), isEmpty));
   const dataAllowed = {'setting_scopes.dart': 'thông báo ArgumentError cho lập trình viên (không hiện cho người dùng)'};

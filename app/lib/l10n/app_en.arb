@@ -3451,5 +3451,8 @@
   "tplMinNum": "1. ",
   "tplMinDecisions": "決定事項 · Decisions",
   "tplMinNext": "次回 · Next meeting",
-  "tplMinNextBody": "[日付]"
+  "tplMinNextBody": "[日付]",
+  "lockRelockImmediately": "Immediately",
+  "lockRelockOneMinute": "1 minute",
+  "lockRelockFiveMinutes": "5 minutes"
 }

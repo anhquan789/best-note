@@ -1,4 +1,8 @@
+import 'dart:ui' show Locale;
+
+import '../core/models/workspace_role.dart';
 import '../data/errors/err_code.dart';
+import 'role_l10n.dart';
 import 'app_localizations.dart';
 
 /// Thông báo lỗi của tầng dữ liệu (`*Exception.message`) là tiếng Việt lấy từ ARB theo [ErrCode]; nơi hiển thị gọi `context.l10n.errMsg(...)`
@@ -8,7 +12,12 @@ extension ErrorL10n on AppLocalizations {
     final code = _byViText[message];
     if (code != null) return errText(code);
     final m = _roleChanged.firstMatch(message);
-    if (m != null) return errRoleChangedElsewhere(m.group(1)!, m.group(2)!);
+    if (m != null) {
+      // Tên vai trò trong câu là tiếng Việt: đổi sang vai trò theo ngôn ngữ đang chọn.
+      final vi = lookupAppLocalizations(const Locale('vi'));
+      final role = WorkspaceRole.values.where((r) => vi.roleName(r) == m.group(2)).firstOrNull;
+      return errRoleChangedElsewhere(m.group(1)!, role == null ? m.group(2)! : roleName(role));
+    }
     return message;
   }
 

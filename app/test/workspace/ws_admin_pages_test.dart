@@ -213,12 +213,12 @@ void main() {
   group('SCR-WS-ROLES', () {
     testWidgets('mặc định chọn vai trò của mình; chọn vai trò khác đổi ô Có/Không', (tester) async {
       await pump(tester, start: '/settings/members/roles', role: WorkspaceRole.viewer);
-      expect(find.text(WorkspaceRole.viewer.description), findsOneWidget);
+      expect(find.text('Chỉ đọc.'), findsOneWidget);
       expect(find.descendant(of: find.byKey(const Key('perm-edit')), matching: find.text(vi.wsAdminNo)), findsOneWidget);
       await tester.tap(find.byKey(const Key('role-editor')));
       await tester.pump();
       expect(find.descendant(of: find.byKey(const Key('perm-edit')), matching: find.text(vi.wsAdminYes)), findsOneWidget);
-      expect(find.text(WorkspaceRole.editor.description), findsOneWidget);
+      expect(find.text('Tạo, sửa, xóa ghi chú, sự kiện và công việc.'), findsOneWidget);
     });
     testWidgets('quản trị viên: dòng quản lý thành viên "có điều kiện", chạm để xem điều kiện', (tester) async {
       await pump(tester, start: '/settings/members/roles');
@@ -320,7 +320,7 @@ void main() {
     testWidgets('đổi vai trò xong có thể hoàn tác', (tester) async {
       final c = await pump(tester, start: '/settings/members/u3');
       await tapKey(tester, 'change-role');
-      await tester.tap(find.text(WorkspaceRole.viewer.label).last);
+      await tester.tap(find.text('Người xem').last);
       await tester.pump();
       await tester.tap(find.text('Lưu vai trò'));
       await settle(tester);
