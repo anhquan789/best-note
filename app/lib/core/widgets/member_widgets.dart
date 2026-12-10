@@ -25,7 +25,7 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-        child: Semantics(header: true, child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, 12, w: FontWeight.w800, ls: .6))),
+        child: Semantics(header: true, child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6))),
       );
 }
 
@@ -81,7 +81,7 @@ class RoleFilterChip extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: selected ? Border.all(color: t.primary) : null),
-          child: Center(widthFactor: 1, child: Text(label, style: ts(selected ? t.primary : t.ink, 14, w: FontWeight.w600))),
+          child: Center(widthFactor: 1, child: Text(label, style: ts(selected ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
         ),
       ),
     );
@@ -131,7 +131,7 @@ class RoleChip extends StatelessWidget {
       decoration: BoxDecoration(color: c.bg, borderRadius: BorderRadius.circular(999)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (role == WorkspaceRole.owner) ...[AppIcon.sm('crown', color: c.fg), const SizedBox(width: 4)],
-        Flexible(child: Text(context.l10n.roleName(role), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(c.fg, 14, w: FontWeight.w700))),
+        Flexible(child: Text(context.l10n.roleName(role), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(c.fg, AppTokens.tSm, w: FontWeight.w700))),
         if (onTap != null) ...[const SizedBox(width: 4), AppIcon.sm('chevron_d', color: c.fg)],
       ]),
     );
@@ -164,15 +164,15 @@ class MemberRow extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Flexible(child: Text(member.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3))),
+              Flexible(child: Text(member.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3))),
               if (isMe) Container(
                 margin: const EdgeInsets.only(left: 6),
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
                 decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(999)),
-                child: Text(context.l10n.membersPageMe, style: ts(t.primary, 12, w: FontWeight.w700)),
+                child: Text(context.l10n.membersPageMe, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700)),
               ),
             ]),
-            if (member.email != null) Text(member.email!, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.3)),
+            if (member.email != null) Text(member.email!, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
           ]),
         ),
         const SizedBox(width: 8),
@@ -206,8 +206,8 @@ class PendingList extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(items[i].email, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
-                    Text(context.l10n.membersPageSentText(now.difference(items[i].sentAt)), style: ts(t.ink3, 12, h: 1.3)),
+                    Text(items[i].email, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
+                    Text(context.l10n.membersPageSentText(now.difference(items[i].sentAt)), style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
                   ]),
                 ),
                 const SizedBox(width: 8),

@@ -63,7 +63,7 @@ class CalendarEventPage extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
           child: Row(children: [
             _IconBtn(icon: 'arrow_left', label: context.l10n.calBack, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
-            Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.calEventTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
+            Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.calEventTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w700)))),
             if (event != null) ...[
               if (ref.watch(shareAvailableProvider)) _IconBtn(icon: 'link', label: context.l10n.calShare, onTap: () => showShareEventSheet(context, eventId: event.id, eventTitle: event.title, occurrenceUtc: at, recurring: event.isOccurrence)),
               if (canEdit) _IconBtn(icon: 'edit', label: context.l10n.calEditTitle, onTap: () => context.push(eventPath(eventId, at: at, edit: true))),
@@ -211,9 +211,9 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
       child: Padding(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Semantics(header: true, child: Text(widget.event.isRecurring ? context.l10n.calDeleteRepeatTitle : context.l10n.calDeleteTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+          Semantics(header: true, child: Text(widget.event.isRecurring ? context.l10n.calDeleteRepeatTitle : context.l10n.calDeleteTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s2),
-          Text(widget.subtitle, style: ts(t.ink, 16, w: FontWeight.w700)),
+          Text(widget.subtitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
           if (!canEdit) ...[const SizedBox(height: AppTokens.s3), NoteBox(icon: 'lock', text: context.l10n.calDeleteViewOnly)],
           if (widget.event.isRecurring && canEdit) ...[
             const SizedBox(height: AppTokens.s3),
@@ -247,7 +247,7 @@ class _Impact extends StatelessWidget {
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       AppIcon.sm(icon, color: t.ink3),
       const SizedBox(width: AppTokens.s2),
-      Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4))),
+      Expanded(child: Text(text, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
     ]);
   }
 }
@@ -281,8 +281,8 @@ class _MoreMenu extends StatelessWidget {
       color: t.surface,
       onSelected: (v) => v == 'dup' ? onDuplicate() : onDelete(),
       itemBuilder: (_) => [
-        if (canEdit) PopupMenuItem(value: 'dup', height: AppTokens.touch, child: Row(children: [AppIcon('copy', color: t.ink), const SizedBox(width: AppTokens.s3), Text(context.l10n.calDuplicate, style: ts(t.ink, 16, w: FontWeight.w600))])),
-        if (canEdit) PopupMenuItem(value: 'del', height: AppTokens.touch, child: Row(children: [AppIcon('trash', color: t.danger), const SizedBox(width: AppTokens.s3), Text(context.l10n.calDeleteEvent, style: ts(t.danger, 16, w: FontWeight.w600))])),
+        if (canEdit) PopupMenuItem(value: 'dup', height: AppTokens.touch, child: Row(children: [AppIcon('copy', color: t.ink), const SizedBox(width: AppTokens.s3), Text(context.l10n.calDuplicate, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))])),
+        if (canEdit) PopupMenuItem(value: 'del', height: AppTokens.touch, child: Row(children: [AppIcon('trash', color: t.danger), const SizedBox(width: AppTokens.s3), Text(context.l10n.calDeleteEvent, style: ts(t.danger, AppTokens.tBody, w: FontWeight.w600))])),
       ],
       child: Semantics(label: context.l10n.calMore, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('more_v', color: t.ink)))),
     );
@@ -347,7 +347,7 @@ class _Body extends ConsumerWidget {
           child: Row(children: [
             SizedBox(width: AppTokens.touchMin, height: AppTokens.touchMin, child: CircularProgressIndicator(value: p, strokeWidth: 5, color: color, backgroundColor: t.surface3)),
             const SizedBox(width: AppTokens.s3),
-            Expanded(child: Text(text, style: ts(t.ink, 16, w: FontWeight.w700))),
+            Expanded(child: Text(text, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
           ]),
         );
       }
@@ -367,7 +367,7 @@ class _Body extends ConsumerWidget {
             const SizedBox(width: AppTokens.d14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Semantics(header: true, child: Text(event.title, style: ts(t.ink, 26, w: FontWeight.w800, h: 1.15))),
+                Semantics(header: true, child: Text(event.title, style: ts(t.ink, AppTokens.tHeadline, w: FontWeight.w800, h: 1.15))),
                 const SizedBox(height: AppTokens.s3),
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   if (event.allDay) _Badge(text: context.l10n.calAllDayLabel),
@@ -387,9 +387,9 @@ class _Body extends ConsumerWidget {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(dateText, style: ts(t.ink, 16, w: FontWeight.w600)),
-                if (range != null) Text.rich(TextSpan(children: [TextSpan(text: range, style: ts(t.ink, 16, w: FontWeight.w600)), TextSpan(text: ' ($duration)', style: ts(t.ink3, 14))])),
-                if (!event.allDay) Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: Text('${context.l10n.calYourTime}$tz', style: ts(t.ink3, 14))),
+                Text(dateText, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
+                if (range != null) Text.rich(TextSpan(children: [TextSpan(text: range, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)), TextSpan(text: ' ($duration)', style: ts(t.ink3, AppTokens.tSm))])),
+                if (!event.allDay) Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: Text('${context.l10n.calYourTime}$tz', style: ts(t.ink3, AppTokens.tSm))),
                 if (differentZone)
                   Container(
                     margin: const EdgeInsets.only(top: AppTokens.s2),
@@ -398,7 +398,7 @@ class _Body extends ConsumerWidget {
                     child: Row(children: [
                       AppIcon.sm('globe', color: t.info),
                       const SizedBox(width: AppTokens.s2),
-                      Expanded(child: Text('${context.l10n.calOriginalZone}${event.tz} · ${labels.hm(wallTime(event.startUtc!, event.tz!))} – ${labels.hm(wallTime(event.endUtc!, event.tz!))}', style: ts(t.info, 14, w: FontWeight.w600))),
+                      Expanded(child: Text('${context.l10n.calOriginalZone}${event.tz} · ${labels.hm(wallTime(event.startUtc!, event.tz!))} – ${labels.hm(wallTime(event.endUtc!, event.tz!))}', style: ts(t.info, AppTokens.tSm, w: FontWeight.w600))),
                     ]),
                   ),
                 if (!event.allDay && dayEvents.isNotEmpty)
@@ -431,7 +431,7 @@ class _Badge extends StatelessWidget {
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (dot != null) ...[Container(width: 8, height: 8, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)), const SizedBox(width: AppTokens.s1h)],
-        Text(text, style: ts(t.ink2, 12, w: FontWeight.w700)),
+        Text(text, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700)),
       ]),
     );
   }
@@ -494,7 +494,7 @@ class _Strip extends StatelessWidget {
           Builder(builder: (context) {
             final gone = scope != EditScope.thisOnly || i == 0;
             final day = occ[i].daySpan(tz).$1;
-            final style = ts(gone ? t.danger : t.ink, 12, w: FontWeight.w700, h: 1.2).copyWith(decoration: gone ? TextDecoration.lineThrough : null);
+            final style = ts(gone ? t.danger : t.ink, AppTokens.tXs, w: FontWeight.w700, h: 1.2).copyWith(decoration: gone ? TextDecoration.lineThrough : null);
             return Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
               margin: const EdgeInsets.only(right: AppTokens.s1h),
@@ -503,7 +503,7 @@ class _Strip extends StatelessWidget {
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Text(labels.dowShort(day.weekday), style: style), Text(labels.dayMonth(day), style: style)]),
             );
           }),
-        if (scope != EditScope.thisOnly) Text('…', style: ts(t.danger, 12, w: FontWeight.w700)),
+        if (scope != EditScope.thisOnly) Text('…', style: ts(t.danger, AppTokens.tXs, w: FontWeight.w700)),
       ]),
     );
   }
@@ -591,7 +591,7 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
               margin: const EdgeInsets.only(top: AppTokens.s4),
               padding: const EdgeInsets.all(AppTokens.s4),
               decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
-              child: Row(children: [AppIcon(icon, color: t.primary), const SizedBox(width: AppTokens.s3), Expanded(child: Text(label, style: ts(t.primary, 16, w: FontWeight.w700)))]),
+              child: Row(children: [AppIcon(icon, color: t.primary), const SizedBox(width: AppTokens.s3), Expanded(child: Text(label, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)))]),
             ),
           ),
         );
@@ -617,7 +617,7 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
             margin: const EdgeInsets.only(top: AppTokens.s4),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
-            child: Text(context.l10n.calNoNote, style: ts(t.ink3, 14)),
+            child: Text(context.l10n.calNoNote, style: ts(t.ink3, AppTokens.tSm)),
           ),
       ]);
     }
@@ -627,7 +627,7 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
       margin: const EdgeInsets.only(top: AppTokens.s4),
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
-      child: Text(context.l10n.calNoNote, style: ts(t.ink3, 14)),
+      child: Text(context.l10n.calNoNote, style: ts(t.ink3, AppTokens.tSm)),
     );
   }
 }

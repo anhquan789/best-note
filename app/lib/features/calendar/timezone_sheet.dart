@@ -70,8 +70,8 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
 
     Widget side(String caption, String time, {bool end = false}) => Expanded(
           child: Column(crossAxisAlignment: end ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [
-            Text(caption, style: ts(t.ink2, 12, w: FontWeight.w600), textAlign: end ? TextAlign.end : TextAlign.start),
-            Text(time, style: ts(t.ink, 22, w: FontWeight.w800)),
+            Text(caption, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w600), textAlign: end ? TextAlign.end : TextAlign.start),
+            Text(time, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
           ]),
         );
 
@@ -102,21 +102,21 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 6, children: [
-                    Text(_name(z), style: ts(t.ink, 16, w: FontWeight.w600)),
+                    Text(_name(z), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
                     if (observesDst(z.id, widget.atUtc.year))
                       Container(
                         key: Key('tz-dst-${z.id}'),
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
                         decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                        child: Text(context.l10n.calTzDst, style: ts(t.warn, 12, w: FontWeight.w700)),
+                        child: Text(context.l10n.calTzDst, style: ts(t.warn, AppTokens.tXs, w: FontWeight.w700)),
                       ),
                   ]),
-                  Text('${z.abbr} · ${utcOffsetLabel(z.id, widget.atUtc)}', style: ts(t.ink3, 12)),
+                  Text('${z.abbr} · ${utcOffsetLabel(z.id, widget.atUtc)}', style: ts(t.ink3, AppTokens.tXs)),
                 ]),
               ),
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text(_hm(z.id), style: ts(t.ink, 14, w: FontWeight.w700)),
-                Text(_dayNote(z.id), style: ts(t.ink3, 12)),
+                Text(_hm(z.id), style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
+                Text(_dayNote(z.id), style: ts(t.ink3, AppTokens.tXs)),
               ]),
             ]),
           ),
@@ -141,7 +141,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm('globe', color: t.info),
                 const SizedBox(width: AppTokens.s1h),
-                Text(context.l10n.tzDiff(diff), style: ts(t.info, 14, w: FontWeight.w700)),
+                Text(context.l10n.tzDiff(diff), style: ts(t.info, AppTokens.tSm, w: FontWeight.w700)),
               ]),
             ),
             side('${cur == null ? _tz : _name(cur)} · ${cur?.abbr ?? ''}', _hm(_tz), end: true),
@@ -151,7 +151,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
         SheetField(fieldKey: const Key('tz-search'), controller: _q, hint: context.l10n.calTzSearch, icon: 'search', label: context.l10n.calTzTitle, onChanged: (_) => setState(() {})),
         const SizedBox(height: AppTokens.s2),
         if (list.isEmpty)
-          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(context.l10n.calTzEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
+          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(context.l10n.calTzEmpty, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)))
         else
           for (final z in list) row(z),
       ]),

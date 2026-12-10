@@ -190,7 +190,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(AppTokens.s5, 0, AppTokens.s5, AppTokens.s1),
-                child: Text(context.l10n.calMonthHint, style: ts(t.ink3, 12)),
+                child: Text(context.l10n.calMonthHint, style: ts(t.ink3, AppTokens.tXs)),
               ),
               Expanded(
                 child: PageView.builder(
@@ -251,7 +251,7 @@ class _MonthPage extends StatelessWidget {
         Row(children: [
           if (showWeekNumbers) const SizedBox(width: AppTokens.s6),
           for (var i = 0; i < 7; i++)
-            Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s1h), child: Center(child: Text(labels.dowShort(weekdayOfColumn(i, firstDay: firstDay)), style: ts(t.ink3, 12, w: FontWeight.w700))))),
+            Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s1h), child: Center(child: Text(labels.dowShort(weekdayOfColumn(i, firstDay: firstDay)), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700))))),
         ]),
         Expanded(
           child: LayoutBuilder(builder: (context, c) {
@@ -271,7 +271,7 @@ class _MonthPage extends StatelessWidget {
                           child: Semantics(
                             label: context.l10n.calWeekNumber(isoWeekNumber(_thursdayOfRow(days, r, firstDay))),
                             excludeSemantics: true,
-                            child: Text('${isoWeekNumber(_thursdayOfRow(days, r, firstDay))}', key: Key('month-weeknum-$r'), style: ts(t.ink3, 10, w: FontWeight.w700)),
+                            child: Text('${isoWeekNumber(_thursdayOfRow(days, r, firstDay))}', key: Key('month-weeknum-$r'), style: ts(t.ink3, AppTokens.tFine, w: FontWeight.w700)),
                           ),
                         ),
                       ),
@@ -299,7 +299,7 @@ class _MonthPage extends StatelessWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               AppIcon.sm('cloud_off', color: t.ink3),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: Text(context.l10n.calRangeNotLoaded, style: ts(t.ink3, 12, h: 1.4))),
+              Expanded(child: Text(context.l10n.calRangeNotLoaded, style: ts(t.ink3, AppTokens.tXs, h: 1.4))),
             ]),
           ),
       ]),
@@ -348,13 +348,13 @@ class _DayCell extends StatelessWidget {
               height: 28,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: isToday ? t.primary : Colors.transparent, shape: BoxShape.circle),
-              child: Text('${day.day}', style: ts(isToday ? t.primaryInk : (out || far ? t.ink3 : t.ink), 14, w: isToday ? FontWeight.w800 : FontWeight.w600, h: 1)),
+              child: Text('${day.day}', style: ts(isToday ? t.primaryInk : (out || far ? t.ink3 : t.ink), AppTokens.tSm, w: isToday ? FontWeight.w800 : FontWeight.w600, h: 1)),
             ),
             const SizedBox(height: AppTokens.s1),
             Wrap(alignment: WrapAlignment.center, spacing: 2, runSpacing: 2, children: [
               for (final e in events.take(3)) Container(width: 6, height: 6, decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], shape: BoxShape.circle)),
             ]),
-            if (n > 3) Text('+${n - 3}', style: ts(t.ink3, 10, w: FontWeight.w700, h: 1.1)),
+            if (n > 3) Text('+${n - 3}', style: ts(t.ink3, AppTokens.tFine, w: FontWeight.w700, h: 1.1)),
           ])),
         ),
       ),
@@ -388,11 +388,11 @@ class _Drawer extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s2, 0),
           child: Row(children: [
-            Expanded(child: Text('${labels.dayLabel(day)} · $count', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3))),
+            Expanded(child: Text('${labels.dayLabel(day)} · $count', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3))),
             Semantics(
               button: true,
               label: context.l10n.calOpenDay,
-              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOpenDay, child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Text(context.l10n.calOpenDay, style: ts(t.primary, 14, w: FontWeight.w700))))),
+              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOpenDay, child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Text(context.l10n.calOpenDay, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))))),
             ),
             if (canEdit)
               Semantics(
@@ -407,7 +407,7 @@ class _Drawer extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
                         decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('plus', color: t.primary), const SizedBox(width: AppTokens.s1), Text(context.l10n.dayAdd, style: ts(t.primary, 14, w: FontWeight.w700))]),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('plus', color: t.primary), const SizedBox(width: AppTokens.s1), Text(context.l10n.dayAdd, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))]),
                       ),
                     ),
                   ),
@@ -419,11 +419,11 @@ class _Drawer extends StatelessWidget {
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s3),
             child: !loaded
-                ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [AppIcon.sm('cloud_off', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.calNoDataDay, style: ts(t.ink3, 14, h: 1.4)))])
+                ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [AppIcon.sm('cloud_off', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.calNoDataDay, style: ts(t.ink3, AppTokens.tSm, h: 1.4)))])
                 : events.isEmpty
                     ? Padding(
                         padding: const EdgeInsets.symmetric(vertical: AppTokens.s3),
-                        child: Text(calendarEmpty ? context.l10n.calEmptyAdd : context.l10n.calDayEmptyShort, textAlign: TextAlign.center, style: ts(t.ink3, 14, h: 1.4)),
+                        child: Text(calendarEmpty ? context.l10n.calEmptyAdd : context.l10n.calDayEmptyShort, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
                       )
                     : Column(children: [
                         for (final e in events)
@@ -442,8 +442,8 @@ class _Drawer extends StatelessWidget {
                                     const SizedBox(width: AppTokens.s3),
                                     Expanded(
                                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                        Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.3)),
-                                        Text(e.allDay ? context.l10n.calAllDay : '${labels.hm(e.startIn(tz))} – ${labels.hm(e.endIn(tz))}', style: ts(t.ink3, 12)),
+                                        Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3)),
+                                        Text(e.allDay ? context.l10n.calAllDay : '${labels.hm(e.startIn(tz))} – ${labels.hm(e.endIn(tz))}', style: ts(t.ink3, AppTokens.tXs)),
                                       ]),
                                     ),
                                   ]),

@@ -156,7 +156,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text(context.l10n.tagsTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.tagsTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
             ]),
           ),
           if (offline) _Banner(icon: 'cloud_off', text: context.l10n.tagsOffline, warn: true),
@@ -178,8 +178,8 @@ class _TagsPageState extends ConsumerState<TagsPage> {
                           autocorrect: false,
                           textInputAction: TextInputAction.done,
                           onSubmitted: (_) => canCreate ? _create(_q.text) : null,
-                          style: ts(t.ink, 16),
-                          decoration: InputDecoration.collapsed(hintText: context.l10n.tagsSearchHint, hintStyle: ts(t.ink3, 16)),
+                          style: ts(t.ink, AppTokens.tBody),
+                          decoration: InputDecoration.collapsed(hintText: context.l10n.tagsSearchHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
                         ),
                       ),
                     ]),
@@ -228,7 +228,7 @@ class _Banner extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm(icon, color: fg),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
+        Expanded(child: Text(text, style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -331,11 +331,11 @@ class _TagRow extends StatelessWidget {
                   child: Row(children: [
                     Container(width: 16, height: 16, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
                     const SizedBox(width: AppTokens.s3),
-                    Expanded(child: Text('#${tag.name}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700))),
+                    Expanded(child: Text('#${tag.name}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
                       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                      child: Text('${tag.count}', style: ts(t.ink2, 12, w: FontWeight.w700)),
+                      child: Text('${tag.count}', style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700)),
                     ),
                     const SizedBox(width: AppTokens.s2),
                     AnimatedRotation(turns: open ? .25 : 0, duration: context.motion.base, curve: AppMotion.standard, child: AppIcon.sm('chevron_r', color: t.ink3)),
@@ -372,13 +372,13 @@ class _TagRow extends StatelessWidget {
                       child: Row(children: [
                         Container(width: 4, height: 20, decoration: BoxDecoration(color: palette[n.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
                         const SizedBox(width: AppTokens.s3),
-                        Expanded(child: Text(n.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16))),
+                        Expanded(child: Text(n.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody))),
                         const SizedBox(width: AppTokens.s2),
-                        Text(context.l10n.noteTimeText(n.time), style: ts(t.ink3, 12)),
+                        Text(context.l10n.noteTimeText(n.time), style: ts(t.ink3, AppTokens.tXs)),
                       ]),
                     ),
                   if (more > 0)
-                    ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch), child: Align(alignment: Alignment.centerLeft, child: Text(context.l10n.tagsMore(more), style: ts(t.ink3, 12)))),
+                    ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch), child: Align(alignment: Alignment.centerLeft, child: Text(context.l10n.tagsMore(more), style: ts(t.ink3, AppTokens.tXs)))),
                   Semantics(
                     button: true,
                     label: context.l10n.tagsFilterBy(tag.name),
@@ -390,7 +390,7 @@ class _TagRow extends StatelessWidget {
                         child: Row(children: [
                           AppIcon.sm('filter', color: t.primary),
                           const SizedBox(width: AppTokens.s2),
-                          Expanded(child: Text(context.l10n.tagsFilterBy(tag.name), style: ts(t.primary, 16, w: FontWeight.w700))),
+                          Expanded(child: Text(context.l10n.tagsFilterBy(tag.name), style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700))),
                         ]),
                       ),
                     ),
@@ -428,7 +428,7 @@ class _CloudView extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s2),
                       decoration: BoxDecoration(color: palette[g.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                      child: Text('#${g.name} ${g.count}', style: ts(t.onColor, 14 * (.9 + .55 * g.count / mx), w: FontWeight.w700)),
+                      child: Text('#${g.name} ${g.count}', style: ts(t.onColor, AppTokens.tSm * (.9 + .55 * g.count / mx), w: FontWeight.w700)),
                     ),
                   ),
                 ),
@@ -436,7 +436,7 @@ class _CloudView extends StatelessWidget {
             ),
         ]),
         const SizedBox(height: AppTokens.s4),
-        Text(context.l10n.tagsCloudHint, textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+        Text(context.l10n.tagsCloudHint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs)),
       ]),
     );
   }
@@ -488,18 +488,18 @@ class _TagFormState extends State<_TagForm> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
             const SizedBox(height: AppTokens.s3),
-            Text(context.l10n.tagsEditTitle, style: ts(t.ink, 22, w: FontWeight.w800)),
+            Text(context.l10n.tagsEditTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s4),
-            Text(context.l10n.tagsNameLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
+            Text(context.l10n.tagsNameLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               alignment: Alignment.centerLeft,
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: 1.5)),
-              child: TextField(controller: _ctrl, autocorrect: false, onChanged: (_) => setState(() {}), style: ts(t.ink, 16), decoration: const InputDecoration.collapsed(hintText: '')),
+              child: TextField(controller: _ctrl, autocorrect: false, onChanged: (_) => setState(() {}), style: ts(t.ink, AppTokens.tBody), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
-            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, 12))),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, AppTokens.tXs))),
             if (_conflict != null) ...[
               const SizedBox(height: AppTokens.s2),
               PillButton(
@@ -510,7 +510,7 @@ class _TagFormState extends State<_TagForm> {
               ),
             ],
             const SizedBox(height: AppTokens.s4),
-            Text(context.l10n.tagsColorLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
+            Text(context.l10n.tagsColorLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (var i = 0; i < palette.length; i++)
@@ -537,7 +537,7 @@ class _TagFormState extends State<_TagForm> {
             ]),
             const SizedBox(height: AppTokens.s4),
             Row(children: [
-              Text(context.l10n.tagsPreview, style: ts(t.ink3, 12)),
+              Text(context.l10n.tagsPreview, style: ts(t.ink3, AppTokens.tXs)),
               const SizedBox(width: AppTokens.s3),
               Flexible(
                 child: Container(
@@ -545,7 +545,7 @@ class _TagFormState extends State<_TagForm> {
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s1h),
                   decoration: BoxDecoration(color: palette[_color], borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Text(name.isEmpty ? '…' : '#$name', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.onColor, 14, w: FontWeight.w700)),
+                  child: Text(name.isEmpty ? '…' : '#$name', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w700)),
                 ),
               ),
             ]),
@@ -575,9 +575,9 @@ class _ConfirmMerge extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(context.l10n.tagsMergeTitle(from.name, into.name), style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          Text(context.l10n.tagsMergeTitle(from.name, into.name), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s2),
-          Text(context.l10n.tagsMergeText(from.count, from.name, into.name), style: ts(t.ink2, 16, h: 1.5)),
+          Text(context.l10n.tagsMergeText(from.count, from.name, into.name), style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           const SizedBox(height: AppTokens.s5),
           PillButton(label: context.l10n.tagsMergeAction, onTap: () => Navigator.of(context).pop(true)),
           const SizedBox(height: AppTokens.s2),
@@ -601,9 +601,9 @@ class _ConfirmDelete extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(context.l10n.tagsDeleteTitle(tag.name), style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          Text(context.l10n.tagsDeleteTitle(tag.name), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s2),
-          Text(context.l10n.tagsDeleteText(tag.count), style: ts(t.ink2, 16, h: 1.5)),
+          Text(context.l10n.tagsDeleteText(tag.count), style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           const SizedBox(height: AppTokens.s5),
           PillButton(label: context.l10n.tagsDeleteTag, kind: BtnKind.danger, onTap: () => Navigator.of(context).pop(true)),
           const SizedBox(height: AppTokens.s2),

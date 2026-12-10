@@ -31,9 +31,9 @@ class CalendarHeader extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(AppTokens.s1h, AppTokens.s1h, AppTokens.s3, AppTokens.s1h),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[0], borderRadius: BorderRadius.circular(AppTokens.d10)), child: Text('H', style: ts(t.onColor, 14, w: FontWeight.w800, h: 1))),
+                Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[0], borderRadius: BorderRadius.circular(AppTokens.d10)), child: Text('H', style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800, h: 1))),
                 const SizedBox(width: AppTokens.s2),
-                Flexible(child: Text('Studio Hoa Mai', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600))),
+                Flexible(child: Text('Studio Hoa Mai', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
                 const SizedBox(width: AppTokens.s2),
                 AppIcon.sm('chevron_d', color: t.ink),
               ]),
@@ -45,7 +45,7 @@ class CalendarHeader extends StatelessWidget {
             margin: const EdgeInsets.only(left: AppTokens.s2),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
             decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('info', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(context.l10n.calViewOnlyBadge, style: ts(t.ink2, 12, w: FontWeight.w700))]),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('info', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(context.l10n.calViewOnlyBadge, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700))]),
           ),
         const SizedBox(width: AppTokens.s1),
         icon('search', context.l10n.calSearch, onSearch),
@@ -69,14 +69,14 @@ class CalendarOfflineBanner extends StatelessWidget {
       child: Row(children: [
         AppIcon.sm('cloud_off', color: t.warn),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(context.l10n.calOfflineViewable, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+        Expanded(child: Text(context.l10n.calOfflineViewable, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
         Semantics(
           button: true,
           label: context.l10n.calDetails,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onDetails,
-            child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44, minWidth: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3), child: Center(child: Text(context.l10n.calDetails, style: ts(t.warn, 14, w: FontWeight.w800))))),
+            child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44, minWidth: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3), child: Center(child: Text(context.l10n.calDetails, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w800))))),
           ),
         ),
       ]),
@@ -101,7 +101,7 @@ class CalendarTitleRow extends StatelessWidget {
           label: label,
           child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: t.ink)))),
         );
-    final titleStyle = ts(t.ink, 22, w: FontWeight.w800, h: 1.25);
+    final titleStyle = ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25);
     final today = Semantics(
       button: true,
       label: context.l10n.dayToday,
@@ -114,7 +114,7 @@ class CalendarTitleRow extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
               decoration: BoxDecoration(color: calm ? t.surface2 : t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-              child: Text(context.l10n.dayToday, style: ts(calm ? t.ink3 : t.primary, 14, w: FontWeight.w700)),
+              child: Text(context.l10n.dayToday, style: ts(calm ? t.ink3 : t.primary, AppTokens.tSm, w: FontWeight.w700)),
             ),
           ),
         ),
@@ -128,7 +128,7 @@ class CalendarTitleRow extends StatelessWidget {
       child: LayoutBuilder(builder: (context, c) {
         final scaler = MediaQuery.textScalerOf(context);
         final titleW = (TextPainter(text: TextSpan(text: title, style: titleStyle), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout()).width;
-        final todayW = (TextPainter(text: TextSpan(text: context.l10n.dayToday, style: ts(t.ink, 14, w: FontWeight.w700)), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout()).width + 24;
+        final todayW = (TextPainter(text: TextSpan(text: context.l10n.dayToday, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout()).width + 24;
         final navW = (showArrows ? AppTokens.touch * 2 : 0) + todayW;
         if (titleW + navW <= c.maxWidth) {
           return Row(children: [Expanded(child: titleText), nav]);
@@ -174,7 +174,7 @@ class CalendarSwitch extends StatelessWidget {
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.sHalf),
                   decoration: i == active ? BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), boxShadow: t.elev1) : null,
-                  child: Text(labels[i], textAlign: TextAlign.center, style: ts(i == active ? t.ink : t.ink2, 14, w: FontWeight.w600, h: 1.15)),
+                  child: Text(labels[i], textAlign: TextAlign.center, style: ts(i == active ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w600, h: 1.15)),
                 ),
               ),
             ),

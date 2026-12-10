@@ -163,7 +163,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     AppIcon('user_plus', color: t.primaryInk),
                     const SizedBox(width: AppTokens.s2),
-                    Text(context.l10n.membersPageInvite, style: ts(t.primaryInk, 16, w: FontWeight.w700)),
+                    Text(context.l10n.membersPageInvite, style: ts(t.primaryInk, AppTokens.tBody, w: FontWeight.w700)),
                   ]),
                 ),
               ),
@@ -184,7 +184,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
                   child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Semantics(header: true, child: Text(context.l10n.membersPageTitle, style: ts(t.ink, 18, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.membersPageTitle, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800)))),
               Semantics(
                 button: true,
                 label: context.l10n.membersPageRolesTooltip,
@@ -206,7 +206,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
               child: Row(children: [
                 AppIcon.sm('search', color: t.ink3),
                 const SizedBox(width: AppTokens.s2),
-                Expanded(child: TextField(controller: _q, style: ts(t.ink, 16), decoration: InputDecoration.collapsed(hintText: role.canAdmin ? context.l10n.membersPageSearchHint : context.l10n.membersPageSearchHintName, hintStyle: ts(t.ink3, 16)))),
+                Expanded(child: TextField(controller: _q, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: role.canAdmin ? context.l10n.membersPageSearchHint : context.l10n.membersPageSearchHintName, hintStyle: ts(t.ink3, AppTokens.tBody)))),
               ]),
             ),
           ),

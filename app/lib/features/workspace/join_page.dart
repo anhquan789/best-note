@@ -249,7 +249,7 @@ class _JoinViewState extends State<JoinView> {
             const SizedBox(height: AppTokens.s3),
             PillButton(label: context.l10n.wsfContinueApple, kind: BtnKind.outline, onTap: widget.onLogin),
             const SizedBox(height: AppTokens.s3),
-            Text(context.l10n.wsfAfterLogin, textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+            Text(context.l10n.wsfAfterLogin, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)),
           ] else ...[
             if (_failure != null) ...[NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!), const SizedBox(height: AppTokens.s3)],
             SlideToJoin(
@@ -258,7 +258,7 @@ class _JoinViewState extends State<JoinView> {
               onComplete: _join,
             ),
             const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.wsfSlideAltHint, textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+            Text(context.l10n.wsfSlideAltHint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs)),
           ],
         ]);
     }
@@ -268,7 +268,7 @@ class _JoinViewState extends State<JoinView> {
     Widget chip(String s, bool on) => Container(
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.s1),
           decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-          child: Text(s, style: ts(on ? t.primary : t.ink3, 12, w: FontWeight.w700)),
+          child: Text(s, style: ts(on ? t.primary : t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         );
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTokens.s4),
@@ -310,11 +310,11 @@ class _Ticket extends StatelessWidget {
           child: Column(children: [
             WorkspaceTile(name: invite.workspaceName, colorIndex: invite.colorIndex, size: 84),
             const SizedBox(height: AppTokens.s3),
-            Text(invite.workspaceName, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
+            Text(invite.workspaceName, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
             const SizedBox(height: AppTokens.s3),
-            Text(context.l10n.wsfInvitedYou(invite.inviterName), textAlign: TextAlign.center, style: ts(t.ink2, 14)),
+            Text(context.l10n.wsfInvitedYou(invite.inviterName), textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm)),
             const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.wsfMemberCount(invite.memberCount), style: ts(t.ink3, 12)),
+            Text(context.l10n.wsfMemberCount(invite.memberCount), style: ts(t.ink3, AppTokens.tXs)),
           ]),
         ),
         Container(
@@ -331,11 +331,11 @@ class _Ticket extends StatelessWidget {
           padding: const EdgeInsets.all(AppTokens.s5),
           decoration: BoxDecoration(color: t.surface, borderRadius: const BorderRadius.vertical(bottom: Radius.circular(AppTokens.rXl))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(context.l10n.wsfJoinAsRole, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)),
+            Text(context.l10n.wsfJoinAsRole, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .7)),
             const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.roleName(invite.role), style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
+            Text(context.l10n.roleName(invite.role), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
             const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.roleDescription(invite.role), style: ts(t.ink2, 14)),
+            Text(context.l10n.roleDescription(invite.role), style: ts(t.ink2, AppTokens.tSm)),
             const SizedBox(height: AppTokens.s2),
             for (final s in yes) _pt(t, 'check', s, t.success, t.ink),
             for (final s in no) _pt(t, 'lock', s, t.ink3, t.ink3),
@@ -343,7 +343,7 @@ class _Ticket extends StatelessWidget {
             Row(children: [
               AppIcon.sm('clock', color: t.ink3),
               const SizedBox(width: AppTokens.s1h),
-              Expanded(child: Text(context.l10n.wsfLinkValid6, style: ts(t.ink3, 12))),
+              Expanded(child: Text(context.l10n.wsfLinkValid6, style: ts(t.ink3, AppTokens.tXs))),
             ]),
           ]),
         ),
@@ -356,7 +356,7 @@ class _Ticket extends StatelessWidget {
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(padding: const EdgeInsets.only(top: AppTokens.dPx), child: AppIcon.sm(icon, color: ic)),
           const SizedBox(width: AppTokens.s2),
-          Expanded(child: Text(s, style: ts(tx, 14))),
+          Expanded(child: Text(s, style: ts(tx, AppTokens.tSm))),
         ]),
       );
 }
@@ -409,7 +409,7 @@ class _SlideToJoinState extends State<SlideToJoin> {
                 child: Center(
                   child: Opacity(
                     opacity: 1 - (_x / (max * .6)).clamp(0, 1),
-                    child: Text(widget.label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink2, 14, w: FontWeight.w700)),
+                    child: Text(widget.label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
                   ),
                 ),
               ),

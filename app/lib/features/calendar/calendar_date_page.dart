@@ -74,7 +74,7 @@ class _DateViewState extends ConsumerState<_DateView> {
       position: RelativeRect.fromLTRB(100, 110, 8, 0),
       items: [
         for (final (id, icon, label) in [('month', 'grid', context.l10n.dayMonthView), ('list', 'list', context.l10n.dayListView)])
-          PopupMenuItem<String>(value: id, height: AppTokens.touch, child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: ts(t.ink, 16, w: FontWeight.w600))])),
+          PopupMenuItem<String>(value: id, height: AppTokens.touch, child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))])),
       ],
     );
     if (!mounted || choice == null) return;
@@ -89,7 +89,7 @@ class _DateViewState extends ConsumerState<_DateView> {
       position: RelativeRect.fromLTRB(100, 560, 16, 0),
       items: [
         for (final (id, icon, label) in [('event', 'calendar', context.l10n.dayNewEvent), ('daily', 'note', context.l10n.dayDailyNote), ('task', 'user_plus', context.l10n.dayNewTask)])
-          PopupMenuItem<String>(value: id, height: AppTokens.touch, child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: ts(t.ink, 16, w: FontWeight.w600))])),
+          PopupMenuItem<String>(value: id, height: AppTokens.touch, child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))])),
       ],
     );
     if (!mounted || choice == null) return;
@@ -153,7 +153,7 @@ class _DateViewState extends ConsumerState<_DateView> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
-                    child: Semantics(header: true, child: Text('${labels.dayLabel(_day)}${isToday ? ' · ${context.l10n.dayToday}' : ''}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.2))),
+                    child: Semantics(header: true, child: Text('${labels.dayLabel(_day)}${isToday ? ' · ${context.l10n.dayToday}' : ''}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.2))),
                   ),
                 ),
                 _IconButton(icon: 'chevron_l', label: context.l10n.dayPrevDay, onTap: () => _shift(-1)),
@@ -168,7 +168,7 @@ class _DateViewState extends ConsumerState<_DateView> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s2, AppTokens.s1),
                 child: Row(children: [
-                  Expanded(child: Text(context.l10n.daySummary(events.length, open, dayTasks.length), style: ts(t.ink2, 14, w: FontWeight.w600))),
+                  Expanded(child: Text(context.l10n.daySummary(events.length, open, dayTasks.length), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))),
                   if (!isToday) PillButton(label: context.l10n.dayToday, kind: BtnKind.tonal, leading: 'calendar', expand: false, onTap: () => setState(() => _day = today)),
                 ]),
               ),
@@ -245,9 +245,9 @@ class _Week extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(horizontal: AppTokens.sHalf),
                     decoration: BoxDecoration(color: isSel ? t.primarySoft : null, borderRadius: BorderRadius.circular(AppTokens.rLg)),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(isSel ? t.primary : t.ink3, 12, w: FontWeight.w700)),
+                      Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(isSel ? t.primary : t.ink3, AppTokens.tXs, w: FontWeight.w700)),
                       const SizedBox(height: AppTokens.sHalf),
-                      Container(width: 34, height: 34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : (isSel ? t.primary : null), shape: BoxShape.circle), child: Text('${d.day}', style: ts(isToday ? t.ink : (isSel ? t.primaryInk : t.ink), 16, w: FontWeight.w800, h: 1))),
+                      Container(width: 34, height: 34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : (isSel ? t.primary : null), shape: BoxShape.circle), child: Text('${d.day}', style: ts(isToday ? t.ink : (isSel ? t.primaryInk : t.ink), AppTokens.tBody, w: FontWeight.w800, h: 1))),
                       const SizedBox(height: AppTokens.sHalf),
                       SizedBox(
                         height: AppTokens.s1h,
@@ -285,7 +285,7 @@ class _SectionHeader extends StatelessWidget {
     final t = context.tokens;
     return Padding(
       padding: const EdgeInsets.only(top: AppTokens.s4, bottom: AppTokens.s2),
-      child: Row(children: [Expanded(child: Semantics(header: true, child: Text(title, style: ts(t.ink, 18, w: FontWeight.w800)))), ?trailing]),
+      child: Row(children: [Expanded(child: Semantics(header: true, child: Text(title, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800)))), ?trailing]),
     );
   }
 }
@@ -335,7 +335,7 @@ class _Main extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: AppTokens.s2),
           child: ExcludeSemantics(
             child: Row(children: [
-              SizedBox(width: AppTokens.d52, child: Text(labels.hm(DateTime(2000, 1, 1, nowMinutes ~/ 60, nowMinutes % 60)), textAlign: TextAlign.right, style: ts(t.danger, 12, w: FontWeight.w700))),
+              SizedBox(width: AppTokens.d52, child: Text(labels.hm(DateTime(2000, 1, 1, nowMinutes ~/ 60, nowMinutes % 60)), textAlign: TextAlign.right, style: ts(t.danger, AppTokens.tXs, w: FontWeight.w700))),
               const SizedBox(width: AppTokens.s2),
               Container(width: 10, height: 10, decoration: BoxDecoration(color: t.danger, shape: BoxShape.circle)),
               Expanded(child: Container(height: 2, color: t.danger)),
@@ -350,7 +350,7 @@ class _Main extends ConsumerWidget {
       rows.add(Padding(
         padding: const EdgeInsets.only(bottom: AppTokens.s2),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SizedBox(width: AppTokens.d52, child: Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)), textAlign: TextAlign.right, style: ts(t.ink3, 12, w: FontWeight.w700)))),
+          SizedBox(width: AppTokens.d52, child: Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)), textAlign: TextAlign.right, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)))),
           const SizedBox(width: AppTokens.s2),
           Expanded(child: w),
         ]),
@@ -364,7 +364,7 @@ class _Main extends ConsumerWidget {
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('users', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(context.l10n.dayShared, style: ts(t.ink2, 12, w: FontWeight.w700))]),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('users', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(context.l10n.dayShared, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700))]),
         ),
       ),
       // TODO(M4): ghi chú hằng ngày thật; hiện luôn là trạng thái "chưa có".
@@ -378,11 +378,11 @@ class _Main extends ConsumerWidget {
             constraints: const BoxConstraints(minHeight: 64),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: 1.5)),
-            child: Row(children: [AppIcon('plus', color: t.ink3), const SizedBox(width: AppTokens.s3), Expanded(child: Text(context.l10n.dayDailyNone(labels.dayMonth(day)), style: ts(t.ink3, 16, w: FontWeight.w700)))]),
+            child: Row(children: [AppIcon('plus', color: t.ink3), const SizedBox(width: AppTokens.s3), Expanded(child: Text(context.l10n.dayDailyNone(labels.dayMonth(day)), style: ts(t.ink3, AppTokens.tBody, w: FontWeight.w700)))]),
           ),
         ),
       ),
-      _SectionHeader(title: context.l10n.dayTasksDue, trailing: Text('$doneCount/${dayTasks.length}', style: ts(t.ink3, 14, w: FontWeight.w700))),
+      _SectionHeader(title: context.l10n.dayTasksDue, trailing: Text('$doneCount/${dayTasks.length}', style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700))),
       if (tasks.hasError && !tasks.hasValue)
         StateBlock(
           art: const ToneArt(icon: 'alert', tone: NoteTone.danger, size: 72),
@@ -395,12 +395,12 @@ class _Main extends ConsumerWidget {
       else
         paper([
           if (overdue.isNotEmpty) ...[
-            Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.dayOverdue.toUpperCase(), style: ts(t.danger, 12, w: FontWeight.w800))),
+            Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.dayOverdue.toUpperCase(), style: ts(t.danger, AppTokens.tXs, w: FontWeight.w800))),
             for (final x in overdue) TaskLine(task: x, labels: labels, canEdit: canEdit, overdue: true),
-            if (overdueTotal > overdue.length) Padding(padding: const EdgeInsets.only(left: AppTokens.s3, bottom: AppTokens.s2), child: Text(context.l10n.dayOverdueMore(overdueTotal - overdue.length), style: ts(t.danger, 12))),
+            if (overdueTotal > overdue.length) Padding(padding: const EdgeInsets.only(left: AppTokens.s3, bottom: AppTokens.s2), child: Text(context.l10n.dayOverdueMore(overdueTotal - overdue.length), style: ts(t.danger, AppTokens.tXs))),
           ],
           if (dayTasks.isEmpty && overdue.isEmpty)
-            Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Column(children: [AppIcon('check', size: 32, color: t.ink3), const SizedBox(height: AppTokens.s2), Text(context.l10n.dayNoTasks, textAlign: TextAlign.center, style: ts(t.ink3, 14))])),
+            Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Column(children: [AppIcon('check', size: 32, color: t.ink3), const SizedBox(height: AppTokens.s2), Text(context.l10n.dayNoTasks, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm))])),
           for (final x in untimed) TaskLine(task: x, labels: labels, canEdit: canEdit),
         ]),
       _SectionHeader(title: context.l10n.dayEvents),
@@ -419,14 +419,14 @@ class _Main extends ConsumerWidget {
                     constraints: const BoxConstraints(minHeight: 44),
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                     decoration: BoxDecoration(color: Color.alphaBlend(palette[e.colorIndex % palette.length].withValues(alpha: .22), t.surface), borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [Text('${context.l10n.dayAllDay} · ', style: ts(t.ink3, 12, w: FontWeight.w700)), Flexible(child: Text(e.title, style: ts(t.ink, 14, w: FontWeight.w700)))]),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [Text('${context.l10n.dayAllDay} · ', style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)), Flexible(child: Text(e.title, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)))]),
                   ),
                 ),
               ),
           ]),
         ),
       if (events.isEmpty && timed.isEmpty)
-        Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(context.l10n.dayNoEvents, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
+        Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(context.l10n.dayNoEvents, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)))
       else
         ...rows,
     ]);
@@ -473,15 +473,15 @@ class _TimelineEvent extends StatelessWidget {
                 const SizedBox(width: AppTokens.s2h),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(e.title, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
+                    Text(e.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
                     const SizedBox(height: AppTokens.sHalf),
                     Wrap(spacing: 6, children: [
-                      Text(range, style: ts(t.ink2, 12)),
+                      Text(range, style: ts(t.ink2, AppTokens.tXs)),
                       if (live)
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
                           decoration: BoxDecoration(color: t.danger, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                          child: Text(context.l10n.dayLive, style: ts(t.onColor, 12, w: FontWeight.w800)),
+                          child: Text(context.l10n.dayLive, style: ts(t.onColor, AppTokens.tXs, w: FontWeight.w800)),
                         ),
                     ]),
                   ]),

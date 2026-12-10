@@ -161,7 +161,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm(icon, color: parsed ? t.primary : t.ink2),
                 const SizedBox(width: AppTokens.s1h),
-                Flexible(child: Text(text, style: ts(parsed ? t.primary : t.ink, 14, w: FontWeight.w600))),
+                Flexible(child: Text(text, style: ts(parsed ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
               ]),
             ),
           ),
@@ -174,17 +174,17 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
           const SizedBox(height: AppTokens.s3),
-          Text(context.l10n.calQuickTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
+          Text(context.l10n.calQuickTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s3),
           if (offline) ...[NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.calQuickOffline), const SizedBox(height: AppTokens.s3)],
           if (!canEdit)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s3), Expanded(child: Text(context.l10n.calQuickLocked, style: ts(t.ink2, 14, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s3), Expanded(child: Text(context.l10n.calQuickLocked, style: ts(t.ink2, AppTokens.tSm, h: 1.4)))]),
             )
           else ...[
-            Text(context.l10n.calQuickField, style: ts(t.ink2, 14, w: FontWeight.w600)),
+            Text(context.l10n.calQuickField, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
             const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: 52),
@@ -197,14 +197,14 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                 autofocus: false,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _save(),
-                style: ts(t.ink, 16),
-                decoration: InputDecoration.collapsed(hintText: context.l10n.calQuickHint, hintStyle: ts(t.ink3, 16)),
+                style: ts(t.ink, AppTokens.tBody),
+                decoration: InputDecoration.collapsed(hintText: context.l10n.calQuickHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
               ),
             ),
-            if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, 12))),
+            if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, AppTokens.tXs))),
             SizedBox(height: AppTokens.s2),
             Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text(context.l10n.calQuickTry, style: ts(t.ink3, 12)),
+              Text(context.l10n.calQuickTry, style: ts(t.ink3, AppTokens.tXs)),
               for (final ex in [context.l10n.calQuickExample1, context.l10n.calQuickExample2])
                 Semantics(
                   button: true,
@@ -212,7 +212,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => _ctrl.text = ex,
-                    child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1h), child: Center(widthFactor: 1, child: Text(ex, style: ts(t.primary, 12, w: FontWeight.w700))))),
+                    child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44), child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1h), child: Center(widthFactor: 1, child: Text(ex, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700))))),
                   ),
                 ),
             ]),
@@ -222,9 +222,9 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
               chip(p.hasTime ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', () => setState(() => _note = context.l10n.calQuickTimeSoon), parsed: p.hasTime),
               chip('globe', ref.watch(viewerTzProvider), () => setState(() => _note = context.l10n.calQuickTimeSoon)),
             ]),
-            if (_note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(_note!, style: ts(t.ink3, 12))),
+            if (_note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(_note!, style: ts(t.ink3, AppTokens.tXs))),
             const SizedBox(height: AppTokens.s4),
-            Text(context.l10n.calQuickEndsAfter, style: ts(t.ink2, 14, w: FontWeight.w600)),
+            Text(context.l10n.calQuickEndsAfter, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
             const SizedBox(height: AppTokens.s2),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final m in _durations)
@@ -240,7 +240,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                       decoration: BoxDecoration(color: _duration == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: _duration == m ? Border.all(color: t.primary) : null),
                       // widthFactor: 1 giữ chip ôm sát chữ (Container có alignment sẽ giãn hết bề ngang trong Wrap).
-                      child: Center(widthFactor: 1, child: Text(calendarDurationLabel(m), style: ts(_duration == m ? t.primary : t.ink, 14, w: FontWeight.w600))),
+                      child: Center(widthFactor: 1, child: Text(calendarDurationLabel(m), style: ts(_duration == m ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
                     ),
                   ),
                 ),

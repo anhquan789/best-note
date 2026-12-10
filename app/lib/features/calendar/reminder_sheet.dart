@@ -96,7 +96,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
                 widthFactor: 1,
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   if (check && on) ...[SizedBox(key: Key('rm-chip-check-$m'), child: AppIcon.sm('check', color: t.primaryInk)), const SizedBox(width: AppTokens.s1h)],
-                  Text(label, style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700)),
+                  Text(label, style: ts(on ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700)),
                 ]),
               ),
             ),
@@ -131,7 +131,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
               alignment: Alignment.center,
               decoration: BoxDecoration(color: on ? t.primary : t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Text(label, style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700)),
+              child: Text(label, style: ts(on ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700)),
             ),
           ),
         ),
@@ -144,7 +144,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
           padding: EdgeInsets.only(left: AppTokens.d14, right: edit ? 0 : AppTokens.d14),
           decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(reminderLabel(m), style: ts(t.primary, 14, w: FontWeight.w700)),
+            Text(reminderLabel(m), style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700)),
             if (edit)
               Semantics(
                 button: true,
@@ -167,8 +167,8 @@ class _ReminderSheetState extends State<ReminderSheet> {
         child: Row(children: [
           AppIcon.sm('bell', color: past ? t.ink3 : t.primary),
           const SizedBox(width: AppTokens.s3),
-          Expanded(child: Text('${reminderLabel(m)} · ${_fire(m)}', style: ts(past ? t.ink3 : t.ink, 14))),
-          if (past) Text(context.l10n.calReminderPast, style: ts(t.ink3, 12, w: FontWeight.w700)),
+          Expanded(child: Text('${reminderLabel(m)} · ${_fire(m)}', style: ts(past ? t.ink3 : t.ink, AppTokens.tSm))),
+          if (past) Text(context.l10n.calReminderPast, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         ]),
       );
     }
@@ -177,7 +177,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
       title: context.l10n.calReminderTitle,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (!edit) ...[NoteBox(icon: 'lock', text: context.l10n.calReminderLocked), const SizedBox(height: AppTokens.s3)],
-        Text(context.l10n.calReminderBefore, style: ts(t.ink2, 14, w: FontWeight.w600)),
+        Text(context.l10n.calReminderBefore, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
         const SizedBox(height: AppTokens.s2),
         Wrap(spacing: 8, runSpacing: 8, children: [for (final m in _presets) chip('rm-chip-$m', reminderLabel(m), _sel.contains(m), () => _toggle(m), check: true, m: m)]),
         if (edit) ...[
@@ -188,7 +188,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
                 stepBtn('rm-custom-minus', 'minus', () => setState(() => _n = (_n - 1).clamp(1, _maxN)), context.l10n.calRepeatDecrease),
-                ConstrainedBox(constraints: const BoxConstraints(minWidth: AppTokens.touch), child: Center(child: Text('$_n', key: const Key('rm-custom-value'), style: ts(t.ink, 22, w: FontWeight.w800)))),
+                ConstrainedBox(constraints: const BoxConstraints(minWidth: AppTokens.touch), child: Center(child: Text('$_n', key: const Key('rm-custom-value'), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)))),
                 stepBtn('rm-custom-plus', 'plus', () => setState(() => _n = (_n + 1).clamp(1, _maxN)), context.l10n.calRepeatIncrease),
                 const Spacer(),
                 SizedBox(
@@ -207,17 +207,17 @@ class _ReminderSheetState extends State<ReminderSheet> {
             ]),
           ),
         ],
-        if (_full) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.calReminderLimit, key: const Key('rm-limit'), style: ts(t.ink3, 12))),
+        if (_full) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.calReminderLimit, key: const Key('rm-limit'), style: ts(t.ink3, AppTokens.tXs))),
         if (_sel.isNotEmpty) ...[
           const SizedBox(height: AppTokens.s3),
           Wrap(spacing: 8, runSpacing: 8, children: [for (final m in _sel) pill(m)]),
           const SizedBox(height: AppTokens.s3),
-          Text(context.l10n.calReminderPreview, style: ts(t.ink2, 14, w: FontWeight.w600)),
+          Text(context.l10n.calReminderPreview, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
           const SizedBox(height: AppTokens.s1),
           for (final m in _sel) fireRow(m),
         ],
         const SizedBox(height: AppTokens.s3),
-        Text(context.l10n.calReminderFoot, style: ts(t.ink3, 12)),
+        Text(context.l10n.calReminderFoot, style: ts(t.ink3, AppTokens.tXs)),
       ]),
       actions: SheetActions(prefix: 'rm', canEdit: edit, onDone: () => Navigator.of(context).pop(List<int>.of(_sel))),
     );

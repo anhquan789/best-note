@@ -75,7 +75,7 @@ class SyncStatusPage extends ConsumerWidget {
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text(context.l10n.syncCenterTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.syncCenterTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
             ]),
           ),
           Expanded(child: SingleChildScrollView(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: body)))),
@@ -121,8 +121,8 @@ class _Content extends StatelessWidget {
         child: Column(children: [
           _Ring(color: modeColor, track: t.surface3, progress: progress, icon: icon, spin: mode == SyncMode.syncing),
           const SizedBox(height: AppTokens.s4),
-          Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: Text(head.title, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-          Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s1, AppTokens.s5, 0), child: Text(head.text, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.45))),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: Text(head.title, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+          Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s1, AppTokens.s5, 0), child: Text(head.text, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.45))),
         ]),
       ),
       Padding(padding: const EdgeInsets.all(AppTokens.s4), child: action),
@@ -144,7 +144,7 @@ class _Content extends StatelessWidget {
         SyncRow(icon: 'cloud', tone: NoteTone.ok, title: context.l10n.syncViewOfflineRow, subtitle: context.l10n.syncViewOfflineSub, trailing: null),
         SyncRow(icon: 'cloud_off', tone: NoteTone.neutral, title: context.l10n.syncNeedsNetRow, subtitle: context.l10n.syncNeedsNetSub, trailing: null),
       ]),
-      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s8), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(context.l10n, status.lastSyncedAt, now, tz), style: ts(t.ink3, 12)))),
+      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s8), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(context.l10n, status.lastSyncedAt, now, tz), style: ts(t.ink3, AppTokens.tXs)))),
     ]);
   }
 }

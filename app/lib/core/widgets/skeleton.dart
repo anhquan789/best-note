@@ -40,7 +40,7 @@ class NotesSkeleton extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 16),
-        Text(caption ?? context.l10n.skeletonCaption, textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+        Text(caption ?? context.l10n.skeletonCaption, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs)),
       ]),
     );
   }

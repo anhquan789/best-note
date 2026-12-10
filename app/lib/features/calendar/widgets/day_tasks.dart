@@ -78,8 +78,8 @@ class TaskLine extends ConsumerWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(task.title, style: ts(task.done ? t.ink3 : t.ink, 16, w: FontWeight.w600, h: 1.3).copyWith(decoration: task.done ? TextDecoration.lineThrough : null)),
-              if (overdue) Text(labels.dayLabel(task.dayIn(tz)), style: ts(t.danger, 12)),
+              Text(task.title, style: ts(task.done ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3).copyWith(decoration: task.done ? TextDecoration.lineThrough : null)),
+              if (overdue) Text(labels.dayLabel(task.dayIn(tz)), style: ts(t.danger, AppTokens.tXs)),
             ]),
           ),
         ),
@@ -97,7 +97,7 @@ class TaskLine extends ConsumerWidget {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     AppIcon.sm('clock', color: t.primary),
                     const SizedBox(width: AppTokens.s1),
-                    Text(time != null ? labels.hm(DateTime(2000, 1, 1, time ~/ 60, time % 60)) : context.l10n.daySetTime, style: ts(t.primary, 12, w: FontWeight.w700)),
+                    Text(time != null ? labels.hm(DateTime(2000, 1, 1, time ~/ 60, time % 60)) : context.l10n.daySetTime, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700)),
                   ]),
                 ),
               ),
@@ -148,9 +148,9 @@ class _TimeSheet extends ConsumerWidget {
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
         const SizedBox(height: AppTokens.s3),
-        Semantics(header: true, child: Text(context.l10n.daySetTimeTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+        Semantics(header: true, child: Text(context.l10n.daySetTimeTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: AppTokens.s1),
-        Text(task.title, style: ts(t.ink3, 14)),
+        Text(task.title, style: ts(t.ink3, AppTokens.tSm)),
         const SizedBox(height: AppTokens.s3),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final m in slots)
@@ -165,7 +165,7 @@ class _TimeSheet extends ConsumerWidget {
                   constraints: const BoxConstraints(minHeight: 48, minWidth: 76),
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                   decoration: BoxDecoration(color: cur == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: cur == m ? Border.all(color: t.primary, width: 2) : null),
-                  child: Center(widthFactor: 1, child: Text(labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)), style: ts(cur == m ? t.primary : t.ink, 16, w: FontWeight.w700))),
+                  child: Center(widthFactor: 1, child: Text(labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)), style: ts(cur == m ? t.primary : t.ink, AppTokens.tBody, w: FontWeight.w700))),
                 ),
               ),
             ),
@@ -251,9 +251,9 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
           const SizedBox(height: AppTokens.s3),
-          Semantics(header: true, child: Text(context.l10n.dayAddTaskTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+          Semantics(header: true, child: Text(context.l10n.dayAddTaskTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s1),
-          Text(context.l10n.dayAddTaskFor(labels.dayLabel(widget.day)), style: ts(t.ink3, 14)),
+          Text(context.l10n.dayAddTaskFor(labels.dayLabel(widget.day)), style: ts(t.ink3, AppTokens.tSm)),
           const SizedBox(height: AppTokens.s3),
           Container(
             constraints: const BoxConstraints(minHeight: 52),
@@ -265,11 +265,11 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
               enabled: !_busy,
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _submit(),
-              style: ts(t.ink, 16),
-              decoration: InputDecoration.collapsed(hintText: context.l10n.dayTaskHint, hintStyle: ts(t.ink3, 16)),
+              style: ts(t.ink, AppTokens.tBody),
+              decoration: InputDecoration.collapsed(hintText: context.l10n.dayTaskHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
             ),
           ),
-          if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, 12))),
+          if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, AppTokens.tXs))),
           const SizedBox(height: AppTokens.s4),
           PillButton(label: _busy ? '…' : context.l10n.dayAdd, leading: _busy ? null : 'plus', onTap: _busy ? null : _submit),
         ]),

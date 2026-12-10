@@ -65,9 +65,9 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(context.l10n.syncDiscardTitle, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+            Text(context.l10n.syncDiscardTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
             const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.syncDiscardBody, style: ts(t.ink2, 16, h: 1.5)),
+            Text(context.l10n.syncDiscardBody, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.s5),
             PillButton(label: context.l10n.syncDiscard, kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)),
             const SizedBox(height: AppTokens.s2),
@@ -120,9 +120,9 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(context.l10n.syncRejTitle(c.title), style: ts(t.danger, 16, w: FontWeight.w800, h: 1.3)),
+                  Text(context.l10n.syncRejTitle(c.title), style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3)),
                   const SizedBox(height: AppTokens.s1),
-                  Text(c.reason.isEmpty ? context.l10n.syncRejDefaultReason : c.reason, style: ts(t.ink, 14, h: 1.45)),
+                  Text(c.reason.isEmpty ? context.l10n.syncRejDefaultReason : c.reason, style: ts(t.ink, AppTokens.tSm, h: 1.45)),
                 ]),
               ),
             ]),
@@ -130,18 +130,18 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
         ),
         Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.ok, icon: 'check', text: context.l10n.syncRejOthersOk)),
         if (_failed) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: context.l10n.syncRejActionFail)),
-        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s5, AppTokens.s5, AppTokens.s2), child: Text(context.l10n.syncRejContentHeader, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72))),
+        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s5, AppTokens.s5, AppTokens.s2), child: Text(context.l10n.syncRejContentHeader, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .72))),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
           padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(c.title, style: ts(t.ink, 18, w: FontWeight.w800, h: 1.3)),
+            Text(c.title, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800, h: 1.3)),
             const SizedBox(height: AppTokens.s2),
-            if (c.lines.isEmpty) Text(context.l10n.syncRejNoText, style: ts(t.ink3, 14)) else for (final l in c.lines) Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s1), child: Text(l, style: ts(t.ink, 15, h: 1.5))),
+            if (c.lines.isEmpty) Text(context.l10n.syncRejNoText, style: ts(t.ink3, AppTokens.tSm)) else for (final l in c.lines) Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s1), child: Text(l, style: ts(t.ink, AppTokens.tLead, h: 1.5))),
           ]),
         ),
-        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), child: Text(context.l10n.syncRejChoose, style: ts(t.ink3, 12))),
+        Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), child: Text(context.l10n.syncRejChoose, style: ts(t.ink3, AppTokens.tXs))),
       ]);
     }
 
@@ -162,7 +162,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text(context.l10n.syncRejectedTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.syncRejectedTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
             ]),
           ),
           Expanded(

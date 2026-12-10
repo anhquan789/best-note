@@ -222,9 +222,9 @@ class _Strip extends StatelessWidget {
                     constraints: const BoxConstraints(minHeight: 56),
                     padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(labels.dowShort(d.weekday), style: ts(t.ink3, 12, w: FontWeight.w600)),
+                      Text(labels.dowShort(d.weekday), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
                       const SizedBox(height: AppTokens.sHalf),
-                      Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, 14, w: FontWeight.w600, h: 1))),
+                      Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1))),
                     ]),
                   ),
                 ),
@@ -252,7 +252,7 @@ class _Summary extends StatelessWidget {
           margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
+          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Expanded(child: Text(text, style: ts(t.ink2, AppTokens.tSm, h: 1.4)))]),
         );
     if (!loaded) return note('cloud_off', context.l10n.calDayNotLoaded);
     if (isEmpty) return note('calendar', context.l10n.calDayEmptyHint);
@@ -282,15 +282,15 @@ class _Summary extends StatelessWidget {
             child: Row(children: [
               Container(width: 10, height: 10, decoration: BoxDecoration(color: t.accent, shape: BoxShape.circle)),
               const SizedBox(width: AppTokens.s3),
-              Expanded(child: Text(next.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 14, w: FontWeight.w600))),
+              Expanded(child: Text(next.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w600))),
               const SizedBox(width: AppTokens.s2),
-              Text(labels.startsIn(mins), style: ts(t.ink, 14, w: FontWeight.w600)),
+              Text(labels.startsIn(mins), style: ts(t.ink, AppTokens.tSm, w: FontWeight.w600)),
             ]),
           );
         }),
       Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
-        child: Text(labels.eventCount(events.length) + (withNotes > 0 ? ' · ${labels.withNotes(withNotes)}' : ''), style: ts(t.ink3, 14)),
+        child: Text(labels.eventCount(events.length) + (withNotes > 0 ? ' · ${labels.withNotes(withNotes)}' : ''), style: ts(t.ink3, AppTokens.tSm)),
       ),
     ]);
   }

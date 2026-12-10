@@ -104,7 +104,7 @@ class _SyncConflictPageState extends ConsumerState<SyncConflictPage> {
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text(context.l10n.syncMergeTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.syncMergeTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
               if (!_done && loaded != null) _Pill(icon: 'repeat', label: context.l10n.syncConflictLabel, bg: t.warnSoft, fg: t.warn),
             ]),
           ),
@@ -143,7 +143,7 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: fg), const SizedBox(width: AppTokens.s1), Text(label, style: ts(fg, 12, w: FontWeight.w700, h: 1.3))]),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: fg), const SizedBox(width: AppTokens.s1), Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w700, h: 1.3))]),
       );
 }
 
@@ -223,13 +223,13 @@ class _MergeView extends StatelessWidget {
           liveRegion: true,
           child: Text.rich(
             TextSpan(children: [
-              TextSpan(text: '$kept/$total ', style: ts(all ? t.success : t.warn, 16, w: FontWeight.w800)),
-              TextSpan(text: all ? context.l10n.syncKeptAll : context.l10n.syncKeptSome, style: ts(all ? t.success : t.warn, 14, w: FontWeight.w600)),
+              TextSpan(text: '$kept/$total ', style: ts(all ? t.success : t.warn, AppTokens.tBody, w: FontWeight.w800)),
+              TextSpan(text: all ? context.l10n.syncKeptAll : context.l10n.syncKeptSome, style: ts(all ? t.success : t.warn, AppTokens.tSm, w: FontWeight.w600)),
             ]),
           ),
         ),
       ),
-      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), child: Text(context.l10n.syncReviewHint, style: ts(t.ink3, 12))),
+      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6), child: Text(context.l10n.syncReviewHint, style: ts(t.ink3, AppTokens.tXs))),
     ]);
   }
 }
@@ -258,7 +258,7 @@ class _Tabs extends StatelessWidget {
             alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1),
             decoration: BoxDecoration(color: on ? t.surface : Colors.transparent, borderRadius: BorderRadius.circular(AppTokens.rMd), boxShadow: on ? t.elev1 : null),
-            child: Text(label, textAlign: TextAlign.center, style: ts(on ? t.ink : t.ink2, 14, w: on ? FontWeight.w700 : FontWeight.w600)),
+            child: Text(label, textAlign: TextAlign.center, style: ts(on ? t.ink : t.ink2, AppTokens.tSm, w: on ? FontWeight.w700 : FontWeight.w600)),
           ),
         ),
       );
@@ -281,14 +281,14 @@ Widget _panelFrame(AppTokens t, {required String title, required String subtitle
         Row(children: [
           icon,
           const SizedBox(width: AppTokens.s3),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, 14, w: FontWeight.w700)), Text(subtitle, style: ts(t.ink3, 12))])),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)), Text(subtitle, style: ts(t.ink3, AppTokens.tXs))])),
         ]),
         const SizedBox(height: AppTokens.s3),
         ...body,
       ]),
     );
 
-Widget _dot(AppTokens t, Color bg, String letter) => Container(width: 28, height: 28, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text(letter, style: ts(t.onColor, 12, w: FontWeight.w800, h: 1)));
+Widget _dot(AppTokens t, Color bg, String letter) => Container(width: 28, height: 28, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text(letter, style: ts(t.onColor, AppTokens.tXs, w: FontWeight.w800, h: 1)));
 
 class _DocPanel extends StatelessWidget {
   const _DocPanel({required this.title, required this.subtitle, required this.doc, required this.tone});
@@ -305,7 +305,7 @@ class _DocPanel extends StatelessWidget {
       subtitle: subtitle,
       icon: _dot(t, tone == _Who.mine ? t.primary : palette[4 % palette.length], tone == _Who.mine ? context.l10n.syncMineInitial : context.l10n.syncTheirsInitial),
       body: [
-        Text(doc.title, style: ts(t.ink, 18, w: FontWeight.w800, h: 1.3)),
+        Text(doc.title, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800, h: 1.3)),
         const SizedBox(height: AppTokens.s2),
         for (final b in doc.blocks) _Line(text: b.plainText, kind: b.kind, done: b.done),
       ],
@@ -321,7 +321,7 @@ class _Line extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final style = kind == DocBlockKind.heading ? ts(t.ink, 16, w: FontWeight.w800) : ts(done ? t.ink3 : t.ink, 15, h: 1.5).copyWith(decoration: done ? TextDecoration.lineThrough : null);
+    final style = kind == DocBlockKind.heading ? ts(t.ink, AppTokens.tBody, w: FontWeight.w800) : ts(done ? t.ink3 : t.ink, AppTokens.tLead, h: 1.5).copyWith(decoration: done ? TextDecoration.lineThrough : null);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -351,7 +351,7 @@ class _MergePanel extends StatelessWidget {
           padding: const EdgeInsets.all(AppTokens.s3),
           decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [AppIcon.sm('repeat', color: t.warn), const SizedBox(width: AppTokens.s1), Text(context.l10n.syncOverlapChip, style: ts(t.warn, 12, w: FontWeight.w700))]),
+            Row(children: [AppIcon.sm('repeat', color: t.warn), const SizedBox(width: AppTokens.s1), Text(context.l10n.syncOverlapChip, style: ts(t.warn, AppTokens.tXs, w: FontWeight.w700))]),
             const SizedBox(height: AppTokens.s1),
             ...lines,
             const SizedBox(height: AppTokens.s2),
@@ -378,7 +378,7 @@ class _MergePanel extends StatelessWidget {
         if (result.titleConflict)
           conflictBox(key: 'title', lines: titleLines, value: titleChoice, onChange: onTitle)
         else
-          Text(result.theirsDoc.title, style: ts(t.ink, 18, w: FontWeight.w800, h: 1.3)),
+          Text(result.theirsDoc.title, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800, h: 1.3)),
         const SizedBox(height: AppTokens.s1),
         for (final s in result.segments)
           switch (s) {
@@ -426,7 +426,7 @@ class _Pick extends StatelessWidget {
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1),
               decoration: BoxDecoration(color: on ? t.primary : t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: on ? t.primary : t.line)),
-              child: Text(label, textAlign: TextAlign.center, style: ts(on ? t.primaryInk : t.ink, 13, w: FontWeight.w700, h: 1.2)),
+              child: Text(label, textAlign: TextAlign.center, style: ts(on ? t.primaryInk : t.ink, AppTokens.tCaption, w: FontWeight.w700, h: 1.2)),
             ),
           ),
         ),

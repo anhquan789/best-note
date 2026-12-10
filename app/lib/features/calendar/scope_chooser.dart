@@ -38,7 +38,7 @@ class ScopeChooser extends StatelessWidget {
                 child: on ? Center(child: Container(width: 10, height: 10, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle))) : null,
               ),
               const SizedBox(width: AppTokens.s3),
-              Expanded(child: Text(label, style: ts(t.ink, 16, w: FontWeight.w600))),
+              Expanded(child: Text(label, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
             ]),
           ),
         ),
@@ -76,7 +76,7 @@ class _EditScopeDialogState extends State<_EditScopeDialog> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Semantics(header: true, child: Text(context.l10n.calScopeEditTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+          Semantics(header: true, child: Text(context.l10n.calScopeEditTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s3),
           ScopeChooser(value: _scope, onChanged: (s) => setState(() => _scope = s)),
           const SizedBox(height: AppTokens.s5),

@@ -49,19 +49,19 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
               height: AppTokens.s10,
               child: Stack(alignment: Alignment.center, children: [
                 CircularProgressIndicator(value: _done / 2, strokeWidth: 4, backgroundColor: t.surface3, color: t.success),
-                Text('$_done/2', style: ts(t.ink, 13, w: FontWeight.w800)),
+                Text('$_done/2', style: ts(t.ink, AppTokens.tCaption, w: FontWeight.w800)),
               ]),
             ),
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(remain == 0 ? context.l10n.authDelOwnerAllDone : context.l10n.authDelOwnerRemain(remain), style: ts(t.ink, 17, w: FontWeight.w800)),
-                Text(context.l10n.authDelOwnerSub, style: ts(t.ink3, 12)),
+                Text(remain == 0 ? context.l10n.authDelOwnerAllDone : context.l10n.authDelOwnerRemain(remain), style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
+                Text(context.l10n.authDelOwnerSub, style: ts(t.ink3, AppTokens.tXs)),
               ]),
             ),
           ]),
           const SizedBox(height: AppTokens.d18),
-          Text(context.l10n.authDelOwnerTodoHead, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
+          Text(context.l10n.authDelOwnerTodoHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .72)),
           const SizedBox(height: AppTokens.s2h),
           _Card(
             t: t,
@@ -99,14 +99,14 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
                       child: _soloDone ? AppIcon('check', size: 18, color: t.primaryInk) : null,
                     ),
                     const SizedBox(width: AppTokens.s3),
-                    Expanded(child: Text(context.l10n.authDelOwnerSoloAck, style: ts(t.ink, 14))),
+                    Expanded(child: Text(context.l10n.authDelOwnerSoloAck, style: ts(t.ink, AppTokens.tSm))),
                   ]),
                 ),
               ),
             ]),
           ),
           const SizedBox(height: AppTokens.d22),
-          Text(context.l10n.authDelOwnerMemberHead, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
+          Text(context.l10n.authDelOwnerMemberHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .72)),
           const SizedBox(height: AppTokens.s2h),
           _Card(
             t: t,
@@ -150,7 +150,7 @@ class _WsHead extends StatelessWidget {
     Widget chip(String s, Color bg, Color fg) => Container(
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.s1),
           decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-          child: Text(s, style: ts(fg, 12, w: FontWeight.w700)),
+          child: Text(s, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
         );
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Container(
@@ -158,13 +158,13 @@ class _WsHead extends StatelessWidget {
         height: 40,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-        child: Text(letter, style: ts(t.onColor, 15, w: FontWeight.w800)),
+        child: Text(letter, style: ts(t.onColor, AppTokens.tLead, w: FontWeight.w800)),
       ),
       const SizedBox(width: AppTokens.s3),
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(name, style: ts(t.ink, 16, w: FontWeight.w800)),
-          Text(sub, style: ts(t.ink3, 12)),
+          Text(name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
+          Text(sub, style: ts(t.ink3, AppTokens.tXs)),
         ]),
       ),
       const SizedBox(width: AppTokens.s2),

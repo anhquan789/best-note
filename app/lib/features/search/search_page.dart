@@ -130,7 +130,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           else
             Padding(
               padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s2),
-              child: Text(q.trim().isEmpty ? context.l10n.searchAllNotes : context.l10n.searchResultCount(hits.length), style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)),
+              child: Text(q.trim().isEmpty ? context.l10n.searchAllNotes : context.l10n.searchResultCount(hits.length), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .7)),
             ),
         ]),
       ),
@@ -169,7 +169,7 @@ class _Header extends StatelessWidget {
             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
           ),
         ),
-        Expanded(child: Text(context.l10n.searchTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+        Expanded(child: Text(context.l10n.searchTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
       ]),
     );
   }
@@ -197,8 +197,8 @@ class _SearchField extends StatelessWidget {
             textInputAction: TextInputAction.search,
             onSubmitted: onSubmit,
             autocorrect: false,
-            style: ts(t.ink, 16),
-            decoration: InputDecoration.collapsed(hintText: context.l10n.searchHint, hintStyle: ts(t.ink3, 16)),
+            style: ts(t.ink, AppTokens.tBody),
+            decoration: InputDecoration.collapsed(hintText: context.l10n.searchHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
           ),
         ),
         if (controller.text.isNotEmpty)
@@ -231,7 +231,7 @@ class _OfflineHint extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm('cloud_off', color: t.warn),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(context.l10n.searchOffline, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+        Expanded(child: Text(context.l10n.searchOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -257,7 +257,7 @@ class _Tabs extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: AppTokens.touch),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(border: Border(bottom: BorderSide(color: on ? t.primary : t.line, width: on ? 3 : 1))),
-                child: Text(label, style: ts(on ? t.primary : t.ink2, 16, w: FontWeight.w700)),
+                child: Text(label, style: ts(on ? t.primary : t.ink2, AppTokens.tBody, w: FontWeight.w700)),
               ),
             ),
           ),
@@ -295,7 +295,7 @@ class _Filters extends StatelessWidget {
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   if (icon != null) ...[AppIcon.sm(icon, color: on ? t.primary : t.ink2), const SizedBox(width: AppTokens.s1h)],
-                  Text(label, style: ts(on ? t.primary : t.ink, 14, w: FontWeight.w600)),
+                  Text(label, style: ts(on ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600)),
                 ]),
               ),
             ),
@@ -325,7 +325,7 @@ class _Recents extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Expanded(child: Text(context.l10n.searchRecent, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7))),
+          Expanded(child: Text(context.l10n.searchRecent, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .7))),
           Semantics(
             button: true,
             label: context.l10n.searchClearHistory,
@@ -334,7 +334,7 @@ class _Recents extends StatelessWidget {
               onTap: onClear,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
-                child: Center(child: Text(context.l10n.searchClear, style: ts(t.primary, 14, w: FontWeight.w700))),
+                child: Center(child: Text(context.l10n.searchClear, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))),
               ),
             ),
           ),
@@ -351,7 +351,7 @@ class _Recents extends StatelessWidget {
                 child: Row(children: [
                   AppIcon.sm('clock', color: t.ink3),
                   const SizedBox(width: AppTokens.s3),
-                  Expanded(child: Text(s, style: ts(t.ink, 16))),
+                  Expanded(child: Text(s, style: ts(t.ink, AppTokens.tBody))),
                 ]),
               ),
             ),
@@ -395,11 +395,11 @@ class _HitRow extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s4),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text.rich(_marked(n.title, hit.titleRanges, ts(t.ink, 16, w: FontWeight.w700), t)),
+            Text.rich(_marked(n.title, hit.titleRanges, ts(t.ink, AppTokens.tBody, w: FontWeight.w700), t)),
             const SizedBox(height: AppTokens.s1),
-            Text.rich(_marked(snip.text, snip.ranges, ts(t.ink2, 14, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
+            Text.rich(_marked(snip.text, snip.ranges, ts(t.ink2, AppTokens.tSm, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
             const SizedBox(height: AppTokens.s1),
-            Text([if (folderName.isNotEmpty) folderName, context.l10n.noteTimeText(n.time)].join(' · ') + (hit.foldedMatch ? context.l10n.searchFoldedMatch : ''), style: ts(t.ink3, 12)),
+            Text([if (folderName.isNotEmpty) folderName, context.l10n.noteTimeText(n.time)].join(' · ') + (hit.foldedMatch ? context.l10n.searchFoldedMatch : ''), style: ts(t.ink3, AppTokens.tXs)),
           ]),
         ),
       ),

@@ -102,8 +102,8 @@ class _RepeatSheetState extends State<RepeatSheet> {
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, style: ts(t.ink, 16, w: FontWeight.w600)),
-                  if (hint != null) Text(hint, style: ts(t.ink3, 14)),
+                  Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
+                  if (hint != null) Text(hint, style: ts(t.ink3, AppTokens.tSm)),
                 ]),
               ),
             ]),
@@ -125,7 +125,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
               constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               decoration: BoxDecoration(color: on ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-              child: Center(widthFactor: 1, child: Text(label, style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
+              child: Center(widthFactor: 1, child: Text(label, style: ts(on ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
             ),
           ),
         );
@@ -142,7 +142,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
             const SizedBox(height: AppTokens.s3),
-            Semantics(header: true, child: Text(context.l10n.calRepeatTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(context.l10n.calRepeatTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s3),
             Flexible(
               child: SingleChildScrollView(
@@ -154,7 +154,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
                     child: Row(children: [
                       AppIcon.sm('repeat', color: t.primary),
                       const SizedBox(width: AppTokens.s3),
-                      Expanded(child: Semantics(liveRegion: true, child: Text(repeatSentence(_d, labels), style: ts(t.primary, 16, w: FontWeight.w700)))),
+                      Expanded(child: Semantics(liveRegion: true, child: Text(repeatSentence(_d, labels), style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)))),
                     ]),
                   ),
                   if (!edit) ...[const SizedBox(height: AppTokens.s3), NoteBox(icon: 'lock', text: context.l10n.calRepeatLocked)],
@@ -173,12 +173,12 @@ class _RepeatSheetState extends State<RepeatSheet> {
                       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Row(children: [
-                          Text(context.l10n.calRepeatEvery, style: ts(t.ink, 16, w: FontWeight.w700)),
+                          Text(context.l10n.calRepeatEvery, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                           const SizedBox(width: AppTokens.s2),
                           stepper(
                             minusKey: 'repeat-interval-minus',
                             plusKey: 'repeat-interval-plus',
-                            value: Text('${_d.interval}', key: const Key('repeat-interval-value'), style: ts(t.ink, 22, w: FontWeight.w800)),
+                            value: Text('${_d.interval}', key: const Key('repeat-interval-value'), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
                             onMinus: () => _set(_d.withInterval(_d.interval - 1)),
                             onPlus: () => _set(_d.withInterval(_d.interval + 1)),
                           ),
@@ -200,7 +200,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
                     ),
                   if (!raw) ...[
                     const SizedBox(height: AppTokens.s4),
-                    Text(context.l10n.calRepeatEnds, style: ts(t.ink2, 14, w: FontWeight.w600)),
+                    Text(context.l10n.calRepeatEnds, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
                     const SizedBox(height: AppTokens.s2),
                     Wrap(spacing: 8, runSpacing: 8, children: [
                       chip('repeat-end-never', context.l10n.calRepeatEndNever, _d.end == RepeatEnd.never, () => _set(_d.withEnd(RepeatEnd.never))),
@@ -222,7 +222,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
                             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                             alignment: Alignment.centerLeft,
                             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
-                            child: Text(labels.fullDate(_d.endDate), style: ts(t.ink, 16, w: FontWeight.w600)),
+                            child: Text(labels.fullDate(_d.endDate), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
                           ),
                         ),
                       ),
@@ -241,15 +241,15 @@ class _RepeatSheetState extends State<RepeatSheet> {
                         child: stepper(
                           minusKey: 'repeat-count-minus',
                           plusKey: 'repeat-count-plus',
-                          value: Text('${_d.count}', key: const Key('repeat-count-value'), style: ts(t.ink, 22, w: FontWeight.w800)),
+                          value: Text('${_d.count}', key: const Key('repeat-count-value'), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
                           onMinus: () => _set(_d.withCount(_d.count - 1)),
                           onPlus: () => _set(_d.withCount(_d.count + 1)),
-                          tail: Flexible(child: Text(context.l10n.calRepeatTimes, style: ts(t.ink3, 14))),
+                          tail: Flexible(child: Text(context.l10n.calRepeatTimes, style: ts(t.ink3, AppTokens.tSm))),
                         ),
                       ),
                     ],
                     const SizedBox(height: AppTokens.s4),
-                    Text(context.l10n.calRepeatNext, style: ts(t.ink2, 14, w: FontWeight.w600)),
+                    Text(context.l10n.calRepeatNext, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
                     const SizedBox(height: AppTokens.s2),
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
@@ -262,8 +262,8 @@ class _RepeatSheetState extends State<RepeatSheet> {
                             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s1),
                             decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
                             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                              Text(labels.dowShort(x.weekday), style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
-                              Text(labels.dayMonth(x), style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
+                              Text(labels.dowShort(x.weekday), style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),
+                              Text(labels.dayMonth(x), style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),
                             ]),
                           ),
                       ]),
@@ -309,7 +309,7 @@ class _Seg extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: AppTokens.touch),
           alignment: Alignment.center,
           decoration: BoxDecoration(color: on ? t.primary : t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-          child: Text(label, style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700)),
+          child: Text(label, style: ts(on ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700)),
         ),
       ),
     );

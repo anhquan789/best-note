@@ -42,7 +42,7 @@ class LoginPage extends ConsumerWidget {
           onTap: () => context.push('/legal?tab=$tab'),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1),
-            child: Text(s, style: ts(t.primary, 14, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
+            child: Text(s, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
           ),
         );
     return Scaffold(
@@ -54,25 +54,25 @@ class LoginPage extends ConsumerWidget {
             children: [
               const AppLogo(),
               const SizedBox(height: AppTokens.s5),
-              Text(context.l10n.authLoginTitle, textAlign: TextAlign.center, style: ts(t.ink, 28, w: FontWeight.w800, h: 1.12, ls: -0.7)),
-              Text(context.l10n.authLoginLead, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5, ls: -0.1)),
+              Text(context.l10n.authLoginTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.12, ls: -0.7)),
+              Text(context.l10n.authLoginLead, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5, ls: -0.1)),
               const SizedBox(height: AppTokens.s5),
               ProviderButton(google: true, onTap: () => signIn(AuthProviderKind.google)),
               const SizedBox(height: AppTokens.s3),
               ProviderButton(google: false, onTap: () => signIn(AuthProviderKind.apple)),
               const SizedBox(height: AppTokens.s3),
               Text(context.l10n.authLoginNoPassword,
-                  textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+                  textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs)),
               const SizedBox(height: AppTokens.d28),
               Wrap(
                 alignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text(context.l10n.authLoginAgreePre, style: ts(t.ink3, 14)),
+                  Text(context.l10n.authLoginAgreePre, style: ts(t.ink3, AppTokens.tSm)),
                   link(context.l10n.authLegalTabTerms, 'terms'),
-                  Text(context.l10n.authLoginAnd, style: ts(t.ink3, 14)),
+                  Text(context.l10n.authLoginAnd, style: ts(t.ink3, AppTokens.tSm)),
                   link(context.l10n.authLoginPrivacyLink, 'privacy'),
-                  Text(context.l10n.authLoginAgreePost, style: ts(t.ink3, 14)),
+                  Text(context.l10n.authLoginAgreePost, style: ts(t.ink3, AppTokens.tSm)),
                 ],
               ),
             ],
