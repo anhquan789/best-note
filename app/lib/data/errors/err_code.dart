@@ -88,6 +88,7 @@ enum ErrCode {
   weakNetLocalSafe,
   noPermViewNote,
   saveFailed,
+  noteLinkSaveFailed,
   tagNameEmpty,
   folderNameEmpty,
   templateNameEmpty,

@@ -5802,5 +5802,15 @@
   "authReasonUnlockApp": "Mở khóa Ghi chú Team",
   "authReasonEnableLock": "Bật khóa ứng dụng",
   "authReasonDisableLock": "Tắt khóa ứng dụng",
-  "authReasonOpenNote": "Mở ghi chú đã khóa"
+  "authReasonOpenNote": "Mở ghi chú đã khóa",
+  "errEventLocationTooLong": "Địa điểm tối đa {max} ký tự.",
+  "@errEventLocationTooLong": {"placeholders": {"max": {"type": "int"}}},
+  "errNoteLinkSaveFailed": "Không lưu được liên kết ghi chú",
+  "routeNotFound": "Không tìm thấy: {uri}",
+  "@routeNotFound": {"placeholders": {"uri": {"type": "String"}}},
+  "syncRejFallbackTitle": "Thay đổi",
+  "presenceLabelOne": "Đang xem: {names}",
+  "@presenceLabelOne": {"placeholders": {"names": {"type": "String"}}},
+  "presenceLabelMore": "Đang xem: {names} và {extra} người khác",
+  "@presenceLabelMore": {"placeholders": {"names": {"type": "String"}, "extra": {"type": "int"}}}
 }

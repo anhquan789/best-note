@@ -23,6 +23,6 @@ void main() {
     expect(vi.routeNotFound('/x'), 'Không tìm thấy: /x');
     expect(en.routeNotFound('/x'), isNot(vi.routeNotFound('/x')));
     expect(ja.routeNotFound('/x'), contains('/x'));
-    expect([vi.syncRejFallbackTitle, en.syncRejFallbackTitle, ja.syncRejFallbackTitle].toSet().length, 3);
+    expect({vi.syncRejFallbackTitle, en.syncRejFallbackTitle, ja.syncRejFallbackTitle}, hasLength(3));
   });
 }

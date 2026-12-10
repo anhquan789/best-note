@@ -11678,4 +11678,30 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authReasonOpenNote => 'Mở ghi chú đã khóa';
+
+  @override
+  String errEventLocationTooLong(int max) {
+    return 'Địa điểm tối đa $max ký tự.';
+  }
+
+  @override
+  String get errNoteLinkSaveFailed => 'Không lưu được liên kết ghi chú';
+
+  @override
+  String routeNotFound(String uri) {
+    return 'Không tìm thấy: $uri';
+  }
+
+  @override
+  String get syncRejFallbackTitle => 'Thay đổi';
+
+  @override
+  String presenceLabelOne(String names) {
+    return 'Đang xem: $names';
+  }
+
+  @override
+  String presenceLabelMore(String names, int extra) {
+    return 'Đang xem: $names và $extra người khác';
+  }
 }

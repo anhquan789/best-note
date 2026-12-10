@@ -3482,5 +3482,11 @@
   "authReasonUnlockApp": "Unlock Team Notes",
   "authReasonEnableLock": "Turn on app lock",
   "authReasonDisableLock": "Turn off app lock",
-  "authReasonOpenNote": "Open the locked note"
+  "authReasonOpenNote": "Open the locked note",
+  "errEventLocationTooLong": "Location can be at most {max} characters.",
+  "errNoteLinkSaveFailed": "Could not save the note link",
+  "routeNotFound": "Not found: {uri}",
+  "syncRejFallbackTitle": "Change",
+  "presenceLabelOne": "Viewing: {names}",
+  "presenceLabelMore": "Viewing: {names} and {extra, plural, one{1 other} other{{extra} others}}"
 }

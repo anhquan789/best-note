@@ -11,6 +11,8 @@ extension ErrorL10n on AppLocalizations {
   String errMsg(String message) {
     final code = _byViText[message];
     if (code != null) return errText(code);
+    final loc = _locationTooLong.firstMatch(message);
+    if (loc != null) return errEventLocationTooLong(int.parse(loc.group(1)!));
     final t = _titleTooLong.firstMatch(message);
     if (t != null) return wsfNameTooLong(int.parse(t.group(1)!), int.parse(t.group(2)!));
     final m = _roleChanged.firstMatch(message);
@@ -23,6 +25,7 @@ extension ErrorL10n on AppLocalizations {
     return message;
   }
 
+  static final _locationTooLong = RegExp(r'^Địa điểm tối đa (\d+) ký tự\.$');
   static final _titleTooLong = RegExp(r'^Tên tối đa (\d+) ký tự, đang dư (\d+)$');
   static final _roleChanged = RegExp(r'^Vai trò của (.+) vừa được đổi thành (.+)$');
 
@@ -33,6 +36,7 @@ extension ErrorL10n on AppLocalizations {
 
   String errText(ErrCode c) => switch (c) {
         ErrCode.taskBlockMissing => errTaskBlockMissing,
+        ErrCode.noteLinkSaveFailed => errNoteLinkSaveFailed,
         ErrCode.tagNameEmpty => errTagNameEmpty,
         ErrCode.folderNameEmpty => errFolderNameEmpty,
         ErrCode.templateNameEmpty => errTemplateNameEmpty,

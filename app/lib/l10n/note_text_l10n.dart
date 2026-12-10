@@ -2,6 +2,7 @@ import 'dart:ui' show Locale;
 
 import '../core/utils/note_time.dart';
 import '../data/notes/note_views.dart';
+import '../data/presence/presence.dart' show PresenceSummary;
 import '../data/security/app_lock.dart' show AuthReason;
 import '../data/security/note_lock.dart';
 import 'app_localizations.dart';
@@ -31,6 +32,12 @@ extension NoteTextL10n on AppLocalizations {
         AuthReason.disableLock => authReasonDisableLock,
         AuthReason.openNote => authReasonOpenNote,
       };
+
+  /// Nhãn gọn cho trình đọc màn hình: tên tối đa 3 người và số người còn lại.
+  String presenceLabelText(PresenceSummary s, {required String meLabel}) {
+    final names = [for (final v in s.avatars) v.isMe ? meLabel : v.member.name].join(', ');
+    return s.extra > 0 ? presenceLabelMore(names, s.extra) : presenceLabelOne(names);
+  }
 
   /// Hai thư mục thông minh gợi ý (chưa lưu) có tên tiếng Việt cố định ở tầng dữ liệu; thư mục người dùng tạo giữ nguyên tên.
   String smartFolderName(SmartFolder f) {

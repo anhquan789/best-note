@@ -108,7 +108,7 @@ void main() {
     final arb = jsonDecode(File('lib/l10n/app_vi.arb').readAsStringSync()) as Map<String, dynamic>;
     final keys = {for (final k in arb.keys) if (k.startsWith('err') && !k.startsWith('@')) k};
     final enumKeys = {for (final c in ErrCode.values) 'err${c.name[0].toUpperCase()}${c.name.substring(1)}'};
-    expect(enumKeys, keys.difference({'errRoleChangedElsewhere'}), reason: 'khóa ARB err* và ErrCode phải khớp một-một (trừ câu có tham số)');
+    expect(enumKeys, keys.difference({'errRoleChangedElsewhere', 'errEventLocationTooLong'}), reason: 'khóa ARB err* và ErrCode phải khớp một-một (trừ câu có tham số)');
     final seen = <String>{};
     for (final c in ErrCode.values) {
       expect(vi.errText(c), c.msg);
