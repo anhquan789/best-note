@@ -76,11 +76,9 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
       body = ListView(
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
         children: [
-          Row(children: [
+          Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
             _Filter(key: const Key('cmt-filter-open'), label: context.l10n.commentsFilterOpen, on: _resolved == false, onTap: () => setState(() => _resolved = false)),
-            const SizedBox(width: AppTokens.s2),
             _Filter(key: const Key('cmt-filter-resolved'), label: context.l10n.commentsFilterResolved, on: _resolved == true, onTap: () => setState(() => _resolved = true)),
-            const SizedBox(width: AppTokens.s2),
             _Filter(key: const Key('cmt-filter-all'), label: context.l10n.commentsFilterAll, on: _resolved == null, onTap: () => setState(() => _resolved = null)),
           ]),
           const SizedBox(height: AppTokens.s3),

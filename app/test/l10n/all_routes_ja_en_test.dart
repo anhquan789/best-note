@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/test_fonts.dart';
 
-/// Q57: duyệt MỌI route của `router` ở ja và en, chữ 200%, sáng/tối: không tràn, không còn chữ tiếng Việt của ARB `vi` lọt vào cây widget.
+/// Q57 (+Q63: thêm vi, chỉ kiểm tràn): duyệt MỌI route của `router` ở ja, en và vi, chữ 200%, sáng/tối: không tràn, không còn chữ tiếng Việt của ARB `vi` lọt vào cây widget.
 class _S extends SessionNotifier {
   _S(this.s);
   final SessionState s;
@@ -188,9 +188,9 @@ void main() {
     () => expect(leaks.length, greaterThan(500)),
   );
 
-  for (final lang in ['ja', 'en']) {
+  for (final lang in ['ja', 'en', 'vi']) {
     testWidgets(
-      'mọi route ở $lang: chữ 200%, sáng/tối, không tràn, không còn chữ Việt của giao diện',
+      'mọi route ở $lang: chữ 200%, sáng/tối, không tràn${lang == 'vi' ? '' : ', không còn chữ Việt của giao diện'}',
       (tester) async {
         SharedPreferences.setMockInitialValues({});
         final sp = await SharedPreferences.getInstance();
@@ -223,7 +223,8 @@ void main() {
             if (r == null) {
               visited++;
               for (final t in texts.toSet()) {
-                if (t.isNotEmpty &&
+                if (lang != 'vi' && // ở vi chữ Việt là đúng; chỉ kiểm tràn
+                    t.isNotEmpty &&
                     !_data.contains(t) &&
                     leaks.any((p) => p.hasMatch(t))) {
                   failures.add(
