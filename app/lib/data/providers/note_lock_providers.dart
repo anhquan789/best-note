@@ -42,7 +42,7 @@ final noteLockAvailableProvider = Provider<bool>((ref) => ref.watch(appLockServi
 
 class _NoService implements AppLockService {
   @override
-  Future<AuthOutcome> authenticate(String reason) async => AuthOutcome.unavailable;
+  Future<AuthOutcome> authenticate(AuthReason reason) async => AuthOutcome.unavailable;
 }
 
 final noteLockSessionProvider = Provider<NoteLockSession>((ref) => NoteLockSession(service: ref.watch(appLockServiceProvider) ?? _NoService(), now: () => ref.read(clockProvider)().toUtc()));
@@ -69,7 +69,7 @@ class NoteLockActions {
 
   Future<UnlockResult> unlock(String noteId) async {
     final s = ref.read(noteLockSettingsProvider)[noteId] ?? const NoteLockSettings();
-    final r = await ref.read(noteLockSessionProvider).unlock(noteId, s, reason: 'Mở ghi chú đã khóa');
+    final r = await ref.read(noteLockSessionProvider).unlock(noteId, s, reason: AuthReason.openNote);
     ref.read(noteLockTickProvider.notifier).bump();
     return r;
   }

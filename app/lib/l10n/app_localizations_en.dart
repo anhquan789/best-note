@@ -12081,4 +12081,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wsUndoLeftSoon => 'expiring soon';
+
+  @override
+  String get authReasonUnlockApp => 'Unlock Team Notes';
+
+  @override
+  String get authReasonEnableLock => 'Turn on app lock';
+
+  @override
+  String get authReasonDisableLock => 'Turn off app lock';
+
+  @override
+  String get authReasonOpenNote => 'Open the locked note';
 }

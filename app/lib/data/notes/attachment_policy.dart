@@ -36,12 +36,6 @@ class AttachmentRejected extends AttachmentCheck {
 
 enum AttachmentProblem { empty, tooLarge, blockedType }
 
-String attachmentMessage(AttachmentProblem p, {int maxBytes = 25 * 1024 * 1024}) => switch (p) {
-      AttachmentProblem.empty => 'Tệp này trống nên không đính kèm được.',
-      AttachmentProblem.tooLarge => 'Tệp lớn hơn ${maxBytes ~/ (1024 * 1024)} MB. Hãy chọn tệp nhỏ hơn.',
-      AttachmentProblem.blockedType => 'Loại tệp này không được đính kèm vì lý do an toàn.',
-    };
-
 const _maxNameRunes = 120;
 const _fallbackName = 'tệp';
 final _forbidden = RegExp(r'[\u0000-\u001F\u007F:*?"<>|]');

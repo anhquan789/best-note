@@ -242,12 +242,9 @@ void main() {
     });
   });
 
-  test('mọi mức thời gian chờ có tên tiếng Việt hiển thị và khoảng thời gian tăng dần', () {
+  test('khoảng thời gian chờ tăng dần (nhãn hiển thị nằm ở ARB)', () {
     final secs = [for (final t in LockTimeout.values) t.duration.inSeconds];
     expect([...secs]..sort(), secs);
-    for (final t in LockTimeout.values) {
-      expect(t.label, isNotEmpty);
-    }
     expect(LockTimeout.immediately.duration, Duration.zero);
   });
 }

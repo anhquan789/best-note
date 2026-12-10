@@ -2,6 +2,7 @@ import 'dart:ui' show Locale;
 
 import '../core/utils/note_time.dart';
 import '../data/notes/note_views.dart';
+import '../data/security/app_lock.dart' show AuthReason;
 import '../data/security/note_lock.dart';
 import 'app_localizations.dart';
 
@@ -22,6 +23,14 @@ extension NoteTextL10n on AppLocalizations {
     if (d.inMinutes >= 1) return wsUndoLeftMinutes(d.inMinutes);
     return wsUndoLeftSoon;
   }
+
+  /// Lý do hiện trong hộp thoại xác thực của hệ điều hành.
+  String authReasonText(AuthReason r) => switch (r) {
+        AuthReason.unlockApp => authReasonUnlockApp,
+        AuthReason.enableLock => authReasonEnableLock,
+        AuthReason.disableLock => authReasonDisableLock,
+        AuthReason.openNote => authReasonOpenNote,
+      };
 
   /// Hai thư mục thông minh gợi ý (chưa lưu) có tên tiếng Việt cố định ở tầng dữ liệu; thư mục người dùng tạo giữ nguyên tên.
   String smartFolderName(SmartFolder f) {

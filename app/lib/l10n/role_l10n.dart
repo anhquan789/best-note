@@ -36,9 +36,9 @@ extension RoleL10n on AppLocalizations {
         'manage' => wsfPermManage,
         'transfer' => wsfPermTransfer,
         'delete' => wsfPermDelete,
-        _ => r.label,
+        _ => r.id,
       };
 
   /// Ghi chú điều kiện của dòng quyền (null nếu dòng không có).
-  String? permNote(PermRow r) => r.note == null ? null : (r.id == 'manage' ? wsfPermManageNote : r.note);
+  String? permNote(PermRow r) => r.hasNote ? wsfPermManageNote : null;
 }

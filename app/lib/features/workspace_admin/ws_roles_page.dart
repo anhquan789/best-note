@@ -72,7 +72,7 @@ class _Row extends StatelessWidget {
       PermCell.conditional => ('info', t.warn, t.warnSoft, context.l10n.wsAdminConditional),
       PermCell.no => ('x', t.ink3, t.surface2, context.l10n.wsAdminNo),
     };
-    final tappable = cell == PermCell.conditional && row.note != null;
+    final tappable = cell == PermCell.conditional && row.hasNote;
     return Semantics(
       button: tappable,
       label: '${context.l10n.permLabel(row)}: $text',
@@ -97,7 +97,7 @@ class _Row extends StatelessWidget {
                 child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: color), const SizedBox(width: AppTokens.s1), Text(text, style: ts(color, AppTokens.tXs, w: FontWeight.w700))]),
               ),
             ]),
-            if (open && row.note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.permNote(row)!, key: Key('note-${row.id}'), style: ts(t.ink2, AppTokens.tSm, h: 1.45))),
+            if (open && row.hasNote) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.permNote(row)!, key: Key('note-${row.id}'), style: ts(t.ink2, AppTokens.tSm, h: 1.45))),
           ]),
         ),
       ),

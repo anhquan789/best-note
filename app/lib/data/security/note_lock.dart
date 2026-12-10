@@ -79,7 +79,7 @@ class NoteLockSession {
 
   DateTime? retryAfter(String noteId) => _retryAfter[noteId];
 
-  Future<UnlockResult> unlock(String noteId, NoteLockSettings s, {String reason = ''}) async {
+  Future<UnlockResult> unlock(String noteId, NoteLockSettings s, {AuthReason reason = AuthReason.openNote}) async {
     if (!s.enabled) return UnlockResult.success;
     final until = _retryAfter[noteId];
     if (until != null && now().isBefore(until)) return UnlockResult.tooManyAttempts;

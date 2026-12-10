@@ -27,7 +27,7 @@ class AppLockState {
 
 class _NoService implements AppLockService {
   @override
-  Future<AuthOutcome> authenticate(String reason) async => AuthOutcome.unavailable;
+  Future<AuthOutcome> authenticate(AuthReason reason) async => AuthOutcome.unavailable;
 }
 
 /// Khóa ứng dụng: bọc [AppLockController] (logic thuần, đã có test) + lưu bền "đã bật" và thời gian chờ.

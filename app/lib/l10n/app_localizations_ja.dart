@@ -11218,4 +11218,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsUndoLeftSoon => 'まもなく期限切れ';
+
+  @override
+  String get authReasonUnlockApp => 'チームノートのロックを解除';
+
+  @override
+  String get authReasonEnableLock => 'アプリのロックをオンにする';
+
+  @override
+  String get authReasonDisableLock => 'アプリのロックをオフにする';
+
+  @override
+  String get authReasonOpenNote => 'ロックされたノートを開く';
 }
