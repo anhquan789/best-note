@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -41,12 +42,12 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// [id] là mã thật của sự kiện (UUID máy khách). Màn hình giữ một id cho mỗi lần soạn và truyền lại khi thử lại để việc lưu idempotent;
   /// không truyền thì sinh mới.
   Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, List<int> reminders = const []}) async {
-    if (!ref.read(currentRoleProvider).canEdit) throw const CalendarException('Bạn không có quyền tạo sự kiện');
+    if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(ErrCode.noPermCreateEvent.msg);
     final err = validateEventTitle(title);
     if (err != null) throw CalendarException(err);
-    if (!endUtc.isAfter(startUtc)) throw const CalendarException('Giờ kết thúc phải sau giờ bắt đầu.');
+    if (!endUtc.isAfter(startUtc)) throw CalendarException(ErrCode.endAfterStart.msg);
     final data = state.asData?.value;
-    if (data == null) throw const CalendarException('Lịch chưa tải xong, thử lại sau giây lát.');
+    if (data == null) throw CalendarException(ErrCode.calendarNotLoaded.msg);
     final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: normalizeReminders(reminders));
     state = AsyncData(data.copyWith(events: [for (final e in _events) if (e.id != draft.id) e, draft]));
     try {
@@ -59,7 +60,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
       rethrow;
     } catch (_) {
       _swap(draft, null);
-      throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+      throw CalendarException(ErrCode.eventSaveFailed.msg);
     }
   }
 
@@ -68,13 +69,13 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// Bản đã được sửa ở nơi khác: ném [CalendarException.conflict] và danh sách quay về bản mới (`remote`), giao diện giữ bản của người dùng
   /// để họ chọn "Giữ bản của tôi" (gọi lại với `next.copyWith(revision: remote.revision)`) hoặc "Dùng bản mới".
   Future<CalendarEvent> edit(CalendarEvent next) async {
-    _requireEdit('sửa');
+    _requireEdit(ErrCode.noPermEditEvent);
     final err = validateEventTitle(next.title);
     if (err != null) throw CalendarException(err);
-    if (!next.allDay && !next.endUtc!.isAfter(next.startUtc!)) throw const CalendarException('Giờ kết thúc phải sau giờ bắt đầu.');
+    if (!next.allDay && !next.endUtc!.isAfter(next.startUtc!)) throw CalendarException(ErrCode.endAfterStart.msg);
     final data = state.asData?.value;
     final before = data?.eventById(next.id);
-    if (data == null || before == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    if (data == null || before == null) throw CalendarException(ErrCode.eventNotFoundDeleted.msg);
     final clean = next.copyWith(title: next.title.trim());
     state = AsyncData(data.copyWith(events: [for (final e in data.events) e.id == next.id ? clean : e]));
     try {
@@ -86,7 +87,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
       rethrow;
     } catch (_) {
       _swap(clean, before);
-      throw const CalendarException('Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+      throw CalendarException(ErrCode.eventSaveFailed.msg);
     }
   }
 
@@ -94,10 +95,10 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// Gửi kèm revision đã thấy ([revision] mặc định là bản đang có): bản đã bị sửa ở nơi khác thì ném [CalendarException.conflict]
   /// và KHÔNG xóa (danh sách quay về bản mới).
   Future<CalendarEvent> delete(String id, {int? revision}) async {
-    _requireEdit('xóa');
+    _requireEdit(ErrCode.noPermDeleteEvent);
     final data = state.asData?.value;
     final removed = data?.eventById(id);
-    if (data == null || removed == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    if (data == null || removed == null) throw CalendarException(ErrCode.eventNotFoundDeleted.msg);
     state = AsyncData(data.copyWith(events: [for (final e in data.events) if (e.id != id) e]));
     try {
       final linksBefore = await _links();
@@ -110,13 +111,13 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
       rethrow;
     } catch (_) {
       _readdIfAbsent(removed);
-      throw const CalendarException('Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.');
+      throw CalendarException(ErrCode.eventDeleteFailed.msg);
     }
   }
 
   /// Hoàn tác xóa: thêm lại đúng sự kiện (cùng id) nên idempotent ở repository.
   Future<void> restore(CalendarEvent event) async {
-    _requireEdit('khôi phục');
+    _requireEdit(ErrCode.noPermRestoreEvent);
     _readd(event);
     try {
       // Dùng bản đã lưu (revision mới) để lần sửa kế tiếp không bị coi là xung đột với chính mình.
@@ -131,7 +132,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
       rethrow;
     } catch (_) {
       _swap(event, null);
-      throw const CalendarException('Không khôi phục được sự kiện. Kiểm tra mạng rồi thử lại.');
+      throw CalendarException(ErrCode.eventRestoreFailed.msg);
     }
   }
 
@@ -139,25 +140,25 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// Kiểm quyền, tên và giờ như [edit]; lạc quan, hoàn lại khi lỗi; chuỗi đã bị sửa ở nơi khác thì ném [CalendarException.conflict]
   /// và danh sách quay về bản mới (không tạo sự kiện mới). Trả về thay đổi đã áp dụng.
   Future<ScopedChange> editScoped(String eventId, DateTime occurrenceStartUtc, CalendarEvent edited, EditScope scope) async {
-    _requireEdit('sửa');
+    _requireEdit(ErrCode.noPermEditEvent);
     final err = validateEventTitle(edited.title);
     if (err != null) throw CalendarException(err);
-    if (!edited.allDay && !edited.endUtc!.isAfter(edited.startUtc!)) throw const CalendarException('Giờ kết thúc phải sau giờ bắt đầu.');
+    if (!edited.allDay && !edited.endUtc!.isAfter(edited.startUtc!)) throw CalendarException(ErrCode.endAfterStart.msg);
     final before = state.asData?.value.eventById(eventId);
-    if (before == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    if (before == null) throw CalendarException(ErrCode.eventNotFoundDeleted.msg);
     final seen = before.copyWith(revision: edited.revision);
     final change = applyScopedEdit(seen, occurrenceStartUtc, edited.copyWith(title: edited.title.trim()), scope, newId: newUuid);
-    return _applyScoped(before, change, 'Không lưu được sự kiện. Kiểm tra mạng rồi thử lại.');
+    return _applyScoped(before, change, ErrCode.eventSaveFailed.msg);
   }
 
   /// Xóa một lần của sự kiện lặp theo [scope] (xem `applyScopedDelete`); cùng quy ước lạc quan/hoàn lại/xung đột với [editScoped].
   Future<ScopedChange> deleteScoped(String eventId, DateTime occurrenceStartUtc, EditScope scope, {int? revision}) async {
-    _requireEdit('xóa');
+    _requireEdit(ErrCode.noPermDeleteEvent);
     final before = state.asData?.value.eventById(eventId);
-    if (before == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    if (before == null) throw CalendarException(ErrCode.eventNotFoundDeleted.msg);
     final change = applyScopedDelete(revision == null ? before : before.copyWith(revision: revision), occurrenceStartUtc, scope);
     final linksBefore = await _links();
-    await _applyScoped(before, change, 'Không xóa được sự kiện. Kiểm tra mạng rồi thử lại.');
+    await _applyScoped(before, change, ErrCode.eventDeleteFailed.msg);
     // Trả về thay đổi kèm liên kết đã gỡ để [restoreScoped] đặt lại (không dùng khi áp dụng thuận).
     return ScopedChange(
       upserts: change.upserts,
@@ -191,7 +192,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// Hoàn tác [deleteScoped]: đưa chuỗi [before] về như trước khi xóa theo [change].
   /// Liên kết sự kiện ⇄ ghi chú đã gỡ khi xóa ([ScopedChange.restoreLinks] của [change]) được đặt lại cùng giao dịch.
   Future<void> restoreScoped(CalendarEvent before, ScopedChange change) async {
-    _requireEdit('khôi phục');
+    _requireEdit(ErrCode.noPermRestoreEvent);
     final cur = state.asData?.value.eventById(before.id);
     if (cur == null || change.deletes.contains(before.id)) {
       _unlinked[before.id] = change.restoreLinks;
@@ -204,7 +205,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
       seriesBaseRevision: cur.revision,
       restoreLinks: change.restoreLinks,
     );
-    await _applyScoped(cur, undo, 'Không khôi phục được sự kiện. Kiểm tra mạng rồi thử lại.');
+    await _applyScoped(cur, undo, ErrCode.eventRestoreFailed.msg);
   }
 
   Future<ScopedChange> _applyScoped(CalendarEvent before, ScopedChange change, String failure) async {
@@ -244,8 +245,8 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     }
   }
 
-  void _requireEdit(String verb) {
-    if (!ref.read(currentRoleProvider).canEdit) throw CalendarException('Bạn không có quyền $verb sự kiện');
+  void _requireEdit(ErrCode denied) {
+    if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(denied.msg);
   }
 
   /// Thay [expected] bằng [replacement] (null = bỏ) CHỈ khi trong danh sách hiện tại sự kiện đó vẫn đúng là [expected] (cùng đối tượng).

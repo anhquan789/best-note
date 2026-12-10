@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../errors/err_code.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_tags_repository.dart';
 import 'database_providers.dart';
@@ -40,7 +41,7 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
   TagsRepository get _repo => ref.read(tagsRepositoryProvider);
 
   void _requireEdit() {
-    if (!ref.read(currentRoleProvider).canEdit) throw const TagException('Bạn không có quyền sửa thẻ');
+    if (!ref.read(currentRoleProvider).canEdit) throw TagException(ErrCode.noPermEditTag.msg);
   }
 
   Future<T> _guard<T>(List<Tag> rollback, Future<T> Function() op) async {
@@ -51,7 +52,7 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
       rethrow;
     } catch (_) {
       state = AsyncData(rollback);
-      throw const TagException('Không thực hiện được. Kiểm tra mạng rồi thử lại.');
+      throw TagException(ErrCode.actionFailed.msg);
     }
   }
 
@@ -82,7 +83,7 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
     final before = _items;
     final from = before.where((t) => t.id == fromId).firstOrNull;
     final to = before.where((t) => t.id == toId).firstOrNull;
-    if (fromId == toId || from == null || to == null) throw const TagException('Không gộp được thẻ này');
+    if (fromId == toId || from == null || to == null) throw TagException(ErrCode.tagMergeFailed.msg);
     state = AsyncData([for (final t in before) if (t.id != fromId) t.id == toId ? t.copyWith(count: t.count + from.count) : t]);
     await _guard(before, () => _repo.merge(fromId, toId));
     ref.invalidate(notesProvider);

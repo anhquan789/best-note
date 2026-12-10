@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../errors/err_code.dart';
 import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
@@ -67,7 +68,7 @@ class ConflictResolver {
     return true;
   }
 
-  Future<NoteConflict> _require(String opId) async => await load(opId) ?? (throw StateError('Xung đột này không còn cần xử lý.'));
+  Future<NoteConflict> _require(String opId) async => await load(opId) ?? (throw StateError(ErrCode.conflictNoLonger.msg));
 
   /// Gộp theo lựa chọn của người dùng (xem [applyMerge]) rồi xếp một thao tác lưu bản gộp.
   Future<void> resolve(String opId, {Map<String, MergeChoice> choices = const {}, MergeChoice title = MergeChoice.both}) async {

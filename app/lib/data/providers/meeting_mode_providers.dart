@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../errors/err_code.dart';
 import '../../core/state/app_state.dart';
 import '../meeting/text_to_event.dart';
 import '../models/calendar_event.dart';
@@ -20,7 +21,7 @@ class MeetingModeException implements Exception {
 typedef MeetingNoteEdit = Future<NoteDocument> Function(String noteId, NoteDocument Function(NoteDocument) edit);
 
 final meetingNoteEditProvider = Provider<MeetingNoteEdit>((ref) => (noteId, edit) async {
-  if (!ref.read(currentRoleProvider).canEdit) throw const MeetingModeException('Bạn không có quyền ghi vào ghi chú họp');
+  if (!ref.read(currentRoleProvider).canEdit) throw MeetingModeException(ErrCode.noPermWriteMeeting.msg);
   final repo = ref.read(noteDocumentsRepositoryProvider);
   try {
     var current = await repo.load(noteId);
@@ -35,11 +36,11 @@ final meetingNoteEditProvider = Provider<MeetingNoteEdit>((ref) => (noteId, edit
         current = e.remote!;
       }
     }
-    throw const MeetingModeException('Ghi chú vừa được sửa ở nơi khác. Hãy thử lại.');
+    throw MeetingModeException(ErrCode.noteEditedElsewhereRetry.msg);
   } on MeetingModeException {
     rethrow;
   } catch (_) {
-    throw const MeetingModeException('Không lưu được. Thử lại khi có mạng.');
+    throw MeetingModeException(ErrCode.saveRetryOnline.msg);
   }
 });
 

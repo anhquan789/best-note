@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../errors/err_code.dart';
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../../core/utils/zoned_time.dart';
@@ -41,12 +42,12 @@ typedef CreateSessionNote = Future<String> Function(String eventId, DateTime occ
 
 final createSessionNoteProvider = Provider<CreateSessionNote>(
   (ref) => (eventId, occurrence) async {
-    if (!ref.read(currentRoleProvider).canEdit) throw const CalendarException('Bạn không có quyền tạo ghi chú cho cuộc họp');
+    if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(ErrCode.noPermMeetingNote.msg);
     final base = ref.read(calendarProvider).asData?.value.eventById(eventId);
-    if (base == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    if (base == null) throw CalendarException(ErrCode.eventNotFoundDeleted.msg);
     final docs = ref.read(noteDocumentsRepositoryProvider);
     final links = ref.read(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
-    if (noteForOccurrence(links, eventId, occurrence) != null) throw const CalendarException('Lần họp này đã có ghi chú.');
+    if (noteForOccurrence(links, eventId, occurrence) != null) throw CalendarException(ErrCode.occurrenceHasNote.msg);
     NoteDocument? previous;
     final prevId = previousOccurrenceNote(links, eventId, occurrence);
     if (prevId != null) {
@@ -61,7 +62,7 @@ final createSessionNoteProvider = Provider<CreateSessionNote>(
     try {
       saved = await docs.create(record.doc.copyWith(revision: 0));
     } catch (_) {
-      throw const CalendarException('Không lưu được ghi chú. Thử lại khi có mạng.');
+      throw CalendarException(ErrCode.noteSaveRetryOnline.msg);
     }
     try {
       await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: eventId, occurrenceStartUtc: occurrence, noteId: saved.id));
@@ -69,7 +70,7 @@ final createSessionNoteProvider = Provider<CreateSessionNote>(
       try {
         await docs.discard(saved.id);
       } catch (_) {}
-      throw e is CalendarException ? e : const CalendarException('Không gắn được ghi chú vào cuộc họp.');
+      throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
     }
     return saved.id;
   },
@@ -87,12 +88,12 @@ typedef AttachNoteToEvent = Future<void> Function(String noteId, String eventId)
 
 final attachNoteToEventProvider = Provider<AttachNoteToEvent>(
   (ref) => (noteId, eventId) async {
-    if (!ref.read(currentRoleProvider).canEdit) throw const CalendarException('Bạn không có quyền gắn ghi chú');
+    if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(ErrCode.noPermAttachNote.msg);
     final base = ref.read(calendarProvider).asData?.value.eventById(eventId);
-    if (base == null) throw const CalendarException('Không tìm thấy sự kiện.');
+    if (base == null) throw CalendarException(ErrCode.eventNotFound.msg);
     final links = ref.read(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     final taken = base.isRecurring ? seriesNoteFor(links, eventId) != null : base.noteId.isNotEmpty;
-    if (taken) throw const CalendarException('Sự kiện này đã có ghi chú.');
+    if (taken) throw CalendarException(ErrCode.eventHasNote.msg);
     await ref.read(eventNotesProvider.notifier).unlinkNote(noteId);
     if (base.isRecurring) {
       await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: eventId, occurrenceStartUtc: null, noteId: noteId));

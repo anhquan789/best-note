@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../errors/err_code.dart';
 import '../db/app_database.dart';
 import 'attachment_cleanup.dart';
 import '../db/outbox_op.dart';
@@ -24,7 +25,7 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
   @override
   Future<NoteDocument> load(String id) async {
     final rec = await db.notes.byId(id);
-    if (rec == null) throw const DocumentException('Không tìm thấy ghi chú (có thể đã bị xóa).');
+    if (rec == null) throw DocumentException(ErrCode.noteNotFoundDeleted.msg);
     return rec.doc;
   }
 
@@ -44,7 +45,7 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
   @override
   Future<NoteDocument> save(NoteDocument doc) => db.transaction(() async {
         final cur = await db.notes.byId(doc.id);
-        if (cur == null) throw const DocumentException('Không tìm thấy ghi chú (có thể đã bị xóa ở nơi khác).');
+        if (cur == null) throw DocumentException(ErrCode.noteNotFoundElsewhere.msg);
         if (cur.doc.revision != doc.revision) throw DocumentException.conflict(cur.doc);
         final saved = doc.copyWith(revision: cur.doc.revision + 1);
         await db.notes.upsert(cur.copyWith(doc: saved, updatedAt: now().toUtc()));

@@ -1,4 +1,5 @@
 import '../../core/state/prefs.dart';
+import '../errors/err_code.dart';
 import '../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -46,12 +47,12 @@ class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
   TemplatesRepository get _repo => ref.read(templatesRepositoryProvider);
 
   void _requireEdit() {
-    if (!ref.read(currentRoleProvider).canEdit) throw const TemplateException('Bạn không có quyền sửa mẫu');
+    if (!ref.read(currentRoleProvider).canEdit) throw TemplateException(ErrCode.noPermEditTemplate.msg);
   }
 
   NoteTemplate _custom(String id) {
     final t = _items.where((x) => x.id == id).firstOrNull;
-    if (t == null || !t.custom) throw const TemplateException('Chỉ sửa được mẫu của team');
+    if (t == null || !t.custom) throw TemplateException(ErrCode.onlyTeamTemplates.msg);
     return t;
   }
 
@@ -63,7 +64,7 @@ class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
       rethrow;
     } catch (_) {
       state = AsyncData(rollback);
-      throw const TemplateException('Không thực hiện được. Kiểm tra mạng rồi thử lại.');
+      throw TemplateException(ErrCode.actionFailed.msg);
     }
   }
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import '../models/note.dart';
 import '../repositories/notes_repository.dart';
 
@@ -18,7 +19,7 @@ class FakeNotesRepository implements NotesRepository {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     switch (scenario) {
       case FakeNotesScenario.error:
-        throw const NotesLoadException('Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.');
+        throw NotesLoadException(ErrCode.localDataOk.msg);
       case FakeNotesScenario.empty:
         return const NotesSnapshot(notes: []);
       default:

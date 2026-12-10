@@ -1,4 +1,5 @@
 import 'note_lock_providers.dart';
+import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/guards.dart';
@@ -58,10 +59,10 @@ typedef MeetingQuickNote = Future<String> Function(MeetingEntry entry, String te
 
 final meetingQuickNoteProvider = Provider<MeetingQuickNote>(
   (ref) => (entry, text) async {
-    if (!ref.read(currentRoleProvider).canEdit) throw const CalendarException('Bạn không có quyền ghi chú cho cuộc họp');
-    if (text.trim().isEmpty) throw const CalendarException('Hãy ghi ít nhất một dòng');
+    if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(ErrCode.noPermMeetingNotes.msg);
+    if (text.trim().isEmpty) throw CalendarException(ErrCode.writeOneLine.msg);
     final base = ref.read(calendarProvider).asData?.value.eventById(entry.event.id);
-    if (base == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa).');
+    if (base == null) throw CalendarException(ErrCode.eventNotFoundDeleted.msg);
     final occurrence = base.isRecurring ? entry.event.startUtc : null;
     final record = buildMeetingNote(base, occurrenceStartUtc: occurrence, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
     // Nội dung vào đoạn ngay sau đề mục "Ghi chú".
@@ -73,7 +74,7 @@ final meetingQuickNoteProvider = Provider<MeetingQuickNote>(
     try {
       saved = await docs.create(record.doc.copyWith(blocks: blocks, revision: 0));
     } catch (_) {
-      throw const CalendarException('Không lưu được ghi chú. Thử lại khi có mạng.');
+      throw CalendarException(ErrCode.noteSaveRetryOnline.msg);
     }
     try {
       if (occurrence != null) {
@@ -85,7 +86,7 @@ final meetingQuickNoteProvider = Provider<MeetingQuickNote>(
       try {
         await docs.discard(saved.id);
       } catch (_) {}
-      throw e is CalendarException ? e : const CalendarException('Không gắn được ghi chú vào cuộc họp.');
+      throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
     }
     return saved.id;
   },

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../meeting/event_note_series.dart';
@@ -112,7 +113,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   EditorState get _s => state.requireValue;
 
   void _requireEdit() {
-    if (!ref.read(currentRoleProvider).canEdit) throw const DocumentException('Bạn không có quyền sửa ghi chú này');
+    if (!ref.read(currentRoleProvider).canEdit) throw DocumentException(ErrCode.noPermEditNote.msg);
   }
 
   void _change(NoteDocument doc, {bool defer = false}) {

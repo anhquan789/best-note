@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../errors/err_code.dart';
 import '../storage/local_files.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_trash_repository.dart';
@@ -34,7 +35,7 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
   TrashRepository get _repo => ref.read(trashRepositoryProvider);
 
   void _requireOnline() {
-    if (ref.read(offlineProvider)) throw const TrashException('Cần có mạng để xóa vĩnh viễn');
+    if (ref.read(offlineProvider)) throw TrashException(ErrCode.deleteForeverNet.msg);
   }
 
   /// Xử lý lần lượt [targets]; mục nào lỗi (và mọi mục sau nó) được trả về danh sách rồi ném lại lỗi.
@@ -49,7 +50,7 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
         rethrow;
       } catch (_) {
         state = AsyncData(_byNewest([..._items, ...targets.skip(i)]));
-        throw const TrashException('Không thực hiện được. Kiểm tra mạng rồi thử lại.');
+        throw TrashException(ErrCode.actionFailed.msg);
       }
     }
   }
@@ -85,7 +86,7 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
       } on TrashException {
         rethrow;
       } catch (_) {
-        throw const TrashException('Không hoàn tác được. Kiểm tra mạng rồi thử lại.');
+        throw TrashException(ErrCode.undoFailed.msg);
       }
       state = AsyncData(_byNewest([..._items, n]));
     }
