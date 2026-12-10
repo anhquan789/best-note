@@ -1014,9 +1014,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calShare => 'Share event';
 
   @override
-  String get calShareSoon => 'Sharing events comes in a later step';
-
-  @override
   String get calMore => 'More';
 
   @override
@@ -1039,16 +1036,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calOpenNote => 'Open event note';
 
   @override
-  String get calNoteSoon => 'Event notes come in a later step';
-
-  @override
   String get calYourTime => 'Time in your time zone · ';
 
   @override
   String get calOriginalZone => 'Original time zone: ';
-
-  @override
-  String get calOngoing => 'Happening now';
 
   @override
   String get calEnded => 'Ended';
@@ -1230,9 +1221,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calDeleteRepeatTitle => 'Delete repeating event?';
-
-  @override
-  String get calDeletedNoUndo => 'Deleted';
 
   @override
   String get calLocationTitle => 'Location';
@@ -1556,10 +1544,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dayRemoveTime => 'Remove time (keep only the due date)';
 
   @override
-  String get dayOfflineBanner =>
-      'Offline — showing downloaded data; changes sync later';
-
-  @override
   String get dayAddTaskTitle => 'Add task with due date';
 
   @override
@@ -1833,11 +1817,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String meetingSaved(String title) {
     return 'Saved the note for “$title”';
-  }
-
-  @override
-  String meetingQuickLabel(String title) {
-    return 'Quick note for $title';
   }
 
   @override
@@ -2317,9 +2296,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calDuplicate => 'Duplicate';
 
   @override
-  String get taskDoneDocTitle => 'Q4 planning meeting';
-
-  @override
   String get planBack => 'Back';
 
   @override
@@ -2625,9 +2601,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareRoleEditor => 'Editor';
 
   @override
-  String get shareChangeRoles => 'Change roles in Members';
-
-  @override
   String get shareAnatomy =>
       'The app\'s domain plus a random code. The link doesn\'t contain the note\'s title or content.';
 
@@ -2704,9 +2677,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkShareSendLink => 'Send link…';
 
   @override
-  String get linkShareCancel => 'Cancel';
-
-  @override
   String get linkShareRetry => 'Try again';
 
   @override
@@ -2775,9 +2745,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get linkShareNeedLogin =>
       'Sign-in and membership required. From the event they reach the event note according to their own permissions.';
-
-  @override
-  String get linkShareCreating => 'Creating link…';
 
   @override
   String get linkShareInviteTitle => 'Send invite link';
@@ -2906,10 +2873,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkShareLoading => 'Opening link';
-
-  @override
-  String get linkShareUnsupported =>
-      'The app can\'t open this type of link yet';
 
   @override
   String get planLimitTitleMembers => 'Member limit reached';
@@ -3649,9 +3612,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsReachResultHead => '3 · Result and suggestions';
 
   @override
-  String get settingsReachSaved => 'Measurement saved for this device.';
-
-  @override
   String get settingsReachSavedHint =>
       'Using the saved result. Tap again to measure anew.';
 
@@ -3686,9 +3646,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsReachReset => 'Use defaults (clear measurement)';
-
-  @override
-  String get settingsReachResetDone => 'Measurement cleared.';
 
   @override
   String get editSimImeTitle => 'Try typing Vietnamese and Japanese';
@@ -3901,9 +3858,6 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$name $label\nBuild: $build\nPlatform: $platform';
   }
-
-  @override
-  String get settingsMoreBack => 'Back';
 
   @override
   String get settingsMoreOfflineTitle => 'Use without a connection';
@@ -4653,9 +4607,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsM2StudioReset => 'Reset Studio';
 
   @override
-  String get settingsSecBack => 'Back';
-
-  @override
   String get settingsSecDevicesTitle => 'Signed-in devices';
 
   @override
@@ -4866,9 +4817,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSecDoneCode => 'Report ID';
-
-  @override
-  String get settingsSecDoneButton => 'Done';
 
   @override
   String get settingsSecAnother => 'Send another report';
@@ -5105,9 +5053,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPrefsNotesFolderNone => 'None';
 
   @override
-  String get settingsPrefsNotesTextSizeLink => 'App-wide text size';
-
-  @override
   String get settingsPrefsGestTitle => 'Gestures and feedback';
 
   @override
@@ -5161,10 +5106,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPrefsGestReset => 'Reset gestures to defaults';
 
   @override
-  String get settingsPrefsGestSwapped =>
-      'The two sides can\'t be the same: the other side switched to this side\'s previous choice.';
-
-  @override
   String get settingsPrefsKeysTitle => 'iPad shortcuts';
 
   @override
@@ -5187,12 +5128,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsPrefsKeysNoPerm =>
       'Nothing runs: you can only view or comment';
-
-  @override
-  String get settingsPrefsKeysMetaLabel => 'Command key ⌘';
-
-  @override
-  String get settingsPrefsKeysShiftLabel => '⇧ Shift key';
 
   @override
   String get settingsPrefsKeysOffline =>
@@ -5462,11 +5397,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String settingsPrefsExportEstimate(String size) {
-    return 'Estimated size: $size';
-  }
-
-  @override
   String get settingsPrefsExportWorkspaceFallback => 'Workspace';
 
   @override
@@ -5508,9 +5438,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wsAdminUnavailable =>
       'This feature isn\'t available in this version';
-
-  @override
-  String get wsAdminRetry => 'Try again';
 
   @override
   String get wsAdminCancel => 'Cancel';
@@ -5620,9 +5547,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap a role to see what they can do. Higher roles have all the permissions of lower roles.';
 
   @override
-  String get wsAdminMyRole => 'About my role';
-
-  @override
   String get wsAdminYes => 'Yes';
 
   @override
@@ -5642,9 +5566,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wsAdminChangeRole => 'Change role';
-
-  @override
-  String get wsAdminWillBeAbleTo => 'They will be able to';
 
   @override
   String get wsAdminDangerZone => 'Be careful';
@@ -5725,12 +5646,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get membersPageInvite => 'Invite';
-
-  @override
-  String get membersPageOnline => 'online';
-
-  @override
-  String get membersPageSoon => 'This screen is coming in a later step';
 
   @override
   String get membersPageNeedNet => 'You need a connection to do this';
@@ -6879,9 +6794,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You\'re online, so this action works normally.';
 
   @override
-  String get connectivityBack => 'Back';
-
-  @override
   String get wsDangerBack => 'Back';
 
   @override
@@ -6890,10 +6802,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wsDangerForbidden => 'Only the Owner can use this.';
-
-  @override
-  String get wsDangerErrorGeneric =>
-      'Couldn\'t do that. Nothing has changed; try again when you\'re online.';
 
   @override
   String get wsDangerTransferTitle => 'Transfer ownership';
@@ -7753,9 +7661,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attachmentFailed => 'Upload failed — the note is not affected';
-
-  @override
-  String get attachmentRemove => 'Remove file';
 
   @override
   String get attachmentPickerUnavailable =>

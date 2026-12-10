@@ -978,9 +978,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calShare => '予定を共有';
 
   @override
-  String get calShareSoon => '予定の共有は後のステップで追加されます';
-
-  @override
   String get calMore => 'その他';
 
   @override
@@ -1002,16 +999,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calOpenNote => '予定のノートを開く';
 
   @override
-  String get calNoteSoon => '予定のノートは後のステップで追加されます';
-
-  @override
   String get calYourTime => 'あなたのタイムゾーンでの時刻 · ';
 
   @override
   String get calOriginalZone => '元のタイムゾーン：';
-
-  @override
-  String get calOngoing => '進行中';
 
   @override
   String get calEnded => '終了';
@@ -1189,9 +1180,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get calDeleteRepeatTitle => '繰り返しの予定を削除しますか？';
-
-  @override
-  String get calDeletedNoUndo => '削除しました';
 
   @override
   String get calLocationTitle => '場所';
@@ -1509,9 +1497,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dayRemoveTime => '時刻を外す（期限日のみ残す）';
 
   @override
-  String get dayOfflineBanner => 'オフライン — 読み込み済みのデータを表示中。変更は後で同期します';
-
-  @override
   String get dayAddTaskTitle => '期限付きタスクを追加';
 
   @override
@@ -1781,11 +1766,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String meetingSaved(String title) {
     return '「$title」のノートを保存しました';
-  }
-
-  @override
-  String meetingQuickLabel(String title) {
-    return '$titleのクイックメモ';
   }
 
   @override
@@ -2251,9 +2231,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calDuplicate => '複製';
 
   @override
-  String get taskDoneDocTitle => '第4四半期の計画会議';
-
-  @override
   String get planBack => '戻る';
 
   @override
@@ -2541,9 +2518,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareRoleEditor => '編集者';
 
   @override
-  String get shareChangeRoles => 'メンバーでロールを変更';
-
-  @override
   String get shareAnatomy => 'アプリのドメインとランダムなコードで構成されます。リンクにノートのタイトルや内容は含まれません。';
 
   @override
@@ -2613,9 +2587,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get linkShareSendLink => 'リンクを送信…';
 
   @override
-  String get linkShareCancel => 'キャンセル';
-
-  @override
   String get linkShareRetry => '再試行';
 
   @override
@@ -2680,9 +2651,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get linkShareNeedLogin =>
       'サインインとメンバーであることが必要です。予定から、自分の権限に応じて予定のノートに入れます。';
-
-  @override
-  String get linkShareCreating => 'リンクを作成中…';
 
   @override
   String get linkShareInviteTitle => '招待リンクを送信';
@@ -2803,9 +2771,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get linkShareLoading => 'リンクを開いています';
-
-  @override
-  String get linkShareUnsupported => 'このタイプのリンクはまだ開けません';
 
   @override
   String get planLimitTitleMembers => 'メンバー数の上限に達しました';
@@ -3474,9 +3439,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsReachResultHead => '3 · 結果と提案';
 
   @override
-  String get settingsReachSaved => 'この端末の測定結果を保存しました。';
-
-  @override
   String get settingsReachSavedHint => '保存した結果を使用中です。もう一度タップすると測り直します。';
 
   @override
@@ -3508,9 +3470,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsReachReset => '既定を使う（測定結果を削除）';
-
-  @override
-  String get settingsReachResetDone => '測定結果を削除しました。';
 
   @override
   String get editSimImeTitle => 'ベトナム語と日本語の入力を試す';
@@ -3708,9 +3667,6 @@ class AppLocalizationsJa extends AppLocalizations {
   ) {
     return '$name $label\nビルド: $build\nプラットフォーム: $platform';
   }
-
-  @override
-  String get settingsMoreBack => '戻る';
 
   @override
   String get settingsMoreOfflineTitle => 'ネットワークなしで使う';
@@ -4404,9 +4360,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsM2StudioReset => 'スタジオをリセット';
 
   @override
-  String get settingsSecBack => '戻る';
-
-  @override
   String get settingsSecDevicesTitle => 'サインイン済みの端末';
 
   @override
@@ -4602,9 +4555,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsSecDoneCode => '報告ID';
-
-  @override
-  String get settingsSecDoneButton => '完了';
 
   @override
   String get settingsSecAnother => '別の報告を送る';
@@ -4810,9 +4760,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsPrefsNotesFolderNone => 'なし';
 
   @override
-  String get settingsPrefsNotesTextSizeLink => 'アプリ全体の文字サイズ';
-
-  @override
   String get settingsPrefsGestTitle => 'ジェスチャーとフィードバック';
 
   @override
@@ -4865,10 +4812,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsPrefsGestReset => 'ジェスチャーを既定に戻す';
 
   @override
-  String get settingsPrefsGestSwapped =>
-      '左右を同じにはできません。もう一方は、こちらの以前の選択に切り替わりました。';
-
-  @override
   String get settingsPrefsKeysTitle => 'iPadのショートカット';
 
   @override
@@ -4890,12 +4833,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsPrefsKeysNoPerm => '何も実行されません。閲覧またはコメントのみの権限です';
-
-  @override
-  String get settingsPrefsKeysMetaLabel => 'コマンドキー ⌘';
-
-  @override
-  String get settingsPrefsKeysShiftLabel => '⇧ Shiftキー';
 
   @override
   String get settingsPrefsKeysOffline =>
@@ -5160,11 +5097,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String settingsPrefsExportEstimate(String size) {
-    return '推定サイズ: $size';
-  }
-
-  @override
   String get settingsPrefsExportWorkspaceFallback => 'ワークスペース';
 
   @override
@@ -5203,9 +5135,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsAdminUnavailable => 'この機能はこのバージョンでは利用できません';
-
-  @override
-  String get wsAdminRetry => '再試行';
 
   @override
   String get wsAdminCancel => 'キャンセル';
@@ -5312,9 +5241,6 @@ class AppLocalizationsJa extends AppLocalizations {
       'ロールをタップすると、できることを確認できます。上位のロールは下位のロールの権限をすべて持ちます。';
 
   @override
-  String get wsAdminMyRole => '自分のロールについて';
-
-  @override
   String get wsAdminYes => 'あり';
 
   @override
@@ -5334,9 +5260,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsAdminChangeRole => 'ロールを変更';
-
-  @override
-  String get wsAdminWillBeAbleTo => 'できること';
 
   @override
   String get wsAdminDangerZone => '注意が必要な操作';
@@ -5412,12 +5335,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get membersPageInvite => '招待';
-
-  @override
-  String get membersPageOnline => 'オンライン';
-
-  @override
-  String get membersPageSoon => 'この画面は次のステップで追加されます';
 
   @override
   String get membersPageNeedNet => 'この操作にはネットワーク接続が必要です';
@@ -6438,9 +6355,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get connectivityResultOnline => 'オンラインのため、この操作は通常どおり動作します。';
 
   @override
-  String get connectivityBack => '戻る';
-
-  @override
   String get wsDangerBack => '戻る';
 
   @override
@@ -6448,10 +6362,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsDangerForbidden => 'これを使えるのはオーナーだけです。';
-
-  @override
-  String get wsDangerErrorGeneric =>
-      '実行できませんでした。何も変更されていません。オンラインのときにもう一度お試しください。';
 
   @override
   String get wsDangerTransferTitle => 'オーナー権限を移譲';
@@ -7231,9 +7141,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get attachmentFailed => 'アップロードに失敗しました — ノートには影響ありません';
-
-  @override
-  String get attachmentRemove => 'ファイルを削除';
 
   @override
   String get attachmentPickerUnavailable => 'このバージョンではファイルの選択は利用できません。';

@@ -501,7 +501,6 @@
   "calEdit": "Sửa",
   "calDelete": "Xóa",
   "calShare": "Chia sẻ sự kiện",
-  "calShareSoon": "Chia sẻ sự kiện sẽ có ở bước sau",
   "calMore": "Thêm",
   "calDuplicateSoon": "Nhân bản sự kiện sẽ có ở bước sau",
   "calDeleteEvent": "Xóa sự kiện",
@@ -509,10 +508,8 @@
   "calViewOnlyEvent": "Bạn chỉ xem được sự kiện này — không có lệnh Sửa hoặc Xóa.",
   "calNoNote": "Sự kiện này chưa có ghi chú.",
   "calOpenNote": "Mở ghi chú sự kiện",
-  "calNoteSoon": "Ghi chú sự kiện sẽ có ở bước sau",
   "calYourTime": "Giờ theo múi giờ của bạn · ",
   "calOriginalZone": "Múi giờ gốc: ",
-  "calOngoing": "Đang diễn ra",
   "calEnded": "Đã kết thúc",
   "calDeleteViewOnly": "Bạn chỉ có quyền xem nên không xóa được sự kiện.",
   "calCancel": "Hủy",
@@ -572,7 +569,6 @@
   "calScopeAll": "Tất cả các lần",
   "calScopeSave": "Lưu",
   "calDeleteRepeatTitle": "Xóa sự kiện lặp lại?",
-  "calDeletedNoUndo": "Đã xóa",
   "calLocationTitle": "Địa điểm",
   "calLocationHint": "Phòng họp, địa chỉ hoặc liên kết họp",
   "calLocationLocked": "Bạn xem được địa điểm nhưng không sửa.",
@@ -782,7 +778,6 @@
   "daySetTime": "Đặt giờ",
   "daySetTimeTitle": "Đặt giờ cho công việc",
   "dayRemoveTime": "Bỏ giờ (chỉ giữ ngày hạn)",
-  "dayOfflineBanner": "Ngoại tuyến — hiện dữ liệu đã tải; thay đổi sẽ đồng bộ sau",
   "dayAddTaskTitle": "Thêm việc có hạn",
   "dayTaskHint": "Ví dụ: Gửi báo giá",
   "dayAdd": "Thêm",
@@ -978,14 +973,6 @@
   },
   "meetingSaved": "Đã lưu ghi chú cho “{title}”",
   "@meetingSaved": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "meetingQuickLabel": "Ghi nhanh cho {title}",
-  "@meetingQuickLabel": {
     "placeholders": {
       "title": {
         "type": "String"
@@ -1345,7 +1332,6 @@
     }
   },
   "calDuplicate": "Nhân bản",
-  "taskDoneDocTitle": "Họp kế hoạch quý 4",
   "planBack": "Quay lại",
   "planSoon": "Màn này sẽ có ở bước sau",
   "planFree": "Miễn phí",
@@ -1440,7 +1426,6 @@
   "shareRoleViewer": "Người xem",
   "shareRoleCommenter": "Bình luận",
   "shareRoleEditor": "Chỉnh sửa",
-  "shareChangeRoles": "Đổi vai trò ở Thành viên",
   "shareAnatomy": "Tên miền của app + mã ngẫu nhiên. Liên kết không chứa tiêu đề hay nội dung ghi chú.",
   "shareCopy": "Sao chép liên kết",
   "shareCopied": "Đã sao chép",
@@ -1464,7 +1449,6 @@
   "linkShareCopied": "Đã sao chép liên kết",
   "linkShareSend": "Gửi…",
   "linkShareSendLink": "Gửi liên kết…",
-  "linkShareCancel": "Hủy",
   "linkShareRetry": "Thử lại",
   "linkShareBack": "Quay lại",
   "linkShareUnavailable": "Chia sẻ bằng liên kết chưa khả dụng ở bản này",
@@ -1486,7 +1470,6 @@
   "linkShareRecipientSees": "Người nhận sẽ thấy",
   "linkShareOwnTimezone": "Giờ theo múi giờ của từng người",
   "linkShareNeedLogin": "Cần đăng nhập và là thành viên. Từ sự kiện, họ vào được ghi chú sự kiện theo quyền của mình.",
-  "linkShareCreating": "Đang tạo liên kết…",
   "linkShareInviteTitle": "Gửi liên kết mời",
   "linkShareOnlyAdmin": "Chỉ Chủ sở hữu và Quản trị viên mới gửi được liên kết mời",
   "linkShareOnlyAdminHint": "Bạn có thể nhờ họ mời đồng đội, hoặc xem ai đang ở trong không gian.",
@@ -1526,7 +1509,6 @@
   "linkShareValidTitleInvite": "Bạn được mời vào một không gian",
   "linkShareValidText": "Đăng nhập bằng tài khoản của bạn để xem. Nội dung chỉ hiện khi bạn là thành viên.",
   "linkShareLoading": "Đang mở liên kết",
-  "linkShareUnsupported": "App chưa mở được loại liên kết này",
   "planLimitTitleMembers": "Đã đạt giới hạn thành viên",
   "planLimitTitleWorkspaces": "Đã đạt giới hạn không gian",
   "planLimitTitleStorage": "Đã đạt giới hạn dung lượng",
@@ -1800,7 +1782,6 @@
   "settingsReachHintTitle": "Chạm ít nhất 3 điểm để xem gợi ý",
   "settingsReachHintText": "Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên.",
   "settingsReachResultHead": "3 · Kết quả và gợi ý",
-  "settingsReachSaved": "Đã lưu kết quả đo cho máy này.",
   "settingsReachSavedHint": "Đang dùng kết quả đã lưu. Chạm lại để đo mới.",
   "settingsReachZoneHead": "Điều khiển chính của app",
   "settingsReachToolbar": "Thanh công cụ",
@@ -1812,7 +1793,6 @@
   "settingsReachApplyAll": "Áp dụng tất cả gợi ý",
   "settingsReachStudio": "Tinh chỉnh trong Studio",
   "settingsReachReset": "Dùng mặc định (xóa kết quả đo)",
-  "settingsReachResetDone": "Đã xóa kết quả đo.",
   "editSimImeTitle": "Thử gõ tiếng Việt và tiếng Nhật",
   "editSimImeOffline": "Ngoại tuyến — gõ vẫn đúng như khi có mạng",
   "editSimImeLead": "Bật Telex/VNI hoặc 日本語 trên bàn phím máy, chạm vào ô và gõ như bình thường. Chữ đang soạn có gạch chân; nhật ký bên dưới ghi lại từng thay đổi của bộ gõ.",
@@ -1963,7 +1943,6 @@
       }
     }
   },
-  "settingsMoreBack": "Quay lại",
   "settingsMoreOfflineTitle": "Dùng khi không có mạng",
   "settingsMoreOfflineLead": "Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp.",
   "settingsMoreOfflineWait": "Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng.",
@@ -2217,7 +2196,6 @@
   "settingsM2StudioScope": "Màu nhấn theo tài khoản; các mục còn lại chỉ ở máy này. Mọi thay đổi có trong Nhật ký cài đặt.",
   "settingsM2StudioApplyNote": "Hiện chỉ xem trước; áp dụng cho cả app ở bước sau.",
   "settingsM2StudioReset": "Đặt lại Studio",
-  "settingsSecBack": "Quay lại",
   "settingsSecDevicesTitle": "Thiết bị đã đăng nhập",
   "settingsSecDevicesLead": "Những máy đang đăng nhập tài khoản của bạn. Không nhận ra máy nào? Đăng xuất nó ngay — thông báo của tài khoản sẽ ngừng gửi tới máy đó.",
   "settingsSecDevicesOffline": "Ngoại tuyến — đang xem danh sách đã lưu. Đăng xuất máy khác cần mạng.",
@@ -2281,7 +2259,6 @@
   "settingsSecDoneTitle": "Đã gửi tới hỗ trợ",
   "settingsSecDoneText": "Chúng tôi đã nhận báo cáo của bạn. Hỗ trợ sẽ xem xét và xử lý; bạn không cần làm gì thêm.",
   "settingsSecDoneCode": "Mã báo cáo",
-  "settingsSecDoneButton": "Xong",
   "settingsSecAnother": "Gửi báo cáo khác",
   "settingsM2LogResetKeep1": "Ghi chú, sự kiện, bình luận và tệp đính kèm của bạn",
   "settingsM2LogResetKeep2": "Tài khoản đăng nhập, hồ sơ và các máy đã đăng nhập",
@@ -2396,7 +2373,6 @@
   "settingsPrefsNotesOpenLastHint": "Khi vào app, quay lại đúng ghi chú bạn đang sửa.",
   "settingsPrefsNotesFolderHead": "Thư mục mặc định cho ghi chú mới",
   "settingsPrefsNotesFolderNone": "Không có",
-  "settingsPrefsNotesTextSizeLink": "Cỡ chữ cả app",
   "settingsPrefsGestTitle": "Cử chỉ và phản hồi",
   "settingsPrefsGestLead": "Cử chỉ là tùy chọn trợ giúp, không phải cách duy nhất: mọi việc vẫn làm được bằng menu. Chỉ lưu trên máy này.",
   "settingsPrefsGestViewerNote": "Bạn đang là Người xem hoặc Người bình luận: cử chỉ Xóa và Chuyển thư mục bị khóa vì đây là ghi chú chung. Ghim vẫn dùng được và chỉ lưu riêng cho bạn.",
@@ -2413,7 +2389,6 @@
   "settingsPrefsGestSoundsHint": "Tiếng “tích” rất nhỏ khi vuốt, xong và xóa. Tôn trọng chế độ im lặng của máy.",
   "settingsPrefsGestLocked": "Bị khóa theo vai trò",
   "settingsPrefsGestReset": "Đặt lại cử chỉ về mặc định",
-  "settingsPrefsGestSwapped": "Hai bên không thể giống nhau: bên kia đã đổi sang lựa chọn cũ của bên này.",
   "settingsPrefsKeysTitle": "Phím tắt iPad",
   "settingsPrefsKeysLead": "Dành cho iPad có bàn phím rời. Giữ phím ⌘ trong app để hệ điều hành hiện danh sách này bằng ngôn ngữ đang chọn.",
   "settingsPrefsKeysTryHead": "Thử phím tắt",
@@ -2421,8 +2396,6 @@
   "settingsPrefsKeysNeedMeta": "Cần giữ ⌘ cùng phím này",
   "settingsPrefsKeysNone": "Chưa có phím tắt này",
   "settingsPrefsKeysNoPerm": "Không có gì chạy: bạn chỉ có quyền xem hoặc bình luận",
-  "settingsPrefsKeysMetaLabel": "Phím lệnh ⌘",
-  "settingsPrefsKeysShiftLabel": "Phím ⇧ Shift",
   "settingsPrefsKeysOffline": "Ngoại tuyến — phím tắt vẫn chạy với mọi thao tác hỗ trợ ngoại tuyến",
   "settingsPrefsExportTitle": "Xuất dữ liệu",
   "settingsPrefsExportNoPermTitle": "Chỉ Chủ sở hữu mới xuất được dữ liệu",
@@ -2521,14 +2494,6 @@
       }
     }
   },
-  "settingsPrefsExportEstimate": "Dung lượng ước tính: {size}",
-  "@settingsPrefsExportEstimate": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "settingsPrefsExportWorkspaceFallback": "Không gian",
   "releaseNote010Item1": "Lịch tháng, tuần, ngày và danh sách; chọn ngày đầu tuần, giờ 12/24 và hiện số tuần.",
   "releaseNote010Item2": "Tạo nhanh sự kiện với thời lượng mặc định tùy chọn.",
@@ -2542,7 +2507,6 @@
   "wsAdminSoon": "Màn này sẽ có ở bước sau",
   "wsAdminNeedNet": "Cần có mạng để thực hiện thao tác này",
   "wsAdminUnavailable": "Tính năng này chưa khả dụng ở bản này",
-  "wsAdminRetry": "Thử lại",
   "wsAdminCancel": "Hủy",
   "wsAdminSettingsTitle": "Cài đặt không gian làm việc",
   "wsAdminOfflineSettings": "Ngoại tuyến — chưa thể đổi tên hay màu",
@@ -2577,7 +2541,6 @@
   "wsAdminLoadErrorTitle": "Chưa tải được không gian",
   "wsAdminRolesTitle": "Vai trò và quyền",
   "wsAdminRolesIntro": "Chạm một vai trò để xem họ làm được gì. Vai trò cao có đủ quyền của vai trò thấp.",
-  "wsAdminMyRole": "Về vai trò của tôi",
   "wsAdminYes": "Có",
   "wsAdminConditional": "Có điều kiện",
   "wsAdminNo": "Không",
@@ -2585,7 +2548,6 @@
   "wsAdminMemberTitle": "Thành viên",
   "wsAdminRoleSection": "Vai trò",
   "wsAdminChangeRole": "Đổi vai trò",
-  "wsAdminWillBeAbleTo": "Họ sẽ làm được",
   "wsAdminDangerZone": "Vùng cần cẩn thận",
   "wsAdminKeepNotes": "Ghi chú họ đã tạo vẫn ở lại cho team.",
   "wsAdminRemoveMember": "Xóa thành viên",
@@ -2611,8 +2573,6 @@
   "membersPagePending": "Đang chờ phản hồi",
   "membersPageMe": "Bạn",
   "membersPageInvite": "Mời",
-  "membersPageOnline": "đang online",
-  "membersPageSoon": "Màn này sẽ có ở bước sau",
   "membersPageNeedNet": "Cần có mạng để thực hiện thao tác này",
   "membersPageNoResultTitle": "Không tìm thấy ai",
   "membersPageNoResultText": "Thử tên khác hoặc bỏ lọc vai trò.",
@@ -3268,11 +3228,9 @@
   "connectivityPermFirst": "Nếu bạn thiếu quyền, app báo về quyền trước, không báo về mạng.",
   "connectivityResultNow": "Làm được ngay. Thay đổi lưu trên máy và đồng bộ khi có mạng.",
   "connectivityResultOnline": "Có mạng nên thao tác này chạy bình thường.",
-  "connectivityBack": "Quay lại",
   "wsDangerBack": "Quay lại",
   "wsDangerOffline": "Cần có mạng — chưa có gì thay đổi, mọi thứ giữ nguyên.",
   "wsDangerForbidden": "Chỉ Chủ sở hữu mới dùng được mục này.",
-  "wsDangerErrorGeneric": "Chưa làm được. Chưa có gì thay đổi, hãy thử lại khi có mạng.",
   "wsDangerTransferTitle": "Chuyển quyền chủ sở hữu",
   "wsDangerTransferLead": "Chọn thành viên sẽ trở thành Chủ sở hữu mới. Bạn sẽ trở thành Quản trị viên.",
   "wsDangerTransferEmpty": "Chưa có thành viên nào khác",
@@ -3638,7 +3596,6 @@
   "attachmentRetry": "Thử lại",
   "attachmentWaiting": "Chờ mạng để tải lên",
   "attachmentFailed": "Tải lên thất bại — ghi chú không bị ảnh hưởng",
-  "attachmentRemove": "Gỡ tệp",
   "attachmentPickerUnavailable": "Chọn tệp chưa khả dụng trên bản này.",
   "attachmentNoteFallback": "Ghi chú",
   "imageTitle": "Ảnh trong ghi chú",

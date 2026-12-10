@@ -41,6 +41,7 @@ class UnusedClass {
   UnusedClass copy() => const UnusedClass();
 }
 enum UnusedEnum { a, b }
+extension UnusedExt on String { int get len2 => length; }
 @visibleForTesting
 String keptForTests() => 'k';
 String _privateUnused() => 'p';
@@ -83,6 +84,10 @@ void main() { usedFn(); useSelf(); print(usedConst); const UsedClass(); UsedClas
         allnames = self.names("unused") + self.names("test_only") + self.names("file_internal")
         for n in ["keptForTests", "_privateUnused", "generatedUnused"]:
             self.assertNotIn(n, allnames)
+
+    def test_named_extensions_are_not_reported(self):
+        allnames = self.names("unused") + self.names("test_only") + self.names("file_internal")
+        self.assertNotIn("UnusedExt", allnames)
 
     def test_arb_keys(self):
         self.assertEqual(self.names("unused_arb"), ["keyUnused"])
