@@ -20821,6 +20821,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'[日付]'**
   String get tplMinNextBody;
+
+  /// No description provided for @lockRelockImmediately.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngay'**
+  String get lockRelockImmediately;
+
+  /// No description provided for @lockRelockOneMinute.
+  ///
+  /// In vi, this message translates to:
+  /// **'1 phút'**
+  String get lockRelockOneMinute;
+
+  /// No description provided for @lockRelockFiveMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'5 phút'**
+  String get lockRelockFiveMinutes;
 }
 
 class _AppLocalizationsDelegate

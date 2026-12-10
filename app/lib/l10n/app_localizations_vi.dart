@@ -11570,4 +11570,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tplMinNextBody => '[日付]';
+
+  @override
+  String get lockRelockImmediately => 'Ngay';
+
+  @override
+  String get lockRelockOneMinute => '1 phút';
+
+  @override
+  String get lockRelockFiveMinutes => '5 phút';
 }

@@ -2,6 +2,7 @@ import 'dart:ui' show Locale;
 
 import '../core/utils/note_time.dart' show noteTimeYesterday;
 import '../data/notes/note_views.dart';
+import '../data/security/note_lock.dart';
 import 'app_localizations.dart';
 
 /// Chữ do tầng dữ liệu tạo sẵn bằng tiếng Việt nhưng hiện cho người dùng: nhãn thời gian của ghi chú và tên thư mục thông minh gợi ý.
@@ -22,4 +23,11 @@ extension NoteTextL10n on AppLocalizations {
     if (f.id == 'sf-week' && f.name == vi.smartDefaultWeek) return smartDefaultWeek;
     return f.name;
   }
+
+  /// Nhãn lựa chọn "Khóa lại sau" của khóa ghi chú.
+  String noteRelockLabel(NoteRelock r) => switch (r) {
+        NoteRelock.immediately => lockRelockImmediately,
+        NoteRelock.oneMinute => lockRelockOneMinute,
+        NoteRelock.fiveMinutes => lockRelockFiveMinutes,
+      };
 }

@@ -11131,4 +11131,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tplMinNextBody => '[日付]';
+
+  @override
+  String get lockRelockImmediately => 'すぐに';
+
+  @override
+  String get lockRelockOneMinute => '1分後';
+
+  @override
+  String get lockRelockFiveMinutes => '5分後';
 }

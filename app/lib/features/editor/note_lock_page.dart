@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../l10n/note_text_l10n.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -98,7 +100,7 @@ class NoteLockPage extends ConsumerWidget {
                               Semantics(
                                 button: true,
                                 selected: s.relock == r,
-                                label: r.label,
+                                label: context.l10n.noteRelockLabel(r),
                                 excludeSemantics: true,
                                 child: GestureDetector(
                                   key: Key('nl-relock-${r.name}'),
@@ -108,7 +110,7 @@ class NoteLockPage extends ConsumerWidget {
                                     constraints: const BoxConstraints(minHeight: AppTokens.touch),
                                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                                     decoration: BoxDecoration(color: s.relock == r ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: s.relock == r ? Border.all(color: t.primary) : null),
-                                    child: Center(widthFactor: 1, child: Text(r.label, style: ts(s.relock == r ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w700))),
+                                    child: Center(widthFactor: 1, child: Text(context.l10n.noteRelockLabel(r), style: ts(s.relock == r ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w700))),
                                   ),
                                 ),
                               ),
