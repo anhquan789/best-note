@@ -1,3 +1,4 @@
+import 'stored_texts_provider.dart';
 import 'dart:ui' show Locale;
 
 import '../../core/state/prefs.dart';
@@ -15,7 +16,7 @@ import '../repositories/templates_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final templatesRepositoryProvider = Provider<TemplatesRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => lookupAppLocalizations(ref.read(effectiveLocaleProvider)).commentsMe, outbox: ref.watch(outboxRecorderProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => lookupAppLocalizations(ref.read(effectiveLocaleProvider)).commentsMe, outbox: ref.watch(outboxRecorderProvider), texts: () => ref.read(storedTextsProvider));
   return FakeTemplatesRepository();
 });
 

@@ -1,6 +1,7 @@
 import 'dart:ui' show Locale;
 
 import '../core/utils/note_time.dart';
+import '../data/models/note.dart' show NoteUser;
 import '../data/notes/note_views.dart';
 import '../data/presence/presence.dart' show PresenceSummary;
 import '../data/security/app_lock.dart' show AuthReason;
@@ -38,6 +39,9 @@ extension NoteTextL10n on AppLocalizations {
     final names = [for (final v in s.avatars) v.isMe ? meLabel : v.member.name].join(', ');
     return s.extra > 0 ? presenceLabelMore(names, s.extra) : presenceLabelOne(names);
   }
+
+  /// Tên tác giả hiện ở danh sách: từ cuối của tên, hoặc "Thành viên cũ" khi đã rời.
+  String noteAuthorName(NoteUser u) => u.isFormer ? commentsUnknownAuthor : u.displayName;
 
   /// Hai thư mục thông minh gợi ý (chưa lưu) có tên tiếng Việt cố định ở tầng dữ liệu; thư mục người dùng tạo giữ nguyên tên.
   String smartFolderName(SmartFolder f) {

@@ -30,7 +30,7 @@ class DriftNotesRepository implements NotesRepository {
         pinned: r.pinned,
         folderId: r.doc.folderId,
         tagIds: r.tagIds,
-        by: author == null ? const NoteUser('Thành viên cũ', '?', 0) : NoteUser(author.name, author.initial, author.colorIndex),
+        by: author == null ? const NoteUser.former() : NoteUser(author.name, author.initial, author.colorIndex),
         // Hiện diện cộng tác chỉ có khi online (A3/M1).
         collab: 0,
         colorIndex: r.colorIndex,

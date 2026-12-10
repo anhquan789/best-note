@@ -5816,5 +5816,9 @@
   "calQuickRepeatDaily": "Lặp lại hằng ngày",
   "calQuickRepeatWeekly": "Lặp lại hằng tuần",
   "calQuickRepeatMonthly": "Lặp lại hằng tháng",
-  "calQuickRepeatYearly": "Lặp lại hằng năm"
+  "calQuickRepeatYearly": "Lặp lại hằng năm",
+  "storedCopyWord": "bản sao",
+  "storedTeamTemplateDesc": "Mẫu của team.",
+  "storedSmartFolderFallback": "Thư mục thông minh",
+  "storedFileFallback": "tệp"
 }

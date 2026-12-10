@@ -2,8 +2,16 @@ import '../../core/utils/note_time.dart';
 
 /// Model ghi chú dùng chung giữa tầng data và giao diện.
 class NoteUser {
-  const NoteUser(this.name, this.short, this.colorIndex);
+  const NoteUser(this.name, this.short, this.colorIndex) : isFormer = false;
+
+  /// Tác giả đã rời không gian: không có tên; giao diện hiện "Thành viên cũ" theo ngôn ngữ.
+  const NoteUser.former()
+      : name = '',
+        short = '?',
+        colorIndex = 0,
+        isFormer = true;
   final String name, short;
+  final bool isFormer;
 
   /// Chỉ số màu trong bảng màu theo token (`eventColors`), cùng quy ước với avatar thành viên.
   final int colorIndex;

@@ -183,7 +183,7 @@ class _Meta extends StatelessWidget {
           child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: AppTokens.tNano, fontWeight: FontWeight.w800, height: _lh)),
         ),
         const SizedBox(width: AppTokens.s1h),
-        Text(note.by.displayName, style: style),
+        Text(context.l10n.noteAuthorName(note.by), style: style),
         if (folderName.isNotEmpty) ...[const SizedBox(width: AppTokens.s1h), Flexible(child: Text('· $folderName', maxLines: 1, overflow: TextOverflow.ellipsis, style: style))],
         if (note.collab > 0) ...[
           const SizedBox(width: AppTokens.s1h),

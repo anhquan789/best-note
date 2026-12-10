@@ -11716,4 +11716,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get calQuickRepeatYearly => 'Lặp lại hằng năm';
+
+  @override
+  String get storedCopyWord => 'bản sao';
+
+  @override
+  String get storedTeamTemplateDesc => 'Mẫu của team.';
+
+  @override
+  String get storedSmartFolderFallback => 'Thư mục thông minh';
+
+  @override
+  String get storedFileFallback => 'tệp';
 }

@@ -1,3 +1,4 @@
+import 'stored_texts_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -38,7 +39,7 @@ final notesProvider = FutureProvider.autoDispose<NotesSnapshot>(
 /// Thao tác trên ghi chú (ghim, chuyển thư mục, gắn thẻ, nhân đôi, xóa). Release dùng Drift; debug/test dùng bản giả trên cùng kho với danh sách.
 final noteActionsRepositoryProvider = Provider<NoteActionsRepository>((ref) {
   if (ref.watch(useLocalDataProvider)) {
-    return DriftNoteActionsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider));
+    return DriftNoteActionsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider), texts: () => ref.read(storedTextsProvider));
   }
   return FakeNoteActionsRepository(ref.watch(fakeNotesStoreProvider));
 });

@@ -3492,5 +3492,9 @@
   "calQuickRepeatDaily": "Repeats daily",
   "calQuickRepeatWeekly": "Repeats weekly",
   "calQuickRepeatMonthly": "Repeats monthly",
-  "calQuickRepeatYearly": "Repeats yearly"
+  "calQuickRepeatYearly": "Repeats yearly",
+  "storedCopyWord": "copy",
+  "storedTeamTemplateDesc": "Team template.",
+  "storedSmartFolderFallback": "Smart folder",
+  "storedFileFallback": "file"
 }

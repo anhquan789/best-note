@@ -11268,4 +11268,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get calQuickRepeatYearly => '毎年繰り返し';
+
+  @override
+  String get storedCopyWord => 'コピー';
+
+  @override
+  String get storedTeamTemplateDesc => 'チームのテンプレート。';
+
+  @override
+  String get storedSmartFolderFallback => 'スマートフォルダ';
+
+  @override
+  String get storedFileFallback => 'ファイル';
 }

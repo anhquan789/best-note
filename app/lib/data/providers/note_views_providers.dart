@@ -1,3 +1,7 @@
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
+import 'stored_texts_provider.dart';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,16 +38,19 @@ const smartFolderMax = 20;
 const _foldersKey = 'pref.smartFolders';
 const _sortKey = 'pref.gallerySort';
 
-const _defaults = [
+/// Hai thư mục gợi ý mang tên tiếng Việt từ ARB `vi`; giao diện đổi sang ngôn ngữ đang chọn khi hiển thị (`smartFolderName`).
+final _vi = lookupAppLocalizations(const Locale('vi'));
+
+final _defaults = [
   SmartFolder(
     id: 'sf-todo',
-    name: 'Việc cần làm',
+    name: _vi.smartDefaultTodo,
     icon: 'checklist',
     rules: [ChecklistRule()],
   ),
   SmartFolder(
     id: 'sf-week',
-    name: 'Mới sửa tuần này',
+    name: _vi.smartDefaultWeek,
     icon: 'clock',
     rules: [EditedWithinRule(7)],
   ),
@@ -107,7 +114,7 @@ class SmartFoldersNotifier extends Notifier<List<SmartFolder>> {
     }
     final f = SmartFolder(
       id: newUuid(),
-      name: smartFolderName(name),
+      name: smartFolderName(name, fallback: ref.read(storedTextsProvider).smartFolderFallback),
       rules: List.of(rules),
       matchAll: matchAll,
     );

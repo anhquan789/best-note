@@ -1,3 +1,4 @@
+import '../models/stored_texts.dart';
 import '../../core/utils/text_fold.dart';
 import '../../core/utils/zoned_time.dart';
 import '../models/note.dart';
@@ -161,9 +162,9 @@ SmartFolderIssue? validateSmartFolder({
 }
 
 /// Tên để lưu: bỏ khoảng trắng thừa; rỗng thì dùng [fallback].
-String smartFolderName(String typed, {String fallback = 'Thư mục thông minh'}) {
+String smartFolderName(String typed, {String? fallback}) {
   final t = typed.trim().replaceAll(RegExp(r'\s+'), ' ');
-  return t.isEmpty ? fallback : t;
+  return t.isEmpty ? (fallback ?? StoredTexts.vi.smartFolderFallback) : t;
 }
 
 /// Bật/tắt một điều kiện (không trùng); không sửa danh sách gốc.
