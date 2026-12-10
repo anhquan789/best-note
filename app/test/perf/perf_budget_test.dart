@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/bootstrap.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
@@ -39,7 +40,7 @@ class _BigNotes implements NotesRepository {
   @override
   Future<NotesSnapshot> loadNotes() async => NotesSnapshot(notes: [
         for (var i = 0; i < n; i++)
-          NoteItem(id: 'n$i', title: 'Ghi chú $i', preview: 'Nội dung xem trước của ghi chú số $i', time: '09:00', pinned: i < 3, folderId: '', tagIds: const [], by: const NoteUser('Linh Trần', 'LT', 1), collab: 0, colorIndex: i % 8),
+          NoteItem(id: 'n$i', title: 'Ghi chú $i', preview: 'Nội dung xem trước của ghi chú số $i', time: const NoteTime(NoteTimeKind.clock, text: '09:00'), pinned: i < 3, folderId: '', tagIds: const [], by: const NoteUser('Linh Trần', 'LT', 1), collab: 0, colorIndex: i % 8),
       ]);
 }
 

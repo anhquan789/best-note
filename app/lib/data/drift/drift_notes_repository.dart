@@ -26,7 +26,7 @@ class DriftNotesRepository implements NotesRepository {
         id: r.id,
         title: r.doc.title,
         preview: _preview(r),
-        time: formatNoteTime(r.updatedAt, now, tz),
+        time: noteTimeOf(r.updatedAt, now, tz),
         pinned: r.pinned,
         folderId: r.doc.folderId,
         tagIds: r.tagIds,

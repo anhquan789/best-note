@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/data/models/note.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
@@ -8,7 +9,7 @@ import 'package:best_note/data/repositories/notes_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-NoteItem item(String id) => NoteItem(id: id, title: 'tiêu đề cũ $id', preview: '', time: '', pinned: false, folderId: '', tagIds: const [], by: const NoteUser('A', 'A', 0), collab: 0, colorIndex: 0);
+NoteItem item(String id) => NoteItem(id: id, title: 'tiêu đề cũ $id', preview: '', time: NoteTime.none, pinned: false, folderId: '', tagIds: const [], by: const NoteUser('A', 'A', 0), collab: 0, colorIndex: 0);
 
 class _Notes implements NotesRepository {
   @override

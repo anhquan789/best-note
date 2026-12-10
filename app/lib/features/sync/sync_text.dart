@@ -1,3 +1,4 @@
+import '../../l10n/note_text_l10n.dart';
 import 'dart:convert';
 
 import '../../core/models/workspace_role.dart';
@@ -99,8 +100,12 @@ SyncHeadline syncHeadline(AppLocalizations l, SyncStatus s) {
 String formatLastSynced(AppLocalizations l, DateTime? at, DateTime now, String tz) {
   if (at == null) return l.syncLastNever;
   if (now.difference(at) < const Duration(minutes: 1)) return l.syncLastJustNow;
-  final label = formatNoteTime(at, now, tz);
-  final text = RegExp(r'^\d\d:\d\d$').hasMatch(label) ? l.syncLastToday(label) : (label == noteTimeYesterday ? l.syncLastYesterday : label);
+  final label = noteTimeOf(at, now, tz);
+  final text = switch (label.kind) {
+    NoteTimeKind.clock => l.syncLastToday(label.text),
+    NoteTimeKind.yesterday => l.syncLastYesterday,
+    _ => l.noteTimeText(label),
+  };
   return l.syncLastSynced(text);
 }
 

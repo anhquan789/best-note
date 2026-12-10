@@ -1,3 +1,5 @@
+import '../../core/utils/note_time.dart';
+
 /// Model ghi chú dùng chung giữa tầng data và giao diện.
 class NoteUser {
   const NoteUser(this.name, this.short, this.colorIndex);
@@ -27,7 +29,10 @@ class NoteItem {
     this.updatedAtUtc,
     this.hasChecklist = false,
   });
-  final String id, title, preview, time;
+  final String id, title, preview;
+
+  /// Lần sửa cuối ở dạng có kiểu; hiển thị bằng `AppLocalizations.noteTimeText`.
+  final NoteTime time;
 
   /// Id thư mục chứa ghi chú ('' = không thư mục); tên được tra từ danh sách thư mục nên đổi tên không làm mất liên kết.
   final String folderId;

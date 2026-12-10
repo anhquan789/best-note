@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/fake/fake_event_notes_repository.dart';
@@ -48,8 +49,8 @@ class _Tasks implements TasksRepository {
 class _Notes implements NotesRepository {
   @override
   Future<NotesSnapshot> loadNotes() async => const NotesSnapshot(notes: [
-        NoteItem(id: 'n1', title: 'Họp ngân sách', preview: '', time: '', pinned: false, folderId: '', tagIds: ['t-fin'], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
-        NoteItem(id: 'n2', title: 'Review', preview: '', time: '', pinned: false, folderId: '', tagIds: [], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
+        NoteItem(id: 'n1', title: 'Họp ngân sách', preview: '', time: NoteTime.none, pinned: false, folderId: '', tagIds: ['t-fin'], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
+        NoteItem(id: 'n2', title: 'Review', preview: '', time: NoteTime.none, pinned: false, folderId: '', tagIds: [], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
       ]);
 }
 

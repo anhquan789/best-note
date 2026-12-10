@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/data/drift/drift_notes_repository.dart';
 import 'package:best_note/data/models/member.dart';
@@ -39,7 +40,7 @@ void main() {
     expect(n.tagIds, ['t1']);
     expect(n.colorIndex, 4);
     expect(n.pinned, isTrue);
-    expect(n.time, 'Hôm qua');
+    expect(n.time, const NoteTime(NoteTimeKind.yesterday));
     expect(n.collab, 0, reason: 'hiện diện cộng tác chỉ có khi online (A3/M1)');
   });
 

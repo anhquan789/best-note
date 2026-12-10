@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
@@ -17,7 +18,7 @@ final now = DateTime.utc(2026, 12, 5, 2);
 DateTime vnTime(int d, int h) => DateTime.utc(2026, 12, d, h).subtract(const Duration(hours: 7));
 
 NoteItem n(String id, {bool pinned = false, List<String> tags = const [], bool check = false, DateTime? at, String preview = 'nội dung'}) =>
-    NoteItem(id: id, title: id.toUpperCase(), preview: preview, time: '', pinned: pinned, folderId: '', tagIds: tags, by: u, collab: 0, colorIndex: 0, updatedAtUtc: at, hasChecklist: check);
+    NoteItem(id: id, title: id.toUpperCase(), preview: preview, time: NoteTime.none, pinned: pinned, folderId: '', tagIds: tags, by: u, collab: 0, colorIndex: 0, updatedAtUtc: at, hasChecklist: check);
 
 class _Repo implements NotesRepository {
   _Repo(this.notes);

@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -42,7 +43,7 @@ List<NoteItem> _notes() => [
       id: 'n$i',
       title: 'Ghi chú $i',
       preview: 'Nội dung xem trước của ghi chú số $i',
-      time: '09:00',
+      time: const NoteTime(NoteTimeKind.clock, text: '09:00'),
       pinned: false,
       folderId: '',
       tagIds: const [],

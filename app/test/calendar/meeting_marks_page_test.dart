@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -71,7 +72,7 @@ class _Tasks implements TasksRepository {
 class _Notes implements NotesRepository {
   @override
   Future<NotesSnapshot> loadNotes() async => const NotesSnapshot(notes: [
-        NoteItem(id: 'n1', title: 'Họp tuần 30/11', preview: 'Chốt phạm vi beta', time: 'T2', pinned: false, folderId: '', tagIds: [], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
+        NoteItem(id: 'n1', title: 'Họp tuần 30/11', preview: 'Chốt phạm vi beta', time: NoteTime(NoteTimeKind.weekday, weekday: DateTime.monday), pinned: false, folderId: '', tagIds: [], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
       ]);
 }
 
