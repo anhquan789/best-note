@@ -67,7 +67,7 @@ void main() {
     expect(byId['n1']!.by.name, 'Quân Phạm');
     expect(byId['n1']!.by.short, 'Q');
     expect(byId['n1']!.by.colorIndex, 2);
-    expect(byId['n2']!.by.name, 'Thành viên cũ');
+    expect(byId['n2']!.by.isFormer, isTrue, reason: 'tác giả đã rời là giá trị có kiểu; chữ theo ngôn ngữ lúc hiển thị');
     expect(byId['n2']!.by.short, '?');
   });
 }
