@@ -12137,4 +12137,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calQuickRepeatYearly => 'Repeats yearly';
+
+  @override
+  String get storedCopyWord => 'copy';
+
+  @override
+  String get storedTeamTemplateDesc => 'Team template.';
+
+  @override
+  String get storedSmartFolderFallback => 'Smart folder';
+
+  @override
+  String get storedFileFallback => 'file';
 }

@@ -1,3 +1,4 @@
+import '../models/stored_texts.dart';
 import 'package:drift/drift.dart';
 
 import '../db/app_database.dart';
@@ -12,10 +13,13 @@ import '../sync/payloads.dart';
 /// Thao tác ghi chú trong Drift. Ghim là dữ liệu riêng của người dùng nên không đổi revision và không vào outbox;
 /// các thao tác còn lại tăng revision (cùng quy ước máy chủ) và xếp một thao tác `update`.
 class DriftNoteActionsRepository implements NoteActionsRepository {
-  DriftNoteActionsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox});
+  DriftNoteActionsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox, StoredTexts Function()? texts}) : texts = texts ?? (() => StoredTexts.vi);
   final AppDatabase db;
   final DateTime Function() now;
   final String Function() actorId;
+
+  /// Chữ lưu theo ngôn ngữ lúc nhân đôi (mặc định tiếng Việt).
+  final StoredTexts Function() texts;
   final String Function() newId;
   final OutboxRecorder? outbox;
 
@@ -74,7 +78,7 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
         final newNoteId = newId();
         final doc = NoteDocument(
           id: newNoteId,
-          title: '${n.doc.title} (bản sao)',
+          title: '${n.doc.title} (${texts().copyWord})',
           folderId: n.doc.folderId,
           revision: 1,
           blocks: [for (final b in n.doc.blocks) b.withId(newId())],

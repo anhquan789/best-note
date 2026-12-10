@@ -1,3 +1,5 @@
+import '../models/stored_texts.dart';
+
 /// Chính sách tệp đính kèm: giới hạn kích thước và chặn loại tệp thực thi/nguy hiểm. Kiểm tra SỚM ở app; kiểm tra thật (kích thước, quét, loại nội dung)
 /// còn phải ở Storage rules/Cloud Functions.
 class AttachmentPolicy {
@@ -6,10 +8,10 @@ class AttachmentPolicy {
   final Set<String> blockedExtensions;
 
   /// Rỗng/âm → [AttachmentProblem.empty]; quá [maxBytes] → tooLarge; đuôi tệp (sau khi làm sạch tên, không phân biệt hoa thường) bị chặn → blockedType.
-  AttachmentCheck validate({required String name, required int sizeBytes}) {
+  AttachmentCheck validate({required String name, required int sizeBytes, String? fallbackName}) {
     if (sizeBytes <= 0) return const AttachmentRejected(AttachmentProblem.empty);
     if (sizeBytes > maxBytes) return const AttachmentRejected(AttachmentProblem.tooLarge);
-    final safe = sanitizeFileName(name);
+    final safe = sanitizeFileName(name, fallback: fallbackName);
     final ext = _extOf(safe).toLowerCase();
     if (ext.isNotEmpty && blockedExtensions.contains(ext.substring(1))) return const AttachmentRejected(AttachmentProblem.blockedType);
     return AttachmentOk(safe);
@@ -37,7 +39,6 @@ class AttachmentRejected extends AttachmentCheck {
 enum AttachmentProblem { empty, tooLarge, blockedType }
 
 const _maxNameRunes = 120;
-const _fallbackName = 'tệp';
 final _forbidden = RegExp(r'[\u0000-\u001F\u007F:*?"<>|]');
 final _reserved = RegExp(r'^(con|prn|aux|nul|com[1-9]|lpt[1-9])$', caseSensitive: false);
 
@@ -50,12 +51,12 @@ String _cutRunes(String s, int max) => s.runes.length <= max ? s : String.fromCh
 
 /// Tên tệp an toàn: chỉ lấy phần cuối của đường dẫn (chặn `../`), bỏ ký tự điều khiển và `:*?"<>|`, bỏ khoảng trắng/dấu chấm cuối,
 /// tránh tên thiết bị của Windows (CON, NUL, COM1...), cắt còn tối đa 120 ký tự nhưng GIỮ phần mở rộng. Luôn không rỗng.
-String sanitizeFileName(String name) {
+String sanitizeFileName(String name, {String? fallback}) {
   final segments = name.split(RegExp(r'[/\\]')).where((s) => s.trim().isNotEmpty).toList();
   var s = segments.isEmpty ? '' : segments.last;
   s = s.replaceAll(_forbidden, '').trim().replaceFirst(RegExp(r'^\.{2,}'), '');
   s = s.replaceFirst(RegExp(r'[.\s]+$'), '');
-  if (s.isEmpty || s == '.') return _fallbackName;
+  if (s.isEmpty || s == '.') return fallback ?? StoredTexts.vi.fileFallback;
   final stem = s.split('.').first;
   if (_reserved.hasMatch(stem)) s = '_$s';
   if (s.runes.length > _maxNameRunes) {

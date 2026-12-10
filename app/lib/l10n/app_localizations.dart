@@ -21067,6 +21067,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Lặp lại hằng năm'**
   String get calQuickRepeatYearly;
+
+  /// No description provided for @storedCopyWord.
+  ///
+  /// In vi, this message translates to:
+  /// **'bản sao'**
+  String get storedCopyWord;
+
+  /// No description provided for @storedTeamTemplateDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu của team.'**
+  String get storedTeamTemplateDesc;
+
+  /// No description provided for @storedSmartFolderFallback.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư mục thông minh'**
+  String get storedSmartFolderFallback;
+
+  /// No description provided for @storedFileFallback.
+  ///
+  /// In vi, this message translates to:
+  /// **'tệp'**
+  String get storedFileFallback;
 }
 
 class _AppLocalizationsDelegate

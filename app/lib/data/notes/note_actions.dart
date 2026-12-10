@@ -2,29 +2,29 @@ import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../db/note_record.dart';
 import '../models/note_document.dart';
+import '../models/stored_texts.dart';
 
 /// Hành động trong menu của một ghi chú.
 enum NoteAction { pin, moveToFolder, editTags, duplicate, trash, share, export, restore, purge }
 
-final _copySuffix = RegExp(r'\(bản sao(?: (\d+))?\)$');
-
-String _copyTitle(String title) {
+/// Tiêu đề bản sao: thêm "(copy)" (từ theo ngôn ngữ lúc tạo), nhân đôi tiếp thì "(copy 2)", "(copy 3)"...; hậu tố của ngôn ngữ khác coi như một phần tên.
+String copyTitle(String title, StoredTexts texts) {
   final t = title.trim();
-  final m = _copySuffix.firstMatch(t);
+  final m = RegExp('\\(${RegExp.escape(texts.copyWord)}(?: (\\d+))?\\)\$').firstMatch(t);
   if (m != null) {
     final n = int.tryParse(m.group(1) ?? '') ?? 1;
-    return '${t.substring(0, m.start)}(bản sao ${n + 1})';
+    return '${t.substring(0, m.start)}(${texts.copyWord} ${n + 1})';
   }
-  return t.isEmpty ? '(bản sao)' : '$t (bản sao)';
+  return t.isEmpty ? '(${texts.copyWord})' : '$t (${texts.copyWord})';
 }
 
 /// Nhân đôi ghi chú: id mới cho ghi chú VÀ từng khối (idempotent theo id, không đụng bản gốc), giữ nội dung/thư mục/thẻ/màu; bản sao không ghim,
 /// không ở thùng rác, revision 1, tác giả là người nhân đôi, tiêu đề thêm "(bản sao)" ("(bản sao 2)"... khi nhân đôi tiếp).
-NoteRecord duplicateNote(NoteRecord src, {required String Function() newId, required DateTime now, required String actorId}) {
+NoteRecord duplicateNote(NoteRecord src, {required String Function() newId, required DateTime now, required String actorId, StoredTexts? texts}) {
   final id = newId();
   final blocks = [for (final b in src.doc.blocks) b.withId(newId())];
   return NoteRecord(
-    doc: NoteDocument(id: id, title: _copyTitle(src.doc.title), folderId: src.doc.folderId, revision: 1, blocks: blocks),
+    doc: NoteDocument(id: id, title: copyTitle(src.doc.title, texts ?? StoredTexts.vi), folderId: src.doc.folderId, revision: 1, blocks: blocks),
     updatedAt: now.toUtc(),
     colorIndex: src.colorIndex,
     icon: src.icon,

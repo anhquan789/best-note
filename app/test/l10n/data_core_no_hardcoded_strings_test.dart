@@ -32,7 +32,6 @@ const _allowed = <String, String>{
   'data/providers/auth_providers.dart': 'UnimplementedError cho lập trình viên (bản release chưa nối)',
   'data/providers/export_providers.dart': 'tên không gian dự phòng trong tên tệp xuất',
   'data/providers/meeting_providers.dart': 'so khớp tiêu đề khối "Ghi chú" đã LƯU trong ghi chú họp',
-  'data/providers/note_views_providers.dart': 'tên thư mục thông minh gợi ý LƯU dữ liệu; giao diện đổi qua smartFolderName',
   'data/providers/share_providers.dart': 'UnimplementedError cho lập trình viên (bản release chưa nối)',
   'data/settings/setting_scopes.dart': 'thông báo ArgumentError cho lập trình viên (không hiện cho người dùng)',
   'data/share/share_links.dart': 'ArgumentError cho lập trình viên',
