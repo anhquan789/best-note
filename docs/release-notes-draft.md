@@ -1,0 +1,160 @@
+# Có gì mới: BẢN NHÁP
+
+> Sinh tự động bằng `python3 tool/release_notes_draft.py` từ `docs/features/*/README.md`. Đây là BẢN NHÁP: chủ dự án duyệt, viết lại cho người dùng đọc
+> (mỗi mục một câu ngắn) rồi mới đưa vào ARB và `app/lib/features/settings/release_notes.dart` bằng một PR riêng. Mỗi dòng ghi thư mục nguồn để đối chiếu.
+
+## Menu hành động, ghi nhanh, ghim/gần đây
+
+- Thao tác ghi chú: ghim, thư mục, thẻ, nhân đôi, xóa · Ghim và Gần đây · Ghi chú nhanh. _(nguồn: docs/features/note-actions)_
+
+## Tệp đính kèm và ảnh
+
+- Tệp đính kèm và ảnh trong ghi chú. _(nguồn: docs/features/note-attach-image)_
+
+## Đọc và điều hướng ghi chú dài
+
+- Ghi chú dài (5000+ khối). _(nguồn: docs/features/note-long-doc)_
+- Người xem và người bình luận đọc ghi chú với trạng thái chỉ đọc rõ ràng; mọi người đọc ghi chú dài dễ hơn nhờ số từ, thời gian đọc và mục lục nhảy tới từng mục. _(nguồn: docs/features/note-readonly-outline)_
+
+## Định dạng và liên kết
+
+- Người dùng định dạng khối chữ (tiêu đề, tiêu đề phụ, nội dung, monospace, tô sáng) và chèn bảng để nhập số liệu ngay trong ghi chú; mọi thứ lưu, đồng bộ, gộp xung đột và xuất Ma… _(nguồn: docs/features/note-textstyle-table)_
+
+## Tổ chức và tiện ích
+
+- Xuất ghi chú và khóa từng ghi chú. _(nguồn: docs/features/note-export-lock)_
+
+## Phiên bản
+
+- Từ danh sách phiên bản xem được sự khác nhau giữa hai bản bất kỳ, đặt tên cho bản quan trọng ("Bản gửi khách") và kéo thanh dòng thời gian để thấy ghi chú ở từng thời điểm. _(nguồn: docs/features/note-versions-more)_
+- Lịch sử, xem và khôi phục phiên bản ghi chú. _(nguồn: docs/features/note-versions-ui)_
+
+## Cộng tác
+
+- Góp ý đúng chỗ trong ghi chú: bình luận gắn vào một đoạn, trả lời, đánh dấu đã xử lý, và không mất khi đoạn bị xóa. _(nguồn: docs/features/comments-ui)_
+- Ai đang xem ghi chú (hiện diện). _(nguồn: docs/features/edit-presence)_
+- Gộp ba bên khi đồng bộ. _(nguồn: docs/features/sync-three-way)_
+
+## Sự kiện
+
+- Người dùng đặt giờ sự kiện theo bước 15 phút, chọn màu có tên và hình riêng, xóa sự kiện (kể cả lặp theo phạm vi) và hoàn tác được, và xem các thay đổi lịch đang chờ đồng bộ khi… _(nguồn: docs/features/calendar-time-color-delete)_
+
+## Ghi chú sự kiện / tờ họp
+
+- Hoàn thành công việc ở Lịch và Ghi chú. _(nguồn: docs/features/day-done-sync)_
+- Họp lặp thì mỗi lần một ghi chú riêng: xem được mọi lần của chuỗi, so với lần trước và mang việc chưa xong sang, và ghi chú không mất khi sự kiện bị xóa. _(nguồn: docs/features/event-note-series)_
+- Ghi chú gắn với sự kiện. _(nguồn: docs/features/event-note-sheet)_
+
+## Họp và ghi chú trên lịch
+
+- Người dùng thấy ngay cuộc họp nào đã có ghi chú, cuộc họp nào đã diễn ra mà chưa ghi, lọc theo đó, và ghi nhanh cho cuộc họp đã qua. _(nguồn: docs/features/calendar-meeting-marks)_
+- Tìm trong ghi chú họp + Việc từ cuộc họp. _(nguồn: docs/features/meeting-find-todo)_
+
+## Thông báo
+
+- Thông báo: giờ yên lặng cho lời nhắc, hộp Thông báo. _(nguồn: docs/features/notif-more)_
+- Xin quyền thông báo đúng cách ở mọi lối vào (màn sự kiện lẫn Cài đặt › Thông báo): giải thích trước, chỉ hỏi hệ điều hành khi còn hỏi được, chỉ đường bật lại khi bị chặn; thử đư… _(nguồn: docs/features/notif-permission-flow)_
+
+## Mở app và ngoại tuyến
+
+- Người dùng luôn biết app đang ở trạng thái mạng nào và việc mình làm có cần mạng không. _(nguồn: docs/features/sync-states)_
+
+## Không gian làm việc
+
+- Chủ sở hữu chuyển quyền hoặc xóa không gian một cách an toàn (không thể lỡ tay, hoàn tác được); thành viên rời không gian; không bao giờ để không gian không có hoặc có hai chủ s… _(nguồn: docs/features/workspace-danger)_
+- Không gian làm việc: cài đặt, vai trò, chi tiết thành viên, chuyển nhanh. _(nguồn: docs/features/workspace-settings)_
+
+## Chia sẻ và liên kết
+
+- Chia sẻ liên kết: mời qua liên kết, chia sẻ sự kiện, mở liên kết, thẻ xem trước. _(nguồn: docs/features/share-links)_
+
+## Cài đặt còn lại
+
+- Thiết bị đã đăng nhập, Bảo mật, Báo cáo lạm dụng. _(nguồn: docs/features/settings-devices-report)_
+- Nhật ký cài đặt, Cài đặt nhanh, Tùy chỉnh lần đầu, Studio giao diện. _(nguồn: docs/features/settings-more-2)_
+- Người dùng chọn nơi app giữ sẵn dữ liệu cho lúc mất mạng, thấy app đổi bố cục theo bề rộng cửa sổ (kể cả khi xoay ngang) mà không mất việc đang làm, chọn thanh điều hướng 3 hay… _(nguồn: docs/features/settings-offline-layout)_
+- Quyền riêng tư: trung tâm, báo lỗi không lộ nội dung, tính năng tạm tắt. _(nguồn: docs/features/settings-privacy)_
+- Vùng với tới của ngón cái. _(nguồn: docs/features/settings-reach)_
+
+## Gói và giới hạn
+
+- Người dùng biết team đang ở gói nào, đã dùng bao nhiêu so với giới hạn, và chuyện gì xảy ra khi chạm giới hạn: **dữ liệu không bao giờ mất hay bị khóa**, chỉ việc thêm mới bị chặn. _(nguồn: docs/features/plans-limits)_
+
+## Lịch Google
+
+- Người dùng kết nối Lịch Google để xem sự kiện Google ngay cạnh lịch của không gian làm việc. _(nguồn: docs/features/gcal-readonly)_
+
+## i18n vi/en/ja bằng intl và ARB
+
+- Đa ngôn ngữ cho nhóm Lịch. _(nguồn: docs/features/i18n-calendar)_
+- Nhật ký cài đặt theo ngôn ngữ (chữ ở tầng data/). _(nguồn: docs/features/i18n-data-layer-1)_
+- Đa ngôn ngữ cho nhóm Ghi chú. _(nguồn: docs/features/i18n-notes-calendar)_
+- Đa ngôn ngữ phần còn lại,: quản trị không gian, thành viên, sheet giao việc. _(nguồn: docs/features/i18n-rest)_
+- Đa ngôn ngữ phần còn lại,: Xác thực. _(nguồn: docs/features/i18n-rest-auth)_
+- Đa ngôn ngữ phần còn lại,: Bình luận, Tệp đính kèm, Ảnh. _(nguồn: docs/features/i18n-rest-collab)_
+- Đa ngôn ngữ phần còn lại,: nhãn vai trò, ma trận quyền, thanh điều hướng dưới. _(nguồn: docs/features/i18n-rest-core)_
+- Đa ngôn ngữ phần còn lại,: thông báo lỗi của tầng dữ liệu. _(nguồn: docs/features/i18n-rest-data-1)_
+- Đa ngôn ngữ phần còn lại,: Trình soạn thảo, phần 1. _(nguồn: docs/features/i18n-rest-editor-1)_
+- Đa ngôn ngữ phần còn lại,: Trình soạn thảo, phần 2. _(nguồn: docs/features/i18n-rest-editor-2)_
+- Hàng đợi,, đợt cuối. _(nguồn: docs/features/i18n-rest-final)_
+- Đa ngôn ngữ phần còn lại,: hủy diệt không gian, kết nối, luồng thông báo, các lần họp. _(nguồn: docs/features/i18n-rest-flows)_
+- Đa ngôn ngữ phần còn lại,: Lịch Google và Không gian làm việc. _(nguồn: docs/features/i18n-rest-gcal-workspace)_
+- Đa ngôn ngữ phần còn lại,: Tìm kiếm, Thùng rác, Thẻ, Thư mục. _(nguồn: docs/features/i18n-rest-library)_
+- Đa ngôn ngữ phần còn lại,: Quyền riêng tư, khóa ứng dụng, tính năng tạm tắt, đăng xuất. _(nguồn: docs/features/i18n-rest-privacy)_
+- Đa ngôn ngữ phần còn lại,: Đồng bộ. _(nguồn: docs/features/i18n-rest-sync)_
+- Đa ngôn ngữ cho Cài đặt. _(nguồn: docs/features/i18n-settings)_
+- Đa ngôn ngữ cho Cài đặt, đợt cuối. _(nguồn: docs/features/i18n-settings-final)_
+- Đa ngôn ngữ cho Cài đặt, a: danh mục và ba màn. _(nguồn: docs/features/i18n-settings-rest)_
+- Đa ngôn ngữ cho Gói, Thông báo và Chia sẻ. _(nguồn: docs/features/i18n-settings-share)_
+- Tầng dữ liệu còn tiếng Việt cứng ở những chuỗi được LƯU: hậu tố "(bản sao)", mô tả mẫu "Mẫu của team.", tên thư mục thông minh dự phòng, tên tệp dự phòng "tệp", và tên tác giả đ… _(nguồn: docs/features/i18n-stored-strings)_
+- Câu nhập nhanh hiểu ngày cụ thể, "tuần sau" và khoảng giờ. _(nguồn: docs/features/quick-parse-dates)_
+- Câu nhập nhanh hiểu tiếng Việt, tiếng Anh, tiếng Nhật. _(nguồn: docs/features/quick-parse-multilang)_
+
+## Trợ năng và hiệu năng
+
+- Bắt lỗi toàn cục, nhật ký lỗi cục bộ và khối "Có lỗi xảy ra". _(nguồn: docs/features/global-error-handling)_
+- chỉ duyệt route ở ja và en. _(nguồn: docs/features/vi-200-overflow)_
+
+## Khác
+
+- Người dùng xem mình đang đăng nhập bằng tài khoản nào (tên, email, Google hay Apple) và biết tài khoản không có mật khẩu riêng. _(nguồn: docs/features/account-page)_
+- Người dùng bật khóa app bằng xác thực của hệ điều hành (Face ID / vân tay / mật mã máy); app che nội dung khi vào màn hình đa nhiệm và hỏi xác thực lại sau khoảng thời gian chờ… _(nguồn: docs/features/app-lock)_
+- Cài đặt lịch (thời lượng mặc định). _(nguồn: docs/features/calendar-settings)_
+- Người dùng bật "Hiện số tuần" để lịch tháng có thêm cột số tuần ISO 8601 bên trái. _(nguồn: docs/features/calendar-week-numbers)_
+- Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
+- Người dùng tự tìm câu trả lời cho các thắc mắc phổ biến và lấy được địa chỉ email hỗ trợ khi cần liên hệ. _(nguồn: docs/features/help-faq)_
+- Mẫu ghi chú có sẵn theo ngôn ngữ. _(nguồn: docs/features/i18n-data-layer-2)_
+- Lý do xác thực có kiểu, bỏ chuỗi Việt chết ở khóa, đính kèm, ma trận quyền. _(nguồn: docs/features/i18n-data-layer-8)_
+- Lát cuối của. _(nguồn: docs/features/i18n-data-layer-9)_
+- Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
+- Người dùng chọn tuần bắt đầu từ Thứ Hai, Chủ Nhật hoặc Thứ Bảy (hoặc để app theo ngôn ngữ), và mọi màn lịch (tháng, tuần, ngày, theo ngày) đổi theo ngay. _(nguồn: docs/features/region-settings)_
+- Người dùng xem app đang chiếm bao nhiêu dung lượng trên máy và có bao nhiêu ghi chú, sự kiện, việc, thay đổi chưa đồng bộ. _(nguồn: docs/features/storage-usage)_
+- Từ Cài đặt, người dùng mở được "Trung tâm đồng bộ" (hàng đợi chưa gửi, xung đột, thay đổi bị từ chối) thay vì gặp thông báo "Màn này sẽ có ở bước sau". _(nguồn: docs/features/sync-status)_
+- Người dùng xem danh sách các bản phát hành và thay đổi chính của từng bản; bản đang chạy có nhãn "Bạn đang dùng". _(nguồn: docs/features/whats-new)_
+
+## Nội bộ (không đưa vào Có gì mới)
+
+- a11y-semantics: nhánh `chore/a11y-semantics` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- app-icon: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- dead-code-sweep: nhánh `chore/dead-code-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- edit-ime-offline: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- font-size-ts-helper: nhánh `chore/font-size-ts-helper` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- golden-multilang-key-screens: nhánh `test/golden-multilang-key-screens` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- i18n-data-layer-3: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- i18n-data-layer-4: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- i18n-data-layer-5: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- i18n-data-layer-6: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- i18n-data-layer-7: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- i18n-foundation: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- i18n-ja-all-routes: nhánh `test/i18n-ja-all-routes` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- locale-format-audit: nhánh `test/locale-format-audit` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- note-find-collapse: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- note-style-checkdue-backlink: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- perf-cold-start-budget: nhánh `test/perf-cold-start-budget` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- perf-lazy-lists-rest: nhánh `chore/perf-lazy-lists-rest` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- perf-lazy-lists-tasks: nhánh `chore/perf-lazy-lists-tasks` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- perf-startup: nhánh `chore/perf-startup` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- settings-prefs: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- sync-merge-no-loss: nhánh `test/sync-merge-no-loss` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- test-only-code-triage: nhánh `chore/test-only-code-triage` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- time-format: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại

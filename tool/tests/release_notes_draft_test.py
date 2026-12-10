@@ -98,14 +98,14 @@ class DraftTest(unittest.TestCase):
         self.assertIn("Menu hành động ghi chú gồm ghim, chuyển thư mục, nhân đôi và xóa", self.md)
 
     def test_path_only_sentence_falls_back_to_title(self):
-        self.assertIn("- quét tệp".lower(), self.md.lower().replace("quét tệp.", "quét tệp"))
+        line = [l for l in self.md.split("\n") if "docs/features/path-only" in l][0]
+        self.assertTrue(line.startswith("- Quét tệp."), line)
 
     def test_grouped_by_work_package_title(self):
         self.assertIn("## Menu hành động, ghi nhanh, ghim/gần đây", self.md)
         self.assertIn("## Họp và ghi chú trên lịch", self.md)
         self.assertIn("## Khác", self.md)
         self.assertLess(self.md.index("## Menu hành động"), self.md.index("## Họp và ghi chú"))
-        self.assertNotIn("WP-", self.md.split("## Nội bộ")[0].replace("WP-", "WP-") if False else "")
 
     def test_internal_and_missing_readme_are_listed_not_invented(self):
         tail = self.md.split("## Nội bộ")[1]
@@ -120,6 +120,27 @@ class DraftTest(unittest.TestCase):
     def test_each_included_dir_appears_once_as_a_line(self):
         for n in ("meet-marks", "no-wp", "note-actions", "path-only"):
             self.assertEqual(self.md.count(f"docs/features/{n}"), 1, n)
+
+    def test_dangling_sentence_after_removing_internal_names_falls_back(self):
+        d = os.path.join(self.root, "docs", "features", "dangling")
+        os.makedirs(d)
+        with open(os.path.join(d, "README.md"), "w", encoding="utf-8") as f:
+            f.write("# Hiện diện khi sửa\n\n> Nhánh: `feat/presence`\n\nMã màn hình: SCR-EDIT-PRES.\n")
+        md = rn.build_draft(self.root, ["dangling"])
+        self.assertIn("- Hiện diện khi sửa. _(nguồn: docs/features/dangling)_", md)
+        self.assertNotIn("Mã màn hình", md)
+
+    def test_technical_only_features_go_to_internal(self):
+        d = os.path.join(self.root, "docs", "features", "techy")
+        os.makedirs(d)
+        with open(os.path.join(d, "README.md"), "w", encoding="utf-8") as f:
+            f.write("# Q61 lát 3: mã lỗi có kiểu (ErrCode) thay bảng tra chữ\n\n> Nhánh: `feat/i18n-data-layer-3`\n\nĐổi `errMsg` sang ErrCode và ARB.\n")
+        md = rn.build_draft(self.root, ["techy"])
+        self.assertNotIn("docs/features/techy", md.split("## Nội bộ")[0])
+        self.assertIn("techy", md.split("## Nội bộ")[1])
+
+    def test_group_title_has_no_parentheses(self):
+        self.assertEqual(rn.wp_titles(self.root)["01"], "Menu hành động, ghi nhanh, ghim/gần đây")
 
     def test_sanitize(self):
         self.assertEqual(rn.sanitize("Thêm menu (PR #115, Q40, WP-01, lát 2) cho ghi chú."), "Thêm menu cho ghi chú.")
