@@ -24,8 +24,9 @@ List<String> magicFontSizes(String src) {
       }
     }
     final value = src.substring(m.end, i).trim();
-    if (loose.allMatches(value).any((x) => double.parse(x.group(1)!) != 0))
+    if (loose.allMatches(value).any((x) => double.parse(x.group(1)!) != 0)) {
       hits.add('fontSize: $value');
+    }
   }
   return hits;
 }
@@ -64,10 +65,12 @@ List<String> magicTsSizes(String src) {
     args.add(src.substring(start, i));
     if (args.length < 2) continue;
     final size = args[1].trim();
-    if (RegExp(r'^\w+\s*:').hasMatch(size))
+    if (RegExp(r'^\w+\s*:').hasMatch(size)) {
       continue; // tham số có tên: ts(c, h: 1.2) không có cỡ chữ ở vị trí 2
-    if (loose.allMatches(size).any((x) => double.parse(x.group(1)!) != 0))
+    }
+    if (loose.allMatches(size).any((x) => double.parse(x.group(1)!) != 0)) {
       hits.add('ts(${args[0].trim()}, $size ...)');
+    }
   }
   return hits;
 }
