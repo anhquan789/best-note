@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -31,7 +32,7 @@ class WhatsNewPage extends ConsumerWidget {
                   child: Text(context.l10n.settingsWhatsNewCurrent, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w800)),
                 ),
             ]),
-            Text('${r.date.day}/${r.date.month}/${r.date.year}', style: ts(t.ink3, AppTokens.tXs)),
+            Text(formatNumericDate(context.l10n.localeName, r.date), style: ts(t.ink3, AppTokens.tXs)),
             const SizedBox(height: AppTokens.s2),
             for (final item in r.items(context.l10n))
               Padding(

@@ -69,7 +69,7 @@ class _PlanUpgradePageState extends ConsumerState<PlanUpgradePage> {
         for (final line in [
           '${l.workspaces} ${context.l10n.planWorkspaces.toLowerCase()}',
           '${l.members} ${context.l10n.planMembers.toLowerCase()}',
-          '${formatGb(l.storageBytes)} GB ${context.l10n.planStorage.toLowerCase()}',
+          '${formatGb(context.l10n.localeName, l.storageBytes)} GB ${context.l10n.planStorage.toLowerCase()}',
           '${context.l10n.planHistory}: ${context.l10n.planHistoryText(l.historyDays)}',
         ])
           Padding(padding: const EdgeInsets.only(bottom: AppTokens.s1), child: Text(line, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),

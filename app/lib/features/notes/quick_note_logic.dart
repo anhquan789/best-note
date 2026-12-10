@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import '../../data/models/note_document.dart';
 
 /// Logic thuần của Ghi chú nhanh (SCR-NOTE-QUICK, Gói WP-01).
@@ -40,13 +41,12 @@ NoteDocument quickDocument(String text, String Function() newBlockId) {
 }
 
 /// Văn bản sau khi chèn [token] ở cuối: công việc/gạch đầu dòng xuống dòng nếu dòng cuối chưa rỗng.
-String quickInsert(String text, QuickToken token, DateTime now) {
-  String two(int n) => n.toString().padLeft(2, '0');
+String quickInsert(String text, QuickToken token, DateTime now, {String lang = 'vi'}) {
   final piece = switch (token) {
     QuickToken.task => '☐ ',
     QuickToken.bullet => '• ',
-    QuickToken.time => '${two(now.hour)}:${two(now.minute)} ',
-    QuickToken.date => '${now.day}/${now.month} ',
+    QuickToken.time => '${formatClock(lang, now.hour, now.minute)} ',
+    QuickToken.date => '${formatMonthDay(lang, now)} ',
   };
   final lineBreak = text.isNotEmpty && !text.endsWith('\n') && (token == QuickToken.task || token == QuickToken.bullet);
   return '$text${lineBreak ? '\n' : ''}$piece';

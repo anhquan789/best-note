@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import '../../data/calendar/offline_queue.dart';
 import '../../data/db/outbox_op.dart';
 import '../../l10n/app_localizations.dart';
@@ -26,8 +27,8 @@ extension CalendarL10n on AppLocalizations {
   String dayChecked(bool done) => done ? dayCheckedOn : dayCheckedOff;
 
   String tickLabel(String task, bool done) => done ? meetTasksReopenLabel(task) : meetTasksTickLabel(task);
-  String dueDate(DateTime d) => '${d.day}/${d.month}';
-  String sourceLine(String title, DateTime d) => '$title · ${d.day}/${d.month}';
+  String dueDate(DateTime d) => formatMonthDay(localeName, d);
+  String sourceLine(String title, DateTime d) => '$title · ${formatMonthDay(localeName, d)}';
 
   String offlineCache(DateTime from, DateTime to) => from.year == to.year ? calOfflineCacheSameYear(from.month, to.month, to.year) : calOfflineCacheDiffYear(from.month, from.year, to.month, to.year);
   String offlineKind(OutboxKind k, String hm) => '${switch (k) { OutboxKind.create => calOfflineKindCreate, OutboxKind.update => calOfflineKindUpdate, OutboxKind.delete => calOfflineKindDelete }} · $hm';

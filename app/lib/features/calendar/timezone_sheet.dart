@@ -51,7 +51,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
 
   String _hm(String tz) {
     final w = wallTime(widget.atUtc, tz);
-    return '${w.hour.toString().padLeft(2, '0')}:${w.minute.toString().padLeft(2, '0')}';
+    return widget.labels.hm(w);
   }
 
   String _dayNote(String tz) {

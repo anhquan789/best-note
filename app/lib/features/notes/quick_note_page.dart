@@ -170,7 +170,7 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> {
                         onOpen: () => GoRouter.maybeOf(context)?.push('/notes/edit/$_lastId'),
                         onFinish: _leave,
                       )
-                    : _Editor(controller: _ctl, saved: _saved, busy: _busy, onChanged: _changed, onInsert: (k) => _setText(quickInsert(_ctl.text, k, DateTime.now())), onClear: _clear, onSave: _save),
+                    : _Editor(controller: _ctl, saved: _saved, busy: _busy, onChanged: _changed, onInsert: (k) => _setText(quickInsert(_ctl.text, k, DateTime.now(), lang: context.l10n.localeName)), onClear: _clear, onSave: _save),
           ),
         ]),
       ),

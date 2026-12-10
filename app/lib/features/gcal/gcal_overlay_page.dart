@@ -101,7 +101,7 @@ class GcalOverlayPage extends ConsumerWidget {
       return '${context.gs.dayLabel(e.startUtc)} · ${context.gs.allDay}';
     }
     final a = wallTime(e.startUtc, tz), b = wallTime(e.endUtc, tz);
-    return '${context.gs.dayLabel(a)} · ${GcalStrings.hm(a)}–${GcalStrings.hm(b)}';
+    return '${context.gs.dayLabel(a)} · ${context.gs.hm(a)}–${context.gs.hm(b)}';
   }
 
   @override
@@ -381,7 +381,7 @@ class _EventRow extends StatelessWidget {
   String _sub(BuildContext context) {
     final when = event.allDay
         ? context.gs.allDay
-        : '${GcalStrings.hm(wallTime(event.startUtc, tz))}–${GcalStrings.hm(wallTime(event.endUtc, tz))}';
+        : '${context.gs.hm(wallTime(event.startUtc, tz))}–${context.gs.hm(wallTime(event.endUtc, tz))}';
     return calendar == null ? when : '$when · ${calendar!.name}';
   }
 }

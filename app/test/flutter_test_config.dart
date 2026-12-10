@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:best_note/l10n/formats.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -25,5 +26,6 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
       m.setMockMethodCallHandler(_connectivityEvents, null);
     });
   });
+  await initFormats(); // dữ liệu ngày của intl cho vi/en/ja, như lúc khởi động app
   await testMain();
 }

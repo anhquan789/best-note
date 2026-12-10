@@ -222,7 +222,7 @@ class _Row extends StatelessWidget {
     final day = labels.dayLabel(x.dayIn(tz));
     final m = x.minutesIn(tz);
     if (m == null) return day;
-    return '$day ${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
+    return '$day ${labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60))}';
   }
 
   @override

@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import '../../data/security/app_lock.dart' show LockTimeout;
 import '../../data/settings/gesture_prefs.dart';
 import '../../data/settings/layout_class.dart';
@@ -23,8 +24,7 @@ extension SettingsL10n on AppLocalizations {
 
   /// "Tầm với của bạn: khoảng 280 dp (≈ 4,5 cm)": dấu thập phân theo ngôn ngữ (vi dùng dấu phẩy).
   String settingsReachText(int dp) {
-    final cm = (dp * 0.016).toStringAsFixed(1);
-    return settingsReachReach(dp, localeName == 'vi' ? cm.replaceAll('.', ',') : cm);
+    return settingsReachReach(dp, formatDecimal(localeName, dp * 0.016, fixed: true));
   }
 
   String settingsReachZoneText(ReachZone z) => switch (z) { ReachZone.green => settingsReachZoneGreen, ReachZone.yellow => settingsReachZoneYellow, ReachZone.red => settingsReachZoneRed };

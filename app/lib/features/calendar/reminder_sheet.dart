@@ -71,7 +71,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
 
   String _fire(int m) {
     final w = wallTime(widget.startUtc.subtract(Duration(minutes: m)), widget.viewerTz);
-    return '${widget.labels.dayMonth(w)} ${w.hour.toString().padLeft(2, '0')}:${w.minute.toString().padLeft(2, '0')}';
+    return '${widget.labels.dayMonth(w)} ${widget.labels.hm(w)}';
   }
 
   @override

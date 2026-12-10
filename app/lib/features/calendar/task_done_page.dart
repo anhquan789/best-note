@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -48,7 +49,7 @@ class _TaskDonePageState extends ConsumerState<TaskDonePage> {
   String _stamp() {
     _clock++;
     final m = 30 + _clock;
-    return '09:${m.toString().padLeft(2, '0')}';
+    return formatClock(context.l10n.localeName, 9, m);
   }
 
   Future<void> _tick(_Side side) async {
