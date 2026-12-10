@@ -53,8 +53,8 @@ void main() {
       (vi.errMsg(m), en.errMsg(m), ja.errMsg(m)),
       (
         m,
-        "Hà's role was just changed to Người xem",
-        'HàのロールがNgười xemに変更されました',
+        "Hà's role was just changed to Viewer",
+        'Hàのロールが閲覧者に変更されました',
       ),
     );
     expect(en.errMsg('lỗi không biết'), 'lỗi không biết');

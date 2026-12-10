@@ -9,7 +9,6 @@ import 'package:best_note/data/security/note_lock.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:best_note/l10n/error_l10n.dart';
 import 'package:best_note/l10n/note_text_l10n.dart';
-import 'package:best_note/l10n/role_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
