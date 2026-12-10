@@ -1,3 +1,5 @@
+import '../../core/state/prefs.dart';
+import '../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -32,9 +34,12 @@ String? validateTemplateName(String raw, List<NoteTemplate> existing, {String? e
 class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
   @override
   Future<List<NoteTemplate>> build() async {
+    // Theo ngôn ngữ đang chọn: đổi ngôn ngữ ở Cài đặt thì tên và nội dung mẫu có sẵn đổi theo. Đọc trước khi chờ để theo dõi đúng.
+    final locale = ref.watch(effectiveLocaleProvider);
     final custom = await ref.watch(templatesRepositoryProvider).load();
     // Mẫu có sẵn là nội dung sản phẩm: luôn ở đầu danh sách, dù repository là thật hay giả.
-    return [...builtInTemplates, ...custom.where((t) => t.custom)];
+    final builtIn = builtInTemplatesFor(lookupAppLocalizations(locale));
+    return [...builtIn, ...custom.where((t) => t.custom)];
   }
 
   List<NoteTemplate> get _items => state.asData?.value ?? const [];

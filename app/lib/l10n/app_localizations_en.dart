@@ -11838,4 +11838,131 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tplMeetName => 'Meeting';
+
+  @override
+  String get tplMeetDesc => 'Time, attendees, agenda, decisions and tasks.';
+
+  @override
+  String get tplMeetTitle => 'Meeting: [Topic]';
+
+  @override
+  String get tplMeetTime => 'Time';
+
+  @override
+  String get tplMeetTimeBody => '[Date] · [Time] · Lotus Room';
+
+  @override
+  String get tplMeetAttendees => 'Attendees';
+
+  @override
+  String get tplMeetAttendeesBody => '@Quan  @Linh  @田中';
+
+  @override
+  String get tplMeetAgenda => 'Agenda';
+
+  @override
+  String get tplMeetAgenda1 => '1. Progress update';
+
+  @override
+  String get tplMeetAgenda2 => '2. Issues to decide';
+
+  @override
+  String get tplMeetDecisions => 'Decisions';
+
+  @override
+  String get tplDash => '—';
+
+  @override
+  String get tplMeetTasks => 'Tasks';
+
+  @override
+  String get tplMeetTaskBody => '[Task] — @person — due';
+
+  @override
+  String get tplRetroName => 'Retro';
+
+  @override
+  String get tplRetroDesc =>
+      'Look back at the sprint: what went well, what to improve, actions.';
+
+  @override
+  String get tplRetroTitle => 'Sprint [number] retro';
+
+  @override
+  String get tplRetroGood => 'Went well';
+
+  @override
+  String get tplBullet => '• ';
+
+  @override
+  String get tplRetroImprove => 'To improve';
+
+  @override
+  String get tplRetroTry => 'Experiments';
+
+  @override
+  String get tplRetroActions => 'Actions';
+
+  @override
+  String get tplRetroActionBody => '[Action] — @person';
+
+  @override
+  String get tplTodoName => 'To-do list';
+
+  @override
+  String get tplTodoDesc => 'A compact checklist for a day or a week.';
+
+  @override
+  String get tplTodoTitle => 'This week\'s tasks';
+
+  @override
+  String get tplTodoPriority => 'Priority';
+
+  @override
+  String get tplTodoFirst => '[Most important task]';
+
+  @override
+  String get tplTodoSecond => '[Second task]';
+
+  @override
+  String get tplTodoOther => 'Other';
+
+  @override
+  String get tplMinName => 'Meeting minutes';
+
+  @override
+  String get tplMinDesc => 'Standard bilingual English–Japanese minutes: 議事録.';
+
+  @override
+  String get tplMinTitle => '議事録 / Minutes';
+
+  @override
+  String get tplMinWhen => '日時 · Date and time';
+
+  @override
+  String get tplMinDateBody => '[2026/__/__] [__:__]';
+
+  @override
+  String get tplMinWho => '出席者 · Attendees';
+
+  @override
+  String get tplMinWhoBody => '田中 · 佐藤 · Quan · Linh';
+
+  @override
+  String get tplMinTopics => '議題 · Topics';
+
+  @override
+  String get tplMinNum => '1. ';
+
+  @override
+  String get tplMinDecisions => '決定事項 · Decisions';
+
+  @override
+  String get tplMinNext => '次回 · Next meeting';
+
+  @override
+  String get tplMinNextBody => '[日付]';
 }

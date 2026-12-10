@@ -20569,6 +20569,258 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{n} ngày'**
   String settingsLogDays(int n);
+
+  /// No description provided for @tplMeetName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họp'**
+  String get tplMeetName;
+
+  /// No description provided for @tplMeetDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian, người dự, chương trình, quyết định và công việc.'**
+  String get tplMeetDesc;
+
+  /// No description provided for @tplMeetTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họp: [Chủ đề]'**
+  String get tplMeetTitle;
+
+  /// No description provided for @tplMeetTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian'**
+  String get tplMeetTime;
+
+  /// No description provided for @tplMeetTimeBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'[Ngày] · [Giờ] · Phòng Sen'**
+  String get tplMeetTimeBody;
+
+  /// No description provided for @tplMeetAttendees.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người tham dự'**
+  String get tplMeetAttendees;
+
+  /// No description provided for @tplMeetAttendeesBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'@Quân  @Linh  @田中'**
+  String get tplMeetAttendeesBody;
+
+  /// No description provided for @tplMeetAgenda.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chương trình'**
+  String get tplMeetAgenda;
+
+  /// No description provided for @tplMeetAgenda1.
+  ///
+  /// In vi, this message translates to:
+  /// **'1. Cập nhật tiến độ'**
+  String get tplMeetAgenda1;
+
+  /// No description provided for @tplMeetAgenda2.
+  ///
+  /// In vi, this message translates to:
+  /// **'2. Vấn đề cần quyết'**
+  String get tplMeetAgenda2;
+
+  /// No description provided for @tplMeetDecisions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyết định'**
+  String get tplMeetDecisions;
+
+  /// No description provided for @tplDash.
+  ///
+  /// In vi, this message translates to:
+  /// **'—'**
+  String get tplDash;
+
+  /// No description provided for @tplMeetTasks.
+  ///
+  /// In vi, this message translates to:
+  /// **'Công việc'**
+  String get tplMeetTasks;
+
+  /// No description provided for @tplMeetTaskBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'[Việc] — @người — hạn'**
+  String get tplMeetTaskBody;
+
+  /// No description provided for @tplRetroName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Retro'**
+  String get tplRetroName;
+
+  /// No description provided for @tplRetroDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhìn lại sprint: điều tốt, điều cần cải thiện, hành động.'**
+  String get tplRetroDesc;
+
+  /// No description provided for @tplRetroTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Retro sprint [số]'**
+  String get tplRetroTitle;
+
+  /// No description provided for @tplRetroGood.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tốt'**
+  String get tplRetroGood;
+
+  /// No description provided for @tplBullet.
+  ///
+  /// In vi, this message translates to:
+  /// **'• '**
+  String get tplBullet;
+
+  /// No description provided for @tplRetroImprove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần cải thiện'**
+  String get tplRetroImprove;
+
+  /// No description provided for @tplRetroTry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử nghiệm'**
+  String get tplRetroTry;
+
+  /// No description provided for @tplRetroActions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hành động'**
+  String get tplRetroActions;
+
+  /// No description provided for @tplRetroActionBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'[Hành động] — @người'**
+  String get tplRetroActionBody;
+
+  /// No description provided for @tplTodoName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách công việc'**
+  String get tplTodoName;
+
+  /// No description provided for @tplTodoDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách ô tích gọn cho một ngày hoặc một tuần.'**
+  String get tplTodoDesc;
+
+  /// No description provided for @tplTodoTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Công việc tuần này'**
+  String get tplTodoTitle;
+
+  /// No description provided for @tplTodoPriority.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ưu tiên'**
+  String get tplTodoPriority;
+
+  /// No description provided for @tplTodoFirst.
+  ///
+  /// In vi, this message translates to:
+  /// **'[Việc quan trọng nhất]'**
+  String get tplTodoFirst;
+
+  /// No description provided for @tplTodoSecond.
+  ///
+  /// In vi, this message translates to:
+  /// **'[Việc thứ hai]'**
+  String get tplTodoSecond;
+
+  /// No description provided for @tplTodoOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khác'**
+  String get tplTodoOther;
+
+  /// No description provided for @tplMinName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Biên bản họp'**
+  String get tplMinName;
+
+  /// No description provided for @tplMinDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Biên bản chuẩn song ngữ Việt–Nhật: 議事録.'**
+  String get tplMinDesc;
+
+  /// No description provided for @tplMinTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'議事録 / Biên bản'**
+  String get tplMinTitle;
+
+  /// No description provided for @tplMinWhen.
+  ///
+  /// In vi, this message translates to:
+  /// **'日時 · Thời gian'**
+  String get tplMinWhen;
+
+  /// No description provided for @tplMinDateBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'[2026/__/__] [__:__]'**
+  String get tplMinDateBody;
+
+  /// No description provided for @tplMinWho.
+  ///
+  /// In vi, this message translates to:
+  /// **'出席者 · Người dự'**
+  String get tplMinWho;
+
+  /// No description provided for @tplMinWhoBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'田中 · 佐藤 · Quân · Linh'**
+  String get tplMinWhoBody;
+
+  /// No description provided for @tplMinTopics.
+  ///
+  /// In vi, this message translates to:
+  /// **'議題 · Nội dung'**
+  String get tplMinTopics;
+
+  /// No description provided for @tplMinNum.
+  ///
+  /// In vi, this message translates to:
+  /// **'1. '**
+  String get tplMinNum;
+
+  /// No description provided for @tplMinDecisions.
+  ///
+  /// In vi, this message translates to:
+  /// **'決定事項 · Quyết định'**
+  String get tplMinDecisions;
+
+  /// No description provided for @tplMinNext.
+  ///
+  /// In vi, this message translates to:
+  /// **'次回 · Lần họp sau'**
+  String get tplMinNext;
+
+  /// No description provided for @tplMinNextBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'[日付]'**
+  String get tplMinNextBody;
 }
 
 class _AppLocalizationsDelegate

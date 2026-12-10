@@ -11442,4 +11442,132 @@ class AppLocalizationsVi extends AppLocalizations {
   String settingsLogDays(int n) {
     return '$n ngày';
   }
+
+  @override
+  String get tplMeetName => 'Họp';
+
+  @override
+  String get tplMeetDesc =>
+      'Thời gian, người dự, chương trình, quyết định và công việc.';
+
+  @override
+  String get tplMeetTitle => 'Họp: [Chủ đề]';
+
+  @override
+  String get tplMeetTime => 'Thời gian';
+
+  @override
+  String get tplMeetTimeBody => '[Ngày] · [Giờ] · Phòng Sen';
+
+  @override
+  String get tplMeetAttendees => 'Người tham dự';
+
+  @override
+  String get tplMeetAttendeesBody => '@Quân  @Linh  @田中';
+
+  @override
+  String get tplMeetAgenda => 'Chương trình';
+
+  @override
+  String get tplMeetAgenda1 => '1. Cập nhật tiến độ';
+
+  @override
+  String get tplMeetAgenda2 => '2. Vấn đề cần quyết';
+
+  @override
+  String get tplMeetDecisions => 'Quyết định';
+
+  @override
+  String get tplDash => '—';
+
+  @override
+  String get tplMeetTasks => 'Công việc';
+
+  @override
+  String get tplMeetTaskBody => '[Việc] — @người — hạn';
+
+  @override
+  String get tplRetroName => 'Retro';
+
+  @override
+  String get tplRetroDesc =>
+      'Nhìn lại sprint: điều tốt, điều cần cải thiện, hành động.';
+
+  @override
+  String get tplRetroTitle => 'Retro sprint [số]';
+
+  @override
+  String get tplRetroGood => 'Tốt';
+
+  @override
+  String get tplBullet => '• ';
+
+  @override
+  String get tplRetroImprove => 'Cần cải thiện';
+
+  @override
+  String get tplRetroTry => 'Thử nghiệm';
+
+  @override
+  String get tplRetroActions => 'Hành động';
+
+  @override
+  String get tplRetroActionBody => '[Hành động] — @người';
+
+  @override
+  String get tplTodoName => 'Danh sách công việc';
+
+  @override
+  String get tplTodoDesc => 'Danh sách ô tích gọn cho một ngày hoặc một tuần.';
+
+  @override
+  String get tplTodoTitle => 'Công việc tuần này';
+
+  @override
+  String get tplTodoPriority => 'Ưu tiên';
+
+  @override
+  String get tplTodoFirst => '[Việc quan trọng nhất]';
+
+  @override
+  String get tplTodoSecond => '[Việc thứ hai]';
+
+  @override
+  String get tplTodoOther => 'Khác';
+
+  @override
+  String get tplMinName => 'Biên bản họp';
+
+  @override
+  String get tplMinDesc => 'Biên bản chuẩn song ngữ Việt–Nhật: 議事録.';
+
+  @override
+  String get tplMinTitle => '議事録 / Biên bản';
+
+  @override
+  String get tplMinWhen => '日時 · Thời gian';
+
+  @override
+  String get tplMinDateBody => '[2026/__/__] [__:__]';
+
+  @override
+  String get tplMinWho => '出席者 · Người dự';
+
+  @override
+  String get tplMinWhoBody => '田中 · 佐藤 · Quân · Linh';
+
+  @override
+  String get tplMinTopics => '議題 · Nội dung';
+
+  @override
+  String get tplMinNum => '1. ';
+
+  @override
+  String get tplMinDecisions => '決定事項 · Quyết định';
+
+  @override
+  String get tplMinNext => '次回 · Lần họp sau';
+
+  @override
+  String get tplMinNextBody => '[日付]';
 }

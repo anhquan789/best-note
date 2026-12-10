@@ -63,7 +63,7 @@ String _fill(String path) =>
     path.replaceAllMapped(RegExp(r':(\w+)'), (m) => _sample[m.group(1)] ?? 'x');
 
 /// Chữ KHÔNG phải chữ giao diện nên được phép còn tiếng Việt: dữ liệu mẫu của app giả (ghi chú, sự kiện, việc, thông báo, không gian),
-/// tên ngôn ngữ viết bằng chính ngôn ngữ đó, nội dung ghi chú mẫu của màn thử gộp và khung mẫu ghi chú (được lưu vào ghi chú).
+/// tên ngôn ngữ viết bằng chính ngôn ngữ đó, nội dung ghi chú mẫu của màn thử gộp. Khung mẫu ghi chú có sẵn không còn ở đây: đã theo ngôn ngữ (Q61).
 const _data = {
   'Họp kế hoạch quý 4',
   'Gửi báo giá cho Kuma',
@@ -72,9 +72,7 @@ const _data = {
   'Từ 15:00 sang 16:00 hôm nay',
   'Mục tiêu: ra bản beta trước 15/12.',
   'Tiếng Việt',
-  'Thời gian',
-  'Người tham dự',
-  'Chương trình',
+  'Cần cải thiện', // tiêu đề khối trong ghi chú mẫu n2 của app giả (dữ liệu), trùng chữ với mẫu Retro
 };
 
 final _viet = RegExp(r'[À-ỹ]');

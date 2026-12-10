@@ -11005,4 +11005,130 @@ class AppLocalizationsJa extends AppLocalizations {
   String settingsLogDays(int n) {
     return '$n日';
   }
+
+  @override
+  String get tplMeetName => '会議';
+
+  @override
+  String get tplMeetDesc => '日時、参加者、議題、決定事項、タスク。';
+
+  @override
+  String get tplMeetTitle => '会議：[議題]';
+
+  @override
+  String get tplMeetTime => '日時';
+
+  @override
+  String get tplMeetTimeBody => '[日付]・[時刻]・蓮の間';
+
+  @override
+  String get tplMeetAttendees => '参加者';
+
+  @override
+  String get tplMeetAttendeesBody => '@Quan  @Linh  @田中';
+
+  @override
+  String get tplMeetAgenda => '議題';
+
+  @override
+  String get tplMeetAgenda1 => '1. 進捗報告';
+
+  @override
+  String get tplMeetAgenda2 => '2. 決定すべき事項';
+
+  @override
+  String get tplMeetDecisions => '決定事項';
+
+  @override
+  String get tplDash => '—';
+
+  @override
+  String get tplMeetTasks => 'タスク';
+
+  @override
+  String get tplMeetTaskBody => '[タスク] — @担当者 — 期限';
+
+  @override
+  String get tplRetroName => 'レトロスペクティブ';
+
+  @override
+  String get tplRetroDesc => 'スプリントの振り返り：良かった点、改善点、アクション。';
+
+  @override
+  String get tplRetroTitle => 'スプリント[番号]のレトロ';
+
+  @override
+  String get tplRetroGood => '良かった点';
+
+  @override
+  String get tplBullet => '• ';
+
+  @override
+  String get tplRetroImprove => '改善点';
+
+  @override
+  String get tplRetroTry => '試すこと';
+
+  @override
+  String get tplRetroActions => 'アクション';
+
+  @override
+  String get tplRetroActionBody => '[アクション] — @担当者';
+
+  @override
+  String get tplTodoName => 'やることリスト';
+
+  @override
+  String get tplTodoDesc => '1日または1週間のコンパクトなチェックリスト。';
+
+  @override
+  String get tplTodoTitle => '今週のタスク';
+
+  @override
+  String get tplTodoPriority => '優先';
+
+  @override
+  String get tplTodoFirst => '[最も重要なタスク]';
+
+  @override
+  String get tplTodoSecond => '[2番目のタスク]';
+
+  @override
+  String get tplTodoOther => 'その他';
+
+  @override
+  String get tplMinName => '議事録';
+
+  @override
+  String get tplMinDesc => '標準的な議事録（日本語）。';
+
+  @override
+  String get tplMinTitle => '議事録';
+
+  @override
+  String get tplMinWhen => '日時';
+
+  @override
+  String get tplMinDateBody => '[2026/__/__] [__:__]';
+
+  @override
+  String get tplMinWho => '出席者';
+
+  @override
+  String get tplMinWhoBody => '田中 · 佐藤 · Quan · Linh';
+
+  @override
+  String get tplMinTopics => '議題';
+
+  @override
+  String get tplMinNum => '1. ';
+
+  @override
+  String get tplMinDecisions => '決定事項';
+
+  @override
+  String get tplMinNext => '次回';
+
+  @override
+  String get tplMinNextBody => '[日付]';
 }
