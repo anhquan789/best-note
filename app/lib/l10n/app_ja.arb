@@ -3478,5 +3478,9 @@
   "wsUndoLeftDays": "残り{n}日",
   "wsUndoLeftHours": "残り{n}時間",
   "wsUndoLeftMinutes": "残り{n}分",
-  "wsUndoLeftSoon": "まもなく期限切れ"
+  "wsUndoLeftSoon": "まもなく期限切れ",
+  "authReasonUnlockApp": "チームノートのロックを解除",
+  "authReasonEnableLock": "アプリのロックをオンにする",
+  "authReasonDisableLock": "アプリのロックをオフにする",
+  "authReasonOpenNote": "ロックされたノートを開く"
 }

@@ -3478,5 +3478,9 @@
   "wsUndoLeftDays": "{n, plural, one{{n} day left} other{{n} days left}}",
   "wsUndoLeftHours": "{n, plural, one{{n} hour left} other{{n} hours left}}",
   "wsUndoLeftMinutes": "{n, plural, one{{n} minute left} other{{n} minutes left}}",
-  "wsUndoLeftSoon": "expiring soon"
+  "wsUndoLeftSoon": "expiring soon",
+  "authReasonUnlockApp": "Unlock Team Notes",
+  "authReasonEnableLock": "Turn on app lock",
+  "authReasonDisableLock": "Turn off app lock",
+  "authReasonOpenNote": "Open the locked note"
 }

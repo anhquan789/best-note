@@ -11666,4 +11666,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wsUndoLeftSoon => 'sắp hết hạn';
+
+  @override
+  String get authReasonUnlockApp => 'Mở khóa Ghi chú Team';
+
+  @override
+  String get authReasonEnableLock => 'Bật khóa ứng dụng';
+
+  @override
+  String get authReasonDisableLock => 'Tắt khóa ứng dụng';
+
+  @override
+  String get authReasonOpenNote => 'Mở ghi chú đã khóa';
 }

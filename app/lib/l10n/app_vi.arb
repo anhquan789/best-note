@@ -5798,5 +5798,9 @@
   "@wsUndoLeftHours": {"placeholders": {"n": {"type": "int"}}},
   "wsUndoLeftMinutes": "còn {n} phút",
   "@wsUndoLeftMinutes": {"placeholders": {"n": {"type": "int"}}},
-  "wsUndoLeftSoon": "sắp hết hạn"
+  "wsUndoLeftSoon": "sắp hết hạn",
+  "authReasonUnlockApp": "Mở khóa Ghi chú Team",
+  "authReasonEnableLock": "Bật khóa ứng dụng",
+  "authReasonDisableLock": "Tắt khóa ứng dụng",
+  "authReasonOpenNote": "Mở ghi chú đã khóa"
 }

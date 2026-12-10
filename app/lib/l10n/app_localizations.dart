@@ -20983,6 +20983,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'sắp hết hạn'**
   String get wsUndoLeftSoon;
+
+  /// No description provided for @authReasonUnlockApp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở khóa Ghi chú Team'**
+  String get authReasonUnlockApp;
+
+  /// No description provided for @authReasonEnableLock.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật khóa ứng dụng'**
+  String get authReasonEnableLock;
+
+  /// No description provided for @authReasonDisableLock.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tắt khóa ứng dụng'**
+  String get authReasonDisableLock;
+
+  /// No description provided for @authReasonOpenNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở ghi chú đã khóa'**
+  String get authReasonOpenNote;
 }
 
 class _AppLocalizationsDelegate

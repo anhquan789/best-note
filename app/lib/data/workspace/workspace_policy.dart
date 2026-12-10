@@ -6,8 +6,8 @@ import '../models/member.dart';
 enum PermCell { yes, conditional, no }
 
 class PermRow {
-  const PermRow({required this.id, required this.label, this.capability, this.ownerOnly = false, this.conditionalFor = const {}, this.note});
-  final String id, label;
+  const PermRow({required this.id, this.capability, this.ownerOnly = false, this.conditionalFor = const {}, this.hasNote = false});
+  final String id;
 
   /// Tên khả năng trong `firebase/permissions.json` (nguồn duy nhất của ma trận). Null với việc chỉ Cloud Functions làm (chuyển quyền, xóa).
   final String? capability;
@@ -17,18 +17,19 @@ class PermRow {
 
   /// Vai trò được nhưng có điều kiện (chạm dòng để xem [note]).
   final Set<WorkspaceRole> conditionalFor;
-  final String? note;
+  /// Dòng có ghi chú điều kiện (chữ nằm ở ARB, xem `permNote`).
+  final bool hasNote;
 }
 
 /// Ma trận hiển thị ở SCR-WS-ROLES. Mỗi dòng có `capability` đều được test đối chiếu với `permissions.json`.
 const permRows = <PermRow>[
-  PermRow(id: 'view', label: 'Xem ghi chú, lịch và việc', capability: 'member'),
-  PermRow(id: 'comment', label: 'Bình luận', capability: 'canComment'),
-  PermRow(id: 'edit', label: 'Tạo, sửa, xóa ghi chú, sự kiện và việc', capability: 'canEdit'),
-  PermRow(id: 'info', label: 'Đổi tên và màu không gian', capability: 'canAdmin'),
-  PermRow(id: 'manage', label: 'Mời và đổi vai trò thành viên', capability: 'canAdmin', conditionalFor: {WorkspaceRole.admin}, note: 'Quản trị viên chỉ đổi được vai trò Người chỉnh sửa, Người bình luận, Người xem; không đụng tới Chủ sở hữu hay Quản trị viên khác.'),
-  PermRow(id: 'transfer', label: 'Chuyển quyền chủ sở hữu', ownerOnly: true),
-  PermRow(id: 'delete', label: 'Xóa không gian làm việc', ownerOnly: true),
+  PermRow(id: 'view', capability: 'member'),
+  PermRow(id: 'comment', capability: 'canComment'),
+  PermRow(id: 'edit', capability: 'canEdit'),
+  PermRow(id: 'info', capability: 'canAdmin'),
+  PermRow(id: 'manage', capability: 'canAdmin', conditionalFor: {WorkspaceRole.admin}, hasNote: true),
+  PermRow(id: 'transfer', ownerOnly: true),
+  PermRow(id: 'delete', ownerOnly: true),
 ];
 
 bool _hasCapability(String cap, WorkspaceRole r) => switch (cap) {
