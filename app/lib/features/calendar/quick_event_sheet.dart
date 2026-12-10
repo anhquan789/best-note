@@ -82,14 +82,14 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   }
 
   /// Từ khóa được hiểu theo ngôn ngữ ứng dụng đang chọn (ngôn ngữ lạ thì hiểu cả ba như trước).
-  QuickParse get _parsed => parseQuick(_ctrl.text, lang: QuickLang.fromCode(context.l10n.localeName));
+  QuickParse get _parsed => parseQuick(_ctrl.text, lang: QuickLang.fromCode(context.l10n.localeName), today: dayOf(ref.read(nowProvider)));
 
   DateTime get _date {
     final p = _parsed;
     final today = dayOf(ref.read(nowProvider));
     if (!_dayOverride) {
       if (p.dayOffset != null) return addDays(today, p.dayOffset!);
-      if (p.weekday != null) return addDays(today, daysUntilWeekday(today, p.weekday!));
+      if (p.weekday != null) return addDays(today, p.weekOffset > 0 ? (8 - today.weekday) + (p.weekday! - 1) : daysUntilWeekday(today, p.weekday!));
     }
     return _baseDay;
   }
