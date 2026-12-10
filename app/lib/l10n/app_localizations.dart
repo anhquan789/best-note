@@ -1918,12 +1918,6 @@ abstract class AppLocalizations {
   /// **'Chia sẻ sự kiện'**
   String get calShare;
 
-  /// No description provided for @calShareSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chia sẻ sự kiện sẽ có ở bước sau'**
-  String get calShareSoon;
-
   /// No description provided for @calMore.
   ///
   /// In vi, this message translates to:
@@ -1966,12 +1960,6 @@ abstract class AppLocalizations {
   /// **'Mở ghi chú sự kiện'**
   String get calOpenNote;
 
-  /// No description provided for @calNoteSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ghi chú sự kiện sẽ có ở bước sau'**
-  String get calNoteSoon;
-
   /// No description provided for @calYourTime.
   ///
   /// In vi, this message translates to:
@@ -1983,12 +1971,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Múi giờ gốc: '**
   String get calOriginalZone;
-
-  /// No description provided for @calOngoing.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đang diễn ra'**
-  String get calOngoing;
 
   /// No description provided for @calEnded.
   ///
@@ -2343,12 +2325,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xóa sự kiện lặp lại?'**
   String get calDeleteRepeatTitle;
-
-  /// No description provided for @calDeletedNoUndo.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã xóa'**
-  String get calDeletedNoUndo;
 
   /// No description provided for @calLocationTitle.
   ///
@@ -2920,12 +2896,6 @@ abstract class AppLocalizations {
   /// **'Bỏ giờ (chỉ giữ ngày hạn)'**
   String get dayRemoveTime;
 
-  /// No description provided for @dayOfflineBanner.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ngoại tuyến — hiện dữ liệu đã tải; thay đổi sẽ đồng bộ sau'**
-  String get dayOfflineBanner;
-
   /// No description provided for @dayAddTaskTitle.
   ///
   /// In vi, this message translates to:
@@ -3405,12 +3375,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã lưu ghi chú cho “{title}”'**
   String meetingSaved(String title);
-
-  /// No description provided for @meetingQuickLabel.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ghi nhanh cho {title}'**
-  String meetingQuickLabel(String title);
 
   /// No description provided for @meetTasksTitle.
   ///
@@ -4234,12 +4198,6 @@ abstract class AppLocalizations {
   /// **'Nhân bản'**
   String get calDuplicate;
 
-  /// No description provided for @taskDoneDocTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Họp kế hoạch quý 4'**
-  String get taskDoneDocTitle;
-
   /// No description provided for @planBack.
   ///
   /// In vi, this message translates to:
@@ -4804,12 +4762,6 @@ abstract class AppLocalizations {
   /// **'Chỉnh sửa'**
   String get shareRoleEditor;
 
-  /// No description provided for @shareChangeRoles.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đổi vai trò ở Thành viên'**
-  String get shareChangeRoles;
-
   /// No description provided for @shareAnatomy.
   ///
   /// In vi, this message translates to:
@@ -4948,12 +4900,6 @@ abstract class AppLocalizations {
   /// **'Gửi liên kết…'**
   String get linkShareSendLink;
 
-  /// No description provided for @linkShareCancel.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hủy'**
-  String get linkShareCancel;
-
   /// No description provided for @linkShareRetry.
   ///
   /// In vi, this message translates to:
@@ -5079,12 +5025,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Cần đăng nhập và là thành viên. Từ sự kiện, họ vào được ghi chú sự kiện theo quyền của mình.'**
   String get linkShareNeedLogin;
-
-  /// No description provided for @linkShareCreating.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đang tạo liên kết…'**
-  String get linkShareCreating;
 
   /// No description provided for @linkShareInviteTitle.
   ///
@@ -5319,12 +5259,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đang mở liên kết'**
   String get linkShareLoading;
-
-  /// No description provided for @linkShareUnsupported.
-  ///
-  /// In vi, this message translates to:
-  /// **'App chưa mở được loại liên kết này'**
-  String get linkShareUnsupported;
 
   /// No description provided for @planLimitTitleMembers.
   ///
@@ -6586,12 +6520,6 @@ abstract class AppLocalizations {
   /// **'3 · Kết quả và gợi ý'**
   String get settingsReachResultHead;
 
-  /// No description provided for @settingsReachSaved.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã lưu kết quả đo cho máy này.'**
-  String get settingsReachSaved;
-
   /// No description provided for @settingsReachSavedHint.
   ///
   /// In vi, this message translates to:
@@ -6657,12 +6585,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Dùng mặc định (xóa kết quả đo)'**
   String get settingsReachReset;
-
-  /// No description provided for @settingsReachResetDone.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã xóa kết quả đo.'**
-  String get settingsReachResetDone;
 
   /// No description provided for @editSimImeTitle.
   ///
@@ -7004,12 +6926,6 @@ abstract class AppLocalizations {
     String build,
     String platform,
   );
-
-  /// No description provided for @settingsMoreBack.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quay lại'**
-  String get settingsMoreBack;
 
   /// No description provided for @settingsMoreOfflineTitle.
   ///
@@ -8343,12 +8259,6 @@ abstract class AppLocalizations {
   /// **'Đặt lại Studio'**
   String get settingsM2StudioReset;
 
-  /// No description provided for @settingsSecBack.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quay lại'**
-  String get settingsSecBack;
-
   /// No description provided for @settingsSecDevicesTitle.
   ///
   /// In vi, this message translates to:
@@ -8727,12 +8637,6 @@ abstract class AppLocalizations {
   /// **'Mã báo cáo'**
   String get settingsSecDoneCode;
 
-  /// No description provided for @settingsSecDoneButton.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xong'**
-  String get settingsSecDoneButton;
-
   /// No description provided for @settingsSecAnother.
   ///
   /// In vi, this message translates to:
@@ -9105,12 +9009,6 @@ abstract class AppLocalizations {
   /// **'Không có'**
   String get settingsPrefsNotesFolderNone;
 
-  /// No description provided for @settingsPrefsNotesTextSizeLink.
-  ///
-  /// In vi, this message translates to:
-  /// **'Cỡ chữ cả app'**
-  String get settingsPrefsNotesTextSizeLink;
-
   /// No description provided for @settingsPrefsGestTitle.
   ///
   /// In vi, this message translates to:
@@ -9207,12 +9105,6 @@ abstract class AppLocalizations {
   /// **'Đặt lại cử chỉ về mặc định'**
   String get settingsPrefsGestReset;
 
-  /// No description provided for @settingsPrefsGestSwapped.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hai bên không thể giống nhau: bên kia đã đổi sang lựa chọn cũ của bên này.'**
-  String get settingsPrefsGestSwapped;
-
   /// No description provided for @settingsPrefsKeysTitle.
   ///
   /// In vi, this message translates to:
@@ -9254,18 +9146,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không có gì chạy: bạn chỉ có quyền xem hoặc bình luận'**
   String get settingsPrefsKeysNoPerm;
-
-  /// No description provided for @settingsPrefsKeysMetaLabel.
-  ///
-  /// In vi, this message translates to:
-  /// **'Phím lệnh ⌘'**
-  String get settingsPrefsKeysMetaLabel;
-
-  /// No description provided for @settingsPrefsKeysShiftLabel.
-  ///
-  /// In vi, this message translates to:
-  /// **'Phím ⇧ Shift'**
-  String get settingsPrefsKeysShiftLabel;
 
   /// No description provided for @settingsPrefsKeysOffline.
   ///
@@ -9771,12 +9651,6 @@ abstract class AppLocalizations {
   /// **'Tải về toàn bộ dữ liệu của {ws} ở dạng đọc được, để có bản của riêng bạn hoặc để rời đi khi cần.'**
   String settingsPrefsExportLead(String ws);
 
-  /// No description provided for @settingsPrefsExportEstimate.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dung lượng ước tính: {size}'**
-  String settingsPrefsExportEstimate(String size);
-
   /// No description provided for @settingsPrefsExportWorkspaceFallback.
   ///
   /// In vi, this message translates to:
@@ -9854,12 +9728,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tính năng này chưa khả dụng ở bản này'**
   String get wsAdminUnavailable;
-
-  /// No description provided for @wsAdminRetry.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thử lại'**
-  String get wsAdminRetry;
 
   /// No description provided for @wsAdminCancel.
   ///
@@ -10065,12 +9933,6 @@ abstract class AppLocalizations {
   /// **'Chạm một vai trò để xem họ làm được gì. Vai trò cao có đủ quyền của vai trò thấp.'**
   String get wsAdminRolesIntro;
 
-  /// No description provided for @wsAdminMyRole.
-  ///
-  /// In vi, this message translates to:
-  /// **'Về vai trò của tôi'**
-  String get wsAdminMyRole;
-
   /// No description provided for @wsAdminYes.
   ///
   /// In vi, this message translates to:
@@ -10112,12 +9974,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đổi vai trò'**
   String get wsAdminChangeRole;
-
-  /// No description provided for @wsAdminWillBeAbleTo.
-  ///
-  /// In vi, this message translates to:
-  /// **'Họ sẽ làm được'**
-  String get wsAdminWillBeAbleTo;
 
   /// No description provided for @wsAdminDangerZone.
   ///
@@ -10268,18 +10124,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Mời'**
   String get membersPageInvite;
-
-  /// No description provided for @membersPageOnline.
-  ///
-  /// In vi, this message translates to:
-  /// **'đang online'**
-  String get membersPageOnline;
-
-  /// No description provided for @membersPageSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn này sẽ có ở bước sau'**
-  String get membersPageSoon;
 
   /// No description provided for @membersPageNeedNet.
   ///
@@ -12117,12 +11961,6 @@ abstract class AppLocalizations {
   /// **'Có mạng nên thao tác này chạy bình thường.'**
   String get connectivityResultOnline;
 
-  /// No description provided for @connectivityBack.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quay lại'**
-  String get connectivityBack;
-
   /// No description provided for @wsDangerBack.
   ///
   /// In vi, this message translates to:
@@ -12140,12 +11978,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chỉ Chủ sở hữu mới dùng được mục này.'**
   String get wsDangerForbidden;
-
-  /// No description provided for @wsDangerErrorGeneric.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa làm được. Chưa có gì thay đổi, hãy thử lại khi có mạng.'**
-  String get wsDangerErrorGeneric;
 
   /// No description provided for @wsDangerTransferTitle.
   ///
@@ -13604,12 +13436,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tải lên thất bại — ghi chú không bị ảnh hưởng'**
   String get attachmentFailed;
-
-  /// No description provided for @attachmentRemove.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gỡ tệp'**
-  String get attachmentRemove;
 
   /// No description provided for @attachmentPickerUnavailable.
   ///

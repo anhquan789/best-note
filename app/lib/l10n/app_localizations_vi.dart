@@ -1013,9 +1013,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calShare => 'Chia sẻ sự kiện';
 
   @override
-  String get calShareSoon => 'Chia sẻ sự kiện sẽ có ở bước sau';
-
-  @override
   String get calMore => 'Thêm';
 
   @override
@@ -1038,16 +1035,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calOpenNote => 'Mở ghi chú sự kiện';
 
   @override
-  String get calNoteSoon => 'Ghi chú sự kiện sẽ có ở bước sau';
-
-  @override
   String get calYourTime => 'Giờ theo múi giờ của bạn · ';
 
   @override
   String get calOriginalZone => 'Múi giờ gốc: ';
-
-  @override
-  String get calOngoing => 'Đang diễn ra';
 
   @override
   String get calEnded => 'Đã kết thúc';
@@ -1229,9 +1220,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get calDeleteRepeatTitle => 'Xóa sự kiện lặp lại?';
-
-  @override
-  String get calDeletedNoUndo => 'Đã xóa';
 
   @override
   String get calLocationTitle => 'Địa điểm';
@@ -1554,10 +1542,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dayRemoveTime => 'Bỏ giờ (chỉ giữ ngày hạn)';
 
   @override
-  String get dayOfflineBanner =>
-      'Ngoại tuyến — hiện dữ liệu đã tải; thay đổi sẽ đồng bộ sau';
-
-  @override
   String get dayAddTaskTitle => 'Thêm việc có hạn';
 
   @override
@@ -1831,11 +1815,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String meetingSaved(String title) {
     return 'Đã lưu ghi chú cho “$title”';
-  }
-
-  @override
-  String meetingQuickLabel(String title) {
-    return 'Ghi nhanh cho $title';
   }
 
   @override
@@ -2314,9 +2293,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calDuplicate => 'Nhân bản';
 
   @override
-  String get taskDoneDocTitle => 'Họp kế hoạch quý 4';
-
-  @override
   String get planBack => 'Quay lại';
 
   @override
@@ -2621,9 +2597,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareRoleEditor => 'Chỉnh sửa';
 
   @override
-  String get shareChangeRoles => 'Đổi vai trò ở Thành viên';
-
-  @override
   String get shareAnatomy =>
       'Tên miền của app + mã ngẫu nhiên. Liên kết không chứa tiêu đề hay nội dung ghi chú.';
 
@@ -2698,9 +2671,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get linkShareSendLink => 'Gửi liên kết…';
 
   @override
-  String get linkShareCancel => 'Hủy';
-
-  @override
   String get linkShareRetry => 'Thử lại';
 
   @override
@@ -2769,9 +2739,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get linkShareNeedLogin =>
       'Cần đăng nhập và là thành viên. Từ sự kiện, họ vào được ghi chú sự kiện theo quyền của mình.';
-
-  @override
-  String get linkShareCreating => 'Đang tạo liên kết…';
 
   @override
   String get linkShareInviteTitle => 'Gửi liên kết mời';
@@ -2900,9 +2867,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get linkShareLoading => 'Đang mở liên kết';
-
-  @override
-  String get linkShareUnsupported => 'App chưa mở được loại liên kết này';
 
   @override
   String get planLimitTitleMembers => 'Đã đạt giới hạn thành viên';
@@ -3598,9 +3562,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsReachResultHead => '3 · Kết quả và gợi ý';
 
   @override
-  String get settingsReachSaved => 'Đã lưu kết quả đo cho máy này.';
-
-  @override
   String get settingsReachSavedHint =>
       'Đang dùng kết quả đã lưu. Chạm lại để đo mới.';
 
@@ -3635,9 +3596,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsReachReset => 'Dùng mặc định (xóa kết quả đo)';
-
-  @override
-  String get settingsReachResetDone => 'Đã xóa kết quả đo.';
 
   @override
   String get editSimImeTitle => 'Thử gõ tiếng Việt và tiếng Nhật';
@@ -3842,9 +3800,6 @@ class AppLocalizationsVi extends AppLocalizations {
   ) {
     return '$name $label\nBản dựng: $build\nNền tảng: $platform';
   }
-
-  @override
-  String get settingsMoreBack => 'Quay lại';
 
   @override
   String get settingsMoreOfflineTitle => 'Dùng khi không có mạng';
@@ -4573,9 +4528,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsM2StudioReset => 'Đặt lại Studio';
 
   @override
-  String get settingsSecBack => 'Quay lại';
-
-  @override
   String get settingsSecDevicesTitle => 'Thiết bị đã đăng nhập';
 
   @override
@@ -4782,9 +4734,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsSecDoneCode => 'Mã báo cáo';
-
-  @override
-  String get settingsSecDoneButton => 'Xong';
 
   @override
   String get settingsSecAnother => 'Gửi báo cáo khác';
@@ -5000,9 +4949,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsPrefsNotesFolderNone => 'Không có';
 
   @override
-  String get settingsPrefsNotesTextSizeLink => 'Cỡ chữ cả app';
-
-  @override
   String get settingsPrefsGestTitle => 'Cử chỉ và phản hồi';
 
   @override
@@ -5055,10 +5001,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsPrefsGestReset => 'Đặt lại cử chỉ về mặc định';
 
   @override
-  String get settingsPrefsGestSwapped =>
-      'Hai bên không thể giống nhau: bên kia đã đổi sang lựa chọn cũ của bên này.';
-
-  @override
   String get settingsPrefsKeysTitle => 'Phím tắt iPad';
 
   @override
@@ -5081,12 +5023,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsPrefsKeysNoPerm =>
       'Không có gì chạy: bạn chỉ có quyền xem hoặc bình luận';
-
-  @override
-  String get settingsPrefsKeysMetaLabel => 'Phím lệnh ⌘';
-
-  @override
-  String get settingsPrefsKeysShiftLabel => 'Phím ⇧ Shift';
 
   @override
   String get settingsPrefsKeysOffline =>
@@ -5357,11 +5293,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String settingsPrefsExportEstimate(String size) {
-    return 'Dung lượng ước tính: $size';
-  }
-
-  @override
   String get settingsPrefsExportWorkspaceFallback => 'Không gian';
 
   @override
@@ -5402,9 +5333,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wsAdminUnavailable => 'Tính năng này chưa khả dụng ở bản này';
-
-  @override
-  String get wsAdminRetry => 'Thử lại';
 
   @override
   String get wsAdminCancel => 'Hủy';
@@ -5513,9 +5441,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chạm một vai trò để xem họ làm được gì. Vai trò cao có đủ quyền của vai trò thấp.';
 
   @override
-  String get wsAdminMyRole => 'Về vai trò của tôi';
-
-  @override
   String get wsAdminYes => 'Có';
 
   @override
@@ -5535,9 +5460,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wsAdminChangeRole => 'Đổi vai trò';
-
-  @override
-  String get wsAdminWillBeAbleTo => 'Họ sẽ làm được';
 
   @override
   String get wsAdminDangerZone => 'Vùng cần cẩn thận';
@@ -5620,12 +5542,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get membersPageInvite => 'Mời';
-
-  @override
-  String get membersPageOnline => 'đang online';
-
-  @override
-  String get membersPageSoon => 'Màn này sẽ có ở bước sau';
 
   @override
   String get membersPageNeedNet => 'Cần có mạng để thực hiện thao tác này';
@@ -6693,9 +6609,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Có mạng nên thao tác này chạy bình thường.';
 
   @override
-  String get connectivityBack => 'Quay lại';
-
-  @override
   String get wsDangerBack => 'Quay lại';
 
   @override
@@ -6704,10 +6617,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wsDangerForbidden => 'Chỉ Chủ sở hữu mới dùng được mục này.';
-
-  @override
-  String get wsDangerErrorGeneric =>
-      'Chưa làm được. Chưa có gì thay đổi, hãy thử lại khi có mạng.';
 
   @override
   String get wsDangerTransferTitle => 'Chuyển quyền chủ sở hữu';
@@ -7520,9 +7429,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get attachmentFailed =>
       'Tải lên thất bại — ghi chú không bị ảnh hưởng';
-
-  @override
-  String get attachmentRemove => 'Gỡ tệp';
 
   @override
   String get attachmentPickerUnavailable =>

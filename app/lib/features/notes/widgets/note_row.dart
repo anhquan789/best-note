@@ -9,43 +9,6 @@ import '../../../l10n/l10n.dart';
 
 const _lh = 1.45;
 
-/// `.list` — thẻ bo 16, viền trong 1px, ngăn dòng 1px.
-class NoteList extends StatelessWidget {
-  const NoteList({super.key, required this.notes, this.folderNames = const {}, this.onOpen, this.onActions});
-  final List<NoteItem> notes;
-
-  /// Chạm vào một ghi chú để mở.
-  final ValueChanged<NoteItem>? onOpen;
-
-  /// Giữ lâu một dòng hoặc chạm ⋯ để mở bảng thao tác (SCR-NOTE-ACTIONS).
-  final ValueChanged<NoteItem>? onActions;
-
-  /// id thư mục → tên, tra từ danh sách thư mục hiện tại.
-  final Map<String, String> folderNames;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-      clipBehavior: Clip.antiAlias,
-      foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppTokens.rLg),
-        border: Border.all(color: t.line),
-      ),
-      decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg)),
-      child: Column(
-        children: [
-          for (var i = 0; i < notes.length; i++) ...[
-            if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
-            NoteRow(note: notes[i], folderName: folderNames[notes[i].folderId] ?? '', onTap: onOpen == null ? null : () => onOpen!(notes[i]), onActions: onActions == null ? null : () => onActions!(notes[i])),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
 /// Bản dựng lười của [NoteList] cho danh sách dài: chỉ dựng các dòng gần màn hình (5.000 ghi chú vẫn mở nhanh).
 /// Giao diện giống hệt [NoteList]: thẻ bo 16, viền trong 1px, ngăn dòng 1px; mỗi dòng tự vẽ phần nền và viền của mình
 /// (dòng đầu bo hai góc trên, dòng cuối bo hai góc dưới) nên ghép lại thành một thẻ liền.

@@ -1,0 +1,58 @@
+# Ngoại lệ của tool/dead_code_scan.py: mỗi dòng `tên  # lý do`. Chỉ thêm khi cố ý giữ; thiếu lý do hoặc tên không còn tồn tại thì công cụ báo lỗi.
+
+# --- Lớp giả dùng ở debug/test (chỉ test tham chiếu)
+FakeConnectivityService  # Lớp giả dùng ở debug/test (chỉ test tham chiếu)
+FakeRemoteGateway  # Lớp giả dùng ở debug/test (chỉ test tham chiếu)
+
+# --- Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
+icsToEvents  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
+importJson  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
+markdownToNote  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
+unzipStore  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
+estimateArchiveBytes  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
+uniqueFileName  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
+AttachmentPolicy  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
+parseShareLink  # Bộ chuyển đổi nhập/xuất và tiện ích đã có test, màn nhập/xuất tương ứng chưa nối
+
+# --- Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+changeEventTimeZone  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+snapOutOfGap  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+gcalRequestedScopes  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+canModifyExternal  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+canConnectGcal  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+removeLinksForEvent  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+removeLinksForNote  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+duplicateNote  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+availableNoteActions  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+planFiguresFinal  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+offlineOverflow  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+canSendAnalytics  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+planReminders  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+findOwnershipIssue  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+applyLeave  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+checkRemoveMember  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+effectiveSwipe  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+shouldOfferSetup  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+shortcutFor  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+loadPhase  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+tasksAssignedTo  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+purgeDue  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+holdProgress  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+holdCompleted  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+canDeleteWorkspace  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+totalUnreadElsewhere  # Quy tắc/chính sách thuần đã có test, chưa gọi từ giao diện hoặc provider (đợi lộ trình WP tương ứng)
+
+# --- Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
+OfflineNoData  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
+inboxUnreadProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
+featureAvailableProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
+reminderAutoSyncProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
+notesPrefsProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
+setupDoneProvider  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
+NoteSearchIndex  # Provider/widget/chỉ mục đã có test, chưa có màn dùng (đợi lộ trình WP tương ứng)
+
+# --- Hàm tĩnh dành cho test đối chiếu bảng thông báo
+knownMessages  # Hàm tĩnh dành cho test đối chiếu bảng thông báo
+
+# --- Khóa mẫu của test l10n runtime (ctx.l10n.aboutVersionLine)
+aboutVersionLine  # Khóa mẫu của test l10n runtime (ctx.l10n.aboutVersionLine)
