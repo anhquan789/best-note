@@ -118,4 +118,121 @@ void main() {
       expect(one('明日 午後3時', lang: QuickLang.ja).minuteOfDay, 900);
     });
   });
+  // Q66: ngày cụ thể, tuần sau, khoảng giờ. "Hôm nay" cố định = thứ Tư 18/11/2026.
+  group('Q66: ngày cụ thể, tuần sau, khoảng giờ', () {
+    final today = DateTime(2026, 11, 18);
+    int off(int y, int m, int d) => DateTime(y, m, d).difference(today).inDays;
+    QuickParse parse(String s, [QuickLang? lang]) => parseQuick(s, lang: lang, today: today);
+
+    void dates(QuickLang lang, List<(String, String, int)> cases) {
+      for (final (input, title, day) in cases) {
+        test('${lang.name} ngày cụ thể: "$input"', () {
+          final p = parse(input, lang);
+          expect((p.title, p.dayOffset), (title, day));
+        });
+      }
+    }
+
+    dates(QuickLang.vi, [
+      ('Họp 25/11', 'Họp', 7),
+      ('Nộp báo cáo ngày 5 tháng 12', 'Nộp báo cáo', 17),
+      ('15/12 gặp khách', 'gặp khách', off(2026, 12, 15)),
+      ('10/11 họp lại', 'họp lại', off(2027, 11, 10)), // đã qua thì lấy năm sau
+    ]);
+    dates(QuickLang.en, [
+      ('Dec 5 dentist', 'dentist', 17),
+      ('Lunch Nov 25th', 'Lunch', 7),
+      ('5 Dec offsite', 'offsite', 17),
+      ('Review Jan 3', 'Review', off(2027, 1, 3)),
+      ('12/25 party', 'party', off(2026, 12, 25)),
+    ]);
+    dates(QuickLang.ja, [
+      ('12月5日 歯医者', '歯医者', 17),
+      ('11月25日 会議', '会議', 7),
+      ('1月3日 初詣', '初詣', off(2027, 1, 3)),
+      ('10月1日 振り返り', '振り返り', off(2027, 10, 1)),
+      ('12/25 パーティー', 'パーティー', off(2026, 12, 25)),
+    ]);
+
+    test('thứ tự ngày/tháng theo ngôn ngữ ứng dụng; không chỉ định ngôn ngữ thì câu mơ hồ không bị đoán', () {
+      expect(parse('5/12 họp', QuickLang.vi).dayOffset, off(2026, 12, 5));
+      expect(parse('5/12 họp', QuickLang.en).dayOffset, off(2027, 5, 12));
+      final amb = parse('5/12 họp');
+      expect((amb.title, amb.dayOffset), ('5/12 họp', null));
+      expect(parse('25/12 họp').dayOffset, off(2026, 12, 25), reason: 'một vế > 12 thì rõ là ngày/tháng');
+      expect(parse('12/25 họp').dayOffset, off(2026, 12, 25), reason: 'một vế > 12 thì rõ là tháng/ngày');
+    });
+    test('ngày không tồn tại và thiếu "hôm nay" thì không đoán', () {
+      expect(parse('31/2 họp', QuickLang.vi).dayOffset, isNull);
+      expect(parse('31/2 họp', QuickLang.vi).title, '31/2 họp');
+      expect(parseQuick('Họp 25/11', lang: QuickLang.vi).dayOffset, isNull, reason: 'không biết hôm nay thì không tính được năm');
+    });
+
+    void weeks(QuickLang lang, List<(String, String, int?, int?, int, int?)> cases) {
+      for (final (input, title, day, wd, wk, start) in cases) {
+        test('${lang.name} tuần sau: "$input"', () {
+          final p = parse(input, lang);
+          expect((p.title, p.dayOffset, p.weekday, p.weekOffset, p.startMinutes), (title, day, wd, wk, start));
+        });
+      }
+    }
+
+    weeks(QuickLang.vi, [
+      ('Họp tuần sau', 'Họp', 7, null, 0, null),
+      ('Họp tuần tới', 'Họp', 7, null, 0, null),
+      ('Họp thứ Hai tuần sau', 'Họp', null, 1, 1, null),
+      ('Review tuần sau thứ Sáu 10h', 'Review', null, 5, 1, 600),
+    ]);
+    weeks(QuickLang.en, [
+      ('Sync next week', 'Sync', 7, null, 0, null),
+      ('Review next Monday', 'Review', null, 1, 1, null),
+      ('Planning next week Tuesday 10am', 'Planning', null, 2, 1, 600),
+      ('Report Friday', 'Report', null, 5, 0, null),
+    ]);
+    weeks(QuickLang.ja, [
+      ('来週 会議', '会議', 7, null, 0, null),
+      ('来週月曜日 10時 定例', '定例', null, 1, 1, 600),
+      ('来週金曜日 ランチ', 'ランチ', null, 5, 1, null),
+      ('金曜日 ランチ', 'ランチ', null, 5, 0, null),
+    ]);
+
+    void ranges(QuickLang lang, List<(String, String, int, int)> cases) {
+      for (final (input, title, start, dur) in cases) {
+        test('${lang.name} khoảng giờ: "$input"', () {
+          final p = parse(input, lang);
+          expect((p.title, p.startMinutes, p.durationMinutes), (title, start, dur));
+        });
+      }
+    }
+
+    ranges(QuickLang.vi, [
+      ('Họp 14-15h', 'Họp', 840, 60),
+      ('Workshop 9h-10h30', 'Workshop', 540, 90),
+      ('Học 14:00-15:30', 'Học', 840, 90),
+      ('Ăn trưa 11h-12h30', 'Ăn trưa', 660, 90),
+    ]);
+    ranges(QuickLang.en, [
+      ('Meeting 2-3pm', 'Meeting', 840, 60),
+      ('Call 2pm-3:30pm', 'Call', 840, 90),
+      ('9-10am standup', 'standup', 540, 60),
+      ('14:00-15:00 review', 'review', 840, 60),
+      ('11-1pm lunch', 'lunch', 660, 120),
+    ]);
+    ranges(QuickLang.ja, [
+      ('会議 14-15時', '会議', 840, 60),
+      ('14時-15時30分 打合せ', '打合せ', 840, 90),
+      ('9:30-10:30 朝会', '朝会', 570, 60),
+      ('ランチ 12時〜13時', 'ランチ', 720, 60),
+    ]);
+
+    test('số có gạch ngang nhưng không có dấu hiệu giờ không phải khoảng giờ', () {
+      for (final s in ['Chương 2-3 ôn tập', 'iPhone 14-15 so sánh', 'Trang 10-12']) {
+        final p = parse(s, QuickLang.vi);
+        expect((p.title, p.startMinutes, p.durationMinutes), (s, null, null), reason: s);
+      }
+    });
+    test('thời lượng nói rõ thắng thời lượng suy ra từ khoảng giờ', () {
+      expect(parse('Họp 14-15h trong 2 tiếng', QuickLang.vi).durationMinutes, 120);
+    });
+  });
 }
