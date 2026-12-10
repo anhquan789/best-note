@@ -2,6 +2,9 @@ import 'package:best_note/data/settings/gesture_prefs.dart';
 import 'package:best_note/data/settings/notes_prefs.dart';
 import 'package:best_note/data/settings/setting_scopes.dart';
 import 'package:best_note/data/settings/settings_log.dart';
+import 'package:best_note/features/settings/settings_l10n.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 final t0 = DateTime.utc(2026, 12, 7, 3);
@@ -100,19 +103,36 @@ void main() {
     });
   });
 
-  test('tên cài đặt hiển thị tiếng Việt cho mọi cài đặt đã biết', () {
+  // Q61: chữ nằm ở ARB (`settingsMoreLabel`, `settingsLogValue`), không còn ở tầng dữ liệu; kỳ vọng tiếng Việt giữ nguyên.
+  final vi = lookupAppLocalizations(const Locale('vi')), en = lookupAppLocalizations(const Locale('en')), ja = lookupAppLocalizations(const Locale('ja'));
+
+  test('tên cài đặt hiển thị theo ngôn ngữ cho mọi cài đặt đã biết (không rơi về mã)', () {
     for (final d in settingDefs) {
-      expect(settingLabel(d.id), isNot(d.id), reason: 'thiếu nhãn cho ${d.id}');
+      for (final l in [vi, en, ja]) {
+        expect(l.settingsMoreLabel(d.id), isNot(d.id), reason: 'thiếu nhãn ${l.localeName} cho ${d.id}');
+      }
+      expect(en.settingsMoreLabel(d.id), isNot(vi.settingsMoreLabel(d.id)), reason: 'nhãn en của ${d.id} chưa dịch');
     }
+    expect(vi.settingsMoreLabel('khong_co'), 'khong_co', reason: 'mã lạ hiện chính mã');
   });
 
   test('giá trị hiển thị dễ đọc: Bật/Tắt, tên mức, màu nhấn; lạ thì nguyên văn', () {
-    expect(settingValueLabel('fb_haptics', true), 'Bật');
-    expect(settingValueLabel('look_accent', -1), 'Mặc định');
-    expect(settingValueLabel('look_accent', 2), 'Màu 3');
-    expect(settingValueLabel('look_density', 'spacious'), 'Thoáng');
-    expect(settingValueLabel('look_touch', 56), '56dp');
-    expect(settingValueLabel('gest_fab', 'quick'), 'Ghi nhanh');
-    expect(settingValueLabel('khong_co', 'x'), 'x');
+    expect(vi.settingsLogValue('fb_haptics', true), 'Bật');
+    expect(vi.settingsLogValue('look_accent', -1), 'Mặc định');
+    expect(vi.settingsLogValue('look_accent', 2), 'Màu 3');
+    expect(vi.settingsLogValue('look_density', 'spacious'), 'Thoáng');
+    expect(vi.settingsLogValue('look_touch', 56), '56dp');
+    expect(vi.settingsLogValue('gest_fab', 'quick'), 'Ghi nhanh');
+    expect(vi.settingsLogValue('khong_co', 'x'), 'x');
+  });
+
+  test('giá trị hiển thị đổi theo ngôn ngữ: en/ja khác vi, số ngày/tháng theo ngôn ngữ', () {
+    expect((en.settingsLogValue('fb_haptics', true), ja.settingsLogValue('fb_haptics', true)), ('On', 'オン'));
+    expect((vi.settingsLogValue('trash_days', 30), en.settingsLogValue('trash_days', 30), ja.settingsLogValue('trash_days', 30)), ('30 ngày', '30 days', '30日'));
+    expect(en.settingsLogValue('trash_days', 1), '1 day');
+    expect((vi.settingsLogValue('offline_months', 3), en.settingsLogValue('offline_months', 3)), ('3 tháng', '3 months'));
+    expect(en.settingsLogValue('look_density', 'compact'), isNot('Gọn'));
+    expect(ja.settingsLogValue('language', 'vi'), 'Tiếng Việt', reason: 'tên ngôn ngữ viết bằng chính ngôn ngữ đó');
+    expect(ja.settingsLogValue('trash_days', 'x'), 'x', reason: 'giá trị không phải số hiện nguyên văn');
   });
 }

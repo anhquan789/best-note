@@ -43,7 +43,7 @@ class _SettingsLogPageState extends ConsumerState<SettingsLogPage> {
     final n = ref.read(scopedSettingsProvider.notifier);
 
     Widget row(int i, SettingsLogEntry e) {
-      final sub = e.redacted ? context.l10n.settingsM2LogHidden : settingsLogChange(settingValueLabel(e.settingId, e.from), settingValueLabel(e.settingId, e.to));
+      final sub = e.redacted ? context.l10n.settingsM2LogHidden : settingsLogChange(context.l10n.settingsLogValue(e.settingId, e.from), context.l10n.settingsLogValue(e.settingId, e.to));
       return InkWell(
         key: Key('log-row-$i'),
         onTap: () => setState(() => _open = _open == i ? null : i),

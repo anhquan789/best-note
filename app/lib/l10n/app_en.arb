@@ -3408,5 +3408,6 @@
   "noteTimeWd4": "Thu",
   "noteTimeWd5": "Fri",
   "noteTimeWd6": "Sat",
-  "noteTimeWd7": "Sun"
+  "noteTimeWd7": "Sun",
+  "settingsLogDays": "{n, plural, =1{1 day} other{{n} days}}"
 }

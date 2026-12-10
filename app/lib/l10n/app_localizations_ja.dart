@@ -11000,4 +11000,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noteTimeWd7 => '日';
+
+  @override
+  String settingsLogDays(int n) {
+    return '$n日';
+  }
 }

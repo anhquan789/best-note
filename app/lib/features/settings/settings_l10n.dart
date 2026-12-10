@@ -6,7 +6,6 @@ import '../../data/settings/setup_flow.dart';
 import '../../data/settings/shortcuts.dart';
 import '../../data/settings/reach.dart';
 import '../../data/settings/setting_scopes.dart';
-import '../../data/settings/settings_log.dart' show settingLabel;
 import '../../l10n/app_localizations.dart';
 import 'settings_catalog.dart';
 
@@ -154,7 +153,7 @@ extension SettingsL10n on AppLocalizations {
       };
   String settingsMoreScopeSub(SettingScope s) => switch (s) { SettingScope.account => settingsMoreScopeSubAccount, SettingScope.device => settingsMoreScopeSubDevice, SettingScope.workspace => settingsMoreScopeSubWorkspace };
 
-  /// Tên cài đặt theo mã; mã ngoài danh sách thì dùng nhãn của lớp dữ liệu (còn tiếng Việt, chuyển ở lát dữ liệu).
+  /// Tên cài đặt theo mã; mã ngoài danh sách hiện chính mã (không rơi về tiếng Việt).
   String settingsMoreLabel(String id) => switch (id) {
         'language' => settingsMoreLabelLanguage,
         'dark_theme' => settingsMoreLabelDarkTheme,
@@ -182,8 +181,48 @@ extension SettingsL10n on AppLocalizations {
         'look_reach' => settingsMoreLabelLookReach,
         'look_onehand' => settingsMoreLabelLookOnehand,
         'setup_done' => settingsMoreLabelSetupDone,
-        _ => settingLabel(id),
+        _ => id,
       };
+  /// Giá trị cài đặt dễ đọc cho nhật ký (bool → Bật/Tắt, mã → tên theo ngôn ngữ). Giá trị lạ hiện nguyên văn.
+  String settingsLogValue(String id, Object? v) {
+    if (v is bool) return settingsMoreOnOff(v);
+    final s = '$v';
+    final n = v is int ? v : int.tryParse(s);
+    return switch ((id, s)) {
+      ('look_accent', '-1') => settingsM2StudioAccentDefault,
+      ('look_accent', _) when v is int => settingsM2AccentName(v + 1),
+      ('look_density', 'compact') => settingsM2DensityCompact,
+      ('look_density', 'comfortable') => settingsM2DensityComfortable,
+      ('look_density', 'spacious') => settingsM2DensitySpacious,
+      ('look_radius', 'sharp') => settingsM2CornersSharp,
+      ('look_radius', 'soft') => settingsM2CornersSoft,
+      ('look_radius', 'round') => settingsM2CornersRound,
+      ('look_touch', _) => '${s}dp',
+      ('look_reach', _) => '${s}dp',
+      ('look_hand', 'R') => settingsReachRight,
+      ('look_hand', 'L') => settingsReachLeft,
+      ('gest_swipe_l' || 'gest_swipe_r', 'trash') => settingsPrefsSwipeTrash,
+      ('gest_swipe_l' || 'gest_swipe_r', 'pin') => settingsPrefsSwipePin,
+      ('gest_swipe_l' || 'gest_swipe_r', 'move') => settingsPrefsSwipeMove,
+      ('gest_swipe_l' || 'gest_swipe_r', 'none') => settingsPrefsSwipeNone,
+      ('gest_long', 'select') => settingsPrefsLongSelect,
+      ('gest_long', 'menu') => settingsPrefsLongMenu,
+      ('gest_long', 'preview') => settingsPrefsLongPreview,
+      ('gest_fab', 'note') => settingsPrefsFabNote,
+      ('gest_fab', 'checklist') => settingsPrefsFabChecklist,
+      ('gest_fab', 'event') => settingsPrefsFabEvent,
+      ('gest_fab', 'quick') => settingsPrefsFabQuick,
+      // Tên ngôn ngữ viết bằng chính ngôn ngữ đó (không dịch).
+      ('language', 'vi') => 'Tiếng Việt',
+      ('language', 'en') => 'English',
+      ('language', 'ja') => '日本語',
+      ('notes_font_scale', _) => '$s%',
+      ('trash_days', _) when n != null => settingsLogDays(n),
+      ('offline_months', _) when n != null => settingsMoreMonths(n),
+      _ => s,
+    };
+  }
+
   String settingsMoreOnOff(bool v) => v ? settingsMoreOn : settingsMoreOff;
 
   /// Nhãn "Sau 5 phút"... theo ngôn ngữ (thay cho `LockTimeout.label` của lớp dữ liệu, chỉ có tiếng Việt).

@@ -20563,6 +20563,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'CN'**
   String get noteTimeWd7;
+
+  /// No description provided for @settingsLogDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ngày'**
+  String settingsLogDays(int n);
 }
 
 class _AppLocalizationsDelegate

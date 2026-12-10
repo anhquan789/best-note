@@ -3408,5 +3408,6 @@
   "noteTimeWd4": "木",
   "noteTimeWd5": "金",
   "noteTimeWd6": "土",
-  "noteTimeWd7": "日"
+  "noteTimeWd7": "日",
+  "settingsLogDays": "{n}日"
 }
