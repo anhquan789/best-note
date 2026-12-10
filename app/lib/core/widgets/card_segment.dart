@@ -4,16 +4,19 @@ import '../theme/tokens.dart';
 
 /// Một đoạn của thẻ liền: nền bo theo vị trí và viền vẽ phía trên nội dung.
 class CardSegment extends StatelessWidget {
-  const CardSegment({super.key, required this.first, required this.last, required this.child});
+  const CardSegment({super.key, required this.first, required this.last, required this.child, this.horizontalMargin = AppTokens.s4});
   final bool first, last;
   final Widget child;
+
+  /// Lề hai bên (0 khi danh sách đã có lề riêng).
+  final double horizontalMargin;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final r = Radius.circular(AppTokens.rLg);
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+      margin: EdgeInsets.symmetric(horizontal: horizontalMargin),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.vertical(top: first ? r : Radius.zero, bottom: last ? r : Radius.zero)),
       child: CustomPaint(foregroundPainter: SegmentBorderPainter(color: t.line, radius: AppTokens.rLg, width: AppTokens.stroke, first: first, last: last), child: child),

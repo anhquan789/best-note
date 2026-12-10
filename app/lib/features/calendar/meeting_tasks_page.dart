@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/haptics.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/widgets/card_segment.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
@@ -118,38 +119,46 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
       );
     }
 
-    final Widget body;
+    final List<Widget> body;
     if (all == null) {
-      body = async.hasError
+      body = [SliverToBoxAdapter(child: async.hasError
           ? StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
               title: context.l10n.meetTasksErrorTitle,
               text: '',
               actions: [PillButton(label: context.l10n.meetTasksRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(tasksProvider))],
             )
-          : const NotesSkeleton();
+          : const NotesSkeleton())];
     } else if (all.isEmpty) {
-      body = StateBlock(art: const ToneArt(icon: 'checklist', tone: NoteTone.neutral), title: context.l10n.meetTasksNoneTitle, text: context.l10n.meetTasksNoneText);
+      body = [SliverToBoxAdapter(child: StateBlock(art: const ToneArt(icon: 'checklist', tone: NoteTone.neutral), title: context.l10n.meetTasksNoneTitle, text: context.l10n.meetTasksNoneText))];
     } else if (groups.isEmpty) {
-      body = StateBlock(art: const ToneArt(icon: 'check', tone: NoteTone.ok), title: context.l10n.meetTasksEmptyTitle, text: context.l10n.meetTasksEmptyText);
+      body = [SliverToBoxAdapter(child: StateBlock(art: const ToneArt(icon: 'check', tone: NoteTone.ok), title: context.l10n.meetTasksEmptyTitle, text: context.l10n.meetTasksEmptyText))];
     } else {
-      body = Column(children: [
-        for (final g in groups)
-          Container(
-            key: Key(g.source != null ? 'mt-g-${g.source!.eventId}' : 'mt-g-${g.bucket!.name}'),
-            margin: const EdgeInsets.only(bottom: AppTokens.s3),
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              _GroupHeader(group: g, onOpen: g.source == null ? null : () => context.push('/notes/edit/${g.source!.noteId}')),
-              for (final task in g.tasks) ...[
-                Divider(height: 1, thickness: 1, color: t.line),
-                _TaskRow(task: task, showSource: g.source == null, today: today, assignee: members[task.task.assigneeId], onToggle: () => _toggle(task)),
-              ],
-            ]),
+      // Dựng lười theo từng việc: mỗi nhóm là một thẻ liền ghép từ các đoạn (tiêu đề nhóm + từng dòng việc).
+      body = [
+        for (final g in groups) ...[
+          SliverList.builder(
+            itemCount: 1 + g.tasks.length,
+            itemBuilder: (context, i) => CardSegment(
+              key: i == 0 ? Key(g.source != null ? 'mt-g-${g.source!.eventId}' : 'mt-g-${g.bucket!.name}') : null,
+              horizontalMargin: 0,
+              first: i == 0,
+              last: i == g.tasks.length,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (i == 0)
+                  _GroupHeader(group: g, onOpen: g.source == null ? null : () => context.push('/notes/edit/${g.source!.noteId}'))
+                else ...[
+                  Divider(height: 1, thickness: 1, color: t.line),
+                  _TaskRow(task: g.tasks[i - 1], showSource: g.source == null, today: today, assignee: members[g.tasks[i - 1].task.assigneeId], onToggle: () => _toggle(g.tasks[i - 1])),
+                ],
+              ]),
+            ),
           ),
-      ]);
+          const SliverToBoxAdapter(child: SizedBox(height: AppTokens.s3)),
+        ],
+      ];
     }
+
 
     return ColoredBox(
       color: t.bg,
@@ -176,7 +185,11 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
               child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.meetTasksOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Expanded(
-            child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
+            child: CustomScrollView(slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8),
+                sliver: SliverMainAxisGroup(slivers: [
+              SliverList(delegate: SliverChildListDelegate([
               Semantics(
                 container: true,
                 label: context.l10n.meetTasksGroupLabel,
@@ -211,7 +224,10 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
                     ),
                   ]),
                 ),
-              body,
+              ])),
+              ...body,
+                ]),
+              ),
             ]),
           ),
         ]),
@@ -275,6 +291,7 @@ class _TaskRow extends StatelessWidget {
       padding: const EdgeInsets.only(right: AppTokens.s3),
       child: Row(children: [
         Semantics(
+          container: true,
           button: true,
           checked: done,
           label: context.l10n.tickLabel(task.task.title, done),
