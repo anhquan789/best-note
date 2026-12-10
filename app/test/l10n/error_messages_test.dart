@@ -22,7 +22,6 @@ bool _technical(String path) => const [
   'calendar_window.dart',
   'app_database.dart',
   'fake_reminder_scheduler.dart',
-  'workspace_rules.dart',
   'workspace_archive.dart',
   'fake_privacy_gateways.dart',
   'fake_workspace_admin_repository.dart',

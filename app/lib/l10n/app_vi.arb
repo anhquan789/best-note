@@ -5771,5 +5771,19 @@
   "tplMinNextBody": "[日付]",
   "lockRelockImmediately": "Ngay",
   "lockRelockOneMinute": "1 phút",
-  "lockRelockFiveMinutes": "5 phút"
+  "lockRelockFiveMinutes": "5 phút",
+  "errRuleOnlyOwnerTransfer": "Chỉ Chủ sở hữu mới chuyển được quyền sở hữu.",
+  "errRuleAlreadyOwner": "Bạn đang là Chủ sở hữu rồi. Hãy chọn một thành viên khác.",
+  "errRuleRecipientNotMember": "Người nhận phải đang là thành viên của không gian này.",
+  "errRuleYouNotMember": "Bạn không còn là thành viên của không gian này.",
+  "errRuleOnlyMemberDelete": "Bạn là thành viên duy nhất. Muốn bỏ không gian này, hãy xóa nó.",
+  "errRuleOwnerMustTransfer": "Hãy chuyển quyền Chủ sở hữu cho người khác trước khi rời.",
+  "errRulePersonGone": "Người này không còn trong không gian.",
+  "errRuleUseLeaveInstead": "Muốn tự rời, hãy dùng \"Rời không gian\".",
+  "errRuleNoPermRemove": "Bạn không có quyền xóa thành viên.",
+  "errRuleNoPermRemoveThis": "Bạn không có quyền xóa thành viên này.",
+  "errRuleOnlyOwnerDelete": "Chỉ Chủ sở hữu mới xóa được không gian làm việc.",
+  "errRuleNameMismatch": "Tên bạn gõ chưa khớp với tên không gian.",
+  "errEventTitleEmpty": "Nhập tên sự kiện trước khi lưu.",
+  "errTaskTitleEmpty": "Nhập tên việc trước khi thêm."
 }

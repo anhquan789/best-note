@@ -228,7 +228,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   Future<void> _save() async {
     final err = validateEventTitle(_title.text);
     if (err != null) {
-      setState(() => _titleError = err);
+      setState(() => _titleError = context.l10n.errMsg(err));
       return;
     }
     if (_rangeBad) return;

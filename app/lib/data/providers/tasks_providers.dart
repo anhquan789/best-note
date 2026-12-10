@@ -1,4 +1,7 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
 import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -37,8 +40,8 @@ final taskSavingProvider = NotifierProvider<TaskSavingNotifier, Set<String>>(Tas
 /// Kiểm tên việc đã cắt khoảng trắng: không rỗng, tối đa [maxTaskTitle] ký tự (đếm theo ký tự). null = hợp lệ.
 String? validateTaskTitle(String raw) {
   final t = raw.trim();
-  if (t.isEmpty) return 'Nhập tên việc trước khi thêm.';
-  if (t.runes.length > maxTaskTitle) return 'Tên tối đa $maxTaskTitle ký tự, đang dư ${t.runes.length - maxTaskTitle}';
+  if (t.isEmpty) return ErrCode.taskTitleEmpty.msg;
+  if (t.runes.length > maxTaskTitle) return lookupAppLocalizations(const Locale('vi')).wsfNameTooLong(maxTaskTitle, t.runes.length - maxTaskTitle);
   return null;
 }
 

@@ -3454,5 +3454,19 @@
   "tplMinNextBody": "[日付]",
   "lockRelockImmediately": "すぐに",
   "lockRelockOneMinute": "1分後",
-  "lockRelockFiveMinutes": "5分後"
+  "lockRelockFiveMinutes": "5分後",
+  "errRuleOnlyOwnerTransfer": "所有権を移せるのはオーナーだけです。",
+  "errRuleAlreadyOwner": "すでにあなたがオーナーです。ほかのメンバーを選んでください。",
+  "errRuleRecipientNotMember": "受け取る人はこのワークスペースのメンバーである必要があります。",
+  "errRuleYouNotMember": "あなたはもうこのワークスペースのメンバーではありません。",
+  "errRuleOnlyMemberDelete": "メンバーはあなただけです。このワークスペースをなくすには削除してください。",
+  "errRuleOwnerMustTransfer": "退出する前に、ほかの人へオーナー権限を移してください。",
+  "errRulePersonGone": "この人はもうワークスペースにいません。",
+  "errRuleUseLeaveInstead": "自分で退出するには「ワークスペースを退出」を使ってください。",
+  "errRuleNoPermRemove": "メンバーを削除する権限がありません。",
+  "errRuleNoPermRemoveThis": "このメンバーを削除する権限がありません。",
+  "errRuleOnlyOwnerDelete": "ワークスペースを削除できるのはオーナーだけです。",
+  "errRuleNameMismatch": "入力した名前がワークスペース名と一致しません。",
+  "errEventTitleEmpty": "保存する前に予定名を入力してください。",
+  "errTaskTitleEmpty": "追加する前にタスク名を入力してください。"
 }

@@ -11974,4 +11974,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockRelockFiveMinutes => '5 minutes';
+
+  @override
+  String get errRuleOnlyOwnerTransfer =>
+      'Only the Owner can transfer ownership.';
+
+  @override
+  String get errRuleAlreadyOwner =>
+      'You are already the Owner. Choose another member.';
+
+  @override
+  String get errRuleRecipientNotMember =>
+      'The recipient must be a member of this workspace.';
+
+  @override
+  String get errRuleYouNotMember =>
+      'You are no longer a member of this workspace.';
+
+  @override
+  String get errRuleOnlyMemberDelete =>
+      'You are the only member. To get rid of this workspace, delete it.';
+
+  @override
+  String get errRuleOwnerMustTransfer =>
+      'Transfer ownership to someone else before leaving.';
+
+  @override
+  String get errRulePersonGone => 'This person is no longer in the workspace.';
+
+  @override
+  String get errRuleUseLeaveInstead =>
+      'To leave yourself, use \"Leave workspace\".';
+
+  @override
+  String get errRuleNoPermRemove =>
+      'You do not have permission to remove members.';
+
+  @override
+  String get errRuleNoPermRemoveThis =>
+      'You do not have permission to remove this member.';
+
+  @override
+  String get errRuleOnlyOwnerDelete =>
+      'Only the Owner can delete the workspace.';
+
+  @override
+  String get errRuleNameMismatch =>
+      'The name you typed does not match the workspace name.';
+
+  @override
+  String get errEventTitleEmpty => 'Enter an event name before saving.';
+
+  @override
+  String get errTaskTitleEmpty => 'Enter a task name before adding.';
 }
