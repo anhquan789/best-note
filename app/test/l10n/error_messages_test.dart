@@ -1,4 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
+
+import 'package:best_note/data/errors/err_code.dart';
 
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:best_note/l10n/error_l10n.dart';
@@ -58,9 +61,8 @@ void main() {
   });
 
   test(
-    'mọi thông báo Việt ném ra ở tầng dữ liệu (trừ kỹ thuật) đều có bản dịch',
+    'tầng dữ liệu không ném thông báo Việt cứng (trừ kỹ thuật): dùng ErrCode.x.msg',
     () {
-      final known = ErrorL10n.knownMessages.toSet();
       final ctor = RegExp(
         r"\w*Exception(?:\.\w+)?\(\s*(?:const\s+)?(?:\w+,\s*)?'((?:[^'\\]|\\.)*)'",
       );
@@ -74,7 +76,7 @@ void main() {
         }
         for (final m in ctor.allMatches(f.readAsStringSync())) {
           final t = m.group(1)!;
-          if (_viet.hasMatch(t) && !t.contains(r'$') && !known.contains(t)) {
+          if (_viet.hasMatch(t) && !t.contains(r'$')) {
             missing.add('${f.path}: $t');
           }
         }
@@ -82,7 +84,7 @@ void main() {
       expect(
         missing,
         isEmpty,
-        reason: 'thêm vào bảng lỗi (error_l10n.dart) và ARB err*',
+        reason: 'thêm mã vào ErrCode, khóa err* vào ARB rồi ném ErrCode.x.msg',
       );
     },
   );
@@ -100,5 +102,23 @@ void main() {
       }
     }
     expect(hits, isEmpty, reason: 'dùng context.l10n.errMsg(e.message)');
+  });
+
+  // Q61 lát 3: mã lỗi có kiểu là nguồn duy nhất; bảng tra chữ→mã được dựng từ ARB nên không thể lệch.
+  test('ErrCode: mỗi mã có khóa ARB err* ở cả ba ngôn ngữ, msg là tiếng Việt từ ARB và tra ngược đúng về mã', () {
+    final arb = jsonDecode(File('lib/l10n/app_vi.arb').readAsStringSync()) as Map<String, dynamic>;
+    final keys = {for (final k in arb.keys) if (k.startsWith('err') && !k.startsWith('@')) k};
+    final enumKeys = {for (final c in ErrCode.values) 'err${c.name[0].toUpperCase()}${c.name.substring(1)}'};
+    expect(enumKeys, keys.difference({'errRoleChangedElsewhere'}), reason: 'khóa ARB err* và ErrCode phải khớp một-một (trừ câu có tham số)');
+    final seen = <String>{};
+    for (final c in ErrCode.values) {
+      expect(vi.errText(c), c.msg);
+      expect(seen.add(c.msg), isTrue, reason: 'hai mã trùng chữ tiếng Việt: ${c.name}');
+      expect(vi.errMsg(c.msg), c.msg);
+      expect(en.errMsg(c.msg), en.errText(c));
+      expect(ja.errMsg(c.msg), ja.errText(c));
+      expect(en.errText(c), isNot(c.msg), reason: c.name);
+    }
+    expect(ErrCode.values.length, greaterThan(75));
   });
 }
