@@ -71,17 +71,29 @@ void main() {
     final vi = lookupAppLocalizations(const Locale('vi')),
         en = lookupAppLocalizations(const Locale('en')),
         ja = lookupAppLocalizations(const Locale('ja'));
+    // Q61: mô hình không còn chữ; kỳ vọng tiếng Việt cũ (từng là `role.label/description/abilities`) được ghi thẳng ở đây.
+    const viNames = {WorkspaceRole.owner: 'Chủ sở hữu', WorkspaceRole.admin: 'Quản trị viên', WorkspaceRole.editor: 'Người chỉnh sửa', WorkspaceRole.commenter: 'Người bình luận', WorkspaceRole.viewer: 'Người xem'};
+    const viDescriptions = {
+      WorkspaceRole.owner: 'Quản lý mọi thứ: thành viên, gói, xóa không gian làm việc, chuyển quyền.',
+      WorkspaceRole.admin: 'Quản lý thành viên và cài đặt chung; không xóa được không gian làm việc.',
+      WorkspaceRole.editor: 'Tạo, sửa, xóa ghi chú, sự kiện và công việc.',
+      WorkspaceRole.commenter: 'Đọc mọi thứ và bình luận; không sửa nội dung.',
+      WorkspaceRole.viewer: 'Chỉ đọc.',
+    };
+    const viAbilities = {
+      WorkspaceRole.commenter: (['Đọc mọi thứ và bình luận'], ['Sửa nội dung']),
+      WorkspaceRole.viewer: (['Đọc ghi chú và lịch'], ['Bình luận hoặc sửa']),
+      WorkspaceRole.owner: (['Xem và sửa mọi ghi chú', 'Tạo sự kiện lịch, giao việc'], ['Mời hay xóa thành viên']),
+      WorkspaceRole.admin: (['Xem và sửa mọi ghi chú', 'Tạo sự kiện lịch, giao việc'], ['Mời hay xóa thành viên']),
+      WorkspaceRole.editor: (['Xem và sửa mọi ghi chú', 'Tạo sự kiện lịch, giao việc'], ['Mời hay xóa thành viên']),
+    };
     for (final r in WorkspaceRole.values) {
-      expect(vi.roleName(r), r.label, reason: 'vi khớp nhãn gốc của mô hình');
-      expect(vi.roleDescription(r), r.description, reason: 'vi khớp mô tả gốc');
+      expect(vi.roleName(r), viNames[r], reason: 'tiếng Việt giữ nguyên bản gốc');
+      expect(vi.roleDescription(r), viDescriptions[r], reason: 'tiếng Việt giữ nguyên bản gốc');
       expect(en.roleName(r), isNot(vi.roleName(r)));
       expect(ja.roleName(r), isNot(en.roleName(r)));
-      expect(
-        vi.roleAbilities(r).$1,
-        r.abilities.$1,
-        reason: 'vi khớp danh sách quyền gốc',
-      );
-      expect(vi.roleAbilities(r).$2, r.abilities.$2);
+      expect(vi.roleAbilities(r).$1, viAbilities[r]!.$1, reason: 'tiếng Việt giữ nguyên bản gốc');
+      expect(vi.roleAbilities(r).$2, viAbilities[r]!.$2);
       expect(ja.roleAbilities(r).$1, isNotEmpty);
     }
     expect(

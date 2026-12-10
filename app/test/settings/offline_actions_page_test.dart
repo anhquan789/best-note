@@ -53,7 +53,7 @@ void main() {
     await tester.tap(find.byKey(const Key('action-invite')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('neednet-title')), findsNothing);
-    expect(find.text(vi.connectivityNeedRole(WorkspaceRole.admin.label)), findsWidgets);
+    expect(find.text(vi.connectivityNeedRole('Quản trị viên')), findsWidgets);
   });
   testWidgets('có mạng: thao tác cần mạng được phép', (tester) async {
     await pump(tester, role: WorkspaceRole.owner, offline: false);
