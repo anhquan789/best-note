@@ -26,7 +26,7 @@ const _screens = {
   'notes': '/notes',
   'editor': '/notes/edit/n2',
   'day': '/calendar/day',
-  'event': '/calendar/event/budget',
+  'event': '/calendar/event/e1',
   'search': '/notes/search',
   'settings': '/settings',
   'plan': '/settings/plan',
@@ -44,8 +44,8 @@ void main() {
       for (final dark in [false, true]) {
         final name = 'key_${entry.key}_${lang}_${dark ? 'dark' : 'light'}';
         testWidgets('golden $name', (tester) async {
-          // Khung nhỏ (320x560) để tổng dung lượng ảnh vừa ngân sách; vẫn đủ rộng để lộ chữ dài của từng ngôn ngữ.
-          tester.view.physicalSize = const Size(320, 560);
+          // Khung nhỏ (300x440) để tổng dung lượng ảnh vừa ngân sách; vẫn đủ rộng để lộ chữ dài của từng ngôn ngữ.
+          tester.view.physicalSize = const Size(300, 440);
           tester.view.devicePixelRatio = 1;
           addTearDown(tester.view.reset);
           SharedPreferences.setMockInitialValues({'pref.language': lang, if (dark) 'pref.themeMode': 'dark'});
