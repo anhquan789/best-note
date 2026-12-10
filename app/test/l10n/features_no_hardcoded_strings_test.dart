@@ -31,7 +31,7 @@ const _allowed = {
 
 /// Tên ngôn ngữ viết bằng chính ngôn ngữ đó ("Tiếng Việt", "English", "日本語") để người dùng nhận ra khi đang lạc ngôn ngữ:
 /// chỉ miễn đúng dòng chứa tên đó, không miễn cả tệp.
-const _selfNameFiles = {'settings_page.dart', 'language_page.dart', 'setup_page.dart', 'welcome_page.dart', 'profile_page.dart'};
+const _selfNameFiles = {'settings_page.dart', 'language_page.dart', 'setup_page.dart', 'welcome_page.dart', 'profile_page.dart', 'settings_l10n.dart'};
 List<String> _scan(String name, String src) => [for (final l in hardcodedStrings(src)) if (!(_selfNameFiles.contains(name) && (l.contains("'Tiếng Việt'") || l.contains("'日本語'")))) l];
 
 void main() {
@@ -53,6 +53,13 @@ void main() {
       if (_allowed.containsKey(name)) continue;
       test('${f.path} không còn chuỗi cứng', () => expect(_scan(name, f.readAsStringSync()), isEmpty));
     }
+  }
+
+  // Q61 (lát 1): tầng dữ liệu của Cài đặt không còn chữ hiển thị (nhãn và giá trị nhật ký nằm ở ARB). Ngoại lệ có lý do: thông báo cho lập trình viên.
+  const dataAllowed = {'setting_scopes.dart': 'thông báo ArgumentError cho lập trình viên (không hiện cho người dùng)'};
+  for (final f in Directory('lib/data/settings').listSync(recursive: true)) {
+    if (f is! File || !f.path.endsWith('.dart') || dataAllowed.containsKey(f.path.split('/').last)) continue;
+    test('${f.path} không còn chuỗi cứng', () => expect(hardcodedStrings(f.readAsStringSync()), isEmpty));
   }
 
   // Chia sẻ: các tệp dùng chung nằm ngoài thư mục feature.
