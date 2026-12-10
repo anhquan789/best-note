@@ -1,4 +1,5 @@
-// Chữ thành sự kiện (SCR-NOTE-TOEVENT): nhận ra ngày giờ tiếng Việt/Nhật trong chữ. Chỉ chạy trên máy, logic thuần.
+// Chữ thành sự kiện (SCR-NOTE-TOEVENT): nhận ra ngày giờ tiếng Việt/Anh/Nhật trong chữ. Chỉ chạy trên máy, logic thuần.
+import '../../core/utils/quick_parse.dart' show QuickLang;
 import '../../core/utils/zoned_time.dart';
 
 class DateHit {
@@ -34,6 +35,7 @@ DateTime? _validDate(int y, int m, int d) {
 }
 
 const _viWeekday = {'hai': 1, 'ba': 2, 'tư': 3, 'năm': 4, 'sáu': 5, 'bảy': 6};
+const _enWeekday = {'monday': 1, 'tuesday': 2, 'wednesday': 3, 'thursday': 4, 'friday': 5, 'saturday': 6, 'sunday': 7};
 const _jaWeekday = {'月': 1, '火': 2, '水': 3, '木': 4, '金': 5, '土': 6, '日': 7};
 
 DateTime _weekday(DateTime today, int target, bool nextWeek) {
@@ -52,6 +54,10 @@ DateTime _weekday(DateTime today, int target, bool nextWeek) {
       return h > 12 ? null : (m(h == 12 ? 0 : h), const []);
     case 'trưa':
       return h > 12 ? null : (m(h == 12 ? 12 : h < 6 ? h + 12 : h), const []);
+    case 'am':
+      return h > 12 ? null : (m(h == 12 ? 0 : h), const []);
+    case 'pm':
+      return h > 12 ? null : (m(h == 12 ? 12 : h + 12), const []);
     case 'chiều' || 'tối' || '午後':
       return h > 12 ? null : (m(h == 12 ? (period == 'tối' ? 0 : 12) : h + 12), const []);
   }
@@ -64,25 +70,30 @@ final _viWd = RegExp(r'(?<![\p{L}])(?:(tuần\s+sau)\s+)?(?:thứ\s+(hai|ba|tư|
 final _dm = RegExp(r'(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])');
 final _viTime = RegExp(r'(?<![\p{L}\d:])(?:(sáng|trưa|chiều|tối)\s*)?(\d{1,2})(?:h(\d{2})?|\s*giờ(?:\s*(\d{2})(?!\d))?)(?:\s*(sáng|trưa|chiều|tối)(?![\p{L}]))?(?![\p{L}])', unicode: true);
 final _hhmm = RegExp(r'(?<![\p{L}\d:])(\d{1,2}):(\d{2})(?![\d:])', unicode: true);
+final _enRel = RegExp(r'\b(day\s+after\s+tomorrow|tomorrow|today)\b', caseSensitive: false);
+final _enWd = RegExp(r'\b(next\s+)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b', caseSensitive: false);
+final _enTime = RegExp(r'(?<![\p{L}\d:])(\d{1,2})(?::(\d{2}))?\s*(am|pm)(?![\p{L}])', caseSensitive: false, unicode: true);
 final _jaRel = RegExp(r'明後日|明日|今日');
 final _jaWd = RegExp(r'(来週)?([月火水木金土日])曜日?');
 final _jaTime = RegExp(r'(午前|午後)?(\d{1,2})時(?:(\d{1,2})分)?');
 
-final _fillerGap = RegExp(r'^[\s,、]*(?:lúc|vào|に)?[\s,、]*$');
+final _fillerGap = RegExp(r'^[\s,、]*(?:lúc|vào|に|at)?[\s,、]*$');
 final _spaceGap = RegExp(r'^\s*$');
 
-/// [now] là giờ địa phương hiện tại của người xem.
-List<DateHit> parseDateHits(String text, DateTime now) {
+/// [now] là giờ địa phương hiện tại của người xem. [lang] là ngôn ngữ ứng dụng: chỉ từ khóa của ngôn ngữ đó được đọc (null = cả ba).
+List<DateHit> parseDateHits(String text, DateTime now, {QuickLang? lang}) {
+  bool on(QuickLang x) => lang == null || lang == x;
+  Iterable<RegExpMatch> scan(QuickLang x, RegExp re) => on(x) ? re.allMatches(text) : const <RegExpMatch>[];
   if (text.isEmpty) return const [];
   final today = _dayOnly(now);
   final toks = <_Tok>[];
 
-  for (final m in _viRel.allMatches(text)) {
+  for (final m in scan(QuickLang.vi, _viRel)) {
     final w = m.group(1)!.replaceAll(RegExp(r'\s+'), ' ');
     final add = switch (w) { 'hôm nay' => 0, 'ngày mai' || 'mai' => 1, _ => 2 };
     toks.add(_Tok(m.start, m.end, day: today.add(Duration(days: add))));
   }
-  for (final m in _viWd.allMatches(text)) {
+  for (final m in scan(QuickLang.vi, _viWd)) {
     final target = m.group(4) != null ? 7 : m.group(2) != null ? _viWeekday[m.group(2)]! : int.parse(m.group(3)!) - 1;
     toks.add(_Tok(m.start, m.end, day: _weekday(today, target, m.group(1) != null || m.group(5) != null)));
   }
@@ -92,11 +103,18 @@ List<DateHit> parseDateHits(String text, DateTime now) {
     if (x != null && x.isBefore(today)) x = _validDate(today.year + 1, mo, d);
     if (x != null) toks.add(_Tok(m.start, m.end, day: x));
   }
-  for (final m in _jaRel.allMatches(text)) {
+  for (final m in scan(QuickLang.en, _enRel)) {
+    final w = m.group(1)!.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+    toks.add(_Tok(m.start, m.end, day: today.add(Duration(days: switch (w) { 'today' => 0, 'tomorrow' => 1, _ => 2 }))));
+  }
+  for (final m in scan(QuickLang.en, _enWd)) {
+    toks.add(_Tok(m.start, m.end, day: _weekday(today, _enWeekday[m.group(2)!.toLowerCase()]!, m.group(1) != null)));
+  }
+  for (final m in scan(QuickLang.ja, _jaRel)) {
     final add = switch (m.group(0)) { '今日' => 0, '明日' => 1, _ => 2 };
     toks.add(_Tok(m.start, m.end, day: today.add(Duration(days: add))));
   }
-  for (final m in _jaWd.allMatches(text)) {
+  for (final m in scan(QuickLang.ja, _jaWd)) {
     toks.add(_Tok(m.start, m.end, day: _weekday(today, _jaWeekday[m.group(2)]!, m.group(1) != null)));
   }
 
@@ -105,13 +123,16 @@ List<DateHit> parseDateHits(String text, DateTime now) {
     if (c != null) toks.add(_Tok(m.start, m.end, minute: c.$1, ask: c.$2));
   }
 
-  for (final m in _viTime.allMatches(text)) {
+  for (final m in scan(QuickLang.en, _enTime)) {
+    time(m, int.parse(m.group(1)!), int.parse(m.group(2) ?? '0'), m.group(3)!.toLowerCase());
+  }
+  for (final m in scan(QuickLang.vi, _viTime)) {
     time(m, int.parse(m.group(2)!), int.parse(m.group(3) ?? m.group(4) ?? '0'), m.group(1) ?? m.group(5));
   }
   for (final m in _hhmm.allMatches(text)) {
     time(m, int.parse(m.group(1)!), int.parse(m.group(2)!), null);
   }
-  for (final m in _jaTime.allMatches(text)) {
+  for (final m in scan(QuickLang.ja, _jaTime)) {
     time(m, int.parse(m.group(2)!), int.parse(m.group(3) ?? '0'), m.group(1));
   }
 

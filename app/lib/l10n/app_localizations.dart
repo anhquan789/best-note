@@ -21043,6 +21043,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đang xem: {names} và {extra} người khác'**
   String presenceLabelMore(String names, int extra);
+
+  /// No description provided for @calQuickRepeatDaily.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lặp lại hằng ngày'**
+  String get calQuickRepeatDaily;
+
+  /// No description provided for @calQuickRepeatWeekly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lặp lại hằng tuần'**
+  String get calQuickRepeatWeekly;
+
+  /// No description provided for @calQuickRepeatMonthly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lặp lại hằng tháng'**
+  String get calQuickRepeatMonthly;
+
+  /// No description provided for @calQuickRepeatYearly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lặp lại hằng năm'**
+  String get calQuickRepeatYearly;
 }
 
 class _AppLocalizationsDelegate

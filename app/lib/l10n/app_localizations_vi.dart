@@ -11704,4 +11704,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String presenceLabelMore(String names, int extra) {
     return 'Đang xem: $names và $extra người khác';
   }
+
+  @override
+  String get calQuickRepeatDaily => 'Lặp lại hằng ngày';
+
+  @override
+  String get calQuickRepeatWeekly => 'Lặp lại hằng tuần';
+
+  @override
+  String get calQuickRepeatMonthly => 'Lặp lại hằng tháng';
+
+  @override
+  String get calQuickRepeatYearly => 'Lặp lại hằng năm';
 }

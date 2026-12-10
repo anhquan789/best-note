@@ -5812,5 +5812,9 @@
   "presenceLabelOne": "Đang xem: {names}",
   "@presenceLabelOne": {"placeholders": {"names": {"type": "String"}}},
   "presenceLabelMore": "Đang xem: {names} và {extra} người khác",
-  "@presenceLabelMore": {"placeholders": {"names": {"type": "String"}, "extra": {"type": "int"}}}
+  "@presenceLabelMore": {"placeholders": {"names": {"type": "String"}, "extra": {"type": "int"}}},
+  "calQuickRepeatDaily": "Lặp lại hằng ngày",
+  "calQuickRepeatWeekly": "Lặp lại hằng tuần",
+  "calQuickRepeatMonthly": "Lặp lại hằng tháng",
+  "calQuickRepeatYearly": "Lặp lại hằng năm"
 }

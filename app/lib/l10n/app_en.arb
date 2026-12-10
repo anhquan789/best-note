@@ -3488,5 +3488,9 @@
   "routeNotFound": "Not found: {uri}",
   "syncRejFallbackTitle": "Change",
   "presenceLabelOne": "Viewing: {names}",
-  "presenceLabelMore": "Viewing: {names} and {extra, plural, one{1 other} other{{extra} others}}"
+  "presenceLabelMore": "Viewing: {names} and {extra, plural, one{1 other} other{{extra} others}}",
+  "calQuickRepeatDaily": "Repeats daily",
+  "calQuickRepeatWeekly": "Repeats weekly",
+  "calQuickRepeatMonthly": "Repeats monthly",
+  "calQuickRepeatYearly": "Repeats yearly"
 }

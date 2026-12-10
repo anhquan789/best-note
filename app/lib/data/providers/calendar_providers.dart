@@ -44,14 +44,14 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// Tạo sự kiện có giờ. [startUtc]/[endUtc] đã đổi từ giờ tường của người xem; [tz] là múi giờ của sự kiện.
   /// [id] là mã thật của sự kiện (UUID máy khách). Màn hình giữ một id cho mỗi lần soạn và truyền lại khi thử lại để việc lưu idempotent;
   /// không truyền thì sinh mới.
-  Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, List<int> reminders = const []}) async {
+  Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, List<int> reminders = const [], String? rrule}) async {
     if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(ErrCode.noPermCreateEvent.msg);
     final err = validateEventTitle(title);
     if (err != null) throw CalendarException(err);
     if (!endUtc.isAfter(startUtc)) throw CalendarException(ErrCode.endAfterStart.msg);
     final data = state.asData?.value;
     if (data == null) throw CalendarException(ErrCode.calendarNotLoaded.msg);
-    final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: normalizeReminders(reminders));
+    final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: normalizeReminders(reminders), rrule: rrule);
     state = AsyncData(data.copyWith(events: [for (final e in _events) if (e.id != draft.id) e, draft]));
     try {
       final saved = await ref.read(calendarRepositoryProvider).createEvent(draft);
