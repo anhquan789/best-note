@@ -1,4 +1,7 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
 import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,8 +28,8 @@ const maxEventTitle = 120;
 /// Kiểm tên sự kiện đã cắt khoảng trắng đầu/cuối: không rỗng, tối đa [maxEventTitle] ký tự (đếm theo ký tự). null = hợp lệ.
 String? validateEventTitle(String raw) {
   final t = raw.trim();
-  if (t.isEmpty) return 'Nhập tên sự kiện trước khi lưu.';
-  if (t.runes.length > maxEventTitle) return 'Tên tối đa $maxEventTitle ký tự, đang dư ${t.runes.length - maxEventTitle}';
+  if (t.isEmpty) return ErrCode.eventTitleEmpty.msg;
+  if (t.runes.length > maxEventTitle) return lookupAppLocalizations(const Locale('vi')).wsfNameTooLong(maxEventTitle, t.runes.length - maxEventTitle);
   return null;
 }
 

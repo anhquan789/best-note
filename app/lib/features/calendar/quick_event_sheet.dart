@@ -109,7 +109,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     final p = _parsed;
     final err = validateEventTitle(p.title);
     if (err != null) {
-      setState(() => _error = err);
+      setState(() => _error = l10n.errMsg(err));
       return;
     }
     final tz = ref.read(viewerTzProvider);

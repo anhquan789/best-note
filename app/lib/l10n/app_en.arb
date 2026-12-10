@@ -3454,5 +3454,19 @@
   "tplMinNextBody": "[日付]",
   "lockRelockImmediately": "Immediately",
   "lockRelockOneMinute": "1 minute",
-  "lockRelockFiveMinutes": "5 minutes"
+  "lockRelockFiveMinutes": "5 minutes",
+  "errRuleOnlyOwnerTransfer": "Only the Owner can transfer ownership.",
+  "errRuleAlreadyOwner": "You are already the Owner. Choose another member.",
+  "errRuleRecipientNotMember": "The recipient must be a member of this workspace.",
+  "errRuleYouNotMember": "You are no longer a member of this workspace.",
+  "errRuleOnlyMemberDelete": "You are the only member. To get rid of this workspace, delete it.",
+  "errRuleOwnerMustTransfer": "Transfer ownership to someone else before leaving.",
+  "errRulePersonGone": "This person is no longer in the workspace.",
+  "errRuleUseLeaveInstead": "To leave yourself, use \"Leave workspace\".",
+  "errRuleNoPermRemove": "You do not have permission to remove members.",
+  "errRuleNoPermRemoveThis": "You do not have permission to remove this member.",
+  "errRuleOnlyOwnerDelete": "Only the Owner can delete the workspace.",
+  "errRuleNameMismatch": "The name you typed does not match the workspace name.",
+  "errEventTitleEmpty": "Enter an event name before saving.",
+  "errTaskTitleEmpty": "Enter a task name before adding."
 }

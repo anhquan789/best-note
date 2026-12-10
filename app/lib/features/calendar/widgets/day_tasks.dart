@@ -219,7 +219,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
   Future<void> _submit() async {
     final err = validateTaskTitle(_ctrl.text);
     if (err != null) {
-      setState(() => _error = err);
+      setState(() => _error = context.l10n.errMsg(err));
       return;
     }
     setState(() {

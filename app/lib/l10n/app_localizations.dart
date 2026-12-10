@@ -20839,6 +20839,90 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'5 phút'**
   String get lockRelockFiveMinutes;
+
+  /// No description provided for @errRuleOnlyOwnerTransfer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu mới chuyển được quyền sở hữu.'**
+  String get errRuleOnlyOwnerTransfer;
+
+  /// No description provided for @errRuleAlreadyOwner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đang là Chủ sở hữu rồi. Hãy chọn một thành viên khác.'**
+  String get errRuleAlreadyOwner;
+
+  /// No description provided for @errRuleRecipientNotMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người nhận phải đang là thành viên của không gian này.'**
+  String get errRuleRecipientNotMember;
+
+  /// No description provided for @errRuleYouNotMember.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn là thành viên của không gian này.'**
+  String get errRuleYouNotMember;
+
+  /// No description provided for @errRuleOnlyMemberDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn là thành viên duy nhất. Muốn bỏ không gian này, hãy xóa nó.'**
+  String get errRuleOnlyMemberDelete;
+
+  /// No description provided for @errRuleOwnerMustTransfer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy chuyển quyền Chủ sở hữu cho người khác trước khi rời.'**
+  String get errRuleOwnerMustTransfer;
+
+  /// No description provided for @errRulePersonGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người này không còn trong không gian.'**
+  String get errRulePersonGone;
+
+  /// No description provided for @errRuleUseLeaveInstead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Muốn tự rời, hãy dùng \"Rời không gian\".'**
+  String get errRuleUseLeaveInstead;
+
+  /// No description provided for @errRuleNoPermRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền xóa thành viên.'**
+  String get errRuleNoPermRemove;
+
+  /// No description provided for @errRuleNoPermRemoveThis.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không có quyền xóa thành viên này.'**
+  String get errRuleNoPermRemoveThis;
+
+  /// No description provided for @errRuleOnlyOwnerDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ Chủ sở hữu mới xóa được không gian làm việc.'**
+  String get errRuleOnlyOwnerDelete;
+
+  /// No description provided for @errRuleNameMismatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên bạn gõ chưa khớp với tên không gian.'**
+  String get errRuleNameMismatch;
+
+  /// No description provided for @errEventTitleEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập tên sự kiện trước khi lưu.'**
+  String get errEventTitleEmpty;
+
+  /// No description provided for @errTaskTitleEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập tên việc trước khi thêm.'**
+  String get errTaskTitleEmpty;
 }
 
 class _AppLocalizationsDelegate

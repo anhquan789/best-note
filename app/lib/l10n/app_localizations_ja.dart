@@ -11140,4 +11140,46 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lockRelockFiveMinutes => '5分後';
+
+  @override
+  String get errRuleOnlyOwnerTransfer => '所有権を移せるのはオーナーだけです。';
+
+  @override
+  String get errRuleAlreadyOwner => 'すでにあなたがオーナーです。ほかのメンバーを選んでください。';
+
+  @override
+  String get errRuleRecipientNotMember => '受け取る人はこのワークスペースのメンバーである必要があります。';
+
+  @override
+  String get errRuleYouNotMember => 'あなたはもうこのワークスペースのメンバーではありません。';
+
+  @override
+  String get errRuleOnlyMemberDelete => 'メンバーはあなただけです。このワークスペースをなくすには削除してください。';
+
+  @override
+  String get errRuleOwnerMustTransfer => '退出する前に、ほかの人へオーナー権限を移してください。';
+
+  @override
+  String get errRulePersonGone => 'この人はもうワークスペースにいません。';
+
+  @override
+  String get errRuleUseLeaveInstead => '自分で退出するには「ワークスペースを退出」を使ってください。';
+
+  @override
+  String get errRuleNoPermRemove => 'メンバーを削除する権限がありません。';
+
+  @override
+  String get errRuleNoPermRemoveThis => 'このメンバーを削除する権限がありません。';
+
+  @override
+  String get errRuleOnlyOwnerDelete => 'ワークスペースを削除できるのはオーナーだけです。';
+
+  @override
+  String get errRuleNameMismatch => '入力した名前がワークスペース名と一致しません。';
+
+  @override
+  String get errEventTitleEmpty => '保存する前に予定名を入力してください。';
+
+  @override
+  String get errTaskTitleEmpty => '追加する前にタスク名を入力してください。';
 }

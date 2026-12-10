@@ -11579,4 +11579,55 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get lockRelockFiveMinutes => '5 phút';
+
+  @override
+  String get errRuleOnlyOwnerTransfer =>
+      'Chỉ Chủ sở hữu mới chuyển được quyền sở hữu.';
+
+  @override
+  String get errRuleAlreadyOwner =>
+      'Bạn đang là Chủ sở hữu rồi. Hãy chọn một thành viên khác.';
+
+  @override
+  String get errRuleRecipientNotMember =>
+      'Người nhận phải đang là thành viên của không gian này.';
+
+  @override
+  String get errRuleYouNotMember =>
+      'Bạn không còn là thành viên của không gian này.';
+
+  @override
+  String get errRuleOnlyMemberDelete =>
+      'Bạn là thành viên duy nhất. Muốn bỏ không gian này, hãy xóa nó.';
+
+  @override
+  String get errRuleOwnerMustTransfer =>
+      'Hãy chuyển quyền Chủ sở hữu cho người khác trước khi rời.';
+
+  @override
+  String get errRulePersonGone => 'Người này không còn trong không gian.';
+
+  @override
+  String get errRuleUseLeaveInstead =>
+      'Muốn tự rời, hãy dùng \"Rời không gian\".';
+
+  @override
+  String get errRuleNoPermRemove => 'Bạn không có quyền xóa thành viên.';
+
+  @override
+  String get errRuleNoPermRemoveThis =>
+      'Bạn không có quyền xóa thành viên này.';
+
+  @override
+  String get errRuleOnlyOwnerDelete =>
+      'Chỉ Chủ sở hữu mới xóa được không gian làm việc.';
+
+  @override
+  String get errRuleNameMismatch => 'Tên bạn gõ chưa khớp với tên không gian.';
+
+  @override
+  String get errEventTitleEmpty => 'Nhập tên sự kiện trước khi lưu.';
+
+  @override
+  String get errTaskTitleEmpty => 'Nhập tên việc trước khi thêm.';
 }

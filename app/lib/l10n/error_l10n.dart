@@ -11,6 +11,8 @@ extension ErrorL10n on AppLocalizations {
   String errMsg(String message) {
     final code = _byViText[message];
     if (code != null) return errText(code);
+    final t = _titleTooLong.firstMatch(message);
+    if (t != null) return wsfNameTooLong(int.parse(t.group(1)!), int.parse(t.group(2)!));
     final m = _roleChanged.firstMatch(message);
     if (m != null) {
       // Tên vai trò trong câu là tiếng Việt: đổi sang vai trò theo ngôn ngữ đang chọn.
@@ -21,6 +23,7 @@ extension ErrorL10n on AppLocalizations {
     return message;
   }
 
+  static final _titleTooLong = RegExp(r'^Tên tối đa (\d+) ký tự, đang dư (\d+)$');
   static final _roleChanged = RegExp(r'^Vai trò của (.+) vừa được đổi thành (.+)$');
 
   static final Map<String, ErrCode> _byViText = {for (final c in ErrCode.values) c.msg: c};
@@ -30,6 +33,20 @@ extension ErrorL10n on AppLocalizations {
 
   String errText(ErrCode c) => switch (c) {
         ErrCode.taskBlockMissing => errTaskBlockMissing,
+        ErrCode.ruleOnlyOwnerTransfer => errRuleOnlyOwnerTransfer,
+        ErrCode.ruleAlreadyOwner => errRuleAlreadyOwner,
+        ErrCode.ruleRecipientNotMember => errRuleRecipientNotMember,
+        ErrCode.ruleYouNotMember => errRuleYouNotMember,
+        ErrCode.ruleOnlyMemberDelete => errRuleOnlyMemberDelete,
+        ErrCode.ruleOwnerMustTransfer => errRuleOwnerMustTransfer,
+        ErrCode.rulePersonGone => errRulePersonGone,
+        ErrCode.ruleUseLeaveInstead => errRuleUseLeaveInstead,
+        ErrCode.ruleNoPermRemove => errRuleNoPermRemove,
+        ErrCode.ruleNoPermRemoveThis => errRuleNoPermRemoveThis,
+        ErrCode.ruleOnlyOwnerDelete => errRuleOnlyOwnerDelete,
+        ErrCode.ruleNameMismatch => errRuleNameMismatch,
+        ErrCode.eventTitleEmpty => errEventTitleEmpty,
+        ErrCode.taskTitleEmpty => errTaskTitleEmpty,
         ErrCode.taskBlockOnly => errTaskBlockOnly,
         ErrCode.taskNeedsText => errTaskNeedsText,
         ErrCode.assigneeGone => errAssigneeGone,
