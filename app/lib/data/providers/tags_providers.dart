@@ -1,3 +1,6 @@
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../errors/err_code.dart';
@@ -25,9 +28,9 @@ String normalizeTagName(String raw) => raw.trim().replaceFirst(RegExp(r'^#+'), '
 String? validateTagName(String raw, List<Tag> existing, {String? exceptId}) {
   final n = normalizeTagName(raw);
   final len = n.runes.length;
-  if (len == 0) return 'Hãy nhập tên thẻ';
-  if (len > maxTagName) return 'Tên tối đa $maxTagName ký tự, đang dư ${len - maxTagName}';
-  if (existing.any((t) => t.id != exceptId && t.name == n)) return 'Đã có thẻ này';
+  if (len == 0) return ErrCode.tagNameEmpty.msg;
+  if (len > maxTagName) return lookupAppLocalizations(const Locale('vi')).wsfNameTooLong(maxTagName, len - maxTagName);
+  if (existing.any((t) => t.id != exceptId && t.name == n)) return ErrCode.tagTaken.msg;
   return null;
 }
 

@@ -3468,5 +3468,15 @@
   "errRuleOnlyOwnerDelete": "ワークスペースを削除できるのはオーナーだけです。",
   "errRuleNameMismatch": "入力した名前がワークスペース名と一致しません。",
   "errEventTitleEmpty": "保存する前に予定名を入力してください。",
-  "errTaskTitleEmpty": "追加する前にタスク名を入力してください。"
+  "errTaskTitleEmpty": "追加する前にタスク名を入力してください。",
+  "errTagNameEmpty": "タグ名を入力してください",
+  "errFolderNameEmpty": "フォルダ名を入力してください",
+  "errTemplateNameEmpty": "テンプレート名を入力してください",
+  "errTagTaken": "このタグはすでにあります",
+  "errFolderNameTaken": "同じ名前のフォルダがすでにあります",
+  "errTemplateNameTaken": "同じ名前のテンプレートがすでにあります",
+  "wsUndoLeftDays": "残り{n}日",
+  "wsUndoLeftHours": "残り{n}時間",
+  "wsUndoLeftMinutes": "残り{n}分",
+  "wsUndoLeftSoon": "まもなく期限切れ"
 }

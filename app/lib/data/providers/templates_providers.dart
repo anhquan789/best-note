@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+
 import '../../core/state/prefs.dart';
 import '../errors/err_code.dart';
 import '../../l10n/app_localizations.dart';
@@ -13,7 +15,7 @@ import '../repositories/templates_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final templatesRepositoryProvider = Provider<TemplatesRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => 'Bạn', outbox: ref.watch(outboxRecorderProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => lookupAppLocalizations(ref.read(effectiveLocaleProvider)).commentsMe, outbox: ref.watch(outboxRecorderProvider));
   return FakeTemplatesRepository();
 });
 
@@ -23,10 +25,10 @@ const maxTemplateName = 40;
 String? validateTemplateName(String raw, List<NoteTemplate> existing, {String? exceptId}) {
   final n = raw.trim();
   final len = n.runes.length;
-  if (len == 0) return 'Hãy nhập tên mẫu';
-  if (len > maxTemplateName) return 'Tên tối đa $maxTemplateName ký tự, đang dư ${len - maxTemplateName}';
+  if (len == 0) return ErrCode.templateNameEmpty.msg;
+  if (len > maxTemplateName) return lookupAppLocalizations(const Locale('vi')).wsfNameTooLong(maxTemplateName, len - maxTemplateName);
   final lower = n.toLowerCase();
-  if (existing.any((t) => t.id != exceptId && t.name.trim().toLowerCase() == lower)) return 'Đã có mẫu tên này';
+  if (existing.any((t) => t.id != exceptId && t.name.trim().toLowerCase() == lower)) return ErrCode.templateNameTaken.msg;
   return null;
 }
 

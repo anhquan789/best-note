@@ -57,7 +57,7 @@ void main() {
   });
 
   test('các tệp không còn chuỗi có dấu ngoài chú thích', () {
-    final diacritic = RegExp(r"['\"][^'\"\n]*[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ][^'\"\n]*['\"]", caseSensitive: false);
+    final diacritic = RegExp(r'[\x27\x22][^\x27\x22\n]*[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ][^\x27\x22\n]*[\x27\x22]', caseSensitive: false);
     for (final p in ['lib/data/providers/tags_providers.dart', 'lib/data/providers/folders_providers.dart', 'lib/data/providers/templates_providers.dart', 'lib/data/workspace/danger_policy.dart']) {
       final code = [for (final l in File(p).readAsLinesSync()) if (!l.trimLeft().startsWith('//')) l.replaceAll(RegExp(r'//.*'), '')].join('\n');
       expect(diacritic.hasMatch(code), isFalse, reason: p);

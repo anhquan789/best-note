@@ -11630,4 +11630,40 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get errTaskTitleEmpty => 'Nhập tên việc trước khi thêm.';
+
+  @override
+  String get errTagNameEmpty => 'Hãy nhập tên thẻ';
+
+  @override
+  String get errFolderNameEmpty => 'Hãy nhập tên thư mục';
+
+  @override
+  String get errTemplateNameEmpty => 'Hãy nhập tên mẫu';
+
+  @override
+  String get errTagTaken => 'Đã có thẻ này';
+
+  @override
+  String get errFolderNameTaken => 'Đã có thư mục tên này';
+
+  @override
+  String get errTemplateNameTaken => 'Đã có mẫu tên này';
+
+  @override
+  String wsUndoLeftDays(int n) {
+    return 'còn $n ngày';
+  }
+
+  @override
+  String wsUndoLeftHours(int n) {
+    return 'còn $n giờ';
+  }
+
+  @override
+  String wsUndoLeftMinutes(int n) {
+    return 'còn $n phút';
+  }
+
+  @override
+  String get wsUndoLeftSoon => 'sắp hết hạn';
 }

@@ -33,6 +33,12 @@ extension ErrorL10n on AppLocalizations {
 
   String errText(ErrCode c) => switch (c) {
         ErrCode.taskBlockMissing => errTaskBlockMissing,
+        ErrCode.tagNameEmpty => errTagNameEmpty,
+        ErrCode.folderNameEmpty => errFolderNameEmpty,
+        ErrCode.templateNameEmpty => errTemplateNameEmpty,
+        ErrCode.tagTaken => errTagTaken,
+        ErrCode.folderNameTaken => errFolderNameTaken,
+        ErrCode.templateNameTaken => errTemplateNameTaken,
         ErrCode.ruleOnlyOwnerTransfer => errRuleOnlyOwnerTransfer,
         ErrCode.ruleAlreadyOwner => errRuleAlreadyOwner,
         ErrCode.ruleRecipientNotMember => errRuleRecipientNotMember,

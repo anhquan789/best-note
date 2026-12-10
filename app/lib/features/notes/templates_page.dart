@@ -408,7 +408,7 @@ class _NameSheetState extends State<_NameSheet> {
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: 1.5)),
               child: TextField(controller: _ctrl, autofocus: true, onChanged: (_) => setState(() {}), onSubmitted: (_) => _save(), style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: widget.hint, hintStyle: ts(t.ink3, AppTokens.tBody))),
             ),
-            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, AppTokens.tXs))),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errMsg(err), style: ts(t.danger, AppTokens.tXs))),
             if (widget.note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(widget.note!, style: ts(t.ink3, AppTokens.tSm, h: 1.5))),
             const SizedBox(height: AppTokens.s5),
             Row(children: [

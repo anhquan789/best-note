@@ -1,3 +1,6 @@
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../errors/err_code.dart';
@@ -24,10 +27,10 @@ const maxFolderName = 40;
 String? validateFolderName(String raw, List<Folder> existing, {String? exceptId}) {
   final n = raw.trim();
   final len = n.runes.length;
-  if (len == 0) return 'Hãy nhập tên thư mục';
-  if (len > maxFolderName) return 'Tên tối đa $maxFolderName ký tự, đang dư ${len - maxFolderName}';
+  if (len == 0) return ErrCode.folderNameEmpty.msg;
+  if (len > maxFolderName) return lookupAppLocalizations(const Locale('vi')).wsfNameTooLong(maxFolderName, len - maxFolderName);
   final lower = n.toLowerCase();
-  if (existing.any((f) => f.id != exceptId && f.name.trim().toLowerCase() == lower)) return 'Đã có thư mục tên này';
+  if (existing.any((f) => f.id != exceptId && f.name.trim().toLowerCase() == lower)) return ErrCode.folderNameTaken.msg;
   return null;
 }
 

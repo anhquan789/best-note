@@ -29,14 +29,6 @@ Duration undoRemaining(DeletionPlan p, DateTime now) {
   return d.isNegative ? Duration.zero : d;
 }
 
-/// "còn 6 ngày", "còn 5 giờ", "còn 12 phút", "sắp hết hạn".
-String undoRemainingLabel(Duration d) {
-  if (d.inDays >= 1) return 'còn ${d.inDays} ngày';
-  if (d.inHours >= 1) return 'còn ${d.inHours} giờ';
-  if (d.inMinutes >= 1) return 'còn ${d.inMinutes} phút';
-  return 'sắp hết hạn';
-}
-
 /// Tiến độ giữ nút từ 0 đến 1.
 double holdProgress(Duration held, {Duration total = holdToConfirmDuration}) => (held.inMicroseconds / total.inMicroseconds).clamp(0.0, 1.0);
 

@@ -3468,5 +3468,15 @@
   "errRuleOnlyOwnerDelete": "Only the Owner can delete the workspace.",
   "errRuleNameMismatch": "The name you typed does not match the workspace name.",
   "errEventTitleEmpty": "Enter an event name before saving.",
-  "errTaskTitleEmpty": "Enter a task name before adding."
+  "errTaskTitleEmpty": "Enter a task name before adding.",
+  "errTagNameEmpty": "Enter a tag name",
+  "errFolderNameEmpty": "Enter a folder name",
+  "errTemplateNameEmpty": "Enter a template name",
+  "errTagTaken": "This tag already exists",
+  "errFolderNameTaken": "A folder with this name already exists",
+  "errTemplateNameTaken": "A template with this name already exists",
+  "wsUndoLeftDays": "{n, plural, one{{n} day left} other{{n} days left}}",
+  "wsUndoLeftHours": "{n, plural, one{{n} hour left} other{{n} hours left}}",
+  "wsUndoLeftMinutes": "{n, plural, one{{n} minute left} other{{n} minutes left}}",
+  "wsUndoLeftSoon": "expiring soon"
 }
