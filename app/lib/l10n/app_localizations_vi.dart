@@ -11437,4 +11437,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get noteTimeWd7 => 'CN';
+
+  @override
+  String settingsLogDays(int n) {
+    return '$n ngày';
+  }
 }

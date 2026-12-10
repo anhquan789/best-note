@@ -5718,5 +5718,13 @@
   "noteTimeWd4": "T5",
   "noteTimeWd5": "T6",
   "noteTimeWd6": "T7",
-  "noteTimeWd7": "CN"
+  "noteTimeWd7": "CN",
+  "settingsLogDays": "{n} ngày",
+  "@settingsLogDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }
