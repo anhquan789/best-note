@@ -113,11 +113,11 @@ class _LogoutSheetState extends State<_LogoutSheet> {
             child: AppIcon('check', size: 32, color: t.onColor),
           ),
           const SizedBox(height: 16),
-          Text(context.l10n.logoutDoneTitle, style: ts(t.ink, 22, w: FontWeight.w800)),
+          Text(context.l10n.logoutDoneTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
           const SizedBox(height: 8),
           Text(
             context.l10n.logoutDoneText,
-            style: ts(t.ink3, 14),
+            style: ts(t.ink3, AppTokens.tSm),
           ),
         ],
       ),
@@ -153,10 +153,10 @@ class _LogoutSheetState extends State<_LogoutSheet> {
               children: [
                 Text(
                   context.l10n.logoutTitle,
-                  style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25),
+                  style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25),
                 ),
                 const SizedBox(height: 8),
-                Text(lead, style: ts(t.ink2, 14)),
+                Text(lead, style: ts(t.ink2, AppTokens.tSm)),
               ],
             ),
           ),
@@ -179,7 +179,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                   textAlign: TextAlign.center,
                   style: ts(
                     cleared ? t.success : t.warn,
-                    28,
+                    AppTokens.tDisplay,
                     w: FontWeight.w800,
                     h: 1,
                   ),
@@ -194,7 +194,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                       cleared ? context.l10n.logoutAllSynced : context.l10n.logoutUnsynced(_n),
                       style: ts(
                         cleared ? t.success : t.warn,
-                        16,
+                        AppTokens.tBody,
                         w: FontWeight.w800,
                       ),
                     ),
@@ -239,7 +239,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                           child: Text(
                             [context.l10n.logoutSample1, context.l10n.logoutSample2, context.l10n.logoutSample3][i],
                             overflow: TextOverflow.ellipsis,
-                            style: ts(t.ink, 14),
+                            style: ts(t.ink, AppTokens.tSm),
                           ),
                         ),
                       ],
@@ -274,7 +274,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                   Expanded(
                     child: Text(
                       context.l10n.logoutAck,
-                      style: ts(t.ink, 14),
+                      style: ts(t.ink, AppTokens.tSm),
                     ),
                   ),
                 ],

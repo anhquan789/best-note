@@ -126,7 +126,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
               text: context.l10n.tplEmptyText,
             )
           : Column(children: [
-              Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s3), child: Text(context.l10n.tplHint, style: ts(t.ink2, 14, h: 1.5))),
+              Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s3), child: Text(context.l10n.tplHint, style: ts(t.ink2, AppTokens.tSm, h: 1.5))),
               SizedBox(
                 height: AppTokens.d360,
                 child: PageView.builder(
@@ -168,7 +168,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
             padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s1, AppTokens.s1),
             child: Row(children: [
               _IconBtn(icon: 'arrow_left', label: context.l10n.pinnedBack, onTap: () => context.canPop() ? context.pop() : context.go('/notes/new')),
-              Expanded(child: Text(context.l10n.tplTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.tplTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
               if (canEdit && cur != null) _IconBtn(icon: 'plus', label: context.l10n.tplSaveAs, onTap: save),
             ]),
           ),
@@ -180,7 +180,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 AppIcon.sm('cloud_off', color: t.warn),
                 const SizedBox(width: AppTokens.s2),
-                Expanded(child: Text(context.l10n.tplOffline, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+                Expanded(child: Text(context.l10n.tplOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
               ]),
             ),
           Expanded(child: SingleChildScrollView(child: body)),
@@ -193,8 +193,8 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
                 child: Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(cur.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700)),
-                      Text(cur.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.4)),
+                      Text(cur.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                      Text(cur.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
                     ]),
                   ),
                   const SizedBox(width: AppTokens.s3),
@@ -256,8 +256,8 @@ class _TemplateCard extends StatelessWidget {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(template.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700)),
-                Text(template.custom ? context.l10n.tplTeam : context.l10n.tplBuiltin, style: ts(t.ink3, 12)),
+                Text(template.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                Text(template.custom ? context.l10n.tplTeam : context.l10n.tplBuiltin, style: ts(t.ink3, AppTokens.tXs)),
               ]),
             ),
             if (template.custom && canEdit)
@@ -300,18 +300,18 @@ class _Block extends StatelessWidget {
     final t = context.tokens;
     switch (block.kind) {
       case TemplateBlockKind.title:
-        return Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: Text(block.text, style: ts(t.ink, 16, w: FontWeight.w800, h: 1.3)));
+        return Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: Text(block.text, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800, h: 1.3)));
       case TemplateBlockKind.heading:
-        return Padding(padding: const EdgeInsets.only(top: AppTokens.s2, bottom: AppTokens.sHalf), child: Text(block.text, style: ts(t.primary, 12, w: FontWeight.w700, ls: .3)));
+        return Padding(padding: const EdgeInsets.only(top: AppTokens.s2, bottom: AppTokens.sHalf), child: Text(block.text, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, ls: .3)));
       case TemplateBlockKind.paragraph:
-        return Text(block.text, style: ts(t.ink2, 14, h: 1.4));
+        return Text(block.text, style: ts(t.ink2, AppTokens.tSm, h: 1.4));
       case TemplateBlockKind.task:
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(width: 16, height: 16, margin: const EdgeInsets.only(top: AppTokens.sHalf), decoration: BoxDecoration(border: Border.all(color: t.ink3, width: 1.5), borderRadius: BorderRadius.circular(AppTokens.d4))),
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: Text(block.text, style: ts(t.ink2, 14, h: 1.4))),
+            Expanded(child: Text(block.text, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
           ]),
         );
     }
@@ -333,7 +333,7 @@ class _MenuSheet extends StatelessWidget {
             onTap: () => Navigator.of(context).pop(id),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
-              child: Row(children: [AppIcon(icon, color: danger ? t.danger : t.ink), const SizedBox(width: AppTokens.s4), Expanded(child: Text(label, style: ts(danger ? t.danger : t.ink, 16, w: FontWeight.w600)))]),
+              child: Row(children: [AppIcon(icon, color: danger ? t.danger : t.ink), const SizedBox(width: AppTokens.s4), Expanded(child: Text(label, style: ts(danger ? t.danger : t.ink, AppTokens.tBody, w: FontWeight.w600)))]),
             ),
           ),
         );
@@ -343,7 +343,7 @@ class _MenuSheet extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
           const SizedBox(height: AppTokens.s3),
-          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w800)),
+          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s2),
           item('rename', 'edit', context.l10n.tplRename),
           item('delete', 'trash', context.l10n.tplDelete, danger: true),
@@ -397,19 +397,19 @@ class _NameSheetState extends State<_NameSheet> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
             const SizedBox(height: AppTokens.s3),
-            Text(widget.title, style: ts(t.ink, 22, w: FontWeight.w800)),
+            Text(widget.title, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s4),
-            Text(context.l10n.tplNameLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
+            Text(context.l10n.tplNameLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               alignment: Alignment.centerLeft,
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: 1.5)),
-              child: TextField(controller: _ctrl, autofocus: true, onChanged: (_) => setState(() {}), onSubmitted: (_) => _save(), style: ts(t.ink, 16), decoration: InputDecoration.collapsed(hintText: widget.hint, hintStyle: ts(t.ink3, 16))),
+              child: TextField(controller: _ctrl, autofocus: true, onChanged: (_) => setState(() {}), onSubmitted: (_) => _save(), style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: widget.hint, hintStyle: ts(t.ink3, AppTokens.tBody))),
             ),
-            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, 12))),
-            if (widget.note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(widget.note!, style: ts(t.ink3, 14, h: 1.5))),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, AppTokens.tXs))),
+            if (widget.note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(widget.note!, style: ts(t.ink3, AppTokens.tSm, h: 1.5))),
             const SizedBox(height: AppTokens.s5),
             Row(children: [
               Expanded(child: PillButton(label: context.l10n.noteViewsCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop())),

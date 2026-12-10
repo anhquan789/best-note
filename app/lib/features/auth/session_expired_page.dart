@@ -124,7 +124,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                     ? context.l10n.authExpiredDeletedTitle
                     : context.l10n.authExpiredTitle,
                 textAlign: TextAlign.center,
-                style: ts(t.ink, 26, w: FontWeight.w800, h: 1.12, ls: -0.7),
+                style: ts(t.ink, AppTokens.tHeadline, w: FontWeight.w800, h: 1.12, ls: -0.7),
               ),
               const SizedBox(height: AppTokens.s2),
               ConstrainedBox(
@@ -134,7 +134,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                       ? context.l10n.authExpiredDeletedLead
                       : context.l10n.authExpiredLead,
                   textAlign: TextAlign.center,
-                  style: ts(t.ink2, 16, h: 1.5),
+                  style: ts(t.ink2, AppTokens.tBody, h: 1.5),
                 ),
               ),
               const SizedBox(height: AppTokens.s5),
@@ -187,7 +187,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                               const SizedBox(width: AppTokens.s3),
                               Text(
                                 context.l10n.authExpiredSigningIn,
-                                style: ts(gFg, 16, w: FontWeight.w700),
+                                style: ts(gFg, AppTokens.tBody, w: FontWeight.w700),
                               ),
                             ],
                           )
@@ -204,7 +204,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                                       context.l10n.authExpiredContinueWith,
                                       style: ts(
                                         gFg.withValues(alpha: .7),
-                                        14,
+                                        AppTokens.tSm,
                                         h: 1.1,
                                       ),
                                     ),
@@ -213,7 +213,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                                       overflow: TextOverflow.ellipsis,
                                       style: ts(
                                         gFg,
-                                        16,
+                                        AppTokens.tBody,
                                         w: FontWeight.w700,
                                         h: 1.2,
                                       ),
@@ -240,7 +240,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                 Text(
                   context.l10n.authExpiredFooter,
                   textAlign: TextAlign.center,
-                  style: ts(t.ink3, 12),
+                  style: ts(t.ink3, AppTokens.tXs),
                 ),
             ],
           ),

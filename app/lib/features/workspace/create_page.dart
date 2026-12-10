@@ -159,14 +159,14 @@ class _CreatePageState extends ConsumerState<CreatePage> {
           gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [t.primarySoft, t.accentSoft]),
         ),
         child: Column(children: [
-          Text(context.l10n.wsfPreview, style: ts(t.ink3, 12, w: FontWeight.w700)),
+          Text(context.l10n.wsfPreview, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
           const SizedBox(height: AppTokens.s3),
           WorkspaceTile(name: name, colorIndex: _color, icon: _icon, size: 80),
           const SizedBox(height: AppTokens.s3),
           Text(
             name.isEmpty ? context.l10n.wsfPreviewDefaultName : name,
             textAlign: TextAlign.center,
-            style: ts(name.isEmpty ? t.ink3 : t.ink, 22, w: name.isEmpty ? FontWeight.w600 : FontWeight.w800, h: 1.3),
+            style: ts(name.isEmpty ? t.ink3 : t.ink, AppTokens.tTitle, w: name.isEmpty ? FontWeight.w600 : FontWeight.w800, h: 1.3),
           ),
           const SizedBox(height: AppTokens.s3),
           Container(
@@ -175,17 +175,17 @@ class _CreatePageState extends ConsumerState<CreatePage> {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               WorkspaceTile(name: name, colorIndex: _color, icon: _icon, size: 32),
               const SizedBox(width: AppTokens.s2),
-              Flexible(child: Text(name.isEmpty ? '…' : name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700))),
+              Flexible(child: Text(name.isEmpty ? '…' : name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
               const SizedBox(width: AppTokens.s2),
               AppIcon.sm('chevron_d', color: t.ink2),
             ]),
           ),
           const SizedBox(height: AppTokens.s3),
-          Text(context.l10n.wsfPreviewHint, textAlign: TextAlign.center, style: ts(t.ink2, 12)),
+          Text(context.l10n.wsfPreviewHint, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tXs)),
         ]),
       ),
       const SizedBox(height: AppTokens.s4),
-      Text(context.l10n.wsfNameLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
+      Text(context.l10n.wsfNameLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
       const SizedBox(height: AppTokens.s2),
       Container(
         constraints: const BoxConstraints(minHeight: AppTokens.touch),
@@ -198,14 +198,14 @@ class _CreatePageState extends ConsumerState<CreatePage> {
         alignment: Alignment.centerLeft,
         child: TextField(
           controller: _ctrl,
-          style: ts(t.ink, 16),
-          decoration: InputDecoration.collapsed(hintText: context.l10n.wsfNameHint, hintStyle: ts(t.ink3, 16)),
+          style: ts(t.ink, AppTokens.tBody),
+          decoration: InputDecoration.collapsed(hintText: context.l10n.wsfNameHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
         ),
       ),
       const SizedBox(height: AppTokens.s1),
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Expanded(child: err == null ? const SizedBox.shrink() : Text(err, style: ts(t.danger, 12))),
-        Text('$_len/$maxName', style: ts(_len > maxName ? t.danger : t.ink3, 12)),
+        Expanded(child: err == null ? const SizedBox.shrink() : Text(err, style: ts(t.danger, AppTokens.tXs))),
+        Text('$_len/$maxName', style: ts(_len > maxName ? t.danger : t.ink3, AppTokens.tXs)),
       ]),
       if (_failure != null) ...[
         const SizedBox(height: AppTokens.s3),
@@ -226,13 +226,13 @@ class _CreatePageState extends ConsumerState<CreatePage> {
           _IconChoice(icon: _icons[i], label: _iconNames[i], selected: _icons[i] == _icon, onTap: () => setState(() => _icon = _icons[i])),
       ]),
       const SizedBox(height: AppTokens.s4),
-      Text(context.l10n.wsfOwnerNote, style: ts(t.ink3, 12, h: 1.5)),
+      Text(context.l10n.wsfOwnerNote, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
     ]);
   }
 
   Widget _section(String s) {
     final t = context.tokens;
-    return Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: Text(s.toUpperCase(), style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)));
+    return Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: Text(s.toUpperCase(), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .7)));
   }
 
   Widget _doneView(AppTokens t, String name) => Column(children: [
@@ -246,9 +246,9 @@ class _CreatePageState extends ConsumerState<CreatePage> {
           child: Column(children: [
             WorkspaceTile(name: name, colorIndex: _color, icon: _icon, size: 96),
             const SizedBox(height: AppTokens.s3),
-            Text(name, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.3)),
+            Text(name, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.3)),
             const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.wsfReadyText, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+            Text(context.l10n.wsfReadyText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           ]),
         ),
         const SizedBox(height: AppTokens.s4),
@@ -260,8 +260,8 @@ class _CreatePageState extends ConsumerState<CreatePage> {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(context.l10n.wsfInviteFirst, style: ts(t.ink, 16, w: FontWeight.w700)),
-                Text(context.l10n.wsfInviteFirstText, style: ts(t.ink2, 14)),
+                Text(context.l10n.wsfInviteFirst, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                Text(context.l10n.wsfInviteFirstText, style: ts(t.ink2, AppTokens.tSm)),
               ]),
             ),
           ]),
@@ -340,7 +340,7 @@ class _IconChoice extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppTokens.rLg),
               border: selected ? Border.all(color: t.primary, width: 2) : null,
             ),
-            child: icon.isEmpty ? Text('Aa', style: ts(fg, 17, w: FontWeight.w800)) : AppIcon(icon, color: fg),
+            child: icon.isEmpty ? Text('Aa', style: ts(fg, AppTokens.tH, w: FontWeight.w800)) : AppIcon(icon, color: fg),
           ),
         ),
       ),

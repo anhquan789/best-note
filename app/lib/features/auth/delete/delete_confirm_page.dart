@@ -74,8 +74,8 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
                 const SizedBox(width: AppTokens.s3),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(_verified ? context.l10n.authDelConfirmVerified : context.l10n.authDelConfirmVerify, style: ts(t.ink, 17, w: FontWeight.w800)),
-                    Text('quan@example.com', style: ts(t.ink3, 14)),
+                    Text(_verified ? context.l10n.authDelConfirmVerified : context.l10n.authDelConfirmVerify, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
+                    Text('quan@example.com', style: ts(t.ink3, AppTokens.tSm)),
                   ]),
                 ),
               ]),
@@ -91,30 +91,30 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
             child: Column(children: [
               _HoldButton(controller: _hold, enabled: _verified),
               const SizedBox(height: AppTokens.d18),
-              Text(context.l10n.authDelConfirmHoldTitle, style: ts(_verified ? t.ink : t.ink2, 17, w: FontWeight.w800)),
+              Text(context.l10n.authDelConfirmHoldTitle, style: ts(_verified ? t.ink : t.ink2, AppTokens.tH, w: FontWeight.w800)),
               const SizedBox(height: AppTokens.s1),
-              Text(context.l10n.authDelConfirmHoldHint, style: ts(t.ink3, 12)),
+              Text(context.l10n.authDelConfirmHoldHint, style: ts(t.ink3, AppTokens.tXs)),
               const SizedBox(height: AppTokens.d14),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: _verified ? () => setState(() => _typing = !_typing) : null,
                 child: SizedBox(
                   height: AppTokens.touchMin,
-                  child: Center(child: Text(context.l10n.authDelConfirmTypeInstead, style: ts(t.primary, 15, w: FontWeight.w700))),
+                  child: Center(child: Text(context.l10n.authDelConfirmTypeInstead, style: ts(t.primary, AppTokens.tLead, w: FontWeight.w700))),
                 ),
               ),
             ]),
           ),
           if (_verified && _typing) ...[
             const SizedBox(height: AppTokens.s3),
-            Text(context.l10n.authDelConfirmTypePrompt, style: ts(t.ink, 15, w: FontWeight.w800)),
+            Text(context.l10n.authDelConfirmTypePrompt, style: ts(t.ink, AppTokens.tLead, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s2),
             Container(
               height: 48,
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.d14), border: Border.all(color: t.line, width: 1.5)),
               alignment: Alignment.centerLeft,
-              child: TextField(controller: _typed, textCapitalization: TextCapitalization.characters, style: ts(t.ink, 16), decoration: const InputDecoration.collapsed(hintText: '')),
+              child: TextField(controller: _typed, textCapitalization: TextCapitalization.characters, style: ts(t.ink, AppTokens.tBody), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
             const SizedBox(height: AppTokens.s3),
             PillButton(label: context.l10n.authDelConfirmFinal, kind: BtnKind.danger, onTap: _typed.text.trim().toUpperCase() == context.l10n.authDelConfirmWord ? _finish : null),
@@ -148,7 +148,7 @@ class ReauthGoogleButton extends StatelessWidget {
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             ProviderButton.mark(),
             const SizedBox(width: AppTokens.s3),
-            Flexible(child: Text(context.l10n.authDelConfirmReauth, textAlign: TextAlign.center, style: ts(t.ink, 16, w: FontWeight.w700))),
+            Flexible(child: Text(context.l10n.authDelConfirmReauth, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
           ]),
         ),
       ),
@@ -168,18 +168,18 @@ class _Stepper extends StatelessWidget {
           height: 28,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: done ? t.success : t.surface3, shape: BoxShape.circle),
-          child: done ? AppIcon('check', size: 16, color: t.onColor) : Text(n, style: ts(active ? t.ink : t.ink3, 13, w: FontWeight.w800)),
+          child: done ? AppIcon('check', size: 16, color: t.onColor) : Text(n, style: ts(active ? t.ink : t.ink3, AppTokens.tCaption, w: FontWeight.w800)),
         );
     return Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, runSpacing: AppTokens.s2, children: [
       dot('1', verified, !verified),
       const SizedBox(width: AppTokens.s2),
-      Text(context.l10n.authDelStepVerify, style: ts(t.ink, 14, w: FontWeight.w800)),
+      Text(context.l10n.authDelStepVerify, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w800)),
       const SizedBox(width: AppTokens.s3),
       SizedBox(width: AppTokens.touchLg, child: Divider(color: t.line, thickness: 1.5, height: 1)),
       const SizedBox(width: AppTokens.s3),
       dot('2', false, verified),
       const SizedBox(width: AppTokens.s2),
-      Text(context.l10n.authDelStepHold, style: ts(verified ? t.ink : t.ink3, 14, w: FontWeight.w800)),
+      Text(context.l10n.authDelStepHold, style: ts(verified ? t.ink : t.ink3, AppTokens.tSm, w: FontWeight.w800)),
     ]);
   }
 }

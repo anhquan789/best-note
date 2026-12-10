@@ -57,7 +57,7 @@ class WsAppBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppTokens.s1),
-        Expanded(child: Text(title, style: ts(t.ink, 17, w: FontWeight.w700), maxLines: 2, overflow: TextOverflow.ellipsis)),
+        Expanded(child: Text(title, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700), maxLines: 2, overflow: TextOverflow.ellipsis)),
       ]),
     );
   }

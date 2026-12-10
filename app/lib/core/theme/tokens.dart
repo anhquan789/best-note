@@ -127,7 +127,10 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double stroke = 1, strokeStrong = 2;
 
   // Cỡ chữ (--t-*, chưa nhân hệ số cỡ chữ: `ts()` lo việc đó).
-  static const double tNano = 9, tMicro = 11, tXs = 12, tCode = 12.5, tSm = 14, tBody = 16, tH = 17, tLg = 18, tXl = 20, tTitle = 22, tDisplay = 28;
+  static const double tNano = 9, tMicro = 11, tXs = 12, tCode = 12.5, tSm = 14, tBody = 16, tH = 17, tLg = 18, tXl = 20, tTitle = 22, tDisplay = 28,
+      tFine = 10, tCaption = 13, tLead = 15, tSubhead = 21, tHeading = 24, tHeadline = 26, tAvatarLg = 34, tStat = 40;
+  // tFine: số tuần/"+N" trong ô lịch tháng; tCaption/tLead: chữ phụ 13 và chữ dẫn 15 (nhãn bước, tiêu đề mục xóa tài khoản); tSubhead/tHeading/tHeadline: tiêu đề màn xóa tài khoản,
+  // hồ sơ, chi tiết sự kiện; tAvatarLg: chữ cái trong avatar hồ sơ; tStat: số lớn của hàng đợi đồng bộ.
   // tNano: chữ cái đầu trong huy hiệu avatar nhỏ ở dòng ghi chú; tCode: chữ đơn cách (Menlo) của văn bản điều khoản/đồng ý.
 
   /// --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace (mã liên kết, mã mời).

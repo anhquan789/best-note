@@ -61,13 +61,13 @@ class SyncPendingPage extends ConsumerWidget {
                   key: const ValueKey('sp-count'),
                   constraints: const BoxConstraints(minWidth: 56),
                   alignment: Alignment.center,
-                  child: Text('${s.pending}', style: ts(s.pending == 0 ? t.success : t.warn, 40, w: FontWeight.w800, h: 1)),
+                  child: Text('${s.pending}', style: ts(s.pending == 0 ? t.success : t.warn, AppTokens.tStat, w: FontWeight.w800, h: 1)),
                 ),
                 const SizedBox(width: AppTokens.s3),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(h.title, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
-                    Text(h.text, style: ts(t.ink3, 14)),
+                    Text(h.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
+                    Text(h.text, style: ts(t.ink3, AppTokens.tSm)),
                   ]),
                 ),
               ]),
@@ -85,7 +85,7 @@ class SyncPendingPage extends ConsumerWidget {
           child: Row(children: [
             AppIcon(off ? 'cloud_off' : 'cloud', color: off ? t.warn : t.success),
             const SizedBox(width: AppTokens.s3),
-            Expanded(child: Text(off ? context.l10n.syncPendingOfflineBanner : context.l10n.syncPendingOnlineBanner, style: ts(off ? t.warn : t.success, 14, w: FontWeight.w700))),
+            Expanded(child: Text(off ? context.l10n.syncPendingOfflineBanner : context.l10n.syncPendingOnlineBanner, style: ts(off ? t.warn : t.success, AppTokens.tSm, w: FontWeight.w700))),
           ]),
         ),
         SyncSectionHeader(context.l10n.syncQueueTitle),
@@ -126,7 +126,7 @@ class SyncPendingPage extends ConsumerWidget {
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text(context.l10n.syncPendingTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.syncPendingTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
             ]),
           ),
           Expanded(child: SingleChildScrollView(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: body)))),
@@ -150,6 +150,6 @@ class _Foot extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s1, AppTokens.s5, AppTokens.s8),
-        child: Text(context.l10n.syncPendingKeptNote, style: ts(context.tokens.ink3, 12)),
+        child: Text(context.l10n.syncPendingKeptNote, style: ts(context.tokens.ink3, AppTokens.tXs)),
       );
 }

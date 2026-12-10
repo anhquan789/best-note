@@ -63,7 +63,7 @@ class _TimeSheetState extends State<TimeSheet> {
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
           padding: const EdgeInsets.only(bottom: AppTokens.s3),
-          child: Row(children: [AppIcon.sm('clock', color: t.ink3), const SizedBox(width: AppTokens.s2), Text(context.l10n.timeSheetStep, style: ts(t.ink3, 12, w: FontWeight.w700))]),
+          child: Row(children: [AppIcon.sm('clock', color: t.ink3), const SizedBox(width: AppTokens.s2), Text(context.l10n.timeSheetStep, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700))]),
         ),
         Row(children: [
           Expanded(child: _Which(k: 'time-which-start', label: context.l10n.calStarts, value: _hm(_r.start), on: !_end, onTap: () => setState(() => _end = false))),
@@ -76,13 +76,13 @@ class _TimeSheetState extends State<TimeSheet> {
           label: context.l10n.timeSheetHourGroup,
           child: Row(children: [
             Expanded(child: _Wheel(label: context.l10n.timeSheetHour, prefix: 'hour', items: [for (var i = 0; i < 24; i++) i.toString().padLeft(2, '0')], selected: h, enabled: widget.canEdit, onPick: (i) => _set(i * 60 + m))),
-            Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(':', style: ts(t.ink, 22, w: FontWeight.w800))),
+            Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(':', style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800))),
             Expanded(child: _Wheel(label: context.l10n.timeSheetMinute, prefix: 'min', items: const ['00', '15', '30', '45'], selected: (m / timeStepMinutes).round().clamp(0, 3), enabled: widget.canEdit, onPick: (i) => _set(h * 60 + i * timeStepMinutes))),
           ]),
         ),
         if (_end && widget.canEdit) ...[
           const SizedBox(height: AppTokens.s3),
-          Text(context.l10n.timeSheetEndsAfter, style: ts(t.ink3, 12, w: FontWeight.w700)),
+          Text(context.l10n.timeSheetEndsAfter, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
           const SizedBox(height: AppTokens.s2),
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
             for (final d in timeSheetDurations)
@@ -94,10 +94,10 @@ class _TimeSheetState extends State<TimeSheet> {
           liveRegion: true,
           child: Text(
             _r.valid ? context.l10n.timeSummary(_hm(_r.start), _hm(_r.end), _r.duration) : context.l10n.calEndAfterStart,
-            style: ts(_r.valid ? t.ink2 : t.danger, 14, w: FontWeight.w600, h: 1.4),
+            style: ts(_r.valid ? t.ink2 : t.danger, AppTokens.tSm, w: FontWeight.w600, h: 1.4),
           ),
         ),
-        if (dst != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(dst, style: ts(t.warn, 12, h: 1.45))),
+        if (dst != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(dst, style: ts(t.warn, AppTokens.tXs, h: 1.45))),
       ]),
       actions: SheetActions(prefix: 'time', canEdit: widget.canEdit, doneEnabled: _r.valid, onDone: () => Navigator.of(context).pop(_r)),
     );
@@ -127,8 +127,8 @@ class _Which extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
           decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: on ? Border.all(color: t.primary, width: 2) : null),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(label, style: ts(t.ink3, 12, w: FontWeight.w600)),
-            Text(value, style: ts(on ? t.primary : t.ink, 20, w: FontWeight.w800)),
+            Text(label, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
+            Text(value, style: ts(on ? t.primary : t.ink, AppTokens.tXl, w: FontWeight.w800)),
           ]),
         ),
       ),
@@ -202,7 +202,7 @@ class _WheelState extends State<_Wheel> {
                   onTap: widget.enabled ? () => widget.onPick(i) : null,
                   child: SizedBox(
                     height: _row,
-                    child: Center(child: Text(widget.items[i], style: ts(i == widget.selected ? t.primary : t.ink3, i == widget.selected ? 22 : 18, w: i == widget.selected ? FontWeight.w800 : FontWeight.w600))),
+                    child: Center(child: Text(widget.items[i], style: ts(i == widget.selected ? t.primary : t.ink3, i == widget.selected ? AppTokens.tTitle : AppTokens.tLg, w: i == widget.selected ? FontWeight.w800 : FontWeight.w600))),
                   ),
                 ),
               ),
@@ -236,7 +236,7 @@ class _Chip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
           alignment: Alignment.center,
           decoration: BoxDecoration(color: on ? t.primarySoft : t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: on ? t.primary : t.line)),
-          child: Text(label, style: ts(on ? t.primary : t.ink, 14, w: FontWeight.w600)),
+          child: Text(label, style: ts(on ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600)),
         ),
       ),
     );

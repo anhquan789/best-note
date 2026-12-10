@@ -61,7 +61,7 @@ class CalendarOfflinePage extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
               _IconBtn(icon: 'arrow_left', label: context.l10n.calOfflineBack, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
-              Expanded(child: Semantics(header: true, child: Text(context.l10n.calOfflineTitle, style: ts(t.ink, 20, w: FontWeight.w800)))),
+              Expanded(child: Semantics(header: true, child: Text(context.l10n.calOfflineTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
               _IconBtn(icon: 'cloud_sync', label: context.l10n.calOfflineQueue, onTap: () => context.push('/notes/sync/pending')),
             ]),
           ),
@@ -78,8 +78,8 @@ class CalendarOfflinePage extends ConsumerWidget {
                     const SizedBox(width: AppTokens.s3),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(pill, style: ts(fg, 16, w: FontWeight.w800, h: 1.3)),
-                        Text(hint, style: ts(fg, 12, h: 1.4)),
+                        Text(pill, style: ts(fg, AppTokens.tBody, w: FontWeight.w800, h: 1.3)),
+                        Text(hint, style: ts(fg, AppTokens.tXs, h: 1.4)),
                       ]),
                     ),
                   ]),
@@ -90,12 +90,12 @@ class CalendarOfflinePage extends ConsumerWidget {
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   AppIcon.sm('info', color: t.ink3),
                   const SizedBox(width: AppTokens.s2),
-                  Expanded(child: Text(context.l10n.offlineCache(calendar.from, calendar.to), style: ts(t.ink3, 12, h: 1.45))),
+                  Expanded(child: Text(context.l10n.offlineCache(calendar.from, calendar.to), style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
                 ]),
               ],
               const SizedBox(height: AppTokens.s3),
               if (items.isEmpty)
-                Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s4), child: Text(context.l10n.calOfflineEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
+                Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s4), child: Text(context.l10n.calOfflineEmpty, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)))
               else
                 Container(
                   clipBehavior: Clip.antiAlias,
@@ -117,8 +117,8 @@ class CalendarOfflinePage extends ConsumerWidget {
                 const SizedBox(height: AppTokens.s3),
               ],
               syncButton(),
-              if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(context.l10n.calOfflineViewOnly, style: ts(t.ink3, 12, h: 1.45))),
-              Padding(padding: const EdgeInsets.only(top: AppTokens.s4), child: Text(context.l10n.calOfflineFoot, style: ts(t.ink3, 12, h: 1.45))),
+              if (!canEdit) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(context.l10n.calOfflineViewOnly, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
+              Padding(padding: const EdgeInsets.only(top: AppTokens.s4), child: Text(context.l10n.calOfflineFoot, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
             ]),
           ),
         ]),
@@ -151,8 +151,8 @@ class _Row extends StatelessWidget {
           const SizedBox(width: AppTokens.s3),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.4)),
-              Text(context.l10n.offlineKind(item.kind, hm), style: ts(t.ink3, 14, h: 1.4)),
+              Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.4)),
+              Text(context.l10n.offlineKind(item.kind, hm), style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
             ]),
           ),
           const SizedBox(width: AppTokens.s2),
@@ -160,7 +160,7 @@ class _Row extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
               decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-              child: Text(context.l10n.offlineState(item.state), style: ts(fg, 12, w: FontWeight.w700)),
+              child: Text(context.l10n.offlineState(item.state), style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
             ),
           ),
         ]),

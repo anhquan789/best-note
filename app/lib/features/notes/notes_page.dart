@@ -148,14 +148,14 @@ class _NotesPageState extends ConsumerState<_NotesView> {
               if (canEdit)
                 PillButton(label: context.l10n.notesCreate, leading: 'plus', expand: false, onTap: () => context.push('/notes/new'))
               else
-                Text(context.l10n.notesViewOnlyCreate, textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+                Text(context.l10n.notesViewOnlyCreate, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)),
             ],
           );
         }
         if (items.isEmpty) {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: AppTokens.s8, horizontal: AppTokens.s6),
-            child: Text(context.l10n.notesNoneInFilter, textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+            child: Text(context.l10n.notesNoneInFilter, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)),
           );
         }
         return null;
@@ -243,7 +243,7 @@ class _PinnedLink extends StatelessWidget {
             child: Row(children: [
               AppIcon.sm('pin', color: t.accent),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: Text(context.l10n.pinnedTitle, style: ts(t.ink2, 14, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.pinnedTitle, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700))),
               AppIcon.sm('chevron_r', color: t.ink3),
             ]),
           ),

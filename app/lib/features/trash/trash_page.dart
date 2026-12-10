@@ -63,9 +63,9 @@ class TrashPage extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+            Text(title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
             const SizedBox(height: AppTokens.s2),
-            Text(text, style: ts(t.ink2, 16, h: 1.5)),
+            Text(text, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.s5),
             PillButton(label: context.l10n.trashPurge, kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)),
             const SizedBox(height: AppTokens.s2),
@@ -171,7 +171,7 @@ class TrashPage extends ConsumerWidget {
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       AppIcon.sm('trash', color: t.danger),
                       const SizedBox(width: AppTokens.s2),
-                      Text(context.l10n.trashEmptyAllCount(list.length), style: ts(offline ? t.ink3 : t.danger, 16, w: FontWeight.w700)),
+                      Text(context.l10n.trashEmptyAllCount(list.length), style: ts(offline ? t.ink3 : t.danger, AppTokens.tBody, w: FontWeight.w700)),
                     ]),
                   ),
                 ),
@@ -198,7 +198,7 @@ class TrashPage extends ConsumerWidget {
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text(context.l10n.trashTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.trashTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
               if (items.isNotEmpty && role.canEdit)
                 Semantics(
                   button: true,
@@ -208,7 +208,7 @@ class TrashPage extends ConsumerWidget {
                     onTap: () => restore(items),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
-                      child: Center(child: Text(context.l10n.trashRestoreAll, style: ts(t.primary, 14, w: FontWeight.w700))),
+                      child: Center(child: Text(context.l10n.trashRestoreAll, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))),
                     ),
                   ),
                 ),
@@ -254,7 +254,7 @@ class _Banner extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm(icon, color: fg),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
+        Expanded(child: Text(text, style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -289,16 +289,16 @@ class _TrashCard extends StatelessWidget {
               height: AppTokens.touch,
               child: Stack(alignment: Alignment.center, children: [
                 CircularProgressIndicator(value: (l / TrashedNote.retentionDays).clamp(0, 1), strokeWidth: 4, color: ringColor, backgroundColor: t.surface3),
-                Text('$l', style: ts(t.ink, 14, w: FontWeight.w800, h: 1)),
+                Text('$l', style: ts(t.ink, AppTokens.tSm, w: FontWeight.w800, h: 1)),
               ]),
             ),
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700)),
+                Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                 const SizedBox(height: AppTokens.sHalf),
-                Text(context.l10n.trashDeletedBy(note.deletedBy, note.daysAgo(now) == 0 ? context.l10n.trashToday : context.l10n.trashDaysAgo(note.daysAgo(now))), style: ts(t.ink3, 12)),
-                Text('$remain${folderGone ? context.l10n.trashFolderGone : (folderName.isNotEmpty ? ' · $folderName' : '')}', style: ts(metaColor, 12, w: soon ? FontWeight.w700 : FontWeight.w400)),
+                Text(context.l10n.trashDeletedBy(note.deletedBy, note.daysAgo(now) == 0 ? context.l10n.trashToday : context.l10n.trashDaysAgo(note.daysAgo(now))), style: ts(t.ink3, AppTokens.tXs)),
+                Text('$remain${folderGone ? context.l10n.trashFolderGone : (folderName.isNotEmpty ? ' · $folderName' : '')}', style: ts(metaColor, AppTokens.tXs, w: soon ? FontWeight.w700 : FontWeight.w400)),
               ]),
             ),
           ]),

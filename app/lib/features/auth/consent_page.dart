@@ -64,7 +64,7 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
           Row(children: [
             AppIcon(yes ? 'check' : 'x', color: c),
             const SizedBox(width: AppTokens.s2),
-            Text(title, style: ts(c, 17, w: FontWeight.w700)),
+            Text(title, style: ts(c, AppTokens.tH, w: FontWeight.w700)),
           ]),
           const SizedBox(height: AppTokens.s2),
           for (final s in items)
@@ -73,7 +73,7 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: AppIcon.sm(yes ? 'check' : 'x', color: c)),
                 const SizedBox(width: AppTokens.s2),
-                Expanded(child: Text(s, style: ts(t.ink, 16, h: 1.4))),
+                Expanded(child: Text(s, style: ts(t.ink, AppTokens.tBody, h: 1.4))),
               ]),
             ),
         ],
@@ -117,7 +117,7 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm(inc ? 'check' : 'x', color: inc ? t.success : t.danger),
                 const SizedBox(width: AppTokens.s1),
-                Flexible(child: Text(inc ? context.l10n.authConsentIncluded(label) : context.l10n.authConsentNotIncluded(label), style: ts(inc ? t.success : t.danger, 12, w: FontWeight.w700))),
+                Flexible(child: Text(inc ? context.l10n.authConsentIncluded(label) : context.l10n.authConsentNotIncluded(label), style: ts(inc ? t.success : t.danger, AppTokens.tXs, w: FontWeight.w700))),
               ]),
             ),
         ]),
@@ -147,12 +147,12 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
                       ),
                       const SizedBox(height: AppTokens.s3),
                       Text(context.l10n.authConsentTitle,
-                          textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25, ls: -0.2)),
+                          textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25, ls: -0.2)),
                       const SizedBox(height: AppTokens.s2),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
                         child: Text(context.l10n.authConsentLead,
-                            textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+                            textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
                       ),
                       const SizedBox(height: AppTokens.s4),
                       _box(t, yes: true, title: context.l10n.authConsentOnlyMeasure, items: [
@@ -172,14 +172,14 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
                         padding: const EdgeInsets.all(AppTokens.s4),
                         decoration: cardDecoration(t, radius: AppTokens.rLg),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(context.l10n.authConsentWhyTitle, style: ts(t.ink, 16, w: FontWeight.w700)),
+                          Text(context.l10n.authConsentWhyTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                           const SizedBox(height: AppTokens.s2),
                           Text(context.l10n.authConsentWhyText,
-                              style: ts(t.ink2, 14, h: 1.5)),
+                              style: ts(t.ink2, AppTokens.tSm, h: 1.5)),
                           const SizedBox(height: AppTokens.s4),
-                          Text(context.l10n.authConsentWhoTitle, style: ts(t.ink, 16, w: FontWeight.w700)),
+                          Text(context.l10n.authConsentWhoTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                           const SizedBox(height: AppTokens.s2),
-                          Text('Google Firebase Analytics', style: ts(t.ink2, 14)),
+                          Text('Google Firebase Analytics', style: ts(t.ink2, AppTokens.tSm)),
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: () => context.push('/legal?tab=privacy'),
@@ -188,7 +188,7 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
                               child: Row(children: [
                                 AppIcon.sm('note', color: t.primary),
                                 const SizedBox(width: AppTokens.s2),
-                                Expanded(child: Text(context.l10n.authConsentReadPolicy, style: ts(t.primary, 16, w: FontWeight.w700))),
+                                Expanded(child: Text(context.l10n.authConsentReadPolicy, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700))),
                               ]),
                             ),
                           ),
@@ -205,7 +205,7 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
                       const SizedBox(height: AppTokens.s2),
                       Text(
                         context.l10n.authConsentFooter,
-                        style: ts(t.ink3, 12, h: 1.5),
+                        style: ts(t.ink3, AppTokens.tXs, h: 1.5),
                       ),
                     ],
                   ),

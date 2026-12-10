@@ -41,8 +41,8 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    Widget label(String s) => Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: Text(s, style: ts(t.ink2, 14, w: FontWeight.w700)));
-    Widget help(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(s, style: ts(t.ink3, 12)));
+    Widget label(String s) => Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: Text(s, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)));
+    Widget help(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(s, style: ts(t.ink3, AppTokens.tXs)));
     BoxDecoration field(Color bg) => BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: 1.5));
 
     return ColoredBox(
@@ -63,7 +63,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                   ),
                 ),
-                Text(context.l10n.authProfileTitle, style: ts(t.ink, 18, w: FontWeight.w800)),
+                Text(context.l10n.authProfileTitle, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800)),
               ]),
             ),
             Expanded(
@@ -80,7 +80,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           height: 96,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
-                          child: Text('Q', style: ts(t.primaryInk, 34, w: FontWeight.w800)),
+                          child: Text('Q', style: ts(t.primaryInk, AppTokens.tAvatarLg, w: FontWeight.w800)),
                         ),
                         Positioned(
                           right: -4,
@@ -101,7 +101,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     const SizedBox(width: AppTokens.d18),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(context.l10n.authDemoUserName, style: ts(t.ink, 24, w: FontWeight.w800, h: 1.2, ls: -0.3)),
+                        Text(context.l10n.authDemoUserName, style: ts(t.ink, AppTokens.tHeading, w: FontWeight.w800, h: 1.2, ls: -0.3)),
                         const SizedBox(height: AppTokens.s2),
                         Wrap(spacing: 6, runSpacing: 6, children: [
                           _Badge(context.l10n.authProfileOwnerBadge, t.warnSoft, t.warn),
@@ -120,7 +120,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     child: TextField(
                       controller: _name,
                       inputFormatters: [LengthLimitingTextInputFormatter(40)],
-                      style: ts(t.ink, 16),
+                      style: ts(t.ink, AppTokens.tBody),
                       decoration: const InputDecoration.collapsed(hintText: ''),
                     ),
                   ),
@@ -134,7 +134,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     child: Row(children: [
                       AppIcon.sm('mail', color: t.ink2),
                       const SizedBox(width: AppTokens.s3),
-                      Expanded(child: Text('quan@example.com', style: ts(t.ink2, 16))),
+                      Expanded(child: Text('quan@example.com', style: ts(t.ink2, AppTokens.tBody))),
                       AppIcon.sm('lock', color: t.ink3),
                     ]),
                   ),
@@ -158,7 +158,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                 borderRadius: BorderRadius.circular(AppTokens.rPill),
                                 boxShadow: i == _lang ? t.elev1 : null,
                               ),
-                              child: Text(['Tiếng Việt', 'English', '日本語'][i], style: ts(i == _lang ? t.ink : t.ink2, 15, w: FontWeight.w700)),
+                              child: Text(['Tiếng Việt', 'English', '日本語'][i], style: ts(i == _lang ? t.ink : t.ink2, AppTokens.tLead, w: FontWeight.w700)),
                             ),
                           ),
                         ),
@@ -174,13 +174,13 @@ class _ProfilePageState extends State<ProfilePage> {
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                       decoration: field(t.surface),
                       child: Row(children: [
-                        Expanded(child: Text(_tzs[_tz], style: ts(t.ink, 16), overflow: TextOverflow.ellipsis)),
+                        Expanded(child: Text(_tzs[_tz], style: ts(t.ink, AppTokens.tBody), overflow: TextOverflow.ellipsis)),
                         AppIcon.sm('chevron_d', color: t.ink2),
                       ]),
                     ),
                   ),
                   const SizedBox(height: AppTokens.d28),
-                  Text(context.l10n.authProfileAccountHead, style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72)),
+                  Text(context.l10n.authProfileAccountHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .72)),
                   const SizedBox(height: AppTokens.s2h),
                   PillButton(label: context.l10n.authProfileLogout, kind: BtnKind.outline, onTap: () => showLogoutSheet(context)),
                   const SizedBox(height: AppTokens.s3),
@@ -219,7 +219,7 @@ class _Badge extends StatelessWidget {
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) ...[AppIcon.sm(icon!, color: fg), const SizedBox(width: AppTokens.s1)],
-          Text(text, style: ts(fg, 13, w: FontWeight.w700)),
+          Text(text, style: ts(fg, AppTokens.tCaption, w: FontWeight.w700)),
         ]),
       );
 }

@@ -145,9 +145,9 @@ class _HourGridState extends State<HourGrid> {
                   constraints: const BoxConstraints(minHeight: 56),
                   padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(t.ink3, 12, w: FontWeight.w600)),
+                    Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
                     const SizedBox(height: AppTokens.sHalf),
-                    Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, 14, w: FontWeight.w600, h: 1))),
+                    Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1))),
                   ]),
                 ),
               ),
@@ -159,7 +159,7 @@ class _HourGridState extends State<HourGrid> {
           padding: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
           decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.line))),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: gw, child: Padding(padding: const EdgeInsets.fromLTRB(0, AppTokens.s1h, AppTokens.s1h, 0), child: Text(context.l10n.calAllDay, textAlign: TextAlign.right, style: ts(t.ink3, 12, h: 1.2)))),
+            SizedBox(width: gw, child: Padding(padding: const EdgeInsets.fromLTRB(0, AppTokens.s1h, AppTokens.s1h, 0), child: Text(context.l10n.calAllDay, textAlign: TextAlign.right, style: ts(t.ink3, AppTokens.tXs, h: 1.2)))),
             for (var i = 0; i < n; i++)
               Expanded(
                 child: Padding(
@@ -176,7 +176,7 @@ class _HourGridState extends State<HourGrid> {
                           child: Row(children: [
                             Container(width: 3, height: 26, color: palette[e.colorIndex % palette.length]),
                             const SizedBox(width: AppTokens.s1),
-                            Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.d3), child: Text(e.title, maxLines: detail ? null : 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 12, w: FontWeight.w600, h: 1.25)))),
+                            Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.d3), child: Text(e.title, maxLines: detail ? null : 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tXs, w: FontWeight.w600, h: 1.25)))),
                           ]),
                         ),
                       ),
@@ -204,7 +204,7 @@ class _HourGridState extends State<HourGrid> {
                 if (todayCol >= 0) Positioned(left: gw + colW * todayCol, width: colW, top: 0, bottom: 0, child: ColoredBox(color: t.accent.withValues(alpha: .08))),
                 for (var h = 0; h < 24; h++) ...[
                   Positioned(left: gw, right: 0, top: h * hh, child: Container(height: 1, color: t.line)),
-                  if (h > 0) Positioned(left: 0, width: gw, top: h * hh - 8, child: Padding(padding: const EdgeInsets.only(right: AppTokens.s1h), child: Text(labels.hm(DateTime(2000, 1, 1, h)), maxLines: 1, textAlign: TextAlign.right, style: ts(t.ink3, 12, h: 1.2)))),
+                  if (h > 0) Positioned(left: 0, width: gw, top: h * hh - 8, child: Padding(padding: const EdgeInsets.only(right: AppTokens.s1h), child: Text(labels.hm(DateTime(2000, 1, 1, h)), maxLines: 1, textAlign: TextAlign.right, style: ts(t.ink3, AppTokens.tXs, h: 1.2)))),
                 ],
                 for (var i = 0; i < n; i++) Positioned(left: gw + colW * i, top: 0, bottom: 0, child: Container(width: 1, color: t.line)),
                 // Lớp bắt cử chỉ nằm DƯỚI các khối sự kiện nên khối vẫn nhận chạm của nó. Chỉ có khi được phép tạo.
@@ -303,7 +303,7 @@ class _HourGridState extends State<HourGrid> {
                         key: const Key('move-ghost'),
                         padding: const EdgeInsets.all(AppTokens.s1),
                         decoration: BoxDecoration(color: t.primarySoft.withValues(alpha: .85), borderRadius: BorderRadius.circular(AppTokens.rSm), border: Border.all(color: t.primary, width: 2)),
-                        child: Text('${labels.hm(DateTime(2000, 1, 1, r.$1 ~/ 60, r.$1 % 60))} – ${labels.hm(DateTime(2000, 1, 1, r.$2 ~/ 60 % 24, r.$2 % 60))}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
+                        child: Text('${labels.hm(DateTime(2000, 1, 1, r.$1 ~/ 60, r.$1 % 60))} – ${labels.hm(DateTime(2000, 1, 1, r.$2 ~/ 60 % 24, r.$2 % 60))}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),
                       ),
                     );
                   }),
@@ -317,7 +317,7 @@ class _HourGridState extends State<HourGrid> {
                       key: const Key('create-ghost'),
                       padding: const EdgeInsets.all(AppTokens.s1),
                       decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rSm), border: Border.all(color: t.primary, width: 2)),
-                      child: Text('${labels.hm(DateTime(2000, 1, 1, ghost.$1 ~/ 60, ghost.$1 % 60))} – ${labels.hm(DateTime(2000, 1, 1, ghost.$2 ~/ 60 % 24, ghost.$2 % 60))}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.primary, 12, w: FontWeight.w700, h: 1.2)),
+                      child: Text('${labels.hm(DateTime(2000, 1, 1, ghost.$1 ~/ 60, ghost.$1 % 60))} – ${labels.hm(DateTime(2000, 1, 1, ghost.$2 ~/ 60 % 24, ghost.$2 % 60))}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),
                     ),
                   ),
                 if (todayCol >= 0)
@@ -378,8 +378,8 @@ class _EventBlock extends StatelessWidget {
                 child: ClipRect(
                   child: Text.rich(
                     TextSpan(children: [
-                      TextSpan(text: e.title, style: ts(t.ink, 12, w: FontWeight.w700, h: 1.25)),
-                      if (detail && slot.endMin - slot.startMin >= 45) TextSpan(text: '\n$time', style: ts(t.ink2, 12, h: 1.25)),
+                      TextSpan(text: e.title, style: ts(t.ink, AppTokens.tXs, w: FontWeight.w700, h: 1.25)),
+                      if (detail && slot.endMin - slot.startMin >= 45) TextSpan(text: '\n$time', style: ts(t.ink2, AppTokens.tXs, h: 1.25)),
                     ]),
                     overflow: TextOverflow.ellipsis,
                   ),

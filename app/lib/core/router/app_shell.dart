@@ -163,7 +163,7 @@ class _NavItem extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: ts(
                   active ? t.ink : t.ink3,
-                  12,
+                  AppTokens.tXs,
                   w: FontWeight.w600,
                   h: 1.45,
                 ),

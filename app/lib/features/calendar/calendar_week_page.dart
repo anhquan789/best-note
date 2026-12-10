@@ -148,7 +148,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
           margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
+          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Expanded(child: Text(text, style: ts(t.ink2, AppTokens.tSm, h: 1.4)))]),
         );
 
     return ColoredBox(

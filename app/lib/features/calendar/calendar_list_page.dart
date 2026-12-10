@@ -319,7 +319,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         RotatedBox(quarterTurns: _todayAbove ? 0 : 2, child: AppIcon.sm('arrow_up', color: t.ink)),
                         const SizedBox(width: AppTokens.s2),
-                        Text(labels.relativeDay(0), style: ts(t.ink, 14, w: FontWeight.w700)),
+                        Text(labels.relativeDay(0), style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
                       ]),
                     ),
                   ),
@@ -371,21 +371,21 @@ class _Group extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
               color: isToday ? t.accentSoft : t.surface2,
               child: Row(children: [
-                Container(width: 34, height: 34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : t.surface, shape: BoxShape.circle), child: Text('${day.day}', style: ts(t.ink, 16, w: FontWeight.w700, h: 1))),
+                Container(width: 34, height: 34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : t.surface, shape: BoxShape.circle), child: Text('${day.day}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1))),
                 const SizedBox(width: AppTokens.s3),
-                Expanded(child: Text(labels.agendaDay(day), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(isToday ? t.ink : t.ink2, 14, w: FontWeight.w700))),
+                Expanded(child: Text(labels.agendaDay(day), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(isToday ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w700))),
                 if (rel.isNotEmpty)
                   Container(
                     margin: const EdgeInsets.only(left: AppTokens.s2),
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.sHalf),
                     decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                    child: Text(rel, style: ts(t.ink3, 12)),
+                    child: Text(rel, style: ts(t.ink3, AppTokens.tXs)),
                   ),
               ]),
             ),
           ),
           if (events.isEmpty)
-            Padding(padding: const EdgeInsets.all(AppTokens.s4), child: Text(labels.eventCount(0), style: ts(t.ink3, 14)))
+            Padding(padding: const EdgeInsets.all(AppTokens.s4), child: Text(labels.eventCount(0), style: ts(t.ink3, AppTokens.tSm)))
           else
             for (var i = 0; i < events.length; i++) _Row(onTap: () => onOpen(events[i]), event: events[i], tz: tz, labels: labels, divider: i > 0),
         ]),
@@ -423,13 +423,13 @@ class _Row extends StatelessWidget {
             SizedBox(
               width: AppTokens.touchLg,
               child: e.allDay
-                  ? Align(alignment: Alignment.centerLeft, child: Text(context.l10n.calAllDay, style: ts(t.ink3, 12, w: FontWeight.w700, h: 1.2)))
-                  : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text(start!, style: ts(t.ink, 14, w: FontWeight.w700, h: 1.3)), Text(end!, style: ts(t.ink3, 12, h: 1.3))]),
+                  ? Align(alignment: Alignment.centerLeft, child: Text(context.l10n.calAllDay, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, h: 1.2)))
+                  : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text(start!, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700, h: 1.3)), Text(end!, style: ts(t.ink3, AppTokens.tXs, h: 1.3))]),
             ),
             const SizedBox(width: AppTokens.s3),
             Container(width: 4, margin: const EdgeInsets.symmetric(vertical: AppTokens.sHalf), decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
             const SizedBox(width: AppTokens.s3),
-            Expanded(child: Align(alignment: Alignment.centerLeft, child: Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600)))),
+            Expanded(child: Align(alignment: Alignment.centerLeft, child: Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)))),
           ]),
         ),
       ),
@@ -449,7 +449,7 @@ class _Tail extends StatelessWidget {
     final t = context.tokens;
     return Padding(
       padding: const EdgeInsets.all(AppTokens.s4),
-      child: Text('${offline ? context.l10n.calOfflineTail : ''}${context.l10n.calShownUpTo(labels.fullDate(upTo))}', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+      child: Text('${offline ? context.l10n.calOfflineTail : ''}${context.l10n.calShownUpTo(labels.fullDate(upTo))}', textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs)),
     );
   }
 }

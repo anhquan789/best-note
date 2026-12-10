@@ -107,7 +107,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
             child: Row(children: [
               ?leading,
               if (leading != null) const SizedBox(width: 12),
-              Expanded(child: Text(name, style: ts(t.ink, 16, w: FontWeight.w600))),
+              Expanded(child: Text(name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
               radio(on),
             ]),
           ),
@@ -127,7 +127,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
               constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-              child: Center(widthFactor: 1, child: Text(label, style: ts(t.ink, 14, w: FontWeight.w700))),
+              child: Center(widthFactor: 1, child: Text(label, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700))),
             ),
           ),
         );
@@ -145,7 +145,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               alignment: Alignment.centerLeft,
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
-              child: Text(text, style: ts(t.ink, 16, w: FontWeight.w600)),
+              child: Text(text, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
             ),
           ),
         );
@@ -166,7 +166,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
             constraints: const BoxConstraints(minHeight: AppTokens.touch),
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: on ? Border.all(color: t.primary) : null),
-            child: Center(widthFactor: 1, child: Text(label, style: ts(on ? t.primary : t.ink, 14, w: FontWeight.w700))),
+            child: Center(widthFactor: 1, child: Text(label, style: ts(on ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w700))),
           ),
         ),
       );
@@ -180,14 +180,14 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-          child: Row(children: [AppIcon.sm('checklist', color: t.ink2), const SizedBox(width: 12), Expanded(child: Text(widget.taskTitle, style: ts(t.ink, 16, w: FontWeight.w700)))]),
+          child: Row(children: [AppIcon.sm('checklist', color: t.ink2), const SizedBox(width: 12), Expanded(child: Text(widget.taskTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)))]),
         ),
         const SizedBox(height: 16),
-        Text(context.l10n.sheetAssignTo, style: ts(t.ink2, 14, w: FontWeight.w600)),
+        Text(context.l10n.sheetAssignTo, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
         assignee('as-assignee-none', '', context.l10n.sheetAssignNone, leading: Container(width: 40, height: 40, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle), child: Center(child: AppIcon.sm('user', color: t.ink2)))),
         for (final m in widget.members) assignee('as-assignee-${m.id}', m.id, m.name, leading: SheetAvatar(initial: m.initial, colorIndex: m.colorIndex)),
         const SizedBox(height: 12),
-        Text(context.l10n.sheetAssignDue, style: ts(t.ink2, 14, w: FontWeight.w600)),
+        Text(context.l10n.sheetAssignDue, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
         const SizedBox(height: 8),
         field('as-due', widget.labels.dayLabel(_due), _pickDate),
         const SizedBox(height: 8),
@@ -209,7 +209,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
                 onTap: edit ? () => setState(() => _time = _time == null ? 540 : null) : null,
                 child: Container(
                   constraints: const BoxConstraints(minHeight: AppTokens.touch),
-                  child: Row(children: [Expanded(child: Text(context.l10n.sheetAssignTime, style: ts(t.ink, 16, w: FontWeight.w600))), ExcludeSemantics(child: IgnorePointer(child: Switch(value: _time != null, onChanged: (_) {})))]),
+                  child: Row(children: [Expanded(child: Text(context.l10n.sheetAssignTime, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))), ExcludeSemantics(child: IgnorePointer(child: Switch(value: _time != null, onChanged: (_) {})))]),
                 ),
               ),
             ),
@@ -218,7 +218,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
         if (_time != null) ...[const SizedBox(height: 8), field('as-time', hm, _pickTime, label: '${context.l10n.sheetAssignTime} $hm')],
         if (widget.remindAvailable) ...[
           const SizedBox(height: 16),
-          Text(context.l10n.sheetRemindTitle, style: ts(t.ink2, 14, w: FontWeight.w600)),
+          Text(context.l10n.sheetRemindTitle, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
             remindChip('as-remind-none', context.l10n.sheetRemindNone, null),
@@ -227,7 +227,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
             remindChip('as-remind-60', context.l10n.sheetRemind60, 60),
           ]),
           const SizedBox(height: 8),
-          Text(context.l10n.sheetRemindNote, style: ts(t.ink3, 12, h: 1.45)),
+          Text(context.l10n.sheetRemindNote, style: ts(t.ink3, AppTokens.tXs, h: 1.45)),
         ],
       ]),
       actions: SheetActions(prefix: 'as', canEdit: edit, onDone: () => Navigator.of(context).pop(AssignResult(assigneeId: _assignee, due: _due, timeMinutes: _time, remindMinutes: _remind, remindChosen: widget.remindAvailable))),

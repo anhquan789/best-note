@@ -58,9 +58,9 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
             const SizedBox(width: AppTokens.d14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(context.l10n.authDelInfoHeading, style: ts(t.ink, 21, w: FontWeight.w800, h: 1.2, ls: -0.4)),
+                Text(context.l10n.authDelInfoHeading, style: ts(t.ink, AppTokens.tSubhead, w: FontWeight.w800, h: 1.2, ls: -0.4)),
                 const SizedBox(height: AppTokens.s1h),
-                Text(context.l10n.authDelInfoLead, style: ts(t.ink2, 14)),
+                Text(context.l10n.authDelInfoLead, style: ts(t.ink2, AppTokens.tSm)),
               ]),
             ),
           ]),
@@ -73,7 +73,7 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
               ),
             ),
             const SizedBox(width: AppTokens.s3),
-            Text('${_seen.length}/5', style: ts(t.ink3, 12)),
+            Text('${_seen.length}/5', style: ts(t.ink3, AppTokens.tXs)),
           ]),
           const SizedBox(height: AppTokens.d14),
           Container(
@@ -98,7 +98,7 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
               Row(children: [
                 AppIcon.sm('download', color: t.info),
                 const SizedBox(width: AppTokens.s3),
-                Text(context.l10n.authDelInfoExportAsk, style: ts(t.info, 14)),
+                Text(context.l10n.authDelInfoExportAsk, style: ts(t.info, AppTokens.tSm)),
               ]),
               Padding(
                 padding: const EdgeInsets.only(left: AppTokens.d30, top: AppTokens.s1),
@@ -107,14 +107,14 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(context.l10n.authDelInfoExport,
-                        style: ts(t.primary, 14, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
+                        style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
                   ),
                 ),
               ),
             ]),
           ),
           const SizedBox(height: AppTokens.d14),
-          Text(context.l10n.authDelInfoAccount, style: ts(t.ink3, 12)),
+          Text(context.l10n.authDelInfoAccount, style: ts(t.ink3, AppTokens.tXs)),
         ],
       ),
     );
@@ -139,7 +139,7 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
             Row(children: [
               IconTile(icon: icon, bg: bg, fg: fg, ring: _seen.contains(i) ? t.success : null),
               const SizedBox(width: AppTokens.s3),
-              Expanded(child: Text(title, style: ts(t.ink, 15, w: FontWeight.w700))),
+              Expanded(child: Text(title, style: ts(t.ink, AppTokens.tLead, w: FontWeight.w700))),
               const SizedBox(width: AppTokens.s2),
               AnimatedRotation(turns: open ? .5 : 0, duration: context.motion.base, curve: AppMotion.standard, child: AppIcon.sm('chevron_d', color: t.ink2)),
             ]),
@@ -148,7 +148,7 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
               curve: AppMotion.standard,
               alignment: Alignment.topCenter,
               child: open
-                  ? Padding(padding: const EdgeInsets.only(left: AppTokens.d52, top: AppTokens.s2h, right: AppTokens.s1), child: Text(desc, style: ts(t.ink2, 14)))
+                  ? Padding(padding: const EdgeInsets.only(left: AppTokens.d52, top: AppTokens.s2h, right: AppTokens.s1), child: Text(desc, style: ts(t.ink2, AppTokens.tSm)))
                   : const SizedBox(width: double.infinity),
             ),
           ]),

@@ -86,8 +86,8 @@ class _InviteesSheetState extends State<InviteesSheet> {
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(m.name, style: ts(t.ink, 16, w: FontWeight.w600)),
-                  if (me) Text(context.l10n.calInviteesOrganizer, style: ts(t.ink3, 12)),
+                  Text(m.name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
+                  if (me) Text(context.l10n.calInviteesOrganizer, style: ts(t.ink3, AppTokens.tXs)),
                 ]),
               ),
               if (on)
@@ -117,7 +117,7 @@ class _InviteesSheetState extends State<InviteesSheet> {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           _Avatar(member: m, size: 28),
           const SizedBox(width: AppTokens.s2),
-          Flexible(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 140), child: Text(m.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.primary, 14, w: FontWeight.w700)))),
+          Flexible(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 140), child: Text(m.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700)))),
           if (removable)
             Semantics(
               button: true,
@@ -155,13 +155,13 @@ class _InviteesSheetState extends State<InviteesSheet> {
                   constraints: const BoxConstraints(minHeight: AppTokens.touch),
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
-                  child: Text(allOn ? context.l10n.calInviteesNone : context.l10n.calInviteesAll, style: ts(t.primary, 14, w: FontWeight.w700)),
+                  child: Text(allOn ? context.l10n.calInviteesNone : context.l10n.calInviteesAll, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700)),
                 ),
               ),
             ),
           ),
         if (shown.isEmpty)
-          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(context.l10n.calInviteesEmpty, textAlign: TextAlign.center, style: ts(t.ink3, 14)))
+          Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s6), child: Text(context.l10n.calInviteesEmpty, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)))
         else
           for (final m in shown) row(m),
       ]),

@@ -89,12 +89,12 @@ class _AppLockGateState extends ConsumerState<AppLockGate> with WidgetsBindingOb
               ? Column(mainAxisSize: MainAxisSize.min, children: [
                   Container(width: 72, height: 72, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rXl)), child: AppIcon('lock', size: 32, color: t.primary)),
                   const SizedBox(height: 16),
-                  Semantics(header: true, child: Text(context.l10n.appLockLockedTitle, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800))),
+                  Semantics(header: true, child: Text(context.l10n.appLockLockedTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800))),
                   const SizedBox(height: 8),
-                  Text(context.l10n.appLockLockedSub, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+                  Text(context.l10n.appLockLockedSub, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
                   if (err != null) ...[
                     const SizedBox(height: 12),
-                    Text(err, key: const Key('app-lock-error'), textAlign: TextAlign.center, style: ts(t.danger, 14, w: FontWeight.w700)),
+                    Text(err, key: const Key('app-lock-error'), textAlign: TextAlign.center, style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700)),
                   ],
                   const SizedBox(height: 24),
                   PillButton(key: const Key('app-lock-unlock'), label: _busy ? context.l10n.appLockAuthenticating : context.l10n.appLockUnlock, leading: 'unlock', onTap: _busy ? null : _unlock),

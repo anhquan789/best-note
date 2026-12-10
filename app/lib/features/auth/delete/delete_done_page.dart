@@ -40,9 +40,9 @@ class DeleteDonePage extends StatelessWidget {
               child: AppIcon('check', size: 36, color: t.onColor),
             ),
             const SizedBox(height: AppTokens.d22),
-            Text(context.l10n.authDelDoneTitle, textAlign: TextAlign.center, style: ts(t.ink, 26, w: FontWeight.w800, h: 1.15, ls: -0.6)),
+            Text(context.l10n.authDelDoneTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tHeadline, w: FontWeight.w800, h: 1.15, ls: -0.6)),
             const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.authDelDoneLead, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+            Text(context.l10n.authDelDoneLead, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.d22),
             for (final s in _lines(context)) ...[
               Container(
@@ -58,7 +58,7 @@ class DeleteDonePage extends StatelessWidget {
                     child: AppIcon('check', size: 16, color: t.onColor),
                   ),
                   const SizedBox(width: AppTokens.s3),
-                  Expanded(child: Text(s, style: ts(t.ink, 14))),
+                  Expanded(child: Text(s, style: ts(t.ink, AppTokens.tSm))),
                 ]),
               ),
               const SizedBox(height: AppTokens.s2h),

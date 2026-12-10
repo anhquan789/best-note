@@ -57,7 +57,7 @@ class _RoleSheetState extends State<_RoleSheet> {
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
         const SizedBox(height: 12),
-        Semantics(header: true, child: Text(context.l10n.membersPageRoleFor(m.name), style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+        Semantics(header: true, child: Text(context.l10n.membersPageRoleFor(m.name), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: 12),
         for (final r in WorkspaceRole.values) ...[
           _Option(
@@ -80,7 +80,7 @@ class _RoleSheetState extends State<_RoleSheet> {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(color: yes ? t.successSoft : t.surface2, borderRadius: BorderRadius.circular(999)),
-                child: Text(yes ? '✓ $label' : label, style: ts(yes ? t.success : t.ink3, 12, w: FontWeight.w700).copyWith(decoration: yes ? null : TextDecoration.lineThrough)),
+                child: Text(yes ? '✓ $label' : label, style: ts(yes ? t.success : t.ink3, AppTokens.tXs, w: FontWeight.w700).copyWith(decoration: yes ? null : TextDecoration.lineThrough)),
               );
             }),
         ]),
@@ -132,8 +132,8 @@ class _Option extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(context.l10n.roleName(role), style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
-                  Text(context.l10n.roleDescription(role), style: ts(t.ink3, 12, h: 1.35)),
+                  Text(context.l10n.roleName(role), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
+                  Text(context.l10n.roleDescription(role), style: ts(t.ink3, AppTokens.tXs, h: 1.35)),
                 ]),
               ),
               if (locked) Padding(padding: const EdgeInsets.only(left: 8, top: 2), child: AppIcon.sm('lock', color: t.ink3)),

@@ -113,7 +113,7 @@ class ProviderButton extends StatelessWidget {
             children: [
               SvgPicture.string(google ? BrandPalette.googleMarkSvg : _apple(hex), width: 20, height: 20),
               const SizedBox(width: AppTokens.s3),
-              Flexible(child: Text(label, textAlign: TextAlign.center, style: ts(fg, 16, w: FontWeight.w700))),
+              Flexible(child: Text(label, textAlign: TextAlign.center, style: ts(fg, AppTokens.tBody, w: FontWeight.w700))),
             ],
           ),
         ),

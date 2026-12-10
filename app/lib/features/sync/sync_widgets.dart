@@ -29,7 +29,7 @@ class SyncSectionHeader extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: Text(
           text.toUpperCase(),
-          style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72),
+          style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .72),
         ),
       ),
     );
@@ -109,14 +109,14 @@ class SyncRow extends StatelessWidget {
                     title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: ts(t.ink, 16, w: FontWeight.w600),
+                    style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600),
                   ),
                   if (subtitle.isNotEmpty)
                     Text(
                       subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: ts(t.ink3, 14),
+                      style: ts(t.ink3, AppTokens.tSm),
                     ),
                 ],
               ),
@@ -156,7 +156,7 @@ class SyncCount extends StatelessWidget {
         color: bg,
         borderRadius: BorderRadius.circular(AppTokens.rMd),
       ),
-      child: Text('$n', style: ts(fg, 12, w: FontWeight.w800, h: 1)),
+      child: Text('$n', style: ts(fg, AppTokens.tXs, w: FontWeight.w800, h: 1)),
     );
   }
 }
@@ -195,7 +195,7 @@ class SyncQueueRow extends StatelessWidget {
           children: [
             AppIcon.sm(chipIcon, color: fg),
             const SizedBox(width: AppTokens.s1),
-            Text(label, style: ts(fg, 12, w: FontWeight.w700, h: 1.3)),
+            Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w700, h: 1.3)),
           ],
         ),
       ),

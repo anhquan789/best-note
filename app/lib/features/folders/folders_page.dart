@@ -128,7 +128,7 @@ class FoldersPage extends ConsumerWidget {
               if (canEdit)
                 PillButton(label: context.l10n.foldersCreateFirst, leading: 'plus', expand: false, onTap: () => openForm())
               else
-                Text(context.l10n.foldersEmptyViewOnly, textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+                Text(context.l10n.foldersEmptyViewOnly, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)),
             ],
           )
         else
@@ -141,12 +141,12 @@ class FoldersPage extends ConsumerWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               AppIcon.sm('drag', color: t.ink3),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: Text(context.l10n.foldersReorderHint, style: ts(t.ink3, 12, h: 1.5))),
+              Expanded(child: Text(context.l10n.foldersReorderHint, style: ts(t.ink3, AppTokens.tXs, h: 1.5))),
             ]),
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, 0),
-          child: Text(context.l10n.foldersPermNote, style: ts(t.ink3, 12, h: 1.5)),
+          child: Text(context.l10n.foldersPermNote, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
         ),
       ]),
     );
@@ -160,7 +160,7 @@ class FoldersPage extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s1, AppTokens.s1),
             child: Row(children: [
               _IconBtn(icon: 'arrow_left', label: context.l10n.foldersBack, onTap: () => context.canPop() ? context.pop() : context.go('/notes')),
-              Expanded(child: Text(context.l10n.foldersTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.foldersTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
               if (canEdit && folders.hasValue) _IconBtn(icon: 'plus', label: context.l10n.foldersCreateLabel, onTap: () => openForm()),
             ]),
           ),
@@ -213,7 +213,7 @@ class _Banner extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm(icon, color: fg),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
+        Expanded(child: Text(text, style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -226,7 +226,7 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s5, AppTokens.s5, AppTokens.s2),
-        child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, 12, w: FontWeight.w700, ls: .7)),
+        child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .7)),
       );
 }
 
@@ -270,8 +270,8 @@ class _FixedRow extends StatelessWidget {
             child: AppIcon(icon, color: primary ? t.primary : t.ink2),
           ),
           const SizedBox(width: AppTokens.s3),
-          Expanded(child: Text(title, style: ts(t.ink, 17, w: FontWeight.w700))),
-          Text('$count', style: ts(t.ink3, 14)),
+          Expanded(child: Text(title, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
+          Text('$count', style: ts(t.ink3, AppTokens.tSm)),
         ]),
       ),
     );
@@ -303,8 +303,8 @@ class _FolderRow extends StatelessWidget {
           const SizedBox(width: AppTokens.s3),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(folder.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w700)),
-              Text(context.l10n.foldersNoteCount(folder.count), style: ts(t.ink3, 12)),
+              Text(folder.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
+              Text(context.l10n.foldersNoteCount(folder.count), style: ts(t.ink3, AppTokens.tXs)),
             ]),
           ),
           if (canEdit)
@@ -343,7 +343,7 @@ class _ActionsSheet extends StatelessWidget {
               child: Row(children: [
                 AppIcon(icon, color: danger ? t.danger : t.ink),
                 const SizedBox(width: AppTokens.s4),
-                Expanded(child: Text(label, style: ts(danger ? t.danger : t.ink, 16, w: FontWeight.w600))),
+                Expanded(child: Text(label, style: ts(danger ? t.danger : t.ink, AppTokens.tBody, w: FontWeight.w600))),
               ]),
             ),
           ),
@@ -354,7 +354,7 @@ class _ActionsSheet extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
           const SizedBox(height: AppTokens.s3),
-          Text(folder.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w800)),
+          Text(folder.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s2),
           item('edit', 'edit', context.l10n.foldersActRename),
           item('up', 'arrow_up', context.l10n.foldersActUp),
@@ -414,9 +414,9 @@ class _FolderFormState extends State<_FolderForm> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
             const SizedBox(height: AppTokens.s3),
-            Text(widget.folder == null ? context.l10n.foldersFormNew : context.l10n.foldersFormEdit, style: ts(t.ink, 22, w: FontWeight.w800)),
+            Text(widget.folder == null ? context.l10n.foldersFormNew : context.l10n.foldersFormEdit, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s4),
-            Text(context.l10n.foldersNameLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
+            Text(context.l10n.foldersNameLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
@@ -428,13 +428,13 @@ class _FolderFormState extends State<_FolderForm> {
                 autofocus: true,
                 onChanged: (_) => setState(() {}),
                 onSubmitted: (_) => _save(),
-                style: ts(t.ink, 16),
-                decoration: InputDecoration.collapsed(hintText: context.l10n.foldersNameHint, hintStyle: ts(t.ink3, 16)),
+                style: ts(t.ink, AppTokens.tBody),
+                decoration: InputDecoration.collapsed(hintText: context.l10n.foldersNameHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
               ),
             ),
-            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, 12))),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, AppTokens.tXs))),
             const SizedBox(height: AppTokens.s4),
-            Text(context.l10n.foldersColorLabel, style: ts(t.ink2, 14, w: FontWeight.w700)),
+            Text(context.l10n.foldersColorLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (var i = 0; i < palette.length; i++)
@@ -504,8 +504,8 @@ class _DeleteDialogState extends State<_DeleteDialog> {
                 border: _toTrash == value ? Border.all(color: t.primary, width: 1.5) : null,
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: ts(t.ink, 16, w: FontWeight.w700)),
-                Text(sub, style: ts(t.ink2, 14)),
+                Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                Text(sub, style: ts(t.ink2, AppTokens.tSm)),
               ]),
             ),
           ),
@@ -516,9 +516,9 @@ class _DeleteDialogState extends State<_DeleteDialog> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s5),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(context.l10n.foldersDeleteTitle(widget.folder.name), style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
+          Text(context.l10n.foldersDeleteTitle(widget.folder.name), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s2),
-          Text(context.l10n.foldersDeleteText(widget.folder.count), style: ts(t.ink2, 16, h: 1.5)),
+          Text(context.l10n.foldersDeleteText(widget.folder.count), style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           opt(false, context.l10n.foldersOptMoveOut, context.l10n.foldersOptMoveOutSub),
           opt(true, context.l10n.foldersOptTrash, context.l10n.foldersOptTrashSub),
           const SizedBox(height: AppTokens.s4),

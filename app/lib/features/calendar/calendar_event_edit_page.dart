@@ -287,9 +287,9 @@ class _EditFormState extends ConsumerState<_EditForm> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Semantics(header: true, child: Text(ctx.l10n.calConflictTitle, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(ctx.l10n.calConflictTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s2),
-            Text(ctx.l10n.calConflictText(remote.title), style: ts(t.ink2, 16, h: 1.5)),
+            Text(ctx.l10n.calConflictText(remote.title), style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.s5),
             PillButton(label: ctx.l10n.calKeepMine, onTap: () => Navigator.of(ctx).pop(true)),
             const SizedBox(height: AppTokens.s2),
@@ -333,9 +333,9 @@ class _EditFormState extends ConsumerState<_EditForm> {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Semantics(header: true, child: Text(ctx.l10n.calDiscardTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(ctx.l10n.calDiscardTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s2),
-            Text(ctx.l10n.calDiscardText, style: ts(t.ink2, 16, h: 1.5)),
+            Text(ctx.l10n.calDiscardText, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.s5),
             PillButton(label: ctx.l10n.calKeepEditing, onTap: () => Navigator.of(ctx).pop(false)),
             const SizedBox(height: AppTokens.s2),
@@ -368,7 +368,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
               constraints: const BoxConstraints(minHeight: 60),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
               decoration: BoxDecoration(border: Border(top: BorderSide(color: t.line))),
-              child: Row(children: [SizedBox(width: AppTokens.d80, child: Text(label, style: ts(t.ink3, 14, w: FontWeight.w600))), Expanded(child: Align(alignment: Alignment.centerLeft, child: trailing))]),
+              child: Row(children: [SizedBox(width: AppTokens.d80, child: Text(label, style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w600))), Expanded(child: Align(alignment: Alignment.centerLeft, child: trailing))]),
             ),
           ),
         );
@@ -378,7 +378,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14),
           decoration: BoxDecoration(color: err ? t.dangerSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
           alignment: Alignment.center,
-          child: Text(text, style: ts(err ? t.danger : t.ink, 16, w: FontWeight.w700)),
+          child: Text(text, style: ts(err ? t.danger : t.ink, AppTokens.tBody, w: FontWeight.w700)),
         );
 
     return PopScope(
@@ -401,7 +401,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
               child: Row(children: [
                 Semantics(button: true, label: context.l10n.calClose, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => Navigator.of(context).maybePop(), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink))))),
-                Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.calEditTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
+                Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.calEditTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w700)))),
                 if (canEdit) PillButton(label: context.l10n.calQuickSave, kind: BtnKind.text, expand: false, onTap: _busy ? null : _save),
               ]),
             ),
@@ -421,11 +421,11 @@ class _EditFormState extends ConsumerState<_EditForm> {
                       controller: _title,
                       enabled: canEdit && !_busy,
                       textInputAction: TextInputAction.done,
-                      style: ts(t.ink, 18, w: FontWeight.w600),
-                      decoration: InputDecoration.collapsed(hintText: context.l10n.calEventName, hintStyle: ts(t.ink3, 18)),
+                      style: ts(t.ink, AppTokens.tLg, w: FontWeight.w600),
+                      decoration: InputDecoration.collapsed(hintText: context.l10n.calEventName, hintStyle: ts(t.ink3, AppTokens.tLg)),
                     ),
                   ),
-                  if (_titleError != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_titleError!, style: ts(t.danger, 12))),
+                  if (_titleError != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_titleError!, style: ts(t.danger, AppTokens.tXs))),
                   Container(
                     margin: const EdgeInsets.only(top: AppTokens.s4),
                     decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
@@ -444,7 +444,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                               child: Row(children: [
                                 AppIcon('calendar', color: t.ink3),
                                 const SizedBox(width: AppTokens.s3),
-                                Expanded(child: Text(context.l10n.calAllDayLabel, style: ts(t.ink, 16, w: FontWeight.w700))),
+                                Expanded(child: Text(context.l10n.calAllDayLabel, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
                                 ExcludeSemantics(child: IgnorePointer(child: Switch(value: _allDay, onChanged: (_) {}))),
                               ]),
                             ),
@@ -457,17 +457,17 @@ class _EditFormState extends ConsumerState<_EditForm> {
                             label: context.l10n.calEnds,
                             trailing: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, children: [
                               chip(hm(_end), err: _rangeBad),
-                              if (_endDayOffset > 0) Text('+$_endDayOffset', style: ts(t.ink3, 14, w: FontWeight.w700)),
-                              if (!_rangeBad) Text(labels.duration(dur), style: ts(t.ink3, 14)),
+                              if (_endDayOffset > 0) Text('+$_endDayOffset', style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700)),
+                              if (!_rangeBad) Text(labels.duration(dur), style: ts(t.ink3, AppTokens.tSm)),
                             ]),
                             onTap: canEdit && !_busy ? () => _pickTime(start: false) : null,
                           ),
-                          if (_rangeBad) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3), child: Text(context.l10n.calEndAfterStart, style: ts(t.danger, 12))),
+                          if (_rangeBad) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3), child: Text(context.l10n.calEndAfterStart, style: ts(t.danger, AppTokens.tXs))),
                         ],
                         if (!_allDay && !widget.event.isRecurring)
                           row(
                             label: context.l10n.calEventTimeZone,
-                            trailing: Text(_tzName(_eventTz), key: const Key('edit-tz-summary'), style: ts(t.ink, 16, w: FontWeight.w600)),
+                            trailing: Text(_tzName(_eventTz), key: const Key('edit-tz-summary'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
                             onTap: _busy ? null : _pickTz,
                           ),
                         row(
@@ -475,7 +475,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             AppIcon.sm('repeat', color: t.ink3),
                             const SizedBox(width: AppTokens.s2),
-                            Flexible(child: Text(repeatSentence(RepeatDraft.fromRule(_rrule, _date), labels), key: const Key('edit-repeat-summary'), style: ts(t.ink, 16, w: FontWeight.w600))),
+                            Flexible(child: Text(repeatSentence(RepeatDraft.fromRule(_rrule, _date), labels), key: const Key('edit-repeat-summary'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
                           ]),
                           onTap: _busy ? null : _pickRepeat,
                         ),
@@ -484,25 +484,25 @@ class _EditFormState extends ConsumerState<_EditForm> {
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             AppIcon.sm('bell', color: t.ink3),
                             const SizedBox(width: AppTokens.s2),
-                            Flexible(child: Text(!remindersAvailable ? context.l10n.calRemindersUnavailable : (_reminders.isEmpty ? context.l10n.calNoReminders : _reminders.map(reminderLabel).join(', ')), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty || !remindersAvailable ? t.ink3 : t.ink, 16, w: FontWeight.w600))),
+                            Flexible(child: Text(!remindersAvailable ? context.l10n.calRemindersUnavailable : (_reminders.isEmpty ? context.l10n.calNoReminders : _reminders.map(reminderLabel).join(', ')), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty || !remindersAvailable ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600))),
                           ]),
                           onTap: _busy ? null : _pickReminders,
                         ),
                         row(
                           label: context.l10n.calEventLocation,
-                          trailing: Text(_location.trim().isEmpty ? context.l10n.calNoneYet : _location.trim(), key: const Key('edit-location-summary'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(_location.trim().isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
+                          trailing: Text(_location.trim().isEmpty ? context.l10n.calNoneYet : _location.trim(), key: const Key('edit-location-summary'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(_location.trim().isEmpty ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600)),
                           onTap: _busy ? null : _pickLocation,
                         ),
                         row(
                           label: context.l10n.calEventAttendees,
-                          trailing: Text(_attendees.isEmpty ? context.l10n.calNoInvitees : context.l10n.calPeopleCount(_attendees.length), key: const Key('edit-attendees-summary'), style: ts(_attendees.isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
+                          trailing: Text(_attendees.isEmpty ? context.l10n.calNoInvitees : context.l10n.calPeopleCount(_attendees.length), key: const Key('edit-attendees-summary'), style: ts(_attendees.isEmpty ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600)),
                           onTap: _busy ? null : _pickAttendees,
                         ),
                       ]),
                     ),
                   ),
                   const SizedBox(height: AppTokens.s4),
-                  Text(context.l10n.calColor, style: ts(t.ink2, 14, w: FontWeight.w600)),
+                  Text(context.l10n.calColor, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
                   const SizedBox(height: AppTokens.s2),
                   Semantics(
                     button: true,
@@ -517,9 +517,9 @@ class _EditFormState extends ConsumerState<_EditForm> {
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
                         child: Row(children: [
-                          Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[_color % palette.length], shape: BoxShape.circle), child: Text(calendarColorGlyphs[_color % calendarColorGlyphs.length], style: ts(t.onColor, 14, w: FontWeight.w800))),
+                          Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[_color % palette.length], shape: BoxShape.circle), child: Text(calendarColorGlyphs[_color % calendarColorGlyphs.length], style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800))),
                           const SizedBox(width: AppTokens.s3),
-                          Expanded(child: Text(context.l10n.calColorNames[_color % context.l10n.calColorNames.length], key: const Key('edit-color-summary'), style: ts(t.ink, 16, w: FontWeight.w600))),
+                          Expanded(child: Text(context.l10n.calColorNames[_color % context.l10n.calColorNames.length], key: const Key('edit-color-summary'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
                           AppIcon.sm('chevron_r', color: t.ink3),
                         ]),
                       ),

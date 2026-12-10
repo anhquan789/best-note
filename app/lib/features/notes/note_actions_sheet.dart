@@ -103,7 +103,7 @@ class _ActionsSheet extends StatelessWidget {
         _Item(k: 'act-style', icon: 'sparkle', title: context.l10n.noteActStyle, sub: context.l10n.noteActStyleSub, enabled: perms.canStyle, chevron: true, onTap: () => Navigator.of(context).pop(_Act.style)),
         _Item(k: 'act-dup', icon: 'copy', title: context.l10n.noteActDuplicate, sub: context.l10n.noteActDuplicateSub, enabled: perms.canDuplicate, onTap: () => Navigator.of(context).pop(_Act.duplicate)),
         _Item(k: 'act-del', icon: 'trash', title: context.l10n.noteActDelete, sub: context.l10n.noteActDeleteSub, enabled: perms.canDelete, danger: true, onTap: () => Navigator.of(context).pop(_Act.delete)),
-        if (!perms.canDelete) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(context.l10n.noteActLockedHint, style: ts(t.ink3, 12, h: 1.45))),
+        if (!perms.canDelete) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(context.l10n.noteActLockedHint, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
       ]),
       actions: const SizedBox.shrink(),
     );
@@ -138,8 +138,8 @@ class _Item extends StatelessWidget {
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, style: ts(fg, 16, w: FontWeight.w700, h: 1.3)),
-                  Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 14, h: 1.35)),
+                  Text(title, style: ts(fg, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
+                  Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tSm, h: 1.35)),
                 ]),
               ),
               if (!enabled) AppIcon.sm('lock', color: t.ink3) else if (chevron) AppIcon.sm('chevron_r', color: t.ink3),
@@ -173,7 +173,7 @@ class _FolderPicker extends StatelessWidget {
               child: Row(children: [
                 AppIcon('folder', color: t.ink2),
                 const SizedBox(width: AppTokens.s3),
-                Expanded(child: Text(name, style: ts(t.ink, 16, w: FontWeight.w600))),
+                Expanded(child: Text(name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
                 if (id == current) AppIcon.sm('check', color: t.primary),
               ]),
             ),
@@ -220,7 +220,7 @@ class _TagPickerState extends State<_TagPicker> {
                 child: Row(children: [
                   AppIcon('tag', color: t.eventColors[g.colorIndex % t.eventColors.length]),
                   const SizedBox(width: AppTokens.s3),
-                  Expanded(child: Text('#${g.name}', style: ts(t.ink, 16, w: FontWeight.w600))),
+                  Expanded(child: Text('#${g.name}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
                   if (_sel.contains(g.id)) AppIcon.sm('check', color: t.primary),
                 ]),
               ),

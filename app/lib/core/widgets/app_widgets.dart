@@ -52,7 +52,7 @@ class PillButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (leading != null) ...[AppIcon.sm(leading!, color: fg), const SizedBox(width: 8)],
-          Flexible(child: Text(label, style: ts(fg, small ? 14 : 16, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis)),
+          Flexible(child: Text(label, style: ts(fg, small ? AppTokens.tSm : AppTokens.tBody, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis)),
           if (trailing != null) ...[const SizedBox(width: 8), AppIcon(trailing!, size: 20, color: fg)],
         ],
       ),
@@ -98,7 +98,7 @@ class NoteBox extends StatelessWidget {
         children: [
           Padding(padding: const EdgeInsets.only(top: 1), child: AppIcon.sm(icon, color: ic)),
           const SizedBox(width: 12),
-          Expanded(child: Text(text, style: ts(fg, 14))),
+          Expanded(child: Text(text, style: ts(fg, AppTokens.tSm))),
         ],
       ),
     );

@@ -54,7 +54,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
                 child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink))),
               ),
             ),
-            Expanded(child: Text(context.l10n.newNoteTitle, style: ts(t.ink, 17, w: FontWeight.w700))),
+            Expanded(child: Text(context.l10n.newNoteTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
           ]),
         );
 
@@ -94,14 +94,14 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
           const SizedBox(height: AppTokens.s5),
           Row(children: [
             Expanded(child: _Label(context.l10n.newNoteFromTemplate, top: 0)),
-            Container(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf), decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text(context.l10n.newNoteTemplateBadge, style: ts(t.info, 12, w: FontWeight.w700))),
+            Container(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf), decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text(context.l10n.newNoteTemplateBadge, style: ts(t.info, AppTokens.tXs, w: FontWeight.w700))),
           ]),
           const SizedBox(height: AppTokens.s2),
           templates.when(
             skipLoadingOnRefresh: false,
             loading: () => Semantics(label: context.l10n.newNoteTemplatesLoading, child: Wrap(spacing: 8, runSpacing: 8, children: [for (var i = 0; i < 4; i++) Container(width: 110, height: AppTokens.touch, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)))])),
             error: (e, _) => Row(children: [
-              Expanded(child: Text(context.l10n.newNoteTemplatesError, style: ts(t.ink3, 14))),
+              Expanded(child: Text(context.l10n.newNoteTemplatesError, style: ts(t.ink3, AppTokens.tSm))),
               PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: () => ref.invalidate(templatesProvider)),
             ]),
             data: (list) => Wrap(spacing: 8, runSpacing: 8, children: [
@@ -113,7 +113,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             AppIcon.sm('info', color: t.ink3),
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: Text(context.l10n.newNoteExitHint, style: ts(t.ink3, 12, h: 1.5))),
+            Expanded(child: Text(context.l10n.newNoteExitHint, style: ts(t.ink3, AppTokens.tXs, h: 1.5))),
           ]),
         ]),
       );
@@ -133,7 +133,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 AppIcon.sm('cloud_off', color: t.warn),
                 const SizedBox(width: AppTokens.s2),
-                Expanded(child: Text(context.l10n.newNoteOffline, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+                Expanded(child: Text(context.l10n.newNoteOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
               ]),
             ),
           Expanded(child: SingleChildScrollView(child: body)),
@@ -149,7 +149,7 @@ class _Label extends StatelessWidget {
   final double top;
 
   @override
-  Widget build(BuildContext context) => Padding(padding: EdgeInsets.only(top: top, bottom: AppTokens.s2), child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, 12, w: FontWeight.w700, ls: .7)));
+  Widget build(BuildContext context) => Padding(padding: EdgeInsets.only(top: top, bottom: AppTokens.s2), child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .7)));
 }
 
 class _Pick extends StatelessWidget {
@@ -179,7 +179,7 @@ class _Pick extends StatelessWidget {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm(icon, color: selected ? t.primary : (iconColor ?? t.ink2)),
                 const SizedBox(width: AppTokens.s1h),
-                Flexible(child: Text(label, style: ts(selected ? t.primary : t.ink, 14, w: FontWeight.w600))),
+                Flexible(child: Text(label, style: ts(selected ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
               ]),
             ),
           ),
@@ -210,9 +210,9 @@ class _StartCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: t.primary)),
             const SizedBox(height: AppTokens.s3),
-            Text(title, style: ts(t.ink, 16, w: FontWeight.w700)),
+            Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.sHalf),
-            Text(sub, style: ts(t.ink3, 12, h: 1.4)),
+            Text(sub, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           ]),
         ),
       ),
@@ -241,7 +241,7 @@ class _WideCard extends StatelessWidget {
           child: Row(children: [
             Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: t.warn)),
             const SizedBox(width: AppTokens.s3),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, 16, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, 12))])),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, AppTokens.tXs))])),
             AppIcon('chevron_r', color: t.ink3),
           ]),
         ),
@@ -280,7 +280,7 @@ class _TplChip extends StatelessWidget {
                 else
                   AppIcon.sm(icon ?? 'template', color: t.primary),
                 const SizedBox(width: AppTokens.s2),
-                Flexible(child: Text(text, style: ts(template == null ? t.primary : t.ink, 14, w: FontWeight.w600))),
+                Flexible(child: Text(text, style: ts(template == null ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
               ]),
             ),
           ),

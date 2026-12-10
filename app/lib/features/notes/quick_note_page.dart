@@ -195,7 +195,7 @@ class _Bar extends StatelessWidget {
           excludeSemantics: true,
           child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onClose, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink)))),
         ),
-        Expanded(child: Semantics(header: true, child: Text(context.l10n.quickTitle, style: ts(t.ink, 20, w: FontWeight.w800)))),
+        Expanded(child: Semantics(header: true, child: Text(context.l10n.quickTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
         if (onExpand != null)
           Semantics(
             button: true,
@@ -204,7 +204,7 @@ class _Bar extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onExpand,
-              child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.quickExpand, style: ts(t.primary, 16, w: FontWeight.w700))))),
+              child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.quickExpand, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700))))),
             ),
           ),
       ]),
@@ -223,7 +223,7 @@ class _OfflineBanner extends StatelessWidget {
       child: Row(children: [
         AppIcon.sm('cloud_off', color: t.warn),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(context.l10n.quickOffline, style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+        Expanded(child: Text(context.l10n.quickOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -258,7 +258,7 @@ class _Editor extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
                       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: t.line)),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('folder', color: t.ink2), const SizedBox(width: AppTokens.s2), Text(context.l10n.quickFolderChip, style: ts(t.ink2, 14, w: FontWeight.w600))]),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('folder', color: t.ink2), const SizedBox(width: AppTokens.s2), Text(context.l10n.quickFolderChip, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))]),
                     ),
                   ),
                 ),
@@ -282,18 +282,18 @@ class _Editor extends StatelessWidget {
                             textAlignVertical: TextAlignVertical.top,
                             keyboardType: TextInputType.multiline,
                             cursorColor: t.primary,
-                            style: ts(t.ink, 18, h: 1.5),
-                            decoration: InputDecoration.collapsed(hintText: context.l10n.quickHint, hintStyle: ts(t.ink3, 18, h: 1.5)),
+                            style: ts(t.ink, AppTokens.tLg, h: 1.5),
+                            decoration: InputDecoration.collapsed(hintText: context.l10n.quickHint, hintStyle: ts(t.ink3, AppTokens.tLg, h: 1.5)),
                             onChanged: (_) => onChanged(),
                           ),
                         ),
                       ),
                       const SizedBox(height: AppTokens.s2),
                       Row(children: [
-                        Expanded(child: Text(context.l10n.quickStats(s.chars, s.words), style: ts(t.ink3, 12))),
+                        Expanded(child: Text(context.l10n.quickStats(s.chars, s.words), style: ts(t.ink3, AppTokens.tXs))),
                         Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: saved ? t.success : t.info, shape: BoxShape.circle)),
                         const SizedBox(width: AppTokens.s2),
-                        Text(saved ? context.l10n.quickSaved : context.l10n.quickSaving, style: ts(t.ink3, 12, w: FontWeight.w700)),
+                        Text(saved ? context.l10n.quickSaved : context.l10n.quickSaving, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
                       ]),
                     ]),
                   ),
@@ -349,7 +349,7 @@ class _Chip extends StatelessWidget {
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: t.line)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) ...[AppIcon.sm(icon!, color: t.ink2), const SizedBox(width: AppTokens.s2)],
-          Text(label, style: ts(t.ink, 14, w: FontWeight.w600)),
+          Text(label, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w600)),
         ]),
       ),
     );
@@ -371,11 +371,11 @@ class _Done extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Container(width: 96, height: 96, decoration: BoxDecoration(color: t.successSoft, shape: BoxShape.circle), child: Center(child: AppIcon('check', size: 48, color: t.success))),
           const SizedBox(height: AppTokens.s3),
-          Semantics(header: true, child: Text(context.l10n.quickDoneTitle, style: ts(t.ink, 22, w: FontWeight.w800))),
+          Semantics(header: true, child: Text(context.l10n.quickDoneTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800))),
           const SizedBox(height: AppTokens.s2),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 320),
-            child: Text('${context.l10n.quickSavedIn(first)}${offline ? ' ${context.l10n.quickSyncLater}' : ''}', textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+            child: Text('${context.l10n.quickSavedIn(first)}${offline ? ' ${context.l10n.quickSyncLater}' : ''}', textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           ),
           const SizedBox(height: AppTokens.s4),
           ConstrainedBox(

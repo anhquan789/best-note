@@ -78,7 +78,7 @@ class _Bar extends StatelessWidget {
             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
           ),
         ),
-        Expanded(child: Semantics(header: true, child: Text(context.l10n.pinnedTitle, style: ts(t.ink, 20, w: FontWeight.w800)))),
+        Expanded(child: Semantics(header: true, child: Text(context.l10n.pinnedTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
       ]),
     );
   }
@@ -123,8 +123,8 @@ class _Body extends ConsumerWidget {
           child: Row(children: [
             AppIcon.sm(icon, color: c),
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: Semantics(header: true, child: Text(title, style: ts(t.ink, 18, w: FontWeight.w700)))),
-            if (cap != null) Text(cap, style: ts(warn ? t.warn : t.ink3, 12, w: FontWeight.w700)),
+            Expanded(child: Semantics(header: true, child: Text(title, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w700)))),
+            if (cap != null) Text(cap, style: ts(warn ? t.warn : t.ink3, AppTokens.tXs, w: FontWeight.w700)),
           ]),
         );
     Widget rail(List<NoteItem> list, {required String keyPrefix}) => SingleChildScrollView(
@@ -141,10 +141,10 @@ class _Body extends ConsumerWidget {
         );
     return ListView(padding: EdgeInsets.zero, children: [
       head('pin', t.accent, context.l10n.pinnedPinned, cap: '${pins.length}/${NoteActionsRepository.maxPinned}', warn: full),
-      if (pins.isEmpty) Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3), child: Text(context.l10n.pinnedNonePinned, style: ts(t.ink3, 14))) else rail(pins, keyPrefix: 'pin'),
+      if (pins.isEmpty) Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3), child: Text(context.l10n.pinnedNonePinned, style: ts(t.ink3, AppTokens.tSm))) else rail(pins, keyPrefix: 'pin'),
       head('clock', t.ink3, context.l10n.pinnedRecent),
       rail(recent, keyPrefix: 'rec'),
-      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: Text(context.l10n.pinnedHint, style: ts(t.ink3, 12, h: 1.45))),
+      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: Text(context.l10n.pinnedHint, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
       head('notes', t.ink3, context.l10n.pinnedAll),
       Container(
         margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
@@ -190,12 +190,12 @@ class _Card extends StatelessWidget {
                 onTap: onOpen,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 44),
-                  child: Padding(padding: const EdgeInsets.only(right: AppTokens.s8), child: Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 14, w: FontWeight.w700, h: 1.35))),
+                  child: Padding(padding: const EdgeInsets.only(right: AppTokens.s8), child: Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700, h: 1.35))),
                 ),
               ),
             ),
             const Spacer(),
-            Text(context.l10n.noteTimeText(note.time), style: ts(t.ink3, 12)),
+            Text(context.l10n.noteTimeText(note.time), style: ts(t.ink3, AppTokens.tXs)),
           ]),
         ),
         Positioned(
@@ -241,8 +241,8 @@ class _AllRow extends StatelessWidget {
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text(note.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w600, h: 1.4)),
-                  Text(note.preview, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 14, h: 1.4)),
+                  Text(note.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.4)),
+                  Text(note.preview, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
                 ]),
               ),
               if (note.pinned) ...[const SizedBox(width: AppTokens.s2), Center(child: AppIcon.sm('pin', color: t.accent))],
