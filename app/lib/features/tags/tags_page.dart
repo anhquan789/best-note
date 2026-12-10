@@ -499,7 +499,7 @@ class _TagFormState extends State<_TagForm> {
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: 1.5)),
               child: TextField(controller: _ctrl, autocorrect: false, onChanged: (_) => setState(() {}), style: ts(t.ink, AppTokens.tBody), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
-            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, AppTokens.tXs))),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errMsg(err), style: ts(t.danger, AppTokens.tXs))),
             if (_conflict != null) ...[
               const SizedBox(height: AppTokens.s2),
               PillButton(

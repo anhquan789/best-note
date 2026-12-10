@@ -1,7 +1,11 @@
+import 'dart:ui' show Locale;
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/data/models/member.dart';
 import 'package:best_note/data/workspace/danger_policy.dart';
 import 'package:best_note/data/workspace/workspace_policy.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:best_note/l10n/note_text_l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Member m(String id, String name, WorkspaceRole r) => Member(id: id, name: name, initial: name.substring(0, 1), colorIndex: 0, role: r);
@@ -10,6 +14,7 @@ final t0 = DateTime.utc(2026, 12, 5, 9);
 
 /// SCR-WS-DELETE, SCR-WS-TRANSFER-CONFIRM, SCR-WS-LEAVE: quy tắc thuần.
 void main() {
+  final vi = lookupAppLocalizations(const Locale('vi'));
   group('xóa không gian: hoàn tác trong thời hạn', () {
     test('lên lịch: hạn hoàn tác là 7 ngày sau (UTC)', () {
       final p = scheduleDeletion(t0);
@@ -44,11 +49,11 @@ void main() {
     test('thời gian còn lại không âm; nhãn theo ngày, giờ, phút', () {
       final p = scheduleDeletion(t0);
       expect(undoRemaining(p, t0.add(const Duration(days: 10))), Duration.zero);
-      expect(undoRemainingLabel(const Duration(days: 6, hours: 23)), 'còn 6 ngày');
-      expect(undoRemainingLabel(const Duration(hours: 5, minutes: 30)), 'còn 5 giờ');
-      expect(undoRemainingLabel(const Duration(minutes: 12)), 'còn 12 phút');
-      expect(undoRemainingLabel(const Duration(seconds: 30)), 'sắp hết hạn');
-      expect(undoRemainingLabel(Duration.zero), 'sắp hết hạn');
+      expect(vi.undoRemainingText(const Duration(days: 6, hours: 23)), 'còn 6 ngày');
+      expect(vi.undoRemainingText(const Duration(hours: 5, minutes: 30)), 'còn 5 giờ');
+      expect(vi.undoRemainingText(const Duration(minutes: 12)), 'còn 12 phút');
+      expect(vi.undoRemainingText(const Duration(seconds: 30)), 'sắp hết hạn');
+      expect(vi.undoRemainingText(Duration.zero), 'sắp hết hạn');
     });
     test('không gian đang chờ xóa: có cờ và bị loại khỏi nơi chuyển sang được', () {
       final ok = WorkspaceSummary(id: 'a', name: 'A', initial: 'A', colorIndex: 0, role: WorkspaceRole.owner);

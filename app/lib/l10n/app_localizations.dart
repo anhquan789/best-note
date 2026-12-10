@@ -20923,6 +20923,66 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Nhập tên việc trước khi thêm.'**
   String get errTaskTitleEmpty;
+
+  /// No description provided for @errTagNameEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy nhập tên thẻ'**
+  String get errTagNameEmpty;
+
+  /// No description provided for @errFolderNameEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy nhập tên thư mục'**
+  String get errFolderNameEmpty;
+
+  /// No description provided for @errTemplateNameEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy nhập tên mẫu'**
+  String get errTemplateNameEmpty;
+
+  /// No description provided for @errTagTaken.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã có thẻ này'**
+  String get errTagTaken;
+
+  /// No description provided for @errFolderNameTaken.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã có thư mục tên này'**
+  String get errFolderNameTaken;
+
+  /// No description provided for @errTemplateNameTaken.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã có mẫu tên này'**
+  String get errTemplateNameTaken;
+
+  /// No description provided for @wsUndoLeftDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'còn {n} ngày'**
+  String wsUndoLeftDays(int n);
+
+  /// No description provided for @wsUndoLeftHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'còn {n} giờ'**
+  String wsUndoLeftHours(int n);
+
+  /// No description provided for @wsUndoLeftMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'còn {n} phút'**
+  String wsUndoLeftMinutes(int n);
+
+  /// No description provided for @wsUndoLeftSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'sắp hết hạn'**
+  String get wsUndoLeftSoon;
 }
 
 class _AppLocalizationsDelegate

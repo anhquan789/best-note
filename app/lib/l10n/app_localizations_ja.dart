@@ -11182,4 +11182,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errTaskTitleEmpty => '追加する前にタスク名を入力してください。';
+
+  @override
+  String get errTagNameEmpty => 'タグ名を入力してください';
+
+  @override
+  String get errFolderNameEmpty => 'フォルダ名を入力してください';
+
+  @override
+  String get errTemplateNameEmpty => 'テンプレート名を入力してください';
+
+  @override
+  String get errTagTaken => 'このタグはすでにあります';
+
+  @override
+  String get errFolderNameTaken => '同じ名前のフォルダがすでにあります';
+
+  @override
+  String get errTemplateNameTaken => '同じ名前のテンプレートがすでにあります';
+
+  @override
+  String wsUndoLeftDays(int n) {
+    return '残り$n日';
+  }
+
+  @override
+  String wsUndoLeftHours(int n) {
+    return '残り$n時間';
+  }
+
+  @override
+  String wsUndoLeftMinutes(int n) {
+    return '残り$n分';
+  }
+
+  @override
+  String get wsUndoLeftSoon => 'まもなく期限切れ';
 }

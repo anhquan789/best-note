@@ -1,3 +1,4 @@
+import '../../l10n/note_text_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -92,7 +93,7 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
           StateBlock(
             art: const ToneArt(icon: 'trash', tone: NoteTone.danger),
             title: context.l10n.wsDangerDeletedTitle(w.name),
-            text: context.l10n.wsDangerUndoLeft(undoRemainingLabel(left)),
+            text: context.l10n.wsDangerUndoLeft(context.l10n.undoRemainingText(left)),
             actions: [
               KeyedSubtree(key: const Key('delete-undo'), child: PillButton(label: context.l10n.wsDangerUndo, leading: 'undo', onTap: offline || _busy ? null : _undo)),
               KeyedSubtree(key: const Key('delete-switch'), child: PillButton(label: context.l10n.wsDangerSwitchOther, kind: BtnKind.tonal, onTap: _switchOther)),

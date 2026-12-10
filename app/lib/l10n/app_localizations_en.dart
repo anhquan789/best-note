@@ -12027,4 +12027,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errTaskTitleEmpty => 'Enter a task name before adding.';
+
+  @override
+  String get errTagNameEmpty => 'Enter a tag name';
+
+  @override
+  String get errFolderNameEmpty => 'Enter a folder name';
+
+  @override
+  String get errTemplateNameEmpty => 'Enter a template name';
+
+  @override
+  String get errTagTaken => 'This tag already exists';
+
+  @override
+  String get errFolderNameTaken => 'A folder with this name already exists';
+
+  @override
+  String get errTemplateNameTaken => 'A template with this name already exists';
+
+  @override
+  String wsUndoLeftDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days left',
+      one: '$n day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wsUndoLeftHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours left',
+      one: '$n hour left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wsUndoLeftMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes left',
+      one: '$n minute left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wsUndoLeftSoon => 'expiring soon';
 }

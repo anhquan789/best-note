@@ -432,7 +432,7 @@ class _FolderFormState extends State<_FolderForm> {
                 decoration: InputDecoration.collapsed(hintText: context.l10n.foldersNameHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
               ),
             ),
-            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(err, style: ts(t.danger, AppTokens.tXs))),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errMsg(err), style: ts(t.danger, AppTokens.tXs))),
             const SizedBox(height: AppTokens.s4),
             Text(context.l10n.foldersColorLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),

@@ -15,6 +15,14 @@ extension NoteTextL10n on AppLocalizations {
         NoteTimeKind.weekday => [noteTimeWd1, noteTimeWd2, noteTimeWd3, noteTimeWd4, noteTimeWd5, noteTimeWd6, noteTimeWd7][(t.weekday - 1).clamp(0, 6)],
       };
 
+  /// Thời gian còn lại để hoàn tác xóa không gian: "còn 6 ngày", "còn 5 giờ", "còn 12 phút", "sắp hết hạn".
+  String undoRemainingText(Duration d) {
+    if (d.inDays >= 1) return wsUndoLeftDays(d.inDays);
+    if (d.inHours >= 1) return wsUndoLeftHours(d.inHours);
+    if (d.inMinutes >= 1) return wsUndoLeftMinutes(d.inMinutes);
+    return wsUndoLeftSoon;
+  }
+
   /// Hai thư mục thông minh gợi ý (chưa lưu) có tên tiếng Việt cố định ở tầng dữ liệu; thư mục người dùng tạo giữ nguyên tên.
   String smartFolderName(SmartFolder f) {
     final vi = lookupAppLocalizations(const Locale('vi'));
