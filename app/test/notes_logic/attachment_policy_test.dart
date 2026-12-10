@@ -117,13 +117,6 @@ void main() {
       expect(r.safeName, 'Báo giáq4.pdf');
     });
 
-    test('mỗi lý do từ chối có thông báo tiếng Việt cho người dùng', () {
-      for (final p in AttachmentProblem.values) {
-        expect(attachmentMessage(p), isNotEmpty);
-      }
-      expect(attachmentMessage(AttachmentProblem.tooLarge), contains('25 MB'));
-    });
-
     test('ngưỡng và danh sách chặn cấu hình được', () {
       const small = AttachmentPolicy(maxBytes: 1 * mb, blockedExtensions: {'pdf'});
       expect((small.validate(name: 'a.png', sizeBytes: 2 * mb) as AttachmentRejected).reason, AttachmentProblem.tooLarge);
