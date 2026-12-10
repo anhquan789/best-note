@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/fake/fake_event_notes_repository.dart';
@@ -53,7 +54,7 @@ class _Tasks implements TasksRepository {
   Future<DayTask> update(DayTask task) async => task;
 }
 
-NoteItem item(String id, {String preview = 'xem trước thật'}) => NoteItem(id: id, title: 'tiêu đề $id', preview: preview, time: '', pinned: true, folderId: '', tagIds: const [], by: const NoteUser('A', 'A', 0), collab: 0, colorIndex: 0);
+NoteItem item(String id, {String preview = 'xem trước thật'}) => NoteItem(id: id, title: 'tiêu đề $id', preview: preview, time: NoteTime.none, pinned: true, folderId: '', tagIds: const [], by: const NoteUser('A', 'A', 0), collab: 0, colorIndex: 0);
 
 class _Notes implements NotesRepository {
   @override

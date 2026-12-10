@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/data/models/note.dart';
 import 'package:best_note/data/notes/note_views.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,7 +7,7 @@ const vn = 'Asia/Ho_Chi_Minh';
 const u = NoteUser('Quân Phạm', 'Q', 0);
 
 NoteItem n(String id, String title, {DateTime? at, bool pinned = false, List<String> tags = const [], bool check = false, bool locked = false, String preview = 'nội dung'}) => NoteItem(
-    id: id, title: title, preview: preview, time: '', pinned: pinned, folderId: '', tagIds: tags, by: u, collab: 0, colorIndex: 0, updatedAtUtc: at, hasChecklist: check, locked: locked);
+    id: id, title: title, preview: preview, time: NoteTime.none, pinned: pinned, folderId: '', tagIds: tags, by: u, collab: 0, colorIndex: 0, updatedAtUtc: at, hasChecklist: check, locked: locked);
 
 // "Bây giờ" = 2026-12-05 09:00 giờ Việt Nam = 02:00 UTC.
 final now = DateTime.utc(2026, 12, 5, 2);

@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -79,9 +80,9 @@ class _Tasks implements TasksRepository {
 class _Notes implements NotesRepository {
   @override
   Future<NotesSnapshot> loadNotes() async => const NotesSnapshot(notes: [
-        NoteItem(id: 'n1', title: 'Họp ngân sách quý 1', preview: '', time: '', pinned: false, folderId: '', tagIds: ['t1'], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
-        NoteItem(id: 'n2', title: 'Review bản beta', preview: '', time: '', pinned: false, folderId: '', tagIds: ['t3'], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
-        NoteItem(id: 'n3', title: '顧客インタビューまとめ', preview: '', time: '', pinned: false, folderId: '', tagIds: ['t3', 't2'], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
+        NoteItem(id: 'n1', title: 'Họp ngân sách quý 1', preview: '', time: NoteTime.none, pinned: false, folderId: '', tagIds: ['t1'], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
+        NoteItem(id: 'n2', title: 'Review bản beta', preview: '', time: NoteTime.none, pinned: false, folderId: '', tagIds: ['t3'], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
+        NoteItem(id: 'n3', title: '顧客インタビューまとめ', preview: '', time: NoteTime.none, pinned: false, folderId: '', tagIds: ['t3', 't2'], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0),
       ]);
 }
 

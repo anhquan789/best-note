@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -22,7 +23,7 @@ class _Role extends CurrentRoleNotifier {
   WorkspaceRole build() => r;
 }
 
-NoteItem item(String id) => NoteItem(id: id, title: id, preview: '', time: '', pinned: false, folderId: '', tagIds: const [], by: const NoteUser('A', 'A', 0), collab: 0, colorIndex: 0);
+NoteItem item(String id) => NoteItem(id: id, title: id, preview: '', time: NoteTime.none, pinned: false, folderId: '', tagIds: const [], by: const NoteUser('A', 'A', 0), collab: 0, colorIndex: 0);
 
 class _Notes implements NotesRepository {
   @override

@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'dart:convert';
 
 import 'package:best_note/core/state/app_state.dart';
@@ -35,7 +36,7 @@ const doc = NoteDocument(id: 'n1', title: 'Họp kế hoạch quý 4', blocks: [
   DocBlock(id: 'c', kind: DocBlockKind.task, text: 'Gửi báo giá', done: true),
 ]);
 
-NoteItem item(String id) => NoteItem(id: id, title: 'Họp kế hoạch quý 4', preview: 'nội dung bí mật', time: '', pinned: false, folderId: '', tagIds: const [], by: const NoteUser('A', 'A', 0), collab: 0, colorIndex: 0);
+NoteItem item(String id) => NoteItem(id: id, title: 'Họp kế hoạch quý 4', preview: 'nội dung bí mật', time: NoteTime.none, pinned: false, folderId: '', tagIds: const [], by: const NoteUser('A', 'A', 0), collab: 0, colorIndex: 0);
 
 class _Notes implements NotesRepository {
   @override
