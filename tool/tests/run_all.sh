@@ -6,4 +6,6 @@ for t in tdd_guard_test.sh coverage_gate_test.sh feature_docs_guard_test.sh prot
   echo "== $t"
   bash "$t" || rc=1
 done
+echo "== i18n_review_sheet_test.py"
+python3 i18n_review_sheet_test.py || rc=1
 exit $rc
