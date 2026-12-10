@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,6 +47,8 @@ class QuickEventSheet extends ConsumerStatefulWidget {
   ConsumerState<QuickEventSheet> createState() => _QuickEventSheetState();
 }
 
+String _repeatCaption(AppLocalizations l, String rrule) => rrule.contains('DAILY') ? l.calQuickRepeatDaily : rrule.contains('MONTHLY') ? l.calQuickRepeatMonthly : rrule.contains('YEARLY') ? l.calQuickRepeatYearly : l.calQuickRepeatWeekly;
+
 class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   static const _baseDurations = [15, 30, 60, 120];
   late final List<int> _durations;
@@ -78,7 +81,8 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     super.dispose();
   }
 
-  QuickParse get _parsed => parseQuick(_ctrl.text);
+  /// Từ khóa được hiểu theo ngôn ngữ ứng dụng đang chọn (ngôn ngữ lạ thì hiểu cả ba như trước).
+  QuickParse get _parsed => parseQuick(_ctrl.text, lang: QuickLang.fromCode(context.l10n.localeName));
 
   DateTime get _date {
     final p = _parsed;
@@ -91,7 +95,10 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   }
 
   int get _start => _parsed.startMinutes ?? _baseStart;
-  int get _dur => (_start + _duration > 1440) ? 1440 - _start : _duration;
+  int get _dur {
+    final d = _parsed.durationMinutes ?? _duration;
+    return (_start + d > 1440) ? 1440 - _start : d;
+  }
 
   /// Chạm chip ngày: chuyển lần lượt các ngày kế tiếp trong 7 ngày (như prototype), ghi đè ngày trong câu gõ.
   void _cycleDay() {
@@ -121,7 +128,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       _error = null;
     });
     try {
-      final saved = await ref.read(calendarProvider.notifier).createTimed(id: _eventId, title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: tz);
+      final saved = await ref.read(calendarProvider.notifier).createTimed(id: _eventId, title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: tz, rrule: p.rrule);
       ref.read(hapticsProvider).success();
       widget.messenger
         ..hideCurrentSnackBar()
@@ -202,6 +209,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
               ),
             ),
             if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, AppTokens.tXs))),
+            if (p.rrule != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_repeatCaption(context.l10n, p.rrule!), key: const Key('quick-repeat'), style: ts(t.ink2, AppTokens.tXs))),
             SizedBox(height: AppTokens.s2),
             Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
               Text(context.l10n.calQuickTry, style: ts(t.ink3, AppTokens.tXs)),

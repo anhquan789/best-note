@@ -11256,4 +11256,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String presenceLabelMore(String names, int extra) {
     return '閲覧中: $namesほか$extra人';
   }
+
+  @override
+  String get calQuickRepeatDaily => '毎日繰り返し';
+
+  @override
+  String get calQuickRepeatWeekly => '毎週繰り返し';
+
+  @override
+  String get calQuickRepeatMonthly => '毎月繰り返し';
+
+  @override
+  String get calQuickRepeatYearly => '毎年繰り返し';
 }

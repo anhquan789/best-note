@@ -12125,4 +12125,16 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Viewing: $names and $_temp0';
   }
+
+  @override
+  String get calQuickRepeatDaily => 'Repeats daily';
+
+  @override
+  String get calQuickRepeatWeekly => 'Repeats weekly';
+
+  @override
+  String get calQuickRepeatMonthly => 'Repeats monthly';
+
+  @override
+  String get calQuickRepeatYearly => 'Repeats yearly';
 }

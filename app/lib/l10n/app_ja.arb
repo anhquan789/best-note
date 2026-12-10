@@ -3488,5 +3488,9 @@
   "routeNotFound": "見つかりません: {uri}",
   "syncRejFallbackTitle": "変更",
   "presenceLabelOne": "閲覧中: {names}",
-  "presenceLabelMore": "閲覧中: {names}ほか{extra}人"
+  "presenceLabelMore": "閲覧中: {names}ほか{extra}人",
+  "calQuickRepeatDaily": "毎日繰り返し",
+  "calQuickRepeatWeekly": "毎週繰り返し",
+  "calQuickRepeatMonthly": "毎月繰り返し",
+  "calQuickRepeatYearly": "毎年繰り返し"
 }

@@ -1,3 +1,4 @@
+import '../../core/utils/quick_parse.dart' show QuickLang;
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import '../../l10n/l10n.dart';
@@ -103,7 +104,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     final rows = <Widget>[];
     for (final b in doc.blocks) {
       if (b.kind == DocBlockKind.table || b.text.trim().isEmpty) continue;
-      final hits = parseDateHits(b.text, now);
+      final hits = parseDateHits(b.text, now, lang: QuickLang.fromCode(context.l10n.localeName));
       final heading = b.kind == DocBlockKind.heading;
       final base = ts(heading ? t.ink : t.ink2, heading ? AppTokens.tH : AppTokens.tBody, w: heading ? FontWeight.w700 : FontWeight.w400, h: 1.5);
       final spans = <InlineSpan>[];
