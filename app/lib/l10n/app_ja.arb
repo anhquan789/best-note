@@ -3482,5 +3482,11 @@
   "authReasonUnlockApp": "チームノートのロックを解除",
   "authReasonEnableLock": "アプリのロックをオンにする",
   "authReasonDisableLock": "アプリのロックをオフにする",
-  "authReasonOpenNote": "ロックされたノートを開く"
+  "authReasonOpenNote": "ロックされたノートを開く",
+  "errEventLocationTooLong": "場所は最大{max}文字です。",
+  "errNoteLinkSaveFailed": "ノートのリンクを保存できませんでした",
+  "routeNotFound": "見つかりません: {uri}",
+  "syncRejFallbackTitle": "変更",
+  "presenceLabelOne": "閲覧中: {names}",
+  "presenceLabelMore": "閲覧中: {names}ほか{extra}人"
 }

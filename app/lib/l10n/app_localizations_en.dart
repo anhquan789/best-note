@@ -12093,4 +12093,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authReasonOpenNote => 'Open the locked note';
+
+  @override
+  String errEventLocationTooLong(int max) {
+    return 'Location can be at most $max characters.';
+  }
+
+  @override
+  String get errNoteLinkSaveFailed => 'Could not save the note link';
+
+  @override
+  String routeNotFound(String uri) {
+    return 'Not found: $uri';
+  }
+
+  @override
+  String get syncRejFallbackTitle => 'Change';
+
+  @override
+  String presenceLabelOne(String names) {
+    return 'Viewing: $names';
+  }
+
+  @override
+  String presenceLabelMore(String names, int extra) {
+    String _temp0 = intl.Intl.pluralLogic(
+      extra,
+      locale: localeName,
+      other: '$extra others',
+      one: '1 other',
+    );
+    return 'Viewing: $names and $_temp0';
+  }
 }

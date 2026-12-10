@@ -11230,4 +11230,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authReasonOpenNote => 'ロックされたノートを開く';
+
+  @override
+  String errEventLocationTooLong(int max) {
+    return '場所は最大$max文字です。';
+  }
+
+  @override
+  String get errNoteLinkSaveFailed => 'ノートのリンクを保存できませんでした';
+
+  @override
+  String routeNotFound(String uri) {
+    return '見つかりません: $uri';
+  }
+
+  @override
+  String get syncRejFallbackTitle => '変更';
+
+  @override
+  String presenceLabelOne(String names) {
+    return '閲覧中: $names';
+  }
+
+  @override
+  String presenceLabelMore(String names, int extra) {
+    return '閲覧中: $namesほか$extra人';
+  }
 }

@@ -49,7 +49,7 @@ class EventNotesNotifier extends AsyncNotifier<List<EventNoteLink>> {
       await write();
     } catch (e) {
       state = AsyncData(before);
-      throw CalendarException(e is CalendarException ? e.message : 'Không lưu được liên kết ghi chú');
+      throw CalendarException(e is CalendarException ? e.message : ErrCode.noteLinkSaveFailed.msg);
     }
   }
 }

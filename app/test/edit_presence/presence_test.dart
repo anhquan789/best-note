@@ -1,7 +1,11 @@
+import 'dart:ui' show Locale;
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/data/fake/fake_presence_gateway.dart';
 import 'package:best_note/data/models/member.dart';
 import 'package:best_note/data/presence/presence.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:best_note/l10n/note_text_l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Member m(String id, String name, {WorkspaceRole role = WorkspaceRole.editor}) => Member(id: id, name: name, initial: name.substring(0, 1), colorIndex: 0, role: role);
@@ -10,6 +14,7 @@ final members = [m('u1', 'Quân', role: WorkspaceRole.owner), m('u2', 'Linh'), m
 
 /// SCR-EDIT-PRESENCE: ai đang xem ghi chú.
 void main() {
+  final vi = lookupAppLocalizations(const Locale('vi'));
   group('resolveViewers', () {
     test('mình luôn đứng đầu (kể cả khi cổng không liệt kê mình), rồi người đang gõ, rồi người đang xem', () {
       final v = resolveViewers(const [PresenceEntry('u4', PresenceActivity.viewing), PresenceEntry('u3', PresenceActivity.typing), PresenceEntry('u2', PresenceActivity.viewing)], members, meId: 'u1');
@@ -59,7 +64,7 @@ void main() {
 
     test('nhãn đọc cho trình đọc màn hình nêu tên (tối đa 3) và số người còn lại', () {
       final s = summarize([for (var i = 0; i < 5; i++) PresenceViewer(member: m('x$i', 'Tên$i'), activity: PresenceActivity.viewing, isMe: i == 0)]);
-      final label = presenceLabel(s, meLabel: 'Bạn');
+      final label = vi.presenceLabelText(s, meLabel: 'Bạn');
       expect(label, contains('Bạn'));
       expect(label, contains('Tên1'));
       expect(label, contains('2'));

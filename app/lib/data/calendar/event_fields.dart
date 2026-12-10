@@ -1,8 +1,12 @@
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
+
 /// Độ dài tối đa của địa điểm (ký tự).
 const maxEventLocation = 200;
 
 /// Kiểm địa điểm sau khi cắt khoảng trắng đầu/cuối: rỗng hợp lệ, tối đa [maxEventLocation] ký tự (đếm theo ký tự). null = hợp lệ.
-String? validateEventLocation(String raw) => raw.trim().runes.length > maxEventLocation ? 'Địa điểm tối đa $maxEventLocation ký tự.' : null;
+String? validateEventLocation(String raw) => raw.trim().runes.length > maxEventLocation ? lookupAppLocalizations(const Locale('vi')).errEventLocationTooLong(maxEventLocation) : null;
 
 /// Các mã trong [attendees] KHÔNG phải thành viên ([memberIds]); giữ thứ tự, không lặp.
 List<String> invalidAttendees(List<String> attendees, Set<String> memberIds) {

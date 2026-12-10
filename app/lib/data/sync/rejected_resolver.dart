@@ -69,7 +69,7 @@ class RejectedResolver {
     }
     return RejectedChange(
       opId: opId,
-      title: title.trim().isEmpty ? 'Thay đổi' : title.trim(),
+      title: title.trim(),
       reason: op.lastError ?? '',
       lines: [for (final b in doc?.blocks ?? const <DocBlock>[]) lineOf(b)],
       canKeepAsNote: doc != null,

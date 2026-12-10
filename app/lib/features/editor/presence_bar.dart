@@ -8,6 +8,8 @@ import '../../core/widgets/app_widgets.dart' show ts;
 import '../../core/widgets/member_widgets.dart';
 import '../../data/presence/presence.dart';
 import '../../data/providers/presence_providers.dart';
+import '../../l10n/l10n.dart';
+import '../../l10n/note_text_l10n.dart';
 import 'presence_strings.dart';
 
 /// Thanh hiện diện ở đầu ghi chú: tối đa 3 hình đại diện + "+N", chạm để xem đủ tên. Ẩn khi ngoại tuyến, chưa có cổng (release) hoặc chỉ có mình bạn.
@@ -27,7 +29,7 @@ class PresenceBar extends ConsumerWidget {
     return Semantics(
       key: const Key('presence-bar'),
       button: true,
-      label: presenceLabel(s, meLabel: context.edPres.me),
+      label: context.l10n.presenceLabelText(s, meLabel: context.edPres.me),
       hint: context.edPres.barHint,
       excludeSemantics: true,
       child: GestureDetector(

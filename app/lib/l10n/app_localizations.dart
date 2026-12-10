@@ -21007,6 +21007,42 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Mở ghi chú đã khóa'**
   String get authReasonOpenNote;
+
+  /// No description provided for @errEventLocationTooLong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Địa điểm tối đa {max} ký tự.'**
+  String errEventLocationTooLong(int max);
+
+  /// No description provided for @errNoteLinkSaveFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lưu được liên kết ghi chú'**
+  String get errNoteLinkSaveFailed;
+
+  /// No description provided for @routeNotFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy: {uri}'**
+  String routeNotFound(String uri);
+
+  /// No description provided for @syncRejFallbackTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay đổi'**
+  String get syncRejFallbackTitle;
+
+  /// No description provided for @presenceLabelOne.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xem: {names}'**
+  String presenceLabelOne(String names);
+
+  /// No description provided for @presenceLabelMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xem: {names} và {extra} người khác'**
+  String presenceLabelMore(String names, int extra);
 }
 
 class _AppLocalizationsDelegate

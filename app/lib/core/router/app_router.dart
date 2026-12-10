@@ -1,3 +1,4 @@
+import '../../l10n/l10n.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -327,6 +328,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
     ],
-    errorBuilder: (_, state) => Scaffold(body: Center(child: Text('Không tìm thấy: ${state.uri}'))),
+    errorBuilder: (_, state) => Scaffold(body: Center(child: Builder(builder: (context) => Text(context.l10n.routeNotFound('${state.uri}'))))),
   );
 });

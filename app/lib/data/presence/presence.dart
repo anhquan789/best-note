@@ -54,9 +54,3 @@ PresenceSummary summarize(List<PresenceViewer> viewers, {int maxAvatars = maxPre
 
 /// Ngoại tuyến thì không hiện ai (và không báo lỗi); ghi chú đang khóa thì không lộ tên người xem.
 bool presenceVisible({required bool offline, required bool locked}) => !offline && !locked;
-
-/// Nhãn gọn cho trình đọc màn hình: tên tối đa [maxPresenceAvatars] người và số người còn lại.
-String presenceLabel(PresenceSummary s, {required String meLabel}) {
-  final names = [for (final v in s.avatars) v.isMe ? meLabel : v.member.name].join(', ');
-  return s.extra > 0 ? 'Đang xem: $names và ${s.extra} người khác' : 'Đang xem: $names';
-}

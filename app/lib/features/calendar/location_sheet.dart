@@ -5,6 +5,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/event_fields.dart';
 import '../../core/widgets/sheet_parts.dart';
+import '../../l10n/error_l10n.dart';
 import '../../l10n/l10n.dart';
 
 /// SCR-CAL-LOCATION — sheet nhập địa điểm hoặc liên kết họp. Trả về chuỗi đã cắt khoảng trắng; null khi hủy/đóng.
@@ -63,7 +64,7 @@ class _LocationSheetState extends State<LocationSheet> {
                   ),
                 ),
         ),
-        if (error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(error, key: const Key('loc-error'), style: ts(t.danger, AppTokens.tXs))),
+        if (error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errMsg(error), key: const Key('loc-error'), style: ts(t.danger, AppTokens.tXs))),
         if (looksLikeLink(text))
           Container(
             key: const Key('loc-link-preview'),
