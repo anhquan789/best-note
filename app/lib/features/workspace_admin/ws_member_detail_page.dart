@@ -13,15 +13,15 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/repositories/members_repository.dart';
+import '../../data/rules/workspace_rules.dart';
 import '../../data/sync/connectivity_states.dart';
-import '../../data/workspace/workspace_policy.dart';
 import '../../core/widgets/member_widgets.dart';
 import '../../core/widgets/role_sheet.dart';
 import '../../core/widgets/subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 
 /// SCR-WS-MEMBER-DETAIL — chi tiết một thành viên: đổi vai trò (có hoàn tác), xem họ làm được gì, xóa khỏi không gian.
-/// Đổi vai trò và xóa cần mạng; quyền kiểm bằng [canChangeRole] / [canRemoveMember], Security Rules mới là chốt chặn thật.
+/// Đổi vai trò và xóa cần mạng; quyền kiểm bằng [canChangeRole] / [checkRemoveMember] (không có quyền thì nút tắt kèm lý do), Security Rules mới là chốt chặn thật.
 class WsMemberDetailPage extends ConsumerWidget {
   const WsMemberDetailPage({super.key, required this.memberId});
   final String memberId;
@@ -93,6 +93,10 @@ class WsMemberDetailPage extends ConsumerWidget {
     final members = ref.watch(membersProvider);
     final all = members.asData?.value ?? const <Member>[];
     final m = all.where((x) => x.id == memberId).firstOrNull;
+    // Vai trò của mình lấy từ currentRoleProvider (nguồn chung của app); không tự xóa mình, không đụng chủ sở hữu (đã có ghi chú riêng).
+    final removeCheck = m == null || m.id == meId || m.role == WorkspaceRole.owner
+        ? null
+        : checkRemoveMember([for (final x in all) x.id == meId ? x.copyWith(role: actor) : x], actorId: meId, targetId: m.id);
     return Material(
       type: MaterialType.transparency,
       child: SubpageScaffold(backLabel: context.l10n.wsAdminBack, fallbackRoute: '/settings/workspace', title: context.l10n.wsAdminMemberTitle, children: [
@@ -128,13 +132,19 @@ class WsMemberDetailPage extends ConsumerWidget {
             KeyedSubtree(key: const Key('change-role'), child: PillButton(label: context.l10n.wsAdminChangeRole, kind: BtnKind.tonal, onTap: () => _change(context, ref, m)))
           else if (m.role == WorkspaceRole.owner)
             NoteBox(icon: 'crown', text: context.l10n.wsAdminLastOwnerCannot),
-          if (canRemoveMember(actor, meId, m, all)) ...[
+          if (removeCheck != null) ...[
             const SizedBox(height: AppTokens.s5),
             Text(context.l10n.wsAdminDangerZone.toUpperCase(), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6)),
             const SizedBox(height: AppTokens.s2),
             Text(context.l10n.wsAdminKeepNotes, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             const SizedBox(height: AppTokens.s2),
-            KeyedSubtree(key: const Key('remove-member'), child: PillButton(label: context.l10n.wsAdminRemoveMember, kind: BtnKind.dangerSoft, leading: 'trash', onTap: () => _remove(context, ref, m))),
+            if (removeCheck is RuleOk)
+              KeyedSubtree(key: const Key('remove-member'), child: PillButton(label: context.l10n.wsAdminRemoveMember, kind: BtnKind.dangerSoft, leading: 'trash', onTap: () => _remove(context, ref, m)))
+            else ...[
+              KeyedSubtree(key: const Key('remove-member-locked'), child: PillButton(label: context.l10n.wsAdminRemoveMember, kind: BtnKind.dangerSoft, leading: 'trash')),
+              const SizedBox(height: AppTokens.s2),
+              Text(context.l10n.errMsg((removeCheck as RuleError).message), key: const Key('remove-member-reason'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
+            ],
           ],
         ],
       ]),
