@@ -553,6 +553,26 @@
   "meetTasksByDue": "By due date",
   "meetTasksEveryone": "Everyone",
   "meetTasksMine": "Mine",
+  "meetTasksPersonChip": "{name} ({count})",
+  "@meetTasksPersonChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meetTasksPersonEmpty": "{name} has no open tasks",
+  "@meetTasksPersonEmpty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meetTasksPersonEmptyText": "Turn on “Show completed tasks” to see finished ones.",
   "meetTasksShowDone": "Show completed tasks",
   "meetTasksGroupLabel": "Group tasks by",
   "meetTasksWhoLabel": "Filter by assignee",

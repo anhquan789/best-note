@@ -15,6 +15,7 @@ import '../../core/widgets/state_block.dart';
 import '../../data/meeting/meeting_tasks.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/meeting_providers.dart';
+import '../../data/tasks/note_tasks.dart' show tasksAssignedTo;
 import '../../data/providers/members_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/tasks_repository.dart' show TaskException;
@@ -34,7 +35,8 @@ class MeetingTasksPage extends ConsumerStatefulWidget {
 
 class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
   var _grouping = MeetingTaskGrouping.byMeeting;
-  var _mine = false;
+  /// Người đang lọc: null = tất cả, mã của mình = "Của tôi", mã khác = một đồng đội.
+  String? _who;
   var _showDone = false;
 
   Future<void> _toggle(MeetingTask t) async {
@@ -70,7 +72,15 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
     final now = ref.watch(clockProvider)();
     final today = DateTime(now.year, now.month, now.day);
     final all = async.asData?.value;
-    final who = _mine ? me : null;
+    final who = _who;
+    final mine = who != null && who == me;
+    // Đồng đội có ít nhất một việc từ họp (kể cả đã xong), kèm số việc đang mở; mình đã có nút "Của tôi".
+    final allTasks = [for (final x in all ?? const <MeetingTask>[]) x.task];
+    final people = [
+      for (final m in members.values)
+        if (m.id != me && tasksAssignedTo(allTasks, m.id).isNotEmpty) m,
+    ]..sort((a, b) => a.name.compareTo(b.name));
+    final other = who == null || mine ? null : members[who];
     final visible = all == null ? const <MeetingTask>[] : filterMeetingTasks(all, assigneeId: who, showDone: _showDone);
     final progress = all == null ? const MeetingTaskProgress(done: 0, total: 0) : meetingTaskProgress(all, assigneeId: who);
     final groups = groupMeetingTasks(visible, _grouping);
@@ -132,7 +142,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
     } else if (all.isEmpty) {
       body = [SliverToBoxAdapter(child: StateBlock(art: const ToneArt(icon: 'checklist', tone: NoteTone.neutral), title: context.l10n.meetTasksNoneTitle, text: context.l10n.meetTasksNoneText))];
     } else if (groups.isEmpty) {
-      body = [SliverToBoxAdapter(child: StateBlock(art: const ToneArt(icon: 'check', tone: NoteTone.ok), title: context.l10n.meetTasksEmptyTitle, text: context.l10n.meetTasksEmptyText))];
+      body = [SliverToBoxAdapter(child: StateBlock(art: const ToneArt(icon: 'check', tone: NoteTone.ok), title: other == null ? context.l10n.meetTasksEmptyTitle : context.l10n.meetTasksPersonEmpty(other.name), text: other == null ? context.l10n.meetTasksEmptyText : context.l10n.meetTasksPersonEmptyText))];
     } else {
       // Dựng lười theo từng việc: mỗi nhóm là một thẻ liền ghép từ các đoạn (tiêu đề nhóm + từng dòng việc).
       body = [
@@ -204,8 +214,10 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
                 container: true,
                 label: context.l10n.meetTasksWhoLabel,
                 child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-                  toggle(const Key('mt-all'), context.l10n.meetTasksEveryone, !_mine, () => setState(() => _mine = false)),
-                  toggle(const Key('mt-mine'), context.l10n.meetTasksMine, _mine, () => setState(() => _mine = true)),
+                  toggle(const Key('mt-all'), context.l10n.meetTasksEveryone, who == null, () => setState(() => _who = null)),
+                  toggle(const Key('mt-mine'), context.l10n.meetTasksMine, mine, () => setState(() => _who = me)),
+                  for (final m in people)
+                    toggle(Key('mt-who-${m.id}'), context.l10n.meetTasksPersonChip(m.name, tasksAssignedTo(allTasks, m.id).where((x) => !x.done).length), who == m.id, () => setState(() => _who = who == m.id ? null : m.id)),
                   toggle(const Key('mt-show-done'), context.l10n.meetTasksShowDone, _showDone, () => setState(() => _showDone = !_showDone), check: true),
                 ]),
               ),

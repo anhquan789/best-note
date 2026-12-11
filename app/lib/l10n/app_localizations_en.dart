@@ -1842,6 +1842,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meetTasksMine => 'Mine';
 
   @override
+  String meetTasksPersonChip(String name, int count) {
+    return '$name ($count)';
+  }
+
+  @override
+  String meetTasksPersonEmpty(String name) {
+    return '$name has no open tasks';
+  }
+
+  @override
+  String get meetTasksPersonEmptyText =>
+      'Turn on “Show completed tasks” to see finished ones.';
+
+  @override
   String get meetTasksShowDone => 'Show completed tasks';
 
   @override

@@ -3418,6 +3418,24 @@ abstract class AppLocalizations {
   /// **'Của tôi'**
   String get meetTasksMine;
 
+  /// No description provided for @meetTasksPersonChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} ({count})'**
+  String meetTasksPersonChip(String name, int count);
+
+  /// No description provided for @meetTasksPersonEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} không có việc nào đang mở'**
+  String meetTasksPersonEmpty(String name);
+
+  /// No description provided for @meetTasksPersonEmptyText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật “Hiện việc đã xong” để xem các việc đã hoàn thành.'**
+  String get meetTasksPersonEmptyText;
+
   /// No description provided for @meetTasksShowDone.
   ///
   /// In vi, this message translates to:

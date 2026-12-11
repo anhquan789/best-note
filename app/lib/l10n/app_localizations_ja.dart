@@ -1790,6 +1790,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get meetTasksMine => '自分の';
 
   @override
+  String meetTasksPersonChip(String name, int count) {
+    return '$name ($count)';
+  }
+
+  @override
+  String meetTasksPersonEmpty(String name) {
+    return '$nameさんの未完了のタスクはありません';
+  }
+
+  @override
+  String get meetTasksPersonEmptyText => '「完了したタスクを表示」をオンにすると、完了済みのタスクを確認できます。';
+
+  @override
   String get meetTasksShowDone => '完了したタスクを表示';
 
   @override
