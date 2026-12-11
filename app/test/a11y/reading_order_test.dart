@@ -138,7 +138,8 @@ List<String> violations(String screen, String lang, List<N> ns) {
   for (final n in ns) {
     if (!n.tap || n.textField) continue;
     final r = n.rect;
-    final clipped = r.top < 0.5 || r.left < -0.5 || r.right > 402.5 || r.bottom > 873.5 || (r.bottom > 774 && r.height < AppTokens.touchMin);
+    // Bị cắt ở mép màn hình (thanh công cụ cuộn ngang: nút cuối chỉ còn 1px trong khung nhìn) thì chưa phải vùng chạm đầy đủ.
+    final clipped = r.top < 0.5 || r.left < -0.5 || r.right > 402.5 || r.bottom > 873.5 || (r.bottom > 774 && r.height < AppTokens.touchMin) || (r.right > 401.5 && r.width < AppTokens.touchMin);
     if (!clipped && (r.width < AppTokens.touchMin - 0.5 || r.height < AppTokens.touchMin - 0.5)) v.add(at('vùng chạm nhỏ hơn ${AppTokens.touchMin}', n));
   }
   return v;
