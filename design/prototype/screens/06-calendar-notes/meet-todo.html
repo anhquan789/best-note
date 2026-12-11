@@ -45,7 +45,7 @@
   <div class="content pad"><div class="td-wrap">
     <div class="td-top">
       <div class="segmented" id="grp"><button data-g="meet" class="on" data-vi="Theo cuộc họp" data-en="By meeting" data-ja="会議別">Theo cuộc họp</button><button data-g="due" data-vi="Theo hạn" data-en="By due date" data-ja="期限別">Theo hạn</button></div>
-      <div class="row" style="gap:var(--s2);flex-wrap:wrap"><button class="chip tap sel" data-w="all" data-vi="Tất cả" data-en="Everyone" data-ja="全員">Tất cả</button><button class="chip tap" data-w="me" data-vi="Của tôi" data-en="Mine" data-ja="自分">Của tôi</button><button class="chip tap" id="showDone" aria-pressed="false" data-vi="Hiện việc đã xong" data-en="Show completed" data-ja="完了を表示">Hiện việc đã xong</button></div>
+      <div class="row" id="whoRow" style="gap:var(--s2);flex-wrap:wrap"><button class="chip tap sel" data-w="all" data-vi="Tất cả" data-en="Everyone" data-ja="全員">Tất cả</button><button class="chip tap" data-w="me" data-vi="Của tôi" data-en="Mine" data-ja="自分">Của tôi</button><span id="whoPeople" style="display:contents"></span><button class="chip tap" id="showDone" aria-pressed="false" data-vi="Hiện việc đã xong" data-en="Show completed" data-ja="完了を表示">Hiện việc đã xong</button></div>
       <div class="td-prog"><span id="pt"></span><span class="td-bar"><i id="pb"></i></span></div>
     </div>
     <div data-state-show="empty"><div class="empty"><div class="art" style="background:var(--success-soft);color:var(--success)"><i data-icon="check" data-c="lg"></i></div><h3 data-vi="Không còn việc từ họp" data-en="No open tasks from meetings" data-ja="会議からの未完了タスクはありません">Không còn việc từ họp</h3><p data-vi="Mọi việc phát sinh từ cuộc họp đã xong." data-en="Everything that came out of meetings is done." data-ja="会議から出たタスクはすべて完了しました。">Mọi việc phát sinh từ cuộc họp đã xong.</p></div></div>
@@ -66,16 +66,19 @@ function row(t,src){
   var u=TCN.user(t.who);
   return '<div class="td-r'+(t.done?' done':'')+'"><span class="check-hit" data-tick="'+all.indexOf(t)+'" role="checkbox" aria-checked="'+t.done+'" tabindex="0"><span class="check round'+(t.done?' on':'')+'" data-lock="1"><i data-icon="check" data-c="sm"></i></span></span><span class="tx">'+MN.esc(t.t)+(src?'<span class="td-src">'+MN.esc(t.m.title)+' · '+MN.dm(t.m.date)+'</span>':'')+'</span><span class="td-meta"><span class="td-due'+cls(t)+'">'+dueLbl(t)+'</span>'+TCN.avatar(u,'xs')+'</span></div>';
 }
-function vis(){return all.filter(function(t){return (done||!t.done)&&(who==='all'||t.who==='u1')})}
+function mine(t){return who==='all'||t.who===(who==='me'?'u1':who)}
+function vis(){return all.filter(function(t){return (done||!t.done)&&mine(t)})}
+function people(){var ids=[];all.forEach(function(t){if(t.who!=='u1'&&ids.indexOf(t.who)<0)ids.push(t.who)});return ids}
 function render(){
-  var v=P.state==='empty'?[]:vis(),tot=all.filter(function(t){return who==='all'||t.who==='u1'}),dn=tot.filter(function(t){return t.done}).length;
+  var v=P.state==='empty'?[]:vis(),tot=all.filter(mine),dn=tot.filter(function(t){return t.done}).length;
   document.getElementById('pt').textContent=S(dn+'/'+tot.length+' việc xong',dn+'/'+tot.length+' done',dn+'/'+tot.length+'件完了');
   document.getElementById('pb').style.width=(tot.length?dn/tot.length*100:0)+'%';
   var sd=document.getElementById('showDone');sd.classList.toggle('sel',done);sd.setAttribute('aria-pressed',done);
-  document.querySelectorAll('[data-w]').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-w')===who)});
+  document.getElementById('whoPeople').innerHTML=people().map(function(id){var n=all.filter(function(t){return t.who===id&&!t.done}).length;return '<button class="chip tap" data-w="'+id+'" aria-pressed="'+(who===id)+'">'+MN.esc(TCN.user(id).name)+' ('+n+')</button>'}).join('');
+  document.querySelectorAll('[data-w]').forEach(function(b){var on=b.getAttribute('data-w')===who;b.classList.toggle('sel',on);if(b.getAttribute('aria-pressed')!==null)b.setAttribute('aria-pressed',on)});
   document.querySelectorAll('#grp button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-g')===grp)});
   var root=document.getElementById('root'),h='';
-  if(!v.length){TCN.render('#root','<div class="empty"><div class="art" style="background:var(--success-soft);color:var(--success)"><i data-icon="check" data-c="lg"></i></div><h3>'+S('Không còn việc từ họp','No open tasks from meetings','会議からの未完了タスクはありません')+'</h3></div>');return}
+  if(!v.length){var pn=(who!=='all'&&who!=='me')?TCN.user(who).name:'';TCN.render('#root','<div class="empty"><div class="art" style="background:var(--success-soft);color:var(--success)"><i data-icon="check" data-c="lg"></i></div><h3>'+(pn?MN.esc(pn)+' '+S('không có việc nào đang mở','has no open tasks','に未完了のタスクはありません'):S('Không còn việc từ họp','No open tasks from meetings','会議からの未完了タスクはありません'))+'</h3></div>');return}
   if(grp==='meet'){
     var ms=MN.meetings.filter(function(m){return v.some(function(t){return t.m===m})}).sort(function(a,b){return b.off-a.off});
     h=ms.map(function(m){return '<section class="td-g"><button class="td-gh" data-go="SCR-EVN-NOTE" data-t="push"><span class="grow">'+MN.esc(m.title)+' <span class="sub">· '+MN.dow(m.date)+' '+MN.dm(m.date)+'</span></span>'+TCN.icon('chevron_r','sm')+'</button>'+v.filter(function(t){return t.m===m}).map(function(t){return row(t,false)}).join('')+'</section>'}).join('');
@@ -93,7 +96,7 @@ document.addEventListener('click',function(e){
   var t=e.target,k=t.closest('[data-tick]');
   if(k){var tk=all[+k.getAttribute('data-tick')];tk.done=!tk.done;render();TCN.goal('meeting-task-done');TCN.toast(tk.done?{vi:'Đã xong · cập nhật ở ghi chú họp “'+tk.m.title+'”',en:'Done · updated in the “'+tk.m.title+'” notes',ja:'完了・「'+tk.m.title+'」のノートも更新しました'}:{vi:'Mở lại việc',en:'Reopened',ja:'再開しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){tk.done=!tk.done;render()}});return}
   var g=t.closest('#grp button');if(g){grp=g.getAttribute('data-g');render();return}
-  var w=t.closest('[data-w]');if(w){who=w.getAttribute('data-w');render();return}
+  var w=t.closest('[data-w]');if(w){var nw=w.getAttribute('data-w');who=(who===nw&&nw!=='all'&&nw!=='me')?'all':nw;render();return}
   if(t.closest('#showDone')){done=!done;render()}
 });
 window.addEventListener('tcn:params',function(){P=TCN.params;render()});
