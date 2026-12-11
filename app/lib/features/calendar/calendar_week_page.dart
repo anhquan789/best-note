@@ -163,6 +163,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
             if (state == null) ...[
               CalendarSwitch(active: 1, onSelect: _onSwitch),
               CalendarTitleRow(
+                onNewEvent: canEdit ? () => showQuickEvent(context, day: _selected) : null,
                 title: labels.weekTitle(days.first, days.last),
                 calm: sameWeek,
                 onPrev: () => setState(() {
