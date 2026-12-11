@@ -12177,6 +12177,24 @@ abstract class AppLocalizations {
   /// **'Xóa không gian'**
   String get wsDangerDeleteForever;
 
+  /// No description provided for @wsDangerDeleteHold.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ để xóa không gian'**
+  String get wsDangerDeleteHold;
+
+  /// No description provided for @wsDangerConfirmDeleteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa “{name}”?'**
+  String wsDangerConfirmDeleteTitle(String name);
+
+  /// No description provided for @wsDangerConfirmDeleteText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian sẽ bị xóa. Bạn còn 7 ngày để hoàn tác.'**
+  String get wsDangerConfirmDeleteText;
+
   /// No description provided for @wsDangerUndo.
   ///
   /// In vi, this message translates to:

@@ -3281,6 +3281,16 @@
   "wsDangerTypeName": "Gõ đúng tên để xác nhận",
   "wsDangerTypeNameHint": "Phân biệt hoa thường.",
   "wsDangerDeleteForever": "Xóa không gian",
+  "wsDangerDeleteHold": "Giữ để xóa không gian",
+  "wsDangerConfirmDeleteTitle": "Xóa “{name}”?",
+  "@wsDangerConfirmDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsDangerConfirmDeleteText": "Không gian sẽ bị xóa. Bạn còn 7 ngày để hoàn tác.",
   "wsDangerUndo": "Hoàn tác",
   "wsDangerSwitchOther": "Chọn không gian khác",
   "wsDangerUndone": "Đã hoàn tác. Không gian vẫn còn nguyên.",

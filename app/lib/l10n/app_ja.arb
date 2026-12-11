@@ -2029,6 +2029,16 @@
   "wsDangerTypeName": "確認のため正確な名前を入力",
   "wsDangerTypeNameHint": "大文字と小文字を区別します。",
   "wsDangerDeleteForever": "ワークスペースを削除",
+  "wsDangerDeleteHold": "長押しでワークスペースを削除",
+  "wsDangerConfirmDeleteTitle": "「{name}」を削除しますか？",
+  "@wsDangerConfirmDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsDangerConfirmDeleteText": "ワークスペースは削除されます。7日以内なら元に戻せます。",
   "wsDangerUndo": "元に戻す",
   "wsDangerSwitchOther": "別のワークスペースを選ぶ",
   "wsDangerUndone": "元に戻しました。ワークスペースはそのままです。",

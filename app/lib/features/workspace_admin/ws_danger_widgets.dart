@@ -59,24 +59,47 @@ class DangerPoint extends StatelessWidget {
 
 /// Nút "giữ để xác nhận": giữ đủ [holdToConfirmDuration] (chạm/chuột hoặc giữ phím Enter/Space) mới gọi [onConfirmed]; thả sớm thì hủy.
 class HoldToConfirmButton extends StatefulWidget {
-  const HoldToConfirmButton({super.key, required this.label, required this.holdingLabel, required this.enabled, required this.onConfirmed});
+  const HoldToConfirmButton({super.key, required this.label, required this.holdingLabel, required this.enabled, required this.onConfirmed, this.altTitle, this.altText, this.altConfirmLabel, this.altCancelLabel});
   final String label, holdingLabel;
   final bool enabled;
   final VoidCallback onConfirmed;
+
+  /// Thao tác thay thế cho người không giữ được (trình đọc màn hình chạm đúp, công tắc): có [altTitle] thì chạm mở hộp xác nhận rồi mới gọi [onConfirmed].
+  final String? altTitle, altText, altConfirmLabel, altCancelLabel;
 
   @override
   State<HoldToConfirmButton> createState() => _HoldToConfirmButtonState();
 }
 
 class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: holdToConfirmDuration)..addStatusListener(_status);
+  late final AnimationController _c = AnimationController(vsync: this, duration: holdToConfirmDuration)..addListener(_tick);
   bool _done = false;
 
-  void _status(AnimationStatus s) {
-    if (s == AnimationStatus.completed && !_done && widget.enabled) {
+  /// Thời gian đã giữ, suy ra từ bộ đếm.
+  Duration get _held => holdToConfirmDuration * _c.value;
+
+  void _tick() {
+    if (holdCompleted(_held) && !_done && widget.enabled) {
       _done = true;
       widget.onConfirmed();
     }
+  }
+
+  Future<void> _alt() async {
+    if (!widget.enabled || widget.altTitle == null) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const Key('hold-alt-dialog'),
+        title: Text(widget.altTitle!),
+        content: widget.altText == null ? null : Text(widget.altText!),
+        actions: [
+          TextButton(key: const Key('hold-alt-cancel'), onPressed: () => Navigator.of(ctx).pop(false), child: Text(widget.altCancelLabel ?? '')),
+          TextButton(key: const Key('hold-alt-confirm'), onPressed: () => Navigator.of(ctx).pop(true), child: Text(widget.altConfirmLabel ?? widget.label)),
+        ],
+      ),
+    );
+    if (ok == true && mounted && widget.enabled) widget.onConfirmed();
   }
 
   void _start() {
@@ -113,6 +136,7 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
         enabled: on,
         label: widget.label,
         hint: context.l10n.wsfDangerHoldHint,
+        onTap: on && widget.altTitle != null ? _alt : null,
         excludeSemantics: true,
         child: Listener(
           onPointerDown: (_) => _start(),
@@ -127,7 +151,7 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(color: t.dangerSoft, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.danger)),
                 child: Stack(alignment: Alignment.center, children: [
-                  Positioned.fill(child: Align(alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: _c.value, child: ColoredBox(color: t.danger.withValues(alpha: .25), child: const SizedBox.expand())))),
+                  Positioned.fill(child: Align(alignment: Alignment.centerLeft, child: FractionallySizedBox(key: const Key('hold-progress'), widthFactor: holdProgress(_held), child: ColoredBox(color: t.danger.withValues(alpha: .25), child: const SizedBox.expand())))),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
                     child: Text(_c.isAnimating ? widget.holdingLabel : widget.label, textAlign: TextAlign.center, style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3)),
