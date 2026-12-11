@@ -986,6 +986,26 @@
   "meetTasksByDue": "Theo hạn",
   "meetTasksEveryone": "Tất cả",
   "meetTasksMine": "Của tôi",
+  "meetTasksPersonChip": "{name} ({count})",
+  "@meetTasksPersonChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meetTasksPersonEmpty": "{name} không có việc nào đang mở",
+  "@meetTasksPersonEmpty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meetTasksPersonEmptyText": "Bật “Hiện việc đã xong” để xem các việc đã hoàn thành.",
   "meetTasksShowDone": "Hiện việc đã xong",
   "meetTasksGroupLabel": "Cách nhóm việc",
   "meetTasksWhoLabel": "Lọc theo người nhận",

@@ -1840,6 +1840,20 @@ class AppLocalizationsVi extends AppLocalizations {
   String get meetTasksMine => 'Của tôi';
 
   @override
+  String meetTasksPersonChip(String name, int count) {
+    return '$name ($count)';
+  }
+
+  @override
+  String meetTasksPersonEmpty(String name) {
+    return '$name không có việc nào đang mở';
+  }
+
+  @override
+  String get meetTasksPersonEmptyText =>
+      'Bật “Hiện việc đã xong” để xem các việc đã hoàn thành.';
+
+  @override
   String get meetTasksShowDone => 'Hiện việc đã xong';
 
   @override

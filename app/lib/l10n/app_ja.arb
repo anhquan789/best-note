@@ -553,6 +553,26 @@
   "meetTasksByDue": "期限別",
   "meetTasksEveryone": "全員",
   "meetTasksMine": "自分の",
+  "meetTasksPersonChip": "{name} ({count})",
+  "@meetTasksPersonChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meetTasksPersonEmpty": "{name}さんの未完了のタスクはありません",
+  "@meetTasksPersonEmpty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meetTasksPersonEmptyText": "「完了したタスクを表示」をオンにすると、完了済みのタスクを確認できます。",
   "meetTasksShowDone": "完了したタスクを表示",
   "meetTasksGroupLabel": "タスクのグループ化",
   "meetTasksWhoLabel": "担当者で絞り込み",
