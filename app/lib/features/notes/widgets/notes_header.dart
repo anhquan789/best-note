@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/unread_badge.dart';
 import '../../../data/models/folder.dart';
 import '../../../data/models/tag.dart';
 import '../../../l10n/l10n.dart';
@@ -11,12 +12,15 @@ const _lh = 1.45; // line-height 23.2/16 trong prototype
 
 /// `.appbar`: cao 56, padding ngang 8; nút workspace dạng viên thuốc + 3 icon 48dp.
 class NotesAppBar extends StatelessWidget {
-  const NotesAppBar({super.key, required this.workspaceName, required this.workspaceInitial, required this.workspaceColor, this.onWorkspaceTap});
+  const NotesAppBar({super.key, required this.workspaceName, required this.workspaceInitial, required this.workspaceColor, this.onWorkspaceTap, this.unread = 0, this.unreadElsewhere = 0});
   final String workspaceName, workspaceInitial;
   final Color workspaceColor;
 
   /// Mở bảng chuyển không gian (SCR-WS-SWITCHER).
   final VoidCallback? onWorkspaceTap;
+
+  /// Số thông báo chưa đọc (huy hiệu trên chuông, SCR-NOTIF-LIST) và tổng chưa đọc ở các không gian khác (huy hiệu trên nút chuyển, SCR-WS-SWITCHER).
+  final int unread, unreadElsewhere;
 
   @override
   Widget build(BuildContext context) {
@@ -32,12 +36,12 @@ class NotesAppBar extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Semantics(
               button: true,
-              label: context.l10n.notesSwitchWorkspace,
+              label: unreadElsewhere > 0 ? '${context.l10n.notesSwitchWorkspace}, ${context.l10n.unreadElsewhereLabel(unreadElsewhere)}' : context.l10n.notesSwitchWorkspace,
               child: GestureDetector(
                 key: const Key('workspace-chip'),
                 behavior: HitTestBehavior.opaque,
                 onTap: onWorkspaceTap,
-                child: Container(
+                child: Stack(clipBehavior: Clip.none, children: [Container(
                 constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.fromLTRB(AppTokens.s1h, AppTokens.s1h, AppTokens.s3, AppTokens.s1h),
                 decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
@@ -63,6 +67,8 @@ class NotesAppBar extends StatelessWidget {
                   ],
                 ),
               ),
+              if (unreadElsewhere > 0) Positioned(top: -AppTokens.s1, right: -AppTokens.s1, child: UnreadBadge(key: const Key('workspace-badge'), count: unreadElsewhere)),
+            ]),
             ),
             ),
             ),
@@ -70,7 +76,7 @@ class NotesAppBar extends StatelessWidget {
           const SizedBox(width: AppTokens.s2),
           _IconBtn('search', context.l10n.notesSearch, t.ink, onTap: () => context.push('/notes/search')),
           const SizedBox(width: AppTokens.s1),
-          _IconBtn('bell', context.l10n.notesNotifications, t.ink, onTap: () => context.push('/notifications')),
+          _IconBtn('bell', unread > 0 ? '${context.l10n.notesNotifications}, ${context.l10n.unreadBadgeLabel(unread)}' : context.l10n.notesNotifications, t.ink, key: const Key('bell'), badge: unread > 0 ? UnreadBadge(key: const Key('bell-badge'), count: unread) : null, onTap: () => context.push('/notifications')),
           const SizedBox(width: AppTokens.s1),
           _IconBtn('more_v', context.l10n.notesMore, t.ink, onTap: () => _openMore(context)),
         ],
@@ -108,19 +114,28 @@ Future<void> _openMore(BuildContext context) async {
 }
 
 class _IconBtn extends StatelessWidget {
-  const _IconBtn(this.icon, this.label, this.color, {this.onTap});
+  const _IconBtn(this.icon, this.label, this.color, {super.key, this.onTap, this.badge});
   final String icon, label;
   final Color color;
   final VoidCallback? onTap;
+
+  /// Huy hiệu góc trên phải của biểu tượng (nhãn Semantics của nút đã nêu số).
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
         label: label,
+        onTap: onTap,
+        excludeSemantics: true,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: color))),
+          child: SizedBox(
+            width: AppTokens.touch,
+            height: AppTokens.touch,
+            child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [Center(child: AppIcon(icon, color: color)), if (badge != null) Positioned(top: AppTokens.s1, right: 0, child: badge!)]),
+          ),
         ),
       );
 }

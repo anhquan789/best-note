@@ -3472,5 +3472,7 @@
   "crashBlockRetry": "Try again",
   "crashBlockHome": "Back to Notes",
   "exportEstimateLabel": "Estimated size",
-  "exportEstimateNone": "Nothing selected"
+  "exportEstimateNone": "Nothing selected",
+  "unreadBadgeLabel": "{count, plural, =1{1 unread} other{{count} unread}}",
+  "unreadElsewhereLabel": "{count} unread in other workspaces"
 }
