@@ -16,6 +16,7 @@ import '../../data/providers/workspace_admin_providers.dart';
 import '../../core/widgets/workspace_switcher_sheet.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/connectivity_states.dart';
+import '../../core/widgets/offline_no_data.dart';
 import '../../data/sync/sync_coordinator.dart' show SyncMode;
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
@@ -147,6 +148,16 @@ class _NotesPageState extends ConsumerState<_NotesView> {
       data: (snap) {
         final all = snap.notes;
         if (all.isEmpty) {
+          final syncState = ref.watch(syncStatusProvider).asData?.value; // chưa biết trạng thái đồng bộ thì chưa kết luận
+          if (syncState != null && showOfflineNoData(offline: offline, noteCount: 0, lastSyncedAt: syncState.lastSyncedAt)) {
+            // Mở app lần đầu mà không có mạng: trang trống KHÔNG có nghĩa là chưa có ghi chú.
+            return OfflineNoData(
+              onRetry: () async {
+                ref.invalidate(notesProvider);
+                await ref.read(syncNowActionProvider)();
+              },
+            );
+          }
           return StateBlock(
             art: const ToneArt(icon: 'notes', tone: NoteTone.neutral),
             title: context.l10n.noteViewsEmptyTitle,
