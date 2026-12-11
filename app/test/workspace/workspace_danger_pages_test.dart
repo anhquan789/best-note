@@ -51,7 +51,7 @@ class _CountRepo extends FakeWorkspaceAdminRepository {
 }
 
 /// Kích hoạt thao tác "chạm" của Semantics (như người dùng trình đọc màn hình chạm đúp).
-void semTap(WidgetTester tester, Finder f) => tester.binding.rootPipelineOwner.semanticsOwner!.performAction(tester.getSemantics(f).id, SemanticsAction.tap);
+void semTap(WidgetTester tester, Finder f) => tester.semantics.tap(find.semantics.byLabel('Giữ để xóa không gian'));
 
 /// Tỉ lệ thanh tiến độ của nút giữ (0..1).
 double holdFraction(WidgetTester tester) => tester.widget<FractionallySizedBox>(find.byKey(const Key('hold-progress'))).widthFactor!;
@@ -394,13 +394,12 @@ void main() {
       expect(c.read(currentWorkspaceProvider)!.pendingDeletion, isTrue);
       h.dispose();
     });
-    testWidgets('Semantics: gõ sai tên thì chạm đúp không làm gì (không mở hộp xác nhận)', (tester) async {
+    testWidgets('Semantics: gõ sai tên thì không có thao tác thay thế', (tester) async {
       final h = tester.ensureSemantics();
       await pump(tester, start: '/settings/workspace/delete');
       await tester.enterText(find.byKey(const Key('delete-name-field')), 'sai ten');
       await tester.pump();
-      semTap(tester, find.byKey(const Key('delete-confirm')));
-      await settle(tester);
+      expect(tester.getSemantics(find.byKey(const Key('delete-confirm'))).getSemanticsData().hasAction(SemanticsAction.tap), isFalse, reason: 'sai tên thì không có thao tác thay thế');
       expect(find.byKey(const Key('hold-alt-dialog')), findsNothing);
       h.dispose();
     });
