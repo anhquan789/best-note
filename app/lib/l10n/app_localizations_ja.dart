@@ -6343,6 +6343,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get connectivityFirstLaunchCaption => '初回のデータを読み込み中…';
 
   @override
+  String get loadPhaseUpdating => 'データを更新しています…';
+
+  @override
+  String get loadPhaseCachedOffline => '端末に保存されたデータを表示しています';
+
+  @override
+  String get loadPhaseDone => '読み込みが完了しました';
+
+  @override
   String get connectivityFirstLaunchText =>
       '一度ダウンロードが必要です。次回からは保存済みのデータがすぐに表示され、ネットワークで後から更新されます。';
 

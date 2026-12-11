@@ -6594,6 +6594,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get connectivityFirstLaunchCaption => 'Đang tải dữ liệu lần đầu…';
 
   @override
+  String get loadPhaseUpdating => 'Đang cập nhật dữ liệu…';
+
+  @override
+  String get loadPhaseCachedOffline => 'Đang dùng dữ liệu đã lưu trên máy';
+
+  @override
+  String get loadPhaseDone => 'Đã tải xong';
+
+  @override
   String get connectivityFirstLaunchText =>
       'Cần tải về một lần. Lần sau dữ liệu đã lưu hiện ngay, mạng cập nhật sau.';
 
