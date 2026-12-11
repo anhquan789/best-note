@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/providers/scoped_settings_providers.dart';
+import '../../data/settings/gesture_prefs.dart' show effectiveSwipe;
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
@@ -94,7 +95,11 @@ class _NotesPageState extends ConsumerState<_NotesView> {
     final offline = ref.watch(offlineProvider);
     final ws = ref.watch(currentWorkspaceProvider);
     final syncing = ref.watch(syncStatusProvider).asData?.value.mode == SyncMode.syncing;
-    final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final role = ref.watch(currentRoleProvider);
+    final canEdit = role.canEdit;
+    final gest = ref.watch(gesturePrefsProvider);
+    // Quyền theo vai trò: hành động bị khóa thì bên vuốt đó thành "Giữ nguyên" (cài đặt đã lưu không đổi).
+    final swipeL = effectiveSwipe(gest.swipeLeft, role), swipeR = effectiveSwipe(gest.swipeRight, role);
 
     // Thư mục có một nguồn duy nhất (foldersProvider): tạo/đổi tên/xóa ở màn Thư mục là bộ lọc và nhãn ở đây đổi theo.
     final foldersAsync = ref.watch(foldersProvider);
@@ -197,11 +202,11 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                       else ...[
                         if (pins.isNotEmpty) ...[
                           SliverToBoxAdapter(child: SectionHeader(context.l10n.pinnedPinned)),
-                          NoteListSliver(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n)),
+                          NoteListSliver(notes: pins, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n), swipeLeft: swipeL, swipeRight: swipeR, onSwipe: (n, a) => runSwipeAction(context, ref, n, a)),
                         ],
                         if (filter != 'pin' && rest.isNotEmpty) ...[
                           SliverToBoxAdapter(child: SectionHeader(context.l10n.notesTitle)),
-                          NoteListSliver(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n)),
+                          NoteListSliver(notes: rest, folderNames: folderNames, onOpen: (n) => context.push('/notes/edit/${n.id}'), onActions: (n) => showNoteActionsSheet(context, ref, n), swipeLeft: swipeL, swipeRight: swipeR, onSwipe: (n, a) => runSwipeAction(context, ref, n, a)),
                         ],
                       ],
                       const SliverToBoxAdapter(child: SizedBox(height: AppTokens.d96)),
