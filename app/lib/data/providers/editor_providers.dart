@@ -149,6 +149,9 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   /// [composing]: bộ gõ đang soạn dở (có gạch chân) nên hoãn lưu tự động tới khi soạn xong (hoặc quá [composeMaxDefer]).
   void setText(String blockId, String v, {bool composing = false}) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v) : b]), defer: composing);
 
+  /// Đoạn văn thành việc ngay khi gõ `[]`/`[x]` (cài đặt "Gõ [] tự thành checklist"): đặt chữ đã bỏ tiền tố và trạng thái xong.
+  void convertToTask(String blockId, String text, {required bool done}) => _editBlock(blockId, (b) => b.kind != DocBlockKind.paragraph ? b : b.copyWith(kind: DocBlockKind.task, text: text, done: done));
+
   /// Đổi kiểu khối chữ. Bảng chỉ tạo bằng [insertTable] và không đổi sang kiểu khác (sẽ mất ô), nên bỏ qua.
   void setKind(String blockId, DocBlockKind k) => _editBlock(blockId, (b) => b.isTable || k == DocBlockKind.table ? b : b.copyWith(kind: k, done: k == DocBlockKind.task ? b.done : false));
 
