@@ -18,6 +18,8 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/editor_providers.dart';
+import '../../data/providers/scoped_settings_providers.dart';
+import '../../data/settings/notes_prefs.dart' show autoChecklistOf;
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/rejected_resolver.dart';
 import '../../core/theme/app_motion.dart';
@@ -244,7 +246,8 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   Widget _longBody(NoteDocument doc, {required List<Widget> head, required Widget Function(NoteDocument, DocBlock, {bool compact}) rowFor}) {
     final t = context.tokens;
     final blocks = doc.blocks;
-    final row = longRowExtent(bodySize: MediaQuery.textScalerOf(context).scale(AppTokens.tBody), lineHeight: 1.5, padding: AppTokens.s8);
+    final np = ref.watch(notesPrefsProvider);
+    final row = longRowExtent(bodySize: MediaQuery.textScalerOf(context).scale(AppTokens.tBody) * np.fontScale / 100, lineHeight: np.lineHeight / 100, padding: AppTokens.s8);
     if (!identical(_longBlocks, blocks) || _rowExtent != row) {
       _longBlocks = blocks;
       _rowExtent = row;
@@ -432,6 +435,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     final stats = doc == null ? null : readStats([doc.title, for (final b in doc.blocks) b.text]);
     if (doc != null && _title.text != doc.title) _title.text = doc.title;
 
+    final prefs = ref.watch(notesPrefsProvider);
     Widget rowFor(NoteDocument doc, DocBlock b, {bool compact = false}) {
       if (b.isTable) {
         return KeyedSubtree(
@@ -467,7 +471,19 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       controller: _ctrlFor(b),
       node: _nodeFor(b.id),
       canEdit: canEdit,
-      onChanged: (v) => notifier.setText(b.id, v, composing: _ctrlFor(b).value.composing.isValid && !_ctrlFor(b).value.composing.isCollapsed),
+      fontScale: prefs.fontScale,
+      lineHeight: prefs.lineHeight,
+      spell: prefs.spell,
+      onChanged: (v) {
+        final composing = _ctrlFor(b).value.composing.isValid && !_ctrlFor(b).value.composing.isCollapsed;
+        // "Gõ [] tự thành checklist" (cài đặt Ghi chú): chỉ đoạn văn thường, và không cắt ngang khi bộ gõ đang soạn dở.
+        final auto = prefs.autoChecklist && !composing && b.kind == DocBlockKind.paragraph ? autoChecklistOf(v) : null;
+        if (auto != null) {
+          notifier.convertToTask(b.id, auto.text, done: auto.done);
+        } else {
+          notifier.setText(b.id, v, composing: composing);
+        }
+      },
       onToggle: () {
         ref.read(hapticsProvider).select();
         notifier.toggleDone(b.id);
@@ -897,7 +913,7 @@ class _Progress extends StatelessWidget {
 }
 
 class _BlockRow extends StatelessWidget {
-  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, required this.onBlocked, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign, this.compact = false});
+  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, required this.onBlocked, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign, this.compact = false, this.fontScale = 100, this.lineHeight = 165, this.spell = true});
   final DocBlock block;
 
   /// Việc đã giao từ khối này (nếu có), thành viên để hiện người nhận, và nút giao việc (null = không có quyền / không phải khối việc).
@@ -909,6 +925,10 @@ class _BlockRow extends StatelessWidget {
 
   /// Ghi chú dài: tối đa [longRowLines] dòng (phần dư cuộn trong ô) để mọi hàng cao bằng nhau.
   final bool compact;
+
+  /// Cài đặt Ghi chú (SCR-SET-NOTES): cỡ chữ và giãn dòng theo phần trăm, kiểm tra chính tả.
+  final int fontScale, lineHeight;
+  final bool spell;
   final TextEditingController controller;
   final FocusNode node;
   final bool canEdit;
@@ -922,9 +942,9 @@ class _BlockRow extends StatelessWidget {
     final style = switch (block.kind) {
       DocBlockKind.heading => ts(t.primary, AppTokens.tH, w: FontWeight.w800, h: 1.3),
       DocBlockKind.subheading => ts(t.ink, AppTokens.tH, w: FontWeight.w700, h: 1.3),
-      DocBlockKind.task => ts(block.done ? t.ink3 : t.ink, AppTokens.tBody, h: 1.5).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
-      DocBlockKind.mono => ts(t.ink, AppTokens.tSm, h: 1.5).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback),
-      DocBlockKind.paragraph || DocBlockKind.table => ts(t.ink, AppTokens.tBody, h: 1.5),
+      DocBlockKind.task => ts(block.done ? t.ink3 : t.ink, AppTokens.tBody, h: lineHeight / 100).copyWith(decoration: block.done ? TextDecoration.lineThrough : null),
+      DocBlockKind.mono => ts(t.ink, AppTokens.tSm, h: lineHeight / 100).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback),
+      DocBlockKind.paragraph || DocBlockKind.table => ts(t.ink, AppTokens.tBody, h: lineHeight / 100),
     };
     final field = TextField(
       controller: controller,
@@ -934,12 +954,15 @@ class _BlockRow extends StatelessWidget {
       textInputAction: isTask ? TextInputAction.next : TextInputAction.newline,
       onSubmitted: isTask && canEdit ? (_) => onEnter() : null,
       onChanged: onChanged,
+      spellCheckConfiguration: spellCheckFor(enabled: spell, nativeAvailable: WidgetsBinding.instance.platformDispatcher.nativeSpellCheckServiceDefined),
       style: style,
       decoration: InputDecoration.collapsed(
         hintText: switch (block.kind) { DocBlockKind.heading => context.l10n.edPageHeadingHint, DocBlockKind.subheading => context.l10n.edPageSubheadingHint, DocBlockKind.mono => context.l10n.edPageMonoHint, DocBlockKind.task => context.l10n.edPageTodo, DocBlockKind.paragraph || DocBlockKind.table => context.l10n.edPageBodyHint },
         hintStyle: style.copyWith(color: t.ink3, decoration: null),
       ),
     );
+    // Cỡ chữ riêng của trình soạn thảo nhân với cỡ chữ hệ thống (token cỡ chữ không đổi).
+    final sized = fontScale == 100 ? field : MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(MediaQuery.textScalerOf(context).scale(1) * fontScale / 100)), child: field);
     // Tô sáng cả khối (token theo sáng/tối); khối mono có nền riêng khi không tô.
     final fill = t.highlightFill(block.highlight) ?? (block.kind == DocBlockKind.mono ? t.surface2 : null);
     return Padding(
@@ -973,7 +996,7 @@ class _BlockRow extends StatelessWidget {
                 ),
               ),
             ),
-          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2h), child: field)),
+          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2h), child: sized)),
           if (task != null) _TaskChip(key: Key('task-chip-${block.id}'), task: task!, members: members, tz: tz, labels: labels),
           if (onAssign != null)
             Semantics(
@@ -1116,3 +1139,7 @@ class _TaskChip extends StatelessWidget {
     );
   }
 }
+
+
+/// Cấu hình kiểm tra chính tả của ô soạn thảo: tắt theo cài đặt Ghi chú, hoặc khi hệ điều hành không có dịch vụ kiểm tra.
+SpellCheckConfiguration spellCheckFor({required bool enabled, required bool nativeAvailable}) => enabled && nativeAvailable ? const SpellCheckConfiguration() : const SpellCheckConfiguration.disabled();

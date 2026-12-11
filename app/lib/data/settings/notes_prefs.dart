@@ -50,6 +50,13 @@ class PreviewLine {
 
 final _taskStart = RegExp(r'^\[( |x|X)?\]\s?');
 
+/// "Gõ [] tự thành checklist" ở trình soạn thảo: đoạn bắt đầu bằng `[]`, `[ ]` hoặc `[x]` thành một việc; trả chữ đã bỏ tiền tố và đã xong hay chưa, hoặc null.
+({String text, bool done})? autoChecklistOf(String text) {
+  final m = _taskStart.firstMatch(text);
+  if (m == null) return null;
+  return (text: text.replaceFirst(_taskStart, ''), done: (m.group(1) ?? '').toLowerCase() == 'x');
+}
+
 /// Xem trước "gõ [] tự thành checklist": mỗi dòng bắt đầu bằng `[]`, `[ ]` hoặc `[x]` là một việc khi [enabled].
 List<PreviewLine> checklistPreview(String text, {required bool enabled}) {
   if (text.isEmpty) return const [];
