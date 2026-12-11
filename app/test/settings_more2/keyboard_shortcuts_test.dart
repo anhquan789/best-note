@@ -27,21 +27,29 @@ late GoRouter _router;
 String get _loc => _router.routerDelegate.currentConfiguration.last.matchedLocation;
 
 /// Q87: phím tắt bàn phím ngoài/iPad (SCR-SET-SHORTCUTS) chạy thật qua Shortcuts/Actions, tra bằng `shortcutFor`.
-Future<void> _pump(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner}) async {
+bool _signedIn = true;
+
+Future<void> _pump(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner, bool signedIn = true}) async {
+  _signedIn = signedIn;
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   Widget stub(String s) => Scaffold(body: Text(s));
   _router = GoRouter(initialLocation: '/', routes: [
-    GoRoute(path: '/', builder: (_, _) => const Scaffold(body: AppShortcutsHost(child: Column(children: [TextField(key: Key('field')), Text('HOME')])))),
-    GoRoute(path: '/notes/new', builder: (_, _) => stub('NEW')),
-    GoRoute(path: '/notes/quick', builder: (_, _) => stub('QUICK')),
-    GoRoute(path: '/notes/search', builder: (_, _) => stub('SEARCH')),
-    GoRoute(path: '/settings', builder: (_, _) => stub('SETTINGS')),
+    ShellRoute(
+      builder: (_, _, child) => AppShortcutsHost(router: () => _router, child: child),
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Column(children: [TextField(key: Key('field')), Text('HOME')]))),
+        GoRoute(path: '/notes/new', builder: (_, _) => stub('NEW')),
+        GoRoute(path: '/notes/quick', builder: (_, _) => stub('QUICK')),
+        GoRoute(path: '/notes/search', builder: (_, _) => stub('SEARCH')),
+        GoRoute(path: '/settings', builder: (_, _) => stub('SETTINGS')),
+      ],
+    ),
   ]);
   addTearDown(_router.dispose);
   await tester.pumpWidget(ProviderScope(
     key: UniqueKey(),
-    overrides: [currentRoleProvider.overrideWith(() => _Role(role))],
+    overrides: [currentRoleProvider.overrideWith(() => _Role(role)), sessionProvider.overrideWith(_Session.new)],
     child: MaterialApp.router(routerConfig: _router, theme: buildTheme(Brightness.light)),
   ));
   await tester.pump();
@@ -140,13 +148,20 @@ void main() {
     expect(appShortcutIds, containsAll(['new', 'quick', 'search', 'settings', 'back']));
   });
 
+  testWidgets('chưa đăng nhập / chưa chọn không gian: phím tắt không chạy', (tester) async {
+    await _pump(tester, signedIn: false);
+    await _chord(tester, LogicalKeyboardKey.keyF);
+    expect(_loc, '/');
+  });
+
   testWidgets('trong ứng dụng thật: ⌘F mở màn Tìm kiếm, ⌘N mở Ghi chú mới', (tester) async {
+    _signedIn = true;
     tester.view.physicalSize = const Size(402, 874);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     final p = await SharedPreferences.getInstance();
-    await tester.pumpWidget(ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(p), sessionProvider.overrideWith(_Session.new)], child: const BestNoteApp()));
+    await tester.pumpWidget(ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(p), sessionProvider.overrideWith(_Session.new), currentRoleProvider.overrideWith(() => _Role(WorkspaceRole.owner))], child: const BestNoteApp()));
     await tester.pump(const Duration(seconds: 1));
     final c = ProviderScope.containerOf(tester.element(find.byType(BestNoteApp)));
     c.read(routerProvider).go('/notes');
@@ -164,5 +179,5 @@ void main() {
 
 class _Session extends SessionNotifier {
   @override
-  SessionState build() => const SessionState(signedIn: true, consented: true, workspaceChosen: true);
+  SessionState build() => SessionState(signedIn: _signedIn, consented: _signedIn, workspaceChosen: _signedIn);
 }
