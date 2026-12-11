@@ -8,8 +8,8 @@ import '../../../core/widgets/card_segment.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../data/models/note.dart';
 import '../../../data/settings/gesture_prefs.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../l10n/l10n.dart';
-import '../../settings/settings_l10n.dart';
 
 const _lh = 1.45;
 
@@ -201,6 +201,13 @@ class _MoreButton extends StatelessWidget {
 }
 
 
+String _swipeName(AppLocalizations l, SwipeAction a) => switch (a) {
+  SwipeAction.trash => l.settingsPrefsSwipeTrash,
+  SwipeAction.pin => l.settingsPrefsSwipePin,
+  SwipeAction.move => l.settingsPrefsSwipeMove,
+  SwipeAction.none => l.settingsPrefsSwipeNone,
+};
+
 /// Vuốt một dòng theo cài đặt cử chỉ: phải = [right], trái = [left]. Dòng không bị gỡ khỏi cây khi vuốt:
 /// hành động tự cập nhật danh sách (xóa có Hoàn tác, ghim đổi vị trí, chuyển thư mục hỏi thư mục trước).
 class SwipeActionRow extends StatelessWidget {
@@ -216,8 +223,8 @@ class SwipeActionRow extends StatelessWidget {
     if (onSwipe == null || (!l && !r)) return child(null);
     final l10n = context.l10n;
     final actions = {
-      if (l) CustomSemanticsAction(label: l10n.settingsPrefsSwipeName(left)): () => onSwipe!(note, left),
-      if (r && right != left) CustomSemanticsAction(label: l10n.settingsPrefsSwipeName(right)): () => onSwipe!(note, right),
+      if (l) CustomSemanticsAction(label: _swipeName(l10n, left)): () => onSwipe!(note, left),
+      if (r && right != left) CustomSemanticsAction(label: _swipeName(l10n, right)): () => onSwipe!(note, right),
     };
     return Dismissible(
       key: ValueKey('swipe-${note.id}'),
@@ -256,7 +263,7 @@ class _SwipeBackground extends StatelessWidget {
         child: action == SwipeAction.none ? null : Row(mainAxisSize: MainAxisSize.min, children: [
           AppIcon(icon, color: t.onColor),
           const SizedBox(width: AppTokens.s2),
-          Text(context.l10n.settingsPrefsSwipeName(action), style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w700)),
+          Text(_swipeName(context.l10n, action), style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w700)),
         ]),
       ),
     );
