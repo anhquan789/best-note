@@ -30,9 +30,7 @@ purgeDue  # WP-13 SCR-WS-DELETE: đến hạn xóa thật; mở khóa: máy ch�
 holdProgress  # WP-13 SCR-WS-DELETE: tiến độ giữ nút; mở khóa: nút giữ để xóa dùng tiến độ này
 holdCompleted  # WP-13 SCR-WS-DELETE: hoàn tất giữ nút; mở khóa: như trên
 canDeleteWorkspace  # WP-13 SCR-WS-DELETE: quyền xóa không gian; mở khóa: nút xóa ở Cài đặt không gian kiểm theo hàm này
-totalUnreadElsewhere  # WP-13 SCR-WS-SWITCHER: tổng chưa đọc ở không gian khác; mở khóa: huy hiệu ở bộ chuyển không gian
 OfflineNoData  # WP-12 SCR-SYNC-OFFLINE: trang 'chưa có dữ liệu, cần mạng'; mở khóa: màn dùng nó khi ngoại tuyến lần đầu
-inboxUnreadProvider  # WP-11 SCR-NOTIF-LIST: số chưa đọc; mở khóa: huy hiệu chuông ở đầu trang
 featureAvailableProvider  # WP-15 SCR-PRIV-KILLSWITCH: cờ tắt tính năng từ xa; mở khóa: cờ từ xa thật
 reminderAutoSyncProvider  # WP-11 SCR-NOTIF-REMINDER: tự đồng bộ lịch nhắc khi sự kiện đổi; mở khóa: bộ hẹn nhắc thật khả dụng
 notesPrefsProvider  # WP-15 SCR-SET-NOTES: tùy chọn ghi chú theo phạm vi; mở khóa: màn danh sách đọc tùy chọn này
