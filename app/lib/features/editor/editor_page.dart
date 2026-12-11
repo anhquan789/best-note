@@ -18,6 +18,7 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/editor_providers.dart';
+import '../../data/providers/last_note_providers.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/settings/notes_prefs.dart' show autoChecklistOf;
 import '../../data/providers/sync_providers.dart';
@@ -136,6 +137,14 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       n.dispose();
     }
     super.dispose();
+  }
+
+  /// Ghi nhớ ghi chú vừa sửa cho "Mở lại ghi chú đang sửa dở" (chỉ mã, một lần cho mỗi lần mở màn).
+  bool _markedEdited = false;
+  void _markEdited(String noteId) {
+    if (_markedEdited || noteId.isEmpty) return;
+    _markedEdited = true;
+    ref.read(lastEditedNoteProvider.notifier).set(noteId);
   }
 
   TextEditingController _ctrlFor(DocBlock b) {
@@ -483,6 +492,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         } else {
           notifier.setText(b.id, v, composing: composing);
         }
+        _markEdited(doc.id);
       },
       onToggle: () {
         ref.read(hapticsProvider).select();
@@ -506,7 +516,10 @@ class _EditorPageState extends ConsumerState<EditorPage> {
           readOnly: !canEdit,
           maxLines: null,
           textCapitalization: TextCapitalization.sentences,
-          onChanged: notifier.setTitle,
+          onChanged: (v) {
+            notifier.setTitle(v);
+            _markEdited(doc.id);
+          },
           style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2, ls: -.4),
           decoration: InputDecoration.collapsed(hintText: context.l10n.edPageTitleHint, hintStyle: ts(t.ink3, AppTokens.tDisplay, w: FontWeight.w800, h: 1.2, ls: -.4)),
         ),
