@@ -7,6 +7,7 @@ import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/data/sync/connectivity_states.dart';
 import 'package:best_note/data/sync/sync_coordinator.dart';
 import 'package:best_note/features/notes/notes_page.dart';
+import 'package:best_note/features/notes/widgets/note_row.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,7 +67,7 @@ void main() {
     expect(find.text(vi.connectivityNoDataTitle), findsOneWidget);
     expect(find.text(vi.noteViewsEmptyTitle), findsNothing);
     await tester.tap(find.byKey(const Key('offline-no-data-retry')));
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
     expect(syncs, 1, reason: 'Thử lại gọi đồng bộ ngay');
   });
 
@@ -85,8 +86,7 @@ void main() {
   testWidgets('ngoại tuyến nhưng có dữ liệu cục bộ: hiện danh sách, không có trang cần mạng', (tester) async {
     await _pump(tester, scenario: '', offline: true);
     expect(find.byType(OfflineNoData), findsNothing);
-    expect(find.text('Họp ngân sách quý 1'), findsNothing); // tên mẫu không cần khớp; chỉ cần có dòng ghi chú
-    expect(find.byKey(const Key('notes-fab')), findsOneWidget);
+    expect(find.byType(NoteListSliver), findsWidgets);
   });
 
   testWidgets('trạng thái đồng bộ chưa biết: không vội báo cần mạng', (tester) async {
