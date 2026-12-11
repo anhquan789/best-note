@@ -21,7 +21,6 @@ planReminders  # WP-11 SCR-NOTIF-REMINDER: kế hoạch nhắc nhiều sự ki�
 findOwnershipIssue  # WP-13 SCR-WS-TRANSFER-CONFIRM: bất biến một chủ sở hữu; mở khóa: kho thành viên thật kiểm bất biến
 applyLeave  # WP-13 SCR-WS-LEAVE: áp dụng rời không gian; mở khóa: kho thành viên thật
 checkRemoveMember  # WP-13 SCR-WS-MEMBER-DETAIL: quyền xóa thành viên; mở khóa: nối nút Xóa thành viên vào kiểm tra này
-effectiveSwipe  # WP-15 SCR-SET-GESTURES: hành động vuốt thực tế; mở khóa: danh sách ghi chú đọc cài đặt vuốt
 shouldOfferSetup  # WP-15 SCR-SET-SETUP: gợi ý thiết lập lần đầu; mở khóa: luồng sau đăng nhập gọi gợi ý
 shortcutFor  # WP-15 SCR-SET-SHORTCUTS: tra phím tắt; mở khóa: bàn phím ngoài / iPad
 loadPhase  # WP-12 SCR-SYNC-LOADING: pha tải của màn mở app; mở khóa: màn mở app đọc pha thật

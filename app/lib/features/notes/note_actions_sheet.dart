@@ -15,6 +15,7 @@ import '../../data/providers/notes_providers.dart';
 import '../../data/providers/tags_providers.dart';
 import '../../data/providers/trash_providers.dart';
 import '../../data/repositories/note_actions_repository.dart';
+import '../../data/settings/gesture_prefs.dart' show SwipeAction;
 import '../../l10n/l10n.dart';
 
 enum _Act { pin, folder, tag, style, duplicate, delete }
@@ -22,14 +23,33 @@ enum _Act { pin, folder, tag, style, duplicate, delete }
 /// SCR-NOTE-ACTIONS (Gói WP-01) — bảng thao tác một ghi chú: ghim (riêng bạn, tối đa 5), chuyển thư mục, gắn thẻ, nhân đôi, xóa vào thùng rác.
 /// Quyền: ghim ai cũng dùng được; phần còn lại cần quyền sửa (bị khóa kèm giải thích cho người xem/bình luận).
 Future<void> showNoteActionsSheet(BuildContext context, WidgetRef ref, NoteItem note) async {
-  final l10n = context.l10n;
-  final messenger = ScaffoldMessenger.of(context);
   final perms = NoteActionPermissions(ref.read(currentRoleProvider));
   final folders = ref.read(foldersProvider).asData?.value ?? const <Folder>[];
   final folderName = folders.where((f) => f.id == note.folderId).firstOrNull?.name ?? '';
   final tags = ref.read(tagsProvider).asData?.value ?? const <Tag>[];
+  final messenger = ScaffoldMessenger.of(context);
   final act = await showEventSheet<_Act>(context, (_) => _ActionsSheet(note: note, perms: perms, folderName: folderName, tagNames: [for (final t in tags) if (note.tagIds.contains(t.id)) t.name]));
   if (act == null || !context.mounted) return;
+  await _perform(context, ref, note, act, messenger);
+}
+
+/// Vuốt dòng ghi chú (SCR-SET-GESTURES): cùng việc với mục tương ứng trong bảng thao tác (cùng thông báo, cùng Hoàn tác).
+/// Người gọi đã lọc theo vai trò bằng `effectiveSwipe`; [SwipeAction.none] không làm gì.
+Future<void> runSwipeAction(BuildContext context, WidgetRef ref, NoteItem note, SwipeAction a) async {
+  final act = switch (a) {
+    SwipeAction.trash => _Act.delete,
+    SwipeAction.pin => _Act.pin,
+    SwipeAction.move => _Act.folder,
+    SwipeAction.none => null,
+  };
+  if (act == null) return;
+  await _perform(context, ref, note, act, ScaffoldMessenger.of(context));
+}
+
+Future<void> _perform(BuildContext context, WidgetRef ref, NoteItem note, _Act act, ScaffoldMessengerState messenger) async {
+  final l10n = context.l10n;
+  final folders = ref.read(foldersProvider).asData?.value ?? const <Folder>[];
+  final tags = ref.read(tagsProvider).asData?.value ?? const <Tag>[];
   void toast(String m, {SnackBarAction? action}) => messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(m), action: action));
@@ -62,15 +82,14 @@ Future<void> showNoteActionsSheet(BuildContext context, WidgetRef ref, NoteItem 
     case _Act.style:
       context.push('/notes/style/${note.id}');
     case _Act.duplicate:
-      await run(() => repo.duplicate(note.id), context.l10n.noteActToastDuplicated);
+      await run(() => repo.duplicate(note.id), l10n.noteActToastDuplicated);
     case _Act.delete:
       await run(
         () => repo.trash(note.id),
-        context.l10n.noteActToastTrashed,
+        l10n.noteActToastTrashed,
         action: SnackBarAction(
-          label: context.l10n.noteActUndo,
+          label: l10n.noteActUndo,
           onPressed: () async {
-            final l10n = context.l10n;
             try {
               await ref.read(trashRepositoryProvider).restore(note.id);
               ref.invalidate(notesProvider);
