@@ -3472,5 +3472,7 @@
   "crashBlockRetry": "もう一度試す",
   "crashBlockHome": "ノートに戻る",
   "exportEstimateLabel": "推定サイズ",
-  "exportEstimateNone": "未選択"
+  "exportEstimateNone": "未選択",
+  "unreadBadgeLabel": "未読{count}件",
+  "unreadElsewhereLabel": "他のワークスペースに未読{count}件"
 }

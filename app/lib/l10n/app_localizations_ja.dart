@@ -11202,4 +11202,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get exportEstimateNone => '未選択';
+
+  @override
+  String unreadBadgeLabel(int count) {
+    return '未読$count件';
+  }
+
+  @override
+  String unreadElsewhereLabel(int count) {
+    return '他のワークスペースに未読$count件';
+  }
 }

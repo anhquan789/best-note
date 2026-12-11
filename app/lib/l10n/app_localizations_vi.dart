@@ -11650,4 +11650,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get exportEstimateNone => 'Chưa chọn gì';
+
+  @override
+  String unreadBadgeLabel(int count) {
+    return '$count chưa đọc';
+  }
+
+  @override
+  String unreadElsewhereLabel(int count) {
+    return '$count chưa đọc ở không gian khác';
+  }
 }

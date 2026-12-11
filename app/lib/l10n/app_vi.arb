@@ -5782,5 +5782,9 @@
   "crashBlockRetry": "Thử lại",
   "crashBlockHome": "Về Ghi chú",
   "exportEstimateLabel": "Dung lượng ước tính",
-  "exportEstimateNone": "Chưa chọn gì"
+  "exportEstimateNone": "Chưa chọn gì",
+  "unreadBadgeLabel": "{count} chưa đọc",
+  "@unreadBadgeLabel": {"placeholders": {"count": {"type": "int"}}},
+  "unreadElsewhereLabel": "{count} chưa đọc ở không gian khác",
+  "@unreadElsewhereLabel": {"placeholders": {"count": {"type": "int"}}}
 }

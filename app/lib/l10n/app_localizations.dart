@@ -20947,6 +20947,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa chọn gì'**
   String get exportEstimateNone;
+
+  /// No description provided for @unreadBadgeLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} chưa đọc'**
+  String unreadBadgeLabel(int count);
+
+  /// No description provided for @unreadElsewhereLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} chưa đọc ở không gian khác'**
+  String unreadElsewhereLabel(int count);
 }
 
 class _AppLocalizationsDelegate

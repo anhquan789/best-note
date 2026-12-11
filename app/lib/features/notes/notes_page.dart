@@ -27,6 +27,8 @@ import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
 import '../../data/providers/notes_providers.dart';
 import 'note_actions_sheet.dart';
+import '../../data/providers/inbox_providers.dart';
+import '../../data/workspace/workspace_policy.dart' show totalUnreadElsewhere;
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
 import '../../l10n/l10n.dart';
@@ -175,6 +177,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                   workspaceInitial: ws?.initial ?? 'H',
                   workspaceColor: context.tokens.eventColors[(ws?.colorIndex ?? 0) % context.tokens.eventColors.length],
                   onWorkspaceTap: () => showWorkspaceSwitcher(context),
+                  unread: ref.watch(inboxUnreadProvider),
+                  unreadElsewhere: totalUnreadElsewhere(ref.watch(workspacesProvider).asData?.value ?? const [], ref.watch(currentWorkspaceIdProvider)),
                 ),
                 ConnectivityBanner(kind: bannerKind(offline: offline, syncing: syncing), onDetails: () => context.push('/notes/sync')),
                 Expanded(

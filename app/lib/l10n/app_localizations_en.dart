@@ -12070,4 +12070,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportEstimateNone => 'Nothing selected';
+
+  @override
+  String unreadBadgeLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread',
+      one: '1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unreadElsewhereLabel(int count) {
+    return '$count unread in other workspaces';
+  }
 }
