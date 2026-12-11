@@ -106,12 +106,15 @@ void main() {
     h.dispose();
   });
 
-  testWidgets('đổi cài đặt khi màn đang mở (chưa tự chọn): mặc định mới được dùng; đặt lại cài đặt thì về không có', (tester) async {
+  testWidgets('đổi cài đặt khi màn đang mở (chưa tự chọn): mặc định mới được dùng', (tester) async {
     final c = await _pump(tester, defaultFolder: 'f3');
     c.read(scopedSettingsProvider.notifier).set(defNotesFolder, 'f2');
     await tester.pump();
     await _blank(tester);
     expect(find.text('EDITOR start=blank&folder=f2'), findsOneWidget);
+  });
+
+  testWidgets('đặt lại cài đặt Ghi chú khi màn đang mở: về không có thư mục mặc định', (tester) async {
     final c2 = await _pump(tester, defaultFolder: 'f3');
     c2.read(scopedSettingsProvider.notifier).resetNotes();
     await tester.pump();
