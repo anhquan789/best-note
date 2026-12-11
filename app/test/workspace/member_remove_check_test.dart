@@ -1,4 +1,4 @@
-import 'dart:ui' show SemanticsFlag;
+import 'dart:ui' show Tristate;
 import 'package:best_note/l10n/error_l10n.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
@@ -69,7 +69,7 @@ void main() {
     await _pump(tester, id: 'u2', role: WorkspaceRole.admin);
     expect(find.byKey(_enabled), findsNothing);
     expect(find.byKey(_locked), findsOneWidget);
-    expect(find.descendant(of: find.byKey(_reason), matching: find.text(_reasonText('vi', ErrCode.ruleNoPermRemoveThis))), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(_reason)).data, _reasonText('vi', ErrCode.ruleNoPermRemoveThis));
   });
 
   for (final r in [WorkspaceRole.editor, WorkspaceRole.commenter, WorkspaceRole.viewer]) {
@@ -92,7 +92,7 @@ void main() {
     final reason = _reasonText('vi', ErrCode.ruleNoPermRemoveThis);
     expect(find.bySemanticsLabel(RegExp(RegExp.escape(reason))), findsWidgets);
     final node = tester.getSemantics(find.byKey(_locked));
-    expect(node.hasFlag(SemanticsFlag.hasEnabledState) && !node.hasFlag(SemanticsFlag.isEnabled), isTrue);
+    expect(node.flagsCollection.isEnabled, Tristate.isFalse);
     h.dispose();
   });
 
