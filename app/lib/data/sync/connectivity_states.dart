@@ -51,3 +51,7 @@ LoadPhase loadPhase({required bool hasCache, required bool loading, required boo
 enum BannerKind { none, offline, updating }
 
 BannerKind bannerKind({required bool offline, required bool syncing}) => offline ? BannerKind.offline : (syncing ? BannerKind.updating : BannerKind.none);
+
+/// Trang "chưa có dữ liệu, cần mạng" (SCR-SYNC-OFFLINE): ngoại tuyến, máy chưa có ghi chú nào và chưa từng đồng bộ (mở app lần đầu).
+/// Đã từng đồng bộ mà vẫn rỗng là rỗng thật; còn dữ liệu cục bộ thì hiện danh sách như thường.
+bool showOfflineNoData({required bool offline, required int noteCount, required DateTime? lastSyncedAt}) => offline && noteCount == 0 && lastSyncedAt == null;
