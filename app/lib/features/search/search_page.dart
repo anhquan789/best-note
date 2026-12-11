@@ -250,6 +250,8 @@ class _Tabs extends StatelessWidget {
             button: true,
             selected: on,
             label: label,
+            onTap: tap,
+            excludeSemantics: true,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: tap,
@@ -280,6 +282,8 @@ class _Filters extends StatelessWidget {
           button: true,
           selected: on,
           label: label,
+          onTap: tap,
+          excludeSemantics: true,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: tap,
