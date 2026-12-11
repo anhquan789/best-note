@@ -11907,6 +11907,24 @@ abstract class AppLocalizations {
   /// **'Đang tải dữ liệu lần đầu…'**
   String get connectivityFirstLaunchCaption;
 
+  /// No description provided for @loadPhaseUpdating.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang cập nhật dữ liệu…'**
+  String get loadPhaseUpdating;
+
+  /// No description provided for @loadPhaseCachedOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang dùng dữ liệu đã lưu trên máy'**
+  String get loadPhaseCachedOffline;
+
+  /// No description provided for @loadPhaseDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã tải xong'**
+  String get loadPhaseDone;
+
   /// No description provided for @connectivityFirstLaunchText.
   ///
   /// In vi, this message translates to:

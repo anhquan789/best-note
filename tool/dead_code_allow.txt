@@ -22,7 +22,6 @@ findOwnershipIssue  # WP-13 SCR-WS-TRANSFER-CONFIRM: bất biến một chủ s�
 applyLeave  # WP-13 SCR-WS-LEAVE: áp dụng rời không gian; mở khóa: kho thành viên thật
 shouldOfferSetup  # WP-15 SCR-SET-SETUP: gợi ý thiết lập lần đầu; mở khóa: luồng sau đăng nhập gọi gợi ý
 shortcutFor  # WP-15 SCR-SET-SHORTCUTS: tra phím tắt; mở khóa: bàn phím ngoài / iPad
-loadPhase  # WP-12 SCR-SYNC-LOADING: pha tải của màn mở app; mở khóa: màn mở app đọc pha thật
 purgeDue  # WP-13 SCR-WS-DELETE: đến hạn xóa thật; mở khóa: máy chủ/tác vụ xóa không gian thật
 holdProgress  # WP-13 SCR-WS-DELETE: tiến độ giữ nút; mở khóa: nút giữ để xóa dùng tiến độ này
 holdCompleted  # WP-13 SCR-WS-DELETE: hoàn tất giữ nút; mở khóa: như trên

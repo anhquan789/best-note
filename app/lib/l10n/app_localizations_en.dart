@@ -6767,6 +6767,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Loading data for the first time…';
 
   @override
+  String get loadPhaseUpdating => 'Updating data…';
+
+  @override
+  String get loadPhaseCachedOffline => 'Showing data saved on this device';
+
+  @override
+  String get loadPhaseDone => 'Finished loading';
+
+  @override
   String get connectivityFirstLaunchText =>
       'It needs to download once. Next time, saved data shows right away and the network updates it later.';
 

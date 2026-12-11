@@ -16,6 +16,7 @@ import '../../data/providers/workspace_admin_providers.dart';
 import '../../core/widgets/workspace_switcher_sheet.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/connectivity_states.dart';
+import '../../core/widgets/load_phase.dart';
 import '../../core/widgets/offline_no_data.dart';
 import '../../data/sync/sync_coordinator.dart' show SyncMode;
 import '../../core/widgets/app_widgets.dart';
@@ -124,10 +125,13 @@ class _NotesPageState extends ConsumerState<_NotesView> {
     final pins = items.where((n) => n.pinned).toList();
     final rest = items.where((n) => !n.pinned).toList();
 
+    // Pha tải thật: lần đầu, đang cập nhật dữ liệu đã lưu, dùng dữ liệu đã lưu khi ngoại tuyến, xong, lỗi.
+    final phase = loadPhase(hasCache: notes.hasValue, loading: notes.isLoading, offline: offline, error: notes.hasError);
+
     // Trạng thái không phải danh sách (đang tải, lỗi, trống, không có kết quả) là một khối; còn lại là danh sách dựng lười.
     final Widget? stateBody = notes.when(
       skipLoadingOnRefresh: false,
-      loading: () => const AppOpenSkeleton(), // lần đầu (chưa có dữ liệu trên máy): khung xương, chờ lâu thì giải thích
+      loading: () => AppOpenSkeleton(phase: phase), // lần đầu (chưa có dữ liệu trên máy): khung xương, chờ lâu thì giải thích; tải lại khi đã có dữ liệu: "đang cập nhật"
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: context.l10n.noteViewsErrorTitle,
@@ -188,6 +192,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
           children: [
             Column(
               children: [
+                LoadPhaseAnnouncer(phase: phase),
                 NotesAppBar(
                   workspaceName: ws?.name ?? 'Studio Hoa Mai',
                   workspaceInitial: ws?.initial ?? 'H',
