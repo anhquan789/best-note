@@ -1,5 +1,8 @@
+import 'package:best_note/bootstrap.dart';
 import 'dart:convert';
 
+import 'package:best_note/core/router/app_router.dart';
+import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/setup_offer.dart';
@@ -17,7 +20,17 @@ import '../support/test_fonts.dart';
 final vi = lookupAppLocalizations(const Locale('vi'));
 
 /// Q81: gợi ý mở SCR-SET-SETUP một lần sau đăng nhập lần đầu; bỏ qua hoặc xong thì không gợi ý lại.
-Future<void> _open(WidgetTester tester, SharedPreferences prefs, {String lang = 'vi', bool dark = false, double scale = 1}) async {
+class _Session extends SessionNotifier {
+  _Session(this.fresh);
+  final bool fresh;
+  @override
+  SessionState build() {
+    signedInThisRun = fresh;
+    return const SessionState(signedIn: true, consented: true, workspaceChosen: true);
+  }
+}
+
+Future<void> _open(WidgetTester tester, SharedPreferences prefs, {String lang = 'vi', bool dark = false, double scale = 1, bool fresh = true}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final router = GoRouter(routes: [
@@ -27,7 +40,7 @@ Future<void> _open(WidgetTester tester, SharedPreferences prefs, {String lang = 
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
     key: UniqueKey(),
-    overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    overrides: [sharedPreferencesProvider.overrideWithValue(prefs), sessionProvider.overrideWith(() => _Session(fresh))],
     child: MaterialApp.router(
       routerConfig: router,
       theme: buildTheme(dark ? Brightness.dark : Brightness.light),
@@ -98,8 +111,14 @@ void main() {
     await _open(tester, p);
     await tester.tapAt(const Offset(200, 40));
     await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
     expect(find.byKey(const Key('setup-offer')), findsNothing);
     await _open(tester, p);
+    expect(find.byKey(const Key('setup-offer')), findsNothing);
+  });
+
+  testWidgets('không phải vừa đăng nhập (khôi phục phiên, kiểm thử các màn khác): không gợi ý', (tester) async {
+    await _open(tester, await _prefs(), fresh: false);
     expect(find.byKey(const Key('setup-offer')), findsNothing);
   });
 
@@ -129,5 +148,21 @@ void main() {
     await _open(tester, await _prefs(), dark: true, scale: 2);
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('setup-offer')), findsOneWidget);
+  });
+
+  testWidgets('trong ứng dụng thật: vừa đăng nhập xong vào Ghi chú thì được gợi ý; chọn Thiết lập ngay mở /settings/setup', (tester) async {
+    tester.view.physicalSize = const Size(402, 874);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final p = await _prefs();
+    await tester.pumpWidget(ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(p), sessionProvider.overrideWith(() => _Session(true))], child: const BestNoteApp()));
+    await tester.pump(const Duration(seconds: 1));
+    ProviderScope.containerOf(tester.element(find.byType(BestNoteApp))).read(routerProvider).go('/notes');
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    expect(find.byKey(const Key('setup-offer')), findsOneWidget);
+    await _tap(tester, 'setup-offer-start');
+    expect(find.text(vi.settingsM2SetupTitle), findsWidgets);
   });
 }
