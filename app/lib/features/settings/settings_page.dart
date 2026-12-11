@@ -104,6 +104,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           button: true,
           toggled: on ? true : null,
           label: label,
+          onTap: onTap,
+          excludeSemantics: true,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onTap,

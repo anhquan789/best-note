@@ -58,10 +58,13 @@ class PillButton extends StatelessWidget {
       ),
       ),
     );
+    // Nhãn khai ở đây và Text bên trong cùng chữ: loại cây con khỏi Semantics để trình đọc không đọc hai lần.
     return Semantics(
       button: true,
       enabled: !disabled,
       label: label,
+      onTap: disabled ? null : onTap,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,

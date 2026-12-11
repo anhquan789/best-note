@@ -136,6 +136,8 @@ class _NavItem extends StatelessWidget {
       button: true,
       selected: active,
       label: label,
+      onTap: onTap,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,

@@ -105,11 +105,13 @@ class CalendarTitleRow extends StatelessWidget {
     final today = Semantics(
       button: true,
       label: context.l10n.dayToday,
+      onTap: onToday,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onToday,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppTokens.touch),
+          constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
           child: Center(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
@@ -166,6 +168,8 @@ class CalendarSwitch extends StatelessWidget {
               button: true,
               selected: i == active,
               label: labels[i],
+              onTap: () => onSelect(i),
+              excludeSemantics: true,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => onSelect(i),
