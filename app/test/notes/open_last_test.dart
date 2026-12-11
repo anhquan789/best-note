@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:best_note/bootstrap.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/router/app_router.dart';
@@ -16,6 +18,7 @@ import 'package:best_note/data/providers/last_note_providers.dart';
 import 'package:best_note/data/providers/notes_providers.dart';
 import 'package:best_note/data/providers/scoped_settings_providers.dart';
 import 'package:best_note/data/settings/notes_prefs.dart';
+import 'package:best_note/data/settings/setting_scopes.dart';
 import 'package:best_note/features/editor/editor_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,10 +39,11 @@ class _Session extends SessionNotifier {
 }
 
 /// Q90: "Mở lại ghi chú đang sửa dở" (SCR-SET-NOTES `openLast`): bật thì mở app quay lại ghi chú sửa gần nhất.
-Future<String> _firstNoteId() async => (await const FakeNotesRepository().loadNotes()).notes.first.id;
+/// Mã một ghi chú có trong dữ liệu mẫu (không đọc kho giả ở đây: nó dùng hẹn giờ thật nên không chạy được trong vùng giả lập thời gian của testWidgets).
+Future<String> _firstNoteId() async => 'n3';
 
 Future<(ProviderContainer, GoRouter)> _pumpHost(WidgetTester tester, {bool openLast = true, String? last, ProviderContainer? reuse}) async {
-  SharedPreferences.setMockInitialValues({if (last != null) 'pref.lastEditedNote': last});
+  SharedPreferences.setMockInitialValues({'pref.lastEditedNote': ?last});
   final p = await SharedPreferences.getInstance();
   final c = reuse ?? ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(p), notesRepositoryProvider.overrideWithValue(const FakeNotesRepository())]);
   if (reuse == null) addTearDown(c.dispose);
@@ -130,12 +134,12 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final id = await _firstNoteId();
-    SharedPreferences.setMockInitialValues({'pref.lastEditedNote': id});
+    // Cài đặt phải có sẵn lúc mở app (bật sau khi đã vào app thì không nhảy).
+    SharedPreferences.setMockInitialValues({'pref.lastEditedNote': id, 'pref.scoped': jsonEncode(const ScopedValues().set(defNotesOpenLast, true).toJson())});
     final p = await SharedPreferences.getInstance();
     final prefsContainerOverrides = [sharedPreferencesProvider.overrideWithValue(p), sessionProvider.overrideWith(_Session.new), currentRoleProvider.overrideWith(_Role.new)];
     await tester.pumpWidget(ProviderScope(overrides: prefsContainerOverrides, child: const BestNoteApp()));
     final c = ProviderScope.containerOf(tester.element(find.byType(BestNoteApp)));
-    c.read(scopedSettingsProvider.notifier).set(defNotesOpenLast, true);
     c.read(routerProvider).go('/notes');
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 400));
