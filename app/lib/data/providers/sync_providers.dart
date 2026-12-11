@@ -19,6 +19,7 @@ import '../sync/sync_engine.dart';
 import '../sync/timer_scheduler.dart';
 import '../sync/unconfigured_gateway.dart';
 import '../sync/sync_policy.dart';
+import 'analytics_providers.dart';
 import 'database_providers.dart';
 import 'sync_settings_providers.dart';
 
@@ -66,6 +67,7 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
     scheduler: ref.watch(syncSchedulerProvider),
     online: !ref.read(offlineProvider),
     gate: () => decideSync(ref.read(syncSettingsProvider), ref.read(networkKindProvider), PayloadKind.text, now: now()),
+    onFinished: (ok) => ref.read(analyticsSinkProvider).log('sync_finished', {'result': ok ? 'ok' : 'error'}),
   );
   ref.listen(offlineProvider, (_, offline) => coordinator.onConnectivity(!offline));
   // Chính sách hoặc loại mạng đổi: cho bộ điều phối cân lại; tạm dừng thì hẹn giờ chạy lại đúng lúc hết hạn.

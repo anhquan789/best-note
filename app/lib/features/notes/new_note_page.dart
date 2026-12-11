@@ -9,6 +9,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_template.dart';
+import '../../data/providers/analytics_providers.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/providers/templates_providers.dart';
@@ -39,6 +40,8 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
   }
 
   void _start({required String kind, String? template, required String folder}) {
+    // Đo lường: chỉ mã nguồn cố định (blank/checklist/template), không có nội dung.
+    ref.read(analyticsSinkProvider).log('note_created', {'source': kind});
     final q = {'start': kind, if (folder.isNotEmpty) 'folder': folder, 'tpl': ?template};
     context.pushReplacement(Uri(path: '/notes/editor', queryParameters: q).toString());
   }

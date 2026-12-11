@@ -29,11 +29,14 @@ class SyncStatus {
 /// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
   // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate}) : _online = online, _gate = gate ?? (() => SyncGate.allow);
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished}) : _online = online, _gate = gate ?? (() => SyncGate.allow);
   final SyncEngine engine;
   final AppDatabase db;
   final DateTime Function() now;
   final SyncScheduler scheduler;
+
+  /// Gọi khi một lượt đồng bộ kết thúc (còn trực tuyến): true = xong không lỗi, false = lỗi/mất mạng giữa chừng. Dùng cho đo lường.
+  final void Function(bool ok)? onFinished;
   final Duration debounce;
   /// Chính sách đồng bộ hiện hành (chỉ Wi-Fi, tiết kiệm dữ liệu, tạm dừng...). Chặn thì thay đổi vẫn nằm trong hàng đợi, chờ tới khi được phép.
   final SyncGate Function() _gate;
@@ -149,6 +152,7 @@ class SyncCoordinator {
       }
     } while (_again && _online && !_disposed && !failed);
     if (_disposed) return report;
+    if (_online) onFinished?.call(!failed);
     final c = await db.outbox.counts();
     final mode = !_online
         ? SyncMode.offline

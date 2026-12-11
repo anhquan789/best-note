@@ -11,6 +11,7 @@ import '../../core/utils/ids.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
+import '../../data/providers/analytics_providers.dart';
 import '../../data/providers/editor_providers.dart';
 import 'quick_note_logic.dart';
 import '../../l10n/l10n.dart';
@@ -99,6 +100,7 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> {
     setState(() => _busy = true);
     try {
       final doc = await ref.read(noteDocumentsRepositoryProvider).create(quickDocument(text, newUuid));
+      ref.read(analyticsSinkProvider).log('note_created', {'source': 'quick'});
       _debounce?.cancel();
       await _store(null);
       if (!mounted) return;

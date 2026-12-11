@@ -13,6 +13,7 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note.dart';
 import '../../data/models/tag.dart';
+import '../../data/providers/analytics_providers.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
@@ -41,6 +42,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   @override
   void initState() {
     super.initState();
+    ref.read(analyticsSinkProvider).log('feature_used', {'feature': 'search'});
     _ctrl.addListener(() => setState(() {}));
   }
 

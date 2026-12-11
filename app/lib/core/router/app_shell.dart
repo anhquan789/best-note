@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/providers/analytics_providers.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/settings/layout_class.dart';
 import '../../l10n/l10n.dart';
@@ -55,8 +56,10 @@ class AppShell extends ConsumerWidget {
       onTap: () {
         final branch = _branch[id];
         if (branch == null) {
+          ref.read(analyticsSinkProvider).log('screen_view', {'screen': id});
           context.push('/notifications');
         } else {
+          if (branch != shell.currentIndex) ref.read(analyticsSinkProvider).log('screen_view', {'screen': id});
           shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
         }
       },
