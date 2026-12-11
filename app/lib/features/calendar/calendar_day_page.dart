@@ -156,6 +156,7 @@ class _DayViewState extends ConsumerState<_DayView> {
             if (state == null) ...[
               CalendarSwitch(active: 0, onSelect: _onSwitch),
               CalendarTitleRow(
+                onNewEvent: canEdit ? () => showQuickEvent(context, day: _selected) : null,
                 title: labels.dayLabel(_selected),
                 calm: sameDay(_selected, _today),
                 onPrev: () => _shift(-1),

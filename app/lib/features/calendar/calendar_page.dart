@@ -182,6 +182,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
             if (state == null) ...[
               CalendarSwitch(active: 2, onSelect: _onSwitch),
               CalendarTitleRow(
+                onNewEvent: canEdit ? () => showQuickEvent(context, day: _selected) : null,
                 title: labels.monthTitle(_month),
                 calm: sameDay(_selected, _today) && _month.year == _today.year && _month.month == _today.month,
                 onPrev: () => _go(_pages.page!.round() - 1),

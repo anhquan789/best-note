@@ -254,6 +254,7 @@ class _ListViewState extends ConsumerState<_ListView> {
             if (state == null) ...[
               CalendarSwitch(active: 3, onSelect: _onSwitch),
               CalendarTitleRow(
+                onNewEvent: canEdit ? () => showQuickEvent(context, day: _selected) : null,
                 title: labels.monthTitle(topDay),
                 calm: false,
                 showArrows: false,

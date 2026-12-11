@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_shortcuts.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../l10n/l10n.dart';
 
@@ -85,10 +86,13 @@ class CalendarOfflineBanner extends StatelessWidget {
 }
 
 class CalendarTitleRow extends StatelessWidget {
-  const CalendarTitleRow({super.key, required this.title, required this.calm, required this.onPrev, required this.onNext, required this.onToday, this.showArrows = true});
+  const CalendarTitleRow({super.key, required this.title, required this.calm, required this.onPrev, required this.onNext, required this.onToday, this.showArrows = true, this.onNewEvent});
   final String title;
   final bool calm;
   final VoidCallback onPrev, onNext, onToday;
+
+  /// Phím tắt ⌘⇧E: tạo sự kiện ở ngày đang chọn (null = không có quyền sửa).
+  final VoidCallback? onNewEvent;
 
   /// Danh sách cuộn liên tục nên không có nút tháng trước/sau (chỉ "Hôm nay").
   final bool showArrows;
@@ -124,7 +128,9 @@ class CalendarTitleRow extends StatelessWidget {
     );
     final nav = Row(mainAxisSize: MainAxisSize.min, children: [if (showArrows) ...[navBtn('chevron_l', context.l10n.calPrevMonth, onPrev), navBtn('chevron_r', context.l10n.calNextMonth, onNext)], today]);
     final titleText = Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: titleStyle);
-    return Padding(
+    return ScreenShortcuts(
+      handlers: {'today': onToday, 'prev': onPrev, 'next': onNext, 'newEvent': ?onNewEvent},
+      child: Padding(
       padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s2, 0),
       // Như prototype (flex-wrap): tiêu đề dài thì nút điều hướng xuống dòng dưới thay vì cắt chữ.
       child: LayoutBuilder(builder: (context, c) {
@@ -140,6 +146,7 @@ class CalendarTitleRow extends StatelessWidget {
           Align(alignment: Alignment.centerRight, child: nav),
         ]);
       }),
+      ),
     );
   }
 }
@@ -155,7 +162,9 @@ class CalendarSwitch extends StatelessWidget {
     final l = context.l10n;
     final labels = [l.calViewDay, l.calViewWeek, l.calViewMonth, l.calViewList];
     // Thanh chuyển có 4 nút nên chữ không phóng quá 1.3 lần (như lưới tháng); vùng chạm vẫn ≥ 44.
-    return MediaQuery.withClampedTextScaling(
+    return ScreenShortcuts(
+      handlers: {'viewDay': () => onSelect(0), 'viewWeek': () => onSelect(1), 'viewMonth': () => onSelect(2)},
+      child: MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
       child: Container(
       margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
@@ -184,6 +193,6 @@ class CalendarSwitch extends StatelessWidget {
             ),
           ),
       ]),
-    ));
+    )));
   }
 }
