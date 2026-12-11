@@ -178,6 +178,8 @@ class _Pick extends StatelessWidget {
       button: true,
       selected: selected,
       label: label,
+      onTap: onTap,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -243,6 +245,8 @@ class _WideCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: title,
+      onTap: onTap,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -276,6 +280,8 @@ class _TplChip extends StatelessWidget {
     return Semantics(
       button: true,
       label: text,
+      onTap: onTap,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
