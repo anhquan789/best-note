@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'data/providers/privacy_center_providers.dart';
 import 'package:flutter/material.dart';
 import 'core/widgets/a11y_scope.dart';
+import 'core/widgets/app_shortcuts.dart';
 import 'core/widgets/app_lock_gate.dart';
 import 'core/widgets/text_scale_scope.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -76,7 +77,7 @@ class BestNoteApp extends ConsumerWidget {
       locale: ref.watch(effectiveLocaleProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-      builder: (context, child) => A11yScope(child: TextScaleScope(child: AppLockGate(child: child ?? const SizedBox.shrink()))),
+      builder: (context, child) => AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: child ?? const SizedBox.shrink())))),
       routerConfig: ref.watch(routerProvider),
     );
   }

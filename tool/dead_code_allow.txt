@@ -19,7 +19,6 @@ canSendAnalytics  # WP-15 SCR-PRIV-CONSENT: điều kiện gửi đo lường; m
 planReminders  # WP-11 SCR-NOTIF-REMINDER: kế hoạch nhắc nhiều sự kiện, cắt theo giới hạn hệ điều hành; mở khóa: bộ hẹn nhắc nối nhiều sự kiện
 findOwnershipIssue  # WP-13 SCR-WS-TRANSFER-CONFIRM: bất biến một chủ sở hữu; mở khóa: kho thành viên thật kiểm bất biến
 applyLeave  # WP-13 SCR-WS-LEAVE: áp dụng rời không gian; mở khóa: kho thành viên thật
-shortcutFor  # WP-15 SCR-SET-SHORTCUTS: tra phím tắt; mở khóa: bàn phím ngoài / iPad
 purgeDue  # WP-13 SCR-WS-DELETE: đến hạn xóa thật; mở khóa: máy chủ/tác vụ xóa không gian thật
 featureAvailableProvider  # WP-15 SCR-PRIV-KILLSWITCH: cờ tắt tính năng từ xa; mở khóa: cờ từ xa thật
 reminderAutoSyncProvider  # WP-11 SCR-NOTIF-REMINDER: tự đồng bộ lịch nhắc khi sự kiện đổi; mở khóa: bộ hẹn nhắc thật khả dụng
