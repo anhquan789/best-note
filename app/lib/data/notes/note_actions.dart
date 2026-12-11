@@ -33,12 +33,13 @@ NoteRecord duplicateNote(NoteRecord src, {required String Function() newId, requ
   );
 }
 
-/// Hành động khả dụng theo vai trò và trạng thái. Ghi chú còn hoạt động: sửa được (ghim, chuyển thư mục, gắn thẻ, nhân đôi, xóa vào thùng rác, chia sẻ)
-/// từ Người chỉnh sửa; ai cũng xuất được. Trong thùng rác: khôi phục từ Người chỉnh sửa, xóa vĩnh viễn từ Quản trị viên.
+/// Hành động khả dụng theo vai trò và trạng thái. Ghi chú còn hoạt động: sửa được (chuyển thư mục, gắn thẻ, nhân đôi, xóa vào thùng rác, chia sẻ)
+/// từ Người chỉnh sửa; ghim (riêng của mỗi người) và xuất thì ai cũng dùng được. Trong thùng rác: khôi phục từ Người chỉnh sửa, xóa vĩnh viễn từ Quản trị viên.
 Set<NoteAction> availableNoteActions(WorkspaceRole role, {required bool trashed}) {
   if (trashed) return {if (role.canEdit) NoteAction.restore, if (role.canAdmin) NoteAction.purge};
   return {
     NoteAction.export,
-    if (role.canEdit) ...{NoteAction.pin, NoteAction.moveToFolder, NoteAction.editTags, NoteAction.duplicate, NoteAction.trash, NoteAction.share},
+    NoteAction.pin,
+    if (role.canEdit) ...{NoteAction.moveToFolder, NoteAction.editTags, NoteAction.duplicate, NoteAction.trash, NoteAction.share},
   };
 }

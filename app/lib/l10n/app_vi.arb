@@ -75,7 +75,7 @@
   "noteActDuplicateSub": "Tạo bản sao để sửa riêng",
   "noteActDelete": "Xóa",
   "noteActDeleteSub": "Vào thùng rác, hoàn tác được",
-  "noteActLockedHint": "Bạn chỉ có quyền xem nên Di chuyển, Gắn thẻ, Nhân đôi và Xóa bị khóa. Ghim vẫn dùng được.",
+  "noteActViewOnlyHint": "Bạn chỉ có quyền xem nên chỉ Ghim được. Di chuyển, Gắn thẻ, Nhân đôi và Xóa dành cho Người chỉnh sửa trở lên.",
   "noteActTagsTitle": "Gắn thẻ",
   "noteActFolderTitle": "Di chuyển vào thư mục",
   "noteActDone": "Xong",
@@ -108,14 +108,6 @@
   "@noteActSemanticsMore": {
     "placeholders": {
       "title": {
-        "type": "String"
-      }
-    }
-  },
-  "noteActSemanticsLocked": "{label} (bị khóa vì chỉ có quyền xem)",
-  "@noteActSemanticsLocked": {
-    "placeholders": {
-      "label": {
         "type": "String"
       }
     }

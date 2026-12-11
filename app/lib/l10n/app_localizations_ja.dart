@@ -189,8 +189,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get noteActDeleteSub => 'ゴミ箱に移動し、元に戻せます';
 
   @override
-  String get noteActLockedHint =>
-      '閲覧のみの権限のため、移動・タグ付け・複製・削除はロックされています。ピン留めは使えます。';
+  String get noteActViewOnlyHint =>
+      '閲覧のみの権限のため、使えるのはピン留めだけです。移動・タグ付け・複製・削除は編集者以上の権限が必要です。';
 
   @override
   String get noteActTagsTitle => 'タグを付ける';
@@ -241,11 +241,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String noteActSemanticsMore(String title) {
     return 'ノートの操作：$title';
-  }
-
-  @override
-  String noteActSemanticsLocked(String label) {
-    return '$label（閲覧のみのためロック中）';
   }
 
   @override

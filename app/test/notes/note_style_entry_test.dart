@@ -67,11 +67,11 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('người xem: dòng Màu và biểu tượng bị khóa, chạm không mở màn đổi', (tester) async {
+  testWidgets('người xem: không còn dòng Màu và biểu tượng (không phải nút bị tắt), ghim vẫn có', (tester) async {
     await pump(tester, role: WorkspaceRole.viewer);
     await openSheet(tester, 'Danh sách việc tuần này');
-    await tapAct(tester, 'act-style');
-    expect(find.byKey(const Key('act-style')), findsOneWidget, reason: 'bảng vẫn mở');
+    expect(find.byKey(const Key('act-style')), findsNothing);
+    expect(find.byKey(const Key('act-pin')), findsOneWidget, reason: 'bảng vẫn mở');
     await unmount(tester);
   });
 }

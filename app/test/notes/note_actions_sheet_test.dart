@@ -169,21 +169,44 @@ void main() {
     await unmount(tester);
   });
 
-  for (final r in [WorkspaceRole.commenter, WorkspaceRole.viewer]) {
-    testWidgets('${r.name}: ghim dùng được, di chuyển/thẻ/nhân đôi/xóa bị khóa và có giải thích', (tester) async {
+  // Q86: bảng chỉ liệt kê hành động được phép theo availableNoteActions (không còn nút bị tắt không lý do).
+  for (final r in [WorkspaceRole.owner, WorkspaceRole.admin, WorkspaceRole.editor]) {
+    testWidgets('${r.name}: thấy đủ ghim, chuyển thư mục, gắn thẻ, kiểu dáng, nhân đôi, xóa; không có ghi chú "chỉ xem"', (tester) async {
       await pump(tester, role: r);
       await openSheet(tester, 'Danh sách việc tuần này');
-      expect(find.text('Bạn chỉ có quyền xem nên Di chuyển, Gắn thẻ, Nhân đôi và Xóa bị khóa. Ghim vẫn dùng được.'), findsOneWidget);
-      await tapAct(tester, 'act-folder');
-      expect(find.byKey(const Key('folder-none')), findsNothing);
-      await tapAct(tester, 'act-del');
-      expect(find.text('Đã chuyển vào thùng rác'), findsNothing);
+      for (final k in ['act-pin', 'act-folder', 'act-tag', 'act-style', 'act-dup', 'act-del']) {
+        expect(find.byKey(Key(k)), findsOneWidget, reason: '${r.name} $k');
+      }
+      expect(find.byKey(const Key('act-view-only')), findsNothing);
+      await unmount(tester);
+    });
+  }
+
+  for (final r in [WorkspaceRole.commenter, WorkspaceRole.viewer]) {
+    testWidgets('${r.name}: chỉ còn Ghim (riêng của mình), hành động sửa biến mất và có một dòng giải thích; Ghim dùng được', (tester) async {
+      await pump(tester, role: r);
+      await openSheet(tester, 'Danh sách việc tuần này');
+      for (final k in ['act-folder', 'act-tag', 'act-style', 'act-dup', 'act-del']) {
+        expect(find.byKey(Key(k)), findsNothing, reason: '${r.name} $k');
+      }
+      expect(find.byKey(const Key('act-view-only')), findsOneWidget);
+      expect(find.text('Bạn chỉ có quyền xem nên chỉ Ghim được. Di chuyển, Gắn thẻ, Nhân đôi và Xóa dành cho Người chỉnh sửa trở lên.'), findsOneWidget);
       expect(find.byKey(const Key('act-pin')), findsOneWidget);
       await tapAct(tester, 'act-pin');
       expect(find.text('Đã ghim — chỉ bạn thấy'), findsOneWidget);
       await unmount(tester);
     });
   }
+
+  testWidgets('Semantics của người xem: không còn nhãn "bị khóa vì chỉ có quyền xem"; chỉ có nút Ghim', (tester) async {
+    final h = tester.ensureSemantics();
+    await pump(tester, role: WorkspaceRole.viewer);
+    await openSheet(tester, 'Danh sách việc tuần này');
+    expect(find.bySemanticsLabel(RegExp('bị khóa')), findsNothing);
+    expect(find.bySemanticsLabel('Ghim'), findsWidgets);
+    h.dispose();
+    await unmount(tester);
+  });
 
   testWidgets('bảng thao tác ở 200% không tràn', (tester) async {
     await pump(tester, scale: 2);

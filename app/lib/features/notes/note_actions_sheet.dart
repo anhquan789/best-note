@@ -8,6 +8,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
 import '../../data/models/folder.dart';
+import '../../data/notes/note_actions.dart';
 import '../../data/models/note.dart';
 import '../../data/models/tag.dart';
 import '../../data/providers/folders_providers.dart';
@@ -23,12 +24,12 @@ enum _Act { pin, folder, tag, style, duplicate, delete }
 /// SCR-NOTE-ACTIONS (Gói WP-01) — bảng thao tác một ghi chú: ghim (riêng bạn, tối đa 5), chuyển thư mục, gắn thẻ, nhân đôi, xóa vào thùng rác.
 /// Quyền: ghim ai cũng dùng được; phần còn lại cần quyền sửa (bị khóa kèm giải thích cho người xem/bình luận).
 Future<void> showNoteActionsSheet(BuildContext context, WidgetRef ref, NoteItem note) async {
-  final perms = NoteActionPermissions(ref.read(currentRoleProvider));
+  final allowed = availableNoteActions(ref.read(currentRoleProvider), trashed: false);
   final folders = ref.read(foldersProvider).asData?.value ?? const <Folder>[];
   final folderName = folders.where((f) => f.id == note.folderId).firstOrNull?.name ?? '';
   final tags = ref.read(tagsProvider).asData?.value ?? const <Tag>[];
   final messenger = ScaffoldMessenger.of(context);
-  final act = await showEventSheet<_Act>(context, (_) => _ActionsSheet(note: note, perms: perms, folderName: folderName, tagNames: [for (final t in tags) if (note.tagIds.contains(t.id)) t.name]));
+  final act = await showEventSheet<_Act>(context, (_) => _ActionsSheet(note: note, allowed: allowed, folderName: folderName, tagNames: [for (final t in tags) if (note.tagIds.contains(t.id)) t.name]));
   if (act == null || !context.mounted) return;
   await _perform(context, ref, note, act, messenger);
 }
@@ -104,9 +105,10 @@ Future<void> _perform(BuildContext context, WidgetRef ref, NoteItem note, _Act a
 }
 
 class _ActionsSheet extends StatelessWidget {
-  const _ActionsSheet({required this.note, required this.perms, required this.folderName, required this.tagNames});
+  const _ActionsSheet({required this.note, required this.allowed, required this.folderName, required this.tagNames});
   final NoteItem note;
-  final NoteActionPermissions perms;
+  /// Hành động được phép với vai trò hiện tại (`availableNoteActions`): hành động không được phép không hiện, thay vì hiện rồi tắt.
+  final Set<NoteAction> allowed;
   final String folderName;
   final List<String> tagNames;
 
@@ -116,13 +118,14 @@ class _ActionsSheet extends StatelessWidget {
     return SheetFrame(
       title: note.title,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _Item(k: 'act-pin', icon: 'pin', title: note.pinned ? context.l10n.noteActUnpin : context.l10n.noteActPin, sub: context.l10n.noteActPinSub, enabled: perms.canPin, onTap: () => Navigator.of(context).pop(_Act.pin)),
-        _Item(k: 'act-folder', icon: 'folder', title: context.l10n.noteActMoveFolder, sub: folderName.isEmpty ? context.l10n.noteActNoFolder : folderName, enabled: perms.canMove, chevron: true, onTap: () => Navigator.of(context).pop(_Act.folder)),
-        _Item(k: 'act-tag', icon: 'tag', title: context.l10n.noteActAddTags, sub: tagNames.isEmpty ? context.l10n.noteActNoTags : tagNames.map((n) => '#$n').join(' '), enabled: perms.canTag, chevron: true, onTap: () => Navigator.of(context).pop(_Act.tag)),
-        _Item(k: 'act-style', icon: 'sparkle', title: context.l10n.noteActStyle, sub: context.l10n.noteActStyleSub, enabled: perms.canStyle, chevron: true, onTap: () => Navigator.of(context).pop(_Act.style)),
-        _Item(k: 'act-dup', icon: 'copy', title: context.l10n.noteActDuplicate, sub: context.l10n.noteActDuplicateSub, enabled: perms.canDuplicate, onTap: () => Navigator.of(context).pop(_Act.duplicate)),
-        _Item(k: 'act-del', icon: 'trash', title: context.l10n.noteActDelete, sub: context.l10n.noteActDeleteSub, enabled: perms.canDelete, danger: true, onTap: () => Navigator.of(context).pop(_Act.delete)),
-        if (!perms.canDelete) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(context.l10n.noteActLockedHint, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
+        if (allowed.contains(NoteAction.pin)) _Item(k: 'act-pin', icon: 'pin', title: note.pinned ? context.l10n.noteActUnpin : context.l10n.noteActPin, sub: context.l10n.noteActPinSub, onTap: () => Navigator.of(context).pop(_Act.pin)),
+        if (allowed.contains(NoteAction.moveToFolder)) _Item(k: 'act-folder', icon: 'folder', title: context.l10n.noteActMoveFolder, sub: folderName.isEmpty ? context.l10n.noteActNoFolder : folderName, chevron: true, onTap: () => Navigator.of(context).pop(_Act.folder)),
+        if (allowed.contains(NoteAction.editTags)) _Item(k: 'act-tag', icon: 'tag', title: context.l10n.noteActAddTags, sub: tagNames.isEmpty ? context.l10n.noteActNoTags : tagNames.map((n) => '#$n').join(' '), chevron: true, onTap: () => Navigator.of(context).pop(_Act.tag)),
+        // Kiểu dáng ghi chú (màu, biểu tượng) là sửa ghi chú: cùng quyền với chuyển thư mục.
+        if (allowed.contains(NoteAction.moveToFolder)) _Item(k: 'act-style', icon: 'sparkle', title: context.l10n.noteActStyle, sub: context.l10n.noteActStyleSub, chevron: true, onTap: () => Navigator.of(context).pop(_Act.style)),
+        if (allowed.contains(NoteAction.duplicate)) _Item(k: 'act-dup', icon: 'copy', title: context.l10n.noteActDuplicate, sub: context.l10n.noteActDuplicateSub, onTap: () => Navigator.of(context).pop(_Act.duplicate)),
+        if (allowed.contains(NoteAction.trash)) _Item(k: 'act-del', icon: 'trash', title: context.l10n.noteActDelete, sub: context.l10n.noteActDeleteSub, danger: true, onTap: () => Navigator.of(context).pop(_Act.delete)),
+        if (!allowed.contains(NoteAction.trash)) Padding(key: const Key('act-view-only'), padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(context.l10n.noteActViewOnlyHint, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
       ]),
       actions: const SizedBox.shrink(),
     );
@@ -130,24 +133,23 @@ class _ActionsSheet extends StatelessWidget {
 }
 
 class _Item extends StatelessWidget {
-  const _Item({required this.k, required this.icon, required this.title, required this.sub, required this.enabled, required this.onTap, this.chevron = false, this.danger = false});
+  const _Item({required this.k, required this.icon, required this.title, required this.sub, required this.onTap, this.chevron = false, this.danger = false});
   final String k, icon, title, sub;
-  final bool enabled, chevron, danger;
+  final bool chevron, danger;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final fg = !enabled ? t.ink3 : (danger ? t.danger : t.ink);
+    final fg = danger ? t.danger : t.ink;
     return Semantics(
       button: true,
-      enabled: enabled,
-      label: enabled ? title : context.l10n.noteActSemanticsLocked(title),
+      label: title,
       excludeSemantics: true,
       child: GestureDetector(
         key: Key(k),
         behavior: HitTestBehavior.opaque,
-        onTap: enabled ? onTap : null,
+        onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AppTokens.touch),
           child: Padding(
@@ -161,7 +163,7 @@ class _Item extends StatelessWidget {
                   Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tSm, h: 1.35)),
                 ]),
               ),
-              if (!enabled) AppIcon.sm('lock', color: t.ink3) else if (chevron) AppIcon.sm('chevron_r', color: t.ink3),
+              if (chevron) AppIcon.sm('chevron_r', color: t.ink3),
             ]),
           ),
         ),

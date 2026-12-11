@@ -198,8 +198,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteActDeleteSub => 'Goes to the trash, can be undone';
 
   @override
-  String get noteActLockedHint =>
-      'You have view-only access, so Move, Add tags, Duplicate and Delete are locked. Pin still works.';
+  String get noteActViewOnlyHint =>
+      'You have view-only access, so only Pin is available. Move, Add tags, Duplicate and Delete need the Editor role or higher.';
 
   @override
   String get noteActTagsTitle => 'Add tags';
@@ -251,11 +251,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String noteActSemanticsMore(String title) {
     return 'Note actions: $title';
-  }
-
-  @override
-  String noteActSemanticsLocked(String label) {
-    return '$label (locked because you have view-only access)';
   }
 
   @override

@@ -448,11 +448,11 @@ abstract class AppLocalizations {
   /// **'Vào thùng rác, hoàn tác được'**
   String get noteActDeleteSub;
 
-  /// No description provided for @noteActLockedHint.
+  /// No description provided for @noteActViewOnlyHint.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn chỉ có quyền xem nên Di chuyển, Gắn thẻ, Nhân đôi và Xóa bị khóa. Ghim vẫn dùng được.'**
-  String get noteActLockedHint;
+  /// **'Bạn chỉ có quyền xem nên chỉ Ghim được. Di chuyển, Gắn thẻ, Nhân đôi và Xóa dành cho Người chỉnh sửa trở lên.'**
+  String get noteActViewOnlyHint;
 
   /// No description provided for @noteActTagsTitle.
   ///
@@ -543,12 +543,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thao tác ghi chú: {title}'**
   String noteActSemanticsMore(String title);
-
-  /// No description provided for @noteActSemanticsLocked.
-  ///
-  /// In vi, this message translates to:
-  /// **'{label} (bị khóa vì chỉ có quyền xem)'**
-  String noteActSemanticsLocked(String label);
 
   /// No description provided for @pinnedTitle.
   ///

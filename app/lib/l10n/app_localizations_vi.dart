@@ -198,8 +198,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noteActDeleteSub => 'Vào thùng rác, hoàn tác được';
 
   @override
-  String get noteActLockedHint =>
-      'Bạn chỉ có quyền xem nên Di chuyển, Gắn thẻ, Nhân đôi và Xóa bị khóa. Ghim vẫn dùng được.';
+  String get noteActViewOnlyHint =>
+      'Bạn chỉ có quyền xem nên chỉ Ghim được. Di chuyển, Gắn thẻ, Nhân đôi và Xóa dành cho Người chỉnh sửa trở lên.';
 
   @override
   String get noteActTagsTitle => 'Gắn thẻ';
@@ -251,11 +251,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String noteActSemanticsMore(String title) {
     return 'Thao tác ghi chú: $title';
-  }
-
-  @override
-  String noteActSemanticsLocked(String label) {
-    return '$label (bị khóa vì chỉ có quyền xem)';
   }
 
   @override
