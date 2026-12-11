@@ -4266,6 +4266,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsM2SetupTitle => '初回セットアップ';
 
   @override
+  String get setupOfferTitle => 'かんたん設定';
+
+  @override
+  String get setupOfferText =>
+      '言語・テーマ・文字サイズを3つの簡単なステップで選べます。あとから設定でいつでも変更できます。';
+
+  @override
+  String get setupOfferStart => '今すぐ設定';
+
+  @override
+  String get setupOfferLater => 'あとで';
+
+  @override
   String get settingsM2SetupProposal => '提案 CS-14 — G1（GQ-33）でオーナーの承認待ち';
 
   @override
@@ -10893,6 +10906,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsMoreLabelSetupDone => '初回セットアップ';
+
+  @override
+  String get settingsMoreLabelSetupOffered => '初回セットアップの案内済み';
 
   @override
   String get smartDefaultTodo => 'やること';

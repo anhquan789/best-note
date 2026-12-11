@@ -181,6 +181,7 @@ extension SettingsL10n on AppLocalizations {
         'look_reach' => settingsMoreLabelLookReach,
         'look_onehand' => settingsMoreLabelLookOnehand,
         'setup_done' => settingsMoreLabelSetupDone,
+        'setup_offered' => settingsMoreLabelSetupOffered,
         _ => id,
       };
   /// Giá trị cài đặt dễ đọc cho nhật ký (bool → Bật/Tắt, mã → tên theo ngôn ngữ). Giá trị lạ hiện nguyên văn.

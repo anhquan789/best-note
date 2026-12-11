@@ -84,6 +84,7 @@ import '../../features/settings/quick_settings_page.dart';
 import '../../features/settings/reach_page.dart';
 import '../../features/settings/settings_log_page.dart';
 import '../../features/settings/setup_page.dart';
+import '../widgets/setup_offer.dart';
 import '../../features/settings/shortcuts_page.dart';
 import '../../features/settings/studio_page.dart';
 import '../../features/settings/devices_page.dart';
@@ -177,7 +178,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       appRoute(path: '/delete/done', builder: (_, _) => const DeleteDonePage()),
       StatefulShellRoute.indexedStack(
         // Chi tiết/sửa sự kiện là màn toàn trang (prototype `data-shell="none"`): ẩn thanh tab đáy.
-        builder: (context, state, shell) => AppShell(shell: shell, hideNav: state.uri.path.startsWith('/calendar/event')),
+        builder: (context, state, shell) => SetupOfferHost(child: AppShell(shell: shell, hideNav: state.uri.path.startsWith('/calendar/event'))),
         branches: [
           StatefulShellBranch(routes: [
             appRoute(

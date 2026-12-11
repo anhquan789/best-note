@@ -17,16 +17,24 @@ class SessionNotifier extends Notifier<SessionState> {
   /// Đích deep link lưu lại khi chưa đăng nhập; đăng nhập và đồng ý xong mới đi tiếp. Không phải state để khỏi kích hoạt redirect.
   String? pendingLocation;
 
+  /// Đã đăng nhập trong lần chạy này (khác với phiên được khôi phục): chỉ khi đó mới gợi ý thiết lập lần đầu.
+  bool signedInThisRun = false;
+
   @override
   SessionState build() => const SessionState();
 
-  void signIn() => state = state.copyWith(signedIn: true);
+  void signIn() {
+    signedInThisRun = true;
+    state = state.copyWith(signedIn: true);
+  }
+
   void consent() => state = state.copyWith(consented: true);
   void chooseWorkspace() => state = state.copyWith(workspaceChosen: true);
   /// Đăng xuất và xóa đích đã lưu để phiên sau không dùng nhầm đích của phiên trước.
   /// [keepPending] chỉ dùng khi chủ ý đặt đích rồi mới đổi tài khoản (màn lời mời).
   void signOut({bool keepPending = false}) {
     if (!keepPending) pendingLocation = null;
+    signedInThisRun = false;
     state = const SessionState();
   }
 
