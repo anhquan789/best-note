@@ -22,9 +22,6 @@ findOwnershipIssue  # WP-13 SCR-WS-TRANSFER-CONFIRM: bất biến một chủ s�
 applyLeave  # WP-13 SCR-WS-LEAVE: áp dụng rời không gian; mở khóa: kho thành viên thật
 shortcutFor  # WP-15 SCR-SET-SHORTCUTS: tra phím tắt; mở khóa: bàn phím ngoài / iPad
 purgeDue  # WP-13 SCR-WS-DELETE: đến hạn xóa thật; mở khóa: máy chủ/tác vụ xóa không gian thật
-holdProgress  # WP-13 SCR-WS-DELETE: tiến độ giữ nút; mở khóa: nút giữ để xóa dùng tiến độ này
-holdCompleted  # WP-13 SCR-WS-DELETE: hoàn tất giữ nút; mở khóa: như trên
-canDeleteWorkspace  # WP-13 SCR-WS-DELETE: quyền xóa không gian; mở khóa: nút xóa ở Cài đặt không gian kiểm theo hàm này
 featureAvailableProvider  # WP-15 SCR-PRIV-KILLSWITCH: cờ tắt tính năng từ xa; mở khóa: cờ từ xa thật
 reminderAutoSyncProvider  # WP-11 SCR-NOTIF-REMINDER: tự đồng bộ lịch nhắc khi sự kiện đổi; mở khóa: bộ hẹn nhắc thật khả dụng
 notesPrefsProvider  # WP-15 SCR-SET-NOTES: tùy chọn ghi chú theo phạm vi; mở khóa: màn danh sách đọc tùy chọn này

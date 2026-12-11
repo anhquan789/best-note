@@ -76,11 +76,15 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
     final w = ref.watch(currentWorkspaceProvider);
     final members = ref.watch(membersProvider).asData?.value;
     final now = ref.watch(clockProvider)();
-    final allowed = canUseDanger(role);
+    final allowed = canDeleteWorkspace(role);
     final matches = w != null && checkDeleteWorkspace(role: role, workspaceName: w.name, typedName: _name.text) is RuleOk;
     final Widget body;
     if (!allowed) {
-      body = DangerNote(noteKey: 'danger-forbidden', text: context.l10n.wsDangerForbidden);
+      body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        DangerNote(noteKey: 'danger-forbidden', text: context.l10n.wsDangerForbidden),
+        const SizedBox(height: AppTokens.s3),
+        KeyedSubtree(key: const Key('delete-confirm'), child: HoldToConfirmButton(label: context.l10n.wsDangerDeleteHold, holdingLabel: context.l10n.wsDangerHolding, enabled: false, onConfirmed: () {})),
+      ]);
     } else if (w == null) {
       body = const SizedBox.shrink();
     } else if (w.pendingDeletion) {
@@ -123,7 +127,19 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
         const SizedBox(height: AppTokens.s1),
         TextField(key: const Key('delete-name-field'), controller: _name, enabled: !offline, onChanged: (_) => setState(() {}), decoration: InputDecoration(hintText: w.name, helperText: context.l10n.wsDangerTypeNameHint)),
         const SizedBox(height: AppTokens.s4),
-        KeyedSubtree(key: const Key('delete-confirm'), child: PillButton(label: context.l10n.wsDangerDeleteForever, kind: BtnKind.danger, leading: 'trash', onTap: matches && !offline && !_busy ? _delete : null)),
+        KeyedSubtree(
+          key: const Key('delete-confirm'),
+          child: HoldToConfirmButton(
+            label: context.l10n.wsDangerDeleteHold,
+            holdingLabel: context.l10n.wsDangerHolding,
+            enabled: matches && !offline && !_busy,
+            onConfirmed: _delete,
+            altTitle: context.l10n.wsDangerConfirmDeleteTitle(w.name),
+            altText: context.l10n.wsDangerConfirmDeleteText,
+            altConfirmLabel: context.l10n.wsDangerDeleteForever,
+            altCancelLabel: context.l10n.wsAdminCancel,
+          ),
+        ),
         const SizedBox(height: AppTokens.s2),
         PillButton(label: context.l10n.wsAdminCancel, kind: BtnKind.text, onTap: () => context.canPop() ? context.pop() : context.go('/settings/workspace')),
       ]);

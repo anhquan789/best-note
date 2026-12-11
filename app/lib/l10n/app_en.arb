@@ -2029,6 +2029,16 @@
   "wsDangerTypeName": "Type the exact name to confirm",
   "wsDangerTypeNameHint": "Case-sensitive.",
   "wsDangerDeleteForever": "Delete workspace",
+  "wsDangerDeleteHold": "Hold to delete workspace",
+  "wsDangerConfirmDeleteTitle": "Delete “{name}”?",
+  "@wsDangerConfirmDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsDangerConfirmDeleteText": "The workspace will be deleted. You have 7 days to undo.",
   "wsDangerUndo": "Undo",
   "wsDangerSwitchOther": "Choose another workspace",
   "wsDangerUndone": "Undone. The workspace is intact.",

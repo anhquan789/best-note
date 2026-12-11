@@ -6915,6 +6915,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wsDangerDeleteForever => 'Delete workspace';
 
   @override
+  String get wsDangerDeleteHold => 'Hold to delete workspace';
+
+  @override
+  String wsDangerConfirmDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get wsDangerConfirmDeleteText =>
+      'The workspace will be deleted. You have 7 days to undo.';
+
+  @override
   String get wsDangerUndo => 'Undo';
 
   @override

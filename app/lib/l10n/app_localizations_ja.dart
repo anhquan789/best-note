@@ -6471,6 +6471,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsDangerDeleteForever => 'ワークスペースを削除';
 
   @override
+  String get wsDangerDeleteHold => '長押しでワークスペースを削除';
+
+  @override
+  String wsDangerConfirmDeleteTitle(String name) {
+    return '「$name」を削除しますか？';
+  }
+
+  @override
+  String get wsDangerConfirmDeleteText => 'ワークスペースは削除されます。7日以内なら元に戻せます。';
+
+  @override
   String get wsDangerUndo => '元に戻す';
 
   @override

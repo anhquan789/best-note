@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsAction, Tristate;
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -6,6 +8,7 @@ import 'package:best_note/data/fake/fake_workspace_admin_repository.dart';
 import 'package:best_note/data/providers/members_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/data/providers/workspace_admin_providers.dart';
+import 'package:best_note/data/workspace/danger_policy.dart' show DeletionPlan;
 import 'package:best_note/features/workspace_admin/ws_delete_page.dart';
 import 'package:best_note/features/workspace_admin/ws_leave_page.dart';
 import 'package:best_note/features/workspace_admin/ws_settings_page.dart';
@@ -37,6 +40,22 @@ DateTime clock = DateTime.utc(2026, 12, 5, 9);
 late GoRouter router;
 String get location => router.routerDelegate.currentConfiguration.last.matchedLocation;
 
+class _CountRepo extends FakeWorkspaceAdminRepository {
+  _CountRepo({required super.now});
+  int deletes = 0;
+  @override
+  Future<DeletionPlan> scheduleDelete(String id, {required String typedName}) {
+    deletes++;
+    return super.scheduleDelete(id, typedName: typedName);
+  }
+}
+
+/// Kích hoạt thao tác "chạm" của Semantics (như người dùng trình đọc màn hình chạm đúp).
+void semTap(WidgetTester tester, Finder f) => tester.semantics.tap(find.semantics.byLabel('Giữ để xóa không gian'));
+
+/// Tỉ lệ thanh tiến độ của nút giữ (0..1).
+double holdFraction(WidgetTester tester) => tester.widget<FractionallySizedBox>(find.byKey(const Key('hold-progress'))).widthFactor!;
+
 Future<(ProviderContainer, FakeWorkspaceAdminRepository)> pump(
   WidgetTester tester, {
   required String start,
@@ -46,11 +65,12 @@ Future<(ProviderContainer, FakeWorkspaceAdminRepository)> pump(
   FakeMembersScenario members = FakeMembersScenario.normal,
   double scale = 1,
   bool dark = false,
+  FakeWorkspaceAdminRepository? repo,
 }) async {
   clock = DateTime.utc(2026, 12, 5, 9);
   await tester.binding.setSurfaceSize(const Size(402, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  final repo = FakeWorkspaceAdminRepository(now: () => clock);
+  repo ??= FakeWorkspaceAdminRepository(now: () => clock);
   final c = ProviderContainer(overrides: [
     currentRoleProvider.overrideWith(() => _Role(role)),
     offlineProvider.overrideWith(() => _Offline(offline)),
@@ -243,15 +263,15 @@ void main() {
       await tapKey(tester, 'delete-open-transfer');
       expect(location, '/settings/workspace/transfer');
     });
-    testWidgets('nút xóa tắt tới khi gõ đúng tên (phân biệt hoa thường, bỏ khoảng trắng thừa)', (tester) async {
+    testWidgets('giữ để xóa chỉ có tác dụng khi gõ đúng tên (phân biệt hoa thường, bỏ khoảng trắng thừa)', (tester) async {
       final (c, _) = await pump(tester, start: '/settings/workspace/delete');
       await tester.enterText(find.byKey(const Key('delete-name-field')), 'studio hoa mai');
       await tester.pump();
-      await tapKey(tester, 'delete-confirm');
+      await holdKey(tester, 'delete-confirm', const Duration(milliseconds: 1700));
       expect(c.read(currentWorkspaceProvider)!.pendingDeletion, isFalse);
       await tester.enterText(find.byKey(const Key('delete-name-field')), '  Studio  Hoa Mai ');
       await tester.pump();
-      await tapKey(tester, 'delete-confirm');
+      await holdKey(tester, 'delete-confirm', const Duration(milliseconds: 1700));
       await tester.pump(const Duration(seconds: 1));
       expect(c.read(workspacesProvider).requireValue.firstWhere((w) => w.id == 'w1').pendingDeletion, isTrue);
     });
@@ -259,7 +279,7 @@ void main() {
       final (c, _) = await pump(tester, start: '/settings/workspace/delete');
       await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
       await tester.pump();
-      await tapKey(tester, 'delete-confirm');
+      await holdKey(tester, 'delete-confirm', const Duration(milliseconds: 1700));
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const Key('delete-done')), findsOneWidget);
       expect(find.textContaining('còn 7 ngày'), findsOneWidget);
@@ -272,7 +292,7 @@ void main() {
       final (c, _) = await pump(tester, start: '/settings/workspace/delete');
       await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
       await tester.pump();
-      await tapKey(tester, 'delete-confirm');
+      await holdKey(tester, 'delete-confirm', const Duration(milliseconds: 1700));
       await tester.pump(const Duration(seconds: 1));
       await tapKey(tester, 'delete-switch');
       expect(c.read(currentWorkspaceIdProvider), 'w2');
@@ -282,7 +302,7 @@ void main() {
       final (c, _) = await pump(tester, start: '/settings/workspace/delete');
       await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
       await tester.pump();
-      await tapKey(tester, 'delete-confirm');
+      await holdKey(tester, 'delete-confirm', const Duration(milliseconds: 1700));
       await tester.pump(const Duration(seconds: 1));
       router.go('/settings/workspace');
       await settle(tester);
@@ -291,12 +311,12 @@ void main() {
       expect(find.byKey(const Key('delete-done')), findsOneWidget);
       expect(c.read(currentWorkspaceProvider)!.pendingDeletion, isTrue);
     });
-    testWidgets('ngoại tuyến: nói cần mạng, chưa có gì bị đánh dấu xóa, nút không hoạt động', (tester) async {
+    testWidgets('ngoại tuyến: nói cần mạng, chưa có gì bị đánh dấu xóa, giữ cũng không xóa', (tester) async {
       final (c, _) = await pump(tester, start: '/settings/workspace/delete', offline: true);
       expect(find.byKey(const Key('danger-offline')), findsOneWidget);
       await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
       await tester.pump();
-      await tapKey(tester, 'delete-confirm');
+      await holdKey(tester, 'delete-confirm', const Duration(milliseconds: 1700));
       expect(c.read(currentWorkspaceProvider)!.pendingDeletion, isFalse);
     });
     testWidgets('máy chủ lỗi: báo lỗi, vẫn chưa xóa', (tester) async {
@@ -304,22 +324,91 @@ void main() {
       repo.failDanger = true;
       await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
       await tester.pump();
-      await tapKey(tester, 'delete-confirm');
+      await holdKey(tester, 'delete-confirm', const Duration(milliseconds: 1700));
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const Key('danger-error')), findsOneWidget);
       expect(c.read(currentWorkspaceProvider)!.pendingDeletion, isFalse);
     });
-    testWidgets('không phải chủ sở hữu: báo chỉ Chủ sở hữu mới xóa được, không có ô gõ tên', (tester) async {
-      await pump(tester, start: '/settings/workspace/delete', role: WorkspaceRole.admin);
+    testWidgets('không phải chủ sở hữu: nút giữ bị tắt kèm lý do, không có ô gõ tên, giữ cũng không xóa', (tester) async {
+      final h = tester.ensureSemantics();
+      final (c, _) = await pump(tester, start: '/settings/workspace/delete', role: WorkspaceRole.admin);
       expect(find.byKey(const Key('danger-forbidden')), findsOneWidget);
       expect(find.byKey(const Key('delete-name-field')), findsNothing);
+      expect(find.byKey(const Key('delete-confirm')), findsOneWidget);
+      expect(tester.getSemantics(find.byKey(const Key('delete-confirm'))).flagsCollection.isEnabled, Tristate.isFalse);
+      await holdKey(tester, 'delete-confirm', const Duration(milliseconds: 1700));
+      expect(c.read(currentWorkspaceProvider)!.pendingDeletion, isFalse);
+      h.dispose();
+    });
+    testWidgets('thả sớm (1 giây): tiến độ về 0 và không xóa', (tester) async {
+      final (c, _) = await pump(tester, start: '/settings/workspace/delete');
+      await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
+      await tester.pump();
+      expect(holdFraction(tester), 0);
+      await holdKey(tester, 'delete-confirm', const Duration(seconds: 1));
+      expect(holdFraction(tester), 0, reason: 'thả sớm thì về 0');
+      expect(c.read(currentWorkspaceProvider)!.pendingDeletion, isFalse);
+    });
+    testWidgets('đang giữ: tiến độ tăng theo thời gian (khoảng nửa ở 750 ms)', (tester) async {
+      await pump(tester, start: '/settings/workspace/delete');
+      await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
+      await tester.pump();
+      final f = find.byKey(const Key('delete-confirm'));
+      await tester.ensureVisible(f);
+      await tester.pump();
+      final g = await tester.startGesture(tester.getCenter(f));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 750));
+      expect(holdFraction(tester), closeTo(.5, .05));
+      await g.up();
+      await settle(tester);
+      expect(holdFraction(tester), 0);
+    });
+    testWidgets('giữ đủ rồi giữ tiếp: chỉ gọi xóa đúng một lần', (tester) async {
+      final repo = _CountRepo(now: () => clock);
+      await pump(tester, start: '/settings/workspace/delete', repo: repo);
+      await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
+      await tester.pump();
+      await holdKey(tester, 'delete-confirm', const Duration(seconds: 4));
+      await tester.pump(const Duration(seconds: 1));
+      expect(repo.deletes, 1);
+    });
+    testWidgets('Semantics: thao tác thay thế cho người không giữ được: chạm đúp mở hộp xác nhận; Hủy thì không xóa, Xóa thì xóa', (tester) async {
+      final h = tester.ensureSemantics();
+      final (c, _) = await pump(tester, start: '/settings/workspace/delete');
+      await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
+      await tester.pump();
+      final f = find.byKey(const Key('delete-confirm'));
+      await tester.ensureVisible(f);
+      await tester.pump();
+      semTap(tester, f);
+      await settle(tester);
+      expect(find.byKey(const Key('hold-alt-dialog')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('hold-alt-cancel')));
+      await settle(tester);
+      expect(c.read(currentWorkspaceProvider)!.pendingDeletion, isFalse);
+      semTap(tester, f);
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('hold-alt-confirm')));
+      await tester.pump(const Duration(seconds: 1));
+      expect(c.read(currentWorkspaceProvider)!.pendingDeletion, isTrue);
+      h.dispose();
+    });
+    testWidgets('Semantics: gõ sai tên thì không có thao tác thay thế', (tester) async {
+      final h = tester.ensureSemantics();
+      await pump(tester, start: '/settings/workspace/delete');
+      await tester.enterText(find.byKey(const Key('delete-name-field')), 'sai ten');
+      await tester.pump();
+      expect(tester.getSemantics(find.byKey(const Key('delete-confirm'))).getSemanticsData().hasAction(SemanticsAction.tap), isFalse, reason: 'sai tên thì không có thao tác thay thế');
+      expect(find.byKey(const Key('hold-alt-dialog')), findsNothing);
+      h.dispose();
     });
     testWidgets('chữ 200% tối không tràn (trước và sau khi xóa)', (tester) async {
       await pump(tester, start: '/settings/workspace/delete', scale: 2, dark: true);
       expect(tester.takeException(), isNull);
       await tester.enterText(find.byKey(const Key('delete-name-field')), 'Studio Hoa Mai');
       await tester.pump();
-      await tapKey(tester, 'delete-confirm');
+      await holdKey(tester, 'delete-confirm', const Duration(milliseconds: 1700));
       await tester.pump(const Duration(seconds: 1));
       expect(tester.takeException(), isNull);
     });

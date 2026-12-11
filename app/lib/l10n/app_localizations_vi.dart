@@ -6730,6 +6730,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wsDangerDeleteForever => 'Xóa không gian';
 
   @override
+  String get wsDangerDeleteHold => 'Giữ để xóa không gian';
+
+  @override
+  String wsDangerConfirmDeleteTitle(String name) {
+    return 'Xóa “$name”?';
+  }
+
+  @override
+  String get wsDangerConfirmDeleteText =>
+      'Không gian sẽ bị xóa. Bạn còn 7 ngày để hoàn tác.';
+
+  @override
   String get wsDangerUndo => 'Hoàn tác';
 
   @override
