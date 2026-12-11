@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:best_note/bootstrap.dart';
 import 'package:best_note/core/router/app_router.dart' show routerProvider;
 import 'package:best_note/core/state/prefs.dart';
@@ -8,6 +10,8 @@ import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/notes_providers.dart';
+import 'package:best_note/data/settings/notes_prefs.dart';
+import 'package:best_note/data/settings/setting_scopes.dart';
 import 'package:best_note/features/notes/widgets/note_row.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +29,9 @@ const budgetLoadData = Duration(milliseconds: 1500); // nạp 5.000 ghi chú (k�
 const budgetFirstFrame = Duration(milliseconds: 1500); // runApp tới khung hình đầu tiên (chưa có dữ liệu)
 const budgetInteractive = Duration(milliseconds: 2500); // runApp tới khi danh sách Ghi chú có dòng đầu tiên bấm được
 const budgetTotal = Duration(seconds: 4); // cộng các pha của app (không tính chuẩn bị dữ liệu)
+
+/// Q94: pha "mở lại ghi chú" (công tắc `openLast` bật): thời gian THÊM từ lúc danh sách có dòng đầu tới lúc trình soạn thảo của ghi chú sửa dở đã hiện.
+const budgetReopen = Duration(milliseconds: 100);
 
 const _notes = 5000, _events = 500, _runs = 3;
 
@@ -131,5 +138,75 @@ void main() {
     expect(m.frame, lessThan(budgetFirstFrame.inMilliseconds), reason: why('khung đầu', m.frame, budgetFirstFrame));
     expect(m.inter, lessThan(budgetInteractive.inMilliseconds), reason: why('tới dòng đầu tương tác', m.inter, budgetInteractive));
     expect(total, lessThan(budgetTotal.inMilliseconds), reason: why('tổng', total, budgetTotal));
+  }, timeout: const Timeout(Duration(minutes: 5)));
+
+  _reopenGroup();
+}
+
+/// Q94: bật "Mở lại ghi chú đang sửa dở" với 5.000 ghi chú. `OpenLastHost` đọc danh sách ngay khi vào khung điều hướng (đọc lần hai, song song với danh sách).
+/// Đo A/B trên cùng DB: (A) công tắc tắt, (B) công tắc bật; pha thêm = chậm hơn của B so với A khi danh sách có dòng đầu, cộng khoảng chờ tới khi
+/// trình trình soạn thảo hiện. Trung vị 3 lần như bộ đo trên.
+void _reopenGroup() {
+  testWidgets('pha "mở lại ghi chú" với 5.000 ghi chú: thêm không quá ngân sách, tổng vẫn trong ngân sách khởi động', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    const target = 'n2500';
+    final offRow = <int>[], onRow = <int>[], onEditor = <int>[];
+
+    // Chạy một lần khởi động trên [db] với công tắc [openLast]; trả (mốc dòng đầu, mốc trình soạn thảo hiện hoặc null), tính từ lúc dựng ứng dụng.
+    Future<(int, int?)> launch(AppDatabase db, {required bool openLast}) async {
+      SharedPreferences.setMockInitialValues({
+        'pref.lastEditedNote': target,
+        'pref.scoped': jsonEncode(const ScopedValues().set(defNotesOpenLast, openLast).toJson()),
+      });
+      final sp = await SharedPreferences.getInstance();
+      final container = ProviderContainer(overrides: [
+        useLocalDataProvider.overrideWithValue(true),
+        appDatabaseProvider.overrideWithValue(db),
+        sharedPreferencesProvider.overrideWithValue(sp),
+        sessionProvider.overrideWith(_Sess.new),
+      ]);
+      final sw = Stopwatch()..start();
+      await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const BestNoteApp()));
+      final router = container.read(routerProvider);
+      String loc() => router.routerDelegate.currentConfiguration.last.matchedLocation;
+      int? tRow, tEditor;
+      for (var i = 0; i < 300 && (tRow == null || (openLast && tEditor == null)); i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+        await tester.pump(const Duration(milliseconds: 20));
+        if (tRow == null && find.byType(NoteRow).evaluate().isNotEmpty) tRow = sw.elapsedMilliseconds;
+        if (tEditor == null && loc() == '/notes/edit/$target') tEditor = sw.elapsedMilliseconds;
+      }
+      expect(tRow ?? tEditor, isNotNull, reason: 'danh sách phải có dòng ghi chú hoặc mở được trình soạn thảo');
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 3));
+      container.dispose();
+      return (tRow ?? tEditor!, tEditor);
+    }
+
+    for (var run = 0; run < _runs; run++) {
+      late AppDatabase db;
+      await tester.runAsync(() async {
+        db = AppDatabase(NativeDatabase.memory());
+        await db.customSelect('select 1').get();
+      });
+      await tester.runAsync(() => _seed(db));
+      await launch(db, openLast: false); // khởi động làm nóng (không tính)
+      final (a, _) = await launch(db, openLast: false);
+      final (b, e) = await launch(db, openLast: true);
+      expect(e, isNotNull, reason: 'bật openLast + ghi chú tồn tại thì phải mở thẳng trình soạn thảo');
+      offRow.add(a);
+      onRow.add(b);
+      onEditor.add(e!);
+      await tester.runAsync(db.close);
+    }
+
+    // Pha thêm: danh sách (có đọc lần hai) chậm hơn bản tắt công tắc, cộng khoảng chờ tới trình soạn thảo sau khi danh sách có dòng đầu.
+    final extra = [for (var i = 0; i < _runs; i++) (onRow[i] - offRow[i]).clamp(0, 1 << 30) + (onEditor[i] - onRow[i]).clamp(0, 1 << 30)];
+    final mExtra = _median(extra), mEditor = _median(onEditor);
+    // ignore: avoid_print
+    print('PERF open-last (trung vị $_runs lần, ms): dòng đầu khi tắt ${_median(offRow)} | dòng đầu khi bật ${_median(onRow)} | trình soạn thảo hiện $mEditor | pha thêm $mExtra\n  chi tiết: tắt $offRow, bật $onRow, soạn thảo $onEditor, thêm $extra');
+    expect(mExtra, lessThanOrEqualTo(budgetReopen.inMilliseconds), reason: 'pha mở lại ghi chú thêm ${mExtra}ms (ngân sách ${budgetReopen.inMilliseconds}ms); số đo từng lần ở dòng PERF phía trên');
+    expect(mEditor, lessThan(budgetInteractive.inMilliseconds), reason: 'trình soạn thảo hiện sau ${mEditor}ms (ngân sách tương tác ${budgetInteractive.inMilliseconds}ms)');
   }, timeout: const Timeout(Duration(minutes: 5)));
 }
