@@ -15,7 +15,6 @@ removeLinksForEvent  # WP-09 SCR-EVN-DELETED: tính liên kết bị gỡ khi x�
 removeLinksForNote  # WP-09 SCR-EVN-DELETED: tính liên kết bị gỡ khi xóa ghi chú; mở khóa: như trên
 planFiguresFinal  # WP-16 SCR-PLAN-CURRENT: cờ số liệu gói đã chốt; mở khóa: chủ dự án chốt số liệu gói
 offlineOverflow  # WP-16 SCR-PLAN-LIMIT: mục vượt giới hạn tạo ngoại tuyến; mở khóa: đồng bộ thật áp giới hạn
-canSendAnalytics  # WP-15 SCR-PRIV-CONSENT: điều kiện gửi đo lường; mở khóa: bộ gửi đo lường thật
 planReminders  # WP-11 SCR-NOTIF-REMINDER: kế hoạch nhắc nhiều sự kiện, cắt theo giới hạn hệ điều hành; mở khóa: bộ hẹn nhắc nối nhiều sự kiện
 findOwnershipIssue  # WP-13 SCR-WS-TRANSFER-CONFIRM: bất biến một chủ sở hữu; mở khóa: kho thành viên thật kiểm bất biến
 applyLeave  # WP-13 SCR-WS-LEAVE: áp dụng rời không gian; mở khóa: kho thành viên thật

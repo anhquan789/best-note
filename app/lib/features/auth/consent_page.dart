@@ -10,7 +10,7 @@ import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
 
 /// SCR-PRIV-CONSENT — đồng ý đo lường, sau Đăng nhập và trước Giới thiệu.
-/// Lựa chọn lưu cục bộ (`privacyProvider`, kèm phiên bản chính sách + lịch sử). TODO(M1): đồng bộ theo tài khoản, bật/tắt Firebase Analytics theo `canSendAnalytics`.
+/// Lựa chọn lưu cục bộ (`privacyProvider`, kèm phiên bản chính sách + lịch sử). Đo lường đi qua `AnalyticsSink` (`canSendAnalytics`); TODO(M1): đồng bộ theo tài khoản và nối Firebase Analytics.
 class ConsentPage extends ConsumerStatefulWidget {
   const ConsentPage({super.key});
 

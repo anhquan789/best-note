@@ -19,6 +19,7 @@ import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
+import 'data/providers/analytics_providers.dart';
 import 'data/providers/error_providers.dart';
 import 'l10n/formats.dart';
 
@@ -67,6 +68,7 @@ class BestNoteApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final env = ref.watch(appEnvProvider);
     ref.watch(remoteFlagsBootProvider); // tải cờ tính năng từ xa một lần khi mở app
+    ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
     return MaterialApp.router(
       title: env.appName,
       debugShowCheckedModeBanner: false,
