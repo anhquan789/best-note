@@ -1,8 +1,5 @@
-import '../../core/models/workspace_role.dart';
-import '../../core/state/app_state.dart' show WorkspaceRolePermissions;
-
 /// Thao tác trên một ghi chú trong danh sách (SCR-NOTE-ACTIONS). Quyền thật phải do Security Rules thực thi;
-/// [NoteActionPermissions] chỉ để ẩn/khóa nút ở giao diện.
+/// giao diện chỉ hiện hành động được phép theo `availableNoteActions`.
 abstract class NoteActionsRepository {
   /// Số ghi chú ghim tối đa.
   static const maxPinned = 5;
@@ -33,16 +30,4 @@ class NoteActionException implements Exception {
   final NoteActionError error;
   @override
   String toString() => 'NoteActionException($error)';
-}
-
-/// Quyền theo vai trò: ghim là riêng của mỗi người nên ai cũng dùng được; còn lại cần quyền sửa.
-class NoteActionPermissions {
-  const NoteActionPermissions(this.role);
-  final WorkspaceRole role;
-  bool get canPin => true;
-  bool get canMove => role.canEdit;
-  bool get canStyle => role.canEdit;
-  bool get canTag => role.canEdit;
-  bool get canDuplicate => role.canEdit;
-  bool get canDelete => role.canEdit;
 }

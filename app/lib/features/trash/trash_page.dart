@@ -11,6 +11,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note.dart';
+import '../../data/notes/note_actions.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/repositories/trash_repository.dart';
 import '../../data/providers/trash_providers.dart';
@@ -83,6 +84,7 @@ class TrashPage extends ConsumerWidget {
     final trash = ref.watch(trashProvider);
     final offline = ref.watch(offlineProvider);
     final role = ref.watch(currentRoleProvider);
+    final trashActions = availableNoteActions(role, trashed: true);
     final folderNames = {for (final f in ref.watch(foldersProvider).asData?.value ?? const <Folder>[]) f.id: f.name};
     final now = ref.watch(clockProvider)();
     // Mục đã hết hạn (kể cả khi màn hình mở qua nửa đêm) không hiện nữa.
@@ -149,8 +151,8 @@ class TrashPage extends ConsumerWidget {
                 folderName: folderNames[n.folderId] ?? '',
                 folderGone: folderGone(n.folderId, folderNames),
                 now: now,
-                canRestore: role.canEdit,
-                canPurge: role.canAdmin,
+                canRestore: trashActions.contains(NoteAction.restore),
+                canPurge: trashActions.contains(NoteAction.purge),
                 offline: offline,
                 onRestore: () => restore([n]),
                 onPurge: () => purge(n),
