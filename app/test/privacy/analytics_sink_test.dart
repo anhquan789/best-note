@@ -38,7 +38,10 @@ void main() {
     test('đủ điều kiện: ghi đúng tên, thuộc tính và giờ', () {
       final s = _sink(state: _chose());
       s.log('screen_view', {'screen': 'notes'});
-      expect(s.records.map((r) => (r.name, r.props, r.atUtc)), [('screen_view', {'screen': 'notes'}, _t)]);
+      final r = s.records.single;
+      expect(r.name, 'screen_view');
+      expect(r.props, {'screen': 'notes'});
+      expect(r.atUtc, _t);
     });
     test('điều kiện được kiểm tại thời điểm ghi: rút đồng ý giữa chừng thì sự kiện sau không ghi', () {
       var allowed = true;
@@ -68,10 +71,14 @@ void main() {
       final s = ok()..log('screen_view', {'screen': 'notes_edit-1.2:3'});
       expect(s.records, hasLength(1));
     });
-    test('giá trị phải là chuỗi ngắn, số hoặc đúng/sai; danh sách, bản đồ, null thì bỏ', () {
-      for (final bad in <Object?>[[1], {'a': 1}, null, DateTime(2026)]) {
-        final s = ok()..log('screen_view', {'screen': bad ?? 'x'}.map((k, v) => MapEntry(k, bad)));
+    test('giá trị phải là chuỗi ngắn, số hữu hạn hoặc đúng/sai; danh sách, bản đồ, ngày giờ, vô cực thì bỏ', () {
+      for (final bad in <Object>[[1], {'a': 1}, DateTime(2026), double.infinity, double.nan]) {
+        final s = ok()..log('screen_view', {'screen': bad});
         expect(s.records, isEmpty, reason: '$bad');
+      }
+      for (final good in <Object>[3, 2.5, true, 'ok']) {
+        final s = ok()..log('screen_view', {'screen': good});
+        expect(s.records, hasLength(1), reason: '$good');
       }
     });
     test('mọi sự kiện trong danh sách cho phép có thể ghi với thuộc tính hợp lệ', () {
