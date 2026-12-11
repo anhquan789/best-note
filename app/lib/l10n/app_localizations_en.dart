@@ -12064,4 +12064,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crashBlockHome => 'Back to Notes';
+
+  @override
+  String get exportEstimateLabel => 'Estimated size';
+
+  @override
+  String get exportEstimateNone => 'Nothing selected';
 }

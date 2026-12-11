@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/models/workspace_role.dart';
+import '../../core/utils/byte_format.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -35,6 +36,18 @@ class _ExportPageState extends ConsumerState<ExportPage> {
   var _phase = _Phase.form;
   ExportedNote? _file;
   String? _msg;
+  Future<int>? _estimate;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshEstimate();
+  }
+
+  /// Tính lại dung lượng ước tính khi lựa chọn hoặc định dạng đổi; không chọn gì thì khỏi tính.
+  void _refreshEstimate() {
+    _estimate = (_include.notes || _include.events) ? ref.read(workspaceExportSizeProvider)(_include, _format) : null;
+  }
 
   Future<void> _create() async {
     setState(() => _phase = _Phase.running);
@@ -89,17 +102,34 @@ class _ExportPageState extends ConsumerState<ExportPage> {
             Text(context.l10n.settingsPrefsExportLead(ws), style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             SmHead(context.l10n.settingsPrefsExportIncludeHead),
             SmCard(children: [
-              SmSwitchRow(id: 'export-notes', title: context.l10n.settingsPrefsExportNotes, value: _include.notes, onChanged: (v) => setState(() => _include = _include.copyWith(notes: v))),
-              SmSwitchRow(id: 'export-events', title: context.l10n.settingsPrefsExportEvents, value: _include.events, onChanged: (v) => setState(() => _include = _include.copyWith(events: v))),
+              SmSwitchRow(id: 'export-notes', title: context.l10n.settingsPrefsExportNotes, value: _include.notes, onChanged: (v) => setState(() {
+                    _include = _include.copyWith(notes: v);
+                    _refreshEstimate();
+                  })),
+              SmSwitchRow(id: 'export-events', title: context.l10n.settingsPrefsExportEvents, value: _include.events, onChanged: (v) => setState(() {
+                    _include = _include.copyWith(events: v);
+                    _refreshEstimate();
+                  })),
             ]),
             const SizedBox(height: AppTokens.s2),
             Text(context.l10n.settingsPrefsExportAttach, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
             SmHead(context.l10n.settingsPrefsExportFormatHead),
             SmCard(children: [
-              PrefOption(key: const Key('export-fmt-readable'), title: context.l10n.settingsPrefsExportReadable, hint: context.l10n.settingsPrefsExportReadableHint, selected: _format == ExportFormat.readable, onTap: () => setState(() => _format = ExportFormat.readable)),
-              PrefOption(key: const Key('export-fmt-json'), title: context.l10n.settingsPrefsExportJson, hint: context.l10n.settingsPrefsExportJsonHint, selected: _format == ExportFormat.json, onTap: () => setState(() => _format = ExportFormat.json)),
-              PrefOption(key: const Key('export-fmt-both'), title: context.l10n.settingsPrefsExportBoth, hint: context.l10n.settingsPrefsExportBothHint, selected: _format == ExportFormat.both, onTap: () => setState(() => _format = ExportFormat.both)),
+              PrefOption(key: const Key('export-fmt-readable'), title: context.l10n.settingsPrefsExportReadable, hint: context.l10n.settingsPrefsExportReadableHint, selected: _format == ExportFormat.readable, onTap: () => setState(() {
+                    _format = ExportFormat.readable;
+                    _refreshEstimate();
+                  })),
+              PrefOption(key: const Key('export-fmt-json'), title: context.l10n.settingsPrefsExportJson, hint: context.l10n.settingsPrefsExportJsonHint, selected: _format == ExportFormat.json, onTap: () => setState(() {
+                    _format = ExportFormat.json;
+                    _refreshEstimate();
+                  })),
+              PrefOption(key: const Key('export-fmt-both'), title: context.l10n.settingsPrefsExportBoth, hint: context.l10n.settingsPrefsExportBothHint, selected: _format == ExportFormat.both, onTap: () => setState(() {
+                    _format = ExportFormat.both;
+                    _refreshEstimate();
+                  })),
             ]),
+            const SizedBox(height: AppTokens.s4),
+            _EstimateCard(estimate: _estimate),
             const SizedBox(height: AppTokens.s4),
             NoteBox(key: Key('export-locked-note'), tone: NoteTone.info, icon: 'lock', text: context.l10n.settingsPrefsExportLocked),
             const SizedBox(height: AppTokens.s2),
@@ -156,5 +186,37 @@ class _ExportPageState extends ConsumerState<ExportPage> {
         ],
       ),
     );
+  }
+}
+
+/// Khối "Dung lượng ước tính" (SCR-SET-EXPORT): "~ 1,9 MB" theo lựa chọn; "Chưa chọn gì" khi không chọn mục nào.
+class _EstimateCard extends StatelessWidget {
+  const _EstimateCard({required this.estimate});
+  final Future<int>? estimate;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l = context.l10n;
+    return SmCard(padding: const EdgeInsets.all(AppTokens.s4), children: [
+      Column(key: const Key('export-estimate'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(l.exportEstimateLabel, style: ts(t.ink3, AppTokens.tSm)),
+        const SizedBox(height: AppTokens.s1),
+        if (estimate == null)
+          Text(l.exportEstimateNone, key: const Key('export-estimate-none'), style: ts(t.ink2, AppTokens.tTitle, w: FontWeight.w800))
+        else
+          FutureBuilder<int>(
+            future: estimate,
+            builder: (context, snap) => Semantics(
+              liveRegion: true,
+              child: Text(
+                snap.hasData ? '~ ${formatBytes(snap.data!, lang: l.localeName)}' : (snap.hasError ? '—' : '…'),
+                key: const Key('export-estimate-value'),
+                style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800),
+              ),
+            ),
+          ),
+      ]),
+    ]);
   }
 }

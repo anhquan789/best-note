@@ -11644,4 +11644,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get crashBlockHome => 'Về Ghi chú';
+
+  @override
+  String get exportEstimateLabel => 'Dung lượng ước tính';
+
+  @override
+  String get exportEstimateNone => 'Chưa chọn gì';
 }

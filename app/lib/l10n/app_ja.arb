@@ -3470,5 +3470,7 @@
   "crashBlockTitle": "問題が発生しました",
   "crashBlockText": "この画面で問題が発生したため表示できません。もう一度試すか、ノートに戻ってください。",
   "crashBlockRetry": "もう一度試す",
-  "crashBlockHome": "ノートに戻る"
+  "crashBlockHome": "ノートに戻る",
+  "exportEstimateLabel": "推定サイズ",
+  "exportEstimateNone": "未選択"
 }

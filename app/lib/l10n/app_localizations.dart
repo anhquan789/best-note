@@ -20935,6 +20935,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Về Ghi chú'**
   String get crashBlockHome;
+
+  /// No description provided for @exportEstimateLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dung lượng ước tính'**
+  String get exportEstimateLabel;
+
+  /// No description provided for @exportEstimateNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa chọn gì'**
+  String get exportEstimateNone;
 }
 
 class _AppLocalizationsDelegate

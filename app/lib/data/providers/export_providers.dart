@@ -18,6 +18,18 @@ final noteFileSinkProvider = Provider<NoteFileSink?>((ref) => ref.watch(releaseM
 /// Tạo tệp zip xuất không gian đang mở từ DB trên máy. Ghi chú khóa + ẩn xem trước bị che nội dung. Ghi đè được trong test.
 typedef WorkspaceArchiveRunner = Future<ExportedNote> Function(ExportInclude include, ExportFormat format);
 
+/// Ước tính dung lượng tệp xuất theo lựa chọn và định dạng (dựng gói trong bộ nhớ rồi cộng kích thước các tệp; chưa nén nên là cận trên).
+/// Ghi chú khóa + ẩn xem trước được che như khi xuất thật. Ghi đè được trong test.
+typedef WorkspaceSizeEstimator = Future<int> Function(ExportInclude include, ExportFormat format);
+
+final workspaceExportSizeProvider = Provider<WorkspaceSizeEstimator>((ref) => (include, format) async {
+      final now = ref.read(clockProvider)();
+      final name = ref.read(currentWorkspaceProvider)?.name ?? 'Không gian';
+      final data = await exportWorkspace(ref.read(appDatabaseProvider), workspaceName: name, now: now);
+      final hidden = {for (final e in ref.read(noteLockSettingsProvider).entries) if (e.value.hidesContent) e.key};
+      return estimateArchiveBytes(buildArchive(data, include: include, format: format, hiddenNoteIds: hidden));
+    });
+
 final workspaceArchiveRunnerProvider = Provider<WorkspaceArchiveRunner>((ref) => (include, format) async {
       final now = ref.read(clockProvider)();
       final name = ref.read(currentWorkspaceProvider)?.name ?? 'Không gian';

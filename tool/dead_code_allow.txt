@@ -5,7 +5,6 @@ FakeRemoteGateway  # WP-07 (đồng bộ): cổng giả cho test/debug; mở kh�
 icsToEvents  # WP-15 SCR-SET-EXPORT: đọc .iCalendar; mở khóa: màn Nhập lịch
 importJson  # WP-15 SCR-SET-EXPORT: đọc gói JSON; mở khóa: màn Nhập gói xuất
 markdownToNote  # WP-15 SCR-NOTE-EXPORT: đọc Markdown; mở khóa: nhập ghi chú từ Markdown
-estimateArchiveBytes  # WP-15 SCR-SET-EXPORT: prototype có dòng ước tính dung lượng; mở khóa: thêm dòng ước tính vào màn Xuất (lát nhỏ, cần ảnh sáng/tối)
 parseShareLink  # WP-14 SCR-LINK-OPEN: phân tích liên kết https; mở khóa: khi có domain chia sẻ thật và màn mở liên kết
 changeEventTimeZone  # WP-08 SCR-CAL-TZ: đổi múi giờ giữ thời điểm; mở khóa: lựa chọn đổi múi giờ sự kiện ở màn sửa
 snapOutOfGap  # WP-08 SCR-CAL-TIME: đẩy giờ ra khỏi khoảng nhảy giờ mùa hè khi kéo giờ; mở khóa: kéo-thả giờ trên lưới ngày

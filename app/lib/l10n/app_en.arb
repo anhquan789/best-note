@@ -3470,5 +3470,7 @@
   "crashBlockTitle": "Something went wrong",
   "crashBlockText": "This screen ran into a problem and cannot be shown. Try again, or go back to Notes.",
   "crashBlockRetry": "Try again",
-  "crashBlockHome": "Back to Notes"
+  "crashBlockHome": "Back to Notes",
+  "exportEstimateLabel": "Estimated size",
+  "exportEstimateNone": "Nothing selected"
 }
