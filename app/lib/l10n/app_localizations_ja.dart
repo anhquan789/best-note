@@ -11196,4 +11196,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get crashBlockHome => 'ノートに戻る';
+
+  @override
+  String get exportEstimateLabel => '推定サイズ';
+
+  @override
+  String get exportEstimateNone => '未選択';
 }

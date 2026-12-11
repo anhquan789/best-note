@@ -88,6 +88,7 @@ void main() {
     await _tap(tester, 'export-notes-switch');
     await _tap(tester, 'export-events-switch');
     expect(find.text('Nothing selected'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox()); // bỏ trạng thái cũ trước khi mở lại ở ngôn ngữ khác
     await _open(tester, lang: 'ja');
     expect(_est(tester), '~ 1.9 MB');
     expect(find.text('推定サイズ'), findsOneWidget);
