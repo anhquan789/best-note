@@ -4431,6 +4431,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsM2SetupTitle => 'Tùy chỉnh lần đầu';
 
   @override
+  String get setupOfferTitle => 'Tùy chỉnh nhanh cho bạn';
+
+  @override
+  String get setupOfferText =>
+      'Chọn ngôn ngữ, giao diện và cỡ chữ trong ba bước ngắn. Bạn có thể đổi lại bất cứ lúc nào trong Cài đặt.';
+
+  @override
+  String get setupOfferStart => 'Thiết lập ngay';
+
+  @override
+  String get setupOfferLater => 'Để sau';
+
+  @override
   String get settingsM2SetupProposal =>
       'Đề xuất CS-14 — chờ chủ dự án duyệt ở G1 (GQ-33)';
 
@@ -11330,6 +11343,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsMoreLabelSetupDone => 'Tùy chỉnh lần đầu';
+
+  @override
+  String get settingsMoreLabelSetupOffered => 'Đã gợi ý tùy chỉnh lần đầu';
 
   @override
   String get smartDefaultTodo => 'Việc cần làm';

@@ -8073,6 +8073,30 @@ abstract class AppLocalizations {
   /// **'Tùy chỉnh lần đầu'**
   String get settingsM2SetupTitle;
 
+  /// No description provided for @setupOfferTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tùy chỉnh nhanh cho bạn'**
+  String get setupOfferTitle;
+
+  /// No description provided for @setupOfferText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ngôn ngữ, giao diện và cỡ chữ trong ba bước ngắn. Bạn có thể đổi lại bất cứ lúc nào trong Cài đặt.'**
+  String get setupOfferText;
+
+  /// No description provided for @setupOfferStart.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiết lập ngay'**
+  String get setupOfferStart;
+
+  /// No description provided for @setupOfferLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get setupOfferLater;
+
   /// No description provided for @settingsM2SetupProposal.
   ///
   /// In vi, this message translates to:
@@ -20353,6 +20377,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tùy chỉnh lần đầu'**
   String get settingsMoreLabelSetupDone;
+
+  /// No description provided for @settingsMoreLabelSetupOffered.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gợi ý tùy chỉnh lần đầu'**
+  String get settingsMoreLabelSetupOffered;
 
   /// No description provided for @smartDefaultTodo.
   ///

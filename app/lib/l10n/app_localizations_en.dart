@@ -4510,6 +4510,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsM2SetupTitle => 'First-time setup';
 
   @override
+  String get setupOfferTitle => 'Quick setup for you';
+
+  @override
+  String get setupOfferText =>
+      'Pick a language, theme and text size in three short steps. You can change them any time in Settings.';
+
+  @override
+  String get setupOfferStart => 'Set up now';
+
+  @override
+  String get setupOfferLater => 'Later';
+
+  @override
   String get settingsM2SetupProposal =>
       'Proposal CS-14 — awaiting owner approval at G1 (GQ-33)';
 
@@ -11719,6 +11732,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsMoreLabelSetupDone => 'First-time setup';
+
+  @override
+  String get settingsMoreLabelSetupOffered => 'First-time setup offered';
 
   @override
   String get smartDefaultTodo => 'Tasks to do';

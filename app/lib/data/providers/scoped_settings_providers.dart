@@ -70,6 +70,7 @@ class ScopedSettingsNotifier extends Notifier<ScopedValues> {
   void resetStudio() => _commit(resetPersonalize(state));
   void finishSetup() => _commit(markSetupDone(state));
   void restartSetup() => _commit(resetSetup(state));
+  void setupOffered() => _commit(markSetupOffered(state));
 
   void resetNotes() => _commit(resetNotesPrefs(state));
   void resetGestures() => _commit(resetGesturePrefs(state));

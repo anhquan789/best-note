@@ -4,6 +4,7 @@ import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/providers/note_lock_providers.dart';
+import 'package:best_note/data/providers/scoped_settings_providers.dart';
 import 'package:best_note/data/security/note_lock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +26,7 @@ Future<ProviderContainer> pumpApp(WidgetTester tester) async {
     ..signIn()
     ..consent()
     ..chooseWorkspace();
+  c.read(scopedSettingsProvider.notifier).setupOffered(); // gợi ý thiết lập lần đầu không phải đối tượng của bài kiểm này
   await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const BestNoteApp()));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));

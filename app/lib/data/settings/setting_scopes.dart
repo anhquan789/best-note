@@ -43,6 +43,7 @@ const settingDefs = [
   ...gestureDefs,
   ...personalizeDefs,
   defSetupDone,
+  defSetupOffered,
   ...reachDefs,
 ];
 
