@@ -58,12 +58,13 @@ Future<ProviderContainer> _pump(WidgetTester tester, {void Function(ScopedSettin
 }
 
 Finder _field(String id) => find.descendant(of: find.byKey(Key('block-$id')), matching: find.byType(TextField));
-DocBlock _block(ProviderContainer c, String id) => c.read(editorProvider(_args)).doc.blocks.firstWhere((b) => b.id == id);
+DocBlock _block(ProviderContainer c, String id) => c.read(editorProvider(_args)).requireValue.doc.blocks.firstWhere((b) => b.id == id);
 double _scaleOf(WidgetTester tester, String id) => MediaQuery.textScalerOf(tester.element(_field(id))).scale(1);
 
 Future<void> _type(WidgetTester tester, String id, String text) async {
   await tester.enterText(_field(id), text);
   await tester.pump();
+  await tester.pump(const Duration(seconds: 1)); // chờ tự lưu
 }
 
 void main() {
