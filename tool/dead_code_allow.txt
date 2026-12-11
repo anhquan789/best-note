@@ -24,7 +24,6 @@ shortcutFor  # WP-15 SCR-SET-SHORTCUTS: tra phím tắt; mở khóa: bàn phím 
 purgeDue  # WP-13 SCR-WS-DELETE: đến hạn xóa thật; mở khóa: máy chủ/tác vụ xóa không gian thật
 featureAvailableProvider  # WP-15 SCR-PRIV-KILLSWITCH: cờ tắt tính năng từ xa; mở khóa: cờ từ xa thật
 reminderAutoSyncProvider  # WP-11 SCR-NOTIF-REMINDER: tự đồng bộ lịch nhắc khi sự kiện đổi; mở khóa: bộ hẹn nhắc thật khả dụng
-notesPrefsProvider  # WP-15 SCR-SET-NOTES: tùy chọn ghi chú theo phạm vi; mở khóa: màn danh sách đọc tùy chọn này
 NoteSearchIndex  # WP-19 (Tìm kiếm): chỉ mục tìm kiếm bất biến trong bộ nhớ; mở khóa: tìm kiếm trên >5.000 ghi chú cần chỉ mục thay cho quét tuần tự
 knownMessages  # WP-18 (test): móc cho test đối chiếu bảng thông báo; giữ
 aboutVersionLine  # WP-18 (test): khóa mẫu của test l10n runtime; giữ

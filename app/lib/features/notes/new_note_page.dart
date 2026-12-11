@@ -10,6 +10,7 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_template.dart';
 import '../../data/providers/folders_providers.dart';
+import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/providers/templates_providers.dart';
 import '../../l10n/l10n.dart';
 
@@ -24,12 +25,21 @@ class NewNotePage extends ConsumerStatefulWidget {
 }
 
 class _NewNotePageState extends ConsumerState<NewNotePage> {
-  String _folder = '';
+  /// Thư mục người dùng tự chọn trên màn này; null = dùng thư mục mặc định trong Cài đặt › Ghi chú.
+  String? _picked;
 
   void _close() => context.canPop() ? context.pop() : context.go('/notes');
 
-  void _start({required String kind, String? template}) {
-    final q = {'start': kind, if (_folder.isNotEmpty) 'folder': _folder, 'tpl': ?template};
+  /// Thư mục đang chọn: lựa chọn của người dùng, hoặc mặc định của cài đặt (đã bị xóa thì coi như không có).
+  String _folder(List<Folder> folders) {
+    final picked = _picked;
+    if (picked != null) return picked;
+    final def = ref.read(notesPrefsProvider).folderId;
+    return folders.any((f) => f.id == def) ? def : '';
+  }
+
+  void _start({required String kind, String? template, required String folder}) {
+    final q = {'start': kind, if (folder.isNotEmpty) 'folder': folder, 'tpl': ?template};
     context.pushReplacement(Uri(path: '/notes/editor', queryParameters: q).toString());
   }
 
@@ -39,6 +49,8 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final folders = ref.watch(foldersProvider).asData?.value ?? const <Folder>[];
+    ref.watch(notesPrefsProvider); // đổi thư mục mặc định ở Cài đặt thì màn này cập nhật
+    final folder = _folder(folders);
     final templates = ref.watch(templatesProvider);
     final palette = t.eventColors;
 
@@ -75,14 +87,14 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           _Label(context.l10n.newNoteSaveIn),
           Wrap(spacing: 8, runSpacing: 0, children: [
-            _Pick(label: context.l10n.noteActNoFolder, icon: 'notes', selected: _folder.isEmpty, onTap: () => setState(() => _folder = '')),
-            for (final f in folders) _Pick(label: f.name, icon: 'folder', iconColor: palette[f.colorIndex % palette.length], selected: _folder == f.id, onTap: () => setState(() => _folder = f.id)),
+            _Pick(label: context.l10n.noteActNoFolder, icon: 'notes', selected: folder.isEmpty, onTap: () => setState(() => _picked = '')),
+            for (final f in folders) _Pick(label: f.name, icon: 'folder', iconColor: palette[f.colorIndex % palette.length], selected: folder == f.id, onTap: () => setState(() => _picked = f.id)),
           ]),
           _Label(context.l10n.newNoteStartFrom),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(child: _StartCard(title: context.l10n.newNoteBlank, sub: context.l10n.newNoteBlankSub, icon: 'note', onTap: () => _start(kind: 'blank'))),
+            Expanded(child: _StartCard(title: context.l10n.newNoteBlank, sub: context.l10n.newNoteBlankSub, icon: 'note', onTap: () => _start(kind: 'blank', folder: folder))),
             const SizedBox(width: AppTokens.s3),
-            Expanded(child: _StartCard(title: context.l10n.newNoteChecklist, sub: context.l10n.newNoteChecklistSub, icon: 'checklist', onTap: () => _start(kind: 'checklist'))),
+            Expanded(child: _StartCard(title: context.l10n.newNoteChecklist, sub: context.l10n.newNoteChecklistSub, icon: 'checklist', onTap: () => _start(kind: 'checklist', folder: folder))),
           ]),
           const SizedBox(height: AppTokens.s3),
           _WideCard(
@@ -105,7 +117,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
               PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: () => ref.invalidate(templatesProvider)),
             ]),
             data: (list) => Wrap(spacing: 8, runSpacing: 8, children: [
-              for (final tp in list.where((x) => !x.custom).take(4)) _TplChip(template: tp, color: palette[tp.colorIndex % palette.length], onTap: () => _start(kind: 'template', template: tp.id)),
+              for (final tp in list.where((x) => !x.custom).take(4)) _TplChip(template: tp, color: palette[tp.colorIndex % palette.length], onTap: () => _start(kind: 'template', template: tp.id, folder: folder)),
               _TplChip(label: context.l10n.newNoteSeeAll, icon: 'template', onTap: () => context.push('/notes/templates')),
             ]),
           ),
