@@ -89,6 +89,8 @@ class _EditFormState extends ConsumerState<_EditForm> {
   late int _color;
   String? _rrule; // luật lặp đang chọn (null = không lặp)
   late String _location, _eventTz;
+  late final String _eventTzOrigin; // múi giờ lúc mở form: đổi về đây thì không còn gì để báo
+  String? _tzNote, _tzWarn; // kết quả của lần đổi múi giờ gần nhất (giờ mới; luật lặp dời / lần lặp lệch)
   late List<String> _attendees;
   late List<int> _reminders;
   late final String _snapshot;
@@ -110,6 +112,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     _attendees = series.attendees;
     _reminders = series.reminders;
     _eventTz = series.tz ?? _tz;
+    _eventTzOrigin = _eventTz;
     _allDay = e.allDay;
     final (first, last) = e.daySpan(_tz);
     _date = first;
@@ -185,9 +188,26 @@ class _EditFormState extends ConsumerState<_EditForm> {
     if (v.isNotEmpty) await ensureReminderPermission(context, ref);
   }
 
+  /// SCR-CAL-TZ: đổi múi giờ bằng [changeEventTimeZone] (giữ nguyên thời điểm, dời BYDAY của luật hằng tuần khi ngày lệch) rồi báo kết quả:
+  /// giờ bắt đầu theo múi giờ mới và, nếu có, luật lặp đã dời hoặc các lần lặp sẽ lệch giờ (giờ mùa hè khác nhau).
   Future<void> _pickTz() async {
-    final v = await showTimeZoneSheet(context, current: _eventTz, viewerTz: _tz, atUtc: _startUtc, canEdit: ref.read(currentRoleProvider).canEdit, labels: ref.read(calendarLabelsProvider));
-    if (v != null && mounted) setState(() => _eventTz = v);
+    final l10n = context.l10n, labels = ref.read(calendarLabelsProvider);
+    final v = await showTimeZoneSheet(context, current: _eventTz, viewerTz: _tz, atUtc: _startUtc, canEdit: ref.read(currentRoleProvider).canEdit, labels: labels);
+    if (v == null || !mounted || v == _eventTz) return;
+    final draft = CalendarEvent.timed(id: widget.event.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: _eventTz, rrule: _rrule);
+    final change = changeEventTimeZone(draft, v);
+    final ruleShifted = change.event.rrule != _rrule;
+    setState(() {
+      _eventTz = change.event.tz!;
+      _rrule = change.event.rrule;
+      if (_eventTz == _eventTzOrigin) {
+        _tzNote = _tzWarn = null;
+        return;
+      }
+      _tzNote = l10n.calTzStartAt(_tzName(_eventTz), labels.hm(wallTime(change.event.startUtc!, _eventTz)));
+      final warn = [if (ruleShifted) l10n.calTzRuleShifted, if (change.occurrencesMoved) l10n.calTzOccurrencesMoved];
+      _tzWarn = warn.isEmpty ? null : warn.join(' ');
+    });
   }
 
   /// Chỉ giữ người tham gia còn là thành viên (người đã rời không gian bị loại, không chặn việc lưu).
@@ -469,6 +489,17 @@ class _EditFormState extends ConsumerState<_EditForm> {
                             label: context.l10n.calEventTimeZone,
                             trailing: Text(_tzName(_eventTz), key: const Key('edit-tz-summary'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
                             onTap: _busy ? null : _pickTz,
+                          ),
+                        if (!_allDay && !widget.event.isRecurring && _tzNote != null)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
+                            child: Semantics(
+                              liveRegion: true,
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Text(_tzNote!, key: const Key('edit-tz-note'), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
+                                if (_tzWarn != null) Text(_tzWarn!, key: const Key('edit-tz-warn'), style: ts(t.warn, AppTokens.tXs, h: 1.45)),
+                              ]),
+                            ),
                           ),
                         row(
                           label: context.l10n.calRepeatTitle,

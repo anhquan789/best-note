@@ -47,30 +47,4 @@ void main() {
       expect(r.start, 600);
     });
   });
-
-  group('effectiveWallMinutes (khoảng nhảy giờ mùa hè)', () {
-    final ny = DateTime(2026, 3, 8); // New York nhảy 02:00 → 03:00
-    final berlin = DateTime(2026, 3, 29); // Berlin nhảy 02:00 → 03:00
-    test('giờ rơi vào khoảng nhảy được đẩy tới sau khoảng nhảy', () {
-      expect(effectiveWallMinutes(ny, 2 * 60 + 30, 'America/New_York'), 3 * 60 + 30);
-      expect(effectiveWallMinutes(ny, 2 * 60, 'America/New_York'), 3 * 60);
-      expect(effectiveWallMinutes(ny, 2 * 60 + 15, 'America/New_York'), 3 * 60 + 15);
-      expect(effectiveWallMinutes(berlin, 2 * 60 + 45, 'Europe/Berlin'), 3 * 60 + 45);
-    });
-    test('giờ sát hai phía khoảng nhảy giữ nguyên', () {
-      expect(effectiveWallMinutes(ny, 1 * 60 + 45, 'America/New_York'), 1 * 60 + 45);
-      expect(effectiveWallMinutes(ny, 3 * 60, 'America/New_York'), 3 * 60);
-    });
-    test('ngày thường cùng múi giờ không đổi', () {
-      expect(effectiveWallMinutes(DateTime(2026, 3, 9), 2 * 60 + 30, 'America/New_York'), 2 * 60 + 30);
-    });
-    test('múi giờ không có giờ mùa hè không bao giờ đổi', () {
-      for (final m in [0, 150, 780, 1425]) {
-        expect(effectiveWallMinutes(ny, m, 'Asia/Ho_Chi_Minh'), m);
-      }
-    });
-    test('giờ xảy ra hai lần (đồng hồ lùi) giữ nguyên', () {
-      expect(effectiveWallMinutes(DateTime(2026, 11, 1), 1 * 60 + 30, 'America/New_York'), 1 * 60 + 30);
-    });
-  });
 }

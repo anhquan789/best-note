@@ -2458,6 +2458,24 @@ abstract class AppLocalizations {
   /// **'Bạn xem được múi giờ nhưng không sửa.'**
   String get calTzLocked;
 
+  /// No description provided for @calTzStartAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ bắt đầu ở {zone}: {time}'**
+  String calTzStartAt(String zone, String time);
+
+  /// No description provided for @calTzRuleShifted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày lặp trong tuần đã dời theo múi giờ mới.'**
+  String get calTzRuleShifted;
+
+  /// No description provided for @calTzOccurrencesMoved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ mùa hè khác nhau nên một số lần lặp sẽ lệch giờ so với trước.'**
+  String get calTzOccurrencesMoved;
+
   /// No description provided for @calEventLocation.
   ///
   /// In vi, this message translates to:

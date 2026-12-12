@@ -1289,6 +1289,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calTzLocked => 'You can see the time zone but not edit it.';
 
   @override
+  String calTzStartAt(String zone, String time) {
+    return 'Start time in $zone: $time';
+  }
+
+  @override
+  String get calTzRuleShifted =>
+      'Repeat weekdays moved to match the new time zone.';
+
+  @override
+  String get calTzOccurrencesMoved =>
+      'Daylight saving differs, so some repeats will shift in time.';
+
+  @override
   String get calEventLocation => 'Location';
 
   @override

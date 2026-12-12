@@ -11,6 +11,7 @@ import 'package:best_note/data/providers/reminder_providers.dart';
 import 'package:best_note/data/fake/fake_reminder_permission_service.dart';
 import 'package:best_note/data/reminders/reminder_permission.dart';
 import 'package:best_note/features/calendar/calendar_event_edit_page.dart';
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,12 +33,12 @@ CalendarEvent single() => CalendarEvent.timed(id: 'one', title: 'Họp', startUt
 // Sự kiện ở New York vào ngày chuyển sang giờ mùa hè (2026-03-08): 00:00-01:00 EST.
 CalendarEvent springNy() => CalendarEvent.timed(id: 'sp', title: 'Trực', startUtc: DateTime.utc(2026, 3, 8, 5), endUtc: DateTime.utc(2026, 3, 8, 6), tz: ny);
 
-Future<ProviderContainer> open(WidgetTester tester, CalendarEvent e, {String viewerTz = vn, DateTime? now}) async {
+Future<ProviderContainer> open(WidgetTester tester, CalendarEvent e, {String viewerTz = vn, DateTime? now, bool dark = false, double scale = 1}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final repo = FakeCalendarRepository();
   await tester.runAsync(() => repo.createEvent(e));
-  final router = GoRouter(initialLocation: '/edit', routes: [
+  final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('gốc'))),
     GoRoute(path: '/edit', builder: (_, _) => CalendarEventEditPage(eventId: e.id)),
   ]);
@@ -56,9 +57,9 @@ Future<ProviderContainer> open(WidgetTester tester, CalendarEvent e, {String vie
       c = ProviderScope.containerOf(context);
       return MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        theme: buildTheme(Brightness.light),
+        theme: buildTheme(dark ? Brightness.dark : Brightness.light),
         routerConfig: router,
-        builder: (context, c) => MediaQuery(data: MediaQuery.of(context).copyWith(disableAnimations: true), child: c!),
+        builder: (context, c) => MediaQuery(data: MediaQuery.of(context).copyWith(disableAnimations: true, textScaler: TextScaler.linear(scale)), child: c!),
       );
     }),
   ));
@@ -66,6 +67,9 @@ Future<ProviderContainer> open(WidgetTester tester, CalendarEvent e, {String vie
   c.listen(calendarProvider, (_, _) {});
   c.listen(membersProvider, (_, _) {});
   await tester.pump(const Duration(milliseconds: 400));
+  router.push('/edit');
+  await tester.pump();
+  await tester.pump();
   await tester.pump(const Duration(milliseconds: 100));
   return c;
 }
@@ -185,5 +189,43 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('02:30'), findsWidgets);
     });
+  });
+
+  group('ba ngôn ngữ, sáng/tối, chữ 200%', () {
+    test('chuỗi mới có đủ vi/en/ja và giữ tham số', () async {
+      for (final code in ['vi', 'en', 'ja']) {
+        final l = await AppLocalizations.delegate.load(Locale(code));
+        expect(l.calTzStartAt('Tokyo', '11:00'), allOf(contains('Tokyo'), contains('11:00')), reason: code);
+        expect(l.calTzRuleShifted, isNotEmpty, reason: code);
+        expect(l.calTzOccurrencesMoved, isNotEmpty, reason: code);
+      }
+      expect((await AppLocalizations.delegate.load(const Locale('en'))).calTzStartAt('Tokyo', '11:00'), 'Start time in Tokyo: 11:00');
+      expect((await AppLocalizations.delegate.load(const Locale('ja'))).calTzStartAt('東京', '11:00'), '東京での開始時刻: 11:00');
+    });
+
+    for (final dark in [false, true]) {
+      for (final scale in [1.0, 2.0]) {
+        testWidgets('ghi chú đổi múi giờ + cảnh báo không tràn (dark=$dark, chữ x$scale)', (tester) async {
+          await open(tester, single(), dark: dark, scale: scale);
+          await setWeekly(tester);
+          await pickZone(tester, ny);
+          expect(find.byKey(const Key('edit-tz-note')), findsOneWidget);
+          expect(find.byKey(const Key('edit-tz-warn')), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        });
+
+        testWidgets('thông báo giờ nhảy trong bảng chọn giờ không tràn (dark=$dark, chữ x$scale)', (tester) async {
+          await open(tester, springNy(), viewerTz: ny, now: DateTime(2026, 3, 8, 8), dark: dark, scale: scale);
+          await tester.tap(find.text('Bắt đầu'));
+          await tester.pumpAndSettle();
+          await tapVisible(tester, find.byKey(const Key('hour-02')));
+          await tester.pump(const Duration(milliseconds: 500));
+          await tapVisible(tester, find.byKey(const Key('min-30')));
+          await tester.pump(const Duration(milliseconds: 500));
+          expect(find.textContaining('sẽ lưu thành 03:00'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
   });
 }

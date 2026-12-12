@@ -393,6 +393,19 @@
   "calTzPrevDay": "前日",
   "calTzSameDay": "同じ日",
   "calTzLocked": "タイムゾーンは閲覧のみで、編集はできません。",
+  "calTzStartAt": "{zone}での開始時刻: {time}",
+  "@calTzStartAt": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calTzRuleShifted": "繰り返しの曜日を新しいタイムゾーンに合わせて移しました。",
+  "calTzOccurrencesMoved": "夏時間の違いにより、一部の繰り返しの時刻がずれます。",
   "calEventLocation": "場所",
   "calEventAttendees": "参加者",
   "calEventTimeZone": "タイムゾーン",

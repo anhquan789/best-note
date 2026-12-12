@@ -584,6 +584,19 @@
   "calTzPrevDay": "hôm trước",
   "calTzSameDay": "cùng ngày",
   "calTzLocked": "Bạn xem được múi giờ nhưng không sửa.",
+  "calTzStartAt": "Giờ bắt đầu ở {zone}: {time}",
+  "@calTzStartAt": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calTzRuleShifted": "Ngày lặp trong tuần đã dời theo múi giờ mới.",
+  "calTzOccurrencesMoved": "Giờ mùa hè khác nhau nên một số lần lặp sẽ lệch giờ so với trước.",
   "calEventLocation": "Địa điểm",
   "calEventAttendees": "Người tham gia",
   "calEventTimeZone": "Múi giờ",

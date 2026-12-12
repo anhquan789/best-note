@@ -1246,6 +1246,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calTzLocked => 'タイムゾーンは閲覧のみで、編集はできません。';
 
   @override
+  String calTzStartAt(String zone, String time) {
+    return '$zoneでの開始時刻: $time';
+  }
+
+  @override
+  String get calTzRuleShifted => '繰り返しの曜日を新しいタイムゾーンに合わせて移しました。';
+
+  @override
+  String get calTzOccurrencesMoved => '夏時間の違いにより、一部の繰り返しの時刻がずれます。';
+
+  @override
   String get calEventLocation => '場所';
 
   @override

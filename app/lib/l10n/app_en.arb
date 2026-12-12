@@ -393,6 +393,19 @@
   "calTzPrevDay": "previous day",
   "calTzSameDay": "same day",
   "calTzLocked": "You can see the time zone but not edit it.",
+  "calTzStartAt": "Start time in {zone}: {time}",
+  "@calTzStartAt": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calTzRuleShifted": "Repeat weekdays moved to match the new time zone.",
+  "calTzOccurrencesMoved": "Daylight saving differs, so some repeats will shift in time.",
   "calEventLocation": "Location",
   "calEventAttendees": "Attendees",
   "calEventTimeZone": "Time zone",

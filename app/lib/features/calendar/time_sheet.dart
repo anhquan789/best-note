@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/utils/drag_time.dart' show snapOutOfGap;
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
@@ -51,11 +52,12 @@ class _TimeSheetState extends State<TimeSheet> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final h = _cur ~/ 60, m = _cur % 60;
+    // Giờ rơi vào khoảng nhảy của giờ mùa hè được đẩy tới ngay sau khoảng nhảy (snapOutOfGap); "Xong" trả về giờ đã đẩy.
+    final eff = DayRange(snapOutOfGap(widget.day, _r.start, widget.zone), snapOutOfGap(widget.day, _r.end, widget.zone));
     String? dst;
-    for (final v in [_r.start, _r.end]) {
-      final eff = effectiveWallMinutes(widget.day, v, widget.zone);
-      if (eff != v) {
-        dst = context.l10n.timeSheetDstGap(_hm(context.l10n.localeName, v), _hm(context.l10n.localeName, eff));
+    for (final (picked, actual) in [(_r.start, eff.start), (_r.end, eff.end)]) {
+      if (actual != picked) {
+        dst = context.l10n.timeSheetDstGap(_hm(context.l10n.localeName, picked), _hm(context.l10n.localeName, actual));
         break;
       }
     }
@@ -98,9 +100,9 @@ class _TimeSheetState extends State<TimeSheet> {
             style: ts(_r.valid ? t.ink2 : t.danger, AppTokens.tSm, w: FontWeight.w600, h: 1.4),
           ),
         ),
-        if (dst != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(dst, style: ts(t.warn, AppTokens.tXs, h: 1.45))),
+        if (dst != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Semantics(liveRegion: true, child: Text(dst, style: ts(t.warn, AppTokens.tXs, h: 1.45)))),
       ]),
-      actions: SheetActions(prefix: 'time', canEdit: widget.canEdit, doneEnabled: _r.valid, onDone: () => Navigator.of(context).pop(_r)),
+      actions: SheetActions(prefix: 'time', canEdit: widget.canEdit, doneEnabled: _r.valid && eff.valid, onDone: () => Navigator.of(context).pop(eff)),
     );
   }
 }

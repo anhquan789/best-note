@@ -141,7 +141,7 @@ void main() {
     final note = find.textContaining('02:30 không có vào ngày này');
     expect(find.ancestor(of: note, matching: find.byWidgetPredicate((w) => w is Semantics && w.properties.liveRegion == true)), findsOneWidget, reason: 'thông báo phải là liveRegion');
     await tapKey(tester, 'time-done');
-    expect(result, const DayRange(180, 240), reason: 'Xong trả về giờ đã đẩy ra khỏi khoảng nhảy, độ dài giữ nguyên');
+    expect(result, const DayRange(180, 210), reason: 'Xong trả về giờ đã đẩy ra khỏi khoảng nhảy: bắt đầu 02:30 → 03:00, kết thúc 03:30 giữ nguyên');
     await unmount(tester);
   });
 

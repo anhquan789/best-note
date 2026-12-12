@@ -1,4 +1,3 @@
-import 'event_time.dart';
 
 /// Logic thuần của bảng chọn giờ bước 15 phút (SCR-CAL-TIME, Gói WP-08).
 const timeStepMinutes = 15;
@@ -32,11 +31,4 @@ DayRange retimeStart(DayRange r, int start) {
 DayRange retimeEnd(DayRange r, int end) {
   final e = snapToStep(end);
   return DayRange(r.start, e < timeStepMinutes ? timeStepMinutes : e);
-}
-
-/// Giờ (phút từ 00:00) thực sự dùng được của [minutes] trong [day] tại múi giờ [zone]:
-/// khác [minutes] khi giờ đó rơi vào khoảng nhảy của giờ mùa hè (đồng hồ nhảy tới).
-int effectiveWallMinutes(DateTime day, int minutes, String zone) {
-  final wall = resolveWall(DateTime(day.year, day.month, day.day, minutes ~/ 60, minutes % 60), zone).wall;
-  return wall.hour * 60 + wall.minute;
 }
