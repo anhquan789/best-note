@@ -1,6 +1,7 @@
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/calendar/time_steps.dart';
 import 'package:best_note/features/calendar/time_sheet.dart';
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -19,6 +20,7 @@ Future<void> open(
   String zone = 'Asia/Ho_Chi_Minh',
   double scale = 1,
   bool reduceMotion = false,
+  bool dark = false,
 }) async {
   result = null;
   closed = false;
@@ -26,7 +28,7 @@ Future<void> open(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(MaterialApp(
     key: UniqueKey(),
-    theme: buildTheme(Brightness.light),
+    theme: buildTheme(dark ? Brightness.dark : Brightness.light),
     builder: (context, c) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale), disableAnimations: reduceMotion), child: c!),
     home: Scaffold(
       body: Builder(
@@ -176,5 +178,75 @@ void main() {
     await open(tester, scale: 2, editEnd: true);
     expect(tester.takeException(), isNull);
     await unmount(tester);
+  });
+
+  group('giờ mơ hồ khi đồng hồ lùi (resolveWall)', () {
+    final ny = DateTime(2026, 11, 1); // New York lùi 02:00 → 01:00: 01:30 xảy ra hai lần
+    bool live(WidgetTester t, Finder f) => find.ancestor(of: f, matching: find.byWidgetPredicate((w) => w is Semantics && w.properties.liveRegion == true)).evaluate().isNotEmpty;
+
+    testWidgets('chọn 01:30 ngày lùi giờ: báo giờ xảy ra hai lần và nêu lần được lưu (liveRegion); giờ trả về không đổi', (tester) async {
+      await open(tester, range: const DayRange(30, 90), day: ny, zone: 'America/New_York');
+      await tapKey(tester, 'hour-01');
+      await tapKey(tester, 'min-30');
+      final note = find.textContaining('01:30 xảy ra hai lần');
+      expect(note, findsOneWidget);
+      expect(find.textContaining('sẽ lưu theo lần đầu (UTC−4)'), findsOneWidget, reason: 'lần đầu là giờ mùa hè UTC−4 (resolveWall chọn lần sớm hơn)');
+      expect(live(tester, note), isTrue);
+      expect(find.textContaining('không có vào ngày này'), findsNothing);
+      await tapKey(tester, 'time-done');
+      expect(result, const DayRange(90, 150), reason: 'chỉ thêm thông báo, không đổi giờ được trả về');
+      await unmount(tester);
+    });
+
+    testWidgets('ngày thường, ngày khác của cùng múi giờ và múi giờ không có giờ mùa hè: không có thông báo', (tester) async {
+      for (final (day, zone) in [(DateTime(2026, 11, 2), 'America/New_York'), (DateTime(2026, 11, 1), 'Asia/Ho_Chi_Minh')]) {
+        await open(tester, range: const DayRange(30, 90), day: day, zone: zone);
+        await tapKey(tester, 'hour-01');
+        await tapKey(tester, 'min-30');
+        expect(find.textContaining('xảy ra hai lần'), findsNothing, reason: '$day $zone');
+        await unmount(tester);
+      }
+    });
+
+    testWidgets('01:00 và 01:45 cùng ngày lùi giờ cũng mơ hồ, 02:00 thì không; chọn giờ kết thúc cũng được báo', (tester) async {
+      await open(tester, range: const DayRange(0, 30), day: ny, zone: 'America/New_York', editEnd: true);
+      await tapKey(tester, 'hour-01');
+      await tapKey(tester, 'min-45');
+      expect(find.textContaining('01:45 xảy ra hai lần'), findsOneWidget);
+      await tapKey(tester, 'hour-02');
+      await tapKey(tester, 'min-00');
+      expect(find.textContaining('xảy ra hai lần'), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('ngày nhảy giờ mùa xuân vẫn chỉ báo giờ nhảy, không báo mơ hồ', (tester) async {
+      await open(tester, range: const DayRange(105, 165), day: DateTime(2026, 3, 8), zone: 'America/New_York');
+      await tapKey(tester, 'hour-02');
+      await tapKey(tester, 'min-30');
+      expect(find.textContaining('không có vào ngày này'), findsOneWidget);
+      expect(find.textContaining('xảy ra hai lần'), findsNothing);
+      await unmount(tester);
+    });
+
+    for (final dark in [false, true]) {
+      for (final scale in [1.0, 2.0]) {
+        testWidgets('thông báo giờ mơ hồ không tràn (dark=$dark, chữ x$scale)', (tester) async {
+          await open(tester, range: const DayRange(30, 90), day: ny, zone: 'America/New_York', dark: dark, scale: scale);
+          await tapKey(tester, 'hour-01');
+          await tapKey(tester, 'min-30');
+          expect(find.textContaining('xảy ra hai lần'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+          await unmount(tester);
+        });
+      }
+    }
+
+    test('chuỗi mới có đủ vi/en/ja và giữ tham số', () async {
+      for (final code in ['vi', 'en', 'ja']) {
+        final l = await AppLocalizations.delegate.load(Locale(code));
+        expect(l.timeSheetAmbiguous('01:30', 'UTC−4'), allOf(contains('01:30'), contains('UTC−4')), reason: code);
+      }
+      expect((await AppLocalizations.delegate.load(const Locale('en'))).timeSheetAmbiguous('01:30', 'UTC−4'), '01:30 happens twice on this day (clocks go back), so the first one (UTC−4) will be saved.');
+    });
   });
 }
