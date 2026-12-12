@@ -23,6 +23,10 @@ const _n = 5000, _runs = 7, _warmup = 1;
 const budgetFilter = Duration(milliseconds: 100);
 const budgetTypeToFirstRow = Duration(milliseconds: 400);
 
+/// Lần lọc ĐẦU sau khi nạp danh sách (chưa có chuỗi đã bỏ dấu nhớ sẵn): phải bỏ dấu cả 5.000 ghi chú một lần. Chỉ xảy ra một lần mỗi lần nạp
+/// danh sách nên cho rộng hơn: 250 ms.
+const budgetColdFilter = Duration(milliseconds: 250);
+
 final _tagNames = {for (var i = 0; i < 20; i++) 't$i': 'Thẻ số $i'};
 
 List<NoteItem> notes() => [
@@ -80,6 +84,21 @@ void main() {
     print('PERF search-filter-5000 (trung vị $_runs lần sau $_warmup làm nóng, ms): $results');
     final worst = results.entries.reduce((a, b) => a.value >= b.value ? a : b);
     expect(worst.value, lessThan(budgetFilter.inMilliseconds), reason: 'lọc "${worst.key}" mất ${worst.value}ms (ngân sách ${budgetFilter.inMilliseconds}ms); số đo từng truy vấn ở dòng PERF phía trên');
+  });
+
+  test('lần lọc đầu sau khi nạp danh sách (chưa nhớ chuỗi đã bỏ dấu): trung vị 5 lần trong ngân sách', () {
+    final ms = <int>[];
+    for (var i = 0; i < 5; i++) {
+      final fresh = notes(); // đối tượng mới nên chưa có gì được nhớ
+      final sw = Stopwatch()..start();
+      searchNotes(fresh, 'ngan', tagNames: _tagNames);
+      sw.stop();
+      ms.add(sw.elapsedMilliseconds);
+    }
+    final m = median(ms);
+    // ignore: avoid_print
+    print('PERF search-first-filter-5000 (trung vị 5 lần, ms): $m; từng lần $ms');
+    expect(m, lessThan(budgetColdFilter.inMilliseconds), reason: 'lần lọc đầu mất ${m}ms (ngân sách ${budgetColdFilter.inMilliseconds}ms); từng lần: $ms');
   });
 
   testWidgets('màn tìm kiếm 5.000 ghi chú: từ lúc gõ tới lúc có dòng kết quả đầu, trung vị $_runs lần, trong ngân sách', (tester) async {
