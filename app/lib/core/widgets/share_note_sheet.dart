@@ -110,7 +110,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
         ),
       );
     } else if (share.isLoading && !share.hasValue) {
-      body = Semantics(label: context.l10n.shareLoading, child: const Padding(padding: EdgeInsets.symmetric(vertical: 24), child: Center(child: CircularProgressIndicator())));
+      body = Semantics(label: context.l10n.shareLoading, child: const Padding(padding: EdgeInsets.symmetric(vertical: AppTokens.s6), child: Center(child: CircularProgressIndicator())));
     } else if (share.hasError && !share.hasValue) {
       body = StateBlock(
         art: const ToneArt(icon: 'cloud_off', tone: NoteTone.warn),
@@ -136,7 +136,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
         body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _ObjectCard(title: widget.title),
           if (noLink) NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.shareOfflineNoLink) else if (offline) NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.shareOfflineHasLink),
-          if (offline) const SizedBox(height: 12),
+          if (offline) const SizedBox(height: AppTokens.s3),
           _Section(context.l10n.shareWhoCanOpen),
           _Option(
             selected: !isPub,
@@ -163,14 +163,14 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
           ),
           if (_warn && !isPub)
             Container(
-              margin: const EdgeInsets.symmetric(vertical: 8),
-              padding: const EdgeInsets.all(16),
+              margin: const EdgeInsets.symmetric(vertical: AppTokens.s2),
+              padding: const EdgeInsets.all(AppTokens.s4),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Semantics(liveRegion: true, child: Text(context.l10n.shareWarnTitle, style: ts(t.warn, AppTokens.tBody, w: FontWeight.w800))),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppTokens.s2),
                 Text(context.l10n.shareWarnText, style: ts(t.ink, AppTokens.tSm, h: 1.4)),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppTokens.s3),
                 Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 8, children: [
                   PillButton(label: context.l10n.shareCancel, kind: BtnKind.text, expand: false, onTap: () => setState(() => _warn = false)),
                   PillButton(
@@ -187,33 +187,33 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
                 ]),
               ]),
             ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           if (!isPub) _MemberPerm(preview: _preview, workspace: workspace, onPick: (r) => setState(() => _preview = r)) else _PublicPerm(onOff: _busy ? null : () => _run(ref.read(shareProvider(widget.noteId).notifier).disablePublic)),
           _Section(context.l10n.shareLink),
           _LinkBox(link: active, host: host, noLink: noLink, flash: _copied),
           if (!noLink) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               AppIcon.sm('lock', color: t.ink3),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppTokens.s2),
               Expanded(child: Text(context.l10n.shareAnatomy, style: ts(t.ink3, AppTokens.tXs, h: 1.4))),
             ]),
           ],
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           PillButton(label: _copied ? context.l10n.shareCopied : context.l10n.shareCopy, kind: BtnKind.tonal, leading: _copied ? 'check' : 'copy', onTap: noLink || active == null ? null : () => _copy(active)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           PillButton(label: context.l10n.shareSend, leading: 'share_ios', onTap: noLink || active == null ? null : () => _toast(context.l10n.shareSoon)),
         ]);
       }
     }
 
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
-        const SizedBox(height: 12),
+        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+        const SizedBox(height: AppTokens.s3),
         Semantics(header: true, child: Text(context.l10n.shareSheetTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         body,
       ]),
     );
@@ -225,7 +225,7 @@ class _Section extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(0, 20, 0, 8),
+        padding: const EdgeInsets.fromLTRB(0, AppTokens.s5, 0, AppTokens.s2),
         child: Semantics(header: true, child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6))),
       );
 }
@@ -238,12 +238,12 @@ class _ObjectCard extends StatelessWidget {
     final t = context.tokens;
     final palette = t.eventColors;
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: AppTokens.s3),
+      padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
       child: Row(children: [
         Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: palette.first, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon('note', color: t.onColor)),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppTokens.s3),
         Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
       ]),
     );
@@ -271,19 +271,19 @@ class _Option extends StatelessWidget {
           opacity: locked || disabled ? .55 : 1,
           child: Container(
             constraints: const BoxConstraints(minHeight: 64),
-            margin: const EdgeInsets.only(bottom: 8),
-            padding: const EdgeInsets.all(12),
+            margin: const EdgeInsets.only(bottom: AppTokens.s2),
+            padding: const EdgeInsets.all(AppTokens.s3),
             decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: selected ? t.primary : t.line, width: selected ? 2 : 1.5)),
             child: Row(children: [
               Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: selected ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: selected ? t.primaryInk : t.ink2)),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
                   Text(text, style: ts(t.ink3, AppTokens.tXs, h: 1.35)),
                 ]),
               ),
-              if (locked) Padding(padding: const EdgeInsets.only(left: 8), child: AppIcon.sm('lock', color: t.ink3)),
+              if (locked) Padding(padding: const EdgeInsets.only(left: AppTokens.s2), child: AppIcon.sm('lock', color: t.ink3)),
             ]),
           ),
         ),
@@ -305,16 +305,16 @@ class _MemberPerm extends StatelessWidget {
     final caps = [(context.l10n.shareCapView, 0), (context.l10n.shareCapComment, 1), (context.l10n.shareCapEdit, 2)];
     final level = switch (preview) { WorkspaceRole.viewer => 0, WorkspaceRole.commenter => 1, _ => 2 };
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppTokens.s4),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(context.l10n.shareNoExtra, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w800)),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppTokens.s1),
         Text(context.l10n.shareRoleHelp(workspace), style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(999)),
+          padding: const EdgeInsets.all(AppTokens.s1),
+          decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)),
           child: Row(children: [
             for (final (r, label) in roles)
               Expanded(
@@ -328,7 +328,7 @@ class _MemberPerm extends StatelessWidget {
                     child: Container(
                       constraints: const BoxConstraints(minHeight: 44),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: preview == r ? t.surface : null, borderRadius: BorderRadius.circular(999), boxShadow: preview == r ? t.elev1 : null),
+                      decoration: BoxDecoration(color: preview == r ? t.surface : null, borderRadius: BorderRadius.circular(AppTokens.rPill), boxShadow: preview == r ? t.elev1 : null),
                       child: Text(label, style: ts(preview == r ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w700)),
                     ),
                   ),
@@ -336,15 +336,15 @@ class _MemberPerm extends StatelessWidget {
               ),
           ]),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final (label, need) in caps)
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-              decoration: BoxDecoration(color: level >= need ? t.successSoft : t.surface, borderRadius: BorderRadius.circular(999)),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.d3),
+              decoration: BoxDecoration(color: level >= need ? t.successSoft : t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm(level >= need ? 'check' : 'x', color: level >= need ? t.success : t.ink3),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppTokens.s1),
                 Text(label, style: ts(level >= need ? t.success : t.ink3, AppTokens.tXs, w: FontWeight.w700).copyWith(decoration: level >= need ? null : TextDecoration.lineThrough)),
               ]),
             ),
@@ -362,17 +362,17 @@ class _PublicPerm extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppTokens.s4),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(context.l10n.sharePublicOn, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w800)),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppTokens.s1),
             Text(context.l10n.sharePublicOnText, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
           ]),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppTokens.s3),
         Semantics(
           toggled: true,
           label: context.l10n.sharePublicOn,
@@ -380,15 +380,15 @@ class _PublicPerm extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             onTap: onOff,
             child: SizedBox(
-              width: 56,
-              height: 44,
+              width: AppTokens.touchLg,
+              height: AppTokens.touchMin,
               child: Center(
                 child: Container(
                   width: 48,
                   height: 28,
                   alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(999)),
+                  padding: const EdgeInsets.all(AppTokens.d3),
+                  decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                   child: Container(width: 22, height: 22, decoration: BoxDecoration(color: t.primaryInk, shape: BoxShape.circle)),
                 ),
               ),
@@ -412,17 +412,17 @@ class _LinkBox extends StatelessWidget {
     final mono = ts(t.ink3, AppTokens.tSm, w: FontWeight.w600).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback);
     return Container(
       constraints: const BoxConstraints(minHeight: 56),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
       decoration: BoxDecoration(color: flash ? t.successSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg), border: flash ? Border.all(color: t.success, width: 2) : null),
       child: noLink
           ? Text(context.l10n.shareNoLinkYet, style: ts(t.ink3, AppTokens.tSm))
           : link == null
-              ? Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [Text('$host/n/', style: mono), Container(width: 80, height: 18, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(6)))])
+              ? Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [Text('$host/n/', style: mono), Container(width: 80, height: 18, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.d6)))])
               : Semantics(
                   label: link!.url(host),
                   child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
                     Text(link!.display(host), style: mono),
-                    Container(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(6)), child: Text(link!.shortCode, style: mono.copyWith(color: t.primary, fontWeight: FontWeight.w800))),
+                    Container(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1h, vertical: AppTokens.sHalf), decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.d6)), child: Text(link!.shortCode, style: mono.copyWith(color: t.primary, fontWeight: FontWeight.w800))),
                   ]),
                 ),
     );
