@@ -23,6 +23,7 @@ import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'event_paths.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-CAL-MONTH — lịch tháng: vuốt ngang đổi tháng, chạm ngày để xem trước, nút Hôm nay.
 /// Trạng thái: default, empty, loading, error (thử lại), noaccess, ngoại tuyến, chỉ xem, tháng chưa tải về máy.
@@ -385,7 +386,7 @@ class _Drawer extends StatelessWidget {
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .34),
       decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line)), boxShadow: t.elev2, borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Center(child: Container(width: 40, height: 4, margin: const EdgeInsets.only(top: AppTokens.s2), decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+        const SheetGrabber(topMargin: AppTokens.s2),
         Padding(
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s2, 0),
           child: Row(children: [

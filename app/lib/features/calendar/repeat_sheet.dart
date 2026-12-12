@@ -7,6 +7,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/repeat_draft.dart';
 import 'repeat_text.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-CAL-REPEAT — sheet chọn kiểu lặp. Trả về bản nháp mới khi bấm Xong, null khi hủy hoặc đóng.
 /// Người chỉ xem ([canEdit] false) thấy mọi lựa chọn bị khóa và chỉ có nút Đóng.
@@ -140,7 +141,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
         child: Padding(
           padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + bottom),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+            const SheetGrabber(),
             const SizedBox(height: AppTokens.s3),
             Semantics(header: true, child: Text(context.l10n.calRepeatTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s3),

@@ -11,6 +11,7 @@ import 'app_widgets.dart';
 import '../theme/app_motion.dart';
 import '../state/haptics.dart';
 import '../../l10n/l10n.dart';
+import 'sheet_parts.dart';
 
 /// SCR-AUTH-LOGOUT — bottom sheet: cảnh báo thay đổi chưa đồng bộ, đồng bộ rồi đăng xuất hoặc bỏ.
 /// TODO(M1): đọc số thay đổi chưa gửi từ hàng đợi Drift; đăng xuất thật bằng Firebase Auth và xóa dữ liệu cục bộ.
@@ -82,16 +83,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: t.surface3,
-                borderRadius: BorderRadius.circular(AppTokens.rGrab),
-              ),
-            ),
-          ),
+          const SheetGrabber(),
           const SizedBox(height: AppTokens.s3),
           if (_done) _doneView(t) else ..._main(t),
         ],

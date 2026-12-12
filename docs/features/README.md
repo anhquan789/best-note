@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 132 thư mục chức năng.
+Tổng: 133 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -116,6 +116,7 @@ Tổng: 132 thư mục chức năng.
 | [settings-privacy](settings-privacy/README.md) | Quyền riêng tư: trung tâm, báo lỗi không lộ nội dung, tính năng tạm tắt (WP-15 lát 1) |  |  |
 | [settings-reach](settings-reach/README.md) | Vùng với tới của ngón cái |  |  |
 | [share-links](share-links/README.md) | Chia sẻ liên kết: mời qua liên kết, chia sẻ sự kiện, mở liên kết, thẻ xem trước |  |  |
+| [sheet-grabber-token](sheet-grabber-token/README.md) | Widget `SheetGrabber` bằng token và bộ dò `Container(width/height)` cứng | WP-19 |  |
 | [storage-usage](storage-usage/README.md) | Dung lượng trên máy |  |  |
 | [sync-merge-no-loss](sync-merge-no-loss/README.md) | Q60: gộp ba bên không mất chữ (kiểm an toàn cho tự gộp) |  |  |
 | [sync-states](sync-states/README.md) | Trạng thái kết nối: ngoại tuyến, cần mạng, khung chờ mở app |  |  |

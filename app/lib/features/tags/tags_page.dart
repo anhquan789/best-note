@@ -17,6 +17,7 @@ import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/tags_repository.dart';
 import '../../core/theme/app_motion.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-NOTE-TAGS — tìm hoặc tạo thẻ, danh sách (mở rộng xem ghi chú) hoặc đám mây, sửa màu/tên, xóa.
 /// Trạng thái: default, empty, không khớp, loading, error, ngoại tuyến (vẫn sửa được), chỉ xem.
@@ -486,7 +487,7 @@ class _TagFormState extends State<_TagForm> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+            const SheetGrabber(),
             const SizedBox(height: AppTokens.s3),
             Text(context.l10n.tagsEditTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s4),

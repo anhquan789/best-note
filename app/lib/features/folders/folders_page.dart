@@ -13,6 +13,7 @@ import '../../data/repositories/folders_repository.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-NOTE-FOLDERS — thư mục một cấp: tạo, đổi tên/màu, đưa lên/xuống (kèm Hoàn tác), xóa (chuyển ghi chú ra ngoài hoặc vào thùng rác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (vẫn sửa được, đồng bộ sau), chỉ xem.
@@ -352,7 +353,7 @@ class _ActionsSheet extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s3),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+          const SheetGrabber(),
           const SizedBox(height: AppTokens.s3),
           Text(folder.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s2),
@@ -412,7 +413,7 @@ class _FolderFormState extends State<_FolderForm> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+            const SheetGrabber(),
             const SizedBox(height: AppTokens.s3),
             Text(widget.folder == null ? context.l10n.foldersFormNew : context.l10n.foldersFormEdit, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s4),

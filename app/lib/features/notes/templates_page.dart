@@ -14,6 +14,7 @@ import '../../data/providers/templates_providers.dart';
 import '../../data/repositories/templates_repository.dart';
 import '../../core/theme/app_motion.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-NOTE-TEMPLATES — duyệt mẫu bằng cách vuốt ngang, dùng mẫu, lưu mẫu của team, đổi tên, xóa (có Hoàn tác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (dùng mẫu đã tải), chỉ xem.
@@ -341,7 +342,7 @@ class _MenuSheet extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s3),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+          const SheetGrabber(),
           const SizedBox(height: AppTokens.s3),
           Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
           const SizedBox(height: AppTokens.s2),
@@ -395,7 +396,7 @@ class _NameSheetState extends State<_NameSheet> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+            const SheetGrabber(),
             const SizedBox(height: AppTokens.s3),
             Text(widget.title, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s4),
