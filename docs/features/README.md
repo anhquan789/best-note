@@ -98,6 +98,7 @@ Tổng: 131 thư mục chức năng.
 | [perf-lazy-lists-rest](perf-lazy-lists-rest/README.md) | WP-19 lát 6: danh sách dài còn lại dựng lười (Q58, phần 1) |  |  |
 | [perf-lazy-lists-tasks](perf-lazy-lists-tasks/README.md) | WP-19 lát 6 phần 2: danh sách công việc dựng lười (Q58) |  |  |
 | [perf-open-last-startup](perf-open-last-startup/README.md) | Q94: đo khởi động khi bật "Mở lại ghi chú đang sửa dở" | WP-19 |  |
+| [perf-search-5000](perf-search-5000/README.md) | Đo tìm kiếm với 5.000 ghi chú và quyết định về `NoteSearchIndex` | WP-19 | `SCR-SEARCH` |
 | [perf-startup](perf-startup/README.md) | Ngân sách hiệu năng và danh sách ghi chú dựng lười (Q50) |  |  |
 | [plans-limits](plans-limits/README.md) | Gói và giới hạn: gói hiện tại, so sánh/nâng cấp, chạm giới hạn |  |  |
 | [prototype-token-burndown](prototype-token-burndown/README.md) | Giảm ngoại lệ màu hardcode ở prototype (components.css) | WP-19 |  |

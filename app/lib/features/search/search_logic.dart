@@ -15,22 +15,29 @@ class SearchHit {
   final bool foldedMatch;
 }
 
+/// Tiêu đề và nội dung xem trước đã bỏ dấu của từng ghi chú, nhớ theo chính đối tượng [NoteItem] (Expando nên tự nhả khi ghi chú bị bỏ):
+/// mỗi phím gõ không phải bỏ dấu lại 5.000 ghi chú (Q112: phần tốn nhất của lần lọc). Không đổi kết quả.
+final _foldedFields = Expando<(Folded, Folded)>('searchFolded');
+
+(Folded, Folded) _folded(NoteItem n) => _foldedFields[n] ??= (foldText(n.title), foldText(n.preview));
+
 /// Tìm trong tiêu đề, nội dung xem trước và thẻ. Mọi từ khóa phải khớp; điểm: tiêu đề ×3, nội dung ×1, thẻ +2.
 /// Truy vấn rỗng trả toàn bộ (sau lọc thư mục/thẻ) theo thứ tự gốc.
 List<SearchHit> searchNotes(List<NoteItem> notes, String query, {String folder = '', String tag = '', Map<String, String> tagNames = const {}}) {
   final terms = queryTerms(query);
   final folded = terms.map((t) => foldText(t).text).toList();
+  final foldedTags = {for (final e in tagNames.entries) e.key: foldText(e.value).text};
   final hits = <SearchHit>[];
   final order = <SearchHit, int>{};
   for (final n in notes) {
     if (folder.isNotEmpty && n.folderId != folder) continue;
     if (tag.isNotEmpty && !n.tagIds.contains(tag)) continue;
-    final nt = foldText(n.title), nb = foldText(n.preview);
+    final (nt, nb) = _folded(n);
     var score = 0, ok = true, fold = false;
     final tr = <(int, int)>[], br = <(int, int)>[];
     for (var k = 0; k < folded.length; k++) {
       final a = findRanges(nt, folded[k]), b = findRanges(nb, folded[k]);
-      final tg = n.tagIds.any((id) => foldText(tagNames[id] ?? '').text.contains(folded[k]));
+      final tg = n.tagIds.any((id) => (foldedTags[id] ?? '').contains(folded[k]));
       if (a.isEmpty && b.isEmpty && !tg) {
         ok = false;
         break;

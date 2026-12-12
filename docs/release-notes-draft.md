@@ -183,6 +183,7 @@
 - perf-lazy-lists-rest: nhánh `chore/perf-lazy-lists-rest` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - perf-lazy-lists-tasks: nhánh `chore/perf-lazy-lists-tasks` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - perf-open-last-startup: nhánh `test/perf-open-last-startup` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- perf-search-5000: nhánh `perf/search-5000-notes` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - perf-startup: nhánh `chore/perf-startup` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - prototype-token-burndown: nhánh `chore/prototype-token-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - prototype-token-guard: nhánh `test/prototype-token-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
