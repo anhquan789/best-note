@@ -98,6 +98,7 @@ Tổng: 124 thư mục chức năng.
 | [prototype-token-guard](prototype-token-guard/README.md) | Q101: test cấm hardcode màu trong prototype | WP-19 |  |
 | [quick-parse-dates](quick-parse-dates/README.md) | Q66: câu nhập nhanh hiểu ngày cụ thể, "tuần sau" và khoảng giờ | WP-18 |  |
 | [quick-parse-multilang](quick-parse-multilang/README.md) | Q62: câu nhập nhanh hiểu tiếng Việt, tiếng Anh, tiếng Nhật | WP-18 |  |
+| [regen-generated](regen-generated/README.md) | Một lệnh sinh lại các tệp sinh ra (`tool/regen_generated.sh`) | WP-19 |  |
 | [region-settings](region-settings/README.md) | Ngày đầu tuần theo cài đặt vùng |  |  |
 | [release-notes-draft-refresh](release-notes-draft-refresh/README.md) | Bản nháp "Có gì mới" luôn khớp docs/features | WP-19 |  |
 | [release-readiness-check](release-readiness-check/README.md) | Q102: `tool/release_readiness.py` liệt kê blocker của PR release | WP-19 |  |

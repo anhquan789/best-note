@@ -19,6 +19,14 @@ Mỗi lượt, theo thứ tự:
 6. Push và mở PR: `gh pr create --base staging --title ... --body-file` theo `.github/PULL_REQUEST_TEMPLATE.md` (tick đủ mục). Không tự merge.
 7. Báo ngắn gọn cuối lượt: đã sửa gì, PR nào, task nào đang làm.
 
+## Tệp sinh ra (dev chạy trước khi mở PR)
+Ba tệp do công cụ sinh, mỗi tệp có test chống lệch trong `tool/tests/run_all.sh`; **không sửa tay**:
+- `docs/features/README.md` (mục lục chức năng): `python3 tool/features_index.py`
+- `docs/release-notes-draft.md` (bản nháp "Có gì mới"): `python3 tool/release_notes_draft.py --head HEAD`
+- `docs/i18n/review-sheet.md` (bảng duyệt bản dịch): `python3 tool/i18n_review_sheet.py`
+
+Chạy cả ba theo đúng thứ tự bằng một lệnh: `bash tool/regen_generated.sh`. **Thứ tự đúng:** viết `docs/features/<tên>/README.md` (và ảnh) → **commit README** → `bash tool/regen_generated.sh` → commit các tệp sinh ra. Bản nháp đọc thư mục từ git nên README chưa commit không được tính; sinh sớm hơn thì CI đỏ trên merge-ref của PR (bài học #355). Sửa `app/lib/l10n/*.arb` cũng phải chạy lại. Trên repo sạch, script không tạo thay đổi nào.
+
 ## Vai REVIEWER (agent cloud)
 Mỗi lượt, theo thứ tự:
 1. `git fetch origin`, **đọc `origin/staging`** (không phải `main`) để lấy bản playbook và code mới nhất. Liệt kê PR mở có base `staging` (và PR base `main` còn sót → comment nhắc đổi base).
