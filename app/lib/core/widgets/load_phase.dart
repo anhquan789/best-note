@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/tokens.dart';
 
 import '../../data/sync/connectivity_states.dart';
 import '../../l10n/app_localizations.dart';
@@ -23,6 +24,6 @@ class LoadPhaseAnnouncer extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = loadPhaseText(context.l10n, phase);
     if (text == null) return const SizedBox.shrink();
-    return Semantics(key: const Key('load-phase-announcer'), liveRegion: true, label: text, child: const SizedBox(width: 1, height: 1));
+    return Semantics(key: const Key('load-phase-announcer'), liveRegion: true, label: text, child: const SizedBox(width: AppTokens.dPx, height: AppTokens.dPx));
   }
 }

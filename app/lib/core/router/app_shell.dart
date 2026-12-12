@@ -109,9 +109,9 @@ class AppShell extends ConsumerWidget {
               ),
               padding: EdgeInsets.fromLTRB(
                 0,
-                6,
+                AppTokens.s1h,
                 0,
-                6 + MediaQuery.paddingOf(context).bottom,
+                AppTokens.s1h + MediaQuery.paddingOf(context).bottom,
               ),
               child: Row(
                 children: [for (final id in ids) Expanded(child: item(id))],
@@ -157,11 +157,11 @@ class _NavItem extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: active ? t.primarySoft : Colors.transparent,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppTokens.rLg),
                 ),
                 child: AppIcon(icon, color: active ? t.primary : t.ink3),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: AppTokens.sHalf),
               Text(
                 label,
                 maxLines: 1,
