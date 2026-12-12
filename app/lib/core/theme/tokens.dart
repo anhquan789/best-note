@@ -110,6 +110,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double s1 = 4, s2 = 8, s3 = 12, s4 = 16, s5 = 20, s6 = 24, s8 = 32, s10 = 40;
   static const double rSm = 8, rMd = 12, rLg = 16, rXl = 24, rPill = 999, rGrab = 2;
   static const double touch = 48;
+  // Thanh kéo của bảng dưới (--grabber-w/--grabber-h); màu surface3, bo góc rGrab.
+  static const double grabberW = 40, grabberH = 4;
 
   // Nửa bước và vùng chạm bổ sung (--s-half, --s1h, --s2h, --touch-min, --touch-lg).
   static const double sHalf = 2, s1h = 6, s2h = 10;

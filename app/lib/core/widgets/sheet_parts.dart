@@ -32,7 +32,7 @@ class SheetFrame extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + (bottom - MediaQuery.paddingOf(context).bottom)),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+            const SheetGrabber(),
             const SizedBox(height: AppTokens.s3),
             Semantics(header: true, child: Text(title, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s3),
@@ -124,4 +124,20 @@ class SheetAvatar extends StatelessWidget {
       child: Text(initial, style: ts(t.onColor, size * .42, w: FontWeight.w800)),
     );
   }
+}
+
+/// Thanh kéo ở đầu bảng dưới: rộng/cao theo token `grabberW`/`grabberH`, màu `surface3`, bo `rGrab`. [topMargin] chừa khoảng phía trên khi bảng không có đệm.
+class SheetGrabber extends StatelessWidget {
+  const SheetGrabber({super.key, this.topMargin = 0});
+  final double topMargin;
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Container(
+          width: AppTokens.grabberW,
+          height: AppTokens.grabberH,
+          margin: EdgeInsets.only(top: topMargin),
+          decoration: BoxDecoration(color: context.tokens.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)),
+        ),
+      );
 }

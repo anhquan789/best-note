@@ -8,6 +8,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/members_providers.dart';
 import '../../l10n/l10n.dart';
+import 'sheet_parts.dart';
 
 /// Sheet đổi vai trò: chọn một vai trò (vai trò bị khóa báo lý do), xem trước quyền, cảnh báo khi hạ xuống Người xem.
 /// Trả về vai trò đã lưu, hoặc null nếu hủy.
@@ -55,7 +56,7 @@ class _RoleSheetState extends State<_RoleSheet> {
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+        const SheetGrabber(),
         const SizedBox(height: AppTokens.s3),
         Semantics(header: true, child: Text(context.l10n.membersPageRoleFor(m.name), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: AppTokens.s3),

@@ -18,6 +18,7 @@ import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
 import '../../l10n/l10n.dart';
 import 'calendar_l10n.dart';
+import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-CAL-QUICK — sheet tạo sự kiện nhanh: gõ tự nhiên ("Họp 3pm mai"), app hiểu ngày và giờ, chọn thời lượng rồi Lưu.
 /// [day] là ngày đang xem (mặc định khi câu gõ không nói ngày). Người chỉ xem thấy thông báo không có quyền.
@@ -179,7 +180,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+          const SheetGrabber(),
           const SizedBox(height: AppTokens.s3),
           Text(context.l10n.calQuickTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s3),
