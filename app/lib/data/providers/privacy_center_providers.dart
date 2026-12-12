@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/env/app_env.dart' as app_env;
 import '../../core/state/app_state.dart';
 import '../fake/fake_privacy_gateways.dart';
 import '../privacy/crash_report.dart';
@@ -20,7 +21,7 @@ final crashSinkProvider = Provider<CrashSink?>(
 /// Thông tin kỹ thuật gắn vào báo lỗi.
 class CrashEnv {
   const CrashEnv({
-    this.appVersion = '0.1.0',
+    this.appVersion = app_env.appVersion, // một nguồn duy nhất: hằng ở app_env.dart (khớp pubspec, có test canh)
     this.os = 'iOS',
     this.device = 'iPhone',
     this.anonId = 'anon',
