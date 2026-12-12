@@ -146,7 +146,7 @@ void main() {
     final left = <String>[];
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
       if (!f.path.endsWith('.dart')) continue;
-      if (RegExp(r'Container\(\s*(?:[a-z]+:[^,]*,\s*)?width:\s*40,\s*height:\s*4,').hasMatch(f.readAsStringSync())) left.add(f.path);
+      if (RegExp(r'Container\(\s*(?:[a-z]+:[^,]*,\s*)?width:\s*40,\s*height:\s*4\s*[,)]').hasMatch(f.readAsStringSync())) left.add(f.path);
     }
     expect(left, isEmpty, reason: 'dùng SheetGrabber ở core/widgets/sheet_parts.dart: $left');
   });
