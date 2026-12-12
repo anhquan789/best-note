@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 116 thư mục chức năng.
+Tổng: 117 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -23,6 +23,7 @@ Tổng: 116 thư mục chức năng.
 | [calendar-week-numbers](calendar-week-numbers/README.md) | Hiện số tuần ISO ở lịch tháng |  |  |
 | [comments-ui](comments-ui/README.md) | Bình luận neo đoạn (lát 1) | WP-07 | `SCR-CMT-LIST`, `SCR-CMT-NEW`, `SCR-CMT-THREAD`, `SCR-CMT-ORPHAN` |
 | [day-done-sync](day-done-sync/README.md) | Hoàn thành công việc ở Lịch và Ghi chú |  |  |
+| [dead-code-allow-guard](dead-code-allow-guard/README.md) | Q100: bảo vệ danh sách ngoại lệ mã chết | WP-19 |  |
 | [dead-code-sweep](dead-code-sweep/README.md) | Q69: quét mã chết trong app/lib | WP-19 |  |
 | [edit-ime-offline](edit-ime-offline/README.md) | Gõ tiếng Việt/Nhật (IME) và sửa ngoại tuyến rồi gộp |  |  |
 | [edit-presence](edit-presence/README.md) | Ai đang xem ghi chú (hiện diện) |  |  |

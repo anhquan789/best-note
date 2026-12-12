@@ -16,6 +16,8 @@ echo "== release_notes_draft_test.py"
 python3 release_notes_draft_test.py || rc=1
 echo "== dead_code_scan_test.py"
 python3 dead_code_scan_test.py || rc=1
+echo "== dead_code_allow_guard_test.py (danh sách ngoại lệ không thừa, đủ lý do và gói WP)"
+python3 dead_code_allow_guard_test.py || rc=1
 echo "== dead_code_scan --check (mã chết thật trong app/lib)"
 python3 ../dead_code_scan.py --check --require-wp > /dev/null || { python3 ../dead_code_scan.py --check --require-wp | head -40; rc=1; }
 exit $rc

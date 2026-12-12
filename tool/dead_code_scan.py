@@ -8,10 +8,10 @@ Phân loại (chú thích // bị bỏ qua khi đếm nên nhắc tên trong ch�
   file_internal  chỉ dùng trong chính tệp định nghĩa -> có thể đổi sang private (thông tin, không báo lỗi)
 Bỏ qua: extension có tên (dùng ngầm qua lời gọi phương thức, không đếm được bằng tên), tên bắt đầu bằng '_', `main`, mã sinh (*.g.dart, app_localizations*.dart), khai báo có @visibleForTesting/@override.
 Ngoại lệ cố ý giữ (mã đã có test nhưng chưa nối vào màn; mỗi dòng ghi gói WP và điều kiện mở khóa, kiểm bằng --require-wp) ghi ở tool/dead_code_allow.txt: mỗi dòng
-`tên  # lý do`; thiếu lý do là lỗi; tên không còn tồn tại là "cũ" và cũng báo.
+`tên  # lý do`; thiếu lý do là lỗi; tên không còn tồn tại là "cũ", tên đã được mã lib khác dùng là "thừa" (needless_allow): đều báo.
 
 Chạy: python3 tool/dead_code_scan.py            # in báo cáo
-      python3 tool/dead_code_scan.py --check    # exit 1 nếu còn unused/unused_arb hoặc ngoại lệ cũ
+      python3 tool/dead_code_scan.py --check    # exit 1 nếu còn unused/unused_arb, ngoại lệ cũ (stale) hoặc ngoại lệ thừa (needless)
 """
 import argparse
 import json
@@ -169,7 +169,7 @@ def scan(root, allow=None):
     for c in lib_tok.values():
         total_lib.update(c)
 
-    res = {k: [] for k in ("unused", "test_only", "file_internal", "unused_arb", "test_only_arb", "allowed", "stale_allow")}
+    res = {k: [] for k in ("unused", "test_only", "file_internal", "unused_arb", "test_only_arb", "allowed", "stale_allow", "needless_allow")}
     seen_names = set()
 
     def classify(sym, other, self_refs, tests):
@@ -177,6 +177,8 @@ def scan(root, allow=None):
         if sym.name in allow:
             sym.reason = allow[sym.name]
             res["allowed"].append(sym)
+            if other > 0:  # đã được tệp lib khác dùng: không còn cần ngoại lệ
+                res["needless_allow"].append(sym)
             return
         if other > 0:
             return
@@ -217,6 +219,8 @@ def scan(root, allow=None):
             if key in allow:
                 sym.reason = allow[key]
                 res["allowed"].append(sym)
+                if used[key] > 0:  # khóa ARB đã được mã lib dùng: không còn cần ngoại lệ
+                    res["needless_allow"].append(sym)
             elif used[key] == 0:
                 (res["test_only_arb"] if test_tok[key] > 0 else res["unused_arb"]).append(sym)
 
@@ -242,6 +246,10 @@ def render(res):
     for s in res["file_internal"]:
         lines.append(f"- {s.name} [{s.kind}] {s.file}:{s.line}")
     lines.append("")
+    if res["needless_allow"]:
+        lines.append(f"## needless_allow: ngoại lệ đã được dùng ở mã không phải test, không còn cần ({len(res['needless_allow'])})")
+        lines += [f"- {s.name} [{s.kind}] {s.file}:{s.line}" for s in res["needless_allow"]]
+        lines.append("")
     if res["stale_allow"]:
         lines.append(f"## stale_allow: ngoại lệ không còn tên tương ứng ({len(res['stale_allow'])})")
         lines += [f"- {n}" for n in res["stale_allow"]]
@@ -254,7 +262,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=here)
     ap.add_argument("--allow", default=None, help="mặc định <root>/tool/dead_code_allow.txt nếu có")
-    ap.add_argument("--check", action="store_true", help="exit 1 nếu còn unused/unused_arb hoặc ngoại lệ cũ")
+    ap.add_argument("--check", action="store_true", help="exit 1 nếu còn unused/unused_arb, ngoại lệ cũ (stale) hoặc ngoại lệ thừa (needless)")
     ap.add_argument("--require-wp", action="store_true", help="mỗi ngoại lệ phải ghi gói WP (WP-nn) trong lý do; thiếu thì exit 1")
     args = ap.parse_args(argv)
     if not os.path.isdir(os.path.join(args.root, "app", "lib")):
@@ -273,7 +281,7 @@ def main(argv=None):
         if missing:
             print("dead-code-scan: ngoại lệ thiếu gói WP trong lý do: " + ", ".join(missing), file=sys.stderr)
             return 1
-    if args.check and (res["unused"] or res["unused_arb"] or res["stale_allow"]):
+    if args.check and (res["unused"] or res["unused_arb"] or res["stale_allow"] or res["needless_allow"]):
         return 1
     return 0
 
