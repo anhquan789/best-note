@@ -178,6 +178,7 @@
 - perf-startup: nhánh `chore/perf-startup` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - prototype-token-burndown: nhánh `chore/prototype-token-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - prototype-token-guard: nhánh `test/prototype-token-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- release-notes-draft-refresh: nhánh `chore/release-notes-draft-refresh` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - release-readiness-check: nhánh `chore/release-readiness-check` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - settings-prefs: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - sync-merge-no-loss: nhánh `test/sync-merge-no-loss` là việc nội bộ (test/chore), không đưa vào Có gì mới
