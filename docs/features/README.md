@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 121 thư mục chức năng.
+Tổng: 122 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -97,6 +97,7 @@ Tổng: 121 thư mục chức năng.
 | [quick-parse-dates](quick-parse-dates/README.md) | Q66: câu nhập nhanh hiểu ngày cụ thể, "tuần sau" và khoảng giờ | WP-18 |  |
 | [quick-parse-multilang](quick-parse-multilang/README.md) | Q62: câu nhập nhanh hiểu tiếng Việt, tiếng Anh, tiếng Nhật | WP-18 |  |
 | [region-settings](region-settings/README.md) | Ngày đầu tuần theo cài đặt vùng |  |  |
+| [release-notes-draft-refresh](release-notes-draft-refresh/README.md) | Bản nháp "Có gì mới" luôn khớp docs/features | WP-19 |  |
 | [release-readiness-check](release-readiness-check/README.md) | Q102: `tool/release_readiness.py` liệt kê blocker của PR release | WP-19 |  |
 | [settings-devices-report](settings-devices-report/README.md) | Thiết bị đã đăng nhập, Bảo mật, Báo cáo lạm dụng |  |  |
 | [settings-more-2](settings-more-2/README.md) | Nhật ký cài đặt, Cài đặt nhanh, Tùy chỉnh lần đầu, Studio giao diện |  |  |

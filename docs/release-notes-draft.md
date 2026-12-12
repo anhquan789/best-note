@@ -6,6 +6,7 @@
 ## Menu hành động, ghi nhanh, ghim/gần đây
 
 - Thao tác ghi chú: ghim, thư mục, thẻ, nhân đôi, xóa · Ghim và Gần đây · Ghi chú nhanh. _(nguồn: docs/features/note-actions)_
+- Bảng thao tác ghi chú lọc hành động theo vai trò. _(nguồn: docs/features/wire-note-actions-by-role)_
 
 ## Tệp đính kèm và ảnh
 
@@ -49,18 +50,23 @@
 
 - Người dùng thấy ngay cuộc họp nào đã có ghi chú, cuộc họp nào đã diễn ra mà chưa ghi, lọc theo đó, và ghi nhanh cho cuộc họp đã qua. _(nguồn: docs/features/calendar-meeting-marks)_
 - Tìm trong ghi chú họp + Việc từ cuộc họp. _(nguồn: docs/features/meeting-find-todo)_
+- Có nút đúng người (không có mình, không có người không việc) kèm số; chọn người chỉ còn việc người đó và tiến độ tính lại, bấm lại trả đủ; "Tất cả" bỏ chọn người; chỉ một lựa ch… _(nguồn: docs/features/wire-tasks-by-assignee)_
 
 ## Thông báo
 
 - Thông báo: giờ yên lặng cho lời nhắc, hộp Thông báo. _(nguồn: docs/features/notif-more)_
 - Xin quyền thông báo đúng cách ở mọi lối vào (màn sự kiện lẫn Cài đặt › Thông báo): giải thích trước, chỉ hỏi hệ điều hành khi còn hỏi được, chỉ đường bật lại khi bị chặn; thử đư… _(nguồn: docs/features/notif-permission-flow)_
+- Huy hiệu số chưa đọc trên chuông và nút chuyển không gian. _(nguồn: docs/features/wire-unread-badges)_
 
 ## Mở app và ngoại tuyến
 
 - Người dùng luôn biết app đang ở trạng thái mạng nào và việc mình làm có cần mạng không. _(nguồn: docs/features/sync-states)_
+- Màn mở app đọc pha tải thật. _(nguồn: docs/features/wire-load-phase)_
+- Trang "chưa có dữ liệu, cần mạng" khi mở app lần đầu ngoại tuyến. _(nguồn: docs/features/wire-offline-no-data)_
 
 ## Không gian làm việc
 
+- Nút giữ để xóa không gian. _(nguồn: docs/features/wire-hold-to-delete)_
 - Chủ sở hữu chuyển quyền hoặc xóa không gian một cách an toàn (không thể lỡ tay, hoàn tác được); thành viên rời không gian; không bao giờ để không gian không có hoặc có hai chủ s… _(nguồn: docs/features/workspace-danger)_
 - Không gian làm việc: cài đặt, vai trò, chi tiết thành viên, chuyển nhanh. _(nguồn: docs/features/workspace-settings)_
 
@@ -70,11 +76,20 @@
 
 ## Cài đặt còn lại
 
+- Ghi các sự kiện đo lường ở đúng thao tác. _(nguồn: docs/features/analytics-events)_
+- Bảng chân trị: chưa chọn / không đồng ý / phiên bản chính sách cũ / cờ từ xa tắt / hệ điều hành hạn chế đều không ghi gì, đủ điều kiện thì ghi đúng tên, thuộc tính, giờ; điều ki… _(nguồn: docs/features/analytics-gate)_
+- Phím tắt màn Lịch (và phần soạn thảo). _(nguồn: docs/features/calendar-editor-shortcuts)_
+- Mở lại ghi chú đang sửa dở khi mở app. _(nguồn: docs/features/editor-open-last)_
+- Backlog ghi "gõ - không đổi thành checklist". _(nguồn: docs/features/editor-reads-notes-prefs)_
+- Ước tính giả có công thức rõ: đổi lựa chọn thì số đổi (1,9 → 1,4 MB), đổi định dạng "Cả hai" thì gấp đôi, không chọn gì thì "Chưa chọn gì" và bấm nút không chạy xuất, đúng chữ v… _(nguồn: docs/features/export-estimated-size)_
 - Thiết bị đã đăng nhập, Bảo mật, Báo cáo lạm dụng. _(nguồn: docs/features/settings-devices-report)_
 - Nhật ký cài đặt, Cài đặt nhanh, Tùy chỉnh lần đầu, Studio giao diện. _(nguồn: docs/features/settings-more-2)_
 - Người dùng chọn nơi app giữ sẵn dữ liệu cho lúc mất mạng, thấy app đổi bố cục theo bề rộng cửa sổ (kể cả khi xoay ngang) mà không mất việc đang làm, chọn thanh điều hướng 3 hay… _(nguồn: docs/features/settings-offline-layout)_
 - Quyền riêng tư: trung tâm, báo lỗi không lộ nội dung, tính năng tạm tắt. _(nguồn: docs/features/settings-privacy)_
 - Vùng với tới của ngón cái. _(nguồn: docs/features/settings-reach)_
+- Màn tạo ghi chú mới đọc cài đặt Ghi chú. _(nguồn: docs/features/wire-notes-prefs)_
+- Gợi ý thiết lập lần đầu một lần sau đăng nhập. _(nguồn: docs/features/wire-setup-offer)_
+- Mặc định vuốt trái xóa + Hoàn tác khôi phục đúng ghi chú, vuốt phải ghim; đổi cài đặt (trái = ghim, phải = xóa) thì hành động đổi theo; "Giữ nguyên" không làm gì; Chuyển thư mục… _(nguồn: docs/features/wire-swipe-setting)_
 
 ## Gói và giới hạn
 
@@ -134,12 +149,18 @@
 
 ## Nội bộ (không đưa vào Có gì mới)
 
+- a11y-reading-order: nhánh `test/a11y-reading-order` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- a11y-reading-order-new-screens: nhánh `test/a11y-reading-order-new-screens` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - a11y-semantics: nhánh `chore/a11y-semantics` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- analytics-allowlist-guard: nhánh `test/analytics-allowlist-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - app-icon: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- backlog-lint: nhánh `chore/backlog-lint` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- dead-code-allow-guard: nhánh `test/dead-code-allow-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-sweep: nhánh `chore/dead-code-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - edit-ime-offline: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - font-size-ts-helper: nhánh `chore/font-size-ts-helper` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - golden-multilang-key-screens: nhánh `test/golden-multilang-key-screens` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- golden-new-screens: nhánh `test/golden-new-screens` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - i18n-data-layer-3: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - i18n-data-layer-4: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - i18n-data-layer-5: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
@@ -153,8 +174,16 @@
 - perf-cold-start-budget: nhánh `test/perf-cold-start-budget` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - perf-lazy-lists-rest: nhánh `chore/perf-lazy-lists-rest` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - perf-lazy-lists-tasks: nhánh `chore/perf-lazy-lists-tasks` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- perf-open-last-startup: nhánh `test/perf-open-last-startup` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - perf-startup: nhánh `chore/perf-startup` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- prototype-token-burndown: nhánh `chore/prototype-token-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- prototype-token-guard: nhánh `test/prototype-token-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- release-notes-draft-refresh: nhánh `chore/release-notes-draft-refresh` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- release-readiness-check: nhánh `chore/release-readiness-check` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - settings-prefs: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - sync-merge-no-loss: nhánh `test/sync-merge-no-loss` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - test-only-code-triage: nhánh `chore/test-only-code-triage` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - time-format: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- version-consistency-guard: nhánh `test/version-consistency-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- wire-keyboard-shortcuts: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- wire-member-remove-check: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
