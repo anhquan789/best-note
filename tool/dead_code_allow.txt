@@ -22,3 +22,4 @@ reminderAutoSyncProvider  # WP-11 SCR-NOTIF-REMINDER: tự đồng bộ lịch n
 NoteSearchIndex  # WP-19 (Tìm kiếm): chưa cần: đo 91 ms cho lần lọc đầu và 9 đến 27 ms cho các phím sau với 5.000 ghi chú (ngân sách 100 ms một lần lọc, xem docs/features/perf-search-5000); chỉ mục toàn văn chưa nối vì tìm trên mọi khối sẽ đổi kết quả hiện tại (tiêu đề + xem trước + thẻ); mở khóa: khi cần tìm trong toàn bộ nội dung hoặc quá 20.000 ghi chú
 knownMessages  # WP-18 (test): móc cho test đối chiếu bảng thông báo; giữ
 aboutVersionLine  # WP-18 (test): khóa mẫu của test l10n runtime; giữ
+resolveWall  # WP-08 SCR-CAL-TIME: phân loại giờ tường thành bình thường/nhảy giờ/mơ hồ (giờ xảy ra hai lần khi đồng hồ lùi, chọn lần đầu); giờ nhảy đã có isInGap/snapOutOfGap, còn giờ mơ hồ chưa có thông báo; mở khóa: bảng chọn giờ báo giờ mơ hồ vào ngày lùi giờ mùa đông

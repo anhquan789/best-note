@@ -1,5 +1,6 @@
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/data/providers/scoped_settings_providers.dart';
+import 'package:best_note/data/settings/setup_flow.dart' show setupDone;
 import 'package:best_note/features/settings/setup_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,10 +25,10 @@ void main() {
     expect(find.text('Bước 3/3'), findsOneWidget);
     await tapKey(tester, 'setup-text-130');
     expect(c.read(textScaleProvider), 130);
-    expect(c.read(setupDoneProvider), isFalse);
+    expect(setupDone(c.read(scopedSettingsProvider)), isFalse);
     await tapKey(tester, 'setup-next');
     expect(find.byKey(const Key('setup-summary')), findsOneWidget);
-    expect(c.read(setupDoneProvider), isTrue);
+    expect(setupDone(c.read(scopedSettingsProvider)), isTrue);
     expect(find.text('130%'), findsOneWidget);
   });
 
@@ -48,7 +49,7 @@ void main() {
     expect(c.read(languageChoiceProvider), LanguageChoice.system);
     await tapKey(tester, 'setup-skip-all');
     expect(find.byKey(const Key('setup-summary')), findsOneWidget);
-    expect(c.read(setupDoneProvider), isTrue);
+    expect(setupDone(c.read(scopedSettingsProvider)), isTrue);
     expect(c.read(themeModeProvider), ThemeMode.system);
   });
 
@@ -57,7 +58,7 @@ void main() {
     await tapKey(tester, 'setup-skip-all');
     await tapKey(tester, 'setup-restart');
     expect(find.text('Bước 1/3'), findsOneWidget);
-    expect(c.read(setupDoneProvider), isFalse);
+    expect(setupDone(c.read(scopedSettingsProvider)), isFalse);
   });
 
   testWidgets('ngoại tuyến vẫn dùng được; không tràn ở 200% tối', (tester) async {

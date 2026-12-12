@@ -92,6 +92,4 @@ final gesturePrefsProvider = Provider<GesturePrefs>((ref) => readGesturePrefs(re
 
 final personalizeProvider = Provider<Personalize>((ref) => readPersonalize(ref.watch(scopedSettingsProvider)));
 
-final setupDoneProvider = Provider<bool>((ref) => setupDone(ref.watch(scopedSettingsProvider)));
-
 final reachProvider = Provider<ReachPrefs>((ref) => readReach(ref.watch(scopedSettingsProvider)));
