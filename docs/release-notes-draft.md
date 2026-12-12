@@ -178,6 +178,7 @@
 - locale-format-audit: nhánh `test/locale-format-audit` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - note-find-collapse: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - note-style-checkdue-backlink: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- parity-audit-1: nhánh `docs/parity-audit-1` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - perf-cold-start-budget: nhánh `test/perf-cold-start-budget` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - perf-flake-hardening: nhánh `test/perf-flake-hardening` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - perf-lazy-lists-rest: nhánh `chore/perf-lazy-lists-rest` là việc nội bộ (test/chore), không đưa vào Có gì mới
