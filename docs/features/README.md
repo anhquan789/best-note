@@ -87,6 +87,7 @@ Tổng: 122 thư mục chức năng.
 | [notif-more](notif-more/README.md) | Thông báo: giờ yên lặng cho lời nhắc, hộp Thông báo |  |  |
 | [notif-permission-flow](notif-permission-flow/README.md) | Luồng xin quyền thông báo (lát 1) | WP-11 | `SCR-NOTIF-PRIMER`, `SCR-NOTIF-OSPROMPT`, `SCR-NOTIF-DENIED`, `SCR-NOTIF-SETTINGS` |
 | [perf-cold-start-budget](perf-cold-start-budget/README.md) | Q67: ngân sách khởi động nguội theo pha (dữ liệu thật) | WP-19 |  |
+| [perf-flake-hardening](perf-flake-hardening/README.md) | Test đo thời gian bớt chập chờn (`app/test/perf/`) | WP-15 |  |
 | [perf-lazy-lists-rest](perf-lazy-lists-rest/README.md) | WP-19 lát 6: danh sách dài còn lại dựng lười (Q58, phần 1) |  |  |
 | [perf-lazy-lists-tasks](perf-lazy-lists-tasks/README.md) | WP-19 lát 6 phần 2: danh sách công việc dựng lười (Q58) |  |  |
 | [perf-open-last-startup](perf-open-last-startup/README.md) | Q94: đo khởi động khi bật "Mở lại ghi chú đang sửa dở" | WP-19 |  |

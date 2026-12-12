@@ -20,6 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/perf_stats.dart';
 import '../support/test_fonts.dart';
 
 /// WP-19 (Q50): ngân sách hiệu năng, đo bằng đồng hồ thật trên máy CI. Ngưỡng rộng (khoảng 5–10 lần số đo thường gặp)
@@ -135,16 +136,26 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     final field = find.byType(TextField).last;
     var current = text;
-    final sw = Stopwatch()..start();
-    for (var i = 0; i < 20; i++) {
+    // Q106: 4 đợt x 5 phím (sau 1 phím làm nóng), mỗi đợt lấy trung bình rồi lấy TRUNG VỊ các đợt: một đợt gặp GC không làm đỏ test.
+    Future<void> type() async {
       current = '${current}x';
       await tester.enterText(field, current);
       await tester.pump();
     }
-    sw.stop();
-    final per = sw.elapsedMilliseconds / 20;
+
+    await type();
+    final batchUs = <int>[];
+    for (var b = 0; b < 4; b++) {
+      final sw = Stopwatch()..start();
+      for (var i = 0; i < 5; i++) {
+        await type();
+      }
+      sw.stop();
+      batchUs.add(sw.elapsedMicroseconds ~/ 5);
+    }
+    final per = median(batchUs) / 1000;
     // ignore: avoid_print
-    print('PERF typing-20000 ${per.toStringAsFixed(1)}ms/phím');
+    print('PERF typing-20000 ${per.toStringAsFixed(1)}ms/phím (trung vị 4 đợt; từng đợt µs/phím: $batchUs)');
     expect(per, lessThan(keystrokeBudget.inMilliseconds), reason: 'mỗi phím mất ${per.toStringAsFixed(1)}ms');
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 5));

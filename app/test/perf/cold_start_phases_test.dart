@@ -19,10 +19,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/perf_stats.dart';
 import '../support/test_fonts.dart';
 
 /// Q67 (WP-19): khởi động nguội theo pha với dữ liệu thật (Drift trong bộ nhớ, 5.000 ghi chú, 500 sự kiện), đo bằng đồng hồ thật.
-/// Mỗi pha lấy TRUNG VỊ của 3 lần chạy (mỗi lần DB mới) để không chập chờn. Ngưỡng dưới đây rộng (khoảng 5-10 lần số đo thường gặp
+/// Mỗi pha lấy TRUNG VỊ của 5 lần chạy (mỗi lần DB mới) sau 1 lần chạy làm nóng không tính (Q106), để không chập chờn. Ngưỡng dưới đây rộng (khoảng 5-10 lần số đo thường gặp
 /// trên máy dev, có biên cho CI chậm); số đo và chỗ nghẽn lớn nhất nằm ở docs/features/perf-cold-start-budget/README.md.
 const budgetOpenDb = Duration(seconds: 1); // mở DB + chạy migration + truy vấn đầu tiên
 const budgetLoadData = Duration(milliseconds: 1500); // nạp 5.000 ghi chú (kèm khối, thẻ, thành viên) qua repository thật
@@ -33,14 +34,15 @@ const budgetTotal = Duration(seconds: 4); // cộng các pha của app (không t
 /// Q94: pha "mở lại ghi chú" (công tắc `openLast` bật): thời gian THÊM từ lúc danh sách có dòng đầu tới lúc trình soạn thảo của ghi chú sửa dở đã hiện.
 const budgetReopen = Duration(milliseconds: 100);
 
-const _notes = 5000, _events = 500, _runs = 3;
+const _notes = 5000, _events = 500;
+
+/// Q106: số lần đo (trung vị) và số lần chạy làm nóng không tính (nạp phông, mở SQLite, JIT làm lần đầu chậm bất thường).
+const _runs = 5, _reopenRuns = 7, _warmup = 1;
 
 class _Sess extends SessionNotifier {
   @override
   SessionState build() => const SessionState(signedIn: true, consented: true, workspaceChosen: true);
 }
-
-int _median(List<int> v) => (List.of(v)..sort())[v.length ~/ 2];
 
 Future<void> _seed(AppDatabase db) async {
   await db.transaction(() async {
@@ -70,12 +72,12 @@ Future<void> _seed(AppDatabase db) async {
 void main() {
   setUpAll(loadTestFonts);
 
-  testWidgets('khởi động nguội theo pha với 5.000 ghi chú và 500 sự kiện: trung vị 3 lần trong ngân sách', (tester) async {
+  testWidgets('khởi động nguội theo pha với 5.000 ghi chú và 500 sự kiện: trung vị 5 lần trong ngân sách', (tester) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final open = <int>[], load = <int>[], frame = <int>[], interactive = <int>[];
 
-    for (var run = 0; run < _runs; run++) {
+    for (var run = 0; run < _warmup + _runs; run++) {
       // Pha 1: mở DB (tạo schema + truy vấn đầu tiên).
       late AppDatabase db;
       final swOpen = Stopwatch()..start();
@@ -126,10 +128,13 @@ void main() {
       await tester.runAsync(db.close);
     }
 
-    final m = (open: _median(open), load: _median(load), frame: _median(frame), inter: _median(interactive));
+    for (final l in [open, load, frame, interactive]) {
+      l.removeRange(0, _warmup); // lần chạy đầu (nạp phông, SQLite, JIT) không tính
+    }
+    final m = (open: median(open), load: median(load), frame: median(frame), inter: median(interactive));
     final total = m.open + m.load + m.inter;
     // ignore: avoid_print
-    print('PERF cold-start phases (trung vị $_runs lần, ms): mở DB ${m.open} | nạp dữ liệu ${m.load} | khung đầu ${m.frame} | tới dòng đầu tương tác ${m.inter} | tổng ${total}ms\n'
+    print('PERF cold-start phases (trung vị $_runs lần sau $_warmup lần làm nóng, ms): mở DB ${m.open} | nạp dữ liệu ${m.load} | khung đầu ${m.frame} | tới dòng đầu tương tác ${m.inter} | tổng ${total}ms\n'
         '  chi tiết: mở DB $open, nạp $load, khung đầu $frame, tương tác $interactive');
 
     String why(String phase, int ms, Duration b) => 'pha "$phase" mất ${ms}ms (ngân sách ${b.inMilliseconds}ms); số đo từng lần ở dòng PERF phía trên';
@@ -145,7 +150,7 @@ void main() {
 
 /// Q94: bật "Mở lại ghi chú đang sửa dở" với 5.000 ghi chú. `OpenLastHost` đọc danh sách ngay khi vào khung điều hướng (đọc lần hai, song song với danh sách).
 /// Đo A/B trên cùng DB: (A) công tắc tắt, (B) công tắc bật; pha thêm = chậm hơn của B so với A khi danh sách có dòng đầu, cộng khoảng chờ tới khi
-/// trình trình soạn thảo hiện. Trung vị 3 lần như bộ đo trên.
+/// trình trình soạn thảo hiện. Trung vị 7 lần (sau 1 lần làm nóng) vì đây là hiệu của hai số đo nên nhiễu gấp đôi.
 void _reopenGroup() {
   testWidgets('pha "mở lại ghi chú" với 5.000 ghi chú: thêm không quá ngân sách, tổng vẫn trong ngân sách khởi động', (tester) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
@@ -184,7 +189,7 @@ void _reopenGroup() {
       return (tRow ?? tEditor!, tEditor);
     }
 
-    for (var run = 0; run < _runs; run++) {
+    for (var run = 0; run < _warmup + _reopenRuns; run++) {
       late AppDatabase db;
       await tester.runAsync(() async {
         db = AppDatabase(NativeDatabase.memory());
@@ -202,10 +207,13 @@ void _reopenGroup() {
     }
 
     // Pha thêm: danh sách (có đọc lần hai) chậm hơn bản tắt công tắc, cộng khoảng chờ tới trình soạn thảo sau khi danh sách có dòng đầu.
-    final extra = [for (var i = 0; i < _runs; i++) (onRow[i] - offRow[i]).clamp(0, 1 << 30) + (onEditor[i] - onRow[i]).clamp(0, 1 << 30)];
-    final mExtra = _median(extra), mEditor = _median(onEditor);
+    for (final l in [offRow, onRow, onEditor]) {
+      l.removeRange(0, _warmup); // lần chạy đầu của bài (nạp phông, JIT) không tính
+    }
+    final extra = [for (var i = 0; i < _reopenRuns; i++) (onRow[i] - offRow[i]).clamp(0, 1 << 30) + (onEditor[i] - onRow[i]).clamp(0, 1 << 30)];
+    final mExtra = median(extra), mEditor = median(onEditor);
     // ignore: avoid_print
-    print('PERF open-last (trung vị $_runs lần, ms): dòng đầu khi tắt ${_median(offRow)} | dòng đầu khi bật ${_median(onRow)} | trình soạn thảo hiện $mEditor | pha thêm $mExtra\n  chi tiết: tắt $offRow, bật $onRow, soạn thảo $onEditor, thêm $extra');
+    print('PERF open-last (trung vị $_reopenRuns lần sau $_warmup lần làm nóng, ms): dòng đầu khi tắt ${median(offRow)} | dòng đầu khi bật ${median(onRow)} | trình soạn thảo hiện $mEditor | pha thêm $mExtra\n  chi tiết: tắt $offRow, bật $onRow, soạn thảo $onEditor, thêm $extra');
     expect(mExtra, lessThanOrEqualTo(budgetReopen.inMilliseconds), reason: 'pha mở lại ghi chú thêm ${mExtra}ms (ngân sách ${budgetReopen.inMilliseconds}ms); số đo từng lần ở dòng PERF phía trên');
     expect(mEditor, lessThan(budgetInteractive.inMilliseconds), reason: 'trình soạn thảo hiện sau ${mEditor}ms (ngân sách tương tác ${budgetInteractive.inMilliseconds}ms)');
   }, timeout: const Timeout(Duration(minutes: 5)));
