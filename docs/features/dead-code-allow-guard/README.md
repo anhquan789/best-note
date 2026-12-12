@@ -7,7 +7,7 @@
 - Thêm `tool/tests/dead_code_allow_guard_test.py` (10 test), nối vào `run_all.sh`:
   - cây mẫu: mục đã được tệp khác dùng bị bắt, mục khóa ARB đã dùng bị bắt, mục hợp lệ (không dùng / chỉ test dùng / dùng nội bộ tệp) không bị bắt, mục không còn tồn tại bị bắt; `--check` thoát 1 cho cả hai loại sai, `--require-wp` thoát 1 khi thiếu gói, thiếu lý do thì thoát 2;
   - danh sách thật: mỗi mục có lý do (≥ 12 ký tự) và `WP-nn`, không trùng tên, không `stale_allow` và không `needless_allow`.
-- **Dọn danh sách thật:** quét hiện tại không có mục nào vi phạm (25 mục đều còn tồn tại, chưa mục nào đã được mã lib khác dùng, đều có WP), nên không phải xóa mục nào.
+- **Dọn danh sách thật:** quét hiện tại không có mục nào vi phạm (24 mục đều còn tồn tại, chưa mục nào đã được mã lib khác dùng, đều có WP), nên không phải xóa mục nào.
 
 ## Thử cố ý trên danh sách thật
 Thêm tạm ba dòng giả vào `dead_code_allow.txt`: `appVersion  # WP-19 …` (đã được dùng ở nhiều nơi), `TenKhongTonTai  # WP-19 …` (không tồn tại) và `foo  # thiếu gói`: test đỏ cho từng loại; đã hoàn tác, không commit.
