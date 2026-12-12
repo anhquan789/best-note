@@ -8,6 +8,8 @@ for t in tdd_guard_test.sh coverage_gate_test.sh feature_docs_guard_test.sh prot
 done
 echo "== i18n_review_sheet_test.py"
 python3 i18n_review_sheet_test.py || rc=1
+echo "== i18n_review_sheet_fresh_test.py (bảng duyệt đã commit khớp ARB)"
+python3 i18n_review_sheet_fresh_test.py || rc=1
 echo "== release_notes_draft_test.py"
 python3 release_notes_draft_test.py || rc=1
 echo "== dead_code_scan_test.py"

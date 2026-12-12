@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3142; cần nhìn kỹ (có ghi chú) 42.
+Tổng: 3488 chuỗi; pháp lý 53; có tham số/số nhiều 304; còn lại 3131; cần nhìn kỹ (có ghi chú) 43.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (302)
+## Chuỗi có tham số hoặc số nhiều (304)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -79,7 +79,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `noteActLockedLabel` | note | (nhóm: note) | {title}, đã khóa | {title}, locked | {title}、ロック中 | {title} |  |
 | `noteActToastMoved` | note | (nhóm: note) | Đã chuyển vào “{folder}” | Moved to “{folder}” | 「{folder}」に移動しました | {folder} |  |
 | `noteActSemanticsMore` | note | (nhóm: note) | Thao tác ghi chú: {title} | Note actions: {title} | ノートの操作：{title} | {title} |  |
-| `noteActSemanticsLocked` | note | (nhóm: note) | {label} (bị khóa vì chỉ có quyền xem) | {label} (locked because you have view-only access) | {label}（閲覧のみのためロック中） | {label} |  |
 | `pinnedOpenLabel` | pinned | (nhóm: pinned) | Mở ghi chú {title} | Open note {title} | ノート「{title}」を開く | {title} |  |
 | `quickStats` | quick | (nhóm: quick) | {chars} ký tự · {words} từ | {chars} characters · {words} words | {chars}文字 · {words}語 | {chars}, {words} |  |
 | `quickSavedIn` | quick | (nhóm: quick) | “{first}” | “{first}” | 「{first}」 | {first} | en giống vi |
@@ -132,7 +131,8 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `meetingWithoutNote` | meeting | (nhóm: meeting) | Chưa có ghi chú {n} | Without notes {n} | ノートなし {n} | {n} |  |
 | `meetingOpenTasks` | meeting | (nhóm: meeting) | {n} việc mở | {n} open tasks | 未完了のタスク{n}件 | {n} |  |
 | `meetingSaved` | meeting | (nhóm: meeting) | Đã lưu ghi chú cho “{title}” | Saved the note for “{title}” | 「{title}」のノートを保存しました | {title} |  |
-| `meetingQuickLabel` | meeting | (nhóm: meeting) | Ghi nhanh cho {title} | Quick note for {title} | {title}のクイックメモ | {title} |  |
+| `meetTasksPersonChip` | meet | (nhóm: meet) | {name} ({count}) | {name} ({count}) | {name} ({count}) | {name}, {count} | en giống vi; ja giống vi |
+| `meetTasksPersonEmpty` | meet | (nhóm: meet) | {name} không có việc nào đang mở | {name} has no open tasks | {name}さんの未完了のタスクはありません | {name} |  |
 | `meetTasksProgress` | meet | (nhóm: meet) | {done}/{total} việc xong | {done}/{total} tasks done | {done}/{total}件のタスクが完了 | {done}, {total} |  |
 | `meetTasksOverdueDays` | meet | (nhóm: meet) | Quá hạn {n} ngày | Overdue by {n} days | {n}日超過 | {n} |  |
 | `meetTasksGroupCount` | meet | (nhóm: meet) | {label} · {n} | {label} · {n} | {label} · {n} | {label}, {n} | en giống vi; ja giống vi |
@@ -189,7 +189,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsSecConfirmOneTitle` | settings | (nhóm: settings) | Đăng xuất {name}? | Sign out {name}? | {name}をサインアウトしますか？ | {name} |  |
 | `settingsPrefsExportNoPermText` | settings | (nhóm: settings) | Bạn không phải Chủ sở hữu của {ws} nên không có lệnh Xuất dữ liệu. | You aren't the Owner of {ws}, so there's no Export data command. | あなたは{ws}のオーナーではないため、「データをエクスポート」は使えません。 | {ws} |  |
 | `settingsPrefsExportLead` | settings | (nhóm: settings) | Tải về toàn bộ dữ liệu của {ws} ở dạng đọc được, để có bản của riêng bạn hoặc để rời đi khi cần. | Download all of {ws} data in a readable form, to have your own copy or to leave when you need to. | {ws}のすべてのデータを読める形式でダウンロードします。自分用のコピーとして、または必要なときに移行するために使えます。 | {ws} |  |
-| `settingsPrefsExportEstimate` | settings | (nhóm: settings) | Dung lượng ước tính: {size} | Estimated size: {size} | 推定サイズ: {size} | {size} |  |
 | `wsAdminRemoveTitle` | ws | (nhóm: ws) | Xóa {name} khỏi không gian? | Remove {name} from the workspace? | {name}をワークスペースから削除しますか？ | {name} |  |
 | `wsAdminRemoveText` | ws | (nhóm: ws) | {name} sẽ không còn xem được không gian này. Ghi chú họ đã tạo vẫn ở lại cho team. | {name} will no longer be able to view this workspace. The notes they created stay with the team. | {name}はこのワークスペースを閲覧できなくなります。作成したノートはチームに残ります。 | {name} |  |
 | `wsAdminRemoved` | ws | (nhóm: ws) | Đã xóa {name} | {name} removed | {name}を削除しました | {name} |  |
@@ -236,6 +235,7 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `foldersColorN` | folders | (nhóm: folders) | Màu {n} | Color {n} | 色{n} | {n} |  |
 | `foldersDeleteTitle` | folders | (nhóm: folders) | Xóa thư mục “{name}”? | Delete folder “{name}”? | フォルダ「{name}」を削除しますか？ | {name} |  |
 | `foldersDeleteText` | folders | (nhóm: folders) | Thư mục có {count} ghi chú. Bạn muốn xử lý ghi chú bên trong thế nào? | The folder has {count, plural, =1{1 note} other{{count} notes}}. What do you want to do with the notes inside? | このフォルダには{count}件のノートがあります。中のノートをどうしますか？ | {count} |  |
+| `wsDangerConfirmDeleteTitle` | ws | (nhóm: ws) | Xóa “{name}”? | Delete “{name}”? | 「{name}」を削除しますか？ | {name} |  |
 | `seriesSummary` | series | (nhóm: series) | {held} lần đã họp · {upcoming} lần sắp tới | {held} held · {upcoming} upcoming | 開催済み{held}回 · 今後{upcoming}回 | {held}, {upcoming} |  |
 | `seriesOrdinal` | series | (nhóm: series) | Lần {n} | Meeting {n} | 第{n}回 | {n} |  |
 | `seriesCarry` | series | (nhóm: series) | Mang {n} việc chưa xong sang lần này | Carry {n, plural, =1{1 unfinished task} other{{n} unfinished tasks}} to this meeting | 未完了の{n}件のタスクを今回に引き継ぐ | {n} |  |
@@ -376,8 +376,10 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `routeNotFound` | route | (nhóm: route) | Không tìm thấy: {uri} | Not found: {uri} | 見つかりません: {uri} | {uri} |  |
 | `presenceLabelOne` | presence | (nhóm: presence) | Đang xem: {names} | Viewing: {names} | 閲覧中: {names} | {names} |  |
 | `presenceLabelMore` | presence | (nhóm: presence) | Đang xem: {names} và {extra} người khác | Viewing: {names} and {extra, plural, one{1 other} other{{extra} others}} | 閲覧中: {names}ほか{extra}人 | {names}, {extra} |  |
+| `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
+| `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3142)
+## Còn lại (3131)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -437,7 +439,7 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `noteActDuplicateSub` | note | (nhóm: note) | Tạo bản sao để sửa riêng | Make a copy to edit separately | コピーを作って別に編集します |  |  |
 | `noteActDelete` | note | (nhóm: note) | Xóa | Delete | 削除 |  |  |
 | `noteActDeleteSub` | note | (nhóm: note) | Vào thùng rác, hoàn tác được | Goes to the trash, can be undone | ゴミ箱に移動し、元に戻せます |  |  |
-| `noteActLockedHint` | note | (nhóm: note) | Bạn chỉ có quyền xem nên Di chuyển, Gắn thẻ, Nhân đôi và Xóa bị khóa. Ghim vẫn dùng được. | You have view-only access, so Move, Add tags, Duplicate and Delete are locked. Pin still works. | 閲覧のみの権限のため、移動・タグ付け・複製・削除はロックされています。ピン留めは使えます。 |  |  |
+| `noteActViewOnlyHint` | note | (nhóm: note) | Bạn chỉ có quyền xem nên chỉ Ghim được. Di chuyển, Gắn thẻ, Nhân đôi và Xóa dành cho Người chỉnh sửa trở lên. | You have view-only access, so only Pin is available. Move, Add tags, Duplicate and Delete need the Editor role or higher. | 閲覧のみの権限のため、使えるのはピン留めだけです。移動・タグ付け・複製・削除は編集者以上の権限が必要です。 |  |  |
 | `noteActTagsTitle` | note | (nhóm: note) | Gắn thẻ | Add tags | タグを付ける |  |  |
 | `noteActFolderTitle` | note | (nhóm: note) | Di chuyển vào thư mục | Move to folder | フォルダーに移動 |  |  |
 | `noteActDone` | note | (nhóm: note) | Xong | Done | 完了 |  |  |
@@ -657,7 +659,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `calEdit` | cal | (nhóm: cal) | Sửa | Edit | 編集 |  |  |
 | `calDelete` | cal | (nhóm: cal) | Xóa | Delete | 削除 |  |  |
 | `calShare` | cal | (nhóm: cal) | Chia sẻ sự kiện | Share event | 予定を共有 |  |  |
-| `calShareSoon` | cal | (nhóm: cal) | Chia sẻ sự kiện sẽ có ở bước sau | Sharing events comes in a later step | 予定の共有は後のステップで追加されます |  |  |
 | `calMore` | cal | (nhóm: cal) | Thêm | More | その他 |  |  |
 | `calDuplicateSoon` | cal | (nhóm: cal) | Nhân bản sự kiện sẽ có ở bước sau | Duplicating events comes in a later step | 予定の複製は後のステップで追加されます |  |  |
 | `calDeleteEvent` | cal | (nhóm: cal) | Xóa sự kiện | Delete event | 予定を削除 |  |  |
@@ -665,10 +666,8 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `calViewOnlyEvent` | cal | (nhóm: cal) | Bạn chỉ xem được sự kiện này — không có lệnh Sửa hoặc Xóa. | You can only view this event — there’s no Edit or Delete. | この予定は閲覧のみです — 編集・削除はできません。 |  |  |
 | `calNoNote` | cal | (nhóm: cal) | Sự kiện này chưa có ghi chú. | This event has no note yet. | この予定にはまだノートがありません。 |  |  |
 | `calOpenNote` | cal | (nhóm: cal) | Mở ghi chú sự kiện | Open event note | 予定のノートを開く |  |  |
-| `calNoteSoon` | cal | (nhóm: cal) | Ghi chú sự kiện sẽ có ở bước sau | Event notes come in a later step | 予定のノートは後のステップで追加されます |  |  |
 | `calYourTime` | cal | (nhóm: cal) | Giờ theo múi giờ của bạn ·  | Time in your time zone ·  | あなたのタイムゾーンでの時刻 ·  |  |  |
 | `calOriginalZone` | cal | (nhóm: cal) | Múi giờ gốc:  | Original time zone:  | 元のタイムゾーン： |  |  |
-| `calOngoing` | cal | (nhóm: cal) | Đang diễn ra | Happening now | 進行中 |  |  |
 | `calEnded` | cal | (nhóm: cal) | Đã kết thúc | Ended | 終了 |  |  |
 | `calDeleteViewOnly` | cal | (nhóm: cal) | Bạn chỉ có quyền xem nên không xóa được sự kiện. | You have view-only access, so you can’t delete the event. | 閲覧のみの権限のため、予定は削除できません。 |  |  |
 | `calCancel` | cal | (nhóm: cal) | Hủy | Cancel | キャンセル |  |  |
@@ -728,7 +727,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `calScopeAll` | cal | (nhóm: cal) | Tất cả các lần | All events | すべての予定 |  |  |
 | `calScopeSave` | cal | (nhóm: cal) | Lưu | Save | 保存 |  |  |
 | `calDeleteRepeatTitle` | cal | (nhóm: cal) | Xóa sự kiện lặp lại? | Delete repeating event? | 繰り返しの予定を削除しますか？ |  |  |
-| `calDeletedNoUndo` | cal | (nhóm: cal) | Đã xóa | Deleted | 削除しました |  |  |
 | `calLocationTitle` | cal | (nhóm: cal) | Địa điểm | Location | 場所 |  |  |
 | `calLocationHint` | cal | (nhóm: cal) | Phòng họp, địa chỉ hoặc liên kết họp | Meeting room, address or meeting link | 会議室、住所、または会議リンク |  |  |
 | `calLocationLocked` | cal | (nhóm: cal) | Bạn xem được địa điểm nhưng không sửa. | You can see the location but not edit it. | 場所は閲覧のみで、編集はできません。 |  |  |
@@ -809,7 +807,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `daySetTime` | day | (nhóm: day) | Đặt giờ | Set time | 時刻を設定 |  |  |
 | `daySetTimeTitle` | day | (nhóm: day) | Đặt giờ cho công việc | Set a time for the task | タスクの時刻を設定 |  |  |
 | `dayRemoveTime` | day | (nhóm: day) | Bỏ giờ (chỉ giữ ngày hạn) | Remove time (keep only the due date) | 時刻を外す（期限日のみ残す） |  |  |
-| `dayOfflineBanner` | day | (nhóm: day) | Ngoại tuyến — hiện dữ liệu đã tải; thay đổi sẽ đồng bộ sau | Offline — showing downloaded data; changes sync later | オフライン — 読み込み済みのデータを表示中。変更は後で同期します |  |  |
 | `dayAddTaskTitle` | day | (nhóm: day) | Thêm việc có hạn | Add task with due date | 期限付きタスクを追加 |  |  |
 | `dayTaskHint` | day | (nhóm: day) | Ví dụ: Gửi báo giá | For example: Send the quote | 例：見積書を送る |  |  |
 | `dayAdd` | day | (nhóm: day) | Thêm | Add | 追加 |  |  |
@@ -881,6 +878,7 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `meetTasksByDue` | meet | (nhóm: meet) | Theo hạn | By due date | 期限別 |  |  |
 | `meetTasksEveryone` | meet | (nhóm: meet) | Tất cả | Everyone | 全員 |  |  |
 | `meetTasksMine` | meet | (nhóm: meet) | Của tôi | Mine | 自分の |  |  |
+| `meetTasksPersonEmptyText` | meet | (nhóm: meet) | Bật “Hiện việc đã xong” để xem các việc đã hoàn thành. | Turn on “Show completed tasks” to see finished ones. | 「完了したタスクを表示」をオンにすると、完了済みのタスクを確認できます。 |  |  |
 | `meetTasksShowDone` | meet | (nhóm: meet) | Hiện việc đã xong | Show completed tasks | 完了したタスクを表示 |  |  |
 | `meetTasksGroupLabel` | meet | (nhóm: meet) | Cách nhóm việc | Group tasks by | タスクのグループ化 |  |  |
 | `meetTasksWhoLabel` | meet | (nhóm: meet) | Lọc theo người nhận | Filter by assignee | 担当者で絞り込み |  |  |
@@ -987,7 +985,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `calGoogle` | cal | (nhóm: cal) | Lịch Google | Google Calendar | Googleカレンダー |  |  |
 | `calOfflineView` | cal | (nhóm: cal) | Xem khi ngoại tuyến | View offline | オフライン表示 |  |  |
 | `calDuplicate` | cal | (nhóm: cal) | Nhân bản | Duplicate | 複製 |  |  |
-| `taskDoneDocTitle` | task | (nhóm: task) | Họp kế hoạch quý 4 | Q4 planning meeting | 第4四半期の計画会議 |  |  |
 | `planBack` | plan | (nhóm: plan) | Quay lại | Back | 戻る |  |  |
 | `planSoon` | plan | (nhóm: plan) | Màn này sẽ có ở bước sau | This screen is coming in a later step | この画面は次のステップで追加されます |  |  |
 | `planFree` | plan | (nhóm: plan) | Miễn phí | Free | 無料 |  |  |
@@ -1082,7 +1079,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `shareRoleViewer` | share | (nhóm: share) | Người xem | Viewer | 閲覧者 |  |  |
 | `shareRoleCommenter` | share | (nhóm: share) | Bình luận | Commenter | コメント可 |  |  |
 | `shareRoleEditor` | share | (nhóm: share) | Chỉnh sửa | Editor | 編集者 |  |  |
-| `shareChangeRoles` | share | (nhóm: share) | Đổi vai trò ở Thành viên | Change roles in Members | メンバーでロールを変更 |  |  |
 | `shareAnatomy` | share | (nhóm: share) | Tên miền của app + mã ngẫu nhiên. Liên kết không chứa tiêu đề hay nội dung ghi chú. | The app's domain plus a random code. The link doesn't contain the note's title or content. | アプリのドメインとランダムなコードで構成されます。リンクにノートのタイトルや内容は含まれません。 |  |  |
 | `shareCopy` | share | (nhóm: share) | Sao chép liên kết | Copy link | リンクをコピー |  |  |
 | `shareCopied` | share | (nhóm: share) | Đã sao chép | Copied | コピーしました |  |  |
@@ -1106,7 +1102,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `linkShareCopied` | link | (nhóm: link) | Đã sao chép liên kết | Link copied | リンクをコピーしました |  |  |
 | `linkShareSend` | link | (nhóm: link) | Gửi… | Send… | 送信… |  |  |
 | `linkShareSendLink` | link | (nhóm: link) | Gửi liên kết… | Send link… | リンクを送信… |  |  |
-| `linkShareCancel` | link | (nhóm: link) | Hủy | Cancel | キャンセル |  |  |
 | `linkShareRetry` | link | (nhóm: link) | Thử lại | Try again | 再試行 |  |  |
 | `linkShareBack` | link | (nhóm: link) | Quay lại | Back | 戻る |  |  |
 | `linkShareUnavailable` | link | (nhóm: link) | Chia sẻ bằng liên kết chưa khả dụng ở bản này | Sharing by link isn't available in this version | このバージョンではリンクでの共有は利用できません |  |  |
@@ -1128,7 +1123,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `linkShareRecipientSees` | link | (nhóm: link) | Người nhận sẽ thấy | The recipient will see | 受け取った人に表示される内容 |  |  |
 | `linkShareOwnTimezone` | link | (nhóm: link) | Giờ theo múi giờ của từng người | Time in each person's own time zone | 各自のタイムゾーンでの時刻 |  |  |
 | `linkShareNeedLogin` | link | (nhóm: link) | Cần đăng nhập và là thành viên. Từ sự kiện, họ vào được ghi chú sự kiện theo quyền của mình. | Sign-in and membership required. From the event they reach the event note according to their own permissions. | サインインとメンバーであることが必要です。予定から、自分の権限に応じて予定のノートに入れます。 |  |  |
-| `linkShareCreating` | link | (nhóm: link) | Đang tạo liên kết… | Creating link… | リンクを作成中… |  |  |
 | `linkShareInviteTitle` | link | (nhóm: link) | Gửi liên kết mời | Send invite link | 招待リンクを送信 |  |  |
 | `linkShareOnlyAdmin` | link | (nhóm: link) | Chỉ Chủ sở hữu và Quản trị viên mới gửi được liên kết mời | Only the Owner and Admins can send invite links | 招待リンクを送れるのはオーナーと管理者だけです |  |  |
 | `linkShareOnlyAdminHint` | link | (nhóm: link) | Bạn có thể nhờ họ mời đồng đội, hoặc xem ai đang ở trong không gian. | You can ask them to invite teammates, or see who is in the workspace. | 彼らにチームメイトの招待を依頼するか、ワークスペースにいる人を確認できます。 |  |  |
@@ -1168,7 +1162,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `linkShareValidTitleInvite` | link | (nhóm: link) | Bạn được mời vào một không gian | You were invited to a workspace | ワークスペースに招待されました |  |  |
 | `linkShareValidText` | link | (nhóm: link) | Đăng nhập bằng tài khoản của bạn để xem. Nội dung chỉ hiện khi bạn là thành viên. | Sign in with your account to view. Content shows only when you are a member. | アカウントでサインインして表示します。内容はメンバーの場合のみ表示されます。 |  |  |
 | `linkShareLoading` | link | (nhóm: link) | Đang mở liên kết | Opening link | リンクを開いています |  |  |
-| `linkShareUnsupported` | link | (nhóm: link) | App chưa mở được loại liên kết này | The app can't open this type of link yet | このタイプのリンクはまだ開けません |  |  |
 | `planLimitTitleMembers` | plan | (nhóm: plan) | Đã đạt giới hạn thành viên | Member limit reached | メンバー数の上限に達しました |  |  |
 | `planLimitTitleWorkspaces` | plan | (nhóm: plan) | Đã đạt giới hạn không gian | Workspace limit reached | ワークスペース数の上限に達しました |  |  |
 | `planLimitTitleStorage` | plan | (nhóm: plan) | Đã đạt giới hạn dung lượng | Storage limit reached | ストレージの上限に達しました |  |  |
@@ -1370,7 +1363,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsReachHintTitle` | settings | (nhóm: settings) | Chạm ít nhất 3 điểm để xem gợi ý | Tap at least 3 points to see suggestions | 提案を見るには3か所以上タップしてください |  |  |
 | `settingsReachHintText` | settings | (nhóm: settings) | Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên. | Tap in different directions: near the edge, in the middle, and far up. | 端の近く、中央、上の方など、いろいろな方向をタップしてください。 |  |  |
 | `settingsReachResultHead` | settings | (nhóm: settings) | 3 · Kết quả và gợi ý | 3 · Result and suggestions | 3 · 結果と提案 |  |  |
-| `settingsReachSaved` | settings | (nhóm: settings) | Đã lưu kết quả đo cho máy này. | Measurement saved for this device. | この端末の測定結果を保存しました。 |  |  |
 | `settingsReachSavedHint` | settings | (nhóm: settings) | Đang dùng kết quả đã lưu. Chạm lại để đo mới. | Using the saved result. Tap again to measure anew. | 保存した結果を使用中です。もう一度タップすると測り直します。 |  |  |
 | `settingsReachZoneHead` | settings | (nhóm: settings) | Điều khiển chính của app | The app's main controls | アプリの主な操作部 |  |  |
 | `settingsReachToolbar` | settings | (nhóm: settings) | Thanh công cụ | Toolbar | ツールバー |  |  |
@@ -1382,7 +1374,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsReachApplyAll` | settings | (nhóm: settings) | Áp dụng tất cả gợi ý | Apply all suggestions | すべての提案を適用 |  |  |
 | `settingsReachStudio` | settings | (nhóm: settings) | Tinh chỉnh trong Studio | Fine-tune in Studio | スタジオで微調整 |  |  |
 | `settingsReachReset` | settings | (nhóm: settings) | Dùng mặc định (xóa kết quả đo) | Use defaults (clear measurement) | 既定を使う（測定結果を削除） |  |  |
-| `settingsReachResetDone` | settings | (nhóm: settings) | Đã xóa kết quả đo. | Measurement cleared. | 測定結果を削除しました。 |  |  |
 | `editSimImeTitle` | edit | (nhóm: edit) | Thử gõ tiếng Việt và tiếng Nhật | Try typing Vietnamese and Japanese | ベトナム語と日本語の入力を試す |  |  |
 | `editSimImeOffline` | edit | (nhóm: edit) | Ngoại tuyến — gõ vẫn đúng như khi có mạng | Offline — typing works just as it does online | オフライン — 入力はオンラインのときと同じように動作します |  |  |
 | `editSimImeLead` | edit | (nhóm: edit) | Bật Telex/VNI hoặc 日本語 trên bàn phím máy, chạm vào ô và gõ như bình thường. Chữ đang soạn có gạch chân; nhật ký bên dưới ghi lại từng thay đổi của bộ gõ. | Turn on Telex/VNI or 日本語 on your keyboard, tap the field and type as usual. Text being composed is underlined; the log below records each change from the input method. | キーボードでTelex/VNIまたは日本語を有効にし、欄をタップしていつもどおり入力してください。変換中の文字には下線が付き、下のログに入力方式による変更が記録されます。 |  |  |
@@ -1429,7 +1420,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsReachZoneYellow` | settings | (nhóm: settings) | vàng (hơi vươn) | yellow (a slight stretch) | 黄（やや伸ばす） |  |  |
 | `settingsReachZoneRed` | settings | (nhóm: settings) | đỏ (khó) | red (hard) | 赤（難しい） |  |  |
 | `editSimMergedAutoNone` | edit | (nhóm: edit) | Không cần gộp tự động. | No automatic merge needed. | 自動マージは不要です。 |  |  |
-| `settingsMoreBack` | settings | (nhóm: settings) | Quay lại | Back | 戻る |  |  |
 | `settingsMoreOfflineTitle` | settings | (nhóm: settings) | Dùng khi không có mạng | Use without a connection | ネットワークなしで使う |  |  |
 | `settingsMoreOfflineLead` | settings | (nhóm: settings) | Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp. | Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops. When you're back online, all changes merge automatically. | 電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。再接続すると、すべての変更が自動的にマージされます。 |  |  |
 | `settingsMoreOfflineWait` | settings | (nhóm: settings) | Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng. | Offline — downloads will wait until you're online. | オフライン — ダウンロードはオンラインになるまで待機します。 |  |  |
@@ -1614,6 +1604,10 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsM2QuickDetail` | settings | (nhóm: settings) | Mở trang chi tiết | Open detail page | 詳細ページを開く |  |  |
 | `settingsM2QuickChanged` | settings | (nhóm: settings) | khác mặc định | differs from default | 既定と異なる |  |  |
 | `settingsM2SetupTitle` | settings | (nhóm: settings) | Tùy chỉnh lần đầu | First-time setup | 初回セットアップ |  |  |
+| `setupOfferTitle` | setup | (nhóm: setup) | Tùy chỉnh nhanh cho bạn | Quick setup for you | かんたん設定 |  |  |
+| `setupOfferText` | setup | (nhóm: setup) | Chọn ngôn ngữ, giao diện và cỡ chữ trong ba bước ngắn. Bạn có thể đổi lại bất cứ lúc nào trong Cài đặt. | Pick a language, theme and text size in three short steps. You can change them any time in Settings. | 言語・テーマ・文字サイズを3つの簡単なステップで選べます。あとから設定でいつでも変更できます。 |  |  |
+| `setupOfferStart` | setup | (nhóm: setup) | Thiết lập ngay | Set up now | 今すぐ設定 |  |  |
+| `setupOfferLater` | setup | (nhóm: setup) | Để sau | Later | あとで |  |  |
 | `settingsM2SetupProposal` | settings | (nhóm: settings) | Đề xuất CS-14 — chờ chủ dự án duyệt ở G1 (GQ-33) | Proposal CS-14 — awaiting owner approval at G1 (GQ-33) | 提案 CS-14 — G1（GQ-33）でオーナーの承認待ち |  |  |
 | `settingsM2SetupSkipAll` | settings | (nhóm: settings) | Bỏ qua tất cả | Skip all | すべてスキップ |  |  |
 | `settingsM2SetupSkipStep` | settings | (nhóm: settings) | Bỏ qua bước này | Skip this step | このステップをスキップ |  |  |
@@ -1648,7 +1642,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsM2StudioScope` | settings | (nhóm: settings) | Màu nhấn theo tài khoản; các mục còn lại chỉ ở máy này. Mọi thay đổi có trong Nhật ký cài đặt. | The accent color follows your account; everything else is only on this device. Every change appears in the settings log. | アクセントカラーはアカウントに従い、それ以外はこの端末のみです。すべての変更は設定ログに記録されます。 |  |  |
 | `settingsM2StudioApplyNote` | settings | (nhóm: settings) | Hiện chỉ xem trước; áp dụng cho cả app ở bước sau. | Preview only for now; it will apply to the whole app in a later step. | 現在はプレビューのみです。アプリ全体への適用は次のステップで行われます。 |  |  |
 | `settingsM2StudioReset` | settings | (nhóm: settings) | Đặt lại Studio | Reset Studio | スタジオをリセット |  |  |
-| `settingsSecBack` | settings | (nhóm: settings) | Quay lại | Back | 戻る |  |  |
 | `settingsSecDevicesTitle` | settings | (nhóm: settings) | Thiết bị đã đăng nhập | Signed-in devices | サインイン済みの端末 |  |  |
 | `settingsSecDevicesLead` | settings | (nhóm: settings) | Những máy đang đăng nhập tài khoản của bạn. Không nhận ra máy nào? Đăng xuất nó ngay — thông báo của tài khoản sẽ ngừng gửi tới máy đó. | Devices currently signed in to your account. Don't recognize one? Sign it out right away — account notifications will stop going to it. | あなたのアカウントにサインインしている端末です。見覚えのない端末は今すぐサインアウトしてください。アカウントの通知はその端末に送られなくなります。 |  |  |
 | `settingsSecDevicesOffline` | settings | (nhóm: settings) | Ngoại tuyến — đang xem danh sách đã lưu. Đăng xuất máy khác cần mạng. | Offline — showing the saved list. Signing out other devices needs a connection. | オフライン — 保存済みの一覧を表示中です。他の端末のサインアウトにはネットワーク接続が必要です。 |  |  |
@@ -1712,7 +1705,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsSecDoneTitle` | settings | (nhóm: settings) | Đã gửi tới hỗ trợ | Sent to support | サポートに送信しました |  |  |
 | `settingsSecDoneText` | settings | (nhóm: settings) | Chúng tôi đã nhận báo cáo của bạn. Hỗ trợ sẽ xem xét và xử lý; bạn không cần làm gì thêm. | We received your report. Support will review and handle it; you don't need to do anything else. | 報告を受け付けました。サポートが確認して対応します。これ以上の操作は不要です。 |  |  |
 | `settingsSecDoneCode` | settings | (nhóm: settings) | Mã báo cáo | Report ID | 報告ID |  |  |
-| `settingsSecDoneButton` | settings | (nhóm: settings) | Xong | Done | 完了 |  |  |
 | `settingsSecAnother` | settings | (nhóm: settings) | Gửi báo cáo khác | Send another report | 別の報告を送る |  |  |
 | `settingsM2LogResetKeep1` | settings | (nhóm: settings) | Ghi chú, sự kiện, bình luận và tệp đính kèm của bạn | Your notes, events, comments and attachments | ノート、予定、コメント、添付ファイル |  |  |
 | `settingsM2LogResetKeep2` | settings | (nhóm: settings) | Tài khoản đăng nhập, hồ sơ và các máy đã đăng nhập | Your sign-in account, profile and signed-in devices | サインインアカウント、プロフィール、サインイン済みの端末 |  |  |
@@ -1768,7 +1760,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsPrefsNotesOpenLastHint` | settings | (nhóm: settings) | Khi vào app, quay lại đúng ghi chú bạn đang sửa. | When you open the app, go back to the note you were editing. | アプリを開いたとき、編集中だったノートに戻ります。 |  |  |
 | `settingsPrefsNotesFolderHead` | settings | (nhóm: settings) | Thư mục mặc định cho ghi chú mới | Default folder for new notes | 新しいノートの既定のフォルダ |  |  |
 | `settingsPrefsNotesFolderNone` | settings | (nhóm: settings) | Không có | None | なし |  |  |
-| `settingsPrefsNotesTextSizeLink` | settings | (nhóm: settings) | Cỡ chữ cả app | App-wide text size | アプリ全体の文字サイズ |  |  |
 | `settingsPrefsGestTitle` | settings | (nhóm: settings) | Cử chỉ và phản hồi | Gestures and feedback | ジェスチャーとフィードバック |  |  |
 | `settingsPrefsGestLead` | settings | (nhóm: settings) | Cử chỉ là tùy chọn trợ giúp, không phải cách duy nhất: mọi việc vẫn làm được bằng menu. Chỉ lưu trên máy này. | Gestures are an optional help, not the only way: everything can still be done from the menu. Saved on this device only. | ジェスチャーは補助的な選択肢であり、唯一の方法ではありません。すべての操作はメニューからも行えます。この端末にのみ保存されます。 |  |  |
 | `settingsPrefsGestViewerNote` | settings | (nhóm: settings) | Bạn đang là Người xem hoặc Người bình luận: cử chỉ Xóa và Chuyển thư mục bị khóa vì đây là ghi chú chung. Ghim vẫn dùng được và chỉ lưu riêng cho bạn. | You are a Viewer or Commenter: the Delete and Move to folder gestures are locked because this is a shared note. Pin still works and is saved just for you. | あなたは閲覧者またはコメント可のため、共有ノートの「削除」と「フォルダへ移動」のジェスチャーはロックされています。ピン留めは使え、あなただけに保存されます。 |  |  |
@@ -1785,7 +1776,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsPrefsGestSoundsHint` | settings | (nhóm: settings) | Tiếng “tích” rất nhỏ khi vuốt, xong và xóa. Tôn trọng chế độ im lặng của máy. | A very quiet “tick” on swipe, done and delete. Respects the device's silent mode. | スワイプ、完了、削除時にごく小さな「カチッ」という音が鳴ります。端末のサイレントモードに従います。 |  |  |
 | `settingsPrefsGestLocked` | settings | (nhóm: settings) | Bị khóa theo vai trò | Locked by role | ロールによりロック |  |  |
 | `settingsPrefsGestReset` | settings | (nhóm: settings) | Đặt lại cử chỉ về mặc định | Reset gestures to defaults | ジェスチャーを既定に戻す |  |  |
-| `settingsPrefsGestSwapped` | settings | (nhóm: settings) | Hai bên không thể giống nhau: bên kia đã đổi sang lựa chọn cũ của bên này. | The two sides can't be the same: the other side switched to this side's previous choice. | 左右を同じにはできません。もう一方は、こちらの以前の選択に切り替わりました。 |  |  |
 | `settingsPrefsKeysTitle` | settings | (nhóm: settings) | Phím tắt iPad | iPad shortcuts | iPadのショートカット |  |  |
 | `settingsPrefsKeysLead` | settings | (nhóm: settings) | Dành cho iPad có bàn phím rời. Giữ phím ⌘ trong app để hệ điều hành hiện danh sách này bằng ngôn ngữ đang chọn. | For iPads with an external keyboard. Hold the ⌘ key in the app and the system shows this list in the selected language. | 外付けキーボード付きのiPad向けです。アプリで⌘キーを長押しすると、OSが選択した言語でこの一覧を表示します。 |  |  |
 | `settingsPrefsKeysTryHead` | settings | (nhóm: settings) | Thử phím tắt | Try shortcuts | ショートカットを試す |  |  |
@@ -1793,8 +1783,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsPrefsKeysNeedMeta` | settings | (nhóm: settings) | Cần giữ ⌘ cùng phím này | You need to hold ⌘ with this key | このキーには⌘も同時に押す必要があります |  |  |
 | `settingsPrefsKeysNone` | settings | (nhóm: settings) | Chưa có phím tắt này | This shortcut doesn't exist | このショートカットはありません |  |  |
 | `settingsPrefsKeysNoPerm` | settings | (nhóm: settings) | Không có gì chạy: bạn chỉ có quyền xem hoặc bình luận | Nothing runs: you can only view or comment | 何も実行されません。閲覧またはコメントのみの権限です |  |  |
-| `settingsPrefsKeysMetaLabel` | settings | (nhóm: settings) | Phím lệnh ⌘ | Command key ⌘ | コマンドキー ⌘ |  |  |
-| `settingsPrefsKeysShiftLabel` | settings | (nhóm: settings) | Phím ⇧ Shift | ⇧ Shift key | ⇧ Shiftキー |  |  |
 | `settingsPrefsKeysOffline` | settings | (nhóm: settings) | Ngoại tuyến — phím tắt vẫn chạy với mọi thao tác hỗ trợ ngoại tuyến | Offline — shortcuts still run for every action that supports offline | オフライン — オフライン対応の操作では、ショートカットが引き続き動作します |  |  |
 | `settingsPrefsExportTitle` | settings | (nhóm: settings) | Xuất dữ liệu | Export data | データをエクスポート |  |  |
 | `settingsPrefsExportNoPermTitle` | settings | (nhóm: settings) | Chỉ Chủ sở hữu mới xuất được dữ liệu | Only the Owner can export data | データをエクスポートできるのはオーナーだけです |  |  |
@@ -1890,7 +1878,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `wsAdminSoon` | ws | (nhóm: ws) | Màn này sẽ có ở bước sau | This screen is coming in a later step | この画面は次のステップで追加されます |  |  |
 | `wsAdminNeedNet` | ws | (nhóm: ws) | Cần có mạng để thực hiện thao tác này | You need a connection to do this | この操作にはネットワーク接続が必要です |  |  |
 | `wsAdminUnavailable` | ws | (nhóm: ws) | Tính năng này chưa khả dụng ở bản này | This feature isn't available in this version | この機能はこのバージョンでは利用できません |  |  |
-| `wsAdminRetry` | ws | (nhóm: ws) | Thử lại | Try again | 再試行 |  |  |
 | `wsAdminCancel` | ws | (nhóm: ws) | Hủy | Cancel | キャンセル |  |  |
 | `wsAdminSettingsTitle` | ws | (nhóm: ws) | Cài đặt không gian làm việc | Workspace settings | ワークスペースの設定 |  |  |
 | `wsAdminOfflineSettings` | ws | (nhóm: ws) | Ngoại tuyến — chưa thể đổi tên hay màu | Offline — the name and color can't be changed yet | オフライン — 名前と色はまだ変更できません |  |  |
@@ -1925,7 +1912,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `wsAdminLoadErrorTitle` | ws | (nhóm: ws) | Chưa tải được không gian | Couldn't load the workspace | ワークスペースを読み込めませんでした |  |  |
 | `wsAdminRolesTitle` | ws | (nhóm: ws) | Vai trò và quyền | Roles and permissions | ロールと権限 |  |  |
 | `wsAdminRolesIntro` | ws | (nhóm: ws) | Chạm một vai trò để xem họ làm được gì. Vai trò cao có đủ quyền của vai trò thấp. | Tap a role to see what they can do. Higher roles have all the permissions of lower roles. | ロールをタップすると、できることを確認できます。上位のロールは下位のロールの権限をすべて持ちます。 |  |  |
-| `wsAdminMyRole` | ws | (nhóm: ws) | Về vai trò của tôi | About my role | 自分のロールについて |  |  |
 | `wsAdminYes` | ws | (nhóm: ws) | Có | Yes | あり |  |  |
 | `wsAdminConditional` | ws | (nhóm: ws) | Có điều kiện | Conditional | 条件付き |  |  |
 | `wsAdminNo` | ws | (nhóm: ws) | Không | No | なし |  |  |
@@ -1933,7 +1919,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `wsAdminMemberTitle` | ws | (nhóm: ws) | Thành viên | Member | メンバー |  |  |
 | `wsAdminRoleSection` | ws | (nhóm: ws) | Vai trò | Role | ロール |  |  |
 | `wsAdminChangeRole` | ws | (nhóm: ws) | Đổi vai trò | Change role | ロールを変更 |  |  |
-| `wsAdminWillBeAbleTo` | ws | (nhóm: ws) | Họ sẽ làm được | They will be able to | できること |  |  |
 | `wsAdminDangerZone` | ws | (nhóm: ws) | Vùng cần cẩn thận | Be careful | 注意が必要な操作 |  |  |
 | `wsAdminKeepNotes` | ws | (nhóm: ws) | Ghi chú họ đã tạo vẫn ở lại cho team. | The notes they created stay with the team. | 作成したノートはチームに残ります。 |  |  |
 | `wsAdminRemoveMember` | ws | (nhóm: ws) | Xóa thành viên | Remove member | メンバーを削除 |  |  |
@@ -1959,8 +1944,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `membersPagePending` | members | (nhóm: members) | Đang chờ phản hồi | Awaiting response | 返信待ち |  |  |
 | `membersPageMe` | members | (nhóm: members) | Bạn | You | あなた |  |  |
 | `membersPageInvite` | members | (nhóm: members) | Mời | Invite | 招待 |  |  |
-| `membersPageOnline` | members | (nhóm: members) | đang online | online | オンライン |  |  |
-| `membersPageSoon` | members | (nhóm: members) | Màn này sẽ có ở bước sau | This screen is coming in a later step | この画面は次のステップで追加されます |  |  |
 | `membersPageNeedNet` | members | (nhóm: members) | Cần có mạng để thực hiện thao tác này | You need a connection to do this | この操作にはネットワーク接続が必要です |  |  |
 | `membersPageNoResultTitle` | members | (nhóm: members) | Không tìm thấy ai | No one found | 該当する人がいません |  |  |
 | `membersPageNoResultText` | members | (nhóm: members) | Thử tên khác hoặc bỏ lọc vai trò. | Try another name or clear the role filter. | 別の名前を試すか、ロールの絞り込みを解除してください。 |  |  |
@@ -2209,6 +2192,9 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `connectivityNoDataAction` | connectivity | (nhóm: connectivity) | Thử khi có mạng | Try when you're online | オンラインのときに試す |  |  |
 | `connectivityFirstLaunchTitle` | connectivity | (nhóm: connectivity) | Lần đầu mở: chưa có dữ liệu trên máy | First launch: no data on this device yet | 初回起動: 端末にまだデータがありません |  |  |
 | `connectivityFirstLaunchCaption` | connectivity | (nhóm: connectivity) | Đang tải dữ liệu lần đầu… | Loading data for the first time… | 初回のデータを読み込み中… |  |  |
+| `loadPhaseUpdating` | load | (nhóm: load) | Đang cập nhật dữ liệu… | Updating data… | データを更新しています… |  |  |
+| `loadPhaseCachedOffline` | load | (nhóm: load) | Đang dùng dữ liệu đã lưu trên máy | Showing data saved on this device | 端末に保存されたデータを表示しています |  |  |
+| `loadPhaseDone` | load | (nhóm: load) | Đã tải xong | Finished loading | 読み込みが完了しました |  |  |
 | `connectivityFirstLaunchText` | connectivity | (nhóm: connectivity) | Cần tải về một lần. Lần sau dữ liệu đã lưu hiện ngay, mạng cập nhật sau. | It needs to download once. Next time, saved data shows right away and the network updates it later. | 一度ダウンロードが必要です。次回からは保存済みのデータがすぐに表示され、ネットワークで後から更新されます。 |  |  |
 | `connectivityHelpTitle` | connectivity | (nhóm: connectivity) | Cần mạng hay không? | Needs a connection? | 接続は必要？ |  |  |
 | `connectivityHelpIntro` | connectivity | (nhóm: connectivity) | Chạm thử từng dòng để xem app báo gì. Thao tác cần mạng sẽ không bị ghi nhận như đã làm. | Tap each row to see what the app says. Actions that need a connection are not recorded as done. | 各行をタップすると、アプリの表示を確認できます。接続が必要な操作は、実行されたものとして記録されません。 |  |  |
@@ -2221,11 +2207,9 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `connectivityPermFirst` | connectivity | (nhóm: connectivity) | Nếu bạn thiếu quyền, app báo về quyền trước, không báo về mạng. | If you lack permission, the app tells you about permission first, not the connection. | 権限が足りない場合、アプリは接続より先に権限について知らせます。 |  |  |
 | `connectivityResultNow` | connectivity | (nhóm: connectivity) | Làm được ngay. Thay đổi lưu trên máy và đồng bộ khi có mạng. | Works right away. The change is saved on the device and syncs when you're online. | すぐにできます。変更は端末に保存され、オンラインになると同期されます。 |  |  |
 | `connectivityResultOnline` | connectivity | (nhóm: connectivity) | Có mạng nên thao tác này chạy bình thường. | You're online, so this action works normally. | オンラインのため、この操作は通常どおり動作します。 |  |  |
-| `connectivityBack` | connectivity | (nhóm: connectivity) | Quay lại | Back | 戻る |  |  |
 | `wsDangerBack` | ws | (nhóm: ws) | Quay lại | Back | 戻る |  |  |
 | `wsDangerOffline` | ws | (nhóm: ws) | Cần có mạng — chưa có gì thay đổi, mọi thứ giữ nguyên. | You need a connection — nothing has changed, everything stays as it was. | ネットワーク接続が必要です — 何も変更されておらず、すべてそのままです。 |  |  |
 | `wsDangerForbidden` | ws | (nhóm: ws) | Chỉ Chủ sở hữu mới dùng được mục này. | Only the Owner can use this. | これを使えるのはオーナーだけです。 |  |  |
-| `wsDangerErrorGeneric` | ws | (nhóm: ws) | Chưa làm được. Chưa có gì thay đổi, hãy thử lại khi có mạng. | Couldn't do that. Nothing has changed; try again when you're online. | 実行できませんでした。何も変更されていません。オンラインのときにもう一度お試しください。 |  |  |
 | `wsDangerTransferTitle` | ws | (nhóm: ws) | Chuyển quyền chủ sở hữu | Transfer ownership | オーナー権限を移譲 |  |  |
 | `wsDangerTransferLead` | ws | (nhóm: ws) | Chọn thành viên sẽ trở thành Chủ sở hữu mới. Bạn sẽ trở thành Quản trị viên. | Choose the member who becomes the new Owner. You will become an Admin. | 新しいオーナーになるメンバーを選んでください。あなたは管理者になります。 |  |  |
 | `wsDangerTransferEmpty` | ws | (nhóm: ws) | Chưa có thành viên nào khác | No other members yet | 他のメンバーはまだいません |  |  |
@@ -2249,6 +2233,8 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `wsDangerTypeName` | ws | (nhóm: ws) | Gõ đúng tên để xác nhận | Type the exact name to confirm | 確認のため正確な名前を入力 |  |  |
 | `wsDangerTypeNameHint` | ws | (nhóm: ws) | Phân biệt hoa thường. | Case-sensitive. | 大文字と小文字を区別します。 |  |  |
 | `wsDangerDeleteForever` | ws | (nhóm: ws) | Xóa không gian | Delete workspace | ワークスペースを削除 |  |  |
+| `wsDangerDeleteHold` | ws | (nhóm: ws) | Giữ để xóa không gian | Hold to delete workspace | 長押しでワークスペースを削除 |  |  |
+| `wsDangerConfirmDeleteText` | ws | (nhóm: ws) | Không gian sẽ bị xóa. Bạn còn 7 ngày để hoàn tác. | The workspace will be deleted. You have 7 days to undo. | ワークスペースは削除されます。7日以内なら元に戻せます。 |  |  |
 | `wsDangerUndo` | ws | (nhóm: ws) | Hoàn tác | Undo | 元に戻す |  |  |
 | `wsDangerSwitchOther` | ws | (nhóm: ws) | Chọn không gian khác | Choose another workspace | 別のワークスペースを選ぶ |  |  |
 | `wsDangerUndone` | ws | (nhóm: ws) | Đã hoàn tác. Không gian vẫn còn nguyên. | Undone. The workspace is intact. | 元に戻しました。ワークスペースはそのままです。 |  |  |
@@ -2451,7 +2437,6 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `attachmentRetry` | attachment | (nhóm: attachment) | Thử lại | Try again | 再試行 |  |  |
 | `attachmentWaiting` | attachment | (nhóm: attachment) | Chờ mạng để tải lên | Waiting for a connection to upload | アップロードのためネットワーク接続を待機中 |  |  |
 | `attachmentFailed` | attachment | (nhóm: attachment) | Tải lên thất bại — ghi chú không bị ảnh hưởng | Upload failed — the note is not affected | アップロードに失敗しました — ノートには影響ありません |  |  |
-| `attachmentRemove` | attachment | (nhóm: attachment) | Gỡ tệp | Remove file | ファイルを削除 |  |  |
 | `attachmentPickerUnavailable` | attachment | (nhóm: attachment) | Chọn tệp chưa khả dụng trên bản này. | Picking files isn't available in this version. | このバージョンではファイルの選択は利用できません。 |  |  |
 | `attachmentNoteFallback` | attachment | (nhóm: attachment) | Ghi chú | Note | ノート |  |  |
 | `imageTitle` | image | (nhóm: image) | Ảnh trong ghi chú | Images in the note | ノート内の画像 |  |  |
@@ -3434,6 +3419,7 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `settingsMoreLabelLookReach` | settings | (nhóm: settings) | Tầm với của ngón cái | Thumb reach | 親指の届く範囲 |  |  |
 | `settingsMoreLabelLookOnehand` | settings | (nhóm: settings) | Chế độ một tay | One-handed mode | 片手モード |  |  |
 | `settingsMoreLabelSetupDone` | settings | (nhóm: settings) | Tùy chỉnh lần đầu | First-time setup | 初回セットアップ |  |  |
+| `settingsMoreLabelSetupOffered` | settings | (nhóm: settings) | Đã gợi ý tùy chỉnh lần đầu | First-time setup offered | 初回セットアップの案内済み |  |  |
 | `smartDefaultTodo` | smart | (nhóm: smart) | Việc cần làm | Tasks to do | やること |  |  |
 | `smartDefaultWeek` | smart | (nhóm: smart) | Mới sửa tuần này | Edited this week | 今週編集 |  |  |
 | `noteTimeWd1` | note | (nhóm: note) | T2 | Mon | 月 |  |  |
@@ -3522,4 +3508,9 @@ Tổng: 3497 chuỗi; pháp lý 53; có tham số/số nhiều 302; còn lại 3
 | `storedCopyWord` | stored | (nhóm: stored) | bản sao | copy | コピー |  |  |
 | `storedTeamTemplateDesc` | stored | (nhóm: stored) | Mẫu của team. | Team template. | チームのテンプレート。 |  |  |
 | `storedSmartFolderFallback` | stored | (nhóm: stored) | Thư mục thông minh | Smart folder | スマートフォルダ |  |  |
-| `storedFileFallback` | stored | (nhóm: stored) | tệp | file | ファイル |  |  |
+| `crashBlockTitle` | crash | (nhóm: crash) | Có lỗi xảy ra | Something went wrong | 問題が発生しました |  |  |
+| `crashBlockText` | crash | (nhóm: crash) | Màn này gặp sự cố nên không hiển thị được. Hãy thử lại, hoặc quay về Ghi chú. | This screen ran into a problem and cannot be shown. Try again, or go back to Notes. | この画面で問題が発生したため表示できません。もう一度試すか、ノートに戻ってください。 |  |  |
+| `crashBlockRetry` | crash | (nhóm: crash) | Thử lại | Try again | もう一度試す |  |  |
+| `crashBlockHome` | crash | (nhóm: crash) | Về Ghi chú | Back to Notes | ノートに戻る |  |  |
+| `exportEstimateLabel` | export | (nhóm: export) | Dung lượng ước tính | Estimated size | 推定サイズ |  |  |
+| `exportEstimateNone` | export | (nhóm: export) | Chưa chọn gì | Nothing selected | 未選択 |  |  |
