@@ -39,6 +39,7 @@
 ## Sự kiện
 
 - Người dùng đặt giờ sự kiện theo bước 15 phút, chọn màu có tên và hình riêng, xóa sự kiện (kể cả lặp theo phạm vi) và hoàn tác được, và xem các thay đổi lịch đang chờ đồng bộ khi… _(nguồn: docs/features/calendar-time-color-delete)_
+- Người dùng đổi múi giờ của sự kiện mà không lệch giờ họp, và không vô tình đặt giờ rơi vào khoảng đồng hồ nhảy khi sang giờ mùa hè. _(nguồn: docs/features/calendar-tz-dst-wiring)_
 
 ## Ghi chú sự kiện / tờ họp
 
