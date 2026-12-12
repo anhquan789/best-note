@@ -11,16 +11,7 @@ import 'features_no_magic_spacing_test.dart' show magicSpacing;
 /// Danh sách này là việc dọn dần ở các PR riêng, không sửa hàng loạt ở đây. Màu và cỡ chữ đã được quét sạch cả `lib/` bởi `theme_test.dart`
 /// và `features_no_magic_font_size_test.dart` (cỡ chữ `fontSize:` ở `core/widgets` đo được 0, `ts()` đã quét cả `core/widgets`).
 const _reason = 'vi phạm có sẵn khi thêm bộ quét (Q107); chuyển sang AppTokens.* ở PR riêng rồi hạ trần';
-const _existing = <String, int>{
-  'core/router/app_shell.dart': 4,
-  'core/widgets/app_error_block.dart': 1,
-  'core/widgets/app_lock_gate.dart': 5,
-  'core/widgets/app_widgets.dart': 13,
-  'core/widgets/load_phase.dart': 2,
-  'core/widgets/sheet_parts.dart': 12,
-  'core/widgets/skeleton.dart': 7,
-  'core/widgets/state_block.dart': 5,
-};
+const _existing = <String, int>{};
 
 /// Tệp nguồn là nơi định nghĩa token nên được dùng số cứng.
 const _tokenSources = ['core/theme/tokens.dart'];
@@ -66,6 +57,6 @@ void main() {
   });
 
   test('tổng trần hiện tại (không được tăng)', () {
-    expect(_existing.values.fold<int>(0, (a, b) => a + b), 49);
+    expect(_existing.values.fold<int>(0, (a, b) => a + b), 0);
   });
 }
