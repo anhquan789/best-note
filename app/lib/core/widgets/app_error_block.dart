@@ -18,7 +18,7 @@ class AppErrorBlock extends StatelessWidget {
     if (!themed) {
       return Directionality(
         textDirection: TextDirection.ltr,
-        child: Center(child: Padding(padding: const EdgeInsets.all(16), child: Text(l.crashBlockTitle, key: const Key('error-block'), textAlign: TextAlign.center))),
+        child: Center(child: Padding(padding: const EdgeInsets.all(AppTokens.s4), child: Text(l.crashBlockTitle, key: const Key('error-block'), textAlign: TextAlign.center))),
       );
     }
     final router = GoRouter.maybeOf(context);
