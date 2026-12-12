@@ -10,7 +10,7 @@ Người dùng đổi múi giờ của sự kiện mà không lệch giờ họp
 - **Chọn giờ** (`time_sheet.dart`): giờ rơi vào khoảng nhảy (ví dụ New York 8/3/2026: 02:30) được đẩy bằng `snapOutOfGap` tới ngay sau khoảng nhảy (03:00). Bảng báo "Giờ 02:30 không có vào ngày này (đồng hồ nhảy giờ), sẽ lưu thành 03:00." (`liveRegion`), và nút Xong trả về giờ đã đẩy nên dòng Bắt đầu/Kết thúc của form hiện đúng giờ được lưu.
 - Trạng thái: chỉ xem vẫn như cũ (không đổi được); sự kiện cả ngày không có dòng múi giờ; sự kiện lặp sẵn vẫn ẩn dòng múi giờ như trước.
 - Dữ liệu/đồng bộ: không đổi cấu trúc; chỉ dùng logic đã có và đã có test (`changeEventTimeZone`, `snapOutOfGap`). Xóa hai mục khỏi `tool/dead_code_allow.txt`.
-- Thay đổi hành vi cần biết: trước đây bảng chọn giờ báo "sẽ lưu thành 03:30" (cộng nguyên độ dài khoảng nhảy); nay theo `snapOutOfGap` và prototype là **03:00**. Hàm `effectiveWallMinutes` không còn ai dùng nên bị xóa cùng test của nó.
+- Thay đổi hành vi cần biết: trước đây bảng chọn giờ báo "sẽ lưu thành 03:30" (cộng nguyên độ dài khoảng nhảy); nay theo hợp đồng của `snapOutOfGap` (02:30 → 03:00) là **03:00**; prototype `cal-time.html`/`cal-tz.html` không nêu giờ này. Hàm `effectiveWallMinutes` không còn ai dùng nên bị xóa cùng test của nó.
 - Chuỗi mới (ARB vi/en/ja): `calTzStartAt`, `calTzRuleShifted`, `calTzOccurrencesMoved`.
 
 ## Ảnh chụp
@@ -28,3 +28,4 @@ Người dùng đổi múi giờ của sự kiện mà không lệch giờ họp
 ## Ghi chú / việc còn lại
 - Dòng múi giờ vẫn ẩn với sự kiện đã lặp từ trước (đổi múi giờ cho cả chuỗi cần hộp chọn phạm vi riêng); phần dời `BYDAY` chỉ chạy khi đặt lặp ngay trong form.
 - Khi bắt đầu được đẩy mà kết thúc không rơi vào khoảng nhảy thì độ dài ngắn đi (02:30–03:30 thành 03:00–03:30).
+- **Chờ chủ dự án quyết (sản phẩm):** đẩy tới 03:00 (ngay sau khoảng nhảy, như `snapOutOfGap`) hay 03:30 (cộng nguyên độ dài khoảng nhảy, như chuẩn iCalendar). Hiện theo `snapOutOfGap`.
