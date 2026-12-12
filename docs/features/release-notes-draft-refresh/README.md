@@ -16,4 +16,4 @@ Công cụ dòng lệnh, không có giao diện nên không có ảnh.
 - `python3 tool/tests/release_notes_draft_fresh_test.py`; `bash tool/tests/run_all.sh`.
 
 ## Ghi chú / việc còn lại
-Mỗi PR thêm `docs/features/<tên>/README.md` sẽ phải chạy lại `python3 tool/release_notes_draft.py --head HEAD` và commit bản nháp (cùng lúc với `python3 tool/features_index.py`). Chủ dự án vẫn duyệt bản nháp trước khi đưa vào `release_notes.dart`.
+Mỗi PR thêm `docs/features/<tên>/README.md` phải sinh lại bản nháp **sau khi README đã được commit** (công cụ đọc danh sách thư mục từ git nên README chưa commit không được tính): README → commit → `python3 tool/release_notes_draft.py --head HEAD` → commit bản nháp (kèm `python3 tool/features_index.py`). Chủ dự án vẫn duyệt bản nháp trước khi đưa vào `release_notes.dart`.
