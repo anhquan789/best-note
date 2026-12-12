@@ -77,7 +77,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
     final t = context.tokens;
     final bottom = MediaQuery.paddingOf(context).bottom;
     return Padding(
-      padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + bottom),
+      padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,11 +88,11 @@ class _LogoutSheetState extends State<_LogoutSheet> {
               height: 4,
               decoration: BoxDecoration(
                 color: t.surface3,
-                borderRadius: BorderRadius.circular(2),
+                borderRadius: BorderRadius.circular(AppTokens.rGrab),
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           if (_done) _doneView(t) else ..._main(t),
         ],
       ),
@@ -102,7 +102,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
   Widget _doneView(AppTokens t) => SizedBox(
     width: double.infinity,
     child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 24),
+      padding: const EdgeInsets.symmetric(vertical: AppTokens.s6),
       child: Column(
         children: [
           Container(
@@ -112,9 +112,9 @@ class _LogoutSheetState extends State<_LogoutSheet> {
             decoration: BoxDecoration(color: t.success, shape: BoxShape.circle),
             child: AppIcon('check', size: 32, color: t.onColor),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppTokens.s4),
           Text(context.l10n.logoutDoneTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           Text(
             context.l10n.logoutDoneText,
             style: ts(t.ink3, AppTokens.tSm),
@@ -142,11 +142,11 @@ class _LogoutSheetState extends State<_LogoutSheet> {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: t.dangerSoft,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppTokens.rLg),
             ),
             child: AppIcon('logout', color: t.danger),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppTokens.s3),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,7 +155,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                   context.l10n.logoutTitle,
                   style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppTokens.s2),
                 Text(lead, style: ts(t.ink2, AppTokens.tSm)),
               ],
             ),
@@ -163,9 +163,9 @@ class _LogoutSheetState extends State<_LogoutSheet> {
         ],
       ),
       if (!clean) ...[
-        const SizedBox(height: 16),
+        const SizedBox(height: AppTokens.s4),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(
             color: cleared ? t.successSoft : t.warnSoft,
             borderRadius: BorderRadius.circular(AppTokens.rLg),
@@ -173,7 +173,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
           child: Row(
             children: [
               SizedBox(
-                width: 34,
+                width: AppTokens.d34,
                 child: Text(
                   '$_n',
                   textAlign: TextAlign.center,
@@ -185,7 +185,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: AppTokens.s4),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,9 +198,9 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                         w: FontWeight.w800,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppTokens.s2),
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(AppTokens.rPill),
                       child: LinearProgressIndicator(
                         value: (_total - _n) / _total,
                         minHeight: 8,
@@ -214,13 +214,13 @@ class _LogoutSheetState extends State<_LogoutSheet> {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         for (var i = 0; i < _count; i++)
           AnimatedOpacity(
             duration: context.motion.slow,
             opacity: i < _n ? 1 : 0,
             child: SizedBox(
-              height: i < _n ? 42 : 0,
+              height: i < _n ? AppTokens.d42 : 0,
               child: i < _n
                   ? Row(
                       children: [
@@ -230,11 +230,11 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: t.surface2,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(AppTokens.d10),
                           ),
                           child: AppIcon.sm(_icons[i], color: t.ink2),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppTokens.s3),
                         Expanded(
                           child: Text(
                             [context.l10n.logoutSample1, context.l10n.logoutSample2, context.l10n.logoutSample3][i],
@@ -252,7 +252,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
             behavior: HitTestBehavior.opaque,
             onTap: _busy ? null : () => setState(() => _ack = !_ack),
             child: Padding(
-              padding: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.only(top: AppTokens.s2),
               child: Row(
                 children: [
                   Container(
@@ -260,7 +260,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                     height: 24,
                     decoration: BoxDecoration(
                       color: _ack ? t.primary : Colors.transparent,
-                      borderRadius: BorderRadius.circular(7),
+                      borderRadius: BorderRadius.circular(AppTokens.d7),
                       border: Border.all(
                         color: _ack ? t.primary : t.ink3,
                         width: 2,
@@ -270,7 +270,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                         ? AppIcon('check', size: 18, color: t.primaryInk)
                         : null,
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppTokens.s3),
                   Expanded(
                     child: Text(
                       context.l10n.logoutAck,
@@ -282,14 +282,14 @@ class _LogoutSheetState extends State<_LogoutSheet> {
             ),
           ),
       ],
-      const SizedBox(height: 16),
+      const SizedBox(height: AppTokens.s4),
       if (!clean) ...[
         PillButton(
           label: _busy ? context.l10n.logoutSyncing : context.l10n.logoutSyncAndOut,
           leading: _busy ? null : 'cloud_sync',
           onTap: _busy ? null : _sync,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppTokens.s2),
       ],
       PillButton(
         label: clean ? context.l10n.logoutSignOut : context.l10n.logoutDiscard(_n),
@@ -302,7 +302,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
               }
             : null,
       ),
-      const SizedBox(height: 8),
+      const SizedBox(height: AppTokens.s2),
       PillButton(
         label: context.l10n.logoutCancel,
         kind: BtnKind.text,

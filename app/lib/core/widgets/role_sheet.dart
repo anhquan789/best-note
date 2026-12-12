@@ -53,12 +53,12 @@ class _RoleSheetState extends State<_RoleSheet> {
     final warn = _pick == WorkspaceRole.viewer && m.role != WorkspaceRole.viewer;
     final canSave = _pick != m.role;
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
-        const SizedBox(height: 12),
+        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+        const SizedBox(height: AppTokens.s3),
         Semantics(header: true, child: Text(context.l10n.membersPageRoleFor(m.name), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppTokens.s3),
         for (final r in WorkspaceRole.values) ...[
           _Option(
             role: r,
@@ -70,25 +70,25 @@ class _RoleSheetState extends State<_RoleSheet> {
               setState(() => _pick = r);
             },
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
         ],
-        const SizedBox(height: 4),
+        const SizedBox(height: AppTokens.s1),
         Wrap(spacing: 6, runSpacing: 6, children: [
           for (final (label, need) in caps)
             Builder(builder: (_) {
               final yes = need == 0 || level >= need;
               return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(color: yes ? t.successSoft : t.surface2, borderRadius: BorderRadius.circular(999)),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s1),
+                decoration: BoxDecoration(color: yes ? t.successSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                 child: Text(yes ? '✓ $label' : label, style: ts(yes ? t.success : t.ink3, AppTokens.tXs, w: FontWeight.w700).copyWith(decoration: yes ? null : TextDecoration.lineThrough)),
               );
             }),
         ]),
-        if (warn) ...[const SizedBox(height: 12), NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.membersPageViewerWarn(m.name))],
-        const SizedBox(height: 16),
+        if (warn) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.membersPageViewerWarn(m.name))],
+        const SizedBox(height: AppTokens.s4),
         Row(children: [
           Expanded(child: PillButton(label: context.l10n.membersPageCancel, kind: BtnKind.outline, onTap: () => Navigator.of(context).pop())),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppTokens.s3),
           Expanded(child: PillButton(label: context.l10n.membersPageSaveRole, onTap: canSave ? () => Navigator.of(context).pop(_pick) : null)),
         ]),
       ]),
@@ -117,11 +117,11 @@ class _Option extends StatelessWidget {
           opacity: locked ? .55 : 1,
           child: Container(
             constraints: const BoxConstraints(minHeight: 56),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
             decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: selected ? t.primary : t.line, width: selected ? 2 : 1.5)),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: AppTokens.sHalf),
                 child: Container(
                   width: 20,
                   height: 20,
@@ -129,14 +129,14 @@ class _Option extends StatelessWidget {
                   child: selected ? Center(child: Container(width: 10, height: 10, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle))) : null,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(context.l10n.roleName(role), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
                   Text(context.l10n.roleDescription(role), style: ts(t.ink3, AppTokens.tXs, h: 1.35)),
                 ]),
               ),
-              if (locked) Padding(padding: const EdgeInsets.only(left: 8, top: 2), child: AppIcon.sm('lock', color: t.ink3)),
+              if (locked) Padding(padding: const EdgeInsets.only(left: AppTokens.s2, top: AppTokens.sHalf), child: AppIcon.sm('lock', color: t.ink3)),
             ]),
           ),
         ),

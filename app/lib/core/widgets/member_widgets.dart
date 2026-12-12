@@ -24,7 +24,7 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s4, AppTokens.s5, AppTokens.s2),
         child: Semantics(header: true, child: Text(text.toUpperCase(), style: ts(context.tokens.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6))),
       );
 }
@@ -41,17 +41,17 @@ class RoleBar extends StatelessWidget {
     return ExcludeSemantics(
       child: Container(
         height: 12,
-        margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s3),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(AppTokens.d6),
           child: Row(children: [
             for (final r in WorkspaceRole.values)
               if (counts[r]! > 0)
                 Expanded(
                   flex: counts[r]!,
                   child: Container(
-                    margin: const EdgeInsets.only(right: 2),
-                    decoration: BoxDecoration(color: roleColors(t, r).bar.withValues(alpha: filter == null || filter == r ? 1 : .25), borderRadius: BorderRadius.circular(3)),
+                    margin: const EdgeInsets.only(right: AppTokens.sHalf),
+                    decoration: BoxDecoration(color: roleColors(t, r).bar.withValues(alpha: filter == null || filter == r ? 1 : .25), borderRadius: BorderRadius.circular(AppTokens.d3)),
                   ),
                 ),
           ]),
@@ -79,8 +79,8 @@ class RoleFilterChip extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999), border: selected ? Border.all(color: t.primary) : null),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+          decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: selected ? Border.all(color: t.primary) : null),
           child: Center(widthFactor: 1, child: Text(label, style: ts(selected ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
         ),
       ),
@@ -127,12 +127,12 @@ class RoleChip extends StatelessWidget {
     final c = roleColors(t, role);
     final chip = Container(
       constraints: BoxConstraints(minHeight: onTap == null ? 28 : 44),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(color: c.bg, borderRadius: BorderRadius.circular(999)),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
+      decoration: BoxDecoration(color: c.bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (role == WorkspaceRole.owner) ...[AppIcon.sm('crown', color: c.fg), const SizedBox(width: 4)],
+        if (role == WorkspaceRole.owner) ...[AppIcon.sm('crown', color: c.fg), const SizedBox(width: AppTokens.s1)],
         Flexible(child: Text(context.l10n.roleName(role), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(c.fg, AppTokens.tSm, w: FontWeight.w700))),
-        if (onTap != null) ...[const SizedBox(width: 4), AppIcon.sm('chevron_d', color: c.fg)],
+        if (onTap != null) ...[const SizedBox(width: AppTokens.s1), AppIcon.sm('chevron_d', color: c.fg)],
       ]),
     );
     if (onTap == null) return chip;
@@ -157,25 +157,25 @@ class MemberRow extends StatelessWidget {
       onTap: onOpen,
       child: Container(
       constraints: const BoxConstraints(minHeight: 68),
-      padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s2, AppTokens.s3),
       child: Row(children: [
         MemberAvatar(member: member),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppTokens.s3),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Flexible(child: Text(member.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3))),
               if (isMe) Container(
-                margin: const EdgeInsets.only(left: 6),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
-                decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(999)),
+                margin: const EdgeInsets.only(left: AppTokens.s1h),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.dPx),
+                decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                 child: Text(context.l10n.membersPageMe, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700)),
               ),
             ]),
             if (member.email != null) Text(member.email!, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
           ]),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppTokens.s2),
         RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: context.l10n.membersPageChangeRoleOf(member.name)),
       ]),),
     );
@@ -191,26 +191,26 @@ class PendingList extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+        borderRadius: BorderRadius.circular(AppTokens.rLg - AppTokens.dPx),
         child: Column(children: [
           for (var i = 0; i < items.length; i++) ...[
             if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
             Container(
               constraints: const BoxConstraints(minHeight: 64),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
               child: Row(children: [
                 Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle), child: AppIcon.sm('mail', color: t.ink2)),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppTokens.s3),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(items[i].email, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
                     Text(context.l10n.membersPageSentText(now.difference(items[i].sentAt)), style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
                   ]),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppTokens.s2),
                 RoleChip(role: items[i].role),
               ]),
             ),
@@ -228,21 +228,21 @@ class MembersSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    Widget bar(double w, double h) => Container(width: w, height: h, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(6)));
+    Widget bar(double w, double h) => Container(width: w, height: h, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.d6)));
     return Semantics(
       container: true,
       label: context.l10n.membersPageLoading,
       child: Container(
-        margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
         child: Column(children: [
           for (var i = 0; i < 4; i++)
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppTokens.s4),
               child: Row(children: [
                 Container(width: 40, height: 40, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle)),
-                const SizedBox(width: 12),
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bar(140, 16), const SizedBox(height: 8), bar(200, 12)]),
+                const SizedBox(width: AppTokens.s3),
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bar(140, 16), const SizedBox(height: AppTokens.s2), bar(200, 12)]),
               ]),
             ),
         ]),
