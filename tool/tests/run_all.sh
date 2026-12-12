@@ -14,6 +14,8 @@ echo "== i18n_review_sheet_fresh_test.py (bảng duyệt đã commit khớp ARB)
 python3 i18n_review_sheet_fresh_test.py || rc=1
 echo "== features_index_test.py (mục lục docs/features khớp các README)"
 python3 features_index_test.py || rc=1
+echo "== release_readiness_test.py (công cụ liệt kê blocker của PR release)"
+python3 release_readiness_test.py || rc=1
 echo "== release_notes_draft_test.py"
 python3 release_notes_draft_test.py || rc=1
 echo "== dead_code_scan_test.py"
