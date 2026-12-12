@@ -18,6 +18,8 @@ echo "== features_index_test.py (mục lục docs/features khớp các README)"
 python3 features_index_test.py || rc=1
 echo "== release_readiness_test.py (công cụ liệt kê blocker của PR release)"
 python3 release_readiness_test.py || rc=1
+echo "== regen_generated_test.py (tool/regen_generated.sh và mục Tệp sinh ra trong playbook)"
+python3 regen_generated_test.py || rc=1
 echo "== release_notes_draft_fresh_test.py (bản nháp Có gì mới khớp docs/features)"
 python3 release_notes_draft_fresh_test.py || rc=1
 echo "== release_notes_draft_test.py"
