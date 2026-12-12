@@ -15,6 +15,7 @@ import '../../data/models/share_link.dart';
 import '../../data/providers/share_providers.dart';
 import '../../data/repositories/share_repository.dart';
 import '../../l10n/l10n.dart';
+import 'sheet_parts.dart';
 
 /// SCR-SHARE-NOTE — sheet chia sẻ ghi chú: liên kết thành viên (mở theo vai trò của từng người, không cấp thêm quyền)
 /// hoặc liên kết công khai (chỉ chủ/quản trị viên bật, có xác nhận). Sao chép liên kết; "Gửi…" chờ bảng chia sẻ của hệ điều hành.
@@ -210,7 +211,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+        const SheetGrabber(),
         const SizedBox(height: AppTokens.s3),
         Semantics(header: true, child: Text(context.l10n.shareSheetTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: AppTokens.s3),

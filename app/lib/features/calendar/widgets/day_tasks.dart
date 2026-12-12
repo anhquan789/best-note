@@ -13,6 +13,7 @@ import '../../../data/providers/tasks_providers.dart';
 import '../../../data/repositories/tasks_repository.dart';
 import '../../../l10n/l10n.dart';
 import '../calendar_l10n.dart';
+import '../../../core/widgets/sheet_parts.dart';
 
 /// Một dòng việc (tích xong, tên, nút đặt giờ), sheet đặt giờ và sheet thêm việc của trang ngày.
 class TaskLine extends ConsumerWidget {
@@ -146,7 +147,7 @@ class _TimeSheet extends ConsumerWidget {
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+        const SheetGrabber(),
         const SizedBox(height: AppTokens.s3),
         Semantics(header: true, child: Text(context.l10n.daySetTimeTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: AppTokens.s1),
@@ -249,7 +250,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+          const SheetGrabber(),
           const SizedBox(height: AppTokens.s3),
           Semantics(header: true, child: Text(context.l10n.dayAddTaskTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s1),
