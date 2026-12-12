@@ -65,11 +65,6 @@ def scan_css(text):
 
 # (đường dẫn so với design/prototype) -> (lý do, các giá trị được miễn, viết thường).
 EXCEPTIONS = {
-    "assets/css/components.css": (
-        "màu cố định không đổi theo sáng/tối: chữ trắng trên nền màu của dữ liệu (huy hiệu, avatar, công tắc, ô chọn, sự kiện; `--on-color` đảo sang mực tối ở chế độ tối nên thay vào sẽ đổi giao diện), "
-        "lớp phủ kính mờ và khung giả lập hệ điều hành (os-card) và màn hình khóa (lock-bg) không phải giao diện của app",
-        {"#fff", "rgba(", "#1b2024", "#111", "#f2f2f2", "#3a3f5c", "#1d2a44", "#0f766e"},
-    ),
     "assets/css/base.css": (
         "lớp công cụ kiểm thử của prototype (kiểm vùng chạm `data-audit`, vùng với tới `data-reach`, chấm chạm): chỉ hiện khi bật công cụ, không phải giao diện của app",
         {"#ff2d55", "#fff", "rgba("},
@@ -79,6 +74,10 @@ EXCEPTIONS = {
         {"#faf8f4", "#ffffff", "#1b2024", "#0f766e", "#fff3e8", "#3a1f12", "#c2410c", "#eff4ec", "#1d2a1f", "#2f6b3f", "#14121c", "#1f1b2b", "#f1ecff", "#ff5c97", "rgb("},
     ),
 }
+
+
+# Trần số chỗ ngoại lệ (Q104): chỉ được giảm. Q101 ghi 54 (components.css 20, base.css 12, set-personalize.html 22); Q104 đưa components.css về 0 bằng token.
+MAX_EXCEPTION_HITS = 34
 
 
 def tree_findings(proto=PROTO):
@@ -135,6 +134,13 @@ class RealTree(unittest.TestCase):
             present = {v.lower() for _, v in found.get(f, [])}
             stale = sorted(values - present)
             self.assertEqual(stale, [], f"{f}: ngoại lệ không còn dùng, hãy xóa: {stale}")
+
+    def test_exception_ceiling_only_goes_down(self):
+        found = tree_findings()
+        hits = sum(len(found.get(f, [])) for f in EXCEPTIONS)
+        self.assertLessEqual(hits, MAX_EXCEPTION_HITS, f"{hits} chỗ ngoại lệ, vượt trần {MAX_EXCEPTION_HITS}: thêm token thay vì thêm ngoại lệ")
+        self.assertGreaterEqual(hits, MAX_EXCEPTION_HITS, f"chỉ còn {hits} chỗ ngoại lệ: hạ MAX_EXCEPTION_HITS xuống {hits}")
+        self.assertNotIn("assets/css/components.css", EXCEPTIONS, "components.css phải dùng token hoàn toàn")
 
     def test_deliberate_hardcoded_color_is_caught(self):
         # Chèn thử #fff vào bản sao của một màn không có ngoại lệ: phải bị bắt.
