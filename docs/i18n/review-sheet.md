@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3488 chuỗi; pháp lý 53; có tham số/số nhiều 304; còn lại 3131; cần nhìn kỹ (có ghi chú) 43.
+Tổng: 3491 chuỗi; pháp lý 53; có tham số/số nhiều 305; còn lại 3133; cần nhìn kỹ (có ghi chú) 43.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3488 chuỗi; pháp lý 53; có tham số/số nhiều 304; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (304)
+## Chuỗi có tham số hoặc số nhiều (305)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -100,6 +100,7 @@ Tổng: 3488 chuỗi; pháp lý 53; có tham số/số nhiều 304; còn lại 3
 | `tplActions` | tpl | (nhóm: tpl) | Thao tác mẫu {name} | Template actions: {name} | テンプレートの操作：{name} | {name} |  |
 | `notesCount` | notes | (nhóm: notes) | {n} ghi chú | {n} notes | {n}件のノート | {n} |  |
 | `notesClearFilter` | notes | (nhóm: notes) | Bỏ lọc #{label} | Clear filter #{label} | フィルター #{label} を解除 | {label} |  |
+| `calTzStartAt` | cal | (nhóm: cal) | Giờ bắt đầu ở {zone}: {time} | Start time in {zone}: {time} | {zone}での開始時刻: {time} | {zone}, {time} |  |
 | `calShownUpTo` | cal | (nhóm: cal) | Đã hiện đến {date} | Showing up to {date} | {date}まで表示 | {date} |  |
 | `calEventLabel` | cal | (nhóm: cal) | {title}, {time} | {title}, {time} | {title}、{time} | {title}, {time} | en giống vi |
 | `calTimeRange` | cal | (nhóm: cal) | {start} đến {end} | {start} to {end} | {start}〜{end} | {start}, {end} |  |
@@ -379,7 +380,7 @@ Tổng: 3488 chuỗi; pháp lý 53; có tham số/số nhiều 304; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3131)
+## Còn lại (3133)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -750,6 +751,8 @@ Tổng: 3488 chuỗi; pháp lý 53; có tham số/số nhiều 304; còn lại 3
 | `calTzPrevDay` | cal | (nhóm: cal) | hôm trước | previous day | 前日 |  |  |
 | `calTzSameDay` | cal | (nhóm: cal) | cùng ngày | same day | 同じ日 |  |  |
 | `calTzLocked` | cal | (nhóm: cal) | Bạn xem được múi giờ nhưng không sửa. | You can see the time zone but not edit it. | タイムゾーンは閲覧のみで、編集はできません。 |  |  |
+| `calTzRuleShifted` | cal | (nhóm: cal) | Ngày lặp trong tuần đã dời theo múi giờ mới. | Repeat weekdays moved to match the new time zone. | 繰り返しの曜日を新しいタイムゾーンに合わせて移しました。 |  |  |
+| `calTzOccurrencesMoved` | cal | (nhóm: cal) | Giờ mùa hè khác nhau nên một số lần lặp sẽ lệch giờ so với trước. | Daylight saving differs, so some repeats will shift in time. | 夏時間の違いにより、一部の繰り返しの時刻がずれます。 |  |  |
 | `calEventLocation` | cal | (nhóm: cal) | Địa điểm | Location | 場所 |  |  |
 | `calEventAttendees` | cal | (nhóm: cal) | Người tham gia | Attendees | 参加者 |  |  |
 | `calEventTimeZone` | cal | (nhóm: cal) | Múi giờ | Time zone | タイムゾーン |  |  |

@@ -1288,6 +1288,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calTzLocked => 'Bạn xem được múi giờ nhưng không sửa.';
 
   @override
+  String calTzStartAt(String zone, String time) {
+    return 'Giờ bắt đầu ở $zone: $time';
+  }
+
+  @override
+  String get calTzRuleShifted => 'Ngày lặp trong tuần đã dời theo múi giờ mới.';
+
+  @override
+  String get calTzOccurrencesMoved =>
+      'Giờ mùa hè khác nhau nên một số lần lặp sẽ lệch giờ so với trước.';
+
+  @override
   String get calEventLocation => 'Địa điểm';
 
   @override
