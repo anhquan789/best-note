@@ -158,6 +158,7 @@
 - dead-code-allow-guard: nhánh `test/dead-code-allow-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-sweep: nhánh `chore/dead-code-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - edit-ime-offline: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- flutter-token-scan-ratchet: nhánh `test/flutter-token-scan-ratchet` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - font-size-ts-helper: nhánh `chore/font-size-ts-helper` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - golden-multilang-key-screens: nhánh `test/golden-multilang-key-screens` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - golden-new-screens: nhánh `test/golden-new-screens` là việc nội bộ (test/chore), không đưa vào Có gì mới
