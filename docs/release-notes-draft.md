@@ -155,6 +155,7 @@
 - analytics-allowlist-guard: nhánh `test/analytics-allowlist-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - app-icon: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - backlog-lint: nhánh `chore/backlog-lint` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- core-widgets-spacing-burndown: nhánh `chore/core-widgets-spacing-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-allow-guard: nhánh `test/dead-code-allow-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-sweep: nhánh `chore/dead-code-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - edit-ime-offline: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
