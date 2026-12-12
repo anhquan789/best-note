@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/drag_time.dart' show snapOutOfGap;
+import '../../data/calendar/event_time.dart' show WallKind, resolveWall, utcOffsetLabel;
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
@@ -59,6 +60,16 @@ class _TimeSheetState extends State<TimeSheet> {
       if (actual != picked) {
         dst = context.l10n.timeSheetDstGap(_hm(context.l10n.localeName, picked), _hm(context.l10n.localeName, actual));
         break;
+      }
+    }
+    // Ngày đồng hồ lùi: giờ xảy ra hai lần. Không đổi giờ trả về; chỉ nói rõ lần nào được lưu (resolveWall chọn lần ĐẦU).
+    if (dst == null) {
+      for (final picked in [_r.start, _r.end]) {
+        final res = resolveWall(DateTime(widget.day.year, widget.day.month, widget.day.day, picked ~/ 60, picked % 60), widget.zone);
+        if (res.kind == WallKind.ambiguous) {
+          dst = context.l10n.timeSheetAmbiguous(_hm(context.l10n.localeName, picked), utcOffsetLabel(widget.zone, res.utc));
+          break;
+        }
       }
     }
     return SheetFrame(

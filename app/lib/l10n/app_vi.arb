@@ -1124,6 +1124,17 @@
       }
     }
   },
+  "timeSheetAmbiguous": "Giờ {picked} xảy ra hai lần vào ngày này (đồng hồ lùi), sẽ lưu theo lần đầu ({offset}).",
+  "@timeSheetAmbiguous": {
+    "placeholders": {
+      "picked": {
+        "type": "String"
+      },
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
   "taskDoneTitle": "Hoàn thành công việc",
   "taskDoneOffline": "Ngoại tuyến — đánh dấu áp dụng trên máy, đồng bộ sau",
   "taskDoneLead": "Một công việc, hai nơi: tick ở lịch hoặc ở ghi chú đều được, nơi kia cập nhật ngay.",

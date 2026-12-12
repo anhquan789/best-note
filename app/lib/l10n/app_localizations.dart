@@ -3736,6 +3736,12 @@ abstract class AppLocalizations {
   /// **'Giờ {picked} không có vào ngày này (đồng hồ nhảy giờ), sẽ lưu thành {actual}.'**
   String timeSheetDstGap(String picked, String actual);
 
+  /// No description provided for @timeSheetAmbiguous.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ {picked} xảy ra hai lần vào ngày này (đồng hồ lùi), sẽ lưu theo lần đầu ({offset}).'**
+  String timeSheetAmbiguous(String picked, String offset);
+
   /// No description provided for @taskDoneTitle.
   ///
   /// In vi, this message translates to:

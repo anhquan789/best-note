@@ -2025,6 +2025,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String timeSheetAmbiguous(String picked, String offset) {
+    return 'Giờ $picked xảy ra hai lần vào ngày này (đồng hồ lùi), sẽ lưu theo lần đầu ($offset).';
+  }
+
+  @override
   String get taskDoneTitle => 'Hoàn thành công việc';
 
   @override
