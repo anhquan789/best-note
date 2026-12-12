@@ -171,6 +171,7 @@
 - i18n-data-layer-6: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - i18n-data-layer-7: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - i18n-foundation: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- i18n-hardcode-pr-gate: nhánh `test/i18n-hardcode-pr-gate` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - i18n-ja-all-routes: nhánh `test/i18n-ja-all-routes` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - locale-format-audit: nhánh `test/locale-format-audit` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - note-find-collapse: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
