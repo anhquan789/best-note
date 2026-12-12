@@ -161,6 +161,7 @@
 - core-widgets-spacing-burndown-3: nhánh `chore/core-widgets-spacing-burndown-3` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-allow-guard: nhánh `test/dead-code-allow-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-sweep: nhánh `chore/dead-code-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- dead-code-test-only-pair: nhánh `chore/dead-code-test-only-pair` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - edit-ime-offline: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - flutter-token-scan-ratchet: nhánh `test/flutter-token-scan-ratchet` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - font-size-ts-helper: nhánh `chore/font-size-ts-helper` là việc nội bộ (test/chore), không đưa vào Có gì mới
