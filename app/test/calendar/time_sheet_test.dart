@@ -137,7 +137,11 @@ void main() {
     await tapKey(tester, 'hour-02');
     await tapKey(tester, 'min-30');
     expect(find.textContaining('02:30 không có vào ngày này'), findsOneWidget);
-    expect(find.textContaining('03:30'), findsWidgets);
+    expect(find.textContaining('sẽ lưu thành 03:00'), findsOneWidget, reason: 'snapOutOfGap đẩy tới ngay sau khoảng nhảy (không phải +1 giờ)');
+    final note = find.textContaining('02:30 không có vào ngày này');
+    expect(find.ancestor(of: note, matching: find.byWidgetPredicate((w) => w is Semantics && w.properties.liveRegion == true)), findsOneWidget, reason: 'thông báo phải là liveRegion');
+    await tapKey(tester, 'time-done');
+    expect(result, const DayRange(180, 240), reason: 'Xong trả về giờ đã đẩy ra khỏi khoảng nhảy, độ dài giữ nguyên');
     await unmount(tester);
   });
 
