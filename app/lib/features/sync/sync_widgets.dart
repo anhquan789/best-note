@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -23,12 +24,12 @@ class SyncSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s5, AppTokens.s5, AppTokens.s2),
       child: Align(
         alignment: Alignment.centerLeft,
         child: Text(
           text.toUpperCase(),
-          style: ts(t.ink3, 12, w: FontWeight.w700, ls: .72),
+          style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .72),
         ),
       ),
     );
@@ -42,7 +43,7 @@ class SyncGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: t.surface,
@@ -86,7 +87,7 @@ class SyncRow extends StatelessWidget {
       key: rowKey == null ? null : ValueKey('sync-row-$rowKey'),
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
         child: Row(
           children: [
             Container(
@@ -99,7 +100,7 @@ class SyncRow extends StatelessWidget {
               ),
               child: AppIcon(icon, color: fg),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,21 +109,21 @@ class SyncRow extends StatelessWidget {
                     title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: ts(t.ink, 16, w: FontWeight.w600),
+                    style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600),
                   ),
                   if (subtitle.isNotEmpty)
                     Text(
                       subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: ts(t.ink3, 14),
+                      style: ts(t.ink3, AppTokens.tSm),
                     ),
                 ],
               ),
             ),
-            if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+            if (trailing != null) ...[const SizedBox(width: AppTokens.s2), trailing!],
             if (onTap != null) ...[
-              const SizedBox(width: 4),
+              const SizedBox(width: AppTokens.s1),
               AppIcon('chevron_r', color: t.ink3),
             ],
           ],
@@ -149,13 +150,13 @@ class SyncCount extends StatelessWidget {
     final (bg, fg) = n == 0 ? (t.surface2, t.ink2) : syncToneColors(t, tone);
     return Container(
       constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-      padding: const EdgeInsets.symmetric(horizontal: 7),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.d7),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(AppTokens.rMd),
       ),
-      child: Text('$n', style: ts(fg, 12, w: FontWeight.w800, h: 1)),
+      child: Text('$n', style: ts(fg, AppTokens.tXs, w: FontWeight.w800, h: 1)),
     );
   }
 }
@@ -171,20 +172,20 @@ class SyncQueueRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final d = describeOp(op);
+    final d = describeOp(context.l10n, op);
     final (label, tone, chipIcon) = switch (mode) {
-      SyncMode.syncing => ('Đang gửi', NoteTone.info, 'refresh'),
-      SyncMode.error => ('Lỗi · sẽ thử lại', NoteTone.danger, 'alert'),
-      _ => ('Chờ gửi', NoteTone.warn, 'clock'),
+      SyncMode.syncing => (context.l10n.syncChipSending, NoteTone.info, 'refresh'),
+      SyncMode.error => (context.l10n.syncChipError, NoteTone.danger, 'alert'),
+      _ => (context.l10n.syncChipWaiting, NoteTone.warn, 'clock'),
     };
     final (bg, fg) = syncToneColors(t, tone);
     return SyncRow(
       icon: d.icon,
       tone: d.tone,
       title: d.title,
-      subtitle: subtitleSuffixAttempts ? pendingItemSubtitle(d.subtitle, op.attempts) : d.subtitle,
+      subtitle: subtitleSuffixAttempts ? pendingItemSubtitle(context.l10n, d.subtitle, op.attempts) : d.subtitle,
       trailing: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(AppTokens.rPill),
@@ -193,8 +194,8 @@ class SyncQueueRow extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             AppIcon.sm(chipIcon, color: fg),
-            const SizedBox(width: 4),
-            Text(label, style: ts(fg, 12, w: FontWeight.w700, h: 1.3)),
+            const SizedBox(width: AppTokens.s1),
+            Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w700, h: 1.3)),
           ],
         ),
       ),

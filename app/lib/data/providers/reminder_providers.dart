@@ -1,16 +1,22 @@
 import 'dart:async';
 
+import '../security/note_lock.dart' show NoteLockSettings;
+import 'note_lock_providers.dart' show noteLockSettingsProvider;
+import 'notification_prefs_providers.dart' show notificationPrefsProvider;
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../fake/fake_reminder_permission_service.dart';
 import '../fake/fake_reminder_scheduler.dart';
+import '../../l10n/app_localizations.dart';
 import '../models/calendar_event.dart';
 import '../reminders/reminder_coordinator.dart';
 import '../reminders/reminder_permission.dart';
 import '../reminders/reminder_scheduler.dart';
+import '../models/day_task.dart';
 import 'calendar_providers.dart';
+import 'tasks_providers.dart';
 
 /// Cho phép dùng bản giả của bộ lập lịch/quyền thông báo: chỉ khi KHÔNG phải release. Bản release không được âm thầm dùng bản giả
 /// (thông báo sẽ không bao giờ hiện); cho tới khi có bản thật (TODO `flutter_local_notifications`), lời nhắc ở release báo "chưa khả dụng".
@@ -22,7 +28,7 @@ final releaseModeProvider = Provider<bool>((ref) => kReleaseMode);
 /// Bộ lập lịch và dịch vụ quyền của hệ điều hành; null = chưa có (release chưa có bản thật).
 final reminderSchedulerProvider = Provider<ReminderScheduler?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderScheduler() : null);
 
-final reminderPermissionServiceProvider = Provider<ReminderPermissionService?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderPermissionService(ReminderPermission.notDetermined) : null);
+final reminderPermissionServiceProvider = Provider<ReminderPermissionService?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderPermissionService(ReminderPermission.notDetermined, afterSettings: ReminderPermission.granted, interactive: true) : null);
 
 /// null khi lời nhắc chưa khả dụng.
 final reminderCoordinatorProvider = Provider<ReminderCoordinator?>((ref) {
@@ -34,15 +40,24 @@ final reminderCoordinatorProvider = Provider<ReminderCoordinator?>((ref) {
 /// Lời nhắc có chạy được không; false thì giao diện ghi rõ "chưa khả dụng" thay vì để người dùng đặt lời nhắc không bao giờ đến.
 final remindersAvailableProvider = Provider<bool>((ref) => ref.watch(reminderCoordinatorProvider) != null);
 
+/// Các ghi chú có nội dung phải che khỏi thông báo (khóa + ẩn xem trước).
+Set<String> _hiddenNoteIds(Map<String, NoteLockSettings> locks) => {for (final e in locks.entries) if (e.value.hidesContent) e.key};
+
 /// Nghe lịch và đồng bộ lịch nhắc mỗi khi sự kiện đổi (không làm gì khi lời nhắc chưa khả dụng).
 final reminderAutoSyncProvider = Provider<void>((ref) {
-  void run(AsyncValue<CalendarData> v) {
+  void run(AsyncValue<CalendarData> v, List<DayTask> tasks) {
     final data = v.asData?.value, coordinator = ref.read(reminderCoordinatorProvider);
     if (data == null || coordinator == null) return;
     // Lỗi của bộ lập lịch không được làm hỏng lịch: coordinator đã gom lỗi từng lần nhắc, đây chặn thêm lỗi bất ngờ.
-    unawaited(coordinator.sync(data.events, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider)).then<void>((_) {}, onError: (Object _) {}));
+    unawaited(coordinator.sync(data.events, tasks: tasks, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider), prefs: ref.read(notificationPrefsProvider), hiddenNoteIds: _hiddenNoteIds(ref.read(noteLockSettingsProvider)), l10n: lookupAppLocalizations(ref.read(localeProvider))).then<void>((_) {}, onError: (Object _) {}));
   }
 
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.
-  run(ref.watch(calendarProvider));
-}, dependencies: [calendarProvider]);
+  ref.watch(noteLockSettingsProvider); // khóa/mở khóa ghi chú thì lập lịch lại để che/hiện nội dung nhắc
+  ref.watch(localeProvider); // đổi ngôn ngữ thì lập lịch lại để nội dung thông báo theo ngôn ngữ mới
+  ref.watch(notificationPrefsProvider); // đổi giờ yên lặng/loại nhắc thì lập lịch lại
+  run(ref.watch(calendarProvider), ref.watch(tasksProvider).asData?.value.tasks ?? const []);
+}, dependencies: [calendarProvider, tasksProvider]);
+
+/// Trạng thái quyền thông báo để màn Checklist có hạn báo "chưa bật thông báo"; null khi lời nhắc chưa khả dụng. Làm mới bằng `ref.invalidate`.
+final reminderGateProvider = FutureProvider.autoDispose<GateOutcome?>((ref) async => ref.watch(reminderCoordinatorProvider)?.permission());

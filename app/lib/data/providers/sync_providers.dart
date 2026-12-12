@@ -5,6 +5,8 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../storage/local_files.dart';
+import '../../core/services/connectivity_service.dart';
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../db/outbox_op.dart';
@@ -16,7 +18,31 @@ import '../sync/sync_coordinator.dart';
 import '../sync/sync_engine.dart';
 import '../sync/timer_scheduler.dart';
 import '../sync/unconfigured_gateway.dart';
+import '../sync/sync_policy.dart';
+import 'analytics_providers.dart';
 import 'database_providers.dart';
+import 'sync_settings_providers.dart';
+
+/// Loại mạng hiện tại (Wi-Fi / di động / không có).
+/// Chưa biết thì coi là Wi-Fi (không chặn đồng bộ nhầm); sự kiện mạng luôn thắng kết quả kiểm tra ban đầu về muộn.
+class NetworkKindNotifier extends Notifier<NetworkKind> {
+  @override
+  NetworkKind build() {
+    final service = ref.watch(connectivityServiceProvider);
+    var gotEvent = false;
+    final sub = service.onKindChanged.listen((k) {
+      gotEvent = true;
+      state = k;
+    });
+    ref.onDispose(sub.cancel);
+    service.kind().then((k) {
+      if (!gotEvent && ref.mounted) state = k;
+    }, onError: (Object _) {});
+    return NetworkKind.wifi;
+  }
+}
+
+final networkKindProvider = NotifierProvider<NetworkKindNotifier, NetworkKind>(NetworkKindNotifier.new);
 
 /// Cổng tới máy chủ. TODO(M1): `FirestoreRemoteGateway` sau khi chủ dự án gửi `firebase_options`; tới lúc đó dùng cổng "chưa kết nối".
 final remoteGatewayProvider = Provider<RemoteGateway>((ref) => UnconfiguredRemoteGateway());
@@ -31,19 +57,38 @@ final syncJitterProvider = Provider<double Function()>((ref) {
 
 /// Bộ điều phối đồng bộ: nghe ghi cục bộ (qua `OutboxRecorder.onRecorded`), trạng thái mạng của app và vòng đời app.
 /// Được tạo lười ở lần ghi đầu tiên hoặc khi một màn hình đọc trạng thái.
-final syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
+final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
   final db = ref.watch(appDatabaseProvider);
   DateTime now() => DateTime.now().toUtc();
   final coordinator = SyncCoordinator(
-    engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider)),
+    engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider), autoMerge: (opId) => ref.read(conflictResolverProvider).tryAutoMerge(opId)),
     db: db,
     now: now,
     scheduler: ref.watch(syncSchedulerProvider),
     online: !ref.read(offlineProvider),
+    gate: () => decideSync(ref.read(syncSettingsProvider), ref.read(networkKindProvider), PayloadKind.text, now: now()),
+    onFinished: (ok) => ref.read(analyticsSinkProvider).log('sync_finished', {'result': ok ? 'ok' : 'error'}),
   );
   ref.listen(offlineProvider, (_, offline) => coordinator.onConnectivity(!offline));
+  // Chính sách hoặc loại mạng đổi: cho bộ điều phối cân lại; tạm dừng thì hẹn giờ chạy lại đúng lúc hết hạn.
+  SyncTimer? pauseTimer;
+  void schedulePause() {
+    pauseTimer?.cancel();
+    pauseTimer = null;
+    final until = ref.read(syncSettingsProvider).pausedUntil;
+    if (until != null && until.isAfter(now())) {
+      pauseTimer = ref.read(syncSchedulerProvider).schedule(until.difference(now()), coordinator.onPolicyChanged);
+    }
+  }
+  schedulePause(); // đã tạm dừng từ trước khi bộ điều phối được tạo
+  ref.listen(syncSettingsProvider, (_, _) {
+    schedulePause();
+    coordinator.onPolicyChanged();
+  });
+  ref.listen(networkKindProvider, (_, _) => coordinator.onPolicyChanged());
   final lifecycle = AppLifecycleListener(onResume: coordinator.onAppResumed);
   ref.onDispose(() {
+    pauseTimer?.cancel();
     lifecycle.dispose();
     coordinator.dispose();
   });
@@ -70,7 +115,7 @@ final syncNowActionProvider = Provider<Future<void> Function()>((ref) => () asyn
       await ref.read(syncCoordinatorProvider).syncNow();
     });
 
-final conflictResolverProvider = Provider<ConflictResolver>(
+final Provider<ConflictResolver> conflictResolverProvider = Provider<ConflictResolver>(
   (ref) => ConflictResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc()),
 );
 
@@ -92,7 +137,7 @@ final conflictOpIdsProvider = FutureProvider<List<String>>((ref) async {
 });
 
 final rejectedResolverProvider = Provider<RejectedResolver>(
-  (ref) => RejectedResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc(), newId: newUuid),
+  (ref) => RejectedResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc(), newId: newUuid, removeFiles: deleteLocalFiles),
 );
 
 /// Thay đổi bị từ chối đã dựng sẵn để hiển thị; null khi không còn bị từ chối (đã xử lý).
@@ -130,4 +175,12 @@ final rejectedActionsProvider = Provider<RejectedActions>((ref) {
       if (text != null) await Clipboard.setData(ClipboardData(text: text));
     },
   );
+});
+
+/// Thay đổi của ghi chú [noteId] bị máy chủ từ chối (vd. quyền bị hạ lúc ngoại tuyến); null khi không có.
+final noteRejectedProvider = FutureProvider.autoDispose.family<RejectedChange?, String>((ref, noteId) async {
+  ref.watch(syncStatusProvider);
+  final ops = await ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.rejected);
+  final op = ops.where((o) => o.entity == 'note' && o.entityId == noteId).firstOrNull;
+  return op == null ? null : ref.watch(rejectedResolverProvider).load(op.opId);
 });

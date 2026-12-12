@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../db/app_database.dart';
 import 'sync_engine.dart';
+import 'sync_policy.dart';
 
 /// Hẹn giờ trừu tượng để test tua thời gian (không dùng `Timer` thật trong logic).
 abstract class SyncScheduler {
@@ -28,12 +29,18 @@ class SyncStatus {
 /// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
   // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2)}) : _online = online;
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished}) : _online = online, _gate = gate ?? (() => SyncGate.allow);
   final SyncEngine engine;
   final AppDatabase db;
   final DateTime Function() now;
   final SyncScheduler scheduler;
+
+  /// Gọi khi một lượt đồng bộ kết thúc (còn trực tuyến): true = xong không lỗi, false = lỗi/mất mạng giữa chừng. Dùng cho đo lường.
+  final void Function(bool ok)? onFinished;
   final Duration debounce;
+  /// Chính sách đồng bộ hiện hành (chỉ Wi-Fi, tiết kiệm dữ liệu, tạm dừng...). Chặn thì thay đổi vẫn nằm trong hàng đợi, chờ tới khi được phép.
+  final SyncGate Function() _gate;
+  bool get _allowed => _gate() == SyncGate.allow;
 
   bool _online, _disposed = false, _again = false;
   Future<SyncReport?>? _running;
@@ -69,6 +76,10 @@ class SyncCoordinator {
   /// Gọi sau mỗi lần ghi cục bộ (đã xếp thao tác vào outbox).
   void onLocalWrite() {
     if (_disposed || !_online) return;
+    if (!_allowed) {
+      unawaited(refresh()); // giữ lại, chờ chính sách cho phép
+      return;
+    }
     if (_running != null) _again = true;
     _debounce?.cancel();
     _debounce = scheduler.schedule(debounce, () => unawaited(_run()));
@@ -88,6 +99,18 @@ class SyncCoordinator {
     unawaited(_run());
   }
 
+  /// Gọi khi chính sách đồng bộ hoặc loại mạng đổi.
+  void onPolicyChanged() {
+    if (_disposed) return;
+    _debounce?.cancel();
+    _retry?.cancel();
+    if (_online && _allowed) {
+      unawaited(_run());
+    } else {
+      unawaited(refresh());
+    }
+  }
+
   void onAppResumed() {
     if (_disposed || !_online) return;
     unawaited(_run());
@@ -97,11 +120,15 @@ class SyncCoordinator {
   Future<SyncReport?> syncNow() async {
     if (_disposed || !_online) return null;
     await db.outbox.clearBackoff();
-    return _run();
+    return _run(force: true); // người dùng chủ động bấm: bỏ qua chính sách
   }
 
-  Future<SyncReport?> _run() {
+  Future<SyncReport?> _run({bool force = false}) {
     if (_disposed || !_online) return Future.value();
+    if (!force && !_allowed) {
+      unawaited(refresh());
+      return Future.value();
+    }
     if (_running != null) {
       _again = true;
       return _running!;
@@ -125,6 +152,7 @@ class SyncCoordinator {
       }
     } while (_again && _online && !_disposed && !failed);
     if (_disposed) return report;
+    if (_online) onFinished?.call(!failed);
     final c = await db.outbox.counts();
     final mode = !_online
         ? SyncMode.offline

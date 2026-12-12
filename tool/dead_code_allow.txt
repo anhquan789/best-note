@@ -1,0 +1,24 @@
+# Ngoại lệ của tool/dead_code_scan.py: mỗi dòng `tên  # WP-nn (màn): lý do / điều kiện mở khóa`. Kiểm bằng `--require-wp`; thiếu WP hoặc tên không còn tồn tại thì công cụ báo lỗi.
+
+FakeConnectivityService  # WP-12 SCR-SYNC-OFFLINE: lớp giả cho test/debug; giữ tới khi có máy thật/CI cần giả mạng khác
+FakeRemoteGateway  # WP-07 (đồng bộ): cổng giả cho test/debug; mở khóa: khi có cổng Firebase thật thì test chuyển sang hợp đồng chung
+icsToEvents  # WP-15 SCR-SET-EXPORT: đọc .iCalendar; mở khóa: màn Nhập lịch
+importJson  # WP-15 SCR-SET-EXPORT: đọc gói JSON; mở khóa: màn Nhập gói xuất
+markdownToNote  # WP-15 SCR-NOTE-EXPORT: đọc Markdown; mở khóa: nhập ghi chú từ Markdown
+parseShareLink  # WP-14 SCR-LINK-OPEN: phân tích liên kết https; mở khóa: khi có domain chia sẻ thật và màn mở liên kết
+gcalRequestedScopes  # WP-17 SCR-GCAL-CONNECT: phạm vi OAuth chỉ đọc; mở khóa: cổng Google Calendar thật
+canModifyExternal  # WP-17 SCR-GCAL-OVERLAY: quy tắc chỉ-đọc cho sự kiện Google; mở khóa: cổng Google Calendar thật
+canConnectGcal  # WP-17 SCR-GCAL-CONNECT: kết nối cần mạng; mở khóa: cổng Google Calendar thật
+removeLinksForEvent  # WP-09 SCR-EVN-DELETED: tính liên kết bị gỡ khi xóa sự kiện; mở khóa: kho liên kết thật xử lý xóa sự kiện trong một giao dịch
+removeLinksForNote  # WP-09 SCR-EVN-DELETED: tính liên kết bị gỡ khi xóa ghi chú; mở khóa: như trên
+planFiguresFinal  # WP-16 SCR-PLAN-CURRENT: cờ số liệu gói đã chốt; mở khóa: chủ dự án chốt số liệu gói
+offlineOverflow  # WP-16 SCR-PLAN-LIMIT: mục vượt giới hạn tạo ngoại tuyến; mở khóa: đồng bộ thật áp giới hạn
+planReminders  # WP-11 SCR-NOTIF-REMINDER: kế hoạch nhắc nhiều sự kiện, cắt theo giới hạn hệ điều hành; mở khóa: bộ hẹn nhắc nối nhiều sự kiện
+findOwnershipIssue  # WP-13 SCR-WS-TRANSFER-CONFIRM: bất biến một chủ sở hữu; mở khóa: kho thành viên thật kiểm bất biến
+applyLeave  # WP-13 SCR-WS-LEAVE: áp dụng rời không gian; mở khóa: kho thành viên thật
+purgeDue  # WP-13 SCR-WS-DELETE: đến hạn xóa thật; mở khóa: máy chủ/tác vụ xóa không gian thật
+featureAvailableProvider  # WP-15 SCR-PRIV-KILLSWITCH: cờ tắt tính năng từ xa; mở khóa: cờ từ xa thật
+reminderAutoSyncProvider  # WP-11 SCR-NOTIF-REMINDER: tự đồng bộ lịch nhắc khi sự kiện đổi; mở khóa: bộ hẹn nhắc thật khả dụng
+NoteSearchIndex  # WP-19 (Tìm kiếm): chỉ mục tìm kiếm bất biến trong bộ nhớ; mở khóa: tìm kiếm trên >5.000 ghi chú cần chỉ mục thay cho quét tuần tự
+knownMessages  # WP-18 (test): móc cho test đối chiếu bảng thông báo; giữ
+aboutVersionLine  # WP-18 (test): khóa mẫu của test l10n runtime; giữ

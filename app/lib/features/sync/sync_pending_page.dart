@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -26,30 +27,30 @@ class SyncPendingPage extends ConsumerWidget {
     final queue = ref.watch(syncQueueProvider).asData?.value ?? const <OutboxOp>[];
 
     Widget content(SyncStatus s) {
-      final h = pendingHeadline(s);
+      final h = pendingHeadline(context.l10n, s);
       final off = s.mode == SyncMode.offline;
       final empty = s.pending == 0 && queue.isEmpty;
       if (empty) {
         return Column(children: [
           StateBlock(
             art: const ToneArt(icon: 'check', tone: NoteTone.ok),
-            title: 'Mọi thay đổi đã được gửi',
+            title: context.l10n.syncPendingAllSentTitle,
             text: h.text,
-            actions: [PillButton(label: 'Về trung tâm đồng bộ', kind: BtnKind.tonal, expand: false, onTap: () => _back(context))],
+            actions: [PillButton(label: context.l10n.syncBackToCenter, kind: BtnKind.tonal, expand: false, onTap: () => _back(context))],
           ),
           const _Foot(),
         ]);
       }
       final action = switch (s.mode) {
-        SyncMode.offline => const PillButton(label: 'Chờ có mạng', kind: BtnKind.outline, leading: 'cloud_off'),
-        SyncMode.syncing => const PillButton(label: 'Đang gửi…', kind: BtnKind.outline),
-        SyncMode.error => PillButton(label: 'Thử lại', leading: 'refresh', onTap: ref.read(syncNowActionProvider)),
-        _ => PillButton(label: 'Đồng bộ ngay', leading: 'refresh', onTap: ref.read(syncNowActionProvider)),
+        SyncMode.offline => PillButton(label: context.l10n.syncWaitNetwork, kind: BtnKind.outline, leading: 'cloud_off'),
+        SyncMode.syncing => PillButton(label: context.l10n.syncSending, kind: BtnKind.outline),
+        SyncMode.error => PillButton(label: context.l10n.syncRetry, leading: 'refresh', onTap: ref.read(syncNowActionProvider)),
+        _ => PillButton(label: context.l10n.syncSyncNow, leading: 'refresh', onTap: ref.read(syncNowActionProvider)),
       };
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, 0),
+          padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Semantics(
             liveRegion: true,
@@ -60,38 +61,38 @@ class SyncPendingPage extends ConsumerWidget {
                   key: const ValueKey('sp-count'),
                   constraints: const BoxConstraints(minWidth: 56),
                   alignment: Alignment.center,
-                  child: Text('${s.pending}', style: ts(s.pending == 0 ? t.success : t.warn, 40, w: FontWeight.w800, h: 1)),
+                  child: Text('${s.pending}', style: ts(s.pending == 0 ? t.success : t.warn, AppTokens.tStat, w: FontWeight.w800, h: 1)),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppTokens.s3),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(h.title, style: ts(t.ink, 16, w: FontWeight.w700, h: 1.3)),
-                    Text(h.text, style: ts(t.ink3, 14)),
+                    Text(h.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
+                    Text(h.text, style: ts(t.ink3, AppTokens.tSm)),
                   ]),
                 ),
               ]),
               if (s.mode == SyncMode.syncing) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: AppTokens.s3),
                 ClipRRect(borderRadius: BorderRadius.circular(AppTokens.rPill), child: LinearProgressIndicator(minHeight: 8, color: t.info, backgroundColor: t.surface3)),
               ],
             ]),
           ),
         ),
         Container(
-          margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: off ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
           child: Row(children: [
             AppIcon(off ? 'cloud_off' : 'cloud', color: off ? t.warn : t.success),
-            const SizedBox(width: 12),
-            Expanded(child: Text(off ? 'Ngoại tuyến — thay đổi nằm trong hàng đợi' : 'Có mạng — tự đồng bộ', style: ts(off ? t.warn : t.success, 14, w: FontWeight.w700))),
+            const SizedBox(width: AppTokens.s3),
+            Expanded(child: Text(off ? context.l10n.syncPendingOfflineBanner : context.l10n.syncPendingOnlineBanner, style: ts(off ? t.warn : t.success, AppTokens.tSm, w: FontWeight.w700))),
           ]),
         ),
-        const SyncSectionHeader('Hàng đợi'),
+        SyncSectionHeader(context.l10n.syncQueueTitle),
         SyncGroup(children: [
           for (final op in queue) SyncQueueRow(op: op, mode: s.mode, subtitleSuffixAttempts: true),
         ]),
-        Padding(padding: const EdgeInsets.all(16), child: action),
+        Padding(padding: const EdgeInsets.all(AppTokens.s4), child: action),
         const _Foot(),
       ]);
     }
@@ -101,9 +102,9 @@ class SyncPendingPage extends ConsumerWidget {
       loading: () => const KeyedSubtree(key: ValueKey('sp-loading'), child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: 'Chưa đọc được hàng đợi',
-        text: 'Thay đổi của bạn vẫn an toàn trên máy. Hãy thử lại sau ít giây.',
-        actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(syncStatusProvider))],
+        title: context.l10n.syncQueueLoadFail,
+        text: context.l10n.syncQueueLoadFailBody,
+        actions: [PillButton(label: context.l10n.syncRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(syncStatusProvider))],
       ),
       data: content,
     );
@@ -114,18 +115,18 @@ class SyncPendingPage extends ConsumerWidget {
         bottom: false,
         child: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s2, AppTokens.s1),
             child: Row(children: [
               Semantics(
                 button: true,
-                label: 'Quay lại',
+                label: context.l10n.syncBack,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => _back(context),
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text('Thay đổi chưa đồng bộ', style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.syncPendingTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
             ]),
           ),
           Expanded(child: SingleChildScrollView(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: body)))),
@@ -148,7 +149,7 @@ class _Foot extends StatelessWidget {
   const _Foot();
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-        child: Text('Thay đổi được giữ trên máy: tắt app, hết pin hay khởi động lại máy cũng không mất.', style: ts(context.tokens.ink3, 12)),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s1, AppTokens.s5, AppTokens.s8),
+        child: Text(context.l10n.syncPendingKeptNote, style: ts(context.tokens.ink3, AppTokens.tXs)),
       );
 }

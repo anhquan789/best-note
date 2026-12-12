@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -23,15 +24,19 @@ import '../../data/reminders/event_reminders.dart';
 import '../../data/reminders/reminder.dart';
 import '../../data/providers/reminder_providers.dart';
 import '../../data/calendar/repeat_draft.dart';
-import 'calendar_strings.dart';
+import '../../data/calendar/time_steps.dart';
+import 'color_sheet.dart';
+import 'time_sheet.dart';
 import 'invitees_sheet.dart';
 import 'location_sheet.dart';
-import 'reminder_permission_flow.dart';
+import '../../core/widgets/notif_permission_flow.dart';
 import 'reminder_sheet.dart';
 import 'repeat_sheet.dart';
 import 'timezone_sheet.dart';
 import 'scope_chooser.dart';
 import 'repeat_text.dart';
+import '../../l10n/l10n.dart';
+import 'calendar_l10n.dart';
 
 /// SCR-CAL-EDIT — sửa sự kiện: tên, cả ngày, ngày, giờ bắt đầu/kết thúc (theo múi giờ của bạn), màu. Hỏi trước khi bỏ thay đổi.
 /// TODO(M4): múi giờ của sự kiện, lặp (và hộp thoại phạm vi), người tham gia, địa điểm, lời nhắc, tạo ghi chú sự kiện.
@@ -52,12 +57,12 @@ class CalendarEventEditPage extends ConsumerWidget {
       backgroundColor: t.bg,
       body: SafeArea(
         child: data.isLoading && !data.hasValue
-            ? const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton())
+            ? const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton())
             : StateBlock(
                 art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-                title: CalendarStrings.eventOpenError,
-                text: CalendarStrings.eventNotFound,
-                actions: [PillButton(label: CalendarStrings.back, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
+                title: context.l10n.calEventOpenError,
+                text: context.l10n.calEventNotFound,
+                actions: [PillButton(label: context.l10n.calBack, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'))],
               ),
       ),
     );
@@ -84,6 +89,8 @@ class _EditFormState extends ConsumerState<_EditForm> {
   late int _color;
   String? _rrule; // luật lặp đang chọn (null = không lặp)
   late String _location, _eventTz;
+  late final String _eventTzOrigin; // múi giờ lúc mở form: đổi về đây thì không còn gì để báo
+  String? _tzNote, _tzWarn; // kết quả của lần đổi múi giờ gần nhất (giờ mới; luật lặp dời / lần lặp lệch)
   late List<String> _attendees;
   late List<int> _reminders;
   late final String _snapshot;
@@ -105,6 +112,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     _attendees = series.attendees;
     _reminders = series.reminders;
     _eventTz = series.tz ?? _tz;
+    _eventTzOrigin = _eventTz;
     _allDay = e.allDay;
     final (first, last) = e.daySpan(_tz);
     _date = first;
@@ -180,9 +188,26 @@ class _EditFormState extends ConsumerState<_EditForm> {
     if (v.isNotEmpty) await ensureReminderPermission(context, ref);
   }
 
+  /// SCR-CAL-TZ: đổi múi giờ bằng [changeEventTimeZone] (giữ nguyên thời điểm, dời BYDAY của luật hằng tuần khi ngày lệch) rồi báo kết quả:
+  /// giờ bắt đầu theo múi giờ mới và, nếu có, luật lặp đã dời hoặc các lần lặp sẽ lệch giờ (giờ mùa hè khác nhau).
   Future<void> _pickTz() async {
-    final v = await showTimeZoneSheet(context, current: _eventTz, viewerTz: _tz, atUtc: _startUtc, canEdit: ref.read(currentRoleProvider).canEdit, labels: ref.read(calendarLabelsProvider));
-    if (v != null && mounted) setState(() => _eventTz = v);
+    final l10n = context.l10n, labels = ref.read(calendarLabelsProvider);
+    final v = await showTimeZoneSheet(context, current: _eventTz, viewerTz: _tz, atUtc: _startUtc, canEdit: ref.read(currentRoleProvider).canEdit, labels: labels);
+    if (v == null || !mounted || v == _eventTz) return;
+    final draft = CalendarEvent.timed(id: widget.event.id, title: _title.text.trim(), startUtc: _startUtc, endUtc: _endUtc, tz: _eventTz, rrule: _rrule);
+    final change = changeEventTimeZone(draft, v);
+    final ruleShifted = change.event.rrule != _rrule;
+    setState(() {
+      _eventTz = change.event.tz!;
+      _rrule = change.event.rrule;
+      if (_eventTz == _eventTzOrigin) {
+        _tzNote = _tzWarn = null;
+        return;
+      }
+      _tzNote = l10n.calTzStartAt(_tzName(_eventTz), labels.hm(wallTime(change.event.startUtc!, _eventTz)));
+      final warn = [if (ruleShifted) l10n.calTzRuleShifted, if (change.occurrencesMoved) l10n.calTzOccurrencesMoved];
+      _tzWarn = warn.isEmpty ? null : warn.join(' ');
+    });
   }
 
   /// Chỉ giữ người tham gia còn là thành viên (người đã rời không gian bị loại, không chặn việc lưu).
@@ -193,28 +218,27 @@ class _EditFormState extends ConsumerState<_EditForm> {
     if (bad.isNotEmpty) _attendees = [for (final a in _attendees) if (!bad.contains(a)) a];
   }
 
+  /// SCR-CAL-COLOR: bảng chọn màu có tên và hình.
+  Future<void> _pickColor() async {
+    final labels = ref.read(calendarLabelsProvider);
+    final c = await showColorSheet(context, current: _color, canEdit: true, title: _title.text.trim().isEmpty ? context.l10n.calNoTitle : _title.text.trim(), rangeText: _allDay ? context.l10n.calAllDayLabel : '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, _end ~/ 60, _end % 60))}');
+    if (c != null && mounted) setState(() => _color = c);
+  }
+
+  /// SCR-CAL-TIME: bảng chọn giờ bước 15 phút. Sự kiện qua nửa đêm được hiện với giờ kết thúc 24:00 (chỉ áp dụng khi người dùng đổi).
   Future<void> _pickTime({required bool start}) async {
-    final cur = start ? _start : _end;
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: cur ~/ 60, minute: cur % 60),
-      initialEntryMode: TimePickerEntryMode.input,
-      builder: (context, child) => MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!),
-    );
-    if (picked == null) return;
-    final m = picked.hour * 60 + picked.minute;
+    final endAbs = _endDayOffset * 1440 + _end;
+    final input = DayRange(_start, endAbs > 1440 ? 1440 : endAbs);
+    final r = await showTimeSheet(context, range: input, editEnd: !start, canEdit: true, day: _date, zone: _tz);
+    if (r == null || !mounted || r == input) return;
     setState(() {
-      if (start) {
-        // Giữ nguyên độ dài khi dời giờ bắt đầu (như lịch gốc), trừ khi người dùng đã đặt giờ kết thúc không hợp lệ.
-        final len = (_endDayOffset * 1440 + _end) - _start;
-        _start = m;
-        if (len > 0) {
-          final e = _start + len;
-          _endDayOffset = e ~/ 1440;
-          _end = e % 1440;
-        }
+      _start = r.start;
+      if (r.end >= 1440) {
+        _endDayOffset = 1;
+        _end = 0;
       } else {
-        _end = m;
+        _endDayOffset = 0;
+        _end = r.end;
       }
     });
   }
@@ -224,7 +248,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   Future<void> _save() async {
     final err = validateEventTitle(_title.text);
     if (err != null) {
-      setState(() => _titleError = err);
+      setState(() => _titleError = context.l10n.errMsg(err));
       return;
     }
     if (_rangeBad) return;
@@ -239,6 +263,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   }
 
   Future<void> _commit() async {
+    final l10n = context.l10n;
     final container = ProviderScope.containerOf(context);
     final messenger = ScaffoldMessenger.of(context);
     final offline = ref.read(offlineProvider);
@@ -256,7 +281,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
       container.read(hapticsProvider).success();
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? CalendarStrings.quickSavedOffline() : CalendarStrings.savedChanges)));
+        ..showSnackBar(SnackBar(content: Text(offline ? l10n.calQuickSavedOffline : l10n.calSavedChanges)));
       if (mounted) {
         _snapshotSaved = true;
         context.pop();
@@ -265,7 +290,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _failure = e.isConflict ? null : e.message;
+        _failure = e.isConflict ? null : context.l10n.errMsg(e.message);
       });
       if (e.isConflict) await _resolveConflict(e.remote!);
     }
@@ -280,17 +305,17 @@ class _EditFormState extends ConsumerState<_EditForm> {
         backgroundColor: t.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Semantics(header: true, child: Text(CalendarStrings.conflictTitle, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25))),
-            const SizedBox(height: 8),
-            Text(CalendarStrings.conflictText(remote.title), style: ts(t.ink2, 16, h: 1.5)),
-            const SizedBox(height: 20),
-            PillButton(label: CalendarStrings.keepMine, onTap: () => Navigator.of(ctx).pop(true)),
-            const SizedBox(height: 8),
-            PillButton(label: CalendarStrings.useRemote, kind: BtnKind.tonal, onTap: () => Navigator.of(ctx).pop(false)),
-            const SizedBox(height: 8),
-            PillButton(label: CalendarStrings.later, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop()),
+            Semantics(header: true, child: Text(ctx.l10n.calConflictTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25))),
+            const SizedBox(height: AppTokens.s2),
+            Text(ctx.l10n.calConflictText(remote.title), style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+            const SizedBox(height: AppTokens.s5),
+            PillButton(label: ctx.l10n.calKeepMine, onTap: () => Navigator.of(ctx).pop(true)),
+            const SizedBox(height: AppTokens.s2),
+            PillButton(label: ctx.l10n.calUseRemote, kind: BtnKind.tonal, onTap: () => Navigator.of(ctx).pop(false)),
+            const SizedBox(height: AppTokens.s2),
+            PillButton(label: ctx.l10n.calLater, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop()),
           ]),
         ),
       ),
@@ -326,15 +351,15 @@ class _EditFormState extends ConsumerState<_EditForm> {
         backgroundColor: t.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Semantics(header: true, child: Text(CalendarStrings.discardTitle, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-            const SizedBox(height: 8),
-            Text(CalendarStrings.discardText, style: ts(t.ink2, 16, h: 1.5)),
-            const SizedBox(height: 20),
-            PillButton(label: CalendarStrings.keepEditing, onTap: () => Navigator.of(ctx).pop(false)),
-            const SizedBox(height: 8),
-            PillButton(label: CalendarStrings.discard, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(ctx).pop(true)),
+            Semantics(header: true, child: Text(ctx.l10n.calDiscardTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+            const SizedBox(height: AppTokens.s2),
+            Text(ctx.l10n.calDiscardText, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+            const SizedBox(height: AppTokens.s5),
+            PillButton(label: ctx.l10n.calKeepEditing, onTap: () => Navigator.of(ctx).pop(false)),
+            const SizedBox(height: AppTokens.s2),
+            PillButton(label: ctx.l10n.calDiscard, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(ctx).pop(true)),
           ]),
         ),
       ),
@@ -361,19 +386,19 @@ class _EditFormState extends ConsumerState<_EditForm> {
             onTap: onTap,
             child: Container(
               constraints: const BoxConstraints(minHeight: 60),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
               decoration: BoxDecoration(border: Border(top: BorderSide(color: t.line))),
-              child: Row(children: [SizedBox(width: 80, child: Text(label, style: ts(t.ink3, 14, w: FontWeight.w600))), Expanded(child: Align(alignment: Alignment.centerLeft, child: trailing))]),
+              child: Row(children: [SizedBox(width: AppTokens.d80, child: Text(label, style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w600))), Expanded(child: Align(alignment: Alignment.centerLeft, child: trailing))]),
             ),
           ),
         );
 
     Widget chip(String text, {bool err = false}) => Container(
           constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14),
           decoration: BoxDecoration(color: err ? t.dangerSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
           alignment: Alignment.center,
-          child: Text(text, style: ts(err ? t.danger : t.ink, 16, w: FontWeight.w700)),
+          child: Text(text, style: ts(err ? t.danger : t.ink, AppTokens.tBody, w: FontWeight.w700)),
         );
 
     return PopScope(
@@ -393,139 +418,152 @@ class _EditFormState extends ConsumerState<_EditForm> {
           child: Column(children: [
             Container(
               constraints: const BoxConstraints(minHeight: 56),
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
               child: Row(children: [
-                Semantics(button: true, label: CalendarStrings.close, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => Navigator.of(context).maybePop(), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink))))),
-                Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(CalendarStrings.editTitle, style: ts(t.ink, 20, w: FontWeight.w700)))),
-                if (canEdit) PillButton(label: CalendarStrings.quickSave, kind: BtnKind.text, expand: false, onTap: _busy ? null : _save),
+                Semantics(button: true, label: context.l10n.calClose, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => Navigator.of(context).maybePop(), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink))))),
+                Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.calEditTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w700)))),
+                if (canEdit) PillButton(label: context.l10n.calQuickSave, kind: BtnKind.text, expand: false, onTap: _busy ? null : _save),
               ]),
             ),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  if (offline) const Padding(padding: EdgeInsets.only(bottom: 12), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: CalendarStrings.quickOffline)),
-                  if (!canEdit) Padding(padding: const EdgeInsets.only(bottom: 12), child: NoteBox(icon: 'lock', text: CalendarStrings.editLocked)),
-                  if (_failure != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!)),
+                  if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.calQuickOffline)),
+                  if (!canEdit) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(icon: 'lock', text: context.l10n.calEditLocked)),
+                  if (_failure != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!)),
                   Container(
                     constraints: const BoxConstraints(minHeight: 52),
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                     decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: _titleError == null ? t.line : t.danger, width: 1.5)),
                     alignment: Alignment.centerLeft,
                     child: TextField(
                       controller: _title,
                       enabled: canEdit && !_busy,
                       textInputAction: TextInputAction.done,
-                      style: ts(t.ink, 18, w: FontWeight.w600),
-                      decoration: InputDecoration.collapsed(hintText: CalendarStrings.eventName, hintStyle: ts(t.ink3, 18)),
+                      style: ts(t.ink, AppTokens.tLg, w: FontWeight.w600),
+                      decoration: InputDecoration.collapsed(hintText: context.l10n.calEventName, hintStyle: ts(t.ink3, AppTokens.tLg)),
                     ),
                   ),
-                  if (_titleError != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(_titleError!, style: ts(t.danger, 12))),
+                  if (_titleError != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_titleError!, style: ts(t.danger, AppTokens.tXs))),
                   Container(
-                    margin: const EdgeInsets.only(top: 16),
+                    margin: const EdgeInsets.only(top: AppTokens.s4),
                     decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(AppTokens.rLg - 1),
+                      borderRadius: BorderRadius.circular(AppTokens.rLg - AppTokens.stroke),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                         Semantics(
                           toggled: _allDay,
-                          label: CalendarStrings.allDayLabel,
+                          label: context.l10n.calAllDayLabel,
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: canEdit && !_busy ? () => setState(() => _allDay = !_allDay) : null,
                             child: Container(
                               constraints: const BoxConstraints(minHeight: 56),
-                              padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
+                              padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s2, 0),
                               child: Row(children: [
                                 AppIcon('calendar', color: t.ink3),
-                                const SizedBox(width: 12),
-                                Expanded(child: Text(CalendarStrings.allDayLabel, style: ts(t.ink, 16, w: FontWeight.w700))),
+                                const SizedBox(width: AppTokens.s3),
+                                Expanded(child: Text(context.l10n.calAllDayLabel, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
                                 ExcludeSemantics(child: IgnorePointer(child: Switch(value: _allDay, onChanged: (_) {}))),
                               ]),
                             ),
                           ),
                         ),
-                        row(label: CalendarStrings.date, trailing: chip(labels.dayLabel(_date)), onTap: canEdit && !_busy ? _pickDate : null),
+                        row(label: context.l10n.calDate, trailing: chip(labels.dayLabel(_date)), onTap: canEdit && !_busy ? _pickDate : null),
                         if (!_allDay) ...[
-                          row(label: CalendarStrings.starts, trailing: chip(hm(_start)), onTap: canEdit && !_busy ? () => _pickTime(start: true) : null),
+                          row(label: context.l10n.calStarts, trailing: chip(hm(_start)), onTap: canEdit && !_busy ? () => _pickTime(start: true) : null),
                           row(
-                            label: CalendarStrings.ends,
+                            label: context.l10n.calEnds,
                             trailing: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, children: [
                               chip(hm(_end), err: _rangeBad),
-                              if (_endDayOffset > 0) Text('+$_endDayOffset', style: ts(t.ink3, 14, w: FontWeight.w700)),
-                              if (!_rangeBad) Text(labels.duration(dur), style: ts(t.ink3, 14)),
+                              if (_endDayOffset > 0) Text('+$_endDayOffset', style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700)),
+                              if (!_rangeBad) Text(labels.duration(dur), style: ts(t.ink3, AppTokens.tSm)),
                             ]),
                             onTap: canEdit && !_busy ? () => _pickTime(start: false) : null,
                           ),
-                          if (_rangeBad) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: Text(CalendarStrings.endAfterStart, style: ts(t.danger, 12))),
+                          if (_rangeBad) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3), child: Text(context.l10n.calEndAfterStart, style: ts(t.danger, AppTokens.tXs))),
                         ],
                         if (!_allDay && !widget.event.isRecurring)
                           row(
-                            label: CalendarStrings.eventTimeZone,
-                            trailing: Text(_tzName(_eventTz), key: const Key('edit-tz-summary'), style: ts(t.ink, 16, w: FontWeight.w600)),
+                            label: context.l10n.calEventTimeZone,
+                            trailing: Text(_tzName(_eventTz), key: const Key('edit-tz-summary'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
                             onTap: _busy ? null : _pickTz,
                           ),
+                        if (!_allDay && !widget.event.isRecurring && _tzNote != null)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
+                            child: Semantics(
+                              liveRegion: true,
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Text(_tzNote!, key: const Key('edit-tz-note'), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
+                                if (_tzWarn != null) Text(_tzWarn!, key: const Key('edit-tz-warn'), style: ts(t.warn, AppTokens.tXs, h: 1.45)),
+                              ]),
+                            ),
+                          ),
                         row(
-                          label: CalendarStrings.repeatTitle,
+                          label: context.l10n.calRepeatTitle,
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             AppIcon.sm('repeat', color: t.ink3),
-                            const SizedBox(width: 8),
-                            Flexible(child: Text(repeatSentence(RepeatDraft.fromRule(_rrule, _date), labels), key: const Key('edit-repeat-summary'), style: ts(t.ink, 16, w: FontWeight.w600))),
+                            const SizedBox(width: AppTokens.s2),
+                            Flexible(child: Text(repeatSentence(RepeatDraft.fromRule(_rrule, _date), labels), key: const Key('edit-repeat-summary'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
                           ]),
                           onTap: _busy ? null : _pickRepeat,
                         ),
                         row(
-                          label: CalendarStrings.eventReminders,
+                          label: context.l10n.calEventReminders,
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             AppIcon.sm('bell', color: t.ink3),
-                            const SizedBox(width: 8),
-                            Flexible(child: Text(!remindersAvailable ? CalendarStrings.remindersUnavailable : (_reminders.isEmpty ? CalendarStrings.noReminders : _reminders.map(reminderLabel).join(', ')), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty || !remindersAvailable ? t.ink3 : t.ink, 16, w: FontWeight.w600))),
+                            const SizedBox(width: AppTokens.s2),
+                            Flexible(child: Text(!remindersAvailable ? context.l10n.calRemindersUnavailable : (_reminders.isEmpty ? context.l10n.calNoReminders : _reminders.map(reminderLabel).join(', ')), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty || !remindersAvailable ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600))),
                           ]),
                           onTap: _busy ? null : _pickReminders,
                         ),
                         row(
-                          label: CalendarStrings.eventLocation,
-                          trailing: Text(_location.trim().isEmpty ? CalendarStrings.noneYet : _location.trim(), key: const Key('edit-location-summary'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(_location.trim().isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
+                          label: context.l10n.calEventLocation,
+                          trailing: Text(_location.trim().isEmpty ? context.l10n.calNoneYet : _location.trim(), key: const Key('edit-location-summary'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(_location.trim().isEmpty ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600)),
                           onTap: _busy ? null : _pickLocation,
                         ),
                         row(
-                          label: CalendarStrings.eventAttendees,
-                          trailing: Text(_attendees.isEmpty ? CalendarStrings.noInvitees : CalendarStrings.peopleCount(_attendees.length), key: const Key('edit-attendees-summary'), style: ts(_attendees.isEmpty ? t.ink3 : t.ink, 16, w: FontWeight.w600)),
+                          label: context.l10n.calEventAttendees,
+                          trailing: Text(_attendees.isEmpty ? context.l10n.calNoInvitees : context.l10n.calPeopleCount(_attendees.length), key: const Key('edit-attendees-summary'), style: ts(_attendees.isEmpty ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600)),
                           onTap: _busy ? null : _pickAttendees,
                         ),
                       ]),
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  Text(CalendarStrings.color, style: ts(t.ink2, 14, w: FontWeight.w600)),
-                  const SizedBox(height: 8),
-                  Wrap(spacing: 8, runSpacing: 8, children: [
-                    for (var i = 0; i < palette.length; i++)
-                      Semantics(
-                        button: true,
-                        selected: i == _color,
-                        label: CalendarStrings.colorNames[i],
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: canEdit && !_busy ? () => setState(() => _color = i) : null,
-                          child: Container(
-                            width: AppTokens.touch,
-                            height: AppTokens.touch,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(color: palette[i], borderRadius: BorderRadius.circular(AppTokens.rMd), border: i == _color ? Border.all(color: t.ink, width: 3) : null),
-                            child: i == _color ? AppIcon('check', color: t.onColor) : null,
-                          ),
-                        ),
+                  const SizedBox(height: AppTokens.s4),
+                  Text(context.l10n.calColor, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
+                  const SizedBox(height: AppTokens.s2),
+                  Semantics(
+                    button: true,
+                    label: '${context.l10n.calColor}: ${context.l10n.calColorNames[_color % context.l10n.calColorNames.length]}',
+                    excludeSemantics: true,
+                    child: GestureDetector(
+                      key: const Key('edit-color-row'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: canEdit && !_busy ? _pickColor : null,
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
+                        decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+                        child: Row(children: [
+                          Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[_color % palette.length], shape: BoxShape.circle), child: Text(calendarColorGlyphs[_color % calendarColorGlyphs.length], style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800))),
+                          const SizedBox(width: AppTokens.s3),
+                          Expanded(child: Text(context.l10n.calColorNames[_color % context.l10n.calColorNames.length], key: const Key('edit-color-summary'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
+                          AppIcon.sm('chevron_r', color: t.ink3),
+                        ]),
                       ),
-                  ]),
+                    ),
+                  ),
                 ]),
               ),
             ),
             if (canEdit)
               Container(
-                padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.paddingOf(context).bottom),
+                padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3 + MediaQuery.paddingOf(context).bottom),
                 decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
-                child: PillButton(label: _busy ? '…' : CalendarStrings.saveEvent, leading: _busy ? null : 'check', onTap: _busy || _rangeBad ? null : _save),
+                child: PillButton(label: _busy ? '…' : context.l10n.calSaveEvent, leading: _busy ? null : 'check', onTap: _busy || _rangeBad ? null : _save),
               ),
           ]),
         ),

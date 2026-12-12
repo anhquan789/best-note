@@ -1,4 +1,5 @@
 import '../../core/models/workspace_role.dart';
+import '../errors/err_code.dart';
 import '../db/app_database.dart';
 import '../db/outbox_op.dart';
 import '../models/member.dart';
@@ -20,9 +21,15 @@ class DriftMembersRepository implements MembersRepository {
   @override
   Future<void> setRole(String id, {required WorkspaceRole expected, required WorkspaceRole to}) => db.transaction(() async {
         final cur = (await db.members.all()).where((m) => m.id == id).firstOrNull;
-        if (cur == null) throw const MemberException('Thành viên này không còn trong không gian làm việc');
+        if (cur == null) throw MemberException(ErrCode.memberGone.msg);
         if (cur.role != expected) throw MemberException.conflict(cur);
         await db.members.setRole(id, to);
         await outbox?.record(entity: 'member', entityId: id, kind: OutboxKind.update, payload: {'role': to.name, 'expected': expected.name}, baseRevision: -1);
+      });
+
+  @override
+  Future<void> remove(String id) => db.transaction(() async {
+        if (await db.members.delete(id) == 0) throw MemberException(ErrCode.memberGone.msg);
+        await outbox?.record(entity: 'member', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: -1);
       });
 }

@@ -14,7 +14,7 @@ export '../../data/repositories/workspace_repository.dart';
 /// Bản release phải được nối repository thật (M1); chỉ debug/test mới dùng bản giả để khỏi chấp nhận mọi token.
 final workspaceRepositoryProvider = Provider<WorkspaceRepository>((ref) {
   if (kReleaseMode) {
-    throw UnimplementedError('WorkspaceRepository thật chưa được nối (M1). Ghi đè workspaceRepositoryProvider.');
+    throw UnimplementedError('The real WorkspaceRepository is not wired yet (M1). Override workspaceRepositoryProvider.');
   }
   return FakeWorkspaceRepository();
 });

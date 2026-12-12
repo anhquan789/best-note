@@ -1,55 +1,133 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/providers/analytics_providers.dart';
+import '../../data/providers/scoped_settings_providers.dart';
+import '../../data/settings/layout_class.dart';
+import '../../l10n/l10n.dart';
 import '../theme/tokens.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/app_widgets.dart' show ts;
 
-/// Khung 3 tab đáy theo prototype (`.navbar`): nền surface, viền trên 1px,
-/// mỗi mục cao 56, "viên" 64×32 bo 16 đổi màu primary-soft khi chọn.
-class AppShell extends StatelessWidget {
+/// Khung điều hướng theo prototype (`.navbar`): 3 hoặc 4 mục (cài đặt "Bố cục"), thanh ĐÁY khi cửa sổ hẹp (Compact) và thanh BÊN
+/// khi rộng (Medium/Expanded, ví dụ máy bảng hay xoay ngang). Mỗi mục cao ≥ 56, "viên" 64×32 bo 16 đổi màu primary-soft khi chọn.
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell, this.hideNav = false});
 
   final StatefulNavigationShell shell;
 
-  /// Ẩn thanh tab đáy cho các màn toàn trang đẩy lên trên một tab.
+  /// Ẩn thanh điều hướng cho các màn toàn trang đẩy lên trên một tab.
   final bool hideNav;
 
-  static const _items = [
-    ('notes', 'Ghi chú'),
-    ('calendar', 'Lịch'),
-    ('settings', 'Cài đặt'),
-  ];
+  static String _label(BuildContext context, String id) {
+    final l = context.l10n;
+    return switch (id) {
+      'notes' => l.navNotes,
+      'calendar' => l.navCalendar,
+      'notifications' => l.navNotifications,
+      _ => l.navSettings,
+    };
+  }
+  static const _icons = {
+    'notes': 'notes',
+    'calendar': 'calendar',
+    'notifications': 'bell',
+    'settings': 'settings',
+  };
+  static const _branch = {'notes': 0, 'calendar': 1, 'settings': 2};
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
+    final ids = navItemIds(ref.watch(navItemCountProvider));
+    final side = navAtSide(layoutClassFor(MediaQuery.sizeOf(context).width));
+    final current = _branch.entries
+        .firstWhere(
+          (e) => e.value == shell.currentIndex,
+          orElse: () => const MapEntry('notes', 0),
+        )
+        .key;
+
+    Widget item(String id) => _NavItem(
+      icon: _icons[id]!,
+      label: _label(context, id),
+      active: id == current,
+      onTap: () {
+        final branch = _branch[id];
+        if (branch == null) {
+          ref.read(analyticsSinkProvider).log('screen_view', {'screen': id});
+          context.push('/notifications');
+        } else {
+          if (branch != shell.currentIndex) ref.read(analyticsSinkProvider).log('screen_view', {'screen': id});
+          shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
+        }
+      },
+    );
+
+    if (side && !hideNav) {
+      // Vết cắt màn hình (notch) nằm bên trái khi xoay ngang: nền thanh bên phủ cả vùng đó, mục nằm trong vùng an toàn.
+      final inset = MediaQuery.paddingOf(context).left;
+      return Scaffold(
+        backgroundColor: t.bg,
+        body: Row(
+          children: [
+            Container(
+              width: AppTokens.navRail + inset,
+              decoration: BoxDecoration(
+                color: t.surface,
+                border: Border(right: BorderSide(color: t.line)),
+              ),
+              child: SafeArea(
+                right: false,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [for (final id in ids) item(id)],
+                ),
+              ),
+            ),
+            Expanded(
+              child: MediaQuery.removePadding(
+                context: context,
+                removeLeft: true,
+                child: shell,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       backgroundColor: t.bg,
       body: shell,
-      bottomNavigationBar: hideNav ? null : Container(
-        decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
-        padding: EdgeInsets.fromLTRB(0, 6, 0, 6 + MediaQuery.paddingOf(context).bottom),
-        child: Row(
-          children: [
-            for (var i = 0; i < _items.length; i++)
-              Expanded(
-                child: _NavItem(
-                  icon: _items[i].$1,
-                  label: _items[i].$2,
-                  active: shell.currentIndex == i,
-                  onTap: () => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-                ),
+      bottomNavigationBar: hideNav
+          ? null
+          : Container(
+              decoration: BoxDecoration(
+                color: t.surface,
+                border: Border(top: BorderSide(color: t.line)),
               ),
-          ],
-        ),
-      ),
+              padding: EdgeInsets.fromLTRB(
+                0,
+                6,
+                0,
+                6 + MediaQuery.paddingOf(context).bottom,
+              ),
+              child: Row(
+                children: [for (final id in ids) Expanded(child: item(id))],
+              ),
+            ),
     );
   }
 }
 
 class _NavItem extends StatelessWidget {
-  const _NavItem({required this.icon, required this.label, required this.active, required this.onTap});
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.onTap,
+  });
   final String icon, label;
   final bool active;
   final VoidCallback onTap;
@@ -61,6 +139,8 @@ class _NavItem extends StatelessWidget {
       button: true,
       selected: active,
       label: label,
+      onTap: onTap,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -75,11 +155,24 @@ class _NavItem extends StatelessWidget {
                 width: 64,
                 height: 32,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: active ? t.primarySoft : Colors.transparent, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(
+                  color: active ? t.primarySoft : Colors.transparent,
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 child: AppIcon(icon, color: active ? t.primary : t.ink3),
               ),
               const SizedBox(height: 2),
-              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(active ? t.ink : t.ink3, 12, w: FontWeight.w600, h: 1.45)),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: ts(
+                  active ? t.ink : t.ink3,
+                  AppTokens.tXs,
+                  w: FontWeight.w600,
+                  h: 1.45,
+                ),
+              ),
             ],
           ),
         ),

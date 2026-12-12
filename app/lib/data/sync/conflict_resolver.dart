@@ -1,10 +1,12 @@
 import 'dart:convert';
 
+import '../errors/err_code.dart';
 import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
 import '../models/note_document.dart';
 import 'note_merge.dart';
+import 'three_way_merge.dart';
 import 'outbox_recorder.dart';
 import 'payloads.dart';
 
@@ -41,10 +43,32 @@ class ConflictResolver {
     final local = await db.notes.byId(op.entityId);
     final Object? mineJson = local == null ? jsonDecode(op.payload) : null;
     final mine = local?.doc ?? documentFromPayload(mineJson is Map<String, Object?> ? mineJson : const {}, revision: op.baseRevision);
-    return NoteConflict(op, mergeDocuments(mine, theirs));
+    // Có bản gốc chung (lưu lúc sửa) thì gộp ba bên: biết ai sửa, ai xóa. Thao tác cũ không có bản gốc thì gộp hai bên như trước.
+    final base = _baseOf(op);
+    return NoteConflict(op, base == null ? mergeDocuments(mine, theirs) : mergeThreeWay(base, mine, theirs));
   }
 
-  Future<NoteConflict> _require(String opId) async => await load(opId) ?? (throw StateError('Xung đột này không còn cần xử lý.'));
+  NoteDocument? _baseOf(OutboxOp op) {
+    final raw = op.baseDoc;
+    if (raw == null) return null;
+    try {
+      final decoded = jsonDecode(raw);
+      return decoded is Map<String, Object?> ? documentFromPayload(decoded, revision: op.baseRevision) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Tự gộp khi có bản gốc và KHÔNG còn chỗ trùng nào (hai bên sửa khối khác nhau, một bên xóa bên kia không đụng, tiêu đề không xung đột):
+  /// xếp bản gộp để gửi và trả true. Còn chỗ trùng, thiếu bản gốc hoặc không phải xung đột ghi chú thì không làm gì và trả false (người dùng gộp ở màn xung đột).
+  Future<bool> tryAutoMerge(String opId) async {
+    final c = await load(opId);
+    if (c == null || c.op.baseDoc == null || c.merge.conflictCount != 0) return false;
+    await resolve(opId);
+    return true;
+  }
+
+  Future<NoteConflict> _require(String opId) async => await load(opId) ?? (throw StateError(ErrCode.conflictNoLonger.msg));
 
   /// Gộp theo lựa chọn của người dùng (xem [applyMerge]) rồi xếp một thao tác lưu bản gộp.
   Future<void> resolve(String opId, {Map<String, MergeChoice> choices = const {}, MergeChoice title = MergeChoice.both}) async {
@@ -71,6 +95,16 @@ class ConflictResolver {
         final saved = merged.copyWith(revision: enqueue ? merged.revision + 1 : merged.revision);
         final local = await db.notes.byId(id);
         await db.notes.upsert(local?.copyWith(doc: saved, updatedAt: now().toUtc()) ?? NoteRecord(doc: saved, updatedAt: now().toUtc()));
-        if (enqueue) await recorder.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: documentPayload(merged), baseRevision: merged.revision);
+        // Bản gốc của lần gửi sau là bản MÁY CHỦ vừa thấy (nguyên văn), để lần xung đột sau gộp ba bên đúng.
+        if (enqueue) await recorder.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: documentPayload(merged), baseRevision: merged.revision, baseDoc: _remoteMap(c.op));
       });
+
+  Map<String, Object?>? _remoteMap(OutboxOp op) {
+    try {
+      final d = jsonDecode(op.remote ?? '');
+      return d is Map<String, Object?> ? d : null;
+    } catch (_) {
+      return null;
+    }
+  }
 }

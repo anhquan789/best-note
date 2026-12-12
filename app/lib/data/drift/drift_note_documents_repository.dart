@@ -1,4 +1,8 @@
+import 'dart:convert';
+
+import '../errors/err_code.dart';
 import '../db/app_database.dart';
+import 'attachment_cleanup.dart';
 import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
@@ -8,17 +12,20 @@ import '../repositories/note_documents_repository.dart';
 
 /// Nội dung ghi chú lưu trong Drift. Giờ qua [now], người thao tác qua [actorId], id mới qua [newId] (không gọi đồng hồ/ngẫu nhiên trực tiếp).
 class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
-  DriftNoteDocumentsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox});
+  DriftNoteDocumentsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox, this.removeFiles});
   final AppDatabase db;
   final DateTime Function() now;
   final String Function() actorId;
   final String Function() newId;
   final OutboxRecorder? outbox;
 
+  /// Xóa tệp đính kèm cục bộ khi bỏ ghi chú (null = không xóa tệp).
+  final LocalFileRemover? removeFiles;
+
   @override
   Future<NoteDocument> load(String id) async {
     final rec = await db.notes.byId(id);
-    if (rec == null) throw const DocumentException('Không tìm thấy ghi chú (có thể đã bị xóa).');
+    if (rec == null) throw DocumentException(ErrCode.noteNotFoundDeleted.msg);
     return rec.doc;
   }
 
@@ -38,27 +45,38 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
   @override
   Future<NoteDocument> save(NoteDocument doc) => db.transaction(() async {
         final cur = await db.notes.byId(doc.id);
-        if (cur == null) throw const DocumentException('Không tìm thấy ghi chú (có thể đã bị xóa ở nơi khác).');
+        if (cur == null) throw DocumentException(ErrCode.noteNotFoundElsewhere.msg);
         if (cur.doc.revision != doc.revision) throw DocumentException.conflict(cur.doc);
         final saved = doc.copyWith(revision: cur.doc.revision + 1);
         await db.notes.upsert(cur.copyWith(doc: saved, updatedAt: now().toUtc()));
-        await outbox?.record(entity: 'note', entityId: saved.id, kind: OutboxKind.update, payload: documentPayload(saved), baseRevision: doc.revision);
+        // Bản gốc chung để gộp ba bên: bản ngay trước lần sửa chưa đồng bộ đầu tiên (sửa tiếp thì giữ bản gốc đã lưu ở thao tác chờ trước đó).
+        Map<String, Object?>? base;
+        if (outbox != null) {
+          final prior = await db.outbox.pendingBaseDoc('note', saved.id);
+          base = prior == null ? documentPayload(cur.doc) : jsonDecode(prior) as Map<String, Object?>;
+        }
+        await outbox?.record(entity: 'note', entityId: saved.id, kind: OutboxKind.update, payload: documentPayload(saved), baseRevision: doc.revision, baseDoc: base);
         return saved;
       });
 
   /// Bỏ ghi chú. Máy chủ chưa biết ghi chú (thao tác tạo chưa gửi) thì chỉ hủy hàng đợi của nó; đã gửi rồi thì xếp thao tác xóa.
   @override
-  Future<void> discard(String id) => db.transaction(() async {
-        final cur = await db.notes.byId(id);
-        if (cur == null) return;
-        final rec = outbox;
-        if (rec != null) {
-          if (await db.outbox.hasUnsentCreate('note', id)) {
-            await db.outbox.removeForEntity('note', id);
-          } else {
-            await rec.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
-          }
+  Future<void> discard(String id) async {
+    final paths = await db.transaction(() async {
+      final cur = await db.notes.byId(id);
+      if (cur == null) return const <String>[];
+      final files = await AttachmentCleanup(db, outbox).dropForNote(id);
+      final rec = outbox;
+      if (rec != null) {
+        if (await db.outbox.hasUnsentCreate('note', id)) {
+          await db.outbox.removeForEntity('note', id);
+        } else {
+          await rec.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
         }
-        await db.notes.purge(id);
-      });
+      }
+      await db.notes.purge(id);
+      return files;
+    });
+    await AttachmentCleanup.removeAfterCommit(removeFiles, paths);
+  }
 }

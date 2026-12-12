@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,6 +13,7 @@ import '../../data/models/note_template.dart';
 import '../../data/providers/templates_providers.dart';
 import '../../data/repositories/templates_repository.dart';
 import '../../core/theme/app_motion.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-NOTE-TEMPLATES — duyệt mẫu bằng cách vuốt ngang, dùng mẫu, lưu mẫu của team, đổi tên, xóa (có Hoàn tác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (dùng mẫu đã tải), chỉ xem.
@@ -44,7 +46,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
       await op();
       return true;
     } on TemplateException catch (e) {
-      if (mounted) _toast(e.message);
+      if (mounted) _toast(context.l10n.errMsg(e.message));
       return false;
     }
   }
@@ -75,16 +77,18 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
 
     Future<void> save() async {
       if (cur == null) return;
-      final name = await _askName('Lưu thành mẫu', 'Ví dụ: Họp 1-1 với khách', list, note: 'Mẫu mới lấy nội dung của mẫu “${cur.name}” và dùng chung cho cả không gian làm việc.');
+      final l10n = context.l10n;
+      final name = await _askName(l10n.tplSaveAs, l10n.tplNameHint, list, note: l10n.tplSaveNote(cur.name));
       if (name == null || !mounted) return;
       if (await _run(() => notifier.create(name, cur.blocks)) && mounted) {
-        _toast('Đã lưu mẫu “${name.trim()}”');
+        _toast(l10n.tplSaved(name.trim()));
         final n = ref.read(templatesProvider).asData?.value.length ?? 1;
         _go(n - 1);
       }
     }
 
     Future<void> menu(NoteTemplate tp) async {
+      final l10n = context.l10n;
       final choice = await showModalBottomSheet<String>(
         context: context,
         useRootNavigator: true,
@@ -94,14 +98,14 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
       );
       if (choice == null || !mounted) return;
       if (choice == 'rename') {
-        final name = await _askName('Đổi tên mẫu', tp.name, list, editing: tp);
-        if (name != null && mounted && await _run(() => notifier.rename(tp.id, name)) && mounted) _toast('Đã đổi tên mẫu');
+        final name = await _askName(l10n.tplRenameTitle, tp.name, list, editing: tp);
+        if (name != null && mounted && await _run(() => notifier.rename(tp.id, name)) && mounted) _toast(l10n.tplRenamed);
       } else {
         ({NoteTemplate template, int index})? removed;
         final ok = await _run(() async => removed = await notifier.delete(tp.id));
         if (ok && mounted && removed != null) {
           final r = removed!;
-          _toast('Đã xóa mẫu “${r.template.name}”', action: SnackBarAction(label: 'Hoàn tác', onPressed: () => _run(() => notifier.undoDelete(r.template, r.index))));
+          _toast(l10n.tplDeleted(r.template.name), action: SnackBarAction(label: l10n.noteActUndo, onPressed: () => _run(() => notifier.undoDelete(r.template, r.index))));
         }
       }
     }
@@ -111,33 +115,33 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
       loading: () => const NotesSkeleton(),
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: 'Chưa tải được mẫu',
-        text: e is TemplateException ? e.message : 'Thử lại khi có mạng.',
-        actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(templatesProvider))],
+        title: context.l10n.tplLoadError,
+        text: e is TemplateException ? context.l10n.errMsg(e.message) : context.l10n.tplLoadErrorText,
+        actions: [PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(templatesProvider))],
       ),
       data: (_) => list.isEmpty
-          ? const StateBlock(
+          ? StateBlock(
               art: ToneArt(icon: 'template', tone: NoteTone.neutral),
-              title: 'Chưa có mẫu nào',
-              text: 'Lưu một ghi chú hay dùng thành mẫu để cả không gian làm việc dùng lại.',
+              title: context.l10n.tplEmptyTitle,
+              text: context.l10n.tplEmptyText,
             )
           : Column(children: [
-              Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 12), child: Text('Vuốt ngang để xem trước. Mẫu sinh ra ghi chú mới, bạn sửa tự do.', style: ts(t.ink2, 14, h: 1.5))),
+              Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s3), child: Text(context.l10n.tplHint, style: ts(t.ink2, AppTokens.tSm, h: 1.5))),
               SizedBox(
-                height: 360,
+                height: AppTokens.d360,
                 child: PageView.builder(
                   controller: _pages,
                   itemCount: list.length,
                   onPageChanged: (i) => setState(() => _cur = i),
                   itemBuilder: (_, i) => Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s1h),
                     child: _TemplateCard(template: list[i], active: i == _cur, canEdit: canEdit, onMenu: () => menu(list[i])),
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppTokens.s2),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                _IconBtn(icon: 'chevron_l', label: 'Mẫu trước', onTap: _cur > 0 ? () => _go(_cur - 1) : null),
+                _IconBtn(icon: 'chevron_l', label: context.l10n.tplPrev, onTap: _cur > 0 ? () => _go(_cur - 1) : null),
                 Wrap(children: [
                   for (var i = 0; i < list.length; i++)
                     Semantics(
@@ -146,11 +150,11 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () => _go(i),
-                        child: SizedBox(width: 24, height: AppTokens.touch, child: Center(child: AnimatedContainer(duration: context.motion.base, curve: AppMotion.standard, width: i == _cur ? 20 : 8, height: 8, decoration: BoxDecoration(color: i == _cur ? t.primary : t.surface3, borderRadius: BorderRadius.circular(4))))),
+                        child: SizedBox(width: AppTokens.s6, height: AppTokens.touch, child: Center(child: AnimatedContainer(duration: context.motion.base, curve: AppMotion.standard, width: i == _cur ? 20 : 8, height: 8, decoration: BoxDecoration(color: i == _cur ? t.primary : t.surface3, borderRadius: BorderRadius.circular(AppTokens.d4))))),
                       ),
                     ),
                 ]),
-                _IconBtn(icon: 'chevron_r', label: 'Mẫu sau', onTap: _cur < list.length - 1 ? () => _go(_cur + 1) : null),
+                _IconBtn(icon: 'chevron_r', label: context.l10n.tplNext, onTap: _cur < list.length - 1 ? () => _go(_cur + 1) : null),
               ]),
             ]),
     );
@@ -161,41 +165,41 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
         bottom: false,
         child: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s1, AppTokens.s1),
             child: Row(children: [
-              _IconBtn(icon: 'arrow_left', label: 'Quay lại', onTap: () => context.canPop() ? context.pop() : context.go('/notes/new')),
-              Expanded(child: Text('Mẫu ghi chú', style: ts(t.ink, 17, w: FontWeight.w700))),
-              if (canEdit && cur != null) _IconBtn(icon: 'plus', label: 'Lưu thành mẫu', onTap: save),
+              _IconBtn(icon: 'arrow_left', label: context.l10n.pinnedBack, onTap: () => context.canPop() ? context.pop() : context.go('/notes/new')),
+              Expanded(child: Text(context.l10n.tplTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
+              if (canEdit && cur != null) _IconBtn(icon: 'plus', label: context.l10n.tplSaveAs, onTap: save),
             ]),
           ),
           if (offline)
             Container(
-              margin: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, 0),
+              padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 AppIcon.sm('cloud_off', color: t.warn),
-                const SizedBox(width: 8),
-                Expanded(child: Text('Ngoại tuyến — dùng được các mẫu đã tải', style: ts(t.warn, 14, w: FontWeight.w600, h: 1.4))),
+                const SizedBox(width: AppTokens.s2),
+                Expanded(child: Text(context.l10n.tplOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
               ]),
             ),
           Expanded(child: SingleChildScrollView(child: body)),
           if (cur != null)
             Container(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+              padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3),
               decoration: BoxDecoration(color: t.bg, border: Border(top: BorderSide(color: t.line))),
               child: SafeArea(
                 top: false,
                 child: Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(cur.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700)),
-                      Text(cur.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, 12, h: 1.4)),
+                      Text(cur.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                      Text(cur.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
                     ]),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppTokens.s3),
                   PillButton(
-                    label: 'Dùng mẫu này',
+                    label: context.l10n.tplUse,
                     expand: false,
                     onTap: canEdit ? () => context.pushReplacement(Uri(path: '/notes/editor', queryParameters: {'start': 'template', 'tpl': cur.id}).toString()) : null,
                   ),
@@ -244,22 +248,22 @@ class _TemplateCard extends StatelessWidget {
       scale: active ? 1 : .95,
       duration: context.motion.base,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppTokens.s4),
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rXl), border: Border.all(color: active ? t.primary : t.line, width: active ? 1.5 : 1), boxShadow: active ? t.elev2 : t.elev1),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Container(width: 36, height: 36, alignment: Alignment.center, decoration: BoxDecoration(color: palette[template.colorIndex % palette.length], shape: BoxShape.circle), child: AppIcon.sm(template.icon, color: t.onColor)),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(template.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700)),
-                Text(template.custom ? 'Mẫu của team' : 'Mẫu có sẵn', style: ts(t.ink3, 12)),
+                Text(template.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                Text(template.custom ? context.l10n.tplTeam : context.l10n.tplBuiltin, style: ts(t.ink3, AppTokens.tXs)),
               ]),
             ),
             if (template.custom && canEdit)
               Semantics(
                 button: true,
-                label: 'Thao tác mẫu ${template.name}',
+                label: context.l10n.tplActions(template.name),
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: onMenu,
@@ -267,12 +271,12 @@ class _TemplateCard extends StatelessWidget {
                 ),
               ),
           ]),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           Expanded(
             child: ClipRect(
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(AppTokens.s3),
                 decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
                 child: SingleChildScrollView(
                   physics: const NeverScrollableScrollPhysics(),
@@ -296,18 +300,18 @@ class _Block extends StatelessWidget {
     final t = context.tokens;
     switch (block.kind) {
       case TemplateBlockKind.title:
-        return Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(block.text, style: ts(t.ink, 16, w: FontWeight.w800, h: 1.3)));
+        return Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: Text(block.text, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800, h: 1.3)));
       case TemplateBlockKind.heading:
-        return Padding(padding: const EdgeInsets.only(top: 8, bottom: 2), child: Text(block.text, style: ts(t.primary, 12, w: FontWeight.w700, ls: .3)));
+        return Padding(padding: const EdgeInsets.only(top: AppTokens.s2, bottom: AppTokens.sHalf), child: Text(block.text, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, ls: .3)));
       case TemplateBlockKind.paragraph:
-        return Text(block.text, style: ts(t.ink2, 14, h: 1.4));
+        return Text(block.text, style: ts(t.ink2, AppTokens.tSm, h: 1.4));
       case TemplateBlockKind.task:
         return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
+          padding: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 16, height: 16, margin: const EdgeInsets.only(top: 2), decoration: BoxDecoration(border: Border.all(color: t.ink3, width: 1.5), borderRadius: BorderRadius.circular(4))),
-            const SizedBox(width: 8),
-            Expanded(child: Text(block.text, style: ts(t.ink2, 14, h: 1.4))),
+            Container(width: 16, height: 16, margin: const EdgeInsets.only(top: AppTokens.sHalf), decoration: BoxDecoration(border: Border.all(color: t.ink3, width: 1.5), borderRadius: BorderRadius.circular(AppTokens.d4))),
+            const SizedBox(width: AppTokens.s2),
+            Expanded(child: Text(block.text, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
           ]),
         );
     }
@@ -329,20 +333,20 @@ class _MenuSheet extends StatelessWidget {
             onTap: () => Navigator.of(context).pop(id),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
-              child: Row(children: [AppIcon(icon, color: danger ? t.danger : t.ink), const SizedBox(width: 16), Expanded(child: Text(label, style: ts(danger ? t.danger : t.ink, 16, w: FontWeight.w600)))]),
+              child: Row(children: [AppIcon(icon, color: danger ? t.danger : t.ink), const SizedBox(width: AppTokens.s4), Expanded(child: Text(label, style: ts(danger ? t.danger : t.ink, AppTokens.tBody, w: FontWeight.w600)))]),
             ),
           ),
         );
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s3),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
-          const SizedBox(height: 12),
-          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 17, w: FontWeight.w800)),
-          const SizedBox(height: 8),
-          item('rename', 'edit', 'Đổi tên'),
-          item('delete', 'trash', 'Xóa mẫu', danger: true),
+          Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+          const SizedBox(height: AppTokens.s3),
+          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
+          const SizedBox(height: AppTokens.s2),
+          item('rename', 'edit', context.l10n.tplRename),
+          item('delete', 'trash', context.l10n.tplDelete, danger: true),
         ]),
       ),
     );
@@ -389,28 +393,28 @@ class _NameSheetState extends State<_NameSheet> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(2)))),
-            const SizedBox(height: 12),
-            Text(widget.title, style: ts(t.ink, 22, w: FontWeight.w800)),
-            const SizedBox(height: 16),
-            Text('Tên mẫu', style: ts(t.ink2, 14, w: FontWeight.w700)),
-            const SizedBox(height: 8),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
+            const SizedBox(height: AppTokens.s3),
+            Text(widget.title, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
+            const SizedBox(height: AppTokens.s4),
+            Text(context.l10n.tplNameLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+            const SizedBox(height: AppTokens.s2),
             Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               alignment: Alignment.centerLeft,
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: 1.5)),
-              child: TextField(controller: _ctrl, autofocus: true, onChanged: (_) => setState(() {}), onSubmitted: (_) => _save(), style: ts(t.ink, 16), decoration: InputDecoration.collapsed(hintText: widget.hint, hintStyle: ts(t.ink3, 16))),
+              child: TextField(controller: _ctrl, autofocus: true, onChanged: (_) => setState(() {}), onSubmitted: (_) => _save(), style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: widget.hint, hintStyle: ts(t.ink3, AppTokens.tBody))),
             ),
-            if (err != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(err, style: ts(t.danger, 12))),
-            if (widget.note != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(widget.note!, style: ts(t.ink3, 14, h: 1.5))),
-            const SizedBox(height: 20),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errMsg(err), style: ts(t.danger, AppTokens.tXs))),
+            if (widget.note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(widget.note!, style: ts(t.ink3, AppTokens.tSm, h: 1.5))),
+            const SizedBox(height: AppTokens.s5),
             Row(children: [
-              Expanded(child: PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(context).pop())),
-              const SizedBox(width: 8),
-              Expanded(child: PillButton(label: 'Lưu mẫu', onTap: _save)),
+              Expanded(child: PillButton(label: context.l10n.noteViewsCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop())),
+              const SizedBox(width: AppTokens.s2),
+              Expanded(child: PillButton(label: context.l10n.tplSave, onTap: _save)),
             ]),
           ]),
         ),

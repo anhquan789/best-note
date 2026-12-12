@@ -1,3 +1,4 @@
+import '../errors/err_code.dart';
 import '../models/day_task.dart';
 
 /// Việc có hạn của không gian hiện tại. M4: bản thật đọc `workspaces/{wid}/tasks` qua Drift (offline-first).
@@ -18,7 +19,7 @@ class TaskException implements Exception {
   const TaskException(this.message) : remote = null;
 
   /// Việc đã được sửa ở nơi khác; [remote] là bản mới nhất.
-  const TaskException.conflict(DayTask this.remote) : message = 'Việc đã được sửa ở nơi khác';
+  TaskException.conflict(DayTask this.remote) : message = ErrCode.taskEditedElsewhere.msg;
   final String message;
   final DayTask? remote;
 

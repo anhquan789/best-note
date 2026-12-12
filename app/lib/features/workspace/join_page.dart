@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
+import '../../l10n/role_l10n.dart';
 import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -41,11 +44,11 @@ class JoinPage extends ConsumerWidget {
         onClose: toList,
         body: StateBlock(
           art: const ToneArt(icon: 'cloud_off', tone: NoteTone.warn),
-          title: 'Không tải được lời mời',
-          text: e is WorkspaceException ? e.message : 'Đã có lỗi xảy ra. Thử lại sau.',
+          title: context.l10n.wsfInviteLoadFail,
+          text: e is WorkspaceException ? context.l10n.errMsg(e.message) : context.l10n.wsfGenericError,
           actions: [
-            PillButton(label: 'Thử lại', onTap: () => ref.invalidate(inviteProvider(token))),
-            PillButton(label: 'Về danh sách của tôi', kind: BtnKind.text, onTap: toList),
+            PillButton(label: context.l10n.wsfRetry, onTap: () => ref.invalidate(inviteProvider(token))),
+            PillButton(label: context.l10n.wsfBackToMyList, kind: BtnKind.text, onTap: toList),
           ],
         ),
       ),
@@ -81,11 +84,11 @@ class JoinShell extends StatelessWidget {
       backgroundColor: t.bg,
       body: SafeArea(
         child: Column(children: [
-          WsAppBar(title: 'Lời mời tham gia', icon: 'x', onBack: onClose ?? () {}),
-          if (offline) const Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, 0), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: 'Cần có mạng để tham gia')),
+          WsAppBar(title: context.l10n.wsfJoinTitle, icon: 'x', onBack: onClose ?? () {}),
+          if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.wsfJoinNeedNet)),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppTokens.s4),
               child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: body)),
             ),
           ),
@@ -101,28 +104,28 @@ class JoinSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    Widget bar(double w, double h) => Container(width: w, height: h, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(8)));
+    Widget bar(double w, double h) => Container(width: w, height: h, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rSm)));
     return Semantics(
-      label: 'Đang tải lời mời',
+      label: context.l10n.wsfInviteLoading,
       child: Column(children: [
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppTokens.s5),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rXl)),
           child: Column(children: [
-            Container(width: 84, height: 84, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(25))),
-            const SizedBox(height: 12),
+            Container(width: 84, height: 84, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.d25))),
+            const SizedBox(height: AppTokens.s3),
             bar(180, 24),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppTokens.s3),
             bar(140, 16),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppTokens.s6),
             bar(double.infinity, 16),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             bar(double.infinity, 16),
           ]),
         ),
-        const SizedBox(height: 24),
-        Container(height: 64, decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(32))),
+        const SizedBox(height: AppTokens.s6),
+        Container(height: 64, decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.d32))),
       ]),
     );
   }
@@ -164,7 +167,7 @@ class _JoinViewState extends State<JoinView> {
       await widget.onJoin();
       if (mounted) setState(() => _joined = true);
     } on WorkspaceException catch (e) {
-      if (mounted) setState(() => _failure = e.message);
+      if (mounted) setState(() => _failure = context.l10n.errMsg(e.message));
     } finally {
       if (mounted) setState(() => _joining = false);
     }
@@ -187,10 +190,10 @@ class _JoinViewState extends State<JoinView> {
     return JoinShell(offline: widget.offline && inv.status == InviteStatus.valid, onClose: widget.onClose, body: _body(context));
   }
 
-  Widget _toList() => PillButton(label: 'Về danh sách của tôi', kind: BtnKind.text, onTap: widget.onClose);
+  Widget _toList() => PillButton(label: context.l10n.wsfBackToMyList, kind: BtnKind.text, onTap: widget.onClose);
 
   Widget _askButton(String label) => PillButton(
-        label: _asked ? 'Đã nhắn ${inv.inviterName}' : label,
+        label: _asked ? context.l10n.wsfAskedName(inv.inviterName) : label,
         leading: _asking ? null : (_asked ? 'check' : 'mail'),
         onTap: _asked || _asking ? null : _ask,
       );
@@ -201,37 +204,37 @@ class _JoinViewState extends State<JoinView> {
       case InviteStatus.notFound:
         return StateBlock(
           art: const ToneArt(icon: 'link', tone: NoteTone.neutral),
-          title: 'Không tìm thấy lời mời',
-          text: 'Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.',
+          title: context.l10n.wsfInviteNotFound,
+          text: context.l10n.wsfInviteNotFoundText,
           actions: [_toList()],
         );
       case InviteStatus.expired:
         return StateBlock(
           art: const ToneArt(icon: 'clock', tone: NoteTone.warn),
-          title: 'Liên kết đã hết hạn',
-          text: 'Liên kết mời này hết hạn cách đây 2 ngày. Hãy xin ${inv.inviterName} một liên kết mới.',
-          actions: [_askButton('Nhắn ${inv.inviterName} xin liên kết mới'), _toList()],
+          title: context.l10n.wsfInviteExpired,
+          text: context.l10n.wsfInviteExpiredText(inv.inviterName),
+          actions: [_askButton(context.l10n.wsfAskNewLink(inv.inviterName)), _toList()],
         );
       case InviteStatus.revoked:
         return StateBlock(
           art: const ToneArt(icon: 'lock', tone: NoteTone.danger),
-          title: 'Liên kết không còn hiệu lực',
-          text: 'Quản trị viên đã thu hồi liên kết này. Bạn chưa thể tham gia bằng nó.',
-          actions: [_askButton('Nhắn ${inv.inviterName} xin lời mời mới'), _toList()],
+          title: context.l10n.wsfInviteRevoked,
+          text: context.l10n.wsfInviteRevokedText,
+          actions: [_askButton(context.l10n.wsfAskNewInvite(inv.inviterName)), _toList()],
         );
       case InviteStatus.alreadyMember:
         return StateBlock(
           art: WorkspaceTile(name: inv.workspaceName, colorIndex: inv.colorIndex, size: 96),
-          title: 'Bạn đã ở trong ${inv.workspaceName}',
-          text: 'Vai trò hiện tại của bạn: ${inv.role.label}. Không cần dùng lời mời này nữa.',
-          actions: [PillButton(label: 'Mở ghi chú', leading: 'notes', onTap: widget.onOpenNotes)],
+          title: context.l10n.wsfAlreadyMember(inv.workspaceName),
+          text: context.l10n.wsfAlreadyMemberText(context.l10n.roleName(inv.role)),
+          actions: [PillButton(label: context.l10n.wsfOpenNotes, leading: 'notes', onTap: widget.onOpenNotes)],
         );
       case InviteStatus.wrongAccount:
         return StateBlock(
           art: const ToneArt(icon: 'user', tone: NoteTone.warn),
-          title: 'Lời mời này dành cho tài khoản khác',
-          text: 'Lời mời gửi tới ${inv.sentTo}, còn bạn đang đăng nhập bằng ${inv.currentEmail}. Hãy đăng nhập đúng tài khoản.',
-          actions: [PillButton(label: 'Đổi tài khoản', leading: 'login', onTap: widget.onLogin), _toList()],
+          title: context.l10n.wsfWrongAccount,
+          text: context.l10n.wsfWrongAccountText(inv.sentTo, inv.currentEmail),
+          actions: [PillButton(label: context.l10n.wsfSwitchAccount, leading: 'login', onTap: widget.onLogin), _toList()],
         );
       case InviteStatus.valid:
       case InviteStatus.needLogin:
@@ -240,22 +243,22 @@ class _JoinViewState extends State<JoinView> {
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (needLogin) _flow(t),
           _Ticket(invite: inv),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppTokens.s6),
           if (needLogin) ...[
-            PillButton(label: 'Tiếp tục với Google', onTap: widget.onLogin),
-            const SizedBox(height: 12),
-            PillButton(label: 'Tiếp tục với Apple', kind: BtnKind.outline, onTap: widget.onLogin),
-            const SizedBox(height: 12),
-            Text('Đăng nhập xong, bạn quay lại đúng lời mời này.', textAlign: TextAlign.center, style: ts(t.ink3, 14)),
+            PillButton(label: context.l10n.wsfContinueGoogle, onTap: widget.onLogin),
+            const SizedBox(height: AppTokens.s3),
+            PillButton(label: context.l10n.wsfContinueApple, kind: BtnKind.outline, onTap: widget.onLogin),
+            const SizedBox(height: AppTokens.s3),
+            Text(context.l10n.wsfAfterLogin, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)),
           ] else ...[
-            if (_failure != null) ...[NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!), const SizedBox(height: 12)],
+            if (_failure != null) ...[NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!), const SizedBox(height: AppTokens.s3)],
             SlideToJoin(
-              label: widget.offline ? 'Cần có mạng để tham gia' : 'Trượt để tham gia ${inv.workspaceName}',
+              label: widget.offline ? context.l10n.wsfJoinNeedNet : context.l10n.wsfSlideToJoinName(inv.workspaceName),
               enabled: !widget.offline && !_joining,
               onComplete: _join,
             ),
-            const SizedBox(height: 8),
-            Text('Có thể chạm vào nút tròn thay vì trượt.', textAlign: TextAlign.center, style: ts(t.ink3, 12)),
+            const SizedBox(height: AppTokens.s2),
+            Text(context.l10n.wsfSlideAltHint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs)),
           ],
         ]);
     }
@@ -263,14 +266,14 @@ class _JoinViewState extends State<JoinView> {
 
   Widget _flow(AppTokens t) {
     Widget chip(String s, bool on) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(999)),
-          child: Text(s, style: ts(on ? t.primary : t.ink3, 12, w: FontWeight.w700)),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.s1),
+          decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+          child: Text(s, style: ts(on ? t.primary : t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         );
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: AppTokens.s4),
       child: Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 8, children: [
-        chip('1 · Đăng nhập', true),
+        chip(context.l10n.wsfStepSignIn, true),
         AppIcon.sm('chevron_r', color: t.ink3),
         chip('2 · Tham gia', false),
       ]),
@@ -279,9 +282,9 @@ class _JoinViewState extends State<JoinView> {
 
   Widget _success(AppTokens t) => StateBlock(
         art: const ToneArt(icon: 'check', tone: NoteTone.ok, size: 112),
-        title: 'Chào mừng đến ${inv.workspaceName}!',
-        text: 'Bạn là ${inv.role.label}. ${inv.inviterName} đã được báo là bạn vào.',
-        actions: [PillButton(label: 'Mở ghi chú', leading: 'notes', onTap: widget.onOpenNotes)],
+        title: context.l10n.wsfWelcomeTo(inv.workspaceName),
+        text: context.l10n.wsfJoinedText(context.l10n.roleName(inv.role), inv.inviterName),
+        actions: [PillButton(label: context.l10n.wsfOpenNotes, leading: 'notes', onTap: widget.onOpenNotes)],
       );
 }
 
@@ -293,54 +296,54 @@ class _Ticket extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final (yes, no) = invite.role.abilities;
+    final (yes, no) = context.l10n.roleAbilities(invite.role);
     return Container(
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppTokens.rXl), boxShadow: t.elev2),
       child: Column(children: [
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppTokens.s5),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTokens.rXl)),
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [t.primarySoft, t.surface], stops: const [0, .9]),
           ),
           child: Column(children: [
             WorkspaceTile(name: invite.workspaceName, colorIndex: invite.colorIndex, size: 84),
-            const SizedBox(height: 12),
-            Text(invite.workspaceName, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
-            const SizedBox(height: 12),
-            Text('${invite.inviterName} đã mời bạn', textAlign: TextAlign.center, style: ts(t.ink2, 14)),
-            const SizedBox(height: 8),
-            Text('${invite.memberCount} thành viên', style: ts(t.ink3, 12)),
+            const SizedBox(height: AppTokens.s3),
+            Text(invite.workspaceName, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
+            const SizedBox(height: AppTokens.s3),
+            Text(context.l10n.wsfInvitedYou(invite.inviterName), textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm)),
+            const SizedBox(height: AppTokens.s2),
+            Text(context.l10n.wsfMemberCount(invite.memberCount), style: ts(t.ink3, AppTokens.tXs)),
           ]),
         ),
         Container(
           height: 20,
           color: t.surface,
           child: Row(children: [
-            Container(width: 10, height: 20, decoration: BoxDecoration(color: t.bg, borderRadius: const BorderRadius.horizontal(right: Radius.circular(10)))),
+            Container(width: 10, height: 20, decoration: BoxDecoration(color: t.bg, borderRadius: const BorderRadius.horizontal(right: Radius.circular(AppTokens.d10)))),
             Expanded(child: LayoutBuilder(builder: (_, c) => Row(children: [for (var i = 0; i < (c.maxWidth / 10).floor(); i++) Expanded(child: Center(child: Container(height: 2, width: 5, color: t.line)))]))),
-            Container(width: 10, height: 20, decoration: BoxDecoration(color: t.bg, borderRadius: const BorderRadius.horizontal(left: Radius.circular(10)))),
+            Container(width: 10, height: 20, decoration: BoxDecoration(color: t.bg, borderRadius: const BorderRadius.horizontal(left: Radius.circular(AppTokens.d10)))),
           ]),
         ),
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppTokens.s5),
           decoration: BoxDecoration(color: t.surface, borderRadius: const BorderRadius.vertical(bottom: Radius.circular(AppTokens.rXl))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('BẠN SẼ THAM GIA VỚI VAI TRÒ', style: ts(t.ink3, 12, w: FontWeight.w700, ls: .7)),
-            const SizedBox(height: 8),
-            Text(invite.role.label, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
-            const SizedBox(height: 8),
-            Text(invite.role.description, style: ts(t.ink2, 14)),
-            const SizedBox(height: 8),
+            Text(context.l10n.wsfJoinAsRole, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .7)),
+            const SizedBox(height: AppTokens.s2),
+            Text(context.l10n.roleName(invite.role), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
+            const SizedBox(height: AppTokens.s2),
+            Text(context.l10n.roleDescription(invite.role), style: ts(t.ink2, AppTokens.tSm)),
+            const SizedBox(height: AppTokens.s2),
             for (final s in yes) _pt(t, 'check', s, t.success, t.ink),
             for (final s in no) _pt(t, 'lock', s, t.ink3, t.ink3),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppTokens.s2),
             Row(children: [
               AppIcon.sm('clock', color: t.ink3),
-              const SizedBox(width: 6),
-              Expanded(child: Text('Liên kết còn hiệu lực 6 ngày', style: ts(t.ink3, 12))),
+              const SizedBox(width: AppTokens.s1h),
+              Expanded(child: Text(context.l10n.wsfLinkValid6, style: ts(t.ink3, AppTokens.tXs))),
             ]),
           ]),
         ),
@@ -349,11 +352,11 @@ class _Ticket extends StatelessWidget {
   }
 
   Widget _pt(AppTokens t, String icon, String s, Color ic, Color tx) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(padding: const EdgeInsets.only(top: 1), child: AppIcon.sm(icon, color: ic)),
-          const SizedBox(width: 8),
-          Expanded(child: Text(s, style: ts(tx, 14))),
+          Padding(padding: const EdgeInsets.only(top: AppTokens.dPx), child: AppIcon.sm(icon, color: ic)),
+          const SizedBox(width: AppTokens.s2),
+          Expanded(child: Text(s, style: ts(tx, AppTokens.tSm))),
         ]),
       );
 }
@@ -396,17 +399,17 @@ class _SlideToJoinState extends State<SlideToJoin> {
         final max = c.maxWidth - _thumb - _pad * 2;
         return Container(
           height: 64,
-          decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(32)),
+          decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.d32)),
           clipBehavior: Clip.antiAlias,
           child: Stack(children: [
             Positioned(left: 0, top: 0, bottom: 0, width: _x + _thumb / 2 + _pad + 28, child: ColoredBox(color: t.primarySoft)),
             Positioned.fill(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 72),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.d72),
                 child: Center(
                   child: Opacity(
                     opacity: 1 - (_x / (max * .6)).clamp(0, 1),
-                    child: Text(widget.label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink2, 14, w: FontWeight.w700)),
+                    child: Text(widget.label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
                   ),
                 ),
               ),
@@ -419,7 +422,7 @@ class _SlideToJoinState extends State<SlideToJoin> {
               child: Semantics(
                 button: true,
                 enabled: widget.enabled,
-                label: 'Trượt hoặc chạm để tham gia',
+                label: context.l10n.wsfSlideOrTap,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: widget.enabled ? widget.onComplete : null,

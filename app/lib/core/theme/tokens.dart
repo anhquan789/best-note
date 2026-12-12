@@ -56,7 +56,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     primary: Color(0xFF0F766E),
     primaryInk: Color(0xFFFFFFFF),
     primarySoft: Color(0xFFD9F0EC),
-    accent: Color(0xFFF59E0B),
+    accent: Color(0xFFBF7B09),
     accentSoft: Color(0xFFFDEFD0),
     danger: Color(0xFFC62828),
     dangerSoft: Color(0xFFFBE3E1),
@@ -71,7 +71,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     onColor: Color(0xFFFFFFFF),
     eventColors: [
       Color(0xFF0F766E), Color(0xFF2563EB), Color(0xFF7C3AED), Color(0xFFDB2777),
-      Color(0xFFEA580C), Color(0xFFCA8A04), Color(0xFF16A34A), Color(0xFF475569),
+      Color(0xFFEA580C), Color(0xFFBA7F04), Color(0xFF159E48), Color(0xFF475569),
     ],
   );
 
@@ -110,6 +110,28 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double s1 = 4, s2 = 8, s3 = 12, s4 = 16, s5 = 20, s6 = 24, s8 = 32, s10 = 40;
   static const double rSm = 8, rMd = 12, rLg = 16, rXl = 24, rPill = 999, rGrab = 2;
   static const double touch = 48;
+
+  // Nửa bước và vùng chạm bổ sung (--s-half, --s1h, --s2h, --touch-min, --touch-lg).
+  static const double sHalf = 2, s1h = 6, s2h = 10;
+  static const double touchMin = 44, touchLg = 56;
+
+  /// Bề rộng thanh điều hướng bên (cửa sổ Medium/Expanded).
+  static const double navRail = 96;
+
+
+  // Kích thước lẻ nằm ngoài thang s*/r*/touch, giữ NGUYÊN giá trị đang dùng để không đổi giao diện (tên theo dp: d14 = 14dp).
+  // Dùng cho khoảng cách, bo góc và khung minh hoạ. Gom dần về thang chuẩn khi thiết kế cho phép (CSS: `--d14`).
+  static const double dPx = 1, d1p5 = 1.5, d3 = 3, d4 = 4, d5 = 5, d6 = 6, d7 = 7, d10 = 10, d14 = 14, d18 = 18, d20 = 20, d22 = 22, d25 = 25, d26 = 26, d28 = 28, d30 = 30, d32 = 32, d34 = 34, d36 = 36, d42 = 42, d46 = 46, d52 = 52, d60 = 60, d72 = 72, d80 = 80, d96 = 96, d104 = 104, d116 = 116, d124 = 124, d132 = 132, d176 = 176, d360 = 360;
+
+  // Độ dày viền (--stroke, --stroke-strong).
+  static const double stroke = 1, strokeStrong = 2;
+
+  // Cỡ chữ (--t-*, chưa nhân hệ số cỡ chữ: `ts()` lo việc đó).
+  static const double tNano = 9, tMicro = 11, tXs = 12, tCode = 12.5, tSm = 14, tBody = 16, tH = 17, tLg = 18, tXl = 20, tTitle = 22, tDisplay = 28,
+      tFine = 10, tCaption = 13, tLead = 15, tSubhead = 21, tHeading = 24, tHeadline = 26, tAvatarLg = 34, tStat = 40;
+  // tFine: số tuần/"+N" trong ô lịch tháng; tCaption/tLead: chữ phụ 13 và chữ dẫn 15 (nhãn bước, tiêu đề mục xóa tài khoản); tSubhead/tHeading/tHeadline: tiêu đề màn xóa tài khoản,
+  // hồ sơ, chi tiết sự kiện; tAvatarLg: chữ cái trong avatar hồ sơ; tStat: số lớn của hàng đợi đồng bộ.
+  // tNano: chữ cái đầu trong huy hiệu avatar nhỏ ở dòng ghi chú; tCode: chữ đơn cách (Menlo) của văn bản điều khoản/đồng ý.
 
   /// --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace (mã liên kết, mã mời).
   static const String fontMono = 'Menlo';

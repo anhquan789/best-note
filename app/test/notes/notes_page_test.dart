@@ -10,6 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 class _Offline extends OfflineNotifier {
   _Offline(this.v);
@@ -100,7 +103,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await pump(tester, scenario: 'loading');
     expect(skeleton, findsOneWidget);
-    expect(find.text('Đang hiện dữ liệu đã lưu trên máy…'), findsOneWidget);
+    expect(find.text(vi.connectivityFirstLaunchCaption), findsOneWidget, reason: 'chưa có dữ liệu đã lưu nên không nói "đang hiện dữ liệu đã lưu"');
     expect(find.text('Họp kế hoạch quý 4'), findsNothing);
     handle.dispose();
   });
@@ -134,6 +137,25 @@ void main() {
     expect(find.text('Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng'), findsOneWidget);
     expect(find.text('Ngoại tuyến'), findsOneWidget);
     expect(find.text('Đã đồng bộ'), findsNothing);
+    expect(find.byKey(const Key('connectivity-offline')), findsOneWidget, reason: 'dùng biểu ngữ kết nối dùng chung');
+    expect(find.byKey(const Key('connectivity-details')), findsOneWidget);
+  });
+
+  testWidgets('chạm tên không gian ở thanh trên mở bảng chuyển nhanh', (tester) async {
+    await pump(tester);
+    await tester.tap(find.byKey(const Key('workspace-chip')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text(vi.wsAdminSwitcherTitle), findsOneWidget);
+    expect(find.byKey(const Key('ws-w2')), findsOneWidget);
+  });
+
+  testWidgets('chưa có dữ liệu (đang tải lần đầu): khung chờ, chờ lâu thì giải thích lần đầu mở', (tester) async {
+    await pump(tester, scenario: 'loading');
+    expect(skeleton, findsWidgets);
+    expect(find.byKey(const Key('first-launch-note')), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byKey(const Key('first-launch-note')), findsOneWidget);
   });
 
   testWidgets('vùng chạm các nút ≥ 44dp ở mọi trạng thái', (tester) async {

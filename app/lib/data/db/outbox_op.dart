@@ -20,6 +20,7 @@ class OutboxOp {
     this.nextAttemptAt,
     this.lastError,
     this.remote,
+    this.baseDoc,
   });
   final String opId, entity, entityId, payload;
   final OutboxKind kind;
@@ -34,6 +35,9 @@ class OutboxOp {
 
   /// Bản của máy chủ khi xung đột (JSON).
   final String? remote;
+
+  /// Bản gốc chung của ghi chú (JSON) để gộp ba bên; null ở thao tác cũ hoặc không phải ghi chú (rơi về gộp hai bên).
+  final String? baseDoc;
 }
 
 class OutboxCounts {

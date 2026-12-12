@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import '../../core/models/workspace_role.dart';
 import '../models/member.dart';
 import '../repositories/members_repository.dart';
@@ -20,7 +21,7 @@ class FakeMembersRepository implements MembersRepository {
   Future<List<Member>> load() async {
     if (scenario == FakeMembersScenario.loading) return Completer<List<Member>>().future;
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    if (scenario == FakeMembersScenario.error) throw const MemberException('Chưa tải được danh sách thành viên. Thử lại khi có mạng.');
+    if (scenario == FakeMembersScenario.error) throw MemberException(ErrCode.membersLoadFail.msg);
     return _items ??= [
       const Member(id: 'u1', name: 'Quân Phạm', initial: 'Q', colorIndex: 0, email: 'quan@example.com', role: WorkspaceRole.owner, online: true),
       if (scenario != FakeMembersScenario.empty) ...const [
@@ -47,9 +48,17 @@ class FakeMembersRepository implements MembersRepository {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     final items = _items ?? await load();
     final cur = items.where((m) => m.id == id).firstOrNull;
-    if (cur == null) throw const MemberException('Thành viên này không còn trong không gian làm việc');
+    if (cur == null) throw MemberException(ErrCode.memberGone.msg);
     if (cur.role != expected) throw MemberException.conflict(cur);
     _items = [for (final m in items) m.id == id ? m.copyWith(role: to) : m];
+  }
+
+  @override
+  Future<void> remove(String id) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    final items = _items ?? await load();
+    if (!items.any((m) => m.id == id)) throw MemberException(ErrCode.memberGone.msg);
+    _items = [for (final m in items) if (m.id != id) m];
   }
 
   /// Giả lập người khác đổi vai trò ở nơi khác (dùng trong test và để thử xung đột).

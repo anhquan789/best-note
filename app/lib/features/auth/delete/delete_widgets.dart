@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,18 +22,18 @@ class DeleteScaffold extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(
-              height: 56,
+              height: AppTokens.touchLg,
               child: Row(children: [
                 Semantics(
                   button: true,
-                  label: 'Quay lại',
+                  label: context.l10n.authAuthBack,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => context.canPop() ? context.pop() : context.go('/settings/profile'),
-                    child: SizedBox(width: 56, height: 56, child: Center(child: AppIcon('arrow_left', color: t.ink))),
+                    child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                   ),
                 ),
-                Text(title, style: ts(t.ink, 17, w: FontWeight.w800)),
+                Expanded(child: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800))),
               ]),
             ),
             Expanded(child: body),
@@ -59,7 +60,7 @@ class IconTile extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppTokens.rMd),
           border: ring == null ? null : Border.all(color: ring!, width: 2),
         ),
         child: AppIcon(icon, color: fg),

@@ -1,3 +1,4 @@
+import '../errors/err_code.dart';
 import '../db/outbox_op.dart';
 
 /// Kết quả một lần đẩy thao tác lên máy chủ.
@@ -26,8 +27,11 @@ class PushRejected extends PushResult {
 
 /// Mất mạng, hết thời gian, hoặc máy chủ chưa sẵn sàng: thử lại sau.
 class RemoteUnavailable implements Exception {
-  const RemoteUnavailable([this.message = 'Không kết nối được máy chủ']);
-  final String message;
+  const RemoteUnavailable([this._message]);
+  final String? _message;
+
+  /// Mặc định là thông báo "không kết nối được máy chủ" (tiếng Việt lấy từ ARB theo mã).
+  String get message => _message ?? ErrCode.serverUnreachable.msg;
   @override
   String toString() => message;
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/workspace_role.dart';
@@ -7,6 +8,8 @@ import '../drift/drift_members_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_members_repository.dart';
 import '../models/member.dart';
+import '../rules/workspace_rules.dart';
+import '../workspace/workspace_policy.dart';
 import '../repositories/members_repository.dart';
 
 /// Bản release phải nối repository thật (M1); chỉ debug/test dùng bản giả.
@@ -43,16 +46,19 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
 
   List<Member> get _items => state.asData?.value ?? const [];
 
+  /// Áp dụng việc chuyển quyền chủ sở hữu từ [fromId] sang [toId] vào danh sách (sau khi máy chủ đã xác nhận).
+  void applyTransfer(String fromId, String toId) => state = AsyncData(applyOwnershipTransfer(_items, fromId: fromId, toId: toId));
+
   /// Đổi vai trò của [id] sang [to]; trả vai trò cũ (để "Hoàn tác"). [expected] là vai trò người dùng đã thấy (mặc định: đang có).
   /// Vai trò đã bị đổi ở nơi khác: ném [MemberException.conflict] và danh sách quay về bản mới. Hoàn tác truyền
   /// `expected: vai trò vừa đặt` nên không bao giờ đè lên vai trò mới hơn. Quyền kiểm ở đây, Security Rules mới là chốt chặn thật.
   Future<WorkspaceRole> setRole(String id, WorkspaceRole to, {WorkspaceRole? expected}) async {
     final actor = ref.read(currentRoleProvider);
     final target = _items.where((m) => m.id == id).firstOrNull;
-    if (target == null) throw const MemberException('Thành viên này không còn trong không gian làm việc');
-    if (id == ref.read(meIdProvider)) throw const MemberException('Bạn không thể đổi vai trò của chính mình');
+    if (target == null) throw MemberException(ErrCode.memberGone.msg);
+    if (id == ref.read(meIdProvider)) throw MemberException(ErrCode.cannotChangeOwnRole.msg);
     final seen = expected ?? target.role;
-    if (!canAssign(actor, seen, to)) throw const MemberException('Bạn không có quyền đặt vai trò này');
+    if (!canAssign(actor, seen, to)) throw MemberException(ErrCode.noPermSetRole.msg);
     final optimistic = target.copyWith(role: to);
     _swap(target, optimistic);
     try {
@@ -62,9 +68,37 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
       rethrow;
     } catch (_) {
       _swap(optimistic, target);
-      throw const MemberException('Không đổi được vai trò. Kiểm tra mạng rồi thử lại.');
+      throw MemberException(ErrCode.roleChangeFailed.msg);
     }
     return seen;
+  }
+
+  /// Xóa thành viên [id]; trả thành viên đã xóa (để hoàn tác khi cần). Kiểm quyền bằng [canRemoveMember].
+  Future<Member> remove(String id) async {
+    final actor = ref.read(currentRoleProvider);
+    final all = _items;
+    final target = all.where((m) => m.id == id).firstOrNull;
+    if (target == null) throw MemberException(ErrCode.memberGone.msg);
+    if (!canRemoveMember(actor, ref.read(meIdProvider), target, all)) throw MemberException(ErrCode.noPermRemoveMember.msg);
+    state = AsyncData([for (final m in all) if (m.id != id) m]);
+    try {
+      await ref.read(membersRepositoryProvider).remove(id);
+    } on MemberException {
+      _restore(target, all);
+      rethrow;
+    } catch (_) {
+      _restore(target, all);
+      throw MemberException(ErrCode.memberRemoveFailed.msg);
+    }
+    return target;
+  }
+
+  /// Đưa [target] về đúng chỗ cũ (theo [before]) nếu chưa có trong danh sách hiện tại.
+  void _restore(Member target, List<Member> before) {
+    final cur = state.asData?.value ?? const <Member>[];
+    if (cur.any((m) => m.id == target.id)) return;
+    final ids = {...cur.map((m) => m.id), target.id};
+    state = AsyncData([for (final m in before) if (ids.contains(m.id)) (m.id == target.id ? target : cur.firstWhere((c) => c.id == m.id))]);
   }
 
   /// Chỉ cho test: mô phỏng đồng bộ đưa về vai trò mới của [id] trong lúc một thao tác đang chờ.

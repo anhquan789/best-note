@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/data/drift/drift_notes_repository.dart';
 import 'package:best_note/data/models/member.dart';
@@ -39,7 +40,7 @@ void main() {
     expect(n.tagIds, ['t1']);
     expect(n.colorIndex, 4);
     expect(n.pinned, isTrue);
-    expect(n.time, 'Hôm qua');
+    expect(n.time, const NoteTime(NoteTimeKind.yesterday));
     expect(n.collab, 0, reason: 'hiện diện cộng tác chỉ có khi online (A3/M1)');
   });
 
@@ -66,7 +67,7 @@ void main() {
     expect(byId['n1']!.by.name, 'Quân Phạm');
     expect(byId['n1']!.by.short, 'Q');
     expect(byId['n1']!.by.colorIndex, 2);
-    expect(byId['n2']!.by.name, 'Thành viên cũ');
+    expect(byId['n2']!.by.isFormer, isTrue, reason: 'tác giả đã rời là giá trị có kiểu; chữ theo ngôn ngữ lúc hiển thị');
     expect(byId['n2']!.by.short, '?');
   });
 }

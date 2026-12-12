@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -43,20 +44,20 @@ class WsAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s4, AppTokens.s1),
       decoration: BoxDecoration(color: t.bg, border: Border(bottom: BorderSide(color: t.line))),
       child: Row(children: [
         Semantics(
           button: true,
-          label: icon == 'x' ? 'Đóng' : 'Quay lại',
+          label: icon == 'x' ? context.l10n.wsfClose : context.l10n.wsfBack,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onBack,
             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: t.ink))),
           ),
         ),
-        const SizedBox(width: 4),
-        Expanded(child: Text(title, style: ts(t.ink, 17, w: FontWeight.w700), maxLines: 2, overflow: TextOverflow.ellipsis)),
+        const SizedBox(width: AppTokens.s1),
+        Expanded(child: Text(title, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700), maxLines: 2, overflow: TextOverflow.ellipsis)),
       ]),
     );
   }

@@ -1,7 +1,17 @@
+import '../../core/utils/note_time.dart';
+
 /// Model ghi chú dùng chung giữa tầng data và giao diện.
 class NoteUser {
-  const NoteUser(this.name, this.short, this.colorIndex);
+  const NoteUser(this.name, this.short, this.colorIndex) : isFormer = false;
+
+  /// Tác giả đã rời không gian: không có tên; giao diện hiện "Thành viên cũ" theo ngôn ngữ.
+  const NoteUser.former()
+      : name = '',
+        short = '?',
+        colorIndex = 0,
+        isFormer = true;
   final String name, short;
+  final bool isFormer;
 
   /// Chỉ số màu trong bảng màu theo token (`eventColors`), cùng quy ước với avatar thành viên.
   final int colorIndex;
@@ -22,8 +32,15 @@ class NoteItem {
     required this.by,
     required this.collab,
     required this.colorIndex,
+    this.icon = '',
+    this.locked = false,
+    this.updatedAtUtc,
+    this.hasChecklist = false,
   });
-  final String id, title, preview, time;
+  final String id, title, preview;
+
+  /// Lần sửa cuối ở dạng có kiểu; hiển thị bằng `AppLocalizations.noteTimeText`.
+  final NoteTime time;
 
   /// Id thư mục chứa ghi chú ('' = không thư mục); tên được tra từ danh sách thư mục nên đổi tên không làm mất liên kết.
   final String folderId;
@@ -34,6 +51,35 @@ class NoteItem {
   final NoteUser by;
   final int collab;
   final int colorIndex; // 0..7 ↔ --c1..--c8
+
+  /// Biểu tượng (tên trong `AppIcon`); rỗng = mặc định.
+  final String icon;
+
+  /// Ghi chú đã bật khóa (SCR-NOTE-LOCK): danh sách có thể ẩn xem trước ([preview] rỗng) và hiện biểu tượng khóa.
+  final bool locked;
+
+  /// Lần sửa cuối (UTC); null khi nguồn dữ liệu không có (bản giả cũ). Dùng cho thư mục thông minh và chế độ thư viện.
+  final DateTime? updatedAtUtc;
+
+  /// Có ít nhất một việc (checklist) có chữ. Suy từ nội dung nên bị xóa khi ghi chú khóa ẩn nội dung.
+  final bool hasChecklist;
+
+  NoteItem copyWith({String? id, String? title, bool? pinned, String? folderId, List<String>? tagIds, int? colorIndex, String? icon, String? preview, bool? locked, bool? hasChecklist}) => NoteItem(
+        id: id ?? this.id,
+        title: title ?? this.title,
+        preview: preview ?? this.preview,
+        time: time,
+        pinned: pinned ?? this.pinned,
+        folderId: folderId ?? this.folderId,
+        tagIds: tagIds ?? this.tagIds,
+        by: by,
+        collab: collab,
+        colorIndex: colorIndex ?? this.colorIndex,
+        icon: icon ?? this.icon,
+        locked: locked ?? this.locked,
+        updatedAtUtc: updatedAtUtc,
+        hasChecklist: hasChecklist ?? this.hasChecklist,
+      );
 }
 
 

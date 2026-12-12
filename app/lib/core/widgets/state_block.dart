@@ -15,13 +15,13 @@ class StateBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 24),
+      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: AppTokens.s4),
       child: Column(children: [
         art,
         const SizedBox(height: 16),
-        Text(title, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25)),
+        Text(title, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
         const SizedBox(height: 8),
-        Text(text, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+        Text(text, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
         const SizedBox(height: 24),
         for (final a in actions) ...[a, const SizedBox(height: 8)],
       ]),

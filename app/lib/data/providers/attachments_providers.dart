@@ -1,0 +1,85 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../errors/err_code.dart';
+import '../../core/state/app_state.dart';
+import '../drift/drift_attachments_repository.dart';
+import '../fake/fake_attachments_repository.dart';
+import '../fake/fake_file_picker.dart';
+import '../models/note_attachment.dart';
+import '../repositories/attachments_repository.dart';
+import '../repositories/file_picker_service.dart';
+import 'database_providers.dart';
+import 'reminder_providers.dart' show releaseModeProvider;
+import '../../core/utils/ids.dart';
+
+/// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
+final attachmentsRepositoryProvider = Provider<AttachmentsRepository>((ref) {
+  if (ref.watch(useLocalDataProvider)) {
+    return DriftAttachmentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider));
+  }
+  return FakeAttachmentsRepository();
+});
+
+/// Bộ chọn tệp/ảnh của hệ điều hành; null = chưa có bản thật (release): màn hình báo "chưa khả dụng" thay vì dùng bản giả âm thầm.
+/// TODO(M2): nối `file_picker`/`image_picker` thật và xin quyền ảnh/máy ảnh.
+final filePickerProvider = Provider<FilePickerService?>((ref) => ref.watch(releaseModeProvider) ? null : FakeFilePicker());
+
+class AttachmentDeniedException implements Exception {
+  const AttachmentDeniedException(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
+/// Tệp đính kèm của một ghi chú. Thêm/gỡ/thử lại cập nhật ngay (lạc quan, hoàn lại khi lỗi). Quyền (editor+) được kiểm ở đây,
+/// nên không phụ thuộc giao diện; Security Rules vẫn là kiểm soát thật ở M2.
+class AttachmentsNotifier extends AsyncNotifier<List<NoteAttachment>> {
+  AttachmentsNotifier(this.noteId);
+  final String noteId;
+
+  @override
+  Future<List<NoteAttachment>> build() => ref.watch(attachmentsRepositoryProvider).list(noteId);
+
+  AttachmentsRepository get _repo => ref.read(attachmentsRepositoryProvider);
+  List<NoteAttachment> get _items => state.asData?.value ?? const [];
+
+  void _requireEdit() {
+    if (!ref.read(currentRoleProvider).canEdit) throw AttachmentDeniedException(ErrCode.attachViewOnly.msg);
+  }
+
+  /// Ném [AttachmentException] khi tệp không hợp lệ, [AttachmentDeniedException] khi không có quyền.
+  Future<NoteAttachment> add({required String name, required int sizeBytes, String localPath = ''}) async {
+    _requireEdit();
+    final a = await _repo.add(noteId, name: name, sizeBytes: sizeBytes, localPath: localPath);
+    state = AsyncData([..._items, a]);
+    return a;
+  }
+
+  /// Gỡ ngay (lạc quan); repository lỗi thì đặt tệp lại đúng vị trí cũ rồi ném lại lỗi.
+  Future<void> remove(String id) async {
+    _requireEdit();
+    final before = _items;
+    state = AsyncData([for (final a in before) if (a.id != id) a]);
+    try {
+      await _repo.remove(id);
+    } catch (_) {
+      state = AsyncData(before);
+      rethrow;
+    }
+  }
+
+  /// Thử lại tệp thất bại: đổi trạng thái ngay (lạc quan), lỗi thì hoàn lại.
+  Future<void> retry(String id) async {
+    _requireEdit();
+    final before = _items;
+    state = AsyncData([for (final a in before) a.id == id && a.status == AttachmentStatus.failed ? a.copyWith(status: AttachmentStatus.local) : a]);
+    try {
+      await _repo.retry(id);
+    } catch (_) {
+      state = AsyncData(before);
+      rethrow;
+    }
+  }
+}
+
+final attachmentsProvider = AsyncNotifierProvider.autoDispose.family<AttachmentsNotifier, List<NoteAttachment>, String>(AttachmentsNotifier.new, retry: (_, _) => null);

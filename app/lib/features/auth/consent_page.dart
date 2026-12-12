@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,7 +10,7 @@ import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
 
 /// SCR-PRIV-CONSENT — đồng ý đo lường, sau Đăng nhập và trước Giới thiệu.
-/// Lựa chọn lưu cục bộ (`privacyProvider`, kèm phiên bản chính sách + lịch sử). TODO(M1): đồng bộ theo tài khoản, bật/tắt Firebase Analytics theo `canSendAnalytics`.
+/// Lựa chọn lưu cục bộ (`privacyProvider`, kèm phiên bản chính sách + lịch sử). Đo lường đi qua `AnalyticsSink` (`canSendAnalytics`); TODO(M1): đồng bộ theo tài khoản và nối Firebase Analytics.
 class ConsentPage extends ConsumerStatefulWidget {
   const ConsentPage({super.key});
 
@@ -20,20 +21,20 @@ class ConsentPage extends ConsumerStatefulWidget {
 class _ConsentPageState extends ConsumerState<ConsentPage> {
   bool _peek = false, _saved = false;
 
-  static const _rows = [
+  List<(String, String)> get _rows => [
     ('event', '"note_created"'),
     ('screen', '"note_list"'),
     ('app_version', '"1.0.0 (42)"'),
     ('os', '"iOS 19.1"'),
     ('device', '"iPhone15,2"'),
-    ('user_id', '"a91f…c3e (ẩn danh / anonymous)"'),
+    ('user_id', context.l10n.authConsentUserIdSample),
   ];
-  static const _scan = [
-    ('Tiêu đề ghi chú', false),
-    ('Nội dung ghi chú', false),
-    ('Bình luận', false),
-    ('Email, tên', false),
-    ('Mã ẩn danh', true),
+  List<(String, bool)> get _scan => [
+    (context.l10n.authConsentNoteTitle, false),
+    (context.l10n.authConsentNoteBody, false),
+    (context.l10n.authConsentComments, false),
+    (context.l10n.authConsentEmailName, false),
+    (context.l10n.authConsentAnonId, true),
   ];
 
   void _pick(bool agree) {
@@ -51,7 +52,7 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
     final c = yes ? t.success : t.danger;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppTokens.s4),
       decoration: BoxDecoration(
         color: t.surface,
         borderRadius: BorderRadius.circular(AppTokens.rLg),
@@ -62,17 +63,17 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
         children: [
           Row(children: [
             AppIcon(yes ? 'check' : 'x', color: c),
-            const SizedBox(width: 8),
-            Text(title, style: ts(c, 17, w: FontWeight.w700)),
+            const SizedBox(width: AppTokens.s2),
+            Text(title, style: ts(c, AppTokens.tH, w: FontWeight.w700)),
           ]),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.s2),
           for (final s in items)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
+              padding: const EdgeInsets.symmetric(vertical: AppTokens.d5),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Padding(padding: const EdgeInsets.only(top: 2), child: AppIcon.sm(yes ? 'check' : 'x', color: c)),
-                const SizedBox(width: 8),
-                Expanded(child: Text(s, style: ts(t.ink, 16, h: 1.4))),
+                Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: AppIcon.sm(yes ? 'check' : 'x', color: c)),
+                const SizedBox(width: AppTokens.s2),
+                Expanded(child: Text(s, style: ts(t.ink, AppTokens.tBody, h: 1.4))),
               ]),
             ),
         ],
@@ -81,11 +82,11 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
   }
 
   Widget _code(AppTokens t) {
-    TextStyle m(Color c) => TextStyle(fontFamily: 'Menlo', fontSize: 12.5, height: 1.7, color: c);
+    TextStyle m(Color c) => TextStyle(fontFamily: 'Menlo', fontSize: AppTokens.tCode, height: 1.7, color: c);
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(top: 12),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(top: AppTokens.s3),
+      padding: const EdgeInsets.all(AppTokens.s4),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -104,19 +105,19 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
   }
 
   Widget _chips(AppTokens t) => Padding(
-        padding: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.only(top: AppTokens.s3),
         child: Wrap(spacing: 8, runSpacing: 8, children: [
           for (final (label, inc) in _scan)
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
               decoration: BoxDecoration(
                 color: inc ? t.successSoft : t.dangerSoft,
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppTokens.rPill),
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 AppIcon.sm(inc ? 'check' : 'x', color: inc ? t.success : t.danger),
-                const SizedBox(width: 4),
-                Flexible(child: Text('$label: ${inc ? 'có' : 'không có'}', style: ts(inc ? t.success : t.danger, 12, w: FontWeight.w700))),
+                const SizedBox(width: AppTokens.s1),
+                Flexible(child: Text(inc ? context.l10n.authConsentIncluded(label) : context.l10n.authConsentNotIncluded(label), style: ts(inc ? t.success : t.danger, AppTokens.tXs, w: FontWeight.w700))),
               ]),
             ),
         ]),
@@ -134,51 +135,51 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
               child: SafeArea(
                 bottom: false,
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                  padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s4),
                   child: Column(
                     children: [
                       Container(
                         width: 104,
                         height: 104,
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(32)),
+                        decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.d32)),
                         child: AppIcon('shield', size: 40, color: t.info),
                       ),
-                      const SizedBox(height: 12),
-                      Text('Bạn có muốn giúp cải thiện Team Notes?',
-                          textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25, ls: -0.2)),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppTokens.s3),
+                      Text(context.l10n.authConsentTitle,
+                          textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25, ls: -0.2)),
+                      const SizedBox(height: AppTokens.s2),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Text('Chọn nào cũng được và mọi tính năng vẫn dùng đầy đủ. Chưa chọn thì app chưa gửi gì cả.',
-                            textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.5)),
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
+                        child: Text(context.l10n.authConsentLead,
+                            textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
                       ),
-                      const SizedBox(height: 16),
-                      _box(t, yes: true, title: 'Chúng tôi chỉ đo', items: const [
-                        'Màn hình bạn mở, nút bạn chạm (ví dụ “tạo ghi chú”)',
-                        'Mẫu máy, hệ điều hành, phiên bản app',
-                        'Mã ẩn danh, không phải email',
+                      const SizedBox(height: AppTokens.s4),
+                      _box(t, yes: true, title: context.l10n.authConsentOnlyMeasure, items: [
+                        context.l10n.authConsentMeasure1,
+                        context.l10n.authConsentMeasure2,
+                        context.l10n.authConsentMeasure3,
                       ]),
-                      const SizedBox(height: 12),
-                      _box(t, yes: false, title: 'Không bao giờ thu', items: const [
-                        'Nội dung và tiêu đề ghi chú, bình luận',
-                        'Tên người, email, tên không gian làm việc',
-                        'Vị trí, danh bạ, ảnh',
+                      const SizedBox(height: AppTokens.s3),
+                      _box(t, yes: false, title: context.l10n.authConsentNeverCollect, items: [
+                        context.l10n.authConsentNever1,
+                        context.l10n.authConsentNever2,
+                        context.l10n.authConsentNever3,
                       ]),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppTokens.s3),
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(AppTokens.s4),
                         decoration: cardDecoration(t, radius: AppTokens.rLg),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('Để làm gì?', style: ts(t.ink, 16, w: FontWeight.w700)),
-                          const SizedBox(height: 8),
-                          Text('Biết tính năng nào hay dùng, chỗ nào hay bị bỏ dở, để sửa app cho dễ dùng hơn. Không dùng để quảng cáo.',
-                              style: ts(t.ink2, 14, h: 1.5)),
-                          const SizedBox(height: 16),
-                          Text('Ai nhận dữ liệu?', style: ts(t.ink, 16, w: FontWeight.w700)),
-                          const SizedBox(height: 8),
-                          Text('Google Firebase Analytics', style: ts(t.ink2, 14)),
+                          Text(context.l10n.authConsentWhyTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                          const SizedBox(height: AppTokens.s2),
+                          Text(context.l10n.authConsentWhyText,
+                              style: ts(t.ink2, AppTokens.tSm, h: 1.5)),
+                          const SizedBox(height: AppTokens.s4),
+                          Text(context.l10n.authConsentWhoTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                          const SizedBox(height: AppTokens.s2),
+                          Text('Google Firebase Analytics', style: ts(t.ink2, AppTokens.tSm)),
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: () => context.push('/legal?tab=privacy'),
@@ -186,25 +187,25 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
                               constraints: const BoxConstraints(minHeight: 44),
                               child: Row(children: [
                                 AppIcon.sm('note', color: t.primary),
-                                const SizedBox(width: 8),
-                                Expanded(child: Text('Đọc chính sách quyền riêng tư', style: ts(t.primary, 16, w: FontWeight.w700))),
+                                const SizedBox(width: AppTokens.s2),
+                                Expanded(child: Text(context.l10n.authConsentReadPolicy, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700))),
                               ]),
                             ),
                           ),
                         ]),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppTokens.s3),
                       PillButton(
-                        label: _peek ? 'Ẩn sự kiện mẫu' : 'Xem một sự kiện mẫu',
+                        label: _peek ? context.l10n.authConsentHideSample : context.l10n.authConsentShowSample,
                         kind: BtnKind.tonal,
                         leading: 'info',
                         onTap: () => setState(() => _peek = !_peek),
                       ),
                       if (_peek) ...[_code(t), _chips(t)],
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppTokens.s2),
                       Text(
-                        'Nếu máy của bạn đang hạn chế theo dõi, app luôn tôn trọng cài đặt đó dù bạn chọn Đồng ý. Bạn đổi ý lúc nào cũng được ở Cài đặt › Quyền riêng tư.',
-                        style: ts(t.ink3, 12, h: 1.5),
+                        context.l10n.authConsentFooter,
+                        style: ts(t.ink3, AppTokens.tXs, h: 1.5),
                       ),
                     ],
                   ),
@@ -215,9 +216,9 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
               child: SafeArea(
                 top: false,
                 child: Row(children: [
-                  Expanded(child: PillButton(label: 'Không đồng ý', kind: BtnKind.tonal, onTap: _saved ? null : () => _pick(false))),
-                  const SizedBox(width: 12),
-                  Expanded(child: PillButton(label: 'Đồng ý', kind: BtnKind.tonal, onTap: _saved ? null : () => _pick(true))),
+                  Expanded(child: PillButton(label: context.l10n.authConsentDecline, kind: BtnKind.tonal, onTap: _saved ? null : () => _pick(false))),
+                  const SizedBox(width: AppTokens.s3),
+                  Expanded(child: PillButton(label: context.l10n.authConsentAgree, kind: BtnKind.tonal, onTap: _saved ? null : () => _pick(true))),
                 ]),
               ),
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kReleaseMode;
+import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/env/app_env.dart';
@@ -14,7 +15,10 @@ final shareRepositoryProvider = Provider<ShareRepository>((ref) {
 });
 
 /// Tên miền của liên kết chia sẻ theo flavor (AppEnv).
-final shareHostProvider = Provider<String>((ref) => ref.watch(appEnvProvider).shareHost);
+final shareHostProvider = Provider<String?>((ref) => ref.watch(appEnvProvider).shareHost);
+
+/// Chia sẻ bằng liên kết chỉ dùng được khi flavor có tên miền (prod chưa có thì ẩn).
+final shareAvailableProvider = Provider<bool>((ref) => ref.watch(shareHostProvider) != null);
 
 /// Trạng thái chia sẻ của một ghi chú. Bật/tắt công khai và tạo liên kết kiểm quyền và mạng ngay trong notifier;
 /// lỗi thì giữ nguyên trạng thái cũ (không lạc quan vì bật công khai là quyết định nhạy cảm, chờ máy chủ xác nhận).
@@ -27,8 +31,8 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
 
   ShareState get _cur => state.asData?.value ?? const ShareState();
 
-  void _requireOnline(String what) {
-    if (ref.read(offlineProvider)) throw ShareException('Cần mạng để $what');
+  void _requireOnline(ErrCode needed) {
+    if (ref.read(offlineProvider)) throw ShareException(needed.msg);
   }
 
   Future<T> _guard<T>(Future<T> Function() op) async {
@@ -37,7 +41,7 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
     } on ShareException {
       rethrow;
     } catch (_) {
-      throw const ShareException('Không thực hiện được. Kiểm tra mạng rồi thử lại.');
+      throw ShareException(ErrCode.actionFailed.msg);
     }
   }
 
@@ -45,7 +49,7 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
   Future<void> ensureMemberLink() async {
     final cur = _cur;
     if (cur.blocked != null || cur.member != null) return;
-    _requireOnline('tạo liên kết');
+    _requireOnline(ErrCode.linkCreateNet);
     final link = await _guard(() => ref.read(shareRepositoryProvider).createMemberLink(noteId));
     state = AsyncData(_cur.copyWith(member: link));
   }
@@ -55,9 +59,9 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
   /// Bật liên kết công khai: chỉ Chủ sở hữu/Quản trị viên, cần mạng. IDEMPOTENT: đang bật thì không làm gì (giữ nguyên mã);
   /// gọi chồng khi một lần bật đang chạy (bấm đúp, thử lại) dùng chung đúng một lần gọi repository nên không sinh mã thừa còn hiệu lực.
   Future<void> enablePublic() {
-    if (_cur.blocked != null) return Future.error(const ShareException('Không chia sẻ được ghi chú này'));
-    if (!ref.read(currentRoleProvider).canAdmin) return Future.error(const ShareException('Chỉ Chủ sở hữu hoặc Quản trị viên mới bật được liên kết công khai'));
-    if (ref.read(offlineProvider)) return Future.error(const ShareException('Cần mạng để bật liên kết công khai'));
+    if (_cur.blocked != null) return Future.error(ShareException(ErrCode.cannotShareNote.msg));
+    if (!ref.read(currentRoleProvider).canAdmin) return Future.error(ShareException(ErrCode.publicLinkOnPerm.msg));
+    if (ref.read(offlineProvider)) return Future.error(ShareException(ErrCode.publicLinkOnNet.msg));
     if (_cur.public != null) return Future.value();
     return _enabling ??= _enable().whenComplete(() => _enabling = null);
   }
@@ -69,8 +73,8 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
 
   /// Tắt liên kết công khai: liên kết ngừng dùng ngay.
   Future<void> disablePublic() async {
-    if (!ref.read(currentRoleProvider).canAdmin) throw const ShareException('Chỉ Chủ sở hữu hoặc Quản trị viên mới tắt được liên kết công khai');
-    _requireOnline('tắt liên kết công khai');
+    if (!ref.read(currentRoleProvider).canAdmin) throw ShareException(ErrCode.publicLinkOffPerm.msg);
+    _requireOnline(ErrCode.publicLinkOffNet);
     await _guard(() => ref.read(shareRepositoryProvider).disablePublic(noteId));
     state = AsyncData(_cur.copyWith(clearPublic: true));
   }

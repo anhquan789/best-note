@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import 'daos/event_notes_dao.dart';
+import 'daos/attachments_dao.dart';
 import 'daos/events_dao.dart';
 import 'daos/folders_dao.dart';
 import 'daos/members_dao.dart';
@@ -12,6 +13,7 @@ import 'daos/templates_dao.dart';
 import 'app_database.steps.dart';
 import 'tables.dart';
 
+export 'daos/attachments_dao.dart';
 export 'daos/events_dao.dart';
 export 'daos/folders_dao.dart';
 export 'daos/members_dao.dart';
@@ -29,13 +31,13 @@ part 'app_database.g.dart';
 ///  - v2: sự kiện có `rrule`, `exdates` (nền cho B1/B2).
 ///  - v3: bảng `outbox` (hàng đợi gửi, A3).
 @DriftDatabase(
-  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows],
+  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows, NoteAttachmentRows],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 11;
 
   // DAO là lớp thường (không phải DatabaseAccessor) vì tên `delete`/`update` của DAO trùng với phương thức của Drift.
   late final NotesDao notes = NotesDao(this);
@@ -47,6 +49,7 @@ class AppDatabase extends _$AppDatabase {
   late final EventNotesDao eventNotes = EventNotesDao(this);
   late final MembersDao members = MembersDao(this);
   late final OutboxDao outbox = OutboxDao(this);
+  late final AttachmentsDao attachments = AttachmentsDao(this);
 
   /// Truy vấn thô, chủ yếu cho test (kiểm chỉ mục, bảng, ràng buộc).
   Future<List<Map<String, Object?>>> raw(String sql, [List<Object?> args = const []]) async {
@@ -85,6 +88,20 @@ class AppDatabase extends _$AppDatabase {
             },
             from6To7: (m, schema) async {
               await m.create(schema.eventNotes);
+            },
+            from7To8: (m, schema) async {
+              await m.create(schema.noteAttachments);
+              await m.createIndex(schema.idxNoteAttachmentsNote);
+            },
+            from8To9: (m, schema) async {
+              await m.addColumn(schema.noteBlocks, schema.noteBlocks.highlight);
+            },
+            from9To10: (m, schema) async {
+              await m.addColumn(schema.notes, schema.notes.icon);
+              await m.addColumn(schema.tasks, schema.tasks.remindMinutes);
+            },
+            from10To11: (m, schema) async {
+              await m.addColumn(schema.outbox, schema.outbox.baseDoc);
             },
           )(m, from, to);
         },

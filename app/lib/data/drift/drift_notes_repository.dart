@@ -26,18 +26,21 @@ class DriftNotesRepository implements NotesRepository {
         id: r.id,
         title: r.doc.title,
         preview: _preview(r),
-        time: formatNoteTime(r.updatedAt, now, tz),
+        time: noteTimeOf(r.updatedAt, now, tz),
         pinned: r.pinned,
         folderId: r.doc.folderId,
         tagIds: r.tagIds,
-        by: author == null ? const NoteUser('Thành viên cũ', '?', 0) : NoteUser(author.name, author.initial, author.colorIndex),
+        by: author == null ? const NoteUser.former() : NoteUser(author.name, author.initial, author.colorIndex),
         // Hiện diện cộng tác chỉ có khi online (A3/M1).
         collab: 0,
         colorIndex: r.colorIndex,
+        icon: r.icon,
+        updatedAtUtc: r.updatedAt,
+        hasChecklist: r.doc.taskTotal > 0,
       );
 
   static String _preview(NoteRecord r) {
-    final text = r.doc.blocks.map((b) => b.text.trim()).where((t) => t.isNotEmpty).join(' ');
+    final text = r.doc.blocks.map((b) => b.plainText.replaceAll(RegExp(r'\s+'), ' ').trim()).where((t) => t.isNotEmpty).join(' ');
     final runes = text.runes.toList();
     return runes.length <= _previewMax ? text : '${String.fromCharCodes(runes.take(_previewMax))}…';
   }

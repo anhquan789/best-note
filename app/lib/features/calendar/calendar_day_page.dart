@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +23,7 @@ import 'widgets/hour_grid.dart';
 import '../../core/widgets/swipe_navigator.dart';
 import 'event_change.dart';
 import 'event_paths.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-CAL-DAY — lịch ngày: dải tuần, tóm tắt, lưới giờ có đường "bây giờ", sự kiện cả ngày ở trên cùng.
 /// Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, ngày chưa tải về máy.
@@ -125,16 +127,16 @@ class _DayViewState extends ConsumerState<_DayView> {
 
     Widget? state;
     if (data.isLoading && !data.hasValue) {
-      state = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+      state = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
-          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: 'Bạn chưa có quyền xem lịch', text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.')
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: context.l10n.calNoAccessTitle, text: context.l10n.calNoAccessText)
           : StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: 'Chưa tải được lịch',
-              text: e is CalendarException ? e.message : 'Thử lại khi có mạng.',
-              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+              title: context.l10n.calErrorTitle,
+              text: e is CalendarException ? context.l10n.errMsg(e.message) : context.l10n.calErrorFallback,
+              actions: [PillButton(label: context.l10n.calRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             );
     }
 
@@ -148,12 +150,13 @@ class _DayViewState extends ConsumerState<_DayView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: () => _toast('Màn này sẽ có ở bước sau')),
-            if (offline) CalendarOfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
+            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(context.l10n.calSearchSoon), onMore: () => _toast(context.l10n.calMoreSoon)),
+            if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               CalendarSwitch(active: 0, onSelect: _onSwitch),
               CalendarTitleRow(
+                onNewEvent: canEdit ? () => showQuickEvent(context, day: _selected) : null,
                 title: labels.dayLabel(_selected),
                 calm: sameDay(_selected, _today),
                 onPrev: () => _shift(-1),
@@ -175,10 +178,10 @@ class _DayViewState extends ConsumerState<_DayView> {
               bottom: AppTokens.s4,
               child: Semantics(
                 button: true,
-                label: 'Tạo sự kiện',
+                label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),
@@ -218,11 +221,11 @@ class _Strip extends StatelessWidget {
                   onTap: () => onSelect(d),
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 56),
-                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(labels.dowShort(d.weekday), style: ts(t.ink3, 12, w: FontWeight.w600)),
-                      const SizedBox(height: 2),
-                      Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, 14, w: FontWeight.w600, h: 1))),
+                      Text(labels.dowShort(d.weekday), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
+                      const SizedBox(height: AppTokens.sHalf),
+                      Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1))),
                     ]),
                   ),
                 ),
@@ -250,10 +253,10 @@ class _Summary extends StatelessWidget {
           margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: 8), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
+          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Expanded(child: Text(text, style: ts(t.ink2, AppTokens.tSm, h: 1.4)))]),
         );
-    if (!loaded) return note('cloud_off', 'Ngày này chưa được tải về máy. Cần mạng để xem.');
-    if (isEmpty) return note('calendar', 'Ngày này còn trống — chạm một khung giờ hoặc nút + để tạo sự kiện.');
+    if (!loaded) return note('cloud_off', context.l10n.calDayNotLoaded);
+    if (isEmpty) return note('calendar', context.l10n.calDayEmptyHint);
 
     CalendarEvent? next;
     if (sameDay(day, today)) {
@@ -279,16 +282,16 @@ class _Summary extends StatelessWidget {
             decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
             child: Row(children: [
               Container(width: 10, height: 10, decoration: BoxDecoration(color: t.accent, shape: BoxShape.circle)),
-              const SizedBox(width: 12),
-              Expanded(child: Text(next.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, 14, w: FontWeight.w600))),
-              const SizedBox(width: 8),
-              Text(labels.startsIn(mins), style: ts(t.ink, 14, w: FontWeight.w600)),
+              const SizedBox(width: AppTokens.s3),
+              Expanded(child: Text(next.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w600))),
+              const SizedBox(width: AppTokens.s2),
+              Text(labels.startsIn(mins), style: ts(t.ink, AppTokens.tSm, w: FontWeight.w600)),
             ]),
           );
         }),
       Padding(
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
-        child: Text(labels.eventCount(events.length) + (withNotes > 0 ? ' · ${labels.withNotes(withNotes)}' : ''), style: ts(t.ink3, 14)),
+        child: Text(labels.eventCount(events.length) + (withNotes > 0 ? ' · ${labels.withNotes(withNotes)}' : ''), style: ts(t.ink3, AppTokens.tSm)),
       ),
     ]);
   }

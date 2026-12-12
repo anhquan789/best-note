@@ -1,4 +1,6 @@
 import '../db/app_database.dart';
+import '../errors/err_code.dart';
+import 'event_note_cleanup.dart';
 import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
@@ -13,6 +15,7 @@ class DriftCalendarRepository implements CalendarRepository {
   final AppDatabase db;
   final String Function() timeZone;
   final OutboxRecorder? outbox;
+  late final EventNoteCleanup _links = EventNoteCleanup(db, outbox);
 
   @override
   Future<CalendarData> load(DateTime around) async {
@@ -36,7 +39,7 @@ class DriftCalendarRepository implements CalendarRepository {
   @override
   Future<CalendarEvent> updateEvent(CalendarEvent event) => db.transaction(() async {
         final cur = await db.events.byId(event.id);
-        if (cur == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+        if (cur == null) throw CalendarException(ErrCode.eventNotFoundElsewhere.msg);
         if (cur.revision != event.revision) throw CalendarException.conflict(cur);
         final saved = event.copyWith(revision: cur.revision + 1);
         await db.events.upsert(saved);
@@ -51,6 +54,7 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur.revision != revision) throw CalendarException.conflict(cur);
         await db.events.delete(id);
         await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: revision);
+        await _links.dropForEvent(id);
       });
 
   @override
@@ -61,7 +65,7 @@ class DriftCalendarRepository implements CalendarRepository {
         // Kiểm tra TRƯỚC khi ghi; ném lỗi thì giao dịch không ghi gì.
         if (touchesSeries) {
           if (cur == null) {
-            if (change.upserts.any((e) => e.id == sid)) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+            if (change.upserts.any((e) => e.id == sid)) throw CalendarException(ErrCode.eventNotFoundElsewhere.msg);
           } else if (cur.revision != change.seriesBaseRevision) {
             throw CalendarException.conflict(cur);
           }
@@ -90,7 +94,10 @@ class DriftCalendarRepository implements CalendarRepository {
           if (old == null) continue;
           await db.events.delete(id);
           await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: old.revision);
+          await _links.dropForEvent(id);
         }
+        await _links.apply(change.linkOps);
+        await _links.restore(change.restoreLinks);
         return saved;
       });
 }

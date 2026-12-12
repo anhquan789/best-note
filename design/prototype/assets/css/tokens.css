@@ -9,9 +9,28 @@
   --t-body: calc(16px * var(--font-scale,1));
   --t-sm: calc(14px * var(--font-scale,1));
   --t-xs: calc(12px * var(--font-scale,1));
+  --t-nano: calc(9px * var(--font-scale,1));       /* chữ cái đầu trong avatar nhỏ ở dòng ghi chú */
+  --t-code: calc(12.5px * var(--font-scale,1));    /* chữ đơn cách (Menlo) của văn bản điều khoản */
+  --t-micro: calc(11px * var(--font-scale,1));     /* chữ trong huy hiệu nhỏ (chữ cái đầu người nhận) */
+  --t-fine: calc(10px * var(--font-scale,1));      /* số tuần/"+N" trong ô lịch tháng */
+  --t-caption: calc(13px * var(--font-scale,1));   /* chữ phụ cỡ 13 */
+  --t-lead: calc(15px * var(--font-scale,1));      /* chữ dẫn cỡ 15 */
+  --t-subhead: calc(21px * var(--font-scale,1));
+  --t-heading: calc(24px * var(--font-scale,1));
+  --t-headline: calc(26px * var(--font-scale,1));
+  --t-avatar-lg: calc(34px * var(--font-scale,1)); /* chữ cái trong avatar hồ sơ */
+  --t-stat: calc(40px * var(--font-scale,1));      /* số lớn */
+  --t-lg: calc(18px * var(--font-scale,1));
+  --t-xl: calc(20px * var(--font-scale,1));
 
+  --s-half:2px; --s1h:6px; --s2h:10px;             /* nửa bước giữa các s* */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
   --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:999px; --r-grab:2px;
+  --touch-min: 44px; --touch-lg: 56px;             /* vùng chạm tối thiểu iOS / nút lớn (nút quay lại) */
+  /* kích thước lẻ ngoài thang s*/r*/touch, giữ nguyên giá trị đang dùng (tên theo dp); gom dần về thang chuẩn */
+  --d-px:1px; --d1-5:1.5px; --d3:3px; --d4:4px; --d5:5px; --d6:6px; --d7:7px; --d10:10px; --d14:14px; --d18:18px; --d20:20px; --d22:22px; --d25:25px; --d26:26px; --d28:28px; --d30:30px; --d32:32px; --d34:34px; --d36:36px; --d42:42px; --d46:46px; --d52:52px; --d60:60px; --d72:72px; --d80:80px; --d96:96px; --d104:104px; --d116:116px; --d124:124px; --d132:132px; --d176:176px; --d360:360px;
+  --stroke: 1px; --stroke-strong: 2px;             /* độ dày viền: đường kẻ / viền chọn, viền ô nhập */
+  --nav-rail: 96px;                                /* bề rộng thanh điều hướng bên (cửa sổ ≥ 600dp) */
   --touch: 48px;                                   /* NFR-020: ≥ 44pt iOS / 48dp Android */
   --cal-hour-h: 64px; --cal-gutter-w: 48px;       /* lưới giờ lịch ngày */
   --cal-hour-h-dense: 56px; --cal-gutter-w-dense: 40px; /* lưới giờ lịch tuần (7 cột) */
@@ -33,7 +52,7 @@
   --primary:#0F766E;       /* teal mực */
   --primary-ink:#FFFFFF;
   --primary-soft:#D9F0EC;
-  --accent:#F59E0B;        /* hổ phách: hôm nay, nhắc việc */
+  --accent:#BF7B09;        /* hổ phách: hôm nay, nhắc việc */
   --accent-soft:#FDEFD0;
   --danger:#C62828; --danger-soft:#FBE3E1;
   --success:#2D7A31; --success-soft:#E1F2E2;
@@ -49,6 +68,11 @@
   --brand-google-red:#EA4335; --brand-google-blue:#4285F4; --brand-google-yellow:#FBBC05; --brand-google-green:#34A853;
   /* Trung tính cố định — không đổi theo theme (mã QR, nút gạt, lớp phủ trên ảnh/video) */
   --white:#FFFFFF; --black:#000000;
+  --on-accent:#1B2024;                  /* chữ trên nền hổ phách (ô "hôm nay"): mực tối ở cả hai theme vì --accent sáng ở cả hai */
+  --ev-edge:rgba(0,0,0,.25);            /* viền trái đậm hơn của khối sự kiện trên lưới giờ */
+  /* Thẻ thông báo giả lập hệ điều hành (os-card) và màn hình khóa: theo hệ điều hành, không phải giao diện app */
+  --os-card-bg:rgba(250,250,252,.92); --os-card-shadow:0 8px 28px rgba(0,0,0,.25);
+  --lock-1:#3A3F5C; --lock-2:#1D2A44; --lock-3:#0F766E;
   /* Bên thứ ba / giả lập UI hệ điều hành — theo guideline từng hãng, không đổi theo theme app */
   --brand-google-ink:#202124; --brand-google-ink2:#3C4043; --brand-google-ink3:#5F6368; --brand-gcal:#1A73E8;
   --brand-zalo:#0068FF; --brand-line:#06C755; --brand-line-bg:#7C93B9; --brand-messenger:#1A82FB;
@@ -85,7 +109,7 @@
   --shadow-2:0 6px 20px rgba(20,24,28,.12),0 2px 6px rgba(20,24,28,.06);
   --shadow-3:0 16px 48px rgba(20,24,28,.22);
   /* 8 màu sự kiện / thẻ */
-  --c1:#0F766E; --c2:#2563EB; --c3:#7C3AED; --c4:#DB2777; --c5:#EA580C; --c6:#CA8A04; --c7:#16A34A; --c8:#475569;
+  --c1:#0F766E; --c2:#2563EB; --c3:#7C3AED; --c4:#DB2777; --c5:#EA580C; --c6:#BA7F04; --c7:#159E48; --c8:#475569;
   /* màu con trỏ cộng tác */
   --u1:#E4572E; --u2:#2E86AB; --u3:#8E44AD; --u4:#2A9D8F; --u5:#C9A227;
   color-scheme: light;
@@ -104,6 +128,7 @@
   --shadow-1:0 1px 2px rgba(0,0,0,.5); --shadow-2:0 8px 24px rgba(0,0,0,.5); --shadow-3:0 18px 50px rgba(0,0,0,.65);
   --brand-md-primary:#D0BCFF;
   --brand-chat-bg:#16233A;
+  --os-card-bg:rgba(44,46,50,.92);
   --c1:#3FC1B3; --c2:#7AA7FF; --c3:#B79BFF; --c4:#FF8CC1; --c5:#FF9B66; --c6:#E6C14D; --c7:#6FD98C; --c8:#A5B4C4;
   color-scheme: dark;
 }

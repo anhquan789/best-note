@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
-import 'sheet_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// Phần dùng chung của các sheet (Địa điểm, Người tham gia, Múi giờ, Lời nhắc, Giao việc…): khung sheet, thanh kéo, tiêu đề và hàng nút.
 Future<T?> showEventSheet<T>(BuildContext context, WidgetBuilder builder) => showModalBottomSheet<T>(
@@ -34,7 +34,7 @@ class SheetFrame extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
             const SizedBox(height: 12),
-            Semantics(header: true, child: Text(title, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(title, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: 12),
             Flexible(child: SingleChildScrollView(child: body)),
             const SizedBox(height: 16),
@@ -57,12 +57,12 @@ class SheetActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!canEdit) {
-      return KeyedSubtree(key: Key('$prefix-close'), child: PillButton(label: SheetStrings.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()));
+      return KeyedSubtree(key: Key('$prefix-close'), child: PillButton(label: context.l10n.sheetClose, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()));
     }
     return Row(children: [
-      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: SheetStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
+      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: context.l10n.sheetCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
       const SizedBox(width: 8),
-      Expanded(child: KeyedSubtree(key: Key('$prefix-done'), child: PillButton(label: SheetStrings.done, leading: 'check', onTap: doneEnabled ? onDone : null))),
+      Expanded(child: KeyedSubtree(key: Key('$prefix-done'), child: PillButton(label: context.l10n.sheetDone, leading: 'check', onTap: doneEnabled ? onDone : null))),
     ]);
   }
 }
@@ -94,8 +94,8 @@ class SheetField extends StatelessWidget {
               controller: controller,
               enabled: enabled,
               onChanged: onChanged,
-              style: ts(t.ink, 16),
-              decoration: InputDecoration(border: InputBorder.none, isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 15), hintText: hint, hintStyle: ts(t.ink3, 16)),
+              style: ts(t.ink, AppTokens.tBody),
+              decoration: InputDecoration(border: InputBorder.none, isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 15), hintText: hint, hintStyle: ts(t.ink3, AppTokens.tBody)),
             ),
           ),
         ),

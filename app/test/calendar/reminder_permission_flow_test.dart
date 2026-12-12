@@ -2,7 +2,7 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_reminder_permission_service.dart';
 import 'package:best_note/data/providers/reminder_providers.dart';
 import 'package:best_note/data/reminders/reminder_permission.dart';
-import 'package:best_note/features/calendar/reminder_permission_flow.dart';
+import 'package:best_note/core/widgets/notif_permission_flow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

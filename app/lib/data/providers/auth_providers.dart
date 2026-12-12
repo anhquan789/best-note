@@ -78,3 +78,12 @@ class AuthController extends Notifier<AuthUiState> {
 }
 
 final authControllerProvider = NotifierProvider<AuthController, AuthUiState>(AuthController.new);
+
+/// Người dùng đang đăng nhập để hiện ở màn Tài khoản. Bản release chưa nối Firebase nên repository ném lỗi: coi như chưa có người dùng.
+final currentAccountProvider = Provider<AuthUser?>((ref) {
+  try {
+    return ref.watch(authRepositoryProvider).currentUser;
+  } catch (_) {
+    return null;
+  }
+});

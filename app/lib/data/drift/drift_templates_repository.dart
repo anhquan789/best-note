@@ -1,3 +1,4 @@
+import '../models/stored_texts.dart';
 import 'package:drift/drift.dart';
 
 import '../db/app_database.dart';
@@ -10,12 +11,15 @@ import 'record_id.dart';
 
 /// Mẫu của team lưu trong Drift (mẫu có sẵn nằm trong mã, không lưu ở đây).
 class DriftTemplatesRepository implements TemplatesRepository {
-  DriftTemplatesRepository(this.db, {this.actorName = _anon, this.newId = newRecordId, this.outbox});
+  DriftTemplatesRepository(this.db, {this.actorName = _anon, this.newId = newRecordId, this.outbox, StoredTexts Function()? texts}) : texts = texts ?? (() => StoredTexts.vi);
   static String _anon() => '';
   final AppDatabase db;
 
   /// Tên người tạo ghi vào mẫu mới. TODO(M1): lấy từ hồ sơ Firebase Auth.
   final String Function() actorName;
+
+  /// Chữ lưu theo ngôn ngữ lúc tạo mẫu (mặc định tiếng Việt).
+  final StoredTexts Function() texts;
   final String Function() newId;
   final OutboxRecorder? outbox;
 
@@ -24,7 +28,7 @@ class DriftTemplatesRepository implements TemplatesRepository {
 
   @override
   Future<NoteTemplate> create(String name, List<TemplateBlock> blocks) => db.transaction(() async {
-        final t = NoteTemplate(id: newId(), name: name, description: 'Mẫu của team.', icon: 'star', colorIndex: 3, blocks: blocks, custom: true, createdBy: actorName());
+        final t = NoteTemplate(id: newId(), name: name, description: texts().teamTemplateDescription, icon: 'star', colorIndex: 3, blocks: blocks, custom: true, createdBy: actorName());
         await db.templates.insert(t);
         await outbox?.record(entity: 'template', entityId: t.id, kind: OutboxKind.create, payload: templatePayload(t), baseRevision: -1);
         return t;

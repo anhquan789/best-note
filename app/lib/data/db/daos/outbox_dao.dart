@@ -21,6 +21,7 @@ class OutboxDao {
             payload: op.payload,
             baseRevision: op.baseRevision,
             createdAt: op.createdAt.toUtc(),
+            baseDoc: Value(op.baseDoc),
           ),
           mode: InsertMode.insertOrIgnore,
         );
@@ -82,6 +83,15 @@ class OutboxDao {
   /// Hủy mọi thao tác chờ (kể cả xung đột/bị từ chối) của một bản ghi, ví dụ khi bản ghi mới tạo bị bỏ trước khi kịp gửi. Trả về số thao tác đã hủy.
   Future<int> removeForEntity(String entity, String entityId) => (_db.delete(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId))).go();
 
+  /// Bản gốc của lần sửa chưa đồng bộ ĐẦU TIÊN của bản ghi (thao tác chờ hoặc xung đột có bản gốc, sớm nhất); null nếu chưa có thao tác nào mang bản gốc.
+  Future<String?> pendingBaseDoc(String entity, String entityId) async {
+    final q = _db.select(_t)
+      ..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId) & r.baseDoc.isNotNull() & r.status.isIn([OutboxStatus.pending.index, OutboxStatus.conflict.index]))
+      ..orderBy([(r) => OrderingTerm.asc(r.seq)])
+      ..limit(1);
+    return (await q.getSingleOrNull())?.baseDoc;
+  }
+
   /// Còn thao tác `create` CHƯA gửi của bản ghi: máy chủ chưa biết bản ghi này nên bỏ nó chỉ cần hủy hàng đợi, không cần gửi xóa.
   Future<bool> hasUnsentCreate(String entity, String entityId) async =>
       (await (_db.select(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.create.index))).get()).isNotEmpty;
@@ -116,5 +126,6 @@ class OutboxDao {
         nextAttemptAt: r.nextAttemptAt?.toUtc(),
         lastError: r.lastError,
         remote: r.remote,
+        baseDoc: r.baseDoc,
       );
 }

@@ -24,7 +24,7 @@ final appDatabaseProvider = Provider<AppDatabase>((ref) {
 });
 
 /// Xếp thao tác ghi vào outbox (cùng giao dịch với bản ghi) cho các repository Drift ở release; mã thao tác là UUID máy khách.
-final outboxRecorderProvider = Provider<OutboxRecorder>(
+final Provider<OutboxRecorder> outboxRecorderProvider = Provider<OutboxRecorder>(
   (ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), newOpId: newUuid, // Chạy ở zone gốc: `onRecorded` được gọi BÊN TRONG giao dịch của Drift; việc của bộ điều phối (truy vấn, hẹn giờ) phải ở ngoài zone giao dịch.
       onRecorded: () => Zone.root.run(() => ref.read(syncCoordinatorProvider).onLocalWrite())),
 );
