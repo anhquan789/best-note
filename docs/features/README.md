@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 127 thư mục chức năng.
+Tổng: 128 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -54,6 +54,7 @@ Tổng: 127 thư mục chức năng.
 | [i18n-data-layer-8](i18n-data-layer-8/README.md) | Q61 lát 8: lý do xác thực có kiểu, bỏ chuỗi Việt chết ở khóa, đính kèm, ma trận quyền |  |  |
 | [i18n-data-layer-9](i18n-data-layer-9/README.md) | Q61 lát 9 (kết): quét chuỗi cứng `lib/data/**` và `lib/core/**`, sửa các chỗ rò còn lại |  |  |
 | [i18n-foundation](i18n-foundation/README.md) | Nền tảng đa ngôn ngữ (vi/en/ja) |  |  |
+| [i18n-hardcode-pr-gate](i18n-hardcode-pr-gate/README.md) | Rà chỗ hở của bộ quét chuỗi cứng và thêm quét còn thiếu | WP-18 |  |
 | [i18n-ja-all-routes](i18n-ja-all-routes/README.md) | Q57: duyệt mọi route ở ja/en, chữ 200%, sáng/tối |  |  |
 | [i18n-notes-calendar](i18n-notes-calendar/README.md) | Đa ngôn ngữ cho nhóm Ghi chú (Q48, phần 1/2) |  |  |
 | [i18n-rest](i18n-rest/README.md) | Đa ngôn ngữ phần còn lại, đợt 1: quản trị không gian, thành viên, sheet giao việc (Q56) |  |  |
