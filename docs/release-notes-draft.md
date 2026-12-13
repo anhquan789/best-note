@@ -136,6 +136,7 @@
 - Ô ngày ở lịch tháng theo đúng quy tắc của prototype. _(nguồn: docs/features/month-cell-more-allday)_
 - Ở bảng ngày phía dưới lịch tháng (khung 402), chữ "Mở ngày" nằm sát nút "+ Thêm" và tiêu đề nằm sát "Mở ngày", nhìn như một cụm dính liền. _(nguồn: docs/features/month-day-row-spacing)_
 - Prototype đặt hai mũi tên nhỏ ngay đầu dòng gợi ý "Vuốt ngang để đổi tháng · chạm ngày để xem trước" (ngoài cặp mũi tên lớn cạnh "Hôm nay"). _(nguồn: docs/features/month-hint-arrows)_
+- Prototype có hàng chip "Tất cả" và "Chưa đọc · N" ở đầu hộp thông báo; app không có. _(nguồn: docs/features/notif-filter-chips)_
 - Khi chưa gõ, màn tìm kiếm hiện đúng bố cục prototype thay vì danh sách "Tất cả ghi chú" dài. _(nguồn: docs/features/search-empty-state)_
 - Tab "Sự kiện" trước đây hiện nhưng chỉ ghi "sắp có". _(nguồn: docs/features/search-events-tab)_
 - Tìm kiếm: chip lọc "Tất cả" và "Chỉ lịch". _(nguồn: docs/features/search-filter-chips)_

@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 150 thư mục chức năng.
+Tổng: 151 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -99,6 +99,7 @@ Tổng: 150 thư mục chức năng.
 | [note-versions-more](note-versions-more/README.md) | Lịch sử phiên bản: so sánh, đặt tên, dòng thời gian (lát 2) | WP-06 | `SCR-VER-COMPARE`, `SCR-VER-NAME`, `SCR-VER-SCRUB` |
 | [note-versions-ui](note-versions-ui/README.md) | Lịch sử, xem và khôi phục phiên bản ghi chú |  |  |
 | [notes-views](notes-views/README.md) | Chế độ thư viện và Thư mục thông minh |  |  |
+| [notif-filter-chips](notif-filter-chips/README.md) | Thông báo: chip lọc "Tất cả" và "Chưa đọc · N" | WP-19 | `SCR-NOTIF-LIST` |
 | [notif-more](notif-more/README.md) | Thông báo: giờ yên lặng cho lời nhắc, hộp Thông báo |  |  |
 | [notif-permission-flow](notif-permission-flow/README.md) | Luồng xin quyền thông báo (lát 1) | WP-11 | `SCR-NOTIF-PRIMER`, `SCR-NOTIF-OSPROMPT`, `SCR-NOTIF-DENIED`, `SCR-NOTIF-SETTINGS` |
 | [parity-audit-1](parity-audit-1/README.md) | Đối chiếu prototype và app, đợt 1 (6 màn dùng nhiều nhất) | WP-19 |  |

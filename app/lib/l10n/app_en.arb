@@ -787,6 +787,17 @@
   "notifEmptyTitle": "No notifications yet",
   "notifEmptyText": "Meeting invites, time changes, @mentions and assigned tasks will show up here.",
   "notifHint": "Swipe right to mark as read, or tap the blue dot.",
+  "notifFilterAll": "All",
+  "notifFilterUnread": "Unread · {n}",
+  "@notifFilterUnread": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifCaughtUpTitle": "You’re all caught up",
+  "notifCaughtUpText": "New notifications will show up here.",
   "notifUnderstood": "Got it",
   "notifLoading": "Loading notifications",
   "notifToday": "Today",

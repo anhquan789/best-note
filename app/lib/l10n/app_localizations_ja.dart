@@ -2474,6 +2474,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifHint => '右にスワイプして既読にするか、青い点をタップします。';
 
   @override
+  String get notifFilterAll => 'すべて';
+
+  @override
+  String notifFilterUnread(int n) {
+    return '未読 · $n';
+  }
+
+  @override
+  String get notifCaughtUpTitle => 'すべて既読です';
+
+  @override
+  String get notifCaughtUpText => '新しい通知はここに表示されます。';
+
+  @override
   String get notifUnderstood => '了解';
 
   @override

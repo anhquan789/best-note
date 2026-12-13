@@ -1446,6 +1446,17 @@
   "notifEmptyTitle": "Chưa có thông báo nào",
   "notifEmptyText": "Lời mời họp, đổi giờ, @nhắc đến và công việc được giao sẽ hiện ở đây.",
   "notifHint": "Vuốt sang phải để đánh dấu đã đọc, hoặc chạm chấm xanh.",
+  "notifFilterAll": "Tất cả",
+  "notifFilterUnread": "Chưa đọc · {n}",
+  "@notifFilterUnread": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifCaughtUpTitle": "Bạn đã đọc hết",
+  "notifCaughtUpText": "Thông báo mới sẽ hiện ở đây.",
   "notifUnderstood": "Đã hiểu",
   "notifLoading": "Đang tải thông báo",
   "notifToday": "Hôm nay",
