@@ -52,8 +52,8 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
             children: [
               Row(children: [
                 Container(
-                  width: 64,
-                  height: 64,
+                  width: AppTokens.d64,
+                  height: AppTokens.d64,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
                   child: Text('Q', style: ts(t.primaryInk, AppTokens.tHeading, w: FontWeight.w800)),
@@ -116,8 +116,8 @@ class _CreateCard extends StatelessWidget {
         decoration: cardDecoration(t),
         child: Row(children: [
           Container(
-            width: 48,
-            height: 48,
+            width: AppTokens.touch,
+            height: AppTokens.touch,
             alignment: Alignment.center,
             decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d14)),
             child: AppIcon('plus', color: t.primaryInk),
@@ -155,8 +155,8 @@ class _JoinCard extends StatelessWidget {
         children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
-              width: 48,
-              height: 48,
+              width: AppTokens.touch,
+              height: AppTokens.touch,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.d14)),
               child: AppIcon('link', color: t.warn),
@@ -174,7 +174,7 @@ class _JoinCard extends StatelessWidget {
           Row(children: [
             Expanded(
               child: Container(
-                height: 48,
+                height: AppTokens.touch,
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                 decoration: BoxDecoration(
                   color: t.surface,
@@ -191,8 +191,8 @@ class _JoinCard extends StatelessWidget {
             ),
             const SizedBox(width: AppTokens.s2),
             Container(
-              width: 48,
-              height: 48,
+              width: AppTokens.touch,
+              height: AppTokens.touch,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: t.primarySoft, shape: BoxShape.circle),
               child: AppIcon.sm('copy', color: t.primary),
