@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 140 thư mục chức năng.
+Tổng: 141 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -35,6 +35,7 @@ Tổng: 140 thư mục chức năng.
 | [dead-code-test-only-pair](dead-code-test-only-pair/README.md) | Xử lý hai mục "test_only" của dead_code_scan | WP-19 |  |
 | [edit-ime-offline](edit-ime-offline/README.md) | Gõ tiếng Việt/Nhật (IME) và sửa ngoại tuyến rồi gộp |  |  |
 | [edit-presence](edit-presence/README.md) | Ai đang xem ghi chú (hiện diện) |  |  |
+| [editor-header-compact](editor-header-compact/README.md) | Đầu màn soạn ghi chú gọn: 3 nút nhanh và menu "Thêm" | WP-19 | `SCR-EDIT-NOTE` |
 | [editor-open-last](editor-open-last/README.md) | Q90: mở lại ghi chú đang sửa dở khi mở app | WP-15/WP-02 | `SCR-SET-NOTES` |
 | [editor-reads-notes-prefs](editor-reads-notes-prefs/README.md) | Q88: trình soạn thảo đọc cài đặt Ghi chú | WP-15/WP-02 | `SCR-SET-NOTES`, `SCR-EDITOR` |
 | [event-meeting-mode](event-meeting-mode/README.md) | Chế độ họp và Chữ thành sự kiện |  |  |

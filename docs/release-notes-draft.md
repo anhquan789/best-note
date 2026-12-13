@@ -129,6 +129,7 @@
 
 ## Trợ năng và hiệu năng
 
+- Khối ~12 nút tắt ở đầu màn soạn ghi chú chiếm khoảng 40% chiều cao màn trước khi tới nội dung. _(nguồn: docs/features/editor-header-compact)_
 - Bắt lỗi toàn cục, nhật ký lỗi cục bộ và khối "Có lỗi xảy ra". _(nguồn: docs/features/global-error-handling)_
 - Ô ngày ở lịch tháng theo đúng quy tắc của prototype. _(nguồn: docs/features/month-cell-more-allday)_
 - Khi chưa gõ, màn tìm kiếm hiện đúng bố cục prototype thay vì danh sách "Tất cả ghi chú" dài. _(nguồn: docs/features/search-empty-state)_

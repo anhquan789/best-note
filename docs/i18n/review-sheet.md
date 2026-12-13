@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3505 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3143; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3507 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3145; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -384,7 +384,7 @@ Tổng: 3505 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3143)
+## Còn lại (3145)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3306,6 +3306,8 @@ Tổng: 3505 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `edPageAddBlock` | ed | (nhóm: ed) | Thêm khối | Add block | ブロックを追加 |  |  |
 | `edPageMoveUp` | ed | (nhóm: ed) | Đưa khối lên | Move block up | ブロックを上へ |  |  |
 | `edPageMoveDown` | ed | (nhóm: ed) | Đưa khối xuống | Move block down | ブロックを下へ |  |  |
+| `edMoreChip` | ed | (nhóm: ed) | Thêm | More | その他 |  |  |
+| `edMoreTitle` | ed | (nhóm: ed) | Thao tác khác | More actions | その他の操作 |  |  |
 | `edPageDeleteBlock` | ed | (nhóm: ed) | Xóa khối | Delete block | ブロックを削除 |  |  |
 | `edPageEditedElsewhere` | ed | (nhóm: ed) | Ghi chú đã được sửa ở nơi khác | The note was edited elsewhere | ノートは別の場所で編集されました |  |  |
 | `edPageNotSaved` | ed | (nhóm: ed) | Chưa lưu được | Couldn't save | 保存できませんでした |  |  |
