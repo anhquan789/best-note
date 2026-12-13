@@ -22,11 +22,11 @@ class FakeNotificationInboxRepository implements NotificationInboxRepository {
     if (scenario == FakeInboxScenario.empty) return const [];
     DateTime ago(Duration d) => _now.subtract(d);
     return List.of(_items ??= [
-      InboxItem(id: 'n1', kind: NotifyKind.invited, title: 'Linh Trần mời bạn vào “Họp kế hoạch quý 4”', body: 'Thứ Sáu 09:00 · Phòng Hoa Mai', atUtc: ago(const Duration(minutes: 12))),
-      InboxItem(id: 'n2', kind: NotifyKind.changed, title: '“Review thiết kế màn hình” đổi giờ', body: 'Từ 15:00 sang 16:00 hôm nay', atUtc: ago(const Duration(hours: 2))),
-      InboxItem(id: 'n3', kind: NotifyKind.mention, title: 'Minh Nguyễn nhắc đến bạn', body: '“@Quân xem giúp mục ngân sách nhé”', atUtc: ago(const Duration(hours: 5)), read: true),
-      InboxItem(id: 'n4', kind: NotifyKind.task, title: 'Bạn được giao “Gửi báo giá cho Kuma”', body: 'Hạn thứ Năm', atUtc: ago(const Duration(days: 1, hours: 1))),
-      InboxItem(id: 'n5', kind: NotifyKind.reply, title: 'Hà Lê trả lời bình luận của bạn', body: '“Đã cập nhật con số mới”', atUtc: ago(const Duration(days: 3)), read: true),
+      InboxItem(id: 'n1', kind: NotifyKind.invited, title: 'Linh Trần mời bạn vào “Họp kế hoạch quý 4”', body: 'Thứ Sáu 09:00 · Phòng Hoa Mai', atUtc: ago(const Duration(minutes: 12)), actorName: 'Linh Trần'),
+      InboxItem(id: 'n2', kind: NotifyKind.changed, title: '“Review thiết kế màn hình” đổi giờ', body: 'Từ 15:00 sang 16:00 hôm nay', atUtc: ago(const Duration(hours: 2)), actorName: 'Linh Trần'),
+      InboxItem(id: 'n3', kind: NotifyKind.mention, title: 'Minh Nguyễn nhắc đến bạn', body: '“@Quân xem giúp mục ngân sách nhé”', atUtc: ago(const Duration(hours: 5)), read: true, actorName: 'Minh Nguyễn'),
+      InboxItem(id: 'n4', kind: NotifyKind.task, title: 'Bạn được giao “Gửi báo giá cho Kuma”', body: 'Hạn thứ Năm', atUtc: ago(const Duration(days: 1, hours: 1)), actorName: 'Linh Trần'),
+      InboxItem(id: 'n5', kind: NotifyKind.reply, title: 'Hà Lê trả lời bình luận của bạn', body: '“Đã cập nhật con số mới”', atUtc: ago(const Duration(days: 3)), read: true, actorName: 'Hà Lê'),
       InboxItem(id: 'n6', kind: NotifyKind.mention, title: 'Nội dung đã bị gỡ khỏi bạn', body: 'Bí mật của không gian khác', atUtc: ago(const Duration(days: 4)), hidden: true),
     ]);
   }

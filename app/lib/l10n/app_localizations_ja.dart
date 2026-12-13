@@ -2512,7 +2512,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifEarlier => 'それ以前';
 
   @override
-  String get notifUnreadLabel => '未読';
+  String get notifNew => '新着';
+
+  @override
+  String get notifNoAccess => '権限なし';
 
   @override
   String get shareShare => '共有';

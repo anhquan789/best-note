@@ -2593,7 +2593,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get notifEarlier => 'Trước đó';
 
   @override
-  String get notifUnreadLabel => 'chưa đọc';
+  String get notifNew => 'Mới';
+
+  @override
+  String get notifNoAccess => 'Không có quyền';
 
   @override
   String get shareShare => 'Chia sẻ';

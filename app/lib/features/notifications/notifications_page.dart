@@ -104,14 +104,23 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
         for (final day in InboxDay.values)
           if (groups[day] != null) ...[
             Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s4, AppTokens.s5, AppTokens.s2), child: Semantics(header: true, child: Text(labels[day]!.toUpperCase(), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6)))),
-            for (final e in groups[day]!)
-              _Row(
-                item: e,
-                icon: _icon(e.kind),
-                time: _time(context.l10n.localeName, e, now, tz, day),
-                onOpen: () => _open(context, ref, e),
-                onMarkRead: () => ref.read(inboxProvider.notifier).markRead(e.id),
-              ),
+            Container(
+              key: Key('notif-card-${day.name}'),
+              margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+              child: Column(children: [
+                for (final (n, e) in groups[day]!.indexed)
+                  _Row(
+                    item: e,
+                    first: n == 0,
+                    icon: _icon(e.kind),
+                    time: _time(context.l10n.localeName, e, now, tz, day),
+                    onOpen: () => _open(context, ref, e),
+                    onMarkRead: () => ref.read(inboxProvider.notifier).markRead(e.id),
+                  ),
+              ]),
+            ),
           ],
         Padding(padding: const EdgeInsets.all(AppTokens.s5), child: Text(context.l10n.notifHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4))),
       ]);
@@ -170,48 +179,94 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
 }
 
 class _Row extends StatelessWidget {
-  const _Row({required this.item, required this.icon, required this.time, required this.onOpen, required this.onMarkRead});
+  const _Row({required this.item, required this.first, required this.icon, required this.time, required this.onOpen, required this.onMarkRead});
   final InboxItem item;
+  final bool first;
   final String icon, time;
   final VoidCallback onOpen, onMarkRead;
+
+  Color _badgeColor(AppTokens t) => switch (item.kind) {
+        NotifyKind.invited => t.primary,
+        NotifyKind.changed => t.warn,
+        NotifyKind.reminder => t.accent,
+        NotifyKind.mention => t.info,
+        NotifyKind.task => t.success,
+        NotifyKind.reply => t.ink2,
+      };
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final d = displayText(item, context.l10n);
+    // Avatar người gửi chỉ khi biết người gửi và nội dung không bị ẩn (mục mất quyền không lộ tên).
+    final actor = item.hidden ? null : item.actorName;
+    final avatar = actor == null
+        ? Container(width: AppTokens.touchMin - AppTokens.s2, height: AppTokens.touchMin - AppTokens.s2, alignment: Alignment.center, decoration: BoxDecoration(color: t.surface2, shape: BoxShape.circle), child: AppIcon.sm(icon, color: t.ink2))
+        : Stack(clipBehavior: Clip.none, children: [
+            KeyedSubtree(key: Key('row-avatar-${item.id}'), child: SheetAvatar(initial: actor.characters.first.toUpperCase(), colorIndex: actor.codeUnits.fold<int>(0, (a, b) => a + b), size: AppTokens.touchMin - AppTokens.s2)),
+            PositionedDirectional(
+              end: -AppTokens.s1,
+              bottom: -AppTokens.s1,
+              child: Container(
+                key: Key('row-badge-${item.id}'),
+                width: AppTokens.d22,
+                height: AppTokens.d22,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: _badgeColor(t), shape: BoxShape.circle, border: Border.all(color: t.surface, width: AppTokens.sHalf)),
+                child: AppIcon.sm(icon, color: t.onColor),
+              ),
+            ),
+          ]);
+    Widget pill(Key key, String text, Color bg, Color fg, {String? lead}) => Container(
+          key: key,
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.d1p5),
+          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (lead != null) ...[AppIcon.sm(lead, color: fg), const SizedBox(width: AppTokens.s1)],
+            Text(text, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)),
+          ]),
+        );
     final row = Semantics(
       button: true,
-      label: '${d.title}. ${d.body}. $time${item.read ? '' : '. ${context.l10n.notifUnreadLabel}'}',
+      label: '${d.title}. ${d.body}. $time${item.read ? '' : '. ${context.l10n.notifNew}'}',
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('inbox-${item.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: onOpen,
         child: Container(
+          key: Key('row-bg-${item.id}'),
           constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
-          color: item.read ? t.bg : t.primarySoft,
-          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5, vertical: AppTokens.s3),
+          decoration: BoxDecoration(
+            gradient: item.read ? null : LinearGradient(colors: [t.primarySoft, t.surface], stops: const [0, AppTokens.notifUnreadFade]),
+            border: first ? null : Border(top: BorderSide(color: t.line)),
+          ),
+          padding: const EdgeInsetsDirectional.fromSTEB(AppTokens.s4, AppTokens.s3, 0, AppTokens.s3),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: AppTokens.touchMin - AppTokens.s2, height: AppTokens.touchMin - AppTokens.s2, alignment: Alignment.center, decoration: BoxDecoration(color: t.surface2, shape: BoxShape.circle), child: AppIcon.sm(item.hidden ? 'lock' : icon, color: t.ink2)),
+            Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: avatar),
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(d.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: item.read ? FontWeight.w500 : FontWeight.w700, h: 1.3)),
+                Text(d.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(item.read ? t.ink2 : t.ink, AppTokens.tBody, w: item.read ? FontWeight.w500 : FontWeight.w700, h: 1.3)),
                 const SizedBox(height: AppTokens.s1),
                 Text(d.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+                const SizedBox(height: AppTokens.s1),
+                Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  Text(time, style: ts(t.ink3, AppTokens.tXs)),
+                  if (!item.read) pill(Key('row-new-${item.id}'), context.l10n.notifNew, t.warnSoft, t.warn),
+                  if (item.hidden) pill(Key('row-noaccess-${item.id}'), context.l10n.notifNoAccess, t.dangerSoft, t.danger, lead: 'lock'),
+                ]),
               ]),
             ),
-            const SizedBox(width: AppTokens.s2),
-            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Text(time, style: ts(t.ink3, AppTokens.tXs)),
-              if (!item.read)
-                GestureDetector(
-                  key: Key('dot-${item.id}'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: onMarkRead,
-                  child: SizedBox(width: AppTokens.touchMin, height: AppTokens.touchMin - AppTokens.s3, child: Align(alignment: Alignment.centerRight, child: Container(width: AppTokens.s3, height: AppTokens.s3, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle)))),
-                ),
-            ]),
+            if (!item.read)
+              GestureDetector(
+                key: Key('dot-${item.id}'),
+                behavior: HitTestBehavior.opaque,
+                onTap: onMarkRead,
+                child: SizedBox(width: AppTokens.touchMin + AppTokens.s1, height: AppTokens.touchMin, child: Center(child: Container(width: AppTokens.s3, height: AppTokens.s3, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle)))),
+              )
+            else
+              const SizedBox(width: AppTokens.s4),
           ]),
         ),
       ),
