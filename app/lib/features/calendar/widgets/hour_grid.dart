@@ -147,7 +147,7 @@ class _HourGridState extends State<HourGrid> {
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
                     const SizedBox(height: AppTokens.sHalf),
-                    Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1))),
+                    Container(width: AppTokens.d32, height: AppTokens.d32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1))),
                   ]),
                 ),
               ),
@@ -174,7 +174,7 @@ class _HourGridState extends State<HourGrid> {
                           margin: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
                           decoration: BoxDecoration(color: mix(e.colorIndex), borderRadius: BorderRadius.circular(AppTokens.d6)),
                           child: Row(children: [
-                            Container(width: 3, height: 26, color: palette[e.colorIndex % palette.length]),
+                            Container(width: AppTokens.d3, height: AppTokens.d26, color: palette[e.colorIndex % palette.length]),
                             const SizedBox(width: AppTokens.s1),
                             Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.d3), child: Text(e.title, maxLines: detail ? null : 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tXs, w: FontWeight.w600, h: 1.25)))),
                           ]),
@@ -203,10 +203,10 @@ class _HourGridState extends State<HourGrid> {
               child: Stack(children: [
                 if (todayCol >= 0) Positioned(left: gw + colW * todayCol, width: colW, top: 0, bottom: 0, child: ColoredBox(color: t.accent.withValues(alpha: .08))),
                 for (var h = 0; h < 24; h++) ...[
-                  Positioned(left: gw, right: 0, top: h * hh, child: Container(height: 1, color: t.line)),
+                  Positioned(left: gw, right: 0, top: h * hh, child: Container(height: AppTokens.dPx, color: t.line)),
                   if (h > 0) Positioned(left: 0, width: gw, top: h * hh - 8, child: Padding(padding: const EdgeInsets.only(right: AppTokens.s1h), child: Text(labels.hm(DateTime(2000, 1, 1, h)), maxLines: 1, textAlign: TextAlign.right, style: ts(t.ink3, AppTokens.tXs, h: 1.2)))),
                 ],
-                for (var i = 0; i < n; i++) Positioned(left: gw + colW * i, top: 0, bottom: 0, child: Container(width: 1, color: t.line)),
+                for (var i = 0; i < n; i++) Positioned(left: gw + colW * i, top: 0, bottom: 0, child: Container(width: AppTokens.dPx, color: t.line)),
                 // Lớp bắt cử chỉ nằm DƯỚI các khối sự kiện nên khối vẫn nhận chạm của nó. Chỉ có khi được phép tạo.
                 // Cử chỉ chỉ dành cho con trỏ: với trình đọc màn hình, một vùng chạm phủ cả lưới không có ý nghĩa (đã có nút "Tạo sự kiện").
                 if (create != null)
@@ -325,7 +325,7 @@ class _HourGridState extends State<HourGrid> {
                     left: gw - 5,
                     right: 0,
                     top: nowMinutes / 60 * hh - 4,
-                    child: ExcludeSemantics(child: Row(key: const ValueKey('now-line'), children: [Container(width: 10, height: 10, decoration: BoxDecoration(color: t.danger, shape: BoxShape.circle)), Expanded(child: Container(height: 2, color: t.danger))])),
+                    child: ExcludeSemantics(child: Row(key: const ValueKey('now-line'), children: [Container(width: AppTokens.d10, height: AppTokens.d10, decoration: BoxDecoration(color: t.danger, shape: BoxShape.circle)), Expanded(child: Container(height: AppTokens.sHalf, color: t.danger))])),
                   ),
               ]),
             );
@@ -371,7 +371,7 @@ class _EventBlock extends StatelessWidget {
         child: ColoredBox(
           color: fill,
           child: Row(children: [
-            Container(width: 3, color: bar),
+            Container(width: AppTokens.d3, color: bar),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(detail ? AppTokens.s1h : AppTokens.d3, AppTokens.d3, detail ? AppTokens.s1h : AppTokens.sHalf, AppTokens.d3),
