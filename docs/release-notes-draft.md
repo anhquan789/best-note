@@ -129,6 +129,7 @@
 
 ## Trợ năng và hiệu năng
 
+- Người dùng chọn một đoạn chữ rồi in đậm, nghiêng hoặc gạch chân; định dạng được lưu, đồng bộ, xuất Markdown và không làm hỏng ghi chú cũ. _(nguồn: docs/features/editor-inline-format)_
 - Bắt lỗi toàn cục, nhật ký lỗi cục bộ và khối "Có lỗi xảy ra". _(nguồn: docs/features/global-error-handling)_
 - Khi chưa gõ, màn tìm kiếm hiện đúng bố cục prototype thay vì danh sách "Tất cả ghi chú" dài. _(nguồn: docs/features/search-empty-state)_
 - Tab "Sự kiện" trước đây hiện nhưng chỉ ghi "sắp có". _(nguồn: docs/features/search-events-tab)_
