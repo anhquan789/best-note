@@ -337,7 +337,6 @@ class _Fab extends StatelessWidget {
     return Semantics(
       button: true,
       label: context.l10n.notesCreate,
-      onLongPress: onLongPress,
       onLongPressHint: context.l10n.notesFabPickTemplate,
       child: GestureDetector(
         onTap: onTap,
