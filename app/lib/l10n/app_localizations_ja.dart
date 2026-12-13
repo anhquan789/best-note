@@ -7969,9 +7969,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authProfileTitle => 'プロフィール';
 
   @override
-  String get authProfileOwnerBadge => 'オーナー';
-
-  @override
   String get authProfileName => '表示名';
 
   @override
@@ -7997,6 +7994,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authProfileSave => '保存';
+
+  @override
+  String get authProfileSaved => 'プロフィールを保存しました';
+
+  @override
+  String get authProfileNameEmpty => '表示名を入力してください';
+
+  @override
+  String get authProfileNameTooLong => '名前が長すぎます（最大40文字）';
 
   @override
   String get authExpiredDeletedTitle => 'アカウントは存在しません';

@@ -3,6 +3,7 @@ import 'dart:async';
 import '../errors/err_code.dart';
 import '../../core/models/workspace_role.dart';
 import '../models/member.dart';
+import '../profile/profile_name.dart';
 import '../repositories/members_repository.dart';
 
 enum FakeMembersScenario { normal, empty, loading, error }
@@ -51,6 +52,14 @@ class FakeMembersRepository implements MembersRepository {
     if (cur == null) throw MemberException(ErrCode.memberGone.msg);
     if (cur.role != expected) throw MemberException.conflict(cur);
     _items = [for (final m in items) m.id == id ? m.copyWith(role: to) : m];
+  }
+
+  @override
+  Future<void> setDisplayName(String id, String name) async {
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    final items = _items ?? await load();
+    if (!items.any((m) => m.id == id)) throw MemberException(ErrCode.memberGone.msg);
+    _items = [for (final m in items) m.id == id ? m.copyWith(name: name, initial: profileInitial(name)) : m];
   }
 
   @override
