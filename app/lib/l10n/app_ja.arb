@@ -3271,6 +3271,22 @@
   "edEdImagesChip": "写真 · {n}",
   "edEdCommentsChipEmpty": "コメント",
   "edEdCommentsChip": "コメント · {n}",
+  "edEdBlockComments": "この段落にコメントが{n}件あります",
+  "@edEdBlockComments": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edEdCommentsUnresolved": "コメント、未解決{n}件",
+  "@edEdCommentsUnresolved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "edPageSaveBeforeAssign": "タスクを割り当てる前にノートを保存してください。",
   "edPageTodo": "やること",
   "edPageNoAccessTitle": "このノートを閲覧する権限がありません",

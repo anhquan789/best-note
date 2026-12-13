@@ -11242,6 +11242,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String edEdBlockComments(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Paragraph has $n comments',
+      one: 'Paragraph has 1 comment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String edEdCommentsUnresolved(int n) {
+    return 'Comments, $n unresolved';
+  }
+
+  @override
   String get edPageSaveBeforeAssign => 'Save the note before assigning a task.';
 
   @override

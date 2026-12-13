@@ -5502,6 +5502,22 @@
       }
     }
   },
+  "edEdBlockComments": "Đoạn có {n} bình luận",
+  "@edEdBlockComments": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edEdCommentsUnresolved": "Bình luận, {n} chưa xử lý",
+  "@edEdCommentsUnresolved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "edPageSaveBeforeAssign": "Hãy lưu ghi chú trước khi giao việc.",
   "edPageTodo": "Việc cần làm",
   "edPageNoAccessTitle": "Bạn không có quyền xem ghi chú này",

@@ -86,6 +86,7 @@ class AppIcon extends StatelessWidget {
     'alert': '<path d="M12 4l9.5 16.5h-19z"/><path d="M12 10v5M12 18h.01"/>',
     'user': '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',
     'users': '<circle cx="9" cy="9" r="3.5"/><path d="M2.5 19.5c.8-3.3 3.2-5 6.5-5s5.7 1.7 6.5 5"/><circle cx="17" cy="8" r="2.8"/><path d="M17 13.5c2.5 0 4 1.3 4.7 4"/>',
+    'comment': '<path d="M4 5.500A2.500 2.500 0 016.500 3h11A2.500 2.500 0 0120 5.500v8a2.500 2.500 0 01-2.500 2.500H11l-5 4v-4H6.500A2.500 2.500 0 014 13.500z"/>',
     'note': '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
     'bell_off': '<path d="M6 16V11a6 6 0 011.3-3.7M18 11v5l1.5 2H8M10 20.5a2 2 0 004 0M3 3l18 18"/>',
     'download': '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',

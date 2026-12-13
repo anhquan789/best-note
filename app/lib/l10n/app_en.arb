@@ -3271,6 +3271,22 @@
   "edEdImagesChip": "Photos · {n}",
   "edEdCommentsChipEmpty": "Comments",
   "edEdCommentsChip": "Comments · {n}",
+  "edEdBlockComments": "{n, plural, =1{Paragraph has 1 comment} other{Paragraph has {n} comments}}",
+  "@edEdBlockComments": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edEdCommentsUnresolved": "Comments, {n} unresolved",
+  "@edEdCommentsUnresolved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "edPageSaveBeforeAssign": "Save the note before assigning a task.",
   "edPageTodo": "To-do",
   "edPageNoAccessTitle": "You don't have access to this note",
