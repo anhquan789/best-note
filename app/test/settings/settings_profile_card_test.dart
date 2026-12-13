@@ -5,6 +5,7 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/workspace_switcher_sheet.dart';
 import 'package:best_note/features/settings/settings_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
+import 'package:best_note/l10n/role_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -100,10 +101,9 @@ void main() {
 
   testWidgets('bấm hàng hồ sơ, gói, đồng bộ mở đúng màn', (tester) async {
     for (final e in {'prof-me': 'profile', 'prof-plan': 'plan', 'prof-sync': 'sync'}.entries) {
-      final router = await pump(tester);
+      await pump(tester);
       await tapRow(tester, e.key);
       expect(find.text('ROUTE:${e.value}'), findsOneWidget, reason: e.key);
-      router.dispose;
       await tester.pump(const Duration(seconds: 2));
     }
   });

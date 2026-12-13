@@ -3082,6 +3082,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSyncOffline => 'Offline · 3 pending';
 
   @override
+  String get settingsProfileWorkspace => 'Workspace';
+
+  @override
+  String get settingsProfilePlan => 'Plan';
+
+  @override
+  String get settingsProfileSwitch => 'Switch workspace';
+
+  @override
   String get settingsYourAccount => 'Your account';
 
   @override
