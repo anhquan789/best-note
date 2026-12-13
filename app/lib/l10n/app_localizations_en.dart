@@ -11332,6 +11332,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get edPageMoveDown => 'Move block down';
 
   @override
+  String get edMoreChip => 'More';
+
+  @override
+  String get edMoreTitle => 'More actions';
+
+  @override
   String get edPageDeleteBlock => 'Delete block';
 
   @override

@@ -3299,6 +3299,8 @@
   "edPageAddBlock": "Add block",
   "edPageMoveUp": "Move block up",
   "edPageMoveDown": "Move block down",
+  "edMoreChip": "More",
+  "edMoreTitle": "More actions",
   "edPageDeleteBlock": "Delete block",
   "edPageEditedElsewhere": "The note was edited elsewhere",
   "edPageNotSaved": "Couldn't save",

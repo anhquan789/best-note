@@ -19700,6 +19700,18 @@ abstract class AppLocalizations {
   /// **'Đưa khối xuống'**
   String get edPageMoveDown;
 
+  /// No description provided for @edMoreChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm'**
+  String get edMoreChip;
+
+  /// No description provided for @edMoreTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thao tác khác'**
+  String get edMoreTitle;
+
   /// No description provided for @edPageDeleteBlock.
   ///
   /// In vi, this message translates to:
