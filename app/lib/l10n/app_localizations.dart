@@ -4660,6 +4660,30 @@ abstract class AppLocalizations {
   /// **'Vuốt sang phải để đánh dấu đã đọc, hoặc chạm chấm xanh.'**
   String get notifHint;
 
+  /// No description provided for @notifFilterAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả'**
+  String get notifFilterAll;
+
+  /// No description provided for @notifFilterUnread.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đọc · {n}'**
+  String notifFilterUnread(int n);
+
+  /// No description provided for @notifCaughtUpTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã đọc hết'**
+  String get notifCaughtUpTitle;
+
+  /// No description provided for @notifCaughtUpText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo mới sẽ hiện ở đây.'**
+  String get notifCaughtUpText;
+
   /// No description provided for @notifUnderstood.
   ///
   /// In vi, this message translates to:

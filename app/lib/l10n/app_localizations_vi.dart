@@ -2555,6 +2555,20 @@ class AppLocalizationsVi extends AppLocalizations {
       'Vuốt sang phải để đánh dấu đã đọc, hoặc chạm chấm xanh.';
 
   @override
+  String get notifFilterAll => 'Tất cả';
+
+  @override
+  String notifFilterUnread(int n) {
+    return 'Chưa đọc · $n';
+  }
+
+  @override
+  String get notifCaughtUpTitle => 'Bạn đã đọc hết';
+
+  @override
+  String get notifCaughtUpText => 'Thông báo mới sẽ hiện ở đây.';
+
+  @override
   String get notifUnderstood => 'Đã hiểu';
 
   @override

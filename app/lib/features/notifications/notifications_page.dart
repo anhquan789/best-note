@@ -21,8 +21,16 @@ import '../../l10n/l10n.dart';
 
 /// SCR-NOTIF-LIST — hộp thông báo: nhóm theo ngày, chấm chưa đọc (chạm hoặc vuốt phải để đánh dấu đã đọc), biểu ngữ ngoại tuyến và "thông báo đẩy đang tắt",
 /// mục đã mất quyền xem chỉ hiện câu bảo vệ (không lộ nội dung).
-class NotificationsPage extends ConsumerWidget {
+class NotificationsPage extends ConsumerStatefulWidget {
   const NotificationsPage({super.key});
+
+  @override
+  ConsumerState<NotificationsPage> createState() => _NotificationsPageState();
+}
+
+class _NotificationsPageState extends ConsumerState<NotificationsPage> {
+  /// Chip lọc: false = "Tất cả", true = "Chưa đọc".
+  bool _unreadOnly = false;
 
   String _icon(NotifyKind k) => switch (k) {
         NotifyKind.invited => 'user_plus',
@@ -62,7 +70,7 @@ class NotificationsPage extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final t = context.tokens;
     final inbox = ref.watch(inboxProvider);
     final offline = ref.watch(offlineProvider);
@@ -86,8 +94,11 @@ class NotificationsPage extends ConsumerWidget {
       );
     } else if (items!.isEmpty) {
       body = StateBlock(art: ToneArt(icon: 'bell', tone: NoteTone.neutral), title: context.l10n.notifEmptyTitle, text: context.l10n.notifEmptyText);
+    } else if (_unreadOnly && unread == 0) {
+      body = StateBlock(art: const ToneArt(icon: 'check', tone: NoteTone.ok), title: context.l10n.notifCaughtUpTitle, text: context.l10n.notifCaughtUpText);
     } else {
-      final groups = groupInbox(items, nowUtc: now, viewerTz: tz);
+      final shown = _unreadOnly ? [for (final e in items) if (!e.read) e] : items;
+      final groups = groupInbox(shown, nowUtc: now, viewerTz: tz);
       final labels = {InboxDay.today: context.l10n.notifToday, InboxDay.yesterday: context.l10n.notifYesterday, InboxDay.earlier: context.l10n.notifEarlier};
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         for (final day in InboxDay.values)
@@ -148,6 +159,7 @@ class NotificationsPage extends ConsumerWidget {
                     }),
                   ]),
                 ),
+              if (items != null && items.isNotEmpty) _FilterChips(unreadOnly: _unreadOnly, unread: unread, onChanged: (v) => setState(() => _unreadOnly = v)),
               body,
             ]),
           ),
@@ -214,6 +226,49 @@ class _Row extends StatelessWidget {
       },
       background: Container(color: t.primarySoft, alignment: Alignment.centerLeft, padding: const EdgeInsets.only(left: AppTokens.s5), child: AppIcon('check', color: t.primary)),
       child: row,
+    );
+  }
+}
+
+/// Chip lọc đầu hộp thông báo: "Tất cả" và "Chưa đọc · N" (N là số chưa đọc thật).
+class _FilterChips extends StatelessWidget {
+  const _FilterChips({required this.unreadOnly, required this.unread, required this.onChanged});
+  final bool unreadOnly;
+  final int unread;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    Widget chip(String key, String label, bool on, VoidCallback tap) => Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          onTap: tap,
+          excludeSemantics: true,
+          child: GestureDetector(
+            key: Key(key),
+            behavior: HitTestBehavior.opaque,
+            onTap: tap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.touch),
+              alignment: Alignment.center,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s2),
+                decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: on ? Border.all(color: t.primary, width: AppTokens.d1p5) : null),
+                child: Text(label, style: ts(on ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600)),
+              ),
+            ),
+          ),
+        );
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+      child: Row(children: [
+        chip('notif-filter-all', context.l10n.notifFilterAll, !unreadOnly, () => onChanged(false)),
+        const SizedBox(width: AppTokens.s2),
+        chip('notif-filter-unread', context.l10n.notifFilterUnread(unread), unreadOnly, () => onChanged(true)),
+      ]),
     );
   }
 }

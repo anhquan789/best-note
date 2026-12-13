@@ -2560,6 +2560,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifHint => 'Swipe right to mark as read, or tap the blue dot.';
 
   @override
+  String get notifFilterAll => 'All';
+
+  @override
+  String notifFilterUnread(int n) {
+    return 'Unread · $n';
+  }
+
+  @override
+  String get notifCaughtUpTitle => 'You’re all caught up';
+
+  @override
+  String get notifCaughtUpText => 'New notifications will show up here.';
+
+  @override
   String get notifUnderstood => 'Got it';
 
   @override

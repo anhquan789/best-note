@@ -787,6 +787,17 @@
   "notifEmptyTitle": "通知はまだありません",
   "notifEmptyText": "会議の招待、時間の変更、@メンション、割り当てられたタスクがここに表示されます。",
   "notifHint": "右にスワイプして既読にするか、青い点をタップします。",
+  "notifFilterAll": "すべて",
+  "notifFilterUnread": "未読 · {n}",
+  "@notifFilterUnread": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifCaughtUpTitle": "すべて既読です",
+  "notifCaughtUpText": "新しい通知はここに表示されます。",
   "notifUnderstood": "了解",
   "notifLoading": "通知を読み込み中",
   "notifToday": "今日",

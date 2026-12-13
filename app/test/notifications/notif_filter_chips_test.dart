@@ -2,8 +2,6 @@ import 'dart:ui' show Tristate;
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_notification_inbox_repository.dart';
-import 'package:best_note/data/notifications/inbox.dart';
-import 'package:best_note/data/notifications/notification_prefs.dart';
 import 'package:best_note/data/providers/inbox_providers.dart';
 import 'package:best_note/data/providers/notification_prefs_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
@@ -23,14 +21,6 @@ class _Offline extends OfflineNotifier {
   final bool v;
   @override
   bool build() => v;
-}
-
-class _FailMark extends FakeNotificationInboxRepository {
-  _FailMark(super.s, super.now);
-  @override
-  Future<void> markRead(String id) async => throw Exception('mạng');
-  @override
-  Future<void> markAllRead() async => throw Exception('mạng');
 }
 
 final t0 = DateTime.utc(2026, 12, 10, 3); // 10:00 giờ Việt Nam
