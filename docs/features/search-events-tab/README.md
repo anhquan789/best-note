@@ -24,7 +24,7 @@ Dựng bằng widget test ở 402×874 (chưa dùng simulator iPhone 17 Pro).
 
 ## Kiểm thử
 - `app/test/search/search_events_logic_test.dart` (9 ca): có dấu/không dấu, địa điểm, đ → d, tiếng Nhật, nhiều từ khóa, ký tự đặc biệt, ghi chú liên kết, thứ tự, khoảng tô sáng.
-- `app/test/search/search_events_page_test.dart` (14 ca): trạng thái chưa gõ, gõ có và không dấu theo tiêu đề và địa điểm, bấm mở đúng `/calendar/event/e3`, không kết quả, không có sự kiện, lỗi tải, tab Ghi chú không đổi, giữ từ khóa khi đổi tab, chuỗi en/ja, sáng/tối và chữ 200% không tràn.
+- `app/test/search/search_events_page_test.dart` (13 ca): trạng thái chưa gõ, gõ có và không dấu theo tiêu đề và địa điểm, bấm mở đúng `/calendar/event/e3`, không kết quả, không có sự kiện, lỗi tải, tab Ghi chú không đổi, giữ từ khóa khi đổi tab, chuỗi en/ja, sáng/tối và chữ 200% không tràn.
 - `app/test/perf/search_events_5000_test.dart`: lọc 5.000 sự kiện trung vị 7 lần sau 1 làm nóng, ngân sách **100 ms** một lần lọc (lý do như Q112); đo trên máy dev: 1 đến 4 ms mỗi phím.
 
 ## Ghi chú / việc còn lại
