@@ -74,6 +74,9 @@ class NoteBlockRows extends Table {
 
   /// Màu tô sáng cả khối (0 = không). Khối bảng lưu ô dạng JSON ở [body].
   IntColumn get highlight => integer().withDefault(const Constant(0))();
+
+  /// Định dạng chữ trong dòng (đậm/nghiêng/gạch chân) dạng JSON `[[bắt đầu, kết thúc, cờ], ...]` (xem `encodeSpans`); rỗng = không có.
+  TextColumn get spans => text().withDefault(const Constant(''))();
   @override
   Set<Column> get primaryKey => {noteId, blockId};
 }
