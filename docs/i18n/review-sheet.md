@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3507 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3145; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3509 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3147; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -384,7 +384,7 @@ Tổng: 3507 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3145)
+## Còn lại (3147)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3032,6 +3032,10 @@ Tổng: 3507 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `edVerSummarySep` | ed | (nhóm: ed) | ,  | ,  | 、 |  |  |
 | `edFmtTouchBlockFirst` | ed | (nhóm: ed) | Chạm vào một khối trước | Tap a block first | 先にブロックをタップしてください |  |  |
 | `edFmtStyleButton` | ed | (nhóm: ed) | Kiểu chữ và tô sáng | Text style and highlight | 文字スタイルとハイライト |  |  |
+| `edInlineBold` | ed | (nhóm: ed) | Chữ đậm | Bold | 太字 |  |  |
+| `edInlineItalic` | ed | (nhóm: ed) | Chữ nghiêng | Italic | 斜体 |  |  |
+| `edInlineUnderline` | ed | (nhóm: ed) | Gạch chân | Underline | 下線 |  |  |
+| `edInlineSelectFirst` | ed | (nhóm: ed) | Chọn chữ trước khi định dạng | Select some text first | 先に文字を選択してください |  |  |
 | `edFmtStyleTitle` | ed | (nhóm: ed) | Kiểu chữ và tô sáng | Text style and highlight | 文字スタイルとハイライト |  |  |
 | `edFmtStyleHint` | ed | (nhóm: ed) | Chọn kiểu và màu tô cho khối đang chọn (tô cả khối). | Choose a style and highlight color for the selected block (the whole block is highlighted). | 選択中のブロックのスタイルとハイライト色を選びます（ブロック全体に適用）。 |  |  |
 | `edFmtStyleSection` | ed | (nhóm: ed) | Kiểu chữ (áp dụng cho khối đang chọn) | Text style (applies to the selected block) | 文字スタイル（選択中のブロックに適用） |  |  |
@@ -3306,8 +3310,6 @@ Tổng: 3507 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `edPageAddBlock` | ed | (nhóm: ed) | Thêm khối | Add block | ブロックを追加 |  |  |
 | `edPageMoveUp` | ed | (nhóm: ed) | Đưa khối lên | Move block up | ブロックを上へ |  |  |
 | `edPageMoveDown` | ed | (nhóm: ed) | Đưa khối xuống | Move block down | ブロックを下へ |  |  |
-| `edMoreChip` | ed | (nhóm: ed) | Thêm | More | その他 |  |  |
-| `edMoreTitle` | ed | (nhóm: ed) | Thao tác khác | More actions | その他の操作 |  |  |
 | `edPageDeleteBlock` | ed | (nhóm: ed) | Xóa khối | Delete block | ブロックを削除 |  |  |
 | `edPageEditedElsewhere` | ed | (nhóm: ed) | Ghi chú đã được sửa ở nơi khác | The note was edited elsewhere | ノートは別の場所で編集されました |  |  |
 | `edPageNotSaved` | ed | (nhóm: ed) | Chưa lưu được | Couldn't save | 保存できませんでした |  |  |

@@ -1,3 +1,4 @@
+import '../../core/utils/inline_spans.dart';
 import '../../core/utils/note_table.dart';
 
 /// Loại khối trong nội dung ghi chú. Trùng với mô hình khối của mẫu ghi chú (tiêu đề ghi chú là trường riêng).
@@ -9,7 +10,7 @@ enum DocBlockKind { heading, paragraph, task, subheading, mono, table }
 const highlightColors = 5;
 
 class DocBlock {
-  const DocBlock({required this.id, required this.kind, this.text = '', this.done = false, this.highlight = 0, this.cells = const [], this.headerRow = true});
+  const DocBlock({required this.id, required this.kind, this.text = '', this.done = false, this.highlight = 0, this.cells = const [], this.headerRow = true, this.spans = const []});
   final String id;
   final DocBlockKind kind;
 
@@ -28,6 +29,9 @@ class DocBlock {
   /// Bảng: hàng đầu là hàng tiêu đề.
   final bool headerRow;
 
+  /// Định dạng chữ trong dòng (đậm, nghiêng, gạch chân) trên [text]; rỗng với ghi chú cũ và với bảng. Luôn ở dạng chuẩn ([normalizeSpans]).
+  final List<StyleSpan> spans;
+
   bool get isTable => kind == DocBlockKind.table;
 
   /// Tiêu đề (cả tiêu đề phụ) dùng cho mục lục, gập/mở mục.
@@ -37,11 +41,11 @@ class DocBlock {
   String get plainText => isTable ? tableToText(cells) : text;
 
   /// Cùng khối với id khác (đổi id khi gộp hai bản trùng id) mà không mất kiểu, tô sáng, bảng.
-  DocBlock withId(String newId) => DocBlock(id: newId, kind: kind, text: text, done: done, highlight: highlight, cells: cells, headerRow: headerRow);
+  DocBlock withId(String newId) => DocBlock(id: newId, kind: kind, text: text, done: done, highlight: highlight, cells: cells, headerRow: headerRow, spans: spans);
 
   /// Cùng nội dung và định dạng (bỏ qua id): kiểu, chữ, việc xong, tô sáng, bảng (ô, hàng tiêu đề).
   bool sameContentAs(DocBlock o) {
-    if (kind != o.kind || text != o.text || done != o.done || highlight != o.highlight || headerRow != o.headerRow || cells.length != o.cells.length) return false;
+    if (kind != o.kind || text != o.text || done != o.done || highlight != o.highlight || headerRow != o.headerRow || cells.length != o.cells.length || !_sameSpans(spans, o.spans)) return false;
     for (var r = 0; r < cells.length; r++) {
       if (cells[r].length != o.cells[r].length) return false;
       for (var c = 0; c < cells[r].length; c++) {
@@ -51,9 +55,30 @@ class DocBlock {
     return true;
   }
 
-  DocBlock copyWith({DocBlockKind? kind, String? text, bool? done, int? highlight, List<List<String>>? cells, bool? headerRow}) =>
-      DocBlock(id: id, kind: kind ?? this.kind, text: text ?? this.text, done: done ?? this.done, highlight: highlight ?? this.highlight, cells: cells ?? this.cells, headerRow: headerRow ?? this.headerRow);
+  /// Đổi chữ mà không nêu [spans] thì định dạng cũ được cắt cho vừa chữ mới (không bao giờ vượt độ dài chữ).
+  DocBlock copyWith({DocBlockKind? kind, String? text, bool? done, int? highlight, List<List<String>>? cells, bool? headerRow, List<StyleSpan>? spans}) {
+    final newText = text ?? this.text;
+    return DocBlock(
+      id: id,
+      kind: kind ?? this.kind,
+      text: newText,
+      done: done ?? this.done,
+      highlight: highlight ?? this.highlight,
+      cells: cells ?? this.cells,
+      headerRow: headerRow ?? this.headerRow,
+      spans: spans ?? (newText == this.text ? this.spans : normalizeSpans(this.spans, newText.length)),
+    );
+  }
 }
+
+bool _sameSpans(List<StyleSpan> a, List<StyleSpan> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
 
 /// Tài liệu ghi chú: tiêu đề + danh sách khối. M3: nội dung đồng bộ bằng Yjs (docs/ARCHITECTURE.md mục 5);
 /// mô hình khối này là lớp trình bày/lưu cục bộ, giữ nguyên khi đổi thư viện soạn thảo.

@@ -1,3 +1,4 @@
+import '../../core/utils/inline_spans.dart';
 import '../../core/utils/note_table.dart';
 import '../models/note_document.dart';
 
@@ -8,7 +9,8 @@ class MarkdownNote {
   final List<String> tags;
 }
 
-final _needsEscape = RegExp(r'^(\\|#|>|-|\+|\*|\||`{3,}|\d+[.)](\s|$))');
+// `*` đầu dòng chỉ cần thoát khi là gạch đầu dòng (`* a`) hoặc đường kẻ (`***`); `**đậm**` ở đầu dòng thì giữ nguyên.
+final _needsEscape = RegExp(r'^(\\|#|>|-|\+|\*(\s|$)|(\*\s*){3,}$|\||`{3,}|\d+[.)](\s|$))');
 final _task = RegExp(r'^- \[( |x|X)\](?:\s(.*))?$');
 final _heading = RegExp(r'^#{2,}\s*(.*)$');
 
@@ -46,8 +48,11 @@ String _encodeLine(String line) => line.isEmpty ? r'\' : (_needsEscape.hasMatch(
 
 String _decodeLine(String line) => line == r'\' ? '' : (line.startsWith(r'\') ? line.substring(1) : line);
 
+/// Chữ của khối kèm định dạng trong dòng: `**đậm**`, `*nghiêng*`, `<u>gạch chân</u>`; `\\`, `*`, `<` trong chữ được thoát (đọc lại đúng bằng [markdownToInline]).
+String _inline(DocBlock b) => inlineToMarkdown(b.text, b.spans);
+
 /// Xuất ghi chú sang Markdown: `# tiêu đề`, tùy chọn `> thẻ: a, b`, đề mục `## ...`, tiêu đề phụ `### ...`, khối mã rào ```, bảng `| a | b |`,
-/// đoạn văn, việc `- [ ]`/`- [x]`. Tô sáng không có cú pháp Markdown chuẩn nên chỉ xuất chữ.
+/// đoạn văn, việc `- [ ]`/`- [x]`. Định dạng trong dòng (đậm, nghiêng, gạch chân) được giữ. Tô sáng không có cú pháp Markdown chuẩn nên chỉ xuất chữ.
 /// Đoạn văn rỗng không được xuất; đoạn nhiều dòng dùng ngắt dòng cứng (hai khoảng trắng cuối dòng).
 String noteToMarkdown(NoteDocument doc, {List<String> tags = const []}) {
   final out = StringBuffer('# ${_oneLine(doc.title)}\n');
@@ -58,15 +63,15 @@ String noteToMarkdown(NoteDocument doc, {List<String> tags = const []}) {
     switch (b.kind) {
       case DocBlockKind.task:
         if (!prevTask) out.write('\n');
-        out.write('- [${b.done ? 'x' : ' '}] ${_oneLine(b.text)}\n'.replaceFirst(RegExp(r' \n$'), '\n'));
+        out.write('- [${b.done ? 'x' : ' '}] ${_oneLine(_inline(b))}\n'.replaceFirst(RegExp(r' \n$'), '\n'));
         prevTask = true;
         continue;
       case DocBlockKind.heading:
         if (text.isEmpty) continue;
-        out.write('\n## ${_oneLine(b.text)}\n');
+        out.write('\n## ${_oneLine(_inline(b))}\n');
       case DocBlockKind.paragraph:
         if (text.isEmpty) continue;
-        final lines = text.split(RegExp(r'\r\n|\r|\n'));
+        final lines = _inline(b).trim().split(RegExp(r'\r\n|\r|\n'));
         out.write('\n');
         for (var i = 0; i < lines.length; i++) {
           out.write(_encodeLine(lines[i].trimRight()));
@@ -74,7 +79,7 @@ String noteToMarkdown(NoteDocument doc, {List<String> tags = const []}) {
         }
       case DocBlockKind.subheading:
         if (text.isEmpty) continue;
-        out.write('\n### ${_oneLine(b.text)}\n');
+        out.write('\n### ${_oneLine(_inline(b))}\n');
       case DocBlockKind.mono:
         if (text.isEmpty) continue;
         // Rào dài hơn mọi chuỗi ``` trong nội dung để khối mã không bị đóng sớm.
@@ -114,7 +119,12 @@ MarkdownNote markdownToNote(String md, {String id = ''}) {
   }
 
   final blocks = <DocBlock>[];
-  void add(DocBlockKind kind, String text, {bool done = false}) => blocks.add(DocBlock(id: 'b${blocks.length + 1}', kind: kind, text: text, done: done));
+  void add(DocBlockKind kind, String md, {bool done = false}) {
+    final r = markdownToInline(md);
+    blocks.add(DocBlock(id: 'b${blocks.length + 1}', kind: kind, text: r.text, done: done, spans: r.spans));
+  }
+
+  void addMono(String code) => blocks.add(DocBlock(id: 'b${blocks.length + 1}', kind: DocBlockKind.mono, text: code));
   void addTable(List<List<String>> cells) {
     var header = true;
     var rows = cells;
@@ -159,7 +169,7 @@ MarkdownNote markdownToNote(String md, {String id = ''}) {
         body.add(lines[i].trimRight());
       }
       final code = body.join('\n').replaceAll(RegExp(r'\s+$'), '');
-      if (code.trim().isNotEmpty) add(DocBlockKind.mono, code);
+      if (code.trim().isNotEmpty) addMono(code);
       continue;
     }
     if (_isTableRow(line) && i + 1 < lines.length && _tableSep.hasMatch(lines[i + 1].trim())) {

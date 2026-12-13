@@ -9494,6 +9494,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get edFmtStyleButton => '文字スタイルとハイライト';
 
   @override
+  String get edInlineBold => '太字';
+
+  @override
+  String get edInlineItalic => '斜体';
+
+  @override
+  String get edInlineUnderline => '下線';
+
+  @override
+  String get edInlineSelectFirst => '先に文字を選択してください';
+
+  @override
   String get edFmtStyleTitle => '文字スタイルとハイライト';
 
   @override

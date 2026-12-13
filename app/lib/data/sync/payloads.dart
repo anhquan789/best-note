@@ -1,3 +1,4 @@
+import '../../core/utils/inline_spans.dart';
 import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
@@ -54,6 +55,7 @@ Map<String, Object?> documentPayload(NoteDocument d) => {
             'text': b.text,
             'done': b.done,
             if (b.highlight != 0) 'highlight': b.highlight,
+            if (b.spans.isNotEmpty) 'spans': encodeSpans(b.spans),
             if (b.isTable) ...{'cells': b.cells, 'header': b.headerRow},
           },
       ],
