@@ -191,8 +191,22 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                 onToday: _goToday,
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(AppTokens.s5, 0, AppTokens.s5, AppTokens.s1),
-                child: Text(context.l10n.calMonthHint, style: ts(t.ink3, AppTokens.tXs)),
+                padding: const EdgeInsets.fromLTRB(AppTokens.s2, 0, AppTokens.s5, AppTokens.s1),
+                child: Row(children: [
+                  for (final (key, icon, label, step) in [('hint-prev', 'chevron_l', context.l10n.calPrevMonth, -1), ('hint-next', 'chevron_r', context.l10n.calNextMonth, 1)])
+                    Semantics(
+                      button: true,
+                      label: label,
+                      excludeSemantics: true,
+                      child: GestureDetector(
+                        key: Key(key),
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _go(_pages.page!.round() + step),
+                        child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon.sm(icon, color: t.ink3))),
+                      ),
+                    ),
+                  Expanded(child: Text(context.l10n.calMonthHint, style: ts(t.ink3, AppTokens.tXs))),
+                ]),
               ),
               Expanded(
                 child: PageView.builder(

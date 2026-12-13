@@ -135,11 +135,11 @@ void main() {
 
   testWidgets('nút tháng sau / tháng trước đổi tiêu đề và ngày được chọn', (tester) async {
     await pump(tester);
-    await tester.tap(find.bySemanticsLabel('Tháng sau'));
+    await tester.tap(find.bySemanticsLabel('Tháng sau').first);
     await tester.pumpAndSettle();
     expect(find.text('Tháng 11, 2026'), findsOneWidget);
     expect(find.textContaining('· Không có sự kiện'), findsWidgets, reason: 'ngày được chọn ở tháng 11 chưa có sự kiện trong dữ liệu mẫu');
-    await tester.tap(find.bySemanticsLabel('Tháng trước'));
+    await tester.tap(find.bySemanticsLabel('Tháng trước').first);
     await tester.pumpAndSettle();
     expect(find.text('Tháng 10, 2026'), findsOneWidget);
     expect(find.text('Thứ Hai, 26/10 · 3 sự kiện'), findsOneWidget, reason: 'về tháng hiện tại thì chọn hôm nay');
@@ -154,9 +154,9 @@ void main() {
 
   testWidgets('"Hôm nay" quay về tháng và ngày hiện tại', (tester) async {
     await pump(tester);
-    await tester.tap(find.bySemanticsLabel('Tháng sau'));
+    await tester.tap(find.bySemanticsLabel('Tháng sau').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('Tháng sau'));
+    await tester.tap(find.bySemanticsLabel('Tháng sau').first);
     await tester.pumpAndSettle();
     expect(find.text('Tháng 12, 2026'), findsOneWidget);
     await tester.tap(find.text('Hôm nay'));
@@ -168,7 +168,7 @@ void main() {
   testWidgets('tháng chưa tải về máy (xa hơn ±2 tháng): báo cần mạng, không hiện sự kiện', (tester) async {
     await pump(tester);
     for (var i = 0; i < 4; i++) {
-      await tester.tap(find.bySemanticsLabel('Tháng sau'));
+      await tester.tap(find.bySemanticsLabel('Tháng sau').first);
       await tester.pumpAndSettle();
     }
     expect(find.text('Tháng 2, 2027'), findsOneWidget);
