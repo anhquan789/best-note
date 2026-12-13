@@ -9871,6 +9871,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get edFmtStyleButton => 'Kiểu chữ và tô sáng';
 
   @override
+  String get edInlineBold => 'Chữ đậm';
+
+  @override
+  String get edInlineItalic => 'Chữ nghiêng';
+
+  @override
+  String get edInlineUnderline => 'Gạch chân';
+
+  @override
+  String get edInlineSelectFirst => 'Chọn chữ trước khi định dạng';
+
+  @override
   String get edFmtStyleTitle => 'Kiểu chữ và tô sáng';
 
   @override

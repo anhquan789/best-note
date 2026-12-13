@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../../core/utils/inline_spans.dart';
 import '../../../core/utils/note_table.dart';
 import '../../models/note_document.dart';
 import '../app_database.dart';
@@ -96,6 +97,7 @@ class NotesDao {
         body: Value(b.isTable ? encodeTable(b.cells, header: b.headerRow) : b.text),
         done: Value(b.done),
         highlight: Value(b.isTable ? 0 : b.highlight),
+        spans: Value(b.isTable ? '' : encodeSpans(b.spans)),
       );
 
   DocBlock _blockFromRow(NoteBlockRow r) {
@@ -105,7 +107,7 @@ class NotesDao {
       final t = decodeTable(r.body);
       return DocBlock(id: r.blockId, kind: kind, cells: t.cells, headerRow: t.header);
     }
-    return DocBlock(id: r.blockId, kind: kind, text: r.body, done: r.done, highlight: r.highlight.clamp(0, highlightColors));
+    return DocBlock(id: r.blockId, kind: kind, text: r.body, done: r.done, highlight: r.highlight.clamp(0, highlightColors), spans: decodeSpans(r.spans, r.body.length));
   }
 
   Future<void> _writeChildren(NoteRecord n) async {

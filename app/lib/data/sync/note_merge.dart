@@ -1,3 +1,4 @@
+import '../../core/utils/inline_spans.dart';
 import '../../core/utils/note_table.dart';
 import '../models/note_document.dart';
 
@@ -51,7 +52,7 @@ NoteDocument documentFromPayload(Map<String, Object?> payload, {required int rev
       final highlight = h is int && h >= 0 && h <= highlightColors ? h : 0;
       blocks.add(kind == DocBlockKind.table
           ? DocBlock(id: id, kind: kind, cells: tableCellsFromJson(e['cells']), headerRow: e['header'] is bool ? e['header'] as bool : true)
-          : DocBlock(id: id, kind: kind, text: str(e['text']), done: e['done'] == true, highlight: highlight));
+          : DocBlock(id: id, kind: kind, text: str(e['text']), done: e['done'] == true, highlight: highlight, spans: decodeSpans(str(e['spans']), str(e['text']).length)));
     }
   }
   return NoteDocument(id: str(payload['id']), title: str(payload['title']), folderId: str(payload['folderId']), blocks: blocks, revision: revision);
@@ -120,7 +121,7 @@ NoteDocument applyMerge(MergeResult r, Map<String, MergeChoice> choices, {MergeC
           case MergeChoice.theirs:
             add(theirs);
           case MergeChoice.both:
-            if (mine.kind == theirs.kind && mine.plainText == theirs.plainText && mine.highlight == theirs.highlight) {
+            if (mine.kind == theirs.kind && mine.plainText == theirs.plainText && mine.highlight == theirs.highlight && mine.sameContentAs(theirs.withId(mine.id).copyWith(done: mine.done))) {
               add(mine.copyWith(done: mine.done || theirs.done));
             } else {
               add(mine);
