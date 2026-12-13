@@ -69,7 +69,7 @@ Future<void> pump(WidgetTester tester, {bool dark = false, double scale = 1, Str
 }
 
 Finder cell(int d) => find.byKey(Key('month-day-2026-10-${d.toString().padLeft(2, '0')}'));
-Finder dots(int d) => find.descendant(of: cell(d), matching: find.byKey(const Key('month-dot')));
+Finder dots(int d) => find.descendant(of: cell(d), matching: find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('month-dot-')));
 Finder mark(int d) => find.descendant(of: cell(d), matching: find.byKey(const Key('month-allday-mark')));
 double tint(WidgetTester tester, int d) {
   final c = tester.widget<Container>(find.byKey(Key('month-tile-2026-10-${d.toString().padLeft(2, '0')}')));
