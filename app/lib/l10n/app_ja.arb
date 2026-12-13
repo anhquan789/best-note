@@ -693,6 +693,7 @@
   "calRangeNotLoaded": "この期間はまだ端末に読み込まれていません。表示には接続が必要です。",
   "calNoEventsLabel": "予定なし",
   "calEventsCount": "予定{n}件",
+  "calEventsAllDayCount": "うち終日{n}件",
   "calNoEvents": "予定なし",
   "calOpenDay": "日を開く",
   "calAddEvent": "予定を追加",

@@ -327,24 +327,30 @@ class _DayCell extends StatelessWidget {
     final out = day.month != month.month;
     final isToday = sameDay(day, today), isSel = sameDay(day, selected);
     final n = events.length;
-    final label = '${labels.dayLabel(day)}, ${n == 0 ? context.l10n.calNoEventsLabel : context.l10n.calEventsCount(n)}';
+    final allDay = [for (final e in events) if (e.allDay) e];
+    final label = '${labels.dayLabel(day)}, ${n == 0 ? context.l10n.calNoEventsLabel : context.l10n.calEventsCount(n)}${allDay.isEmpty ? '' : ', ${context.l10n.calEventsAllDayCount(allDay.length)}'}';
+    // Nền theo số sự kiện (prototype `--heat`): màu chính đậm thêm monthHeatStep mỗi sự kiện, tối đa monthHeatMax.
+    final heat = math.min(n * AppTokens.monthHeatStep, AppTokens.monthHeatMax);
     return Semantics(
       button: true,
       selected: isSel,
       label: label,
       child: GestureDetector(
+        key: Key('month-day-${dateKey(day)}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
+          key: Key('month-tile-${dateKey(day)}'),
           margin: const EdgeInsets.all(_cellGap),
           padding: const EdgeInsets.fromLTRB(AppTokens.sHalf, AppTokens.s1, AppTokens.sHalf, AppTokens.sHalf),
           decoration: BoxDecoration(
-            color: isSel ? t.primarySoft : (n > 0 ? t.surface : Colors.transparent),
+            color: isSel ? t.primarySoft : (n > 0 ? t.primary.withValues(alpha: heat) : Colors.transparent),
             borderRadius: BorderRadius.circular(AppTokens.rMd),
             border: isSel ? Border.all(color: t.primary, width: 1.5) : null,
           ),
           // Ô co lại thay vì tràn khi hàng thấp (màn thấp + chữ lớn).
-          child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topCenter, child: Column(children: [
+          child: Stack(children: [
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topCenter, child: Column(children: [
             Container(
               width: 28,
               height: 28,
@@ -354,10 +360,18 @@ class _DayCell extends StatelessWidget {
             ),
             const SizedBox(height: AppTokens.s1),
             Wrap(alignment: WrapAlignment.center, spacing: 2, runSpacing: 2, children: [
-              for (final e in events.take(3)) Container(width: 6, height: 6, decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], shape: BoxShape.circle)),
+              for (final (i, e) in events.take(3).indexed) Container(key: Key('month-dot-$i'), width: AppTokens.d6, height: AppTokens.d6, decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], shape: BoxShape.circle)),
             ]),
             if (n > 3) Text('+${n - 3}', style: ts(t.ink3, AppTokens.tFine, w: FontWeight.w700, h: 1.1)),
           ])),
+          // Dấu vuông ở góc trên bên phải cho sự kiện cả ngày, màu của sự kiện cả ngày đầu tiên (prototype `.ad-dot`).
+          if (allDay.isNotEmpty)
+            Positioned(
+              top: AppTokens.d5,
+              right: AppTokens.d6,
+              child: Container(key: const Key('month-allday-mark'), width: AppTokens.d7, height: AppTokens.d7, decoration: BoxDecoration(color: palette[allDay.first.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+            ),
+          ]),
         ),
       ),
     );
