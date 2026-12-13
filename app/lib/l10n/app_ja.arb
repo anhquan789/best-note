@@ -633,6 +633,7 @@
   "timeSheetMinute": "分",
   "timeSheetEndsAfter": "終了まで",
   "timeSheetDstGap": "この日は{picked}が存在しない（時計が進む）ため、{actual}として保存されます。",
+  "timeSheetAmbiguous": "この日は{picked}が2回ある（時計が戻る）ため、1回目（{offset}）として保存されます。",
   "taskDoneTitle": "タスクの完了",
   "taskDoneOffline": "オフライン — 完了マークは端末に反映され、後で同期します",
   "taskDoneLead": "1つのタスクを2か所で：カレンダーでもノートでもチェックでき、もう一方にすぐ反映されます。",

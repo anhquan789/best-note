@@ -2028,6 +2028,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String timeSheetAmbiguous(String picked, String offset) {
+    return '$picked happens twice on this day (clocks go back), so the first one ($offset) will be saved.';
+  }
+
+  @override
   String get taskDoneTitle => 'Complete tasks';
 
   @override
