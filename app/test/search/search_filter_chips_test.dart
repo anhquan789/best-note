@@ -1,3 +1,4 @@
+import 'dart:ui' show Tristate;
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
 import 'package:best_note/data/models/calendar_event.dart';
@@ -8,7 +9,6 @@ import 'package:best_note/features/search/search_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -128,7 +128,7 @@ void main() {
     await tap(tester, 'filter-all');
     expect(find.text('Tìm sự kiện'), findsNothing);
     await tap(tester, 'filter-calendar');
-    await tap(tester, 'filter-folder-f2');
+    await tap(tester, 'filter-folder-f1');
     expect(find.text('Tìm sự kiện'), findsNothing);
   });
 

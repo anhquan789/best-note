@@ -10917,6 +10917,18 @@ abstract class AppLocalizations {
   /// **'Sự kiện'**
   String get searchTabEvents;
 
+  /// No description provided for @searchFilterAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả'**
+  String get searchFilterAll;
+
+  /// No description provided for @searchFilterCalendar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ lịch'**
+  String get searchFilterCalendar;
+
   /// No description provided for @searchRecent.
   ///
   /// In vi, this message translates to:
