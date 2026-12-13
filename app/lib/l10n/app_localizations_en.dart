@@ -2598,9 +2598,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifEarlier => 'Earlier';
 
   @override
-  String get notifUnreadLabel => 'unread';
-
-  @override
   String get notifNew => 'New';
 
   @override

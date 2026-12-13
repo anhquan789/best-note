@@ -2512,9 +2512,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifEarlier => 'それ以前';
 
   @override
-  String get notifUnreadLabel => '未読';
-
-  @override
   String get notifNew => '新着';
 
   @override

@@ -4732,12 +4732,6 @@ abstract class AppLocalizations {
   /// **'Trước đó'**
   String get notifEarlier;
 
-  /// No description provided for @notifUnreadLabel.
-  ///
-  /// In vi, this message translates to:
-  /// **'chưa đọc'**
-  String get notifUnreadLabel;
-
   /// No description provided for @notifNew.
   ///
   /// In vi, this message translates to:
