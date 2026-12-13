@@ -17,6 +17,8 @@ import '../../core/widgets/subpage_scaffold.dart';
 import '../../core/widgets/workspace_switcher_sheet.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/admin_l10n.dart';
+import '../../l10n/role_l10n.dart';
+import '../../core/models/workspace_role.dart';
 
 /// SCR-WS-SETTINGS — tên và màu không gian (chỉ Chủ sở hữu/Quản trị viên sửa), lối vào Thành viên / Vai trò và quyền,
 /// khu "Quyền sở hữu" (chuyển quyền, rời, xóa: chỉ Chủ sở hữu, sẽ làm ở bước sau) và trạng thái lỗi "không có chủ sở hữu".
@@ -124,27 +126,52 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
     } else if (w == null) {
       header = NoteBox(key: const Key('ws-error'), tone: NoteTone.warn, icon: 'alert', text: ws.error is WorkspaceAdminException ? context.l10n.wsAdminErrorText((ws.error! as WorkspaceAdminException).error) : context.l10n.wsAdminLoadErrorTitle);
     } else {
-      header = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Semantics(
-          button: true,
-          label: context.l10n.wsAdminSwitchWs,
-          child: GestureDetector(
-            key: const Key('open-switcher'),
-            behavior: HitTestBehavior.opaque,
-            onTap: () => showWorkspaceSwitcher(context),
-            child: Container(
-              constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
-              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-              decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-              child: Row(children: [
-                Container(width: AppTokens.touchMin - AppTokens.s3, height: AppTokens.touchMin - AppTokens.s3, alignment: Alignment.center, decoration: BoxDecoration(color: palette[(_color ?? w.colorIndex) % palette.length], borderRadius: BorderRadius.circular(AppTokens.rMd)), child: Text(initialOf(_name.text.isEmpty ? w.name : _name.text), style: ts(t.onColor, AppTokens.tBody, w: FontWeight.w800, h: 1))),
-                const SizedBox(width: AppTokens.s3),
-                Expanded(child: Text(w.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
-                AppIcon.sm('chevron_d', color: t.ink),
+      final color = palette[(_color ?? w.colorIndex) % palette.length];
+      header = Container(
+        key: const Key('ws-header-card'),
+        padding: const EdgeInsets.all(AppTokens.s4),
+        decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Container(
+            key: const Key('ws-avatar'),
+            width: AppTokens.d56,
+            height: AppTokens.d56,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppTokens.rMd)),
+            child: Text(w.name.trim().isEmpty ? '' : w.name.trim().characters.first.toUpperCase(), style: ts(t.onColor, AppTokens.tXl, w: FontWeight.w800)),
+          ),
+          const SizedBox(width: AppTokens.s3),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              KeyedSubtree(key: const Key('ws-header-name'), child: Semantics(header: true, child: Text(w.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800, h: 1.25)))),
+              const SizedBox(height: AppTokens.s1),
+              Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Container(
+                  key: const Key('ws-header-role'),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.d1p5),
+                  decoration: BoxDecoration(color: role == WorkspaceRole.owner ? t.accentSoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    if (role == WorkspaceRole.owner) ...[AppIcon.sm('crown', color: t.warn), const SizedBox(width: AppTokens.s1)],
+                    Text(context.l10n.roleName(role), style: ts(role == WorkspaceRole.owner ? t.warn : t.ink2, AppTokens.tXs, w: FontWeight.w700)),
+                  ]),
+                ),
+                KeyedSubtree(key: const Key('ws-header-members'), child: Text(context.l10n.wsfMemberCount(members.length), style: ts(t.ink3, AppTokens.tXs))),
               ]),
+            ]),
+          ),
+          Semantics(
+            button: true,
+            label: context.l10n.wsAdminSwitchWs,
+            excludeSemantics: true,
+            child: GestureDetector(
+              key: const Key('open-switcher'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showWorkspaceSwitcher(context),
+              child: SizedBox(width: AppTokens.touchMin, height: AppTokens.touchMin, child: Center(child: AppIcon('refresh', color: t.ink2))),
             ),
           ),
-        ),
+        ]),
         const SizedBox(height: AppTokens.s4),
         Text(context.l10n.wsAdminNameLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s1),
@@ -191,7 +218,8 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
             const SizedBox(width: AppTokens.s2),
             Expanded(child: KeyedSubtree(key: const Key('ws-save'), child: PillButton(label: context.l10n.wsAdminSave, onTap: dirty && !_busy ? () => _save(w) : null))),
           ]),
-      ]);
+      ]),
+      );
     }
 
     return Material(
