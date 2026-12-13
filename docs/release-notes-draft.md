@@ -137,6 +137,7 @@
 - Ở bảng ngày phía dưới lịch tháng (khung 402), chữ "Mở ngày" nằm sát nút "+ Thêm" và tiêu đề nằm sát "Mở ngày", nhìn như một cụm dính liền. _(nguồn: docs/features/month-day-row-spacing)_
 - Khi chưa gõ, màn tìm kiếm hiện đúng bố cục prototype thay vì danh sách "Tất cả ghi chú" dài. _(nguồn: docs/features/search-empty-state)_
 - Tab "Sự kiện" trước đây hiện nhưng chỉ ghi "sắp có". _(nguồn: docs/features/search-events-tab)_
+- Tìm kiếm: chip lọc "Tất cả" và "Chỉ lịch". _(nguồn: docs/features/search-filter-chips)_
 - Đầu màn Cài đặt có thẻ hồ sơ như prototype thay vì dải "Đồng bộ" đơn lẻ: người dùng thấy ngay mình là ai, đang ở không gian nào, gói gì, đồng bộ ra sao, và bấm từng hàng đi tới… _(nguồn: docs/features/settings-profile-card)_
 - chỉ duyệt route ở ja và en. _(nguồn: docs/features/vi-200-overflow)_
 

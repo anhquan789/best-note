@@ -1829,6 +1829,8 @@
   "searchOffline": "オフライン — 端末に読み込み済みのノートと予定のみ検索します（予定は前後約2か月）",
   "searchTabNotes": "ノート",
   "searchTabEvents": "予定",
+  "searchFilterAll": "すべて",
+  "searchFilterCalendar": "カレンダーのみ",
   "searchRecent": "最近の検索",
   "searchClearHistory": "検索履歴を消去",
   "searchClear": "消去",

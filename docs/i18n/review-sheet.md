@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3519 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3155; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3521 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3157; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -386,7 +386,7 @@ Tổng: 3519 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3155)
+## Còn lại (3157)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2049,6 +2049,8 @@ Tổng: 3519 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3
 | `searchOffline` | search | (nhóm: search) | Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng) | Offline — searching only notes and events loaded on this device (events about ±2 months) | オフライン — 端末に読み込み済みのノートと予定のみ検索します（予定は前後約2か月） |  |  |
 | `searchTabNotes` | search | (nhóm: search) | Ghi chú | Notes | ノート |  |  |
 | `searchTabEvents` | search | (nhóm: search) | Sự kiện | Events | 予定 |  |  |
+| `searchFilterAll` | search | (nhóm: search) | Tất cả | All | すべて |  |  |
+| `searchFilterCalendar` | search | (nhóm: search) | Chỉ lịch | Calendar only | カレンダーのみ |  |  |
 | `searchRecent` | search | (nhóm: search) | TÌM GẦN ĐÂY | RECENT SEARCHES | 最近の検索 |  |  |
 | `searchClearHistory` | search | (nhóm: search) | Xóa lịch sử tìm | Clear search history | 検索履歴を消去 |  |  |
 | `searchClear` | search | (nhóm: search) | Xóa | Clear | 消去 |  |  |

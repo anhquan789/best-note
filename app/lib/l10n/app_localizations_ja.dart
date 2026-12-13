@@ -5794,6 +5794,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get searchTabEvents => '予定';
 
   @override
+  String get searchFilterAll => 'すべて';
+
+  @override
+  String get searchFilterCalendar => 'カレンダーのみ';
+
+  @override
   String get searchRecent => '最近の検索';
 
   @override

@@ -2926,6 +2926,8 @@
   "searchOffline": "Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)",
   "searchTabNotes": "Ghi chú",
   "searchTabEvents": "Sự kiện",
+  "searchFilterAll": "Tất cả",
+  "searchFilterCalendar": "Chỉ lịch",
   "searchRecent": "TÌM GẦN ĐÂY",
   "searchClearHistory": "Xóa lịch sử tìm",
   "searchClear": "Xóa",

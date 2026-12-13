@@ -82,7 +82,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           text: e is NotesLoadException ? context.l10n.errMsg(e.message) : context.l10n.searchErrorText,
           actions: [PillButton(label: context.l10n.searchRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
         ))],
-        data: (snap) => _events ? _eventsTab(t, snap, q) : _notesTab(t, snap, q),
+        data: (snap) => _events ? [SliverToBoxAdapter(child: _filters()), ..._eventsTab(t, snap, q)] : _notesTab(t, snap, q),
       );
     }
 
@@ -101,6 +101,28 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       ),
     );
   }
+
+  /// Chip lọc dùng chung hai tab: "Tất cả" (mặc định), "Chỉ lịch" (tab Sự kiện), rồi thư mục và thẻ (chỉ áp cho ghi chú).
+  Widget _filters() => _Filters(
+        folders: ref.watch(foldersProvider).asData?.value ?? const <Folder>[],
+        tags: ref.watch(tagsProvider).asData?.value ?? const <Tag>[],
+        calendarOnly: _events,
+        folder: _events ? '' : _folder,
+        tag: _events ? '' : _tag,
+        onAll: () => setState(() {
+          _events = false;
+          _folder = _tag = '';
+        }),
+        onCalendar: () => setState(() => _events = true),
+        onFolder: (id) => setState(() {
+          _folder = !_events && _folder == id ? '' : id;
+          _events = false;
+        }),
+        onTag: (id) => setState(() {
+          _tag = !_events && _tag == id ? '' : id;
+          _events = false;
+        }),
+      );
 
   /// Tab Sự kiện: tìm trong sự kiện lịch đã tải (tiêu đề, địa điểm, tiêu đề ghi chú liên kết); bấm một dòng mở `SCR-CAL-EVENT`.
   List<Widget> _eventsTab(AppTokens t, NotesSnapshot snap, String q) {
@@ -182,14 +204,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     return [
       SliverToBoxAdapter(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          _Filters(
-            folders: folders,
-            tags: tags,
-            folder: _folder,
-            tag: _tag,
-            onFolder: (id) => setState(() => _folder = _folder == id ? '' : id),
-            onTag: (id) => setState(() => _tag = _tag == id ? '' : id),
-          ),
+          _filters(),
           if (idle) ...[
             if (recents.isNotEmpty) _Recents(items: recents, onPick: (s) => _ctrl.text = s, onRemove: (s) => ref.read(recentSearchesProvider.notifier).remove(s), onClear: () => ref.read(recentSearchesProvider.notifier).clear()),
             _TryNow(onPick: (s) => _ctrl.text = s),
@@ -342,22 +357,25 @@ class _Tabs extends StatelessWidget {
 }
 
 class _Filters extends StatelessWidget {
-  const _Filters({required this.folders, required this.tags, required this.folder, required this.tag, required this.onFolder, required this.onTag});
+  const _Filters({required this.folders, required this.tags, required this.calendarOnly, required this.folder, required this.tag, required this.onAll, required this.onCalendar, required this.onFolder, required this.onTag});
   final List<Folder> folders;
   final List<Tag> tags;
+  final bool calendarOnly;
   final String folder, tag;
+  final VoidCallback onAll, onCalendar;
   final ValueChanged<String> onFolder, onTag;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    Widget chip(String label, bool on, VoidCallback tap, {String? icon}) => Semantics(
+    Widget chip(String key, String label, bool on, VoidCallback tap, {String? icon}) => Semantics(
           button: true,
           selected: on,
           label: label,
           onTap: tap,
           excludeSemantics: true,
           child: GestureDetector(
+            key: Key(key),
             behavior: HitTestBehavior.opaque,
             onTap: tap,
             child: Container(
@@ -382,8 +400,12 @@ class _Filters extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
       child: Row(children: [
-        for (final f in folders) ...[chip(f.name, folder == f.id, () => onFolder(f.id), icon: 'folder'), const SizedBox(width: AppTokens.s2)],
-        for (final g in tags) ...[chip('#${g.name}', tag == g.id, () => onTag(g.id)), const SizedBox(width: AppTokens.s2)],
+        chip('filter-all', context.l10n.searchFilterAll, !calendarOnly && folder.isEmpty && tag.isEmpty, onAll),
+        const SizedBox(width: AppTokens.s2),
+        chip('filter-calendar', context.l10n.searchFilterCalendar, calendarOnly, onCalendar, icon: 'calendar'),
+        const SizedBox(width: AppTokens.s2),
+        for (final f in folders) ...[chip('filter-folder-${f.id}', f.name, folder == f.id, () => onFolder(f.id), icon: 'folder'), const SizedBox(width: AppTokens.s2)],
+        for (final g in tags) ...[chip('filter-tag-${g.id}', '#${g.name}', tag == g.id, () => onTag(g.id)), const SizedBox(width: AppTokens.s2)],
       ]),
     );
   }

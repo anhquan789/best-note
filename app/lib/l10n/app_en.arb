@@ -1829,6 +1829,8 @@
   "searchOffline": "Offline — searching only notes and events loaded on this device (events about ±2 months)",
   "searchTabNotes": "Notes",
   "searchTabEvents": "Events",
+  "searchFilterAll": "All",
+  "searchFilterCalendar": "Calendar only",
   "searchRecent": "RECENT SEARCHES",
   "searchClearHistory": "Clear search history",
   "searchClear": "Clear",

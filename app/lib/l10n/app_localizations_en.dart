@@ -6164,6 +6164,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchTabEvents => 'Events';
 
   @override
+  String get searchFilterAll => 'All';
+
+  @override
+  String get searchFilterCalendar => 'Calendar only';
+
+  @override
   String get searchRecent => 'RECENT SEARCHES';
 
   @override

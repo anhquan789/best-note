@@ -6020,6 +6020,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get searchTabEvents => 'Sự kiện';
 
   @override
+  String get searchFilterAll => 'Tất cả';
+
+  @override
+  String get searchFilterCalendar => 'Chỉ lịch';
+
+  @override
   String get searchRecent => 'TÌM GẦN ĐÂY';
 
   @override
