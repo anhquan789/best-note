@@ -10785,17 +10785,23 @@ abstract class AppLocalizations {
   /// **'Thử lại'**
   String get searchRetry;
 
-  /// No description provided for @searchEventsSoonTitle.
+  /// No description provided for @searchEventsEmptyTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Chưa tìm được sự kiện'**
-  String get searchEventsSoonTitle;
+  /// **'Tìm sự kiện'**
+  String get searchEventsEmptyTitle;
 
-  /// No description provided for @searchEventsSoonText.
+  /// No description provided for @searchEventsEmptyText.
   ///
   /// In vi, this message translates to:
-  /// **'Tìm sự kiện sẽ dùng được khi tab Lịch hoàn thiện.'**
-  String get searchEventsSoonText;
+  /// **'Gõ tên sự kiện hoặc địa điểm để tìm trong lịch của không gian này.'**
+  String get searchEventsEmptyText;
+
+  /// No description provided for @searchEventsNoResultText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử từ khóa khác hoặc bỏ dấu. Chỉ tìm trong các sự kiện đã tải về máy.'**
+  String get searchEventsNoResultText;
 
   /// No description provided for @searchNoResultTitle.
   ///

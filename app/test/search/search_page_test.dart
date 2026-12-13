@@ -140,11 +140,13 @@ void main() {
     expect(find.text('Thử lại'), findsOneWidget);
   });
 
-  testWidgets('tab Sự kiện báo chưa có (chờ tab Lịch)', (tester) async {
+  testWidgets('tab Sự kiện chưa gõ: gợi ý tìm sự kiện (Q118, thay cho "chờ tab Lịch")', (tester) async {
     await pump(tester);
     await tester.tap(find.text('Sự kiện'));
     await tester.pump();
-    expect(find.text('Chưa tìm được sự kiện'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Tìm sự kiện'), findsOneWidget);
+    expect(find.text('Chưa tìm được sự kiện'), findsNothing);
   });
 
   testWidgets('vùng chạm các nút ≥ 44dp ở mọi trạng thái', (tester) async {

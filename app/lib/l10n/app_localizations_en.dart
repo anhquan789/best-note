@@ -6081,11 +6081,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchRetry => 'Try again';
 
   @override
-  String get searchEventsSoonTitle => 'Can\'t search events yet';
+  String get searchEventsEmptyTitle => 'Search events';
 
   @override
-  String get searchEventsSoonText =>
-      'Event search will work once the Calendar tab is finished.';
+  String get searchEventsEmptyText =>
+      'Type an event name or place to search this workspace’s calendar.';
+
+  @override
+  String get searchEventsNoResultText =>
+      'Try another keyword or drop the accents. Only events already loaded on this device are searched.';
 
   @override
   String searchNoResultTitle(String q) {
