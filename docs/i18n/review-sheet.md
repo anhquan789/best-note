@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3504 chuỗi; pháp lý 53; có tham số/số nhiều 308; còn lại 3143; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3505 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3143; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3504 chuỗi; pháp lý 53; có tham số/số nhiều 308; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (308)
+## Chuỗi có tham số hoặc số nhiều (309)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -158,6 +158,7 @@ Tổng: 3504 chuỗi; pháp lý 53; có tham số/số nhiều 308; còn lại 3
 | `timeSheetSummary` | time | (nhóm: time) | Từ {from} đến {to} · {duration} | From {from} to {to} · {duration} | {from}〜{to} · {duration} | {from}, {to}, {duration} |  |
 | `calWeekNumber` | cal | (nhóm: cal) | Tuần {n} | Week {n} | 第{n}週 | {n} |  |
 | `calEventsCount` | cal | (nhóm: cal) | {n} sự kiện | {n} events | 予定{n}件 | {n} |  |
+| `calEventsAllDayCount` | cal | (nhóm: cal) | {n} cả ngày | {n} all-day | うち終日{n}件 | {n} |  |
 | `calConflictUpdated` | cal | (nhóm: cal) | {message}. Đã cập nhật theo bản mới. | {message}. Updated to the new version. | {message}。新しい版に更新しました。 | {message} |  |
 | `planOverflow` | plan | (nhóm: plan) | {n} mục bạn tạo khi ngoại tuyến vượt giới hạn lúc đồng bộ. Chúng không mất: app giữ lại cho bạn. Dọn bớt hoặc nâng cấp rồi đồng bộ lại. | {n, plural, =1{1 item} other{{n} items}} you created while offline went over the limit during sync. Nothing is lost: the app is keeping them for you. Free up space or upgrade, then sync again. | オフライン中に作成した{n}件が同期時に上限を超えました。失われてはいません。アプリが保管しています。整理するかアップグレードしてから、もう一度同期してください。 | {n} |  |
 | `planHistoryYears` | plan | (nhóm: plan) | giữ {n} năm gần nhất | {n, plural, =1{keeps the last year} other{keeps the last {n} years}} | 直近{n}年分を保持 | {n} |  |
