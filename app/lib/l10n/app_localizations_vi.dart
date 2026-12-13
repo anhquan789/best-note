@@ -703,6 +703,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get notesCreate => 'Tạo ghi chú';
 
   @override
+  String get notesFabHint => 'Giữ để chọn mẫu';
+
+  @override
+  String get notesFabHintClose => 'Đóng gợi ý';
+
+  @override
+  String get notesFabPickTemplate => 'Chọn mẫu';
+
+  @override
   String get notesViewOnlyCreate =>
       'Bạn chỉ có quyền xem nên chưa thể tạo ghi chú.';
 
@@ -11493,6 +11502,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsMoreLabelWeekDragHint =>
       'Đã xem gợi ý kéo để tạo (lịch tuần)';
+
+  @override
+  String get settingsMoreLabelNotesFabHint => 'Đã xem gợi ý giữ nút + chọn mẫu';
 
   @override
   String get smartDefaultTodo => 'Việc cần làm';

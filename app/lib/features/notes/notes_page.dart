@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/providers/scoped_settings_providers.dart';
+import '../../data/settings/setup_flow.dart';
 import '../../data/settings/gesture_prefs.dart' show effectiveSwipe;
 import 'package:go_router/go_router.dart';
 
@@ -237,7 +238,21 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                 left: ref.watch(personalizeProvider).leftHand ? AppTokens.s4 : null,
                 right: ref.watch(personalizeProvider).leftHand ? null : AppTokens.s4,
                 bottom: AppTokens.s4,
-                child: _Fab(key: const Key('notes-fab'), onTap: () => context.push('/notes/new')),
+                child: _Fab(
+                  key: const Key('notes-fab'),
+                  onTap: () => context.push('/notes/new'),
+                  onLongPress: () {
+                    _markFabHintSeen(ref);
+                    context.push('/notes/templates');
+                  },
+                ),
+              ),
+            if (hasData && canEdit && ref.watch(scopedSettingsProvider).valueOf(defNotesFabHintSeen) != true)
+              Positioned(
+                left: ref.watch(personalizeProvider).leftHand ? AppTokens.s4 : null,
+                right: ref.watch(personalizeProvider).leftHand ? null : AppTokens.s4,
+                bottom: AppTokens.s4 + AppTokens.d56 + AppTokens.s2,
+                child: _FabHint(onClose: () => _markFabHintSeen(ref)),
               ),
           ],
         ),
@@ -278,9 +293,43 @@ class _PinnedLink extends StatelessWidget {
   }
 }
 
+void _markFabHintSeen(WidgetRef ref) {
+  if (ref.read(scopedSettingsProvider).valueOf(defNotesFabHintSeen) != true) ref.read(scopedSettingsProvider.notifier).set(defNotesFabHintSeen, true);
+}
+
+/// Chú thích nổi lần đầu trên nút "+": giữ để chọn mẫu. Đóng được, chỉ hiện một lần.
+class _FabHint extends StatelessWidget {
+  const _FabHint({required this.onClose});
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      key: const Key('fab-hint'),
+      padding: const EdgeInsetsDirectional.only(start: AppTokens.s3),
+      decoration: BoxDecoration(color: t.ink, borderRadius: BorderRadius.circular(AppTokens.rMd), boxShadow: t.elev2),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Text(context.l10n.notesFabHint, style: ts(t.bg, AppTokens.tXs, w: FontWeight.w700)),
+        Semantics(
+          button: true,
+          label: context.l10n.notesFabHintClose,
+          excludeSemantics: true,
+          child: GestureDetector(
+            key: const Key('fab-hint-close'),
+            behavior: HitTestBehavior.opaque,
+            onTap: onClose,
+            child: SizedBox(width: AppTokens.touchMin, height: AppTokens.touchMin, child: Center(child: AppIcon.sm('x', color: t.bg))),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
 class _Fab extends StatelessWidget {
-  const _Fab({super.key, required this.onTap});
-  final VoidCallback onTap;
+  const _Fab({super.key, required this.onTap, required this.onLongPress});
+  final VoidCallback onTap, onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -288,8 +337,10 @@ class _Fab extends StatelessWidget {
     return Semantics(
       button: true,
       label: context.l10n.notesCreate,
+      onLongPressHint: context.l10n.notesFabPickTemplate,
       child: GestureDetector(
         onTap: onTap,
+        onLongPress: onLongPress,
         child: Container(
           width: 56,
           height: 56,

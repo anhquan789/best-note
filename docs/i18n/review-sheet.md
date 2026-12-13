@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3525 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3160; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3529 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3164; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -387,7 +387,7 @@ Tổng: 3525 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3160)
+## Còn lại (3164)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -580,6 +580,9 @@ Tổng: 3525 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `notesRetrying` | notes | (nhóm: notes) | Đang thử lại… | Retrying… | 再試行中… |  |  |
 | `notesEmptyText` | notes | (nhóm: notes) | Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa. | Capture ideas, meeting minutes and to-do lists — the whole team can view and edit. | アイデア、議事録、やることリストを記録 — チーム全員で閲覧・編集できます。 |  |  |
 | `notesCreate` | notes | (nhóm: notes) | Tạo ghi chú | Create note | ノートを作成 |  |  |
+| `notesFabHint` | notes | (nhóm: notes) | Giữ để chọn mẫu | Hold to pick a template | 長押しでテンプレート |  |  |
+| `notesFabHintClose` | notes | (nhóm: notes) | Đóng gợi ý | Dismiss tip | ヒントを閉じる |  |  |
+| `notesFabPickTemplate` | notes | (nhóm: notes) | Chọn mẫu | Pick a template | テンプレートを選ぶ |  |  |
 | `notesViewOnlyCreate` | notes | (nhóm: notes) | Bạn chỉ có quyền xem nên chưa thể tạo ghi chú. | You have view-only access, so you can’t create notes. | 閲覧のみの権限のため、ノートは作成できません。 |  |  |
 | `notesNoneInFilter` | notes | (nhóm: notes) | Không có ghi chú nào trong mục này. | No notes in this section. | このセクションにノートはありません。 |  |  |
 | `notesTitle` | notes | (nhóm: notes) | Ghi chú | Notes | ノート |  |  |
@@ -3457,6 +3460,7 @@ Tổng: 3525 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `settingsMoreLabelSetupDone` | settings | (nhóm: settings) | Tùy chỉnh lần đầu | First-time setup | 初回セットアップ |  |  |
 | `settingsMoreLabelSetupOffered` | settings | (nhóm: settings) | Đã gợi ý tùy chỉnh lần đầu | First-time setup offered | 初回セットアップの案内済み |  |  |
 | `settingsMoreLabelWeekDragHint` | settings | (nhóm: settings) | Đã xem gợi ý kéo để tạo (lịch tuần) | Week drag-to-create tip seen | 週表示のドラッグ作成ヒント表示済み |  |  |
+| `settingsMoreLabelNotesFabHint` | settings | (nhóm: settings) | Đã xem gợi ý giữ nút + chọn mẫu | Hold-to-pick-template tip seen | テンプレート長押しヒント表示済み |  |  |
 | `smartDefaultTodo` | smart | (nhóm: smart) | Việc cần làm | Tasks to do | やること |  |  |
 | `smartDefaultWeek` | smart | (nhóm: smart) | Mới sửa tuần này | Edited this week | 今週編集 |  |  |
 | `noteTimeWd1` | note | (nhóm: note) | T2 | Mon | 月 |  |  |

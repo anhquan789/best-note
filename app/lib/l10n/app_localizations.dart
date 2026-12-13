@@ -1354,6 +1354,24 @@ abstract class AppLocalizations {
   /// **'Tạo ghi chú'**
   String get notesCreate;
 
+  /// No description provided for @notesFabHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ để chọn mẫu'**
+  String get notesFabHint;
+
+  /// No description provided for @notesFabHintClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng gợi ý'**
+  String get notesFabHintClose;
+
+  /// No description provided for @notesFabPickTemplate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn mẫu'**
+  String get notesFabPickTemplate;
+
   /// No description provided for @notesViewOnlyCreate.
   ///
   /// In vi, this message translates to:
@@ -20635,6 +20653,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã xem gợi ý kéo để tạo (lịch tuần)'**
   String get settingsMoreLabelWeekDragHint;
+
+  /// No description provided for @settingsMoreLabelNotesFabHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xem gợi ý giữ nút + chọn mẫu'**
+  String get settingsMoreLabelNotesFabHint;
 
   /// No description provided for @smartDefaultTodo.
   ///
