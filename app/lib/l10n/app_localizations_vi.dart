@@ -10875,6 +10875,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String edEdBlockComments(int n) {
+    return 'Đoạn có $n bình luận';
+  }
+
+  @override
+  String edEdCommentsUnresolved(int n) {
+    return 'Bình luận, $n chưa xử lý';
+  }
+
+  @override
   String get edPageSaveBeforeAssign => 'Hãy lưu ghi chú trước khi giao việc.';
 
   @override

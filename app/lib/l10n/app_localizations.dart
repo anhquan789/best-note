@@ -19532,6 +19532,18 @@ abstract class AppLocalizations {
   /// **'Bình luận · {n}'**
   String edEdCommentsChip(int n);
 
+  /// No description provided for @edEdBlockComments.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đoạn có {n} bình luận'**
+  String edEdBlockComments(int n);
+
+  /// No description provided for @edEdCommentsUnresolved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận, {n} chưa xử lý'**
+  String edEdCommentsUnresolved(int n);
+
   /// No description provided for @edPageSaveBeforeAssign.
   ///
   /// In vi, this message translates to:

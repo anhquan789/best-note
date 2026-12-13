@@ -30,6 +30,10 @@ class EditorStrings {
   String imagesChip(int n) => l.edEdImagesChip(n);
 
   /// Lối vào Bình luận (SCR-CMT-LIST) kèm số luồng đang mở.
+  /// Nhãn đọc cho dấu bình luận ở đoạn và cho nút bình luận ở tiêu đề.
+  String blockComments(int n) => l.edEdBlockComments(n);
+  String commentsUnresolved(int n) => n == 0 ? l.edEdCommentsChipEmpty : l.edEdCommentsUnresolved(n);
+
   String commentsChip(int n) => n == 0 ? l.edEdCommentsChipEmpty : l.edEdCommentsChip(n);
 }
 

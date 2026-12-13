@@ -31,6 +31,8 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../core/utils/attachment_rules.dart';
 import '../../data/providers/attachments_providers.dart';
 import '../../data/providers/comments_providers.dart';
+import '../../core/widgets/unread_badge.dart';
+import '../../data/comments/comments.dart';
 import 'editor_strings.dart';
 import 'event_deleted_card.dart';
 import 'event_note_header.dart';
@@ -476,6 +478,14 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     if (doc != null && _title.text != doc.title) _title.text = doc.title;
 
     final prefs = ref.watch(notesPrefsProvider);
+    // Luồng bình luận ĐANG MỞ theo khối (đã xử lý/đã xóa hết không đánh dấu). Chỉ dùng cho ghi chú đã lưu.
+    final persisted = state?.persisted ?? false;
+    final threads = persisted ? ref.watch(commentThreadsProvider(widget.args.noteId)).asData?.value ?? const <CommentThread>[] : const <CommentThread>[];
+    final openByBlock = <String, List<CommentThread>>{};
+    for (final th in threads) {
+      if (!th.resolved && !th.isEmpty) (openByBlock[th.blockId] ??= []).add(th);
+    }
+    void openComments(List<CommentThread> ts) => context.push(ts.length == 1 ? '/notes/edit/${widget.args.noteId}/comments/${ts.first.id}' : '/notes/edit/${widget.args.noteId}/comments');
     Widget rowFor(NoteDocument doc, DocBlock b, {bool compact = false}) {
       if (b.isTable) {
         return KeyedSubtree(
@@ -501,6 +511,8 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       key: _rowKeys.putIfAbsent(b.id, GlobalKey.new),
       child: _BlockRow(
         compact: compact,
+        openComments: openByBlock[b.id]?.length ?? 0,
+        onComments: openByBlock[b.id] == null ? null : () => openComments(openByBlock[b.id]!),
       task: tasksOfNote(tasksData?.tasks ?? const [], doc.id).where((x) => x.blockId == b.id).firstOrNull,
       members: members,
       tz: tz,
@@ -572,7 +584,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         child: SafeArea(
           bottom: false,
           child: Column(children: [
-            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : context.l10n.edPageNewNote, onOutline: outline.isEmpty ? null : () => _openOutline(outline), roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? context.edEd.chipCommenter : context.edEd.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : context.edVer.untitled)),
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : context.l10n.edPageNewNote, onOutline: outline.isEmpty ? null : () => _openOutline(outline), commentCount: persisted ? openByBlock.values.fold<int>(0, (n, l) => n + l.length) : null, onComments: persisted ? () => context.push('/notes/edit/${widget.args.noteId}/comments') : null, roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? context.edEd.chipCommenter : context.edEd.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : context.edVer.untitled)),
             if (offline) _Banner(icon: 'cloud_off', text: context.l10n.edPageOfflineBanner, warn: true),
             if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? context.edEd.bannerCommenter : context.edEd.bannerViewer),
             Expanded(
@@ -671,8 +683,12 @@ class _JumpButton extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict, this.onShare, this.roleChip, this.onOutline});
+  const _Header({required this.title, required this.status, required this.onBack, required this.onRetry, required this.onConflict, this.onShare, this.roleChip, this.onOutline, this.commentCount, this.onComments});
   final String title;
+
+  /// Số luồng bình luận chưa xử lý (0 = không hiện số); [onComments] null = ghi chú chưa lưu nên chưa có bình luận.
+  final int? commentCount;
+  final VoidCallback? onComments;
   final SaveStatus? status;
   final VoidCallback onBack, onRetry, onConflict;
 
@@ -708,7 +724,26 @@ class _Header extends StatelessWidget {
             excludeSemantics: true,
             child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOutline, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('list', color: t.ink)))),
           ),
-        if (roleChip != null) _RoleChip(label: roleChip!),
+        if (onComments != null)
+          Semantics(
+            button: true,
+            label: context.edEd.commentsUnresolved(commentCount ?? 0),
+            excludeSemantics: true,
+            child: GestureDetector(
+              key: const Key('hdr-comments'),
+              behavior: HitTestBehavior.opaque,
+              onTap: onComments,
+              child: SizedBox(
+                width: AppTokens.touch,
+                height: AppTokens.touch,
+                child: Stack(alignment: Alignment.center, children: [
+                  AppIcon('comment', color: t.ink),
+                  PositionedDirectional(top: AppTokens.s1, end: 0, child: UnreadBadge(count: commentCount ?? 0)),
+                ]),
+              ),
+            ),
+          ),
+        if (roleChip != null) Flexible(child: _RoleChip(label: roleChip!)),
         if (status != null) _SavePill(status: status!, onRetry: onRetry, onConflict: onConflict),
         if (onShare != null)
           Semantics(
@@ -968,7 +1003,7 @@ class _RoleChip extends StatelessWidget {
       margin: const EdgeInsets.only(right: AppTokens.s1),
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
       decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(label, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700))]),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('lock', color: t.ink2), const SizedBox(width: AppTokens.s1), Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700)))]),
     );
   }
 }
@@ -1054,8 +1089,12 @@ class _Progress extends StatelessWidget {
 }
 
 class _BlockRow extends StatelessWidget {
-  const _BlockRow({super.key, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, required this.onBlocked, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign, this.compact = false, this.fontScale = 100, this.lineHeight = 165, this.spell = true});
+  const _BlockRow({super.key, this.openComments = 0, this.onComments, required this.block, required this.controller, required this.node, required this.canEdit, required this.onChanged, required this.onToggle, required this.onEnter, required this.onBlocked, this.task, this.members = const [], required this.tz, required this.labels, this.onAssign, this.compact = false, this.fontScale = 100, this.lineHeight = 165, this.spell = true});
   final DocBlock block;
+
+  /// Số luồng bình luận đang mở của đoạn này; > 0 thì đoạn được tô nhạt và có dấu bình luận bấm được.
+  final int openComments;
+  final VoidCallback? onComments;
 
   /// Việc đã giao từ khối này (nếu có), thành viên để hiện người nhận, và nút giao việc (null = không có quyền / không phải khối việc).
   final DayTask? task;
@@ -1105,7 +1144,7 @@ class _BlockRow extends StatelessWidget {
     // Cỡ chữ riêng của trình soạn thảo nhân với cỡ chữ hệ thống (token cỡ chữ không đổi).
     final sized = fontScale == 100 ? field : MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(MediaQuery.textScalerOf(context).scale(1) * fontScale / 100)), child: field);
     // Tô sáng cả khối (token theo sáng/tối); khối mono có nền riêng khi không tô.
-    final fill = t.highlightFill(block.highlight) ?? (block.kind == DocBlockKind.mono ? t.surface2 : null);
+    final fill = t.highlightFill(block.highlight) ?? (openComments > 0 ? t.accentSoft : (block.kind == DocBlockKind.mono ? t.surface2 : null));
     return Padding(
       padding: EdgeInsets.only(top: block.isHeadingLike ? AppTokens.s3 : 0),
       child: Container(
@@ -1138,6 +1177,24 @@ class _BlockRow extends StatelessWidget {
               ),
             ),
           Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2h), child: sized)),
+          if (openComments > 0 && onComments != null)
+            Semantics(
+              button: true,
+              label: context.edEd.blockComments(openComments),
+              excludeSemantics: true,
+              child: GestureDetector(
+                key: Key('block-comments-${block.id}'),
+                behavior: HitTestBehavior.opaque,
+                onTap: onComments,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: AppTokens.touch, minHeight: AppTokens.touch),
+                  child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+                    AppIcon.sm('comment', color: t.accent),
+                    if (openComments > 1) Padding(padding: const EdgeInsetsDirectional.only(start: AppTokens.s1), child: Text('$openComments', style: ts(t.accent, AppTokens.tXs, w: FontWeight.w800))),
+                  ]),
+                ),
+              ),
+            ),
           if (task != null) _TaskChip(key: Key('task-chip-${block.id}'), task: task!, members: members, tz: tz, labels: labels),
           if (onAssign != null)
             Semantics(

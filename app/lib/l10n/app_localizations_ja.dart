@@ -10470,6 +10470,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String edEdBlockComments(int n) {
+    return 'この段落にコメントが$n件あります';
+  }
+
+  @override
+  String edEdCommentsUnresolved(int n) {
+    return 'コメント、未解決$n件';
+  }
+
+  @override
   String get edPageSaveBeforeAssign => 'タスクを割り当てる前にノートを保存してください。';
 
   @override

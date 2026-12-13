@@ -94,7 +94,7 @@ void main() {
   });
 
   testWidgets('luồng đã xử lý hoặc đã xóa hết không đánh dấu đoạn', (tester) async {
-    final gone = th('t2', 'b4', comments: [const Comment(id: 'x', authorId: 'u1', body: '', createdAt: _at2, deleted: true)]);
+    final gone = th('t2', 'b4', comments: [Comment(id: 'x', authorId: 'u1', body: '', createdAt: _at2, deleted: true)]);
     await pump(tester, seed: [th('t1', 'b2', resolved: true), gone]);
     expect(find.byKey(const Key('block-comments-b2')), findsNothing);
     expect(find.byKey(const Key('block-comments-b4')), findsNothing);
