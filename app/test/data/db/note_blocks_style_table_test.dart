@@ -108,6 +108,7 @@ void main() {
       raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight');
       raw.execute('ALTER TABLE notes DROP COLUMN icon'); // cột của v10: DB giả lập cũ chưa có
       raw.execute('ALTER TABLE outbox DROP COLUMN base_doc'); // cột của v11: DB giả lập cũ chưa có
+      raw.execute('ALTER TABLE note_blocks DROP COLUMN spans'); // cột của v12: DB giả lập cũ chưa có
       raw.execute('ALTER TABLE tasks DROP COLUMN remind_minutes');
       raw.execute('PRAGMA user_version = 8');
       final db = AppDatabase(NativeDatabase.opened(raw));
@@ -129,7 +130,8 @@ void main() {
       final inJson = {for (final c in (t['columns'] as List)) (c as Map)['name'] as String};
       final db = memoryDb();
       final inDb = {for (final c in await db.raw('pragma table_info(note_blocks)')) c['name']! as String};
-      expect(inJson, inDb);
+      // Cột thêm sau v9 (v12: spans) không có trong file v9.
+      expect(inJson, inDb.difference({'spans'}));
     });
   });
 }

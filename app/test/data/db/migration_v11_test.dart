@@ -34,6 +34,7 @@ void main() {
     await first.outbox.enqueue(OutboxOp(opId: 'cu', entity: 'note', entityId: 'n1', kind: OutboxKind.update, payload: '{"id":"n1"}', baseRevision: 4, createdAt: t0));
     await first.close();
     raw.execute('ALTER TABLE outbox DROP COLUMN base_doc'); // DB giả lập v10 chưa có cột
+    raw.execute('ALTER TABLE note_blocks DROP COLUMN spans'); // cột của v12: DB giả lập cũ chưa có
     raw.execute('PRAGMA user_version = 10');
     final db = AppDatabase(NativeDatabase.opened(raw));
     addTearDown(db.close);

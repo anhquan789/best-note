@@ -47,7 +47,8 @@ void main() {
     final db = AppDatabase(NativeDatabase.opened(raw));
     addTearDown(db.close);
     final old = (await db.notes.byId('cu'))!.doc.blocks.single;
-    expect((old.text, old.highlight, old.spans), ('Họp kế hoạch', 2, isEmpty));
+    expect((old.text, old.highlight), ('Họp kế hoạch', 2));
+    expect(old.spans, isEmpty);
     expect((await db.raw('pragma user_version')).first['user_version'], db.schemaVersion);
     expect(await db.raw('pragma foreign_key_check'), isEmpty);
     await db.notes.upsert(note('cu', blocks: [const DocBlock(id: 'b1', kind: DocBlockKind.paragraph, text: 'Họp kế hoạch', spans: [StyleSpan(0, 3, styleBold)])]));
