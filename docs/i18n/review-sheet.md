@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3508 chuỗi; pháp lý 53; có tham số/số nhiều 308; còn lại 3147; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3505 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3143; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3508 chuỗi; pháp lý 53; có tham số/số nhiều 308; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (308)
+## Chuỗi có tham số hoặc số nhiều (309)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -158,6 +158,7 @@ Tổng: 3508 chuỗi; pháp lý 53; có tham số/số nhiều 308; còn lại 3
 | `timeSheetSummary` | time | (nhóm: time) | Từ {from} đến {to} · {duration} | From {from} to {to} · {duration} | {from}〜{to} · {duration} | {from}, {to}, {duration} |  |
 | `calWeekNumber` | cal | (nhóm: cal) | Tuần {n} | Week {n} | 第{n}週 | {n} |  |
 | `calEventsCount` | cal | (nhóm: cal) | {n} sự kiện | {n} events | 予定{n}件 | {n} |  |
+| `calEventsAllDayCount` | cal | (nhóm: cal) | {n} cả ngày | {n} all-day | うち終日{n}件 | {n} |  |
 | `calConflictUpdated` | cal | (nhóm: cal) | {message}. Đã cập nhật theo bản mới. | {message}. Updated to the new version. | {message}。新しい版に更新しました。 | {message} |  |
 | `planOverflow` | plan | (nhóm: plan) | {n} mục bạn tạo khi ngoại tuyến vượt giới hạn lúc đồng bộ. Chúng không mất: app giữ lại cho bạn. Dọn bớt hoặc nâng cấp rồi đồng bộ lại. | {n, plural, =1{1 item} other{{n} items}} you created while offline went over the limit during sync. Nothing is lost: the app is keeping them for you. Free up space or upgrade, then sync again. | オフライン中に作成した{n}件が同期時に上限を超えました。失われてはいません。アプリが保管しています。整理するかアップグレードしてから、もう一度同期してください。 | {n} |  |
 | `planHistoryYears` | plan | (nhóm: plan) | giữ {n} năm gần nhất | {n, plural, =1{keeps the last year} other{keeps the last {n} years}} | 直近{n}年分を保持 | {n} |  |
@@ -383,7 +384,7 @@ Tổng: 3508 chuỗi; pháp lý 53; có tham số/số nhiều 308; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3147)
+## Còn lại (3143)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3031,10 +3032,6 @@ Tổng: 3508 chuỗi; pháp lý 53; có tham số/số nhiều 308; còn lại 3
 | `edVerSummarySep` | ed | (nhóm: ed) | ,  | ,  | 、 |  |  |
 | `edFmtTouchBlockFirst` | ed | (nhóm: ed) | Chạm vào một khối trước | Tap a block first | 先にブロックをタップしてください |  |  |
 | `edFmtStyleButton` | ed | (nhóm: ed) | Kiểu chữ và tô sáng | Text style and highlight | 文字スタイルとハイライト |  |  |
-| `edInlineBold` | ed | (nhóm: ed) | Chữ đậm | Bold | 太字 |  |  |
-| `edInlineItalic` | ed | (nhóm: ed) | Chữ nghiêng | Italic | 斜体 |  |  |
-| `edInlineUnderline` | ed | (nhóm: ed) | Gạch chân | Underline | 下線 |  |  |
-| `edInlineSelectFirst` | ed | (nhóm: ed) | Chọn chữ trước khi định dạng | Select some text first | 先に文字を選択してください |  |  |
 | `edFmtStyleTitle` | ed | (nhóm: ed) | Kiểu chữ và tô sáng | Text style and highlight | 文字スタイルとハイライト |  |  |
 | `edFmtStyleHint` | ed | (nhóm: ed) | Chọn kiểu và màu tô cho khối đang chọn (tô cả khối). | Choose a style and highlight color for the selected block (the whole block is highlighted). | 選択中のブロックのスタイルとハイライト色を選びます（ブロック全体に適用）。 |  |  |
 | `edFmtStyleSection` | ed | (nhóm: ed) | Kiểu chữ (áp dụng cho khối đang chọn) | Text style (applies to the selected block) | 文字スタイル（選択中のブロックに適用） |  |  |

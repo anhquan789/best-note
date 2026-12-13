@@ -63,7 +63,7 @@ const _existing = <String, int>{
   'features/calendar/calendar_event_edit_page.dart': 2,
   'features/calendar/calendar_event_page.dart': 4,
   'features/calendar/calendar_list_page.dart': 5,
-  'features/calendar/calendar_page.dart': 8,
+  'features/calendar/calendar_page.dart': 6,
   'features/calendar/calendar_week_page.dart': 2,
   'features/calendar/color_sheet.dart': 4,
   'features/calendar/invitees_sheet.dart': 4,

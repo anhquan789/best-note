@@ -2184,6 +2184,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String calEventsAllDayCount(int n) {
+    return 'うち終日$n件';
+  }
+
+  @override
   String get calNoEvents => '予定なし';
 
   @override
