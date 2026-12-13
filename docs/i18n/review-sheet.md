@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3513 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3151; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3514 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3152; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -384,7 +384,7 @@ Tổng: 3513 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3151)
+## Còn lại (3152)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3445,6 +3445,7 @@ Tổng: 3513 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `settingsMoreLabelLookOnehand` | settings | (nhóm: settings) | Chế độ một tay | One-handed mode | 片手モード |  |  |
 | `settingsMoreLabelSetupDone` | settings | (nhóm: settings) | Tùy chỉnh lần đầu | First-time setup | 初回セットアップ |  |  |
 | `settingsMoreLabelSetupOffered` | settings | (nhóm: settings) | Đã gợi ý tùy chỉnh lần đầu | First-time setup offered | 初回セットアップの案内済み |  |  |
+| `settingsMoreLabelWeekDragHint` | settings | (nhóm: settings) | Đã xem gợi ý kéo để tạo (lịch tuần) | Week drag-to-create tip seen | 週表示のドラッグ作成ヒント表示済み |  |  |
 | `smartDefaultTodo` | smart | (nhóm: smart) | Việc cần làm | Tasks to do | やること |  |  |
 | `smartDefaultWeek` | smart | (nhóm: smart) | Mới sửa tuần này | Edited this week | 今週編集 |  |  |
 | `noteTimeWd1` | note | (nhóm: note) | T2 | Mon | 月 |  |  |
