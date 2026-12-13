@@ -1970,6 +1970,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String timeSheetAmbiguous(String picked, String offset) {
+    return 'この日は$pickedが2回ある（時計が戻る）ため、1回目（$offset）として保存されます。';
+  }
+
+  @override
   String get taskDoneTitle => 'タスクの完了';
 
   @override

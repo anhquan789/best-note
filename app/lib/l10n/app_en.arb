@@ -633,6 +633,7 @@
   "timeSheetMinute": "Minute",
   "timeSheetEndsAfter": "Ends after",
   "timeSheetDstGap": "{picked} doesn’t exist on this day (clocks jump), so it will be saved as {actual}.",
+  "timeSheetAmbiguous": "{picked} happens twice on this day (clocks go back), so the first one ({offset}) will be saved.",
   "taskDoneTitle": "Complete tasks",
   "taskDoneOffline": "Offline — marks apply on this device and sync later",
   "taskDoneLead": "One task, two places: tick it in the calendar or in the note and the other updates right away.",

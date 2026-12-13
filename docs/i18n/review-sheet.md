@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3491 chuỗi; pháp lý 53; có tham số/số nhiều 305; còn lại 3133; cần nhìn kỹ (có ghi chú) 43.
+Tổng: 3492 chuỗi; pháp lý 53; có tham số/số nhiều 306; còn lại 3133; cần nhìn kỹ (có ghi chú) 43.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3491 chuỗi; pháp lý 53; có tham số/số nhiều 305; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (305)
+## Chuỗi có tham số hoặc số nhiều (306)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -142,6 +142,7 @@ Tổng: 3491 chuỗi; pháp lý 53; có tham số/số nhiều 305; còn lại 3
 | `calOfflineOfflinePill` | cal | (nhóm: cal) | Ngoại tuyến · {n} thay đổi chờ đồng bộ | Offline · {n} changes waiting to sync | オフライン · 同期待ちの変更{n}件 | {n} |  |
 | `calOfflinePendingPill` | cal | (nhóm: cal) | {n} thay đổi chờ đồng bộ | {n} changes waiting to sync | 同期待ちの変更{n}件 | {n} |  |
 | `timeSheetDstGap` | time | (nhóm: time) | Giờ {picked} không có vào ngày này (đồng hồ nhảy giờ), sẽ lưu thành {actual}. | {picked} doesn’t exist on this day (clocks jump), so it will be saved as {actual}. | この日は{picked}が存在しない（時計が進む）ため、{actual}として保存されます。 | {picked}, {actual} |  |
+| `timeSheetAmbiguous` | time | (nhóm: time) | Giờ {picked} xảy ra hai lần vào ngày này (đồng hồ lùi), sẽ lưu theo lần đầu ({offset}). | {picked} happens twice on this day (clocks go back), so the first one ({offset}) will be saved. | この日は{picked}が2回ある（時計が戻る）ため、1回目（{offset}）として保存されます。 | {picked}, {offset} |  |
 | `taskDoneDone` | task | (nhóm: task) | {by} hoàn thành lúc {at} | {by} completed at {at} | {by}が{at}に完了 | {by}, {at} |  |
 | `taskDoneHistDone` | task | (nhóm: task) | {n} hoàn thành lúc {at} | {n} completed at {at} | {n}が{at}に完了 | {n}, {at} |  |
 | `taskDoneHistUndone` | task | (nhóm: task) | {n} bỏ dấu lúc {at} | {n} unchecked at {at} | {n}が{at}に解除 | {n}, {at} |  |
