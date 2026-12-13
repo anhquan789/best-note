@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3517 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3155; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3519 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3155; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3517 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (309)
+## Chuỗi có tham số hoặc số nhiều (311)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -362,6 +362,8 @@ Tổng: 3517 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `edEdAttachmentsChip` | ed | (nhóm: ed) | Tệp đính kèm · {n} | Attachments · {n} | 添付ファイル · {n} | {n} |  |
 | `edEdImagesChip` | ed | (nhóm: ed) | Ảnh · {n} | Photos · {n} | 写真 · {n} | {n} |  |
 | `edEdCommentsChip` | ed | (nhóm: ed) | Bình luận · {n} | Comments · {n} | コメント · {n} | {n} |  |
+| `edEdBlockComments` | ed | (nhóm: ed) | Đoạn có {n} bình luận | {n, plural, =1{Paragraph has 1 comment} other{Paragraph has {n} comments}} | この段落にコメントが{n}件あります | {n} |  |
+| `edEdCommentsUnresolved` | ed | (nhóm: ed) | Bình luận, {n} chưa xử lý | Comments, {n} unresolved | コメント、未解決{n}件 | {n} |  |
 | `edPageSaveStatus` | ed | (nhóm: ed) | Trạng thái lưu: {label} | Save status: {label} | 保存状態：{label} | {label} |  |
 | `edPageTasksProgress` | ed | (nhóm: ed) | {done}/{total} việc | {done}/{total} tasks | タスク {done}/{total} | {done}, {total} |  |
 | `edPageRemoteTitleAsk` | ed | (nhóm: ed) | Bản mới có tiêu đề “{remoteTitle}”. Bạn muốn giữ bản nào? | The new version is titled “{remoteTitle}”. Which one do you want to keep? | 新しい版のタイトルは「{remoteTitle}」です。どちらを残しますか？ | {remoteTitle} |  |

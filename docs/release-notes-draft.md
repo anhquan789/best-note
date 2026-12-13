@@ -129,6 +129,7 @@
 
 ## Trợ năng và hiệu năng
 
+- Bình luận neo theo đoạn nhưng trong trình soạn thảo không thấy đoạn nào đang có bình luận, và lối vào bình luận chỉ nằm trong nhóm nút tắt. _(nguồn: docs/features/editor-comment-underline)_
 - Khối ~12 nút tắt ở đầu màn soạn ghi chú chiếm khoảng 40% chiều cao màn trước khi tới nội dung. _(nguồn: docs/features/editor-header-compact)_
 - Người dùng chọn một đoạn chữ rồi in đậm, nghiêng hoặc gạch chân; định dạng được lưu, đồng bộ, xuất Markdown và không làm hỏng ghi chú cũ. _(nguồn: docs/features/editor-inline-format)_
 - Bắt lỗi toàn cục, nhật ký lỗi cục bộ và khối "Có lỗi xảy ra". _(nguồn: docs/features/global-error-handling)_
