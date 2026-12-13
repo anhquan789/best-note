@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 154 thư mục chức năng.
+Tổng: 155 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -106,6 +106,7 @@ Tổng: 154 thư mục chức năng.
 | [notif-row-style](notif-row-style/README.md) | Thông báo: dạng dòng theo prototype (avatar kèm biểu tượng loại, nhãn "Mới", thẻ theo nhóm) | WP-19 | `SCR-NOTIF-LIST` |
 | [parity-audit-1](parity-audit-1/README.md) | Đối chiếu prototype và app, đợt 1 (6 màn dùng nhiều nhất) | WP-19 |  |
 | [parity-audit-2](parity-audit-2/README.md) | Đối chiếu prototype và app, đợt 2 (5 nhóm màn: đăng nhập, không gian, thông báo/đồng bộ, chia sẻ, gói) | WP-19 |  |
+| [parity-check-3](parity-check-3/README.md) | Kiểm các mục "cần kiểm lại" của parity-audit-2 | WP-19 |  |
 | [perf-cold-start-budget](perf-cold-start-budget/README.md) | Q67: ngân sách khởi động nguội theo pha (dữ liệu thật) | WP-19 |  |
 | [perf-flake-hardening](perf-flake-hardening/README.md) | Test đo thời gian bớt chập chờn (`app/test/perf/`) | WP-15 |  |
 | [perf-lazy-lists-rest](perf-lazy-lists-rest/README.md) | WP-19 lát 6: danh sách dài còn lại dựng lười (Q58, phần 1) |  |  |
