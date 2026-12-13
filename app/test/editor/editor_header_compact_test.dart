@@ -4,7 +4,6 @@ import 'package:best_note/data/providers/event_note_source_providers.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
-import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/fake/fake_note_documents_repository.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/features/editor/editor_page.dart';
@@ -115,8 +114,8 @@ void main() {
     expect(h, lessThanOrEqualTo(844 * .15), reason: 'cao ${h}dp');
   });
 
-  testWidgets('mỗi chức năng vẫn mở được qua menu Thêm', (tester) async {
-    for (final e in more.entries) {
+  for (final e in more.entries) {
+    testWidgets('${e.key}: vẫn mở được qua menu Thêm', (tester) async {
       await pump(tester);
       await openMore(tester);
       expect(find.byKey(Key(e.key)), findsOneWidget, reason: e.key);
@@ -124,18 +123,20 @@ void main() {
       await tester.tap(find.byKey(Key(e.key)));
       await tester.pumpAndSettle();
       expect(find.text('ROUTE:${e.value}'), findsOneWidget, reason: e.key);
-    }
-  });
+      await tester.pump(const Duration(seconds: 3));
+    });
+  }
 
-  testWidgets('ba nút nhanh vẫn mở thẳng trang của chúng', (tester) async {
-    const routes = {'chip-attachments': 'attachments', 'chip-images': 'images', 'chip-comments': 'comments'};
-    for (final e in routes.entries) {
+  const routes = {'chip-attachments': 'attachments', 'chip-images': 'images', 'chip-comments': 'comments'};
+  for (final e in routes.entries) {
+    testWidgets('${e.key}: nút nhanh vẫn mở thẳng trang của nó', (tester) async {
       await pump(tester);
       await tester.tap(find.byKey(Key(e.key)));
       await tester.pumpAndSettle();
       expect(find.text('ROUTE:${e.value}'), findsOneWidget, reason: e.key);
-    }
-  });
+      await tester.pump(const Duration(seconds: 3));
+    });
+  }
 
   testWidgets('ghi chú không có việc: menu không có "Việc có hạn"; người chỉ xem vẫn có nút Thêm', (tester) async {
     await pump(tester, args: const EditorArgs(noteId: 'n2'), role: WorkspaceRole.viewer);

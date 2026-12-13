@@ -751,21 +751,102 @@ class _AttachChips extends ConsumerWidget {
             ),
           ),
         );
+    // Gọn đầu trang (Q122): chỉ giữ nhanh Tệp đính kèm, Ảnh, Bình luận; phần còn lại nằm trong menu "Thêm" (cùng khóa kiểm thử như trước).
+    final more = <(Key, String, String, String)>[
+      (const Key('chip-versions'), 'clock', context.edVer.chip, '/notes/edit/$noteId/versions'),
+      if (hasTasks) (const Key('chip-checkdue'), 'checklist', context.edDue.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
+      (const Key('chip-links'), 'link', context.edLinks.chip, '/notes/edit/$noteId/links'),
+      (const Key('chip-export'), 'download', context.edExp.chip, '/notes/edit/$noteId/export'),
+      (const Key('chip-lock'), 'lock', locked ? context.edLock.chipOn : context.edLock.chip, '/notes/edit/$noteId/lock'),
+      (const Key('chip-find'), 'search', context.edView.findChip, '/notes/edit/$noteId/find'),
+      (const Key('chip-toevent'), 'calendar', context.edMeet.toEventTitle, '/notes/edit/$noteId/toevent'),
+      (const Key('chip-collapse'), 'chevron_d', context.edView.collapseChip, '/notes/edit/$noteId/collapse'),
+    ];
     return Padding(
+      key: const Key('attach-chips'),
       padding: const EdgeInsets.only(bottom: AppTokens.s3),
       child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
         chip(const Key('chip-attachments'), 'paperclip', context.edEd.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
         chip(const Key('chip-images'), 'image', context.edEd.imagesChip(images), '/notes/edit/$noteId/images'),
-        chip(const Key('chip-versions'), 'clock', context.edVer.chip, '/notes/edit/$noteId/versions'),
-        if (hasTasks) chip(const Key('chip-checkdue'), 'checklist', context.edDue.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
         chip(const Key('chip-comments'), 'note', context.edEd.commentsChip(ref.watch(openCommentCountProvider(noteId))), '/notes/edit/$noteId/comments'),
-        chip(const Key('chip-links'), 'link', context.edLinks.chip, '/notes/edit/$noteId/links'),
-        chip(const Key('chip-export'), 'download', context.edExp.chip, '/notes/edit/$noteId/export'),
-        chip(const Key('chip-lock'), 'lock', locked ? context.edLock.chipOn : context.edLock.chip, '/notes/edit/$noteId/lock'),
-        chip(const Key('chip-find'), 'search', context.edView.findChip, '/notes/edit/$noteId/find'),
-        chip(const Key('chip-toevent'), 'calendar', context.edMeet.toEventTitle, '/notes/edit/$noteId/toevent'),
-        chip(const Key('chip-collapse'), 'chevron_d', context.edView.collapseChip, '/notes/edit/$noteId/collapse'),
+        Semantics(
+          button: true,
+          label: context.l10n.edMoreChip,
+          excludeSemantics: true,
+          onTap: () => _showMore(context, more),
+          child: GestureDetector(
+            key: const Key('chip-more'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _showMore(context, more),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
+                decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('more_v', color: t.ink2), const SizedBox(width: AppTokens.s2), Text(context.l10n.edMoreChip, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))]),
+              ),
+            ),
+          ),
+        ),
       ]),
+    );
+  }
+
+  /// Menu "Thêm": mọi thao tác ít dùng của ghi chú, mỗi dòng mở đúng trang như nút trước đây.
+  void _showMore(BuildContext context, List<(Key, String, String, String)> items) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: context.tokens.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
+      builder: (sheet) {
+        final t = sheet.tokens;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              const SheetGrabber(),
+              const SizedBox(height: AppTokens.s3),
+              Semantics(header: true, child: Text(sheet.l10n.edMoreTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+              const SizedBox(height: AppTokens.s2),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(children: [
+                    for (final (k, icon, text, route) in items)
+                      Semantics(
+                        button: true,
+                        label: text,
+                        excludeSemantics: true,
+                        onTap: () {
+                          Navigator.of(sheet).pop();
+                          context.push(route);
+                        },
+                        child: GestureDetector(
+                          key: k,
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            Navigator.of(sheet).pop();
+                            context.push(route);
+                          },
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                            child: Row(children: [
+                              AppIcon.sm(icon, color: t.ink2),
+                              const SizedBox(width: AppTokens.s3),
+                              Expanded(child: Text(text, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
+                            ]),
+                          ),
+                        ),
+                      ),
+                  ]),
+                ),
+              ),
+              const SizedBox(height: AppTokens.s2),
+              KeyedSubtree(key: const Key('more-close'), child: PillButton(label: sheet.l10n.sheetClose, kind: BtnKind.tonal, onTap: () => Navigator.of(sheet).pop())),
+            ]),
+          ),
+        );
+      },
     );
   }
 }
