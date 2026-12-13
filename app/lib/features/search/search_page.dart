@@ -6,14 +6,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/utils/calendar_labels.dart';
 import '../../core/widgets/card_segment.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
+import '../../data/models/calendar_event.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note.dart';
 import '../../data/models/tag.dart';
 import '../../data/providers/analytics_providers.dart';
+import '../../data/providers/calendar_providers.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
@@ -25,7 +28,7 @@ import '../../l10n/l10n.dart';
 
 /// SCR-SRCH-HOME — tìm chung, hai tab Ghi chú / Sự kiện. Trạng thái: default, loading, empty (không kết quả),
 /// error, noaccess, ngoại tuyến. [noAccess] chỉ để thử trạng thái (prototype `?state=noaccess`).
-/// TODO: tab Sự kiện chờ tab Lịch; tìm theo nội dung đầy đủ chờ repository thật (hiện tìm trong tiêu đề, xem trước, thẻ).
+/// TODO: tìm theo nội dung đầy đủ chờ repository thật (hiện tìm trong tiêu đề, xem trước, thẻ).
 class SearchPage extends ConsumerStatefulWidget {
   const SearchPage({super.key, this.noAccess = false});
   final bool noAccess;
@@ -78,7 +81,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           text: e is NotesLoadException ? context.l10n.errMsg(e.message) : context.l10n.searchErrorText,
           actions: [PillButton(label: context.l10n.searchRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(notesProvider))],
         ))],
-        data: (snap) => _events ? [SliverToBoxAdapter(child: _eventsTab())] : _notesTab(t, snap, q),
+        data: (snap) => _events ? _eventsTab(t, snap, q) : _notesTab(t, snap, q),
       );
     }
 
@@ -98,11 +101,73 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     );
   }
 
-  Widget _eventsTab() => StateBlock(
-        art: ToneArt(icon: 'calendar', tone: NoteTone.info),
-        title: context.l10n.searchEventsSoonTitle,
-        text: context.l10n.searchEventsSoonText,
-      );
+  /// Tab Sự kiện: tìm trong sự kiện lịch đã tải (tiêu đề, địa điểm, tiêu đề ghi chú liên kết); bấm một dòng mở `SCR-CAL-EVENT`.
+  List<Widget> _eventsTab(AppTokens t, NotesSnapshot snap, String q) {
+    final cal = ref.watch(calendarProvider);
+    final labels = ref.watch(calendarLabelsProvider);
+    final tz = ref.watch(viewerTzProvider);
+    return cal.when(
+      skipLoadingOnRefresh: false,
+      loading: () => const [SliverToBoxAdapter(child: NotesSkeleton())],
+      error: (e, _) => [
+        SliverToBoxAdapter(
+          child: StateBlock(
+            art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+            title: context.l10n.searchErrorTitle,
+            text: context.l10n.searchErrorText,
+            actions: [PillButton(label: context.l10n.searchRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+          ),
+        ),
+      ],
+      data: (data) {
+        if (q.trim().isEmpty) {
+          return [
+            SliverToBoxAdapter(
+              child: StateBlock(art: const ToneArt(icon: 'calendar', tone: NoteTone.info), title: context.l10n.searchEventsEmptyTitle, text: context.l10n.searchEventsEmptyText),
+            ),
+          ];
+        }
+        final hits = searchEvents(data.events, q, noteTitles: {for (final n in snap.notes) n.id: n.title});
+        if (hits.isEmpty) {
+          return [
+            SliverToBoxAdapter(
+              child: StateBlock(art: const ToneArt(icon: 'search', tone: NoteTone.neutral), title: context.l10n.searchNoResultTitle(q.trim()), text: context.l10n.searchEventsNoResultText),
+            ),
+          ];
+        }
+        return [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s2),
+              child: Text(context.l10n.searchResultCount(hits.length), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .7)),
+            ),
+          ),
+          SliverList.builder(
+            itemCount: hits.length,
+            itemBuilder: (context, i) => CardSegment(
+              first: i == 0,
+              last: i == hits.length - 1,
+              child: Column(children: [
+                if (i > 0) Divider(height: 1, color: t.line),
+                _EventRow(
+                  key: Key('event-hit-${hits[i].event.id}'),
+                  hit: hits[i],
+                  when: _whenLabel(hits[i].event, labels, tz),
+                  onTap: () => context.push('/calendar/event/${hits[i].event.id}'),
+                ),
+              ]),
+            ),
+          ),
+        ];
+      },
+    );
+  }
+
+  String _whenLabel(CalendarEvent e, CalendarLabels labels, String tz) {
+    if (e.allDay) return '${labels.dayLabel(e.startDate!)} · ${context.l10n.calAllDayLabel}';
+    final s = e.startIn(tz);
+    return '${labels.dayLabel(s)} · ${labels.hm(s)}';
+  }
 
   /// Kết quả dựng lười (5.000 ghi chú vẫn mở nhanh): phần đầu là một ô, danh sách là SliverList.builder.
   List<Widget> _notesTab(AppTokens t, NotesSnapshot snap, String q) {
@@ -367,23 +432,66 @@ class _Recents extends StatelessWidget {
   }
 }
 
+/// Tô sáng các khoảng [ranges] của [text] (khoảng trỏ vào chính chuỗi này).
+TextSpan markedSpan(String text, List<(int, int)> ranges, TextStyle base, AppTokens t) {
+  final spans = <TextSpan>[];
+  var p = 0;
+  for (final (a, b) in ranges) {
+    if (a > p) spans.add(TextSpan(text: text.substring(p, a)));
+    spans.add(TextSpan(text: text.substring(a, b), style: TextStyle(backgroundColor: t.accentSoft, color: t.ink, fontWeight: FontWeight.w700)));
+    p = b;
+  }
+  if (p < text.length) spans.add(TextSpan(text: text.substring(p)));
+  return TextSpan(style: base, children: spans);
+}
+
+class _EventRow extends StatelessWidget {
+  const _EventRow({super.key, required this.hit, required this.when, required this.onTap});
+  final EventHit hit;
+  final String when;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final e = hit.event;
+    return Semantics(
+      button: true,
+      label: '${e.title}, $when',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppTokens.touch),
+          child: Padding(
+            padding: const EdgeInsets.all(AppTokens.s4),
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text.rich(markedSpan(e.title, hit.titleRanges, ts(t.ink, AppTokens.tBody, w: FontWeight.w700), t)),
+              const SizedBox(height: AppTokens.s1),
+              Text(when, style: ts(t.ink2, AppTokens.tSm)),
+              if (e.location.isNotEmpty) ...[
+                const SizedBox(height: AppTokens.s1),
+                Text.rich(markedSpan(e.location, hit.locationRanges, ts(t.ink3, AppTokens.tSm), t), maxLines: 2, overflow: TextOverflow.ellipsis),
+              ],
+              if (hit.foldedMatch) ...[const SizedBox(height: AppTokens.s1), Text(context.l10n.searchFoldedMatch.replaceFirst(RegExp(r'^[\s·]+'), ''), style: ts(t.ink3, AppTokens.tXs))],
+            ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _HitRow extends StatelessWidget {
   const _HitRow({required this.hit, required this.folderName, required this.onTap});
   final SearchHit hit;
   final String folderName;
   final VoidCallback onTap;
-
-  TextSpan _marked(String text, List<(int, int)> ranges, TextStyle base, AppTokens t) {
-    final spans = <TextSpan>[];
-    var p = 0;
-    for (final (a, b) in ranges) {
-      if (a > p) spans.add(TextSpan(text: text.substring(p, a)));
-      spans.add(TextSpan(text: text.substring(a, b), style: TextStyle(backgroundColor: t.accentSoft, color: t.ink, fontWeight: FontWeight.w700)));
-      p = b;
-    }
-    if (p < text.length) spans.add(TextSpan(text: text.substring(p)));
-    return TextSpan(style: base, children: spans);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -401,9 +509,9 @@ class _HitRow extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s4),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text.rich(_marked(n.title, hit.titleRanges, ts(t.ink, AppTokens.tBody, w: FontWeight.w700), t)),
+            Text.rich(markedSpan(n.title, hit.titleRanges, ts(t.ink, AppTokens.tBody, w: FontWeight.w700), t)),
             const SizedBox(height: AppTokens.s1),
-            Text.rich(_marked(snip.text, snip.ranges, ts(t.ink2, AppTokens.tSm, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
+            Text.rich(markedSpan(snip.text, snip.ranges, ts(t.ink2, AppTokens.tSm, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
             const SizedBox(height: AppTokens.s1),
             Text([if (folderName.isNotEmpty) folderName, context.l10n.noteTimeText(n.time)].join(' · ') + (hit.foldedMatch ? context.l10n.searchFoldedMatch : ''), style: ts(t.ink3, AppTokens.tXs)),
           ]),

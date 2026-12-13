@@ -5721,10 +5721,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get searchRetry => '再試行';
 
   @override
-  String get searchEventsSoonTitle => 'まだ予定を検索できません';
+  String get searchEventsEmptyTitle => 'イベントを検索';
 
   @override
-  String get searchEventsSoonText => '予定の検索は、カレンダータブが完成すると使えるようになります。';
+  String get searchEventsEmptyText => 'イベント名か場所を入力すると、このワークスペースのカレンダーから探します。';
+
+  @override
+  String get searchEventsNoResultText =>
+      '別のキーワードを試してください。端末に読み込み済みのイベントだけが対象です。';
 
   @override
   String searchNoResultTitle(String q) {
