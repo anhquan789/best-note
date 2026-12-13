@@ -2883,8 +2883,9 @@
   "searchErrorTitle": "Chưa tìm được lúc này",
   "searchErrorText": "Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng.",
   "searchRetry": "Thử lại",
-  "searchEventsSoonTitle": "Chưa tìm được sự kiện",
-  "searchEventsSoonText": "Tìm sự kiện sẽ dùng được khi tab Lịch hoàn thiện.",
+  "searchEventsEmptyTitle": "Tìm sự kiện",
+  "searchEventsEmptyText": "Gõ tên sự kiện hoặc địa điểm để tìm trong lịch của không gian này.",
+  "searchEventsNoResultText": "Thử từ khóa khác hoặc bỏ dấu. Chỉ tìm trong các sự kiện đã tải về máy.",
   "searchNoResultTitle": "Không có kết quả cho “{q}”",
   "@searchNoResultTitle": {
     "placeholders": {

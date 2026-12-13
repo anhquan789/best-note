@@ -5943,11 +5943,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get searchRetry => 'Thử lại';
 
   @override
-  String get searchEventsSoonTitle => 'Chưa tìm được sự kiện';
+  String get searchEventsEmptyTitle => 'Tìm sự kiện';
 
   @override
-  String get searchEventsSoonText =>
-      'Tìm sự kiện sẽ dùng được khi tab Lịch hoàn thiện.';
+  String get searchEventsEmptyText =>
+      'Gõ tên sự kiện hoặc địa điểm để tìm trong lịch của không gian này.';
+
+  @override
+  String get searchEventsNoResultText =>
+      'Thử từ khóa khác hoặc bỏ dấu. Chỉ tìm trong các sự kiện đã tải về máy.';
 
   @override
   String searchNoResultTitle(String q) {
