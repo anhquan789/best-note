@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3521 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3157; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3525 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3160; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3521 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (311)
+## Chuỗi có tham số hoặc số nhiều (312)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -160,6 +160,7 @@ Tổng: 3521 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3
 | `calEventsCount` | cal | (nhóm: cal) | {n} sự kiện | {n} events | 予定{n}件 | {n} |  |
 | `calEventsAllDayCount` | cal | (nhóm: cal) | {n} cả ngày | {n} all-day | うち終日{n}件 | {n} |  |
 | `calConflictUpdated` | cal | (nhóm: cal) | {message}. Đã cập nhật theo bản mới. | {message}. Updated to the new version. | {message}。新しい版に更新しました。 | {message} |  |
+| `notifFilterUnread` | notif | (nhóm: notif) | Chưa đọc · {n} | Unread · {n} | 未読 · {n} | {n} |  |
 | `planOverflow` | plan | (nhóm: plan) | {n} mục bạn tạo khi ngoại tuyến vượt giới hạn lúc đồng bộ. Chúng không mất: app giữ lại cho bạn. Dọn bớt hoặc nâng cấp rồi đồng bộ lại. | {n, plural, =1{1 item} other{{n} items}} you created while offline went over the limit during sync. Nothing is lost: the app is keeping them for you. Free up space or upgrade, then sync again. | オフライン中に作成した{n}件が同期時に上限を超えました。失われてはいません。アプリが保管しています。整理するかアップグレードしてから、もう一度同期してください。 | {n} |  |
 | `planHistoryYears` | plan | (nhóm: plan) | giữ {n} năm gần nhất | {n, plural, =1{keeps the last year} other{keeps the last {n} years}} | 直近{n}年分を保持 | {n} |  |
 | `planHistoryDays` | plan | (nhóm: plan) | giữ {n} ngày gần nhất | {n, plural, =1{keeps the last day} other{keeps the last {n} days}} | 直近{n}日分を保持 | {n} |  |
@@ -386,7 +387,7 @@ Tổng: 3521 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3157)
+## Còn lại (3160)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1064,6 +1065,9 @@ Tổng: 3521 chuỗi; pháp lý 53; có tham số/số nhiều 311; còn lại 3
 | `notifEmptyTitle` | notif | (nhóm: notif) | Chưa có thông báo nào | No notifications yet | 通知はまだありません |  |  |
 | `notifEmptyText` | notif | (nhóm: notif) | Lời mời họp, đổi giờ, @nhắc đến và công việc được giao sẽ hiện ở đây. | Meeting invites, time changes, @mentions and assigned tasks will show up here. | 会議の招待、時間の変更、@メンション、割り当てられたタスクがここに表示されます。 |  |  |
 | `notifHint` | notif | (nhóm: notif) | Vuốt sang phải để đánh dấu đã đọc, hoặc chạm chấm xanh. | Swipe right to mark as read, or tap the blue dot. | 右にスワイプして既読にするか、青い点をタップします。 |  |  |
+| `notifFilterAll` | notif | (nhóm: notif) | Tất cả | All | すべて |  |  |
+| `notifCaughtUpTitle` | notif | (nhóm: notif) | Bạn đã đọc hết | You’re all caught up | すべて既読です |  |  |
+| `notifCaughtUpText` | notif | (nhóm: notif) | Thông báo mới sẽ hiện ở đây. | New notifications will show up here. | 新しい通知はここに表示されます。 |  |  |
 | `notifUnderstood` | notif | (nhóm: notif) | Đã hiểu | Got it | 了解 |  |  |
 | `notifLoading` | notif | (nhóm: notif) | Đang tải thông báo | Loading notifications | 通知を読み込み中 |  |  |
 | `notifToday` | notif | (nhóm: notif) | Hôm nay | Today | 今日 |  |  |
