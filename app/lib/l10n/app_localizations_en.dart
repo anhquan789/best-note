@@ -10193,6 +10193,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get edFmtStyleButton => 'Text style and highlight';
 
   @override
+  String get edInlineBold => 'Bold';
+
+  @override
+  String get edInlineItalic => 'Italic';
+
+  @override
+  String get edInlineUnderline => 'Underline';
+
+  @override
+  String get edInlineSelectFirst => 'Select some text first';
+
+  @override
   String get edFmtStyleTitle => 'Text style and highlight';
 
   @override

@@ -17763,6 +17763,30 @@ abstract class AppLocalizations {
   /// **'Kiểu chữ và tô sáng'**
   String get edFmtStyleButton;
 
+  /// No description provided for @edInlineBold.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ đậm'**
+  String get edInlineBold;
+
+  /// No description provided for @edInlineItalic.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ nghiêng'**
+  String get edInlineItalic;
+
+  /// No description provided for @edInlineUnderline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gạch chân'**
+  String get edInlineUnderline;
+
+  /// No description provided for @edInlineSelectFirst.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn chữ trước khi định dạng'**
+  String get edInlineSelectFirst;
+
   /// No description provided for @edFmtStyleTitle.
   ///
   /// In vi, this message translates to:

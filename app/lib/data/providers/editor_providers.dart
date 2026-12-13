@@ -1,3 +1,4 @@
+import '../../core/utils/inline_spans.dart';
 import 'dart:async';
 
 import '../errors/err_code.dart';
@@ -147,7 +148,11 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   void setTitle(String v) => _change(_s.doc.copyWith(title: v));
 
   /// [composing]: bộ gõ đang soạn dở (có gạch chân) nên hoãn lưu tự động tới khi soạn xong (hoặc quá [composeMaxDefer]).
-  void setText(String blockId, String v, {bool composing = false}) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v) : b]), defer: composing);
+  /// [spans]: định dạng chữ trong dòng sau khi sửa (do ô nhập tính theo chữ); không nêu thì định dạng cũ được cắt cho vừa chữ mới.
+  void setText(String blockId, String v, {bool composing = false, List<StyleSpan>? spans}) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v, spans: spans) : b]), defer: composing);
+
+  /// Đặt định dạng chữ trong dòng của khối (đậm/nghiêng/gạch chân); bảng không có định dạng này.
+  void setSpans(String blockId, List<StyleSpan> spans) => _editBlock(blockId, (b) => b.isTable ? b : b.copyWith(spans: normalizeSpans(spans, b.text.length)));
 
   /// Đoạn văn thành việc ngay khi gõ `[]`/`[x]` (cài đặt "Gõ [] tự thành checklist"): đặt chữ đã bỏ tiền tố và trạng thái xong.
   void convertToTask(String blockId, String text, {required bool done}) => _editBlock(blockId, (b) => b.kind != DocBlockKind.paragraph ? b : b.copyWith(kind: DocBlockKind.task, text: text, done: done));

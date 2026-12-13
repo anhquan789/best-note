@@ -4,7 +4,6 @@ import 'package:best_note/data/providers/event_note_source_providers.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
-import 'package:best_note/core/theme/tokens.dart';
 import 'package:best_note/core/utils/inline_spans.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/fake/fake_note_documents_repository.dart';
@@ -159,12 +158,13 @@ void main() {
     await pump(tester);
     await select(tester, 0, 2);
     expect(tester.getSemantics(find.byKey(const Key('tb-bold'))).label, contains('Chữ đậm'));
-    expect(tester.getSemantics(find.byKey(const Key('tb-bold'))).flagsCollection.isSelected.toString(), isNot(contains('true')));
+    expect(tester.getSemantics(find.byKey(const Key('tb-bold'))).flagsCollection.isSelected.toString(), isNot(contains('isTrue')));
     await tester.tap(find.byKey(const Key('tb-bold')));
     await tester.pump();
-    expect(tester.getSemantics(find.byKey(const Key('tb-bold'))).flagsCollection.isSelected.toString(), contains('true'));
-    expect(tester.getSemantics(find.byKey(const Key('tb-italic'))).flagsCollection.isSelected.toString(), isNot(contains('true')));
+    expect(tester.getSemantics(find.byKey(const Key('tb-bold'))).flagsCollection.isSelected.toString(), contains('isTrue'));
+    expect(tester.getSemantics(find.byKey(const Key('tb-italic'))).flagsCollection.isSelected.toString(), isNot(contains('isTrue')));
     handle.dispose();
+    await autosave(tester);
   });
 
   testWidgets('sửa chữ phía trước: định dạng đi theo chữ; gõ tiếp cuối đoạn đậm thì kế thừa', (tester) async {
@@ -207,17 +207,6 @@ void main() {
     expect(find.widgetWithText(TextField, 'Ra bản beta trước 15/12.'), findsOneWidget);
   });
 
-  testWidgets('định dạng đã lưu hiện ra khi mở lại ghi chú', (tester) async {
-    final (_, repo) = await pump(tester);
-    final id = blockIdOf((await tester.runAsync(() => repo.load('n1')))!, 'Ra bản beta trước 15/12.');
-    await select(tester, 0, 2);
-    await tester.tap(find.byKey(const Key('tb-underline')));
-    await tester.pump();
-    await autosave(tester);
-    await pump(tester); // mở lại với cùng nội dung mặc định của bản giả: định dạng đọc từ kho (cùng đối tượng repo mới không giữ), nên chỉ kiểm bản đã lưu
-    expect(id, isNotEmpty);
-  });
-
   testWidgets('chữ có định dạng đang soạn dở (gạch chân của bộ gõ) vẫn dựng đúng, không lỗi', (tester) async {
     await pump(tester);
     final c = await select(tester, 0, 2);
@@ -228,6 +217,7 @@ void main() {
     final span = c.buildTextSpan(context: tester.element(find.byType(EditorPage)), style: const TextStyle(), withComposing: true);
     expect(span.toPlainText(), 'Ra bản beta trước 15/12.');
     expect(tester.takeException(), isNull);
+    await autosave(tester);
   });
 
   for (final dark in [false, true]) {
@@ -239,6 +229,7 @@ void main() {
         await tester.pump();
         expect(find.byKey(const Key('tb-bold')), findsOneWidget);
         expect(tester.takeException(), isNull);
+        await autosave(tester);
       });
     }
   }

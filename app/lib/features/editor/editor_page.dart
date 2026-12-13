@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/services.dart';
 import '../../core/widgets/share_note_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,6 +48,8 @@ import 'note_format_strings.dart';
 import 'note_table_block.dart';
 import 'note_view_strings.dart';
 import 'text_style_sheet.dart';
+import 'inline_style_controller.dart';
+import '../../core/utils/inline_spans.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../data/models/day_task.dart';
 import '../../data/models/member.dart';
@@ -104,7 +107,7 @@ class EditorPage extends ConsumerStatefulWidget {
 
 class _EditorPageState extends ConsumerState<EditorPage> {
   final _title = TextEditingController();
-  final _ctrls = <String, TextEditingController>{};
+  final _ctrls = <String, InlineStyleController>{};
   final _nodes = <String, FocusNode>{};
   String? _focused;
   final _rowKeys = <String, GlobalKey>{};
@@ -147,10 +150,38 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     ref.read(lastEditedNoteProvider.notifier).set(noteId);
   }
 
-  TextEditingController _ctrlFor(DocBlock b) {
-    final c = _ctrls.putIfAbsent(b.id, () => TextEditingController(text: b.text));
-    if (c.text != b.text) c.text = b.text;
+  InlineStyleController _ctrlFor(DocBlock b) {
+    final c = _ctrls.putIfAbsent(b.id, () => InlineStyleController(text: b.text, spans: b.spans));
+    if (c.text != b.text) {
+      c.text = b.text;
+      c.spans = b.spans;
+    } else if (!(_nodes[b.id]?.hasFocus ?? false) && !listEquals(c.spans, b.spans)) {
+      c.spans = b.spans; // định dạng đổi từ nơi khác (gộp bản, khôi phục); ô đang gõ thì tự giữ định dạng của nó
+    }
     return c;
+  }
+
+  /// Bật/tắt [flag] (đậm, nghiêng, gạch chân) cho phần chữ đang chọn của khối đang chạm; chưa chọn chữ thì nhắc chọn trước.
+  void _toggleInline(int flag) {
+    final id = _focused;
+    final c = id == null ? null : _ctrls[id];
+    final sel = c?.selection;
+    if (id == null || c == null || sel == null || !sel.isValid || sel.isCollapsed) return _toast(context.l10n.edInlineSelectFirst);
+    c.spans = toggleStyle(c.spans, sel.start, sel.end, flag, c.text.length);
+    ref.read(editorProvider(widget.args).notifier).setSpans(id, c.spans);
+    _markEdited(ref.read(editorProvider(widget.args)).asData?.value.doc.id ?? '');
+  }
+
+  /// Cờ định dạng áp cho CẢ vùng chọn của khối đang chạm (để nút B/I/U hiện trạng thái bật).
+  int _activeInline() {
+    final c = _focused == null ? null : _ctrls[_focused];
+    final sel = c?.selection;
+    if (c == null || sel == null || !sel.isValid || sel.isCollapsed) return 0;
+    var f = 0;
+    for (final flag in [styleBold, styleItalic, styleUnderline]) {
+      if (rangeHasStyle(c.spans, sel.start, sel.end, flag)) f |= flag;
+    }
+    return f;
   }
 
   FocusNode _nodeFor(String id) => _nodes.putIfAbsent(id, () => FocusNode()..addListener(() => _onFocus(id)));
@@ -484,13 +515,16 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       lineHeight: prefs.lineHeight,
       spell: prefs.spell,
       onChanged: (v) {
-        final composing = _ctrlFor(b).value.composing.isValid && !_ctrlFor(b).value.composing.isCollapsed;
+        // Đọc thẳng ô nhập (không qua _ctrlFor): `b` là khối của lần dựng trước nên _ctrlFor sẽ ghi chữ và định dạng cũ đè lên ô vừa sửa.
+        final ctl = _ctrls[b.id];
+        final composing = ctl != null && ctl.value.composing.isValid && !ctl.value.composing.isCollapsed;
+        final spans = ctl?.spans;
         // "Gõ [] tự thành checklist" (cài đặt Ghi chú): chỉ đoạn văn thường, và không cắt ngang khi bộ gõ đang soạn dở.
         final auto = prefs.autoChecklist && !composing && b.kind == DocBlockKind.paragraph ? autoChecklistOf(v) : null;
         if (auto != null) {
           notifier.convertToTask(b.id, auto.text, done: auto.done);
         } else {
-          notifier.setText(b.id, v, composing: composing);
+          notifier.setText(b.id, v, composing: composing, spans: spans);
         }
         _markEdited(doc.id);
       },
@@ -542,7 +576,16 @@ class _EditorPageState extends ConsumerState<EditorPage> {
             if (offline) _Banner(icon: 'cloud_off', text: context.l10n.edPageOfflineBanner, warn: true),
             if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? context.edEd.bannerCommenter : context.edEd.bannerViewer),
             Expanded(
-              child: body != null
+              child: CallbackShortcuts(
+                // Ctrl/⌘ + B / I / U khi đang gõ trong một khối (phím tắt toàn app không chạy lúc đang gõ).
+                bindings: canEdit
+                    ? {
+                        for (final meta in [true, false])
+                          for (final (key, flag) in [(LogicalKeyboardKey.keyB, styleBold), (LogicalKeyboardKey.keyI, styleItalic), (LogicalKeyboardKey.keyU, styleUnderline)])
+                            SingleActivator(key, meta: meta, control: !meta): () => _toggleInline(flag),
+                      }
+                    : const {},
+                child: body != null
                   ? SingleChildScrollView(child: body)
                   : isLong && doc != null
                       ? _longBody(doc, head: [
@@ -565,9 +608,13 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                       ),
                       ]),
                     ),
+              ),
             ),
             if (doc != null && canEdit)
               _Toolbar(
+                selection: _focused == null ? null : _ctrls[_focused],
+                activeInline: _activeInline,
+                onInline: _toggleInline,
                 onKind: (k) {
                   final id = _focused ?? doc.blocks.last.id;
                   if (doc.blocks.any((b) => b.id == id)) notifier.setKind(id, k);
@@ -1028,8 +1075,21 @@ class _BlockRow extends StatelessWidget {
   }
 }
 
+/// Listenable không bao giờ đổi (khi chưa có khối nào được chạm).
+class _NoChange implements Listenable {
+  const _NoChange();
+  @override
+  void addListener(VoidCallback listener) {}
+  @override
+  void removeListener(VoidCallback listener) {}
+}
+
 class _Toolbar extends StatelessWidget {
-  const _Toolbar({required this.onKind, required this.onStyle, required this.onTable, required this.onAdd, required this.onUp, required this.onDown, required this.onDelete});
+  const _Toolbar({required this.selection, required this.activeInline, required this.onInline, required this.onKind, required this.onStyle, required this.onTable, required this.onAdd, required this.onUp, required this.onDown, required this.onDelete});
+  /// Ô nhập của khối đang chạm: nút B/I/U dựng lại khi vùng chọn đổi để hiện đúng trạng thái bật.
+  final Listenable? selection;
+  final int Function() activeInline;
+  final ValueChanged<int> onInline;
   final ValueChanged<DocBlockKind> onKind;
   final VoidCallback onStyle, onTable, onAdd, onUp, onDown, onDelete;
 
@@ -1052,6 +1112,38 @@ class _Toolbar extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
         child: Row(children: [
+          ListenableBuilder(
+            listenable: selection ?? const _NoChange(),
+            builder: (context, _) {
+              final on = activeInline();
+              Widget fmt(String key, String glyph, String label, int flag, TextStyle gs) => Semantics(
+                    button: true,
+                    selected: on & flag != 0,
+                    label: label,
+                    excludeSemantics: true,
+                    onTap: () => onInline(flag),
+                    child: GestureDetector(
+                      key: Key(key),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => onInline(flag),
+                      child: Container(
+                        width: AppTokens.touch,
+                        height: AppTokens.touch,
+                        alignment: Alignment.center,
+                        decoration: on & flag != 0 ? BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rSm)) : null,
+                        child: Text(glyph, style: gs.copyWith(color: on & flag != 0 ? t.primary : t.ink)),
+                      ),
+                    ),
+                  );
+              final base = ts(t.ink, AppTokens.tLg, w: FontWeight.w400);
+              return Row(children: [
+                fmt('tb-bold', 'B', context.l10n.edInlineBold, styleBold, base.copyWith(fontWeight: FontWeight.w800)),
+                fmt('tb-italic', 'I', context.l10n.edInlineItalic, styleItalic, base.copyWith(fontStyle: FontStyle.italic)),
+                fmt('tb-underline', 'U', context.l10n.edInlineUnderline, styleUnderline, base.copyWith(decoration: TextDecoration.underline)),
+                Container(width: AppTokens.stroke, height: AppTokens.s6, margin: const EdgeInsets.symmetric(horizontal: AppTokens.s1), color: t.line),
+              ]);
+            },
+          ),
           btn('heading', context.l10n.edPageHeadingHint, () => onKind(DocBlockKind.heading)),
           btn('note', context.l10n.edPageParagraph, () => onKind(DocBlockKind.paragraph)),
           btn('checklist', context.l10n.edPageTodo, () => onKind(DocBlockKind.task)),
