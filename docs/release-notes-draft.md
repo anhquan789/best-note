@@ -134,6 +134,7 @@
 - Ô ngày ở lịch tháng theo đúng quy tắc của prototype. _(nguồn: docs/features/month-cell-more-allday)_
 - Khi chưa gõ, màn tìm kiếm hiện đúng bố cục prototype thay vì danh sách "Tất cả ghi chú" dài. _(nguồn: docs/features/search-empty-state)_
 - Tab "Sự kiện" trước đây hiện nhưng chỉ ghi "sắp có". _(nguồn: docs/features/search-events-tab)_
+- Đầu màn Cài đặt có thẻ hồ sơ như prototype thay vì dải "Đồng bộ" đơn lẻ: người dùng thấy ngay mình là ai, đang ở không gian nào, gói gì, đồng bộ ra sao, và bấm từng hàng đi tới… _(nguồn: docs/features/settings-profile-card)_
 - chỉ duyệt route ở ja và en. _(nguồn: docs/features/vi-200-overflow)_
 
 ## Khác

@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3509 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3147; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3512 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3150; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -384,7 +384,7 @@ Tổng: 3509 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3147)
+## Còn lại (3150)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1199,6 +1199,9 @@ Tổng: 3509 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `settingsSyncTitle` | settings | (nhóm: settings) | Đồng bộ | Sync | 同期 |  |  |
 | `settingsSynced` | settings | (nhóm: settings) | Đã đồng bộ 14:32 | Synced 14:32 | 同期済み 14:32 |  |  |
 | `settingsSyncOffline` | settings | (nhóm: settings) | Ngoại tuyến · 3 chờ | Offline · 3 pending | オフライン · 3件保留 |  |  |
+| `settingsProfileWorkspace` | settings | (nhóm: settings) | Không gian làm việc | Workspace | ワークスペース |  |  |
+| `settingsProfilePlan` | settings | (nhóm: settings) | Gói | Plan | プラン |  |  |
+| `settingsProfileSwitch` | settings | (nhóm: settings) | Chuyển không gian | Switch workspace | ワークスペースを切り替え |  |  |
 | `settingsYourAccount` | settings | (nhóm: settings) | Tài khoản của bạn | Your account | あなたのアカウント |  |  |
 | `settingsSignOut` | settings | (nhóm: settings) | Đăng xuất | Sign out | サインアウト |  |  |
 | `settingsDeleteAccount` | settings | (nhóm: settings) | Xóa tài khoản | Delete account | アカウントを削除 |  |  |
