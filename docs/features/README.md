@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 153 thư mục chức năng.
+Tổng: 154 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -160,3 +160,4 @@ Tổng: 153 thư mục chức năng.
 | [wire-unread-badges](wire-unread-badges/README.md) | Q76: huy hiệu số chưa đọc trên chuông và nút chuyển không gian | WP-11/WP-13 | `SCR-NOTIF-LIST`, `SCR-WS-SWITCHER` |
 | [workspace-danger](workspace-danger/README.md) | Không gian làm việc: chuyển quyền, xóa, rời (WP-13 lát 2) |  |  |
 | [workspace-settings](workspace-settings/README.md) | Không gian làm việc: cài đặt, vai trò, chi tiết thành viên, chuyển nhanh |  |  |
+| [ws-settings-header-card](ws-settings-header-card/README.md) | Cài đặt không gian: thẻ đầu trang gộp avatar, tên, số thành viên, vai trò, ô tên và bảng màu | WP-19 | `SCR-WS-SETTINGS` |
