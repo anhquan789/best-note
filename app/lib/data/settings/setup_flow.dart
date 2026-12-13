@@ -8,6 +8,9 @@ const defSetupDone = SettingDef('setup_done', SettingScope.device, false);
 /// Đã hỏi gợi ý thiết lập lần đầu (hỏi đúng một lần, dù chọn gì); không bị "Làm lại" của màn thiết lập xóa.
 const defSetupOffered = SettingDef('setup_offered', SettingScope.device, false);
 
+/// Đã thấy (đóng hoặc đã tự tạo sự kiện bằng lưới) gợi ý kéo-để-tạo trên lịch tuần. Chỉ lưu trên máy, hiện đúng một lần.
+const defWeekDragHintSeen = SettingDef('week_drag_hint_seen', SettingScope.device, false);
+
 SetupStep? nextStep(SetupStep s) => s.index + 1 < SetupStep.values.length ? SetupStep.values[s.index + 1] : null;
 SetupStep? prevStep(SetupStep s) => s.index > 0 ? SetupStep.values[s.index - 1] : null;
 

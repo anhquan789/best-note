@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 143 thư mục chức năng.
+Tổng: 144 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -136,6 +136,7 @@ Tổng: 143 thư mục chức năng.
 | [time-sheet-ambiguous-hour](time-sheet-ambiguous-hour/README.md) | Bảng chọn giờ báo giờ mơ hồ khi đồng hồ lùi | WP-08 | `SCR-CAL-TIME` |
 | [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |
 | [vi-200-overflow](vi-200-overflow/README.md) | Q63: duyệt mọi route cả ở tiếng Việt 200% và sửa chỗ tràn | WP-19/WP-18 |  |
+| [week-drag-hint](week-drag-hint/README.md) | Lịch tuần: gợi ý lần đầu "kéo để tạo, giữ rồi kéo để dời" |  | `SCR-CAL-WEEK` |
 | [whats-new](whats-new/README.md) | Có gì mới (ghi chú phát hành) |  |  |
 | [wire-hold-to-delete](wire-hold-to-delete/README.md) | Q84: nút giữ để xóa không gian | WP-13 | `SCR-WS-DELETE` |
 | [wire-keyboard-shortcuts](wire-keyboard-shortcuts/README.md) | Q87: phím tắt bàn phím ngoài / iPad hoạt động thật | WP-15 | `SCR-SET-SHORTCUTS` |

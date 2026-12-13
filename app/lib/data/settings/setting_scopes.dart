@@ -44,6 +44,7 @@ const settingDefs = [
   ...personalizeDefs,
   defSetupDone,
   defSetupOffered,
+  defWeekDragHintSeen,
   ...reachDefs,
 ];
 

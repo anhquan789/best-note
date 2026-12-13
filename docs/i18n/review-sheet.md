@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3514 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3152; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3517 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3155; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -384,7 +384,7 @@ Tổng: 3514 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3152)
+## Còn lại (3155)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -978,6 +978,8 @@ Tổng: 3514 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `calDayEmptyShort` | cal | (nhóm: cal) | Ngày này chưa có sự kiện. | No events on this day yet. | この日の予定はまだありません。 |  |  |
 | `calWeekNotLoaded` | cal | (nhóm: cal) | Tuần này chưa được tải về máy. Cần mạng để xem. | This week hasn’t been downloaded to this device. You need a connection to view it. | 今週はまだ端末に読み込まれていません。表示には接続が必要です。 |  |  |
 | `calWeekEmpty` | cal | (nhóm: cal) | Tuần này chưa có sự kiện — chạm nút + để tạo. | No events this week — tap + to create one. | 今週の予定はまだありません — ＋をタップして作成します。 |  |  |
+| `calWeekDragHint` | cal | (nhóm: cal) | Kéo trên lưới để tạo sự kiện. Giữ rồi kéo một sự kiện để dời giờ. | Drag on the grid to create an event. Press and hold an event, then drag to move it. | グリッドをドラッグして予定を作成します。予定を長押ししてドラッグすると時間を移動できます。 |  |  |
+| `calWeekDragHintClose` | cal | (nhóm: cal) | Đóng gợi ý | Dismiss tip | ヒントを閉じる |  |  |
 | `calViewOnlyBadge` | cal | (nhóm: cal) | Chỉ xem | View only | 閲覧のみ |  |  |
 | `calSearch` | cal | (nhóm: cal) | Tìm sự kiện | Search events | 予定を検索 |  |  |
 | `calOfflineViewable` | cal | (nhóm: cal) | Ngoại tuyến — xem được sự kiện đã tải | Offline — downloaded events are viewable | オフライン — 読み込み済みの予定を表示できます |  |  |
@@ -3446,6 +3448,7 @@ Tổng: 3514 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `settingsMoreLabelLookOnehand` | settings | (nhóm: settings) | Chế độ một tay | One-handed mode | 片手モード |  |  |
 | `settingsMoreLabelSetupDone` | settings | (nhóm: settings) | Tùy chỉnh lần đầu | First-time setup | 初回セットアップ |  |  |
 | `settingsMoreLabelSetupOffered` | settings | (nhóm: settings) | Đã gợi ý tùy chỉnh lần đầu | First-time setup offered | 初回セットアップの案内済み |  |  |
+| `settingsMoreLabelWeekDragHint` | settings | (nhóm: settings) | Đã xem gợi ý kéo để tạo (lịch tuần) | Week drag-to-create tip seen | 週表示のドラッグ作成ヒント表示済み |  |  |
 | `smartDefaultTodo` | smart | (nhóm: smart) | Việc cần làm | Tasks to do | やること |  |  |
 | `smartDefaultWeek` | smart | (nhóm: smart) | Mới sửa tuần này | Edited this week | 今週編集 |  |  |
 | `noteTimeWd1` | note | (nhóm: note) | T2 | Mon | 月 |  |  |

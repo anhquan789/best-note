@@ -2213,6 +2213,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calWeekEmpty => '今週の予定はまだありません — ＋をタップして作成します。';
 
   @override
+  String get calWeekDragHint => 'グリッドをドラッグして予定を作成します。予定を長押ししてドラッグすると時間を移動できます。';
+
+  @override
+  String get calWeekDragHintClose => 'ヒントを閉じる';
+
+  @override
   String get calViewOnlyBadge => '閲覧のみ';
 
   @override
@@ -11013,6 +11019,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsMoreLabelSetupOffered => '初回セットアップの案内済み';
+
+  @override
+  String get settingsMoreLabelWeekDragHint => '週表示のドラッグ作成ヒント表示済み';
 
   @override
   String get smartDefaultTodo => 'やること';
