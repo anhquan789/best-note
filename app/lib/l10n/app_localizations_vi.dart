@@ -10974,6 +10974,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get edPageMoveDown => 'Đưa khối xuống';
 
   @override
+  String get edMoreChip => 'Thêm';
+
+  @override
+  String get edMoreTitle => 'Thao tác khác';
+
+  @override
   String get edPageDeleteBlock => 'Xóa khối';
 
   @override

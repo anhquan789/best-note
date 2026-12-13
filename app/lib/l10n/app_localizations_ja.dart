@@ -10568,6 +10568,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get edPageMoveDown => 'ブロックを下へ';
 
   @override
+  String get edMoreChip => 'その他';
+
+  @override
+  String get edMoreTitle => 'その他の操作';
+
+  @override
   String get edPageDeleteBlock => 'ブロックを削除';
 
   @override

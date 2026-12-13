@@ -5550,6 +5550,8 @@
   "edPageAddBlock": "Thêm khối",
   "edPageMoveUp": "Đưa khối lên",
   "edPageMoveDown": "Đưa khối xuống",
+  "edMoreChip": "Thêm",
+  "edMoreTitle": "Thao tác khác",
   "edPageDeleteBlock": "Xóa khối",
   "edPageEditedElsewhere": "Ghi chú đã được sửa ở nơi khác",
   "edPageNotSaved": "Chưa lưu được",

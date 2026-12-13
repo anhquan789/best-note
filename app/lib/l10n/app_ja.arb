@@ -3302,6 +3302,8 @@
   "edPageAddBlock": "ブロックを追加",
   "edPageMoveUp": "ブロックを上へ",
   "edPageMoveDown": "ブロックを下へ",
+  "edMoreChip": "その他",
+  "edMoreTitle": "その他の操作",
   "edPageDeleteBlock": "ブロックを削除",
   "edPageEditedElsewhere": "ノートは別の場所で編集されました",
   "edPageNotSaved": "保存できませんでした",

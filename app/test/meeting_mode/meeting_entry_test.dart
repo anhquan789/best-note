@@ -70,11 +70,21 @@ Future<void> unmount(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 5));
 }
 
+
+/// Q122: các chip ít dùng nằm trong menu "Thêm" (nút `chip-more`).
+Future<void> openMore(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const Key('chip-more')));
+  await tester.pump();
+  await tester.tap(find.byKey(const Key('chip-more')));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUpAll(loadTestFonts);
 
   testWidgets('chip "Chữ thành sự kiện" mở đúng màn của đúng ghi chú', (tester) async {
     await pump(tester);
+    await openMore(tester);
     await tester.ensureVisible(find.byKey(const Key('chip-toevent')));
     await tester.tap(find.byKey(const Key('chip-toevent')));
     await tester.pumpAndSettle();
@@ -88,6 +98,7 @@ void main() {
     await unmount(tester);
     for (final r in [WorkspaceRole.viewer, WorkspaceRole.commenter]) {
       await pump(tester, role: r);
+      await openMore(tester);
       expect(find.byKey(const Key('chip-toevent')), findsOneWidget, reason: r.name);
       await unmount(tester);
     }
