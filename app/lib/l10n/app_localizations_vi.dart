@@ -6008,6 +6008,43 @@ class AppLocalizationsVi extends AppLocalizations {
   String get searchClear => 'Xóa';
 
   @override
+  String get searchTryNow => 'THỬ NGAY';
+
+  @override
+  String get searchTry0Query => 'hop nhom';
+
+  @override
+  String get searchTry0Hint => 'Không dấu vẫn ra “Họp nhóm”';
+
+  @override
+  String get searchTry1Query => 'họp nhóm';
+
+  @override
+  String get searchTry1Hint => 'Có dấu cũng khớp bản viết không dấu';
+
+  @override
+  String get searchTry2Query => '議事録';
+
+  @override
+  String get searchTry2Hint => 'Tiếng Nhật: khớp chuỗi con';
+
+  @override
+  String get searchTry3Query => 'ke hoach 15/12';
+
+  @override
+  String get searchTry3Hint => 'Nhiều từ: ghi chú chứa đủ cả hai';
+
+  @override
+  String searchPrivacyScope(String workspace) {
+    return 'Chỉ tìm trong ghi chú bạn có quyền xem ở $workspace.';
+  }
+
+  @override
+  String searchRecentRemove(String q) {
+    return 'Xóa “$q” khỏi lịch sử tìm';
+  }
+
+  @override
   String get searchFoldedMatch => ' · đã bỏ dấu';
 
   @override

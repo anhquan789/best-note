@@ -5783,6 +5783,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String get searchClear => '消去';
 
   @override
+  String get searchTryNow => '試してみる';
+
+  @override
+  String get searchTry0Query => 'hop nhom';
+
+  @override
+  String get searchTry0Hint => 'アクセント記号なしでも「Họp nhóm」が見つかります';
+
+  @override
+  String get searchTry1Query => 'họp nhóm';
+
+  @override
+  String get searchTry1Hint => 'アクセント付きでも、なしの文字に一致します';
+
+  @override
+  String get searchTry2Query => '議事録';
+
+  @override
+  String get searchTry2Hint => '日本語：文字列の一部に一致します';
+
+  @override
+  String get searchTry3Query => 'ke hoach 15/12';
+
+  @override
+  String get searchTry3Hint => '複数語：すべてを含むメモを探します';
+
+  @override
+  String searchPrivacyScope(String workspace) {
+    return '$workspaceで閲覧できるメモだけを検索します。';
+  }
+
+  @override
+  String searchRecentRemove(String q) {
+    return '「$q」を検索履歴から削除';
+  }
+
+  @override
   String get searchFoldedMatch => ' · 発音記号を無視';
 
   @override
