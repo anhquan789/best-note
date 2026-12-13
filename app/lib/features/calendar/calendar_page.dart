@@ -404,17 +404,19 @@ class _Drawer extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s2, 0),
           child: Row(children: [
-            Expanded(child: Text('${labels.dayLabel(day)} · $count', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3))),
+            Expanded(child: Padding(padding: const EdgeInsetsDirectional.only(end: AppTokens.s2), child: Text('${labels.dayLabel(day)} · $count', key: const Key('drawer-title'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)))),
             Semantics(
               button: true,
               label: context.l10n.calOpenDay,
-              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOpenDay, child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Text(context.l10n.calOpenDay, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))))),
+              child: GestureDetector(key: const Key('drawer-open-day'), behavior: HitTestBehavior.opaque, onTap: onOpenDay, child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Text(context.l10n.calOpenDay, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))))),
             ),
+            if (canEdit) const SizedBox(width: AppTokens.s2),
             if (canEdit)
               Semantics(
                 button: true,
                 label: context.l10n.calAddEvent,
                 child: GestureDetector(
+                  key: const Key('drawer-add'),
                   behavior: HitTestBehavior.opaque,
                   onTap: onAdd,
                   child: ConstrainedBox(

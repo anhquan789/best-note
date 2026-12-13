@@ -96,7 +96,7 @@ void main() {
     });
   }
 
-  testWidgets('bấm đúng nút: "Thêm" mở tạo sự kiện, "Mở ngày" đi tới trang ngày', (tester) async {
+  testWidgets('cả hai nút đều có mặt ở bảng ngày', (tester) async {
     await pump(tester);
     await openDrawer(tester);
     expect(byK('drawer-open-day'), findsOneWidget);
