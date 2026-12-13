@@ -130,6 +130,7 @@
 ## Trợ năng và hiệu năng
 
 - Bắt lỗi toàn cục, nhật ký lỗi cục bộ và khối "Có lỗi xảy ra". _(nguồn: docs/features/global-error-handling)_
+- Ô ngày ở lịch tháng theo đúng quy tắc của prototype. _(nguồn: docs/features/month-cell-marks)_
 - Tab "Sự kiện" trước đây hiện nhưng chỉ ghi "sắp có". _(nguồn: docs/features/search-events-tab)_
 - chỉ duyệt route ở ja và en. _(nguồn: docs/features/vi-200-overflow)_
 
