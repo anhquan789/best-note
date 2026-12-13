@@ -183,6 +183,7 @@ extension SettingsL10n on AppLocalizations {
         'setup_done' => settingsMoreLabelSetupDone,
         'setup_offered' => settingsMoreLabelSetupOffered,
         'week_drag_hint_seen' => settingsMoreLabelWeekDragHint,
+        'notes_fab_hint_seen' => settingsMoreLabelNotesFabHint,
         _ => id,
       };
   /// Giá trị cài đặt dễ đọc cho nhật ký (bool → Bật/Tắt, mã → tên theo ngôn ngữ). Giá trị lạ hiện nguyên văn.

@@ -11,6 +11,9 @@ const defSetupOffered = SettingDef('setup_offered', SettingScope.device, false);
 /// Đã thấy (đóng hoặc đã tự tạo sự kiện bằng lưới) gợi ý kéo-để-tạo trên lịch tuần. Chỉ lưu trên máy, hiện đúng một lần.
 const defWeekDragHintSeen = SettingDef('week_drag_hint_seen', SettingScope.device, false);
 
+/// Đã thấy (đóng hoặc đã giữ nút +) chú thích "Giữ để chọn mẫu" ở danh sách ghi chú. Chỉ lưu trên máy, hiện đúng một lần.
+const defNotesFabHintSeen = SettingDef('notes_fab_hint_seen', SettingScope.device, false);
+
 SetupStep? nextStep(SetupStep s) => s.index + 1 < SetupStep.values.length ? SetupStep.values[s.index + 1] : null;
 SetupStep? prevStep(SetupStep s) => s.index > 0 ? SetupStep.values[s.index - 1] : null;
 

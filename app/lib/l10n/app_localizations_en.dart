@@ -703,6 +703,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesCreate => 'Create note';
 
   @override
+  String get notesFabHint => 'Hold to pick a template';
+
+  @override
+  String get notesFabHintClose => 'Dismiss tip';
+
+  @override
+  String get notesFabPickTemplate => 'Pick a template';
+
+  @override
   String get notesViewOnlyCreate =>
       'You have view-only access, so you can’t create notes.';
 
@@ -11888,6 +11897,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsMoreLabelWeekDragHint => 'Week drag-to-create tip seen';
+
+  @override
+  String get settingsMoreLabelNotesFabHint => 'Hold-to-pick-template tip seen';
 
   @override
   String get smartDefaultTodo => 'Tasks to do';

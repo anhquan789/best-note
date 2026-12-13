@@ -681,6 +681,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notesCreate => 'ノートを作成';
 
   @override
+  String get notesFabHint => '長押しでテンプレート';
+
+  @override
+  String get notesFabHintClose => 'ヒントを閉じる';
+
+  @override
+  String get notesFabPickTemplate => 'テンプレートを選ぶ';
+
+  @override
   String get notesViewOnlyCreate => '閲覧のみの権限のため、ノートは作成できません。';
 
   @override
@@ -11052,6 +11061,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsMoreLabelWeekDragHint => '週表示のドラッグ作成ヒント表示済み';
+
+  @override
+  String get settingsMoreLabelNotesFabHint => 'テンプレート長押しヒント表示済み';
 
   @override
   String get smartDefaultTodo => 'やること';
