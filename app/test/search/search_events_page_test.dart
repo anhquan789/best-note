@@ -154,7 +154,7 @@ void main() {
   for (final lang in ['en', 'ja']) {
     testWidgets('chuỗi trạng thái ở $lang', (tester) async {
       await pump(tester, lang: lang);
-      await toEvents(tester, lang == 'en' ? 'Events' : 'イベント');
+      await toEvents(tester, lang == 'en' ? 'Events' : '予定');
       final l = await AppLocalizations.delegate.load(Locale(lang));
       expect(find.text(l.searchEventsEmptyTitle), findsOneWidget);
       await type(tester, 'xyz');
