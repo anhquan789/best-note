@@ -2947,6 +2947,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsSyncOffline => 'オフライン · 3件保留';
 
   @override
+  String get settingsProfileWorkspace => 'ワークスペース';
+
+  @override
+  String get settingsProfilePlan => 'プラン';
+
+  @override
+  String get settingsProfileSwitch => 'ワークスペースを切り替え';
+
+  @override
   String get settingsYourAccount => 'あなたのアカウント';
 
   @override

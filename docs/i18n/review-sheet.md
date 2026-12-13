@@ -1201,6 +1201,9 @@ Tổng: 3514 chuỗi; pháp lý 53; có tham số/số nhiều 309; còn lại 3
 | `settingsSyncTitle` | settings | (nhóm: settings) | Đồng bộ | Sync | 同期 |  |  |
 | `settingsSynced` | settings | (nhóm: settings) | Đã đồng bộ 14:32 | Synced 14:32 | 同期済み 14:32 |  |  |
 | `settingsSyncOffline` | settings | (nhóm: settings) | Ngoại tuyến · 3 chờ | Offline · 3 pending | オフライン · 3件保留 |  |  |
+| `settingsProfileWorkspace` | settings | (nhóm: settings) | Không gian làm việc | Workspace | ワークスペース |  |  |
+| `settingsProfilePlan` | settings | (nhóm: settings) | Gói | Plan | プラン |  |  |
+| `settingsProfileSwitch` | settings | (nhóm: settings) | Chuyển không gian | Switch workspace | ワークスペースを切り替え |  |  |
 | `settingsYourAccount` | settings | (nhóm: settings) | Tài khoản của bạn | Your account | あなたのアカウント |  |  |
 | `settingsSignOut` | settings | (nhóm: settings) | Đăng xuất | Sign out | サインアウト |  |  |
 | `settingsDeleteAccount` | settings | (nhóm: settings) | Xóa tài khoản | Delete account | アカウントを削除 |  |  |

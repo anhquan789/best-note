@@ -122,6 +122,7 @@ Tổng: 143 thư mục chức năng.
 | [settings-offline-layout](settings-offline-layout/README.md) | Cài đặt: tải sẵn ngoại tuyến, bố cục và xoay màn hình, phạm vi cài đặt (WP-15 lát 2) |  |  |
 | [settings-prefs](settings-prefs/README.md) | Cài đặt Ghi chú, Cử chỉ, Phím tắt iPad, Xuất dữ liệu |  |  |
 | [settings-privacy](settings-privacy/README.md) | Quyền riêng tư: trung tâm, báo lỗi không lộ nội dung, tính năng tạm tắt (WP-15 lát 1) |  |  |
+| [settings-profile-card](settings-profile-card/README.md) | Thẻ hồ sơ ở đầu Cài đặt | WP-19 | `SCR-SET-HOME` |
 | [settings-reach](settings-reach/README.md) | Vùng với tới của ngón cái |  |  |
 | [share-links](share-links/README.md) | Chia sẻ liên kết: mời qua liên kết, chia sẻ sự kiện, mở liên kết, thẻ xem trước |  |  |
 | [sheet-grabber-token](sheet-grabber-token/README.md) | Widget `SheetGrabber` bằng token và bộ dò `Container(width/height)` cứng | WP-19 |  |
