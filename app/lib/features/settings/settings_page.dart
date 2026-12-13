@@ -13,6 +13,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/logout_sheet.dart';
 import 'settings_catalog.dart';
+import 'settings_profile_card.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
 
@@ -185,28 +186,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     if (signedIn) chip(context.l10n.settingsQuickPlan, 'star', () => _toast(context.l10n.settingsSoon)),
                     if (signedIn && role == WorkspaceRole.owner) chip(context.l10n.settingsQuickExport, 'download', () => _toast(context.l10n.settingsSoon)),
                   ]),
-                  if (signedIn) ...[
-                    const SizedBox(height: AppTokens.s4),
-                    Semantics(
-                      button: true,
-                      label: '${context.l10n.settingsSyncTitle}: ${offline ? context.l10n.settingsSyncOffline : context.l10n.settingsSynced}',
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => _toast(context.l10n.settingsSoon),
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: 56),
-                          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
-                          decoration: BoxDecoration(color: offline ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
-                          child: Row(children: [
-                            AppIcon(offline ? 'cloud_off' : 'cloud_sync', color: offline ? t.warn : t.success),
-                            const SizedBox(width: AppTokens.s3),
-                            Expanded(child: Text(context.l10n.settingsSyncTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
-                            Text(offline ? context.l10n.settingsSyncOffline : context.l10n.settingsSynced, style: ts(offline ? t.warn : t.success, AppTokens.tSm, w: FontWeight.w700)),
-                          ]),
-                        ),
-                      ),
-                    ),
-                  ],
+                  if (signedIn) ...[const SizedBox(height: AppTokens.s4), const SettingsProfileCard()],
                   const SizedBox(height: AppTokens.s4),
                   Semantics(header: true, child: Text(context.l10n.settingsAllSettings, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
                   const SizedBox(height: AppTokens.s2),

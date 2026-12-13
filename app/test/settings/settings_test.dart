@@ -42,6 +42,8 @@ Future<ProviderContainer> pump(WidgetTester tester, Widget page, {WorkspaceRole 
     ),
   ));
   await tester.pump();
+  // Q123: thẻ hồ sơ đọc danh sách thành viên và gói (bản giả trả sau một khoảng trễ ngắn): cho các bộ hẹn giờ đó chạy xong.
+  await tester.pump(const Duration(seconds: 1));
   return c;
 }
 

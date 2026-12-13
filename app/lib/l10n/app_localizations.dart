@@ -5536,6 +5536,24 @@ abstract class AppLocalizations {
   /// **'Ngoại tuyến · 3 chờ'**
   String get settingsSyncOffline;
 
+  /// No description provided for @settingsProfileWorkspace.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian làm việc'**
+  String get settingsProfileWorkspace;
+
+  /// No description provided for @settingsProfilePlan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói'**
+  String get settingsProfilePlan;
+
+  /// No description provided for @settingsProfileSwitch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển không gian'**
+  String get settingsProfileSwitch;
+
   /// No description provided for @settingsYourAccount.
   ///
   /// In vi, this message translates to:

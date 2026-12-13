@@ -3039,6 +3039,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsSyncOffline => 'Ngoại tuyến · 3 chờ';
 
   @override
+  String get settingsProfileWorkspace => 'Không gian làm việc';
+
+  @override
+  String get settingsProfilePlan => 'Gói';
+
+  @override
+  String get settingsProfileSwitch => 'Chuyển không gian';
+
+  @override
   String get settingsYourAccount => 'Tài khoản của bạn';
 
   @override
