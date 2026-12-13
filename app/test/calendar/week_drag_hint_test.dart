@@ -5,7 +5,7 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/scoped_settings_providers.dart';
-import 'package:best_note/data/settings/week_drag_hint.dart';
+import 'package:best_note/data/settings/setup_flow.dart';
 import 'package:best_note/features/calendar/calendar_week_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

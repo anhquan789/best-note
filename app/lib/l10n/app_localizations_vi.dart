@@ -11452,6 +11452,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsMoreLabelSetupOffered => 'Đã gợi ý tùy chỉnh lần đầu';
 
   @override
+  String get settingsMoreLabelWeekDragHint =>
+      'Đã xem gợi ý kéo để tạo (lịch tuần)';
+
+  @override
   String get smartDefaultTodo => 'Việc cần làm';
 
   @override

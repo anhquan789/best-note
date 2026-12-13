@@ -11012,6 +11012,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsMoreLabelSetupOffered => '初回セットアップの案内済み';
 
   @override
+  String get settingsMoreLabelWeekDragHint => '週表示のドラッグ作成ヒント表示済み';
+
+  @override
   String get smartDefaultTodo => 'やること';
 
   @override

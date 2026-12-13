@@ -21,7 +21,7 @@ import 'widgets/calendar_chrome.dart';
 import 'widgets/hour_grid.dart';
 import 'widgets/week_drag_hint_card.dart';
 import '../../data/providers/scoped_settings_providers.dart';
-import '../../data/settings/week_drag_hint.dart';
+import '../../data/settings/setup_flow.dart';
 import '../../core/widgets/swipe_navigator.dart';
 import 'event_change.dart';
 import 'event_paths.dart';

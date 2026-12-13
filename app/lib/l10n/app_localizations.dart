@@ -20564,6 +20564,12 @@ abstract class AppLocalizations {
   /// **'Đã gợi ý tùy chỉnh lần đầu'**
   String get settingsMoreLabelSetupOffered;
 
+  /// No description provided for @settingsMoreLabelWeekDragHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xem gợi ý kéo để tạo (lịch tuần)'**
+  String get settingsMoreLabelWeekDragHint;
+
   /// No description provided for @smartDefaultTodo.
   ///
   /// In vi, this message translates to:

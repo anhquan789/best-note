@@ -9,7 +9,7 @@ Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người m
 - Thẻ `WeekDragHintCard` (khóa `week-drag-hint`) nằm giữa dòng tiêu đề tuần và lưới: biểu tượng `drag`, câu "Kéo trên lưới để tạo sự kiện. Giữ rồi kéo một sự kiện để dời giờ." và nút đóng `week-drag-hint-close` (vùng chạm 44dp, nhãn "Đóng gợi ý").
 - Hiện khi: vai trò sửa được **và** tuần đã tải **và** chưa từng thấy. Người xem/bình luận không thấy (và không bị đánh dấu đã xem).
 - Đánh dấu đã thấy khi bấm đóng, hoặc khi người dùng tạo sự kiện từ lưới (chạm hay kéo): lúc đó đã biết cách.
-- Cờ `week_drag_hint_seen` là cài đặt phạm vi thiết bị (`defWeekDragHintSeen`, đăng ký ở `settingDefs`), lưu trên máy, không đồng bộ.
+- Cờ `week_drag_hint_seen` là cài đặt phạm vi thiết bị (`defWeekDragHintSeen` trong `setup_flow.dart`, đăng ký ở `settingDefs`; thêm nhãn nhật ký `settingsMoreLabelWeekDragHint`), lưu trên máy, không đồng bộ.
 - Chuỗi ARB vi/en/ja: `calWeekDragHint`, `calWeekDragHintClose`. Chỉ dùng token sẵn có (không thêm token mới).
 
 ## Ảnh chụp

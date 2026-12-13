@@ -11842,6 +11842,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsMoreLabelSetupOffered => 'First-time setup offered';
 
   @override
+  String get settingsMoreLabelWeekDragHint => 'Week drag-to-create tip seen';
+
+  @override
   String get smartDefaultTodo => 'Tasks to do';
 
   @override
