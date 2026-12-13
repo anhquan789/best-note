@@ -145,6 +145,7 @@
 - Đầu màn Cài đặt có thẻ hồ sơ như prototype thay vì dải "Đồng bộ" đơn lẻ: người dùng thấy ngay mình là ai, đang ở không gian nào, gói gì, đồng bộ ra sao, và bấm từng hàng đi tới… _(nguồn: docs/features/settings-profile-card)_
 - Prototype có hàng chip nhanh "Chữ lớn, Tối, Gói, Xuất dữ liệu". _(nguồn: docs/features/settings-quick-chips)_
 - chỉ duyệt route ở ja và en. _(nguồn: docs/features/vi-200-overflow)_
+- App đặt một ô chuyển không gian rời rồi ô tên và bảng màu rời nhau, không có nhãn vai trò và số thành viên ở đầu. _(nguồn: docs/features/ws-settings-header-card)_
 
 ## Khác
 
