@@ -101,20 +101,21 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 if (foldText('${l.settingsItemTitle(i)} ${l.settingsItemDesc(i) ?? ''} ${i.keywords} ${l.settingsGroupTitle(g)}').text.contains(query)) (g, i),
           ];
 
-    Widget chip(String label, String icon, VoidCallback onTap, {bool on = false}) => Semantics(
+    Widget chip(String key, String label, String icon, VoidCallback onTap, {bool? on}) => Semantics(
           button: true,
-          toggled: on ? true : null,
+          toggled: on,
           label: label,
           onTap: onTap,
           excludeSemantics: true,
           child: GestureDetector(
+            key: Key(key),
             behavior: HitTestBehavior.opaque,
             onTap: onTap,
             child: Container(
               constraints: const BoxConstraints(minHeight: 44),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-              decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: on ? Border.all(color: t.primary) : null),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: on ? t.primary : t.ink2), const SizedBox(width: AppTokens.s1h), Flexible(child: Text(label, style: ts(on ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600)))]),
+              decoration: BoxDecoration(color: (on ?? false) ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: (on ?? false) ? Border.all(color: t.primary) : null),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: (on ?? false) ? t.primary : t.ink2), const SizedBox(width: AppTokens.s1h), Flexible(child: Text(label, style: ts((on ?? false) ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600)))]),
             ),
           ),
         );
@@ -181,10 +182,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   Semantics(header: true, child: Text(context.l10n.settingsQuick, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
                   const SizedBox(height: AppTokens.s2),
                   Wrap(spacing: 8, runSpacing: 8, children: [
-                    chip(context.l10n.settingsQuickDark, 'moon', () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark), on: dark),
-                    if (signedIn) chip(context.l10n.settingsQuickLargeText, 'info', () => large ? ref.read(textScaleProvider.notifier).useSystem() : ref.read(textScaleProvider.notifier).set(130), on: large),
-                    if (signedIn) chip(context.l10n.settingsQuickPlan, 'star', () => _toast(context.l10n.settingsSoon)),
-                    if (signedIn && role == WorkspaceRole.owner) chip(context.l10n.settingsQuickExport, 'download', () => _toast(context.l10n.settingsSoon)),
+                    if (signedIn) chip('quick-large', context.l10n.settingsQuickLargeText, 'info', () => large ? ref.read(textScaleProvider.notifier).useSystem() : ref.read(textScaleProvider.notifier).set(130), on: large),
+                    chip('quick-dark', context.l10n.settingsQuickDark, 'moon', () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark), on: dark),
+                    if (signedIn) chip('quick-plan', context.l10n.settingsQuickPlan, 'star', () => context.push('/settings/plan')),
+                    if (signedIn && role == WorkspaceRole.owner) chip('quick-export', context.l10n.settingsQuickExport, 'download', () => context.push('/settings/export')),
                   ]),
                   if (signedIn) ...[const SizedBox(height: AppTokens.s4), const SettingsProfileCard()],
                   const SizedBox(height: AppTokens.s4),
