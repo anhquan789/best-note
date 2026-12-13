@@ -5,8 +5,11 @@ import '../../core/utils/zoned_time.dart';
 import 'notification_prefs.dart';
 
 class InboxItem {
-  const InboxItem({required this.id, required this.kind, required this.title, required this.body, required this.atUtc, this.read = false, this.hidden = false, this.noteId, this.lockedNote = false});
+  const InboxItem({required this.id, required this.kind, required this.title, required this.body, required this.atUtc, this.read = false, this.hidden = false, this.noteId, this.lockedNote = false, this.actorName});
   final String id, title, body;
+
+  /// Người gây ra thông báo (nếu có), để hiện avatar; null với thông báo hệ thống. Không bao giờ hiện khi [hidden].
+  final String? actorName;
 
   /// Ghi chú mà thông báo này nói tới (nếu có).
   final String? noteId;
@@ -20,7 +23,7 @@ class InboxItem {
   /// Người dùng không còn quyền xem nội dung (bị gỡ khỏi không gian, ghi chú bị khóa…): không bao giờ lộ [title]/[body].
   final bool hidden;
 
-  InboxItem copyWith({bool? read, bool? hidden, bool? lockedNote}) => InboxItem(id: id, kind: kind, title: title, body: body, atUtc: atUtc, read: read ?? this.read, hidden: hidden ?? this.hidden, noteId: noteId, lockedNote: lockedNote ?? this.lockedNote);
+  InboxItem copyWith({bool? read, bool? hidden, bool? lockedNote}) => InboxItem(id: id, kind: kind, title: title, body: body, atUtc: atUtc, read: read ?? this.read, hidden: hidden ?? this.hidden, noteId: noteId, lockedNote: lockedNote ?? this.lockedNote, actorName: actorName);
 }
 
 enum InboxDay { today, yesterday, earlier }

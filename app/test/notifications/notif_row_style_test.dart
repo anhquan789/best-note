@@ -1,4 +1,3 @@
-import 'dart:ui' show Tristate;
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_notification_inbox_repository.dart';

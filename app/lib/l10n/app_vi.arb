@@ -1466,6 +1466,8 @@
   "notifYesterday": "Hôm qua",
   "notifEarlier": "Trước đó",
   "notifUnreadLabel": "chưa đọc",
+  "notifNew": "Mới",
+  "notifNoAccess": "Không có quyền",
   "shareShare": "Chia sẻ",
   "shareSheetTitle": "Chia sẻ ghi chú",
   "shareWhoCanOpen": "Ai có thể mở",

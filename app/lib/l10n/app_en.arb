@@ -807,6 +807,8 @@
   "notifYesterday": "Yesterday",
   "notifEarlier": "Earlier",
   "notifUnreadLabel": "unread",
+  "notifNew": "New",
+  "notifNoAccess": "No access",
   "shareShare": "Share",
   "shareSheetTitle": "Share note",
   "shareWhoCanOpen": "Who can open",
