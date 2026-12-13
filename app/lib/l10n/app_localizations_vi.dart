@@ -2246,6 +2246,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String calEventsAllDayCount(int n) {
+    return '$n cả ngày';
+  }
+
+  @override
   String get calNoEvents => 'Không có sự kiện';
 
   @override

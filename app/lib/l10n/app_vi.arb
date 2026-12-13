@@ -1338,6 +1338,14 @@
       }
     }
   },
+  "calEventsAllDayCount": "{n} cả ngày",
+  "@calEventsAllDayCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "calNoEvents": "Không có sự kiện",
   "calOpenDay": "Mở ngày",
   "calAddEvent": "Thêm sự kiện",

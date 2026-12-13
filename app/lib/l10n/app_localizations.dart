@@ -4096,6 +4096,12 @@ abstract class AppLocalizations {
   /// **'{n} sự kiện'**
   String calEventsCount(int n);
 
+  /// No description provided for @calEventsAllDayCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} cả ngày'**
+  String calEventsAllDayCount(int n);
+
   /// No description provided for @calNoEvents.
   ///
   /// In vi, this message translates to:

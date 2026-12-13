@@ -693,6 +693,7 @@
   "calRangeNotLoaded": "This period hasn’t been downloaded to this device. You need a connection to view it.",
   "calNoEventsLabel": "no events",
   "calEventsCount": "{n} events",
+  "calEventsAllDayCount": "{n} all-day",
   "calNoEvents": "No events",
   "calOpenDay": "Open day",
   "calAddEvent": "Add event",
