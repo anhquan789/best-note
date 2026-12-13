@@ -157,6 +157,7 @@
 - analytics-allowlist-guard: nhánh `test/analytics-allowlist-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - app-icon: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - backlog-lint: nhánh `chore/backlog-lint` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- container-size-burndown-1: nhánh `chore/container-size-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - core-widgets-spacing-burndown: nhánh `chore/core-widgets-spacing-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - core-widgets-spacing-burndown-2: nhánh `chore/core-widgets-spacing-burndown-2` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - core-widgets-spacing-burndown-3: nhánh `chore/core-widgets-spacing-burndown-3` là việc nội bộ (test/chore), không đưa vào Có gì mới
