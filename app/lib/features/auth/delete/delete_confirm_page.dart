@@ -65,8 +65,8 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
             child: Column(children: [
               Row(children: [
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: AppTokens.s10,
+                  height: AppTokens.s10,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: _verified ? t.success : t.surface3, shape: BoxShape.circle),
                   child: _verified ? AppIcon('check', color: t.onColor) : AppIcon.sm('shield', color: t.ink2),
@@ -110,7 +110,7 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
             Text(context.l10n.authDelConfirmTypePrompt, style: ts(t.ink, AppTokens.tLead, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s2),
             Container(
-              height: 48,
+              height: AppTokens.touch,
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.d14), border: Border.all(color: t.line, width: 1.5)),
               alignment: Alignment.centerLeft,
@@ -164,8 +164,8 @@ class _Stepper extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     Widget dot(String n, bool done, bool active) => Container(
-          width: 28,
-          height: 28,
+          width: AppTokens.d28,
+          height: AppTokens.d28,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: done ? t.success : t.surface3, shape: BoxShape.circle),
           child: done ? AppIcon('check', size: 16, color: t.onColor) : Text(n, style: ts(active ? t.ink : t.ink3, AppTokens.tCaption, w: FontWeight.w800)),
@@ -206,15 +206,15 @@ class _HoldButton extends StatelessWidget {
             width: AppTokens.d124,
             height: AppTokens.d124,
             child: Stack(alignment: Alignment.center, children: [
-              Container(width: 124, height: 124, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: t.surface3, width: 8))),
+              Container(width: AppTokens.d124, height: AppTokens.d124, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: t.surface3, width: 8))),
               SizedBox(
                 width: AppTokens.d116,
                 height: AppTokens.d116,
                 child: CircularProgressIndicator(value: controller.value, strokeWidth: 8, color: t.danger, backgroundColor: Colors.transparent),
               ),
               Container(
-                width: 100,
-                height: 100,
+                width: AppTokens.d100,
+                height: AppTokens.d100,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: t.dangerSoft, shape: BoxShape.circle),
                 child: AppIcon('trash', size: 30, color: t.danger),

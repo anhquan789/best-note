@@ -113,7 +113,7 @@ class _Slide extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                height: 206,
+                height: AppTokens.d206,
                 width: double.infinity,
                 decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.d32)),
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
@@ -175,7 +175,7 @@ class _ArtCollab extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.d3),
               decoration: BoxDecoration(color: t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success.withValues(alpha: .6), shape: BoxShape.circle)),
+                Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: t.success.withValues(alpha: .6), shape: BoxShape.circle)),
                 const SizedBox(width: AppTokens.s1h),
                 Text(context.l10n.authIntroViewing, style: ts(t.success, AppTokens.tXs, w: FontWeight.w700)),
               ]),
@@ -202,8 +202,8 @@ class _ArtEvent extends StatelessWidget {
           padding: const EdgeInsets.only(top: AppTokens.s1h),
           child: Row(children: [
             Container(
-              width: 18,
-              height: 18,
+              width: AppTokens.d18,
+              height: AppTokens.d18,
               decoration: BoxDecoration(
                 color: done ? t.primary : Colors.transparent,
                 borderRadius: BorderRadius.circular(AppTokens.d5),
@@ -224,7 +224,7 @@ class _ArtEvent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Container(width: 4, height: 36, decoration: BoxDecoration(color: t.eventColors[0], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+            Container(width: AppTokens.d4, height: AppTokens.d36, decoration: BoxDecoration(color: t.eventColors[0], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
             const SizedBox(width: AppTokens.s2h),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -262,7 +262,7 @@ class _ArtOffline extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.d5),
             decoration: BoxDecoration(color: t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
+              Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
               const SizedBox(width: AppTokens.s1h),
               Text(context.l10n.authIntroSynced, style: ts(t.success, AppTokens.tXs, w: FontWeight.w700)),
               const SizedBox(width: AppTokens.s2),

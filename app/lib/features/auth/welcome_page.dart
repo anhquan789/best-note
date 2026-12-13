@@ -44,7 +44,7 @@ class WelcomePage extends StatelessWidget {
                     ),
                     const SizedBox(height: AppTokens.d18),
                     Container(
-                      height: 56,
+                      height: AppTokens.d56,
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5),
                       decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                       child: Row(
@@ -97,7 +97,7 @@ class _PhonePreview extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
           decoration: BoxDecoration(border: Border(top: BorderSide(color: t.line))),
           child: Row(children: [
-            Container(width: 4, height: 36, decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+            Container(width: AppTokens.d4, height: AppTokens.d36, decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(AppTokens.rGrab))),
             const SizedBox(width: AppTokens.s2h),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -108,7 +108,7 @@ class _PhonePreview extends StatelessWidget {
           ]),
         );
     return Container(
-      width: 300,
+      width: AppTokens.d300,
       decoration: BoxDecoration(
         color: t.surface,
         borderRadius: BorderRadius.circular(AppTokens.d26),
@@ -126,8 +126,8 @@ class _PhonePreview extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(AppTokens.s3, AppTokens.sHalf, AppTokens.s3, AppTokens.s2),
                   child: Row(children: [
                     Container(
-                      width: 26,
-                      height: 26,
+                      width: AppTokens.d26,
+                      height: AppTokens.d26,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: t.eventColors[0], borderRadius: BorderRadius.circular(AppTokens.rSm)),
                       child: Text('H', style: ts(t.onColor, AppTokens.tXs, w: FontWeight.w800)),
@@ -146,11 +146,11 @@ class _PhonePreview extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(AppTokens.s3, 0, AppTokens.s3, AppTokens.s2h),
                   child: Row(children: [
                     Container(
-                      height: 32,
+                      height: AppTokens.d32,
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
                       decoration: BoxDecoration(color: t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
+                        Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
                         const SizedBox(width: AppTokens.s1h),
                         Text(context.l10n.authIntroSynced, style: ts(t.success, AppTokens.tXs, w: FontWeight.w700)),
                       ]),
