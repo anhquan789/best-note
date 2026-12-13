@@ -24,6 +24,7 @@ Tổng: 136 thư mục chức năng.
 | [calendar-tz-dst-wiring](calendar-tz-dst-wiring/README.md) | Đổi múi giờ giữ đúng thời điểm và đẩy giờ khỏi khoảng nhảy giờ mùa hè | WP-08 | `SCR-CAL-TZ`, `SCR-CAL-TIME` |
 | [calendar-week-numbers](calendar-week-numbers/README.md) | Hiện số tuần ISO ở lịch tháng |  |  |
 | [comments-ui](comments-ui/README.md) | Bình luận neo đoạn (lát 1) | WP-07 | `SCR-CMT-LIST`, `SCR-CMT-NEW`, `SCR-CMT-THREAD`, `SCR-CMT-ORPHAN` |
+| [container-size-burndown-1](container-size-burndown-1/README.md) | Giảm `Container(width/height)` số cứng, đợt 1 | WP-19 |  |
 | [core-widgets-spacing-burndown](core-widgets-spacing-burndown/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` (đợt 1) | WP-19 |  |
 | [core-widgets-spacing-burndown-2](core-widgets-spacing-burndown-2/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` (đợt 2) | WP-19 |  |
 | [core-widgets-spacing-burndown-3](core-widgets-spacing-burndown-3/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` và `app_shell` (đợt 3, xong Q110) | WP-19 |  |

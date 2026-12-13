@@ -113,7 +113,7 @@ class JoinSkeleton extends StatelessWidget {
           padding: const EdgeInsets.all(AppTokens.s5),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rXl)),
           child: Column(children: [
-            Container(width: 84, height: 84, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.d25))),
+            Container(width: AppTokens.d84, height: AppTokens.d84, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.d25))),
             const SizedBox(height: AppTokens.s3),
             bar(180, 24),
             const SizedBox(height: AppTokens.s3),
@@ -125,7 +125,7 @@ class JoinSkeleton extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: AppTokens.s6),
-        Container(height: 64, decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.d32))),
+        Container(height: AppTokens.d64, decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.d32))),
       ]),
     );
   }
@@ -318,12 +318,12 @@ class _Ticket extends StatelessWidget {
           ]),
         ),
         Container(
-          height: 20,
+          height: AppTokens.d20,
           color: t.surface,
           child: Row(children: [
-            Container(width: 10, height: 20, decoration: BoxDecoration(color: t.bg, borderRadius: const BorderRadius.horizontal(right: Radius.circular(AppTokens.d10)))),
-            Expanded(child: LayoutBuilder(builder: (_, c) => Row(children: [for (var i = 0; i < (c.maxWidth / 10).floor(); i++) Expanded(child: Center(child: Container(height: 2, width: 5, color: t.line)))]))),
-            Container(width: 10, height: 20, decoration: BoxDecoration(color: t.bg, borderRadius: const BorderRadius.horizontal(left: Radius.circular(AppTokens.d10)))),
+            Container(width: AppTokens.d10, height: AppTokens.d20, decoration: BoxDecoration(color: t.bg, borderRadius: const BorderRadius.horizontal(right: Radius.circular(AppTokens.d10)))),
+            Expanded(child: LayoutBuilder(builder: (_, c) => Row(children: [for (var i = 0; i < (c.maxWidth / 10).floor(); i++) Expanded(child: Center(child: Container(height: AppTokens.sHalf, width: AppTokens.d5, color: t.line)))]))),
+            Container(width: AppTokens.d10, height: AppTokens.d20, decoration: BoxDecoration(color: t.bg, borderRadius: const BorderRadius.horizontal(left: Radius.circular(AppTokens.d10)))),
           ]),
         ),
         Container(
@@ -398,7 +398,7 @@ class _SlideToJoinState extends State<SlideToJoin> {
       child: LayoutBuilder(builder: (context, c) {
         final max = c.maxWidth - _thumb - _pad * 2;
         return Container(
-          height: 64,
+          height: AppTokens.d64,
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.d32)),
           clipBehavior: Clip.antiAlias,
           child: Stack(children: [

@@ -189,7 +189,7 @@ class _DateViewState extends ConsumerState<_DateView> {
                 label: context.l10n.dayAddToDay,
                 child: GestureDetector(
                   onTap: _add,
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: AppTokens.d56, height: AppTokens.d56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),
@@ -247,7 +247,7 @@ class _Week extends StatelessWidget {
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(isSel ? t.primary : t.ink3, AppTokens.tXs, w: FontWeight.w700)),
                       const SizedBox(height: AppTokens.sHalf),
-                      Container(width: 34, height: 34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : (isSel ? t.primary : null), shape: BoxShape.circle), child: Text('${d.day}', style: ts(isToday ? t.ink : (isSel ? t.primaryInk : t.ink), AppTokens.tBody, w: FontWeight.w800, h: 1))),
+                      Container(width: AppTokens.d34, height: AppTokens.d34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : (isSel ? t.primary : null), shape: BoxShape.circle), child: Text('${d.day}', style: ts(isToday ? t.ink : (isSel ? t.primaryInk : t.ink), AppTokens.tBody, w: FontWeight.w800, h: 1))),
                       const SizedBox(height: AppTokens.sHalf),
                       SizedBox(
                         height: AppTokens.s1h,
@@ -272,7 +272,7 @@ class _Dot extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) => Container(width: 5, height: 5, margin: const EdgeInsets.symmetric(horizontal: AppTokens.d1p5), decoration: BoxDecoration(color: color, shape: BoxShape.circle));
+  Widget build(BuildContext context) => Container(width: AppTokens.d5, height: AppTokens.d5, margin: const EdgeInsets.symmetric(horizontal: AppTokens.d1p5), decoration: BoxDecoration(color: color, shape: BoxShape.circle));
 }
 
 class _SectionHeader extends StatelessWidget {
@@ -337,8 +337,8 @@ class _Main extends ConsumerWidget {
             child: Row(children: [
               SizedBox(width: AppTokens.d52, child: Text(labels.hm(DateTime(2000, 1, 1, nowMinutes ~/ 60, nowMinutes % 60)), textAlign: TextAlign.right, style: ts(t.danger, AppTokens.tXs, w: FontWeight.w700))),
               const SizedBox(width: AppTokens.s2),
-              Container(width: 10, height: 10, decoration: BoxDecoration(color: t.danger, shape: BoxShape.circle)),
-              Expanded(child: Container(height: 2, color: t.danger)),
+              Container(width: AppTokens.d10, height: AppTokens.d10, decoration: BoxDecoration(color: t.danger, shape: BoxShape.circle)),
+              Expanded(child: Container(height: AppTokens.sHalf, color: t.danger)),
             ]),
           ),
         );
@@ -469,7 +469,7 @@ class _TimelineEvent extends StatelessWidget {
             decoration: BoxDecoration(color: Color.alphaBlend(color.withValues(alpha: .16), t.surface), borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: color.withValues(alpha: .3))),
             child: IntrinsicHeight(
               child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Container(width: 4, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+                Container(width: AppTokens.d4, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppTokens.rGrab))),
                 const SizedBox(width: AppTokens.s2h),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

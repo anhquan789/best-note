@@ -63,7 +63,6 @@ const _existing = <String, int>{
   'features/auth/legal_page.dart': 5,
   'features/auth/profile_page.dart': 8,
   'features/auth/welcome_page.dart': 9,
-  'features/calendar/calendar_date_page.dart': 10,
   'features/calendar/calendar_day_page.dart': 6,
   'features/calendar/calendar_event_edit_page.dart': 2,
   'features/calendar/calendar_event_page.dart': 4,
@@ -77,7 +76,6 @@ const _existing = <String, int>{
   'features/calendar/timezone_sheet.dart': 4,
   'features/calendar/widgets/calendar_chrome.dart': 2,
   'features/calendar/widgets/day_tasks.dart': 2,
-  'features/calendar/widgets/hour_grid.dart': 10,
   'features/editor/editor_page.dart': 4,
   'features/folders/folders_page.dart': 4,
   'features/notes/new_note_page.dart': 7,
@@ -97,7 +95,6 @@ const _existing = <String, int>{
   'features/sync/sync_widgets.dart': 2,
   'features/tags/tags_page.dart': 4,
   'features/workspace/create_page.dart': 4,
-  'features/workspace/join_page.dart': 11,
 };
 
 Map<String, int> measure(Directory lib) {
