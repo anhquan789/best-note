@@ -152,6 +152,7 @@
 - Người dùng chọn tuần bắt đầu từ Thứ Hai, Chủ Nhật hoặc Thứ Bảy (hoặc để app theo ngôn ngữ), và mọi màn lịch (tháng, tuần, ngày, theo ngày) đổi theo ngay. _(nguồn: docs/features/region-settings)_
 - Người dùng xem app đang chiếm bao nhiêu dung lượng trên máy và có bao nhiêu ghi chú, sự kiện, việc, thay đổi chưa đồng bộ. _(nguồn: docs/features/storage-usage)_
 - Từ Cài đặt, người dùng mở được "Trung tâm đồng bộ" (hàng đợi chưa gửi, xung đột, thay đổi bị từ chối) thay vì gặp thông báo "Màn này sẽ có ở bước sau". _(nguồn: docs/features/sync-status)_
+- Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người mới không biết lưới tuần kéo được. _(nguồn: docs/features/week-drag-hint)_
 - Người dùng xem danh sách các bản phát hành và thay đổi chính của từng bản; bản đang chạy có nhãn "Bạn đang dùng". _(nguồn: docs/features/whats-new)_
 
 ## Nội bộ (không đưa vào Có gì mới)
