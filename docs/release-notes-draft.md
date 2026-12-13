@@ -138,6 +138,7 @@
 - Prototype đặt hai mũi tên nhỏ ngay đầu dòng gợi ý "Vuốt ngang để đổi tháng · chạm ngày để xem trước" (ngoài cặp mũi tên lớn cạnh "Hôm nay"). _(nguồn: docs/features/month-hint-arrows)_
 - Prototype: giữ nút "+" mở chọn mẫu và có chú thích nổi "Giữ để chọn mẫu". _(nguồn: docs/features/notes-fab-hold-hint)_
 - Prototype có hàng chip "Tất cả" và "Chưa đọc · N" ở đầu hộp thông báo; app không có. _(nguồn: docs/features/notif-filter-chips)_
+- Dòng thông báo của app là biểu tượng phẳng, giờ ở cột phải và nền chưa đọc tô đặc. _(nguồn: docs/features/notif-row-style)_
 - Khi chưa gõ, màn tìm kiếm hiện đúng bố cục prototype thay vì danh sách "Tất cả ghi chú" dài. _(nguồn: docs/features/search-empty-state)_
 - Tab "Sự kiện" trước đây hiện nhưng chỉ ghi "sắp có". _(nguồn: docs/features/search-events-tab)_
 - Tìm kiếm: chip lọc "Tất cả" và "Chỉ lịch". _(nguồn: docs/features/search-filter-chips)_
