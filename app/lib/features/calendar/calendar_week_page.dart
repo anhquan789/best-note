@@ -19,6 +19,9 @@ import '../../data/repositories/calendar_repository.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'widgets/hour_grid.dart';
+import 'widgets/week_drag_hint_card.dart';
+import '../../data/providers/scoped_settings_providers.dart';
+import '../../data/settings/week_drag_hint.dart';
 import '../../core/widgets/swipe_navigator.dart';
 import 'event_change.dart';
 import 'event_paths.dart';
@@ -144,6 +147,12 @@ class _WeekViewState extends ConsumerState<_WeekView> {
     final events = [for (final d in days) loaded ? calendar!.on(d, tz: tz) : const <CalendarEvent>[]];
     if (state == null && loaded) _scrollOnce(sameWeek);
 
+    void markHintSeen() {
+      if (ref.read(scopedSettingsProvider).valueOf(defWeekDragHintSeen) != true) ref.read(scopedSettingsProvider.notifier).set(defWeekDragHintSeen, true);
+    }
+
+    final showHint = canEdit && loaded && ref.watch(scopedSettingsProvider).valueOf(defWeekDragHintSeen) != true;
+
     Widget note(String icon, String text) => Container(
           margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
@@ -180,6 +189,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                 }),
               ),
               if (!loaded) note('cloud_off', context.l10n.calWeekNotLoaded) else if (calendar!.events.isEmpty) note('calendar', context.l10n.calWeekEmpty),
+              if (showHint) WeekDragHintCard(onClose: markHintSeen),
               Expanded(
                 child: loaded
                     ? SwipeNavigator(
@@ -189,7 +199,12 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                         }),
                         child: HourGrid(
                         onTapEvent: (e) => context.push(eventPathOf(e)),
-                        onCreateRange: canEdit ? (d, s, e) => showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s) : null,
+                        onCreateRange: canEdit
+                            ? (d, s, e) {
+                                markHintSeen();
+                                showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s);
+                              }
+                            : null,
                         onChangeEvent: canEdit ? (ev, d, s, e) => saveDraggedTimes(context, ref, ev, d, s, e) : null,
                         controller: _scroll,
                         days: days,

@@ -4150,6 +4150,18 @@ abstract class AppLocalizations {
   /// **'Tuần này chưa có sự kiện — chạm nút + để tạo.'**
   String get calWeekEmpty;
 
+  /// No description provided for @calWeekDragHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kéo trên lưới để tạo sự kiện. Giữ rồi kéo một sự kiện để dời giờ.'**
+  String get calWeekDragHint;
+
+  /// No description provided for @calWeekDragHintClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng gợi ý'**
+  String get calWeekDragHintClose;
+
   /// No description provided for @calViewOnlyBadge.
   ///
   /// In vi, this message translates to:

@@ -1354,6 +1354,8 @@
   "calDayEmptyShort": "Ngày này chưa có sự kiện.",
   "calWeekNotLoaded": "Tuần này chưa được tải về máy. Cần mạng để xem.",
   "calWeekEmpty": "Tuần này chưa có sự kiện — chạm nút + để tạo.",
+  "calWeekDragHint": "Kéo trên lưới để tạo sự kiện. Giữ rồi kéo một sự kiện để dời giờ.",
+  "calWeekDragHintClose": "Đóng gợi ý",
   "calViewOnlyBadge": "Chỉ xem",
   "calSearch": "Tìm sự kiện",
   "calOfflineViewable": "Ngoại tuyến — xem được sự kiện đã tải",

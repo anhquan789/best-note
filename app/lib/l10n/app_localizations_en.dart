@@ -2281,6 +2281,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calWeekEmpty => 'No events this week — tap + to create one.';
 
   @override
+  String get calWeekDragHint =>
+      'Drag on the grid to create an event. Press and hold an event, then drag to move it.';
+
+  @override
+  String get calWeekDragHintClose => 'Dismiss tip';
+
+  @override
   String get calViewOnlyBadge => 'View only';
 
   @override

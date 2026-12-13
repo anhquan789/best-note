@@ -2277,6 +2277,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calWeekEmpty => 'Tuần này chưa có sự kiện — chạm nút + để tạo.';
 
   @override
+  String get calWeekDragHint =>
+      'Kéo trên lưới để tạo sự kiện. Giữ rồi kéo một sự kiện để dời giờ.';
+
+  @override
+  String get calWeekDragHintClose => 'Đóng gợi ý';
+
+  @override
   String get calViewOnlyBadge => 'Chỉ xem';
 
   @override
