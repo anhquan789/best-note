@@ -113,6 +113,7 @@ Tổng: 139 thư mục chức năng.
 | [region-settings](region-settings/README.md) | Ngày đầu tuần theo cài đặt vùng |  |  |
 | [release-notes-draft-refresh](release-notes-draft-refresh/README.md) | Bản nháp "Có gì mới" luôn khớp docs/features | WP-19 |  |
 | [release-readiness-check](release-readiness-check/README.md) | Q102: `tool/release_readiness.py` liệt kê blocker của PR release | WP-19 |  |
+| [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |
 | [search-events-tab](search-events-tab/README.md) | Tab "Sự kiện" của tìm kiếm tìm thật trong lịch | WP-19 | `SCR-SRCH-HOME` |
 | [settings-devices-report](settings-devices-report/README.md) | Thiết bị đã đăng nhập, Bảo mật, Báo cáo lạm dụng |  |  |
 | [settings-more-2](settings-more-2/README.md) | Nhật ký cài đặt, Cài đặt nhanh, Tùy chỉnh lần đầu, Studio giao diện |  |  |

@@ -6157,6 +6157,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchClear => 'Clear';
 
   @override
+  String get searchTryNow => 'TRY IT';
+
+  @override
+  String get searchTry0Query => 'hop nhom';
+
+  @override
+  String get searchTry0Hint => 'No accents still finds “Họp nhóm”';
+
+  @override
+  String get searchTry1Query => 'họp nhóm';
+
+  @override
+  String get searchTry1Hint => 'Accents also match unaccented text';
+
+  @override
+  String get searchTry2Query => '議事録';
+
+  @override
+  String get searchTry2Hint => 'Japanese: matches part of a string';
+
+  @override
+  String get searchTry3Query => 'ke hoach 15/12';
+
+  @override
+  String get searchTry3Hint => 'Several words: notes containing all of them';
+
+  @override
+  String searchPrivacyScope(String workspace) {
+    return 'Only searches notes you can view in $workspace.';
+  }
+
+  @override
+  String searchRecentRemove(String q) {
+    return 'Remove “$q” from search history';
+  }
+
+  @override
   String get searchFoldedMatch => ' · accents ignored';
 
   @override

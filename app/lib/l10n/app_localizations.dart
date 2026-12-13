@@ -10905,6 +10905,72 @@ abstract class AppLocalizations {
   /// **'Xóa'**
   String get searchClear;
 
+  /// No description provided for @searchTryNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'THỬ NGAY'**
+  String get searchTryNow;
+
+  /// No description provided for @searchTry0Query.
+  ///
+  /// In vi, this message translates to:
+  /// **'hop nhom'**
+  String get searchTry0Query;
+
+  /// No description provided for @searchTry0Hint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không dấu vẫn ra “Họp nhóm”'**
+  String get searchTry0Hint;
+
+  /// No description provided for @searchTry1Query.
+  ///
+  /// In vi, this message translates to:
+  /// **'họp nhóm'**
+  String get searchTry1Query;
+
+  /// No description provided for @searchTry1Hint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có dấu cũng khớp bản viết không dấu'**
+  String get searchTry1Hint;
+
+  /// No description provided for @searchTry2Query.
+  ///
+  /// In vi, this message translates to:
+  /// **'議事録'**
+  String get searchTry2Query;
+
+  /// No description provided for @searchTry2Hint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếng Nhật: khớp chuỗi con'**
+  String get searchTry2Hint;
+
+  /// No description provided for @searchTry3Query.
+  ///
+  /// In vi, this message translates to:
+  /// **'ke hoach 15/12'**
+  String get searchTry3Query;
+
+  /// No description provided for @searchTry3Hint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhiều từ: ghi chú chứa đủ cả hai'**
+  String get searchTry3Hint;
+
+  /// No description provided for @searchPrivacyScope.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ tìm trong ghi chú bạn có quyền xem ở {workspace}.'**
+  String searchPrivacyScope(String workspace);
+
+  /// No description provided for @searchRecentRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa “{q}” khỏi lịch sử tìm'**
+  String searchRecentRemove(String q);
+
   /// No description provided for @searchFoldedMatch.
   ///
   /// In vi, this message translates to:
