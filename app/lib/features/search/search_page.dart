@@ -18,6 +18,7 @@ import '../../data/models/tag.dart';
 import '../../data/providers/analytics_providers.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/providers/folders_providers.dart';
+import '../../data/providers/workspace_admin_providers.dart' show currentWorkspaceProvider;
 import '../../data/providers/tags_providers.dart';
 import '../../data/repositories/notes_repository.dart';
 import '../../data/providers/notes_providers.dart';
@@ -172,7 +173,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   /// Kết quả dựng lười (5.000 ghi chú vẫn mở nhanh): phần đầu là một ô, danh sách là SliverList.builder.
   List<Widget> _notesTab(AppTokens t, NotesSnapshot snap, String q) {
     final tags = ref.watch(tagsProvider).asData?.value ?? const <Tag>[];
-    final hits = searchNotes(snap.notes, q, folder: _folder, tag: _tag, tagNames: {for (final t in tags) t.id: t.name});
+    // Chưa gõ và chưa chọn bộ lọc: chỉ hiện Gần đây, Thử ngay và dòng quyền riêng tư (theo prototype), không dựng cả danh sách ghi chú.
+    final idle = q.trim().isEmpty && _folder.isEmpty && _tag.isEmpty;
+    final hits = idle ? const <SearchHit>[] : searchNotes(snap.notes, q, folder: _folder, tag: _tag, tagNames: {for (final t in tags) t.id: t.name});
     final recents = ref.watch(recentSearchesProvider);
     final folders = ref.watch(foldersProvider).asData?.value ?? const <Folder>[];
     final folderNames = {for (final f in folders) f.id: f.name};
@@ -187,8 +190,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
             onFolder: (id) => setState(() => _folder = _folder == id ? '' : id),
             onTag: (id) => setState(() => _tag = _tag == id ? '' : id),
           ),
-          if (q.trim().isEmpty && recents.isNotEmpty) _Recents(items: recents, onPick: (s) => _ctrl.text = s, onClear: () => ref.read(recentSearchesProvider.notifier).clear()),
-          if (hits.isEmpty)
+          if (idle) ...[
+            if (recents.isNotEmpty) _Recents(items: recents, onPick: (s) => _ctrl.text = s, onRemove: (s) => ref.read(recentSearchesProvider.notifier).remove(s), onClear: () => ref.read(recentSearchesProvider.notifier).clear()),
+            _TryNow(onPick: (s) => _ctrl.text = s),
+            _PrivacyNote(workspace: ref.watch(currentWorkspaceProvider)?.name ?? context.l10n.settingsPrefsExportWorkspaceFallback),
+          ] else if (hits.isEmpty)
             StateBlock(
               art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
               title: q.trim().isEmpty ? context.l10n.searchEmptyAllTitle : context.l10n.searchNoResultTitle(q.trim()),
@@ -201,7 +207,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
             ),
         ]),
       ),
-      if (hits.isNotEmpty)
+      if (!idle && hits.isNotEmpty)
         SliverList.builder(
           itemCount: hits.length,
           itemBuilder: (context, i) => CardSegment(
@@ -384,9 +390,9 @@ class _Filters extends StatelessWidget {
 }
 
 class _Recents extends StatelessWidget {
-  const _Recents({required this.items, required this.onPick, required this.onClear});
+  const _Recents({required this.items, required this.onPick, required this.onRemove, required this.onClear});
   final List<String> items;
-  final ValueChanged<String> onPick;
+  final ValueChanged<String> onPick, onRemove;
   final VoidCallback onClear;
 
   @override
@@ -410,23 +416,108 @@ class _Recents extends StatelessWidget {
             ),
           ),
         ]),
-        for (final s in items)
-          Semantics(
+        for (var i = 0; i < items.length; i++)
+          Row(children: [
+            Expanded(
+              child: Semantics(
+                button: true,
+                label: items[i],
+                excludeSemantics: true,
+                onTap: () => onPick(items[i]),
+                child: GestureDetector(
+                  key: Key('recent-$i'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => onPick(items[i]),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                    child: Row(children: [
+                      AppIcon.sm('clock', color: t.ink3),
+                      const SizedBox(width: AppTokens.s3),
+                      Expanded(child: Text(items[i], style: ts(t.ink, AppTokens.tBody))),
+                    ]),
+                  ),
+                ),
+              ),
+            ),
+            Semantics(
+              button: true,
+              label: context.l10n.searchRecentRemove(items[i]),
+              excludeSemantics: true,
+              onTap: () => onRemove(items[i]),
+              child: GestureDetector(
+                key: Key('recent-remove-$i'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onRemove(items[i]),
+                child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon.sm('x', color: t.ink2))),
+              ),
+            ),
+          ]),
+      ]),
+    );
+  }
+}
+
+/// "Thử ngay": bốn thẻ cú pháp mẫu (không dấu, có dấu, tiếng Nhật, nhiều từ); bấm một thẻ điền câu mẫu vào ô tìm.
+class _TryNow extends StatelessWidget {
+  const _TryNow({required this.onPick});
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l = context.l10n;
+    final cards = [(l.searchTry0Query, l.searchTry0Hint), (l.searchTry1Query, l.searchTry1Hint), (l.searchTry2Query, l.searchTry2Hint), (l.searchTry3Query, l.searchTry3Hint)];
+    Widget card(int i) => Expanded(
+          child: Semantics(
             button: true,
-            label: s,
+            label: '${cards[i].$1}. ${cards[i].$2}',
+            excludeSemantics: true,
+            onTap: () => onPick(cards[i].$1),
             child: GestureDetector(
+              key: Key('try-$i'),
               behavior: HitTestBehavior.opaque,
-              onTap: () => onPick(s),
-              child: ConstrainedBox(
+              onTap: () => onPick(cards[i].$1),
+              child: Container(
                 constraints: const BoxConstraints(minHeight: AppTokens.touch),
-                child: Row(children: [
-                  AppIcon.sm('clock', color: t.ink3),
-                  const SizedBox(width: AppTokens.s3),
-                  Expanded(child: Text(s, style: ts(t.ink, AppTokens.tBody))),
+                padding: const EdgeInsets.all(AppTokens.s3),
+                decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(cards[i].$1, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
+                  const SizedBox(height: AppTokens.s1),
+                  Text(cards[i].$2, style: ts(t.ink3, AppTokens.tXs, h: 1.35)),
                 ]),
               ),
             ),
           ),
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, 0),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Semantics(header: true, child: Text(l.searchTryNow, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700, ls: .7))),
+        const SizedBox(height: AppTokens.s2),
+        IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [card(0), const SizedBox(width: AppTokens.s2), card(1)])),
+        const SizedBox(height: AppTokens.s2),
+        IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [card(2), const SizedBox(width: AppTokens.s2), card(3)])),
+      ]),
+    );
+  }
+}
+
+/// Dòng cuối màn trống: phạm vi tìm theo quyền xem của người dùng ở không gian hiện tại.
+class _PrivacyNote extends StatelessWidget {
+  const _PrivacyNote({required this.workspace});
+  final String workspace;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      key: const Key('search-privacy'),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s5, AppTokens.s4, 0),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        AppIcon.sm('shield', color: t.ink3),
+        const SizedBox(width: AppTokens.s2),
+        Expanded(child: Text(context.l10n.searchPrivacyScope(workspace), style: ts(t.ink3, AppTokens.tXs, h: 1.4))),
       ]),
     );
   }

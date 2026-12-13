@@ -2916,6 +2916,31 @@
   "searchRecent": "TÌM GẦN ĐÂY",
   "searchClearHistory": "Xóa lịch sử tìm",
   "searchClear": "Xóa",
+  "searchTryNow": "THỬ NGAY",
+  "searchTry0Query": "hop nhom",
+  "searchTry0Hint": "Không dấu vẫn ra “Họp nhóm”",
+  "searchTry1Query": "họp nhóm",
+  "searchTry1Hint": "Có dấu cũng khớp bản viết không dấu",
+  "searchTry2Query": "議事録",
+  "searchTry2Hint": "Tiếng Nhật: khớp chuỗi con",
+  "searchTry3Query": "ke hoach 15/12",
+  "searchTry3Hint": "Nhiều từ: ghi chú chứa đủ cả hai",
+  "searchPrivacyScope": "Chỉ tìm trong ghi chú bạn có quyền xem ở {workspace}.",
+  "searchRecentRemove": "Xóa “{q}” khỏi lịch sử tìm",
+  "@searchPrivacyScope": {
+    "placeholders": {
+      "workspace": {
+        "type": "String"
+      }
+    }
+  },
+  "@searchRecentRemove": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
   "searchFoldedMatch": " · đã bỏ dấu",
   "tagsCreated": "Đã tạo thẻ #{name}",
   "@tagsCreated": {

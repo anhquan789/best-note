@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3493 chuỗi; pháp lý 53; có tham số/số nhiều 306; còn lại 3134; cần nhìn kỹ (có ghi chú) 43.
+Tổng: 3504 chuỗi; pháp lý 53; có tham số/số nhiều 308; còn lại 3143; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3493 chuỗi; pháp lý 53; có tham số/số nhiều 306; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (306)
+## Chuỗi có tham số hoặc số nhiều (308)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -216,6 +216,8 @@ Tổng: 3493 chuỗi; pháp lý 53; có tham số/số nhiều 306; còn lại 3
 | `trashRestoredOne` | trash | (nhóm: trash) | Đã khôi phục về {where}{gone} cùng lịch sử phiên bản | Restored to {where}{gone} with its version history | {where}{gone}に版の履歴ごと復元しました | {where}, {gone} |  |
 | `searchNoResultTitle` | search | (nhóm: search) | Không có kết quả cho “{q}” | No results for “{q}” | 「{q}」の結果はありません | {q} |  |
 | `searchResultCount` | search | (nhóm: search) | {n} KẾT QUẢ | {n, plural, =1{1 RESULT} other{{n} RESULTS}} | {n}件の結果 | {n} |  |
+| `searchPrivacyScope` | search | (nhóm: search) | Chỉ tìm trong ghi chú bạn có quyền xem ở {workspace}. | Only searches notes you can view in {workspace}. | {workspace}で閲覧できるメモだけを検索します。 | {workspace} |  |
+| `searchRecentRemove` | search | (nhóm: search) | Xóa “{q}” khỏi lịch sử tìm | Remove “{q}” from search history | 「{q}」を検索履歴から削除 | {q} |  |
 | `tagsCreated` | tags | (nhóm: tags) | Đã tạo thẻ #{name} | Created tag #{name} | タグ #{name} を作成しました | {name} |  |
 | `tagsMerged` | tags | (nhóm: tags) | Đã gộp #{from} vào #{into} | Merged #{from} into #{into} | #{from} を #{into} に統合しました | {from}, {into} |  |
 | `tagsDeleted` | tags | (nhóm: tags) | Đã xóa thẻ #{name} | Deleted tag #{name} | タグ #{name} を削除しました | {name} |  |
@@ -381,7 +383,7 @@ Tổng: 3493 chuỗi; pháp lý 53; có tham số/số nhiều 306; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3134)
+## Còn lại (3143)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2042,6 +2044,15 @@ Tổng: 3493 chuỗi; pháp lý 53; có tham số/số nhiều 306; còn lại 3
 | `searchRecent` | search | (nhóm: search) | TÌM GẦN ĐÂY | RECENT SEARCHES | 最近の検索 |  |  |
 | `searchClearHistory` | search | (nhóm: search) | Xóa lịch sử tìm | Clear search history | 検索履歴を消去 |  |  |
 | `searchClear` | search | (nhóm: search) | Xóa | Clear | 消去 |  |  |
+| `searchTryNow` | search | (nhóm: search) | THỬ NGAY | TRY IT | 試してみる |  |  |
+| `searchTry0Query` | search | (nhóm: search) | hop nhom | hop nhom | hop nhom |  | en giống vi; ja giống vi |
+| `searchTry0Hint` | search | (nhóm: search) | Không dấu vẫn ra “Họp nhóm” | No accents still finds “Họp nhóm” | アクセント記号なしでも「Họp nhóm」が見つかります |  |  |
+| `searchTry1Query` | search | (nhóm: search) | họp nhóm | họp nhóm | họp nhóm |  | en giống vi; ja giống vi |
+| `searchTry1Hint` | search | (nhóm: search) | Có dấu cũng khớp bản viết không dấu | Accents also match unaccented text | アクセント付きでも、なしの文字に一致します |  |  |
+| `searchTry2Query` | search | (nhóm: search) | 議事録 | 議事録 | 議事録 |  | en giống vi; ja giống vi |
+| `searchTry2Hint` | search | (nhóm: search) | Tiếng Nhật: khớp chuỗi con | Japanese: matches part of a string | 日本語：文字列の一部に一致します |  |  |
+| `searchTry3Query` | search | (nhóm: search) | ke hoach 15/12 | ke hoach 15/12 | ke hoach 15/12 |  | en giống vi; ja giống vi |
+| `searchTry3Hint` | search | (nhóm: search) | Nhiều từ: ghi chú chứa đủ cả hai | Several words: notes containing all of them | 複数語：すべてを含むメモを探します |  |  |
 | `searchFoldedMatch` | search | (nhóm: search) |  · đã bỏ dấu |  · accents ignored |  · 発音記号を無視 |  |  |
 | `tagsPickColor` | tags | (nhóm: tags) | Chọn màu | Pick a color | 色を選ぶ |  |  |
 | `tagsSaved` | tags | (nhóm: tags) | Đã lưu thẻ | Tag saved | タグを保存しました |  |  |

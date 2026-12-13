@@ -153,6 +153,10 @@ void main() {
       final sw = await _open(tester, const SearchPage(), [
         notesRepositoryProvider.overrideWithValue(_BigNotes()),
       ]);
+      // Q119: chưa gõ thì màn không dựng danh sách; gõ một từ khóa khớp cả 5.000 ghi chú rồi mới đo số dòng dựng.
+      await tester.enterText(find.byType(TextField), 'Ghi chú');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
       final rows = _built('_HitRow');
       // ignore: avoid_print
       print(
