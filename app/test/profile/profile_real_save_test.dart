@@ -135,6 +135,7 @@ void main() {
     await open(tester, prefs: {'pref.textScale': 200});
     expect(tester.takeException(), isNull);
     for (final key in ['profile-save', 'profile-undo', 'profile-tz', 'profile-lang-vi']) {
+      if (k(key).evaluate().isEmpty) await tester.scrollUntilVisible(k(key), 200, scrollable: find.byType(Scrollable).first);
       expect(tester.getSize(k(key)).height, greaterThanOrEqualTo(44), reason: key);
     }
   });
