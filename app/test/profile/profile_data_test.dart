@@ -1,4 +1,6 @@
 import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/data/providers/members_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:best_note/data/fake/fake_members_repository.dart';
 import 'package:best_note/data/models/member.dart';
 import 'package:best_note/data/profile/profile_name.dart';
@@ -51,4 +53,53 @@ void main() {
     final n = m.copyWith(name: 'Bình', initial: 'B');
     expect((n.name, n.initial, n.colorIndex, n.role), ('Bình', 'B', 1, WorkspaceRole.editor));
   });
+
+  group('MembersNotifier.renameMe', () {
+    Future<ProviderContainer> boot(MembersRepository repo) async {
+      final c = ProviderContainer(overrides: [membersRepositoryProvider.overrideWithValue(repo)]);
+      addTearDown(c.dispose);
+      await c.read(membersProvider.future);
+      return c;
+    }
+
+    String nameOf(ProviderContainer c) => c.read(membersProvider).requireValue.firstWhere((m) => m.id == FakeMembersRepository.meId).name;
+
+    test('ghi thành công: danh sách đổi tên và chữ cái đầu, tên được cắt khoảng trắng', () async {
+      final c = await boot(FakeMembersRepository());
+      await c.read(membersProvider.notifier).renameMe('  Hà Lê  ');
+      final me = c.read(membersProvider).requireValue.firstWhere((m) => m.id == FakeMembersRepository.meId);
+      expect((me.name, me.initial), ('Hà Lê', 'H'));
+    });
+    test('tên không hợp lệ: ném ArgumentError và không đổi gì', () async {
+      final c = await boot(FakeMembersRepository());
+      await expectLater(c.read(membersProvider.notifier).renameMe('   '), throwsArgumentError);
+      expect(nameOf(c), 'Quân Phạm');
+    });
+    test('kho ném MemberException: hoàn lại tên cũ và ném lại', () async {
+      final c = await boot(_Failing(const MemberException('lỗi kho')));
+      await expectLater(c.read(membersProvider.notifier).renameMe('Tên mới'), throwsA(isA<MemberException>()));
+      expect(nameOf(c), 'Quân Phạm');
+    });
+    test('kho lỗi lạ (mạng): hoàn lại tên cũ và ném MemberException chung', () async {
+      final c = await boot(_Failing(Exception('mạng')));
+      await expectLater(c.read(membersProvider.notifier).renameMe('Tên mới'), throwsA(isA<MemberException>()));
+      expect(nameOf(c), 'Quân Phạm');
+    });
+    test('thành viên của mình không còn trong danh sách: ném MemberException', () async {
+      final c = await boot(_NoMe());
+      await expectLater(c.read(membersProvider.notifier).renameMe('Tên mới'), throwsA(isA<MemberException>()));
+    });
+  });
+}
+
+class _Failing extends FakeMembersRepository {
+  _Failing(this.error);
+  final Object error;
+  @override
+  Future<void> setDisplayName(String id, String name) async => throw error;
+}
+
+class _NoMe extends FakeMembersRepository {
+  @override
+  Future<List<Member>> load() async => [for (final m in await super.load()) if (m.id != FakeMembersRepository.meId) m];
 }
