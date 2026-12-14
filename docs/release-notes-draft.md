@@ -146,6 +146,7 @@
 - Prototype có hàng chip nhanh "Chữ lớn, Tối, Gói, Xuất dữ liệu". _(nguồn: docs/features/settings-quick-chips)_
 - chỉ duyệt route ở ja và en. _(nguồn: docs/features/vi-200-overflow)_
 - App đặt một ô chuyển không gian rời rồi ô tên và bảng màu rời nhau, không có nhãn vai trò và số thành viên ở đầu. _(nguồn: docs/features/ws-settings-header-card)_
+- Cài đặt không gian: nối hai hàng "Liên kết mời" và "Xuất dữ liệu". _(nguồn: docs/features/ws-settings-rows-wired)_
 
 ## Khác
 
