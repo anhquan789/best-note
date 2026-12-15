@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3552 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3184; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3554 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3186; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -390,7 +390,7 @@ Tổng: 3552 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3184)
+## Còn lại (3186)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2511,7 +2511,6 @@ Tổng: 3552 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `attachmentActionFailed` | attachment | (nhóm: attachment) | Chưa thực hiện được. Thử lại sau. | Couldn't do that. Try again later. | 実行できませんでした。後でもう一度お試しください。 |  |  |
 | `imageDeleteFailed` | image | (nhóm: image) | Chưa xóa được ảnh. Thử lại sau. | Couldn't remove the image. Try again later. | 画像を削除できませんでした。後でもう一度お試しください。 |  |  |
 | `authChooseSignedIn` | auth | (nhóm: auth) | Đăng nhập thành công | Signed in | ログインしました |  |  |
-| `authDemoUserName` | auth | (nhóm: auth) | Quân Phạm | Quân Phạm | Quân Phạm |  | en giống vi; ja giống vi |
 | `authChooseTitle` | auth | (nhóm: auth) | Bắt đầu thế nào? | How do you want to start? | どのように始めますか？ |  |  |
 | `authChooseLead` | auth | (nhóm: auth) | Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team. | You need a workspace to keep calendars and notes together with your team. | チームでカレンダーとノートを共有するには、ワークスペースが必要です。 |  |  |
 | `authChooseLater` | auth | (nhóm: auth) | Để sau — vào app trước | Later — go to the app first | あとで — まずアプリへ |  |  |
@@ -3578,3 +3577,6 @@ Tổng: 3552 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `exportEstimateLabel` | export | (nhóm: export) | Dung lượng ước tính | Estimated size | 推定サイズ |  |  |
 | `exportEstimateNone` | export | (nhóm: export) | Chưa chọn gì | Nothing selected | 未選択 |  |  |
 | `errExportWriteFailed` | err | (nhóm: err) | Không tạo được tệp để chia sẻ. Hãy kiểm tra dung lượng trống rồi thử lại. | Couldn't create the file to share. Check free storage and try again. | 共有するファイルを作成できませんでした。空き容量を確認して、もう一度お試しください。 |  |  |
+| `wsDefaultName` | ws | (nhóm: ws) | Không gian của tôi | My workspace | マイワークスペース |  |  |
+| `authChooseLocalUser` | auth | (nhóm: auth) | Người dùng trên máy này | This device's user | この端末のユーザー |  |  |
+| `authProfileEmailLocal` | auth | (nhóm: auth) | Dữ liệu nằm trên máy này, chưa gắn với tài khoản nào. | Your data stays on this device and isn't linked to any account. | データはこの端末にあり、どのアカウントにも紐付いていません。 |  |  |
