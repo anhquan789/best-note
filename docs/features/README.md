@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 172 thư mục chức năng.
+Tổng: 173 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -133,6 +133,7 @@ Tổng: 172 thư mục chức năng.
 | [quick-parse-multilang](quick-parse-multilang/README.md) | Q62: câu nhập nhanh hiểu tiếng Việt, tiếng Anh, tiếng Nhật | WP-18 |  |
 | [regen-generated](regen-generated/README.md) | Một lệnh sinh lại các tệp sinh ra (`tool/regen_generated.sh`) | WP-19 |  |
 | [region-settings](region-settings/README.md) | Ngày đầu tuần theo cài đặt vùng |  |  |
+| [release-app-lock](release-app-lock/README.md) | Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1) |  |  |
 | [release-boot-smoke](release-boot-smoke/README.md) | Smoke test bản release: dùng được từ đầu đến cuối, không cần mạng |  |  |
 | [release-local-mode-polish](release-local-mode-polish/README.md) | Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau |  |  |
 | [release-notes-draft-refresh](release-notes-draft-refresh/README.md) | Bản nháp "Có gì mới" luôn khớp docs/features | WP-19 |  |
