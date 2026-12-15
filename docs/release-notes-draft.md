@@ -162,6 +162,7 @@
 - Mẫu ghi chú có sẵn theo ngôn ngữ. _(nguồn: docs/features/i18n-data-layer-2)_
 - Lý do xác thực có kiểu, bỏ chuỗi Việt chết ở khóa, đính kèm, ma trận quyền. _(nguồn: docs/features/i18n-data-layer-8)_
 - Lát cuối của. _(nguồn: docs/features/i18n-data-layer-9)_
+- Phần tính lời nhắc, đồng bộ và xin quyền đã có, nhưng ở release không có bộ lập lịch thật nên lời nhắc "chưa khả dụng": không có thông báo nào hiện. _(nguồn: docs/features/local-reminders)_
 - Đăng nhập trung thực khi chưa có đăng nhập đám mây. _(nguồn: docs/features/login-local-mode-honest)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
 - Người dùng chọn tuần bắt đầu từ Thứ Hai, Chủ Nhật hoặc Thứ Bảy (hoặc để app theo ngôn ngữ), và mọi màn lịch (tháng, tuần, ngày, theo ngày) đổi theo ngay. _(nguồn: docs/features/region-settings)_

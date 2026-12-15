@@ -11,7 +11,11 @@ import '../fake/fake_reminder_permission_service.dart';
 import '../fake/fake_reminder_scheduler.dart';
 import '../../l10n/app_localizations.dart';
 import '../models/calendar_event.dart';
+import '../reminders/flutter_notifications_gateway.dart';
+import '../reminders/local_notifications.dart';
+import '../reminders/notifications_gateway.dart';
 import '../reminders/reminder_coordinator.dart';
+import '../../core/state/prefs.dart' show sharedPreferencesProvider;
 import '../reminders/reminder_permission.dart';
 import '../reminders/reminder_scheduler.dart';
 import '../models/day_task.dart';
@@ -19,16 +23,19 @@ import 'calendar_providers.dart';
 import 'tasks_providers.dart';
 
 /// Cho phép dùng bản giả của bộ lập lịch/quyền thông báo: chỉ khi KHÔNG phải release. Bản release không được âm thầm dùng bản giả
-/// (thông báo sẽ không bao giờ hiện); cho tới khi có bản thật (TODO `flutter_local_notifications`), lời nhắc ở release báo "chưa khả dụng".
+/// (thông báo sẽ không bao giờ hiện); release dùng bản thật qua `flutter_local_notifications`.
 final allowFakeRemindersProvider = Provider<bool>((ref) => !ref.watch(releaseModeProvider));
 
 /// Đang chạy bản release? Thay được trong test (kReleaseMode là hằng của trình biên dịch).
 final releaseModeProvider = Provider<bool>((ref) => kReleaseMode);
 
-/// Bộ lập lịch và dịch vụ quyền của hệ điều hành; null = chưa có (release chưa có bản thật).
-final reminderSchedulerProvider = Provider<ReminderScheduler?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderScheduler() : null);
+/// Cổng thông báo cục bộ của hệ điều hành: bản thật dùng plugin `flutter_local_notifications` (chỉ dựng khi dùng, chỉ ở release); test ghi đè bằng cổng giả.
+final notificationsGatewayProvider = Provider<NotificationsGateway>((ref) => FlutterNotificationsGateway());
 
-final reminderPermissionServiceProvider = Provider<ReminderPermissionService?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderPermissionService(ReminderPermission.notDetermined, afterSettings: ReminderPermission.granted, interactive: true) : null);
+/// Bộ lập lịch và dịch vụ quyền của hệ điều hành. Release dùng bản thật qua [notificationsGatewayProvider]; debug/test dùng bản giả.
+final reminderSchedulerProvider = Provider<ReminderScheduler?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeReminderScheduler() : LocalNotificationScheduler(ref.watch(notificationsGatewayProvider)));
+
+final reminderPermissionServiceProvider = Provider<ReminderPermissionService?>((ref) => !ref.watch(allowFakeRemindersProvider) ? LocalNotificationPermissionService(ref.watch(notificationsGatewayProvider), store: PrefsAskedStore(ref.watch(sharedPreferencesProvider))) : FakeReminderPermissionService(ReminderPermission.notDetermined, afterSettings: ReminderPermission.granted, interactive: true));
 
 /// null khi lời nhắc chưa khả dụng.
 final reminderCoordinatorProvider = Provider<ReminderCoordinator?>((ref) {
