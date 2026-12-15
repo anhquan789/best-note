@@ -8035,9 +8035,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authChooseSignedIn => 'Signed in';
 
   @override
-  String get authDemoUserName => 'Quân Phạm';
-
-  @override
   String get authChooseTitle => 'How do you want to start?';
 
   @override
@@ -12369,4 +12366,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errExportWriteFailed =>
       'Couldn\'t create the file to share. Check free storage and try again.';
+
+  @override
+  String get wsDefaultName => 'My workspace';
+
+  @override
+  String get authChooseLocalUser => 'This device\'s user';
+
+  @override
+  String get authProfileEmailLocal =>
+      'Your data stays on this device and isn\'t linked to any account.';
 }

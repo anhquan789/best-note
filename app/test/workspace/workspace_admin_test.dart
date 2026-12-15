@@ -32,7 +32,7 @@ ProviderContainer boot({WorkspaceRole role = WorkspaceRole.owner, bool offline =
     currentRoleProvider.overrideWith(() => _Role(role)),
     offlineProvider.overrideWith(() => _Offline(offline)),
     releaseModeProvider.overrideWithValue(release),
-    if (repo != null) workspaceAdminRepositoryProvider.overrideWithValue(repo),
+    if (repo != null) workspaceAdminRepositoryProvider.overrideWithValue(repo) else if (release) workspaceAdminRepositoryProvider.overrideWithValue(null), // ý của test: chưa có cổng máy chủ
   ]);
   addTearDown(c.dispose);
   return c;

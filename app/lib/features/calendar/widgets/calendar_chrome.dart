@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_shortcuts.dart';
 import '../../../core/widgets/app_widgets.dart';
+import '../../../data/providers/workspace_admin_providers.dart' show currentWorkspaceProvider;
+import '../../../data/workspace/workspace_policy.dart' show initialOf;
 import '../../../l10n/l10n.dart';
 
-class CalendarHeader extends StatelessWidget {
+class CalendarHeader extends ConsumerWidget {
   const CalendarHeader({super.key, required this.canEdit, required this.onSearch, required this.onMore});
   final bool canEdit;
   final VoidCallback onSearch, onMore;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final palette = t.eventColors;
+    final ws = ref.watch(currentWorkspaceProvider);
+    final wsName = ws?.name ?? context.l10n.wsDefaultName;
     Widget icon(String name, String label, VoidCallback tap) => Semantics(
           button: true,
           label: label,
@@ -32,9 +37,9 @@ class CalendarHeader extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(AppTokens.s1h, AppTokens.s1h, AppTokens.s3, AppTokens.s1h),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[0], borderRadius: BorderRadius.circular(AppTokens.d10)), child: Text('H', style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800, h: 1))),
+                Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[(ws?.colorIndex ?? 0) % palette.length], borderRadius: BorderRadius.circular(AppTokens.d10)), child: Text(ws?.initial ?? initialOf(wsName), style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800, h: 1))),
                 const SizedBox(width: AppTokens.s2),
-                Flexible(child: Text('Studio Hoa Mai', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
+                Flexible(child: Text(wsName, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
                 const SizedBox(width: AppTokens.s2),
                 AppIcon.sm('chevron_d', color: t.ink),
               ]),

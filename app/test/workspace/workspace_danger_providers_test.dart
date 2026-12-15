@@ -43,7 +43,7 @@ Future<Ctx> boot({WorkspaceRole role = WorkspaceRole.owner, String me = FakeMemb
     clockProvider.overrideWithValue(() => clock),
     meIdProvider.overrideWithValue(me),
     membersRepositoryProvider.overrideWithValue(FakeMembersRepository(members)),
-    if (!release) workspaceAdminRepositoryProvider.overrideWithValue(repo),
+    workspaceAdminRepositoryProvider.overrideWithValue(release ? null : repo), // release: chưa có cổng máy chủ (ý của test)
   ]);
   addTearDown(c.dispose);
   c.listen(workspacesProvider, (_, _) {});

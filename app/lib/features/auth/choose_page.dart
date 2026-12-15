@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
+import '../../data/providers/auth_providers.dart' show currentAccountProvider;
+import '../../data/workspace/workspace_policy.dart' show initialOf;
 import 'widgets/auth_widgets.dart';
 
 /// SCR-AUTH-WELCOME-CHOICE — tạo không gian hay tham gia bằng lời mời.
@@ -42,6 +44,8 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final account = ref.watch(currentAccountProvider)?.name ?? '';
+    final who = account.trim().isEmpty ? context.l10n.authChooseLocalUser : account.trim();
     return Scaffold(
       backgroundColor: t.bg,
       body: AuthStage(
@@ -56,13 +60,13 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
                   height: AppTokens.d64,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
-                  child: Text('Q', style: ts(t.primaryInk, AppTokens.tHeading, w: FontWeight.w800)),
+                  child: Text(initialOf(account), style: ts(t.primaryInk, AppTokens.tHeading, w: FontWeight.w800)),
                 ),
                 const SizedBox(width: AppTokens.d14),
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(context.l10n.authChooseSignedIn, style: ts(t.ink3, AppTokens.tSm)),
-                  Text(context.l10n.authDemoUserName, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.2, ls: -0.3)),
-                ]),
+                  Text(who, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.2, ls: -0.3)),
+                ])),
               ]),
               const SizedBox(height: AppTokens.s5),
               Text(context.l10n.authChooseTitle, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.12, ls: -0.7)),

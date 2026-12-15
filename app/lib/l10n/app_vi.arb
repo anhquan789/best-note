@@ -3860,7 +3860,6 @@
   "attachmentActionFailed": "Chưa thực hiện được. Thử lại sau.",
   "imageDeleteFailed": "Chưa xóa được ảnh. Thử lại sau.",
   "authChooseSignedIn": "Đăng nhập thành công",
-  "authDemoUserName": "Quân Phạm",
   "authChooseTitle": "Bắt đầu thế nào?",
   "authChooseLead": "Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.",
   "authChooseLater": "Để sau — vào app trước",
@@ -5966,5 +5965,8 @@
   "@unreadBadgeLabel": {"placeholders": {"count": {"type": "int"}}},
   "unreadElsewhereLabel": "{count} chưa đọc ở không gian khác",
   "@unreadElsewhereLabel": {"placeholders": {"count": {"type": "int"}}},
-  "errExportWriteFailed": "Không tạo được tệp để chia sẻ. Hãy kiểm tra dung lượng trống rồi thử lại."
+  "errExportWriteFailed": "Không tạo được tệp để chia sẻ. Hãy kiểm tra dung lượng trống rồi thử lại.",
+  "wsDefaultName": "Không gian của tôi",
+  "authChooseLocalUser": "Người dùng trên máy này",
+  "authProfileEmailLocal": "Dữ liệu nằm trên máy này, chưa gắn với tài khoản nào."
 }

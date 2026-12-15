@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/workspace_role.dart';
 import '../../core/router/guards.dart';
+import '../../core/state/prefs.dart' show sharedPreferencesProvider;
 import '../../core/state/app_state.dart' show CurrentRoleNotifier;
 import '../fake/fake_auth_repository.dart';
 import '../local/local_auth_repository.dart';
@@ -11,7 +12,7 @@ import '../repositories/auth_repository.dart';
 /// Bản release phải nối Firebase Auth thật (M1); chỉ debug/test/flavor dev dùng bản giả.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   // Release chưa nối Firebase Auth: phiên cục bộ một người dùng (R0), không dùng bản giả mạo danh.
-  if (ref.watch(releaseModeProvider)) return LocalAuthRepository();
+  if (ref.watch(releaseModeProvider)) return LocalAuthRepository(prefs: ref.watch(sharedPreferencesProvider));
   return FakeAuthRepository();
 });
 

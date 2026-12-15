@@ -213,7 +213,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                       AppIcon.sm('lock', color: t.ink3),
                     ]),
                   ),
-                  help(context.l10n.authProfileEmailHelp),
+                  help(ref.watch(localAuthModeProvider) ? context.l10n.authProfileEmailLocal : context.l10n.authProfileEmailHelp),
                   const SizedBox(height: AppTokens.d14),
                   label(context.l10n.authProfileLanguage),
                   Container(

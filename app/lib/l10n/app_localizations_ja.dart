@@ -7478,9 +7478,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authChooseSignedIn => 'ログインしました';
 
   @override
-  String get authDemoUserName => 'Quân Phạm';
-
-  @override
   String get authChooseTitle => 'どのように始めますか？';
 
   @override
@@ -11476,4 +11473,13 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get errExportWriteFailed =>
       '共有するファイルを作成できませんでした。空き容量を確認して、もう一度お試しください。';
+
+  @override
+  String get wsDefaultName => 'マイワークスペース';
+
+  @override
+  String get authChooseLocalUser => 'この端末のユーザー';
+
+  @override
+  String get authProfileEmailLocal => 'データはこの端末にあり、どのアカウントにも紐付いていません。';
 }

@@ -14007,12 +14007,6 @@ abstract class AppLocalizations {
   /// **'Đăng nhập thành công'**
   String get authChooseSignedIn;
 
-  /// No description provided for @authDemoUserName.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quân Phạm'**
-  String get authDemoUserName;
-
   /// No description provided for @authChooseTitle.
   ///
   /// In vi, this message translates to:
@@ -21421,6 +21415,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không tạo được tệp để chia sẻ. Hãy kiểm tra dung lượng trống rồi thử lại.'**
   String get errExportWriteFailed;
+
+  /// No description provided for @wsDefaultName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian của tôi'**
+  String get wsDefaultName;
+
+  /// No description provided for @authChooseLocalUser.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người dùng trên máy này'**
+  String get authChooseLocalUser;
+
+  /// No description provided for @authProfileEmailLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu nằm trên máy này, chưa gắn với tài khoản nào.'**
+  String get authProfileEmailLocal;
 }
 
 class _AppLocalizationsDelegate

@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
+import '../../core/state/prefs.dart' show sharedPreferencesProvider;
 import '../fake/fake_workspace_admin_repository.dart';
+import '../local/local_workspace_admin_repository.dart';
+import '../local/local_workspace_store.dart';
 import '../repositories/workspace_admin_repository.dart';
 import '../workspace/danger_policy.dart';
 import '../workspace/workspace_policy.dart';
@@ -10,13 +13,13 @@ import '../rules/workspace_rules.dart';
 import 'members_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
-/// Release chưa có cổng thật (TODO M1) nên null → giao diện báo "chưa khả dụng".
-final workspaceAdminRepositoryProvider = Provider<WorkspaceAdminRepository?>((ref) => ref.watch(releaseModeProvider) ? null : FakeWorkspaceAdminRepository());
+/// Release chưa có cổng máy chủ (TODO M1): không gian cá nhân lưu cục bộ, các thao tác cần máy chủ báo "chưa khả dụng".
+final workspaceAdminRepositoryProvider = Provider<WorkspaceAdminRepository?>((ref) => ref.watch(releaseModeProvider) ? LocalWorkspaceAdminRepository(LocalWorkspaceStore(ref.watch(sharedPreferencesProvider))) : FakeWorkspaceAdminRepository());
 
 /// Id không gian đang mở. TODO(M1): lưu lựa chọn cuối cùng của người dùng.
 class CurrentWorkspaceIdNotifier extends Notifier<String> {
   @override
-  String build() => 'w1';
+  String build() => ref.watch(releaseModeProvider) ? localWorkspaceId : 'w1';
   void set(String id) => state = id;
 }
 

@@ -7776,9 +7776,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authChooseSignedIn => 'Đăng nhập thành công';
 
   @override
-  String get authDemoUserName => 'Quân Phạm';
-
-  @override
   String get authChooseTitle => 'Bắt đầu thế nào?';
 
   @override
@@ -11930,4 +11927,14 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get errExportWriteFailed =>
       'Không tạo được tệp để chia sẻ. Hãy kiểm tra dung lượng trống rồi thử lại.';
+
+  @override
+  String get wsDefaultName => 'Không gian của tôi';
+
+  @override
+  String get authChooseLocalUser => 'Người dùng trên máy này';
+
+  @override
+  String get authProfileEmailLocal =>
+      'Dữ liệu nằm trên máy này, chưa gắn với tài khoản nào.';
 }

@@ -6,6 +6,7 @@ import 'package:best_note/core/widgets/share_event_sheet.dart';
 import 'package:best_note/data/fake/fake_share_link_gateway.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/data/providers/share_link_providers.dart';
+import 'package:best_note/data/providers/share_providers.dart' show currentWorkspaceNameProvider;
 import 'package:best_note/data/share/share_links.dart';
 import 'package:best_note/features/links/link_open_page.dart';
 import 'package:best_note/features/members/invite_link_page.dart';
@@ -48,6 +49,7 @@ ProviderContainer boot({WorkspaceRole role = WorkspaceRole.owner, bool offline =
     offlineProvider.overrideWith(() => _Offline(offline)),
     releaseModeProvider.overrideWithValue(release),
     appEnvProvider.overrideWithValue(AppEnv.dev),
+    currentWorkspaceNameProvider.overrideWithValue('Studio Hoa Mai'), // tên không gian đang mở không còn là hằng số
     if (!release) shareLinkGatewayProvider.overrideWithValue(gateway ?? FakeShareLinkGateway(now: () => t0)),
     sharePortProvider.overrideWithValue(port),
   ]);

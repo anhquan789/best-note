@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../state/prefs.dart';
+
 /// Trạng thái phiên cho redirect (docs/APP-FLOW-AND-STRUCTURE.md mục 3).
 /// TODO(M1): thay bằng Firebase Auth + hồ sơ người dùng thật (đồng ý, danh sách không gian).
 class SessionState {
@@ -20,22 +22,45 @@ class SessionNotifier extends Notifier<SessionState> {
   /// Đã đăng nhập trong lần chạy này (khác với phiên được khôi phục): chỉ khi đó mới gợi ý thiết lập lần đầu.
   bool signedInThisRun = false;
 
+  static const _consentKey = 'pref.session.consented', _workspaceKey = 'pref.session.workspaceChosen';
+
+  /// Đã đồng ý và đã chọn không gian được khôi phục khi mở lại app (không đòi onboarding lần nữa). `signedIn` thì do repository đăng nhập
+  /// xác nhận (xem `AuthController`), nên không lưu ở đây.
   @override
-  SessionState build() => const SessionState();
+  SessionState build() {
+    final p = ref.read(sharedPreferencesProvider);
+    return SessionState(consented: p?.getBool(_consentKey) ?? false, workspaceChosen: p?.getBool(_workspaceKey) ?? false);
+  }
+
+  void _persist(SessionState s) {
+    final p = ref.read(sharedPreferencesProvider);
+    p?.setBool(_consentKey, s.consented);
+    p?.setBool(_workspaceKey, s.workspaceChosen);
+  }
 
   void signIn() {
     signedInThisRun = true;
     state = state.copyWith(signedIn: true);
   }
 
-  void consent() => state = state.copyWith(consented: true);
-  void chooseWorkspace() => state = state.copyWith(workspaceChosen: true);
+  void consent() {
+    state = state.copyWith(consented: true);
+    _persist(state);
+  }
+
+  void chooseWorkspace() {
+    state = state.copyWith(workspaceChosen: true);
+    _persist(state);
+  }
+
+
   /// Đăng xuất và xóa đích đã lưu để phiên sau không dùng nhầm đích của phiên trước.
   /// [keepPending] chỉ dùng khi chủ ý đặt đích rồi mới đổi tài khoản (màn lời mời).
   void signOut({bool keepPending = false}) {
     if (!keepPending) pendingLocation = null;
     signedInThisRun = false;
     state = const SessionState();
+    _persist(state);
   }
 
   /// Lấy đích đã lưu (và xóa nó); không có thì trả [fallback].
