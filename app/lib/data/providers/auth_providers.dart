@@ -13,6 +13,9 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return FakeAuthRepository();
 });
 
+/// Đang dùng phiên cục bộ (chưa nối đăng nhập đám mây): màn đăng nhập chỉ cho "Dùng trên máy này", không giả vờ có Google/Apple.
+final localAuthModeProvider = Provider<bool>((ref) => ref.watch(authRepositoryProvider) is LocalAuthRepository);
+
 /// Trạng thái giao diện của luồng đăng nhập: đang chờ ([busy]) hoặc lỗi gần nhất ([error]; null kể cả khi người dùng tự hủy).
 class AuthUiState {
   const AuthUiState({this.busy = false, this.error});

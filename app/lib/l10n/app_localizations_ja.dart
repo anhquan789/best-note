@@ -7986,6 +7986,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authLoginNoPassword => '新しいパスワードは不要です。許可した場合のみ、名前とメールを受け取ります。';
 
   @override
+  String get authLoginLocalButton => 'この端末で使う';
+
+  @override
+  String get authLoginLocalNote =>
+      'ノートとデータはこの端末にのみ保存され、まだクラウドには同期されません。アカウントでのログインは、同期に対応した時点で利用できます。';
+
+  @override
   String get authLoginAgreePre => '続行すると、';
 
   @override

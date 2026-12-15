@@ -8305,6 +8305,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.';
 
   @override
+  String get authLoginLocalButton => 'Dùng trên máy này';
+
+  @override
+  String get authLoginLocalNote =>
+      'Ghi chú và dữ liệu của bạn ở lại trong máy này, chưa đồng bộ lên đám mây. Đăng nhập tài khoản sẽ có khi bản này hỗ trợ đồng bộ.';
+
+  @override
   String get authLoginAgreePre => 'Khi tiếp tục, bạn đồng ý với ';
 
   @override

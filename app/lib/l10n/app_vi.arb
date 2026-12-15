@@ -4022,6 +4022,8 @@
   "authLoginTitle": "Chào mừng bạn",
   "authLoginLead": "Đăng nhập để cả team cùng xem lịch và ghi chú.",
   "authLoginNoPassword": "Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.",
+  "authLoginLocalButton": "Dùng trên máy này",
+  "authLoginLocalNote": "Ghi chú và dữ liệu của bạn ở lại trong máy này, chưa đồng bộ lên đám mây. Đăng nhập tài khoản sẽ có khi bản này hỗ trợ đồng bộ.",
   "authLoginAgreePre": "Khi tiếp tục, bạn đồng ý với ",
   "authLoginAnd": " và ",
   "authLoginPrivacyLink": "Chính sách quyền riêng tư",
