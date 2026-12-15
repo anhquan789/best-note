@@ -18,7 +18,6 @@ findOwnershipIssue  # WP-13 SCR-WS-TRANSFER-CONFIRM: bất biến một chủ s�
 applyLeave  # WP-13 SCR-WS-LEAVE: áp dụng rời không gian; mở khóa: kho thành viên thật
 purgeDue  # WP-13 SCR-WS-DELETE: đến hạn xóa thật; mở khóa: máy chủ/tác vụ xóa không gian thật
 featureAvailableProvider  # WP-15 SCR-PRIV-KILLSWITCH: cờ tắt tính năng từ xa; mở khóa: cờ từ xa thật
-reminderAutoSyncProvider  # WP-11 SCR-NOTIF-REMINDER: tự đồng bộ lịch nhắc khi sự kiện đổi; mở khóa: bộ hẹn nhắc thật khả dụng
 NoteSearchIndex  # WP-19 (Tìm kiếm): chưa cần: đo 91 ms cho lần lọc đầu và 9 đến 27 ms cho các phím sau với 5.000 ghi chú (ngân sách 100 ms một lần lọc, xem docs/features/perf-search-5000); chỉ mục toàn văn chưa nối vì tìm trên mọi khối sẽ đổi kết quả hiện tại (tiêu đề + xem trước + thẻ); mở khóa: khi cần tìm trong toàn bộ nội dung hoặc quá 20.000 ghi chú
 knownMessages  # WP-18 (test): móc cho test đối chiếu bảng thông báo; giữ
 aboutVersionLine  # WP-18 (test): khóa mẫu của test l10n runtime; giữ
