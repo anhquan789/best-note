@@ -1,49 +1,121 @@
 import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/models/workspace_role.dart';
+import '../../core/state/app_state.dart';
+import '../../core/state/prefs.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/logout_sheet.dart';
+import '../../data/profile/profile_name.dart';
+import '../../data/providers/auth_providers.dart';
+import '../../data/providers/members_providers.dart';
+import '../../data/repositories/auth_repository.dart';
+import '../../data/repositories/members_repository.dart';
+import '../../l10n/error_l10n.dart';
+import '../../l10n/role_l10n.dart';
 import 'widgets/auth_widgets.dart';
 
-/// SCR-AUTH-PROFILE — hồ sơ người dùng (vào từ Cài đặt).
-class ProfilePage extends StatefulWidget {
+/// SCR-AUTH-PROFILE — hồ sơ người dùng (vào từ Cài đặt). Tên đọc và ghi qua kho thành viên (cùng nguồn với thẻ hồ sơ ở Cài đặt),
+/// múi giờ ghi vào `profileTzProvider` (đổi giờ hiển thị khắp app), ngôn ngữ dùng chung với Cài đặt › Ngôn ngữ (đổi là áp dụng ngay, "Hoàn tác" trả lại).
+class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
 
   @override
-  State<ProfilePage> createState() => _ProfilePageState();
+  ConsumerState<ProfilePage> createState() => _ProfilePageState();
 }
 
-class _ProfilePageState extends State<ProfilePage> {
-  TextEditingController? _nameCtrl;
-  TextEditingController get _name => _nameCtrl!;
-  int _lang = 0;
-  int _tz = 0;
-
-  List<String> get _tzs => [context.l10n.authProfileTzHanoi, context.l10n.authProfileTzTokyo, 'Singapore (UTC+8)', 'UTC'];
+class _ProfilePageState extends ConsumerState<ProfilePage> {
+  final _name = TextEditingController();
+  bool _seeded = false;
+  bool _busy = false;
+  String _origName = '';
+  late LanguageChoice _origLang = ref.read(languageChoiceProvider);
+  late String _origTz = ref.read(viewerTzProvider);
+  late String _tz = _origTz;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _nameCtrl ??= TextEditingController(text: context.l10n.authDemoUserName)..addListener(() => setState(() {}));
+  void initState() {
+    super.initState();
+    _name.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
-    _nameCtrl?.dispose();
+    _name.dispose();
     super.dispose();
   }
 
-  bool get _dirty => _name.text != context.l10n.authDemoUserName || _lang != 0 || _tz != 0;
+  bool get _valid => validateProfileName(_name.text) == null;
+
+  bool _dirty(LanguageChoice lang) => _name.text != _origName || lang != _origLang || _tz != _origTz;
+
+  void _toast(String m) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(m)));
+
+  Future<void> _save() async {
+    setState(() => _busy = true);
+    try {
+      final name = _name.text.trim();
+      if (_name.text != _origName) await ref.read(membersProvider.notifier).renameMe(name);
+      if (_tz != _origTz) ref.read(profileTzProvider.notifier).set(_tz);
+      if (!mounted) return;
+      setState(() {
+        _name.text = name;
+        _origName = name;
+        _origTz = _tz;
+        _origLang = ref.read(languageChoiceProvider);
+      });
+      _toast(context.l10n.authProfileSaved);
+    } on MemberException catch (e) {
+      if (mounted) _toast(context.l10n.errMsg(e.message));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _undo() {
+    ref.read(languageChoiceProvider.notifier).set(_origLang);
+    setState(() {
+      _name.text = _origName;
+      _tz = _origTz;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final role = ref.watch(currentRoleProvider);
+    final meId = ref.watch(meIdProvider);
+    final me = ref.watch(membersProvider).asData?.value.where((m) => m.id == meId).firstOrNull;
+    final account = ref.watch(currentAccountProvider);
+    final lang = ref.watch(languageChoiceProvider);
+    final langCode = ref.watch(localeProvider).languageCode;
+    if (me != null && !_seeded) {
+      _seeded = true;
+      _origName = me.name;
+      _name.text = me.name;
+    }
+    final err = _seeded ? validateProfileName(_name.text) : null;
+    final errText = switch (err) {
+      ProfileNameError.empty => context.l10n.authProfileNameEmpty,
+      ProfileNameError.tooLong => context.l10n.authProfileNameTooLong,
+      null => null,
+    };
+    final dirty = _dirty(lang);
+    final canSave = _seeded && dirty && _valid && !_busy;
+    final tzNames = [context.l10n.authProfileTzHanoi, context.l10n.authProfileTzTokyo, 'Singapore (UTC+8)', 'UTC'];
+    final tzIndex = profileTimeZones.indexOf(_tz).clamp(0, profileTimeZones.length - 1);
+    final email = me?.email ?? account?.email ?? '';
+
     Widget label(String s) => Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: Text(s, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)));
-    Widget help(String s) => Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(s, style: ts(t.ink3, AppTokens.tXs)));
-    BoxDecoration field(Color bg) => BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: 1.5));
+    Widget help(String s, {Color? color}) => Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(s, style: ts(color ?? t.ink3, AppTokens.tXs)));
+    BoxDecoration field(Color bg, {Color? border}) => BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: border ?? t.line, width: AppTokens.d1p5));
 
     return ColoredBox(
       color: t.bg,
@@ -76,23 +148,20 @@ class _ProfilePageState extends State<ProfilePage> {
                       height: AppTokens.d96,
                       child: Stack(clipBehavior: Clip.none, children: [
                         Container(
-                          width: 96,
-                          height: 96,
+                          key: const Key('profile-avatar'),
+                          width: AppTokens.d96,
+                          height: AppTokens.d96,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
-                          child: Text('Q', style: ts(t.primaryInk, AppTokens.tAvatarLg, w: FontWeight.w800)),
+                          child: Text(profileInitial(_name.text), style: ts(t.primaryInk, AppTokens.tAvatarLg, w: FontWeight.w800)),
                         ),
                         Positioned(
-                          right: -4,
-                          bottom: -2,
+                          right: -AppTokens.s1,
+                          bottom: -AppTokens.sHalf,
                           child: Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: t.surface,
-                              shape: BoxShape.circle,
-                              boxShadow: t.elev2,
-                            ),
+                            width: AppTokens.d42,
+                            height: AppTokens.d42,
+                            decoration: BoxDecoration(color: t.surface, shape: BoxShape.circle, boxShadow: t.elev2),
                             child: Center(child: AppIcon.sm('camera', color: t.ink)),
                           ),
                         ),
@@ -101,11 +170,11 @@ class _ProfilePageState extends State<ProfilePage> {
                     const SizedBox(width: AppTokens.d18),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(context.l10n.authDemoUserName, style: ts(t.ink, AppTokens.tHeading, w: FontWeight.w800, h: 1.2, ls: -0.3)),
+                        Text(_name.text.trim().isEmpty ? '…' : _name.text.trim(), key: const Key('profile-title'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tHeading, w: FontWeight.w800, h: 1.2, ls: -0.3)),
                         const SizedBox(height: AppTokens.s2),
-                        Wrap(spacing: 6, runSpacing: 6, children: [
-                          _Badge(context.l10n.authProfileOwnerBadge, t.warnSoft, t.warn),
-                          _Badge('Google', t.successSoft, t.success, icon: 'check'),
+                        Wrap(spacing: AppTokens.s1h, runSpacing: AppTokens.s1h, children: [
+                          _Badge(context.l10n.roleName(role), role == WorkspaceRole.owner ? t.warnSoft : t.surface2, role == WorkspaceRole.owner ? t.warn : t.ink2),
+                          if (account != null) _Badge(account.provider == AuthProviderKind.google ? 'Google' : 'Apple', t.successSoft, t.success, icon: 'check'),
                         ]),
                       ]),
                     ),
@@ -113,28 +182,34 @@ class _ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: AppTokens.d22),
                   label(context.l10n.authProfileName),
                   Container(
-                    height: 48,
+                    height: AppTokens.d46,
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-                    decoration: field(t.surface),
+                    decoration: field(t.surface, border: err == null ? null : t.danger),
                     alignment: Alignment.centerLeft,
                     child: TextField(
+                      key: const Key('profile-name'),
                       controller: _name,
-                      inputFormatters: [LengthLimitingTextInputFormatter(40)],
+                      enabled: _seeded && !_busy,
+                      inputFormatters: [LengthLimitingTextInputFormatter(profileNameMax)],
                       style: ts(t.ink, AppTokens.tBody),
                       decoration: const InputDecoration.collapsed(hintText: ''),
                     ),
                   ),
-                  Align(alignment: Alignment.centerRight, child: help('${_name.text.characters.length}/40')),
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Expanded(child: errText == null ? const SizedBox.shrink() : KeyedSubtree(key: const Key('profile-name-error'), child: Semantics(liveRegion: true, child: help(errText, color: t.danger)))),
+                    help('${_name.text.characters.length}/$profileNameMax'),
+                  ]),
                   const SizedBox(height: AppTokens.d14),
                   label('Email'),
                   Container(
-                    height: 48,
+                    key: const Key('profile-email'),
+                    height: AppTokens.d46,
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                     decoration: field(t.surface2),
                     child: Row(children: [
                       AppIcon.sm('mail', color: t.ink2),
                       const SizedBox(width: AppTokens.s3),
-                      Expanded(child: Text('quan@example.com', style: ts(t.ink2, AppTokens.tBody))),
+                      Expanded(child: Text(email, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tBody))),
                       AppIcon.sm('lock', color: t.ink3),
                     ]),
                   ),
@@ -142,23 +217,30 @@ class _ProfilePageState extends State<ProfilePage> {
                   const SizedBox(height: AppTokens.d14),
                   label(context.l10n.authProfileLanguage),
                   Container(
-                    height: 50,
+                    height: AppTokens.d52,
                     padding: const EdgeInsets.all(AppTokens.d3),
                     decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                     child: Row(children: [
-                      for (var i = 0; i < 3; i++)
+                      for (final (code, name, choice) in [('vi', 'Tiếng Việt', LanguageChoice.vi), ('en', 'English', LanguageChoice.en), ('ja', '日本語', LanguageChoice.ja)])
                         Expanded(
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => setState(() => _lang = i),
-                            child: Container(
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: i == _lang ? t.surface : Colors.transparent,
-                                borderRadius: BorderRadius.circular(AppTokens.rPill),
-                                boxShadow: i == _lang ? t.elev1 : null,
+                          child: Semantics(
+                            button: true,
+                            selected: langCode == code,
+                            label: name,
+                            excludeSemantics: true,
+                            child: GestureDetector(
+                              key: Key('profile-lang-$code'),
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => ref.read(languageChoiceProvider.notifier).set(choice),
+                              child: Container(
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: langCode == code ? t.surface : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(AppTokens.rPill),
+                                  boxShadow: langCode == code ? t.elev1 : null,
+                                ),
+                                child: Text(name, style: ts(langCode == code ? t.ink : t.ink2, AppTokens.tLead, w: FontWeight.w700)),
                               ),
-                              child: Text(['Tiếng Việt', 'English', '日本語'][i], style: ts(i == _lang ? t.ink : t.ink2, AppTokens.tLead, w: FontWeight.w700)),
                             ),
                           ),
                         ),
@@ -167,16 +249,23 @@ class _ProfilePageState extends State<ProfilePage> {
                   help(context.l10n.authProfileLanguageHelp),
                   const SizedBox(height: AppTokens.d14),
                   label(context.l10n.authProfileTz),
-                  GestureDetector(
-                    onTap: () => setState(() => _tz = (_tz + 1) % _tzs.length),
-                    child: Container(
-                      height: 48,
-                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-                      decoration: field(t.surface),
-                      child: Row(children: [
-                        Expanded(child: Text(_tzs[_tz], style: ts(t.ink, AppTokens.tBody), overflow: TextOverflow.ellipsis)),
-                        AppIcon.sm('chevron_d', color: t.ink2),
-                      ]),
+                  Semantics(
+                    button: true,
+                    label: '${context.l10n.authProfileTz}: ${tzNames[tzIndex]}',
+                    excludeSemantics: true,
+                    child: GestureDetector(
+                      key: const Key('profile-tz'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => setState(() => _tz = profileTimeZones[(tzIndex + 1) % profileTimeZones.length]),
+                      child: Container(
+                        height: AppTokens.d46,
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                        decoration: field(t.surface),
+                        child: Row(children: [
+                          Expanded(child: Text(tzNames[tzIndex], style: ts(t.ink, AppTokens.tBody), overflow: TextOverflow.ellipsis)),
+                          AppIcon.sm('chevron_d', color: t.ink2),
+                        ]),
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppTokens.d28),
@@ -194,10 +283,10 @@ class _ProfilePageState extends State<ProfilePage> {
               child: Row(children: [
                 Expanded(
                   flex: 2,
-                  child: PillButton(label: context.l10n.authProfileUndo, kind: BtnKind.text, height: 48, onTap: _dirty ? () => setState(() { _name.text = context.l10n.authDemoUserName; _lang = 0; _tz = 0; }) : null),
+                  child: KeyedSubtree(key: const Key('profile-undo'), child: PillButton(label: context.l10n.authProfileUndo, kind: BtnKind.text, height: AppTokens.d46, onTap: dirty && !_busy ? _undo : null)),
                 ),
                 const SizedBox(width: AppTokens.s3),
-                Expanded(flex: 3, child: PillButton(label: context.l10n.authProfileSave, height: 48, onTap: _dirty ? () {} : null)),
+                Expanded(flex: 3, child: KeyedSubtree(key: const Key('profile-save'), child: PillButton(label: context.l10n.authProfileSave, height: AppTokens.d46, onTap: canSave ? _save : null))),
               ]),
             ),
           ],

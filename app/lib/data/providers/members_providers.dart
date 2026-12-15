@@ -8,6 +8,7 @@ import '../drift/drift_members_repository.dart';
 import 'database_providers.dart';
 import '../fake/fake_members_repository.dart';
 import '../models/member.dart';
+import '../profile/profile_name.dart';
 import '../rules/workspace_rules.dart';
 import '../workspace/workspace_policy.dart';
 import '../repositories/members_repository.dart';
@@ -71,6 +72,27 @@ class MembersNotifier extends AsyncNotifier<List<Member>> {
       throw MemberException(ErrCode.roleChangeFailed.msg);
     }
     return seen;
+  }
+
+  /// Đổi tên hiển thị của chính mình (đã kiểm bằng [validateProfileName] ở nơi gọi; tên không hợp lệ ném [ArgumentError]).
+  /// Cập nhật lạc quan, hoàn lại khi ghi lỗi.
+  Future<void> renameMe(String raw) async {
+    if (validateProfileName(raw) != null) throw ArgumentError.value(raw, 'raw');
+    final name = raw.trim();
+    final id = ref.read(meIdProvider);
+    final target = _items.where((m) => m.id == id).firstOrNull;
+    if (target == null) throw MemberException(ErrCode.memberGone.msg);
+    final optimistic = target.copyWith(name: name, initial: profileInitial(name));
+    _swap(target, optimistic);
+    try {
+      await ref.read(membersRepositoryProvider).setDisplayName(id, name);
+    } on MemberException {
+      _swap(optimistic, target);
+      rethrow;
+    } catch (_) {
+      _swap(optimistic, target);
+      throw MemberException(ErrCode.saveFailed.msg);
+    }
   }
 
   /// Xóa thành viên [id]; trả thành viên đã xóa (để hoàn tác khi cần). Kiểm quyền bằng [canRemoveMember].

@@ -58,7 +58,6 @@ const _existing = <String, int>{
   'features/auth/delete/delete_info_page.dart': 2,
   'features/auth/delete/delete_owner_page.dart': 4,
   'features/auth/legal_page.dart': 5,
-  'features/auth/profile_page.dart': 8,
   'features/calendar/calendar_day_page.dart': 6,
   'features/calendar/calendar_event_edit_page.dart': 2,
   'features/calendar/calendar_event_page.dart': 4,
