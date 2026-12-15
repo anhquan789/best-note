@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.bestnote.best_note"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 biên dịch với SDK 37; Flutter cảnh báo nếu app thấp hơn plugin (SDK tương thích ngược).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:ui' show Rect;
 
 import '../errors/err_code.dart';
 import 'note_export.dart';
@@ -9,7 +10,7 @@ import 'safe_file_name.dart';
 /// Cổng mỏng tới bảng chia sẻ/lưu tệp của hệ điều hành (bản thật: `share_plus`), để phần còn lại test được không cần plugin.
 abstract class FileShareGateway {
   /// Mở bảng chia sẻ cho tệp ở [path]; true nếu người dùng đã chọn nơi gửi/lưu (hoặc nền tảng không cho biết), false nếu đóng bảng.
-  Future<bool> shareFile({required String path, required String name, required String mimeType});
+  Future<bool> shareFile({required String path, required String name, required String mimeType, Rect? origin});
 }
 
 typedef TempDirProvider = Future<Directory> Function();
@@ -27,7 +28,7 @@ class LocalNoteFileSink implements NoteFileSink {
   final FileWriter writer;
 
   @override
-  Future<bool> share(ExportedNote file) async {
+  Future<bool> share(ExportedNote file, {Rect? origin}) async {
     Directory? work;
     try {
       final base = await tempDir();
@@ -37,7 +38,7 @@ class LocalNoteFileSink implements NoteFileSink {
       final target = File('${work.path}${Platform.pathSeparator}$name');
       await writer(part, file.bytes);
       await part.rename(target.path);
-      return await gateway.shareFile(path: target.path, name: name, mimeType: file.mimeType);
+      return await gateway.shareFile(path: target.path, name: name, mimeType: file.mimeType, origin: origin);
     } on ExportFileException {
       rethrow;
     } catch (_) {
