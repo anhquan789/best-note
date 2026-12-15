@@ -22,6 +22,7 @@ import 'data/errors/error_log.dart';
 import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
 import 'data/providers/error_providers.dart';
+import 'data/providers/reminder_tap_providers.dart';
 import 'l10n/formats.dart';
 
 /// Điểm vào chung của mọi flavor (`main.dart`, `main_dev.dart`, `main_staging.dart`, `main_prod.dart`).
@@ -70,6 +71,7 @@ class BestNoteApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final env = ref.watch(appEnvProvider);
     ref.watch(remoteFlagsBootProvider); // tải cờ tính năng từ xa một lần khi mở app
+    ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
     ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
     return MaterialApp.router(
       title: env.appName,
