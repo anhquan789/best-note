@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart' show getTemporaryDirectory;
 
 import '../export/json_export.dart';
 import '../export/note_export.dart';
+import '../export/local_note_file_sink.dart';
 import '../export/note_file_sink.dart';
+import '../export/share_plus_gateway.dart';
 import '../export/workspace_archive.dart';
 import '../export/zip_store.dart';
 import '../fake/fake_note_file_sink.dart';
@@ -12,8 +15,11 @@ import '../../core/state/app_state.dart' show clockProvider;
 import 'reminder_providers.dart' show releaseModeProvider;
 import 'workspace_admin_providers.dart';
 
-/// Nơi chia sẻ tệp xuất. Bản release chưa có bản thật (TODO `share_plus`) nên null: giao diện báo "chưa khả dụng" thay vì dùng bản giả.
-final noteFileSinkProvider = Provider<NoteFileSink?>((ref) => ref.watch(releaseModeProvider) ? null : FakeNoteFileSink());
+/// Bảng chia sẻ tệp của hệ điều hành (`share_plus`); test ghi đè bằng cổng giả.
+final fileShareGatewayProvider = Provider<FileShareGateway>((ref) => SharePlusGateway());
+
+/// Nơi chia sẻ tệp xuất: release dùng bản thật (ghi tệp tạm rồi mở bảng chia sẻ/lưu), debug/test dùng bản giả.
+final noteFileSinkProvider = Provider<NoteFileSink?>((ref) => ref.watch(releaseModeProvider) ? LocalNoteFileSink(ref.watch(fileShareGatewayProvider), tempDir: getTemporaryDirectory) : FakeNoteFileSink());
 
 /// Tạo tệp zip xuất không gian đang mở từ DB trên máy. Ghi chú khóa + ẩn xem trước bị che nội dung. Ghi đè được trong test.
 typedef WorkspaceArchiveRunner = Future<ExportedNote> Function(ExportInclude include, ExportFormat format);

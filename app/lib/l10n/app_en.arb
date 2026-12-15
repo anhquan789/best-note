@@ -3629,5 +3629,6 @@
   "exportEstimateLabel": "Estimated size",
   "exportEstimateNone": "Nothing selected",
   "unreadBadgeLabel": "{count, plural, =1{1 unread} other{{count} unread}}",
-  "unreadElsewhereLabel": "{count} unread in other workspaces"
+  "unreadElsewhereLabel": "{count} unread in other workspaces",
+  "errExportWriteFailed": "Couldn't create the file to share. Check free storage and try again."
 }

@@ -3629,5 +3629,6 @@
   "exportEstimateLabel": "推定サイズ",
   "exportEstimateNone": "未選択",
   "unreadBadgeLabel": "未読{count}件",
-  "unreadElsewhereLabel": "他のワークスペースに未読{count}件"
+  "unreadElsewhereLabel": "他のワークスペースに未読{count}件",
+  "errExportWriteFailed": "共有するファイルを作成できませんでした。空き容量を確認して、もう一度お試しください。"
 }

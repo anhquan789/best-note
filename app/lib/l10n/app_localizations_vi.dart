@@ -11926,4 +11926,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String unreadElsewhereLabel(int count) {
     return '$count chưa đọc ở không gian khác';
   }
+
+  @override
+  String get errExportWriteFailed =>
+      'Không tạo được tệp để chia sẻ. Hãy kiểm tra dung lượng trống rồi thử lại.';
 }

@@ -5965,5 +5965,6 @@
   "unreadBadgeLabel": "{count} chưa đọc",
   "@unreadBadgeLabel": {"placeholders": {"count": {"type": "int"}}},
   "unreadElsewhereLabel": "{count} chưa đọc ở không gian khác",
-  "@unreadElsewhereLabel": {"placeholders": {"count": {"type": "int"}}}
+  "@unreadElsewhereLabel": {"placeholders": {"count": {"type": "int"}}},
+  "errExportWriteFailed": "Không tạo được tệp để chia sẻ. Hãy kiểm tra dung lượng trống rồi thử lại."
 }

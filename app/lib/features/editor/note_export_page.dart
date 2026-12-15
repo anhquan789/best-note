@@ -11,6 +11,9 @@ import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_bar.dart';
 import '../../data/export/note_export.dart';
+import '../../data/export/note_file_sink.dart' show ExportFileException;
+import '../../l10n/error_l10n.dart';
+import '../../l10n/l10n.dart';
 import '../../data/models/note_document.dart';
 import '../../data/models/tag.dart';
 import '../../data/providers/export_providers.dart';
@@ -52,8 +55,14 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
   Future<void> _share() async {
     final f = _file, sink = ref.read(noteFileSinkProvider);
     if (f == null || sink == null) return;
-    final ok = await sink.share(f);
-    if (mounted) _toast(ok ? context.edExp.shared : context.edExp.shareFailed);
+    final l = context.l10n, s = context.edExp;
+    String msg;
+    try {
+      msg = await sink.share(f) ? s.shared : s.shareFailed;
+    } on ExportFileException catch (e) {
+      msg = l.errMsg(e.message);
+    }
+    if (mounted) _toast(msg);
   }
 
   void _back() => context.canPop() ? context.pop() : context.go('/notes/edit/${widget.noteId}');

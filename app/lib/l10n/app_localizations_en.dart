@@ -12365,4 +12365,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String unreadElsewhereLabel(int count) {
     return '$count unread in other workspaces';
   }
+
+  @override
+  String get errExportWriteFailed =>
+      'Couldn\'t create the file to share. Check free storage and try again.';
 }

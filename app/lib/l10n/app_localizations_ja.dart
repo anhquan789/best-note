@@ -11472,4 +11472,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String unreadElsewhereLabel(int count) {
     return '他のワークスペースに未読$count件';
   }
+
+  @override
+  String get errExportWriteFailed =>
+      '共有するファイルを作成できませんでした。空き容量を確認して、もう一度お試しください。';
 }
