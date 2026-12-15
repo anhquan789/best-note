@@ -11482,4 +11482,26 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authProfileEmailLocal => 'データはこの端末にあり、どのアカウントにも紐付いていません。';
+
+  @override
+  String get settingsCalOpenWith => 'カレンダーを開いたとき';
+
+  @override
+  String get settingsCalView => '既定のビュー';
+
+  @override
+  String get settingsCalViewHint =>
+      'アプリを開くたびに、最初はこの表示でカレンダーが開きます。中でいつでも切り替えられます。';
+
+  @override
+  String get settingsCalViewMonth => '月';
+
+  @override
+  String get settingsCalViewWeek => '週';
+
+  @override
+  String get settingsCalViewDay => '日';
+
+  @override
+  String get settingsCalViewList => 'リスト';
 }

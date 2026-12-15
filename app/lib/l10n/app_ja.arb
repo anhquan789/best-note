@@ -3632,5 +3632,12 @@
   "errExportWriteFailed": "共有するファイルを作成できませんでした。空き容量を確認して、もう一度お試しください。",
   "wsDefaultName": "マイワークスペース",
   "authChooseLocalUser": "この端末のユーザー",
-  "authProfileEmailLocal": "データはこの端末にあり、どのアカウントにも紐付いていません。"
+  "authProfileEmailLocal": "データはこの端末にあり、どのアカウントにも紐付いていません。",
+  "settingsCalOpenWith": "カレンダーを開いたとき",
+  "settingsCalView": "既定のビュー",
+  "settingsCalViewHint": "アプリを開くたびに、最初はこの表示でカレンダーが開きます。中でいつでも切り替えられます。",
+  "settingsCalViewMonth": "月",
+  "settingsCalViewWeek": "週",
+  "settingsCalViewDay": "日",
+  "settingsCalViewList": "リスト"
 }

@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
@@ -86,12 +88,12 @@ void main() {
         expect(find.byKey(Key('cal-view-$k')), findsOneWidget);
       }
       expect(find.text(l.settingsCalView), findsOneWidget);
-      expect(tester.getSemantics(find.byKey(const Key('cal-view-month'))).flagsCollection.isSelected, isTrue);
+      expect(tester.getSemantics(find.byKey(const Key('cal-view-month'))).flagsCollection.isSelected, Tristate.isTrue);
       await tester.tap(find.byKey(const Key('cal-view-week')));
       await tester.pump();
       expect(c.read(defaultCalendarViewProvider), CalendarViewKind.week);
-      expect(tester.getSemantics(find.byKey(const Key('cal-view-week'))).flagsCollection.isSelected, isTrue);
-      expect(tester.getSemantics(find.byKey(const Key('cal-view-month'))).flagsCollection.isSelected, isFalse);
+      expect(tester.getSemantics(find.byKey(const Key('cal-view-week'))).flagsCollection.isSelected, Tristate.isTrue);
+      expect(tester.getSemantics(find.byKey(const Key('cal-view-month'))).flagsCollection.isSelected, Tristate.isFalse);
       handle.dispose();
     });
     testWidgets('mỗi ô cao ít nhất 44, chữ 200% sáng/tối không tràn', (tester) async {

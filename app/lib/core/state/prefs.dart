@@ -212,6 +212,59 @@ class DefaultEventDurationNotifier extends Notifier<int> {
 
 final defaultEventDurationProvider = NotifierProvider<DefaultEventDurationNotifier, int>(DefaultEventDurationNotifier.new);
 
+const _calViewKey = 'pref.cal.view';
+
+/// Kiểu xem Lịch (SCR-SET-CALENDAR › Khi mở lịch). Tên là giá trị lưu; [route] là đường dẫn của kiểu đó.
+enum CalendarViewKind {
+  month('/calendar'),
+  week('/calendar/week'),
+  day('/calendar/day'),
+  list('/calendar/list');
+
+  const CalendarViewKind(this.route);
+  final String route;
+}
+
+/// Kiểu xem Lịch mở ra lần đầu mỗi lần vào app (mặc định Tháng). Giá trị lưu lạ thì về Tháng.
+class DefaultCalendarViewNotifier extends Notifier<CalendarViewKind> {
+  @override
+  CalendarViewKind build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_calViewKey);
+    } catch (_) {}
+    return CalendarViewKind.values.where((k) => k.name == raw).firstOrNull ?? CalendarViewKind.month;
+  }
+
+  void set(CalendarViewKind kind) {
+    state = kind;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_calViewKey, kind.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final defaultCalendarViewProvider = NotifierProvider<DefaultCalendarViewNotifier, CalendarViewKind>(DefaultCalendarViewNotifier.new);
+
+/// Lịch đã được mở trong lần chạy này chưa: kiểu mặc định chỉ áp dụng lần đầu, sau đó chuyển kiểu trong lịch tự do.
+class CalendarOpenedNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  /// true đúng một lần (lần gọi đầu).
+  bool take() {
+    if (state) return false;
+    state = true;
+    return true;
+  }
+}
+
+final calendarOpenedProvider = NotifierProvider<CalendarOpenedNotifier, bool>(CalendarOpenedNotifier.new);
+
 const _weekNumKey = 'pref.cal.weekNum';
 
 /// Hiện cột số tuần ISO ở lịch tháng (SCR-SET-CALENDAR › Hiển thị). Mặc định tắt.
