@@ -44,6 +44,7 @@ Tổng: 160 thư mục chức năng.
 | [event-note-series](event-note-series/README.md) | Chuỗi họp, so với lần trước, ghi chú của sự kiện đã xóa (lát 2) | WP-09 | `SCR-EVN-SERIES`, `SCR-EVN-PREVIOUS`, `SCR-EVN-DELETED`, `SCR-MEET-SERIES` |
 | [event-note-sheet](event-note-sheet/README.md) | Ghi chú gắn với sự kiện (lát 1) | WP-09 | `SCR-EVN-NOTE`, `SCR-EVN-ACCESS`, `SCR-EVN-OFFLINE` |
 | [export-estimated-size](export-estimated-size/README.md) | Q74: khối "Dung lượng ước tính" ở màn Xuất dữ liệu | WP-15 | `SCR-SET-EXPORT` |
+| [firebase-config](firebase-config/README.md) | Cấu hình Firebase theo flavor |  |  |
 | [flutter-token-scan-ratchet](flutter-token-scan-ratchet/README.md) | Bộ quét token phía Flutter: kết quả kiểm và bánh cóc cho ngoài `lib/features` | WP-19 |  |
 | [font-size-ts-helper](font-size-ts-helper/README.md) | Q59: cỡ chữ cứng trong `ts(màu, cỡ)` thành token (WP-19 lát 7) |  |  |
 | [gcal-readonly](gcal-readonly/README.md) | Lịch Google chỉ đọc (WP-17) |  |  |
