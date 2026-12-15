@@ -138,13 +138,14 @@ void main() {
         expect(isImageName(f.name), isTrue);
       }
     });
-    test('release không có bộ chọn (null), debug/test có bản giả', () {
+    test('release có bộ chọn thật (không null, không phải bản giả), debug/test có bản giả', () {
       final dbg = ProviderContainer();
       addTearDown(dbg.dispose);
       expect(dbg.read(filePickerProvider), isA<FakeFilePicker>());
       final rel = ProviderContainer(overrides: [releaseModeProvider.overrideWithValue(true)]);
       addTearDown(rel.dispose);
-      expect(rel.read(filePickerProvider), isNull);
+      expect(rel.read(filePickerProvider), isNotNull);
+      expect(rel.read(filePickerProvider), isNot(isA<FakeFilePicker>()));
     });
   });
 }

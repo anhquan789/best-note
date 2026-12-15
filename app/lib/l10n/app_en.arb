@@ -2309,6 +2309,8 @@
   "attachmentWaiting": "Waiting for a connection to upload",
   "attachmentFailed": "Upload failed — the note is not affected",
   "attachmentPickerUnavailable": "Picking files isn't available in this version.",
+  "attachmentPermDenied": "File access isn't allowed yet. Allow it in your device Settings and try again.",
+  "imageCameraUnsupported": "Taking a photo isn't available in this version yet. Pick a photo from your library instead.",
   "attachmentNoteFallback": "Note",
   "imageTitle": "Images in the note",
   "imageLibrary": "Library",

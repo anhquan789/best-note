@@ -7299,6 +7299,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get attachmentPickerUnavailable => 'このバージョンではファイルの選択は利用できません。';
 
   @override
+  String get attachmentPermDenied =>
+      'ファイルへのアクセスが許可されていません。端末の設定で許可してからもう一度お試しください。';
+
+  @override
+  String get imageCameraUnsupported =>
+      'このバージョンではまだ写真を撮影できません。ライブラリから写真を選んでください。';
+
+  @override
   String get attachmentNoteFallback => 'ノート';
 
   @override

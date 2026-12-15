@@ -13713,6 +13713,18 @@ abstract class AppLocalizations {
   /// **'Chọn tệp chưa khả dụng trên bản này.'**
   String get attachmentPickerUnavailable;
 
+  /// No description provided for @attachmentPermDenied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa được phép truy cập tệp. Hãy cho phép trong Cài đặt của máy rồi thử lại.'**
+  String get attachmentPermDenied;
+
+  /// No description provided for @imageCameraUnsupported.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chụp ảnh trực tiếp chưa có ở bản này. Hãy chọn ảnh từ thư viện.'**
+  String get imageCameraUnsupported;
+
   /// No description provided for @attachmentNoteFallback.
   ///
   /// In vi, this message translates to:

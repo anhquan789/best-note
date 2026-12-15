@@ -82,6 +82,9 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
     } on PickerDeniedException {
       if (mounted) await _permissionDialog();
       return;
+    } on PickerUnsupportedException {
+      if (mounted) _toast(context.l10n.imageCameraUnsupported);
+      return;
     }
     if (!mounted || files.isEmpty) return;
     final l10n = context.l10n; // lấy trước các await bên dưới

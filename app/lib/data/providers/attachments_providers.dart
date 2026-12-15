@@ -8,6 +8,8 @@ import '../fake/fake_file_picker.dart';
 import '../models/note_attachment.dart';
 import '../repositories/attachments_repository.dart';
 import '../repositories/file_picker_service.dart';
+import '../storage/file_picker_plugin.dart';
+import '../storage/local_file_picker.dart';
 import 'database_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 import '../../core/utils/ids.dart';
@@ -20,9 +22,16 @@ final attachmentsRepositoryProvider = Provider<AttachmentsRepository>((ref) {
   return FakeAttachmentsRepository();
 });
 
-/// Bộ chọn tệp/ảnh của hệ điều hành; null = chưa có bản thật (release): màn hình báo "chưa khả dụng" thay vì dùng bản giả âm thầm.
-/// TODO(M2): nối `file_picker`/`image_picker` thật và xin quyền ảnh/máy ảnh.
-final filePickerProvider = Provider<FilePickerService?>((ref) => ref.watch(releaseModeProvider) ? null : FakeFilePicker());
+/// Bộ chọn tệp/ảnh của hệ điều hành. Release dùng bản thật (`file_picker`, sao chép tệp vào kho cục bộ `attachments/` của app);
+/// debug/test dùng `FakeFilePicker`. Không bao giờ null: không còn nút "chưa khả dụng" ở bản thật.
+final filePickerProvider = Provider<FilePickerService?>((ref) {
+  if (!ref.watch(releaseModeProvider)) return FakeFilePicker();
+  return LocalFilePickerService(
+    raw: FilePickerPlugin(),
+    storeDir: attachmentsStoreDir,
+    newId: newUuid,
+  );
+});
 
 class AttachmentDeniedException implements Exception {
   const AttachmentDeniedException(this.message);

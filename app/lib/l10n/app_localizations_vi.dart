@@ -7592,6 +7592,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chọn tệp chưa khả dụng trên bản này.';
 
   @override
+  String get attachmentPermDenied =>
+      'Chưa được phép truy cập tệp. Hãy cho phép trong Cài đặt của máy rồi thử lại.';
+
+  @override
+  String get imageCameraUnsupported =>
+      'Chụp ảnh trực tiếp chưa có ở bản này. Hãy chọn ảnh từ thư viện.';
+
+  @override
   String get attachmentNoteFallback => 'Ghi chú';
 
   @override
